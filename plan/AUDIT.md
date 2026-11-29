@@ -76,6 +76,13 @@ pass scores without its 1.5x. The banner stays until `/oversight reset`.
 
 ## Pending
 
+### [ ] [process] `InventoryTabs.tsx:43`: The label size depends on label length only; a count of 10 or more widens the non-shrinking badge… (PR #1764 review, 2026-11-29)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1764 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1764#issuecomment-7253622317). `axiomancer-mobile/components/inventory/InventoryTabs.tsx:43`: [control] The label size depends on label length only; a count of 10 or more widens the non-shrinking badge and, by the readers' width estimate, can ellipsize STUFF (11 px) or SEALED (9 px) again on web at 375 wide. Unverified by a render.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [finding] `InventoryTabs.tsx:42`: `adjustsFontSizeToFit`/`minimumFontScale` is ignored by react-native-web (repo says so at… (PR #1763 review, 2026-11-29)
 - category: finding
 - impact: 5
