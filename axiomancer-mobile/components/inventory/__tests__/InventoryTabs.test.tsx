@@ -178,4 +178,15 @@ describe('InventoryTabs', () => {
 
         expect(rendered.queryByTestId('tab-all')).toBeNull();
     });
+
+    it('keeps each label on one line and lets it shrink to fit the plate', () => {
+        const { tree } = withAllProviders(
+            <InventoryTabs tabs={mockTabs} activeTab="all" onTabPress={jest.fn()} />
+        );
+        const rendered = render(tree);
+        const label = rendered.getByText('Consumable');
+
+        expect(label.props.numberOfLines).toBe(1);
+        expect(label.props.adjustsFontSizeToFit).toBe(true);
+    });
 });

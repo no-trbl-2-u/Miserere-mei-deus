@@ -39,7 +39,7 @@ export function InventoryTabs({ tabs, activeTab, onTabPress, dimmed = false }: I
                     testID={`tab-${t.key}`}
                 >
                     {VELLUM_TABS && <KitBackdrop piece="filter-tab-vellum" />}
-                    <Text style={[styles.tabText, activeTab === t.key && styles.tabTextActive, VELLUM_TABS && styles.inkText, VELLUM_TABS && activeTab === t.key && styles.inkTextActive]}>
+                    <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.tabText, activeTab === t.key && styles.tabTextActive, VELLUM_TABS && styles.inkText, VELLUM_TABS && activeTab === t.key && styles.inkTextActive]}>
                         {t.label}
                     </Text>
                     {/* Always show the count. A tab with a bare word beside tabs
@@ -79,6 +79,7 @@ const useStyles = makeStyles((AXM) => ({
     },
     tab: {
         flex: 1,
+        minWidth: 0,
         flexDirection: 'row',
         alignItems: 'center',
         justifyContent: 'center',
@@ -96,13 +97,16 @@ const useStyles = makeStyles((AXM) => ({
     },
     // Vellum: the piece draws the tab; the label is inked and the picked tab is
     // told by oxblood ink and a rule under its words.
-    tabVellum: { backgroundColor: 'transparent', borderWidth: 0, borderBottomWidth: 2, borderBottomColor: 'transparent', paddingVertical: 10 },
+    tabVellum: { backgroundColor: 'transparent', borderWidth: 0, borderBottomWidth: 2, borderBottomColor: 'transparent', paddingVertical: 10, paddingHorizontal: 4, gap: 3 },
     tabVellumActive: { borderBottomColor: VELLUM_OXBLOOD },
     inkText: { color: VELLUM_INK },
     inkTextActive: { color: VELLUM_OXBLOOD },
     inkCount: { color: VELLUM_INK, backgroundColor: 'transparent' },
     inkCountEmpty: { color: VELLUM_INK_QUIET, opacity: VELLUM_EMPTY_OPACITY },
+    // The label may shrink (to 70%) and never wraps or runs past the plate: at
+    // 375 wide PHIALS and SEALED sat under the corner filigree.
     tabText: {
+        flexShrink: 1,
         fontFamily: TYPE_ROLES.button.fontFamily,
         fontSize: 11,
         color: AXM.bone,
