@@ -76,14 +76,14 @@ pass scores without its 1.5x. The banner stays until `/oversight reset`.
 
 ## Pending
 
-### [ ] [finding] `InventoryTabs.tsx:42`: `adjustsFontSizeToFit`/`minimumFontScale` is ignored by react-native-web (repo says so at… (PR #1763 review, 2026-11-29)
+### [x] [finding] `InventoryTabs.tsx:42`: `adjustsFontSizeToFit`/`minimumFontScale` is ignored by react-native-web (repo says so at… (PR #1763 review, 2026-11-29)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1763 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1763#issuecomment-7252366566). `axiomancer-mobile/components/inventory/InventoryTabs.tsx:42`: [a1:logic][a1:seams][control] `adjustsFontSizeToFit`/`minimumFontScale` is ignored by react-native-web (repo says so at paid-line.engine.ts:5, HazardCard.tsx:197, RouteSelect.tsx:184); on web the label only ellipsizes, it does not shrink to 70%
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [process] `InventoryTabs.test.tsx:190`: The test pins only the props, so it cannot catch the web no-op and nothing checks the fit at 375 (PR #1763 review, 2026-11-29)
+### [x] [process] `InventoryTabs.test.tsx:190`: The test pins only the props, so it cannot catch the web no-op and nothing checks the fit at 375 (PR #1763 review, 2026-11-29)
 - category: process
 - impact: 5
 - ease: 5
