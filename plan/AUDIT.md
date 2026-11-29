@@ -76,6 +76,20 @@ pass scores without its 1.5x. The banner stays until `/oversight reset`.
 
 ## Pending
 
+### [ ] [finding] `InventoryTabs.tsx:43`: A one-pixel step-down may not stop the clip at 375 wide (estimated about 28 px left for a SEALED… (PR #1765 review, 2026-11-29)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1765 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1765#issuecomment-7254781446). `axiomancer-mobile/components/inventory/InventoryTabs.tsx:43`: [a2:logic][control] A one-pixel step-down may not stop the clip at 375 wide (estimated about 28 px left for a SEALED label that needs about 36 px at 8 px). `adjustsFontSizeToFit` is a no-op on web, no render was checked, and a three-digit all/STUFF badge gets no further step.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `InventoryTabs.test.tsx:206`: The new assertions call `tabLabelSize` directly; no test renders `InventoryTabs` with a count of 10… (PR #1765 review, 2026-11-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1765 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1765#issuecomment-7254781446). `axiomancer-mobile/components/inventory/__tests__/InventoryTabs.test.tsx:206`: [tests] The new assertions call `tabLabelSize` directly; no test renders `InventoryTabs` with a count of 10 or more, so reverting the `t.count` wiring leaves the suite green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [process] `InventoryTabs.tsx:43`: The label size depends on label length only; a count of 10 or more widens the non-shrinking badge… (PR #1764 review, 2026-11-29)
 - category: process
 - impact: 5
