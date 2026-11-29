@@ -280,12 +280,16 @@ const CATEGORY_HEADERS: Record<InventoryCategory, string> = {
  * 375 wide is fixed here, not measured: a label of five letters or fewer keeps
  * 11 px, a longer one (PHIALS, SEALED) takes 9 px, above the 70% floor (7.7 px).
  * A count of 10 or more widens the badge beside it, so the label drops one more
- * pixel (10 and 8) and still clears the floor.
+ * pixel (10 and 8), and a three-digit count takes one more (9 and 7, floored at
+ * 8 so a long label still reads), since the badge is wider again.
  */
 export const TAB_LABEL_SIZE = 11;
 export const TAB_LABEL_SIZE_LONG = 9;
+/** The smallest a tab label steps down to: about the 70% floor of 11 px (7.7). */
+export const TAB_LABEL_SIZE_FLOOR = 8;
 export function tabLabelSize(label: string, count = 0): number {
     const base = label.length > 5 ? TAB_LABEL_SIZE_LONG : TAB_LABEL_SIZE;
+    if (count >= 100) return Math.max(base - 2, TAB_LABEL_SIZE_FLOOR);
     return count >= 10 ? base - 1 : base;
 }
 

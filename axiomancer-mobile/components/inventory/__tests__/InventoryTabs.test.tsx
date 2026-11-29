@@ -208,5 +208,9 @@ describe('InventoryTabs', () => {
         expect(tabLabelSize('SEALED', 10)).toBe(tabLabelSize('SEALED') - 1);
         expect(tabLabelSize('SEALED', 9)).toBe(tabLabelSize('SEALED'));
         expect(tabLabelSize('SEALED', 99)).toBeGreaterThanOrEqual(11 * 0.7);
+        // A three-digit count steps once more, and never under the floor.
+        expect(tabLabelSize('STUFF', 100)).toBe(tabLabelSize('STUFF', 12) - 1);
+        expect(tabLabelSize('SEALED', 100)).toBe(8);
+        expect(tabLabelSize('SEALED', 1000)).toBeGreaterThanOrEqual(11 * 0.7);
     });
 });
