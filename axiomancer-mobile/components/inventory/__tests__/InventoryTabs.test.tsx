@@ -12,6 +12,8 @@
 
 import { describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, render } from '@testing-library/react-native';
+import { StyleSheet } from 'react-native';
+import { tabLabelSize } from '@/state/presenters/inventory.engine';
 
 import { InventoryTabs } from '@/components/inventory/InventoryTabs';
 import { withAllProviders } from '@/test-utils/withAllProviders';
@@ -188,5 +190,18 @@ describe('InventoryTabs', () => {
 
         expect(label.props.numberOfLines).toBe(1);
         expect(label.props.adjustsFontSizeToFit).toBe(true);
+    });
+
+    it('sizes a long label by its length, since web ignores fit-to-width', () => {
+        const { tree } = withAllProviders(
+            <InventoryTabs tabs={mockTabs} activeTab="all" onTabPress={jest.fn()} />
+        );
+        const rendered = render(tree);
+        const flat = (name: string) => StyleSheet.flatten(rendered.getByText(name).props.style);
+
+        expect(flat('Consumable').fontSize).toBe(tabLabelSize('Consumable'));
+        expect(tabLabelSize('GEAR')).toBe(11);
+        expect(tabLabelSize('PHIALS')).toBeLessThan(tabLabelSize('GEAR'));
+        expect(tabLabelSize('SEALED')).toBeGreaterThanOrEqual(11 * 0.7);
     });
 });

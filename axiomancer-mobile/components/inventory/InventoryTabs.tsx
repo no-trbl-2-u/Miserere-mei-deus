@@ -4,6 +4,7 @@ import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
 import { KitBackdrop, VELLUM_INK, VELLUM_OXBLOOD } from '@/components/experience/KitBackdrop';
 import { lookOf } from '@/components/experience/looks';
+import { tabLabelSize } from '@/state/presenters/inventory.engine';
 import type { InventoryTab, InventoryTabRow } from '@/state/presenters/inventory.engine';
 
 /** B-05: the filter tabs sit on vellum, inked, where T kept the kit; otherwise today's code. */
@@ -39,7 +40,7 @@ export function InventoryTabs({ tabs, activeTab, onTabPress, dimmed = false }: I
                     testID={`tab-${t.key}`}
                 >
                     {VELLUM_TABS && <KitBackdrop piece="filter-tab-vellum" />}
-                    <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.tabText, activeTab === t.key && styles.tabTextActive, VELLUM_TABS && styles.inkText, VELLUM_TABS && activeTab === t.key && styles.inkTextActive]}>
+                    <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.tabText, { fontSize: tabLabelSize(t.label) }, activeTab === t.key && styles.tabTextActive, VELLUM_TABS && styles.inkText, VELLUM_TABS && activeTab === t.key && styles.inkTextActive]}>
                         {t.label}
                     </Text>
                     {/* Always show the count. A tab with a bare word beside tabs

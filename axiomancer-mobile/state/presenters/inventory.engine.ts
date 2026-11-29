@@ -274,6 +274,18 @@ const CATEGORY_HEADERS: Record<InventoryCategory, string> = {
     quest: '✠ SEALED',
 };
 
+/**
+ * The filter-tab label's font size by its length. `adjustsFontSizeToFit` is
+ * ignored by react-native-web (see `paid-line.engine.ts`), so the plate's fit at
+ * 375 wide is fixed here, not measured: a label of five letters or fewer keeps
+ * 11 px, a longer one (PHIALS, SEALED) takes 9 px, above the 70% floor (7.7 px).
+ */
+export const TAB_LABEL_SIZE = 11;
+export const TAB_LABEL_SIZE_LONG = 9;
+export function tabLabelSize(label: string): number {
+    return label.length > 5 ? TAB_LABEL_SIZE_LONG : TAB_LABEL_SIZE;
+}
+
 const TAB_LABELS: Record<InventoryTab, string> = {
     all: 'ALL',
     // Every tab's badge counts the rows that tab shows, and this tab shows all
