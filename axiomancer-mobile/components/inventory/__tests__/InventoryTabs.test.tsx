@@ -203,5 +203,10 @@ describe('InventoryTabs', () => {
         expect(tabLabelSize('GEAR')).toBe(11);
         expect(tabLabelSize('PHIALS')).toBeLessThan(tabLabelSize('GEAR'));
         expect(tabLabelSize('SEALED')).toBeGreaterThanOrEqual(11 * 0.7);
+        // A two-digit count widens the badge, so the label steps down once.
+        expect(tabLabelSize('STUFF', 12)).toBe(tabLabelSize('STUFF') - 1);
+        expect(tabLabelSize('SEALED', 10)).toBe(tabLabelSize('SEALED') - 1);
+        expect(tabLabelSize('SEALED', 9)).toBe(tabLabelSize('SEALED'));
+        expect(tabLabelSize('SEALED', 99)).toBeGreaterThanOrEqual(11 * 0.7);
     });
 });
