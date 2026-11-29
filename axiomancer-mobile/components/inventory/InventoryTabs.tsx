@@ -40,7 +40,7 @@ export function InventoryTabs({ tabs, activeTab, onTabPress, dimmed = false }: I
                     testID={`tab-${t.key}`}
                 >
                     {VELLUM_TABS && <KitBackdrop piece="filter-tab-vellum" />}
-                    <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.tabText, { fontSize: tabLabelSize(t.label) }, activeTab === t.key && styles.tabTextActive, VELLUM_TABS && styles.inkText, VELLUM_TABS && activeTab === t.key && styles.inkTextActive]}>
+                    <Text numberOfLines={1} adjustsFontSizeToFit minimumFontScale={0.7} style={[styles.tabText, { fontSize: tabLabelSize(t.label, t.count) }, activeTab === t.key && styles.tabTextActive, VELLUM_TABS && styles.inkText, VELLUM_TABS && activeTab === t.key && styles.inkTextActive]}>
                         {t.label}
                     </Text>
                     {/* Always show the count. A tab with a bare word beside tabs

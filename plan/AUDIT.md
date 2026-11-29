@@ -76,7 +76,7 @@ pass scores without its 1.5x. The banner stays until `/oversight reset`.
 
 ## Pending
 
-### [ ] [process] `InventoryTabs.tsx:43`: The label size depends on label length only; a count of 10 or more widens the non-shrinking badge… (PR #1764 review, 2026-11-29)
+### [x] [process] `InventoryTabs.tsx:43`: The label size depends on label length only; a count of 10 or more widens the non-shrinking badge… (PR #1764 review, 2026-11-29)
 - category: process
 - impact: 5
 - ease: 5
