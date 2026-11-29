@@ -58,7 +58,7 @@
 
 ## Pending
 
-### [ ] [process] `inventory.engine.ts:292`: The three-digit step does nothing for long labels (PHIALS, SEALED): they already sit at 8 for… (PR #1768 review, 2026-11-29)
+### [x] [process] `inventory.engine.ts:292`: The three-digit step does nothing for long labels (PHIALS, SEALED): they already sit at 8 for… (PR #1768 review, 2026-11-29) — closed 2026-11-29 (by design: the floor of 8 is deliberate, the comment says so, and a three-digit count on the PHIALS or SEALED tab is not reachable in Act 1)
 - category: process
 - impact: 5
 - ease: 5
