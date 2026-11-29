@@ -1041,15 +1041,6 @@
 - suggested fix: give these two faces more width, or print a long keyword as its glyph or a shorter form on a face under 90px; pin the fit in the quest and shop tests at the real widths.
 - source: review on #1717
 
-### [LOW] satchel / mobile — at 375 wide the filter tabs clip their own labels: PHIALS reads "HIALS" and SEALED reads "EALED" under the frame's corner filigree
-- pass: 119 (commit 4ab7d18d)
-- viewport: mobile (375x812)
-- category: visual
-- observation: the five filter tabs (ALL, GEAR, PHIALS, STUFF, SEALED) are each about 70px wide; the label plus its count overruns the plate, the first letters of PHIALS and SEALED sit under the left corner ornament and the counts touch the right edge. Desktop is fine.
-- evidence: `.critique-artifacts/mobile/13-satchel.png` (tab row at y ~510); tab labels from `state/presenters/inventory.engine.ts`, plate from `components/experience/looks.ts`.
-- suggested fix: at phone width drop the letter spacing and the plate's side ornaments (or let the row scroll), so each label clears the frame; pin the fit in the inventory screen test.
-- source: critique:drive (unattended)
-
 ### [LOW] combat preview — a `phases` foe's threat rows open to repeat the move name already in the header, and an unbeaten DANGER row opens to nothing
 - pass: 113 (commit 594a0d81)
 - viewport: mobile (375x812) and desktop (1280x800)
@@ -1425,6 +1416,16 @@
 - source: loop
 
 ## Done
+
+### [x] [LOW] satchel / mobile — at 375 wide the filter tabs clip their own labels: PHIALS reads "HIALS" and SEALED reads "EALED" under the frame's corner filigree
+- pass: 119 (commit 4ab7d18d)
+- viewport: mobile (375x812)
+- category: visual
+- observation: the five filter tabs (ALL, GEAR, PHIALS, STUFF, SEALED) are each about 70px wide; the label plus its count overruns the plate, the first letters of PHIALS and SEALED sit under the left corner ornament and the counts touch the right edge. Desktop is fine.
+- evidence: `.critique-artifacts/mobile/13-satchel.png` (tab row at y ~510); tab labels from `state/presenters/inventory.engine.ts`, plate from `components/experience/looks.ts`.
+- suggested fix: at phone width drop the letter spacing and the plate's side ornaments (or let the row scroll), so each label clears the frame; pin the fit in the inventory screen test.
+- source: critique:drive (unattended)
+- fixed: tab labels one line, shrink to 70%, vellum tab padding 4 (PR #1763, 2026-11-29)
 
 ### [x] [MED] exploration / desktop — the level-15 hub opens with the pilgrim's own node above the frame, so the first view shows open roads leading from somewhere off-screen — RESOLVED 2026-11-23 (stale: `computeFocusTransform` now centres the current node on both axes (`tx = w/2 - cx*scale`, `ty = h/2 - cy*scale`) at a contain floor (`minScaleFor`, T 2026-10-31); the focus box and `settleAxis` the row describes are gone. Branch loop/iterate-hub-focus-node pins it in MapCanvas.test.tsx at 1260x500 with the node at the sheet top, middle and bottom; critique:drive shows the dotted node centred on both hubs at 1280 and 375)
 - pass: 109 (commit 1250f1d9)
