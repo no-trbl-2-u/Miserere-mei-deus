@@ -777,3 +777,6 @@
 - 2026-11-24 · 189.1 (alias: RQ1a) · A pass verdict is final; its MEDs go to AUDIT · 0f48262f..0f48262f (#1749)
 - 2026-11-24 · 189.2 (alias: RQ1b) · A passed PR's MEDs file themselves to AUDIT · ead89d09..ead89d09 (#1751)
 - 2026-11-24 · 189 · spec complete: A passing review's MED findings go to the audit queue, not onto the PR · AGENTS.md "Pull requests" (a pass is final, its MEDs go to plan/AUDIT.md), pinned by loop-pr.test.mjs and pr-file-meds.test.mjs · deleted in (this commit)
+- 2026-11-29 · 129.2 (alias: IO1b) · dropped: Apple enrollment and the credentials; T dropped the iPhone track (via oversight) · (this commit)
+- 2026-11-29 · 129.4 (alias: IO1d) · dropped: First builds on real iPhones; T dropped the iPhone track (via oversight) · (this commit)
+- 2026-11-29 · 129 · spec closed, both open chunks dropped by T: iPhone beta builds · deleted

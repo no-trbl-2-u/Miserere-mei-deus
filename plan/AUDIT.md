@@ -12,21 +12,6 @@
 > plausibly live. Verify each against current code before
 > shipping; re-file or drain as reality dictates.
 
-> **Bias: revamp support (set via /oversight 2026-09-28; replaces the
-> 2026-09-17 backlog-drain banner, which weighed rows against the content
-> steward rotation that R0 archived).** Until RC (the Act 1 checkpoint
-> release, `plan/revamp/checkpoint.md`) ships, `/iterate` weights
-> `[tests]`, `[debt]`, `[docs]`, `[contract]` and `[divergence]` rows 1.5x
-> and **skips `[content]` rows and content `[gap]` rows** (people, story,
-> art, new enemies/cards/relics/maps): they stay filed for R11 and the
-> owner-led B-rows, and D58 forbids the loop authoring them. A row whose
-> subject an R-phase deletes is closed by that phase, not fixed first.
-> Any `next:` line that routes to `/adjust-*`, `/forge`, `content-curator`,
-> `card-expert`, `mechanics-expert`, `reader` or the archived design skills
-> is void (archived in R0); read the row's detail and route it to the
-> R-phase that owns the subject or leave it for R11. T answered the
-> `/oversight` ballot "Revamp-support bias".
-
 > Pass narrative through the eleventh pass (2026-09-24) and resolved rows
 > moved verbatim to `archive-pre-revamp:plan/archive/AUDIT_2026.md` (TRIM THE FAT T4, 2026-09-25).
 
@@ -46,9 +31,6 @@
 # Site audit — 2026-10-25
 
 ## Top 5 findings (scored)
-
-The bias banner above reads "until RC ships"; RC shipped 2026-10-02, so this
-pass scores without its 1.5x. The banner stays until `/oversight reset`.
 
 ### [3.6] CRITIQUE pass 100 [MED]: covered hand-fan names at 375 all read "A PLAIN …" (shipped on `loop/iterate-grey-rename`)
 - category: external-critique
