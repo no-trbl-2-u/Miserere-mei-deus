@@ -65,6 +65,7 @@ Say the step back to T in one line before doing anything.
    (`docs/lane-creator.md` "Spells", T, 2026-10-29). Run `node --test
    scripts/ballot-kit.test.mjs`; it must pass. Land it as the plan PR (below)
    and send T the branch preview link for the ballot.
+   The drafting also reads `docs/lane-creator-drafting.md`, after the rules above.
 4. **The vote (T, on the phone).** Nothing to run. Tell T the ballot id and
    link, and stop.
 5. **The verdicts (session).** Read the newest `final` row for the ballot id
