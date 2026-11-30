@@ -213,4 +213,20 @@ describe('InventoryTabs', () => {
         expect(tabLabelSize('SEALED', 100)).toBe(8);
         expect(tabLabelSize('SEALED', 1000)).toBeGreaterThanOrEqual(11 * 0.7);
     });
+
+    it('passes each tab count to the label size, so a two-digit count steps the label down', () => {
+        const tabs: readonly InventoryTabRow[] = [
+            { key: 'all', label: 'All', count: 3 },
+            { key: 'equipment', label: 'Sealed', count: 12 },
+        ];
+        const { tree } = withAllProviders(
+            <InventoryTabs tabs={tabs} activeTab="all" onTabPress={jest.fn()} />
+        );
+        const rendered = render(tree);
+        const flat = (name: string) => StyleSheet.flatten(rendered.getByText(name).props.style);
+
+        expect(flat('Sealed').fontSize).toBe(tabLabelSize('Sealed', 12));
+        expect(flat('Sealed').fontSize).toBe(tabLabelSize('Sealed') - 1);
+        expect(flat('All').fontSize).toBe(tabLabelSize('All', 3));
+    });
 });
