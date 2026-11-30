@@ -58,6 +58,20 @@
 
 ## Pending
 
+### [ ] [finding] `pr-file-meds.mjs:296`: `lookbackBase` returns `after~30` without comparing it with `before` (its comment says "the older… (PR #1761 review, 2026-11-30)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1761 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1761#issuecomment-7209932076). `scripts/pr-file-meds.mjs:296`: [a1:logic][a1:seams][control][tests] `lookbackBase` returns `after~30` without comparing it with `before` (its comment says "the older of"), so a push of more than 30 first-parent commits scans fewer commits than before; and no test covers `lookbackBase` or its fallbacks.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:3`: The PR body has no `## Acceptance` section; the only verification named is the unchanged 25-test… (PR #1761 review, 2026-11-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1761 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1761#issuecomment-7209932076). `PR body:3`: [tests] The PR body has no `## Acceptance` section; the only verification named is the unchanged 25-test suite, which passes with or without the re-scan.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [process] `inventory.engine.ts:292`: The three-digit step does nothing for long labels (PHIALS, SEALED): they already sit at 8 for… (PR #1768 review, 2026-11-29) — closed 2026-11-29 (by design: the floor of 8 is deliberate, the comment says so, and a three-digit count on the PHIALS or SEALED tab is not reachable in Act 1)
 - category: process
 - impact: 5
