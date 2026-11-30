@@ -132,3 +132,8 @@ test('JSX text that starts with // or /* is not a comment', () => {
   assert.deepEqual(commentsIn('export const a = <p>// not a comment</p>\n', 'x.tsx'), [])
   assert.deepEqual(commentsIn('export const a = <p>/* nor this */</p>\n', 'x.tsx'), [])
 })
+
+test('a real JSX comment beside JSX text is still reported', () => {
+  const found = commentsIn('export const a = <p>// text{/* real */}</p>\n', 'x.tsx')
+  assert.deepEqual(found.map((c) => c.text), ['/* real */'])
+})

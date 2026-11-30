@@ -58,28 +58,28 @@
 
 ## Pending
 
-### [ ] [finding] `strip-comments.mjs:62`: On CRLF files `ownLine` and `blankLineAt` fail on the trailing `\r`, so every comment-only line… (PR #1783 review, 2026-11-30)
+### [x] [finding] `strip-comments.mjs:62`: On CRLF files `ownLine` and `blankLineAt` fail on the trailing `\r`, so every comment-only line… (PR #1783 review, 2026-11-30) (fixed in the #1783 follow-up PR: `[ \t\r]` in both checks, same-line comments merged; CRLF and same-line tests in `scripts/strip-comments.test.mjs`)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1783 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1783#issuecomment-7294675861). `scripts/strip-comments.mjs:62`: [a1:logic][a1:seams][control] On CRLF files `ownLine` and `blankLineAt` fail on the trailing `\r`, so every comment-only line leaves a blank line behind (`x\r\n// c\r\ny\r\n` gives `x\r\n\r\ny\r\n`); two comments sharing one own line do the same.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [process] `AUDIT.md:75`: The tick note on the ADR 0004 row cites regression tests, but that row was fixed by a docs edit… (PR #1783 review, 2026-11-30)
+### [x] [process] `AUDIT.md:75`: The tick note on the ADR 0004 row cites regression tests, but that row was fixed by a docs edit… (PR #1783 review, 2026-11-30) (fixed in the #1783 follow-up PR: the tick note now names the two doc edits)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1783 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1783#issuecomment-7294675861). `plan/AUDIT.md:75`: [control] The tick note on the ADR 0004 row cites regression tests, but that row was fixed by a docs edit that no test covers.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `strip-comments.test.mjs:51`: The anchored `DIRECTIVE` regex is tested only for the prose-is-stripped case; `lexicon-ok`… (PR #1783 review, 2026-11-30)
+### [x] [tests] `strip-comments.test.mjs:51`: The anchored `DIRECTIVE` regex is tested only for the prose-is-stripped case; `lexicon-ok`… (PR #1783 review, 2026-11-30) (fixed in the #1783 follow-up PR: the cases are pinned in `scripts/strip-comments.test.mjs`)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1783 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1783#issuecomment-7294675861). `scripts/strip-comments.test.mjs:51`: [tests] The anchored `DIRECTIVE` regex is tested only for the prose-is-stripped case; `lexicon-ok` mid-comment and the kept directive forms are unpinned.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `strip-comments.test.mjs:31`: The rewritten own-line/trailing edit has no test for a comment at file start, a last-line comment… (PR #1783 review, 2026-11-30)
+### [x] [tests] `strip-comments.test.mjs:31`: The rewritten own-line/trailing edit has no test for a comment at file start, a last-line comment… (PR #1783 review, 2026-11-30) (fixed in the #1783 follow-up PR: the cases are pinned in `scripts/strip-comments.test.mjs`)
 - category: tests
 - impact: 5
 - ease: 5
@@ -100,7 +100,7 @@
 - detail: MED from the `pass` verdict on #1782 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1782#issuecomment-7294457824). `scripts/strip-comments.mjs:56`: [a2:logic] Blank-line collapse and trailing-space trim run on raw lines, so they rewrite multi-line template literal and string contents.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [x] [process] `0004-play-log-reports.md:83`: Points to spec 192 (plot PR #1781), which is not on main; the six excuses are tracked nowhere else… (PR #1782 review, 2026-11-30) (fixed in the #1782 follow-up PR: regression tests in `scripts/strip-comments.test.mjs` and `scripts/check-comments.test.mjs`)
+### [x] [process] `0004-play-log-reports.md:83`: Points to spec 192 (plot PR #1781), which is not on main; the six excuses are tracked nowhere else… (PR #1782 review, 2026-11-30) (fixed in the #1782 follow-up PR: `docs/adr/0004-play-log-reports.md` and `docs/comment-audit/backend.md` name the audit table as the excuses' record of truth until #1781 merges)
 - category: process
 - impact: 5
 - ease: 5
