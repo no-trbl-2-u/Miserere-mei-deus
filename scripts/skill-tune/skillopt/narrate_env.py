@@ -47,11 +47,15 @@ def load_pairs() -> list[dict]:
         if r.get("verdict") in ("kept", "kept-edited") or key not in by_slot:
             by_slot[key] = r
     items = []
+    seen: dict[str, int] = {}
     for p in data["pairs"]:
         key = f"{p['ballot']}|{p['slot']}"
         rec = by_slot.get(key, {})
+        # A slot with one keep and two cuts makes two pairs: each item needs its own id,
+        # or the two drafts share a workspace and a prediction directory.
+        seen[key] = seen.get(key, 0) + 1
         items.append({
-            "id": key,
+            "id": f"{key}#{seen[key]}",
             "ballot": p["ballot"],
             "slot": p["slot"],
             "side": p["side"],
