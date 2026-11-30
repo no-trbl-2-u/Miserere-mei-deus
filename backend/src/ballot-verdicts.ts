@@ -1,9 +1,3 @@
-/**
- * The `ballot_verdicts` table: one saved or submitted ballot per row
- * (`migrations/0003_ballot_verdicts.sql`, `status` from `0004`). Rows map to the contract's
- * camelCase shape here and nowhere else.
- */
-
 import type { BallotVerdictPost, BallotVerdictRow, BallotVerdictStatus } from './ballot';
 
 interface BallotVerdictRecord {
@@ -32,7 +26,6 @@ function toRow(record: BallotVerdictRecord): BallotVerdictRow {
     };
 }
 
-/** Stores one validated verdict as a new row; the Worker stamps `received_at`. */
 export async function insertBallotVerdict(
     db: D1Database,
     verdict: BallotVerdictPost,
@@ -61,13 +54,10 @@ export async function insertBallotVerdict(
 }
 
 export interface BallotVerdictFilter {
-    /** One ballot, exactly. */
     ballotId?: string;
-    /** One status, exactly. */
     status?: BallotVerdictStatus;
 }
 
-/** Every stored verdict, newest first, narrowed by each filter given. */
 export async function listBallotVerdicts(db: D1Database, filter: BallotVerdictFilter = {}): Promise<BallotVerdictRow[]> {
     const clauses: string[] = [];
     const values: string[] = [];
