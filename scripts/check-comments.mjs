@@ -58,23 +58,10 @@ export const HISTORY_ROWS = [
 export function commentsIn(text, fileName = 'file.ts') {
   const kind = fileName.endsWith('.tsx') ? ts.ScriptKind.TSX : ts.ScriptKind.TS
   const sf = ts.createSourceFile(fileName, text, ts.ScriptTarget.Latest, false, kind)
-  const seen = new Set()
-  const out = []
-  const collect = (ranges) => {
-    for (const r of ranges ?? []) {
-      if (seen.has(r.pos)) continue
-      seen.add(r.pos)
-      out.push({ text: text.slice(r.pos, r.end), line: sf.getLineAndCharacterOfPosition(r.pos).line + 1 })
-    }
-  }
-  const visit = (node) => {
-    collect(ts.getLeadingCommentRanges(text, node.pos))
-    collect(ts.getTrailingCommentRanges(text, node.end))
-    if (node.kind === ts.SyntaxKind.JsxText) return
-    for (const child of node.getChildren(sf)) visit(child)
-  }
-  visit(sf)
-  return out.sort((a, b) => a.line - b.line)
+  return commentRanges(text, fileName).map((r) => ({
+    text: text.slice(r.pos, r.end),
+    line: sf.getLineAndCharacterOfPosition(r.pos).line + 1,
+  }))
 }
 
 /** Findings for one file's text, as `{ id, line, text }`. */
@@ -144,28 +131,32 @@ export function ratchetFindings(allowed, counts) {
   return { over, loose }
 }
 
-function readRatchet() {
-  return JSON.parse(fs.readFileSync(RATCHET_FILE, 'utf-8'))
+function readRatchet(file) {
+  return JSON.parse(fs.readFileSync(file, 'utf-8'))
 }
 
-function writeRatchet(r) {
+function writeRatchet(file, r) {
   const allowed = Object.fromEntries(Object.entries(r.allowed).sort(([a], [b]) => a.localeCompare(b)))
-  fs.writeFileSync(RATCHET_FILE, JSON.stringify({ ...r, allowed }, null, 2) + '\n')
+  fs.writeFileSync(file, JSON.stringify({ ...r, allowed }, null, 2) + '\n')
 }
 
-function runRatchet(argv) {
-  const r = readRatchet()
+/** Checks or rewrites the ratchet; `root` and `file` are injectable so a test runs it on a fixture. */
+export function runRatchet(argv, { root = ROOT, file = RATCHET_FILE } = {}) {
+  const r = readRatchet(file)
   const addAt = argv.indexOf('--ratchet-add')
   if (addAt !== -1) {
     const dir = argv[addAt + 1]
-    if (!dir || r.dirs.includes(dir)) throw new Error(`--ratchet-add: give a tree not already listed (${r.dirs.join(', ')})`)
+    if (!dir || r.dirs.includes(dir) || !fs.statSync(path.join(root, dir), { throwIfNoEntry: false })?.isDirectory()) {
+      console.error(`check-comments: --ratchet-add needs an existing tree not already listed (${r.dirs.join(', ')})`)
+      return false
+    }
     r.dirs.push(dir)
-    Object.assign(r.allowed, ratchetCounts([dir]))
-    writeRatchet(r)
+    Object.assign(r.allowed, ratchetCounts([dir], root))
+    writeRatchet(file, r)
     console.log(`check-comments: ${dir} is under the ratchet`)
     return true
   }
-  const counts = ratchetCounts(r.dirs)
+  const counts = ratchetCounts(r.dirs, root)
   const { over, loose } = ratchetFindings(r.allowed, counts)
   if (argv.includes('--ratchet')) {
     if (over.length) {
@@ -173,7 +164,7 @@ function runRatchet(argv) {
       over.forEach((f) => console.error(`  ${f}`))
       return false
     }
-    writeRatchet({ ...r, allowed: counts })
+    writeRatchet(file, { ...r, allowed: counts })
     console.log(`check-comments: ratchet locked at ${Object.values(counts).reduce((a, b) => a + b, 0)} comment(s)`)
     return true
   }

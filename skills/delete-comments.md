@@ -49,14 +49,17 @@ builds the cleanup (AGENTS.md rule 8). Never file them as loose issues.
 
 1. `node scripts/strip-comments.mjs <files...>` removes every non-directive
    comment. In TSX it leaves `{}` where a JSX comment stood: delete those.
-2. `node scripts/check-comments.mjs --ratchet-add <dir>` puts a new tree under
+2. Read the diff: the stripper only edits around comments (JSX text and strings are never touched), but check it anyway.
+3. `node scripts/check-comments.mjs --ratchet-add <dir>` puts a new tree under
    the ratchet; for a tree already under it, `--ratchet` locks the lower count.
    A comment you keep (rare: say why in the PR) stays inside the budget.
-3. Write `docs/comment-audit/<slug>.md`: counts per bucket, the ADR map, the
+4. Write `docs/comment-audit/<slug>.md`: counts per bucket, the ADR map, the
    stale list, the excuse table.
-4. Gate: the tree's workspace verify (`AGENTS.md` § Verify) and root
+5. Gate: the tree's workspace verify (`AGENTS.md` § Verify) and root
    `npm test` (runs `check-comments`, which now runs the ratchet).
-5. Land as a pull request.
+6. Land as a pull request.
+
+`--count` covers .ts, .tsx, .mjs and .js; the ratchet reads .ts and .tsx only.
 
 ## 6. Rules
 

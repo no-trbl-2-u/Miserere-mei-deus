@@ -401,4 +401,23 @@ describe('lookbackBase takes the older of before and after~30', () => {
       fs.rmSync(dir, { recursive: true, force: true })
     }
   })
+
+  it('keeps a before older than 30 commits back, uses after~30 for a near before, and handles a missing before', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lookback-'))
+    try {
+      git(['init', '-q', '-b', 'main'], dir)
+      const shas = []
+      for (let i = 0; i < 45; i++) shas.push(commit(dir, i === 2 ? 'Merge pull request #7 from a/b' : `c${i}`))
+      const after = shas[44]
+      const back = shas[14]
+      assert.equal(lookbackBase(shas[5], after, dir), shas[5])
+      assert.equal(lookbackBase(shas[40], after, dir), back)
+      assert.equal(lookbackBase(undefined, after, dir), back)
+      assert.equal(lookbackBase('0'.repeat(40), after, dir), back)
+      assert.equal(lookbackBase(shas[0], shas[10], dir), shas[0])
+      assert.deepEqual(pushedPrs(lookbackBase(shas[1], after, dir), after, dir), [7])
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true })
+    }
+  })
 })

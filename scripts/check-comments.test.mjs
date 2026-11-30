@@ -13,7 +13,7 @@ import { fileURLToPath } from 'node:url'
 import fs from 'node:fs'
 import os from 'node:os'
 
-import { commentsIn, scanComments, guardRows, countComments, ratchetCounts, ratchetFindings } from './check-comments.mjs'
+import { commentsIn, scanComments, guardRows, countComments, ratchetCounts, ratchetFindings, runRatchet } from './check-comments.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const rows = guardRows()
@@ -91,4 +91,49 @@ test('the ratcheted trees are within budget', () => {
   const r = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'comment-ratchet.json'), 'utf-8'))
   const { over, loose } = ratchetFindings(r.allowed, ratchetCounts(r.dirs))
   assert.deepEqual([...over, ...loose], [])
+})
+
+const fixture = (files, ratchet) => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ratchet-run-'))
+  for (const [rel, text] of Object.entries(files)) {
+    fs.mkdirSync(path.dirname(path.join(root, rel)), { recursive: true })
+    fs.writeFileSync(path.join(root, rel), text)
+  }
+  const file = path.join(root, 'ratchet.json')
+  fs.writeFileSync(file, JSON.stringify(ratchet))
+  return { root, file, read: () => JSON.parse(fs.readFileSync(file, 'utf-8')) }
+}
+const quiet = (fn) => {
+  const [log, err] = [console.log, console.error]
+  console.log = console.error = () => {}
+  try { return fn() } finally { console.log = log; console.error = err }
+}
+
+test('--ratchet locks a lower count in and never raises one', () => {
+  const f = fixture({ 'src/a.ts': '// one\nconst a = 1\n', 'src/b.ts': '// x\n// y\nconst b = 1\n' }, { dirs: ['src'], allowed: { 'src/a.ts': 3, 'src/b.ts': 1 } })
+  assert.equal(quiet(() => runRatchet(['--ratchet'], f)), false)
+  assert.deepEqual(f.read().allowed, { 'src/a.ts': 3, 'src/b.ts': 1 })
+  fs.writeFileSync(path.join(f.root, 'src/b.ts'), 'const b = 1\n')
+  assert.equal(quiet(() => runRatchet(['--ratchet'], f)), true)
+  assert.deepEqual(f.read().allowed, { 'src/a.ts': 1 })
+  fs.rmSync(f.root, { recursive: true })
+})
+
+test('--ratchet-add snapshots a tree, and refuses a missing or listed one', () => {
+  const f = fixture({ 'lib/c.ts': '/** c */\nconst c = 1\n' }, { dirs: ['src'], allowed: {} })
+  assert.equal(quiet(() => runRatchet(['--ratchet-add', 'nope'], f)), false)
+  assert.equal(quiet(() => runRatchet(['--ratchet-add', 'lib'], f)), true)
+  assert.deepEqual(f.read(), { dirs: ['src', 'lib'], allowed: { 'lib/c.ts': 1 } })
+  assert.equal(quiet(() => runRatchet(['--ratchet-add', 'lib'], f)), false)
+  fs.rmSync(f.root, { recursive: true })
+})
+
+test('JSX text that starts with // or /* is not a comment', () => {
+  assert.deepEqual(commentsIn('export const a = <p>// not a comment</p>\n', 'x.tsx'), [])
+  assert.deepEqual(commentsIn('export const a = <p>/* nor this */</p>\n', 'x.tsx'), [])
+})
+
+test('a real JSX comment beside JSX text is still reported', () => {
+  const found = commentsIn('export const a = <p>// text{/* real */}</p>\n', 'x.tsx')
+  assert.deepEqual(found.map((c) => c.text), ['/* real */'])
 })

@@ -291,7 +291,10 @@ export function pushedPrs(before, after, root = ROOT) {
 
 const LOOKBACK = 30
 
-/** The older of `before` and `after~LOOKBACK` (first-parent), so a cancelled run's merge is re-scanned and a long push is never scanned short. */
+/**
+ * The older of `before` and `after~LOOKBACK` (first-parent), so a cancelled run's merge is re-scanned
+ * and a push longer than LOOKBACK commits still scans all of its own range.
+ */
 export function lookbackBase(before, after, root = ROOT) {
   let back
   try {
