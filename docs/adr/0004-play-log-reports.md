@@ -79,5 +79,6 @@ raw logged id so a caller can join to Chapter 1 content.
 
 ## Known gaps
 
-Data-quality workarounds in the report SQL are tracked as cleanup work in the
-plan (spec 192), not here: see `docs/comment-audit/backend.md` → Excuses.
+Six data-quality workarounds in the report SQL (E1-E6) are listed, with their fixes, in
+`docs/comment-audit/backend.md` → Excuses, which is their record of truth. Their cleanup is proposed as
+spec 192 in plot PR #1781; until that merges, the audit table is the only place they live.

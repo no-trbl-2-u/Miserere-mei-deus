@@ -41,7 +41,7 @@ never caught.
 
 ## Excuses → cleanup work
 
-Each papers over a data or design gap. Plotted as spec 192, chunks DQ1a-DQ1d (`plan/192-dq1-report-data-cleanup.md`, plot PR #1781).
+Each papers over a data or design gap. This table is their record of truth. Their cleanup is proposed as spec 192, chunks DQ1a-DQ1d, in plot PR #1781 (`plan/192-dq1-report-data-cleanup.md` once it merges).
 
 | # | Was at | What it excused | Fix |
 |---|---|---|---|
