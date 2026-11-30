@@ -1,10 +1,3 @@
-/**
- * The `run_events` table: one thing that happened in a run per row
- * (`migrations/0007_play_runs.sql`). A batch is stored in one D1 batch, so it
- * lands whole or not at all. Rows map to the contract's shape here and
- * nowhere else.
- */
-
 import type { PlayLogSourceKind, RunEventRow, RunEventsPost } from './contract';
 
 interface RunEventRecord {
@@ -29,7 +22,6 @@ function toRow(record: RunEventRecord): RunEventRow {
     } as RunEventRow;
 }
 
-/** Stores one validated batch; the Worker stamps `received_at`. Returns how many events landed. */
 export async function insertRunEvents(db: D1Database, batch: RunEventsPost, receivedAt: string): Promise<number> {
     const statement = db.prepare(
         'INSERT INTO run_events (received_at, run_id, source, seq, kind, payload_json) VALUES (?, ?, ?, ?, ?, ?)',
@@ -42,7 +34,6 @@ export async function insertRunEvents(db: D1Database, batch: RunEventsPost, rece
     return batch.events.length;
 }
 
-/** Stored events in run then `seq` order; `runId` narrows to one run and `source` to one source (null: every source). */
 export async function listRunEvents(db: D1Database, runId?: string, source: PlayLogSourceKind | null = null): Promise<RunEventRow[]> {
     const { results } = await db
         .prepare('SELECT * FROM run_events WHERE (?1 IS NULL OR run_id = ?1) AND (?2 IS NULL OR source = ?2) ORDER BY run_id, seq, id')

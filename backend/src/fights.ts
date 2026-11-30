@@ -1,8 +1,3 @@
-/**
- * The `fights` table: one ended fight per row (`migrations/0002_play_log.sql`).
- * Rows map to the contract's camelCase shape here and nowhere else.
- */
-
 import type { FightPost, FightRow, PlayLogEvent, PlayLogSourceKind } from './contract';
 
 interface FightRecord {
@@ -53,7 +48,6 @@ function toRow(record: FightRecord): FightRow {
     };
 }
 
-/** Stores one validated fight; the Worker stamps `received_at`. */
 export async function insertFight(
     db: D1Database,
     fight: FightPost,
@@ -93,7 +87,6 @@ export async function insertFight(
     return { id: result.id, receivedAt };
 }
 
-/** Every stored fight, newest first; `enemyId` narrows to one foe and `source` to one source (null: every source). */
 export async function listFights(db: D1Database, enemyId?: string, source: PlayLogSourceKind | null = null): Promise<FightRow[]> {
     const statement = db
         .prepare('SELECT * FROM fights WHERE (?1 IS NULL OR enemy_id = ?1) AND (?2 IS NULL OR source = ?2) ORDER BY id DESC')
