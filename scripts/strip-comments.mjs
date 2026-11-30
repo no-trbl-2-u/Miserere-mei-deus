@@ -44,14 +44,28 @@ export function isDirective(commentText) {
   return DIRECTIVE.test(commentText.trim())
 }
 
+const WS = /^[ \t\r]*$/
+
 const blankLineAt = (text, i) => {
   const nl = text.indexOf('\n', i)
-  return /^[ \t]*$/.test(text.slice(i, nl === -1 ? text.length : nl)) && nl !== -1
+  return nl !== -1 && WS.test(text.slice(i, nl))
+}
+
+// Comments separated only by spaces on one line act as one, so `/* a */ /* b */` alone on a line goes whole.
+function mergeSameLine(text, ranges) {
+  const out = []
+  for (const r of ranges) {
+    const last = out[out.length - 1]
+    if (last && /^[ \t]*$/.test(text.slice(last.end, r.pos))) last.end = r.end
+    else out.push({ pos: r.pos, end: r.end })
+  }
+  return out
 }
 
 // Edits only the text around each comment range, never a whole-file pass, so no string or template changes.
 export function stripComments(text, fileName = 'x.ts') {
-  const ranges = commentRanges(text, fileName).filter((r) => !isDirective(text.slice(r.pos, r.end)))
+  const kept = commentRanges(text, fileName).filter((r) => !isDirective(text.slice(r.pos, r.end)))
+  const ranges = mergeSameLine(text, kept)
   let out = ''
   let at = 0
   for (const r of ranges) {
@@ -59,11 +73,11 @@ export function stripComments(text, fileName = 'x.ts') {
     const lineStart = text.lastIndexOf('\n', r.pos - 1) + 1
     const nl = text.indexOf('\n', r.end)
     const lineEnd = nl === -1 ? text.length : nl
-    const ownLine = lineStart >= at && /^[ \t]*$/.test(text.slice(lineStart, r.pos)) && /^[ \t]*$/.test(text.slice(r.end, lineEnd))
+    const ownLine = lineStart >= at && WS.test(text.slice(lineStart, r.pos)) && WS.test(text.slice(r.end, lineEnd))
     if (ownLine) {
       out += text.slice(at, lineStart)
       at = Math.min(lineEnd + 1, text.length)
-      if ((out === '' || out.endsWith('\n\n')) && blankLineAt(text, at)) at = text.indexOf('\n', at) + 1
+      if ((out === '' || /\n[ \t\r]*\n$/.test(out)) && blankLineAt(text, at)) at = text.indexOf('\n', at) + 1
     } else {
       let start = r.pos
       while (start > at && (text[start - 1] === ' ' || text[start - 1] === '\t')) start--
@@ -72,7 +86,7 @@ export function stripComments(text, fileName = 'x.ts') {
     }
   }
   out += text.slice(at)
-  if (ranges.length && out.endsWith('\n\n')) out = out.replace(/\n+$/, '\n')
+  if (ranges.length) out = out.replace(/(\r?\n)(?:[ \t]*\r?\n)+$/, '$1')
   return out
 }
 

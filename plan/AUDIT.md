@@ -72,7 +72,7 @@
 - detail: MED from the `pass` verdict on #1782 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1782#issuecomment-7294457824). `scripts/strip-comments.mjs:56`: [a2:logic] Blank-line collapse and trailing-space trim run on raw lines, so they rewrite multi-line template literal and string contents.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [x] [process] `0004-play-log-reports.md:83`: Points to spec 192 (plot PR #1781), which is not on main; the six excuses are tracked nowhere else… (PR #1782 review, 2026-11-30) (fixed in the #1782 follow-up PR: regression tests in `scripts/strip-comments.test.mjs` and `scripts/check-comments.test.mjs`)
+### [x] [process] `0004-play-log-reports.md:83`: Points to spec 192 (plot PR #1781), which is not on main; the six excuses are tracked nowhere else… (PR #1782 review, 2026-11-30) (fixed in the #1782 follow-up PR: `docs/adr/0004-play-log-reports.md` and `docs/comment-audit/backend.md` name the audit table as the excuses' record of truth until #1781 merges)
 - category: process
 - impact: 5
 - ease: 5
