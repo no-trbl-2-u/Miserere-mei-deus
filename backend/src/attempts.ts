@@ -1,9 +1,3 @@
-/**
- * The `puzzle_attempts` table: one ended `/devpuzzle` attempt per row
- * (`migrations/0001_puzzle_attempts.sql`). Rows map to the contract's
- * camelCase shape here and nowhere else.
- */
-
 import type { PlayLogSourceKind, PuzzleAttemptMove, PuzzleAttemptPost, PuzzleAttemptRow } from './contract';
 
 interface AttemptRecord {
@@ -40,7 +34,6 @@ function toRow(record: AttemptRecord): PuzzleAttemptRow {
     };
 }
 
-/** Stores one validated attempt; the Worker stamps `received_at`. */
 export async function insertAttempt(
     db: D1Database,
     attempt: PuzzleAttemptPost,
@@ -72,7 +65,6 @@ export async function insertAttempt(
     return { id: result.id, receivedAt };
 }
 
-/** Every stored attempt, newest first; `layoutId` narrows to one layout and `source` to one source (null: every source). */
 export async function listAttempts(db: D1Database, layoutId?: string, source: PlayLogSourceKind | null = null): Promise<PuzzleAttemptRow[]> {
     const statement = db
         .prepare('SELECT * FROM puzzle_attempts WHERE (?1 IS NULL OR layout_id = ?1) AND (?2 IS NULL OR source = ?2) ORDER BY id DESC')

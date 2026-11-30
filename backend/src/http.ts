@@ -12,11 +12,6 @@ export function error(status: number, message: string, reasons?: string[], heade
     return json(body, status, headers);
 }
 
-/**
- * Reads a POST body: a 413 when it is over `maxBytes` (refused before it is
- * parsed, and before it is read when the client declares its length), a 400
- * named `invalid` as the route names a rejected body, when it is not JSON.
- */
 export async function readJsonBody(
     request: Request,
     maxBytes: number,

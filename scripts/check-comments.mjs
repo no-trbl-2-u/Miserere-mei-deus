@@ -17,6 +17,15 @@
 // (a save migration dropping a removed keyword, a test pinning that it stays
 // gone) carries `lexicon-ok` on that line, with the reason.
 //
+// It also runs the comment ratchet (`scripts/comment-ratchet.json`): in each
+// listed tree, a file may hold at most its recorded count of comments (tool
+// directives excluded), a file not listed may hold none, and a count that falls
+// must be locked in with `--ratchet`, so the budget only ever goes down.
+// Decisions belong in docs/adr/; /delete-comments drains a tree.
+//
+//   node scripts/check-comments.mjs --ratchet            # lock in lower counts
+//   node scripts/check-comments.mjs --ratchet-add <dir>  # put a tree under the ratchet
+//
 // Exit codes: 0 clean; 1 findings (file:line: id -> text).
 
 import fs from 'node:fs'
@@ -25,6 +34,7 @@ import { createRequire } from 'node:module'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
 import { loadRegistry } from './check-lexicon.mjs'
+import { commentRanges, isDirective } from './strip-comments.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const require = createRequire(path.join(ROOT, 'axiomancer-mechanics', 'package.json'))
@@ -98,7 +108,90 @@ function* tsFiles(dir) {
   }
 }
 
+export const RATCHET_FILE = path.join(ROOT, 'scripts', 'comment-ratchet.json')
+
+/** Comments in `text` that are not tool directives. */
+export function countComments(text, fileName) {
+  return commentRanges(text, fileName).filter((r) => !isDirective(text.slice(r.pos, r.end))).length
+}
+
+/** Current comment count of every .ts/.tsx file under `dirs`, keyed by repo path. */
+export function ratchetCounts(dirs, root = ROOT) {
+  const counts = {}
+  for (const d of dirs) {
+    const abs = path.join(root, d)
+    if (!fs.existsSync(abs)) continue
+    for (const f of tsFiles(abs)) {
+      const n = countComments(fs.readFileSync(f, 'utf-8'), f)
+      if (n > 0) counts[path.relative(root, f).replaceAll('\\', '/')] = n
+    }
+  }
+  return counts
+}
+
+/** Ratchet findings: counts over budget, and budgets that are now loose. */
+export function ratchetFindings(allowed, counts) {
+  const over = []
+  const loose = []
+  for (const [file, n] of Object.entries(counts)) {
+    const cap = allowed[file] ?? 0
+    if (n > cap) over.push(`${file}: ${n} comment(s), budget ${cap}`)
+  }
+  for (const [file, cap] of Object.entries(allowed)) {
+    const n = counts[file] ?? 0
+    if (n < cap) loose.push(`${file}: ${n} comment(s), budget ${cap}`)
+  }
+  return { over, loose }
+}
+
+function readRatchet() {
+  return JSON.parse(fs.readFileSync(RATCHET_FILE, 'utf-8'))
+}
+
+function writeRatchet(r) {
+  const allowed = Object.fromEntries(Object.entries(r.allowed).sort(([a], [b]) => a.localeCompare(b)))
+  fs.writeFileSync(RATCHET_FILE, JSON.stringify({ ...r, allowed }, null, 2) + '\n')
+}
+
+function runRatchet(argv) {
+  const r = readRatchet()
+  const addAt = argv.indexOf('--ratchet-add')
+  if (addAt !== -1) {
+    const dir = argv[addAt + 1]
+    if (!dir || r.dirs.includes(dir)) throw new Error(`--ratchet-add: give a tree not already listed (${r.dirs.join(', ')})`)
+    r.dirs.push(dir)
+    Object.assign(r.allowed, ratchetCounts([dir]))
+    writeRatchet(r)
+    console.log(`check-comments: ${dir} is under the ratchet`)
+    return true
+  }
+  const counts = ratchetCounts(r.dirs)
+  const { over, loose } = ratchetFindings(r.allowed, counts)
+  if (argv.includes('--ratchet')) {
+    if (over.length) {
+      console.error('check-comments: --ratchet never raises a budget. Over budget:')
+      over.forEach((f) => console.error(`  ${f}`))
+      return false
+    }
+    writeRatchet({ ...r, allowed: counts })
+    console.log(`check-comments: ratchet locked at ${Object.values(counts).reduce((a, b) => a + b, 0)} comment(s)`)
+    return true
+  }
+  if (over.length) {
+    console.error(`check-comments: comments are banned in ${r.dirs.join(', ')} (ratchet). Over budget:`)
+    over.forEach((f) => console.error(`  ${f}`))
+    console.error('\nMake the code say it. A decision goes to docs/adr/ (see /delete-comments).')
+  }
+  if (loose.length) {
+    console.error('check-comments: comment budgets fell; lock them in with `node scripts/check-comments.mjs --ratchet`:')
+    loose.forEach((f) => console.error(`  ${f}`))
+  }
+  return over.length === 0 && loose.length === 0
+}
+
 function main() {
+  const argv = process.argv.slice(2)
+  if (argv.some((a) => a.startsWith('--ratchet'))) process.exit(runRatchet(argv) ? 0 : 1)
   const rows = guardRows()
   const fileArgs = process.argv.slice(2).filter((a) => !a.startsWith('--'))
   const targets = fileArgs.length
@@ -120,6 +213,7 @@ function main() {
     console.error(`that must name a deleted thing carries 'lexicon-ok' with the reason.`)
     process.exit(1)
   }
+  if (!fileArgs.length && !runRatchet(argv)) process.exit(1)
   console.log(`check-comments: ${targets.length} file(s) clean`)
 }
 
