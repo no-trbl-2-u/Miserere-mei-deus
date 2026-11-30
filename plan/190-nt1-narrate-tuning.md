@@ -39,7 +39,7 @@
 
 ### Decisions made upfront (do not ask)
 
-- `D?skill-tuning-staged` (proposed): text a tuning round proposes for a skill or a drafting procedure is staged as a proposal file and adopted only by T's word; a round keeps a candidate only when it scores strictly higher on held-out verdicts; a judge below its agreement floor proposes nothing.
+- `D199` (proposed): text a tuning round proposes for a skill or a drafting procedure is staged as a proposal file and adopted only by T's word; a round keeps a candidate only when it scores strictly higher on held-out verdicts; a judge below its agreement floor proposes nothing.
 - The round edits no file under `axiomancer-mechanics/` or `axiomancer-mobile/`.
 - The report is a measurement, not a gated baseline (D57). No CI gate reads it.
 - The Python engine, if T picks it, is a dev tool only: nothing in `npm test`, the app or the build depends on it.
