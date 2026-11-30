@@ -584,7 +584,7 @@ describe('selectExplorationViewModel: drawer copy', () => {
         const store = createAppStore({ adapter: createMemoryAdapter(), overrides: { world: bwWorld() } });
         const vm = selectExplorationViewModel(store.getState());
 
-        expect(vm.drawerCopy.emptyMessage).toBe('walk the roads from where you stand — choose a glowing node, or tap a trodden one to walk back.');
+        expect(vm.drawerCopy.emptyMessage).toBe('walk the roads from where you stand — choose a glowing node, or a trodden one to walk back.');
         // CRITIQUE pass 8 MED drain: section title + LEAGUES column
         // label are presenter-sourced, not view-layer literals.
         expect(vm.drawerCopy.title).toBe('✠ WHITHER, PILGRIM?');

@@ -72,7 +72,7 @@ describe('/quest - offer', () => {
         expect(screen.queryByText('0 of 1')).toBeNull();
         expect(screen.queryByText('0/1')).toBeNull();
         expect(screen.getByText('+40 XP')).toBeTruthy();
-        expect(screen.getByText('+10 shillings')).toBeTruthy();
+        expect(screen.getByText('+10 SHILLINGS')).toBeTruthy();
         expect(screen.queryByTestId('quest-card-underway')).toBeNull();
         expect(screen.getByTestId('quest-accept-button')).toBeTruthy();
         expect(screen.getByTestId('quest-leave-button')).toBeTruthy();
@@ -133,7 +133,7 @@ describe('/quest - turn-in', () => {
         // The ledger of what was paid, and the next offer, on the same screen.
         expect(screen.getByTestId('quest-paid')).toBeTruthy();
         const line = screen.getByTestId('quest-paid').props.children;
-        expect(Array.isArray(line) ? line.join('') : line).toBe('+40 XP · +10 shillings');
+        expect(Array.isArray(line) ? line.join('') : line).toBe('+40 XP · +10 SHILLINGS');
         expect(screen.getByTestId('quest-offer')).toBeTruthy();
         expect(screen.queryByTestId('quest-card-pay-lit')).toBeNull();
         expect(screen.getByText('Thin the Quay')).toBeTruthy();

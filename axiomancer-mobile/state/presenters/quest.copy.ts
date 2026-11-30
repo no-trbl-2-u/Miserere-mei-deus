@@ -25,7 +25,7 @@ export function questPaidLine(parts: readonly string[]): string {
 }
 
 export function questShillingsLine(amount: number): string {
-    return `+${amount} shillings`;
+    return `+${amount} SHILLINGS`;
 }
 
 export function questCardPickLine(count: number): string {
