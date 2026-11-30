@@ -58,6 +58,34 @@
 
 ## Pending
 
+### [ ] [finding] `strip-comments.mjs:62`: On CRLF files `ownLine` and `blankLineAt` fail on the trailing `\r`, so every comment-only line… (PR #1783 review, 2026-11-30)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1783 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1783#issuecomment-7294675861). `scripts/strip-comments.mjs:62`: [a1:logic][a1:seams][control] On CRLF files `ownLine` and `blankLineAt` fail on the trailing `\r`, so every comment-only line leaves a blank line behind (`x\r\n// c\r\ny\r\n` gives `x\r\n\r\ny\r\n`); two comments sharing one own line do the same.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `AUDIT.md:75`: The tick note on the ADR 0004 row cites regression tests, but that row was fixed by a docs edit… (PR #1783 review, 2026-11-30)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1783 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1783#issuecomment-7294675861). `plan/AUDIT.md:75`: [control] The tick note on the ADR 0004 row cites regression tests, but that row was fixed by a docs edit that no test covers.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `strip-comments.test.mjs:51`: The anchored `DIRECTIVE` regex is tested only for the prose-is-stripped case; `lexicon-ok`… (PR #1783 review, 2026-11-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1783 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1783#issuecomment-7294675861). `scripts/strip-comments.test.mjs:51`: [tests] The anchored `DIRECTIVE` regex is tested only for the prose-is-stripped case; `lexicon-ok` mid-comment and the kept directive forms are unpinned.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `strip-comments.test.mjs:31`: The rewritten own-line/trailing edit has no test for a comment at file start, a last-line comment… (PR #1783 review, 2026-11-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1783 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1783#issuecomment-7294675861). `scripts/strip-comments.test.mjs:31`: [tests] The rewritten own-line/trailing edit has no test for a comment at file start, a last-line comment with no trailing newline, two comments on one line, or CRLF.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [finding] `strip-comments.mjs:29`: JSX text starting with `//` or `/*` is read as a comment; `<p>// x</p>` strips to `<p>`, breaking… (PR #1782 review, 2026-11-30) (fixed in the #1782 follow-up PR: regression tests in `scripts/strip-comments.test.mjs` and `scripts/check-comments.test.mjs`)
 - category: finding
 - impact: 5
