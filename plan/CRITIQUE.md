@@ -1087,15 +1087,6 @@
 - next: T's call with Chapter 1's real foes (enemy sessions 1-2, B2): fewer XP on the Breakwater's placeholder
   fights, a later door level, or the curve. Then drop bc-15 from the set.
 
-### [LOW] /village — the Anvil says its name twice ("THE ANVIL" label over a "THE ANVIL" row), and it is the one counter whose copy is typed into the screen
-- pass: 110 (commit c8b1e1a8)
-- viewport: mobile (375x812) and desktop (1280x800)
-- category: voice
-- observation: every other counter pairs a section label with a different row name ("A BED FOR THE NIGHT" over REST, "THE CARD SHOP" over the cards). The Anvil prints "THE ANVIL" as its label and again as its row name, so the text reads "THE ANVIL / THE ANVIL / HONE, TEMPER, SWAP A DIE, UPGRADE A CARD". It is also the one counter whose label, line and price copy sit as literals in the component rather than in `village.copy.ts` (the package rule: no hardcoded player-facing copy in components). At both viewports it sits under the fold, and at 1280 only its bare label peeks above the exit bar.
-- evidence: `.critique-artifacts/mobile/07-village.txt` ("THE ANVIL" twice); `desktop/07-village.png` (label alone above TAKE THE ROAD); `axiomancer-mobile/app/village/index.tsx` the `vm.anvil` block (`THE ANVIL` at the section label and the row name, "hone, temper, swap a die, upgrade a card", `FROM ... SHILLINGS`) against `state/presenters/village.copy.ts` (`VILLAGE_CARD_SHOP_LABEL`, `VILLAGE_REST_LINE`).
-- suggested fix: move the Anvil's label, line and price string into `village.copy.ts` (a `VILLAGE_ANVIL_LABEL` in the "A BED FOR THE NIGHT" register, e.g. "THE SMITH", over the THE ANVIL row), so the label and the row say different things; presentation only, pinned in the village screen test.
-- source: critique:drive (unattended)
-
 ### [LOW] /village — at full VITAE the rest counter says it is full twice, once in the row and again in the refusal line under it
 - pass: 110 (commit c8b1e1a8)
 - viewport: mobile (375x812) and desktop (1280x800)
@@ -1416,6 +1407,16 @@
 - source: loop
 
 ## Done
+
+### [x] [LOW] /village — the Anvil says its name twice ("THE ANVIL" label over a "THE ANVIL" row), and it is the one counter whose copy is typed into the screen
+- pass: 110 (commit c8b1e1a8)
+- viewport: mobile (375x812) and desktop (1280x800)
+- category: voice
+- observation: every other counter pairs a section label with a different row name ("A BED FOR THE NIGHT" over REST, "THE CARD SHOP" over the cards). The Anvil prints "THE ANVIL" as its label and again as its row name, so the text reads "THE ANVIL / THE ANVIL / HONE, TEMPER, SWAP A DIE, UPGRADE A CARD". It is also the one counter whose label, line and price copy sit as literals in the component rather than in `village.copy.ts` (the package rule: no hardcoded player-facing copy in components). At both viewports it sits under the fold, and at 1280 only its bare label peeks above the exit bar.
+- evidence: `.critique-artifacts/mobile/07-village.txt` ("THE ANVIL" twice); `desktop/07-village.png` (label alone above TAKE THE ROAD); `axiomancer-mobile/app/village/index.tsx` the `vm.anvil` block (`THE ANVIL` at the section label and the row name, "hone, temper, swap a die, upgrade a card", `FROM ... SHILLINGS`) against `state/presenters/village.copy.ts` (`VILLAGE_CARD_SHOP_LABEL`, `VILLAGE_REST_LINE`).
+- suggested fix: move the Anvil's label, line and price string into `village.copy.ts` (a `VILLAGE_ANVIL_LABEL` in the "A BED FOR THE NIGHT" register, e.g. "THE SMITH", over the THE ANVIL row), so the label and the row say different things; presentation only, pinned in the village screen test.
+- closed 2026-11-30 (stale on main): the hub has no label-over-row pair now; the Anvil is one `KeeperButton` labelled `VILLAGE_HUB_SMITH_LABEL` (`BLACKSMITH`, in `village.copy.ts`), so the repeat and the typed copy are gone.
+- source: critique:drive (unattended)
 
 ### [x] [LOW] satchel / mobile — at 375 wide the filter tabs clip their own labels: PHIALS reads "HIALS" and SEALED reads "EALED" under the frame's corner filigree
 - pass: 119 (commit 4ab7d18d)
