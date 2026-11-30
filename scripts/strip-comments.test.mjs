@@ -29,3 +29,23 @@ test('blank runs left behind collapse to one', () => {
 test('JSX comments go too', () => {
   assert.equal(stripComments('const a = <View>{/* x */}</View>\n', 'x.tsx'), 'const a = <View>{}</View>\n')
 })
+
+test('JSX text that looks like a comment is left alone', () => {
+  const t = 'export const a = <p>// not a comment</p>;\n'
+  assert.equal(stripComments(t, 'x.tsx'), t)
+})
+
+test('a template literal keeps its blank lines and trailing spaces', () => {
+  const t = 'const s = `a   \n\n\n\nb`;\n'
+  assert.equal(stripComments(t), t)
+  assert.equal(stripComments('// c\nconst s = `a   \n\n\nb`;\n'), 'const s = `a   \n\n\nb`;\n')
+})
+
+test('a file with no comments is returned unchanged, blank lines and all', () => {
+  const t = 'const a = 1\n\n\nconst b = 2   \n'
+  assert.equal(stripComments(t), t)
+})
+
+test('prose that mentions a directive word is still a comment', () => {
+  assert.equal(stripComments('// see the c8 ignore rules\nconst a = 1\n'), 'const a = 1\n')
+})
