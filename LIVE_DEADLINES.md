@@ -1,13 +1,13 @@
 # Live deadlines — the queue
 
-> Generated 2026-11-29 by `node scripts/deadlines.mjs --write` from `plan/deadlines.md` (the whole plan) and the
+> Generated 2026-11-30 by `node scripts/deadlines.mjs --write` from `plan/deadlines.md` (the whole plan) and the
 > build plan. Do not edit by hand: change `plan/deadlines.md`. An act has no date of its own: it serves a
 > milestone, and the queue's order is its priority. The forecast assumes 10 h a week.
 
 ## Milestones
 
-- **2026-11-30** — Mon, Nov 30 (tomorrow): 29 acts open (11.5 h), 11.5 h queued up to it, 1.4 h available: over by 10.1 h; at this pace the queue reaches it Tue, Dec 8.
-- **2026-12-26** — Sat, Dec 26 (in 27 days): 25 acts open (31.5 h), 43 h queued up to it, 38.6 h available: over by 4.4 h; at this pace the queue reaches it Wed, Dec 30.
+- **2026-11-30** — Mon, Nov 30 (today): 29 acts open (11.5 h), 11.5 h queued up to it, 0 h available: over by 11.5 h; at this pace the queue reaches it Wed, Dec 9.
+- **2026-12-26** — Sat, Dec 26 (in 26 days): 25 acts open (31.5 h), 43 h queued up to it, 37.1 h available: over by 5.9 h; at this pace the queue reaches it Thu, Dec 31.
 
 ## This week (10 h)
 

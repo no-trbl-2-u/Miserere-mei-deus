@@ -1050,15 +1050,6 @@
 - suggested fix: give these two faces more width, or print a long keyword as its glyph or a shorter form on a face under 90px; pin the fit in the quest and shop tests at the real widths.
 - source: review on #1717
 
-### [LOW] combat preview — a `phases` foe's threat rows open to repeat the move name already in the header, and an unbeaten DANGER row opens to nothing
-- pass: 113 (commit 594a0d81)
-- viewport: mobile (375x812) and desktop (1280x800)
-- category: comprehension
-- observation: on the Float-Eye preview, the first row is open by default. Under "PHASE 1 · ATTACK · LONG LOOK" its body says only "Long Look". Every row keeps its chevron and "tap to read this phase" hint, but once the EN1 telegraph drops the numbers (A4), a `phases` move has nothing more to read. The unbeaten DANGER row (A5) expands to an empty body. So the accordion promises detail it no longer has, and the open first row costs a line of the fold on a screen whose ENTER COMBAT button is already below it at both sizes.
-- evidence: `.critique-artifacts/mobile/03-combat.png` and `desktop/03-combat.png` (row 1 body "Long Look"); `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:799-833` (the `p.enemyMove` branch renders `moveName` or `null`).
-- suggested fix: for an `enemyMove` row, drop the chevron, the open state and the hint, and render it as a static header, keeping the branch and deck-foe rows as accordions. Pin it in `combat-encounter.screen.test.tsx`. Presentation only, no new copy.
-- source: critique:drive (unattended)
-
 ### [LOW] satchel — the purse prints "⚜ 75", a currency mark no other screen uses, and the PURSE and BURDEN · STONE labels are typed into the screen
 - pass: 112 (commit 0f0727a8)
 - viewport: mobile (375x812) and desktop (1280x800)
@@ -1416,6 +1407,16 @@
 - source: loop
 
 ## Done
+
+### [x] [LOW] combat preview — a `phases` foe's threat rows open to repeat the move name already in the header, and an unbeaten DANGER row opens to nothing
+- pass: 113 (commit 594a0d81)
+- viewport: mobile (375x812) and desktop (1280x800)
+- category: comprehension
+- observation: on the Float-Eye preview, the first row is open by default. Under "PHASE 1 · ATTACK · LONG LOOK" its body says only "Long Look". Every row keeps its chevron and "tap to read this phase" hint, but once the EN1 telegraph drops the numbers (A4), a `phases` move has nothing more to read. The unbeaten DANGER row (A5) expands to an empty body. So the accordion promises detail it no longer has, and the open first row costs a line of the fold on a screen whose ENTER COMBAT button is already below it at both sizes.
+- evidence: `.critique-artifacts/mobile/03-combat.png` and `desktop/03-combat.png` (row 1 body "Long Look"); `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:799-833` (the `p.enemyMove` branch renders `moveName` or `null`).
+- suggested fix: for an `enemyMove` row, drop the chevron, the open state and the hint, and render it as a static header, keeping the branch and deck-foe rows as accordions. Pin it in `combat-encounter.screen.test.tsx`. Presentation only, no new copy.
+- source: critique:drive (unattended)
+- closed 2026-11-30 (stale on main): no file under `axiomancer-mobile` carries the "tap to read this phase" hint or a phase-row accordion now; the combat preview the row describes is gone, so there is nothing to change.
 
 ### [x] [LOW] /village — the Anvil says its name twice ("THE ANVIL" label over a "THE ANVIL" row), and it is the one counter whose copy is typed into the screen
 - pass: 110 (commit c8b1e1a8)
