@@ -6,7 +6,7 @@
 
 ## Milestones
 
-- **2026-11-30** — Mon, Nov 30 (today): 31 acts open (11.5 h), 11.5 h queued up to it, 0 h available: over by 11.5 h; at this pace the queue reaches it Wed, Dec 9.
+- **2026-11-30** — Mon, Nov 30 (today): 33 acts open (11.5 h), 11.5 h queued up to it, 0 h available: over by 11.5 h; at this pace the queue reaches it Wed, Dec 9.
 - **2026-12-26** — Sat, Dec 26 (in 26 days): 25 acts open (31.5 h), 43 h queued up to it, 37.1 h available: over by 5.9 h; at this pace the queue reaches it Thu, Dec 31.
 
 ## This week (10 h)
@@ -33,6 +33,8 @@
 - Labyrinth re-theme (owner-led) (from the build plan) — the loop still owes 134.5
 - T picks the engine (attended) (from the build plan) — the loop still owes 190.3, 190.4
 - T rules on the first proposal (attended) (from the build plan) — the loop still owes 190.6
+- The card judge, one family held out at a time (from the build plan) — the loop still owes 191.1
+- T rules on the first proposal (attended) (from the build plan) — the loop still owes 191.4
 - Demo: an Act 1 clear ending at the Act Boss (2 h) — the loop still owes UP1h
 
 ## No hours stated
@@ -57,8 +59,10 @@
 - T looks at the feature map (attended)
 - T picks the engine (attended)
 - T rules on the first proposal (attended)
+- The card judge, one family held out at a time
+- T rules on the first proposal (attended)
 - Plot how a foe's attack is shown on screen: hide all the UI except the animated foe, make the screen look l...
 
-From the build plan (Held chunks no Item names): The site goes up, and T's first verdict (attended); Combat SVG rasterisation: T's Android measurement and the gate call (attended); Set bonuses (attended); The loop back on (attended); Card-creator workflow (owner-led); Card sessions (owner-led); Enemy revamp: Chapters 2-4 and the Act Boss (owner-led); Dev menu revamp (owner-led); Deck tab UI revamp (owner-led); Card art revamp (owner-led); Labyrinth re-theme (owner-led); T picks node plates (owner-led); T rotates both tokens (attended); T reads the human-versus-sim comparison (attended); T checks the play log on a preview APK (attended); T proves the vault's conflict test (attended); T looks at the feature map (attended); T picks the engine (attended); T rules on the first proposal (attended).
+From the build plan (Held chunks no Item names): The site goes up, and T's first verdict (attended); Combat SVG rasterisation: T's Android measurement and the gate call (attended); Set bonuses (attended); The loop back on (attended); Card-creator workflow (owner-led); Card sessions (owner-led); Enemy revamp: Chapters 2-4 and the Act Boss (owner-led); Dev menu revamp (owner-led); Deck tab UI revamp (owner-led); Card art revamp (owner-led); Labyrinth re-theme (owner-led); T picks node plates (owner-led); T rotates both tokens (attended); T reads the human-versus-sim comparison (attended); T checks the play log on a preview APK (attended); T proves the vault's conflict test (attended); T looks at the feature map (attended); T picks the engine (attended); T rules on the first proposal (attended); The card judge, one family held out at a time; T rules on the first proposal (attended).
 
 Open acts only a hand can tick: 26.
