@@ -58,6 +58,13 @@
 
 ## Pending
 
+### [ ] [tests] `pr-file-meds.test.mjs:396`: The unknown-before branches are untested: a well-formed sha missing from the repo (`isCommit`… (PR #1780 review, 2026-11-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1780 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1780#issuecomment-7294610479). `scripts/pr-file-meds.test.mjs:396`: [tests] The unknown-before branches are untested: a well-formed sha missing from the repo (`isCommit` guard) and a real commit unrelated to after~30 (the `--is-ancestor` catch, a force-push) are never passed, so inverting either would still pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [finding] `strip-comments.mjs:62`: On CRLF files `ownLine` and `blankLineAt` fail on the trailing `\r`, so every comment-only line… (PR #1783 review, 2026-11-30) (fixed in the #1783 follow-up PR: `[ \t\r]` in both checks, same-line comments merged; CRLF and same-line tests in `scripts/strip-comments.test.mjs`)
 - category: finding
 - impact: 5
