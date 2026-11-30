@@ -1,0 +1,54 @@
+# SkillOpt config for one /narrate tuning round (spec 190.4). run_round.py fills split_dir,
+# skill_init and out_root (all in the scratchpad) and passes them as --cfg-options.
+# One epoch, one step: all 13 train pairs in one batch, then the candidate on the 6 held out.
+
+model:
+  backend: claude_code_exec
+  optimizer: sonnet
+  target: sonnet
+  optimizer_backend: claude_chat
+  target_backend: claude_code_exec
+  reasoning_effort: ""
+  rewrite_reasoning_effort: ""
+  claude_code_exec_path: claude
+  claude_code_exec_use_sdk: cli
+  claude_code_exec_effort: ""
+  claude_code_exec_max_thinking_tokens: 0
+  codex_trace_to_optimizer: false
+
+train:
+  num_epochs: 1
+  train_size: 0
+  batch_size: 13
+  accumulation: 1
+  seed: 42
+
+gradient:
+  minibatch_size: 13
+  merge_batch_size: 8
+  analyst_workers: 2
+  max_analyst_rounds: 1
+  failure_only: false
+
+optimizer:
+  learning_rate: 3
+  min_learning_rate: 3
+  lr_scheduler: constant
+  lr_control_mode: fixed
+  skill_update_mode: patch
+  use_slow_update: false
+  use_meta_skill: false
+  use_skill_aware_reflection: false
+
+evaluation:
+  use_gate: true
+  gate_metric: hard
+  sel_env_num: 0
+  test_env_num: 0
+  eval_test: false
+
+env:
+  name: narrate
+  split_mode: split_dir
+  workers: 4
+  exec_timeout: 300
