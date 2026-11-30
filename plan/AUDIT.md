@@ -65,7 +65,7 @@
 - detail: MED from the `pass` verdict on #1768 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1768#issuecomment-7260925217). `axiomancer-mobile/state/presenters/inventory.engine.ts:292`: [control] The three-digit step does nothing for long labels (PHIALS, SEALED): they already sit at 8 for counts of 10 to 99, and `Math.max(9 - 2, 8)` is 8 again at 100 and above, so the wider badge gets no extra room where the row is tightest. The new test pins this.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `InventoryTabs.tsx:43`: A one-pixel step-down may not stop the clip at 375 wide (estimated about 28 px left for a SEALED… (PR #1765 review, 2026-11-29)
+### [x] [finding] `InventoryTabs.tsx:43`: A one-pixel step-down may not stop the clip at 375 wide (estimated about 28 px left for a SEALED… (PR #1765 review, 2026-11-29) — closed 2026-11-30 (same finding as the #1768 row above: the step is an estimate, the floor of 8 is deliberate, and a SEALED count of 10+ is not reachable in Act 1; the render test is PR #1766)
 - category: finding
 - impact: 5
 - ease: 5
