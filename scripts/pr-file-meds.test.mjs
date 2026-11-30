@@ -8,7 +8,7 @@ import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { lintQueue } from './check-plan-queues.mjs'
-import { alreadyFiled, auditRow, categoryOf, fileMeds, fileRows, medRows, mergedPrs, parseFindings, passVerdict, pushedPrs, run } from './pr-file-meds.mjs'
+import { alreadyFiled, auditRow, categoryOf, fileMeds, fileRows, lookbackBase, medRows, mergedPrs, parseFindings, passVerdict, pushedPrs, run } from './pr-file-meds.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const HEAD = '541afb10b6c85bf50d501945bb5f748f6c505478'
@@ -369,6 +369,34 @@ describe('pushedPrs reads the push range from a real repository', () => {
       assert.deepEqual(pushedPrs(undefined, after, dir), [13])
       assert.deepEqual(pushedPrs('0'.repeat(40), after, dir), [13])
       assert.deepEqual(pushedPrs('f'.repeat(40), after, dir), [13])
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true })
+    }
+  })
+})
+
+describe('lookbackBase takes the older of before and after~30', () => {
+  const git = (args, cwd) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+  const commit = (cwd, msg) => {
+    git(['-c', 'user.name=t', '-c', 'user.email=t@e', 'commit', '-q', '--allow-empty', '-m', msg], cwd)
+    return git(['rev-parse', 'HEAD'], cwd)
+  }
+
+  it('keeps a before older than the window, widens a short push to the window, and falls back on a short history', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lookback-base-'))
+    try {
+      git(['init', '-q', '-b', 'main'], dir)
+      const shas = []
+      for (let i = 0; i < 40; i++) shas.push(commit(dir, `c${i}`))
+      const after = shas[39]
+      const window = shas[9]
+      assert.equal(lookbackBase(shas[2], after, dir), shas[2], 'a push of more than 30 commits keeps its own before')
+      assert.equal(lookbackBase(shas[35], after, dir), window, 'a short push is widened to after~30')
+      assert.equal(lookbackBase(window, after, dir), window)
+      assert.equal(lookbackBase(undefined, after, dir), window)
+      assert.equal(lookbackBase('0'.repeat(40), after, dir), window)
+      assert.equal(lookbackBase('f'.repeat(40), after, dir), window)
+      assert.equal(lookbackBase(shas[35], shas[5], dir), shas[35], 'a history shorter than the window falls back to before')
     } finally {
       fs.rmSync(dir, { recursive: true, force: true })
     }
