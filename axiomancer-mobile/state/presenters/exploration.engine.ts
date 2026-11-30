@@ -610,7 +610,7 @@ export const MAP_GESTURE_LINE: Readonly<Record<MapPointer, string>> = Object.fre
 });
 
 const DRAWER_COPY = {
-    emptyMessage: 'walk the roads from where you stand — choose a glowing node, or tap a trodden one to walk back.',
+    emptyMessage: 'walk the roads from where you stand — choose a glowing node, or a trodden one to walk back.',
     title: '✠ WHITHER, PILGRIM?',
     leaguesLabel: 'LEAGUES',
 } as const;

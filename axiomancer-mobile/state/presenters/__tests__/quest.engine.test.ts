@@ -217,7 +217,7 @@ describe('questRewardLine', () => {
     it('words each reward kind, and says nothing for the legacy string rewards', () => {
         const line = (r: Reward) => questRewardLine(r);
         expect(line({ kind: 'experience', amount: 5 })).toBe('+5 XP');
-        expect(line({ kind: 'currency', amount: 7 })).toBe('+7 shillings');
+        expect(line({ kind: 'currency', amount: 7 })).toBe('+7 SHILLINGS');
         expect(line({ kind: 'card-pick', count: 3 })).toBe('A pick of 3 cards');
         expect(line({ kind: 'card-pick', count: 1 })).toBe('A card of your choosing');
         expect(line({ kind: 'card', cardId: 'grey-ward' })).toMatch(/^The card /);

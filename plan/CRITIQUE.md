@@ -1059,24 +1059,6 @@
 - suggested fix: move the purse label, its figure line ("75 SHILLINGS") and the burden label into the inventory presenter's copy, render them as given, and pin the purse line in the inventory screen test; copy only, no rule change.
 - source: critique:drive (unattended)
 
-### [LOW] exploration / desktop — the hub's footer line still says "tap a trodden one to walk back" to a mouse player, in the same sentence that says "choose a glowing node"
-- pass: 111 (commit 3a8c0821)
-- viewport: desktop (1280x800), also mobile
-- category: voice
-- observation: WR1a's new walk-back clause reintroduced the touch verb the pointer-neutral sweep (pass 92 row, c6daa798) removed from this very drawer line. One sentence now uses "choose" for one node and "tap" for the other, and on desktop there is nothing to tap.
-- evidence: `.critique-artifacts/desktop/11-late-game-hub.png` (footer); `axiomancer-mobile/state/presenters/exploration.engine.ts:605`; pinned in `state/e2e/exploration.engine.test.ts:587`.
-- suggested fix: "choose a glowing node, or a trodden one to walk back." in the presenter and its test; copy only.
-- source: critique:drive (unattended)
-
-### [LOW] /quest — THE PAY prints "+40 XP" over "+10 shillings", so two lines of one ledger use two cases, where the cache, village and forge spell the unit "SHILLINGS"
-- pass: 111 (commit 3a8c0821)
-- viewport: mobile (375x812) and desktop (1280x800)
-- category: visual
-- observation: the quest's pay lines sit in one mono column; the XP line is upper case and the shillings line lower case. Every other price or reward on the road (cache chips "+6 SHILLINGS", stall and rest "6 SHILLINGS", the forge) reads upper case since the pass 84 shilling sweep.
-- evidence: `.critique-artifacts/mobile/14-quest.png`; `axiomancer-mobile/state/presenters/quest.copy.ts:46` returns `+${amount} shillings`.
-- suggested fix: return `+${amount} SHILLINGS` in `quest.copy.ts` and pin it in the quest presenter test; copy only.
-- source: critique:drive (unattended)
-
 ### [MED] balance / Act 1 ledger — the rebuilt Breakwater's 19 fights make the Beacon Crags door free on a full clear (BW1b, 2026-10-29)
 - source: phase BW1b, `axiomancer-mechanics/src/Game/act1-progression.test.ts`.
 - detail: the new Breakwater stages 15 fights, 3 elites and the sea keep's boss (19, against 6 on the old map), so
@@ -1407,6 +1389,24 @@
 - source: loop
 
 ## Done
+
+### [x] [LOW] /quest — THE PAY prints "+40 XP" over "+10 shillings", so two lines of one ledger use two cases, where the cache, village and forge spell the unit "SHILLINGS" — RESOLVED 2026-11-30 (branch loop/iterate-copy-case-footer: questShillingsLine returns "+N SHILLINGS"; pinned in quest.engine.test.ts and quest.screen.test.tsx)
+- pass: 111 (commit 3a8c0821)
+- viewport: mobile (375x812) and desktop (1280x800)
+- category: visual
+- observation: the quest's pay lines sit in one mono column; the XP line is upper case and the shillings line lower case. Every other price or reward on the road (cache chips "+6 SHILLINGS", stall and rest "6 SHILLINGS", the forge) reads upper case since the pass 84 shilling sweep.
+- evidence: `.critique-artifacts/mobile/14-quest.png`; `axiomancer-mobile/state/presenters/quest.copy.ts:46` returns `+${amount} shillings`.
+- suggested fix: return `+${amount} SHILLINGS` in `quest.copy.ts` and pin it in the quest presenter test; copy only.
+- source: critique:drive (unattended)
+
+### [x] [LOW] exploration / desktop — the hub's footer line still says "tap a trodden one to walk back" to a mouse player, in the same sentence that says "choose a glowing node" — RESOLVED 2026-11-30 (branch loop/iterate-copy-case-footer: the drawer line reads "choose a glowing node, or a trodden one to walk back."; pinned in exploration.engine.test.ts)
+- pass: 111 (commit 3a8c0821)
+- viewport: desktop (1280x800), also mobile
+- category: voice
+- observation: WR1a's new walk-back clause reintroduced the touch verb the pointer-neutral sweep (pass 92 row, c6daa798) removed from this very drawer line. One sentence now uses "choose" for one node and "tap" for the other, and on desktop there is nothing to tap.
+- evidence: `.critique-artifacts/desktop/11-late-game-hub.png` (footer); `axiomancer-mobile/state/presenters/exploration.engine.ts:605`; pinned in `state/e2e/exploration.engine.test.ts:587`.
+- suggested fix: "choose a glowing node, or a trodden one to walk back." in the presenter and its test; copy only.
+- source: critique:drive (unattended)
 
 ### [x] [LOW] combat preview — a `phases` foe's threat rows open to repeat the move name already in the header, and an unbeaten DANGER row opens to nothing
 - pass: 113 (commit 594a0d81)
