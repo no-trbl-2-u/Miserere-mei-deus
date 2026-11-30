@@ -291,11 +291,22 @@ export function pushedPrs(before, after, root = ROOT) {
 
 const LOOKBACK = 30
 
-/** The older of `before` and `after~LOOKBACK` (first-parent), so a cancelled run's merge is re-scanned. */
-function lookbackBase(before, after) {
+/**
+ * The older of `before` and `after~LOOKBACK` (first-parent), so a cancelled run's merge is re-scanned
+ * and a push longer than LOOKBACK commits still scans all of its own range.
+ */
+export function lookbackBase(before, after, root = ROOT) {
+  let back
   try {
-    const back = git(['rev-parse', '--verify', '--quiet', `${after}~${LOOKBACK}`], ROOT).trim()
-    return back || before
+    back = git(['rev-parse', '--verify', '--quiet', `${after}~${LOOKBACK}`], root).trim()
+  } catch {
+    return before
+  }
+  if (!back) return before
+  if (!before || /^0+$/.test(before) || !isCommit(before, root)) return back
+  try {
+    git(['merge-base', '--is-ancestor', back, before], root)
+    return back
   } catch {
     return before
   }

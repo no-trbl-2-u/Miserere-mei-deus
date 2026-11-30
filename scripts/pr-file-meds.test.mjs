@@ -8,7 +8,7 @@ import { describe, it } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { lintQueue } from './check-plan-queues.mjs'
-import { alreadyFiled, auditRow, categoryOf, fileMeds, fileRows, medRows, mergedPrs, parseFindings, passVerdict, pushedPrs, run } from './pr-file-meds.mjs'
+import { alreadyFiled, auditRow, categoryOf, fileMeds, fileRows, medRows, mergedPrs, parseFindings, passVerdict, lookbackBase, pushedPrs, run } from './pr-file-meds.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const HEAD = '541afb10b6c85bf50d501945bb5f748f6c505478'
@@ -369,6 +369,33 @@ describe('pushedPrs reads the push range from a real repository', () => {
       assert.deepEqual(pushedPrs(undefined, after, dir), [13])
       assert.deepEqual(pushedPrs('0'.repeat(40), after, dir), [13])
       assert.deepEqual(pushedPrs('f'.repeat(40), after, dir), [13])
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true })
+    }
+  })
+})
+
+describe('lookbackBase takes the older of before and after~30', () => {
+  const git = (args, cwd) => execFileSync('git', args, { cwd, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] }).trim()
+  const commit = (cwd, msg) => {
+    git(['-c', 'user.name=t', '-c', 'user.email=t@e', 'commit', '-q', '--allow-empty', '-m', msg], cwd)
+    return git(['rev-parse', 'HEAD'], cwd)
+  }
+
+  it('keeps a before older than 30 commits back, uses after~30 for a near before, and handles a missing before', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lookback-'))
+    try {
+      git(['init', '-q', '-b', 'main'], dir)
+      const shas = []
+      for (let i = 0; i < 45; i++) shas.push(commit(dir, i === 2 ? 'Merge pull request #7 from a/b' : `c${i}`))
+      const after = shas[44]
+      const back = shas[14]
+      assert.equal(lookbackBase(shas[5], after, dir), shas[5])
+      assert.equal(lookbackBase(shas[40], after, dir), back)
+      assert.equal(lookbackBase(undefined, after, dir), back)
+      assert.equal(lookbackBase('0'.repeat(40), after, dir), back)
+      assert.equal(lookbackBase(shas[0], shas[10], dir), shas[0])
+      assert.deepEqual(pushedPrs(lookbackBase(shas[1], after, dir), after, dir), [7])
     } finally {
       fs.rmSync(dir, { recursive: true, force: true })
     }
