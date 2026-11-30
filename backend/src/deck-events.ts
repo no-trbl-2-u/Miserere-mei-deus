@@ -1,9 +1,3 @@
-/**
- * The `deck_events` table: one change to a run's deck per row
- * (`migrations/0002_play_log.sql`). Rows map to the contract's camelCase
- * shape here and nowhere else.
- */
-
 import type { DeckEventPost, DeckEventRow, PlayLogSourceKind } from './contract';
 
 interface DeckEventRecord {
@@ -40,7 +34,6 @@ function toRow(record: DeckEventRecord): DeckEventRow {
     };
 }
 
-/** Stores one validated deck change; the Worker stamps `received_at`. */
 export async function insertDeckEvent(
     db: D1Database,
     deckEvent: DeckEventPost,
@@ -72,7 +65,6 @@ export async function insertDeckEvent(
     return { id: result.id, receivedAt };
 }
 
-/** Every stored deck change, newest first; `cardId` narrows to one card picked or removed and `source` to one source (null: every source). */
 export async function listDeckEvents(db: D1Database, cardId?: string, source: PlayLogSourceKind | null = null): Promise<DeckEventRow[]> {
     const statement = db
         .prepare('SELECT * FROM deck_events WHERE (?1 IS NULL OR card_id = ?1) AND (?2 IS NULL OR source = ?2) ORDER BY id DESC')

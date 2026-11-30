@@ -1,32 +1,15 @@
-/**
- * The ballot-verdict contract (phase BV1a): one verdict as a ballot page
- * submits it and the Worker stores and returns it. Only the ballot pages and
- * this Worker speak it, so it lives here rather than in the engine.
- *
- * The API is versioned under `/v1/`; a breaking change is a new path.
- */
-
 export const BALLOT_VERDICTS_PATH = '/v1/ballot-verdicts';
 
 export const BALLOT_LIMITS = {
-    /** The whole POST body, a 413 over it. */
     bodyBytes: 64 * 1024,
-    /** The Generate text, in UTF-8 bytes. */
     verdictTextBytes: 32 * 1024,
     client: 500,
 } as const;
 
-/** A ballot's id, e.g. `elementalist-2026-10-22`. */
 export const BALLOT_ID_PATTERN = /^[a-z0-9-]{3,64}$/;
-/** A candidate card on a ballot, e.g. `P-01a`. */
 export const BALLOT_CANDIDATE_PATTERN = /^[A-Z]-\d{2}[a-z]$/;
-/** A slot on a ballot, e.g. `P-01`; the keys of `notes`. */
 export const BALLOT_SLOT_PATTERN = /^[A-Z]-\d{2}$/;
 
-/**
- * A row's standing (phase BV2a): `draft` is a Save, progress only; `final` is
- * a Submit. The verdict in force is the newest `final` row for a ballot.
- */
 export const BALLOT_STATUSES = ['draft', 'final'] as const;
 export type BallotVerdictStatus = (typeof BALLOT_STATUSES)[number];
 
@@ -36,16 +19,11 @@ export function isBallotVerdictStatus(value: unknown): value is BallotVerdictSta
 
 export interface BallotVerdictPost {
     ballotId: string;
-    /** The ballot's Generate text, verbatim. */
     verdictText: string;
-    /** The kept candidate ids. */
     kept: string[];
-    /** Slot id to that slot's note. */
     notes: Record<string, string>;
     general: string | null;
-    /** The submitting browser's user agent. */
     client: string | null;
-    /** Optional on the wire, `final` when absent; always set on a stored row. */
     status: BallotVerdictStatus;
 }
 
@@ -72,7 +50,6 @@ function checkOptionalText(value: unknown, field: string, max: number | null, re
     else if (max !== null && value.length > max) reasons.push(`${field}: longer than ${max} characters`);
 }
 
-/** Every problem with a posted verdict, or the verdict with its optional fields made null. */
 export function validateBallotVerdictPost(body: unknown): BallotVerdictValidation {
     if (!isRecord(body)) return { ok: false, reasons: ['body: expected an object'] };
     const reasons: string[] = [];

@@ -10,7 +10,10 @@ import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-import { commentsIn, scanComments, guardRows } from './check-comments.mjs'
+import fs from 'node:fs'
+import os from 'node:os'
+
+import { commentsIn, scanComments, guardRows, countComments, ratchetCounts, ratchetFindings } from './check-comments.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const rows = guardRows()
@@ -57,4 +60,35 @@ test('TSX comments are read too', () => {
 
 test('the guarded trees are clean', () => {
   execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'check-comments.mjs')], { stdio: 'pipe' })
+})
+
+test('the ratchet counts comments but not tool directives', () => {
+  const text = '// a\n/** b */\nconst x = 1 // c\n// eslint-disable-next-line no-x\nconst y = 2 // @ts-expect-error\n'
+  assert.equal(countComments(text, 'x.ts'), 3)
+})
+
+test('the ratchet fails a count over budget and a file with no budget', () => {
+  const { over } = ratchetFindings({ 'a.ts': 2 }, { 'a.ts': 3, 'b.ts': 1 })
+  assert.deepEqual(over, ['a.ts: 3 comment(s), budget 2', 'b.ts: 1 comment(s), budget 0'])
+})
+
+test('the ratchet flags a budget that fell, so it is locked in', () => {
+  const { over, loose } = ratchetFindings({ 'a.ts': 2, 'gone.ts': 1 }, { 'a.ts': 1 })
+  assert.deepEqual(over, [])
+  assert.deepEqual(loose, ['a.ts: 1 comment(s), budget 2', 'gone.ts: 0 comment(s), budget 1'])
+})
+
+test('ratchetCounts lists only files that hold a comment', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'ratchet-'))
+  fs.mkdirSync(path.join(root, 'src'))
+  fs.writeFileSync(path.join(root, 'src', 'a.ts'), '// one\nconst a = 1\n')
+  fs.writeFileSync(path.join(root, 'src', 'b.ts'), 'const b = 1\n')
+  assert.deepEqual(ratchetCounts(['src'], root), { 'src/a.ts': 1 })
+  fs.rmSync(root, { recursive: true })
+})
+
+test('the ratcheted trees are within budget', () => {
+  const r = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts', 'comment-ratchet.json'), 'utf-8'))
+  const { over, loose } = ratchetFindings(r.allowed, ratchetCounts(r.dirs))
+  assert.deepEqual([...over, ...loose], [])
 })

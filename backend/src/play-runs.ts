@@ -1,9 +1,3 @@
-/**
- * The `play_runs` table: one run per row, opened when the run starts and
- * closed once when it ends (`migrations/0007_play_runs.sql`). Rows map to the
- * contract's camelCase shape here and nowhere else.
- */
-
 import type { PlayLogSourceKind, PlayRunClosed, PlayRunEndPost, PlayRunOpened, PlayRunOutcome, PlayRunPost, PlayRunRow } from './contract';
 
 interface PlayRunRecord {
@@ -50,11 +44,6 @@ function toRow(record: PlayRunRecord): PlayRunRow {
     };
 }
 
-/**
- * Opens a run, idempotent on its run id: the first open stores the row
- * (`created`), a later one for the same id changes nothing and returns the
- * stored run's id and start. The Worker stamps `started_at`.
- */
 export async function openPlayRun(
     db: D1Database,
     run: PlayRunPost,
@@ -90,10 +79,6 @@ export async function openPlayRun(
     return { created: false, run: { id: existing.id, startedAt: existing.started_at } };
 }
 
-/**
- * Closes a run once. `closed` carries the run; `already-closed` means a close
- * landed first (409); `unknown` means no run was opened under that id (404).
- */
 export async function closePlayRun(
     db: D1Database,
     runId: string,
@@ -114,7 +99,6 @@ export async function closePlayRun(
     return { result: exists ? 'already-closed' : 'unknown' };
 }
 
-/** Every stored run, newest first; `source` narrows to one source (null: every source). */
 export async function listPlayRuns(db: D1Database, source: PlayLogSourceKind | null = null): Promise<PlayRunRow[]> {
     const { results } = await db
         .prepare('SELECT * FROM play_runs WHERE (?1 IS NULL OR source = ?1) ORDER BY id DESC')

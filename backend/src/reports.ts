@@ -1,95 +1,3 @@
-/**
- * The play-log reports (phase BE2f): `GET /v1/reports/card-usage` and
- * `GET /v1/reports/card-gaps`, and (phase LR1g) `signature-usage`. The SQL is fixed here and never taken from the
- * client; a query string only binds values (`?build=`, `?source=`, and `?card=` on
- * card-usage). `?source=` is `human` (the default: only T's play), `harness`, `sim` or `all` (phase SM1a), and
- * every report's body names the source it read. Every number is a count for T to read; nothing grades the game
- * from it. Ad hoc questions go to `wrangler d1 execute --remote`.
- *
- * The reports read `events_json` with SQLite's JSON functions: each fight's
- * stream is unrolled by `json_each`, whose `key` is the event's position, and
- * a running count of `phase-resolved` events numbers the turn ends.
- *
- * card-usage, per card (a fight counts once per card however many copies):
- *   fightsInDeck  fights whose start deck held the card
- *   drawn         times it came into the hand (`hand-drawn`; the app's fight
- *                 recorder stamps the opening hand as the stream's first one,
- *                 so fights posted before that missed it)
- *   played        `card-played`; `free` the top line, `paid` the bottom line
- *   held          turn ends the card sat in the hand unplayed (below)
- *   fizzled       `effect-fizzled` naming the card
- *   offered       times a combat or cache reward showed it
- *   picked        times it was the reward taken
- *   skipped       times a reward showed it and another card, or none, was taken
- *   removed       times the rest site removed it
- *   transformed   times a Spare table result replaced it (the card before)
- *   transformedInto  times a Spare table result made it (the card after)
- *   upgraded      times an upgrade changed it (the card before)
- *
- * `held` pairs draws and plays without tracking copies. A copy drawn after
- * `d` turn ends and played after `p` sat through `p - d` of them; a copy never
- * played sat until the fight's last turn end `F`. Summed, the pairing drops
- * out: held = sum(p) - sum(d) + max(0, draws - plays) * F, where a play with
- * no draw before it (an opening hand from an older build) counts from 0. A scrap carries no card
- * id, so a scrapped card counts as held to the end.
- *
- * card-gaps, per enemy:
- *   threats       phases the foe was not hindered (`phase-resolved`
- *                 overwhelmed), named by the threat that fired in that phase
- *   unspentDice   live dice (an available die that is not a miss) rolled in a
- *                 turn that reached its end and neither spent nor banked, by
- *                 colour, beside the live dice rolled
- *   defeats       for each lost fight, the last threat or DoT tick on the
- *                 player before it ended
- *
- * signature-usage, per signature id (a fight counts once however often it
- * cast; `?card=` does not apply):
- *   fightsWorn    fights that posted the signature as worn (`signatures_json`;
- *                 a fight stored before migration 0005 reads as none)
- *   fightsCast    fights that cast it at least once (`signature-cast`)
- *   casts         `signature-cast` events naming it
- *   castsPerFight casts over fightsWorn, to two places; null when never worn
- *   refused       `ui-signature-refused` taps naming it
- *
- * card-vs-bot (phase SM1h), per card at ONE build, T's play beside each sim policy's. A column is `human` or a
- * sim policy id (a sim fight's policy is its run's `play_runs.policy_id`, else its `solver`); `harness` rows
- * and `?source=` are not read. Per column and card: fightsInDeck, drawn, played, offered, picked, skipped,
- * transformed, transformedInto and upgraded (as in card-usage), and
- * the rates fightsInDeck/drawn/played per fight in the column and picked/skipped per offer of the card. With no
- * `?build=` the build is the newest one holding both a `human` and a `sim` fight, and the body names it.
- *
- * run-summary (phase SM1h), per source, and per policy for `sim`, over the `play_runs` rows (`?build=` and
- * `?source=` narrow it; with no `?source=` every source is read, since each row group names its own source):
- *   runs, open (not yet ended), runOver, chapterClear, reset (the outcomes), avgLevel and maxLevel,
- *   avgVitaeEnd, avgNodesResolved and maxNodesResolved, and furthestNodeId (where the run that resolved the
- *   most nodes ended).
- *
- * run-ends, run-pacing and coverage (phase SM2e) read the same `play_runs` and `run_events` rows, narrowed by
- * `?build=` and `?source=` (an absent `?source=` reads every source, as run-summary does: each row names its own).
- * Each row is keyed by `source` and `policyId` (the sim's policy; null for any other source), and every id in a
- * row is the raw id the game logged, so a caller can join the rows to Chapter 1's content by id.
- *
- * run-ends, per source, policy and end node, over the CLOSED runs (`ended_at` set): runs, runOver, chapterClear,
- * avgLevel and avgVitaeEnd (to one place).
- *
- * run-pacing, per source, policy and node, over the runs that entered the node:
- *   runs               runs that entered it
- *   avgResolvedBefore  nodes those runs had resolved before first entering it (the sim has no clock: time is nodes)
- *   avgLevel, avgVitae the player's level and VITAE after resolving it, over every resolution; an event from an
- *                      older build carries neither, so it counts for neither, and null when no event carried one
- *   rests              resolutions whose choice was `rest`
- *   withdrawals        resolutions whose choice was `flee`
- *
- * coverage, per source, policy, kind and id (`runs` is the distinct runs; `count` the events; `cleared` the part of
- * them that went through):
- *   node        id = nodeId; count = node-entered; cleared = node-resolved there
- *   quest-step  id = `<questId>/<stepId>`, or the bare questId when the step is null; count = quest-step events;
- *               cleared = the `turn-in` and `complete` ones
- *   enemy       id = the fight's enemy_id, from `fights`; count = fights; cleared = victories
- *   hazard      id = hazardId; count = hazard-ended; cleared = the ones with `cleared` true
- *   item        id = itemId; count = item-gained; cleared = null (an item is not cleared)
- */
-
 import type { PlayLogSourceFilter } from './contract';
 import type { Env } from './env';
 
@@ -176,7 +84,6 @@ export interface SignatureUsageReport {
     signatures: SignatureUsageRow[];
 }
 
-/** One card's counts in one column of card-vs-bot; a rate is null when its denominator is 0. */
 export interface CardVsBotCounts {
     fightsInDeck: number;
     drawn: number;
@@ -194,7 +101,6 @@ export interface CardVsBotCounts {
     skippedPerOffer: number | null;
 }
 
-/** A column of card-vs-bot: `human`, or a sim policy id. */
 export interface CardVsBotColumn {
     column: string;
     source: 'human' | 'sim';
@@ -203,15 +109,12 @@ export interface CardVsBotColumn {
 
 export interface CardVsBotRow {
     cardId: string;
-    /** Every column's counts, keyed by column name; a column that never saw the card holds zeros. */
     columns: Record<string, CardVsBotCounts>;
 }
 
 export interface CardVsBotReport {
     report: 'card-vs-bot';
-    /** The build read: the asked one, or the newest holding both sources; null when no build holds both. */
     build: string | null;
-    /** True when the build was chosen (no `?build=`). */
     buildDefaulted: boolean;
     sources: ['human', 'sim'];
     columns: CardVsBotColumn[];
@@ -220,7 +123,6 @@ export interface CardVsBotReport {
 
 export interface RunSummaryRow {
     source: string;
-    /** The sim's policy id; null for any other source, and for a sim run that named none. */
     policyId: string | null;
     runs: number;
     open: number;
@@ -245,9 +147,7 @@ export interface RunSummaryReport {
 
 export interface RunEndsRow {
     source: string;
-    /** The sim's policy id; null for any other source. */
     policyId: string | null;
-    /** Where the run ended; null for a run that ended off the map. */
     endNodeId: string | null;
     runs: number;
     runOver: number;
@@ -260,7 +160,6 @@ export interface RunEndsReport {
     report: 'run-ends';
     build: string | null;
     source: PlayLogSourceFilter;
-    /** The closed runs read. */
     runs: number;
     ends: RunEndsRow[];
 }
@@ -281,7 +180,6 @@ export interface RunPacingReport {
     report: 'run-pacing';
     build: string | null;
     source: PlayLogSourceFilter;
-    /** Every run read, whether or not it entered a node. */
     runs: number;
     pacing: RunPacingRow[];
 }
@@ -296,7 +194,6 @@ export interface CoverageRow {
     id: string;
     runs: number;
     count: number;
-    /** Null for an item. */
     cleared: number | null;
 }
 
@@ -304,7 +201,6 @@ export interface CoverageReport {
     report: 'coverage';
     build: string | null;
     source: PlayLogSourceFilter;
-    /** Every run read. */
     runs: number;
     coverage: CoverageRow[];
 }
@@ -322,14 +218,11 @@ export type Report =
 export interface ReportQuery {
     build: string | null;
     card: string | null;
-    /** `all` reads every source; the Worker defaults an absent `?source=` to `human`. */
     source: PlayLogSourceFilter;
 }
 
-/** The SQL's source binding: null for `all`, else the source. */
 const sourceParam = (source: PlayLogSourceFilter): string | null => (source === 'all' ? null : source);
 
-// `?1` is the build filter (null for every build), `?2` the source (null for every source). Every report starts here.
 const FIGHTS_CTE = `
     f AS (SELECT * FROM fights WHERE (?1 IS NULL OR build_commit = ?1) AND (?2 IS NULL OR source = ?2)),
     ev AS (
@@ -340,7 +233,6 @@ const FIGHTS_CTE = `
 
 const FIGHT_COUNT_SQL = 'SELECT COUNT(*) AS n FROM fights WHERE (?1 IS NULL OR build_commit = ?1) AND (?2 IS NULL OR source = ?2)';
 
-// `?3` is the card filter (null for every card).
 const CARD_USAGE_SQL = `
 WITH ${FIGHTS_CTE},
     seg AS (
@@ -526,7 +418,6 @@ LEFT JOIN refusals AS r ON r.sig = s.sig
 WHERE s.sig IS NOT NULL
 ORDER BY fightsWorn DESC, casts DESC, signatureId`;
 
-// card-vs-bot. `?1` is the build. A sim row's column is its run's policy, else its `solver`; T's rows are `human`.
 const COLUMN_OF_FIGHT = `CASE WHEN fights.source = 'sim'
         THEN COALESCE((SELECT p.policy_id FROM play_runs AS p WHERE p.run_id = fights.run_id), fights.solver)
         ELSE 'human' END`;
@@ -603,7 +494,6 @@ LEFT JOIN offers AS o ON o.col = k.col AND o.card_id = k.card_id
 LEFT JOIN changes AS x ON x.col = k.col AND x.card_id = k.card_id
 WHERE k.card_id IS NOT NULL`;
 
-// run-summary. `?1` build, `?2` source (null for every source). A run's policy counts for `sim` only.
 const RUN_SUMMARY_SQL = `
 WITH r AS (
     SELECT *, CASE WHEN source = 'sim' THEN policy_id END AS pol FROM play_runs
@@ -627,7 +517,6 @@ FROM (
 ) AS g
 ORDER BY CASE g.source WHEN 'human' THEN 0 WHEN 'harness' THEN 1 ELSE 2 END, g.pol`;
 
-// run-ends. `?1` build, `?2` source (null for every source). Closed runs only.
 const RUN_ENDS_SQL = `
 SELECT source, CASE WHEN source = 'sim' THEN policy_id END AS policyId, end_node_id AS endNodeId,
        COUNT(*) AS runs,
@@ -639,12 +528,9 @@ WHERE ended_at IS NOT NULL AND (?1 IS NULL OR build_commit = ?1) AND (?2 IS NULL
 GROUP BY source, policyId, end_node_id
 ORDER BY CASE source WHEN 'human' THEN 0 WHEN 'harness' THEN 1 ELSE 2 END, policyId, runs DESC, endNodeId`;
 
-// `?1` build, `?2` source. Every run read, closed or not.
 const RUN_COUNT_SQL = `
 SELECT COUNT(*) AS n FROM play_runs WHERE (?1 IS NULL OR build_commit = ?1) AND (?2 IS NULL OR source = ?2)`;
 
-// run-pacing. `seq` orders a run's events, so "resolved before" is the node-resolved events with a lower `seq` than the
-// run's first node-entered at the node.
 const RUN_PACING_SQL = `
 WITH r AS (
         SELECT run_id, source, CASE WHEN source = 'sim' THEN policy_id END AS pol FROM play_runs
@@ -677,8 +563,6 @@ FROM entered AS e
 LEFT JOIN resolved AS x ON x.source = e.source AND x.pol IS e.pol AND x.node_id = e.node_id
 ORDER BY CASE e.source WHEN 'human' THEN 0 WHEN 'harness' THEN 1 ELSE 2 END, e.pol, e.runs DESC, e.node_id`;
 
-// coverage, the part read from run events. A node's `runs` and `count` come from node-entered alone; its resolutions only
-// add to `cleared`.
 const COVERAGE_EVENTS_SQL = `
 WITH r AS (
         SELECT run_id, source, CASE WHEN source = 'sim' THEN policy_id END AS pol FROM play_runs
@@ -714,7 +598,6 @@ FROM keyed WHERE cov_id IS NOT NULL
 GROUP BY source, pol, cov_kind, cov_id
 HAVING COUNT(DISTINCT CASE WHEN counted THEN run_id END) > 0`;
 
-// coverage, the part read from `fights`: an enemy's policy is its run's, as the run-summary's is.
 const COVERAGE_ENEMIES_SQL = `
 SELECT f.source AS source,
        CASE WHEN f.source = 'sim' THEN (SELECT p.policy_id FROM play_runs AS p WHERE p.run_id = f.run_id) END AS policyId,
@@ -784,7 +667,6 @@ interface VsBotCardRow extends Record<string, string | number> {
     cardId: string;
 }
 
-/** `?source=` and `?card=` do not apply: the two sources are the report. Only `?build=` does. */
 export async function cardVsBot(db: D1Database, query: ReportQuery): Promise<CardVsBotReport> {
     const defaulted = query.build === null;
     const build = defaulted ? ((await db.prepare(VS_BOT_BUILD_SQL).first<{ build: string }>())?.build ?? null) : query.build;
@@ -792,7 +674,6 @@ export async function cardVsBot(db: D1Database, query: ReportQuery): Promise<Car
     if (build === null) return empty;
 
     const [cols, cards] = await db.batch([db.prepare(VS_BOT_COLUMNS_SQL).bind(build), db.prepare(VS_BOT_CARDS_SQL).bind(build)]);
-    // T's column first, then the policies by name.
     const columns = (cols.results as unknown as { col: string; source: 'human' | 'sim'; fights: number }[])
         .map(c => ({ column: c.col, source: c.source, fights: c.fights }))
         .sort((a, b) => (a.source === b.source ? a.column.localeCompare(b.column) : a.source === 'human' ? -1 : 1));
@@ -816,7 +697,6 @@ export async function cardVsBot(db: D1Database, query: ReportQuery): Promise<Car
     return { ...empty, columns, cards: rows };
 }
 
-/** `?card=` does not apply. With no `?source=` the route reads every source (see `handleReport`). */
 export async function runSummary(db: D1Database, query: ReportQuery): Promise<RunSummaryReport> {
     const { results } = await db.prepare(RUN_SUMMARY_SQL).bind(query.build, sourceParam(query.source)).all<RunSummaryRow>();
     return {
@@ -854,7 +734,6 @@ export async function coverage(db: D1Database, query: ReportQuery): Promise<Cove
     };
 }
 
-/** Runs one named report; `?card=` only narrows card-usage. */
 export function runReport(name: ReportName, env: Env, query: ReportQuery): Promise<Report> {
     if (name === 'card-usage') return cardUsage(env.DB, query);
     if (name === 'signature-usage') return signatureUsage(env.DB, query);

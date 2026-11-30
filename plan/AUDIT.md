@@ -58,6 +58,34 @@
 
 ## Pending
 
+### [ ] [finding] `strip-comments.mjs:29`: JSX text starting with `//` or `/*` is read as a comment; `<p>// x</p>` strips to `<p>`, breaking… (PR #1782 review, 2026-11-30)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1782 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1782#issuecomment-7294457824). `scripts/strip-comments.mjs:29`: [a2:logic] JSX text starting with `//` or `/*` is read as a comment; `<p>// x</p>` strips to `<p>`, breaking valid JSX (same scan feeds `check-comments.mjs`).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `strip-comments.mjs:56`: Blank-line collapse and trailing-space trim run on raw lines, so they rewrite multi-line template… (PR #1782 review, 2026-11-30)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1782 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1782#issuecomment-7294457824). `scripts/strip-comments.mjs:56`: [a2:logic] Blank-line collapse and trailing-space trim run on raw lines, so they rewrite multi-line template literal and string contents.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `0004-play-log-reports.md:83`: Points to spec 192 (plot PR #1781), which is not on main; the six excuses are tracked nowhere else… (PR #1782 review, 2026-11-30)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1782 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1782#issuecomment-7294457824). `docs/adr/0004-play-log-reports.md:83`: [control] Points to spec 192 (plot PR #1781), which is not on main; the six excuses are tracked nowhere else until it merges.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `check-comments.test.mjs:90`: `--ratchet` and `--ratchet-add` write the budget file and have no test. (PR #1782 review, 2026-11-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1782 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1782#issuecomment-7294457824). `scripts/check-comments.test.mjs:90`: [tests] `--ratchet` and `--ratchet-add` write the budget file and have no test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [finding] `pr-file-meds.mjs:296`: `lookbackBase` returns `after~30` without comparing it with `before` (its comment says "the older… (PR #1761 review, 2026-11-30)
 - category: finding
 - impact: 5

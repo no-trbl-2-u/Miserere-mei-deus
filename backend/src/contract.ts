@@ -1,7 +1,3 @@
-// The attempt and play-log contracts live in the engine so the app and the
-// Worker share one validator each. The Worker imports those modules by path
-// rather than the whole `@mechanics` barrel, which would bundle the entire
-// engine into the Worker.
 export {
     PUZZLE_ATTEMPTS_PATH,
     validatePuzzleAttemptPost,
