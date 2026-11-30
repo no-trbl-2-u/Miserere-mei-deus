@@ -1,7 +1,7 @@
 # Critique log
 
-> Last pass: 2026-11-29 at commit 920b3b992
-> Pass count: 124
+> Last pass: 2026-11-30 at commit ceb3bb7f5
+> Pass count: 125
 
 > External-observer feedback for Axiomancer. Populated by
 > `/critique` (which drives the local expo-web build with the
@@ -1031,6 +1031,15 @@
 > village fixture (placeholder content, D88).
 
 ## Pending
+
+### [LOW] /cache — the chest art sits in a hard black square over the parchment map band, so it reads as a pasted image
+- pass: 125 (commit ceb3bb7f5)
+- viewport: mobile
+- category: visual
+- observation: the red chest is drawn on an opaque black 160px square centred on the sepia map header; the square's edges cut across the map at both viewports.
+- evidence: `mobile/12-cache.png`, the square at roughly x 108-267, y 65-222.
+- suggested fix: ship the chest with a transparent background (or mask it to the band's vignette) so it sits on the map like the arena plates do.
+- source: critique:drive
 
 ### [MED] quest / card offer, village shop — the 80px vellum offer tile and the ~84px shop peek faces cannot hold VULNERABLE at a readable size, so the keyword still clips
 - pass: 119 (commit 4ab7d18d)
