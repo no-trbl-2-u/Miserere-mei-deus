@@ -39,6 +39,9 @@ counts from 0. A scrap (`conviction-gained` with `reason: 'scrap'` and the
 scrapped card's `cardId`) ends a copy like a play. A scrap from an older build
 has no `cardId`; the report counts those in `scrapsWithoutCard` and leaves them
 out of `held`.
+A play with no draw before it (a fight from before the recorder stamped the
+opening hand) is unmatched: it is left out of `held`, and the report counts the
+fights holding one in `drawnUnknownFights`.
 
 **card-gaps**, per enemy: `threats` (phases the foe was not hindered,
 `phase-resolved` overwhelmed, named by the threat that fired), `unspentDice`
@@ -50,6 +53,8 @@ and neither spent nor banked, by colour, beside live dice rolled), `defeats`
 apply): `fightsWorn` (`signatures_json`), `fightsCast`, `casts`
 (`signature-cast`), `castsPerFight` (casts / fightsWorn, two places; null when
 never worn), `refused` (`ui-signature-refused`).
+A fight with a null `signatures_json` is unknown, not worn-none: the report
+counts it in `fightsWornUnknown` and it is in no `fightsWorn` or `castsPerFight`.
 
 **card-vs-bot**, per card at ONE build: column `human` beside one column per sim
 policy (a sim fight's policy is its run's `play_runs.policy_id`, else its
@@ -74,6 +79,8 @@ raw logged id so a caller can join to Chapter 1 content.
   (nodes resolved before first entering it, by `seq`: the sim has no clock, so
   time is nodes), avgLevel and avgVitae after resolving it (null when no event
   carried one), rests (`rest`), withdrawals (`flee`).
+  `resolutionsWithoutStats` counts the node's `node-resolved` events that carry
+  no level or VITAE (older builds); `avgLevel` and `avgVitae` leave them out.
 - coverage, per kind and id (`runs` distinct, `count` events, `cleared` the part
   that went through): node (node-entered; cleared = node-resolved), quest-step
   (`<questId>/<stepId>` or bare questId; cleared = `turn-in` and `complete`),

@@ -129,21 +129,21 @@ describe('run-pacing', () => {
         expect(body).toMatchObject({ report: 'run-pacing', build: B, source: 'sim', runs: 3 });
         expect(body.pacing).toEqual([
             // n-a: both runs entered it first (0 resolved before). c1 resolved it at level 1 / VITAE 20; c2 fled and
-            // its older build posted neither, so the averages are c1's alone.
-            { source: 'sim', policyId: 'cautious', nodeId: 'n-a', runs: 2, avgResolvedBefore: 0, avgLevel: 1, avgVitae: 20, rests: 0, withdrawals: 1 },
+            // its older build posted neither, so the averages are c1's alone and one resolution is counted without stats.
+            { source: 'sim', policyId: 'cautious', nodeId: 'n-a', runs: 2, avgResolvedBefore: 0, avgLevel: 1, avgVitae: 20, resolutionsWithoutStats: 1, rests: 0, withdrawals: 1 },
             // n-b: c1 and c2 each had 1 resolved before the FIRST entry (c1 enters it again at seq 9: not counted).
             // c1 rested twice, at level 2 / VITAE 30 and level 3 / VITAE 28.
-            { source: 'sim', policyId: 'cautious', nodeId: 'n-b', runs: 2, avgResolvedBefore: 1, avgLevel: 2.5, avgVitae: 29, rests: 2, withdrawals: 0 },
+            { source: 'sim', policyId: 'cautious', nodeId: 'n-b', runs: 2, avgResolvedBefore: 1, avgLevel: 2.5, avgVitae: 29, resolutionsWithoutStats: 0, rests: 2, withdrawals: 0 },
             // n-c: c1 had resolved n-a and n-b (2) before it.
-            { source: 'sim', policyId: 'cautious', nodeId: 'n-c', runs: 1, avgResolvedBefore: 2, avgLevel: 2, avgVitae: 25, rests: 0, withdrawals: 0 },
-            { source: 'sim', policyId: 'rusher', nodeId: 'n-b', runs: 1, avgResolvedBefore: 0, avgLevel: 4, avgVitae: 10, rests: 0, withdrawals: 0 },
+            { source: 'sim', policyId: 'cautious', nodeId: 'n-c', runs: 1, avgResolvedBefore: 2, avgLevel: 2, avgVitae: 25, resolutionsWithoutStats: 0, rests: 0, withdrawals: 0 },
+            { source: 'sim', policyId: 'rusher', nodeId: 'n-b', runs: 1, avgResolvedBefore: 0, avgLevel: 4, avgVitae: 10, resolutionsWithoutStats: 0, rests: 0, withdrawals: 0 },
         ]);
     });
 
     it('reads every source with no ?source=, and a build whose only run is open has runs but no rows', async () => {
         const all = await report<RunPacingReport>(`/v1/reports/run-pacing?build=${B}`);
         expect(all).toMatchObject({ source: 'all', runs: 5 });
-        expect(all.pacing[0]).toEqual({ source: 'human', policyId: null, nodeId: 'n-a', runs: 1, avgResolvedBefore: 0, avgLevel: 5, avgVitae: 40, rests: 0, withdrawals: 0 });
+        expect(all.pacing[0]).toEqual({ source: 'human', policyId: null, nodeId: 'n-a', runs: 1, avgResolvedBefore: 0, avgLevel: 5, avgVitae: 40, resolutionsWithoutStats: 0, rests: 0, withdrawals: 0 });
         const human = await report<RunPacingReport>(`/v1/reports/run-pacing?build=${OTHER}`);
         expect(human).toMatchObject({ runs: 1, pacing: [] });
     });
