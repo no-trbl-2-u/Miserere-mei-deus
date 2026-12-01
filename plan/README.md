@@ -39,7 +39,7 @@ needs are done):
 
 
 
-- **163.3** · TK1c: preview builds refuse the owner token, and a release can carry its APK (T, `/plot asap`, 2026-11-09; needs 163.2)
+- **163.3** · TK1c: preview builds refuse the owner token, and a release can carry its APK (T, `/plot asap`, 2026-11-09)
 - **190.6** · NT1f: the first tuning round on /narrate, staged (T, `/plot asap`, 2026-11-30)
 - **190.8** · NT1h: each closed narrator ballot asks for the next round (T, `/plot asap`, 2026-11-30)
 
