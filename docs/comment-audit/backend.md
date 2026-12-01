@@ -8,7 +8,7 @@ mostly decision record but held stale and excuse lines too; those lines are list
 
 | Category | Comments | Action |
 |---|---:|---|
-| Decision Record | 50 | moved to `docs/adr/0001`-`0005` |
+| Decision Record | 50 | moved to `backend/docs/adr/ADR-0001`-`0005` |
 | Tautology | 60 | deleted (any extra fact one held is in the ADRs) |
 | Excuse | 2 whole, plus 4 inside the `reports.ts` header (6 items) | deleted; plotted as cleanup work (below) |
 | Stale | 0 whole; 11 lines inside other comments | deleted |
@@ -17,12 +17,12 @@ mostly decision record but held stale and excuse lines too; those lines are list
 
 | Was at | ADR |
 |---|---|
-| `index.ts:1` header (routes, auth, caps, `?source=`, CORS, cron), `index.ts:107-139,269-303,330` | 0001 |
-| `auth.ts:3,14` (fail closed, tester opt-in), `env.ts:1-11`, `http.ts:15` (413 before parse), `cors.ts:1-54` | 0001 |
-| `contract.ts:1-4` (import by path, not the barrel), `ballot.ts:1,12-14,26,48` (ownership, `/v1/`, draft/final, caps) | 0002 |
-| `attempts.ts:1`, `fights.ts:1`, `deck-events.ts:1`, `ballot-verdicts.ts:1`, `play-runs.ts:1,53,93`, `run-events.ts:1` (one module per table, Worker stamps time, idempotent open, single close, atomic batch) | 0003 |
-| `reports.ts:1` header (fixed SQL, definitions, `held` formula), `reports.ts:332,343,529,606-717,795`, `index.ts:311` (source defaults) | 0004 |
-| `retention.ts:1,25,33,91,99-100,137` (whole-run batches, text cutoff, caps, D1's 100-parameter limit) | 0005 |
+| `index.ts:1` header (routes, auth, caps, `?source=`, CORS, cron), `index.ts:107-139,269-303,330` | ADR-0001 |
+| `auth.ts:3,14` (fail closed, tester opt-in), `env.ts:1-11`, `http.ts:15` (413 before parse), `cors.ts:1-54` | ADR-0001 |
+| `contract.ts:1-4` (import by path, not the barrel), `ballot.ts:1,12-14,26,48` (ownership, `/v1/`, draft/final, caps) | ADR-0002 |
+| `attempts.ts:1`, `fights.ts:1`, `deck-events.ts:1`, `ballot-verdicts.ts:1`, `play-runs.ts:1,53,93`, `run-events.ts:1` (one module per table, Worker stamps time, idempotent open, single close, atomic batch) | ADR-0003 |
+| `reports.ts:1` header (fixed SQL, definitions, `held` formula), `reports.ts:332,343,529,606-717,795`, `index.ts:311` (source defaults) | ADR-0004 |
+| `retention.ts:1,25,33,91,99-100,137` (whole-run batches, text cutoff, caps, D1's 100-parameter limit) | ADR-0005 |
 
 ## Stale
 

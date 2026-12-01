@@ -16,7 +16,7 @@
 - **E4, run pacing.** A `node-resolved` event from an older build carries no level or VITAE; `run-pacing` skips it without saying how many it skipped.
 - **E5, sim columns.** `card-vs-bot` names a sim column by the run's `play_runs.policy_id`, else the fight's `solver`, mixing two id spaces. `axiomancer-mobile/lib/runLog.ts` posts `policyId: null` when none is set.
 - **E6, source defaults.** `handleReport` in `backend/src/index.ts` holds a list of four report names that default an absent `?source=` to every source; the rest default to `human`. The rule lives in the route handler, not with the reports.
-- **Decided context:** `docs/adr/0004-play-log-reports.md` (the reports' definitions), `identity/decisions/2026.md` D3 (human rows are kept for good, so old-build rows never age out).
+- **Decided context:** `backend/docs/adr/ADR-0004-play-log-reports.md` (the reports' definitions), `identity/decisions/2026.md` D3 (human rows are kept for good, so old-build rows never age out).
 
 ## Design
 
@@ -27,7 +27,7 @@
 
 ### Decisions made upfront (do not ask)
 
-- `/v1/` paths and shapes stay; new figures are added fields, never renamed or removed ones (`docs/adr/0002-api-contracts.md`).
+- `/v1/` paths and shapes stay; new figures are added fields, never renamed or removed ones (`backend/docs/adr/ADR-0002-api-contracts.md`).
 - The reports are measurements, not gated baselines (D57).
 - No comment explains a fix; `backend/src` is under the comment ratchet at zero.
 
@@ -54,5 +54,5 @@ Measure: 2 open · 4 closed · next A7
   - The sim's run opener, its test, and the `card-vs-bot` SQL.
   - Measure: `card-vs-bot` on the test D1 has no column named after a solver.
 - [ ] **192.4** Each report declares its own `?source=` default · S · closes A6 · needs — · alias: DQ1d
-  - `reports.ts` table, `handleReport` reads it, test over every report name; ADR 0001 and 0004 updated.
+  - `reports.ts` table, `handleReport` reads it, test over every report name; `backend/docs/adr/` ADR-0001 and ADR-0004 updated.
   - Measure: `index.ts` contains no report name; every existing report test passes unchanged.

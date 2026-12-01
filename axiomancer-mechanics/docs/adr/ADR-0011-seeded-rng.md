@@ -1,13 +1,14 @@
-# 0008. One seeded RNG; fresh seeds are scrambled, restored state is not
+# ADR-0011 — One seeded RNG; fresh seeds are scrambled, restored state is not
 
-Status: accepted (2026-12-01; moved from code comments)
-Code: `axiomancer-mechanics/src/Utils/rng.ts`
-Related: `docs/logging.md` (the `rng` domain)
+Status: Accepted (moved from code comments by `/delete-comments`)  
+Date: 2026-12-01  
+Code: `axiomancer-mechanics/src/Utils/rng.ts`  
+Related: `docs/logging.md` (the `rng` domain)  
 
 ## Decision
 
 - All engine randomness goes through the global seedable `RNG` (a Park-Miller
-  LCG), never `Math.random`. Tests swap it with `setRNG`.
+  LCG), never `Math.random`. Tests swap it with `setRng`.
 - **A fresh seed is scrambled** (the murmur3 finalizer, `scrambleSeed`) before
   it becomes the LCG state. The raw Park-Miller step from a small seed returns
   about `seed × 2.2e-5`, so seeds 1..N all opened on a draw near 0 and every

@@ -1,7 +1,8 @@
-# 0002. Where each wire contract lives, and how it versions
+# ADR-0002 — Where each wire contract lives, and how it versions
 
-Status: accepted (2026-11-30; moved from code comments)
-Code: `backend/src/contract.ts`, `backend/src/ballot.ts`
+- Status: accepted (moved from code comments by `/delete-comments`)
+- Date: 2026-11-30
+- Code: `backend/src/contract.ts`, `backend/src/ballot.ts`
 
 ## Decision
 

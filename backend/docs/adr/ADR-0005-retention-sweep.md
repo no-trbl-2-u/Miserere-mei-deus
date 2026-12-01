@@ -1,8 +1,9 @@
-# 0005. The nightly retention sweep
+# ADR-0005 — The nightly retention sweep
 
-Status: accepted (2026-11-30; moved from code comments)
-Code: `backend/src/retention.ts`, `backend/src/index.ts` (`scheduled`)
-Design decision: `identity/decisions/2026.md` D3
+- Status: accepted (moved from code comments by `/delete-comments`)
+- Date: 2026-11-30
+- Code: `backend/src/retention.ts`, `backend/src/index.ts` (`scheduled`)
+- Design decision: `identity/decisions/2026.md` D3
 
 ## Decision
 

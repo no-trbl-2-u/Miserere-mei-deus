@@ -71,7 +71,7 @@ flowchart LR
 - **Owner / location:** remote `no-trbl-2-u/SomberSoft-Memory`; canonical local root `/root/Workspace/SomberSoft`.
 - **Company law:** `/root/Workspace/SomberSoft/SOMBERSOFT_COMMAND_LEDGER.md`.
 - **Company decision records:** `/root/Workspace/SomberSoft/decisions/`.
-- **Repository decisions:** Axiomancer ADRs remain inside this monorepo under package or root `docs/adr/` paths.
+- **Repository decisions:** Axiomancer ADRs remain inside this monorepo under each package's `docs/adr/`.
 - **Authority:** T's latest explicit decision wins. Company CDRs and the command ledger govern company-wide policy; repo ADRs govern repository architecture; live repo plans govern execution. External doctrine does not replace mechanics source as executable rules truth.
 - **Availability:** required for major company-direction and cross-repository decisions, but not for compiling or running the game. If the sibling checkout is unavailable, stop decisions that depend on it rather than reconstructing doctrine from memory.
 - **Secrets:** none belong in doctrine or decision records.
