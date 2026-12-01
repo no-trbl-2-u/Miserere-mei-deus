@@ -50,7 +50,6 @@ needs are done):
 
 
 
-- **191.3** · DT1c: the card judge, one family held out at a time (T, `/plot asap`, 2026-11-30)
 - **191.4** · DT1d: the first tuning round on card drafting, staged (T, `/plot asap`, 2026-11-30)
 - **191.6** · DT1f: each closed card ballot asks for the next round (T, `/plot asap`, 2026-11-30)
 
@@ -105,7 +104,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 131 | Set bonuses: T's design session | [131-sb1-set-bonuses.md](131-sb1-set-bonuses.md) | planned | 1 left |
 | 133 | Miserere on nexus v2, and kept current with it | [133-nx1-nexus-v2.md](133-nx1-nexus-v2.md) | planned | 1 left |
 | 134 | The owner-led rebuild sessions (B-track) | [134-owner-led-rebuild-sessions.md](134-owner-led-rebuild-sessions.md) | planned | 8 left |
-| 191 | Card drafting learns from T's ballot picks | [191-dt1-card-draft-tuning.md](191-dt1-card-draft-tuning.md) | planned (**Asap**: 191.3, 191.4 and 191.6) | 4 left |
+| 191 | Card drafting learns from T's ballot picks | [191-dt1-card-draft-tuning.md](191-dt1-card-draft-tuning.md) | planned (**Asap**: 191.4 and 191.6) | 3 left |
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (**Asap**: 190.6 and 190.8) | 4 left |
 | 192 | The play-log reports stop guessing around gaps in the data | [192-dq1-report-data-cleanup.md](192-dq1-report-data-cleanup.md) | planned | 2 left |

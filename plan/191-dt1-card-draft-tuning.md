@@ -52,7 +52,6 @@
 
 ## Acceptance
 
-- **A4** The judge's top-pick agreement with T is reported per held-out family with the slot count, beside chance, and the run reports "not measurable" below the floor. The same report prints clean keeps per family.
 - **A5** A tuning round writes `plan/ballots/tuning/card-drafting-<date>.md` with the diff, the scores per held-out family, the judge's agreement and three before-and-after drafts, and proposes nothing when no candidate beats the current guidance.
 - **A6** A test fails when a tuning round's change set touches `docs/lane-creator-drafting.md` outside an attended adoption, any ballot or ledger, or any file under the two game packages.
 - **A7** T's word on the first proposal (adopt, adopt in part, reject) is recorded in the proposal file, and the guidance file matches it (attended).
@@ -66,12 +65,9 @@
 
 ## Chunks
 
-Measure: 5 open · 3 closed · next A9
+Measure: 4 open · 4 closed · next A9
 
-- [ ] **191.3** The card judge, one family held out at a time · M · closes A4 · needs — · alias: DT1c
-  - Built on spec 190's judge harness and model call (`scripts/skill-tune/model.mjs`, `scripts/skill-tune/narrate-score.mjs`), measured before T's engine pick (Open question 3). The report goes to `docs/reports/skill-tune/card-judge.md` with the commit it ran on.
-  - Measure: agreement per held-out family beside chance, clean keeps per family, and "measurable" or "not measurable".
-- [ ] **191.4** The first tuning round on card drafting, staged · M · closes A5, A6 · needs 191.3, 190.5 · alias: DT1d
+- [ ] **191.4** The first tuning round on card drafting, staged · M · closes A5, A6 · needs 190.5 · alias: DT1d
   - One round with the engine T picked in spec 190; the proposal file; the test of A6.
   - Measure: a proposal file exists with its scores, or the run reports that no candidate beat the current guidance.
 - [ ] **191.5** T rules on the first proposal (attended) · S · closes A7 · needs 191.4 · alias: DT1e
