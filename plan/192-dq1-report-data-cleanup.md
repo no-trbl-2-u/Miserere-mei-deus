@@ -38,7 +38,6 @@
 
 ## Acceptance
 
-- **A1** A scrap event carries the scrapped card's id; `card-usage.held` ends a scrapped copy at its scrap; a fixture fight with one draw, one scrap and no play reads `held` as the turn ends before the scrap, and an old-shape scrap counts in `scrapsWithoutCard`.
 - **A2** `card-usage` reports `drawnUnknownFights`: fights with a play that has no draw before it. Their opening plays are left out of `drawn` and `held`. A fixture pins both shapes.
 - **A3** `signature-usage` reports `fightsWornUnknown` for a null `signatures_json` and leaves those fights out of `fightsWorn` and `castsPerFight`.
 - **A4** `run-pacing` reports `resolutionsWithoutStats` per node beside `avgLevel` and `avgVitae`.
@@ -52,11 +51,8 @@
 
 ## Chunks
 
-Measure: 6 open · 0 closed · next A7
+Measure: 5 open · 1 closed · next A7
 
-- [ ] **192.1** A scrapped card is counted by name · M · closes A1 · needs — · alias: DQ1a
-  - Engine event field, the app's fight recorder passes it through, the `held` SQL, fixtures. Touches `src/Combat/**`: run the mobile verify (AGENTS.md cross-package checklist).
-  - Measure: the A1 fixture passes and `card-usage` shows `scrapsWithoutCard`.
 - [ ] **192.2** Rows from older builds count as unknown · M · closes A2, A3, A4 · needs — · alias: DQ1b
   - `reports.ts` SQL and its tests only; `docs/adr/0004-play-log-reports.md` gains the three figures.
   - Measure: the three `unknown` figures appear in their reports on the test D1.
