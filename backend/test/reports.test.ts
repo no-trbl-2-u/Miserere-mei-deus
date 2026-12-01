@@ -16,6 +16,7 @@ const AUTH = { Authorization: 'Bearer test-token' };
 const BUILD = 'rep1234';
 const OTHER = 'other99';
 const SIG = 'sig5678';
+const SCRAP = 'scrap01';
 
 const die = (id: string, color: string, state = 'available', face = 'mana') => ({ id, color, state, face, temporary: false });
 
@@ -91,6 +92,28 @@ beforeAll(async () => {
     }));
     await post('/v1/fights', fight({ buildCommit: OTHER, deck: ['other-card'], outcome: 'victory' }));
 
+    // Scrap fixtures under their own build: one draw, one scrap, no play. The scrap lands before turn end 1, so
+    // the copy is held for 0 turn ends. A second fight has an old-shape scrap with no card id.
+    await post('/v1/fights', fight({
+        buildCommit: SCRAP, deck: ['scrapped'],
+        events: stamp([
+            { kind: 'hand-drawn', cards: ['scrapped'] },
+            { kind: 'conviction-gained', amount: 1, total: 1, reason: 'scrap', cardId: 'scrapped' },
+            { kind: 'phase-resolved', phaseIndex: 0, mark: 'clear' },
+            { kind: 'phase-resolved', phaseIndex: 1, mark: 'clear' },
+            { kind: 'combat-ended', outcome: 'defeat' },
+        ] as never),
+    }));
+    await post('/v1/fights', fight({
+        buildCommit: SCRAP, deck: ['old'],
+        events: stamp([
+            { kind: 'hand-drawn', cards: ['old'] },
+            { kind: 'conviction-gained', amount: 1, total: 1, reason: 'scrap' },
+            { kind: 'phase-resolved', phaseIndex: 0, mark: 'clear' },
+            { kind: 'combat-ended', outcome: 'defeat' },
+        ] as never),
+    }));
+
     // Signature tracking (LR1g), under its own build. Fight 1 wears the Covenant and the Plea, casts the
     // Covenant twice and has the Plea refused once; fight 2 wears the Covenant and never casts it, with
     // two refused taps; fight 3 is an old post with nothing worn.
@@ -147,6 +170,14 @@ describe('card-usage', () => {
             { ...zero, cardId: 'cinder', fightsInDeck: 0, transformedInto: 1 },
             { ...zero, cardId: 'ember', fightsInDeck: 0, offered: 2, picked: 1, skipped: 1 },
         ]);
+    });
+
+    it('A1: ends a scrapped copy at its scrap and counts an old-shape scrap as unknown', async () => {
+        const body = await report<CardUsageReport>(`/v1/reports/card-usage?build=${SCRAP}`);
+        expect(body.scrapsWithoutCard).toBe(1);
+        expect(body.cards.find(c => c.cardId === 'scrapped')).toMatchObject({ drawn: 1, played: 0, held: 0 });
+        expect(body.cards.find(c => c.cardId === 'old')).toMatchObject({ drawn: 1, played: 0, held: 1 });
+        expect((await report<CardUsageReport>(`/v1/reports/card-usage?build=${BUILD}`)).scrapsWithoutCard).toBe(0);
     });
 
     it('narrows to one card with ?card=', async () => {

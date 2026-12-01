@@ -35,7 +35,10 @@ before / after), `upgraded` (the card before).
 turn ends and played after `p` sat through `p - d`; a copy never played sat
 until the fight's last turn end `F`. Summed, the pairing drops out:
 `held = Σp − Σd + max(0, draws − plays) × F`. A play with no draw before it
-counts from 0.
+counts from 0. A scrap (`conviction-gained` with `reason: 'scrap'` and the
+scrapped card's `cardId`) ends a copy like a play. A scrap from an older build
+has no `cardId`; the report counts those in `scrapsWithoutCard` and leaves them
+out of `held`.
 
 **card-gaps**, per enemy: `threats` (phases the foe was not hindered,
 `phase-resolved` overwhelmed, named by the threat that fired), `unspentDice`

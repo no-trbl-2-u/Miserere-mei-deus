@@ -529,7 +529,8 @@ export type CombatEvent =
     // Round-turn law: a second `startTurn` inside one
     // threat phase was refused (the state is untouched; the tray stays as-is).
     | { kind: 'turn-law-blocked'; turn: number; phaseIndex: number }
-    | { kind: 'conviction-gained'; amount: number; total: number; reason: 'effect' | 'scrap' }
+    /** A scrap always fires this (`amount` 0 past the per-turn cap) and names the scrapped card in `cardId`. */
+    | { kind: 'conviction-gained'; amount: number; total: number; reason: 'effect' | 'scrap'; cardId?: string }
     | { kind: 'signature-cast'; signatureId: SignatureSkillId; name: string; cost: number }
     | { kind: 'card-played'; cardId: string; useBottom: boolean; dieId: string | null }
     | { kind: 'effect-landed'; cardId: string; effectId: string; target: 'self' | 'enemy';

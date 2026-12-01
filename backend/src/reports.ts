@@ -34,6 +34,7 @@ export interface CardUsageReport {
     source: PlayLogSourceFilter;
     card: string | null;
     fights: number;
+    scrapsWithoutCard: number;
     cards: CardUsageRow[];
 }
 
@@ -233,6 +234,11 @@ const FIGHTS_CTE = `
 
 const FIGHT_COUNT_SQL = 'SELECT COUNT(*) AS n FROM fights WHERE (?1 IS NULL OR build_commit = ?1) AND (?2 IS NULL OR source = ?2)';
 
+const SCRAPS_WITHOUT_CARD_SQL = `
+WITH ${FIGHTS_CTE}
+SELECT COUNT(*) AS n FROM ev
+WHERE kind = 'conviction-gained' AND json_extract(v, '$.reason') = 'scrap' AND json_extract(v, '$.cardId') IS NULL`;
+
 const CARD_USAGE_SQL = `
 WITH ${FIGHTS_CTE},
     seg AS (
@@ -250,12 +256,19 @@ WITH ${FIGHTS_CTE},
                json_extract(v, '$.useBottom') AS paid
         FROM seg WHERE kind = 'card-played'
     ),
+    scraps AS (
+        SELECT fight_id, json_extract(v, '$.cardId') AS card_id, turn_ends
+        FROM seg WHERE kind = 'conviction-gained' AND json_extract(v, '$.reason') = 'scrap'
+              AND json_extract(v, '$.cardId') IS NOT NULL
+    ),
     per_fight AS (
         SELECT k.fight_id, k.card_id,
                COALESCE(d.n, 0) AS draws, COALESCE(d.ends, 0) AS draw_ends,
-               COALESCE(p.n, 0) AS plays, COALESCE(p.ends, 0) AS play_ends,
+               COALESCE(p.n, 0) AS plays, COALESCE(p.ends, 0) + COALESCE(s.ends, 0) AS play_ends,
+               COALESCE(p.n, 0) + COALESCE(s.n, 0) AS exits,
                COALESCE(p.paid, 0) AS paid, fe.last_end
-        FROM (SELECT fight_id, card_id FROM draws UNION SELECT fight_id, card_id FROM plays) AS k
+        FROM (SELECT fight_id, card_id FROM draws UNION SELECT fight_id, card_id FROM plays
+              UNION SELECT fight_id, card_id FROM scraps) AS k
         JOIN fight_ends AS fe ON fe.fight_id = k.fight_id
         LEFT JOIN (SELECT fight_id, card_id, COUNT(*) AS n, SUM(turn_ends) AS ends
                    FROM draws GROUP BY fight_id, card_id) AS d
@@ -263,10 +276,13 @@ WITH ${FIGHTS_CTE},
         LEFT JOIN (SELECT fight_id, card_id, COUNT(*) AS n, SUM(turn_ends) AS ends, SUM(paid) AS paid
                    FROM plays GROUP BY fight_id, card_id) AS p
                ON p.fight_id = k.fight_id AND p.card_id = k.card_id
+        LEFT JOIN (SELECT fight_id, card_id, COUNT(*) AS n, SUM(turn_ends) AS ends
+                   FROM scraps GROUP BY fight_id, card_id) AS s
+               ON s.fight_id = k.fight_id AND s.card_id = k.card_id
     ),
     hand AS (
         SELECT card_id, SUM(draws) AS drawn, SUM(plays) AS played, SUM(paid) AS paid,
-               SUM(MAX(0, play_ends - draw_ends + MAX(0, draws - plays) * last_end)) AS held
+               SUM(MAX(0, play_ends - draw_ends + MAX(0, draws - exits) * last_end)) AS held
         FROM per_fight GROUP BY card_id
     ),
     in_deck AS (
@@ -617,9 +633,12 @@ async function fightCount(db: D1Database, query: ReportQuery): Promise<number> {
 }
 
 export async function cardUsage(db: D1Database, query: ReportQuery): Promise<CardUsageReport> {
-    const { results } = await db.prepare(CARD_USAGE_SQL).bind(query.build, sourceParam(query.source), query.card).all<CardUsageRow>();
+    const source = sourceParam(query.source);
+    const { results } = await db.prepare(CARD_USAGE_SQL).bind(query.build, source, query.card).all<CardUsageRow>();
+    const scraps = await db.prepare(SCRAPS_WITHOUT_CARD_SQL).bind(query.build, source).first<{ n: number }>();
     return {
-        report: 'card-usage', build: query.build, source: query.source, card: query.card, fights: await fightCount(db, query), cards: results,
+        report: 'card-usage', build: query.build, source: query.source, card: query.card, fights: await fightCount(db, query),
+        scrapsWithoutCard: scraps?.n ?? 0, cards: results,
     };
 }
 

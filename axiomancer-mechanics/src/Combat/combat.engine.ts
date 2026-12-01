@@ -714,9 +714,9 @@ export function discardCombatCard(state: CombatEncounterState, uid: string): Com
         conviction,
         scrapsThisTurn: scrapsThisTurn + 1,
     };
-    const events: CombatEvent[] = pays
-        ? [{ kind: 'conviction-gained', amount: 1, total: conviction, reason: 'scrap' }]
-        : [];
+    const events: CombatEvent[] = [
+        { kind: 'conviction-gained', amount: pays ? 1 : 0, total: conviction, reason: 'scrap', cardId: entry.cardId },
+    ];
     // "If this card is discarded" fires on the scrap as on a random discard.
     if (isProgramCard(entry.cardId)) {
         const rider = programOnScrap(next, entry.cardId, PROGRAM_KIT);
