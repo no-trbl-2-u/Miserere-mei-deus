@@ -35,9 +35,10 @@ When a comment is both, the stricter bucket wins: Excuse over Decision Record.
 ## 3. Decision Records
 
 Add or extend a record in the owning package's `docs/adr/` (`backend/`, `axiomancer-mechanics/`,
-`axiomancer-mobile/`; format in that folder's `README.md`; `ADR-NNNN-<slug>.md`, the package's
-next free number, one decision per file; extend an existing record when the
-tree is already covered). Add its row to the index. Drop history and
+`axiomancer-mobile/`; `ADR-NNNN-<slug>.md`, the package's next free number, one decision per
+file; extend an existing record when the tree is already covered). Use the header lines the
+folder's existing records use; the sections are in `backend/docs/adr/README.md` → Format.
+Add a bullet for it to the folder's `README.md` Records list. Drop history and
 phase ids as you move the text. A game-design rule is not an ADR: cite its
 D-number in `identity/decisions/`.
 

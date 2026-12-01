@@ -1,9 +1,9 @@
 # ADR-0011 — One seeded RNG; fresh seeds are scrambled, restored state is not
 
-- Status: accepted (moved from code comments by `/delete-comments`)
-- Date: 2026-12-01
-- Code: `axiomancer-mechanics/src/Utils/rng.ts`
-- Related: `docs/logging.md` (the `rng` domain)
+Status: Accepted (moved from code comments by `/delete-comments`)  
+Date: 2026-12-01  
+Code: `axiomancer-mechanics/src/Utils/rng.ts`  
+Related: `docs/logging.md` (the `rng` domain)  
 
 ## Decision
 

@@ -1,8 +1,8 @@
 # ADR-0009 — Dialogue is data the engine walks; the runtime applies effects
 
-- Status: accepted (moved from code comments by `/delete-comments`)
-- Date: 2026-12-01
-- Code: `axiomancer-mechanics/src/NPCs/dialogue.ts`, `NPCs/types.ts`, `World/dialogue.runtime.ts`
+Status: Accepted (moved from code comments by `/delete-comments`)  
+Date: 2026-12-01  
+Code: `axiomancer-mechanics/src/NPCs/dialogue.ts`, `NPCs/types.ts`, `World/dialogue.runtime.ts`  
 
 ## Decision
 

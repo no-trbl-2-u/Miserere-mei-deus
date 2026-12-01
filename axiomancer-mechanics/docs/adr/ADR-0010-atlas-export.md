@@ -1,8 +1,8 @@
 # ADR-0010 — The atlas is derived from the libraries, never typed in
 
-- Status: accepted (moved from code comments by `/delete-comments`)
-- Date: 2026-12-01
-- Code: `axiomancer-mechanics/src/Atlas/atlas.data.ts`, `axiomancer-mechanics/scripts/export-catalog.ts`
+Status: Accepted (moved from code comments by `/delete-comments`)  
+Date: 2026-12-01  
+Code: `axiomancer-mechanics/src/Atlas/atlas.data.ts`, `axiomancer-mechanics/scripts/export-catalog.ts`  
 
 ## Decision
 
