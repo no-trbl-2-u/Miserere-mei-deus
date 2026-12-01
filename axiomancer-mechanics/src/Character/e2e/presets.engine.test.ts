@@ -1,12 +1,3 @@
-/**
- * Hermetic e2e — Character presets.
- *
- * Verifies that the three shipped presets build into valid Characters
- * whose level / stats / card rotation / inventory match the
- * declarative recipe, and that two builds with the same RNG produce
- * structurally equal Characters.
- */
-
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import {
     apprenticePreset, wandererPreset, sagePreset,
@@ -43,14 +34,10 @@ describe('buildCharacterFromPreset', () => {
         expect(player.name).toBe('Apprentice');
         expect(player.level).toBe(1);
         expect(player.baseStats).toEqual({ heart: 5, body: 5, mind: 5 });
-        // A preset wears no relic, like a fresh run (signatures come from
-        // worn equipment, not archetype).
         expect(player.equipment.weapon).toBeNull();
         expect(player.equipment.armor).toBeNull();
         expect(player.equipment.relics).toEqual([null, null, null]);
-        // Every preset seeds the grey deck.
         expect(player.knownCards).toEqual([...STARTING_CARD_IDS]);
-        // Apprentice declares no procedural gear: inventory = the 1 declared potion.
         expect(player.inventory.map(i => i.id)).toEqual(['minor-healing-potion']);
         const potion = player.inventory.find(i => i.id === 'minor-healing-potion');
         expect(potion).toBeDefined();
@@ -63,8 +50,7 @@ describe('buildCharacterFromPreset', () => {
         const player = buildCharacterFromPreset(wandererPreset);
         expect(player.level).toBe(8);
         expect(player.baseStats).toEqual({ heart: 7, body: 8, mind: 7 });
-        expect(player.knownCards).toEqual([...STARTING_CARD_IDS]); // grey deck at every tier
-        // Presets wear no relic and carry NO procedural gear.
+        expect(player.knownCards).toEqual([...STARTING_CARD_IDS]);
         expect(player.equipment.relics).toEqual([null, null, null]);
         const invEquipmentIds = player.inventory.filter(i => i.category === 'equipment').map(i => i.id);
         expect(invEquipmentIds).toEqual([]);
@@ -76,8 +62,7 @@ describe('buildCharacterFromPreset', () => {
         const player = buildCharacterFromPreset(sagePreset);
         expect(player.level).toBe(15);
         expect(player.baseStats).toEqual({ heart: 8, body: 11, mind: 10 });
-        expect(player.knownCards).toEqual([...STARTING_CARD_IDS]); // grey deck at every tier
-        // Declared procedural gear does not resolve, so it owns no equipment.
+        expect(player.knownCards).toEqual([...STARTING_CARD_IDS]);
         expect(player.equipment.relics).toEqual([null, null, null]);
         const invEquipmentIds = player.inventory.filter(i => i.category === 'equipment').map(i => i.id);
         expect(invEquipmentIds).toEqual([]);
@@ -101,9 +86,6 @@ describe('buildCharacterFromPreset', () => {
         expect(a.inventory[0]).toEqual(b.inventory[0]);
     });
 
-    // Stat curve: a preset holds exactly the points its level banks
-    // (CRITIQUE pass 90). A new game starts at 15; each level after the
-    // first adds STAT_POINTS_PER_LEVEL.
     describe('stat curve', () => {
         const startTotal = (() => {
             const { heart, body, mind } = createNewGameState().player.baseStats;

@@ -1,13 +1,3 @@
-/**
- * D5 routing at the engine grant sites — hermetic E2E.
- *
- * The brief asks that `rollCacheReward` be VERIFIED rather than assumed to be
- * consumables-only, and that the reward-screen predicate be checked against
- * what each engine grant site can actually produce. These tests pin that: they
- * fail the day a loot surface starts minting signet relics, which is exactly
- * when the routing decision would need revisiting.
- */
-
 import { describe, it, expect } from 'vitest';
 
 import { rollCacheReward } from '../cache-reward';

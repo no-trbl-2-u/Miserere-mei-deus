@@ -1,13 +1,3 @@
-/**
- * Hermetic engine test — TRIM THE FAT Tier 0 item 4
- * (the Trim the Fat spec (deleted; see history)): a worn armor's +max VITAE must
- * survive stat allocation and level-up.
- *
- * Both paths used to rebuild `maxHealth` from `calculateMaxHealth(level,
- * baseStats)` alone, silently dropping a worn armor's bonus. Witnessed by the
- * fixture armor (+5) since R7e2 deleted the armor relics.
- */
-
 import { describe, it, expect } from 'vitest';
 import { createCharacter, allocateStatPoint } from '../index';
 import { calculateMaxHealth } from '../../Utils';
@@ -17,7 +7,6 @@ import type { Character } from '../types';
 
 const ARMOR_BONUS = 5;
 
-/** A level-3 pilgrim wearing the fixture armor (+5 max VITAE). */
 function armorWearer(): Character {
     return createCharacter({
         name: 'Armored', level: 3, baseStats: { heart: 4, body: 5, mind: 3 }, equipment: [FIXTURE_ARMOR],

@@ -1,9 +1,3 @@
-/**
- * The character roster's content rules (CH1 A1): the real roster passes
- * `characterProblems`, and each broken rule is caught on a fixture
- * definition against fixture lanes and fixture relics.
- */
-
 import { describe, it, expect } from 'vitest';
 import {
     CHARACTER_ROSTER,
@@ -21,7 +15,6 @@ import type { Equipment } from '../../Items/types';
 import { relicLibrary } from '../../Items/relic.library';
 import { createNewGameState } from '../../Game/game.reducer';
 
-/** Real non-grey Attack/Skill cards, so the type rule passes on the fixture. */
 const playable = cardLibrary
     .filter(c => (c.cardType === 'attack' || c.cardType === 'skill') && !GREY_LANE.cardIds.includes(c.id))
     .map(c => c.id);
@@ -40,7 +33,6 @@ const LANES: readonly CardLane[] = [
     lane('lane-c', [cardC, cardD]),
 ];
 
-/** A fixture relic: a real library relic re-keyed, with or without a lane. */
 const relic = (id: string, laneId?: string): Equipment => {
     const { laneId: _drop, grantsSignature: _sig, ...base } = relicLibrary[0]!;
     return { ...base, id, name: id, statModifiers: [], ...(laneId ? { laneId } : {}) };
@@ -167,7 +159,6 @@ describe('character roster (CH1 A1)', () => {
     });
 
     it('checks against the real registry and library by default', () => {
-        // The fixture's lanes are not registered, and its relic is not in the real library.
         const problems = characterProblems(SOUND).map(p => p.code);
         expect(problems).toContain('relic-unknown');
         expect(problems).toContain('lane-unregistered');

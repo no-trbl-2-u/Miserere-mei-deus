@@ -1,16 +1,3 @@
-/**
- * Hermetic E2E — five-slot equipment loadout.
- *
- * Proves the `EquipmentLoadout` semantics end-to-end:
- *   • weapon / armor replace in place.
- *   • relics keep their place (EQ3a): each of 3 positions is a piece or `null`;
- *     a relic with no position fills the first empty one, a 4th with all
- *     three full is a guarded no-op (same reference) unless `position` is passed.
- *   • unequipItem empties exactly the indexed relic position and moves no other.
- *   • getEquippedItems / wornMaxHpBonus fold the whole loadout.
- *   • maxHealth tracks the worn maxHp lines on every equip/unequip.
- */
-
 import { describe, it, expect } from 'vitest';
 
 import { createCharacter } from '../index';
@@ -153,7 +140,6 @@ describe('Phase 18 — EquipmentLoadout equip/unequip', () => {
         const withGear = c.maxHealth;
         expect(withGear).toBeGreaterThan(hpBefore);
 
-        // wornMaxHpBonus over the loadout sums both pieces' maxHp lines.
         expect(wornMaxHpBonus(c.equipment)).toBe(10);
 
         c = unequipItem(c, 'weapon');

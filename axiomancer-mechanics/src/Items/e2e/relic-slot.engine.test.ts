@@ -1,11 +1,3 @@
-/**
- * Hermetic E2E — one weapon, one armor, three relic slots.
- *
- * Any relic, whatever it is called, fits any of the three relic positions;
- * a piece has exactly one slot kind; only the relic slot grants signatures
- * (and, once relics carry one, lanes).
- */
-
 import { describe, it, expect } from 'vitest';
 
 import { createCharacter } from '../../Character';
@@ -15,7 +7,6 @@ import { getSignaturesForLoadout, relicLibrary } from '../relic.library';
 import { SLOT_CAPACITY } from '../types';
 import type { Equipment } from '../types';
 
-/** Three fixture relics with different names and no kind. */
 const RING: Equipment = { id: 'fx-ring', name: 'Plain Ring', description: '', category: 'equipment', slot: 'relic' };
 const BROOCH: Equipment = { id: 'fx-brooch', name: 'Tin Brooch', description: '', category: 'equipment', slot: 'relic' };
 const CIRCLET: Equipment = { id: 'fx-circlet', name: 'Iron Circlet', description: '', category: 'equipment', slot: 'relic' };

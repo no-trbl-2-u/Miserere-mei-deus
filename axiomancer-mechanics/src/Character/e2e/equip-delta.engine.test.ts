@@ -1,11 +1,3 @@
-/**
- * Equip-change delta — hermetic E2E tests.
- *
- * Pins the three delta modes (equip / unequip / swap), the deltas-only
- * contract, signature gained/lost surfacing, and the engine-simulated stat
- * diff. Hermetic: builds characters/equipment in-line, no mocks.
- */
-
 import { describe, it, expect } from 'vitest';
 
 import { createCharacter } from '../index';
@@ -69,7 +61,6 @@ describe('computeEquipDelta (Phase 23 — stat + signature diff only)', () => {
         expect(d.isEmpty).toBe(true);
     });
 
-    // ── Signet relic signature swap (the ring is the one signature)
     it('surfaces the granted signature (with name) when equipping a signet relic', () => {
         const relic = makeEquipment('relic-x', { grantsSignature: 'sig-disarming-plea' });
         const d = computeEquipDelta(relic, null);

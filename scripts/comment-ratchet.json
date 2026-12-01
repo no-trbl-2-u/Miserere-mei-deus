@@ -5,7 +5,9 @@
     "axiomancer-mechanics/src/Atlas",
     "axiomancer-mechanics/src/Log",
     "axiomancer-mechanics/src/Utils",
-    "axiomancer-mechanics/src/Effects"
+    "axiomancer-mechanics/src/Effects",
+    "axiomancer-mechanics/src/Character",
+    "axiomancer-mechanics/src/Items"
   ],
   "allowed": {}
 }

@@ -1,11 +1,3 @@
-/**
- * Hermetic E2E — moveRelic (EQ3a, A2).
- *
- * `moveRelic(character, from, to)` moves the relic at `from` to `to`, swaps
- * when `to` is full, and changes nothing else: same worn set, same
- * `maxHealth`, same signatures.
- */
-
 import { describe, it, expect } from 'vitest';
 
 import { createCharacter } from '../index';
