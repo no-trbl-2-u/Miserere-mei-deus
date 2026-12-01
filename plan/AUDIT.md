@@ -58,6 +58,13 @@
 
 ## Pending
 
+### [ ] [finding] `index.tsx:169`: "N SHILLINGS" in the 22px bigNumber face shares a non-wrapping row with the 28px INVENTORY title… (PR #1798 review, 2026-12-01)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1798 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1798#issuecomment-7322422211). `axiomancer-mobile/app/(tabs)/inventory/index.tsx:169`: [a2:logic][a2:seams] "N SHILLINGS" in the 22px bigNumber face shares a non-wrapping row with the 28px INVENTORY title; `shillingBox` has no flexShrink, maxWidth or numberOfLines, so it may clip or wrap at 375px (estimated, not rendered; no 375 screenshot in the PR).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [debt] `card-score.mjs:60`: Rulings go into the prompt verbatim and `stripIds` covers only `why`, so candidate ids and colour… (PR #1791 review, 2026-12-01)
 - category: debt
 - impact: 5
