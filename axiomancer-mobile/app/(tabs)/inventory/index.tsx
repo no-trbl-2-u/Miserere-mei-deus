@@ -165,8 +165,8 @@ export default function InventoryScreen() {
                 <View style={styles.headerRow}>
                     <Text style={styles.title}>INVENTORY</Text>
                     <View style={styles.shillingBox}>
-                        <Text style={styles.shillingLabel}>PURSE</Text>
-                        <Text style={styles.shillingVal}>⚜ {vm.shilling}</Text>
+                        <Text style={styles.shillingLabel}>{vm.purseLabel}</Text>
+                        <Text style={styles.shillingVal}>{vm.purseLine}</Text>
                     </View>
                 </View>
             </View>

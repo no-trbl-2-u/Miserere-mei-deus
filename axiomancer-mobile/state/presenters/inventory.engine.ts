@@ -221,6 +221,10 @@ export interface InventoryViewModel {
     items: readonly InventoryItemRow[];
     /** Currency the player carries (engine "shilling"). */
     shilling: number;
+    /** The purse as the village prints it: "75 SHILLINGS" (no second currency mark). */
+    purseLine: string;
+    /** Label above the purse line. */
+    purseLabel: string;
     /** ID of the item the user has tapped to expand, or `null`. */
     expandedItemId: string | null;
     /** True when the inventory is empty — the screen shows the empty state. */
@@ -263,6 +267,7 @@ const TAB_ORDER: readonly InventoryTab[] = [
 /** Display strings for the inventory screen's chrome. */
 // PURSE is the canonical money-container word (blacksmith/rest/village).
 const SECTION_HEADER = 'SATCHEL · PURSE';
+const PURSE_LABEL = 'PURSE';
 const CATEGORY_HEADERS: Record<InventoryCategory, string> = {
     // Every header echoes its own tab — GEAR → '✠ GEAR & GIRDING', PHIALS →
     // '✠ PHIALS & SOPS', and so on. The equipment header names the goods, not
@@ -619,6 +624,8 @@ export function selectInventoryViewModel(
         activeTab,
         items,
         shilling: readShilling(state),
+        purseLine: `${readShilling(state)} SHILLINGS`,
+        purseLabel: PURSE_LABEL,
         expandedItemId: localUi.expandedItemId ?? null,
         isEmpty: rows.length === 0,
         emptyMessage: EMPTY_MESSAGE,

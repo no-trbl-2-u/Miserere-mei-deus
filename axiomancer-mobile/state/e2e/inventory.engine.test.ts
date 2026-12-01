@@ -746,6 +746,8 @@ describe('selectInventoryViewModel: chrome strings', () => {
         const vm: InventoryViewModel = selectInventoryViewModel(store.getState());
 
         expect(vm.sectionHeader).toBe('SATCHEL · PURSE');
+        expect(vm.purseLabel).toBe('PURSE');
+        expect(vm.purseLine).toBe(`${vm.shilling} SHILLINGS`);
         expect(vm.categoryHeaders.equipment).toBe('✠ GEAR & GIRDING');
         expect(vm.categoryHeaders.consumable).toBe('✠ PHIALS & SOPS');
         expect(vm.categoryHeaders.material).toBe('✠ STUFF');
