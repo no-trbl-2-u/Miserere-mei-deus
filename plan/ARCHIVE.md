@@ -786,3 +786,4 @@
 - 2026-11-30 · 190.4 (alias: NT1d) · One SkillOpt package round run; nothing kept · 15fb6a8d..15fb6a8d (#1785)
 - 2026-11-30 · 191.1 (alias: DT1a) · Card ledgers read into one pick record per slot · 4a534d49..9ceb0377 (#1786)
 - 2026-11-30 · 191.2 (alias: DT1b) · Card drafting reads a learned-guidance file, empty for now · 132a65ec..132a65ec (#1786)
+- 2026-12-01 · 99.12 · plan-check fails a "needs <id>" in an Asap lane entry · 164c41ed..164c41ed (#1787)

@@ -44,7 +44,6 @@ One line each, at most 500 bytes, never wrapped:
 - **scene-before-node-event** · a node with a scene in its slot resolves to the scene first, so a test that walks to it and expects the node's own event gets a cutscene → resolve through `test-utils/past-scene.ts` (`resolvePastScene`) · seen 1× · last 2026-11-12 · open
 - **mobile-mutation-config-fixed-test-list** · the mobile Stryker config found its related tests once, from two fixed presenter files, so a PR mutating any other mobile file ran no test → `mutation-pr.mjs` hands the changed files to the config in `EVAL_STRYKER_MUTATE`; keep that when editing either file · seen 1× · last 2026-11-12 · open
 - **worktree-npm-ci-per-package** · `npm ci` run inside one workspace package, or a worktree whose `node_modules` are symlinks to such installs, misses the hoisted dev tools (vitest, jiti), so `npm run verify` fails on missing modules that have nothing to do with the change → run `npm ci` once at the worktree's root, which installs every workspace · seen 1× · last 2026-11-22 · open
-- **lane-prose-needs** · a plot wrote "(…; needs 190.1)" in Asap lane entries, and settle cannot cut a closed id out of another entry's prose, so the first close stopped settle at exit 2 (caught by pr-resolve.test.mjs) → a plot's lane entry names only its own chunk; a chunk's needs live in its spec line, never in the lane prose · seen 2× · last 2026-11-30 · open
 - **skillopt-wheel-no-prompts** · `pip install skillopt==0.2.0` ships no prompt files (wheel and sdist), so a training run stops at reflection with "Prompt 'analyst_success' not found" → copy `skillopt/prompts/*.md` from the v0.2.0 GitHub tag into the venv first (`scripts/skill-tune/skillopt/README.md`) · seen 1× · last 2026-11-30 · open
 ## Watch (seen once: searched before adding a line, not read before building)
 
@@ -58,6 +57,8 @@ One line each, at most 500 bytes, never wrapped:
 - **stand-in-still-worn** · `combat.measured-truth.ts` and the act-1 door fixtures in `Game/act1-progression.test.ts` still wear `GREY_SWORD_STAND_IN` (no deal bonus, no armor), so the sims do not play what a new run wears → swap them for `wearGreyPair` and delete `Combat/combat.grey-sword.ts` (the grey-pair footgun in 136.5's close is met here) · seen 1× · last 2026-11-01 · watch
 
 ## Guarded (automated: the line says by what)
+
+- **lane-prose-needs** · a plot wrote "(…; needs 190.1)" in Asap lane entries, and settle cannot cut a closed id out of another entry's prose, so the first close stopped settle at exit 2 (caught by pr-resolve.test.mjs) → a plot's lane entry names only its own chunk; a chunk's needs live in its spec line, never in the lane prose · seen 2× · last 2026-11-30 · guarded by scripts/plan-check.mjs (the Asap lane lint)
 
 - **recast-pinned-orphan-lens** · a library foe no pool draws red-gates `src/World/e2e/roster-health.engine.test.ts`, whose `PINNED_ORPHANS` list matches by id → a change that adds a foe or moves what a pool or node draws edits that list in the same commit · seen 2× · last 2026-11-07 · guarded by axiomancer-mechanics/src/World/e2e/roster-health.engine.test.ts (fails naming the orphans to add to or drop from PINNED_ORPHANS, and any pin for a foe the library lost)
 
