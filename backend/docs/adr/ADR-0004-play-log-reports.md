@@ -1,7 +1,8 @@
-# 0004. Fixed-SQL play-log reports and their definitions
+# ADR-0004 — Fixed-SQL play-log reports and their definitions
 
-Status: accepted (2026-11-30; moved from code comments)
-Code: `backend/src/reports.ts`, `backend/src/index.ts` (`handleReport`)
+- Status: accepted (moved from code comments by `/delete-comments`)
+- Date: 2026-11-30
+- Code: `backend/src/reports.ts`, `backend/src/index.ts` (`handleReport`)
 
 ## Decision
 

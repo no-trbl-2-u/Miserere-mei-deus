@@ -1,7 +1,8 @@
-# 0010. Card effect ids must resolve; retired ids stay dead
+# ADR-0013 — Card effect ids must resolve; retired ids stay dead
 
-Status: accepted (2026-12-01; moved from code comments)
-Code: `axiomancer-mechanics/src/Effects/e2e/deprecated-effects.engine.test.ts`, `Effects/*.library.json`
+Status: Accepted (moved from code comments by `/delete-comments`)  
+Date: 2026-12-01  
+Code: `axiomancer-mechanics/src/Effects/e2e/deprecated-effects.engine.test.ts`, `Effects/*.library.json`  
 
 ## Decision
 

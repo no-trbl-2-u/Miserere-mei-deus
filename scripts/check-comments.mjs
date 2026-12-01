@@ -21,7 +21,7 @@
 // listed tree, a file may hold at most its recorded count of comments (tool
 // directives excluded), a file not listed may hold none, and a count that falls
 // must be locked in with `--ratchet`, so the budget only ever goes down.
-// Decisions belong in docs/adr/; /delete-comments drains a tree.
+// Decisions belong in the package's docs/adr/; /delete-comments drains a tree.
 //
 //   node scripts/check-comments.mjs --ratchet            # lock in lower counts
 //   node scripts/check-comments.mjs --ratchet-add <dir>  # put a tree under the ratchet
@@ -171,7 +171,7 @@ export function runRatchet(argv, { root = ROOT, file = RATCHET_FILE } = {}) {
   if (over.length) {
     console.error(`check-comments: comments are banned in ${r.dirs.join(', ')} (ratchet). Over budget:`)
     over.forEach((f) => console.error(`  ${f}`))
-    console.error('\nMake the code say it. A decision goes to docs/adr/ (see /delete-comments).')
+    console.error("\nMake the code say it. A decision goes to its package's docs/adr/ (see /delete-comments).")
   }
   if (loose.length) {
     console.error('check-comments: comment budgets fell; lock them in with `node scripts/check-comments.mjs --ratchet`:')

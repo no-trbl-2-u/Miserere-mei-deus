@@ -1,8 +1,9 @@
-# 0009. How status effects stack, tick and amplify
+# ADR-0012 — How status effects stack, tick and amplify
 
-Status: accepted (2026-12-01; moved from code comments)
-Code: `axiomancer-mechanics/src/Effects/` (`index.ts`, `types.ts`, `interactions.ts`, `amplification.registry.ts`), `Combat/effects.ts`, `Combat/effect-modifiers.ts`
-Related: `docs/game-model.md` (the numbers players see)
+Status: Accepted (moved from code comments by `/delete-comments`)  
+Date: 2026-12-01  
+Code: `axiomancer-mechanics/src/Effects/` (`index.ts`, `types.ts`, `interactions.ts`, `amplification.registry.ts`), `Combat/effects.ts`, `Combat/effect-modifiers.ts`  
+Related: `docs/game-model.md` (the numbers players see)  
 
 ## Decision
 
