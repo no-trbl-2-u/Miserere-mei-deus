@@ -365,6 +365,18 @@ describe('the LEDGER counts what you scrap and spend', () => {
         }
     });
 
+    it('every scrap names its card, paid or not', () => {
+        let s = play();
+        const scraps = ['h0', 'h1', 'h2'].map(uid => {
+            const hand = s.hand.find(h => h.uid === uid)!;
+            const out = discardCombatCard(s, uid);
+            s = out.state;
+            return { cardId: hand.cardId, event: out.events.find(e => e.kind === 'conviction-gained') };
+        });
+        for (const { cardId, event } of scraps) expect(event).toMatchObject({ reason: 'scrap', cardId });
+        expect(scraps.map(x => (x.event as { amount: number }).amount)).toEqual([1, 1, 0]);
+    });
+
     it('a signature adds the Conviction it spent', () => {
         const s = play();
         const cast = playSignatureSkill(s, 'sig-ruby-signet').state;
