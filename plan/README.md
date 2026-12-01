@@ -50,7 +50,7 @@ needs are done):
 
 
 
-- **191.3** · DT1c: the card judge, one family held out at a time (T, `/plot asap`, 2026-11-30; Held until spec 190's engine pick)
+- **191.3** · DT1c: the card judge, one family held out at a time (T, `/plot asap`, 2026-11-30)
 - **191.4** · DT1d: the first tuning round on card drafting, staged (T, `/plot asap`, 2026-11-30)
 - **191.6** · DT1f: each closed card ballot asks for the next round (T, `/plot asap`, 2026-11-30)
 
@@ -85,7 +85,6 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 - **166.4** · attended: T does this one (CK1d) · since: 2026-11-09 · until: 2026-12-23 · max_age: 60d
 - **166.5** · attended: T does this one (CK1e) · since: 2026-11-09 · until: T's word · max_age: 60d
 - **166.6** · attended: T does this one (CK1f) · since: 2026-11-09 · until: T's word · max_age: 60d
-- **191.3** · waits on spec 190 (the narration plot): its judge harness and T's engine pick there (DT1c) · since: 2026-11-30 · until: T's engine pick in spec 190 (NT1e) · max_age: 45d
 - **191.5** · attended: T rules on the first card-drafting tuning proposal (DT1e) · since: 2026-11-30 · until: T's word · max_age: 45d
 
 - **163.2** · attended: T does this one (TK1b) · since: 2026-11-09 · until: T's word · max_age: 30d

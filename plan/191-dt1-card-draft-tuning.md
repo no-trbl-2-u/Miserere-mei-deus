@@ -62,16 +62,16 @@
 
 1. [T to confirm #1] May a round propose edits only to the new guidance file? Default: yes, the flow, the card spec and the card voice are frozen. Or: `docs/lane-creator.md` too, still staged.
 2. [T to confirm #2] The judge's floor. Default: it names T's keep in 50% of held-out slots across the rotation (chance is 33%). Or: another number; or no floor, with the agreement printed beside every score.
-3. This spec waits on spec 190: 191.3 uses its judge harness (190.2) and 191.4 its engine (T's pick, 190.5). Spec 190 is in another open PR, so 191.3 carries `needs —` and a Held line instead; the line goes when 190.5 closes.
+3. Resolved (T, 2026-12-01, "flip it"): 191.3 measures the card judge now, on spec 190's judge harness (190.2, on `main`), before T picks an engine; 191.4 needs T's engine pick (190.5).
 
 ## Chunks
 
 Measure: 5 open · 3 closed · next A9
 
 - [ ] **191.3** The card judge, one family held out at a time · M · closes A4 · needs — · alias: DT1c
-  - Waits on spec 190 (Open question 3): built on its judge harness and model call. The report goes to `docs/reports/skill-tune/card-judge.md` with the commit it ran on.
+  - Built on spec 190's judge harness and model call (`scripts/skill-tune/model.mjs`, `scripts/skill-tune/narrate-score.mjs`), measured before T's engine pick (Open question 3). The report goes to `docs/reports/skill-tune/card-judge.md` with the commit it ran on.
   - Measure: agreement per held-out family beside chance, clean keeps per family, and "measurable" or "not measurable".
-- [ ] **191.4** The first tuning round on card drafting, staged · M · closes A5, A6 · needs 191.3 · alias: DT1d
+- [ ] **191.4** The first tuning round on card drafting, staged · M · closes A5, A6 · needs 191.3, 190.5 · alias: DT1d
   - One round with the engine T picked in spec 190; the proposal file; the test of A6.
   - Measure: a proposal file exists with its scores, or the run reports that no candidate beat the current guidance.
 - [ ] **191.5** T rules on the first proposal (attended) · S · closes A7 · needs 191.4 · alias: DT1e
