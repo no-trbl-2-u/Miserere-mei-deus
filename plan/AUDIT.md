@@ -58,6 +58,13 @@
 
 ## Pending
 
+### [ ] [finding] `index.tsx:169`: `adjustsFontSizeToFit` is ignored by react-native-web (the repo says so at… (PR #1799 review, 2026-12-01)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1799 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1799#issuecomment-7328797321). `axiomancer-mobile/app/(tabs)/inventory/index.tsx:169`: [a1:logic][a1:seams][control][tests] `adjustsFontSizeToFit` is ignored by react-native-web (the repo says so at `components/hazard/RouteSelect.tsx:183`), so on web `numberOfLines={1}` only ellipsizes a wide purse line beside the 28px title instead of shrinking it. The PR body says it was not rendered at 375 and has no test. The repo pattern is a computed size or spacing (`topStripMidSpacing`). The title Text also has no `flexShrink`, and `app/rest/index.tsx` reads the same `purseLine` untouched.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `index.tsx:169`: "N SHILLINGS" in the 22px bigNumber face shares a non-wrapping row with the 28px INVENTORY title… (PR #1798 review, 2026-12-01)
 - category: finding
 - impact: 5
