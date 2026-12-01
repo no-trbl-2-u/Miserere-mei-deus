@@ -469,10 +469,10 @@ WHERE s.sig IS NOT NULL
 ORDER BY fightsWorn DESC, casts DESC, signatureId`;
 
 const COLUMN_OF_FIGHT = `CASE WHEN fights.source = 'sim'
-        THEN COALESCE((SELECT p.policy_id FROM play_runs AS p WHERE p.run_id = fights.run_id), fights.solver)
+        THEN COALESCE((SELECT p.policy_id FROM play_runs AS p WHERE p.run_id = fights.run_id), 'unnamed')
         ELSE 'human' END`;
 const COLUMN_OF_DECK_EVENT = `CASE WHEN deck_events.source = 'sim'
-        THEN COALESCE((SELECT p.policy_id FROM play_runs AS p WHERE p.run_id = deck_events.run_id), deck_events.solver)
+        THEN COALESCE((SELECT p.policy_id FROM play_runs AS p WHERE p.run_id = deck_events.run_id), 'unnamed')
         ELSE 'human' END`;
 
 const VS_BOT_BUILD_SQL = `
