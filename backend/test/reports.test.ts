@@ -17,6 +17,7 @@ const BUILD = 'rep1234';
 const OTHER = 'other99';
 const SIG = 'sig5678';
 const SCRAP = 'scrap01';
+const OLDHAND = 'oldhand1';
 
 const die = (id: string, color: string, state = 'available', face = 'mana') => ({ id, color, state, face, temporary: false });
 
@@ -114,6 +115,39 @@ beforeAll(async () => {
         ] as never),
     }));
 
+    // Opening hand never stamped: no draw at all. Both plays are unmatched, and the second lands after turn end 2.
+    await post('/v1/fights', fight({
+        buildCommit: OLDHAND, deck: ['alpha', 'beta'],
+        events: stamp([
+            { kind: 'card-played', cardId: 'alpha', useBottom: false, dieId: null },
+            { kind: 'phase-resolved', phaseIndex: 0, mark: 'clear' },
+            { kind: 'phase-resolved', phaseIndex: 1, mark: 'clear' },
+            { kind: 'card-played', cardId: 'beta', useBottom: false, dieId: null },
+            { kind: 'combat-ended', outcome: 'defeat' },
+        ] as never),
+    }));
+    // Partly stamped: gamma drawn then played (matched); delta played with no draw (unmatched).
+    await post('/v1/fights', fight({
+        buildCommit: OLDHAND, deck: ['gamma', 'delta'],
+        events: stamp([
+            { kind: 'hand-drawn', cards: ['gamma'] },
+            { kind: 'card-played', cardId: 'gamma', useBottom: false, dieId: null },
+            { kind: 'phase-resolved', phaseIndex: 0, mark: 'clear' },
+            { kind: 'card-played', cardId: 'delta', useBottom: false, dieId: null },
+            { kind: 'combat-ended', outcome: 'defeat' },
+        ] as never),
+    }));
+    // A fully stamped fight: nothing unknown.
+    await post('/v1/fights', fight({
+        buildCommit: OLDHAND, deck: ['eps'],
+        events: stamp([
+            { kind: 'hand-drawn', cards: ['eps'] },
+            { kind: 'phase-resolved', phaseIndex: 0, mark: 'clear' },
+            { kind: 'card-played', cardId: 'eps', useBottom: false, dieId: null },
+            { kind: 'combat-ended', outcome: 'defeat' },
+        ] as never),
+    }));
+
     // Signature tracking (LR1g), under its own build. Fight 1 wears the Covenant and the Plea, casts the
     // Covenant twice and has the Plea refused once; fight 2 wears the Covenant and never casts it, with
     // two refused taps; fight 3 is an old post with nothing worn.
@@ -157,7 +191,7 @@ describe('the reports route', () => {
 describe('card-usage', () => {
     it('counts each card across the build\'s fights and deck events', async () => {
         const body = await report<CardUsageReport>(`/v1/reports/card-usage?build=${BUILD}`);
-        expect(body).toMatchObject({ report: 'card-usage', build: BUILD, card: null, fights: 2 });
+        expect(body).toMatchObject({ report: 'card-usage', build: BUILD, card: null, fights: 2, drawnUnknownFights: 1 });
         const zero = { drawn: 0, played: 0, free: 0, paid: 0, held: 0, fizzled: 0, offered: 0, picked: 0, skipped: 0, removed: 0, transformed: 0, transformedInto: 0, upgraded: 0 };
         expect(body.cards).toEqual([
             // Played from the opening hand, then drawn and played the turn it came: never held.
@@ -180,6 +214,18 @@ describe('card-usage', () => {
         expect((await report<CardUsageReport>(`/v1/reports/card-usage?build=${BUILD}`)).scrapsWithoutCard).toBe(0);
     });
 
+    it('A2: counts fights with a play that has no draw before it, and leaves those plays out of held', async () => {
+        const body = await report<CardUsageReport>(`/v1/reports/card-usage?build=${OLDHAND}`);
+        expect(body.drawnUnknownFights).toBe(2);
+        const row = (id: string) => body.cards.find(c => c.cardId === id);
+        expect(row('alpha')).toMatchObject({ drawn: 0, played: 1, held: 0 });
+        expect(row('beta')).toMatchObject({ drawn: 0, played: 1, held: 0 });
+        expect(row('gamma')).toMatchObject({ drawn: 1, played: 1, held: 0 });
+        expect(row('delta')).toMatchObject({ drawn: 0, played: 1, held: 0 });
+        expect(row('eps')).toMatchObject({ drawn: 1, played: 1, held: 1 });
+        expect((await report<CardUsageReport>(`/v1/reports/card-usage?build=${SCRAP}`)).drawnUnknownFights).toBe(0);
+    });
+
     it('narrows to one card with ?card=', async () => {
         const body = await report<CardUsageReport>(`/v1/reports/card-usage?build=${BUILD}&card=spark`);
         expect(body.card).toBe('spark');
@@ -200,6 +246,7 @@ describe('signature-usage', () => {
     it('A20: counts worn, cast, casts, casts per fight worn and refused taps per signature', async () => {
         const body = await report<SignatureUsageReport>(`/v1/reports/signature-usage?build=${SIG}`);
         expect(body).toMatchObject({ report: 'signature-usage', build: SIG, fights: 3 });
+        expect(body.fightsWornUnknown).toBe(0);
         expect(body.signatures).toEqual([
             // Worn in two fights, cast twice in one: 2 casts over 2 fights worn; two taps refused in the other.
             { signatureId: 'sig-crimson-covenant', fightsWorn: 2, fightsCast: 1, casts: 2, castsPerFight: 1, refused: 2 },

@@ -35,6 +35,7 @@ export interface CardUsageReport {
     card: string | null;
     fights: number;
     scrapsWithoutCard: number;
+    drawnUnknownFights: number;
     cards: CardUsageRow[];
 }
 
@@ -82,6 +83,7 @@ export interface SignatureUsageReport {
     build: string | null;
     source: PlayLogSourceFilter;
     fights: number;
+    fightsWornUnknown: number;
     signatures: SignatureUsageRow[];
 }
 
@@ -173,6 +175,7 @@ export interface RunPacingRow {
     avgResolvedBefore: number | null;
     avgLevel: number | null;
     avgVitae: number | null;
+    resolutionsWithoutStats: number;
     rests: number;
     withdrawals: number;
 }
@@ -239,8 +242,7 @@ WITH ${FIGHTS_CTE}
 SELECT COUNT(*) AS n FROM ev
 WHERE kind = 'conviction-gained' AND json_extract(v, '$.reason') = 'scrap' AND json_extract(v, '$.cardId') IS NULL`;
 
-const CARD_USAGE_SQL = `
-WITH ${FIGHTS_CTE},
+const HAND_CTES = `
     seg AS (
         SELECT ev.*, COALESCE(SUM(kind = 'phase-resolved') OVER (
             PARTITION BY fight_id ORDER BY ord ROWS BETWEEN UNBOUNDED PRECEDING AND 1 PRECEDING), 0) AS turn_ends
@@ -261,11 +263,36 @@ WITH ${FIGHTS_CTE},
         FROM seg WHERE kind = 'conviction-gained' AND json_extract(v, '$.reason') = 'scrap'
               AND json_extract(v, '$.cardId') IS NOT NULL
     ),
+    exits AS (
+        SELECT x.*, ROW_NUMBER() OVER (PARTITION BY fight_id, card_id ORDER BY ord) AS rnk,
+               (SELECT COUNT(*) FROM seg AS d, json_each(d.v, '$.cards') AS c
+                WHERE d.fight_id = x.fight_id AND d.kind = 'hand-drawn' AND d.ord < x.ord AND c.value = x.card_id) AS drawn_before
+        FROM (
+            SELECT fight_id, json_extract(v, '$.cardId') AS card_id, turn_ends, ord, kind = 'card-played' AS is_play
+            FROM seg
+            WHERE kind = 'card-played'
+               OR (kind = 'conviction-gained' AND json_extract(v, '$.reason') = 'scrap' AND json_extract(v, '$.cardId') IS NOT NULL)
+        ) AS x
+    ),
+    exit_gaps AS (
+        SELECT *, MAX(0, MAX(rnk - drawn_before) OVER (PARTITION BY fight_id, card_id)) AS gap FROM exits
+    ),
+    unmatched AS (
+        SELECT fight_id, card_id, turn_ends, is_play FROM exit_gaps WHERE rnk <= gap
+    )`;
+
+const DRAWN_UNKNOWN_SQL = `
+WITH ${FIGHTS_CTE},${HAND_CTES}
+SELECT COUNT(DISTINCT fight_id) AS n FROM unmatched WHERE is_play = 1`;
+
+const CARD_USAGE_SQL = `
+WITH ${FIGHTS_CTE},${HAND_CTES},
     per_fight AS (
         SELECT k.fight_id, k.card_id,
                COALESCE(d.n, 0) AS draws, COALESCE(d.ends, 0) AS draw_ends,
                COALESCE(p.n, 0) AS plays, COALESCE(p.ends, 0) + COALESCE(s.ends, 0) AS play_ends,
                COALESCE(p.n, 0) + COALESCE(s.n, 0) AS exits,
+               COALESCE(u.n, 0) AS unmatched, COALESCE(u.ends, 0) AS unmatched_ends,
                COALESCE(p.paid, 0) AS paid, fe.last_end
         FROM (SELECT fight_id, card_id FROM draws UNION SELECT fight_id, card_id FROM plays
               UNION SELECT fight_id, card_id FROM scraps) AS k
@@ -279,10 +306,13 @@ WITH ${FIGHTS_CTE},
         LEFT JOIN (SELECT fight_id, card_id, COUNT(*) AS n, SUM(turn_ends) AS ends
                    FROM scraps GROUP BY fight_id, card_id) AS s
                ON s.fight_id = k.fight_id AND s.card_id = k.card_id
+        LEFT JOIN (SELECT fight_id, card_id, COUNT(*) AS n, SUM(turn_ends) AS ends
+                   FROM unmatched GROUP BY fight_id, card_id) AS u
+               ON u.fight_id = k.fight_id AND u.card_id = k.card_id
     ),
     hand AS (
         SELECT card_id, SUM(draws) AS drawn, SUM(plays) AS played, SUM(paid) AS paid,
-               SUM(MAX(0, play_ends - draw_ends + MAX(0, draws - exits) * last_end)) AS held
+               SUM(MAX(0, play_ends - unmatched_ends - draw_ends + MAX(0, draws - (exits - unmatched)) * last_end)) AS held
         FROM per_fight GROUP BY card_id
     ),
     in_deck AS (
@@ -406,6 +436,10 @@ FROM (
 )
 GROUP BY enemy_id, cause
 ORDER BY enemyId, fights DESC, cause`;
+
+const WORN_UNKNOWN_SQL = `
+WITH ${FIGHTS_CTE}
+SELECT COUNT(*) AS n FROM f WHERE signatures_json IS NULL`;
 
 const SIGNATURE_USAGE_SQL = `
 WITH ${FIGHTS_CTE},
@@ -568,13 +602,14 @@ WITH r AS (
     resolved AS (
         SELECT source, pol, json_extract(p, '$.nodeId') AS node_id,
                AVG(json_extract(p, '$.level')) AS lvl, AVG(json_extract(p, '$.vitae')) AS vit,
+               COALESCE(SUM(json_extract(p, '$.level') IS NULL OR json_extract(p, '$.vitae') IS NULL), 0) AS no_stats,
                COALESCE(SUM(json_extract(p, '$.choice') = 'rest'), 0) AS rests,
                COALESCE(SUM(json_extract(p, '$.choice') = 'flee'), 0) AS withdrawals
         FROM ev WHERE kind = 'node-resolved' GROUP BY source, pol, node_id
     )
 SELECT e.source AS source, e.pol AS policyId, e.node_id AS nodeId, e.runs AS runs,
        ROUND(e.before, 1) AS avgResolvedBefore, ROUND(x.lvl, 1) AS avgLevel, ROUND(x.vit, 1) AS avgVitae,
-       COALESCE(x.rests, 0) AS rests, COALESCE(x.withdrawals, 0) AS withdrawals
+       COALESCE(x.no_stats, 0) AS resolutionsWithoutStats, COALESCE(x.rests, 0) AS rests, COALESCE(x.withdrawals, 0) AS withdrawals
 FROM entered AS e
 LEFT JOIN resolved AS x ON x.source = e.source AND x.pol IS e.pol AND x.node_id = e.node_id
 ORDER BY CASE e.source WHEN 'human' THEN 0 WHEN 'harness' THEN 1 ELSE 2 END, e.pol, e.runs DESC, e.node_id`;
@@ -636,9 +671,10 @@ export async function cardUsage(db: D1Database, query: ReportQuery): Promise<Car
     const source = sourceParam(query.source);
     const { results } = await db.prepare(CARD_USAGE_SQL).bind(query.build, source, query.card).all<CardUsageRow>();
     const scraps = await db.prepare(SCRAPS_WITHOUT_CARD_SQL).bind(query.build, source).first<{ n: number }>();
+    const unknown = await db.prepare(DRAWN_UNKNOWN_SQL).bind(query.build, source).first<{ n: number }>();
     return {
         report: 'card-usage', build: query.build, source: query.source, card: query.card, fights: await fightCount(db, query),
-        scrapsWithoutCard: scraps?.n ?? 0, cards: results,
+        scrapsWithoutCard: scraps?.n ?? 0, drawnUnknownFights: unknown?.n ?? 0, cards: results,
     };
 }
 
@@ -661,8 +697,10 @@ export async function cardGaps(db: D1Database, query: ReportQuery): Promise<Card
 
 export async function signatureUsage(db: D1Database, query: ReportQuery): Promise<SignatureUsageReport> {
     const { results } = await db.prepare(SIGNATURE_USAGE_SQL).bind(query.build, sourceParam(query.source)).all<SignatureUsageRow>();
+    const unknown = await db.prepare(WORN_UNKNOWN_SQL).bind(query.build, sourceParam(query.source)).first<{ n: number }>();
     return {
-        report: 'signature-usage', build: query.build, source: query.source, fights: await fightCount(db, query), signatures: results,
+        report: 'signature-usage', build: query.build, source: query.source, fights: await fightCount(db, query),
+        fightsWornUnknown: unknown?.n ?? 0, signatures: results,
     };
 }
 
