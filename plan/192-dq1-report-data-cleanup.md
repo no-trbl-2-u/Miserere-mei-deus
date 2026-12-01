@@ -38,9 +38,6 @@
 
 ## Acceptance
 
-- **A2** `card-usage` reports `drawnUnknownFights`: fights with a play that has no draw before it. Their opening plays are left out of `drawn` and `held`. A fixture pins both shapes.
-- **A3** `signature-usage` reports `fightsWornUnknown` for a null `signatures_json` and leaves those fights out of `fightsWorn` and `castsPerFight`.
-- **A4** `run-pacing` reports `resolutionsWithoutStats` per node beside `avgLevel` and `avgVitae`.
 - **A5** The sim posts a non-null `policyId` on every run (a test fails a run opened without one); `card-vs-bot` reads no `solver`; a stored sim run with no policy lands in the `unnamed` column.
 - **A6** One table in `reports.ts` gives each report its `?source=` default and the filters it reads; `index.ts` names no report; a test walks every report name and pins today's default for each.
 
@@ -51,11 +48,8 @@
 
 ## Chunks
 
-Measure: 5 open · 1 closed · next A7
+Measure: 2 open · 4 closed · next A7
 
-- [ ] **192.2** Rows from older builds count as unknown · M · closes A2, A3, A4 · needs — · alias: DQ1b
-  - `reports.ts` SQL and its tests only; `docs/adr/0004-play-log-reports.md` gains the three figures.
-  - Measure: the three `unknown` figures appear in their reports on the test D1.
 - [ ] **192.3** Every sim run names its policy · S · closes A5 · needs — · alias: DQ1c
   - The sim's run opener, its test, and the `card-vs-bot` SQL.
   - Measure: `card-vs-bot` on the test D1 has no column named after a solver.

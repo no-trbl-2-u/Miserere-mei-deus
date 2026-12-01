@@ -788,3 +788,4 @@
 - 2026-11-30 · 191.2 (alias: DT1b) · Card drafting reads a learned-guidance file, empty for now · 132a65ec..132a65ec (#1786)
 - 2026-12-01 · 99.12 · plan-check fails a "needs <id>" in an Asap lane entry · 164c41ed..164c41ed (#1787)
 - 2026-12-01 · 192.1 (alias: DQ1a) · A scrapped card is counted by name in card-usage · 1657acfa..1657acfa (#1788)
+- 2026-12-01 · 192.2 (alias: DQ1b) · Reports count rows from older builds as unknown · 01ce8a6b..01ce8a6b (#1789)

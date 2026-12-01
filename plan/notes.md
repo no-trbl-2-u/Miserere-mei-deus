@@ -590,3 +590,5 @@ Left as they are: `docs/reports/chapter1-enemies.md` (a generated report, re-rec
 - The README edit drops the "needs" clauses from spec 191's Asap lane entries before a close can trip them (footgun `lane-prose-needs`).
 
 - Defaults taken heads down (191.2): `docs/lane-creator-drafting.md` is titled "Learned from T's picks" and holds only its header and "None has been adopted yet."; step 3 in `docs/lane-creator.md` and `.claude/commands/lane-creator.md` each gained one added sentence naming it, with no rule moved or reworded.
+
+- `fightsWornUnknown` (192.2, A3) reads `signatures_json IS NULL`, but migration 0005 made the column `NOT NULL DEFAULT '[]'`, so a pre-0005 fight reads `'[]'` and looks like "wore none"; the figure is always 0 on the live D1. Fixing E3 needs a migration or another marker; spec 192's wording assumes a null that cannot occur. (found by the 192.2 builder, 2026-12-01)
