@@ -256,6 +256,9 @@ function checkRoadmap(specs, readme, chunkIds, specNums) {
     if (entry && !chunkIds.has(entry[1]) && !specNums.has(entry[1])) {
       failures.push(`${at}: the ${lane} lane names ${entry[1]}, which no spec lists (a closed chunk leaves the lanes)`)
     }
+    if (lane === 'Asap' && entry && /\bneeds\s+\d+\.\d+/.test(line)) {
+      failures.push(`${at}: an Asap lane entry names only its own chunk; a "needs <id>" in its prose cannot be cut when that chunk closes, so put the need in the spec's chunk line (footgun lane-prose-needs)`)
+    }
     if (lane === 'Held' && /\bauto-promoted\b/.test(line)) {
       const auto = parseAutoHeld(line)
       if (!auto) failures.push(`${at}: an auto-promoted Held line reads "- NN · auto-promoted, veto until YYYY-MM-DD (#<issue>) · max_age: <n>d · fallback: release"`)

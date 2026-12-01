@@ -187,6 +187,13 @@ test('the roadmap links no spec that is gone, and its N left is true', () => {
   assert.match(checkPlan({ specs: [s], readme: stale, archive: null }).join('\n'), /says 3 left, 07-search\.md lists 2/)
 })
 
+test('an Asap lane entry with a "needs <id>" clause fails (footgun lane-prose-needs)', () => {
+  const s = spec(GOOD)
+  const lanes = (asap) => `**Asap** (in order):\n\n${asap}\n\n**Held** (waits):\n\n- (none)\n\n## Specs\n\n${README}`
+  assert.deepEqual(checkPlan({ specs: [s], readme: lanes('- **07.3** · c (T, 2026-11-09)'), archive: null }), [])
+  assert.match(checkPlan({ specs: [s], readme: lanes('- **07.3** · c (T, 2026-11-09; needs 07.2)'), archive: null }).join('\n'), /Asap lane entry names only its own chunk/)
+})
+
 test('the Asap and Held lanes name only chunks or specs still in the plan', () => {
   const s = spec(GOOD)
   const lanes = (asap, held) => `**Asap** (in order):\n\n${asap}\n\n**Held** (waits):\n\n${held}\n\n## Specs\n\n${README}\n- **07.1** not a lane line`
