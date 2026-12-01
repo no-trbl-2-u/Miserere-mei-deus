@@ -784,3 +784,5 @@
 - 2026-11-30 · 190.2 (alias: NT1b) · The narrate judge measured against T: not measurable yet · 35b4c8f2..35b4c8f2 (#1785)
 - 2026-11-30 · 190.3 (alias: NT1c) · One Node tuning round run; nothing kept under the judge · 73ee6ad0..e305883b (#1785)
 - 2026-11-30 · 190.4 (alias: NT1d) · One SkillOpt package round run; nothing kept · 15fb6a8d..15fb6a8d (#1785)
+- 2026-11-30 · 191.1 (alias: DT1a) · Card ledgers read into one pick record per slot · 4a534d49..9ceb0377 (#1786)
+- 2026-11-30 · 191.2 (alias: DT1b) · Card drafting reads a learned-guidance file, empty for now · 132a65ec..132a65ec (#1786)

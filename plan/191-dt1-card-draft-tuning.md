@@ -52,9 +52,6 @@
 
 ## Acceptance
 
-- **A1** `node scripts/skill-tune/card-data.mjs` prints one record per slot for all four families with a count per family; a test pins Defender's P-01 (keep P-01a, cuts P-01b and P-01c, note "No max", edited) and Blood Price's table form, and fails on a verdict line or a `CARDS` entry it cannot read.
-- **A2** No record carries a colour, a `job` or a card name; a test pins it on the two families voted before CL1.
-- **A3** `docs/lane-creator-drafting.md` exists with its header and no guidance, and step 3 in `.claude/commands/lane-creator.md` and `docs/lane-creator.md` names it.
 - **A4** The judge's top-pick agreement with T is reported per held-out family with the slot count, beside chance, and the run reports "not measurable" below the floor. The same report prints clean keeps per family.
 - **A5** A tuning round writes `plan/ballots/tuning/card-drafting-<date>.md` with the diff, the scores per held-out family, the judge's agreement and three before-and-after drafts, and proposes nothing when no candidate beats the current guidance.
 - **A6** A test fails when a tuning round's change set touches `docs/lane-creator-drafting.md` outside an attended adoption, any ballot or ledger, or any file under the two game packages.
@@ -69,18 +66,12 @@
 
 ## Chunks
 
-Measure: 8 open · 0 closed · next A9
+Measure: 5 open · 3 closed · next A9
 
-- [ ] **191.1** Pick records from the four family ledgers and their ballots · M · closes A1, A2 · needs — · alias: DT1a
-  - `scripts/skill-tune/card-data.mjs` and its test in the root `npm test`. Reads the four ledgers and the four ballot pages; writes nothing to the repo.
-  - Measure: a count of slots, clean keeps and edited keeps per family is printed.
-- [ ] **191.2** The learned drafting guidance, one file step 3 reads · S · closes A3 · needs — · alias: DT1b
-  - The empty file with its header (what it is, who may edit it), and one line in each of the two lane-creator files. No rule is moved or reworded.
-  - Measure: the file exists and both step 3 texts name it.
-- [ ] **191.3** The card judge, one family held out at a time · M · closes A4 · needs 191.1 · alias: DT1c
+- [ ] **191.3** The card judge, one family held out at a time · M · closes A4 · needs — · alias: DT1c
   - Waits on spec 190 (Open question 3): built on its judge harness and model call. The report goes to `docs/reports/skill-tune/card-judge.md` with the commit it ran on.
   - Measure: agreement per held-out family beside chance, clean keeps per family, and "measurable" or "not measurable".
-- [ ] **191.4** The first tuning round on card drafting, staged · M · closes A5, A6 · needs 191.2, 191.3 · alias: DT1d
+- [ ] **191.4** The first tuning round on card drafting, staged · M · closes A5, A6 · needs 191.3 · alias: DT1d
   - One round with the engine T picked in spec 190; the proposal file; the test of A6.
   - Measure: a proposal file exists with its scores, or the run reports that no candidate beat the current guidance.
 - [ ] **191.5** T rules on the first proposal (attended) · S · closes A7 · needs 191.4 · alias: DT1e
