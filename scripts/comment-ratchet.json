@@ -1,4 +1,11 @@
 {
-  "dirs": ["backend/src"],
+  "dirs": [
+    "backend/src",
+    "axiomancer-mechanics/src/NPCs",
+    "axiomancer-mechanics/src/Atlas",
+    "axiomancer-mechanics/src/Log",
+    "axiomancer-mechanics/src/Utils",
+    "axiomancer-mechanics/src/Effects"
+  ],
   "allowed": {}
 }

@@ -1,19 +1,3 @@
-/**
- * AXM Log — the ring-buffer logger and its global singleton.
- *
- * Design laws (mirrors the repo's telemetry/io conventions):
- * - NEVER throws and never blocks gameplay: every public method body and
- *   every sink invocation is individually guarded. A logging bug costs log
- *   lines, never a turn.
- * - Default OFF. `isLoggingEnabled()` is a raw module-boolean read so hot
- *   paths (the combat sim runs thousands of encounters through `withLog`)
- *   pay one branch when disabled.
- * - Zero dependencies, platform-neutral: usable from the engine, the CLIs
- *   (which attach fs sinks from the CLI layer), and mobile via `@mechanics`.
- * - Bounded: fixed-capacity ring; rotation is counted in `stats().dropped`,
- *   never silent data loss presented as coverage.
- */
-
 import type { CombatEvent } from '../Combat/combat.encounter.types';
 import {
     AXM_LOG_LEVEL_RANK, AxmLogDomain, AxmLogEntry, AxmLogFilter, AxmLogLevel,
@@ -27,18 +11,12 @@ export interface AxmLogger {
     info(domain: AxmLogDomain, kind: string, data?: unknown, msg?: string): void;
     warn(domain: AxmLogDomain, kind: string, data?: unknown, msg?: string): void;
     error(domain: AxmLogDomain, kind: string, data?: unknown, msg?: string): void;
-    /** Buffered entries oldest → newest, optionally filtered. Returns copies
-     *  of the array (entries themselves are shared, treat as read-only). */
     entries(filter?: AxmLogFilter): AxmLogEntry[];
-    /** Last `n` entries (after filtering), oldest → newest. */
     tail(n: number, filter?: AxmLogFilter): AxmLogEntry[];
-    /** Empties the buffer. `seq` keeps counting; `dropped` is unaffected. */
     clear(): void;
     stats(): AxmLoggerStats;
-    /** Registers a sink; returns an unsubscribe function. */
     addSink(sink: AxmLogSink): () => void;
     configure(config: AxmLoggerConfig): void;
-    /** Whether an entry at this level/domain would currently be accepted. */
     isEnabled(level?: AxmLogLevel, domain?: AxmLogDomain): boolean;
 }
 
@@ -55,8 +33,6 @@ export function createAxmLogger(config?: AxmLoggerConfig): AxmLogger {
         config?.domains ? new Set(config.domains) : null;
     let capacity = Math.max(1, config?.capacity ?? DEFAULT_CAPACITY);
 
-    // Ring buffer: fixed array + write head. `size` grows to capacity then
-    // sticks; `head` is the NEXT write slot (oldest entry once full).
     let buf: (AxmLogEntry | undefined)[] = new Array(capacity);
     let head = 0;
     let size = 0;
@@ -81,7 +57,7 @@ export function createAxmLogger(config?: AxmLoggerConfig): AxmLogger {
         byLevel[entry.level] += 1;
         byDomain[entry.domain] = (byDomain[entry.domain] ?? 0) + 1;
         for (const sink of sinks) {
-            try { sink(entry); } catch { /* a broken sink never breaks play */ }
+            try { sink(entry); } catch { continue; }
         }
     }
 
@@ -123,7 +99,7 @@ export function createAxmLogger(config?: AxmLoggerConfig): AxmLogger {
             if (msg !== undefined) entry.msg = msg;
             if (data !== undefined) entry.data = data;
             push(entry);
-        } catch { /* never throw */ }
+        } catch { return; }
     }
 
     return {
@@ -147,7 +123,7 @@ export function createAxmLogger(config?: AxmLoggerConfig): AxmLogger {
                 buf = new Array(capacity);
                 head = 0;
                 size = 0;
-            } catch { /* never throw */ }
+            } catch { return; }
         },
         stats(): AxmLoggerStats {
             try {
@@ -193,7 +169,7 @@ export function createAxmLogger(config?: AxmLoggerConfig): AxmLogger {
                         size += 1;
                     }
                 }
-            } catch { /* never throw */ }
+            } catch { return; }
         },
         isEnabled(level?: AxmLogLevel, domain?: AxmLogDomain): boolean {
             try { return level === undefined ? enabled : accepts(level, domain); } catch { return false; }
@@ -201,21 +177,13 @@ export function createAxmLogger(config?: AxmLoggerConfig): AxmLogger {
     };
 }
 
-// ---------------------------------------------------------------------------
-// The global singleton + hot-path flag (pattern: combat.upgradeable-dice.ts)
-// ---------------------------------------------------------------------------
-
 let loggingEnabled = false;
 let globalLogger: AxmLogger | null = null;
 
-/** The raw hot-path guard: one boolean read. Engine taps check this BEFORE
- *  touching the logger so disabled logging costs a single branch. */
 export function isLoggingEnabled(): boolean {
     return loggingEnabled;
 }
 
-/** The process-wide logger. Created lazily, disabled until
- *  `configureLogging({ enabled: true })`. */
 export function getLogger(): AxmLogger {
     if (!globalLogger) {
         globalLogger = createAxmLogger({ enabled: loggingEnabled });
@@ -223,30 +191,21 @@ export function getLogger(): AxmLogger {
     return globalLogger;
 }
 
-/** Enables/reconfigures the global logger. Mobile calls this at boot; the
- *  game CLI calls it when `--log-level`/`--log-file` are passed. Sims and
- *  tests leave it off. */
 export function configureLogging(config: AxmLoggerConfig): void {
     try {
         if (config.enabled !== undefined) loggingEnabled = config.enabled;
         getLogger().configure({ ...config, enabled: loggingEnabled });
-    } catch { /* never throw */ }
+    } catch { return; }
 }
 
-/** Test hygiene: drops the singleton and disables the flag. */
 export function resetLoggingForTests(): void {
     loggingEnabled = false;
     globalLogger = null;
 }
 
-/**
- * Combat tap helper: forwards a resolver's event batch into the log stream.
- * Called from `withLog` (combat.engine.ts) behind `isLoggingEnabled()`.
- * CombatEvents are small plain-data objects, safe to store by reference.
- */
 export function forwardCombatEventsToLog(events: readonly CombatEvent[]): void {
     try {
         const logger = getLogger();
         for (const e of events) logger.debug('combat', e.kind, e);
-    } catch { /* never throw */ }
+    } catch { return; }
 }

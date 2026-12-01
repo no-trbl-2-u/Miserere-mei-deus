@@ -1,16 +1,3 @@
-/**
- * Hermetic E2E — the card-vocabulary BAN LIST.
- *
- * Effect ids that non-card content (items, consumables, the Cards system,
- * enemy passives) resolves carry tags `["support", "non-card"]` — those may
- * EXIST in the library JSONs but may never be referenced by a combat card.
- * The retired CARD-vocabulary ids below are banned from `cards.library.ts`
- * forever (ids die; they are never renamed).
- *
- * A card may name any live effect id. What is enforced is that a card's
- * effect ids must RESOLVE, and the retired ids stay dead forever.
- */
-
 import { describe, it, expect } from 'vitest';
 
 import debuffsJson from '../debuffs.library.json';
@@ -22,49 +9,31 @@ import { EFFECT_INTERACTIONS } from '../amplification.registry';
 import { AUTHORED_THREAT_SEQUENCES } from '../../Combat/combat.threat-sequences';
 import { flattenAuthoredSteps } from '../../Combat/combat.threat';
 
-// ─── The canonical card vocabulary ───────────────────────────────────────────
-
-// The card vocabulary. debuff_creeping_doom is the Doom species (grows per
-// enemy action, no calendar; card-local, not an atlas keyword); its only card
-// lives in the 'doom-species' sandbox set until promotion.
 const CARD_EFFECT_SET = new Set([
     'debuff_poison',
     'debuff_bleed',
     'debuff_mark',
     'debuff_quarter',
-    // VULNERABLE, carried by the grey office's Word.
     'debuff_vulnerable',
-    // SHOCK: foes place it first; future lanes give it to cards.
     'debuff_shock',
     'debuff_creeping_doom',
 ]);
 
-/**
- * Retired card-vocabulary ids — every one is banned from the card library
- * forever. Some survive in the JSONs as support/non-card entries
- * (items and the Cards system still resolve them); cards may not touch them.
- */
 const RETIRED_CARD_VOCABULARY = [
-    // Deleted from the library JSONs.
     'debuff_backfire', 'buff_thorns', 'debuff_kindling_ember',
     'debuff_nettle_sting', 'buff_grace_momentum',
-    // Keyword-less themed clones, DELETED from the library JSONs.
-    // Ids die; they are never renamed and never resurrected.
     'debuff_argument_wound', 'debuff_echo_sting', 'debuff_foretold_wound',
     'debuff_backfire_acute',
-    // DoT clones
     'debuff_burn', 'debuff_hemorrhage', 'debuff_septic', 'debuff_unraveling',
     'debuff_despair', 'debuff_torment', 'debuff_strong_poison',
     'debuff_strong_burn', 'debuff_acid', 'debuff_frostbite',
     'debuff_tartarus_rot', 'debuff_basilisk_venom', 'debuff_harpy_torment',
     'debuff_hp_decay',
-    // the control zoo
     'debuff_stun', 'debuff_sleep', 'debuff_petrify', 'debuff_paralyze',
     'debuff_charm', 'debuff_silence', 'debuff_confusion', 'debuff_fear',
     'debuff_slow', 'debuff_root', 'debuff_daze', 'debuff_blind',
     'debuff_knockdown', 'debuff_berserk', 'debuff_gorgon_gaze',
     'debuff_minotaur_maze', 'debuff_lethe_fog',
-    // the stat-down zoo
     'debuff_weaken', 'debuff_enfeeble', 'debuff_sunder',
     'debuff_expose', 'debuff_curse', 'debuff_evasion_down',
     'debuff_accuracy_down', 'debuff_defense_down', 'debuff_fatigue',
@@ -74,11 +43,9 @@ const RETIRED_CARD_VOCABULARY = [
     'debuff_icarus_descent', 'debuff_hubris_brand', 'debuff_minor_unsteadiness',
     'debuff_dispel', 'debuff_straw_man_echo', 'debuff_post_hoc_tremor',
     'debuff_affirming_consequent',
-    // the retired Tier 1 stance layer
     'tier1_body_attack', 'tier1_body_defend', 'tier1_mind_attack',
     'tier1_mind_defend', 'tier1_heart_attack', 'tier1_heart_defend',
     'tier1_mind_mark',
-    // the buff zoo
     'buff_attack_up', 'buff_defend_up', 'buff_accuracy_up', 'buff_evasion_up',
     'buff_critical_rate_up', 'buff_critical_damage_up', 'buff_haste',
     'buff_regeneration', 'buff_max_hp_up', 'buff_barrier',
@@ -107,7 +74,6 @@ const supportIds = new Set(
     entries.filter(e => (e.tags ?? []).includes('non-card')).map(e => e.id),
 );
 
-/** Every effect id a card can reference, across every reference channel. */
 function effectIdsReferencedBy(card: Card): string[] {
     const ids: string[] = [];
     const fromRider = (rider?: CardRider) => {
@@ -127,8 +93,6 @@ describe('effect deprecation contract (spec 32 v3 §3) — the ban list', () => 
         }
     });
 
-    // A card may name any live effect id, but never one that does not
-    // resolve (a typo, a deleted id, a rename).
     it('every effect id a card references RESOLVES in the effects library', () => {
         for (const card of cardLibrary) {
             for (const id of effectIdsReferencedBy(card)) {
@@ -150,16 +114,12 @@ describe('effect deprecation contract (spec 32 v3 §3) — the ban list', () => 
     });
 
     it('support-tagged effects may EXIST in the JSONs but are never card-referenced', () => {
-        // Existence: support entries stay resolvable forever (items, consumables,
-        // the Cards system, and old saves resolve them).
         for (const id of supportIds) {
             expect(lookupEffect(id), `support id ${id} must stay resolvable`).toBeDefined();
         }
-        // Exclusivity: support and card sets are disjoint.
         for (const id of CARD_EFFECT_SET) {
             expect(supportIds.has(id), `${id} must not be tagged non-card`).toBe(false);
         }
-        // The whole library is exactly card set + support set.
         for (const id of libraryIds) {
             expect(
                 CARD_EFFECT_SET.has(id) || supportIds.has(id),
@@ -170,7 +130,6 @@ describe('effect deprecation contract (spec 32 v3 §3) — the ban list', () => 
 
     it('threat sequences and the combo registry speak only live ids; combos speak only card ids', () => {
         for (const [slug, steps] of Object.entries(AUTHORED_THREAT_SEQUENCES)) {
-            // Branch steps contribute BOTH forks to the id audit.
             for (const p of flattenAuthoredSteps(steps)) {
                 const id = p.threatEffectId;
                 if (id) expect(libraryIds.has(id), `${slug} threat uses unknown ${id}`).toBe(true);
@@ -185,7 +144,6 @@ describe('effect deprecation contract (spec 32 v3 §3) — the ban list', () => 
     });
 
     it('every card-vocabulary effect does something the engine reads (no-op regression guard)', () => {
-        // The live-channel list the HP engine + Fate Engine actually consume.
         for (const id of CARD_EFFECT_SET) {
             const def = lookupEffect(id)!;
             const p = def.payload;

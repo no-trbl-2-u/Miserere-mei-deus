@@ -1,14 +1,3 @@
-/**
- * Every dialogue offers a way out among its choices.
- *
- * The dialogue screen no longer draws a separate "walk away" row, so
- * the only exit is a choice that ends the conversation (one with no
- * `nextNodeId`). A node that is a dead end (no choices) or whose choices all
- * loop or sit behind a gate strands the player. This walks every dialogue tree
- * in play (the live rosters plus the fixture trees) and fails any node that
- * cannot reach an ungated ending choice.
- */
-
 import { describe, it, expect } from 'vitest';
 
 import { FIXTURE_NPC } from '../../Game/fixtures/fixture-content';
@@ -16,9 +5,7 @@ import { LONG_START_DIALOGUE } from '../../Game/fixtures/quest-chain-long.fixtur
 import { collectRosterSources, dialogueTrees } from '../../World/roster-health';
 import type { DialogueTree } from '../types';
 
-/** Node ids (reachable from the root) with no route to an ungated ending. */
 export function stuckNodes(tree: DialogueTree): string[] {
-    // A choice with a `requires` gate may be hidden, so it cannot be the way out.
     const open = (id: string) => (tree.nodes[id]?.choices ?? []).filter(c => c.requires === undefined);
     const canLeave = new Set<string>();
     let grew = true;

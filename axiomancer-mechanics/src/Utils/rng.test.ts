@@ -1,15 +1,3 @@
-/**
- * The seeded engine RNG.
- *
- * The contract this file pins:
- *   · nearby seeds open on unrelated draws, so a seeded shuffle does not
- *     deal the same card last for every small seed (the bias a raw
- *     Park-Miller step from seeds 1..N had: a first draw of ~seed × 2.2e-5);
- *   · `setState` restores a saved state verbatim, so a reload resumes the
- *     exact stream (it never scrambles);
- *   · the same seed always gives the same stream.
- */
-
 import { describe, it, expect } from 'vitest';
 
 import { getRng, scrambleSeed, setSeed } from './rng';
@@ -31,7 +19,6 @@ describe('seeding', () => {
             const deck = Array.from({ length: 30 }, (_, k) => k);
             return shuffleCombatDeck(deck, () => getRng().random()).indexOf(0);
         });
-        // Uniform would put ~7 of 200 at the last slot; the old bias put all 200.
         expect(positions.filter(p => p === 29).length).toBeLessThan(25);
         expect(new Set(positions).size).toBeGreaterThan(20);
     });

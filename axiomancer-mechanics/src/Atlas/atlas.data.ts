@@ -1,14 +1,3 @@
-/**
- * The atlas data: one plain object built from the game's libraries, for the
- * private DevLog's Atlas page. Pure: it reads the libraries and writes
- * nothing; `scripts/export-catalog.ts` is the one place that writes it to
- * `devlog/data/atlas.json`. Nothing imports this module.
- *
- * Every number here is read from the library that owns it, never typed in:
- * the page's calculators read `formulas`, and `atlas.data.test.ts` pins each
- * section to its source.
- */
-
 import { cardLibrary } from '../Cards/cards.library';
 import { CARD_LANES } from '../Cards/card.lanes';
 import { printedKeywords } from '../Cards/card-rules';
@@ -29,11 +18,8 @@ import { experienceToNext, experienceForLevel } from '../Character/experience';
 import { PLAYER_VITAE_BASE, RESOURCE_MULTIPLIERS } from '../Game/game-mechanics.constants';
 import type { Reward } from '../World/types';
 
-/** The highest level the XP table lists. */
 export const ATLAS_MAX_LEVEL = 50;
-/** The stats the scaling table lists (0 to this, inclusive). */
 export const ATLAS_MAX_STAT = 20;
-/** The base amount the scaling table scales. */
 export const ATLAS_SCALING_BASE = 10;
 
 export interface AtlasMeta {
@@ -49,7 +35,6 @@ export interface AtlasCard {
     type: string;
     rank: number;
     keywords: string[];
-    /** A Global's trigger (`turn`, `sac` or `curse`); null for every other card. */
     trigger: string | null;
 }
 
@@ -63,7 +48,6 @@ export interface AtlasData {
     signatures: { id: string; name: string; cost: number; description: string }[];
     enemies: {
         id: string; name: string; level: number; difficulty: string | null;
-        /** The authored VITAE, and the live VITAE at the base multiplier (a fight past level {@link EARLY_ENCOUNTER_MAX_LEVEL}). */
         vitae: number; liveVitae: number;
     }[];
     regions: {
@@ -78,9 +62,7 @@ export interface AtlasData {
     formulas: {
         PLAYER_VITAE_BASE: number;
         RESOURCE_MULTIPLIERS: { VITAE_PER_BODY: number; VITAE_PER_MIND: number; VITAE_PER_HEART: number };
-        /** The base live multiplier: every fight past {@link EARLY_ENCOUNTER_MAX_LEVEL}. */
         LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER: number;
-        /** The early multiplier, for fights at player levels 1 to {@link EARLY_ENCOUNTER_MAX_LEVEL}. */
         EARLY_ENCOUNTER_ENEMY_HP_MULTIPLIER: number;
         EARLY_ENCOUNTER_MAX_LEVEL: number;
         scalingBase: number;
@@ -89,7 +71,6 @@ export interface AtlasData {
     meta: AtlasMeta;
 }
 
-/** A reward as one short label. */
 function rewardLabel(r: Reward): string {
     if (typeof r === 'string') return r;
     if ('kind' in r) {
@@ -105,16 +86,10 @@ function rewardLabel(r: Reward): string {
     return (r as { name?: string }).name ?? 'item';
 }
 
-/** A node's own event kind; a scene in its slot is not its kind, so a start node with only a scene reads `none`. */
 function nodeKind(continent: string, map: string, nodeId: string): string {
     return getNodeEventPool(continent, map, nodeId)?.entries[0]?.kind ?? 'none';
 }
 
-/**
- * Builds the atlas from the libraries.
- *
- * @param meta - The commit and date to stamp; the exporter reads them from git.
- */
 export function buildAtlasData(meta: AtlasMeta = { commit: 'unknown', generatedAt: '' }): AtlasData {
     const seen = new Set<string>();
     const cards: AtlasCard[] = [];

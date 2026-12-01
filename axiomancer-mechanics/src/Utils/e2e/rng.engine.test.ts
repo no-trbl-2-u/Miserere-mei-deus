@@ -4,7 +4,6 @@ import { randomInt } from '../index';
 
 describe('RNG engine', () => {
     beforeEach(() => {
-        // Reset to default for each test
         setSeed('test_seed');
     });
     
@@ -42,14 +41,12 @@ describe('RNG engine', () => {
     it('persists and restores state correctly', () => {
         setSeed('state_test');
         
-        // Generate some numbers to advance the state
         getRng().random();
         getRng().random();
         const stateAfterTwo = getRng().getState();
         
         const nextValue = getRng().random();
         
-        // Restore state and verify next value matches
         getRng().setState(stateAfterTwo);
         expect(getRng().random()).toBe(nextValue);
     });

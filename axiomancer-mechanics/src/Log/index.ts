@@ -1,5 +1,3 @@
-/** AXM Log barrel — see docs/logging.md for the contract. */
-
 export {
     createAxmLogger, getLogger, configureLogging, isLoggingEnabled,
     resetLoggingForTests, forwardCombatEventsToLog,
