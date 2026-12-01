@@ -14,7 +14,7 @@
 - **M1.** `calculateMaxHealth(level, stats)` (`Utils/index.ts`) ignores `level`; callers in `Game/game.reducer.ts`, `Combat/combat.stage-profiles.ts` and `CLI/lane-pacing.cli.ts` still pass it.
 - **M2.** `deepClone` (`Utils/index.ts`) round-trips through JSON: it drops `undefined`, functions and symbols, and throws on cycles. 15 non-test callers.
 - **M3.** `DialogueMap` and `NPC.dialogue` (`NPCs/types.ts`) are declared for "older NPC data"; no NPC, in the engine or the app, uses them.
-- **M4.** `InteractionType` (`Effects/interactions.ts`) has four members; only `amplify_damage` is consumed (`Combat/effect-modifiers.ts`), and the registry uses only it (`docs/adr/0009`).
+- **M4.** `InteractionType` (`Effects/interactions.ts`) has four members; only `amplify_damage` is consumed (`Combat/effect-modifiers.ts`), and the registry uses only it (`axiomancer-mechanics/docs/adr/ADR-0012-status-effect-engine.md`).
 - **M5.** `NPCs/e2e/dialogue.engine.test.ts` casts a made-up quest name past the `QuestName` union.
 - **M6.** Two tests in `Effects/e2e/status-depth.engine.test.ts` assert arithmetic they compute themselves (one "assumes 2 basic attacks"; one expects no combo to fire).
 - **M7.** `damageOverTime.damageType` (`Effects/types.ts`) was "reserved for future immunities"; it is read only as a UI accent (`axiomancer-mobile/state/presenters/tooltip.engine.ts`).
