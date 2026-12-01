@@ -58,6 +58,20 @@
 
 ## Pending
 
+### [ ] [debt] `card-score.mjs:60`: Rulings go into the prompt verbatim and `stripIds` covers only `why`, so candidate ids and colour… (PR #1791 review, 2026-12-01)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1791 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1791#issuecomment-7307378011). `scripts/skill-tune/card-score.mjs:60`: [a1:seams][control] Rulings go into the prompt verbatim and `stripIds` covers only `why`, so candidate ids and colour words reach the judge, against the stated no-id/no-colour contract.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `card-score.test.mjs:1`: Nothing tests the `card-judge.mjs` CLI path (ledger load, rulings lookup, cap wiring, report… (PR #1791 review, 2026-12-01)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1791 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1791#issuecomment-7307378011). `scripts/skill-tune/card-score.test.mjs:1`: [tests] Nothing tests the `card-judge.mjs` CLI path (ledger load, rulings lookup, cap wiring, report write), and `scripts/` is on no `verify-*` workflow.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `reports.ts:442`: `WORN_UNKNOWN_SQL` tests `signatures_json IS NULL`, but migration 0005 made the column `NOT NULL… (PR #1789 review, 2026-12-01)
 - category: finding
 - impact: 5
