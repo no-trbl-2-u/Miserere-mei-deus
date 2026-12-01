@@ -1,13 +1,13 @@
 # Live deadlines — the queue
 
-> Generated 2026-11-30 by `node scripts/deadlines.mjs --write` from `plan/deadlines.md` (the whole plan) and the
+> Generated 2026-12-01 by `node scripts/deadlines.mjs --write` from `plan/deadlines.md` (the whole plan) and the
 > build plan. Do not edit by hand: change `plan/deadlines.md`. An act has no date of its own: it serves a
 > milestone, and the queue's order is its priority. The forecast assumes 10 h a week.
 
 ## Milestones
 
-- **2026-11-30** — Mon, Nov 30 (today): 33 acts open (11.5 h), 11.5 h queued up to it, 0 h available: over by 11.5 h; at this pace the queue reaches it Wed, Dec 9.
-- **2026-12-26** — Sat, Dec 26 (in 26 days): 25 acts open (31.5 h), 43 h queued up to it, 37.1 h available: over by 5.9 h; at this pace the queue reaches it Thu, Dec 31.
+- **2026-11-30** — Mon, Nov 30 (1 day overdue): 33 acts open (11.5 h), 11.5 h queued up to it, 0 h available: over by 11.5 h; at this pace the queue reaches it Thu, Dec 10.
+- **2026-12-26** — Sat, Dec 26 (in 25 days): 25 acts open (31.5 h), 43 h queued up to it, 35.7 h available: over by 7.3 h; at this pace the queue reaches it Fri, Jan 1.
 
 ## This week (10 h)
 
@@ -24,7 +24,7 @@
 | 9 | Play your quest line on the preview build and rule on its lines (0.5 h) | 0.5 | needs you: your task |
 | 10 | File what is still broken (`/plot` or `/messy`) and decide what the release run must show (1 h) | 1 | needs you: your task |
 
-41 more acts are ready after these.
+42 more acts are ready after these.
 
 ## Waiting on the loop
 
@@ -32,7 +32,6 @@
 - Card sessions (owner-led) (from the build plan) — the loop still owes 134.3
 - Labyrinth re-theme (owner-led) (from the build plan) — the loop still owes 134.5
 - T rules on the first proposal (attended) (from the build plan) — the loop still owes 190.6
-- The card judge, one family held out at a time (from the build plan) — the loop still owes 191.1
 - T rules on the first proposal (attended) (from the build plan) — the loop still owes 191.4
 - Demo: an Act 1 clear ending at the Act Boss (2 h) — the loop still owes UP1h
 
