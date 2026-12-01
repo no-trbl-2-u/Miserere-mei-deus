@@ -2,7 +2,7 @@
 
 > **Drain the comments out of one tree.** Classify every comment, delete the
 > tautologies and stale lines, plot the excuses as cleanup work, move the
-> decisions into `docs/adr/`, then lock the tree under the comment ratchet so
+> decisions into the package's `docs/adr/`, then lock the tree under the comment ratchet so
 > it never refills. Attended; never fired by the loop.
 
 ## 1. Invocation
@@ -34,7 +34,8 @@ When a comment is both, the stricter bucket wins: Excuse over Decision Record.
 
 ## 3. Decision Records
 
-Add or extend a record in `docs/adr/` (template in `docs/adr/README.md`,
+Add or extend a record in the owning package's `docs/adr/` (`backend/`, `axiomancer-mechanics/`,
+`axiomancer-mobile/`; format in that folder's `README.md`; `ADR-NNNN-<slug>.md`, the package's
 next free number, one decision per file; extend an existing record when the
 tree is already covered). Add its row to the index. Drop history and
 phase ids as you move the text. A game-design rule is not an ADR: cite its

@@ -1,7 +1,8 @@
-# 0003. One module per D1 table; the Worker stamps time
+# ADR-0003 — One module per D1 table; the Worker stamps time
 
-Status: accepted (2026-11-30; moved from code comments)
-Code: `backend/src/attempts.ts`, `fights.ts`, `deck-events.ts`, `ballot-verdicts.ts`, `play-runs.ts`, `run-events.ts`
+- Status: accepted (moved from code comments by `/delete-comments`)
+- Date: 2026-11-30
+- Code: `backend/src/attempts.ts`, `fights.ts`, `deck-events.ts`, `ballot-verdicts.ts`, `play-runs.ts`, `run-events.ts`
 
 ## Decision
 

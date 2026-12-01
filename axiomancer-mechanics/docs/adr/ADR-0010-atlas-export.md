@@ -1,13 +1,14 @@
-# 0007. The atlas is derived from the libraries, never typed in
+# ADR-0010 — The atlas is derived from the libraries, never typed in
 
-Status: accepted (2026-12-01; moved from code comments)
-Code: `axiomancer-mechanics/src/Atlas/atlas.data.ts`, `scripts/export-catalog.ts`
+- Status: accepted (moved from code comments by `/delete-comments`)
+- Date: 2026-12-01
+- Code: `axiomancer-mechanics/src/Atlas/atlas.data.ts`, `axiomancer-mechanics/scripts/export-catalog.ts`
 
 ## Decision
 
-- `buildAtlas` builds one plain object from the game's libraries for the
+- `buildAtlasData` builds one plain object from the game's libraries for the
   private DevLog's Atlas page. It is pure: it reads the libraries and writes
-  nothing. `scripts/export-catalog.ts` is the one place that writes it, to
+  nothing. `axiomancer-mechanics/scripts/export-catalog.ts` is the one place that writes it, to
   `devlog/data/atlas.json`, stamping the commit and date it reads from git.
   No game code imports the module.
 - Every number is read from the library that owns it. The page's calculators

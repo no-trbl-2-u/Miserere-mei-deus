@@ -7,7 +7,7 @@ ratchet (`scripts/comment-ratchet.json`) with a budget of zero. Each comment is 
 | Category | Comments | Action |
 |---|---:|---|
 | Tautology | 191 | deleted (section banners, Arrange/Act/Assert, `@param` lists that restate the signature, test arithmetic) |
-| Decision Record | 96 | moved to `docs/adr/0006`-`0010`, or already recorded in `docs/logging.md` (logger laws) and `docs/game-model.md` (player VITAE) |
+| Decision Record | 96 | moved to `axiomancer-mechanics/docs/adr/ADR-0009`-`0013`, or already recorded in `docs/logging.md` (logger laws) and `docs/game-model.md` (player VITAE) |
 | Excuse | 15 | deleted; 7 items, plotted as cleanup work (below) |
 | Stale | 7 | deleted |
 
@@ -42,7 +42,7 @@ ratchet (`scripts/comment-ratchet.json`) with a budget of zero. Each comment is 
 
 `Effects/index.ts:13` (the retired Tier 1 stance system), `deprecated-effects.engine.test.ts:27-29` (where the Doom
 card sat before promotion), `status-depth.engine.test.ts:103-104` (the "v3 re-pinned" registry),
-`Utils/rng.test.ts:34` (the old seed bias, now in ADR 0008).
+`Utils/rng.test.ts:34` (the old seed bias, now in ADR-0011).
 
 ## A comment that was load-bearing
 

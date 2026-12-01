@@ -1,7 +1,8 @@
-# 0001. miserere-api routes, bearer auth, body caps and CORS
+# ADR-0001 — miserere-api routes, bearer auth, body caps and CORS
 
-Status: accepted (2026-11-30; moved from code comments)
-Code: `backend/src/index.ts`, `auth.ts`, `env.ts`, `http.ts`, `cors.ts`
+- Status: accepted (moved from code comments by `/delete-comments`)
+- Date: 2026-11-30
+- Code: `backend/src/index.ts`, `auth.ts`, `env.ts`, `http.ts`, `cors.ts`
 
 ## Context
 
@@ -26,7 +27,7 @@ T reads it back. Production builds never post the puzzle or play-log routes.
 | `GET /v1/play-runs[?source=]` | stored runs, newest first | 200 `{ playRuns }` |
 | `POST /v1/run-events` | store one batch of a run's events | 201 `{ count, receivedAt }` |
 | `GET /v1/run-events[?run=][&source=]` | stored events, run then `seq` | 200 `{ runEvents }` |
-| `GET /v1/reports/<name>[?build=][&source=][&card=]` | a fixed report ([0004](0004-play-log-reports.md)) | 200 `{ report, ... }` |
+| `GET /v1/reports/<name>[?build=][&source=][&card=]` | a fixed report ([ADR-0004](ADR-0004-play-log-reports.md)) | 200 `{ report, ... }` |
 | `POST /v1/ballot-verdicts` | store one ballot save or verdict | 201 `{ id, receivedAt }` |
 | `GET /v1/ballot-verdicts[?ballot=][&status=]` | stored rows, newest first | 200 `{ ballotVerdicts }` |
 
@@ -64,7 +65,7 @@ Every fight, deck event, puzzle attempt and run says who played it: `source` is
 `human`, `harness` or `sim`, stored `human` when a post leaves it out; `runId`
 is the save's run id or null. A list takes `?source=` (`human`, `harness`,
 `sim` or `all`); absent or `all` reads every source. Any other value is a 400.
-Reports default differently ([0004](0004-play-log-reports.md)).
+Reports default differently ([ADR-0004](ADR-0004-play-log-reports.md)).
 
 ### CORS
 
@@ -81,7 +82,7 @@ header, so the browser refuses the response.
 ### Schedule
 
 A cron at 05:17 UTC (`[triggers]` in `wrangler.toml`, the `scheduled`
-handler) runs the retention sweep ([0005](0005-retention-sweep.md)).
+handler) runs the retention sweep ([ADR-0005](ADR-0005-retention-sweep.md)).
 
 ## Consequences
 

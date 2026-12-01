@@ -84,6 +84,7 @@
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1789 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1789#issuecomment-7301185322). `docs/adr/0004-play-log-reports.md:38`: [control] The old sentence "A play with no draw before it counts from 0" and the closed form `held = Σp − Σd + max(0, draws − plays) × F` stay, while the SQL now subtracts `unmatched_ends` and the new paragraph says unmatched plays are left out of `held`; the ADR contradicts itself.
+- moved: the file is now `backend/docs/adr/ADR-0004-play-log-reports.md` (the ADRs moved into their package folders, 2026-12-01).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [ ] [tests] `reports.test.ts:249`: `fightsWornUnknown` is only asserted as 0; no fixture can seed a NULL, so a constant-0 query would… (PR #1789 review, 2026-12-01)

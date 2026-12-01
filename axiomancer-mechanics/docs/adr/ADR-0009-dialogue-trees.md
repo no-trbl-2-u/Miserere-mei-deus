@@ -1,11 +1,12 @@
-# 0006. Dialogue is data the engine walks; the runtime applies effects
+# ADR-0009 — Dialogue is data the engine walks; the runtime applies effects
 
-Status: accepted (2026-12-01; moved from code comments)
-Code: `axiomancer-mechanics/src/NPCs/dialogue.ts`, `NPCs/types.ts`, `World/dialogue.runtime.ts`
+- Status: accepted (moved from code comments by `/delete-comments`)
+- Date: 2026-12-01
+- Code: `axiomancer-mechanics/src/NPCs/dialogue.ts`, `NPCs/types.ts`, `World/dialogue.runtime.ts`
 
 ## Decision
 
-- A dialogue is a `DialogueTree`: nodes keyed by id with a `root`. The engine
+- A dialogue is a `DialogueTree`: nodes keyed by id with a `rootId`. The engine
   only walks it: it hands back the current node and its visible choices, and
   the caller (CLI or UI) decides when to advance. A chosen choice's side
   effects ride on `DialogueChoice.effect`; `applyDialogueChoice`
