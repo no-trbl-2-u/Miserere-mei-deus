@@ -107,7 +107,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 191 | Card drafting learns from T's ballot picks | [191-dt1-card-draft-tuning.md](191-dt1-card-draft-tuning.md) | planned (**Asap**: 191.4 and 191.6) | 3 left |
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (**Asap**: 190.6 and 190.8) | 4 left |
-| 192 | The play-log reports stop guessing around gaps in the data | [192-dq1-report-data-cleanup.md](192-dq1-report-data-cleanup.md) | planned | 2 left |
+| 192 | The play-log reports stop guessing around gaps in the data | [192-dq1-report-data-cleanup.md](192-dq1-report-data-cleanup.md) | planned | 1 left |
 
 ## How the loop reads this folder
 

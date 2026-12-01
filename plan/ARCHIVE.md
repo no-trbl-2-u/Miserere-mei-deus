@@ -790,3 +790,4 @@
 - 2026-12-01 · 192.1 (alias: DQ1a) · A scrapped card is counted by name in card-usage · 1657acfa..1657acfa (#1788)
 - 2026-12-01 · 192.2 (alias: DQ1b) · Reports count rows from older builds as unknown · 01ce8a6b..01ce8a6b (#1789)
 - 2026-12-01 · 191.3 (alias: DT1c) · The card judge measured against T: not measurable yet · 54bb478f..b8496747 (#1791)
+- 2026-12-01 · 192.4 (alias: DQ1d) · Each report declares its own source default · 7c16a847..7c16a847 (#1797)
