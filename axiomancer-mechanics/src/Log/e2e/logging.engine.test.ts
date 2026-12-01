@@ -1,17 +1,3 @@
-/**
- * Hermetic E2E — AXM Log (structured logging, docs/logging.md).
- *
- * Covers the logger contract end to end:
- *   - default OFF: engine chokepoints add ZERO entries (the perf guarantee)
- *   - enabling captures the combat event stream through `withLog` via a real
- *     seeded `simulateHazardPatternCombat` run
- *   - the game-store tap logs SANITIZED entries (no GameState in `data`)
- *   - `setSeed` records the replay key in the `rng` domain
- *   - ring rotation with honest `dropped` accounting, monotonic `seq`
- *   - level/domain/kind/sinceSeq filtering, `tail`
- *   - sink fan-out; a throwing sink neither throws nor starves other sinks
- */
-
 import { describe, it, expect, afterEach } from 'vitest';
 
 import { deepClone } from '../../Utils';
@@ -42,8 +28,6 @@ function makePlayer(): Character {
     return p;
 }
 
-// ── The perf guarantee: disabled logging captures nothing ────────────────────
-
 describe('AXM Log — disabled by default', () => {
     it('is off until configured and engine paths add zero entries', () => {
         expect(isLoggingEnabled()).toBe(false);
@@ -65,26 +49,20 @@ describe('AXM Log — disabled by default', () => {
     });
 });
 
-// ── Combat chokepoint (`withLog`) ────────────────────────────────────────────
-
 describe('AXM Log — combat event stream', () => {
     it('mirrors CombatEvents from a seeded encounter into the combat domain', () => {
         configureLogging({ enabled: true, capacity: 5000 });
         simulateHazardPatternCombat(makePlayer(), deepClone(FloatEye), 1, 42);
         const combat = getLogger().entries({ domains: ['combat'] });
         expect(combat.length).toBeGreaterThan(0);
-        // Every entry mirrors a CombatEvent: kind matches the event's kind.
         for (const e of combat) {
             expect(e.level).toBe('debug');
             expect((e.data as { kind: string }).kind).toBe(e.kind);
         }
-        // The stream contains turn structure, not just one event family.
         const kinds = new Set(combat.map(e => e.kind));
         expect(kinds.size).toBeGreaterThan(3);
     });
 });
-
-// ── Game-store tap (sanitizer contract) ──────────────────────────────────────
 
 describe('AXM Log — game store events', () => {
     it('logs sanitized game events with no embedded GameState', () => {
@@ -98,7 +76,6 @@ describe('AXM Log — game store events', () => {
         expect(started).toBeDefined();
         const data = started!.data as Record<string, unknown>;
         expect(data.action).toBe('START_COMBAT');
-        // The sanitizer contract: never buffer the GameState.
         expect('state' in data).toBe(false);
         expect('player' in data).toBe(false);
         expect('world' in data).toBe(false);
@@ -114,8 +91,6 @@ describe('AXM Log — game store events', () => {
     });
 });
 
-// ── RNG replay key ───────────────────────────────────────────────────────────
-
 describe('AXM Log — rng domain', () => {
     it('records seed-set with the replay key', () => {
         configureLogging({ enabled: true });
@@ -127,8 +102,6 @@ describe('AXM Log — rng domain', () => {
         expect(typeof data.numericSeed).toBe('number');
     });
 });
-
-// ── Ring buffer + filters + sinks (createAxmLogger unit surface) ─────────────
 
 describe('AXM Log — ring buffer and filters', () => {
     it('rotates at capacity with honest dropped accounting and monotonic seq', () => {

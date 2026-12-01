@@ -1,17 +1,3 @@
-/**
- * Hermetic e2e — ActiveEffect.sourceId attribution.
- *
- * Pins the convention that every applied effect carries a sourceId
- * pointing back to the agent that caused it: player.id on the card
- * path, actor.id on the proc path (Character | Enemy), never from
- * equipment (equipment applies no effects), and undefined for
- * environmental hazards.
- *
- * The unit-level coverage of `applyEffect`'s sourceId plumbing lives
- * in `src/Effects/e2e/effects.engine.test.ts`. This file drives the
- * field through the public surfaces a consumer actually touches.
- */
-
 import { afterEach, describe, it, expect, vi } from 'vitest';
 import { mockSequentialRng } from '../../test-utils/rng';
 import { createCharacter } from '../../Character';
@@ -144,7 +130,6 @@ describe('Phase 20 — equipment applies no effect, so equipment never sources a
         };
 
         const equipped = equipItem(player, passiveEquipment);
-        // Equipment is stat-only; no effect (and thus no sourceId) is added.
         expect(equipped.effects.some(e => e.sourceId === 'eq_regen_band')).toBe(false);
         expect(equipped.effects.some(e => e.effectId === 'debuff_mark')).toBe(false);
     });

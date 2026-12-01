@@ -1,23 +1,3 @@
-/**
- * Hermetic E2E Tests — NPCs dialogue traversal
- *
- * Drives the three exported helpers (`getDialogueNode`, `visibleChoices`,
- * `isLeafNode`) plus the `DialogueContext` predicate against fabricated
- * dialogue trees. The module is data-only and pure — no RNG, no I/O, no
- * Math.random stubbing required.
- *
- * Coverage:
- *   1. getDialogueNode returns the node and throws on unknown id.
- *   2. visibleChoices: no `requires` → always visible.
- *   3. visibleChoices: `requires.quest` satisfied by active OR completed.
- *   4. visibleChoices: `requires.questCompleted` requires completed (active is
- *      not enough).
- *   5. visibleChoices: `requires.flag` gates by ctx.flags.
- *   6. visibleChoices: combined requirements all must pass.
- *   7. visibleChoices: returns [] when node has no choices.
- *   8. isLeafNode: true when no choices or empty array; false otherwise.
- */
-
 import { describe, it, expect } from 'vitest';
 
 import {
@@ -33,8 +13,6 @@ import type {
 } from '../types';
 import type { QuestName } from '../../World/quest.library';
 
-// Fabricated quest for these synthetic trees. It is not part of the QuestName
-// union (the gating logic only compares names), so cast once and reuse.
 const VOW_OF_SALT = 'Vow of Salt' as QuestName;
 
 const emptyCtx: DialogueContext = {
@@ -54,8 +32,6 @@ function makeTree(...nodes: DialogueNode[]): DialogueTree {
     };
 }
 
-// ─── getDialogueNode ──────────────────────────────────────────────────────────
-
 describe('getDialogueNode', () => {
     it('returns the node when the id exists', () => {
         const root = makeNode('root', [{ text: 'continue', nextNodeId: 'a' }]);
@@ -73,8 +49,6 @@ describe('getDialogueNode', () => {
         );
     });
 });
-
-// ─── visibleChoices ───────────────────────────────────────────────────────────
 
 describe('visibleChoices — gating logic', () => {
     it('returns every choice when none declare `requires`', () => {
@@ -171,7 +145,6 @@ describe('visibleChoices — gating logic', () => {
             ...emptyCtx,
             completedQuests: new Set([VOW_OF_SALT]),
             flags: new Set(['lit_candle']),
-            // activeQuests omitted — but `requires.quest` is satisfied by completed too.
         };
         expect(visibleChoices(node, partial)).toHaveLength(1);
 
@@ -187,8 +160,6 @@ describe('visibleChoices — gating logic', () => {
         expect(visibleChoices(leaf, emptyCtx)).toEqual([]);
     });
 });
-
-// ─── isLeafNode ───────────────────────────────────────────────────────────────
 
 describe('isLeafNode', () => {
     it('is true when the node has no `choices` field', () => {

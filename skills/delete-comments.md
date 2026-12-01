@@ -12,7 +12,8 @@
 /delete-comments estimate     # lines a full strip would shed, per tree; no writes
 ```
 
-Pick small trees (≤ ~400 comments) so one PR stays reviewable.
+Pick small trees (≤ ~400 comments) so one PR stays reviewable. Test files are drained too (T, 2026-12-01).
+A tree goes under the ratchet only once it is drained (T, 2026-12-01: freeze per slice).
 
 ## 2. Classify
 
@@ -50,6 +51,8 @@ builds the cleanup (AGENTS.md rule 8). Never file them as loose issues.
 1. `node scripts/strip-comments.mjs <files...>` removes every non-directive
    comment. In TSX it leaves `{}` where a JSX comment stood: delete those.
 2. Read the diff: the stripper only edits around comments (JSX text and strings are never touched), but check it anyway.
+   A comment that was a block's only content (`catch { /* never throw */ }`) leaves an empty block that ESLint
+   `no-empty` fails: say it in code (`catch { return; }`, `catch { continue; }`), never with a comment.
 3. `node scripts/check-comments.mjs --ratchet-add <dir>` puts a new tree under
    the ratchet; for a tree already under it, `--ratchet` locks the lower count.
    A comment you keep (rare: say why in the PR) stays inside the budget.

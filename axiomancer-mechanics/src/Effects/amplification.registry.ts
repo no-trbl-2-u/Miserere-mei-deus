@@ -1,20 +1,6 @@
-/**
- * Status Effect Amplification Registry
- *
- * Pinned to the six-effect card vocabulary (poison / bleed / mark / backfire / quarter /
- * thorns). Every ingredient below is a live library id the card pool can
- * actually assemble — the deprecated-effects ban list enforces this. The live
- * engine consumes ONLY `amplify_damage` results
- * (`getDotAmplificationByEffect`), so every combo here uses that type.
- *
- * All multipliers clamp to `INTERACTION_AMPLIFICATION.MAX_DAMAGE_MULTIPLIER`.
- */
-
 import type { EffectInteraction } from './interactions';
 
-/** Registry of predefined status effect interactions. */
 export const EFFECT_INTERACTIONS: EffectInteraction[] = [
-    // Poison + Bleed = Hemorrhage — the classic: patient ramp meets the burst window.
     {
         id: 'poison_bleed_hemorrhage',
         name: 'Hemorrhage',
@@ -32,7 +18,6 @@ export const EFFECT_INTERACTIONS: EffectInteraction[] = [
             message: 'Poison and bleeding create a hemorrhaging wound!',
         },
     },
-    // Bleed + Mark = Opened Veins — the flaw is named, and the wound follows it.
     {
         id: 'bleed_mark_opened_veins',
         name: 'Opened Veins',
@@ -52,10 +37,6 @@ export const EFFECT_INTERACTIONS: EffectInteraction[] = [
     },
 ];
 
-/**
- * Validate that all effect IDs referenced in interactions exist.
- * Development helper to catch typos in effect references.
- */
 export function validateInteractions(validEffectIds: Set<string>): string[] {
     const errors: string[] = [];
     for (const interaction of EFFECT_INTERACTIONS) {

@@ -1,16 +1,3 @@
-/**
- * The card-vocabulary effect sweep.
- *
- * Covers the CARD vocabulary plus the schema contract every entry must
- * honour. Asserts that:
- *   - every card-vocabulary id resolves via the effects library lookup,
- *   - each has a valid tier (1-3) and a non-empty payload,
- *   - tier 2/3 entries declare `resistedBy` (+ a `resistDR`),
- *   - each carries provenance (`addedIn` ISO date + the `v3` tag),
- *   - each applies cleanly via the engine,
- *   - the vocabulary's payload numbers are pinned.
- */
-
 import { describe, it, expect } from 'vitest';
 import { applyEffect } from '../../Effects';
 import { lookupEffect } from '../effects.library';

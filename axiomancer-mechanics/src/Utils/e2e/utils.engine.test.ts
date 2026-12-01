@@ -1,24 +1,6 @@
-/**
- * Hermetic E2E Tests — Utils module
- *
- * Drives the Utils module's public surface through hermetic tests covering
- * the primary entry points: max-health derivation, die rolling, math utilities,
- * and string formatting functions. RNG-dependent functions use stubbed
- * RNG for deterministic testing.
- *
- * Coverage areas:
- *   1. Stat derivation: calculateMaxHealth
- *   2. Die rolling: createDie
- *   3. Math utilities: clamp, randomInt, deepClone, average, sum, max, min, inRange
- *   4. String utilities: capitalize, formatPercent
- *
- * Hermetic: no real Math.random, no I/O. All inputs constructed inline.
- */
-
 import { describe, it, expect, afterEach, vi } from 'vitest';
 import { mockFixedRng } from '../../test-utils/rng';
 import {
-  // Math utilities
   clamp,
   randomInt,
   deepClone,
@@ -28,14 +10,11 @@ import {
   min,
   inRange,
   
-  // String utilities
   capitalize,
   formatPercent,
   
-  // Die rolling
   createDie,
   
-  // Stat derivation
   calculateMaxHealth
 } from '../index';
 
@@ -56,11 +35,8 @@ describe('Utils engine', () => {
     it('generates random integers in range with stubbed RNG', () => {
       mockFixedRng([0.0, 0.5, 0.999]);
       
-      // 0.0 should give min value
       expect(randomInt(1, 6)).toBe(1);
-      // 0.5 should give middle value  
-      expect(randomInt(1, 6)).toBe(4); // 0.5 * 6 = 3.0, floor(3.0) + 1 = 4
-      // 0.999 should give max value
+      expect(randomInt(1, 6)).toBe(4);
       expect(randomInt(1, 6)).toBe(6);
     });
 
@@ -131,18 +107,15 @@ describe('Utils engine', () => {
       mockFixedRng([0.0, 0.5, 0.999]);
       const d6 = createDie(6, 1);
       
-      expect(d6()).toBe(1); // 0.0 * (6-1+1) = 0 -> floor(0) + 1 = 1
-      expect(d6()).toBe(4); // 0.5 * (6-1+1) = 3.0 -> floor(3.0) + 1 = 4  
-      expect(d6()).toBe(6); // 0.999 * (6-1+1) = 5.994 -> floor(5.994) + 1 = 6
+      expect(d6()).toBe(1);
+      expect(d6()).toBe(4);
+      expect(d6()).toBe(6);
     });
 
     it('creates multi-die rolls with aggregation functions', () => {
-      mockFixedRng([0.0, 0.5]); // Two dice rolls
+      mockFixedRng([0.0, 0.5]);
       const d20Best = createDie(20, 2, max);
       
-      // First roll: 0.0 * 20 = 0 -> floor(0) + 1 = 1
-      // Second roll: 0.5 * 20 = 10 -> floor(10) + 1 = 11
-      // max(1, 11) = 11
       expect(d20Best()).toBe(11);
     });
   });
@@ -150,21 +123,19 @@ describe('Utils engine', () => {
   describe('Stat derivation', () => {
     it('calculates max health from base stats', () => {
       const baseStats = { body: 10, heart: 8, mind: 12 };
-      const level = 5; // Should be ignored per function documentation
+      const level = 5;
       
-      // VITAE = 50 + 12·body(10) + 6·mind(12) + 6·heart(8) = 50 + 120 + 72 + 48 = 290
       expect(calculateMaxHealth(level, baseStats)).toBe(290);
     });
 
     it('calculates max health ignoring level parameter', () => {
       const baseStats = { body: 5, heart: 5, mind: 5 };
       
-      // Should get same result regardless of level
       const health1 = calculateMaxHealth(1, baseStats);
       const health10 = calculateMaxHealth(10, baseStats);
       
       expect(health1).toBe(health10);
-      expect(health1).toBe(170); // 50 + 12·5 + 6·5 + 6·5 = 170
+      expect(health1).toBe(170);
     });
   });
 });

@@ -1,15 +1,6 @@
-/**
- * Status Effect Depth E2E Tests
- * 
- * Hermetic e2e coverage for enhanced status effect interactions
- * and synergy systems. Proves that effect combinations trigger expected
- * amplification and resolution behavior.
- */
-
 import { describe, it, expect, vi, afterEach } from 'vitest';
 import { mockFixedRng, restoreOriginalRng } from '../../test-utils/rng';
 
-// Import the modules we're testing
 import { evaluateInteractions, checkInteractionTrigger } from '../interactions';
 import { EFFECT_INTERACTIONS, validateInteractions } from '../amplification.registry';
 import { effectsLibrary } from '../effects.library';
@@ -22,7 +13,6 @@ describe('Status Effect Depth Engine', () => {
     });
     describe('Effect Interactions', () => {
         it('should detect poison+bleed hemorrhage interaction', () => {
-            // Arrange: Active effects representing poison and bleed
             const activeEffects: ActiveEffect[] = [
                 {
                     effectId: 'debuff_poison',
@@ -40,10 +30,8 @@ describe('Status Effect Depth Engine', () => {
                 }
             ];
             
-            // Act: Evaluate interactions
             const results = evaluateInteractions(EFFECT_INTERACTIONS, activeEffects);
             
-            // Assert: Hemorrhage interaction should trigger
             expect(results).toHaveLength(1);
             expect(results[0].type).toBe('amplify_damage');
             expect(results[0].targetEffectId).toBe('debuff_poison');
@@ -52,7 +40,6 @@ describe('Status Effect Depth Engine', () => {
         });
         
         it('should not trigger interaction with insufficient intensity', () => {
-            // Arrange: Effects below minimum combined intensity (3)
             const activeEffects: ActiveEffect[] = [
                 {
                     effectId: 'debuff_poison',
@@ -70,16 +57,13 @@ describe('Status Effect Depth Engine', () => {
                 }
             ];
             
-            // Act: Evaluate interactions
             const results = evaluateInteractions(EFFECT_INTERACTIONS, activeEffects);
             
-            // Assert: No hemorrhage interaction due to insufficient intensity
             const hemorrhage = results.find(r => r.message.includes('hemorrhag'));
             expect(hemorrhage).toBeUndefined();
         });
         
         it('should trigger bleed+mark opened-veins interaction (v3 card vocabulary)', () => {
-            // Arrange: the exposure pair — the wound follows the named flaw.
             const activeEffects: ActiveEffect[] = [
                 {
                     effectId: 'debuff_bleed',
@@ -97,11 +81,8 @@ describe('Status Effect Depth Engine', () => {
                 }
             ];
 
-            // Act: Evaluate interactions
             const results = evaluateInteractions(EFFECT_INTERACTIONS, activeEffects);
 
-            // Assert: the v3-re-pinned registry speaks only the consumed
-            // amplify_damage type — bleed+mark is OPENED VEINS.
             const openedVeins = results.find(r => r.message.includes('veins'));
             expect(openedVeins).toBeDefined();
             expect(openedVeins!.type).toBe('amplify_damage');
@@ -109,9 +90,7 @@ describe('Status Effect Depth Engine', () => {
         });
         
         it('should handle multiple simultaneous interactions', () => {
-            // Arrange: Complex effect combination triggering multiple interactions
             const activeEffects: ActiveEffect[] = [
-                // Poison + bleed for hemorrhage
                 {
                     effectId: 'debuff_poison',
                     intensity: 2,
@@ -126,7 +105,6 @@ describe('Status Effect Depth Engine', () => {
                     appliedAt: 1,
                     tier: 2
                 },
-                // + mark for OPENED VEINS on the bleed
                 {
                     effectId: 'debuff_mark',
                     intensity: 1,
@@ -136,10 +114,8 @@ describe('Status Effect Depth Engine', () => {
                 }
             ];
             
-            // Act: Evaluate interactions
             const results = evaluateInteractions(EFFECT_INTERACTIONS, activeEffects);
             
-            // Assert: Both interactions should trigger, sorted by priority
             expect(results.length).toBeGreaterThanOrEqual(2);
             
             const hemorrhage = results.find(r => r.message.includes('hemorrhag'));
@@ -148,55 +124,47 @@ describe('Status Effect Depth Engine', () => {
             expect(hemorrhage).toBeDefined();
             expect(openedVeins).toBeDefined();
             
-            // Higher priority should come first
-            expect(results[0].message).toBe(hemorrhage!.message); // Priority 100 vs 95
+            expect(results[0].message).toBe(hemorrhage!.message);
         });
     });
     
     
     describe('Resolution Threshold Scenarios', () => {
         it('should demonstrate DoT resolution path with interactions', () => {
-            // Arrange: Mock RNG for deterministic testing
             mockFixedRng([0.5]);
             
-            // Simulate active effects that would trigger DoT resolution
             const activeEffects: ActiveEffect[] = [
                 {
                     effectId: 'debuff_poison',
-                    intensity: 2, // 4 damage/round base
+                    intensity: 2,
                     remainingDuration: 5,
                     appliedAt: 1,
                     tier: 2
                 },
                 {
                     effectId: 'debuff_bleed',
-                    intensity: 1, // 3 damage/round base
+                    intensity: 1,
                     remainingDuration: 4,
                     appliedAt: 1,
                     tier: 2
                 }
             ];
             
-            // Act: Check for amplifying interactions
             const interactions = evaluateInteractions(EFFECT_INTERACTIONS, activeEffects);
             const hemorrhage = interactions.find(i => i.message.includes('hemorrhag'));
             
-            // Assert: Hemorrhage should amplify poison damage
             expect(hemorrhage).toBeDefined();
             expect(hemorrhage!.amplificationValue).toBe(1.5);
             
-            // Calculate effective DoT damage with amplification
-            const basePoisonDamage = 4; // 2 intensity * 2 base damage
-            const amplifiedDamage = Math.floor(basePoisonDamage * 1.5); // 6 damage
-            const bleedDamage = 3; // 1 intensity * 3 base damage
-            const totalDotDamage = amplifiedDamage + bleedDamage; // 9 damage/round
+            const basePoisonDamage = 4;
+            const amplifiedDamage = Math.floor(basePoisonDamage * 1.5);
+            const bleedDamage = 3;
+            const totalDotDamage = amplifiedDamage + bleedDamage;
             
-            // Should exceed STATUS_RESOLUTION_DOT_THRESHOLD (2)
             expect(totalDotDamage).toBeGreaterThanOrEqual(2);
         });
         
         it('should demonstrate debuff resolution path with synergy', () => {
-            // Arrange: High-intensity control effects
             const activeEffects: ActiveEffect[] = [
                 {
                     effectId: 'debuff_confusion',
@@ -221,21 +189,16 @@ describe('Status Effect Depth Engine', () => {
                 }
             ];
             
-            // Act: Check interactions and calculate total intensity
             const interactions = evaluateInteractions(EFFECT_INTERACTIONS, activeEffects);
             const totalDebuffIntensity = activeEffects.reduce((sum, e) => sum + e.intensity, 0);
             
-            // Assert: Total intensity should exceed STATUS_RESOLUTION_DEBUFF_THRESHOLD (3)
             expect(totalDebuffIntensity).toBe(4);
             expect(totalDebuffIntensity).toBeGreaterThanOrEqual(3);
             
-            // The rebuilt registry has no confusion+fear pair — the debuff
-            // saturation itself is the point here; no combo needs to fire.
             expect(Array.isArray(interactions)).toBe(true);
         });
         
         it('should verify engagement maintenance with status effect focus', () => {
-            // Arrange: Status-heavy effect combination that will trigger interactions
             const statusEffects: ActiveEffect[] = [
                 { effectId: 'debuff_poison', intensity: 2, remainingDuration: 5, appliedAt: 1, tier: 2 },
                 { effectId: 'debuff_bleed', intensity: 2, remainingDuration: 4, appliedAt: 1, tier: 2 },
@@ -244,15 +207,12 @@ describe('Status Effect Depth Engine', () => {
                 { effectId: 'debuff_confusion', intensity: 1, remainingDuration: 3, appliedAt: 1, tier: 2 }
             ];
             
-            // Act: Count status effects vs total actions
             const statusActionCount = statusEffects.length;
-            const totalActions = statusActionCount + 2; // Assume 2 basic attacks
+            const totalActions = statusActionCount + 2;
             const statusEngagementPercent = (statusActionCount / totalActions) * 100;
             
-            // Assert: Should meet engagement floor (40%)
             expect(statusEngagementPercent).toBeGreaterThanOrEqual(40);
             
-            // Verify at least one interaction triggers (poison+bleed hemorrhage with intensity ≥3)
             const interactions = evaluateInteractions(EFFECT_INTERACTIONS, statusEffects);
             expect(interactions.length).toBeGreaterThanOrEqual(1);
         });
@@ -261,7 +221,6 @@ describe('Status Effect Depth Engine', () => {
     describe('Integration with Existing Systems', () => {
         
         it('should maintain backward compatibility with existing effect types', () => {
-            // Arrange: Standard effect payload structure
             const activeEffect: ActiveEffect = {
                 effectId: 'debuff_poison',
                 intensity: 1,
@@ -273,7 +232,6 @@ describe('Status Effect Depth Engine', () => {
                 sourceId: 'player'
             };
             
-            // Act: Verify all fields are accessible
             const trigger = {
                 primaryEffectId: 'debuff_poison',
                 secondaryEffectIds: [],
@@ -282,7 +240,6 @@ describe('Status Effect Depth Engine', () => {
             
             const match = checkInteractionTrigger(trigger, [activeEffect]);
             
-            // Assert: All ActiveEffect properties should be preserved
             expect(match).toBeTruthy();
             expect(match!.primary.effectId).toBe('debuff_poison');
             expect(match!.primary.sourceId).toBe('player');
@@ -291,8 +248,6 @@ describe('Status Effect Depth Engine', () => {
         });
     });
 
-    // Guard against dead combos: fails the build if any combo references an
-    // effect id that does not exist in the library.
     describe('Registry integrity (Phase 156)', () => {
         it('every interaction references only effects that exist in the live library', () => {
             const liveIds = new Set(effectsLibrary.registry.keys());
@@ -306,8 +261,6 @@ describe('Status Effect Depth Engine', () => {
         });
 
         it('speaks ONLY the consumed result type (Fate Engine P1 rebuild)', () => {
-            // Only amplify_damage results have a consumer, so the registry
-            // uses amplify_damage exclusively and every combo is live.
             const types = new Set(EFFECT_INTERACTIONS.map(i => i.result.type));
             expect(types.size).toBe(1);
             expect(types.has('amplify_damage')).toBe(true);

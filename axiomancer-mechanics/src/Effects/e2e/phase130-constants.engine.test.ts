@@ -1,9 +1,3 @@
-/**
- * Constants verification tests
- *
- * Pins the effects-resolution threshold constants.
- */
-
 import { describe, it, expect } from 'vitest';
 import { EFFECTS_RESOLUTION_DEBUFF_INTENSITY_THRESHOLD, EFFECTS_RESOLUTION_DOT_DAMAGE_THRESHOLD} from '../../Game/game-mechanics.constants';
 
