@@ -35,7 +35,7 @@ import type { Env } from './env';
 import { insertFight, listFights } from './fights';
 import { error, json, readJsonBody } from './http';
 import { closePlayRun, listPlayRuns, openPlayRun } from './play-runs';
-import { REPORTS_PATH_PREFIX, REPORT_NAMES, isReportName, runReport } from './reports';
+import { REPORTS_PATH_PREFIX, REPORT_NAMES, REPORT_SPECS, isReportName, runReport } from './reports';
 import { retentionLogLine, runRetention } from './retention';
 import { insertRunEvents, listRunEvents } from './run-events';
 
@@ -222,16 +222,15 @@ async function handlePlayRunEnd(runId: string, request: Request, env: Env): Prom
     return error(404, 'not found', [`runId: no run opened as ${JSON.stringify(runId)}`]);
 }
 
-const EVERY_SOURCE_REPORTS: readonly string[] = ['run-summary', 'run-ends', 'run-pacing', 'coverage'];
-
 async function handleReport(request: Request, url: URL, env: Env): Promise<Response> {
     if (!isAllowed(request, env, REPORTS_ROUTE)) return unauthorized();
     const name = url.pathname.slice(REPORTS_PATH_PREFIX.length);
     if (!isReportName(name)) return error(404, 'not found', [`report: expected ${REPORT_NAMES.join(', ')}, got ${JSON.stringify(name)}`]);
     if (request.method !== 'GET') return error(405, 'method not allowed', undefined, { Allow: 'GET' });
     const build = url.searchParams.get('build') || null;
-    const card = url.searchParams.get('card') || null;
-    const asked = url.searchParams.get('source') || (EVERY_SOURCE_REPORTS.includes(name) ? 'all' : 'human');
+    const spec = REPORT_SPECS[name];
+    const card = (spec.filters.includes('card') && url.searchParams.get('card')) || null;
+    const asked = url.searchParams.get('source') || spec.defaultSource;
     if (!isSourceFilter(asked)) return badSource(asked);
     return json(await runReport(name, env, { build, card, source: asked }));
 }

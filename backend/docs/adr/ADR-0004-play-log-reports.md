@@ -14,10 +14,12 @@
 - Every number is a count for T to read; nothing grades the game from it. Ad hoc
   questions go to `wrangler d1 execute --remote`. Every body names the source it
   read.
-- **Source default.** An absent `?source=` reads `human` (T's play only), except
-  `run-summary`, `run-ends`, `run-pacing` and `coverage`, which list each source
-  in its own row group and so read every source. `card-vs-bot` ignores
-  `?source=` and `?card=`: `human` beside `sim` is the report.
+- **Source default.** One table, `REPORT_SPECS` in `reports.ts`, gives each
+  report its default and the filters it reads; `index.ts` names no report. An
+  absent `?source=` reads `human` (T's play only), except `run-summary`,
+  `run-ends`, `run-pacing` and `coverage`, which list each source in its own row
+  group and so read every source. `card-vs-bot` ignores `?source=` and
+  `?card=`: `human` beside `sim` is the report.
 - Fight streams (`events_json`) are unrolled with `json_each`, whose `key` is
   the event's position; a running count of `phase-resolved` events numbers the
   turn ends.
