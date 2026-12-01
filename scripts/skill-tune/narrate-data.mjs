@@ -145,12 +145,16 @@ function literalAfter(html, marker, file) {
 }
 
 /** A ballot page to { id, cards, slots }. The page is read as text, never run. */
-export function readBallotPage(html, file = '(page)') {
-  const id = /const BALLOT_ID = '([^']+)'/.exec(html)?.[1]
+export function readBallotPage(html, file = '(page)', opts = {}) {
+  // opts.fallbackId names a page that carries no BALLOT_ID (card family pages, spec 191);
+  // opts.tabs also returns the page's TABS. Neither changes the narrator reads.
+  const id = /const BALLOT_ID = '([^']+)'/.exec(html)?.[1] ?? opts.fallbackId
   if (!id) fail(file, 0, 'no BALLOT_ID')
   const evalLit = (marker) =>
     JSON.parse(JSON.stringify(vm.runInNewContext(`(${literalAfter(html, marker, file)})`, Object.create(null), { timeout: 1000 })))
-  return { id, cards: evalLit('const CARDS ='), slots: evalLit('const SLOTS =') }
+  const page = { id, cards: evalLit('const CARDS ='), slots: evalLit('const SLOTS =') }
+  if (opts.tabs) page.tabs = evalLit('const TABS =')
+  return page
 }
 
 /** Every narrator-*.ballot.html under plan/ballots, keyed by BALLOT_ID. */
