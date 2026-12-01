@@ -1,12 +1,3 @@
-/**
- * Hermetic e2e — level-ladder evidence presets (L1/L15/L30/L50).
- *
- * These were authored client-side before; the engine now owns the data.
- * Verifies each ladder preset resolves through `buildCharacterFromPreset`
- * (so every consumable / card id is real), escalates with
- * level, and stays OUT of the canonical `characterPresets` picker.
- */
-
 import { afterEach, describe, expect, it, vi } from 'vitest';
 
 import {
@@ -36,7 +27,6 @@ describe('level-ladder presets', () => {
             'kid-l30',
             'kid-l50',
         ]);
-        // The canonical archetype picker is unchanged.
         expect(characterPresets.map((p) => p.id)).toEqual([
             'apprentice',
             'wanderer',
@@ -68,8 +58,6 @@ describe('level-ladder presets', () => {
         const l1 = buildCharacterFromPreset(getPresetById('kid-l1')!);
         const l50 = buildCharacterFromPreset(getPresetById('kid-l50')!);
 
-        // The declared `equipment` entries do not resolve, and no tier is
-        // given a starting relic.
         for (const c of [l1, l50]) {
             expect(getEquippedItems(c.equipment)).toEqual([]);
         }

@@ -1,12 +1,3 @@
-/**
- * Hermetic engine test — the relic library (the Suppliant's Ring and Blood
- * Price's three: the Crimson Circlet, the Ruby Signet, the Bleeding Signet).
- *
- * Locks the library invariants (roster, shape, stat lines), the
- * `cloneRelic` copy and the `getSignaturesForLoadout` derivation
- * that supplies the signature kit at combat-init.
- */
-
 import { describe, it, expect } from 'vitest';
 import {
     relicLibrary, getRelicById, getSignaturesForLoadout, cloneRelic, relicStatLines,
@@ -190,7 +181,6 @@ describe('A16 · every lane relic resolves to a registered lane', () => {
             expect(laneRelics.filter(r => r.laneId === lane && r.relicSource === 'elite'), lane).toHaveLength(elite);
             expect(laneRelics.filter(r => r.laneId === lane && r.relicSource === 'quest'), lane).toHaveLength(3 - elite);
         }
-        // The Merciful: the Ring is its elite drop; the Locket and the Brooch are its quest relics (MF1f).
         expect(laneRelics.filter(r => r.laneId === 'merciful').map(r => [r.id, r.relicSource])).toEqual([
             [RING_ID, 'elite'], ['relic-brimming-locket', 'quest'], ['relic-penitents-brooch', 'quest'],
         ]);
@@ -203,7 +193,6 @@ describe('cloneRelic', () => {
         const a = [cloneRelic(ring)];
         const b = [cloneRelic(ring)];
         expect(a).toEqual([ring]);
-        // Fresh objects each call (equipping must not mutate the singleton library).
         expect(a[0]).not.toBe(b[0]);
         expect(a[0]).not.toBe(getRelicById(a[0].id));
         expect(a[0].statModifiers).not.toBe(getRelicById(a[0].id)!.statModifiers);

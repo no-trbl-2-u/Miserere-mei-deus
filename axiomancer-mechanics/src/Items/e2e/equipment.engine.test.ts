@@ -1,16 +1,3 @@
-/**
- * Hermetic E2E — equip / unequip stat folding + consumable lifecycle.
- *
- * Equipment carries only static `statModifiers` (only the `maxHp` line,
- * folded into `maxHealth` at equip-time) and one `grantsSignature`. This
- * suite pins:
- *
- *   • `equipItem` folds `statModifiers` into `maxHealth`; `unequipItem` reverts.
- *   • Equipment applies NO effects (stat-only) — `Character.effects` untouched.
- *   • Equip / unequip invariants.
- *   • Consumable heal / stack lifecycle through the store.
- */
-
 import { afterEach, describe, it, expect, vi } from 'vitest';
 
 import { createCharacter } from '../../Character/index';
@@ -18,8 +5,6 @@ import { equipItem, unequipItem } from '../../Character/equipment.reducer';
 import { createGameStore } from '../../Game/store';
 import { nullAdapter } from '../../Game/persistence/null.adapter';
 import { Consumable, Equipment } from '../types';
-
-// ─── Fixtures ────────────────────────────────────────────────────────────────
 
 const buildPlayer = () => createCharacter({
     name: 'TestPlayer',
@@ -36,7 +21,6 @@ const ironWeapon: Equipment = {
     statModifiers: [{ stat: 'maxHp', value: 3 }],
 };
 
-/** A plain relic (no effects — equipment is stat-only post-epic). */
 const plainCirclet: Equipment = {
     id: 'eq_circlet_courage',
     name: 'Circlet of Courage',
@@ -65,10 +49,9 @@ describe('equipItem / unequipItem', () => {
         const bare = player.maxHealth;
 
         const equipped = equipItem(player, ironWeapon);
-        // +3 maxHp → maxHealth grows by 3.
         expect(equipped.equipment.weapon).toBe(ironWeapon);
         expect(equipped.maxHealth).toBe(bare + 3);
-        expect(equipped.baseStats.body).toBe(3); // baseStats untouched
+        expect(equipped.baseStats.body).toBe(3);
 
         const unequipped = unequipItem(equipped, 'weapon');
         expect(unequipped.equipment.weapon).toBeNull();
@@ -89,12 +72,12 @@ describe('equipItem / unequipItem', () => {
         const hpWeapon: Equipment = { ...ironWeapon, id: 'eq_hp_weapon', statModifiers: [{ stat: 'maxHp', value: 2 }] };
         const withWeapon = equipItem(player, hpWeapon);
         expect(withWeapon.effects).toHaveLength(0);
-        expect(withWeapon.maxHealth).toBe(player.maxHealth + 2); // +2 maxHp
+        expect(withWeapon.maxHealth).toBe(player.maxHealth + 2);
 
         const replacement: Equipment = { ...hpWeapon, id: 'eq_other_weapon', statModifiers: [] };
         const replaced = equipItem(withWeapon, replacement);
         expect(replaced.effects).toHaveLength(0);
-        expect(replaced.maxHealth).toBe(player.maxHealth); // prior +2 maxHp reverted
+        expect(replaced.maxHealth).toBe(player.maxHealth);
     });
 
     it('createCharacter accepts a starting equipment list and folds stats but applies no effects', () => {

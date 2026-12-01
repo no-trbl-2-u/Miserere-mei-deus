@@ -1,19 +1,9 @@
-/**
- * Hermetic E2E — every consumable does SOMETHING on use. Five consumables
- * once shipped with none of `healAmount` / `effectId` / `inlineEffect` set,
- * so `useConsumableEffect` silently applied nothing. This file guards the
- * whole library against that class of bug.
- */
-
 import { describe, it, expect } from 'vitest';
 import { Player } from '../../Character/characters.mock';
 import { lookupEffect } from '../../Effects';
 import { consumableLibrary, getConsumableById } from '../consumable.library';
 import { useConsumableEffect } from '../equipment.engine';
 
-// Player mock starts at full HP — a heal-only consumable would show
-// `healed: 0` against it (clamped), false-failing the "did something" guard
-// below. Wound the fixture first so healing is observable too.
 const woundedPlayer = { ...Player, health: 1 };
 
 describe('every library consumable has a real payload', () => {

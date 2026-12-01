@@ -77,6 +77,7 @@
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1789 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1789#issuecomment-7301185322). `backend/src/reports.ts:442`: [a1:logic][control] `WORN_UNKNOWN_SQL` tests `signatures_json IS NULL`, but migration 0005 made the column `NOT NULL DEFAULT '[]'`, so `fightsWornUnknown` is always 0 on the live D1 and the ADR paragraph at `docs/adr/0004-play-log-reports.md:56` states the behaviour without that caveat. The PR discloses it and files a note, so it is held at MED (the control reader rated it HIGH).
+- moved: the file is now `backend/docs/adr/ADR-0004-play-log-reports.md` (the ADRs moved into their package folders, 2026-12-01).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [ ] [process] `0004-play-log-reports.md:38`: The old sentence "A play with no draw before it counts from 0" and the closed form `held = Σp − Σd… (PR #1789 review, 2026-12-01)

@@ -1,13 +1,3 @@
-/**
- * Guard — the old name of the relic slot is gone from the code.
- *
- * The third slot kind is `relic`. Its old name (the `'accessory'` slot
- * literal, the loadout row `accessories`, the `accessoryKind` field and the
- * `AccessoryKind` union) may appear only where old saves are read:
- * `Game/game.migrate.ts` and `Game/legacy-slots.ts`. Tests are exempt (they
- * build old saves on purpose).
- */
-
 import { describe, it, expect } from 'vitest';
 import fs from 'node:fs';
 import path from 'node:path';

@@ -1,12 +1,3 @@
-/**
- * Hermetic engine test — items are the healing potions.
- *
- * The consumable library holds minor, normal and greater healing potions and
- * nothing else. Every grant surface (debug
- * presets, shops including the parked maps', loot caches) may only name an id
- * the library has, so no surface hands out an item that does not exist.
- */
-
 import { describe, it, expect } from 'vitest';
 import { characterPresets, levelLadderPresets } from '../../Character/presets';
 import { consumableLibrary } from '../consumable.library';
@@ -16,7 +7,6 @@ import { rollCacheReward, type CacheLootTier } from '../cache-reward';
 const POTIONS = ['healing-potion', 'minor-healing-potion', 'greater-healing-potion'];
 const isPotion = (id: string): boolean => POTIONS.includes(id);
 
-/** Every item id a registered map-event pool sells (village shop wares). */
 describe('R5 — the consumable library is the healing potions', () => {
     it('holds exactly minor, normal and greater healing potions', () => {
         expect(consumableLibrary.map(c => c.id).sort()).toEqual([...POTIONS].sort());
