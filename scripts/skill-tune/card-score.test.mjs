@@ -38,6 +38,13 @@ test('the prompt holds no note, id, verdict, kept marker or colour', () => {
   assert.match(p, /^C: /m)
 })
 
+test('a card id in the rulings never reaches the judge', () => {
+  const r = rec('f1', 1)
+  const p = cardJudgePrompt(r, 'Ruling: P-01b mirrors P-02 closely.', orderFor(r))
+  assert.doesNotMatch(p, /Ruling:[^\n]*P-0/)
+  assert.match(p, /Ruling: another card mirrors another card closely\./)
+})
+
 test('skipped slots are skipped and counted per family', () => {
   const rs = [...fam('f1', 4)]
   rs[0] = rec('f1', 1, { keptOffPage: true, kept: 'P-01d' })
