@@ -7,7 +7,7 @@ import { fileURLToPath } from 'node:url'
 
 import { makeModel } from './model.mjs'
 import { LEARNED_HEADING, applyEdit, composeSkill, parseEdits, planBudget, runRound } from './round.mjs'
-import { judgeVerdict } from './narrate-round.mjs'
+import { judgeVerdict, skillOptBodyOf } from './narrate-round.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
 const SKILL = readFileSync(join(ROOT, '.claude/skills/narrate/SKILL.md'), 'utf8')
@@ -120,4 +120,12 @@ test('the judge verdict is read from the judge report', () => {
   assert.equal(judgeVerdict('- Verdict: not measurable\n'), 'not measurable')
   assert.equal(judgeVerdict('- Verdict: measurable\n'), 'measurable')
   assert.equal(judgeVerdict(readFileSync(join(ROOT, 'docs/reports/skill-tune/narrate-judge.md'), 'utf8')), 'not measurable')
+})
+
+test('a rerun keeps the SkillOpt package section through to the end of the file', () => {
+  const kept = 'Round one.\n\nRound two, last line.'
+  const old = `# Engine trial\n\n## Node engine\n\nbody\n\n## SkillOpt package\n\n${kept}\n`
+  assert.equal(skillOptBodyOf(old), kept)
+  assert.equal(skillOptBodyOf('# Engine trial\n\n## Node engine\n\nbody\n'), 'Filled by 190.4.')
+  assert.equal(skillOptBodyOf('## SkillOpt package\n\n\n'), 'Filled by 190.4.')
 })

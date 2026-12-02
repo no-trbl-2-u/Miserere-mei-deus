@@ -26,6 +26,12 @@ export function judgeVerdict(text) {
   return m ? m[1] : null
 }
 
+/** The SkillOpt package section of an earlier report (kept across reruns), else the stub. */
+export function skillOptBodyOf(text) {
+  const m = /^## SkillOpt package\n\n([\s\S]*?)\n*(?![\s\S])/m.exec(text)
+  return m && m[1].trim() ? m[1].trim() : SKILLOPT_STUB
+}
+
 const pct = (x) => `${(100 * x).toFixed(1)}%`
 const secs = (ms) => `${(ms / 1000).toFixed(1)} s`
 
@@ -102,11 +108,7 @@ function main() {
   const sha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim()
   const date = new Date().toISOString().slice(0, 10)
   const path = join(ROOT, REPORT)
-  let skillOptBody = SKILLOPT_STUB
-  if (existsSync(path)) {
-    const m = /^## SkillOpt package\n\n([\s\S]*?)\n*(?![\s\S])/m.exec(readFileSync(path, 'utf8'))
-    if (m && m[1].trim()) skillOptBody = m[1].trim()
-  }
+  const skillOptBody = existsSync(path) ? skillOptBodyOf(readFileSync(path, 'utf8')) : SKILLOPT_STUB
   const text = renderReport({ sha, date, dry, res, verdict, skillOptBody })
   console.log(text)
   if (dry) return
