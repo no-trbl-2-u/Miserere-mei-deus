@@ -95,7 +95,7 @@
 - detail: MED from the `pass` verdict on #1789 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1789#issuecomment-7301185322). `backend/test/reports.test.ts:118`: [tests] The OLDHAND fixtures never reach the multi-exit logic (`rnk`, `drawn_before`, `gap`) or the unmatched-scrap path.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `narrate-round.mjs:107`: The `/m` flag makes `$` match at the end of the first line, so a non-dry rerun rewrites… (PR #1785 review, 2026-11-30)
+### [x] [finding] `narrate-round.mjs:107`: The `/m` flag makes `$` match at the end of the first line, so a non-dry rerun rewrites… (PR #1785 review, 2026-11-30)
 - category: finding
 - impact: 5
 - ease: 5
