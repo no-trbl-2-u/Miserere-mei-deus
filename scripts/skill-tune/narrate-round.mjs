@@ -104,7 +104,7 @@ function main() {
   const path = join(ROOT, REPORT)
   let skillOptBody = SKILLOPT_STUB
   if (existsSync(path)) {
-    const m = /^## SkillOpt package\n\n([\s\S]*?)\n*$/m.exec(readFileSync(path, 'utf8'))
+    const m = /^## SkillOpt package\n\n([\s\S]*?)\n*(?![\s\S])/m.exec(readFileSync(path, 'utf8'))
     if (m && m[1].trim()) skillOptBody = m[1].trim()
   }
   const text = renderReport({ sha, date, dry, res, verdict, skillOptBody })
