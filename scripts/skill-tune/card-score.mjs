@@ -57,7 +57,7 @@ export function cardJudgePrompt(record, rulings, order = record.candidates) {
   return [
     "You judge candidate cards for a card game against one designer's taste. Here are the rulings the designer set for this card family.",
     '',
-    rulings,
+    stripIds(rulings),
     '',
     `The slot to fill: ${record.pitch}`,
     '',
