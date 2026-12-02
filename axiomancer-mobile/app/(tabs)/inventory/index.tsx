@@ -247,9 +247,9 @@ const useStyles = makeStyles((AXM) => ({
         borderColor: AXM.sulfur,
     },
     header: { padding: 14, paddingBottom: 0 },
-    headerRow: { flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'space-between' },
+    headerRow: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 12, alignItems: 'flex-end', justifyContent: 'space-between' },
     title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 28, lineHeight: 30, color: AXM.parchment, marginTop: 2 },
-    shillingBox: { alignItems: 'flex-end', flexShrink: 1, marginLeft: 12 },
+    shillingBox: { alignItems: 'flex-end', flexShrink: 1, marginLeft: 'auto' },
     shillingLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
     shillingVal: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 22, color: AXM.sulfur, lineHeight: 24 },
 }));
