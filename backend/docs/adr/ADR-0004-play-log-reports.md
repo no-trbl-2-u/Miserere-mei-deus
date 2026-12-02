@@ -37,8 +37,8 @@ before / after), `upgraded` (the card before).
 `held` pairs draws and plays without tracking copies. A copy drawn after `d`
 turn ends and played after `p` sat through `p - d`; a copy never played sat
 until the fight's last turn end `F`. Summed, the pairing drops out:
-`held = Σp − Σd + max(0, draws − plays) × F`. A play with no draw before it
-counts from 0. A scrap (`conviction-gained` with `reason: 'scrap'` and the
+`held = Σp − Σd + max(0, draws − plays) × F`, over the matched plays only (a
+play with no draw before it is unmatched, below). A scrap (`conviction-gained` with `reason: 'scrap'` and the
 scrapped card's `cardId`) ends a copy like a play. A scrap from an older build
 has no `cardId`; the report counts those in `scrapsWithoutCard` and leaves them
 out of `held`.
@@ -58,6 +58,9 @@ apply): `fightsWorn` (`signatures_json`), `fightsCast`, `casts`
 never worn), `refused` (`ui-signature-refused`).
 A fight with a null `signatures_json` is unknown, not worn-none: the report
 counts it in `fightsWornUnknown` and it is in no `fightsWorn` or `castsPerFight`.
+Caveat: migration 0005 made the column `NOT NULL DEFAULT '[]'`, so no live row
+is null and `fightsWornUnknown` reads 0 today; a fight stored before 0005 reads
+as worn-none. The count guards a future nullable column, nothing more.
 
 **card-vs-bot**, per card at ONE build: column `human` beside one column per sim
 policy (a sim fight's policy is its run's `play_runs.policy_id`, else its
