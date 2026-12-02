@@ -58,6 +58,13 @@
 
 ## Pending
 
+### [ ] [finding] `narrate-round.mjs:107`: The regex fix is correct, but it sits inline in `main()` and no test covers the rerun path, so… (PR #1802 review, 2026-12-02)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1802 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1802#issuecomment-7337594066). `scripts/skill-tune/narrate-round.mjs:107`: [a1:logic][tests] The regex fix is correct, but it sits inline in `main()` and no test covers the rerun path, so reintroducing the `/m` + `$` bug would pass every test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `card-score.test.mjs:1`: Nothing tests the `card-judge.mjs` CLI path (ledger load, rulings lookup, cap wiring, report… (PR #1791 review, 2026-12-01)
 - category: tests
 - impact: 5
