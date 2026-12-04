@@ -1537,6 +1537,20 @@ function resolveCurrentMapEventAction(store: AppStore, sourceNodeType?: string, 
     return resolved;
 }
 
+/**
+ * A resolve that moved the quest log is a checkpoint: a step a scene gave (the
+ * windmill's first quest), a reach ticked or a step settled on arrival. Without
+ * it the change lived only in memory until some later save, and a kill lost it
+ * (spec 194, A4/A5). Taken only on the paths that open no host screen of their
+ * own (the hazard, rest, cache and labyrinth hosts save at their outcome) and
+ * never answering a debt the resolve left owed: a before-scene and a fight keep
+ * their arrival owed, so the save still re-offers them.
+ */
+function saveIfQuestsMoved(store: AppStore, before: GameState['quests']): void {
+    if ((store.getState() as unknown as GameState).quests === before) return;
+    try { store.getState().save(); } catch { /* persistence must not block the road */ }
+}
+
 function resolveCurrentMapEventInner(store: AppStore, sourceNodeType?: string, staged?: MapEventPayload): boolean {
     try {
         const state = store.getState();
@@ -1670,6 +1684,7 @@ function resolveCurrentMapEventInner(store: AppStore, sourceNodeType?: string, s
                 ...resolvedState,
                 event: EMPTY_EVENT_SLICE,
             });
+            saveIfQuestsMoved(store, gameState.quests);
             openQuestScreenAction(store, {
                 questline: result.event.questline,
                 node: result.event.node,
@@ -1693,6 +1708,7 @@ function resolveCurrentMapEventInner(store: AppStore, sourceNodeType?: string, s
             sourceNodeType: sourceNodeType ?? null,
         };
         store.setState({ ...resolvedState, event: nextEvent });
+        saveIfQuestsMoved(store, gameState.quests);
 
         return result.event.kind !== 'none';
     } catch (error) {
