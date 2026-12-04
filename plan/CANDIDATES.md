@@ -1122,7 +1122,7 @@
 
 #### Follow-ups (out of scope)
 
-- Act 1 quests that hand out the Mirror Brooch and the Carapace Belt (unless T answers #3 otherwise).
+- Act 1 quests that hand out the Mirror Brooch and the Carapace Belt: done. The Breakwater questline pays the Brooch (step 3); the Belt is an elite drop (T, 2026-12-03, spec 193 call 3).
 - T's names for the three signature skills.
 - The illegal-PAID refusal for an unpayable SACRIFICE on the board, if it is not already loud the same way (Session 0
   Open: "an engine and UI rule for every card"); A6 builds the discard case on the shared shake.

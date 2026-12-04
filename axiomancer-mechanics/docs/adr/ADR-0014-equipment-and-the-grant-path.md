@@ -54,9 +54,11 @@ Code: `axiomancer-mechanics/src/Character/equipment.reducer.ts`, `equip-delta.ts
   no-op** that returns the same reference. An out-of-range position reads as
   none. `moveRelic` moves or swaps two positions; `unequipItem` empties one.
 - **`grantItem` is the one door** for every "the player now has this item"
-  transition, because the two silent failure modes above (a dropped piece, a
-  no-op that looks like success) drift when each site chains
-  `unequipItem → addItem → equipItem` by hand. Its contract: nothing is ever
+  transition. `equipItem` fails silently in two ways: a replaced weapon or armor
+  is dropped, and a relic into a full row is a no-op that returns the same
+  reference, which a shallow check reads as success. Chaining
+  `unequipItem → addItem → equipItem` by hand at every grant site drifts, so
+  `grantItem` does it once. Its contract: nothing is ever
   destroyed (a displaced piece is in `inventory` and reported as `displaced`);
   worn items live in inventory too, so a displaced piece is re-added only when
   no row has its id; the granted item is deep-cloned. With no position and all
