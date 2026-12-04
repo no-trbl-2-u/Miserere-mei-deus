@@ -11,7 +11,7 @@ export function randomInt(min: number, max: number): number {
 }
 
 export function deepClone<T>(obj: T): T {
-  return JSON.parse(JSON.stringify(obj));
+  return structuredClone(obj);
 }
 
 export function average(...numbers: number[]): number {
