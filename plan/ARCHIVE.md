@@ -792,3 +792,5 @@
 - 2026-12-01 · 191.3 (alias: DT1c) · The card judge measured against T: not measurable yet · 54bb478f..b8496747 (#1791)
 - 2026-12-01 · 192.4 (alias: DQ1d) · Each report declares its own source default · 7c16a847..7c16a847 (#1797)
 - 2026-12-04 · 194.1 (alias: CA1a) · First fight shows a drag-to-play hint until staged · c22ffe49..c22ffe49 (#1813)
+- 2026-12-04 · 194.2 (alias: CA1b) · Quest changes made while a node resolves are saved · 9cdda3b0..9cdda3b0 (#1814)
+- 2026-12-04 · 194 · spec complete: A first-time player can play a card, and an accepted quest survives a hard quit · pinned by quest-save-lands.CA1b.engine.test.ts · deleted in (this commit)
