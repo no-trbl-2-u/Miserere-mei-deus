@@ -66,7 +66,15 @@ describe('183.1 A1: the three lane relics join the live elite pool', () => {
         for (const id of ['relic-bleeding-signet', 'relic-elementalist-brooch', 'relic-elementalist-belt']) {
             expect(ids, id).toContain(id);
         }
-        expect(ids).toHaveLength(7);
+        expect(ids).toHaveLength(8);
+    });
+});
+
+describe('the Carapace Belt is an elite drop', () => {
+    it('is in eliteRelicPool for a player who carries none, and out of it once carried', () => {
+        expect(eliteRelicPool(bare()).map(r => r.id)).toContain('relic-carapace-belt');
+        const belt = relicLibrary.find(r => r.id === 'relic-carapace-belt')!;
+        expect(eliteRelicPool({ ...bare(), inventory: [belt] }).map(r => r.id)).not.toContain('relic-carapace-belt');
     });
 });
 
