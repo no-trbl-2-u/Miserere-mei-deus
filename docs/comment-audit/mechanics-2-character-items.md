@@ -61,4 +61,4 @@ Added to spec 193 (plot PR #1793) as M8-M10, and one question for T.
 | M8 | `Character/presets.ts:41,256-259` | `CharacterPreset.equipment` lists template ids that "resolve to nothing" and stay "as vestigial metadata". | Delete the field and its entries. |
 | M9 | `Items/cache-reward.ts:26` | `RollCacheRewardOptions.playerLevel` is "reserved for future level-scaling; unused today". | Drop the option and its callers' argument. |
 | M10 | `Items/item-grant.ts:75` | `replaceIndex` is kept as "the older name for `position`" (16 non-test references). | Move callers to `position`; delete the alias. |
-| Q | `Items/relic.library.ts:191` | The Carapace Belt is a quest relic, but no quest or drop pays it, so no player can get it. | A content call for T: which quest pays it. |
+| Q | `Items/relic.library.ts:191` | The Carapace Belt is a quest relic, but no quest or drop pays it, so no player can get it. | Answered (T, 2026-12-03): it is an elite drop now (`relicSource: 'elite'`). |
