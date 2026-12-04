@@ -1,10 +1,14 @@
 // scripts/skill-tune/card-score.mjs — the card judge's score (spec 191.3, A4).
 //
-// A judge sees one slot: its pitch, the family's Session 0 rulings and the candidates' text
-// (type, FREE, PAID, why) under neutral labels A, B, C in a stable shuffled order, and names
-// the one T would keep. It never sees T's note, the verdict, the kept id, candidate ids, colours
-// or names. topPickAgreement counts how often it names T's keep, per held-out family, beside
-// chance, with the distribution of the picked position (position bias).
+// A judge sees one slot: four worked examples from other families (pitch, candidates, T's keep,
+// T's note), then the slot's pitch, the family's Session 0 rulings and the candidates' text (type,
+// FREE, PAID, why) under neutral labels A, B, C in a stable shuffled order, and names the one T
+// would keep. The judged slot never shows T's note, the verdict, the kept id, candidate ids, colours
+// or names. Each slot is judged in all three cyclic orders and counts as agreed only when all three
+// picks name T's keep (spec 191.7, A9). topPickAgreement reports that beside chance, the picked
+// position and the slots whose pick changed with the order.
+
+import { createHash } from 'node:crypto'
 
 import { DEFAULT_CAP } from './model.mjs'
 
@@ -49,21 +53,67 @@ export function skipReason(r) {
 /** A why line that names another card by id ("Mirrors P-01b") reads "another card", so no id reaches the judge. */
 export const stripIds = (text) => String(text).replace(/\b[A-Z]-\d{2}[a-z]?\b/g, 'another card')
 
-/** The judge prompt. Text only: no note, verdict, kept id, candidate id, colour or name. */
-export function cardJudgePrompt(record, rulings, order = record.candidates) {
-  const cards = order.map((c, i) =>
-    [`${LETTERS[i]}: ${c.type}`, `  FREE: ${c.free}`, `  PAID: ${c.paid}`, `  Why: ${stripIds(c.why)}`].join('\n'),
-  )
+export const EXAMPLE_COUNT = 4
+export const EXAMPLES_PER_FAMILY = 2
+export const ORDER_COUNT = 3
+
+/** The three cyclic orders the judge sees a slot in: the stable shuffle, rotated by 0, 1 and 2. */
+export function cyclicOrders(record) {
+  const base = orderFor(record)
+  return [0, 1, 2].map((k) => base.map((_, i) => base[(i + k) % base.length]))
+}
+
+/**
+ * The worked examples for judging a slot of `family` (A10). THE RULE: only judgeable records
+ * (skipReason null, keep clean or edited) of the families on the training side, never `family`
+ * itself; those with a note of T's first (a note is the richest signal), then ascending sha256
+ * of `family/slot`; at most two per family; four in all. The sort never reads input order, so
+ * the same four come back for any shuffle and for every slot of the judged family.
+ */
+export function pickExamples(records, family, n = EXAMPLE_COUNT) {
+  const h = (r) => createHash('sha256').update(slotKey(r)).digest('hex')
+  const noted = (r) => (r.note && r.note.trim() ? 0 : 1)
+  const train = records.filter((r) => r.family !== family && !skipReason(r) && (r.keep === 'clean' || r.keep === 'edited'))
+  train.sort((x, y) => noted(x) - noted(y) || (h(x) < h(y) ? -1 : h(x) > h(y) ? 1 : 0))
+  const used = {}
+  const out = []
+  for (const r of train) {
+    if ((used[r.family] ?? 0) >= EXAMPLES_PER_FAMILY) continue
+    used[r.family] = (used[r.family] ?? 0) + 1
+    out.push(r)
+    if (out.length === n) break
+  }
+  if (out.length < n) throw new Error(`pickExamples needs ${n} train examples outside ${family}, found ${out.length}`)
+  return out
+}
+
+const cardLines = (order) =>
+  order.map((c, i) => [`${LETTERS[i]}: ${c.type}`, `  FREE: ${c.free}`, `  PAID: ${c.paid}`, `  Why: ${stripIds(c.why)}`].join('\n'))
+
+function examplesBlock(examples) {
+  const out = ["Worked examples from the designer's past verdicts. Each shows a slot, its candidates and the card the designer kept.", '']
+  examples.forEach((e, i) => {
+    const kept = keepIds(e).map((id) => LETTERS[e.candidates.findIndex((c) => c.id === id)])
+    out.push(`Example ${i + 1}. The slot: ${e.pitch}`, '', cardLines(e.candidates).join('\n\n'), '', `The designer kept: ${kept.join(' and ')}`)
+    if (e.note && e.note.trim()) out.push(`Designer's note: ${stripIds(e.note.trim())}`)
+    out.push('')
+  })
+  return out
+}
+
+/** The judge prompt. The judged slot carries no note, verdict, kept id, candidate id, colour or name. */
+export function cardJudgePrompt(record, rulings, order = record.candidates, examples = []) {
   return [
     "You judge candidate cards for a card game against one designer's taste. Here are the rulings the designer set for this card family.",
     '',
     stripIds(rulings),
     '',
+    ...(examples.length ? examplesBlock(examples) : []),
     `The slot to fill: ${record.pitch}`,
     '',
     `${order.length} candidate cards follow. The designer will keep one for this slot.`,
     '',
-    cards.join('\n\n'),
+    cardLines(order).join('\n\n'),
     '',
     `Which card would the designer keep? Answer with a single letter (${LETTERS.slice(0, order.length).split('').join(', ')}) and nothing else.`,
   ].join('\n')
@@ -75,9 +125,13 @@ export function parseChoice(reply, n) {
   return m ? LETTERS.indexOf(m[1].toUpperCase()) : -1
 }
 
-/** A judge from a model function: (record, rulings, order) => picked index (-1 for none). */
-export function modelJudge(model) {
-  return (record, rulings, order) => parseChoice(model(cardJudgePrompt(record, rulings, order)), order.length)
+/** A judge from a model function: (record, rulings, order) => picked index (-1 for none). `examplesOf(family)` gives that family's worked examples. */
+export function modelJudge(model, examplesOf = () => []) {
+  return (record, rulings, order) => {
+    const examples = examplesOf(record.family)
+    if (examples.some((e) => e.family === record.family)) throw new Error('a judge example must come from another family')
+    return parseChoice(model(cardJudgePrompt(record, rulings, order, examples)), order.length)
+  }
 }
 
 /**
@@ -120,50 +174,56 @@ export function planSlots(records, cap = DEFAULT_CAP) {
 }
 
 /**
- * judge(record, rulings, order) => picked index (-1 for no answer). `rulingsOf(family)` is the
- * family's Session 0 text. Per family: { judged, agreed, percent, chance, positions, unanswered,
- * judgeable, slots, skipped }, plus the overall figure across the rotation.
+ * judge(record, rulings, order) => picked index (-1 for no answer), asked once per cyclic order,
+ * so a cap of N calls judges floor(N / 3) slots. A slot is agreed only when all three picks name
+ * T's keep; picks are compared as the card chosen, not the letter. Per family: { judged, agreed,
+ * percent (all three), pickAgreed, picks, pickPercent, chance (per pick), chanceAll (all three),
+ * changed (slots whose picks differed with the order), positions (of all picks), unanswered
+ * (picks), judgeable, slots, skipped }, plus the overall figure across the rotation.
  */
 export function topPickAgreement(records, judge, { rulingsOf = () => '', cap = DEFAULT_CAP } = {}) {
+  if (cap < ORDER_COUNT) throw new Error(`a cap of ${cap} calls cannot judge one slot in ${ORDER_COUNT} orders`)
+  const blank = () => ({ judged: 0, agreed: 0, pickAgreed: 0, picks: 0, unanswered: 0, changed: 0, chanceSum: 0, chanceAllSum: 0, positions: {} })
+  const finish = (t) => ({
+    judged: t.judged,
+    agreed: t.agreed,
+    percent: t.judged ? (100 * t.agreed) / t.judged : 0,
+    pickAgreed: t.pickAgreed,
+    picks: t.picks,
+    pickPercent: t.picks ? (100 * t.pickAgreed) / t.picks : 0,
+    chance: t.judged ? (100 * t.chanceSum) / t.judged : 0,
+    chanceAll: t.judged ? (100 * t.chanceAllSum) / t.judged : 0,
+    changed: t.changed,
+    positions: t.positions,
+    unanswered: t.unanswered,
+  })
   const families = {}
-  const total = { judged: 0, agreed: 0, chanceSum: 0, positions: {} }
-  for (const p of planSlots(records, cap)) {
-    const f = { judged: 0, agreed: 0, unanswered: 0, chanceSum: 0, positions: {} }
+  const total = blank()
+  for (const p of planSlots(records, Math.floor(cap / ORDER_COUNT))) {
+    const f = blank()
     for (const r of p.chosen) {
-      const order = orderFor(r)
-      const pick = judge(r, rulingsOf(r.family), order)
-      f.judged += 1
       const keeps = new Set(keepIds(r))
-      f.chanceSum += order.filter((c) => keeps.has(c.id)).length / order.length
-      if (!(pick >= 0 && pick < order.length)) { f.unanswered += 1; continue }
-      const letter = LETTERS[pick]
-      f.positions[letter] = (f.positions[letter] ?? 0) + 1
-      if (keeps.has(order[pick].id)) f.agreed += 1
+      const share = r.candidates.filter((c) => keeps.has(c.id)).length / r.candidates.length
+      const picked = cyclicOrders(r).map((order) => {
+        const pick = judge(r, rulingsOf(r.family), order)
+        f.picks += 1
+        if (!(pick >= 0 && pick < order.length)) { f.unanswered += 1; return null }
+        f.positions[LETTERS[pick]] = (f.positions[LETTERS[pick]] ?? 0) + 1
+        return order[pick].id
+      })
+      f.judged += 1
+      f.chanceSum += share
+      f.chanceAllSum += share ** ORDER_COUNT
+      const hits = picked.filter((id) => id && keeps.has(id)).length
+      f.pickAgreed += hits
+      if (hits === ORDER_COUNT) f.agreed += 1
+      if (new Set(picked).size > 1) f.changed += 1
     }
-    families[p.family] = {
-      judged: f.judged,
-      agreed: f.agreed,
-      percent: f.judged ? (100 * f.agreed) / f.judged : 0,
-      chance: f.judged ? (100 * f.chanceSum) / f.judged : 0,
-      positions: f.positions,
-      unanswered: f.unanswered,
-      judgeable: p.judgeable,
-      slots: p.slots,
-      skipped: p.skipped,
-    }
-    total.judged += f.judged
-    total.agreed += f.agreed
-    total.chanceSum += f.chanceSum
+    families[p.family] = { ...finish(f), judgeable: p.judgeable, slots: p.slots, skipped: p.skipped }
+    for (const k of ['judged', 'agreed', 'pickAgreed', 'picks', 'unanswered', 'changed', 'chanceSum', 'chanceAllSum']) total[k] += f[k]
     for (const [k, v] of Object.entries(f.positions)) total.positions[k] = (total.positions[k] ?? 0) + v
   }
-  const overall = {
-    judged: total.judged,
-    agreed: total.agreed,
-    percent: total.judged ? (100 * total.agreed) / total.judged : 0,
-    chance: total.judged ? (100 * total.chanceSum) / total.judged : 0,
-    positions: total.positions,
-  }
-  return { families, overall }
+  return { families, overall: finish(total) }
 }
 
 export function measurable({ percent, judged = 1 }, floor = FLOOR) {
