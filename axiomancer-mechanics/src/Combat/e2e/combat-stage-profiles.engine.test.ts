@@ -154,7 +154,7 @@ describe('buildStagePlayer', () => {
             expect(player.baseStats).toEqual(stage.playerBaseStats);
             // Derived from the live formula, not read off the profile — see
             // the note on the buildStagePlayer case above.
-            const derived = calculateMaxHealth(stage.playerLevel, stage.playerBaseStats);
+            const derived = calculateMaxHealth(stage.playerBaseStats);
             expect(player.health).toBe(derived);
             expect(player.maxHealth).toBe(derived);
         }

@@ -16,14 +16,14 @@ function armorWearer(): Character {
 describe('Tier 0 item 4 — the armor bonus survives stat changes', () => {
     it('the fixture wears the bonus to begin with', () => {
         const p = armorWearer();
-        expect(p.maxHealth).toBe(calculateMaxHealth(p.level, p.baseStats) + ARMOR_BONUS);
+        expect(p.maxHealth).toBe(calculateMaxHealth(p.baseStats) + ARMOR_BONUS);
     });
 
     it('keeps the bonus through allocateStatPoint', () => {
         const p = { ...armorWearer(), availableStatPoints: 1 };
         const next = allocateStatPoint(p, 'body');
         expect(next.baseStats.body).toBe(p.baseStats.body + 1);
-        expect(next.maxHealth).toBe(calculateMaxHealth(next.level, next.baseStats) + ARMOR_BONUS);
+        expect(next.maxHealth).toBe(calculateMaxHealth(next.baseStats) + ARMOR_BONUS);
     });
 
     it('keeps the bonus through a LEVEL_UP', () => {
@@ -31,13 +31,13 @@ describe('Tier 0 item 4 — the armor bonus survives stat changes', () => {
         const state = { ...createNewGameState(), player: { ...p, experience: p.experienceToNextLevel } };
         const next = gameReducer(state, { type: 'LEVEL_UP' }).player;
         expect(next.level).toBe(p.level + 1);
-        expect(next.maxHealth).toBe(calculateMaxHealth(next.level, next.baseStats) + ARMOR_BONUS);
+        expect(next.maxHealth).toBe(calculateMaxHealth(next.baseStats) + ARMOR_BONUS);
         expect(next.health).toBe(next.maxHealth);
     });
 
     it('adds nothing for a character wearing no armor', () => {
         const bare = { ...createCharacter({ name: 'Bare', level: 3, baseStats: { heart: 4, body: 5, mind: 3 } }), availableStatPoints: 1 };
         const next = allocateStatPoint(bare, 'mind');
-        expect(next.maxHealth).toBe(calculateMaxHealth(next.level, next.baseStats));
+        expect(next.maxHealth).toBe(calculateMaxHealth(next.baseStats));
     });
 });

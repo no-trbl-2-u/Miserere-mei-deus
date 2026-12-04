@@ -259,7 +259,7 @@ function applyLevelUps(player: Character): Character {
     while (next.experience >= next.experienceToNextLevel) {
         const level = next.level + 1;
         // Keep the worn armor relics' bonus.
-        const maxHealth = calculateMaxHealth(level, next.baseStats) + wornMaxHpBonus(next.equipment);
+        const maxHealth = calculateMaxHealth(next.baseStats) + wornMaxHpBonus(next.equipment);
         next = {
             ...next,
             level,

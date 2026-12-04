@@ -45,7 +45,7 @@ describe('createNewGameState with a character (CH1 A2)', () => {
         const { player } = run();
         expect(player.baseStats).toEqual({ heart: 5, body: 7, mind: 3 });
         const relicBonus = getRelicById(RELIC_ID)!.statModifiers!.find(m => m.stat === 'maxHp')!.value;
-        expect(player.maxHealth).toBe(calculateMaxHealth(1, FIXTURE.baseStats) + relicBonus);
+        expect(player.maxHealth).toBe(calculateMaxHealth(FIXTURE.baseStats) + relicBonus);
         expect(player.health).toBe(player.maxHealth);
         expect(player.level).toBe(1);
     });

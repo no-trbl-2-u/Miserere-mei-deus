@@ -210,7 +210,7 @@ export function buildStagePlayer(stage: CombatStageProfile): Character {
     // DERIVE the pool from the live VITAE formula, never author it: a
     // hard-coded `playerMaxHealth` drifts from the formula and turns every
     // cell into a measurement artefact. The authored field is not read here.
-    const vitae = calculateMaxHealth(stage.playerLevel, player.baseStats);
+    const vitae = calculateMaxHealth(player.baseStats);
     player.maxHealth = vitae;
     player.health = vitae;
     player.knownCards = stageEligibleCardIds(stage);

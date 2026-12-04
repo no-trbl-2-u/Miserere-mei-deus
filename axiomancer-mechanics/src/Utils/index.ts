@@ -48,8 +48,7 @@ export function createDie(sides: number, timesRolled: number, func?: (arr: numbe
   };
 }
 
-export function calculateMaxHealth(level: number, healthStats: BaseStats): number {
-  void level;
+export function calculateMaxHealth(healthStats: BaseStats): number {
   return (
     PLAYER_VITAE_BASE +
     healthStats.body * RESOURCE_MULTIPLIERS.VITAE_PER_BODY +

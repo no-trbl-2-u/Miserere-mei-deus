@@ -44,14 +44,14 @@ describe('previewStatAllocation', () => {
             mind: baseStats.mind + allocation.mind,
         };
 
-        expect(preview.maxHealth).toEqual(calculateMaxHealth(level, expectedStats));
+        expect(preview.maxHealth).toEqual(calculateMaxHealth(expectedStats));
     });
 
     it('should handle zero allocation (no-op preview)', () => {
         const allocation = { heart: 0, body: 0, mind: 0 };
         const preview = previewStatAllocation(baseStats, level, allocation);
 
-        expect(preview.maxHealth).toEqual(calculateMaxHealth(level, baseStats));
+        expect(preview.maxHealth).toEqual(calculateMaxHealth(baseStats));
     });
 
     it('should handle negative allocation (stat reduction)', () => {
@@ -59,7 +59,7 @@ describe('previewStatAllocation', () => {
         const preview = previewStatAllocation(baseStats, level, allocation);
 
         const reducedStats = { ...baseStats, heart: baseStats.heart - 1 };
-        expect(preview.maxHealth).toEqual(calculateMaxHealth(level, reducedStats));
+        expect(preview.maxHealth).toEqual(calculateMaxHealth(reducedStats));
     });
 
     it('should compute maxHealth from allocated stat sum, not level multiplier', () => {
