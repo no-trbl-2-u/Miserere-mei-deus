@@ -464,9 +464,9 @@ elites and bosses are pinned per node. Some of them in detail:
   (the elite drop's; +5 Body; Thaw into Thunder). The Defender's three (phase DF1),
   opening the `defender` lane: the Thornback Signet (the elite drop's; +5
   Heart, +20 max VITAE; Thorn Mantle: THORNS equal to your GUARD), the Mirror
-  Brooch (a quest's; +5 Mind; Mirror Ward: REFLECT 50%) and the Carapace Belt
-  (a quest's; +5 Body; Hold the Line: your GUARD is not lost at the end of the
-  foe's next turn); no quest hands the Brooch or the Belt out yet. The Merciful's
+  Brooch (a quest's, paid by Chapter 1's step 3; +5 Mind; Mirror Ward: REFLECT 50%)
+  and the Carapace Belt (the elite drop's, T 2026-12-03; +5 Body; Hold the Line:
+  your GUARD is not lost at the end of the foe's next turn). The Merciful's
   two quest relics (spec 115, MF1f; +5 Mind each, neither touches MERCY): the
   Brimming Locket (Brim Over ◆3: this turn, healing past your max VITAE becomes
   GUARD) and the Penitent's Brooch (Absolution ◆3: remove your debuffs, then HEAL
