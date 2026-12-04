@@ -72,7 +72,7 @@
 - detail: MED from the `pass` verdict on #1791 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1791#issuecomment-7307378011). `scripts/skill-tune/card-score.test.mjs:1`: [tests] Nothing tests the `card-judge.mjs` CLI path (ledger load, rulings lookup, cap wiring, report write), and `scripts/` is on no `verify-*` workflow.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `reports.ts:442`: `WORN_UNKNOWN_SQL` tests `signatures_json IS NULL`, but migration 0005 made the column `NOT NULL… (PR #1789 review, 2026-12-01)
+### [x] [finding] `reports.ts:442`: `WORN_UNKNOWN_SQL` tests `signatures_json IS NULL`, but migration 0005 made the column `NOT NULL… (PR #1789 review, 2026-12-01) (shipped: ADR-0004 states the NOT NULL caveat)
 - category: finding
 - impact: 5
 - ease: 5
@@ -80,7 +80,7 @@
 - moved: the file is now `backend/docs/adr/ADR-0004-play-log-reports.md` (the ADRs moved into their package folders, 2026-12-01).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [process] `0004-play-log-reports.md:38`: The old sentence "A play with no draw before it counts from 0" and the closed form `held = Σp − Σd… (PR #1789 review, 2026-12-01)
+### [x] [process] `0004-play-log-reports.md:38`: The old sentence "A play with no draw before it counts from 0" and the closed form `held = Σp − Σd… (PR #1789 review, 2026-12-01) (shipped: the ADR sentence now reads matched plays only)
 - category: process
 - impact: 5
 - ease: 5
