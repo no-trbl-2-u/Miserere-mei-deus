@@ -1,19 +1,3 @@
-/**
- * The shared item-grant path — hermetic E2E tests.
- *
- * Two of these tests exist to pin the SILENT failure modes that make this
- * module necessary. `equipItem` does not return the displaced piece: on
- * weapon/armor it replaces in place (the worn relic is gone), and on a FULL
- * relic row it is a guarded no-op that returns the SAME character
- * reference, so a shallow equality check reads the failure as success. The
- * `equipItem — the failure modes this module exists to prevent` block asserts
- * that behaviour directly, and the `grantItem` blocks assert that the shared
- * path does not inherit it.
- *
- * Hermetic: the Suppliant's Ring (the one library relic) and the fixture
- * relics (R7e2) for the other slots, characters built in-line, no mocks.
- */
-
 import { describe, it, expect } from 'vitest';
 
 import { createCharacter } from '../../Character/index';
@@ -31,9 +15,6 @@ import { SLOT_CAPACITY } from '../types';
 import type { Consumable, Equipment, Item, Material, QuestItem } from '../types';
 import type { Character } from '../../Character/types';
 
-// ─── fixtures ─────────────────────────────────────────────────────────────────
-
-/** A deep clone, so no test aliases a library or fixture singleton. */
 const clone = (e: Equipment): Equipment => JSON.parse(JSON.stringify(e)) as Equipment;
 
 const relic = (id: string): Equipment => {
@@ -45,15 +26,12 @@ const relic = (id: string): Equipment => {
 const RING_ID = 'relic-disarming-plea';
 const ring = (): Equipment => relic(RING_ID);
 const weapon = (): Equipment => clone(FIXTURE_WEAPON);
-/** A second placeholder weapon — the swap needs two. */
 const weapon2 = (): Equipment => clone({ ...FIXTURE_WEAPON, id: 'fixture-weapon-2', name: 'Fixture Weapon 2' });
 const armor = (): Equipment => clone(FIXTURE_ARMOR);
-/** A second placeholder armor — the swap needs two. */
 const armor2 = (): Equipment => clone({ ...FIXTURE_ARMOR, id: 'fixture-armor-2', name: 'Fixture Armor 2' });
 const trinket = (i: 0 | 1 | 2): Equipment => clone(FIXTURE_TRINKETS[i]!);
 const [T1, T2, T3] = FIXTURE_TRINKETS.map(t => t.id) as [string, string, string];
 
-/** A player given the Suppliant's Ring, worn and carried. */
 const seededPlayer = (): Character =>
     grantItem(
         createCharacter({
@@ -65,7 +43,6 @@ const seededPlayer = (): Character =>
         { equip: true },
     ).character;
 
-/** A bare player: nothing worn, nothing carried. */
 const barePlayer = (): Character =>
     createCharacter({
         name: 'Pauper',
@@ -73,10 +50,6 @@ const barePlayer = (): Character =>
         baseStats: { body: 2, mind: 2, heart: 2 },
     });
 
-/** A player wearing `worn` via the loadout ONLY — nothing in inventory. This is
- *  what `createCharacter({ equipment: [...] })` produces, and it is the shape
- *  that proves the displaced piece is genuinely rescued rather than merely
- *  already present. */
 const loadoutOnlyPlayer = (worn: Equipment[]): Character => {
     let c = barePlayer();
     for (const piece of worn) c = equipItem(c, piece);
@@ -117,8 +90,6 @@ const wornIds = (c: Character): string[] => [
     ...c.equipment.relics.flatMap((a) => (a ? [a.id] : [])),
 ];
 
-// ─── the failure modes ────────────────────────────────────────────────────────
-
 describe('equipItem — the failure modes this module exists to prevent', () => {
     it('weapon: a naive equip DESTROYS the worn piece (it is in neither loadout nor inventory)', () => {
         const worn = weapon();
@@ -128,7 +99,6 @@ describe('equipItem — the failure modes this module exists to prevent', () => 
         const after = equipItem(player, incoming);
 
         expect(after.equipment.weapon?.id).toBe(incoming.id);
-        // The displaced piece is simply gone — no return value, no inventory row.
         expect(countById(after.inventory, worn.id)).toBe(0);
         expect(wornIds(after)).not.toContain(worn.id);
     });
@@ -140,13 +110,10 @@ describe('equipItem — the failure modes this module exists to prevent', () => 
         const incoming = ring();
         const after = equipItem(player, incoming);
 
-        // Same reference — a shallow equality check reads this as success.
         expect(after).toBe(player);
         expect(wornIds(after)).not.toContain(incoming.id);
     });
 });
-
-// ─── grantItem: inventory-only grants ─────────────────────────────────────────
 
 describe('grantItem — inventory grants', () => {
     it('adds a deep clone, never the caller object', () => {
@@ -161,7 +128,6 @@ describe('grantItem — inventory grants', () => {
         expect(res.granted).not.toBe(source);
         expect(res.granted.id).toBe('elixir');
         expect(countById(res.character.inventory, 'elixir')).toBe(1);
-        // Pure: the input character is untouched.
         expect(player.inventory).toHaveLength(0);
     });
 
@@ -195,8 +161,6 @@ describe('grantItem — inventory grants', () => {
     });
 });
 
-// ─── grantItem: equipping into a free slot ────────────────────────────────────
-
 describe('grantItem — equipping into a free slot', () => {
     it('wears the grant and keeps it in inventory (worn items live in both)', () => {
         const incoming = weapon();
@@ -222,7 +186,6 @@ describe('grantItem — equipping into a free slot', () => {
 
     it('folds the grant stat modifiers into the wearer (the sole equipment channel)', () => {
         const before = barePlayer();
-        // The fixture armor carries a flat maxHp modifier.
         const incoming = armor();
         const res = grantItem(before, incoming, { equip: true });
 
@@ -231,8 +194,6 @@ describe('grantItem — equipping into a free slot', () => {
         expect(res.character.maxHealth).toBe(before.maxHealth + hpMod!.value);
     });
 });
-
-// ─── grantItem: the swap (D6) ─────────────────────────────────────────────────
 
 describe('grantItem — swap never destroys (D6)', () => {
     it('weapon swap returns the displaced piece to inventory', () => {
@@ -246,7 +207,6 @@ describe('grantItem — swap never destroys (D6)', () => {
         expect(res.equipped).toBe(true);
         expect(res.displaced?.id).toBe(worn.id);
         expect(res.character.equipment.weapon?.id).toBe(incoming.id);
-        // The whole point: the displaced piece is still the player's.
         expect(countById(res.character.inventory, worn.id)).toBe(1);
         expect(countById(res.character.inventory, incoming.id)).toBe(1);
     });
@@ -274,7 +234,6 @@ describe('grantItem — swap never destroys (D6)', () => {
         expect(res.equipped).toBe(true);
         expect(res.character.equipment.relics).toHaveLength(SLOT_CAPACITY.relic);
         expect(wornIds(res.character)).toContain(incoming.id);
-        // Default displacement is the LAST worn relic.
         expect(res.displaced?.id).toBe(T3);
         expect(countById(res.character.inventory, T3)).toBe(1);
     });
@@ -303,7 +262,6 @@ describe('grantItem — swap never destroys (D6)', () => {
     });
 
     it('conserves item count across a full-row swap on a seeded player', () => {
-        // The seeded player wears the ring; two trinkets fill the row.
         let player = seededPlayer();
         player = grantItem(player, trinket(0), { equip: true }).character;
         player = grantItem(player, trinket(1), { equip: true }).character;
@@ -312,7 +270,6 @@ describe('grantItem — swap never destroys (D6)', () => {
 
         const res = grantItem(player, trinket(2), { equip: true });
 
-        // One row added (the granted clone); nothing removed.
         expect(res.character.inventory.length).toBe(before + 1);
         expect(res.character.equipment.relics).toHaveLength(SLOT_CAPACITY.relic);
         expect(res.displaced?.id).toBe(T2);
@@ -320,8 +277,6 @@ describe('grantItem — swap never destroys (D6)', () => {
         expect(countById(res.character.inventory, RING_ID)).toBe(1);
     });
 });
-
-// ─── displacedBy ──────────────────────────────────────────────────────────────
 
 describe('displacedBy — the swap preview', () => {
     it('reports null for an empty slot and for a free relic position', () => {
@@ -340,10 +295,8 @@ describe('displacedBy — the swap preview', () => {
 
     it('EQ3a: a position names the relic row to change, empty or not', () => {
         const player = unequipItem(loadoutOnlyPlayer([trinket(0), trinket(1), trinket(2)]), 'relic', 1);
-        // An empty position displaces nothing but still names where the relic goes.
         expect(displacedBy(player, ring(), { position: 1 })).toEqual({ item: null, index: 1 });
         expect(displacedBy(player, ring(), { position: 2 }).item?.id).toBe(T3);
-        // No position and a hole: the relic fills the hole, nothing is displaced.
         expect(displacedBy(player, ring())).toEqual({ item: null, index: null });
         const res = grantItem(player, ring(), { equip: true, position: 1 });
         expect(res.displaced).toBeNull();
@@ -366,8 +319,6 @@ describe('displacedBy — the swap preview', () => {
         expect(res.displaced?.id).toBe(preview.item?.id);
     });
 });
-
-// ─── D5 predicate ─────────────────────────────────────────────────────────────
 
 describe('qualifiesForItemRewardScreen — the D5 trigger (routes the intended items exactly)', () => {
     it('true for a signet relic (signature, no stats)', () => {

@@ -1,9 +1,3 @@
-/**
- * Hermetic engine test — relic equipping: createCharacter wears no relic
- * unless given one, the maxHp fold and phase-18 slot semantics,
- * witnessed across every slot by the fixture relics (R7e2).
- */
-
 import { describe, it, expect } from 'vitest';
 import { createCharacter, equipItem, unequipItem } from '../index';
 import { calculateMaxHealth } from '../../Utils';
@@ -50,7 +44,7 @@ describe('equip reducers — every slot', () => {
         const c = createCharacter({ name: 'T', level: 3, baseStats: { heart: 6, body: 6, mind: 6 } });
         const equipped = equipItem(c, FIXTURE_WEAPON);
         expect(equipped.equipment.weapon?.id).toBe(FIXTURE_WEAPON.id);
-        expect(equipped.maxHealth).toBe(c.maxHealth); // no stat line, no fold
+        expect(equipped.maxHealth).toBe(c.maxHealth);
         const removed = unequipItem(equipped, 'weapon');
         expect(removed.equipment.weapon).toBeNull();
     });
@@ -68,8 +62,6 @@ describe('equip reducers — every slot', () => {
     it('honours phase-18 slot semantics: a 4th relic is a guarded no-op', () => {
         let c = createCharacter({ name: 'T', level: 1, baseStats: BASE });
         for (const t of FIXTURE_TRINKETS) c = equipItem(c, t);
-        // Accessory row full (3). Equipping a 4th relic (the ring) is a
-        // guarded no-op (returns the same reference).
         const after = equipItem(c, getRelicById('relic-disarming-plea')!);
         expect(after).toBe(c);
     });
@@ -87,11 +79,11 @@ describe('equip reducers — maxHp fold', () => {
 
     it('unequipping the armor lowers maxHealth and clamps health down', () => {
         const c = createCharacter({ name: 'T', level: 3, baseStats: { heart: 6, body: 6, mind: 6 } });
-        const equipped = equipItem(c, FIXTURE_ARMOR); // maxHealth + 5, health full
+        const equipped = equipItem(c, FIXTURE_ARMOR);
         const removed = unequipItem(equipped, 'armor');
         expect(removed.equipment.armor).toBeNull();
         expect(removed.maxHealth).toBe(c.maxHealth);
-        expect(removed.health).toBe(c.maxHealth); // clamped down to the new ceiling
+        expect(removed.health).toBe(c.maxHealth);
     });
 
     it('swapping between two +5 armors keeps the fold stable (no double-count)', () => {
@@ -99,6 +91,6 @@ describe('equip reducers — maxHp fold', () => {
         const withFirst = equipItem(c, FIXTURE_ARMOR);
         const swapped = equipItem(withFirst, { ...FIXTURE_ARMOR, id: 'fixture-armor-2' });
         expect(swapped.equipment.armor?.id).toBe('fixture-armor-2');
-        expect(swapped.maxHealth).toBe(c.maxHealth + 5); // still exactly +5, not +10
+        expect(swapped.maxHealth).toBe(c.maxHealth + 5);
     });
 });

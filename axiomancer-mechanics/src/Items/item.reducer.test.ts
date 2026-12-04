@@ -38,8 +38,6 @@ describe('useConsumable', () => {
 });
 
 describe('duplicate rows of one consumable (RC walk, leg 2)', () => {
-    // Saves written before the map-event grants stacked hold the same potion
-    // as two rows of quantity 1. Drinking one must leave the other.
     const twoRows = (): Item[] => [{ ...potion, quantity: 1 }, { ...potion, quantity: 1 }];
 
     it('removeItem takes only the first matching row', () => {

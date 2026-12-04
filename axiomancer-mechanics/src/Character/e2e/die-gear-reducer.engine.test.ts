@@ -1,16 +1,3 @@
-/**
- * Hermetic E2E — die-gear reducer.
- *
- * Pure transitions over `Character.dieGear`:
- *  - HONE   adds a mana face (−1 miss); refused loudly at the 1-miss floor;
- *  - TEMPER upgrades a mana face to a special face; refused above the special
- *    cap (colored ≤ 2, wild ≤ 1) or with no mana face to spend;
- *  - SWAP   replaces a die's gear; cap-validated;
- *  - refusals return the input character UNCHANGED plus a reason;
- *  - upgrades never mutate the frozen `DEFAULT_DIE_GEAR`;
- *  - the upgraded face table actually changes the die's rolled faces.
- */
-
 import { describe, it, expect } from 'vitest';
 
 import { Player } from '../characters.mock';
@@ -28,10 +15,8 @@ import {
 
 const base = (): Character => deepClone(Player);
 
-/** rng that yields d6 face index `i` (0..5) deterministically. */
 const faceAt = (i: number): (() => number) => () => (i + 0.5) / 6;
 
-/** Count faces of each kind across the full 6-face sweep of a gear piece. */
 function faceCounts(gear: UpgradeableDieGear): { special: number; mana: number; miss: number } {
     const c = { special: 0, mana: 0, miss: 0 };
     for (let i = 0; i < 6; i++) c[rollUpgradeableFace(gear, faceAt(i))]++;
@@ -44,9 +29,9 @@ describe('die-gear reducer — HONE', () => {
         expect(out.ok).toBe(true);
         expect(out.reason).toBeNull();
         const g = characterDieGear(out.character, 'heart');
-        expect(g.manaFaces).toBe(3);          // 2 → 3
-        expect(dieGearMissFaces(g)).toBe(2);  // 3 → 2
-        expect(g.specialFaces).toBe(1);       // unchanged
+        expect(g.manaFaces).toBe(3);
+        expect(dieGearMissFaces(g)).toBe(2);
+        expect(g.specialFaces).toBe(1);
     });
 
     it('the honed face table actually rolls more mana faces', () => {
@@ -58,7 +43,6 @@ describe('die-gear reducer — HONE', () => {
     });
 
     it('refuses loudly at the 1-miss floor (whiff is never forgeable away)', () => {
-        // Wild starts at 4 miss: 3 hones reach 1 miss, the 4th is refused.
         let c = base();
         c = honeDieGear(c, 'wild').character;
         c = honeDieGear(c, 'wild').character;
@@ -67,7 +51,7 @@ describe('die-gear reducer — HONE', () => {
         const refused = honeDieGear(c, 'wild');
         expect(refused.ok).toBe(false);
         expect(refused.reason).toMatch(/miss/i);
-        expect(refused.character).toBe(c); // unchanged reference
+        expect(refused.character).toBe(c);
     });
 });
 
@@ -76,13 +60,13 @@ describe('die-gear reducer — TEMPER', () => {
         const out = temperDieGear(base(), 'body');
         expect(out.ok).toBe(true);
         const g = characterDieGear(out.character, 'body');
-        expect(g.specialFaces).toBe(2); // 1 → 2
-        expect(g.manaFaces).toBe(1);    // 2 → 1
+        expect(g.specialFaces).toBe(2);
+        expect(g.manaFaces).toBe(1);
         expect(dieGearMissFaces(g)).toBe(3);
     });
 
     it('refuses above the colored special cap of 2', () => {
-        const once = temperDieGear(base(), 'mind').character; // 2 special now
+        const once = temperDieGear(base(), 'mind').character;
         const refused = temperDieGear(once, 'mind');
         expect(refused.ok).toBe(false);
         expect(refused.reason).toMatch(/cap/i);
@@ -90,14 +74,12 @@ describe('die-gear reducer — TEMPER', () => {
     });
 
     it('refuses the wild die above its special cap of 1', () => {
-        const refused = temperDieGear(base(), 'wild'); // wild already at 1 special
+        const refused = temperDieGear(base(), 'wild');
         expect(refused.ok).toBe(false);
         expect(refused.reason).toMatch(/cap/i);
     });
 
     it('refuses when there is no mana face to upgrade', () => {
-        // Body: temper twice would need 2 mana → after one temper mana=1, cap
-        // already hit; craft a no-mana gear directly via swap for the witness.
         const noMana = swapDieGear(base(), 'body', {
             dieColor: 'body', specialFaces: 2, manaFaces: 0,
         }).character;
@@ -158,7 +140,7 @@ describe('die-gear reducer — immutability + rail materialization', () => {
     it('concreteDefaultRail matches the default loadout but is mutable', () => {
         const rail = concreteDefaultRail();
         expect(rail.wild).toEqual({ dieColor: 'wild', specialFaces: 1, manaFaces: 1 });
-        rail.wild.manaFaces = 2; // must not throw (mutable copy)
+        rail.wild.manaFaces = 2;
         expect(DEFAULT_DIE_GEAR.wild.manaFaces).toBe(1);
     });
 });

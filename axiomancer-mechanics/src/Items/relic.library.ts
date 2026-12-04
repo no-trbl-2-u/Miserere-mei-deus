@@ -1,53 +1,8 @@
-/**
- * The signet relics. A relic is an ordinary `Equipment` that grants exactly
- * ONE signature (`grantsSignature`) while worn; signatures come from worn
- * equipment, not the player's archetype.
- *
- * Relic identity = `grantsSignature !== undefined` (plus the `relic-` id
- * prefix). There is no new item category and no slot marker.
- *
- * The relics and where each comes from (`relicSource`):
- *
- *   Suppliant's Ring (The Open Hand)  Merciful    elite drop
- *   Crimson Circlet (Crimson Return)  Blood Price elite drop
- *   Ruby Signet (Ruby Tithe)          Blood Price quest
- *   Bleeding Signet (Open Vein)       Blood Price elite drop
- *   Elementalist's Signet             Elementalist elite drop
- *   Elementalist's Brooch             Elementalist elite drop
- *   Elementalist's Belt               Elementalist elite drop
- *   Thornback Signet                  Defender      elite drop
- *   Mirror Brooch                     Defender      quest
- *   Carapace Belt                     Defender      quest
- *   Brimming Locket (Brim Over)       Merciful      quest
- *   Penitent's Brooch (Absolution)    Merciful      quest
- *
- * `relicSource` says where the elite drop draws from when a fight lists no
- * drops of its own (`eliteRelicPool`); it does not limit who may pay a relic.
- * No relic is elite-only: a quest may pay any lane relic, the elite-drop ones
- * included (T, 2026-10-28).
- *
- * A run starts with none. The dev menu's relic chips hand any over, worn
- * while a position is free.
- *
- * Every relic takes the `relic` slot, and a character wears up to three
- * (`SLOT_CAPACITY.relic`), so their signatures share the bar. A relic's
- * flavour (a ring, a brooch, a circlet) is its name alone; any relic fits any
- * relic position.
- *
- * A worn relic's stat lines and signature are read from the library entry by
- * id when there is one (`relicStatLines`, `getSignaturesForLoadout`), so a
- * saved copy takes the current entry's.
- */
-
 import type { Equipment } from './types';
 import type { StatModifier } from '../Effects/types';
 import type { EquipmentLoadout } from '../Character/types';
 import type { SignatureSkillId } from '../Combat/combat.encounter.types';
 
-/**
- * The Suppliant's Ring. It carries no stat line; it grants The Open Hand (◆4,
- * MERCY 6 on the foe) and nothing else.
- */
 const SUPPLIANTS_RING: Equipment = {
     id: 'relic-disarming-plea',
     name: "Suppliant's Ring",
@@ -60,10 +15,6 @@ const SUPPLIANTS_RING: Equipment = {
     relicSource: 'elite',
 };
 
-/**
- * The Crimson Circlet (T's): +5 Body, +20 max VITAE, and Crimson Return (◆5):
- * the next SACRIFICE heals instead of costing. The elite drop's; a quest may pay it too.
- */
 const CRIMSON_CIRCLET: Equipment = {
     id: 'relic-crimson-circlet',
     name: 'Crimson Circlet',
@@ -76,10 +27,6 @@ const CRIMSON_CIRCLET: Equipment = {
     relicSource: 'elite',
 };
 
-/**
- * The Ruby Signet (T's): +5 Heart, and Ruby Tithe (◆3): the next SACRIFICE
- * also adds LEECH equal to the VITAE paid. A quest's reward.
- */
 const RUBY_SIGNET: Equipment = {
     id: 'relic-ruby-signet',
     name: 'Ruby Signet',
@@ -92,10 +39,6 @@ const RUBY_SIGNET: Equipment = {
     relicSource: 'quest',
 };
 
-/**
- * The Bleeding Signet (T's rework): +5 Mind (its old +20 max VITAE is gone),
- * and Open Vein (◆4): HEAL 5, then trigger the foe's LEECH. The elite drop's; a quest may pay it too.
- */
 const BLEEDING_SIGNET: Equipment = {
     id: 'relic-bleeding-signet',
     name: 'Bleeding Signet',
@@ -108,10 +51,6 @@ const BLEEDING_SIGNET: Equipment = {
     relicSource: 'elite',
 };
 
-/**
- * The Elementalist's Signet (T's): +5 Heart, +20 max VITAE, and Eye of the
- * Storm (◆6): clear your INFERNO, then trigger the foe's STORM. The elite drop's; a quest may pay it too.
- */
 const ELEMENTALIST_SIGNET: Equipment = {
     id: 'relic-elementalist-signet',
     name: "Elementalist's Signet",
@@ -124,10 +63,6 @@ const ELEMENTALIST_SIGNET: Equipment = {
     relicSource: 'elite',
 };
 
-/**
- * The Elementalist's Brooch (T's): +5 Mind, and Kindle the Gale (◆4): the
- * foe-only INFERNO becomes STORM; the shared stack stays. The elite drop's; a quest may pay it too.
- */
 const ELEMENTALIST_BROOCH: Equipment = {
     id: 'relic-elementalist-brooch',
     name: "Elementalist's Brooch",
@@ -140,10 +75,6 @@ const ELEMENTALIST_BROOCH: Equipment = {
     relicSource: 'elite',
 };
 
-/**
- * The Elementalist's Belt (T's): +5 Body, and Thaw into Thunder (◆3): all
- * BLIZZARD becomes STORM. The elite drop's; a quest may pay it too.
- */
 const ELEMENTALIST_BELT: Equipment = {
     id: 'relic-elementalist-belt',
     name: "Elementalist's Belt",
@@ -156,10 +87,6 @@ const ELEMENTALIST_BELT: Equipment = {
     relicSource: 'elite',
 };
 
-/**
- * The Thornback Signet (T's): +5 Heart, +20 max VITAE, and Thorn Mantle (◆5):
- * THORNS equal to your GUARD. The elite drop's; a quest may pay it too.
- */
 const THORNBACK_SIGNET: Equipment = {
     id: 'relic-thornback-signet',
     name: 'Thornback Signet',
@@ -172,10 +99,6 @@ const THORNBACK_SIGNET: Equipment = {
     relicSource: 'elite',
 };
 
-/**
- * The Mirror Brooch (T's): +5 Mind, and Mirror Ward (◆3): REFLECT 50%. A
- * quest's reward (no quest hands it out yet).
- */
 const MIRROR_BROOCH: Equipment = {
     id: 'relic-mirror-brooch',
     name: 'Mirror Brooch',
@@ -188,11 +111,6 @@ const MIRROR_BROOCH: Equipment = {
     relicSource: 'quest',
 };
 
-/**
- * The Carapace Belt (T's): +5 Body, and Hold the Line (◆4): your GUARD is not
- * lost at the end of the foe's next turn. A quest's reward (no quest hands it
- * out yet).
- */
 const CARAPACE_BELT: Equipment = {
     id: 'relic-carapace-belt',
     name: 'Carapace Belt',
@@ -202,13 +120,9 @@ const CARAPACE_BELT: Equipment = {
     statModifiers: [{ stat: 'body', value: 5 }],
     grantsSignature: 'sig-defender-belt',
     laneId: 'defender',
-    relicSource: 'quest',
+    relicSource: 'elite',
 };
 
-/**
- * The Brimming Locket (T's, 2026-11-02): +5 Mind, and Brim Over (◆3): this turn, healing past your max VITAE
- * becomes GUARD. A quest's reward. It never touches MERCY.
- */
 const BRIMMING_LOCKET: Equipment = {
     id: 'relic-brimming-locket',
     name: 'Brimming Locket',
@@ -221,10 +135,6 @@ const BRIMMING_LOCKET: Equipment = {
     relicSource: 'quest',
 };
 
-/**
- * The Penitent's Brooch (T's, 2026-11-02): +5 Mind, and Absolution (◆3): remove all your debuffs, then HEAL 2 for
- * each. A quest's reward. It never touches MERCY.
- */
 const PENITENTS_BROOCH: Equipment = {
     id: 'relic-penitents-brooch',
     name: "Penitent's Brooch",
@@ -237,17 +147,10 @@ const PENITENTS_BROOCH: Equipment = {
     relicSource: 'quest',
 };
 
-/** A fresh copy of a relic (never aliases the library singleton). */
 export function cloneRelic(relic: Equipment): Equipment {
     return { ...relic, statModifiers: (relic.statModifiers ?? []).map(m => ({ ...m })) };
 }
 
-/**
- * The relics as canonical singletons (source of truth). Callers that
- * mutate/equip should clone via `cloneRelic` — combat and the equip
- * reducers deep-clone the wearer, but the library itself must never be aliased
- * into a mutable character.
- */
 export const relicLibrary: readonly Equipment[] = [
     SUPPLIANTS_RING, CRIMSON_CIRCLET, RUBY_SIGNET, BLEEDING_SIGNET,
     ELEMENTALIST_SIGNET, ELEMENTALIST_BROOCH, ELEMENTALIST_BELT,
@@ -255,27 +158,14 @@ export const relicLibrary: readonly Equipment[] = [
     BRIMMING_LOCKET, PENITENTS_BROOCH,
 ];
 
-/** Resolve a relic by id (returns the canonical singleton, not a clone). */
 export function getRelicById(id: string): Equipment | undefined {
     return relicLibrary.find(r => r.id === id);
 }
 
-/**
- * A worn piece's stat lines: the library entry's when the piece is a library
- * relic (so a saved copy takes the current lines), else the piece's own.
- */
 export function relicStatLines(piece: Equipment): readonly StatModifier[] {
     return getRelicById(piece.id)?.statModifiers ?? piece.statModifiers ?? [];
 }
 
-/**
- * The signatures granted by a worn loadout: the worn relics' signatures in
- * relic-position order, de-duplicated (first occurrence wins). Only the relic
- * slot grants signatures; the weapon and armor never do. A library relic
- * grants its library entry's signature, so a saved copy takes the current one.
- * An empty loadout yields `[]` (combat legally begins with zero signatures and
- * resolves via cards).
- */
 export function getSignaturesForLoadout(loadout: EquipmentLoadout): SignatureSkillId[] {
     const out: SignatureSkillId[] = [];
     const seen = new Set<SignatureSkillId>();

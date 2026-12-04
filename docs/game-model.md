@@ -464,9 +464,9 @@ elites and bosses are pinned per node. Some of them in detail:
   (the elite drop's; +5 Body; Thaw into Thunder). The Defender's three (phase DF1),
   opening the `defender` lane: the Thornback Signet (the elite drop's; +5
   Heart, +20 max VITAE; Thorn Mantle: THORNS equal to your GUARD), the Mirror
-  Brooch (a quest's; +5 Mind; Mirror Ward: REFLECT 50%) and the Carapace Belt
-  (a quest's; +5 Body; Hold the Line: your GUARD is not lost at the end of the
-  foe's next turn); no quest hands the Brooch or the Belt out yet. The Merciful's
+  Brooch (a quest's, paid by Chapter 1's step 3; +5 Mind; Mirror Ward: REFLECT 50%)
+  and the Carapace Belt (the elite drop's, T 2026-12-03; +5 Body; Hold the Line:
+  your GUARD is not lost at the end of the foe's next turn). The Merciful's
   two quest relics (spec 115, MF1f; +5 Mind each, neither touches MERCY): the
   Brimming Locket (Brim Over ◆3: this turn, healing past your max VITAE becomes
   GUARD) and the Penitent's Brooch (Absolution ◆3: remove your debuffs, then HEAL
@@ -474,9 +474,9 @@ elites and bosses are pinned per node. Some of them in detail:
   read from the library by id, so a saved copy takes the current ones; Heart,
   Body and Mind lines join the fighter's stats for each fight, `maxHp` folds
   onto `maxHealth`. The elite drop (`rollEliteRelicDrop`) draws from the
-  seven elite-drop relics (every `relicSource: 'elite'` one: the Circlet, the
+  eight elite-drop relics (every `relicSource: 'elite'` one: the Circlet, the
   Bleeding Signet, the Elementalist's Signet, Brooch and Belt, the Thornback
-  Signet and the Suppliant's Ring) the player does not carry and no quest pays
+  Signet, the Carapace Belt and the Suppliant's Ring) the player does not carry and no quest pays
   in that same fight, unless the fight lists drops of its own; the dev menu's relic chips, which wear the relic while a
   position is free, hand over the rest; a relic
   carried unworn shows NOT WORN in the satchel, its signature off until the

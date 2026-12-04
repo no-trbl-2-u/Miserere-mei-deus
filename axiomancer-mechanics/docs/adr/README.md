@@ -20,3 +20,6 @@ See root [`docs/truth-sources.md` § Source-of-truth hierarchy](../../../docs/tr
 - [ADR-0011 — One seeded RNG; fresh seeds are scrambled, restored state is not](./ADR-0011-seeded-rng.md)
 - [ADR-0012 — How status effects stack, tick and amplify](./ADR-0012-status-effect-engine.md)
 - [ADR-0013 — Card effect ids must resolve; retired ids stay dead](./ADR-0013-card-effect-vocabulary.md)
+- [ADR-0014 — Equipment: five worn pieces, positional relics, one grant path](./ADR-0014-equipment-and-the-grant-path.md)
+- [ADR-0015 — Character progression: XP, stat points, die gear, the roster](./ADR-0015-character-progression.md)
+- [ADR-0016 — Consumables pay by the state they are drunk in; caches are seeded](./ADR-0016-consumables-and-loot-caches.md)

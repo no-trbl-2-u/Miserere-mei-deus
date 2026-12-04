@@ -15,9 +15,6 @@ describe('previewStatAllocation', () => {
     });
 
     it('should match allocateStatPoint results without character mutation', () => {
-        // `previewStatAllocation` is equipment-agnostic (base-stat math only), so
-        // it only equals `allocateStatPoint` for an UNEQUIPPED character — build a
-        // bare one (presets wear armor relics whose +maxHp would diverge).
         const character = createCharacter({
             name: 'Preview Test', level: 2, baseStats: { heart: 3, body: 4, mind: 5 },
         });
@@ -26,16 +23,12 @@ describe('previewStatAllocation', () => {
         const originalBaseStats = character.baseStats;
         const allocation = { heart: 1, body: 0, mind: 0 };
 
-        // Preview the allocation
         const preview = previewStatAllocation(originalBaseStats, character.level, allocation);
 
-        // Apply real allocation
         const afterAllocation = allocateStatPoint(character, 'heart');
 
-        // Preview should match the real allocation results
         expect(preview.maxHealth).toEqual(afterAllocation.maxHealth);
 
-        // Original character should be unchanged
         expect(character.baseStats).toEqual(originalBaseStats);
     });
 
@@ -43,10 +36,8 @@ describe('previewStatAllocation', () => {
         const allocation = { heart: 1, body: 2, mind: 1 };
         const preview = previewStatAllocation(baseStats, level, allocation);
 
-        // Should compute stats for combined allocation
         expect(preview.maxHealth).toBeGreaterThan(0);
 
-        // Verify the preview stats reflect the combined base stats
         const expectedStats: BaseStats = {
             heart: baseStats.heart + allocation.heart,
             body: baseStats.body + allocation.body,
@@ -60,7 +51,6 @@ describe('previewStatAllocation', () => {
         const allocation = { heart: 0, body: 0, mind: 0 };
         const preview = previewStatAllocation(baseStats, level, allocation);
 
-        // Should return stats for unchanged base stats
         expect(preview.maxHealth).toEqual(calculateMaxHealth(level, baseStats));
     });
 
@@ -68,7 +58,6 @@ describe('previewStatAllocation', () => {
         const allocation = { heart: -1, body: 0, mind: 0 };
         const preview = previewStatAllocation(baseStats, level, allocation);
 
-        // Should compute stats for reduced base stats
         const reducedStats = { ...baseStats, heart: baseStats.heart - 1 };
         expect(preview.maxHealth).toEqual(calculateMaxHealth(level, reducedStats));
     });

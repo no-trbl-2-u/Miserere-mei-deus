@@ -1,11 +1,3 @@
-/**
- * Hermetic E2E — capacity-aware worn-state convention.
- *
- * `wornPerSlot` treats the first `SLOT_CAPACITY[slot]` equipment items per slot
- * as worn (weapon/armor: 1; relic: 3). `isEquippedFirstOfSlot` /
- * `findEquippedInSlot` report membership and the would-be-displaced piece.
- */
-
 import { describe, it, expect } from 'vitest';
 
 import {
@@ -42,20 +34,17 @@ describe('Phase 18 — wornPerSlot capacity', () => {
 
     it('isEquippedFirstOfSlot is true for any of the worn 3, false past the window', () => {
         const inv: Item[] = [acc('a'), acc('b'), acc('c'), acc('d')];
-        expect(isEquippedFirstOfSlot(inv, inv[1] as Equipment)).toBe(true);  // b, worn
-        expect(isEquippedFirstOfSlot(inv, inv[3] as Equipment)).toBe(false); // d, benched
+        expect(isEquippedFirstOfSlot(inv, inv[1] as Equipment)).toBe(true);
+        expect(isEquippedFirstOfSlot(inv, inv[3] as Equipment)).toBe(false);
     });
 
     it('findEquippedInSlot returns the displaced piece only when the row is full', () => {
         const twoWorn: Item[] = [acc('a'), acc('b')];
-        // Free position → nothing displaced.
         expect(findEquippedInSlot(twoWorn, acc('candidate'))).toBeNull();
 
         const full: Item[] = [acc('a'), acc('b'), acc('c')];
-        // Full row → the last worn relic is displaced.
         expect(findEquippedInSlot(full, acc('candidate'))?.id).toBe('c');
 
-        // Target already worn → nothing displaced.
         expect(findEquippedInSlot(full, full[0] as Equipment)).toBeNull();
     });
 });

@@ -10,6 +10,22 @@ export function isReportName(value: string): value is ReportName {
     return (REPORT_NAMES as readonly string[]).includes(value);
 }
 
+export interface ReportSpec {
+    defaultSource: 'human' | 'all';
+    filters: readonly ('source' | 'card')[];
+}
+
+export const REPORT_SPECS: Record<ReportName, ReportSpec> = {
+    'card-usage': { defaultSource: 'human', filters: ['source', 'card'] },
+    'card-gaps': { defaultSource: 'human', filters: ['source'] },
+    'signature-usage': { defaultSource: 'human', filters: ['source'] },
+    'card-vs-bot': { defaultSource: 'human', filters: [] },
+    'run-summary': { defaultSource: 'all', filters: ['source'] },
+    'run-ends': { defaultSource: 'all', filters: ['source'] },
+    'run-pacing': { defaultSource: 'all', filters: ['source'] },
+    coverage: { defaultSource: 'all', filters: ['source'] },
+};
+
 export interface CardUsageRow {
     cardId: string;
     fightsInDeck: number;

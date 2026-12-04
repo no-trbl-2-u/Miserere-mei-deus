@@ -1,23 +1,3 @@
-/**
- * Hermetic E2E Tests — Character module
- *
- * Drives the Character module's public surface — `createCharacter`,
- * `equipItem`, `unequipItem` — through the library entry points without
- * going through combat. Equipment ↔ combat integration is already covered by
- * `src/Items/e2e/equipment.engine.test.ts`; this suite focuses on
- * character-level invariants:
- *
- *   1. Health / xp derivation contracts from `createCharacter`.
- *   2. Default fields and option pass-through.
- *   3. Starting `equipment`'s `maxHp` line is folded into `maxHealth` at
- *      create-time (equipment applies NO effects).
- *   4. `equipItem` slot replacement keeps `effects` untouched and refolds
- *      the worn `maxHp` delta onto `maxHealth`.
- *   5. `unequipItem` on an empty slot is a referential no-op.
- *
- * Hermetic: no Math.random, no I/O. All inputs constructed inline.
- */
-
 import { describe, it, expect, afterEach, vi } from 'vitest';
 
 import { createCharacter, allocateStatPoint } from '../index';
@@ -33,13 +13,9 @@ import {
 } from '../../Game/game-mechanics.constants';
 import type { Equipment } from '../../Items/types';
 
-// ─── Test cleanup ─────────────────────────────────────────────────────────────
-
 afterEach(() => {
     vi.restoreAllMocks();
 });
-
-// ─── Fixtures ─────────────────────────────────────────────────────────────────
 
 const buildBaseStats = () => ({ heart: 4, body: 3, mind: 2 });
 
@@ -69,11 +45,9 @@ const armorMaxHpLarge = (): Equipment => ({
     statModifiers: [{ stat: 'maxHp', value: 5 }],
 });
 
-/** VITAE of the bare `buildBaseStats()` player (no worn maxHp). */
 const bareMaxHealth = (): number =>
     PLAYER_VITAE_BASE + 3 * RESOURCE_MULTIPLIERS.VITAE_PER_BODY + 2 * RESOURCE_MULTIPLIERS.VITAE_PER_MIND + 4 * RESOURCE_MULTIPLIERS.VITAE_PER_HEART;
 
-/** Real effect from the library so passiveEffects round-trip via lookupEffect. */
 const armorWithPassive = (): Equipment => ({
     id: 'test-armor-with-passive',
     name: 'Aegis of Body',
@@ -81,8 +55,6 @@ const armorWithPassive = (): Equipment => ({
     category: 'equipment',
     slot: 'armor',
 });
-
-// ─── createCharacter — derivation + defaults ─────────────────────────────────
 
 describe('createCharacter — derivation contracts', () => {
     it('sets VITAE = PLAYER_VITAE_BASE + 12·body + 6·mind + 6·heart and seeds it full', () => {
@@ -101,7 +73,6 @@ describe('createCharacter — derivation contracts', () => {
 
         mockSequentialRng(0.5);
         const lvl5 = buildPlayer({ level: 5 });
-        // The level curve: L5 at 325 and L6 at 427.
         expect(lvl5.experience).toBe(325);
         expect(lvl5.experienceToNextLevel).toBe(427);
     });
@@ -116,7 +87,6 @@ describe('createCharacter — defaults and option pass-through', () => {
         expect(ch.equipment).toEqual(emptyLoadout());
         expect(ch.effects).toEqual([]);
         expect(ch.knownCards).toEqual([]);
-        // Points start at zero; level-ups add STAT_POINTS_PER_LEVEL.
         expect(ch.availableStatPoints).toBe(0);
     });
 
@@ -135,10 +105,8 @@ describe('createCharacter — Spec 05 Q3 starting equipment fold-in', () => {
     it('folds a worn maxHp modifier into maxHealth at create-time', () => {
         mockSequentialRng(0.5);
         const ch = buildPlayer({ equipment: [armorMaxHpSmall()] });
-        // bare VITAE + 2 from the worn armor, seeded full.
         expect(ch.maxHealth).toBe(bareMaxHealth() + 2);
         expect(ch.health).toBe(bareMaxHealth() + 2);
-        // baseStats stay raw — fold-in is on maxHealth, not base.
         expect(ch.baseStats).toEqual(buildBaseStats());
         expect(ch.equipment.armor?.id).toBe('test-armor-maxhp-small');
     });
@@ -150,20 +118,15 @@ describe('createCharacter — Spec 05 Q3 starting equipment fold-in', () => {
     });
 });
 
-// ─── equipItem / unequipItem — slot replacement and effect tracking ─────────
-
 describe('equipItem — slot replacement', () => {
     it('replaces the existing occupant and refolds the worn maxHp delta', () => {
         mockSequentialRng(0.5);
         const start = buildPlayer({ equipment: [armorMaxHpSmall()] });
-        // Before: bare VITAE + 2 from the worn armor.
         expect(start.maxHealth).toBe(bareMaxHealth() + 2);
 
-        // Swap to the +5 armor: the +2 comes off, the +5 goes on.
         const next = equipItem(start, armorMaxHpLarge());
         expect(next.equipment.armor?.id).toBe('test-armor-maxhp-large');
         expect(next.maxHealth).toBe(bareMaxHealth() + 5);
-        // Original character is unmutated.
         expect(start.maxHealth).toBe(bareMaxHealth() + 2);
     });
 
@@ -172,10 +135,8 @@ describe('equipItem — slot replacement', () => {
         const replacement = armorMaxHpSmall();
         mockSequentialRng(0.5);
         const start = buildPlayer({ equipment: [prior] });
-        // The passive item added no effect in the first place.
         expect(start.effects.some(e => e.sourceId === prior.id)).toBe(false);
 
-        // Inject an unrelated combat effect that must survive the swap untouched.
         const seeded = {
             ...start,
             effects: [
@@ -191,7 +152,6 @@ describe('equipItem — slot replacement', () => {
         };
 
         const next = equipItem(seeded, replacement);
-        // Equip doesn't touch Character.effects at all now.
         expect(next.effects.some(e => e.sourceId === prior.id)).toBe(false);
         expect(next.effects.some(e => e.sourceId === 'other-source')).toBe(true);
     });
@@ -215,21 +175,16 @@ describe('unequipItem', () => {
     });
 });
 
-// ─── allocateStatPoint ────────────────────────────────────────────────────────
-
 describe('allocateStatPoint', () => {
     it('decrements the pool, raises baseStat, and re-derives maxHealth', () => {
         mockSequentialRng(0.5);
         const before = buildPlayer({});
-        // Seed available points so the allocation succeeds.
         const seeded = { ...before, availableStatPoints: 2 };
         const after = allocateStatPoint(seeded, 'body');
 
         expect(after.availableStatPoints).toBe(1);
         expect(after.baseStats.body).toBe(before.baseStats.body + 1);
-        // maxHealth depends on (body, heart) averages; raising body bumps it.
         expect(after.maxHealth).toBeGreaterThan(before.maxHealth);
-        // HP grows by exactly the maxHealth delta — not a free heal.
         const delta = after.maxHealth - before.maxHealth;
         expect(after.health).toBe(before.health + delta);
     });
@@ -253,16 +208,6 @@ describe('allocateStatPoint', () => {
         expect(afterMind.baseStats.mind).toBe(seeded.baseStats.mind + 1);
     });
 });
-
-// ────────────────────────────────────────────────────────────────────────────
-// Character.id stability
-//
-// Pins that every Character ships with a non-empty `id`, that callers can
-// override the auto-gen by supplying `id` explicitly (mirrors how fixtures
-// will want to pin ActiveEffect.sourceId), and that two auto-generated ids
-// don't collide across back-to-back createCharacter calls. Closes
-// Knowledge-Gaps Q12.
-// ────────────────────────────────────────────────────────────────────────────
 
 describe('createCharacter — id field (Phase 35)', () => {
     it('auto-generates a non-empty id when none is supplied', () => {

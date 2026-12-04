@@ -3,7 +3,11 @@
 //   node --test scripts/skill-tune/card-score.test.mjs
 
 import assert from 'node:assert/strict'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { existsSync, statSync } from 'node:fs'
+import { dirname, join } from 'node:path'
 import test from 'node:test'
+import { fileURLToPath } from 'node:url'
 
 import { renderReport } from './card-judge.mjs'
 import { cardJudgePrompt, measurable, modelJudge, orderFor, planSlots, stableShuffle, topPickAgreement } from './card-score.mjs'
@@ -36,6 +40,13 @@ test('the prompt holds no note, id, verdict, kept marker or colour', () => {
   assert.match(p, /another card/)
   assert.match(p, /^A: /m)
   assert.match(p, /^C: /m)
+})
+
+test('a card id in the rulings never reaches the judge', () => {
+  const r = rec('f1', 1)
+  const p = cardJudgePrompt(r, 'Ruling: P-01b mirrors P-02 closely.', orderFor(r))
+  assert.doesNotMatch(p, /Ruling:[^\n]*P-0/)
+  assert.match(p, /Ruling: another card mirrors another card closely\./)
 })
 
 test('skipped slots are skipped and counted per family', () => {
@@ -122,4 +133,28 @@ test('the report prints per-family agreement beside chance, the verdict and clea
   assert.match(text, /\| f1 \| 10 \| 7 \| 3 \| 0 \| 0 \| 70\.0% \|/)
   const bad = renderReport({ sha: 'abc', date: 'd', cap: 100, calls: 0, dry: true, result: topPickAgreement(all(), () => 1), summary })
   assert.match(bad, /Verdict: not measurable/)
+})
+
+const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..', '..')
+const CLI = join(ROOT, 'scripts', 'skill-tune', 'card-judge.mjs')
+const REPORT = join(ROOT, 'docs', 'reports', 'skill-tune', 'card-judge.md')
+const mtime = () => (existsSync(REPORT) ? statSync(REPORT).mtimeMs : null)
+
+test('the CLI dry run loads the ledger, plans each family under the cap, prints the report and writes nothing', () => {
+  const before = mtime()
+  const out = execFileSync('node', [CLI, '--dry-run', '--cap', '12'], { encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+  assert.match(out, /^# Card judge: agreement with T/)
+  assert.match(out, /Model: none \(dry run/)
+  assert.match(out, /Model calls used: 0 \(cap 12\)/)
+  assert.match(out, /\| \*\*overall\*\* \| 12 \|/)
+  assert.match(out, /## Clean keeps per family/)
+  assert.equal(mtime(), before)
+})
+
+test('the CLI rejects a cap that is not a positive integer', () => {
+  for (const cap of ['0', 'x', '1.5']) {
+    const r = spawnSync('node', [CLI, '--dry-run', '--cap', cap], { encoding: 'utf8' })
+    assert.notEqual(r.status, 0)
+    assert.match(r.stderr, /--cap needs a positive integer/)
+  }
 })

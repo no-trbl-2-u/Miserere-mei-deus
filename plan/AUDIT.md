@@ -58,14 +58,14 @@
 
 ## Pending
 
-### [ ] [debt] `card-score.mjs:60`: Rulings go into the prompt verbatim and `stripIds` covers only `why`, so candidate ids and colour… (PR #1791 review, 2026-12-01)
-- category: debt
+### [x] [finding] `narrate-round.mjs:107`: The regex fix is correct, but it sits inline in `main()` and no test covers the rerun path, so… (PR #1802 review, 2026-12-02) (shipped: `skillOptBodyOf` exported, tested in round.test.mjs)
+- category: finding
 - impact: 5
 - ease: 5
-- detail: MED from the `pass` verdict on #1791 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1791#issuecomment-7307378011). `scripts/skill-tune/card-score.mjs:60`: [a1:seams][control] Rulings go into the prompt verbatim and `stripIds` covers only `why`, so candidate ids and colour words reach the judge, against the stated no-id/no-colour contract.
+- detail: MED from the `pass` verdict on #1802 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1802#issuecomment-7337594066). `scripts/skill-tune/narrate-round.mjs:107`: [a1:logic][tests] The regex fix is correct, but it sits inline in `main()` and no test covers the rerun path, so reintroducing the `/m` + `$` bug would pass every test.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `card-score.test.mjs:1`: Nothing tests the `card-judge.mjs` CLI path (ledger load, rulings lookup, cap wiring, report… (PR #1791 review, 2026-12-01)
+### [x] [tests] `card-score.test.mjs:1`: Nothing tests the `card-judge.mjs` CLI path (ledger load, rulings lookup, cap wiring, report… (PR #1791 review, 2026-12-01) (shipped: the CLI dry run and the --cap guard are tested in card-score.test.mjs)
 - category: tests
 - impact: 5
 - ease: 5
@@ -77,6 +77,7 @@
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1789 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1789#issuecomment-7301185322). `backend/src/reports.ts:442`: [a1:logic][control] `WORN_UNKNOWN_SQL` tests `signatures_json IS NULL`, but migration 0005 made the column `NOT NULL DEFAULT '[]'`, so `fightsWornUnknown` is always 0 on the live D1 and the ADR paragraph at `docs/adr/0004-play-log-reports.md:56` states the behaviour without that caveat. The PR discloses it and files a note, so it is held at MED (the control reader rated it HIGH).
+- moved: the file is now `backend/docs/adr/ADR-0004-play-log-reports.md` (the ADRs moved into their package folders, 2026-12-01).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [ ] [process] `0004-play-log-reports.md:38`: The old sentence "A play with no draw before it counts from 0" and the closed form `held = Σp − Σd… (PR #1789 review, 2026-12-01)
@@ -101,7 +102,7 @@
 - detail: MED from the `pass` verdict on #1789 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1789#issuecomment-7301185322). `backend/test/reports.test.ts:118`: [tests] The OLDHAND fixtures never reach the multi-exit logic (`rnk`, `drawn_before`, `gap`) or the unmatched-scrap path.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `narrate-round.mjs:107`: The `/m` flag makes `$` match at the end of the first line, so a non-dry rerun rewrites… (PR #1785 review, 2026-11-30)
+### [x] [finding] `narrate-round.mjs:107`: The `/m` flag makes `$` match at the end of the first line, so a non-dry rerun rewrites… (PR #1785 review, 2026-11-30)
 - category: finding
 - impact: 5
 - ease: 5
@@ -525,6 +526,30 @@
 - 2026-11-22: left open. The honest flag needs data the map builder does not read today (node kinds on the start maps and staged events, in `axiomancer-mechanics`), and the shell-gate test (`isShellGateEdge`) lives in `feature-map-render.mjs`, not in `feature-map.evidence.mjs` `reachability`. Flipping gate-only routes to `reachable: false` would change the committed map, the render and the drive report together, and would mark routes a player does reach (by gate) as unreachable. Not a modest change; wants a spec that says what `reachable` means (a gate exists, or a play path exists) before code.
 
 ## Done
+
+### [x] [finding] `index.tsx:169`: `adjustsFontSizeToFit` is ignored by react-native-web (the repo says so at… (PR #1799 review, 2026-12-01)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1799 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1799#issuecomment-7328797321). `axiomancer-mobile/app/(tabs)/inventory/index.tsx:169`: [a1:logic][a1:seams][control][tests] `adjustsFontSizeToFit` is ignored by react-native-web (the repo says so at `components/hazard/RouteSelect.tsx:183`), so on web `numberOfLines={1}` only ellipsizes a wide purse line beside the 28px title instead of shrinking it. The PR body says it was not rendered at 375 and has no test. The repo pattern is a computed size or spacing (`topStripMidSpacing`). The title Text also has no `flexShrink`, and `app/rest/index.tsx` reads the same `purseLine` untouched.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed: 2026-12-02, fixed on main by 41d30ab67 (the header row wraps, so the purse never truncates on web)
+
+### [x] [finding] `index.tsx:169`: "N SHILLINGS" in the 22px bigNumber face shares a non-wrapping row with the 28px INVENTORY title… (PR #1798 review, 2026-12-01)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1798 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1798#issuecomment-7322422211). `axiomancer-mobile/app/(tabs)/inventory/index.tsx:169`: [a2:logic][a2:seams] "N SHILLINGS" in the 22px bigNumber face shares a non-wrapping row with the 28px INVENTORY title; `shillingBox` has no flexShrink, maxWidth or numberOfLines, so it may clip or wrap at 375px (estimated, not rendered; no 375 screenshot in the PR).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed: 2026-12-02, fixed on main by 41d30ab67 (the header row wraps, so the purse never truncates on web)
+
+### [x] [debt] `card-score.mjs:60`: Rulings go into the prompt verbatim and `stripIds` covers only `why`, so candidate ids and colour… (PR #1791 review, 2026-12-01)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1791 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1791#issuecomment-7307378011). `scripts/skill-tune/card-score.mjs:60`: [a1:seams][control] Rulings go into the prompt verbatim and `stripIds` covers only `why`, so candidate ids and colour words reach the judge, against the stated no-id/no-colour contract.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed: 2026-12-02, `cardJudgePrompt` runs the rulings through `stripIds` (branch loop/iterate-card-score-rulings-ids); colour words in rulings are designer prose and stay
 
 ### [x] [tests] `combat-encounter`'s first capture in a full `verify:visual` run differs by one pixel (2026-10-20) — CLOSED 2026-11-23 (the CI renderer does not show it)
 - category: tests

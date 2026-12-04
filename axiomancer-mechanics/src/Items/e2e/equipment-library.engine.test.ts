@@ -1,12 +1,3 @@
-/**
- * Hermetic engine test: the ten weapons and armor (`Items/equipment.library.ts`).
- *
- * Pins each piece's name, id and effect against the slate, refuses a stat
- * line, a lane or a signature on any weapon or armor, and proves every piece
- * is read by the fight: worn, it lands in the fight's equipment state and its
- * dice half reaches the dice.
- */
-
 import { describe, expect, it } from 'vitest';
 
 import { Player } from '../../Character/characters.mock';

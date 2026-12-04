@@ -1,10 +1,3 @@
-/**
- * A loot cache's item bundle can hold one lane weapon or armor the player does
- * not carry, at `EQUIPMENT_DROP_TUNING.cache`, on a stream of its own so the
- * consumables of a seed never move. A caller that names no carrier (a hazard
- * puzzle's haul) gets consumables only.
- */
-
 import { describe, it, expect } from 'vitest';
 
 import { rollCacheReward } from '../cache-reward';

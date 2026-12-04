@@ -1,24 +1,3 @@
-/**
- * Equip-change delta model.
- *
- * When the player equips, unequips, or swaps an equipment item, a client wants
- * to show **only what changes**. Equipment carries only `statModifiers` (the
- * `maxHp` line) and one `grantsSignature`. So the delta is just:
- *
- *   - the net signed **max-VITAE** delta (armor relics' `maxHp`), and
- *   - the **signature** gained / lost (signet relics).
- *
- * Contract:
- *   - Compare the candidate against the currently-worn sibling in the same slot.
- *   - No worn sibling   → gained-only (`mode: 'equip'`).
- *   - Candidate is worn → lost-only   (`mode: 'unequip'`).
- *   - Both present      → swap.
- *   - Deltas only — unchanged values never surface.
- *
- * Pure: no rendering. Voice-register chrome (canon terms, colours) is the view's
- * job.
- */
-
 import { equipItem as engineEquipItem, unequipItem as engineUnequipItem, statsWithWorn } from './equipment.reducer';
 import { getSignatureSkill } from '../Combat/combat.signature';
 import type { Character } from './types';
@@ -26,25 +5,13 @@ import type { Equipment } from '../Items/types';
 import type { SignatureSkillId } from '../Combat/combat.encounter.types';
 import type { StatModifier } from '../Effects/types';
 
-// ─── Public types ─────────────────────────────────────────────────────────────
-
-/**
- * Which equip operation produced this delta.
- *   - `equip`   — candidate worn into a previously-empty slot (gained only).
- *   - `unequip` — currently-worn item taken off (lost only).
- *   - `swap`    — candidate replaces a worn sibling.
- */
 export type EquipDeltaMode = 'equip' | 'unequip' | 'swap';
 
-/** A signed, additive stat change (e.g. `attack +2`). */
 export interface StatDeltaEntry {
     stat: string;
-    /** Signed net additive delta. Always non-zero (zero entries are dropped). */
     delta: number;
 }
 
-/** A signature skill gained or lost by equipping a signet relic.
- * `name` is the engine signature name when resolvable, else `null`. */
 export interface SignatureDeltaEntry {
     id: SignatureSkillId;
     name: string | null;
@@ -52,22 +19,12 @@ export interface SignatureDeltaEntry {
 
 export interface EquipDelta {
     mode: EquipDeltaMode;
-    /** The other item in the comparison (the worn sibling for `equip`/`swap`
-     * candidates, or the candidate itself for `unequip`). `null` for an
-     * `equip` into an empty slot. */
     against: { id: string; name: string } | null;
-    /** Net signed additive stat deltas, zero entries dropped. */
     stats: readonly StatDeltaEntry[];
-    /** Signet-relic signatures gained / lost by this equip change.
-     * Empty on non-relic gear. Same-signature swaps surface nothing. */
     signatures: { gained: readonly SignatureDeltaEntry[]; lost: readonly SignatureDeltaEntry[] };
-    /** True when nothing actually changed. */
     isEmpty: boolean;
 }
 
-// ─── Stat aggregation ──────────────────────────────────────────────────────────
-
-/** Aggregate an item's flat `statModifiers` into a stat → value map. */
 function aggregateStats(equipment: Equipment): Map<string, number> {
     const out = new Map<string, number>();
     for (const mod of equipment.statModifiers ?? []) {
@@ -92,9 +49,6 @@ function characterStats(character: Character): Map<string, number> {
     if (typeof character.maxHealth === 'number' && Number.isFinite(character.maxHealth)) {
         out.set('maxHealth', character.maxHealth);
     }
-    // Worn Heart/Body/Mind lines (e.g. the Crimson Circlet's +5 Body) never
-    // touch `maxHealth`, so they must be folded in here too, or a multi-stat
-    // relic's non-HP lines vanish from the full recomputed-character diff.
     const worn = statsWithWorn(character);
     out.set('heart', worn.heart);
     out.set('body', worn.body);
@@ -102,8 +56,6 @@ function characterStats(character: Character): Map<string, number> {
     return out;
 }
 
-/** Full recomputed-character stat diff when a `player` is supplied, else the
- * item-level additive diff. */
 function fullOrItemStatDeltas(
     player: Character | undefined,
     after: Character,
@@ -117,16 +69,12 @@ function fullOrItemStatDeltas(
     return computeStatDeltas(fallbackCandidate, fallbackAgainst);
 }
 
-// ─── Signature diff ─────────────────────────────────────────────────────────────
-
 function signatureEntry(equipment: Equipment): SignatureDeltaEntry | null {
     const id = equipment.grantsSignature;
     if (!id) return null;
     return { id, name: getSignatureSkill(id)?.name ?? null };
 }
 
-/** Signatures gained / lost when `candidate` replaces `against`. A swap where
- * both grant the same signature nets to nothing. */
 function diffSignatures(
     candidate: Equipment | null,
     against: Equipment | null,
@@ -138,15 +86,6 @@ function diffSignatures(
     return { gained, lost };
 }
 
-// ─── Public API ───────────────────────────────────────────────────────────────
-
-/**
- * Compute the equip-change delta for `candidate` against the currently worn
- * sibling (`worn`, or `null` for an empty slot). When a `player` Character is
- * supplied, stat deltas are the full recomputed-character diff (via the engine
- * `equipItem` / `unequipItem` reducers); otherwise they fall back to the
- * item-level additive stat diff.
- */
 export function computeEquipDelta(
     candidate: Equipment,
     worn: Equipment | null,

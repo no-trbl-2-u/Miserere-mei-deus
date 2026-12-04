@@ -39,7 +39,6 @@
 ## Acceptance
 
 - **A5** The sim posts a non-null `policyId` on every run (a test fails a run opened without one); `card-vs-bot` reads no `solver`; a stored sim run with no policy lands in the `unnamed` column.
-- **A6** One table in `reports.ts` gives each report its `?source=` default and the filters it reads; `index.ts` names no report; a test walks every report name and pins today's default for each.
 
 ## Open questions
 
@@ -48,11 +47,8 @@
 
 ## Chunks
 
-Measure: 2 open · 4 closed · next A7
+Measure: 1 open · 5 closed · next A7
 
 - [ ] **192.3** Every sim run names its policy · S · closes A5 · needs — · alias: DQ1c
   - The sim's run opener, its test, and the `card-vs-bot` SQL.
   - Measure: `card-vs-bot` on the test D1 has no column named after a solver.
-- [ ] **192.4** Each report declares its own `?source=` default · S · closes A6 · needs — · alias: DQ1d
-  - `reports.ts` table, `handleReport` reads it, test over every report name; `backend/docs/adr/` ADR-0001 and ADR-0004 updated.
-  - Measure: `index.ts` contains no report name; every existing report test passes unchanged.
