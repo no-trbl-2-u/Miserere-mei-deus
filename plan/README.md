@@ -40,6 +40,8 @@ needs are done):
 
 
 - **163.3** · TK1c: preview builds refuse the owner token, and a release can carry its APK (T, `/plot asap`, 2026-11-09)
+- **190.9** · NT1i: the narration judge learns from four of T's keeps, re-measured (T, `/plot asap`, 2026-12-03)
+- **191.7** · DT1g: the card judge in all three orders with four of T's keeps, re-measured (T, `/plot asap`, 2026-12-03)
 - **190.6** · NT1f: the first tuning round on /narrate, staged (T, `/plot asap`, 2026-11-30)
 - **190.8** · NT1h: each closed narrator ballot asks for the next round (T, `/plot asap`, 2026-11-30)
 
@@ -52,6 +54,8 @@ needs are done):
 
 - **191.4** · DT1d: the first tuning round on card drafting, staged (T, `/plot asap`, 2026-11-30)
 - **191.6** · DT1f: each closed card ballot asks for the next round (T, `/plot asap`, 2026-11-30)
+- **194.1** · CA1a: the first fight shows how to play a card (T, `/plot asap`, 2026-12-04)
+- **194.2** · CA1b: an accepted quest is in the save without a clean exit (T, `/plot asap`, 2026-12-04)
 
 **Held** (waits on a person's word; never picked until the
 line goes; each line is a lock that times out:
@@ -104,10 +108,13 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 131 | Set bonuses: T's design session | [131-sb1-set-bonuses.md](131-sb1-set-bonuses.md) | planned | 1 left |
 | 133 | Miserere on nexus v2, and kept current with it | [133-nx1-nexus-v2.md](133-nx1-nexus-v2.md) | planned | 1 left |
 | 134 | The owner-led rebuild sessions (B-track) | [134-owner-led-rebuild-sessions.md](134-owner-led-rebuild-sessions.md) | planned | 8 left |
-| 191 | Card drafting learns from T's ballot picks | [191-dt1-card-draft-tuning.md](191-dt1-card-draft-tuning.md) | planned (**Asap**: 191.4 and 191.6) | 3 left |
+| 191 | Card drafting learns from T's ballot picks | [191-dt1-card-draft-tuning.md](191-dt1-card-draft-tuning.md) | planned (**Asap**: 191.4 and 191.6) | 4 left |
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
-| 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (**Asap**: 190.6 and 190.8) | 4 left |
+| 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (**Asap**: 190.6 and 190.8) | 5 left |
 | 192 | The play-log reports stop guessing around gaps in the data | [192-dq1-report-data-cleanup.md](192-dq1-report-data-cleanup.md) | planned | 1 left |
+| 193 | The engine workarounds the comment audit found | [193-ec1-engine-comment-excuses.md](193-ec1-engine-comment-excuses.md) | planned | 6 left |
+| 193 | The engine workarounds the comment audit found | [193-ec1-engine-comment-excuses.md](193-ec1-engine-comment-excuses.md) | planned | 6 left |
+| 194 | A first-time player can play a card, and an accepted quest survives a hard quit | [194-ca1-chapter1-alpha-fixes.md](194-ca1-chapter1-alpha-fixes.md) | planned (**Asap**: 194.1 and 194.2) | 2 left |
 
 ## How the loop reads this folder
 

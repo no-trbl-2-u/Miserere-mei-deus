@@ -55,7 +55,7 @@
 
 1. `deepClone` as `structuredClone` (default), or keep JSON and rename it `jsonClone`? `[T to confirm #1]`
 2. `damageType` renamed `accent` (default), or dropped and the tooltip accent read from the effect's family? `[T to confirm #2]`
-3. The Carapace Belt is a quest relic that no quest or drop pays, so no player can get it. Which quest step pays it? Default: none is chosen here; it stays unobtainable until T names one. `[T to confirm #3]`
+3. The Carapace Belt is a quest relic that no quest or drop pays, so no player can get it. Which quest step pays it? Confirmed by T (2026-12-03): no quest step (every Breakwater step already pays an item); it becomes an elite drop (`relicSource: 'elite'`), so every elite with no drop list of its own can drop it. Built in the same PR as this edit.
 
 ## Chunks
 

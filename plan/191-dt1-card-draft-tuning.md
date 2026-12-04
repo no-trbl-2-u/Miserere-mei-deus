@@ -56,6 +56,8 @@
 - **A6** A test fails when a tuning round's change set touches `docs/lane-creator-drafting.md` outside an attended adoption, any ballot or ledger, or any file under the two game packages.
 - **A7** T's word on the first proposal (adopt, adopt in part, reject) is recorded in the proposal file, and the guidance file matches it (attended).
 - **A8** The status script from spec 190 counts card slots newer than the last ruled proposal; step 5 of `/lane-creator` names it; a test pins the count on a fixture ledger.
+- **A9** The card judge judges each slot in all three cyclic orders of its candidates and counts a slot as agreed only when all three picks name T's keep; the report gives the picked-position share and the count of slots whose picks changed with the order.
+- **A10** The card judge's prompt carries four worked examples (a slot's candidates, T's keep and T's note) drawn only from the families on the training side of the rotation, never the held-out family; a test fails when held-out text reaches a prompt. Re-measured within 100 model calls (about 33 slots, an equal fixed share per family, each in all three orders): `docs/reports/skill-tune/card-judge.md` shows agreement per family and overall, chance, the position share and the verdict before and after.
 
 ## Open questions
 
@@ -65,9 +67,9 @@
 
 ## Chunks
 
-Measure: 4 open · 4 closed · next A9
+Measure: 6 open · 4 closed · next A11
 
-- [ ] **191.4** The first tuning round on card drafting, staged · M · closes A5, A6 · needs 190.5 · alias: DT1d
+- [ ] **191.4** The first tuning round on card drafting, staged · M · closes A5, A6 · needs 190.5, 191.7 · alias: DT1d
   - One round with the engine T picked in spec 190; the proposal file; the test of A6.
   - Measure: a proposal file exists with its scores, or the run reports that no candidate beat the current guidance.
 - [ ] **191.5** T rules on the first proposal (attended) · S · closes A7 · needs 191.4 · alias: DT1e
@@ -76,3 +78,8 @@ Measure: 4 open · 4 closed · next A9
 - [ ] **191.6** Each closed card ballot asks for the next round · S · closes A8 · needs 191.5 · alias: DT1f
   - The card target in the status script, its test, and one line in step 5 of `/lane-creator`.
   - Measure: on a fixture ledger with three new slots the status prints 3.
+- [ ] **191.7** The card judge in all three orders, with four of T's keeps as examples, re-measured · M · closes A9, A10 · needs — · alias: DT1g
+  - T, 2026-12-03: "plot the judge rework"; at the question gate: asap, keep the 100-call cap with about 33 slots in all three orders, 4 examples. The first run (191.3, PR #1791) judged one order per slot and picked the second card half the time.
+  - Card ids in the rulings are already masked (AUDIT, closed 2026-12-02); colour words stay as designer prose.
+  - The slot subset is a stable rule (the slot-id hash, an equal share per family), printed before any call.
+  - Measure: overall agreement before and after against chance and the 50% floor, the position share before and after, and the verdict.
