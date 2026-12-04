@@ -117,8 +117,8 @@ function main() {
 
   const noExamples = argv.includes('--no-examples')
   const examples = noExamples ? [] : pickExamples(pairs)
-  const shown = new Set(examples.map(pairKey))
-  const allPairs = pairs.filter((p) => !shown.has(pairKey(p)))
+  const shownSlots = new Set(examples.map((e) => `${e.ballot}|${e.slot}`)) // a slot's kept line was shown: leave every pair of it out
+  const allPairs = pairs.filter((p) => !shownSlots.has(`${p.ballot}|${p.slot}`))
 
   const model = dry ? null : makeModel({ cap })
   const raw = dry ? () => 'kept' : modelJudge(model, voice, surfaceOf, examples)
@@ -140,7 +140,7 @@ function main() {
   }
   const sha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim()
   const date = new Date().toISOString().slice(0, 10)
-  const text = renderReport({ sha, date, model: MODEL, held, all, floor: FLOOR, calls: model?.calls ?? 0, lint: lintShare(pairs), failure, dry, examples, excluded: examples.length, before: noExamples ? null : BEFORE })
+  const text = renderReport({ sha, date, model: MODEL, held, all, floor: FLOOR, calls: model?.calls ?? 0, lint: lintShare(pairs), failure, dry, examples, excluded: pairs.length - allPairs.length, before: noExamples ? null : BEFORE })
   if (dry) {
     console.log(text)
     return
