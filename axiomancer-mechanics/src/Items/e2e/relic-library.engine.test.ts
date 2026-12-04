@@ -156,7 +156,7 @@ describe('DF1e · A10 · the Defender\'s three relics', () => {
             [{ stat: 'heart', value: 5 }, { stat: 'maxHp', value: 20 }], 'sig-defender-signet', 'relic']);
         expect(row(D_BROOCH)).toEqual(['Mirror Brooch', 'defender', 'quest',
             [{ stat: 'mind', value: 5 }], 'sig-defender-brooch', 'relic']);
-        expect(row(D_BELT)).toEqual(['Carapace Belt', 'defender', 'quest',
+        expect(row(D_BELT)).toEqual(['Carapace Belt', 'defender', 'elite',
             [{ stat: 'body', value: 5 }], 'sig-defender-belt', 'relic']);
     });
 
@@ -177,7 +177,7 @@ describe('A16 · every lane relic resolves to a registered lane', () => {
         expect(laneRelics).toHaveLength(12);
         for (const r of laneRelics) expect(getCardLane(relicLaneId(r)!), r.id).toBeDefined();
         for (const lane of ['blood-price', 'elementalist', 'defender', 'merciful']) {
-            const elite = lane === 'elementalist' ? 3 : lane === 'blood-price' ? 2 : 1;
+            const elite = lane === 'elementalist' ? 3 : lane === 'blood-price' || lane === 'defender' ? 2 : 1;
             expect(laneRelics.filter(r => r.laneId === lane && r.relicSource === 'elite'), lane).toHaveLength(elite);
             expect(laneRelics.filter(r => r.laneId === lane && r.relicSource === 'quest'), lane).toHaveLength(3 - elite);
         }

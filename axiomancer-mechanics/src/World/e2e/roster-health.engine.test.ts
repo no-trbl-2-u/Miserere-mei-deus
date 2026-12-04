@@ -231,7 +231,7 @@ describe('roster health — each orphan lens fires', () => {
         expect(found.filter(f => f.subject === 'relic')).toEqual([]);
     });
 
-    it('the three unpaid quest relics are not orphans on the live tree', () => {
+    it('the Carapace Belt (an elite drop) and the two unpaid quest relics are not orphans on the live tree', () => {
         const three = ['relic-carapace-belt', 'relic-brimming-locket', 'relic-penitents-brooch'];
         expect(LIVE.orphans.filter(o => three.includes(o.id))).toEqual([]);
     });

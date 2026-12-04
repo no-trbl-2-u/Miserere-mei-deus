@@ -120,7 +120,7 @@ const CARAPACE_BELT: Equipment = {
     statModifiers: [{ stat: 'body', value: 5 }],
     grantsSignature: 'sig-defender-belt',
     laneId: 'defender',
-    relicSource: 'quest',
+    relicSource: 'elite',
 };
 
 const BRIMMING_LOCKET: Equipment = {
