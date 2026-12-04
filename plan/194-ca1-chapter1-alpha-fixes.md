@@ -46,9 +46,6 @@
 
 ## Acceptance
 
-- **A1** On a new run's first fight, with nothing staged and no card lifted, the play region shows the drag hint. A screen test renders it and an e2e run finds it before the first drag.
-- **A2** After the first card is staged, the hint stays away for the rest of that run, including after a reload of the same run. A test pins both.
-- **A3** The card detail sheet shows the same instruction until the first stage, and not after.
 - **A4** A test accepts the first quest and reads the stored slot without a `pagehide`. Within 1 s past the debounce the slot holds the accepted quest. The test failed before the fix, or the close names why the loss is not the app's.
 - **A5** The same holds for a turn-in and for a step settled on arrival: the slot holds the new quest state within 1 s past the debounce.
 
@@ -59,11 +56,8 @@
 
 ## Chunks
 
-Measure: 5 open · 0 closed · next A6
+Measure: 2 open · 3 closed · next A6
 
-- [ ] **194.1** The first fight shows how to play a card · S · closes A1, A2, A3 · needs — · alias: CA1a
-  - `components/combat/encounter/CombatBoard.tsx` (the empty-region line), the card detail sheet, the run-state flag and its persistence, a screen test, and one assertion in `scripts/combat-round-e2e.mjs` (or `map-walk-e2e.mjs`) before the first drag.
-  - Measure: the hint renders on a fresh run's first fight and is gone after the first stage and after a reload.
 - [ ] **194.2** An accepted quest is in the save without a clean exit · S · closes A4, A5 · needs — · alias: CA1b
   - A failing test first (engine or screen test over `state/quest/store-actions.ts` and the persistence adapter), then the fix where it points.
   - Measure: the new test passes; it failed on `main` before the fix, or the close records why the loss is not the app's.

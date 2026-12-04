@@ -54,7 +54,6 @@ needs are done):
 
 - **191.4** · DT1d: the first tuning round on card drafting, staged (T, `/plot asap`, 2026-11-30)
 - **191.6** · DT1f: each closed card ballot asks for the next round (T, `/plot asap`, 2026-11-30)
-- **194.1** · CA1a: the first fight shows how to play a card (T, `/plot asap`, 2026-12-04)
 - **194.2** · CA1b: an accepted quest is in the save without a clean exit (T, `/plot asap`, 2026-12-04)
 
 **Held** (waits on a person's word; never picked until the
@@ -114,7 +113,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 192 | The play-log reports stop guessing around gaps in the data | [192-dq1-report-data-cleanup.md](192-dq1-report-data-cleanup.md) | planned | 1 left |
 | 193 | The engine workarounds the comment audit found | [193-ec1-engine-comment-excuses.md](193-ec1-engine-comment-excuses.md) | planned | 6 left |
 | 193 | The engine workarounds the comment audit found | [193-ec1-engine-comment-excuses.md](193-ec1-engine-comment-excuses.md) | planned | 6 left |
-| 194 | A first-time player can play a card, and an accepted quest survives a hard quit | [194-ca1-chapter1-alpha-fixes.md](194-ca1-chapter1-alpha-fixes.md) | planned (**Asap**: 194.1 and 194.2) | 2 left |
+| 194 | A first-time player can play a card, and an accepted quest survives a hard quit | [194-ca1-chapter1-alpha-fixes.md](194-ca1-chapter1-alpha-fixes.md) | planned (**Asap**: 194.2) | 1 left |
 
 ## How the loop reads this folder
 
