@@ -24,7 +24,7 @@ describe('rollCacheReward with a carrier', () => {
         const carrier = freshRun();
         let hits = 0;
         for (let seed = 1; seed <= SEEDS; seed++) {
-            const pieces = piecesIn(rollCacheReward({ playerLevel: 1, seed, tier: 'modest', carrier }));
+            const pieces = piecesIn(rollCacheReward({ seed, tier: 'modest', carrier }));
             expect(pieces.length).toBeLessThanOrEqual(1);
             for (const piece of pieces) {
                 hits++;
@@ -36,15 +36,15 @@ describe('rollCacheReward with a carrier', () => {
 
     it('is seeded: one seed gives one bundle', () => {
         const carrier = freshRun();
-        const ids = (seed: number) => rollCacheReward({ playerLevel: 1, seed, tier: 'rich', carrier }).map(i => i.id);
+        const ids = (seed: number) => rollCacheReward({ seed, tier: 'rich', carrier }).map(i => i.id);
         for (let seed = 1; seed <= 50; seed++) expect(ids(seed)).toEqual(ids(seed));
     });
 
     it('leaves the consumables of every seed exactly as they were', () => {
         const carrier = freshRun();
         for (let seed = 1; seed <= 200; seed++) {
-            const bare = rollCacheReward({ playerLevel: 1, seed, tier: 'modest' });
-            const withCarrier = rollCacheReward({ playerLevel: 1, seed, tier: 'modest', carrier });
+            const bare = rollCacheReward({ seed, tier: 'modest' });
+            const withCarrier = rollCacheReward({ seed, tier: 'modest', carrier });
             expect(withCarrier.slice(0, bare.length)).toEqual(bare);
             expect(bare.some(isEquipment)).toBe(false);
         }
@@ -56,12 +56,12 @@ describe('rollCacheReward with a carrier', () => {
             inventory: [...freshRun().inventory, ...equipmentLibrary.filter(p => EQUIPMENT_LANE[p.id]).map(p => deepClone(p))],
         };
         for (let seed = 1; seed <= 500; seed++) {
-            expect(piecesIn(rollCacheReward({ playerLevel: 1, seed, tier: 'rich', carrier: full }))).toEqual([]);
+            expect(piecesIn(rollCacheReward({ seed, tier: 'rich', carrier: full }))).toEqual([]);
         }
         const lacking: Character = { ...full, inventory: full.inventory.filter(i => i.id !== 'armor-flame-guard') };
         const found = new Set<string>();
         for (let seed = 1; seed <= 500; seed++) {
-            for (const p of piecesIn(rollCacheReward({ playerLevel: 1, seed, tier: 'rich', carrier: lacking }))) found.add(p.id);
+            for (const p of piecesIn(rollCacheReward({ seed, tier: 'rich', carrier: lacking }))) found.add(p.id);
         }
         expect([...found]).toEqual(['armor-flame-guard']);
     });

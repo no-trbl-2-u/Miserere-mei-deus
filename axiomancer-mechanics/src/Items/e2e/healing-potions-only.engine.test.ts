@@ -39,7 +39,7 @@ describe('R5 — the consumable library is the healing potions', () => {
         let rolled = 0;
         for (const tier of tiers) {
             for (let seed = 1; seed <= 500; seed++) {
-                for (const item of rollCacheReward({ playerLevel: 3, seed, tier })) {
+                for (const item of rollCacheReward({ seed, tier })) {
                     rolled++;
                     if (!isPotion(item.id)) hits.push(`${tier}/${seed}: ${item.id}`);
                 }
