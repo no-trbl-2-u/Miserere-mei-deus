@@ -6,14 +6,14 @@
 
 ## Milestones
 
-- **2026-11-30** — Mon, Nov 30 (5 days overdue): 32 acts open (11.5 h), 11.5 h queued up to it, 0 h available: over by 11.5 h; at this pace the queue reaches it Mon, Dec 14.
+- **2026-11-30** — Mon, Nov 30 (5 days overdue): 33 acts open (11.5 h), 11.5 h queued up to it, 0 h available: over by 11.5 h; at this pace the queue reaches it Mon, Dec 14.
 - **2026-12-26** — Sat, Dec 26 (in 21 days): 25 acts open (31.5 h), 43 h queued up to it, 30 h available: over by 13 h; at this pace the queue reaches it Tue, Jan 5.
 
 ## This week (10 h)
 
 | # | Act | Hours | What it needs |
 |---|---|---|---|
-| 1 | Answer Chapter 1's `[content]` rows: approve, reject or redraw the Narrator's drafts of the lines still unwritten from the new story (map blurbs, arrival lines, hazard, rest, dream, travel, village and loot lines, screen copy). The 22 scenes and the quest lines were approved on 2026-11-12, and all thirteen Chapter 1 enemy descriptions on 2026-11-13 (`plan/ballots/narrator-enemies.md`, rounds 2 to 4; NV1h landed six, NV1r lands the other seven) (1 h) | 1 | needs you: NV1c ready for you |
+| 1 | Answer Chapter 1's `[content]` rows: approve, reject or redraw the Narrator's drafts of the lines still unwritten from the new story (map blurbs, arrival lines (drafted in round 6 by NV1x), hazard, rest, dream, travel, village and loot lines, screen copy). The 22 scenes and the quest lines were approved on 2026-11-12, and all thirteen Chapter 1 enemy descriptions on 2026-11-13 (`plan/ballots/narrator-enemies.md`, rounds 2 to 4; NV1h landed six, NV1r lands the other seven) (1 h) | 1 | needs you: NV1c ready for you |
 | 2 | Find your art to replace the temp stand-ins: the bridge travel image (Chapter 1 to Chapter 2; the cave shortcut uses the Breakwater map, zoomed), the five cutscene pictures (windmill headland, clifftop chapel, old watchtower, high pass, Charcoal Wood arrival) and the narrator figure. Public-domain stand-ins shipped in TV1b and CU1c, marked TEMP in their provenance (T, 2026-11-11) (1 h) | 1 | needs you: your task |
 | 3 | Fix the title and combat image cut with a light fog blur (1 h). The combat half was picked on 2026-11-08 (a fog gradient over the plate's foot, never covering the foe) and plotted as TU1a; the title screen's half is still open | 1 | needs you: your task |
 | 4 | Review the reworked quest screen (with NPC art), village screen (rest, shop, Anvil, with NPCs) and card upgrade screen (the string of beads) (1.5 h) | 1.5 | needs you: your task |
@@ -33,6 +33,7 @@
 - Labyrinth re-theme (owner-led) (from the build plan) — the loop still owes 134.5
 - T rules on the first proposal (attended) (from the build plan) — the loop still owes 190.6
 - T rules on the first proposal (attended) (from the build plan) — the loop still owes 191.4
+- T rules on the puzzle rules drafts (attended) (from the build plan) — the loop still owes 196.2
 - Demo: an Act 1 clear ending at the Act Boss (2 h) — the loop still owes UP1h
 
 ## No hours stated
@@ -58,8 +59,9 @@
 - T picks the engine (attended)
 - T rules on the first proposal (attended)
 - T rules on the first proposal (attended)
+- T rules on the puzzle rules drafts (attended)
 - Plot how a foe's attack is shown on screen: hide all the UI except the animated foe, make the screen look l...
 
-From the build plan (Held chunks no Item names): The site goes up, and T's first verdict (attended); Combat SVG rasterisation: T's Android measurement and the gate call (attended); Set bonuses (attended); The loop back on (attended); Card-creator workflow (owner-led); Card sessions (owner-led); Enemy revamp: Chapters 2-4 and the Act Boss (owner-led); Dev menu revamp (owner-led); Deck tab UI revamp (owner-led); Card art revamp (owner-led); Labyrinth re-theme (owner-led); T picks node plates (owner-led); T rotates both tokens (attended); T reads the human-versus-sim comparison (attended); T checks the play log on a preview APK (attended); T proves the vault's conflict test (attended); T looks at the feature map (attended); T picks the engine (attended); T rules on the first proposal (attended); T rules on the first proposal (attended).
+From the build plan (Held chunks no Item names): The site goes up, and T's first verdict (attended); Combat SVG rasterisation: T's Android measurement and the gate call (attended); Set bonuses (attended); The loop back on (attended); Card-creator workflow (owner-led); Card sessions (owner-led); Enemy revamp: Chapters 2-4 and the Act Boss (owner-led); Dev menu revamp (owner-led); Deck tab UI revamp (owner-led); Card art revamp (owner-led); Labyrinth re-theme (owner-led); T picks node plates (owner-led); T rotates both tokens (attended); T reads the human-versus-sim comparison (attended); T checks the play log on a preview APK (attended); T proves the vault's conflict test (attended); T looks at the feature map (attended); T picks the engine (attended); T rules on the first proposal (attended); T rules on the first proposal (attended); T rules on the puzzle rules drafts (attended).
 
 Open acts only a hand can tick: 26.
