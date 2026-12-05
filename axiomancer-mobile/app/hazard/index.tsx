@@ -9,7 +9,7 @@
  */
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 import { useRouter } from '@/lib/platform/router';
 
 import { HazardBoard } from '@/components/hazard/HazardBoard';
@@ -78,9 +78,15 @@ export default function HazardScreen() {
         else if (router.canGoBack()) router.back();
     }, [open, router, store, slot]);
 
+    const line = hazard?.line ?? null;
+    const lineView = line ? (
+        <Text style={styles.line} testID="hazard-node-line">{line}</Text>
+    ) : null;
+
     if (puzzle !== null) {
         return (
             <View style={styles.root}>
+                {lineView}
                 <HazardPuzzleNodeBoard play={puzzle} clockPaused={clockPaused} />
             </View>
         );
@@ -90,6 +96,7 @@ export default function HazardScreen() {
 
     return (
         <View style={styles.root}>
+            {vm.phase !== 'route-select' && lineView}
             {vm.phase !== 'route-select' && (
                 <HazardBoard
                     vm={vm}
@@ -156,4 +163,13 @@ export default function HazardScreen() {
 
 const styles = StyleSheet.create({
     root: { flex: 1, backgroundColor: HUE.inkBg },
+    line: {
+        color: HUE.white,
+        fontSize: 14,
+        lineHeight: 20,
+        fontStyle: 'italic',
+        paddingHorizontal: 16,
+        paddingTop: 12,
+        paddingBottom: 4,
+    },
 });

@@ -15,6 +15,7 @@ import {
     BREAKWATER_HAZARD_PUZZLES,
     createStartingWorld,
     getHazardPuzzleCandidate,
+    getNodeEventPool,
     syncMoveLists,
     type WorldState,
 } from '@mechanics';
@@ -143,6 +144,40 @@ describe('hazard screen — a puzzle node (the wreck)', () => {
         }
         expect(store.getState().hazard.puzzle?.timedOut).toBe(true);
         expect(screen.getByTestId('hazard-puzzle-outcome')).toBeTruthy();
+    });
+});
+
+describe("hazard screen — the node's own line (NV1t, A21)", () => {
+    const hazardNodes = Object.keys(BREAKWATER_HAZARD_PUZZLES);
+    const lineOf = (id: string) => {
+        const map = settledBreakwater(id).currentMap;
+        return (getNodeEventPool(map.continent, map.name, id)?.entries[0]?.payload as { description: string }).description;
+    };
+
+    function arriveAt(id: string) {
+        const mounted = mountOn(settledBreakwater(id));
+        act(() => {
+            mounted.actions.resolveCurrentMapEvent();
+        });
+        return mounted;
+    }
+
+    it('every Breakwater hazard node shows its own line above the board, wrapping unclipped', () => {
+        for (const id of hazardNodes) {
+            arriveAt(id);
+            const text = screen.getByTestId('hazard-node-line');
+            expect(text.props.children).toBe(lineOf(id));
+            expect(text.props.numberOfLines).toBeUndefined();
+            screen.unmount();
+        }
+    });
+
+    it('pins the longest line on the open board and keeps it after Face it', () => {
+        const longest = [...hazardNodes].sort((a, b) => lineOf(b).length - lineOf(a).length)[0]!;
+        const { store } = arriveAt(longest);
+        fireEvent.press(screen.getByTestId('hazard-stakes-face'));
+        expect(screen.getByTestId('hazard-node-line').props.children).toBe(lineOf(longest));
+        expect(store.getState().hazard.line).toBe(lineOf(longest));
     });
 });
 
