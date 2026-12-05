@@ -111,8 +111,8 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (**Asap**: 190.6 and 190.8) | 5 left |
 | 192 | The play-log reports stop guessing around gaps in the data | [192-dq1-report-data-cleanup.md](192-dq1-report-data-cleanup.md) | planned | 1 left |
-| 193 | The engine workarounds the comment audit found | [193-ec1-engine-comment-excuses.md](193-ec1-engine-comment-excuses.md) | planned | 5 left |
-| 193 | The engine workarounds the comment audit found | [193-ec1-engine-comment-excuses.md](193-ec1-engine-comment-excuses.md) | planned | 5 left |
+| 193 | The engine workarounds the comment audit found | [193-ec1-engine-comment-excuses.md](193-ec1-engine-comment-excuses.md) | planned | 4 left |
+| 193 | The engine workarounds the comment audit found | [193-ec1-engine-comment-excuses.md](193-ec1-engine-comment-excuses.md) | planned | 4 left |
 | 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 1 left |
 
 ## How the loop reads this folder

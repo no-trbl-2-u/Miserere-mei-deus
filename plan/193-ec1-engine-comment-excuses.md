@@ -41,8 +41,6 @@
 ## Acceptance
 
 - **A1** `calculateMaxHealth` takes the stats only; every caller is updated; its tests pin the same values as before.
-- **A3** `DialogueMap` and `NPC.dialogue` are gone, and the app still type-checks.
-- **A4** `InteractionType` is `'amplify_damage'` only; every registry entry and consumer type-checks.
 - **A5** The dialogue test uses a typed fixture quest, with no cast.
 - **A6** The two self-computing tests are gone or drive the real engine; the file's other tests pass unchanged.
 - **A7** `damageOverTime.damageType` is `accent` everywhere it was read or written, and the tooltip accent is unchanged.
@@ -58,14 +56,11 @@
 
 ## Chunks
 
-Measure: 9 open · 1 closed · next A11
+Measure: 7 open · 3 closed · next A11
 
 - [ ] **193.1** `calculateMaxHealth` drops the `level` it ignores · S · closes A1 · needs — · alias: EC1a
   - `Utils/index.ts`, three callers, the Utils tests.
   - Measure: no caller passes a level; VITAE tests unchanged.
-- [ ] **193.3** Dead dialogue map and unconsumed interaction types removed · S · closes A3, A4 · needs — · alias: EC1c
-  - `NPCs/types.ts`, `Effects/interactions.ts`.
-  - Measure: both types gone; mobile type-checks.
 - [ ] **193.4** Tests that check themselves are fixed · S · closes A5, A6 · needs — · alias: EC1d
   - `NPCs/e2e/dialogue.engine.test.ts`, `Effects/e2e/status-depth.engine.test.ts`.
   - Measure: no cast in the dialogue test; no test in status-depth asserts its own arithmetic.
