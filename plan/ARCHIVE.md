@@ -797,3 +797,4 @@
 - 2026-12-04 · 193.2 (alias: EC1b) · deepClone uses structuredClone, keeps undefined, survives cycles · d4ccbdda..d4ccbdda (#1816)
 - 2026-12-05 · 193.3 (alias: EC1c) · Dead dialogue map and unconsumed interaction types removed · 2adf3776..2adf3776 (#1817)
 - 2026-12-05 · 193.4 (alias: EC1d) · Dialogue test drops its cast; status-depth tests drive the engine · 93de0d86..93de0d86 (#1818)
+- 2026-12-05 · 193.5 (alias: EC1e) · DoT damageType renamed accent; tooltip unchanged · 0eed7d33..0eed7d33 (#1819)
