@@ -41,9 +41,6 @@
 ## Acceptance
 
 - **A1** `calculateMaxHealth` takes the stats only; every caller is updated; its tests pin the same values as before.
-- **A8** `CharacterPreset.equipment` is gone; every preset builds the same character as before.
-- **A9** `playerLevel` is gone from `RollCacheRewardOptions` and its callers; cache rewards for a fixed seed are unchanged.
-- **A10** No caller passes `replaceIndex`; the alias is deleted; relic equip tests pass unchanged.
 
 ## Open questions
 
@@ -53,11 +50,8 @@
 
 ## Chunks
 
-Measure: 4 open · 6 closed · next A11
+Measure: 1 open · 9 closed · next A11
 
 - [ ] **193.1** `calculateMaxHealth` drops the `level` it ignores · S · closes A1 · needs — · alias: EC1a
   - `Utils/index.ts`, three callers, the Utils tests.
   - Measure: no caller passes a level; VITAE tests unchanged.
-- [ ] **193.6** Dead preset equipment, cache level and the `replaceIndex` alias removed · S · closes A8, A9, A10 · needs — · alias: EC1f
-  - `Character/presets.ts`, `Items/cache-reward.ts` and its callers, `Items/item-grant.ts`, `Character/equipment.reducer.ts`, and the app's callers of `replaceIndex`.
-  - Measure: no `equipment:` on a preset, no `playerLevel` on a cache roll, no `replaceIndex` in `src/` or the app.

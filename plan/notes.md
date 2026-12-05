@@ -600,3 +600,5 @@ Left as they are: `docs/reports/chapter1-enemies.md` (a generated report, re-rec
 - The cause was `resolveCurrentMapEventAction` never calling `save()`: the move's own save runs before the node's event resolves, so a scene's `giveQuestStep`, a reach tick or an arrival settle stayed in memory. `saveIfQuestsMoved` now saves when a resolve moves the quest log (quest-screen and generic paths). The bw-l5 loss is not the app's: every app write was issued; web localStorage commits lazily and a killed browser drops it (inferred, not reproduced).
 
 Defaults taken: the spec's `InteractionType` is named `InteractionTriggerType` in code; narrowed that to `'amplify_damage'`. `story-catalog.ts`'s `treeOf` read `npc.dialogue` through a cast; it now reads `npc.dialogueTree`.
+
+Defaults taken: the mobile queue-entry field `replaceIndex` became `position` too; the hazard puzzle's own cache call and test dropped `playerLevel`.
