@@ -238,11 +238,11 @@ describe('grantItem — swap never destroys (D6)', () => {
         expect(countById(res.character.inventory, T3)).toBe(1);
     });
 
-    it('honours an explicit replaceIndex on a full relic row', () => {
+    it('honours an explicit position on a full relic row', () => {
         const player = loadoutOnlyPlayer([trinket(0), trinket(1), trinket(2)]);
         const incoming = ring();
 
-        const res = grantItem(player, incoming, { equip: true, replaceIndex: 0 });
+        const res = grantItem(player, incoming, { equip: true, position: 0 });
 
         expect(res.displaced?.id).toBe(T1);
         expect(countById(res.character.inventory, T1)).toBe(1);
@@ -250,11 +250,11 @@ describe('grantItem — swap never destroys (D6)', () => {
         expect(wornIds(res.character)).not.toContain(T1);
     });
 
-    it('an out-of-range replaceIndex falls back to the last position, never a no-op', () => {
+    it('an out-of-range position falls back to the last position, never a no-op', () => {
         const player = loadoutOnlyPlayer([trinket(0), trinket(1), trinket(2)]);
         const incoming = ring();
 
-        const res = grantItem(player, incoming, { equip: true, replaceIndex: 99 });
+        const res = grantItem(player, incoming, { equip: true, position: 99 });
 
         expect(res.character).not.toBe(player);
         expect(res.equipped).toBe(true);
@@ -313,8 +313,8 @@ describe('displacedBy — the swap preview', () => {
     it('agrees with what grantItem actually displaces', () => {
         const player = loadoutOnlyPlayer([trinket(0), trinket(1), trinket(2)]);
         const incoming = ring();
-        const preview = displacedBy(player, incoming, { replaceIndex: 1 });
-        const res = grantItem(player, incoming, { equip: true, replaceIndex: 1 });
+        const preview = displacedBy(player, incoming, { position: 1 });
+        const res = grantItem(player, incoming, { equip: true, position: 1 });
         expect(preview.item?.id).toBe(T2);
         expect(res.displaced?.id).toBe(preview.item?.id);
     });

@@ -66,7 +66,6 @@ export function hazardPuzzleOutcome(ctx: HazardPuzzleOutcomeContext): HazardPuzz
     const xp = Math.round(completed ? baseXp * (1 + HAZARD_PUZZLE_REWARDS.completionXpBonus) : baseXp);
 
     const items: Item[] = rollCacheReward({
-        playerLevel: level,
         seed: ctx.seed,
         tier: HAZARD_PUZZLE_REWARDS.consumableTier,
     });
