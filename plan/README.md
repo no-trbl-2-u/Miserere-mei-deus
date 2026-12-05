@@ -58,6 +58,8 @@ needs are done):
 - **177.20** · NV1t: a hazard shows its node's line (T, `/plot asap`, 2026-12-05)
 - **177.21** · NV1u: the victory screen shows the felled foe's finish line (T, `/plot asap`, 2026-12-05)
 - **177.22** · NV1v: no `[content]` fallback can reach a Chapter 1 screen (T, `/plot asap`, 2026-12-05)
+- **195.1** · CG1a: the judge runs a proof in the package it names (T, `/plot asap`, 2026-12-04)
+- **195.2** · CG1b: a loop PR red from an old main is refreshed, and a hung check gets one retry (T, `/plot asap`, 2026-12-04)
 
 **Held** (waits on a person's word; never picked until the
 line goes; each line is a lock that times out:
@@ -116,6 +118,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 192 | The play-log reports stop guessing around gaps in the data | [192-dq1-report-data-cleanup.md](192-dq1-report-data-cleanup.md) | planned | 1 left |
 | 193 | The engine workarounds the comment audit found | [193-ec1-engine-comment-excuses.md](193-ec1-engine-comment-excuses.md) | planned | 1 left |
 | 193 | The engine workarounds the comment audit found | [193-ec1-engine-comment-excuses.md](193-ec1-engine-comment-excuses.md) | planned | 1 left |
+| 195 | A loop PR goes red only for its own change | [195-cg1-ci-gaps.md](195-cg1-ci-gaps.md) | planned (**Asap**: 195.1 and 195.2) | 2 left |
 | 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 1 left |
 
 ## How the loop reads this folder
