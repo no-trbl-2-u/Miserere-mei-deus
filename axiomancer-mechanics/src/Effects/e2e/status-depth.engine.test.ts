@@ -155,13 +155,6 @@ describe('Status Effect Depth Engine', () => {
             
             expect(hemorrhage).toBeDefined();
             expect(hemorrhage!.amplificationValue).toBe(1.5);
-            
-            const basePoisonDamage = 4;
-            const amplifiedDamage = Math.floor(basePoisonDamage * 1.5);
-            const bleedDamage = 3;
-            const totalDotDamage = amplifiedDamage + bleedDamage;
-            
-            expect(totalDotDamage).toBeGreaterThanOrEqual(2);
         });
         
         it('should demonstrate debuff resolution path with synergy', () => {
@@ -193,12 +186,11 @@ describe('Status Effect Depth Engine', () => {
             const totalDebuffIntensity = activeEffects.reduce((sum, e) => sum + e.intensity, 0);
             
             expect(totalDebuffIntensity).toBe(4);
-            expect(totalDebuffIntensity).toBeGreaterThanOrEqual(3);
             
-            expect(Array.isArray(interactions)).toBe(true);
+            expect(interactions).toEqual([]);
         });
         
-        it('should verify engagement maintenance with status effect focus', () => {
+        it('should find a combo among a mixed set of status effects', () => {
             const statusEffects: ActiveEffect[] = [
                 { effectId: 'debuff_poison', intensity: 2, remainingDuration: 5, appliedAt: 1, tier: 2 },
                 { effectId: 'debuff_bleed', intensity: 2, remainingDuration: 4, appliedAt: 1, tier: 2 },
@@ -206,12 +198,6 @@ describe('Status Effect Depth Engine', () => {
                 { effectId: 'buff_focus', intensity: 2, remainingDuration: 3, appliedAt: 1, tier: 2 },
                 { effectId: 'debuff_confusion', intensity: 1, remainingDuration: 3, appliedAt: 1, tier: 2 }
             ];
-            
-            const statusActionCount = statusEffects.length;
-            const totalActions = statusActionCount + 2;
-            const statusEngagementPercent = (statusActionCount / totalActions) * 100;
-            
-            expect(statusEngagementPercent).toBeGreaterThanOrEqual(40);
             
             const interactions = evaluateInteractions(EFFECT_INTERACTIONS, statusEffects);
             expect(interactions.length).toBeGreaterThanOrEqual(1);

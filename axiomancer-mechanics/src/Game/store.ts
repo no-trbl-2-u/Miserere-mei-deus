@@ -164,7 +164,7 @@ export interface GameActions {
     stackItem: (itemId: string, amount: number) => void;
 
     // ── Equipment ────────────────────────────────────────────────────────────
-    equipItem: (item: Equipment, opts?: { replaceIndex?: number }) => void;
+    equipItem: (item: Equipment, opts?: { position?: number }) => void;
     /** For `slot === 'relic'`, `index` selects which of the ≤3 to remove. */
     unequipItem: (slot: EquipmentSlot, index?: number) => void;
 

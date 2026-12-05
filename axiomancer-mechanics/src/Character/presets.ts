@@ -3,17 +3,12 @@ import { createCharacter } from './index';
 import { consumableLibrary } from '../Items/consumable.library';
 import type { Item } from '../Items/types';
 
-export interface CharacterPresetEquipmentEntry {
-    templateId: string;
-}
-
 export interface CharacterPreset {
     id: string;
     name: string;
     summary: string;
     level: number;
     baseStats: BaseStats;
-    equipment: CharacterPresetEquipmentEntry[];
     knownCards: string[];
     consumables: { id: string; quantity: number }[];
     currency: number;
@@ -37,7 +32,6 @@ export const apprenticePreset: CharacterPreset = {
     summary: 'Just stepping out — balanced stats, basic cards, no gear.',
     level: 1,
     baseStats: { heart: 5, body: 5, mind: 5 },
-    equipment: [],
     knownCards: [...TIER_1_CARDS],
     consumables: [
         { id: 'minor-healing-potion', quantity: 3 },
@@ -51,11 +45,6 @@ export const wandererPreset: CharacterPreset = {
     summary: 'Mid-game — light armor, mixed-tier cards, a pouch of shillings.',
     level: 8,
     baseStats: { heart: 7, body: 8, mind: 7 },
-    equipment: [
-        { templateId: 'iron-blade' },
-        { templateId: 'hide-vest' },
-        { templateId: 'leather-cap' },
-    ],
     knownCards: [...TIER_1_CARDS, ...TIER_2_CARDS, ...TIER_2_SYNERGY_CARDS],
     consumables: [
         { id: 'healing-potion', quantity: 5 },
@@ -69,11 +58,6 @@ export const sagePreset: CharacterPreset = {
     summary: 'Late-game — mid-tier kit, every card known, paradox in reach.',
     level: 15,
     baseStats: { heart: 8, body: 11, mind: 10 },
-    equipment: [
-        { templateId: 'steel-blade' },
-        { templateId: 'chain-mail' },
-        { templateId: 'chain-coif' },
-    ],
     knownCards: [...TIER_1_CARDS, ...TIER_2_CARDS, ...TIER_3_CARDS, ...TIER_2_SYNERGY_CARDS],
     consumables: [
         { id: 'healing-potion', quantity: 6 },
@@ -91,7 +75,6 @@ export const ladderL1Preset: CharacterPreset = {
     summary: 'Tier-1 evidence baseline.',
     level: 1,
     baseStats: { heart: 5, body: 5, mind: 5 },
-    equipment: [],
     knownCards: [...TIER_1_CARDS],
     consumables: [{ id: 'minor-healing-potion', quantity: 3 }],
     currency: 0,
@@ -103,15 +86,6 @@ export const ladderL15Preset: CharacterPreset = {
     summary: 'Mid-tier evidence kit.',
     level: 15,
     baseStats: { heart: 9, body: 11, mind: 9 },
-    equipment: [
-        { templateId: 'steel-blade' },
-        { templateId: 'chain-mail' },
-        { templateId: 'chain-coif' },
-        { templateId: 'leather-coat' },
-        { templateId: 'chain-gauntlets' },
-        { templateId: 'leather-boots' },
-        { templateId: 'silver-ring' },
-    ],
     knownCards: [...TIER_1_CARDS, ...TIER_2_CARDS, ...TIER_2_SYNERGY_CARDS],
     consumables: [
         { id: 'healing-potion', quantity: 5 },
@@ -125,15 +99,6 @@ export const ladderL30Preset: CharacterPreset = {
     summary: 'Late-tier evidence kit.',
     level: 30,
     baseStats: { heart: 14, body: 16, mind: 14 },
-    equipment: [
-        { templateId: 'mithril-blade' },
-        { templateId: 'plate-mail' },
-        { templateId: 'full-helm' },
-        { templateId: 'scaled-coat' },
-        { templateId: 'plate-gauntlets' },
-        { templateId: 'iron-greaves' },
-        { templateId: 'gold-ring' },
-    ],
     knownCards: [
         ...TIER_1_CARDS,
         ...TIER_2_CARDS,
@@ -152,15 +117,6 @@ export const ladderL50Preset: CharacterPreset = {
     summary: 'Endgame evidence kit.',
     level: 50,
     baseStats: { heart: 21, body: 22, mind: 21 },
-    equipment: [
-        { templateId: 'savage-mithril-blade-of-ruin' },
-        { templateId: 'adamant-plate-mail-of-warding' },
-        { templateId: 'full-helm-of-insight' },
-        { templateId: 'scaled-coat-of-thorns' },
-        { templateId: 'plate-gauntlets-of-the-duelist' },
-        { templateId: 'phantom-iron-greaves-of-shadows' },
-        { templateId: 'silver-ring-of-resilience' },
-    ],
     knownCards: [
         ...TIER_1_CARDS,
         ...TIER_2_CARDS,

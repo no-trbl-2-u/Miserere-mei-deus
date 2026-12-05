@@ -400,4 +400,22 @@ describe('lookbackBase takes the older of before and after~30', () => {
       fs.rmSync(dir, { recursive: true, force: true })
     }
   })
+
+  it('treats a well-formed before missing from the repo as absent, and keeps a before that is no ancestor of after~30 (a force-push)', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'lookback-'))
+    try {
+      git(['init', '-q', '-b', 'main'], dir)
+      const shas = []
+      for (let i = 0; i < 45; i++) shas.push(commit(dir, `c${i}`))
+      const after = shas[44]
+      const back = shas[14]
+      assert.equal(lookbackBase('a'.repeat(40), after, dir), back)
+      git(['checkout', '-q', '--orphan', 'other'], dir)
+      const stray = commit(dir, 'unrelated root')
+      assert.notEqual(stray, back)
+      assert.equal(lookbackBase(stray, after, dir), stray)
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true })
+    }
+  })
 })

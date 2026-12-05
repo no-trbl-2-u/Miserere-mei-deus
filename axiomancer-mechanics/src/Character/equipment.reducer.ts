@@ -62,7 +62,7 @@ export function isRelicPosition(i: unknown): i is number {
 export function equipItem(
     character: Character,
     item: Equipment,
-    opts?: { position?: number; replaceIndex?: number },
+    opts?: { position?: number },
 ): Character {
     const loadout = character.equipment;
     const slot = item.slot;
@@ -75,7 +75,7 @@ export function equipItem(
     }
 
     const acc = relicPositions(loadout);
-    const requested = opts?.position ?? opts?.replaceIndex;
+    const requested = opts?.position;
     const idx = isRelicPosition(requested) ? requested : acc.indexOf(null);
     if (idx < 0) return character;
     acc[idx] = item;
