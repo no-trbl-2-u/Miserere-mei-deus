@@ -41,8 +41,6 @@
 ## Acceptance
 
 - **A1** `calculateMaxHealth` takes the stats only; every caller is updated; its tests pin the same values as before.
-- **A5** The dialogue test uses a typed fixture quest, with no cast.
-- **A6** The two self-computing tests are gone or drive the real engine; the file's other tests pass unchanged.
 - **A7** `damageOverTime.damageType` is `accent` everywhere it was read or written, and the tooltip accent is unchanged.
 - **A8** `CharacterPreset.equipment` is gone; every preset builds the same character as before.
 - **A9** `playerLevel` is gone from `RollCacheRewardOptions` and its callers; cache rewards for a fixed seed are unchanged.
@@ -56,14 +54,11 @@
 
 ## Chunks
 
-Measure: 7 open · 3 closed · next A11
+Measure: 5 open · 5 closed · next A11
 
 - [ ] **193.1** `calculateMaxHealth` drops the `level` it ignores · S · closes A1 · needs — · alias: EC1a
   - `Utils/index.ts`, three callers, the Utils tests.
   - Measure: no caller passes a level; VITAE tests unchanged.
-- [ ] **193.4** Tests that check themselves are fixed · S · closes A5, A6 · needs — · alias: EC1d
-  - `NPCs/e2e/dialogue.engine.test.ts`, `Effects/e2e/status-depth.engine.test.ts`.
-  - Measure: no cast in the dialogue test; no test in status-depth asserts its own arithmetic.
 - [ ] **193.5** The DoT `damageType` is named for what it does · S · closes A7 · needs — · alias: EC1e
   - `Effects/types.ts`, the effect JSON libraries, `axiomancer-mobile/state/presenters/tooltip.engine.ts`.
   - Measure: no `damageType` on a DoT payload; tooltip snapshot unchanged.
