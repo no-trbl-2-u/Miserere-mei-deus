@@ -264,7 +264,7 @@ export function tickAllEffects<T extends Combatant>(
 /**
  * Applies the round-clock damage-over-time tick. A DoT with no `trigger`
  * ticks at round start; per Q5 it is unresisted — it bypasses defense and
- * the `damageType` is purely informational. Event-clocked DoTs never tick
+ * the `accent` is purely informational. Event-clocked DoTs never tick
  * here (the aggregator already excludes them); `washedOut` surfaces
  * decay-consumed instances so the Soul economy can count no-calendar expiries.
  */
