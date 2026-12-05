@@ -46,6 +46,8 @@ export interface MobileHazardSlice {
     session: HazardSessionState | null;
     /** A puzzle hazard node's one-round board (HP6c, `puzzle-node-actions.ts`). */
     puzzle?: HazardPuzzleNodePlay | null;
+    /** The node's own line (its map description), shown above the board; null for a dev-opened hazard. */
+    line?: string | null;
 }
 
 export const EMPTY_HAZARD_SLICE: MobileHazardSlice = Object.freeze({ session: null });
@@ -116,6 +118,8 @@ function setSession(store: AppStore, session: HazardSessionState | null): void {
 export interface BeginHazardOptions {
     hazardId?: string;
     seed?: number;
+    /** The node's own line, carried into the slice for the screen (NV1t, A21). */
+    line?: string | null;
 }
 
 export type HazardDeckPresetId = 'starter-baseline' | 'straightforward' | 'utility';
@@ -179,6 +183,15 @@ function hazardDeckPresetById(presetId: HazardDeckPresetId): HazardDeckPreset {
  * the three-round board, so the dev entries and the old-board tests keep it.
  */
 export function beginHazardAction(store: AppStore, options: BeginHazardOptions = {}): boolean {
+    const opened = openHazard(store, options);
+    if (opened) {
+        const prev = store.getState().hazard;
+        store.setState({ hazard: { session: prev?.session ?? null, ...prev, line: options.line ?? null } });
+    }
+    return opened;
+}
+
+function openHazard(store: AppStore, options: BeginHazardOptions): boolean {
     const state = store.getState();
     if (state.hazard?.session || state.hazard?.puzzle) return false; // one crisis at a time
     let hazardId = resolveMinigameString(

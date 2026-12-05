@@ -74,7 +74,7 @@ function currentPlay(store: AppStore): HazardPuzzleNodePlay | null {
 
 function setPlay(store: AppStore, puzzle: HazardPuzzleNodePlay | null): void {
     const prev = store.getState().hazard;
-    store.setState({ hazard: { session: prev?.session ?? null, puzzle } });
+    store.setState({ hazard: { session: prev?.session ?? null, puzzle, line: puzzle ? prev?.line ?? null : null } });
 }
 
 /**

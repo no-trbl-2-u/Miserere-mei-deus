@@ -1595,7 +1595,7 @@ function resolveCurrentMapEventInner(store: AppStore, sourceNodeType?: string, s
                 player: withQuestRewards(gameState, resolvedState),
                 event: EMPTY_EVENT_SLICE,
             });
-            beginHazardAction(store);
+            beginHazardAction(store, { line: result.event.description });
             return true;
         }
 
