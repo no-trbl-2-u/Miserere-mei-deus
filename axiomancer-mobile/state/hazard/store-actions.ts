@@ -186,7 +186,7 @@ export function beginHazardAction(store: AppStore, options: BeginHazardOptions =
     const opened = openHazard(store, options);
     if (opened) {
         const prev = store.getState().hazard;
-        store.setState({ hazard: { session: prev?.session ?? null, ...prev, line: options.line ?? null } });
+        store.setState({ hazard: { ...prev, session: prev?.session ?? null, line: options.line ?? null } });
     }
     return opened;
 }
