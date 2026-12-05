@@ -63,6 +63,12 @@
 - **A6** Event lines. Every approved hazard, rest, dream, travel, village and loot cache action line is in `content.ts`; each event screen shows its longest line unclipped.
 - **A7** Screen copy. Every approved defeat, withdraw, death return, game over, quest screen and village counter line, and each approved reward eyebrow, is in its copy file; each screen shows it unclipped.
 - **A9** No approved line is left as a placeholder, and no unapproved draft is in the game: a test reads the ledger's verdicts and the sources and fails on either.
+- **A21** A hazard node's own line shows on the hazard screen. Today `state/actions.ts` opens the hazard (`beginHazardAction`) and drops `result.event.description`, and `app/hazard/index.tsx` never reads it. The line shows above the board, unclipped at phone width, for every Breakwater hazard node. A screen test pins it with the longest line.
+- **A22** When the player kills a foe that has a finish line (its `mercyLines` finish entry: Quay-Crab, Bilge-Stalker, Coralback), the victory screen shows that line. Today `CombatEncounterPanel.tsx` skips the summary modal when the foe fell, and `VictoryScreen` takes no line. A foe with no finish line shows nothing new. A screen test pins both.
+- **A23** No Chapter 1 screen can show a `[content]` fallback:
+  - `VILLAGE_CARD_SHOP_LINE` and `VILLAGE_EQUIPMENT_LINE` (read by nothing) are deleted.
+  - `VILLAGE_HOST_LINE`, `QUEST_GIVER_FALLBACK` and `QUEST_LOCKED_LINE`, the fallbacks for a node that authors no line of its own, are removed.
+  - A village node's description and a quest node's description and locked line become required. A test over every chapter's village and quest nodes fails on a missing one.
 
 ## Open questions
 
@@ -74,7 +80,7 @@ None open. Settled by T on 2026-11-12: the word caps stay; the six `DRAFT (Claud
 
 ## Chunks
 
-Measure: 6 open · 14 closed · next A21
+Measure: 9 open · 14 closed · next A24
 
 - [ ] **177.3** T reviews the Chapter 1 drafts (attended) · S · closes A3 · needs — · alias: NV1c
   - T approved the 22 scenes, the quest names and lines, the four refusals and the two gate lines on 2026-11-12; they are in `plan/ballots/narrator-chapter1.md` and need no further review. What is left for this chunk is every other Chapter 1 surface, none of it drafted from the new story yet: the map blurbs, the arrival lines, the hazard, rest, dream, travel, village and loot lines, the screen copy and the enemy descriptions. They are drafted with `/narrate` from `axiomancer-mechanics/content/story/story-overview.md` once 177.11 has amended the voice rules, added to that ledger, and reviewed by T there (a review page is redrawn only if T asks for one); the session writes each verdict under `## Verdicts`.
@@ -90,6 +96,16 @@ Measure: 6 open · 14 closed · next A21
   - `axiomancer-mechanics/src/World/MapEvents/content.ts`: per-node tables for the hazard and rest lines (they are built from the place name today), the three dreams, the two cave travel prompts, a village line each for `bw-t4` and `bw-m5`, and the two action lines of each of the five caches (spec 178's 178.3 makes the old watchtower and the high pass caches).
   - Measure: the verdicts test passes for these surfaces; `cache-action-lines.engine.test.ts` and the chapter e2e pass; one screenshot per event screen with its longest line is in the PR.
 - [ ] **177.7** Screen copy in the game · S · closes A7 · needs 177.3 · alias: NV1g
-  - Mobile: `combat-summary.copy.ts`, `reveal.copy.ts`, `death-return.copy.ts`, `game-over.copy.ts`, `quest.copy.ts`, `village.copy.ts` (the three counter lines only), `relic-source.copy.ts`.
+  - Mobile: `combat-summary.copy.ts`, `reveal.copy.ts`, `death-return.copy.ts`, `game-over.copy.ts`, `quest.copy.ts`, `village.copy.ts` (the rest counter line only; the card-shop and equipment lines are deleted by NV1v, and the quest fallback lines go with them), `relic-source.copy.ts`.
   - `VITAE` keeps its spelling in the defeat line. The four spoken lines keep their placeholders.
   - Measure: the verdicts test passes for these surfaces; one screenshot per screen is in the PR.
+- [ ] **177.20** A hazard shows its node's line · S · closes A21 · needs — · alias: NV1t
+  - `state/actions.ts` (carry the description into the hazard slice), `app/hazard/index.tsx`, a screen test.
+  - The words stay the placeholders until 177.6 lands T's approved lines. This chunk only gives them a place.
+  - Measure: the hazard screen test shows the node's line, and the 2026-12-04 packet's longest hazard draft fits at 390 px in a screenshot in the PR.
+- [ ] **177.21** The victory screen shows the felled foe's finish line · S · closes A22 · needs — · alias: NV1u
+  - `components/combat/encounter/CombatEncounterPanel.tsx`, the victory screen and its presenter, and a screen test.
+  - Measure: Quay-Crab's finish line shows on victory; a foe without one shows none.
+- [ ] **177.22** No `[content]` fallback can reach a Chapter 1 screen · S · closes A23 · needs — · alias: NV1v
+  - `state/presenters/village.copy.ts`, `village.engine.ts`, `quest.copy.ts`, `quest.engine.ts`, the quest and village node types, and a test over every chapter's nodes.
+  - Measure: grep finds none of the five constants; the new test passes on main's content.
