@@ -188,6 +188,11 @@ describe('hermeticity guard: isolation (no disk in tests)', () => {
         // prove every one that drives a fight to a win answers the mercy check;
         // a script added later is swept with no edit to the test.
         'components/combat/encounter/__tests__/CombatEncounterPanel.win-effects.guard.test.tsx',
+        // The resolve-saves guard (footgun resolve-after-move-unsaved) reads the
+        // committed state/actions.ts to prove every resolveCurrentMapEventInner
+        // branch saves or opens a host that does; the branch structure is a
+        // source fact, unprovable by rendering.
+        'state/__tests__/resolve-saves-source.test.ts',
     ]);
 
     const FS_PATTERN =
