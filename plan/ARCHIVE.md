@@ -799,3 +799,4 @@
 - 2026-12-05 · 193.4 (alias: EC1d) · Dialogue test drops its cast; status-depth tests drive the engine · 93de0d86..93de0d86 (#1818)
 - 2026-12-05 · 193.5 (alias: EC1e) · DoT damageType renamed accent; tooltip unchanged · 0eed7d33..0eed7d33 (#1819)
 - 2026-12-05 · 193.6 (alias: EC1f) · Preset equipment, cache playerLevel and replaceIndex alias deleted · 4d49c31d..c50b8e00 (#1820)
+- 2026-12-06 · 177.24 (alias: NV1x) · Round 6 ballot drafts all 18 Chapter 1 arrival lines · cf302903..58b2aaa1 (#1828)
