@@ -391,7 +391,8 @@
 - traced further 2026-11-24 (6-run probes, each tried twice): the differing pixels are not the glyphs but a band of the plate's stretched centre slice, rows 27-36 across x 299-366, behind the label (`KitBackdrop` piece `action-button-idle`, inside a `Pressable`). Ruled out: the button's position (identical every run, x 285.375; snapping the label to whole pixels still flaked), a longer wait before the shot (1500 ms more still flaked), `--disable-gpu-rasterization` and `--disable-gpu`, and no web animation is running at the shot.
 - next: check whether the `Pressable` renders the `-selected` or hovered plate on some runs (log which `KitBackdrop` piece is mounted at the shot, and where the harness leaves the mouse); else read `KitBackdrop`'s nine-slice for a centre slice drawn as a scaled image whose filtering can vary, and draw it at integer size.
 
-### [perf] Map SVG fix is unproven on a device (perf audit, 2026-10-03)
+### [x] [perf] Map SVG fix is unproven on a device (perf audit, 2026-10-03) — closed 2026-12-06
+- closed: T played the fixed build on their phone; no lag (T, 2026-12-06).
 - category: bug
 - impact: 8
 - ease: 6
@@ -512,7 +513,8 @@
   purely executional — so filed here as `[content]`, not `[loop-call]`.
 - score: impact 4 x ease 5 / 10 = 2.0
 
-### Telemetry attribution is best-effort; CI logging path unverified
+### [x] Telemetry attribution is best-effort; CI logging path unverified — closed 2026-12-06
+- closed: dropped by T (2026-12-06 triage). CI ticks now write and commit per-session shards, so the CI path is shown working; the attribution guess waits on harness hook fields, with no pull.
 - category: debt
 - impact: 3
 - ease: 4
