@@ -97,6 +97,7 @@ T, 2026-11-10: "10 as an average", between about 16 hours in the week to Nov 17 
 
 ## Change log
 
+- **2026-12-06** — **the queue-only verbs land by `review:plan-only` PR, plotted as spec 197** (T triage 2026-12-06: "plot"; AUDIT row ruled by T via `/oversight` 2026-11-25). **Added** nothing to the queue and **ticked** nothing: QV1a and QV1b are loop chunks no act waits on, and no open Item's premise changes.
 - **2026-12-05** — **arrival card and puzzle rules, plotted asap** (T, after the Chapter 1 audit: "Plot both"; placement C, a narrator card before the reveal; puzzle rules "I draft, you ballot"). **Edited** "Answer Chapter 1's `[content]` rows": its arrival lines are drafted in round 6 by NV1x. HR1c (T rules on the puzzle rules drafts) joins the queue from the build plan. **Added** nothing and **ticked** nothing.
 - **2026-12-03** — **the judge rework, plotted asap** (T: "plot the judge rework"; at the question gate: asap, 100 calls per run, four worked examples). NT1i (narration) and DT1g (cards) are loop chunks that re-measure both judges; NT1f and DT1d now wait on them. **Added** nothing to the queue and **ticked** nothing.
 - **2026-12-01** — **the card judge measured before the engine pick** (T: "Yes, flip it"). 191.3 (DT1c) loses its Held line and is a loop chunk on the Asap lane; 191.4 (DT1d) now needs T's engine pick, 190.5 (NT1e). **Added** nothing to the queue and **ticked** nothing.
