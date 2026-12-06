@@ -141,6 +141,7 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #1814 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1814#issuecomment-7421760811). `axiomancer-mobile/state/actions.ts:1687`: [control] On the quest-node path `pendingArrival` is already cleared when the save runs, so the slot records nothing owed on an unspent quest node. After a kill the quest screen is not re-offered until the node is tapped again. This contradicts the `saveIfQuestsMoved` docstring, and no test reloads the slot.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- plotted: QA1a (198.1) in spec 198 (2026-12-06, T triage)
 
 ### [x] [tests] `quest-save-lands.CA1b.engine.test.ts:149`: The bw-l5 case passes without the fix, so the arrival-settle half of A5 has no fix-sensitive test. (PR #1814 review, 2026-12-04) — closed 2026-12-06
 - category: tests
