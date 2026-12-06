@@ -93,6 +93,7 @@ function PoiNode({
             onPress={onPress}
             style={[styles.poiWrap, { left: `${left}%`, top: `${top}%` }]}
             testID={`labyrinth-poi-${poi.id}`}
+            accessibilityRole="button"
             accessibilityLabel={poi.label}
         >
             <Animated.View style={[styles.poiDot, pulseStyle, poi.inspected && { borderColor: AXM.ash }]}>
@@ -214,6 +215,7 @@ export function RoomScene({
                     onPress={() => onDoorPress(door.to)}
                     style={[styles.doorWrap, { left: `${left}%` }]}
                     testID={`labyrinth-door-${door.to}`}
+                    accessibilityRole="button"
                     accessibilityLabel={`Door ${door.display}${door.gated ? `, ${sealedLabel}` : ''}`}
                 >
                     <View style={styles.plaque}>

@@ -18,6 +18,7 @@ jest.mock('@/lib/platform/router', () => ({
 
 import LabyrinthScreen from '@/app/labyrinth/index';
 import { getAporiaAct } from '@mechanics';
+import { LABYRINTH_COPY } from '@/state/presenters/labyrinth.engine';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
 function mount() {
@@ -56,11 +57,18 @@ describe('labyrinth route — room scene', () => {
         const { r } = mount();
         fireEvent.press(r.getByTestId('labyrinth-act-act1'));
 
+        expect(r.getByTestId('labyrinth-poi-bench').props.accessibilityRole).toBe('button');
+        expect(r.getByTestId('labyrinth-door-ap1-2').props.accessibilityRole).toBe('button');
         fireEvent.press(r.getByTestId('labyrinth-poi-bench'));
         expect(r.getByTestId('labyrinth-remark')).toBeTruthy();
 
         fireEvent.press(r.getByTestId('labyrinth-door-ap1-2'));
         expect(r.getByTestId('labyrinth-door-confirm')).toBeTruthy();
+        const walk = r.getByTestId('labyrinth-door-walk');
+        expect(walk.props.accessibilityRole).toBe('button');
+        expect(walk.props.accessibilityLabel).toMatch(new RegExp(`^${LABYRINTH_COPY.doorGo}`));
+        expect(r.getByTestId('labyrinth-door-stay').props.accessibilityRole).toBe('button');
+        expect(r.getByTestId('labyrinth-door-stay').props.accessibilityLabel).toBe(LABYRINTH_COPY.doorStay);
         fireEvent.press(r.getByTestId('labyrinth-door-walk'));
         // Walked: the accordion strip now carries room 7's name strip.
         expect(r.getByTestId('labyrinth-room-scene')).toBeTruthy();

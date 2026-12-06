@@ -8,9 +8,6 @@
   "axiomancer-mobile/app/cutscene/index.tsx": {
     "images": 2
   },
-  "axiomancer-mobile/app/labyrinth/index.tsx": {
-    "pressables": 2
-  },
   "axiomancer-mobile/components/ScreenBg.tsx": {
     "images": 1
   },
@@ -62,17 +59,7 @@
   "axiomancer-mobile/components/inventory/ItemModal.tsx": {
     "pressables": 2
   },
-  "axiomancer-mobile/components/labyrinth/FinalePanel.tsx": {
-    "pressables": 2
-  },
-  "axiomancer-mobile/components/labyrinth/GateSockets.tsx": {
-    "pressables": 4
-  },
-  "axiomancer-mobile/components/labyrinth/LabyrinthAccordion.tsx": {
-    "pressables": 3
-  },
   "axiomancer-mobile/components/labyrinth/RoomScene.tsx": {
-    "pressables": 2,
     "images": 2
   },
   "axiomancer-mobile/components/menu/FeedbackSheet.tsx": {
