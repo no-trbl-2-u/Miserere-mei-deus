@@ -74,7 +74,7 @@ describe('CombatEncounterPanel dismiss scrims', () => {
     it('the status tip reads its words, then dismiss', () => {
         mount();
         const chip: CombatEffectChipVM = {
-            effectId: 'burn', glyph: { label: 'Burn', color: '#f00', glyph: '*', kind: 'debuff' } as CombatEffectChipVM['glyph'],
+            effectId: 'burn', glyph: { label: 'Burn', color: '#f00', glyph: '*', kind: 'dot' },
             intensity: 3, duration: 2, gloss: 'Takes damage each turn.',
         };
         act(() => { board().onChip?.(chip); });
