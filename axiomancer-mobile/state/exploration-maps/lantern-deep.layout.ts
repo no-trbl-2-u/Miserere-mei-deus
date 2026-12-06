@@ -25,7 +25,6 @@ const sheet: MapSheet = {
     backdrop: ACT1_PLATES.underworld,
     fadedBackdrop: ACT1_FADED_PLATES.underworld,
     plateOpacity: 0.85,
-    chartTexture: false,
     nodeHalo: true,
 };
 

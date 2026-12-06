@@ -237,7 +237,7 @@ describe('MapCanvas', () => {
     });
 
     it('haloes every node mark only on a sheet that asks for it (map revamp M3d)', () => {
-        const plate = { width: 1000, height: 1000, scale: 2.4, backdrop: 1, plateOpacity: 0.85, chartTexture: false };
+        const plate = { width: 1000, height: 1000, scale: 2.4, backdrop: 1, plateOpacity: 0.85 };
         const plain = render(
             <MapCanvas nodes={mockNodes} edges={mockEdges} sheet={plate}>
                 <MockChildren />
@@ -256,7 +256,7 @@ describe('MapCanvas', () => {
     });
 
     it('draws no halo under a node wearing its kind token (BW1c A8)', () => {
-        const plate = { width: 1000, height: 1000, scale: 2.4, backdrop: 1, plateOpacity: 0.85, chartTexture: false, nodeHalo: true };
+        const plate = { width: 1000, height: 1000, scale: 2.4, backdrop: 1, plateOpacity: 0.85, nodeHalo: true };
         const [tokened, ...rest] = mockNodes;
         const nodes = [{ ...tokened, showKind: true }, ...rest];
         const haloed = render(
@@ -269,7 +269,7 @@ describe('MapCanvas', () => {
     });
 
     describe('the plate edge fades into the fog (T, 2026-11-01)', () => {
-        const plate = { width: 1000, height: 1000, scale: 2.4, backdrop: 1, plateOpacity: 0.85, chartTexture: false };
+        const plate = { width: 1000, height: 1000, scale: 2.4, backdrop: 1, plateOpacity: 0.85 };
         const flat = (el: { props: { style: unknown } }) => StyleSheet.flatten(el.props.style) as Record<string, unknown>;
         const fitted = (sheet: typeof plate & { fadedBackdrop?: number }) => {
             const utils = render(<MapCanvas nodes={mockNodes} edges={mockEdges} sheet={sheet}><MockChildren /></MapCanvas>);
@@ -1307,8 +1307,7 @@ describe('MapCanvas camera math (MC1a)', () => {
 /**
  * `edgeStroke` is the whole of how the chart tells a forward road from a
  * lateral lane rib, so it is pinned directly rather than inferred
- * from rendered SVG (the sheet also draws ~43 hatch `Path`s and 5 contour
- * `Path`s, which would make a count-based assertion meaningless).
+ * from rendered SVG.
  */
 describe('edgeStroke: ribs read as ribs, roads read as roads', () => {
     const AXM = { parchment: '#p', ash: '#a', bone: '#b' };

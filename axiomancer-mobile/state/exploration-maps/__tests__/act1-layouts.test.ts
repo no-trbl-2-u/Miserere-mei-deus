@@ -9,8 +9,7 @@
  *     allowed, never a landmark without one);
  *   - the map does not read as a climb: the nodes spread across the
  *     sheet on both axes, and the entry is not on the bottom edge;
- *   - the plate is the map: shown near full strength, with the
- *     procedural chart texture off.
+ *   - the plate is the map: shown near full strength.
  */
 
 import { describe, expect, it } from '@jest/globals';
@@ -64,8 +63,7 @@ describe.each(ACT1_MAPS)('$mapId — an Act 1 map on its plate', ({ mapId, conti
         expect(node.y / sheet.height).toBeLessThan(0.8);
     });
 
-    it('shows the plate as the map: near full strength, no invented chart texture (D15)', () => {
+    it('shows the plate as the map: near full strength (D15)', () => {
         expect(sheet.plateOpacity).toBeGreaterThanOrEqual(0.75);
-        expect(sheet.chartTexture).toBe(false);
     });
 });

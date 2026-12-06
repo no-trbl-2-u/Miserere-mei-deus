@@ -22,7 +22,6 @@ const sheet: MapSheet = {
     backdrop: ACT1_PLATES.mountains,
     fadedBackdrop: ACT1_FADED_PLATES.mountains,
     plateOpacity: 0.85,
-    chartTexture: false,
 };
 
 /** Node id → the landmark it sits on. Every mountain landmark appears exactly once. */

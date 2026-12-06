@@ -47,12 +47,6 @@ export interface MapSheet {
      */
     fadedBackdrop?: number;
     /**
-     * Draw the procedural chart texture (diagonal hatch + contour hills) over
-     * the plate. True for the atmosphere-plate maps; false where the plate is
-     * the map, since invented hills over drawn mountains would contradict it.
-     */
-    chartTexture: boolean;
-    /**
      * Pool each node mark in a dark halo, so the marks hold contrast over a
      * dense plate's linework (the Lantern Deep's underworld).
      * Omitted means no halo.
