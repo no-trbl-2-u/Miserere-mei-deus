@@ -54,6 +54,8 @@ needs are done):
 - **191.6** · DT1f: each closed card ballot asks for the next round (T, `/plot asap`, 2026-11-30)
 - **177.22** · NV1v: no `[content]` fallback can reach a Chapter 1 screen (T, `/plot asap`, 2026-12-05)
 
+- **198.1** · QA1a: a quest node's arrival stays owed until its screen answers it, so a save with the screen open reloads onto it (T triage, `/plot asap`, 2026-12-06)
+
 **Held** (waits on a person's word; never picked until the
 line goes; each line is a lock that times out:
 `- **<NN.k>** · <reason> · since: <date> · until: <date or
@@ -111,8 +113,11 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (**Asap**: 190.6 and 190.8) | 4 left |
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
+| 201 | The feature map says where a player gets, not where a gate exists | [201-fm3-routes-play-paths.md](201-fm3-routes-play-paths.md) | planned | 2 left |
+| 197 | The queue-only verbs land by pull request | [197-qv1-queue-verbs-by-pr.md](197-qv1-queue-verbs-by-pr.md) | planned | 2 left |
 | 202 | Every tappable thing on the phone has a name and a role for the screen reader | [202-ma1-mobile-a11y.md](202-ma1-mobile-a11y.md) | planned | 4 left |
 | 199 | The fallback map sheet draws no canvas-wide SVG | [199-fs1-fallback-sheet-svg.md](199-fs1-fallback-sheet-svg.md) | planned | 1 left |
+| 198 | A save taken on a quest node still says the node is owed | [198-qa1-quest-arrival-save.md](198-qa1-quest-arrival-save.md) | planned (**Asap**: 198.1) | 1 left |
 
 ## How the loop reads this folder
 

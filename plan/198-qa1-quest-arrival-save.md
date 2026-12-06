@@ -35,7 +35,7 @@
 
 ### Decisions made upfront (do not ask)
 
-- **D?quest-arrival-owed** (proposed): a quest node's arrival is owed until its screen answers it (ACCEPT spends the node; LEAVE leaves it unspent), so a save taken with the screen open reloads onto the screen. Why this and not the engine: the engine's `resolveMapEvent` is also run by the mechanics CLI (`game.cli.ts`, `labyrinth.cli.ts`), `game.reducer.ts` and `run-sim`, none of which has a quest screen to answer the debt; keeping the debt in the engine would leave it owed there forever. The mobile quest branch is the host that opens the screen, so it holds the debt, as the combat host holds a fight's.
+- **D202** (proposed): a quest node's arrival is owed until its screen answers it (ACCEPT spends the node; LEAVE leaves it unspent), so a save taken with the screen open reloads onto the screen. Why this and not the engine: the engine's `resolveMapEvent` is also run by the mechanics CLI (`game.cli.ts`, `labyrinth.cli.ts`), `game.reducer.ts` and `run-sim`, none of which has a quest screen to answer the debt; keeping the debt in the engine would leave it owed there forever. The mobile quest branch is the host that opens the screen, so it holds the debt, as the combat host holds a fight's.
 - The save is not changed: it still runs on the same two paths, and `resolve-saves-source.test.ts` (the `resolve-after-move-unsaved` guard) stays green with no edit.
 - No save migration: `pendingArrival` is an existing optional field, and a slot written before this fix loads as it does today (nothing owed, the node tapped again).
 
