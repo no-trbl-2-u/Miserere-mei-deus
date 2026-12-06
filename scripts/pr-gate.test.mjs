@@ -15,7 +15,7 @@ import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { parseWorkflowFilter } from './eval/ledger-lib.mjs'
-import { decideGate, describe, latestByWorkflow, nearestOwner, patternDir } from './pr-gate.mjs'
+import { decideGate, decideTimeout, describe, latestByWorkflow, nearestOwner, patternDir } from './pr-gate.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const WF = path.join(ROOT, '.github/workflows')
@@ -134,4 +134,18 @@ test('describe names what the gate waited on, what failed and that no path is un
   assert.match(text, /red: verify-mechanics\.yml \(failure\)/)
   assert.match(text, /waiting on: verify-root\.yml/)
   assert.match(text, /unowned paths: none/)
+})
+
+test('a verify-* that never finishes is re-run once on the same head, then the gate fails', () => {
+  const retried = new Set()
+  const d = decideGate(['axiomancer-mechanics/src/x.ts'], WORKFLOWS, [run('verify-mechanics.yml', null)])
+  assert.deepEqual(d.pending, ['verify-mechanics.yml'])
+  // first timeout: one retry
+  const first = decideTimeout(d.pending, retried)
+  assert.deepEqual(first, { action: 'retry', files: ['verify-mechanics.yml'] })
+  for (const f of first.files) retried.add(f)
+  // second timeout on the same workflow: fail
+  assert.deepEqual(decideTimeout(d.pending, retried), { action: 'fail', files: [] })
+  // a workflow still pending that has not had its retry gets its own
+  assert.deepEqual(decideTimeout(['verify-mechanics.yml', 'verify-root.yml'], retried), { action: 'retry', files: ['verify-root.yml'] })
 })

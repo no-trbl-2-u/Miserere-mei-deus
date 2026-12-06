@@ -113,6 +113,22 @@ export function decideGate(files, workflows, runs) {
 }
 
 /**
+ * What `wait` does when its cap runs out with `verify-*` runs still unfinished (phase CG1b, spec 195 A4):
+ * re-run each such workflow once on the same head, and fail once every one has had its retry.
+ *
+ * @param {string[]} pending the triggered workflows that have not finished.
+ * @param {Set<string>|string[]} retried the workflows already re-run on this head.
+ * @returns {{ action: 'retry'|'fail', files: string[] }} `files` are the workflows to re-run (empty on fail).
+ * @example decideTimeout(['verify-mechanics.yml'], []).action // 'retry'
+ * @example decideTimeout(['verify-mechanics.yml'], ['verify-mechanics.yml']).action // 'fail'
+ */
+export function decideTimeout(pending, retried) {
+  const done = new Set(retried)
+  const files = pending.filter((f) => !done.has(f))
+  return files.length ? { action: 'retry', files } : { action: 'fail', files: [] }
+}
+
+/**
  * The one-paragraph summary the job prints and writes to the step summary.
  *
  * @param {ReturnType<typeof decideGate>} d the decision.
@@ -189,15 +205,36 @@ async function main() {
   const head = arg('--head')
   const cap = Number(arg('--timeout-min', String(WAIT_CAP_MINUTES))) * 60000
   const interval = Number(arg('--interval-s', '30')) * 1000
-  const start = Date.now()
+  let start = Date.now()
+  const retried = new Set()
   for (;;) {
     const runs = (gh(['api', `repos/${repo}/actions/runs?head_sha=${head}&event=pull_request&per_page=100`])?.workflow_runs ?? [])
-      .map((r) => ({ path: r.path, status: r.status, conclusion: r.conclusion, createdAt: r.created_at }))
+      .map((r) => ({ id: r.id, path: r.path, status: r.status, conclusion: r.conclusion, createdAt: r.created_at }))
     const d = decideGate(files, workflows, runs)
     if (d.state === 'green') { report(describe(d)); return }
     if (d.state === 'red') { report(describe(d)); process.exit(1) }
     if (Date.now() - start > cap) {
-      report(`${describe(d)}\n- gave up after ${cap / 60000} minutes: a triggered verify-* never finished on ${head}`)
+      const t = decideTimeout(d.pending, retried)
+      if (t.action === 'retry') {
+        for (const file of t.files) {
+          retried.add(file)
+          const stuck = runs.find((r) => r.path.endsWith(`/${file}`))
+          if (!stuck) continue // never created: nothing to re-run; it fails on the next timeout
+          try {
+            if (stuck.status !== 'completed') {
+              try { execFileSync('gh', ['run', 'cancel', String(stuck.id), '--repo', repo], { cwd: ROOT }) } catch { /* already done */ }
+              await sleep(15000)
+            }
+            execFileSync('gh', ['run', 'rerun', String(stuck.id), '--repo', repo], { cwd: ROOT })
+          } catch (err) {
+            console.log(`could not re-run ${file}: ${String(err.message).split('\n')[0]}`)
+          }
+        }
+        report(`- ${t.files.join(', ')} never finished in ${cap / 60000} minutes on ${head}: re-run once on the same head`)
+        start = Date.now()
+        continue
+      }
+      report(`${describe(d)}\n- gave up after ${cap / 60000} minutes, and its one re-run: a triggered verify-* never finished on ${head}`)
       process.exit(1)
     }
     console.log(`waiting on ${d.pending.join(', ')}`)
