@@ -1,0 +1,59 @@
+// scripts/plan/retro-local.mjs: Miserere's own check on a chunk close's `retro:` line (docs/nexus-deviations.md).
+//
+// Every closing verb ends with a Retro, and a clean Retro used to leave no mark, so a skipped one and a clean one looked
+// the same. A chunk's pending close now says how its Retro went, in its front matter:
+//
+//   retro: clean                                   the Retro ran and found nothing
+//   retro: lesson:<slug>, footgun, needs-t:<slug>  what it filed (any mix; `clean` stands alone)
+//
+// `parsePending` checks the grammar only (retroError). The rules that need the rest of the file or the repo live here
+// (retroProblems) and run in the settled view, so plan-check fails the pull request while its author can still fix it;
+// settle on main prints the same findings as warnings and settles anyway, because a close nobody can amend must not
+// be stranded.
+
+/** A close dated on or after this day must carry `retro:`; an earlier one passes, so a branch cut before this landed is not stranded. */
+export const RETRO_FROM = '2026-12-10';
+
+const SLUG = '[a-z0-9]+(?:-[a-z0-9]+)*';
+const TOKEN = new RegExp(`^(?:clean|footgun|lesson:${SLUG}|needs-t:${SLUG})$`);
+
+/** The tokens of a `retro:` value, or null when it is empty. */
+export function retroTokens(value) {
+  const tokens = String(value ?? '').split(',').map((s) => s.trim());
+  return tokens.length === 1 && tokens[0] === '' ? null : tokens;
+}
+
+/** What is wrong with a `retro:` value's grammar, or null. */
+export function retroError(value) {
+  const tokens = retroTokens(value);
+  if (!tokens) return 'is empty (clean, or a list of lesson:<slug>, footgun, needs-t:<slug>)';
+  const bad = tokens.find((t) => !TOKEN.test(t));
+  if (bad !== undefined) return `has "${bad}", which is not clean, lesson:<slug>, footgun or needs-t:<slug>`;
+  if (tokens.includes('clean') && tokens.length > 1) return 'says clean together with something it filed';
+  return null;
+}
+
+const hasSlug = (text, slug) => new RegExp(`^- \\*\\*${slug}\\*\\* ·`, 'm').test(text ?? '');
+
+/**
+ * What stops a parsed pending close from standing, as lines naming its file. `p` is a `parsePending` result, `read`
+ * gives a repo-relative file's text or null. A file with no `close:` carries no Retro and gives nothing.
+ */
+export function retroProblems(p, read) {
+  if (!p.close) return [];
+  const at = `${p.file ?? p.name}: retro`;
+  const trapped = p.footguns.length > 0 || p.newFootguns.length > 0;
+  if (!p.retro) {
+    return p.date >= RETRO_FROM ? [`${at}: a close dated ${p.date} needs "retro:" (clean, or what the Retro filed: lesson:<slug>, footgun, needs-t:<slug>)`] : [];
+  }
+  const tokens = retroTokens(p.retro) ?? [];
+  const out = [];
+  if (tokens.includes('clean') && trapped) out.push(`${at}: clean contradicts the footguns this close names`);
+  if (tokens.includes('footgun') && !trapped) out.push(`${at}: footgun needs a "footguns:" sighting or a "## Footguns" section in this file`);
+  for (const t of tokens) {
+    const [kind, slug] = t.split(':');
+    if (kind === 'lesson' && !hasSlug(read('plan/lessons.md'), slug)) out.push(`${at}: lesson:${slug} is not in plan/lessons.md`);
+    if (kind === 'needs-t' && !hasSlug(read('plan/NEEDS_T.md'), slug)) out.push(`${at}: needs-t:${slug} is not in plan/NEEDS_T.md`);
+  }
+  return out;
+}
