@@ -5,7 +5,7 @@
  * worked out by hand from the fixture in the comments.
  */
 
-import { SELF } from 'cloudflare:test';
+import { SELF, env } from 'cloudflare:test';
 import { beforeAll, describe, expect, it } from 'vitest';
 
 import type { DeckEventPost, FightPost, PlayLogEvent } from '../src/contract';
@@ -253,6 +253,19 @@ describe('signature-usage', () => {
             // Worn once and never cast: still a row.
             { signatureId: 'sig-disarming-plea', fightsWorn: 1, fightsCast: 0, casts: 0, castsPerFight: 0, refused: 1 },
         ]);
+    });
+
+    it('fightsWornUnknown is 0 by schema: migration 0005 made signatures_json NOT NULL, so no row can be unknown', async () => {
+        // The report's NULL probe can never match on live D1 (ADR-0004); this pins why, so a
+        // migration that allows NULL again fails here and the ADR caveat gets revisited.
+        const insertNull = env.DB.prepare(
+            `INSERT INTO fights (received_at, solver, session_id, build_commit, app_build, enemy_id, player_level,
+                enemy_hp_multiplier, outcome, turns, vitae_start, vitae_end, vitae_low, deck_json, relics_json, signatures_json, events_json)
+             VALUES (0, 'T', 's-null', ?, 'x', 'gutter-wretch', 1, 1, 'defeat', 1, 1, 0, 0, '[]', '[]', NULL, '[]')`,
+        ).bind('null0001');
+        await expect(insertNull.run()).rejects.toThrow(/NOT NULL/i);
+        const body = await report<SignatureUsageReport>('/v1/reports/signature-usage?build=null0001');
+        expect(body.fightsWornUnknown).toBe(0);
     });
 
     it('is empty for a build that wore none, and reads every build without ?build=', async () => {

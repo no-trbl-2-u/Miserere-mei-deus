@@ -240,7 +240,7 @@ const SLOT_CONTENT: Record<string, TooltipContent> = {
 // ---------------------------------------------------------------------------
 
 interface EffectPayloadLike {
-    damageOverTime?: { damagePerRound: number; damageType: string };
+    damageOverTime?: { damagePerRound: number; accent: string };
     actionRestriction?: { skipTurn?: boolean };
 }
 
@@ -296,7 +296,7 @@ function synthesizeItemStatContent(id: string): TooltipContent | null {
 /** Derive the accent for an effect from its DoT stance, if any. */
 function accentForEffect(payload: EffectPayloadLike | undefined): TooltipAccent {
     if (!payload) return 'neutral';
-    if (payload.damageOverTime?.damageType) return accentForStat(payload.damageOverTime.damageType);
+    if (payload.damageOverTime?.accent) return accentForStat(payload.damageOverTime.accent);
     return 'neutral';
 }
 

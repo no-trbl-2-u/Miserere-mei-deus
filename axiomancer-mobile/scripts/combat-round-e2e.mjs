@@ -367,6 +367,19 @@ async function playRound(page, sink, seed, round) {
     const playArea = page.getByTestId('combat-play-area')
     if (!(await has(playArea))) return { ...acted, note: 'no play area (board gone)' }
 
+    // CA1a A1: a run's first fight, before any card is staged, rests on the
+    // drag hint. Read it before the first drag; the staging below retires it.
+    if (round === 1) {
+        const hint = page.getByTestId('combat-stage-hint')
+        const said = (await has(hint)) ? (await hint.first().innerText()).trim().toLowerCase() : ''
+        if (said !== 'drag a card up to play it') {
+            throw new CombatCrash(
+                `${at('before the first drag')} — expected the play region's resting hint "drag a card up to play it", got "${said}"`,
+                { kind: 'play-hint-missing', message: 'no first-fight drag hint' },
+            )
+        }
+    }
+
     // ONE play a round by default. The hand refills per phase, so draining it
     // three-at-a-time starves every later round and the fight never resolves —
     // measured 2026-08-19: 1/phase reaches the summary in ~5 rounds, 3/phase

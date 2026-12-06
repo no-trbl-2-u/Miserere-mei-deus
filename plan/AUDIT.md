@@ -58,6 +58,69 @@
 
 ## Pending
 
+### [ ] [tests] `claude-shim.test.mjs:59`: The fake-mode test is titled "with no model call" but never asserts the real CLI was not run (the… (PR #1806 review, 2026-12-06)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1806 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1806#issuecomment-7456859860). `scripts/skill-tune/claude-shim.test.mjs:59`: [tests] The fake-mode test is titled "with no model call" but never asserts the real CLI was not run (the rig's `$ARGV_OUT` is not checked absent); a fake branch that printed the canned reply and then also exec'd the real CLI would still pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `item-reward.engine.test.ts:362`: No mobile test passes `position` through offerItemReward, commitItemReward or selectItemRewardVM… (PR #1820 review, 2026-12-05)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1820 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1820#issuecomment-7434048184). `axiomancer-mobile/state/e2e/item-reward.engine.test.ts:362`: [tests] No mobile test passes `position` through offerItemReward, commitItemReward or selectItemRewardVM, so the queue-entry rename `replaceIndex` -> `position` is pinned by nothing; a mismatch would silently fall back to the default last-relic swap.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `item-grant.engine.test.ts:241`: Could-not-fail: passes on the merge base, which already accepted `position`; nothing asserts the… (PR #1820 review, 2026-12-05)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1820 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1820#issuecomment-7434048184). `axiomancer-mechanics/src/Items/e2e/item-grant.engine.test.ts:241`: [tests] Could-not-fail: passes on the merge base, which already accepted `position`; nothing asserts the `replaceIndex` alias is gone. Expected for a pure removal.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `equipment-loadout.engine.test.ts:62`: Could-not-fail: same as above for the relic position swap case. (PR #1820 review, 2026-12-05)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1820 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1820#issuecomment-7434048184). `axiomancer-mechanics/src/Character/e2e/equipment-loadout.engine.test.ts:62`: [tests] Could-not-fail: same as above for the relic position swap case.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `tooltip.engine.test.ts:318`: Passes on the parent; nothing asserts the accent `accentForEffect` derives from… (PR #1819 review, 2026-12-05)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1819 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1819#issuecomment-7432313769). `axiomancer-mobile/state/presenters/__tests__/tooltip.engine.test.ts:318`: [tests] Passes on the parent; nothing asserts the accent `accentForEffect` derives from `damageOverTime.accent`, so a missed rename would fall back to neutral unnoticed.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `actions.ts:1687`: On the quest-node path `pendingArrival` is already cleared when the save runs, so the slot records… (PR #1814 review, 2026-12-04)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1814 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1814#issuecomment-7421760811). `axiomancer-mobile/state/actions.ts:1687`: [control] On the quest-node path `pendingArrival` is already cleared when the save runs, so the slot records nothing owed on an unspent quest node. After a kill the quest screen is not re-offered until the node is tapped again. This contradicts the `saveIfQuestsMoved` docstring, and no test reloads the slot.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `quest-save-lands.CA1b.engine.test.ts:149`: The bw-l5 case passes without the fix, so the arrival-settle half of A5 has no fix-sensitive test. (PR #1814 review, 2026-12-04)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1814 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1814#issuecomment-7421760811). `axiomancer-mobile/state/persistence/e2e/quest-save-lands.CA1b.engine.test.ts:149`: [tests] The bw-l5 case passes without the fix, so the arrival-settle half of A5 has no fix-sensitive test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `quest-save-lands.CA1b.engine.test.ts:137`: Only the reach-tick assertion in the bw-c2 case depends on the fix. (PR #1814 review, 2026-12-04)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1814 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1814#issuecomment-7421760811). `axiomancer-mobile/state/persistence/e2e/quest-save-lands.CA1b.engine.test.ts:137`: [tests] Only the reach-tick assertion in the bw-c2 case depends on the fix. The turn-in and accept steps likely save on their own, so the 'A4 + A5' label overstates what it proves.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatEncounterPanel.play-hint.test.tsx:74`: The "reload" only remounts over the same in-memory store, so the test never checks that `save()`… (PR #1813 review, 2026-12-04)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1813 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1813#issuecomment-7418306565). `axiomancer-mobile/components/combat/encounter/__tests__/CombatEncounterPanel.play-hint.test.tsx:74`: [tests] The "reload" only remounts over the same in-memory store, so the test never checks that `save()` ran or that the slot holds `ui:card-staged`; removing the `save()` call would still pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [finding] `narrate-round.mjs:107`: The regex fix is correct, but it sits inline in `main()` and no test covers the rerun path, so… (PR #1802 review, 2026-12-02) (shipped: `skillOptBodyOf` exported, tested in round.test.mjs)
 - category: finding
 - impact: 5
@@ -72,7 +135,7 @@
 - detail: MED from the `pass` verdict on #1791 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1791#issuecomment-7307378011). `scripts/skill-tune/card-score.test.mjs:1`: [tests] Nothing tests the `card-judge.mjs` CLI path (ledger load, rulings lookup, cap wiring, report write), and `scripts/` is on no `verify-*` workflow.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `reports.ts:442`: `WORN_UNKNOWN_SQL` tests `signatures_json IS NULL`, but migration 0005 made the column `NOT NULL… (PR #1789 review, 2026-12-01)
+### [x] [finding] `reports.ts:442`: `WORN_UNKNOWN_SQL` tests `signatures_json IS NULL`, but migration 0005 made the column `NOT NULL… (PR #1789 review, 2026-12-01) (shipped: ADR-0004 states the NOT NULL caveat)
 - category: finding
 - impact: 5
 - ease: 5
@@ -80,7 +143,7 @@
 - moved: the file is now `backend/docs/adr/ADR-0004-play-log-reports.md` (the ADRs moved into their package folders, 2026-12-01).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [process] `0004-play-log-reports.md:38`: The old sentence "A play with no draw before it counts from 0" and the closed form `held = Σp − Σd… (PR #1789 review, 2026-12-01)
+### [x] [process] `0004-play-log-reports.md:38`: The old sentence "A play with no draw before it counts from 0" and the closed form `held = Σp − Σd… (PR #1789 review, 2026-12-01) (shipped: the ADR sentence now reads matched plays only)
 - category: process
 - impact: 5
 - ease: 5
@@ -109,14 +172,14 @@
 - detail: MED from the `pass` verdict on #1785 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1785#issuecomment-7295637310). `scripts/skill-tune/narrate-round.mjs:107`: [a1:logic][a1:seams][control] The `/m` flag makes `$` match at the end of the first line, so a non-dry rerun rewrites `engine-trial.md` with only the first line of the SkillOpt section (417 of about 10,300 chars). Drop `/m` or use `(?![\s\S])`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `claude-shim.sh:1`: The shim is the only enforcer of the 100-call cap for the SkillOpt round (exit 97, forced `--model… (PR #1785 review, 2026-11-30)
+### [x] [tests] `claude-shim.sh:1`: The shim is the only enforcer of the 100-call cap for the SkillOpt round (exit 97, forced `--model… (PR #1785 review, 2026-11-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1785 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1785#issuecomment-7295637310). `scripts/skill-tune/skillopt/claude-shim.sh:1`: [tests] The shim is the only enforcer of the 100-call cap for the SkillOpt round (exit 97, forced `--model sonnet`) and nothing tests it; `scripts/` has no `verify-*` workflow.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced. (shipped: `claude-shim.test.mjs` pins the cap refusal, the forced model and the fake replies)
 
-### [ ] [tests] `pr-file-meds.test.mjs:396`: The unknown-before branches are untested: a well-formed sha missing from the repo (`isCommit`… (PR #1780 review, 2026-11-30)
+### [x] [tests] `pr-file-meds.test.mjs:396`: The unknown-before branches are untested: a well-formed sha missing from the repo (`isCommit`… (PR #1780 review, 2026-11-30) (shipped: the missing-sha and force-push lookbackBase cases are tested in `scripts/pr-file-meds.test.mjs`)
 - category: tests
 - impact: 5
 - ease: 5

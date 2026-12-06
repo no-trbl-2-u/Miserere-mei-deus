@@ -52,6 +52,20 @@ describe('Utils engine', () => {
       expect(original.b.c).toBe(2);
     });
 
+    it('deep clone keeps undefined fields and survives a cycle', () => {
+      const withUndefined = { a: 1, b: undefined as number | undefined };
+      const kept = deepClone(withUndefined);
+      expect('b' in kept).toBe(true);
+      expect(kept.b).toBeUndefined();
+
+      const loop: { name: string; self?: unknown } = { name: 'loop' };
+      loop.self = loop;
+      const copy = deepClone(loop);
+      expect(copy).not.toBe(loop);
+      expect(copy.name).toBe('loop');
+      expect(copy.self).toBe(copy);
+    });
+
     it('calculates averages', () => {
       expect(average(1, 2, 3)).toBe(2);
       expect(average(10)).toBe(10);

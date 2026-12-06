@@ -1,10 +1,6 @@
 import { Image } from '../Utils/types';
 import type { QuestName } from '../World/quest.library';
 
-export interface DialogueMap {
-    [key: string]: string | string[];
-}
-
 export interface DialogueChoice {
     text: string;
     nextNodeId?: string;
@@ -38,7 +34,6 @@ export interface DialogueTree {
 
 export interface NPC {
     name: string;
-    dialogue?: DialogueMap;
     dialogueTree?: DialogueTree;
     description?: string;
     image?: Image;

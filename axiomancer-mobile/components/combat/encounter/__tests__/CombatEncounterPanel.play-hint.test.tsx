@@ -1,0 +1,77 @@
+/**
+ * CombatEncounterPanel — the first-fight "drag a card up to play it" hint
+ * (phase CA1a, A1-A3).
+ *
+ * A fresh run's empty play region and the card detail sheet both carry the one
+ * line until the first card is staged; after that neither does, for the rest
+ * of the run, including a remount of the panel on the same stored run.
+ */
+
+import React from 'react';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
+
+import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncounterPanel';
+import type { CombatBoardProps } from '@/components/combat/encounter/CombatBoard';
+import { PLAY_HINT_COPY, PLAY_HINT_SEEN_FLAG } from '@/state/combat/play-hint';
+import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
+import { withAllProviders } from '@/test-utils/withAllProviders';
+
+const CARDS = ['grey-strike', 'grey-ward', 'grey-word', 'grey-strike', 'grey-ward'];
+
+beforeEach(() => { jest.useFakeTimers(); });
+afterEach(() => { jest.useRealTimers(); });
+
+function mount(store?: ReturnType<typeof startRealFight>['store']) {
+    const fight = startRealFight(REAL_FIGHT_FIXTURE, {
+        player: { knownCards: CARDS, baseStats: { heart: 8, body: 8, mind: 8 }, health: 160, maxHealth: 160 },
+    });
+    const useStore = store ?? fight.store;
+    const { tree } = withAllProviders(
+        <CombatEncounterPanel
+            enemy={fight.enemy} bootstrapPlayer={fight.store.getState().player} deck={CARDS} seed={7}
+            persistOutcome={false} onExit={() => undefined}
+        />,
+        { store: useStore },
+    );
+    const view = render(tree);
+    act(() => { fireEvent.press(screen.getByTestId('combat-enter')); });
+    act(() => { jest.advanceTimersByTime(5000); });
+    return { store: useStore, view };
+}
+
+function board(): CombatBoardProps {
+    return screen.UNSAFE_root.findAll(
+        (n: { props: unknown }) => !!(n.props as Partial<CombatBoardProps>).drag && !!(n.props as Partial<CombatBoardProps>).stagedUids,
+    )[0].props as CombatBoardProps;
+}
+
+describe('the first-fight play hint', () => {
+    it('A1: a fresh run shows the line on the empty play region', () => {
+        mount();
+        expect(screen.getByTestId('combat-stage-hint')).toHaveTextContent(PLAY_HINT_COPY);
+    });
+
+    it('A3: the card detail shows the same line until the first stage', () => {
+        mount();
+        act(() => { board().onInspect(board().vm.hand[0]); });
+        expect(screen.getByTestId('combat-card-detail-play-hint')).toHaveTextContent(PLAY_HINT_COPY);
+    });
+
+    it('A2/A3: after the first stage the line is gone, stays gone on remount, and the run holds the flag', () => {
+        const { store, view } = mount();
+        act(() => { board().onStage(board().vm.hand[0].uid); });
+        expect(store.getState().flags).toContain(PLAY_HINT_SEEN_FLAG);
+        expect(screen.queryByText(PLAY_HINT_COPY)).toBeNull();
+
+        act(() => { board().onUnstage(board().vm.hand[0].uid); });
+        expect(screen.queryByText(PLAY_HINT_COPY)).toBeNull();
+        act(() => { board().onInspect(board().vm.hand[0]); });
+        expect(screen.queryByTestId('combat-card-detail-play-hint')).toBeNull();
+
+        // A reload: the panel remounts over the same stored run.
+        view.unmount();
+        mount(store);
+        expect(screen.queryByText(PLAY_HINT_COPY)).toBeNull();
+    });
+});

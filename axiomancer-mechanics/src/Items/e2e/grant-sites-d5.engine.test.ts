@@ -14,7 +14,7 @@ describe('rollCacheReward — consumables only, so The Reliquary rarely earns th
         let rolled = 0;
         for (const tier of tiers) {
             for (let seed = 1; seed <= 200; seed++) {
-                for (const item of rollCacheReward({ playerLevel: 3, seed, tier })) {
+                for (const item of rollCacheReward({ seed, tier })) {
                     rolled++;
                     expect(item.category).toBe('consumable');
                     expect(qualifiesForItemRewardScreen(item)).toBe(false);
