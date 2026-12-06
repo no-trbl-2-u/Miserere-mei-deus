@@ -15,7 +15,7 @@ import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { parseWorkflowFilter } from './eval/ledger-lib.mjs'
-import { decideGate, decideTimeout, describe, latestByWorkflow, nearestOwner, patternDir } from './pr-gate.mjs'
+import { RETRY_WINDOW_MINUTES, WAIT_CAP_MINUTES, decideGate, decideTimeout, describe, latestByWorkflow, nearestOwner, patternDir, waitForGate } from './pr-gate.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const WF = path.join(ROOT, '.github/workflows')
@@ -154,4 +154,100 @@ test('the verify-gate job may cancel and re-run a hung verify-* run (actions: wr
   const yml = fs.readFileSync(new URL('../.github/workflows/pr-review.yml', import.meta.url), 'utf8')
   const job = yml.split(/\n  verify-gate:\n/)[1].split(/\n  [a-z-]+:\n/)[0]
   assert.match(job, /\n    permissions:\n(?:      [a-z-]+: [a-z]+\n)*      actions: write\n/)
+})
+
+// --- waitForGate: the retry path on a fake clock and fake gh ------------------
+
+const MIN = 60000
+/** A harness: `script(now)` gives the runs each poll sees; every cancel, rerun, report and sleep is recorded. */
+function harness(script, over = {}) {
+  let t = 0
+  const calls = { cancel: [], rerun: [], reports: [], sleeps: [], logs: [] }
+  const deps = {
+    files: ['axiomancer-mechanics/src/x.ts'],
+    workflows: WORKFLOWS,
+    head: 'abc',
+    cap: 45 * MIN,
+    retryCap: 10 * MIN,
+    interval: 30000,
+    listRuns: () => script(t, calls),
+    cancel: (id) => calls.cancel.push(id),
+    rerun: (id) => calls.rerun.push(id),
+    sleep: async (ms) => { calls.sleeps.push(ms); t += ms },
+    now: () => t,
+    report: (x) => calls.reports.push(x),
+    log: (x) => calls.logs.push(x),
+    ...over,
+  }
+  return { deps, calls, clock: () => t }
+}
+const rootGreen = { id: 9, attempt: 1, path: '.github/workflows/verify-root.yml', status: 'completed', conclusion: 'success', createdAt: '2026-10-16T10:00:00Z' }
+const hung = (extra = {}) => ({ id: 7, attempt: 1, path: '.github/workflows/verify-mechanics.yml', status: 'in_progress', conclusion: null, createdAt: '2026-10-16T10:00:00Z', ...extra })
+
+test('waitForGate: a hung run is cancelled and re-run by id once, the re-run attempt is watched and the gate goes green', async () => {
+  const h = harness((t, calls) => {
+    if (calls.rerun.length === 0) return [rootGreen, hung()]
+    // right after the cancel the API still shows the old attempt as cancelled; the re-run is attempt 2
+    if (t < 47 * MIN) return [rootGreen, hung({ status: 'completed', conclusion: 'cancelled' })]
+    return [rootGreen, hung({ attempt: 2, status: 'completed', conclusion: 'success' })]
+  })
+  assert.equal(await waitForGate(h.deps), 0)
+  assert.deepEqual(h.calls.cancel, [7])
+  assert.deepEqual(h.calls.rerun, [7])
+  assert.match(h.calls.reports.join('\n'), /verify-mechanics\.yml never finished in 45 minutes.*re-run once/)
+  assert.match(h.calls.reports.at(-1), /verify-gate: green/)
+})
+
+test('waitForGate: the stale cancelled attempt read right after the cancel never turns the gate red, and the poll sleeps first', async () => {
+  const h = harness((t, calls) => (calls.rerun.length === 0 ? [rootGreen, hung()]
+    : t < 47 * MIN ? [rootGreen, hung({ status: 'completed', conclusion: 'cancelled' })]
+      : [rootGreen, hung({ attempt: 2, status: 'completed', conclusion: 'success' })]))
+  await waitForGate(h.deps)
+  assert.ok(!h.calls.reports.some((r) => /verify-gate: red/.test(r)), 'no red report')
+  // the sleep after the retry step is the interval, not a skipped one
+  assert.ok(h.calls.sleeps.includes(15000))
+  assert.ok(h.calls.sleeps.filter((ms) => ms === 30000).length >= 89, 'polled every interval through the cap')
+})
+
+test('waitForGate: a run that already completed is re-run without a cancel; a path is matched by its file name', async () => {
+  const h = harness((t, calls) => {
+    // a run the API lists as queued under a nested-looking path still matches `/verify-mechanics.yml`
+    if (calls.rerun.length === 0) return [rootGreen, hung({ status: 'queued', path: 'org/repo/.github/workflows/verify-mechanics.yml' })]
+    return [rootGreen, hung({ attempt: 2, status: 'completed', conclusion: 'success' })]
+  })
+  assert.equal(await waitForGate(h.deps), 0)
+  assert.deepEqual(h.calls.rerun, [7])
+  // a lookalike name must not match
+  const h2 = harness(() => [rootGreen, hung({ path: '.github/workflows/not-verify-mechanics.yml' })])
+  assert.equal(await waitForGate(h2.deps), 1)
+  assert.deepEqual(h2.calls.rerun, [])
+})
+
+test('waitForGate: the retry window is its own, shorter one, and a second hang fails with the report', async () => {
+  const h = harness((t, calls) => (calls.rerun.length === 0 ? [rootGreen, hung()] : [rootGreen, hung({ attempt: 2 })]))
+  assert.equal(await waitForGate(h.deps), 1)
+  assert.deepEqual(h.calls.rerun, [7], 'one re-run only')
+  assert.deepEqual(h.calls.cancel, [7])
+  const total = h.clock()
+  assert.ok(total > 55 * MIN && total < 57 * MIN, `total ${total / MIN} min is cap + retry window`)
+  assert.match(h.calls.reports.at(-1), /gave up after 45 minutes and a 10-minute window/)
+})
+
+test('waitForGate: a workflow whose run never appeared is not re-run and fails on the next timeout', async () => {
+  const h = harness(() => [rootGreen])
+  assert.equal(await waitForGate(h.deps), 1)
+  assert.deepEqual(h.calls.rerun, [])
+})
+
+test('waitForGate: a failed re-run is logged and the gate still fails after the window', async () => {
+  const h = harness(() => [rootGreen, hung()], { rerun: () => { throw new Error('403 forbidden\nmore') } })
+  assert.equal(await waitForGate(h.deps), 1)
+  assert.ok(h.calls.logs.some((l) => /could not re-run verify-mechanics\.yml: 403 forbidden$/.test(l)))
+})
+
+test('the cap and the one re-run window fit the verify-gate job timeout with margin', () => {
+  const yml = fs.readFileSync(new URL('../.github/workflows/pr-review.yml', import.meta.url), 'utf8')
+  const job = yml.split(/\n  verify-gate:\n/)[1].split(/\n  [a-z-]+:\n/)[0]
+  const limit = Number(job.match(/timeout-minutes: (\d+)/)[1])
+  assert.ok(WAIT_CAP_MINUTES + RETRY_WINDOW_MINUTES + 4 <= limit, `${WAIT_CAP_MINUTES}+${RETRY_WINDOW_MINUTES} in ${limit}`)
 })

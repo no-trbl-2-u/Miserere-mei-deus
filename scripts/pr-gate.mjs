@@ -29,6 +29,9 @@ export const PASSING = Object.freeze(['success', 'skipped', 'neutral'])
 /** How long `wait` polls before it reports red with the reason. */
 export const WAIT_CAP_MINUTES = 45
 
+/** How long `wait` watches the one re-run; the cap plus this must sit inside the gate job's `timeout-minutes` (60) with margin. */
+export const RETRY_WINDOW_MINUTES = 10
+
 /**
  * The latest run of each workflow file on the head, by creation time, so a
  * re-run replaces the run it repeats.
@@ -203,42 +206,74 @@ async function main() {
   }
 
   const head = arg('--head')
-  const cap = Number(arg('--timeout-min', String(WAIT_CAP_MINUTES))) * 60000
-  const interval = Number(arg('--interval-s', '30')) * 1000
-  let start = Date.now()
+  const code = await waitForGate({
+    files,
+    workflows,
+    head,
+    cap: Number(arg('--timeout-min', String(WAIT_CAP_MINUTES))) * 60000,
+    retryCap: RETRY_WINDOW_MINUTES * 60000,
+    interval: Number(arg('--interval-s', '30')) * 1000,
+    listRuns: () => (gh(['api', `repos/${repo}/actions/runs?head_sha=${head}&event=pull_request&per_page=100`])?.workflow_runs ?? [])
+      .map((r) => ({ id: r.id, attempt: r.run_attempt ?? 1, path: r.path, status: r.status, conclusion: r.conclusion, createdAt: r.created_at })),
+    cancel: (id) => execFileSync('gh', ['run', 'cancel', String(id), '--repo', repo], { cwd: ROOT }),
+    rerun: (id) => execFileSync('gh', ['run', 'rerun', String(id), '--repo', repo], { cwd: ROOT }),
+    sleep,
+    now: Date.now,
+    report,
+    log: console.log,
+  })
+  if (code) process.exit(code)
+}
+
+/**
+ * Poll the head's `verify-*` runs until the gate decides; on the first cap re-run each unfinished workflow once
+ * and watch a shorter retry window (the job's `timeout-minutes` holds both, with margin). The injected `deps`
+ * keep the network, the clock and the sleeps out of the logic.
+ *
+ * @param {object} deps `files`, `workflows`, `head`, `cap` and `retryCap` (ms), `interval` (ms), `listRuns()`, `cancel(id)`, `rerun(id)`, `sleep(ms)`, `now()`, `report(text)`, `log(text)`.
+ * @returns {Promise<number>} the exit code: 0 green, 1 red or gave up.
+ */
+export async function waitForGate(deps) {
+  const { files, workflows, head, cap, retryCap, interval, listRuns, cancel, rerun, sleep: nap, now, report: say, log } = deps
+  let start = now()
+  let window = cap
   const retried = new Set()
+  // `id:attempt` of each run we cancelled to re-run: a re-run keeps its run id, so a read right after the
+  // cancel can still show the old attempt as cancelled; that attempt is not the one being watched.
+  const superseded = new Set()
   for (;;) {
-    const runs = (gh(['api', `repos/${repo}/actions/runs?head_sha=${head}&event=pull_request&per_page=100`])?.workflow_runs ?? [])
-      .map((r) => ({ id: r.id, path: r.path, status: r.status, conclusion: r.conclusion, createdAt: r.created_at }))
+    const runs = listRuns().filter((r) => !superseded.has(`${r.id}:${r.attempt ?? 1}`))
     const d = decideGate(files, workflows, runs)
-    if (d.state === 'green') { report(describe(d)); return }
-    if (d.state === 'red') { report(describe(d)); process.exit(1) }
-    if (Date.now() - start > cap) {
+    if (d.state === 'green') { say(describe(d)); return 0 }
+    if (d.state === 'red') { say(describe(d)); return 1 }
+    if (now() - start > window) {
       const t = decideTimeout(d.pending, retried)
-      if (t.action === 'retry') {
-        for (const file of t.files) {
-          retried.add(file)
-          const stuck = runs.find((r) => r.path.endsWith(`/${file}`))
-          if (!stuck) continue // never created: nothing to re-run; it fails on the next timeout
-          try {
-            if (stuck.status !== 'completed') {
-              try { execFileSync('gh', ['run', 'cancel', String(stuck.id), '--repo', repo], { cwd: ROOT }) } catch { /* already done */ }
-              await sleep(15000)
-            }
-            execFileSync('gh', ['run', 'rerun', String(stuck.id), '--repo', repo], { cwd: ROOT })
-          } catch (err) {
-            console.log(`could not re-run ${file}: ${String(err.message).split('\n')[0]}`)
-          }
-        }
-        report(`- ${t.files.join(', ')} never finished in ${cap / 60000} minutes on ${head}: re-run once on the same head`)
-        start = Date.now()
-        continue
+      if (t.action === 'fail') {
+        say(`${describe(d)}\n- gave up after ${cap / 60000} minutes and a ${retryCap / 60000}-minute window for its one re-run: a triggered verify-* never finished on ${head}`)
+        return 1
       }
-      report(`${describe(d)}\n- gave up after ${cap / 60000} minutes, and its one re-run: a triggered verify-* never finished on ${head}`)
-      process.exit(1)
+      for (const file of t.files) {
+        retried.add(file)
+        const stuck = runs.find((r) => r.path.endsWith(`/${file}`))
+        if (!stuck) continue // never created: nothing to re-run; it fails on the next timeout
+        try {
+          if (stuck.status !== 'completed') {
+            try { cancel(stuck.id) } catch { /* already done */ }
+            await nap(15000)
+          }
+          rerun(stuck.id)
+          superseded.add(`${stuck.id}:${stuck.attempt ?? 1}`)
+        } catch (err) {
+          log(`could not re-run ${file}: ${String(err.message).split('\n')[0]}`)
+        }
+      }
+      say(`- ${t.files.join(', ')} never finished in ${window / 60000} minutes on ${head}: re-run once on the same head`)
+      start = now()
+      window = retryCap
+    } else {
+      log(`waiting on ${d.pending.join(', ')}`)
     }
-    console.log(`waiting on ${d.pending.join(', ')}`)
-    await sleep(interval)
+    await nap(interval)
   }
 }
 
