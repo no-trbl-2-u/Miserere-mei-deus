@@ -1,3 +1,4 @@
+// guard-test: the SkillOpt shim already enforces its call cap, forced model and fake replies; this pins that behaviour so a later edit cannot lose it
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
 import { chmodSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
