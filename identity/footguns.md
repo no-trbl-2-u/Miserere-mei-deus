@@ -45,7 +45,6 @@ One line each, at most 500 bytes, never wrapped:
 - **worktree-npm-ci-per-package** · `npm ci` run inside one workspace package, or a worktree whose `node_modules` are symlinks to such installs, misses the hoisted dev tools (vitest, jiti), so `npm run verify` fails on missing modules that have nothing to do with the change → run `npm ci` once at the worktree's root, which installs every workspace · seen 1× · last 2026-11-22 · open
 - **skillopt-wheel-no-prompts** · `pip install skillopt==0.2.0` ships no prompt files (wheel and sdist), so a training run stops at reflection with "Prompt 'analyst_success' not found" → copy `skillopt/prompts/*.md` from the v0.2.0 GitHub tag into the venv first (`scripts/skill-tune/skillopt/README.md`) · seen 1× · last 2026-11-30 · open
 - **resolve-after-move-unsaved** · the move saves before the node's event resolves, so anything the resolve changes needs its own `save()` → a new resolve branch that changes persisted state calls `saveIfQuestsMoved` or saves at its outcome · seen 2× · last 2026-12-04 · open
-- **rules-slots-are-placeholders** · HR1a's four rules slots in `hazard-rules.copy.ts` are `[content]` until HR1d → a no-`[content]` check (NV1v) lets them through until then · seen 2× · last 2026-12-06 · open
 ## Watch (seen once: searched before adding a line, not read before building)
 
 - **minigame-pin-masks-puzzle** · the Playwright minigame-seed injector pins `hazard.hazardId` (and `__AXM_HAZARD_ID__`) for every page, and a pinned id draws the three-round board, so a harness at a Breakwater hazard never sees the puzzle → strip both pins (see `puzzleNode` in `scripts/smoke-screens.mjs`) for a puzzle shot · seen 1× · last 2026-11-01 · watch
@@ -59,6 +58,8 @@ One line each, at most 500 bytes, never wrapped:
 - **fresh-run-inventory-not-empty** · a character run now opens with the grey pair in `player.inventory`, so a test or fixture asserting an empty inventory (or `getEquippedItems` equal to the relic alone) on a character run fails → count the relic with `player.equipment.relics`, and expect the two pieces in the inventory · seen 1× · last 2026-11-01 · watch
 
 ## Guarded (automated: the line says by what)
+
+- **rules-slots-are-placeholders** · the four hazard rules slots are `[content]` by design until HR1d → any `[content]` check reads `content-placeholders.ts` and the list shrinks as lines are approved · seen 2× · last 2026-12-06 · guarded by axiomancer-mobile/state/__tests__/content-placeholders.test.ts (fails when a listed slot lands, an unlisted slot appears, or a file's `[content]` count rises or falls from its record)
 
 - **lane-prose-needs** · a plot wrote "(…; needs 190.1)" in Asap lane entries, and settle cannot cut a closed id out of another entry's prose, so the first close stopped settle at exit 2 (caught by pr-resolve.test.mjs) → a plot's lane entry names only its own chunk; a chunk's needs live in its spec line, never in the lane prose · seen 2× · last 2026-11-30 · guarded by scripts/plan-check.mjs (the Asap lane lint)
 

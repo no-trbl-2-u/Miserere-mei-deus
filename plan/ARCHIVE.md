@@ -808,3 +808,4 @@
 - 2026-12-04 · 193 · spec complete: The engine workarounds the comment audit found · none (the spec is a comment-excuse cleanup; its last chunk leaves no standing rule) · deleted in (this commit)
 - 2026-12-06 · 177.21 (alias: NV1u) · Victory screen shows the felled foe's finish line · a3c327e6..a3c327e6 (#1839)
 - 2026-12-06 · 191.7 (alias: DT1g) · Card judge in three orders re-measured; still not measurable · 3b521fae..f3b71a99 (#1843)
+- 2026-12-06 · 99.14 · A test pins the content placeholder list and ratchets the count · 6db352af..bcc6c134 (#1835)
