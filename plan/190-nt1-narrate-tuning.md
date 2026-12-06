@@ -58,6 +58,7 @@
 - **A8** A test fails when a tuning round's change set touches `.claude/skills/narrate/SKILL.md` outside an attended adoption, or any file under the two game packages.
 - **A9** T's word on the first proposal (adopt, adopt in part, reject) is recorded in the proposal file, and `SKILL.md`'s learned section matches it (attended).
 - **A10** `node scripts/skill-tune/status.mjs` prints the count of verdict pairs newer than the last ruled proposal; the ledger-writing step and `/digest` name it; a test pins the count on a fixture ledger.
+- **A11** The narration judge's prompt carries four worked examples (a kept line, its cut, and T's note where there is one) drawn only from train pairs; a test fails when a held-out pair's text reaches any judge prompt. Re-measured within 100 model calls: `docs/reports/skill-tune/narrate-judge.md` shows the agreement, the order-inconsistent count and the verdict before and after, side by side.
 
 ## Open questions
 
@@ -68,12 +69,12 @@
 
 ## Chunks
 
-Measure: 5 open · 5 closed · next A11
+Measure: 6 open · 5 closed · next A12
 
 - [ ] **190.5** T picks the engine (attended) · S · closes A6 · needs — · alias: NT1e
   - T reads `engine-trial.md` and says Node, SkillOpt, or stop. The pick is written into this spec's Design. On "stop", the chunks after this one are dropped by T's word.
   - Measure: the pick is in the spec.
-- [ ] **190.6** The first tuning round on /narrate, staged · M · closes A7, A8 · needs 190.5 · alias: NT1f
+- [ ] **190.6** The first tuning round on /narrate, staged · M · closes A7, A8 · needs 190.5, 190.9 · alias: NT1f
   - The learned section added to `SKILL.md`, empty, in this chunk (the one edit to the skill a loop PR makes). One round with the picked engine; the proposal file; the test of A8.
   - Measure: a proposal file exists with its scores, or the run reports that no candidate beat the current skill.
 - [ ] **190.7** T rules on the first proposal (attended) · S · closes A9 · needs 190.6 · alias: NT1g
@@ -82,3 +83,8 @@ Measure: 5 open · 5 closed · next A11
 - [ ] **190.8** Each closed narrator ballot asks for the next round · S · closes A10 · needs 190.7 · alias: NT1h
   - `scripts/skill-tune/status.mjs`, its test, one line in `plan/ballots/README.md` "When T pastes results" and in the narrate skill's ledger step, and the `/digest` line.
   - Measure: on a fixture ledger with two new pairs the status prints 2.
+- [ ] **190.9** The narration judge learns from four of T's keeps, re-measured · M · closes A11 · needs — · alias: NT1i
+  - T, 2026-12-03: "plot the judge rework"; at the question gate: asap, 100 calls per run, 4 examples. The judge already judges both A/B orders and counts a pair only when both agree (190.2); this chunk adds the examples and re-measures.
+  - Examples are chosen by a stable rule from the train side of the split (say which in the code); the same four for every prompt in a run. No held-out text, ever.
+  - The report keeps the first run's numbers as "before" (commit 93cdf28ce) and adds "after", with the commit it ran on.
+  - Measure: held-out agreement before and after, order-inconsistent count before and after, and the verdict.

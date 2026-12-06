@@ -193,7 +193,7 @@ describe('the elite spare table', () => {
 });
 
 describe('the spare relic pool', () => {
-    it('holds the three unpaid quest relics and not the two the Breakwater questline pays', () => {
+    it('holds the Carapace Belt and the two unpaid quest relics, and not the two the Breakwater questline pays', () => {
         const ids = spareRelicPool(new Set()).map(r => r.id);
         expect(ids).toEqual(expect.arrayContaining(['relic-carapace-belt', 'relic-brimming-locket', 'relic-penitents-brooch']));
         expect(ids).not.toContain('relic-ruby-signet');

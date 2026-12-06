@@ -1,10 +1,6 @@
 import type { ActiveEffect } from './types';
 
-export type InteractionTriggerType = 
-    | 'amplify_intensity'
-    | 'amplify_duration'
-    | 'amplify_damage'
-    | 'reduce_resistance';
+export type InteractionTriggerType = 'amplify_damage';
 
 export interface InteractionTrigger {
     primaryEffectId: string;

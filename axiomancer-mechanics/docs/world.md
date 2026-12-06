@@ -367,8 +367,6 @@ applies the side effect, advances the cursor, and returns the next node
 `NPCs/dialogue.ts` carries the read-only helpers (`getDialogueNode`,
 `visibleChoices`, `isLeafNode`) for UI traversal.
 
-The legacy flat `DialogueMap` is still supported on the `NPC` interface.
-
 ## Currency (Spec 08 Q8)
 
 `Character.currency: number` exists; shop reducers are deferred to a later

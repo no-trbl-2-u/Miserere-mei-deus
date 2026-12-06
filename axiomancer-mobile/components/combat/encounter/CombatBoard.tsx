@@ -75,6 +75,7 @@ import {
     planDiceRoll, rollSignatureMap, resolveRollMode, shouldInstantSettleDice,
     type DieRollPlan,
 } from '@/state/combat/dice-roll-ritual';
+import { PLAY_HINT_COPY } from '@/state/combat/play-hint';
 import { DICE_ROLL_TIMING } from '@/state/combat/dice-roll-ritual.timing';
 import { juiceHaptics, useJuicePulse, useJuiceShake } from '@/lib/juice';
 
@@ -959,10 +960,13 @@ export interface CombatBoardProps {
     nodeId?: string;
     /** Pays the Toll-Keeper's toll (phase EN1l). */
     onPayToll?: () => void;
+    /** True until the run's first staged card: the empty play region then
+     *  rests on the drag hint (phase CA1a). */
+    showPlayHint?: boolean;
 }
 
 export const CombatBoard = React.memo(function CombatBoard({
-    vm, drag, stagedUids, onApply, onStage, onUnstage, onDiscard, onSignature, onEndPhase, resolving = false, onInspect, onChip, onGloss, onSignatureInfo, onPlayerInspect, onMomentumInfo, fx,
+    vm, drag, stagedUids, showPlayHint = false, onApply, onStage, onUnstage, onDiscard, onSignature, onEndPhase, resolving = false, onInspect, onChip, onGloss, onSignatureInfo, onPlayerInspect, onMomentumInfo, fx,
     onHudLayout, region, nodeId, onPayToll,
 }: CombatBoardProps) {
     const AXM = usePalette();
@@ -1533,6 +1537,11 @@ export const CombatBoard = React.memo(function CombatBoard({
                             <Animated.Text entering={REJECT_LINE_ENTERING} style={styles.rejectLine} numberOfLines={2} testID="combat-drop-reject">
                                 ✕ {dropReject.reason}
                             </Animated.Text>
+                        ) : null}
+                        {showPlayHint && stagedCards.length === 0 && !cardDragLive && !dropReject.reason ? (
+                            <Text style={styles.stageHint} numberOfLines={1} testID="combat-stage-hint">
+                                {PLAY_HINT_COPY}
+                            </Text>
                         ) : null}
                         {stagedCards.length > 0 && !stagedCards.some((c) => assignedDieFor(c.uid)) && !cardDragLive && !dropReject.reason ? (
                             <Text style={styles.stageHint} numberOfLines={1} testID="combat-stage-hint">

@@ -75,10 +75,10 @@ describe('selectChapterCompleteSummary', () => {
         const total = chapter1Content().items.filter((i) => relicIds.has(i.id)).length;
         expect(total).toBeGreaterThan(1);
         expect(chapterRelicIds().has('relic-disarming-plea')).toBe(true);
-        expect(chapterRelicIds().has('relic-carapace-belt')).toBe(false);
+        expect(chapterRelicIds().has('relic-penitents-brooch')).toBe(false);
         const worn = getRelicById('relic-disarming-plea')!;
         const carried = getRelicById([...chapterRelicIds()].find((id) => id !== worn.id)!)!;
-        const outside = getRelicById('relic-carapace-belt')!;
+        const outside = getRelicById('relic-penitents-brooch')!;
         const s = fixture();
         s.player = player({ inventory: [worn, carried, outside] } as Partial<Character>);
         const relics = byId(s).relics!;

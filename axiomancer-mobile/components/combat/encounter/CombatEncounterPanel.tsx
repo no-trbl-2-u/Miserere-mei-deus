@@ -73,6 +73,7 @@ import { isDevToolsEnabled } from '@/lib/buildProfile';
 import { recordFightSettled } from '@/state/run-log';
 import { fightPaidFrom, NOTHING_PAID, victoryChapterName, type FightPaid } from '@/state/presenters/fight-end.engine';
 import { PlayerPortraitImage } from '@/components/art/PlayerPortraitImage';
+import { PLAY_HINT_COPY, PLAY_HINT_SEEN_FLAG, playHintDue } from '@/state/combat/play-hint';
 import { useGameState, useGameStore } from '@/state/GameStoreProvider';
 import {
     claimCombatRewardAction, claimCombatUpgradeAction, resetCombatRewardAction, rollCombatRewardAction,
@@ -363,6 +364,7 @@ export function CombatEncounterPanel({
     const player = useGameState((s) => s.player);
     const dying = useGameState((s) => s.dying === true);
     const store = useGameStore();
+    const playHintShown = useGameState((s) => playHintDue((s as unknown as GameState).flags));
     // The live reward draft (store-owned so it survives a panel remount).
     const rewardOffers = useGameState((s) => s.combatReward?.offers ?? EMPTY_OFFERS);
     const rewardsClaimed = useGameState((s) => s.combatReward?.claimed ?? false);
@@ -582,7 +584,13 @@ export function CombatEncounterPanel({
         if (mercyCheckOpen(screenRef.current.live)) return; // the prompt is the only input
         if (!screenRef.current.stagedUids.includes(uid)) recordScreen('ui-staged', uid);
         setStagedUids((prev) => (prev.includes(uid) ? prev : [...prev, uid]));
-    }, [recordScreen]);
+        // The first stage of the run retires the how-to-play hint for good: a
+        // run flag, saved now so a reload of the same run keeps it gone.
+        if (playHintDue((store.getState() as unknown as GameState).flags)) {
+            store.setState((s) => ({ flags: [...((s as unknown as GameState).flags ?? []), PLAY_HINT_SEEN_FLAG] }) as never);
+            store.getState().save();
+        }
+    }, [recordScreen, store]);
     // Only the player's own unstage is a screen event: a card leaving staging
     // because it was played or discarded, or at the turn's end, is not.
     const onUnstage = useCallback((uid: string) => {
@@ -811,6 +819,7 @@ export function CombatEncounterPanel({
                     vm={vm}
                     drag={drag}
                     stagedUids={stagedUids}
+                    showPlayHint={playHintShown}
                     onApply={onApply}
                     onStage={onStage}
                     onUnstage={onUnstage}
@@ -997,6 +1006,7 @@ export function CombatEncounterPanel({
                                 The VM still carries both for the DECK screen, which is
                                 read out of combat and can afford full sentences. */}
                             {detailCard.detail.stacksText ? <Text style={styles.detailStacks}>{detailCard.detail.stacksText}</Text> : null}
+                            {playHintShown ? <Text style={styles.detailStacks} testID="combat-card-detail-play-hint">{PLAY_HINT_COPY}</Text> : null}
 
                             {/* No flavor text here: mid-fight the player is deciding which
                                 die to spend. `card.flavor` still rides the VM; the DECK

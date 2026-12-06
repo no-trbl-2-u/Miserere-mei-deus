@@ -59,14 +59,14 @@ describe('Phase 18 — EquipmentLoadout equip/unequip', () => {
         expect(blocked.equipment.relics.flatMap((i) => (i ? [i.id] : []))).toEqual(['a', 'b', 'c']);
     });
 
-    it('a position swaps that relic when full (replaceIndex is the older name)', () => {
+    it('a position swaps that relic when full', () => {
         let c = fresh();
         c = equipItem(c, relic('a'));
         c = equipItem(c, relic('b'));
         c = equipItem(c, relic('c'));
         c = equipItem(c, relic('d'), { position: 1 });
         expect(ids(c)).toEqual(['a', 'd', 'c']);
-        c = equipItem(c, relic('e'), { replaceIndex: 2 });
+        c = equipItem(c, relic('e'), { position: 2 });
         expect(ids(c)).toEqual(['a', 'd', 'e']);
     });
 
