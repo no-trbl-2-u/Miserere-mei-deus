@@ -13,7 +13,7 @@
 The digest reports what the loop shipped and what waits on T: open
 `loop:pr` PRs (and any `loop:pr-stuck`), rows waiting for a brief, and
 the owner-led B-rows. It never files new-content work. Its entry under
-`devlog/entries/` is plan-only and pushes `main` (D84).
+`devlog/entries/` is plan-only and lands as a `review:plan-only` PR (§3 step 6).
 
 ## 1. Purpose
 
@@ -307,11 +307,19 @@ its own cadence.
     - `published — <which trigger>`, or
     - `held — <why>`.
 
-6. **Gate + commit + push:** `npm run verify`, then `npm run
+6. **Gate + commit + land:** `npm run verify`, then `npm run
    site:public` (the public build, which is also the check that
    tonight's entry renders for a stranger — it reports any panel it
    did not recognise and any capture it withheld for want of a
-   what-line), then one commit `digest: <YYYY-MM-DD>` and push.
+   what-line), then one commit `digest: <YYYY-MM-DD>` on `loop/digest-<YYYY-MM-DD>`
+   (cut from a fresh `origin/main` before the first edit).
+   <!-- miserere:local: queue-only verbs land by a review:plan-only PR (T, 2026-11-25), kept by every sync; docs/nexus-deviations.md § Carried -->
+   Land it with `node scripts/loop-land.mjs open --verb digest --slug
+   <YYYY-MM-DD> --size S --area loop --review plan-only --title "digest:
+   <YYYY-MM-DD>" --body-file <body>`, never a push to `main`. The PR is
+   `loop:pr` outside the cap of 5; the review merges it on a pass. With no
+   `gh`, commit on the branch, report "plan-only PR not opened: no gh" and end.
+   <!-- /miserere:local -->
    The build output (`dist/`) is gitignored and stays uncommitted;
    the deploy happens from the Pages project, not from the tree
    (`docs/devlog-public-deploy.md`). Cloud ticks confirm the
@@ -324,7 +332,7 @@ its own cadence.
    uncommitted is gone, no matter what got scheduled. If
    verify is still running when you'd otherwise end the turn,
    keep waiting on it in-turn (a blocking `Bash` call, or a
-   poll loop) until it resolves, then commit and push before
+   poll loop) until it resolves, then commit and open the PR before
    finishing.
 
 ## 4. Hard rules
@@ -352,7 +360,7 @@ its own cadence.
    QOL change, or play-blocking fix; when unsure, hold). It is
    recorded only by appending to `devlog/PUBLISH`. Never edit a
    past line of that file, and never touch it on a night that holds.
-7. Never end the turn with the commit/push still pending on
+7. Never end the turn with the commit or PR still pending on
    a backgrounded command or a scheduled wakeup — this run has
    no later turn to resume into (§3.6).
 
@@ -384,5 +392,5 @@ plan/CANDIDATES.md             # tuning proposals land here
 gh run list --workflow march -L 20   # the invisible no-ops
 npm --workspace axiomancer-mobile run e2e:minigames  # nightly breadth leg
 npm run verify
-git commit -m "digest: <YYYY-MM-DD>" && git push origin main
+git commit -m "digest: <YYYY-MM-DD>" && node scripts/loop-land.mjs open --verb digest --slug <YYYY-MM-DD> --size S --area loop --review plan-only ...
 ```

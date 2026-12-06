@@ -170,7 +170,17 @@ gh issue close "$NUM" --repo "$GH_REPO" --reason "not planned"
 - next: /iterate will pick up; reference #<N> in commit body.
 ```
 
-### Step 5 — Commit + push (if any backlog changes)
+### Step 5 — Commit + land (if any backlog changes)
+
+<!-- miserere:local: queue-only verbs land by a review:plan-only PR (T, 2026-11-25), kept by every sync; docs/nexus-deviations.md § Carried -->
+Triage writes only `plan/AUDIT.md` and `plan/CANDIDATES.md`, so it lands as a
+PR, never a push to `main`. Cut `loop/triage-<YYYY-MM-DD>-<hhmm>` (UTC) from a
+fresh `origin/main` before the first edit, commit there, then open the PR.
+The PR is `loop:pr` with `size:S`, `area:loop` and `review:plan-only`; it sits
+outside the cap of 5 and the review merges it on a pass (D95, D101). This
+session's telemetry shard rides it. With no `gh`, commit on the branch,
+report "plan-only PR not opened: no gh" and end; never fall back to `main`.
+<!-- /miserere:local -->
 
 ```bash
 git add plan/AUDIT.md plan/CANDIDATES.md
@@ -185,7 +195,8 @@ triage: <K> issues processed (<L> queued, <M> reviewed, <N> closed)
 Labels applied. Comments posted on each.
 EOF
 )"
-git push origin main
+node scripts/loop-land.mjs open --verb triage --slug <YYYY-MM-DD>-<hhmm> --size S --area loop --review plan-only \
+  --title "triage: <K> issues processed" --body-file <body>
 ```
 
 If no file changes (all `triage:closed` or `triage:reviewed`),
@@ -286,6 +297,6 @@ gh label create "triage:..." --repo "$GH_REPO" --color "..." 2>/dev/null || true
 # Commit
 git add <files>
 git commit -m "triage: ..."
-git push origin main
+node scripts/loop-land.mjs open --verb triage --slug <YYYY-MM-DD>-<hhmm> --size S --area loop --review plan-only ...
 npm run deploy:check
 ```

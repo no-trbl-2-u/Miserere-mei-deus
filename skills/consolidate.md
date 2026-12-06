@@ -10,7 +10,7 @@
 For this verb that means: compaction records the revamp's
 decisions (D46–D83) and R11's (D84–D90) as standing, and never trims
 a passage in a way that revives a retired steward, agent or content
-route. Its commits are plan-only and push `main`.
+route. Its commits are plan-only and land as a `review:plan-only` PR (Step 7).
 
 ## 1. Purpose
 
@@ -131,10 +131,18 @@ own loop shape with its own cadence.
      <one-line note>
    ```
 
-7. **Gate + commit + push:** `npm run verify` foreground, then
-   one commit `consolidate: <YYYY-MM-DD>` and push. Same
+7. **Gate + commit + land:** `npm run verify` foreground, then
+   one commit `consolidate: <YYYY-MM-DD>` on `loop/consolidate-<YYYY-MM-DD>`
+   (cut from a fresh `origin/main` before the first edit). Same
    single-invocation warning as `/digest` §3.6: never end the
    turn with the commit pending on a backgrounded command.
+   <!-- miserere:local: queue-only verbs land by a review:plan-only PR (T, 2026-11-25), kept by every sync; docs/nexus-deviations.md § Carried -->
+   Land it with `node scripts/loop-land.mjs open --verb consolidate --slug
+   <YYYY-MM-DD> --size S --area loop --review plan-only --title "consolidate:
+   <YYYY-MM-DD>" --body-file <body>`, never a push to `main`. The PR is
+   `loop:pr` outside the cap of 5; the review merges it on a pass. With no
+   `gh`, commit on the branch, report "plan-only PR not opened: no gh" and end.
+   <!-- /miserere:local -->
 
 ## 4. Hard rules
 
@@ -158,7 +166,7 @@ own loop shape with its own cadence.
 5. **When in doubt, leave it.** A passage whose staleness you
    cannot verify against the tree stays put.
 6. One commit; the standing rules (no `Co-Authored-By`, no
-   emojis, foreground verify, atomic commit+push) apply.
+   emojis, foreground verify, atomic commit and landing) apply.
 
 ## 5. Failure modes
 
@@ -182,5 +190,5 @@ plan/lessons.md · plan/reflexes.md    # merge dupes, propose promotions, drain 
 node scripts/check-lexicon.mjs        # terminology sweep — should be green; hunt unknown-unknowns
 plan/AUDIT.md                         # suspected-dead files land here, not deleted
 npm run verify
-git commit -m "consolidate: <YYYY-MM-DD>" && git push origin main
+git commit -m "consolidate: <YYYY-MM-DD>" && node scripts/loop-land.mjs open --verb consolidate --slug <YYYY-MM-DD> --size S --area loop --review plan-only ...
 ```

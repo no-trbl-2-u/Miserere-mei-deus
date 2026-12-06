@@ -265,11 +265,19 @@ or a catch when its fix cites that pass's finding).
   raised or folded an existing row lists none.
 - Check it parses: `node --test scripts/eval/miss-rates.test.mjs`.
 
-### Step 5 — Commit + push
+### Step 5 — Commit + land
 
+<!-- miserere:local: queue-only verbs land by a review:plan-only PR (T, 2026-11-25), kept by every sync; docs/nexus-deviations.md § Carried -->
 A critique pass writes only `plan/CRITIQUE.md` and its pass record
-under `docs/reports/`, so it is plan-only and pushes `main` directly
-(D84; `skills/march.md` §3 "Landing a change"). It never opens a PR.
+under `docs/reports/`, so it is plan-only: it lands as a PR, never a push
+to `main` (`skills/march.md` §3 "Landing a change"). Cut
+`loop/critique-p<N>` (`<N>` is the pass number) from a fresh
+`origin/main` before the first edit, commit there, then open the PR.
+The PR is `loop:pr` with `size:S`, `area:loop` and `review:plan-only`; it sits
+outside the cap of 5 and the review merges it on a pass (D95, D101). This
+session's telemetry shard rides it. With no `gh`, commit on the branch,
+report "plan-only PR not opened: no gh" and end; never fall back to `main`.
+<!-- /miserere:local -->
 
 ```bash
 git add plan/CRITIQUE.md docs/reports/critique/passes.jsonl
@@ -281,7 +289,8 @@ Findings filed to plan/CRITIQUE.md Pending.
 Address loop: /iterate will pick the highest-scoring finding.
 EOF
 )"
-git push origin main
+node scripts/loop-land.mjs open --verb critique --slug p<N> --size S --area loop --review plan-only \
+  --title "critique: pass <N> (<K> findings)" --body-file <body>
 ```
 
 If **zero** findings (rare): still update metadata, commit
@@ -366,5 +375,5 @@ playtest-session.mjs start --agent pt1 --seed 1101 --fixture <id>   # what each 
 # Commands
 git pull --ff-only                   # Step 0
 npm run deploy:check                    # green-deploy precondition
-git commit && git push               # single critique: <summary> commit (CRITIQUE.md + passes.jsonl)
+git commit && node scripts/loop-land.mjs open --verb critique --slug p<N> --size S --area loop --review plan-only ...   # on loop/critique-p<N>
 ```
