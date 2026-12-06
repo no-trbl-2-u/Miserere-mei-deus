@@ -58,7 +58,7 @@
 
 ## Pending
 
-### [ ] [tests] `claude-shim.test.mjs:59`: The fake-mode test is titled "with no model call" but never asserts the real CLI was not run (the… (PR #1806 review, 2026-12-06)
+### [x] [tests] `claude-shim.test.mjs:59`: The fake-mode test is titled "with no model call" but never asserts the real CLI was not run (the… (PR #1806 review, 2026-12-06) — closed 2026-12-06
 - category: tests
 - impact: 5
 - ease: 5
