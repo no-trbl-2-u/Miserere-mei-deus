@@ -107,9 +107,8 @@ installed or `GH_TOKEN` is missing, a `gh`-based gate reads as
 march** on a missing token. The PR cap is the exception: with no
 `gh`, nothing can land by PR, so the tick builds no code (report it).
 A queue verb (critique, triage, expand, oversight, consolidate, digest)
-with no `gh` commits on its `loop/<verb>-<slug>` branch, reports
-"plan-only PR not opened: no gh" and ends without landing; it never falls
-back to `main`.
+with no `gh` has nothing to open a PR with and lands on `main` by a
+direct push, as before (T, 2026-12-06).
 
 A pass in flight is a pass done: a queue verb's pass reaches `main` only
 when its PR merges, so a verb with an open `loop/<verb>-*` PR

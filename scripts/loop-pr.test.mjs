@@ -745,8 +745,9 @@ test('each queue-only verb opens a plan-only PR through loop-land, on loop/<verb
     const block = text.slice(text.indexOf('<!-- miserere:local'), text.indexOf('<!-- /miserere:local -->'))
     assert.ok(block.length > 0, `${file} wraps its landing block in a miserere:local pair`)
     assert.match(flatten(block), /loop-land\.mjs open --verb|never a push to `main`/, `${file}'s block is the landing`)
-    assert.match(flatten(block), /plan-only PR not opened: no gh/, `${file} ends without landing when there is no gh`)
+    assert.match(flatten(block), /With no `gh`, land on `main` by a direct push, as before/, `${file} falls back to main when there is no gh (T, 2026-12-06)`)
   }
+  assert.match(flatten(read('skills/oversight.md')), /With T in the session, oversight lands on `main` at T's word by a direct push/, 'oversight with T keeps its direct push')
   const iterate = flatten(read('skills/iterate.lanes.md'))
   assert.ok(iterate.includes('loop-land.mjs open --verb iterate --slug <id> --size S --area loop --review plan-only'), '/iterate\'s plan-only fix opens a plan-only PR')
   assert.doesNotMatch(iterate, /plan-only fix pushes `main`|stays on `main`/)
@@ -755,7 +756,7 @@ test('each queue-only verb opens a plan-only PR through loop-land, on loop/<verb
   for (const [, file] of QUEUE_VERBS) assert.ok(dev.slice(dev.indexOf('## Carried')).includes(file), `§ Carried names ${file}`)
 })
 
-test('march.lanes counts the cap with loop-land, treats an open verb PR as not due, and ends a no-gh queue verb unlanded', () => {
+test('march.lanes counts the cap with loop-land, treats an open verb PR as not due, and falls a no-gh queue verb back to main', () => {
   const lanes = flatten(read('skills/march.lanes.md'))
   assert.ok(lanes.includes('`node scripts/loop-land.mjs cap` exits 3'), 'the pr-cap lane calls the cap command')
   assert.ok(lanes.includes('node scripts/loop-land.mjs cap # exit 3 at the cap'), 'the cap section calls the cap command')
@@ -763,7 +764,7 @@ test('march.lanes counts the cap with loop-land, treats an open verb PR as not d
   assert.ok(lanes.includes('node scripts/loop-land.mjs inflight critique` exits 1'), 'the critique gate reads the open pass')
   assert.ok(lanes.includes('node scripts/loop-land.mjs inflight expand` exits 1'), 'the expand gate reads the open pass')
   assert.ok(lanes.includes('A pass in flight is a pass done') && lanes.includes("and `/digest`'s) say so"), 'digest is named as gated too')
-  assert.ok(lanes.includes('with no `gh` commits on its `loop/<verb>-<slug>` branch, reports "plan-only PR not opened: no gh" and ends without landing'), 'no gh ends the verb unlanded')
+  assert.ok(lanes.includes('with no `gh` has nothing to open a PR with and lands on `main` by a direct push, as before'), 'no gh falls back to main (T, 2026-12-06)')
   assert.doesNotMatch(lanes, /plan-only verbs still run/, 'the old no-gh rule is gone')
 })
 

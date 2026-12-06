@@ -434,7 +434,7 @@ them; update here first.
    oversight, consolidate, digest, `/iterate`'s plan-only fix) land
    their bookkeeping commits (`plan/`, `telemetry/`, `docs/reports/`,
    `devlog/entries/`) as a `review:plan-only` PR outside the cap of 5
-   (D84, T 2026-11-25). Attended sessions
+   (D84, T 2026-11-25); with no `gh` they fall back to pushing `main`, and `/oversight` with T in the session pushes at his word (T, 2026-12-06). Attended sessions
    may push `main` at T's word. No unpushed commits between ticks; no
    dirty tree left behind. The session's
    `telemetry/` shard is part of every commit that changes it: the tracked

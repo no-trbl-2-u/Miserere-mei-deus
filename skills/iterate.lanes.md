@@ -270,7 +270,7 @@ origin/main`. A plan-only fix (an AUDIT row correction, a doc under
 `plan/`) lands the same way, on `loop/iterate-<audit or critique id>`, as a
 `review:plan-only` PR outside the cap (`node scripts/loop-land.mjs open --verb
 iterate --slug <id> --size S --area loop --review plan-only ...`); with no
-`gh` it commits on the branch and ends.
+`gh` it lands on `main` by a direct push, as before.
 
 Default delegation:
 - Contract / divergence / debt / docs / gap / a11y / tests → main

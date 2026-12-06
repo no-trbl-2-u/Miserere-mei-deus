@@ -268,13 +268,13 @@ ID(s), confirmation this was T's request, T's stated reason (or
 ### Step 6 — Commit + land
 
 <!-- miserere:local: queue-only verbs land by a review:plan-only PR (T, 2026-11-25), kept by every sync; docs/nexus-deviations.md § Carried -->
-Oversight lands as a PR like the rest, T in the session or not, never a push
-to `main`. Cut `loop/oversight-<YYYY-MM-DD>-<hhmm>` (UTC) from a fresh
-`origin/main` before the first edit, commit there, then open the PR.
-The PR is `loop:pr` with `size:S`, `area:loop` and `review:plan-only`; it sits
+With T in the session, oversight lands on `main` at T's word by a direct push,
+as before (T, 2026-12-06), with no PR. Without T's word it lands as a PR, never a
+direct push. Cut `loop/oversight-<YYYY-MM-DD>-<hhmm>` (UTC) from a fresh
+`origin/main` before the first edit, commit there, then open it with `node scripts/loop-land.mjs open --verb oversight`
+(the command in the block below). The PR is `loop:pr` with `size:S`, `area:loop` and `review:plan-only`; it sits
 outside the cap of 5 and the review merges it on a pass (D95, D101). This
-session's telemetry shard rides it. With no `gh`, commit on the branch,
-report "plan-only PR not opened: no gh" and end; never fall back to `main`.
+session's telemetry shard rides it. With no `gh`, land on `main` by a direct push, as before; there is nothing to open a PR with.
 <!-- /miserere:local -->
 
 ```bash

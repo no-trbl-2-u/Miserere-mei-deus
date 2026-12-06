@@ -318,7 +318,7 @@ its own cadence.
    <YYYY-MM-DD> --size S --area loop --review plan-only --title "digest:
    <YYYY-MM-DD>" --body-file <body>`, never a push to `main`. The PR is
    `loop:pr` outside the cap of 5; the review merges it on a pass. With no
-   `gh`, commit on the branch, report "plan-only PR not opened: no gh" and end.
+   `gh`, land on `main` by a direct push, as before.
    <!-- /miserere:local -->
    The build output (`dist/`) is gitignored and stays uncommitted;
    the deploy happens from the Pages project, not from the tree
