@@ -103,7 +103,7 @@ export function altText(subject, role, what, noun = "screen") {
 
 /**
  * The clause sits mid-sentence, so its leading capital is dropped — unless the
- * first word is an all-caps keyword (GUARD, BLEED), which keeps its shape.
+ * first word is an all-caps keyword (GUARD, HEAL), which keeps its shape.
  */
 function sentenceCase(clause) {
   const first = clause.split(/\s+/)[0] || "";

@@ -493,13 +493,13 @@ describe('clear debuffs from yourself', () => {
         const s = fight(hand);
         return {
             ...s,
-            player: { ...s.player, effects: [debuff('debuff_poison', 1), { ...debuff(buffId, 1) }, debuff('debuff_bleed', 2)] },
+            player: { ...s.player, effects: [debuff('debuff_poison', 1), { ...debuff(buffId, 1) }, debuff('debuff_vulnerable', 2)] },
         };
     }
 
     it('clears one debuff, the oldest, and leaves an effect that is not a debuff', () => {
         const r = playT(afflicted(['mv-clear-1']), 't0');
-        expect(r.state.player.effects.map(e => e.effectId)).toEqual([buffId, 'debuff_bleed']);
+        expect(r.state.player.effects.map(e => e.effectId)).toEqual([buffId, 'debuff_vulnerable']);
     });
 
     it('clears every debuff and leaves an effect that is not a debuff', () => {

@@ -25,10 +25,10 @@ import { paidText } from '../combat.cards';
  *  plus the structural words a paid sentence may legitimately print in caps. */
 const KNOWN_UPPER = new Set([
     // registry keywords
-    'DRAW', 'GUARD', 'MARK', 'CLEANSE', 'HEAL', 'POISON', 'BLEED', 'DOOM',
-    'PIP', 'STAGGER', 'FORETELL', 'QUARTER', 'RIPOSTE',
+    'DRAW', 'GUARD', 'MARK', 'CLEANSE', 'HEAL', 'POISON', 'DOOM',
+    'PIP', 'STAGGER', 'QUARTER',
     // direct damage and its family
-    'DEAL', 'PIERCE', 'WRATH', 'CHAIN', 'BARRIER',
+    'DEAL', 'WRATH', 'CHAIN', 'BARRIER',
     // VULNERABLE, printed by the grey office's Word
     'VULNERABLE',
     // structural / system words the faces already print in caps

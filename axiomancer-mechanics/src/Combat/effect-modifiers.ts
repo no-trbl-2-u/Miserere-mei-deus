@@ -134,8 +134,8 @@ export interface ActiveDotAmplification {
 }
 
 /**
- * The live `amplify_damage` combos currently triggered on `effects` (poison+bleed
- * → Hemorrhage, acid+poison → Dissolution, burn+acid → Corrosive Fire, …), each
+ * The live `amplify_damage` combos currently triggered on `effects` (a combo
+ * registered in `EFFECT_INTERACTIONS`), each
  * with the clamped multiplier and the combo's display name from the registry.
  * Feeds the mobile DoT-combo matrix. Sorted by priority (high first), then id,
  * mirroring `evaluateInteractions`. Pure.

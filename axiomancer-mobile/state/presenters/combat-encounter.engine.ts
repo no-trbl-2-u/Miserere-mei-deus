@@ -420,7 +420,7 @@ export type CombatCardKind =
  *  qualitative word there instead. Real-units-or-no-number: never a fabricated value. */
 export interface CombatCardFaceVM {
     kind: CombatCardKind;
-    keyword: string | null;        // UPPERCASE keyword for the face (e.g. 'BLEED')
+    keyword: string | null;        // UPPERCASE keyword for the face (e.g. 'GUARD')
     /** The stat family of the card's main keyword (body: damage to
      *  the foe; mind: on you; heart: on the foe). Set on the live hand only. */
     statFamily?: StatFamily | null;
@@ -436,7 +436,7 @@ export interface CombatCardFaceVM {
      *  the rail face). Derived from the free rider's effect / keyword; '' when
      *  the card has no free line. */
     freeGlyph: string;
-    /** The keyword behind `freeGlyph` (e.g. 'BLEED', 'GUARD'); the face uses it
+    /** The keyword behind `freeGlyph` (e.g. 'GUARD', 'POISON'); the face uses it
      *  to draw the effect's SILHOUETTE (glyphShapes.ts) instead of the text
      *  rune when a shape exists. null = no free line. */
     freeGlyphKey: string | null;
@@ -838,15 +838,6 @@ export function selectCombatLogLines(events: readonly CombatEvent[]): CombatLogL
                     kind: e.kind, side: 'enemy', color: SPIKE_WORD[e.spike].color,
                     text: `${SPIKE_WORD[e.spike].name} deals ${e.amount} back to the foe.`,
                     float: `${SPIKE_WORD[e.spike].name} −${e.amount}`,
-                });
-                break;
-            // The riposte's counter reads the same way, in THORNS' red: both are a
-            // wound the foe's own swing earned.
-            case 'riposte-fired':
-                out.push({
-                    kind: e.kind, side: 'enemy', color: SPIKE_WORD.thorns.color,
-                    text: `RIPOSTE deals ${e.amount} back to the foe.`,
-                    float: `RIPOSTE −${e.amount}`,
                 });
                 break;
             case 'spikes-changed': {
@@ -1388,7 +1379,7 @@ interface CardCalc extends PrimaryResolution {
     skips: number;
     dpr: number; intensity: number; stacks: boolean;
     // The DoT's trigger FAMILY: 'card-played'
-    // (poison), 'damage-instance' (bleed), 'payoff', or null for a round-clock
+    // (poison), 'damage-instance', 'payoff', or null for a round-clock
     // DoT. Event-triggered DoTs tick per game event, NOT per turn, so their
     // face/detail must not print the round-clock "total over Nt" fiction.
     dotTrigger: 'card-played' | 'damage-instance' | 'payoff' | null;
@@ -1571,7 +1562,7 @@ function buildDetailKeywords(card: CombatCard, c: CardCalc, sourceCard?: Card): 
     };
     if (c.kind === 'guard') push(keywordForVerb(card.verbClass), false);
     else push(c.keyword, c.kind === 'inert');
-    // A riposte card also grants Guard — surface it as a secondary keyword.
+    // A card's riders surface as secondary keywords.
     // A rider is "minor" only if the engine still doesn't read it (engineHonestKind null).
     for (const r of c.riders) push(keywordForEffect(r.effectId), engineHonestKind(r.effectId) === null);
     // EVERY keyword a card prints must pop a definition, so sweep the whole
@@ -1691,7 +1682,7 @@ function faceCore(card: CombatCard, sourceCard?: Card): FaceCore {
     };
     switch (c.kind) {
         case 'dot': {
-            // Trigger-aware face. Event DoTs (poison/bleed) tick per game
+            // Trigger-aware face. Event DoTs (poison) tick per game
             // event, never at the round boundary, so they print a per-event
             // rate, not a round-clock "total over Nt".
             const evt = c.dotTrigger === 'card-played'
@@ -1736,7 +1727,7 @@ function detailCore(card: CombatCard, sourceCard?: Card): DetailCore {
     const freeLine = `◇ FREE (no die): ${free}.`;
     switch (c.kind) {
         case 'dot': {
-            // Event DoTs (poison=card-played, bleed=damage-instance) tick on a
+            // Event DoTs (poison=card-played) tick on a
             // game event, never at the round boundary, so they print "PER TICK
             // / TRIGGER / DURATION" and describe the real trigger, not the
             // round-clock "PER TURN / TURNS / TOTAL" table.
@@ -1888,7 +1879,7 @@ export function armedValue(face: CombatCardFaceVM): number | null {
 const KEYWORD_FAMILY: Record<string, StatFamily> = {
     DEAL: 'body',
     GUARD: 'mind', HEAL: 'mind',
-    BLEED: 'heart', VULNERABLE: 'heart', LEECH: 'heart',
+    VULNERABLE: 'heart', LEECH: 'heart',
     RADIANCE: 'heart', MERCY: 'heart',
 };
 

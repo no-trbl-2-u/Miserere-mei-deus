@@ -1,7 +1,7 @@
 /**
  * Hermetic E2E — `projectCombatOutcome`, the consolidated status kill-path
  * readout (pending DoT, "lethal in N rounds", and hand finisher readiness).
- * Bleed decays 1 intensity per tick and the projection models it. Covers the
+ * The projection models poison's ramp. Covers the
  * no-finisher case and the pending-DoT / heal-aware readouts. Seeded RNG only;
  * no disk / network / TTY.
  */
@@ -47,46 +47,36 @@ describe('projectCombatOutcome — the consolidated status kill-path readout', (
         expect(projection.isLethalInFlight).toBe(false);
     });
 
-    it('a decaying bleed that outpaces a low-HP foe is lethal in N rounds', () => {
-        // Bleed: 3/stack, decays 1 intensity per tick, on the
-        // damage-instance clock (2 expected ticks/round). i3 → ticks
-        // 9, 6, 3 — all pending, decay-aware (NOT 9 × ticks).
-        const enemy = makeEnemy(15, [ae('debuff_bleed', 3, 5)]);
+    it('a ramping poison that outpaces a low-HP foe is lethal in N rounds', () => {
+        const enemy = makeEnemy(15, [ae('debuff_poison', 3, 5)]);
         const state = initializeCombatEncounter(makePlayer([]), enemy, undefined, 7);
         const projection = projectCombatOutcome(state);
 
         expect(projection.pendingDot).toBe(getPendingDotTotal(state.enemy, state.round).total);
-        expect(projection.pendingDot).toBe(18); // 9 + 6 + 3
-        // 2 expected ticks in round 1: 9 + 6 = 15 >= 15 -> lethal on round 1.
-        expect(projection.roundsToKill).toBe(1);
+        expect(projection.pendingDot).toBe(84);
+        expect(projection.roundsToKill).toBe(2);
         expect(projection.isLethalInFlight).toBe(true);
     });
 
     it('a DoT that never outpaces a high-HP foe over its remaining duration is not lethal', () => {
-        // v3 bleed i1 d2: decays out after ONE tick of 3.
-        const enemy = makeEnemy(300, [ae('debuff_bleed', 1, 2)]);
+        const enemy = makeEnemy(300, [ae('debuff_poison', 1, 2)]);
         const state = initializeCombatEncounter(makePlayer([]), enemy, undefined, 7);
         const projection = projectCombatOutcome(state);
 
-        expect(projection.pendingDot).toBe(3);
+        expect(projection.pendingDot).toBe(8);
         expect(projection.roundsToKill).toBeNull();
         expect(projection.isLethalInFlight).toBe(false);
     });
 
-    it('combo\'d poison+bleed (ramp + Hemorrhage amplification) stays consistent with getPendingDotTotal and crosses a low-HP foe', () => {
-        const enemyEffects = [ae('debuff_poison', 2, 4), ae('debuff_bleed', 1, 4)];
+    it('poison and mark stay consistent with getPendingDotTotal and cross a low-HP foe', () => {
+        const enemyEffects = [ae('debuff_poison', 2, 4), ae('debuff_mark', 1, 4)];
         const enemy = makeEnemy(25, enemyEffects);
         const state = initializeCombatEncounter(makePlayer([]), enemy, undefined, 7);
         const projection = projectCombatOutcome(state);
 
-        // Clock fuel: poison
-        // ramps + Hemorrhage on the card-played clock — per-round dprs
-        // 6,6,9,9 × 2 expected ticks = 60; bleed i1 decays after one tick of
-        // 3. pending = 63.
-        expect(projection.pendingDot).toBe(63);
+        expect(projection.pendingDot).toBe(40);
         expect(projection.pendingDot).toBe(getPendingDotTotal(state.enemy, state.round).total);
-        // cumulative per round: 15, 27, ... — crosses 25 on round 2.
-        expect(projection.roundsToKill).toBe(2);
+        expect(projection.roundsToKill).toBe(3);
         expect(projection.isLethalInFlight).toBe(true);
     });
 });

@@ -27,7 +27,6 @@ describe('statusGlyphs — classification', () => {
 describe('statusGlyphs — resolution', () => {
     it('gives distinctive glyphs to named effects', () => {
         expect(effectGlyph({ id: 'debuff_poison', type: 'debuff', payload: { damageOverTime: {} } }).glyph).toBe('☠');
-        expect(effectGlyph({ id: 'debuff_bleed', type: 'debuff', payload: { damageOverTime: {} } }).glyph).toBe('🩸');
         expect(effectGlyph({ id: 'debuff_creeping_doom', type: 'debuff', payload: { damageOverTime: {} } }).glyph).toBe('🕸');
         expect(effectGlyph({ id: 'debuff_petrify', type: 'debuff', category: 'control', payload: { actionRestriction: { skipTurn: true } } }).glyph).toBe('🗿');
     });

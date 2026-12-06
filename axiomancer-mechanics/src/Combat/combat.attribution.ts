@@ -21,7 +21,7 @@ import type {
  *
  * WI-9 (2026-07-12): the old ledger PROJECTED a DoT's whole life
  * (damagePerRound × intensity × remainingDuration) at apply time. Post
- * trigger-migration a poison/bleed can sit its whole duration and tick zero, so
+ * trigger-migration a poison can sit its whole duration and tick zero, so
  * that projection credited HP the fight never contained — the defeat screen once
  * read "Straw Man's Jab — 27 dmg" while the enemy bar read 90/90. DoT is now
  * summed from emitted `dot-tick` events; this function only records the link.

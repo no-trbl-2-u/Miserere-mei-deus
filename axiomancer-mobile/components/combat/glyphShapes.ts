@@ -1,7 +1,7 @@
 /**
  * Card-face FREE-glyph SILHOUETTES: the giant
  * top-left glyph must read as the SHAPE of the effect it causes — a flame for
- * BURN, droplets for BLEED — not an abstract rune.
+ * BURN — not an abstract rune.
  *
  * Pure + dependency-free (like `statusGlyphs`): a keyword → SVG path table the
  * renderers draw at any size (24×24 viewBox, single filled path; `evenodd`
@@ -22,7 +22,6 @@ export interface GlyphShape {
 }
 
 // ── The silhouettes (24×24) ──────────────────────────────────────────────────
-const DROPS: GlyphShape = { d: 'M6 4 C4 9 4 12 6 13 C8 12 8 9 6 4Z M12 8 C10 13 10 16 12 17 C14 16 14 13 12 8Z M18 4 C16 9 16 12 18 13 C20 12 20 9 18 4Z' };
 const SHIELD: GlyphShape = { d: 'M12 2 L21 5 V12 C21 17 17 21 12 22 C7 21 3 17 3 12 V5 Z' };
 // VULNERABLE — the shield, split by a crack: the foe's guard is open.
 const CRACKED_SHIELD: GlyphShape = { d: 'M12 2 L21 5 V12 C21 17 17 21 12 22 C7 21 3 17 3 12 V5 Z M12.6 4.2 L10 9.5 L13.4 11.4 L10.4 19.6 L11.6 19.8 L15.4 10.8 L12 9 L14 4.4 Z', evenodd: true };
@@ -66,7 +65,6 @@ const DOVE: GlyphShape = { d: 'M21 5 C18 5 16 6.5 15 8 C14 6 12 4.5 9 4 C10 6 10
 /** UPPERCASE face keyword → silhouette, for the keys a live face can produce. */
 export const GLYPH_SHAPES: Record<string, GlyphShape> = {
     // ── afflictions ──
-    BLEED: DROPS,
     VULNERABLE: CRACKED_SHIELD,
     // ── currencies / verbs ──
     DEAL: SWORD,

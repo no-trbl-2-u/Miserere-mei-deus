@@ -107,13 +107,13 @@ describe('the event names the hit, and what stopped part of it', () => {
         expect(selfHits(r.events)[0]).toMatchObject({ amount: full - 1, blocked: 1 });
     });
 
-    it('blocked counts the parry, GUARD and BARRIER together', () => {
+    it('blocked counts GUARD and BARRIER together', () => {
         const base = fight(ONE_HITTER);
         const full = firstHit(base);
-        expect(full).toBeGreaterThan(3);
-        const armed = { ...base, guard: 1, barrier: 1, riposte: { damage: 0, reduce: 1 } };
+        expect(full).toBeGreaterThan(2);
+        const armed = { ...base, guard: 1, barrier: 1 };
         const r = resolveThreatPhase(endTurn(armed).state, rng);
-        expect(selfHits(r.events)[0]).toMatchObject({ amount: full - 3, blocked: 3 });
+        expect(selfHits(r.events)[0]).toMatchObject({ amount: full - 2, blocked: 2 });
     });
 
     it('a fully blocked hit reports no hit at all', () => {

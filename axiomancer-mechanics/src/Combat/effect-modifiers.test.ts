@@ -9,7 +9,6 @@ import { ActiveEffect, Effect } from '../Effects/types';
 import { effectsLibrary } from '../Effects/effects.library';
 import {
     getActiveEffectModifiers,
-    getActiveDotTotal,
     canAct,
 } from './effect-modifiers';
 import {
@@ -55,29 +54,13 @@ const ae = (effectId: string, intensity = 1, remainingDuration = 3): ActiveEffec
 
 describe('getActiveEffectModifiers', () => {
     it('aggregates ROUND-CLOCK DoT damage — event clocks stay off the boundary', () => {
-        // WS3.3: poison/bleed ride event clocks — the round aggregator must
+        // WS3.3: poison rides an event clock — the round aggregator must
         // carry ZERO for them. Creeping Doom names no trigger: round start.
         const mods = getActiveEffectModifiers([
             ae('debuff_creeping_doom', 2),  // 1 × 2 = 2 at start
             ae('debuff_poison', 1),         // card-played clock → 0 here
-            ae('debuff_bleed',  1),         // damage-instance clock → 0 here
         ]);
         expect(mods.dotStart).toBe(2);
-    });
-
-    it('amplifies DoT live when an amplify_damage combo is present (Phase 156)', () => {
-        // poison (int 2) + bleed (int 1): combined intensity 3 ≥ 3 → Hemorrhage
-        // fires, ×1.5 on poison. WS3.3: both ride EVENT clocks now, so the
-        // amplified figure surfaces via `getActiveDotTotal` (the per-tick
-        // surface) — the round-boundary aggregate stays 0 for both phases.
-        const effects = [
-            ae('debuff_poison', 2),
-            ae('debuff_bleed',  1),
-        ];
-        const mods = getActiveEffectModifiers(effects);
-        expect(mods.dotStart).toBe(0);
-        // floor(2 × 2 × 1.5) = 6 (poison, Hemorrhage) + 3 × 1 = 3 (bleed).
-        expect(getActiveDotTotal(effects).total).toBe(9);
     });
 
     it('collects the skip-turn restriction', () => {
@@ -101,10 +84,10 @@ describe('canAct', () => {
 describe('round-clock DoT HP changes', () => {
     it('processDamageOverTime ticks the round-clock DoT (event clocks excluded)', () => {
         // Creeping Doom (dpr 1) rides the round clock; the event-clocked
-        // poison/bleed never tick at the boundary (WS3.3).
+        // poison never ticks at the boundary (WS3.3).
         const t = fixture([
             ae('debuff_creeping_doom', 2),
-            ae('debuff_poison'), ae('debuff_bleed'),
+            ae('debuff_poison'),
         ]);
         const before = t.health;
         const r = processDamageOverTime(t);
@@ -123,16 +106,13 @@ describe('processRoundStartEffects orchestrator', () => {
 });
 
 describe('processRoundEndEffects orchestrator', () => {
-    it('ticks duration only; event-clocked BLEED stays off the boundary (WS3.3)', () => {
-        // BLEED rides the damage-instance clock: it neither ticks nor decays
-        // at round end (its per-tick decay is exercised via `fireDotTrigger`);
-        // its CALENDAR still counts down.
-        const t = { ...fixture([ae('debuff_bleed', 2, 2)]), health: 20 };
+    it('ticks duration only; event-clocked poison stays off the boundary (WS3.3)', () => {
+        const t = { ...fixture([ae('debuff_poison', 2, 2)]), health: 20 };
         const r = processRoundEndEffects(t);
         expect(r.target.health).toBe(20);
-        const bleed = r.target.effects.find(e => e.effectId === 'debuff_bleed')!;
-        expect(bleed.intensity).toBe(2); // no round-end tick → no decay
-        expect(bleed.remainingDuration).toBe(1);
+        const poison = r.target.effects.find(e => e.effectId === 'debuff_poison')!;
+        expect(poison.intensity).toBe(2);
+        expect(poison.remainingDuration).toBe(1);
     });
 });
 
