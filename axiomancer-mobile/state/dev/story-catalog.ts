@@ -50,18 +50,11 @@ const allMapDefs = () =>
         Object.values(MAP_REGISTRY[c]).filter((d): d is NonNullable<typeof d> => Boolean(d)),
     );
 
-/** Resolve an NPC's tree: `dialogueTree` first, else the root of `dialogue`. */
-const treeOf = (npc: NPC): DialogueTree | null => {
-    if (npc.dialogueTree) return npc.dialogueTree;
-    const map = npc.dialogue as unknown as { rootId?: string; nodes?: DialogueTree['nodes'] } | undefined;
-    return map?.rootId && map.nodes ? { rootId: map.rootId, nodes: map.nodes } : null;
-};
-
 /** Every staged NPC that has a conversation, campaign order. */
 export function listNpcs(): readonly NpcChoice[] {
     return allMapDefs().flatMap((def) =>
         (def.npcs ?? []).flatMap((npc) => {
-            const tree = treeOf(npc);
+            const tree = npc.dialogueTree;
             return tree ? [{ key: `${def.name}/${slug(npc.name)}`, name: npc.name, map: def.name, tree }] : [];
         }),
     );

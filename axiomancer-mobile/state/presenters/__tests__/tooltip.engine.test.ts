@@ -315,7 +315,7 @@ describe('formatEffectStatEffect', () => {
     it('formats damage-over-time as "-N hp / round"', () => {
         expect(
             formatEffectStatEffect(
-                { damageOverTime: { damagePerRound: 3, damageType: 'body' } },
+                { damageOverTime: { damagePerRound: 3, accent: 'body' } },
                 'fallback',
             ),
         ).toBe('-3 hp / round');

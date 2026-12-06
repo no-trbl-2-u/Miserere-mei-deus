@@ -36,7 +36,7 @@ import { glyphShapeFor } from '@/components/combat/glyphShapes';
 const FX_EMBER_EFFECT: Effect = {
     id: 'fx_ember', name: 'Kindling Ember', description: 'Test effect: a round-clock DoT.',
     type: 'debuff', category: 'damage', duration: 3, stacking: 'intensity', tier: 1,
-    payload: { damageOverTime: { damagePerRound: 1, damageType: 'mind' } },
+    payload: { damageOverTime: { damagePerRound: 1, accent: 'mind' } },
 };
 const FX_EMBER: Card = {
     id: 'fx-ember',

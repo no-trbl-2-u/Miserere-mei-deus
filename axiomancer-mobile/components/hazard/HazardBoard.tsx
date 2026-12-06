@@ -120,6 +120,8 @@ export interface HazardBoardProps {
     resolveLabel?: string;
     /** The play area's foot line, naming the resolve button. Defaults to the live line. */
     resolveHint?: string;
+    /** One rules line under the foot hint (the puzzle board). */
+    rulesLine?: { id: string; text: string };
     /** Dice to replay the cast tumble on, by die id (the puzzle board's rerolls). The live board passes none. */
     dieRolls?: Readonly<Record<string, HazardDieRoll>>;
 }
@@ -141,6 +143,7 @@ export const HazardBoard = React.memo(function HazardBoard({
     onInspect,
     resolveLabel = HAZARD_RESOLVE_LABEL,
     resolveHint = HAZARD_RESOLVE_HINT,
+    rulesLine,
     dieRolls,
 }: HazardBoardProps) {
     const AXM = usePalette();
@@ -377,6 +380,7 @@ export const HazardBoard = React.memo(function HazardBoard({
                     </View>
                 )}
                 <Text style={styles.playHint}>{resolveHint}</Text>
+                {rulesLine ? <Text style={styles.playHint} testID={`hazard-board-${rulesLine.id}`}>{rulesLine.text}</Text> : null}
             </View>
 
             {/* hand dock + trash bin + PLAY button */}

@@ -106,7 +106,7 @@ all pure:
 
 | Function | What it does |
 |---|---|
-| `equipItem(character, item, { position }?)` | Weapon and armor replace in place. A relic with a `position` (0-2) is worn there, replacing what is there; with none it fills the first empty position, and with all three full it returns the same character unchanged. `replaceIndex` is the older name for `position`. |
+| `equipItem(character, item, { position }?)` | Weapon and armor replace in place. A relic with a `position` (0-2) is worn there, replacing what is there; with none it fills the first empty position, and with all three full it returns the same character unchanged. |
 | `moveRelic(character, from, to)` | Moves the relic at `from` to `to`, swapping when `to` is full; `from === to` (or an empty `from`) returns the same character. |
 | `unequipItem(character, slot, index?)` | Empties the slot (for a relic, the position at `index`, which becomes `null`; no other relic moves). A no-op on an empty slot. |
 | `getEquippedItems(loadout)` | Every worn piece, weapon then armor then relics. |

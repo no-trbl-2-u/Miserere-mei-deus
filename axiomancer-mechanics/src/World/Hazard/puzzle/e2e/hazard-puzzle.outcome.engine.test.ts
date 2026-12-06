@@ -78,7 +78,7 @@ describe('hazardPuzzleOutcome (A11)', () => {
     });
 
     it('always pays one modest consumable roll and no material, short or not', () => {
-        const roll = rollCacheReward({ playerLevel: 1, seed: 7, tier: 'modest' });
+        const roll = rollCacheReward({ seed: 7, tier: 'modest' });
         for (const p of [0, 0.5, 1]) {
             const o = outcome('safe', p);
             expect(o.items).toEqual(roll);

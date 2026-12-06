@@ -13,7 +13,7 @@ import type {
 } from '../types';
 import type { QuestName } from '../../World/quest.library';
 
-const VOW_OF_SALT = 'Vow of Salt' as QuestName;
+const VOW_OF_SALT: QuestName = 'Vow of Salt';
 
 const emptyCtx: DialogueContext = {
     activeQuests: new Set(),

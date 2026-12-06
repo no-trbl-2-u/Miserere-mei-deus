@@ -53,7 +53,7 @@ export interface OfferItemRewardOptions {
     /** Flags stamped onto `GameState.flags` when the entry commits. */
     settleFlags?: readonly string[];
     /** Relic position EQUIP should displace when the row is full. */
-    replaceIndex?: number;
+    position?: number;
     /**
      * Queue items that do NOT pass the reward-screen predicate as well.
      * Default `false`: the predicate partitions them out and the caller keeps its existing inline grant for them.
@@ -132,7 +132,7 @@ export function offerItemRewardAction(
         item,
         source: options.source ?? null,
         settleFlags: options.settleFlags ?? [],
-        ...(options.replaceIndex === undefined ? {} : { replaceIndex: options.replaceIndex }),
+        ...(options.position === undefined ? {} : { position: options.position }),
         ...(options.carried ? { carried: true } : {}),
         ...(options.logFrom ? { logFrom: options.logFrom } : {}),
     }));
@@ -198,7 +198,7 @@ export function commitItemRewardAction(
         : state.player;
     const result = grantItem(holder, head.item, {
         equip,
-        ...(head.replaceIndex === undefined ? {} : { replaceIndex: head.replaceIndex }),
+        ...(head.position === undefined ? {} : { position: head.position }),
     });
 
     const player = result.character;

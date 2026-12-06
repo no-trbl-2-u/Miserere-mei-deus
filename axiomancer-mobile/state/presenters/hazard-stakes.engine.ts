@@ -28,6 +28,7 @@ import {
     hazardPuzzleStakesGoalLine,
     hazardPuzzleStakesTimeLine,
 } from './hazard-puzzle.copy';
+import { HAZARD_RULES_CARD, type HazardRulesSlot } from './hazard-rules.copy';
 
 export interface HazardStakesLine {
     /** Stable key for tests and keys. */
@@ -49,6 +50,8 @@ export interface HazardStakesVM {
     goalLine: string | null;
     timeLine: string | null;
     lines: HazardStakesLine[];
+    /** The "how it plays" block (at most three lines); empty off the puzzle card. */
+    rulesLines: readonly HazardRulesSlot[];
     cta: string;
 }
 
@@ -119,6 +122,7 @@ export function selectHazardPuzzleStakes(
         goalLine: hazardPuzzleStakesGoalLine(goal),
         timeLine: hazardPuzzleStakesTimeLine(hazardPuzzleClockFor(layout, route)),
         lines,
+        rulesLines: HAZARD_RULES_CARD,
         cta: HAZARD_STAKES_CTA,
     };
 }
@@ -156,6 +160,7 @@ export function selectHazardStakes(
         goalLine: null,
         timeLine: null,
         lines,
+        rulesLines: [],
         cta: HAZARD_STAKES_CTA,
     };
 }

@@ -13,15 +13,10 @@ Defined in [`src/NPCs/types.ts`](../src/NPCs/types.ts).
 ```ts
 interface NPC {
     name: string;
-    dialogue?: DialogueMap;        // legacy flat map (Q9 back-compat)
     dialogueTree?: DialogueTree;   // preferred for new authoring
     description?: string;
     image?: Image;
     isShopkeeper?: boolean;        // marks the NPC as exposing a shop view
-}
-
-interface DialogueMap {
-    [key: string]: string | string[];
 }
 
 interface DialogueTree {
@@ -58,18 +53,11 @@ The alignment gate (`requiresAlignment`) and the `alignmentDelta` /
 `moralDelta` effects were removed 2026-09-27 (T6, D39). Choices that
 only an alignment gate hid are now always shown.
 
-`DialogueMap` is the original flat shape keyed by trigger / context (e.g.
-`"greeting"`, `"shop_open"`, `"quest_<id>_offer"`). Either a single line or an
-array of lines is allowed; an array is interpreted as a sequence to play in
-order. Retained for the existing NPC data — new content should author a
-`DialogueTree` instead so the quest / flag gates have something to
-grip.
-
 ## Public API (current)
 
 ```ts
 import type {
-    NPC, DialogueMap,
+    NPC,
     DialogueTree, DialogueNode, DialogueChoice, DialogueContext,
 } from 'axiomancer-mechanics';
 

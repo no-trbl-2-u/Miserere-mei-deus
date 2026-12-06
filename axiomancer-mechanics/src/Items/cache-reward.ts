@@ -5,7 +5,6 @@ import type { Item } from './types';
 export type CacheLootTier = 'modest' | 'rich';
 
 export interface RollCacheRewardOptions {
-    playerLevel: number;
     seed: number;
     tier: CacheLootTier;
     carrier?: EquipmentCarrier;
