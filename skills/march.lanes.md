@@ -298,8 +298,15 @@ gh pr checks "loop/<verb>-<slug>" --repo "$GH_REPO" --required --watch --fail-fa
   ## Verify
   - `<command>` -> <summary>
 
+  Retro: <clean | lesson:<slug>, footgun, needs-t:<slug>>
+
   Closes #<mirror issue>
   ```
+
+  The `Retro:` line is for a PR that closes no chunk (iterate,
+  critique, review-fix); a chunk's close carries `retro:` in its
+  pending file instead. `pr-review.yml` runs `scripts/pr-retro.mjs`
+  and fails a `loop:pr` or `plot` PR with neither.
 
   `## Acceptance` lists the brief's IDs the PR closes; drop the
   section for a fix with no brief. **Each ticked line names its

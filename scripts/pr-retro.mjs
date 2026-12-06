@@ -1,0 +1,126 @@
+#!/usr/bin/env node
+// scripts/pr-retro.mjs: a loop or plot PR that closes no chunk says how its Retro went (spec 203, RT1c).
+//
+// A chunk's pending close carries `retro:` and plan-check enforces it (scripts/plan/retro-local.mjs). The PRs that close
+// no chunk (iterate, critique, plot, review-fix) have no pending close to carry it, so their body carries a `Retro:` line
+// with the same values (`clean`, or `lesson:<slug>`, `footgun`, `needs-t:<slug>`). This step reads that line on every
+// `loop:pr` and `plot` PR created on or after `retroFrom`; a PR that closes a chunk passes (plan-check holds its close to
+// `retro:`), and so do a `nexus-sync` PR and one that only adds telemetry.
+//
+//   node scripts/pr-retro.mjs --pr <n> [--head <sha>]      # the pr-review.yml step
+//   node scripts/pr-retro.mjs --body-file <path>           # check a body before opening the PR
+//   node scripts/pr-retro.mjs --dry-run [--count 20]       # which of the last merged PRs would have failed
+//
+// The decision (`decideRetro`) is pure; only `main` reads git and GitHub.
+
+import { execFileSync } from 'node:child_process'
+import { appendFileSync, readFileSync } from 'node:fs'
+import { dirname, resolve } from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+import { RETRO_FROM, retroError } from './plan/retro-local.mjs'
+import { SYNC_HEAD, SYNC_LABEL, SYNC_TITLE } from './pr-policy.mjs'
+
+/** The first `Retro:` line of a PR body, its value trimmed, or null. */
+export function retroLine(body) {
+  const m = /^[ \t]*(?:[-*][ \t]+)?\**Retro:\**[ \t]*(.*?)[ \t]*$/im.exec(String(body ?? '').replace(/\r\n/g, '\n'))
+  return m ? m[1].replace(/^`|`$/g, '').trim() : null
+}
+
+const isPendingClose = (path) => /^plan\/pending\/[^/]+\.md$/.test(path) && !/\/README\.md$/.test(path)
+
+/**
+ * Whether a PR must carry a `Retro:` line, and whether it does.
+ *
+ * @param {{ title?: string, labels?: string[], head?: string, body?: string, created?: string, files: string[], closes?: boolean }} pr
+ *   `created` is the day the PR was opened (YYYY-MM-DD); `files` its changed paths; `closes` whether one of its pending
+ *   files closes a chunk (main reads them at the head).
+ * @returns {{ state: 'pass'|'fail'|'exempt', why: string }}
+ */
+export function decideRetro(pr) {
+  const labels = pr.labels ?? []
+  const title = pr.title ?? ''
+  const plot = labels.includes('plot') || /^plot\b/i.test(title)
+  if (!labels.includes('loop:pr') && !plot) return { state: 'exempt', why: 'not a loop:pr or plot PR' }
+  if (labels.includes(SYNC_LABEL) || SYNC_HEAD.test(pr.head ?? '') || SYNC_TITLE.test(title)) return { state: 'exempt', why: 'a nexus-sync PR' }
+  if (pr.files.length && pr.files.every((f) => f.startsWith('telemetry/'))) return { state: 'exempt', why: 'only telemetry changes' }
+  if ((pr.created ?? '9999-12-31') < RETRO_FROM) return { state: 'exempt', why: `opened before ${RETRO_FROM}` }
+  if (pr.closes) return { state: 'pass', why: 'closes a chunk: its pending close carries retro: (plan-check)' }
+  const value = retroLine(pr.body)
+  if (value === null) return { state: 'fail', why: 'closes no chunk and its body has no "Retro:" line (Retro: clean, or lesson:<slug>, footgun, needs-t:<slug>)' }
+  const bad = retroError(value)
+  if (bad) return { state: 'fail', why: `its "Retro:" line ${bad}` }
+  return { state: 'pass', why: `Retro: ${value}` }
+}
+
+/** Whether any added pending file in `files` is a chunk close, given `read(path)` for its text at the head. */
+export function closesChunk(files, read) {
+  return files.filter(isPendingClose).some((f) => /^close:[ \t]*\S/m.test(read(f) ?? ''))
+}
+
+// --- I/O ----------------------------------------------------------------------
+
+const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const repo = () => process.env.GH_REPO || 'no-trbl-2-u/Miserere-mei-deus'
+
+function arg(name) {
+  const i = process.argv.indexOf(name)
+  return i > 0 ? process.argv[i + 1] : undefined
+}
+
+function gh(args) {
+  return execFileSync('gh', args, { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024 })
+}
+
+function report(text) {
+  console.log(text)
+  if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${text}\n\n`)
+}
+
+function liveDecision(pr, head) {
+  const meta = JSON.parse(gh(['pr', 'view', String(pr), '--repo', repo(), '--json', 'title,labels,body,createdAt,headRefName']))
+  const files = JSON.parse(gh(['api', '--paginate', `repos/${repo()}/pulls/${pr}/files?per_page=100`, '--jq', '[.[].filename]']).replace(/\]\s*\[/g, ','))
+  const read = (f) => {
+    try {
+      return execFileSync('git', ['show', `${head}:${f}`], { cwd: ROOT, encoding: 'utf8' })
+    } catch {
+      return null
+    }
+  }
+  return decideRetro({ title: meta.title, labels: meta.labels.map((l) => l.name), head: meta.headRefName, body: meta.body, created: meta.createdAt.slice(0, 10), files, closes: closesChunk(files, read) })
+}
+
+function dryRun(count) {
+  const rows = JSON.parse(gh(['api', `repos/${repo()}/pulls?state=closed&per_page=100`, '--jq', '[.[] | select(.merged_at != null) | {n: .number, title, body, labels: [.labels[].name], head: .head.ref, created: .created_at[0:10]}]']))
+  const picked = rows.filter((r) => r.labels.includes('loop:pr') || r.labels.includes('plot') || /^plot\b/i.test(r.title)).slice(0, count)
+  const out = []
+  for (const r of picked) {
+    const files = JSON.parse(gh(['api', '--paginate', `repos/${repo()}/pulls/${r.n}/files?per_page=100`, '--jq', '[.[].filename]']).replace(/\]\s*\[/g, ','))
+    const closes = files.some(isPendingClose) // the close's text is gone from the head by now; any pending file stands in
+    const d = decideRetro({ ...r, files, closes, created: RETRO_FROM })
+    out.push(`#${r.n} ${d.state}: ${r.title.slice(0, 60)} (${d.why})`)
+  }
+  const failing = out.filter((l) => / fail: /.test(l)).length
+  report(`pr-retro dry run over ${picked.length} merged loop:pr and plot PRs, judged as if opened on ${RETRO_FROM}: ${failing} would fail\n${out.join('\n')}`)
+}
+
+function main() {
+  const pr = arg('--pr')
+  const bodyFile = arg('--body-file')
+  if (process.argv.includes('--dry-run')) return dryRun(Number(arg('--count') ?? 20))
+  if (bodyFile) {
+    const value = retroLine(readFileSync(bodyFile, 'utf8'))
+    const bad = value === null ? 'has no "Retro:" line' : retroError(value)
+    report(bad ? `pr-retro: the body ${bad}` : `pr-retro: Retro: ${value}`)
+    process.exit(bad ? 1 : 0)
+  }
+  if (!pr) {
+    console.error('usage: pr-retro.mjs --pr <n> [--head <sha>] | --body-file <path> | --dry-run [--count N]')
+    process.exit(2)
+  }
+  const d = liveDecision(pr, arg('--head') ?? 'HEAD')
+  report(`pr-retro: ${d.state}: ${d.why}`)
+  if (d.state === 'fail') process.exit(1)
+}
+
+if (process.argv[1] && resolve(process.argv[1]) === fileURLToPath(import.meta.url)) main()
