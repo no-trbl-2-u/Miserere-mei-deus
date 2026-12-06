@@ -58,6 +58,13 @@
 
 ## Pending
 
+### [ ] [tests] `reports.test.ts:257`: A3 test and the NULL-fixture test (line 312) are `could-not-fail` under parent-tests: the PR… (PR #1860 review, 2026-12-06)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1860 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1860#issuecomment-7463304778). `backend/test/reports.test.ts:257`: [tests] A3 test and the NULL-fixture test (line 312) are `could-not-fail` under parent-tests: the PR changes no product code, so they pass at the merge base. The mutation runs in the PR body are the only evidence they can fail.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `equipment-loadout.engine.test.ts:73`: Could-not-fail: passes on the merge base (parent-tests), since the `replaceIndex` removal already… (PR #1853 review, 2026-12-06)
 - category: finding
 - impact: 5
