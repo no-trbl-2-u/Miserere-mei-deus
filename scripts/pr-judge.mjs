@@ -68,19 +68,45 @@ export function splitCommand(text) {
   return argv
 }
 
+/** The package directories a command proof may name with an `in <dir>` suffix. */
+export const PACKAGE_DIRS = Object.freeze(['backend', 'axiomancer-mobile', 'axiomancer-mechanics'])
+
+/**
+ * The directory an acceptance line says a command runs in: the text right
+ * after the backticked command, as "in backend" or "in `backend/`". A known
+ * package directory is `dir`; a backticked or slashed or hyphenated name
+ * that is not one is `unknownDir`; any other word ("in CI") names none.
+ *
+ * @param {string} text the acceptance line.
+ * @param {string} command the backticked command, without its backticks.
+ * @returns {{ dir?: string, unknownDir?: string }} the directory named, if any.
+ * @example commandDir('`npx vitest run a.test.ts` in backend', 'npx vitest run a.test.ts') // { dir: 'backend' }
+ */
+export function commandDir(text, command) {
+  const at = text.indexOf(`\`${command}\``)
+  if (at < 0) return {}
+  const m = /^\s+in\s+(`?)([\w./-]+?)\/?\1(?![\w-])/.exec(text.slice(at + command.length + 2))
+  if (!m) return {}
+  if (PACKAGE_DIRS.includes(m[2])) return { dir: m[2] }
+  return m[1] || /[/-]/.test(m[2]) ? { unknownDir: m[2] } : {}
+}
+
 /**
  * How one proof runs: a test file on its runner, a command as written.
  * A shot, or a file no runner owns, is listed and not run; a command with
  * shell syntax cannot run and fails.
  *
- * @param {{ kind: 'file'|'command', value: string }} proof a proof the acceptance step resolved.
+ * @param {{ kind: 'file'|'command', value: string, dir?: string, unknownDir?: string }} proof a proof the acceptance step resolved; a command's `dir` is the package it runs from.
  * @returns {{ key: string, label: string, argv?: string[], cwd?: string, skip?: string, error?: string }} the invocation.
  */
 export function proofInvocation(proof) {
   if (proof.kind === 'command') {
+    if (proof.unknownDir) return { key: `cmd:${proof.unknownDir}:${proof.value}`, label: proof.value, error: `names an unknown directory \`${proof.unknownDir}\`; known: ${PACKAGE_DIRS.join(', ')}` }
     const argv = splitCommand(proof.value)
-    if (!argv) return { key: `cmd:${proof.value}`, label: proof.value, error: 'uses shell syntax; the judge runs one command with no shell' }
-    return { key: `cmd:${proof.value}`, label: proof.value, argv, cwd: '' }
+    const cwd = proof.dir ?? ''
+    const key = `cmd:${cwd}:${proof.value}`
+    if (!argv) return { key, label: proof.value, error: 'uses shell syntax; the judge runs one command with no shell' }
+    return { key, label: cwd ? `${proof.value} (in ${cwd})` : proof.value, argv, cwd }
   }
   const file = proof.value
   const r = runnerFor(file)
@@ -110,7 +136,7 @@ export function planJudge(body, headFiles) {
   const lines = parseAcceptance(body).map((l) => {
     const c = checkLine(l, headFiles)
     const proofs = c.status === 'proven'
-      ? [...c.files.map((value) => ({ kind: 'file', value })), ...c.commands.map((value) => ({ kind: 'command', value }))].map(proofInvocation)
+      ? [...c.files.map((value) => ({ kind: 'file', value })), ...c.commands.map((value) => ({ kind: 'command', value, ...commandDir(c.text, value) }))].map(proofInvocation)
       : []
     for (const p of proofs) if (p.argv && !runs.has(p.key)) runs.set(p.key, p)
     return { id: c.id, status: c.status, reason: c.reason, proofs }

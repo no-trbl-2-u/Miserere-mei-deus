@@ -131,3 +131,27 @@ test('pr-review.yml runs the judge on the head and verify-gate fails when it doe
   assert.match(gate, /^ {4}if: always\(\) && github\.event\.pull_request\.head\.repo\.full_name == github\.repository$/m)
   assert.match(gate, /if: needs\.judge\.result != 'success'/)
 })
+
+test('a backend test file runs on vitest from backend/ (A1)', () => {
+  const inv = proofInvocation({ kind: 'file', value: 'backend/test/reports.test.ts' })
+  assert.deepEqual([inv.cwd, inv.argv], ['backend', ['npx', '--no-install', 'vitest', 'run', 'test/reports.test.ts']])
+  const plan = planJudge(body('- [x] A1 pinned by `reports.test.ts`'), ['backend/test/reports.test.ts'])
+  assert.deepEqual(plan.runs.map((r) => r.cwd), ['backend'])
+})
+
+test('a command proof with an "in <dir>" suffix runs from that directory (A2)', () => {
+  const plan = planJudge(body('- [x] A1 the report holds, `npx vitest run test/reports.test.ts` in backend'), HEAD)
+  assert.equal(plan.runs.length, 1)
+  assert.deepEqual([plan.runs[0].cwd, plan.runs[0].argv], ['backend', ['npx', 'vitest', 'run', 'test/reports.test.ts']])
+  const mobile = planJudge(body('- [x] A1 holds: `npx jest a` in axiomancer-mobile'), HEAD)
+  assert.equal(mobile.runs[0].cwd, 'axiomancer-mobile')
+  assert.equal(planJudge(body('- [x] A1 holds `npm test`'), HEAD).runs[0].cwd, '')
+  assert.equal(planJudge(body('- [x] A1 holds `npm test` in CI'), HEAD).runs[0].cwd, '')
+})
+
+test('a command proof naming an unknown directory is an error line, not a root run (A2)', () => {
+  const plan = planJudge(body('- [x] A1 holds `npm test` in `nowhere/`'), HEAD)
+  assert.equal(plan.runs.length, 0)
+  assert.match(plan.lines[0].proofs[0].error, /unknown directory `nowhere`/)
+  assert.equal(decideJudge(plan, {}).lines[0].verdict, 'fail')
+})
