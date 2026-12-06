@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url'
 import { lintTree, treeVerdict } from './pr-merge.mjs'
 import { mergeAudit } from './audit-merge.mjs'
 import { lintQueue } from './check-plan-queues.mjs'
-import { driverCommand, MERGE_DRIVERS, mergeMain, unionMerge, updateBranch } from './pr-resolve.mjs'
+import { decideRefresh, driverCommand, MERGE_DRIVERS, mergeMain, unionMerge, updateBranch } from './pr-resolve.mjs'
 import { reportSettle, settleMain } from './pr-settle.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -629,4 +629,51 @@ test('AUDIT: audit-merge.mjs is pipeline code, held for T like pr-resolve.mjs th
   assert.match(read(ROOT, 'scripts/pr-resolve.mjs'), /^import \{ mergeAudit \} from '\.\/audit-merge\.mjs'$/m)
   assert.ok(PIPELINE_PATHS.includes('scripts/pr-resolve.mjs'))
   assert.ok(PIPELINE_PATHS.includes('scripts/audit-merge.mjs'))
+})
+
+// --- decideRefresh (phase CG1b, spec 195 A3) ---------------------------------
+
+const refreshPr = (over = {}) => ({
+  labels: ['loop:pr'], mergeable: 'MERGEABLE', behind: true,
+  headChecks: { 'verify-root': 'failure', judge: 'success' },
+  mainChecks: { 'verify-root': 'success', judge: 'success' },
+  ...over,
+})
+
+test('decideRefresh: a loop PR behind main, red on a check green on main, is refreshed', () => {
+  const d = decideRefresh(refreshPr())
+  assert.deepEqual(d, { refresh: true, reason: 'refresh', checks: ['verify-root'] })
+  for (const c of ['verify-gate', 'judge']) {
+    assert.equal(decideRefresh(refreshPr({ headChecks: { [c]: 'failure' }, mainChecks: { [c]: 'success' } })).refresh, true, c)
+  }
+  assert.equal(decideRefresh(refreshPr({ headChecks: { 'verify-gate': 'timed_out' }, mainChecks: { 'verify-gate': 'success' } })).refresh, true)
+})
+
+test('decideRefresh: skips a plot PR, a conflicting PR, and a PR already refreshed for this main head', () => {
+  assert.equal(decideRefresh(refreshPr({ labels: ['plot'] })).reason, 'plot')
+  assert.equal(decideRefresh(refreshPr({ labels: ['loop:pr', 'plot'] })).refresh, false)
+  assert.equal(decideRefresh(refreshPr({ mergeable: 'CONFLICTING' })).reason, 'conflict')
+  // refreshed for this main head = the head already contains it, so it is not behind
+  assert.equal(decideRefresh(refreshPr({ behind: false })).reason, 'current')
+})
+
+test('decideRefresh: skips a PR not red, red on its own change, or red on a check main does not have green', () => {
+  assert.equal(decideRefresh(refreshPr({ headChecks: { 'verify-root': 'success' } })).reason, 'not-red')
+  assert.equal(decideRefresh(refreshPr({ headChecks: { 'verify-root': null } })).reason, 'not-red')
+  assert.equal(decideRefresh(refreshPr({ mainChecks: { 'verify-root': 'failure' } })).reason, 'red-on-main')
+  assert.equal(decideRefresh(refreshPr({ mainChecks: {} })).reason, 'red-on-main')
+  assert.equal(decideRefresh(refreshPr({ headChecks: { 'verify-mechanics': 'failure' }, mainChecks: { 'verify-mechanics': 'success' } })).reason, 'not-red')
+  assert.equal(decideRefresh(refreshPr({ labels: [] })).reason, 'not-loop')
+})
+
+test('decideRefresh: the 2026-12-04 PR set picks #1806 and #1807 and skips the plot PRs', () => {
+  const red = { 'verify-root': 'failure' }
+  const set = [
+    { n: 1794, pr: refreshPr({ labels: ['plot'], headChecks: red }) },
+    { n: 1805, pr: refreshPr({ behind: false, headChecks: { 'verify-gate': 'failure' } }) },
+    { n: 1806, pr: refreshPr({ headChecks: red }) },
+    { n: 1807, pr: refreshPr({ headChecks: red }) },
+    { n: 1808, pr: refreshPr({ behind: false, headChecks: { judge: 'failure' } }) },
+  ]
+  assert.deepEqual(set.filter((x) => decideRefresh(x.pr).refresh).map((x) => x.n), [1806, 1807])
 })
