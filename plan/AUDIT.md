@@ -58,6 +58,13 @@
 
 ## Pending
 
+### [ ] [process] `state-fixture.builder.ts:107`: `sceneSeen` is true only when `getNodeScene` exists, so a fixture placed on a scene-less fight node… (PR #1837 review, 2026-12-06)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1837 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1837#issuecomment-7459909232). `axiomancer-mechanics/src/Game/fixtures/state-fixture.builder.ts:107`: [control] `sceneSeen` is true only when `getNodeScene` exists, so a fixture placed on a scene-less fight node is not marked seen. Once an arrival line is approved, `resolveMapEvent` plays the arrival card before the staged fight. Latent today: every line is a `[content]` placeholder.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [tests] `claude-shim.test.mjs:59`: The fake-mode test is titled "with no model call" but never asserts the real CLI was not run (the… (PR #1806 review, 2026-12-06) — closed 2026-12-06
 - category: tests
 - impact: 5
