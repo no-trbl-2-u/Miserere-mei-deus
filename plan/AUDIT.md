@@ -404,6 +404,7 @@
 - detail: NX1e moved `/next`'s close and `/plot`'s rows onto `plan/pending/` files in the PR, settled on main by the merge job (`scripts/pr-settle.mjs`). The bookkeeping commits of `skills/critique.md`, `triage.md`, `expand.md`, `oversight.md`, `consolidate.md`, `digest.md` and `iterate.lanes.md`'s plan-only fix still `git push origin main` (D84). Each as a `loop:pr` PR would count toward the cap of 5 (D85) and wait on the review, so the move needs its own call: a `review:plan-only` PR outside the cap, or a batched bookkeeping PR. AGENTS.md rule 1 names the gap.
 - decided (T, via /oversight 2026-11-25): each queue-only commit lands as a `review:plan-only` PR that does not count toward the cap of 5 (D85); not a batched bookkeeping PR, not a D119 exception.
 - next (`/iterate`): move those verbs onto `scripts/loop-land.mjs` (or the pending files where they edit `plan/README.md` or a spec) in that shape, and keep the plan-only PR outside the cap count.
+- plotted: QV1a, QV1b in spec 197 (2026-12-06, T triage)
 
 ### [content] Card-rules fence: 5 atlas words pinned under the carrier rule or the admission bar (Phase CS1, 2026-10-13)
 - category: content
@@ -636,6 +637,7 @@
 - ease: 5
 - detail: The feature map marks blacksmith, rest, village, dialogue and labyrinth reachable because every shell gate (BlacksmithGate, RestGate, EventGate, LabyrinthGate) is mounted at the root layout, so each route gets a flow edge from every other. The FM1d drive reaches all five only through a dev seam or a state fixture: the Act 1 walk does not pass a rest or anvil node, Act 1 stages no NPC and no shop (R7e, the STORY dev section lists 0 NPCs), and the labyrinth is late-game. The map's `reachable` is therefore "a gate exists", not "a player gets there". A finer reachability (node kinds on the start maps, staged events) would make the flag honest; until then the drive report marks these routes "dev seam or state fixture only".
 - 2026-11-22: left open. The honest flag needs data the map builder does not read today (node kinds on the start maps and staged events, in `axiomancer-mechanics`), and the shell-gate test (`isShellGateEdge`) lives in `feature-map-render.mjs`, not in `feature-map.evidence.mjs` `reachability`. Flipping gate-only routes to `reachable: false` would change the committed map, the render and the drive report together, and would mark routes a player does reach (by gate) as unreachable. Not a modest change; wants a spec that says what `reachable` means (a gate exists, or a play path exists) before code.
+- plotted: FM3a, FM3b in spec 201 (2026-12-06, T triage). Re-verified on main: rest, village and blacksmith now have play paths (Chapter 1 nodes; `e2e:act1-walk` plays them); dialogue (no NPC staged) and labyrinth (sealed, D54) have none.
 
 ## Done
 
