@@ -28,77 +28,22 @@ import Animated, {
 import type {
     HazardCardVM,
     HazardDieRoll,
-    HazardDieVM,
     HazardViewModel,
 } from '@/state/presenters/hazard.engine';
 import { hazardStagedValueLabel } from '@/state/presenters/hazard.engine';
-import { HAZARD_TUNING } from '@mechanics';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
 import { HazardCard } from './HazardCard';
-import { ApplyButton, PlayButton, TrayDie } from './HazardControls';
+import { ApplyButton, PlayButton } from './HazardControls';
+import { HazardHeader } from './HazardHeader';
 import { LiveMeter } from './HazardMeters';
-import { Cracks, LedgerMark, TrashGlyph } from './glyphs';
-import { HZ, routeAccent } from './palette';
+import { HazardTray, HazardTrashBin } from './HazardTray';
+import { HZ } from './palette';
+import { dieFits, handFan, measureRect, rectContains } from './hazardDrop';
+import type { DragController, DragPayload } from './hazardDrop';
 
-// ---------------------------------------------------------------------------
-// Drag plumbing
-// ---------------------------------------------------------------------------
-
-export type DragPayload =
-    | { type: 'card'; from: 'hand' | 'play'; uid: string; card: HazardCardVM }
-    | { type: 'die'; dieId: string; die: HazardDieVM };
-
-export interface DragController {
-    /** Begin tracking a drag; the screen renders the ghost. */
-    begin: (payload: DragPayload, x: number, y: number) => void;
-    move: (x: number, y: number) => void;
-    /** End the drag at (x, y); the board's drop logic runs. */
-    end: (x: number, y: number) => void;
-    /** Currently dragged payload (React state from the screen). */
-    active: DragPayload | null;
-}
-
-interface Rect {
-    x: number;
-    y: number;
-    width: number;
-    height: number;
-}
-
-function rectContains(rect: Rect | null, x: number, y: number, pad = 0): boolean {
-    if (!rect) return false;
-    return (
-        x >= rect.x - pad &&
-        x <= rect.x + rect.width + pad &&
-        y >= rect.y - pad &&
-        y <= rect.y + rect.height + pad
-    );
-}
-
-/** A die of colour `dieKind` can power `card` when the die is the wild gold
- *  die or matches the card's colour. Mirrors `dieCanPowerCard` in the engine. */
-function dieFits(dieKind: HazardDieVM['kind'], card: HazardCardVM): boolean {
-    return dieKind === 'gold' || dieKind === card.kind;
-}
-
-type MeasurableRef = React.RefObject<View | null>;
-
-function measureRect(ref: MeasurableRef): Promise<Rect | null> {
-    return new Promise((resolve) => {
-        const node = ref.current;
-        if (!node) {
-            resolve(null);
-            return;
-        }
-        // `measure`'s page coords share the root-view origin with the gesture's
-        // absoluteX/Y. `measureInWindow` does not on Android edge-to-edge: it
-        // reads a status bar's height too high, so the lower half of a staged
-        // card missed every die drop.
-        node.measure((_x, _y, width, height, pageX, pageY) => resolve({ x: pageX, y: pageY, width, height }));
-    });
-}
+export type { DragController, DragPayload } from './hazardDrop';
 
 // ---------------------------------------------------------------------------
 // The board
@@ -270,67 +215,16 @@ export const HazardBoard = React.memo(function HazardBoard({
         return Gesture.Exclusive(pan, tap);
     };
 
-    const routeBadgeColor = vm.routeKey ? routeAccent(AXM)[vm.routeKey] : AXM.bone;
-    const n = vm.hand.length;
-    const mid = (n - 1) / 2;
-    const overlap = n > 6 ? 56 : n > 4 ? 42 : 24;
-    // Fanned-hand arch (tunable). Always applied so the hand never renders
-    // as a flat line; tightened a touch once the hand grows past the cap.
-    const ARCH = HAZARD_TUNING.hand;
-    const archScale = n > ARCH.tightenAbove ? ARCH.tightenScale : 1;
-    const archLift = ARCH.archLiftPerStep * archScale;
-    const archRotate = ARCH.archRotatePerStep * archScale;
-
+    const { overlap, mid, archLift, archRotate } = handFan(vm.hand.length);
 
     return (
         <View style={styles.root} testID="hazard-board">
-            {/* header — title, route badge, round, O/X ledger */}
-            <View style={styles.header}>
-                <View>
-                    <Text style={styles.headerTitle}>{vm.title}</Text>
-                    <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 3 }}>
-                        <Text style={[styles.routeBadge, { backgroundColor: routeBadgeColor }]}>{vm.routeLabel}</Text>
-                        <Text style={styles.roundLabel}>{vm.roundLabel}</Text>
-                    </View>
-                </View>
-                <View style={{ flexDirection: 'row', gap: 5 }} testID="hazard-ledger">
-                    {vm.marks.map((m, i) => (
-                        <LedgerMark key={i} kind={m} size={22} />
-                    ))}
-                </View>
-            </View>
-
-            {/* crisis scene strip */}
-            <View style={styles.scene}>
-                <Cracks seed={7} opacity={0.6} />
-                <Text style={styles.sceneTitle}>{vm.boardHeadline}</Text>
-                <Text style={styles.sceneNote}>— {vm.boardNote}</Text>
-            </View>
+            <HazardHeader vm={vm} />
 
             <LiveMeter vm={vm} />
 
 
-            {/* dice tray */}
-            <View style={styles.tray}>
-                <View style={styles.trayHead}>
-                    <Text style={styles.trayLabel}>⬡ MANA DICE — DRAG ONTO A MATCHING CARD</Text>
-                    <Text style={styles.trayCount}>
-                        <Text style={{ color: vm.diceReady > 0 ? HZ.acid : AXM.bone }}>{vm.diceReady} READY</Text>
-                        {vm.hexCount > 0 && <Text style={{ color: HZ.purple }}> · {vm.hexCount} ✕</Text>}
-                    </Text>
-                </View>
-                <View style={styles.trayDice} testID="hazard-dice-tray">
-                    {vm.dice.map((die) => (
-                        <TrayDie
-                            key={die.id}
-                            die={die}
-                            drag={drag}
-                            ghosted={drag.active?.type === 'die' && drag.active.dieId === die.id}
-                            roll={dieRolls?.[die.id]}
-                        />
-                    ))}
-                </View>
-            </View>
+            <HazardTray vm={vm} drag={drag} dieRolls={dieRolls} />
 
             {/* play area */}
             <View
@@ -386,30 +280,7 @@ export const HazardBoard = React.memo(function HazardBoard({
             {/* hand dock + trash bin + PLAY button */}
             <View style={styles.dock}>
                 {/* trash bin — drag a card here to scrap it for its SALVAGE */}
-                {onDiscard ? (
-                    <View
-                        ref={trashRef}
-                        style={[
-                            styles.trashBin,
-                            drag.active?.type === 'card'
-                                ? { borderColor: AXM.blood, backgroundColor: AXM.bloodSubtle, borderStyle: 'solid' }
-                                : null,
-                        ]}
-                        testID="hazard-trash"
-                        accessible
-                        accessibilityLabel="Trash bin. Drag a card here to discard it for its salvage benefit."
-                    >
-                        <TrashGlyph size={22} color={drag.active?.type === 'card' ? AXM.blood : AXM.bone} />
-                        <Text
-                            style={[
-                                styles.trashLabel,
-                                drag.active?.type === 'card' ? { color: AXM.blood } : null,
-                            ]}
-                        >
-                            SCRAP
-                        </Text>
-                    </View>
-                ) : null}
+                {onDiscard ? <HazardTrashBin binRef={trashRef} dragging={drag.active?.type === 'card'} /> : null}
                 <View style={styles.fan} testID="hazard-hand">
                     {vm.hand.map((card, i) => (
                         <GestureDetector key={card.uid} gesture={handCardGesture(card)}>
@@ -449,27 +320,6 @@ export const HazardBoard = React.memo(function HazardBoard({
 
 const useStyles = makeStyles((AXM) => ({
     root: { flex: 1, backgroundColor: HUE.inkBg },
-    header: {
-        flexDirection: 'row',
-        alignItems: 'center',
-        justifyContent: 'space-between',
-        paddingHorizontal: 12,
-        paddingTop: 8,
-        paddingBottom: 9,
-        borderBottomWidth: 1,
-        borderBottomColor: AXM.ash,
-    },
-    headerTitle: { fontFamily: TYPE_ROLES.sectionHead.fontFamily, fontSize: 16, lineHeight: 17, color: AXM.parchment},
-    routeBadge: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 11, color: AXM.bg, paddingHorizontal: 5, paddingVertical: 1, overflow: 'hidden' },
-    roundLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
-    scene: { height: 64, overflow: 'hidden', borderBottomWidth: 1, borderBottomColor: AXM.ash, backgroundColor: HZ.stone, alignItems: 'center', justifyContent: 'center' },
-    sceneTitle: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 19, color: AXM.parchment, letterSpacing: TYPE_ROLES.title.letterSpacing, textShadowColor: HUE.black, textShadowOffset: { width: 1, height: 1 }, textShadowRadius: 0 },
-    sceneNote: { fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 12, color: AXM.bone, marginTop: 1 },
-    tray: { paddingHorizontal: 12, paddingTop: 8, paddingBottom: 6, backgroundColor: 'rgba(0,0,0,0.35)' },
-    trayHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 5 },
-    trayLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone },
-    trayCount: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 11},
-    trayDice: { flexDirection: 'row', gap: 14, justifyContent: 'center', alignItems: 'flex-end', minHeight: 64 },
     playArea: { flex: 1, marginHorizontal: 10, marginVertical: 8, borderWidth: 1.5, borderStyle: 'dashed', backgroundColor: 'rgba(134,168,33,0.04)', paddingHorizontal: 8, paddingVertical: 7 },
     playHead: { flexDirection: 'row', alignItems: 'center', justifyContent: 'space-between', marginBottom: 5 },
     playLabel: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 11, letterSpacing: TYPE_ROLES.button.letterSpacing},
@@ -480,21 +330,5 @@ const useStyles = makeStyles((AXM) => ({
     stagedCol: { alignItems: 'center', gap: 3 },
     playHint: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 10, color: AXM.bone, textAlign: 'center', marginTop: 4 },
     dock: { height: 164, borderTopWidth: 1, borderTopColor: AXM.ash },
-    trashBin: {
-        position: 'absolute',
-        left: 8,
-        bottom: 10,
-        zIndex: 40,
-        width: 66,
-        height: 66,
-        borderRadius: 33,
-        borderWidth: 1.5,
-        borderStyle: 'dashed',
-        borderColor: AXM.ash,
-        backgroundColor: 'rgba(0,0,0,0.4)',
-        alignItems: 'center',
-        justifyContent: 'center',
-    },
-    trashLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 10, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone, marginTop: 1 },
     fan: { ...StyleSheet.absoluteFillObject, flexDirection: 'row', alignItems: 'flex-end', justifyContent: 'center', paddingBottom: 8 },
 }));

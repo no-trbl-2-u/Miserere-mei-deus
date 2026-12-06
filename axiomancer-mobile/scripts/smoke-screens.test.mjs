@@ -9,7 +9,7 @@ import { test } from 'node:test'
 import assert from 'node:assert/strict'
 
 import {
-    BOARD_PLACES, browserLaunchOptions, DIFF_THRESHOLD_RATIO, ROUTES, compareCapture, diffRatioFor, expectPlaces, isOverThreshold, loadRoute, pickHazardRoute, pixelDiffRatio, selectRoutes, settleDiceRoll,
+    BOARD_PLACES, browserLaunchOptions, DIFF_THRESHOLD_RATIO, ROUTES, compareCapture, diffRatioFor, expectPlaces, isOverThreshold, loadRoute, pickHazardRoute, pinImageLayers, pixelDiffRatio, selectRoutes, settleDiceRoll,
 } from './smoke-screens.mjs'
 
 /** A page stand-in that records every locator call in order. */
@@ -241,4 +241,32 @@ test('the harness browser launches with full-tile raster, so the board shoots th
     assert.equal(options.executablePath, undefined)
     assert.equal(browserLaunchOptions({ SMOKE_CHROME: '/opt/chrome' }).executablePath, '/opt/chrome')
     assert.ok(browserLaunchOptions({ SMOKE_CHROME: '/opt/chrome' }).args.includes('--disable-partial-raster'))
+})
+
+test('the cutscene shot pins its SKIP plate images to their own layers before the shot', async () => {
+    const route = ROUTES.find((r) => r.name === 'cutscene')
+    assert.equal(route.layerImagesIn, 'cutscene-skip')
+    const imgs = [{ style: {} }, { style: {} }]
+    const queried = []
+    globalThis.document = { querySelectorAll: (q) => { queried.push(q); return imgs } }
+    const log = []
+    const page = recordingPage(log)
+    page.evaluate = async (fn, arg) => { if (arg !== undefined) await fn(arg) }
+    try {
+        await loadRoute(page, 'http://x', route, { enter: async () => assert.fail('not a live fight') })
+    } finally {
+        delete globalThis.document
+    }
+    assert.deepEqual(queried, ['[data-testid="cutscene-skip"] img'])
+    assert.deepEqual(imgs.map((i) => i.style.willChange), ['transform', 'transform'])
+    assert.equal(log.at(-1), 'ready')
+})
+
+test('a route with no layerImagesIn leaves its images alone', async () => {
+    const page = recordingPage([])
+    let touched = false
+    page.evaluate = async (_fn, arg) => { if (arg !== undefined) touched = true }
+    await loadRoute(page, 'http://x', ROUTES.find((r) => r.name === 'village'), { enter: async () => {} })
+    assert.equal(touched, false)
+    assert.equal(typeof pinImageLayers, 'function')
 })

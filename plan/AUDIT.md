@@ -58,6 +58,41 @@
 
 ## Pending
 
+### [ ] [tests] `reports.test.ts:257`: A3 test and the NULL-fixture test (line 312) are `could-not-fail` under parent-tests: the PR… (PR #1860 review, 2026-12-06)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1860 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1860#issuecomment-7463304778). `backend/test/reports.test.ts:257`: [tests] A3 test and the NULL-fixture test (line 312) are `could-not-fail` under parent-tests: the PR changes no product code, so they pass at the merge base. The mutation runs in the PR body are the only evidence they can fail.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `equipment-loadout.engine.test.ts:73`: Could-not-fail: passes on the merge base (parent-tests), since the `replaceIndex` removal already… (PR #1853 review, 2026-12-06)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1853 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1853#issuecomment-7462981654). `axiomancer-mechanics/src/Character/e2e/equipment-loadout.engine.test.ts:73`: Could-not-fail: passes on the merge base (parent-tests), since the `replaceIndex` removal already shipped; a regression pin, no `[x]` acceptance line depends on it alone.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `item-grant.engine.test.ts:253`: Could-not-fail: same, the alias test passes on the merge base; it only guards a future… (PR #1853 review, 2026-12-06)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1853 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1853#issuecomment-7462981654). `axiomancer-mechanics/src/Items/e2e/item-grant.engine.test.ts:253`: Could-not-fail: same, the alias test passes on the merge base; it only guards a future re-acceptance of `replaceIndex`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `item-reward.engine.test.ts:259`: Could-not-fail: the position offer -> VM -> commit test passes on the merge base; it only guards a… (PR #1853 review, 2026-12-06)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1853 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1853#issuecomment-7462981654). `axiomancer-mobile/state/e2e/item-reward.engine.test.ts:259`: Could-not-fail: the position offer -> VM -> commit test passes on the merge base; it only guards a later break of the threading.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `tooltip.engine.test.ts:199`: Could-not-fail: the accent test passes on the merge base, since `accentForEffect` already derives… (PR #1853 review, 2026-12-06)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1853 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1853#issuecomment-7462981654). `axiomancer-mobile/state/presenters/__tests__/tooltip.engine.test.ts:199`: Could-not-fail: the accent test passes on the merge base, since `accentForEffect` already derives from `damageOverTime.accent`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `state-fixture.builder.ts:107`: `sceneSeen` is true only when `getNodeScene` exists, so a fixture placed on a scene-less fight node… (PR #1837 review, 2026-12-06)
 - category: process
 - impact: 5
@@ -72,28 +107,28 @@
 - detail: MED from the `pass` verdict on #1806 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1806#issuecomment-7456859860). `scripts/skill-tune/claude-shim.test.mjs:59`: [tests] The fake-mode test is titled "with no model call" but never asserts the real CLI was not run (the rig's `$ARGV_OUT` is not checked absent); a fake branch that printed the canned reply and then also exec'd the real CLI would still pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `item-reward.engine.test.ts:362`: No mobile test passes `position` through offerItemReward, commitItemReward or selectItemRewardVM… (PR #1820 review, 2026-12-05)
+### [x] [tests] `item-reward.engine.test.ts:362`: No mobile test passes `position` through offerItemReward, commitItemReward or selectItemRewardVM… (PR #1820 review, 2026-12-05) — closed 2026-12-06
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1820 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1820#issuecomment-7434048184). `axiomancer-mobile/state/e2e/item-reward.engine.test.ts:362`: [tests] No mobile test passes `position` through offerItemReward, commitItemReward or selectItemRewardVM, so the queue-entry rename `replaceIndex` -> `position` is pinned by nothing; a mismatch would silently fall back to the default last-relic swap.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `item-grant.engine.test.ts:241`: Could-not-fail: passes on the merge base, which already accepted `position`; nothing asserts the… (PR #1820 review, 2026-12-05)
+### [x] [tests] `item-grant.engine.test.ts:241`: Could-not-fail: passes on the merge base, which already accepted `position`; nothing asserts the… (PR #1820 review, 2026-12-05) — closed 2026-12-06
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1820 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1820#issuecomment-7434048184). `axiomancer-mechanics/src/Items/e2e/item-grant.engine.test.ts:241`: [tests] Could-not-fail: passes on the merge base, which already accepted `position`; nothing asserts the `replaceIndex` alias is gone. Expected for a pure removal.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `equipment-loadout.engine.test.ts:62`: Could-not-fail: same as above for the relic position swap case. (PR #1820 review, 2026-12-05)
+### [x] [tests] `equipment-loadout.engine.test.ts:62`: Could-not-fail: same as above for the relic position swap case. (PR #1820 review, 2026-12-05) — closed 2026-12-06
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1820 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1820#issuecomment-7434048184). `axiomancer-mechanics/src/Character/e2e/equipment-loadout.engine.test.ts:62`: [tests] Could-not-fail: same as above for the relic position swap case.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `tooltip.engine.test.ts:318`: Passes on the parent; nothing asserts the accent `accentForEffect` derives from… (PR #1819 review, 2026-12-05)
+### [x] [tests] `tooltip.engine.test.ts:318`: Passes on the parent; nothing asserts the accent `accentForEffect` derives from… (PR #1819 review, 2026-12-05) — closed 2026-12-06
 - category: tests
 - impact: 5
 - ease: 5
@@ -107,21 +142,21 @@
 - detail: MED from the `pass` verdict on #1814 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1814#issuecomment-7421760811). `axiomancer-mobile/state/actions.ts:1687`: [control] On the quest-node path `pendingArrival` is already cleared when the save runs, so the slot records nothing owed on an unspent quest node. After a kill the quest screen is not re-offered until the node is tapped again. This contradicts the `saveIfQuestsMoved` docstring, and no test reloads the slot.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `quest-save-lands.CA1b.engine.test.ts:149`: The bw-l5 case passes without the fix, so the arrival-settle half of A5 has no fix-sensitive test. (PR #1814 review, 2026-12-04)
+### [x] [tests] `quest-save-lands.CA1b.engine.test.ts:149`: The bw-l5 case passes without the fix, so the arrival-settle half of A5 has no fix-sensitive test. (PR #1814 review, 2026-12-04) — closed 2026-12-06
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1814 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1814#issuecomment-7421760811). `axiomancer-mobile/state/persistence/e2e/quest-save-lands.CA1b.engine.test.ts:149`: [tests] The bw-l5 case passes without the fix, so the arrival-settle half of A5 has no fix-sensitive test.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `quest-save-lands.CA1b.engine.test.ts:137`: Only the reach-tick assertion in the bw-c2 case depends on the fix. (PR #1814 review, 2026-12-04)
+### [x] [tests] `quest-save-lands.CA1b.engine.test.ts:137`: Only the reach-tick assertion in the bw-c2 case depends on the fix. (PR #1814 review, 2026-12-04) — closed 2026-12-06
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1814 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1814#issuecomment-7421760811). `axiomancer-mobile/state/persistence/e2e/quest-save-lands.CA1b.engine.test.ts:137`: [tests] Only the reach-tick assertion in the bw-c2 case depends on the fix. The turn-in and accept steps likely save on their own, so the 'A4 + A5' label overstates what it proves.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `CombatEncounterPanel.play-hint.test.tsx:74`: The "reload" only remounts over the same in-memory store, so the test never checks that `save()`… (PR #1813 review, 2026-12-04)
+### [x] [tests] `CombatEncounterPanel.play-hint.test.tsx:74`: The "reload" only remounts over the same in-memory store, so the test never checks that `save()`… (PR #1813 review, 2026-12-04) — closed 2026-12-06
 - category: tests
 - impact: 5
 - ease: 5
@@ -158,14 +193,14 @@
 - moved: the file is now `backend/docs/adr/ADR-0004-play-log-reports.md` (the ADRs moved into their package folders, 2026-12-01).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `reports.test.ts:249`: `fightsWornUnknown` is only asserted as 0; no fixture can seed a NULL, so a constant-0 query would… (PR #1789 review, 2026-12-01)
+### [x] [tests] `reports.test.ts:249`: `fightsWornUnknown` is only asserted as 0; no fixture can seed a NULL, so a constant-0 query would… (PR #1789 review, 2026-12-01) — closed 2026-12-06
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1789 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1789#issuecomment-7301185322). `backend/test/reports.test.ts:249`: [tests] `fightsWornUnknown` is only asserted as 0; no fixture can seed a NULL, so a constant-0 query would pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `reports.test.ts:118`: The OLDHAND fixtures never reach the multi-exit logic (`rnk`, `drawn_before`, `gap`) or the… (PR #1789 review, 2026-12-01)
+### [x] [tests] `reports.test.ts:118`: The OLDHAND fixtures never reach the multi-exit logic (`rnk`, `drawn_before`, `gap`) or the… (PR #1789 review, 2026-12-01) — closed 2026-12-06
 - category: tests
 - impact: 5
 - ease: 5
@@ -383,7 +418,7 @@
 - 2026-12-06: T keeps WAIVE (one carrier, E-04c); discussing why it is used once.
 - next: T's next card session (D37). BOON, HONE and TEMPER fail the bar because the atlas files them as Card keywords (the dice section) while no card prints them: T either moves them to Rule keywords or adds them to the bar's system exemptions (CONVICTION, RESERVE, WILD, PIP today). WAIVE needs a second carrier or a cut. Re-seed after.
 
-### [ ] [tests] `cutscene` is the one nondeterministic `verify:visual` route in CI: 4 of 30 runs (2026-11-23)
+### [x] [tests] `cutscene` is the one nondeterministic `verify:visual` route in CI: 4 of 30 runs (2026-11-23) — closed 2026-12-06
 - category: tests
 - impact: 5
 - ease: 5
@@ -392,7 +427,8 @@
 - traced further 2026-11-24 (6-run probes, each tried twice): the differing pixels are not the glyphs but a band of the plate's stretched centre slice, rows 27-36 across x 299-366, behind the label (`KitBackdrop` piece `action-button-idle`, inside a `Pressable`). Ruled out: the button's position (identical every run, x 285.375; snapping the label to whole pixels still flaked), a longer wait before the shot (1500 ms more still flaked), `--disable-gpu-rasterization` and `--disable-gpu`, and no web animation is running at the shot.
 - next: check whether the `Pressable` renders the `-selected` or hovered plate on some runs (log which `KitBackdrop` piece is mounted at the shot, and where the harness leaves the mouse); else read `KitBackdrop`'s nine-slice for a centre slice drawn as a scaled image whose filtering can vary, and draw it at integer size.
 
-### [perf] Map SVG fix is unproven on a device (perf audit, 2026-10-03)
+### [x] [perf] Map SVG fix is unproven on a device (perf audit, 2026-10-03) — closed 2026-12-06
+- closed: T played the fixed build on their phone; no lag (T, 2026-12-06).
 - category: bug
 - impact: 8
 - ease: 6
@@ -514,7 +550,8 @@
   purely executional — so filed here as `[content]`, not `[loop-call]`.
 - score: impact 4 x ease 5 / 10 = 2.0
 
-### Telemetry attribution is best-effort; CI logging path unverified
+### [x] Telemetry attribution is best-effort; CI logging path unverified — closed 2026-12-06
+- closed: dropped by T (2026-12-06 triage). CI ticks now write and commit per-session shards, so the CI path is shown working; the attribution guess waits on harness hook fields, with no pull.
 - category: debt
 - impact: 3
 - ease: 4
@@ -551,7 +588,7 @@
   prior critique. Ongoing drain.
 - next: /iterate
 
-### [1.5] `HazardBoard.tsx` file-length outlier (~815 lines)
+### [x] [1.5] `HazardBoard.tsx` file-length outlier (~815 lines) — closed 2026-12-06
 - category: debt
 - impact: 3
 - ease: 5

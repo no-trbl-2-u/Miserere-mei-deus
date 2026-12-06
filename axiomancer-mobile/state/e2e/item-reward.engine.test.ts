@@ -256,6 +256,27 @@ describe('committing the reward', () => {
         expect(after.inventory.map((i) => i.id)).toContain(displacedBefore.id);
     });
 
+    it('a queued position threads offer -> VM -> commit: the named seat is the one displaced', () => {
+        const store = makeStore();
+        const relics = player(store).equipment.relics;
+        const first = relics[0]!;
+        const last = relics[SLOT_CAPACITY.relic - 1]!;
+        expect(first.id).not.toBe(last.id);
+
+        offerItemRewardAction(store, relic(BENCHED_ACCESSORY), { position: 0 });
+
+        expect(store.getState().itemReward.queue[0]?.position).toBe(0);
+        expect(vmOf(store).trade?.name).toBe(first.name);
+
+        const result = equipItemRewardAction(store);
+
+        expect(result.outcome).toBe('swapped');
+        expect(result.displaced?.id).toBe(first.id);
+        const after = player(store).equipment.relics;
+        expect(after[0]?.id).toBe(BENCHED_ACCESSORY);
+        expect(after[SLOT_CAPACITY.relic - 1]?.id).toBe(last.id);
+    });
+
     it('EQUIP: the satchel shows exactly what the engine loadout wears', () => {
         const store = makeStore();
         const displaced = player(store).equipment.relics[SLOT_CAPACITY.relic - 1]!;

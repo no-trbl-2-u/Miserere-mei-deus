@@ -103,7 +103,7 @@ export const ROUTES = [
     // forced, so the plain routes above keep their unforced baselines.
     { name: 'dialogue', path: '/exploration', fixture: 'apprentice-staged-dialogue', waitForPath: '/dialogue' },
     { name: 'village', path: '/exploration', fixture: 'wanderer-staged-village', waitForPath: '/village' },
-    { name: 'cutscene', path: '/exploration', fixture: 'wanderer-staged-cutscene', waitForPath: '/cutscene' },
+    { name: 'cutscene', path: '/exploration', fixture: 'wanderer-staged-cutscene', waitForPath: '/cutscene', layerImagesIn: 'cutscene-skip' },
     // The quest card: the gate warden's offer at the keep gate, steps 1 to 3 turned in.
     { name: 'quest', path: '/exploration', fixture: 'wanderer-bw-keep-gate-offer', waitForPath: '/quest', waitForTestId: 'quest-offer' },
     // The gate warden turning the player away, and the chain's last card marked paid.
@@ -352,6 +352,20 @@ export function browserLaunchOptions(env) {
 }
 
 /**
+ * Gives every image under the element with `testId` its own compositor layer,
+ * then waits two frames, so the layer is rastered before the shot.
+ *
+ * @param {import('playwright').Page} page the page to change.
+ * @param {string} testId the testID of the element whose images are pinned.
+ */
+export async function pinImageLayers(page, testId) {
+    await page.evaluate((id) => {
+        for (const img of document.querySelectorAll(`[data-testid="${id}"] img`)) img.style.willChange = 'transform'
+    }, testId)
+    await waitForReady(page)
+}
+
+/**
  * Drives `target` to the route's screen and waits until it is ready to shoot:
  * the live fight (into the board when `intoBoard`), the load or the fixture's
  * gate push, the route's own waits, and every `expectTestIds` place. A place
@@ -380,6 +394,9 @@ export async function loadRoute(target, baseUrl, route, { enter = enterLiveFight
         await target.getByTestId('hazard-board').waitFor({ state: 'visible', timeout: 10_000 })
         await settleDiceRoll(target)
     }
+    // SKIP's plate centre is a 367px image drawn at 0.36 of its size at a fractional offset; left on the page layer
+    // it rasterizes in one of two states (about 600 pixels, delta 12). Its own layer rasters once.
+    if (route.layerImagesIn) await pinImageLayers(target, route.layerImagesIn)
     // After a hazard step the board has re-rendered; let it paint.
     if (route.hazardRoute || route.settleRoll || route.hazardPuzzle || route.waitForTestId || route.expectTestIds) await waitForReady(target)
 }
