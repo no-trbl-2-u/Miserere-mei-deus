@@ -803,3 +803,4 @@
 - 2026-12-06 · 196.2 (alias: HR1b) · Puzzle rules ballot drafts all four lines, two each · 15c15d40..15c15d40 (#1832)
 - 2026-12-06 · 196.1 (alias: HR1a) · Puzzle stakes card and board foot carry rules slots · 15e9a21b..15e9a21b (#1830)
 - 2026-12-06 · 190.9 (alias: NT1i) · Judge re-measured with four examples; still not measurable · a96ee2d4..a96ee2d4 (#1833)
+- 2026-12-06 · 195.1 (alias: CG1a) · The judge runs a proof in the package it names · 58494735..58494735 (#1838)

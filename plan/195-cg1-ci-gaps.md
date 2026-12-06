@@ -43,8 +43,6 @@
 
 ## Acceptance
 
-- **A1** `runnerFor('backend/test/reports.test.ts')` returns vitest with `cwd: 'backend'`, and the judge's plan for a backend test file runs `npx --no-install vitest run test/reports.test.ts` from `backend/`. A unit test pins both.
-- **A2** A command proof with "in backend" (or another package directory) runs from that directory, and one naming an unknown directory reports an error line. Unit tests pin both, and the 2026-12-04 #1808 body plans a run with `cwd: 'backend'`.
 - **A3** The `pr-resolve` scan merges `main` into a `loop:pr` head whose `verify-root`, `verify-gate` or `judge` failed when that check is green on `main` and the head is behind it. It skips a PR it already refreshed for this `main` head, a `plot` PR, and a PR with a conflict (left to the existing path). A test over the scan's decision function pins each case.
 - **A4** `pr-gate.mjs` re-dispatches a `verify-*` that never finished once, and fails on a second timeout. A test pins one retry and then failure.
 
@@ -54,11 +52,8 @@
 
 ## Chunks
 
-Measure: 4 open · 0 closed · next A5
+Measure: 2 open · 2 closed · next A5
 
-- [ ] **195.1** The judge runs a proof in the package it names · S · closes A1, A2 · needs — · alias: CG1a
-  - `scripts/eval/parent-replay-lib.mjs` (`runnerFor`), `scripts/pr-judge.mjs` (`proofInvocation`, the "in <dir>" suffix), and their tests.
-  - Measure: the #1808 body plans `vitest` in `backend/`; unit tests green.
 - [ ] **195.2** A loop PR red from an old `main` is refreshed, and a hung check gets one retry · M · closes A3, A4 · needs — · alias: CG1b
   - `.github/workflows/pr-resolve.yml` and its scan script, `scripts/pr-gate.mjs`, and their tests (`scripts/pr-resolve.test.mjs`, `scripts/pr-gate.test.mjs`).
   - Measure: the decision tests pass; a dry run of the scan on the 2026-12-04 PR set picks #1806 and #1807 and skips plot PRs.
