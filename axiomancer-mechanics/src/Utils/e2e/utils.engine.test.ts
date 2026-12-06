@@ -137,19 +137,11 @@ describe('Utils engine', () => {
   describe('Stat derivation', () => {
     it('calculates max health from base stats', () => {
       const baseStats = { body: 10, heart: 8, mind: 12 };
-      const level = 5;
-      
-      expect(calculateMaxHealth(level, baseStats)).toBe(290);
+      expect(calculateMaxHealth(baseStats)).toBe(290);
     });
 
-    it('calculates max health ignoring level parameter', () => {
-      const baseStats = { body: 5, heart: 5, mind: 5 };
-      
-      const health1 = calculateMaxHealth(1, baseStats);
-      const health10 = calculateMaxHealth(10, baseStats);
-      
-      expect(health1).toBe(health10);
-      expect(health1).toBe(170);
+    it('calculates max health for even stats', () => {
+      expect(calculateMaxHealth({ body: 5, heart: 5, mind: 5 })).toBe(170);
     });
   });
 });

@@ -137,12 +137,12 @@ const disMod = determineRollAdvantageModifier('disadvantage'); // returns min
 
 ### Max VITAE
 
-#### `calculateMaxHealth(level: number, healthStats: BaseStats): number`
+#### `calculateMaxHealth(healthStats: BaseStats): number`
 
-Calculates maximum VITAE from the base stats (`level` is accepted for call-site compatibility but unused).
+Calculates maximum VITAE from the base stats.
 
 ```typescript
-const maxHP = calculateMaxHealth(3, { body: 10, heart: 8, mind: 12 });
+const maxHP = calculateMaxHealth({ body: 10, heart: 8, mind: 12 });
 // Formula: PLAYER_VITAE_BASE + 12*body + 6*mind + 6*heart
 ```
 
@@ -182,7 +182,7 @@ worn armor relic's `maxHp` bonus):
 import { calculateMaxHealth } from 'axiomancer-mechanics';
 
 const baseStats = { body: 10, heart: 8, mind: 12 };
-const maxHealth = calculateMaxHealth(level, baseStats);
+const maxHealth = calculateMaxHealth(baseStats);
 ```
 
 ## Testing

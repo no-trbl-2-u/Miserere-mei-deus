@@ -30,7 +30,7 @@ export function createCharacter(options: CreateCharacterOptions): Character {
         knownCards = [],
     } = options;
 
-    const maxHealth = calculateMaxHealth(level, baseStats);
+    const maxHealth = calculateMaxHealth(baseStats);
 
     const baseChar: Character = {
         id: id ?? generateCharacterId(),
@@ -66,7 +66,7 @@ export function allocateStatPoint(
         ...character.baseStats,
         [stat]: character.baseStats[stat] + 1,
     };
-    const nextMaxHealth = calculateMaxHealth(character.level, nextBase) + wornMaxHpBonus(character.equipment);
+    const nextMaxHealth = calculateMaxHealth(nextBase) + wornMaxHpBonus(character.equipment);
     const hpDelta = nextMaxHealth - character.maxHealth;
 
     return {
@@ -89,7 +89,7 @@ export function previewStatAllocation(
         mind: baseStats.mind + allocation.mind,
     };
 
-    return { maxHealth: calculateMaxHealth(level, previewStats) };
+    return { maxHealth: calculateMaxHealth(previewStats) };
 }
 
 export type { Character, BaseStats } from './types';

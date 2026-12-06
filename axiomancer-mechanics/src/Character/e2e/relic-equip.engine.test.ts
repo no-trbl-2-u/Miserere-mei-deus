@@ -20,7 +20,7 @@ describe('createCharacter — no starting relic', () => {
         const ring = getRelicById('relic-disarming-plea')!;
         const c = createCharacter({ name: 'T', level: 1, baseStats: BASE, equipment: [cloneRelic(ring)] });
         expect(c.equipment.relics.flatMap((a) => (a ? [a.id] : []))).toEqual(['relic-disarming-plea']);
-        expect(c.maxHealth).toBe(calculateMaxHealth(1, BASE));
+        expect(c.maxHealth).toBe(calculateMaxHealth(BASE));
         expect(c.health).toBe(c.maxHealth);
         expect(getSignaturesForLoadout(c.equipment)).toEqual(['sig-disarming-plea']);
     });
@@ -34,7 +34,7 @@ describe('createCharacter — no starting relic', () => {
 
     it('folds a worn armor piece passed as explicit equipment onto maxHealth', () => {
         const c = createCharacter({ name: 'T', level: 1, baseStats: BASE, equipment: [FIXTURE_ARMOR] });
-        expect(c.maxHealth).toBe(calculateMaxHealth(1, BASE) + 5);
+        expect(c.maxHealth).toBe(calculateMaxHealth(BASE) + 5);
         expect(c.health).toBe(c.maxHealth);
     });
 });

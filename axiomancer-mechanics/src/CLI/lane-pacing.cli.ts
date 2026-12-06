@@ -59,10 +59,10 @@ function arg(name: string, fallback: string): string {
 /** The sim Player at `level`: stats spent evenly, VITAE recomputed, the worn relic's bonus kept. */
 function playerAt(level: number, deck: readonly string[]): Character {
     const p = deepClone(Player);
-    const relicBonus = Player.maxHealth - calculateMaxHealth(Player.level, Player.baseStats);
+    const relicBonus = Player.maxHealth - calculateMaxHealth(Player.baseStats);
     p.level = level;
     p.baseStats = stageStats(level, 'even');
-    p.maxHealth = calculateMaxHealth(level, p.baseStats) + relicBonus;
+    p.maxHealth = calculateMaxHealth(p.baseStats) + relicBonus;
     p.health = p.maxHealth;
     p.knownCards = [...deck];
     return p;
