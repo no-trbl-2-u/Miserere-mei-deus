@@ -550,6 +550,7 @@
 - detail: focus management + a11y labels surfaced repeatedly in
   prior critique. Ongoing drain.
 - next: /iterate
+- plotted: MA1a, MA1b, MA1c, MA1d in spec 202 (2026-12-06, T triage)
 
 ### [1.5] `HazardBoard.tsx` file-length outlier (~815 lines)
 - category: debt
