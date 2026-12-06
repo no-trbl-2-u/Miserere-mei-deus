@@ -154,8 +154,9 @@ function cli() {
   const run = (cmd) => (args) => execFileSync(cmd, args, { cwd: process.cwd(), encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] })
   const gh = run('gh')
   if (mode === 'cap') {
-    const cap = capState(JSON.parse(gh(['pr', 'list', '--state', 'open', '--label', 'loop:pr', '--json', 'number,labels,headRefName', '--limit', '100']) || '[]'))
-    const outside = outsideCapNumbers(JSON.parse(listed))
+    const listed = JSON.parse(gh(['pr', 'list', '--state', 'open', '--label', 'loop:pr', '--json', 'number,labels,headRefName', '--limit', '100']) || '[]')
+    const cap = capState(listed)
+    const outside = outsideCapNumbers(listed)
     console.log(`${cap.count} open loop:pr PR(s)${cap.numbers.length ? `: ${cap.numbers.map((n) => `#${n}`).join(', ')}` : ''}; the cap is ${CAP}${cap.atCap ? ' (reached)' : ''}; ${outside.length} outside the cap (review:plan-only)${outside.length ? `: ${outside.map((n) => `#${n}`).join(', ')}` : ''}`)
     process.exitCode = cap.atCap ? 3 : 0
     return
