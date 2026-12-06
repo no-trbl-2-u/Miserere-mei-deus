@@ -212,6 +212,7 @@ describe('Finish', () => {
         // The foe fell: the victory screen, its headline over the offer.
         expect(screen.getByTestId('combat-victory')).toBeTruthy();
         expect(textsUnder('combat-victory-headline').join(' ')).toMatch(/falls/);
+        expect(textsUnder('combat-victory-finish-line')).toEqual([QuayCrab.mercyLines!.finish]);
         expect(screen.queryByTestId('combat-summary')).toBeNull();
 
         // Refusing the card closes the fight; the summary never opens after a win.

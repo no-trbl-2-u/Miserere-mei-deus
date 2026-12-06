@@ -116,3 +116,14 @@ describe('the victory screen', () => {
         expect(screen.getByTestId('combat-victory-chapter').props.children).toBe('');
     });
 });
+
+describe('the finish line', () => {
+    it('shows the felled foe\'s finish line when given one', () => {
+        mount({ finishLine: 'The sea will strip this one too.' });
+        expect(screen.getByTestId('combat-victory-finish-line').props.children).toBe('The sea will strip this one too.');
+    });
+    it('shows none for a foe without one', () => {
+        mount();
+        expect(screen.queryByTestId('combat-victory-finish-line')).toBeNull();
+    });
+});

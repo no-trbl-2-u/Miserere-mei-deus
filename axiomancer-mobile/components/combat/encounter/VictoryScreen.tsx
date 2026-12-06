@@ -47,6 +47,8 @@ export interface VictoryScreenProps {
     /** The fallen foe's own art. */
     foeArt: number;
     foeName: string;
+    /** The felled foe's finish line, when it has one. */
+    finishLine?: string;
     /** The card offer; empty shows CONTINUE in its place. */
     offers: CombatCardVM[];
     onPick: (cardId: string | null) => void;
@@ -59,8 +61,8 @@ export interface VictoryScreenProps {
 }
 
 /** The top of the screen: the band, the headline, the paid line and the level panel. */
-function VictoryHeader({ headline, paid, chapter, purse, arena, foeArt, foeName, settled }: Pick<
-    VictoryScreenProps, 'headline' | 'paid' | 'chapter' | 'purse' | 'arena' | 'foeArt' | 'foeName' | 'settled'
+function VictoryHeader({ headline, paid, chapter, purse, arena, foeArt, foeName, finishLine, settled }: Pick<
+    VictoryScreenProps, 'headline' | 'paid' | 'chapter' | 'purse' | 'arena' | 'foeArt' | 'foeName' | 'finishLine' | 'settled'
 >) {
     const styles = useStyles();
     const AXM = usePalette();
@@ -101,6 +103,7 @@ function VictoryHeader({ headline, paid, chapter, purse, arena, foeArt, foeName,
             <View style={styles.words}>
                 <Text style={styles.headline} accessibilityRole="header" testID="combat-victory-headline">{headline}</Text>
                 <Text style={styles.paid} testID="combat-victory-paid">{vm.paidLine}</Text>
+                {finishLine ? <Text style={styles.finish} testID="combat-victory-finish-line">{finishLine}</Text> : null}
                 <VictoryLevelPanel vm={vm} settled={settled} />
             </View>
         </View>
@@ -165,6 +168,7 @@ const useStyles = makeStyles((AXM) => ({
     foeArt: { width: '100%', height: '100%' },
     foeWash: { ...StyleSheet.absoluteFillObject, backgroundColor: AXM.ash, opacity: 0.35 },
     words: { width: '100%', maxWidth: 420, paddingHorizontal: 16, alignItems: 'center', gap: 8 },
+    finish: { fontStyle: 'italic', fontSize: 14, color: AXM.parchment, textAlign: 'center', marginTop: 6, paddingHorizontal: 16 },
     headline: {
         fontFamily: TYPE_ROLES.title.fontFamily,
         fontSize: 26,
