@@ -5356,12 +5356,6 @@
       "kind": "coupling",
       "from": "route:devpuzzle",
       "to": "area:World",
-      "file": "axiomancer-mobile/components/hazard/HazardBoard.tsx"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:devpuzzle",
-      "to": "area:World",
       "file": "axiomancer-mobile/components/hazard/HazardDie.tsx"
     },
     {
@@ -5369,6 +5363,12 @@
       "from": "route:devpuzzle",
       "to": "area:World",
       "file": "axiomancer-mobile/components/hazard/RouteSelect.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devpuzzle",
+      "to": "area:World",
+      "file": "axiomancer-mobile/components/hazard/hazardDrop.ts"
     },
     {
       "kind": "coupling",
@@ -5698,12 +5698,6 @@
       "kind": "coupling",
       "from": "route:hazard",
       "to": "area:World",
-      "file": "axiomancer-mobile/components/hazard/HazardBoard.tsx"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:hazard",
-      "to": "area:World",
       "file": "axiomancer-mobile/components/hazard/HazardDie.tsx"
     },
     {
@@ -5711,6 +5705,12 @@
       "from": "route:hazard",
       "to": "area:World",
       "file": "axiomancer-mobile/components/hazard/RouteSelect.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:hazard",
+      "to": "area:World",
+      "file": "axiomancer-mobile/components/hazard/hazardDrop.ts"
     },
     {
       "kind": "coupling",
