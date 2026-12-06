@@ -816,3 +816,5 @@
 - 2026-12-06 · 195.2 (alias: CG1b) · pr-resolve refreshes red-from-old-main loop PRs; gate retries a hung check once · 64db2b93..ec60cdcd (#1840)
 - 2026-12-01 · 192 · spec complete: The play-log reports stop guessing around gaps in the data · none (the rule is held by axiomancer-mobile/sim/run-post.test.ts and backend/test/reports-vs-bot.test.ts) · deleted in (this commit)
 - 2026-12-06 · 195 · spec complete: A loop PR goes red only for its own change · none (the rules are held by scripts/pr-resolve.test.mjs and scripts/pr-gate.test.mjs) · deleted in (this commit)
+- 2026-12-06 · 198.1 (alias: QA1a) · A quest node's arrival stays owed until its screen answers · 6aacd8d5..4a34a87a (#1863)
+- 2026-12-06 · 198 · spec complete: A save taken on a quest node still says the node is owed · D203 · deleted in (this commit)
