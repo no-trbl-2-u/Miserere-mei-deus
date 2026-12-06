@@ -64,6 +64,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 `max_age`, the loop asks T once (an issue), never releases it:
 
 - **177.3** · attended: T reviews the Chapter 1 lines still to be drafted from the new story; the scenes and the quest lines are approved (NV1c) · since: 2026-11-11 · until: T's word · max_age: 30d
+- **177.28** · attended: T rules on the enemy aftermath drafts (NV2b) · since: 2026-12-06 · until: T's word · max_age: 30d
 - **196.3** · attended: T rules on the puzzle rules drafts (HR1c) · since: 2026-12-05 · until: T's word · max_age: 30d
 
 - **119.3** · attended: T does this one (BV1c) · since: 2026-11-01 · until: T's word · max_age: 55d
@@ -96,7 +97,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 
 | # | Initiative | Spec | Status | Progress |
 |---|---|---|---|---|
-| 177 | The Narrator's voice, and Chapter 1's unwritten lines in it | [177-nv1-narrator-voice.md](177-nv1-narrator-voice.md) | planned (**Asap**: NV1t, NV1u, NV1v, NV1w, NV1x) | 7 left |
+| 177 | The Narrator's voice, and Chapter 1's unwritten lines in it | [177-nv1-narrator-voice.md](177-nv1-narrator-voice.md) | planned (**Asap**: NV1t, NV1u, NV1v, NV1w, NV1x) | 11 left |
 | 163 | The published APK carries a tester token that can only post | [163-tk1-tester-api-token.md](163-tk1-tester-api-token.md) | planned (**Asap**: 163.3) | 2 left |
 | 166 | T's checks, in one place | [166-ck1-ts-checks.md](166-ck1-ts-checks.md) | planned | 5 left |
 | 119 | Ballots on the phone, verdicts in D1 | [119-bv1-ballot-verdicts.md](119-bv1-ballot-verdicts.md) | planned | 1 left |
