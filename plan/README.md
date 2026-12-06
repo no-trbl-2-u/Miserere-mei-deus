@@ -61,9 +61,7 @@ needs are done):
 - **195.1** · CG1a: the judge runs a proof in the package it names (T, `/plot asap`, 2026-12-04)
 - **195.2** · CG1b: a loop PR red from an old main is refreshed, and a hung check gets one retry (T, `/plot asap`, 2026-12-04)
 - **177.23** · NV1w: a fight's arrival line plays on a narrator card before the reveal (T, `/plot asap`, 2026-12-05)
-- **177.24** · NV1x: round 6, the arrival lines drafted for T's ballot (T, `/plot asap`, 2026-12-05)
-- **196.1** · HR1a: the puzzle's stakes card and board make room for rules text (T, `/plot asap`, 2026-12-05)
-- **196.2** · HR1b: the rules lines drafted for T's ballot (T, `/plot asap`, 2026-12-05)
+- **99.14** · automate footgun `rules-slots-are-placeholders` (seen 2×), spec 99's ladder chunk.
 
 **Held** (waits on a person's word; never picked until the
 line goes; each line is a lock that times out:
@@ -107,7 +105,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 
 | # | Initiative | Spec | Status | Progress |
 |---|---|---|---|---|
-| 177 | The Narrator's voice, and Chapter 1's unwritten lines in it | [177-nv1-narrator-voice.md](177-nv1-narrator-voice.md) | planned (**Asap**: NV1t, NV1u, NV1v, NV1w, NV1x) | 10 left |
+| 177 | The Narrator's voice, and Chapter 1's unwritten lines in it | [177-nv1-narrator-voice.md](177-nv1-narrator-voice.md) | planned (**Asap**: NV1t, NV1u, NV1v, NV1w, NV1x) | 9 left |
 | 163 | The published APK carries a tester token that can only post | [163-tk1-tester-api-token.md](163-tk1-tester-api-token.md) | planned (**Asap**: 163.3) | 2 left |
 | 166 | T's checks, in one place | [166-ck1-ts-checks.md](166-ck1-ts-checks.md) | planned | 5 left |
 | 119 | Ballots on the phone, verdicts in D1 | [119-bv1-ballot-verdicts.md](119-bv1-ballot-verdicts.md) | planned | 1 left |
@@ -124,8 +122,8 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 193 | The engine workarounds the comment audit found | [193-ec1-engine-comment-excuses.md](193-ec1-engine-comment-excuses.md) | planned | 1 left |
 | 193 | The engine workarounds the comment audit found | [193-ec1-engine-comment-excuses.md](193-ec1-engine-comment-excuses.md) | planned | 1 left |
 | 195 | A loop PR goes red only for its own change | [195-cg1-ci-gaps.md](195-cg1-ci-gaps.md) | planned (**Asap**: 195.1 and 195.2) | 2 left |
-| 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned (**Asap**: 196.1 and 196.2) | 4 left |
-| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 1 left |
+| 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
+| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 2 left |
 
 ## How the loop reads this folder
 

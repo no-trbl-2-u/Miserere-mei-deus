@@ -16,7 +16,6 @@ One line each, at most 500 bytes, never wrapped:
 
 ## Open (a rule, not yet automated)
 
-- **fresh-run-inventory-not-empty** · a character run now opens with the grey pair in `player.inventory`, so a test or fixture asserting an empty inventory (or `getEquippedItems` equal to the relic alone) on a character run fails → count the relic with `player.equipment.relics`, and expect the two pieces in the inventory · seen 1× · last 2026-11-01 · open
 - **starting-relic-not-in-inventory** · `createNewGameState` wears the starting relic but never adds it to `inventory`, while the satchel lists inventory rows only and `unequipItem` leaves the inventory alone, so taking the starting relic off may drop it from every list (seen in the code, not played) → carry it in the inventory as the grey pair is, in a plot of its own · seen 1× · last 2026-11-01 · open
 - **boon-copy-names-conviction** · blacksmith.engine.ts copy still says a BOON fires a Conviction payload, but the special now pays what the worn weapon sets → reword it from specialFaceText when the blacksmith is next touched · seen 1× · last 2026-11-01 · open
 - **reward-screen-needs-a-shown-field** · `qualifiesForItemRewardScreen` says yes only to equipment with a signature, an effect or a stat line, so a new kind of equipment with none of the three is granted inline and never reaches `/item-reward` → give it a field the predicate reads, and add it there · seen 1× · last 2026-11-01 · open
@@ -46,6 +45,7 @@ One line each, at most 500 bytes, never wrapped:
 - **worktree-npm-ci-per-package** · `npm ci` run inside one workspace package, or a worktree whose `node_modules` are symlinks to such installs, misses the hoisted dev tools (vitest, jiti), so `npm run verify` fails on missing modules that have nothing to do with the change → run `npm ci` once at the worktree's root, which installs every workspace · seen 1× · last 2026-11-22 · open
 - **skillopt-wheel-no-prompts** · `pip install skillopt==0.2.0` ships no prompt files (wheel and sdist), so a training run stops at reflection with "Prompt 'analyst_success' not found" → copy `skillopt/prompts/*.md` from the v0.2.0 GitHub tag into the venv first (`scripts/skill-tune/skillopt/README.md`) · seen 1× · last 2026-11-30 · open
 - **resolve-after-move-unsaved** · the move saves before the node's event resolves, so anything the resolve changes needs its own `save()` → a new resolve branch that changes persisted state calls `saveIfQuestsMoved` or saves at its outcome · seen 2× · last 2026-12-04 · open
+- **rules-slots-are-placeholders** · HR1a's four rules slots in `hazard-rules.copy.ts` are `[content]` until HR1d → a no-`[content]` check (NV1v) lets them through until then · seen 2× · last 2026-12-06 · open
 ## Watch (seen once: searched before adding a line, not read before building)
 
 - **minigame-pin-masks-puzzle** · the Playwright minigame-seed injector pins `hazard.hazardId` (and `__AXM_HAZARD_ID__`) for every page, and a pinned id draws the three-round board, so a harness at a Breakwater hazard never sees the puzzle → strip both pins (see `puzzleNode` in `scripts/smoke-screens.mjs`) for a puzzle shot · seen 1× · last 2026-11-01 · watch
@@ -56,6 +56,7 @@ One line each, at most 500 bytes, never wrapped:
 - **equipment-hook-apply-only** · `LineCtx` runs every line in `cost` and `value` modes too, so a gear hook fired outside `apply` pays twice or leaks into the sim's estimate → fire gear only in `apply` and read `equipmentDealBonusPreview` elsewhere · seen 1× · last 2026-11-01 · watch
 - **special-needs-a-weapon** · a special pays only what the worn weapon's `special` says, so a fresh `createCharacter` or new game earns no Conviction from specials until the grey pair is granted at the start → any sim or test that models a fresh run wears `GREY_SWORD_STAND_IN` (`wearGreySword`), and the grey-pair grant replaces it · seen 1× · last 2026-11-01 · watch
 - **stand-in-still-worn** · `combat.measured-truth.ts` and the act-1 door fixtures in `Game/act1-progression.test.ts` still wear `GREY_SWORD_STAND_IN` (no deal bonus, no armor), so the sims do not play what a new run wears → swap them for `wearGreyPair` and delete `Combat/combat.grey-sword.ts` (the grey-pair footgun in 136.5's close is met here) · seen 1× · last 2026-11-01 · watch
+- **fresh-run-inventory-not-empty** · a character run now opens with the grey pair in `player.inventory`, so a test or fixture asserting an empty inventory (or `getEquippedItems` equal to the relic alone) on a character run fails → count the relic with `player.equipment.relics`, and expect the two pieces in the inventory · seen 1× · last 2026-11-01 · watch
 
 ## Guarded (automated: the line says by what)
 
