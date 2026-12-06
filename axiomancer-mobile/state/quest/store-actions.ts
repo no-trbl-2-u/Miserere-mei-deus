@@ -15,6 +15,7 @@ import {
     newlyCompletedQuests,
     payCompletedQuests,
     acceptQuestStep,
+    answerUnsettledArrival,
     isEquipment,
     turnInQuestStep,
 } from '@mechanics';
@@ -52,9 +53,14 @@ export function openQuestScreenAction(store: AppStore, input: OpenQuestInput): v
     } as never);
 }
 
-/** LEAVE: closes the screen. Nothing is accepted, turned in or spent. */
+/**
+ * LEAVE: closes the screen. Nothing is accepted, turned in or spent, and the
+ * node's arrival is answered (unspent) in the same write, so the exploration
+ * screen never sees the screen closed with the debt still owed.
+ */
 export function closeQuestAction(store: AppStore): void {
-    store.setState({ quest: EMPTY_QUEST_SLICE } as never);
+    const answered = answerUnsettledArrival(store.getState() as unknown as GameState);
+    store.setState({ quest: EMPTY_QUEST_SLICE, world: answered.world } as never);
 }
 
 function saveQuietly(store: AppStore): void {
@@ -71,7 +77,9 @@ export function acceptQuestStepAction(store: AppStore): boolean {
     const before = store.getState() as unknown as GameState;
     const next = acceptQuestStep(before, open.questline, open.node);
     if (next === before) return false;
-    store.setState({ quests: next.quests, world: next.world } as never);
+    // The node is spent: the arrival it owed is answered in the same write.
+    const answered = answerUnsettledArrival(next);
+    store.setState({ quests: answered.quests, world: answered.world } as never);
     saveQuietly(store);
     // The run log: the step taken on this quest node.
     recordQuestStep(store, { questId: open.questline, stepId: String(open.node) }, 'accept');
