@@ -724,6 +724,98 @@ test('the land step names Miserere\'s landing in a marked local block; kit text 
   assert.doesNotMatch(landing, /commit and `git push\s+origin main` as before/, 'D84 path split is gone (D119)')
 })
 
+// --- the queue-only verbs land by a review:plan-only PR (spec 197) -----------
+
+const QUEUE_VERBS = [
+  ['critique', 'skills/critique.md', 'p<N>'],
+  ['triage', 'skills/triage.md', '<YYYY-MM-DD>-<hhmm>'],
+  ['expand', 'skills/expand.md', 'p<N>'],
+  ['oversight', 'skills/oversight.md', '<YYYY-MM-DD>-<hhmm>'],
+  ['consolidate', 'skills/consolidate.md', '<YYYY-MM-DD>'],
+  ['digest', 'skills/digest.md', '<YYYY-MM-DD>'],
+]
+const flatten = (s) => s.replace(/\\\n/g, ' ').replace(/\s+/g, ' ')
+
+test('each queue-only verb opens a plan-only PR through loop-land, on loop/<verb>-<slug>, inside a local block', () => {
+  for (const [verb, file, slug] of QUEUE_VERBS) {
+    const text = read(file).replace(/\r\n/g, '\n')
+    const flat = flatten(text)
+    assert.ok(flat.includes(`loop-land.mjs open --verb ${verb} --slug ${slug} --size S --area loop --review plan-only`), `${file} opens the PR with the verb, slug, size, area and review label`)
+    assert.ok(flat.includes(`loop/${verb}-${slug}`), `${file} names its branch loop/${verb}-${slug}`)
+    const block = text.slice(text.indexOf('<!-- miserere:local'), text.indexOf('<!-- /miserere:local -->'))
+    assert.ok(block.length > 0, `${file} wraps its landing block in a miserere:local pair`)
+    assert.match(flatten(block), /loop-land\.mjs open --verb|never a push to `main`/, `${file}'s block is the landing`)
+    assert.match(flatten(block), /plan-only PR not opened: no gh/, `${file} ends without landing when there is no gh`)
+  }
+  const iterate = flatten(read('skills/iterate.lanes.md'))
+  assert.ok(iterate.includes('loop-land.mjs open --verb iterate --slug <id> --size S --area loop --review plan-only'), '/iterate\'s plan-only fix opens a plan-only PR')
+  assert.doesNotMatch(iterate, /plan-only fix pushes `main`|stays on `main`/)
+  const dev = read('docs/nexus-deviations.md')
+  assert.match(dev, /queue-only verbs land by a `review:plan-only` PR/, '§ Carried names the blocks')
+  for (const [, file] of QUEUE_VERBS) assert.ok(dev.slice(dev.indexOf('## Carried')).includes(file), `§ Carried names ${file}`)
+})
+
+test('march.lanes counts the cap with loop-land, treats an open verb PR as not due, and ends a no-gh queue verb unlanded', () => {
+  const lanes = flatten(read('skills/march.lanes.md'))
+  assert.ok(lanes.includes('`node scripts/loop-land.mjs cap` exits 3'), 'the pr-cap lane calls the cap command')
+  assert.ok(lanes.includes('node scripts/loop-land.mjs cap # exit 3 at the cap'), 'the cap section calls the cap command')
+  assert.doesNotMatch(lanes, /jq 'length'|--jq length/, 'no second definition of the count')
+  assert.ok(lanes.includes('node scripts/loop-land.mjs inflight critique` exits 1'), 'the critique gate reads the open pass')
+  assert.ok(lanes.includes('node scripts/loop-land.mjs inflight expand` exits 1'), 'the expand gate reads the open pass')
+  assert.ok(lanes.includes('A pass in flight is a pass done') && lanes.includes("and `/digest`'s) say so"), 'digest is named as gated too')
+  assert.ok(lanes.includes('with no `gh` commits on its `loop/<verb>-<slug>` branch, reports "plan-only PR not opened: no gh" and ends without landing'), 'no gh ends the verb unlanded')
+  assert.doesNotMatch(lanes, /plan-only verbs still run/, 'the old no-gh rule is gone')
+})
+
+// The matcher the guard uses, and the files allowed to name a push to main.
+const PUSH_COMMAND = /\bgit push\b[^\n`]*\s(?:HEAD:)?(?:refs\/heads\/)?main\b/
+const PUSH_PROSE = /\bpush(?:es)? `?main\b/gi
+function pushesToMain(text) {
+  const hits = []
+  for (const line of text.split('\n')) if (PUSH_COMMAND.test(line)) hits.push(line.trim())
+  const flat = text.replace(/\s+/g, ' ')
+  for (const m of flat.matchAll(PUSH_PROSE)) {
+    const before = flat.slice(Math.max(0, m.index - 30), m.index)
+    if (/never |not |no /i.test(before)) continue
+    hits.push(flat.slice(Math.max(0, m.index - 30), m.index + 40))
+  }
+  return hits
+}
+// fix-ci repairs red main (AGENTS.md rule 1); march.lanes names an attended session at T's word.
+const PUSH_ALLOWED = {
+  'skills/fix-ci.md': 'fix-ci pushes red main by design (AGENTS.md rule 1)',
+  'skills/march.lanes.md': 'one line: an attended session with T may push main at his word',
+}
+
+test('the guard matcher fires on a git push to main and on "pushes main" prose, and not on a "never" line', () => {
+  assert.equal(pushesToMain('git push origin main').length, 1)
+  assert.equal(pushesToMain('git push origin HEAD:main').length, 1)
+  assert.equal(pushesToMain('git push -u origin loop/critique-p4').length, 0)
+  assert.equal(pushesToMain('it is plan-only and pushes `main` directly').length, 1)
+  assert.equal(pushesToMain('it is plan-only and pushes\n`main` directly').length, 1, 'across a line break')
+  assert.equal(pushesToMain('it never pushes `main`').length, 0)
+})
+
+test('no skill pushes main: only the named allowlist does', () => {
+  const files = [...fs.readdirSync(path.join(ROOT, 'skills')).filter((f) => f.endsWith('.md')).map((f) => `skills/${f}`), ...fs.readdirSync(path.join(ROOT, 'skills/next')).filter((f) => f.endsWith('.md')).map((f) => `skills/next/${f}`)]
+  for (const f of files) {
+    const hits = pushesToMain(read(f))
+    if (PUSH_ALLOWED[f]) continue
+    assert.deepEqual(hits, [], `${f} pushes main: land it by a PR (spec 197)`)
+  }
+  assert.ok(Object.keys(PUSH_ALLOWED).every((f) => fs.existsSync(path.join(ROOT, f))))
+  assert.equal(pushesToMain(read('skills/march.lanes.md')).filter((h) => !/at T's word/.test(h)).length, 0, 'march.lanes has the one attended line and nothing else')
+})
+
+test('AGENTS.md rule 1, bearings and the workflows README say queue-only verbs land by plan-only PR', () => {
+  const agents = read('AGENTS.md').replace(/\s+/g, ' ')
+  assert.doesNotMatch(agents, /until their own move onto PRs|queue-only verbs' bookkeeping commits/, 'rule 1 no longer says the verbs push main')
+  assert.match(agents, /queue-only verbs \(critique, triage, expand, oversight, consolidate, digest[^)]*\) land their bookkeeping commits[^.]*as a `review:plan-only` PR outside the cap of 5/)
+  assert.match(read('plan/bearings.md'), /queue-only verbs land by `review:plan-only` PR/)
+  assert.doesNotMatch(read('plan/bearings.md'), /plan-only pushes `main`/)
+  assert.doesNotMatch(read(`${WF}/README.md`).replace(/\s+/g, ' '), /the loop pushes plan-only, telemetry and `fix-ci` commits straight to `main`/)
+})
+
 // --- /plot and /messy are only ever fired by T ------------------------------
 
 // The one exception: claude.yml's route step, which runs only on T's own

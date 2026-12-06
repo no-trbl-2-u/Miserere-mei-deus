@@ -382,10 +382,8 @@ ambiguity.)
   not hold, it says so and stops. `docs/narrative/` (style constitution,
   voice registers, lexicon, anti-imitation, the delivery register) is craft
   law and binds.
-- **Direct pushes to `main` (amended by R11, D84).** Sanctioned for
-  plan-only commits (`plan/`, `telemetry/`, `docs/reports/`, `devlog/entries/`;
-  except `/plot`, which opens a `plot` PR, D93), for
-  `/fix-ci` on red `main`, and for attended sessions at T's word (T
+- **Direct pushes to `main` (amended by R11, D84; the queue verbs moved onto PRs, spec 197).**
+  Sanctioned for `/fix-ci` on red `main`, and for attended sessions at T's word (T
   direct, 2026-08-08: *"Direct pushes to main are fine, keep going."*).
   Every other loop change lands by a `loop:pr` PR that T merges. The
   verify gate still runs pre-commit, the CI gate after the push, and no
@@ -593,7 +591,7 @@ deploy gate is unaffected — a skipped job does not fail the run.
 - **The loop was PAUSED for R11 (2026-10-12) and is live again.** `march`
   and `night` were disabled for the R11 rewrite and re-enabled the same day
   after #503 merged (R11 item 9, done; `plan/revamp/loop.md`).
-- **Loop code lands by PR; plan-only pushes `main`** (D84). T reviews
+- **Loop code lands by PR; queue-only verbs land by `review:plan-only` PR** (D84, spec 197: outside the cap of 5, merged on a pass). T reviews
   each `loop:pr` PR before it lands; `/oversight` audits the rest after
   the fact. Runner minutes for the PR flow are free (public repo); the
   paid part is Claude usage, a Haiku run per red check (≤2 per PR) or
