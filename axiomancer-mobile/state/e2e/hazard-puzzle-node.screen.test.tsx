@@ -185,7 +185,7 @@ describe("hazard screen — the node's own line (NV1t, A21)", () => {
         }
     });
 
-    it('holds the line back over the stakes card, then pins the longest on the open board after Face it', () => {
+    it('holds the line back over the stakes card, then pins the longest on the puzzle board after Face it', () => {
         const longest = [...hazardNodes].sort((a, b) => lineOf(b).length - lineOf(a).length)[0]!;
         const { store } = arriveAt(longest);
         expect(screen.queryByTestId('hazard-node-line')).toBeNull();
