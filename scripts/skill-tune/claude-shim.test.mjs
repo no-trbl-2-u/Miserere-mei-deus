@@ -62,4 +62,5 @@ test('SKILLTUNE_FAKE answers each call kind with no model call, and still counts
   assert.equal(r.run('--output-format', 'text').stdout.trim(), 'A')
   assert.match(r.run('--output-format', 'text', '--', 'q').stdout, /<answer>/)
   assert.equal(r.count(), '3')
+  assert.throws(() => r.argv(), { code: 'ENOENT' }, 'fake mode never reached the real CLI')
 })
