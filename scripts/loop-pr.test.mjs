@@ -774,7 +774,7 @@ test('no other skill dispatches /pilot, and it has a doorway', () => {
   assert.match(door, /Argument: \$ARGUMENTS/)
 })
 
-test("/heads-down is the kit's, stock; ours is retired into /pilot", () => {
+test("/heads-down is the kit's, stock but for the marked Retro line; ours is retired into /pilot", () => {
   const hd = read('skills/heads-down.md')
   assert.match(hd, /^# Skill: heads-down \(nexus\)$/m)
   assert.match(hd, /loop `\/next` through/)
@@ -1050,11 +1050,21 @@ test('hasMarker finds conflict markers and nothing else', () => {
 
 // --- every closing verb ends with a Retro ------------------------------------
 
-test('a shipped chunk, iterate, critique, fix-ci and plot each run the Retro', () => {
+test('a shipped chunk, iterate, critique, fix-ci, plot and review-fix each run the Retro', () => {
   for (const f of ['march.lanes', 'iterate.lanes', 'critique', 'fix-ci', 'plot']) {
     assert.match(read(`skills/${f}.md`), /skills\/march\.md` §3 "Retro"/, f)
   }
+  assert.match(read('skills/review-fix.md'), /\*\*Retro\.\*\*[^]*`Retro: clean`/, 'review-fix has a Retro step that records its outcome')
   assert.match(march, /### Retro\n/)
+})
+
+test('every closing path names where the Retro outcome is recorded', () => {
+  const flat = (f) => read(f).replace(/\s+/g, ' ')
+  assert.match(flat('skills/next/land.md'), /`retro: clean`, or what it filed, `lesson:<slug>`, `footgun`/, 'land.md local block')
+  assert.match(flat('skills/march.lanes.md'), /a chunk's pending close carries `retro: clean`/, 'the Retro notes, step 5')
+  assert.match(flat('skills/heads-down.md'), /each iteration's close records the outcome as `retro:`/)
+  assert.match(flat('skills/pilot.md'), /recorded in each worker's pending close as `retro:`/)
+  assert.match(flat('skills/pilot.md'), /each worker's close carries `retro:`/)
 })
 
 // --- the visual re-stamp (phase VE1c, A7) -------------------------------------

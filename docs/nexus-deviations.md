@@ -248,7 +248,7 @@ finishes the row.
 | plot: every new chunk gets a deadlines home | KEEP | `skills/plot.md` §7.2 (aliases, Held lines, the reconcile) | carried |
 | plot: never fired by the loop | KEEP | `skills/plot.md` §7.6; `scripts/loop-pr.test.mjs` | carried |
 | messy: `[owner]` candidates, deadlines reconcile | KEEP | `skills/messy.md` §7 | carried |
-| heads-down: parallel waves | KEEP, renamed | `skills/pilot.md`, `.claude/commands/pilot.md` (nexus's frame around our waves; §6 there says which part came from where, for every sync that changes nexus's `/heads-down`); `skills/heads-down.md` and its command are the kit's, stock | renamed `/pilot` in NX1g |
+| heads-down: parallel waves | KEEP, renamed | `skills/pilot.md`, `.claude/commands/pilot.md` (nexus's frame around our waves; §6 there says which part came from where, for every sync that changes nexus's `/heads-down`); `skills/heads-down.md` and its command are the kit's, stock, but for one marked local line naming the Retro's `retro:` record (spec 203) | renamed `/pilot` in NX1g |
 | oversight: `[loop-call]` ratify, NEEDS_T Q0, asking-well | MERGE | `skills/oversight.md` (ours, refs updated) | kept ours whole; v2's lock asks and audit mode not folded in yet (first sync) |
 | iterate: content gaps filed; in-tick defect commit; game audit categories | KEEP / MERGE | `skills/iterate.lanes.md` (19 lanes the upgrader moved, verbatim) | carried |
 | critique, digest, expand, triage (and R4's `[loop-call]`) | KEEP | `skills/critique.md`, `skills/digest.md`, `skills/expand.md`, `skills/triage.md` (ours, refs updated) | kept |

@@ -356,7 +356,7 @@ gh pr checks "loop/<verb>-<slug>" --repo "$GH_REPO" --required --watch --fail-fa
 
 ### Retro
 
-Closes `ship-a-phase`, `iterate`, `critique`, `fix-ci` and `plot`,
+Closes `ship-a-phase`, `iterate`, `critique`, `fix-ci`, `plot` and `review-fix`,
 even a tick that shipped nothing. Lesson format and the ladder live
 in the `plan/lessons.md` header; `scripts/check-lessons.mjs` lints it.
 
@@ -382,9 +382,16 @@ in the `plan/lessons.md` header; `scripts/check-lessons.mjs` lints it.
    the fact (THE OPEN GATE).
 4. If one of the verb's own steps misled you, tighten that step (it
    may only get safer or clearer).
-5. "retro: clean" is a valid outcome and needs no commit. Otherwise
+5. "retro: clean" is a valid outcome and needs no commit, but it is
+   recorded, not left to the report: a chunk's pending close carries
+   `retro: clean` (or `lesson:<slug>`, `footgun`, `needs-t:<slug>`,
+   comma-separated) in its front matter, and a PR that closes no chunk
+   carries a `Retro:` line in its body with the same values. Otherwise
    commit `lessons: retro <verb> <N>` (plan-only: it rides the tick's
-   PR if there is one, else pushes `main`).
+   PR if there is one, else pushes `main`). `plan-check` fails a close
+   dated on or after `retroFrom` without it
+   (`scripts/plan/retro-local.mjs`). A direct push (a fix of red
+   `main`, an attended session) has no PR to carry it and is exempt.
 
 
 ### Shipping a chunk (the v1 ship-a-phase's mirror, PR and close steps)
