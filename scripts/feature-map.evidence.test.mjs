@@ -62,7 +62,7 @@ test('names: an aliased feature takes its display name, an unaliased one keeps i
   assert.equal(f['area:World'].named, true)
   assert.equal(f['route:village'].name, 'Village')
   assert.equal(f['route:village'].named, false)
-  assert.deepEqual(Object.keys(f['route:rest']), ['id', 'name', 'kind', 'group', 'source', 'named', 'reachable', 'driven', 'tested', 'needsPitch'])
+  assert.deepEqual(Object.keys(f['route:rest']), ['id', 'name', 'kind', 'group', 'source', 'named', 'reachable', 'played', 'driven', 'tested', 'needsPitch'])
 })
 
 test('names: a table entry for a feature that does not exist fails the run', () => {
@@ -78,6 +78,64 @@ test('reachable: a flow path from index for routes, a coupling path for areas, w
   assert.deepEqual(f['area:World'].reachable, { value: true, source: 'coupling path from a reachable route: route:rest -> area:World' })
   assert.deepEqual(f['area:Cards'].reachable, { value: true, source: 'coupling path from a reachable route: route:rest -> area:World -> area:Cards' })
   assert.deepEqual(f['area:Log'].reachable, { value: false, source: 'no coupling path from a reachable route' })
+})
+
+const GATED = {
+  'axiomancer-mobile/app/_layout.tsx': `import { Gate } from '@/components/Gate'\nexport default function L() { return <Gate /> }\n`,
+  'axiomancer-mobile/components/Gate.tsx': `import { useRouter } from '@/lib/router'\nexport function Gate() { const router = useRouter(); router.push('/rest' as never); router.push('/orphan' as never); return null }\n`,
+  'axiomancer-mobile/app/index.tsx': `const router = { push(_h: string) {} }\nexport default function I() { router.push('/village'); return null }\n`,
+  'scripts/feature-map.gates.json': JSON.stringify({
+    'route:rest': { kind: 'rest' },
+    'route:orphan': { none: true, reason: 'sealed for the test' },
+  }),
+  'scripts/feature-map.act1-kinds.json': JSON.stringify({ carried: ['rest', 'village'] }),
+}
+
+test('played: a gate route follows the gate table and the Act 1 kinds, a plain flow path is played, none carries its reason', () => {
+  const f = byId(buildFeatureMap(makeFixture(GATED)))
+  assert.deepEqual(f['route:index'].played, { value: true, source: 'entry route' })
+  assert.deepEqual(f['route:village'].played, { value: true, source: 'flow path from route:index past no shell gate: route:index -> route:village' })
+  assert.deepEqual(f['route:rest'].played, { value: true, source: 'the Act 1 pools carry the rest event kind' })
+  assert.deepEqual(f['route:rest'].reachable.value, true, 'reachable still counts the gate edge')
+  assert.deepEqual(f['route:orphan'].played, { value: false, source: 'sealed for the test' })
+  assert.equal(f['route:orphan'].reachable.value, true)
+  assert.deepEqual(f['area:World'].played, { value: true, source: 'coupling path from a played route: route:rest -> area:World' })
+})
+
+test('played: a kind the Act 1 pools do not carry is not played, and a counter is named in the source', () => {
+  const dir = makeFixture({
+    ...GATED,
+    'scripts/feature-map.gates.json': JSON.stringify({
+      'route:rest': { kind: 'village', counter: 'anvil' },
+      'route:orphan': { kind: 'labyrinth' },
+    }),
+  })
+  const f = byId(buildFeatureMap(dir))
+  assert.deepEqual(f['route:rest'].played, { value: true, source: 'the Act 1 pools carry the village event kind and the village hub carries the anvil counter' })
+  assert.deepEqual(f['route:orphan'].played, { value: false, source: 'no Act 1 pool carries the labyrinth event kind' })
+})
+
+test('played: a route fed by a shell gate with no entry in the gate table fails the run', () => {
+  const dir = makeFixture({ ...GATED, 'scripts/feature-map.gates.json': JSON.stringify({ 'route:rest': { kind: 'rest' } }) })
+  assert.throws(() => buildFeatureMap(dir), /route:orphan is fed by a shell gate and has no entry in scripts\/feature-map\.gates\.json/)
+})
+
+test('played: a gate table entry that names no feature, or states neither a kind nor none, fails the run', () => {
+  assert.throws(() => buildFeatureMap(makeFixture({ ...GATED, 'scripts/feature-map.gates.json': JSON.stringify({ 'route:gone': { kind: 'rest' } }) })), /route:gone, which is not a feature/)
+  assert.throws(() => buildFeatureMap(makeFixture({ ...GATED, 'scripts/feature-map.gates.json': JSON.stringify({ 'route:rest': { none: true } }) })), /needs either a kind or none: true with a reason/)
+})
+
+test('played: the committed gate table covers every gate-fed route, and the dialogue and labyrinth are the unplayed reachable routes', () => {
+  const committed = JSON.parse(fs.readFileSync(path.join(ROOT, OUT_PATH), 'utf8'))
+  const table = JSON.parse(fs.readFileSync(path.join(ROOT, 'scripts/feature-map.gates.json'), 'utf8'))
+  const gateFed = new Set(committed.edges.filter((e) => e.kind === 'flow' && /Gate\.tsx$/.test(e.file)).map((e) => e.to))
+  assert.deepEqual([...gateFed].filter((id) => !table[id]), [])
+  const f = byId(committed)
+  for (const id of ['route:rest', 'route:village', 'route:blacksmith']) assert.equal(f[id].played.value, true, id)
+  assert.deepEqual(f['route:dialogue'].played, { value: false, source: 'no map event seeds a dialogue; Act 1 stages no NPC' })
+  assert.deepEqual(f['route:labyrinth'].played, { value: false, source: 'sealed, D54; re-theme is B9 (134.9)' })
+  const unplayed = committed.features.filter((x) => x.kind !== 'engine-area' && x.reachable.value && !x.played.value).map((x) => x.id)
+  assert.deepEqual(unplayed, ['route:dialogue', 'route:labyrinth'])
 })
 
 test('driven: a driver names the href; a non-driver, a non-URL interpolation and a bare slash do not count', () => {
@@ -126,7 +184,7 @@ test('the committed map carries every flag with its source on every feature', ()
   const committed = JSON.parse(fs.readFileSync(path.join(ROOT, OUT_PATH), 'utf8'))
   for (const f of committed.features) {
     assert.equal(typeof f.named, 'boolean', f.id)
-    for (const flag of ['reachable', 'driven', 'tested', 'needsPitch']) {
+    for (const flag of ['reachable', 'played', 'driven', 'tested', 'needsPitch']) {
       assert.equal(typeof f[flag].value, 'boolean', `${f.id} ${flag}`)
       assert.ok('source' in f[flag], `${f.id} ${flag} has a source`)
     }

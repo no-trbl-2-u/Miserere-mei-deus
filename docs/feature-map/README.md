@@ -7,53 +7,53 @@ that group's canvas in `Features/`, whose cards open the feature notes. Coupling
 Briefs: `plan/phases/phase_FM1_feature_map.md`, `plan/phases/phase_FM2_modular_feature_map.md`.
 
 <!-- feature-table:start -->
-| Feature | Kind | Reachable | Driven | Tested | Needs a pitch |
-|---|---|---|---|---|---|
-| Character | route | yes | yes | yes | no |
-| Deck | route | yes | yes | yes | no |
-| The map | route | yes | yes | yes | no |
-| Inventory | route | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Inventory") |
-| Memoir | route | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Memoir") |
-| Settings | route | yes | no | yes | no |
-| The Anvil | route | yes | yes | yes | no |
-| Loot cache | route | yes | yes | yes | no |
-| Chapter Complete | route | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Chapter Complete") |
-| Character Select | route | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Character Select") |
-| Encounter | route | yes | yes | yes | no |
-| Cutscene | route | yes | yes | yes | no |
-| Death Return | route | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Death Return") |
-| Dialogue | route | yes | yes | yes | no |
-| Game Over | route | no | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Game Over") |
-| Index | route | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Index") |
-| Reward | route | yes | no | yes | no |
-| Quest | route | yes | yes | yes | no |
-| Rest | route | yes | yes | yes | no |
-| Saves | route | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Saves") |
-| Settings | route | yes | yes | yes | no |
-| Travel | route | yes | yes | yes | no |
-| Village | route | yes | yes | yes | no |
-| Village Rest | route | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Village Rest") |
-| Village Shop | route | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Village Shop") |
-| The hazard minigame | route | yes | yes | yes | no |
-| The Labyrinth | route | yes | yes | yes | no |
-| Atlas | engine area | no | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Atlas") |
-| Cards | engine area | yes | yes | yes | no |
-| VITAE and stats | engine area | yes | yes | yes | no |
-| A fight | engine area | yes | yes | yes | no |
-| Effects | engine area | yes | yes | yes | no |
-| The foes | engine area | yes | yes | yes | no |
-| Game | engine area | yes | yes | yes | no |
-| Items | engine area | yes | yes | yes | no |
-| Log | engine area | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Log") |
-| NPCs | engine area | yes | yes | yes | no |
-| The world | engine area | yes | yes | yes | no |
-| The dev menu | dev route | yes | yes | yes | no |
-| Devart | dev route | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devart") |
-| Devart Rooms | dev route | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devart Rooms") |
-| Devdefeat | dev route | no | yes | no | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devdefeat") |
-| Devframes | dev route | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devframes") |
-| The hazard puzzle demos | dev route | yes | yes | yes | no |
-| Devvictory | dev route | no | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devvictory") |
+| Feature | Kind | Reachable | Played | Driven | Tested | Needs a pitch |
+|---|---|---|---|---|---|---|
+| Character | route | yes | yes | yes | yes | no |
+| Deck | route | yes | yes | yes | yes | no |
+| The map | route | yes | yes | yes | yes | no |
+| Inventory | route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Inventory") |
+| Memoir | route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Memoir") |
+| Settings | route | yes | yes | no | yes | no |
+| The Anvil | route | yes | yes | yes | yes | no |
+| Loot cache | route | yes | yes | yes | yes | no |
+| Chapter Complete | route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Chapter Complete") |
+| Character Select | route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Character Select") |
+| Encounter | route | yes | yes | yes | yes | no |
+| Cutscene | route | yes | yes | yes | yes | no |
+| Death Return | route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Death Return") |
+| Dialogue | route | yes | no | yes | yes | no |
+| Game Over | route | no | no | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Game Over") |
+| Index | route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Index") |
+| Reward | route | yes | yes | no | yes | no |
+| Quest | route | yes | yes | yes | yes | no |
+| Rest | route | yes | yes | yes | yes | no |
+| Saves | route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Saves") |
+| Settings | route | yes | yes | yes | yes | no |
+| Travel | route | yes | yes | yes | yes | no |
+| Village | route | yes | yes | yes | yes | no |
+| Village Rest | route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Village Rest") |
+| Village Shop | route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Village Shop") |
+| The hazard minigame | route | yes | yes | yes | yes | no |
+| The Labyrinth | route | yes | no | yes | yes | no |
+| Atlas | engine area | no | no | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Atlas") |
+| Cards | engine area | yes | yes | yes | yes | no |
+| VITAE and stats | engine area | yes | yes | yes | yes | no |
+| A fight | engine area | yes | yes | yes | yes | no |
+| Effects | engine area | yes | yes | yes | yes | no |
+| The foes | engine area | yes | yes | yes | yes | no |
+| Game | engine area | yes | yes | yes | yes | no |
+| Items | engine area | yes | yes | yes | yes | no |
+| Log | engine area | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Log") |
+| NPCs | engine area | yes | yes | yes | yes | no |
+| The world | engine area | yes | yes | yes | yes | no |
+| The dev menu | dev route | yes | yes | yes | yes | no |
+| Devart | dev route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devart") |
+| Devart Rooms | dev route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devart Rooms") |
+| Devdefeat | dev route | no | no | yes | no | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devdefeat") |
+| Devframes | dev route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devframes") |
+| The hazard puzzle demos | dev route | yes | yes | yes | yes | no |
+| Devvictory | dev route | no | no | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devvictory") |
 <!-- feature-table:end -->
 
 ## Anomalies
@@ -63,6 +63,13 @@ Briefs: `plan/phases/phase_FM1_feature_map.md`, `plan/phases/phase_FM2_modular_f
 - Game Over (`route:game-over`)
 - Devdefeat (`route:devdefeat`)
 - Devvictory (`route:devvictory`)
+
+### Wired but not played
+
+Reachable routes (a flow path exists, shell gates included) that no play from a fresh save reaches, with the reason.
+
+- Dialogue (`route:dialogue`): no map event seeds a dialogue; Act 1 stages no NPC
+- The Labyrinth (`route:labyrinth`): sealed, D54; re-theme is B9 (134.9)
 
 ### Routes with no way out but back
 

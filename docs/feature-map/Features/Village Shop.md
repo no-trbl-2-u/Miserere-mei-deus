@@ -2,6 +2,7 @@
 kind: "route"
 group: "world"
 reachable: "yes"
+played: "yes"
 driven: "no"
 tested: "yes"
 needsPitch: "yes"
