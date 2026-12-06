@@ -24,7 +24,7 @@ const TEST_FILE = /\.(test|spec)\.[a-z]+$|\.fixture\.[a-z]+$/;
 function walk(dir: string, out: string[]): void {
     for (const entry of fs.readdirSync(dir, { withFileTypes: true })) {
         if (entry.isDirectory()) {
-            if (!SKIP_DIRS.has(entry.name)) walk(path.join(dir, entry.name), out);
+            if (!SKIP_DIRS.has(entry.name) && !entry.name.startsWith('.')) walk(path.join(dir, entry.name), out);
         } else if (SOURCE_EXT.test(entry.name) && !TEST_FILE.test(entry.name)) {
             out.push(path.join(dir, entry.name));
         }
