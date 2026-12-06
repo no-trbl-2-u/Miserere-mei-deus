@@ -86,8 +86,7 @@ export default function HazardScreen() {
     if (puzzle !== null) {
         return (
             <View style={styles.root}>
-                {lineView}
-                <HazardPuzzleNodeBoard play={puzzle} clockPaused={clockPaused} />
+                <HazardPuzzleNodeBoard play={puzzle} clockPaused={clockPaused} line={line} />
             </View>
         );
     }
