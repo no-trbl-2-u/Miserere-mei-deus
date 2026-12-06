@@ -67,7 +67,6 @@
   - `VILLAGE_CARD_SHOP_LINE` and `VILLAGE_EQUIPMENT_LINE` (read by nothing) are deleted.
   - `VILLAGE_HOST_LINE`, `QUEST_GIVER_FALLBACK` and `QUEST_LOCKED_LINE`, the fallbacks for a node that authors no line of its own, are removed.
   - A village node's description and a quest node's description and locked line become required. A test over every chapter's village and quest nodes fails on a missing one.
-- **A24** A Breakwater fight, elite or boss node whose arrival line T has approved opens on the narrator card (the cutscene screen's look: the teller over a vellum panel) before the fight reveal; an elite's card adds its "Holds the road to <place>" line. A node whose line is still a placeholder shows no card. The reveal itself stays as T settled it on 2026-11-11 (name, LEVEL, VITAE, figure; FR1a). A screen test pins a card, an elite's road line and a placeholder node with no card (T, 2026-12-05: option C of the four placements).
 
 ## Open questions
 
@@ -81,7 +80,7 @@ None open. Settled by T on 2026-11-12: the word caps stay; the six `DRAFT (Claud
 
 ## Chunks
 
-Measure: 8 open · 17 closed · next A26
+Measure: 7 open · 18 closed · next A26
 
 - [ ] **177.3** T reviews the Chapter 1 drafts (attended) · S · closes A3 · needs — · alias: NV1c
   - T approved the 22 scenes, the quest names and lines, the four refusals and the two gate lines on 2026-11-12; they are in `plan/ballots/narrator-chapter1.md` and need no further review. What is left for this chunk is every other Chapter 1 surface, none of it drafted from the new story yet: the map blurbs, the arrival lines, the hazard, rest, dream, travel, village and loot lines, the screen copy and the enemy descriptions. They are drafted with `/narrate` from `axiomancer-mechanics/content/story/story-overview.md` once 177.11 has amended the voice rules, added to that ledger, and reviewed by T there (a review page is redrawn only if T asks for one); the session writes each verdict under `## Verdicts`.
@@ -103,7 +102,3 @@ Measure: 8 open · 17 closed · next A26
 - [ ] **177.22** No `[content]` fallback can reach a Chapter 1 screen · S · closes A23 · needs — · alias: NV1v
   - `state/presenters/village.copy.ts`, `village.engine.ts`, `quest.copy.ts`, `quest.engine.ts`, the quest and village node types, and a test over every chapter's nodes.
   - Measure: grep finds none of the five constants; the new test passes on main's content.
-- [ ] **177.23** A fight's arrival line plays on a narrator card before the reveal · S · closes A24 · needs — · alias: NV1w
-  - The before-scene path (`resolve-map-event.ts`, `game.reducer.ts`, `state/actions.ts`, `app/cutscene/index.tsx`) plays a one-panel card from `arrivalLineAt`; `state/presenters/encounter-reveal.engine.ts` keeps `arrivalLine` and `roadLine` for it and the reveal draws neither; `arrival-lines.ts`'s comment says where the line shows.
-  - A node with a before-scene plays the arrival line as that scene's last panel [T to confirm #3]. The card plays once per run per node, like the before-scenes [T to confirm #4].
-  - Measure: the screen test passes; with one test-only approved line, a 390 px screenshot of the card and of the unchanged reveal is in the PR.
