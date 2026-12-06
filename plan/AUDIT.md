@@ -549,7 +549,7 @@
   prior critique. Ongoing drain.
 - next: /iterate
 
-### [1.5] `HazardBoard.tsx` file-length outlier (~815 lines)
+### [x] [1.5] `HazardBoard.tsx` file-length outlier (~815 lines) — closed 2026-12-06
 - category: debt
 - impact: 3
 - ease: 5
