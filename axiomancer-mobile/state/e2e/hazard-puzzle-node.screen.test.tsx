@@ -25,6 +25,7 @@ import { HazardBoard } from '@/components/hazard/HazardBoard';
 import { DICE_ROLL_OVERLAY_MS } from '@/components/hazard/HazardOverlays';
 import { HAZARD_PUZZLE_TICK_MS } from '@/components/hazard/puzzle/useHazardPuzzleClock';
 import { createAppActions } from '@/state/actions';
+import { HAZARD_PUZZLE_RESOLVE_HINT } from '@/state/presenters/hazard-puzzle.copy';
 import { hazardPuzzleClockFor } from '@/state/presenters/hazard-puzzle.engine';
 import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
@@ -101,6 +102,17 @@ describe('hazard screen — a puzzle node (the wreck)', () => {
         const candidate = getHazardPuzzleCandidate(BREAKWATER_HAZARD_PUZZLES['bw-h4']!);
         const seconds = hazardPuzzleClockFor(candidate, candidate.route);
         expect(screen.getByText(`Time: ${seconds} secs`)).toBeTruthy();
+    });
+
+    it('the stakes card shows the three-line how-it-plays block and the board foot shows one rules line', () => {
+        openWreck();
+        for (const id of ['RULES_CARD_1', 'RULES_CARD_2', 'RULES_CARD_3']) {
+            expect(screen.getByTestId(`hazard-stakes-${id}`)).toBeTruthy();
+        }
+        expect(screen.queryByTestId('hazard-stakes-RULES_CARD_4')).toBeNull();
+        fireEvent.press(screen.getByTestId('hazard-stakes-face'));
+        expect(screen.getByTestId('hazard-board-RULES_BOARD_1')).toBeTruthy();
+        expect(screen.getByText(HAZARD_PUZZLE_RESOLVE_HINT)).toBeTruthy();
     });
 
     it('Face it opens the puzzle board with no route select; CONFIRM claims; the outcome closes back to the map', () => {

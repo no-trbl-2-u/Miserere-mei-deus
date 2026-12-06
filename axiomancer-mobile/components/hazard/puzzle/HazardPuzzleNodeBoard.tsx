@@ -42,6 +42,7 @@ import {
     selectHazardPuzzleUnlockLine,
     selectHazardPuzzleViewModel,
 } from '@/state/presenters/hazard-puzzle.engine';
+import { HAZARD_RULES_BOARD } from '@/state/presenters/hazard-rules.copy';
 import { selectHazardPuzzleStakes } from '@/state/presenters/hazard-stakes.engine';
 import { HUE } from '@/theme/axm';
 
@@ -115,6 +116,7 @@ export function HazardPuzzleNodeBoard({ play, clockPaused }: HazardPuzzleNodeBoa
                     onInspect={setDetailCard}
                     resolveLabel={vm.resolveLabel}
                     resolveHint={HAZARD_PUZZLE_RESOLVE_HINT}
+                    rulesLine={HAZARD_RULES_BOARD}
                     dieRolls={dieRolls}
                 />
                 {outcome ? <HazardPuzzleOutcomePanel vm={outcome} onDone={() => actions.leaveHazardPuzzleNode()} /> : null}
