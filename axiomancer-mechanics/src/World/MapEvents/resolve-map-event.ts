@@ -202,11 +202,6 @@ export function isBeforeScene(event: ResolvedEvent): boolean {
 }
 
 /**
- * The before-scene step: the node's unseen `before` scene as a cutscene with
- * `slot: 'before'`, its effect applied and the node added to `seenScenes`.
- * Nothing else moves. `undefined` when the node has no scene or it was seen.
- */
-/**
  * The source of a fight node's arrival card panel (`arrival-lines.ts` registers
  * it on load: that file reads the chapter's content, which imports this one).
  */
@@ -216,6 +211,12 @@ export function registerArrivalCardSource(source: (nodeId: string) => string | u
     arrivalCardSource = source;
 }
 
+/**
+ * The before-scene step: the node's unseen `before` scene as a cutscene with
+ * `slot: 'before'`, its effect applied and the node added to `seenScenes`.
+ * Nothing else moves. `undefined` when the node was seen, or has neither a scene
+ * nor an approved arrival card.
+ */
 function playBeforeScene(state: GameState, nodeId: NodeId): ResolveMapEventResult | undefined {
     const map = state.world.currentMap;
     if ((map.seenScenes ?? []).includes(nodeId)) return undefined;
