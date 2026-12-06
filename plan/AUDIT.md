@@ -512,7 +512,7 @@
   portrait backfill) without diluting quality. No owner decision needed —
   purely executional — so filed here as `[content]`, not `[loop-call]`.
 - score: impact 4 x ease 5 / 10 = 2.0
-- plotted: NV1y, NV1z, NV2a, NV2b in spec 177 (2026-12-06, T triage). Re-counted on main: 20 of 23 roster foes carry no aftermath prose, 13 of them on the Breakwater map; the seven cut foes wait for 134.5; no screen shows either field today, so NV1y wires one first.
+- plotted: NV1y, NV2a, NV2b, NV2c in spec 177 (2026-12-06, T triage). Re-counted on main: 20 of 23 roster foes carry no aftermath prose, 13 of them on the Breakwater map; the seven cut foes wait for 134.5; no screen shows either field today, so NV1y wires one first.
 
 ### [x] Telemetry attribution is best-effort; CI logging path unverified — closed 2026-12-06
 - closed: dropped by T (2026-12-06 triage). CI ticks now write and commit per-session shards, so the CI path is shown working; the attribution guess waits on harness hook fields, with no pull.
