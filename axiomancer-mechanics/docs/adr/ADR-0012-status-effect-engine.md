@@ -40,7 +40,7 @@ Combatant-side helpers (regen, thorns, mark intensity) live in
 ### Ticking
 
 - A DoT deals `damagePerRound × intensity` as raw VITAE loss and bypasses
-  defense. `damageType` is a UI accent only.
+  defense. `accent` is a UI accent only.
 - A DoT ticks at round start unless it names an event `trigger`; an
   event-clocked DoT never ticks at the round boundary and is advanced by
   `fireDotTrigger` (`card-played` counts player card plays only).

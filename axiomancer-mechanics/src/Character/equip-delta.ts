@@ -141,7 +141,7 @@ export function computeEquipDelta(
                       player,
                       candidate,
                       candidate.slot === 'relic'
-                          ? { replaceIndex: player.equipment.relics.findIndex(a => a?.id === worn.id) }
+                          ? { position: player.equipment.relics.findIndex(a => a?.id === worn.id) }
                           : undefined,
                   ),
                   aggregateStats(candidate),

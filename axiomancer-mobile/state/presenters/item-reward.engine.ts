@@ -235,7 +235,7 @@ export function selectItemRewardVM(
         ? displacedBy(
             player,
             equipment,
-            head.replaceIndex === undefined ? undefined : { replaceIndex: head.replaceIndex },
+            head.position === undefined ? undefined : { position: head.position },
         )
         : { item: null as Equipment | null, index: null };
 

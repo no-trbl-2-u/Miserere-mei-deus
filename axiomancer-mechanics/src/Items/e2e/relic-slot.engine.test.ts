@@ -46,16 +46,16 @@ describe('any relic fits any relic slot', () => {
         },
     );
 
-    it('a fourth relic without replaceIndex is the guarded no-op', () => {
+    it('a fourth relic without position is the guarded no-op', () => {
         let c = fresh();
         for (const r of [RING, BROOCH, CIRCLET]) c = equipItem(c, r);
         expect(equipItem(c, FOURTH)).toBe(c);
     });
 
-    it.each([0, 1, 2])('a fourth relic with replaceIndex %i swaps that position', (idx) => {
+    it.each([0, 1, 2])('a fourth relic with position %i swaps that position', (idx) => {
         let c = fresh();
         for (const r of [RING, BROOCH, CIRCLET]) c = equipItem(c, r);
-        const swapped = equipItem(c, FOURTH, { replaceIndex: idx });
+        const swapped = equipItem(c, FOURTH, { position: idx });
         const expected = [RING, BROOCH, CIRCLET].map(r => r.id);
         expected[idx] = FOURTH.id;
         expect(swapped.equipment.relics.flatMap((r) => (r ? [r.id] : []))).toEqual(expected);
