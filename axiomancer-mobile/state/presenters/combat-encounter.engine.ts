@@ -941,13 +941,6 @@ export const COMBAT_LOG_TOGGLE_TEXT = 'LOG';
 export const COMBAT_LOG_TOGGLE_A11Y = 'Open the combat log';
 export const COMBAT_LOG_CLOSE_A11Y = 'Close the combat log';
 
-/** What a tap-anywhere scrim says to a screen reader. A scrim whose card holds
- *  no button of its own reads what the card shows, then the way out, so the
- *  label never hides the words it covers. */
-export const COMBAT_DISMISS_A11Y = 'Dismiss';
-export function dismissA11y(...parts: ReadonlyArray<string | null | undefined>): string {
-    return [...parts.filter((p): p is string => !!p), COMBAT_DISMISS_A11Y].join('. ');
-}
 /** The card detail and the pilgrim sheet carry a close button of their own; the
  *  scrim and the tap-anywhere wrappers behind it name the same way out. */
 export const COMBAT_CARD_DETAIL_DISMISS_A11Y = 'Dismiss card detail';

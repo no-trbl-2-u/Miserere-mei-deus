@@ -17,9 +17,10 @@ import { describe, expect, it } from '@jest/globals';
 
 import type { CombatBoardProps } from '@/components/combat/encounter/CombatBoard';
 import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncounterPanel';
+import { DISMISS_A11Y, dismissA11y } from '@/state/presenters/a11y-labels';
 import { MOMENTUM_GLOSS } from '@/state/combat/keywords';
 import {
-    COMBAT_CARD_DETAIL_DISMISS_A11Y, COMBAT_DISMISS_A11Y, COMBAT_PILGRIM_DISMISS_A11Y, dismissA11y,
+    COMBAT_CARD_DETAIL_DISMISS_A11Y, COMBAT_PILGRIM_DISMISS_A11Y,
     signatureInfoLines, type CombatEffectChipVM, type CombatSignatureVM,
 } from '@/state/presenters/combat-encounter.engine';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
@@ -55,8 +56,8 @@ function expectScrim(testID: string, label: string, hidden = false) {
 
 describe('dismissA11y', () => {
     it('reads what the scrim covers, then the way out, and skips empty parts', () => {
-        expect(dismissA11y('TITLE', null, 'Body', undefined, '')).toBe(`TITLE. Body. ${COMBAT_DISMISS_A11Y}`);
-        expect(dismissA11y()).toBe(COMBAT_DISMISS_A11Y);
+        expect(dismissA11y('TITLE', null, 'Body', undefined, '')).toBe(`TITLE. Body. ${DISMISS_A11Y}`);
+        expect(dismissA11y()).toBe(DISMISS_A11Y);
     });
 });
 
@@ -104,7 +105,7 @@ describe('CombatEncounterPanel dismiss scrims', () => {
         const label = screen.getByTestId('combat-gloss').props.accessibilityLabel as string;
         expectScrim('combat-gloss', label);
         expect(label.startsWith(`${(screen.getByTestId('combat-gloss-title').props.children as string)}. `)).toBe(true);
-        expect(label.endsWith(`. ${COMBAT_DISMISS_A11Y}`)).toBe(true);
+        expect(label.endsWith(`. ${DISMISS_A11Y}`)).toBe(true);
     });
 
     it('the pilgrim sheet steps aside for its own close button', () => {

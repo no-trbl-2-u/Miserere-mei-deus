@@ -43,6 +43,7 @@ import {
     type TooltipKind,
 } from '@/state/presenters/tooltip.engine';
 import { useGameStore } from '@/state/GameStoreProvider';
+import { DISMISS_A11Y } from '@/state/presenters/a11y-labels';
 
 import { TapTooltip } from './TapTooltip';
 
@@ -239,6 +240,8 @@ export function TooltipProvider({ children, windowSize }: TooltipProviderProps) 
                         style={StyleSheet.absoluteFill}
                         onPress={hide}
                         accessible={false}
+                        accessibilityRole="button"
+                        accessibilityLabel={DISMISS_A11Y}
                         testID="tap-tooltip-backdrop"
                     />
                     <TapTooltip

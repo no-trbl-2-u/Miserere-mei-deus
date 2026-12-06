@@ -41,7 +41,8 @@ export function KitSurface({ piece, scale, style, children, testID, wear = true,
     );
 }
 
-export function KitPressable({ piece, pressedPiece, scale, style, children, wear = true, plainOpacity = false, ...rest }: Omit<PressableProps, 'style' | 'children'> & {
+export function KitPressable({ piece, pressedPiece, scale, style, children, wear = true, plainOpacity = false, accessibilityLabel, ...rest }: Omit<PressableProps, 'style' | 'children' | 'accessibilityLabel'> & {
+    accessibilityLabel: string;
     piece: KitPiece;
     pressedPiece?: KitPiece;
     scale?: number;
@@ -51,11 +52,11 @@ export function KitPressable({ piece, pressedPiece, scale, style, children, wear
     plainOpacity?: boolean;
 }) {
     if (!wear) {
-        if (plainOpacity) return <TouchableOpacity {...(rest as object)} style={style}>{children}</TouchableOpacity>;
-        return <Pressable {...rest} style={style}>{children}</Pressable>;
+        if (plainOpacity) return <TouchableOpacity accessibilityRole="button" accessibilityLabel={accessibilityLabel} {...(rest as object)} style={style}>{children}</TouchableOpacity>;
+        return <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} {...rest} style={style}>{children}</Pressable>;
     }
     return (
-        <Pressable {...rest} style={[{ position: 'relative' }, style]}>
+        <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} {...rest} style={[{ position: 'relative' }, style]}>
             {({ pressed }) => (
                 <>
                     <KitBackdrop piece={pressed && pressedPiece ? pressedPiece : piece} scale={scale} />

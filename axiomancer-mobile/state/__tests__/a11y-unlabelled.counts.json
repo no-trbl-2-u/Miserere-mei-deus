@@ -35,44 +35,14 @@
   "axiomancer-mobile/components/experience/KitBackdrop.tsx": {
     "images": 2
   },
-  "axiomancer-mobile/components/experience/KitSurface.tsx": {
-    "pressables": 3
-  },
   "axiomancer-mobile/components/exploration/MapCanvas.tsx": {
     "images": 5
-  },
-  "axiomancer-mobile/components/hazard/HazardOverlays.tsx": {
-    "pressables": 4
-  },
-  "axiomancer-mobile/components/hazard/RewardsOverlay.tsx": {
-    "pressables": 1
-  },
-  "axiomancer-mobile/components/hazard/puzzle/HazardPuzzleOutcomePanel.tsx": {
-    "pressables": 1
-  },
-  "axiomancer-mobile/components/hazard/puzzle/HazardPuzzleStrip.tsx": {
-    "pressables": 1
-  },
-  "axiomancer-mobile/components/inventory/EquipmentDetailModal.tsx": {
-    "pressables": 2
-  },
-  "axiomancer-mobile/components/inventory/ItemModal.tsx": {
-    "pressables": 2
   },
   "axiomancer-mobile/components/labyrinth/RoomScene.tsx": {
     "images": 2
   },
-  "axiomancer-mobile/components/menu/FeedbackSheet.tsx": {
-    "pressables": 1
-  },
   "axiomancer-mobile/components/rest/CampfireFrames.tsx": {
     "images": 1
-  },
-  "axiomancer-mobile/components/settings/RulesGlossarySheet.tsx": {
-    "pressables": 1
-  },
-  "axiomancer-mobile/components/tooltip/TooltipProvider.tsx": {
-    "pressables": 1
   },
   "axiomancer-mobile/components/travel/TravelPicture.tsx": {
     "images": 2
