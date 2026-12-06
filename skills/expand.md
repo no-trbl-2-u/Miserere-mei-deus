@@ -235,7 +235,16 @@ mechanically.
 Append under `## Pending`. Update metadata header (last pass,
 pass count).
 
-### Step 5 — Commit + push
+### Step 5 — Commit + land
+
+<!-- miserere:local: queue-only verbs land by a review:plan-only PR (T, 2026-11-25), kept by every sync; docs/nexus-deviations.md § Carried -->
+Expand writes only `plan/CANDIDATES.md`, so it lands as a PR, never a push to
+`main`. Cut `loop/expand-p<N>` (`<N>` is the pass number) from a fresh
+`origin/main` before the first edit, commit there, then open the PR.
+The PR is `loop:pr` with `size:S`, `area:loop` and `review:plan-only`; it sits
+outside the cap of 5 and the review merges it on a pass (D95, D101). This
+session's telemetry shard rides it. With no `gh`, land on `main` by a direct push, as before; there is nothing to open a PR with.
+<!-- /miserere:local -->
 
 ```bash
 git add plan/CANDIDATES.md
@@ -250,7 +259,8 @@ Source signals: <brief — audit / critique / triage / spec / design / data / co
 Posture: bold. Promotion gated by /oversight.
 EOF
 )"
-git push origin main
+node scripts/loop-land.mjs open --verb expand --slug p<N> --size S --area loop --review plan-only \
+  --title "expand: pass <N> (<K> candidates)" --body-file <body>
 ```
 
 If **zero** candidates score above threshold: still update the
@@ -298,8 +308,8 @@ oversight will review and promote.
 9. **Content candidates per surface (D88, D89, D99).** A card,
    keyword, art, enemy, relic, map, NPC or event candidate is filed
    `[content]` and waits for T
-   (§6 Step 3, question 5). `/expand` is plan-only: it pushes
-   `main` and never opens a PR.
+   (§6 Step 3, question 5). `/expand` is plan-only: it lands as a
+   `review:plan-only` PR (Step 5), never a push to `main`.
 
 ## 8. Failure modes
 
@@ -340,9 +350,9 @@ gh issue list --repo $GH_REPO --label "triage:loop-queued" --json number,title
 # Write
 plan/CANDIDATES.md                      # candidates (never the build plan)
 
-# Commit + push + confirm
+# Commit + land + confirm
 git add <files>
 git commit -m "expand: pass <N> — ..."
-git push origin main
+node scripts/loop-land.mjs open --verb expand --slug p<N> --size S --area loop --review plan-only ...
 npm run deploy:check
 ```
