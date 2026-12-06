@@ -13,7 +13,7 @@ const VM_SRC = readFileSync(join(ROOT, 'state/presenters/hazard-stakes.engine.ts
 const CARD_SRC = readFileSync(join(ROOT, 'components/hazard/StakesCard.tsx'), 'utf8');
 
 /** Fields the card draws (a `stakes.<field>` read in StakesCard.tsx). */
-const DRAWN = ['place', 'goalLine', 'timeLine', 'cta'];
+const DRAWN = ['place', 'goalLine', 'timeLine', 'rulesLines', 'cta'];
 /** Fields kept for the rules and tests only; the card must not read them. */
 const RULES_ONLY = ['kindLine', 'lines'];
 

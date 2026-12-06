@@ -1,0 +1,418 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1 Lines 6</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Eagle+Lake&family=Marcellus+SC&family=MedievalSharp&family=Rosarivo&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+<!--
+  NV1x (chunk 177.24), round 6 of the Chapter 1 lines (T, 2026-12-05): the
+  arrival line of every Breakwater encounter node, 18 of them, two drafts
+  each. The stops rotate 1 to 5 across the slots in node order (slot 1 at
+  stop 1, slot 2 at stop 2, and round again); candidate a is at the slot's
+  stop and b at the next stop up (5 wraps to 1). Each card shows the arrival
+  card's mock: the teller over a vellum panel, as the cutscene screen has it,
+  shown before the fight reveal; an elite's card adds "Holds the road to
+  <place>". Verdicts go in narrator-chapter1-6.md, never narrator-chapter1.md.
+  Runs on ballot-kit.js. Tick what you keep; a slot's note is a redraw ask.
+-->
+<style>
+  /* ---- Colour tokens (light default, dark via media query or toggle) ---- */
+  :root {
+    --bg: #efe9dc;          /* page: aged paper */
+    --ink: #1b1714;         /* body text */
+    --muted: #6b6259;       /* secondary text */
+    --card: #fbf7ee;        /* card face */
+    --edge: #2a2420;        /* card border */
+    --accent: #8e1b1b;      /* banner accent */
+    --free: #3d5a40;        /* FREE line accent */
+    --paid: #7a5a12;        /* PAID line accent */
+    --art: #d9cfbd;         /* art box fill */
+    --sel: #1b1714;         /* selected card ring */
+    --btn: #1b1714;
+    --btn-ink: #fbf7ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141110; --ink: #ece4d6; --muted: #a39887; --card: #1f1a17;
+      --edge: #ece4d6; --accent: #e0504a; --free: #8fbf8f; --paid: #e0b54a;
+      --art: #2c2521; --sel: #ece4d6; --btn: #ece4d6; --btn-ink: #141110;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141110; --ink: #ece4d6; --muted: #a39887; --card: #1f1a17;
+    --edge: #ece4d6; --accent: #e0504a; --free: #8fbf8f; --paid: #e0b54a;
+    --art: #2c2521; --sel: #ece4d6; --btn: #ece4d6; --btn-ink: #141110;
+  }
+
+  /* ---- Layout ---- */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 Georgia, "Times New Roman", serif;
+  }
+  header, main, footer { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; letter-spacing: .02em; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  .legend { font-size: .9rem; color: var(--muted); margin-bottom: 16px; }
+  .legend b { color: var(--ink); }
+  .theme { float: right; }
+
+  /* One slot = heading + role + row of candidate cards + note field */
+  .slot { margin: 22px 0 8px; padding-top: 10px; border-top: 2px solid var(--edge); }
+  .slot h2 { font-size: 1.1rem; margin: 0; }
+  .slot .role { color: var(--muted); margin: 2px 0 10px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .note { width: 100%; margin-top: 8px; padding: 6px 8px; font: inherit;
+          background: var(--card); color: var(--ink); border: 1px solid var(--muted); border-radius: 4px; }
+
+  /* ---- Card face ---- */
+  label.card {
+    display: flex; flex-direction: column; cursor: pointer;
+    background: var(--card); border: 2px solid var(--edge); border-radius: 10px;
+    padding: 10px; min-height: 300px; position: relative;
+    transition: box-shadow .12s, transform .12s;
+  }
+  label.card:hover { transform: translateY(-2px); }
+  label.card.on { box-shadow: 0 0 0 4px var(--sel); }
+  .hue { font-weight: bold; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+  .name { font-weight: bold; }
+  .type { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); text-align: right; }
+  .art {
+    margin: 8px 0; height: 96px; border: 1px solid var(--edge); border-radius: 6px;
+    background: repeating-linear-gradient(45deg, var(--art) 0 6px, transparent 6px 12px);
+    display: grid; place-items: center; font-size: 2.6rem;
+  }
+  .line { margin: 4px 0; font-size: .92rem; }
+  .tag { display: inline-block; min-width: 42px; font-size: .7rem; font-weight: bold;
+         letter-spacing: .08em; padding: 1px 5px; border-radius: 3px; margin-right: 4px;
+         color: var(--card); vertical-align: 1px; }
+  .tag.free { background: var(--free); }
+  .tag.paid { background: var(--paid); }
+  .kw { font-variant: small-caps; font-weight: bold; }
+  .dur { display: flex; gap: 4px; margin: 2px 0 4px; }
+  .dur .tag { min-width: 0; }
+  .trig .ticon { display: inline-block; width: 1.3em; }
+  .why { margin-top: auto; padding-top: 8px; font-size: .8rem; color: var(--muted); font-style: italic; }
+  .pick { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; accent-color: var(--sel); }
+  .top { padding-right: 26px; }
+
+  .banner { margin: 0 0 10px; padding: 8px 10px; border: 2px dashed var(--accent); border-radius: 6px; color: var(--accent); }
+  /* ---- Mocked screens (phone width 390; the node panel wears the vellum look, W-02) ---- */
+  .fit { overflow: hidden; margin: 8px 0; border-radius: 6px; }
+  .mock { width: 390px; box-sizing: border-box; background: #0b0907; color: #ece0c8; padding: 10px; transform-origin: top left; }
+  .mock.map { padding: 10px 8px 8px; }
+  .mock.map .panel { background: radial-gradient(ellipse at 50% 40%, #e8dcc0, #cdb98f 85%); box-shadow: inset 0 0 0 2px #8f7a52, inset 0 0 0 5px #e8dcc0, inset 0 0 0 6px #8f7a52; padding: 20px 30px; border-radius: 2px; }
+  .mock .mbody { display: flex; align-items: center; gap: 10px; }
+  .mock .micon { width: 34px; text-align: center; color: #2b1f14; font-size: 20px; }
+  .mock .mtext { flex: 1; min-width: 0; }
+  .mock .mkind { font-family: 'Marcellus SC', serif; font-size: 9px; letter-spacing: .2px; color: #6e1a10; }
+  .mock .mname { font-family: 'Uncial Antiqua', serif; font-size: 16px; color: #2b1f14; margin-top: 1px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+  .mock .mblurb { font-family: 'Eagle Lake', serif; font-size: 12px; line-height: 16px; color: #4a3624; margin-top: 2px; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+  .mock .mact { display: flex; justify-content: flex-end; gap: 8px; margin-top: 10px; }
+  .mock .mbtn { font-family: 'Uncial Antiqua', serif; font-size: 11px; letter-spacing: 1px; color: #2b1f14; min-width: 92px; text-align: center; padding: 8px 20px; background: radial-gradient(ellipse, #efe4c9, #cfbb90); border-radius: 3px; box-shadow: inset 0 0 0 1px #8f7a52; }
+  .mock .mbtn.go { color: #6e1a10; }
+  .mock .mapbg { height: 70px; background: radial-gradient(circle at 30% 40%, #2a241b 0 6px, transparent 7px), radial-gradient(circle at 62% 55%, #2a241b 0 6px, transparent 7px), linear-gradient(#1a1610, #0b0907); margin-bottom: 8px; }
+  .mock.sum { background: #0b0907; padding: 18px 16px; text-align: center; }
+  .mock .shead { font-family: 'MedievalSharp', serif; font-size: 20px; margin-bottom: 10px; }
+  .mock .stot { font-family: 'Rosarivo', serif; font-size: 12px; color: #9c937f; margin-bottom: 8px; }
+  .mock .sline { font-family: 'Eagle Lake', serif; font-style: italic; font-size: 13px; line-height: 18px; color: #ece0c8; margin-bottom: 12px; }
+  .mock .sbtn { display: inline-block; font-family: 'Uncial Antiqua', serif; font-size: 16px; color: #2a1d08; background: linear-gradient(#e0bf6a, #a8802e); padding: 8px 34px; border-radius: 3px; }
+  .mock .ghost { border: 1px dashed #9c937f; padding: 6px; }
+  .mock .gtag { font-family: 'Rosarivo', serif; font-size: 10px; color: #9c937f; margin-bottom: 4px; }
+  .mock.log { padding: 0; background: #0b0907; }
+  .mock .board { height: 110px; display: grid; place-items: center; background: radial-gradient(ellipse at center, #1f2a26, #0b0907 70%); }
+  .mock .float { font-family: 'MedievalSharp', serif; font-size: 20px; color: #e07a4a; letter-spacing: 1px; text-align: center; padding: 0 8px; }
+  .mock .logbox { border-top: 1px solid #46403a; background: #15110c; padding: 8px 12px; }
+  .mock .logrow { font-family: 'Rosarivo', serif; font-size: 12px; line-height: 17px; color: #9c937f; }
+  .mock .logrow.stage { color: #e07a4a; }
+  .clipflag[hidden] { display: none; }
+  .clipflag { display: inline-block; font-size: .72rem; font-weight: bold; letter-spacing: .06em; color: #fff; background: #8e1b1b; padding: 1px 6px; border-radius: 3px; margin-top: 4px; }
+  .mock.arr { padding: 0; background: radial-gradient(ellipse at 50% 20%, #1c2a2e, #0b0907 75%); }
+  .mock .scene { height: 120px; background: linear-gradient(#10181a, #0b0907); }
+  .mock .afoot { padding: 0 14px 14px; }
+  .mock .apanel { position: relative; margin-top: 0; background: radial-gradient(ellipse at 50% 40%, #e8dcc0, #cdb98f 85%); box-shadow: inset 0 0 0 2px #8f7a52, inset 0 0 0 5px #e8dcc0, inset 0 0 0 6px #8f7a52; border-radius: 2px; min-height: 150px; padding: 66px 44px 28px; text-align: center; }
+  .mock .afig { position: absolute; left: 50%; bottom: 100%; margin-bottom: -44px; width: 240px; height: 150px; transform: translateX(-50%); background: url(narrator-chapter1-6/narrator.webp) center bottom / contain no-repeat; pointer-events: none; }
+  .mock .aline { font-family: 'Eagle Lake', serif; font-size: 15px; line-height: 19px; color: #2b1f14; }
+  .mock .aroad { font-family: 'Marcellus SC', serif; font-size: 11px; letter-spacing: .6px; color: #6e1a10; margin-top: 12px; }
+  .mock .acount { font-family: 'Rosarivo', serif; font-size: 11px; color: #6b5a40; margin-top: 12px; }
+  .text { font-size: .92rem; margin: 4px 0; }
+  .row { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  label.card { min-height: 0; }
+  /* ---- Tabs ---- */
+  .tabs { max-width: 1100px; margin: 0 auto; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+          position: sticky; top: 0; background: var(--bg); padding: 8px 0; z-index: 2; }
+  .tabs button { margin: 0; background: transparent; color: var(--ink); border: 2px solid var(--edge); }
+  .tabs button[aria-selected="true"] { background: var(--btn); color: var(--btn-ink); }
+  .tabs .n { font-size: .8rem; opacity: .8; margin-left: 4px; }
+  .family { font-size: .85rem; color: var(--muted); margin-left: auto; }
+  .panel[hidden] { display: none; }
+  .blurb { color: var(--muted); margin: 10px 0 0; }
+  .tally { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
+  /* ---- Footer / output ---- */
+  footer { margin-top: 28px; padding-top: 12px; border-top: 2px solid var(--edge); }
+  textarea { width: 100%; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace;
+             background: var(--card); color: var(--ink); border: 1px solid var(--muted);
+             border-radius: 4px; padding: 8px; }
+  #general { min-height: 60px; }
+  #out { min-height: 220px; margin-top: 10px; }
+  button { font: inherit; padding: 8px 18px; border-radius: 6px; border: 0;
+           background: var(--btn); color: var(--btn-ink); cursor: pointer; margin: 8px 8px 0 0; }
+  .count { color: var(--muted); margin-left: 6px; }
+</style>
+<script src="ballot-kit.js"></script>
+</head>
+<body>
+<header>
+  <button class="theme" id="themeBtn" type="button" aria-label="Toggle colour theme">◐</button>
+    <h1>Chapter 1: the arrival lines</h1>
+  <p class="sub">Round 6 of the Chapter 1 lines for NV1x (177.24). One tab: the arrival line of each of the 18 encounter nodes, two drafts each, shown on a mock of the narrator card that opens the fight (the teller over a vellum panel, before the foe is revealed).</p>
+  <p class="legend">
+    <b>Tick</b> the draft you keep. Ticking both means "merge" (say how in the note). <b>Nothing ticked = redraw</b>; say why in the note.<br>
+    <b>a</b> is at the slot's stop and <b>b</b> the next stop up (5 wraps to 1). The stops rotate 1 to 5 down the slots.
+    Stops: 1 plain, 2 hard (weather or time did it), 3 cruel (someone chose it), 4 cruelty at 11, 5 grief.
+    An elite's line names no foe, since the node draws one of several.
+    The mocks follow the real screens' layout, type and colours at phone width; they are close, not exact.
+  </p>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="Sub-lanes"></nav>
+<main id="slots"></main>
+
+<footer>
+  <label for="general"><b>General notes</b> (optional)</label>
+  <textarea id="general" placeholder="Anything about this round as a whole…"></textarea>
+  <button id="gen" type="button">Generate</button>
+  <button id="copy" type="button">Copy</button>
+  <span class="count" id="count"></span>
+  <textarea id="out" readonly placeholder="Press Save and submit or Mark complete, or Generate and copy this text back to Claude."></textarea>
+</footer>
+
+<script>
+/* =====================================================================
+   DATA — the ballot. One entry per candidate card.
+   slot: slot code (A-01 to A-18, the encounter nodes in node order);
+   node: the node id; name: the place; kind: fight, elite or boss;
+   foe: who fights there (not shown to the player; an elite's line names none);
+   road: an elite's held road, shown as its card's last line;
+   role: the slot's one-line job (shown once per slot);
+   id: slot + candidate letter; stop: its cruelty stop; text: the draft.
+   ===================================================================== */
+const BALLOT_ID = 'narrator-chapter1-6-2026-12-06';
+
+const STOPS = { 1: 'plain', 2: 'hard', 3: 'cruel', 4: 'cruelty at 11', 5: 'grief' };
+
+const TABS = [
+  { key: 'A', name: 'Arrival lines', blurb: 'The line on the narrator card that opens a fight, before the foe is revealed (cap 32 words). The card is the cutscene screen\'s look: the teller over a vellum panel. An elite\'s card adds the road it holds.' },
+];
+
+const SLOTS = [
+  {"slot": "A-01", "node": "bw-w2", "name": "Gallows crossroads", "kind": "FIGHT", "foe": "Quay-Crab, level 2", "role": "S-02 is here (stop 2). The last rope rotted through and what hung there came down by itself."},
+  {"slot": "A-02", "node": "bw-w3", "name": "Field road", "kind": "FIGHT", "foe": "Coralback, level 2", "role": "The fields by the windmill (S-01). Past the gallows, on the road to the harbour."},
+  {"slot": "A-03", "node": "bw-w5", "name": "Keep causeway", "kind": "ELITE", "foe": "the Wreckmaster or the Tide-Gate (an elite draw, so no foe is named)", "role": "S-15 is here (stop 1). Under water at high tide, offerings along the tide line. It holds the road to the keep gate.", "road": "Keep gate"},
+  {"slot": "A-04", "node": "bw-k2", "name": "Sea keep", "kind": "BOSS", "foe": "the Saint Beneath, level 8", "role": "S-17 is here (stop 1). The room with no windows, the harbour's light burning, nothing casting a shadow. Ruling 9: the lord of the sea keep."},
+  {"slot": "A-05", "node": "bw-h1", "name": "Quay end", "kind": "FIGHT", "foe": "Net-Mender, level 3", "role": "S-03 is here (stop 1). The harbour at work in the dark, no boat carrying a lamp. a leans on the Net-Mender's story (E-07) at stop 5; b is one stop down, since 5 is the top."},
+  {"slot": "A-06", "node": "bw-h2", "name": "Crane quay", "kind": "FIGHT", "foe": "Quay-Crab, level 3", "role": "Cargo cranes over black mud. Up the quay from S-03 (stop 1)."},
+  {"slot": "A-07", "node": "bw-h3", "name": "Harbour light pier", "kind": "FIGHT", "foe": "Net-Mender, level 3", "role": "S-04 is here (stop 3). The tower with its cradle empty, the lamp sold by the council's vote."},
+  {"slot": "A-08", "node": "bw-h7", "name": "Long pier", "kind": "FIGHT", "foe": "Brine-Widow, level 4", "role": "Past the moored ship (S-06, stop 4): no swimmer is pulled out until the cargo is in. The Brine-Widow keeps that rule (E-08)."},
+  {"slot": "A-09", "node": "bw-c1", "name": "Sea cave", "kind": "ELITE", "foe": "the Cave Choir, the Tithe-Collector or Saltwick Swarm (an elite draw, so no foe is named)", "role": "Between S-07 (stop 1) and S-08 (stop 5). The cold glow in the weed that is nobody's light. It holds the road to the fishermen's camp.", "road": "Fishermen's camp"},
+  {"slot": "A-10", "node": "bw-t1", "name": "Harbour steps", "kind": "FIGHT", "foe": "Coralback, level 4", "role": "Up from the quay end (S-03). The steps to the upper town, where the old are left at the windows (E-06). a is at stop 5; b is one stop down."},
+  {"slot": "A-11", "node": "bw-t2", "name": "Bridge approach", "kind": "FIGHT", "foe": "Bilge-Stalker, level 5", "role": "S-09 is here (stop 1). The bridge shut with a chain, smoke over the far bank."},
+  {"slot": "A-12", "node": "bw-t3", "name": "Town gate", "kind": "FIGHT", "foe": "Brine-Widow, level 5", "role": "Before the harbour town (S-10, stop 2): the town at supper behind its shutters, thin and polite."},
+  {"slot": "A-13", "node": "bw-t6", "name": "Upper town", "kind": "FIGHT", "foe": "Coralback, level 5", "role": "S-11 is here (stop 1). Good houses, every window facing the keep, none the sea. The hard winters take the old at those windows (E-06)."},
+  {"slot": "A-14", "node": "bw-l1", "name": "Cliff crossroads", "kind": "FIGHT", "foe": "Bilge-Stalker, level 6", "role": "Toward the cliff road (S-13, stop 1). The hulls the town drags ashore, where the Bilge-Stalker came up (E-05)."},
+  {"slot": "A-15", "node": "bw-l4", "name": "Lighthouse path", "kind": "ELITE", "foe": "the Lamplighter or the Wrecker (an elite draw, so no foe is named)", "role": "After the cliff road (S-13, stop 1), under the dark tower. Enoch Marrable logs a light that is not there (S-14). It holds the road to the lighthouse. a is at stop 5; b is one stop down.", "road": "Lighthouse"},
+  {"slot": "A-16", "node": "bw-d1", "name": "Fishing hamlet", "kind": "FIGHT", "foe": "Net-Mender, level 6", "role": "The fishing hamlet (no scene; stop 1). Fish dry on the racks and nobody watches them."},
+  {"slot": "A-17", "node": "bw-d3", "name": "Hamlet rise", "kind": "FIGHT", "foe": "Bilge-Stalker, level 6", "role": "The fishing hamlet (no scene), on the way up to the old watchtower (S-18, stop 2)."},
+  {"slot": "A-18", "node": "bw-m1", "name": "South fork", "kind": "FIGHT", "foe": "Quay-Crab, level 2", "role": "Toward the walled manor (S-21, stop 1). Mud as under the gallows and the quays (E-04)."},
+];
+
+const CARDS = [
+  { id: 'A-01a', stop: 1, text: "The gallows stands at the crossroads. Nobody remembers the law it served. The last rope rotted through and what hung there came down. Something in the mud has fed since." },
+  { id: 'A-01b', stop: 2, text: "The gallows still stands at the crossroads. The last rope rotted through and what hung there came down on its own. The mud beneath is not particular." },
+  { id: 'A-02a', stop: 2, text: "Barley stands unreaped on either side of the road. The wet year rotted it in the ear. Something with a crown the colour of fire walks the rows." },
+  { id: 'A-02b', stop: 3, text: "The barley was left to rot, for the town had a better crop in wrecks. The road runs through it to the harbour. Something walks the rows that was never sown." },
+  { id: 'A-03a', stop: 3, text: "The causeway goes under at high tide, and the town leaves its offerings along the line the water keeps. Someone chose what to leave. Something there came by the water." },
+  { id: 'A-03b', stop: 4, text: "The town leaves its offerings at the tide line each evening, and the children place them, and the street stays to watch the water come. Something among them did not go under." },
+  { id: 'A-04a', stop: 4, text: "The harbour's light burns in a room with no windows. The town prays to the man who keeps it, and the wrecks feed him. He casts no shadow." },
+  { id: 'A-04b', stop: 5, text: "He bought the harbour's light and thinks he keeps it safe. It burns in a room with no windows, for a town that prays to him. Nothing here casts a shadow." },
+  { id: 'A-05a', stop: 5, text: "No boat on the quay carries a lamp. A man mends his net by feel. The boy who held the other end went down with him, and he has not noticed." },
+  { id: 'A-05b', stop: 1, text: "The harbour works in the dark. Men coil line by feel and no boat carries a lamp. At the quay end one mends a net, and has for a long time." },
+  { id: 'A-06a', stop: 1, text: "Cargo cranes stand over black mud. The tide goes out and leaves the quay to whatever lives in it. Something under the mud has listened to that tide a long time." },
+  { id: 'A-06b', stop: 2, text: "The cranes stand idle over the black mud. A year of poor wrecks left the quay little to lift. The tide goes out and something comes up to see what was dropped." },
+  { id: 'A-07a', stop: 2, text: "The tower at the pier head has an empty cradle where the lamp was. Ships come in by old habit and the rocks do the rest. A man mends a net below." },
+  { id: 'A-07b', stop: 3, text: "The cradle at the top of the tower is empty. The council sold the lamp by vote, and every house that voted took a share. Below, a man mends nets." },
+  { id: 'A-08a', stop: 3, text: "The Long Pier runs out into the dark. No swimmer is pulled out here until the cargo is in. A woman waits at the end with the rope, and keeps the custom." },
+  { id: 'A-08b', stop: 4, text: "The cargo comes in before any man in the water. The town keeps the custom and teaches it to its children. A woman waits at the pier end with a rope." },
+  { id: 'A-09a', stop: 4, text: "A cold glow lies in the weed, nobody's lamp. The town sent its men in on the ebb to set pots by it, and counted the shares of those who stayed." },
+  { id: 'A-09b', stop: 5, text: "A cold glow lies in the weed, nobody's lamp. A boy was sent in at the ebb for the pots. His father stood at the mouth and called until the cave answered." },
+  { id: 'A-10a', stop: 5, text: "The steps climb to the upper town. An old woman sits halfway up, facing the keep, and the winter took her there. Her granddaughter brings a blanket and does not understand." },
+  { id: 'A-10b', stop: 1, text: "The harbour steps climb from the quay to the upper town, slick with salt. Something with a crown the colour of fire rests on them as though it were climbing." },
+  { id: 'A-11a', stop: 1, text: "The bridge is shut with a chain. Smoke stands over the far bank, in a country with no fire to make it. Something out of the hulls hunts the road here." },
+  { id: 'A-11b', stop: 2, text: "The bridge is shut with a chain, and smoke stands over the far bank where no fire burns. It is a thin year for travellers. Something hunts what few there are." },
+  { id: 'A-12a', stop: 2, text: "The town sits at supper behind its shutters, thin and polite about poor wrecks. Outside the gate a woman walks with a rope, looking for a man in the water." },
+  { id: 'A-12b', stop: 3, text: "The town sits at supper behind its shutters and does not look toward the gate. A woman walks the road outside with a rope, because the custom put it in her hands." },
+  { id: 'A-13a', stop: 3, text: "Good houses, and every window faces the keep. None faces the sea. The town chose its prayer and sat down to it. Something with a crown of fire climbs the street." },
+  { id: 'A-13b', stop: 4, text: "Every window faces the keep. When the hard winters come the old are set at them in chairs to keep the watch, and the street calls it respect. Something climbs below." },
+  { id: 'A-14a', stop: 4, text: "The cliff road forks. The hulls the town drags ashore rot above the path, and its children are sent to strip them of nails. Something has come out of them." },
+  { id: 'A-14b', stop: 5, text: "The cliff road forks above the hulls the town drags ashore. A boy sent for nails did not come down, and a second went to see why. Something in the hulls waits." },
+  { id: 'A-15a', stop: 5, text: "The path climbs to a tower dark since the lamp was sold. Enoch Marrable goes up it nightly and logs a light that is not there. Something else walks it." },
+  { id: 'A-15b', stop: 1, text: "The path climbs the cliff to a tower dark since the lamp was sold. The wind keeps the grass flat. Something walks the path at night and watches the water for sails." },
+  { id: 'A-16a', stop: 1, text: "Fish dry on the racks and nobody watches them. Smoke goes straight up in the still air. A man sits at the edge mending a net and does not look round." },
+  { id: 'A-16b', stop: 2, text: "The racks are hung with fish and nobody tends them. The winter took the hamlet's men and the sea gave back none. At the edge a man mends a net." },
+  { id: 'A-17a', stop: 2, text: "Above the hamlet the ground rises toward the old tower, and the path is worn by feet that no longer come. Something from the hulls has found the rise." },
+  { id: 'A-17b', stop: 3, text: "The hamlet left what it could not sell on the rise to rot, and the smell has stayed. Something from the hulls hunts there now." },
+  { id: 'A-18a', stop: 3, text: "The south road runs through mud the tide never reaches. Nobody the town cares for goes this way. Something in the mud holds what passes." },
+  { id: 'A-18b', stop: 4, text: "The south road runs through mud the tide never reaches. The town sends its debtors this way and keeps a tally of who returns. Something in the mud holds them still." },
+];
+
+const CAPS = { A: 32 };
+
+/* =====================================================================
+   RENDER — pure helpers that turn data into DOM nodes.
+   ===================================================================== */
+
+/** Escape text for safe insertion as HTML. */
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/** Words in a line, as the prose lint counts them. */
+const words = (s) => s.split(/\s+/).filter(Boolean).length;
+
+/** The arrival card (the cutscene screen's look): the teller over a vellum panel, the draft, an elite's held road. */
+const arrivalMock = (card, s) => `
+  <div class="mock arr"><div class="scene" aria-hidden="true"></div><div class="afoot"><div class="apanel">
+    <div class="afig" aria-hidden="true"></div>
+    <div class="aline">${esc(card.text)}</div>
+    ${s.road ? `<div class="aroad">Holds the road to ${esc(s.road)}</div>` : ''}
+    <div class="acount">tap</div>
+  </div></div></div>`;
+
+/** Build one draft as an HTML string: the mocked card, the stop, the count. */
+const cardHtml = (card, s) => `
+  <label class="card" data-id="${card.id}">
+    <input class="pick" type="checkbox" value="${card.id}" aria-label="Keep ${card.id}">
+    <div class="top"><span class="name">${card.id}</span><span class="type">stop ${card.stop} \u00b7 ${STOPS[card.stop]}</span></div>
+    <div class="fit"><div class="zoom">${arrivalMock(card, s)}</div></div>
+    <div class="text">${esc(card.text)}</div>
+    <div class="why">${words(card.text)} of ${CAPS.A} words.</div>
+  </label>`;
+
+/** The slot heading: the place, its node and its tier. */
+const slotTitle = (s) => `${s.name} (${s.node}, ${s.kind.toLowerCase()})`;
+
+/** Build one slot section: heading, role, its candidate cards, a note box. */
+const slotHtml = (s) => `
+  <section class="slot" data-slot="${s.slot}">
+    <h2>${s.slot} · ${esc(slotTitle(s))}</h2>
+    <p class="role">${esc(s.role)}</p>
+    <div class="row">${CARDS.filter((c) => c.id.startsWith(s.slot)).map((c) => cardHtml(c, s)).join('')}</div>
+    <input class="note" type="text" data-note="${s.slot}" placeholder="Note for ${s.slot}: redraw ask, merge rule, a word to change (optional)">
+  </section>`;
+
+/** One tab panel: blurb and its slots. Hidden unless it is the active tab. */
+const panelHtml = (t, i) => `
+  <div class="panel" id="panel-${t.key}" role="tabpanel" ${i ? 'hidden' : ''}>
+    <p class="blurb"><b>${t.name}</b>: ${esc(t.blurb)}</p>
+    ${SLOTS.filter((s) => s.slot.startsWith(t.key + '-')).map(slotHtml).join('')}
+  </div>`;
+
+/** Tab button with a live "kept / total" counter. */
+const tabHtml = (t, i) =>
+  `<button type="button" role="tab" data-tab="${t.key}" aria-selected="${i === 0}">${t.name}<span class="n" data-n="${t.key}"></span></button>`;
+
+document.getElementById('slots').innerHTML = TABS.map(panelHtml).join('');
+document.getElementById('tabs').innerHTML = TABS.map(tabHtml).join('');
+
+/** Show one tab's panel, hide the others. */
+const showTab = (key) => {
+  document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === key)));
+  TABS.forEach((t) => { document.getElementById(`panel-${t.key}`).hidden = t.key !== key; });
+};
+document.getElementById('tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tab]');
+  if (b) showTab(b.dataset.tab);
+});
+
+/* =====================================================================
+   STATE — read straight from the DOM (the kit saves and restores it).
+   ===================================================================== */
+
+/** Ids of every ticked card. */
+const kept = () => [...document.querySelectorAll('.pick:checked')].map((i) => i.value);
+
+/** Update the selected-card ring and the running counts. */
+const refresh = () => {
+  const k = kept();
+  document.querySelectorAll('label.card').forEach((l) =>
+    l.classList.toggle('on', l.querySelector('.pick').checked));
+  document.getElementById('count').textContent = `${k.length} kept of ${CARDS.length}`;
+  TABS.forEach((t) => {
+    const cards = CARDS.filter((c) => c.id.startsWith(t.key + '-'));
+    const here = k.filter((id) => id.startsWith(t.key + '-'));
+    document.querySelector(`[data-n="${t.key}"]`).textContent = `${here.length}/${cards.length}`;
+  });
+};
+document.getElementById('slots').addEventListener('change', refresh);
+refresh();
+
+/* =====================================================================
+   OUTPUT — build the plain-text verdict sheet from the current picks.
+   ===================================================================== */
+
+/** One line per slot: KEEP / MERGE / REDRAW, the cut candidates, the note. */
+const slotLine = (s, keptIds) => {
+  const ids = CARDS.filter((c) => c.id.startsWith(s.slot)).map((c) => c.id);
+  const keep = ids.filter((id) => keptIds.includes(id));
+  const cut = ids.filter((id) => !keptIds.includes(id));
+  const note = document.querySelector(`[data-note="${s.slot}"]`).value.trim();
+  const verdict = keep.length === 0 ? 'REDRAW'
+    : keep.length === 1 ? `KEEP ${keep[0]}`
+    : `MERGE ${keep.join(' + ')}`;
+  return `${s.slot}: ${verdict}` +
+    (keep.length ? ` | cut: ${cut.join(', ') || '-'}` : '') +
+    (note ? ` | note: ${note}` : '');
+};
+
+/** The whole sheet: header, the kept count, one line per slot, general notes. */
+const sheet = () => {
+  const k = kept();
+  const general = document.getElementById('general').value.trim();
+  return [
+    `BALLOT: ${BALLOT_ID} (NV1x Chapter 1 arrival lines, round 6)`,
+    `kept ${k.length} of ${CARDS.length}`,
+    ...TABS.flatMap((t) => [
+      `-- ${t.name} --`,
+      ...SLOTS.filter((s) => s.slot.startsWith(t.key + '-')).map((s) => slotLine(s, k)),
+    ]),
+    general ? `general: ${general}` : null,
+  ].filter(Boolean).join('\n');
+};
+
+/* Fit each 390px mock to its card. */
+const fitMocks = () => document.querySelectorAll('.fit').forEach((f) => {
+  if (!f.clientWidth) return; const z = f.querySelector('.zoom'); const s = Math.min(1, f.clientWidth / 390);
+  z.style.transform = 'scale(' + s + ')'; z.style.transformOrigin = 'top left';
+  f.style.height = (z.firstElementChild.offsetHeight * s) + 'px';
+});
+const layout = () => { fitMocks(); };
+addEventListener('resize', layout);
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(layout);
+if (document.fonts) document.fonts.addEventListener('loadingdone', layout);
+layout();
+
+/* Generate, Copy, autosave, Clear, Save and submit and Mark complete come from the ballot kit. */
+BallotKit.mount({ ballotId: BALLOT_ID, sheet, onChange: refresh });
+
+/* Theme toggle: flips data-theme on <html>; no storage. */
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme
+    ? root.dataset.theme === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+});
+</script>
+</body>
+</html>

@@ -799,3 +799,7 @@
 - 2026-12-05 · 193.4 (alias: EC1d) · Dialogue test drops its cast; status-depth tests drive the engine · 93de0d86..93de0d86 (#1818)
 - 2026-12-05 · 193.5 (alias: EC1e) · DoT damageType renamed accent; tooltip unchanged · 0eed7d33..0eed7d33 (#1819)
 - 2026-12-05 · 193.6 (alias: EC1f) · Preset equipment, cache playerLevel and replaceIndex alias deleted · 4d49c31d..c50b8e00 (#1820)
+- 2026-12-06 · 177.24 (alias: NV1x) · Round 6 ballot drafts all 18 Chapter 1 arrival lines · cf302903..58b2aaa1 (#1828)
+- 2026-12-06 · 196.2 (alias: HR1b) · Puzzle rules ballot drafts all four lines, two each · 15c15d40..15c15d40 (#1832)
+- 2026-12-06 · 196.1 (alias: HR1a) · Puzzle stakes card and board foot carry rules slots · 15e9a21b..15e9a21b (#1830)
+- 2026-12-06 · 190.9 (alias: NT1i) · Judge re-measured with four examples; still not measurable · a96ee2d4..a96ee2d4 (#1833)

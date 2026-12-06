@@ -70,7 +70,6 @@
   - `VILLAGE_HOST_LINE`, `QUEST_GIVER_FALLBACK` and `QUEST_LOCKED_LINE`, the fallbacks for a node that authors no line of its own, are removed.
   - A village node's description and a quest node's description and locked line become required. A test over every chapter's village and quest nodes fails on a missing one.
 - **A24** A Breakwater fight, elite or boss node whose arrival line T has approved opens on the narrator card (the cutscene screen's look: the teller over a vellum panel) before the fight reveal; an elite's card adds its "Holds the road to <place>" line. A node whose line is still a placeholder shows no card. The reveal itself stays as T settled it on 2026-11-11 (name, LEVEL, VITAE, figure; FR1a). A screen test pins a card, an elite's road line and a placeholder node with no card (T, 2026-12-05: option C of the four placements).
-- **A25** Round 6 of the Chapter 1 ledger drafts every Breakwater arrival line (each node in `BREAKWATER_ENCOUNTER_NODES`), two candidates per slot, with `/narrate` at cruelty stops rotating 1 to 5 across the slots (T, 2026-12-05), within the arrival line cap; the ballot page shows each draft on the arrival card's mock.
 
 ## Open questions
 
@@ -84,7 +83,7 @@ None open. Settled by T on 2026-11-12: the word caps stay; the six `DRAFT (Claud
 
 ## Chunks
 
-Measure: 11 open · 14 closed · next A26
+Measure: 10 open · 15 closed · next A26
 
 - [ ] **177.3** T reviews the Chapter 1 drafts (attended) · S · closes A3 · needs — · alias: NV1c
   - T approved the 22 scenes, the quest names and lines, the four refusals and the two gate lines on 2026-11-12; they are in `plan/ballots/narrator-chapter1.md` and need no further review. What is left for this chunk is every other Chapter 1 surface, none of it drafted from the new story yet: the map blurbs, the arrival lines, the hazard, rest, dream, travel, village and loot lines, the screen copy and the enemy descriptions. They are drafted with `/narrate` from `axiomancer-mechanics/content/story/story-overview.md` once 177.11 has amended the voice rules, added to that ledger, and reviewed by T there (a review page is redrawn only if T asks for one); the session writes each verdict under `## Verdicts`.
@@ -117,7 +116,3 @@ Measure: 11 open · 14 closed · next A26
   - The before-scene path (`resolve-map-event.ts`, `game.reducer.ts`, `state/actions.ts`, `app/cutscene/index.tsx`) plays a one-panel card from `arrivalLineAt`; `state/presenters/encounter-reveal.engine.ts` keeps `arrivalLine` and `roadLine` for it and the reveal draws neither; `arrival-lines.ts`'s comment says where the line shows.
   - A node with a before-scene plays the arrival line as that scene's last panel [T to confirm #3]. The card plays once per run per node, like the before-scenes [T to confirm #4].
   - Measure: the screen test passes; with one test-only approved line, a 390 px screenshot of the card and of the unchanged reveal is in the PR.
-- [ ] **177.24** Round 6: the arrival lines drafted for T's ballot · S · closes A25 · needs — · alias: NV1x
-  - `plan/ballots/narrator-chapter1-6.md` and `narrator-chapter1-6.ballot.html` (from `ballot-shell.html`), listed in `plan/ballots/index.html`; `.claude/skills/narrate/SKILL.md` for the stops and caps; `node scripts/check-prose.mjs` on the drafts.
-  - T's verdict is NV1c's (177.3); NV1e (177.5) lands the approved lines.
-  - Measure: the ballot opens with every encounter node's slot and two drafts each, every draft within 32 words.
