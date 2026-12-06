@@ -118,7 +118,7 @@ function setSession(store: AppStore, session: HazardSessionState | null): void {
 export interface BeginHazardOptions {
     hazardId?: string;
     seed?: number;
-    /** The node's own line, carried into the slice for the screen (NV1t, A21). */
+    /** The node's own line, carried into the slice for the screen. */
     line?: string | null;
 }
 
