@@ -5,10 +5,10 @@
  * cutscene screen) that plays before the fight's reveal (NV1w, A24): as the
  * last panel of the node's before-scene when it has one, else as a one-panel
  * card; an elite's card adds its "Holds the road to <place>" line. The
- * reveal itself draws neither. A node whose line is still a `[content]`
- * placeholder gets no card. Kept in their own table, keyed by node id, apart
+ * reveal itself draws neither. A node whose line is still a placeholder
+ * gets no card. Kept in their own table, keyed by node id, apart
  * from the encounter pools, so the pool rewrites never touch them. Every line
- * is a `[content]` placeholder until T's sitting writes the words.
+ * is a placeholder until T's sitting writes the words.
  *
  * Authored content, never saved.
  */
@@ -61,7 +61,7 @@ export function breakwaterPlaceAt(nodeId: string | undefined): string | undefine
     return nodeId === undefined ? undefined : BREAKWATER_CHAPTER_KINDS[nodeId]?.place;
 }
 
-/** True for a `[content]` placeholder line (T has not approved words for it yet). */
+/** True for a placeholder line (T has not approved words for it yet). */
 export function isPlaceholderLine(line: string): boolean {
     return line.startsWith('[content]');
 }
