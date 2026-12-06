@@ -112,6 +112,7 @@ export async function playRunPosted(
     play: (options: PlayRunOptions) => RunResult = playRun,
 ): Promise<{ result: RunResult; run: PostedRun }> {
     const policy: RunPolicy = options.policy;
+    if (!policy.id) throw new Error('a sim run needs a named policy: its id is the policyId the open posts');
     const collected: CollectedPost[] = [];
     const fetcher: PuzzleFetch = async (url, init) => {
         collected.push({ path: url.slice(CAPTURE_ORIGIN.length), body: init.body });

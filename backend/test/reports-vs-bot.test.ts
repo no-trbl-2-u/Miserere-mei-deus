@@ -69,7 +69,7 @@ beforeAll(async () => {
     await post('/v1/fights', fight({ buildCommit: OLD, deck: ['old-card'], events: stamp([played('old-card')]) }));
     await post('/v1/fights', fight({ buildCommit: OLD, solver: 'defender', source: 'sim', deck: ['old-card'], events: stamp([played('old-card')]) }));
 
-    // NEW build. Defender is named by its run's policy (the solver says otherwise); merciful only by its solver.
+    // NEW build. Defender is named by its run's policy (the solver says otherwise); a sim fight with no run lands in `unnamed`.
     await playRun('run-d', 'sim', { buildCommit: NEW, policyId: 'defender' });
     // Human: 2 fights. Fight 1: deck strike, guard; strike drawn, strike and guard played. Fight 2: deck strike; strike played.
     await post('/v1/fights', fight({ deck: ['strike', 'guard'], events: stamp([drawn('strike'), played('strike'), played('guard')]) }));
@@ -78,7 +78,7 @@ beforeAll(async () => {
     await post('/v1/fights', fight({
         solver: 'ignored-by-policy', source: 'sim', runId: 'run-d', deck: ['guard', 'guard'], events: stamp([played('guard'), played('guard')]),
     }));
-    // Merciful: 1 fight, strike drawn twice and played once.
+    // Unnamed (no run, so no policy): 1 fight, strike drawn twice and played once.
     await post('/v1/fights', fight({ solver: 'merciful', source: 'sim', deck: ['strike'], events: stamp([drawn('strike', 'strike'), played('strike')]) }));
     // A harness fight is read by neither column.
     await post('/v1/fights', fight({ source: 'harness', solver: 'harness', deck: ['ghost'], events: stamp([played('ghost')]) }));
@@ -116,7 +116,7 @@ describe('card-vs-bot', () => {
         expect(body.columns).toEqual([
             { column: 'human', source: 'human', fights: 2 },
             { column: 'defender', source: 'sim', fights: 1 },
-            { column: 'merciful', source: 'sim', fights: 1 },
+            { column: 'unnamed', source: 'sim', fights: 1 },
         ]);
         expect(body.cards.map(c => c.cardId)).toEqual(['strike', 'guard', 'cinder', 'ember', 'spark']);
     });
@@ -128,14 +128,14 @@ describe('card-vs-bot', () => {
         expect(card('strike')).toEqual({
             human: { ...ZERO, fightsInDeck: 2, drawn: 1, played: 2, transformed: 1, inDeckPerFight: 1, drawnPerFight: 0.5, playedPerFight: 1, pickedPerOffer: null, skippedPerOffer: null },
             defender: { ...ZERO, ...NO_RATES, inDeckPerFight: 0, drawnPerFight: 0, playedPerFight: 0 },
-            merciful: { ...ZERO, fightsInDeck: 1, drawn: 2, played: 1, inDeckPerFight: 1, drawnPerFight: 2, playedPerFight: 1, pickedPerOffer: null, skippedPerOffer: null },
+            unnamed: { ...ZERO, fightsInDeck: 1, drawn: 2, played: 1, inDeckPerFight: 1, drawnPerFight: 2, playedPerFight: 1, pickedPerOffer: null, skippedPerOffer: null },
         });
         // Offered once to T and skipped; the defender's policy came from its run, so its 2 copies are one fight.
         expect(card('guard').human).toMatchObject({ fightsInDeck: 1, played: 1, offered: 1, skipped: 1, picked: 0, skippedPerOffer: 1, pickedPerOffer: 0 });
         expect(card('guard').defender).toMatchObject({ fightsInDeck: 1, played: 2, offered: 1, picked: 1, playedPerFight: 2, pickedPerOffer: 1 });
-        // Ember: T was offered it twice and took it once; the merciful bot was offered it and took nothing.
+        // Ember: T was offered it twice and took it once; the unnamed column was offered it and took nothing.
         expect(card('ember').human).toMatchObject({ offered: 2, picked: 1, skipped: 1, pickedPerOffer: 0.5, skippedPerOffer: 0.5 });
-        expect(card('ember').merciful).toMatchObject({ offered: 1, picked: 0, skipped: 1, skippedPerOffer: 1 });
+        expect(card('ember').unnamed).toMatchObject({ offered: 1, picked: 0, skipped: 1, skippedPerOffer: 1 });
         expect(card('spark').defender).toMatchObject({ offered: 1, skipped: 1 });
     });
 
@@ -147,7 +147,7 @@ describe('card-vs-bot', () => {
         expect(card('cinder').defender).toMatchObject({ transformedInto: 0 });
         expect(card('guard').human).toMatchObject({ upgraded: 1 });
         expect(card('guard').defender).toMatchObject({ upgraded: 1 });
-        expect(card('guard').merciful).toMatchObject({ upgraded: 0 });
+        expect(card('guard').unnamed).toMatchObject({ upgraded: 0 });
     });
 
     it('never reads a harness row', async () => {
@@ -158,7 +158,7 @@ describe('card-vs-bot', () => {
     it('?build= narrows to one build, and ?source= and ?card= do not apply', async () => {
         const old = await report<CardVsBotReport>(`/v1/reports/card-vs-bot?build=${OLD}&source=harness&card=strike`);
         expect(old).toMatchObject({ build: OLD, buildDefaulted: false });
-        expect(old.columns).toEqual([{ column: 'human', source: 'human', fights: 1 }, { column: 'defender', source: 'sim', fights: 1 }]);
+        expect(old.columns).toEqual([{ column: 'human', source: 'human', fights: 1 }, { column: 'unnamed', source: 'sim', fights: 1 }]);
         expect(old.cards.map(c => c.cardId)).toEqual(['old-card']);
     });
 

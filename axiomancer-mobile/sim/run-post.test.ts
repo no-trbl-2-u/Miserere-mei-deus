@@ -78,6 +78,14 @@ describe('a run posted by the driver', () => {
         expect(run.posts.filter((p) => p.path.endsWith('/end'))).toHaveLength(1);
     });
 
+    it('names its policy on every open, and refuses a run whose policy has no id', async () => {
+        const { run } = await playRunPosted({ policy: WANDERER_POLICY, seed: 3, ...SHORT }, CONTEXT);
+        const opens = run.posts.filter((p) => p.path === PLAY_RUNS_PATH).map(bodyOf);
+        expect(opens.length).toBeGreaterThan(0);
+        for (const open of opens) expect(open.policyId).toBe('wanderer');
+        await expect(playRunPosted({ policy: { ...WANDERER_POLICY, id: '' }, seed: 3, ...SHORT }, CONTEXT)).rejects.toThrow(/named policy/);
+    });
+
     it('closes the row with the driver outcome, snapshotted before the death rule reset the run', async () => {
         const { result, run } = await playRunPosted({ policy: WANDERER_POLICY, seed: 3, ...SHORT }, CONTEXT);
         expect(result.outcome).toBe('run-over');
