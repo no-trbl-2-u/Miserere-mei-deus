@@ -806,3 +806,4 @@
 - 2026-12-06 · 195.1 (alias: CG1a) · The judge runs a proof in the package it names · 58494735..58494735 (#1838)
 - 2026-12-04 · 193.1 (alias: EC1a) · calculateMaxHealth takes stats only, no ignored level · f729c856..f729c856 (#1836)
 - 2026-12-04 · 193 · spec complete: The engine workarounds the comment audit found · none (the spec is a comment-excuse cleanup; its last chunk leaves no standing rule) · deleted in (this commit)
+- 2026-12-06 · 177.21 (alias: NV1u) · Victory screen shows the felled foe's finish line · a3c327e6..a3c327e6 (#1839)

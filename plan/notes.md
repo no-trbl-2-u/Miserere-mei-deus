@@ -613,3 +613,5 @@ Defaults taken: the three-line block shows on every Breakwater puzzle's stakes c
 Run in a signed-in session (30 Sonnet calls; the cloud runner's nested `claude -p` was not logged in). Held-out agreement stayed 33.3% (2 of 6); all-pairs order-inconsistent fell from 11 to 3. The verdict stays "not measurable": the split holds 6 held-out pairs and the floor wants at least 20, so no judge can pass it until T's ballots yield more held-out pairs.
 
 Retro: clean. Edited with CRLF preserved (two test files are CRLF).
+
+Default: the line comes from `enemy.mercyLines.finish` whenever the foe fell, not from `mercyLineFor`, so a foe that dies without the mercy check keeps its line.
