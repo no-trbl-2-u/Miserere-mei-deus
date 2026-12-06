@@ -57,7 +57,7 @@ import type { QuestLog, NodeId } from '../types';
 import type { ContinentName, MapName } from '../map.library';
 import type {
     MapEventPayload, MapEventPool, MapEventPoolEntry, MapEventKind, ResolveMapEventResult, ResolvedEvent,
-    QuestPayload, NodeScene,
+    QuestPayload, NodeScene, CutscenePayload,
 } from './types';
 
 /**
@@ -206,11 +206,26 @@ export function isBeforeScene(event: ResolvedEvent): boolean {
  * `slot: 'before'`, its effect applied and the node added to `seenScenes`.
  * Nothing else moves. `undefined` when the node has no scene or it was seen.
  */
+/**
+ * The source of a fight node's arrival card panel (`arrival-lines.ts` registers
+ * it on load: that file reads the chapter's content, which imports this one).
+ */
+let arrivalCardSource: (nodeId: string) => string | undefined = () => undefined;
+
+export function registerArrivalCardSource(source: (nodeId: string) => string | undefined): void {
+    arrivalCardSource = source;
+}
+
 function playBeforeScene(state: GameState, nodeId: NodeId): ResolveMapEventResult | undefined {
     const map = state.world.currentMap;
+    if ((map.seenScenes ?? []).includes(nodeId)) return undefined;
     const scene = getNodeScene(map.continent, map.name, nodeId);
-    if (!scene || (map.seenScenes ?? []).includes(nodeId)) return undefined;
-    const played = resolveCutscene(state, scene.before);
+    // NV1w: an approved arrival line is the scene's last panel, or a one-panel card of its own.
+    const card = arrivalCardSource(nodeId);
+    if (!scene && card === undefined) return undefined;
+    const base: CutscenePayload = scene?.before ?? { kind: 'cutscene', lines: [] };
+    const payload: CutscenePayload = card === undefined ? base : { ...base, lines: [...base.lines, card] };
+    const played = resolveCutscene(state, payload);
     const after = played.state.world.currentMap;
     const seen = { ...after, seenScenes: [...(after.seenScenes ?? []), nodeId] };
     return {

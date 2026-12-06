@@ -64,7 +64,7 @@ export {
 export { BREAKWATER_CHAPTER_GATES, BREAKWATER_CHAPTER_HELD } from './Continents/Coastal-Village/breakwater-chapter';
 export {
     BREAKWATER_ENCOUNTER_NODES, BREAKWATER_ARRIVAL_LINES, arrivalLineAt, breakwaterEncounterTier,
-    heldRoadPlaceAt, breakwaterPlaceAt,
+    heldRoadPlaceAt, breakwaterPlaceAt, arrivalCardPanel, isPlaceholderLine, _setApprovedArrivalLineForTest,
 } from './MapEvents/arrival-lines';
 export type { BreakwaterEncounterTier } from './MapEvents/arrival-lines';
 
