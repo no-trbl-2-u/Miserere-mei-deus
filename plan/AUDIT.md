@@ -58,6 +58,13 @@
 
 ## Pending
 
+### [ ] [tests] `claude-shim.test.mjs:59`: The fake-mode test is titled "with no model call" but never asserts the real CLI was not run (the… (PR #1806 review, 2026-12-06)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1806 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1806#issuecomment-7456859860). `scripts/skill-tune/claude-shim.test.mjs:59`: [tests] The fake-mode test is titled "with no model call" but never asserts the real CLI was not run (the rig's `$ARGV_OUT` is not checked absent); a fake branch that printed the canned reply and then also exec'd the real CLI would still pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `item-reward.engine.test.ts:362`: No mobile test passes `position` through offerItemReward, commitItemReward or selectItemRewardVM… (PR #1820 review, 2026-12-05)
 - category: tests
 - impact: 5
