@@ -117,6 +117,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 197 | The queue-only verbs land by pull request | [197-qv1-queue-verbs-by-pr.md](197-qv1-queue-verbs-by-pr.md) | planned | 2 left |
 | 202 | Every tappable thing on the phone has a name and a role for the screen reader | [202-ma1-mobile-a11y.md](202-ma1-mobile-a11y.md) | planned | 4 left |
 | 199 | The fallback map sheet draws no canvas-wide SVG | [199-fs1-fallback-sheet-svg.md](199-fs1-fallback-sheet-svg.md) | planned | 1 left |
+| 203 | A chunk's close says how its Retro went, and a PR that skips it goes red | [203-rt1-retro-recorded.md](203-rt1-retro-recorded.md) | planned | 4 left |
 | 198 | A save taken on a quest node still says the node is owed | [198-qa1-quest-arrival-save.md](198-qa1-quest-arrival-save.md) | planned (**Asap**: 198.1) | 1 left |
 
 ## How the loop reads this folder
