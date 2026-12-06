@@ -607,3 +607,5 @@ Defaults taken: cruelty stops rotate 1 to 5 across the slots, each slot's b draf
 
 Defaults taken: Rulebook voice read as plain rules words with FORCE, ESCAPE and CONFIRM spelled as in the game; the clock rule sits on the board line (B-1); the card lines stay under 48 characters and the board line under 60; the ballot draws its own small mock instead of the shell's card face. Open facts for T are in the ledger's "Unsure, for T" list (the safe route's single meter, die colours, unpowered cards).
 For HR1d (from #1830's review): check the board's rules line on a short 375 px viewport with two wrapped rows of staged cards, so the foot hints stay clear of the hand dock; give `mountStakes` in `test-utils/lookGate.tsx` the card's `rulesLines`; pin the rendered copy, not only the testIDs.
+
+Defaults taken: the three-line block shows on every Breakwater puzzle's stakes card (open question #1's default); slots `RULES_CARD_1..3` and `RULES_BOARD_1` live in `state/presenters/hazard-rules.copy.ts`; the board's existing resolve hint stays, the rules line sits under it; the five later hazards get no block.

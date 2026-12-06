@@ -37,7 +37,6 @@
 
 ## Acceptance
 
-- **A1** The stakes card shows a "how it plays" block of at most three lines, and the board shows one rules line in its foot, for every Breakwater hazard puzzle. Their text lives in one copy file and is `[content]` until T approves it. A screen test pins both.
 - **A3** T's verdict on the drafts is in the ledger (attended).
 - **A4** Every approved line is in the game exactly as approved, unclipped at 390 px; an unapproved line keeps its placeholder.
 
@@ -47,11 +46,8 @@
 
 ## Chunks
 
-Measure: 3 open · 1 closed · next A5
+Measure: 2 open · 2 closed · next A5
 
-- [ ] **196.1** The puzzle's stakes card and board make room for rules text · S · closes A1 · needs — · alias: HR1a
-  - `components/hazard/StakesCard.tsx`, `state/presenters/hazard-stakes.engine.ts`, `app/hazard/index.tsx`, `state/presenters/hazard-puzzle.copy.ts` (or a new `hazard-rules.copy.ts`), a screen test.
-  - Measure: the screen test shows the block and the foot line on `bw-h4`; a 390 px screenshot of both is in the PR.
 - [ ] **196.3** T rules on the puzzle rules drafts (attended) · S · closes A3 · needs — · alias: HR1c
   - Measure: every slot in the ledger is approved, redrawn or left for later, by T's word.
 - [ ] **196.4** The approved rules lines in the game · S · closes A4 · needs 196.3 · alias: HR1d
