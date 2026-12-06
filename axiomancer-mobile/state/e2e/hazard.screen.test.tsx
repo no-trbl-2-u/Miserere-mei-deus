@@ -278,3 +278,39 @@ describe('hazard screen — outcome and rewards', () => {
         expect(store.getState().hazard.session).toBeNull();
     });
 });
+
+describe('hazard screen — the node line on the three-round board', () => {
+    const LINE = 'The cliff path crumbles under the first step.';
+
+    it('holds the line back over the stakes card and route select, then shows it above the board', () => {
+        const { store, actions } = mountHazard();
+        act(() => {
+            actions.beginHazard({ seed: 7, hazardId: 'cracked-cliff', line: LINE });
+        });
+        expect(store.getState().hazard.line).toBe(LINE);
+        expect(screen.getByTestId('hazard-stakes')).toBeTruthy();
+        expect(screen.queryByTestId('hazard-node-line')).toBeNull();
+        fireEvent.press(screen.getByTestId('hazard-stakes-face'));
+        expect(screen.getByTestId('hazard-route-select')).toBeTruthy();
+        expect(screen.queryByTestId('hazard-node-line')).toBeNull();
+        act(() => {
+            actions.selectHazardRoute('risk');
+            actions.finishHazardRolling();
+        });
+        expect(screen.getByTestId('hazard-board')).toBeTruthy();
+        const line = screen.getByTestId('hazard-node-line');
+        expect(line.props.children).toBe(LINE);
+        expect(line.props.numberOfLines).toBeUndefined();
+    });
+
+    it('draws no line on a hazard opened without one', () => {
+        const { actions } = mountHazard();
+        act(() => {
+            actions.beginHazard({ seed: 7, hazardId: 'cracked-cliff' });
+            actions.selectHazardRoute('risk');
+            actions.finishHazardRolling();
+        });
+        expect(screen.getByTestId('hazard-board')).toBeTruthy();
+        expect(screen.queryByTestId('hazard-node-line')).toBeNull();
+    });
+});

@@ -15,6 +15,7 @@ import {
     BREAKWATER_HAZARD_PUZZLES,
     createStartingWorld,
     getHazardPuzzleCandidate,
+    getNodeEventPool,
     syncMoveLists,
     type WorldState,
 } from '@mechanics';
@@ -155,6 +156,87 @@ describe('hazard screen — a puzzle node (the wreck)', () => {
         }
         expect(store.getState().hazard.puzzle?.timedOut).toBe(true);
         expect(screen.getByTestId('hazard-puzzle-outcome')).toBeTruthy();
+    });
+});
+
+describe("hazard screen — the node's own line (NV1t, A21)", () => {
+    const hazardNodes = Object.keys(BREAKWATER_HAZARD_PUZZLES);
+    const lineOf = (id: string) => {
+        const map = settledBreakwater(id).currentMap;
+        return (getNodeEventPool(map.continent, map.name, id)?.entries[0]?.payload as { description: string }).description;
+    };
+
+    function arriveAt(id: string) {
+        const mounted = mountOn(settledBreakwater(id));
+        act(() => {
+            mounted.actions.resolveCurrentMapEvent();
+        });
+        return mounted;
+    }
+
+    it('every Breakwater hazard node shows its own line above the board, wrapping unclipped', () => {
+        for (const id of hazardNodes) {
+            arriveAt(id);
+            fireEvent.press(screen.getByTestId('hazard-stakes-face'));
+            const text = screen.getByTestId('hazard-node-line');
+            expect(text.props.children).toBe(lineOf(id));
+            expect(text.props.numberOfLines).toBeUndefined();
+            screen.unmount();
+        }
+    });
+
+    it('holds the line back over the stakes card, then pins the longest on the puzzle board after Face it', () => {
+        const longest = [...hazardNodes].sort((a, b) => lineOf(b).length - lineOf(a).length)[0]!;
+        const { store } = arriveAt(longest);
+        expect(screen.queryByTestId('hazard-node-line')).toBeNull();
+        expect(store.getState().hazard.line).toBe(lineOf(longest));
+        fireEvent.press(screen.getByTestId('hazard-stakes-face'));
+        expect(screen.getByTestId('hazard-node-line').props.children).toBe(lineOf(longest));
+        expect(store.getState().hazard.line).toBe(lineOf(longest));
+    });
+
+    it('draws the line inside the puzzle board, so the board (and its drag ghost) is the first child of the screen root', () => {
+        type Json = { props?: { testID?: string }; children?: Array<Json | string> | null };
+        const find = (n: Json | string, id: string): Json | null => {
+            if (typeof n === 'string') return null;
+            if (n.props?.testID === id) return n;
+            for (const c of n.children ?? []) {
+                const hit = find(c, id);
+                if (hit) return hit;
+            }
+            return null;
+        };
+        const parentOf = (n: Json | string, child: Json): Json | null => {
+            if (typeof n === 'string') return null;
+            if ((n.children ?? []).includes(child)) return n;
+            for (const c of n.children ?? []) {
+                const hit = parentOf(c, child);
+                if (hit) return hit;
+            }
+            return null;
+        };
+        arriveAt(hazardNodes[0]!);
+        fireEvent.press(screen.getByTestId('hazard-stakes-face'));
+        const tree = screen.toJSON() as unknown as Json;
+        const board = find(tree, 'hazard-puzzle-node')!;
+        expect(board).toBeTruthy();
+        expect(parentOf(tree, board)!.children![0]).toBe(board);
+        expect(find(board, 'hazard-node-line')).toBeTruthy();
+    });
+
+    it('clears the line when the puzzle ends and the screen leaves it', () => {
+        const { store } = arriveAt(hazardNodes[0]!);
+        fireEvent.press(screen.getByTestId('hazard-stakes-face'));
+        act(() => {
+            jest.advanceTimersByTime(DICE_ROLL_OVERLAY_MS);
+        });
+        act(() => {
+            boardProps().onResolve();
+        });
+        fireEvent.press(screen.getByTestId('hazard-puzzle-done'));
+        expect(store.getState().hazard.puzzle).toBeNull();
+        expect(store.getState().hazard.line ?? null).toBeNull();
+        expect(screen.queryByTestId('hazard-node-line')).toBeNull();
     });
 });
 

@@ -14,7 +14,7 @@
  */
 
 import React, { useEffect, useMemo, useState } from 'react';
-import { StyleSheet, View } from 'react-native';
+import { StyleSheet, Text, View } from 'react-native';
 
 import {
     applyHazardPuzzleCard,
@@ -54,9 +54,11 @@ export interface HazardPuzzleNodeBoardProps {
     play: HazardPuzzleNodePlay;
     /** Hold the clock (stable smoke shots and screen tests). */
     clockPaused?: boolean;
+    /** The node's own line, drawn inside the board so its root (and the drag ghost) stays at the screen top. */
+    line?: string | null;
 }
 
-export function HazardPuzzleNodeBoard({ play, clockPaused }: HazardPuzzleNodeBoardProps) {
+export function HazardPuzzleNodeBoard({ play, clockPaused, line }: HazardPuzzleNodeBoardProps) {
     const actions = useGameActions();
     const world = useGameState((s) => s.world);
     const hazard = useGameState((s) => s.hazard);
@@ -88,6 +90,10 @@ export function HazardPuzzleNodeBoard({ play, clockPaused }: HazardPuzzleNodeBoa
         actions.moveHazardPuzzleNode(() => next);
     };
 
+    const lineView = line ? (
+        <Text style={styles.line} testID="hazard-node-line">{line}</Text>
+    ) : null;
+
     if (!faced && stakes !== null) {
         return <StakesCard stakes={stakes} onFace={() => setFaced(true)} />;
     }
@@ -100,6 +106,7 @@ export function HazardPuzzleNodeBoard({ play, clockPaused }: HazardPuzzleNodeBoa
 
     return (
         <View style={styles.root} testID="hazard-puzzle-node">
+            {lineView}
             <HazardPuzzleStrip
                 {...stripProps(selectHazardPuzzleStripVM(session, remaining))}
                 unlockLine={selectHazardPuzzleUnlockLine(play.unlocks)}
@@ -139,4 +146,13 @@ const styles = StyleSheet.create({
     root: { flex: 1, backgroundColor: HUE.inkBg },
     // The live board fills this box.
     surface: { flex: 1 },
+    line: {
+        color: HUE.white,
+        fontSize: 14,
+        lineHeight: 20,
+        fontStyle: 'italic',
+        paddingHorizontal: 16,
+        paddingTop: 12,
+        paddingBottom: 4,
+    },
 });

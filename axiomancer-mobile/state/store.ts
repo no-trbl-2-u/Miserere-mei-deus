@@ -91,6 +91,7 @@ export interface MobileNotificationsSlice {
 export interface MobileHazardSlice {
     session: HazardSessionState | null;
     puzzle?: HazardPuzzleNodePlay | null;
+    line?: string | null;
 }
 
 /**
