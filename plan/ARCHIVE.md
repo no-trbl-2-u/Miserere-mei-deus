@@ -818,3 +818,6 @@
 - 2026-12-06 · 195 · spec complete: A loop PR goes red only for its own change · none (the rules are held by scripts/pr-resolve.test.mjs and scripts/pr-gate.test.mjs) · deleted in (this commit)
 - 2026-12-06 · 198.1 (alias: QA1a) · A quest node's arrival stays owed until its screen answers · 6aacd8d5..4a34a87a (#1863)
 - 2026-12-06 · 198 · spec complete: A save taken on a quest node still says the node is owed · D203 · deleted in (this commit)
+- 2026-12-06 · 201.1 (alias: FM3a) · The feature map marks each route played, with the reason · 12b108ee..587e753d (#1865)
+- 2026-12-06 · 201.2 (alias: FM3b) · The drive report names which seam-only routes the walk plays · f229f05f..f229f05f (#1865)
+- 2026-12-06 · 201 · spec complete: The feature map says where a player gets, not where a gate exists · none (the rules are held by scripts/feature-map.evidence.test.mjs, axiomancer-mechanics/src/World/act1-walk.kinds.test.ts and axiomancer-mobile/scripts/feature-map-drive.test.mjs) · deleted in (this commit)
