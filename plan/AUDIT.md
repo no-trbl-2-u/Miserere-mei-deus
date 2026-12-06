@@ -165,12 +165,12 @@
 - detail: MED from the `pass` verdict on #1785 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1785#issuecomment-7295637310). `scripts/skill-tune/narrate-round.mjs:107`: [a1:logic][a1:seams][control] The `/m` flag makes `$` match at the end of the first line, so a non-dry rerun rewrites `engine-trial.md` with only the first line of the SkillOpt section (417 of about 10,300 chars). Drop `/m` or use `(?![\s\S])`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `claude-shim.sh:1`: The shim is the only enforcer of the 100-call cap for the SkillOpt round (exit 97, forced `--model… (PR #1785 review, 2026-11-30)
+### [x] [tests] `claude-shim.sh:1`: The shim is the only enforcer of the 100-call cap for the SkillOpt round (exit 97, forced `--model… (PR #1785 review, 2026-11-30)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1785 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1785#issuecomment-7295637310). `scripts/skill-tune/skillopt/claude-shim.sh:1`: [tests] The shim is the only enforcer of the 100-call cap for the SkillOpt round (exit 97, forced `--model sonnet`) and nothing tests it; `scripts/` has no `verify-*` workflow.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced. (shipped: `claude-shim.test.mjs` pins the cap refusal, the forced model and the fake replies)
 
 ### [x] [tests] `pr-file-meds.test.mjs:396`: The unknown-before branches are untested: a well-formed sha missing from the repo (`isCommit`… (PR #1780 review, 2026-11-30) (shipped: the missing-sha and force-push lookbackBase cases are tested in `scripts/pr-file-meds.test.mjs`)
 - category: tests
