@@ -46,6 +46,7 @@ permissions:
   pull-requests: write
   issues: write
   actions: write
+  checks: read
   id-token: write
 
 jobs:

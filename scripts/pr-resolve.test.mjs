@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url'
 import { lintTree, treeVerdict } from './pr-merge.mjs'
 import { mergeAudit } from './audit-merge.mjs'
 import { lintQueue } from './check-plan-queues.mjs'
-import { decideRefresh, driverCommand, MERGE_DRIVERS, mergeMain, unionMerge, updateBranch } from './pr-resolve.mjs'
+import { conclusionsFromRuns, decideRefresh, driverCommand, MERGE_DRIVERS, mainChecksFrom, mergeMain, refreshPr as refreshOne, unionMerge, updateBranch } from './pr-resolve.mjs'
 import { reportSettle, settleMain } from './pr-settle.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -666,7 +666,7 @@ test('decideRefresh: skips a PR not red, red on its own change, or red on a chec
   assert.equal(decideRefresh(refreshPr({ labels: [] })).reason, 'not-loop')
 })
 
-test('decideRefresh: the 2026-12-04 PR set picks #1806 and #1807 and skips the plot PRs', () => {
+test('decideRefresh: a hand-built set of PR states picks the behind, red, loop PRs and skips plot and current heads', () => {
   const red = { 'verify-root': 'failure' }
   const set = [
     { n: 1794, pr: refreshPr({ labels: ['plot'], headChecks: red }) },
@@ -676,4 +676,111 @@ test('decideRefresh: the 2026-12-04 PR set picks #1806 and #1807 and skips the p
     { n: 1808, pr: refreshPr({ behind: false, headChecks: { judge: 'failure' } }) },
   ]
   assert.deepEqual(set.filter((x) => decideRefresh(x.pr).refresh).map((x) => x.n), [1806, 1807])
+})
+
+// --- the scan's refresh path on recorded API shapes, through injected stubs -----
+
+// check-run rows as `GET /repos/:r/commits/:sha/check-runs` returns them (only the fields read).
+const CHECK_RUNS = {
+  'sha-red': [
+    { name: 'root', status: 'completed', conclusion: 'failure', started_at: '2026-12-04T10:00:00Z' },
+    { name: 'root', status: 'completed', conclusion: 'success', started_at: '2026-12-04T09:00:00Z' },
+    { name: 'verify-gate', status: 'completed', conclusion: 'timed_out', started_at: '2026-12-04T10:05:00Z' },
+    { name: 'judge', status: 'in_progress', conclusion: null, started_at: '2026-12-04T10:01:00Z' },
+  ],
+  'sha-green': [
+    { name: 'verify-root', status: 'completed', conclusion: 'success', started_at: '2026-12-04T10:00:00Z' },
+  ],
+}
+// `gh pr list --json ...` rows.
+const PRS = [
+  { number: 1806, headRefName: 'loop/next-a', headRefOid: 'sha-red', mergeable: 'MERGEABLE', labels: [{ name: 'loop:pr' }] },
+  { number: 1807, headRefName: 'loop/next-b', headRefOid: 'sha-green', mergeable: 'MERGEABLE', labels: [{ name: 'loop:pr' }] },
+  { number: 1794, headRefName: 'plot/x', headRefOid: 'sha-red', mergeable: 'MERGEABLE', labels: [{ name: 'plot' }] },
+  { number: 1809, headRefName: 'loop/next-c', headRefOid: 'sha-red', mergeable: 'CONFLICTING', labels: [{ name: 'loop:pr' }] },
+  { number: 1810, headRefName: 'loop/next-d', headRefOid: 'sha-red', mergeable: 'MERGEABLE', labels: [{ name: 'loop:pr' }] },
+]
+
+function stubs(over = {}) {
+  const seen = { fetched: [], updated: [], logs: [], checked: [] }
+  const behindSet = new Set(['loop/next-a', 'loop/next-b', 'plot/x', 'loop/next-c'])
+  const deps = {
+    fetch: (b) => seen.fetched.push(b),
+    behind: (b) => behindSet.has(b),
+    checks: (sha) => { seen.checked.push(sha); return conclusionsFromRuns(CHECK_RUNS[sha] ?? []) },
+    mainChecks: () => mainChecksFrom('success'),
+    update: (b) => { seen.updated.push(b); return { state: 'updated', head: 'new' } },
+    dryRun: false,
+    log: (l) => seen.logs.push(l),
+    ...over,
+  }
+  return { deps, seen }
+}
+
+test('conclusionsFromRuns: the latest run of a name wins, an unfinished one reads null', () => {
+  assert.deepEqual(conclusionsFromRuns(CHECK_RUNS['sha-red']), { root: 'failure', 'verify-gate': 'timed_out', judge: null })
+  assert.deepEqual(conclusionsFromRuns([]), {})
+})
+
+test('mainChecksFrom: main\'s latest completed verify-root answers for every refresh check; no run reads as not green', () => {
+  assert.deepEqual(mainChecksFrom('success'), { 'verify-root': 'success', root: 'success', 'verify-gate': 'success', judge: 'success' })
+  assert.equal(decideRefresh(refreshPr({ mainChecks: mainChecksFrom(null) })).reason, 'red-on-main')
+  assert.equal(decideRefresh(refreshPr({ mainChecks: mainChecksFrom('failure') })).reason, 'red-on-main')
+  // a PR red only on the PR-only checks is refreshable when main's verify-root is green
+  const d = decideRefresh(refreshPr({ headChecks: { 'verify-gate': 'failure', judge: 'cancelled' }, mainChecks: mainChecksFrom('success') }))
+  assert.deepEqual(d.checks, ['verify-gate', 'judge'])
+})
+
+test('refresh scan on recorded shapes: a red loop PR is refreshed, the rest are left alone', () => {
+  const { deps, seen } = stubs()
+  const out = PRS.map((pr) => [pr.number, refreshOne(pr, deps)])
+  assert.deepEqual(out.map(([n, r]) => [n, r.refresh, r.reason]), [
+    [1806, true, 'refresh'],
+    [1807, false, 'not-red'],
+    [1794, false, 'plot'],
+    [1809, false, 'conflict'],
+    [1810, false, 'current'],
+  ])
+  assert.deepEqual(seen.updated, ['loop/next-a'], 'only the red, behind loop PR is merged and pushed')
+  assert.match(seen.logs.join('\n'), /#1806 loop\/next-a: refreshed from main \(root, verify-gate/)
+  assert.deepEqual(seen.checked, ['sha-red', 'sha-green', 'sha-red'], 'head checks are read only for behind loop PRs (not plot, not a current head)')
+})
+
+test('refresh scan --dry-run decides but never merges or pushes', () => {
+  const { deps, seen } = stubs({ dryRun: true })
+  const r = refreshOne(PRS[0], deps)
+  assert.deepEqual(r, { refresh: true, reason: 'dry-run' })
+  assert.deepEqual(seen.updated, [])
+  assert.match(seen.logs[0], /#1806 loop\/next-a: would refresh/)
+})
+
+test('refresh scan: main not green leaves a red PR alone; a conflict in the merge is reported, not pushed', () => {
+  const red = stubs({ mainChecks: () => mainChecksFrom('failure') })
+  assert.equal(refreshOne(PRS[0], red.deps).reason, 'red-on-main')
+  assert.deepEqual(red.seen.updated, [])
+  const clash = stubs({ update: () => ({ state: 'conflict', rest: ['notes.txt'] }) })
+  assert.equal(refreshOne(PRS[0], clash.deps).state, 'conflict')
+  assert.match(clash.seen.logs[0], /refresh conflicted, left to the conflict path/)
+})
+
+test('updateBranch aborts a merge a failing commit left half done, so the next branch can switch', () => {
+  const { dir, work } = scratch()
+  try {
+    // Both sides append to a union file: the union settles it, the commit step runs, and a hook refuses it.
+    write(work, 'plan/CRITIQUE.md', '# c\n')
+    git(work, 'add', '-A')
+    git(work, 'commit', '-q', '-m', 'critique')
+    git(work, 'push', '-q', 'origin', 'main')
+    const base = read(work, 'plan/CRITIQUE.md')
+    branchWith(work, 'pr-arch', (d) => write(d, 'plan/CRITIQUE.md', `${base}\nbranch line\n`))
+    write(work, 'plan/CRITIQUE.md', `${base}\nmain line\n`)
+    git(work, 'commit', '-q', '-am', 'main archive')
+    git(work, 'push', '-q', 'origin', 'main')
+    for (const hook of ['pre-commit', 'pre-merge-commit']) fs.writeFileSync(path.join(work, '.git', 'hooks', hook), '#!/bin/sh\nexit 1\n', { mode: 0o755 })
+    assert.throws(() => updateBranch('pr-arch', work))
+    assert.equal(spawnSync('git', ['rev-parse', '-q', '--verify', 'MERGE_HEAD'], { cwd: work }).status, 1, 'no merge left in progress')
+    assert.equal(git(work, 'status', '--porcelain').trim(), '')
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
 })

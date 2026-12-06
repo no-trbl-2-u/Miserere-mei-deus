@@ -248,17 +248,77 @@ export function decideRefresh({ labels, mergeable, behind, headChecks, mainCheck
   return { refresh: true, reason: 'refresh', checks }
 }
 
-/** Latest conclusion per check name on a commit. @param {string} sha @returns {Record<string, string|null>} */
-function checkConclusions(sha) {
-  const repo = process.env.GH_REPO
-  const runs = JSON.parse(gh(['api', '--paginate', '--slurp', `repos/${repo}/commits/${sha}/check-runs?per_page=100`]))
-    .flatMap((page) => page.check_runs)
+/**
+ * Latest conclusion per check name from check-run rows (`status`, `conclusion`, `name`, `started_at`).
+ * @param {{ name: string, status: string, conclusion: string|null, started_at?: string }[]} runs
+ * @returns {Record<string, string|null>} null while a check has not completed.
+ */
+export function conclusionsFromRuns(runs) {
   const latest = new Map()
   for (const r of runs) {
     const had = latest.get(r.name)
     if (!had || (r.started_at ?? '') > (had.started_at ?? '')) latest.set(r.name, r)
   }
   return Object.fromEntries([...latest].map(([name, r]) => [name, r.status === 'completed' ? r.conclusion : null]))
+}
+
+/** Latest conclusion per check name on a commit. @param {string} sha @returns {Record<string, string|null>} */
+function checkConclusions(sha) {
+  const repo = process.env.GH_REPO
+  return conclusionsFromRuns(
+    JSON.parse(gh(['api', '--paginate', '--slurp', `repos/${repo}/commits/${sha}/check-runs?per_page=100`]))
+      .flatMap((page) => page.check_runs),
+  )
+}
+
+/**
+ * What `main` is taken to have for each REFRESH_CHECKS check. `main`'s own head never carries `verify-gate`
+ * or `judge` (they run on pull requests only) and its `verify-root` is still running when a push to `main`
+ * starts the scan, so the signal is the conclusion of the latest COMPLETED `verify-root` run on `main`: one
+ * answer for every refresh check ("`main` itself builds and tests green").
+ * @param {string|null} rootConclusion the latest completed verify-root run's conclusion on main, null when there is none.
+ * @returns {Record<string, string|null>}
+ */
+export function mainChecksFrom(rootConclusion) {
+  return Object.fromEntries(REFRESH_CHECKS.map((c) => [c, rootConclusion ?? null]))
+}
+
+/** The latest completed `verify-root` run on main. @returns {string|null} its conclusion. */
+function mainRootConclusion() {
+  const repo = process.env.GH_REPO
+  const runs = JSON.parse(gh(['api', `repos/${repo}/actions/workflows/verify-root.yml/runs?branch=main&status=completed&per_page=1`]))?.workflow_runs ?? []
+  return runs[0]?.conclusion ?? null
+}
+
+/**
+ * One open PR's turn in the scan's refresh path (phase CG1b, A3): decide, then (unless a dry run) merge main
+ * into its head in an isolated worktree and push. Injected `deps` keep git and GitHub out of the logic.
+ *
+ * @param {{ number: number, headRefName: string, headRefOid: string, mergeable: string, labels?: { name: string }[] }} pr
+ * @param {{ fetch: (branch: string) => void, behind: (branch: string) => boolean, checks: (sha: string) => Record<string, string|null>, mainChecks: () => Record<string, string|null>, update: (branch: string) => { state: string, head?: string, rest?: string[] }, dryRun: boolean, log: (line: string) => void }} deps
+ * @returns {{ refresh: boolean, reason: string, state?: string }} what happened.
+ */
+export function refreshPr(pr, deps) {
+  const branch = pr.headRefName
+  const labels = (pr.labels ?? []).map((l) => l.name)
+  deps.fetch(branch)
+  const behind = deps.behind(branch)
+  const d = decideRefresh({
+    labels, mergeable: pr.mergeable, behind,
+    headChecks: behind && labels.includes('loop:pr') ? deps.checks(pr.headRefOid) : {},
+    mainChecks: deps.mainChecks(),
+  })
+  if (!d.refresh) return { refresh: false, reason: d.reason }
+  const why = `${d.checks.join(', ')} red here, main's latest verify-root green`
+  if (deps.dryRun) {
+    deps.log(`#${pr.number} ${branch}: would refresh (${why})`)
+    return { refresh: true, reason: 'dry-run' }
+  }
+  const r = deps.update(branch)
+  if (r.state === 'updated') deps.log(`#${pr.number} ${branch}: refreshed from main (${why})`)
+  else if (r.state === 'conflict') deps.log(`#${pr.number} ${branch}: refresh conflicted, left to the conflict path`)
+  else deps.log(`#${pr.number} ${branch}: refresh found the head already current`)
+  return { refresh: true, reason: 'refresh', state: r.state }
 }
 
 /** Open same-repo PRs under any RESOLVE_LABELS label (gh ANDs repeated --label). */
@@ -429,13 +489,20 @@ export function mergeMain(branch, cwd = ROOT, scriptsRoot = null) {
  */
 export function updateBranch(branch, cwd = ROOT, beforePush, scriptsRoot = null) {
   if (!branch || branch === 'main') throw new Error('updateBranch: a PR branch is required, never main')
-  const { merged, rest } = mergeMain(branch, cwd, scriptsRoot)
-  if (!merged) {
-    if (rest.length > 0) {
-      git(['merge', '--abort'], { cwd })
-      return { state: 'conflict', rest }
+  try {
+    const { merged, rest } = mergeMain(branch, cwd, scriptsRoot)
+    if (!merged) {
+      if (rest.length > 0) {
+        git(['merge', '--abort'], { cwd })
+        return { state: 'conflict', rest }
+      }
+      git(['commit', '--no-edit'], { cwd })
     }
-    git(['commit', '--no-edit'], { cwd })
+  } catch (err) {
+    // A half-done merge would block the next branch's `git switch -C`.
+    const midMerge = spawnSync('git', ['rev-parse', '-q', '--verify', 'MERGE_HEAD'], { cwd }).status === 0
+    if (midMerge) spawnSync('git', ['merge', '--abort'], { cwd })
+    throw err
   }
   const head = git(['rev-parse', 'HEAD'], { cwd }).trim()
   if (head === git(['rev-parse', `origin/${branch}`], { cwd }).trim()) return { state: 'current', head }
@@ -493,26 +560,21 @@ async function main() {
     const needClaude = []
     const dryRun = process.argv.includes('--dry-run')
     let mainChecks = null
+    const refreshDeps = {
+      fetch: (branch) => git(['fetch', 'origin', 'main', branch]),
+      behind: (branch) => spawnSync('git', ['merge-base', '--is-ancestor', 'origin/main', `origin/${branch}`], { cwd: ROOT }).status !== 0,
+      checks: checkConclusions,
+      mainChecks: () => (mainChecks ??= mainChecksFrom(mainRootConclusion())),
+      update: (branch) => updateBranchIsolated(branch),
+      dryRun,
+      log: (line) => console.log(line),
+    }
     for (const pr of openLoopPrs()) {
       const branch = pr.headRefName
       if (pr.mergeable !== 'CONFLICTING') {
         // A3: a head red on an old main's inherited failure is refreshed (a merge commit, never a force).
         try {
-          git(['fetch', 'origin', 'main', branch])
-          const behind = spawnSync('git', ['merge-base', '--is-ancestor', 'origin/main', `origin/${branch}`], { cwd: ROOT }).status !== 0
-          const labels = (pr.labels ?? []).map((l) => l.name)
-          mainChecks ??= checkConclusions(git(['rev-parse', 'origin/main']).trim())
-          const d = decideRefresh({ labels, mergeable: pr.mergeable, behind, headChecks: behind && labels.includes('loop:pr') ? checkConclusions(pr.headRefOid) : {}, mainChecks })
-          if (!d.refresh) continue
-          if (dryRun) { console.log(`#${pr.number} ${branch}: would refresh (${d.checks.join(', ')} green on main)`); continue }
-          const { merged, rest } = mergeMain(branch)
-          if (merged) {
-            git(['push', 'origin', `HEAD:${branch}`])
-            console.log(`#${pr.number} ${branch}: refreshed from main (${d.checks.join(', ')} green on main)`)
-          } else {
-            git(['merge', '--abort'])
-            console.log(`#${pr.number} ${branch}: refresh conflicted, left to the conflict path`)
-          }
+          refreshPr(pr, refreshDeps)
         } catch (err) {
           console.log(`#${pr.number} ${branch}: refresh skipped (${err.message.split('\n')[0]})`)
         }
