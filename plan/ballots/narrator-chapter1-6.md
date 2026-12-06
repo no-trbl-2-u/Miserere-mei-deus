@@ -173,7 +173,7 @@ Small physical detail and these facts the story overview does not carry:
 - Every draft is within 32 words and every sentence within 40 words; there is
   no quotation mark, exclamation mark, semicolon or dash (scripted, see the
   chunk's report).
-- The ballot's slots are the {len(D)} nodes `BREAKWATER_ENCOUNTER_NODES` yields.
+- The ballot's slots are the 18 nodes `BREAKWATER_ENCOUNTER_NODES` yields.
 - `node --test scripts/ballot-kit.test.mjs` passes.
 
 ## Verdicts
