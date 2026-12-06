@@ -24,7 +24,7 @@ import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { parseCloseTrailers } from './loop-issue.mjs'
-import { branchFor, CAP, capState, labelsFor, land } from './loop-land.mjs'
+import { branchFor, CAP, capState, inFlight, labelsFor, land, outsideCapNumbers } from './loop-land.mjs'
 import { hasMarker, isUnionPath, keepCount, MERGE_DRIVERS, registerMergeDrivers, unionMerge } from './pr-resolve.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -641,6 +641,35 @@ test('land: the cap counts every open loop:pr PR, loop/next-* included, and stop
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
   }
+})
+
+test('land: a review:plan-only PR is outside the cap and opens with five others open', () => {
+  const pr = (n, branch, labels = ['loop:pr']) => ({ number: n, headRefName: branch, labels: labels.map((name) => ({ name })) })
+  const five = [1, 2, 3, 4, 5].map((n) => pr(n, `loop/next-0${n}.1`))
+  const planOnly = pr(8, 'loop/critique-p3', ['loop:pr', 'size:S', 'review:plan-only'])
+  assert.deepEqual(capState([...five, planOnly]), { count: 5, atCap: true, numbers: [1, 2, 3, 4, 5] }, 'a plan-only PR among others is not counted')
+  assert.equal(capState([...five.slice(0, 4), planOnly]).atCap, false, 'it does not fill a slot')
+  assert.equal(capState([...five.slice(0, 4), pr(9, 'loop/next-09.1', ['loop:pr', 'review:rules-change'])]).count, 5, 'any other review label still counts')
+  assert.deepEqual(outsideCapNumbers([...five, planOnly]), [8])
+  const { dir, work, g } = landRepo()
+  try {
+    const { gh, calls } = fakeGh(five)
+    assert.equal(land(LAND, { git: (a) => g(work, ...a), gh }).state, 'capped', 'a plain PR still stops at five')
+    const r = land({ ...LAND, reviews: ['plan-only'] }, { git: (a) => g(work, ...a), gh })
+    assert.equal(r.state, 'opened', 'a plan-only PR opens with five open')
+    assert.ok(calls.some((c) => c[1] === 'create'))
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('inFlight: an open loop/<verb>-* PR is a pass in flight; another verb or a closed PR is not', () => {
+  const open = [{ number: 1, headRefName: 'loop/critique-p4' }, { number: 2, headRefName: 'loop/next-07.1' }]
+  assert.equal(inFlight(open, 'critique'), true)
+  assert.equal(inFlight(open, 'expand'), false, 'a different verb')
+  assert.equal(inFlight(open, 'crit'), false, 'a verb prefix is not the verb')
+  assert.equal(inFlight([], 'critique'), false, 'a closed PR is not in the open list')
+  assert.throws(() => inFlight(open, '../x'))
 })
 
 test('land: an open PR for the branch is pushed to, never doubled; the wrong branch or label is refused', () => {

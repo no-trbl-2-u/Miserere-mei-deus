@@ -13,6 +13,7 @@
 //     [--review rules-change] --title "<type>: <what now works> (NX1e)" --body-file <f> \
 //     [--chunk 133.5] [--over-cap]
 //   node scripts/loop-land.mjs cap         # the open loop:pr PRs; exit 3 at the cap
+//   node scripts/loop-land.mjs inflight <verb>   # exit 0 when a PR is open on loop/<verb>-*
 //
 // `open` refuses (exit 64) unless HEAD is on the branch the verb and slug name; pushes to an
 // open PR for that branch instead of opening a second; stops at the cap (exit 3, "waiting on
@@ -51,13 +52,34 @@ export function labelsFor({ size, areas = [], reviews = [] }) {
   return ['loop:pr', `size:${size}`, ...[...new Set(areas)].map((a) => `area:${a}`), ...[...new Set(reviews)].map((r) => `review:${r}`)]
 }
 
+const labelNames = (p) => (p.labels ?? []).map((l) => l.name ?? l)
+
+/** Whether an open PR sits outside the cap: a queue verb's `review:plan-only` PR (T, 2026-11-25). */
+const outsideCap = (p) => labelNames(p).includes('review:plan-only')
+
 /**
  * The cap as `gh pr list --state open --json number,labels,headRefName` reads: every open PR
- * labelled `loop:pr` counts, whatever its branch (`loop/next-*` as `loop/ship-*`).
+ * labelled `loop:pr` counts, whatever its branch (`loop/next-*` as `loop/ship-*`), except one
+ * that also carries `review:plan-only`.
  */
 export function capState(prs, cap = CAP) {
-  const counted = (prs ?? []).filter((p) => (p.labels ?? []).some((l) => (l.name ?? l) === 'loop:pr'))
+  const counted = (prs ?? []).filter((p) => labelNames(p).includes('loop:pr') && !outsideCap(p))
   return { count: counted.length, atCap: counted.length >= cap, numbers: counted.map((p) => p.number) }
+}
+
+/** The open `loop:pr` PRs that sit outside the cap (`review:plan-only`). */
+export function outsideCapNumbers(prs) {
+  return (prs ?? []).filter((p) => labelNames(p).includes('loop:pr') && outsideCap(p)).map((p) => p.number)
+}
+
+/**
+ * Whether a pass of `verb` is in flight: an open PR on a `loop/<verb>-*` branch. A verb with one
+ * open is not due again (the open PR is its claim, as for a chunk). `prs` is `gh pr list --state
+ * open --json number,headRefName`.
+ */
+export function inFlight(prs, verb) {
+  if (!/^[a-z][a-z-]*$/.test(verb ?? '')) throw new Error(`land: verb "${verb}" is not a loop verb`)
+  return (prs ?? []).some((p) => (p.headRefName ?? '').startsWith(`loop/${verb}-`))
 }
 
 /** Whether T merges this PR rather than the merge job. */
@@ -84,7 +106,7 @@ export function land(o, { git, gh, claims = () => {}, log = () => {} }) {
     return { state: 'pushed', branch, labels, number: open[0].number }
   }
   const cap = capState(JSON.parse(gh(['pr', 'list', '--state', 'open', '--label', 'loop:pr', '--json', 'number,labels,headRefName', '--limit', '100']) || '[]'))
-  if (cap.atCap && !o.overCap) {
+  if (cap.atCap && !o.overCap && !labels.includes('review:plan-only')) {
     log(`land: waiting on T: PRs ${cap.numbers.map((n) => `#${n}`).join(', ')} (${cap.count} open, the cap is ${CAP})`)
     return { state: 'capped', branch, labels, numbers: cap.numbers }
   }
@@ -133,12 +155,24 @@ function cli() {
   const gh = run('gh')
   if (mode === 'cap') {
     const cap = capState(JSON.parse(gh(['pr', 'list', '--state', 'open', '--label', 'loop:pr', '--json', 'number,labels,headRefName', '--limit', '100']) || '[]'))
-    console.log(`${cap.count} open loop:pr PR(s)${cap.numbers.length ? `: ${cap.numbers.map((n) => `#${n}`).join(', ')}` : ''}; the cap is ${CAP}${cap.atCap ? ' (reached)' : ''}`)
+    const outside = outsideCapNumbers(JSON.parse(listed))
+    console.log(`${cap.count} open loop:pr PR(s)${cap.numbers.length ? `: ${cap.numbers.map((n) => `#${n}`).join(', ')}` : ''}; the cap is ${CAP}${cap.atCap ? ' (reached)' : ''}; ${outside.length} outside the cap (review:plan-only)${outside.length ? `: ${outside.map((n) => `#${n}`).join(', ')}` : ''}`)
     process.exitCode = cap.atCap ? 3 : 0
     return
   }
+  if (mode === 'inflight') {
+    try {
+      const yes = inFlight(JSON.parse(gh(['pr', 'list', '--state', 'open', '--json', 'number,headRefName', '--limit', '100']) || '[]'), rest[0])
+      console.log(yes ? `a ${rest[0]} pass is in flight` : `no ${rest[0]} pass is in flight`)
+      process.exitCode = yes ? 0 : 1
+    } catch (err) {
+      console.error(String(err?.message ?? err))
+      process.exitCode = 64
+    }
+    return
+  }
   if (mode !== 'open') {
-    console.error('usage: loop-land.mjs open --verb <v> --slug <s> --size S|M|L --area <a> [--area <a>] [--review <r>] --title <t> --body-file <f> [--chunk <id>] [--over-cap] | cap')
+    console.error('usage: loop-land.mjs open --verb <v> --slug <s> --size S|M|L --area <a> [--area <a>] [--review <r>] --title <t> --body-file <f> [--chunk <id>] [--over-cap] | cap | inflight <verb>')
     process.exitCode = 64
     return
   }
