@@ -16,6 +16,8 @@ import { createStartingWorld, type MapName } from '@mechanics';
 
 import { MapCanvas, canvasSizeOf, edgeStripOf, edgeStroke } from '../MapCanvas';
 import { ALL_MAP_LAYOUTS } from '@/state/exploration-maps';
+import { FALLBACK_SHEET } from '@/state/exploration-maps/sheet';
+import type { ExplorationEdge, ExplorationNode } from '@/state/presenters/exploration.engine';
 import { selectExplorationViewModel } from '@/state/presenters/exploration.engine';
 import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
@@ -74,6 +76,32 @@ describe('MapCanvas: SVG raster budget on the Act 1 sheets', () => {
             expect(raster.total / MB).toBeLessThan(CANVAS_SVG_BUDGET_MB);
         },
     );
+});
+
+describe('MapCanvas: SVG raster budget on the fallback sheet', () => {
+    const at = (id: string, x: number, y: number): ExplorationNode => ({ id, x, y }) as unknown as ExplorationNode;
+    const nodes = [at('a', 40, 60), at('b', 200, 120), at('c', 300, 340), at('d', 60, 330)];
+    const edges: ExplorationEdge[] = [
+        { fromId: 'a', toId: 'b', traveled: true, locked: false, lateral: false },
+        { fromId: 'b', toId: 'c', traveled: false, locked: false, lateral: false },
+        { fromId: 'a', toId: 'd', traveled: false, locked: true, lateral: true },
+    ];
+
+    it('draws no SVG across the canvas and no chart texture', () => {
+        const root = render(
+            <MapCanvas nodes={nodes} edges={edges} sheet={FALLBACK_SHEET}>
+                <></>
+            </MapCanvas>,
+        );
+        const raster = svgRasterBytes(root);
+        const canvas = canvasSizeOf(FALLBACK_SHEET);
+        const wholeCanvasBytes = canvas.w * DENSITY * canvas.h * DENSITY * BYTES_PER_PX;
+
+        expect(root.queryByTestId('map-chart-texture')).toBeNull();
+        expect(root.getAllByTestId('map-edge')).toHaveLength(edges.length);
+        expect(raster.largest).toBeLessThan(wholeCanvasBytes / 20);
+        expect(raster.total / MB).toBeLessThan(CANVAS_SVG_BUDGET_MB);
+    });
 });
 
 describe('edgeStripOf: a road in its own strip', () => {
