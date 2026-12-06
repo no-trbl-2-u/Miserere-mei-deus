@@ -2,6 +2,7 @@
 kind: "route"
 group: "tabs"
 reachable: "yes"
+played: "yes"
 driven: "no"
 tested: "yes"
 needsPitch: "no"

@@ -137,6 +137,8 @@ describe('hermeticity guard: isolation (no disk / network / subprocess)', () => 
         'Game/run-sim/run-policy.no-card-id.test.ts',
         // Read-only source scan: the price comments quote the recounted shillings floor.
         'Cards/e2e/card.removal.pricing.engine.test.ts',
+        // Reads (and, when seeding, writes) the feature map's committed list of Act 1 event kinds.
+        'World/act1-walk.kinds.test.ts',
     ]);
 
     const IO_PATTERN =

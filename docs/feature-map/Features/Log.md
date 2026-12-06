@@ -2,6 +2,7 @@
 kind: "engine-area"
 group: "engine"
 reachable: "yes"
+played: "yes"
 driven: "yes"
 tested: "yes"
 needsPitch: "yes"
