@@ -13,6 +13,8 @@
  * Reads the committed source, like the other source guards.
  */
 
+// guard-test: pins the existing save-at-resolve-outcome behaviour of actions.ts (a source guard that already holds), so a new kind branch cannot skip the save
+
 import { describe, expect, it } from '@jest/globals';
 import { readFileSync } from 'fs';
 import * as path from 'path';
