@@ -1,4 +1,4 @@
-# 199 — A chunk's close says how its Retro went, and a PR that skips it goes red
+# 203 — A chunk's close says how its Retro went, and a PR that skips it goes red
 
 > Every closing verb is meant to end with a Retro, but the Retro leaves no mark: a clean one is a phrase in a chat report, so "skipped" and "clean" look the same. In the month to 2026-12-06 the loop settled 190 chunk closes and wrote 2 `lessons: retro` commits. This spec makes each close carry a `retro:` line in its pending file, which `plan-check` requires on the PR, and gives the PRs that close nothing a `Retro:` line in their body.
 
@@ -47,7 +47,7 @@
 ### Decisions made upfront (do not ask)
 
 - **The field, not telemetry and not a commit pair.** The pending close is the only artifact every shipping PR already has, it is parsed by a tool that fails the PR, and a `retro:` value is a fact a lint can read. A clean Retro writing nothing is the whole bug.
-- **`retroFrom` is a date in `retro-local.mjs`**, set by 199.1's builder to the day after its PR merges. It is a constant, not a config key, because `scripts/plan/config.mjs` is the kit's file.
+- **`retroFrom` is a date in `retro-local.mjs`**, set by 203.1's builder to the day after its PR merges. It is a constant, not a config key, because `scripts/plan/config.mjs` is the kit's file.
 - **Edits to the kit's `scripts/plan/pending.mjs` and `settled.mjs` are `// Miserere:` lines** (the key in `KEYS`, the grammar call, the `settledView` hook), with a row in `docs/nexus-deviations.md` as the `absorb:` row has.
 - **Direct pushes are out of scope** (a fix of red `main`, D84, and attended sessions at T's word). They have no PR to carry a mark. `skills/fix-ci.md` Step 8 keeps its `lessons: retro` commit; the gap is named, not hidden.
 - **No new `plan/` file and no ladder change.** What counts as a lesson, the 2x rule and the caps stay as `plan/lessons.md` states them; this spec only records that the step ran.
@@ -70,23 +70,23 @@
 ## Open questions
 
 1. Hard fail or a one-week warning? Default: fail at once from `retroFrom` (a PR that forgets is told by the check and fixes it in one push; a warning would let the habit stay unrecorded). Alternative: warn for the first week and fail after. `[T to confirm #1]`
-2. Cover the PRs that close nothing (199.3), or only chunk closes? Default: both, since iterate, critique, plot and review-fix are four of the six paths. Alternative: closes only, and look again after a fortnight. `[T to confirm #2]`
+2. Cover the PRs that close nothing (203.3), or only chunk closes? Default: both, since iterate, critique, plot and review-fix are four of the six paths. Alternative: closes only, and look again after a fortnight. `[T to confirm #2]`
 3. Should attended pushes and a fix of red `main` also need a mark? Default: no; they have no PR to carry it and T is present for them. Alternative: a `Retro:` trailer on those commits, checked by the commit hook. `[T to confirm #3]`
 
 ## Chunks
 
 Measure: 7 open · 0 closed · next A8
 
-- [ ] **199.1** A chunk's pending close carries `retro:`, and `plan-check` fails a close without it · M · closes A1, A2, A3, A4 · needs — · alias: RT1a
+- [ ] **203.1** A chunk's pending close carries `retro:`, and `plan-check` fails a close without it · M · closes A1, A2, A3, A4 · needs — · alias: RT1a
   - `scripts/plan/pending.mjs` (the key and grammar), `scripts/plan/retro-local.mjs` (new: `retroFrom` and the checks), `scripts/plan/settled.mjs` (the `settledView` hook), `scripts/plan/settle.mjs` (the warning on `main`), `plan/pending/README.md`, `docs/nexus-deviations.md`, and tests beside them.
-  - The close of 199.1 itself carries `retro:`, and `retroFrom` is the day after its PR merges.
+  - The close of 203.1 itself carries `retro:`, and `retroFrom` is the day after its PR merges.
   - Measure: `node scripts/plan-check.mjs` is green on `main`'s pending files; the new tests pass; a scratch pending close without `retro:` dated after `retroFrom` fails it by name.
-- [ ] **199.2** The skills say where the Retro's outcome is written · S · closes A5 · needs 199.1 · alias: RT1b
+- [ ] **203.2** The skills say where the Retro's outcome is written · S · closes A5 · needs 203.1 · alias: RT1b
   - `skills/next/land.md` (Miserere block and template), `skills/march.lanes.md` (Retro step 5), `skills/review-fix.md` (a Retro step), `skills/heads-down.md`, `skills/pilot.md`, and `scripts/loop-pr.test.mjs`.
   - Measure: `node --test scripts/loop-pr.test.mjs` passes with `review-fix` in the verbs that name the Retro.
-- [ ] **199.3** A loop or plot PR that closes no chunk carries a `Retro:` line in its body · M · closes A6 · needs 199.1 · alias: RT1c
+- [ ] **203.3** A loop or plot PR that closes no chunk carries a `Retro:` line in its body · M · closes A6 · needs 203.1 · alias: RT1c
   - `scripts/pr-retro.mjs` and its test, a step in `.github/workflows/pr-review.yml` beside `plan-check`, and the PR-body templates in `skills/march.lanes.md` notes ("Landing a change") and `skills/plot.md` §7.3 gain the line. Held to T's call 2: if T answers "closes only", this chunk is dropped.
   - Measure: the decision test passes; a dry run over the last twenty merged `loop:pr` and `plot` PRs lists which would have failed.
-- [ ] **199.4** A report counts the closes by Retro outcome from git, and the AUDIT row carries its baseline · S · closes A7 · needs 199.1 · alias: RT1d
+- [ ] **203.4** A report counts the closes by Retro outcome from git, and the AUDIT row carries its baseline · S · closes A7 · needs 203.1 · alias: RT1d
   - `scripts/plan/retro-report.mjs` and its test; the close annotates the `plan/AUDIT.md` row "Closing ticks skip the Retro" with the report's baseline over the window since 2026-11-06 and leaves the box, which a later `/iterate` ticks once a fortnight after `retroFrom` shows no close without a `retro:`.
   - Measure: the report over the window since 2026-11-06 runs and prints the baseline (190 settled closes, 2 retro commits).
