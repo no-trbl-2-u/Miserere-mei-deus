@@ -138,7 +138,7 @@ async function reloadAndMount(): Promise<AppStore> {
         React.createElement(
             CombatModeProvider,
             null,
-            React.createElement(GameStoreProvider, { store }, React.createElement(ExplorationScreen)),
+            React.createElement(GameStoreProvider, { store, children: React.createElement(ExplorationScreen) }),
         ),
     );
     // The arrival is deferred a tick (see the effect in `app/(tabs)/exploration/index.tsx`).
