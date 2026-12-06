@@ -456,6 +456,7 @@
   size.
 - next: before any map ships with `chartTexture: true`, draw the texture as
   a tiled image or drop it; extend the raster test to the fallback sheet.
+- plotted: FS1a (199.1) in spec 199 (2026-12-06, T triage)
 
 ### [debt] Engine faces still print RIPOSTE / FORETELL / PIERCE words that have no gloss (2026-09-28)
 - category: debt
