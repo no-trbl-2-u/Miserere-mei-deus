@@ -107,21 +107,21 @@
 - detail: MED from the `pass` verdict on #1814 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1814#issuecomment-7421760811). `axiomancer-mobile/state/actions.ts:1687`: [control] On the quest-node path `pendingArrival` is already cleared when the save runs, so the slot records nothing owed on an unspent quest node. After a kill the quest screen is not re-offered until the node is tapped again. This contradicts the `saveIfQuestsMoved` docstring, and no test reloads the slot.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `quest-save-lands.CA1b.engine.test.ts:149`: The bw-l5 case passes without the fix, so the arrival-settle half of A5 has no fix-sensitive test. (PR #1814 review, 2026-12-04)
+### [x] [tests] `quest-save-lands.CA1b.engine.test.ts:149`: The bw-l5 case passes without the fix, so the arrival-settle half of A5 has no fix-sensitive test. (PR #1814 review, 2026-12-04) — closed 2026-12-06
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1814 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1814#issuecomment-7421760811). `axiomancer-mobile/state/persistence/e2e/quest-save-lands.CA1b.engine.test.ts:149`: [tests] The bw-l5 case passes without the fix, so the arrival-settle half of A5 has no fix-sensitive test.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `quest-save-lands.CA1b.engine.test.ts:137`: Only the reach-tick assertion in the bw-c2 case depends on the fix. (PR #1814 review, 2026-12-04)
+### [x] [tests] `quest-save-lands.CA1b.engine.test.ts:137`: Only the reach-tick assertion in the bw-c2 case depends on the fix. (PR #1814 review, 2026-12-04) — closed 2026-12-06
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1814 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1814#issuecomment-7421760811). `axiomancer-mobile/state/persistence/e2e/quest-save-lands.CA1b.engine.test.ts:137`: [tests] Only the reach-tick assertion in the bw-c2 case depends on the fix. The turn-in and accept steps likely save on their own, so the 'A4 + A5' label overstates what it proves.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `CombatEncounterPanel.play-hint.test.tsx:74`: The "reload" only remounts over the same in-memory store, so the test never checks that `save()`… (PR #1813 review, 2026-12-04)
+### [x] [tests] `CombatEncounterPanel.play-hint.test.tsx:74`: The "reload" only remounts over the same in-memory store, so the test never checks that `save()`… (PR #1813 review, 2026-12-04) — closed 2026-12-06
 - category: tests
 - impact: 5
 - ease: 5

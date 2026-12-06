@@ -9,10 +9,11 @@
  * would leave behind.
  *
  *   A4  the first quest, given by the windmill's arrival scene (`bw-w1`)
- *   A5  a reach ticked on arrival, then a step turned in on the quest
- *       screen (`bw-c2`)
- *   A4  the next step accepted on the same screen (`bw-c2`)
- *   A5  a step settled on arrival (`bw-l5`)
+ *   A5  a reach ticked on arrival at the quest screen (`bw-c2`)
+ *       (the turn-in and the accept after it save on their own; they are
+ *       pinned as regression guards, not as proof of the arrival save)
+ *   A5  a step settled on arrival (`bw-l5`), the step paying no item: an item
+ *       reward saves on its own, which would hide a missing arrival save
  */
 
 /* eslint-disable @typescript-eslint/no-require-imports */
@@ -104,6 +105,9 @@ async function walk(run: Run, from: string, to: string, seat: (s: GameState) => 
     run.store.getState().save();
     await waitPastDebounce();
     expect(run.actions.moveTo(to).moved).toBe(true);
+    // The move's own save lands before the arrival resolves. A write still
+    // pending would read the later state when it fires and hide a missing save.
+    await waitPastDebounce();
 }
 
 describe('a quest change reaches the stored slot within 1 s past the debounce, with no clean exit', () => {
@@ -121,13 +125,14 @@ describe('a quest change reaches the stored slot within 1 s past the debounce, w
         expect(saved.world.currentMap.seenScenes).toContain('bw-w1');
     });
 
-    it('A4 + A5: a turn-in and the next step accepted on the quest screen at bw-c2', async () => {
+    it('A5: a reach ticked on arrival is stored before any button; then the turn-in and accept still land (bw-c2)', async () => {
         const run = await newRun();
         await walk(run, 'bw-c1', 'bw-c2', (s) => giveQuestStep(s, BREAKWATER_CHAPTER_QUESTLINE_ID, 1));
         arrive(run);
         expect(run.store.getState().quest?.open?.node).toBe(2);
 
-        // The reach the arrival ticked, before any button on the quest screen.
+        // The reach the arrival ticked, before any button on the quest screen:
+        // the only assertion here that depends on the arrival save.
         await waitPastDebounce();
         let saved = await storedSlot();
         const met = saved.quests.active.find((q) => q.name === fishermen);
@@ -145,12 +150,16 @@ describe('a quest change reaches the stored slot within 1 s past the debounce, w
         expect(names(saved.quests.active)).toEqual([lighthouse]);
     });
 
-    it('A5: a step settled on arrival at bw-l5', async () => {
+    it('A5: a step settled on arrival at bw-l5, paying no item', async () => {
         const run = await newRun();
         await walk(run, 'bw-l4', 'bw-l5', (s) => {
             const given = giveQuestStep(s, BREAKWATER_CHAPTER_QUESTLINE_ID, 1);
             const one = { ...given, quests: { ...given.quests, active: [], completed: [fishermen] } };
-            return giveQuestStep(one, BREAKWATER_CHAPTER_QUESTLINE_ID, 2);
+            const two = giveQuestStep(one, BREAKWATER_CHAPTER_QUESTLINE_ID, 2);
+            // No relic or item on the step: the item-reward offer saves on its
+            // own and would land the settle even with no arrival save.
+            const bare = two.quests.active.map((q) => ({ ...q, reward: { kind: 'currency' as const, amount: 1 }, rewards: [] }));
+            return { ...two, quests: { ...two.quests, active: bare } } as GameState;
         });
         arrive(run);
         expect(gs(run.store).quests.completed).toContain(lighthouse);
