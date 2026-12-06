@@ -52,9 +52,7 @@ needs are done):
 
 - **191.4** · DT1d: the first tuning round on card drafting, staged (T, `/plot asap`, 2026-11-30)
 - **191.6** · DT1f: each closed card ballot asks for the next round (T, `/plot asap`, 2026-11-30)
-- **99.13** · automate footgun `resolve-after-move-unsaved` (seen 2×), spec 99's ladder chunk.
 - **177.22** · NV1v: no `[content]` fallback can reach a Chapter 1 screen (T, `/plot asap`, 2026-12-05)
-- **195.2** · CG1b: a loop PR red from an old main is refreshed, and a hung check gets one retry (T, `/plot asap`, 2026-12-04)
 
 **Held** (waits on a person's word; never picked until the
 line goes; each line is a lock that times out:
@@ -111,10 +109,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 191 | Card drafting learns from T's ballot picks | [191-dt1-card-draft-tuning.md](191-dt1-card-draft-tuning.md) | planned (**Asap**: 191.4 and 191.6) | 3 left |
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (**Asap**: 190.6 and 190.8) | 4 left |
-| 192 | The play-log reports stop guessing around gaps in the data | [192-dq1-report-data-cleanup.md](192-dq1-report-data-cleanup.md) | planned | 1 left |
-| 195 | A loop PR goes red only for its own change | [195-cg1-ci-gaps.md](195-cg1-ci-gaps.md) | planned (**Asap**: 195.2) | 1 left |
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
-| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 1 left |
 
 ## How the loop reads this folder
 
