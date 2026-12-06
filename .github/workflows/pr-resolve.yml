@@ -19,6 +19,9 @@ name: pr-resolve
 # event ("Unsupported event type: push"); every Claude resolve on the push
 # run failed in 0.3s until 2026-10-14 (AUDIT [infra], issue #524).
 #
+# The scan also merges main into a loop:pr head that is red on verify-root, verify-gate or judge
+# only because it forked from an older main (decideRefresh; spec 195 A3).
+#
 # Cost: free runners (public repo); Claude usage only when a conflict is
 # outside the union files.
 
@@ -43,6 +46,7 @@ permissions:
   pull-requests: write
   issues: write
   actions: write
+  checks: read
   id-token: write
 
 jobs:

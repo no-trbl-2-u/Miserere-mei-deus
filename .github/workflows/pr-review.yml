@@ -142,6 +142,11 @@ jobs:
     if: always() && github.event.pull_request.head.repo.full_name == github.repository
     runs-on: ubuntu-latest
     timeout-minutes: 60
+    # actions: write lets a hung verify-* run be cancelled and re-run once.
+    permissions:
+      contents: read
+      pull-requests: write
+      actions: write
     # Job-level and per PR: a new push or label supersedes the gate on the old state.
     concurrency:
       group: pr-review-gate-${{ github.event.pull_request.number }}
