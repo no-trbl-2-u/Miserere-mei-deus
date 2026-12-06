@@ -1,11 +1,11 @@
 /**
- * The first-fight "how to play a card" hint (phase CA1a, A1-A3).
+ * The first-fight "how to play a card" hint.
  *
  * One resting line shown on the empty play region and under the card detail's
  * effect text until the player stages a card for the first time in a run. The
  * "staged once" fact rides `GameState.flags` (a generic string flag, per run,
  * persisted with the slot), so a reload of the same run keeps it hidden and a
- * new run shows it again. No window or overlay (R10d, D76).
+ * new run shows it again. It is a line of text, never a window or overlay.
  */
 export const PLAY_HINT_COPY = 'drag a card up to play it';
 

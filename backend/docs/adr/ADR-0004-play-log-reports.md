@@ -63,8 +63,8 @@ is null and `fightsWornUnknown` reads 0 today; a fight stored before 0005 reads
 as worn-none. The count guards a future nullable column, nothing more.
 
 **card-vs-bot**, per card at ONE build: column `human` beside one column per sim
-policy (a sim fight's policy is its run's `play_runs.policy_id`, else its
-`solver`; `harness` is not read). Per column: the card-usage counts
+policy (a sim fight's policy is its run's `play_runs.policy_id`, else the one
+column `unnamed`; the fight's `solver` is not read; `harness` is not read). Per column: the card-usage counts
 fightsInDeck, drawn, played, offered, picked, skipped, transformed,
 transformedInto, upgraded, plus rates per fight and per offer (null on a zero
 denominator). With no `?build=` the build is the newest holding both a `human`

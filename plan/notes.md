@@ -602,3 +602,12 @@ Left as they are: `docs/reports/chapter1-enemies.md` (a generated report, re-rec
 Defaults taken: the spec's `InteractionType` is named `InteractionTriggerType` in code; narrowed that to `'amplify_damage'`. `story-catalog.ts`'s `treeOf` read `npc.dialogue` through a cast; it now reads `npc.dialogueTree`.
 
 Defaults taken: the mobile queue-entry field `replaceIndex` became `position` too; the hazard puzzle's own cache call and test dropped `playerLevel`.
+
+Defaults taken: cruelty stops rotate 1 to 5 across the slots, each slot's b draft at the next stop; no foe is named in a line; the mock is the cutscene vellum card (T, 2026-12-05); 18 slots, not 19, because one drawn node is a placeholder and gets no card (A24).
+
+Defaults taken: Rulebook voice read as plain rules words with FORCE, ESCAPE and CONFIRM spelled as in the game; the clock rule sits on the board line (B-1); the card lines stay under 48 characters and the board line under 60; the ballot draws its own small mock instead of the shell's card face. Open facts for T are in the ledger's "Unsure, for T" list (the safe route's single meter, die colours, unpowered cards).
+For HR1d (from #1830's review): check the board's rules line on a short 375 px viewport with two wrapped rows of staged cards, so the foot hints stay clear of the hand dock; give `mountStakes` in `test-utils/lookGate.tsx` the card's `rulesLines`; pin the rendered copy, not only the testIDs.
+
+Defaults taken: the three-line block shows on every Breakwater puzzle's stakes card (open question #1's default); slots `RULES_CARD_1..3` and `RULES_BOARD_1` live in `state/presenters/hazard-rules.copy.ts`; the board's existing resolve hint stays, the rules line sits under it; the five later hazards get no block.
+
+Run in a signed-in session (30 Sonnet calls; the cloud runner's nested `claude -p` was not logged in). Held-out agreement stayed 33.3% (2 of 6); all-pairs order-inconsistent fell from 11 to 3. The verdict stays "not measurable": the split holds 6 held-out pairs and the floor wants at least 20, so no judge can pass it until T's ballots yield more held-out pairs.

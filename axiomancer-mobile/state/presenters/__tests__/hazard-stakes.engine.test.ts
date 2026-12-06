@@ -26,6 +26,10 @@ describe('the hazard stakes card', () => {
         expect(vm!.cta).toBe('Face it');
     });
 
+    it('the old three-round board draws no how-it-plays block', () => {
+        expect(selectHazardStakes(stateAt('bw-t5'))!.rulesLines).toEqual([]);
+    });
+
     it('T5, a plain hazard, is plain: no held road, no Opens line', () => {
         const vm = selectHazardStakes(stateAt('bw-t5'));
         expect(vm!.place).toBe('Back lanes');

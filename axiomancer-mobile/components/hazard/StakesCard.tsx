@@ -35,6 +35,9 @@ export function StakesCard({ stakes, onFace }: { stakes: HazardStakesVM; onFace:
                     {stakes.timeLine ? (
                         <Text style={[styles.value, WANTS_KIT && styles.valueKit]} testID="hazard-stakes-time">{stakes.timeLine}</Text>
                     ) : null}
+                    {stakes.rulesLines?.map((line) => (
+                        <Text key={line.id} style={[styles.rules, WANTS_KIT && styles.valueKit]} testID={`hazard-stakes-${line.id}`}>{line.text}</Text>
+                    ))}
                 </KitSurface>
                 <Pressable
                     accessibilityRole="button"
@@ -60,6 +63,7 @@ const useStyles = makeStyles((AXM) => ({
     place: { ...TYPE_ROLES.title, color: AXM.parchment },
     placeKit: { color: HUE.hzCardInk },
     value: { ...TYPE_ROLES.sectionHead, color: AXM.parchment },
+    rules: { ...TYPE_ROLES.rules, color: AXM.parchment },
     valueKit: { color: HUE.hzCardInk },
     cta: { borderWidth: 1, paddingVertical: 14, alignItems: 'center' },
     ctaText: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 13, letterSpacing: TYPE_ROLES.button.letterSpacing},

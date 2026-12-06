@@ -1,6 +1,5 @@
 /**
- * Hermetic E2E: a quest change is in the stored slot without a clean exit
- * (phase CA1b, A4 and A5 of spec 194).
+ * Hermetic E2E: a quest change is in the stored slot without a clean exit.
  *
  * The run saw a quest the tracker showed missing from the stored slot for
  * 15 s, and a hard kill with no `pagehide` lost it. Each case here plays the
