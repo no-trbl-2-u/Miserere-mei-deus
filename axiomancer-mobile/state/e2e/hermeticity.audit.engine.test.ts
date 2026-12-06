@@ -120,6 +120,9 @@ describe('hermeticity guard: isolation (no disk in tests)', () => {
         'components/combat/__tests__/glyphShapes.catalog.test.ts',
         // EQ2b: the slot-word guard reads committed sources, like this one.
         'state/presenters/__tests__/slot-words.test.ts',
+        // The content-placeholder ratchet counts `[content]` across committed
+        // sources, a source fact no render can reach.
+        'state/__tests__/content-placeholders.test.ts',
         // The Expo-decouple boundary guard reads committed sources
         // the same way this guard does, for the same reason.
         'lib/platform/__tests__/boundary.test.ts',
