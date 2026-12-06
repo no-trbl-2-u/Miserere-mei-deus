@@ -186,14 +186,14 @@
 - moved: the file is now `backend/docs/adr/ADR-0004-play-log-reports.md` (the ADRs moved into their package folders, 2026-12-01).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `reports.test.ts:249`: `fightsWornUnknown` is only asserted as 0; no fixture can seed a NULL, so a constant-0 query would… (PR #1789 review, 2026-12-01)
+### [x] [tests] `reports.test.ts:249`: `fightsWornUnknown` is only asserted as 0; no fixture can seed a NULL, so a constant-0 query would… (PR #1789 review, 2026-12-01) — closed 2026-12-06
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1789 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1789#issuecomment-7301185322). `backend/test/reports.test.ts:249`: [tests] `fightsWornUnknown` is only asserted as 0; no fixture can seed a NULL, so a constant-0 query would pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `reports.test.ts:118`: The OLDHAND fixtures never reach the multi-exit logic (`rnk`, `drawn_before`, `gap`) or the… (PR #1789 review, 2026-12-01)
+### [x] [tests] `reports.test.ts:118`: The OLDHAND fixtures never reach the multi-exit logic (`rnk`, `drawn_before`, `gap`) or the… (PR #1789 review, 2026-12-01) — closed 2026-12-06
 - category: tests
 - impact: 5
 - ease: 5
@@ -410,7 +410,7 @@
   - [ ] TEMPER: 0 cards; carried only by the anvil.
 - next: T's next card session (D37). BOON, HONE and TEMPER fail the bar because the atlas files them as Card keywords (the dice section) while no card prints them: T either moves them to Rule keywords or adds them to the bar's system exemptions (CONVICTION, RESERVE, WILD, PIP today). WAIVE needs a second carrier or a cut. Re-seed after.
 
-### [ ] [tests] `cutscene` is the one nondeterministic `verify:visual` route in CI: 4 of 30 runs (2026-11-23)
+### [x] [tests] `cutscene` is the one nondeterministic `verify:visual` route in CI: 4 of 30 runs (2026-11-23) — closed 2026-12-06
 - category: tests
 - impact: 5
 - ease: 5
