@@ -6,7 +6,7 @@
 
 ## Milestones
 
-- **2026-11-30** — Mon, Nov 30 (6 days overdue): 33 acts open (11.5 h), 11.5 h queued up to it, 0 h available: over by 11.5 h; at this pace the queue reaches it Tue, Dec 15.
+- **2026-11-30** — Mon, Nov 30 (6 days overdue): 34 acts open (11.5 h), 11.5 h queued up to it, 0 h available: over by 11.5 h; at this pace the queue reaches it Tue, Dec 15.
 - **2026-12-26** — Sat, Dec 26 (in 20 days): 25 acts open (31.5 h), 43 h queued up to it, 28.6 h available: over by 14.4 h; at this pace the queue reaches it Wed, Jan 6.
 
 ## This week (10 h)
@@ -31,6 +31,7 @@
 - Mid-release check: Chapter 1 on the preview build, file what broke (1 h) — the loop still owes NV1d, NV1e, NV1f, NV1g
 - Card sessions (owner-led) (from the build plan) — the loop still owes 134.3
 - Labyrinth re-theme (owner-led) (from the build plan) — the loop still owes 134.5
+- T rules on the aftermath drafts (attended) (from the build plan) — the loop still owes 177.27
 - T rules on the first proposal (attended) (from the build plan) — the loop still owes 190.6
 - T rules on the first proposal (attended) (from the build plan) — the loop still owes 191.4
 - Demo: an Act 1 clear ending at the Act Boss (2 h) — the loop still owes UP1h
@@ -55,12 +56,13 @@
 - T checks the play log on a preview APK (attended)
 - T proves the vault's conflict test (attended)
 - T looks at the feature map (attended)
+- T rules on the aftermath drafts (attended)
 - T picks the engine (attended)
 - T rules on the first proposal (attended)
 - T rules on the first proposal (attended)
 - T rules on the puzzle rules drafts (attended)
 - Plot how a foe's attack is shown on screen: hide all the UI except the animated foe, make the screen look l...
 
-From the build plan (Held chunks no Item names): The site goes up, and T's first verdict (attended); Combat SVG rasterisation: T's Android measurement and the gate call (attended); Set bonuses (attended); The loop back on (attended); Card-creator workflow (owner-led); Card sessions (owner-led); Enemy revamp: Chapters 2-4 and the Act Boss (owner-led); Dev menu revamp (owner-led); Deck tab UI revamp (owner-led); Card art revamp (owner-led); Labyrinth re-theme (owner-led); T picks node plates (owner-led); T rotates both tokens (attended); T reads the human-versus-sim comparison (attended); T checks the play log on a preview APK (attended); T proves the vault's conflict test (attended); T looks at the feature map (attended); T picks the engine (attended); T rules on the first proposal (attended); T rules on the first proposal (attended); T rules on the puzzle rules drafts (attended).
+From the build plan (Held chunks no Item names): The site goes up, and T's first verdict (attended); Combat SVG rasterisation: T's Android measurement and the gate call (attended); Set bonuses (attended); The loop back on (attended); Card-creator workflow (owner-led); Card sessions (owner-led); Enemy revamp: Chapters 2-4 and the Act Boss (owner-led); Dev menu revamp (owner-led); Deck tab UI revamp (owner-led); Card art revamp (owner-led); Labyrinth re-theme (owner-led); T picks node plates (owner-led); T rotates both tokens (attended); T reads the human-versus-sim comparison (attended); T checks the play log on a preview APK (attended); T proves the vault's conflict test (attended); T looks at the feature map (attended); T rules on the aftermath drafts (attended); T picks the engine (attended); T rules on the first proposal (attended); T rules on the first proposal (attended); T rules on the puzzle rules drafts (attended).
 
 Open acts only a hand can tick: 26.
