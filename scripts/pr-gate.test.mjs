@@ -149,3 +149,9 @@ test('a verify-* that never finishes is re-run once on the same head, then the g
   // a workflow still pending that has not had its retry gets its own
   assert.deepEqual(decideTimeout(['verify-mechanics.yml', 'verify-root.yml'], retried), { action: 'retry', files: ['verify-root.yml'] })
 })
+
+test('the verify-gate job may cancel and re-run a hung verify-* run (actions: write)', () => {
+  const yml = fs.readFileSync(new URL('../.github/workflows/pr-review.yml', import.meta.url), 'utf8')
+  const job = yml.split(/\n  verify-gate:\n/)[1].split(/\n  [a-z-]+:\n/)[0]
+  assert.match(job, /\n    permissions:\n(?:      [a-z-]+: [a-z]+\n)*      actions: write\n/)
+})
