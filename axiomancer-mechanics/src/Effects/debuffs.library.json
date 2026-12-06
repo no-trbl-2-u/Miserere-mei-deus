@@ -13,7 +13,7 @@
       "payload": {
         "damageOverTime": {
           "damagePerRound": 2,
-          "damageType": "mind",
+          "accent": "mind",
           "trigger": "card-played"
         },
         "dotModifiers": {
@@ -42,7 +42,7 @@
       "payload": {
         "damageOverTime": {
           "damagePerRound": 3,
-          "damageType": "body",
+          "accent": "body",
           "trigger": "damage-instance"
         },
         "dotModifiers": {
@@ -153,7 +153,7 @@
       "payload": {
         "damageOverTime": {
           "damagePerRound": 1,
-          "damageType": "mind"
+          "accent": "mind"
         },
         "dotModifiers": {
           "calendarExpiry": false,

@@ -58,6 +58,34 @@
 
 ## Pending
 
+### [ ] [tests] `item-reward.engine.test.ts:362`: No mobile test passes `position` through offerItemReward, commitItemReward or selectItemRewardVM… (PR #1820 review, 2026-12-05)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1820 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1820#issuecomment-7434048184). `axiomancer-mobile/state/e2e/item-reward.engine.test.ts:362`: [tests] No mobile test passes `position` through offerItemReward, commitItemReward or selectItemRewardVM, so the queue-entry rename `replaceIndex` -> `position` is pinned by nothing; a mismatch would silently fall back to the default last-relic swap.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `item-grant.engine.test.ts:241`: Could-not-fail: passes on the merge base, which already accepted `position`; nothing asserts the… (PR #1820 review, 2026-12-05)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1820 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1820#issuecomment-7434048184). `axiomancer-mechanics/src/Items/e2e/item-grant.engine.test.ts:241`: [tests] Could-not-fail: passes on the merge base, which already accepted `position`; nothing asserts the `replaceIndex` alias is gone. Expected for a pure removal.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `equipment-loadout.engine.test.ts:62`: Could-not-fail: same as above for the relic position swap case. (PR #1820 review, 2026-12-05)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1820 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1820#issuecomment-7434048184). `axiomancer-mechanics/src/Character/e2e/equipment-loadout.engine.test.ts:62`: [tests] Could-not-fail: same as above for the relic position swap case.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `tooltip.engine.test.ts:318`: Passes on the parent; nothing asserts the accent `accentForEffect` derives from… (PR #1819 review, 2026-12-05)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1819 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1819#issuecomment-7432313769). `axiomancer-mobile/state/presenters/__tests__/tooltip.engine.test.ts:318`: [tests] Passes on the parent; nothing asserts the accent `accentForEffect` derives from `damageOverTime.accent`, so a missed rename would fall back to neutral unnoticed.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `actions.ts:1687`: On the quest-node path `pendingArrival` is already cleared when the save runs, so the slot records… (PR #1814 review, 2026-12-04)
 - category: process
 - impact: 5

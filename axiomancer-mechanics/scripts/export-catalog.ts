@@ -262,7 +262,7 @@ function payloadLines(p: any): string[] {
         out.push(`${m.stat} ${m.isMultiplier ? `×${m.value}` : signed(m.value)}`);
     }
     const d = p.damageOverTime;
-    if (d) out.push(`DoT ${d.damagePerRound}/round × intensity (${d.damageType}, ticks ${d.trigger ?? 'round start'})`);
+    if (d) out.push(`DoT ${d.damagePerRound}/round × intensity (${d.accent}, ticks ${d.trigger ?? 'round start'})`);
     if (p.damageTakenMult && p.damageTakenMult !== 1) out.push(`Damage taken ${pct(p.damageTakenMult)}`);
     if (p.damageTakenFlat) out.push(`Damage taken ${signed(p.damageTakenFlat)} per hit × intensity`);
     if (p.outgoingDamageMulPct) out.push(`Outgoing damage ${signed(p.outgoingDamageMulPct)}%`);

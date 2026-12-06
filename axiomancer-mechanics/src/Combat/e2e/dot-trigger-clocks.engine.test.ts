@@ -62,22 +62,22 @@ function syntheticDot(id: string, dot: NonNullable<EffectPayload['damageOverTime
 
 const SYNTHETICS: readonly Effect[] = [
     // One per event clock.
-    syntheticDot('ws3x_card_played', { damagePerRound: 3, damageType: 'body', trigger: 'card-played' }),
-    syntheticDot('ws3x_damage_instance', { damagePerRound: 2, damageType: 'body', trigger: 'damage-instance' }),
-    syntheticDot('ws3x_payoff', { damagePerRound: 4, damageType: 'body', trigger: 'payoff' }),
+    syntheticDot('ws3x_card_played', { damagePerRound: 3, accent: 'body', trigger: 'card-played' }),
+    syntheticDot('ws3x_damage_instance', { damagePerRound: 2, accent: 'body', trigger: 'damage-instance' }),
+    syntheticDot('ws3x_payoff', { damagePerRound: 4, accent: 'body', trigger: 'payoff' }),
     // BLEED-shaped event DoT with no calendar: decays per tick, washes out.
-    syntheticDot('ws3x_cp_decay', { damagePerRound: 5, damageType: 'body', trigger: 'card-played' },
+    syntheticDot('ws3x_cp_decay', { damagePerRound: 5, accent: 'body', trigger: 'card-played' },
         { decaysPerTick: true, calendarExpiry: false }),
     // POISON-shaped ramping event DoT.
-    syntheticDot('ws3x_ramp', { damagePerRound: 2, damageType: 'body', trigger: 'card-played' },
+    syntheticDot('ws3x_ramp', { damagePerRound: 2, accent: 'body', trigger: 'card-played' },
         { escalatesPerTurn: true, rampFactor: 1 }),
     // Round-clocked decaying DoT with no calendar (Soul-on-decay-consumed law).
-    syntheticDot('ws3x_round_decay_nocal', { damagePerRound: 2, damageType: 'body' },
+    syntheticDot('ws3x_round_decay_nocal', { damagePerRound: 2, accent: 'body' },
         { decaysPerTick: true, calendarExpiry: false }),
     // No-calendar, non-decaying round DoT (pure persistence witness).
-    syntheticDot('ws3x_no_calendar', { damagePerRound: 1, damageType: 'body' }, { calendarExpiry: false }),
+    syntheticDot('ws3x_no_calendar', { damagePerRound: 1, accent: 'body' }, { calendarExpiry: false }),
     // The Doom species shape (WS3.4): grows per enemy action, no calendar.
-    syntheticDot('ws3x_doom', { damagePerRound: 1, damageType: 'body' },
+    syntheticDot('ws3x_doom', { damagePerRound: 1, accent: 'body' },
         { growth: 'per-enemy-action', calendarExpiry: false }),
     // A skipTurn control (the deleted debuff_stun shape) for the deny witness.
     {
@@ -86,7 +86,7 @@ const SYNTHETICS: readonly Effect[] = [
         payload: { actionRestriction: { skipTurn: true } },
     },
     // Untagged twin of ws3x_card_played — identical numbers, NO trigger.
-    syntheticDot('ws3x_legacy', { damagePerRound: 3, damageType: 'body' }),
+    syntheticDot('ws3x_legacy', { damagePerRound: 3, accent: 'body' }),
 ];
 
 beforeAll(() => { for (const e of SYNTHETICS) effectsLibrary.registry.set(e.id, e); });
