@@ -27,6 +27,7 @@ test('isTestFile and runnerFor: each workspace keeps its own runner; .mjs runs o
   assert.deepEqual(runnerFor('axiomancer-mobile/scripts/critique-drive.test.mjs'), { runner: 'node', cwd: '' })
   assert.deepEqual(runnerFor('axiomancer-mechanics/src/Cards/card-rules.test.ts'), { runner: 'vitest', cwd: 'axiomancer-mechanics' })
   assert.deepEqual(runnerFor('axiomancer-mobile/state/presenters/__tests__/card-program.engine.test.ts'), { runner: 'jest', cwd: 'axiomancer-mobile' })
+  assert.deepEqual(runnerFor('backend/test/reports.test.ts'), { runner: 'vitest', cwd: 'backend' })
   assert.equal(runnerFor('docs/x.test.ts'), null)
   assert.equal(runnerFor('scripts/eval/ledger-lib.mjs'), null)
 })

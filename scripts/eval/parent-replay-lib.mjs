@@ -30,7 +30,7 @@ export function isTestFile(path) {
 /**
  * The runner that owns a test file, and the directory it runs from.
  * `.mjs` / `.cjs` / `.js` files run on `node --test` from the repo root;
- * TypeScript in mechanics on vitest; TypeScript in mobile on jest.
+ * TypeScript in mechanics and backend on vitest; TypeScript in mobile on jest.
  *
  * @param {string} path a repo-relative test file.
  * @returns {{ runner: 'node'|'vitest'|'jest', cwd: string }|null} null when no runner owns it.
@@ -40,6 +40,7 @@ export function runnerFor(path) {
   if (!isTestFile(path)) return null
   if (/\.[cm]?js$/.test(path)) return { runner: 'node', cwd: '' }
   if (path.startsWith('axiomancer-mechanics/')) return { runner: 'vitest', cwd: 'axiomancer-mechanics' }
+  if (path.startsWith('backend/')) return { runner: 'vitest', cwd: 'backend' }
   if (path.startsWith('axiomancer-mobile/')) return { runner: 'jest', cwd: 'axiomancer-mobile' }
   return null
 }
