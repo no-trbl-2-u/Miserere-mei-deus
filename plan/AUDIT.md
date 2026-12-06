@@ -58,6 +58,34 @@
 
 ## Pending
 
+### [ ] [finding] `equipment-loadout.engine.test.ts:73`: Could-not-fail: passes on the merge base (parent-tests), since the `replaceIndex` removal already… (PR #1853 review, 2026-12-06)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1853 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1853#issuecomment-7462981654). `axiomancer-mechanics/src/Character/e2e/equipment-loadout.engine.test.ts:73`: Could-not-fail: passes on the merge base (parent-tests), since the `replaceIndex` removal already shipped; a regression pin, no `[x]` acceptance line depends on it alone.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `item-grant.engine.test.ts:253`: Could-not-fail: same, the alias test passes on the merge base; it only guards a future… (PR #1853 review, 2026-12-06)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1853 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1853#issuecomment-7462981654). `axiomancer-mechanics/src/Items/e2e/item-grant.engine.test.ts:253`: Could-not-fail: same, the alias test passes on the merge base; it only guards a future re-acceptance of `replaceIndex`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `item-reward.engine.test.ts:259`: Could-not-fail: the position offer -> VM -> commit test passes on the merge base; it only guards a… (PR #1853 review, 2026-12-06)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1853 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1853#issuecomment-7462981654). `axiomancer-mobile/state/e2e/item-reward.engine.test.ts:259`: Could-not-fail: the position offer -> VM -> commit test passes on the merge base; it only guards a later break of the threading.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `tooltip.engine.test.ts:199`: Could-not-fail: the accent test passes on the merge base, since `accentForEffect` already derives… (PR #1853 review, 2026-12-06)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1853 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1853#issuecomment-7462981654). `axiomancer-mobile/state/presenters/__tests__/tooltip.engine.test.ts:199`: Could-not-fail: the accent test passes on the merge base, since `accentForEffect` already derives from `damageOverTime.accent`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `state-fixture.builder.ts:107`: `sceneSeen` is true only when `getNodeScene` exists, so a fixture placed on a scene-less fight node… (PR #1837 review, 2026-12-06)
 - category: process
 - impact: 5
