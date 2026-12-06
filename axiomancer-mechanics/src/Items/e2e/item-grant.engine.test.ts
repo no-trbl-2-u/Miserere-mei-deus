@@ -250,6 +250,16 @@ describe('grantItem — swap never destroys (D6)', () => {
         expect(wornIds(res.character)).not.toContain(T1);
     });
 
+    it('ignores the retired replaceIndex alias: position is the only seat selector', () => {
+        const player = loadoutOnlyPlayer([trinket(0), trinket(1), trinket(2)]);
+        const incoming = ring();
+
+        const res = grantItem(player, incoming, { equip: true, replaceIndex: 0 } as never);
+
+        expect(res.displaced?.id).toBe(T3);
+        expect(wornIds(res.character)).toContain(T1);
+    });
+
     it('an out-of-range position falls back to the last position, never a no-op', () => {
         const player = loadoutOnlyPlayer([trinket(0), trinket(1), trinket(2)]);
         const incoming = ring();

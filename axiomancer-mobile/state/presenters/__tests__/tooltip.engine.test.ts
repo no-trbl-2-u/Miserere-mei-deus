@@ -6,7 +6,7 @@
  */
 
 import { describe, expect, it } from '@jest/globals';
-import { cardLibrary, createGameStore } from '@mechanics';
+import { cardLibrary, createGameStore, lookupEffect } from '@mechanics';
 
 import {
     accentForStat,
@@ -194,6 +194,18 @@ describe('selectTooltipContentFor', () => {
             // Footnote dropped under the tighten — the body now
             // carries the stat info.
             expect(content?.footnote).toBeUndefined();
+        });
+
+        it('derives the accent from each damage-over-time effect\'s own damageOverTime.accent', () => {
+            const dots = ['debuff_poison', 'debuff_bleed', 'debuff_creeping_doom']
+                .map((id) => ({ id, payload: lookupEffect(id)?.payload }))
+                .filter((e) => e.payload?.damageOverTime?.accent !== undefined);
+            expect(dots.length).toBeGreaterThan(0);
+            for (const { id, payload } of dots) {
+                const accent = payload!.damageOverTime!.accent;
+                expect(accent).not.toBe('neutral');
+                expect(selectTooltipContentFor('effect', id, EMPTY_STATE)?.accent).toBe(accent);
+            }
         });
 
         it('returns null for an unknown effectId', () => {
