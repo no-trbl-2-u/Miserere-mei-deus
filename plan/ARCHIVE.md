@@ -809,3 +809,4 @@
 - 2026-12-06 · 177.21 (alias: NV1u) · Victory screen shows the felled foe's finish line · a3c327e6..a3c327e6 (#1839)
 - 2026-12-06 · 191.7 (alias: DT1g) · Card judge in three orders re-measured; still not measurable · 3b521fae..f3b71a99 (#1843)
 - 2026-12-06 · 99.14 · A test pins the content placeholder list and ratchets the count · 6db352af..bcc6c134 (#1835)
+- 2026-12-05 · 177.20 (alias: NV1t) · Hazard screen shows its node's line above the board · ec97e04a..5a02a556 (#1842)
