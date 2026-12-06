@@ -230,6 +230,15 @@ describe('CombatRewardsOverlay', () => {
         expect(screen.getByText('TAKE CARD')).toBeTruthy();
     });
 
+    it('the two plate buttons are buttons that carry a name', () => {
+        renderOverlay();
+        for (const id of ['combat-reward-skip', 'combat-reward-confirm']) {
+            const plate = screen.getByTestId(id);
+            expect(plate.props.accessibilityRole).toBe('button');
+            expect(String(plate.props.accessibilityLabel).length).toBeGreaterThan(0);
+        }
+    });
+
     it('prints no eyebrow, no sub-line and no note under the two buttons', () => {
         renderOverlay();
         expect(screen.getByText('Add a card to your deck')).toBeTruthy();

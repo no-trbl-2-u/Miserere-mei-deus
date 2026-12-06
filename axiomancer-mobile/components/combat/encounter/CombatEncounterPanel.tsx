@@ -61,6 +61,7 @@ import { getEncounterEnemyArt } from '@/assets/images/enemies';
 import {
     buildCombatViewModel, rewardCardVMs, STANCE_COLORS,
     selectCombatLogHistory, NO_DANGERS_SEEN, signatureInfoLines, COMBAT_LOG_TOGGLE_TEXT, COMBAT_LOG_TOGGLE_A11Y, COMBAT_LOG_CLOSE_A11Y, COMBAT_LOG_BACK_TEXT,
+    dismissA11y, COMBAT_CARD_DETAIL_DISMISS_A11Y, COMBAT_PILGRIM_DISMISS_A11Y,
     type CombatCardVM, type CombatEffectChipVM, type CombatSignatureVM,
 } from '@/state/presenters/combat-encounter.engine';
 import { cardUpgradeRowsVM } from '@/state/presenters/card-upgrade.engine';
@@ -935,18 +936,38 @@ export function CombatEncounterPanel({
                 FREE-vs-POWER fork. Un-boxed: everything floats on the dimmed backdrop.
                 The developer-facing mathLine / subtitle / readNote are NEVER shown. */}
             {detailCard && (
-                <Pressable style={styles.backdrop} testID="combat-card-detail" onPress={closeCardDetail}>
+                <Pressable
+                    style={styles.backdrop}
+                    testID="combat-card-detail"
+                    onPress={closeCardDetail}
+                    accessible={false}
+                    accessibilityRole="button"
+                    accessibilityLabel={COMBAT_CARD_DETAIL_DISMISS_A11Y}
+                >
                     {/* A card detail screen exits on a tap ANYWHERE — the card body
                         does not claim the touch via `onStartShouldSetResponder`,
                         and the scrolled content is wrapped in its own Pressable so
                         a tap landing on the prose closes too. The ✕ stays as an explicit affordance. Scroll
                         gestures are unaffected: a drag never fires `onPress`. */}
-                    <Pressable style={styles.detailModalWrap} onPress={closeCardDetail}>
+                    <Pressable
+                        style={styles.detailModalWrap}
+                        onPress={closeCardDetail}
+                        testID="combat-card-detail-wrap"
+                        accessible={false}
+                        accessibilityRole="button"
+                        accessibilityLabel={COMBAT_CARD_DETAIL_DISMISS_A11Y}
+                    >
                         <ScrollView
                             style={styles.detailScroll}
                             contentContainerStyle={styles.detailStack}
                         >
-                            <Pressable onPress={closeCardDetail}>
+                            <Pressable
+                                onPress={closeCardDetail}
+                                testID="combat-card-detail-body"
+                                accessible={false}
+                                accessibilityRole="button"
+                                accessibilityLabel={COMBAT_CARD_DETAIL_DISMISS_A11Y}
+                            >
                             {/* (1) keyword DEFINITIONS at the top — ONE compact ledger,
                                 not a box per keyword, so the card stays visible.
                                 Hairline-separated rows, terse type. */}
@@ -1037,7 +1058,13 @@ export function CombatEncounterPanel({
             {tipEffect && (() => {
                 const cat = effectCategory(tipEffect.glyph.kind, tipEffect.glyph.color);
                 return (
-                    <Pressable style={styles.backdrop} testID="combat-effect-tip" onPress={() => setTipEffect(null)}>
+                    <Pressable
+                        style={styles.backdrop}
+                        testID="combat-effect-tip"
+                        onPress={() => setTipEffect(null)}
+                        accessibilityRole="button"
+                        accessibilityLabel={dismissA11y(tipEffect.glyph.label, tipEffect.gloss, tipEffect.noBadge ? null : `intensity ${tipEffect.intensity} · ${tipEffect.duration} turns left`)}
+                    >
                         <View style={[styles.tipPlaque, { borderColor: `${tipEffect.glyph.color}66` }]}>
                             {/* corner brackets */}
                             <View style={[styles.tipCorner, styles.tipCornerTl, { borderColor: tipEffect.glyph.color }]} pointerEvents="none" />
@@ -1077,7 +1104,13 @@ export function CombatEncounterPanel({
 
             {/* signature-rune info — long-press (or unaffordable tap) on a rune */}
             {sigInfo && (
-                <Pressable style={styles.backdrop} testID="combat-signature-info" onPress={() => setSigInfo(null)}>
+                <Pressable
+                    style={styles.backdrop}
+                    testID="combat-signature-info"
+                    onPress={() => setSigInfo(null)}
+                    accessibilityRole="button"
+                    accessibilityLabel={dismissA11y(sigInfo.name, sigLines?.lead, sigInfo.description, sigLines?.meta)}
+                >
                     <View style={[styles.tipPlaque, { borderColor: `${AXM.sulfur}66` }]}>
                         <View style={[styles.tipCorner, styles.tipCornerTl, { borderColor: AXM.sulfur }]} pointerEvents="none" />
                         <View style={[styles.tipCorner, styles.tipCornerTr, { borderColor: AXM.sulfur }]} pointerEvents="none" />
@@ -1108,7 +1141,13 @@ export function CombatEncounterPanel({
 
             {/* momentum — how the wheel works */}
             {momentumInfoOpen && (
-                <Pressable style={styles.backdrop} testID="combat-momentum-info" onPress={() => setMomentumInfoOpen(false)}>
+                <Pressable
+                    style={styles.backdrop}
+                    testID="combat-momentum-info"
+                    onPress={() => setMomentumInfoOpen(false)}
+                    accessibilityRole="button"
+                    accessibilityLabel={dismissA11y(MOMENTUM_GLOSS.title, MOMENTUM_GLOSS.def, MOMENTUM_GLOSS.surge, MOMENTUM_GLOSS.meta)}
+                >
                     <View style={[styles.tipPlaque, { borderColor: `${AXM.sulfur}66` }]}>
                         <View style={[styles.tipCorner, styles.tipCornerTl, { borderColor: AXM.sulfur }]} pointerEvents="none" />
                         <View style={[styles.tipCorner, styles.tipCornerTr, { borderColor: AXM.sulfur }]} pointerEvents="none" />
@@ -1139,7 +1178,13 @@ export function CombatEncounterPanel({
             {gloss && (() => {
                 const view = boardGlossView(gloss.ids, gloss.live);
                 return (
-                    <Pressable style={styles.backdrop} testID="combat-gloss" onPress={() => setGloss(null)}>
+                    <Pressable
+                        style={styles.backdrop}
+                        testID="combat-gloss"
+                        onPress={() => setGloss(null)}
+                        accessibilityRole="button"
+                        accessibilityLabel={dismissA11y(view.title, ...view.sections.map((s) => (s.more ? `${s.def} ${s.more}` : s.def)), view.live)}
+                    >
                         <View style={[styles.tipPlaque, { borderColor: `${AXM.sulfur}66` }]}>
                             <View style={[styles.tipCorner, styles.tipCornerTl, { borderColor: AXM.sulfur }]} pointerEvents="none" />
                             <View style={[styles.tipCorner, styles.tipCornerTr, { borderColor: AXM.sulfur }]} pointerEvents="none" />
@@ -1175,7 +1220,14 @@ export function CombatEncounterPanel({
                 const p = live.player;
                 const stats = p.baseStats ?? { heart: 0, body: 0, mind: 0 };
                 return (
-                    <Pressable style={styles.backdrop} testID="combat-pilgrim-modal" onPress={closePilgrim}>
+                    <Pressable
+                        style={styles.backdrop}
+                        testID="combat-pilgrim-modal"
+                        onPress={closePilgrim}
+                        accessible={false}
+                        accessibilityRole="button"
+                        accessibilityLabel={COMBAT_PILGRIM_DISMISS_A11Y}
+                    >
                         <View style={styles.pilgrimWrap} onStartShouldSetResponder={() => true}>
                             {pilgrimLog && logAvailable ? (
                                 // The persistent combat log: the whole fight, newest at the bottom.

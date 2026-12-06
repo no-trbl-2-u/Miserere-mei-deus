@@ -23,18 +23,6 @@
   "axiomancer-mobile/components/combat/encounter/CombatCombatantPane.tsx": {
     "images": 1
   },
-  "axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx": {
-    "pressables": 8
-  },
-  "axiomancer-mobile/components/combat/encounter/CombatRewardsOverlay.tsx": {
-    "pressables": 1
-  },
-  "axiomancer-mobile/components/combat/encounter/InkCurtain.tsx": {
-    "pressables": 1
-  },
-  "axiomancer-mobile/components/combat/encounter/SpoilsButton.tsx": {
-    "pressables": 1
-  },
   "axiomancer-mobile/components/combat/encounter/VictoryScreen.tsx": {
     "images": 2
   },
