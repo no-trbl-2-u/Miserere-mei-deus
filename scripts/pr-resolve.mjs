@@ -12,7 +12,7 @@
 //       `claude=<json [{pr, branch}]>` (stdout when not on Actions).
 //       It also refreshes a mergeable `loop:pr` head that is behind `main` and red on `verify-root`,
 //       `verify-gate` or `judge` where `main` is green (`decideRefresh`, spec 195 A3): a merge commit,
-//       pushed, once per `main` head. `scan --dry-run` prints the picks and changes nothing.
+//       pushed, once per `main` head. `scan --dry-run` prints the picks and merges nothing.
 //   node scripts/pr-resolve.mjs prepare --branch <b>
 //       Pre-run for that Haiku run: check out <b>, merge origin/main, settle
 //       the union files, leave conflict markers in the rest and write their
@@ -489,7 +489,7 @@ async function main() {
     // Imported here, not at the top: the other modes (and the merge job, which imports this
     // file) need none of the plan scripts it loads.
     const { settleMain, reportSettle } = await import('./pr-settle.mjs')
-    if (!process.argv.includes('--dry-run') && reportSettle(() => settleMain({ root: ROOT }))) process.exitCode = 1
+    if (reportSettle(() => settleMain({ root: ROOT }))) process.exitCode = 1
     const needClaude = []
     const dryRun = process.argv.includes('--dry-run')
     let mainChecks = null
