@@ -2,6 +2,7 @@
 kind: "route"
 group: "minigames"
 reachable: "yes"
+played: "no"
 driven: "yes"
 tested: "yes"
 needsPitch: "no"

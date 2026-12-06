@@ -21,7 +21,7 @@
 // to every area and say nothing.
 //
 // Each feature also carries its display name and evidence flags (named,
-// reachable, driven, tested, needsPitch), set in scripts/feature-map.evidence.mjs.
+// reachable, played, driven, tested, needsPitch), set in scripts/feature-map.evidence.mjs.
 //
 // The output shape is a contract: later phases add fields, never rename.
 // Imports and navigation calls are read with the TypeScript parser already in

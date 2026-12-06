@@ -1,0 +1,12 @@
+{
+  "carried": [
+    "encounter",
+    "rest",
+    "quest",
+    "hazard",
+    "travel",
+    "loot-cache",
+    "village",
+    "cutscene"
+  ]
+}

@@ -30,7 +30,7 @@
 // the files are only ever opened from the vault, where docs/feature-map/ is
 // mirrored by `node scripts/vault.mjs features`.
 //
-// The evidence fields (named, reachable, driven, tested, needsPitch) are added
+// The evidence fields (named, reachable, played, driven, tested, needsPitch) are added
 // by the evidence pass; a field that is absent renders as "unknown", so the
 // renderer works on a features.json that predates it.
 //
@@ -140,6 +140,9 @@ function namesOf(feature, names) {
  * The A8 anomalies:
  *   unreachable  a route or dev route whose `reachable` is no; null when no
  *                feature carries reachability evidence yet;
+ *   unplayed     a route or dev route that is reachable and whose `played` is
+ *                no, each with the reason its source gives; null when no
+ *                feature carries played evidence yet;
  *   deadEnds     a route or dev route with no outgoing flow edge to another
  *                feature, shell gates aside (back is never an edge);
  *   unmatched    a game-model.md section whose heading is no feature's name
@@ -152,10 +155,12 @@ export function anomalies(map, gameModelText, names = {}) {
   const exits = new Set(
     map.edges.filter((e) => e.kind === 'flow' && e.from !== e.to && !isShellGateEdge(e)).map((e) => e.from),
   )
+  const hasPlayed = map.features.some((f) => f.played !== undefined)
+  const unplayed = hasPlayed ? routes.filter((f) => flag(f.reachable) === 'yes' && flag(f.played) === 'no') : null
   const deadEnds = routes.filter((f) => !exits.has(f.id))
   const known = new Set(map.features.flatMap((f) => namesOf(f, names)))
   const unmatched = gameModelSections(gameModelText).filter((h) => !known.has(norm(h)))
-  return { unreachable, deadEnds, unmatched }
+  return { unreachable, unplayed, deadEnds, unmatched }
 }
 
 const bullets = (items, none) => (items.length ? items.map((s) => `- ${s}`) : [`- ${none}`])
@@ -163,7 +168,7 @@ const nameAndId = (f) => `${f.name} (\`${f.id}\`)`
 
 export function renderReadme(map, gameModelText, names = {}) {
   const rows = orderedFeatures(map).map((f) =>
-    `| ${cell(f.name)} | ${cell(KIND_LABEL[f.kind] || f.kind)} | ${flag(f.reachable)} | ${flag(f.driven)} | ${flag(f.tested)} | ${cell(pitchCell(f))} |`,
+    `| ${cell(f.name)} | ${cell(KIND_LABEL[f.kind] || f.kind)} | ${flag(f.reachable)} | ${flag(f.played)} | ${flag(f.driven)} | ${flag(f.tested)} | ${cell(pitchCell(f))} |`,
   )
   const a = anomalies(map, gameModelText, names)
   const unnamedKnown = map.features.some((f) => typeof f.named === 'boolean')
@@ -178,8 +183,8 @@ export function renderReadme(map, gameModelText, names = {}) {
     'Briefs: `plan/phases/phase_FM1_feature_map.md`, `plan/phases/phase_FM2_modular_feature_map.md`.',
     '',
     TABLE_START,
-    '| Feature | Kind | Reachable | Driven | Tested | Needs a pitch |',
-    '|---|---|---|---|---|---|',
+    '| Feature | Kind | Reachable | Played | Driven | Tested | Needs a pitch |',
+    '|---|---|---|---|---|---|---|',
     ...rows,
     TABLE_END,
     '',
@@ -190,6 +195,14 @@ export function renderReadme(map, gameModelText, names = {}) {
     ...(a.unreachable === null
       ? ['- unknown: features.json carries no reachability evidence yet.']
       : bullets(a.unreachable.map(nameAndId), 'none')),
+    '',
+    '### Wired but not played',
+    '',
+    'Reachable routes (a flow path exists, shell gates included) that no play from a fresh save reaches, with the reason.',
+    '',
+    ...(a.unplayed === null
+      ? ['- unknown: features.json carries no played evidence yet.']
+      : bullets(a.unplayed.map((f) => `${nameAndId(f)}: ${f.played.source}`), 'none')),
     '',
     '### Routes with no way out but back',
     '',
@@ -305,6 +318,7 @@ export function renderNotes(map) {
       `kind: ${yamlString(f.kind)}`,
       `group: ${yamlString(f.group)}`,
       `reachable: ${yamlString(flag(f.reachable))}`,
+      `played: ${yamlString(flag(f.played))}`,
       `driven: ${yamlString(flag(f.driven))}`,
       `tested: ${yamlString(flag(f.tested))}`,
       `needsPitch: ${yamlString(pitch)}`,
