@@ -739,6 +739,8 @@ export const CombatCombatantPane = React.memo(function CombatCombatantPane({
                                             backing is cut from that still. */}
                                         {enemyBackings?.length === 1 ? (
                                             <Image
+                                                accessible={false}
+                                                importantForAccessibility="no"
                                                 source={enemyBackings[0]}
                                                 style={StyleSheet.absoluteFill}
                                                 contentFit="contain"

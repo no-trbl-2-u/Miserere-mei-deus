@@ -180,7 +180,7 @@ function Bead({ row, index, n, pos, centre, hidden, wheelW, onTurnTo, onTurnBy, 
                 style={[styles.bead, { borderColor: row.ringColor || AXM.ash }]}
                 testID={centre ? 'card-upgrade-centre' : `card-upgrade-bead-${row.cardId}`}
             >
-                <Image source={cardArtFor(row.cardId)} style={styles.beadArt} contentFit="cover" transition={0} />
+                <Image accessible={false} importantForAccessibility="no" accessibilityElementsHidden source={cardArtFor(row.cardId)} style={styles.beadArt} contentFit="cover" transition={0} />
             </Pressable>
             {count !== null ? (
                 <View style={styles.countMark} pointerEvents="none">
@@ -357,7 +357,7 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
                         {/* Fitted to the slot, so the glow fades out before its edges. */}
                         <Ellipse cx="50%" cy="50%" rx="50%" ry="50%" fill="url(#cardUpgradeGlow)" />
                     </Svg>
-                    <Image source={figure} style={styles.figure} contentFit="contain" transition={0} />
+                    <Image accessible={false} importantForAccessibility="no" source={figure} style={styles.figure} contentFit="contain" transition={0} />
                 </View>
             ) : null}
 

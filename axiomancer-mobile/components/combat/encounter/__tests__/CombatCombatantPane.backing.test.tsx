@@ -15,6 +15,7 @@ import { CombatCombatantPane } from '@/components/combat/encounter/CombatCombata
 import { ENEMY_BACKINGS, ENEMY_FRAME_SETS, getEnemyBacking } from '@/assets/images/enemies';
 import { cellContentPosition, sheetIndexFor } from '@/components/combat/frames';
 import type { CombatEnemyPaneVM, CombatPlayerPaneVM } from '@/state/presenters/combat-encounter.engine';
+import { imageCount, unnamedImages } from '@/test-utils/unnamedImages';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
 // The flag's real value is another chunk's to flip, so both states are set here.
@@ -80,6 +81,12 @@ describe('the pane draws the backing', () => {
         const cell = sheetIndexFor(set.manifest, set.manifest.clips.idle, shown);
         expect(backing.props.source).toEqual([ENEMY_BACKINGS[key][cell]]);
         expect(backing.props.tintColor).toBeTruthy();
+    });
+
+    it('hides the foe\'s backing and frames from the reader', () => {
+        const view = renderPane('float-eye');
+        expect(imageCount(view.UNSAFE_root)).toBeGreaterThan(0);
+        expect(unnamedImages(view.UNSAFE_root)).toEqual([]);
     });
 
     it('rides in the wrappers that breathe and lunge', () => {

@@ -149,7 +149,7 @@ export function RoomScene({
         <View style={styles.canvas} testID="labyrinth-room-scene">
             {/* ── Backdrop: authored art when present, procedural ink otherwise ── */}
             {backdrop ? (
-                <Image source={backdrop} style={styles.backdrop} contentFit="cover" />
+                <Image accessible={false} importantForAccessibility="no" source={backdrop} style={styles.backdrop} contentFit="cover" />
             ) : (
                 <Svg
                     viewBox="0 0 360 640"
@@ -224,6 +224,9 @@ export function RoomScene({
                     {doorImage ? (
                         <View style={styles.doorImageBox}>
                             <Image
+                                accessible={false}
+                                importantForAccessibility="no"
+                                accessibilityElementsHidden
                                 source={door.gated ? LABYRINTH_SEALED_DOOR : doorImage}
                                 style={styles.doorImage}
                                 contentFit="contain"

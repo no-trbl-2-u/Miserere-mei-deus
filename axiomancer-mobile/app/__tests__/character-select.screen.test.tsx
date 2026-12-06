@@ -14,6 +14,7 @@ import CharacterSelectScreen from '@/app/character-select/index';
 import { createMemorySlotStore } from '@/state/persistence/memorySlotStore';
 import { createAppStore } from '@/state/store';
 import { mockFixedRng } from '@/test-utils/rng';
+import { imageCount, unnamedImages } from '@/test-utils/unnamedImages';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
 const FIXTURE_ROSTER: CharacterDefinition[] = [
@@ -86,6 +87,12 @@ describe('/character-select', () => {
         expect(screen.getByTestId('character-select-relic-name').props.children).toBe('Bleeding Signet');
         expect(screen.getByTestId('character-select-stat-body')).toBeTruthy();
         expect(screen.getByTestId('character-select-playstyle').props.children).toBe('Bleeds to win.');
+    });
+
+    it('hides each square\'s portrait from the reader, since the square is named', () => {
+        mount({ slot: '2' });
+        expect(imageCount(screen.UNSAFE_root)).toBeGreaterThan(0);
+        expect(unnamedImages(screen.UNSAFE_root)).toEqual([]);
     });
 
     it('has two carousel rows of four: two character squares, six locked with a question mark', () => {

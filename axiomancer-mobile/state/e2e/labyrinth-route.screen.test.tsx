@@ -19,6 +19,7 @@ jest.mock('@/lib/platform/router', () => ({
 import LabyrinthScreen from '@/app/labyrinth/index';
 import { getAporiaAct } from '@mechanics';
 import { LABYRINTH_COPY } from '@/state/presenters/labyrinth.engine';
+import { imageCount, unnamedImages } from '@/test-utils/unnamedImages';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
 function mount() {
@@ -51,6 +52,13 @@ describe('labyrinth route — room scene', () => {
         expect(r.getByTestId('labyrinth-poi-bench')).toBeTruthy();
         // Accordion strip shows the display number.
         expect(r.getByTestId('labyrinth-accordion')).toBeTruthy();
+    });
+
+    it('hides the room backdrop and door pictures from the reader', () => {
+        const { r } = mount();
+        fireEvent.press(r.getByTestId('labyrinth-act-act1'));
+        expect(imageCount(r.UNSAFE_root)).toBeGreaterThan(0);
+        expect(unnamedImages(r.UNSAFE_root)).toEqual([]);
     });
 
     it('tapping a clue node surfaces the Sophist remark; a door asks for confirmation', () => {
