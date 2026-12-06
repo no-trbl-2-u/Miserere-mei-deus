@@ -1543,8 +1543,10 @@ function resolveCurrentMapEventAction(store: AppStore, sourceNodeType?: string, 
  * it the change would live only in memory until some later save, and a kill
  * would lose it. Taken only on the paths that open no host screen of their
  * own (the hazard, rest, cache and labyrinth hosts save at their outcome) and
- * never answering a debt the resolve left owed: a before-scene and a fight keep
- * their arrival owed, so the save still re-offers them.
+ * never answering a debt: a before-scene and a fight keep their arrival owed
+ * (the resolve leaves it), and a quest node keeps it owed until its screen
+ * answers it (the quest branch writes it back after the resolve cleared it),
+ * so the save still re-offers them.
  */
 function saveIfQuestsMoved(store: AppStore, before: GameState['quests']): void {
     if ((store.getState() as unknown as GameState).quests === before) return;
@@ -1678,8 +1680,22 @@ function resolveCurrentMapEventInner(store: AppStore, sourceNodeType?: string, s
         // A quest node has no card: it opens the quest screen (`<QuestGate>`
         // routes to /quest when the slice fills). The node stays unspent (the
         // engine does not consume it and the exclusion above keeps it so)
-        // until its step is accepted, and the map shows no step state.
+        // until its step is accepted, and the map shows no step state. Its
+        // arrival stays owed until the screen answers it (ACCEPT spends the
+        // node, LEAVE leaves it unspent; `store-actions.ts`): the resolve
+        // clears the debt, so it is written back here, before any save, and a
+        // reload then reopens the screen. A resolve that owed nothing writes none.
         if (result.event.kind === 'quest') {
+            const before = gameState.world?.currentMap;
+            if (before && (before.pendingArrival ?? null) === before.currentNode) {
+                resolvedState = {
+                    ...resolvedState,
+                    world: {
+                        ...resolvedState.world,
+                        currentMap: { ...resolvedState.world.currentMap, pendingArrival: before.currentNode },
+                    },
+                };
+            }
             store.setState({
                 ...resolvedState,
                 event: EMPTY_EVENT_SLICE,
