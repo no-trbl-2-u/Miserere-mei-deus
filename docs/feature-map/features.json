@@ -568,7 +568,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/__tests__/DebugTriggerEncounter.test.tsx, axiomancer-mobile/components/__tests__/EventGate.test.tsx, axiomancer-mobile/state/e2e/cutscene-leaves-first.test.tsx, ..."
+        "source": "axiomancer-mobile/components/__tests__/DebugTriggerEncounter.test.tsx, axiomancer-mobile/components/__tests__/EventGate.test.tsx, axiomancer-mobile/state/e2e/arrival-card.screen.NV1w.test.tsx, ..."
       },
       "needsPitch": {
         "value": false,
@@ -5356,12 +5356,6 @@
       "kind": "coupling",
       "from": "route:devpuzzle",
       "to": "area:World",
-      "file": "axiomancer-mobile/components/hazard/HazardBoard.tsx"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:devpuzzle",
-      "to": "area:World",
       "file": "axiomancer-mobile/components/hazard/HazardDie.tsx"
     },
     {
@@ -5369,6 +5363,12 @@
       "from": "route:devpuzzle",
       "to": "area:World",
       "file": "axiomancer-mobile/components/hazard/RouteSelect.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devpuzzle",
+      "to": "area:World",
+      "file": "axiomancer-mobile/components/hazard/hazardDrop.ts"
     },
     {
       "kind": "coupling",
@@ -5698,12 +5698,6 @@
       "kind": "coupling",
       "from": "route:hazard",
       "to": "area:World",
-      "file": "axiomancer-mobile/components/hazard/HazardBoard.tsx"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:hazard",
-      "to": "area:World",
       "file": "axiomancer-mobile/components/hazard/HazardDie.tsx"
     },
     {
@@ -5711,6 +5705,12 @@
       "from": "route:hazard",
       "to": "area:World",
       "file": "axiomancer-mobile/components/hazard/RouteSelect.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:hazard",
+      "to": "area:World",
+      "file": "axiomancer-mobile/components/hazard/hazardDrop.ts"
     },
     {
       "kind": "coupling",

@@ -13,10 +13,10 @@ date: 2026-12-06
 
 ## Edit plan/README.md
 ~~~ old
-| 192 | The play-log reports stop guessing around gaps in the data | [192-dq1-report-data-cleanup.md](192-dq1-report-data-cleanup.md) | planned | 1 left |
+| 199 | The fallback map sheet draws no canvas-wide SVG | [199-fs1-fallback-sheet-svg.md](199-fs1-fallback-sheet-svg.md) | planned | 1 left |
 ~~~
 ~~~ new
-| 192 | The play-log reports stop guessing around gaps in the data | [192-dq1-report-data-cleanup.md](192-dq1-report-data-cleanup.md) | planned | 1 left |
+| 199 | The fallback map sheet draws no canvas-wide SVG | [199-fs1-fallback-sheet-svg.md](199-fs1-fallback-sheet-svg.md) | planned | 1 left |
 | 198 | A save taken on a quest node still says the node is owed | [198-qa1-quest-arrival-save.md](198-qa1-quest-arrival-save.md) | planned (**Asap**: 198.1) | 1 left |
 ~~~
 
