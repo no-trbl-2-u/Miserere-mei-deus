@@ -70,6 +70,16 @@ describe('Phase 18 — EquipmentLoadout equip/unequip', () => {
         expect(ids(c)).toEqual(['a', 'd', 'e']);
     });
 
+    it('ignores the retired replaceIndex alias: only position picks the swapped relic', () => {
+        let c = fresh();
+        c = equipItem(c, relic('a'));
+        c = equipItem(c, relic('b'));
+        c = equipItem(c, relic('c'));
+        const aliased = equipItem(c, relic('d'), { replaceIndex: 0 } as never);
+        expect(aliased).toBe(c);
+        expect(ids(aliased)).toEqual(['a', 'b', 'c']);
+    });
+
     it('a position wears the relic there even when an earlier position is empty', () => {
         let c = fresh();
         c = equipItem(c, relic('x'), { position: 2 });

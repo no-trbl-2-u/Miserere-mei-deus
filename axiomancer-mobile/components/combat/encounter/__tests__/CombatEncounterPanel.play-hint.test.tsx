@@ -15,6 +15,8 @@ import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncoun
 import type { CombatBoardProps } from '@/components/combat/encounter/CombatBoard';
 import { PLAY_HINT_COPY, PLAY_HINT_SEEN_FLAG } from '@/state/combat/play-hint';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
+import { createAppStore } from '@/state/store';
+import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
 const CARDS = ['grey-strike', 'grey-ward', 'grey-word', 'grey-strike', 'grey-ward'];
@@ -37,7 +39,7 @@ function mount(store?: ReturnType<typeof startRealFight>['store']) {
     const view = render(tree);
     act(() => { fireEvent.press(screen.getByTestId('combat-enter')); });
     act(() => { jest.advanceTimersByTime(5000); });
-    return { store: useStore, view };
+    return { store: useStore, view, adapter: fight.adapter };
 }
 
 function board(): CombatBoardProps {
@@ -58,20 +60,29 @@ describe('the first-fight play hint', () => {
         expect(screen.getByTestId('combat-card-detail-play-hint')).toHaveTextContent(PLAY_HINT_COPY);
     });
 
-    it('A2/A3: after the first stage the line is gone, stays gone on remount, and the run holds the flag', () => {
-        const { store, view } = mount();
+    it('A2/A3: after the first stage the line is gone, the slot holds the flag, and a reload from that slot keeps it gone', () => {
+        const { store, view, adapter } = mount();
+        const savesBefore = adapter.saveCount;
         act(() => { board().onStage(board().vm.hand[0].uid); });
         expect(store.getState().flags).toContain(PLAY_HINT_SEEN_FLAG);
         expect(screen.queryByText(PLAY_HINT_COPY)).toBeNull();
+
+        // The first stage saved: the stored slot, not just memory, holds the flag.
+        expect(adapter.saveCount).toBeGreaterThan(savesBefore);
+        expect(adapter.load()?.flags).toContain(PLAY_HINT_SEEN_FLAG);
 
         act(() => { board().onUnstage(board().vm.hand[0].uid); });
         expect(screen.queryByText(PLAY_HINT_COPY)).toBeNull();
         act(() => { board().onInspect(board().vm.hand[0]); });
         expect(screen.queryByTestId('combat-card-detail-play-hint')).toBeNull();
 
-        // A reload: the panel remounts over the same stored run.
+        // A reload: a fresh store booted from the stored slot alone (the old
+        // in-memory store is dropped), the panel mounted over it.
+        const stored = adapter.load();
         view.unmount();
-        mount(store);
+        const reloaded = createAppStore({ adapter: createMemoryAdapter(stored) });
+        expect(reloaded.getState().flags).toContain(PLAY_HINT_SEEN_FLAG);
+        mount(reloaded);
         expect(screen.queryByText(PLAY_HINT_COPY)).toBeNull();
     });
 });

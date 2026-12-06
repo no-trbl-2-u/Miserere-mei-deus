@@ -811,3 +811,8 @@
 - 2026-12-06 · 99.14 · A test pins the content placeholder list and ratchets the count · 6db352af..bcc6c134 (#1835)
 - 2026-12-05 · 177.20 (alias: NV1t) · Hazard screen shows its node's line above the board · ec97e04a..5a02a556 (#1842)
 - 2026-12-06 · 177.23 (alias: NV1w) · Approved arrival lines play on a narrator card before the reveal · 967891db..906b17c3 (#1837)
+- 2026-12-01 · 192.3 (alias: DQ1c) · Every sim run names its policy; card-vs-bot reads no solver · 95c0b15b..95c0b15b (#1794)
+- 2026-12-04 · 99.13 · A source test fails when a map-event resolve branch skips its save · e5bdb496..6d84d975 (#1815)
+- 2026-12-06 · 195.2 (alias: CG1b) · pr-resolve refreshes red-from-old-main loop PRs; gate retries a hung check once · 64db2b93..ec60cdcd (#1840)
+- 2026-12-01 · 192 · spec complete: The play-log reports stop guessing around gaps in the data · none (the rule is held by axiomancer-mobile/sim/run-post.test.ts and backend/test/reports-vs-bot.test.ts) · deleted in (this commit)
+- 2026-12-06 · 195 · spec complete: A loop PR goes red only for its own change · none (the rules are held by scripts/pr-resolve.test.mjs and scripts/pr-gate.test.mjs) · deleted in (this commit)
