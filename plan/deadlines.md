@@ -97,6 +97,7 @@ T, 2026-11-10: "10 as an average", between about 16 hours in the week to Nov 17 
 
 ## Change log
 
+- **2026-12-06** — **the Retro made a recorded step, plotted anytime as spec 199** (T triage of the AUDIT row "Closing ticks skip the Retro"). **Added** nothing to the queue and **ticked** nothing: RT1a to RT1d are loop chunks, none waits on T. No open Item's premise changes.
 - **2026-12-06** — **the queue-only verbs land by `review:plan-only` PR, plotted as spec 197** (T triage 2026-12-06: "plot"; AUDIT row ruled by T via `/oversight` 2026-11-25). **Added** nothing to the queue and **ticked** nothing: QV1a and QV1b are loop chunks no act waits on, and no open Item's premise changes.
 - **2026-12-06** — **fixtures mark any placed node's before-slot seen, plotted anytime** (T, approving PR #1837). NV1z is a loop chunk that waits on no act, and NV1e now needs it. **Edited**, **added** and **ticked** nothing.
 - **2026-12-05** — **arrival card and puzzle rules, plotted asap** (T, after the Chapter 1 audit: "Plot both"; placement C, a narrator card before the reveal; puzzle rules "I draft, you ballot"). **Edited** "Answer Chapter 1's `[content]` rows": its arrival lines are drafted in round 6 by NV1x. HR1c (T rules on the puzzle rules drafts) joins the queue from the build plan. **Added** nothing and **ticked** nothing.
