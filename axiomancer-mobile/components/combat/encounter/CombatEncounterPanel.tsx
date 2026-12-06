@@ -65,7 +65,7 @@ import {
 } from '@/state/presenters/combat-encounter.engine';
 import { cardUpgradeRowsVM } from '@/state/presenters/card-upgrade.engine';
 import { MERCY_CHECK_PROMPT } from '@/state/presenters/mercy-check.copy';
-import { mercyLineFor, spareSummaryLines } from '@/state/presenters/spare-reward.engine';
+import { finishLineFor, mercyLineFor, spareSummaryLines } from '@/state/presenters/spare-reward.engine';
 import { offerSpareGearAction } from '@/state/item-reward/relic-sources';
 import { offerCompletedQuestExtrasAction } from '@/state/quest/store-actions';
 import { devSettingsStore } from '@/state/dev/dev-settings';
@@ -1281,6 +1281,7 @@ export function CombatEncounterPanel({
                     arena={ARENA_PLATES_SHOWN ? arenaBackdropFor(region, nodeArenaFor(region, nodeId)) : null}
                     foeArt={getEncounterEnemyArt(vm.enemy.artKey, vm.enemy.artNonce)}
                     foeName={vm.enemy.name}
+                    finishLine={finishLineFor(enemy.mercyLines)}
                     offers={rewardsClaimed ? [] : rewardCardVMs(rewardOffers, live.player.baseStats)}
                     onPick={onRewardPick}
                     upgradeRows={rewardUpgradeRows}
