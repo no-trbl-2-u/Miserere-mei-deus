@@ -84,7 +84,7 @@ describe('A24: the arrival card', () => {
     it("plays a scened fight's line as the last panel of its before-scene", () => {
         const { state } = standOn(SCENED_FIGHT);
         const first = resolveMapEvent(state);
-        const lines = (first.event as { lines: string[] }).lines;
+        const lines = (first.event as unknown as { lines: string[] }).lines;
         expect(isBeforeScene(first.event)).toBe(true);
         expect(lines.length).toBeGreaterThan(1);
         expect(lines[lines.length - 1]).toBe(LINE);
@@ -94,7 +94,7 @@ describe('A24: the arrival card', () => {
     it("adds an elite's road line to the card", () => {
         const { store, state } = standOn(ELITE);
         const first = resolveMapEvent(state);
-        const lines = (first.event as { lines: string[] }).lines;
+        const lines = (first.event as unknown as { lines: string[] }).lines;
         expect(lines.length).toBeGreaterThan(1);
         expect(lines[lines.length - 1]).toBe(`${LINE}\nHolds the road to Keep gate`);
         const tree = drawn(first, store);
@@ -111,7 +111,7 @@ describe('A24: the arrival card', () => {
         expect(first.state.world.currentMap.seenScenes ?? []).not.toContain(FIGHT);
 
         // A scened node plays its own scene and no card.
-        const scened = resolveMapEvent(standOn(SCENED_FIGHT).state).event as { lines: string[] };
+        const scened = resolveMapEvent(standOn(SCENED_FIGHT).state).event as unknown as { lines: string[] };
         expect(scened.lines.some((l) => l.startsWith('[content]'))).toBe(false);
         expect(scened.lines).not.toContain(LINE);
     });
