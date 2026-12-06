@@ -65,7 +65,7 @@ export type GameAction =
     | { type: 'PROCESS_NODE';   payload?: undefined }
     | { type: 'APPLY_DIALOGUE'; payload: { tree: DialogueTree; choice: DialogueChoice } }
     | { type: 'USE_ITEM';       payload: { itemId: string } }
-    | { type: 'EQUIP_ITEM';     payload: { item: Equipment; opts?: { replaceIndex?: number } } }
+    | { type: 'EQUIP_ITEM';     payload: { item: Equipment; opts?: { position?: number } } }
     | { type: 'UNEQUIP_ITEM';   payload: { slot: EquipmentSlot; index?: number } }
     /**
      * Adds XP outside combat (a hazard puzzle's outcome). Like combat XP it

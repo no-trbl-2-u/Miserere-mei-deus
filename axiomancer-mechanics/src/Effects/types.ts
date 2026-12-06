@@ -18,7 +18,7 @@ export type DotTriggerClock = 'card-played' | 'damage-instance' | 'payoff';
 
 export interface DamageOverTime {
     damagePerRound: number;
-    damageType: Stance;
+    accent: Stance;
     trigger?: DotTriggerClock;
 }
 

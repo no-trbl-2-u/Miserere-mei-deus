@@ -260,7 +260,7 @@ export interface PendingItemReward {
      * Which relic position EQUIP should displace when the row is full.
      * Omitted means the engine default (the last worn relic).
      */
-    replaceIndex?: number;
+    position?: number;
     /**
      * The item is already in the satchel, saved there. The commit takes that
      * row out and grants it afresh, so the hand-over is one grant and a

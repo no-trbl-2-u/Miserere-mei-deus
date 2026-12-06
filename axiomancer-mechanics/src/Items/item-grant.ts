@@ -8,7 +8,6 @@ import type { Equipment, Item } from './types';
 export interface GrantItemOptions {
     equip?: boolean;
     position?: number;
-    replaceIndex?: number;
     stack?: boolean;
 }
 
@@ -46,14 +45,14 @@ export function partitionGrantsForReward(
 export function displacedBy(
     character: Character,
     item: Equipment,
-    opts?: { position?: number; replaceIndex?: number },
+    opts?: { position?: number },
 ): { item: Equipment | null; index: number | null } {
     const loadout = character.equipment;
     if (item.slot === 'weapon') return { item: loadout.weapon, index: null };
     if (item.slot === 'armor') return { item: loadout.armor, index: null };
 
     const acc = relicPositions(loadout);
-    const requested = opts?.position ?? opts?.replaceIndex;
+    const requested = opts?.position;
     if (isRelicPosition(requested)) return { item: acc[requested], index: requested };
     if (acc.includes(null)) return { item: null, index: null };
     const last = SLOT_CAPACITY.relic - 1;
@@ -76,7 +75,7 @@ export function grantItem(
     item: Item,
     options: GrantItemOptions = {},
 ): ItemGrantResult {
-    const { equip = false, position, replaceIndex, stack = true } = options;
+    const { equip = false, position, stack = true } = options;
 
     const granted = deepClone(item) as Item;
     const inventory = stack
@@ -95,7 +94,7 @@ export function grantItem(
         };
     }
 
-    const { item: displaced, index } = displacedBy(withItem, granted, { position: position ?? replaceIndex });
+    const { item: displaced, index } = displacedBy(withItem, granted, { position });
 
     if (displaced === null) {
         const worn = equipItem(withItem, granted, {
