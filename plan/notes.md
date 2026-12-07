@@ -639,3 +639,8 @@ Defaults taken: open question 1 (no screen-change focus chunk) and open question
 202.4: the 28 image gaps are gone and the guard's record is `{}`. Only the deck's open card art is meaningful and reads the card's own `a11yLabel` (role `image`); the other 27 are decorative or sit in a group that already names them, and carry `accessible={false}` and `importantForAccessibility="no"` (plus `accessibilityElementsHidden` where a labelled button, tile or wrapper holds the image). A follow-up, not a chunk: drop the record and assert zero. Render-side twin: `test-utils/unnamedImages.ts`.
 
 - Default taken: Open question 1 (drop the hatch and hills or keep them): dropped.
+
+Defaults taken under the loop: the new test finds its scene-less fight node as the first `BREAKWATER_ENCOUNTER_NODES` entry with no scene, and restores the arrival card source with `arrivalCardPanel`.
+
+- Defaults taken: held-out family defender; at most 6 train and 6 held-out slots; below the judge floor the round makes zero model calls.
+- The real-model path is covered with a fake model only; the card judge sits at 30.3% against the 50% floor, so no drafts exist yet.

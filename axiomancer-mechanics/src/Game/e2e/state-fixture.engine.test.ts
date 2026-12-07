@@ -18,7 +18,8 @@ import { GAME_STATE_VERSION, createNewGameState } from '../game.reducer';
 import { migrate } from '../game.migrate';
 import { setSeed } from '../../Utils/rng';
 import { getMapDefinition } from '../../World/map.registry';
-import { resolveMapEvent } from '../../World/MapEvents/resolve-map-event';
+import { resolveMapEvent, registerArrivalCardSource } from '../../World/MapEvents/resolve-map-event';
+import { arrivalCardPanel, BREAKWATER_ENCOUNTER_NODES } from '../../World/MapEvents/arrival-lines';
 import { BW_NODE_SCENES } from '../../World/MapEvents/content';
 import { legalMovesFrom } from '../../World/world.reducer';
 import { getQuestline, _unregisterQuestline } from '../../World/questline';
@@ -318,9 +319,9 @@ describe('a fixture on a node with a scene in its slot', () => {
         expect(resolveMapEvent(state, () => 0.5).event.kind).toBe('encounter');
     });
 
-    it('leaves seenScenes alone on a node with no scene in its slot', () => {
+    it('marks the node seen even with no scene in its slot', () => {
         const state = buildStateFromFixture(at('bw-m3'));
-        expect(state.world.currentMap.seenScenes ?? []).toEqual([]);
+        expect(state.world.currentMap.seenScenes).toEqual(['bw-m3']);
         expect(resolveMapEvent(state, () => 0.5).event.kind).toBe('loot-cache');
     });
 
@@ -350,11 +351,23 @@ describe('the staged node scene is marked seen, node by node (builder line: scen
     });
 
     // guard-test: mutation-kill test for the sceneSeen line, which already behaves this way on main.
-    it('marks nothing seen on every Breakwater node that has none', () => {
+    it('marks exactly the staged node seen on every Breakwater node that has none', () => {
         const bare = allNodes.filter(id => !sceneNodes.includes(id));
         expect(bare.length).toBeGreaterThan(0);
         for (const id of bare) {
-            expect(buildStateFromFixture(stage(id)).world.currentMap.seenScenes).toBeUndefined();
+            expect(buildStateFromFixture(stage(id)).world.currentMap.seenScenes).toEqual([id]);
+        }
+    });
+
+    it('never plays an approved arrival card ahead of a staged scene-less fight node', () => {
+        const bareFight = BREAKWATER_ENCOUNTER_NODES.find(id => !sceneNodes.includes(id));
+        expect(bareFight).toBeDefined();
+        registerArrivalCardSource(id => (id === bareFight ? 'An approved arrival line.' : undefined));
+        try {
+            const state = buildStateFromFixture(stage(bareFight!));
+            expect(resolveMapEvent(state, () => 0.5).event.kind).toBe('encounter');
+        } finally {
+            registerArrivalCardSource(arrivalCardPanel);
         }
     });
 });

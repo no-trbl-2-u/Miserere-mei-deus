@@ -73,7 +73,6 @@
   - `VILLAGE_CARD_SHOP_LINE` and `VILLAGE_EQUIPMENT_LINE` (read by nothing) are deleted.
   - `VILLAGE_HOST_LINE`, `QUEST_GIVER_FALLBACK` and `QUEST_LOCKED_LINE`, the fallbacks for a node that authors no line of its own, are removed.
   - A village node's description and a quest node's description and locked line become required. A test over every chapter's village and quest nodes fails on a missing one.
-- **A26** A fixture that places the run on a node marks that node's before-slot seen whether or not the node has a scene: the staged node opens on its own event, so an arrival card approved for a scene-less fight node (177.23, PR #1837) never plays ahead of the staged fight. A test registers an arrival card for a scene-less fight node and fails on the builder as it is on main.
 - **A29** T's verdict on round 7 is in its ledger's `## Verdicts` (attended).
 - **A30** Every Breakwater foe (every foe in `BW_ENCOUNTER_FOES`, `BW_ELITE_DRAWS` and the door) carries T's approved `finalBlowLines` and `causeLines`, word for word; a test over those tables fails on a missing field, and the aftermath test's description-only list shrinks to the seven foes no map stages. The two fields are Narrator fields in `scripts/check-prose.mjs`.
 
@@ -93,7 +92,7 @@ None open. Settled by T on 2026-11-12: the word caps stay; the six `DRAFT (Claud
 
 ## Chunks
 
-Measure: 10 open · 20 closed · next A31
+Measure: 9 open · 21 closed · next A31
 
 - [ ] **177.3** T reviews the Chapter 1 drafts (attended) · S · closes A3 · needs — · alias: NV1c
   - T approved the 22 scenes, the quest names and lines, the four refusals and the two gate lines on 2026-11-12; they are in `plan/ballots/narrator-chapter1.md` and need no further review. What is left for this chunk is every other Chapter 1 surface, none of it drafted from the new story yet: the map blurbs, the arrival lines, the hazard, rest, dream, travel, village and loot lines, the screen copy and the enemy descriptions. They are drafted with `/narrate` from `axiomancer-mechanics/content/story/story-overview.md` once 177.11 has amended the voice rules, added to that ledger, and reviewed by T there (a review page is redrawn only if T asks for one); the session writes each verdict under `## Verdicts`.
@@ -102,7 +101,7 @@ Measure: 10 open · 20 closed · next A31
   - `axiomancer-mobile/state/exploration-maps/breakwater.layout.ts`, 33 lines.
   - `scripts/narrator-verdicts.test.mjs` (new, in root `npm test`): reads the ledger's verdicts and fails on an approved line still tagged `[content]` in a surface a closed chunk owns, and on an unapproved draft found in any source.
   - Measure: the test passes; a phone-width screenshot of the map sheet with the longest blurb is in the PR.
-- [ ] **177.5** Arrival lines in the game · S · closes A5 · needs 177.3, 177.25 · alias: NV1e
+- [ ] **177.5** Arrival lines in the game · S · closes A5 · needs 177.3 · alias: NV1e
   - `axiomancer-mechanics/src/World/MapEvents/arrival-lines.ts`: a table keyed by node id in place of the generated placeholder; a node with no approved line keeps `[content] <place>.`
   - Measure: the verdicts test passes for this surface; a screenshot of the arrival card with the longest line is in the PR.
 - [ ] **177.6** Hazard, rest, dream, travel, village and loot lines in the game · M · closes A6 · needs 177.3 · alias: NV1f
@@ -115,10 +114,6 @@ Measure: 10 open · 20 closed · next A31
 - [ ] **177.22** No `[content]` fallback can reach a Chapter 1 screen · S · closes A23 · needs — · alias: NV1v
   - `state/presenters/village.copy.ts`, `village.engine.ts`, `quest.copy.ts`, `quest.engine.ts`, the quest and village node types, and a test over every chapter's nodes.
   - Measure: grep finds none of the five constants; the new test passes on main's content.
-- [ ] **177.25** A fixture on any node marks its before-slot seen · S · closes A26 · needs — · alias: NV1z
-  - `axiomancer-mechanics/src/Game/fixtures/state-fixture.builder.ts` (`applyWorld`, the `sceneSeen` line): mark `target.node` seen whenever the fixture names one, in place of only when `getNodeScene` finds a scene. A fixture that names no node stays as it is (the start node's before-slot still plays).
-  - `axiomancer-mechanics/src/Game/e2e/state-fixture.engine.test.ts`: the two tests that assert a scene-less node is left unseen ("leaves seenScenes alone on a node with no scene in its slot" and "marks nothing seen on every Breakwater node that has none") are rewritten to the new rule, and their `guard-test` comment stays true. One new test registers an arrival card with `registerArrivalCardSource` for a scene-less Breakwater fight node (restoring the source after), builds the fixture on that node and expects `resolveMapEvent` to return the encounter, not a before-slot cutscene; it fails on main's builder.
-  - Measure: the new test fails on the old builder and passes on the new; the fixture engine tests and the arrival card screen test (`arrival-card.screen.NV1w.test.tsx`) pass.
 - [ ] **177.28** T rules on the aftermath drafts (attended) · S · closes A29 · needs — · alias: NV2b
   - T votes on `narrator-enemy-aftermath.ballot.html` (a or b per foe, a note per line to change); the session writes each verdict under the ledger's `## Verdicts` (`plan/ballots/README.md`, "When T pastes results").
   - Measure: every slot is approved with its final text, rejected, or left for later, by T's word.

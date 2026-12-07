@@ -54,6 +54,34 @@
 
 ## Pending
 
+### [ ] [finding] `card-round.mjs:118`: parseDraft sets `why: ""`, so the judge sees a blank "Why:" on the draft only and can tell it from… (PR #1890 review, 2026-12-07)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.mjs:118`: [a1:logic][control] parseDraft sets `why: ""`, so the judge sees a blank "Why:" on the draft only and can tell it from the kept card; this biases keptWins and the before/after scores once the judge is measurable.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `card-round.mjs:146`: keptWins judges a 2-card order with no worked examples, not the judge the 50% floor certified; also… (PR #1890 review, 2026-12-07)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.mjs:146`: [control][a1:logic] keptWins judges a 2-card order with no worked examples, not the judge the 50% floor certified; also an unparseable reply (-1) counts as "draft not beaten" and inflates scores.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `card-round.test.mjs:63`: The only measurable-path test covers the keep case; no test rejects a candidate that does not… (PR #1890 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.test.mjs:63`: [tests] The only measurable-path test covers the keep case; no test rejects a candidate that does not strictly beat the baseline or checks the held-out split.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `card-round.test.mjs:52`: `main()` and the CLI wiring (judge report read, floor, `dry` branch, proposal write) are untested. (PR #1890 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.test.mjs:52`: [tests] `main()` and the CLI wiring (judge report read, floor, `dry` branch, proposal write) are untested.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [tests] `retro-report.test.mjs:64`: could-not-fail: the retro-report fix is already on main (19206fedd) and this diff does not touch… (PR #1878 review, 2026-12-07) (shipped 19206fedd, #1883)
 - category: tests
 - impact: 5
