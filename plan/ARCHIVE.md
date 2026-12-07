@@ -824,3 +824,8 @@
 - 2026-12-06 · 197.1 (alias: QV1a) · A plan-only PR sits outside the cap; inflight sees a verb's open pass · 6d0872db..6d0872db (#1867)
 - 2026-12-06 · 197.2 (alias: QV1b) · Queue-only verbs land by review:plan-only PR, not a main push · bbdedd1d..87db4396 (#1867)
 - 2026-12-06 · 197 · spec complete: The queue-only verbs land by pull request · D204, pinned by scripts/loop-pr.test.mjs · deleted in (this commit)
+- 2026-12-06 · 202.1 (alias: MA1a) · Guard counts unnamed pressables and images; combat scrims named · cedd1cdd..f7738704 (#1868)
+- 2026-12-06 · 202.2 (alias: MA1b) · Labyrinth gate, rooms, accordion and finale buttons named · aad29279..e4c59592 (#1868)
+- 2026-12-06 · 202.3 (alias: MA1c) · Hazard, item, equipment, tooltip and kit buttons named; no pressable gaps · 0b13a427..0b13a427 (#1868)
+- 2026-12-06 · 202.4 (alias: MA1d) · Every image hidden or labelled; the unlabelled-controls record is empty · c6cd6ab4..0b398d0a (#1868)
+- 2026-12-06 · 202 · spec complete: Every tappable thing on the phone has a name and a role for the screen reader · none, pinned by axiomancer-mobile/state/__tests__/a11y-unlabelled.test.ts · deleted in (this commit)
