@@ -488,7 +488,12 @@ export interface CombatSummary {
     bestCard: string;
     /** Why a lost fight was lost; present only on a `defeat`. Read from the final state, never stored. */
     defeatCause?: DefeatCause;
+    /** The VITAE the hit that felled the foe took off it; present only on a won fight that had such a hit. Read from the log. */
+    fellingDamage?: number;
 }
+
+/** How hard the felling hit landed, the key into a foe's `finalBlowLines`. */
+export type FinalBlowTier = 'brutal' | 'quiet' | 'ironic';
 
 /** The two ways a fight is lost: the player's VITAE reached 0, or the round limit ran out with the player standing. */
 export type DefeatCause = 'vitae' | 'turn-limit';

@@ -36,7 +36,7 @@ export type {
     CombatCard, CombatVerbClass, CardEffectKind,
     CombatThreatPhase, CombatThreatAction, CombatThreatEffect,
     CombatOutcome, CombatEvent,
-    CombatSummary, DefeatCause,
+    CombatSummary, DefeatCause, FinalBlowTier,
     // Intents and signature skills
     CombatIntentType,
     SignatureSkill,
@@ -49,7 +49,7 @@ export {
     initializeCombatEncounter, rollEncounterDice, playCombatCard,
     resolveThreatPhase, processBetweenPhases,
     getCard,
-    handCards, buildCombatSummary,
+    handCards, buildCombatSummary, finalBlowTier,
     // Turn lifecycle + Conviction + Signature Skills
     startTurn, endTurn, discardCombatCard,
     playSignatureSkill,
