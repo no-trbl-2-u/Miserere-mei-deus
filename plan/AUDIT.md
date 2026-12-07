@@ -54,6 +54,34 @@
 
 ## Pending
 
+### [ ] [tests] `retro-report.test.mjs:64`: could-not-fail: the retro-report fix is already on main (19206fedd) and this diff does not touch… (PR #1878 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1878 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1878#issuecomment-7482549160). `scripts/plan/retro-report.test.mjs:64`: [tests] could-not-fail: the retro-report fix is already on main (19206fedd) and this diff does not touch `retro-report.mjs`, so the test is a regression pin and PR body Finding 1 credits this PR with a fix main already has
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `status-depth.engine.test.ts:40`: The positive `evaluateInteractions` test (poison + bleed gives amplify_damage 1.5x) was deleted. (PR #1861 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1861 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1861#issuecomment-7464030954). `axiomancer-mechanics/src/Effects/e2e/status-depth.engine.test.ts:40`: [tests] The positive `evaluateInteractions` test (poison + bleed gives amplify_damage 1.5x) was deleted. The registry is now empty, so the "Registry integrity" tests pass vacuously and nothing fails if the interaction machinery breaks on a non-empty registry.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `status-depth-selectors.engine.test.ts:108`: Only the empty case is pinned; `getActiveDotAmplifications` and the combo path stay but no test… (PR #1861 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1861 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1861#issuecomment-7464030954). `axiomancer-mechanics/src/Combat/e2e/status-depth-selectors.engine.test.ts:108`: [tests] Only the empty case is pinned; `getActiveDotAmplifications` and the combo path stay but no test drives a live combo.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PIERCE"`: The line names no test or script that asserts the engine kind, flag or state is gone; only the… (PR #1861 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1861 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1861#issuecomment-7464030954). `PR body:Acceptance "Engine faces RIPOSTE/FORETELL/PIERCE"`: [tests] The line names no test or script that asserts the engine kind, flag or state is gone; only the glossary half is backed (`keywords.test.ts`). The "no `debuff_bleed`" line is likewise unbacked, and `debuff_bleed` strings remain in `hazard-pattern-combat.engine.test.ts:166` and `tooltip.engine.test.ts:200`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [finding] `combat.attribution.ts:162`: The new doc says a tick logs the whole hit, overkill included, but ticks are logged clamped to the… (PR #1880 review, 2026-12-07)
 - category: finding
 - impact: 5
@@ -496,11 +524,12 @@
 - ease: 7
 - source: Phase CS1 (`card-rules.engine.test.ts`, rule `carrier-rule`); pinned in `card-rules.exemptions.json`.
 - detail: one item per pinned word:
-  - [ ] BLEED: an atlas row with no carrier (B4 F1). T ruled it retired (ballot §8, Residue 3); the pin goes when that fix lands.
+  - [x] BLEED: an atlas row with no carrier (B4 F1). T ruled it retired (ballot §8, Residue 3); the pin goes when that fix lands. Closed 2026-12-06: the effect, atlas row, mobile gloss and glyph, and pin are deleted.
   - [ ] WAIVE: 1 card (E-04c), the admission bar needs 2 cards or 2 enemies.
-  - [ ] BOON: 0 cards; carried only by the dice (every die's special face).
-  - [ ] HONE: 0 cards; carried only by the anvil.
-  - [ ] TEMPER: 0 cards; carried only by the anvil.
+  - [x] BOON: 0 cards; carried only by the dice (every die's special face). Closed 2026-12-06: reclassified to a Rule keyword; pin removed.
+  - [x] HONE: 0 cards; carried only by the anvil. Closed 2026-12-06: reclassified to a Rule keyword; pin removed.
+  - [x] TEMPER: 0 cards; carried only by the anvil. Closed 2026-12-06: reclassified to a Rule keyword; pin removed.
+- 2026-12-06: T keeps WAIVE (one carrier, E-04c); discussing why it is used once.
 - next: T's next card session (D37). BOON, HONE and TEMPER fail the bar because the atlas files them as Card keywords (the dice section) while no card prints them: T either moves them to Rule keywords or adds them to the bar's system exemptions (CONVICTION, RESERVE, WILD, PIP today). WAIVE needs a second carrier or a cut. Re-seed after.
 
 ### [x] [tests] `cutscene` is the one nondeterministic `verify:visual` route in CI: 4 of 30 runs (2026-11-23) — closed 2026-12-06
@@ -544,7 +573,7 @@
   a tiled image or drop it; extend the raster test to the fallback sheet.
 - plotted: FS1a (199.1) in spec 199 (2026-12-06, T triage)
 
-### [debt] Engine faces still print RIPOSTE / FORETELL / PIERCE words that have no gloss (2026-09-28)
+### [x] [debt] Engine faces still print RIPOSTE / FORETELL / PIERCE words that have no gloss (2026-09-28) — closed 2026-12-06
 - category: debt
 - impact: 2
 - ease: 5
@@ -558,6 +587,7 @@
   undefined word.
 - next (guided card session): treat as part of re-admitting the keyword;
   no loop action while no card carries it.
+- closed 2026-12-06 (T: delete the dead kinds): the `foretell` kind, `deal.pierce` flag and the mobile face paths for them were already gone on main; this closes the last of them, the `riposte` state, its `riposte-fired` event and the mobile float and log line for it, with the tests that only pinned them.
 
 ### [gap] The rest of Act 1 has no people either: the Charcoal Wood, the Beacon Crags, the Lantern Deep [parked: R11 — via /oversight 2026-09-28]
 - parked: people, story and art are content (D58). T parked this legacy
@@ -685,7 +715,7 @@
 
 ### [debt] T2b dice-flag collapse — live content the OFF path was carrying (2026-09-25)
 - **Context:** D7 deleted the Upgradeable-Dice OFF path (stance draft, hidden read, STAKE, v1 wheel, fate-X powering). The shipped model already ignored all of these; the items below were already inert in players' builds and are now visibly so.
-- **Fate cards — RESOLVED (adjust-cards pass 20, 2026-09-26):** `the-note-falls-due`, `miserere`, `dead-pledge` folded `fate` -> off-colour `dieBonus` (recoil moved into the rider). Still open: the `fate` field has zero carriers but remains in `types.ts`, `cards.pricing.ts`, `combat.cards.ts`, `card-upgrades.ts`, `combat.card-complexity.ts`, `card-keywords.ts` and the tests. Deleting it is a small cross-surface cleanup. Also `it-gets-up-again` (`float_x_die`) is priced at 4.5 but almost always pays only its +1 Conviction fallback; that is an owner call alongside the `reroll_spent` item below.
+- **Fate cards — RESOLVED (adjust-cards pass 20, 2026-09-26):** `the-note-falls-due`, `miserere`, `dead-pledge` folded `fate` -> off-colour `dieBonus` (recoil moved into the rider). The `fate` field itself is RESOLVED 2026-12-06: it is gone from `types.ts`, `cards.pricing.ts`, `combat.cards.ts`, `card-upgrades.ts`, `combat.card-complexity.ts`, `card-keywords.ts` and the tests (not reproduced on main). Also `it-gets-up-again` (`float_x_die`) is priced at 4.5 but almost always pays only its +1 Conviction fallback; that is an owner call alongside the `reroll_spent` item below.
 - **Advantage buffs:** `buff_haste`, `buff_accuracy_up`, `buff_critical_damage_up` and kin grant advantage through the deleted read, so they do nothing in combat. Retire or re-hook (`/adjust-keywords`).
 - **`reroll_spent` relic mechanic** still rerolls from the legacy face bag (`rerollSpentDice`/`COMBAT_DIE_FACES`), so it can mint X or faceless dice. `float_x_die` always pays +1◆ now.
 - **Sim:** the `blind` policy now plays identically to `greedy` (kept so the matrix keeps its column); retire or redefine it at the next `/combat-playtest`.

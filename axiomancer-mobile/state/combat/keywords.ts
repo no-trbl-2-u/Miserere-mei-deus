@@ -24,7 +24,6 @@ import { RESERVE_MAX, RESERVE_PIP_CAP } from '../../../axiomancer-mechanics/src/
 /** Effect id → keyword (Title-Case). The CARD vocabulary. */
 const EFFECT_KEYWORD: Record<string, string> = {
     // ── The effect-backed keywords ──
-    debuff_bleed: 'Bleed',
     // Printed by the grey office's Word.
     debuff_vulnerable: 'Vulnerable',
     // Placed by a foe's move; the status row reads it.
@@ -52,7 +51,7 @@ const VERB_KEYWORD: Record<string, string> = {
  * an ambiguous "DEBUFF / buff yourself" line. Currently empty.
  *
  * Kinds the face prints through their own face kind or plain rules text
- * (guard/barrier/riposte, the die verbs, `deal`, and every kind whose
+ * (guard/barrier, the die verbs, `deal`, and every kind whose
  * keyword left with the card purge) are intentionally absent. The mobile
  * KW-3 lint lists each one with its reason.
  */
@@ -71,7 +70,7 @@ const MECHANIC_KEYWORD: Record<string, string> = {
  * HEAL, TETHER, LEECH), the Elementalist's weather (INFERNO, BLIZZARD, FROZEN,
  * STORM, DRAW), the Defender's spikes (THORNS, REFLECT, RETRIEVE, DISCARD), the
  * healing potions (HEAL), the Merciful's RADIANCE and MERCY, a map
- * hazard (BLEED), the dice system (PIP, BOON, HONE, TEMPER) and the enemy
+ * hazard, the dice system (PIP, BOON, HONE, TEMPER) and the enemy
  * words (WARD, MEND, SCOUR, BRINE, with VULNERABLE and LEECH landing on you).
  *
  * TERSE GLOSSES: every gloss is ONE short
@@ -91,7 +90,6 @@ const KEYWORD_GLOSS: Record<string, string> = {
     Waive: 'Your next SACRIFICE this turn costs no VITAE but still counts.',
     Exile: 'The card leaves combat instead of going to your discard.',
     // ── Affliction ──
-    Bleed: 'Each hit the bearer takes deals 3 more VITAE per Bleed stack, then removes a stack.',
     Vulnerable:
         'VULNERABLE 25% means 25% more damage from every hit, and more stacks it and refreshes the turns. '
         + 'On you, GUARD still blocks the larger hit.',

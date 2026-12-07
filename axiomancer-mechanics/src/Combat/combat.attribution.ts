@@ -21,7 +21,7 @@ import type {
  *
  * WI-9 (2026-07-12): the old ledger PROJECTED a DoT's whole life
  * (damagePerRound × intensity × remainingDuration) at apply time. Post
- * trigger-migration a poison/bleed can sit its whole duration and tick zero, so
+ * trigger-migration a poison can sit its whole duration and tick zero, so
  * that projection credited HP the fight never contained — the defeat screen once
  * read "Straw Man's Jab — 27 dmg" while the enemy bar read 90/90. DoT is now
  * summed from emitted `dot-tick` events; this function only records the link.
@@ -157,13 +157,13 @@ function fellingDamageField(state: CombatEncounterState): { fellingDamage?: numb
 
 /**
  * The size of the last hit on the foe: the newest log event that lowered the
- * foe's VITAE (a card's damage, a status tick, a spike's return, a RIPOSTE
- * counter, a RADIANCE, a MERCY burst), or null when none did. It is the size
- * each event logs: a card's damage, a spike and a RIPOSTE log the whole hit,
+ * foe's VITAE (a card's damage, a status tick, a spike's return,
+ * a RADIANCE, a MERCY burst), or null when none did. It is the size
+ * each event logs: a card's damage, a spike logs the whole hit,
  * overkill included; a status tick (clamped to the VITAE it removed), a RADIANCE
  * and a MERCY burst log only what landed.
  *
- * Events read in log order. A RIPOSTE or a spike that starts a damage-instance
+ * Events read in log order. A spike that starts a damage-instance
  * clock logs the clock's tick before its own event, so when that tick fells the
  * foe the counter is the newer event and names the felling hit. That only
  * shifts the tier at the margin; the engine's event order is left as it is.
@@ -173,7 +173,7 @@ export function fellingDamageOf(state: CombatEncounterState): number | null {
         const ev = state.log[i];
         if (ev.kind === 'damage-dealt' && ev.target === 'enemy' && ev.amount > 0) return ev.amount;
         if (ev.kind === 'dot-tick' && ev.target === 'enemy' && ev.amount > 0) return ev.amount;
-        if ((ev.kind === 'spike-struck' || ev.kind === 'riposte-fired' || ev.kind === 'radiance-struck' || ev.kind === 'mercy-burst') && ev.amount > 0) return ev.amount;
+        if ((ev.kind === 'spike-struck' || ev.kind === 'radiance-struck' || ev.kind === 'mercy-burst') && ev.amount > 0) return ev.amount;
     }
     return null;
 }

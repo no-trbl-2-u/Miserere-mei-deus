@@ -29,7 +29,7 @@ import { glyphShapeFor } from '@/components/combat/glyphShapes';
 
 /**
  * The Profane Canon prints no plain round-clock DoT: POISON ticks per card
- * played, BLEED per hit taken, DOOM grows per enemy action. The "N over M
+ * played, DOOM grows per enemy action. The "N over M
  * turns" face is still a live presenter branch, so a test-local ember effect
  * and card exercise it.
  */
@@ -70,7 +70,6 @@ const cardOf = (id: string) => {
 describe('engineHonestKind — the honesty gate', () => {
     it('classifies the spec 32 v3 keyword effects', () => {
         expect(engineHonestKind('debuff_poison')).toBe('dot');
-        expect(engineHonestKind('debuff_bleed')).toBe('dot');
         expect(engineHonestKind('debuff_mark')).toBe('mark');           // tickAmplifyFlat
         expect(engineHonestKind('debuff_quarter')).toBe('weaken');      // outgoingDamageMulPct < 0
         expect(engineHonestKind(null)).toBeNull();

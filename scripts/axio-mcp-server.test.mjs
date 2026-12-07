@@ -95,12 +95,12 @@ test('axio_cards finds a known card by keyword substring', async () => {
   assert.doesNotMatch(text, /^No cards match/)
 })
 
-test('axio_effects finds bleed by name', async () => {
+test('axio_effects finds poison by name', async () => {
   const replies = await drive([
-    { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'axio_effects', arguments: { query: 'bleed' } } },
+    { jsonrpc: '2.0', id: 1, method: 'tools/call', params: { name: 'axio_effects', arguments: { query: 'poison' } } },
   ])
   const text = replies.get(1)?.result?.content?.[0]?.text ?? ''
-  assert.match(text, /Bleed \[debuff/)
+  assert.match(text, /Poison \[debuff/)
 })
 
 test('axio_keywords returns the full registry when term is omitted', async () => {

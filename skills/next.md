@@ -156,7 +156,7 @@ Re-read the board first (`announce.mjs read`). Then (`next/land.md` §3-4):
    trap goes into the pending file's `footguns:` or
    `## Footguns`. A lesson becomes a test, hook or lint where
    one can catch it; this file grows only by removing as much.
-   Nothing to learn: "retro: clean".
+   Nothing to learn: `retro: clean` in the pending close.
 3. Report: what works now (1-3 lines), the defaults, what the
    retro changed, the next pick, and the progress as it is.
 

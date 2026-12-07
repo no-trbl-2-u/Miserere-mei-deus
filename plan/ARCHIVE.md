@@ -837,3 +837,5 @@
 - 2026-12-06 · 203.4 (alias: RT1d) · A report counts closes by Retro outcome from git · 32e0041d..e351c24e (#1870)
 - 2026-12-06 · 203 · spec complete: A chunk's close says how its Retro went, and a PR that skips it goes red · D206, pinned by scripts/plan/retro-local.test.mjs and scripts/pr-retro.test.mjs · deleted in (this commit)
 - 2026-12-07 · 190.5 (alias: NT1e) · T picked the Node engine; closed on T's word (via oversight) · (this commit)
+- 2026-12-06 · 199.1 (alias: FS1a) · The fallback map sheet draws no canvas-wide SVG · 5543d076..48e7528d (#1866)
+- 2026-12-06 · 199 · spec complete: The fallback map sheet draws no canvas-wide SVG · D207, pinned by MapCanvas.raster.test.tsx · deleted in (this commit)

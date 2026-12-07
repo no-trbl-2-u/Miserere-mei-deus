@@ -3,7 +3,7 @@
 // `node scripts/eval/seeded-replay.mjs --judge review` (phase RV1c, brief
 // A7): the shadow reviewer meets each planted defect. For every seed this
 // pushes two throwaway branches and opens each as a draft PR labelled
-// `eval:seed` (never `loop:pr`, so the PR cap and `pr-autofix` ignore it):
+// `eval:seed` (never `loop:pr`, so `pr-autofix` ignores it):
 //
 //   eval/seed-<id>     a commit on the fix whose source is reverted to the
 //                      fix's parent: the PR's diff plants the bug

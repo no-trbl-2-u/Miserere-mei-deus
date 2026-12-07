@@ -5,7 +5,11 @@
 // no chunk (iterate, critique, plot, review-fix) have no pending close to carry it, so their body carries a `Retro:` line
 // with the same values (`clean`, or `lesson:<slug>`, `footgun`, `needs-t:<slug>`). This step reads that line on every
 // `loop:pr` and `plot` PR created on or after `retroFrom`; a PR that closes a chunk passes (plan-check holds its close to
-// `retro:`), and so do a `nexus-sync` PR and one that only adds telemetry.
+// `retro:`), and so do a `nexus-sync` PR and one that only adds telemetry. A PR counts as closing a chunk when it adds a
+// pending close dated on or after `retroFrom` (plan-check requires its `retro:`) or one that already carries `retro:`
+// whatever its date; a backdated close with no `retro:` is held to nothing, so the PR's own line stands in for it.
+// A `lesson:<slug>` or `needs-t:<slug>` in the body must name a row that exists on the PR head (or the working tree for
+// `--body-file`), as it must in a close.
 //
 //   node scripts/pr-retro.mjs --pr <n> [--head <sha>]      # the pr-review.yml step
 //   node scripts/pr-retro.mjs --body-file <path>           # check a body before opening the PR
@@ -18,7 +22,7 @@ import { appendFileSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { RETRO_FROM, retroError } from './plan/retro-local.mjs'
+import { RETRO_FROM, retroError, retroTokens, slugErrors } from './plan/retro-local.mjs'
 import { SYNC_HEAD, SYNC_LABEL, SYNC_TITLE } from './pr-policy.mjs'
 
 /** The first `Retro:` line of a PR body, its value trimmed, or null. */
@@ -32,9 +36,10 @@ const isPendingClose = (path) => /^plan\/pending\/[^/]+\.md$/.test(path) && !/\/
 /**
  * Whether a PR must carry a `Retro:` line, and whether it does.
  *
- * @param {{ title?: string, labels?: string[], head?: string, body?: string, created?: string, files: string[], closes?: boolean }} pr
+ * @param {{ title?: string, labels?: string[], head?: string, body?: string, created?: string, files: string[], closes?: boolean, read?: (path: string) => string | null }} pr
  *   `created` is the day the PR was opened (YYYY-MM-DD); `files` its changed paths; `closes` whether one of its pending
- *   files closes a chunk (main reads them at the head).
+ *   files closes a chunk (main reads them at the head); `read` gives a repo file's text at the head, so a body's
+ *   `lesson:` and `needs-t:` slugs are checked against it (left out, only the grammar is checked).
  * @returns {{ state: 'pass'|'fail'|'exempt', why: string }}
  */
 export function decideRetro(pr) {
@@ -50,6 +55,8 @@ export function decideRetro(pr) {
   if (value === null) return { state: 'fail', why: 'closes no chunk and its body has no "Retro:" line (Retro: clean, or lesson:<slug>, footgun, needs-t:<slug>)' }
   const bad = retroError(value)
   if (bad) return { state: 'fail', why: `its "Retro:" line ${bad}` }
+  const missing = pr.read ? slugErrors(retroTokens(value) ?? [], pr.read) : []
+  if (missing.length) return { state: 'fail', why: `its "Retro:" line names ${missing.join('; ')}` }
   return { state: 'pass', why: `Retro: ${value}` }
 }
 
@@ -58,8 +65,8 @@ export function closesChunk(files, read) {
   return files.filter(isPendingClose).some((f) => {
     const text = read(f) ?? ''
     const date = /^date:[ \t]*(\d{4}-\d\d-\d\d)/m.exec(text)?.[1] ?? ''
-    // A backdated close is held to nothing by plan-check, so it cannot stand in for the PR's own line.
-    return /^close:[ \t]*\S/m.test(text) && date >= RETRO_FROM
+    // A backdated close with no retro: is held to nothing by plan-check, so it cannot stand in for the PR's own line.
+    return /^close:[ \t]*\S/m.test(text) && (date >= RETRO_FROM || /^retro:[ \t]*\S/m.test(text))
   })
 }
 
@@ -92,7 +99,7 @@ function liveDecision(pr, head) {
       return null
     }
   }
-  return decideRetro({ title: meta.title, labels: meta.labels.map((l) => l.name), head: meta.headRefName, body: meta.body, created: meta.createdAt.slice(0, 10), files, closes: closesChunk(files, read) })
+  return decideRetro({ title: meta.title, labels: meta.labels.map((l) => l.name), head: meta.headRefName, body: meta.body, created: meta.createdAt.slice(0, 10), files, closes: closesChunk(files, read), read })
 }
 
 function dryRun(count) {
@@ -115,7 +122,15 @@ function main() {
   if (process.argv.includes('--dry-run')) return dryRun(Number(arg('--count') ?? 20))
   if (bodyFile) {
     const value = retroLine(readFileSync(bodyFile, 'utf8'))
-    const bad = value === null ? 'has no "Retro:" line' : retroError(value)
+    const local = (f) => {
+      try {
+        return readFileSync(resolve(ROOT, f), 'utf8')
+      } catch {
+        return null
+      }
+    }
+    const missing = value === null ? [] : slugErrors(retroTokens(value) ?? [], local)
+    const bad = value === null ? 'has no "Retro:" line' : (retroError(value) ?? (missing.length ? `names ${missing.join('; ')}` : null))
     report(bad ? `pr-retro: the body ${bad}` : `pr-retro: Retro: ${value}`)
     process.exit(bad ? 1 : 0)
   }

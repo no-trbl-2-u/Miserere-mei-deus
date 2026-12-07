@@ -758,8 +758,7 @@ function exileEntry(state: CombatEncounterState, uid: string): CombatEncounterSt
 // ── Shared rider/state helpers ───────────────────────────────────────────────
 
 /** The 'damage-instance' clock — the shared enemy-damage funnel: applies the
- *  hit, then advances every damage-instance-clocked DoT on the enemy (BLEED's
- *  shape). DoT-clock ticks themselves never route through here
+ *  hit, then advances every damage-instance-clocked DoT on the enemy. DoT-clock ticks themselves never route through here
  *  (clocks must not cascade), and the trigger's own tick damage lands via the
  *  plain `applyDamage` inside `fireDotTrigger`, so a damage-instance DoT can
  *  never re-trigger itself. Emits the clock's `dot-tick` events; callers fold
@@ -1293,8 +1292,7 @@ function endCombat(
  * The soak arithmetic for one flat hit: GUARD, then BARRIER. The
  * SINGLE definition of the wall arithmetic `projectIncomingThreat` shares with
  * the engine, so the on-screen wall math cannot drift from what the engine
- * actually does. Deliberately EXCLUDES riposte (a parry on the foe's own
- * swing, one-shot per phase).
+ * actually does.
  */
 function soakFlatHit(
     raw: number,
@@ -1328,10 +1326,9 @@ function strikePlayer(
     if (dmg > 0) events.push({ kind: 'damage-dealt', cardId: enemyId, target: 'self', amount: dmg, blocked });
     // The 'damage-instance' clock, player bearer — a threat
     // hit that LANDS advances every damage-instance-clocked
-    // DoT the player carries (enemy threat riders land
-    // `debuff_bleed` on the player). Self-costs (RECOIL)
+    // DoT the player carries. Self-costs (RECOIL)
     // deliberately never advance it — the blood price must
-    // not self-combo with enemy-applied BLEED.
+    // not self-combo with an enemy-applied damage-instance DoT.
     const selfClock = fireDotTrigger(player, 'damage-instance', state.round);
     if (selfClock.damage > 0) {
         player = selfClock.target;
@@ -1508,19 +1505,11 @@ export function resolveThreatPhase(stateRaw: CombatEncounterState, rng: () => nu
     let player = state.player;
     let enemy = state.enemy;
     // GUARD (one-shot, per-phase) absorbs first; BARRIER (persistent, stacking)
-    // soaks the remainder; RIPOSTE parries and counters ONLY when
-    // the attack was FULLY blocked (reflect class). All no-op when unset.
+    // soaks the remainder. Both no-op when unset.
     let guard = state.guard ?? 0;
     let barrier = state.barrier ?? 0;
-    const riposte = state.riposte ?? null;
-    let riposteFired = false;
     let attacksLanded = 0;
     let attacksFullyBlocked = 0;
-    // The raw (pre-soak) size of every attack the wall
-    // (parry + guard + barrier, combined) brought all the way to 0 this
-    // phase. RIPOSTE's counter scales off this, not a flat printed number —
-    // "the wall IS the weapon."
-    let blockedBlowTotal = 0;
     // Post-soak HP the enemy's threat lands on the player
     // this phase (the `enemyDamageThisTurn` ledger's write site).
     let enemyDamageDealt = 0;
@@ -1594,12 +1583,6 @@ export function resolveThreatPhase(stateRaw: CombatEncounterState, rng: () => nu
                     blizzardSoftened += cut;
                 }
                 const preSoakDmg = dmg;
-                // RIPOSTE parry reduces the incoming hit once this phase.
-                if (riposte && !riposteFired && riposte.reduce > 0) {
-                    const parried = Math.min(dmg, riposte.reduce);
-                    dmg -= parried;
-                    riposteFired = true;
-                }
                 // GUARD soaks first (one-shot, clamped), then BARRIER (persistent).
                 // A half-guard rider lets only half your GUARD count.
                 const guardAbsorbed = Math.min(Math.floor(guard * riderGuardShare(rider)), dmg);
@@ -1617,10 +1600,7 @@ export function resolveThreatPhase(stateRaw: CombatEncounterState, rng: () => nu
                     enemyDamageDealt += struck.dealt;
                     convictionStolen += riderStealPerHit(rider);
                 }
-                else {
-                    attacksFullyBlocked += 1;
-                    blockedBlowTotal += preSoakDmg;
-                }
+                else attacksFullyBlocked += 1;
                 const answered = spikesAnswerStrike(state, enemy, preSoakDmg, enemyDamageDealt === 0, directDamage, events);
                 state = answered.state;
                 enemy = answered.enemy;
@@ -1669,22 +1649,8 @@ export function resolveThreatPhase(stateRaw: CombatEncounterState, rng: () => nu
             penaltiesApplied.push(eff);
         }
         if (blizzardSoftened > 0) events.push({ kind: 'blizzard-softened', amount: blizzardSoftened });
-        // RIPOSTE counter — fires only when your Guard/Barrier FULLY blocked an
-        // attack this phase (reflect class). The counter reflects the prevented
-        // blow's actual size, not a flat printed number — floored at the
-        // card's printed `damage` (the wall IS the weapon; bigger threats
-        // become bigger paydays).
-        if (riposte && attacksLanded > 0 && attacksFullyBlocked > 0 && !isDefeated(enemy)) {
-            const counter = Math.round(Math.max(riposte.damage, blockedBlowTotal) * getDamageTakenMultiplier(enemy));
-            if (counter > 0) {
-                const hit = applyEnemyDamage(enemy, counter, state.round, events);
-                enemy = hit.enemy;
-                directDamage += counter + hit.clockDamage;
-                events.push({ kind: 'riposte-fired', amount: counter });
-            }
-        }
         // The move's enemy words land after its hits, so its own WARD never
-        // meets the spikes or the riposte its strikes drew.
+        // meets the spikes its strikes drew.
         const words = applyEnemyWordEffects({ ...state, player, enemy }, moveEffects, rng);
         if (words.events.length > 0) {
             player = words.state.player;
@@ -1748,7 +1714,6 @@ export function resolveThreatPhase(stateRaw: CombatEncounterState, rng: () => nu
         // brace is spent on this phase's threat; resets each phase, unless a card keeps it this round
         guard: programHoldsGuard(state) ? guard : 0,
         barrier,                        // persistent soak — carries the unspent remainder across phases
-        riposte: undefined,             // cleared each phase (like guard)
         // The enemy-damage ledger (rolled over between phases)
         // and the full-block verdict (persists until the NEXT threat resolves;
         // a hindered/denied threat was never blocked).
@@ -2059,7 +2024,7 @@ interface DotTick { effectId: string; label: string; amount: number; }
 /**
  * Per-effect DoT amounts for the labeled `dot-tick` events. Routes through
  * `getActiveDotTotal` so each emitted amount is the COMBO-AMPLIFIED HP that
- * actually leaves the bar (poison+bleed → Hemorrhage etc.), not the raw
+ * actually leaves the bar (an amplified DoT combo), not the raw
  * `damagePerRound × intensity`. Equal to the raw value for un-amplified integer
  * DoTs (floor(x×1) === x).
  */
@@ -2352,12 +2317,9 @@ export function projectIncomingThreat(state: CombatEncounterState): {
 
     const guard = state.guard ?? 0;
     const barrier = state.barrier ?? 0;
-    const riposte = state.riposte ?? null;
     let remaining = projectedDamage;
-    if (riposte && riposte.reduce > 0) remaining = Math.max(0, remaining - riposte.reduce);
     // The foe's hit goes through the SAME `soakFlatHit` the engine
-    // applies. RIPOSTE stays outside the helper (a one-shot parry on the foe's
-    // own swing), applied first as the engine does.
+    // applies.
     // A half-guard rider (Swing) lets only half your GUARD count, as the engine soaks it.
     const countedGuard = Math.floor(guard * riderGuardShare(phase.threatAction.rider));
     remaining = soakFlatHit(remaining, { guard: countedGuard, barrier }).dealt;

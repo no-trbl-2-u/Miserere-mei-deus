@@ -36,7 +36,7 @@ registerSandboxCards([
         id: 'qa-wheel-heart', name: 'QA Wheel Heart',
         color: 'heart', description: 'wheel-test heart fixture',
         tier: 1, targetType: 'enemy', rank: 1, cardType: 'spell',
-        combatEffects: [{ effectId: 'debuff_bleed', appliedTo: 'opponent', intensity: 1, duration: 2 }],
+        combatEffects: [{ effectId: 'debuff_poison', appliedTo: 'opponent', intensity: 1, duration: 2 }],
     },
     {
         id: 'qa-wheel-body', name: 'QA Wheel Body',
@@ -56,7 +56,7 @@ registerSandboxCards([
         id: 'qa-wheel-free-rider', name: 'QA Wheel Free Rider',
         color: 'heart', description: 'wheel-test FREE-rider fixture',
         tier: 1, targetType: 'enemy', rank: 1, cardType: 'spell',
-        combatEffects: [{ effectId: 'debuff_bleed', appliedTo: 'opponent', intensity: 1, duration: 2 }],
+        combatEffects: [{ effectId: 'debuff_poison', appliedTo: 'opponent', intensity: 1, duration: 2 }],
         free: { applyEffect: { effectId: 'debuff_mark', intensity: 1, duration: 1 } },
     },
 ]);

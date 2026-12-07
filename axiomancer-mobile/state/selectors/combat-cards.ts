@@ -42,7 +42,7 @@ export interface CombatCardOption {
     combatEffects: readonly CardCombatEffects[];
 }
 
-/** The keyword for an effect id (e.g. 'debuff_bleed' → 'BLEED'), or a humanised id. */
+/** The keyword for an effect id (e.g. 'debuff_poison' → 'POISON'), or a humanised id. */
 function effectName(effectId: string): string {
     return keywordForEffect(effectId)?.toUpperCase() ?? effectId.replace(/[-_]/g, ' ').toUpperCase();
 }

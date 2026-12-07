@@ -10,7 +10,7 @@ lands, never which verbs run. Budget: 120 lines.
 notes "Landing a change". The branch is `loop/next-<id>`
 (`loop/<verb>-<slug>` elsewhere); `scripts/loop-land.mjs open`
 pushes it and opens the `loop:pr` PR with its size, area and
-review labels, stopping at the cap (5). The pending close
+review labels; there is no PR cap. The pending close
 rides in the PR; the merge job settles it on main
 (`node scripts/pr-merge.mjs settle`, from `pr-resolve`'s scan).
 `plot`, `review:rules-change` and `nexus-sync` PRs wait for T.

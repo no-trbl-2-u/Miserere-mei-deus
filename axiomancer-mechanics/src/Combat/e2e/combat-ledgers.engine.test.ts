@@ -10,7 +10,7 @@
  *     (this-turn value moves to last-round, then this-turn resets), so a card
  *     played THIS turn reads the hit that landed between turns.
  *   - `lastThreatFullyBlocked` — true only when every budgeted hit of the
- *     prior threat was soaked to 0 (riposte/guard/barrier); persists across
+ *     prior threat was soaked to 0 (guard/barrier); persists across
  *     the turn boundary (WS9 `prior-threat-fully-blocked` branch fuel).
  *
  * Pure math + a fixed RNG only; no disk / network / TTY.

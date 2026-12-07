@@ -26,7 +26,7 @@ const dotCard: Card = {
     cardType: 'spell',
     targetType: 'enemy',
     free: { damage: 1 },
-    combatEffects: [{ effectId: 'debuff_bleed', appliedTo: 'opponent', intensity: 2, duration: 2 }],
+    combatEffects: [{ effectId: 'debuff_poison', appliedTo: 'opponent', intensity: 2, duration: 2 }],
 };
 
 const buffCard: Card = {
@@ -88,7 +88,7 @@ describe('executeCard — no direct HP movement (spec 32 v3)', () => {
         // HP falls to DoT ticks / payoffs / drips / reflect — never to the play.
         expect(next.enemy.health).toBe(enemyHpBefore);
         // But the affliction lands — the efficient path.
-        expect(next.enemy.effects.some(e => e.effectId === 'debuff_bleed')).toBe(true);
+        expect(next.enemy.effects.some(e => e.effectId === 'debuff_poison')).toBe(true);
     });
 
     it('a self-target card no longer heals from stats; it lands its status', () => {
