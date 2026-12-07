@@ -10,7 +10,7 @@ import Animated, {
     withRepeat,
     withTiming,
 } from 'react-native-reanimated';
-import Svg, { Path, Circle, G, Defs, RadialGradient, Stop, Rect } from 'react-native-svg';
+import Svg, { Path, Circle, Defs, RadialGradient, Stop, Rect } from 'react-native-svg';
 import { Image } from '@/lib/platform/image';
 import { MAP_FOG } from '@/assets/images/map-fog';
 import { TYPE_ROLES } from '@/theme/axm';
@@ -470,39 +470,6 @@ export function edgeStripOf(
     };
 }
 
-// The map reads as a chart, not a void: a faint diagonal hatch over the
-// whole sheet (drawn as strokes so no Pattern support is needed),
-// cartographic contour "hills" in the dead zones, and an edge vignette. All tokenized; the hatch and hills are skipped
-// when the sheet sets `chartTexture: false`.
-const HATCH_STEP = 18;
-
-/**
- * 45° hatch lines across a sheet: sweep the x-intercept from -height (a line
- * entering from the left edge) to width.
- */
-export function hatchLines(width: number, height: number): string[] {
-    const lines: string[] = [];
-    for (let x0 = -height; x0 <= width; x0 += HATCH_STEP) {
-        lines.push(`M ${x0} 0 L ${x0 + height} ${height}`);
-    }
-    return lines;
-}
-
-/** Nested contour rings — hand-authored cartographic hills on a 360×400 sheet, scaled to the map's sheet. */
-const CONTOUR_GROUPS: readonly string[][] = [
-    [
-        'M40 250 q 20 -22 44 -10 q 12 14 -10 20 q -26 4 -34 -10 z',
-        'M50 252 q 14 -14 28 -6 q 8 9 -7 13 q -16 3 -21 -7 z',
-    ],
-    [
-        'M250 280 q 30 -22 62 -6 q 10 20 -20 24 q -40 -2 -42 -18 z',
-        'M262 282 q 20 -13 40 -4 q 6 12 -13 15 q -25 -1 -27 -11 z',
-    ],
-    [
-        'M282 74 q 18 -16 38 -6 q 8 12 -12 16 q -22 2 -26 -10 z',
-    ],
-];
-
 /**
  * One node's halo, in its own SVG no larger than the halo (see `edgeStripOf`).
  * `cx`/`cy`/`r` are sheet units. `counterScale` grows it with the node mark it
@@ -621,11 +588,9 @@ export function MapCanvas({ nodes, edges, sheet, overlays, insets, mapId, locato
     const AXM = usePalette();
     const size: SheetSize = sheet ?? LEGACY_SHEET_SIZE;
     const canvas = canvasSizeOf(size);
-    const chartTexture = sheet?.chartTexture ?? true;
     const nodeHalo = sheet?.nodeHalo ?? false;
     // A halo reaches a little past the node glyph, in sheet units.
     const haloRadius = NODE_SIZE / size.scale;
-    const hatch = React.useMemo(() => hatchLines(size.width, size.height), [size.width, size.height]);
     const instant = resolveJuiceMode({ reducedMotion: useReducedMotion() }) === 'instant';
     const opening = useOpeningRoads(edges, instant);
     const nodeById = React.useMemo(() => {
@@ -1022,40 +987,6 @@ export function MapCanvas({ nodes, edges, sheet, overlays, insets, mapId, locato
                             <View style={StyleSheet.absoluteFillObject} pointerEvents="none">
                                 <Plate sheet={sheet} ground={AXM.deepBg} />
                             </View>
-                        )}
-                        {/* The chart sheet: diagonal hatch + contour hills under the
-                            roads — only over an atmosphere plate, never over a plate
-                            that draws its own terrain. This is the one canvas-wide
-                            SVG left, so it is mounted only when a sheet asks for it. */}
-                        {chartTexture && (
-                            <Svg
-                                viewBox={`0 0 ${size.width} ${size.height}`}
-                                width={canvas.w}
-                                height={canvas.h}
-                                style={StyleSheet.absoluteFillObject}
-                                pointerEvents="none"
-                                testID="map-chart-texture"
-                            >
-                                <G stroke={AXM.parchment} strokeWidth={0.4} opacity={0.05}>
-                                    {hatch.map((d) => (
-                                        <Path key={d} d={d} fill="none" />
-                                    ))}
-                                </G>
-                                {CONTOUR_GROUPS.map((group, gi) => (
-                                    <G
-                                        key={gi}
-                                        opacity={0.45}
-                                        stroke={AXM.ash}
-                                        strokeWidth={1}
-                                        fill="none"
-                                        transform={`scale(${size.width / 360} ${size.height / 400})`}
-                                    >
-                                        {group.map((d) => (
-                                            <Path key={d} d={d} />
-                                        ))}
-                                    </G>
-                                ))}
-                            </Svg>
                         )}
                         {/* Roads: straight node-to-node paths so the graph reads as a
                             connected route, each in its own strip (see `edgeStripOf`).

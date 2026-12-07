@@ -263,14 +263,13 @@ ambiguity.)
 - **THE LOOP SINCE R11 (T, attended session 2026-10-12, D84–D90).**
   - **Code lands by PR; T merges.** A tick whose diff touches anything
     outside `plan/`, `telemetry/`, `docs/reports/` or `devlog/entries/` opens a `loop:pr` PR
-    onto `main` (D84); at most 5 are open (raised from 3 via /oversight 2026-10-17), after which `/march` reports
-    "waiting on T" (D85); a non-plan PR merges when its adversarial
+    onto `main` (D84); there is no cap on open PRs (T, 2026-12-07; it was D85); a non-plan PR merges when its adversarial
     review is green (D95), with no daily limit (phase RV4, T 2026-10-21):
     the per-PR holds still stop it (kill switch `PR_AUTO_MERGE=off` or
     `no-auto-merge`, a plot or pipeline PR, `review:needs-T`,
     `loop:pr-stuck`, a draft or fork, an untrusted verdict author, a
     moved head, a `not-pass` or missing verdict, a `verify-gate` not
-    green), and the open-PR cap bounds what is in flight; T merges `plot` PRs (D101: a `review:plan-only` PR merges on a pass like any other); a PR open 7 days is
+    green), and there is no open-PR cap (T, 2026-12-07; it was D85); T merges `plot` PRs (D101: a `review:plan-only` PR merges on a pass like any other); a PR open 7 days is
     flagged, never closed (D86). `pr-autofix` (Haiku, two
     runs per PR, then `loop:pr-stuck`) keeps them green and `pr-resolve`
     keeps them mergeable (D87). The flow: `skills/march.md` §3 "Landing a
@@ -591,7 +590,7 @@ deploy gate is unaffected — a skipped job does not fail the run.
 - **The loop was PAUSED for R11 (2026-10-12) and is live again.** `march`
   and `night` were disabled for the R11 rewrite and re-enabled the same day
   after #503 merged (R11 item 9, done; `plan/revamp/loop.md`).
-- **Loop code lands by PR; queue-only verbs land by `review:plan-only` PR** (D84, spec 197: outside the cap of 5, merged on a pass). T reviews
+- **Loop code lands by PR; queue-only verbs land by `review:plan-only` PR** (D84, spec 197: merged on a pass; no PR cap). T reviews
   each `loop:pr` PR before it lands; `/oversight` audits the rest after
   the fact. Runner minutes for the PR flow are free (public repo); the
   paid part is Claude usage, a Haiku run per red check (≤2 per PR) or

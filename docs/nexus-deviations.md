@@ -25,7 +25,7 @@ a read of every loop skill, workflow, script, AGENTS.md rule and plan file.
   Half our briefs (49 of 121) are already chunk-shaped.
 - **The PR pipeline: KEEP.** `loop:pr` PRs, the adversarial review fan-out,
   the merge job, pr-autofix, pr-resolve and its merge drivers, acceptance
-  proofs plus the judge, size/area/review labels, the PR cap. v2 has nothing
+  proofs plus the judge, size/area/review labels. v2 has nothing
   like it (its PR mode is unproven, nexus spec 39).
 - **The game rules: KEEP.** Content only from T's briefs (D88/D99), `/plot`
   and `/messy` are T's alone (rule 8), deadlines, NEEDS_T (D94), the DevLog
@@ -65,7 +65,7 @@ The dry run is green, but run as-is it would:
 | Skill | Ours does | Why | v2 | Verdict |
 |---|---|---|---|---|
 | march | Landing split by path: code as `loop:pr` on `loop/<verb>-<slug>`, plan/telemetry/reports/devlog straight to main | D84 (R11, 2026-10-12) | partial | MERGE (custom land step) |
-| march | PR cap: at 5 open `loop:pr` only triage + critique run | D85, raised 3 to 5 `ed0f2f913` | none | KEEP (pre lane) |
+| march | PR cap: at 5 open `loop:pr` only triage + critique run | D85, raised 3 to 5 `ed0f2f913` | none | removed (T, 2026-12-07) |
 | march | Every tick lists PRs 7d+ old, `loop:pr-stuck`, NEEDS_T rows; never closes a PR | D86, D87, D94 | none | KEEP |
 | march | One `size:*`, `area:*`, `review:*` label per PR; fixed PR body | T 2026-10-14 (`e21b47c0c`, `56c0072cb`) | none | KEEP |
 | march | Acceptance proofs: each ticked line names a test or `(no test: reason)`; the judge re-runs them | LG1c/f, FM2b, BV3 | partial | KEEP |
@@ -227,9 +227,9 @@ finishes the row.
 
 | Map row | Verdict | Lives now | State |
 |---|---|---|---|
-| march: landing split by path | MERGE | `skills/next/land.md` marked local block (`<!-- miserere:local -->`, a sync keeps it) pointing at `skills/march.lanes.md` notes "Landing a change"; `scripts/loop-land.mjs` (branch `loop/next-<id>`, labels, the cap); `scripts/pr-settle.mjs` (the merge job settles `plan/pending/` on main, called from `pr-resolve.mjs scan` and `pr-merge.mjs settle`); `plan/bearings.md` `Landing: pr` | adapted in NX1e: v2's contributor path plus our labels and settle-on-merge; the path split ended (D119) |
+| march: landing split by path | MERGE | `skills/next/land.md` marked local block (`<!-- miserere:local -->`, a sync keeps it) pointing at `skills/march.lanes.md` notes "Landing a change"; `scripts/loop-land.mjs` (branch `loop/next-<id>`, labels); `scripts/pr-settle.mjs` (the merge job settles `plan/pending/` on main, called from `pr-resolve.mjs scan` and `pr-merge.mjs settle`); `plan/bearings.md` `Landing: pr` | adapted in NX1e: v2's contributor path plus our labels and settle-on-merge; the path split ended (D119) |
 | models: aliases, Sonnet builders (T, 2026-11-07) | KEEP | `skills/next/build.md` two marked local blocks (builder `model` per chunk, Workflow phase models); `skills/pilot.md` Step 2, `skills/next.md` Step 3 table, `skills/heads-down.md` brief; `.claude/commands/march.md` `model: sonnet`; every workflow pin an alias (`sonnet`/`opus`/`haiku`) | ours: builders were inheriting Opus (59% of three weeks' usage went to Opus subagents); aliases track the newest release with no edit |
-| march: PR cap (D85) | KEEP | `skills/march.lanes.md` lane `pr-cap` (pre, end-tick) | carried |
+| march: PR cap (D85) | DROP | removed 2026-12-07 (T, spec 197): no lane, no cap in `scripts/loop-land.mjs` | removed |
 | march: 7d+ / stuck PRs / NEEDS_T every tick | KEEP | `skills/march.lanes.md` lane `pr-watch` (pre, continue) | carried |
 | march: size, area, review labels; PR body | KEEP | `skills/march.lanes.md` notes "Landing a change" (labels, Body template) | carried |
 | march: acceptance proofs and the judge | KEEP | the same notes; `scripts/pr-acceptance.mjs`, `scripts/pr-judge.mjs` unchanged | carried |
@@ -251,7 +251,7 @@ finishes the row.
 | heads-down: parallel waves | KEEP, renamed | `skills/pilot.md`, `.claude/commands/pilot.md` (nexus's frame around our waves; §6 there says which part came from where, for every sync that changes nexus's `/heads-down`); `skills/heads-down.md` and its command are the kit's, stock, but for one marked local line naming the Retro's `retro:` record (spec 203) | renamed `/pilot` in NX1g |
 | oversight: `[loop-call]` ratify, NEEDS_T Q0, asking-well | MERGE | `skills/oversight.md` (ours, refs updated) | kept ours whole; v2's lock asks and audit mode not folded in yet (first sync) |
 | iterate: content gaps filed; in-tick defect commit; game audit categories | KEEP / MERGE | `skills/iterate.lanes.md` (19 lanes the upgrader moved, verbatim) | carried |
-| queue-only verbs land by a `review:plan-only` PR (spec 197, T 2026-11-25) | KEEP | `<!-- miserere:local -->` blocks in `skills/critique.md` Step 5, `skills/triage.md` Step 5, `skills/expand.md` Step 5, `skills/oversight.md` Step 6, `skills/consolidate.md` step 7 and `skills/digest.md` §3 step 6 (a sync keeps them); `skills/iterate.lanes.md` Step 3 and `skills/march.lanes.md` (ours whole); `scripts/loop-land.mjs` (`capState`, `inFlight`, `cap`, `inflight`); the guard in `scripts/loop-pr.test.mjs` | ours: D119 says every change lands by PR, and a queue verb pushing `main` reached it unreviewed |
+| queue-only verbs land by a `review:plan-only` PR (spec 197, T 2026-11-25) | KEEP | `<!-- miserere:local -->` blocks in `skills/critique.md` Step 5, `skills/triage.md` Step 5, `skills/expand.md` Step 5, `skills/oversight.md` Step 6, `skills/consolidate.md` step 7 and `skills/digest.md` §3 step 6 (a sync keeps them); `skills/iterate.lanes.md` Step 3 and `skills/march.lanes.md` (ours whole); `scripts/loop-land.mjs` (`inFlight`, `count`, `inflight`); the guard in `scripts/loop-pr.test.mjs` | ours: D119 says every change lands by PR, and a queue verb pushing `main` reached it unreviewed |
 | critique, digest, expand, triage (and R4's `[loop-call]`) | KEEP | `skills/critique.md`, `skills/digest.md`, `skills/expand.md`, `skills/triage.md` (ours, refs updated) | kept |
 | consolidate, fix-ci, review, review-fix, lane-creator, vault | KEEP | their own files (the upgrader kept them; vault's command body moved to `skills/vault.md`) | kept |
 | `_claude-skill.yml` | KEEP | ours, plus v2's after-the-model steps behind `loop_gates` (quota read, pause, idle record, no-op reason), `NEXUS_SESSION`, `NEXUS_NO_HOOK_CHECK`, `BASH_MAX_TIMEOUT_MS`; tokens moved from the job env to the steps (workflow-lint) | done in NX1f |

@@ -36,30 +36,29 @@ describe('Phase 2 — projected-lethality readout (spec 30)', () => {
             ...s,
             enemy: {
                 ...s.enemy, health: 300, maxHealth: 300,
-                effects: [{ effectId: 'debuff_bleed', intensity: 1, remainingDuration: 2, appliedAt: 1, tier: 2 }],
+                effects: [{ effectId: 'debuff_poison', intensity: 1, remainingDuration: 2, appliedAt: 1, tier: 2 }],
             },
         };
         const vm = buildCombatViewModel(s);
-        expect(vm.enemy.pendingDot).toBe(3);
+        expect(vm.enemy.pendingDot).toBe(8);
         expect(vm.enemy.roundsToKill).toBeNull();
         expect(vm.enemy.isLethalInFlight).toBe(false);
     });
 
     it('flags isLethalInFlight + a rounds-to-kill countdown when stacked DoT alone clears remaining HP', () => {
         // Same fixture as mechanics' projected-lethality e2e suite (i3 d5
-        // bleed vs 15 HP — decay-aware ticks 9, 6, 3; 2 expected ticks/round
-        // clears 15 HP on round 1).
+        // poison vs 15 HP).
         let s = openState();
         s = {
             ...s,
             enemy: {
                 ...s.enemy, health: 15, maxHealth: 15,
-                effects: [{ effectId: 'debuff_bleed', intensity: 3, remainingDuration: 5, appliedAt: 1, tier: 2 }],
+                effects: [{ effectId: 'debuff_poison', intensity: 3, remainingDuration: 5, appliedAt: 1, tier: 2 }],
             },
         };
         const vm = buildCombatViewModel(s);
-        expect(vm.enemy.pendingDot).toBe(18);
-        expect(vm.enemy.roundsToKill).toBe(1);
+        expect(vm.enemy.pendingDot).toBe(84);
+        expect(vm.enemy.roundsToKill).toBe(2);
         expect(vm.enemy.isLethalInFlight).toBe(true);
     });
 });

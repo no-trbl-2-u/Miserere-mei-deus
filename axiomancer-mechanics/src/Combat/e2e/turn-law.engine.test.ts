@@ -41,7 +41,7 @@ registerSandboxCards([
         id: 'qa-law-heart', name: 'QA Law Heart',
         color: 'heart', description: 'turn-law heart fixture',
         tier: 1, targetType: 'enemy', rank: 1, cardType: 'spell',
-        combatEffects: [{ effectId: 'debuff_bleed', appliedTo: 'opponent', intensity: 1, duration: 2 }],
+        combatEffects: [{ effectId: 'debuff_poison', appliedTo: 'opponent', intensity: 1, duration: 2 }],
     },
     {
         id: 'qa-law-body', name: 'QA Law Body',

@@ -60,3 +60,31 @@ test('retroReport counts from git: closes added since the date, after settle del
     fs.rmSync(root, { recursive: true, force: true })
   }
 })
+
+test('retroReport reads a close as its last commit left it: a retro: line added later still counts, also after settle', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'retro-report-late-'))
+  const g = (args, env = {}) => execFileSync('git', args, { cwd: root, encoding: 'utf8', env: { ...process.env, ...env } })
+  const commit = (msg, date) => {
+    g(['add', '-A'])
+    g(['commit', '-q', '-m', msg], { GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date })
+  }
+  const file = path.join(root, 'plan/pending/11.1.md')
+  try {
+    g(['init', '-q', '-b', 'main'])
+    for (const [k, v] of [['user.email', 't@example.com'], ['user.name', 't']]) g(['config', k, v])
+    fs.mkdirSync(path.join(root, 'plan/pending'), { recursive: true })
+    fs.writeFileSync(file, close('11.1'))
+    fs.writeFileSync(path.join(root, 'plan/pending/11.2.md'), close('11.2'))
+    commit('plan: close 11.1 and 11.2', '2026-12-10T10:00:00Z')
+    fs.writeFileSync(file, close('11.1', 'clean'))
+    commit('fix: add the retro line', '2026-12-10T11:00:00Z')
+    let r = retroReport({ root, since: '2026-12-01', ref: 'main' })
+    assert.deepEqual({ closes: r.closes, clean: r.clean, none: r.none }, { closes: 2, clean: 1, none: 1 }, 'the later retro: line is seen while the file is on the tree')
+    fs.rmSync(file)
+    commit('plan: settle 11.1', '2026-12-11T10:00:00Z')
+    r = retroReport({ root, since: '2026-12-01', ref: 'main' })
+    assert.deepEqual({ closes: r.closes, clean: r.clean, none: r.none }, { closes: 2, clean: 1, none: 1 }, 'and after settle deleted the file')
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})

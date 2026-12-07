@@ -36,6 +36,10 @@ its own cadence.
 ## 3. The procedure
 
 1. **Sync:** `git pull --ff-only`.
+   <!-- miserere:local: a digest PR still open is a pass in flight; kept by every sync; docs/nexus-deviations.md § Carried -->
+   Then `node scripts/loop-land.mjs inflight digest`: exit 0 means a
+   `loop/digest-*` PR is open, so tonight's pass is not due; say so and end.
+   <!-- /miserere:local -->
 2. **Gather the pulse:**
 
    ```bash
@@ -317,7 +321,7 @@ its own cadence.
    Land it with `node scripts/loop-land.mjs open --verb digest --slug
    <YYYY-MM-DD> --size S --area loop --review plan-only --title "digest:
    <YYYY-MM-DD>" --body-file <body>` (its body ends with a `Retro:` line: `clean`, or what the Retro filed), never a push to `main`. The PR is
-   `loop:pr` outside the cap of 5; the review merges it on a pass. With no
+   `loop:pr`; the review merges it on a pass. With no
    `gh`, land on `main` by a direct push, as before.
    <!-- /miserere:local -->
    The build output (`dist/`) is gitignored and stays uncommitted;

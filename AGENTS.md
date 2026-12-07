@@ -187,8 +187,7 @@ drivers and scripts by absolute path; no PR-branch code runs), then
 a hold naming the lint. The check is point-in-time (`--auto` merges later) and
 sits after the kill switch and the plot and pipeline holds.
 `pr-autofix` (Haiku, two runs per PR) keeps
-a red `loop:pr` PR green and `pr-resolve` keeps it mergeable (D87); at
-most 5 are open at once (D85).
+a red `loop:pr` PR green and `pr-resolve` keeps it mergeable (D87); there is no cap on open PRs (T, 2026-12-07).
 
 **A `pass` verdict is final for its PR** (T, 2026-11-24; spec 189). Its
 MED and LOW findings are never fixed on the passed PR: no agent pushes to
@@ -433,7 +432,7 @@ them; update here first.
    `main` directly. The queue-only verbs (critique, triage, expand,
    oversight, consolidate, digest, `/iterate`'s plan-only fix) land
    their bookkeeping commits (`plan/`, `telemetry/`, `docs/reports/`,
-   `devlog/entries/`) as a `review:plan-only` PR outside the cap of 5
+   `devlog/entries/`) as a `review:plan-only` PR
    (D84, T 2026-11-25); with no `gh` they fall back to pushing `main`, and `/oversight` with T in the session pushes at his word (T, 2026-12-06). Attended sessions
    may push `main` at T's word. No unpushed commits between ticks; no
    dirty tree left behind. The session's

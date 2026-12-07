@@ -162,3 +162,23 @@ test('A4: the key is documented in plan/pending/README.md and has a deviations r
   assert.match(dev, /settle: a close carries `retro:` \(spec 203/)
   assert.match(dev, /scripts\/plan\/retro-local\.mjs/)
 })
+
+/** runCheck over a scratch tree that holds the spec, roadmap, archive and one pending close. */
+function checkOf(pending) {
+  const root = scratch(pending)
+  try {
+    fs.writeFileSync(path.join(root, 'plan/07-search.md'), SPEC)
+    fs.writeFileSync(path.join(root, 'plan/README.md'), README)
+    fs.writeFileSync(path.join(root, 'plan/ARCHIVE.md'), '# Archive\n')
+    return runCheck({ repoAbs: root }).failures
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+}
+
+test('A2: plan-check itself fails a late close with no retro, and passes it once retro: is there', () => {
+  const failing = checkOf(close())
+  assert.ok(failing.some((f) => /^plan\/pending\/07\.3\.md: retro: a close dated .* needs "retro:"/.test(f)), failing.join('\n'))
+  assert.deepEqual(checkOf(close('retro: clean\n')), [])
+  assert.deepEqual(checkOf(close('', BEFORE)), [], 'a close dated before retroFrom still passes plan-check')
+})

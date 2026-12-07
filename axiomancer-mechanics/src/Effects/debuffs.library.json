@@ -30,34 +30,6 @@
       ]
     },
     {
-      "id": "debuff_bleed",
-      "name": "Bleed",
-      "description": "The wound is loud and honest and closing already. What it costs, it costs now.",
-      "type": "debuff",
-      "category": "damage",
-      "duration": 3,
-      "stacking": "intensity",
-      "resistedBy": "body",
-      "resistDR": 12,
-      "payload": {
-        "damageOverTime": {
-          "damagePerRound": 3,
-          "accent": "body",
-          "trigger": "damage-instance"
-        },
-        "dotModifiers": {
-          "decaysPerTick": true
-        }
-      },
-      "tier": 2,
-      "addedIn": "2026-07-08",
-      "tags": [
-        "v3",
-        "dot",
-        "affliction"
-      ]
-    },
-    {
       "id": "debuff_mark",
       "name": "Mark",
       "description": "The flaw is named. Every ill that finds them now finds the same soft place.",

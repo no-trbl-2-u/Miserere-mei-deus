@@ -40,7 +40,7 @@ import {
 const GREY_CARD: Card = {
     id: 'ed-body-grey', name: 'ED Body Grey', color: 'body', description: 'body fixture', tier: 1,
     targetType: 'enemy', rank: 1, cardType: 'spell',
-    combatEffects: [{ effectId: 'debuff_bleed', appliedTo: 'opponent', intensity: 1, duration: 2 }],
+    combatEffects: [{ effectId: 'debuff_poison', appliedTo: 'opponent', intensity: 1, duration: 2 }],
 };
 const PROGRAM_CARD: Card = {
     id: 'ed-body-prog', name: 'ED Body Program', color: 'body', description: 'body program fixture',

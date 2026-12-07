@@ -686,12 +686,10 @@ export function runOneEncounter(
 
     // Derive HP-damage breakdown from the accumulated event log.
     let dotHpDamage = 0;
-    let mechanicBurstDamage = 0;
+    const mechanicBurstDamage = 0;
     const selfBurn = selfBurnFromLog(state.log);
     for (const ev of state.log) {
         if (ev.kind === 'dot-tick' && ev.target === 'enemy') dotHpDamage += ev.amount;
-        // The engine-gated riposte is credited via its own event.
-        if (ev.kind === 'riposte-fired') mechanicBurstDamage += ev.amount;
     }
     // directDamageDealt includes mechanic bursts; subtract them to get pure strikes.
     const directHpDamage = Math.max(0, state.directDamageDealt - mechanicBurstDamage);

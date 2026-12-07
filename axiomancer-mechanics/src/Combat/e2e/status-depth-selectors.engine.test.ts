@@ -1,6 +1,6 @@
 /**
  * Hermetic unit tests — status-depth selectors + card-engine no-ops (poison
- * ramps, bleed decays, MARK is the universal glue affliction).
+ * ramps, MARK is the universal glue affliction).
  *
  * Pure reads over hand-built `ActiveEffect[]`:
  *   - getDamageTakenMultiplier   (exactly 1 without a marker — no library effect
@@ -36,8 +36,7 @@ import { getActiveDotTotal, getActiveDotAmplifications, getTickAmplifyFlat } fro
 
 // v3 debuff base values:
 //   debuff_poison 2/round (start, ramps +floor(0.5×turnsActive) when a round is
-//   threaded), debuff_bleed 3/round (end, decays 1 intensity per tick),
-//   poison+bleed (combined intensity >= 3) → Hemorrhage ×1.5 on poison.
+//   threaded).
 const ae = (effectId: string, intensity = 1, remainingDuration = 4, tier: 1 | 2 | 3 = 2): ActiveEffect =>
     ({ effectId, intensity, remainingDuration, appliedAt: 1, tier });
 
@@ -57,27 +56,12 @@ describe('getDamageTakenMultiplier — exactly 1 without a marker', () => {
 });
 
 describe('getPendingDotTotal (RUPTURE fuel)', () => {
-    it('sums each DoT over its remaining lifetime (amplification- and decay-aware)', () => {
+    it('sums each DoT over its remaining lifetime (amplification-aware)', () => {
         // Poison rides the card-played clock — 2 expected ticks/round.
         // i2, 4 rounds, NO round threaded → flat floor(2×2) × 8 ticks = 32.
         const only = getPendingDotTotal(combatant([ae('debuff_poison', 2, 4)]));
         expect(only.total).toBe(32);
         expect(only.perEffect).toHaveLength(1);
-
-        // poison i2 + bleed i1 → Hemorrhage ×1.5 on poison:
-        //   poison floor(2×2×1.5)=6 × 8 ticks → 48; bleed decays per tick —
-        //   i1 lasts exactly ONE tick: floor(3×1)=3. total 51.
-        const combo = getPendingDotTotal(combatant([ae('debuff_poison', 2, 4), ae('debuff_bleed', 1, 4)]));
-        expect(combo.total).toBe(51);
-    });
-
-    it('bleed pending fuel models the per-tick intensity decay (spec 32 v3)', () => {
-        // Bleed rides the damage-instance clock (2 expected/round) but
-        // stays decay-LIMITED: i3 ticks 9, 6, 3, then washes out → 18 on any
-        // clock (NOT 9 × ticks).
-        expect(getPendingDotTotal(combatant([ae('debuff_bleed', 3, 4)])).total).toBe(18);
-        // i3 d2: 2 ticks/round fit all three ticks inside the window → 18 too.
-        expect(getPendingDotTotal(combatant([ae('debuff_bleed', 3, 2)])).total).toBe(18);
     });
 
     it('poison ramps its future ticks when a round is threaded', () => {
@@ -98,43 +82,31 @@ describe('getPendingDotTotal (RUPTURE fuel)', () => {
 describe('getDistinctDebuffCount (FALLEN / variety payoffs)', () => {
     it('counts DISTINCT debuff ids (duplicates collapse, buffs excluded)', () => {
         expect(getDistinctDebuffCount(combatant([
-            ae('debuff_poison', 1), ae('debuff_poison', 2), ae('debuff_bleed', 1), ae('debuff_mark', 1),
+            ae('debuff_poison', 1), ae('debuff_poison', 2), ae('debuff_vulnerable', 1), ae('debuff_mark', 1),
         ]))).toBe(3);
         expect(getDistinctDebuffCount(combatant([]))).toBe(0);
     });
 });
 
 describe('getActiveDotTotal / getActiveDotAmplifications (amplification surface)', () => {
-    it('per-tick amplified amounts SUM to the real per-round DoT', () => {
-        const t = getActiveDotTotal([ae('debuff_poison', 2), ae('debuff_bleed', 1)]);
-        // poison floor(2×2×1.5)=6, bleed floor(3×1)=3 → 9.
-        expect(t.total).toBe(9);
+    it('a lone poison is not amplified', () => {
+        const t = getActiveDotTotal([ae('debuff_poison', 2)]);
+        expect(t.total).toBe(4);
         const poison = t.perEffect.find(e => e.effectId === 'debuff_poison')!;
         expect(poison.baseAmount).toBe(4);
-        expect(poison.amount).toBe(6);
-        expect(poison.multiplier).toBe(1.5);
+        expect(poison.amount).toBe(4);
+        expect(poison.multiplier).toBe(1);
     });
 
     it('MARK adds +1 per stack to EVERY DoT tick on the bearer (ratified A3)', () => {
         expect(getTickAmplifyFlat([ae('debuff_mark', 2)])).toBe(2);
-        const t = getActiveDotTotal([ae('debuff_poison', 1), ae('debuff_bleed', 1), ae('debuff_mark', 2)]);
-        // poison 2+2=4; bleed+mark trigger Opened Veins (×1.5 on bleed):
-        // floor(3×1×1.5)=4, +2 mark = 6 → total 10. (No Hemorrhage at combined
-        // poison+bleed intensity 2.)
-        expect(t.total).toBe(10);
+        const t = getActiveDotTotal([ae('debuff_poison', 1), ae('debuff_mark', 2)]);
+        // poison floor(2×1)=2, +2 mark = 4.
+        expect(t.total).toBe(4);
     });
 
-    it('reports the live triggered combos with their registry names', () => {
-        const amps = getActiveDotAmplifications([ae('debuff_poison', 2), ae('debuff_bleed', 1)]);
-        expect(amps).toHaveLength(1);
-        expect(amps[0]).toMatchObject({
-            targetEffectId: 'debuff_poison',
-            multiplier: 1.5,
-            interactionId: 'poison_bleed_hemorrhage',
-            comboName: 'Hemorrhage',
-        });
-        // no combo when only one DoT is present.
-        expect(getActiveDotAmplifications([ae('debuff_poison', 2)])).toEqual([]);
+    it('reports no combo while no registry interaction is live', () => {
+        expect(getActiveDotAmplifications([ae('debuff_poison', 2), ae('debuff_mark', 1)])).toEqual([]);
     });
 });
 
