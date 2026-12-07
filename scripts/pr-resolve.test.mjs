@@ -39,6 +39,7 @@ const COPIED_SCRIPTS = [
   'plan/footguns.mjs',
   'plan/pending.mjs',
   'plan/retire-local.mjs',
+  'plan/retro-local.mjs',
   'plan/settle.mjs',
   'plan/settled.mjs',
 ]
