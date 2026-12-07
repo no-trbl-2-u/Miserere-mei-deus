@@ -227,7 +227,8 @@ the callouts tagged for a chunk into that chunk's worker prompt
 (Step 4, item 4) and every `all` callout into every later prompt.
 The digest is the session's working memory, not a lessons log:
 durable lessons reach `plan/lessons.md` only through each worker's
-own retro (`skills/march.md` §3 "Retro"). Never write a second
+own retro (`skills/march.md` §3 "Retro"), recorded in each worker's
+pending close as `retro:` (`skills/next/land.md`). Never write a second
 lessons file, and never copy the digest into a skill.
 
 ### Step 6 — React, then the next wave
@@ -360,7 +361,9 @@ it into `.nexus/sessions/` on its first call and forwards `beat`,
    `plan/README.md` and `plan/deadlines.md`; `pr-resolve` settles it
    after the next push to `main`. Wait for it before the next merge.
 8. **Durable lessons go through the workers' own retro** into
-   `plan/lessons.md`; the callout digest is never a second log.
+   `plan/lessons.md`; each worker's close carries `retro:` (`clean`
+   or what it filed), which `plan-check` enforces on its PR; the
+   callout digest is never a second log.
 9. **No emojis, no attribution trailers** (AGENTS.md rule 2).
 10. **UI shots live in the PR description, never in the repo.** A
     worker whose chunk changes what is on screen puts a before and

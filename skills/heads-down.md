@@ -129,6 +129,10 @@ Then invoke the `loop` skill (no interval) with it:
 1. Questions only at the two gates; never mid-loop.
 2. The plan is read from origin, never the primary checkout.
 3. Every iteration obeys all of `skills/next.md`.
+<!-- miserere:local -->
+   That includes its Retro: each iteration's close records the
+   outcome as `retro:` in the pending file (`skills/next/land.md`).
+<!-- /miserere:local -->
 4. A crash never releases claims (24 h TTL keeps the work).
 5. Every step beats the ledger; `loop` is the prompt verbatim.
 

@@ -113,7 +113,6 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (**Asap**: 190.6 and 190.8) | 4 left |
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
 | 199 | The fallback map sheet draws no canvas-wide SVG | [199-fs1-fallback-sheet-svg.md](199-fs1-fallback-sheet-svg.md) | planned | 1 left |
-| 203 | A chunk's close says how its Retro went, and a PR that skips it goes red | [203-rt1-retro-recorded.md](203-rt1-retro-recorded.md) | planned | 4 left |
 
 ## How the loop reads this folder
 

@@ -316,7 +316,7 @@ its own cadence.
    <!-- miserere:local: queue-only verbs land by a review:plan-only PR (T, 2026-11-25), kept by every sync; docs/nexus-deviations.md § Carried -->
    Land it with `node scripts/loop-land.mjs open --verb digest --slug
    <YYYY-MM-DD> --size S --area loop --review plan-only --title "digest:
-   <YYYY-MM-DD>" --body-file <body>`, never a push to `main`. The PR is
+   <YYYY-MM-DD>" --body-file <body>` (its body ends with a `Retro:` line: `clean`, or what the Retro filed), never a push to `main`. The PR is
    `loop:pr` outside the cap of 5; the review merges it on a pass. With no
    `gh`, land on `main` by a direct push, as before.
    <!-- /miserere:local -->

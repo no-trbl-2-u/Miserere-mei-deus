@@ -194,6 +194,7 @@ triage: <K> issues processed (<L> queued, <M> reviewed, <N> closed)
 Labels applied. Comments posted on each.
 EOF
 )"
+# the body ends with a `Retro: clean` line (or what the Retro filed: lesson:<slug>, footgun, needs-t:<slug>)
 node scripts/loop-land.mjs open --verb triage --slug <YYYY-MM-DD>-<hhmm> --size S --area loop --review plan-only \
   --title "triage: <K> issues processed" --body-file <body>
 ```

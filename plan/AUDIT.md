@@ -58,6 +58,20 @@
 
 ## Pending
 
+### [ ] [process] `retro-report.mjs:57`: The report reads each pending close from the commit that first added it, so a `retro:` line added… (PR #1870 review, 2026-12-07)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1870 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1870#issuecomment-7468359752). `scripts/plan/retro-report.mjs:57`: [control] The report reads each pending close from the commit that first added it, so a `retro:` line added in a later commit on the branch is never seen and the close still counts as having none; the count may never reach 0.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `retro-local.test.mjs:139`: No test shows plan-check fails a late close with no `retro:`; `runCheck` is only run on the clean… (PR #1870 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1870 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1870#issuecomment-7468359752). `scripts/plan/retro-local.test.mjs:139`: [tests] No test shows plan-check fails a late close with no `retro:`; `runCheck` is only run on the clean tree, so removing the `view.problems` wiring would still pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `combat.attribution.ts:166`: `fellingDamageOf` skips `riposte-fired`, which can fell the foe; the walk then returns an older hit… (PR #1874 review, 2026-12-07)
 - category: finding
 - impact: 5
@@ -686,6 +700,7 @@
 - next (`/iterate`): find which closing paths end without the Retro (`skills/march.md` §3 "Retro": ship-a-phase via PR merge, review-fix, fix-ci, heads-down) and tighten the verb so the Retro step is mandatory and checked, e.g. a tick-end telemetry field or a lint that a `plan: phase X shipped` commit has a matching retro commit or a recorded "no lesson" line. Ship the guard with a test.
 - 2026-11-22: left open, no sound automated guard built. The Retro's outcome is not recorded anywhere a lint can read: a clean retro is the words "retro: clean" in the run report (`skills/next.md` Step 6), a lesson lands as an edit to `plan/lessons.md` or a pending-file footgun, and `skills/march.md` no longer carries a §3 "Retro". The `lessons: retro` commit prefix and `plan: phase X shipped` subject this row counts no longer match the current closers (`plan: close N` / `plan: settle N`, and no `lessons: retro` in the 101-commit shallow history), so a commit-pair lint would fail on every close or pass vacuously, and a clean retro writes no artifact to pair with. A real guard needs the retro outcome recorded first (a `retro:` field on the pending file or on the `tick-end` row, which is hook-owned under `.claude/`), then a lint on that; that is a design call for `/plot`, not an `/iterate` slice.
 - plotted: RT1a, RT1b, RT1c, RT1d in spec 203 (2026-12-06, T triage)
+- 2026-12-06 baseline (`node scripts/plan/retro-report.mjs --since 2026-11-06`, `origin/main`): 192 settled close lines added to `plan/ARCHIVE.md`, 2 `lessons: retro` commits, 136 pending closes added, 0 carrying a `retro:` line. Box left open: a later `/iterate` ticks it once the report over a fortnight after `retroFrom` shows no close without a `retro:`.
 
 ### [ ] [finding] Five reachable routes have no play path from a fresh save, only shell-gate edges (FM1d drive, 2026-10-21)
 - category: finding

@@ -1,0 +1,143 @@
+// scripts/pr-retro.test.mjs: pins `decideRetro` in `scripts/pr-retro.mjs` (spec 203, A6): a loop:pr or plot PR that
+// closes no chunk and says nothing of its Retro fails; one that closes a chunk, a nexus-sync PR, a telemetry-only PR,
+// an older PR and a body with the line pass.
+//
+//   node --test scripts/pr-retro.test.mjs
+
+import assert from 'node:assert/strict'
+import { execFileSync, spawnSync } from 'node:child_process'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import test from 'node:test'
+import { fileURLToPath } from 'node:url'
+
+import { RETRO_FROM } from './plan/retro-local.mjs'
+import { PIPELINE_PATHS } from './pr-policy.mjs'
+import { closesChunk, decideRetro, retroLine } from './pr-retro.mjs'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+const pr = (extra = {}) => ({ title: 'loop: a fix', labels: ['loop:pr', 'size:S'], head: 'loop/iterate-x', body: '## Summary\nx\n', created: RETRO_FROM, files: ['scripts/a.mjs'], closes: false, ...extra })
+
+test('a loop:pr that closes no chunk and has no Retro line fails, naming what to write', () => {
+  const d = decideRetro(pr())
+  assert.equal(d.state, 'fail')
+  assert.match(d.why, /no "Retro:" line/)
+})
+
+test('the same PR passes with a Retro line: clean, or what the Retro filed', () => {
+  for (const v of ['clean', 'lesson:guard-test-noop', 'footgun, needs-t:ruleset-bypass-for-t']) {
+    const d = decideRetro(pr({ body: `## Summary\nx\n\nRetro: ${v}\n` }))
+    assert.equal(d.state, 'pass', v)
+  }
+  assert.equal(decideRetro(pr({ body: '- **Retro:** clean' })).state, 'pass', 'a bolded bullet reads too')
+})
+
+test('a malformed Retro line fails: an unknown token, clean with more, an empty value', () => {
+  assert.match(decideRetro(pr({ body: 'Retro: fine' })).why, /"fine"/)
+  assert.match(decideRetro(pr({ body: 'Retro: clean, footgun' })).why, /clean together/)
+  assert.equal(decideRetro(pr({ body: 'Retro:' })).state, 'fail')
+})
+
+test('a plot PR is held to it by its label or its title', () => {
+  assert.equal(decideRetro(pr({ labels: ['plot'] })).state, 'fail')
+  assert.equal(decideRetro(pr({ labels: [], title: 'plot: RT1 a thing' })).state, 'fail')
+  assert.equal(decideRetro(pr({ labels: ['plot'], body: 'Retro: clean' })).state, 'pass')
+})
+
+test('a PR that closes a chunk passes: plan-check holds its pending close to retro:', () => {
+  const d = decideRetro(pr({ closes: true, files: ['plan/pending/12.1.md', 'scripts/a.mjs'] }))
+  assert.equal(d.state, 'pass')
+  assert.match(d.why, /plan-check/)
+  assert.equal(closesChunk(['plan/pending/12.1.md'], () => '---\nclose: 12.1\ndate: 2026-12-10\n---\n'), true)
+  assert.equal(closesChunk(['plan/pending/plot-x.md'], () => '---\ndate: 2026-12-10\n---\n## Notes\nx\n'), false, 'a plot file is no close')
+  assert.equal(closesChunk(['plan/pending/README.md'], () => 'close: 1.1'), false)
+  assert.equal(closesChunk(['scripts/a.mjs'], () => 'close: 1.1'), false)
+})
+
+test('a nexus-sync PR, a telemetry-only PR, an unlabelled PR and one opened before retroFrom are exempt', () => {
+  assert.equal(decideRetro(pr({ labels: ['loop:pr', 'nexus-sync'] })).state, 'exempt')
+  assert.equal(decideRetro(pr({ head: 'nexus/upgrade-2.4.0' })).state, 'exempt')
+  assert.equal(decideRetro(pr({ title: 'plan: sync to nexus 2.4.0' })).state, 'exempt')
+  assert.equal(decideRetro(pr({ files: ['telemetry/2026-12-10_abc.md'] })).state, 'exempt')
+  assert.equal(decideRetro(pr({ labels: [], title: 'fix: by hand' })).state, 'exempt')
+  assert.equal(decideRetro(pr({ created: '2026-12-01' })).state, 'exempt')
+})
+
+test('retroLine reads the first line, any case, and nothing mid-sentence', () => {
+  assert.equal(retroLine('a\nRetro: clean\nb'), 'clean')
+  assert.equal(retroLine('retro: `clean`'), 'clean')
+  assert.equal(retroLine('the Retro: was fine'), null)
+  assert.equal(retroLine(undefined), null)
+  assert.equal(retroLine('Retro: `footgun`, `lesson:a-b`'), 'footgun, lesson:a-b')
+  assert.equal(retroLine('**Retro: clean**'), 'clean')
+  assert.equal(retroLine('**Retro:** clean'), 'clean')
+  assert.equal(decideRetro(pr({ body: 'Retro: `footgun`, `lesson:a-b`' })).state, 'pass')
+})
+
+test('a backdated close does not stand in for the PR line; a current one does', () => {
+  const at = (date) => () => `---\nclose: 12.1\ndate: ${date}\nsays: x\n---\n`
+  assert.equal(closesChunk(['plan/pending/12.1.md'], at('2026-12-01')), false)
+  assert.equal(closesChunk(['plan/pending/12.1.md'], at(RETRO_FROM)), true)
+})
+
+test('pr-review.yml runs the step beside plan-check, and the script is part of the pipeline', () => {
+  const wf = fs.readFileSync(path.join(ROOT, '.github/workflows/pr-review.yml'), 'utf8')
+  assert.match(wf, /- name: Plan shape \(plan-check\)\n\s+run: node scripts\/plan-check\.mjs\n\n\s+# [^\n]*\n(?:\s+#[^\n]*\n)*\s+- name: Retro recorded\n\s+run: node scripts\/pr-retro\.mjs --pr "\$PR" --head "\$HEAD_SHA"/)
+  assert.ok(PIPELINE_PATHS.includes('scripts/pr-retro.mjs'))
+})
+
+// --- the I/O path the workflow runs: a stub gh on PATH, a temp repo for `git show <head>:<file>` ---
+
+function cli(args, { meta, files, pending }) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-retro-'))
+  try {
+    const repo = path.join(dir, 'repo')
+    fs.mkdirSync(path.join(repo, 'plan/pending'), { recursive: true })
+    const g = (...a) => execFileSync('git', a, { cwd: repo, encoding: 'utf8' }).trim()
+    g('init', '-q', '-b', 'main')
+    for (const [k, v] of [['user.email', 't@example.com'], ['user.name', 't']]) g('config', k, v)
+    fs.writeFileSync(path.join(repo, 'plan/pending/12.1.md'), pending ?? 'x\n')
+    g('add', '-A')
+    g('commit', '-q', '-m', 'c')
+    const bin = path.join(dir, 'bin')
+    fs.mkdirSync(bin)
+    fs.writeFileSync(path.join(bin, 'gh'), '#!/bin/sh\nif [ "$1" = pr ]; then printf %s "$STUB_META"; else printf %s "$STUB_FILES"; fi\n', { mode: 0o755 })
+    const r = spawnSync('node', [path.join(ROOT, 'scripts/pr-retro.mjs'), ...args.map((a) => (a === '<head>' ? g('rev-parse', 'HEAD') : a))], {
+      encoding: 'utf8',
+      env: { ...process.env, PATH: `${bin}:${process.env.PATH}`, PR_RETRO_ROOT: repo, GH_REPO: 'o/r', STUB_META: JSON.stringify(meta), STUB_FILES: JSON.stringify(files), GITHUB_STEP_SUMMARY: '' },
+    })
+    return { code: r.status, out: r.stdout + r.stderr }
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+}
+const meta = (extra = {}) => ({ title: 'loop: x', labels: [{ name: 'loop:pr' }], body: 'no line', createdAt: `${RETRO_FROM}T09:00:00Z`, headRefName: 'loop/iterate-x', ...extra })
+
+test('--pr exits 1 for a no-close PR with no line, and 0 with one or when opened before retroFrom', () => {
+  const none = cli(['--pr', '9', '--head', '<head>'], { meta: meta(), files: ['scripts/a.mjs'] })
+  assert.equal(none.code, 1)
+  assert.match(none.out, /pr-retro: fail: .*no "Retro:" line/)
+  assert.equal(cli(['--pr', '9', '--head', '<head>'], { meta: meta({ body: 'Retro: clean' }), files: ['scripts/a.mjs'] }).code, 0)
+  assert.equal(cli(['--pr', '9', '--head', '<head>'], { meta: meta({ createdAt: '2026-12-01T09:00:00Z' }), files: ['scripts/a.mjs'] }).code, 0, 'createdAt is sliced to its day')
+})
+
+test('--pr reads the pending close at the head: a current close passes, a backdated one still needs the line', () => {
+  const cur = '---\nclose: 12.1\ndate: 2026-12-10\nsays: x\nretro: clean\n---\n'
+  const old = '---\nclose: 12.1\ndate: 2026-12-01\nsays: x\n---\n'
+  assert.equal(cli(['--pr', '9', '--head', '<head>'], { meta: meta(), files: ['plan/pending/12.1.md'], pending: cur }).code, 0)
+  assert.equal(cli(['--pr', '9', '--head', '<head>'], { meta: meta(), files: ['plan/pending/12.1.md'], pending: old }).code, 1)
+})
+
+test('--body-file exits by the line, and no arguments is a usage error', () => {
+  const f = path.join(os.tmpdir(), `pr-retro-body-${process.pid}.md`)
+  try {
+    fs.writeFileSync(f, '## Summary\n\nRetro: clean\n')
+    assert.equal(spawnSync('node', [path.join(ROOT, 'scripts/pr-retro.mjs'), '--body-file', f]).status, 0)
+    fs.writeFileSync(f, '## Summary\n')
+    assert.equal(spawnSync('node', [path.join(ROOT, 'scripts/pr-retro.mjs'), '--body-file', f]).status, 1)
+  } finally {
+    fs.rmSync(f, { force: true })
+  }
+  assert.equal(spawnSync('node', [path.join(ROOT, 'scripts/pr-retro.mjs')]).status, 2)
+})
