@@ -2185,6 +2185,8 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                 <View style={styles.plateArtWrap} pointerEvents="none" testID="combat-card-face-art">
                     <View style={styles.plateArtFrame} testID="combat-card-face-art-frame">
                         <Image
+                            accessible={false}
+                            importantForAccessibility="no"
                             source={cardArtFor(card.cardId)}
                             style={[StyleSheet.absoluteFill, artMirrored(card.cardId) && { transform: [{ scaleX: -1 }] }]}
                             contentFit="cover"

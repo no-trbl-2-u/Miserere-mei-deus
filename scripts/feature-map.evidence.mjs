@@ -8,6 +8,10 @@
 //               display name, otherwise the path-derived one;
 //   reachable   a player-flow path from the entry route `index` (a route), or
 //               a coupling path from a reachable route (an engine area);
+//   played      a player reaches it by play from a fresh save: a flow path from
+//               `index` that crosses no shell-gate edge, or a gate-fed route
+//               scripts/feature-map.gates.json says the Act 1 pools open (a
+//               route named there as `none` is not played, with its reason);
 //   driven      an e2e or critique driver in axiomancer-mobile/scripts/ names
 //               the route's href (a route), or names a route coupled to the
 //               area (an engine area);
@@ -23,7 +27,12 @@
 import fs from 'node:fs'
 import path from 'node:path'
 
+import { SHELL_GATE_FILE } from './feature-map-render.mjs'
+
 export const NAMES_PATH = 'scripts/feature-map.names.json'
+export const GATES_PATH = 'scripts/feature-map.gates.json'
+/** The map-event kinds the Act 1 pools carry; written by the mechanics test act1-walk.kinds.test.ts. */
+export const ACT1_KINDS_PATH = 'scripts/feature-map.act1-kinds.json'
 export const DRIVER_DIR = 'axiomancer-mobile/scripts'
 /** An e2e driver, the critique drive and the screen smoke: the browser drives over the app. */
 export const DRIVER_PATTERN = /^([a-z0-9-]+-e2e|critique-drive|smoke-screens)\.mjs$/
@@ -143,6 +152,81 @@ export function reachability(features, edgeList) {
   return out
 }
 
+/** True for a flow edge found in a shell gate component. */
+const isGateEdge = (e) => e.kind === 'flow' && SHELL_GATE_FILE.test(e.file || '')
+
+/** The gate table at `root`, `{}` when the file is absent; throws on a malformed entry or one naming a non-feature. */
+export function loadGates(root, ids) {
+  const abs = path.join(root, GATES_PATH)
+  if (!fs.existsSync(abs)) return null
+  const table = JSON.parse(fs.readFileSync(abs, 'utf8'))
+  for (const [id, entry] of Object.entries(table)) {
+    if (!ids.has(id)) throw new Error(`feature-map: ${GATES_PATH} names ${id}, which is not a feature`)
+    const hasKind = entry && typeof entry.kind === 'string' && entry.kind
+    const hasNone = entry && entry.none === true && typeof entry.reason === 'string' && entry.reason
+    if (hasKind === hasNone) throw new Error(`feature-map: ${GATES_PATH} entry ${id} needs either a kind or none: true with a reason`)
+  }
+  return table
+}
+
+/** The kinds the Act 1 pools carry, or null when the list is absent. */
+export function loadAct1Kinds(root) {
+  const abs = path.join(root, ACT1_KINDS_PATH)
+  if (!fs.existsSync(abs)) return null
+  const list = JSON.parse(fs.readFileSync(abs, 'utf8')).carried
+  if (!Array.isArray(list)) throw new Error(`feature-map: ${ACT1_KINDS_PATH} has no carried list`)
+  return list
+}
+
+/**
+ * `played` for every feature id. A route is played when a flow path from the
+ * entry route reaches it without crossing a shell-gate edge, or when it is fed
+ * only by a gate and the gate table says an Act 1 pool kind opens it; routes
+ * those lead to (a village's rest and shop) follow. An engine area is played
+ * when a played route couples to it.
+ */
+export function playedness(features, edgeList, root) {
+  const ids = new Set(features.map((f) => f.id))
+  const gates = loadGates(root, ids)
+  const kinds = loadAct1Kinds(root) ?? []
+  const gateFed = new Set(edgeList.filter(isGateEdge).map((e) => e.to))
+  const opened = new Map()
+  if (gates) {
+    for (const id of gateFed) {
+      const entry = gates[id]
+      if (!entry) throw new Error(`feature-map: ${id} is fed by a shell gate and has no entry in ${GATES_PATH}`)
+      if (entry.none) { opened.set(id, { value: false, source: entry.reason }); continue }
+      const via = entry.counter ? ` and the ${entry.kind} hub carries the ${entry.counter} counter` : ''
+      opened.set(id, kinds.includes(entry.kind)
+        ? { value: true, source: `the Act 1 pools carry the ${entry.kind} event kind${via}` }
+        : { value: false, source: `no Act 1 pool carries the ${entry.kind} event kind` })
+    }
+  }
+  const adj = adjacency(edgeList.filter((e) => !isGateEdge(e)), 'flow')
+  const fed = [...opened].filter(([, v]) => v.value).map(([id]) => id).sort()
+  const entry = ids.has(ENTRY_ROUTE) ? [ENTRY_ROUTE] : []
+  const routes = bfs([...entry, ...fed], adj)
+  const areas = bfs([...routes.keys()], adjacency(edgeList, 'coupling'))
+  const out = new Map()
+  for (const f of features) {
+    let result
+    if (f.kind === 'engine-area') {
+      result = areas.has(f.id)
+        ? { value: true, source: `coupling path from a played route: ${areas.get(f.id).join(' -> ')}` }
+        : { value: false, source: 'no coupling path from a played route' }
+    } else if (f.id === ENTRY_ROUTE) result = { value: true, source: 'entry route' }
+    else if (opened.get(f.id)?.value) result = opened.get(f.id)
+    else if (routes.has(f.id)) {
+      const p = routes.get(f.id)
+      result = p[0] === ENTRY_ROUTE
+        ? { value: true, source: `flow path from ${ENTRY_ROUTE} past no shell gate: ${p.join(' -> ')}` }
+        : { value: true, source: `flow path from a played route: ${p.join(' -> ')}` }
+    } else result = opened.get(f.id) ?? { value: false, source: `no flow path from ${ENTRY_ROUTE} past a shell gate` }
+    out.set(f.id, result)
+  }
+  return out
+}
+
 /** `driven` for every feature id. */
 export function drivenness(features, edgeList, ctx) {
   const drivers = fs.existsSync(path.join(ctx.root, DRIVER_DIR))
@@ -242,6 +326,7 @@ export function annotate(features, edgeList, ctx) {
   const ids = new Set(features.map((f) => f.id))
   const names = loadNames(ctx.root, ids)
   const reach = reachability(features, edgeList)
+  const played = playedness(features, edgeList, ctx.root)
   const driven = drivenness(features, edgeList, ctx)
   const tested = testedness(features, ctx)
   const docs = pitchEvidence(ctx.root, ctx.cmp)
@@ -254,6 +339,7 @@ export function annotate(features, edgeList, ctx) {
       name,
       named: Boolean(entry),
       reachable: reach.get(f.id),
+      played: played.get(f.id),
       driven: driven.get(f.id),
       tested: tested.get(f.id),
       needsPitch: pitchFlag(terms, docs),

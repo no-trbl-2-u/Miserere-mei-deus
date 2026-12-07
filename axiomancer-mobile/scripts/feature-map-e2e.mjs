@@ -523,7 +523,7 @@ async function main() {
 
     const judgement = judgeVisits(map, visits)
     const edges = crossEdges(map, sessions)
-    const report = formatReport({ judgement, edges, legs })
+    const report = formatReport({ judgement, edges, legs, map })
     console.log(report)
     if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, report)
     if (process.env.FEATURE_MAP_E2E_REPORT) {

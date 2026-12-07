@@ -31,6 +31,13 @@ describe('InkCurtain', () => {
         expect(screen.queryByTestId('ink-curtain')).toBeNull();
     });
 
+    it('reads as a button that skips the transition', () => {
+        render(<InkCurtain instant={false} onDone={jest.fn()} />);
+        const curtain = screen.getByTestId('ink-curtain');
+        expect(curtain.props.accessibilityRole).toBe('button');
+        expect(curtain.props.accessibilityLabel).toBe('skip transition');
+    });
+
     it('starts covered: the ink sheet has not moved and is never faded', () => {
         render(<InkCurtain instant={false} onDone={jest.fn()} />);
         const sheet = StyleSheet.flatten(screen.getByTestId('ink-curtain-sheet').props.style) as {

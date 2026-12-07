@@ -202,10 +202,25 @@ export function crossEdges(map, sessions) {
 }
 
 /**
- * The report as markdown: the verdict, the routes, then every flow edge.
- * `legs` is `[{ name, via, ok, error? }]`.
+ * What the report says about a route only a dev seam or a state fixture
+ * reached, from the map's `played` flag: a played route is one `e2e:act1-walk`
+ * plays, an unplayed one has no play path and carries the map's reason. A map
+ * without the flag keeps the plain wording.
  */
-export function formatReport({ judgement, edges, legs = [] }) {
+export function seamNote(feature) {
+    const played = feature?.played
+    if (typeof played?.value !== 'boolean') return ' (dev seam or state fixture only, no play leg)'
+    if (played.value) return ' (dev seam or state fixture only; no play leg here, `e2e:act1-walk` plays it)'
+    return ` (dev seam or state fixture only; no play path, see the map's reason: ${played.source})`
+}
+
+/**
+ * The report as markdown: the verdict, the routes, then every flow edge.
+ * `legs` is `[{ name, via, ok, error? }]`; `map` lets a seam-only route say
+ * whether the Act 1 walk plays it.
+ */
+export function formatReport({ judgement, edges, legs = [], map = null }) {
+    const byId = new Map((map?.features ?? []).map((f) => [f.id, f]))
     const lines = []
     lines.push('## Feature map reachability drive')
     lines.push('')
@@ -222,7 +237,7 @@ export function formatReport({ judgement, edges, legs = [] }) {
         lines.push('')
     }
     lines.push(`### Routes reached (${judgement.reached.length})`)
-    for (const id of judgement.reached) lines.push(`- ${id}${judgement.seamOnly.includes(id) ? ' (dev seam or state fixture only, no play leg)' : ''}`)
+    for (const id of judgement.reached) lines.push(`- ${id}${judgement.seamOnly.includes(id) ? seamNote(byId.get(id)) : ''}`)
     lines.push('')
     lines.push(`### Flow edges: ${edges.crossed.length} crossed, ${edges.uncrossed.length} uncrossed`)
     lines.push('')

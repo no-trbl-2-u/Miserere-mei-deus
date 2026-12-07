@@ -58,6 +58,41 @@
 
 ## Pending
 
+### [ ] [finding] `TooltipProvider.tsx:242`: Backdrop keeps `accessible={false}` while gaining a button role and `Dismiss` label, so it is not a… (PR #1868 review, 2026-12-07)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1868 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1868#issuecomment-7467949462). `axiomancer-mobile/components/tooltip/TooltipProvider.tsx:242`: [a1:logic] Backdrop keeps `accessible={false}` while gaining a button role and `Dismiss` label, so it is not a focus stop and the label is never read; the test only reads props.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `CombatEncounterPanel.tsx:1187`: Gloss scrim label joins `def`/`more` but drops `s.title`, which the plaque prints for every section… (PR #1868 review, 2026-12-07)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1868 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1868#issuecomment-7467949462). `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:1187`: [a4:logic][a4:seams] Gloss scrim label joins `def`/`more` but drops `s.title`, which the plaque prints for every section after the first; the second and later terms are read unnamed.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatRewardsOverlay.test.tsx:233`: "the two plate buttons are buttons that carry a name" passes at the merge base (could-not-fail); PR… (PR #1868 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1868 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1868#issuecomment-7467949462). `axiomancer-mobile/components/combat/encounter/__tests__/CombatRewardsOverlay.test.tsx:233`: [tests] "the two plate buttons are buttons that carry a name" passes at the merge base (could-not-fail); PR body A2 names this file.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `march.lanes.md:116`: The text says `/digest`'s gate treats an open `loop/digest-*` PR as not due, but `skills/digest.md`… (PR #1867 review, 2026-12-06)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1867 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1867#issuecomment-7467448866). `skills/march.lanes.md:116`: [a1:seams][control] The text says `/digest`'s gate treats an open `loop/digest-*` PR as not due, but `skills/digest.md` never calls `inflight` and no digest gate is added; an open digest PR from last night lets tonight's tick open a second one on a new date slug.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `loop-pr.test.mjs:666`: The `inflight <verb>` CLI mode (exit 0/1/64) and the new `cap` "outside the cap" output are never… (PR #1867 review, 2026-12-06)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1867 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1867#issuecomment-7467448866). `scripts/loop-pr.test.mjs:666`: [tests] The `inflight <verb>` CLI mode (exit 0/1/64) and the new `cap` "outside the cap" output are never executed; only `inFlight()` and skill prose are tested.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `reports.test.ts:257`: A3 test and the NULL-fixture test (line 312) are `could-not-fail` under parent-tests: the PR… (PR #1860 review, 2026-12-06)
 - category: tests
 - impact: 5
@@ -397,7 +432,7 @@
 - detail: two MED findings from the `pass` verdict on #1744 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1744#issuecomment-7142778106), filed under T's rule of 2026-11-24 (a pass merges as-is, its MEDs go here; spec 189). (1) `axiomancer-mobile/scripts/audit-capture.mjs:101`: `playRound` (line ~218) taps `combat-resolve-continue` with no visibility guard, and no file in `app/` or `components/` renders that testID, so the first round waits 12 s and throws before a lethal blow; the mercy finish tap below it is unreachable. (2) `audit-capture.mjs:94`: the loop breaks on `combat-victory-panel`, which only the unmounted `CombatVictoryPanel` renders; the live win screen is `combat-victory` / `combat-rewards`, so after a finish tap the loop would call `playRound` on the win screen. Both predate #1742. Also LOW: the win-effects guard's `WINS_A_FIGHT` still accepts `combat-victory-panel`, and its header still says the walker half fails on this script.
 - next: `/iterate`: bring `playRound` and the loop's exit in line with the current combat screen (the board's END PHASE flow, break on `combat-victory`), run `node scripts/audit-capture.mjs` once to show the aftermath capture lands, and drop `combat-victory-panel` from `WINS_A_FIGHT`; or retire the script if nothing reads its captures.
 
-### [ ] [process] The queue-only verbs still push `main` themselves after NX1e (D119 says every change lands by PR; 2026-11-01)
+### [x] [process] The queue-only verbs still push `main` themselves after NX1e (D119 says every change lands by PR; 2026-11-01)
 - category: process
 - impact: 5
 - ease: 5

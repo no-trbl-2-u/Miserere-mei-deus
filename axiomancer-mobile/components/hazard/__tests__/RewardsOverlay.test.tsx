@@ -302,6 +302,16 @@ describe('RewardsOverlay', () => {
             // This would be tested by checking the visual state of the card
         });
 
+        it('the confirm button reads the words it shows, without the cross', () => {
+            const { getByTestId } = render(<RewardsOverlay {...mockProps} />);
+            const confirm = getByTestId('hazard-rewards-confirm');
+            expect(confirm.props.accessibilityRole).toBe('button');
+            expect(confirm.props.accessibilityLabel).toBe('CHOOSE A CARD');
+            fireEvent.press(getByTestId('hazard-offer-card-1'));
+            fireEvent.press(getByTestId('hazard-preview-confirm'));
+            expect(getByTestId('hazard-rewards-confirm').props.accessibilityLabel).toBe('TAKE IT — ONWARD');
+        });
+
         it('does not immediately select card when tapped (preview first)', () => {
             const mockOnConfirm = jest.fn();
             const { getByTestId } = render(<RewardsOverlay {...mockProps} onConfirm={mockOnConfirm} />);

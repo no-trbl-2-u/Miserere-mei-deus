@@ -1,0 +1,15 @@
+{
+  "route:blacksmith": { "kind": "village", "counter": "anvil" },
+  "route:cache": { "kind": "loot-cache" },
+  "route:chapter-complete": { "kind": "travel" },
+  "route:combat-encounter": { "kind": "encounter" },
+  "route:cutscene": { "kind": "cutscene" },
+  "route:dialogue": { "none": true, "reason": "no map event seeds a dialogue; Act 1 stages no NPC" },
+  "route:hazard": { "kind": "hazard" },
+  "route:item-reward": { "kind": "quest" },
+  "route:labyrinth": { "none": true, "reason": "sealed, D54; re-theme is B9 (134.9)" },
+  "route:quest": { "kind": "quest" },
+  "route:rest": { "kind": "rest" },
+  "route:travel": { "kind": "travel" },
+  "route:village": { "kind": "village" }
+}

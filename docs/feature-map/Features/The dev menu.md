@@ -2,6 +2,7 @@
 kind: "dev-route"
 group: "dev"
 reachable: "yes"
+played: "yes"
 driven: "yes"
 tested: "yes"
 needsPitch: "no"

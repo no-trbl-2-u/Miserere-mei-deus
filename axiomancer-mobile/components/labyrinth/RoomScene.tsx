@@ -93,6 +93,7 @@ function PoiNode({
             onPress={onPress}
             style={[styles.poiWrap, { left: `${left}%`, top: `${top}%` }]}
             testID={`labyrinth-poi-${poi.id}`}
+            accessibilityRole="button"
             accessibilityLabel={poi.label}
         >
             <Animated.View style={[styles.poiDot, pulseStyle, poi.inspected && { borderColor: AXM.ash }]}>
@@ -148,7 +149,7 @@ export function RoomScene({
         <View style={styles.canvas} testID="labyrinth-room-scene">
             {/* ── Backdrop: authored art when present, procedural ink otherwise ── */}
             {backdrop ? (
-                <Image source={backdrop} style={styles.backdrop} contentFit="cover" />
+                <Image accessible={false} importantForAccessibility="no" source={backdrop} style={styles.backdrop} contentFit="cover" />
             ) : (
                 <Svg
                     viewBox="0 0 360 640"
@@ -214,6 +215,7 @@ export function RoomScene({
                     onPress={() => onDoorPress(door.to)}
                     style={[styles.doorWrap, { left: `${left}%` }]}
                     testID={`labyrinth-door-${door.to}`}
+                    accessibilityRole="button"
                     accessibilityLabel={`Door ${door.display}${door.gated ? `, ${sealedLabel}` : ''}`}
                 >
                     <View style={styles.plaque}>
@@ -222,6 +224,9 @@ export function RoomScene({
                     {doorImage ? (
                         <View style={styles.doorImageBox}>
                             <Image
+                                accessible={false}
+                                importantForAccessibility="no"
+                                accessibilityElementsHidden
                                 source={door.gated ? LABYRINTH_SEALED_DOOR : doorImage}
                                 style={styles.doorImage}
                                 contentFit="contain"

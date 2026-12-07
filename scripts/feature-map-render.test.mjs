@@ -24,14 +24,14 @@ const ev = (value) => ({ value, source: 'fixture' })
 const MAP = {
   version: 1,
   features: [
-    { id: 'area:Combat', name: 'A fight', kind: 'engine-area', group: 'engine', source: 'axiomancer-mechanics/src/Combat', named: true, reachable: ev(true), driven: ev(true), tested: ev(true), needsPitch: { value: false, missing: [], source: 'fixture' } },
-    { id: 'area:World', name: 'World', kind: 'engine-area', group: 'engine', source: 'axiomancer-mechanics/src/World', named: false, reachable: ev(true), driven: ev(false), tested: ev(true), needsPitch: { value: true, missing: ['no braindump pitch', 'no decision'], source: 'fixture' } },
-    { id: 'route:(tabs)/deck', name: 'Deck', kind: 'route', group: 'tabs', source: 'axiomancer-mobile/app/(tabs)/deck/index.tsx', named: true, reachable: ev(true), driven: ev(true), tested: ev(false), needsPitch: { value: false, missing: [], source: 'fixture' } },
-    { id: 'route:(tabs)/map', name: 'Map', kind: 'route', group: 'tabs', source: 'axiomancer-mobile/app/(tabs)/map/index.tsx', named: true, reachable: ev(true), driven: ev(true), tested: ev(true), needsPitch: { value: false, missing: [], source: 'fixture' } },
-    { id: 'route:index', name: 'Title', kind: 'route', group: 'world', source: 'axiomancer-mobile/app/index.tsx', aliases: ['The foes'], named: true, reachable: ev(true), driven: ev(true), tested: ev(true), needsPitch: { value: false, missing: [], source: 'fixture' } },
-    { id: 'route:rest', name: 'Rest | camp', kind: 'route', group: 'world', source: 'axiomancer-mobile/app/rest/index.tsx', named: true, reachable: ev(true), driven: ev(false), tested: ev(false), needsPitch: { value: true, missing: 'no braindump pitch', source: 'fixture' } },
-    { id: 'route:hazard', name: 'Hazard', kind: 'route', group: 'minigames', source: 'axiomancer-mobile/app/hazard/index.tsx', named: true, reachable: ev(false), driven: ev(false), tested: ev(true), needsPitch: { value: true, missing: [], source: 'fixture' } },
-    { id: 'route:devart', name: 'Devart', kind: 'dev-route', group: 'dev', source: 'axiomancer-mobile/app/devart/index.tsx', named: false, reachable: ev(true), driven: ev(false), tested: ev(false), needsPitch: { value: false, missing: [], source: 'fixture' } },
+    { id: 'area:Combat', name: 'A fight', kind: 'engine-area', group: 'engine', source: 'axiomancer-mechanics/src/Combat', named: true, reachable: ev(true), played: ev(true), driven: ev(true), tested: ev(true), needsPitch: { value: false, missing: [], source: 'fixture' } },
+    { id: 'area:World', name: 'World', kind: 'engine-area', group: 'engine', source: 'axiomancer-mechanics/src/World', named: false, reachable: ev(true), played: ev(true), driven: ev(false), tested: ev(true), needsPitch: { value: true, missing: ['no braindump pitch', 'no decision'], source: 'fixture' } },
+    { id: 'route:(tabs)/deck', name: 'Deck', kind: 'route', group: 'tabs', source: 'axiomancer-mobile/app/(tabs)/deck/index.tsx', named: true, reachable: ev(true), played: ev(true), driven: ev(true), tested: ev(false), needsPitch: { value: false, missing: [], source: 'fixture' } },
+    { id: 'route:(tabs)/map', name: 'Map', kind: 'route', group: 'tabs', source: 'axiomancer-mobile/app/(tabs)/map/index.tsx', named: true, reachable: ev(true), played: ev(true), driven: ev(true), tested: ev(true), needsPitch: { value: false, missing: [], source: 'fixture' } },
+    { id: 'route:index', name: 'Title', kind: 'route', group: 'world', source: 'axiomancer-mobile/app/index.tsx', aliases: ['The foes'], named: true, reachable: ev(true), played: ev(true), driven: ev(true), tested: ev(true), needsPitch: { value: false, missing: [], source: 'fixture' } },
+    { id: 'route:rest', name: 'Rest | camp', kind: 'route', group: 'world', source: 'axiomancer-mobile/app/rest/index.tsx', named: true, reachable: ev(true), played: { value: false, source: 'no map event opens it' }, driven: ev(false), tested: ev(false), needsPitch: { value: true, missing: 'no braindump pitch', source: 'fixture' } },
+    { id: 'route:hazard', name: 'Hazard', kind: 'route', group: 'minigames', source: 'axiomancer-mobile/app/hazard/index.tsx', named: true, reachable: ev(false), played: ev(false), driven: ev(false), tested: ev(true), needsPitch: { value: true, missing: [], source: 'fixture' } },
+    { id: 'route:devart', name: 'Devart', kind: 'dev-route', group: 'dev', source: 'axiomancer-mobile/app/devart/index.tsx', named: false, reachable: ev(true), played: ev(true), driven: ev(false), tested: ev(false), needsPitch: { value: false, missing: [], source: 'fixture' } },
   ],
   edges: [
     { kind: 'flow', from: 'route:index', to: 'route:rest', file: 'axiomancer-mobile/app/index.tsx' },
@@ -74,19 +74,21 @@ test('README: markers once each, on their own lines, one table row per feature, 
 test('README: rows in group order with flags, kind and the missing pitch evidence', () => {
   const rows = tableRows(renderReadme(MAP, GAME_MODEL))
   assert.deepEqual(rows.map((r) => r.split(' | ')[0].slice(2)), ['Deck', 'Map', 'Title', 'Rest \\| camp', 'Hazard', 'A fight', 'World', 'Devart'])
-  assert.equal(rows[0], '| Deck | route | yes | yes | no | no |')
-  assert.equal(rows[3], '| Rest \\| camp | route | yes | no | no | yes: no braindump pitch |')
-  assert.equal(rows[4], '| Hazard | route | no | no | yes | yes |')
-  assert.equal(rows[6], '| World | engine area | yes | no | yes | yes: no braindump pitch; no decision |')
-  assert.equal(rows[7], '| Devart | dev route | yes | no | no | no |')
+  assert.equal(rows[0], '| Deck | route | yes | yes | yes | no | no |')
+  assert.equal(rows[3], '| Rest \\| camp | route | yes | no | no | no | yes: no braindump pitch |')
+  assert.equal(rows[4], '| Hazard | route | no | no | no | yes | yes |')
+  assert.equal(rows[6], '| World | engine area | yes | yes | no | yes | yes: no braindump pitch; no decision |')
+  assert.equal(rows[7], '| Devart | dev route | yes | yes | no | no | no |')
+  assert.match(renderReadme(MAP, GAME_MODEL), /\| Feature \| Kind \| Reachable \| Played \| Driven \| Tested \| Needs a pitch \|/)
 })
 
 test('README: a features.json without evidence renders every flag as unknown', () => {
   const readme = renderReadme(BARE, GAME_MODEL)
   const rows = tableRows(readme)
   assert.equal(rows.length, BARE.features.length)
-  for (const r of rows) assert.match(r, /\| unknown \| unknown \| unknown \| unknown \|$/)
+  for (const r of rows) assert.match(r, /\| unknown \| unknown \| unknown \| unknown \| unknown \|$/)
   assert.match(readme, /### Built but unreachable\n\n- unknown:/)
+  assert.match(readme, /### Wired but not played\n\n[^\n]*\n\n- unknown:/)
   assert.match(readme, /## Unnamed features\n\n[^\n]*\n\n- unknown:/)
 })
 
@@ -99,6 +101,8 @@ test('anomalies: unreachable routes, dead ends past the shell gates, unmatched g
   assert.deepEqual(a.unmatched, ['Cards', 'The world'])
   const readme = renderReadme(MAP, GAME_MODEL)
   assert.match(readme, /### Built but unreachable\n\n- Hazard \(`route:hazard`\)\n/)
+  assert.deepEqual(a.unplayed.map((f) => f.id), ['route:rest'], 'hazard is unreachable, so it is not wired-but-unplayed')
+  assert.match(readme, /### Wired but not played\n\n[^\n]*\n\n- Rest \| camp \(`route:rest`\): no map event opens it\n\n### Routes with no way out/)
   assert.match(readme, /## Unnamed features\n\n[^\n]*\n\n- World \(`area:World`\)\n- Devart \(`route:devart`\)\n/)
 })
 
@@ -286,7 +290,7 @@ test('notes: the file-name rule replaces unsafe characters and a collision keeps
 test('notes: frontmatter carries the flags, source, the marker and the group and pitch tags', () => {
   const rest = note(MAP, 'Rest - camp')
   assert.deepEqual(frontmatter(rest), {
-    kind: '"route"', group: '"world"', reachable: '"yes"', driven: '"no"', tested: '"no"', needsPitch: '"yes"',
+    kind: '"route"', group: '"world"', reachable: '"yes"', played: '"no"', driven: '"no"', tested: '"no"', needsPitch: '"yes"',
     source: '"axiomancer-mobile/app/rest/index.tsx"', generated: 'feature-map',
   })
   assert.match(rest, /\ntags:\n {2}- feature-map\/world\n {2}- needs-pitch\n---\n/)
@@ -295,7 +299,7 @@ test('notes: frontmatter carries the flags, source, the marker and the group and
   assert.match(rest, /Generated by `scripts\/feature-map-render\.mjs`/)
   for (const text of Object.values(renderNotes(BARE))) {
     const fm = frontmatter(text)
-    for (const k of ['reachable', 'driven', 'tested', 'needsPitch']) assert.equal(fm[k], '"unknown"')
+    for (const k of ['reachable', 'played', 'driven', 'tested', 'needsPitch']) assert.equal(fm[k], '"unknown"')
     assert.doesNotMatch(text, /needs-pitch/)
   }
 })

@@ -10,6 +10,8 @@ import { render, screen } from '@testing-library/react-native';
 
 import type { EnemyFrameSet } from '@/assets/images/enemies/frames';
 
+import { imageCount, unnamedImages } from '@/test-utils/unnamedImages';
+
 import { EnemyFramePlayer } from '../EnemyFramePlayer';
 import { readReducedMotion } from '../useFramePlayback';
 import { SYNTHETIC_FRAME_KEY, SYNTHETIC_FRAME_SET } from '../syntheticFrameSet';
@@ -34,6 +36,12 @@ afterEach(() => {
 });
 
 describe('readReducedMotion', () => {
+    it('hides every frame and backing from the reader', () => {
+        render(<EnemyFramePlayer artKey={SYNTHETIC_FRAME_KEY} frameSet={SYNTHETIC_FRAME_SET} />);
+        expect(imageCount(screen.UNSAFE_root)).toBeGreaterThan(0);
+        expect(unnamedImages(screen.UNSAFE_root)).toEqual([]);
+    });
+
     it('takes a plain boolean', () => {
         expect(readReducedMotion(true)).toBe(true);
         expect(readReducedMotion(false)).toBe(false);

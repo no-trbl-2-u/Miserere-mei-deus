@@ -117,6 +117,8 @@ export function EnemyFramePlayer({
                     >
                         {backing ? (
                             <Image
+                                accessible={false}
+                                importantForAccessibility="no"
                                 source={backing}
                                 style={StyleSheet.absoluteFillObject}
                                 contentFit="contain"
@@ -127,6 +129,8 @@ export function EnemyFramePlayer({
                             />
                         ) : null}
                         <Image
+                            accessible={false}
+                            importantForAccessibility="no"
                             source={source}
                             style={StyleSheet.absoluteFillObject}
                             contentFit="contain"

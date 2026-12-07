@@ -291,6 +291,28 @@ describe('MapCanvas', () => {
             expect(flat(drawn).opacity).toBe(0.85);
         });
 
+        it('hides every plate and fog layer from the screen reader', () => {
+            const utils = fitted({ ...plate, fadedBackdrop: 2 });
+            const layers = [
+                ...utils.UNSAFE_getAllByProps({ testID: 'map-backdrop-ground' }).slice(0, 1),
+                ...utils.UNSAFE_getAllByProps({ testID: 'map-backdrop' }).slice(0, 1),
+                ...utils.UNSAFE_getAllByProps({ testID: 'map-fog' }).slice(0, 1),
+            ];
+            expect(layers).toHaveLength(3);
+            for (const layer of layers) {
+                expect(layer.props.accessible).toBe(false);
+                expect(layer.props.importantForAccessibility).toBe('no');
+            }
+            const tiles = utils.getAllByTestId('map-fog-drift').flatMap((l) => React.Children.toArray(l.props.children)) as React.ReactElement<{ accessible?: boolean; importantForAccessibility?: string }>[];
+            expect(tiles.length).toBeGreaterThan(0);
+            for (const tile of tiles) {
+                expect(tile.props.accessible).toBe(false);
+                expect(tile.props.importantForAccessibility).toBe('no');
+            }
+            const hard = fitted(plate);
+            expect(hard.UNSAFE_getAllByProps({ testID: 'map-backdrop' })[0]!.props.accessible).toBe(false);
+        });
+
         it('keeps a plate with no faded copy on a solid ground, hard-edged', () => {
             const utils = fitted(plate);
             expect(utils.queryByTestId('map-backdrop-ground')).toBeNull();

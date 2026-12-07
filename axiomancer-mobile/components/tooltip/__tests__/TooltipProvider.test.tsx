@@ -16,6 +16,7 @@ import { Pressable, StyleSheet, Text } from 'react-native';
 
 import { TooltipProvider } from '@/components/tooltip/TooltipProvider';
 import { useTooltip } from '@/hooks/useTooltip';
+import { DISMISS_A11Y } from '@/state/presenters/a11y-labels';
 import { CombatModeProvider } from '@/state/combat-mode';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { createAppStore } from '@/state/store';
@@ -76,6 +77,9 @@ describe('<TooltipProvider>', () => {
         fireEvent.press(screen.getByTestId('anchor'));
         expect(screen.queryByTestId('tap-tooltip')).not.toBeNull();
 
+        const scrim = screen.getByTestId('tap-tooltip-backdrop');
+        expect(scrim.props.accessibilityRole).toBe('button');
+        expect(scrim.props.accessibilityLabel).toBe(DISMISS_A11Y);
         fireEvent.press(screen.getByTestId('tap-tooltip-backdrop'));
         expect(screen.queryByTestId('tap-tooltip')).toBeNull();
     });
