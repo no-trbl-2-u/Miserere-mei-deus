@@ -263,8 +263,7 @@ ambiguity.)
 - **THE LOOP SINCE R11 (T, attended session 2026-10-12, D84–D90).**
   - **Code lands by PR; T merges.** A tick whose diff touches anything
     outside `plan/`, `telemetry/`, `docs/reports/` or `devlog/entries/` opens a `loop:pr` PR
-    onto `main` (D84); at most 5 are open (raised from 3 via /oversight 2026-10-17), after which `/march` reports
-    "waiting on T" (D85); a non-plan PR merges when its adversarial
+    onto `main` (D84); there is no cap on open PRs (T, 2026-12-07; it was D85); a non-plan PR merges when its adversarial
     review is green (D95), with no daily limit (phase RV4, T 2026-10-21):
     the per-PR holds still stop it (kill switch `PR_AUTO_MERGE=off` or
     `no-auto-merge`, a plot or pipeline PR, `review:needs-T`,

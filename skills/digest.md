@@ -36,6 +36,10 @@ its own cadence.
 ## 3. The procedure
 
 1. **Sync:** `git pull --ff-only`.
+   <!-- miserere:local: a digest PR still open is a pass in flight; kept by every sync; docs/nexus-deviations.md § Carried -->
+   Then `node scripts/loop-land.mjs inflight digest`: exit 0 means a
+   `loop/digest-*` PR is open, so tonight's pass is not due; say so and end.
+   <!-- /miserere:local -->
 2. **Gather the pulse:**
 
    ```bash

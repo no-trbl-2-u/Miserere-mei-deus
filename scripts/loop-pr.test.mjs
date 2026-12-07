@@ -16,7 +16,7 @@
 //   node --test scripts/loop-pr.test.mjs
 
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -566,8 +566,8 @@ test('a plot PR carries a size label, size:multi-phase when it splits', () => {
 // --- v2's land step, Miserere's PRs (phase NX1e) ----------------------------
 
 // A scratch repo plays origin; a fake gh records what land asks of GitHub. The PR comes
-// from loop/next-<chunk> with loop:pr, one size, the areas and any review label; an open
-// loop:pr PR counts toward the cap whatever its branch; the claim passes to the PR.
+// from loop/next-<chunk> with loop:pr, one size, the areas and any review label; there
+// is no cap on open PRs; the claim passes to the PR.
 function landRepo() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loop-land-'))
   const origin = path.join(dir, 'origin.git')
@@ -639,6 +639,45 @@ test('land: there is no PR cap: any number of open loop:pr PRs never stops an op
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
   }
+})
+
+// The CLI against a stub `gh` first on PATH that prints a fixed PR list.
+function runLandCli(args, prs) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loop-land-cli-'))
+  try {
+    fs.writeFileSync(path.join(dir, 'gh'), `#!/bin/sh\ncat <<'JSON'\n${JSON.stringify(prs)}\nJSON\n`, { mode: 0o755 })
+    const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts/loop-land.mjs'), ...args], { encoding: 'utf8', env: { ...process.env, PATH: `${dir}${path.delimiter}${process.env.PATH}` } })
+    return { code: r.status, out: r.stdout, err: r.stderr }
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+}
+
+test('CLI inflight <verb>: exit 0 with an open loop/<verb>-* PR, 1 without, 64 for a bad verb', () => {
+  const prs = [{ number: 1, headRefName: 'loop/critique-p4' }, { number: 2, headRefName: 'loop/next-07.1' }]
+  assert.equal(runLandCli(['inflight', 'critique'], prs).code, 0)
+  assert.equal(runLandCli(['inflight', 'expand'], prs).code, 1)
+  assert.equal(runLandCli(['inflight', '../x'], prs).code, 64)
+})
+
+test('CLI count only reports, and the cap command, exit 3 and --over-cap are gone', () => {
+  const many = Array.from({ length: 9 }, (_, i) => ({ number: i + 1, headRefName: `loop/next-9${i}.1`, labels: [{ name: 'loop:pr' }] }))
+  const r = runLandCli(['count'], many)
+  assert.equal(r.code, 0, 'nine open PRs never exit nonzero')
+  assert.match(r.out, /9 open loop:pr PR\(s\).*there is no cap/)
+  assert.equal(runLandCli(['cap'], many).code, 64, 'the cap command is gone: usage')
+  const over = runLandCli(['open', '--verb', 'next', '--slug', '1.1', '--size', 'S', '--area', 'loop', '--over-cap'], many)
+  assert.equal(over.code, 64)
+  assert.match(over.err, /unknown argument --over-cap/)
+})
+
+test('no skill or workflow doc still stops at, or counts toward, a PR cap', () => {
+  const files = [...fs.readdirSync(path.join(ROOT, 'skills')).filter((f) => f.endsWith('.md')).map((f) => `skills/${f}`), ...fs.readdirSync(path.join(ROOT, 'skills/next')).filter((f) => f.endsWith('.md')).map((f) => `skills/next/${f}`), 'AGENTS.md', 'scripts/atlas/hand.js']
+  for (const f of files) {
+    const flat = read(f).replace(/\s+/g, ' ')
+    assert.doesNotMatch(flat, /loop-land\.mjs cap\b|waiting on T: PRs|[Aa]t most 5 (are )?open|5 PRs open\?|outside the cap/, `${f} still names the PR cap`)
+  }
+  assert.match(flatten(read('skills/digest.md')), /loop-land\.mjs inflight digest/, 'digest checks its own open PR')
 })
 
 test('inFlight: an open loop/<verb>-* PR is a pass in flight; another verb or a closed PR is not', () => {
@@ -720,8 +759,9 @@ test('each queue-only verb opens a plan-only PR through loop-land, on loop/<verb
     const flat = flatten(text)
     assert.ok(flat.includes(`loop-land.mjs open --verb ${verb} --slug ${slug} --size S --area loop --review plan-only`), `${file} opens the PR with the verb, slug, size, area and review label`)
     assert.ok(flat.includes(`loop/${verb}-${slug}`), `${file} names its branch loop/${verb}-${slug}`)
-    const block = text.slice(text.indexOf('<!-- miserere:local'), text.indexOf('<!-- /miserere:local -->'))
-    assert.ok(block.length > 0, `${file} wraps its landing block in a miserere:local pair`)
+    const start = text.indexOf('<!-- miserere:local: queue-only verbs land')
+    const block = text.slice(start, text.indexOf('<!-- /miserere:local -->', start))
+    assert.ok(start >= 0 && block.length > 0, `${file} wraps its landing block in a miserere:local pair`)
     assert.match(flatten(block), /loop-land\.mjs open --verb|never a push to `main`/, `${file}'s block is the landing`)
     assert.match(flatten(block), /With no `gh`, land on `main` by a direct push, as before/, `${file} falls back to main when there is no gh (T, 2026-12-06)`)
   }

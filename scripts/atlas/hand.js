@@ -240,10 +240,8 @@ D['d-march']=diagram('d-march',{w:1060,h:560,label:'/march activity',intro:'iter
  {id:'sync',kind:'state',x:80,y:40,w:150,h:62,title:'0 · sync',desc:'main, ff-only',info:'<code>git switch main; git pull --ff-only</code>, load <code>GH_TOKEN</code>. Divergence stops the tick.'},
  {id:'tri',kind:'decision',x:290,y:26,w:150,h:90,title:'issues?',small:1,info:'Unlabeled open issues, or any <code>loop:do</code> (the concierge lane outranks everything).'},
  {id:'triage',kind:'state',x:290,y:170,w:150,h:62,title:'/triage',info:'Classify, label, comment, route; then the report sweep files unfiled reports into CRITIQUE.'},
- {id:'crit',kind:'decision',x:500,y:26,w:150,h:90,title:'critique due?',small:1,info:'Plan-only; never opens a PR, so the cap does not stop it.'},
+ {id:'crit',kind:'decision',x:500,y:26,w:150,h:90,title:'critique due?',small:1,info:'Plan-only; lands as a <code>review:plan-only</code> PR.'},
  {id:'critique',kind:'state',x:500,y:170,w:150,h:62,title:'/critique',info:'Plays the local expo-web build as a first-time player and files findings to <code>plan/CRITIQUE.md</code>.'},
- {id:'cap',kind:'decision',x:710,y:26,w:150,h:90,title:'5 PRs open?',small:1,info:'The PR cap (D85). At the cap the tick reports what is waiting on T and returns.'},
- {id:'wait',kind:'state',x:710,y:170,w:150,h:62,title:'report: waiting on T',small:1,info:'Lists open PRs, plus any 7d+ or stuck ones.'},
  {id:'phase',kind:'decision',x:880,y:200,w:150,h:90,title:'pickable phase?',small:1,info:'An unchecked build-plan row with a brief, its <code>Requires</code> met, not owner-led or attended, not claimed by a PR.'},
  {id:'ship',kind:'state',k2:'gold',x:880,y:350,w:150,h:62,title:'/ship-a-phase',info:'Ships the phase end to end and lands it as a <code>loop:pr</code> PR.'},
  {id:'exp',kind:'decision',x:640,y:330,w:150,h:90,title:'expand due?',small:1,info:'Reads accumulated signals and proposes phase candidates to <code>PHASE_CANDIDATES.md</code>.'},
@@ -251,8 +249,8 @@ D['d-march']=diagram('d-march',{w:1060,h:560,label:'/march activity',intro:'iter
  {id:'iterate',kind:'state',x:380,y:350,w:180,h:62,title:'/iterate',desc:'the default',info:'Audit, find the highest-impact weakness, ship one improvement.'},
  {id:'s1',kind:'end',x:200,y:370,w:22,h:22}
 ],edges:[
- {a:'s0',b:'sync',solid:1},{a:'sync',b:'tri'},{a:'tri',b:'crit',label:'no'},{a:'crit',b:'cap',label:'no'},{a:'cap',b:'phase',label:'no'},{a:'phase',b:'exp',label:'none',bend:-20},{a:'exp',b:'iterate',label:'no'},{a:'iterate',b:'s1',label:'return'},{a:'phase',b:'ship',label:'yes',k:'gold'},
- {a:'tri',b:'triage',label:'yes'},{a:'crit',b:'critique',label:'yes'},{a:'cap',b:'wait',label:'yes'},{a:'exp',b:'expand',label:'yes'}
+ {a:'s0',b:'sync',solid:1},{a:'sync',b:'tri'},{a:'tri',b:'crit',label:'no'},{a:'crit',b:'phase',label:'no'},{a:'phase',b:'exp',label:'none',bend:-20},{a:'exp',b:'iterate',label:'no'},{a:'iterate',b:'s1',label:'return'},{a:'phase',b:'ship',label:'yes',k:'gold'},
+ {a:'tri',b:'triage',label:'yes'},{a:'crit',b:'critique',label:'yes'},{a:'exp',b:'expand',label:'yes'}
 ]},'i-march');
 
 D['d-pr']=diagram('d-pr',{w:1060,h:420,label:'Change pipeline',intro:'review',nodes:[
@@ -261,11 +259,11 @@ D['d-pr']=diagram('d-pr',{w:1060,h:420,label:'Change pipeline',intro:'review',no
  {id:'plotpr',kind:'decision',x:470,y:20,w:160,h:100,title:'plot PR',small:1,info:'Labelled <code>plot</code>, never <code>loop:pr</code> (D93). T approves the phase split by merging it (D101).'},
  {id:'rows',kind:'store',x:690,y:20,w:170,h:100,title:'build plan rows',desc:'plan/ + briefs',info:'Each phase becomes a build-plan row with a brief, and a deadlines Item where it unblocks a T act.'},
  {id:'tick',x:880,y:150,w:160,h:90,title:'loop tick',tech:'/march → /ship-a-phase',desc:'edits, verifies, commits',info:'Runs in GitHub Actions via the Claude Code action.'},
- {id:'lpr',x:640,y:300,w:180,h:90,title:'loop:pr PR',tech:'size:* · area:* · review:*',desc:'ready for review, never draft',info:'At most 5 open (D85). The loop never merges, closes or force-pushes (D86).'},
+ {id:'lpr',x:640,y:300,w:180,h:90,title:'loop:pr PR',tech:'size:* · area:* · review:*',desc:'ready for review, never draft',info:'No cap on open PRs. The loop never merges, closes or force-pushes (D86).'},
  {id:'review',kind:'decision',x:400,y:290,w:170,h:110,title:'adversarial review',small:1,info:'<code>pr-review.yml</code>. Green and complete → the merge job. Pipeline-changing PRs and held PRs wait for T.'},
  {id:'fix',x:640,y:170,w:180,h:70,title:'pr-autofix · pr-resolve',desc:'Haiku, two runs a PR',small:1,info:'Keeps a red <code>loop:pr</code> PR green and mergeable (D87).'},
  {id:'merge',kind:'focus',x:140,y:300,w:200,h:90,title:'merge job',desc:'checks refs/pull/n/merge with check-lessons, check-plan-queues, check-deadlines',info:'A red merged tree gets one branch update from main, then a hold naming the lint.'},
- {id:'main',kind:'store',x:20,y:170,w:120,h:90,title:'main',info:'Plan-only and telemetry commits push main directly.'}
+ {id:'main',kind:'store',x:20,y:170,w:120,h:90,title:'main',info:'Only fix-ci on red main and an attended session at T’s word push main directly.'}
 ],edges:[
  {a:'t',b:'plot'},{a:'plot',b:'plotpr'},{a:'plotpr',b:'rows',label:'T merges',k:'blood'},{a:'rows',b:'tick',label:'pickable'},{a:'tick',b:'lpr'},{a:'lpr',b:'review'},{a:'review',b:'fix',label:'red',bend:20},{a:'fix',b:'lpr',bend:30},{a:'review',b:'merge',label:'green',k:'gold'},{a:'merge',b:'main',k:'gold'}
 ]},'i-pr');
