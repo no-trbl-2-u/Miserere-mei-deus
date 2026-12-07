@@ -288,6 +288,7 @@ Findings filed to plan/CRITIQUE.md Pending.
 Address loop: /iterate will pick the highest-scoring finding.
 EOF
 )"
+# the body ends with a `Retro: clean` line (or what the Retro filed: lesson:<slug>, footgun, needs-t:<slug>)
 node scripts/loop-land.mjs open --verb critique --slug p<N> --size S --area loop --review plan-only \
   --title "critique: pass <N> (<K> findings)" --body-file <body>
 ```

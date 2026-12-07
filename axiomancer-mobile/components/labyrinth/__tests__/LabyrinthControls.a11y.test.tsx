@@ -41,7 +41,7 @@ describe('LabyrinthAccordion a11y', () => {
         fireEvent.press(tree.getByTestId('labyrinth-accordion-toggle'));
         const one = tree.getByTestId('labyrinth-hint-1');
         expect(one.props.accessibilityRole).toBe('button');
-        expect(one.props.accessibilityLabel).toBe(`A nudge. Look at the bench.. 3 ${LABYRINTH_COPY.hintPriceSuffix}`);
+        expect(one.props.accessibilityLabel).toBe(`A nudge. Look at the bench. 3 ${LABYRINTH_COPY.hintPriceSuffix}`);
         expect(one.props.accessibilityState).toEqual({ disabled: false });
         expect(tree.getByTestId('labyrinth-hint-2').props.accessibilityState).toEqual({ disabled: true });
         const settle = tree.getByTestId('labyrinth-settle');

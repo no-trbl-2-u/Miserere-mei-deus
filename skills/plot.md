@@ -348,7 +348,12 @@ with a call unanswered accepts its default.
 ## After merge
 The next `/next` (or `/march` tick) can pick <first chunk> (or why it
 cannot: held, `needs` unmet).
+
+Retro: <clean | lesson:<slug>, footgun, needs-t:<slug>>
 ```
+
+A plot PR closes no chunk, so its body ends with the `Retro:` line;
+`scripts/pr-retro.mjs` fails the PR without it (spec 203).
 
 `## Your calls` sits second, right under `## What you'll see`, so T
 reads what changes and what is asked before any engineering detail

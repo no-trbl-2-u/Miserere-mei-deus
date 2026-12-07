@@ -22,6 +22,10 @@ front matter: those `D?<slug>`s, that test or file, or `none`.
 Settle then retires the spec (file, row, a `spec complete`
 archive line, any `Follow-ups` to `plan/CANDIDATES.md`); with
 no `absorb:` the close is held and `pr-resolve` goes red.
+**The Retro's outcome is a front-matter line on every close:**
+`retro: clean`, or what it filed, `lesson:<slug>`, `footgun`
+(this file names a trap) and `needs-t:<slug>`, comma-separated.
+`plan-check` fails the PR without it (`plan/pending/README.md`).
 <!-- /miserere:local -->
 
 ## 1. Settle at orient (owner only)

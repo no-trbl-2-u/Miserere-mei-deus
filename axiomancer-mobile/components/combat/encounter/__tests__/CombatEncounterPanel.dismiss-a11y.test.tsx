@@ -17,10 +17,13 @@ import { describe, expect, it } from '@jest/globals';
 
 import type { CombatBoardProps } from '@/components/combat/encounter/CombatBoard';
 import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncounterPanel';
-import { DISMISS_A11Y, dismissA11y } from '@/state/presenters/a11y-labels';
+import { DISMISS_A11Y, a11yLines, dismissA11y } from '@/state/presenters/a11y-labels';
 import { MOMENTUM_GLOSS } from '@/state/combat/keywords';
+import { boardGlossView } from '@/state/combat/keywords';
 import {
+    COMBAT_BADGE_COMBO, COMBAT_BADGE_GLOSSARY, COMBAT_BADGE_SIGNATURE,
     COMBAT_CARD_DETAIL_DISMISS_A11Y, COMBAT_PILGRIM_DISMISS_A11Y,
+    boardGlossA11yParts,
     signatureInfoLines, type CombatEffectChipVM, type CombatSignatureVM,
 } from '@/state/presenters/combat-encounter.engine';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
@@ -58,6 +61,7 @@ describe('dismissA11y', () => {
     it('reads what the scrim covers, then the way out, and skips empty parts', () => {
         expect(dismissA11y('TITLE', null, 'Body', undefined, '')).toBe(`TITLE. Body. ${DISMISS_A11Y}`);
         expect(dismissA11y()).toBe(DISMISS_A11Y);
+        expect(a11yLines('A', 'Ends with a stop.', 'B')).toBe('A. Ends with a stop. B');
     });
 });
 
@@ -79,7 +83,7 @@ describe('CombatEncounterPanel dismiss scrims', () => {
             intensity: 3, duration: 2, gloss: 'Takes damage each turn.',
         };
         act(() => { board().onChip?.(chip); });
-        expectScrim('combat-effect-tip', dismissA11y('Burn', 'Takes damage each turn.', 'intensity 3 · 2 turns left'));
+        expectScrim('combat-effect-tip', dismissA11y('AFFLICTION', 'Burn', 'Takes damage each turn.', 'intensity 3 · 2 turns left'));
     });
 
     it('the signature info reads the rune, then dismiss', () => {
@@ -89,14 +93,14 @@ describe('CombatEncounterPanel dismiss scrims', () => {
         };
         act(() => { board().onSignatureInfo?.(sig); });
         const lines = signatureInfoLines(sig);
-        expectScrim('combat-signature-info', dismissA11y(sig.name, lines.lead, sig.description, lines.meta));
+        expectScrim('combat-signature-info', dismissA11y(COMBAT_BADGE_SIGNATURE, sig.name, lines.lead, sig.description, lines.meta));
         expect(screen.getByTestId('combat-signature-info').props.accessibilityLabel).toContain(sig.description);
     });
 
     it('the momentum note reads its words, then dismiss', () => {
         mount();
         act(() => { board().onMomentumInfo?.(); });
-        expectScrim('combat-momentum-info', dismissA11y(MOMENTUM_GLOSS.title, MOMENTUM_GLOSS.def, MOMENTUM_GLOSS.surge, MOMENTUM_GLOSS.meta));
+        expectScrim('combat-momentum-info', dismissA11y(COMBAT_BADGE_COMBO, MOMENTUM_GLOSS.title, MOMENTUM_GLOSS.def, MOMENTUM_GLOSS.surge, MOMENTUM_GLOSS.meta));
     });
 
     it('the board glossary reads its words, then dismiss', () => {
@@ -104,8 +108,19 @@ describe('CombatEncounterPanel dismiss scrims', () => {
         fireEvent.press(screen.getByTestId('combat-conviction'));
         const label = screen.getByTestId('combat-gloss').props.accessibilityLabel as string;
         expectScrim('combat-gloss', label);
-        expect(label.startsWith(`${(screen.getByTestId('combat-gloss-title').props.children as string)}. `)).toBe(true);
+        expect(label.startsWith(`${COMBAT_BADGE_GLOSSARY}. ${(screen.getByTestId('combat-gloss-title').props.children as string)}. `)).toBe(true);
         expect(label.endsWith(`. ${DISMISS_A11Y}`)).toBe(true);
+    });
+
+    it('a multi-term glossary reads each later section\'s title before its definition', () => {
+        mount();
+        const view = boardGlossView(['ghost', 'xdie']);
+        const later = view.sections[1];
+        expect(later.title).toBeTruthy();
+        act(() => { (board().onGloss as (ids: readonly string[]) => void)(['ghost', 'xdie']); });
+        const label = screen.getByTestId('combat-gloss').props.accessibilityLabel as string;
+        expect(label).toBe(dismissA11y(COMBAT_BADGE_GLOSSARY, ...boardGlossA11yParts(view)));
+        expect(label).toContain(`${later.title}. ${later.def}`);
     });
 
     it('the pilgrim sheet steps aside for its own close button', () => {

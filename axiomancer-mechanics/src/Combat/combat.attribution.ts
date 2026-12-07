@@ -9,7 +9,7 @@
 
 import type {
     CombatAttributionRow, CombatEncounterState,
-    CombatSummary, DefeatCause, LandedEffect,
+    CombatSummary, DefeatCause, FinalBlowTier, LandedEffect,
 } from './combat.encounter.types';
 
 /**
@@ -145,7 +145,41 @@ export function buildCombatSummary(state: CombatEncounterState): CombatSummary {
         directDamage,
         bestCard: best?.name ?? '',
         ...(outcome === 'defeat' ? { defeatCause: defeatCauseOf(state) } : {}),
+        ...(state.finalOutcome === 'victory' ? fellingDamageField(state) : {}),
     };
+}
+
+/** The felling hit's damage as a summary field, or nothing when the log holds no hit on the foe. */
+function fellingDamageField(state: CombatEncounterState): { fellingDamage?: number } {
+    const damage = fellingDamageOf(state);
+    return damage === null ? {} : { fellingDamage: damage };
+}
+
+/**
+ * The VITAE the last hit on the foe took off it: the newest log event that
+ * lowered the foe's VITAE (a card's damage, a status tick, a spike's return, a
+ * RIPOSTE counter, a RADIANCE, a MERCY burst), or null when none did.
+ */
+export function fellingDamageOf(state: CombatEncounterState): number | null {
+    for (let i = state.log.length - 1; i >= 0; i--) {
+        const ev = state.log[i];
+        if (ev.kind === 'damage-dealt' && ev.target === 'enemy' && ev.amount > 0) return ev.amount;
+        if (ev.kind === 'dot-tick' && ev.target === 'enemy' && ev.amount > 0) return ev.amount;
+        if ((ev.kind === 'spike-struck' || ev.kind === 'riposte-fired' || ev.kind === 'radiance-struck' || ev.kind === 'mercy-burst') && ev.amount > 0) return ev.amount;
+    }
+    return null;
+}
+
+/** The damage a felling hit must reach for the brutal final-blow line. */
+export const FINAL_BLOW_BRUTAL_FROM = 20;
+/** The damage a felling hit must reach for the quiet line; below it the ironic one. */
+export const FINAL_BLOW_QUIET_FROM = 10;
+
+/** Which of a foe's three `finalBlowLines` a felling hit of `damage` reads: 20 or more brutal, 10 to 19 quiet, under 10 ironic. */
+export function finalBlowTier(damage: number): FinalBlowTier {
+    if (damage >= FINAL_BLOW_BRUTAL_FROM) return 'brutal';
+    if (damage >= FINAL_BLOW_QUIET_FROM) return 'quiet';
+    return 'ironic';
 }
 
 /** VITAE 0 when the player fell; otherwise the fight ran past the round limit with the player standing. */

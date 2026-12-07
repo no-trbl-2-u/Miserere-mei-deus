@@ -62,12 +62,14 @@ import {
     buildCombatViewModel, rewardCardVMs, STANCE_COLORS,
     selectCombatLogHistory, NO_DANGERS_SEEN, signatureInfoLines, COMBAT_LOG_TOGGLE_TEXT, COMBAT_LOG_TOGGLE_A11Y, COMBAT_LOG_CLOSE_A11Y, COMBAT_LOG_BACK_TEXT,
     COMBAT_CARD_DETAIL_DISMISS_A11Y, COMBAT_PILGRIM_DISMISS_A11Y,
+    COMBAT_BADGE_SIGNATURE, COMBAT_BADGE_COMBO, COMBAT_BADGE_GLOSSARY, boardGlossA11yParts,
     type CombatCardVM, type CombatEffectChipVM, type CombatSignatureVM,
 } from '@/state/presenters/combat-encounter.engine';
 import { dismissA11y } from '@/state/presenters/a11y-labels';
 import { cardUpgradeRowsVM } from '@/state/presenters/card-upgrade.engine';
 import { MERCY_CHECK_PROMPT } from '@/state/presenters/mercy-check.copy';
-import { finishLineFor, mercyLineFor, spareSummaryLines } from '@/state/presenters/spare-reward.engine';
+import { defeatLineFor, victoryLineFor } from '@/state/presenters/aftermath-line.engine';
+import { spareSummaryLines } from '@/state/presenters/spare-reward.engine';
 import { offerSpareGearAction } from '@/state/item-reward/relic-sources';
 import { offerCompletedQuestExtrasAction } from '@/state/quest/store-actions';
 import { devSettingsStore } from '@/state/dev/dev-settings';
@@ -801,7 +803,9 @@ export function CombatEncounterPanel({
     const summary = live.finalOutcome ? buildCombatSummary(live) : null;
     const mercyPromptOpen = mercyCheckOpen(live);
     const spareLines = spare ? spareSummaryLines(spare.reward, spare.journalTitle) : undefined;
-    const mercyLine = mercyLineFor(enemy.mercyLines, live.mercyCheck);
+    // The one line the end screen shows (a win: by the mercy check; a loss: the foe's cause).
+    const aftermathLine = summary?.outcome === 'defeat' ? undefined : victoryLineFor(enemy, live.mercyCheck, summary?.fellingDamage);
+    const causeLine = summary?.outcome === 'defeat' ? defeatLineFor(enemy, summary.defeatCause) : undefined;
     // The foe fell (a win, the mercy check settled, not spared): the victory screen's.
     const fell = live.finalOutcome === 'victory' && mercyCheckSettled(live) && live.mercyCheck !== 'spared';
     const showReveal = live.phase === 'reveal';
@@ -1064,7 +1068,7 @@ export function CombatEncounterPanel({
                         testID="combat-effect-tip"
                         onPress={() => setTipEffect(null)}
                         accessibilityRole="button"
-                        accessibilityLabel={dismissA11y(tipEffect.glyph.label, tipEffect.gloss, tipEffect.noBadge ? null : `intensity ${tipEffect.intensity} · ${tipEffect.duration} turns left`)}
+                        accessibilityLabel={dismissA11y(cat.label, tipEffect.glyph.label, tipEffect.gloss, tipEffect.noBadge ? null : `intensity ${tipEffect.intensity} · ${tipEffect.duration} turns left`)}
                     >
                         <View style={[styles.tipPlaque, { borderColor: `${tipEffect.glyph.color}66` }]}>
                             {/* corner brackets */}
@@ -1110,7 +1114,7 @@ export function CombatEncounterPanel({
                     testID="combat-signature-info"
                     onPress={() => setSigInfo(null)}
                     accessibilityRole="button"
-                    accessibilityLabel={dismissA11y(sigInfo.name, sigLines?.lead, sigInfo.description, sigLines?.meta)}
+                    accessibilityLabel={dismissA11y(COMBAT_BADGE_SIGNATURE, sigInfo.name, sigLines?.lead, sigInfo.description, sigLines?.meta)}
                 >
                     <View style={[styles.tipPlaque, { borderColor: `${AXM.sulfur}66` }]}>
                         <View style={[styles.tipCorner, styles.tipCornerTl, { borderColor: AXM.sulfur }]} pointerEvents="none" />
@@ -1132,7 +1136,7 @@ export function CombatEncounterPanel({
                             </Svg>
                             <View style={StyleSheet.absoluteFill}>
                                 <View style={styles.tipBadgeInner}>
-                                    <Text style={[styles.tipBadgeText, { color: AXM.sulfur }]} allowFontScaling={false}>SIGNATURE</Text>
+                                    <Text style={[styles.tipBadgeText, { color: AXM.sulfur }]} allowFontScaling={false}>{COMBAT_BADGE_SIGNATURE}</Text>
                                 </View>
                             </View>
                         </View>
@@ -1147,7 +1151,7 @@ export function CombatEncounterPanel({
                     testID="combat-momentum-info"
                     onPress={() => setMomentumInfoOpen(false)}
                     accessibilityRole="button"
-                    accessibilityLabel={dismissA11y(MOMENTUM_GLOSS.title, MOMENTUM_GLOSS.def, MOMENTUM_GLOSS.surge, MOMENTUM_GLOSS.meta)}
+                    accessibilityLabel={dismissA11y(COMBAT_BADGE_COMBO, MOMENTUM_GLOSS.title, MOMENTUM_GLOSS.def, MOMENTUM_GLOSS.surge, MOMENTUM_GLOSS.meta)}
                 >
                     <View style={[styles.tipPlaque, { borderColor: `${AXM.sulfur}66` }]}>
                         <View style={[styles.tipCorner, styles.tipCornerTl, { borderColor: AXM.sulfur }]} pointerEvents="none" />
@@ -1165,7 +1169,7 @@ export function CombatEncounterPanel({
                             </Svg>
                             <View style={StyleSheet.absoluteFill}>
                                 <View style={styles.tipBadgeInner}>
-                                    <Text style={[styles.tipBadgeText, { color: AXM.sulfur }]} allowFontScaling={false}>COMBO</Text>
+                                    <Text style={[styles.tipBadgeText, { color: AXM.sulfur }]} allowFontScaling={false}>{COMBAT_BADGE_COMBO}</Text>
                                 </View>
                             </View>
                         </View>
@@ -1184,7 +1188,7 @@ export function CombatEncounterPanel({
                         testID="combat-gloss"
                         onPress={() => setGloss(null)}
                         accessibilityRole="button"
-                        accessibilityLabel={dismissA11y(view.title, ...view.sections.map((s) => (s.more ? `${s.def} ${s.more}` : s.def)), view.live)}
+                        accessibilityLabel={dismissA11y(COMBAT_BADGE_GLOSSARY, ...boardGlossA11yParts(view))}
                     >
                         <View style={[styles.tipPlaque, { borderColor: `${AXM.sulfur}66` }]}>
                             <View style={[styles.tipCorner, styles.tipCornerTl, { borderColor: AXM.sulfur }]} pointerEvents="none" />
@@ -1206,7 +1210,7 @@ export function CombatEncounterPanel({
                                 </Svg>
                                 <View style={StyleSheet.absoluteFill}>
                                     <View style={styles.tipBadgeInner}>
-                                        <Text style={[styles.tipBadgeText, { color: AXM.sulfur }]} allowFontScaling={false}>GLOSSARY</Text>
+                                        <Text style={[styles.tipBadgeText, { color: AXM.sulfur }]} allowFontScaling={false}>{COMBAT_BADGE_GLOSSARY}</Text>
                                     </View>
                                 </View>
                             </View>
@@ -1334,7 +1338,7 @@ export function CombatEncounterPanel({
                     arena={ARENA_PLATES_SHOWN ? arenaBackdropFor(region, nodeArenaFor(region, nodeId)) : null}
                     foeArt={getEncounterEnemyArt(vm.enemy.artKey, vm.enemy.artNonce)}
                     foeName={vm.enemy.name}
-                    finishLine={finishLineFor(enemy.mercyLines)}
+                    line={aftermathLine}
                     offers={rewardsClaimed ? [] : rewardCardVMs(rewardOffers, live.player.baseStats)}
                     onPick={onRewardPick}
                     upgradeRows={rewardUpgradeRows}
@@ -1345,7 +1349,7 @@ export function CombatEncounterPanel({
 
             {/* The summary: a defeat, or a spared foe's mercy ending. */}
             {summary && mercyCheckSettled(live) && !fell && (
-                <CombatSummaryModal summary={summary} shillings={fightPaid?.shillings ?? 0} spareLines={spareLines} mercyLine={mercyLine} onClose={handleExit} />
+                <CombatSummaryModal summary={summary} shillings={fightPaid?.shillings ?? 0} spareLines={spareLines} mercyLine={live.mercyCheck === 'spared' ? aftermathLine : undefined} causeLine={causeLine} onClose={handleExit} />
             )}
 
             {/* drag ghost — persistently mounted after the first drag; dragShown

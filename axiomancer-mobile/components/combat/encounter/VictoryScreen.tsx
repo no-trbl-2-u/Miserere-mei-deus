@@ -5,10 +5,12 @@
  * at the left, the purse at the right, over the node's arena plate fading into
  * the ground, the fallen foe standing in it upright and greyed: its own art,
  * desaturated and dimmed, never rotated or animated away), the engine's
- * headline in the title face and gold, the paid line, the level panel
+ * headline in the title face and gold, the paid line, the foe's one aftermath
+ * line (fading in; a tap anywhere shows it at once), the level panel
  * (`VictoryLevelPanel`) and the card offer (`CombatRewardsOverlay` on the
  * ground, its buttons on the brass plate). A win with no offer (an elite's
- * relic took its place) shows CONTINUE on the brass plate where the offer sits.
+ * relic took its place) shows CONTINUE on the brass plate pinned to the
+ * screen's bottom, where the defeat screen's sits.
  *
  * Pure presentation: what the fight paid is FE1a's `FightPaid`, read through
  * `selectFightEndVM`; the words live in `fight-end.copy.ts`. Taking or refusing
@@ -16,9 +18,11 @@
  */
 
 import React, { useMemo } from 'react';
-import { Platform, StyleSheet, Text, View } from 'react-native';
+import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
+import { AftermathLine, useAftermathReveal, type AftermathReveal } from '@/components/combat/encounter/AftermathLine';
+import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL } from '@/components/combat/encounter/pinned-continue';
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
 import { VictoryLevelPanel } from '@/components/combat/encounter/VictoryLevelPanel';
 import { BrassButton } from '@/components/experience/BrassButton';
@@ -47,8 +51,8 @@ export interface VictoryScreenProps {
     /** The fallen foe's own art. */
     foeArt: number;
     foeName: string;
-    /** The felled foe's finish line, when it has one. */
-    finishLine?: string;
+    /** The foe's one aftermath line (`victoryLineFor`), when it has one. */
+    line?: string;
     /** The card offer; empty shows CONTINUE in its place. */
     offers: CombatCardVM[];
     onPick: (cardId: string | null) => void;
@@ -60,10 +64,10 @@ export interface VictoryScreenProps {
     settled?: boolean;
 }
 
-/** The top of the screen: the band, the headline, the paid line and the level panel. */
-function VictoryHeader({ headline, paid, chapter, purse, arena, foeArt, foeName, finishLine, settled }: Pick<
-    VictoryScreenProps, 'headline' | 'paid' | 'chapter' | 'purse' | 'arena' | 'foeArt' | 'foeName' | 'finishLine' | 'settled'
->) {
+/** The top of the screen: the band, the headline, the paid line, the aftermath line and the level panel. */
+function VictoryHeader({ headline, paid, chapter, purse, arena, foeArt, foeName, line, settled, reveal }: Pick<
+    VictoryScreenProps, 'headline' | 'paid' | 'chapter' | 'purse' | 'arena' | 'foeArt' | 'foeName' | 'line' | 'settled'
+> & { reveal: AftermathReveal }) {
     const styles = useStyles();
     const AXM = usePalette();
     const vm = useMemo(() => selectFightEndVM(paid), [paid]);
@@ -103,7 +107,7 @@ function VictoryHeader({ headline, paid, chapter, purse, arena, foeArt, foeName,
             <View style={styles.words}>
                 <Text style={styles.headline} accessibilityRole="header" testID="combat-victory-headline">{headline}</Text>
                 <Text style={styles.paid} testID="combat-victory-paid">{vm.paidLine}</Text>
-                {finishLine ? <Text style={styles.finish} testID="combat-victory-finish-line">{finishLine}</Text> : null}
+                {line ? <AftermathLine text={line} reveal={reveal} testID="combat-victory-line" /> : null}
                 <VictoryLevelPanel vm={vm} settled={settled} />
             </View>
         </View>
@@ -114,23 +118,32 @@ export function VictoryScreen(props: VictoryScreenProps) {
     const styles = useStyles();
     const AXM = usePalette();
     const { offers, onPick, upgradeRows, onUpgrade, onContinue } = props;
-    const header = <VictoryHeader {...props} />;
+    const reveal = useAftermathReveal(props.settled);
+    const header = <VictoryHeader {...props} reveal={reveal} />;
     if (offers.length > 0) {
         return (
-            <CombatRewardsOverlay
-                ground
-                header={header}
-                offers={offers}
-                onPick={onPick}
-                upgradeRows={upgradeRows}
-                onUpgrade={onUpgrade}
-            />
+            <View style={styles.fill} testID="combat-victory-screen" {...reveal.tapProps}>
+                <CombatRewardsOverlay
+                    ground
+                    header={header}
+                    offers={offers}
+                    onPick={onPick}
+                    upgradeRows={upgradeRows}
+                    onUpgrade={onUpgrade}
+                />
+            </View>
         );
     }
     return (
-        <View style={[styles.root, { backgroundColor: AXM.deepBg }]} testID="combat-victory-screen">
-            {header}
-            <View style={styles.continueRow}>
+        <View style={[styles.root, { backgroundColor: AXM.deepBg }]} testID="combat-victory-screen" {...reveal.tapProps}>
+            <ScrollView
+                style={styles.scroll}
+                contentContainerStyle={styles.scrollContent}
+                testID="combat-victory-scroll"
+            >
+                {header}
+            </ScrollView>
+            <View style={styles.continueRow} testID="combat-victory-continue-row">
                 <BrassButton
                     label={FIGHT_END_CONTINUE_LABEL}
                     align="center"
@@ -144,7 +157,10 @@ export function VictoryScreen(props: VictoryScreenProps) {
 }
 
 const useStyles = makeStyles((AXM) => ({
+    fill: { ...StyleSheet.absoluteFillObject, zIndex: 60 },
     root: { ...StyleSheet.absoluteFillObject, zIndex: 60, alignItems: 'center' },
+    scroll: PINNED_CONTINUE_SCROLL,
+    scrollContent: { alignItems: 'center', paddingBottom: 12 },
     header: { width: '100%', alignItems: 'center' },
     band: { width: '100%', height: 250, overflow: 'hidden', alignItems: 'center', justifyContent: 'flex-end' },
     arena: { ...StyleSheet.absoluteFillObject, opacity: 0.55 },
@@ -168,7 +184,6 @@ const useStyles = makeStyles((AXM) => ({
     foeArt: { width: '100%', height: '100%' },
     foeWash: { ...StyleSheet.absoluteFillObject, backgroundColor: AXM.ash, opacity: 0.35 },
     words: { width: '100%', maxWidth: 420, paddingHorizontal: 16, alignItems: 'center', gap: 8 },
-    finish: { fontStyle: 'italic', fontSize: 14, color: AXM.parchment, textAlign: 'center', marginTop: 6, paddingHorizontal: 16 },
     headline: {
         fontFamily: TYPE_ROLES.title.fontFamily,
         fontSize: 26,
@@ -177,6 +192,6 @@ const useStyles = makeStyles((AXM) => ({
         textAlign: 'center',
     },
     paid: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 15, color: AXM.sulfur, textAlign: 'center', marginBottom: 4 },
-    continueRow: { width: '100%', maxWidth: 420, paddingHorizontal: 16, marginTop: 22 },
-    continue: { alignSelf: 'stretch' },
+    continueRow: PINNED_CONTINUE_ROW,
+    continue: { alignSelf: 'stretch', width: '100%', maxWidth: 420 },
 }));

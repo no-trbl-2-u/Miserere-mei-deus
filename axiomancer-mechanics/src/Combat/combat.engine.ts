@@ -2240,7 +2240,7 @@ export {
 
 // ── Summary ──────────────────────────────────────────────────────────────────
 
-export { buildCombatSummary } from './combat.attribution';
+export { buildCombatSummary, finalBlowTier } from './combat.attribution';
 
 // ── Convenience selectors for the presenter ──────────────────────────────────
 

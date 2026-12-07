@@ -342,6 +342,7 @@ git push -u origin loop/iterate-<slug>
 gh pr create --repo "$GH_REPO" --base main --head loop/iterate-<slug> \
   --label loop:pr --label "size:<S|M|L>" --label "area:<area>" \
   --title "<category>: <subject> (AUDIT <id>)" --body-file "$body"
+# the body ends with a `Retro: clean` line (or what the Retro filed)
 # area:* from the files touched; add --label review:rules-change when the
 # fix changes a card, rule, price or tuning value (skills/march.md §3)
 ```

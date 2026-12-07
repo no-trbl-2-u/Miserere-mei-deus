@@ -259,6 +259,7 @@ Source signals: <brief — audit / critique / triage / spec / design / data / co
 Posture: bold. Promotion gated by /oversight.
 EOF
 )"
+# the body ends with a `Retro: clean` line (or what the Retro filed: lesson:<slug>, footgun, needs-t:<slug>)
 node scripts/loop-land.mjs open --verb expand --slug p<N> --size S --area loop --review plan-only \
   --title "expand: pass <N> (<K> candidates)" --body-file <body>
 ```
