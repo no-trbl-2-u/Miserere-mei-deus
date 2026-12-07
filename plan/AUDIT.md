@@ -58,6 +58,13 @@
 
 ## Pending
 
+### [ ] [process] `TooltipProvider.tsx:249`: The scrim is last in the JSX but has `zIndex: -1`; React Native reorders z-indexed siblings on iOS… (PR #1879 review, 2026-12-07)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1879 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1879#issuecomment-7470737574). `axiomancer-mobile/components/tooltip/TooltipProvider.tsx:249`: [control] The scrim is last in the JSX but has `zIndex: -1`; React Native reorders z-indexed siblings on iOS and Android, so a screen reader may still reach Dismiss first. The new test checks only JSX order and `zIndex < 0`. Plausible, not run on a device.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `retro-report.mjs:57`: The report reads each pending close from the commit that first added it, so a `retro:` line added… (PR #1870 review, 2026-12-07)
 - category: process
 - impact: 5
