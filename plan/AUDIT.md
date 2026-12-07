@@ -58,7 +58,7 @@
 
 ## Pending
 
-### [ ] [finding] `combat.attribution.ts:162`: The new doc says a tick logs the whole hit, overkill included, but ticks are logged clamped to the… (PR #1880 review, 2026-12-07)
+### [x] [finding] `combat.attribution.ts:162`: The new doc says a tick logs the whole hit, overkill included, but ticks are logged clamped to the… (PR #1880 review, 2026-12-07)
 - category: finding
 - impact: 5
 - ease: 5
