@@ -1222,6 +1222,14 @@ test('every closing path names where the Retro outcome is recorded', () => {
   assert.match(flat('skills/pilot.md'), /each worker's close carries `retro:`/)
 })
 
+test('review-fix is not among the PRs whose body carries the Retro: line', () => {
+  const flat = read('skills/march.lanes.md').replace(/\s+/g, ' ')
+  const note = flat.slice(flat.indexOf('The `Retro:` line is for a PR'), flat.indexOf('pending file instead'))
+  assert.ok(note.length > 0, 'the PR-body Retro note is present')
+  assert.doesNotMatch(note, /\(iterate, critique, review-fix\)/, 'review-fix cannot edit a PR body')
+  assert.match(note, /review-fix cannot edit a PR body, so its commit-body line is a note/)
+})
+
 // --- the visual re-stamp (phase VE1c, A7) -------------------------------------
 
 const restamp = read(`${WF}/_visual-restamp.yml`)
