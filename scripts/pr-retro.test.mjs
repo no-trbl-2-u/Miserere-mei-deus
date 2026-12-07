@@ -12,7 +12,7 @@ import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-import { RETRO_FROM } from './plan/retro-local.mjs'
+import { RETRO_FROM, slugErrors } from './plan/retro-local.mjs'
 import { PIPELINE_PATHS } from './pr-policy.mjs'
 import { closesChunk, decideRetro, retroLine } from './pr-retro.mjs'
 
@@ -165,4 +165,25 @@ test('--body-file exits by the line, and no arguments is a usage error', () => {
     fs.rmSync(f, { force: true })
   }
   assert.equal(spawnSync('node', [path.join(ROOT, 'scripts/pr-retro.mjs')]).status, 2)
+})
+
+test('slugErrors treats a slug as text, so a regex character neither throws nor matches another row', () => {
+  const read = () => '- **abc** · a row\n'
+  assert.deepEqual(slugErrors(['lesson:('], read), ['lesson:( is not in plan/lessons.md'])
+  assert.deepEqual(slugErrors(['needs-t:a.c'], read), ['needs-t:a.c is not in plan/NEEDS_T.md'], 'a dot is not a wildcard')
+})
+
+test('--body-file with a malformed slug reports the grammar, never a RegExp stack', () => {
+  const f = path.join(os.tmpdir(), `pr-retro-slug-${process.pid}.md`)
+  try {
+    for (const slug of ['(', 'a[b', '*', 'x.y']) {
+      fs.writeFileSync(f, `## Summary\n\nRetro: lesson:${slug}\n`)
+      const r = spawnSync('node', [path.join(ROOT, 'scripts/pr-retro.mjs'), '--body-file', f], { encoding: 'utf8' })
+      assert.equal(r.status, 1, slug)
+      assert.doesNotMatch(r.stdout + r.stderr, /SyntaxError|Invalid regular expression|at new RegExp/, slug)
+      assert.match(r.stdout + r.stderr, /not clean, lesson:<slug>/, slug)
+    }
+  } finally {
+    fs.rmSync(f, { force: true })
+  }
 })
