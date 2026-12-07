@@ -22,7 +22,7 @@ import { Platform, ScrollView, StyleSheet, Text, View } from 'react-native';
 import Svg, { Defs, LinearGradient, Rect, Stop } from 'react-native-svg';
 
 import { AftermathLine, useAftermathReveal, type AftermathReveal } from '@/components/combat/encounter/AftermathLine';
-import { PINNED_CONTINUE_RESERVE, PINNED_CONTINUE_ROW } from '@/components/combat/encounter/pinned-continue';
+import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL } from '@/components/combat/encounter/pinned-continue';
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
 import { VictoryLevelPanel } from '@/components/combat/encounter/VictoryLevelPanel';
 import { BrassButton } from '@/components/experience/BrassButton';
@@ -159,8 +159,8 @@ export function VictoryScreen(props: VictoryScreenProps) {
 const useStyles = makeStyles((AXM) => ({
     fill: { ...StyleSheet.absoluteFillObject, zIndex: 60 },
     root: { ...StyleSheet.absoluteFillObject, zIndex: 60, alignItems: 'center' },
-    scroll: { flex: 1, width: '100%' },
-    scrollContent: { alignItems: 'center', paddingBottom: PINNED_CONTINUE_RESERVE },
+    scroll: PINNED_CONTINUE_SCROLL,
+    scrollContent: { alignItems: 'center', paddingBottom: 12 },
     header: { width: '100%', alignItems: 'center' },
     band: { width: '100%', height: 250, overflow: 'hidden', alignItems: 'center', justifyContent: 'flex-end' },
     arena: { ...StyleSheet.absoluteFillObject, opacity: 0.55 },

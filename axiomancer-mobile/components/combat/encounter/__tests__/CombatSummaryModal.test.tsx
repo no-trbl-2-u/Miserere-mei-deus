@@ -13,7 +13,7 @@ import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 import type { CombatSummary } from '@mechanics';
 import { DEFEAT_CAUSE_LINES } from '@/components/combat/encounter/combat-summary.copy';
-import { PINNED_CONTINUE_BOTTOM, PINNED_CONTINUE_ROW } from '@/components/combat/encounter/pinned-continue';
+import { PINNED_CONTINUE_BOTTOM, PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL } from '@/components/combat/encounter/pinned-continue';
 import { AFTERMATH_FADE } from '@/state/presenters/aftermath-line.engine';
 import { VictoryScreen } from '@/components/combat/encounter/VictoryScreen';
 import { fightPaidFrom } from '@/state/presenters/fight-end.engine';
@@ -236,8 +236,9 @@ describe('the aftermath line (177 NV1y)', () => {
         show(MERCY, { mercyLine: 'A long line. '.repeat(40), spareLines: [{ key: 'reward', label: 'Found:', value: 'a phial' }] });
         const mercy = flat(screen.getByTestId('combat-summary-continue-row').props.style);
         expect(mercy).toEqual(defeat);
-        expect(defeat).toMatchObject({ position: 'absolute', bottom: PINNED_CONTINUE_BOTTOM, left: 0, right: 0 });
+        expect(defeat).toMatchObject({ width: '100%', paddingBottom: PINNED_CONTINUE_BOTTOM });
         expect(defeat).toEqual(expect.objectContaining({ ...PINNED_CONTINUE_ROW }));
+        expect(flat(screen.getByTestId('combat-summary-scroll').props.style)).toMatchObject({ ...PINNED_CONTINUE_SCROLL });
         expect(screen.getByTestId('combat-summary-scroll').findAll((n: { props: { testID?: string } }) => n.props.testID === 'combat-summary-close')).toHaveLength(0);
     });
 

@@ -10,7 +10,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { cardLibrary, getCardById, upgradeLimit } from '@mechanics';
 
-import { PINNED_CONTINUE_BOTTOM, PINNED_CONTINUE_ROW } from '@/components/combat/encounter/pinned-continue';
+import { PINNED_CONTINUE_BOTTOM, PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL } from '@/components/combat/encounter/pinned-continue';
 import { AFTERMATH_FADE } from '@/state/presenters/aftermath-line.engine';
 import { VictoryScreen, type VictoryScreenProps } from '@/components/combat/encounter/VictoryScreen';
 import { BrassButton } from '@/components/experience/BrassButton';
@@ -206,13 +206,14 @@ describe('CONTINUE', () => {
         mount({ offers: [], line: 'A long line. '.repeat(40) });
         const long = flat(screen.getByTestId('combat-victory-continue-row').props.style);
         expect(short).toEqual(long);
-        expect(short).toMatchObject({ position: 'absolute', bottom: PINNED_CONTINUE_BOTTOM, left: 0, right: 0 });
+        expect(short).toMatchObject({ width: '100%', paddingBottom: PINNED_CONTINUE_BOTTOM });
         expect(short).toEqual(expect.objectContaining({ ...PINNED_CONTINUE_ROW }));
     });
 
     it('sits outside the scrolling content, so a long line scrolls and the plate stays', () => {
         mount({ offers: [], line: 'A long line. '.repeat(40) });
         const scroll = screen.getByTestId('combat-victory-scroll');
+        expect(flat(scroll.props.style)).toMatchObject({ ...PINNED_CONTINUE_SCROLL });
         expect(scroll.findAll((n: { props: { testID?: string } }) => n.props.testID === 'combat-victory-continue')).toHaveLength(0);
     });
 });

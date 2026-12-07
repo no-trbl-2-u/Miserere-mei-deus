@@ -10,7 +10,7 @@ import React from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 import type { CombatSummary } from '@mechanics';
 import { AftermathLine, useAftermathReveal } from '@/components/combat/encounter/AftermathLine';
-import { PINNED_CONTINUE_RESERVE, PINNED_CONTINUE_ROW } from '@/components/combat/encounter/pinned-continue';
+import { PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL } from '@/components/combat/encounter/pinned-continue';
 import { DEFEAT_CONTINUE_LABEL, defeatCauseLine, summaryShillingsLabel, summaryShillingsValue } from '@/components/combat/encounter/combat-summary.copy';
 import type { SpareSummaryLine } from '@/state/presenters/spare-reward.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
@@ -161,8 +161,8 @@ const useStyles = makeStyles((AXM) => ({
 
     // The house look: the screen's dark ground, no panel, the brass plate.
     houseBackdrop: { backgroundColor: AXM.deepBg, padding: 0, alignItems: 'stretch', justifyContent: 'flex-start' },
-    houseScroll: { flex: 1 },
-    houseScrollContent: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: 20, paddingBottom: PINNED_CONTINUE_RESERVE },
+    houseScroll: PINNED_CONTINUE_SCROLL,
+    houseScrollContent: { flexGrow: 1, alignItems: 'center', justifyContent: 'center', padding: 20 },
     housePanel: { width: '100%', maxWidth: 420, padding: 16 },
     cause: { marginTop: -4, marginBottom: 10 },
     pinnedRow: PINNED_CONTINUE_ROW,
