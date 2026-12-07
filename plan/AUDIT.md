@@ -65,12 +65,13 @@
 - detail: MED from the `pass` verdict on #1880 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1880#issuecomment-7471241021). `axiomancer-mechanics/src/Combat/combat.attribution.ts:162`: [a1:logic] The new doc says a tick logs the whole hit, overkill included, but ticks are logged clamped to the HP that left the bar (`effects.ts` processDamageOverTime, and the storm and elemental ticks in `combat.card-program.ts`). The `CombatSummary.fellingDamage` doc points here and inherits it.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [process] `TooltipProvider.tsx:249`: The scrim is last in the JSX but has `zIndex: -1`; React Native reorders z-indexed siblings on iOS… (PR #1879 review, 2026-12-07)
+### [x] [process] `TooltipProvider.tsx:249`: The scrim is last in the JSX but has `zIndex: -1`; React Native reorders z-indexed siblings on iOS… (PR #1879 review, 2026-12-07)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1879 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1879#issuecomment-7470737574). `axiomancer-mobile/components/tooltip/TooltipProvider.tsx:249`: [control] The scrim is last in the JSX but has `zIndex: -1`; React Native reorders z-indexed siblings on iOS and Android, so a screen reader may still reach Dismiss first. The new test checks only JSX order and `zIndex < 0`. Plausible, not run on a device.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- resolved: 2026-12-07, not reproduced on `main` (fixed by 19ecedb6f and 025881382: the scrim sits first in the JSX, the gloss label joins each section title, `fellingDamageOf` reads `riposte-fired`)
 
 ### [x] [process] `retro-report.mjs:57`: The report reads each pending close from the commit that first added it, so a `retro:` line added… (PR #1870 review, 2026-12-07)
 - category: process
@@ -86,12 +87,13 @@
 - detail: MED from the `pass` verdict on #1870 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1870#issuecomment-7468359752). `scripts/plan/retro-local.test.mjs:139`: [tests] No test shows plan-check fails a late close with no `retro:`; `runCheck` is only run on the clean tree, so removing the `view.problems` wiring would still pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `combat.attribution.ts:166`: `fellingDamageOf` skips `riposte-fired`, which can fell the foe; the walk then returns an older hit… (PR #1874 review, 2026-12-07)
+### [x] [finding] `combat.attribution.ts:166`: `fellingDamageOf` skips `riposte-fired`, which can fell the foe; the walk then returns an older hit… (PR #1874 review, 2026-12-07)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1874 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1874#issuecomment-7469535015). `axiomancer-mechanics/src/Combat/combat.attribution.ts:166`: [a5:logic][a5:seams][control] `fellingDamageOf` skips `riposte-fired`, which can fell the foe; the walk then returns an older hit or null and `victoryLineFor` plays the wrong tier (ironic on null).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- resolved: 2026-12-07, not reproduced on `main` (fixed by 19ecedb6f and 025881382: the scrim sits first in the JSX, the gloss label joins each section title, `fellingDamageOf` reads `riposte-fired`)
 
 ### [ ] [tests] `playtest-guides.test.mjs:371`: The changed test is `could-not-fail`: it only builds an orphan fixture and passes at the merge base. (PR #1874 review, 2026-12-07)
 - category: tests
@@ -107,19 +109,21 @@
 - detail: MED from the `pass` verdict on #1871 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1871#issuecomment-7468623744). `axiomancer-mobile/components/combat/encounter/__tests__/CombatRewardsOverlay.test.tsx:243`: [tests] The "two plate buttons" test passes on the merge base (could-not-fail): the plate labels already existed and only the test changed. It is the only test the "Plate buttons" acceptance line names. It is a regression guard, not a test of this change.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `TooltipProvider.tsx:242`: Backdrop keeps `accessible={false}` while gaining a button role and `Dismiss` label, so it is not a… (PR #1868 review, 2026-12-07)
+### [x] [finding] `TooltipProvider.tsx:242`: Backdrop keeps `accessible={false}` while gaining a button role and `Dismiss` label, so it is not a… (PR #1868 review, 2026-12-07)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1868 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1868#issuecomment-7467949462). `axiomancer-mobile/components/tooltip/TooltipProvider.tsx:242`: [a1:logic] Backdrop keeps `accessible={false}` while gaining a button role and `Dismiss` label, so it is not a focus stop and the label is never read; the test only reads props.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- resolved: 2026-12-07, not reproduced on `main` (fixed by 19ecedb6f and 025881382: the scrim sits first in the JSX, the gloss label joins each section title, `fellingDamageOf` reads `riposte-fired`)
 
-### [ ] [finding] `CombatEncounterPanel.tsx:1187`: Gloss scrim label joins `def`/`more` but drops `s.title`, which the plaque prints for every section… (PR #1868 review, 2026-12-07)
+### [x] [finding] `CombatEncounterPanel.tsx:1187`: Gloss scrim label joins `def`/`more` but drops `s.title`, which the plaque prints for every section… (PR #1868 review, 2026-12-07)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1868 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1868#issuecomment-7467949462). `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:1187`: [a4:logic][a4:seams] Gloss scrim label joins `def`/`more` but drops `s.title`, which the plaque prints for every section after the first; the second and later terms are read unnamed.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- resolved: 2026-12-07, not reproduced on `main` (fixed by 19ecedb6f and 025881382: the scrim sits first in the JSX, the gloss label joins each section title, `fellingDamageOf` reads `riposte-fired`)
 
 ### [ ] [tests] `CombatRewardsOverlay.test.tsx:233`: "the two plate buttons are buttons that carry a name" passes at the merge base (could-not-fail); PR… (PR #1868 review, 2026-12-07)
 - category: tests
