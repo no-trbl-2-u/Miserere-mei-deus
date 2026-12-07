@@ -71,6 +71,8 @@ export function FinalePanel({ vm, onFight, onSpeakName }: FinalePanelProps) {
                                 onPress={speak}
                                 style={styles.speakButton}
                                 testID="labyrinth-name-speak"
+                                accessibilityRole="button"
+                                accessibilityLabel={LABYRINTH_COPY.finaleNameSpeak}
                             >
                                 <Text style={styles.speakText}>{LABYRINTH_COPY.finaleNameSpeak}</Text>
                             </Pressable>
@@ -79,7 +81,13 @@ export function FinalePanel({ vm, onFight, onSpeakName }: FinalePanelProps) {
                 </View>
             )}
 
-            <Pressable onPress={onFight} style={styles.fightButton} testID="labyrinth-finale-fight">
+            <Pressable
+                onPress={onFight}
+                style={styles.fightButton}
+                testID="labyrinth-finale-fight"
+                accessibilityRole="button"
+                accessibilityLabel={vm.fightLabel}
+            >
                 <Text style={styles.fightText}>{vm.fightLabel}</Text>
             </Pressable>
         </View>

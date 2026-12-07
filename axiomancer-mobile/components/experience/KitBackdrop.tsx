@@ -107,7 +107,7 @@ export function unstretchedInset(piece: KitPiece, scale?: number): { top: number
 
 /** One piece stretched to whatever box `style` gives it. */
 export function KitImage({ piece, style }: { piece: KitPiece; style?: StyleProp<ViewStyle> }) {
-    return <Image source={KIT[piece].source} style={style as never} contentFit="fill" transition={0} />;
+    return <Image accessible={false} importantForAccessibility="no" source={KIT[piece].source} style={style as never} contentFit="fill" transition={0} />;
 }
 
 /** Where a slice's strip of the image sits inside its cell, along one axis. */
@@ -138,6 +138,8 @@ export function KitBackdrop({ piece, scale }: { piece: KitPiece; scale?: number 
                         return (
                             <View key={col} style={[styles.cell, widths[col] === undefined ? styles.grow : { width: widths[col] }]}>
                                 <Image
+                                    accessible={false}
+                                    importantForAccessibility="no"
                                     source={source}
                                     contentFit="fill"
                                     transition={0}

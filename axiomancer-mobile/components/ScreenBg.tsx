@@ -43,6 +43,8 @@ export function ScreenBg({ children, scrollable = true, art, regionPlate }: Scre
             ones that survived a critique pass. */}
         {plate != null && (
           <Image
+            accessible={false}
+            importantForAccessibility="no"
             source={plate}
             style={styles.plate}
             contentFit="cover"

@@ -117,6 +117,9 @@ export default function CharacterSelectScreen() {
                 testID={`character-select-square-${sq.characterId}`}
             >
                 <Image
+                    accessible={false}
+                    importantForAccessibility="no"
+                    accessibilityElementsHidden
                     source={getPlayerPortrait(sq.portraitKey).source}
                     style={styles.squareImage}
                     contentFit="cover"
