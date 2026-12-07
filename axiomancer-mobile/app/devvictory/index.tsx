@@ -9,6 +9,7 @@
  *
  * Route: /devvictory (no level: XP +40, "30 XP to level 2").
  * `?levelled=1`: the level-up (XP +70, "LEVEL 2").
+ * `?line=1`: the foe's aftermath line, a test-only one shown fully (`?line=long` a long one).
  */
 
 import React from 'react';
@@ -32,11 +33,15 @@ const OFFER_IDS = ['grey-strike', 'grey-ward', 'grey-word'];
 /** The engine's own headline for a foe that falls (`buildCombatSummary`). */
 const HEADLINE = 'Victory — the enemy falls';
 
+/** Test-only aftermath lines: no foe authors one for the Quay-Crab, and none ships from here. */
+const TEST_LINE = 'TEST LINE. The claw comes apart in the mud, and the mud takes the rest. Under the quay the water goes on as before.';
+const LONG_TEST_LINE = Array.from({ length: 6 }, () => TEST_LINE).join(' ');
+
 const LEVELLED = fightPaidFrom({ experience: 0, level: 1 }, { experience: 70, level: 2 }, WAGE);
 const PLAIN = fightPaidFrom({ experience: 0, level: 1 }, { experience: 40, level: 1 }, WAGE);
 
 export default function DevVictoryPreview() {
-    const params = useLocalSearchParams<{ levelled?: string }>();
+    const params = useLocalSearchParams<{ levelled?: string; line?: string }>();
     const router = useRouter();
     if (!isDevToolsEnabled()) return <View style={styles.root} testID="devvictory-disabled" />;
     const leave = () => router.back();
@@ -50,7 +55,8 @@ export default function DevVictoryPreview() {
                 arena={ARENA_PLATES_SHOWN ? arenaBackdropFor(REGION) : null}
                 foeArt={getEncounterEnemyArt(FOE.portraitAsset ?? FOE.id)}
                 foeName={FOE.name}
-                offers={rewardCardVMs(OFFER_IDS)}
+                line={params.line === 'long' ? LONG_TEST_LINE : params.line === '1' ? TEST_LINE : undefined}
+                offers={params.line === 'long' || params.line === '1' ? [] : rewardCardVMs(OFFER_IDS)}
                 onPick={leave}
                 onContinue={leave}
                 settled

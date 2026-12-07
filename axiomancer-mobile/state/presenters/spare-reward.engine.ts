@@ -54,8 +54,3 @@ export function mercyLineFor(
     if (mercyCheck === 'finished') return lines?.finish;
     return undefined;
 }
-
-/** The felled foe's finish line for the victory screen: none for a foe without one. */
-export function finishLineFor(lines: MercyLines | undefined): string | undefined {
-    return lines?.finish;
-}
