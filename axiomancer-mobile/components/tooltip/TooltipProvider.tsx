@@ -11,7 +11,9 @@
  * Dismiss triggers:
  * - Tap-outside (transparent backdrop captures the press). The backdrop is
  *   a labelled button a screen reader can land on: there is no back-gesture
- *   hook here, so it is the only spoken way out.
+ *   hook here, so it is the only spoken way out. It renders after the
+ *   tooltip, so a screen reader reads the words first and Dismiss last, and
+ *   a negative zIndex keeps it visually behind.
  * - 6s auto-timeout (cleared on hide / re-show), skipped when the
  *   show is `pinned` (a held press): a pinned tooltip stays until it is
  *   tapped away or another press replaces it.
@@ -238,13 +240,6 @@ export function TooltipProvider({ children, windowSize }: TooltipProviderProps) 
             {children}
             {active ? (
                 <View style={StyleSheet.absoluteFill} pointerEvents="box-none">
-                    <Pressable
-                        style={StyleSheet.absoluteFill}
-                        onPress={hide}
-                        accessibilityRole="button"
-                        accessibilityLabel={DISMISS_A11Y}
-                        testID="tap-tooltip-backdrop"
-                    />
                     <TapTooltip
                         title={active.title}
                         body={active.body}
@@ -252,6 +247,13 @@ export function TooltipProvider({ children, windowSize }: TooltipProviderProps) 
                         accent={active.accent}
                         left={active.left}
                         top={active.top}
+                    />
+                    <Pressable
+                        style={backdropStyles.backdrop}
+                        onPress={hide}
+                        accessibilityRole="button"
+                        accessibilityLabel={DISMISS_A11Y}
+                        testID="tap-tooltip-backdrop"
                     />
                 </View>
             ) : null}
@@ -262,3 +264,7 @@ export function TooltipProvider({ children, windowSize }: TooltipProviderProps) 
 export function useTooltipContext(): TooltipContextValue {
     return useContext(TooltipContext);
 }
+
+const backdropStyles = StyleSheet.create({
+    backdrop: { ...StyleSheet.absoluteFillObject, zIndex: -1 },
+});

@@ -85,6 +85,22 @@ describe('<TooltipProvider>', () => {
         expect(screen.queryByTestId('tap-tooltip')).toBeNull();
     });
 
+    it('reads the tooltip first and the Dismiss scrim last, with the scrim stacked behind', () => {
+        const measureMock = jest.fn((cb: (x: number, y: number, w: number, h: number) => void) => {
+            cb(40, 200, 80, 24);
+        });
+        const { tree } = withAllProviders(<AnchorChild measureMock={measureMock} />);
+        const screen = render(tree);
+        fireEvent.press(screen.getByTestId('anchor'));
+
+        const tip = screen.getByTestId('tap-tooltip');
+        const scrim = screen.getByTestId('tap-tooltip-backdrop');
+        const siblings = screen.UNSAFE_root.findAll((n: typeof tip) => n === tip || n === scrim);
+        expect(siblings.map((n: typeof tip) => n.props.testID)).toEqual(['tap-tooltip', 'tap-tooltip-backdrop']);
+        const flat = StyleSheet.flatten(scrim.props.style);
+        expect(flat.zIndex).toBeLessThan(0);
+    });
+
     it('auto-dismisses after the 6s timeout', () => {
         jest.useFakeTimers();
         const measureMock = jest.fn((cb: (x: number, y: number, w: number, h: number) => void) => {

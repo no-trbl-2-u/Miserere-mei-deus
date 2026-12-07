@@ -384,6 +384,15 @@ test('the old combat.md carry-on step names an id no route mounts', () => {
   assert.match(failures[0], /CombatVictoryPanel\.tsx/)
 })
 
+test('no guide names the deleted victory panel, and no route declares its ids', () => {
+  for (const g of GUIDES) {
+    const md = fs.readFileSync(path.join(GUIDES_DIR, g), 'utf8')
+    assert.doesNotMatch(md, /combat-victory-panel|CombatVictoryPanel/, `${g} names the deleted victory panel`)
+  }
+  assert.equal(declared.exact.has('combat-victory-panel-carry-on'), false)
+  assert.equal([...declared.exact, ...declared.prefixes].some((id) => id.startsWith('combat-victory-panel')), false)
+})
+
 test('the old hazard.md resolve-flash line fails the timer check', () => {
   const old = '- `hazard-resolve-flash` likewise auto-clears.'
   assert.equal(claimFailures(old, declared, ts, parse, registry).length, 1)

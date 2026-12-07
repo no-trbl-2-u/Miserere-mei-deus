@@ -42,6 +42,19 @@ describe('the felling hit', () => {
         expect(fellingDamageOf(won([hit(30), { kind: 'mercy-burst', total: 10, amount: 20, onClock: true }]))).toBe(20);
     });
 
+    it('skips a spike, riposte, radiance, mercy burst or status tick that took nothing off the foe', () => {
+        const zero: CombatEvent[] = [
+            { kind: 'dot-tick', effectId: 'e', label: 'POISON', amount: 0, target: 'enemy' },
+            { kind: 'spike-struck', spike: 'thorns', amount: 0 },
+            { kind: 'riposte-fired', amount: 0 },
+            { kind: 'radiance-struck', cardId: 'r', healed: 0, amount: 0 },
+            { kind: 'mercy-burst', total: 0, amount: 0, onClock: true },
+        ];
+        for (const ev of zero) {
+            expect(fellingDamageOf(won([hit(17), ev]))).toBe(17);
+        }
+    });
+
     it('is absent when the log holds no hit on the foe, and on a fight that was not won', () => {
         expect(buildCombatSummary(won([])).fellingDamage).toBeUndefined();
         expect(buildCombatSummary(won([hit(30)], { finalOutcome: 'defeat' })).fellingDamage).toBeUndefined();
