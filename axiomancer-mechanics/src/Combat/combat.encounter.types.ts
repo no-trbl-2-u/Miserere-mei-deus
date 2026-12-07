@@ -488,7 +488,7 @@ export interface CombatSummary {
     bestCard: string;
     /** Why a lost fight was lost; present only on a `defeat`. Read from the final state, never stored. */
     defeatCause?: DefeatCause;
-    /** The logged size of the hit that felled the foe (see `fellingDamageOf`); present only on a won fight that had such a hit. Read from the log. */
+    /** The amount the event that felled the foe logged (see `fellingDamageOf`; some sources log overkill, others only what landed); present only on a won fight that had such a hit. Read from the log. */
     fellingDamage?: number;
 }
 
