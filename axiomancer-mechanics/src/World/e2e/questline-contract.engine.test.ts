@@ -82,7 +82,7 @@ function fight(
     });
 }
 
-const QUEST_NODE_1: QuestPayload = { kind: 'quest', questline: 'fixture-line', node: 1 };
+const QUEST_NODE_1: QuestPayload = { kind: 'quest', questline: 'fixture-line', node: 1, description: 'A line.', lockedLine: 'Not yet.' };
 
 describe('A1: the quest map-event kind', () => {
     it('resolves a staged quest payload to the offer at node 1 and consumes nothing', () => {

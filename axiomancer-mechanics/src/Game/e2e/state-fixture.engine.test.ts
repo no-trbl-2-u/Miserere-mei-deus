@@ -287,7 +287,7 @@ describe('createFixtureGameStore (src/test-utils/fixture-store.ts)', () => {
         createFixtureGameStore({
             id: 'other-quest', seed: 3,
             world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-w2' },
-            stagedEvent: { kind: 'quest', questline: 'some-other-line', node: 1 },
+            stagedEvent: { kind: 'quest', questline: 'some-other-line', node: 1, description: 'A line.', lockedLine: 'Not yet.' },
         });
         expect(getQuestline('fixture-questline')).toBeUndefined();
         expect(getQuestline('some-other-line')).toBeUndefined();

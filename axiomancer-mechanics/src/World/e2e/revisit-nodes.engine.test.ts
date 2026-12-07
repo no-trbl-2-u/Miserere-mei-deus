@@ -218,7 +218,7 @@ describe('A7: a village, a door and a quest node act on every entry', () => {
     it('a village opens again on every entry', () => {
         registerMapEventPool({
             id: 'wr1b.test-village',
-            entries: [{ kind: 'village', weight: 1, payload: { kind: 'village', villageName: 'Test Hamlet' } }],
+            entries: [{ kind: 'village', weight: 1, payload: { kind: 'village', villageName: 'Test Hamlet', description: 'A place.' } }],
         });
         const ownPool = getNodeEventPool('coastal-continent', 'breakwater', 'bw-w2')!;
         setNodeEventPoolOverride('coastal-continent', 'breakwater', 'bw-w2', 'wr1b.test-village');

@@ -357,9 +357,9 @@ describe('A14: the bridge speaks by stage', () => {
 
     it('carries no turn-in line for a node that has none, and passes one through when it has one', () => {
         const log = createNewGameState({ startMap: 'breakwater' }).quests;
-        const bare = resolveQuestNodeEvent(log, { kind: 'quest', questline: LINE, node: 2, description: 'A line.' });
+        const bare = resolveQuestNodeEvent(log, { kind: 'quest', questline: LINE, node: 2, description: 'A line.', lockedLine: 'Not yet.' });
         expect('turnInLine' in bare).toBe(false);
-        const lined = resolveQuestNodeEvent(log, { kind: 'quest', questline: LINE, node: 2, description: 'A line.', turnInLine: 'Done.' });
+        const lined = resolveQuestNodeEvent(log, { kind: 'quest', questline: LINE, node: 2, description: 'A line.', turnInLine: 'Done.', lockedLine: 'Not yet.' });
         expect(lined.turnInLine).toBe('Done.');
     });
 });

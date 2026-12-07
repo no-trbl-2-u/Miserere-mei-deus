@@ -98,6 +98,7 @@ describe('resolveMapEvent — per-kind', () => {
                     kind: 'village',
                     villageName: 'Salt Hollow',
                     merchants: [{ name: 'Briny Trader', isShopkeeper: true }],
+                    description: 'A place.',
                 },
             }],
         });

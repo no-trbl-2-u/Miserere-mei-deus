@@ -63,6 +63,7 @@ export const FIXTURE_VILLAGE_EVENT: MapEventPayload = {
     rest: true,
     cardShop: true,
     anvil: {},
+    description: 'A placeholder line from a placeholder host.',
 };
 
 export const FIXTURE_CUTSCENE_EVENT: MapEventPayload = {
@@ -120,6 +121,7 @@ export const FIXTURE_QUEST_EVENT: MapEventPayload = {
     questline: FIXTURE_QUESTLINE.id,
     node: 1,
     description: 'A placeholder line from a placeholder giver.',
+    lockedLine: 'A placeholder refusal.',
 };
 
 /** A weapon-slot fixture relic. */

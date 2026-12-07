@@ -139,7 +139,7 @@ function merchantPool(id: string, dialogue: DialogueTree): MapEventPool {
         id,
         entries: [{
             kind: 'village', weight: 1,
-            payload: { kind: 'village', villageName: 'V', merchants: [{ name: 'Merchant', dialogueTree: dialogue }] },
+            payload: { kind: 'village', villageName: 'V', description: 'A place.', merchants: [{ name: 'Merchant', dialogueTree: dialogue }] },
         }],
     };
 }

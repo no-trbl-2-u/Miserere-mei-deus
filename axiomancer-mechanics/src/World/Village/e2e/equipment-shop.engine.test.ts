@@ -130,12 +130,12 @@ describe('buying a piece', () => {
 describe('the village event', () => {
     it('carries the counter beside a card shop, and not without one', () => {
         const state = game(100);
-        const withShop = resolveVillage(state, { kind: 'village', villageName: 'Saltmarsh', cardShop: true });
+        const withShop = resolveVillage(state, { kind: 'village', villageName: 'Saltmarsh', cardShop: true, description: 'A place.' });
         const ev = withShop.event;
         expect(ev.kind).toBe('village');
         if (ev.kind !== 'village') return;
         expect(ev.equipmentShop?.pieceIds).toHaveLength(EQUIPMENT_DROP_TUNING.shopCount);
-        const without = resolveVillage(state, { kind: 'village', villageName: 'Saltmarsh', rest: true });
+        const without = resolveVillage(state, { kind: 'village', villageName: 'Saltmarsh', rest: true, description: 'A place.' });
         if (without.event.kind !== 'village') throw new Error('not a village');
         expect(without.event.equipmentShop).toBeUndefined();
     });

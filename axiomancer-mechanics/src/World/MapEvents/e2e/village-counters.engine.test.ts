@@ -39,6 +39,7 @@ const PAYLOAD: VillagePayload = {
     kind: 'village',
     villageName: 'Smithy',
     anvil: { variants: [FIXTURE_VARIANT] },
+    description: 'A place.',
 };
 
 describe("MapEvents 'village' kind, the Anvil counter", () => {
@@ -49,12 +50,13 @@ describe("MapEvents 'village' kind, the Anvil counter", () => {
         expect(result.event).toMatchObject({
             kind: 'village',
             villageName: 'Smithy',
+            description: 'A place.',
             anvil: { variants: [FIXTURE_VARIANT] },
         });
     });
 
     it('a village without a smith carries no anvil counter', () => {
-        const result = resolveVillage(createNewGameState(), { kind: 'village', villageName: 'Hamlet' });
+        const result = resolveVillage(createNewGameState(), { kind: 'village', villageName: 'Hamlet', description: 'A place.' });
         expect(result.event).toMatchObject({ kind: 'village' });
         expect((result.event as { anvil?: unknown }).anvil).toBeUndefined();
     });
@@ -70,6 +72,7 @@ describe("MapEvents 'village' kind, the Anvil counter", () => {
         const bad: VillagePayload = {
             kind: 'village',
             villageName: 'Smithy',
+            description: 'A place.',
             anvil: {
                 variants: [{
                     id: 'bad-variant',
@@ -174,7 +177,7 @@ describe('the regional Anvils — one per later Act 1 map, two on the Breakwater
 
 describe("MapEvents 'village' kind, the rest and card-shop counters (NK1c)", () => {
     it('a village that lets a bed resolves its rest counter at the tuned price', () => {
-        const result = resolveVillage(createNewGameState(), { kind: 'village', villageName: 'Inn', rest: true });
+        const result = resolveVillage(createNewGameState(), { kind: 'village', villageName: 'Inn', rest: true, description: 'A place.' });
         if (result.event.kind !== 'village') throw new Error('not a village');
         expect(result.event.rest).toEqual({ price: VILLAGE_TUNING.restPrice });
         expect(result.event.cardShop).toBeUndefined();
@@ -193,7 +196,7 @@ describe("MapEvents 'village' kind, the rest and card-shop counters (NK1c)", () 
     });
 
     it('the village carries no item wares any more (A11)', () => {
-        const result = resolveVillage(createNewGameState(), { kind: 'village', villageName: 'V', rest: true, cardShop: true });
+        const result = resolveVillage(createNewGameState(), { kind: 'village', villageName: 'V', rest: true, cardShop: true, description: 'A place.' });
         expect(Object.keys(result.event)).not.toContain('shop');
     });
 

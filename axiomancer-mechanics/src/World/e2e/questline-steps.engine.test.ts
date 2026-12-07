@@ -105,10 +105,10 @@ const LOCKED_DEF = fixtureMap(LOCKED_MAP, {
 const OPEN_DEF = fixtureMap(OPEN_MAP, {});
 
 const POOLS: Record<string, MapEventPayload> = {
-    q1: { kind: 'quest', questline: LINE, node: 1 },
-    q2: { kind: 'quest', questline: LINE, node: 2 },
-    q3: { kind: 'quest', questline: LINE, node: 3 },
-    q4: { kind: 'quest', questline: LINE, node: 4 },
+    q1: { kind: 'quest', questline: LINE, node: 1, description: 'A line.', lockedLine: 'Not yet.' },
+    q2: { kind: 'quest', questline: LINE, node: 2, description: 'A line.', lockedLine: 'Not yet.' },
+    q3: { kind: 'quest', questline: LINE, node: 3, description: 'A line.', lockedLine: 'Not yet.' },
+    q4: { kind: 'quest', questline: LINE, node: 4, description: 'A line.', lockedLine: 'Not yet.' },
     h1: { kind: 'hazard', damage: 1 },
     f1: { kind: 'encounter', enemySlug: 'float-eye', level: 1 },
     f2: { kind: 'encounter', enemySlug: 'float-eye', level: 1 },

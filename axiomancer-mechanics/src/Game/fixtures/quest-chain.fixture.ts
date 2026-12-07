@@ -75,12 +75,12 @@ export const QUEST_CHAIN_DEF: MapDefinition = {
 export const QUEST_CHAIN_POOLS: Readonly<Record<string, MapEventPayload>> = {
     cave:   { kind: 'hazard', damage: 1, description: '[content] The sea cave.' },
     elite1: { kind: 'encounter', enemySlug: 'green-jelly', level: 1, difficulty: 'elite' },
-    qA:     { kind: 'quest', questline: MAIN_LINE, node: 2 },
+    qA:     { kind: 'quest', questline: MAIN_LINE, node: 2, description: 'A line.', lockedLine: 'Not yet.' },
     e2:     { kind: 'encounter', enemySlug: 'float-eye', level: 1 },
     boss:   { kind: 'encounter', enemySlug: 'death-beholder', isBoss: true, level: 1 },
-    side1:  { kind: 'quest', questline: SIDE_LINE, node: 1 },
+    side1:  { kind: 'quest', questline: SIDE_LINE, node: 1, description: 'A line.', lockedLine: 'Not yet.' },
     w1:     { kind: 'encounter', enemySlug: 'float-eye', level: 1 },
-    side2:  { kind: 'quest', questline: SIDE_LINE, node: 2 },
+    side2:  { kind: 'quest', questline: SIDE_LINE, node: 2, description: 'A line.', lockedLine: 'Not yet.' },
 };
 
 const xp = (amount: number): Reward => ({ kind: 'experience', amount });
