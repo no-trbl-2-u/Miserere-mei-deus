@@ -61,7 +61,10 @@ that fix it. You are reading the copy.
    trap goes in the commit body under `Retro:` as `lesson:<slug>`,
    `footgun` or `needs-t:<slug>` (the lesson itself is for a later
    tick: this run touches no `plan/` file); nothing to learn is
-   `Retro: clean`. The Retro never adds a file to the PR.
+   `Retro: clean`. That line is this run's record. The PR body
+   already carries its own `Retro:` line, which `pr-retro` read
+   before the review and you cannot edit. The Retro never adds a
+   file to the PR.
 6. **Verify in the foreground:** run the test beside each file you
    changed (`node --test <file>` for `scripts/`, the package's
    `npm run verify` for `axiomancer-*`), and the root `npm test` when

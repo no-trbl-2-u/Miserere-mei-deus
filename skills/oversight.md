@@ -288,6 +288,7 @@ User answers:
 - Q: <question> → <answer>
 EOF
 )"
+# the body ends with a `Retro: clean` line (or what the Retro filed: lesson:<slug>, footgun, needs-t:<slug>)
 node scripts/loop-land.mjs open --verb oversight --slug <YYYY-MM-DD>-<hhmm> --size S --area loop --review plan-only \
   --title "oversight: <one-line summary>" --body-file <body>
 ```

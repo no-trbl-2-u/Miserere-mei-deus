@@ -6,7 +6,7 @@
 //   retro: clean                                   the Retro ran and found nothing
 //   retro: lesson:<slug>, footgun, needs-t:<slug>  what it filed (any mix; `clean` stands alone)
 //
-// `parsePending` checks the grammar only (retroError). The rules that need the rest of the file or the repo live here
+// `parsePending` reads the key as written and never throws on it (retroError is the grammar). The rules that need the rest of the file or the repo live here
 // (retroProblems) and run in the settled view, so plan-check fails the pull request while its author can still fix it;
 // settle on main prints the same findings as warnings and settles anyway, because a close nobody can amend must not
 // be stranded.
@@ -40,12 +40,14 @@ const hasSlug = (text, slug) => new RegExp(`^- \\*\\*${slug}\\*\\* ·`, 'm').tes
  * gives a repo-relative file's text or null. A file with no `close:` carries no Retro and gives nothing.
  */
 export function retroProblems(p, read) {
-  if (!p.close) return [];
   const at = `${p.file ?? p.name}: retro`;
+  if (!p.close) return p.retro === null ? [] : [`${at}: "retro:" goes on a chunk's close`];
   const trapped = p.footguns.length > 0 || p.newFootguns.length > 0;
-  if (!p.retro) {
+  if (p.retro === null) {
     return p.date >= RETRO_FROM ? [`${at}: a close dated ${p.date} needs "retro:" (clean, or what the Retro filed: lesson:<slug>, footgun, needs-t:<slug>)`] : [];
   }
+  const bad = retroError(p.retro);
+  if (bad) return [`${at} ${bad}`];
   const tokens = retroTokens(p.retro) ?? [];
   const out = [];
   if (tokens.includes('clean') && trapped) out.push(`${at}: clean contradicts the footguns this close names`);

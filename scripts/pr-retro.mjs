@@ -24,7 +24,7 @@ import { SYNC_HEAD, SYNC_LABEL, SYNC_TITLE } from './pr-policy.mjs'
 /** The first `Retro:` line of a PR body, its value trimmed, or null. */
 export function retroLine(body) {
   const m = /^[ \t]*(?:[-*][ \t]+)?\**Retro:\**[ \t]*(.*?)[ \t]*$/im.exec(String(body ?? '').replace(/\r\n/g, '\n'))
-  return m ? m[1].replace(/^`|`$/g, '').trim() : null
+  return m ? m[1].replace(/[`*]/g, '').trim() : null
 }
 
 const isPendingClose = (path) => /^plan\/pending\/[^/]+\.md$/.test(path) && !/\/README\.md$/.test(path)
@@ -55,12 +55,17 @@ export function decideRetro(pr) {
 
 /** Whether any added pending file in `files` is a chunk close, given `read(path)` for its text at the head. */
 export function closesChunk(files, read) {
-  return files.filter(isPendingClose).some((f) => /^close:[ \t]*\S/m.test(read(f) ?? ''))
+  return files.filter(isPendingClose).some((f) => {
+    const text = read(f) ?? ''
+    const date = /^date:[ \t]*(\d{4}-\d\d-\d\d)/m.exec(text)?.[1] ?? ''
+    // A backdated close is held to nothing by plan-check, so it cannot stand in for the PR's own line.
+    return /^close:[ \t]*\S/m.test(text) && date >= RETRO_FROM
+  })
 }
 
 // --- I/O ----------------------------------------------------------------------
 
-const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
+const ROOT = process.env.PR_RETRO_ROOT ?? resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const repo = () => process.env.GH_REPO || 'no-trbl-2-u/Miserere-mei-deus'
 
 function arg(name) {

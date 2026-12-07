@@ -51,7 +51,7 @@ test('A1: retro is a key parsePending accepts: clean, or a comma list of what th
   assert.equal(parse(close()).retro, null, 'a file without the key still parses')
 })
 
-test('A1: clean with anything else, an unknown token and an empty value are named errors', () => {
+test('A1: clean with anything else, an unknown token and an empty value are named problems', () => {
   assert.match(retroError('clean, footgun'), /clean together with something it filed/)
   assert.match(retroError('fine'), /"fine".*not clean/)
   assert.match(retroError('lesson:'), /"lesson:"/)
@@ -59,10 +59,11 @@ test('A1: clean with anything else, an unknown token and an empty value are name
   assert.match(retroError(''), /is empty/)
   assert.match(retroError('footgun,'), /""/)
   assert.equal(retroError('footgun, lesson:a-b'), null)
-  assert.throws(() => parse(close('retro: clean, footgun\n')), /07\.3\.md: retro says clean together/)
-  assert.throws(() => parse(close('retro: nope\n')), /retro has "nope"/)
-  assert.throws(() => parse(close('retro:\n')), /retro is empty/)
-  assert.throws(() => parse('---\ndate: 2026-12-06\nretro: clean\n---\n## Notes\nhi\n'), /goes on a chunk's close/)
+  assert.equal(parse(close('retro: clean, footgun\n')).retro, 'clean, footgun', 'parsePending never throws on a retro value, so settle on main cannot block on one')
+  assert.match(problemsOf(close('retro: clean, footgun\n'))[0], /07\.3\.md: retro says clean together/)
+  assert.match(problemsOf(close('retro: nope\n'))[0], /retro has "nope"/)
+  assert.match(problemsOf(close('retro:\n'))[0], /retro is empty/)
+  assert.match(problemsOf('---\ndate: 2026-12-06\nretro: clean\n---\n## Notes\nhi\n')[0], /goes on a chunk's close/)
 })
 
 test('A2: a close dated on or after retroFrom with no retro fails by name; an earlier one passes', () => {
@@ -90,8 +91,8 @@ test('A3: clean contradicts footguns, footgun needs a trap, and a slug must exis
 const SPEC = ['# 07 · Search', '', '## Acceptance', '', '- **A1** A query finds the offices.', '- **A2** A zip finds them too.', '', '## Chunks', '', 'Measure: 2 open · 0 closed · next A3', '', '- [ ] **07.3** Search · S · closes A1 · needs — · alias: XY1a', '- [ ] **07.4** Zip · S · closes A2 · needs — · alias: XY1b', ''].join('\n')
 const README = ['# roadmap', '', '## Lanes', '', '**Asap** (in this order):', '', '- (none yet)', '', '**Held**:', '', '## Specs', '', '| # | Spec | File | Status | Left |', '|---|---|---|---|---|', '| 07 | Search | [07-search.md](07-search.md) | planned | 2 left |', ''].join('\n')
 
-test('A2: settle on main warns about a missing retro and still settles', () => {
-  const root = scratch(close())
+function settleDry(pending) {
+  const root = scratch(pending)
   try {
     fs.writeFileSync(path.join(root, 'plan/07-search.md'), SPEC)
     fs.writeFileSync(path.join(root, 'plan/README.md'), README)
@@ -110,14 +111,26 @@ test('A2: settle on main warns about a missing retro and still settles', () => {
     } finally {
       console.log = log
     }
-    const text = out.join('\n')
-    assert.match(text, /settle: warning: plan\/pending\/07\.3\.md: retro: a close dated .*needs "retro:".*; settled anyway/)
-    assert.doesNotMatch(text, /skipped|held back/)
-    assert.match(text, /would write .*ARCHIVE\.md.* and delete plan\/pending\/07\.3\.md/)
-    assert.equal(code, 0)
+    return { text: out.join('\n'), code }
   } finally {
     fs.rmSync(root, { recursive: true, force: true })
   }
+}
+
+test('A2: settle on main warns about a missing retro and still settles', () => {
+  const { text, code } = settleDry(close())
+  assert.match(text, /settle: warning: plan\/pending\/07\.3\.md: retro: a close dated .*needs "retro:".*; settled anyway/)
+  assert.doesNotMatch(text, /skipped|held back/)
+  assert.match(text, /would write .*ARCHIVE\.md.* and delete plan\/pending\/07\.3\.md/)
+  assert.equal(code, 0)
+})
+
+test('A1: settle on main warns about a malformed retro and still settles it', () => {
+  const { text, code } = settleDry(close('retro: nope\n'))
+  assert.match(text, /settle: warning: plan\/pending\/07\.3\.md: retro has "nope".*; settled anyway/)
+  assert.doesNotMatch(text, /skipped|held back/)
+  assert.match(text, /and delete plan\/pending\/07\.3\.md/)
+  assert.equal(code, 0)
 })
 
 test('A4: every pending file on the tree this lands on still passes, and plan-check is green', () => {

@@ -42,7 +42,6 @@ import path from 'node:path';
 import { execFileSync } from 'node:child_process';
 import { DEFAULTS, mayEdit } from './config.mjs';
 import { FOOTGUN_LINE } from './footguns.mjs';
-import { retroError } from './retro-local.mjs'; // Miserere: the retro key's grammar
 
 export const PENDING_DIR = 'plan/pending';
 const KEYS = new Set(['close', 'date', 'says', 'commits', 'footguns', 'absorb', 'retro']); // Miserere: absorb (spec 164, scripts/plan/retire-local.mjs), retro (scripts/plan/retro-local.mjs)
@@ -80,12 +79,7 @@ export function parsePending(raw, name, cfg = DEFAULTS) {
   if (meta.commits && !/^[0-9a-f]{7,40}\.\.[0-9a-f]{7,40}$/.test(meta.commits)) throw new Error(`${name}: commits "${meta.commits}" isn't <sha>..<sha>`);
   // Miserere: a last close's `absorb:` (scripts/plan/retire-local.mjs): it rides a close, and says something.
   if (meta.absorb !== undefined && (!meta.close || !meta.absorb)) throw new Error(`${name}: "absorb:" goes on a spec's last close and says where its lasting rules went (D?<slug>, a file, or none)`);
-  // Miserere: a close's `retro:` says how its Retro went; the grammar is checked here, the rest by plan-check (retro-local.mjs).
-  if (meta.retro !== undefined) {
-    if (!meta.close) throw new Error(`${name}: "retro:" goes on a chunk's close`);
-    const bad = retroError(meta.retro);
-    if (bad) throw new Error(`${name}: retro ${bad}`);
-  }
+  // Miserere: a close's `retro:` is read as written; its grammar and the rest are plan-check's (retro-local.mjs), so settle on main never throws on it.
   // Miserere: `footguns: none` is read as no sightings; /next builders write it for a run that hit no trap.
   const footguns = (meta.footguns ?? '').split(',').map((s) => s.trim()).filter((s) => s && s.toLowerCase() !== 'none');
   for (const f of footguns) if (!/^[a-z0-9-]+$/.test(f)) throw new Error(`${name}: footgun "${f}" isn't a slug`);

@@ -1180,6 +1180,12 @@ test('a shipped chunk, iterate, critique, fix-ci, plot and review-fix each run t
   assert.match(march, /### Retro\n/)
 })
 
+test('every skill that opens a PR through loop-land or gh pr create carries the Retro line', () => {
+  const openers = fs.readdirSync(path.join(ROOT, 'skills')).filter((f) => f.endsWith('.md')).filter((f) => /loop-land\.mjs open|gh pr create/.test(read(`skills/${f}`)))
+  assert.ok(openers.length >= 8, `found the opening skills: ${openers.join(', ')}`)
+  for (const f of openers) assert.match(read(`skills/${f}`), /\bretro:/i, `${f} opens a PR but never says its body or close carries the Retro`)
+})
+
 test('every closing path names where the Retro outcome is recorded', () => {
   const flat = (f) => read(f).replace(/\s+/g, ' ')
   assert.match(flat('skills/next/land.md'), /`retro: clean`, or what it filed, `lesson:<slug>`, `footgun`/, 'land.md local block')
