@@ -58,6 +58,13 @@
 
 ## Pending
 
+### [ ] [tests] `CombatRewardsOverlay.test.tsx:243`: The "two plate buttons" test passes on the merge base (could-not-fail): the plate labels already… (PR #1871 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1871 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1871#issuecomment-7468623744). `axiomancer-mobile/components/combat/encounter/__tests__/CombatRewardsOverlay.test.tsx:243`: [tests] The "two plate buttons" test passes on the merge base (could-not-fail): the plate labels already existed and only the test changed. It is the only test the "Plate buttons" acceptance line names. It is a regression guard, not a test of this change.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `TooltipProvider.tsx:242`: Backdrop keeps `accessible={false}` while gaining a button role and `Dismiss` label, so it is not a… (PR #1868 review, 2026-12-07)
 - category: finding
 - impact: 5
