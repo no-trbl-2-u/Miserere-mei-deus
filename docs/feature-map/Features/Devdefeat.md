@@ -4,7 +4,7 @@ group: "dev"
 reachable: "no"
 played: "no"
 driven: "yes"
-tested: "no"
+tested: "yes"
 needsPitch: "yes"
 source: "axiomancer-mobile/app/devdefeat/index.tsx"
 generated: feature-map
