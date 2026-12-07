@@ -56,21 +56,30 @@ that fix it. You are reading the copy.
    the second review decides.
 4. **MEDs:** fix a MED when it sits in a file you already changed for a
    HIGH and the fix is a few lines; leave the rest.
-5. **Verify in the foreground:** run the test beside each file you
+5. **Retro.** Before the commit, ask what bit: a failed command, a
+   fix that needed two tries, a HIGH that showed a trap. A lesson or
+   trap goes in the commit body under `Retro:` as `lesson:<slug>`,
+   `footgun` or `needs-t:<slug>` (the lesson itself is for a later
+   tick: this run touches no `plan/` file); nothing to learn is
+   `Retro: clean`. That line is this run's record. The PR body
+   already carries its own `Retro:` line, which `pr-retro` read
+   before the review and you cannot edit. The Retro never adds a
+   file to the PR.
+6. **Verify in the foreground:** run the test beside each file you
    changed (`node --test <file>` for `scripts/`, the package's
    `npm run verify` for `axiomancer-*`), and the root `npm test` when
    you touched `scripts/`, `.github/` or `skills/`. A red test is yours
    to fix or your change to revert; never push red.
-6. **Ship one commit:** stage only the files you changed for the fix
+7. **Ship one commit:** stage only the files you changed for the fix
    (`git add <path>...`, never `-A` or `.`): the job lays `main`'s
    `.claude/`, `CLAUDE.md`, `AGENTS.md` and `.mcp.json` over the branch
    as unstaged changes, and they must stay unstaged. Commit as
    `fix(review): <the HIGH, in one line>`, body
    listing each row fixed as `HIGH <path:line>: <what changed>` and
-   each row left as `left <path:line>: <why>`. End the body with the
-   line `<!-- pr-review-fix:attempt -->`. Then `git push origin
+   each row left as `left <path:line>: <why>`, then the `Retro:` line.
+   End the body with the line `<!-- pr-review-fix:attempt -->`. Then `git push origin
    <branch>`. One commit, one push, then stop.
-7. **Nothing to fix** (the head moved, every HIGH is wrong, or the
+8. **Nothing to fix** (the head moved, every HIGH is wrong, or the
    fix needs a decision only T can make): exit with no commit and print
    one line saying which. The PR then waits for T.
 

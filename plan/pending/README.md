@@ -31,6 +31,7 @@ close: 07.3
 date: 2026-10-14
 says: Empty query shows the empty state
 footguns: guard-test-noop
+retro: footgun
 ---
 ## Edit plan/07-search.md
 ~~~ old
@@ -121,6 +122,15 @@ the empty copy (locked in Design)
   it the close is held, as before, and the hold names the key
   (`scripts/plan/retire-local.mjs`). Example:
   `absorb: D?map-rule, pinned by maps.test.mjs`.
+- `retro:` (Miserere, spec 203) goes on every chunk close: how
+  its Retro went. `clean` (alone), or a comma list of what the
+  Retro filed: `lesson:<slug>` (in `plan/lessons.md`),
+  `footgun` (this file names a trap, in `footguns:` or
+  `## Footguns`) and `needs-t:<slug>` (in `plan/NEEDS_T.md`).
+  `plan-check` fails a close dated on or after `retroFrom`
+  (`scripts/plan/retro-local.mjs`) with no `retro:`, `clean`
+  beside a footgun, `footgun` with none, or a slug that is not
+  there. Settle on main only warns, and settles anyway.
 - `footguns:` lists sightings: settle bumps `seen` and `last`.
   One that reaches 2× while open gets an `automate <slug>`
   chunk in the ladder spec with an Asap lane entry, and so does

@@ -192,6 +192,12 @@ jobs:
       - name: Plan shape (plan-check)
         run: node scripts/plan-check.mjs
 
+      # A loop or plot PR that closes no chunk has no pending close to
+      # carry its Retro outcome, so its body carries a `Retro:` line
+      # (spec 203; a chunk close carries `retro:`, which plan-check reads).
+      - name: Retro recorded
+        run: node scripts/pr-retro.mjs --pr "$PR" --head "$HEAD_SHA"
+
       - name: Classify the diff against the verify-* path filters
         id: classify
         run: node scripts/pr-gate.mjs classify --pr "$PR"

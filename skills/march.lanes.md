@@ -312,8 +312,15 @@ gh pr checks "loop/<verb>-<slug>" --repo "$GH_REPO" --required --watch --fail-fa
   ## Verify
   - `<command>` -> <summary>
 
+  Retro: <clean | lesson:<slug>, footgun, needs-t:<slug>>
+
   Closes #<mirror issue>
   ```
+
+  The `Retro:` line is for a PR that closes no chunk (iterate,
+  critique, review-fix); a chunk's close carries `retro:` in its
+  pending file instead. `pr-review.yml` runs `scripts/pr-retro.mjs`
+  and fails a `loop:pr` or `plot` PR with neither.
 
   `## Acceptance` lists the brief's IDs the PR closes; drop the
   section for a fix with no brief. **Each ticked line names its
@@ -370,7 +377,7 @@ gh pr checks "loop/<verb>-<slug>" --repo "$GH_REPO" --required --watch --fail-fa
 
 ### Retro
 
-Closes `ship-a-phase`, `iterate`, `critique`, `fix-ci` and `plot`,
+Closes `ship-a-phase`, `iterate`, `critique`, `fix-ci`, `plot` and `review-fix`,
 even a tick that shipped nothing. Lesson format and the ladder live
 in the `plan/lessons.md` header; `scripts/check-lessons.mjs` lints it.
 
@@ -396,10 +403,17 @@ in the `plan/lessons.md` header; `scripts/check-lessons.mjs` lints it.
    the fact (THE OPEN GATE).
 4. If one of the verb's own steps misled you, tighten that step (it
    may only get safer or clearer).
-5. "retro: clean" is a valid outcome and needs no commit. Otherwise
+5. "retro: clean" is a valid outcome and needs no commit, but it is
+   recorded, not left to the report: a chunk's pending close carries
+   `retro: clean` (or `lesson:<slug>`, `footgun`, `needs-t:<slug>`,
+   comma-separated) in its front matter, and a PR that closes no chunk
+   carries a `Retro:` line in its body with the same values. Otherwise
    commit `lessons: retro <verb> <N>` (plan-only: it rides the tick's
    PR if there is one, else lands as its own `review:plan-only` PR on
-   `loop/retro-<verb>-<N>`).
+   `loop/retro-<verb>-<N>`). `plan-check` fails a close
+   dated on or after `retroFrom` without it
+   (`scripts/plan/retro-local.mjs`). A direct push (a fix of red
+   `main`, an attended session) has no PR to carry it and is exempt.
 
 
 ### Shipping a chunk (the v1 ship-a-phase's mirror, PR and close steps)

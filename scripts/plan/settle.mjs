@@ -39,6 +39,7 @@ import { DEFAULTS, fill, loadConfig } from './config.mjs';
 import { lintFootguns } from './footguns.mjs';
 import { PLACEHOLDER, parsePending, pendingFiles } from './pending.mjs';
 import { isOwner } from '../owner.mjs';
+import { retroProblems } from './retro-local.mjs'; // Miserere: a close's retro: line, warned about and never held
 import { absorbHint, absorbs, retireSpec } from './retire-local.mjs'; // Miserere: a spec retires on its last close's absorb: (spec 164)
 
 const CHUNK_LINE = (id) => new RegExp(`^- \\[ \\] \\*\\*${esc(id)}\\*\\*`);
@@ -1307,6 +1308,7 @@ export function main(argv, { cwd = process.cwd(), owner } = {}) {
     for (const [f, t] of out.writes) cache.set(f, t); // Miserere: retire
     notes.push(...out.said); // Miserere: retire
   } // Miserere: retire
+  for (const p of parsed) for (const w of retroProblems(p, read)) notes.push(`warning: ${w}; settled anyway`); // Miserere: retro
 
   // D?slug wherever the repo says it (a spec, a code comment), once every decision has its number.
   if (renumbers.size) {

@@ -10,6 +10,7 @@ import path from 'node:path';
 import { loadConfig } from './config.mjs';
 import { parsePending, pendingFiles } from './pending.mjs';
 import { retireSpec } from './retire-local.mjs'; // Miserere: the view retires a spec as settle does
+import { retroProblems } from './retro-local.mjs'; // Miserere: a close's retro: line
 import { applyPlanChanges, holdBack, holdReason, settleOrder, tookLastChunk } from './settle.mjs';
 
 /**
@@ -74,5 +75,6 @@ export function settledView(root, { only = () => true, cfg = loadConfig(root) } 
     if (!holdReason({ ...p, absorb: null }, spec, read(spec)) || holdReason(p, spec, read(spec))) continue;
     for (const [file, text] of retireSpec({ spec, p, read, queue: cfg.queue }).writes) if (only(file)) changed.set(file, text);
   }
+  for (const p of parsed) problems.push(...retroProblems(p, read)); // Miserere: a close's retro: line
   return { read, problems, pending: parsed.length, changed: [...changed.keys()], numbers, held };
 }
