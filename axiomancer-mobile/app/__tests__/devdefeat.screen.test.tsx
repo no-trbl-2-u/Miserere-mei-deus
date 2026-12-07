@@ -1,3 +1,4 @@
+// guard-test: pins the dev defeat route's ?line params, which already behave this way on main and had no test.
 /**
  * Hermetic screen test: the defeat screen's dev preview. `?line=1` and
  * `?line=long` swap the foe's cause line for a test-only one; without the
