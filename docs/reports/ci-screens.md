@@ -15,6 +15,7 @@ comment ("flapping: <route>, see docs/reports/ci-screens.md"); CI still re-stamp
 
 | date | PR | run | route or file | symptom | cause | fix PR |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-07 | #1874 | head 99e19ae1 | mobile | mutation over budget | over budget (753s): 48 of 246 tested, 17 survived | - |
 | 2026-12-04 | #1813 | head 9549a597 | mobile | mutation over budget | over budget (899s): 22 of 24 tested, 5 survived | - |
 | 2026-11-12 | #1653 | - | app/quest/index.tsx | mutation dry run failed | first test run failed ("One or more tests failed in the initial test run") on both later heads while the same tests pass in verify-mobile | - |
 | 2026-11-12 | #1653 | - | quest-two-lines | re-stamped without a change | the quest card took its height from its own flex parent, so it depended on when fonts and the portrait loaded; re-stamped twice before the fix | #1653 |

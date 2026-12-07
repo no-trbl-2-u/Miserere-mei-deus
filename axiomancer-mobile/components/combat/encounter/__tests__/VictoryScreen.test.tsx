@@ -6,10 +6,12 @@
  */
 
 import React from 'react';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { cardLibrary, getCardById, upgradeLimit } from '@mechanics';
 
+import { PINNED_CONTINUE_BOTTOM, PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL } from '@/components/combat/encounter/pinned-continue';
+import { AFTERMATH_FADE } from '@/state/presenters/aftermath-line.engine';
 import { VictoryScreen, type VictoryScreenProps } from '@/components/combat/encounter/VictoryScreen';
 import { BrassButton } from '@/components/experience/BrassButton';
 import { cardUpgradeRowsVM } from '@/state/presenters/card-upgrade.engine';
@@ -19,8 +21,11 @@ import { upgradeByA11yAction } from '@/test-utils/cardUpgrade';
 import { imageCount, unnamedImages } from '@/test-utils/unnamedImages';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
+let mockReduced = false;
+jest.mock('@/hooks/useReducedMotion', () => ({ useReducedMotion: () => mockReduced }));
+
 // The level panel's bar runs on timers: hold them, so no fill lands after a test.
-beforeEach(() => { jest.useFakeTimers(); });
+beforeEach(() => { jest.useFakeTimers(); mockReduced = false; });
 afterEach(() => { jest.useRealTimers(); });
 
 const OFFER_IDS = ['grey-strike', 'grey-ward', 'grey-word'];
@@ -124,13 +129,91 @@ describe('the victory screen', () => {
     });
 });
 
-describe('the finish line', () => {
-    it('shows the felled foe\'s finish line when given one', () => {
-        mount({ finishLine: 'The sea will strip this one too.' });
-        expect(screen.getByTestId('combat-victory-finish-line').props.children).toBe('The sea will strip this one too.');
+
+const flat = (s: unknown): Record<string, unknown> => (Array.isArray(s) ? Object.assign({}, ...s.map(flat)) : (s as Record<string, unknown>) ?? {});
+const opacityOf = (testID: string) => flat(screen.getByTestId(testID).props.style).opacity;
+
+describe('the aftermath line', () => {
+    const LINE = 'The sea will strip this one too.';
+
+    it('shows the one line under the paid line, above the level panel', () => {
+        mount({ line: LINE });
+        expect(screen.getByTestId('combat-victory-line').props.children).toBe(LINE);
+        expect(screen.queryByTestId('combat-victory-finish-line')).toBeNull();
+        const order = screen.getByTestId('combat-victory').findAll((n: { props: { testID?: unknown } }) => typeof n.props.testID === 'string').map((n: { props: { testID?: unknown } }) => n.props.testID);
+        expect(order.indexOf('combat-victory-paid')).toBeLessThan(order.indexOf('combat-victory-line'));
+        expect(order.indexOf('combat-victory-line')).toBeLessThan(order.indexOf('victory-level-panel'));
     });
+
     it('shows none for a foe without one', () => {
         mount();
-        expect(screen.queryByTestId('combat-victory-finish-line')).toBeNull();
+        expect(screen.queryByTestId('combat-victory-line')).toBeNull();
+    });
+
+    it('fades in: hidden at first, fully shown once the fade has run', () => {
+        mount({ line: LINE });
+        expect(opacityOf('combat-victory-line')).toBe(0);
+        act(() => { jest.advanceTimersByTime(AFTERMATH_FADE.delayMs + AFTERMATH_FADE.durationMs + 100); });
+        expect(opacityOf('combat-victory-line')).toBe(1);
+    });
+
+    it('with reduced motion the line is fully shown at once, with no fade', () => {
+        mockReduced = true;
+        mount({ line: LINE });
+        expect(opacityOf('combat-victory-line')).toBe(1);
+    });
+
+    it('a settled screen (the dev preview) draws the line fully shown, with no fade', () => {
+        mount({ line: LINE, settled: true });
+        expect(opacityOf('combat-victory-line')).toBe(1);
+    });
+
+    it('a tap anywhere on the screen skips the fade to fully shown at once', () => {
+        mount({ line: LINE, offers: [] });
+        expect(opacityOf('combat-victory-line')).toBe(0);
+        act(() => { fireEvent(screen.getByTestId('combat-victory-headline'), 'startShouldSetResponderCapture'); });
+        expect(opacityOf('combat-victory-line')).toBe(1);
+    });
+
+    it('a tap on a card offer skips it too and still reaches the card', () => {
+        mount({ line: LINE });
+        expect(opacityOf('combat-victory-line')).toBe(0);
+        act(() => { fireEvent(screen.getByTestId('combat-reward-grey-ward'), 'startShouldSetResponderCapture'); });
+        expect(opacityOf('combat-victory-line')).toBe(1);
+        fireEvent.press(screen.getByTestId('combat-reward-grey-ward'));
+        fireEvent.press(screen.getByTestId('combat-reward-confirm'));
+    });
+
+    it('a tap on the line itself skips it', () => {
+        mount({ line: LINE });
+        act(() => { fireEvent.press(screen.getByTestId('combat-victory-line')); });
+        expect(opacityOf('combat-victory-line')).toBe(1);
+    });
+
+    it('the skip watches the touch and never claims it: the capture says no', () => {
+        mount({ line: LINE, offers: [] });
+        let claimed: unknown = null;
+        act(() => { claimed = screen.getByTestId('combat-victory-screen').props.onStartShouldSetResponderCapture(); });
+        expect(claimed).toBe(false);
+    });
+});
+
+describe('CONTINUE', () => {
+    it('is pinned to the bottom of the screen, whatever the line or the panels above it', () => {
+        mount({ offers: [] });
+        const short = flat(screen.getByTestId('combat-victory-continue-row').props.style);
+        screen.unmount();
+        mount({ offers: [], line: 'A long line. '.repeat(40) });
+        const long = flat(screen.getByTestId('combat-victory-continue-row').props.style);
+        expect(short).toEqual(long);
+        expect(short).toMatchObject({ width: '100%', paddingBottom: PINNED_CONTINUE_BOTTOM });
+        expect(short).toEqual(expect.objectContaining({ ...PINNED_CONTINUE_ROW }));
+    });
+
+    it('sits outside the scrolling content, so a long line scrolls and the plate stays', () => {
+        mount({ offers: [], line: 'A long line. '.repeat(40) });
+        const scroll = screen.getByTestId('combat-victory-scroll');
+        expect(flat(scroll.props.style)).toMatchObject({ ...PINNED_CONTINUE_SCROLL });
+        expect(scroll.findAll((n: { props: { testID?: string } }) => n.props.testID === 'combat-victory-continue')).toHaveLength(0);
     });
 });

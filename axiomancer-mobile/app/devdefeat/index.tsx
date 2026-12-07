@@ -5,7 +5,8 @@
  * so `verify:visual` can shoot it. Gated to dev-tools builds; production
  * renders nothing.
  *
- * Route: /devdefeat. Optional `?cause=turn-limit` (default `vitae`).
+ * Route: /devdefeat. Optional `?cause=turn-limit` (default `vitae`), and
+ * `?line=1` for the foe's cause line, a test-only one shown fully (`?line=long` a long one).
  */
 
 import React from 'react';
@@ -29,14 +30,23 @@ const PREVIEW_SUMMARY: CombatSummary = {
     bestCard: 'Spoiled Poultice',
 };
 
+/** Test-only cause lines: no foe authors one for this preview, and none ships from here. */
+const TEST_LINE = 'TEST LINE. The claw closes once. You hear it before you feel it.';
+const LONG_TEST_LINE = Array.from({ length: 6 }, () => TEST_LINE).join(' ');
+
 export default function DevDefeatPreview() {
-    const params = useLocalSearchParams<{ cause?: string }>();
+    const params = useLocalSearchParams<{ cause?: string; line?: string }>();
     const router = useRouter();
     if (!isDevToolsEnabled()) return <View style={styles.root} testID="devdefeat-disabled" />;
     const defeatCause = params.cause === 'turn-limit' ? 'turn-limit' : 'vitae';
     return (
         <View style={styles.root} testID="devdefeat-screen">
-            <CombatSummaryModal summary={{ ...PREVIEW_SUMMARY, defeatCause }} onClose={() => router.back()} />
+            <CombatSummaryModal
+                summary={{ ...PREVIEW_SUMMARY, defeatCause }}
+                causeLine={params.line === 'long' ? LONG_TEST_LINE : params.line === '1' ? TEST_LINE : undefined}
+                settled
+                onClose={() => router.back()}
+            />
         </View>
     );
 }

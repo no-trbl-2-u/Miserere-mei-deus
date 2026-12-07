@@ -68,7 +68,8 @@ import {
 import { dismissA11y } from '@/state/presenters/a11y-labels';
 import { cardUpgradeRowsVM } from '@/state/presenters/card-upgrade.engine';
 import { MERCY_CHECK_PROMPT } from '@/state/presenters/mercy-check.copy';
-import { finishLineFor, mercyLineFor, spareSummaryLines } from '@/state/presenters/spare-reward.engine';
+import { defeatLineFor, victoryLineFor } from '@/state/presenters/aftermath-line.engine';
+import { spareSummaryLines } from '@/state/presenters/spare-reward.engine';
 import { offerSpareGearAction } from '@/state/item-reward/relic-sources';
 import { offerCompletedQuestExtrasAction } from '@/state/quest/store-actions';
 import { devSettingsStore } from '@/state/dev/dev-settings';
@@ -802,7 +803,9 @@ export function CombatEncounterPanel({
     const summary = live.finalOutcome ? buildCombatSummary(live) : null;
     const mercyPromptOpen = mercyCheckOpen(live);
     const spareLines = spare ? spareSummaryLines(spare.reward, spare.journalTitle) : undefined;
-    const mercyLine = mercyLineFor(enemy.mercyLines, live.mercyCheck);
+    // The one line the end screen shows (a win: by the mercy check; a loss: the foe's cause).
+    const aftermathLine = summary?.outcome === 'defeat' ? undefined : victoryLineFor(enemy, live.mercyCheck, summary?.fellingDamage);
+    const causeLine = summary?.outcome === 'defeat' ? defeatLineFor(enemy, summary.defeatCause) : undefined;
     // The foe fell (a win, the mercy check settled, not spared): the victory screen's.
     const fell = live.finalOutcome === 'victory' && mercyCheckSettled(live) && live.mercyCheck !== 'spared';
     const showReveal = live.phase === 'reveal';
@@ -1335,7 +1338,7 @@ export function CombatEncounterPanel({
                     arena={ARENA_PLATES_SHOWN ? arenaBackdropFor(region, nodeArenaFor(region, nodeId)) : null}
                     foeArt={getEncounterEnemyArt(vm.enemy.artKey, vm.enemy.artNonce)}
                     foeName={vm.enemy.name}
-                    finishLine={finishLineFor(enemy.mercyLines)}
+                    line={aftermathLine}
                     offers={rewardsClaimed ? [] : rewardCardVMs(rewardOffers, live.player.baseStats)}
                     onPick={onRewardPick}
                     upgradeRows={rewardUpgradeRows}
@@ -1346,7 +1349,7 @@ export function CombatEncounterPanel({
 
             {/* The summary: a defeat, or a spared foe's mercy ending. */}
             {summary && mercyCheckSettled(live) && !fell && (
-                <CombatSummaryModal summary={summary} shillings={fightPaid?.shillings ?? 0} spareLines={spareLines} mercyLine={mercyLine} onClose={handleExit} />
+                <CombatSummaryModal summary={summary} shillings={fightPaid?.shillings ?? 0} spareLines={spareLines} mercyLine={live.mercyCheck === 'spared' ? aftermathLine : undefined} causeLine={causeLine} onClose={handleExit} />
             )}
 
             {/* drag ghost — persistently mounted after the first drag; dragShown
