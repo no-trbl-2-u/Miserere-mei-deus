@@ -142,7 +142,9 @@ export function runCardRound(ctx) {
   const draftFor = (r, lines) => parseDraft(model(draftPrompt({ guidance: lines, rulings: ctx.rulingsOf(r.family), record: r })), keptCard(r))
   // true when the designer's kept card is preferred over the draft in this order
   const keptWins = (r, draft, keptFirst) => {
-    const order = keptFirst ? [keptCard(r), draft] : [draft, keptCard(r)]
+    // a draft has no why, so neither card shows one: a blank "Why:" on the draft alone would give it away
+    const noWhy = (c) => ({ ...c, why: '-' })
+    const order = (keptFirst ? [keptCard(r), draft] : [draft, keptCard(r)]).map(noWhy)
     const i = parseChoice(model(cardJudgePrompt(r, ctx.rulingsOf(r.family), order)), 2)
     return i >= 0 && order[i].id !== 'draft'
   }
