@@ -1,0 +1,814 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Chapter 1 Aftermath Lines 7</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Eagle+Lake&family=Marcellus+SC&family=MedievalSharp&family=Rosarivo&family=Uncial+Antiqua&display=swap" rel="stylesheet">
+<!--
+  NV2a (chunk 177.27), round 7 (T, 2026-12-07): what each of the 13 Breakwater foes
+  says on the end screens. Three cards per slot. a is the regular final-blow set at
+  the slot's rotation stop (1, 2, 1, 3, 1, 4, 1, 5) and b the same set one stop up
+  (stop 5 stays at 5, reworded). c is the one-draft lines: spare at the rotation stop,
+  finish and defeat at stop 5 (T: every finish and defeat line at the top stop).
+  Elites and the boss have no spare or finish line. Each card shows the end screen as
+  a 390 px mock. Verdicts go in narrator-enemy-aftermath.md.
+  Runs on ballot-kit.js. Tick what you keep; a slot's note is a redraw ask.
+-->
+<style>
+  /* ---- Colour tokens (light default, dark via media query or toggle) ---- */
+  :root {
+    --bg: #efe9dc;          /* page: aged paper */
+    --ink: #1b1714;         /* body text */
+    --muted: #6b6259;       /* secondary text */
+    --card: #fbf7ee;        /* card face */
+    --edge: #2a2420;        /* card border */
+    --accent: #8e1b1b;      /* banner accent */
+    --free: #3d5a40;        /* FREE line accent */
+    --paid: #7a5a12;        /* PAID line accent */
+    --art: #d9cfbd;         /* art box fill */
+    --sel: #1b1714;         /* selected card ring */
+    --btn: #1b1714;
+    --btn-ink: #fbf7ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141110; --ink: #ece4d6; --muted: #a39887; --card: #1f1a17;
+      --edge: #ece4d6; --accent: #e0504a; --free: #8fbf8f; --paid: #e0b54a;
+      --art: #2c2521; --sel: #ece4d6; --btn: #ece4d6; --btn-ink: #141110;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141110; --ink: #ece4d6; --muted: #a39887; --card: #1f1a17;
+    --edge: #ece4d6; --accent: #e0504a; --free: #8fbf8f; --paid: #e0b54a;
+    --art: #2c2521; --sel: #ece4d6; --btn: #ece4d6; --btn-ink: #141110;
+  }
+
+  /* ---- Layout ---- */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 Georgia, "Times New Roman", serif;
+  }
+  header, main, footer { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; letter-spacing: .02em; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  .legend { font-size: .9rem; color: var(--muted); margin-bottom: 16px; }
+  .legend b { color: var(--ink); }
+  .theme { float: right; }
+
+  /* One slot = heading + role + row of candidate cards + note field */
+  .slot { margin: 22px 0 8px; padding-top: 10px; border-top: 2px solid var(--edge); }
+  .slot h2 { font-size: 1.1rem; margin: 0; }
+  .slot .role { color: var(--muted); margin: 2px 0 10px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .note { width: 100%; margin-top: 8px; padding: 6px 8px; font: inherit;
+          background: var(--card); color: var(--ink); border: 1px solid var(--muted); border-radius: 4px; }
+
+  /* ---- Card face ---- */
+  label.card {
+    display: flex; flex-direction: column; cursor: pointer;
+    background: var(--card); border: 2px solid var(--edge); border-radius: 10px;
+    padding: 10px; min-height: 300px; position: relative;
+    transition: box-shadow .12s, transform .12s;
+  }
+  label.card:hover { transform: translateY(-2px); }
+  label.card.on { box-shadow: 0 0 0 4px var(--sel); }
+  .hue { font-weight: bold; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+  .name { font-weight: bold; }
+  .type { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); text-align: right; }
+  .art {
+    margin: 8px 0; height: 96px; border: 1px solid var(--edge); border-radius: 6px;
+    background: repeating-linear-gradient(45deg, var(--art) 0 6px, transparent 6px 12px);
+    display: grid; place-items: center; font-size: 2.6rem;
+  }
+  .line { margin: 4px 0; font-size: .92rem; }
+  .tag { display: inline-block; min-width: 42px; font-size: .7rem; font-weight: bold;
+         letter-spacing: .08em; padding: 1px 5px; border-radius: 3px; margin-right: 4px;
+         color: var(--card); vertical-align: 1px; }
+  .tag.free { background: var(--free); }
+  .tag.paid { background: var(--paid); }
+  .kw { font-variant: small-caps; font-weight: bold; }
+  .dur { display: flex; gap: 4px; margin: 2px 0 4px; }
+  .dur .tag { min-width: 0; }
+  .trig .ticon { display: inline-block; width: 1.3em; }
+  .why { margin-top: auto; padding-top: 8px; font-size: .8rem; color: var(--muted); font-style: italic; }
+  .pick { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; accent-color: var(--sel); }
+  .top { padding-right: 26px; }
+
+  .banner { margin: 0 0 10px; padding: 8px 10px; border: 2px dashed var(--accent); border-radius: 6px; color: var(--accent); }
+  /* ---- Mocked screens (phone width 390; the node panel wears the vellum look, W-02) ---- */
+  .fit { overflow: hidden; margin: 8px 0; border-radius: 6px; }
+  .mock { width: 390px; box-sizing: border-box; background: #0b0907; color: #ece0c8; padding: 10px; transform-origin: top left; }
+  .clipflag[hidden] { display: none; }
+  .clipflag { display: inline-block; font-size: .72rem; font-weight: bold; letter-spacing: .06em; color: #fff; background: #8e1b1b; padding: 1px 6px; border-radius: 3px; margin-top: 4px; }
+  .text { font-size: .92rem; margin: 4px 0; }
+  .row { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  label.card { min-height: 0; }
+  /* ---- Tabs ---- */
+  .tabs { max-width: 1100px; margin: 0 auto; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+          position: sticky; top: 0; background: var(--bg); padding: 8px 0; z-index: 2; }
+  .tabs button { margin: 0; background: transparent; color: var(--ink); border: 2px solid var(--edge); }
+  .tabs button[aria-selected="true"] { background: var(--btn); color: var(--btn-ink); }
+  .tabs .n { font-size: .8rem; opacity: .8; margin-left: 4px; }
+  .family { font-size: .85rem; color: var(--muted); margin-left: auto; }
+  .panel[hidden] { display: none; }
+  .blurb { color: var(--muted); margin: 10px 0 0; }
+  .tally { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
+  /* ---- Footer / output ---- */
+  footer { margin-top: 28px; padding-top: 12px; border-top: 2px solid var(--edge); }
+  textarea { width: 100%; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace;
+             background: var(--card); color: var(--ink); border: 1px solid var(--muted);
+             border-radius: 4px; padding: 8px; }
+  #general { min-height: 60px; }
+  #out { min-height: 220px; margin-top: 10px; }
+  button { font: inherit; padding: 8px 18px; border-radius: 6px; border: 0;
+           background: var(--btn); color: var(--btn-ink); cursor: pointer; margin: 8px 8px 0 0; }
+  .count { color: var(--muted); margin-left: 6px; }
+</style>
+<style>
+  .mock { width: 390px; box-sizing: border-box; background: #0b0907; color: #ece0c8; padding: 10px; transform-origin: top left; }
+  .mock.sum { background: #0b0907; padding: 22px 16px 18px; text-align: center; }
+  .mock .shead { font-family: 'MedievalSharp', serif; font-size: 26px; margin-bottom: 8px; color: #e0bf6a; letter-spacing: 2px; }
+  .mock .shead.loss { color: #b8442a; }
+  .mock .stot { font-family: 'Rosarivo', serif; font-size: 12px; color: #9c937f; margin-bottom: 14px; }
+  .mock .sline { font-family: 'Eagle Lake', serif; font-style: italic; font-size: 15px; line-height: 21px; color: #ece0c8; margin: 0 6px 18px; min-height: 84px; }
+  .mock .sbtn { display: inline-block; font-family: 'Uncial Antiqua', serif; font-size: 16px; color: #2a1d08; background: linear-gradient(#e0bf6a, #a8802e); padding: 8px 34px; border-radius: 3px; }
+  .fit { overflow: hidden; margin: 8px 0; border-radius: 6px; }
+  .text { font-size: .92rem; margin: 4px 0; }
+  .text b { font-variant: small-caps; letter-spacing: .04em; }
+  .portrait { height: 84px; width: auto; float: right; margin: 0 0 8px 12px; border: 1px solid var(--edge); border-radius: 6px; }
+  .slot .row { clear: both; }
+  .cur { font-size: .8rem; color: var(--muted); margin: 4px 0; font-style: italic; }
+  .row { grid-template-columns: repeat(auto-fill, minmax(290px, 1fr)); }
+  label.card { min-height: 0; }
+</style>
+<script src="ballot-kit.js"></script>
+</head>
+<body>
+<header>
+  <button class="theme" id="themeBtn" type="button" aria-label="Toggle colour theme">◐</button>
+  <h1>Chapter 1: the foes' aftermath lines</h1>
+  <p class="sub">Round 7 for NV2a (177.27). The line each of the 13 foes leaves on the victory and defeat screens, drafted on a mock of the screen it lands on.</p>
+  <p class="legend">
+    <b>Tick</b> what you keep. Ticking a and b means "merge" (say how in the note). <b>Nothing ticked in a row = redraw</b>; say why in the note.<br>
+    <b>a</b> and <b>b</b> are the three regular final-blow lines (brutal for a felling hit of 20 or more, quiet for 10 to 19, ironic under 10). a is at the rotation stop and b one stop up.
+    <b>c</b> is the one-draft lines: spare (the rotation stop), finish (stop 5) and the defeat line (stop 5, the foe's brutal cause line).
+    Stops: 1 plain, 2 hard (weather or time did it), 3 cruel (someone chose it), 4 cruelty at 11, 5 grief.
+    The mocks follow the end screens at phone width; they are close, not exact.
+  </p>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="Surfaces"></nav>
+<main id="slots"></main>
+
+<footer>
+  <label for="general"><b>General notes</b> (optional)</label>
+  <textarea id="general" placeholder="Anything about this round as a whole…"></textarea>
+  <button id="gen" type="button">Generate</button>
+  <button id="copy" type="button">Copy</button>
+  <span class="count" id="count"></span>
+  <textarea id="out" readonly placeholder="Press Save and submit or Mark complete, or Generate and copy this text back to Claude."></textarea>
+</footer>
+
+<script>
+/* DATA: one entry per slot (a foe) and one per candidate card. */
+const BALLOT_ID = 'narrator-enemy-aftermath-2026-12-07';
+const STOPS = { 1: 'plain', 2: 'hard', 3: 'cruel', 4: 'cruelty at 11', 5: 'grief' };
+const TABS = [
+  { key: 'A', name: 'Aftermath lines', blurb: 'The line on the victory screen (one of three regular lines by the felling hit, or the spare or finish line the mercy check picks) and the defeat line. Cap 45 words on a victory line, 40 on a defeat line.' },
+];
+const SLOTS = [
+ {
+  "slot": "A-01",
+  "foe": "Quay-Crab",
+  "portrait": "quay-crab",
+  "tier": "normal",
+  "role": "A normal foe. The regular lines are at stop 1 (a) and stop 2 (b). The spare line is at stop 1, the finish and defeat lines at stop 5."
+ },
+ {
+  "slot": "A-02",
+  "foe": "Net-Mender",
+  "portrait": "net-mender",
+  "tier": "normal",
+  "role": "A normal foe. The regular lines are at stop 2 (a) and stop 3 (b). The spare line is at stop 2, the finish and defeat lines at stop 5."
+ },
+ {
+  "slot": "A-03",
+  "foe": "Coralback",
+  "portrait": "coralback",
+  "tier": "normal",
+  "role": "A normal foe. The regular lines are at stop 1 (a) and stop 2 (b). The spare line is at stop 1, the finish and defeat lines at stop 5."
+ },
+ {
+  "slot": "A-04",
+  "foe": "Brine-Widow",
+  "portrait": "brine-widow",
+  "tier": "normal",
+  "role": "A normal foe. The regular lines are at stop 3 (a) and stop 4 (b). The spare line is at stop 3, the finish and defeat lines at stop 5."
+ },
+ {
+  "slot": "A-05",
+  "foe": "Bilge-Stalker",
+  "portrait": "bilge-stalker",
+  "tier": "normal",
+  "role": "A normal foe. The regular lines are at stop 1 (a) and stop 2 (b). The spare line is at stop 1, the finish and defeat lines at stop 5."
+ },
+ {
+  "slot": "A-06",
+  "foe": "The Cave Choir",
+  "portrait": "cave-choir",
+  "tier": "elite",
+  "role": "An elite. The regular lines are at stop 4 (a) and stop 5 (b). It never offers the choice, so there is no spare or finish line. The defeat line is at stop 5."
+ },
+ {
+  "slot": "A-07",
+  "foe": "The Tithe-Collector",
+  "portrait": "tithe-collector",
+  "tier": "elite",
+  "role": "An elite. The regular lines are at stop 1 (a) and stop 2 (b). It never offers the choice, so there is no spare or finish line. The defeat line is at stop 5."
+ },
+ {
+  "slot": "A-08",
+  "foe": "Saltwick Swarm",
+  "portrait": "saltwick-swarm",
+  "tier": "elite",
+  "role": "An elite. The regular lines are at stop 5 (a) and stop 5 again, reworded (b). It never offers the choice, so there is no spare or finish line. The defeat line is at stop 5."
+ },
+ {
+  "slot": "A-09",
+  "foe": "The Lamplighter",
+  "portrait": "lamplighter",
+  "tier": "elite",
+  "role": "An elite. The regular lines are at stop 1 (a) and stop 2 (b). It never offers the choice, so there is no spare or finish line. The defeat line is at stop 5."
+ },
+ {
+  "slot": "A-10",
+  "foe": "The Wrecker",
+  "portrait": "wrecker",
+  "tier": "elite",
+  "role": "An elite. The regular lines are at stop 2 (a) and stop 3 (b). It never offers the choice, so there is no spare or finish line. The defeat line is at stop 5."
+ },
+ {
+  "slot": "A-11",
+  "foe": "The Wreckmaster",
+  "portrait": "wreckmaster",
+  "tier": "elite",
+  "role": "An elite. The regular lines are at stop 1 (a) and stop 2 (b). It never offers the choice, so there is no spare or finish line. The defeat line is at stop 5."
+ },
+ {
+  "slot": "A-12",
+  "foe": "The Half-Taken",
+  "portrait": "tide-gate",
+  "tier": "elite",
+  "role": "An elite. The regular lines are at stop 3 (a) and stop 4 (b). It never offers the choice, so there is no spare or finish line. The defeat line is at stop 5."
+ },
+ {
+  "slot": "A-13",
+  "foe": "The Saint Beneath",
+  "portrait": "saint-beneath",
+  "tier": "boss",
+  "role": "The boss. The regular lines are at stop 1 (a) and stop 2 (b). It never offers the choice, so there is no spare or finish line. The defeat line is at stop 5."
+ }
+];
+const CARDS = [
+ {
+  "id": "A-01a",
+  "slot": "A-01",
+  "kind": "set",
+  "stop": 1,
+  "lines": {
+   "brutal": "The shell splits along its old seam and the mud takes what spills out. The quay stands as it stood.",
+   "quiet": "It settles into the mud it worked all its life. The tide comes up to cover it, as it covers everything.",
+   "ironic": "It never let go of a thing in its life. The mud lets go of it quickly."
+  }
+ },
+ {
+  "id": "A-01b",
+  "slot": "A-01",
+  "kind": "set",
+  "stop": 2,
+  "lines": {
+   "brutal": "The claw comes away in your hand and the rest goes under the quay. What the winters left of it, the mud takes without remark.",
+   "quiet": "It stops working the mud. The gallows above it creak in the wind and are not interested.",
+   "ironic": "The mud it fed on was never particular either. It closes over the crab as it closed over all the rest."
+  }
+ },
+ {
+  "id": "A-01c",
+  "slot": "A-01",
+  "kind": "one",
+  "stop": 5,
+  "spareStop": 1,
+  "spare": "It backs under the quay and the mud closes behind it. It will go on working the shore as it always has.",
+  "finish": "You cut the claw from the body and it closes on nothing. The rest you leave in the mud, where it found so many others.",
+  "defeat": "It takes you by the leg as it took what came down from the last rope. You are not heavy. The mud has had worse, and it does not let go."
+ },
+ {
+  "id": "A-02a",
+  "slot": "A-02",
+  "kind": "set",
+  "stop": 2,
+  "lines": {
+   "brutal": "You cut through him and the net goes with him, knot by knot. The dark water takes both, as it took them the first time.",
+   "quiet": "His hands go on tying after he has fallen. The knots are good. They hold nothing now.",
+   "ironic": "He never noticed he had drowned. He does not notice this either."
+  }
+ },
+ {
+  "id": "A-02b",
+  "slot": "A-02",
+  "kind": "set",
+  "stop": 3,
+  "lines": {
+   "brutal": "You open him and dark water comes out, not blood. The net falls from his hands and the harbour keeps it, as it kept him.",
+   "quiet": "He ties a last knot in the dark and lets the net fall. Nobody on the quay asks after him, and nobody asked before.",
+   "ironic": "Whoever set him to the mending never told him to stop. He does not stop now, and you are the first to make him."
+  }
+ },
+ {
+  "id": "A-02c",
+  "slot": "A-02",
+  "kind": "one",
+  "stop": 5,
+  "spareStop": 2,
+  "spare": "He goes back to his net and ties by feel in the dark. The sea took the man and left the work.",
+  "finish": "You take the net from him and pull it tight, and he does not stop mending. The knots are good. They hold him as well as they ever held a fish.",
+  "defeat": "He casts the net over you without a word, every knot good. You are mended into it, and the harbour hauls you in as it hauls everything, a little at a time."
+ },
+ {
+  "id": "A-03a",
+  "slot": "A-03",
+  "kind": "set",
+  "stop": 1,
+  "lines": {
+   "brutal": "The crown splits down the middle and the red goes out of it. The harbour steps are cold stone again.",
+   "quiet": "It stops on the harbour steps. The crown stays the colour of fire and warms nothing, as it always did.",
+   "ironic": "It never reached the upper town. The old ones at the windows never reached anything either, and they keep looking."
+  }
+ },
+ {
+  "id": "A-03b",
+  "slot": "A-03",
+  "kind": "set",
+  "stop": 2,
+  "lines": {
+   "brutal": "You break the crown from its back and it comes away like frozen fire. The hard winter has the rest.",
+   "quiet": "It lies on the steps and the cold takes it, as the cold takes the old ones at the windows.",
+   "ironic": "It was the colour of fire and warmed nothing. It goes out, and nothing in the town is colder for it."
+  }
+ },
+ {
+  "id": "A-03c",
+  "slot": "A-03",
+  "kind": "one",
+  "stop": 5,
+  "spareStop": 1,
+  "spare": "It climbs on toward the upper town, where every window faces the keep. Nobody there will light a fire for it.",
+  "finish": "You break the crown off its back and the red does not go out at once. It lies on the step a long while, the colour of fire, and nobody in the upper town comes down to see.",
+  "defeat": "You lie on the harbour steps and the cold comes into you from the stone. The crown is the colour of fire above you and warms nothing. Every window in the upper town faces the keep."
+ },
+ {
+  "id": "A-04a",
+  "slot": "A-04",
+  "kind": "set",
+  "stop": 3,
+  "lines": {
+   "brutal": "You put her down on the pier planks and she goes quietly, her fist still shut on the salt. Cargo first, as the rule has it.",
+   "quiet": "She sits down at the pier end with her back to the water. The fist opens, and the salt blows away.",
+   "ironic": "She took every swimmer for her husband, and she takes you for him to the end. For once the mistake is a kindness."
+  }
+ },
+ {
+  "id": "A-04b",
+  "slot": "A-04",
+  "kind": "set",
+  "stop": 4,
+  "lines": {
+   "brutal": "She falls on the pier planks and the cargo goes on coming in. The custom is that nobody stops for the water, and nobody stops for her.",
+   "quiet": "She lies on the pier and nobody turns from the cargo to look. The custom is older than her grief, and it has outlasted it.",
+   "ironic": "She held the rope and kept the rule, and the rule has kept her ever since. It does not let her go now either."
+  }
+ },
+ {
+  "id": "A-04c",
+  "slot": "A-04",
+  "kind": "one",
+  "stop": 5,
+  "spareStop": 3,
+  "spare": "She opens her fist and the salt falls. The town let her stand there a long while, and it will let her stand there longer.",
+  "finish": "You fell her at the pier end and she reaches for you, calling the name of the man she kept to the rule for. The salt runs out of her hand over the planks. The cargo is still coming in.",
+  "defeat": "She holds your head under with the same hands that held the rope. The rule is the rule, and the cargo comes in before any man in the water. You are the swimmer, and she is keeping faith."
+ },
+ {
+  "id": "A-05a",
+  "slot": "A-05",
+  "kind": "set",
+  "stop": 1,
+  "lines": {
+   "brutal": "It comes apart on the shore road and the bilge water runs out of it. The hulls it came from are still on the beach.",
+   "quiet": "It settles at the roadside and the smell goes out of the air. The town does not come to look.",
+   "ironic": "It hunted these roads in a poor year, and it dies as thin as the town."
+  }
+ },
+ {
+  "id": "A-05b",
+  "slot": "A-05",
+  "kind": "set",
+  "stop": 2,
+  "lines": {
+   "brutal": "You break it open and the black water pours across the road. It was a poor year, and it was no fatter than the rest.",
+   "quiet": "It lies down in the ditch it hunted from. The wind comes off the hulls and nothing answers it.",
+   "ironic": "The town was thin and polite about the wrecks. It was neither, and now it is neither and dead."
+  }
+ },
+ {
+  "id": "A-05c",
+  "slot": "A-05",
+  "kind": "one",
+  "stop": 5,
+  "spareStop": 1,
+  "spare": "It goes back into the hulls the town drags ashore. It will be there on the road to the chained bridge when you next walk it.",
+  "finish": "You hold it down in the bilge water until it stops. It does not cry out. The town has heard the like all this poor year, and no shutter opens.",
+  "defeat": "It has you in the bilge before you can cry out. The town is thin and polite and keeps its shutters closed. You are not much, but it is a poor year, and you are something."
+ },
+ {
+  "id": "A-06a",
+  "slot": "A-06",
+  "kind": "set",
+  "stop": 4,
+  "lines": {
+   "brutal": "The hymn stops in the middle of a verse and the drowned come down among their pews. The town above heard them sing for years and never once rowed out.",
+   "quiet": "One voice goes on after the rest, and then it stops too. Those who know better will be glad of the quiet.",
+   "ironic": "They held the service for years with no one to hear it. You were the first to listen, and you ended it."
+  }
+ },
+ {
+  "id": "A-06b",
+  "slot": "A-06",
+  "kind": "set",
+  "stop": 5,
+  "lines": {
+   "brutal": "They rowed home from the chapel all in one boat, and now they go down again, all together, in the dark under the cliff.",
+   "quiet": "The hymn thins to one voice, and that voice is not praying. It is asking to be let go home.",
+   "ironic": "They came for a service and you gave them the end of one. The sea is a better priest than you, and it was there first."
+  }
+ },
+ {
+  "id": "A-06c",
+  "slot": "A-06",
+  "kind": "one",
+  "stop": 5,
+  "spareStop": 4,
+  "defeat": "You go down among the pews and join the hymn, and you do not choose to. Those who know better pass the cliff and do not listen. You were the one who listened."
+ },
+ {
+  "id": "A-07a",
+  "slot": "A-07",
+  "kind": "set",
+  "stop": 1,
+  "lines": {
+   "brutal": "You break him at the knee and again at the neck. The ledger falls open and the pages drink the blood, still owed.",
+   "quiet": "He sets his ledger down and does not remember what for. Every light on this coast is still owed for.",
+   "ironic": "He forgot why he must collect. You have given him a reason to stop, and he does not remember that either."
+  }
+ },
+ {
+  "id": "A-07b",
+  "slot": "A-07",
+  "kind": "set",
+  "stop": 2,
+  "lines": {
+   "brutal": "He goes down on his face with the ledger under him. His will went many moons ago, and now the rest of him follows it.",
+   "quiet": "The collecting stops where it started, with nobody paid. Nobody on the coast will say it was missed.",
+   "ironic": "He called to collect, and was himself collected. Nobody has marked it in any book."
+  }
+ },
+ {
+  "id": "A-07c",
+  "slot": "A-07",
+  "kind": "one",
+  "stop": 5,
+  "spareStop": 1,
+  "defeat": "He enters you in the ledger. You are owed for, and then you are collected. He does not remember why, and he does not look up."
+ },
+ {
+  "id": "A-08a",
+  "slot": "A-08",
+  "kind": "set",
+  "stop": 5,
+  "lines": {
+   "brutal": "You beat the glow down into the weed until nothing in it is lit. Fishermen set their pots by that light once, and it led them here.",
+   "quiet": "The glow goes down into the weed a little at a time. It was kind to the fishermen on nights the harbour showed no lamp, and then the cove took them.",
+   "ironic": "The cold light that led the fishermen in goes out, and nobody is led anywhere by it again. It does not feel like a rescue."
+  }
+ },
+ {
+  "id": "A-08b",
+  "slot": "A-08",
+  "kind": "set",
+  "stop": 5,
+  "lines": {
+   "brutal": "The light dies in the cove weed and the water is dark and cold, as it was for the men who followed it in. Their pots are still down there.",
+   "quiet": "It thins out over the weed. The men who set their pots by it were not rescued, and neither is it.",
+   "ironic": "It was a light to steer by on dark nights. You have put it out, and now the cove is as dark as it always meant to be."
+  }
+ },
+ {
+  "id": "A-08c",
+  "slot": "A-08",
+  "kind": "one",
+  "stop": 5,
+  "spareStop": 5,
+  "defeat": "You follow the glow into the cove as the fishermen did. It is a clean light, and you do not feel the cold until the water is over your head."
+ },
+ {
+  "id": "A-09a",
+  "slot": "A-09",
+  "kind": "set",
+  "stop": 1,
+  "lines": {
+   "brutal": "You strike him down on the lighthouse path and the lantern rolls out of his hand. He reaches for it, and he is still reaching when he stops.",
+   "quiet": "He sets the lantern on the path and sits beside it. The tower above is dark, and he does not look up.",
+   "ironic": "He was late to a tower that was never lit. He is later still."
+  }
+ },
+ {
+  "id": "A-09b",
+  "slot": "A-09",
+  "kind": "set",
+  "stop": 2,
+  "lines": {
+   "brutal": "You break him across the path and the lantern goes out. He swept the lamp room once, and the lamp room is swept of him now.",
+   "quiet": "The lantern gutters on the path. The winters took all of him but the habit, and now they take the habit.",
+   "ironic": "He climbed every night as though the tower were lit. You have told him it is not, in the only way left."
+  }
+ },
+ {
+  "id": "A-09c",
+  "slot": "A-09",
+  "kind": "one",
+  "stop": 5,
+  "spareStop": 1,
+  "defeat": "You lie on the lighthouse path, and he climbs past with the lantern, late to a tower nobody lit. The winters took all of him but the habit, and the habit steps over you."
+ },
+ {
+  "id": "A-10a",
+  "slot": "A-10",
+  "kind": "set",
+  "stop": 2,
+  "lines": {
+   "brutal": "You put him over the cliff edge and the rocks take him as they took every sail he watched for.",
+   "quiet": "He sits down on the cliff and looks out to sea. There is no sail. He keeps watching.",
+   "ironic": "The town lived on what the rocks bring in. The rocks brought you in, and he is the one they keep."
+  }
+ },
+ {
+  "id": "A-10b",
+  "slot": "A-10",
+  "kind": "set",
+  "stop": 3,
+  "lines": {
+   "brutal": "He goes down on the cliff path and the rope runs out of his hand. He watched the sea for sails, and no one watches the cliff for him.",
+   "quiet": "He stops watching the sea. The living the town takes from the rocks goes on without him, as it went on before him.",
+   "ironic": "He watched for sails all his life. The first to come to him was you, and you were not worth the wait."
+  }
+ },
+ {
+  "id": "A-10c",
+  "slot": "A-10",
+  "kind": "one",
+  "stop": 5,
+  "spareStop": 2,
+  "defeat": "He watches the sea for sails over your body. There is nothing in it for you now. The rocks have what they were owed, and the town has its living."
+ },
+ {
+  "id": "A-11a",
+  "slot": "A-11",
+  "kind": "set",
+  "stop": 1,
+  "lines": {
+   "brutal": "He goes down on the causeway with the sabre still in his hand and the sea comes up to take the rest. It gives back what it takes, and not as it took it.",
+   "quiet": "He stands a moment among the offerings on the tide line, and then he does not. His orders are still in him.",
+   "ironic": "He came ashore with orders. You have countermanded them, and he has nobody left to tell."
+  }
+ },
+ {
+  "id": "A-11b",
+  "slot": "A-11",
+  "kind": "set",
+  "stop": 2,
+  "lines": {
+   "brutal": "He goes over on the causeway with the pistol spent. The tide comes up and takes his orders with him, and gives back nothing.",
+   "quiet": "He lies among the offerings on the tide line, as though they were left for him.",
+   "ironic": "The sea gave him back, and not as it took him. You have given him back to it, and it is not particular."
+  }
+ },
+ {
+  "id": "A-11c",
+  "slot": "A-11",
+  "kind": "one",
+  "stop": 5,
+  "spareStop": 1,
+  "defeat": "He stands over you among the offerings as though you were one, left for him on the tide line. The sea gives back what it takes, and not as it took it, and you will be given back."
+ },
+ {
+  "id": "A-12a",
+  "slot": "A-12",
+  "kind": "set",
+  "stop": 3,
+  "lines": {
+   "brutal": "You take the half the sea left, and he does not resist. The tide comes in over the causeway and finds nothing to take.",
+   "quiet": "He lies down on the causeway and the tide comes up over him. He is waited for no longer.",
+   "ironic": "He waited so long to be finished, and you took no pains over it. It was quick, and he is owed nothing for it."
+  }
+ },
+ {
+  "id": "A-12b",
+  "slot": "A-12",
+  "kind": "set",
+  "stop": 4,
+  "lines": {
+   "brutal": "You finish the offering he was left as, and the sea has all of him now. Whoever left him on the tide line will not hear of it, and would not look.",
+   "quiet": "He is whole nowhere and finished at last. The tide lays him down gently, which is more than the ones who left him did.",
+   "ironic": "They left him as a gift for the one in the keep, and you have taken it before the keep could. He would have laughed, had he the breath."
+  }
+ },
+ {
+  "id": "A-12c",
+  "slot": "A-12",
+  "kind": "one",
+  "stop": 5,
+  "spareStop": 3,
+  "defeat": "You are laid on the causeway at the tide line, an offering of your own. The sea takes half of you, and then it waits, as it waits for him. It will come back each tide for the rest."
+ },
+ {
+  "id": "A-13a",
+  "slot": "A-13",
+  "kind": "set",
+  "stop": 1,
+  "lines": {
+   "brutal": "The Saint goes down beside the lamp he bought, and the sea comes up through the floor for what it is owed. It is thirty years late.",
+   "quiet": "He sits down by the lamp again. The town above still prays to him, and they do not know whom.",
+   "ironic": "The town prays to him and does not know his name, and neither does he. You have killed a man nobody remembers."
+  }
+ },
+ {
+  "id": "A-13b",
+  "slot": "A-13",
+  "kind": "set",
+  "stop": 2,
+  "lines": {
+   "brutal": "You break the Saint beside the lamp, and the sea that kept him thirty years takes him down at last. The lamp is safe. That is the end of what he wanted.",
+   "quiet": "He is quiet beside the lamp. Thirty years have done to him what the sea does to anything left in it.",
+   "ironic": "He bought the lamp to keep it safe. You have kept it safe from him, and nobody in the harbour will thank you, as they did not thank him."
+  }
+ },
+ {
+  "id": "A-13c",
+  "slot": "A-13",
+  "kind": "one",
+  "stop": 5,
+  "spareStop": 1,
+  "defeat": "He keeps you as he keeps the lamp, close and safe and below. The town prays above you in the dark to a name nobody remembers. They do not pray for you. They do not know you are down here."
+ }
+];
+const CAPS = { set: 45, one: 40 };
+
+/* RENDER */
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const words = (s) => s.split(/\s+/).filter(Boolean).length;
+
+/** The end screen: the headline, the paid line, the one italic line, CONTINUE at the foot. */
+const screenMock = (head, loss, line) => `
+  <div class="mock sum"><div class="shead ${loss ? 'loss' : ''}">${head}</div>
+    <div class="stot">${loss ? 'You fall.' : '+ shillings, + experience'}</div>
+    <div class="sline">${esc(line)}</div><div class="sbtn">CONTINUE</div></div>`;
+
+const fit = (inner) => `<div class="fit"><div class="zoom">${inner}</div></div>`;
+
+const cardBody = (card) => {
+  if (card.kind === 'set') {
+    const l = card.lines;
+    return fit(screenMock('VICTORY', false, l.brutal)) +
+      `<div class="text"><b>brutal</b> (20 or more): ${esc(l.brutal)}</div>` +
+      `<div class="text"><b>quiet</b> (10 to 19): ${esc(l.quiet)}</div>` +
+      `<div class="text"><b>ironic</b> (under 10): ${esc(l.ironic)}</div>`;
+  }
+  return fit(screenMock('DEFEAT', true, card.defeat)) +
+    (card.spare ? `<div class="text"><b>spare</b> (stop ${card.spareStop}): ${esc(card.spare)}</div><div class="text"><b>finish</b>: ${esc(card.finish)}</div>` : '') +
+    `<div class="text"><b>defeat</b>: ${esc(card.defeat)}</div>`;
+};
+
+const cardWords = (card) => (card.kind === 'set'
+  ? Math.max(...Object.values(card.lines).map(words))
+  : Math.max(...[card.spare, card.finish, card.defeat].filter(Boolean).map(words)));
+
+const cardHtml = (card) => `
+  <label class="card" data-id="${card.id}">
+    <input class="pick" type="checkbox" value="${card.id}" aria-label="Keep ${card.id}">
+    <div class="top"><span class="name">${card.id}</span><span class="type">${card.kind === 'set' ? 'regular' : 'one-draft'} · stop ${card.stop} · ${STOPS[card.stop]}</span></div>
+    ${cardBody(card)}
+    <div class="why">Longest line ${cardWords(card)} of ${CAPS[card.kind]} words.</div>
+  </label>`;
+
+const slotHtml = (s) => `
+  <section class="slot" data-slot="${s.slot}">
+    <h2>${s.slot} · ${esc(s.foe)}</h2>
+    <p class="role">${esc(s.role)}</p>
+    <img class="portrait" src="narrator-enemies/${s.portrait}.webp" alt="${esc(s.foe)} portrait">
+    <div class="row">${CARDS.filter((c) => c.slot === s.slot).map(cardHtml).join('')}</div>
+    <input class="note" type="text" data-note="${s.slot}" placeholder="Note for ${s.slot}: redraw ask, merge rule, a word to change (optional)">
+  </section>`;
+
+const panelHtml = (t, i) => `
+  <div class="panel" id="panel-${t.key}" role="tabpanel" ${i ? 'hidden' : ''}>
+    <p class="blurb"><b>${t.name}</b>: ${esc(t.blurb)}</p>
+    ${SLOTS.filter((s) => s.slot.startsWith(t.key + '-')).map(slotHtml).join('')}
+  </div>`;
+const tabHtml = (t, i) =>
+  `<button type="button" role="tab" data-tab="${t.key}" aria-selected="${i === 0}">${t.name}<span class="n" data-n="${t.key}"></span></button>`;
+
+document.getElementById('slots').innerHTML = TABS.map(panelHtml).join('');
+document.getElementById('tabs').innerHTML = TABS.map(tabHtml).join('');
+
+const showTab = (key) => {
+  document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === key)));
+  TABS.forEach((t) => { document.getElementById(`panel-${t.key}`).hidden = t.key !== key; });
+  layout();
+};
+document.getElementById('tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tab]');
+  if (b) showTab(b.dataset.tab);
+});
+
+/* STATE */
+const kept = () => [...document.querySelectorAll('.pick:checked')].map((i) => i.value);
+const refresh = () => {
+  const k = kept();
+  document.querySelectorAll('label.card').forEach((l) =>
+    l.classList.toggle('on', l.querySelector('.pick').checked));
+  document.getElementById('count').textContent = `${k.length} kept of ${CARDS.length}`;
+  TABS.forEach((t) => {
+    const cards = CARDS.filter((c) => c.id.startsWith(t.key + '-'));
+    const here = k.filter((id) => id.startsWith(t.key + '-'));
+    document.querySelector(`[data-n="${t.key}"]`).textContent = `${here.length}/${cards.length}`;
+  });
+};
+document.getElementById('slots').addEventListener('change', refresh);
+refresh();
+
+/* OUTPUT: one line per slot, the regular set (a or b) and the one-draft lines (c) judged apart. */
+const slotLine = (s, keptIds) => {
+  const regular = [s.slot + 'a', s.slot + 'b'];
+  const one = s.slot + 'c';
+  const keep = regular.filter((id) => keptIds.includes(id));
+  const note = document.querySelector(`[data-note="${s.slot}"]`).value.trim();
+  const reg = keep.length === 0 ? 'REDRAW' : keep.length === 1 ? `KEEP ${keep[0]}` : `MERGE ${keep.join(' + ')}`;
+  const cut = regular.filter((id) => !keptIds.includes(id));
+  return `${s.slot}: regular ${reg}` + (keep.length ? ` | cut: ${cut.join(', ') || '-'}` : '') +
+    ` | one-draft ${keptIds.includes(one) ? 'KEEP ' + one : 'REDRAW'}` +
+    (note ? ` | note: ${note}` : '');
+};
+const sheet = () => {
+  const k = kept();
+  const general = document.getElementById('general').value.trim();
+  return [
+    `BALLOT: ${BALLOT_ID} (NV2a foes' aftermath lines, round 7)`,
+    `kept ${k.length} of ${CARDS.length}`,
+    ...TABS.flatMap((t) => [
+      `-- ${t.name} --`,
+      ...SLOTS.filter((s) => s.slot.startsWith(t.key + '-')).map((s) => slotLine(s, k)),
+    ]),
+    general ? `general: ${general}` : null,
+  ].filter(Boolean).join('\n');
+};
+
+/* Fit each 390px mock to its card. */
+const fitMocks = () => document.querySelectorAll('.fit').forEach((f) => {
+  if (!f.clientWidth) return; const z = f.querySelector('.zoom'); const s = Math.min(1, f.clientWidth / 390);
+  z.style.transform = 'scale(' + s + ')'; z.style.transformOrigin = 'top left';
+  f.style.height = (z.firstElementChild.offsetHeight * s) + 'px';
+});
+const layout = () => { fitMocks(); };
+addEventListener('resize', layout);
+(document.fonts ? document.fonts.ready : Promise.resolve()).then(layout);
+if (document.fonts) document.fonts.addEventListener('loadingdone', layout);
+layout();
+
+/* Generate, Copy, autosave, Clear, Save and submit and Mark complete come from the ballot kit. */
+BallotKit.mount({ ballotId: BALLOT_ID, sheet, onChange: refresh });
+
+/* Theme toggle: flips data-theme on <html>; no storage. */
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme
+    ? root.dataset.theme === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+});
+</script>
+</body>
+</html>
