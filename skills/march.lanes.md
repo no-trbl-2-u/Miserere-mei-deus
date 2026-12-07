@@ -37,7 +37,7 @@ Copy it out of the comment to make it one.
 ## lane: pr-watch
 - hook: pre
 - when: always (every tick)
-- run: list in the tick's output, never acting on them: the open `loop:pr` PR numbers `node scripts/loop-land.mjs count` prints (a count and numbers only, no ages; the loop never closes one, D86); each PR labelled `loop:pr-stuck` (`pr-autofix` gave up after two runs, D87), with its number and failing check; each open row in `plan/NEEDS_T.md` (T's own moves, D94), one line each: its slug, what T does, and `seen N×`
+- run: list in the tick's output, never acting on them: each open `loop:pr` PR older than 7 days ("open 7d+, waiting on T"; `node scripts/loop-land.mjs count` gives the numbers but no ages, so read each PR's `created_at`; the loop never closes one, D86); each PR labelled `loop:pr-stuck` (`pr-autofix` gave up after two runs, D87), with its number and failing check; each open row in `plan/NEEDS_T.md` (T's own moves, D94), one line each: its slug, what T does, and `seen N×`
 - return: continue
 
 ## lane: report-sweep
