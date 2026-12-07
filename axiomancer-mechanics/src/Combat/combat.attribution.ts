@@ -163,7 +163,7 @@ function fellingDamageField(state: CombatEncounterState): { fellingDamage?: numb
  * overkill included; a status tick (clamped to the VITAE it removed), a RADIANCE
  * and a MERCY burst log only what landed.
  *
- * Events read in log order. A RIPOSTE or a spike that starts a damage-instance
+ * Events read in log order. A spike that starts a damage-instance
  * clock logs the clock's tick before its own event, so when that tick fells the
  * foe the counter is the newer event and names the felling hit. That only
  * shifts the tier at the margin; the engine's event order is left as it is.
@@ -173,7 +173,7 @@ export function fellingDamageOf(state: CombatEncounterState): number | null {
         const ev = state.log[i];
         if (ev.kind === 'damage-dealt' && ev.target === 'enemy' && ev.amount > 0) return ev.amount;
         if (ev.kind === 'dot-tick' && ev.target === 'enemy' && ev.amount > 0) return ev.amount;
-        if ((ev.kind === 'spike-struck' || ev.kind === 'riposte-fired' || ev.kind === 'radiance-struck' || ev.kind === 'mercy-burst') && ev.amount > 0) return ev.amount;
+        if ((ev.kind === 'spike-struck' || ev.kind === 'radiance-struck' || ev.kind === 'mercy-burst') && ev.amount > 0) return ev.amount;
     }
     return null;
 }
