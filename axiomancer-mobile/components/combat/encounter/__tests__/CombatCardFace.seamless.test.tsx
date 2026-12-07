@@ -16,6 +16,7 @@ import { rollEncounterDice } from '@mechanics';
 import { CombatCardFace, useCombatBoardStyles } from '@/components/combat/encounter/CombatBoard';
 import { buildCombatViewModel } from '@/state/presenters/combat-encounter.engine';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
+import { imageCount, unnamedImages } from '@/test-utils/unnamedImages';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
 function firstCard() {
@@ -45,6 +46,12 @@ describe('CombatCardFace — seamless art', () => {
         expect(s.plateArtWrap!.padding ?? 0).toBe(0);
         expect(s.plateArtWrap!.backgroundColor).toBeUndefined();
         expect(s.plateArtFrame!.backgroundColor).toBeUndefined();
+    });
+
+    it('the face art is hidden from the reader: the card is named by its face', () => {
+        render(withAllProviders(<CombatCardFace card={firstCard()} width={120} height={176} />).tree);
+        expect(imageCount(screen.UNSAFE_root)).toBeGreaterThan(0);
+        expect(unnamedImages(screen.UNSAFE_root)).toEqual([]);
     });
 
     it('the rendered face, small and large, draws none of them', () => {

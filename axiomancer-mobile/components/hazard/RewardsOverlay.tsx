@@ -260,6 +260,7 @@ export function RewardsOverlay({
                     }}
                     accessibilityRole="button"
                     accessibilityState={{ disabled: !canConfirm }}
+                    accessibilityLabel={!hasOffer ? 'ONWARD' : picked !== null ? 'TAKE IT — ONWARD' : 'CHOOSE A CARD'}
                     testID="hazard-rewards-confirm"
                     style={[
                         styles.confirmBtn,

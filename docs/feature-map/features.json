@@ -370,7 +370,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/(tabs)/deck/__tests__/DeckScreen.test.tsx, axiomancer-mobile/components/deck/__tests__/DeckCardTile.test.tsx, axiomancer-mobile/components/deck/__tests__/DeckOpenCard.keywords.test.tsx, ..."
+        "source": "axiomancer-mobile/app/(tabs)/deck/__tests__/DeckScreen.test.tsx, axiomancer-mobile/components/__tests__/image-names.test.tsx, axiomancer-mobile/components/deck/__tests__/DeckCardTile.test.tsx, ..."
       },
       "needsPitch": {
         "value": false,
@@ -428,7 +428,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/experience/__tests__/self-ledger-satchel.test.tsx, axiomancer-mobile/components/inventory/SlotBanner.test.tsx, axiomancer-mobile/components/inventory/__tests__/EquipmentDetailModal.test.tsx, ..."
+        "source": "axiomancer-mobile/components/__tests__/pressable-names.test.tsx, axiomancer-mobile/components/experience/__tests__/self-ledger-satchel.test.tsx, axiomancer-mobile/components/inventory/SlotBanner.test.tsx, ..."
       },
       "needsPitch": {
         "value": true,
@@ -1124,7 +1124,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/__tests__/RestGate.test.tsx, axiomancer-mobile/scripts/smoke-screens.test.mjs, axiomancer-mobile/state/e2e/elite-respawn.ER1.test.tsx, ..."
+        "source": "axiomancer-mobile/components/__tests__/RestGate.test.tsx, axiomancer-mobile/components/__tests__/image-names.test.tsx, axiomancer-mobile/scripts/smoke-screens.test.mjs, ..."
       },
       "needsPitch": {
         "value": false,
@@ -1211,7 +1211,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/travel.screen.test.tsx, axiomancer-mobile/assets/images/travel/__tests__/travel-scenes.test.ts, axiomancer-mobile/components/__tests__/TravelGate.test.tsx"
+        "source": "axiomancer-mobile/app/__tests__/travel.screen.test.tsx, axiomancer-mobile/assets/images/travel/__tests__/travel-scenes.test.ts, axiomancer-mobile/components/__tests__/TravelGate.test.tsx, ..."
       },
       "needsPitch": {
         "value": false,

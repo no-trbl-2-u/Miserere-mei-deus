@@ -550,6 +550,8 @@ function Plate({ sheet, ground }: { sheet: MapSheet; ground: string }) {
             <>
                 <View style={[StyleSheet.absoluteFillObject, { backgroundColor: ground }]} />
                 <Image
+                    accessible={false}
+                    importantForAccessibility="no"
                     source={sheet.backdrop}
                     style={[StyleSheet.absoluteFillObject, { opacity: sheet.plateOpacity }]}
                     contentFit="cover"
@@ -560,8 +562,10 @@ function Plate({ sheet, ground }: { sheet: MapSheet; ground: string }) {
     }
     return (
         <>
-            <Image source={sheet.fadedBackdrop} style={StyleSheet.absoluteFillObject} contentFit="cover" tintColor={ground} testID="map-backdrop-ground" />
+            <Image accessible={false} importantForAccessibility="no" source={sheet.fadedBackdrop} style={StyleSheet.absoluteFillObject} contentFit="cover" tintColor={ground} testID="map-backdrop-ground" />
             <Image
+                accessible={false}
+                importantForAccessibility="no"
                 source={sheet.fadedBackdrop}
                 style={[StyleSheet.absoluteFillObject, { opacity: sheet.plateOpacity }]}
                 contentFit="cover"
@@ -603,7 +607,7 @@ function FogDrift({ viewport, tile, ms, opacity, still }: {
             style={[{ position: 'absolute', left: 0, top: 0, width: cols * tile, height: rows * tile, flexDirection: 'row', flexWrap: 'wrap', opacity }, slide]}
         >
             {Array.from({ length: cols * rows }, (_, i) => (
-                <Image key={i} source={MAP_FOG.drift} style={{ width: tile, height: tile }} contentFit="fill" />
+                <Image accessible={false} importantForAccessibility="no" key={i} source={MAP_FOG.drift} style={{ width: tile, height: tile }} contentFit="fill" />
             ))}
         </Animated.View>
     );
@@ -976,7 +980,7 @@ export function MapCanvas({ nodes, edges, sheet, overlays, insets, mapId, locato
                 larger, nearer one faster (stopped under reduced motion). The
                 plate covers them, so the drift shows only past its rim. */}
             <View style={[StyleSheet.absoluteFillObject, styles.graphBackground]} pointerEvents="none">
-                <Image source={MAP_FOG.still} style={StyleSheet.absoluteFillObject} contentFit="cover" testID="map-fog" />
+                <Image accessible={false} importantForAccessibility="no" source={MAP_FOG.still} style={StyleSheet.absoluteFillObject} contentFit="cover" testID="map-fog" />
                 {sheet != null && viewport != null && (
                     <>
                         <FogDrift viewport={viewport} tile={FOG_TILE} ms={100000} opacity={0.5} still={instant} />

@@ -26,6 +26,7 @@ import CutsceneScreen from '@/app/cutscene';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { createAppStore, EMPTY_EVENT_SLICE, type AppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
+import { imageCount, unnamedImages } from '@/test-utils/unnamedImages';
 
 const LINES = ['The tide goes out and does not come back.', 'Something on the shingle is still breathing.'] as const;
 
@@ -69,6 +70,12 @@ function watchBack(store: AppStore) {
 }
 
 describe('a node\'s before-scene', () => {
+    it('hides the scene picture and the narrator from the reader', () => {
+        const tree = mount(makeStore('before'));
+        expect(imageCount(tree.UNSAFE_root)).toBeGreaterThan(0);
+        expect(unnamedImages(tree.UNSAFE_root)).toEqual([]);
+    });
+
     it('backs out once, while the scene is still pending, then continues to the node', () => {
         const store = makeStore('before');
         watchBack(store);

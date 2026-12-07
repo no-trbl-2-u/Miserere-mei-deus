@@ -42,6 +42,9 @@ export function LabyrinthAccordion({
                 onPress={() => setExpanded((e) => !e)}
                 style={styles.strip}
                 testID="labyrinth-accordion-toggle"
+                accessibilityRole="button"
+                accessibilityLabel={`${room.display} ${room.name}`}
+                accessibilityState={{ expanded }}
             >
                 <Text style={styles.stripNumber}>{room.display}</Text>
                 <Text style={styles.stripName} numberOfLines={1}>{room.name}</Text>
@@ -78,6 +81,9 @@ export function LabyrinthAccordion({
                             onPress={() => hint.affordable && onBuyHint(hint.tier)}
                             style={[styles.hintRow, !hint.affordable && styles.hintRowDisabled]}
                             testID={`labyrinth-hint-${hint.tier}`}
+                            accessibilityRole="button"
+                            accessibilityLabel={`${hint.label}. ${hint.desc}. ${hint.price} ${LABYRINTH_COPY.hintPriceSuffix}`}
+                            accessibilityState={{ disabled: !hint.affordable }}
                         >
                             <View style={styles.hintText}>
                                 <Text style={styles.hintLabel}>{hint.label}</Text>
@@ -108,6 +114,8 @@ export function LabyrinthAccordion({
                                     onPress={onSettleDebt}
                                     style={styles.settleButton}
                                     testID="labyrinth-settle"
+                                    accessibilityRole="button"
+                                    accessibilityLabel={LABYRINTH_COPY.settleButton}
                                 >
                                     <Text style={styles.settleButtonText}>
                                         {LABYRINTH_COPY.settleButton}

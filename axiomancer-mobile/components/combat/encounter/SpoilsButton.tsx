@@ -4,7 +4,9 @@
  * is sized from the art rather than the label: a label never meets an
  * ornament, at 360 as at 390.
  *
- * Inputs: Pressable props plus `disabled`. Output: the plate behind its
+ * Inputs: Pressable props plus `disabled`, and the `accessibilityLabel` a
+ * screen reader says (required: the children are drawn text, and a plate
+ * with no name reads as "text"). Output: the plate behind its
  * children; the caller inks the text.
  */
 
@@ -15,10 +17,12 @@ import type { PressableProps, StyleProp, ViewStyle } from 'react-native';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { DISABLED_OPACITY } from '@/components/combat/encounter/spoils-ink';
 
-export function SpoilsButton({ children, disabled, style, ...rest }: PressableProps & { style?: StyleProp<ViewStyle> }) {
+export function SpoilsButton({ children, disabled, style, accessibilityLabel, ...rest }: PressableProps & { accessibilityLabel: string; style?: StyleProp<ViewStyle> }) {
     return (
         <Pressable
             disabled={disabled}
+            accessibilityRole="button"
+            accessibilityLabel={accessibilityLabel}
             {...rest}
             style={[styles.plate, style, disabled ? { opacity: DISABLED_OPACITY } : null]}
         >

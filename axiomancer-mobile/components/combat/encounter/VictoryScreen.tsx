@@ -71,7 +71,7 @@ function VictoryHeader({ headline, paid, chapter, purse, arena, foeArt, foeName,
         <View style={styles.header} testID="combat-victory">
             <View style={styles.band} testID="combat-victory-band">
                 {arena != null && (
-                    <Image source={arena} style={styles.arena} contentFit="cover" testID="combat-victory-arena" />
+                    <Image accessible={false} importantForAccessibility="no" source={arena} style={styles.arena} contentFit="cover" testID="combat-victory-arena" />
                 )}
                 {/* The plate fades into the ground at its foot. */}
                 <Svg style={StyleSheet.absoluteFill} width="100%" height="100%" viewBox="0 0 100 100" preserveAspectRatio="none" pointerEvents="none">
@@ -92,7 +92,7 @@ function VictoryHeader({ headline, paid, chapter, purse, arena, foeArt, foeName,
                     accessibilityRole="image"
                     accessibilityLabel={fightEndFoeA11yLabel(foeName)}
                 >
-                    <Image source={foeArt} style={styles.foeArt} contentFit="contain" />
+                    <Image accessible={false} importantForAccessibility="no" accessibilityElementsHidden source={foeArt} style={styles.foeArt} contentFit="contain" />
                     {!HAS_IMAGE_FILTER && <View style={styles.foeWash} pointerEvents="none" />}
                 </View>
                 <View style={styles.bandRow}>

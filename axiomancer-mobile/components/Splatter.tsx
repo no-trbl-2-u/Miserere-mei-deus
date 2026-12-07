@@ -24,6 +24,8 @@ export function Splatter({ color: colorProp, size = 220, seed = 1, style = {} }:
 
   return (
     <Image
+      accessible={false}
+      importantForAccessibility="no"
       source={splatterFor(seed)}
       tintColor={color}
       contentFit="contain"

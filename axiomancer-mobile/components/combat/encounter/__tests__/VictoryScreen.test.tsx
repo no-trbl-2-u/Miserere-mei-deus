@@ -16,6 +16,7 @@ import { cardUpgradeRowsVM } from '@/state/presenters/card-upgrade.engine';
 import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
 import { fightPaidFrom, selectFightEndVM, victoryChapterName } from '@/state/presenters/fight-end.engine';
 import { upgradeByA11yAction } from '@/test-utils/cardUpgrade';
+import { imageCount, unnamedImages } from '@/test-utils/unnamedImages';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
 // The level panel's bar runs on timers: hold them, so no fill lands after a test.
@@ -48,6 +49,12 @@ function mount(over: Partial<VictoryScreenProps> = {}) {
 }
 
 describe('the victory screen', () => {
+    it('hides its arena plate and the fallen foe from the reader, which the foe wrapper already names', () => {
+        mount();
+        expect(imageCount(screen.UNSAFE_root)).toBeGreaterThan(0);
+        expect(unnamedImages(screen.UNSAFE_root)).toEqual([]);
+    });
+
     it('shows the band, the headline, the paid line and the level panel over the offer', () => {
         mount();
         expect(screen.getByTestId('combat-victory-chapter').props.children).toBe('BREAKWATER');
