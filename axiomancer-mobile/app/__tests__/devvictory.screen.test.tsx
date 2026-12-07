@@ -33,6 +33,7 @@ function mount() {
 beforeEach(() => {
     mockDevTools = true;
     delete mockParams.levelled;
+    delete mockParams.line;
 });
 
 describe('/devvictory', () => {
@@ -52,6 +53,30 @@ describe('/devvictory', () => {
         mount();
         expect(screen.getByTestId('combat-victory-paid').props.children).toBe('Shillings +15 · XP +70');
         expect(screen.getByTestId('victory-level-line').props.children).toBe('LEVEL 2');
+    });
+
+    it('?line=1: the test aftermath line replaces the card offer', () => {
+        mockParams.line = '1';
+        mount();
+        expect(String(screen.getByTestId('combat-victory-line').props.children)).toMatch(/^TEST LINE\./);
+        expect(screen.queryByTestId('combat-reward-grey-strike')).toBeNull();
+    });
+
+    it('?line=long: a longer test line, and again no offer', () => {
+        mockParams.line = '1';
+        mount();
+        const short = String(screen.getByTestId('combat-victory-line').props.children).length;
+        screen.unmount();
+        mockParams.line = 'long';
+        mount();
+        expect(String(screen.getByTestId('combat-victory-line').props.children).length).toBeGreaterThan(short * 2);
+        expect(screen.queryByTestId('combat-reward-grey-strike')).toBeNull();
+    });
+
+    it('no line param: no aftermath line and the offer stays', () => {
+        mount();
+        expect(screen.queryByTestId('combat-victory-line')).toBeNull();
+        expect(screen.getByTestId('combat-reward-grey-strike')).toBeTruthy();
     });
 
     it('renders nothing without dev tools', () => {
