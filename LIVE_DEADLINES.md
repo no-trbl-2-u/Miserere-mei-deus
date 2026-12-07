@@ -24,14 +24,13 @@
 | 9 | Play your quest line on the preview build and rule on its lines (0.5 h) | 0.5 | needs you: your task |
 | 10 | File what is still broken (`/plot` or `/messy`) and decide what the release run must show (1 h) | 1 | needs you: your task |
 
-42 more acts are ready after these.
+43 more acts are ready after these.
 
 ## Waiting on the loop
 
 - Mid-release check: Chapter 1 on the preview build, file what broke (1 h) — the loop still owes NV1d, NV1e, NV1f, NV1g
 - Card sessions (owner-led) (from the build plan) — the loop still owes 134.3
 - Labyrinth re-theme (owner-led) (from the build plan) — the loop still owes 134.5
-- T rules on the aftermath drafts (attended) (from the build plan) — the loop still owes 177.27
 - T rules on the first proposal (attended) (from the build plan) — the loop still owes 190.6
 - T rules on the first proposal (attended) (from the build plan) — the loop still owes 191.4
 - Demo: an Act 1 clear ending at the Act Boss (2 h) — the loop still owes UP1h
