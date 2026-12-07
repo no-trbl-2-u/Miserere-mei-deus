@@ -31,6 +31,7 @@
 - **The judge is measured before it is trusted.** On held-out pairs the judge picks between T's keep and T's cut. Its agreement with T is reported with the pair count. Below the floor (default 70% agreement on at least 20 held-out pairs) the round reports "not measurable" and proposes nothing (accepted at merge, default).
 - **A round.** Draft every held-in slot with the current skill; collect the failures with T's notes; propose at most three small edits to the learned section; re-draft the held-out slots with each candidate; keep a candidate only when its held-out score is strictly higher than the current skill's. Rejected edits are kept in the report so a later round does not propose them again.
 - **Two engines, trialled once.** One round is run each way on the same data, split and judge: (a) a Node script in `scripts/skill-tune/` that follows the method above; (b) Microsoft's `skillopt` package (Python 3.10+), driven through its `claude_code_exec` target. The trial report gives, per engine: held-out score before and after, edits proposed and kept, model calls, wall time, and what it took to set up. T picks from that report.
+- **The engine: Node** (T, 2026-12-07, via `/oversight`: "Node"; closes A6). `scripts/skill-tune/round.mjs` runs every round, for this spec and spec 191. It is already built and needs no Python. The SkillOpt adapter (`scripts/skill-tune/skillopt/`) stays as the trial's record, a dev tool only. In the same session T held this spec's rounds (190.6 to 190.8) to focus on card drafting (spec 191): "hold /narrate and focus exclusively on the card-drafting ballot creator".
 - **How a round reaches the model.** Headless `claude -p` under the session's own sign-in. No API key is added to the repo or its secrets (accepted at merge, default). A runner that cannot do this stops loud (reflex 2) and the chunk says so; it does not fall back to a made-up score.
 - **A cap.** A round stops at 100 model calls and reports what it finished. Confirmed by T (2026-11-30): 100 calls per round, and Sonnet both drafts and judges (`claude -p --model sonnet`).
 - **Staged, never applied.** A round's output is a proposal file, `plan/ballots/tuning/narrate-<YYYY-MM-DD>.md`: the edit as a diff of the learned section, the scores, the judge's agreement, and three before-and-after drafts. The round's PR carries the proposal and the report and **never** the edit to `SKILL.md`, because a `loop:pr` PR merges without T (D95). T adopts or rejects in an attended session.
@@ -53,7 +54,6 @@
 
 ## Acceptance
 
-- **A6** T's engine pick is recorded in this spec (attended).
 - **A7** A tuning round writes `plan/ballots/tuning/narrate-<date>.md` with the diff, the scores, the judge's agreement and three before-and-after drafts, and proposes nothing when no candidate beats the current skill on held-out pairs.
 - **A8** A test fails when a tuning round's change set touches `.claude/skills/narrate/SKILL.md` outside an attended adoption, or any file under the two game packages.
 - **A9** T's word on the first proposal (adopt, adopt in part, reject) is recorded in the proposal file, and `SKILL.md`'s learned section matches it (attended).
@@ -68,12 +68,9 @@
 
 ## Chunks
 
-Measure: 5 open · 6 closed · next A12
+Measure: 4 open · 7 closed · next A12
 
-- [ ] **190.5** T picks the engine (attended) · S · closes A6 · needs — · alias: NT1e
-  - T reads `engine-trial.md` and says Node, SkillOpt, or stop. The pick is written into this spec's Design. On "stop", the chunks after this one are dropped by T's word.
-  - Measure: the pick is in the spec.
-- [ ] **190.6** The first tuning round on /narrate, staged · M · closes A7, A8 · needs 190.5 · alias: NT1f
+- [ ] **190.6** The first tuning round on /narrate, staged · M · closes A7, A8 · needs — · alias: NT1f
   - The learned section added to `SKILL.md`, empty, in this chunk (the one edit to the skill a loop PR makes). One round with the picked engine; the proposal file; the test of A8.
   - Measure: a proposal file exists with its scores, or the run reports that no candidate beat the current skill.
 - [ ] **190.7** T rules on the first proposal (attended) · S · closes A9 · needs 190.6 · alias: NT1g
