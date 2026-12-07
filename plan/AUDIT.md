@@ -54,6 +54,34 @@
 
 ## Pending
 
+### [ ] [tests] `retro-report.test.mjs:64`: could-not-fail: the retro-report fix is already on main (19206fedd) and this diff does not touch… (PR #1878 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1878 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1878#issuecomment-7482549160). `scripts/plan/retro-report.test.mjs:64`: [tests] could-not-fail: the retro-report fix is already on main (19206fedd) and this diff does not touch `retro-report.mjs`, so the test is a regression pin and PR body Finding 1 credits this PR with a fix main already has
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `status-depth.engine.test.ts:40`: The positive `evaluateInteractions` test (poison + bleed gives amplify_damage 1.5x) was deleted. (PR #1861 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1861 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1861#issuecomment-7464030954). `axiomancer-mechanics/src/Effects/e2e/status-depth.engine.test.ts:40`: [tests] The positive `evaluateInteractions` test (poison + bleed gives amplify_damage 1.5x) was deleted. The registry is now empty, so the "Registry integrity" tests pass vacuously and nothing fails if the interaction machinery breaks on a non-empty registry.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `status-depth-selectors.engine.test.ts:108`: Only the empty case is pinned; `getActiveDotAmplifications` and the combo path stay but no test… (PR #1861 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1861 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1861#issuecomment-7464030954). `axiomancer-mechanics/src/Combat/e2e/status-depth-selectors.engine.test.ts:108`: [tests] Only the empty case is pinned; `getActiveDotAmplifications` and the combo path stay but no test drives a live combo.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PIERCE"`: The line names no test or script that asserts the engine kind, flag or state is gone; only the… (PR #1861 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1861 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1861#issuecomment-7464030954). `PR body:Acceptance "Engine faces RIPOSTE/FORETELL/PIERCE"`: [tests] The line names no test or script that asserts the engine kind, flag or state is gone; only the glossary half is backed (`keywords.test.ts`). The "no `debuff_bleed`" line is likewise unbacked, and `debuff_bleed` strings remain in `hazard-pattern-combat.engine.test.ts:166` and `tooltip.engine.test.ts:200`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [finding] `combat.attribution.ts:162`: The new doc says a tick logs the whole hit, overkill included, but ticks are logged clamped to the… (PR #1880 review, 2026-12-07)
 - category: finding
 - impact: 5
