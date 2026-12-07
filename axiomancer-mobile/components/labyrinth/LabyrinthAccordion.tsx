@@ -14,6 +14,7 @@
 import React, { useState } from 'react';
 import { Pressable, ScrollView, Text, View } from 'react-native';
 
+import { a11yLines } from '@/state/presenters/a11y-labels';
 import { LABYRINTH_COPY } from '@/state/presenters/labyrinth.engine';
 import type { LabyrinthRoomVM } from '@/state/presenters/labyrinth.engine';
 import { TYPE_ROLES } from '@/theme/axm';
@@ -82,7 +83,7 @@ export function LabyrinthAccordion({
                             style={[styles.hintRow, !hint.affordable && styles.hintRowDisabled]}
                             testID={`labyrinth-hint-${hint.tier}`}
                             accessibilityRole="button"
-                            accessibilityLabel={`${hint.label}. ${hint.desc}. ${hint.price} ${LABYRINTH_COPY.hintPriceSuffix}`}
+                            accessibilityLabel={a11yLines(hint.label, hint.desc, `${hint.price} ${LABYRINTH_COPY.hintPriceSuffix}`)}
                             accessibilityState={{ disabled: !hint.affordable }}
                         >
                             <View style={styles.hintText}>

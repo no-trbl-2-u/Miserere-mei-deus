@@ -945,6 +945,25 @@ export const COMBAT_LOG_CLOSE_A11Y = 'Close the combat log';
  *  scrim and the tap-anywhere wrappers behind it name the same way out. */
 export const COMBAT_CARD_DETAIL_DISMISS_A11Y = 'Dismiss card detail';
 export const COMBAT_PILGRIM_DISMISS_A11Y = 'Dismiss pilgrim details';
+/** The category badge pinned to the foot of each info plaque; the scrim's
+ *  spoken label leads with the same word. */
+export const COMBAT_BADGE_SIGNATURE = 'SIGNATURE';
+export const COMBAT_BADGE_COMBO = 'COMBO';
+export const COMBAT_BADGE_GLOSSARY = 'GLOSSARY';
+
+/** The glossary plaque's words in printed order: the heading, then each section's
+ *  own title (printed for every section after the first), definition and more. */
+export function boardGlossA11yParts(view: {
+    title: string;
+    sections: readonly { title: string | null; def: string; more?: string | null }[];
+    live: string | null;
+}): string[] {
+    return [
+        view.title,
+        ...view.sections.flatMap((s) => [s.title, s.more ? `${s.def} ${s.more}` : s.def]),
+        view.live,
+    ].filter((p): p is string => !!p);
+}
 /** The log view's way back to the pilgrim's stats (the log lives in the
  *  pilgrim modal). */
 export const COMBAT_LOG_BACK_TEXT = '‹ BACK';

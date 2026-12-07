@@ -29,6 +29,7 @@ import { UPGRADE_A11Y_ACTION } from '@/components/upgrade/CardUpgradePicker';
 import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
 import { cardUpgradeRowsVM } from '@/state/presenters/card-upgrade.engine';
 import { RARITY_LABEL, rarityFor } from '@/state/presenters/card-rarity.engine';
+import { SPOILS_SKIP_A11Y, SPOILS_TAKE_A11Y } from '@/state/presenters/combat-reward.copy';
 import { OFFER_TILE_CHROME, SPOILS_INK, VELLUM_OFFER_W, VELLUM_PANEL_PAD } from '@/components/combat/encounter/spoils-ink';
 import { centreBeadLabel, upgradeByA11yAction } from '@/test-utils/cardUpgrade';
 import { withAllProviders } from '@/test-utils/withAllProviders';
@@ -232,10 +233,14 @@ describe('CombatRewardsOverlay', () => {
 
     it('the two plate buttons are buttons that carry a name', () => {
         renderOverlay();
-        for (const id of ['combat-reward-skip', 'combat-reward-confirm']) {
+        const named: Array<[string, string]> = [
+            ['combat-reward-skip', SPOILS_SKIP_A11Y],
+            ['combat-reward-confirm', SPOILS_TAKE_A11Y],
+        ];
+        for (const [id, label] of named) {
             const plate = screen.getByTestId(id);
             expect(plate.props.accessibilityRole).toBe('button');
-            expect(String(plate.props.accessibilityLabel).length).toBeGreaterThan(0);
+            expect(plate.props.accessibilityLabel).toBe(label);
         }
     });
 

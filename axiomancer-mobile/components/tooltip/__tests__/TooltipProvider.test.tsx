@@ -80,6 +80,7 @@ describe('<TooltipProvider>', () => {
         const scrim = screen.getByTestId('tap-tooltip-backdrop');
         expect(scrim.props.accessibilityRole).toBe('button');
         expect(scrim.props.accessibilityLabel).toBe(DISMISS_A11Y);
+        expect(scrim.props.accessible).not.toBe(false);
         fireEvent.press(screen.getByTestId('tap-tooltip-backdrop'));
         expect(screen.queryByTestId('tap-tooltip')).toBeNull();
     });
