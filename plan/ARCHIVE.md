@@ -840,3 +840,4 @@
 - 2026-12-06 · 199.1 (alias: FS1a) · The fallback map sheet draws no canvas-wide SVG · 5543d076..48e7528d (#1866)
 - 2026-12-06 · 199 · spec complete: The fallback map sheet draws no canvas-wide SVG · D207, pinned by MapCanvas.raster.test.tsx · deleted in (this commit)
 - 2026-12-06 · 177.25 (alias: NV1z) · A fixture on any node marks its before-slot seen · a584fc1f..b5d370ac (#1864)
+- 2026-12-07 · 191.4 (alias: DT1d) · Card tuning round runs; judge below floor, proposes nothing · 52bb482a..87ffb2ea (#1890)

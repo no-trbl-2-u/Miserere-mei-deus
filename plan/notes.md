@@ -641,3 +641,6 @@ Defaults taken: open question 1 (no screen-change focus chunk) and open question
 - Default taken: Open question 1 (drop the hatch and hills or keep them): dropped.
 
 Defaults taken under the loop: the new test finds its scene-less fight node as the first `BREAKWATER_ENCOUNTER_NODES` entry with no scene, and restores the arrival card source with `arrivalCardPanel`.
+
+- Defaults taken: held-out family defender; at most 6 train and 6 held-out slots; below the judge floor the round makes zero model calls.
+- The real-model path is covered with a fake model only; the card judge sits at 30.3% against the 50% floor, so no drafts exist yet.

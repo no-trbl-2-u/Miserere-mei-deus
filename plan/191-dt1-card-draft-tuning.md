@@ -52,8 +52,6 @@
 
 ## Acceptance
 
-- **A5** A tuning round writes `plan/ballots/tuning/card-drafting-<date>.md` with the diff, the scores per held-out family, the judge's agreement and three before-and-after drafts, and proposes nothing when no candidate beats the current guidance.
-- **A6** A test fails when a tuning round's change set touches `docs/lane-creator-drafting.md` outside an attended adoption, any ballot or ledger, or any file under the two game packages.
 - **A7** T's word on the first proposal (adopt, adopt in part, reject) is recorded in the proposal file, and the guidance file matches it (attended).
 - **A8** The status script from spec 190 counts card slots newer than the last ruled proposal; step 5 of `/lane-creator` names it; a test pins the count on a fixture ledger.
 
@@ -65,12 +63,9 @@
 
 ## Chunks
 
-Measure: 4 open · 6 closed · next A11
+Measure: 2 open · 8 closed · next A11
 
-- [ ] **191.4** The first tuning round on card drafting, staged · M · closes A5, A6 · needs — · alias: DT1d
-  - One round with the Node engine T picked in spec 190 (`scripts/skill-tune/round.mjs`, through a card wrapper beside `narrate-round.mjs`); the proposal file; the test of A6.
-  - Measure: a proposal file exists with its scores, or the run reports that no candidate beat the current guidance.
-- [ ] **191.5** T rules on the first proposal (attended) · S · closes A7 · needs 191.4 · alias: DT1e
+- [ ] **191.5** T rules on the first proposal (attended) · S · closes A7 · needs — · alias: DT1e
   - T reads the three before-and-after drafts and the diff, and adopts, adopts in part or rejects. The session applies T's word to the guidance file and records it in the proposal file.
   - Measure: the proposal file carries T's word and the guidance file matches it.
 - [ ] **191.6** Each closed card ballot asks for the next round · S · closes A8 · needs 191.5 · alias: DT1f
