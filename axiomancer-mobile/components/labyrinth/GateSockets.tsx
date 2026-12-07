@@ -65,7 +65,7 @@ export function GateSockets({ gate, pocket, resultLine, onSubmit }: GateSocketsP
                             style={[styles.socket, word !== undefined && styles.socketLaid]}
                             testID={`labyrinth-socket-${i}`}
                             accessibilityRole="button"
-                            accessibilityLabel={word ?? LABYRINTH_COPY.socketEmpty}
+                            accessibilityLabel={word ?? LABYRINTH_COPY.socketEmptyA11y}
                         >
                             <Text style={word !== undefined ? styles.socketLaidText : styles.socketEmptyText}>
                                 {word ?? LABYRINTH_COPY.socketEmpty}
