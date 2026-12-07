@@ -736,7 +736,7 @@
   - *OMEN's `omenClaim` is never sent by mobile,* so OMEN always falls back to a die-derived stance with a 1-phase window.
 - 2026-11-22: deleted the unreferenced `MAX_PERMANENT_WILD_DICE`; the sim `blind` policy still plays identically to `greedy` (left as is, a retire-or-redefine call); the other bullets remain open.
 
-### [x] [process] Closing ticks skip the Retro: ~16 `lessons: retro` commits against ~30 shipped phases (R11 watch, 2026-10-31) (shipped d43399ff and 66581dcb, #1870: plan-check fails a chunk close with no `retro:`, `pr-retro` fails a PR with no `Retro:` line; a direct push by fix-ci carries a commit-body note only)
+### [ ] [process] Closing ticks skip the Retro: ~16 `lessons: retro` commits against ~30 shipped phases (R11 watch, 2026-10-31)
 - category: process
 - impact: 6
 - ease: 6
