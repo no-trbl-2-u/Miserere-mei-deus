@@ -430,9 +430,11 @@ them; update here first.
    makes ride in it as `plan/pending/` files, and the merge job settles
    them on `main` (`scripts/pr-settle.mjs`, phase NX1e), so two PRs never
    meet in `plan/README.md` or a spec. `fix-ci` on red `main` still pushes
-   `main` directly, and so, until their own move onto PRs, do the
-   queue-only verbs' bookkeeping commits (`plan/`, `telemetry/`,
-   `docs/reports/`, `devlog/entries/`; D84). Attended sessions
+   `main` directly. The queue-only verbs (critique, triage, expand,
+   oversight, consolidate, digest, `/iterate`'s plan-only fix) land
+   their bookkeeping commits (`plan/`, `telemetry/`, `docs/reports/`,
+   `devlog/entries/`) as a `review:plan-only` PR outside the cap of 5
+   (D84, T 2026-11-25); with no `gh` they fall back to pushing `main`, and `/oversight` with T in the session pushes at his word (T, 2026-12-06). Attended sessions
    may push `main` at T's word. No unpushed commits between ticks; no
    dirty tree left behind. The session's
    `telemetry/` shard is part of every commit that changes it: the tracked

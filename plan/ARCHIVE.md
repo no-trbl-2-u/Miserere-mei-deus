@@ -821,3 +821,6 @@
 - 2026-12-06 · 201.1 (alias: FM3a) · The feature map marks each route played, with the reason · 12b108ee..587e753d (#1865)
 - 2026-12-06 · 201.2 (alias: FM3b) · The drive report names which seam-only routes the walk plays · f229f05f..f229f05f (#1865)
 - 2026-12-06 · 201 · spec complete: The feature map says where a player gets, not where a gate exists · none (the rules are held by scripts/feature-map.evidence.test.mjs, axiomancer-mechanics/src/World/act1-walk.kinds.test.ts and axiomancer-mobile/scripts/feature-map-drive.test.mjs) · deleted in (this commit)
+- 2026-12-06 · 197.1 (alias: QV1a) · A plan-only PR sits outside the cap; inflight sees a verb's open pass · 6d0872db..6d0872db (#1867)
+- 2026-12-06 · 197.2 (alias: QV1b) · Queue-only verbs land by review:plan-only PR, not a main push · bbdedd1d..87db4396 (#1867)
+- 2026-12-06 · 197 · spec complete: The queue-only verbs land by pull request · D204, pinned by scripts/loop-pr.test.mjs · deleted in (this commit)

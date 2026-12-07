@@ -42,7 +42,7 @@ Copy it out of the comment to make it one.
 
 ## lane: pr-cap
 - hook: pre
-- when: 5 or more open `loop:pr` PRs (`gh pr list --state open --label loop:pr --json number --jq length`; D85, raised from 3 via /oversight 2026-10-17), and neither triage nor critique is due this tick (those two still run at the cap: they file findings only)
+- when: 5 or more open `loop:pr` PRs outside the `review:plan-only` ones (`node scripts/loop-land.mjs cap` exits 3; D85, raised from 3 via /oversight 2026-10-17), and neither triage nor critique is due this tick (those two still run at the cap: they file findings only, as a plan-only PR that sits outside it)
 - run: report `waiting on T: PRs #a, #b, #c` and build nothing
 - return: end-tick
 
@@ -105,8 +105,15 @@ does not make a pass due an hour after the last one (lesson
 installed or `GH_TOKEN` is missing, a `gh`-based gate reads as
 "not met": log a warning and fall through. **Don't fail the
 march** on a missing token. The PR cap is the exception: with no
-`gh`, nothing can land by PR, so the tick builds no code (report it;
-plan-only verbs still run).
+`gh`, nothing can land by PR, so the tick builds no code (report it).
+A queue verb (critique, triage, expand, oversight, consolidate, digest)
+with no `gh` has nothing to open a PR with and lands on `main` by a
+direct push, as before (T, 2026-12-06).
+
+A pass in flight is a pass done: a queue verb's pass reaches `main` only
+when its PR merges, so a verb with an open `loop/<verb>-*` PR
+(`node scripts/loop-land.mjs inflight <verb>` exits 0) is not due, and the
+critique and expand gates below (and `/digest`'s) say so.
 
 #### Critique due
 
@@ -117,7 +124,7 @@ Read the metadata header at the top of `plan/CRITIQUE.md`:
 > Pass count: <N>
 ```
 
-Due when **all three** hold:
+Due when **all four** hold:
 
 1. The current commit is at least **12 commits after** `Last
    pass`, OR `Last pass` is more than **24 hours ago**, OR `Last
@@ -125,6 +132,9 @@ Due when **all three** hold:
 2. `npm run deploy:check` shows a green deploy.
 3. No pending HIGH critique row is already queued in
    `plan/CRITIQUE.md` `## Pending`.
+4. No critique pass is in flight: `node scripts/loop-land.mjs inflight
+   critique` exits 1 (an open `loop/critique-*` PR is the pass not yet on
+   `main`).
 
 #### Expand due
 
@@ -134,7 +144,7 @@ whether `/iterate` hands an empty tick to `/expand`
 
 Read `plan/bearings.md` → "Plan expansion posture", then the
 metadata header at the top of `plan/PHASE_CANDIDATES.md` (same
-shape as CRITIQUE's). Due when **all four** hold:
+shape as CRITIQUE's). Due when **all five** hold:
 
 1. Posture is not **strict**.
 2. The current commit is at least **20 commits after** `Last
@@ -146,18 +156,22 @@ shape as CRITIQUE's). Due when **all four** hold:
    axiomancer-mechanics/specs/` shows changes (a spec marked
    HISTORICAL is not a signal).
 4. No phase is pickable (below).
+5. No expand pass is in flight: `node scripts/loop-land.mjs inflight
+   expand` exits 1 (an open `loop/expand-*` PR).
 
 
 ### PR cap (D85)
 
 ```bash
+node scripts/loop-land.mjs cap   # exit 3 at the cap; prints the count and the PRs outside it
 open_prs=$(gh pr list --repo "$GH_REPO" --state open --label loop:pr \
-  --json number,title,createdAt,labels 2>/dev/null || echo '[]')
-count=$(echo "$open_prs" | jq 'length')
+  --json number,title,createdAt,labels 2>/dev/null || echo '[]')   # for the lists below
 ```
 
+The count is that command's, the one definition: a `review:plan-only` PR
+(a queue verb's, D119, T 2026-11-25) is outside the cap and never fills a slot.
 At **5 or more** (D85, raised from 3 via /oversight 2026-10-17) the cap is reached: the tick runs triage (Step 1)
-and, if due, critique (it files findings only and pushes `main`),
+and, if due, critique (it files findings only, as a plan-only PR),
 then reports
 `waiting on T: PRs #a, #b, #c` and ends. Every tick, capped or not,
 also lists in its output:
@@ -207,7 +221,7 @@ the union queues, `plan/lessons.md`, `plan/NEEDS_T.md`,
 `node scripts/loop-land.mjs open` does the push and the `gh pr create`
 below in one step: it refuses a HEAD off the named branch, pushes to an
 open PR for it instead of opening a second, stops at the cap (exit 3,
-"waiting on T") and hands the claim to the PR:
+"waiting on T"; a `--review plan-only` PR never stops) and hands the claim to the PR:
 
 ```bash
 node scripts/loop-land.mjs open --verb <verb> --slug <slug> --size <S|M|L> \
@@ -352,7 +366,7 @@ gh pr checks "loop/<verb>-<slug>" --repo "$GH_REPO" --required --watch --fail-fa
   (D86): the `merge` job merges it on a green review, T merges the rest
   (D95).
 - **Check the cap and claims before cutting the branch.**
-- Attended sessions with T may still push `main` at T's word.
+- Attended sessions with T may still push `main` at T's word (the one allowlisted line).
 
 ### Retro
 
@@ -384,7 +398,8 @@ in the `plan/lessons.md` header; `scripts/check-lessons.mjs` lints it.
    may only get safer or clearer).
 5. "retro: clean" is a valid outcome and needs no commit. Otherwise
    commit `lessons: retro <verb> <N>` (plan-only: it rides the tick's
-   PR if there is one, else pushes `main`).
+   PR if there is one, else lands as its own `review:plan-only` PR on
+   `loop/retro-<verb>-<N>`).
 
 
 ### Shipping a chunk (the v1 ship-a-phase's mirror, PR and close steps)
