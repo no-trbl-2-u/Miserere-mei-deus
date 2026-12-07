@@ -40,7 +40,7 @@ function open(questline: string, node: number, completed: string[] = []) {
         world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-w2' },
     });
     handle.store.setState({ quests: { ...gs(handle.store).quests, completed } } as never);
-    handle.actions.resolveCurrentMapEvent(undefined, { kind: 'quest', questline, node });
+    handle.actions.resolveCurrentMapEvent(undefined, { kind: 'quest', questline, node, description: 'A line.', lockedLine: 'Not yet.' });
     render(
         <GameStoreProvider store={handle.store}>
             <QuestScreen />

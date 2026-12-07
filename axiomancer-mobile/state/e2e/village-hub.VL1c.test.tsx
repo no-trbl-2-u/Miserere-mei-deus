@@ -30,9 +30,10 @@ import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { KEEPER_LABEL_INSET, KEEPER_RIGHT, KEEPER_W } from '@/components/village/KeeperButton';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { selectHasActiveBlacksmith } from '@/state/presenters/blacksmith.engine';
-import { VILLAGE_HOST_LINE } from '@/state/presenters/village.copy';
 import { createAppStore, EMPTY_EVENT_SLICE, type AppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
+
+const HOST_LINE = 'Salt on the wind, and a door ajar.';
 
 const mockPush = jest.fn();
 const mockBack = jest.fn();
@@ -84,6 +85,7 @@ function makeStore(counters: Counters, health = 20, currency = 20): AppStore {
                 event: {
                     kind: 'village',
                     villageName: 'The Fishing Hamlet',
+                    description: HOST_LINE,
                     merchants: [],
                     ...(counters.rest ? { rest: { price: 6 } } : {}),
                     ...(counters.cardShop ? { cardShop: { cardIds: CARDS, price: 6 } } : {}),
@@ -113,7 +115,7 @@ describe('the village hub (168 A1)', () => {
         expect(screen.getByText('THE FISHING HAMLET')).toBeTruthy();
         expect(screen.getByTestId('village-purse').props.children).toBe('20 SHILLINGS · VITAE 20/100');
         expect(screen.getByTestId('village-host')).toBeTruthy();
-        expect(screen.getByTestId('village-host-line').props.children).toEqual(['“', VILLAGE_HOST_LINE, '”']);
+        expect(screen.getByTestId('village-host-line').props.children).toEqual(['“', HOST_LINE, '”']);
         const counters = within(screen.getByTestId('village-counters'));
         for (const id of ['village-open-rest', 'village-open-shop', 'village-anvil']) {
             expect(counters.getByTestId(id)).toBeTruthy();

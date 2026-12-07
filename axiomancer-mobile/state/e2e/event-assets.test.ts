@@ -39,7 +39,7 @@ describe('selectEventArtSlug', () => {
     });
 
     it('maps village to "village"', () => {
-        expect(selectEventArtSlug({ kind: 'village', villageName: 'X', merchants: [] })).toBe('village');
+        expect(selectEventArtSlug({ kind: 'village', villageName: 'X', merchants: [], description: 'A place.' })).toBe('village');
     });
 
     it('maps cutscene to "cutscene"', () => {
@@ -67,7 +67,7 @@ describe('selectEventArtSlug', () => {
             { kind: 'encounter', encounter: { enemies: [{ name: 'x' }], origin: 'breakwater:bw-w2' } as never, isBoss: true },
             { kind: 'rest', healed: 1, shelter: 'camp' },
             { kind: 'loot-cache', items: [], currency: 0 },
-            { kind: 'village', villageName: 'X', merchants: [] },
+            { kind: 'village', villageName: 'X', merchants: [], description: 'A place.' },
             { kind: 'cutscene', lines: [] },
             { kind: 'hazard', effects: [], damage: 0 },
             { kind: 'none' },
@@ -82,7 +82,7 @@ describe('defaultBodyForEvent', () => {
     it('returns a non-empty string for kinds that need a default', () => {
         expect(defaultBodyForEvent({ kind: 'rest', healed: 1, shelter: 'camp' })).not.toBe('');
         expect(defaultBodyForEvent({ kind: 'loot-cache', items: [], currency: 0 })).not.toBe('');
-        expect(defaultBodyForEvent({ kind: 'village', villageName: 'X', merchants: [] })).not.toBe('');
+        expect(defaultBodyForEvent({ kind: 'village', villageName: 'X', merchants: [], description: 'A place.' })).not.toBe('');
     });
 
     it('returns empty string for cutscene (caller provides lines)', () => {

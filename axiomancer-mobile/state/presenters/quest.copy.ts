@@ -1,13 +1,8 @@
 /**
- * The quest screen's words (phase QL1c). [content] plain placeholder lines for
- * T to rewrite on the quest-line sitting; the giver's own lines live on the
+ * The quest screen's words (phase QL1c). The giver's own lines live on the
  * node's payload (`MapEvents/content.ts`), not here.
  */
 
-/** The giver's line when the node's payload carries none. */
-export const QUEST_GIVER_FALLBACK = '[content] Someone here has work for the willing.';
-
-export const QUEST_LOCKED_LINE = '[content] Not yet. Finish the work you were given first.';
 /** The mark on a card whose step is turned in and paid (the chain's last card). */
 export const QUEST_PAID_MARK = 'PAID';
 

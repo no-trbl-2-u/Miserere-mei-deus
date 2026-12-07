@@ -13,8 +13,6 @@ import type { AppStoreState, MobileQuestPaid } from '@/state/store';
 import { slotSubLabel } from './inventory.engine';
 import { objectiveText, rewardItem, rewardItemName } from './quest-tracker.engine';
 import {
-    QUEST_GIVER_FALLBACK,
-    QUEST_LOCKED_LINE,
     questCardLine,
     questCardPickLine,
     questCounterText,
@@ -100,7 +98,7 @@ const EMPTY_VM: QuestVM = Object.freeze({
     active: false,
     stage: 'locked',
     giver: null,
-    lockedLine: QUEST_LOCKED_LINE,
+    lockedLine: '',
     card: null,
     pay: null,
     beads: Object.freeze([]),
@@ -184,7 +182,8 @@ export function selectQuestVM(state: Pick<AppStoreState, 'quest' | 'quests'>): Q
         kind: 'quest',
         questline: open.questline,
         node: open.node,
-        description: open.description,
+        description: open.description ?? '',
+        lockedLine: open.lockedLine ?? '',
     });
     const stage = questNodeStage(state.quests, open.questline, open.node);
     const stepStatus = (n: number): QuestStepVM['status'] => {
@@ -232,7 +231,7 @@ export function selectQuestVM(state: Pick<AppStoreState, 'quest' | 'quests'>): Q
     // this visit's ledger, or the step it turns in completed with nothing after it (the
     // chain's end seen again, after a reload or a return, where no ledger is kept).
     const paidHere = paid !== null || (stage === 'offer' && ahead === null && behind?.status === 'completed');
-    const offerLine = open.description ?? QUEST_GIVER_FALLBACK;
+    const offerLine = open.description ?? '';
     const canAccept = stage === 'offer' && ahead?.status === 'unaccepted';
     // Turn-in line, then (T: both) the offer line when a next step is on offer with ACCEPT live.
     // A step already accepted here speaks the offer line alone; a step handed in with nothing
@@ -248,7 +247,7 @@ export function selectQuestVM(state: Pick<AppStoreState, 'quest' | 'quests'>): Q
     return {
         active: true,
         giver: open.giver ? { name: open.giver.name, portrait: open.giver.portrait } : null,
-        lockedLine: open.lockedLine ?? QUEST_LOCKED_LINE,
+        lockedLine: open.lockedLine ?? '',
         stage,
         card,
         pay: cardStep ? questStepPay(cardStep) : null,

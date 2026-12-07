@@ -206,12 +206,9 @@ export const NARRATOR_FIELDS = [
   { file: 'axiomancer-mobile/state/presenters/game-over.copy.ts', fields: {
     GAME_OVER_BODY: 'screen',
   } },
-  { file: 'axiomancer-mobile/state/presenters/quest.copy.ts', fields: {
-    QUEST_GIVER_FALLBACK: 'line', QUEST_LOCKED_LINE: 'line',
-  } },
-  // The three counter lines only; the host, innkeeper and shopkeeper lines are spoken (the People).
+  // The rest counter line only; the host, innkeeper and shopkeeper lines are spoken (the People).
   { file: 'axiomancer-mobile/state/presenters/village.copy.ts', fields: {
-    VILLAGE_REST_LINE: 'screen', VILLAGE_CARD_SHOP_LINE: 'screen', VILLAGE_EQUIPMENT_LINE: 'screen',
+    VILLAGE_REST_LINE: 'screen',
   } },
   { file: 'axiomancer-mobile/state/presenters/relic-source.copy.ts', fields: {
     questRewardSource: 'screen', spareGearSource: 'screen', eliteDropSource: 'screen',

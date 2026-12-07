@@ -1,13 +1,12 @@
 /**
- * Village screen copy: the counter labels and their placeholder lines. The
- * `[content]` lines are placeholders until T writes the village's words; the
- * labels and the refusal reasons (the engine's, `World/Village`) are not.
+ * Village screen copy: the counter labels and the counters' placeholder lines. The
+ * `[content]` lines are placeholders until T writes them; the labels and the
+ * refusal reasons (the engine's, `World/Village`) are not.
  */
 
 /** The hub (V-02b): the settlement's heading, its host, and the way out. */
 export const VILLAGE_SETTLEMENT_EYEBROW = 'SETTLEMENT';
 export const VILLAGE_HOST_EYEBROW = 'THE HOST';
-export const VILLAGE_HOST_LINE = '[content] Roofs and smoke, and shillings welcome. What will it be?';
 export const VILLAGE_VOICES_LABEL = 'VOICES OF THE PLACE';
 export const VILLAGE_LEAVE_LABEL = 'TAKE THE ROAD';
 
@@ -35,13 +34,11 @@ export const VILLAGE_SHOPKEEPER_LINE = '[content] Look all you like. Touching is
 
 /** The card shop counter. */
 export const VILLAGE_CARD_SHOP_LABEL = 'THE CARD SHOP';
-export const VILLAGE_CARD_SHOP_LINE = '[content] Five cards laid out on the counter. The same five, whenever you come.';
 export const VILLAGE_CARD_BUY_LABEL = 'BUY';
 export const VILLAGE_CARD_SOLD_LABEL = 'SOLD';
 
 /** The equipment counter: weapons and armor. */
 export const VILLAGE_EQUIPMENT_LABEL = 'WEAPONS AND ARMOR';
-export const VILLAGE_EQUIPMENT_LINE = '[content] Gear laid out on the counter, whatever you do not already carry.';
 
 /** The Shop's carousel: the CARDS / GEAR toggle and the position counter. */
 export const VILLAGE_SHOP_CARDS_LABEL = 'CARDS';

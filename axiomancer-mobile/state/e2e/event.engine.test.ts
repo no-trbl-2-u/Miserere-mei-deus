@@ -103,7 +103,7 @@ function makeVillageResult(opts: { description?: string } = {}): ResolveMapEvent
             kind: 'village',
             villageName: 'Hollow Mire',
             merchants: [],
-            description: opts.description,
+            description: opts.description ?? '',
         },
     };
 }

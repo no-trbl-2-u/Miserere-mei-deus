@@ -173,7 +173,7 @@ describe('the run id on every call site (SM1b, A5)', () => {
                 ...EMPTY_EVENT_SLICE,
                 pending: {
                     state: undefined as never,
-                    event: { kind: 'village', villageName: 'V', merchants: [], cardShop: { cardIds: [], price: 6 } },
+                    event: { kind: 'village', villageName: 'V', merchants: [], cardShop: { cardIds: [], price: 6 }, description: 'A place.' },
                 },
             },
         });
@@ -243,7 +243,7 @@ describe('the four call sites', () => {
                 ...EMPTY_EVENT_SLICE,
                 pending: {
                     state: undefined as never,
-                    event: { kind: 'village', villageName: 'V', merchants: [], cardShop: { cardIds: [], price: 6 } },
+                    event: { kind: 'village', villageName: 'V', merchants: [], cardShop: { cardIds: [], price: 6 }, description: 'A place.' },
                 },
             },
         });

@@ -32,7 +32,7 @@ beforeAll(() => {
     // this file only (jest isolates each file's modules).
     registerMapEventPool({
         id: 'ql1c.map.bw-w2',
-        entries: [{ kind: 'quest', weight: 1, payload: { kind: 'quest', questline: FIXTURE_LINE, node: 2 } }],
+        entries: [{ kind: 'quest', weight: 1, payload: { kind: 'quest', questline: FIXTURE_LINE, node: 2, description: 'A line.', lockedLine: 'Not yet.' } }],
     });
     setNodeEventPoolOverride('coastal-continent', 'breakwater', 'bw-w2', 'ql1c.map.bw-w2');
 });

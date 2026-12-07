@@ -48,7 +48,7 @@ function atNode(node: number) {
         player: { ...player, inventory: [], experience: 0, experienceToNextLevel: 1_000_000, combatRewardCards: [] },
     } as never);
     const open = () => {
-        expect(actions.resolveCurrentMapEvent(undefined, { kind: 'quest', questline: FIXTURE_LINE, node })).toBe(true);
+        expect(actions.resolveCurrentMapEvent(undefined, { kind: 'quest', questline: FIXTURE_LINE, node, description: 'A line.', lockedLine: 'Not yet.' })).toBe(true);
     };
     return { store, actions, open };
 }

@@ -52,7 +52,7 @@ function open(node: number, description?: string) {
         </GameStoreProvider>,
     );
     const resolve = () => handle.actions.resolveCurrentMapEvent(undefined, {
-        kind: 'quest', questline: FIXTURE_LINE, node, ...(description ? { description } : {}),
+        kind: 'quest', questline: FIXTURE_LINE, node, description: description ?? 'A line.', lockedLine: 'Not yet.',
     });
     return { ...handle, view, resolve };
 }
