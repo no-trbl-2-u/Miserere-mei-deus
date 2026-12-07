@@ -831,3 +831,8 @@
 - 2026-12-06 · 202 · spec complete: Every tappable thing on the phone has a name and a role for the screen reader · none, pinned by axiomancer-mobile/state/__tests__/a11y-unlabelled.test.ts · deleted in (this commit)
 - 2026-12-06 · 177.26 (alias: NV1y) · Victory, spare and defeat screens show one aftermath line · 76518f37..b905d23f (#1874)
 - 2026-12-07 · 177.27 (alias: NV2a) · Round 7 ballot opens with the 13 foes' aftermath drafts · 5856b999..fb927756 (#1874)
+- 2026-12-06 · 203.1 (alias: RT1a) · A chunk close carries retro:, and plan-check fails one without it · 9c6576a6..d43399ff (#1870)
+- 2026-12-06 · 203.2 (alias: RT1b) · The skills name where each closing verb records its Retro · c15f1329..c15f1329 (#1870)
+- 2026-12-06 · 203.3 (alias: RT1c) · A loop or plot PR closing no chunk must carry a Retro line · 66581dcb..66581dcb (#1870)
+- 2026-12-06 · 203.4 (alias: RT1d) · A report counts closes by Retro outcome from git · 32e0041d..e351c24e (#1870)
+- 2026-12-06 · 203 · spec complete: A chunk's close says how its Retro went, and a PR that skips it goes red · D206, pinned by scripts/plan/retro-local.test.mjs and scripts/pr-retro.test.mjs · deleted in (this commit)
