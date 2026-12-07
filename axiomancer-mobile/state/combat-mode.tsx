@@ -35,11 +35,7 @@ export type AftermathData =
               name: string;
               description: string;
               level: number;
-              /**
-               * Per-foe chronicle lines from the engine. All optional; the
-               * aftermath presenter falls back to the generic
-               * per-tier phrase when the field is absent.
-               */
+              /** Per-foe chronicle lines from the engine. All optional. */
               finalBlowLines?: { brutal: string; quiet: string; ironic: string };
               causeLines?: { brutal: string; broken: string; quiet: string };
           };

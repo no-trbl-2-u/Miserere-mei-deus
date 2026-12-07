@@ -371,7 +371,14 @@ test('a step naming an undeclared id fails the step check', () => {
 
 test('the old combat.md carry-on step names an id no route mounts', () => {
   const old = '7. Pick a reward (`combat-reward-<cardId>` → `combat-reward-confirm`) or `combat-reward-skip`; close `combat-summary-close`; press `combat-victory-panel-carry-on` (or the friendship/defeat exit). You are back on the map.'
-  const failures = unreachableIds(idTokens(old, registry), declared, reachable)
+  // The panel that declared the id is deleted, so the id is declared in a file no route imports by fixture.
+  const orphan = 'axiomancer-mobile/components/event/aftermath/CombatVictoryPanel.tsx'
+  const withOrphan = {
+    exact: new Set([...declared.exact, 'combat-victory-panel-carry-on']),
+    prefixes: declared.prefixes,
+    files: new Map([...declared.files, ['combat-victory-panel-carry-on', new Set([orphan])]]),
+  }
+  const failures = unreachableIds(idTokens(old, registry), withOrphan, reachable)
   assert.equal(failures.length, 1)
   assert.match(failures[0], /combat-victory-panel-carry-on/)
   assert.match(failures[0], /CombatVictoryPanel\.tsx/)

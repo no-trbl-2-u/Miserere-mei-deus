@@ -829,3 +829,5 @@
 - 2026-12-06 · 202.3 (alias: MA1c) · Hazard, item, equipment, tooltip and kit buttons named; no pressable gaps · 0b13a427..0b13a427 (#1868)
 - 2026-12-06 · 202.4 (alias: MA1d) · Every image hidden or labelled; the unlabelled-controls record is empty · c6cd6ab4..0b398d0a (#1868)
 - 2026-12-06 · 202 · spec complete: Every tappable thing on the phone has a name and a role for the screen reader · none, pinned by axiomancer-mobile/state/__tests__/a11y-unlabelled.test.ts · deleted in (this commit)
+- 2026-12-06 · 177.26 (alias: NV1y) · Victory, spare and defeat screens show one aftermath line · 76518f37..b905d23f (#1874)
+- 2026-12-07 · 177.27 (alias: NV2a) · Round 7 ballot opens with the 13 foes' aftermath drafts · 5856b999..fb927756 (#1874)

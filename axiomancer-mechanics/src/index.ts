@@ -73,7 +73,7 @@ export {
     initializeCombatEncounter, rollEncounterDice, playCombatCard,
     resolveThreatPhase, processBetweenPhases,
     getCard,
-    handCards, buildCombatSummary,
+    handCards, buildCombatSummary, finalBlowTier,
     combatDieCanPower,
     toCombatCard, buildCombatDeck,
     getThreatSequence, nextEnemyPhaseIndex,
@@ -131,7 +131,7 @@ export type {
     CombatCard, CombatVerbClass, CardEffectKind,
     CombatThreatPhase, CombatThreatAction, CombatThreatEffect,
     CombatOutcome, CombatEvent,
-    CombatSummary, DefeatCause,
+    CombatSummary, DefeatCause, FinalBlowTier,
     CombatIntentType,
     SignatureSkill,
     // The three chain colours (momentum chain)
