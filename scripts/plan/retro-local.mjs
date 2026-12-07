@@ -36,6 +36,20 @@ export function retroError(value) {
 const hasSlug = (text, slug) => new RegExp(`^- \\*\\*${slug}\\*\\* ·`, 'm').test(text ?? '');
 
 /**
+ * The `lesson:<slug>` and `needs-t:<slug>` tokens whose slug has no row in plan/lessons.md or plan/NEEDS_T.md, each as
+ * a sentence. `read` gives a repo-relative file's text or null. Shared by a pending close and a PR body's `Retro:` line.
+ */
+export function slugErrors(tokens, read) {
+  const out = [];
+  for (const t of tokens) {
+    const [kind, slug] = t.split(':');
+    if (kind === 'lesson' && !hasSlug(read('plan/lessons.md'), slug)) out.push(`lesson:${slug} is not in plan/lessons.md`);
+    if (kind === 'needs-t' && !hasSlug(read('plan/NEEDS_T.md'), slug)) out.push(`needs-t:${slug} is not in plan/NEEDS_T.md`);
+  }
+  return out;
+}
+
+/**
  * What stops a parsed pending close from standing, as lines naming its file. `p` is a `parsePending` result, `read`
  * gives a repo-relative file's text or null. A file with no `close:` carries no Retro and gives nothing.
  */
@@ -52,10 +66,6 @@ export function retroProblems(p, read) {
   const out = [];
   if (tokens.includes('clean') && trapped) out.push(`${at}: clean contradicts the footguns this close names`);
   if (tokens.includes('footgun') && !trapped) out.push(`${at}: footgun needs a "footguns:" sighting or a "## Footguns" section in this file`);
-  for (const t of tokens) {
-    const [kind, slug] = t.split(':');
-    if (kind === 'lesson' && !hasSlug(read('plan/lessons.md'), slug)) out.push(`${at}: lesson:${slug} is not in plan/lessons.md`);
-    if (kind === 'needs-t' && !hasSlug(read('plan/NEEDS_T.md'), slug)) out.push(`${at}: needs-t:${slug} is not in plan/NEEDS_T.md`);
-  }
+  for (const e of slugErrors(tokens, read)) out.push(`${at}: ${e}`);
   return out;
 }

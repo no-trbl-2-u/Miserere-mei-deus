@@ -1183,7 +1183,9 @@ test('a shipped chunk, iterate, critique, fix-ci, plot and review-fix each run t
 test('every skill that opens a PR through loop-land or gh pr create carries the Retro line', () => {
   const openers = fs.readdirSync(path.join(ROOT, 'skills')).filter((f) => f.endsWith('.md')).filter((f) => /loop-land\.mjs open|gh pr create/.test(read(`skills/${f}`)))
   assert.ok(openers.length >= 8, `found the opening skills: ${openers.join(', ')}`)
-  for (const f of openers) assert.match(read(`skills/${f}`), /\bretro:/i, `${f} opens a PR but never says its body or close carries the Retro`)
+  // Either the PR body instruction (a line naming both the body and `Retro:`) or, for a verb that closes a chunk, the pending close carrying `retro:`.
+  const instructs = (text) => text.split('\n').some((l) => (/\bbody\b/i.test(l) && /\bRetro:/.test(l)) || (/\bpending\b/i.test(l) && /\bretro:/i.test(l)))
+  for (const f of openers) assert.ok(instructs(read(`skills/${f}`)), `${f} opens a PR but never says its body or close carries the Retro`)
 })
 
 test('every closing path names where the Retro outcome is recorded', () => {

@@ -1,8 +1,8 @@
 #!/usr/bin/env node
 // scripts/plan/retro-report.mjs: how the Retro went on each chunk close, counted from git (spec 203, RT1d).
 //
-// Settle deletes a pending file, so a close's `retro:` lives only in the commit that added it. This walks the commits of
-// a ref since a date, reads every `plan/pending/*.md` they added and counts the chunk closes by outcome: clean, a lesson,
+// Settle deletes a pending file, so a close's `retro:` lives only in the history before that deletion. This walks the commits of
+// a ref since a date, reads every `plan/pending/*.md` they added (as its last commit left it) and counts the chunk closes by outcome: clean, a lesson,
 // a footgun, a needs-t, or no `retro:` at all. It also prints the settled close lines `plan/ARCHIVE.md` gained and the
 // `lessons: retro` commits in the window, the two numbers the AUDIT row "Closing ticks skip the Retro" started from.
 //
@@ -47,14 +47,24 @@ const git = (root, args) => execFileSync('git', args, { cwd: root, encoding: 'ut
 export function retroReport({ root, since, ref = 'origin/main' }) {
   const log = git(root, ['log', ref, `--since=${since}`, '--diff-filter=A', '--name-only', '--format=%x00%H', '--', 'plan/pending/'])
   const texts = []
+  const seen = new Set()
   for (const block of log.split('\0').slice(1)) {
-    const [sha, ...files] = block.split('\n').filter(Boolean)
+    const files = block.split('\n').filter(Boolean).slice(1)
     for (const f of files) {
       if (!/^plan\/pending\/[^/]+\.md$/.test(f) || f.endsWith('/README.md')) continue
+      // A `retro:` line may arrive in a later commit than the one that added the close, so read the file as its last
+      // touching commit left it; when that commit is settle's deletion, as the commit before it had it.
+      const last = git(root, ['log', ref, '-1', '--format=%H', '--', f]).trim()
+      if (!last || seen.has(`${last}:${f}`)) continue
+      seen.add(`${last}:${f}`)
       try {
-        texts.push(git(root, ['show', `${sha}:${f}`]))
+        texts.push(git(root, ['show', `${last}:${f}`]))
       } catch {
-        // a file the commit added and a later path rename lost is not countable
+        try {
+          texts.push(git(root, ['show', `${last}^:${f}`]))
+        } catch {
+          // a path the history cannot give back is not countable
+        }
       }
     }
   }
