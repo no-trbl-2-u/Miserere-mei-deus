@@ -18,6 +18,7 @@ import {
     normalisePath,
     requiredRoutes,
     routePathForId,
+    seamNote,
     validateFeatureMap,
 } from './lib/feature-map-drive.mjs'
 
@@ -154,6 +155,42 @@ test('an uncrossed edge never fails the report; the report lists every edge', ()
     const failed = formatReport({ judgement: judgeVisits(map, play('/')), edges, legs: [] })
     assert.match(failed, /\*\*FAIL\*\*/)
     assert.match(failed, /not reached: route:well/)
+})
+
+const played = (value, source) => ({ value, source })
+
+test('the report annotates each seam-only route from the map\'s played flag', () => {
+    const map = fixtureMap()
+    map.features.find((f) => f.id === 'route:well').played = played(true, 'the pools carry it')
+    map.features.find((f) => f.id === 'route:orphan').played = played(false, 'sealed for the test')
+    const judgement = judgeVisits(map, [...play('/ledger'), ...seam('/', '/well', '/orphan')])
+    const md = formatReport({ judgement, edges: crossEdges(map, []), map })
+    assert.match(md, /- route:well \(dev seam or state fixture only; no play leg here, `e2e:act1-walk` plays it\)\n/)
+    assert.match(md, /- route:orphan \(dev seam or state fixture only; no play path, see the map's reason: sealed for the test\)\n/)
+    assert.match(md, /- route:index \(dev seam or state fixture only, no play leg\)\n/, 'a route with no played flag keeps the plain wording')
+    assert.match(md, /- route:\(tabs\)\/ledger\n/, 'a route a play leg reached is not annotated')
+    assert.match(formatReport({ judgement, edges: crossEdges(map, []) }), /- route:well \(dev seam or state fixture only, no play leg\)\n/, 'no map, plain wording')
+})
+
+test('annotating the seam-only routes changes neither the verdict nor the failures', () => {
+    const map = fixtureMap()
+    map.features.find((f) => f.id === 'route:well').played = played(false, 'x')
+    const judgement = judgeVisits(map, [...play('/', '/ledger'), ...seam('/well')])
+    assert.equal(judgement.ok, true)
+    assert.match(formatReport({ judgement, edges: crossEdges(map, []), map }), /\*\*PASS\*\*/)
+    const missing = judgeVisits(map, play('/'))
+    assert.equal(missing.ok, false)
+    assert.match(formatReport({ judgement: missing, edges: crossEdges(map, []), map }), /\*\*FAIL\*\*/)
+    assert.equal(seamNote(undefined), ' (dev seam or state fixture only, no play leg)')
+})
+
+test('the committed map reports rest, village and blacksmith as played and dialogue and labyrinth as having no play path', () => {
+    const map = loadFeatureMap(join(import.meta.dirname, '../../docs/feature-map/features.json'))
+    const ids = ['route:rest', 'route:village', 'route:blacksmith', 'route:dialogue', 'route:labyrinth']
+    const judgement = judgeVisits(map, ids.map((id) => ({ path: routePathForId(id), via: 'seam' })))
+    const md = formatReport({ judgement, edges: crossEdges(map, []), map })
+    for (const id of ids.slice(0, 3)) assert.match(md, new RegExp(`- ${id} \\(dev seam or state fixture only; no play leg here, \`e2e:act1-walk\` plays it\\)`))
+    for (const id of ids.slice(3)) assert.match(md, new RegExp(`- ${id} \\(dev seam or state fixture only; no play path, see the map's reason: `))
 })
 
 test('a failed leg fails the report even when every route was reached', () => {

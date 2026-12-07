@@ -92,8 +92,9 @@ if a workflow ever fires `/plot` or `/messy`.
 The ruleset requires `verify-gate` on `main` (phase RV1a, A4) and is
 **active, with T (admin) on the bypass list**. A required status check
 binds every update of `main`, direct pushes included, and the loop
-pushes plan-only, telemetry and `fix-ci` commits straight to `main`
-with no PR to earn `verify-gate` on; without the bypass those pushes
+pushes `fix-ci` commits and the daily deadlines regeneration straight to `main`
+with no PR to earn `verify-gate` on (the queue-only verbs' plan-only commits
+land as `review:plan-only` PRs); without the bypass those pushes
 are refused. So the ruleset binds the Actions identity and any other
 actor, while the merge job, which runs on T's token, carries its own
 gate: `scripts/pr-merge.mjs decide` refuses to merge unless the head's

@@ -265,7 +265,17 @@ otherwise the actual source), the action + affected phase
 ID(s), confirmation this was T's request, T's stated reason (or
 "reason not stated"), and the resulting commit/issue/brief.
 
-### Step 6 — Commit + push
+### Step 6 — Commit + land
+
+<!-- miserere:local: queue-only verbs land by a review:plan-only PR (T, 2026-11-25), kept by every sync; docs/nexus-deviations.md § Carried -->
+With T in the session, oversight lands on `main` at T's word by a direct push,
+as before (T, 2026-12-06), with no PR. Without T's word it lands as a PR, never a
+direct push. Cut `loop/oversight-<YYYY-MM-DD>-<hhmm>` (UTC) from a fresh
+`origin/main` before the first edit, commit there, then open it with `node scripts/loop-land.mjs open --verb oversight`
+(the command in the block below). The PR is `loop:pr` with `size:S`, `area:loop` and `review:plan-only`; it sits
+outside the cap of 5 and the review merges it on a pass (D95, D101). This
+session's telemetry shard rides it. With no `gh`, land on `main` by a direct push, as before; there is nothing to open a PR with.
+<!-- /miserere:local -->
 
 ```bash
 git add <modified files>
@@ -278,7 +288,8 @@ User answers:
 - Q: <question> → <answer>
 EOF
 )"
-git push origin main
+node scripts/loop-land.mjs open --verb oversight --slug <YYYY-MM-DD>-<hhmm> --size S --area loop --review plan-only \
+  --title "oversight: <one-line summary>" --body-file <body>
 ```
 
 If only adjustment was "everything looks good" with no edits,
@@ -349,6 +360,6 @@ plan/<NN>-<slug>.md   # via /plan-a-spec
 
 # Commit
 git commit -m "oversight: <one-line>"
-git push origin main
+node scripts/loop-land.mjs open --verb oversight --slug <YYYY-MM-DD>-<hhmm> --size S --area loop --review plan-only ...
 npm run deploy:check
 ```

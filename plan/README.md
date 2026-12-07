@@ -112,8 +112,6 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (**Asap**: 190.6 and 190.8) | 4 left |
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
-| 201 | The feature map says where a player gets, not where a gate exists | [201-fm3-routes-play-paths.md](201-fm3-routes-play-paths.md) | planned | 2 left |
-| 197 | The queue-only verbs land by pull request | [197-qv1-queue-verbs-by-pr.md](197-qv1-queue-verbs-by-pr.md) | planned | 2 left |
 | 202 | Every tappable thing on the phone has a name and a role for the screen reader | [202-ma1-mobile-a11y.md](202-ma1-mobile-a11y.md) | planned | 4 left |
 | 199 | The fallback map sheet draws no canvas-wide SVG | [199-fs1-fallback-sheet-svg.md](199-fs1-fallback-sheet-svg.md) | planned | 1 left |
 | 203 | A chunk's close says how its Retro went, and a PR that skips it goes red | [203-rt1-retro-recorded.md](203-rt1-retro-recorded.md) | planned | 4 left |

@@ -12,6 +12,10 @@
         "value": false,
         "source": "no coupling path from a reachable route"
       },
+      "played": {
+        "value": false,
+        "source": "no coupling path from a played route"
+      },
       "driven": {
         "value": false,
         "source": null
@@ -36,6 +40,10 @@
       "reachable": {
         "value": true,
         "source": "coupling path from a reachable route: route:index -> area:Cards"
+      },
+      "played": {
+        "value": true,
+        "source": "coupling path from a played route: route:index -> area:Cards"
       },
       "driven": {
         "value": true,
@@ -62,6 +70,10 @@
         "value": true,
         "source": "coupling path from a reachable route: route:index -> area:Character"
       },
+      "played": {
+        "value": true,
+        "source": "coupling path from a played route: route:index -> area:Character"
+      },
       "driven": {
         "value": true,
         "source": "axiomancer-mobile/scripts/act1-walk-e2e.mjs, axiomancer-mobile/scripts/combat-round-e2e.mjs, axiomancer-mobile/scripts/critique-drive.mjs, ..."
@@ -86,6 +98,10 @@
       "reachable": {
         "value": true,
         "source": "coupling path from a reachable route: route:index -> area:Combat"
+      },
+      "played": {
+        "value": true,
+        "source": "coupling path from a played route: route:index -> area:Combat"
       },
       "driven": {
         "value": true,
@@ -112,6 +128,10 @@
         "value": true,
         "source": "coupling path from a reachable route: route:index -> area:Effects"
       },
+      "played": {
+        "value": true,
+        "source": "coupling path from a played route: route:index -> area:Effects"
+      },
       "driven": {
         "value": true,
         "source": "axiomancer-mobile/scripts/act1-walk-e2e.mjs, axiomancer-mobile/scripts/combat-round-e2e.mjs, axiomancer-mobile/scripts/critique-drive.mjs, ..."
@@ -136,6 +156,10 @@
       "reachable": {
         "value": true,
         "source": "coupling path from a reachable route: route:index -> area:Enemy"
+      },
+      "played": {
+        "value": true,
+        "source": "coupling path from a played route: route:index -> area:Enemy"
       },
       "driven": {
         "value": true,
@@ -162,6 +186,10 @@
         "value": true,
         "source": "coupling path from a reachable route: route:index -> area:Game"
       },
+      "played": {
+        "value": true,
+        "source": "coupling path from a played route: route:index -> area:Game"
+      },
       "driven": {
         "value": true,
         "source": "axiomancer-mobile/scripts/act1-walk-e2e.mjs, axiomancer-mobile/scripts/combat-round-e2e.mjs, axiomancer-mobile/scripts/critique-drive.mjs, ..."
@@ -186,6 +214,10 @@
       "reachable": {
         "value": true,
         "source": "coupling path from a reachable route: route:index -> area:Items"
+      },
+      "played": {
+        "value": true,
+        "source": "coupling path from a played route: route:index -> area:Items"
       },
       "driven": {
         "value": true,
@@ -212,6 +244,10 @@
         "value": true,
         "source": "coupling path from a reachable route: route:index -> area:Log"
       },
+      "played": {
+        "value": true,
+        "source": "coupling path from a played route: route:index -> area:Log"
+      },
       "driven": {
         "value": true,
         "source": "axiomancer-mobile/scripts/act1-walk-e2e.mjs, axiomancer-mobile/scripts/combat-round-e2e.mjs, axiomancer-mobile/scripts/critique-drive.mjs, ..."
@@ -236,6 +272,10 @@
       "reachable": {
         "value": true,
         "source": "coupling path from a reachable route: route:index -> area:NPCs"
+      },
+      "played": {
+        "value": true,
+        "source": "coupling path from a played route: route:index -> area:NPCs"
       },
       "driven": {
         "value": true,
@@ -262,6 +302,10 @@
         "value": true,
         "source": "coupling path from a reachable route: route:index -> area:World"
       },
+      "played": {
+        "value": true,
+        "source": "coupling path from a played route: route:index -> area:World"
+      },
       "driven": {
         "value": true,
         "source": "axiomancer-mobile/scripts/act1-walk-e2e.mjs, axiomancer-mobile/scripts/combat-round-e2e.mjs, axiomancer-mobile/scripts/critique-drive.mjs, ..."
@@ -286,6 +330,10 @@
       "reachable": {
         "value": true,
         "source": "flow path from route:index: route:index -> route:(tabs)/character"
+      },
+      "played": {
+        "value": true,
+        "source": "flow path from route:index past no shell gate: route:index -> route:(tabs)/character"
       },
       "driven": {
         "value": true,
@@ -312,6 +360,10 @@
         "value": true,
         "source": "flow path from route:index: route:index -> route:(tabs)/deck"
       },
+      "played": {
+        "value": true,
+        "source": "flow path from route:index past no shell gate: route:index -> route:(tabs)/deck"
+      },
       "driven": {
         "value": true,
         "source": "axiomancer-mobile/scripts/feature-map-e2e.mjs, axiomancer-mobile/scripts/smoke-screens.mjs"
@@ -336,6 +388,10 @@
       "reachable": {
         "value": true,
         "source": "flow path from route:index: route:index -> route:(tabs)/exploration"
+      },
+      "played": {
+        "value": true,
+        "source": "flow path from route:index past no shell gate: route:index -> route:(tabs)/exploration"
       },
       "driven": {
         "value": true,
@@ -362,6 +418,10 @@
         "value": true,
         "source": "flow path from route:index: route:index -> route:(tabs)/inventory"
       },
+      "played": {
+        "value": true,
+        "source": "flow path from route:index past no shell gate: route:index -> route:(tabs)/inventory"
+      },
       "driven": {
         "value": true,
         "source": "axiomancer-mobile/scripts/critique-drive.mjs, axiomancer-mobile/scripts/feature-map-e2e.mjs, axiomancer-mobile/scripts/smoke-screens.mjs"
@@ -386,6 +446,10 @@
       "reachable": {
         "value": true,
         "source": "flow path from route:index: route:index -> route:(tabs)/memoir"
+      },
+      "played": {
+        "value": true,
+        "source": "flow path from route:index past no shell gate: route:index -> route:(tabs)/memoir"
       },
       "driven": {
         "value": true,
@@ -412,6 +476,10 @@
         "value": true,
         "source": "flow path from route:index: route:index -> route:(tabs)/character -> route:(tabs)/settings"
       },
+      "played": {
+        "value": true,
+        "source": "flow path from route:index past no shell gate: route:index -> route:(tabs)/character -> route:(tabs)/settings"
+      },
       "driven": {
         "value": false,
         "source": null
@@ -436,6 +504,10 @@
       "reachable": {
         "value": true,
         "source": "flow path from route:index: route:index -> route:blacksmith"
+      },
+      "played": {
+        "value": true,
+        "source": "the Act 1 pools carry the village event kind and the village hub carries the anvil counter"
       },
       "driven": {
         "value": true,
@@ -462,6 +534,10 @@
         "value": true,
         "source": "flow path from route:index: route:index -> route:cache"
       },
+      "played": {
+        "value": true,
+        "source": "the Act 1 pools carry the loot-cache event kind"
+      },
       "driven": {
         "value": true,
         "source": "axiomancer-mobile/scripts/act1-walk-e2e.mjs, axiomancer-mobile/scripts/critique-drive.mjs, axiomancer-mobile/scripts/encounter-routing-e2e.mjs, ..."
@@ -486,6 +562,10 @@
       "reachable": {
         "value": true,
         "source": "flow path from route:index: route:index -> route:chapter-complete"
+      },
+      "played": {
+        "value": true,
+        "source": "the Act 1 pools carry the travel event kind"
       },
       "driven": {
         "value": true,
@@ -512,6 +592,10 @@
         "value": true,
         "source": "flow path from route:index: route:index -> route:saves -> route:character-select"
       },
+      "played": {
+        "value": true,
+        "source": "flow path from route:index past no shell gate: route:index -> route:saves -> route:character-select"
+      },
       "driven": {
         "value": false,
         "source": null
@@ -536,6 +620,10 @@
       "reachable": {
         "value": true,
         "source": "flow path from route:index: route:index -> route:combat-encounter"
+      },
+      "played": {
+        "value": true,
+        "source": "the Act 1 pools carry the encounter event kind"
       },
       "driven": {
         "value": true,
@@ -562,6 +650,10 @@
         "value": true,
         "source": "flow path from route:index: route:index -> route:cutscene"
       },
+      "played": {
+        "value": true,
+        "source": "the Act 1 pools carry the cutscene event kind"
+      },
       "driven": {
         "value": true,
         "source": "axiomancer-mobile/scripts/act1-walk-e2e.mjs, axiomancer-mobile/scripts/critique-drive.mjs, axiomancer-mobile/scripts/fixture-e2e.mjs, ..."
@@ -586,6 +678,10 @@
       "reachable": {
         "value": true,
         "source": "flow path from route:index: route:index -> route:combat-encounter -> route:death-return"
+      },
+      "played": {
+        "value": true,
+        "source": "flow path from a played route: route:combat-encounter -> route:death-return"
       },
       "driven": {
         "value": true,
@@ -612,6 +708,10 @@
         "value": true,
         "source": "flow path from route:index: route:index -> route:settings -> route:dev"
       },
+      "played": {
+        "value": true,
+        "source": "flow path from route:index past no shell gate: route:index -> route:settings -> route:dev"
+      },
       "driven": {
         "value": true,
         "source": "axiomancer-mobile/scripts/combat-round-e2e.mjs, axiomancer-mobile/scripts/encounter-routing-e2e.mjs, axiomancer-mobile/scripts/exploration-combat-roundtrip-e2e.mjs, ..."
@@ -636,6 +736,10 @@
       "reachable": {
         "value": true,
         "source": "flow path from route:index: route:index -> route:settings -> route:dev -> route:devart"
+      },
+      "played": {
+        "value": true,
+        "source": "flow path from route:index past no shell gate: route:index -> route:settings -> route:dev -> route:devart"
       },
       "driven": {
         "value": false,
@@ -662,6 +766,10 @@
         "value": true,
         "source": "flow path from route:index: route:index -> route:settings -> route:dev -> route:devart/rooms"
       },
+      "played": {
+        "value": true,
+        "source": "flow path from route:index past no shell gate: route:index -> route:settings -> route:dev -> route:devart/rooms"
+      },
       "driven": {
         "value": false,
         "source": null
@@ -686,6 +794,10 @@
       "reachable": {
         "value": false,
         "source": "no flow path from route:index"
+      },
+      "played": {
+        "value": false,
+        "source": "no flow path from route:index past a shell gate"
       },
       "driven": {
         "value": true,
@@ -712,6 +824,10 @@
         "value": true,
         "source": "flow path from route:index: route:index -> route:settings -> route:dev -> route:devframes"
       },
+      "played": {
+        "value": true,
+        "source": "flow path from route:index past no shell gate: route:index -> route:settings -> route:dev -> route:devframes"
+      },
       "driven": {
         "value": false,
         "source": null
@@ -736,6 +852,10 @@
       "reachable": {
         "value": true,
         "source": "flow path from route:index: route:index -> route:settings -> route:dev -> route:devpuzzle"
+      },
+      "played": {
+        "value": true,
+        "source": "flow path from route:index past no shell gate: route:index -> route:settings -> route:dev -> route:devpuzzle"
       },
       "driven": {
         "value": true,
@@ -762,6 +882,10 @@
         "value": false,
         "source": "no flow path from route:index"
       },
+      "played": {
+        "value": false,
+        "source": "no flow path from route:index past a shell gate"
+      },
       "driven": {
         "value": true,
         "source": "axiomancer-mobile/scripts/critique-drive.mjs, axiomancer-mobile/scripts/smoke-screens.mjs"
@@ -786,6 +910,10 @@
       "reachable": {
         "value": true,
         "source": "flow path from route:index: route:index -> route:dialogue"
+      },
+      "played": {
+        "value": false,
+        "source": "no map event seeds a dialogue; Act 1 stages no NPC"
       },
       "driven": {
         "value": true,
@@ -812,6 +940,10 @@
         "value": false,
         "source": "no flow path from route:index"
       },
+      "played": {
+        "value": false,
+        "source": "no flow path from route:index past a shell gate"
+      },
       "driven": {
         "value": true,
         "source": "axiomancer-mobile/scripts/smoke-screens.mjs"
@@ -837,6 +969,10 @@
         "value": true,
         "source": "flow path from route:index: route:index -> route:hazard"
       },
+      "played": {
+        "value": true,
+        "source": "the Act 1 pools carry the hazard event kind"
+      },
       "driven": {
         "value": true,
         "source": "axiomancer-mobile/scripts/act1-walk-e2e.mjs, axiomancer-mobile/scripts/critique-drive.mjs, axiomancer-mobile/scripts/encounter-routing-e2e.mjs, ..."
@@ -859,6 +995,10 @@
       "source": "axiomancer-mobile/app/index.tsx",
       "named": false,
       "reachable": {
+        "value": true,
+        "source": "entry route"
+      },
+      "played": {
         "value": true,
         "source": "entry route"
       },
@@ -887,6 +1027,10 @@
         "value": true,
         "source": "flow path from route:index: route:index -> route:item-reward"
       },
+      "played": {
+        "value": true,
+        "source": "the Act 1 pools carry the quest event kind"
+      },
       "driven": {
         "value": false,
         "source": null
@@ -911,6 +1055,10 @@
       "reachable": {
         "value": true,
         "source": "flow path from route:index: route:index -> route:labyrinth"
+      },
+      "played": {
+        "value": false,
+        "source": "sealed, D54; re-theme is B9 (134.9)"
       },
       "driven": {
         "value": true,
@@ -937,6 +1085,10 @@
         "value": true,
         "source": "flow path from route:index: route:index -> route:quest"
       },
+      "played": {
+        "value": true,
+        "source": "the Act 1 pools carry the quest event kind"
+      },
       "driven": {
         "value": true,
         "source": "axiomancer-mobile/scripts/act1-walk-e2e.mjs, axiomancer-mobile/scripts/critique-drive.mjs, axiomancer-mobile/scripts/smoke-screens.mjs"
@@ -961,6 +1113,10 @@
       "reachable": {
         "value": true,
         "source": "flow path from route:index: route:index -> route:rest"
+      },
+      "played": {
+        "value": true,
+        "source": "the Act 1 pools carry the rest event kind"
       },
       "driven": {
         "value": true,
@@ -987,6 +1143,10 @@
         "value": true,
         "source": "flow path from route:index: route:index -> route:saves"
       },
+      "played": {
+        "value": true,
+        "source": "flow path from route:index past no shell gate: route:index -> route:saves"
+      },
       "driven": {
         "value": false,
         "source": null
@@ -1011,6 +1171,10 @@
       "reachable": {
         "value": true,
         "source": "flow path from route:index: route:index -> route:settings"
+      },
+      "played": {
+        "value": true,
+        "source": "flow path from route:index past no shell gate: route:index -> route:settings"
       },
       "driven": {
         "value": true,
@@ -1037,6 +1201,10 @@
         "value": true,
         "source": "flow path from route:index: route:index -> route:travel"
       },
+      "played": {
+        "value": true,
+        "source": "the Act 1 pools carry the travel event kind"
+      },
       "driven": {
         "value": true,
         "source": "axiomancer-mobile/scripts/act1-walk-e2e.mjs, axiomancer-mobile/scripts/smoke-screens.mjs"
@@ -1061,6 +1229,10 @@
       "reachable": {
         "value": true,
         "source": "flow path from route:index: route:index -> route:village"
+      },
+      "played": {
+        "value": true,
+        "source": "the Act 1 pools carry the village event kind"
       },
       "driven": {
         "value": true,
@@ -1087,6 +1259,10 @@
         "value": true,
         "source": "flow path from route:index: route:index -> route:village -> route:village/rest"
       },
+      "played": {
+        "value": true,
+        "source": "flow path from a played route: route:village -> route:village/rest"
+      },
       "driven": {
         "value": false,
         "source": null
@@ -1111,6 +1287,10 @@
       "reachable": {
         "value": true,
         "source": "flow path from route:index: route:index -> route:village -> route:village/shop"
+      },
+      "played": {
+        "value": true,
+        "source": "flow path from a played route: route:village -> route:village/shop"
       },
       "driven": {
         "value": false,
