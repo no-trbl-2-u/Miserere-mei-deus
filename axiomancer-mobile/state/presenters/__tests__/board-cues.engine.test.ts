@@ -182,6 +182,6 @@ describe('tick colours and white hits (A10, A11)', () => {
 
     it('a plain hit floats white, and no tick does', () => {
         expect(HIT_FLOAT_COLOR).toBe(HUE.white);
-        for (const id of ['inferno', 'storm', 'debuff_poison', 'debuff_bleed']) expect(dotTickColor(id)).not.toBe(HUE.white);
+        for (const id of ['inferno', 'storm', 'debuff_poison']) expect(dotTickColor(id)).not.toBe(HUE.white);
     });
 });

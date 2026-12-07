@@ -176,7 +176,7 @@ describe('the Brine-Widow\'s riders (level 4)', () => {
             ...s,
             player: {
                 ...s.player,
-                effects: [{ effectId: 'debuff_bleed', remainingDuration: 2, intensity: 1, appliedAt: 1, tier: 1 as const }],
+                effects: [{ effectId: 'debuff_poison', remainingDuration: 2, intensity: 1, appliedAt: 1, tier: 1 as const }],
             },
         };
         expect(threatHits(afflicted)).toEqual([s4(5) * 2]);

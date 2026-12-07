@@ -29,9 +29,9 @@ describe('POISON — reapplication resets the escalation ramp', () => {
     });
 
     it('a non-escalating DoT keeps its original appliedAt on reapply', () => {
-        const bleed = lookupEffect('debuff_bleed')!; // decaysPerTick, not escalating
-        const first = applyEffect([], bleed, 0).activeEffects;
-        const again = applyEffect(first, bleed, 4).activeEffects;
+        const mark = lookupEffect('debuff_mark')!; // not escalating
+        const first = applyEffect([], mark, 0).activeEffects;
+        const again = applyEffect(first, mark, 4).activeEffects;
         expect(again[0].appliedAt).toBe(0);   // age preserved — ramp is irrelevant
     });
 });

@@ -6,7 +6,7 @@
  *
  *   body  — immediate damage to the foe (DEAL)
  *   mind  — anything that sits on you (GUARD, THORNS, self-buffs)
- *   heart — anything that sits on the foe (VULNERABLE, POISON, BLEED, STUN)
+ *   heart — anything that sits on the foe (VULNERABLE, POISON, STUN)
  *   grey  — everything else: unscaled
  *
  * and HOW MUCH is decided by the scaling kind:

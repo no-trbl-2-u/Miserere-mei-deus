@@ -60,8 +60,8 @@ describe('card-face honesty guard', () => {
     });
 
     it('WI-2 — every event-triggered DoT face names its trigger, never the round-clock lifetime', () => {
-        // Post trigger-migration, poison ticks per card-played and bleed per
-        // damage-instance — passive round-clock play deals literally 0. A face
+        // Post trigger-migration, poison ticks per card-played —
+        // passive round-clock play deals literally 0. A face
         // that still prints "◆ POISON 10 over 4t" is the exact lie that shipped
         // the migration half-done (the old guard checked keyword glosses, not
         // the math line). This sweep fails any event DoT whose face still prints

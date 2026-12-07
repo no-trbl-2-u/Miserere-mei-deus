@@ -532,8 +532,8 @@ export const CombatCombatantPane = React.memo(function CombatCombatantPane({
         for (const e of fx.events) {
             if (e.kind === 'damage-dealt') {
                 if (e.target === 'self') playerDmg += e.amount; else enemyDmg += e.amount;
-            } else if (e.kind === 'spike-struck' || e.kind === 'riposte-fired') {
-                // THORNS, REFLECT and RIPOSTE float their own number (the log
+            } else if (e.kind === 'spike-struck') {
+                // THORNS and REFLECT float their own number (the log
                 // line's float); they still make the foe flinch.
                 spikeDmg += e.amount;
             } else if (e.kind === 'dot-tick') {

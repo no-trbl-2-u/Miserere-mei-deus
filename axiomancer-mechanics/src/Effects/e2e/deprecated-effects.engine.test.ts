@@ -11,7 +11,6 @@ import { flattenAuthoredSteps } from '../../Combat/combat.threat';
 
 const CARD_EFFECT_SET = new Set([
     'debuff_poison',
-    'debuff_bleed',
     'debuff_mark',
     'debuff_quarter',
     'debuff_vulnerable',

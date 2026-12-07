@@ -141,7 +141,7 @@ export function bottomDamagePreview(card: Card, lookupEffect: EffectLookup): num
 
 /**
  * WI-2 — the enemy DoT's FACE descriptor. Event-triggered DoTs (poison =
- * `card-played`, bleed = `damage-instance`, `payoff`) tick on a game event, not
+ * `card-played`, `damage-instance`, `payoff`) tick on a game event, not
  * at the round boundary, so a round-clock "N over its run" lifetime is a lie for
  * them (passive play deals zero). Returns a per-event string ("2/play", "3/hit",
  * "2/payoff") for the first event DoT, or null when the card's DoT is round-clock
@@ -213,7 +213,7 @@ export function mechanicText(m: CardSpecialMechanic): string | null {
 /** Registry DoT species — their keyword definition already says how they tick.
  *  Any OTHER DoT effect is card-local vocabulary and prints its per-turn bite
  *  inline. */
-export const REGISTRY_DOT_IDS: ReadonlySet<string> = new Set(['debuff_poison', 'debuff_bleed']);
+export const REGISTRY_DOT_IDS: ReadonlySet<string> = new Set(['debuff_poison']);
 
 /**
  * The head of one printed status clause. A damage-taken status prints in the
@@ -300,7 +300,7 @@ export function toCombatCard(cardId: string, lookupCard: CardLookup, lookupEffec
         ? `FREE — ${riderText(card.free, riderOpts)}. (${rankLabel(card)})`
         : `FREE — no effect. (${rankLabel(card)})`;
 
-    // WI-2 — an event DoT (poison/bleed) prints its per-event bite ("2/play"),
+    // WI-2 — an event DoT (poison) prints its per-event bite ("2/play"),
     // never a round-clock lifetime; only a true round-clock DoT keeps "N over
     // its run" — and only when no per-turn species gloss already spelled it
     // out (the lifetime is per-tick × duration, both printed).

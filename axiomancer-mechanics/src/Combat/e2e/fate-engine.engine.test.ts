@@ -41,7 +41,7 @@ registerSandboxCards([
         id: 'qa-bleed-card', name: 'QA Bleed Card',
         color: 'body', description: 'status fixture', tier: 1,
         targetType: 'enemy', rank: 1, cardType: 'spell',
-        combatEffects: [{ effectId: 'debuff_bleed', appliedTo: 'opponent', intensity: 1, duration: 2 }],
+        combatEffects: [{ effectId: 'debuff_poison', appliedTo: 'opponent', intensity: 1, duration: 2 }],
     },
     {
         // VULNERABLE is uncapped: a printed 40 lands as 40, with no clamp.
@@ -121,7 +121,7 @@ describe('R2 RESERVE — bank, ripen, cash', () => {
         s = { ...s, reserve: [{ id: 'bank-2', color: 'body', state: 'available', temporary: false, pips: 2 }] };
         const entry = s.hand.find(h => h.cardId === 'qa-bleed-card')!;
         const res = playCombatCard(s, { uid: entry.uid }, true, 'bank-2');
-        const bleed = res.state.enemy.effects.find(e => e.effectId === 'debuff_bleed')!;
+        const bleed = res.state.enemy.effects.find(e => e.effectId === 'debuff_poison')!;
         // authored i1 + 2 pips × PIP_INTENSITY_BONUS (no read bonus)
         expect(bleed.intensity).toBe(1 + 2 * PIP_INTENSITY_BONUS);
         expect(res.events.some(e => e.kind === 'pips-cashed')).toBe(true);
@@ -177,7 +177,7 @@ describe('R7 — a die of the card\'s own colour adds no turn', () => {
         s = setDice(s, ['body', 'heart']);
         const entry = s.hand.find(h => h.cardId === 'qa-bleed-card')!;
         const res = playCombatCard(s, { uid: entry.uid }, true, s.dice[0].id);
-        const bleed = res.state.enemy.effects.find(e => e.effectId === 'debuff_bleed')!;
+        const bleed = res.state.enemy.effects.find(e => e.effectId === 'debuff_poison')!;
         expect(bleed.remainingDuration).toBe(2); // printed: BLEED for 2 turns
     });
 });

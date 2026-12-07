@@ -123,7 +123,7 @@ export function getPendingDotTotal(bearer: Combatant, currentRound?: number): { 
         const rounds = Math.max(1, ae.remainingDuration);
         // Escalating DoTs (`escalatesPerTurn`) sum their GROWING future
         // ticks when a round is threaded; flat DoTs keep perTick × ticks.
-        // BLEED (`decaysPerTick`): intensity falls 1 per future tick
+        // A `decaysPerTick` DoT: intensity falls 1 per future tick
         // and the instance washes out at 0 — the pending fuel must model that
         // decay or RUPTURE previews overstate the burst (projection-truth law).
         const decays = def.payload.dotModifiers?.decaysPerTick === true;
@@ -188,7 +188,7 @@ export function computeRoundsToKill(bearer: Combatant, currentRound?: number): n
                 currentRound === undefined ? undefined : currentRound + k,
             );
             for (let t = 0; t < e.ticksPerRound; t++, e.ticksTaken++) {
-                // BLEED decay — same convention as `getPendingDotTotal`.
+                // `decaysPerTick` decay — same convention as `getPendingDotTotal`.
                 const tickIntensity = e.decays ? e.intensity - e.ticksTaken : e.intensity;
                 if (tickIntensity <= 0) break;
                 cumulative += Math.floor(dpr * tickIntensity * e.multiplier);
@@ -280,7 +280,7 @@ export function processDamageOverTime<T extends Combatant>(
     // amount to the same truth or attribution can exceed total VITAE lost.
     const damage = Math.min(projectedDamage, Math.max(0, target.health));
     let next: T = applyDamage(target, damage);
-    // BLEED (`dotModifiers.decaysPerTick`): a front-loaded DoT loses
+    // `dotModifiers.decaysPerTick`: a front-loaded DoT loses
     // 1 intensity each time it ticks; the instance washes out at 0. Only effects
     // that ticked on the round clock decay. No-op for every non-decaying DoT.
     const washedOut: ActiveEffect[] = [];
@@ -344,7 +344,7 @@ export interface DotTriggerResult<T extends Combatant> {
  * Advances one EVENT clock: ticks exactly the effects whose
  * `damageOverTime.trigger` matches, with the same per-tick body
  * `processDamageOverTime` uses — combo amplification, POISON ramp
- * (`escalatesPerTurn`), MARK flat amplification, and BLEED `decaysPerTick`
+ * (`escalatesPerTurn`), MARK flat amplification, and `decaysPerTick`
  * washout. Untriggered (round-clocked) DoTs never match here.
  * The tick damage is applied with the plain `applyDamage`, so a
  * 'damage-instance' DoT can never re-trigger itself. Pure; exact no-op

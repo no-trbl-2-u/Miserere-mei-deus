@@ -133,7 +133,7 @@ const RARITY_META = {
 // them; the face just flags that they ARE keywords). Longest-first so multi-word
 // keywords win the match.
 const KEYWORD_WORDS = [
-  "HEAL SELF", "BLEED", "GUARD",
+  "HEAL SELF", "GUARD",
   "DOT", "PIP", "PIPS", "HEAL",
   // S3 (D43) — Word's VULNERABLE.
   "VULNERABLE",
@@ -174,7 +174,6 @@ function chipVal(chips, key) {
 // the mobile table in axiomancer-mobile/components/combat/glyphShapes.ts (the
 // stance-cube precedent: duplicated per renderer). Keys are the face keywords
 // exported as `face.freeKw`; entries are 24×24 filled paths, `eo` = evenodd.
-const SHAPE_DROPS = { d: "M6 4 C4 9 4 12 6 13 C8 12 8 9 6 4Z M12 8 C10 13 10 16 12 17 C14 16 14 13 12 8Z M18 4 C16 9 16 12 18 13 C20 12 20 9 18 4Z" };
 const SHAPE_SHIELD = { d: "M12 2 L21 5 V12 C21 17 17 21 12 22 C7 21 3 17 3 12 V5 Z" };
 const SHAPE_CRACKED_SHIELD = { d: "M12 2 L21 5 V12 C21 17 17 21 12 22 C7 21 3 17 3 12 V5 Z M12.6 4.2 L10 9.5 L13.4 11.4 L10.4 19.6 L11.6 19.8 L15.4 10.8 L12 9 L14 4.4 Z", eo: true };
 const SHAPE_HEART = { d: "M12 21 C5 16 3 12 3 8 A4.6 4.6 0 0 1 12 7 A4.6 4.6 0 0 1 21 8 C21 12 19 16 12 21 Z" };
@@ -202,7 +201,6 @@ const SHAPE_EYE = { d: "M12 5.5 C6 5.5 2 12 2 12 C2 12 6 18.5 12 18.5 C18 18.5 2
 const SHAPE_SUN = { d: "M12 7 A5 5 0 1 0 12 17 A5 5 0 1 0 12 7 Z M11 1 H13 V5 H11 Z M11 19 H13 V23 H11 Z M1 11 H5 V13 H1 Z M19 11 H23 V13 H19 Z M4.2 5.6 L5.6 4.2 L8.4 7 L7 8.4 Z M15.6 17 L17 15.6 L19.8 18.4 L18.4 19.8 Z M15.6 7 L18.4 4.2 L19.8 5.6 L17 8.4 Z M4.2 18.4 L7 15.6 L8.4 17 L5.6 19.8 Z" };
 const SHAPE_DOVE = { d: "M21 5 C18 5 16 6.5 15 8 C14 6 12 4.5 9 4 C10 6 10.5 7.5 10 9 C7 9.5 4 11.5 2 15 C4.5 14.5 6.5 14.5 8.5 15 C7.5 17 7 19 7 21 C9.5 19.5 11.5 17.5 13 15.5 C16 14 18 11 18.5 8 C19.5 7.5 20.5 6.5 21 5 Z" };
 const GLYPH_SHAPES = {
-  BLEED: SHAPE_DROPS,
   VULNERABLE: SHAPE_CRACKED_SHIELD,
   DEAL: SHAPE_SWORD,
   GUARD: SHAPE_SHIELD,

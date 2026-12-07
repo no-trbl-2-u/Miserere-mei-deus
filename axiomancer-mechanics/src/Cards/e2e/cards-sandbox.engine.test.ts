@@ -30,7 +30,7 @@ afterEach(() => {
 
 // ── Fixtures ─────────────────────────────────────────────────────────────────
 
-/** Minimal well-formed v3 experimental DoT card (real effect id: debuff_bleed). */
+/** Minimal well-formed v3 experimental DoT card (real effect id: debuff_poison). */
 function testDotCard(id = 'sandbox-test-rot'): Card {
     return {
         id,
@@ -42,7 +42,7 @@ function testDotCard(id = 'sandbox-test-rot'): Card {
         cardType: 'spell',
         targetType: 'enemy',
         free: { damage: 1 },
-        combatEffects: [{ effectId: 'debuff_bleed', appliedTo: 'opponent', intensity: 2, duration: 3 }],
+        combatEffects: [{ effectId: 'debuff_poison', appliedTo: 'opponent', intensity: 2, duration: 3 }],
     };
 }
 
@@ -116,7 +116,7 @@ describe('sandbox registry — library-card overrides', () => {
         expect(base?.combatEffects?.[0]?.intensity).toBe(25); // library literal (the grey office)
 
         registerSandboxOverride('grey-word', {
-            combatEffects: [{ effectId: 'debuff_bleed', appliedTo: 'opponent', intensity: 3, duration: 2 }],
+            combatEffects: [{ effectId: 'debuff_poison', appliedTo: 'opponent', intensity: 3, duration: 2 }],
         });
         const merged = getCardById('grey-word');
         expect(merged?.combatEffects?.[0]?.intensity).toBe(3);
@@ -155,7 +155,7 @@ describe('sandbox cards — v3 vocabulary and combat projection', () => {
         const projected = toCombatCard('sandbox-test-rot', getCardById, lookupEffect);
         expect(projected).not.toBeNull();
         expect(projected!.id).toBe('sandbox-test-rot');
-        expect(projected!.primaryEffectId).toBe('debuff_bleed');
+        expect(projected!.primaryEffectId).toBe('debuff_poison');
         expect(projected!.effectKind).toBe('dot');
     });
 });

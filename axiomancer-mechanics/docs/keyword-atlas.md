@@ -19,8 +19,9 @@ the engine applies.
 
 **Card and Rule keywords** (T, card-spec ballot §9, 2026-10-13). A Card
 keyword lives on a card face. A Rule keyword appears on cards but names a
-place on the board outside the deck: the EXILE pile, the GLOBAL space. The
-complexity budget counts only Card keywords, and never DEAL or GUARD.
+place on the board outside the deck: the EXILE pile, the GLOBAL space. A
+Rule keyword can also name a live dice or Anvil rule that no card prints (BOON,
+HONE, TEMPER). The complexity budget counts only Card keywords, and never DEAL or GUARD.
 
 **The complexity budget by rank** (ratified as written, ballot §9).
 Ash/Tooth carry at most 1 keyword beyond DEAL and GUARD and no condition;
@@ -46,7 +47,6 @@ Global's trigger is a condition. `COMPLEXITY_BUDGET` in
 | **VULNERABLE +N% dM** | The bearer takes that much more damage from every hit, and more stacks it and refreshes the turns. On you, GUARD still blocks the larger hit. Heart scales N on a card; a foe's VULNERABLE on you does not scale. | grey-word; Blood Price P-05b, P-09b, M-07a; a foe move's `vulnerable` (Enemy keywords, below) |
 | **LEECH N** | Each LEECH adds 3 turns and its number to the potency. At the start of its turn the bearer loses the potency in VITAE and the other side heals it, so race a LEECH on you. On the foe, a debuff with two numbers: each application, the first included, adds 3 turns (`LEECH_TURNS_PER_APPLICATION`) and adds N, heart-scaled when applied, to the potency. Each foe turn the foe loses the potency (unscaled, not a DEAL), you heal what it lost, and a turn ticks off. The potency never decays; at 0 turns LEECH ends and the potency resets. | Blood Price P-06d, E-03d, E-05n, M-01d, M-03d, M-08d; the Ruby Tithe and Open Vein signatures (Ruby Signet, Bleeding Signet); a foe move's `leech`, on you (Enemy keywords, below) |
 | **TETHER N** | For that many turns, each SACRIFICE makes the foe take damage equal to the VITAE it paid (a DEAL: unscaled, VULNERABLE applies; a WAIVED SACRIFICE deals 0). | Blood Price P-08d, E-02d, E-05n, E-10d |
-| **BLEED** | Each hit the bearer takes deals 3 more VITAE per Bleed stack, then removes a stack. | no live carrier: no card, foe, hazard or item applies `debuff_bleed`; the effect stays in `src/Effects/debuffs.library.json` and mobile still glosses it |
 
 ### Walls
 
@@ -124,9 +124,6 @@ numbers of RADIANCE and MERCY as it scales LEECH.
 | keyword | reminder text | carried by |
 |---|---|---|
 | **PIP** | Each threat phase a Reserve die survives, it gains one pip, capped at 2 (`RESERVE_PIP_CAP`). Each pip spent adds +2 intensity (`PIP_INTENSITY_BONUS`), or +5 Guard on a defend card (`PIP_GUARD_BONUS`). | banked Reserve dice |
-| **BOON** | A die's BOON face powers a card of its color and grants Conviction. Its equipped gear sets how much (2 by default, `SPECIAL_CONVICTION_DEFAULT`). | the special face of every die (the engine calls it `'special'` and the die prints SPECIAL) |
-| **HONE** | A blacksmith upgrade: adds a mana face to a die's gear, so more of its rolls power a card. | the Anvil (turns a miss face to mana) |
-| **TEMPER** | A blacksmith upgrade: turns a mana face into a BOON face. A colored die caps at 2 boon and 1 miss, gold at 1. | the Anvil |
 
 ---
 
@@ -140,6 +137,16 @@ effect (ballot §9). The budget does not count them.
 | **EXILE** | The card leaves combat instead of going to your discard. | Every trial-lane Spell's PAID line (the Spell law: Blood Price P-04c, P-05b, P-09b, E-01n, E-04c, E-07b, E-10d, M-07a, M-10a; Elementalist P-05, E-01, E-03, E-05, E-08, E-10, M-04, M-07), Blood Price P-07b and M-06c, and the grey Curse (PAID lines) |
 | **DISCARD N** | Discard N cards from your hand to your discard, at random (DISCARD is always random, so a line never says so). A PAID-only cost, written first and parted from the payoff by a full stop; a line you cannot pay cannot be played. | the Defender trial set (P-02, P-03, P-04, P-07, E-01, E-05, E-07, M-05) |
 | **GLOBAL** | A card type: stays in play and fires on its trigger (⟳ start of your turn, 🩸 when you SACRIFICE X, 📜 when you play a Curse). It has one effect: 3 turns played FREE, the whole combat played PAID, and nothing else differs. Copies stack as independent instances, each firing and expiring on its own (experimental, T 2026-10-14). | Blood Price P-10c, E-03d, E-09n, M-08d |
+
+### The dice and the Anvil
+
+Live dice and blacksmith rules, not words a card prints; no card carries them.
+
+| keyword | reminder text | carried by |
+|---|---|---|
+| **BOON** | A die's BOON face powers a card of its color and grants Conviction. Its equipped gear sets how much (2 by default, `SPECIAL_CONVICTION_DEFAULT`). | the special face of every die (the engine calls it `'special'` and the die prints SPECIAL) |
+| **HONE** | A blacksmith upgrade: adds a mana face to a die's gear, so more of its rolls power a card. | the Anvil (turns a miss face to mana) |
+| **TEMPER** | A blacksmith upgrade: turns a mana face into a BOON face. A colored die caps at 2 boon and 1 miss, gold at 1. | the Anvil |
 
 ---
 

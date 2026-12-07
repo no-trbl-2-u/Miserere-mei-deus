@@ -303,11 +303,11 @@ describe('card upgrades — an authored patch wins over the default', () => {
         tier: 2, rank: 3, cardType: 'spell', targetType: 'enemy',
         paidSummary: 'Deal 7. Inflict BLEED 4 for 2 turns.',
         free: { damage: 4 },
-        combatEffects: [{ effectId: 'debuff_bleed', appliedTo: 'opponent', intensity: 4, duration: 2 }],
+        combatEffects: [{ effectId: 'debuff_poison', appliedTo: 'opponent', intensity: 4, duration: 2 }],
         specialMechanics: [{ kind: 'deal', amount: 7 }],
         upgrade: {
             mechanics: [{ kind: 'deal', fields: { amount: 1 } }],
-            effects: [{ effectId: 'debuff_bleed', duration: 1 }],
+            effects: [{ effectId: 'debuff_poison', duration: 1 }],
             paidSummary: 'Deal 8. Inflict BLEED 4 for 3 turns.',
         },
     };
