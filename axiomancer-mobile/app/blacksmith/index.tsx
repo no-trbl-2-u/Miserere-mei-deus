@@ -228,6 +228,8 @@ export default function BlacksmithScreen() {
                             shoulder, clear of his face. */}
                         <View style={styles.stage}>
                             <Image
+                                accessible={false}
+                                importantForAccessibility="no"
                                 source={keeperPortrait('smith')}
                                 style={styles.smith}
                                 contentFit="contain"

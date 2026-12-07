@@ -47,6 +47,8 @@ export function DeckOpenCard({ card }: DeckOpenCardProps) {
         <View style={styles.root} testID="deck-open-card" accessibilityLabel={card.a11yLabel} accessible={false}>
             <View style={styles.art} testID="deck-open-card-art">
                 <Image
+                    accessibilityRole="image"
+                    accessibilityLabel={card.a11yLabel}
                     source={card.art}
                     style={StyleSheet.absoluteFill}
                     contentFit="cover"

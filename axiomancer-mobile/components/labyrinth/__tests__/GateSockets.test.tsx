@@ -10,6 +10,7 @@ import { fireEvent, render } from '@testing-library/react-native';
 import React from 'react';
 
 import { GateSockets } from '@/components/labyrinth/GateSockets';
+import { LABYRINTH_COPY } from '@/state/presenters/labyrinth.engine';
 import type { LabyrinthGateVM, LabyrinthPocketChipVM } from '@/state/presenters/labyrinth.engine';
 
 function flattenStyle(node: { props: { style?: unknown } }): Record<string, unknown> {
@@ -145,5 +146,26 @@ describe('GateSockets: submit', () => {
         fireEvent.press(tree.getByTestId('labyrinth-gate-submit'));
 
         expect(onSubmit).toHaveBeenCalledWith(['old', 'moon', 'sun']);
+    });
+});
+
+describe('GateSockets: a11y', () => {
+    it('every socket and button is a named button; a laid chip reads as spent', () => {
+        const tree = render(
+            <GateSockets gate={GATE} pocket={POCKET} resultLine={null} onSubmit={jest.fn()} />,
+        );
+        const socket = tree.getByTestId('labyrinth-socket-0');
+        expect(socket.props.accessibilityRole).toBe('button');
+        expect(socket.props.accessibilityLabel).toBe(LABYRINTH_COPY.socketEmpty);
+        expect(tree.getByTestId('labyrinth-gate-chip-sun').props.accessibilityLabel).toBe('sun');
+        expect(tree.getByTestId('labyrinth-gate-chip-sun').props.accessibilityState).toEqual({ disabled: false });
+        fireEvent.press(tree.getByTestId('labyrinth-gate-chip-sun'));
+        expect(tree.getByTestId('labyrinth-socket-0').props.accessibilityLabel).toBe('sun');
+        expect(tree.getByTestId('labyrinth-gate-chip-sun').props.accessibilityRole).toBe('button');
+        expect(tree.getByTestId('labyrinth-gate-chip-sun').props.accessibilityState).toEqual({ disabled: true });
+        for (const [id, label] of [['labyrinth-gate-clear', LABYRINTH_COPY.gateClear], ['labyrinth-gate-submit', LABYRINTH_COPY.gateSubmit]]) {
+            expect(tree.getByTestId(id).props.accessibilityRole).toBe('button');
+            expect(tree.getByTestId(id).props.accessibilityLabel).toBe(label);
+        }
     });
 });

@@ -37,6 +37,8 @@ export function CampfireFrames() {
             testID="rest-campfire"
         >
             <Image
+                accessible={false}
+                importantForAccessibility="no"
                 source={CAMPFIRE_05_FRAMES[frame]}
                 style={{ width: CAMPFIRE_SIZE, height: CAMPFIRE_SIZE }}
                 contentFit="contain"

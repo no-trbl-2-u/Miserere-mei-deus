@@ -77,7 +77,7 @@ export function InkCurtain({ instant, onDone }: InkCurtainProps) {
     return (
         // zIndex 30: above the reveal (static) and the held boss card (20), so the
         // ink actually covers the foe instead of painting under later siblings.
-        <Pressable style={[StyleSheet.absoluteFill, styles.clip]} onPress={finish} testID="ink-curtain" accessibilityLabel="skip transition">
+        <Pressable style={[StyleSheet.absoluteFill, styles.clip]} onPress={finish} testID="ink-curtain" accessibilityRole="button" accessibilityLabel="skip transition">
             <Animated.View style={[styles.sheet, sheet]} pointerEvents="none" testID="ink-curtain-sheet">
                 {/* The receding edge: the ink thins over its lip, so the line it
                     draws across the reveal reads as wet ink pulling back. */}

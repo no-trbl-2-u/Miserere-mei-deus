@@ -176,7 +176,7 @@ export default function CutsceneScreen() {
         <ScreenBg scrollable={false}>
             <View style={styles.root}>
                 <View style={styles.picture} pointerEvents="none" testID="cutscene-picture">
-                    <Image source={view.picture} style={StyleSheet.absoluteFill} contentFit="cover" transition={0} />
+                    <Image accessible={false} importantForAccessibility="no" source={view.picture} style={StyleSheet.absoluteFill} contentFit="cover" transition={0} />
                     {/* Into black below the picture. The Svg sits in a View (RN-web trap, #1398). */}
                     <View style={styles.fade}>
                         <Svg width="100%" height="100%" preserveAspectRatio="none">
@@ -216,7 +216,7 @@ export default function CutsceneScreen() {
                             </Animated.View>
                             {/* The one narrator, over the panel's top edge and in front of it. */}
                             <View style={styles.narrator} pointerEvents="none" testID="cutscene-narrator">
-                                <Image source={view.narrator} style={StyleSheet.absoluteFill} contentFit="contain" transition={0} />
+                                <Image accessible={false} importantForAccessibility="no" source={view.narrator} style={StyleSheet.absoluteFill} contentFit="contain" transition={0} />
                             </View>
                         </View>
                     </View>

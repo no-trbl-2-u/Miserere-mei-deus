@@ -28,6 +28,7 @@ import type {
     HazardOutcomeVM,
 } from '@/state/presenters/hazard.engine';
 import { DICE_ROLL_TIMING, type DiceSpring } from '@/state/combat/dice-roll-ritual.timing';
+import { a11yLines, dismissA11y } from '@/state/presenters/a11y-labels';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
@@ -161,7 +162,19 @@ export function ResolveFlashOverlay({
     const AXM = usePalette();
     const styles = useStyles();
     return (
-        <Pressable style={styles.flashRoot} onPress={onDone} testID="hazard-resolve-flash">
+        <Pressable
+            style={styles.flashRoot}
+            onPress={onDone}
+            testID="hazard-resolve-flash"
+            accessibilityRole="button"
+            accessibilityLabel={a11yLines(
+                `ROUND ${flash.roundRoman} ${flash.cleared ? '— CLEARED' : '— FAILED'}`,
+                flash.verdict,
+                ...flash.stats.map((s) => `${s.label} ${s.got} / ${s.need} ${s.ok ? '✓' : '✕'}`),
+                flash.carryNote,
+                'TAP TO CONTINUE',
+            )}
+        >
             <Text style={styles.flashEyebrow}>
                 ROUND {flash.roundRoman} {flash.cleared ? '— CLEARED' : '— FAILED'}
             </Text>
@@ -245,6 +258,7 @@ export function OutcomeOverlay({
                 <Pressable
                     onPress={onContinue}
                     accessibilityRole="button"
+                    accessibilityLabel={outcome.ctaLabel}
                     testID="hazard-outcome-continue"
                     style={[styles.outcomeCta, { borderColor: color }]}
                 >
@@ -270,12 +284,24 @@ export function OutcomeOverlay({
 export function CardDetailOverlay({ card, onClose }: { card: HazardCardVM; onClose: () => void }) {
     const styles = useStyles();
     return (
-        <Pressable style={styles.detailRoot} onPress={onClose} testID="hazard-card-detail">
+        <Pressable
+            style={styles.detailRoot}
+            onPress={onClose}
+            testID="hazard-card-detail"
+            accessibilityRole="button"
+            accessibilityLabel={dismissA11y(card.name, ...card.keywords.map((kw) => `${kw.name}: ${kw.desc}`))}
+        >
             <View style={{ paddingTop: 14, paddingHorizontal: 14 }}>
                 {/* Wrapped in its own Pressable so a tap landing on the ledger's
                     rows still closes the overlay, matching CombatEncounterPanel's
                     identical card-detail-over-backdrop case. */}
-                <Pressable onPress={onClose}>
+                <Pressable
+                    onPress={onClose}
+                    testID="hazard-card-detail-keywords-tap"
+                    accessible={false}
+                    accessibilityRole="button"
+                    accessibilityLabel={dismissA11y(card.name)}
+                >
                     <CardKeywordLedger
                         keywords={card.keywords.map((kw) => ({ name: kw.name, def: kw.desc }))}
                         testID="hazard-card-detail-keywords"

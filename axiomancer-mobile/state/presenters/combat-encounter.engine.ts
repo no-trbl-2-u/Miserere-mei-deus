@@ -940,6 +940,11 @@ export interface CombatLogHistoryEntryVM {
 export const COMBAT_LOG_TOGGLE_TEXT = 'LOG';
 export const COMBAT_LOG_TOGGLE_A11Y = 'Open the combat log';
 export const COMBAT_LOG_CLOSE_A11Y = 'Close the combat log';
+
+/** The card detail and the pilgrim sheet carry a close button of their own; the
+ *  scrim and the tap-anywhere wrappers behind it name the same way out. */
+export const COMBAT_CARD_DETAIL_DISMISS_A11Y = 'Dismiss card detail';
+export const COMBAT_PILGRIM_DISMISS_A11Y = 'Dismiss pilgrim details';
 /** The log view's way back to the pilgrim's stats (the log lives in the
  *  pilgrim modal). */
 export const COMBAT_LOG_BACK_TEXT = '‹ BACK';

@@ -12,6 +12,7 @@ import React from 'react';
 
 import BlacksmithScreen from '@/app/blacksmith/index';
 import { beginBlacksmithAction } from '@/state/blacksmith/store-actions';
+import { imageCount, unnamedImages } from '@/test-utils/unnamedImages';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { createAppStore, type AppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
@@ -50,6 +51,12 @@ function faceTexts(r: ReturnType<typeof renderAnvil>, color: string): string[] {
 }
 
 describe('blacksmith work screen (VL1e)', () => {
+    it('hides the smith from the reader: his line is the words', () => {
+        const r = renderAnvil(anvil());
+        expect(imageCount(r.UNSAFE_root)).toBeGreaterThan(0);
+        expect(unnamedImages(r.UNSAFE_root)).toEqual([]);
+    });
+
     it('opens straight onto the work screen with no intro step', () => {
         const store = anvil();
         expect(store.getState().blacksmith.session?.phase).toBe('forging');
