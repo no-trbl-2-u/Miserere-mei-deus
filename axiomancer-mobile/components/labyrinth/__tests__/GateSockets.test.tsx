@@ -156,7 +156,8 @@ describe('GateSockets: a11y', () => {
         );
         const socket = tree.getByTestId('labyrinth-socket-0');
         expect(socket.props.accessibilityRole).toBe('button');
-        expect(socket.props.accessibilityLabel).toBe(LABYRINTH_COPY.socketEmpty);
+        expect(socket.props.accessibilityLabel).toBe(LABYRINTH_COPY.socketEmptyA11y);
+        expect(LABYRINTH_COPY.socketEmptyA11y).toMatch(/[a-z]{3,}/i);
         expect(tree.getByTestId('labyrinth-gate-chip-sun').props.accessibilityLabel).toBe('sun');
         expect(tree.getByTestId('labyrinth-gate-chip-sun').props.accessibilityState).toEqual({ disabled: false });
         fireEvent.press(tree.getByTestId('labyrinth-gate-chip-sun'));

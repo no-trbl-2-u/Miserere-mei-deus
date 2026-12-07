@@ -6,9 +6,12 @@
 
 export const DISMISS_A11Y = 'Dismiss';
 
-/** The non-empty parts, in order, one sentence each. */
+/** The non-empty parts, in order, one sentence each. A part that already ends
+ *  in a stop is not given a second one. */
 export function a11yLines(...parts: ReadonlyArray<string | null | undefined>): string {
-    return parts.filter((p): p is string => !!p).join('. ');
+    return parts
+        .filter((p): p is string => !!p)
+        .reduce((out, p) => (out === '' ? p : `${out}${/[.!?…]$/.test(out) ? ' ' : '. '}${p}`), '');
 }
 
 /** What a tap-anywhere scrim says: the words it covers, then the way out. */

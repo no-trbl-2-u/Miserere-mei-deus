@@ -62,6 +62,7 @@ import {
     buildCombatViewModel, rewardCardVMs, STANCE_COLORS,
     selectCombatLogHistory, NO_DANGERS_SEEN, signatureInfoLines, COMBAT_LOG_TOGGLE_TEXT, COMBAT_LOG_TOGGLE_A11Y, COMBAT_LOG_CLOSE_A11Y, COMBAT_LOG_BACK_TEXT,
     COMBAT_CARD_DETAIL_DISMISS_A11Y, COMBAT_PILGRIM_DISMISS_A11Y,
+    COMBAT_BADGE_SIGNATURE, COMBAT_BADGE_COMBO, COMBAT_BADGE_GLOSSARY, boardGlossA11yParts,
     type CombatCardVM, type CombatEffectChipVM, type CombatSignatureVM,
 } from '@/state/presenters/combat-encounter.engine';
 import { dismissA11y } from '@/state/presenters/a11y-labels';
@@ -1064,7 +1065,7 @@ export function CombatEncounterPanel({
                         testID="combat-effect-tip"
                         onPress={() => setTipEffect(null)}
                         accessibilityRole="button"
-                        accessibilityLabel={dismissA11y(tipEffect.glyph.label, tipEffect.gloss, tipEffect.noBadge ? null : `intensity ${tipEffect.intensity} · ${tipEffect.duration} turns left`)}
+                        accessibilityLabel={dismissA11y(cat.label, tipEffect.glyph.label, tipEffect.gloss, tipEffect.noBadge ? null : `intensity ${tipEffect.intensity} · ${tipEffect.duration} turns left`)}
                     >
                         <View style={[styles.tipPlaque, { borderColor: `${tipEffect.glyph.color}66` }]}>
                             {/* corner brackets */}
@@ -1110,7 +1111,7 @@ export function CombatEncounterPanel({
                     testID="combat-signature-info"
                     onPress={() => setSigInfo(null)}
                     accessibilityRole="button"
-                    accessibilityLabel={dismissA11y(sigInfo.name, sigLines?.lead, sigInfo.description, sigLines?.meta)}
+                    accessibilityLabel={dismissA11y(COMBAT_BADGE_SIGNATURE, sigInfo.name, sigLines?.lead, sigInfo.description, sigLines?.meta)}
                 >
                     <View style={[styles.tipPlaque, { borderColor: `${AXM.sulfur}66` }]}>
                         <View style={[styles.tipCorner, styles.tipCornerTl, { borderColor: AXM.sulfur }]} pointerEvents="none" />
@@ -1132,7 +1133,7 @@ export function CombatEncounterPanel({
                             </Svg>
                             <View style={StyleSheet.absoluteFill}>
                                 <View style={styles.tipBadgeInner}>
-                                    <Text style={[styles.tipBadgeText, { color: AXM.sulfur }]} allowFontScaling={false}>SIGNATURE</Text>
+                                    <Text style={[styles.tipBadgeText, { color: AXM.sulfur }]} allowFontScaling={false}>{COMBAT_BADGE_SIGNATURE}</Text>
                                 </View>
                             </View>
                         </View>
@@ -1147,7 +1148,7 @@ export function CombatEncounterPanel({
                     testID="combat-momentum-info"
                     onPress={() => setMomentumInfoOpen(false)}
                     accessibilityRole="button"
-                    accessibilityLabel={dismissA11y(MOMENTUM_GLOSS.title, MOMENTUM_GLOSS.def, MOMENTUM_GLOSS.surge, MOMENTUM_GLOSS.meta)}
+                    accessibilityLabel={dismissA11y(COMBAT_BADGE_COMBO, MOMENTUM_GLOSS.title, MOMENTUM_GLOSS.def, MOMENTUM_GLOSS.surge, MOMENTUM_GLOSS.meta)}
                 >
                     <View style={[styles.tipPlaque, { borderColor: `${AXM.sulfur}66` }]}>
                         <View style={[styles.tipCorner, styles.tipCornerTl, { borderColor: AXM.sulfur }]} pointerEvents="none" />
@@ -1165,7 +1166,7 @@ export function CombatEncounterPanel({
                             </Svg>
                             <View style={StyleSheet.absoluteFill}>
                                 <View style={styles.tipBadgeInner}>
-                                    <Text style={[styles.tipBadgeText, { color: AXM.sulfur }]} allowFontScaling={false}>COMBO</Text>
+                                    <Text style={[styles.tipBadgeText, { color: AXM.sulfur }]} allowFontScaling={false}>{COMBAT_BADGE_COMBO}</Text>
                                 </View>
                             </View>
                         </View>
@@ -1184,7 +1185,7 @@ export function CombatEncounterPanel({
                         testID="combat-gloss"
                         onPress={() => setGloss(null)}
                         accessibilityRole="button"
-                        accessibilityLabel={dismissA11y(view.title, ...view.sections.map((s) => (s.more ? `${s.def} ${s.more}` : s.def)), view.live)}
+                        accessibilityLabel={dismissA11y(COMBAT_BADGE_GLOSSARY, ...boardGlossA11yParts(view))}
                     >
                         <View style={[styles.tipPlaque, { borderColor: `${AXM.sulfur}66` }]}>
                             <View style={[styles.tipCorner, styles.tipCornerTl, { borderColor: AXM.sulfur }]} pointerEvents="none" />
@@ -1206,7 +1207,7 @@ export function CombatEncounterPanel({
                                 </Svg>
                                 <View style={StyleSheet.absoluteFill}>
                                     <View style={styles.tipBadgeInner}>
-                                        <Text style={[styles.tipBadgeText, { color: AXM.sulfur }]} allowFontScaling={false}>GLOSSARY</Text>
+                                        <Text style={[styles.tipBadgeText, { color: AXM.sulfur }]} allowFontScaling={false}>{COMBAT_BADGE_GLOSSARY}</Text>
                                     </View>
                                 </View>
                             </View>

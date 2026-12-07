@@ -9,7 +9,9 @@
  * position, clamps horizontally to the screen, and renders.
  *
  * Dismiss triggers:
- * - Tap-outside (transparent backdrop captures the press).
+ * - Tap-outside (transparent backdrop captures the press). The backdrop is
+ *   a labelled button a screen reader can land on: there is no back-gesture
+ *   hook here, so it is the only spoken way out.
  * - 6s auto-timeout (cleared on hide / re-show), skipped when the
  *   show is `pinned` (a held press): a pinned tooltip stays until it is
  *   tapped away or another press replaces it.
@@ -239,7 +241,6 @@ export function TooltipProvider({ children, windowSize }: TooltipProviderProps) 
                     <Pressable
                         style={StyleSheet.absoluteFill}
                         onPress={hide}
-                        accessible={false}
                         accessibilityRole="button"
                         accessibilityLabel={DISMISS_A11Y}
                         testID="tap-tooltip-backdrop"

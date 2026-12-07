@@ -80,6 +80,7 @@ export const LABYRINTH_COPY = Object.freeze({
     gateOpen: 'The way is open.',
     gateLedgerNote: 'Entered in the Ledger of Assertions.',
     socketEmpty: '·',
+    socketEmptyA11y: 'Empty socket',
     settleLabel: 'THE FOURTH LEDGER',
     settleLine: (outstanding: number, price: number) =>
         `Debt stands at ${outstanding}. The house takes ${price} shillings a point.`,
