@@ -58,6 +58,20 @@
 
 ## Pending
 
+### [ ] [finding] `combat.attribution.ts:166`: `fellingDamageOf` skips `riposte-fired`, which can fell the foe; the walk then returns an older hit… (PR #1874 review, 2026-12-07)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1874 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1874#issuecomment-7469535015). `axiomancer-mechanics/src/Combat/combat.attribution.ts:166`: [a5:logic][a5:seams][control] `fellingDamageOf` skips `riposte-fired`, which can fell the foe; the walk then returns an older hit or null and `victoryLineFor` plays the wrong tier (ironic on null).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `playtest-guides.test.mjs:371`: The changed test is `could-not-fail`: it only builds an orphan fixture and passes at the merge base. (PR #1874 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1874 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1874#issuecomment-7469535015). `scripts/playtest-guides.test.mjs:371`: [tests] The changed test is `could-not-fail`: it only builds an orphan fixture and passes at the merge base.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `CombatRewardsOverlay.test.tsx:243`: The "two plate buttons" test passes on the merge base (could-not-fail): the plate labels already… (PR #1871 review, 2026-12-07)
 - category: tests
 - impact: 5
