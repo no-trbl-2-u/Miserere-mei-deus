@@ -34,8 +34,8 @@
 //
 // No hold counts earlier merges: the daily cap went in phase RV4 (T, 2026-10-21). The job's
 // merges in the last 24 hours (the `<!-- pr-merge:auto -->` marker, `countAutoMerges`) are still
-// named in the pass reason, so a runaway loop shows in the audit trail; the open-PR cap bounds
-// what is in flight.
+// named in the pass reason, so a runaway loop shows in the audit trail (there is no open-PR cap,
+// T, 2026-12-07).
 //
 // The merged-tree check (phase MD1c) runs only after `mergeWanted` says go, so the
 // kill switch, plot PRs and pipeline PRs never reach it and it adds no hold to a PR

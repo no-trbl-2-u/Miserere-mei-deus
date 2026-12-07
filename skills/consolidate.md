@@ -140,7 +140,7 @@ own loop shape with its own cadence.
    Land it with `node scripts/loop-land.mjs open --verb consolidate --slug
    <YYYY-MM-DD> --size S --area loop --review plan-only --title "consolidate:
    <YYYY-MM-DD>" --body-file <body>`, never a push to `main`. The PR is
-   `loop:pr` outside the cap of 5; the review merges it on a pass. With no
+   `loop:pr`; the review merges it on a pass. With no
    `gh`, land on `main` by a direct push, as before.
    <!-- /miserere:local -->
 

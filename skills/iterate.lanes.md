@@ -155,9 +155,7 @@ findings, older findings, cheapest-to-ship.
 git switch main 2>/dev/null; git pull --ff-only
 ```
 
-Check the PR cap (`skills/march.md` §3 "PR cap"). At the cap, run
-the audit only (`/iterate audit` behaviour) and report "waiting on
-T".
+There is no PR cap (T, 2026-12-07): never stop for open PRs.
 
 ## lane: audit-notes
 - hook: dimensions
@@ -268,7 +266,7 @@ A fix that touches anything outside `plan/`, `telemetry/` and
 `git fetch origin main && git switch -c loop/iterate-<slug>
 origin/main`. A plan-only fix (an AUDIT row correction, a doc under
 `plan/`) lands the same way, on `loop/iterate-<audit or critique id>`, as a
-`review:plan-only` PR outside the cap (`node scripts/loop-land.mjs open --verb
+`review:plan-only` PR (`node scripts/loop-land.mjs open --verb
 iterate --slug <id> --size S --area loop --review plan-only ...`); with no
 `gh` it lands on `main` by a direct push, as before.
 
@@ -351,8 +349,7 @@ gh pr create --repo "$GH_REPO" --base main --head loop/iterate-<slug> \
 The tick commit rides the PR, so T's merge ticks the row. The body
 follows `skills/march.md` §3 "Landing a change" (no `## Acceptance`
 for a fix with no brief); the title names the claim (`AUDIT <id>` or
-`CRITIQUE <id>`). A plan-only fix opens its PR with `--review plan-only` (outside the cap,
-Step 3) instead of the code fix's labels.
+`CRITIQUE <id>`). A plan-only fix opens its PR with `--review plan-only` (Step 3) instead of the code fix's labels.
 
 ## lane: watch-the-pr-s-checks
 - hook: dimensions

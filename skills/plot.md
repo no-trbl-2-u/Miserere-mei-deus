@@ -215,8 +215,7 @@ titled `plot: <what>`, which T merges to approve (D101; the merge job
 never merges it). It carries exactly one size label (`size:S|M|L` for
 one chunk, `size:multi-phase` for several), `review:plan-only`, and at
 least one `area:*` label from the labels that exist (`gh label list
---search area:`). It does not count toward the PR cap (D85) and is not
-a claim; `pr-resolve` keeps it mergeable (D87). The plot lands its
+--search area:`). It is not a claim; `pr-resolve` keeps it mergeable (D87). The plot lands its
 shared plan edits as Step 3's pending file (phase NX1e): its roadmap
 row, its Held lines and any new work for an open spec go in
 `plan/pending/plot-<slug>.md`, and when T merges the PR the merge job

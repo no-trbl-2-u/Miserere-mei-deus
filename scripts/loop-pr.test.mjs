@@ -24,7 +24,8 @@ import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { parseCloseTrailers } from './loop-issue.mjs'
-import { branchFor, CAP, capState, inFlight, labelsFor, land, outsideCapNumbers } from './loop-land.mjs'
+import * as landModule from './loop-land.mjs'
+import { branchFor, inFlight, labelsFor, land, openLoopPrs } from './loop-land.mjs'
 import { hasMarker, isUnionPath, keepCount, MERGE_DRIVERS, registerMergeDrivers, unionMerge } from './pr-resolve.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -623,40 +624,17 @@ test('land: the PR comes from loop/next-<chunk> with loop:pr, size, area and rev
   }
 })
 
-test('land: the cap counts every open loop:pr PR, loop/next-* included, and stops the sixth', () => {
+test('land: there is no PR cap: any number of open loop:pr PRs never stops an open (T, 2026-12-07)', () => {
   const pr = (n, branch, labels = ['loop:pr']) => ({ number: n, headRefName: branch, labels: labels.map((name) => ({ name })) })
-  const open = [pr(1, 'loop/ship-A1'), pr(2, 'loop/next-03.2'), pr(3, 'loop/iterate-x'), pr(4, 'loop/next-04.1'), pr(5, 'loop/plot-y', ['plot']), pr(6, 'loop/fix-z')]
-  assert.deepEqual(capState(open), { count: 5, atCap: true, numbers: [1, 2, 3, 4, 6] })
-  assert.equal(capState(open.slice(0, 4)).atCap, false)
-  assert.equal(CAP, 5)
+  const many = Array.from({ length: 12 }, (_, i) => pr(i + 1, `loop/next-9${i}.1`))
+  assert.equal('CAP' in landModule, false, 'no cap constant')
+  assert.equal('capState' in landModule, false, 'no cap check')
+  assert.deepEqual(openLoopPrs([...many, pr(30, 'loop/plot-y', ['plot'])]), many.map((p) => p.number), 'the count only reports')
   const { dir, work, g } = landRepo()
   try {
-    const { gh, calls } = fakeGh(open)
+    const { gh, calls } = fakeGh(many)
     const r = land(LAND, { git: (a) => g(work, ...a), gh })
-    assert.equal(r.state, 'capped')
-    assert.deepEqual(r.numbers, [1, 2, 3, 4, 6])
-    assert.ok(!calls.some((c) => c[1] === 'create'), 'no PR opened at the cap')
-    assert.equal(g(work, 'ls-remote', '--heads', 'origin', 'loop/next-07.1'), '', 'nothing pushed at the cap')
-    assert.equal(land({ ...LAND, overCap: true }, { git: (a) => g(work, ...a), gh }).state, 'opened', "T's word goes past it")
-  } finally {
-    fs.rmSync(dir, { recursive: true, force: true })
-  }
-})
-
-test('land: a review:plan-only PR is outside the cap and opens with five others open', () => {
-  const pr = (n, branch, labels = ['loop:pr']) => ({ number: n, headRefName: branch, labels: labels.map((name) => ({ name })) })
-  const five = [1, 2, 3, 4, 5].map((n) => pr(n, `loop/next-0${n}.1`))
-  const planOnly = pr(8, 'loop/critique-p3', ['loop:pr', 'size:S', 'review:plan-only'])
-  assert.deepEqual(capState([...five, planOnly]), { count: 5, atCap: true, numbers: [1, 2, 3, 4, 5] }, 'a plan-only PR among others is not counted')
-  assert.equal(capState([...five.slice(0, 4), planOnly]).atCap, false, 'it does not fill a slot')
-  assert.equal(capState([...five.slice(0, 4), pr(9, 'loop/next-09.1', ['loop:pr', 'review:rules-change'])]).count, 5, 'any other review label still counts')
-  assert.deepEqual(outsideCapNumbers([...five, planOnly]), [8])
-  const { dir, work, g } = landRepo()
-  try {
-    const { gh, calls } = fakeGh(five)
-    assert.equal(land(LAND, { git: (a) => g(work, ...a), gh }).state, 'capped', 'a plain PR still stops at five')
-    const r = land({ ...LAND, reviews: ['plan-only'] }, { git: (a) => g(work, ...a), gh })
-    assert.equal(r.state, 'opened', 'a plan-only PR opens with five open')
+    assert.equal(r.state, 'opened', 'a PR opens with twelve already open')
     assert.ok(calls.some((c) => c[1] === 'create'))
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
@@ -756,10 +734,10 @@ test('each queue-only verb opens a plan-only PR through loop-land, on loop/<verb
   for (const [, file] of QUEUE_VERBS) assert.ok(dev.slice(dev.indexOf('## Carried')).includes(file), `§ Carried names ${file}`)
 })
 
-test('march.lanes counts the cap with loop-land, treats an open verb PR as not due, and falls a no-gh queue verb back to main', () => {
+test('march.lanes has no cap, treats an open verb PR as not due, and falls a no-gh queue verb back to main', () => {
   const lanes = flatten(read('skills/march.lanes.md'))
-  assert.ok(lanes.includes('`node scripts/loop-land.mjs cap` exits 3'), 'the pr-cap lane calls the cap command')
-  assert.ok(lanes.includes('node scripts/loop-land.mjs cap # exit 3 at the cap'), 'the cap section calls the cap command')
+  assert.doesNotMatch(lanes, /## lane: pr-cap|exits 3|waiting on T: PRs/, 'the cap lane and its stop are gone')
+  assert.ok(lanes.includes('There is no PR cap (T, 2026-12-07'), 'march.lanes says there is no cap')
   assert.doesNotMatch(lanes, /jq 'length'|--jq length/, 'no second definition of the count')
   assert.ok(lanes.includes('node scripts/loop-land.mjs inflight critique` exits 1'), 'the critique gate reads the open pass')
   assert.ok(lanes.includes('node scripts/loop-land.mjs inflight expand` exits 1'), 'the expand gate reads the open pass')
@@ -811,7 +789,7 @@ test('no skill pushes main: only the named allowlist does', () => {
 test('AGENTS.md rule 1, bearings and the workflows README say queue-only verbs land by plan-only PR', () => {
   const agents = read('AGENTS.md').replace(/\s+/g, ' ')
   assert.doesNotMatch(agents, /until their own move onto PRs|queue-only verbs' bookkeeping commits/, 'rule 1 no longer says the verbs push main')
-  assert.match(agents, /queue-only verbs \(critique, triage, expand, oversight, consolidate, digest[^)]*\) land their bookkeeping commits[^.]*as a `review:plan-only` PR outside the cap of 5/)
+  assert.match(agents, /queue-only verbs \(critique, triage, expand, oversight, consolidate, digest[^)]*\) land their bookkeeping commits[^.]*as a `review:plan-only` PR/)
   assert.match(read('plan/bearings.md'), /queue-only verbs land by `review:plan-only` PR/)
   assert.doesNotMatch(read('plan/bearings.md'), /plan-only pushes `main`/)
   assert.doesNotMatch(read(`${WF}/README.md`).replace(/\s+/g, ' '), /the loop pushes plan-only, telemetry and `fix-ci` commits straight to `main`/)

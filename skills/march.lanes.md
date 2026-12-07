@@ -40,12 +40,6 @@ Copy it out of the comment to make it one.
 - run: list in the tick's output, never acting on them: each open `loop:pr` PR older than 7 days ("open 7d+, waiting on T"; the loop never closes one, D86); each PR labelled `loop:pr-stuck` (`pr-autofix` gave up after two runs, D87), with its number and failing check; each open row in `plan/NEEDS_T.md` (T's own moves, D94), one line each: its slug, what T does, and `seen N×`
 - return: continue
 
-## lane: pr-cap
-- hook: pre
-- when: 5 or more open `loop:pr` PRs outside the `review:plan-only` ones (`node scripts/loop-land.mjs cap` exits 3; D85, raised from 3 via /oversight 2026-10-17), and neither triage nor critique is due this tick (those two still run at the cap: they file findings only, as a plan-only PR that sits outside it)
-- run: report `waiting on T: PRs #a, #b, #c` and build nothing
-- return: end-tick
-
 ## lane: report-sweep
 - hook: pre
 - when: always (phase RS1)
@@ -54,8 +48,8 @@ Copy it out of the comment to make it one.
 
 ## Notes: Miserere's landing, labels, PR body and retro (reference, not lanes)
 
-The v1 `skills/march.md` §3 text for what the kit does not do: the PR
-cap, landing a change, the size, area and review labels, the PR body,
+The v1 `skills/march.md` §3 text for what the kit does not do: landing a
+change, the size, area and review labels, the PR body,
 acceptance proofs, the CI watch, gate distances and the retro. Every
 `skills/march.md` §3 "<name>" reference in the repo now means the
 section of that name below. No lane runs them; `/next` and the other
@@ -104,7 +98,7 @@ does not make a pass due an hour after the last one (lesson
 `GH_TOKEN` / `GH_REPO` are loaded in §4 Step 0. If `gh` isn't
 installed or `GH_TOKEN` is missing, a `gh`-based gate reads as
 "not met": log a warning and fall through. **Don't fail the
-march** on a missing token. The PR cap is the exception: with no
+march** on a missing token. With no
 `gh`, nothing can land by PR, so the tick builds no code (report it).
 A queue verb (critique, triage, expand, oversight, consolidate, digest)
 with no `gh` has nothing to open a PR with and lands on `main` by a
@@ -160,21 +154,12 @@ shape as CRITIQUE's). Due when **all five** hold:
    expand` exits 1 (an open `loop/expand-*` PR).
 
 
-### PR cap (D85)
+### Open PRs (no cap)
 
-```bash
-node scripts/loop-land.mjs cap   # exit 3 at the cap; prints the count and the PRs outside it
-open_prs=$(gh pr list --repo "$GH_REPO" --state open --label loop:pr \
-  --json number,title,createdAt,labels 2>/dev/null || echo '[]')   # for the lists below
-```
-
-The count is that command's, the one definition: a `review:plan-only` PR
-(a queue verb's, D119, T 2026-11-25) is outside the cap and never fills a slot.
-At **5 or more** (D85, raised from 3 via /oversight 2026-10-17) the cap is reached: the tick runs triage (Step 1)
-and, if due, critique (it files findings only, as a plan-only PR),
-then reports
-`waiting on T: PRs #a, #b, #c` and ends. Every tick, capped or not,
-also lists in its output:
+There is no PR cap (T, 2026-12-07; it was D85, 3 then 5): no tick stops
+because PRs are open, and only `plot`, `review:rules-change`, `review:needs-T`
+and `nexus-sync` PRs wait for T. `node scripts/loop-land.mjs count` prints
+the open `loop:pr` PRs, for the report only. Every tick also lists in its output:
 
 - each open `loop:pr` PR older than **7 days** ("open 7d+, waiting
   on T"); the loop never closes one (D86);
@@ -191,8 +176,7 @@ Code, and the plan changes that record it, go on a
 `loop/<verb>-<slug>` branch (`loop/next-<chunk id>` for `/next`) as a
 `loop:pr` PR the review merges (D95). `plot`, `review:rules-change` and
 `nexus-sync` PRs wait for T (D93, D101, D119). `/plot` opens a `plot`
-PR, not a `loop:pr` one (`skills/plot.md` §7.1), so it neither counts
-toward the cap nor claims a row.
+PR, not a `loop:pr` one (`skills/plot.md` §7.1), so it does not claim a row.
 
 **Plan changes ride in the PR as `plan/pending/` files** (phase NX1e;
 `plan/pending/README.md`, `skills/next/land.md` §2): a branch never
@@ -220,8 +204,7 @@ the union queues, `plan/lessons.md`, `plan/NEEDS_T.md`,
 
 `node scripts/loop-land.mjs open` does the push and the `gh pr create`
 below in one step: it refuses a HEAD off the named branch, pushes to an
-open PR for it instead of opening a second, stops at the cap (exit 3,
-"waiting on T"; a `--review plan-only` PR never stops) and hands the claim to the PR:
+open PR for it instead of opening a second, never stops at a cap (there is none) and hands the claim to the PR:
 
 ```bash
 node scripts/loop-land.mjs open --verb <verb> --slug <slug> --size <S|M|L> \
@@ -365,7 +348,7 @@ gh pr checks "loop/<verb>-<slug>" --repo "$GH_REPO" --required --watch --fail-fa
 - **Never** merge the PR, close it, or force-push its branch yourself
   (D86): the `merge` job merges it on a green review, T merges the rest
   (D95).
-- **Check the cap and claims before cutting the branch.**
+- **Check claims before cutting the branch.**
 - Attended sessions with T may still push `main` at T's word (the one allowlisted line).
 
 ### Retro
