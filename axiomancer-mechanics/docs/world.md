@@ -207,7 +207,6 @@ spreads up, down, left and right from the entry. The `MapSheet`
 | `scale` | Device px per sheet unit at 1x zoom. The canvas is `width * scale` by `height * scale` and must be larger than the viewport on both axes (D16). |
 | `backdrop` | The plate drawn under the chart, stretched to the whole sheet. It pans and zooms with the nodes. |
 | `plateOpacity` | About 0.2 for an atmosphere plate, about 0.85 when the plate is the map (D15). |
-| `chartTexture` | The procedural hatch and contour hills. Off when the plate is the map. |
 | `nodeHalo?` | A dark halo under each node mark, for a dense plate (the Lantern Deep). |
 
 The Act 1 maps share `ACT1_SHEET_SIZE` (`breakwater.layout.ts`): 1000×1000
@@ -215,7 +214,7 @@ units at scale 2.4, the plates' native 2400px. Each Act 1 layout puts one
 node on every landmark of its plate (D25), reading the positions as plate
 fractions from `assets/images/maps/act1-landmarks.json`. The seven maps
 built before the revamp use `legacySheet(plate)` (`sheet.ts`): the old
-360×400 viewBox at scale 2.6, plate at 0.2, chart texture on. The
+360×400 viewBox at scale 2.6, plate at 0.2. The
 layout-engine parity test holds both halves to the same node ids.
 
 ## Node Event Dispatcher

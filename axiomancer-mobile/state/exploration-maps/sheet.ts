@@ -10,13 +10,13 @@ export const LEGACY_SHEET_SIZE = { width: 360, height: 400, scale: 2.6 } as cons
 
 /**
  * A default-size sheet over the given atmosphere plate, dimmed under the
- * procedural hatch.
+ * roads.
  *
  * @param backdrop - the plate's `require()` handle, from `MAP_PLATES`.
- * @returns the 360×400 ×2.6 sheet, plate at 0.2 opacity, chart texture on.
+ * @returns the 360×400 ×2.6 sheet, plate at 0.2 opacity.
  */
 export function legacySheet(backdrop: number): MapSheet {
-    return { ...LEGACY_SHEET_SIZE, backdrop, plateOpacity: 0.2, chartTexture: true };
+    return { ...LEGACY_SHEET_SIZE, backdrop, plateOpacity: 0.2 };
 }
 
 /**

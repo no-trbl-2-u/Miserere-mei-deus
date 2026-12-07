@@ -21,7 +21,6 @@ const sheet: MapSheet = {
     backdrop: ACT1_PLATES.forest,
     fadedBackdrop: ACT1_FADED_PLATES.forest,
     plateOpacity: 0.85,
-    chartTexture: false,
 };
 
 /** Node id → the landmark it sits on. Every forest landmark appears exactly once. */
