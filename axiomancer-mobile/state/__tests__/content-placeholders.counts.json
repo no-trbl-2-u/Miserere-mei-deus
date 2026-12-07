@@ -20,8 +20,6 @@
   "axiomancer-mobile/state/presenters/death-return.copy.ts": 3,
   "axiomancer-mobile/state/presenters/game-over.copy.ts": 2,
   "axiomancer-mobile/state/presenters/hazard-rules.copy.ts": 4,
-  "axiomancer-mobile/state/presenters/quest.copy.ts": 3,
   "axiomancer-mobile/state/presenters/relic-source.copy.ts": 1,
-  "axiomancer-mobile/state/presenters/village.copy.ts": 7,
-  "axiomancer-mobile/state/presenters/village.engine.ts": 1
+  "axiomancer-mobile/state/presenters/village.copy.ts": 4
 }

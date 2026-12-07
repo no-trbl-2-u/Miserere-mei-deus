@@ -55,13 +55,12 @@ describe('selectQuestVM', () => {
         expect(questRewardLine(owed[0]!)).toBe('+40 XP');
     });
 
-    it('the giver line is the node payload line, else a placeholder', () => {
+    it('the giver line is the node payload line', () => {
         const withLine = selectQuestVM({
             quest: { ...EMPTY_QUEST_SLICE, open: { questline: FIXTURE_LINE, node: 1, description: 'Take it.' } },
             quests: base.quests,
         });
         expect(withLine.giverLine).toBe('Take it.');
-        expect(selectQuestVM({ quest: slice(1), quests: base.quests }).giverLine).toContain('[content]');
     });
 
     it('after step 1 is accepted node 1 no longer offers ACCEPT', () => {
