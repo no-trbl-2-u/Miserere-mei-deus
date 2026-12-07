@@ -63,6 +63,14 @@ describe('dismissA11y', () => {
         expect(dismissA11y()).toBe(DISMISS_A11Y);
         expect(a11yLines('A', 'Ends with a stop.', 'B')).toBe('A. Ends with a stop. B');
     });
+
+    it.each(['.', '!', '?', '\u2026'])('does not double a part that already ends in %s', (mark) => {
+        expect(a11yLines('A', `Ends${mark}`, 'B')).toBe(`A. Ends${mark} B`);
+    });
+
+    it('still adds a stop after a part ending in a comma or a word', () => {
+        expect(a11yLines('A,', 'B')).toBe('A,. B');
+    });
 });
 
 describe('CombatEncounterPanel dismiss scrims', () => {

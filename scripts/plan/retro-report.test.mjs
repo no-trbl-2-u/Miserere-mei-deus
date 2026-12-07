@@ -1,4 +1,4 @@
-// scripts/plan/retro-report.mjs over a fixture repo: closes added to plan/pending/ are counted by their retro outcome,
+// scripts/plan/retro-report.mjs over a fixture repo: closes added to plan/pending/ are counted by their newest retro outcome,
 // settle's later deletion does not hide them, and a file with no close or a commit before the window is left out.
 //
 //   node --test scripts/plan/retro-report.test.mjs
@@ -44,6 +44,8 @@ test('retroReport counts from git: closes added since the date, after settle del
     fs.writeFileSync(path.join(root, 'plan/pending/11.2.md'), close('11.2'))
     fs.writeFileSync(path.join(root, 'plan/pending/plot-x.md'), '---\ndate: 2026-12-10\n---\n## Notes\nhi\n')
     commit('plan: close 11.1 and 11.2', '2026-12-10T10:00:00Z')
+    fs.writeFileSync(path.join(root, 'plan/pending/11.2.md'), close('11.2', 'lesson:later-line'))
+    commit('plan: close 11.2 retro line', '2026-12-10T11:00:00Z')
     fs.rmSync(path.join(root, 'plan/pending/11.1.md'))
     fs.rmSync(path.join(root, 'plan/pending/11.2.md'))
     fs.writeFileSync(path.join(root, 'plan/ARCHIVE.md'), '# Archive\n- 2026-12-10 · 11.1 · It works\n- 2026-12-10 · 11.2 · It works\n- 2026-12-10 · 01 · spec complete: x\n')
@@ -51,8 +53,8 @@ test('retroReport counts from git: closes added since the date, after settle del
     fs.writeFileSync(path.join(root, 'plan/lessons.md'), 'x\n')
     commit('lessons: retro fix-ci 3', '2026-12-12T10:00:00Z')
     const r = retroReport({ root, since: '2026-12-01', ref: 'main' })
-    assert.deepEqual({ closes: r.closes, clean: r.clean, none: r.none, settled: r.settled, lessonsCommits: r.lessonsCommits }, { closes: 2, clean: 1, none: 1, settled: 2, lessonsCommits: 1 })
-    assert.match(describeReport(r), /no retro: line: 1/)
+    assert.deepEqual({ closes: r.closes, clean: r.clean, none: r.none, settled: r.settled, lessonsCommits: r.lessonsCommits }, { closes: 2, clean: 1, none: 0, settled: 2, lessonsCommits: 1 })
+    assert.match(describeReport(r), /no retro: line: 0/)
     assert.equal(retroReport({ root, since: '2026-09-01', ref: 'main' }).closes, 3, 'an earlier window takes the older close too')
   } finally {
     fs.rmSync(root, { recursive: true, force: true })
