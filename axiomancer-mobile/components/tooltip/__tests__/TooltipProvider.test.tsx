@@ -95,8 +95,8 @@ describe('<TooltipProvider>', () => {
 
         const tip = screen.getByTestId('tap-tooltip');
         const scrim = screen.getByTestId('tap-tooltip-backdrop');
-        const siblings = screen.UNSAFE_root.findAll((n) => n === tip || n === scrim);
-        expect(siblings.map((n) => n.props.testID)).toEqual(['tap-tooltip', 'tap-tooltip-backdrop']);
+        const siblings = screen.UNSAFE_root.findAll((n: typeof tip) => n === tip || n === scrim);
+        expect(siblings.map((n: typeof tip) => n.props.testID)).toEqual(['tap-tooltip', 'tap-tooltip-backdrop']);
         const flat = StyleSheet.flatten(scrim.props.style);
         expect(flat.zIndex).toBeLessThan(0);
     });

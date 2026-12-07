@@ -804,8 +804,8 @@
         "source": "axiomancer-mobile/scripts/smoke-screens.mjs"
       },
       "tested": {
-        "value": false,
-        "source": null
+        "value": true,
+        "source": "axiomancer-mobile/app/__tests__/devdefeat.screen.test.tsx"
       },
       "needsPitch": {
         "value": true,
