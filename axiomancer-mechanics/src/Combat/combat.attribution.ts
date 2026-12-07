@@ -158,14 +158,14 @@ function fellingDamageField(state: CombatEncounterState): { fellingDamage?: numb
 /**
  * The VITAE the last hit on the foe took off it: the newest log event that
  * lowered the foe's VITAE (a card's damage, a status tick, a spike's return, a
- * RADIANCE, a MERCY burst), or null when none did.
+ * RIPOSTE, a RADIANCE, a MERCY burst), or null when none did.
  */
 export function fellingDamageOf(state: CombatEncounterState): number | null {
     for (let i = state.log.length - 1; i >= 0; i--) {
         const ev = state.log[i];
         if (ev.kind === 'damage-dealt' && ev.target === 'enemy' && ev.amount > 0) return ev.amount;
         if (ev.kind === 'dot-tick' && ev.target === 'enemy' && ev.amount > 0) return ev.amount;
-        if ((ev.kind === 'spike-struck' || ev.kind === 'radiance-struck' || ev.kind === 'mercy-burst') && ev.amount > 0) return ev.amount;
+        if ((ev.kind === 'spike-struck' || ev.kind === 'radiance-struck' || ev.kind === 'mercy-burst' || ev.kind === 'riposte-fired') && ev.amount > 0) return ev.amount;
     }
     return null;
 }

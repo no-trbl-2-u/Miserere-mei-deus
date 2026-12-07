@@ -34,9 +34,10 @@ describe('the felling hit', () => {
         expect(fellingDamageOf(s)).toBe(25);
     });
 
-    it('reads a status tick, a spike, a radiance and a mercy burst as the felling hit too', () => {
+    it('reads a status tick, a spike, a riposte, a radiance and a mercy burst as the felling hit too', () => {
         expect(fellingDamageOf(won([hit(30), { kind: 'dot-tick', effectId: 'e', label: 'POISON', amount: 4, target: 'enemy' }]))).toBe(4);
         expect(fellingDamageOf(won([hit(30), { kind: 'spike-struck', spike: 'thorns', amount: 9 }]))).toBe(9);
+        expect(fellingDamageOf(won([hit(30), { kind: 'riposte-fired', amount: 6 }]))).toBe(6);
         expect(fellingDamageOf(won([hit(30), { kind: 'radiance-struck', cardId: 'r', healed: 3, amount: 3 }]))).toBe(3);
         expect(fellingDamageOf(won([hit(30), { kind: 'mercy-burst', total: 10, amount: 20, onClock: true }]))).toBe(20);
     });
