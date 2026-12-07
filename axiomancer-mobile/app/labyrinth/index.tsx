@@ -282,6 +282,8 @@ export default function LabyrinthScreen() {
                                             onPress={confirmMove}
                                             style={styles.confirmGo}
                                             testID="labyrinth-door-walk"
+                                            accessibilityRole="button"
+                                            accessibilityLabel={`${LABYRINTH_COPY.doorGo} — ${selectedDoor.display}`}
                                         >
                                             <Text style={styles.confirmGoText}>{LABYRINTH_COPY.doorGo}</Text>
                                         </Pressable>
@@ -290,6 +292,8 @@ export default function LabyrinthScreen() {
                                         onPress={() => setSelectedDoor(null)}
                                         style={styles.confirmStay}
                                         testID="labyrinth-door-stay"
+                                        accessibilityRole="button"
+                                        accessibilityLabel={LABYRINTH_COPY.doorStay}
                                     >
                                         <Text style={styles.confirmStayText}>{LABYRINTH_COPY.doorStay}</Text>
                                     </Pressable>

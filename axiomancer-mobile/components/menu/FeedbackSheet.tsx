@@ -48,6 +48,7 @@ export function FeedbackSheet({ visible, onSubmit, onClose, testID = 'feedback-s
             <Pressable
                 style={styles.backdrop}
                 onPress={onClose}
+                accessibilityRole="button"
                 accessibilityLabel={FEEDBACK_COPY.cancel}
                 testID={`${testID}-backdrop`}
             />

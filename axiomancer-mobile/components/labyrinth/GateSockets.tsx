@@ -64,6 +64,8 @@ export function GateSockets({ gate, pocket, resultLine, onSubmit }: GateSocketsP
                             onPress={() => word !== undefined && takeBack(i)}
                             style={[styles.socket, word !== undefined && styles.socketLaid]}
                             testID={`labyrinth-socket-${i}`}
+                            accessibilityRole="button"
+                            accessibilityLabel={word ?? LABYRINTH_COPY.socketEmpty}
                         >
                             <Text style={word !== undefined ? styles.socketLaidText : styles.socketEmptyText}>
                                 {word ?? LABYRINTH_COPY.socketEmpty}
@@ -82,6 +84,9 @@ export function GateSockets({ gate, pocket, resultLine, onSubmit }: GateSocketsP
                             onPress={() => !spent && layWord(word)}
                             style={[styles.chip, spent && styles.chipSpent]}
                             testID={`labyrinth-gate-chip-${word}`}
+                            accessibilityRole="button"
+                            accessibilityLabel={word}
+                            accessibilityState={{ disabled: spent }}
                         >
                             <Text style={styles.chipText}>{word}</Text>
                         </Pressable>
@@ -98,6 +103,8 @@ export function GateSockets({ gate, pocket, resultLine, onSubmit }: GateSocketsP
                     onPress={() => setLaid([])}
                     style={styles.clearButton}
                     testID="labyrinth-gate-clear"
+                    accessibilityRole="button"
+                    accessibilityLabel={LABYRINTH_COPY.gateClear}
                 >
                     <Text style={styles.clearText}>{LABYRINTH_COPY.gateClear}</Text>
                 </Pressable>
@@ -105,6 +112,8 @@ export function GateSockets({ gate, pocket, resultLine, onSubmit }: GateSocketsP
                     onPress={() => onSubmit([...gate.preConfirmed, ...laid])}
                     style={[styles.submitButton, laid.length < openSockets && styles.submitDim]}
                     testID="labyrinth-gate-submit"
+                    accessibilityRole="button"
+                    accessibilityLabel={LABYRINTH_COPY.gateSubmit}
                 >
                     <Text style={styles.submitText}>{LABYRINTH_COPY.gateSubmit}</Text>
                 </Pressable>

@@ -48,7 +48,7 @@ export function DeckCardTile({ card, onPress, open = false, size }: DeckCardTile
             accessibilityState={{ selected: open }}
             testID={`deck-card-${card.cardId}`}
         >
-            <Image source={card.art} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="top" transition={0} />
+            <Image accessible={false} importantForAccessibility="no" accessibilityElementsHidden source={card.art} style={StyleSheet.absoluteFill} contentFit="cover" contentPosition="top" transition={0} />
             <Text style={styles.name} numberOfLines={2}>{card.name}</Text>
             <View
                 style={[styles.mark, { backgroundColor: card.stanceColor }]}

@@ -30,6 +30,7 @@ export function RulesGlossarySheet({ visible, onClose, testID = 'rules-glossary-
             <Pressable
                 style={styles.backdrop}
                 onPress={onClose}
+                accessibilityRole="button"
                 accessibilityLabel={SETTINGS_COPY.rulesGlossaryClose}
                 testID={`${testID}-backdrop`}
             />

@@ -6,6 +6,7 @@
  * through the centre bead's accessibility action.
  */
 
+import { imageCount, unnamedImages } from '@/test-utils/unnamedImages';
 import React from 'react';
 import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { State } from 'react-native-gesture-handler';
@@ -52,6 +53,12 @@ function a11yAction(actionName: string) {
 describe('CardUpgradePicker: the string of beads', () => {
     beforeEach(() => jest.useFakeTimers());
     afterEach(() => jest.useRealTimers());
+
+    it('hides every bead picture from the reader, since each bead is named', () => {
+        render(<CardUpgradePicker rows={ROWS} onConfirm={jest.fn()} />);
+        expect(imageCount(screen.UNSAFE_root)).toBeGreaterThan(0);
+        expect(unnamedImages(screen.UNSAFE_root)).toEqual([]);
+    });
 
     it('has a bead per card and offers only the centre one, the first card at the start (A12)', () => {
         expect(ROWS.length).toBe(5);

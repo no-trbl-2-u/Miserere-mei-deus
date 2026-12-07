@@ -45,6 +45,7 @@ import React from 'react';
 import { Modal, Pressable, ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
 import { ItemGlyph } from '@/components/inventory/ItemCard';
+import { dismissA11y } from '@/state/presenters/a11y-labels';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
 import type { EquipmentDetailViewModel } from '@/state/presenters/equipment-detail.engine';
@@ -83,8 +84,22 @@ export function EquipmentDetailModal({ vm, onClose, onEquip, onUnequip }: Equipm
         >
             {/* Backdrop press closes; the card swallows its own presses so a tap
                 inside the card never dismisses it. */}
-            <Pressable style={styles.backdrop} onPress={onClose} testID="equip-detail-backdrop">
-                <Pressable style={styles.card} onPress={() => undefined} testID="equipment-detail-modal">
+            <Pressable
+                style={styles.backdrop}
+                onPress={onClose}
+                testID="equip-detail-backdrop"
+                accessible={false}
+                accessibilityRole="button"
+                accessibilityLabel={dismissA11y(vm?.name)}
+            >
+                <Pressable
+                    style={styles.card}
+                    onPress={() => undefined}
+                    testID="equipment-detail-modal"
+                    accessible={false}
+                    accessibilityRole="none"
+                    accessibilityLabel={vm?.name}
+                >
                     {vm !== null && (
                         <ScrollView contentContainerStyle={styles.cardScroll}>
                             {/* ── Two columns: art on the left, facts on the right ── */}

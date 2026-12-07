@@ -58,6 +58,27 @@
 
 ## Pending
 
+### [ ] [finding] `TooltipProvider.tsx:242`: Backdrop keeps `accessible={false}` while gaining a button role and `Dismiss` label, so it is not a… (PR #1868 review, 2026-12-07)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1868 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1868#issuecomment-7467949462). `axiomancer-mobile/components/tooltip/TooltipProvider.tsx:242`: [a1:logic] Backdrop keeps `accessible={false}` while gaining a button role and `Dismiss` label, so it is not a focus stop and the label is never read; the test only reads props.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `CombatEncounterPanel.tsx:1187`: Gloss scrim label joins `def`/`more` but drops `s.title`, which the plaque prints for every section… (PR #1868 review, 2026-12-07)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1868 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1868#issuecomment-7467949462). `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:1187`: [a4:logic][a4:seams] Gloss scrim label joins `def`/`more` but drops `s.title`, which the plaque prints for every section after the first; the second and later terms are read unnamed.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatRewardsOverlay.test.tsx:233`: "the two plate buttons are buttons that carry a name" passes at the merge base (could-not-fail); PR… (PR #1868 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1868 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1868#issuecomment-7467949462). `axiomancer-mobile/components/combat/encounter/__tests__/CombatRewardsOverlay.test.tsx:233`: [tests] "the two plate buttons are buttons that carry a name" passes at the merge base (could-not-fail); PR body A2 names this file.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [debt] `march.lanes.md:116`: The text says `/digest`'s gate treats an open `loop/digest-*` PR as not due, but `skills/digest.md`… (PR #1867 review, 2026-12-06)
 - category: debt
 - impact: 5

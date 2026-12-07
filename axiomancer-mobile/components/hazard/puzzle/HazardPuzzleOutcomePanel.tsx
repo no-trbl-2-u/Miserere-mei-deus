@@ -51,6 +51,7 @@ export function HazardPuzzleOutcomePanel({ vm, onDone }: { vm: HazardPuzzleOutco
             <Pressable
                 onPress={onDone}
                 accessibilityRole="button"
+                accessibilityLabel={HAZARD_PUZZLE_CLAIM_LABEL}
                 testID="hazard-puzzle-done"
                 style={[styles.cta, { borderColor: color }]}
             >

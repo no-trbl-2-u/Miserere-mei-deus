@@ -48,6 +48,7 @@ export function HazardPuzzleStrip({ clockLabel, clockUrgent, reserveLabel, unloc
                     <Pressable
                         onPress={onBack}
                         accessibilityRole="button"
+                        accessibilityLabel={HAZARD_PUZZLE_BACK_LABEL}
                         testID="hazard-puzzle-back"
                         style={styles.back}
                     >

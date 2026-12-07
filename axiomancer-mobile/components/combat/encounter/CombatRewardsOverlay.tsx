@@ -78,9 +78,9 @@ const VELLUM_PANEL = lookOf('P-03') === 'vellum';
 const VELLUM_BUTTONS = lookOf('P-04') === 'vellum';
 
 /** A button on the vellum plate when P-04 wears it, else today's bordered one. */
-function PlateButton({ plain, vellumStyle, children, ...rest }: PressableProps & { plain: StyleProp<ViewStyle>; vellumStyle?: StyleProp<ViewStyle> }) {
-    if (VELLUM_BUTTONS) return <SpoilsButton {...rest} style={vellumStyle}>{children as React.ReactNode}</SpoilsButton>;
-    return <Pressable {...rest} style={plain}>{children as React.ReactNode}</Pressable>;
+function PlateButton({ plain, vellumStyle, children, accessibilityLabel, ...rest }: PressableProps & { accessibilityLabel: string; plain: StyleProp<ViewStyle>; vellumStyle?: StyleProp<ViewStyle> }) {
+    if (VELLUM_BUTTONS) return <SpoilsButton accessibilityLabel={accessibilityLabel} {...rest} style={vellumStyle}>{children as React.ReactNode}</SpoilsButton>;
+    return <Pressable accessibilityRole="button" accessibilityLabel={accessibilityLabel} {...rest} style={plain}>{children as React.ReactNode}</Pressable>;
 }
 
 export function CombatRewardsOverlay({

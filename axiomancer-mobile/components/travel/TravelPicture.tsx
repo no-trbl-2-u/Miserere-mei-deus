@@ -53,10 +53,12 @@ export function TravelPicture({ scene, height = TRAVEL_PICTURE_HEIGHT }: { scene
     return (
         <View style={[styles.box, { height, backgroundColor: AXM.deepBg }]} onLayout={onLayout} testID="travel-art">
             {scene?.kind === 'image' && (
-                <Image source={scene.source} style={StyleSheet.absoluteFillObject} contentFit="cover" testID="travel-image" />
+                <Image accessible={false} importantForAccessibility="no" source={scene.source} style={StyleSheet.absoluteFillObject} contentFit="cover" testID="travel-image" />
             )}
             {scene?.kind === 'crop' && width > 0 && (
                 <Image
+                    accessible={false}
+                    importantForAccessibility="no"
                     source={scene.source}
                     style={[styles.crop, cropPlacement(width, height, scene.focusX, scene.focusY, scene.zoom)]}
                     contentFit="fill"

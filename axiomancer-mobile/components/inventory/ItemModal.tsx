@@ -3,6 +3,7 @@ import { Modal, Pressable, View, Text, TouchableOpacity } from 'react-native';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import { TooltipProvider } from '@/components/tooltip/TooltipProvider';
+import { dismissA11y } from '@/state/presenters/a11y-labels';
 import type { ItemModalViewModel } from '@/state/presenters/inventory.modal.engine';
 
 interface ItemModalProps {
@@ -22,8 +23,22 @@ export function ItemModal({ modalVm, onConfirm, onCancel }: ItemModalProps) {
             onRequestClose={onCancel}
         >
             <TooltipProvider>
-                <Pressable style={styles.modalBackdrop} onPress={onCancel}>
-                    <Pressable style={styles.modalCard} onPress={() => undefined}>
+                <Pressable
+                    style={styles.modalBackdrop}
+                    onPress={onCancel}
+                    testID="item-modal-backdrop"
+                    accessible={false}
+                    accessibilityRole="button"
+                    accessibilityLabel={dismissA11y(modalVm?.name)}
+                >
+                    <Pressable
+                        style={styles.modalCard}
+                        onPress={() => undefined}
+                        testID="item-modal-card"
+                        accessible={false}
+                        accessibilityRole="none"
+                        accessibilityLabel={modalVm?.name}
+                    >
                         {modalVm !== null && (
                             <>
                                 <Text style={styles.modalTitle}>{modalVm.name}</Text>
