@@ -139,6 +139,22 @@ test('A4: every pending file on the tree this lands on still passes, and plan-ch
   assert.deepEqual(runCheck({ repoAbs: REPO }).failures, [])
 })
 
+test('A2: plan-check itself fails a late close with no retro, and passes once it carries one', () => {
+  const check = (pending) => {
+    const root = scratch(pending)
+    try {
+      fs.writeFileSync(path.join(root, 'plan/07-search.md'), SPEC)
+      fs.writeFileSync(path.join(root, 'plan/README.md'), README)
+      fs.writeFileSync(path.join(root, 'plan/ARCHIVE.md'), '# Archive\n')
+      return runCheck({ repoAbs: root }).failures
+    } finally {
+      fs.rmSync(root, { recursive: true, force: true })
+    }
+  }
+  assert.match(check(close()).join('\n'), /plan\/pending\/07\.3\.md: retro: a close dated .* needs "retro:"/)
+  assert.doesNotMatch(check(close('retro: clean\n')).join('\n'), /retro/)
+})
+
 test('A4: the key is documented in plan/pending/README.md and has a deviations row', () => {
   const readme = fs.readFileSync(path.join(REPO, 'plan/pending/README.md'), 'utf8').replace(/\s+/g, ' ')
   assert.match(readme, /`retro:` \(Miserere, spec 203\) goes on every chunk close/)
