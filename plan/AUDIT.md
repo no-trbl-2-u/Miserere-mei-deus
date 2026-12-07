@@ -54,7 +54,7 @@
 
 ## Pending
 
-### [ ] [finding] `card-round.mjs:118`: parseDraft sets `why: ""`, so the judge sees a blank "Why:" on the draft only and can tell it from… (PR #1890 review, 2026-12-07)
+### [x] [finding] `card-round.mjs:118`: parseDraft sets `why: ""`, so the judge sees a blank "Why:" on the draft only and can tell it from… (PR #1890 review, 2026-12-07)
 - category: finding
 - impact: 5
 - ease: 5

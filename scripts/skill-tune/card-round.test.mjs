@@ -81,3 +81,18 @@ test('measurable: a strictly better candidate is kept and three before/after dra
   assert.match(text, /GOOD card/)
   assert.match(text, /plain card/)
 })
+
+test('the judge sees the same Why line on the draft and the kept card', () => {
+  const whys = []
+  const run = (p) => {
+    if (p.startsWith(PROPOSE_START)) return 'NONE'
+    if (p.startsWith(DRAFT_START)) return 'plain card'
+    whys.push(...[...p.matchAll(/^\s*Why: (.*)$/gm)].map((m) => m[1]))
+    return 'A'
+  }
+  const model = makeModel({ cap: 100, run })
+  runCardRound({ records: recs, rulingsOf: () => '', guidance: [], model, measurable: true, heldOut: 'y' })
+  assert.ok(whys.length > 0)
+  assert.equal(new Set(whys).size, 1)
+  assert.ok(!whys.includes('w'))
+})
