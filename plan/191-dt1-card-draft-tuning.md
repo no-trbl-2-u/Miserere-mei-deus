@@ -31,7 +31,7 @@
   - **Draft against keep:** the round drafts a fresh candidate for the slot from the pitch, the rulings and the guidance; the judge sees it beside T's kept card. A draft scores when the judge cannot tell it from the keep or prefers it.
 - **The live number.** Clean keeps per ballot: the share of slots T keeps with no note. It is printed for every closed family and is the number a tuned guidance should raise on the next real ballot. It is reported, never gated.
 - **The judge is measured before it is trusted.** Its top-pick agreement with T is reported per held-out family with the slot count. Below the floor (default 50% across the rotation) the round reports "not measurable" and proposes nothing [T to confirm #2].
-- **A round.** As spec 190's: draft, collect the misses with T's notes, propose at most three small edits to the guidance file, score each candidate on the held-out family, keep only a strict improvement. The engine is the one T picks in spec 190; this spec builds no second engine.
+- **A round.** As spec 190's: draft, collect the misses with T's notes, propose at most three small edits to the guidance file, score each candidate on the held-out family, keep only a strict improvement. The engine is the one T picked in spec 190, Node (`scripts/skill-tune/round.mjs`; T, 2026-12-07); this spec builds no second engine.
 - **Staged, never applied.** A round writes `plan/ballots/tuning/card-drafting-<YYYY-MM-DD>.md`: the diff of the guidance file, the scores per held-out family, the judge's agreement, and three before-and-after drafts. Its PR never carries the edit to the guidance file, because a `loop:pr` PR merges without T (D95). T adopts or rejects in an attended session.
 - **Drafts stay in the scratchpad.** A drafted candidate is scoring material. None is committed, named, put on a ballot or put in the game (D88, D99).
 - **Colours.** Candidates voted before CL1 carry a colour (Blood Price, Elementalist). The data drops every colour, `job` and name field, so the judge and the drafts see text only (D110).
@@ -67,8 +67,8 @@
 
 Measure: 4 open · 6 closed · next A11
 
-- [ ] **191.4** The first tuning round on card drafting, staged · M · closes A5, A6 · needs 190.5 · alias: DT1d
-  - One round with the engine T picked in spec 190; the proposal file; the test of A6.
+- [ ] **191.4** The first tuning round on card drafting, staged · M · closes A5, A6 · needs — · alias: DT1d
+  - One round with the Node engine T picked in spec 190 (`scripts/skill-tune/round.mjs`, through a card wrapper beside `narrate-round.mjs`); the proposal file; the test of A6.
   - Measure: a proposal file exists with its scores, or the run reports that no candidate beat the current guidance.
 - [ ] **191.5** T rules on the first proposal (attended) · S · closes A7 · needs 191.4 · alias: DT1e
   - T reads the three before-and-after drafts and the diff, and adopts, adopts in part or rejects. The session applies T's word to the guidance file and records it in the proposal file.
