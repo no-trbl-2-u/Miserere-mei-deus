@@ -235,7 +235,7 @@ D['d-dice']=diagram('d-dice',{w:1060,h:640,label:'Dice and Conviction economy',i
  cl.innerHTML='<tr><th>die \\ card</th>'+cardc.map(c=>`<th>${c}</th>`).join('')+'</tr>'+dies.map(d=>`<tr><td class="mono">${d}</td>`+cardc.map(c=>{const ok=c==='any'||d==='gold'||c===d;return `<td style="color:var(${ok?'--heal':'--blood'})">${ok?'powers':'fizzles'}</td>`}).join('')+'</tr>').join('');})();
 
 /* ───────── Loop ───────── */
-D['d-march']=diagram('d-march',{w:1060,h:560,label:'/march activity',intro:'iterate',trace:[0,1,2,3,4,5,6,7,8],nodes:[
+D['d-march']=diagram('d-march',{w:1060,h:560,label:'/march activity',intro:'iterate',trace:[0,1,2,3,4,5,6,7],nodes:[
  {id:'s0',kind:'start',x:30,y:60,w:22,h:22},
  {id:'sync',kind:'state',x:80,y:40,w:150,h:62,title:'0 · sync',desc:'main, ff-only',info:'<code>git switch main; git pull --ff-only</code>, load <code>GH_TOKEN</code>. Divergence stops the tick.'},
  {id:'tri',kind:'decision',x:290,y:26,w:150,h:90,title:'issues?',small:1,info:'Unlabeled open issues, or any <code>loop:do</code> (the concierge lane outranks everything).'},

@@ -36,8 +36,8 @@ Copy it out of the comment to make it one.
 
 ## lane: pr-watch
 - hook: pre
-- when: always (every tick, capped or not)
-- run: list in the tick's output, never acting on them: each open `loop:pr` PR older than 7 days ("open 7d+, waiting on T"; the loop never closes one, D86); each PR labelled `loop:pr-stuck` (`pr-autofix` gave up after two runs, D87), with its number and failing check; each open row in `plan/NEEDS_T.md` (T's own moves, D94), one line each: its slug, what T does, and `seen N×`
+- when: always (every tick)
+- run: list in the tick's output, never acting on them: the open `loop:pr` PR numbers `node scripts/loop-land.mjs count` prints (a count and numbers only, no ages; the loop never closes one, D86); each PR labelled `loop:pr-stuck` (`pr-autofix` gave up after two runs, D87), with its number and failing check; each open row in `plan/NEEDS_T.md` (T's own moves, D94), one line each: its slug, what T does, and `seen N×`
 - return: continue
 
 ## lane: report-sweep
@@ -295,15 +295,18 @@ gh pr checks "loop/<verb>-<slug>" --repo "$GH_REPO" --required --watch --fail-fa
   ## Verify
   - `<command>` -> <summary>
 
-  Retro: <clean | lesson:<slug>, footgun, needs-t:<slug>>
+  Retro: <clean | lesson:<slug>, footgun, needs-t:<slug>>   # a slug names a row already in plan/lessons.md or plan/NEEDS_T.md on the head
 
   Closes #<mirror issue>
   ```
 
   The `Retro:` line is for a PR that closes no chunk (iterate,
-  critique, review-fix); a chunk's close carries `retro:` in its
+  critique and the other verbs that open their own PR; review-fix cannot
+  edit a PR body, so its commit-body line is a note); a chunk's close carries `retro:` in its
   pending file instead. `pr-review.yml` runs `scripts/pr-retro.mjs`
-  and fails a `loop:pr` or `plot` PR with neither.
+  and fails a `loop:pr` or `plot` PR with neither. A `lesson:<slug>` or
+  `needs-t:<slug>` names a row already in `plan/lessons.md` or
+  `plan/NEEDS_T.md` on the head.
 
   `## Acceptance` lists the brief's IDs the PR closes; drop the
   section for a fix with no brief. **Each ticked line names its

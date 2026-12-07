@@ -672,10 +672,10 @@ test('CLI count only reports, and the cap command, exit 3 and --over-cap are gon
 })
 
 test('no skill or workflow doc still stops at, or counts toward, a PR cap', () => {
-  const files = [...fs.readdirSync(path.join(ROOT, 'skills')).filter((f) => f.endsWith('.md')).map((f) => `skills/${f}`), ...fs.readdirSync(path.join(ROOT, 'skills/next')).filter((f) => f.endsWith('.md')).map((f) => `skills/next/${f}`), 'AGENTS.md', 'scripts/atlas/hand.js']
+  const files = [...fs.readdirSync(path.join(ROOT, 'skills')).filter((f) => f.endsWith('.md')).map((f) => `skills/${f}`), ...fs.readdirSync(path.join(ROOT, 'skills/next')).filter((f) => f.endsWith('.md')).map((f) => `skills/next/${f}`), 'AGENTS.md', 'scripts/atlas/hand.js', 'plan/bearings.md', 'docs/nexus-deviations.md', '.github/workflows/README.md']
   for (const f of files) {
     const flat = read(f).replace(/\s+/g, ' ')
-    assert.doesNotMatch(flat, /loop-land\.mjs cap\b|waiting on T: PRs|[Aa]t most 5 (are )?open|5 PRs open\?|outside the cap/, `${f} still names the PR cap`)
+    assert.doesNotMatch(flat, /loop-land\.mjs cap\b|waiting on T: PRs|[Aa]t most 5 (are )?open|5 PRs open\?|outside the cap|capped or not|\bcapped (at|to) \d|PRs? (is|are) capped|\bis capped\b/, `${f} still names the PR cap`)
   }
   assert.match(flatten(read('skills/digest.md')), /loop-land\.mjs inflight digest/, 'digest checks its own open PR')
 })
@@ -1201,9 +1201,16 @@ test('a shipped chunk, iterate, critique, fix-ci, plot and review-fix each run t
 test('every skill that opens a PR through loop-land or gh pr create carries the Retro line', () => {
   const openers = fs.readdirSync(path.join(ROOT, 'skills')).filter((f) => f.endsWith('.md')).filter((f) => /loop-land\.mjs open|gh pr create/.test(read(`skills/${f}`)))
   assert.ok(openers.length >= 8, `found the opening skills: ${openers.join(', ')}`)
-  // Either the PR body instruction (a line naming both the body and `Retro:`) or, for a verb that closes a chunk, the pending close carrying `retro:`.
-  const instructs = (text) => text.split('\n').some((l) => (/\bbody\b/i.test(l) && /\bRetro:/.test(l)) || (/\bpending\b/i.test(l) && /\bretro:/i.test(l)))
-  for (const f of openers) assert.ok(instructs(read(`skills/${f}`)), `${f} opens a PR but never says its body or close carries the Retro`)
+  // Each skill must carry the form it actually uses: a chunk-closing verb names the pending close's `retro:`, every other opener a PR-body `Retro:` line.
+  const PENDING_CLOSE = new Set(['next.md', 'heads-down.md'])
+  const bodyForm = (text) => text.split('\n').some((l) => /\bbody\b/i.test(l) && /\bRetro:/.test(l))
+  const closeForm = (text) => text.split('\n').some((l) => /\bpending\b/i.test(l) && /\bretro:/i.test(l))
+  for (const f of openers) {
+    const text = read(`skills/${f}`)
+    if (PENDING_CLOSE.has(f)) assert.ok(closeForm(text), `${f} closes a chunk but never says its pending close carries retro:`)
+    else assert.ok(bodyForm(text), `${f} opens a PR but never says its body carries the Retro: line`)
+  }
+  for (const f of PENDING_CLOSE) assert.ok(openers.includes(f), `${f} is still an opener the guard covers`)
 })
 
 test('every closing path names where the Retro outcome is recorded', () => {
