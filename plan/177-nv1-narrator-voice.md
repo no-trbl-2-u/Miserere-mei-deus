@@ -22,6 +22,15 @@
 - **The review is on hold** (T, 2026-11-11: "hold that ballot", then "let's actually write the ACT 1 story together"). The drafts were written before the story. T reviews them (177.3) after the Act 1 story is written; lines the story changes are redrawn first.
 - **The voice is round 5's** (T, 2026-11-12: "Leave on the most recent narrator voice"). Rounds 4 and 5 closed with no per-slot picks; round 5's three takes (plain, cruel, grief) are the voice, and the cruelty stop is picked per line.
 
+- **T, 2026-12-08, in `/oversight`:** "Plot work to fix the contradictions." The contradictions come from a blind read of every line the player sees (`narrative-all.md`, a snapshot of `main` at `dfd8ed0ae`, read alone by a separate agent), checked against the story (`axiomancer-mechanics/content/story/story-overview.md`, The Carried Light). The approved scenes and quest lines follow the story's rulings and beat sheet; the contradictions sit in lines written before the story or beside it:
+  - **Map blurbs** (`axiomancer-mobile/state/exploration-maps/breakwater.layout.ts`): `bw-l5` "The light still turns" (every scene: the tower has been dark thirty years; ruling: the lighthouse ends still dark); `bw-b2` "You did all this, and nothing changed" (the far-bank scene: the keep goes dark, the chain goes slack, the sea moves); `bw-t4` "Warm, loud, and paid for in advance" (the harbour-town scene: shuttered, hungry, quiet); `bw-l2` "An empty chapel over the sea" (the chapel scene: the town kneels there to the Saint Beneath); `bw-b1` "A toll-house with no keeper" (Tolliver Pease keeps the chain there).
+  - **The bridge's travel prompt** (`World/MapEvents/content.ts`, `bw-b2`): "The bridge has a toll-house and no keeper", against Tolliver Pease.
+  - **The Breakwater smith** (`ANVIL_LINE`, shared by every village): "A lean-to forge, coals still breathing", against the harbour-town scene's Osric Kell "at a cold forge".
+  - **The crossroads** (`bw-w2`): the approved scene's frame is an iron cresset "to bring walkers in off the heath"; the place name, its blurb (a hangman "paid ... by the neck") and the beat sheet's gallows disagree.
+  - **Ann Greave's brother:** Abel Corse's turn-in sends word ("Tell her that her brother is one of the seven"), and nothing delivers it; the beat sheet gave Ann a line at the walled manor (`bw-m5`), and the approved manor scene has none.
+  - **Two foes' older lore:** Green Jelly's journal and final lines tell of "The Face Broker", a different creature from its description; the Death Beholder's stage, final and journal lines tell of "The Hinge-Priest", the labyrinth's bronze door-warden, not the eye its description names. Both predate the story (ruling 1).
+  - **Two narrators:** the labyrinth's Sophist calls himself the narrator, while the story's narrator is the Keeper (ruling 5). The labyrinth (Aporia) predates the story and sits behind the Lantern Deep's sealed vault, which the story gives to Act 2.
+
 ## Design
 
 - **The Narrator exemption.** One decision (`D188`, proposed) says: the Narrator may calibrate against Cormac McCarthy and Elden Ring, borrowing manner and never a sentence, on the surfaces listed in the voice bible. Every other voice keeps `ANTI_IMITATION.md` and MB-1 to MB-8 unchanged.
@@ -57,6 +66,9 @@
 
 - **Fixtures and the arrival card** (T approved, 2026-12-06, merging PR #1837). Chunk 177.23 made an approved arrival line a card in the node's before-slot, so a node without a scene now has something to play there once a line is approved for it. The state-fixture builder marked a placed node seen only when it had a scene, so such a node's fixture would open on the card, not the staged fight. The invariant: a fixture stages the node's own event, so the node's before-slot is spent for every placed node. No line is approved yet (177.5 is held behind 177.3), so nothing fails today; the fix lands before 177.5 can.
 
+- **Story consistency (T, 2026-12-08).** `plan/ballots/story-consistency.md` is the list of contradictions: each row has the line as it stands, where it is, what it contradicts (a ruling, a beat or an approved line, quoted), the fix, and its status. A test reads it: a row marked fixed fails while its old text is still in the source; a row marked open passes. New drafts for Chapter 1 surfaces are checked against the story's rulings and the approved lines before they land.
+- **The replacements, without a ballot (T, 2026-12-08: "Don't bother with another ballot, just fill it in with our voice").** One chunk writes and lands them in the house voice, under the Narrator rules and each surface's word cap: the five contradicting map blurbs and the crossroads blurb (within the blurb's 18 words), the bridge's travel prompt, the Breakwater's own smith line for each of its two villages (the harbour town's Osric Kell at his cold forge; the walled manor's smith), and Ann Greave's line per call #10. Each new line is quoted in its row of the consistency list, so the list is the record of what changed. Every other Breakwater blurb already agrees with the story and is not rewritten. T reads them in the game; a line to change goes through `/bug` or `/plot`.
+
 ## Out of scope
 
 - Aftermath prose (`finalBlowLines`, `causeLines`) for foes staged by no Chapter 1 map and for Chapters 2 to 4's foes: it waits on the Enemy revamp (134.5). Float-Eye, Green Jelly and the Death Beholder already carry theirs.
@@ -75,6 +87,9 @@
   - A village node's description and a quest node's description and locked line become required. A test over every chapter's village and quest nodes fails on a missing one.
 - **A29** T's verdict on round 7 is in its ledger's `## Verdicts` (attended).
 - **A30** Every Breakwater foe (every foe in `BW_ENCOUNTER_FOES`, `BW_ELITE_DRAWS` and the door) carries T's approved `finalBlowLines` and `causeLines`, word for word; a test over those tables fails on a missing field, and the aftermath test's description-only list shrinks to the seven foes no map stages. The two fields are Narrator fields in `scripts/check-prose.mjs`.
+- **A31** `plan/ballots/story-consistency.md` lists every contradiction above with its quoted line, source, the ruling or line it contradicts, its fix and its status; `scripts/story-consistency.test.mjs` (in root `npm test`) fails on a fixed row whose old text is still in the source; `story-overview.md` gains Open question 6 on the labyrinth per call #12.
+- **A32** Green Jelly and the Death Beholder carry no line that tells of another creature (per call #11); their descriptions stay; the aftermath test's list of foes with no aftermath lines still passes.
+- **A33** Each line the list marks for rewriting is replaced in the game in the house voice, within its surface's word cap and the Narrator rules, with no ballot; its row quotes the new line and is marked fixed; the consistency test passes.
 
 ## Open questions
 
@@ -89,10 +104,14 @@ None open. Settled by T on 2026-11-12: the word caps stay; the six `DRAFT (Claud
 - Confirmed by T (2026-12-07): the rotation 1, 2, 1, 3, 1, 4, 1, 5 with an a and a b one stop up applies to the regular final-blow lines only. Every finish line and every defeat (cause) line is drafted at the most brutal stop (5). Spare lines take the rotation stop. The drafts cover what each end screen now shows per foe: the regular brutal, quiet and ironic lines, spare, finish and the defeat line.
 - Confirmed by T (2026-12-07): the seven foes cut from Chapter 1 and staged by no map, and every foe of Chapters 2 to 4, wait for the Enemy revamp (134.5) and get no aftermath prose from this plot.
 - Confirmed by T (2026-12-07): the variant rule is the felling hit's size for a regular win only (20 or more brutal, 10 to 19 quiet, under 10 ironic). A defeat has no variant: its cause line is always the foe's brutal one (the generic cause stays the fallback for a foe with none), so the engine summary carries no round counts or last-round damage.
+- [T to confirm #9] The crossroads: keep the approved scene's cresset and let the blurb say the frame was the old gallows, given a cresset when its law was forgotten, so the place name, the blurb and the scene all hold. Or: a gallows only (the scene's first panel is redrawn); or a cresset only (the node is renamed and the gallows lines go).
+- [T to confirm #10] Ann Greave hears that her brother lives: one added sentence in the far-bank scene (`bw-b2`), Ann at the rail with her brother beside her, since that scene always plays after the camp. Or: a line at the walled manor, as the beat sheet planned (it can play before the camp, so it cannot carry the news); or leave the message undelivered on purpose.
+- [T to confirm #11] Green Jelly's and the Death Beholder's older lore lines are removed now, and their stories are written with them in the enemy sessions (134.5). Or: keep the lines until then.
+- [T to confirm #12] The labyrinth (Aporia) is left as it is, recorded in the story's Open questions as written before The Carried Light, to be rewritten or retired when Act 2 is written; its Sophist stays its own narrator until then. Or: retire it now; or plot its rewrite with the Keeper as its narrator.
 
 ## Chunks
 
-Measure: 9 open · 21 closed · next A31
+Measure: 12 open · 21 closed · next A34
 
 - [ ] **177.3** T reviews the Chapter 1 drafts (attended) · S · closes A3 · needs — · alias: NV1c
   - T approved the 22 scenes, the quest names and lines, the four refusals and the two gate lines on 2026-11-12; they are in `plan/ballots/narrator-chapter1.md` and need no further review. What is left for this chunk is every other Chapter 1 surface, none of it drafted from the new story yet: the map blurbs, the arrival lines, the hazard, rest, dream, travel, village and loot lines, the screen copy and the enemy descriptions. They are drafted with `/narrate` from `axiomancer-mechanics/content/story/story-overview.md` once 177.11 has amended the voice rules, added to that ledger, and reviewed by T there (a review page is redrawn only if T asks for one); the session writes each verdict under `## Verdicts`.
@@ -122,3 +141,13 @@ Measure: 9 open · 21 closed · next A31
   - `axiomancer-mechanics/src/Enemy/e2e/aftermath-lines.engine.test.ts`: `DESCRIPTION_ONLY` shrinks to the seven foes staged by no map (Gallows Crow, Crane-Hook, Lamprey-Knot, Curfew-Ringer, Wreck-Picker, Smokehouse Gutter, Toll-Keeper, left for the Enemy revamp, 134.5, T 2026-12-07); a new case reads `BW_ENCOUNTER_FOES`, `BW_ELITE_DRAWS` and the door's slug and fails on a foe missing either field.
   - `scripts/check-prose.mjs`: `finalBlowLines` and `causeLines` keys join the `enemy.library.ts` Narrator fields; if the three older foes' lines (Float-Eye, Green Jelly, Death Beholder) fail the Narrator rules the chunk lists them in the PR for T and leaves them as they are.
   - Measure: the new case passes on main's content; `check-prose` and the aftermath test pass.
+- [ ] **177.30** The story-consistency list and its test · S · closes A31 · needs — · alias: NV2d
+  - `plan/ballots/story-consistency.md` (the rows in the Why above, each line quoted from its source), `scripts/story-consistency.test.mjs` and its hook into the root `npm test`, and Open question 6 in `axiomancer-mechanics/content/story/story-overview.md` (the labyrinth, per call #12).
+  - Measure: the test passes with every row open; flipping one row to fixed in a fixture fails it.
+- [ ] **177.31** Green Jelly and the Death Beholder lose their older lore · S · closes A32 · needs — · alias: NV2e
+  - `axiomancer-mechanics/src/Enemy/enemy.library.ts`: per call #11, Green Jelly's journal and final lines and the Death Beholder's stage, final and journal lines are removed; their descriptions, moves and numbers are untouched. The rows in the consistency list are marked fixed.
+  - Measure: the enemy and aftermath tests pass; the consistency test passes; grep finds "Face Broker" and "Hinge-Priest" only in the labyrinth's own content, if at all.
+- [ ] **177.32** The contradicting lines rewritten in the house voice · M · closes A33 · needs 177.30 · alias: NV2f
+  - Written under the Narrator rules (`.claude/skills/narrate/SKILL.md`) from `story-overview.md` and the approved lines of `plan/ballots/narrator-chapter1.md` rounds 1 to 7; no ballot, the text lands as written. The crossroads line follows call #9 and Ann's call #10.
+  - `breakwater.layout.ts` (the blurbs), `World/MapEvents/content.ts` (the bridge's travel prompt; a per-village smith line for `bw-t4` and `bw-m5` in place of `ANVIL_LINE` there; the later maps keep `ANVIL_LINE`), and Ann's line where call #10 puts it; each row in the consistency list quotes its new line and is marked fixed.
+  - Measure: the consistency test, the narrator verdicts test and `check-prose` pass; the PR body quotes every old and new line side by side; a 390 px screenshot of each changed screen is in the PR.
