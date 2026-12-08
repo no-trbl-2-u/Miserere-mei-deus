@@ -75,7 +75,7 @@
 - detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.test.mjs:63`: [tests] The only measurable-path test covers the keep case; no test rejects a candidate that does not strictly beat the baseline or checks the held-out split.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `card-round.test.mjs:52`: `main()` and the CLI wiring (judge report read, floor, `dry` branch, proposal write) are untested. (PR #1890 review, 2026-12-07)
+### [x] [tests] `card-round.test.mjs:52`: `main()` and the CLI wiring (judge report read, floor, `dry` branch, proposal write) are untested. (PR #1890 review, 2026-12-07) (shipped on `loop/iterate-card-round-main`: the dry branch and arg checks are pinned; the live write path stays unpinned, it calls the model)
 - category: tests
 - impact: 5
 - ease: 5
