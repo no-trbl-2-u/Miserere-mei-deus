@@ -115,6 +115,8 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (held: T, 2026-12-07) | 3 left |
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
+| 204 | The Foes ledger: every foe met, its description and its story | [204-fl1-foes-ledger.md](204-fl1-foes-ledger.md) | planned | 5 left |
+| 205 | The story so far: a Story page in the journal | [205-so1-story-so-far.md](205-so1-story-so-far.md) | planned | 3 left |
 
 ## How the loop reads this folder
 
