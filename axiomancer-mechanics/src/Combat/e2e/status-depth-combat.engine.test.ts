@@ -1,12 +1,12 @@
 /**
  * Hermetic E2E — status-depth mechanics, LIVE through the HP-model combat
- * engine (no basePower, no chip; RIPOSTE fires only on a FULL block).
+ * engine (no basePower, no chip).
  *
  * Covers each surviving behavior end to end (DoT-amplification honesty,
- * BARRIER / RIPOSTE), an INVARIANT guard that the
+ * BARRIER), an INVARIANT guard that the
  * shared hot path stays quiet without its marker, and the card-projection /
- * reward-pool contract for the library. BARRIER / RIPOSTE are pinned as
- * state-driven laws (no live card plays them).
+ * reward-pool contract for the library. BARRIER is pinned as a
+ * state-driven law (no live card plays it).
  */
 
 import { describe, it, expect, afterEach, vi } from 'vitest';
@@ -55,27 +55,21 @@ const enemyDotSum = (events: readonly CombatEvent[]): number =>
     events.filter(e => e.kind === 'dot-tick' && e.target === 'enemy')
         .reduce((s, e) => s + (e as { amount: number }).amount, 0);
 
-// ── AMPLIFICATION surface (Hemorrhage) ───────────────────────────────────────
+// ── AMPLIFICATION surface ───────────────────────────────────────
 
 describe('AMPLIFICATION — the combo registry is surfaced honestly', () => {
-    it('poison+bleed surface the Hemorrhage combo; event clocks never round-tick', () => {
+    it('a poisoned foe takes no tick at the round boundary (event clocks never round-tick)', () => {
         const base = initializeCombatEncounter(makePlayer([]), makeEnemy(300, 'mind'), undefined, 7);
-        const enemyEffects = [ae('debuff_poison', 2), ae('debuff_bleed', 1)];
+        const enemyEffects = [ae('debuff_poison', 2)];
         const res = processBetweenPhases({ ...base, enemy: { ...base.enemy, effects: enemyEffects } });
-        const lost = 300 - res.state.enemy.health;
-        // Poison (card-played clock) and bleed (damage-instance clock) do not
-        // tick at the round boundary — the boundary leaves them
+        // Poison rides the card-played clock, so the boundary leaves it
         // untouched, honestly (emitted == landed == 0).
-        expect(lost).toBe(0);
+        expect(300 - res.state.enemy.health).toBe(0);
         expect(enemyDotSum(res.events)).toBe(0);
 
-        // The per-tick amplification surface is clock-agnostic:
-        // poison floor(2×2×1.5)=6 (Hemorrhage) + bleed floor(3×1)=3.
-        expect(getActiveDotTotal(enemyEffects).total).toBe(9);
-        const amps = getActiveDotAmplifications(enemyEffects);
-        expect(amps).toHaveLength(1);
-        expect(amps[0].comboName).toBe('Hemorrhage');
-        expect(amps[0].multiplier).toBe(1.5);
+        // The per-tick amplification surface is clock-agnostic and names no combo.
+        expect(getActiveDotTotal(enemyEffects).total).toBe(4);
+        expect(getActiveDotAmplifications(enemyEffects)).toEqual([]);
     });
 
     it('an unmarked foe has an incoming-damage multiplier of exactly 1', () => {
@@ -104,73 +98,12 @@ describe('BARRIER — a persistent, stacking soak', () => {
     });
 });
 
-// ── RIPOSTE — fires ONLY on a FULL block ─────────────────────────────────────
-
-describe('RIPOSTE — counters only when Guard/Barrier fully blocked the attack', () => {
-    it('fires the counter when the hit is FULLY blocked, then clears', () => {
-        mockSequentialRng(0.05);
-        const base = initializeCombatEncounter(makePlayer([]), makeEnemy(300, 'mind'), undefined, 7);
-        const armed = {
-            ...rollEncounterDice(deepClone(base)).state,
-            guard: 100,                             // over-guards the telegraphed hit
-            riposte: { damage: 8, reduce: 0 },
-        };
-        const hpBefore = armed.enemy.health;
-        const res = resolveThreatPhase(armed);
-        const fired = res.events.find(e => e.kind === 'riposte-fired') as { amount: number } | undefined;
-        expect(fired).toBeDefined();
-        expect(fired!.amount).toBe(8);
-        expect(hpBefore - res.state.enemy.health).toBe(8);
-        expect(res.state.player.health).toBe(200);      // the block held
-        expect(res.state.riposte).toBeUndefined();      // cleared each phase
-    });
-
-    it('phase 32 part 2: scales the counter to the prevented blow when it exceeds the printed floor', () => {
-        mockSequentialRng(0.05);
-        const base = initializeCombatEncounter(makePlayer([]), makeEnemy(300, 'mind'), undefined, 7);
-        const armed = {
-            ...rollEncounterDice(deepClone(base)).state,
-            guard: 100,                              // over-guards the telegraphed hit
-            riposte: { damage: 1, reduce: 0 },        // floor far below the real blow
-        };
-        const hpBefore = armed.enemy.health;
-        const res = resolveThreatPhase(armed);
-        const fired = res.events.find(e => e.kind === 'riposte-fired') as { amount: number } | undefined;
-        expect(fired).toBeDefined();
-        expect(fired!.amount).toBeGreaterThan(1);       // scaled past the printed floor
-        expect(hpBefore - res.state.enemy.health).toBe(fired!.amount);
-    });
-
-    it('phase 32 part 2: floors at the printed damage when the prevented blow is smaller', () => {
-        mockSequentialRng(0.05);
-        const base = initializeCombatEncounter(makePlayer([]), makeEnemy(300, 'mind'), undefined, 7);
-        const armed = {
-            ...rollEncounterDice(deepClone(base)).state,
-            guard: 100,
-            riposte: { damage: 500, reduce: 0 },       // floor far above the real blow
-        };
-        const res = resolveThreatPhase(armed);
-        const fired = res.events.find(e => e.kind === 'riposte-fired') as { amount: number } | undefined;
-        expect(fired!.amount).toBe(500);
-    });
-
-    it('does NOT fire when the hit lands (no full block)', () => {
-        mockSequentialRng(0.05);
-        const base = initializeCombatEncounter(makePlayer([]), makeEnemy(300, 'mind'), undefined, 7);
-        const armed = { ...rollEncounterDice(deepClone(base)).state, riposte: { damage: 8, reduce: 0 } };
-        const res = resolveThreatPhase(armed);
-        expect(res.state.player.health).toBeLessThan(200);          // the hit landed
-        expect(res.events.some(e => e.kind === 'riposte-fired')).toBe(false);
-        expect(res.state.riposte).toBeUndefined();                  // still clears
-    });
-});
-
 // ── INVARIANT — the shared hot path is untouched without the new markers ──────
 
 describe('INVARIANT — no new behavior fires without its marker', () => {
     const NEW_KINDS = new Set([
         'rupture-detonated',
-        'barrier-absorbed', 'riposte-fired', 'reaped', 'staggered',
+        'barrier-absorbed', 'reaped', 'staggered',
         'soul-gained',
     ]);
 

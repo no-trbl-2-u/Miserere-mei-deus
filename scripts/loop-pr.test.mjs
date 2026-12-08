@@ -16,7 +16,7 @@
 //   node --test scripts/loop-pr.test.mjs
 
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
@@ -24,7 +24,8 @@ import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { parseCloseTrailers } from './loop-issue.mjs'
-import { branchFor, CAP, capState, inFlight, labelsFor, land, outsideCapNumbers } from './loop-land.mjs'
+import * as landModule from './loop-land.mjs'
+import { branchFor, inFlight, labelsFor, land, openLoopPrs } from './loop-land.mjs'
 import { hasMarker, isUnionPath, keepCount, MERGE_DRIVERS, registerMergeDrivers, unionMerge } from './pr-resolve.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -565,8 +566,8 @@ test('a plot PR carries a size label, size:multi-phase when it splits', () => {
 // --- v2's land step, Miserere's PRs (phase NX1e) ----------------------------
 
 // A scratch repo plays origin; a fake gh records what land asks of GitHub. The PR comes
-// from loop/next-<chunk> with loop:pr, one size, the areas and any review label; an open
-// loop:pr PR counts toward the cap whatever its branch; the claim passes to the PR.
+// from loop/next-<chunk> with loop:pr, one size, the areas and any review label; there
+// is no cap on open PRs; the claim passes to the PR.
 function landRepo() {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loop-land-'))
   const origin = path.join(dir, 'origin.git')
@@ -623,44 +624,60 @@ test('land: the PR comes from loop/next-<chunk> with loop:pr, size, area and rev
   }
 })
 
-test('land: the cap counts every open loop:pr PR, loop/next-* included, and stops the sixth', () => {
+test('land: there is no PR cap: any number of open loop:pr PRs never stops an open (T, 2026-12-07)', () => {
   const pr = (n, branch, labels = ['loop:pr']) => ({ number: n, headRefName: branch, labels: labels.map((name) => ({ name })) })
-  const open = [pr(1, 'loop/ship-A1'), pr(2, 'loop/next-03.2'), pr(3, 'loop/iterate-x'), pr(4, 'loop/next-04.1'), pr(5, 'loop/plot-y', ['plot']), pr(6, 'loop/fix-z')]
-  assert.deepEqual(capState(open), { count: 5, atCap: true, numbers: [1, 2, 3, 4, 6] })
-  assert.equal(capState(open.slice(0, 4)).atCap, false)
-  assert.equal(CAP, 5)
+  const many = Array.from({ length: 12 }, (_, i) => pr(i + 1, `loop/next-9${i}.1`))
+  assert.equal('CAP' in landModule, false, 'no cap constant')
+  assert.equal('capState' in landModule, false, 'no cap check')
+  assert.deepEqual(openLoopPrs([...many, pr(30, 'loop/plot-y', ['plot'])]), many.map((p) => p.number), 'the count only reports')
   const { dir, work, g } = landRepo()
   try {
-    const { gh, calls } = fakeGh(open)
+    const { gh, calls } = fakeGh(many)
     const r = land(LAND, { git: (a) => g(work, ...a), gh })
-    assert.equal(r.state, 'capped')
-    assert.deepEqual(r.numbers, [1, 2, 3, 4, 6])
-    assert.ok(!calls.some((c) => c[1] === 'create'), 'no PR opened at the cap')
-    assert.equal(g(work, 'ls-remote', '--heads', 'origin', 'loop/next-07.1'), '', 'nothing pushed at the cap')
-    assert.equal(land({ ...LAND, overCap: true }, { git: (a) => g(work, ...a), gh }).state, 'opened', "T's word goes past it")
+    assert.equal(r.state, 'opened', 'a PR opens with twelve already open')
+    assert.ok(calls.some((c) => c[1] === 'create'))
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
   }
 })
 
-test('land: a review:plan-only PR is outside the cap and opens with five others open', () => {
-  const pr = (n, branch, labels = ['loop:pr']) => ({ number: n, headRefName: branch, labels: labels.map((name) => ({ name })) })
-  const five = [1, 2, 3, 4, 5].map((n) => pr(n, `loop/next-0${n}.1`))
-  const planOnly = pr(8, 'loop/critique-p3', ['loop:pr', 'size:S', 'review:plan-only'])
-  assert.deepEqual(capState([...five, planOnly]), { count: 5, atCap: true, numbers: [1, 2, 3, 4, 5] }, 'a plan-only PR among others is not counted')
-  assert.equal(capState([...five.slice(0, 4), planOnly]).atCap, false, 'it does not fill a slot')
-  assert.equal(capState([...five.slice(0, 4), pr(9, 'loop/next-09.1', ['loop:pr', 'review:rules-change'])]).count, 5, 'any other review label still counts')
-  assert.deepEqual(outsideCapNumbers([...five, planOnly]), [8])
-  const { dir, work, g } = landRepo()
+// The CLI against a stub `gh` first on PATH that prints a fixed PR list.
+function runLandCli(args, prs) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loop-land-cli-'))
   try {
-    const { gh, calls } = fakeGh(five)
-    assert.equal(land(LAND, { git: (a) => g(work, ...a), gh }).state, 'capped', 'a plain PR still stops at five')
-    const r = land({ ...LAND, reviews: ['plan-only'] }, { git: (a) => g(work, ...a), gh })
-    assert.equal(r.state, 'opened', 'a plan-only PR opens with five open')
-    assert.ok(calls.some((c) => c[1] === 'create'))
+    fs.writeFileSync(path.join(dir, 'gh'), `#!/bin/sh\ncat <<'JSON'\n${JSON.stringify(prs)}\nJSON\n`, { mode: 0o755 })
+    const r = spawnSync(process.execPath, [path.join(ROOT, 'scripts/loop-land.mjs'), ...args], { encoding: 'utf8', env: { ...process.env, PATH: `${dir}${path.delimiter}${process.env.PATH}` } })
+    return { code: r.status, out: r.stdout, err: r.stderr }
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
   }
+}
+
+test('CLI inflight <verb>: exit 0 with an open loop/<verb>-* PR, 1 without, 64 for a bad verb', () => {
+  const prs = [{ number: 1, headRefName: 'loop/critique-p4' }, { number: 2, headRefName: 'loop/next-07.1' }]
+  assert.equal(runLandCli(['inflight', 'critique'], prs).code, 0)
+  assert.equal(runLandCli(['inflight', 'expand'], prs).code, 1)
+  assert.equal(runLandCli(['inflight', '../x'], prs).code, 64)
+})
+
+test('CLI count only reports, and the cap command, exit 3 and --over-cap are gone', () => {
+  const many = Array.from({ length: 9 }, (_, i) => ({ number: i + 1, headRefName: `loop/next-9${i}.1`, labels: [{ name: 'loop:pr' }] }))
+  const r = runLandCli(['count'], many)
+  assert.equal(r.code, 0, 'nine open PRs never exit nonzero')
+  assert.match(r.out, /9 open loop:pr PR\(s\).*there is no cap/)
+  assert.equal(runLandCli(['cap'], many).code, 64, 'the cap command is gone: usage')
+  const over = runLandCli(['open', '--verb', 'next', '--slug', '1.1', '--size', 'S', '--area', 'loop', '--over-cap'], many)
+  assert.equal(over.code, 64)
+  assert.match(over.err, /unknown argument --over-cap/)
+})
+
+test('no skill or workflow doc still stops at, or counts toward, a PR cap', () => {
+  const files = [...fs.readdirSync(path.join(ROOT, 'skills')).filter((f) => f.endsWith('.md')).map((f) => `skills/${f}`), ...fs.readdirSync(path.join(ROOT, 'skills/next')).filter((f) => f.endsWith('.md')).map((f) => `skills/next/${f}`), 'AGENTS.md', 'scripts/atlas/hand.js', 'plan/bearings.md', 'docs/nexus-deviations.md', '.github/workflows/README.md']
+  for (const f of files) {
+    const flat = read(f).replace(/\s+/g, ' ')
+    assert.doesNotMatch(flat, /loop-land\.mjs cap\b|waiting on T: PRs|[Aa]t most 5 (are )?open|5 PRs open\?|outside the cap|capped or not|\bcapped (at|to) \d|PRs? (is|are) capped|\bis capped\b/, `${f} still names the PR cap`)
+  }
+  assert.match(flatten(read('skills/digest.md')), /loop-land\.mjs inflight digest/, 'digest checks its own open PR')
 })
 
 test('inFlight: an open loop/<verb>-* PR is a pass in flight; another verb or a closed PR is not', () => {
@@ -742,8 +759,9 @@ test('each queue-only verb opens a plan-only PR through loop-land, on loop/<verb
     const flat = flatten(text)
     assert.ok(flat.includes(`loop-land.mjs open --verb ${verb} --slug ${slug} --size S --area loop --review plan-only`), `${file} opens the PR with the verb, slug, size, area and review label`)
     assert.ok(flat.includes(`loop/${verb}-${slug}`), `${file} names its branch loop/${verb}-${slug}`)
-    const block = text.slice(text.indexOf('<!-- miserere:local'), text.indexOf('<!-- /miserere:local -->'))
-    assert.ok(block.length > 0, `${file} wraps its landing block in a miserere:local pair`)
+    const start = text.indexOf('<!-- miserere:local: queue-only verbs land')
+    const block = text.slice(start, text.indexOf('<!-- /miserere:local -->', start))
+    assert.ok(start >= 0 && block.length > 0, `${file} wraps its landing block in a miserere:local pair`)
     assert.match(flatten(block), /loop-land\.mjs open --verb|never a push to `main`/, `${file}'s block is the landing`)
     assert.match(flatten(block), /With no `gh`, land on `main` by a direct push, as before/, `${file} falls back to main when there is no gh (T, 2026-12-06)`)
   }
@@ -756,10 +774,10 @@ test('each queue-only verb opens a plan-only PR through loop-land, on loop/<verb
   for (const [, file] of QUEUE_VERBS) assert.ok(dev.slice(dev.indexOf('## Carried')).includes(file), `§ Carried names ${file}`)
 })
 
-test('march.lanes counts the cap with loop-land, treats an open verb PR as not due, and falls a no-gh queue verb back to main', () => {
+test('march.lanes has no cap, treats an open verb PR as not due, and falls a no-gh queue verb back to main', () => {
   const lanes = flatten(read('skills/march.lanes.md'))
-  assert.ok(lanes.includes('`node scripts/loop-land.mjs cap` exits 3'), 'the pr-cap lane calls the cap command')
-  assert.ok(lanes.includes('node scripts/loop-land.mjs cap # exit 3 at the cap'), 'the cap section calls the cap command')
+  assert.doesNotMatch(lanes, /## lane: pr-cap|exits 3|waiting on T: PRs/, 'the cap lane and its stop are gone')
+  assert.ok(lanes.includes('There is no PR cap (T, 2026-12-07'), 'march.lanes says there is no cap')
   assert.doesNotMatch(lanes, /jq 'length'|--jq length/, 'no second definition of the count')
   assert.ok(lanes.includes('node scripts/loop-land.mjs inflight critique` exits 1'), 'the critique gate reads the open pass')
   assert.ok(lanes.includes('node scripts/loop-land.mjs inflight expand` exits 1'), 'the expand gate reads the open pass')
@@ -811,7 +829,7 @@ test('no skill pushes main: only the named allowlist does', () => {
 test('AGENTS.md rule 1, bearings and the workflows README say queue-only verbs land by plan-only PR', () => {
   const agents = read('AGENTS.md').replace(/\s+/g, ' ')
   assert.doesNotMatch(agents, /until their own move onto PRs|queue-only verbs' bookkeeping commits/, 'rule 1 no longer says the verbs push main')
-  assert.match(agents, /queue-only verbs \(critique, triage, expand, oversight, consolidate, digest[^)]*\) land their bookkeeping commits[^.]*as a `review:plan-only` PR outside the cap of 5/)
+  assert.match(agents, /queue-only verbs \(critique, triage, expand, oversight, consolidate, digest[^)]*\) land their bookkeeping commits[^.]*as a `review:plan-only` PR/)
   assert.match(read('plan/bearings.md'), /queue-only verbs land by `review:plan-only` PR/)
   assert.doesNotMatch(read('plan/bearings.md'), /plan-only pushes `main`/)
   assert.doesNotMatch(read(`${WF}/README.md`).replace(/\s+/g, ' '), /the loop pushes plan-only, telemetry and `fix-ci` commits straight to `main`/)
@@ -1183,7 +1201,16 @@ test('a shipped chunk, iterate, critique, fix-ci, plot and review-fix each run t
 test('every skill that opens a PR through loop-land or gh pr create carries the Retro line', () => {
   const openers = fs.readdirSync(path.join(ROOT, 'skills')).filter((f) => f.endsWith('.md')).filter((f) => /loop-land\.mjs open|gh pr create/.test(read(`skills/${f}`)))
   assert.ok(openers.length >= 8, `found the opening skills: ${openers.join(', ')}`)
-  for (const f of openers) assert.match(read(`skills/${f}`), /\bretro:/i, `${f} opens a PR but never says its body or close carries the Retro`)
+  // Each skill must carry the form it actually uses: a chunk-closing verb names the pending close's `retro:`, every other opener a PR-body `Retro:` line.
+  const PENDING_CLOSE = new Set(['next.md', 'heads-down.md'])
+  const bodyForm = (text) => text.split('\n').some((l) => /\bbody\b/i.test(l) && /\bRetro:/.test(l))
+  const closeForm = (text) => text.split('\n').some((l) => /\bpending\b/i.test(l) && /\bretro:/i.test(l))
+  for (const f of openers) {
+    const text = read(`skills/${f}`)
+    if (PENDING_CLOSE.has(f)) assert.ok(closeForm(text), `${f} closes a chunk but never says its pending close carries retro:`)
+    else assert.ok(bodyForm(text), `${f} opens a PR but never says its body carries the Retro: line`)
+  }
+  for (const f of PENDING_CLOSE) assert.ok(openers.includes(f), `${f} is still an opener the guard covers`)
 })
 
 test('every closing path names where the Retro outcome is recorded', () => {
@@ -1193,6 +1220,22 @@ test('every closing path names where the Retro outcome is recorded', () => {
   assert.match(flat('skills/heads-down.md'), /each iteration's close records the outcome as `retro:`/)
   assert.match(flat('skills/pilot.md'), /recorded in each worker's pending close as `retro:`/)
   assert.match(flat('skills/pilot.md'), /each worker's close carries `retro:`/)
+})
+
+test('the Retro and pr-watch wording edits are pinned as written', () => {
+  const flat = (f) => read(f).replace(/\s+/g, ' ')
+  assert.match(flat('skills/next.md'), /a `peek` run has no pending close, so it records nothing and reports any trap/, 'next.md Step 6: peek has no close')
+  assert.match(flat('skills/plot.md'), /`lesson:<slug>` or `needs-t:<slug>` names a row already in `plan\/lessons\.md` or `plan\/NEEDS_T\.md` on the head/, 'plot.md slug note')
+  assert.match(read('skills/march.lanes.md'), /^ *Retro: <clean \| lesson:<slug>, footgun, needs-t:<slug>>$/m, 'march.lanes template: the Retro: line carries nothing after its value, since retroLine reads to end of line')
+  assert.match(flat('skills/march.lanes.md'), /each open `loop:pr` PR older than 7 days \("open 7d\+, waiting on T"; `node scripts\/loop-land\.mjs count` gives the numbers but no ages, so read each PR's `created_at`/, 'pr-watch run line')
+})
+
+test('review-fix is not among the PRs whose body carries the Retro: line', () => {
+  const flat = read('skills/march.lanes.md').replace(/\s+/g, ' ')
+  const note = flat.slice(flat.indexOf('The `Retro:` line is for a PR'), flat.indexOf('pending file instead'))
+  assert.ok(note.length > 0, 'the PR-body Retro note is present')
+  assert.doesNotMatch(note, /\(iterate, critique, review-fix\)/, 'review-fix cannot edit a PR body')
+  assert.match(note, /review-fix cannot edit a PR body, so its commit-body line is a note/)
 })
 
 // --- the visual re-stamp (phase VE1c, A7) -------------------------------------

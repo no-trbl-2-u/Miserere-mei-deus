@@ -39,7 +39,7 @@ registerSandboxCards([
         id: 'dg-body-dot', name: 'DG Body DoT',
         color: 'body', description: 'body fixture', tier: 1,
         targetType: 'enemy', rank: 1, cardType: 'spell',
-        combatEffects: [{ effectId: 'debuff_bleed', appliedTo: 'opponent', intensity: 1, duration: 2 }],
+        combatEffects: [{ effectId: 'debuff_poison', appliedTo: 'opponent', intensity: 1, duration: 2 }],
     },
 ]);
 

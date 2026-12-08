@@ -81,7 +81,7 @@ file the ask (`secrets.mjs request <id> [--to D,D] [--service
 S]`, names only, never in chat), commit, land, pick again.
 
 - `peek`: say the pick, its size, its A-IDs, why it beat the
-  rest, and what blocks it, then run the retro and stop.
+  rest, and what blocks it, then stop (no close, so no Retro to record).
 - `status`: print `node scripts/plan/progress.mjs <specs>
   --ref origin/<base>` as it is, and stop.
 - **Claim before anything else**: `node scripts/claims.mjs
@@ -151,12 +151,13 @@ Re-read the board first (`announce.mjs read`). Then (`next/land.md` §3-4):
 
 1. Owner: `claims.mjs release <id>` once main holds it (a
    PR'd claim ends at merge); close the worktree (build §4).
-2. **Retro** (always, even for `peek`): failed commands, edits
+2. **Retro** (every run that closes a chunk; a `peek` run has no pending
+   close, so it records nothing and reports any trap in its report): failed commands, edits
    that didn't apply, wrong assumptions, what review caught. A
    trap goes into the pending file's `footguns:` or
    `## Footguns`. A lesson becomes a test, hook or lint where
    one can catch it; this file grows only by removing as much.
-   Nothing to learn: "retro: clean".
+   Nothing to learn: `retro: clean` in the pending close.
 3. Report: what works now (1-3 lines), the defaults, what the
    retro changed, the next pick, and the progress as it is.
 

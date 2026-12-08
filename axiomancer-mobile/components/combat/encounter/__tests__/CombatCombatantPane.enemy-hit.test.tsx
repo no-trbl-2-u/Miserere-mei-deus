@@ -179,12 +179,12 @@ describe('a partly blocked hit floats what the wall truly took (A3)', () => {
         expect(screen.getByText('BLOCKED 2')).toBeTruthy();
     });
 
-    it('sums the parry, GUARD and BARRIER', () => {
-        const events = armedTurn({ guard: 1, barrier: 1, riposte: { damage: 0, reduce: 1 } });
-        expect(hitsOf(events)[0].blocked).toBe(3);
+    it('sums GUARD and BARRIER', () => {
+        const events = armedTurn({ guard: 1, barrier: 1 });
+        expect(hitsOf(events)[0].blocked).toBe(2);
         render(boardTree(FLOAT_EYE, events));
         act(() => { jest.advanceTimersByTime(SETTLED_MS); });
-        expect(screen.getByText('BLOCKED 3')).toBeTruthy();
+        expect(screen.getByText('BLOCKED 2')).toBeTruthy();
     });
 
     it('floats no BLOCKED on a hit nothing soaked', () => {
@@ -246,44 +246,8 @@ describe('DENIED means the move was really stopped (A4)', () => {
     });
 });
 
-describe('a riposte answers the blow (A5)', () => {
-    /** Riposte state armed by hand: no live card sets it (see the next describe). */
-    const riposted = () => enemyTurn({
-        ...atFirstTurn(CRANE_HOOK, (e) => hitsOf(e).length > 0)!,
-        guard: 100000,
-        riposte: { damage: 8, reduce: 0 },
-    });
-    const counterOf = (events: readonly CombatEvent[]) =>
-        events.find((e): e is Extract<CombatEvent, { kind: 'riposte-fired' }> => e.kind === 'riposte-fired')!.amount;
-
-    it('floats RIPOSTE -N beside DENIED', () => {
-        const t = riposted();
-        render(boardTree(CRANE_HOOK, t.events));
-        expect(enemyFloats()).toEqual(expect.arrayContaining(['DENIED', `RIPOSTE −${counterOf(t.events)}`]));
-    });
-
-    it('adds its log line to the log the player reads', () => {
-        const t = riposted();
-        const text = `RIPOSTE deals ${counterOf(t.events)} back to the foe.`;
-        expect(selectCombatLogLines(t.events).map((l) => l.text)).toContain(text);
-        expect(selectCombatLogHistory(t.state).map((l) => l.text)).toContain(text);
-    });
-
-    it('flinches the foe after the action clip', () => {
-        expectActionThenFlinch(render(boardTree(CRANE_HOOK, riposted().events)), CRANE_HOOK);
-    });
-});
-
-describe("what the Defender's Riposte card does today", () => {
-    // A5 names this card, but its line is GUARD and REFLECT and it arms no
-    // `state.riposte`: no live card does. Pinned so the day one does, A5's case
-    // above becomes the card's own.
+describe("what the Defender's Riposte card does", () => {
     const played = () => enemyTurn(afterPlaying(CRANE_HOOK, [RIPOSTE_CARD]).state);
-
-    it('arms no riposte, so it fires none', () => {
-        expect(afterPlaying(CRANE_HOOK, [RIPOSTE_CARD]).state.riposte).toBeUndefined();
-        expect(played().events.some((e) => e.kind === 'riposte-fired')).toBe(false);
-    });
 
     it('answers with REFLECT instead, its float and its flinch after the action clip', () => {
         const t = played();

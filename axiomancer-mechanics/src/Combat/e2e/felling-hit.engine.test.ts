@@ -34,19 +34,17 @@ describe('the felling hit', () => {
         expect(fellingDamageOf(s)).toBe(25);
     });
 
-    it('reads a status tick, a spike, a riposte, a radiance and a mercy burst as the felling hit too', () => {
+    it('reads a status tick, a spike, a radiance and a mercy burst as the felling hit too', () => {
         expect(fellingDamageOf(won([hit(30), { kind: 'dot-tick', effectId: 'e', label: 'POISON', amount: 4, target: 'enemy' }]))).toBe(4);
         expect(fellingDamageOf(won([hit(30), { kind: 'spike-struck', spike: 'thorns', amount: 9 }]))).toBe(9);
-        expect(fellingDamageOf(won([hit(30), { kind: 'riposte-fired', amount: 12 }]))).toBe(12);
         expect(fellingDamageOf(won([hit(30), { kind: 'radiance-struck', cardId: 'r', healed: 3, amount: 3 }]))).toBe(3);
         expect(fellingDamageOf(won([hit(30), { kind: 'mercy-burst', total: 10, amount: 20, onClock: true }]))).toBe(20);
     });
 
-    it('skips a spike, riposte, radiance, mercy burst or status tick that took nothing off the foe', () => {
+    it('skips a spike, radiance, mercy burst or status tick that took nothing off the foe', () => {
         const zero: CombatEvent[] = [
             { kind: 'dot-tick', effectId: 'e', label: 'POISON', amount: 0, target: 'enemy' },
             { kind: 'spike-struck', spike: 'thorns', amount: 0 },
-            { kind: 'riposte-fired', amount: 0 },
             { kind: 'radiance-struck', cardId: 'r', healed: 0, amount: 0 },
             { kind: 'mercy-burst', total: 0, amount: 0, onClock: true },
         ];

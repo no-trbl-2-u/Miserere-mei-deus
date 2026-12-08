@@ -345,8 +345,8 @@ it into `.nexus/sessions/` on its first call and forwards `beat`,
    force-pushes, never pushes `main`.
 3. **One worker per chunk, `/next <id>`, never `/march`.** Each in
    its own worktree.
-4. **A wave starts on a merge, not on a green check.** And never past
-   the PR cap (D85) unless T rules otherwise for the run.
+4. **A wave starts on a merge, not on a green check.** There is no PR cap
+   (T, 2026-12-07).
 5. **Every worker is told which sibling PRs, branches and files to
    leave alone.**
 6. **No `plot` PR merges under a calls worker.** T merged #1003 by

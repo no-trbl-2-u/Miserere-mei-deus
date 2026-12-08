@@ -57,7 +57,7 @@ export function buildFixtureState(options: { clean?: boolean } = {}): CombatEnco
     // also gives `cleanse` riders something real to remove.
     player.effects = [
         { effectId: 'debuff_mark', remainingDuration: 2, intensity: 2, appliedAt: 0, tier: 1 },
-        { effectId: 'debuff_bleed', remainingDuration: 3, intensity: 2, appliedAt: 0, tier: 2 },
+        { effectId: 'debuff_vulnerable', remainingDuration: 3, intensity: 2, appliedAt: 0, tier: 2 },
     ];
 
     const enemy: Enemy = deepClone(FloatEye);
@@ -67,14 +67,14 @@ export function buildFixtureState(options: { clean?: boolean } = {}): CombatEnco
     enemy.baseStats = { heart: 4, body: 4, mind: 4 };
     // RICH: two DoTs with real remaining fuel (RUPTURE/consume_affliction
     // fodder) + MARK stacks (ruptureMarks fodder). `debuff_poison`/
-    // `debuff_bleed`/`debuff_mark` all stack by `intensity`
+    // `debuff_creeping_doom`/`debuff_mark` all stack by `intensity`
     // (debuffs.library.json), so any card that re-applies one of these three
     // deepens the existing stack rather than colliding with a
     // `stacking: 'none'` no-op.
     // CLEAN: no pre-applied effects at all — zero payoff fuel by construction.
     enemy.effects = clean ? [] : [
         { effectId: 'debuff_poison', remainingDuration: 4, intensity: 3, appliedAt: 0, tier: 2 },
-        { effectId: 'debuff_bleed', remainingDuration: 3, intensity: 3, appliedAt: 0, tier: 2 },
+        { effectId: 'debuff_creeping_doom', remainingDuration: 3, intensity: 3, appliedAt: 0, tier: 2 },
         { effectId: 'debuff_mark', remainingDuration: 2, intensity: 3, appliedAt: 0, tier: 1 },
     ];
 

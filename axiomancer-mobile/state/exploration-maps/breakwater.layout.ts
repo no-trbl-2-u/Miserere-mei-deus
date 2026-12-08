@@ -13,8 +13,7 @@ import type { MapLayout, MapSheet } from './types';
  * even at the camera's 0.6 zoom floor it spans 1440px — wider than a desktop
  * chart, not only a phone's. A smaller scale lets a desktop opening fit show
  * the plate's edge and black beyond it. The plate
- * reads near full strength and the procedural chart texture is off: invented
- * contour hills over drawn terrain would contradict it.
+ * reads near full strength: it is the map.
  *
  * The engine graph (`Continents/Coastal-Village/breakwater-chapter.ts`) is T's
  * Chapter 1 map: 43 nodes branching out from the windmill to the sea keep in
@@ -32,7 +31,6 @@ const sheet: MapSheet = {
     backdrop: ACT1_PLATES.coast,
     fadedBackdrop: ACT1_FADED_PLATES.coast,
     plateOpacity: 0.85,
-    chartTexture: false,
 };
 
 /** Node id → the mark it sits on. Every coast mark appears exactly once. */

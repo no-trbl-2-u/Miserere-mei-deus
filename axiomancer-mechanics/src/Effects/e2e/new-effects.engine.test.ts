@@ -5,7 +5,6 @@ import type { Effect, EffectPayload } from '../types';
 
 const V3_DEBUFF_IDS = [
     'debuff_poison',
-    'debuff_bleed',
     'debuff_mark',
     'debuff_quarter',
 ];
@@ -67,13 +66,6 @@ describe('v3 card vocabulary — pinned payload numbers (spec 32 §3)', () => {
         expect(poison.payload.damageOverTime?.damagePerRound).toBe(2);
         expect(poison.payload.dotModifiers?.escalatesPerTurn).toBe(true);
         expect(poison.payload.dotModifiers?.rampFactor).toBe(0.5);
-    });
-
-    it('debuff_bleed is the front-loaded DoT (dpr 3, dur 3, decays per tick)', () => {
-        const bleed = lookupEffect('debuff_bleed')!;
-        expect(bleed.duration).toBe(3);
-        expect(bleed.payload.damageOverTime?.damagePerRound).toBe(3);
-        expect(bleed.payload.dotModifiers?.decaysPerTick).toBe(true);
     });
 
     it('debuff_mark amplifies every DoT tick by +1 per stack', () => {

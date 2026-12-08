@@ -89,7 +89,7 @@ export interface CombatManaDie {
  * effect-kind a card applies and its hand icon.
  */
 export type CombatVerbClass =
-    | 'direct-dot'        // applies DoT debuffs (Poison, Bleed) → erodes HP
+    | 'direct-dot'        // applies DoT debuffs (Poison) → erodes HP
     | 'direct-control'    // hinders the enemy's turn
     | 'stat-debuff'       // applies exposure debuffs (MARK / QUARTER) → soft control
     | 'buff-self'         // buffs the player / engine verbs → utility
@@ -463,7 +463,7 @@ export interface CombatAttributionRow {
     cardId: string;
     name: string;
     /** ACTUAL DoT damage the enemy took from ticks of THIS card's effects, summed
-     *  from emitted `dot-tick` events at summary time (a poison/bleed can sit
+     *  from emitted `dot-tick` events at summary time (a poison can sit
      *  for its whole duration and never tick). */
     dotDamage: number;
     /** Total DIRECT HP damage this card dealt the enemy now (strikes + payoff
@@ -488,7 +488,7 @@ export interface CombatSummary {
     bestCard: string;
     /** Why a lost fight was lost; present only on a `defeat`. Read from the final state, never stored. */
     defeatCause?: DefeatCause;
-    /** The logged size of the hit that felled the foe (see `fellingDamageOf`); present only on a won fight that had such a hit. Read from the log. */
+    /** The amount the event that felled the foe logged (see `fellingDamageOf`; some sources log overkill, others only what landed); present only on a won fight that had such a hit. Read from the log. */
     fellingDamage?: number;
 }
 
@@ -588,7 +588,6 @@ export type CombatEvent =
     | { kind: 'card-unexiled'; cardId: string }
     // ── Card-mechanic events ─────────────────────────────────────────────────
     | { kind: 'barrier-absorbed'; amount: number }
-    | { kind: 'riposte-fired'; amount: number }
     // ── Dice-layer events ────────────────────────────────────────────────────
     | { kind: 'die-banked'; dieId: string; color: CombatDieColor; pips: number }
     | { kind: 'die-ripened'; dieId: string; pips: number }
@@ -689,10 +688,6 @@ export interface CombatEncounterState {
      *  carries across phases. Optional for back-compat with state literals
      *  (treated as 0 when absent). */
     barrier?: number;
-    /** RIPOSTE — a one-shot parry armed by a Briar Riposte card: reduces the
-     *  enemy's next telegraphed hit by `reduce` and counters for `damage`. Cleared
-     *  each phase (like guard). Optional for back-compat with state literals. */
-    riposte?: { damage: number; reduce: number };
     /**
      * The RESERVE: banked dice (max
      * `RESERVE_MAX`), each ripening +1 pip per threat phase survived. A bottom
@@ -753,8 +748,8 @@ export interface CombatEncounterState {
      *  turn in `startTurn`. Optional for back-compat (absent = 0). */
     scrapsThisTurn?: number;
     /** The REAL DoT damage the enemy has taken from
-     *  event-triggered ticks so far THIS round (poison `card-played`, bleed
-     *  `damage-instance`). Folded in `withLog` at every
+     *  event-triggered ticks so far THIS round (poison `card-played`,
+     *  a `damage-instance` DoT). Folded in `withLog` at every
      *  enemy `dot-tick` emission, reset each turn in `startTurn`, and consumed
      *  by `suppurating-curse` in `processBetweenPhases` (which adds the
      *  round-clock ticks on top) so the curse can double the round's true DoT
@@ -762,7 +757,7 @@ export interface CombatEncounterState {
      *  back-compat with state literals (treated as 0 when absent). */
     enemyDotDamageThisRound?: number;
     /** The prior threat's damage was FULLY prevented (every
-     *  budgeted hit soaked to 0 by riposte/guard/barrier). Persists until the
+     *  budgeted hit soaked to 0 by guard/barrier). Persists until the
      *  next threat resolves (`prior-threat-fully-blocked` branch fuel). */
     lastThreatFullyBlocked?: boolean;
     threatPhases: CombatThreatPhase[];     // enemy's authored / generated threat sequence

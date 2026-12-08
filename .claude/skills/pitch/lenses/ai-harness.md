@@ -38,7 +38,7 @@ pipelines, prompts and MCP tooling.
 - Cost estimate per run, stated as a range, and the cap it must sit
   under (the repo's job budget or tick cap where one exists).
 - The guard check: which existing tests or rulesets constrain the seam
-  (for Miserere: the loop dispatch guard, the PR cap, the verify gate).
+  (for Miserere: the loop dispatch guard, the verify gate).
 
 ## Prior art sources
 1. The repo's own history: lessons files, ADRs, decision logs, prior

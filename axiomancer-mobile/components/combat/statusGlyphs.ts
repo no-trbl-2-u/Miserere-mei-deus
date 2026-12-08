@@ -64,7 +64,6 @@ const EFFECT_GLYPHS: Record<string, string> = {
     // Only ids the effects library defines.
     // ── DoT ──
     debuff_poison: '☠',
-    debuff_bleed: '🩸',
     debuff_creeping_doom: '🕸',
     // ── Control ──
     debuff_petrify: '🗿',

@@ -2,7 +2,7 @@
 // scripts/plan/retro-report.mjs: how the Retro went on each chunk close, counted from git (spec 203, RT1d).
 //
 // Settle deletes a pending file, so a close's `retro:` lives only in the commit that added it. This walks the commits of
-// a ref since a date, reads every `plan/pending/*.md` they added and counts the chunk closes by outcome: clean, a lesson,
+// a ref since a date, reads every `plan/pending/*.md` they added, as its newest version, and counts the chunk closes by outcome: clean, a lesson,
 // a footgun, a needs-t, or no `retro:` at all. It also prints the settled close lines `plan/ARCHIVE.md` gained and the
 // `lessons: retro` commits in the window, the two numbers the AUDIT row "Closing ticks skip the Retro" started from.
 //
@@ -45,17 +45,25 @@ const git = (root, args) => execFileSync('git', args, { cwd: root, encoding: 'ut
 
 /** Everything the report counts, read from `ref` since `since` (YYYY-MM-DD) in the repo at `root`. */
 export function retroReport({ root, since, ref = 'origin/main' }) {
-  const log = git(root, ['log', ref, `--since=${since}`, '--diff-filter=A', '--name-only', '--format=%x00%H', '--', 'plan/pending/'])
+  const files = (filter) => {
+    const log = git(root, ['log', ref, `--since=${since}`, `--diff-filter=${filter}`, '--name-only', '--format=%x00%H', '--', 'plan/pending/'])
+    const out = []
+    for (const block of log.split('\0').slice(1)) {
+      const [sha, ...names] = block.split('\n').filter(Boolean)
+      for (const f of names) if (/^plan\/pending\/[^/]+\.md$/.test(f) && !f.endsWith('/README.md')) out.push([sha, f])
+    }
+    return out
+  }
+  // A close counts once, as its newest version: a `retro:` line a later commit on the branch added still reads.
+  const added = new Set(files('A').map(([, f]) => f))
+  const newest = new Map()
+  for (const [sha, f] of files('AM')) if (added.has(f) && !newest.has(f)) newest.set(f, sha)
   const texts = []
-  for (const block of log.split('\0').slice(1)) {
-    const [sha, ...files] = block.split('\n').filter(Boolean)
-    for (const f of files) {
-      if (!/^plan\/pending\/[^/]+\.md$/.test(f) || f.endsWith('/README.md')) continue
-      try {
-        texts.push(git(root, ['show', `${sha}:${f}`]))
-      } catch {
-        // a file the commit added and a later path rename lost is not countable
-      }
+  for (const [f, sha] of newest) {
+    try {
+      texts.push(git(root, ['show', `${sha}:${f}`]))
+    } catch {
+      // a file the commit added and a later path rename lost is not countable
     }
   }
   const archive = git(root, ['log', ref, `--since=${since}`, '-p', '--format=', '--', 'plan/ARCHIVE.md'])

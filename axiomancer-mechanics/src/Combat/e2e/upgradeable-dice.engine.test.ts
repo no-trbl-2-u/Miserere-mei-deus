@@ -48,7 +48,7 @@ registerSandboxCards([
         id: 'ud-body-dot', name: 'UD Body DoT',
         color: 'body', description: 'body fixture', tier: 1,
         targetType: 'enemy', rank: 1, cardType: 'spell',
-        combatEffects: [{ effectId: 'debuff_bleed', appliedTo: 'opponent', intensity: 1, duration: 2 }],
+        combatEffects: [{ effectId: 'debuff_poison', appliedTo: 'opponent', intensity: 1, duration: 2 }],
     },
     {
         id: 'ud-mind-dot', name: 'UD Mind DoT',

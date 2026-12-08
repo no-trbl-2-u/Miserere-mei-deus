@@ -15,10 +15,6 @@
 > Pass narrative through the eleventh pass (2026-09-24) and resolved rows
 > moved verbatim to `archive-pre-revamp:plan/archive/AUDIT_2026.md` (TRIM THE FAT T4, 2026-09-25).
 
-### [x] [loop-call] 2026-10-28 — the cache's TAKE THE GOODS reveals its rolled goods (CRITIQUE pass 108, issue #1041) — RATIFIED via /oversight 2026-10-31
-- call: show the goods before the pick rather than rewrite the copy to say "sight unseen". RW1b (A8) treated a blind TAKE A CARD as a defect (CRITIQUE RC2 item 11) and left TAKE THE GOODS untouched without ruling it hidden; the goods are rolled at session creation, so the reveal is presentation only and makes the one-way pick symmetric.
-- reversible by T: drop the offer's `goods` chips in `cache.engine.ts` and the copy can say the box is blind.
-
 ### [x] [loop-call] 2026-11-25 — the R11 watch is over: final counts, 2026-10-31 to 2026-11-25 — CLOSED via /oversight 2026-11-25
 - call: T chose "measure, then remove". `skills/oversight.md` §3 item 10 and §5 "Standing question R11" are deleted (due 2026-11-11), with their row in `docs/nexus-deviations.md`. This row keeps the window's result.
 - ticks that picked nothing: 1 of 35 `/march` ticks in `npm run telemetry -- --since 2026-10-31`. The `march` workflow is active on its 2-hourly cron (run 1085 on 2026-11-25), so telemetry may not hold every cloud tick.
@@ -58,119 +54,186 @@
 
 ## Pending
 
-### [ ] [finding] `combat.attribution.ts:162`: The new doc says a tick logs the whole hit, overkill included, but ticks are logged clamped to the… (PR #1880 review, 2026-12-07)
+### [ ] [tests] `card-round.test.mjs:131`: Both new cases pass at the merge base (`could-not-fail`), as expected for a test-only PR over… (PR #1897 review, 2026-12-08)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1897 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1897#issuecomment-7506073984). `scripts/skill-tune/card-round.test.mjs:131`: [tests] Both new cases pass at the merge base (`could-not-fail`), as expected for a test-only PR over existing `main()`. The no-file assertion is weak if today's tuning file already exists.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [x] [finding] `card-round.mjs:118`: parseDraft sets `why: ""`, so the judge sees a blank "Why:" on the draft only and can tell it from… (PR #1890 review, 2026-12-07)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.mjs:118`: [a1:logic][control] parseDraft sets `why: ""`, so the judge sees a blank "Why:" on the draft only and can tell it from the kept card; this biases keptWins and the before/after scores once the judge is measurable.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `card-round.mjs:146`: keptWins judges a 2-card order with no worked examples, not the judge the 50% floor certified; also… (PR #1890 review, 2026-12-07)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.mjs:146`: [control][a1:logic] keptWins judges a 2-card order with no worked examples, not the judge the 50% floor certified; also an unparseable reply (-1) counts as "draft not beaten" and inflates scores.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [x] [tests] `card-round.test.mjs:63`: The only measurable-path test covers the keep case; no test rejects a candidate that does not… (PR #1890 review, 2026-12-07) (shipped on `loop/iterate-card-round-test`, a tie is rejected)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.test.mjs:63`: [tests] The only measurable-path test covers the keep case; no test rejects a candidate that does not strictly beat the baseline or checks the held-out split.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [x] [tests] `card-round.test.mjs:52`: `main()` and the CLI wiring (judge report read, floor, `dry` branch, proposal write) are untested. (PR #1890 review, 2026-12-07) (shipped on `loop/iterate-card-round-main`: the dry branch and arg checks are pinned; the live write path stays unpinned, it calls the model)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.test.mjs:52`: [tests] `main()` and the CLI wiring (judge report read, floor, `dry` branch, proposal write) are untested.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [x] [tests] `retro-report.test.mjs:64`: could-not-fail: the retro-report fix is already on main (19206fedd) and this diff does not touch… (PR #1878 review, 2026-12-07) (shipped 19206fedd, #1883)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1878 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1878#issuecomment-7482549160). `scripts/plan/retro-report.test.mjs:64`: [tests] could-not-fail: the retro-report fix is already on main (19206fedd) and this diff does not touch `retro-report.mjs`, so the test is a regression pin and PR body Finding 1 credits this PR with a fix main already has
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `status-depth.engine.test.ts:40`: The positive `evaluateInteractions` test (poison + bleed gives amplify_damage 1.5x) was deleted. (PR #1861 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1861 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1861#issuecomment-7464030954). `axiomancer-mechanics/src/Effects/e2e/status-depth.engine.test.ts:40`: [tests] The positive `evaluateInteractions` test (poison + bleed gives amplify_damage 1.5x) was deleted. The registry is now empty, so the "Registry integrity" tests pass vacuously and nothing fails if the interaction machinery breaks on a non-empty registry.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `status-depth-selectors.engine.test.ts:108`: Only the empty case is pinned; `getActiveDotAmplifications` and the combo path stay but no test… (PR #1861 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1861 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1861#issuecomment-7464030954). `axiomancer-mechanics/src/Combat/e2e/status-depth-selectors.engine.test.ts:108`: [tests] Only the empty case is pinned; `getActiveDotAmplifications` and the combo path stay but no test drives a live combo.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PIERCE"`: The line names no test or script that asserts the engine kind, flag or state is gone; only the… (PR #1861 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1861 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1861#issuecomment-7464030954). `PR body:Acceptance "Engine faces RIPOSTE/FORETELL/PIERCE"`: [tests] The line names no test or script that asserts the engine kind, flag or state is gone; only the glossary half is backed (`keywords.test.ts`). The "no `debuff_bleed`" line is likewise unbacked, and `debuff_bleed` strings remain in `hazard-pattern-combat.engine.test.ts:166` and `tooltip.engine.test.ts:200`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [x] [finding] `combat.attribution.ts:162`: The new doc says a tick logs the whole hit, overkill included, but ticks are logged clamped to the… (PR #1880 review, 2026-12-07)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1880 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1880#issuecomment-7471241021). `axiomancer-mechanics/src/Combat/combat.attribution.ts:162`: [a1:logic] The new doc says a tick logs the whole hit, overkill included, but ticks are logged clamped to the HP that left the bar (`effects.ts` processDamageOverTime, and the storm and elemental ticks in `combat.card-program.ts`). The `CombatSummary.fellingDamage` doc points here and inherits it.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [process] `TooltipProvider.tsx:249`: The scrim is last in the JSX but has `zIndex: -1`; React Native reorders z-indexed siblings on iOS… (PR #1879 review, 2026-12-07)
+### [x] [process] `TooltipProvider.tsx:249`: The scrim is last in the JSX but has `zIndex: -1`; React Native reorders z-indexed siblings on iOS… (PR #1879 review, 2026-12-07)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1879 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1879#issuecomment-7470737574). `axiomancer-mobile/components/tooltip/TooltipProvider.tsx:249`: [control] The scrim is last in the JSX but has `zIndex: -1`; React Native reorders z-indexed siblings on iOS and Android, so a screen reader may still reach Dismiss first. The new test checks only JSX order and `zIndex < 0`. Plausible, not run on a device.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- resolved: 2026-12-07, not reproduced on `main` (fixed by 19ecedb6f and 025881382: the scrim sits first in the JSX, the gloss label joins each section title, `fellingDamageOf` reads `riposte-fired`)
 
-### [ ] [process] `retro-report.mjs:57`: The report reads each pending close from the commit that first added it, so a `retro:` line added… (PR #1870 review, 2026-12-07)
+### [x] [process] `retro-report.mjs:57`: The report reads each pending close from the commit that first added it, so a `retro:` line added… (PR #1870 review, 2026-12-07)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1870 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1870#issuecomment-7468359752). `scripts/plan/retro-report.mjs:57`: [control] The report reads each pending close from the commit that first added it, so a `retro:` line added in a later commit on the branch is never seen and the close still counts as having none; the count may never reach 0.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `retro-local.test.mjs:139`: No test shows plan-check fails a late close with no `retro:`; `runCheck` is only run on the clean… (PR #1870 review, 2026-12-07)
+### [x] [tests] `retro-local.test.mjs:139`: No test shows plan-check fails a late close with no `retro:`; `runCheck` is only run on the clean… (PR #1870 review, 2026-12-07) (shipped: runCheck on a scratch repo with a late close, tested)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1870 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1870#issuecomment-7468359752). `scripts/plan/retro-local.test.mjs:139`: [tests] No test shows plan-check fails a late close with no `retro:`; `runCheck` is only run on the clean tree, so removing the `view.problems` wiring would still pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `combat.attribution.ts:166`: `fellingDamageOf` skips `riposte-fired`, which can fell the foe; the walk then returns an older hit… (PR #1874 review, 2026-12-07)
+### [x] [finding] `combat.attribution.ts:166`: `fellingDamageOf` skips `riposte-fired`, which can fell the foe; the walk then returns an older hit… (PR #1874 review, 2026-12-07)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1874 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1874#issuecomment-7469535015). `axiomancer-mechanics/src/Combat/combat.attribution.ts:166`: [a5:logic][a5:seams][control] `fellingDamageOf` skips `riposte-fired`, which can fell the foe; the walk then returns an older hit or null and `victoryLineFor` plays the wrong tier (ironic on null).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- resolved: 2026-12-07, not reproduced on `main` (fixed by 19ecedb6f and 025881382: the scrim sits first in the JSX, the gloss label joins each section title, `fellingDamageOf` reads `riposte-fired`)
 
-### [ ] [tests] `playtest-guides.test.mjs:371`: The changed test is `could-not-fail`: it only builds an orphan fixture and passes at the merge base. (PR #1874 review, 2026-12-07)
+### [x] [tests] `playtest-guides.test.mjs:371`: The changed test is `could-not-fail`: it only builds an orphan fixture and passes at the merge base. (PR #1874 review, 2026-12-07) (shipped 19ecedb6f, #1879: a test that fails on the old guides)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1874 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1874#issuecomment-7469535015). `scripts/playtest-guides.test.mjs:371`: [tests] The changed test is `could-not-fail`: it only builds an orphan fixture and passes at the merge base.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `CombatRewardsOverlay.test.tsx:243`: The "two plate buttons" test passes on the merge base (could-not-fail): the plate labels already… (PR #1871 review, 2026-12-07)
+### [x] [tests] `CombatRewardsOverlay.test.tsx:243`: The "two plate buttons" test passes on the merge base (could-not-fail): the plate labels already… (PR #1871 review, 2026-12-07) (obsolete: a regression pin for behaviour main already had; the finding is about the PR's evidence, nothing in the tree to fix)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1871 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1871#issuecomment-7468623744). `axiomancer-mobile/components/combat/encounter/__tests__/CombatRewardsOverlay.test.tsx:243`: [tests] The "two plate buttons" test passes on the merge base (could-not-fail): the plate labels already existed and only the test changed. It is the only test the "Plate buttons" acceptance line names. It is a regression guard, not a test of this change.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `TooltipProvider.tsx:242`: Backdrop keeps `accessible={false}` while gaining a button role and `Dismiss` label, so it is not a… (PR #1868 review, 2026-12-07)
+### [x] [finding] `TooltipProvider.tsx:242`: Backdrop keeps `accessible={false}` while gaining a button role and `Dismiss` label, so it is not a… (PR #1868 review, 2026-12-07)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1868 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1868#issuecomment-7467949462). `axiomancer-mobile/components/tooltip/TooltipProvider.tsx:242`: [a1:logic] Backdrop keeps `accessible={false}` while gaining a button role and `Dismiss` label, so it is not a focus stop and the label is never read; the test only reads props.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- resolved: 2026-12-07, not reproduced on `main` (fixed by 19ecedb6f and 025881382: the scrim sits first in the JSX, the gloss label joins each section title, `fellingDamageOf` reads `riposte-fired`)
 
-### [ ] [finding] `CombatEncounterPanel.tsx:1187`: Gloss scrim label joins `def`/`more` but drops `s.title`, which the plaque prints for every section… (PR #1868 review, 2026-12-07)
+### [x] [finding] `CombatEncounterPanel.tsx:1187`: Gloss scrim label joins `def`/`more` but drops `s.title`, which the plaque prints for every section… (PR #1868 review, 2026-12-07)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1868 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1868#issuecomment-7467949462). `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:1187`: [a4:logic][a4:seams] Gloss scrim label joins `def`/`more` but drops `s.title`, which the plaque prints for every section after the first; the second and later terms are read unnamed.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- resolved: 2026-12-07, not reproduced on `main` (fixed by 19ecedb6f and 025881382: the scrim sits first in the JSX, the gloss label joins each section title, `fellingDamageOf` reads `riposte-fired`)
 
-### [ ] [tests] `CombatRewardsOverlay.test.tsx:233`: "the two plate buttons are buttons that carry a name" passes at the merge base (could-not-fail); PR… (PR #1868 review, 2026-12-07)
+### [x] [tests] `CombatRewardsOverlay.test.tsx:233`: "the two plate buttons are buttons that carry a name" passes at the merge base (could-not-fail); PR… (PR #1868 review, 2026-12-07) (obsolete: a regression pin for behaviour main already had; the finding is about the PR's evidence, nothing in the tree to fix)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1868 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1868#issuecomment-7467949462). `axiomancer-mobile/components/combat/encounter/__tests__/CombatRewardsOverlay.test.tsx:233`: [tests] "the two plate buttons are buttons that carry a name" passes at the merge base (could-not-fail); PR body A2 names this file.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [debt] `march.lanes.md:116`: The text says `/digest`'s gate treats an open `loop/digest-*` PR as not due, but `skills/digest.md`… (PR #1867 review, 2026-12-06)
+### [x] [debt] `march.lanes.md:116`: The text says `/digest`'s gate treats an open `loop/digest-*` PR as not due, but `skills/digest.md`… (PR #1867 review, 2026-12-06) (shipped c5e8eb985, #1869)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1867 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1867#issuecomment-7467448866). `skills/march.lanes.md:116`: [a1:seams][control] The text says `/digest`'s gate treats an open `loop/digest-*` PR as not due, but `skills/digest.md` never calls `inflight` and no digest gate is added; an open digest PR from last night lets tonight's tick open a second one on a new date slug.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `loop-pr.test.mjs:666`: The `inflight <verb>` CLI mode (exit 0/1/64) and the new `cap` "outside the cap" output are never… (PR #1867 review, 2026-12-06)
+### [x] [tests] `loop-pr.test.mjs:666`: The `inflight <verb>` CLI mode (exit 0/1/64) and the new `cap` "outside the cap" output are never… (PR #1867 review, 2026-12-06) (shipped c5e8eb985, #1869; the cap output is gone)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1867 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1867#issuecomment-7467448866). `scripts/loop-pr.test.mjs:666`: [tests] The `inflight <verb>` CLI mode (exit 0/1/64) and the new `cap` "outside the cap" output are never executed; only `inFlight()` and skill prose are tested.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `reports.test.ts:257`: A3 test and the NULL-fixture test (line 312) are `could-not-fail` under parent-tests: the PR… (PR #1860 review, 2026-12-06)
+### [x] [tests] `reports.test.ts:257`: A3 test and the NULL-fixture test (line 312) are `could-not-fail` under parent-tests: the PR… (PR #1860 review, 2026-12-06) (obsolete: the PR changed no product code, so its tests are regression pins by design; nothing in the tree to fix)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1860 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1860#issuecomment-7463304778). `backend/test/reports.test.ts:257`: [tests] A3 test and the NULL-fixture test (line 312) are `could-not-fail` under parent-tests: the PR changes no product code, so they pass at the merge base. The mutation runs in the PR body are the only evidence they can fail.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `equipment-loadout.engine.test.ts:73`: Could-not-fail: passes on the merge base (parent-tests), since the `replaceIndex` removal already… (PR #1853 review, 2026-12-06)
+### [x] [finding] `equipment-loadout.engine.test.ts:73`: Could-not-fail: passes on the merge base (parent-tests), since the `replaceIndex` removal already… (PR #1853 review, 2026-12-06) (obsolete: a regression pin for the already-shipped replaceIndex removal; nothing in the tree to fix)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1853 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1853#issuecomment-7462981654). `axiomancer-mechanics/src/Character/e2e/equipment-loadout.engine.test.ts:73`: Could-not-fail: passes on the merge base (parent-tests), since the `replaceIndex` removal already shipped; a regression pin, no `[x]` acceptance line depends on it alone.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `item-grant.engine.test.ts:253`: Could-not-fail: same, the alias test passes on the merge base; it only guards a future… (PR #1853 review, 2026-12-06)
+### [x] [finding] `item-grant.engine.test.ts:253`: Could-not-fail: same, the alias test passes on the merge base; it only guards a future… (PR #1853 review, 2026-12-06) (obsolete: a regression pin for the already-shipped replaceIndex removal; nothing in the tree to fix)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1853 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1853#issuecomment-7462981654). `axiomancer-mechanics/src/Items/e2e/item-grant.engine.test.ts:253`: Could-not-fail: same, the alias test passes on the merge base; it only guards a future re-acceptance of `replaceIndex`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `item-reward.engine.test.ts:259`: Could-not-fail: the position offer -> VM -> commit test passes on the merge base; it only guards a… (PR #1853 review, 2026-12-06)
+### [x] [finding] `item-reward.engine.test.ts:259`: Could-not-fail: the position offer -> VM -> commit test passes on the merge base; it only guards a… (PR #1853 review, 2026-12-06) (obsolete: a regression pin for already-shipped threading; nothing in the tree to fix)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1853 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1853#issuecomment-7462981654). `axiomancer-mobile/state/e2e/item-reward.engine.test.ts:259`: Could-not-fail: the position offer -> VM -> commit test passes on the merge base; it only guards a later break of the threading.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `tooltip.engine.test.ts:199`: Could-not-fail: the accent test passes on the merge base, since `accentForEffect` already derives… (PR #1853 review, 2026-12-06)
+### [x] [finding] `tooltip.engine.test.ts:199`: Could-not-fail: the accent test passes on the merge base, since `accentForEffect` already derives… (PR #1853 review, 2026-12-06) (obsolete: a regression pin, accentForEffect already derived from the DoT accent; nothing in the tree to fix)
 - category: finding
 - impact: 5
 - ease: 5
@@ -219,7 +282,7 @@
 - detail: MED from the `pass` verdict on #1819 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1819#issuecomment-7432313769). `axiomancer-mobile/state/presenters/__tests__/tooltip.engine.test.ts:318`: [tests] Passes on the parent; nothing asserts the accent `accentForEffect` derives from `damageOverTime.accent`, so a missed rename would fall back to neutral unnoticed.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [process] `actions.ts:1687`: On the quest-node path `pendingArrival` is already cleared when the save runs, so the slot records… (PR #1814 review, 2026-12-04)
+### [x] [process] `actions.ts:1687`: On the quest-node path `pendingArrival` is already cleared when the save runs, so the slot records… (PR #1814 review, 2026-12-04) (shipped 4a34a87ad, #1863: pendingArrival is restored before the save)
 - category: process
 - impact: 5
 - ease: 5
@@ -496,11 +559,12 @@
 - ease: 7
 - source: Phase CS1 (`card-rules.engine.test.ts`, rule `carrier-rule`); pinned in `card-rules.exemptions.json`.
 - detail: one item per pinned word:
-  - [ ] BLEED: an atlas row with no carrier (B4 F1). T ruled it retired (ballot §8, Residue 3); the pin goes when that fix lands.
+  - [x] BLEED: an atlas row with no carrier (B4 F1). T ruled it retired (ballot §8, Residue 3); the pin goes when that fix lands. Closed 2026-12-06: the effect, atlas row, mobile gloss and glyph, and pin are deleted.
   - [ ] WAIVE: 1 card (E-04c), the admission bar needs 2 cards or 2 enemies.
-  - [ ] BOON: 0 cards; carried only by the dice (every die's special face).
-  - [ ] HONE: 0 cards; carried only by the anvil.
-  - [ ] TEMPER: 0 cards; carried only by the anvil.
+  - [x] BOON: 0 cards; carried only by the dice (every die's special face). Closed 2026-12-06: reclassified to a Rule keyword; pin removed.
+  - [x] HONE: 0 cards; carried only by the anvil. Closed 2026-12-06: reclassified to a Rule keyword; pin removed.
+  - [x] TEMPER: 0 cards; carried only by the anvil. Closed 2026-12-06: reclassified to a Rule keyword; pin removed.
+- 2026-12-06: T keeps WAIVE (one carrier, E-04c); discussing why it is used once.
 - next: T's next card session (D37). BOON, HONE and TEMPER fail the bar because the atlas files them as Card keywords (the dice section) while no card prints them: T either moves them to Rule keywords or adds them to the bar's system exemptions (CONVICTION, RESERVE, WILD, PIP today). WAIVE needs a second carrier or a cut. Re-seed after.
 
 ### [x] [tests] `cutscene` is the one nondeterministic `verify:visual` route in CI: 4 of 30 runs (2026-11-23) — closed 2026-12-06
@@ -544,7 +608,7 @@
   a tiled image or drop it; extend the raster test to the fallback sheet.
 - plotted: FS1a (199.1) in spec 199 (2026-12-06, T triage)
 
-### [debt] Engine faces still print RIPOSTE / FORETELL / PIERCE words that have no gloss (2026-09-28)
+### [x] [debt] Engine faces still print RIPOSTE / FORETELL / PIERCE words that have no gloss (2026-09-28) — closed 2026-12-06
 - category: debt
 - impact: 2
 - ease: 5
@@ -558,6 +622,7 @@
   undefined word.
 - next (guided card session): treat as part of re-admitting the keyword;
   no loop action while no card carries it.
+- closed 2026-12-06 (T: delete the dead kinds): the `foretell` kind, `deal.pierce` flag and the mobile face paths for them were already gone on main; this closes the last of them, the `riposte` state, its `riposte-fired` event and the mobile float and log line for it, with the tests that only pinned them.
 
 ### [gap] The rest of Act 1 has no people either: the Charcoal Wood, the Beacon Crags, the Lantern Deep [parked: R11 — via /oversight 2026-09-28]
 - parked: people, story and art are content (D58). T parked this legacy
@@ -685,7 +750,7 @@
 
 ### [debt] T2b dice-flag collapse — live content the OFF path was carrying (2026-09-25)
 - **Context:** D7 deleted the Upgradeable-Dice OFF path (stance draft, hidden read, STAKE, v1 wheel, fate-X powering). The shipped model already ignored all of these; the items below were already inert in players' builds and are now visibly so.
-- **Fate cards — RESOLVED (adjust-cards pass 20, 2026-09-26):** `the-note-falls-due`, `miserere`, `dead-pledge` folded `fate` -> off-colour `dieBonus` (recoil moved into the rider). Still open: the `fate` field has zero carriers but remains in `types.ts`, `cards.pricing.ts`, `combat.cards.ts`, `card-upgrades.ts`, `combat.card-complexity.ts`, `card-keywords.ts` and the tests. Deleting it is a small cross-surface cleanup. Also `it-gets-up-again` (`float_x_die`) is priced at 4.5 but almost always pays only its +1 Conviction fallback; that is an owner call alongside the `reroll_spent` item below.
+- **Fate cards — RESOLVED (adjust-cards pass 20, 2026-09-26):** `the-note-falls-due`, `miserere`, `dead-pledge` folded `fate` -> off-colour `dieBonus` (recoil moved into the rider). The `fate` field itself is RESOLVED 2026-12-06: it is gone from `types.ts`, `cards.pricing.ts`, `combat.cards.ts`, `card-upgrades.ts`, `combat.card-complexity.ts`, `card-keywords.ts` and the tests (not reproduced on main). Also `it-gets-up-again` (`float_x_die`) is priced at 4.5 but almost always pays only its +1 Conviction fallback; that is an owner call alongside the `reroll_spent` item below.
 - **Advantage buffs:** `buff_haste`, `buff_accuracy_up`, `buff_critical_damage_up` and kin grant advantage through the deleted read, so they do nothing in combat. Retire or re-hook (`/adjust-keywords`).
 - **`reroll_spent` relic mechanic** still rerolls from the legacy face bag (`rerollSpentDice`/`COMBAT_DIE_FACES`), so it can mint X or faceless dice. `float_x_die` always pays +1◆ now.
 - **Sim:** the `blind` policy now plays identically to `greedy` (kept so the matrix keeps its column); retire or redefine it at the next `/combat-playtest`.
@@ -716,7 +781,7 @@
 - plotted: RT1a, RT1b, RT1c, RT1d in spec 203 (2026-12-06, T triage)
 - 2026-12-06 baseline (`node scripts/plan/retro-report.mjs --since 2026-11-06`, `origin/main`): 192 settled close lines added to `plan/ARCHIVE.md`, 2 `lessons: retro` commits, 136 pending closes added, 0 carrying a `retro:` line. Box left open: a later `/iterate` ticks it once the report over a fortnight after `retroFrom` shows no close without a `retro:`.
 
-### [ ] [finding] Five reachable routes have no play path from a fresh save, only shell-gate edges (FM1d drive, 2026-10-21)
+### [x] [finding] Five reachable routes have no play path from a fresh save, only shell-gate edges (FM1d drive, 2026-10-21) (shipped 587e753d and f229f05f, #1865: the map marks each route played with the reason, the drive report names the seam-only ones)
 - category: finding
 - impact: 4
 - ease: 5
@@ -2870,474 +2935,3 @@ present. Row stays open until that session runs.
 - next: `/oversight` ratifies or reverses. Alternatives: per-CPU budget sets
   (seed each CPU once), or keep budgets everywhere and raise the headroom to
   cover the slower runner.
-
-### [x] [content] The title screen still shows the painted "AxiomanceR" wordmark after the Phase 67 rename — CLOSED 2026-10-11 (T, attended)
-- category: content
-- impact: 6
-- ease: 2
-- detail: filed 2026-08-27 by Phase 67. The rename to "Miserere Mei, Deus"
-  shipped everywhere it could reach as a string — store/web metadata, CLI
-  banners, published site chrome, the doc set. The one surface it cannot
-  reach is the one a player actually sees first: the title screen's wordmark
-  is painted into `axiomancer-mobile/assets/images/title-embark.jpg`
-  (1024x1024 key art, wordmark near the top edge), and
-  `components/TitleScreen.tsx` renders that image with `contentFit="contain"`
-  specifically so the painted "A" and "R" are not cropped. There is no text
-  node to rename. Net effect today: the browser tab and store listing say
-  "Miserere Mei, Deus" while the first screen says "AxiomanceR".
-- next: new key art carrying the new wordmark, through the art pipeline
-  (build-plan Phases 71 / 73). A text-overlay stopgap is NOT the fix — it
-  would double the wordmark against the painted one. Until then this is a
-  known, deliberate inconsistency, not drift.
-- resolution: T asked for both fixes in an attended session. The splash now
-  reads "Miserere Mei, Deus" in the game's own Pirata One. The AI key art is
-  retired from the title screen and every launcher icon. In its place is a
-  public-domain Doré plate (Purgatorio I, acquired through
-  `scripts/acquire-art.mjs` with its licence read from Commons) under a typeset
-  wordmark that the splash, the title screen and the main menu share
-  (`state/presenters/title.engine.ts`).
-
-### [x] combat — user crash on ACCEPTING post-combat card reward (unreproduced, PR #216) — CLOSED 2026-10-11 via /oversight (blind)
-- category: external-critique
-- impact: 9
-- ease: 6
-- next: body says "LIKELY THE SAME BUG — RESOLVED 2026-09-04 (verify
-  before closing)" (the rune-column/worklet fix may already cover it) —
-  get the owner's device log (SELF -> dev tools -> DIAGNOSTICS -> PREV
-  SESSION, domain ERROR) to confirm before closing; can't be shipped
-  blind on web alone.
-- evidence 2026-09-27 (post-purge playtest): `combat-round-e2e.mjs`
-  `MODE=live PRESET=sage` won four fights (seeds 16 and 8). Each run tapped
-  an offer, then CHOOSE THIS, then TAKE CARD, with no page error, and the
-  Deck tab showed the pick (10 → 11 cards). The web accept path is clean on
-  the grey pool; the device log is still the only way to close this.
-- resolution: T closed it blind via `/oversight` 2026-10-11 as covered by the 2026-09-04 rune-column/worklet fix, without the device log. The 2026-09-27 web runs accepted rewards cleanly. If the crash recurs on a device, file a fresh row with the DIAGNOSTICS PREV SESSION log.
-
-### [x] [loop-call] The level prints in arabic everywhere; roman numerals stay for chronicle counts only (2026-10-09) — RATIFIED 2026-10-11 via /oversight
-- category: divergence
-- impact: 2
-- ease: 9
-- detail: RC walk item 11 (`plan/CRITIQUE.md`) found the level printed two
-  ways: "LVL 4" on SELF, the combat pilgrim line, StatusCard and "XP TO LVL
-  N", but "level iv" on AscendStrip, LevelReadyStrip and LevelUpModal, whose
-  comments cited the design bundle's lowercase-roman numeral rule. The loop
-  chose arabic for the three level-up surfaces (commit 8c8b1701, issue #473):
-  the level is a number the player compares against "XP TO LVL N", four
-  surfaces and every accessibility label already print it in arabic, and
-  `state/presenters/roman.ts` stays the home for round and encounter-seal
-  counts.
-- next: `/oversight` ratifies or reverses. Reversing means making the SELF
-  medallion, "XP TO LVL N", the combat line and StatusCard roman instead.
-- resolution: T ratified the arabic level via `/oversight` 2026-10-11. Keep it; do not re-file.
-
-### [x] [tests] Root `npm test` is red on main: the comment guard false-positives on in-game "phase N of M" copy (digest, 2026-10-07) — CLOSED 2026-10-07 (6a41768c)
-- category: tests
-- impact: 7
-- ease: 8
-- detail: `scripts/check-comments.mjs`'s `phase-number` rule
-  (`/\b[Pp]hases? (?:R?\d|[A-Z]\d)/`) exists to catch comments narrating
-  build-plan history ("Phase R7c deleted..."). It also matches plain
-  digits, so the doc comment landed by `67fc1541` (phase ledger fix,
-  2026-10-07) — "so a narrow phone shows 'phase 1 of 5' as a row, never a
-  column" in `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:244`
-  — trips it: that "phase 1 of 5" is the combat screen's own on-screen
-  copy, not a reference to a build-plan phase. Root `npm test` (one of
-  the RC release gates, `plan/revamp/checkpoint.md` §"Gate") has been red
-  on main since that commit; neither `axiomancer-mechanics` nor
-  `axiomancer-mobile`'s own `verify` runs this root-level suite, so the
-  shipping PR's gate stayed green and nobody caught it before merge.
-- next: either reword the comment to avoid the literal phrase ("so a
-  narrow phone shows the ledger as a row, never a column" reads the
-  same without tripping the rule), or tighten the regex to require a
-  phase-id shape (`R\d`, a bare capital-letter+digit, or a digit
-  immediately after a capitalized "Phase") rather than any digit after
-  "phase"/"Phase". Re-run `npm test` after either fix; it should also run the fix against the regex's own test file (`scripts/check-comments.test.mjs`) to confirm no existing case breaks.
-- issue: #454
-- resolution: reworded the `railLedgerStacks` doc comment ("so a narrow phone still
-  reads the ledger as a row, never a column"); the guard's regex is unchanged
-  so it still catches real phase narration. Root `npm test` 224/224.
-
-### [x] [bug] Memoir chronicle reads the event buffer in the wrong order (R10c3, 2026-10-02) — CLOSED 2026-10-06 (09161ae7)
-- category: bug
-- impact: 5
-- ease: 8
-- detail: `state/store.ts` (~375) prepends each event to `_recentEvents`
-  (newest first), but `buildChronicle` in
-  `state/presenters/memoir.engine.ts` (~285) treats the buffer as
-  oldest-first and reverses it. The live chronicle shows the 12 oldest of
-  the 20 buffered events, oldest first, and the continent-change check walks
-  backwards in time. The tests pass only because their fixtures are
-  oldest-first. Found by the R10c3 comment sweep; the JSDoc now states the
-  mismatch.
-- next: drop the reverse (or make the buffer append), and add a test that
-  feeds the buffer through the store's real handler.
-- issue: #448
-- resolution: `buildChronicle` walks a reversed copy of the newest-first
-  buffer, then emits the newest 12 newest-first; fixtures use the store's
-  order and a new test feeds events through the store's emitter handler.
-
-### [x] [docs] Phase 44a deferred its `lexicon.json` registrations to the phases that actually rename each concept
-- category: docs
-- impact: 4
-- ease: 8
-- detail: filed 2026-08-09 by Phase 44a. The build-plan row and spec 34 §5.9
-  item 2 both ask 44a to register the fifteen §5.2 renames, the six rank
-  names, and the V-1 word list in `axiomancer-mechanics/docs/lexicon.json`
-  right now, even though 44a ships ZERO renames. `scripts/check-lexicon.mjs`
-  scans every live `.md` file outside `plan/` (except `bearings.md`) — about
-  240 files — and every one of those existing rows was added at the commit
-  that actually retired the concept from code, never earlier (see the four
-  shipped rows' `since` dates). Registering now, while ~40 live docs
-  (`axiomancer-mechanics/docs/philosophy.md`, `morality.md`,
-  `keyword-atlas.md`, `card-frame-legend.md`, `combat.md`, `api.md`,
-  `effects.md`, `gameloop.md`, `npcs.md`, `quickstart.md`, `testing.md`,
-  `hazard-minigame.md`, `references/*`, `axiomancer-mechanics/CLAUDE.md`,
-  `axiomancer-mechanics/README.md`, plus mobile docs and `.claude/`
-  agent/skill prompts) still correctly describe the pre-retheme system,
-  would force premature rewrites of accurate docs or blanket
-  pragma-tagging dozens of files for a guard that protects nothing yet.
-  **Fix:** each of 44b (the §5.2 keyword/system-term renames), 44c (the rank
-  ladder), and 44g/44h (the broader V-1 prose vocabulary) adds its own
-  `lexicon.json` rows in the same commit that performs its rename, and
-  triages whatever `check-lexicon.mjs` then flags the normal way (fix
-  wording / HISTORICAL banner / `<!-- lexicon-ok -->` pragma). See
-  `archive-pre-revamp:plan/archive/2026-09-25-trim-t4/plan/phases/phase_44a_rename_infrastructure.md` "Decisions made upfront"
-  for the full reasoning.
-- update (verified via /oversight 2026-08-12): 44b and 44c followed the
-  fix exactly — `lexicon.json` carries dated rows for all of R-1–R-14.
-  44g explicitly documented a reasoned skip (no renames in scope, same
-  reasoning as 44f). **44h shipped real renames (spec 10→GRACE, spec
-  14→THE OATHS, the three alignment axes→CREED/AUGURY/TROTH,
-  `src/Philosophy/`→`src/Ledger/`) and registered zero `lexicon.json`
-  rows, with no documented rationale like 44f/44g gave.**
-  `check-lexicon.mjs` still passes clean today only because no row
-  exists to check the renamed terms against, and no live doc currently
-  misuses the old names — so there's no active prose leak yet — but
-  44h broke the registration discipline this row asked every renaming
-  phase to follow, silently. Worth a follow-up /iterate pick: register
-  44h's renames retroactively (or document why not, matching 44f/44g's
-  pattern) before the next rename phase treats the gap as precedent.
-- closed: moot (R10b2, 2026-10-02): the 44b/44c renamed concepts (CHARGE, PLEA, OATH, HEX and kin) were themselves deleted in the revamp; R10b2 registered them in `lexicon.json` as retired.
-
-### [x] [tooling] The card editor's restored fields have no form controls
-- category: tooling
-- impact: 3
-- ease: 5
-- detail: filed 2026-08-27 by Phase 69. That phase made `theme`,
-  `persistentEffect`, `paidSummary`, `intentionallyAsymmetric` and `glyph`
-  survive an editor save, and the round-trip test holds them there. What it did
-  NOT do is give them editing UI — they round-trip verbatim from the source
-  literal. So a card's theme or paid line can only be changed by editing
-  `cards.library.ts` by hand, which is a strange seam in a tool whose whole
-  purpose is to avoid that.
-- next: form controls for the four with obvious shapes (`theme` a select over
-  `CARD_THEMES`, `paidSummary` and `persistentEffect` text areas,
-  `intentionallyAsymmetric` a checkbox). `glyph` needs a design call first —
-  it is a discriminated payload union with a cap, and no live card uses it.
-- closed: moot (R10b2, 2026-10-02): the card editor was deleted in R1 (D56).
-
-### [x] [debt] Phase R3b's purge commit shipped only its staged deletions (red main, 2026-09-29) — CLOSED 2026-09-29 (R3b follow-up commit)
-- category: debt
-- detail: filed by `/fix-ci` (run 36586564144). `25a6c5e7` carried only the
-  `git rm` deletions: the tick staged and committed in one shell command
-  whose message came from a file, the guard hook rejected the message-file
-  flag and so blocked the whole command (staging included), and the retried
-  inline commit took the index as it stood.
-  The full tree had passed every gate locally (mechanics and mobile verify,
-  root `npm test`, `lint:content`, `check-lexicon`) before the commit.
-- **CLOSED 2026-09-29:** the follow-up commit stages the rest of R3b's tree
-  (the consumer edits, the v28->v29 migration, the Anvils, the test tail
-  across both packages). Lesson: stage and commit in separate commands, and
-  check `git show --stat HEAD` before pushing.
-
-### [x] [docs] Trim-the-fat spec names `.claude/agents/mechanics-expert.md` as a delete candidate, but four live skills spawn it (2026-09-25) — CLOSED 2026-09-28 (R0)
-- **Found by:** T1 of the Trim the Fat spec (deleted; see history) (Tier 1 "Docs" list, last bullet: "Rewrite or delete").
-- **Consumer the audit missed:** `skills/ship-a-phase.md:68,536`, `skills/iterate.md:245,399`, `skills/adjust-cards.md:216`, `skills/adjust-keywords.md:192` all name `mechanics-expert` as the design-second-opinion subagent. Deleting the agent file breaks those spawns.
-- **Action taken:** kept (standing frame ¶1). Spec row stands corrected: this is a *rewrite* (its philosophy-theme / stance-proc doctrine is retired), not a delete. Rewrite is design work, out of T1 scope.
-- **CLOSED 2026-09-28 (R0):** addressed by R0. D58 archived `mechanics-expert` with the stewards, and R0 repointed the skills that spawned it, so there is no live consumer left to break.
-
-### [x] [contract] New-keyword wiring drifts silently across seven surfaces — CLOSED 2026-09-28 (R0)
-- category: contract
-- impact: 6
-- ease: 6
-- detail: filed 2026-08-22 by the content-pipelines audit. The two
-  switches that matter (`combat.engine.ts` mech switch,
-  `combat.cards.ts` mechanicText) carry explicit defaults so a new kind
-  type-checks clean while inert; no assertNever exists in mechanics.
-  Untested sync surfaces: glyph tables triplicated across mobile
-  `glyphShapes.ts` / editor `CardFace.tsx` / `scripts/build-catalog.mjs`;
-  the editor's independent `wx.ts` KEYWORDS vocabulary (still lists dead
-  spec-32-v2 words); `axio_keywords` hand-parses `docs/keyword-atlas.md`
-  and hardcodes "/30" (unlike axio_cards/axio_effects which auto-regen);
-  mobile KW-2 iterates a hardcoded 17-kind array, not the union.
-  card-expert's keyword checklist stops at mechanics (omits mobile
-  gloss, CARD_EFFECT_SET, atlas, retheme-map.json, editor surfaces).
-  Derive the lists, add drift tests, extend the checklist.
-- next: /iterate
-- **PARTIAL 2026-08-22 (same PR):** card-expert's wiring checklist
-  extended to 12 steps covering every listed surface (with the
-  silent-`default:` warning); the drift TESTS are queued as build-plan
-  Phase 68.
-- **CLOSED 2026-09-28 (R0):** moot. The loop no longer adds keywords (D37, D58); the card editor and its `wx.ts` vocabulary are deleted (D56); R7 deletes the carrier-less kinds the silent defaults guarded (D50). Keyword wiring is recorded for the card sessions in the B4 inventory (`plan/revamp/cards.md`).
-
-### [x] [tests] No growth doctrine for pinned content counts [needs-user-call] — CLOSED 2026-09-28 (R0)
-- category: tests
-- impact: 6
-- ease: 8
-- detail: filed 2026-08-22 by the content-pipelines audit. Five
-  hardcoded 57-card pins, `new-enemies.engine.test.ts`'s exactly-52
-  roster, glossary pinned at 42, and `curated-library.engine.test.ts`
-  pinning `addedIn === '2026-08-08'` for every card (a card added today
-  fails the suite). Deliberateness gates are good, but nothing documents
-  that bumping them is the expected part of a content add vs. forbidden
-  tampering — the loop must edit the test that guards growth with no
-  doctrine for when that is legitimate. Needs a one-line ruling (e.g. "a
-  content add updates its pins in the same commit, citing this ruling"),
-  then bake it into the add-a-card / add-an-enemy checklists.
-- next: /oversight
-- **RESOLVED 2026-08-22 (same PR):** THE PIPELINE LIBERATION ¶4 rules
-  it exactly so — pins are growth ledgers, updated in the same commit
-  citing the ruling; editing a pin with no content change stays
-  forbidden. The `addedIn === '2026-08-08'` pin relaxed to
-  ISO-date >= 2026-08-08 in `curated-library.engine.test.ts`; the
-  doctrine is baked into card-expert's file map note.
-- **CLOSED 2026-09-28 (R0):** moot. Resolved on 2026-08-22 as noted above, and the growth it governed is closed: the loop creates no content during the revamp (D58).
-
-### [x] [docs] `skills/digest.md` §3b still reads baseline health against the win-rate doctrine curve Phase 43 retired — CLOSED 2026-09-28 (R0)
-- category: docs
-- impact: 5
-- ease: 8
-- detail: filed 2026-08-09 (digest). §3b instructs: "READ the new numbers
-  against the locked doctrine curve (early ~80 / mid ~50 / late 25-35 /
-  impossible 0, blind policy-pick): each band that moved gets a line in
-  the Tuning proposals panel, and a doctrine violation ... gets a
-  `plan/AUDIT.md` row." `46b5a5df` (phase 43, "objective function v2 — the
-  Combat Quality Index", 2026-08-08) retired win rate as a grading term
-  outright — "Win rate is not a term at all: the doctrine curve grades
-  WHETHER a deck should win, CQI grades HOW the fight played, and a 0%-win
-  cell scoring well is pinned as correct" — and the already-filed
-  `plan/AUDIT.md` row "`/deck-tuning` and `/combat-playtest` still name
-  `statusEngagement` as the objective function" flags the identical drift
-  in those two skills. `skills/digest.md` was outside phase 43's file
-  ownership (same as those two) and has the same problem: followed
-  literally tonight, §3b would have filed a doctrine-violation row against
-  early 54.5% / mid 8.3% / late 0% / impossible 0% — a live reading of a
-  retired law. This digest read `combatQuality.index` instead (see the
-  now-resolved CQI-baseline row above) and skipped the win-rate violation
-  filing on that basis, but the skill text itself still says otherwise for
-  next time.
-- next: repoint §3b at `combatQuality.index` (spine/arc/width/identity
-  weights, 0.40/0.25/0.20/0.15) once spec 35 or Phase 43's follow-up
-  defines what "moved" or "violates" means for CQI — there is no CQI band
-  yet to grade against, only the first stamped reading, so this may need a
-  design ruling (what CQI range is "good") before the skill text can be
-  rewritten, not just a search-and-replace of the metric name.
-- **CLOSED 2026-09-28 (R0):** moot. The deck-matrix baseline and its nightly re-measure are retired until the retune (D57), and R0 drops CQI and the preset curve from `skills/digest.md`.
-
-### [x] Three mobile source comments still name cards the Profane Canon deleted — CLOSED 2026-09-28 (R0)
-- category: docs
-- impact: 3
-- ease: 9
-- detail: filed 2026-08-08 by Phase 42's survey, scope-checked. Comments in
-  `state/combat/store-actions.ts:69`, `state/actions.ts:775` and
-  `state/selectors/combat-cards.ts:13` explain the starter path in terms of
-  `slippery-slope` and `brace-for-impact`, neither of which exists in the
-  library since `84ef85b`. **Live code is unaffected — these are comments
-  only** (checked; no runtime reference survives). Same root as the
-  `combat-sim` default-loadout row above, which IS a live defect.
-- **CLOSED 2026-09-28 (R0):** moot as a standalone row. The purge replaced the whole library with the grey cards (D36); the surviving references to deleted ids (`state/selectors/combat-cards.ts:13` and the mobile test fixtures) are swept by R7's fixture rewrite and R8's mobile follow-through.
-
-### [x] `dominantCardShare` is broken post-strike-death — CLOSED 2026-09-28 (R0)
-- category: debt
-- impact: 7
-- ease: 5
-- detail: filed 2026-08-08 by Phase 43. The raw attribution ledger's
-  `dotDamage` is filled at SUMMARY time, so the ledger itself carries direct
-  damage only and collapses onto whichever signature burst last — it reads
-  ~100% on nearly every matrix cell. CQI's identity term routes around it
-  (cards from the sim's per-line HP swing), so the new metric is unaffected,
-  but the standalone stat is wrong wherever else it is read. Left untouched
-  because other suites consume it; repair is separate work.
-- **CLOSED 2026-09-28 (R0):** moot. The matrix it was read on is retired (D57) and the tooling reset (R1) removes the preset/policy readings; if the stat survives R1, it is dead code for R7 (D50).
-
-### [x] `npm run combat-sim`'s default loadout no longer exists — CLOSED 2026-09-28 (R0)
-- category: debt
-- impact: 6
-- ease: 9
-- detail: filed 2026-08-08 by Phase 43. The default is
-  `slippery-slope,brace-for-impact` — both cards deleted by the Profane Canon
-  (`84ef85b`). Every default-invocation run therefore reports 0% win, 0%
-  statusEngagement, cqi ~29%. Pre-existing rot, not caused by Phase 43, and
-  outside its "surface the new metric additively" scope. Anyone reading a
-  bare `combat-sim` run right now is reading noise.
-- **CLOSED 2026-09-28 (R0):** moot as filed. Its readings (statusEngagement, CQI) measure retired law (D57); R7 rewrites every fixture that decks deleted cards onto the grey cards (D50), which covers this default.
-
-### [x] The Surge meter is the least-used locked system, and most rolled dice never power a line — CLOSED 2026-09-28 (R0)
-- category: divergence
-- impact: 5
-- ease: 3
-- detail: filed 2026-08-08 by Phase 43's first CQI reading. Chain completion
-  is 35% matrix-wide (the chain breaks ~2x for every surge), the lowest
-  locked sub-score everywhere; `dice-spent` is 29% against a 0.5 reference.
-  **Information, not work** — bearings' "the current card library is
-  transitional" rule forbids tuning against it. Re-read after the redesign.
-- **CLOSED 2026-09-28 (R0):** moot. The reading came from the CQI matrix over the purged library (D36, D57); it was information, not work, and the library it described no longer exists.
-
-### [x] `/combat-playtest` still names `statusEngagement` as the objective function — HALF-RESOLVED via Phase 66 (2026-08-27) — CLOSED 2026-09-28 (R0)
-- category: docs
-- impact: 6
-- ease: 9
-- detail: filed 2026-08-08 by Phase 43. The skill files in `skills/` and
-  `.claude/commands/` were outside that phase's ownership. They should be
-  repointed at `cqi` / spec 35, or the next tuning pass will optimise the
-  dead law the phase exists to retire.
-- update 2026-08-27 (Phase 66): `.claude/commands/deck-tuning.md` was
-  already reconciled (its §North star reads "CQI (spec 35), not the
-  retired status-dominance law"). `.claude/commands/combat-playtest.md`
-  was not, and Phase 66's `status-primacy-doctrine` row flagged it: its
-  north-star section is now repointed at CQI and its "low status-effect
-  engagement is a balance failure" closing line replaced. What remains
-  open is the §Purpose comparison table's question cell ("Is status play
-  the FUN path at every stage?") and the skill's own one-line description
-  in the harness registry — same claim, but a rewrite there changes what
-  the skill IS FOR, which wants a design call rather than a lint fix.
-- **CLOSED 2026-09-28 (R0):** addressed by R0. `.claude/commands/combat-playtest.md` is rewritten around the S3 questions (stat growth against the stage curve, survivors winnable or at risk); status primacy, presets and CQI are gone from it.
-
-### [x] Dead id-keyed engine hooks survive the retired spec-32 library — CLOSED 2026-09-28 (R0)
-- category: debt
-- impact: 5
-- ease: 6
-- detail: filed 2026-08-08 by Phase 42. Engine hooks still keyed to
-  `achilles-and-the-tortoise`, `the-closing-word`, `circular-reasoning` —
-  cards the Profane Canon (`84ef85b`) deleted. Dead, and now actively
-  misleading: Phase 44c's build-plan row cites those same ids as its scope.
-  Related stale registry rows: `SYSTEM_TERM_COVERED_BY` names a nonexistent
-  `CLARITY` keyword, and mobile fixtures still deck `slippery-slope` /
-  `straw-mans-jab`.
-- **CLOSED 2026-09-28 (R0):** moot. R7 (the engine purge, D50) deletes every carrier-less mechanic, its handlers and its stale id-keyed comments; the mobile fixtures follow in R8.
-
-### [x] Playtest harness has no victory-only rounds-to-victory metric — CLOSED 2026-09-28 (R0)
-- category: gap
-- impact: 4
-- ease: 7
-- detail: surfaced 2026-07-17 by the ultracode price-vs-win-rate
-  playtest. `CombatSimStats.avgRounds`
-  (src/Combat/combat.encounter.sim.ts) averages `state.round` over ALL
-  outcomes (defeats + retreats included), so there is no way to answer
-  "how many rounds to WIN" — the owner asked exactly that and it forced
-  a bespoke harness
-  (axiomancer-mechanics/scratch/price-experiment/price-winrate.harness.ts)
-  that re-derives it from per-run `runOneEncounter` returns. The raw
-  `rounds`+`outcome` already exist per run; they are just discarded at
-  aggregation. Add `avgRoundsToVictory` (victory-only, null when ~0
-  victories) to `CombatSimStats` + the stage summary so kill-speed is a
-  first-class witness for /deck-tuning. Related: the "Doctrine-curve
-  check in the nightly baseline" candidate (PHASE_CANDIDATES.md) would
-  absorb this harness's per-stage cells — this is the engine-side metric
-  that check depends on. (The other residue of this session — the
-  mid-collapse quartet foundry/standstill/grace/augury ≈0% mid, and the
-  tempo/alt-win pricing conclusions — is already tracked there and in
-  Phases 36a/36b, so it is not re-filed here.)
-- next: /iterate (retain victory-only rounds in
-  simulateHazardPatternCombatDetailed; surface in PlaytestStageSummary +
-  the report formatter)
-- **CLOSED 2026-09-28 (R0):** moot. It served `/deck-tuning` (retired in T5) and the preset doctrine curve (retired with the presets, D36, and the baseline, D57); the retune can file a fresh row if it needs kill speed.
-
-### [x] [tests] No Playwright journey walked a map node to node — RESOLVED 2026-09-26
-- filed 2026-09-26 (M3a residue; an attended session had walked the
-  Breakwater with a throwaway script). `axiomancer-mobile/scripts/
-  map-walk-e2e.mjs` (`npm run e2e:map-walk`) now plays a new game node to
-  node: the windmill arrival scene, the first relic, the bw-5 cache, the bw-4
-  gathering, the bw-6 fight on the black scene played to its end (a defeat
-  restarts the run at the windmill), and lands on the bw-3 hazard intro
-  (playing the board stays `hazard-e2e.mjs`'s). It runs in `verify-mobile`
-  with the encounter suite, which `src/World/**` and the map layouts already
-  select. Moved here per D9.
-
-### [x] T's calls on the Breakwater and the Charcoal Wood — RESOLVED 2026-09-26
-- filed 2026-09-26 (M3a and M3b residue): the Breakwater's five agent calls
-  (no boss; the windmill rest start; no combat plate; the "breakwater" name
-  overlap; no NPCs) and fishing-village's difficulty order. Answered by T as
-  D30–D35 and applied to all three built maps in #394: one elite per region
-  on its last fight column; an arrival-scene start; plain black combat; the
-  King rises from the harbour wall; the Breakwater's people via a story-spec
-  session (new Pending row); fishing-village retuned after M3d (build-plan
-  row M3e). Moved here per D9.
-
-### [x] Map revamp owner ballot — four calls before M1 — RESOLVED 2026-09-25
-- filed 2026-09-25 (T5 residue). Answered by T in the kickoff session as
-  D21–D24 (four new Act 1 maps; plain 2× resize; coast → forest → mountains
-  → underworld; the underworld's vault door, open on arrival), plus D25 (a
-  node on every landmark). Moved here per D9.
-
-### [x] `RELEASES.md` and `CHANGELOG.md` describe the retired `healFraction` as current — RESOLVED by archiving
-- filed 2026-08-08 by Phase 52b (docs, impact 2, ease 9). Both logs are now
-  archived with a HISTORICAL banner: `RELEASES.md` in trim T1,
-  `CHANGELOG.md` in trim T5 (2026-09-25,
-  `archive-pre-revamp:plan/archive/2026-09-25-trim-t5/axiomancer-mechanics/CHANGELOG.md`). No
-  live file describes `healFraction` as current.
-
-### [x] [3.2] `CardSpecialMechanic` deprecated-name not exported — stale/resolved
-- drained 2026-07-14 via scheduled oversight: current `main` exports
-  `CardSpecialMechanic` from both `axiomancer-mechanics/src/Cards/index.ts`
-  and the package barrel `axiomancer-mechanics/src/index.ts`. The root
-  three-workspace `npm run verify` gate passed at `96421aa8`, confirming
-  the preferred import is live for package consumers.
-
-### [x] [world] Map-event content has no coverage guard against unreachable authoring — RESOLVED via Phase 53a
-- source: first-map audit 2026-08-08 (finding F5). `fv-1` carried a fully
-  authored encounter pool that no player could ever see, because map events
-  fire on ARRIVAL and `createMapState` places the player ON the start node.
-  It sat there undetected across at least two content passes, and the
-  all-25-nodes pool test passed the whole time — it drives `resolveMapEvent`
-  at each node id directly, which proves the pool is REGISTERED, not that a
-  player can reach it.
-- the general defect: nothing asserts that authored content is reachable by
-  legal play. `auditMapTraversal` (shipped in the same pass) now walks every
-  legal route and could answer this — a test that intersects "nodes any route
-  can visit" with "nodes carrying a pool" would have caught fv-1 immediately,
-  and would catch the next one.
-- scored low-ease/high-impact: the walker exists, so this is one test file.
-  Left unfiled as a fix only because the audit pass had already closed the
-  live instance and adding a second invariant belonged in its own tick.
-- resolved 2026-08-16 via Phase 53a: the same defect, widened from node
-  topology to NPC dialogue. `auditNarrativeReachability` (`src/World/
-  narrative-reachability.ts`) cross-checks every `interaction` node's
-  `npcName` against its map's roster and flags rostered NPCs no node routes
-  to; a registry-wide hermetic test
-  (`src/World/e2e/narrative-reachability.engine.test.ts`) asserts the
-  invariant holds across `MAP_REGISTRY`. The narrative-encounter audit
-  (2026-08-09) found this had already claimed eleven of fourteen authored
-  dialogue trees on the coastal maps — `nf-7` named a nonexistent 'Forest
-  Hermit' instead of the rostered 'Hermit Sage', and `nf-14`/`nf-23` named
-  scenery ('Ancient Stone Marker', 'Echo Stone') as if they were people.
-  All three are fixed; `fv-19` stays a declared exception until Phase 53c
-  reclaims it. `MapDefinition.unstagedNpcs` lets a map declare an NPC as
-  deliberately not-yet-placed (with a reason) so the guard can tell that
-  apart from a lost NPC.
-
-### [x] fishing-village CLI + spec08 e2e drive legacy combat — RESOLVED (mislabeled header fixed via /oversight 2026-08-12)
-- drained 2026-07-03 (monorepo cleanup): stale — the legacy
-  `resolveCombatRound` no longer exists anywhere in
-  `axiomancer-mechanics/src`; no fv-15/spec08 script remains in
-  package.json. The finding predated the resolver removal.
-
-### [x] Hazard v2 engine ownership (DIV-MECH-002) — RESOLVED (mislabeled header fixed via /oversight 2026-08-12)
-- resolved via `/oversight` 2026-07-03: mechanics absorbs
-  mobile's duplicate `state/hazard/` engine. Promoted to
-  `plan/PHASE_CANDIDATES.md` -> build plan Phase 13, shipped
-  (re-verified live via /oversight 2026-08-12: `01_build_plan.md`
-  Phase 13 is `[x]`, mobile's local hazard engine is gone).
-
-### [x] [2.0] `combatMana` slice deprecated but still load-bearing — RESOLVED (mislabeled header fixed via /oversight 2026-08-12)
-- drained 2026-07-08 (build-plan Phase 7): stale — the slice was
-  actually retired by mobile commit `6ef5f989` (2026-06-20,
-  "remove the vestigial client mana model") and its container
-  (`state.combat`) fully removed by `160ae907`/mechanics `4cb504a5`
-  (2026-06-30/07-01). "Phase 156" was never the migration (that
-  number is the unrelated status-effect interaction engine); the
-  audit row was carried into the monorepo re-onboard without being
-  re-validated against code that had already changed nine days
-  earlier. No live `combatMana` reference remained; Phase 7 deleted
-  the one dead type (`CombatManaState`) and fixed four stale
-  comments still narrating the retired slice.

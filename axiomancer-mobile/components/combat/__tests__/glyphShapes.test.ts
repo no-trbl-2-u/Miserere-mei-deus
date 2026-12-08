@@ -20,7 +20,7 @@ describe('glyphShapes — hygiene', () => {
     });
 
     it('glyphShapeFor is case-insensitive and null-safe', () => {
-        expect(glyphShapeFor('bleed')).toEqual(glyphShapeFor('BLEED'));
+        expect(glyphShapeFor('guard')).toEqual(glyphShapeFor('GUARD'));
         expect(glyphShapeFor(null)).toBeNull();
         expect(glyphShapeFor(undefined)).toBeNull();
         expect(glyphShapeFor('not-a-real-keyword')).toBeNull();
@@ -43,8 +43,8 @@ describe('glyphShapes — keyword canon audit (Phase V6)', () => {
     });
 
     it('every effect-backed registry keyword resolves to a silhouette', () => {
-        // debuff_bleed/_vulnerable are the only effect-backed keywords.
-        const effectBackedKeywords = ['BLEED', 'VULNERABLE'];
+        // debuff_vulnerable is the only effect-backed keyword.
+        const effectBackedKeywords = ['VULNERABLE'];
         for (const kw of effectBackedKeywords) {
             expect(registryKeywords.has(kw)).toBe(true);
             expect(glyphShapeFor(kw)).not.toBeNull();

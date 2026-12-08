@@ -20,7 +20,7 @@ export function applyDamage<T extends Combatant>(combatant: T, damage: number): 
  * both fields start from the same pre-erosion state and drop by the same
  * amount, `health <= maxHealth` holds automatically with no extra
  * enforcement code. Callers that also need the shared damage-instance clock
- * (BLEED's `applyEnemyDamage` funnel) should NOT call this in addition to
+ * (the `applyEnemyDamage` funnel) should NOT call this in addition to
  * that path — see `applyEnemyDamage`'s `erode` parameter in
  * `combat.engine.ts`, which sources the clock off this same subtraction
  * rather than double-applying it.
