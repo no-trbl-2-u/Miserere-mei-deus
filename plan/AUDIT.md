@@ -54,12 +54,13 @@
 
 ## Pending
 
-### [ ] [finding] `status-depth.engine.test.ts:81`: The three new cases pass on the merge base (`parent-tests` reports could-not-fail), because the PR… (PR #1900 review, 2026-12-08)
+### [x] [finding] `status-depth.engine.test.ts:81`: The three new cases pass on the merge base (`parent-tests` reports could-not-fail), because the PR… (PR #1900 review, 2026-12-08)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1900 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1900#issuecomment-7514297931). `axiomancer-mechanics/src/Effects/e2e/status-depth.engine.test.ts:81`: The three new cases pass on the merge base (`parent-tests` reports could-not-fail), because the PR changes no source. They are regression pins on `evaluateInteractions`, which is already correct, so they can only fail on a future break. The PR body does not say this.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- resolved: 2026-12-08, not a defect: the cases are regression pins on `evaluateInteractions` (test-only by design, 2cf7cf8bb); they pass on `main` (7 of 7) and exist to fail on a future break
 
 ### [x] [tests] `card-round.test.mjs:131`: Both new cases pass at the merge base (`could-not-fail`), as expected for a test-only PR over… (PR #1897 review, 2026-12-08)
 - category: tests
