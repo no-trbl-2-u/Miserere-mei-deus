@@ -96,7 +96,7 @@
 - detail: MED from the `pass` verdict on #1878 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1878#issuecomment-7482549160). `scripts/plan/retro-report.test.mjs:64`: [tests] could-not-fail: the retro-report fix is already on main (19206fedd) and this diff does not touch `retro-report.mjs`, so the test is a regression pin and PR body Finding 1 credits this PR with a fix main already has
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `status-depth.engine.test.ts:40`: The positive `evaluateInteractions` test (poison + bleed gives amplify_damage 1.5x) was deleted. (PR #1861 review, 2026-12-07)
+### [x] [tests] `status-depth.engine.test.ts:40`: The positive `evaluateInteractions` test (poison + bleed gives amplify_damage 1.5x) was deleted. (PR #1861 review, 2026-12-07)
 - category: tests
 - impact: 5
 - ease: 5
