@@ -2,7 +2,7 @@
 // scripts/pr-retro.mjs: a loop or plot PR that closes no chunk says how its Retro went (spec 203, RT1c).
 //
 // A chunk's pending close carries `retro:` and plan-check enforces it (scripts/plan/retro-local.mjs). The PRs that close
-// no chunk (iterate, critique, plot, review-fix) have no pending close to carry it, so their body carries a `Retro:` line
+// no chunk (iterate, critique, plot) have no pending close to carry it, so their body carries a `Retro:` line
 // with the same values (`clean`, or `lesson:<slug>`, `footgun`, `needs-t:<slug>`). This step reads that line on every
 // `loop:pr` and `plot` PR created on or after `retroFrom`; a PR that closes a chunk passes (plan-check holds its close to
 // `retro:`), and so do a `nexus-sync` PR and one that only adds telemetry. A PR counts as closing a chunk when it adds a
