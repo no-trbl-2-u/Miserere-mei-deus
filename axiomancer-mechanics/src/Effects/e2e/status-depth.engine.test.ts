@@ -5,6 +5,7 @@ import { evaluateInteractions, checkInteractionTrigger } from '../interactions';
 import { EFFECT_INTERACTIONS, validateInteractions } from '../amplification.registry';
 import { effectsLibrary } from '../effects.library';
 import type { ActiveEffect } from '../types';
+import type { EffectInteraction } from '../interactions';
 
 describe('Status Effect Depth Engine', () => {
     afterEach(() => {
@@ -74,6 +75,42 @@ describe('Status Effect Depth Engine', () => {
             expect(match!.primary.sourceId).toBe('player');
             expect(match!.primary.resistedBy).toBe('mind');
             expect(match!.primary.resistDR).toBe(13);
+        });
+    });
+
+    describe('Interaction machinery on a non-empty registry', () => {
+        const fx = (effectId: string, intensity = 1, remainingDuration = 3): ActiveEffect => ({
+            effectId, intensity, remainingDuration, appliedAt: 1, tier: 2
+        });
+        const interaction = (id: string, secondary: string, priority?: number): EffectInteraction => ({
+            id,
+            name: id,
+            description: id,
+            trigger: { primaryEffectId: 'debuff_poison', secondaryEffectIds: [secondary] },
+            result: { type: 'amplify_damage', targetEffectId: 'debuff_poison', amplificationValue: 1.5, message: id },
+            priority
+        });
+
+        it('fires amplify_damage when poison and bleed are both active', () => {
+            const results = evaluateInteractions(
+                [interaction('poison-bleed', 'debuff_bleed')],
+                [fx('debuff_poison'), fx('debuff_bleed')]
+            );
+            expect(results).toHaveLength(1);
+            expect(results[0].type).toBe('amplify_damage');
+            expect(results[0].amplificationValue).toBe(1.5);
+        });
+
+        it('stays silent when a secondary effect is missing', () => {
+            expect(evaluateInteractions([interaction('poison-bleed', 'debuff_bleed')], [fx('debuff_poison')])).toEqual([]);
+        });
+
+        it('orders by priority, then id', () => {
+            const results = evaluateInteractions(
+                [interaction('b', 'debuff_bleed'), interaction('a', 'debuff_bleed'), interaction('z', 'debuff_bleed', 5)],
+                [fx('debuff_poison'), fx('debuff_bleed')]
+            );
+            expect(results.map(r => r.message)).toEqual(['z', 'a', 'b']);
         });
     });
 
