@@ -82,7 +82,7 @@
 - detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.test.mjs:52`: [tests] `main()` and the CLI wiring (judge report read, floor, `dry` branch, proposal write) are untested.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `retro-report.test.mjs:64`: could-not-fail: the retro-report fix is already on main (19206fedd) and this diff does not touch… (PR #1878 review, 2026-12-07)
+### [x] [tests] `retro-report.test.mjs:64`: could-not-fail: the retro-report fix is already on main (19206fedd) and this diff does not touch… (PR #1878 review, 2026-12-07) (shipped 19206fedd, #1883)
 - category: tests
 - impact: 5
 - ease: 5
@@ -147,14 +147,14 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - resolved: 2026-12-07, not reproduced on `main` (fixed by 19ecedb6f and 025881382: the scrim sits first in the JSX, the gloss label joins each section title, `fellingDamageOf` reads `riposte-fired`)
 
-### [ ] [tests] `playtest-guides.test.mjs:371`: The changed test is `could-not-fail`: it only builds an orphan fixture and passes at the merge base. (PR #1874 review, 2026-12-07)
+### [x] [tests] `playtest-guides.test.mjs:371`: The changed test is `could-not-fail`: it only builds an orphan fixture and passes at the merge base. (PR #1874 review, 2026-12-07) (shipped 19ecedb6f, #1879: a test that fails on the old guides)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1874 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1874#issuecomment-7469535015). `scripts/playtest-guides.test.mjs:371`: [tests] The changed test is `could-not-fail`: it only builds an orphan fixture and passes at the merge base.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `CombatRewardsOverlay.test.tsx:243`: The "two plate buttons" test passes on the merge base (could-not-fail): the plate labels already… (PR #1871 review, 2026-12-07)
+### [x] [tests] `CombatRewardsOverlay.test.tsx:243`: The "two plate buttons" test passes on the merge base (could-not-fail): the plate labels already… (PR #1871 review, 2026-12-07) (obsolete: a regression pin for behaviour main already had; the finding is about the PR's evidence, nothing in the tree to fix)
 - category: tests
 - impact: 5
 - ease: 5
@@ -177,56 +177,56 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - resolved: 2026-12-07, not reproduced on `main` (fixed by 19ecedb6f and 025881382: the scrim sits first in the JSX, the gloss label joins each section title, `fellingDamageOf` reads `riposte-fired`)
 
-### [ ] [tests] `CombatRewardsOverlay.test.tsx:233`: "the two plate buttons are buttons that carry a name" passes at the merge base (could-not-fail); PR… (PR #1868 review, 2026-12-07)
+### [x] [tests] `CombatRewardsOverlay.test.tsx:233`: "the two plate buttons are buttons that carry a name" passes at the merge base (could-not-fail); PR… (PR #1868 review, 2026-12-07) (obsolete: a regression pin for behaviour main already had; the finding is about the PR's evidence, nothing in the tree to fix)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1868 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1868#issuecomment-7467949462). `axiomancer-mobile/components/combat/encounter/__tests__/CombatRewardsOverlay.test.tsx:233`: [tests] "the two plate buttons are buttons that carry a name" passes at the merge base (could-not-fail); PR body A2 names this file.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [debt] `march.lanes.md:116`: The text says `/digest`'s gate treats an open `loop/digest-*` PR as not due, but `skills/digest.md`… (PR #1867 review, 2026-12-06)
+### [x] [debt] `march.lanes.md:116`: The text says `/digest`'s gate treats an open `loop/digest-*` PR as not due, but `skills/digest.md`… (PR #1867 review, 2026-12-06) (shipped c5e8eb985, #1869)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1867 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1867#issuecomment-7467448866). `skills/march.lanes.md:116`: [a1:seams][control] The text says `/digest`'s gate treats an open `loop/digest-*` PR as not due, but `skills/digest.md` never calls `inflight` and no digest gate is added; an open digest PR from last night lets tonight's tick open a second one on a new date slug.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `loop-pr.test.mjs:666`: The `inflight <verb>` CLI mode (exit 0/1/64) and the new `cap` "outside the cap" output are never… (PR #1867 review, 2026-12-06)
+### [x] [tests] `loop-pr.test.mjs:666`: The `inflight <verb>` CLI mode (exit 0/1/64) and the new `cap` "outside the cap" output are never… (PR #1867 review, 2026-12-06) (shipped c5e8eb985, #1869; the cap output is gone)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1867 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1867#issuecomment-7467448866). `scripts/loop-pr.test.mjs:666`: [tests] The `inflight <verb>` CLI mode (exit 0/1/64) and the new `cap` "outside the cap" output are never executed; only `inFlight()` and skill prose are tested.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `reports.test.ts:257`: A3 test and the NULL-fixture test (line 312) are `could-not-fail` under parent-tests: the PR… (PR #1860 review, 2026-12-06)
+### [x] [tests] `reports.test.ts:257`: A3 test and the NULL-fixture test (line 312) are `could-not-fail` under parent-tests: the PR… (PR #1860 review, 2026-12-06) (obsolete: the PR changed no product code, so its tests are regression pins by design; nothing in the tree to fix)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1860 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1860#issuecomment-7463304778). `backend/test/reports.test.ts:257`: [tests] A3 test and the NULL-fixture test (line 312) are `could-not-fail` under parent-tests: the PR changes no product code, so they pass at the merge base. The mutation runs in the PR body are the only evidence they can fail.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `equipment-loadout.engine.test.ts:73`: Could-not-fail: passes on the merge base (parent-tests), since the `replaceIndex` removal already… (PR #1853 review, 2026-12-06)
+### [x] [finding] `equipment-loadout.engine.test.ts:73`: Could-not-fail: passes on the merge base (parent-tests), since the `replaceIndex` removal already… (PR #1853 review, 2026-12-06) (obsolete: a regression pin for the already-shipped replaceIndex removal; nothing in the tree to fix)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1853 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1853#issuecomment-7462981654). `axiomancer-mechanics/src/Character/e2e/equipment-loadout.engine.test.ts:73`: Could-not-fail: passes on the merge base (parent-tests), since the `replaceIndex` removal already shipped; a regression pin, no `[x]` acceptance line depends on it alone.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `item-grant.engine.test.ts:253`: Could-not-fail: same, the alias test passes on the merge base; it only guards a future… (PR #1853 review, 2026-12-06)
+### [x] [finding] `item-grant.engine.test.ts:253`: Could-not-fail: same, the alias test passes on the merge base; it only guards a future… (PR #1853 review, 2026-12-06) (obsolete: a regression pin for the already-shipped replaceIndex removal; nothing in the tree to fix)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1853 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1853#issuecomment-7462981654). `axiomancer-mechanics/src/Items/e2e/item-grant.engine.test.ts:253`: Could-not-fail: same, the alias test passes on the merge base; it only guards a future re-acceptance of `replaceIndex`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `item-reward.engine.test.ts:259`: Could-not-fail: the position offer -> VM -> commit test passes on the merge base; it only guards a… (PR #1853 review, 2026-12-06)
+### [x] [finding] `item-reward.engine.test.ts:259`: Could-not-fail: the position offer -> VM -> commit test passes on the merge base; it only guards a… (PR #1853 review, 2026-12-06) (obsolete: a regression pin for already-shipped threading; nothing in the tree to fix)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1853 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1853#issuecomment-7462981654). `axiomancer-mobile/state/e2e/item-reward.engine.test.ts:259`: Could-not-fail: the position offer -> VM -> commit test passes on the merge base; it only guards a later break of the threading.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `tooltip.engine.test.ts:199`: Could-not-fail: the accent test passes on the merge base, since `accentForEffect` already derives… (PR #1853 review, 2026-12-06)
+### [x] [finding] `tooltip.engine.test.ts:199`: Could-not-fail: the accent test passes on the merge base, since `accentForEffect` already derives… (PR #1853 review, 2026-12-06) (obsolete: a regression pin, accentForEffect already derived from the DoT accent; nothing in the tree to fix)
 - category: finding
 - impact: 5
 - ease: 5
@@ -275,7 +275,7 @@
 - detail: MED from the `pass` verdict on #1819 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1819#issuecomment-7432313769). `axiomancer-mobile/state/presenters/__tests__/tooltip.engine.test.ts:318`: [tests] Passes on the parent; nothing asserts the accent `accentForEffect` derives from `damageOverTime.accent`, so a missed rename would fall back to neutral unnoticed.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [process] `actions.ts:1687`: On the quest-node path `pendingArrival` is already cleared when the save runs, so the slot records… (PR #1814 review, 2026-12-04)
+### [x] [process] `actions.ts:1687`: On the quest-node path `pendingArrival` is already cleared when the save runs, so the slot records… (PR #1814 review, 2026-12-04) (shipped 4a34a87ad, #1863: pendingArrival is restored before the save)
 - category: process
 - impact: 5
 - ease: 5
@@ -774,7 +774,7 @@
 - plotted: RT1a, RT1b, RT1c, RT1d in spec 203 (2026-12-06, T triage)
 - 2026-12-06 baseline (`node scripts/plan/retro-report.mjs --since 2026-11-06`, `origin/main`): 192 settled close lines added to `plan/ARCHIVE.md`, 2 `lessons: retro` commits, 136 pending closes added, 0 carrying a `retro:` line. Box left open: a later `/iterate` ticks it once the report over a fortnight after `retroFrom` shows no close without a `retro:`.
 
-### [ ] [finding] Five reachable routes have no play path from a fresh save, only shell-gate edges (FM1d drive, 2026-10-21)
+### [x] [finding] Five reachable routes have no play path from a fresh save, only shell-gate edges (FM1d drive, 2026-10-21) (shipped 587e753d and f229f05f, #1865: the map marks each route played with the reason, the drive report names the seam-only ones)
 - category: finding
 - impact: 4
 - ease: 5

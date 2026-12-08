@@ -33,7 +33,7 @@ export function retroError(value) {
   return null;
 }
 
-const hasSlug = (text, slug) => new RegExp(`^- \\*\\*${slug}\\*\\* ·`, 'm').test(text ?? '');
+const hasSlug = (text, slug) => new RegExp(`^- \\*\\*${String(slug).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\*\\* ·`, 'm').test(text ?? '');
 
 /**
  * The `lesson:<slug>` and `needs-t:<slug>` tokens whose slug has no row in plan/lessons.md or plan/NEEDS_T.md, each as

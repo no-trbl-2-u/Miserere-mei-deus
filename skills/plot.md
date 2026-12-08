@@ -352,7 +352,9 @@ cannot: held, `needs` unmet).
 Retro: <clean | lesson:<slug>, footgun, needs-t:<slug>>
 ```
 
-A plot PR closes no chunk, so its body ends with the `Retro:` line;
+A plot PR closes no chunk, so its body ends with the `Retro:` line (a
+`lesson:<slug>` or `needs-t:<slug>` names a row already in
+`plan/lessons.md` or `plan/NEEDS_T.md` on the head);
 `scripts/pr-retro.mjs` fails the PR without it (spec 203).
 
 `## Your calls` sits second, right under `## What you'll see`, so T

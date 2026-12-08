@@ -4,9 +4,9 @@
  * Full-bleed engraving plates rendered (dimmed) under the exploration
  * chart so the map reads as a page torn from a chronicle, not a void.
  * Public-domain woodcuts/engravings only; every file is logged in this
- * directory's `provenance.json`. The chart layer (hatch, contours,
- * roads, nodes) draws ABOVE the plate — the handoff rule is dim, never
- * blur, and never fight the nodes for contrast.
+ * directory's `provenance.json`. The chart layer (roads, nodes) draws ABOVE
+ * the plate — the handoff rule is dim, never blur, and never fight the nodes
+ * for contrast.
  *
  * Each map layout names its plate in its sheet
  * (`state/exploration-maps/*.layout.ts`); a screen with no

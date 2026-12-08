@@ -129,8 +129,9 @@ function main() {
         return null
       }
     }
-    const missing = value === null ? [] : slugErrors(retroTokens(value) ?? [], local)
-    const bad = value === null ? 'has no "Retro:" line' : (retroError(value) ?? (missing.length ? `names ${missing.join('; ')}` : null))
+    const grammar = value === null ? null : retroError(value)
+    const missing = value === null || grammar ? [] : slugErrors(retroTokens(value) ?? [], local)
+    const bad = value === null ? 'has no "Retro:" line' : (grammar ?? (missing.length ? `names ${missing.join('; ')}` : null))
     report(bad ? `pr-retro: the body ${bad}` : `pr-retro: Retro: ${value}`)
     process.exit(bad ? 1 : 0)
   }

@@ -158,14 +158,13 @@ function fellingDamageField(state: CombatEncounterState): { fellingDamage?: numb
 /**
  * The size of the last hit on the foe: the newest log event that lowered the
  * foe's VITAE (a card's damage, a status tick, a spike's return,
- * a RADIANCE, a MERCY burst), or null when none did. It is the size
- * each event logs: a card's damage, a spike logs the whole hit,
- * overkill included; a status tick (clamped to the VITAE it removed), a RADIANCE
- * and a MERCY burst log only what landed.
+ * a RADIANCE, a MERCY burst), or null when none did. It is the amount
+ * each event logs: some sources log the whole hit (overkill included), others
+ * only the VITAE that left the bar.
  *
- * Events read in log order. A spike that starts a damage-instance
- * clock logs the clock's tick before its own event, so when that tick fells the
- * foe the counter is the newer event and names the felling hit. That only
+ * Events read in log order. A spike that starts a damage-instance clock
+ * logs the clock's tick before its own event, so when that tick fells the foe
+ * the spike is the newer event and names the felling hit. That only
  * shifts the tier at the margin; the engine's event order is left as it is.
  */
 export function fellingDamageOf(state: CombatEncounterState): number | null {
