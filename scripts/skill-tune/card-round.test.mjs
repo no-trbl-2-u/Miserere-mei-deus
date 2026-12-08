@@ -96,3 +96,24 @@ test('the judge sees the same Why line on the draft and the kept card', () => {
   assert.equal(new Set(whys).size, 1)
   assert.ok(!whys.includes('w'))
 })
+
+test('measurable: a candidate that only ties the baseline is rejected', () => {
+  const run = (p) => {
+    if (p.startsWith(PROPOSE_START)) return 'ADD: rule beta'
+    if (p.startsWith(DRAFT_START)) return 'plain card'
+    // the judge always names the kept card, whatever the guidance: no candidate can beat the baseline
+    const blocks = p.split(/\n(?=[A-D]: )/).filter((b) => /^[A-D]: /.test(b))
+    return 'ABCD'[blocks.findIndex((b) => !/plain/.test(b))]
+  }
+  const model = makeModel({ cap: 100, run })
+  const res = runCardRound({ records: recs, rulingsOf: () => '', guidance: [], model, measurable: true, heldOut: 'y' })
+  assert.equal(res.proposed.length, 1)
+  assert.equal(res.candidates.length, 1)
+  assert.equal(res.candidates[0].score, res.before)
+  assert.deepEqual(res.kept, [])
+  assert.equal(res.after, res.before)
+  assert.deepEqual(res.samples, [])
+  const text = renderProposal({ date: '2026-12-07', sha: 'abc', res, judge: { verdict: 'measurable', rows: [] }, floor: 50, current: [] })
+  assert.match(text, /No candidate beat the current guidance/)
+  assert.match(text, /No change proposed/)
+})
