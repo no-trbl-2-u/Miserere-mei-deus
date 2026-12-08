@@ -1,5 +1,8 @@
 import assert from 'node:assert/strict'
+import { execFileSync, spawnSync } from 'node:child_process'
+import { existsSync } from 'node:fs'
 import { test } from 'node:test'
+import { fileURLToPath } from 'node:url'
 
 import { DRAFT_START, PROPOSE_START, checkChangeSet, guidanceLines, judgeAgreement, renderProposal, runCardRound } from './card-round.mjs'
 import { makeModel } from './model.mjs'
@@ -116,4 +119,30 @@ test('measurable: a candidate that only ties the baseline is rejected', () => {
   const text = renderProposal({ date: '2026-12-07', sha: 'abc', res, judge: { verdict: 'measurable', rows: [] }, floor: 50, current: [] })
   assert.match(text, /No candidate beat the current guidance/)
   assert.match(text, /No change proposed/)
+})
+
+const CLI = fileURLToPath(new URL('./card-round.mjs', import.meta.url))
+const cli = (...args) => spawnSync(process.execPath, [CLI, ...args], { encoding: 'utf8' })
+const tuningFile = () => {
+  const root = execFileSync('git', ['rev-parse', '--show-toplevel'], { cwd: fileURLToPath(new URL('.', import.meta.url)), encoding: 'utf8' }).trim()
+  return `${root}/plan/ballots/tuning/card-drafting-${new Date().toISOString().slice(0, 10)}.md`
+}
+
+test('main: --dry-run prints the proposal with no model named and writes no file', () => {
+  const had = existsSync(tuningFile())
+  const r = cli('--dry-run')
+  assert.equal(r.status, 0)
+  assert.match(r.stdout, /^# Card drafting tuning round, \d{4}-\d{2}-\d{2}/)
+  assert.match(r.stdout, /Model: none \(dry run\)/)
+  assert.match(r.stdout, /## The judge's agreement with T/)
+  assert.equal(existsSync(tuningFile()), had)
+})
+
+test('main: a bad --cap or an unknown --held family is refused', () => {
+  const cap = cli('--dry-run', '--cap', '0')
+  assert.notEqual(cap.status, 0)
+  assert.match(cap.stderr, /--cap needs a positive integer/)
+  const held = cli('--dry-run', '--held', 'no-such-family')
+  assert.notEqual(held.status, 0)
+  assert.match(held.stderr, /--held needs one of/)
 })
