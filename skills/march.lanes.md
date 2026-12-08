@@ -295,7 +295,7 @@ gh pr checks "loop/<verb>-<slug>" --repo "$GH_REPO" --required --watch --fail-fa
   ## Verify
   - `<command>` -> <summary>
 
-  Retro: <clean | lesson:<slug>, footgun, needs-t:<slug>>   # a slug names a row already in plan/lessons.md or plan/NEEDS_T.md on the head
+  Retro: <clean | lesson:<slug>, footgun, needs-t:<slug>>
 
   Closes #<mirror issue>
   ```

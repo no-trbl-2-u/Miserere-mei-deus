@@ -1226,7 +1226,7 @@ test('the Retro and pr-watch wording edits are pinned as written', () => {
   const flat = (f) => read(f).replace(/\s+/g, ' ')
   assert.match(flat('skills/next.md'), /a `peek` run has no pending close, so it records nothing and reports any trap/, 'next.md Step 6: peek has no close')
   assert.match(flat('skills/plot.md'), /`lesson:<slug>` or `needs-t:<slug>` names a row already in `plan\/lessons\.md` or `plan\/NEEDS_T\.md` on the head/, 'plot.md slug note')
-  assert.match(read('skills/march.lanes.md'), /Retro: <clean \| lesson:<slug>, footgun, needs-t:<slug>> +# a slug names a row already in plan\/lessons\.md or plan\/NEEDS_T\.md on the head/, 'march.lanes template')
+  assert.match(read('skills/march.lanes.md'), /^ *Retro: <clean \| lesson:<slug>, footgun, needs-t:<slug>>$/m, 'march.lanes template: the Retro: line carries nothing after its value, since retroLine reads to end of line')
   assert.match(flat('skills/march.lanes.md'), /each open `loop:pr` PR older than 7 days \("open 7d\+, waiting on T"; `node scripts\/loop-land\.mjs count` gives the numbers but no ages, so read each PR's `created_at`/, 'pr-watch run line')
 })
 
