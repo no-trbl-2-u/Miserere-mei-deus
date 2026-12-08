@@ -53,6 +53,9 @@ needs are done):
 - **191.10** · DT1i: T's ballot notes drafted into staged guidance (T, `/plot asap`, 2026-12-08)
 - **191.9** · DT1l: liked cards kept in a reserve for later slots and lanes (T, `/plot asap`, 2026-12-08)
 - **177.22** · NV1v: no `[content]` fallback can reach a Chapter 1 screen (T, `/plot asap`, 2026-12-05)
+- **177.30** · NV2d: the story-consistency list and its test (T, `/plot asap`, 2026-12-08)
+- **177.31** · NV2e: Green Jelly and the Death Beholder lose their older lore (T, `/plot asap`, 2026-12-08)
+- **177.32** · NV2f: the contradicting lines rewritten in the house voice (T, `/plot asap`, 2026-12-08)
 
 
 **Held** (waits on a person's word; never picked until the
@@ -101,7 +104,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 
 | # | Initiative | Spec | Status | Progress |
 |---|---|---|---|---|
-| 177 | The Narrator's voice, and Chapter 1's unwritten lines in it | [177-nv1-narrator-voice.md](177-nv1-narrator-voice.md) | planned (**Asap**: NV1t, NV1u, NV1v, NV1w, NV1x) | 8 left |
+| 177 | The Narrator's voice, and Chapter 1's unwritten lines in it | [177-nv1-narrator-voice.md](177-nv1-narrator-voice.md) | planned (**Asap**: NV1t, NV1u, NV1v, NV1w, NV1x) | 11 left |
 | 163 | The published APK carries a tester token that can only post | [163-tk1-tester-api-token.md](163-tk1-tester-api-token.md) | planned (**Asap**: 163.3) | 2 left |
 | 166 | T's checks, in one place | [166-ck1-ts-checks.md](166-ck1-ts-checks.md) | planned | 5 left |
 | 119 | Ballots on the phone, verdicts in D1 | [119-bv1-ballot-verdicts.md](119-bv1-ballot-verdicts.md) | planned | 1 left |
