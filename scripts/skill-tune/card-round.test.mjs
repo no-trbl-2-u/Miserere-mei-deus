@@ -1,6 +1,6 @@
 import assert from 'node:assert/strict'
 import { execFileSync, spawnSync } from 'node:child_process'
-import { existsSync } from 'node:fs'
+import { existsSync, readFileSync, readdirSync, statSync } from 'node:fs'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
@@ -128,14 +128,25 @@ const tuningFile = () => {
   return `${root}/plan/ballots/tuning/card-drafting-${new Date().toISOString().slice(0, 10)}.md`
 }
 
+// every file in the tuning dir with its mtime and size, so a rewrite of an existing file shows too
+const tuningSnapshot = () => {
+  const dir = tuningFile().replace(/\/[^/]*$/, '')
+  if (!existsSync(dir)) return {}
+  return Object.fromEntries(readdirSync(dir).map((f) => [f, `${statSync(`${dir}/${f}`).mtimeMs}:${statSync(`${dir}/${f}`).size}`]))
+}
+
 test('main: --dry-run prints the proposal with no model named and writes no file', () => {
   const had = existsSync(tuningFile())
+  const before = tuningSnapshot()
+  const content = had ? readFileSync(tuningFile(), 'utf8') : null
   const r = cli('--dry-run')
   assert.equal(r.status, 0)
   assert.match(r.stdout, /^# Card drafting tuning round, \d{4}-\d{2}-\d{2}/)
   assert.match(r.stdout, /Model: none \(dry run\)/)
   assert.match(r.stdout, /## The judge's agreement with T/)
   assert.equal(existsSync(tuningFile()), had)
+  assert.deepEqual(tuningSnapshot(), before)
+  if (had) assert.equal(readFileSync(tuningFile(), 'utf8'), content)
 })
 
 test('main: a bad --cap or an unknown --held family is refused', () => {
