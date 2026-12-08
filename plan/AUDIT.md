@@ -68,7 +68,7 @@
 - detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.mjs:146`: [control][a1:logic] keptWins judges a 2-card order with no worked examples, not the judge the 50% floor certified; also an unparseable reply (-1) counts as "draft not beaten" and inflates scores.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `card-round.test.mjs:63`: The only measurable-path test covers the keep case; no test rejects a candidate that does not… (PR #1890 review, 2026-12-07)
+### [x] [tests] `card-round.test.mjs:63`: The only measurable-path test covers the keep case; no test rejects a candidate that does not… (PR #1890 review, 2026-12-07) (shipped on `loop/iterate-card-round-test`, a tie is rejected)
 - category: tests
 - impact: 5
 - ease: 5
