@@ -13,15 +13,13 @@ date: 2026-12-08
   - **Two narrators:** the labyrinth's Sophist calls himself the narrator, while the story's narrator is the Keeper (ruling 5). The labyrinth (Aporia) predates the story and sits behind the Lantern Deep's sealed vault, which the story gives to Act 2.
 ~~~
 ~~~ section Design
-- **Story consistency (T, 2026-12-08).** `plan/ballots/story-consistency.md` is the list of contradictions: each row has the line as it stands, where it is, what it contradicts (a ruling, a beat or an approved line, quoted), the fix, and its status. A test reads it: a row marked fixed fails while its old text is still in the source; a row marked open passes. New drafts for Chapter 1 surfaces are checked against the story's rulings and the approved lines before they reach a ballot.
-- **Round 8 of the Chapter 1 ledger** drafts the replacements (two drafts, a and b, at each slot's cruelty stop): the five contradicting map blurbs and the crossroads blurb (within the blurb's 18 words), the bridge's travel prompt, the Breakwater's own smith line for each of its two villages (the harbour town's Osric Kell at his cold forge; the walled manor's smith), and Ann Greave's line per call #10. Every other Breakwater blurb already agrees with the story and is not redrafted.
+- **Story consistency (T, 2026-12-08).** `plan/ballots/story-consistency.md` is the list of contradictions: each row has the line as it stands, where it is, what it contradicts (a ruling, a beat or an approved line, quoted), the fix, and its status. A test reads it: a row marked fixed fails while its old text is still in the source; a row marked open passes. New drafts for Chapter 1 surfaces are checked against the story's rulings and the approved lines before they land.
+- **The replacements, without a ballot (T, 2026-12-08: "Don't bother with another ballot, just fill it in with our voice").** One chunk writes and lands them in the house voice, under the Narrator rules and each surface's word cap: the five contradicting map blurbs and the crossroads blurb (within the blurb's 18 words), the bridge's travel prompt, the Breakwater's own smith line for each of its two villages (the harbour town's Osric Kell at his cold forge; the walled manor's smith), and Ann Greave's line per call #10. Each new line is quoted in its row of the consistency list, so the list is the record of what changed. Every other Breakwater blurb already agrees with the story and is not rewritten. T reads them in the game; a line to change goes through `/bug` or `/plot`.
 ~~~
 ~~~ acceptance
 - **A?storylist** `plan/ballots/story-consistency.md` lists every contradiction above with its quoted line, source, the ruling or line it contradicts, its fix and its status; `scripts/story-consistency.test.mjs` (in root `npm test`) fails on a fixed row whose old text is still in the source; `story-overview.md` gains Open question 6 on the labyrinth per call #12.
 - **A?oldlore** Green Jelly and the Death Beholder carry no line that tells of another creature (per call #11); their descriptions stay; the aftermath test's list of foes with no aftermath lines still passes.
-- **A?storydraft** Round 8 of `plan/ballots/narrator-chapter1.md` drafts two replacements for each line the list marks for redrafting, each within its surface's word cap and the Narrator rules, on a ballot listed in `plan/ballots/index.html`.
-- **A?storyverdict** T's verdict on round 8 is in the ledger's `## Verdicts` (attended).
-- **A?storyland** Each approved round-8 line is in the game, word for word, and its row in the consistency list is marked fixed; the consistency test passes.
+- **A?storyfix** Each line the list marks for rewriting is replaced in the game in the house voice, within its surface's word cap and the Narrator rules, with no ballot; its row quotes the new line and is marked fixed; the consistency test passes.
 ~~~
 ~~~ chunks
 - [ ] **177.?storylist** The story-consistency list and its test · S · closes A?storylist · needs — · alias: NV2d
@@ -30,15 +28,10 @@ date: 2026-12-08
 - [ ] **177.?oldlore** Green Jelly and the Death Beholder lose their older lore · S · closes A?oldlore · needs — · alias: NV2e
   - `axiomancer-mechanics/src/Enemy/enemy.library.ts`: per call #11, Green Jelly's journal and final lines and the Death Beholder's stage, final and journal lines are removed; their descriptions, moves and numbers are untouched. The rows in the consistency list are marked fixed.
   - Measure: the enemy and aftermath tests pass; the consistency test passes; grep finds "Face Broker" and "Hinge-Priest" only in the labyrinth's own content, if at all.
-- [ ] **177.?storydraft** Round 8: the contradicting lines redrafted for T's ballot · M · closes A?storydraft · needs 177.?storylist · alias: NV2f
-  - `plan/ballots/narrator-chapter1.md` (round 8, each slot citing its consistency row) and its ballot page from `ballot-shell.html`, through `/narrate`, from `story-overview.md` and the approved lines of rounds 1 to 7. The crossroads slot follows call #9 and Ann's slot call #10.
-  - Measure: the ballot opens with one slot per redrafted line and two drafts each, every draft within its surface's cap.
-- [ ] **177.?storyverdict** T rules on round 8 (attended) · S · closes A?storyverdict · needs 177.?storydraft · alias: NV2g
-  - T votes (a or b per slot, a note per line to change); the session writes each verdict under the ledger's `## Verdicts`.
-  - Measure: every slot is approved with its final text, rejected, or left for later, by T's word.
-- [ ] **177.?storyland** The approved round-8 lines in the game · S · closes A?storyland · needs 177.?storyverdict · alias: NV2h
-  - `breakwater.layout.ts` (the blurbs), `World/MapEvents/content.ts` (the bridge's travel prompt; a per-village smith line for `bw-t4` and `bw-m5` in place of `ANVIL_LINE` there; the later maps keep `ANVIL_LINE`), and Ann's line where call #10 puts it; the consistency rows marked fixed.
-  - Measure: the consistency test and the narrator verdicts test pass; a 390 px screenshot of each changed screen is in the PR.
+- [ ] **177.?storyfix** The contradicting lines rewritten in the house voice · M · closes A?storyfix · needs 177.?storylist · alias: NV2f
+  - Written under the Narrator rules (`.claude/skills/narrate/SKILL.md`) from `story-overview.md` and the approved lines of `plan/ballots/narrator-chapter1.md` rounds 1 to 7; no ballot, the text lands as written. The crossroads line follows call #9 and Ann's call #10.
+  - `breakwater.layout.ts` (the blurbs), `World/MapEvents/content.ts` (the bridge's travel prompt; a per-village smith line for `bw-t4` and `bw-m5` in place of `ANVIL_LINE` there; the later maps keep `ANVIL_LINE`), and Ann's line where call #10 puts it; each row in the consistency list quotes its new line and is marked fixed.
+  - Measure: the consistency test, the narrator verdicts test and `check-prose` pass; the PR body quotes every old and new line side by side; a 390 px screenshot of each changed screen is in the PR.
 ~~~
 ~~~ questions
 - [T to confirm #9] The crossroads: keep the approved scene's cresset and let the blurb say the frame was the old gallows, given a cresset when its law was forgotten, so the place name, the blurb and the scene all hold. Or: a gallows only (the scene's first panel is redrawn); or a cresset only (the node is renamed and the gallows lines go).
@@ -55,14 +48,5 @@ date: 2026-12-08
 - **177.22** · NV1v: no `[content]` fallback can reach a Chapter 1 screen (T, `/plot asap`, 2026-12-05)
 - **177.?storylist** · NV2d: the story-consistency list and its test (T, `/plot asap`, 2026-12-08)
 - **177.?oldlore** · NV2e: Green Jelly and the Death Beholder lose their older lore (T, `/plot asap`, 2026-12-08)
-- **177.?storydraft** · NV2f: round 8, the contradicting lines redrafted for T's ballot (T, `/plot asap`, 2026-12-08)
-~~~
-
-## Edit plan/README.md
-~~~ old
-- **177.28** · attended: T rules on the enemy aftermath drafts (NV2b) · since: 2026-12-06 · until: T's word · max_age: 30d
-~~~
-~~~ new
-- **177.28** · attended: T rules on the enemy aftermath drafts (NV2b) · since: 2026-12-06 · until: T's word · max_age: 30d
-- **177.?storyverdict** · attended: T rules on round 8, the story-consistency drafts (NV2g) · since: 2026-12-08 · until: 2026-12-16 · max_age: 30d
+- **177.?storyfix** · NV2f: the contradicting lines rewritten in the house voice (T, `/plot asap`, 2026-12-08)
 ~~~
