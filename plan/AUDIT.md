@@ -54,12 +54,12 @@
 
 ## Pending
 
-### [ ] [tests] `card-round.test.mjs:131`: Both new cases pass at the merge base (`could-not-fail`), as expected for a test-only PR over… (PR #1897 review, 2026-12-08)
+### [x] [tests] `card-round.test.mjs:131`: Both new cases pass at the merge base (`could-not-fail`), as expected for a test-only PR over… (PR #1897 review, 2026-12-08)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1897 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1897#issuecomment-7506073984). `scripts/skill-tune/card-round.test.mjs:131`: [tests] Both new cases pass at the merge base (`could-not-fail`), as expected for a test-only PR over existing `main()`. The no-file assertion is weak if today's tuning file already exists.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- next: shipped on `loop/iterate-card-round-nofile`: the dry-run test snapshots the tuning dir (mtime, size) and any existing file's content, so a rewrite fails it; the other half (could-not-fail over existing `main()`) is the intended pin, no change
 
 ### [x] [finding] `card-round.mjs:118`: parseDraft sets `why: ""`, so the judge sees a blank "Why:" on the draft only and can tell it from… (PR #1890 review, 2026-12-07)
 - category: finding
