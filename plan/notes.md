@@ -656,3 +656,7 @@ Defaults taken (no one to ask under the pilot):
 - Region swipe is a touch-start/touch-end threshold (`swipeRegionIndex`), not a horizontal pager, so the grid keeps one vertical scroll.
 - A region's tab star needs every foe beaten and, where a foe has a `mercyEntry`, spared; until 204.3 lands no foe has one, so beaten alone finishes a region.
 - `/foes` is registered in the route table and the linking config; tile taps push `/foes/<slug>`, which 204.5 must add to both.
+
+- Staged `plan/ballots/tuning/card-guidance-2026-12-09.md`: eight guidance lines (variety first), each citing ledger slots or family notes, plus a "Not drafted" list. `docs/lane-creator-drafting.md` is untouched; T rules in 191.5.
+- Default: the twelve "No max" notes are listed under Not drafted, not as a line, since "No caps" in `docs/lane-creator.md` is already a standing rule.
+- Spec 191 #3 (liked box on card ballots only) is left for 191.8 to record, since it edits the same spec lines.
