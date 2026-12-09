@@ -5,7 +5,7 @@
   "183": "Claude|192.0.2.2|vm|2026-11-14T06:15:58.932Z|s:848e08ef",
   "184": "Claude|192.0.2.2|vm|2026-11-14T06:16:02.510Z|s:848e08ef",
   "185": "Claude|192.0.2.2|vm|2026-11-14T06:16:05.054Z|s:848e08ef",
-  "204": "privileged_agent_session|192.0.2.2|vm|2026-12-09T12:53:59.477Z|s:5cea6559~vega",
+  "204": "privileged_agent_session|192.0.2.2|vm|2026-12-09T12:57:08.165Z|s:5cea6559~vega",
   "316": "no-trbl-2-u|10.0.0.208|Artemis|2026-12-08T17:47:39.797Z|s:46bd1c4a",
   "177.20": "claude[bot]|10.1.0.60|runnervm5g69j|2026-12-05T20:27:40.006Z|s:cloud-47565238342",
   "177.21": "claude[bot]|10.1.0.114|runnervm5g69j|2026-12-06T00:58:57.213Z|s:cloud-47589513690",
@@ -16,9 +16,9 @@
   "193.1": "claude[bot]|10.1.0.12|runnervm5g69j|2026-12-05T18:29:33.372Z|s:cloud-47553720204",
   "195.1": "claude[bot]|10.1.1.158|runnervm5g69j|2026-12-06T06:35:40.163Z|s:cloud-47618449209",
   "195.2": "claude[bot]|10.1.0.81|runnervm5g69j|2026-12-06T08:29:20.080Z|s:cloud-47627901840",
-  "204.1": "privileged_agent_session|192.0.2.2|vm|2026-12-09T12:53:59.477Z|s:5cea6559~vega|pr:1907",
-  "204.2": "privileged_agent_session|192.0.2.2|vm|2026-12-09T12:53:59.477Z|s:5cea6559~vega|pr:1906",
-  "204.3": "privileged_agent_session|192.0.2.2|vm|2026-12-09T12:53:59.477Z|s:5cea6559~vega",
-  "204.4": "privileged_agent_session|192.0.2.2|vm|2026-12-09T12:53:59.477Z|s:5cea6559~vega",
-  "204.5": "privileged_agent_session|192.0.2.2|vm|2026-12-09T12:53:59.477Z|s:5cea6559~vega"
+  "204.1": "privileged_agent_session|192.0.2.2|vm|2026-12-09T12:57:08.165Z|s:5cea6559~vega|pr:1907",
+  "204.2": "privileged_agent_session|192.0.2.2|vm|2026-12-09T12:57:08.165Z|s:5cea6559~vega|pr:1906",
+  "204.3": "privileged_agent_session|192.0.2.2|vm|2026-12-09T12:57:08.165Z|s:5cea6559~vega",
+  "204.4": "privileged_agent_session|192.0.2.2|vm|2026-12-09T12:57:08.165Z|s:5cea6559~vega",
+  "204.5": "privileged_agent_session|192.0.2.2|vm|2026-12-09T12:57:08.165Z|s:5cea6559~vega"
 }
