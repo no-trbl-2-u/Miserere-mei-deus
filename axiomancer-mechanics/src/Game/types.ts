@@ -75,6 +75,22 @@ export interface CodexState {
      * before it reads as none seen (`seenDangers` in `seen-dangers.ts`).
      */
     seenDangers?: string[];
+    /**
+     * The foes ledger: per foe slug, how many times the player met it (its
+     * fight started), spared it and felled it (a win without mercy), across
+     * runs. START_COMBAT writes `met`; END_COMBAT writes `spared` or `felled`.
+     * Optional: a save written before it reads as seeded from `defeatedEnemies`
+     * and `unlockedEntries` (`foeTallies` in `foes-ledger.ts`; `seedFoesLedger`
+     * writes the seed on load).
+     */
+    foes?: Partial<Record<EnemySlug, FoeTally>>;
+}
+
+/** One foe's counts in {@link CodexState.foes}. */
+export interface FoeTally {
+    met: number;
+    spared: number;
+    felled: number;
 }
 
 export interface GameState {

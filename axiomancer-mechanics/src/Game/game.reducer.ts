@@ -52,6 +52,7 @@ import { spareWage } from '../Combat/combat.mercy-check';
 import { getRng } from '../Utils/rng';
 import { generateRunId } from './run-loop';
 import { enemySlugOf } from './defeat-ledger';
+import { bumpFoe, seedFoes } from './foes-ledger';
 import { resolveDeath, freshRunKeepingCharacter, runOverState, createShellPlayer } from './death';
 
 /**
@@ -304,9 +305,12 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
                 ...encounter,
                 enemies: [scaledEnemy, ...encounter.enemies.slice(1)],
             };
+            // The foes ledger: the lead foe is met as its fight is staged.
+            const metSlug = enemySlugOf(scaledEnemy);
             return {
                 ...state,
                 currentEncounter: scaledEncounter,
+                ...(metSlug ? { codex: bumpFoe(state.codex, metSlug, { met: 1 }) } : {}),
             };
         }
 
@@ -381,7 +385,9 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
             // A spared foe auto-fires its codex unlock. The entry's id is
             // appended to state.codex.unlockedEntries (de-duped); the store layer
             // surfaces { id, title } on CombatEndReport.journalEntryUnlocked.
-            let nextCodex = state.codex;
+            // An absent foes ledger is seeded from the older records first, before this
+            // fight adds to them, so the fight is not counted twice.
+            let nextCodex = state.codex.foes ? state.codex : { ...state.codex, foes: seedFoes(state.codex) };
             if (spared) {
                 const entry = foe.journalEntry;
                 if (entry && !nextCodex.unlockedEntries.includes(entry.id)) {
@@ -402,6 +408,8 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
                         defeatedEnemies: [...(nextCodex.defeatedEnemies ?? []), slug],
                     };
                 }
+                // The foes ledger: spared or felled, once per won fight.
+                if (slug) nextCodex = bumpFoe(nextCodex, slug, spared ? { spared: 1 } : { felled: 1 });
             }
 
             // The DANGER moves that fired in the fight, any outcome (de-duped).
