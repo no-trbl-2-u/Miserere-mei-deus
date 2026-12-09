@@ -125,6 +125,13 @@ export interface Enemy {
      */
     journalEntry?: CodexEntry;
     /**
+     * Optional second paragraph of the foe's story, told only to a player who
+     * has spared it (what mercy shows of it). A foe that cannot be spared has
+     * none. Read by the foes ledger (`selectBestiary`); the engine never
+     * writes it into the codex.
+     */
+    mercyEntry?: CodexEntry;
+    /**
      * Content-provenance metadata. `addedIn` is an ISO date / phase tag;
      * `tags` are freeform labels (e.g. `'late-game'`, `'boss'`). Both
      * optional and ignored by the combat engine.

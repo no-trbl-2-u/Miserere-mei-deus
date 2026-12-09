@@ -789,7 +789,7 @@ export function cwEncounterPool(nodeId: string, foe: ActOneFoe): MapEventPool {
     };
 }
 
-const CW_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
+export const CW_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
     // c1 — the gibbet
     'cw-5':  { slug: 'float-eye', level: CW_FIGHT_LEVEL_EARLY },
     // c2 — the stone circle, the footbridge
@@ -896,7 +896,7 @@ const bcArrival: CutscenePayload = {
 };
 
 /** Every Beacon Crags fight, pinned (`cwEncounterPool` builds the pool). */
-const BC_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
+export const BC_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
     // c1 — the summit beacon
     'bc-2':  { slug: 'float-eye', level: BC_FIGHT_LEVEL_EARLY },
     // c3 — the ruined chapel (the Green Jelly mid-region), the toll gate
@@ -1000,7 +1000,7 @@ const ldArrival: CutscenePayload = {
 };
 
 /** Every Lantern Deep fight, pinned (`cwEncounterPool` builds the pool). */
-const LD_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
+export const LD_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
     // c1 — the drowned temple, the cathedral
     'ld-3':  { slug: 'float-eye', level: LD_FIGHT_LEVEL_EARLY },
     'ld-5':  { slug: 'float-eye', level: LD_FIGHT_LEVEL_EARLY },
