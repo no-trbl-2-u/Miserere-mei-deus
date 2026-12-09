@@ -842,3 +842,4 @@
 - 2026-12-06 · 177.25 (alias: NV1z) · A fixture on any node marks its before-slot seen · a584fc1f..b5d370ac (#1864)
 - 2026-12-07 · 191.4 (alias: DT1d) · Card tuning round runs; judge below floor, proposes nothing · 52bb482a..87ffb2ea (#1890)
 - 2026-12-09 · 204.2 (alias: FL1b) · Foes ledger UX research written, regions ruled as tabs · 4e1c76ed..4e1c76ed (#1906)
+- 2026-12-09 · 204.1 (alias: FL1a) · Codex counts every foe met, spared and felled; bestiary selector · 231fd61a..231fd61a (#1907)
