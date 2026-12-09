@@ -353,6 +353,7 @@ const useStyles = makeStyles((AXM) => ({
         fontSize: 8,
         letterSpacing: TYPE_ROLES.chip.letterSpacing,
         color: AXM.sulfur,
+        flexShrink: 0,
     },
     foesStrip: { flexDirection: 'row', gap: 12, marginTop: 8 },
     foesFace: { width: 72, alignItems: 'center' },

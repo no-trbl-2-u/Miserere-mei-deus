@@ -7,6 +7,9 @@
 import { describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import React from 'react';
+import { ScrollView, StyleSheet } from 'react-native';
+
+import { VELLUM_INK, VELLUM_OXBLOOD } from '@/components/experience/KitBackdrop';
 
 import MemoirScreen from '@/app/(tabs)/memoir/index';
 import StoryScreen from '@/app/story/index';
@@ -68,6 +71,27 @@ describe('/story: the page', () => {
         expect(screen.getByTestId('story-beat-b-unread')).toBeTruthy();
         const codex = (store.getState() as unknown as { codex: { storyRead?: string[] } }).codex;
         expect(codex.storyRead).toEqual(expect.arrayContaining(['a', 'b']));
+    });
+
+    it('draws the beat title, unread mark and end rule in dark-screen colours, not vellum ink or oxblood', () => {
+        mountStory(storeWith({ storyBeats: ['a', 'b'], storyRead: ['a'] }));
+        const flat = (id: string) => StyleSheet.flatten(screen.getByTestId(id).props.style);
+        const bad = [VELLUM_INK, VELLUM_OXBLOOD];
+        expect(bad).not.toContain(flat('story-beat-b-title').color);
+        expect(bad).not.toContain(flat('story-beat-b-unread').color);
+        expect(bad).not.toContain(flat('story-end-rule').backgroundColor);
+    });
+
+    it('opens scrolled toward the newest beat once laid out', () => {
+        mountStory(storeWith({ storyBeats: ['a', 'b', 'c'], storyRead: ['a', 'b', 'c'] }));
+        const scrollTo = jest.fn();
+        const sv = screen.getByTestId('story-scroll');
+        fireEvent(screen.getByTestId('story-chapter-1-1'), 'layout', { nativeEvent: { layout: { x: 0, y: 100, width: 300, height: 400 } } });
+        fireEvent(screen.getByTestId('story-beat-c'), 'layout', { nativeEvent: { layout: { x: 0, y: 200, width: 300, height: 80 } } });
+        const spy = jest.spyOn(ScrollView.prototype, 'scrollTo').mockImplementation(scrollTo);
+        fireEvent(sv, 'contentSizeChange', 300, 900);
+        expect(scrollTo).toHaveBeenCalledWith({ y: 288, animated: false });
+        spy.mockRestore();
     });
 
     it('goes back on the back control', () => {

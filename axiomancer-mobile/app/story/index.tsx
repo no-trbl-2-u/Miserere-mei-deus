@@ -1,7 +1,7 @@
 /**
  * /story - the Story page: the story so far, told beat by beat.
  *
- * A vellum stack screen under an oxblood heading. It reads like a book: a
+ * A dark screen under a vellum heading. It reads like a book: a
  * heading per act and chapter, then that chapter's told beats in story order,
  * each a short title and one paragraph. It opens scrolled to the newest beat,
  * marks the beats unread when it opened, and marks them all read once seen.
@@ -12,7 +12,7 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
 import { ScrollView, Text, TouchableOpacity, View } from 'react-native';
 
-import { KitDivider, KitHeader, VELLUM_INK, VELLUM_OXBLOOD } from '@/components/experience/KitBackdrop';
+import { KitDivider, KitHeader } from '@/components/experience/KitBackdrop';
 import { ScreenBg } from '@/components/ScreenBg';
 import { SectionLabel } from '@/components/SectionLabel';
 import { useRouter } from '@/lib/platform/router';
@@ -126,13 +126,13 @@ const useStyles = makeStyles((AXM) => ({
         fontFamily: TYPE_ROLES.cardName.fontFamily,
         fontSize: 16,
         lineHeight: 20,
-        color: VELLUM_INK,
+        color: AXM.bone,
     },
     unread: {
         fontFamily: TYPE_ROLES.chip.fontFamily,
         fontSize: 8,
         letterSpacing: TYPE_ROLES.chip.letterSpacing,
-        color: VELLUM_OXBLOOD,
+        color: AXM.sulfur,
     },
     beatBody: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
@@ -141,7 +141,7 @@ const useStyles = makeStyles((AXM) => ({
         color: AXM.bone,
         marginTop: 4,
     },
-    rule: { width: 48, height: 1, backgroundColor: VELLUM_OXBLOOD, marginTop: 14 },
+    rule: { width: 48, height: 1, backgroundColor: AXM.sulfur, marginTop: 14 },
     emptyLine: {
         fontFamily: TYPE_ROLES.narration.fontFamily,
         fontSize: 15,
