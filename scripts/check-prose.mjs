@@ -164,6 +164,7 @@ export const NARRATOR_SURFACES = {
   'line':         { cap: 45, label: 'hazard, rest, dream, travel, quest and description line' },
   'screen':       { cap: 40, label: 'screen copy' },
   'journal':      { cap: 200, label: 'journal' },
+  'foe-story':    { cap: 120, label: 'foe story or mercy story (the foes ledger, spec 204)' },
   'story':        { cap: null, label: 'story screen or cutscene panel', panels: true },
 }
 
@@ -179,6 +180,8 @@ export const NARRATOR_MAX_PANELS = 6
  * `const`/`function` that holds it, is named here. Literals joined with `+`
  * are one line. Enemy journal bodies are the `journal` surface (cap 200: T,
  * 2026-11-12, raised so his own saint beneath page passes unchanged).
+ * A field may be named `<owner>.<key>`: the key inside the object that sits
+ * under `owner` (`mercyEntry.body`), tried before the bare key.
  */
 export const NARRATOR_FIELDS = [
   { file: 'axiomancer-mechanics/src/World/MapEvents/content.ts', fields: {
@@ -216,8 +219,11 @@ export const NARRATOR_FIELDS = [
   { file: 'axiomancer-mobile/state/presenters/relic-source.copy.ts', fields: {
     questRewardSource: 'screen', spareGearSource: 'screen', eliteDropSource: 'screen',
   } },
+  // A foe's story and its mercy story (spec 204): the foes ledger's two paragraphs.
+  // The story keeps the journal cap so T's Saint Beneath page (J-01) passes word
+  // for word; a mercy story is one ledger paragraph, 120 words at most.
   { file: 'axiomancer-mechanics/src/Enemy/enemy.library.ts', fields: {
-    description: 'line', body: 'journal',
+    description: 'line', 'journalEntry.body': 'journal', 'mercyEntry.body': 'foe-story',
   } },
 ]
 
@@ -329,7 +335,7 @@ export function narratorScopes(text, fields) {
 
   const scopes = new Map()
   const panelCounts = []
-  const frames = [{ open: null, key: null, curKey: null, tern: 0, count: 0, index: 0 }]
+  const frames = [{ open: null, key: null, curKey: null, tern: 0, count: 0, index: 0, owner: null }]
   let decl = null
   let group = null
   for (let k = 0; k < tokens.length; k++) {
@@ -345,6 +351,8 @@ export function narratorScopes(text, fields) {
       if (v === '(' || v === '[' || v === '{') {
         frames.push({
           open: v, key: v === '{' ? null : (top.curKey ?? top.key), curKey: null, tern: 0, count: 0, index: tok.index,
+          // The key an object sits under, so a field can be named `owner.key` (`mercyEntry.body`).
+          owner: v === '{' ? top.curKey : top.owner,
         })
       } else if (v === ')' || v === ']' || v === '}') {
         if (frames.length > 1) {
@@ -370,8 +378,10 @@ export function narratorScopes(text, fields) {
       const prev = tokens[k - 1]
       const continues = Boolean(group) && prev?.t === 'p' && prev.value === '+' && tokens[k - 2]?.t === 's'
       const key = top.curKey ?? top.key
+      const qualified = key != null && top.owner != null ? `${top.owner}.${key}` : null
       let name = null
       if (continues) name = group.name
+      else if (qualified != null && Object.hasOwn(fields, qualified)) name = qualified
       else if (key != null && Object.hasOwn(fields, key)) name = key
       else if (decl != null && Object.hasOwn(fields, decl)) name = decl
       if (!continues) {

@@ -39,6 +39,8 @@ export interface CreateEnemyOptions {
     causeLines?: CauseLines;
     /** Optional per-foe codex / journal entry. */
     journalEntry?: CodexEntry;
+    /** Optional mercy story, told once the foe is spared. See `Enemy.mercyEntry`. */
+    mercyEntry?: CodexEntry;
     /** Content-provenance metadata. */
     addedIn?: string;
     tags?: string[];
@@ -207,7 +209,7 @@ export function createEnemy(options: CreateEnemyOptions): Enemy {
         cards, xpReward, effects = [],
         spareStory,
         finalBlowLines, mercyLines, causeLines,
-        journalEntry, addedIn, tags,
+        journalEntry, mercyEntry, addedIn, tags,
         portraitAsset,
         vitae, keywords, stages, phases,
     } = options;
@@ -231,6 +233,8 @@ export function createEnemy(options: CreateEnemyOptions): Enemy {
         mercyLines,
         causeLines,
         journalEntry,
+        // Only a foe that has one carries the key (spec 204: the foes ledger's second paragraph).
+        ...(mercyEntry ? { mercyEntry } : {}),
         addedIn,
         tags,
         portraitAsset,
