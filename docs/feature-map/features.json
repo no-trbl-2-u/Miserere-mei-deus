@@ -292,6 +292,35 @@
       }
     },
     {
+      "id": "area:Story",
+      "name": "Story",
+      "kind": "engine-area",
+      "group": "engine",
+      "source": "axiomancer-mechanics/src/Story",
+      "named": false,
+      "reachable": {
+        "value": true,
+        "source": "coupling path from a reachable route: route:index -> area:Game -> area:Story"
+      },
+      "played": {
+        "value": true,
+        "source": "coupling path from a played route: route:index -> area:Game -> area:Story"
+      },
+      "driven": {
+        "value": false,
+        "source": null
+      },
+      "tested": {
+        "value": true,
+        "source": "axiomancer-mechanics/src/Story/story-so-far.test.ts"
+      },
+      "needsPitch": {
+        "value": false,
+        "missing": null,
+        "source": "plan/2026-09-25-refactor-strategy.decisions.md D1"
+      }
+    },
+    {
       "id": "area:World",
       "name": "The world",
       "kind": "engine-area",
@@ -2426,6 +2455,18 @@
     {
       "kind": "coupling",
       "from": "area:Game",
+      "to": "area:Story",
+      "file": "axiomancer-mechanics/src/Game/game.reducer.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Game",
+      "to": "area:Story",
+      "file": "axiomancer-mechanics/src/Game/index.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Game",
       "to": "area:World",
       "file": "axiomancer-mechanics/src/Game/act1-progression.ts"
     },
@@ -2644,6 +2685,30 @@
       "from": "area:NPCs",
       "to": "area:World",
       "file": "axiomancer-mechanics/src/NPCs/types.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Story",
+      "to": "area:Enemy",
+      "file": "axiomancer-mechanics/src/Story/story-beats.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Story",
+      "to": "area:Game",
+      "file": "axiomancer-mechanics/src/Story/story-so-far.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Story",
+      "to": "area:World",
+      "file": "axiomancer-mechanics/src/Story/story-beats.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Story",
+      "to": "area:World",
+      "file": "axiomancer-mechanics/src/Story/story-so-far.ts"
     },
     {
       "kind": "coupling",

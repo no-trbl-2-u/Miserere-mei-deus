@@ -341,11 +341,272 @@ test('the ballot shell pitches no colour and prints none', () => {
   assert.match(html, /BallotKit\.mount\(\{ ballotId: BALLOT_ID/);
   assert.doesNotMatch(html, /BallotKit\.(colorOf|colorLabel|colorTally|tallyWords|COLOR_TINTS)/);
   assert.doesNotMatch(html, /data-tally=/, 'no tab keeps a colour tally');
-  assert.match(html, /`KEEP \$\{keep\[0\]\}`/, 'the Generate text names the kept card alone');
+  assert.equal(kit.cardVerdictLine('P-01', IDS, ['P-01a'], [], '', ''), 'P-01: KEEP P-01a | cut: P-01b, P-01c', 'the Generate text names the kept card alone');
 });
 
 test('the docs say colours come after the picks', () => {
   const doc = readFileSync(join(ROOT, 'docs/lane-creator.md'), 'utf8');
   assert.match(doc, /## Colours after the picks/);
   assert.doesNotMatch(doc, /## Pitching a colour/);
+});
+
+// Phase DT1h (spec 191.8): the "liked, not chosen" box and a keep's short reason.
+
+const IDS = ['P-01a', 'P-01b', 'P-01c'];
+
+test('a slot line with no liked mark and no reason is the line it always was', () => {
+  assert.equal(kit.cardVerdictLine('P-01', IDS, ['P-01a'], [], '', ''), 'P-01: KEEP P-01a | cut: P-01b, P-01c');
+  assert.equal(kit.cardVerdictLine('P-01', IDS, ['P-01a'], undefined, undefined, ' No max '), 'P-01: KEEP P-01a | cut: P-01b, P-01c | note: No max');
+  assert.equal(kit.cardVerdictLine('P-01', IDS, ['P-01a', 'P-01c'], [], '', ''), 'P-01: MERGE P-01a + P-01c | cut: P-01b');
+  assert.equal(kit.cardVerdictLine('P-01', IDS, IDS, [], '', ''), 'P-01: MERGE P-01a + P-01b + P-01c | cut: -');
+  assert.equal(kit.cardVerdictLine('P-01', IDS, [], [], '', ''), 'P-01: CUT slot');
+});
+
+test('a liked mark adds `| liked:` after cut and before note; a reason follows liked', () => {
+  assert.equal(
+    kit.cardVerdictLine('P-01', IDS, ['P-01a'], ['P-01b'], 'cleanest trigger', ''),
+    'P-01: KEEP P-01a | cut: P-01b, P-01c | liked: P-01b | reason: cleanest trigger',
+  );
+  assert.equal(
+    kit.cardVerdictLine('P-01', IDS, ['P-01a'], ['P-01c', 'P-01b'], 'the PAID jump feels right', 'No max'),
+    'P-01: KEEP P-01a | cut: P-01b, P-01c | liked: P-01b, P-01c | reason: the PAID jump feels right | note: No max',
+  );
+  assert.equal(kit.cardVerdictLine('P-01', IDS, ['P-01a'], ['P-01b'], '', ''), 'P-01: KEEP P-01a | cut: P-01b, P-01c | liked: P-01b');
+  assert.equal(kit.cardVerdictLine('P-01', IDS, ['P-01a'], [], 'cleanest trigger', ''), 'P-01: KEEP P-01a | cut: P-01b, P-01c | reason: cleanest trigger');
+});
+
+test('a liked id that is also kept is dropped, and a reason needs a keep', () => {
+  assert.equal(kit.cardVerdictLine('P-01', IDS, ['P-01a'], ['P-01a', 'P-01b'], '', ''), 'P-01: KEEP P-01a | cut: P-01b, P-01c | liked: P-01b');
+  assert.equal(kit.cardVerdictLine('P-01', IDS, [], ['P-01b'], 'orphan', ''), 'P-01: CUT slot | liked: P-01b');
+  assert.equal(kit.cardVerdictLine('P-01', IDS, ['P-01a'], ['P-09z'], '', ''), 'P-01: KEEP P-01a | cut: P-01b, P-01c', 'an id of another slot is not printed');
+});
+
+test('a `|` typed in a reason is replaced so the line still parses', () => {
+  assert.equal(kit.cleanReason('  FREE | PAID\n jump  '), 'FREE / PAID jump');
+  const line = kit.cardVerdictLine('P-01', IDS, ['P-01a'], [], 'a | b | c', 'note | here');
+  assert.equal(line, 'P-01: KEEP P-01a | cut: P-01b, P-01c | reason: a / b / c | note: note | here');
+});
+
+test('a draft round trips liked ids and reasons, and one without them is unchanged', () => {
+  const draft = { kept: ['P-01a'], notes: {}, general: '', liked: ['P-01b'], reasons: { 'P-01': ' cleanest trigger ', 'P-02': ' ' } };
+  const back = plain(kit.restoreDraft(kit.serialiseDraft(draft)));
+  assert.deepEqual(back, { kept: ['P-01a'], notes: {}, general: '', savedAt: null, liked: ['P-01b'], reasons: { 'P-01': 'cleanest trigger' } });
+  const stored = JSON.parse(kit.serialiseDraft({ kept: [], notes: {}, general: '', liked: [], reasons: {} }));
+  assert.ok(!('liked' in stored) && !('reasons' in stored), 'nothing ticked stores nothing');
+  assert.deepEqual(plain(kit.restoreDraft(JSON.stringify({ v: 1, kept: [], liked: ['P-01b', 3], reasons: { 'P-01': 'x', 'P-02': 4 } }))).liked, ['P-01b']);
+});
+
+/** The shell's script run against a stub page, to read what it renders. */
+function loadShell(likedBox) {
+  let html = readFileSync(join(LEDGER, 'ballot-shell.html'), 'utf8');
+  html = html.replace('const LIKED_BOX = true;', `const LIKED_BOX = ${likedBox};`);
+  const script = html.match(/<script>\n([\s\S]*?)<\/script>/)[1];
+  const el = () => ({ innerHTML: '', textContent: '', value: '', addEventListener() {}, setAttribute() {}, querySelectorAll: () => [], querySelector: () => null });
+  const document = {
+    documentElement: { dataset: {} },
+    getElementById: () => el(),
+    querySelectorAll: () => [],
+    querySelector: () => el(),
+    addEventListener() {},
+  };
+  const context = vm.createContext({ document, BallotKit: { ...kit, mount() {} }, matchMedia: () => ({ matches: false }) });
+  return vm.runInContext(`${script}\n({ cardHtml, slotHtml, SLOTS, CARDS })`, context);
+}
+
+test('the shell shows the liked box and the reason line when its data sets LIKED_BOX, and neither otherwise', () => {
+  const on = loadShell(true);
+  assert.match(on.cardHtml(on.CARDS[0], 'x'), /class="like" type="checkbox" value="P-01a"/);
+  const slotOn = on.slotHtml(on.SLOTS[0]);
+  assert.equal((slotOn.match(/class="like"/g) || []).length, 3, "one box on each of the slot's three candidates");
+  assert.match(slotOn, /data-reason="P-01"/);
+  assert.match(slotOn, /data-note="P-01"/);
+
+  const off = loadShell(false);
+  assert.doesNotMatch(off.cardHtml(off.CARDS[0], 'x'), /class="like"/);
+  const slotOff = off.slotHtml(off.SLOTS[0]);
+  assert.doesNotMatch(slotOff, /class="like"|data-reason/);
+  assert.match(slotOff, /class="pick"/);
+  assert.match(slotOff, /data-note="P-01"/);
+});
+
+test('the shell builds its verdict line through the kit', () => {
+  const html = readFileSync(join(LEDGER, 'ballot-shell.html'), 'utf8');
+  assert.match(html, /BallotKit\.cardVerdictLine\(/);
+  assert.match(html, /const LIKED_BOX = true;/);
+});
+
+test('a narrator ballot shows no liked box and no reason line', () => {
+  for (const b of indexBallots()) {
+    if (b.kind === 'cards') continue;
+    const html = readFileSync(join(LEDGER, b.file), 'utf8');
+    assert.doesNotMatch(html, /class="like"|data-reason|LIKED_BOX/, `${b.file} shows neither`);
+  }
+});
+
+test('the README names the box, the reason and the segments', () => {
+  const doc = readFileSync(join(LEDGER, 'README.md'), 'utf8');
+  assert.match(doc, /LIKED_BOX/);
+  assert.match(doc, /\| liked: <ids> \| reason: <text> \| note:/);
+});
+
+// ---- the second box, behaviourally: the shell's glue and the kit's collect and restore ----
+
+test('a row from the Worker carries its liked ids and reasons, so applying it leaves no stale tick', () => {
+  const verdictText = [
+    'BALLOT',
+    '-- Payoff --',
+    'P-01: KEEP P-01a | cut: P-01b, P-01c | liked: P-01b | reason: cleanest trigger',
+    'P-02: KEEP P-02a | cut: P-02b | liked: P-02a, P-02b | note: tweak | liked: P-02c | reason: not a reason',
+    'E-01: CUT slot | liked: E-01c',
+  ].join('\n');
+  const row = { kept: ['P-01a', 'P-02a'], notes: { 'P-02': 'tweak' }, general: '', receivedAt: '2026-12-09T10:00:00.000Z', verdictText };
+  const d = plain(kit.rowToDraft(row));
+  assert.deepEqual(d.liked, ['P-01b', 'P-02b', 'E-01c'], 'a kept id is never liked; a note that quotes liked: is not read');
+  assert.deepEqual(d.reasons, { 'P-01': 'cleanest trigger' });
+  // a row whose lines carry no liked segment replaces the page's ticks with none
+  const bare = plain(kit.rowToDraft({ ...row, verdictText: 'P-01: KEEP P-01a | cut: P-01b, P-01c' }));
+  assert.deepEqual(bare.liked, []);
+  assert.deepEqual(bare.reasons, {});
+  // a row with no text says nothing about the box, so the page leaves it be
+  const none = plain(kit.rowToDraft({ ...row, verdictText: undefined }));
+  assert.ok(!('liked' in none) && !('reasons' in none));
+});
+
+/** A page of two slots as plain objects the shell and the kit can read: checkboxes in cardwraps, reason and note inputs. */
+function fakePage() {
+  const cards = ['P-01a', 'P-01b', 'P-01c', 'P-02a', 'P-02b', 'P-02c'].map((id) => {
+    const wrap = {};
+    const mk = (cls) => ({
+      value: id, checked: false, dataset: {}, classList: { contains: (c) => c === cls },
+      closest: (sel) => (sel === '.cardwrap' ? wrap : null),
+    });
+    const pick = mk('pick');
+    const like = mk('like');
+    wrap.querySelector = (sel) => (sel === '.like' ? like : sel === '.pick' ? pick : null);
+    return { id, pick, like };
+  });
+  const notes = ['P-01', 'P-02'].map((s) => ({ value: '', dataset: { note: s } }));
+  const reasons = ['P-01', 'P-02'].map((s) => ({ value: '', dataset: { reason: s } }));
+  const els = {};
+  const listeners = {};
+  const el = (id) => (els[id] ||= {
+    id, value: '', textContent: '', innerHTML: '', hidden: false,
+    addEventListener(type, fn) { (listeners[id + ':' + type] ||= []).push(fn); },
+    setAttribute() {}, insertAdjacentElement() {}, select() {}, parentNode: {},
+  });
+  const byAttr = (sel) => {
+    const m = /^\[data-(note|reason)="([^"]+)"\]$/.exec(sel);
+    if (!m) return null;
+    return (m[1] === 'note' ? notes : reasons).find((n) => n.dataset[m[1]] === m[2]) || null;
+  };
+  const document = {
+    documentElement: { dataset: {} },
+    getElementById: (id) => el(id),
+    createElement: () => ({ setAttribute() {}, addEventListener() {}, parentNode: null }),
+    querySelectorAll(sel) {
+      if (sel === '.pick:checked') return cards.filter((c) => c.pick.checked).map((c) => c.pick);
+      if (sel === '.like:checked') return cards.filter((c) => c.like.checked).map((c) => c.like);
+      if (sel === '.pick') return cards.map((c) => c.pick);
+      if (sel === '.like') return cards.map((c) => c.like);
+      if (sel === '[data-note]') return notes;
+      if (sel === '[data-reason]') return reasons;
+      return [];
+    },
+    querySelector: (sel) => byAttr(sel) || el(sel),
+    addEventListener(type, fn) { (listeners['document:' + type] ||= []).push(fn); },
+  };
+  const fire = (key, ...args) => (listeners[key] || []).forEach((fn) => fn(...args));
+  return { cards, notes, reasons, document, el, fire };
+}
+
+test('the shell: a keep and a liked mark on one card clear each other, the last tick winning, and the slot line follows', () => {
+  const page = fakePage();
+  const html = readFileSync(join(LEDGER, 'ballot-shell.html'), 'utf8');
+  const script = html.match(/<script>\n([\s\S]*?)<\/script>/)[1];
+  const context = vm.createContext({ document: page.document, BallotKit: { ...kit, mount() {} }, matchMedia: () => ({ matches: false }) });
+  const shell = vm.runInContext(`${script}\n({ sheet, slotLine, SLOTS })`, context);
+  const card = (id) => page.cards.find((c) => c.id === id);
+  const tick = (box) => { box.checked = true; page.fire('slots:change', { target: box }); };
+
+  tick(card('P-01a').like);
+  tick(card('P-01a').pick);
+  assert.equal(card('P-01a').like.checked, false, 'ticking the keep clears the liked box');
+  tick(card('P-01a').like);
+  assert.equal(card('P-01a').pick.checked, false, 'ticking the liked box clears the keep');
+  assert.equal(card('P-01a').like.checked, true);
+  assert.equal(shell.slotLine(shell.SLOTS[0], []), 'P-01: CUT slot | liked: P-01a');
+
+  // unticking is no tick: the other box is left alone
+  card('P-02b').like.checked = true;
+  card('P-02b').pick.checked = false;
+  page.fire('slots:change', { target: card('P-02b').pick });
+  assert.equal(card('P-02b').like.checked, true);
+
+  // the keep, the other candidates' liked mark and the reason reach the line through the kit
+  tick(card('P-01b').pick);
+  page.reasons[0].value = 'cleanest | trigger';
+  page.notes[0].value = 'tweak';
+  assert.equal(
+    shell.slotLine(shell.SLOTS[0], ['P-01b']),
+    'P-01: KEEP P-01b | cut: P-01a, P-01c | liked: P-01a | reason: cleanest / trigger | note: tweak',
+  );
+  assert.match(shell.sheet(), /^P-02: .*liked: P-02b/m);
+});
+
+/** The kit mounted on a fake page over a Map-backed localStorage; `extra` adds globals such as fetch. */
+function bootKit(page, memory, extra = {}) {
+  const localStorage = {
+    getItem: (k) => (memory.has(k) ? memory.get(k) : null),
+    setItem: (k, v) => memory.set(k, String(v)),
+    removeItem: (k) => memory.delete(k),
+  };
+  const context = vm.createContext({ document: page.document, localStorage, navigator: {}, confirm: () => true, ...extra });
+  vm.runInContext(readFileSync(join(LEDGER, 'ballot-kit.js'), 'utf8'), context);
+  context.BallotKit.mount({ ballotId: 'rehearsal-x', sheet: () => 'sheet' });
+}
+
+test('mount collects liked ids and reasons into the draft and restores them on a reload', () => {
+  const memory = new Map();
+  const first = fakePage();
+  bootKit(first, memory);
+  first.cards[0].pick.checked = true;
+  first.cards[1].like.checked = true;
+  first.reasons[0].value = '  cleanest trigger ';
+  first.fire('document:change');
+  const stored = JSON.parse(memory.get('ballot:rehearsal-x:draft'));
+  assert.deepEqual(stored.kept, ['P-01a']);
+  assert.deepEqual(stored.liked, ['P-01b']);
+  assert.deepEqual(stored.reasons, { 'P-01': 'cleanest trigger' });
+
+  const second = fakePage();
+  bootKit(second, memory);
+  assert.deepEqual(second.cards.filter((c) => c.like.checked).map((c) => c.id), ['P-01b'], 'the liked tick is back');
+  assert.deepEqual(second.cards.filter((c) => c.pick.checked).map((c) => c.id), ['P-01a']);
+  assert.equal(second.reasons[0].value, 'cleanest trigger');
+  assert.equal(second.reasons[1].value, '');
+  assert.match(second.el('status').textContent, /Draft restored from this device/);
+
+  // a stored draft that has one card both kept and liked restores the keep only
+  memory.set('ballot:rehearsal-x:draft', JSON.stringify({ v: 1, kept: ['P-02a'], notes: {}, general: '', liked: ['P-02a', 'P-02b'] }));
+  const third = fakePage();
+  bootKit(third, memory);
+  assert.deepEqual(third.cards.filter((c) => c.like.checked).map((c) => c.id), ['P-02b']);
+});
+
+test('a newer online row replaces the device draft, liked box and reasons included', async () => {
+  const memory = new Map([
+    ['ballot:api', JSON.stringify({ url: 'https://api.example.dev', token: 't' })],
+    ['ballot:rehearsal-x:draft', JSON.stringify({ v: 1, kept: ['P-01a'], notes: {}, general: '', liked: ['P-01b'], reasons: { 'P-01': 'old' }, savedAt: '2026-12-09T09:00:00.000Z' })],
+  ]);
+  const row = {
+    id: 1, status: 'draft', receivedAt: '2026-12-09T10:00:00.000Z', kept: ['P-01b'], notes: {}, general: null,
+    verdictText: 'P-01: KEEP P-01b | cut: P-01a, P-01c | liked: P-01a | reason: now\nP-02: CUT slot | liked: P-02c',
+  };
+  const fetch = async () => fakeResponse(200, { ballotVerdicts: [row] });
+  const page = fakePage();
+  bootKit(page, memory, { fetch });
+  await new Promise((r) => setTimeout(r, 20));
+  assert.deepEqual(page.cards.filter((c) => c.pick.checked).map((c) => c.id), ['P-01b']);
+  assert.deepEqual(page.cards.filter((c) => c.like.checked).map((c) => c.id), ['P-01a', 'P-02c'], "the old liked tick is gone and the row's are on");
+  assert.equal(page.reasons[0].value, 'now');
 });

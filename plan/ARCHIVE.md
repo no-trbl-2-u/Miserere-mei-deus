@@ -844,3 +844,7 @@
 - 2026-12-09 · 204.2 (alias: FL1b) · Foes ledger UX research written, regions ruled as tabs · 4e1c76ed..4e1c76ed (#1906)
 - 2026-12-09 · 204.1 (alias: FL1a) · Codex counts every foe met, spared and felled; bestiary selector · 231fd61a..231fd61a (#1907)
 - 2026-12-09 · 204.4 (alias: FL1d) · Journal FOES row and the Foes ledger's region tabs and grid · 66cbff19..a7f2c949 (#1909)
+- 2026-12-09 · 191.10 (alias: DT1i) · T's ballot notes drafted into staged drafting guidance · c6b3629b..c6b3629b (#1912)
+- 2026-12-09 · 191.8 (alias: DT1h) · Card ballots get a liked-not-chosen box and a keep reason · b4f2f32c..b4f2f32c (#1914)
+- 2026-12-09 · 205.1 (alias: SO1a) · Story beats told by triggers, kept across runs · 6766fe91..6766fe91 (#1915)
+- 2026-12-09 · 191.9 (alias: DT1l) · Liked cards join a generated reserve; online rows keep liked ticks · 716d5316..716d5316 (#1916)

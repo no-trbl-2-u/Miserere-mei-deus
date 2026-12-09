@@ -45,7 +45,13 @@ the load from the save need the Pages site.
    set `const BALLOT_ID = '<family>-<YYYY-MM-DD>';` (lowercase letters, digits
    and hyphens, 3 to 64), and end the script with
    `BallotKit.mount({ ballotId: BALLOT_ID, sheet, onChange: refresh });`.
-4. **The `BALLOTS` entry.** Add `{ id, family, file, ledger, status: 'open',
+4. **The second box (card families).** The shell sets `const LIKED_BOX = true;`
+   and a card-family ballot keeps it: each candidate gets a second, optional box,
+   "liked, not chosen" (a card T likes and is not keeping), and each slot an
+   optional one-line reason beside the keep. A page whose data sets it `false`
+   shows neither; narrator and other ballots never carry it. Ticking a card's keep
+   box clears its liked box and the other way round. The `BALLOTS` entry follows.
+5. **The `BALLOTS` entry.** Add `{ id, family, file, ledger, status: 'open',
    date, kind }` to `index.html`, with `id` equal to the page's `BALLOT_ID`
    and `kind` one of the index's `KINDS`; add `thumb` (a picture next to the
    index) when the ballot has one. When
@@ -68,6 +74,20 @@ query tool on database `miserere`, table `ballot_verdicts`, `WHERE status =
 'final'`. A `draft` row is progress, never a verdict, even when it is newer
 than the last `final` one (T is revising). The session running the ballot
 writes the ledger's Verdicts section from it by hand.
+
+**The slot line.** A card ballot's line is `P-01: KEEP P-01a | cut: P-01b, P-01c
+| liked: <ids> | reason: <text> | note: <text>`. `liked:` appears only when a
+liked box is ticked and `reason:` only when a keep has one; each sits after `cut:`
+and before `note:`, in that order, and a line with neither is the line it always
+was (every ledger already written still reads). A `|` typed in a reason is turned
+into `/`. A reason is not an edit: a keep with a reason and no note is still clean.
+`scripts/skill-tune/card-data.mjs` reads them as `liked` (ids) and `reason`.
+
+**The reserve.** Every liked card, and every new draft T keeps on an A/B ballot, is listed in
+`plan/ballots/card-reserve.md`, generated from the ledgers by `node scripts/skill-tune/card-reserve.mjs`
+(never edited; regenerate it when a card ballot closes). An A/B ballot's key (which ids are new) lives in
+its family's ledger only, as `## A/B key <ballot-id>` (a fence: `page: <file>`, then `<id> = new|original`
+for every id on the page) and `## A/B verdicts <ballot-id>` (T's lines in a fence).
 
 A ballot T finished with **Mark complete** on a device with no token has no
 `final` row: its verdict is the text T pastes into the session.

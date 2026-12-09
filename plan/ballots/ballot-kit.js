@@ -31,7 +31,9 @@
       token is never in a file, a URL or a query string.
 
   DOM the kit reads: `.pick` checkboxes (value = candidate id), `[data-note]`
-  inputs (value of the attribute = slot id), `#general`, `#gen`, `#copy` and
+  inputs (value of the attribute = slot id), optional `.like` checkboxes
+  ("liked, not chosen", value = candidate id) and `[data-reason]` inputs (a
+  keep's short why, attribute = slot id), `#general`, `#gen`, `#copy` and
   `#out`. It adds the Save, Save and submit, Mark complete and Clear buttons and a
   status line after Copy.
 
@@ -91,6 +93,38 @@
     return out;
   }
 
+  /**
+   * A keep's short reason as one clean segment: whitespace collapsed, and a `|`
+   * typed in it turned into `/` so the verdict line still splits on ` | `.
+   */
+  function cleanReason(text) {
+    return String(text == null ? '' : text).replace(/\|/g, '/').replace(/\s+/g, ' ').trim();
+  }
+
+  /**
+   * One card-family slot's verdict line. `ids` are the slot's candidates, `kept`
+   * the ticked ids, `liked` the "liked, not chosen" ids. The segments run
+   * `cut:`, `liked:`, `reason:`, `note:`; a segment with nothing to say is left
+   * out, so a ballot that ticks no liked box and types no reason prints the
+   * line it always did. A liked id that is also kept is dropped (a keep is not
+   * "not chosen"); a reason counts only beside a keep.
+   */
+  function cardVerdictLine(slot, ids, kept, liked, reason, note) {
+    var keep = ids.filter(function (id) { return kept.indexOf(id) !== -1; });
+    var cut = ids.filter(function (id) { return kept.indexOf(id) === -1; });
+    var likedIds = ids.filter(function (id) { return (liked || []).indexOf(id) !== -1 && kept.indexOf(id) === -1; });
+    var why = keep.length ? cleanReason(reason) : '';
+    var text = String(note == null ? '' : note).trim();
+    var verdict = keep.length === 0 ? 'CUT slot'
+      : keep.length === 1 ? 'KEEP ' + keep[0]
+      : 'MERGE ' + keep.join(' + ');
+    return slot + ': ' + verdict +
+      (keep.length ? ' | cut: ' + (cut.join(', ') || '-') : '') +
+      (likedIds.length ? ' | liked: ' + likedIds.join(', ') : '') +
+      (why ? ' | reason: ' + why : '') +
+      (text ? ' | note: ' + text : '');
+  }
+
   /** The draft as stored: kept ids, the non-blank notes, the general note, when it was saved. */
   function serialiseDraft(draft) {
     var stored = {
@@ -99,6 +133,9 @@
       notes: cleanNotes(draft.notes),
       general: String(draft.general || ''),
     };
+    if (draft.liked && draft.liked.length) stored.liked = draft.liked.slice();
+    var reasons = cleanNotes(draft.reasons);
+    if (Object.keys(reasons).length) stored.reasons = reasons;
     if (typeof draft.savedAt === 'string' && draft.savedAt) stored.savedAt = draft.savedAt;
     return JSON.stringify(stored);
   }
@@ -118,15 +155,55 @@
         if (typeof raw.notes[slot] === 'string') notes[slot] = raw.notes[slot];
       });
     }
-    return {
+    var draft = {
       kept: Array.isArray(raw.kept) ? raw.kept.filter(function (id) { return typeof id === 'string'; }) : [],
       notes: notes,
       general: typeof raw.general === 'string' ? raw.general : '',
       savedAt: typeof raw.savedAt === 'string' && !isNaN(Date.parse(raw.savedAt)) ? raw.savedAt : null,
     };
+    if (Array.isArray(raw.liked)) draft.liked = raw.liked.filter(function (id) { return typeof id === 'string'; });
+    if (raw.reasons && typeof raw.reasons === 'object') {
+      draft.reasons = {};
+      Object.keys(raw.reasons).forEach(function (slot) {
+        if (typeof raw.reasons[slot] === 'string') draft.reasons[slot] = raw.reasons[slot];
+      });
+    }
+    return draft;
   }
 
-  /** A stored row from the Worker as a draft the page can apply, stamped with its `receivedAt`. */
+  /**
+   * The liked ids and keep reasons a verdict text carries, read from its slot
+   * lines (`P-01: KEEP P-01a | cut: ... | liked: P-01b | reason: x | note: y`).
+   * Only the segments ahead of a line's `note:` count, so a note that quotes
+   * ` | liked: ` is not read as one. The Worker stores the text whole but keeps
+   * no column for these two, so a row's text is where they live.
+   */
+  function likedAndReasons(text) {
+    var liked = [];
+    var reasons = {};
+    String(text || '').split('\n').forEach(function (line) {
+      var m = /^([^:|]+): /.exec(line);
+      if (!m) return;
+      var head = line.slice(m[0].length).split(' | note: ')[0].split(' | ');
+      head.slice(1).forEach(function (seg) {
+        if (seg.indexOf('liked: ') === 0) {
+          seg.slice(7).split(', ').forEach(function (id) { if (id && liked.indexOf(id) === -1) liked.push(id); });
+        } else if (seg.indexOf('reason: ') === 0) {
+          var why = cleanReason(seg.slice(8));
+          if (why) reasons[m[1]] = why;
+        }
+      });
+    });
+    return { liked: liked, reasons: reasons };
+  }
+
+  /**
+   * A stored row from the Worker as a draft the page can apply, stamped with its
+   * `receivedAt`. A row whose text is there also carries its liked ids (a keep
+   * wins over a liked mark, so none is both) and keep reasons, so applying it
+   * replaces the page's second box too instead of leaving the old ticks; a row
+   * with no text leaves the box as it is.
+   */
   function rowToDraft(row) {
     var notes = {};
     if (row.notes && typeof row.notes === 'object') {
@@ -134,12 +211,18 @@
         if (typeof row.notes[slot] === 'string') notes[slot] = row.notes[slot];
       });
     }
-    return {
+    var draft = {
       kept: Array.isArray(row.kept) ? row.kept.filter(function (id) { return typeof id === 'string'; }) : [],
       notes: notes,
       general: typeof row.general === 'string' ? row.general : '',
       savedAt: row.receivedAt,
     };
+    if (typeof row.verdictText === 'string') {
+      var extra = likedAndReasons(row.verdictText);
+      draft.liked = extra.liked.filter(function (id) { return draft.kept.indexOf(id) === -1; });
+      draft.reasons = extra.reasons;
+    }
+    return draft;
   }
 
   /**
@@ -372,15 +455,24 @@
 
     var picks = function () { return Array.prototype.slice.call(doc.querySelectorAll('.pick')); };
     var noteInputs = function () { return Array.prototype.slice.call(doc.querySelectorAll('[data-note]')); };
+    // A card-family ballot with the second box on adds `.like` checkboxes and `[data-reason]` inputs.
+    var likes = function () { return Array.prototype.slice.call(doc.querySelectorAll('.like')); };
+    var reasonInputs = function () { return Array.prototype.slice.call(doc.querySelectorAll('[data-reason]')); };
 
     var read = function () {
       var notes = {};
       noteInputs().forEach(function (n) { notes[n.dataset.note] = n.value; });
-      return {
+      var state = {
         kept: picks().filter(function (p) { return p.checked; }).map(function (p) { return p.value; }),
         notes: notes,
         general: general.value,
       };
+      if (likes().length) state.liked = likes().filter(function (l) { return l.checked; }).map(function (l) { return l.value; });
+      if (reasonInputs().length) {
+        state.reasons = {};
+        reasonInputs().forEach(function (r) { state.reasons[r.dataset.reason] = r.value; });
+      }
+      return state;
     };
 
     /** Keeps the on-screen ballot on the device, stamped now unless `savedAt` is given. */
@@ -397,6 +489,9 @@
       picks().forEach(function (p) { p.checked = draft.kept.indexOf(p.value) !== -1; });
       noteInputs().forEach(function (n) { n.value = draft.notes[n.dataset.note] || ''; });
       general.value = draft.general;
+      // A draft from before the second box (or a row with no text) leaves its ticks as they are; a kept card is never also liked.
+      if (draft.liked) likes().forEach(function (l) { l.checked = draft.liked.indexOf(l.value) !== -1 && draft.kept.indexOf(l.value) === -1; });
+      if (draft.reasons) reasonInputs().forEach(function (r) { r.value = draft.reasons[r.dataset.reason] || ''; });
       onChange();
     };
 
@@ -460,7 +555,7 @@
     // does not bring back an older online save the player just cleared.
     clear.addEventListener('click', function () {
       if (!root.confirm('Clear every tick and note on this ballot? This cannot be undone.')) return;
-      apply({ kept: [], notes: {}, general: '' });
+      apply({ kept: [], notes: {}, general: '', liked: [], reasons: {} });
       autosave();
       out.value = '';
       if (store) { try { store.removeItem(doneKey); } catch (e) { /* nothing to remove */ } }
@@ -560,9 +655,12 @@
     serialiseComplete: serialiseComplete,
     restoreComplete: restoreComplete,
     completeWords: completeWords,
+    cleanReason: cleanReason,
+    cardVerdictLine: cardVerdictLine,
     serialiseDraft: serialiseDraft,
     restoreDraft: restoreDraft,
     rowToDraft: rowToDraft,
+    likedAndReasons: likedAndReasons,
     rowIsNewer: rowIsNewer,
     formatTime: formatTime,
     loadedWords: loadedWords,
