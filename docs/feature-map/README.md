@@ -47,6 +47,7 @@ Briefs: `plan/phases/phase_FM1_feature_map.md`, `plan/phases/phase_FM2_modular_f
 | Items | engine area | yes | yes | yes | yes | no |
 | Log | engine area | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Log") |
 | NPCs | engine area | yes | yes | yes | yes | no |
+| Story | engine area | yes | yes | no | yes | no |
 | The world | engine area | yes | yes | yes | yes | no |
 | The dev menu | dev route | yes | yes | yes | yes | no |
 | Devart | dev route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Devart") |
@@ -124,6 +125,7 @@ Features with no name from `game-model.md` vocabulary; each keeps its path-deriv
 - Game (`area:Game`)
 - Log (`area:Log`)
 - NPCs (`area:NPCs`)
+- Story (`area:Story`)
 - Devart (`route:devart`)
 - Devart Rooms (`route:devart/rooms`)
 - Devdefeat (`route:devdefeat`)

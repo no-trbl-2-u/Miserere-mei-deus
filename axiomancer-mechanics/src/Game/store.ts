@@ -83,6 +83,7 @@ const DURABLE_ACTIONS: ReadonlySet<GameAction['type']> = new Set<GameAction['typ
     'ACCEPT_QUEST_STEP', // Spends the quest node: a reload must not re-offer it.
     'TURN_IN_QUEST_STEP', // Pays the step once: a reload must not lose the payout.
     'UNLOCK_CODEX_ENTRY', // Persist codex unlock immediately.
+    'MARK_STORY_READ', // Persist the read mark.
 ]);
 
 /**
