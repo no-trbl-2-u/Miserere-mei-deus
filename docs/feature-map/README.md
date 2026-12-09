@@ -32,6 +32,7 @@ Briefs: `plan/phases/phase_FM1_feature_map.md`, `plan/phases/phase_FM2_modular_f
 | Rest | route | yes | yes | yes | yes | no |
 | Saves | route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Saves") |
 | Settings | route | yes | yes | yes | yes | no |
+| Story | route | yes | yes | yes | yes | no |
 | Travel | route | yes | yes | yes | yes | no |
 | Village | route | yes | yes | yes | yes | no |
 | Village Rest | route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Village Rest") |
@@ -87,6 +88,7 @@ Routes with no outgoing player-flow edge to another feature, not counting the sh
 - Reward (`route:item-reward`)
 - Quest (`route:quest`)
 - Rest (`route:rest`)
+- Story (`route:story`)
 - Travel (`route:travel`)
 - The Labyrinth (`route:labyrinth`)
 - Devart (`route:devart`)
@@ -118,6 +120,7 @@ Features with no name from `game-model.md` vocabulary; each keeps its path-deriv
 - Quest (`route:quest`)
 - Saves (`route:saves`)
 - Settings (`route:settings`)
+- Story (`route:story`)
 - Travel (`route:travel`)
 - Village (`route:village`)
 - Village Rest (`route:village/rest`)

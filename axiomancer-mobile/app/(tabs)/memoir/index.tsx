@@ -132,6 +132,25 @@ export default function MemoirScreen() {
                     <Text style={styles.subline}>{vm.headerSubline}</Text>
                 </View>
 
+                {/* Story */}
+                <View style={styles.section} testID="memoir-story">
+                    {LEDGER_VELLUM && <KitDivider piece="divider-ornate-ink" />}
+                    <TouchableOpacity
+                        accessibilityRole="button"
+                        accessibilityLabel={vm.story.accessibilityLabel}
+                        onPress={() => router.push('/story')}
+                        testID="memoir-story-open"
+                    >
+                        <LedgerHeading>{vm.story.eyebrow}</LedgerHeading>
+                        <View style={styles.storyRow}>
+                            <Text style={styles.storyTitle} testID="memoir-story-title">{vm.story.title}</Text>
+                            {vm.story.unread && (
+                                <Text style={styles.storyUnread} testID="memoir-story-unread">{vm.story.unreadLabel}</Text>
+                            )}
+                        </View>
+                    </TouchableOpacity>
+                </View>
+
                 {/* Chronicle */}
                 <View style={styles.section} testID="memoir-chronicle">
                     {LEDGER_VELLUM && <KitDivider piece="divider-ornate-ink" />}
@@ -322,6 +341,20 @@ const useStyles = makeStyles((AXM) => ({
         marginTop: 1,
     },
     foesTotals: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone, marginTop: 6, textAlign: 'left' },
+    storyRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6 },
+    storyTitle: {
+        fontFamily: TYPE_ROLES.narration.fontFamily,
+        fontSize: 12,
+        color: AXM.bone,
+        flexShrink: 1,
+    },
+    storyUnread: {
+        fontFamily: TYPE_ROLES.chip.fontFamily,
+        fontSize: 8,
+        letterSpacing: TYPE_ROLES.chip.letterSpacing,
+        color: AXM.sulfur,
+        flexShrink: 0,
+    },
     foesStrip: { flexDirection: 'row', gap: 12, marginTop: 8 },
     foesFace: { width: 72, alignItems: 'center' },
     foesPortrait: { width: 56, height: 56 },

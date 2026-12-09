@@ -23,6 +23,10 @@ test('the upgrade screen and the rest site select the rest-upgrade shot (UP1j)',
     assert.deepEqual(routesForPaths(['axiomancer-mobile/app/rest/index.tsx'], names).routes, ['rest-upgrade'])
 })
 
+test('the story page selects the story shot', () => {
+    assert.deepEqual(routesForPaths(['axiomancer-mobile/app/story/index.tsx'], names).routes, ['story'])
+})
+
 test('every rule names only real routes', () => {
     for (const rule of RULES.filter((r) => r.routes !== ALL)) {
         for (const n of rule.routes) assert.ok(names.includes(n), `${rule.test} names ${n}`)

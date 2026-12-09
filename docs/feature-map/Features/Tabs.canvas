@@ -15,7 +15,7 @@
 			"x": 1060,
 			"y": 0,
 			"width": 340,
-			"height": 430,
+			"height": 560,
 			"label": "Elsewhere"
 		},
 		{
@@ -99,11 +99,21 @@
 			"color": "1"
 		},
 		{
+			"id": "elsewhere:route:story",
+			"type": "file",
+			"file": "Features/Story.md",
+			"x": 1100,
+			"y": 300,
+			"width": 260,
+			"height": 90,
+			"color": "4"
+		},
+		{
 			"id": "elsewhere:route:dev",
 			"type": "file",
 			"file": "Features/The dev menu.md",
 			"x": 1100,
-			"y": 300,
+			"y": 430,
 			"width": 260,
 			"height": 90,
 			"color": "4"
@@ -212,6 +222,12 @@
 			"id": "flow:route:(tabs)/memoir->elsewhere:route:foes",
 			"fromNode": "route:(tabs)/memoir",
 			"toNode": "elsewhere:route:foes",
+			"color": "5"
+		},
+		{
+			"id": "flow:route:(tabs)/memoir->elsewhere:route:story",
+			"fromNode": "route:(tabs)/memoir",
+			"toNode": "elsewhere:route:story",
 			"color": "5"
 		},
 		{

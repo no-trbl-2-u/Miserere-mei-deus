@@ -686,3 +686,8 @@ Defaults taken (no one to ask under the pilot):
 - The tile route gained `?region=<id>`; stepping uses `router.replace`.
 - Carried from the 204.4 review: the pager no longer writes a stale region on a tap (a test holds a stale touch handler across a tab press), the finished-region star has a screen test, glyph inks and the silhouette tint are asserted, the memoir totals line is left-aligned with its strip, and `/foes` and `/foes/<slug>` are in the visual smoke routes with baselines.
 - The spec's two open questions were settled by T on 2026-12-09 and 204.1's close records them, so this close edits no spec text.
+
+- Default taken (spec open question 4, still open for T): STORY is the journal tab's first row, above the chronicle.
+- Default taken: the page draws the NEW mark on beats unread when it opened, for that visit only, and marks every told beat read on open (`MARK_STORY_READ`).
+- Chapter headings read `ACT n · CHAPTER m · NAME` from a small name table in `story.engine.ts` (only 1-1, THE BREAKWATER, today); a later chapter's beats add its name there.
+- New route `/story` is registered in the router, the stack layout, the feature-map seams and the visual smoke routes (baselines `story.png`, `memoir.png`).
