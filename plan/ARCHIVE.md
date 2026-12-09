@@ -849,3 +849,4 @@
 - 2026-12-09 · 205.1 (alias: SO1a) · Story beats told by triggers, kept across runs · 6766fe91..6766fe91 (#1915)
 - 2026-12-09 · 191.9 (alias: DT1l) · Liked cards join a generated reserve; online rows keep liked ticks · 716d5316..716d5316 (#1916)
 - 2026-12-09 · 204.5 (alias: FL1e) · A foe's entry page, stepped by swipe and arrows · 5d08a854..17882218 (#1911)
+- 2026-12-09 · 205.3 (alias: SO1c) · Journal STORY row and the Story page, unread mark · 53bf8dca..02a38fd9 (#1917)
