@@ -486,7 +486,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/foes.screen.test.tsx, axiomancer-mobile/components/__tests__/ErrorBoundary.test.tsx, axiomancer-mobile/components/experience/__tests__/self-ledger-satchel.test.tsx, ..."
+        "source": "axiomancer-mobile/app/__tests__/foes.screen.test.tsx, axiomancer-mobile/app/__tests__/story.screen.test.tsx, axiomancer-mobile/components/__tests__/ErrorBoundary.test.tsx, ..."
       },
       "needsPitch": {
         "value": true,
@@ -1275,6 +1275,35 @@
         "value": false,
         "missing": null,
         "source": "braindump/2026-11-01-card-face-meaning.md"
+      }
+    },
+    {
+      "id": "route:story",
+      "name": "Story",
+      "kind": "route",
+      "group": "world",
+      "source": "axiomancer-mobile/app/story/index.tsx",
+      "named": false,
+      "reachable": {
+        "value": true,
+        "source": "flow path from route:index: route:index -> route:(tabs)/memoir -> route:story"
+      },
+      "played": {
+        "value": true,
+        "source": "flow path from route:index past no shell gate: route:index -> route:(tabs)/memoir -> route:story"
+      },
+      "driven": {
+        "value": true,
+        "source": "axiomancer-mobile/scripts/feature-map-e2e.mjs, axiomancer-mobile/scripts/smoke-screens.mjs"
+      },
+      "tested": {
+        "value": true,
+        "source": "axiomancer-mobile/app/__tests__/story.screen.test.tsx"
+      },
+      "needsPitch": {
+        "value": false,
+        "missing": null,
+        "source": "plan/2026-09-25-refactor-strategy.decisions.md D1"
       }
     },
     {
@@ -3818,6 +3847,12 @@
       "from": "route:(tabs)/memoir",
       "to": "area:Game",
       "file": "axiomancer-mobile/state/presenters/memoir.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/memoir",
+      "to": "area:Game",
+      "file": "axiomancer-mobile/state/presenters/story.engine.ts"
     },
     {
       "kind": "coupling",
@@ -7097,6 +7132,24 @@
     },
     {
       "kind": "coupling",
+      "from": "route:story",
+      "to": "area:Game",
+      "file": "axiomancer-mobile/state/GameStoreProvider.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:story",
+      "to": "area:Game",
+      "file": "axiomancer-mobile/state/presenters/story.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:story",
+      "to": "area:Log",
+      "file": "axiomancer-mobile/lib/platform/router.ts"
+    },
+    {
+      "kind": "coupling",
       "from": "route:travel",
       "to": "area:Game",
       "file": "axiomancer-mobile/state/GameStoreProvider.tsx"
@@ -8030,6 +8083,12 @@
       "from": "route:(tabs)/memoir",
       "to": "route:rest",
       "file": "axiomancer-mobile/components/RestGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:(tabs)/memoir",
+      "to": "route:story",
+      "file": "axiomancer-mobile/app/(tabs)/memoir/index.tsx"
     },
     {
       "kind": "flow",
@@ -10332,6 +10391,84 @@
     {
       "kind": "flow",
       "from": "route:settings",
+      "to": "route:village",
+      "file": "axiomancer-mobile/components/EventGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:story",
+      "to": "route:blacksmith",
+      "file": "axiomancer-mobile/components/BlacksmithGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:story",
+      "to": "route:cache",
+      "file": "axiomancer-mobile/components/CacheGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:story",
+      "to": "route:chapter-complete",
+      "file": "axiomancer-mobile/components/TravelGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:story",
+      "to": "route:combat-encounter",
+      "file": "axiomancer-mobile/components/CombatGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:story",
+      "to": "route:cutscene",
+      "file": "axiomancer-mobile/components/EventGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:story",
+      "to": "route:dialogue",
+      "file": "axiomancer-mobile/components/EventGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:story",
+      "to": "route:hazard",
+      "file": "axiomancer-mobile/components/HazardGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:story",
+      "to": "route:item-reward",
+      "file": "axiomancer-mobile/components/item-reward/ItemRewardGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:story",
+      "to": "route:labyrinth",
+      "file": "axiomancer-mobile/components/LabyrinthGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:story",
+      "to": "route:quest",
+      "file": "axiomancer-mobile/components/QuestGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:story",
+      "to": "route:rest",
+      "file": "axiomancer-mobile/components/RestGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:story",
+      "to": "route:travel",
+      "file": "axiomancer-mobile/components/TravelGate.tsx"
+    },
+    {
+      "kind": "flow",
+      "from": "route:story",
       "to": "route:village",
       "file": "axiomancer-mobile/components/EventGate.tsx"
     },

@@ -27,6 +27,7 @@ route in Tabs, from `axiomancer-mobile/app/(tabs)/memoir/index.tsx`.
 - [[Features/Inventory|Inventory]]
 - [[Features/Settings|Settings]]
 - [[Features/Foes|Foes]]
+- [[Features/Story|Story]]
 
 ## Uses
 

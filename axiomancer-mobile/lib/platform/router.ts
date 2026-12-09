@@ -86,6 +86,7 @@ export const ROUTE_TABLE: Readonly<Record<string, RouteEntry>> = {
   rest: { screen: 'rest/index', tab: false },
   quest: { screen: 'quest/index', tab: false },
   foes: { screen: 'foes/index', tab: false },
+  story: { screen: 'story/index', tab: false },
   // A foe's entry page: `/foes/<slug>` is the one dynamic route. `parseHref`
   // matches it by shape and passes the slug as the `slug` param.
   'foes/[slug]': { screen: 'foes/[slug]', tab: false },
@@ -145,6 +146,7 @@ export const linking = {
       'rest/index': 'rest',
       'quest/index': 'quest',
       'foes/index': 'foes',
+      'story/index': 'story',
       'foes/[slug]': 'foes/:slug',
       'travel/index': 'travel',
       'cache/index': 'cache',

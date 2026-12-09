@@ -112,7 +112,7 @@
 		{
 			"id": "area:Story",
 			"type": "file",
-			"file": "Features/Story.md",
+			"file": "Features/Story (area-Story).md",
 			"x": 340,
 			"y": 430,
 			"width": 260,

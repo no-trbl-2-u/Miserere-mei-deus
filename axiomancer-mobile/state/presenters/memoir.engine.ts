@@ -32,6 +32,7 @@ import { hazardDeathCount } from '../hazard/store-actions';
 import { REST_KEEPSAKE_FLAG_PREFIX } from '../rest/store-actions';
 import { CACHE_KEEPSAKE_FLAG_PREFIX } from '../cache/store-actions';
 import { questTitle } from './engine-id-copy';
+import { buildStoryRow, STORY_ROW_EMPTY_LINE, STORY_ROW_HINT, STORY_TITLE, STORY_UNREAD_LABEL, type StoryRowViewModel } from './story.engine';
 import { buildFoesRow, FOES_ROW_EMPTY_LINE, FOES_TITLE, type FoesRowViewModel } from './foes.engine';
 
 /**
@@ -144,6 +145,8 @@ export interface MemoirViewModel {
     };
     /** REMAINS section — death tally, keepsakes and Soul jar. */
     remains: MemoirRemainsViewModel;
+    /** STORY row: the newest beat's title and an unread mark; a tap opens `/story`. */
+    story: StoryRowViewModel;
     /** FOES row — the ledger's totals and the last three foes met; a tap opens `/foes`. */
     foes: FoesRowViewModel;
     /** Empty-state copy lines. */
@@ -321,6 +324,13 @@ const FALLBACK_VM: MemoirViewModel = Object.freeze({
         forgotten: Object.freeze([]) as ReadonlyArray<MemoirQuestRow>,
     }) as MemoirViewModel['quests'],
     remains: DEFAULT_REMAINS,
+    story: Object.freeze({
+        eyebrow: STORY_TITLE,
+        title: STORY_ROW_EMPTY_LINE,
+        unread: false,
+        unreadLabel: STORY_UNREAD_LABEL,
+        accessibilityLabel: STORY_ROW_HINT,
+    }) as StoryRowViewModel,
     foes: Object.freeze({
         eyebrow: FOES_TITLE,
         totalsLine: 'SEEN 0 \u00b7 BEATEN 0',
@@ -591,6 +601,7 @@ export function selectMemoirViewModel(state: MemoirStateInput): MemoirViewModel 
     const foes = state.codex
         ? buildFoesRow(selectBestiary(state), Object.keys(foeTallies(state)))
         : FALLBACK_VM.foes;
+    const story = state.codex ? buildStoryRow(state) : FALLBACK_VM.story;
     return freezeViewModel({
         ...FALLBACK_VM,
         headerSubline: subline,
@@ -601,6 +612,7 @@ export function selectMemoirViewModel(state: MemoirStateInput): MemoirViewModel 
             forgotten: Object.freeze([]) as readonly MemoirQuestRow[],
         },
         remains,
+        story,
         foes,
     });
 }
