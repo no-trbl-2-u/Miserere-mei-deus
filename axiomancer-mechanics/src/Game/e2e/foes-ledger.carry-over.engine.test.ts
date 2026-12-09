@@ -10,7 +10,7 @@ import { nullAdapter } from '../persistence/null.adapter';
 import { createNewGameState, GAME_STATE_VERSION } from '../game.reducer';
 import { foeTally } from '../foes-ledger';
 import { migrate, seedFoesLedger, selectBestiary } from '../../index';
-import { FloatEye, GreenJelly } from '../../Enemy/enemy.library';
+import { FloatEye, QuayCrab } from '../../Enemy/enemy.library';
 
 describe('FL1a: the ledger across runs and saves', () => {
     it('a run end and a new run keep the tallies', () => {
@@ -25,10 +25,10 @@ describe('FL1a: the ledger across runs and saves', () => {
 
     it('a fresh spare tallies spared and unlocks its entry', () => {
         const store = createGameStore(nullAdapter);
-        store.getState().startCombat(GreenJelly);
+        store.getState().startCombat(QuayCrab);
         store.getState().endCombat('victory', undefined, { spared: true });
-        expect(foeTally(store.getState(), 'green-jelly')).toEqual({ met: 1, spared: 1, felled: 0 });
-        expect(store.getState().codex.unlockedEntries).toContain('codex-green-jelly');
+        expect(foeTally(store.getState(), 'quay-crab')).toEqual({ met: 1, spared: 1, felled: 0 });
+        expect(store.getState().codex.unlockedEntries).toContain('journal-quay-crab');
     });
 
     it('a JSON save round-trip keeps codex.foes and does not re-seed over it', () => {

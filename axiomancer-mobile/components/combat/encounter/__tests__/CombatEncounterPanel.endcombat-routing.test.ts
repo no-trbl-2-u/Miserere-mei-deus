@@ -146,8 +146,19 @@ describe('applyHazardOutcome: routes through endCombat (phase 54)', () => {
         const state = store.getState();
         expect(state.currentEncounter).toBeUndefined();
         expect(state.flags).toContain(greenJelly.spareStory!.flagSet);
-        expect(state.codex.unlockedEntries).toContain(greenJelly.journalEntry!.id);
+        expect(greenJelly.journalEntry).toBeUndefined();
         expect(state.player!.experience).toBe(xpBefore);
+    });
+
+    it('a foe spared at the check unlocks its journal entry', () => {
+        const store = createAppStore({ adapter: createMemoryAdapter() });
+        const quayCrab = ENEMY_REGISTRY['quay-crab'];
+        store.getState().startCombat(quayCrab);
+        const finalState = { ...openEncounter(quayCrab), mercyCheck: 'spared' as const };
+
+        applyHazardOutcome(store, 'victory' as CombatOutcome, finalState, quayCrab);
+
+        expect(store.getState().codex.unlockedEntries).toContain(quayCrab.journalEntry!.id);
     });
 
     it('sparing a kill-objective target completes its quest and grants the quest reward', () => {

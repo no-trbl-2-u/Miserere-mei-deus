@@ -1883,7 +1883,7 @@ export function processBetweenPhases(
         });
         if (pending) {
             stagesEntered.push((enemy.stages ?? []).indexOf(pending));
-            events.push({ kind: 'stage-entered', enemyId: enemy.id, name: pending.name, text: pending.text });
+            events.push({ kind: 'stage-entered', enemyId: enemy.id, name: pending.name, text: pending.text ?? '' });
             if (pending.cleanse) {
                 // Everything the player invested in afflicting it is gone. The
                 // cruellest stage effect, and the reason a DoT deck needs a

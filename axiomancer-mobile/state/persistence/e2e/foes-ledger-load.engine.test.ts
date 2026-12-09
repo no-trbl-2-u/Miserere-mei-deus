@@ -15,10 +15,10 @@ describe('the foes ledger through the mobile load path', () => {
         const { foes: _f, ...codex } = fresh.codex;
         const loaded = roundTrip({
             ...fresh,
-            codex: { ...codex, defeatedEnemies: ['float-eye'], unlockedEntries: ['codex-green-jelly'] },
+            codex: { ...codex, defeatedEnemies: ['float-eye'], unlockedEntries: ['journal-quay-crab'] },
         });
         expect(loaded.codex.foes?.['float-eye']).toEqual({ met: 1, spared: 0, felled: 1 });
-        expect(loaded.codex.foes?.['green-jelly']).toEqual({ met: 1, spared: 1, felled: 0 });
+        expect(loaded.codex.foes?.['quay-crab']).toEqual({ met: 1, spared: 1, felled: 0 });
     });
 
     it('keeps a ledger the save already carries', () => {

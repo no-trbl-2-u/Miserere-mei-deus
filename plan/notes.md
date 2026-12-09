@@ -691,3 +691,9 @@ Defaults taken (no one to ask under the pilot):
 - Default taken: the page draws the NEW mark on beats unread when it opened, for that visit only, and marks every told beat read on open (`MARK_STORY_READ`).
 - Chapter headings read `ACT n · CHAPTER m · NAME` from a small name table in `story.engine.ts` (only 1-1, THE BREAKWATER, today); a later chapter's beats add its name there.
 - New route `/story` is registered in the router, the stack layout, the feature-map seams and the visual smoke routes (baselines `story.png`, `memoir.png`).
+
+- Removed from `enemy.library.ts`: Green Jelly's journal and final lines; the Death Beholder's stage lines, final lines and journal. Descriptions, moves, numbers, mercy lines, cause lines, the Jelly's spare flag and the Beholder's stage names and numbers stay. SC-10 to SC-14 are marked fixed in `plan/ballots/story-consistency.md` in the same commit.
+- A stage's `text` is now optional (`EnemyStage`), so the Beholder's three stages carry a name and numbers and no line; the log shows the banner alone for such a stage.
+- Not in the spec's list, so kept: the two foes' `causeLines` (the Beholder's still speak of "his chapel"), and the Beholder's stage names ("EVERY DOOR HE REMEMBERS", "THE HINGES TURN INWARD", "WHAT SHUTS, STAYS SHUT"). Both are for T or the 134.5 sessions.
+- Green Jelly no longer has a codex entry, so a Spare of it unlocks none and an old save's `codex-green-jelly` seeds no `spared` tally (it reads as felled). Tests that used the Jelly to pin the generic Spare-unlock path now use the Quay Crab, or a Jelly given a test entry.
+- "Face Broker" and "Hinge-Priest" now appear only in `plan/` (the consistency list, spec 177) and `plan/labyrinth/DESIGN.md`.

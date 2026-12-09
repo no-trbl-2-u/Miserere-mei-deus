@@ -752,7 +752,7 @@ export function selectCombatLogLines(events: readonly CombatEvent[]): CombatLogL
             case 'stage-entered':
                 out.push({
                     kind: e.kind, side: 'enemy', color: LOG_STAGE_COLOR,
-                    text: `‡ ${e.name.toUpperCase()} ‡ ${e.text}`,
+                    text: e.text ? `‡ ${e.name.toUpperCase()} ‡ ${e.text}` : `‡ ${e.name.toUpperCase()} ‡`,
                     float: `‡ ${e.name.toUpperCase()} ‡`,
                 });
                 break;
