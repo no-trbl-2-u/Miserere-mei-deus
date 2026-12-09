@@ -61,6 +61,6 @@ Measure: 5 open · 0 closed · next A6
 - [ ] **205.2** Chapter 1's story beats, in the house voice · S · closes A3 · needs 205.1 · alias: SO1b
   - `axiomancer-mechanics/content/story/story-beats.ts`: six to eight Chapter 1 beats written under the Narrator rules (`.claude/skills/narrate/SKILL.md`) from `story-overview.md`'s beat sheet and the approved scene and quest text, each with its trigger. No ballot: the text lands as written. A content test and the Breakwater walk (`src/World/e2e/breakwater.engine.test.ts`) check the triggers and the order; `scripts/check-prose.mjs` reads the bodies.
   - Measure: the tests and `check-prose` pass; the PR body quotes every beat so T can read them in one place.
-- [ ] **205.3** The STORY row and the Story page · M · closes A4, A5 · needs 205.1, 204.4 · alias: SO1c
+- [ ] **205.3** The STORY row and the Story page · M · closes A4, A5 · needs 205.1 · alias: SO1c
   - `axiomancer-mobile/state/presenters/memoir.engine.ts` (the row), `app/(tabs)/memoir/index.tsx` (the row, after spec 204's FOES row lands so the two do not collide), `state/presenters/story.engine.ts` (new, the view-model over `selectStorySoFar`), `app/story/index.tsx` (new), and screen tests.
   - Measure: the tests pass; 390 px screenshots of the journal row with an unread beat and of a part-told Chapter 1 page are in the PR.

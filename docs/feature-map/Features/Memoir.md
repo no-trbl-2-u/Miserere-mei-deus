@@ -26,6 +26,7 @@ route in Tabs, from `axiomancer-mobile/app/(tabs)/memoir/index.tsx`.
 - [[Features/The map|The map]]
 - [[Features/Inventory|Inventory]]
 - [[Features/Settings|Settings]]
+- [[Features/Foes|Foes]]
 
 ## Uses
 
@@ -37,6 +38,7 @@ Code it uses, as plain text so Graph view draws player flow only.
 - Effects
 - Game
 - Items
+- Log
 - NPCs
 - The world
 

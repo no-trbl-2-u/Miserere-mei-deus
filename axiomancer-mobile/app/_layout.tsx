@@ -61,6 +61,7 @@ import DeathReturnScreen from './death-return/index';
 import GameOverScreen from './game-over/index';
 import CacheScreen from './cache/index';
 import QuestScreen from './quest/index';
+import FoesScreen from './foes/index';
 import TravelScreen from './travel/index';
 import BlacksmithScreen from './blacksmith/index';
 import VillageScreen from './village/index';
@@ -380,6 +381,11 @@ function RootLayout() {
               name="quest/index"
               component={QuestScreen}
               options={{ headerShown: false, presentation: 'fullScreenModal', gestureEnabled: false }}
+            />
+            <Stack.Screen
+              name="foes/index"
+              component={FoesScreen}
+              options={{ headerShown: false, presentation: 'fullScreenModal' }}
             />
             <Stack.Screen
               name="travel/index"

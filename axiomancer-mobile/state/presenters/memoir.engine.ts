@@ -21,6 +21,8 @@ import type {
     TypedGameEvent,
 } from '@mechanics';
 import {
+    foeTallies,
+    selectBestiary,
     isCombatEndedEvent,
     isDialogueAppliedEvent,
     isLevelUpEvent,
@@ -30,6 +32,7 @@ import { hazardDeathCount } from '../hazard/store-actions';
 import { REST_KEEPSAKE_FLAG_PREFIX } from '../rest/store-actions';
 import { CACHE_KEEPSAKE_FLAG_PREFIX } from '../cache/store-actions';
 import { questTitle } from './engine-id-copy';
+import { buildFoesRow, FOES_ROW_EMPTY_LINE, FOES_TITLE, type FoesRowViewModel } from './foes.engine';
 
 /**
  * Honest signature for `selectMemoirViewModel`: takes engine
@@ -141,6 +144,8 @@ export interface MemoirViewModel {
     };
     /** REMAINS section — death tally, keepsakes and Soul jar. */
     remains: MemoirRemainsViewModel;
+    /** FOES row — the ledger's totals and the last three foes met; a tap opens `/foes`. */
+    foes: FoesRowViewModel;
     /** Empty-state copy lines. */
     emptyChronicle: string;
     emptyQuests: string;
@@ -316,6 +321,13 @@ const FALLBACK_VM: MemoirViewModel = Object.freeze({
         forgotten: Object.freeze([]) as ReadonlyArray<MemoirQuestRow>,
     }) as MemoirViewModel['quests'],
     remains: DEFAULT_REMAINS,
+    foes: Object.freeze({
+        eyebrow: FOES_TITLE,
+        totalsLine: 'SEEN 0 \u00b7 BEATEN 0',
+        lastMet: Object.freeze([]),
+        emptyLine: FOES_ROW_EMPTY_LINE,
+        accessibilityLabel: 'Open the Foes ledger',
+    }) as FoesRowViewModel,
     emptyChronicle: 'the page is bare.',
     emptyQuests: 'no errands written here.',
     emptyKeepsakes: 'nothing kept.',
@@ -576,6 +588,9 @@ export function selectMemoirViewModel(state: MemoirStateInput): MemoirViewModel 
     const completed = buildCompletedRows(log?.completed);
     const chronicle = buildChronicle(state._recentEvents);
     const remains = buildRemains(state.flags, player?.bankedSouls);
+    const foes = state.codex
+        ? buildFoesRow(selectBestiary(state), Object.keys(foeTallies(state)))
+        : FALLBACK_VM.foes;
     return freezeViewModel({
         ...FALLBACK_VM,
         headerSubline: subline,
@@ -586,5 +601,6 @@ export function selectMemoirViewModel(state: MemoirStateInput): MemoirViewModel 
             forgotten: Object.freeze([]) as readonly MemoirQuestRow[],
         },
         remains,
+        foes,
     });
 }
