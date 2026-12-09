@@ -83,6 +83,12 @@ was (every ledger already written still reads). A `|` typed in a reason is turne
 into `/`. A reason is not an edit: a keep with a reason and no note is still clean.
 `scripts/skill-tune/card-data.mjs` reads them as `liked` (ids) and `reason`.
 
+**The reserve.** Every liked card, and every new draft T keeps on an A/B ballot, is listed in
+`plan/ballots/card-reserve.md`, generated from the ledgers by `node scripts/skill-tune/card-reserve.mjs`
+(never edited; regenerate it when a card ballot closes). An A/B ballot's key (which ids are new) lives in
+its family's ledger only, as `## A/B key <ballot-id>` (a fence: `page: <file>`, then `<id> = new|original`
+for every id on the page) and `## A/B verdicts <ballot-id>` (T's lines in a fence).
+
 A ballot T finished with **Mark complete** on a device with no token has no
 `final` row: its verdict is the text T pastes into the session.
 
