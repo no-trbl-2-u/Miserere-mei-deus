@@ -212,7 +212,7 @@ test('the content.ts Narrator fields cover the quest turn-in line', () => {
 test('the surface caps are the ones T kept (2026-11-12)', () => {
   const caps = Object.fromEntries(Object.entries(NARRATOR_SURFACES).map(([k, v]) => [k, v.cap]))
   assert.deepEqual(caps, {
-    'map-blurb': 18, 'arrival-line': 32, 'cache-action': 30, line: 45, screen: 40, journal: 200, story: null,
+    'map-blurb': 18, 'arrival-line': 32, 'cache-action': 30, line: 45, screen: 40, journal: 200, 'foe-story': 120, story: null,
   })
 })
 
@@ -366,13 +366,40 @@ test('the saint beneath description passes the Narrator rules unchanged', () => 
 test('the saint beneath journal page passes the journal surface unchanged, and enemy journal bodies are Narrator fields', () => {
   const file = 'axiomancer-mechanics/src/Enemy/enemy.library.ts'
   const text = fs.readFileSync(path.join(ROOT, file), 'utf8')
-  assert.equal(NARRATOR_FIELDS.find((r) => r.file === file).fields.body, 'journal')
+  assert.equal(NARRATOR_FIELDS.find((r) => r.file === file).fields['journalEntry.body'], 'journal')
   assert.match(text, /They called him a saint because the ships still came/)
   assert.deepEqual(scanSource(text, retired, { file }), [])
   // The page is far past the old 110 cap, so the pin is real.
   const page = text.slice(text.indexOf("id: 'codex-saint-beneath'"), text.indexOf("addedIn: RECAST_ADDED", text.indexOf("id: 'codex-saint-beneath'")))
   const body = [...page.matchAll(/'((?:[^'\\]|\\.)*)'/g)].slice(2).map((m) => m[1]).join('')
   assert.ok(body.split(/\s+/).length > 110)
+})
+
+test('a foe\'s story and mercy story are Narrator fields: journalEntry.body and mercyEntry.body (spec 204, A4)', () => {
+  const file = 'axiomancer-mechanics/src/Enemy/enemy.library.ts'
+  const fields = NARRATOR_FIELDS.find((r) => r.file === file).fields
+  assert.equal(fields['journalEntry.body'], 'journal')
+  assert.equal(fields['mercyEntry.body'], 'foe-story')
+  const foe = (key, body) => [
+    'export const Foe = createEnemy({',
+    `    ${key}: {`,
+    "        id: 'x',",
+    '        body:',
+    `            '${body}',`,
+    '    },',
+    '});',
+  ].join('\n')
+  // A 41-word sentence fails on either field; the old 20-word MB-1 ceiling does not apply.
+  assert.deepEqual(rules(scanSource(foe('journalEntry', `${words(41)}.`), retired, { file })), ['narrator-long-sentence'])
+  assert.deepEqual(rules(scanSource(foe('mercyEntry', `${words(41)}.`), retired, { file })), ['narrator-long-sentence'])
+  assert.deepEqual(scanSource(foe('mercyEntry', `${words(40)}.`), retired, { file }), [])
+  // A mercy story is one ledger paragraph: 120 words at most.
+  assert.deepEqual(rules(scanSource(foe('mercyEntry', short(121)), retired, { file })), ['narrator-line-cap'])
+  assert.deepEqual(scanSource(foe('mercyEntry', short(120)), retired, { file }), [])
+  // A quotation mark is a Narrator finding on both.
+  assert.deepEqual(rules(scanSource(foe('mercyEntry', 'He said \\"go\\" and the tide came in.'), retired, { file })), ['narrator-quote'])
+  // A body under any other owner is not a foe story.
+  assert.deepEqual(rules(scanSource(foe('other', `${words(41)}.`), retired, { file })), ['mb1-long-sentence'])
 })
 
 test('--list prints both rule sets and the Narrator fields', () => {
