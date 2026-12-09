@@ -59,8 +59,6 @@
 ## Acceptance
 
 - **A4** Each Chapter 1 foe has a story (`journalEntry`) and, if it can be spared, a mercy story (`mercyEntry`) in `enemy.library.ts`, each 60 to 120 words with no sentence over 40; the Saint Beneath's story is J-01 word for word; `scripts/check-prose.mjs` reads both fields under the Narrator rules.
-- **A5** The journal tab shows the FOES row with the seen and beaten totals and the last three foes met, and it opens the Foes ledger on the player's region.
-- **A6** The Foes ledger is split by region and lists every placed foe of a region as a numbered tile (silhouette and `???` unmet, portrait and name met, the felled and spared marks, a rank pip on elites and bosses), built to the research document; a screen test covers all three tile states and a locked region.
 - **A7** The entry page shows the portrait, number, name, rank, where it was met, the description, the story and the mercy story or `Not yet told.` with the condition for each, and the tallies, and steps to the next and previous entry by swipe and by button; a screen test covers a fully told entry, a felled-only entry and an unmet one.
 
 ## Open questions
@@ -70,15 +68,12 @@
 
 ## Chunks
 
-Measure: 4 open · 3 closed · next A8
+Measure: 2 open · 5 closed · next A8
 
 - [ ] **204.3** The Chapter 1 foes' stories and mercy stories, in the house voice · M · closes A4 · needs — · alias: FL1c
   - `axiomancer-mechanics/src/Enemy/enemy.library.ts`: for each of the thirteen Chapter 1 foes a `journalEntry` (`id` `journal-<slug>`, `title` its name; the Saint Beneath keeps J-01) and, if it can be spared, a `mercyEntry` (`id` `mercy-<slug>`), written under the Narrator rules (`.claude/skills/narrate/SKILL.md`), the story's rulings (`story-overview.md`), the foe's approved description and portrait, and the scene of the place it fights. No ballot: the text lands as written.
   - `scripts/check-prose.mjs` reads both fields; a test checks each Chapter 1 foe has its story, and its mercy story when it can be spared.
   - Measure: the test and `check-prose` pass; the PR body quotes every paragraph so T can read them in one place.
-- [ ] **204.4** The FOES row and the Foes ledger's regions and grid · M · closes A5, A6 · needs — · alias: FL1d
-  - `axiomancer-mobile/state/presenters/memoir.engine.ts` (the row's totals and last three), `app/(tabs)/memoir/index.tsx` (the row), `state/presenters/foes.engine.ts` (new, the view-model over `selectBestiary`), `app/foes/index.tsx` (new, the region choice and the grid, built to `docs/research/foes-ledger-ux.md`), a silhouette portrait component, and screen tests.
-  - Measure: the tests pass; 390 px screenshots of the journal row, of a region's grid with all three tile states, and of a locked region are in the PR.
-- [ ] **204.5** The foe's entry page · M · closes A7 · needs 204.4 · alias: FL1e
+- [ ] **204.5** The foe's entry page · M · closes A7 · needs — · alias: FL1e
   - `app/foes/[slug].tsx` (new), the entry view-model in `foes.engine.ts`, swipe and arrow stepping in the region's number order, `Not yet told.` with its condition for each paragraph, the tallies; screen tests for a fully told, a felled-only and an unmet entry.
   - Measure: the tests pass; 390 px screenshots of a fully told entry with the longest paragraph, a felled-only entry and an unmet entry are in the PR.

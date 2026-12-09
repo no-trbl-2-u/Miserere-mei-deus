@@ -648,3 +648,11 @@ Defaults taken under the loop: the new test finds its scene-less fight node as t
 - 204.2's close already settled both open questions on main, so this close no longer edits question 1 and only extends question 2.
 - Seeding counts a foe whose journal entry is unlocked as spared once and not also felled (a spare writes both old records); a slug only in defeatedEnemies is felled once.
 - Foes placed by the three later maps (Float-Eye, Green Jelly, Death Beholder) are listed, because the maps place them.
+
+Defaults taken (no one to ask under the pilot):
+
+- Felled and spared marks are drawn as small SVG glyphs (a closed fist, an open hand) in `components/foes/FoeGlyph.tsx`, with a lock and a star beside them: the icon registry has no hand, lock or star, and the research asks for no new kit art.
+- Screen copy lives in `state/presenters/foes.engine.ts` (view-model fields), not in a `*.copy.ts`, so the PR is not a content PR.
+- Region swipe is a touch-start/touch-end threshold (`swipeRegionIndex`), not a horizontal pager, so the grid keeps one vertical scroll.
+- A region's tab star needs every foe beaten and, where a foe has a `mercyEntry`, spared; until 204.3 lands no foe has one, so beaten alone finishes a region.
+- `/foes` is registered in the route table and the linking config; tile taps push `/foes/<slug>`, which 204.5 must add to both.
