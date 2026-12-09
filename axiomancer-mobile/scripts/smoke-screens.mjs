@@ -93,6 +93,10 @@ export const ROUTES = [
     { name: 'memoir', path: '/memoir' },
     // The Story page on a new save: no beat told, so the empty line.
     { name: 'story', path: '/story', expectTestIds: ['story-empty'] },
+    // The Foes ledger on a new save (every foe unmet: the silhouettes), and one
+    // foe's entry page on the same save (its locked page).
+    { name: 'foes', path: '/foes', expectTestIds: ['foes-grid'] },
+    { name: 'foe-entry', path: '/foes/quay-crab?region=breakwater', expectTestIds: ['foe-entry-plate', 'foe-entry-story-locked'] },
     // THE APORIA act select (no session on a fresh boot).
     { name: 'labyrinth', path: '/labyrinth' },
     // State-gated screens (2026-09-08, docs/state-fixtures.md). These

@@ -340,7 +340,7 @@ const useStyles = makeStyles((AXM) => ({
         lineHeight: 17,
         marginTop: 1,
     },
-    foesTotals: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone, marginTop: 6, textAlign: 'center' },
+    foesTotals: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone, marginTop: 6, textAlign: 'left' },
     storyRow: { flexDirection: 'row', alignItems: 'center', gap: 8, marginTop: 6 },
     storyTitle: {
         fontFamily: TYPE_ROLES.narration.fontFamily,

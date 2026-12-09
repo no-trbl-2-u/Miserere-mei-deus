@@ -87,6 +87,9 @@ export const ROUTE_TABLE: Readonly<Record<string, RouteEntry>> = {
   quest: { screen: 'quest/index', tab: false },
   foes: { screen: 'foes/index', tab: false },
   story: { screen: 'story/index', tab: false },
+  // A foe's entry page: `/foes/<slug>` is the one dynamic route. `parseHref`
+  // matches it by shape and passes the slug as the `slug` param.
+  'foes/[slug]': { screen: 'foes/[slug]', tab: false },
   travel: { screen: 'travel/index', tab: false },
   cache: { screen: 'cache/index', tab: false },
   blacksmith: { screen: 'blacksmith/index', tab: false },
@@ -144,6 +147,7 @@ export const linking = {
       'quest/index': 'quest',
       'foes/index': 'foes',
       'story/index': 'story',
+      'foes/[slug]': 'foes/:slug',
       'travel/index': 'travel',
       'cache/index': 'cache',
       'blacksmith/index': 'blacksmith',
@@ -181,11 +185,13 @@ export const linking = {
 // walk `navigation.getParent()` chains from arbitrary call depths.
 export const navigationRef = createNavigationContainerRef<ParamListBase>();
 
-function parseHref(href: string): { entry: RouteEntry | undefined; params?: Record<string, string> } {
+export function parseHref(href: string): { entry: RouteEntry | undefined; params?: Record<string, string> } {
   const [pathPart, queryPart] = href.split('?');
   let segment = pathPart.replace(/^\/+/, '').replace(/\/+$/, '');
   if (segment.startsWith('(tabs)/')) segment = segment.slice('(tabs)/'.length);
   const params = queryPart ? Object.fromEntries(new URLSearchParams(queryPart)) : undefined;
+  const dynamic = /^foes\/([^/]+)$/.exec(segment);
+  if (dynamic) return { entry: ROUTE_TABLE['foes/[slug]'], params: { ...params, slug: decodeURIComponent(dynamic[1]) } };
   return { entry: ROUTE_TABLE[segment], params };
 }
 

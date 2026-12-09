@@ -53,6 +53,7 @@ export const RULES = [
     { test: /^axiomancer-mobile\/components\/exploration\//, routes: VIA_EXPLORATION },
     { test: /^axiomancer-mobile\/app\/\(tabs\)\/memoir\//, routes: ['memoir'] },
     { test: /^axiomancer-mobile\/app\/story\//, routes: ['story'] },
+    { test: /^axiomancer-mobile\/(app|components)\/foes\//, routes: ['foes', 'foe-entry'] },
     { test: /^axiomancer-mobile\/app\/combat-encounter\//, routes: COMBAT },
     { test: /^axiomancer-mobile\/app\/devdefeat\//, routes: ['defeat-panel'] },
     { test: /^axiomancer-mobile\/app\/devvictory\//, routes: ['victory-levelled', 'victory-plain'] },

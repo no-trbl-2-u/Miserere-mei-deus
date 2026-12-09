@@ -22,6 +22,7 @@ import { SectionLabel } from '@/components/SectionLabel';
 import { useRouter } from '@/lib/platform/router';
 import { useGameState } from '@/state/GameStoreProvider';
 import {
+    foeEntryHref,
     selectFoesLedger,
     swipeRegionIndex,
     type FoeTileViewModel,
@@ -36,13 +37,13 @@ const GAP = 8;
 const COLUMNS = 3;
 const MAX_CONTENT = 480;
 
-function FoeTile({ tile, width, onOpen }: { tile: FoeTileViewModel; width: number; onOpen: (href: string) => void }) {
+function FoeTile({ tile, width, onOpen }: { tile: FoeTileViewModel; width: number; onOpen: (slug: string) => void }) {
     const styles = useStyles();
     return (
         <TouchableOpacity
             accessibilityRole="button"
             accessibilityLabel={tile.accessibilityLabel}
-            onPress={() => onOpen(tile.href)}
+            onPress={() => onOpen(tile.slug)}
             style={[styles.tile, { width }]}
             testID={`foes-tile-${tile.slug}`}
         >
@@ -131,7 +132,8 @@ export default function FoesScreen() {
         const from = touch.current;
         touch.current = null;
         if (!from) return;
-        setPicked(swipeRegionIndex(e.nativeEvent.pageX - from.x, e.nativeEvent.pageY - from.y, index, locks));
+        const next = swipeRegionIndex(e.nativeEvent.pageX - from.x, e.nativeEvent.pageY - from.y, index, locks);
+        if (next !== index) setPicked(next);
     };
 
     return (
@@ -168,7 +170,7 @@ export default function FoesScreen() {
                         ) : (
                             <View style={styles.grid} testID="foes-grid">
                                 {region.tiles.map((t) => (
-                                    <FoeTile key={t.slug} tile={t} width={tileWidth} onOpen={(href) => router.push(href)} />
+                                    <FoeTile key={t.slug} tile={t} width={tileWidth} onOpen={(slug) => router.push(foeEntryHref(slug, region.id))} />
                                 ))}
                             </View>
                         )}

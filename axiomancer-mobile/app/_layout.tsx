@@ -63,6 +63,7 @@ import CacheScreen from './cache/index';
 import QuestScreen from './quest/index';
 import FoesScreen from './foes/index';
 import StoryScreen from './story/index';
+import FoeEntryScreen from './foes/[slug]';
 import TravelScreen from './travel/index';
 import BlacksmithScreen from './blacksmith/index';
 import VillageScreen from './village/index';
@@ -391,6 +392,11 @@ function RootLayout() {
             <Stack.Screen
               name="story/index"
               component={StoryScreen}
+              options={{ headerShown: false, presentation: 'fullScreenModal' }}
+            />
+            <Stack.Screen
+              name="foes/[slug]"
+              component={FoeEntryScreen}
               options={{ headerShown: false, presentation: 'fullScreenModal' }}
             />
             <Stack.Screen

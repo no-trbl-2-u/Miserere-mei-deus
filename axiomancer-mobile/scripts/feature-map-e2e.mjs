@@ -421,6 +421,8 @@ const SEAMS = {
     'route:foes': { url: '/foes', landing: 'foes-scroll' },
     // The Story page is the MEMOIR tab's first row (the STORY row); the play leg does not tap it.
     'route:story': { url: '/story', landing: 'story-scroll' },
+    // A foe's entry page opens from a tile of the ledger; the drive opens it by its path.
+    'route:foes/[slug]': { url: '/foes/quay-crab?region=breakwater', landing: 'foe-entry-scroll' },
     'route:character-select': { leaf: 'dev-open-character-select', landing: 'character-select-carousel' },
 }
 
