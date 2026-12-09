@@ -9,7 +9,7 @@
 //
 // RECORD  one per slot:
 //   { family, subLane, slot, pitch, candidates: [{ id, type, free, paid, why }],
-//     kept, alsoKept, cuts, note, keep }
+//     kept, alsoKept, cuts, note, liked, reason, keep }
 //   pitch       the slot's role as the ballot page printed it (SLOTS.role).
 //   candidates  the three or four drafted cards, text only. A Global is stored as the page
 //               shows it: free is "<trigger text> <body>", paid is the PAID delta or null.
@@ -20,6 +20,10 @@
 //               and the kept text is missing. A judge must skip these slots. Else false.
 //   alsoKept    ids T kept in addition (a MERGE line: "I want both"), else [].
 //   cuts        every other candidate id of the slot.
+//   liked       ids T ticked "liked, not chosen" (`| liked: P-01b, P-01c`, after `cut:`), else [].
+//               A near miss: on target, beaten by the keep. A plain cut is off target.
+//   reason      T's short why on the keep (`| reason: cleanest trigger`, after `liked:` and
+//               before `note:`), else ''. A reason is not an edit: it never makes a keep edited.
 //   note        T's note on the slot ('' when none; a note that is only "None" is none).
 //   keep        'clean'    kept, no note.
 //               'edited'   kept with a note. DEFAULT: ANY note counts as edited, since T wrote
@@ -180,16 +184,50 @@ const CUT_SLOT = /^([A-Z]-\d{2}): CUT slot(?: \| note: (.+))?$/
 
 const cleanNote = (n) => (n && !/^none\.?$/i.test(n.trim()) ? n.trim() : '')
 
-/** One paste line to { slot, kind, kept, alsoKept, cuts, note, line }. Throws on anything else. */
+const LIKED_SEG = /^ \| liked: ([A-Z]-\d{2}[a-z](?:, [A-Z]-\d{2}[a-z])*)(?= \| |$)/
+const REASON_SEG = /^ \| reason: ([^|]+?)(?= \| |$)/
+
+/**
+ * Takes the optional `| liked: <ids>` and `| reason: <text>` segments (191.8) out of a
+ * line, in that order and only ahead of its note, so a line from before them reads as
+ * it always did. Returns the line without them and what they said.
+ */
+function splitLikedReason(text, file, lineNo) {
+  const at = text.indexOf(' | liked: ')
+  const reasonAt = text.indexOf(' | reason: ')
+  const first = [at, reasonAt].filter((i) => i >= 0).sort((a, b) => a - b)[0]
+  if (first === undefined) return { text, liked: [], reason: '' }
+  const noteAt = text.indexOf(' | note: ')
+  if (noteAt >= 0 && noteAt < first) return { text, liked: [], reason: '' }
+  const head = text.slice(0, first)
+  let rest = text.slice(first)
+  let liked = []
+  let reason = ''
+  let m = LIKED_SEG.exec(rest)
+  if (m) {
+    liked = m[1].split(', ')
+    rest = rest.slice(m[0].length)
+  }
+  m = REASON_SEG.exec(rest)
+  if (m) {
+    reason = m[1].trim()
+    rest = rest.slice(m[0].length)
+  }
+  if (rest && !rest.startsWith(' | note: ')) fail(file, lineNo, `cannot read verdict line: ${JSON.stringify(text)}`)
+  return { text: head + rest, liked, reason }
+}
+
+/** One paste line to { slot, kind, kept, alsoKept, cuts, note, liked, reason, line }. Throws on anything else. */
 export function parseCardVerdictLine(raw, file = '(line)', lineNo = 0) {
-  const text = raw.trim().replace(COLOUR, '$1')
+  const split = splitLikedReason(raw.trim().replace(COLOUR, '$1'), file, lineNo)
+  const { text, liked, reason } = split
   let m = CUT_SLOT.exec(text)
-  if (m) return { slot: m[1], kind: 'CUT', kept: null, alsoKept: [], cuts: null, note: cleanNote(m[2]), line: lineNo }
+  if (m) return { slot: m[1], kind: 'CUT', kept: null, alsoKept: [], cuts: null, note: cleanNote(m[2]), liked, reason, line: lineNo }
   m = MERGE.exec(text)
   if (m) {
     const [, slot, a, b, cut, note] = m
     if (!a.startsWith(slot) || !b.startsWith(slot)) fail(file, lineNo, `MERGE ${a} + ${b} is not of ${slot}`)
-    return { slot, kind: 'MERGE', kept: a, alsoKept: [b], cuts: cut === '-' ? [] : cut.split(', '), note: cleanNote(note), line: lineNo }
+    return { slot, kind: 'MERGE', kept: a, alsoKept: [b], cuts: cut === '-' ? [] : cut.split(', '), note: cleanNote(note), liked, reason, line: lineNo }
   }
   const v = parseVerdictLine(text, file, lineNo)
   return {
@@ -199,6 +237,8 @@ export function parseCardVerdictLine(raw, file = '(line)', lineNo = 0) {
     alsoKept: [],
     cuts: v.verdict === 'KEEP' ? v.cuts : null,
     note: cleanNote(v.note),
+    liked,
+    reason,
     line: lineNo,
   }
 }
@@ -270,7 +310,7 @@ function readBloodPriceTables(text, page, file) {
     for (const id of m[2].split(/,\s*/)) {
       if (!/^[A-Z]-\d{2}[a-z]$/.test(id)) fail(file, line, `cannot read kept id ${JSON.stringify(id)}`)
       if (page.subLanes[id[0]] !== m[1]) fail(file, line, `${id} is not a ${m[1]} card`)
-      entries.push({ slot: slotOf(id), kind: 'KEEP', kept: id, alsoKept: [], cuts: null, note: '', line })
+      entries.push({ slot: slotOf(id), kind: 'KEEP', kept: id, alsoKept: [], cuts: null, note: '', liked: [], reason: '', line })
     }
   })
   if (entries.length !== Number(claim[1])) fail(file, sec.firstLine, `says kept ${claim[1]} but its tables list ${entries.length}`)
@@ -316,6 +356,10 @@ export function loadFamily(family, root = ROOT) {
       const missed = [...ids].filter((id) => !named.has(id))
       if (missed.length) fail(file, e.line, `${slot}: ${missed.join(', ')} is neither kept nor cut`)
     }
+    for (const id of e.liked) {
+      if (!ids.has(id)) fail(file, e.line, `liked ${id} is not a candidate of ${slot}`)
+      if (kept.includes(id)) fail(file, e.line, `${id} is both kept and liked`)
+    }
     const keep = e.kind === 'REDRAW' ? 'redrawn' : e.kind === 'CUT' ? 'cut' : e.note ? 'edited' : 'clean'
     return {
       family,
@@ -328,6 +372,8 @@ export function loadFamily(family, root = ROOT) {
       alsoKept: e.alsoKept,
       cuts: [...ids].filter((id) => !kept.includes(id)),
       note: e.note,
+      liked: e.liked,
+      reason: e.reason,
       keep,
     }
   })

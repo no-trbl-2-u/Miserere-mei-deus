@@ -65,6 +65,8 @@ Say the step back to T in one line before doing anything.
    (`docs/lane-creator.md` "Spells", T, 2026-10-29). Run `node --test
    scripts/ballot-kit.test.mjs`; it must pass. Land it as the plan PR (below)
    and send T the branch preview link for the ballot.
+   The ballot turns on the second box (`LIKED_BOX = true` in the shell, `plan/ballots/README.md`
+   "Adding the next ballot" 4): "liked, not chosen" on each candidate and a short why beside a keep.
    The drafting also reads `docs/lane-creator-drafting.md`, after the rules above.
 4. **The vote (T, on the phone).** Nothing to run. Tell T the ballot id and
    link, and stop.
