@@ -121,7 +121,7 @@ test('A2: no colour, job or name on any record or candidate, on all four familie
 test('A2: the two families voted before CL1 (Blood Price, Elementalist) carry none', () => {
   for (const name of ['blood-price', 'elementalist']) {
     for (const r of fam(name).records) {
-      assert.deepEqual(Object.keys(r).sort(), ['alsoKept', 'candidates', 'cuts', 'family', 'keep', 'kept', 'keptOffPage', 'note', 'pitch', 'slot', 'subLane'].sort())
+      assert.deepEqual(Object.keys(r).sort(), ['alsoKept', 'candidates', 'cuts', 'family', 'keep', 'kept', 'keptOffPage', 'liked', 'note', 'pitch', 'reason', 'slot', 'subLane'].sort())
       for (const c of r.candidates) assert.deepEqual(Object.keys(c).sort(), ['free', 'id', 'paid', 'type', 'why'])
     }
   }
@@ -198,4 +198,57 @@ test('counts per family (clean, edited, redrawn, cut)', () => {
   assert.deepEqual([by.elementalist.clean, by.elementalist.edited, by.elementalist.cut], [9, 20, 1])
   assert.deepEqual([by.defender.clean, by.defender.edited, by.defender.cut], [11, 18, 1])
   assert.deepEqual([by.merciful.clean, by.merciful.edited, by.merciful.cut], [18, 10, 2])
+})
+
+test('A11: a liked list and a reason read off the line; a reason alone leaves the keep clean', () => {
+  const both = parseCardVerdictLine('P-01: KEEP P-01a | cut: P-01b, P-01c | liked: P-01b | reason: cleanest trigger')
+  assert.deepEqual([both.kept, both.cuts, both.liked, both.reason, both.note], ['P-01a', ['P-01b', 'P-01c'], ['P-01b'], 'cleanest trigger', ''])
+  const all3 = parseCardVerdictLine('P-01: KEEP P-01a | cut: P-01b, P-01c | liked: P-01b, P-01c | reason: the PAID jump feels right | note: No max')
+  assert.deepEqual([all3.liked, all3.reason, all3.note], [['P-01b', 'P-01c'], 'the PAID jump feels right', 'No max'])
+  const merge = parseCardVerdictLine('P-06: MERGE P-06a + P-06c | cut: P-06b | liked: P-06b | reason: both')
+  assert.deepEqual([merge.alsoKept, merge.liked, merge.reason], [['P-06c'], ['P-06b'], 'both'])
+  const cutSlot = parseCardVerdictLine('E-05: CUT slot | liked: E-05a')
+  assert.deepEqual([cutSlot.kind, cutSlot.liked, cutSlot.reason], ['CUT', ['E-05a'], ''])
+  const plain = parseCardVerdictLine('P-01: KEEP P-01a | cut: P-01b, P-01c')
+  assert.deepEqual([plain.liked, plain.reason], [[], ''])
+  // text that merely looks like a segment, inside a note, is the note
+  const inNote = parseCardVerdictLine('P-01: KEEP P-01a | cut: P-01b, P-01c | note: try | liked: P-01b')
+  assert.deepEqual([inNote.liked, inNote.reason, inNote.note], [[], '', 'try | liked: P-01b'])
+  assert.throws(() => parseCardVerdictLine('P-01: KEEP P-01a | cut: P-01b | reason: x | liked: P-01c'), /cannot read verdict line/)
+})
+
+test('A11: a ledger line with liked and reason loads as one liked id and a clean keep with its reason', () => {
+  const root = scratch({
+    file: 'rehearsal-merciful.md',
+    from: 'P-01: KEEP P-01a | cut: P-01b, P-01c\n',
+    to: 'P-01: KEEP P-01a | cut: P-01b, P-01c | liked: P-01b | reason: cleanest trigger\n',
+  })
+  try {
+    const r = loadFamily('merciful', root).records.find((x) => x.slot === 'P-01')
+    assert.deepEqual([r.kept, r.liked, r.reason, r.keep, r.note], ['P-01a', ['P-01b'], 'cleanest trigger', 'clean', ''])
+    assert.deepEqual(r.cuts, ['P-01b', 'P-01c'])
+  } finally {
+    rmSync(root, { recursive: true })
+  }
+})
+
+test('A11: a liked id of another slot, or one that is also the keep, fails', () => {
+  failsWith(
+    { file: 'rehearsal-merciful.md', from: 'P-01: KEEP P-01a | cut: P-01b, P-01c\n', to: 'P-01: KEEP P-01a | cut: P-01b, P-01c | liked: P-02b\n' },
+    'merciful',
+    /liked P-02b is not a candidate of P-01/,
+  )
+  failsWith(
+    { file: 'rehearsal-merciful.md', from: 'P-01: KEEP P-01a | cut: P-01b, P-01c\n', to: 'P-01: KEEP P-01a | cut: P-01b, P-01c | liked: P-01a\n' },
+    'merciful',
+    /P-01a is both kept and liked/,
+  )
+})
+
+test('A11: every existing ledger reads unchanged, with no liked mark and no reason', () => {
+  for (const r of records) {
+    assert.deepEqual(r.liked, [], `${r.family} ${r.slot}`)
+    assert.equal(r.reason, '', `${r.family} ${r.slot}`)
+  }
+  assert.equal(records.length, 120)
 })
