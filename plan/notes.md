@@ -669,3 +669,11 @@ Defaults taken (no one to ask under the pilot):
 - A card cannot be both kept and liked: ticking one clears the other; a liked id that is also kept is dropped from the line.
 - A reason counts only beside a keep; on a CUT slot a liked mark still prints (`P-01: CUT slot | liked: P-01b`).
 - `card-data.mjs` fails a line whose liked id is not a candidate of the slot or is also the keep.
+
+Defaults taken (no one to ask under the pilot):
+
+- The A/B key format was unspecified; 191.9 fixes it (README "The reserve"): `## A/B key <ballot-id>` and `## A/B verdicts <ballot-id>` in the family's ledger, read strictly (the key accounts for every id on its page). 191.11 writes the key and 191.12 the verdicts in that shape.
+- A liked card is reserved whether it was new or original on an A/B ballot; only a kept card the key calls new is reserved as a kept draft.
+- Carried PR #1914 MEDs fixed here: `rowToDraft` now carries `liked` and `reasons` read from the row's `verdictText` (the Worker keeps no column for them), drops a liked id that is also kept, and leaves the box alone only for a row with no text; `apply` also refuses a kept+liked pair from a device draft. New behavioural tests drive the shell's exclusivity handler and `slotLine`, and the kit's `mount()` collect, restore and online-row replace, on a fake DOM in `scripts/ballot-kit.test.mjs` (the 191.8 note that an online row restores neither is now untrue).
+- `card-data.mjs` exports `readCardPage`, `section` and `fences` so the reserve reads an A/B page the way it reads a family page.
+- Narrator ballots keep no liked box (T, 2026-12-09, 191 #3); the Design line's open tag is settled by the Edit above.

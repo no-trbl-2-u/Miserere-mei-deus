@@ -847,3 +847,4 @@
 - 2026-12-09 · 191.10 (alias: DT1i) · T's ballot notes drafted into staged drafting guidance · c6b3629b..c6b3629b (#1912)
 - 2026-12-09 · 191.8 (alias: DT1h) · Card ballots get a liked-not-chosen box and a keep reason · b4f2f32c..b4f2f32c (#1914)
 - 2026-12-09 · 205.1 (alias: SO1a) · Story beats told by triggers, kept across runs · 6766fe91..6766fe91 (#1915)
+- 2026-12-09 · 191.9 (alias: DT1l) · Liked cards join a generated reserve; online rows keep liked ticks · 716d5316..716d5316 (#1916)

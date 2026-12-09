@@ -171,7 +171,39 @@
     return draft;
   }
 
-  /** A stored row from the Worker as a draft the page can apply, stamped with its `receivedAt`. */
+  /**
+   * The liked ids and keep reasons a verdict text carries, read from its slot
+   * lines (`P-01: KEEP P-01a | cut: ... | liked: P-01b | reason: x | note: y`).
+   * Only the segments ahead of a line's `note:` count, so a note that quotes
+   * ` | liked: ` is not read as one. The Worker stores the text whole but keeps
+   * no column for these two, so a row's text is where they live.
+   */
+  function likedAndReasons(text) {
+    var liked = [];
+    var reasons = {};
+    String(text || '').split('\n').forEach(function (line) {
+      var m = /^([^:|]+): /.exec(line);
+      if (!m) return;
+      var head = line.slice(m[0].length).split(' | note: ')[0].split(' | ');
+      head.slice(1).forEach(function (seg) {
+        if (seg.indexOf('liked: ') === 0) {
+          seg.slice(7).split(', ').forEach(function (id) { if (id && liked.indexOf(id) === -1) liked.push(id); });
+        } else if (seg.indexOf('reason: ') === 0) {
+          var why = cleanReason(seg.slice(8));
+          if (why) reasons[m[1]] = why;
+        }
+      });
+    });
+    return { liked: liked, reasons: reasons };
+  }
+
+  /**
+   * A stored row from the Worker as a draft the page can apply, stamped with its
+   * `receivedAt`. A row whose text is there also carries its liked ids (a keep
+   * wins over a liked mark, so none is both) and keep reasons, so applying it
+   * replaces the page's second box too instead of leaving the old ticks; a row
+   * with no text leaves the box as it is.
+   */
   function rowToDraft(row) {
     var notes = {};
     if (row.notes && typeof row.notes === 'object') {
@@ -179,12 +211,18 @@
         if (typeof row.notes[slot] === 'string') notes[slot] = row.notes[slot];
       });
     }
-    return {
+    var draft = {
       kept: Array.isArray(row.kept) ? row.kept.filter(function (id) { return typeof id === 'string'; }) : [],
       notes: notes,
       general: typeof row.general === 'string' ? row.general : '',
       savedAt: row.receivedAt,
     };
+    if (typeof row.verdictText === 'string') {
+      var extra = likedAndReasons(row.verdictText);
+      draft.liked = extra.liked.filter(function (id) { return draft.kept.indexOf(id) === -1; });
+      draft.reasons = extra.reasons;
+    }
+    return draft;
   }
 
   /**
@@ -451,8 +489,8 @@
       picks().forEach(function (p) { p.checked = draft.kept.indexOf(p.value) !== -1; });
       noteInputs().forEach(function (n) { n.value = draft.notes[n.dataset.note] || ''; });
       general.value = draft.general;
-      // A draft from before the second box (or an online row) leaves its ticks as they are.
-      if (draft.liked) likes().forEach(function (l) { l.checked = draft.liked.indexOf(l.value) !== -1; });
+      // A draft from before the second box (or a row with no text) leaves its ticks as they are; a kept card is never also liked.
+      if (draft.liked) likes().forEach(function (l) { l.checked = draft.liked.indexOf(l.value) !== -1 && draft.kept.indexOf(l.value) === -1; });
       if (draft.reasons) reasonInputs().forEach(function (r) { r.value = draft.reasons[r.dataset.reason] || ''; });
       onChange();
     };
@@ -622,6 +660,7 @@
     serialiseDraft: serialiseDraft,
     restoreDraft: restoreDraft,
     rowToDraft: rowToDraft,
+    likedAndReasons: likedAndReasons,
     rowIsNewer: rowIsNewer,
     formatTime: formatTime,
     loadedWords: loadedWords,
