@@ -644,3 +644,7 @@ Defaults taken under the loop: the new test finds its scene-less fight node as t
 
 - Defaults taken: held-out family defender; at most 6 train and 6 held-out slots; below the judge floor the round makes zero model calls.
 - The real-model path is covered with a fake model only; the card judge sits at 30.3% against the 50% floor, so no drafts exist yet.
+
+- 204.2's close already settled both open questions on main, so this close no longer edits question 1 and only extends question 2.
+- Seeding counts a foe whose journal entry is unlocked as spared once and not also felled (a spare writes both old records); a slug only in defeatedEnemies is felled once.
+- Foes placed by the three later maps (Float-Eye, Green Jelly, Death Beholder) are listed, because the maps place them.
