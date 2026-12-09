@@ -321,7 +321,7 @@ const useStyles = makeStyles((AXM) => ({
         lineHeight: 17,
         marginTop: 1,
     },
-    foesTotals: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone, marginTop: 6, textAlign: 'center' },
+    foesTotals: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone, marginTop: 6, textAlign: 'left' },
     foesStrip: { flexDirection: 'row', gap: 12, marginTop: 8 },
     foesFace: { width: 72, alignItems: 'center' },
     foesPortrait: { width: 56, height: 56 },

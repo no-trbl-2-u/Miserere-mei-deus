@@ -15,6 +15,7 @@
 import { ENEMY_REGISTRY } from '../Enemy/enemy.library';
 import type { EnemySlug } from '../Enemy/enemy.library';
 import { foeTally } from './foes-ledger';
+import { BREAKWATER_CHAPTER_KINDS, BW_ELITE_DRAWS, BW_ENCOUNTER_FOES } from '../World/MapEvents/content';
 import type { FoeTally, GameState } from './types';
 
 /** The region ids: the four Act 1 maps, by their map name. */
@@ -39,6 +40,12 @@ export interface BestiaryEntry {
     tally: FoeTally;
     /** Shown once `state` is not `unmet`. */
     description: string;
+    /**
+     * Where the map places the foe: the place names of its nodes in map order
+     * (the Breakwater's), or the region's own name while the region's table is
+     * a placeholder. Shown once the foe is met.
+     */
+    places: string[];
     /** `Enemy.portraitAsset`; undefined draws a plain silhouette. Drawn dark while `state` is `unmet`. */
     portraitAsset: string | undefined;
     /** True once beaten either way (`spared + felled > 0`): `story` may be shown. */
@@ -129,7 +136,24 @@ export const BESTIARY_REGIONS: ReadonlyArray<{
     },
 ];
 
-function entryOf(state: Pick<GameState, 'codex'>, number: number, slug: EnemySlug, rank: BestiaryRank): BestiaryEntry {
+/** The Breakwater's place names that field `slug`, in the node list's order. */
+function breakwaterPlaces(slug: EnemySlug): string[] {
+    const placed = (nodeId: string): boolean =>
+        BW_ENCOUNTER_FOES[nodeId]?.slug === slug
+        || (BW_ELITE_DRAWS[nodeId] ?? []).some(f => f.slug === slug)
+        || (nodeId === 'bw-k2' && slug === 'saint-beneath');
+    return Object.entries(BREAKWATER_CHAPTER_KINDS).filter(([id]) => placed(id)).map(([, v]) => v.place);
+}
+
+function placesOf(regionId: RegionId, regionName: string, slug: EnemySlug): string[] {
+    if (regionId !== 'breakwater') return [regionName];
+    const places = breakwaterPlaces(slug);
+    return places.length > 0 ? places : [regionName];
+}
+
+function entryOf(
+    state: Pick<GameState, 'codex'>, region: { id: RegionId; name: string }, number: number, slug: EnemySlug, rank: BestiaryRank,
+): BestiaryEntry {
     const enemy = ENEMY_REGISTRY[slug];
     const tally = foeTally(state, slug);
     const beaten = tally.spared + tally.felled > 0;
@@ -141,6 +165,7 @@ function entryOf(state: Pick<GameState, 'codex'>, number: number, slug: EnemySlu
         state: beaten ? 'beaten' : tally.met > 0 ? 'met' : 'unmet',
         tally,
         description: enemy.description,
+        places: placesOf(region.id, region.name, slug),
         portraitAsset: enemy.portraitAsset,
         storyTold: beaten,
         mercyStoryTold: tally.spared > 0,
@@ -152,7 +177,7 @@ function entryOf(state: Pick<GameState, 'codex'>, number: number, slug: EnemySlu
 /** The foes ledger as the player stands: every placed foe by region, in number order. */
 export function selectBestiary(state: Pick<GameState, 'codex'>): Bestiary {
     const regions = BESTIARY_REGIONS.map((r): BestiaryRegion => {
-        const entries = r.foes.map((f, i) => entryOf(state, i + 1, f.slug, f.rank));
+        const entries = r.foes.map((f, i) => entryOf(state, r, i + 1, f.slug, f.rank));
         return {
             id: r.id,
             name: r.name,

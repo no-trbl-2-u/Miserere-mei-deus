@@ -73,4 +73,19 @@ describe('selectBestiary', () => {
             for (const f of r.foes) expect(ENEMY_REGISTRY[f.slug]).toBeDefined();
         }
     });
+
+    it('each Breakwater foe names the places its nodes sit at, in map order', () => {
+        const bw = selectBestiary(createNewGameState()).regions[0]!;
+        const places = (slug: string) => bw.entries.find(e => e.slug === slug)!.places;
+        expect(places('quay-crab')).toEqual(['Gallows crossroads', 'Crane quay', 'South fork']);
+        expect(places('cave-choir')).toEqual(['Sea cave']);
+        expect(places('wreckmaster')).toEqual(['Keep causeway']);
+        expect(places('saint-beneath')).toEqual(['Sea keep']);
+        for (const e of bw.entries) expect(e.places.length).toBeGreaterThan(0);
+    });
+
+    it('a placeholder region names itself as the place', () => {
+        const cw = selectBestiary(createNewGameState()).regions[1]!;
+        expect(cw.entries[0]!.places).toEqual(['Charcoal Wood']);
+    });
 });

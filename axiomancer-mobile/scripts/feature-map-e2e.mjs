@@ -419,6 +419,8 @@ const SEAMS = {
     // The Foes ledger is the MEMOIR tab's FOES row (204.4); the play leg does not
     // tap that row, so the route is opened by its path.
     'route:foes': { url: '/foes', landing: 'foes-scroll' },
+    // A foe's entry page opens from a tile of the ledger; the drive opens it by its path.
+    'route:foes/[slug]': { url: '/foes/quay-crab?region=breakwater', landing: 'foe-entry-scroll' },
     'route:character-select': { leaf: 'dev-open-character-select', landing: 'character-select-carousel' },
 }
 
