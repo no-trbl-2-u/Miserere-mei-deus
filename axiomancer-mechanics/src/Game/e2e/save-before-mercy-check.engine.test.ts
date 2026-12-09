@@ -36,7 +36,7 @@ function oldSave(): unknown {
         ...fresh,
         version: SAVE_VERSION,
         flags: [...fresh.flags, OLD_FLAG],
-        codex: { unlockedEntries: [GreenJelly.journalEntry!.id], defeatedEnemies: ['green-jelly'] },
+        codex: { unlockedEntries: ['codex-green-jelly'], defeatedEnemies: ['green-jelly'] },
         player: {
             ...fresh.player,
             inventory: [...fresh.player.inventory, oldRing],

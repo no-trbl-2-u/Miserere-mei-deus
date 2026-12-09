@@ -22,6 +22,12 @@ import { nullAdapter } from '../persistence/null.adapter';
 import type { PersistenceAdapter } from '../persistence/types';
 import type { GameState } from '../types';
 
+/** The Green Jelly with a journal entry set on it: it carries none of its own since 177.31, and the mechanic is the foe's, not the jelly's. */
+const STORIED_JELLY = {
+    ...GreenJelly,
+    journalEntry: { id: 'codex-test-spare', title: 'A Test Entry', body: 'Nothing.' },
+};
+
 /** An adapter that keeps the last thing saved. */
 function recordingAdapter(): PersistenceAdapter & { saved: () => GameState | null } {
     let last: GameState | null = null;
@@ -102,18 +108,18 @@ describe('the Spare ending', () => {
 
     it('grants the story flag and journal entry, once', () => {
         const store = createGameStore(nullAdapter);
-        store.getState().startCombat(GreenJelly);
+        store.getState().startCombat(STORIED_JELLY);
         const first = store.getState().endCombat('victory', undefined, { spared: true });
-        const flag = GreenJelly.spareStory!.flagSet!;
+        const flag = STORIED_JELLY.spareStory!.flagSet!;
 
         expect(first.outcome).toBe('victory');
         expect(store.getState().flags).toContain(flag);
-        expect(store.getState().codex.unlockedEntries).toContain(GreenJelly.journalEntry!.id);
+        expect(store.getState().codex.unlockedEntries).toContain(STORIED_JELLY.journalEntry!.id);
         expect(first.journalEntryUnlocked).toEqual({
-            id: GreenJelly.journalEntry!.id, title: GreenJelly.journalEntry!.title,
+            id: STORIED_JELLY.journalEntry!.id, title: STORIED_JELLY.journalEntry!.title,
         });
 
-        store.getState().startCombat(GreenJelly);
+        store.getState().startCombat(STORIED_JELLY);
         const second = store.getState().endCombat('victory', undefined, { spared: true });
         expect(second.journalEntryUnlocked).toBeUndefined();
         expect(store.getState().flags.filter(f => f === flag)).toHaveLength(1);
@@ -129,14 +135,14 @@ describe('the Spare ending', () => {
     it('a plain victory, and a finish, still grant no flag and no journal entry', () => {
         for (const options of [undefined, { spared: false }]) {
             const store = createGameStore(nullAdapter);
-            store.getState().startCombat(GreenJelly);
+            store.getState().startCombat(STORIED_JELLY);
             const report = store.getState().endCombat('victory', undefined, options);
             expect(report.spared).toBeUndefined();
             expect(report.spareReward).toBeUndefined();
-            expect(report.xpGained).toBe(GreenJelly.xpReward ?? 0);
-            expect(report.shillings).toBe(fightWage(GreenJelly.level));
-            expect(store.getState().flags).not.toContain(GreenJelly.spareStory!.flagSet!);
-            expect(store.getState().codex.unlockedEntries).not.toContain(GreenJelly.journalEntry!.id);
+            expect(report.xpGained).toBe(STORIED_JELLY.xpReward ?? 0);
+            expect(report.shillings).toBe(fightWage(STORIED_JELLY.level));
+            expect(store.getState().flags).not.toContain(STORIED_JELLY.spareStory!.flagSet!);
+            expect(store.getState().codex.unlockedEntries).not.toContain(STORIED_JELLY.journalEntry!.id);
         }
     });
 

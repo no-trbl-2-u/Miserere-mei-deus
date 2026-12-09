@@ -8,7 +8,7 @@ import { describe, it, expect } from 'vitest';
 import { createGameStore } from '../store';
 import { nullAdapter } from '../persistence/null.adapter';
 import { createNewGameState } from '../game.reducer';
-import { GreenJelly, FloatEye } from '../../Enemy/enemy.library';
+import { QuayCrab, FloatEye } from '../../Enemy/enemy.library';
 
 describe('Phase 73 — codex / journal-entry surface', () => {
     it('new game starts with an empty codex slice', () => {
@@ -16,17 +16,17 @@ describe('Phase 73 — codex / journal-entry surface', () => {
         expect(state.codex).toEqual({ unlockedEntries: [] });
     });
 
-    it('sparing GreenJelly unlocks codex entry + surfaces { id, title } on report', () => {
+    it('sparing a foe with a journal entry (Quay Crab) unlocks codex entry + surfaces { id, title } on report', () => {
         const store = createGameStore(nullAdapter);
         // Drive the ending directly — combat resolution lives outside
         // the store now, so endCombat takes the resolved outcome.
-        store.getState().startCombat(GreenJelly);
+        store.getState().startCombat(QuayCrab);
         const report = store.getState().endCombat('victory', undefined, { spared: true });
         expect(report.outcome).toBe('victory');
-        expect(store.getState().codex.unlockedEntries).toContain('codex-green-jelly');
+        expect(store.getState().codex.unlockedEntries).toContain('journal-quay-crab');
         expect(report.journalEntryUnlocked).toEqual({
-            id: 'codex-green-jelly',
-            title: 'The Face Broker',
+            id: 'journal-quay-crab',
+            title: QuayCrab.name,
         });
     });
 
@@ -46,9 +46,9 @@ describe('Phase 73 — codex / journal-entry surface', () => {
         expect(report.journalEntryUnlocked).toBeUndefined();
     });
 
-    it('a finish against GreenJelly does NOT unlock the codex entry', () => {
+    it('a finish against Quay Crab does NOT unlock the codex entry', () => {
         const store = createGameStore(nullAdapter);
-        store.getState().startCombat(GreenJelly);
+        store.getState().startCombat(QuayCrab);
         const report = store.getState().endCombat('victory');
         expect(report.outcome).toBe('victory');
         expect(store.getState().codex.unlockedEntries).toEqual([]);

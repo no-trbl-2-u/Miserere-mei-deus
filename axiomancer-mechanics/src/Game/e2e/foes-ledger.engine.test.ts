@@ -9,7 +9,7 @@ import { nullAdapter } from '../persistence/null.adapter';
 import { createNewGameState, GAME_STATE_VERSION } from '../game.reducer';
 import { migrate, seedFoesLedger } from '../game.migrate';
 import { foeTally, foeTallies } from '../foes-ledger';
-import { FloatEye, GreenJelly, QuayCrab } from '../../Enemy/enemy.library';
+import { FloatEye, QuayCrab } from '../../Enemy/enemy.library';
 
 describe('FL1a: the foes ledger', () => {
     it('a new game has met no one', () => {
@@ -46,15 +46,15 @@ describe('FL1a: an old save', () => {
         const { foes: _f, ...codex } = s.codex;
         return {
             ...s,
-            codex: { ...codex, defeatedEnemies: ['float-eye' as const, 'green-jelly' as const], unlockedEntries: ['codex-green-jelly'] },
+            codex: { ...codex, defeatedEnemies: ['float-eye' as const, 'quay-crab' as const], unlockedEntries: ['journal-quay-crab'] },
         };
     };
 
     it('reads as seeded: a defeat is felled once, a spared entry is spared once (and not also felled)', () => {
         const t = foeTallies(old());
         expect(t['float-eye']).toEqual({ met: 1, spared: 0, felled: 1 });
-        expect(t['green-jelly']).toEqual({ met: 1, spared: 1, felled: 0 });
-        expect(t['quay-crab']).toBeUndefined();
+        expect(t['quay-crab']).toEqual({ met: 1, spared: 1, felled: 0 });
+        expect(t['coralback']).toBeUndefined();
     });
 
     it('loads with the seed written, and loading twice changes nothing', () => {
@@ -68,8 +68,8 @@ describe('FL1a: an old save', () => {
         store.getState().startCombat(FloatEye);
         store.getState().endCombat('victory');
         expect(foeTally(store.getState(), 'float-eye')).toEqual({ met: 2, spared: 0, felled: 2 });
-        store.getState().startCombat(GreenJelly);
+        store.getState().startCombat(QuayCrab);
         store.getState().endCombat('victory', undefined, { spared: true });
-        expect(foeTally(store.getState(), 'green-jelly')).toEqual({ met: 2, spared: 2, felled: 0 });
+        expect(foeTally(store.getState(), 'quay-crab')).toEqual({ met: 2, spared: 2, felled: 0 });
     });
 });

@@ -8,7 +8,7 @@ import { createGameStore } from '../store';
 import { nullAdapter } from '../persistence/null.adapter';
 import { createNewGameState } from '../game.reducer';
 import { defeatedEnemies, enemySlugOf, hasDefeatedEnemy } from '../defeat-ledger';
-import { FloatEye, GreenJelly, DeathBeholder } from '../../Enemy/enemy.library';
+import { FloatEye, QuayCrab, DeathBeholder } from '../../Enemy/enemy.library';
 
 describe('EN1b — the defeat ledger', () => {
     it('a new game records none beaten', () => {
@@ -27,11 +27,11 @@ describe('EN1b — the defeat ledger', () => {
 
     it('a spared foe adds the foe slug', () => {
         const store = createGameStore(nullAdapter);
-        store.getState().startCombat(GreenJelly);
+        store.getState().startCombat(QuayCrab);
         store.getState().endCombat('victory', undefined, { spared: true });
-        expect(store.getState().codex.defeatedEnemies).toEqual(['green-jelly']);
+        expect(store.getState().codex.defeatedEnemies).toEqual(['quay-crab']);
         // The spared foe's codex unlock is untouched by the ledger.
-        expect(store.getState().codex.unlockedEntries).toContain('codex-green-jelly');
+        expect(store.getState().codex.unlockedEntries).toContain('journal-quay-crab');
     });
 
     it('beating the same foe twice records it once; a second foe appends', () => {

@@ -124,8 +124,8 @@ quotes its new line here and flips its status in the same pull request.
   - `Every bargain she has struck is recorded in a face she keeps and cannot wear.`
 - **Contradicts:** Green Jelly's own description, which names a jelly and not a broker of faces; story ruling 1, "nothing from the story that stood here before". The journal predates the story and tells of a different creature.
 - **Fix:** per call #11 (T, 2026-12-09): the journal is removed now, and its story is written in the enemy sessions (134.5). The description, moves and numbers stay. Chunk 177.31.
-- **New:**
-- **Status:** open
+- **New:** `(none: the journal is removed; its story is written with the enemy sessions, 134.5)`
+- **Status:** fixed
 
 ### SC-11 · Green Jelly's final lines tell of The Face Broker
 
@@ -135,8 +135,8 @@ quotes its new line here and flips its status in the same pull request.
   - `She reached for your reflection and found your resolve wearing it.`
 - **Contradicts:** the same as SC-10: the lines tell of a creature that trades in stolen faces, which the jelly's description does not name.
 - **Fix:** per call #11 (T, 2026-12-09): the final lines are removed now and written with the enemy sessions (134.5). Chunk 177.31.
-- **New:**
-- **Status:** open
+- **New:** `(none: the final lines are removed; they are written with the enemy sessions, 134.5)`
+- **Status:** fixed
 
 ### SC-12 · The Death Beholder's stage lines tell of The Hinge-Priest
 
@@ -147,8 +147,8 @@ quotes its new line here and flips its status in the same pull request.
   - `He kneels lower. Bronze finds the seam of the room and the room stops having a far side.`
 - **Contradicts:** the Death Beholder's description: "An eye that outlived its seeing. The sockets are empty" names an eye, and the stage lines tell of the labyrinth's bronze door-warden. Story ruling 1 and ruling 9 (the boss is not a door-warden).
 - **Fix:** per call #11 (T, 2026-12-09): the stage lines are removed now and written with the enemy sessions (134.5). Chunk 177.31.
-- **New:**
-- **Status:** open
+- **New:** `(none: the stage lines are removed, the stage names and numbers stay; written with the enemy sessions, 134.5)`
+- **Status:** fixed
 
 ### SC-13 · The Death Beholder's final lines tell of The Hinge-Priest
 
@@ -158,8 +158,8 @@ quotes its new line here and flips its status in the same pull request.
   - `He folds shut along his own seams, the way a door closes on an empty room, and stays closed.`
 - **Contradicts:** the same as SC-12.
 - **Fix:** per call #11 (T, 2026-12-09): the final lines are removed now. Chunk 177.31.
-- **New:**
-- **Status:** open
+- **New:** `(none: the final lines are removed; they are written with the enemy sessions, 134.5)`
+- **Status:** fixed
 
 ### SC-14 · The Death Beholder's journal tells of The Hinge-Priest
 
@@ -169,8 +169,8 @@ quotes its new line here and flips its status in the same pull request.
   - `The house needed something to believe in its doors, so it built a believer.`
 - **Contradicts:** the same as SC-12.
 - **Fix:** per call #11 (T, 2026-12-09): the journal is removed now. Chunk 177.31.
-- **New:**
-- **Status:** open
+- **New:** `(none: the journal is removed; its story is written with the enemy sessions, 134.5)`
+- **Status:** fixed
 
 ### SC-15 · The labyrinth has a second narrator
 

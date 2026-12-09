@@ -546,19 +546,6 @@ export const GreenJelly = createEnemy({
     spareStory: {
         flagSet: 'spared-green-jelly',
     },
-    journalEntry: {
-        id: 'codex-green-jelly',
-        title: 'The Face Broker',
-        body:
-            'Every bargain she has struck is recorded in a face she keeps and cannot wear. ' +
-            'She does not want your death. She wants a reflection that stops flinching. ' +
-            'The tide pays its debts in other people\'s features.',
-    },
-    finalBlowLines: {
-        brutal: 'The stolen reflections leave her all at once, a spring tide of other people\'s faces.',
-        quiet:  'She wades out past her depth, and for once nothing in the water looks back.',
-        ironic: 'She reached for your reflection and found your resolve wearing it.',
-    },
     causeLines: {
         brutal: 'She holds up the face you make at the end, and keeps it.',
         broken: 'Bargain by bargain, you trade away the parts of you that were winning.',
@@ -593,43 +580,25 @@ export const DeathBeholder = createEnemy({
         {
             at: { vitaePct: 0.75 },
             name: 'EVERY DOOR HE REMEMBERS',
-            text: 'He shuts one more. You did not know it was open until you heard it.',
             threatBonus: 0.3,
         },
         {
             at: { vitaePct: 0.5 },
             // DRAFT (Claude): name, text and number for T to rewrite.
             name: 'THE HINGES TURN INWARD',
-            text: 'He turns the room on its pins. Every way out now opens toward him.',
             threatBonus: 0.2,
         },
         {
             at: { vitaePct: 0.25 },
             name: 'WHAT SHUTS, STAYS SHUT',
-            text: 'He kneels lower. Bronze finds the seam of the room and the room stops having a far side.',
             heal: { pct: 0.15 },
             threatBonus: 0.5,
         },
     ],
-    finalBlowLines: {
-        brutal: 'The hinge-priest comes apart at every joint at once. Ten thousand doors, unheld, swing open somewhere.',
-        quiet:  'He folds shut along his own seams, the way a door closes on an empty room, and stays closed.',
-        ironic: 'He remembered every door that ever shut. He had no doctrine for one that simply walked through him.',
-    },
     causeLines: {
         brutal: 'The threshold arrives at you, all bronze and precedent, and closes.',
         broken: 'Room by room he narrows the argument until the only door left open is the one behind you.',
         quiet:  'You pause to knock. In his chapel, knocking is consent to the terms of the house.',
-    },
-    journalEntry: {
-        id: 'codex-death-beholder',
-        title: 'The Hinge-Priest',
-        body:
-            'The house needed something to believe in its doors, so it built a believer. ' +
-            'He was assembled from the hinges of every argument that ever closed — each ' +
-            'joint a refusal, oiled and kept. His liturgy is short: what shuts, stays ' +
-            'shut. He kneels because a kneeling thing is a door at rest, and he has ' +
-            'been at rest, facing the entrance, for a very long time.',
     },
     addedIn: APORIA_ADDED,
     tags: ['early-game', 'boss', 'enemy'],
