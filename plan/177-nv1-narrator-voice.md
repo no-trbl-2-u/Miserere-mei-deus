@@ -87,7 +87,6 @@
   - A village node's description and a quest node's description and locked line become required. A test over every chapter's village and quest nodes fails on a missing one.
 - **A29** T's verdict on round 7 is in its ledger's `## Verdicts` (attended).
 - **A30** Every Breakwater foe (every foe in `BW_ENCOUNTER_FOES`, `BW_ELITE_DRAWS` and the door) carries T's approved `finalBlowLines` and `causeLines`, word for word; a test over those tables fails on a missing field, and the aftermath test's description-only list shrinks to the seven foes no map stages. The two fields are Narrator fields in `scripts/check-prose.mjs`.
-- **A32** Green Jelly and the Death Beholder carry no line that tells of another creature (per call #11); their descriptions stay; the aftermath test's list of foes with no aftermath lines still passes.
 - **A33** Each line the list marks for rewriting is replaced in the game in the house voice, within its surface's word cap and the Narrator rules, with no ballot; its row quotes the new line and is marked fixed; the consistency test passes.
 
 ## Open questions
@@ -105,12 +104,12 @@ None open. Settled by T on 2026-11-12: the word caps stay; the six `DRAFT (Claud
 - Confirmed by T (2026-12-07): the variant rule is the felling hit's size for a regular win only (20 or more brutal, 10 to 19 quiet, under 10 ironic). A defeat has no variant: its cause line is always the foe's brutal one (the generic cause stays the fallback for a foe with none), so the engine summary carries no round counts or last-round damage.
 - [T to confirm #9] The crossroads: keep the approved scene's cresset and let the blurb say the frame was the old gallows, given a cresset when its law was forgotten, so the place name, the blurb and the scene all hold. Or: a gallows only (the scene's first panel is redrawn); or a cresset only (the node is renamed and the gallows lines go).
 - [T to confirm #10] Ann Greave hears that her brother lives: one added sentence in the far-bank scene (`bw-b2`), Ann at the rail with her brother beside her, since that scene always plays after the camp. Or: a line at the walled manor, as the beat sheet planned (it can play before the camp, so it cannot carry the news); or leave the message undelivered on purpose.
-- [T to confirm #11] Green Jelly's and the Death Beholder's older lore lines are removed now, and their stories are written with them in the enemy sessions (134.5). Or: keep the lines until then.
+- Confirmed by T (2026-12-09), call #11: Green Jelly's and the Death Beholder's older lore lines are removed now (177.31), and their stories are written with them in the enemy sessions (134.5).
 - Confirmed by T (2026-12-09), call #12: the labyrinth (Aporia) is left as it is, recorded as Open question 6 in the story overview (SC-15 in the consistency list), to be rewritten or retired when Act 2 is written; its Sophist stays its own narrator until then.
 
 ## Chunks
 
-Measure: 11 open · 22 closed · next A34
+Measure: 10 open · 23 closed · next A34
 
 - [ ] **177.3** T reviews the Chapter 1 drafts (attended) · S · closes A3 · needs — · alias: NV1c
   - T approved the 22 scenes, the quest names and lines, the four refusals and the two gate lines on 2026-11-12; they are in `plan/ballots/narrator-chapter1.md` and need no further review. What is left for this chunk is every other Chapter 1 surface, none of it drafted from the new story yet: the map blurbs, the arrival lines, the hazard, rest, dream, travel, village and loot lines, the screen copy and the enemy descriptions. They are drafted with `/narrate` from `axiomancer-mechanics/content/story/story-overview.md` once 177.11 has amended the voice rules, added to that ledger, and reviewed by T there (a review page is redrawn only if T asks for one); the session writes each verdict under `## Verdicts`.
@@ -140,9 +139,6 @@ Measure: 11 open · 22 closed · next A34
   - `axiomancer-mechanics/src/Enemy/e2e/aftermath-lines.engine.test.ts`: `DESCRIPTION_ONLY` shrinks to the seven foes staged by no map (Gallows Crow, Crane-Hook, Lamprey-Knot, Curfew-Ringer, Wreck-Picker, Smokehouse Gutter, Toll-Keeper, left for the Enemy revamp, 134.5, T 2026-12-07); a new case reads `BW_ENCOUNTER_FOES`, `BW_ELITE_DRAWS` and the door's slug and fails on a foe missing either field.
   - `scripts/check-prose.mjs`: `finalBlowLines` and `causeLines` keys join the `enemy.library.ts` Narrator fields; if the three older foes' lines (Float-Eye, Green Jelly, Death Beholder) fail the Narrator rules the chunk lists them in the PR for T and leaves them as they are.
   - Measure: the new case passes on main's content; `check-prose` and the aftermath test pass.
-- [ ] **177.31** Green Jelly and the Death Beholder lose their older lore · S · closes A32 · needs — · alias: NV2e
-  - `axiomancer-mechanics/src/Enemy/enemy.library.ts`: per call #11, Green Jelly's journal and final lines and the Death Beholder's stage, final and journal lines are removed; their descriptions, moves and numbers are untouched. The rows in the consistency list are marked fixed.
-  - Measure: the enemy and aftermath tests pass; the consistency test passes; grep finds "Face Broker" and "Hinge-Priest" only in the labyrinth's own content, if at all.
 - [ ] **177.32** The contradicting lines rewritten in the house voice · M · closes A33 · needs — · alias: NV2f
   - Written under the Narrator rules (`.claude/skills/narrate/SKILL.md`) from `story-overview.md` and the approved lines of `plan/ballots/narrator-chapter1.md` rounds 1 to 7; no ballot, the text lands as written. The crossroads line follows call #9 and Ann's call #10.
   - `breakwater.layout.ts` (the blurbs), `World/MapEvents/content.ts` (the bridge's travel prompt; a per-village smith line for `bw-t4` and `bw-m5` in place of `ANVIL_LINE` there; the later maps keep `ANVIL_LINE`), and Ann's line where call #10 puts it; each row in the consistency list quotes its new line and is marked fixed.
