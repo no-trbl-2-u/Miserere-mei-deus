@@ -122,9 +122,13 @@ function readCard(raw, html, triggers, file) {
 
 /** A family's page to { id, subLanes: { P: 'Payoff' }, slots: [{ slot, pitch }], cards: Map id -> card }. */
 export function readFamilyPage(family, root = ROOT) {
-  const file = `${BALLOTS}/rehearsal-${family}.ballot.html`
+  return readCardPage(`${BALLOTS}/rehearsal-${family}.ballot.html`, family, root)
+}
+
+/** Any card ballot page under `root` (a family's, or an A/B ballot's) in the shape readFamilyPage returns. */
+export function readCardPage(file, fallbackId, root = ROOT) {
   const html = readFileSync(join(root, file), 'utf8')
-  const page = readBallotPage(html, file, { fallbackId: family, tabs: true })
+  const page = readBallotPage(html, file, { fallbackId, tabs: true })
   const triggers = readTriggers(html, file)
   const cards = new Map()
   for (const raw of page.cards) {
@@ -152,7 +156,7 @@ export function readFamilyPage(family, root = ROOT) {
 // ----------------------------------------------------------------- ledger
 
 /** The text of the `## <prefix>` section (heading line excluded) and the file line it starts on. */
-function section(text, prefix, file) {
+export function section(text, prefix, file) {
   const lines = text.split('\n')
   const start = lines.findIndex((l) => l.startsWith(`## ${prefix}`))
   if (start < 0) fail(file, 0, `no \`## ${prefix}\` section`)
@@ -162,7 +166,7 @@ function section(text, prefix, file) {
 }
 
 /** The fenced blocks of a section as { lines: [{ text, line }] }. */
-function fences(sec) {
+export function fences(sec) {
   const blocks = []
   let cur = null
   sec.body.split('\n').forEach((raw, i) => {

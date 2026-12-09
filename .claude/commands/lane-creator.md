@@ -67,7 +67,10 @@ Say the step back to T in one line before doing anything.
    and send T the branch preview link for the ballot.
    The ballot turns on the second box (`LIKED_BOX = true` in the shell, `plan/ballots/README.md`
    "Adding the next ballot" 4): "liked, not chosen" on each candidate and a short why beside a keep.
-   The drafting also reads `docs/lane-creator-drafting.md`, after the rules above.
+   The drafting also reads `docs/lane-creator-drafting.md`, after the rules above, and
+   `plan/ballots/card-reserve.md` (generated, never edited): where a reserved card fits a slot's job it may stand
+   as one of the slot's candidates, as it is or reworked to this family's rulings, under a fresh id like any
+   candidate; it is ballot material only and reaches the game as a keep on this ballot (D88, D99).
 4. **The vote (T, on the phone).** Nothing to run. Tell T the ballot id and
    link, and stop.
 5. **The verdicts (session).** Read the newest `final` row for the ballot id
@@ -75,7 +78,8 @@ Say the step back to T in one line before doing anything.
    /v1/ballot-verdicts?ballot=<id>&status=final`); a `draft` row is never a
    verdict. Never ask T to paste. Write `## Verdicts` (keepers per slot, T's
    slot notes and general note), then set the `BALLOTS` entry
-   `closed`. If no `final` row exists yet, say so and stop.
+   `closed`. Then regenerate the reserve, `node scripts/skill-tune/card-reserve.mjs`, and commit
+   `plan/ballots/card-reserve.md` with the ledger. If no `final` row exists yet, say so and stop.
 6. **The sims (session).** Simulate the kept cards against the Act 1 fights
    on a `sandbox/<family>-sims` branch, as `sandbox/elementalist-sims` did,
    and write the numbers and what they suggest into the ledger. A
