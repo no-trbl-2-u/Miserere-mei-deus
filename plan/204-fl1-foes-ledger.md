@@ -58,8 +58,6 @@
 
 ## Acceptance
 
-- **A1** `CodexState.foes` records, per foe slug, the times met, spared and felled, across runs; an old save loads with tallies seeded from `defeatedEnemies` and `unlockedEntries`; a reducer test pins met at combat start and spared or felled at its end.
-- **A2** `selectBestiary` (mechanics) returns every Act 1 placed foe grouped by region, in fixed number order within it, with its rank and state (unmet, met, beaten; story told or not; mercy story told or not), and a test pins the Breakwater's thirteen and their numbers.
 - **A4** Each Chapter 1 foe has a story (`journalEntry`) and, if it can be spared, a mercy story (`mercyEntry`) in `enemy.library.ts`, each 60 to 120 words with no sentence over 40; the Saint Beneath's story is J-01 word for word; `scripts/check-prose.mjs` reads both fields under the Narrator rules.
 - **A5** The journal tab shows the FOES row with the seen and beaten totals and the last three foes met, and it opens the Foes ledger on the player's region.
 - **A6** The Foes ledger is split by region and lists every placed foe of a region as a numbered tile (silhouette and `???` unmet, portrait and name met, the felled and spared marks, a rank pip on elites and bosses), built to the research document; a screen test covers all three tile states and a locked region.
@@ -68,20 +66,17 @@
 ## Open questions
 
 1. Settled (T, 2026-12-09): the thirteen approved Chapter 1 descriptions stay as the description; only the story and the mercy story are new.
-2. Settled (T, 2026-12-09): the ledger lists only foes a map places, numbered in the map's order.
+2. Settled (T, 2026-12-09): the ledger lists only foes a map places, numbered in the map's order. Float-Eye, Green Jelly and the Death Beholder are placed by the Charcoal Wood, Beacon Crags and Lantern Deep placeholder tables, so `BESTIARY_REGIONS` (`src/Game/bestiary.ts`) lists them there; `bestiary.test.ts` fails when a map's table and the bestiary differ, so spec 177 and any map change update both.
 
 ## Chunks
 
-Measure: 6 open · 1 closed · next A8
+Measure: 4 open · 3 closed · next A8
 
-- [ ] **204.1** The codex counts every foe met, spared and felled · S · closes A1, A2 · needs — · alias: FL1a
-  - `axiomancer-mechanics/src/Game/types.ts` (`CodexState.foes`), `game.reducer.ts` (met at combat start, spared or felled at END_COMBAT, beside `defeatedEnemies`), `game.migrate.ts` (an absent field reads as seeded from `defeatedEnemies` and `unlockedEntries`), `src/Enemy/types.ts` (`mercyEntry?: CodexEntry`), and `src/Game/bestiary.ts` (new): `selectBestiary(state)` over the placed roster (`BW_ENCOUNTER_FOES`, `BW_ELITE_DRAWS`, the boss nodes, and each later map's foes) grouped by region, with the fixed numbers in a table in the same file.
-  - Measure: the reducer, migration and bestiary tests pass; an old save fixture loads with seeded tallies.
-- [ ] **204.3** The Chapter 1 foes' stories and mercy stories, in the house voice · M · closes A4 · needs 204.1 · alias: FL1c
+- [ ] **204.3** The Chapter 1 foes' stories and mercy stories, in the house voice · M · closes A4 · needs — · alias: FL1c
   - `axiomancer-mechanics/src/Enemy/enemy.library.ts`: for each of the thirteen Chapter 1 foes a `journalEntry` (`id` `journal-<slug>`, `title` its name; the Saint Beneath keeps J-01) and, if it can be spared, a `mercyEntry` (`id` `mercy-<slug>`), written under the Narrator rules (`.claude/skills/narrate/SKILL.md`), the story's rulings (`story-overview.md`), the foe's approved description and portrait, and the scene of the place it fights. No ballot: the text lands as written.
   - `scripts/check-prose.mjs` reads both fields; a test checks each Chapter 1 foe has its story, and its mercy story when it can be spared.
   - Measure: the test and `check-prose` pass; the PR body quotes every paragraph so T can read them in one place.
-- [ ] **204.4** The FOES row and the Foes ledger's regions and grid · M · closes A5, A6 · needs 204.1 · alias: FL1d
+- [ ] **204.4** The FOES row and the Foes ledger's regions and grid · M · closes A5, A6 · needs — · alias: FL1d
   - `axiomancer-mobile/state/presenters/memoir.engine.ts` (the row's totals and last three), `app/(tabs)/memoir/index.tsx` (the row), `state/presenters/foes.engine.ts` (new, the view-model over `selectBestiary`), `app/foes/index.tsx` (new, the region choice and the grid, built to `docs/research/foes-ledger-ux.md`), a silhouette portrait component, and screen tests.
   - Measure: the tests pass; 390 px screenshots of the journal row, of a region's grid with all three tile states, and of a locked region are in the PR.
 - [ ] **204.5** The foe's entry page · M · closes A7 · needs 204.4 · alias: FL1e
