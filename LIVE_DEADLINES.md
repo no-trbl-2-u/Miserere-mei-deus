@@ -24,7 +24,7 @@
 | 9 | Play your quest line on the preview build and rule on its lines (0.5 h) | 0.5 | needs you: your task |
 | 10 | File what is still broken (`/plot` or `/messy`) and decide what the release run must show (1 h) | 1 | needs you: your task |
 
-43 more acts are ready after these.
+44 more acts are ready after these.
 
 ## Waiting on the loop
 
@@ -33,7 +33,6 @@
 - Labyrinth re-theme (owner-led) (from the build plan) — the loop still owes 134.5
 - T rules on the first proposal (attended) (from the build plan) — the loop still owes 190.6
 - Each closed narrator ballot asks for the next round (from the build plan) — the loop still owes 190.7
-- T rules on the first proposal (attended) (from the build plan) — the loop still owes 191.10
 - The A/B ballots: the guidance tested on the family with the fewest notes (Blood Price) and the one with the... (from the build plan) — the loop still owes 191.5, 191.8
 - T votes both A/B ballots and the results are recorded (attended) (from the build plan) — the loop still owes 191.11
 - Demo: an Act 1 clear ending at the Act Boss (2 h) — the loop still owes UP1h

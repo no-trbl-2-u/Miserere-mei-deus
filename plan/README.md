@@ -50,7 +50,6 @@ needs are done):
 
 - **191.6** · DT1f: each closed card ballot asks for the next round (T, `/plot asap`, 2026-11-30)
 - **191.8** · DT1h: a "liked, not chosen" box on card-ballot candidates (T, `/plot asap`, 2026-12-08)
-- **191.10** · DT1i: T's ballot notes drafted into staged guidance (T, `/plot asap`, 2026-12-08)
 - **191.9** · DT1l: liked cards kept in a reserve for later slots and lanes (T, `/plot asap`, 2026-12-08)
 - **177.22** · NV1v: no `[content]` fallback can reach a Chapter 1 screen (T, `/plot asap`, 2026-12-05)
 - **177.30** · NV2d: the story-consistency list and its test (T, `/plot asap`, 2026-12-08)
@@ -114,7 +113,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 131 | Set bonuses: T's design session | [131-sb1-set-bonuses.md](131-sb1-set-bonuses.md) | planned | 1 left |
 | 133 | Miserere on nexus v2, and kept current with it | [133-nx1-nexus-v2.md](133-nx1-nexus-v2.md) | planned | 1 left |
 | 134 | The owner-led rebuild sessions (B-track) | [134-owner-led-rebuild-sessions.md](134-owner-led-rebuild-sessions.md) | planned | 8 left |
-| 191 | Card drafting learns from T's ballot picks | [191-dt1-card-draft-tuning.md](191-dt1-card-draft-tuning.md) | planned (**Asap**: 191.6, 191.8, 191.10 and 191.9) | 7 left |
+| 191 | Card drafting learns from T's ballot picks | [191-dt1-card-draft-tuning.md](191-dt1-card-draft-tuning.md) | planned (**Asap**: 191.6, 191.8 and 191.9) | 6 left |
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (held: T, 2026-12-07) | 3 left |
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |

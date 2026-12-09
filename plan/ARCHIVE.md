@@ -844,3 +844,4 @@
 - 2026-12-09 · 204.2 (alias: FL1b) · Foes ledger UX research written, regions ruled as tabs · 4e1c76ed..4e1c76ed (#1906)
 - 2026-12-09 · 204.1 (alias: FL1a) · Codex counts every foe met, spared and felled; bestiary selector · 231fd61a..231fd61a (#1907)
 - 2026-12-09 · 204.4 (alias: FL1d) · Journal FOES row and the Foes ledger's region tabs and grid · 66cbff19..a7f2c949 (#1909)
+- 2026-12-09 · 191.10 (alias: DT1i) · T's ballot notes drafted into staged drafting guidance · c6b3629b..c6b3629b (#1912)
