@@ -104,7 +104,7 @@ export const breakwaterLayout: MapLayout = {
     nodes: [
         // ── the windmill and the west ──
         { id: 'bw-w1', ...at('bw-w1'), label: 'The Windmill', description: 'Sails lashed down. The sea is loud below.' },
-        { id: 'bw-w2', ...at('bw-w2'), label: 'The Gallows Crossroads', description: 'The town paid its hangman by the neck. He was never short of work.' },
+        { id: 'bw-w2', ...at('bw-w2'), label: 'The Gallows Crossroads', description: 'The frame was the old gallows. They hung a cresset on it when its law was forgotten.' },
         { id: 'bw-w3', ...at('bw-w3'), label: 'The Field Road', description: 'The barley rotted in the ear this wet year. Nobody has come to cut it.' },
         { id: 'bw-w4', ...at('bw-w4'), label: 'The West Cliff Road', description: 'A ledge out of the wind, above water that has never once been still.' },
         { id: 'bw-w5', ...at('bw-w5'), label: 'The Keep Causeway', description: 'Under water twice a day. Some who crossed on the turn are on it still.' },
@@ -128,18 +128,18 @@ export const breakwaterLayout: MapLayout = {
         { id: 'bw-t1', ...at('bw-t1'), label: 'The Harbour Steps', description: 'Steps worn hollow by the town going down to see what the sea has brought.' },
         { id: 'bw-t2', ...at('bw-t2'), label: 'The Bridge Approach', description: 'The bridge is shut with a chain. Those who waited for it sleep under it.' },
         { id: 'bw-t3', ...at('bw-t3'), label: 'The Town Gate', description: 'The gate stands open. A year of poor wrecks left nothing to keep out.' },
-        { id: 'bw-t4', ...at('bw-t4'), label: 'The Harbour Town', description: 'Warm, loud, and paid for in advance.' },
+        { id: 'bw-t4', ...at('bw-t4'), label: 'The Harbour Town', description: 'Shutters drawn at supper. The bowls are shallow and the children quiet.' },
         { id: 'bw-t5', ...at('bw-t5'), label: 'The Back Lanes', description: 'Lanes behind the shutters. The hungry here are polite about it.' },
         { id: 'bw-t6', ...at('bw-t6'), label: 'The Upper Town', description: 'Good houses, every window turned to the keep. None looks at the sea.' },
         // ── the bridge ──
-        { id: 'bw-b1', ...at('bw-b1'), label: 'The River Bridge', description: 'A toll-house with no keeper. Across it, a wood full of smoke.' },
-        { id: 'bw-b2', ...at('bw-b2'), label: 'The Far Bank', description: 'The lighthouse is still dark. You did all this, and nothing changed.' },
+        { id: 'bw-b1', ...at('bw-b1'), label: 'The River Bridge', description: 'Tolliver Pease keeps the chain. Across the bridge, a wood full of smoke.' },
+        { id: 'bw-b2', ...at('bw-b2'), label: 'The Far Bank', description: 'The keep is dark and the chain gone slack. The black water moves toward the fire.' },
         // ── the lighthouse cliffs ──
         { id: 'bw-l1', ...at('bw-l1'), label: 'The Cliff Crossroads', description: 'Three ways over the cliff. The wind takes the same one every time.' },
-        { id: 'bw-l2', ...at('bw-l2'), label: 'The Clifftop Chapel', description: 'An empty chapel over the sea.' },
+        { id: 'bw-l2', ...at('bw-l2'), label: 'The Clifftop Chapel', description: 'The chapel was turned on rollers to face the keep. The town kneels there.' },
         { id: 'bw-l3', ...at('bw-l3'), label: 'The Cliff Road', description: 'The dark tower ahead. Men have rested here for the cold and not got up.' },
         { id: 'bw-l4', ...at('bw-l4'), label: 'The Lighthouse Path', description: 'The path to a tower whose lamp was sold. Someone walks it with a lantern.' },
-        { id: 'bw-l5', ...at('bw-l5'), label: 'The Lighthouse', description: 'The light still turns. Mind the stair.' },
+        { id: 'bw-l5', ...at('bw-l5'), label: 'The Lighthouse', description: 'The lamp room is dark. Mind the stair. The seventh from the top is loose.' },
         // ── the hamlet and the watchtower ──
         { id: 'bw-d1', ...at('bw-d1'), label: 'The Fishing Hamlet', description: 'Fish dry on the racks. Nobody is watching them.' },
         { id: 'bw-d2', ...at('bw-d2'), label: 'The Boat Sheds', description: 'Boats turned keel up for winter. Some wait on men the sea has kept.' },

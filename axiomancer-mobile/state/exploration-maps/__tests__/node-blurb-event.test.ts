@@ -41,7 +41,7 @@ const AUDIT_ROW = {
 /** Node id → the `plan/AUDIT.md` `[content]` row (heading text) that files it for T. */
 const PINNED_MISMATCHES: Readonly<Record<string, string>> = {
     // The Chapter 1 Breakwater (BW1a): its caches draw the shared coast
-    // rotation and its villages open the shared Anvil line.
+    // rotation and the harbour town (bw-t4) still opens a smith line its blurb does not echo (bw-m5 matches since 177.32).
     // BW1e (116.5) put T's approved giver lines on the quest nodes; their map
     // blurbs are rewritten from the new story in chunk 177.3 (T's review).
     // bw-b1 is unpinned (177.13): its description is now `[content] The River
@@ -52,7 +52,6 @@ const PINNED_MISMATCHES: Readonly<Record<string, string>> = {
     'bw-h8': AUDIT_ROW.breakwater,
     'bw-d2': AUDIT_ROW.breakwater,
     'bw-t4': AUDIT_ROW.breakwater,
-    'bw-m5': AUDIT_ROW.breakwater,
     'cw-18': AUDIT_ROW.charcoalWood,
     'bc-12': AUDIT_ROW.beaconCrags,
 };

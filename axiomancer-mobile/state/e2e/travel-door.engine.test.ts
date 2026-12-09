@@ -76,7 +76,7 @@ describe('inter-map travel doors ask before they cross', () => {
         expect(selectPacedEventRoute(after)).toBeNull();
         const vm = selectTravelVM(after);
         expect(vm.question).toBe('Move to The Charcoal Wood?');
-        expect(vm.prompt).toMatch(/toll-house/);
+        expect(vm.prompt).toMatch(/Tolliver Pease/);
         expect(vm.open).toBe(true);
     });
 

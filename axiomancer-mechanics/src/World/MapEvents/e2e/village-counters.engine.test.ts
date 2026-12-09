@@ -126,6 +126,14 @@ describe('the regional Anvils — one per later Act 1 map, two on the Breakwater
         expect(BREAKWATER_ANVIL_NODES).toEqual(['bw-t4', 'bw-m5']);
     });
 
+    it('gives each Breakwater village a smith line of its own, not the shared one', () => {
+        const line = (id: string) => (breakwaterVillagePool(id, 'x').entries[0]!.payload as { description: string }).description;
+        expect(line('bw-t4')).toMatch(/^Osric Kell keeps a cold forge/);
+        expect(line('bw-m5')).toMatch(/^Behind the manor wall/);
+        expect(line('bw-t4')).not.toContain('lean-to');
+        expect(line('bw-m5')).not.toContain('lean-to');
+    });
+
     it('refuses a Breakwater village the lookup does not name', () => {
         expect(breakwaterVillagePool('bw-t4', 'Harbour town').entries[0]!.payload).toMatchObject({ kind: 'village', villageName: 'Harbour town' });
         expect(() => breakwaterVillagePool('bw-w2', 'Gallows crossroads'))
