@@ -18,7 +18,7 @@
   "195.2": "claude[bot]|10.1.0.81|runnervm5g69j|2026-12-06T08:29:20.080Z|s:cloud-47627901840",
   "204.1": "privileged_agent_session|192.0.2.2|vm|2026-12-09T14:08:24.839Z|s:5cea6559~vega|pr:1907",
   "204.2": "privileged_agent_session|192.0.2.2|vm|2026-12-09T14:08:24.839Z|s:5cea6559~vega|pr:1906",
-  "204.3": "privileged_agent_session|192.0.2.2|vm|2026-12-09T14:08:24.839Z|s:5cea6559~vega",
+  "204.3": "privileged_agent_session|192.0.2.2|vm|2026-12-09T14:08:24.839Z|s:5cea6559~vega|pr:1910",
   "204.4": "privileged_agent_session|192.0.2.2|vm|2026-12-09T14:08:24.839Z|s:5cea6559~vega|pr:1909",
   "204.5": "privileged_agent_session|192.0.2.2|vm|2026-12-09T14:08:24.839Z|s:5cea6559~vega"
 }
