@@ -91,6 +91,8 @@ export const ROUTES = [
     { name: 'combat-elite', path: '/exploration', fixture: 'wanderer-bw-elite-arrive', waitForPath: '/combat-encounter', waitForTestId: 'combat-reveal-chip' },
     { name: 'combat-boss', path: '/exploration', fixture: 'wanderer-bw-boss-arrive', waitForPath: '/combat-encounter', waitForTestId: 'combat-reveal-boss-card' },
     { name: 'memoir', path: '/memoir' },
+    // The Story page on a new save: no beat told, so the empty line.
+    { name: 'story', path: '/story', expectTestIds: ['story-empty'] },
     // THE APORIA act select (no session on a fresh boot).
     { name: 'labyrinth', path: '/labyrinth' },
     // State-gated screens (2026-09-08, docs/state-fixtures.md). These

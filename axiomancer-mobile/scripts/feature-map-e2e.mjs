@@ -419,6 +419,8 @@ const SEAMS = {
     // The Foes ledger is the MEMOIR tab's FOES row (204.4); the play leg does not
     // tap that row, so the route is opened by its path.
     'route:foes': { url: '/foes', landing: 'foes-scroll' },
+    // The Story page is the MEMOIR tab's first row (the STORY row); the play leg does not tap it.
+    'route:story': { url: '/story', landing: 'story-scroll' },
     'route:character-select': { leaf: 'dev-open-character-select', landing: 'character-select-carousel' },
 }
 
