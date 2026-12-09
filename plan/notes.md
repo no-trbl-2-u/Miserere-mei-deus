@@ -677,3 +677,12 @@ Defaults taken (no one to ask under the pilot):
 - Carried PR #1914 MEDs fixed here: `rowToDraft` now carries `liked` and `reasons` read from the row's `verdictText` (the Worker keeps no column for them), drops a liked id that is also kept, and leaves the box alone only for a row with no text; `apply` also refuses a kept+liked pair from a device draft. New behavioural tests drive the shell's exclusivity handler and `slotLine`, and the kit's `mount()` collect, restore and online-row replace, on a fake DOM in `scripts/ballot-kit.test.mjs` (the 191.8 note that an online row restores neither is now untrue).
 - `card-data.mjs` exports `readCardPage`, `section` and `fences` so the reserve reads an A/B page the way it reads a family page.
 - Narrator ballots keep no liked box (T, 2026-12-09, 191 #3); the Design line's open tag is settled by the Edit above.
+
+Defaults taken (no one to ask under the pilot):
+
+- "Where it was met" reads "Found at Quay end, Harbour light pier and Fishing hamlet." (all of a foe's nodes, map order) rather than the research's "Met on <place>", because a foe is placed at several nodes; the three placeholder foes read their region's name. No node data is stored in the codex.
+- The arena plate is the region's default plate (`arenaBackdropFor`) with the portrait on it and no backing matte; an unmet foe shows the silhouette on the plate, as the research sketch has it.
+- A foe whose story is not yet written shows `Not yet told.` with no condition once beaten (until 204.3's prose lands, no foe has a story or mercy story, so no mercy block is drawn).
+- The tile route gained `?region=<id>`; stepping uses `router.replace`.
+- Carried from the 204.4 review: the pager no longer writes a stale region on a tap (a test holds a stale touch handler across a tab press), the finished-region star has a screen test, glyph inks and the silhouette tint are asserted, the memoir totals line is left-aligned with its strip, and `/foes` and `/foes/<slug>` are in the visual smoke routes with baselines.
+- The spec's two open questions were settled by T on 2026-12-09 and 204.1's close records them, so this close edits no spec text.
