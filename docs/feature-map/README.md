@@ -24,6 +24,7 @@ Briefs: `plan/phases/phase_FM1_feature_map.md`, `plan/phases/phase_FM2_modular_f
 | Death Return | route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Death Return") |
 | Dialogue | route | yes | no | yes | yes | no |
 | Foes | route | yes | yes | yes | yes | no |
+| Foes [Slug] | route | yes | yes | no | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Foes [Slug]") |
 | Game Over | route | no | no | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Game Over") |
 | Index | route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Index") |
 | Reward | route | yes | yes | no | yes | no |
@@ -82,7 +83,7 @@ Routes with no outgoing player-flow edge to another feature, not counting the sh
 - Chapter Complete (`route:chapter-complete`)
 - Cutscene (`route:cutscene`)
 - Dialogue (`route:dialogue`)
-- Foes (`route:foes`)
+- Foes [Slug] (`route:foes/[slug]`)
 - Reward (`route:item-reward`)
 - Quest (`route:quest`)
 - Rest (`route:rest`)
@@ -111,6 +112,7 @@ Features with no name from `game-model.md` vocabulary; each keeps its path-deriv
 - Character Select (`route:character-select`)
 - Death Return (`route:death-return`)
 - Foes (`route:foes`)
+- Foes [Slug] (`route:foes/[slug]`)
 - Game Over (`route:game-over`)
 - Index (`route:index`)
 - Quest (`route:quest`)

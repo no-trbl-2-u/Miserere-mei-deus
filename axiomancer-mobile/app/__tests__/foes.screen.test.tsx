@@ -7,11 +7,15 @@
  */
 
 import { describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import React from 'react';
+import { processColor } from 'react-native';
+import { FoeGlyph } from '@/components/foes/FoeGlyph';
 
 import FoesScreen from '@/app/foes/index';
 import MemoirScreen from '@/app/(tabs)/memoir/index';
+import { selectBestiary } from '@mechanics';
+import { HUE } from '@/theme/hue';
 import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 import { withAllProviders } from '@/test-utils/withAllProviders';
@@ -89,7 +93,7 @@ describe('/foes: the grid', () => {
     it('opens a foe\'s entry route on a tap and goes back on BACK', () => {
         mount();
         fireEvent.press(screen.getByTestId('foes-tile-coralback'));
-        expect(mockPush).toHaveBeenCalledWith('/foes/coralback');
+        expect(mockPush).toHaveBeenCalledWith('/foes/coralback?region=breakwater');
         fireEvent.press(screen.getByTestId('foes-back'));
         expect(mockBack).toHaveBeenCalled();
     });
@@ -121,6 +125,60 @@ describe('/foes: the regions', () => {
         fireEvent(pager, 'touchStart', at(100));
         fireEvent(pager, 'touchEnd', at(260));
         expect(screen.getByTestId('foes-region-breakwater')).toBeTruthy();
+    });
+});
+
+describe('/foes: swipe against tap, the finished star, the mark inks', () => {
+    const at = (x: number) => ({ nativeEvent: { pageX: x, pageY: 100 } });
+
+    it('a tap on the pager after a tab press keeps the tapped region (no stale snap-back)', () => {
+        mount();
+        const stale = screen.getByTestId('foes-pager').props.onTouchEnd as (e: unknown) => void;
+        const start = screen.getByTestId('foes-pager').props.onTouchStart as (e: unknown) => void;
+        fireEvent.press(screen.getByTestId('foes-tab-beacon-crags'));
+        expect(screen.getByTestId('foes-region-beacon-crags')).toBeTruthy();
+        act(() => {
+            start(at(200));
+            stale(at(200));
+        });
+        expect(screen.getByTestId('foes-region-beacon-crags')).toBeTruthy();
+        expect(screen.queryByTestId('foes-region-breakwater')).toBeNull();
+    });
+
+    it('a short drag does not change the region either', () => {
+        mount();
+        const pager = screen.getByTestId('foes-pager');
+        fireEvent(pager, 'touchStart', at(200));
+        fireEvent(pager, 'touchEnd', at(170));
+        expect(screen.getByTestId('foes-region-breakwater')).toBeTruthy();
+    });
+
+    it('draws the finished star only on a region whose every foe is told', () => {
+        mount();
+        for (const id of ['breakwater', 'charcoal-wood', 'beacon-crags', 'lantern-deep']) {
+            expect(screen.queryByTestId(`foes-tab-${id}-finished`)).toBeNull();
+        }
+        const every = Object.fromEntries(
+            selectBestiary({ codex: { unlockedEntries: [] } } as never).regions[0].entries
+                .map((e) => [e.slug, { met: 1, spared: e.mercyStory ? 1 : 0, felled: e.mercyStory ? 0 : 1 }]),
+        );
+        mount(storeWith(every));
+        expect(screen.getAllByTestId('foes-tab-breakwater-finished')).toHaveLength(1);
+        expect(screen.queryByTestId('foes-tab-charcoal-wood-finished')).toBeNull();
+    });
+
+    it('inks the felled mark green and the spared mark violet', () => {
+        mount();
+        const glyph = (id: string) => within(screen.getByTestId(id)).UNSAFE_getByType(FoeGlyph).props;
+        expect(glyph('foes-tile-coralback-felled')).toMatchObject({ name: 'fist', color: HUE.vellumVictory });
+        expect(glyph('foes-tile-net-mender-spared')).toMatchObject({ name: 'open-hand', color: HUE.vellumMercy });
+    });
+
+    it('tints a silhouette in soft ink at 70 percent', () => {
+        mount();
+        const img = screen.getByTestId('foes-tile-brine-widow-portrait-image');
+        expect(img.props.tintColor).toBe(processColor(HUE.vellumInkSoft));
+        expect(img.props.style.opacity).toBe(0.7);
     });
 });
 
