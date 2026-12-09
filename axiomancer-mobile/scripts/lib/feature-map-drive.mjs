@@ -71,7 +71,12 @@ export function loadFeatureMap(path) {
  * at `/settings-tab` (see `lib/platform/router.ts`) so `/settings` stays the main
  * menu's full-screen route.
  */
-const URL_OVERRIDES = { 'route:(tabs)/settings': '/settings-tab' }
+const URL_OVERRIDES = {
+    'route:(tabs)/settings': '/settings-tab',
+    // A dynamic segment has no literal URL: the drive opens the foe the seam
+    // names (feature-map-e2e.mjs SEAMS), so the route is matched at that path.
+    'route:foes/[slug]': '/foes/quay-crab',
+}
 
 /**
  * The URL path a route id is served at on the web build: route groups such
