@@ -416,6 +416,9 @@ const SEAMS = {
     // The full-screen settings route is the title menu's SETTINGS (the SELF sheet no
     // longer links to it); the SETTINGS tab is the play leg's. Open it by its path.
     'route:settings': { url: '/settings', landing: 'settings-screen' },
+    // The Foes ledger is the MEMOIR tab's FOES row (204.4); the play leg does not
+    // tap that row, so the route is opened by its path.
+    'route:foes': { url: '/foes', landing: 'foes-scroll' },
     'route:character-select': { leaf: 'dev-open-character-select', landing: 'character-select-carousel' },
 }
 

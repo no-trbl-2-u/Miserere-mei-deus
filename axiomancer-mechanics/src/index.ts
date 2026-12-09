@@ -385,6 +385,7 @@ export {
 export type { HazardPuzzleOutcome, HazardPuzzleOutcomeContext } from './World/Hazard';
 export { claimHazardPuzzleOutcome, HAZARD_SCAR_FLAG_PREFIX } from './Game';
 export type { HazardPuzzleClaim } from './Game';
+export type { Bestiary, BestiaryRegion, BestiaryEntry, BestiaryRank, BestiaryState, RegionId } from './Game';
 
 // Hazard puzzle solver and band check.
 export {

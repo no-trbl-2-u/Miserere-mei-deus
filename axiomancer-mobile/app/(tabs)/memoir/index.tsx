@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo } from 'react';
-import { View, Text, ScrollView } from 'react-native';
+import { View, Text, ScrollView, TouchableOpacity } from 'react-native';
 
 import { ScreenBg } from '@/components/ScreenBg';
 import { AxmIcon } from '@/components/icons';
@@ -7,6 +7,8 @@ import { SectionLabel } from '@/components/SectionLabel';
 import { KitDivider, KitHeader, VELLUM_INK } from '@/components/experience/KitBackdrop';
 import { lookOf } from '@/components/experience/looks';
 import { TooltipTarget } from '@/components/tooltip/TooltipTarget';
+import { FoePortrait } from '@/components/foes/FoePortrait';
+import { useRouter } from '@/lib/platform/router';
 import { useGameState, useGameStore } from '@/state/GameStoreProvider';
 import {
     selectMemoirViewModel,
@@ -87,6 +89,8 @@ export default function MemoirScreen() {
     const store = useGameStore();
     const player = useGameState((s) => s.player);
     const quests = useGameState((s) => s.quests);
+    const codex = useGameState((s) => s.codex);
+    const router = useRouter();
 
     // Acknowledge any pending quest the moment Memoir
     // renders. The tab badge clears via `selectTabBadges` (which gates
@@ -112,8 +116,9 @@ export default function MemoirScreen() {
                 quests,
                 _recentEvents: recentEvents,
                 flags,
+                codex,
             } as never),
-        [player, quests, recentEvents, flags],
+        [player, quests, recentEvents, flags, codex],
     );
 
     return (
@@ -204,6 +209,32 @@ export default function MemoirScreen() {
                     )}
                 </View>
 
+                {/* Foes */}
+                <View style={styles.section} testID="memoir-foes">
+                    {LEDGER_VELLUM && <KitDivider piece="divider-plain-ink" />}
+                    <TouchableOpacity
+                        accessibilityRole="button"
+                        accessibilityLabel={vm.foes.accessibilityLabel}
+                        onPress={() => router.push('/foes')}
+                        testID="memoir-foes-open"
+                    >
+                        <LedgerHeading>{vm.foes.eyebrow}</LedgerHeading>
+                        <Text style={styles.foesTotals} testID="memoir-foes-totals">{vm.foes.totalsLine}</Text>
+                        {vm.foes.lastMet.length === 0 ? (
+                            <Text style={styles.emptyLine} testID="memoir-foes-empty">{vm.foes.emptyLine}</Text>
+                        ) : (
+                            <View style={styles.foesStrip} testID="memoir-foes-last">
+                                {vm.foes.lastMet.map((f) => (
+                                    <View key={f.slug} style={styles.foesFace} testID={`memoir-foes-last-${f.slug}`}>
+                                        <FoePortrait asset={f.portraitAsset} silhouette={false} style={styles.foesPortrait} />
+                                        <Text numberOfLines={1} style={styles.foesName}>{f.name}</Text>
+                                    </View>
+                                ))}
+                            </View>
+                        )}
+                    </TouchableOpacity>
+                </View>
+
                 {/* Remains */}
                 <View style={styles.section} testID="memoir-remains">
                     {LEDGER_VELLUM && <KitDivider piece="divider-plain-ink" />}
@@ -290,6 +321,11 @@ const useStyles = makeStyles((AXM) => ({
         lineHeight: 17,
         marginTop: 1,
     },
+    foesTotals: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, color: AXM.bone, marginTop: 6, textAlign: 'center' },
+    foesStrip: { flexDirection: 'row', gap: 12, marginTop: 8 },
+    foesFace: { width: 72, alignItems: 'center' },
+    foesPortrait: { width: 56, height: 56 },
+    foesName: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 9, color: AXM.bone, marginTop: 2 },
     questGroup: { marginTop: 6 },
     questCard: {
         marginTop: 4,
