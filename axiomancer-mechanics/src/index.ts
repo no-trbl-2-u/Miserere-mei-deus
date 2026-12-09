@@ -291,7 +291,8 @@ export {
 // ─── Game (state, store, persistence, constants) ──────────────────────────────
 export {
     createGameStore, createNewGameState, GAME_STATE_VERSION,
-    migrate, dropUnknownCardIds, dropRetiredFlags, dropCutNodes, dropRetiredMapFields, refreshRelicText, createEventEmitter,
+    migrate, dropUnknownCardIds, dropRetiredFlags, dropCutNodes, dropRetiredMapFields, refreshRelicText, seedFoesLedger, createEventEmitter,
+    foeTallies, foeTally, seedFoes, selectBestiary, BESTIARY_REGIONS,
     selectPlayer, selectIsInCombat,
     selectVersion,
     nullAdapter,

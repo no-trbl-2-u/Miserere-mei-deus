@@ -6,6 +6,7 @@ import {
     refreshRelicText,
     dropCutNodes,
     dropRetiredMapFields,
+    seedFoesLedger,
     syncWorldMoveLists,
     GAME_STATE_VERSION,
 } from '@mechanics';
@@ -168,7 +169,7 @@ export function unwrap(
     // rule carries the frontier in its move lists, which the road rule
     // rewrites from where the player stands (`syncWorldMoveLists`).
     if (typeof engineVersion === 'number') {
-        const cleaned = refreshRelicText(dropRetiredMapFields(dropCutNodes(dropRetiredFlags(dropUnknownCardIds(state as GameState)))));
+        const cleaned = seedFoesLedger(refreshRelicText(dropRetiredMapFields(dropCutNodes(dropRetiredFlags(dropUnknownCardIds(state as GameState))))));
         const world = cleaned.world ? syncWorldMoveLists(cleaned.world) : cleaned.world;
         state = world === cleaned.world ? cleaned : { ...cleaned, world };
     }

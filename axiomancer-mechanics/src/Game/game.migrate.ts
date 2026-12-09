@@ -9,9 +9,9 @@
  * NEW GAME starts on the windmill (`bw-w1`). There is no hop chain: the
  * earlier hops (v11 .. v40) went with the saves they served.
  *
- * Five load-time cleanups run on every load after `migrate`, at any version:
- * `dropUnknownCardIds`, `dropRetiredFlags`, `dropCutNodes`, `dropRetiredMapFields`
- * and `refreshRelicText`.
+ * Six load-time cleanups run on every load after `migrate`, at any version:
+ * `dropUnknownCardIds`, `dropRetiredFlags`, `dropCutNodes`, `dropRetiredMapFields`,
+ * `refreshRelicText` and `seedFoesLedger`.
  */
 
 import { GameState } from './types';
@@ -22,6 +22,7 @@ import type { Item } from '../Items/types';
 import { getCardById } from '../Cards/cards.library';
 import { STARTING_CARD_IDS } from '../Combat/combat.rewards';
 import { GAME_STATE_VERSION } from './game.reducer';
+import { seedFoes } from './foes-ledger';
 
 /**
  * Narrow a raw save payload to the current `GameState`. Only the current
@@ -259,6 +260,16 @@ export function dropRetiredMapFields(state: GameState): GameState {
     }
     if (currentMap === world.currentMap && mapStates === world.mapStates) return state;
     return { ...state, world: { ...world, currentMap, ...(mapStates ? { mapStates } : {}) } };
+}
+
+/**
+ * Seed the foes ledger on load: a save with no `codex.foes` gets it written
+ * from `defeatedEnemies` and `unlockedEntries` (`seedFoes`); a save that has it
+ * is returned as it is. Idempotent.
+ */
+export function seedFoesLedger(state: GameState): GameState {
+    if (state.codex.foes) return state;
+    return { ...state, codex: { ...state.codex, foes: seedFoes(state.codex) } };
 }
 
 /**
