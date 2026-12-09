@@ -17,6 +17,7 @@
  */
 
 import { afterEach, beforeEach, describe, expect, it, vi } from 'vitest';
+import { advanceStoryBeats } from '../../../Story/story-so-far';
 
 import {
     _clearMapEventPoolRegistry,
@@ -261,7 +262,8 @@ describe('A4: the reducer reaches the node\'s own event', () => {
         // The fight resolved: its arrival stays owed until the fight settles,
         // exactly the state two direct resolves reach.
         expect(map(next).pendingArrival).toBe('bw-w2');
-        expect(next).toEqual(resolveMapEvent(resolveMapEvent(owed).state).state);
+        // The reducer also tells the story beats the new state earns (205.1).
+        expect(next).toEqual(advanceStoryBeats(resolveMapEvent(resolveMapEvent(owed).state).state));
     });
 
     it('PROCESS_NODE on an empty waypoint with a scene reaches none: the node is spent', () => {

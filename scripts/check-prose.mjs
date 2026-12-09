@@ -71,6 +71,8 @@ export const CONTENT_SURFACES = [
   'axiomancer-mobile/state/presenters/quest.copy.ts',
   'axiomancer-mobile/state/presenters/village.copy.ts',
   'axiomancer-mobile/state/presenters/relic-source.copy.ts',
+  // Spec 205 (SO1b): the story beats the journal's Story page tells.
+  'axiomancer-mechanics/src/Story/story-beats.ts',
 ]
 
 /**
@@ -218,6 +220,9 @@ export const NARRATOR_FIELDS = [
   } },
   { file: 'axiomancer-mechanics/src/Enemy/enemy.library.ts', fields: {
     description: 'line', body: 'journal',
+  } },
+  { file: 'axiomancer-mechanics/src/Story/story-beats.ts', fields: {
+    title: 'line', body: 'journal',
   } },
 ]
 
