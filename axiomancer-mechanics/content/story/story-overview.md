@@ -166,3 +166,4 @@ XP and rewards for each step are T's to set and are not ruled here.
 3. Whether the Keeper's body at the deep stair is the narrator figure or new art.
 4. Chapters 2 to 4 beat by beat, after their maps are redesigned.
 5. What the penitent did.
+6. The labyrinth (Aporia). It was written before The Carried Light and sits behind the Lantern Deep's sealed vault, which the story gives to Act 2. It is left as it is (T, 2026-12-09). Its Sophist calls himself the narrator, against ruling 5 (the Keeper is the Narrator), and its lore names a door-warden the story does not know. It is rewritten or retired when Act 2 is written, and until then the Sophist stays its own narrator. Listed as SC-15 in `plan/ballots/story-consistency.md`.

@@ -697,6 +697,28 @@ export const NetMender = createEnemy({
             moves: [CAST_NET, HAUL_IN],
         },
     ],
+    // Its story, told once it is beaten, and its mercy story, told once spared.
+    journalEntry: {
+        id: 'journal-net-mender',
+        title: 'Net-Mender',
+        body:
+            'He mended for the boats of the inner mole all his life, at the same bollard, and his ' +
+            'hands could tie a sound knot in a gale without his eyes. The night the sea came up ' +
+            'the harbour steps to the third stair he was at his bollard with a net across his ' +
+            'knees. When the water went down he was not there and the net was. The town took the ' +
+            'net, for it was good work and no one would waste it. He came for it the next dusk ' +
+            'and has come every dusk since.',
+    },
+    mercyEntry: {
+        id: 'mercy-net-mender',
+        title: 'Net-Mender',
+        body:
+            'Spared, he sat down at his bollard and held the net out, the way he used to hold it ' +
+            'out to the boys who came to learn. He showed the knot once, slowly, and his fingers ' +
+            'went through the cord and the cord did not mind them. He has shown it to no one in ' +
+            'thirty years. The boys he taught are the men who coil line on the quay in the dark, ' +
+            'and they do not look his way.',
+    },
     addedIn: CHAPTER1_ADDED,
     tags: ['early-game', 'enemy'],
 });
@@ -760,6 +782,27 @@ export const BrineWidow = createEnemy({
             moves: [SALT_THE_WOUND, keening(5), BLACK_VEIL, MOURNING],
         },
     ],
+    // Its story, told once it is beaten, and its mercy story, told once spared.
+    journalEntry: {
+        id: 'journal-brine-widow',
+        title: 'Brine-Widow',
+        body:
+            'She married a pier hand in the year the herring ran so thick the boats came in low ' +
+            'as coffins. He was a poor swimmer and a fine singer. The night he went over the side ' +
+            'she was on the rope with the other wives, and the cargo was wine. They brought in ' +
+            'every cask, and she counted them in aloud, for it was her turn to count. Afterward ' +
+            'the book gave her his share and a widow\'s share both. She has spent neither.',
+    },
+    mercyEntry: {
+        id: 'mercy-brine-widow',
+        title: 'Brine-Widow',
+        body:
+            'Let go, she looked at her own palm, where a rope burned across it once and left a ' +
+            'mark gone white with age. She looked at it as though someone else had left it there. ' +
+            'Then she walked to the pier end and sat with her feet over the water, as wives sit ' +
+            'who wait for a boat and not for a man. She hummed under her breath a song with no ' +
+            'words left in it. He was the singer. She only ever learned the tune.',
+    },
     addedIn: CHAPTER1_ADDED,
     tags: ['early-game', 'enemy'],
 });
@@ -925,6 +968,29 @@ export const TitheCollector = createEnemy({
             moves: [SEIZE_GOODS, assess(true)],
         },
     ],
+    // Its story, told once it is beaten, and its mercy story, told once spared.
+    journalEntry: {
+        id: 'journal-tithe-collector',
+        title: 'The Tithe-Collector',
+        body:
+            'He was a clerk on the hulk where the town keeps its book, and his was the hand that ' +
+            'kept the column headed tithe. After each wreck he counted the drowned onto the page ' +
+            'and saw them rowed by night to the sea door. One winter the count came short by one ' +
+            'and the due could not be made. The council sent him down to the sea cave to find ' +
+            'what the tide had hidden. He did not come up. Another hand keeps the column now, but ' +
+            'the collecting is still his.',
+    },
+    mercyEntry: {
+        id: 'mercy-tithe-collector',
+        title: 'The Tithe-Collector',
+        body:
+            'Spared, he stood and waited to be paid. It is the one thing left in him that knows ' +
+            'how to wait. When nothing came he reached into his robe and drew out a page, folded ' +
+            'small and gone brown, and held it out. It was the column for the winter he went ' +
+            'down, in his own hand. The last line was not a name. It was the one owed, and beside ' +
+            'it the mark of who owed it, and the mark was his. He had counted himself in to make ' +
+            'the number.',
+    },
     addedIn: CHAPTER1_ADDED,
     tags: ['early-game', 'elite', 'enemy'],
 });
@@ -961,6 +1027,29 @@ export const CaveChoir = createEnemy({
             moves: [ANTIPHON, CRESCENDO],
         },
     ],
+    // Its story, told once it is beaten, and its mercy story, told once spared.
+    journalEntry: {
+        id: 'journal-cave-choir',
+        title: 'The Cave Choir',
+        body:
+            'In the year the chapel was turned to face the keep the shore folk went to worship by ' +
+            'water, for the cliff road was long. On the first feast after the turning they rowed ' +
+            'home together in one boat, singing the new hymn the paid priest had taught them, a ' +
+            'hymn to the lord beneath the keep. The squall came off the land. Not one of them ' +
+            'could swim, it being thought ill luck on this coast to learn. They took the new hymn ' +
+            'down with them and they have it yet.',
+    },
+    mercyEntry: {
+        id: 'mercy-cave-choir',
+        title: 'The Cave Choir',
+        body:
+            'Spared, the two who led the singing fell silent, and the voices behind them in the ' +
+            'dark fell silent one by one. They held out what they had carried home from the ' +
+            'altar, a brass flower and a ring of church keys, as though the boat were just come ' +
+            'in and the warden must take them back. No warden came. They set the things down on ' +
+            'the wet stone. Then they sang the old hymn, the one to the rising sun, and they ' +
+            'could not remember all of it.',
+    },
     addedIn: CHAPTER1_ADDED,
     tags: ['early-game', 'enemy', 'elite'],
 });
@@ -1030,6 +1119,28 @@ export const TideGate = createEnemy({
             moves: [WASH_OVER_FLOOD],
         },
     ],
+    // Its story, told once it is beaten, and its mercy story, told once spared.
+    journalEntry: {
+        id: 'journal-tide-gate',
+        title: 'The Half-Taken',
+        body:
+            'He was a fisherman\'s grown son with no boat of his own and a debt on his father\'s. ' +
+            'In a lean year, when the due to the keep fell short, the council drew lots for what ' +
+            'the town would leave on the causeway, and the lot falls by household and not by ' +
+            'name. His father drew it. His father walked him out at the ebb and set him down ' +
+            'among the loaves and the spoons and told him to wait, and went home. He waited. The ' +
+            'tide came in to his waist and went out again, and took what it took.',
+    },
+    mercyEntry: {
+        id: 'mercy-tide-gate',
+        title: 'The Half-Taken',
+        body:
+            'Spared, he thanked no one. He asked, in the plain voice of a young man who has been ' +
+            'patient a long while, whether it would be the next tide. No answer came. He turned ' +
+            'on his staff and looked along the causeway toward the town, where his father\'s house ' +
+            'still stands and the lots are still drawn. Then he looked at the keep itself. He ' +
+            'chose the keep. It was the first time in his life anyone had let him choose.',
+    },
     addedIn: CHAPTER1_ADDED,
     tags: ['early-game', 'enemy', 'elite'],
 });
@@ -1065,6 +1176,28 @@ export const Lamplighter = createEnemy({
             moves: [WICK_LASH_3, SHUTTER_3],
         },
     ],
+    // Its story, told once it is beaten, and its mercy story, told once spared.
+    journalEntry: {
+        id: 'journal-lamplighter',
+        title: 'The Lamplighter',
+        body:
+            'He came to the tower as a boy to sweep and was never more than that. The lamp wanted ' +
+            'no oil and no trimming, so the work was all in the glass and the stair, and he did ' +
+            'both and was glad of them. He was on the stair the evening the lamp went down past ' +
+            'him on the shoulders of paid men. He stood aside to let it by. He did not think to ' +
+            'ask where it was going. He has never forgiven himself for standing aside, and so he ' +
+            'climbs.',
+    },
+    mercyEntry: {
+        id: 'mercy-lamplighter',
+        title: 'The Lamplighter',
+        body:
+            'Spared, he held up his lantern to see who had let him go, as he held it up on the ' +
+            'stair for the men going by. The flame in it is a common flame, bought in the town, ' +
+            'and he pays for it every week, as every light on this coast is paid for. He has paid ' +
+            'since the night of the sale and kept every receipt in his coat. Then he turned and ' +
+            'went on up the path, late, and careful of the loose step near the top.',
+    },
     addedIn: CHAPTER1_ADDED,
     tags: ['early-game', 'enemy', 'elite'],
 });
@@ -1100,6 +1233,29 @@ export const Wrecker = createEnemy({
             moves: [CUDGEL_3, SALVAGE_HOOK_3, WRECKERS_BAIT],
         },
     ],
+    // Its story, told once it is beaten, and its mercy story, told once spared.
+    journalEntry: {
+        id: 'journal-wrecker',
+        title: 'The Wrecker',
+        body:
+            'No one man made it. It was made a little at a time, by every family that went out on ' +
+            'the cliff with a lantern on a night of storm and waited, and by every hand that was ' +
+            'glad in the morning. The want of it gathered there as rain gathers in a hollow. When ' +
+            'the lamp was sold the town needed no lanterns on the cliff, for the dark did the ' +
+            'work. The want was left standing with nothing to hold. It took the shape of the one ' +
+            'who held the lantern, and kept the shape, and left out the man.',
+    },
+    mercyEntry: {
+        id: 'mercy-wrecker',
+        title: 'The Wrecker',
+        body:
+            'Spared, it did not go, for it was made for no road. It stood at the cliff edge with ' +
+            'its face to the sea and the hollow in it where a man should be, and the wind came ' +
+            'through that hollow with a low sound like a name called across water. Down in the ' +
+            'town a shutter opened. Someone looked up at the cliff a long moment, as their ' +
+            'grandfather did on nights of storm, and then the shutter closed. It waits for that, ' +
+            'every night. It is all the thanks it was ever given.',
+    },
     addedIn: CHAPTER1_ADDED,
     tags: ['early-game', 'enemy', 'elite'],
 });
@@ -1359,6 +1515,29 @@ export const SaltwickSwarm = createEnemy({
         { danger: DROWN_IN_LIGHT, moves: [MANY_STINGS, DRIFT_APART, STATIC_BLOOM] },
         { danger: THE_WHOLE_BLOOM, moves: [MANY_STINGS, DRIFT_APART, STATIC_BLOOM] },
     ],
+    // Its story, told once it is beaten, and its mercy story, told once spared.
+    journalEntry: {
+        id: 'journal-saltwick-swarm',
+        title: 'Saltwick Swarm',
+        body:
+            'While the lamp burned on the head no one looked twice at the glow in the cove, for ' +
+            'there was a better light to look by. After the sale the shore fishermen learned to ' +
+            'read the weed instead, and where it burned brightest the lobster crowded, and for ' +
+            'one season they did well by it. The next season the glow rose off the water and ' +
+            'drifted, and the men followed it out past where the cove is safe. By its light each ' +
+            'man saw his own shadow on the water. They looked at that and not at the rocks.',
+    },
+    mercyEntry: {
+        id: 'mercy-saltwick-swarm',
+        title: 'Saltwick Swarm',
+        body:
+            'Spared, the five drew apart and hung over the still water at the height of a man\'s ' +
+            'chest, each where a lantern would hang at the bow of a boat. Five boats went out ' +
+            'from the cove that winter and none came in. The lights keep the places, bow and bow ' +
+            'and bow, and go out on the ebb in their order and come in again on the flood. They ' +
+            'have never set a pot. They do not know the boats are gone. They only know where the ' +
+            'light should be.',
+    },
     addedIn: RECAST_ADDED,
     tags: ['early-game', 'enemy'],
 });
@@ -1382,6 +1561,29 @@ export const Wreckmaster = createEnemy({
         { danger: RELOAD_UNDER_FIRE, moves: [SABRE_AND_PISTOL, RIPOSTE, PRESS_GANGED] },
         { danger: TAKE_THE_COLOURS, moves: [SABRE_AND_PISTOL, RIPOSTE, PRESS_GANGED] },
     ],
+    // Its story, told once it is beaten, and its mercy story, told once spared.
+    journalEntry: {
+        id: 'journal-wreckmaster',
+        title: 'The Wreckmaster',
+        body:
+            'He was master of a strange ship, one of those that still steer for a light on this ' +
+            'head because the charts inland say it burns. His orders were to make the harbour by ' +
+            'the third night, and he made it, on the rocks under the tower at the full of the ' +
+            'tide. The town had his cargo in by morning, as the custom is, and his men after, and ' +
+            'him last. He went by night to the sea door with the rest of the tithe. The sea door ' +
+            'gave him back.',
+    },
+    mercyEntry: {
+        id: 'mercy-wreckmaster',
+        title: 'The Wreckmaster',
+        body:
+            'Spared, he lowered the sabre and stood straight on the causeway, as a master stands ' +
+            'when the owners come aboard. Then he made his report. He gave it without a voice, in ' +
+            'the old way of signals, the arm out and the arm across, and it told the course he ' +
+            'held and the light he saw and the hour he struck. He has made that report to the ' +
+            'keep every tide since. No one in the keep has ever sent down an answer, and he does ' +
+            'not know he is dismissed.',
+    },
     addedIn: RECAST_ADDED,
     tags: ['early-game', 'enemy', 'elite'],
 });
@@ -1409,6 +1611,28 @@ export const QuayCrab = createEnemy({
         { moves: [PINCER, SHELL_UP, GRIP] },
         { danger: CLAMP_DOWN, moves: [PINCER, SHELL_UP, GRIP] },
     ],
+    // Its story, told once it is beaten, and its mercy story, told once spared.
+    journalEntry: {
+        id: 'journal-quay-crab',
+        title: 'Quay-Crab',
+        body:
+            'It was a common crab once, no bigger than a hand, and it lived as its kind live, on ' +
+            'what the tide left. Then the gallows at the crossroads had work, and the work went ' +
+            'on for an age, and what fell from the rope the rains carried down the ditch to the ' +
+            'mud. It grew on that. It grew past the size of its kind and past their sense. When ' +
+            'the last rope rotted through it went looking for what had fed it, and it found the ' +
+            'quays, where the town keeps a custom that serves it as well.',
+    },
+    mercyEntry: {
+        id: 'mercy-quay-crab',
+        title: 'Quay-Crab',
+        body:
+            'It keeps a place in the mud below the gallows road, a hollow scraped clean, and it ' +
+            'lays there the things it has held longest. A buckle. A boot heel. A finger bone it ' +
+            'will not eat. Spared, it went back to that hollow and not to the quays, and turned ' +
+            'each thing over in its claw, and set them down again in their order. It was never ' +
+            'taught to count. It counts.',
+    },
     addedIn: RECAST_ADDED,
     tags: ['early-game', 'enemy'],
 });
@@ -1436,6 +1660,29 @@ export const BilgeStalker = createEnemy({
         { moves: [QUICK_CLAWS, INTO_THE_DARK, STAGNANT] },
         { danger: DRAG_UNDER, moves: [QUICK_CLAWS, INTO_THE_DARK, STAGNANT] },
     ],
+    // Its story, told once it is beaten, and its mercy story, told once spared.
+    journalEntry: {
+        id: 'journal-bilge-stalker',
+        title: 'Bilge-Stalker',
+        body:
+            'It began in the black water that lies in the bottom of a wreck, where no light comes ' +
+            'and the drowned settle. The town drags its wrecks above the tide line to break them ' +
+            'for timber, and for a season it lived in one such hull and ate what the breakers ' +
+            'left. Then the wrecks grew poor and the breakers left nothing. It came out hungry ' +
+            'onto the roads. It goes toward the chained bridge for the smoke on the far bank, ' +
+            'which it takes for cooking.',
+    },
+    mercyEntry: {
+        id: 'mercy-bilge-stalker',
+        title: 'Bilge-Stalker',
+        body:
+            'Spared, it crouched at the roadside and did not run. Close to, it is smaller than it ' +
+            'seems in the leap, and its ribs go quick under the skin. It ate from the ditch, ' +
+            'grass and a beetle and a strip of sailcloth, and watched the shuttered houses below ' +
+            'with one round eye. Once a shutter opened a hand\'s width and a bowl was set out on ' +
+            'the sill and the shutter closed. It did not go to the bowl. It has learned what the ' +
+            'town puts out, and for whom.',
+    },
     addedIn: RECAST_ADDED,
     tags: ['early-game', 'enemy'],
 });
@@ -1463,6 +1710,28 @@ export const Coralback = createEnemy({
         { moves: [CORAL_SPUR, CROWN_DOWN, POLYP] },
         { danger: CORAL_GROWS_OVER, moves: [CORAL_SPUR, CROWN_DOWN, POLYP] },
     ],
+    // Its story, told once it is beaten, and its mercy story, told once spared.
+    journalEntry: {
+        id: 'journal-coralback',
+        title: 'Coralback',
+        body:
+            'It grew under the harbour light pier when there was still a light there. Each dusk ' +
+            'the flame in the fire pan fell across the water, and the coral on its back reached ' +
+            'up toward it as weed reaches toward the sun. Then the council sold the lamp and the ' +
+            'pan went cold. The crown kept the colour of the last fire it saw. It has climbed ' +
+            'ever since toward any house that might hold a flame, and every house it reaches ' +
+            'faces the keep.',
+    },
+    mercyEntry: {
+        id: 'mercy-coralback',
+        title: 'Coralback',
+        body:
+            'Let go, it did not climb on. It turned on the step and looked down the way it had ' +
+            'come, to the harbour and the pier and the cold iron post at the pier end. It held ' +
+            'there a long while. Then it went down and not up, and laid its crown against the ' +
+            'foot of the post as it lay once beneath the flame, and stayed until the tide came ' +
+            'for it. By morning it was climbing again. It does not remember that it stopped.',
+    },
     addedIn: RECAST_ADDED,
     tags: ['early-game', 'enemy'],
 });

@@ -1,0 +1,183 @@
+# Story consistency: lines that contradict The Carried Light
+
+> Spec 177, A31 (T, `/oversight`, 2026-12-08: "Plot work to fix the contradictions").
+> A blind read of every line the player sees (`narrative-all.md`, a snapshot of `main` at
+> `dfd8ed0ae`, read alone by a separate agent) was checked against the story
+> (`axiomancer-mechanics/content/story/story-overview.md`) and the approved lines of
+> `plan/ballots/narrator-chapter1.md`. Each row below is one contradiction. This is a list,
+> not a ballot: T has not voted on it, and the replacements are written in the house voice
+> with no ballot (spec 177, "The replacements, without a ballot").
+
+## How a row reads
+
+- **Where:** the source file that holds the line.
+- **Old:** the line as it stands, quoted exactly, one backticked string per bullet. The test
+  looks for each string in **Where**.
+- **Contradicts:** the ruling, beat or approved line it breaks, quoted.
+- **Fix:** what replaces it, and the chunk that does it.
+- **New:** the replacement, quoted, once a row is fixed. Empty while the row is open.
+- **Status:** `open` or `fixed`.
+
+A row marked `open` must still have every **Old** string in its **Where** file. A row marked
+`fixed` must have none of them there, and a **New** line. `scripts/story-consistency.test.mjs`
+(in root `npm test`) checks both, so the list cannot drift from the game. Whoever fixes a row
+quotes its new line here and flips its status in the same pull request.
+
+## Rows
+
+### SC-01 · The lighthouse blurb says the light turns
+
+- **Where:** `axiomancer-mobile/state/exploration-maps/breakwater.layout.ts` (`bw-l5`)
+- **Old:**
+  - `The light still turns. Mind the stair.`
+- **Contradicts:** the story's Breakwater ending, "the lighthouse still dark" (story overview, Act 1 notes); the approved quest line, "No lamp has burned in that tower for thirty years" (`narrator-chapter1.md`, C-02); the cliff-road scene, "the tower stands unlit against the sky" (S-13). Every scene plays with the tower dark.
+- **Fix:** a blurb of at most 18 words that says the tower is dark and keeps the warning about the stair. Chunk 177.32.
+- **New:**
+- **Status:** open
+
+### SC-02 · The far bank blurb says nothing changed
+
+- **Where:** `axiomancer-mobile/state/exploration-maps/breakwater.layout.ts` (`bw-b2`)
+- **Old:**
+  - `The lighthouse is still dark. You did all this, and nothing changed.`
+- **Contradicts:** the far-bank scene: "The keep is dark and the tower is dark", the town builds its fire, "the black water has begun to move toward the fire" (`narrator-chapter1.md`, S-22); the bridge turn-in, "it has gone slack as a widow's purse" (C-04). The keep goes dark, the chain goes slack and the sea moves.
+- **Fix:** a blurb of at most 18 words that says what the crossing changed: the keep dark, the chain slack, the sea moving. Chunk 177.32.
+- **New:**
+- **Status:** open
+
+### SC-03 · The harbour town blurb says warm and loud
+
+- **Where:** `axiomancer-mobile/state/exploration-maps/breakwater.layout.ts` (`bw-t4`)
+- **Old:**
+  - `Warm, loud, and paid for in advance.`
+- **Contradicts:** the harbour-town scene: "The town sits to its supper behind closed shutters, and the bowls are shallow and the children quiet" (`narrator-chapter1.md`, S-10); the beat sheet, "The town at supper behind closed shutters. A year of poor wrecks." The town is shuttered, hungry and quiet.
+- **Fix:** a blurb of at most 18 words for a shuttered, hungry, quiet town. Chunk 177.32.
+- **New:**
+- **Status:** open
+
+### SC-04 · The chapel blurb says it is empty
+
+- **Where:** `axiomancer-mobile/state/exploration-maps/breakwater.layout.ts` (`bw-l2`)
+- **Old:**
+  - `An empty chapel over the sea.`
+- **Contradicts:** the chapel scene: "They kneel beneath it to the lord of that house and call him the Saint Beneath" (`narrator-chapter1.md`, S-12); the beat sheet, "They pray to the lord there as the Saint Beneath." The town kneels there.
+- **Fix:** a blurb of at most 18 words for a chapel the town kneels in, turned to face the keep. Chunk 177.32.
+- **New:**
+- **Status:** open
+
+### SC-05 · The bridge blurb says there is no keeper
+
+- **Where:** `axiomancer-mobile/state/exploration-maps/breakwater.layout.ts` (`bw-b1`)
+- **Old:**
+  - `A toll-house with no keeper. Across it, a wood full of smoke.`
+- **Contradicts:** the cast table, "Tolliver Pease ... Keeps the chain" (story overview, The cast of Chapter 1); the bridge turn-in, "I heard it in the chain" (`narrator-chapter1.md`, C-04). Tolliver Pease keeps the chain at the toll-house.
+- **Fix:** a blurb of at most 18 words that keeps the smoke and the chain and drops the empty toll-house. Chunk 177.32.
+- **New:**
+- **Status:** open
+
+### SC-06 · The bridge's travel prompt says there is no keeper
+
+- **Where:** `axiomancer-mechanics/src/World/MapEvents/content.ts` (`bw-b2` travel)
+- **Old:**
+  - `The bridge has a toll-house and no keeper. Across it, the road runs into a wood full of smoke.`
+- **Contradicts:** the same as SC-05: Tolliver Pease keeps the chain, and the prompt is read at the bridge he keeps.
+- **Fix:** a prompt of at most 45 words that names the keeper's chain, slack or gone, and keeps the road into the smoke. Chunk 177.32.
+- **New:**
+- **Status:** open
+
+### SC-07 · The smith line says a lean-to forge with coals breathing
+
+- **Where:** `axiomancer-mechanics/src/World/MapEvents/content.ts` (`ANVIL_LINE`, shared by every village)
+- **Old:**
+  - `A lean-to forge, coals still breathing. The smith looks up from the anvil and nods at your dice.`
+- **Contradicts:** the harbour-town scene: "Osric Kell stands at a cold forge and looks at the iron you carry. He says, Poor, and goes back in" (`narrator-chapter1.md`, S-10); the cast table, "One or two words. Iron only."
+- **Fix:** a smith line of its own for each of the Breakwater's two villages, `bw-t4` (Osric Kell at his cold forge) and `bw-m5` (the walled manor's smith), in place of `ANVIL_LINE` there; the later maps keep `ANVIL_LINE`. Chunk 177.32.
+- **New:**
+- **Status:** open
+
+### SC-08 · The crossroads: a hangman in the blurb, a cresset in the scene
+
+- **Where:** `axiomancer-mobile/state/exploration-maps/breakwater.layout.ts` (`bw-w2`)
+- **Old:**
+  - `The Gallows Crossroads`
+  - `The town paid its hangman by the neck. He was never short of work.`
+- **Contradicts:** the approved scene, "a frame of grey oak with an iron cresset hung from its arm, to bring walkers in off the heath" (`narrator-chapter1.md`, S-02); the beat sheet, "A gallows so old that no one remembers the law it served." The place name and the blurb say gallows and hangman, the scene says a cresset, and no line holds all three.
+- **Fix:** per call #9 (spec 177, taken at its default): keep the approved scene and its cresset, and let the blurb say the frame was the old gallows, given a cresset when its law was forgotten, within 18 words. The place name stays. Chunk 177.32.
+- **New:**
+- **Status:** open
+
+### SC-09 · Ann Greave's brother is never told
+
+- **Where:** `axiomancer-mechanics/src/World/MapEvents/content.ts` (`bw-c2` turn-in)
+- **Old:**
+  - `Abel Corse says, Seven living. Tell her that her brother is one of the seven. Tell her the master is not.`
+- **Contradicts:** the turn-in sends word to Ann Greave and nothing delivers it; the beat sheet gave Ann a line at the walled manor (`bw-m5`), and the approved manor scene has none ("No one at the gate asks your name or your road", `narrator-chapter1.md`, S-21).
+- **Fix:** per call #10 (spec 177, taken at its default): one added sentence in the far-bank scene (`bw-b2`), Ann at the rail with her brother beside her, since that scene always plays after the camp. The turn-in line stays as it is. Chunk 177.32.
+- **New:**
+- **Status:** open
+
+### SC-10 · Green Jelly's journal tells of The Face Broker
+
+- **Where:** `axiomancer-mechanics/src/Enemy/enemy.library.ts` (Green Jelly)
+- **Old:**
+  - `title: 'The Face Broker',`
+  - `Every bargain she has struck is recorded in a face she keeps and cannot wear.`
+- **Contradicts:** Green Jelly's own description, which names a jelly and not a broker of faces; story ruling 1, "nothing from the story that stood here before". The journal predates the story and tells of a different creature.
+- **Fix:** per call #11 (T, 2026-12-09): the journal is removed now, and its story is written in the enemy sessions (134.5). The description, moves and numbers stay. Chunk 177.31.
+- **New:**
+- **Status:** open
+
+### SC-11 · Green Jelly's final lines tell of The Face Broker
+
+- **Where:** `axiomancer-mechanics/src/Enemy/enemy.library.ts` (Green Jelly)
+- **Old:**
+  - `The stolen reflections leave her all at once, a spring tide of other people\'s faces.`
+  - `She reached for your reflection and found your resolve wearing it.`
+- **Contradicts:** the same as SC-10: the lines tell of a creature that trades in stolen faces, which the jelly's description does not name.
+- **Fix:** per call #11 (T, 2026-12-09): the final lines are removed now and written with the enemy sessions (134.5). Chunk 177.31.
+- **New:**
+- **Status:** open
+
+### SC-12 · The Death Beholder's stage lines tell of The Hinge-Priest
+
+- **Where:** `axiomancer-mechanics/src/Enemy/enemy.library.ts` (Death Beholder)
+- **Old:**
+  - `He shuts one more. You did not know it was open until you heard it.`
+  - `He turns the room on its pins. Every way out now opens toward him.`
+  - `He kneels lower. Bronze finds the seam of the room and the room stops having a far side.`
+- **Contradicts:** the Death Beholder's description: "An eye that outlived its seeing. The sockets are empty" names an eye, and the stage lines tell of the labyrinth's bronze door-warden. Story ruling 1 and ruling 9 (the boss is not a door-warden).
+- **Fix:** per call #11 (T, 2026-12-09): the stage lines are removed now and written with the enemy sessions (134.5). Chunk 177.31.
+- **New:**
+- **Status:** open
+
+### SC-13 · The Death Beholder's final lines tell of The Hinge-Priest
+
+- **Where:** `axiomancer-mechanics/src/Enemy/enemy.library.ts` (Death Beholder)
+- **Old:**
+  - `The hinge-priest comes apart at every joint at once.`
+  - `He folds shut along his own seams, the way a door closes on an empty room, and stays closed.`
+- **Contradicts:** the same as SC-12.
+- **Fix:** per call #11 (T, 2026-12-09): the final lines are removed now. Chunk 177.31.
+- **New:**
+- **Status:** open
+
+### SC-14 · The Death Beholder's journal tells of The Hinge-Priest
+
+- **Where:** `axiomancer-mechanics/src/Enemy/enemy.library.ts` (Death Beholder)
+- **Old:**
+  - `title: 'The Hinge-Priest',`
+  - `The house needed something to believe in its doors, so it built a believer.`
+- **Contradicts:** the same as SC-12.
+- **Fix:** per call #11 (T, 2026-12-09): the journal is removed now. Chunk 177.31.
+- **New:**
+- **Status:** open
+
+### SC-15 · The labyrinth has a second narrator
+
+- **Where:** `axiomancer-mechanics/src/World/Labyrinth/content/act3.content.ts` (the Sophist's study)
+- **Old:**
+  - `Warden, narrator, cautionary footnote.`
+- **Contradicts:** story ruling 5, "The Keeper is the Narrator". The labyrinth's Sophist calls himself the narrator.
+- **Fix:** none yet, by T's word (call #12, 2026-12-09): the labyrinth (Aporia) is left as it is. It predates the story and sits behind the Lantern Deep's sealed vault, which the story gives to Act 2. It is recorded as Open question 6 in `story-overview.md`, to be rewritten or retired when Act 2 is written, and its Sophist stays its own narrator until then. This row stays open; no chunk fixes it.
+- **New:**
+- **Status:** open
