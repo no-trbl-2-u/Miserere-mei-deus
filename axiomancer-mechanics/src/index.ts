@@ -313,6 +313,8 @@ export {
     reslotRelicPiece, reslotRelicSave,
     // The death rule: a first death revives, a death while dying ends the run.
     resolveDeath, clearDying, runOverState,
+    // The story so far: the told beats, and what the Story page shows.
+    selectStorySoFar, advanceStoryBeats, STORY_BEATS,
 } from './Game';
 export type {
     StateFixture,
@@ -320,6 +322,7 @@ export type {
     DeathCause, DeathResult,
     GameEvent, GameEventEmitter, GameEventHandler,
     CodexEntry,
+    StorySoFar, StoryPageChapter, StoryPageBeat, StoryBeat, StoryTrigger,
 } from './Game';
 
 // ─── World ────────────────────────────────────────────────────────────────────

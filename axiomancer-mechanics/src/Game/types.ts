@@ -84,6 +84,14 @@ export interface CodexState {
      * writes the seed on load).
      */
     foes?: Partial<Record<EnemySlug, FoeTally>>;
+    /**
+     * Ids of the story beats told, in the order they were told, across runs
+     * (`advanceStoryBeats` in `Story/story-so-far.ts`). Optional: a save
+     * written before it reads as none told.
+     */
+    storyBeats?: string[];
+    /** Ids of the told beats the player has seen on the Story page; a told beat not in it is unread. */
+    storyRead?: string[];
 }
 
 /** One foe's counts in {@link CodexState.foes}. */
