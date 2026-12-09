@@ -312,7 +312,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mechanics/src/Story/story-so-far.test.ts"
+        "source": "axiomancer-mechanics/src/Story/story-beats.test.ts, axiomancer-mechanics/src/Story/story-so-far.test.ts, axiomancer-mechanics/src/World/MapEvents/e2e/scene-slot.SS1a.engine.test.ts, ..."
       },
       "needsPitch": {
         "value": false,

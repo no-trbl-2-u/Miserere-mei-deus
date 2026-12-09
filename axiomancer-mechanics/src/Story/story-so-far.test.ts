@@ -153,3 +153,41 @@ describe('MARK_STORY_READ and old saves', () => {
         expect(selectStorySoFar(loaded, ALL)).toEqual({ chapters: [], newestId: null, unread: 0 });
     });
 });
+
+describe('story order across acts and chapters, whatever order the list is given in', () => {
+    const at = (id: string, act: number, chapter: number, order: number): StoryBeat =>
+        ({ ...beat(id, chapter, order, { kind: 'boss', enemy: 'float-eye' }), act });
+    const A2C1 = at('a2c1', 2, 1, 1);
+    const A1C2 = at('a1c2', 1, 2, 1);
+    const A1C1O2 = at('a1c1o2', 1, 1, 2);
+    const A1C1O1 = at('a1c1o1', 1, 1, 1);
+    const SHUFFLED = [A2C1, A1C1O2, A1C2, A1C1O1];
+
+    it('selectStorySoFar sorts by act, then chapter, then order', () => {
+        const base = fresh();
+        const state = { ...base, codex: { ...base.codex, storyBeats: SHUFFLED.map(b => b.id) } };
+        const page = selectStorySoFar(state, SHUFFLED);
+        expect(page.chapters.map(c => [c.act, c.chapter, c.beats.map(b => b.id)])).toEqual([
+            [1, 1, ['a1c1o1', 'a1c1o2']],
+            [1, 2, ['a1c2']],
+            [2, 1, ['a2c1']],
+        ]);
+        expect(page.newestId).toBe('a2c1');
+    });
+
+    it('advanceStoryBeats tells them in that order from an unsorted list', () => {
+        expect(advanceStoryBeats(beaten(fresh()), SHUFFLED).codex.storyBeats).toEqual(['a1c1o1', 'a1c1o2', 'a1c2', 'a2c1']);
+    });
+
+    it('a beat that never fires holds only its own chapter, not a later chapter or act', () => {
+        const never: StoryBeat = { ...at('never', 1, 1, 1), trigger: { kind: 'scene', map: 'breakwater', node: 'nowhere' } };
+        expect(advanceStoryBeats(beaten(fresh()), [A2C1, A1C2, never]).codex.storyBeats).toEqual(['a1c2', 'a2c1']);
+    });
+
+    it('a scene on another map never tells a scene beat, and a state with no world holds no maps', () => {
+        const here = onMap(fresh(), 'charcoal-wood', ['bw-w1']);
+        expect(advanceStoryBeats(here, [SCENE]).codex.storyBeats).toBeUndefined();
+        const noWorld = { ...fresh(), world: undefined } as unknown as GameState;
+        expect(advanceStoryBeats(noWorld, [SCENE]).codex.storyBeats).toBeUndefined();
+    });
+});
