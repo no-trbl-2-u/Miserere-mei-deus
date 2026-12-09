@@ -23,7 +23,7 @@ Briefs: `plan/phases/phase_FM1_feature_map.md`, `plan/phases/phase_FM2_modular_f
 | Cutscene | route | yes | yes | yes | yes | no |
 | Death Return | route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Death Return") |
 | Dialogue | route | yes | no | yes | yes | no |
-| Foes | route | yes | yes | no | yes | no |
+| Foes | route | yes | yes | yes | yes | no |
 | Game Over | route | no | no | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Game Over") |
 | Index | route | yes | yes | yes | yes | yes: no braindump/ pitch file and no plan/*.decisions.md D-number names it ("Index") |
 | Reward | route | yes | yes | no | yes | no |

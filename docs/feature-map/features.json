@@ -945,8 +945,8 @@
         "source": "flow path from route:index past no shell gate: route:index -> route:(tabs)/memoir -> route:foes"
       },
       "driven": {
-        "value": false,
-        "source": null
+        "value": true,
+        "source": "axiomancer-mobile/scripts/feature-map-e2e.mjs"
       },
       "tested": {
         "value": true,
