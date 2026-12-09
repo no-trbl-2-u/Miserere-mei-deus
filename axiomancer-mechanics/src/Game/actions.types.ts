@@ -84,4 +84,6 @@ export type GameAction =
     | { type: 'RESET_RUN';      payload: { keepCharacter: boolean } }
     /** The player's VITAE reached 0 (a fight or an engine hazard): `resolveDeath`. */
     | { type: 'PLAYER_DIED';    payload: { cause: 'fight' | 'hazard' } }
-    | { type: 'UNLOCK_CODEX_ENTRY'; payload: { entryId: string } };
+    | { type: 'UNLOCK_CODEX_ENTRY'; payload: { entryId: string } }
+    /** The Story page was opened: every told beat counts as read. */
+    | { type: 'MARK_STORY_READ' };

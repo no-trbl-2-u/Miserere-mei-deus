@@ -34,6 +34,7 @@ Code it uses, as plain text so Graph view draws player flow only.
 - Items
 - Log
 - NPCs
+- Story
 - The world
 
 ## Pitch

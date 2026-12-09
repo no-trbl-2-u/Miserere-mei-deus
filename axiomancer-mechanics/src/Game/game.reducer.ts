@@ -53,6 +53,7 @@ import { getRng } from '../Utils/rng';
 import { generateRunId } from './run-loop';
 import { enemySlugOf } from './defeat-ledger';
 import { bumpFoe, seedFoes } from './foes-ledger';
+import { advanceStoryBeats } from '../Story/story-so-far';
 import { resolveDeath, freshRunKeepingCharacter, runOverState, createShellPlayer } from './death';
 
 /**
@@ -287,6 +288,11 @@ function applyLevelUps(player: Character): Character {
  * only the curated `DURABLE_ACTIONS` set triggers an `adapter.save` call.
  */
 export function gameReducer(state: GameState, action: GameAction): GameState {
+    return advanceStoryBeats(reduceGame(state, action));
+}
+
+/** The dispatch switch; `gameReducer` wraps it so the story beats the new state earns are told. */
+function reduceGame(state: GameState, action: GameAction): GameState {
     switch (action.type) {
         case 'START_COMBAT': {
             const encounter: Encounter = isEncounter(action.payload.target)
@@ -559,6 +565,13 @@ export function gameReducer(state: GameState, action: GameAction): GameState {
             return death.outcome === 'run-over'
                 ? { ...death.state, version: GAME_STATE_VERSION }
                 : death.state;
+        }
+
+        case 'MARK_STORY_READ': {
+            const told = state.codex.storyBeats ?? [];
+            const read = state.codex.storyRead ?? [];
+            if (told.every(id => read.includes(id))) return state;
+            return { ...state, codex: { ...state.codex, storyRead: [...new Set([...read, ...told])] } };
         }
 
         case 'UNLOCK_CODEX_ENTRY': {

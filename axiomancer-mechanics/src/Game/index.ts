@@ -17,6 +17,10 @@ export type { GameState, CodexEntry } from './types';
 
 export { migrate, dropUnknownCardIds, dropRetiredFlags, dropCutNodes, dropRetiredMapFields, refreshRelicText, seedFoesLedger } from './game.migrate';
 export { foeTallies, foeTally, seedFoes } from './foes-ledger';
+export { selectStorySoFar, advanceStoryBeats } from '../Story/story-so-far';
+export type { StorySoFar, StoryPageChapter, StoryPageBeat } from '../Story/story-so-far';
+export { STORY_BEATS } from '../Story/story-beats';
+export type { StoryBeat, StoryTrigger } from '../Story/story-beats';
 export { selectBestiary, BESTIARY_REGIONS } from './bestiary';
 export type { Bestiary, BestiaryRegion, BestiaryEntry, BestiaryRank, BestiaryState, RegionId } from './bestiary';
 
