@@ -54,6 +54,13 @@
 
 ## Pending
 
+### [ ] [process] `ballot-kit.js:190`: likedAndReasons reads every `Word: ...` line including the sheet's `general: <text>` line; only… (PR #1916 review, 2026-12-09)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1916 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1916#issuecomment-7558199965). `plan/ballots/ballot-kit.js:190`: [control] likedAndReasons reads every `Word: ...` line including the sheet's `general: <text>` line; only `note:` is guarded, so a general note containing ` | liked: P-01a` or ` | reason: x` makes rowToDraft tick a phantom liked card or write a reason keyed `general`. Accept only slot-id lines.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `ballot-kit.js:493`: `rowToDraft` carries no liked or reasons and the payload sends none, so applying a newer online row… (PR #1914 review, 2026-12-09)
 - category: process
 - impact: 5
