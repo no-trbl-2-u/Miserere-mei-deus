@@ -35,6 +35,7 @@ import {
     BREAKWATER_KEEP_KEY, BREAKWATER_CHAPTER_QUESTLINE,
 } from '../breakwater-chapter.questline';
 import { resolvePastScene } from '../../test-utils/past-scene';
+import { STORY_BEATS } from '../../Story/story-beats';
 
 function seededRng(seed: number): () => number {
     let state = seed % 2147483647 || 1;
@@ -43,6 +44,9 @@ function seededRng(seed: number): () => number {
         return state / 2147483647;
     };
 }
+
+/** The story beats told once a real action has run on `s` (the reducer tells them after every action). */
+const told = (s: GameState) => gameReducer(s, { type: 'SAVE_GAME' }).codex.storyBeats ?? [];
 
 const legal = (s: GameState) => legalMovesFrom(s.world.currentMap);
 const reachable = (s: GameState) => roadReachable(s.world.currentMap);
@@ -112,6 +116,7 @@ describe('the chapter, windmill to far bank', () => {
         expect(s.quests.active.map(q => q.name)).toEqual([STEPS.fishermen]);
         expect(legal(s)).toEqual(['bw-w2']);
         const xp0 = s.player.experience;
+        expect(told(s)).toEqual(['bw-lamp']);
         expect(relicsCarried(s)).toEqual([]);
 
         // ── To the wreck: it holds the harbour until crossed (A3) ───────
@@ -121,6 +126,7 @@ describe('the chapter, windmill to far bank', () => {
         expect(() => moveToNode(s.world, 'bw-h5')).toThrow(/held until its node is settled/);
         s = resolvePastScene(s, seededRng(3)).state;
         expect(legal(s)).toContain('bw-h5');
+        expect(told(s)).toEqual(['bw-lamp', 'bw-sold-light', 'bw-wreck']);
 
         // ── The sea cave: a passage down to the cove (A4) ───────────────
         s = arrive(s, 'bw-h5').state;
@@ -143,6 +149,7 @@ describe('the chapter, windmill to far bank', () => {
         expect(camp.event.kind === 'quest' && camp.event.stage).toBe('turn-in');
         s = gameReducer(camp.state, { type: 'TURN_IN_QUEST_STEP', payload: { questline: LINE, step: 1 } });
         expect(s.quests.completed).toEqual([STEPS.fishermen]);
+        expect(s.codex.storyBeats).toEqual(['bw-lamp', 'bw-sold-light', 'bw-wreck', 'bw-master']);
         expect(relicsCarried(s)).toEqual([RELIC[1]]);
         s = gameReducer(s, { type: 'ACCEPT_QUEST_STEP', payload: { questline: LINE, step: 2 } });
         expect(s.quests.active.map(q => q.name)).toEqual([STEPS.lighthouse]);
@@ -171,6 +178,7 @@ describe('the chapter, windmill to far bank', () => {
         expect(light.event.kind === 'quest' && light.event.stage).toBe('offer');
         s = gameReducer(s, { type: 'ACCEPT_QUEST_STEP', payload: { questline: LINE, step: 3 } });
         expect(s.quests.active.map(q => q.name)).toEqual([STEPS.keep]);
+        expect(s.codex.storyBeats).toEqual(['bw-lamp', 'bw-sold-light', 'bw-wreck', 'bw-master', 'bw-log']);
 
         // ── A rest brings the elites back on their near side ────────────
         s = arrive(s, 'bw-w4').state;
@@ -208,12 +216,14 @@ describe('the chapter, windmill to far bank', () => {
         s = gameReducer(s, { type: 'TURN_IN_QUEST_STEP', payload: { questline: LINE, step: 3 } });
         expect(carriedCount(s.player.inventory, BREAKWATER_KEEP_KEY.id)).toBe(0);
         expect(s.quests.completed).toContain(STEPS.keep);
+        expect(s.codex.storyBeats).toEqual(['bw-lamp', 'bw-sold-light', 'bw-wreck', 'bw-master', 'bw-log', 'bw-gate']);
         expect(relicsCarried(s)).toEqual([RELIC[1], RELIC[2], RELIC[3]]);
         expect(legal(s)).toContain('bw-k2');
         s = gameReducer(s, { type: 'ACCEPT_QUEST_STEP', payload: { questline: LINE, step: 4 } });
 
         // ── The chapter boss ────────────────────────────────────────────
         s = win(s, 'bw-k2');
+        expect(s.codex.storyBeats).toEqual(['bw-lamp', 'bw-sold-light', 'bw-wreck', 'bw-master', 'bw-log', 'bw-gate', 'bw-saint']);
         expect(s.quests.active.find(q => q.name === STEPS.boss)?.objectives[0]?.currentCount).toBe(1);
         expect(s.quests.completed).not.toContain(STEPS.boss);
 
@@ -237,6 +247,9 @@ describe('the chapter, windmill to far bank', () => {
         // ── The far bank: on to the Charcoal Wood ───────────────────────
         s = travelFrom(s, 'bw-b2');
         expect(s.world.currentMap.name).toBe('charcoal-wood');
+
+        // ── The story so far: every beat told, in story order ───────────
+        expect(told(s)).toEqual(STORY_BEATS.map(b => b.id));
     });
 });
 

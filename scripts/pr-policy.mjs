@@ -42,6 +42,7 @@ export const CONTENT_PATHS = Object.freeze([
   /^axiomancer-mechanics\/src\/World\/(quest\.library|breakwater-chapter\.questline|chapter1-content|chapter-story)\.ts$/,
   /^axiomancer-mechanics\/src\/World\/Continents\/[^/]+\/(?!.*(-puzzles|\.test\.))[^/]+\.ts$/,
   /^axiomancer-mechanics\/src\/Enemy\/enemy\.library\.ts$/,
+  /^axiomancer-mechanics\/src\/Story\/story-beats\.ts$/,
   /^axiomancer-mechanics\/src\/Cards\/(cards\.library\.ts|library\/[^/]+\.cards\.ts)$/,
   /^axiomancer-mobile\/state\/presenters\/[^/]+\.copy\.ts$/,
   /^axiomancer-mobile\/components\/combat\/encounter\/[^/]+\.copy\.ts$/,
