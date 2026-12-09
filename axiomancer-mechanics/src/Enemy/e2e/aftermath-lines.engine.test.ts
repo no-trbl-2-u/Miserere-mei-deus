@@ -3,7 +3,7 @@
  *
  * Pins the registration shape (`finalBlowLines` + `causeLines` on the
  * authored set; `mercyLines` on every normal foe);
- * voice signatures spot-checked on the Green Jelly;
+ * voice signatures spot-checked on the Float-Eye;
  * the Sandbag_01 regression pins that the fields stay strictly undefined
  * for the un-authored test sandbox so the consumer-side fallback path
  * stays intact.
@@ -17,7 +17,7 @@ import { EnemyLibrary } from '../enemy.library';
 import { createGameStore } from '../../Game/store';
 import { nullAdapter } from '../../Game/persistence/null.adapter';
 import {
-    // A spare story: its flag and a journal entry.
+    // A spare story: its flag; its older journal and final lines were removed (177.31).
     GreenJelly,
     // Sweep — finalBlowLines + causeLines.
     FloatEye,
@@ -31,12 +31,30 @@ describe('per-foe aftermath narrative lines (art-driven roster)', () => {
     const sweepOnly = [FloatEye, DeathBeholder];
     const authored = [...withStory, ...sweepOnly];
 
+    // The older lore of two foes was removed (177.31, T 2026-12-09, call #11): their
+    // final lines, and their journals, are written with the enemy sessions (134.5).
+    const NO_FINAL_BLOW_YET = new Set([GreenJelly.id, DeathBeholder.id]);
+
+    it('the Green Jelly and the Death Beholder carry no older lore (177.31)', () => {
+        for (const enemy of [GreenJelly, DeathBeholder]) {
+            expect(enemy.finalBlowLines, `${enemy.id} finalBlowLines`).toBeUndefined();
+            expect(enemy.journalEntry, `${enemy.id} journalEntry`).toBeUndefined();
+        }
+        for (const stage of DeathBeholder.stages ?? []) {
+            expect(stage.text, `stage ${stage.name} text`).toBeUndefined();
+        }
+        expect(GreenJelly.description).toMatch(/jelly/i);
+        expect(DeathBeholder.description).toMatch(/^An eye that outlived its seeing/);
+    });
+
     it('all authored enemies carry finalBlowLines + causeLines shape', () => {
         for (const enemy of authored) {
-            expect(enemy.finalBlowLines, `${enemy.id} finalBlowLines`).toBeDefined();
-            expect(enemy.finalBlowLines!.brutal).toMatch(/\S/);
-            expect(enemy.finalBlowLines!.quiet).toMatch(/\S/);
-            expect(enemy.finalBlowLines!.ironic).toMatch(/\S/);
+            if (!NO_FINAL_BLOW_YET.has(enemy.id)) {
+                expect(enemy.finalBlowLines, `${enemy.id} finalBlowLines`).toBeDefined();
+                expect(enemy.finalBlowLines!.brutal).toMatch(/\S/);
+                expect(enemy.finalBlowLines!.quiet).toMatch(/\S/);
+                expect(enemy.finalBlowLines!.ironic).toMatch(/\S/);
+            }
 
             expect(enemy.causeLines, `${enemy.id} causeLines`).toBeDefined();
             expect(enemy.causeLines!.brutal).toMatch(/\S/);
@@ -73,10 +91,12 @@ describe('per-foe aftermath narrative lines (art-driven roster)', () => {
 
     it('every other EnemyLibrary entry carries finalBlowLines + causeLines (full-roster regression guard)', () => {
         for (const enemy of EnemyLibrary.filter(e => !DESCRIPTION_ONLY.has(e.id))) {
-            expect(enemy.finalBlowLines, `${enemy.id} finalBlowLines`).toBeDefined();
-            expect(enemy.finalBlowLines!.brutal).toMatch(/\S/);
-            expect(enemy.finalBlowLines!.quiet).toMatch(/\S/);
-            expect(enemy.finalBlowLines!.ironic).toMatch(/\S/);
+            if (!NO_FINAL_BLOW_YET.has(enemy.id)) {
+                expect(enemy.finalBlowLines, `${enemy.id} finalBlowLines`).toBeDefined();
+                expect(enemy.finalBlowLines!.brutal).toMatch(/\S/);
+                expect(enemy.finalBlowLines!.quiet).toMatch(/\S/);
+                expect(enemy.finalBlowLines!.ironic).toMatch(/\S/);
+            }
 
             expect(enemy.causeLines, `${enemy.id} causeLines`).toBeDefined();
             expect(enemy.causeLines!.brutal).toMatch(/\S/);
@@ -114,11 +134,7 @@ describe('per-foe aftermath narrative lines (art-driven roster)', () => {
         }
     });
 
-    it('a foe with a spare story carries its journal entry voice', () => {
-        expect(GreenJelly.journalEntry!.title).toMatch(/Face Broker/);
-    });
-
-    it('sparing a foe with a spare story sets its flag and unlocks its journal entry, and finishing it does neither', () => {
+    it('sparing a foe with a spare story sets its flag (and unlocks its journal entry, when it has one), and finishing it does neither', () => {
         const withSpareStory = EnemyLibrary.filter(e => e.spareStory);
         expect(withSpareStory.map(e => e.id)).toContain(GreenJelly.id);
         for (const enemy of withSpareStory) {
@@ -130,13 +146,14 @@ describe('per-foe aftermath narrative lines (art-driven roster)', () => {
             };
             const spared = fight(true);
             expect(spared.state.flags, `${enemy.id} flag`).toContain(enemy.spareStory!.flagSet);
-            expect(enemy.journalEntry, `${enemy.id} journalEntry`).toBeDefined();
-            expect(spared.state.codex.unlockedEntries, `${enemy.id} entry`).toContain(enemy.journalEntry!.id);
-            expect(spared.report.journalEntryUnlocked?.title, `${enemy.id} title`).toBe(enemy.journalEntry!.title);
+            if (enemy.journalEntry) {
+                expect(spared.state.codex.unlockedEntries, `${enemy.id} entry`).toContain(enemy.journalEntry.id);
+                expect(spared.report.journalEntryUnlocked?.title, `${enemy.id} title`).toBe(enemy.journalEntry.title);
+            }
 
             const finished = fight(false);
             expect(finished.state.flags, `${enemy.id} flag on finish`).not.toContain(enemy.spareStory!.flagSet);
-            expect(finished.state.codex.unlockedEntries).not.toContain(enemy.journalEntry!.id);
+            if (enemy.journalEntry) expect(finished.state.codex.unlockedEntries).not.toContain(enemy.journalEntry.id);
         }
     });
 

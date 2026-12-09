@@ -65,8 +65,8 @@ export interface EnemyStage {
     at: { vitaePct?: number; round?: number };
     /** The stage's name, shouted into the log: `THE COURT ADJOURNS`. */
     name: string;
-    /** One telegraphed line printed in the log and on the enemy pane. */
-    text: string;
+    /** One telegraphed line printed in the log and on the enemy pane; none until the foe's story is written. */
+    text?: string;
     /** Strip every affliction the player has landed on it. */
     cleanse?: boolean;
     /** Heal a flat amount, or a fraction of max VITAE. */
