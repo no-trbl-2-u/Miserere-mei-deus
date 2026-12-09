@@ -2254,7 +2254,19 @@
       "kind": "coupling",
       "from": "area:Game",
       "to": "area:Enemy",
+      "file": "axiomancer-mechanics/src/Game/bestiary.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Game",
+      "to": "area:Enemy",
       "file": "axiomancer-mechanics/src/Game/defeat-ledger.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Game",
+      "to": "area:Enemy",
+      "file": "axiomancer-mechanics/src/Game/foes-ledger.ts"
     },
     {
       "kind": "coupling",

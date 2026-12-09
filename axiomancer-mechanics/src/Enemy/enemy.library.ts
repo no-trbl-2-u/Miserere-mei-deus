@@ -697,7 +697,7 @@ export const NetMender = createEnemy({
             moves: [CAST_NET, HAUL_IN],
         },
     ],
-    // FL1c (204.3): its story, told once it is beaten, and its mercy story, told once spared.
+    // Its story, told once it is beaten, and its mercy story, told once spared.
     journalEntry: {
         id: 'journal-net-mender',
         title: 'Net-Mender',
@@ -782,7 +782,7 @@ export const BrineWidow = createEnemy({
             moves: [SALT_THE_WOUND, keening(5), BLACK_VEIL, MOURNING],
         },
     ],
-    // FL1c (204.3): its story, told once it is beaten, and its mercy story, told once spared.
+    // Its story, told once it is beaten, and its mercy story, told once spared.
     journalEntry: {
         id: 'journal-brine-widow',
         title: 'Brine-Widow',
@@ -968,7 +968,7 @@ export const TitheCollector = createEnemy({
             moves: [SEIZE_GOODS, assess(true)],
         },
     ],
-    // FL1c (204.3): its story, told once it is beaten, and its mercy story, told once spared.
+    // Its story, told once it is beaten, and its mercy story, told once spared.
     journalEntry: {
         id: 'journal-tithe-collector',
         title: 'The Tithe-Collector',
@@ -1027,7 +1027,7 @@ export const CaveChoir = createEnemy({
             moves: [ANTIPHON, CRESCENDO],
         },
     ],
-    // FL1c (204.3): its story, told once it is beaten, and its mercy story, told once spared.
+    // Its story, told once it is beaten, and its mercy story, told once spared.
     journalEntry: {
         id: 'journal-cave-choir',
         title: 'The Cave Choir',
@@ -1119,7 +1119,7 @@ export const TideGate = createEnemy({
             moves: [WASH_OVER_FLOOD],
         },
     ],
-    // FL1c (204.3): its story, told once it is beaten, and its mercy story, told once spared.
+    // Its story, told once it is beaten, and its mercy story, told once spared.
     journalEntry: {
         id: 'journal-tide-gate',
         title: 'The Half-Taken',
@@ -1176,7 +1176,7 @@ export const Lamplighter = createEnemy({
             moves: [WICK_LASH_3, SHUTTER_3],
         },
     ],
-    // FL1c (204.3): its story, told once it is beaten, and its mercy story, told once spared.
+    // Its story, told once it is beaten, and its mercy story, told once spared.
     journalEntry: {
         id: 'journal-lamplighter',
         title: 'The Lamplighter',
@@ -1233,7 +1233,7 @@ export const Wrecker = createEnemy({
             moves: [CUDGEL_3, SALVAGE_HOOK_3, WRECKERS_BAIT],
         },
     ],
-    // FL1c (204.3): its story, told once it is beaten, and its mercy story, told once spared.
+    // Its story, told once it is beaten, and its mercy story, told once spared.
     journalEntry: {
         id: 'journal-wrecker',
         title: 'The Wrecker',
@@ -1515,7 +1515,7 @@ export const SaltwickSwarm = createEnemy({
         { danger: DROWN_IN_LIGHT, moves: [MANY_STINGS, DRIFT_APART, STATIC_BLOOM] },
         { danger: THE_WHOLE_BLOOM, moves: [MANY_STINGS, DRIFT_APART, STATIC_BLOOM] },
     ],
-    // FL1c (204.3): its story, told once it is beaten, and its mercy story, told once spared.
+    // Its story, told once it is beaten, and its mercy story, told once spared.
     journalEntry: {
         id: 'journal-saltwick-swarm',
         title: 'Saltwick Swarm',
@@ -1561,7 +1561,7 @@ export const Wreckmaster = createEnemy({
         { danger: RELOAD_UNDER_FIRE, moves: [SABRE_AND_PISTOL, RIPOSTE, PRESS_GANGED] },
         { danger: TAKE_THE_COLOURS, moves: [SABRE_AND_PISTOL, RIPOSTE, PRESS_GANGED] },
     ],
-    // FL1c (204.3): its story, told once it is beaten, and its mercy story, told once spared.
+    // Its story, told once it is beaten, and its mercy story, told once spared.
     journalEntry: {
         id: 'journal-wreckmaster',
         title: 'The Wreckmaster',
@@ -1611,7 +1611,7 @@ export const QuayCrab = createEnemy({
         { moves: [PINCER, SHELL_UP, GRIP] },
         { danger: CLAMP_DOWN, moves: [PINCER, SHELL_UP, GRIP] },
     ],
-    // FL1c (204.3): its story, told once it is beaten, and its mercy story, told once spared.
+    // Its story, told once it is beaten, and its mercy story, told once spared.
     journalEntry: {
         id: 'journal-quay-crab',
         title: 'Quay-Crab',
@@ -1660,7 +1660,7 @@ export const BilgeStalker = createEnemy({
         { moves: [QUICK_CLAWS, INTO_THE_DARK, STAGNANT] },
         { danger: DRAG_UNDER, moves: [QUICK_CLAWS, INTO_THE_DARK, STAGNANT] },
     ],
-    // FL1c (204.3): its story, told once it is beaten, and its mercy story, told once spared.
+    // Its story, told once it is beaten, and its mercy story, told once spared.
     journalEntry: {
         id: 'journal-bilge-stalker',
         title: 'Bilge-Stalker',
@@ -1710,7 +1710,7 @@ export const Coralback = createEnemy({
         { moves: [CORAL_SPUR, CROWN_DOWN, POLYP] },
         { danger: CORAL_GROWS_OVER, moves: [CORAL_SPUR, CROWN_DOWN, POLYP] },
     ],
-    // FL1c (204.3): its story, told once it is beaten, and its mercy story, told once spared.
+    // Its story, told once it is beaten, and its mercy story, told once spared.
     journalEntry: {
         id: 'journal-coralback',
         title: 'Coralback',

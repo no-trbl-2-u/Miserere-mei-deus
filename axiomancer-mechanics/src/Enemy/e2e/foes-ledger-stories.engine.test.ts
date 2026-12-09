@@ -1,5 +1,5 @@
 /**
- * Hermetic E2E — spec 204, A4: every Chapter 1 foe carries its story
+ * Hermetic E2E — the foes ledger's text: every Chapter 1 foe carries its story
  * (`journalEntry`), told once it is beaten, and, when it can be spared, its
  * mercy story (`mercyEntry`), told once it is spared. Each paragraph is one
  * ledger paragraph: 60 to 120 words, no sentence over 40 (the Narrator's

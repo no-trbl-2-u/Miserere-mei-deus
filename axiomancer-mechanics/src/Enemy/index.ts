@@ -233,7 +233,7 @@ export function createEnemy(options: CreateEnemyOptions): Enemy {
         mercyLines,
         causeLines,
         journalEntry,
-        // Only a foe that has one carries the key (spec 204: the foes ledger's second paragraph).
+        // Only a foe that has one carries the key (the foes ledger's second paragraph).
         ...(mercyEntry ? { mercyEntry } : {}),
         addedIn,
         tags,
