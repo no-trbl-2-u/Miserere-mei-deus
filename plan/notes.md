@@ -660,3 +660,12 @@ Defaults taken (no one to ask under the pilot):
 - Staged `plan/ballots/tuning/card-guidance-2026-12-09.md`: eight guidance lines (variety first), each citing ledger slots or family notes, plus a "Not drafted" list. `docs/lane-creator-drafting.md` is untouched; T rules in 191.5.
 - Default: the twelve "No max" notes are listed under Not drafted, not as a line, since "No caps" in `docs/lane-creator.md` is already a standing rule.
 - Spec 191 #3 (liked box on card ballots only) is left for 191.8 to record, since it edits the same spec lines.
+
+Defaults taken (no one to ask under the pilot):
+
+- The slot line is built by a pure `BallotKit.cardVerdictLine` in `ballot-kit.js` (the shell calls it), not inline in the shell, so the line with and without each segment is unit-tested; the spec named the shell and its test, the kit file is the one extra source file touched.
+- The kit's draft (device autosave) also stores `liked` and `reasons`, only when non-empty, so a reload keeps the second box; an online row restores neither (the Worker row has no such field) and leaves the ticks as they are.
+- The box is on when the page sets `const LIKED_BOX = true;`; the shell sets it true and a page copied from it keeps it.
+- A card cannot be both kept and liked: ticking one clears the other; a liked id that is also kept is dropped from the line.
+- A reason counts only beside a keep; on a CUT slot a liked mark still prints (`P-01: CUT slot | liked: P-01b`).
+- `card-data.mjs` fails a line whose liked id is not a candidate of the slot or is also the keep.

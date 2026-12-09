@@ -65,7 +65,6 @@
 
 - **A7** T's word on the first proposal (adopt, adopt in part, reject) is recorded in the proposal file, and the guidance file matches it (attended).
 - **A8** The status script from spec 190 counts card slots newer than the last ruled proposal; step 5 of `/lane-creator` names it; a test pins the count on a fixture ledger.
-- **A11** A card-family ballot shows a "liked, not chosen" box on each candidate and an optional reason line beside each keep; ticking a box adds `| liked: <ids>` and a reason adds `| reason: <text>` to the slot's verdict line, and leaving both blank leaves the line exactly as today; `card-data.mjs` returns `liked` and `reason` per slot, counts a keep with only a reason as clean, and reads every existing ledger unchanged; a narrator ballot shows neither; tests pin all of it.
 - **A12** `node scripts/skill-tune/card-reserve.mjs` writes `plan/ballots/card-reserve.md` from the ledgers: every liked-not-chosen card and every new draft kept on an A/B ballot, with its text, family, slot, ballot and why; a test pins it on a fixture ledger; step 3 of `/lane-creator` names the file and how a reserved card may stand as a candidate.
 - **A14** Two blind A/B ballots on the ballot shell, one for Blood Price and one for the Elementalist, each hold, for each slot of its family, its original candidates and as many new drafts written under the adopted guidance, shuffled with no mark of which is which; each key (which ids are new) is kept out of the page T votes on (attended).
 - **A15** T's two A/B verdicts are in their families' ledgers, and each ballot's A/B result, side by side and not pooled (hits, where a slot is a hit when T kept or liked a new draft in it, and keeps and liked marks apart, per slot and overall, with the slot count) is in the guidance proposal file, with T's word on whether the guidance stays, changes or goes (attended).
@@ -75,12 +74,12 @@
 1. [T to confirm #1] May a round propose edits only to the new guidance file? Default: yes, the flow, the card spec and the card voice are frozen. Or: `docs/lane-creator.md` too, still staged.
 2. [T to confirm #2] The judge's floor. Default: it names T's keep in 50% of held-out slots across the rotation (chance is 33%). Or: another number; or no floor, with the agreement printed beside every score.
 3. Resolved (T, 2026-12-01, "flip it"): 191.3 measures the card judge now, on spec 190's judge harness (190.2, on `main`), before T picks an engine; 191.4 needs T's engine pick (190.5).
-4. [T to confirm #3] The "liked, not chosen" box is shown on card-family ballots only. Or: on every ballot, narrator ballots included.
+4. Confirmed by T (2026-12-09), #3: the "liked, not chosen" box is shown on card-family ballots only; narrator ballots never carry it.
 5. Confirmed by T (2026-12-08), #4: two A/B ballots, all thirty slots each: Blood Price (fewest notes: none) and the Elementalist (most notes: 20 slot notes and one family-wide note).
 
 ## Chunks
 
-Measure: 6 open · 9 closed · next A16
+Measure: 5 open · 10 closed · next A16
 
 - [ ] **191.5** T rules on the first proposal (attended) · S · closes A7 · needs — · alias: DT1e
   - T reads the note pass's staged guidance (191.10) line by line, and adopts, edits or cuts each line. The 2026-12-07 round proposed nothing (its judge is below the floor), so its file records only that T saw it. The session applies T's word to the guidance file and records it in both proposal files.
@@ -88,14 +87,10 @@ Measure: 6 open · 9 closed · next A16
 - [ ] **191.6** Each closed card ballot asks for the next round · S · closes A8 · needs 191.5 · alias: DT1f
   - The card target in the status script, its test, and one line in step 5 of `/lane-creator`.
   - Measure: on a fixture ledger with three new slots the status prints 3.
-- [ ] **191.8** A "liked, not chosen" box and a short why on keeps, on card ballots · S · closes A11 · needs — · alias: DT1h
-  - `plan/ballots/ballot-shell.html` (the second box beside the keep box, on when the ballot's data sets it; the optional reason line beside a keep; the verdict line's `| liked:` then `| reason:` segments after `cut:` and before `note:`, a `|` typed in a reason replaced so the line still parses), `scripts/ballot-kit.test.mjs` (the box and the reason on and off, the line with and without each), `scripts/skill-tune/card-data.mjs` and its test (the `liked` list and `reason`; a keep with only a reason is clean; the four ledgers still parse), `plan/ballots/README.md` ("Adding the next ballot": card families turn it on; "Reading a verdict back": the segment), and step 3 of `.claude/commands/lane-creator.md` (the ballot turns it on).
-  - Existing ballot pages are not rebuilt; the next card ballot is the first to carry it.
-  - Measure: `node --test scripts/ballot-kit.test.mjs` and the card-data test pass; a fixture line with `| liked: P-01b | reason: cleanest trigger` reads as one liked id and a clean keep with its reason.
-- [ ] **191.9** The reserve: liked cards kept for later slots and lanes · S · closes A12 · needs 191.8 · alias: DT1l
+- [ ] **191.9** The reserve: liked cards kept for later slots and lanes · S · closes A12 · needs — · alias: DT1l
   - `scripts/skill-tune/card-reserve.mjs` and its test (a fixture ledger with two liked cards gives two reserve entries; a ledger with none gives none); the generated `plan/ballots/card-reserve.md` (empty today, since no ballot has a liked mark yet), with a header saying it is generated; one line in step 3 of `.claude/commands/lane-creator.md` and in `docs/lane-creator.md` naming it; one line in step 5 (the verdicts) to regenerate it after a card ballot closes. The A/B ballots' kept drafts join it once DT1k records them (the script reads each A/B key in its ledger).
   - Measure: the test passes; the file regenerates byte for byte from the ledgers.
-- [ ] **191.11** The A/B ballots: the guidance tested on the family with the fewest notes (Blood Price) and the one with the most (the Elementalist) (attended) · L · closes A14 · needs 191.5, 191.8 · alias: DT1j
+- [ ] **191.11** The A/B ballots: the guidance tested on the family with the fewest notes (Blood Price) and the one with the most (the Elementalist) (attended) · L · closes A14 · needs 191.5 · alias: DT1j
   - A session T starts, as step 3 of `/lane-creator` with the adopted guidance, once per family (Blood Price first, then the Elementalist; one session may do both): new drafts for each slot of the family (as many as the slot's original candidates), the ballot data file with originals and drafts shuffled under neutral ids and the liked box on, the key in the ledger only, the `BALLOTS` entry. Every draft meets step 3's rules as any candidate does. The Elementalist's drafts are written under the guidance only, never from its slot notes directly, so the ballot tests the guidance and not a copy of the notes.
   - Land it as the plan PR and send T both ballot links.
   - Measure: each ballot opens with every slot of its family, its candidates unlabelled; each key accounts for every id.
