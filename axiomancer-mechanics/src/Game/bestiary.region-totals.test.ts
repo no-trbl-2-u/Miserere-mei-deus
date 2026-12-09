@@ -1,3 +1,4 @@
+// guard-test: guards the foes ledger landed in #1907 (204.1); review MED follow-up, so it passes on the parent by design
 /**
  * FL1a follow-up (A2): the parts of the `selectBestiary` API the 204.4 and 204.5
  * screens read beyond the Breakwater's rows: a locked region, per-region and

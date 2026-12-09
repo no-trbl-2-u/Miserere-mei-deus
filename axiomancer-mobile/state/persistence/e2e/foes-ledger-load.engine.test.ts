@@ -1,3 +1,4 @@
+// guard-test: guards the foes ledger landed in #1907 (204.1); review MED follow-up, so it passes on the parent by design
 /**
  * FL1a follow-up (A1): an old save (no `codex.foes`) loads through the mobile
  * `unwrap` path with the foes ledger seeded from its defeat ledger and spared

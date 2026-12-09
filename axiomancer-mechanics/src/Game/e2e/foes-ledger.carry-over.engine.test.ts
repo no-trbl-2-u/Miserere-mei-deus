@@ -1,3 +1,4 @@
+// guard-test: guards the foes ledger landed in #1907 (204.1); review MED follow-up, so it passes on the parent by design
 /**
  * FL1a follow-up (A1): `codex.foes` carries across a run end and a new run,
  * survives a save round-trip, a fresh spare writes its journal entry beside
