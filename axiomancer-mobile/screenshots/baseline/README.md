@@ -21,6 +21,8 @@ One PNG per route, named after the route's stable `name` in
 | `combat-boss.png` | `/exploration` + fixture `wanderer-bw-boss-arrive` → `/combat-encounter`, the boss's held title card | `components/combat/encounter/BossTitleCard.tsx`, `RevealGround.tsx` |
 | `combat-board.png` | `/combat-encounter` entered as `combat-encounter` is (seed 16, the lowest-level standard foe), then ENTER COMBAT pressed, dice at rest; waits on a testID for each brass place (intent badge, conviction chip, momentum chip, dock, END, player medallion, player VITAE bar) and carries its own 0.1% diff line | `components/combat/encounter/CombatBoard.tsx`, `CombatFooterDock.tsx`, `CombatCombatantPane.tsx` (the fight's board) |
 | `memoir.png` | `/memoir` | `app/(tabs)/memoir/index.tsx` |
+| `foes.png` | `/foes` on a new save: every foe unmet, the silhouettes | `app/foes/index.tsx`, `components/foes/FoePortrait.tsx` |
+| `foe-entry.png` | `/foes/quay-crab?region=breakwater` on a new save: the locked entry page | `app/foes/[slug].tsx`, `state/presenters/foes.engine.ts` |
 | `labyrinth.png` | `/labyrinth` | `app/labyrinth/index.tsx` |
 | `dialogue.png` | `/exploration` + fixture `apprentice-staged-dialogue` → `/dialogue` | `app/dialogue/index.tsx` |
 | `village.png` | `/exploration` + fixture `wanderer-staged-village` → `/village` | `app/village/index.tsx` |

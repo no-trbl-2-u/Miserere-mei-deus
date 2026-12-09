@@ -20,7 +20,7 @@ route in World routes, from `axiomancer-mobile/app/foes/index.tsx`.
 
 ## Leads to
 
-No player-flow edge leads out of it.
+- [[Features/Foes -Slug-|Foes -Slug-]]
 
 ## Uses
 

@@ -10,6 +10,7 @@ import type { Bestiary, GameState } from '@mechanics';
 
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 import {
+    foeEntryHref,
     buildFoesLedger,
     buildFoesRow,
     foeNumberLabel,
@@ -63,7 +64,7 @@ describe('selectFoesLedger', () => {
         expect(tiles[2]).toMatchObject({ state: 'beaten', felled: true, spared: true });
         expect(tiles[3]).toMatchObject({ name: FOES_UNMET_NAME, state: 'unmet', silhouette: true, felled: false, spared: false });
         expect(tiles[3].accessibilityLabel).toBe('No. 004, unknown foe, not yet met');
-        expect(tiles[3].href).toBe('/foes/brine-widow');
+        expect(foeEntryHref(tiles[3].slug, 'breakwater')).toBe('/foes/brine-widow?region=breakwater');
     });
 
     it('marks elites and bosses with a rank pip and normals with none', () => {

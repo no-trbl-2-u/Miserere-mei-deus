@@ -46,6 +46,11 @@ export function foesCountLine(seen: number, total: number, beaten: number): stri
     return `SEEN ${seen} / ${total} · BEATEN ${beaten}`;
 }
 
+/** The route a tile opens: the entry page, on the region the tile sits in (three placeholder foes sit in several). */
+export function foeEntryHref(slug: string, region: RegionId): string {
+    return `${'/foes/[slug]'.replace('[slug]', slug)}?region=${region}`;
+}
+
 export interface FoeTileViewModel {
     slug: string;
     number: number;
@@ -65,8 +70,6 @@ export interface FoeTileViewModel {
     felled: boolean;
     /** Spared at least once: the open-hand mark, in `vellumMercy`. */
     spared: boolean;
-    /** The route a tap opens (the entry page, 204.5). */
-    href: string;
     accessibilityLabel: string;
 }
 
@@ -118,7 +121,6 @@ function tileOf(e: BestiaryEntry): FoeTileViewModel {
         silhouette: unmet,
         felled,
         spared,
-        href: `/foes/${e.slug}`,
         accessibilityLabel: `${numberLabel}, ${unmet ? 'unknown foe' : name}${rankLabel ? `, ${rankLabel.toLowerCase()}` : ''}, ${status}`,
     };
 }
@@ -183,6 +185,15 @@ export function swipeRegionIndex(dx: number, dy: number, index: number, locked: 
     return next >= 0 && next < locked.length ? next : index;
 }
 
+/**
+ * The step a swipe on the entry page asks for: +1 (next) for a left swipe,
+ * -1 (previous) for a right swipe, 0 for a short or mostly vertical drag.
+ */
+export function swipeEntryStep(dx: number, dy: number): -1 | 0 | 1 {
+    if (Math.abs(dx) < SWIPE_MIN_DX || Math.abs(dx) < Math.abs(dy) * SWIPE_DOMINANCE) return 0;
+    return dx < 0 ? 1 : -1;
+}
+
 /** One portrait on the journal row's strip. */
 export interface FoesRowFoeViewModel {
     slug: string;
@@ -221,4 +232,143 @@ export function buildFoesRow(bestiary: Bestiary, order: ReadonlyArray<string>): 
         emptyLine: FOES_ROW_EMPTY_LINE,
         accessibilityLabel: `${FOES_ROW_HINT}. ${totalsLine}`,
     };
+}
+
+export const FOES_UNMET_PLACE_LINE = 'Not yet met.';
+export const FOES_NOT_TOLD = 'Not yet told.';
+export const FOES_DESCRIPTION_CONDITION = 'Meet it to see it.';
+export const FOES_STORY_CONDITION = 'Beat it to hear its story.';
+export const FOES_MERCY_CONDITION = 'Spare it to hear the rest.';
+
+/** One paragraph of an entry page: told, or `Not yet told.` and what tells it. */
+export interface FoeEntryBlockViewModel {
+    /** `DESCRIPTION`, `STORY`, `MERCY`. */
+    label: string;
+    /** True when the paragraph is shown. */
+    told: boolean;
+    /** The paragraph, only when earned and written; null otherwise. */
+    text: string | null;
+    /** `Not yet told.` while there is no paragraph to show; null once shown. */
+    notTold: string | null;
+    /** What tells it (`Beat it to hear its story.`) while it is not earned; null once earned. */
+    condition: string | null;
+}
+
+export interface FoeEntryStep {
+    slug: string;
+    href: string;
+    accessibilityLabel: string;
+}
+
+export interface FoeEntryViewModel {
+    slug: string;
+    regionId: RegionId;
+    /** `The Breakwater`: the string the arena plate resolver keys on. */
+    arenaRegion: string;
+    regionName: string;
+    number: number;
+    /** `No. 002`. */
+    numberLabel: string;
+    /** `2 / 13`: the entry's place in its region. */
+    positionLabel: string;
+    /** `No. 002 · 2 / 13`: the heading. */
+    heading: string;
+    /** The foe's name, or `???` while it is unmet. */
+    name: string;
+    state: BestiaryState;
+    rank: BestiaryRank;
+    rankLabel: string | null;
+    portraitAsset: string | undefined;
+    silhouette: boolean;
+    /** `Found at Gallows crossroads, Crane quay and South fork.`, or `Not yet met.` while unmet. */
+    placeLine: string;
+    description: FoeEntryBlockViewModel;
+    story: FoeEntryBlockViewModel;
+    /** Null for a foe with no mercy story (it cannot be spared): the page has no mercy block at all. */
+    mercy: FoeEntryBlockViewModel | null;
+    /** `MET 4 · SPARED 1 · FELLED 2`. */
+    tallyLine: string;
+    /** The previous entry in the region's number order; null at the first. */
+    prev: FoeEntryStep | null;
+    next: FoeEntryStep | null;
+    backLabel: string;
+    accessibilityLabel: string;
+}
+
+function joinPlaces(places: ReadonlyArray<string>): string {
+    if (places.length <= 1) return places[0] ?? '';
+    return `${places.slice(0, -1).join(', ')} and ${places[places.length - 1]}`;
+}
+
+function blockOf(label: string, earned: boolean, text: string | undefined, condition: string): FoeEntryBlockViewModel {
+    const shown = earned && text !== undefined && text !== '';
+    return {
+        label,
+        told: shown,
+        text: shown ? text : null,
+        notTold: shown ? null : FOES_NOT_TOLD,
+        condition: earned ? null : condition,
+    };
+}
+
+/** The tally line across every run. */
+export function foeTallyLine(t: { met: number; spared: number; felled: number }): string {
+    return `MET ${t.met} · SPARED ${t.spared} · FELLED ${t.felled}`;
+}
+
+function stepOf(e: BestiaryEntry | undefined, region: RegionId, word: string): FoeEntryStep | null {
+    if (!e) return null;
+    const name = e.state === 'unmet' ? 'unknown foe' : e.name;
+    return { slug: e.slug, href: foeEntryHref(e.slug, region), accessibilityLabel: `${word}: ${foeNumberLabel(e.number)}, ${name}` };
+}
+
+/**
+ * The entry page's view-model for one foe: every gate lives here. The name is
+ * `???` and the place `Not yet met.` while unmet; the description shows once
+ * met, the story once beaten, the mercy story once spared; a foe with no
+ * mercy story has no mercy block. `regionId` picks the region when a slug is
+ * placed in several; without it, or when the foe is not in that region, the
+ * first region that lists it. Null for a slug no region lists.
+ */
+export function buildFoeEntry(bestiary: Bestiary, slug: string, regionId?: string): FoeEntryViewModel | null {
+    const listed = (r: BestiaryRegion) => r.entries.some((e) => e.slug === slug);
+    const region = bestiary.regions.find((r) => r.id === regionId && listed(r)) ?? bestiary.regions.find(listed);
+    if (!region) return null;
+    const at = region.entries.findIndex((e) => e.slug === slug);
+    const e = region.entries[at] as BestiaryEntry;
+    const unmet = e.state === 'unmet';
+    const numberLabel = foeNumberLabel(e.number);
+    const positionLabel = `${at + 1} / ${region.entries.length}`;
+    const rankLabel = RANK_LABELS[e.rank];
+    const name = unmet ? FOES_UNMET_NAME : e.name;
+    return freezeViewModel({
+        slug: e.slug,
+        regionId: region.id,
+        arenaRegion: `The ${region.name}`,
+        regionName: region.name,
+        number: e.number,
+        numberLabel,
+        positionLabel,
+        heading: `${numberLabel} · ${positionLabel}`,
+        name,
+        state: e.state,
+        rank: e.rank,
+        rankLabel,
+        portraitAsset: e.portraitAsset,
+        silhouette: unmet,
+        placeLine: unmet ? FOES_UNMET_PLACE_LINE : `Found at ${joinPlaces(e.places)}.`,
+        description: blockOf('DESCRIPTION', !unmet, e.description, FOES_DESCRIPTION_CONDITION),
+        story: blockOf('STORY', e.storyTold, e.story?.body, FOES_STORY_CONDITION),
+        mercy: e.mercyStory === undefined ? null : blockOf('MERCY', e.mercyStoryTold, e.mercyStory.body, FOES_MERCY_CONDITION),
+        tallyLine: foeTallyLine(e.tally),
+        prev: stepOf(region.entries[at - 1], region.id, 'Previous'),
+        next: stepOf(region.entries[at + 1], region.id, 'Next'),
+        backLabel: FOES_BACK_LABEL,
+        accessibilityLabel: `${numberLabel}, ${name}${rankLabel ? `, ${rankLabel.toLowerCase()}` : ''}, ${positionLabel}`,
+    }) as FoeEntryViewModel;
+}
+
+/** The entry page as the player stands. */
+export function selectFoeEntry(state: FoesLedgerInput, slug: string, regionId?: string): FoeEntryViewModel | null {
+    return buildFoeEntry(selectBestiary(state), slug, regionId);
 }

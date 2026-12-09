@@ -91,6 +91,10 @@ export const ROUTES = [
     { name: 'combat-elite', path: '/exploration', fixture: 'wanderer-bw-elite-arrive', waitForPath: '/combat-encounter', waitForTestId: 'combat-reveal-chip' },
     { name: 'combat-boss', path: '/exploration', fixture: 'wanderer-bw-boss-arrive', waitForPath: '/combat-encounter', waitForTestId: 'combat-reveal-boss-card' },
     { name: 'memoir', path: '/memoir' },
+    // The Foes ledger on a new save (every foe unmet: the silhouettes), and one
+    // foe's entry page on the same save (its locked page).
+    { name: 'foes', path: '/foes', expectTestIds: ['foes-grid'] },
+    { name: 'foe-entry', path: '/foes/quay-crab?region=breakwater', expectTestIds: ['foe-entry-plate', 'foe-entry-story-locked'] },
     // THE APORIA act select (no session on a fresh boot).
     { name: 'labyrinth', path: '/labyrinth' },
     // State-gated screens (2026-09-08, docs/state-fixtures.md). These
