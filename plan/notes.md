@@ -697,3 +697,5 @@ Defaults taken (no one to ask under the pilot):
 - Not in the spec's list, so kept: the two foes' `causeLines` (the Beholder's still speak of "his chapel"), and the Beholder's stage names ("EVERY DOOR HE REMEMBERS", "THE HINGES TURN INWARD", "WHAT SHUTS, STAYS SHUT"). Both are for T or the 134.5 sessions.
 - Green Jelly no longer has a codex entry, so a Spare of it unlocks none and an old save's `codex-green-jelly` seeds no `spared` tally (it reads as felled). Tests that used the Jelly to pin the generic Spare-unlock path now use the Quay Crab, or a Jelly given a test entry.
 - "Face Broker" and "Hinge-Priest" now appear only in `plan/` (the consistency list, spec 177) and `plan/labyrinth/DESIGN.md`.
+
+Defaults taken: the far-bank scene's second panel would pass the 80-word panel cap with Ann's sentence, so it is split in two (S-22 now has 4 panels, ledger and test updated). SC-07, SC-08 and SC-09 had Old strings that stay in source by design (shared `ANVIL_LINE`, the place name, the turn-in), so their Old was re-pointed at text that is gone; the labyrinth row SC-15 stays open.
