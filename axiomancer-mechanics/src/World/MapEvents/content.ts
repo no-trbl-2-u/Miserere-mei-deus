@@ -144,6 +144,12 @@ function currencyLootPool(nodeId: string, currency: number, description: string,
 // has two, its harbour town and its walled manor (`BREAKWATER_ANVIL_NODES`).
 // Same engine, budget, witness variants and line everywhere.
 const ANVIL_LINE = 'A lean-to forge, coals still breathing. The smith looks up from the anvil and nods at your dice.';
+
+/** The Breakwater's two villages each have a smith of their own (the later maps keep `ANVIL_LINE`). */
+const BREAKWATER_SMITH_LINES: Readonly<Record<string, string>> = {
+    'bw-t4': 'Osric Kell keeps a cold forge, and the anvil is bare. He looks at the dice you carry and says, Iron, and holds out his hand.',
+    'bw-m5': 'Behind the manor wall a forge is lit, and the coal was bought dear from inland. The smith looks at your dice and names no price.',
+};
 export const ACT1_ANVIL_NODES: Readonly<Record<string, string>> = {
     'charcoal-wood': 'cw-18',
     'beacon-crags':  'bc-12',
@@ -299,7 +305,7 @@ const TRAVEL: Readonly<Record<string, MapEventPayload>> = {
     },
     'bw-b2': {
         kind: 'travel', destination: { map: 'charcoal-wood', continent: 'coastal-continent' },
-        prompt: 'The bridge has a toll-house and no keeper. Across it, the road runs into a wood full of smoke.',
+        prompt: 'Behind you Tolliver Pease keeps a chain gone slack. Ahead the road runs into a wood full of smoke.',
     },
 };
 
@@ -308,7 +314,7 @@ export function breakwaterVillagePool(nodeId: string, place: string): MapEventPo
     if (!BREAKWATER_ANVIL_NODES.includes(nodeId)) {
         throw new Error(`content: Breakwater village ${nodeId} is not in BREAKWATER_ANVIL_NODES`);
     }
-    return villagePool(nodeId, place, ANVIL_LINE);
+    return villagePool(nodeId, place, BREAKWATER_SMITH_LINES[nodeId] ?? ANVIL_LINE);
 }
 
 function single(nodeId: string, payload: MapEventPayload): MapEventPool {
@@ -725,7 +731,8 @@ export const BW_NODE_SCENES: ReadonlyArray<NodeSceneEntry> = [
                 scene: 'windmill-headland',
                 lines: [
                     'From the far bank you look back. The keep is dark and the tower is dark. What you carried out of that room is a splinter no longer than your thumb, white and cold to hold. The town has watched you go.',
-                    'At nightfall they come out along the cliff with timber and pitch. You watch them build the fire with their own hands on the head above the reef. Then they go down to the rail and stand in a row with their children before them and wait, and someone has brought the book. Beyond the reef the black water has begun to move toward the fire.',
+                    'At nightfall they come out along the cliff with timber and pitch. You watch them build the fire with their own hands on the head above the reef.',
+                    'Then they go down to the rail and stand in a row with their children before them and wait, and someone has brought the book. Ann Greave stands at the rail with her brother beside her and holds his sleeve. Beyond the reef the black water has begun to move toward the fire.',
                     'I have seen it done on other coasts. Inland a mountain you had taken for cloud shows one point of fire near its summit, and it was not there at dusk.',
                 ],
             },

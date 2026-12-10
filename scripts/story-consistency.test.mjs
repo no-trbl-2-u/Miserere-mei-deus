@@ -105,21 +105,23 @@ test('every row is well formed and agrees with the game', () => {
   assert.deepEqual(problems(ledger(), read), [])
 })
 
+/** A synthetic row and its source, so these cases hold whichever real rows are open or fixed. */
+const fixture = { id: 'SC-01', where: 'a/b.ts', old: ['the old line'], oldHeader: true, contradicts: 'a ruling', fix: 'a rewrite', replacement: '`a new line`', status: 'open' }
+const sourceWith = (text) => () => text
+
 test('a row marked fixed fails while its old text is still in the source', () => {
-  const rows = ledger().map((r, i) => (i === 0 ? { ...r, status: 'fixed', replacement: '`A new line.`' } : r))
-  const found = problems(rows, read)
+  const found = problems([{ ...fixture, status: 'fixed' }], sourceWith('has the old line in it'))
   assert.equal(found.length, 1)
   assert.match(found[0], /^SC-01: fixed, but its old text is still in /)
 })
 
 test('a row marked fixed with no new line fails', () => {
-  const rows = ledger().map((r, i) => (i === 0 ? { ...r, status: 'fixed' } : r))
-  const found = problems(rows, (path) => read(path).replace(rows[0].old[0], ''))
+  const found = problems([{ ...fixture, status: 'fixed', replacement: undefined }], sourceWith('none of it'))
   assert.deepEqual(found, ['SC-01: fixed, but New quotes no line'])
 })
 
 test('a row marked open fails when its old text has gone from the source', () => {
-  const found = problems(ledger(), (path) => read(path).replace('Mind the stair.', 'Mind the steps.'))
+  const found = problems([fixture], sourceWith('none of it'))
   assert.equal(found.length, 1)
   assert.match(found[0], /^SC-01: open, but its old text is gone/)
 })
