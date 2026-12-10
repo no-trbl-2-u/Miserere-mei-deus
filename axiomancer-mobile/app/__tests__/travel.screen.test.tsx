@@ -58,7 +58,7 @@ describe('/travel - "Move to X?"', () => {
         onTheBridge();
         expect(screen.getByTestId('travel-art')).toBeTruthy();
         expect(screen.getByTestId('travel-image')).toBeTruthy();
-        expect(screen.getByTestId('travel-prompt').props.children).toMatch(/toll-house/);
+        expect(screen.getByTestId('travel-prompt').props.children).toMatch(/Tolliver Pease/);
         expect(screen.getByTestId('travel-question').props.children).toBe('Move to The Charcoal Wood?');
         expect(screen.getByText('MOVE')).toBeTruthy();
         expect(screen.getByText('STAY')).toBeTruthy();

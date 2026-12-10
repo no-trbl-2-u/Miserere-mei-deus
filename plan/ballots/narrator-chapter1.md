@@ -165,9 +165,11 @@ T, 2026-11-12: "Portrait wins"; panel 2 redrawn through /narrate at stop 1 and a
 
 1. From the far bank you look back. The keep is dark and the tower is dark. What you carried out of that room is a splinter no longer than your thumb, white and cold to hold. The town has watched you go.
 
-2. At nightfall they come out along the cliff with timber and pitch. You watch them build the fire with their own hands on the head above the reef. Then they go down to the rail and stand in a row with their children before them and wait, and someone has brought the book. Beyond the reef the black water has begun to move toward the fire.
+2. At nightfall they come out along the cliff with timber and pitch. You watch them build the fire with their own hands on the head above the reef.
 
-3. I have seen it done on other coasts. Inland a mountain you had taken for cloud shows one point of fire near its summit, and it was not there at dusk.
+3. Then they go down to the rail and stand in a row with their children before them and wait, and someone has brought the book. Ann Greave stands at the rail with her brother beside her and holds his sleeve. Beyond the reef the black water has begun to move toward the fire.
+
+4. I have seen it done on other coasts. Inland a mountain you had taken for cloud shows one point of fire near its summit, and it was not there at dusk.
 
 ## Quest chain
 

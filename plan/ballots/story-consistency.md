@@ -32,8 +32,8 @@ quotes its new line here and flips its status in the same pull request.
   - `The light still turns. Mind the stair.`
 - **Contradicts:** the story's Breakwater ending, "the lighthouse still dark" (story overview, Act 1 notes); the approved quest line, "No lamp has burned in that tower for thirty years" (`narrator-chapter1.md`, C-02); the cliff-road scene, "the tower stands unlit against the sky" (S-13). Every scene plays with the tower dark.
 - **Fix:** a blurb of at most 18 words that says the tower is dark and keeps the warning about the stair. Chunk 177.32.
-- **New:**
-- **Status:** open
+- **New:** `The lamp room is dark. Mind the stair. The seventh from the top is loose.`
+- **Status:** fixed
 
 ### SC-02 · The far bank blurb says nothing changed
 
@@ -42,8 +42,8 @@ quotes its new line here and flips its status in the same pull request.
   - `The lighthouse is still dark. You did all this, and nothing changed.`
 - **Contradicts:** the far-bank scene: "The keep is dark and the tower is dark", the town builds its fire, "the black water has begun to move toward the fire" (`narrator-chapter1.md`, S-22); the bridge turn-in, "it has gone slack as a widow's purse" (C-04). The keep goes dark, the chain goes slack and the sea moves.
 - **Fix:** a blurb of at most 18 words that says what the crossing changed: the keep dark, the chain slack, the sea moving. Chunk 177.32.
-- **New:**
-- **Status:** open
+- **New:** `The keep is dark and the chain gone slack. The black water moves toward the fire.`
+- **Status:** fixed
 
 ### SC-03 · The harbour town blurb says warm and loud
 
@@ -52,8 +52,8 @@ quotes its new line here and flips its status in the same pull request.
   - `Warm, loud, and paid for in advance.`
 - **Contradicts:** the harbour-town scene: "The town sits to its supper behind closed shutters, and the bowls are shallow and the children quiet" (`narrator-chapter1.md`, S-10); the beat sheet, "The town at supper behind closed shutters. A year of poor wrecks." The town is shuttered, hungry and quiet.
 - **Fix:** a blurb of at most 18 words for a shuttered, hungry, quiet town. Chunk 177.32.
-- **New:**
-- **Status:** open
+- **New:** `Shutters drawn at supper. The bowls are shallow and the children quiet.`
+- **Status:** fixed
 
 ### SC-04 · The chapel blurb says it is empty
 
@@ -62,8 +62,8 @@ quotes its new line here and flips its status in the same pull request.
   - `An empty chapel over the sea.`
 - **Contradicts:** the chapel scene: "They kneel beneath it to the lord of that house and call him the Saint Beneath" (`narrator-chapter1.md`, S-12); the beat sheet, "They pray to the lord there as the Saint Beneath." The town kneels there.
 - **Fix:** a blurb of at most 18 words for a chapel the town kneels in, turned to face the keep. Chunk 177.32.
-- **New:**
-- **Status:** open
+- **New:** `The chapel was turned on rollers to face the keep. The town kneels there.`
+- **Status:** fixed
 
 ### SC-05 · The bridge blurb says there is no keeper
 
@@ -72,8 +72,8 @@ quotes its new line here and flips its status in the same pull request.
   - `A toll-house with no keeper. Across it, a wood full of smoke.`
 - **Contradicts:** the cast table, "Tolliver Pease ... Keeps the chain" (story overview, The cast of Chapter 1); the bridge turn-in, "I heard it in the chain" (`narrator-chapter1.md`, C-04). Tolliver Pease keeps the chain at the toll-house.
 - **Fix:** a blurb of at most 18 words that keeps the smoke and the chain and drops the empty toll-house. Chunk 177.32.
-- **New:**
-- **Status:** open
+- **New:** `Tolliver Pease keeps the chain. Across the bridge, a wood full of smoke.`
+- **Status:** fixed
 
 ### SC-06 · The bridge's travel prompt says there is no keeper
 
@@ -82,39 +82,40 @@ quotes its new line here and flips its status in the same pull request.
   - `The bridge has a toll-house and no keeper. Across it, the road runs into a wood full of smoke.`
 - **Contradicts:** the same as SC-05: Tolliver Pease keeps the chain, and the prompt is read at the bridge he keeps.
 - **Fix:** a prompt of at most 45 words that names the keeper's chain, slack or gone, and keeps the road into the smoke. Chunk 177.32.
-- **New:**
-- **Status:** open
+- **New:** `Behind you Tolliver Pease keeps a chain gone slack. Ahead the road runs into a wood full of smoke.`
+- **Status:** fixed
 
 ### SC-07 · The smith line says a lean-to forge with coals breathing
 
-- **Where:** `axiomancer-mechanics/src/World/MapEvents/content.ts` (`ANVIL_LINE`, shared by every village)
+- **Where:** `axiomancer-mechanics/src/World/MapEvents/content.ts` (`breakwaterVillagePool`, which gave the Breakwater's villages the shared `ANVIL_LINE`)
 - **Old:**
-  - `A lean-to forge, coals still breathing. The smith looks up from the anvil and nods at your dice.`
+  - `return villagePool(nodeId, place, ANVIL_LINE);`
 - **Contradicts:** the harbour-town scene: "Osric Kell stands at a cold forge and looks at the iron you carry. He says, Poor, and goes back in" (`narrator-chapter1.md`, S-10); the cast table, "One or two words. Iron only."
 - **Fix:** a smith line of its own for each of the Breakwater's two villages, `bw-t4` (Osric Kell at his cold forge) and `bw-m5` (the walled manor's smith), in place of `ANVIL_LINE` there; the later maps keep `ANVIL_LINE`. Chunk 177.32.
-- **New:**
-- **Status:** open
+- **New:** `Osric Kell keeps a cold forge, and the anvil is bare. He looks at the dice you carry and says, Iron, and holds out his hand.` (`bw-t4`); `Behind the manor wall a forge is lit, and the coal was bought dear from inland. The smith looks at your dice and names no price.` (`bw-m5`)
+- **Status:** fixed
+- **Note:** the `ANVIL_LINE` constant stays for the later maps, so the test cannot look for it. This row's Old is the one place the Breakwater took it from, gone now.
 
 ### SC-08 · The crossroads: a hangman in the blurb, a cresset in the scene
 
 - **Where:** `axiomancer-mobile/state/exploration-maps/breakwater.layout.ts` (`bw-w2`)
 - **Old:**
-  - `The Gallows Crossroads`
   - `The town paid its hangman by the neck. He was never short of work.`
 - **Contradicts:** the approved scene, "a frame of grey oak with an iron cresset hung from its arm, to bring walkers in off the heath" (`narrator-chapter1.md`, S-02); the beat sheet, "A gallows so old that no one remembers the law it served." The place name and the blurb say gallows and hangman, the scene says a cresset, and no line holds all three.
 - **Fix:** per call #9 (spec 177, taken at its default): keep the approved scene and its cresset, and let the blurb say the frame was the old gallows, given a cresset when its law was forgotten, within 18 words. The place name stays. Chunk 177.32.
-- **New:**
-- **Status:** open
+- **New:** `The frame was the old gallows. They hung a cresset on it when its law was forgotten.`
+- **Status:** fixed
 
 ### SC-09 · Ann Greave's brother is never told
 
-- **Where:** `axiomancer-mechanics/src/World/MapEvents/content.ts` (`bw-c2` turn-in)
+- **Where:** `axiomancer-mechanics/src/World/MapEvents/content.ts` (`bw-b2` scene)
 - **Old:**
-  - `Abel Corse says, Seven living. Tell her that her brother is one of the seven. Tell her the master is not.`
+  - `Then they go down to the rail and stand in a row with their children before them and wait, and someone has brought the book. Beyond the reef the black water has begun to move toward the fire.`
 - **Contradicts:** the turn-in sends word to Ann Greave and nothing delivers it; the beat sheet gave Ann a line at the walled manor (`bw-m5`), and the approved manor scene has none ("No one at the gate asks your name or your road", `narrator-chapter1.md`, S-21).
 - **Fix:** per call #10 (spec 177, taken at its default): one added sentence in the far-bank scene (`bw-b2`), Ann at the rail with her brother beside her, since that scene always plays after the camp. The turn-in line stays as it is. Chunk 177.32.
-- **New:**
-- **Status:** open
+- **New:** `Ann Greave stands at the rail with her brother beside her and holds his sleeve.` (added to the far-bank scene, `bw-b2`, as the start of its third panel (the second panel was split in two to stay under the 80-word panel cap), and to S-22 in `narrator-chapter1.md`)
+- **Status:** fixed
+- **Note:** the turn-in line stays as it is (the Fix), so its text cannot be this row's Old. Old is the far-bank panel as it stood, before Ann was added to it.
 
 ### SC-10 · Green Jelly's journal tells of The Face Broker
 

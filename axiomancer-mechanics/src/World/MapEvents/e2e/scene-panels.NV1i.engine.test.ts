@@ -23,7 +23,7 @@ const SCENES: ReadonlyArray<readonly [string, string, number]> = [
     ['S-09', 'bw-t2', 1], ['S-10', 'bw-t4', 3], ['S-11', 'bw-t6', 1], ['S-12', 'bw-l2', 2],
     ['S-13', 'bw-l3', 1], ['S-14', 'bw-l5', 3], ['S-15', 'bw-w5', 2], ['S-16', 'bw-k1', 3],
     ['S-17', 'bw-k2', 3], ['S-18', 'bw-d5', 1], ['S-19', 'bw-b1', 2], ['S-20', 'bw-p3', 1],
-    ['S-21', 'bw-m5', 1], ['S-22', 'bw-b2', 3],
+    ['S-21', 'bw-m5', 1], ['S-22', 'bw-b2', 4],
 ];
 
 const breakwater = getMapDefinition('coastal-continent', 'breakwater');
@@ -60,7 +60,12 @@ describe('the Breakwater plays the approved scenes (NV1i)', () => {
         expect(opening[0]).toMatch(/^Before the roads there was one lamp over all this country\./);
         expect(opening[3]).toMatch(/^Ann Greave says, You are going down\./);
         const far = getNodeScene('coastal-continent', 'breakwater', 'bw-b2')!.before.lines;
-        expect(far[2]).toMatch(/^I have seen it done on other coasts\./);
+        expect(far[3]).toMatch(/^I have seen it done on other coasts\./);
+    });
+
+    it('brings Ann Greave to the far bank\'s rail with her brother, since the camp has sent her word', () => {
+        const far = getNodeScene('coastal-continent', 'breakwater', 'bw-b2')!.before.lines;
+        expect(far[2]).toContain('Ann Greave stands at the rail with her brother beside her');
     });
 
     it('keeps no scene a description, as a resolved scene carries lines only', () => {
