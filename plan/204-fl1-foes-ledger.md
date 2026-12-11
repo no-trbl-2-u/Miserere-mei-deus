@@ -8,7 +8,7 @@
 
 - **T, 2026-12-08, in `/oversight`:** "Plot a change where we make a description of the enemy and a paragraph of backstory. Then add an "Enemy" button/section to the quest/journal tab where it is essentially a PokeDex of the enemies. (Consider the UI/UX of a PokeDex when plotting this)."
 - **T, 2026-12-08, on PR #1904:** "Make sure in the plot there's a research pass for the UI/UX to function (and look) very much like a PokeDex, separated at a high level by region." And: "spare is not every time. So we can have it where once defeated, they get the backstory. BUT we can have an extra backstory provided if they're spared as well. This encourages replayability." And: "Don't bother with another ballot, just fill it in with our voice."
-- **The blind read of the game's text** (2026-12-08, `narrative-all.md` read alone by a separate agent): the Chapter 1 foes are among the strongest carriers of the story (the Brine-Widow is the hulk's rule, the Tithe-Collector names the Owed, the Lamplighter plays out the sale), but a player sees that text only in passing, on the reveal and the aftermath.
+- **The blind read of the game's text** (2026-12-08, `docs/reports/narrative/2026-12-08-narrative-all.md` read alone by a separate agent): the Chapter 1 foes are among the strongest carriers of the story (the Brine-Widow is the hulk's rule, the Tithe-Collector names the Owed, the Lamplighter plays out the sale), but a player sees that text only in passing, on the reveal and the aftermath.
 - **The story** (`axiomancer-mechanics/content/story/story-overview.md`, The Carried Light, T 2026-11-12): ruling 4, mercy is given "in the dark, by hand"; ruling 13, a foe's approved portrait is canon for how it looks.
 
 ### What exists today
