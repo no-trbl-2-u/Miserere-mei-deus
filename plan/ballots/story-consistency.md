@@ -1,7 +1,7 @@
 # Story consistency: lines that contradict The Carried Light
 
 > Spec 177, A31 (T, `/oversight`, 2026-12-08: "Plot work to fix the contradictions").
-> A blind read of every line the player sees (`narrative-all.md`, a snapshot of `main` at
+> A blind read of every line the player sees (`docs/reports/narrative/2026-12-08-narrative-all.md`, a snapshot of `main` at
 > `dfd8ed0ae`, read alone by a separate agent) was checked against the story
 > (`axiomancer-mechanics/content/story/story-overview.md`) and the approved lines of
 > `plan/ballots/narrator-chapter1.md`. Each row below is one contradiction. This is a list,
