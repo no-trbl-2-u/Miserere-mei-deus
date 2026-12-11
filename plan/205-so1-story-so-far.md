@@ -7,7 +7,7 @@
 ### Sources
 
 - **T, 2026-12-08, on PR #1904:** "we need to plot an area in the journal called "Story" where we can show the "Story so far". It doesn't have to be every narrative, but at certain points we can have story beats and add them in little by little." And: "Don't bother with another ballot, just fill it in with our voice."
-- **The blind read of the game's text** (2026-12-08, `narrative-all.md` read alone by a separate agent): the story is all there in the scenes, quests and foes, but it is spread over 22 scenes that each play once, so a player who misses a scene or forgets one has nowhere to read the thread back.
+- **The blind read of the game's text** (2026-12-08, `docs/reports/narrative/2026-12-08-narrative-all.md` read alone by a separate agent): the story is all there in the scenes, quests and foes, but it is spread over 22 scenes that each play once, so a player who misses a scene or forgets one has nowhere to read the thread back.
 - **The story** (`axiomancer-mechanics/content/story/story-overview.md`, The Carried Light, T 2026-11-12): the rulings, the four maps' questions, and Chapter 1's 22-scene beat sheet, of which the mandatory road carries 17 and the quest chain orders the rest.
 
 ### What exists today
