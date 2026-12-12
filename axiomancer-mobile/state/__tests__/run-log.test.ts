@@ -572,7 +572,7 @@ describe('the quest', () => {
         const handle = createFixtureStore({
             id, seed: id, world: { continent: 'coastal-continent', map: 'breakwater', node: FIXTURE_NODES[node - 1] ?? FIXTURE_NODES[0] },
         });
-        handle.actions.resolveCurrentMapEvent(undefined, { kind: 'quest', questline: FIXTURE_LINE, node });
+        handle.actions.resolveCurrentMapEvent(undefined, { kind: 'quest', questline: FIXTURE_LINE, node, description: 'A line.', lockedLine: 'Not yet.' });
         return handle;
     };
 
@@ -600,7 +600,7 @@ describe('the quest', () => {
             const { store, actions } = fixtureOpen('sm1d-quest-turn-in', 2);
             acceptFixtureStep(store, 1);
             fillFixtureStep(store, 1);
-            actions.resolveCurrentMapEvent(undefined, { kind: 'quest', questline: FIXTURE_LINE, node: 2 });
+            actions.resolveCurrentMapEvent(undefined, { kind: 'quest', questline: FIXTURE_LINE, node: 2, description: 'A line.', lockedLine: 'Not yet.' });
             expect(actions.turnInQuestStep()).toBe(true);
             actions.resetRun({ keepCharacter: true });
             await landed();

@@ -31,7 +31,7 @@ import {
 import type { AppStoreState } from '@/state/store';
 import { rewardCardVMs, type CombatCardVM } from './combat-encounter.engine';
 import { equipmentEffectLine } from './equipment-effect-line';
-import { VILLAGE_HOST_LINE, villageRestEffect } from './village.copy';
+import { villageRestEffect } from './village.copy';
 
 export interface VillageMerchantVM {
     name: string;
@@ -278,12 +278,8 @@ export function selectVillageVM(
     return {
         active: true,
         villageName: event.villageName,
-        hostLine: event.description && event.description.length > 0 ? event.description : VILLAGE_HOST_LINE,
-        body: event.description && event.description.length > 0
-            ? event.description
-            : 'Roofs and smoke and the particular noise of people who all know ' +
-              'each other. Shillings are welcome. Strangers are tolerated, provided ' +
-              'they become customers promptly.',
+        hostLine: event.description,
+        body: event.description,
         merchants,
         currency,
         health: player?.health ?? 0,

@@ -16,7 +16,7 @@ import { EMPTY_QUEST_SLICE } from '@/state/store';
 const LINE = BREAKWATER_CHAPTER_QUESTLINE;
 const slice = (node: number) => ({
     ...EMPTY_QUEST_SLICE,
-    open: { questline: BREAKWATER_CHAPTER_QUESTLINE_ID, node },
+    open: { questline: BREAKWATER_CHAPTER_QUESTLINE_ID, node, description: 'A line.' },
 });
 const step = (n: number) => LINE.steps[n - 1]!;
 const accept = (log: QuestLog, n: number) => startQuest(log, stepQuest(LINE, step(n)));
