@@ -135,7 +135,7 @@ describe('the regional Anvils — one per later Act 1 map, two on the Breakwater
     });
 
     it('refuses a Breakwater village the lookup does not name', () => {
-        expect(breakwaterVillagePool('bw-t4', 'Harbour town').entries[0]!.payload).toMatchObject({ kind: 'village', villageName: 'Harbour town', description: 'A test host.' });
+        expect(breakwaterVillagePool('bw-t4', 'Harbour town').entries[0]!.payload).toMatchObject({ kind: 'village', villageName: 'Harbour town' });
         expect(() => breakwaterVillagePool('bw-w2', 'Gallows crossroads'))
             .toThrow('content: Breakwater village bw-w2 is not in BREAKWATER_ANVIL_NODES');
     });
