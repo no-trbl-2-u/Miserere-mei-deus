@@ -288,7 +288,7 @@ describe('createFixtureGameStore (src/test-utils/fixture-store.ts)', () => {
         createFixtureGameStore({
             id: 'other-quest', seed: 3,
             world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-w2' },
-            stagedEvent: { kind: 'quest', questline: 'some-other-line', node: 1 },
+            stagedEvent: { kind: 'quest', questline: 'some-other-line', node: 1, description: 'A line.', lockedLine: 'Not yet.' },
         });
         expect(getQuestline('fixture-questline')).toBeUndefined();
         expect(getQuestline('some-other-line')).toBeUndefined();
@@ -301,7 +301,7 @@ describe('createFixtureGameStore (src/test-utils/fixture-store.ts)', () => {
         const { state } = createFixtureGameStore('apprentice-staged-quest');
         expect(getQuestline('fixture-questline')?.steps).toHaveLength(2);
         const result = resolveMapEvent(state, () => 0, f.stagedEvent);
-        expect(result.event).toMatchObject({ kind: 'quest', questline: 'fixture-questline', node: 1, stage: 'offer' });
+        expect(result.event).toMatchObject({ kind: 'quest', questline: 'fixture-questline', node: 1, description: 'A line.', lockedLine: 'Not yet.', stage: 'offer' });
         expect(result.state.world.currentMap.consumedNodes).not.toContain(f.world?.node);
     });
 });

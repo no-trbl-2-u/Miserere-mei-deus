@@ -37,7 +37,7 @@ const FIXTURE_VARIANT = {
 
 const PAYLOAD: VillagePayload = {
     kind: 'village',
-    villageName: 'Smithy',
+    villageName: 'Smithy', description: 'A test host.',
     anvil: { variants: [FIXTURE_VARIANT] },
 };
 
@@ -48,13 +48,13 @@ describe("MapEvents 'village' kind, the Anvil counter", () => {
         expect(result.state).toBe(state);
         expect(result.event).toMatchObject({
             kind: 'village',
-            villageName: 'Smithy',
+            villageName: 'Smithy', description: 'A test host.',
             anvil: { variants: [FIXTURE_VARIANT] },
         });
     });
 
     it('a village without a smith carries no anvil counter', () => {
-        const result = resolveVillage(createNewGameState(), { kind: 'village', villageName: 'Hamlet' });
+        const result = resolveVillage(createNewGameState(), { kind: 'village', villageName: 'Hamlet', description: 'A test host.' });
         expect(result.event).toMatchObject({ kind: 'village' });
         expect((result.event as { anvil?: unknown }).anvil).toBeUndefined();
     });
@@ -69,7 +69,7 @@ describe("MapEvents 'village' kind, the Anvil counter", () => {
         const state = createNewGameState();
         const bad: VillagePayload = {
             kind: 'village',
-            villageName: 'Smithy',
+            villageName: 'Smithy', description: 'A test host.',
             anvil: {
                 variants: [{
                     id: 'bad-variant',
@@ -135,7 +135,7 @@ describe('the regional Anvils — one per later Act 1 map, two on the Breakwater
     });
 
     it('refuses a Breakwater village the lookup does not name', () => {
-        expect(breakwaterVillagePool('bw-t4', 'Harbour town').entries[0]!.payload).toMatchObject({ kind: 'village', villageName: 'Harbour town' });
+        expect(breakwaterVillagePool('bw-t4', 'Harbour town').entries[0]!.payload).toMatchObject({ kind: 'village', villageName: 'Harbour town', description: 'A test host.' });
         expect(() => breakwaterVillagePool('bw-w2', 'Gallows crossroads'))
             .toThrow('content: Breakwater village bw-w2 is not in BREAKWATER_ANVIL_NODES');
     });
@@ -182,7 +182,7 @@ describe('the regional Anvils — one per later Act 1 map, two on the Breakwater
 
 describe("MapEvents 'village' kind, the rest and card-shop counters (NK1c)", () => {
     it('a village that lets a bed resolves its rest counter at the tuned price', () => {
-        const result = resolveVillage(createNewGameState(), { kind: 'village', villageName: 'Inn', rest: true });
+        const result = resolveVillage(createNewGameState(), { kind: 'village', villageName: 'Inn', description: 'A test host.', rest: true });
         if (result.event.kind !== 'village') throw new Error('not a village');
         expect(result.event.rest).toEqual({ price: VILLAGE_TUNING.restPrice });
         expect(result.event.cardShop).toBeUndefined();
@@ -201,7 +201,7 @@ describe("MapEvents 'village' kind, the rest and card-shop counters (NK1c)", () 
     });
 
     it('the village carries no item wares any more (A11)', () => {
-        const result = resolveVillage(createNewGameState(), { kind: 'village', villageName: 'V', rest: true, cardShop: true });
+        const result = resolveVillage(createNewGameState(), { kind: 'village', villageName: 'V', description: 'A test host.', rest: true, cardShop: true });
         expect(Object.keys(result.event)).not.toContain('shop');
     });
 

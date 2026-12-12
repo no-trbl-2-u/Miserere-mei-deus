@@ -82,14 +82,14 @@ function fight(
     });
 }
 
-const QUEST_NODE_1: QuestPayload = { kind: 'quest', questline: 'fixture-line', node: 1 };
+const QUEST_NODE_1: QuestPayload = { kind: 'quest', questline: 'fixture-line', node: 1, description: 'A line.', lockedLine: 'Not yet.' };
 
 describe('A1: the quest map-event kind', () => {
     it('resolves a staged quest payload to the offer at node 1 and consumes nothing', () => {
         const state = createNewGameState({ startMap: 'breakwater' });
         const nodeId = state.world.currentMap.currentNode;
         const { state: after, event } = resolveMapEvent(state, () => 0.5, QUEST_NODE_1);
-        expect(event).toMatchObject({ kind: 'quest', questline: 'fixture-line', node: 1, stage: 'offer' });
+        expect(event).toMatchObject({ kind: 'quest', questline: 'fixture-line', node: 1, description: 'A line.', lockedLine: 'Not yet.', stage: 'offer' });
         expect(after.world.currentMap.consumedNodes).not.toContain(nodeId);
         expect(after.player).toBe(state.player);
         expect(after.quests).toBe(state.quests);
