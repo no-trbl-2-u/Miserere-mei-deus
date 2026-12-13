@@ -121,6 +121,12 @@ describe('selectCombatLogHistory — carries every line selectCombatLogLines alr
         expect(line.text).toContain('THE GREEN JELLY');
         expect(line.text).toContain('She rises anew.');
     });
+
+    it('a stage-entered line with no text is the bare banner, no trailing text', () => {
+        const events: CombatEvent[] = [{ kind: 'stage-entered', enemyId: 'e', name: 'The Green Jelly' } as CombatEvent];
+        const [line] = selectCombatLogHistory(stateWith(events));
+        expect(line.text).toBe('‡ THE GREEN JELLY ‡');
+    });
 });
 
 describe('selectCombatLogHistory — a denied phase', () => {

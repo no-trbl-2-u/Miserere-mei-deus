@@ -61,7 +61,7 @@
 - detail: MED from the `pass` verdict on #1919 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1919#issuecomment-7564197912). `axiomancer-mechanics/src/Game/foes-ledger.ts:26`: [control] `seedFoes` reads only `journalEntry.id`, so an old save with `codex-green-jelly` in `unlockedEntries` now seeds the Jelly as felled, not spared, and nothing migrates it. The PR body states this as intended (177.31), so it is a known cost, not a defect.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `combat-log-history.engine.test.ts:118`: The presenter's new no-line banner branch (`e.text ?` in `combat-encounter.engine.ts`) has no test. (PR #1919 review, 2026-12-09)
+### [x] [tests] `combat-log-history.engine.test.ts:118`: The presenter's new no-line banner branch (`e.text ?` in `combat-encounter.engine.ts`) has no test. (PR #1919 review, 2026-12-09)
 - category: tests
 - impact: 5
 - ease: 5
