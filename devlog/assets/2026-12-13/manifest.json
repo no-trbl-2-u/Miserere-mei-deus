@@ -1,0 +1,28 @@
+{
+  "generated_by": "scripts/devlog-shots.mjs",
+  "date": "2026-12-13",
+  "since": "b4a381741be4c2bfb243bef42c51add3b5170246",
+  "sinceDate": "2026-12-07",
+  "shots": [
+    {
+      "screen": "foe-entry",
+      "before": false,
+      "ratio": null
+    },
+    {
+      "screen": "foes",
+      "before": false,
+      "ratio": null
+    },
+    {
+      "screen": "memoir",
+      "before": true,
+      "ratio": 0.1643213027099283
+    },
+    {
+      "screen": "story",
+      "before": false,
+      "ratio": null
+    }
+  ]
+}
