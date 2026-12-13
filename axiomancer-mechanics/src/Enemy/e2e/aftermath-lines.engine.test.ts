@@ -15,6 +15,9 @@
 import { describe, it, expect } from 'vitest';
 import { EnemyLibrary } from '../enemy.library';
 import { createGameStore } from '../../Game/store';
+import { initializeCombatEncounter, processBetweenPhases } from '../../Combat/combat.engine';
+import { Player } from '../../Character/characters.mock';
+import { deepClone } from '../../Utils';
 import { nullAdapter } from '../../Game/persistence/null.adapter';
 import {
     // A spare story: its flag; its older journal and final lines were removed (177.31).
@@ -45,6 +48,19 @@ describe('per-foe aftermath narrative lines (art-driven roster)', () => {
         }
         expect(GreenJelly.description).toMatch(/jelly/i);
         expect(DeathBeholder.description).toMatch(/^An eye that outlived its seeing/);
+    });
+
+    it('a stage with no text still enters: processBetweenPhases emits stage-entered with an empty line, not undefined', () => {
+        const foe = {
+            ...deepClone(FloatEye),
+            phases: undefined,
+            stages: [{ at: { round: 1 }, name: 'THE QUIET TURN' }],
+        };
+        const start = initializeCombatEncounter(deepClone(Player), foe, [], 5);
+        const entered = processBetweenPhases(start).events.filter(e => e.kind === 'stage-entered');
+        expect(entered).toEqual([
+            { kind: 'stage-entered', enemyId: foe.id, name: 'THE QUIET TURN', text: '' },
+        ]);
     });
 
     it('all authored enemies carry finalBlowLines + causeLines shape', () => {
