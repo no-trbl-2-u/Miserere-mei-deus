@@ -45,6 +45,27 @@ test('pr-autofix fires on every verify-* workflow', () => {
   }
 })
 
+test('pr-autofix also fires on a failed pr-review run, gated on the verify-gate job', async () => {
+  assert.match(autofix, /workflows: \[[^\]]*\bpr-review\b/)
+  assert.match(autofix, /node scripts\/pr-autofix-gate\.mjs --run "\$RUN_ID"/)
+  assert.match(autofix, /if: steps\.run\.outputs\.fixable == 'true'/, 'the PR check waits on the run verdict')
+  const gate = read('scripts/pr-autofix-gate.mjs')
+  assert.match(gate, /actions\/runs\/\$\{id\}\/jobs/)
+  assert.match(gate, /GATE_JOB = 'verify-gate'/)
+  const { decide } = await import('./pr-autofix-gate.mjs')
+  assert.equal(decide({ workflow: 'pr-review', jobs: [{ name: 'verify-gate', conclusion: 'failure' }] }).fix, true)
+  assert.equal(decide({ workflow: 'pr-review', jobs: [{ name: 'verify-gate', conclusion: 'success' }, { name: 'review', conclusion: 'failure' }] }).fix, false)
+  assert.equal(decide({ workflow: 'pr-review', jobs: [] }).fix, false)
+  assert.equal(decide({ workflow: 'verify-mobile', jobs: [] }).fix, true)
+})
+
+test('fix-ci names the two fixable verify-gate reds and the re-run after a body edit', () => {
+  const s = read('skills/fix-ci.md')
+  assert.match(s, /Retro: clean/)
+  assert.match(s, /guard-test: /)
+  assert.match(s, /rerun-failed-jobs/)
+})
+
 test('pr-autofix only acts on red, non-main, same-repo pull_request runs', () => {
   assert.match(autofix, /workflow_run\.conclusion == 'failure'/)
   assert.match(autofix, /workflow_run\.head_branch != 'main'/)

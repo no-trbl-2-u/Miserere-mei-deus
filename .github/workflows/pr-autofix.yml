@@ -12,13 +12,17 @@ name: pr-autofix
 # Cost: GitHub-hosted runners are free for this public repo. The paid part
 # is Claude usage: one Haiku run per red check, at most two per PR.
 #
+# A failed `pr-review` run counts too (phase LJ1b): `verify-gate` is a job of
+# it, so the gate step asks `scripts/pr-autofix-gate.mjs` whether that job
+# itself failed (a review not-pass or a merge hold is not a fix).
+#
 # `scripts/loop-pr.test.mjs` pins the label filter, the `head_branch !=
 # 'main'` guard, the same-repo guard, the two-attempt cap and the per-PR
 # job-level concurrency group.
 
 on:
   workflow_run:
-    workflows: [verify-mechanics, verify-mobile, verify-prose, verify-drift]
+    workflows: [verify-mechanics, verify-mobile, verify-prose, verify-drift, pr-review]
     types: [completed]
   workflow_dispatch:
     inputs:
@@ -62,8 +66,22 @@ jobs:
       BRANCH: ${{ github.event_name == 'workflow_dispatch' && inputs.branch || github.event.workflow_run.head_branch }}
       RUN_ID: ${{ github.event_name == 'workflow_dispatch' && inputs.run_id || github.event.workflow_run.id }}
     steps:
+      # The default branch, never the PR head: the script below runs with the
+      # token this job holds.
+      - uses: actions/checkout@v4
+        with:
+          sparse-checkout: scripts
+      - name: Check the run (a pr-review run needs a failed verify-gate job)
+        id: run
+        shell: bash
+        run: |
+          set -euo pipefail
+          verdict=$(node scripts/pr-autofix-gate.mjs --run "$RUN_ID" --repo "$GH_REPO")
+          echo "$verdict"
+          if [ "$verdict" = "fix" ]; then echo "fixable=true" >> "$GITHUB_OUTPUT"; else echo "fixable=false" >> "$GITHUB_OUTPUT"; fi
       - name: Check the PR (label, same repo, attempts)
         id: check
+        if: steps.run.outputs.fixable == 'true'
         shell: bash
         run: |
           set -euo pipefail
