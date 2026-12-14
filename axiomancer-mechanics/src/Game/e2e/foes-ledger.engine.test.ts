@@ -57,6 +57,14 @@ describe('FL1a: an old save', () => {
         expect(t['coralback']).toBeUndefined();
     });
 
+    it("an old save's `codex-green-jelly` entry seeds no spared tally for the Jelly (no migration; known cost of 177.31)", () => {
+        const s = old();
+        const t = foeTallies({ ...s, codex: { ...s.codex, unlockedEntries: ['codex-green-jelly'], defeatedEnemies: [] } });
+        expect(t['green-jelly']).toBeUndefined();
+        const felled = foeTallies({ ...s, codex: { ...s.codex, unlockedEntries: ['codex-green-jelly'], defeatedEnemies: ['green-jelly' as const] } });
+        expect(felled['green-jelly']).toEqual({ met: 1, spared: 0, felled: 1 });
+    });
+
     it('loads with the seed written, and loading twice changes nothing', () => {
         const loaded = seedFoesLedger(migrate(old(), GAME_STATE_VERSION));
         expect(loaded.codex.foes?.['float-eye']).toEqual({ met: 1, spared: 0, felled: 1 });
