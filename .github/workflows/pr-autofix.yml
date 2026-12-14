@@ -14,7 +14,9 @@ name: pr-autofix
 #
 # A failed `pr-review` run counts too (phase LJ1b): `verify-gate` is a job of
 # it, so the gate step asks `scripts/pr-autofix-gate.mjs` whether that job
-# itself failed (a review not-pass or a merge hold is not a fix).
+# itself failed on a step other than the verify-* wait (that red is a
+# verify-* run's, which fires this workflow on its own; a review not-pass or a merge hold is not a fix).
+# `actions: write` lets the Retro fix re-run the failed gate job.
 #
 # `scripts/loop-pr.test.mjs` pins the label filter, the `head_branch !=
 # 'main'` guard, the same-repo guard, the two-attempt cap and the per-PR
@@ -39,7 +41,7 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
-  actions: read
+  actions: write
   id-token: write
 
 jobs:

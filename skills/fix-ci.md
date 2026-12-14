@@ -134,8 +134,11 @@ cap then stops the PR):
   body (`gh pr view <n> --json body --jq .body > body.md`, edit,
   `gh api -X PATCH repos/<repo>/pulls/<n> -F body=@body.md`). A body
   edit starts no run, so re-run the gate yourself:
-  `gh api -X POST repos/<repo>/actions/runs/<run-id>/rerun-failed-jobs`.
-  No commit.
+  `gh api -X POST repos/<repo>/actions/runs/<id>/rerun-failed-jobs`,
+  where `<id>` is the latest `pr-review` run for the PR's current head
+  sha, not necessarily `<run-id>` (find it with `gh api
+  'repos/<repo>/actions/runs?head_sha=<sha>&event=pull_request'`,
+  filtered to name `pr-review`). No commit.
 - **Guard test:** `scripts/pr-review.mjs parent-tests` says
   "<test>: passes on the base, so it could not fail on this change"
   and asks for a `// guard-test: <reason>` comment. If the test should
