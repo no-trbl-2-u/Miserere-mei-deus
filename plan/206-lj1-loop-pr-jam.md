@@ -39,7 +39,6 @@
 
 ## Acceptance
 
-- **A1** `loop-land.mjs open` with a body that has no `Retro:` line, on a branch that closes no chunk, exits 64 naming the missing line and opens nothing; with `Retro: clean`, or on a branch that adds a chunk close carrying `retro:`, it opens the PR. A test drives both through `decideRetro` with a stubbed `gh`.
 - **A2** `pr-autofix.yml` fires `/fix-ci` on a failed `pr-review` run whose `verify-gate` job failed on a same-repo `loop:pr` PR, under the existing two-try cap and stuck label; `scripts/loop-pr.test.mjs` pins the trigger and its guards. `skills/fix-ci.md` §3.5 names the two fixable reds (Retro line, guard-test) and the re-run after a body edit.
 - **A3** `node scripts/loop-land.mjs rows` prints each open `loop:pr` PR with the AUDIT and CRITIQUE headings its diff ticks; `skills/iterate.md`'s pick skips those rows. A test feeds it a diff that ticks one row and one that ticks none.
 
@@ -49,11 +48,8 @@
 
 ## Chunks
 
-Measure: 3 open · 0 closed · next A4
+Measure: 2 open · 1 closed · next A4
 
-- [ ] **206.1** A loop PR opens only with a body the Retro gate passes · S · closes A1 · needs — · alias: LJ1a
-  - `scripts/loop-land.mjs` (`open` imports `decideRetro` from `scripts/pr-retro.mjs`; `closesChunk` reads the branch's pending files), `scripts/loop-land.test.mjs` or `scripts/loop-pr.test.mjs`, `skills/iterate.lanes.md` Step 6, `skills/critique.md`, `skills/digest.md` (the line is required, said as prose, not a bash comment).
-  - Measure: the tests pass; `loop-land.mjs open` on a scratch branch with a Retro-less body exits 64 before any push.
 - [ ] **206.2** A red verify-gate on a loop PR gets the two-try fix · M · closes A2 · needs — · alias: LJ1b
   - `.github/workflows/pr-autofix.yml` (a `workflow_run` on `pr-review`, gated on the `verify-gate` job's conclusion read with `gh api .../runs/<id>/jobs`), `skills/fix-ci.md` §3.5, `scripts/loop-pr.test.mjs`.
   - Measure: the test pins the trigger, the same-repo and `loop:pr` guards and the cap; a dry run of the gate step on #1936's run (49288502953) says "fix".

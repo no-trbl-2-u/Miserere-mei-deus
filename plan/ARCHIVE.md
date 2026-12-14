@@ -853,3 +853,4 @@
 - 2026-12-09 · 177.30 (alias: NV2d) · Story-consistency list and its test; labyrinth recorded · 42add5be..43047926 (#1913)
 - 2026-12-09 · 177.31 (alias: NV2e) · Green Jelly and Death Beholder older lore removed · b9a4cbc9..8156be2a (#1919)
 - 2026-12-09 · 177.32 (alias: NV2f) · Breakwater blurbs, bridge, smiths and Ann agree with the story · fe8a722a..b71c76f9 (#1920)
+- 2026-12-14 · 206.1 (alias: LJ1a) · loop-land open refuses a body the Retro gate fails · 07b5ae90..718294c7 (#1940)

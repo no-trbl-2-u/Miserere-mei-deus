@@ -52,7 +52,6 @@ needs are done):
 - **177.22** · NV1v: no `[content]` fallback can reach a Chapter 1 screen (T, `/plot asap`, 2026-12-05)
 
 
-- **206.1** · LJ1a: a loop PR opens only with a body the Retro gate passes (T, `/plot asap`, 2026-12-14)
 - **206.2** · LJ1b: a red verify-gate on a loop PR gets the two-try fix (T, `/plot asap`, 2026-12-14)
 - **206.3** · LJ1c: /iterate skips a row an open loop PR already fixes (T, `/plot asap`, 2026-12-14)
 
@@ -118,7 +117,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
 | 204 | The Foes ledger: every foe met, its description and its story | [204-fl1-foes-ledger.md](204-fl1-foes-ledger.md) | planned | 1 left |
 | 205 | The story so far: a Story page in the journal | [205-so1-story-so-far.md](205-so1-story-so-far.md) | planned | 1 left |
-| 206 | A red verify-gate heals itself, and /iterate never doubles a PR | [206-lj1-loop-pr-jam.md](206-lj1-loop-pr-jam.md) | planned (**Asap**: LJ1a, LJ1b, LJ1c) | 3 left |
+| 206 | A red verify-gate heals itself, and /iterate never doubles a PR | [206-lj1-loop-pr-jam.md](206-lj1-loop-pr-jam.md) | planned (**Asap**: LJ1a, LJ1b, LJ1c) | 2 left |
 
 ## How the loop reads this folder
 
