@@ -191,7 +191,9 @@ There is no PR cap (T, 2026-12-07): never stop for open PRs.
 
 ### Step 2 — Pick the work
 
-Top scored, skipping any finding an open `loop:pr` PR's title
+Run `node scripts/loop-land.mjs rows` once first; it lists the AUDIT
+and CRITIQUE rows an open `loop:pr` PR's diff already ticks, and the pick
+skips each. Top scored, also skipping any finding an open `loop:pr` PR's title
 names (`skills/march.md` §3 "Claims"). Before shipping on a finding a
 sub-agent reported, read the whole AUDIT row and the live code: the
 gap may already be closed (lesson `verify-gap-claims`). If `/iterate audit`, stop

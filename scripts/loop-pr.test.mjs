@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url'
 
 import { parseCloseTrailers } from './loop-issue.mjs'
 import * as landModule from './loop-land.mjs'
-import { branchFor, inFlight, labelsFor, land, openLoopPrs } from './loop-land.mjs'
+import { branchFor, inFlight, labelsFor, land, openLoopPrs, tickedRows } from './loop-land.mjs'
 import { hasMarker, isUnionPath, keepCount, MERGE_DRIVERS, registerMergeDrivers, unionMerge } from './pr-resolve.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -1447,4 +1447,14 @@ test('heartbeat watches march and night with no model, and the loop workflows li
   for (const f of ['march.yml', 'night.yml', 'heartbeat.yml', '_claude-skill.yml', 'ship-a-chunk.yml', 'plan-a-spec.yml']) {
     assert.deepEqual(lintWorkflow(`${WF}/${f}`, loopWf(f)), [], f)
   }
+})
+
+test('tickedRows names the AUDIT or CRITIQUE rows a diff ticks, and none otherwise (LJ1c)', () => {
+  const audit = { filename: 'plan/AUDIT.md', patch: '@@ -1,3 +1,3 @@\n-### [ ] [4.0] the thing (PR #1919 review)\n+### [x] [4.0] the thing (PR #1919 review) (shipped on 2026-12-09)\n - detail' }
+  assert.deepEqual(tickedRows([audit]), [{ file: 'plan/AUDIT.md', heading: '[4.0] the thing (PR #1919 review)' }])
+  const crit = { filename: 'plan/CRITIQUE.md', patch: '-### [ ] a note\n+### [x] a note' }
+  assert.deepEqual(tickedRows([crit]), [{ file: 'plan/CRITIQUE.md', heading: 'a note' }])
+  const detailOnly = { filename: 'plan/AUDIT.md', patch: '-- impact: 3\n+- impact: 5\n+### [ ] new row' }
+  const other = { filename: 'plan/README.md', patch: '-### [ ] x\n+### [x] x' }
+  assert.deepEqual(tickedRows([detailOnly, other, { filename: 'plan/AUDIT.md' }]), [])
 })

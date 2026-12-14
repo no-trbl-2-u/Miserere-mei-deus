@@ -14,6 +14,7 @@
 //     [--chunk 133.5]
 //   node scripts/loop-land.mjs count       # the open loop:pr PRs (a report; never stops anything)
 //   node scripts/loop-land.mjs inflight <verb>   # exit 0 when a PR is open on loop/<verb>-*
+//   node scripts/loop-land.mjs rows [--json] [--pr <n>]...   # the AUDIT/CRITIQUE rows open loop:pr PRs tick
 //
 // `open` refuses (exit 64) unless HEAD is on the branch the verb and slug name, or when the body would fail the Retro
 // gate (`pr-retro.mjs`'s `decideRetro`: a branch that closes no chunk needs a `Retro:` line; the verb says its value,
@@ -72,6 +73,29 @@ export function inFlight(prs, verb) {
 }
 
 /** Whether T merges this PR rather than the merge job. */
+const ROW_FILES = Object.freeze(['plan/AUDIT.md', 'plan/CRITIQUE.md'])
+
+/**
+ * The headings an open PR's diff ticks (spec 206, LJ1c): for `plan/AUDIT.md` and `plan/CRITIQUE.md`, a removed
+ * `### [ ] <text>` line paired with an added `### [x] <text>...` line (the added one may append a suffix).
+ * `files` is the `pulls/<n>/files` payload: `[{ filename, patch }]`. Returns `[{ file, heading }]`, `heading`
+ * being the removed line's text after `### [ ] `.
+ */
+export function tickedRows(files) {
+  const out = []
+  for (const f of files ?? []) {
+    if (!ROW_FILES.includes(f.filename) || typeof f.patch !== 'string') continue
+    const lines = f.patch.split('\n')
+    const added = lines.filter((l) => l.startsWith('+### [x] ')).map((l) => l.slice('+### [x] '.length))
+    for (const l of lines) {
+      if (!l.startsWith('-### [ ] ')) continue
+      const heading = l.slice('-### [ ] '.length)
+      if (added.some((a) => a.startsWith(heading))) out.push({ file: f.filename, heading })
+    }
+  }
+  return out
+}
+
 export const waitsForT = (labels) => labels.some((l) => T_MERGES.includes(l))
 
 const safe = (fn, fallback) => {
@@ -158,6 +182,23 @@ function cli() {
     console.log(`${n.length} open loop:pr PR(s)${n.length ? `: ${n.map((x) => `#${x}`).join(', ')}` : ''}; there is no cap`)
     return
   }
+  if (mode === 'rows') {
+    try {
+      const json = rest.includes('--json')
+      const picked = []
+      for (let i = 0; i < rest.length; i++) if (rest[i] === '--pr') picked.push(Number(rest[++i]))
+      const api = (p) => JSON.parse(gh(['api', p]) || '[]')
+      const nums = picked.length ? picked : api('repos/{owner}/{repo}/pulls?state=open&per_page=100').filter((p) => (p.labels ?? []).some((l) => l.name === 'loop:pr')).map((p) => p.number)
+      const rows = []
+      for (const n of nums) for (const r of tickedRows(api(`repos/{owner}/{repo}/pulls/${n}/files?per_page=100`))) rows.push({ pr: n, ...r })
+      if (json) console.log(JSON.stringify(rows))
+      else for (const r of rows) console.log(`#${r.pr}\t${r.file}\t${r.heading}`)
+    } catch (err) {
+      console.error(String(err?.message ?? err))
+      process.exitCode = 64
+    }
+    return
+  }
   if (mode === 'inflight') {
     try {
       const yes = inFlight(JSON.parse(gh(['pr', 'list', '--state', 'open', '--json', 'number,headRefName', '--limit', '100']) || '[]'), rest[0])
@@ -170,7 +211,7 @@ function cli() {
     return
   }
   if (mode !== 'open') {
-    console.error('usage: loop-land.mjs open --verb <v> --slug <s> --size S|M|L --area <a> [--area <a>] [--review <r>] --title <t> --body-file <f> [--chunk <id>] | count | inflight <verb>')
+    console.error('usage: loop-land.mjs open --verb <v> --slug <s> --size S|M|L --area <a> [--area <a>] [--review <r>] --title <t> --body-file <f> [--chunk <id>] | count | inflight <verb> | rows [--json]')
     process.exitCode = 64
     return
   }
