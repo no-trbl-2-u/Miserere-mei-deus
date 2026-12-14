@@ -583,7 +583,7 @@ function landRepo() {
   g(work, 'push', '-q', '-u', 'origin', 'main')
   g(work, 'switch', '-q', '-c', 'loop/next-07.1')
   fs.mkdirSync(path.join(work, 'plan/pending'), { recursive: true })
-  fs.writeFileSync(path.join(work, 'plan/pending/07.1.md'), '---\nclose: 07.1\ndate: 2026-11-01\nsays: Search works\n---\n')
+  fs.writeFileSync(path.join(work, 'plan/pending/07.1.md'), '---\nclose: 07.1\ndate: 2026-12-14\nsays: Search works\nretro: clean\n---\n')
   g(work, 'add', '-A')
   g(work, 'commit', '-q', '-m', 'plan: close 07.1')
   return { dir, work, g }
@@ -636,6 +636,35 @@ test('land: there is no PR cap: any number of open loop:pr PRs never stops an op
     const r = land(LAND, { git: (a) => g(work, ...a), gh })
     assert.equal(r.state, 'opened', 'a PR opens with twelve already open')
     assert.ok(calls.some((c) => c[1] === 'create'))
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('land: a body with no Retro: line on a branch that closes no chunk is refused before any push; Retro: clean opens (spec 206, A1)', () => {
+  const { dir, work, g } = landRepo()
+  try {
+    g(work, 'rm', '-q', '-f', 'plan/pending/07.1.md')
+    fs.writeFileSync(path.join(work, 'b.txt'), 'b\n')
+    g(work, 'add', '-A')
+    g(work, 'commit', '-q', '-m', 'iterate: a fix')
+    const { gh, calls } = fakeGh()
+    const io = (body) => ({ git: (a) => g(work, ...a), gh, readBody: () => body, today: '2026-12-14' })
+    assert.throws(() => land({ ...LAND, verb: 'next', chunk: undefined }, io('Fixes a row.\n')), /Retro gate.*no "Retro:" line.*nothing was pushed/)
+    assert.equal(g(work, 'ls-remote', '--heads', 'origin', 'loop/next-07.1'), '', 'nothing was pushed')
+    assert.equal(calls.some((c) => c[1] === 'create'), false, 'no PR was opened')
+    assert.throws(() => land({ ...LAND, chunk: undefined }, io('Retro: bogus\n')), /Retro gate/)
+    assert.equal(land({ ...LAND, chunk: undefined }, io('Fixes a row.\n\nRetro: clean\n')).state, 'opened')
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('land: a branch that adds a chunk close carrying retro: opens without a body line (spec 206, A1)', () => {
+  const { dir, work, g } = landRepo()
+  try {
+    const { gh } = fakeGh()
+    assert.equal(land(LAND, { git: (a) => g(work, ...a), gh, readBody: () => 'Closes 07.1.\n', today: '2026-12-14' }).state, 'opened')
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
   }
