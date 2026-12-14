@@ -292,7 +292,8 @@ Audit block shape:
 
 Run `node scripts/loop-land.mjs rows` once first: it lists the
 AUDIT and CRITIQUE rows an open `loop:pr` PR already ticks. Skip any
-row it names (its fix is open, only unmerged). Then top scored; an I row only while `node scripts/plan/loop-rows.mjs
+row it names (its fix is open, only unmerged). If `rows` exits non-zero,
+pick as before but skip any finding an open `loop:pr` PR's title names. Then top scored; an I row only while `node scripts/plan/loop-rows.mjs
 status` prints `ship: room` (one a week). If `/iterate audit`,
 stop here.
 

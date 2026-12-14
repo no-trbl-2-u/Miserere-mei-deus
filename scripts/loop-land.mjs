@@ -72,14 +72,14 @@ export function inFlight(prs, verb) {
   return (prs ?? []).some((p) => (p.headRefName ?? '').startsWith(`loop/${verb}-`))
 }
 
-/** Whether T merges this PR rather than the merge job. */
 const ROW_FILES = Object.freeze(['plan/AUDIT.md', 'plan/CRITIQUE.md'])
 
 /**
- * The headings an open PR's diff ticks (spec 206, LJ1c): for `plan/AUDIT.md` and `plan/CRITIQUE.md`, a removed
- * `### [ ] <text>` line paired with an added `### [x] <text>...` line (the added one may append a suffix).
- * `files` is the `pulls/<n>/files` payload: `[{ filename, patch }]`. Returns `[{ file, heading }]`, `heading`
- * being the removed line's text after `### [ ] `.
+ * The headings a diff ticks (spec 206, LJ1c), for `plan/AUDIT.md` and `plan/CRITIQUE.md`. An open heading is
+ * `### [ ] X`, `### [3.6] X`, `### [LOW] X`...; ticking it adds `### [x] ` in front (and may append a suffix), so a
+ * removed `-### Y` is ticked when an added `+### [x] Z` has Z starting with Y (a leading `[ ] ` on Y dropped).
+ * `files` is the `pulls/<n>/files` payload `[{ filename, patch }]`. Returns `[{ file, heading }]`, `heading` being Y
+ * without the `[ ] ` marker. A file with no `patch` (GitHub drops a big one) is skipped here; `rowsCommand` reports it.
  */
 export function tickedRows(files) {
   const out = []
@@ -88,14 +88,55 @@ export function tickedRows(files) {
     const lines = f.patch.split('\n')
     const added = lines.filter((l) => l.startsWith('+### [x] ')).map((l) => l.slice('+### [x] '.length))
     for (const l of lines) {
-      if (!l.startsWith('-### [ ] ')) continue
-      const heading = l.slice('-### [ ] '.length)
-      if (added.some((a) => a.startsWith(heading))) out.push({ file: f.filename, heading })
+      if (!l.startsWith('-### ') || l.startsWith('-### [x]')) continue
+      const heading = l.slice('-### '.length).replace(/^\[ \] /, '')
+      if (heading && added.some((a) => a.startsWith(heading))) out.push({ file: f.filename, heading })
     }
   }
   return out
 }
 
+const getPages = (gh, p) => {
+  const all = []
+  for (let page = 1; ; page++) {
+    const got = JSON.parse(gh(['api', `${p}${p.includes('?') ? '&' : '?'}per_page=100&page=${page}`]) || '[]')
+    all.push(...got)
+    if (got.length < 100) return all
+  }
+}
+
+const ROWS_USAGE = 'usage: loop-land.mjs rows [--json] [--pr <n>]...'
+
+/** `loop-land.mjs rows`: the rows open `loop:pr` PRs (or the `--pr` ones) tick. Returns the exit code. */
+export function rowsCommand(argv, { gh, log = console.log, err = console.error }) {
+  try {
+    let json = false
+    const picked = []
+    for (let i = 0; i < argv.length; i++) {
+      if (argv[i] === '--json') json = true
+      else if (argv[i] === '--pr') {
+        const n = Number(argv[++i])
+        if (!Number.isInteger(n) || n < 1) throw new Error('--pr needs a positive PR number')
+        picked.push(n)
+      } else throw new Error(`unknown argument ${argv[i]}`)
+    }
+    const nums = picked.length ? picked : getPages(gh, 'repos/{owner}/{repo}/pulls?state=open').filter((p) => (p.labels ?? []).some((l) => l.name === 'loop:pr')).map((p) => p.number)
+    const rows = []
+    for (const n of nums) {
+      const files = getPages(gh, `repos/{owner}/{repo}/pulls/${n}/files`)
+      for (const f of files) if (ROW_FILES.includes(f.filename) && typeof f.patch !== 'string') err(`#${n} ${f.filename}: diff too large, rows unknown`)
+      for (const r of tickedRows(files)) rows.push({ pr: n, ...r })
+    }
+    if (json) log(JSON.stringify(rows))
+    else for (const r of rows) log(`#${r.pr}\t${r.file}\t${r.heading}`)
+    return 0
+  } catch (e) {
+    err(`${String(e?.message ?? e)}\n${ROWS_USAGE}`)
+    return 64
+  }
+}
+
+/** Whether T merges this PR rather than the merge job. */
 export const waitsForT = (labels) => labels.some((l) => T_MERGES.includes(l))
 
 const safe = (fn, fallback) => {
@@ -183,20 +224,7 @@ function cli() {
     return
   }
   if (mode === 'rows') {
-    try {
-      const json = rest.includes('--json')
-      const picked = []
-      for (let i = 0; i < rest.length; i++) if (rest[i] === '--pr') picked.push(Number(rest[++i]))
-      const api = (p) => JSON.parse(gh(['api', p]) || '[]')
-      const nums = picked.length ? picked : api('repos/{owner}/{repo}/pulls?state=open&per_page=100').filter((p) => (p.labels ?? []).some((l) => l.name === 'loop:pr')).map((p) => p.number)
-      const rows = []
-      for (const n of nums) for (const r of tickedRows(api(`repos/{owner}/{repo}/pulls/${n}/files?per_page=100`))) rows.push({ pr: n, ...r })
-      if (json) console.log(JSON.stringify(rows))
-      else for (const r of rows) console.log(`#${r.pr}\t${r.file}\t${r.heading}`)
-    } catch (err) {
-      console.error(String(err?.message ?? err))
-      process.exitCode = 64
-    }
+    process.exitCode = rowsCommand(rest, { gh })
     return
   }
   if (mode === 'inflight') {
