@@ -143,8 +143,8 @@ cap then stops the PR):
   "<test>: passes on the base, so it could not fail on this change"
   and asks for a `// guard-test: <reason>` comment. If the test should
   pin the change, fix it so it fails on the base. If it guards
-  behaviour that already holds, add a first-line `// guard-test:
-  <reason>` comment. Commit and push to the PR branch as in step 4;
+  behaviour that already holds, add a `// guard-test: <reason>`
+  line (the review's GUARD regex matches any line). Commit and push to the PR branch as in step 4;
   the push starts the new run.
 
 ## 3.6 `--resolve`: finish a conflicted merge

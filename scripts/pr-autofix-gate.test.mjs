@@ -7,7 +7,9 @@
 import assert from 'node:assert/strict'
 import test from 'node:test'
 
-import { decide, main } from './pr-autofix-gate.mjs'
+import fs from 'node:fs'
+
+import { WAIT_STEP, decide, main } from './pr-autofix-gate.mjs'
 
 const job = (name, conclusion) => ({ name, conclusion })
 
@@ -43,4 +45,9 @@ test('main prints exactly one verdict line', () => {
   assert.equal(main(['--run', '1', '--repo', 'o/r'], { gh: api([job('verify-gate', 'failure')]), log: (l) => out.push(l) }), 0)
   main(['--run', '1', '--repo', 'o/r'], { gh: api([job('verify-gate', 'success')]), log: (l) => out.push(l) })
   assert.deepEqual(out, ['fix', 'skip: verify-gate concluded success, not failure'])
+})
+
+test('pr-review.yml still has the wait step the skip rule names', () => {
+  const wf = fs.readFileSync(new URL('../.github/workflows/pr-review.yml', import.meta.url), 'utf8')
+  assert.ok(wf.split('\n').some((l) => l.trim().startsWith(`- name: ${WAIT_STEP}`)), 'renaming the step breaks the skip rule')
 })

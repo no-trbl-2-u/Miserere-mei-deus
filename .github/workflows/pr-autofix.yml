@@ -16,7 +16,8 @@ name: pr-autofix
 # it, so the gate step asks `scripts/pr-autofix-gate.mjs` whether that job
 # itself failed on a step other than the verify-* wait (that red is a
 # verify-* run's, which fires this workflow on its own; a review not-pass or a merge hold is not a fix).
-# `actions: write` lets the Retro fix re-run the failed gate job.
+# Only the `fix` job holds `actions: write` (the Retro fix re-runs the failed
+# gate job); the workflow-level grant stays `actions: read`.
 #
 # `scripts/loop-pr.test.mjs` pins the label filter, the `head_branch !=
 # 'main'` guard, the same-repo guard, the two-attempt cap and the per-PR
@@ -41,7 +42,7 @@ permissions:
   contents: write
   issues: write
   pull-requests: write
-  actions: write
+  actions: read
   id-token: write
 
 jobs:
@@ -57,6 +58,11 @@ jobs:
        github.event.workflow_run.head_branch != 'main' &&
        github.event.workflow_run.head_repository.full_name == github.repository)
     runs-on: ubuntu-latest
+    permissions:
+      contents: read
+      issues: write
+      pull-requests: write
+      actions: read
     outputs:
       go: ${{ steps.check.outputs.go }}
       pr: ${{ steps.check.outputs.pr }}
@@ -72,6 +78,7 @@ jobs:
       # token this job holds.
       - uses: actions/checkout@v4
         with:
+          ref: ${{ github.event.repository.default_branch }}
           sparse-checkout: scripts
       - name: Check the run (a pr-review run needs a failed verify-gate job)
         id: run
@@ -122,6 +129,12 @@ jobs:
     concurrency:
       group: pr-autofix-${{ needs.gate.outputs.pr }}
       cancel-in-progress: false
+    permissions:
+      contents: write
+      issues: write
+      pull-requests: write
+      actions: write
+      id-token: write
     uses: ./.github/workflows/_claude-skill.yml
     secrets: inherit
     with:
