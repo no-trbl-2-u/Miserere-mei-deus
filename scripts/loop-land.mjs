@@ -14,6 +14,7 @@
 //     [--chunk 133.5]
 //   node scripts/loop-land.mjs count       # the open loop:pr PRs (a report; never stops anything)
 //   node scripts/loop-land.mjs inflight <verb>   # exit 0 when a PR is open on loop/<verb>-*
+//   node scripts/loop-land.mjs rows [--json] [--pr <n>]...   # the AUDIT/CRITIQUE rows open loop:pr PRs tick
 //
 // `open` refuses (exit 64) unless HEAD is on the branch the verb and slug name, or when the body would fail the Retro
 // gate (`pr-retro.mjs`'s `decideRetro`: a branch that closes no chunk needs a `Retro:` line; the verb says its value,
@@ -69,6 +70,70 @@ export function openLoopPrs(prs) {
 export function inFlight(prs, verb) {
   if (!/^[a-z][a-z-]*$/.test(verb ?? '')) throw new Error(`land: verb "${verb}" is not a loop verb`)
   return (prs ?? []).some((p) => (p.headRefName ?? '').startsWith(`loop/${verb}-`))
+}
+
+const ROW_FILES = Object.freeze(['plan/AUDIT.md', 'plan/CRITIQUE.md'])
+
+/**
+ * The headings a diff ticks (spec 206, LJ1c), for `plan/AUDIT.md` and `plan/CRITIQUE.md`. An open heading is
+ * `### [ ] X`, `### [3.6] X`, `### [LOW] X`...; ticking it adds `### [x] ` in front (and may append a suffix), so a
+ * removed `-### Y` is ticked when an added `+### [x] Z` has Z starting with Y (a leading `[ ] ` on Y dropped).
+ * `files` is the `pulls/<n>/files` payload `[{ filename, patch }]`. Returns `[{ file, heading }]`, `heading` being Y
+ * without the `[ ] ` marker. A file with no `patch` (GitHub drops a big one) is skipped here; `rowsCommand` reports it.
+ */
+export function tickedRows(files) {
+  const out = []
+  for (const f of files ?? []) {
+    if (!ROW_FILES.includes(f.filename) || typeof f.patch !== 'string') continue
+    const lines = f.patch.split('\n')
+    const added = lines.filter((l) => l.startsWith('+### [x] ')).map((l) => l.slice('+### [x] '.length))
+    for (const l of lines) {
+      if (!l.startsWith('-### ') || l.startsWith('-### [x]')) continue
+      const heading = l.slice('-### '.length).replace(/^\[ \] /, '')
+      if (heading && added.some((a) => a.startsWith(heading))) out.push({ file: f.filename, heading })
+    }
+  }
+  return out
+}
+
+const getPages = (gh, p) => {
+  const all = []
+  for (let page = 1; ; page++) {
+    const got = JSON.parse(gh(['api', `${p}${p.includes('?') ? '&' : '?'}per_page=100&page=${page}`]) || '[]')
+    all.push(...got)
+    if (got.length < 100) return all
+  }
+}
+
+const ROWS_USAGE = 'usage: loop-land.mjs rows [--json] [--pr <n>]...'
+
+/** `loop-land.mjs rows`: the rows open `loop:pr` PRs (or the `--pr` ones) tick. Returns the exit code. */
+export function rowsCommand(argv, { gh, log = console.log, err = console.error }) {
+  try {
+    let json = false
+    const picked = []
+    for (let i = 0; i < argv.length; i++) {
+      if (argv[i] === '--json') json = true
+      else if (argv[i] === '--pr') {
+        const n = Number(argv[++i])
+        if (!Number.isInteger(n) || n < 1) throw new Error('--pr needs a positive PR number')
+        picked.push(n)
+      } else throw new Error(`unknown argument ${argv[i]}`)
+    }
+    const nums = picked.length ? picked : getPages(gh, 'repos/{owner}/{repo}/pulls?state=open').filter((p) => (p.labels ?? []).some((l) => l.name === 'loop:pr')).map((p) => p.number)
+    const rows = []
+    for (const n of nums) {
+      const files = getPages(gh, `repos/{owner}/{repo}/pulls/${n}/files`)
+      for (const f of files) if (ROW_FILES.includes(f.filename) && typeof f.patch !== 'string') err(`#${n} ${f.filename}: diff too large, rows unknown`)
+      for (const r of tickedRows(files)) rows.push({ pr: n, ...r })
+    }
+    if (json) log(JSON.stringify(rows))
+    else for (const r of rows) log(`#${r.pr}\t${r.file}\t${r.heading}`)
+    return 0
+  } catch (e) {
+    err(`${String(e?.message ?? e)}\n${ROWS_USAGE}`)
+    return 64
+  }
 }
 
 /** Whether T merges this PR rather than the merge job. */
@@ -158,6 +223,10 @@ function cli() {
     console.log(`${n.length} open loop:pr PR(s)${n.length ? `: ${n.map((x) => `#${x}`).join(', ')}` : ''}; there is no cap`)
     return
   }
+  if (mode === 'rows') {
+    process.exitCode = rowsCommand(rest, { gh })
+    return
+  }
   if (mode === 'inflight') {
     try {
       const yes = inFlight(JSON.parse(gh(['pr', 'list', '--state', 'open', '--json', 'number,headRefName', '--limit', '100']) || '[]'), rest[0])
@@ -170,7 +239,7 @@ function cli() {
     return
   }
   if (mode !== 'open') {
-    console.error('usage: loop-land.mjs open --verb <v> --slug <s> --size S|M|L --area <a> [--area <a>] [--review <r>] --title <t> --body-file <f> [--chunk <id>] | count | inflight <verb>')
+    console.error('usage: loop-land.mjs open --verb <v> --slug <s> --size S|M|L --area <a> [--area <a>] [--review <r>] --title <t> --body-file <f> [--chunk <id>] | count | inflight <verb> | rows [--json]')
     process.exitCode = 64
     return
   }

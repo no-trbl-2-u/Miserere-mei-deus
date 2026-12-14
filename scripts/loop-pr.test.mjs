@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url'
 
 import { parseCloseTrailers } from './loop-issue.mjs'
 import * as landModule from './loop-land.mjs'
-import { branchFor, inFlight, labelsFor, land, openLoopPrs } from './loop-land.mjs'
+import { branchFor, inFlight, labelsFor, land, openLoopPrs, rowsCommand, tickedRows } from './loop-land.mjs'
 import { hasMarker, isUnionPath, keepCount, MERGE_DRIVERS, registerMergeDrivers, unionMerge } from './pr-resolve.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -1476,5 +1476,81 @@ test('heartbeat watches march and night with no model, and the loop workflows li
   const { lintWorkflow } = await import('./workflow-lint.mjs')
   for (const f of ['march.yml', 'night.yml', 'heartbeat.yml', '_claude-skill.yml', 'ship-a-chunk.yml', 'plan-a-spec.yml']) {
     assert.deepEqual(lintWorkflow(`${WF}/${f}`, loopWf(f)), [], f)
+  }
+})
+
+test('tickedRows names the AUDIT or CRITIQUE rows a diff ticks, and none otherwise (LJ1c)', () => {
+  const audit = { filename: 'plan/AUDIT.md', patch: '@@ -1,3 +1,3 @@\n-### [ ] [4.0] the thing (PR #1919 review)\n+### [x] [4.0] the thing (PR #1919 review) (shipped on 2026-12-09)\n - detail' }
+  assert.deepEqual(tickedRows([audit]), [{ file: 'plan/AUDIT.md', heading: '[4.0] the thing (PR #1919 review)' }])
+  const crit = { filename: 'plan/CRITIQUE.md', patch: '-### [ ] a note\n+### [x] a note' }
+  assert.deepEqual(tickedRows([crit]), [{ file: 'plan/CRITIQUE.md', heading: 'a note' }])
+  const detailOnly = { filename: 'plan/AUDIT.md', patch: '-- impact: 3\n+- impact: 5\n+### [ ] new row' }
+  const other = { filename: 'plan/README.md', patch: '-### [ ] x\n+### [x] x' }
+  assert.deepEqual(tickedRows([detailOnly, other, { filename: 'plan/AUDIT.md' }]), [])
+})
+
+// Fixtures: trimmed hunks of real commits (66ee67f9f ticks two CRITIQUE rows, b3cacd28b ticks a scored AUDIT row).
+const CRIT_PATCH = [
+  '@@ -1059,24 +1059,6 @@',
+  '-### [LOW] exploration / desktop — the hub\'s footer line still says "tap a trodden one to walk back"',
+  '-### [LOW] /quest — THE PAY prints "+40 XP" over "+10 shillings", so two lines of one ledger use two',
+  '@@ -1408,6 +1390,24 @@',
+  '+### [x] [LOW] exploration / desktop — the hub\'s footer line still says "tap a trodden one to walk back" — RESOLVED 2026-11-30',
+  '+### [x] [LOW] /quest — THE PAY prints "+40 XP" over "+10 shillings", so two lines of one ledger use two — RESOLVED 2026-11-30',
+].join('\n')
+const AUDIT_SCORED_PATCH = [
+  '@@ -549,7 +549,7 @@',
+  '-### [1.5] `HazardBoard.tsx` file-length outlier (~815 lines)',
+  '+### [x] [1.5] `HazardBoard.tsx` file-length outlier (~815 lines) — closed 2026-12-06',
+].join('\n')
+
+test('tickedRows reads ticks in every open-heading shape (LJ1c)', () => {
+  assert.deepEqual(tickedRows([{ filename: 'plan/CRITIQUE.md', patch: CRIT_PATCH }]).map((r) => r.heading), ['[LOW] exploration / desktop — the hub\'s footer line still says "tap a trodden one to walk back"', '[LOW] /quest — THE PAY prints "+40 XP" over "+10 shillings", so two lines of one ledger use two'])
+  assert.deepEqual(tickedRows([{ filename: 'plan/AUDIT.md', patch: AUDIT_SCORED_PATCH }]), [{ file: 'plan/AUDIT.md', heading: '[1.5] `HazardBoard.tsx` file-length outlier (~815 lines)' }])
+  assert.deepEqual(tickedRows([{ filename: 'plan/AUDIT.md', patch: '-### [x] [1.5] done\n+### [x] [1.5] done again' }]), [])
+})
+
+test('tickedRows ignores a removed row with no matching tick, and a different row ticked (LJ1c)', () => {
+  assert.deepEqual(tickedRows([{ filename: 'plan/AUDIT.md', patch: '-### [ ] gone\n+### [x] something else' }]), [])
+  assert.deepEqual(tickedRows([{ filename: 'plan/AUDIT.md', patch: '-### [ ] gone' }]), [])
+})
+
+const rowsGh = (pulls, filesByPr) => (args) => {
+  const u = args[1]
+  if (u.includes('/pulls?')) return JSON.stringify(pulls)
+  const n = /pulls\/(\d+)\/files/.exec(u)[1]
+  return JSON.stringify(filesByPr[n] ?? [])
+}
+const tick = { filename: 'plan/AUDIT.md', patch: '-### [ ] row\n+### [x] row' }
+
+test('rowsCommand: open loop:pr PRs only, tab or json output, --pr overrides (LJ1c)', () => {
+  const pulls = [{ number: 1, labels: [{ name: 'loop:pr' }] }, { number: 2, labels: [{ name: 'plot' }] }, { number: 3, labels: [{ name: 'loop:pr' }] }]
+  const gh = rowsGh(pulls, { 1: [tick], 2: [tick], 3: [{ filename: 'plan/AUDIT.md', patch: '-- x\n+- y' }] })
+  const run = (argv) => {
+    const out = []
+    const err = []
+    const code = rowsCommand(argv, { gh, log: (s) => out.push(s), err: (s) => err.push(s) })
+    return { code, out, err }
+  }
+  assert.deepEqual(run([]), { code: 0, out: ['#1\tplan/AUDIT.md\trow'], err: [] })
+  assert.deepEqual(JSON.parse(run(['--json']).out[0]), [{ pr: 1, file: 'plan/AUDIT.md', heading: 'row' }])
+  assert.deepEqual(run(['--pr', '2', '--pr', '1']).out, ['#2\tplan/AUDIT.md\trow', '#1\tplan/AUDIT.md\trow'])
+  for (const bad of [['--pr'], ['--pr', 'x'], ['--pr', '0'], ['--nope']]) {
+    const r = run(bad)
+    assert.equal(r.code, 64)
+    assert.match(r.err[0], /usage: loop-land\.mjs rows/)
+  }
+  const err9 = []
+  const big = rowsCommand(['--pr', '9'], { gh: rowsGh([], { 9: [{ filename: 'plan/CRITIQUE.md' }] }), log: () => {}, err: (s) => err9.push(s) })
+  assert.equal(big, 0)
+  assert.deepEqual(err9, ['#9 plan/CRITIQUE.md: diff too large, rows unknown'])
+})
+
+test('the /iterate pick step runs loop-land rows and skips what it lists (LJ1c)', () => {
+  for (const f of ['skills/iterate.md', 'skills/iterate.lanes.md']) {
+    const text = fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\s+/g, ' ')
+    assert.match(text, /node scripts\/loop-land\.mjs rows/, f)
+    assert.match(text, /skip/i, f)
+    assert.match(text, /rows` exits non-zero/, f)
   }
 })
