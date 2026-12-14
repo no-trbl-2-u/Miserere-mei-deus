@@ -57,6 +57,15 @@ describe('FL1a: an old save', () => {
         expect(t['coralback']).toBeUndefined();
     });
 
+    it('a retired codex id seeds no spared tally: the foe reads as felled once (a known cost, 177.31)', () => {
+        const s = old();
+        const t = foeTallies({
+            ...s,
+            codex: { ...s.codex, defeatedEnemies: ['green-jelly' as const], unlockedEntries: ['codex-green-jelly'] },
+        });
+        expect(t['green-jelly']).toEqual({ met: 1, spared: 0, felled: 1 });
+    });
+
     it('loads with the seed written, and loading twice changes nothing', () => {
         const loaded = seedFoesLedger(migrate(old(), GAME_STATE_VERSION));
         expect(loaded.codex.foes?.['float-eye']).toEqual({ met: 1, spared: 0, felled: 1 });

@@ -54,14 +54,14 @@
 
 ## Pending
 
-### [ ] [process] `foes-ledger.ts:26`: `seedFoes` reads only `journalEntry.id`, so an old save with `codex-green-jelly` in… (PR #1919 review, 2026-12-09)
+### [x] [process] `foes-ledger.ts:26`: `seedFoes` reads only `journalEntry.id`, so an old save with `codex-green-jelly` in… (PR #1919 review, 2026-12-09)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1919 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1919#issuecomment-7564197912). `axiomancer-mechanics/src/Game/foes-ledger.ts:26`: [control] `seedFoes` reads only `journalEntry.id`, so an old save with `codex-green-jelly` in `unlockedEntries` now seeds the Jelly as felled, not spared, and nothing migrates it. The PR body states this as intended (177.31), so it is a known cost, not a defect.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `combat-log-history.engine.test.ts:118`: The presenter's new no-line banner branch (`e.text ?` in `combat-encounter.engine.ts`) has no test. (PR #1919 review, 2026-12-09)
+### [x] [tests] `combat-log-history.engine.test.ts:118`: The presenter's new no-line banner branch (`e.text ?` in `combat-encounter.engine.ts`) has no test. (PR #1919 review, 2026-12-09)
 - category: tests
 - impact: 5
 - ease: 5
@@ -75,7 +75,7 @@
 - detail: MED from the `pass` verdict on #1919 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1919#issuecomment-7564197912). `axiomancer-mechanics/src/Enemy/e2e/aftermath-lines.engine.test.ts:34`: [tests] Nothing runs `processBetweenPhases` on a stage with no text, so the `text ?? ''` change in `combat.engine.ts` is unpinned. The new test only asserts `stage.text` is undefined on the data.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `foes-ledger.engine.test.ts:49`: No test pins the claim that an old save's `codex-green-jelly` seeds no spared tally. (PR #1919 review, 2026-12-09)
+### [x] [tests] `foes-ledger.engine.test.ts:49`: No test pins the claim that an old save's `codex-green-jelly` seeds no spared tally. (PR #1919 review, 2026-12-09)
 - category: tests
 - impact: 5
 - ease: 5
@@ -131,14 +131,14 @@
 - detail: MED from the `pass` verdict on #1914 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1914#issuecomment-7557336837). `scripts/ballot-kit.test.mjs:432`: [tests] The shell's exclusivity `change` handler, the `slotLine` glue and the `mount()` collect and restore of liked ticks and reasons have no behavioural test; only `cardVerdictLine` and the draft round trip are covered.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [x] [finding] `index.tsx:134`: `onTouchEnd` runs `setPicked(swipeRegionIndex(...))` on every touch; a tap (dx=0) writes the stale… (PR #1909 review, 2026-12-09)
+### [x] [finding] `index.tsx:134`: `onTouchEnd` runs `setPicked(swipeRegionIndex(...))` on every touch; a tap (dx=0) writes the stale… (PR #1909 review, 2026-12-09) — closed 2026-12-13, already fixed on main: `index.tsx:136` calls `setPicked` only when `next !== index`; tap test in `foes.screen.test.tsx`
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1909 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1909#issuecomment-7555617202). `axiomancer-mobile/app/foes/index.tsx:134`: [a1:logic] `onTouchEnd` runs `setPicked(swipeRegionIndex(...))` on every touch; a tap (dx=0) writes the stale render-time `index` and can overwrite a region tab's `onPress` `setPicked(i)`, snapping the tab back. Only call `setPicked` when the result differs from `index`.
 - next: closed 2026-12-13, not reproduced: `app/foes/index.tsx:136` already guards `if (next !== index) setPicked(next)`.
 
-### [ ] [tests] `foes.screen.test.tsx:98`: No screen test renders the finished-region star (`foes-tab-<id>-finished`); only the view-model… (PR #1909 review, 2026-12-09)
+### [x] [tests] `foes.screen.test.tsx:98`: No screen test renders the finished-region star (`foes-tab-<id>-finished`); only the view-model… (PR #1909 review, 2026-12-09) — closed 2026-12-13, already pinned on main: `foes.screen.test.tsx:156` asserts the `-finished` star
 - category: tests
 - impact: 5
 - ease: 5
