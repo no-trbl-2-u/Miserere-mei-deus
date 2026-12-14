@@ -15,15 +15,20 @@
 //   node scripts/loop-land.mjs count       # the open loop:pr PRs (a report; never stops anything)
 //   node scripts/loop-land.mjs inflight <verb>   # exit 0 when a PR is open on loop/<verb>-*
 //
-// `open` refuses (exit 64) unless HEAD is on the branch the verb and slug name; pushes to an
+// `open` refuses (exit 64) unless HEAD is on the branch the verb and slug name, or when the body would fail the Retro
+// gate (`pr-retro.mjs`'s `decideRetro`: a branch that closes no chunk needs a `Retro:` line; the verb says its value,
+// this script never writes one, spec 206); pushes to an
 // open PR for that branch instead of opening a second; pushes (never forced), opens the PR, then hands the
 // claim to the PR (`claims.mjs pr <chunk> <n>`, v2's verb; an older claims module without it
 // releases the claim instead, since an open PR is the claim).
 // A `plot` PR is not opened here (`skills/plot.md` §7.1): it is not a `loop:pr` PR.
 
 import { execFileSync } from 'node:child_process'
+import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+import { closesChunk, decideRetro } from './pr-retro.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -69,20 +74,37 @@ export function inFlight(prs, verb) {
 /** Whether T merges this PR rather than the merge job. */
 export const waitsForT = (labels) => labels.some((l) => T_MERGES.includes(l))
 
+const safe = (fn, fallback) => {
+  try {
+    return fn()
+  } catch {
+    return fallback
+  }
+}
+
+/** The Retro gate's verdict for a PR about to open from `branch`: the same `decideRetro` the `verify-gate` job runs. */
+export function retroCheck({ branch, labels, title, body, base, today }, git) {
+  const files = safe(() => git(['diff', '--name-only', `origin/${base}...HEAD`]), '').split('\n').filter(Boolean)
+  const read = (f) => safe(() => git(['show', `HEAD:${f}`]), null)
+  return decideRetro({ title, labels, head: branch, body, created: today, files, closes: closesChunk(files, read), read })
+}
+
 const PR_URL = /\/pull\/(\d+)/
 
 /**
  * Open (or push to) the PR for HEAD's branch.
  * @param {{ verb: string, slug: string, size: string, areas: string[], reviews?: string[], title: string, bodyFile: string, chunk?: string, owner?: string, base?: string }} o
- * @param {{ git: (args: string[]) => string, gh: (args: string[]) => string, claims?: (args: string[]) => void, log?: (s: string) => void }} io
+ * @param {{ git: (args: string[]) => string, gh: (args: string[]) => string, claims?: (args: string[]) => void, log?: (s: string) => void, readBody?: (file: string) => string, today?: string }} io
  * @returns {{ state: 'opened' | 'pushed', branch: string, labels: string[], number?: number, }}
  */
-export function land(o, { git, gh, claims = () => {}, log = () => {} }) {
+export function land(o, { git, gh, claims = () => {}, log = () => {}, readBody = (f) => readFileSync(f, 'utf8'), today = new Date().toISOString().slice(0, 10) }) {
   const branch = branchFor(o.verb, o.slug)
   const labels = labelsFor({ size: o.size, areas: o.areas, reviews: o.reviews ?? [] })
   if (!o.title || !o.bodyFile) throw new Error('land: --title and --body-file are required')
   const head = git(['rev-parse', '--abbrev-ref', 'HEAD']).trim()
   if (head !== branch) throw new Error(`land: HEAD is on ${head}; the PR comes from ${branch} (cut it from origin/${o.base ?? 'main'} before the first edit)`)
+  const retro = retroCheck({ branch, labels, title: o.title, body: safe(() => readBody(o.bodyFile), ''), base: o.base ?? 'main', today }, git)
+  if (retro.state === 'fail') throw new Error(`land: the PR body would fail the Retro gate: ${retro.why}; add the line to ${o.bodyFile} (nothing was pushed)`)
   const open = JSON.parse(gh(['pr', 'list', '--head', branch, '--state', 'open', '--json', 'number']) || '[]')
   if (open.length) {
     git(['push', 'origin', branch])
