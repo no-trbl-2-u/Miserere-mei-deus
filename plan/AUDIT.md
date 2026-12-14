@@ -68,7 +68,7 @@
 - detail: MED from the `pass` verdict on #1919 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1919#issuecomment-7564197912). `axiomancer-mobile/state/presenters/__tests__/combat-log-history.engine.test.ts:118`: [tests] The presenter's new no-line banner branch (`e.text ?` in `combat-encounter.engine.ts`) has no test. The only `stage-entered` log test still passes non-empty text.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `aftermath-lines.engine.test.ts:34`: Nothing runs `processBetweenPhases` on a stage with no text, so the `text ?? (PR #1919 review, 2026-12-09)
+### [x] [tests] `aftermath-lines.engine.test.ts:34`: Nothing runs `processBetweenPhases` on a stage with no text, so the `text ?? (PR #1919 review, 2026-12-09)
 - category: tests
 - impact: 5
 - ease: 5

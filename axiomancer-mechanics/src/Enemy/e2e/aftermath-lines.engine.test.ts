@@ -14,6 +14,9 @@
  */
 import { describe, it, expect } from 'vitest';
 import { EnemyLibrary } from '../enemy.library';
+import { initializeCombatEncounter, processBetweenPhases } from '../../Combat/combat.engine';
+import { deepClone } from '../../Utils';
+import { Player } from '../../Character/characters.mock';
 import { createGameStore } from '../../Game/store';
 import { nullAdapter } from '../../Game/persistence/null.adapter';
 import {
@@ -45,6 +48,18 @@ describe('per-foe aftermath narrative lines (art-driven roster)', () => {
         }
         expect(GreenJelly.description).toMatch(/jelly/i);
         expect(DeathBeholder.description).toMatch(/^An eye that outlived its seeing/);
+    });
+
+    it('a stage with no text enters as a stage-entered event with empty text (the `text ?? \'\'` fallback)', () => {
+        const enemy = deepClone(DeathBeholder);
+        expect(enemy.stages?.length).toBeGreaterThan(0);
+        // Every stage fires at round 1, so the first boundary enters one.
+        enemy.stages = enemy.stages!.map(stage => ({ ...stage, at: { round: 1 } }));
+        const base = initializeCombatEncounter(deepClone(Player), enemy, undefined, 7);
+        const { events } = processBetweenPhases(base);
+        const entered = events.filter(e => e.kind === 'stage-entered');
+        expect(entered).toHaveLength(1);
+        expect(entered[0]).toMatchObject({ kind: 'stage-entered', enemyId: enemy.id, name: enemy.stages![0].name, text: '' });
     });
 
     it('all authored enemies carry finalBlowLines + causeLines shape', () => {
