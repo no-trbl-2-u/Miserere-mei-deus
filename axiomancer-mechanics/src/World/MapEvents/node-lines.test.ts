@@ -1,3 +1,4 @@
+// guard-test: main's content already authors every village and quest line; this pins that no node may drop one now the fallbacks are gone (177.22), so it passes on the parent by design
 /**
  * A23 (NV1v): no Chapter 1 screen reads a `[content]` fallback. Every village
  * and quest node in every registered pool authors its own description (a quest
