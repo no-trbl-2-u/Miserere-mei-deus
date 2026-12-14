@@ -40,7 +40,6 @@
 ## Acceptance
 
 - **A2** `pr-autofix.yml` fires `/fix-ci` on a failed `pr-review` run whose `verify-gate` job failed on a same-repo `loop:pr` PR, under the existing two-try cap and stuck label; `scripts/loop-pr.test.mjs` pins the trigger and its guards. `skills/fix-ci.md` §3.5 names the two fixable reds (Retro line, guard-test) and the re-run after a body edit.
-- **A3** `node scripts/loop-land.mjs rows` prints each open `loop:pr` PR with the AUDIT and CRITIQUE headings its diff ticks; `skills/iterate.md`'s pick skips those rows. A test feeds it a diff that ticks one row and one that ticks none.
 
 ## Open questions
 
@@ -48,11 +47,8 @@
 
 ## Chunks
 
-Measure: 2 open · 1 closed · next A4
+Measure: 1 open · 2 closed · next A4
 
 - [ ] **206.2** A red verify-gate on a loop PR gets the two-try fix · M · closes A2 · needs — · alias: LJ1b
   - `.github/workflows/pr-autofix.yml` (a `workflow_run` on `pr-review`, gated on the `verify-gate` job's conclusion read with `gh api .../runs/<id>/jobs`), `skills/fix-ci.md` §3.5, `scripts/loop-pr.test.mjs`.
   - Measure: the test pins the trigger, the same-repo and `loop:pr` guards and the cap; a dry run of the gate step on #1936's run (49288502953) says "fix".
-- [ ] **206.3** /iterate skips a row an open loop PR already fixes · S · closes A3 · needs — · alias: LJ1c
-  - `scripts/loop-land.mjs rows` (reads `pulls/<n>/files` patches for `plan/AUDIT.md` and `plan/CRITIQUE.md`, `-### [ ]` / `+### [x]` pairs), its test, and `skills/iterate.md`'s pick step.
-  - Measure: the test passes; run against the 2026-12-13 PR set, #1928 and #1936 name the same row.
