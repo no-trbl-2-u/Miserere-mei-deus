@@ -54,6 +54,27 @@
 
 ## Pending
 
+### [ ] [finding] `retro-report.mjs:59`: countPrRetros matches only a bare `^Retro:`; the gate's retroLine (scripts/pr-retro.mjs:30) also… (PR #1954 review, 2026-12-15)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1954 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1954#issuecomment-7745934722). `scripts/plan/retro-report.mjs:59`: [a1:logic][a1:seams] countPrRetros matches only a bare `^Retro:`; the gate's retroLine (scripts/pr-retro.mjs:30) also accepts bullets, bold, any case, so such PRs are counted as none
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `retro-report.test.mjs:93`: No test runs retroReport with prs set or checks describeReport's PR lines or the skipped note (PR #1954 review, 2026-12-15)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1954 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1954#issuecomment-7745934722). `scripts/plan/retro-report.test.mjs:93`: [tests] No test runs retroReport with prs set or checks describeReport's PR lines or the skipped note
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `retro-report.mjs:88`: fetchPrs (gh call, parse, null fallback) is untested and no verify-* workflow covers scripts/ (PR #1954 review, 2026-12-15)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1954 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1954#issuecomment-7745934722). `scripts/plan/retro-report.mjs:88`: [tests] fetchPrs (gh call, parse, null fallback) is untested and no verify-* workflow covers scripts/
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `loop-pr.test.mjs:1488`: The `rowsGh` fake ignores `page` and returns fewer than 100 items, so the `getPages` paging loop is… (PR #1943 review, 2026-12-14)
 - category: tests
 - impact: 5
