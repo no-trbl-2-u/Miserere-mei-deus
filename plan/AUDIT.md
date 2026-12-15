@@ -61,12 +61,12 @@
 - detail: MED from the `pass` verdict on #1943 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1943#issuecomment-7718043007). `scripts/loop-pr.test.mjs:1488`: [tests] The `rowsGh` fake ignores `page` and returns fewer than 100 items, so the `getPages` paging loop is never exercised past page 1.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `aftermath-lines.engine.test.ts:53`: The new case passes on the merge base (`parent-tests`: could-not-fail), because the `text ?? (PR #1928 review, 2026-12-14)
+### [x] [finding] `aftermath-lines.engine.test.ts:53`: The new case passes on the merge base (`parent-tests`: could-not-fail), because the `text ?? (PR #1928 review, 2026-12-14)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1928 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1928#issuecomment-7704611786). `axiomancer-mechanics/src/Enemy/e2e/aftermath-lines.engine.test.ts:53`: The new case passes on the merge base (`parent-tests`: could-not-fail), because the `text ?? ''` change in `combat.engine.ts:1886` is already on `main`. This is a regression pin, not a test of a change. I checked that it reaches the `stages` path (`phases: undefined`), passes at the head, and would fail if the `?? ''` were dropped, since `text: ''` does not equal `undefined`. No `[x]` acceptance line depends on it.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-15: verified on `main`; the case is a regression pin for the `text ?? ''` change already on `main` (the review says it fails if `?? ''` is dropped). Not a defect, no code change.
 
 ### [x] [process] `foes-ledger.ts:26`: `seedFoes` reads only `journalEntry.id`, so an old save with `codex-green-jelly` in… (PR #1919 review, 2026-12-09)
 - category: process
