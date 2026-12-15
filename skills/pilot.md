@@ -227,7 +227,7 @@ the callouts tagged for a chunk into that chunk's worker prompt
 (Step 4, item 4) and every `all` callout into every later prompt.
 The digest is the session's working memory, not a lessons log:
 durable lessons reach `plan/lessons.md` only through each worker's
-own retro (`skills/march.md` §3 "Retro"), recorded in each worker's
+own retro (the Retro (`skills/march.lanes.md`, the "Retro" note)), recorded in each worker's
 pending close as `retro:` (`skills/next/land.md`). Never write a second
 lessons file, and never copy the digest into a skill.
 

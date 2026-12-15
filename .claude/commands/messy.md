@@ -15,7 +15,8 @@ Argument handling:
 
 Small dumps (1-2 themes) you refine yourself; 3+ themes get one
 background agent per theme, one file each. Everything shared
-lands through `plan/pending/messy-<slug>.md`, per owner mode.
+lands through `plan/pending/messy-<slug>.md`, per owner mode; its pull
+request body ends with the `Retro:` line (`skills/march.lanes.md`, the "Retro" note).
 `/messy` plans; it never builds.
 
 Argument: $ARGUMENTS

@@ -57,11 +57,10 @@ that fix it. You are reading the copy.
 4. **MEDs:** fix a MED when it sits in a file you already changed for a
    HIGH and the fix is a few lines; leave the rest.
 5. **Retro.** Before the commit, ask what bit: a failed command, a
-   fix that needed two tries, a HIGH that showed a trap. A lesson or
-   trap goes in the commit body under `Retro:` as `lesson:<slug>`,
-   `footgun` or `needs-t:<slug>` (the lesson itself is for a later
-   tick: this run touches no `plan/` file); nothing to learn is
-   `Retro: clean`. Nothing reads the commit body, so this line is a
+   fix that needed two tries, a HIGH that showed a trap. A trap goes in the
+   commit body under `Retro:`, with the values of the Retro (`skills/march.lanes.md`, the "Retro" note)
+   (the trap itself is for a later tick: this run touches no `plan/` file);
+   nothing to learn is `Retro: clean`. Nothing reads the commit body, so this line is a
    note for the next reader and no gate. The PR body already carries
    its own `Retro:` line, which `pr-retro` read before the review and
    you cannot edit. The Retro never adds a file to the PR.

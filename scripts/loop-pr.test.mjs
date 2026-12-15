@@ -1220,9 +1220,10 @@ test('hasMarker finds conflict markers and nothing else', () => {
 // --- every closing verb ends with a Retro ------------------------------------
 
 test('a shipped chunk, iterate, critique, fix-ci, plot and review-fix each run the Retro', () => {
-  for (const f of ['march.lanes', 'iterate.lanes', 'critique', 'fix-ci', 'plot']) {
-    assert.match(read(`skills/${f}.md`), /skills\/march\.md` §3 "Retro"/, f)
+  for (const f of ['iterate.lanes', 'critique', 'fix-ci', 'plot']) {
+    assert.match(read(`skills/${f}.md`).replace(/\s+/g, ' '), /the Retro \(`skills\/march\.lanes\.md`, the "Retro" note\)/, f)
   }
+  assert.match(march, /Run the Retro \(`skills\/march\.lanes\.md`, the "Retro" note\) for this tick/)
   assert.match(read('skills/review-fix.md'), /\*\*Retro\.\*\*[^]*`Retro: clean`/, 'review-fix has a Retro step that records its outcome')
   assert.match(march, /### Retro\n/)
 })
@@ -1244,7 +1245,7 @@ test('every skill that opens a PR through loop-land or gh pr create carries the 
 
 test('every closing path names where the Retro outcome is recorded', () => {
   const flat = (f) => read(f).replace(/\s+/g, ' ')
-  assert.match(flat('skills/next/land.md'), /`retro: clean`, or what it filed, `lesson:<slug>`, `footgun`/, 'land.md local block')
+  assert.match(flat('skills/next/land.md'), /`retro:`, with the values `skills\/next\.md` Step 6 lists/, 'land.md local block')
   assert.match(flat('skills/march.lanes.md'), /a chunk's pending close carries `retro: clean`/, 'the Retro notes, step 5')
   assert.match(flat('skills/heads-down.md'), /each iteration's close records the outcome as `retro:`/)
   assert.match(flat('skills/pilot.md'), /recorded in each worker's pending close as `retro:`/)
@@ -1253,9 +1254,9 @@ test('every closing path names where the Retro outcome is recorded', () => {
 
 test('the Retro and pr-watch wording edits are pinned as written', () => {
   const flat = (f) => read(f).replace(/\s+/g, ' ')
-  assert.match(flat('skills/next.md'), /a `peek` run has no pending close, so it records nothing and reports any trap/, 'next.md Step 6: peek has no close')
-  assert.match(flat('skills/plot.md'), /`lesson:<slug>` or `needs-t:<slug>` names a row already in `plan\/lessons\.md` or `plan\/NEEDS_T\.md` on the head/, 'plot.md slug note')
-  assert.match(read('skills/march.lanes.md'), /^ *Retro: <clean \| lesson:<slug>, footgun, needs-t:<slug>>$/m, 'march.lanes template: the Retro: line carries nothing after its value, since retroLine reads to end of line')
+  assert.match(flat('skills/next.md'), /a `peek` run records nothing/, 'next.md Step 6: peek has no close')
+  assert.match(flat('skills/plot.md'), /the outcome of 7\.1's Retro \(the values are the "Retro" note's\)/, 'plot.md slug note')
+  assert.match(read('skills/march.lanes.md'), /^ *Retro: <the outcome, as the "Retro" note below says>$/m, 'march.lanes template: the Retro: line carries nothing after its value, since retroLine reads to end of line')
   assert.match(flat('skills/march.lanes.md'), /each open `loop:pr` PR older than 7 days \("open 7d\+, waiting on T"; `node scripts\/loop-land\.mjs count` gives the numbers but no ages, so read each PR's `created_at`/, 'pr-watch run line')
 })
 

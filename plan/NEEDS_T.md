@@ -1,7 +1,7 @@
 # Needs T
 
 > Things only T can fix, found by the loop (D94). Written by the
-> **Retro** step (`skills/march.md` §3 "Retro") when a trap's fix is
+> **Retro** step (`skills/march.lanes.md`, the "Retro" note) when a trap's fix is
 > T's move, not the loop's: rotate or renew a token or secret, finish
 > an OAuth, a console click, a tool on T's machine. These are never
 > lessons: they don't climb the `plan/lessons.md` ladder, never become
