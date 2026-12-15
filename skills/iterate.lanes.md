@@ -354,11 +354,13 @@ makes goes on `loop/iterate-<slug>` now, so Step 6's push carries it.
 git add plan/AUDIT.md plan/CRITIQUE.md
 git commit -m "audit: finding [<id>] addressed" -m "Closes #<N>"
 git push -u origin loop/iterate-<slug>
+node scripts/pr-retro.mjs --body-file "$body"   # exits 1 on a body the verify-gate would fail: fix the body first
 gh pr create --repo "$GH_REPO" --base main --head loop/iterate-<slug> \
   --label loop:pr --label "size:<S|M|L>" --label "area:<area>" \
   --title "<category>: <subject> (AUDIT <id>)" --body-file "$body"
 # The body's `Retro:` line is the outcome of the Retro step above
-# (loop-land.mjs open refuses a body without one; the verify-gate fails it).
+# on a line of its own (`Retro: clean`, never mid-sentence): pr-retro.mjs
+# above fails a body without one, as loop-land.mjs open and the verify-gate do.
 # area:* from the files touched; add --label review:rules-change when the
 # fix changes a card, rule, price or tuning value (skills/march.md §3)
 ```
@@ -516,7 +518,8 @@ git switch -c loop/iterate-<slug> origin/main
 git add <explicit files>
 git commit -m "<category>: <subject>"
 git push -u origin loop/iterate-<slug>
-gh pr create --label loop:pr --label "size:<S|M|L>" --label "area:<area>" --base main ...
+node scripts/pr-retro.mjs --body-file "$body"   # exits 1 on a body the verify-gate would fail: fix the body first
+gh pr create --label loop:pr --label "size:<S|M|L>" --label "area:<area>" --base main --body-file "$body" ...
 gh pr checks loop/iterate-<slug> --required --watch --fail-fast
 
 # Issue mirror

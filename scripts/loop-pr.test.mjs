@@ -1525,6 +1525,24 @@ test('the /iterate pick step runs loop-land rows and skips what it lists (LJ1c)'
   }
 })
 
+test('a raw gh pr create that closes no chunk checks its body with pr-retro first', () => {
+  // #1947 and #1953 (2026-12-15): /iterate opened with raw `gh pr create`, skipping the
+  // body check `loop-land.mjs open` runs, so a missing or mid-sentence `Retro:` line
+  // reached the verify-gate. A chunk close (`loop/next-`) carries `retro:` in its pending file.
+  const CHECK = 'node scripts/pr-retro.mjs --body-file "$body"'
+  let seen = 0
+  for (const file of ['skills/iterate.lanes.md', 'skills/march.lanes.md', 'skills/plot.md']) {
+    const lines = read(file).split('\n')
+    lines.forEach((line, i) => {
+      if (!/^gh pr create\b/.test(line)) return
+      if (lines.slice(i, i + 3).join(' ').includes('loop/next-')) return
+      seen++
+      assert.ok(lines[i - 1].startsWith(CHECK), `${file}:${i + 1}: the line before gh pr create runs ${CHECK}`)
+    })
+  }
+  assert.ok(seen >= 4, `found ${seen} raw gh pr create lines that close no chunk`)
+})
+
 test('verbs that open their own PR run the Retro before the PR-opening step', () => {
   // [file, Retro marker, PR-opening marker]
   const cases = [
