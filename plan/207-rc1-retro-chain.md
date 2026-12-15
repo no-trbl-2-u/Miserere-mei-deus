@@ -29,10 +29,10 @@ The sample is small: 16 closes and 9 body lines over 8 days. Items 3 to 7 do not
 
 ## Design
 
-- **One memory (T, 2026-12-14; D?retro-one-memory).** What a Retro learns is a line of `identity/footguns.md`, filed through a pending file like every other footgun, so settle counts it, keeps Open in budget and plots the automation at 2 sightings. `plan/lessons.md` retires and its rows move. `plan/reflexes.md` stays as the short list read in full. The `lesson:<slug>` token retires; `plan/NEEDS_T.md` and `needs-t:<slug>` stay as they are (D94).
+- **One memory (T, 2026-12-14; D212).** What a Retro learns is a line of `identity/footguns.md`, filed through a pending file like every other footgun, so settle counts it, keeps Open in budget and plots the automation at 2 sightings. `plan/lessons.md` retires and its rows move. `plan/reflexes.md` stays as the short list read in full. The `lesson:<slug>` token retires; `plan/NEEDS_T.md` and `needs-t:<slug>` stay as they are (D94).
 - **Read back.** Every verb that builds or closes reads the Open lines of `identity/footguns.md` and all of `plan/reflexes.md` where it orients. A test holds the list of verbs, so a new verb cannot skip it.
-- **Count first, no new gate (T, 2026-12-14; D?retro-count-first).** A fix round on a pull request (`/fix-ci --branch`, `/review-fix`, a verb's own in-tick fix after its watch) runs the Retro again and rewrites the token: the branch's pending close when the pull request closes a chunk, else the `Retro:` line of its body. The report lists every `clean` whose pull request took a fix round, and `/oversight` reads that list to T. Nothing fails on it.
-- **Every pull request (T, 2026-12-14; D?retro-every-pr).** A same-repo pull request that closes no chunk carries a `Retro:` line whatever its labels, so an attended session's pull request is held to it too. Telemetry-only and `nexus-sync` pull requests stay exempt, and a direct push still has nothing to carry a line.
+- **Count first, no new gate (T, 2026-12-14; D213).** A fix round on a pull request (`/fix-ci --branch`, `/review-fix`, a verb's own in-tick fix after its watch) runs the Retro again and rewrites the token: the branch's pending close when the pull request closes a chunk, else the `Retro:` line of its body. The report lists every `clean` whose pull request took a fix round, and `/oversight` reads that list to T. Nothing fails on it.
+- **Every pull request (T, 2026-12-14; D214).** A same-repo pull request that closes no chunk carries a `Retro:` line whatever its labels, so an attended session's pull request is held to it too. Telemetry-only and `nexus-sync` pull requests stay exempt, and a direct push still has nothing to carry a line.
 - **One text.** The Retro procedure is one section; every file that opens a pull request or writes a pending close points at it by its real path, and the token list is stated there and in `plan/pending/README.md` only.
 - **The report.** `--full-history`, a refusal on a clone too shallow for the window, the body lines counted beside the closes, and the dead commit-prefix count gone.
 
@@ -51,7 +51,7 @@ The sample is small: 16 closes and 9 body lines over 8 days. Items 3 to 7 do not
 
 ### Out of scope
 
-- A check that fails a `clean` Retro (D?retro-count-first).
+- A check that fails a `clean` Retro (D213).
 - Healing a red `verify-gate` (spec 206).
 - The automations the moved rows may later earn: settle plots each one when its line is next seen.
 
