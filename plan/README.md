@@ -117,7 +117,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 204 | The Foes ledger: every foe met, its description and its story | [204-fl1-foes-ledger.md](204-fl1-foes-ledger.md) | planned | 1 left |
 | 205 | The story so far: a Story page in the journal | [205-so1-story-so-far.md](205-so1-story-so-far.md) | planned | 1 left |
 | 206 | A red verify-gate heals itself, and /iterate never doubles a PR | [206-lj1-loop-pr-jam.md](206-lj1-loop-pr-jam.md) | planned (**Asap**: LJ1a, LJ1b, LJ1c) | 1 left |
-| 207 | The Retro learns: one memory, read back, and a report that counts right | [207-rc1-retro-chain.md](207-rc1-retro-chain.md) | planned | 7 left |
+| 207 | The Retro learns: one memory, read back, and a report that counts right | [207-rc1-retro-chain.md](207-rc1-retro-chain.md) | planned | 6 left |
 
 ## How the loop reads this folder
 
