@@ -54,6 +54,13 @@
 
 ## Pending
 
+### [ ] [tests] `loop-pr.test.mjs:1488`: The `rowsGh` fake ignores `page` and returns fewer than 100 items, so the `getPages` paging loop is… (PR #1943 review, 2026-12-14)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1943 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1943#issuecomment-7718043007). `scripts/loop-pr.test.mjs:1488`: [tests] The `rowsGh` fake ignores `page` and returns fewer than 100 items, so the `getPages` paging loop is never exercised past page 1.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `aftermath-lines.engine.test.ts:53`: The new case passes on the merge base (`parent-tests`: could-not-fail), because the `text ?? (PR #1928 review, 2026-12-14)
 - category: finding
 - impact: 5

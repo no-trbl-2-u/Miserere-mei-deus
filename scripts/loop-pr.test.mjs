@@ -1563,3 +1563,27 @@ test('the /iterate pick step runs loop-land rows and skips what it lists (LJ1c)'
     assert.match(text, /rows` exits non-zero/, f)
   }
 })
+
+test('verbs that open their own PR run the Retro before the PR-opening step', () => {
+  // [file, Retro marker, PR-opening marker]
+  const cases = [
+    ['skills/iterate.lanes.md', '### Step 5.5 — Retro', 'gh pr create --repo'],
+    ['skills/critique.md', '### Step 4.5 — Retro', 'node scripts/loop-land.mjs open --verb critique'],
+    ['skills/expand.md', '### Step 4.5 — Retro', 'node scripts/loop-land.mjs open --verb expand'],
+    ['skills/triage.md', '### Step 4.5 — Retro', 'node scripts/loop-land.mjs open --verb triage'],
+    ['skills/oversight.md', '### Step 5.5 — Retro', 'node scripts/loop-land.mjs open --verb oversight'],
+    ['skills/digest.md', '**Retro, then gate + commit + land.**', 'node scripts/loop-land.mjs open --verb digest'],
+    ['skills/consolidate.md', '**Retro, then gate + commit + land.**', 'node scripts/loop-land.mjs open --verb consolidate'],
+    ['skills/plot.md', '**Retro first, then the PR.**', 'gh pr create --repo "$GH_REPO" --base main --head "loop/plot-'],
+  ]
+  for (const [file, retro, open] of cases) {
+    const text = read(file)
+    const r = text.indexOf(retro)
+    const o = text.indexOf(open)
+    assert.ok(r >= 0, `${file} has its Retro step (${retro})`)
+    assert.ok(o >= 0, `${file} has its PR-opening step (${open})`)
+    assert.ok(r < o, `${file}: the Retro comes before the PR is opened`)
+  }
+  assert.doesNotMatch(read('skills/critique.md'), /Step 6\.5 — Retro/)
+  assert.doesNotMatch(read('skills/iterate.lanes.md'), /Step 7\.5 — Retro/)
+})
