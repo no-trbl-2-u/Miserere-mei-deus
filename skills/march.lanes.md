@@ -239,6 +239,7 @@ for l in area:combat:1D76DB:"Combat engine, dice, stances, hazards" \
   gh label create "$(echo "$l" | cut -d: -f1-2)" --repo "$GH_REPO" \
     --color "$(echo "$l" | cut -d: -f3)" --description "$(echo "$l" | cut -d: -f4-)" 2>/dev/null || true
 done
+node scripts/pr-retro.mjs --body-file "$body"   # exits 1 on a body the verify-gate would fail: fix the body first
 gh pr create --repo "$GH_REPO" --base main --head "loop/<verb>-<slug>" \
   --label loop:pr --label "size:<S|M|L>" --label "area:<area>" \
   --title "<subject naming the claim>" --body-file "$body"
