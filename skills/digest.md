@@ -311,7 +311,10 @@ its own cadence.
     - `published — <which trigger>`, or
     - `held — <why>`.
 
-6. **Gate + commit + land:** `npm run verify`, then `npm run
+6. **Retro, then gate + commit + land.** First run `skills/march.md`
+   §3 "Retro", before the PR is opened: its outcome is the body's
+   `Retro:` line, and a lessons commit it makes goes on
+   `loop/digest-<YYYY-MM-DD>` before the push. Then `npm run verify`, then `npm run
    site:public` (the public build, which is also the check that
    tonight's entry renders for a stranger — it reports any panel it
    did not recognise and any capture it withheld for want of a
@@ -320,7 +323,7 @@ its own cadence.
    <!-- miserere:local: queue-only verbs land by a review:plan-only PR (T, 2026-11-25), kept by every sync; docs/nexus-deviations.md § Carried -->
    Land it with `node scripts/loop-land.mjs open --verb digest --slug
    <YYYY-MM-DD> --size S --area loop --review plan-only --title "digest:
-   <YYYY-MM-DD>" --body-file <body>` (its body must end with a `Retro:` line, required: `clean`, or what the Retro filed; `open` refuses one without), never a push to `main`. The PR is
+   <YYYY-MM-DD>" --body-file <body>` (the body's `Retro:` line is the outcome of the Retro above; `open` refuses a body without one), never a push to `main`. The PR is
    `loop:pr`; the review merges it on a pass. With no
    `gh`, land on `main` by a direct push, as before.
    <!-- /miserere:local -->

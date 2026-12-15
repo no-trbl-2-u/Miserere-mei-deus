@@ -265,6 +265,15 @@ or a catch when its fix cites that pass's finding).
   raised or folded an existing row lists none.
 - Check it parses: `node --test scripts/eval/miss-rates.test.mjs`.
 
+### Step 4.5 — Retro
+
+Run `skills/march.md` §3 "Retro" before the PR is opened (a transport hiccup, a flaky
+fixture, a finding the self-assess had to drop twice are all
+lessons). Its
+outcome (`clean`, or `lesson:<slug>`, `footgun`, `needs-t:<slug>`) is
+what the PR body's `Retro:` line says in the next step. A lessons
+commit the Retro makes goes on the branch now, so the push carries it.
+
 ### Step 5 — Commit + land
 
 <!-- miserere:local: queue-only verbs land by a review:plan-only PR (T, 2026-11-25), kept by every sync; docs/nexus-deviations.md § Carried -->
@@ -288,7 +297,7 @@ Findings filed to plan/CRITIQUE.md Pending.
 Address loop: /iterate will pick the highest-scoring finding.
 EOF
 )"
-# the body must end with a `Retro:` line (required: `clean`, or lesson:<slug>, footgun, needs-t:<slug>); loop-land.mjs open refuses one without
+# The body's `Retro:` line is the outcome of the Retro step above (loop-land.mjs open refuses a body without one)
 node scripts/loop-land.mjs open --verb critique --slug p<N> --size S --area loop --review plan-only \
   --title "critique: pass <N> (<K> findings)" --body-file <body>
 ```
@@ -302,12 +311,6 @@ If **zero** findings (rare): still update metadata, commit
 ```bash
 npm run deploy:check
 ```
-
-### Step 6.5 — Retro
-
-Run `skills/march.md` §3 "Retro" (a transport hiccup, a flaky
-fixture, a finding the self-assess had to drop twice are all
-lessons).
 
 ### Step 7 — Done
 

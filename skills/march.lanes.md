@@ -392,10 +392,11 @@ in the `plan/lessons.md` header; `scripts/check-lessons.mjs` lints it.
 5. "retro: clean" is a valid outcome and needs no commit, but it is
    recorded, not left to the report: a chunk's pending close carries
    `retro: clean` (or `lesson:<slug>`, `footgun`, `needs-t:<slug>`,
-   comma-separated) in its front matter, and a PR that closes no chunk
-   carries a `Retro:` line in its body with the same values. Otherwise
-   commit `lessons: retro <verb> <N>` (plan-only: it rides the tick's
-   PR if there is one, else lands as its own `review:plan-only` PR on
+   comma-separated) in its front matter. A PR that closes no chunk
+   runs the Retro before it opens the PR, and records its outcome in the
+   body's `Retro:` line (same values). Otherwise
+   commit `lessons: retro <verb> <N>` (plan-only: made before the push,
+   it rides the verb's own PR on the branch, else lands as its own `review:plan-only` PR on
    `loop/retro-<verb>-<N>`). `plan-check` fails a close
    dated on or after `retroFrom` without it
    (`scripts/plan/retro-local.mjs`). A direct push (a fix of red

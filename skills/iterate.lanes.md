@@ -329,6 +329,19 @@ git commit -m "<category>: <subject>"
 
 Push comes in Step 6, after the tick commit, so the PR carries both.
 
+## lane: retro
+- hook: dimensions
+- when: before the PR step: after the commit (Step 5) and before Step 6 pushes and opens the PR
+- run: the section below
+- return: continue
+
+### Step 5.5 — Retro
+
+Run `skills/march.md` §3 "Retro" before the PR is opened. Its outcome
+(`clean`, or `lesson:<slug>`, `footgun`, `needs-t:<slug>`) is what the
+PR body's `Retro:` line says in Step 6. A lessons commit the Retro
+makes goes on `loop/iterate-<slug>` now, so Step 6's push carries it.
+
 ## lane: tick-the-audit-notes
 - hook: dimensions
 - when: as the paragraphs below says (moved verbatim from the v1 skills/iterate.md)
@@ -344,8 +357,8 @@ git push -u origin loop/iterate-<slug>
 gh pr create --repo "$GH_REPO" --base main --head loop/iterate-<slug> \
   --label loop:pr --label "size:<S|M|L>" --label "area:<area>" \
   --title "<category>: <subject> (AUDIT <id>)" --body-file "$body"
-# the body must end with a `Retro:` line, `Retro: clean` or what the Retro filed
-# (loop-land.mjs open refuses a body without one; the verify-gate fails it)
+# The body's `Retro:` line is the outcome of the Retro step above
+# (loop-land.mjs open refuses a body without one; the verify-gate fails it).
 # area:* from the files touched; add --label review:rules-change when the
 # fix changes a card, rule, price or tuning value (skills/march.md §3)
 ```
@@ -379,16 +392,6 @@ If the row carries `- issue: #N`, comment the PR URL on the issue
 reads the trailer); `deploy-comment.yml` posts the deploy URL once
 `main` is green. Do not call `loop-issue.mjs close-comment` before
 the merge.
-
-## lane: retro
-- hook: dimensions
-- when: as the section below says (moved verbatim from the v1 skills/iterate.md)
-- run: the section below
-- return: continue
-
-### Step 7.5 — Retro
-
-Run `skills/march.md` §3 "Retro". A lessons commit rides the PR.
 
 ## lane: done-notes
 - hook: dimensions
