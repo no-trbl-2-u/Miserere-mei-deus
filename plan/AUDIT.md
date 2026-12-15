@@ -54,7 +54,7 @@
 
 ## Pending
 
-### [ ] [tests] `loop-pr.test.mjs:1488`: The `rowsGh` fake ignores `page` and returns fewer than 100 items, so the `getPages` paging loop is… (PR #1943 review, 2026-12-14)
+### [x] [tests] `loop-pr.test.mjs:1488`: The `rowsGh` fake ignores `page` and returns fewer than 100 items, so the `getPages` paging loop is… (PR #1943 review, 2026-12-14)
 - category: tests
 - impact: 5
 - ease: 5
