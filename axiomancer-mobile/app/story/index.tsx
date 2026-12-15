@@ -123,12 +123,14 @@ const useStyles = makeStyles((AXM) => ({
     beat: { marginTop: 14 },
     beatTitleRow: { flexDirection: 'row', alignItems: 'center', gap: 8 },
     beatTitle: {
+        flexShrink: 1,
         fontFamily: TYPE_ROLES.cardName.fontFamily,
         fontSize: 16,
         lineHeight: 20,
         color: AXM.bone,
     },
     unread: {
+        flexShrink: 0,
         fontFamily: TYPE_ROLES.chip.fontFamily,
         fontSize: 8,
         letterSpacing: TYPE_ROLES.chip.letterSpacing,
