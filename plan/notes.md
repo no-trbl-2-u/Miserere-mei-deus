@@ -701,3 +701,6 @@ Defaults taken (no one to ask under the pilot):
 Defaults taken: the far-bank scene's second panel would pass the 80-word panel cap with Ann's sentence, so it is split in two (S-22 now has 4 panels, ledger and test updated). SC-07, SC-08 and SC-09 had Old strings that stay in source by design (shared `ANVIL_LINE`, the place name, the turn-in), so their Old was re-pointed at text that is gone; the labyrinth row SC-15 stays open.
 
 Defaults taken: open question 1 resolved as the Design says (refuse, exit 64; never append). `loop-land.mjs` imports `decideRetro` and `closesChunk` from `pr-retro.mjs`, reads the branch's files with `git diff origin/<base>...HEAD`, and checks before any push. `/iterate`, `/critique` and `/digest` now say the `Retro:` line is required.
+
+- Measure differs from the spec: `--since 2026-12-06 --ref 8501fe94` reports 33 closes (17 clean, 3 footgun, 13 with no line), not 22 (13/3/6). The report is a faithful git count of the 33 pending files added in the window (by `git log --full-history`); the spec's 22 looks like an estimate. The footgun count matches.
+- Defaults taken: the shallow check compares the oldest root commit's date with `--since`; the PR window is by merge date; owner/repo come from `gh`'s `{owner}/{repo}` placeholders. `fetchPrs` and its skip note are untested (no `gh` in tests).
