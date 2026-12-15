@@ -1516,6 +1516,20 @@ test('rowsCommand: open loop:pr PRs only, tab or json output, --pr overrides (LJ
   assert.deepEqual(err9, ['#9 plan/CRITIQUE.md: diff too large, rows unknown'])
 })
 
+test('rowsCommand pages past 100 open PRs, so a loop:pr PR on page 2 still lists its ticked row (LJ1c)', () => {
+  const pageOf = (list, u) => list.slice(((/[&?]page=(\d+)/.exec(u)?.[1] ?? 1) - 1) * 100, (/[&?]page=(\d+)/.exec(u)?.[1] ?? 1) * 100)
+  const pulls = Array.from({ length: 150 }, (_, i) => ({ number: i + 1, labels: i + 1 === 120 ? [{ name: 'loop:pr' }] : [] }))
+  const files = Array.from({ length: 101 }, (_, i) => (i === 100 ? tick : { filename: `f${i}.md`, patch: '' }))
+  const gh = (args) => {
+    const u = args[1]
+    if (u.includes('/pulls?')) return JSON.stringify(pageOf(pulls, u))
+    return JSON.stringify(pageOf(files, u))
+  }
+  const out = []
+  assert.equal(rowsCommand([], { gh, log: (s) => out.push(s), err: () => {} }), 0)
+  assert.deepEqual(out, ['#120\tplan/AUDIT.md\trow'])
+})
+
 test('the /iterate pick step runs loop-land rows and skips what it lists (LJ1c)', () => {
   for (const f of ['skills/iterate.md', 'skills/iterate.lanes.md']) {
     const text = fs.readFileSync(path.join(ROOT, f), 'utf8').replace(/\s+/g, ' ')
