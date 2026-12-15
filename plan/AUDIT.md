@@ -103,12 +103,13 @@
 - detail: MED from the `pass` verdict on #1918 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1918#issuecomment-7559409664). `.github/workflows/verify-prose.yml:14`: [a2:seams] The push and pull_request path filters (lines 14 and 27 region) do not list `axiomancer-mechanics/src/Story/story-beats.ts`, which this PR makes a check-prose content surface; a later PR editing only that file never runs verify-prose. File is outside the diff, so no inline comment.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `story-so-far.test.ts:157`: The new ordering cases pass at the merge base; they pin existing ordering code, not the new beats. (PR #1918 review, 2026-12-09)
+### [x] [tests] `story-so-far.test.ts:157`: The new ordering cases pass at the merge base; they pin existing ordering code, not the new beats. (PR #1918 review, 2026-12-09)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1918 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1918#issuecomment-7559409664). `axiomancer-mechanics/src/Story/story-so-far.test.ts:157`: [tests] The new ordering cases pass at the merge base; they pin existing ordering code, not the new beats.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-15: verified on `main`; the ordering cases (`story-so-far.test.ts:150-170`) pin the act, chapter, order sort that already shipped, as regression pins. Passing at the merge base is what a pin does, so this is not a defect and no code changes.
 
 ### [x] [process] `index.tsx:95`: `beatTitleRow` holds the beat title and the NEW mark, but `beatTitle` has no `flexShrink: 1` and… (PR #1917 review, 2026-12-09)
 - category: process
