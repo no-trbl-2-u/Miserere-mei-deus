@@ -12,7 +12,7 @@ import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-import { RETRO_FROM, slugErrors } from './plan/retro-local.mjs'
+import { RETRO_ALL_FROM, RETRO_FROM, slugErrors } from './plan/retro-local.mjs'
 import { PIPELINE_PATHS } from './pr-policy.mjs'
 import { closesChunk, decideRetro, retroLine } from './pr-retro.mjs'
 
@@ -186,4 +186,22 @@ test('--body-file with a malformed slug reports the grammar, never a RegExp stac
   } finally {
     fs.rmSync(f, { force: true })
   }
+})
+
+test('from RETRO_ALL_FROM every same-repo PR that closes no chunk needs a Retro line, whatever its labels (spec 207, A4)', () => {
+  const plain = { title: 'fix: by hand', labels: [], head: 'fix/by-hand', body: '## Summary\nx\n' }
+  assert.equal(decideRetro(pr({ ...plain, created: RETRO_ALL_FROM })).state, 'fail')
+  const d = decideRetro(pr({ ...plain, created: RETRO_ALL_FROM }))
+  assert.match(d.why, /Retro:/)
+  assert.match(d.why, /rerun-failed-jobs/, 'the message names the re-run, since a body edit starts no run')
+  assert.equal(decideRetro(pr({ ...plain, created: RETRO_ALL_FROM, body: 'Retro: clean' })).state, 'pass')
+  assert.equal(decideRetro(pr({ ...plain, created: RETRO_ALL_FROM, closes: true })).state, 'pass')
+  assert.equal(decideRetro(pr({ ...plain, created: '2026-12-15' })).state, 'exempt', 'the day before, an unlabelled PR is still exempt')
+  assert.equal(decideRetro(pr({ ...plain, labels: ['loop:pr'], created: '2026-12-15' })).state, 'fail', 'and a labelled one is held as before')
+})
+
+test('both exemptions stand from RETRO_ALL_FROM: a telemetry-only PR and a nexus-sync PR', () => {
+  const plain = { labels: [], created: RETRO_ALL_FROM }
+  assert.equal(decideRetro(pr({ ...plain, files: ['telemetry/2026-12-16_abc.md'] })).state, 'exempt')
+  assert.equal(decideRetro(pr({ ...plain, head: 'nexus/upgrade-2.5.0', title: 'plan: sync to nexus 2.5.0' })).state, 'exempt')
 })
