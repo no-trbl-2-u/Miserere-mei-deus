@@ -409,3 +409,19 @@ test('--list prints both rule sets and the Narrator fields', () => {
   }
   assert.ok(out.includes('BREAKWATER_ARRIVAL_LINES -> arrival-line'))
 })
+
+test('every content surface is covered by verify-prose.yml path filters (push and pull_request)', () => {
+  const yml = fs.readFileSync(path.join(ROOT, '.github/workflows/verify-prose.yml'), 'utf8')
+  const block = (name) => {
+    const m = yml.match(new RegExp(`^  ${name}:\\n(?:    .*\\n)*?    paths:\\n((?:      - .*\\n)+)`, 'm'))
+    assert.ok(m, `no ${name} paths in verify-prose.yml`)
+    return [...m[1].matchAll(/- '([^']+)'/g)].map((x) => x[1])
+  }
+  const toRe = (glob) => new RegExp(`^${glob.replace(/[.+^${}()|[\]\\]/g, '\\$&').replace(/\*\*/g, '\u0000').replace(/\*/g, '[^/]*').replace(/\u0000/g, '.*')}$`)
+  for (const event of ['push', 'pull_request']) {
+    const res = block(event).map(toRe)
+    for (const f of CONTENT_SURFACES) {
+      assert.ok(res.some((re) => re.test(f)), `${f} is a content surface but ${event} paths in verify-prose.yml do not list it`)
+    }
+  }
+})
