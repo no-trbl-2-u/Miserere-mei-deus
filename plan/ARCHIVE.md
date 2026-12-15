@@ -855,3 +855,4 @@
 - 2026-12-09 · 177.32 (alias: NV2f) · Breakwater blurbs, bridge, smiths and Ann agree with the story · fe8a722a..b71c76f9 (#1920)
 - 2026-12-14 · 206.1 (alias: LJ1a) · loop-land open refuses a body the Retro gate fails · 07b5ae90..718294c7 (#1940)
 - 2026-12-14 · 206.3 (alias: LJ1c) · /iterate skips a row an open loop PR ticks · 83ced574..83ced574 (#1943)
+- 2026-12-15 · 207.1 (alias: RC1a) · Retro report counts every close, full history · 81c958ad..b777b264 (#1954)

@@ -4,13 +4,13 @@
 //   node --test scripts/plan/retro-report.test.mjs
 
 import assert from 'node:assert/strict'
-import { execFileSync } from 'node:child_process'
+import { execFileSync, spawnSync } from 'node:child_process'
 import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 
-import { countRetros, describeReport, retroReport } from './retro-report.mjs'
+import { countPrRetros, countRetros, describeReport, retroReport } from './retro-report.mjs'
 
 const close = (id, retro, extra = '') => `---\nclose: ${id}\ndate: 2026-12-10\nsays: It works\n${retro === undefined ? '' : `retro: ${retro}\n`}${extra}---\n`
 
@@ -53,7 +53,8 @@ test('retroReport counts from git: closes added since the date, after settle del
     fs.writeFileSync(path.join(root, 'plan/lessons.md'), 'x\n')
     commit('lessons: retro fix-ci 3', '2026-12-12T10:00:00Z')
     const r = retroReport({ root, since: '2026-12-01', ref: 'main' })
-    assert.deepEqual({ closes: r.closes, clean: r.clean, none: r.none, settled: r.settled, lessonsCommits: r.lessonsCommits }, { closes: 2, clean: 1, none: 0, settled: 2, lessonsCommits: 1 })
+    assert.deepEqual({ closes: r.closes, clean: r.clean, none: r.none, settled: r.settled }, { closes: 2, clean: 1, none: 0, settled: 2 })
+    assert.doesNotMatch(describeReport(r), /lessons: retro/)
     assert.match(describeReport(r), /no retro: line: 0/)
     assert.equal(retroReport({ root, since: '2026-09-01', ref: 'main' }).closes, 3, 'an earlier window takes the older close too')
   } finally {
@@ -84,6 +85,75 @@ test('retroReport reads a close as its last commit left it: a retro: line added 
     commit('plan: settle 11.1', '2026-12-11T10:00:00Z')
     r = retroReport({ root, since: '2026-12-01', ref: 'main' })
     assert.deepEqual({ closes: r.closes, clean: r.clean, none: r.none }, { closes: 2, clean: 1, none: 1 }, 'and after settle deleted the file')
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('countPrRetros buckets merged PRs in the window by their Retro: body line', () => {
+  const r = countPrRetros(
+    [
+      { merged_at: '2026-12-10T10:00:00Z', body: 'x\nRetro: clean\n' },
+      { merged_at: '2026-12-10T10:00:00Z', body: 'Retro: footgun, lesson:a-b' },
+      { merged_at: '2026-12-11T10:00:00Z', body: 'Retro: needs-t:c-d' },
+      { merged_at: '2026-12-11T10:00:00Z', body: 'no line' },
+      { merged_at: null, body: 'Retro: clean' },
+      { merged_at: '2026-10-01T10:00:00Z', body: 'Retro: clean' },
+    ],
+    '2026-12-01',
+  )
+  assert.deepEqual(r, { merged: 4, clean: 1, lesson: 1, footgun: 1, needsT: 1, none: 1 })
+})
+
+const scratch = () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'retro-report-side-'))
+  const g = (args, env = {}, cwd = root) => execFileSync('git', args, { cwd, encoding: 'utf8', env: { ...process.env, ...env } })
+  const commit = (msg, date) => {
+    g(['add', '-A'])
+    g(['commit', '-q', '-m', msg], { GIT_AUTHOR_DATE: date, GIT_COMMITTER_DATE: date })
+  }
+  g(['init', '-q', '-b', 'main'])
+  for (const [k, v] of [['user.email', 't@example.com'], ['user.name', 't']]) g(['config', k, v])
+  fs.mkdirSync(path.join(root, 'plan/pending'), { recursive: true })
+  fs.writeFileSync(path.join(root, 'plan/ARCHIVE.md'), '# Archive\n')
+  commit('init', '2026-12-10T08:00:00Z')
+  return { root, g, commit }
+}
+
+test('retroReport counts a close added on a merged side branch that the merge resolved away', () => {
+  const { root, g, commit } = scratch()
+  try {
+    g(['checkout', '-q', '-b', 'side'])
+    fs.writeFileSync(path.join(root, 'plan/pending/12.1.md'), close('12.1', 'footgun'))
+    commit('plan: close 12.1', '2026-12-10T10:00:00Z')
+    g(['checkout', '-q', 'main'])
+    fs.writeFileSync(path.join(root, 'other.txt'), 'x\n')
+    commit('main moves', '2026-12-10T11:00:00Z')
+    g(['merge', '-q', '--no-ff', '--no-commit', 'side'], { GIT_COMMITTER_DATE: '2026-12-10T12:00:00Z' })
+    fs.rmSync(path.join(root, 'plan/pending/12.1.md'), { force: true })
+    g(['rm', '-q', '--cached', '--ignore-unmatch', 'plan/pending/12.1.md'])
+    g(['commit', '-q', '-m', 'merge side, resolving the close away'], { GIT_AUTHOR_DATE: '2026-12-10T12:00:00Z', GIT_COMMITTER_DATE: '2026-12-10T12:00:00Z' })
+    assert.equal(fs.existsSync(path.join(root, 'plan/pending/12.1.md')), false)
+    const r = retroReport({ root, since: '2026-12-01', ref: 'main' })
+    assert.deepEqual({ closes: r.closes, footgun: r.footgun }, { closes: 1, footgun: 1 })
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('retroReport throws, naming the fetch, on a shallow clone that does not reach the date; the CLI exits 2', () => {
+  const { root, commit } = scratch()
+  const clone = path.join(root, 'clone')
+  try {
+    fs.writeFileSync(path.join(root, 'a.txt'), 'a\n')
+    commit('second', '2026-12-12T10:00:00Z')
+    execFileSync('git', ['clone', '-q', '--depth', '1', `file://${root}`, clone])
+    assert.throws(() => retroReport({ root: clone, since: '2026-12-01', ref: 'origin/main' }), /git fetch --unshallow/)
+    assert.equal(retroReport({ root: clone, since: '2026-12-12', ref: 'origin/main' }).closes, 0, 'a window the clone reaches is fine')
+    const cli = path.join(path.dirname(new URL(import.meta.url).pathname), 'retro-report.mjs')
+    const res = spawnSync('node', [cli, '--since', '2026-12-01', '--root', clone, '--no-prs'], { encoding: 'utf8' })
+    assert.equal(res.status, 2)
+    assert.match(res.stderr, /--unshallow/)
   } finally {
     fs.rmSync(root, { recursive: true, force: true })
   }
