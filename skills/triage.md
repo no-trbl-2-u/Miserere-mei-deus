@@ -170,6 +170,13 @@ gh issue close "$NUM" --repo "$GH_REPO" --reason "not planned"
 - next: /iterate will pick up; reference #<N> in commit body.
 ```
 
+### Step 4.5 — Retro
+
+Run `skills/march.md` §3 "Retro" before the PR is opened. Its
+outcome (`clean`, or `lesson:<slug>`, `footgun`, `needs-t:<slug>`) is
+what the PR body's `Retro:` line says in the next step. A lessons
+commit the Retro makes goes on the branch now, so the push carries it.
+
 ### Step 5 — Commit + land (if any backlog changes)
 
 <!-- miserere:local: queue-only verbs land by a review:plan-only PR (T, 2026-11-25), kept by every sync; docs/nexus-deviations.md § Carried -->
@@ -194,7 +201,7 @@ triage: <K> issues processed (<L> queued, <M> reviewed, <N> closed)
 Labels applied. Comments posted on each.
 EOF
 )"
-# the body ends with a `Retro: clean` line (or what the Retro filed: lesson:<slug>, footgun, needs-t:<slug>)
+# The body's `Retro:` line is the outcome of the Retro step above (loop-land.mjs open refuses a body without one)
 node scripts/loop-land.mjs open --verb triage --slug <YYYY-MM-DD>-<hhmm> --size S --area loop --review plan-only \
   --title "triage: <K> issues processed" --body-file <body>
 ```

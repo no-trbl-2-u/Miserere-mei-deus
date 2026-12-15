@@ -224,6 +224,12 @@ so two plots never meet at one spot in `plan/README.md`. A new spec
 file is written directly (it conflicts with nothing), and so is
 `plan/deadlines.md` (its own merge driver).
 
+**Retro first, then the PR.** Before the commit and push below, run
+`skills/march.md` §3 "Retro" (the Retro notes in `skills/march.lanes.md`
+since the cut-over). Its outcome is the `Retro:` line of 7.3's body, and a
+lessons commit it makes goes on `loop/plot-<slug>` before the push, so it
+rides the PR.
+
 ```bash
 git fetch origin main
 git worktree add -b "loop/plot-<slug>" ../miserere-wt/plot-<slug> origin/main
@@ -242,10 +248,6 @@ gh pr create --repo "$GH_REPO" --base main --head "loop/plot-<slug>" \
 The size label: `size:S`, `size:M` or `size:L` for a one-chunk plot,
 `size:multi-phase` for a plot that splits (the per-chunk sizes are in
 the PR's chunk table).
-
-**Retro:** run `skills/march.md` §3 "Retro" (the Retro notes in
-`skills/march.lanes.md` since the cut-over); a lessons commit rides the
-PR.
 
 ### 7.2 Aliases, Held lines and the deadline plan
 
@@ -352,7 +354,7 @@ cannot: held, `needs` unmet).
 Retro: <clean | lesson:<slug>, footgun, needs-t:<slug>>
 ```
 
-A plot PR closes no chunk, so its body ends with the `Retro:` line (a
+A plot PR closes no chunk, so its body ends with the `Retro:` line, the outcome of 7.1's Retro (a
 `lesson:<slug>` or `needs-t:<slug>` names a row already in
 `plan/lessons.md` or `plan/NEEDS_T.md` on the head);
 `scripts/pr-retro.mjs` fails the PR without it (spec 203).

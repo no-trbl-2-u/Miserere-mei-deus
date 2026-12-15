@@ -131,7 +131,11 @@ own loop shape with its own cadence.
      <one-line note>
    ```
 
-7. **Gate + commit + land:** `npm run verify` foreground, then
+7. **Retro, then gate + commit + land.** First run `skills/march.md`
+   §3 "Retro", before the PR is opened: its outcome is the body's
+   `Retro:` line, and a lessons commit it makes goes on
+   `loop/consolidate-<YYYY-MM-DD>` before the push. Then
+   `npm run verify` foreground, then
    one commit `consolidate: <YYYY-MM-DD>` on `loop/consolidate-<YYYY-MM-DD>`
    (cut from a fresh `origin/main` before the first edit). Same
    single-invocation warning as `/digest` §3.6: never end the
@@ -139,7 +143,7 @@ own loop shape with its own cadence.
    <!-- miserere:local: queue-only verbs land by a review:plan-only PR (T, 2026-11-25), kept by every sync; docs/nexus-deviations.md § Carried -->
    Land it with `node scripts/loop-land.mjs open --verb consolidate --slug
    <YYYY-MM-DD> --size S --area loop --review plan-only --title "consolidate:
-   <YYYY-MM-DD>" --body-file <body>` (its body ends with a `Retro:` line: `clean`, or what the Retro filed), never a push to `main`. The PR is
+   <YYYY-MM-DD>" --body-file <body>` (the body's `Retro:` line is the outcome of the Retro above; `open` refuses a body without one), never a push to `main`. The PR is
    `loop:pr`; the review merges it on a pass. With no
    `gh`, land on `main` by a direct push, as before.
    <!-- /miserere:local -->

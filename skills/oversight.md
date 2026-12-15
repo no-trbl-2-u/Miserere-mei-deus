@@ -265,6 +265,13 @@ otherwise the actual source), the action + affected phase
 ID(s), confirmation this was T's request, T's stated reason (or
 "reason not stated"), and the resulting commit/issue/brief.
 
+### Step 5.5 — Retro
+
+Run `skills/march.md` §3 "Retro" before the PR is opened. Its
+outcome (`clean`, or `lesson:<slug>`, `footgun`, `needs-t:<slug>`) is
+what the PR body's `Retro:` line says in the next step. A lessons
+commit the Retro makes goes on the branch now, so the push carries it.
+
 ### Step 6 — Commit + land
 
 <!-- miserere:local: queue-only verbs land by a review:plan-only PR (T, 2026-11-25), kept by every sync; docs/nexus-deviations.md § Carried -->
@@ -288,7 +295,7 @@ User answers:
 - Q: <question> → <answer>
 EOF
 )"
-# the body ends with a `Retro: clean` line (or what the Retro filed: lesson:<slug>, footgun, needs-t:<slug>)
+# The body's `Retro:` line is the outcome of the Retro step above (loop-land.mjs open refuses a body without one)
 node scripts/loop-land.mjs open --verb oversight --slug <YYYY-MM-DD>-<hhmm> --size S --area loop --review plan-only \
   --title "oversight: <one-line summary>" --body-file <body>
 ```

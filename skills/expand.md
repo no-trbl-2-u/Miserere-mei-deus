@@ -235,6 +235,13 @@ mechanically.
 Append under `## Pending`. Update metadata header (last pass,
 pass count).
 
+### Step 4.5 — Retro
+
+Run `skills/march.md` §3 "Retro" before the PR is opened. Its
+outcome (`clean`, or `lesson:<slug>`, `footgun`, `needs-t:<slug>`) is
+what the PR body's `Retro:` line says in the next step. A lessons
+commit the Retro makes goes on the branch now, so the push carries it.
+
 ### Step 5 — Commit + land
 
 <!-- miserere:local: queue-only verbs land by a review:plan-only PR (T, 2026-11-25), kept by every sync; docs/nexus-deviations.md § Carried -->
@@ -259,7 +266,7 @@ Source signals: <brief — audit / critique / triage / spec / design / data / co
 Posture: bold. Promotion gated by /oversight.
 EOF
 )"
-# the body ends with a `Retro: clean` line (or what the Retro filed: lesson:<slug>, footgun, needs-t:<slug>)
+# The body's `Retro:` line is the outcome of the Retro step above (loop-land.mjs open refuses a body without one)
 node scripts/loop-land.mjs open --verb expand --slug p<N> --size S --area loop --review plan-only \
   --title "expand: pass <N> (<K> candidates)" --body-file <body>
 ```
