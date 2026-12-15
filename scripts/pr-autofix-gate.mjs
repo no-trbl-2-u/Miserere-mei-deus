@@ -21,8 +21,8 @@ import { fileURLToPath } from 'node:url'
 
 export const REVIEW_WORKFLOW = 'pr-review'
 export const GATE_JOB = 'verify-gate'
-/** The gate step that waits on the verify-* runs; its red is a verify-* run's, which pr-autofix already fires on. */
-export const WAIT_STEP = 'Wait for every triggered verify-*'
+/** The verify-gate steps whose red `skills/fix-ci.md` §3.5 can fix; any other red is left to the two-try cap. */
+export const FIXABLE_STEPS = Object.freeze(['Retro recorded', 'Fail-on-parent for added tests'])
 
 /**
  * @param {{ workflow: string, jobs: { name: string, conclusion: string|null, steps?: { name: string, conclusion: string|null }[] }[] }} run the failed run's workflow name and jobs.
@@ -33,11 +33,10 @@ export function decide({ workflow, jobs }) {
   const gate = (jobs ?? []).find((j) => j.name === GATE_JOB)
   if (!gate) return { fix: false, why: `no ${GATE_JOB} job in the run` }
   if (gate.conclusion !== 'failure') return { fix: false, why: `${GATE_JOB} concluded ${gate.conclusion ?? 'pending'}, not failure` }
-  const failed = (gate.steps ?? []).filter((st) => st.conclusion === 'failure')
-  if (failed.length > 0 && failed.every((st) => st.name.startsWith(WAIT_STEP))) {
-    return { fix: false, why: 'a verify-* run failed; pr-autofix runs on that run' }
-  }
-  return { fix: true, why: `${GATE_JOB} failed` }
+  const failed = (gate.steps ?? []).filter((st) => st.conclusion === 'failure').map((st) => st.name)
+  if (failed.length === 0) return { fix: false, why: `${GATE_JOB} failed on no step the run shows; cannot tell what to fix` }
+  if (!failed.every((n) => FIXABLE_STEPS.includes(n))) return { fix: false, why: `${GATE_JOB} failed on ${failed.join(', ')}; not a red fix-ci can fix` }
+  return { fix: true, why: `${GATE_JOB} failed on ${failed.join(', ')}` }
 }
 
 const gh = (path) => JSON.parse(execFileSync('gh', ['api', path], { encoding: 'utf8' }))

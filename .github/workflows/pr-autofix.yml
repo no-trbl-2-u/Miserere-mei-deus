@@ -16,8 +16,9 @@ name: pr-autofix
 # it, so the gate step asks `scripts/pr-autofix-gate.mjs` whether that job
 # itself failed on a step other than the verify-* wait (that red is a
 # verify-* run's, which fires this workflow on its own; a review not-pass or a merge hold is not a fix).
-# Only the `fix` job holds `actions: write` (the Retro fix re-runs the failed
-# gate job); the workflow-level grant stays `actions: read`.
+# Only the `rerun` job holds `actions: write`: after a Retro fix (a body edit
+# starts no run) it re-runs the failed gate job with the workflow's own token,
+# never the agent's.
 #
 # `scripts/loop-pr.test.mjs` pins the label filter, the `head_branch !=
 # 'main'` guard, the same-repo guard, the two-attempt cap and the per-PR
@@ -133,7 +134,7 @@ jobs:
       contents: write
       issues: write
       pull-requests: write
-      actions: write
+      actions: read
       id-token: write
     uses: ./.github/workflows/_claude-skill.yml
     secrets: inherit
@@ -144,3 +145,30 @@ jobs:
       prompt: '/fix-ci ${{ needs.gate.outputs.run_id }} --branch ${{ needs.gate.outputs.branch }}'
       model: 'haiku'
       timeout_minutes: 30
+
+  # A body edit starts no run, so a fixed Retro line needs the gate re-run.
+  # Done here with the workflow's own token, not by the agent (whose token may
+  # be GH_PAT). A fix that pushed a commit starts its own run: the head sha
+  # moved, so nothing is re-run.
+  rerun:
+    needs: [gate, fix]
+    if: always() && needs.fix.result == 'success' && github.event.workflow_run.name == 'pr-review'
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      pull-requests: read
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      PR: ${{ needs.gate.outputs.pr }}
+      RUN_ID: ${{ needs.gate.outputs.run_id }}
+      HEAD_SHA: ${{ github.event.workflow_run.head_sha }}
+    steps:
+      - name: Re-run the failed gate job if the head did not move
+        shell: bash
+        run: |
+          set -euo pipefail
+          head=$(gh api "repos/$GH_REPO/pulls/$PR" --jq .head.sha)
+          if [ "$head" != "$HEAD_SHA" ]; then echo "Head moved to $head; the push started its own run."; exit 0; fi
+          gh api -X POST "repos/$GH_REPO/actions/runs/$RUN_ID/rerun-failed-jobs"
