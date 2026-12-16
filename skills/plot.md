@@ -42,6 +42,10 @@ specs the task touches. `node scripts/announce.mjs read`. Save
 the **before** picture: `node scripts/plan/order.mjs --ref
 origin/<DEFAULT_BRANCH>`.
 
+<!-- miserere:local -->
+Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.
+<!-- /miserere:local -->
+
 ### Step 1 — Research (the heavy lift is yours)
 
 - Restate the task in 1-3 lines, in the asker's terms.

@@ -37,6 +37,8 @@ Step 2 plan around it.
 
 ### Step 1 — Who, what and the waves
 
+Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.
+
 1. **Identity.** `node scripts/claims.mjs whoami` names this
    session's claims id (the first eight characters of its session
    id). The run's **owner** is `pilot:<claims id>`: it goes into the

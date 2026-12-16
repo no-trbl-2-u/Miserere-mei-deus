@@ -64,7 +64,7 @@ park it in the `/oversight` queue, skip the chunk, release it.
 5. Read `plan/nexus.lock` (`shape: chunks`, else stop: the repo
    is on v1), `plan/README.md`, the picked spec,
    `plan/bearings.md`, the last ~15 lines of `plan/ARCHIVE.md`
-   and `plan/pending/`.
+   and `plan/pending/`. <!-- miserere:local -->Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.<!-- /miserere:local -->
 
 ### Step 1 — Pick
 

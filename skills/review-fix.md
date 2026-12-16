@@ -40,6 +40,8 @@ that fix it. You are reading the copy.
 
 ## 3. Procedure
 
+Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.
+
 1. **Sync the branch, not main:** `git fetch origin && git switch
    <branch> && git pull --ff-only`. If the PR's head is no longer
    `<sha>`, exit with no commit: the verdict is for a head that moved.

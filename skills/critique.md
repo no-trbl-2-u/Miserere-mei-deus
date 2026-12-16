@@ -167,6 +167,10 @@ git pull --ff-only
 npm run deploy:check
 ```
 
+<!-- miserere:local -->
+Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.
+<!-- /miserere:local -->
+
 If no green deploy: defer. Write a one-line entry to CRITIQUE.md
 "deferred at <date>: no green deploy" and exit 0. **Don't commit
 on no-ops.**

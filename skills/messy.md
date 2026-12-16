@@ -25,6 +25,10 @@ that `/plot` or `/next` can take from there. It never builds.
 
 ## 3. Procedure
 
+<!-- miserere:local -->
+Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.
+<!-- /miserere:local -->
+
 ### Step 1 — Capture raw first
 
 Write the dump verbatim (whitespace normalized only) to

@@ -30,8 +30,8 @@ composer routes "fix this bug please" here.
   endpoint), what happened, what was expected.
 - A screenshot: read everything useful from it (the layout and
   its width, the theme, the screen, any error text, the URL).
-- Read the open footgun lines (`identity/footguns.md`, or
-  `plan/reflexes.md`) first: several may be about exactly this.
+- Read the open footgun lines first: several may be about exactly
+  this. <!-- miserere:local --> Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`. <!-- /miserere:local -->
 - Ask only if it is truly ambiguous (before the first write;
   under a loop, take the best reading and say so).
 
