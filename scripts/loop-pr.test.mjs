@@ -1223,7 +1223,7 @@ test('a shipped chunk, iterate, critique, fix-ci, plot and review-fix each run t
   for (const f of ['march.lanes', 'iterate.lanes', 'critique', 'fix-ci', 'plot']) {
     assert.match(read(`skills/${f}.md`), /skills\/march\.md` §3 "Retro"/, f)
   }
-  assert.match(read('skills/review-fix.md'), /\*\*Retro\.\*\*[^]*`Retro: clean`/, 'review-fix has a Retro step that records its outcome')
+  assert.match(read('skills/review-fix.md'), /\*\*Retro\.\*\*[^]*PR body's\s+`Retro:` line/, 'review-fix has a Retro step that rewrites the PR body line (207.4)')
   assert.match(march, /### Retro\n/)
 })
 
