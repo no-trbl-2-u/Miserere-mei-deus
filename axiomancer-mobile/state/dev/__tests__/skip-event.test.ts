@@ -291,7 +291,7 @@ describe('skipCurrentEvent — paced events and idle', () => {
         const { store, actions } = freshHandle();
         const before = (store.getState() as unknown as GameState).quests;
         store.setState({
-            quest: { open: { questline: 'fixture-line', node: 1 }, paid: null, cardOffers: [] },
+            quest: { open: { questline: 'fixture-line', node: 1, description: 'A line.' }, paid: null, cardOffers: [] },
         });
 
         const result = skipCurrentEvent(store, actions, DEV);
