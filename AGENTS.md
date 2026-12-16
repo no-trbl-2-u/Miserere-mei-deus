@@ -357,8 +357,11 @@ where each kept deviation lives). It is live at the repo root:
   its `alias:`), `ARCHIVE.md` (one line per finished chunk, shipped v1
   rows included with their aliases), `AUDIT.md` + `CRITIQUE.md` (the
   drain queues), `CANDIDATES.md`, `revamp/` (THE REVAMP part plans, kept
-  as the record), `reflexes.md` and `lessons.md` (the counted retro
-  ladder, linted by `scripts/check-lessons.mjs`). `node
+  as the record), `reflexes.md` (the short always-read list) and
+  `NEEDS_T.md` (T's moves, D94), both linted by
+  `scripts/check-lessons.mjs`. **One memory (D212):** what a Retro learns
+  is a line of `identity/footguns.md`, filed through a pending file and
+  written by settle; there is no other lessons list. `node
   scripts/plan-check.mjs` gates the shape in the root `npm test`. The v1
   build plan and briefs are in git (`git show
   fd21d04ab:plan/steps/01_build_plan.md`). There is no archive
@@ -443,13 +446,12 @@ them; update here first.
    `.githooks/pre-commit` auto-stages `telemetry/`, and `.githooks/pre-push`
    blocks if newer rows remain uncommitted. One shard per session, so the
    log never conflicts on merge. Session startup installs the hooks through `core.hooksPath`.
-   `plan/lessons.md` and `plan/NEEDS_T.md` are edited rows, not appended
-   ones, so they keep one shared file and merge **by slug** through
-   `scripts/lessons-merge.mjs` (`.gitattributes`; session startup registers
-   `merge.lessons.driver` beside the hooks): one row per slug, higher
-   `seen`, later `last`, unioned citations, `guarded by` over `open`. It
-   refuses with conflict markers where the result would break a cap or the
-   two sides rewrote the same text; a human resolves those.
+   `plan/NEEDS_T.md` holds edited rows, not appended ones, so it keeps one
+   shared file and merges **by slug** through `scripts/lessons-merge.mjs`
+   (`.gitattributes`; session startup registers `merge.lessons.driver`
+   beside the hooks): one row per slug, higher `seen`, later `last`. It
+   refuses with conflict markers where the result would break the byte cap
+   or the two sides rewrote the same text; a human resolves those.
    The build plan's own driver (`merge.buildplan`) retired with the build
    plan at the nexus v2 cut-over (phase NX1d); `scripts/build-plan-merge.mjs`
    stays only as the clash-settling core `deadlines-merge.mjs` imports. Two

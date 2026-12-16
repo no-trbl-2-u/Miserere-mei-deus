@@ -1008,9 +1008,9 @@ satisfied for exactly these.)
 
 **D94 — T's moves are never lessons.** (T, attended, 2026-10-14; amends R11's retro, made during the R11 watch at T's word.)
 
-- The retro first asks whose move the fix is. One only T can make (rotate or renew a token or secret, finish an OAuth, a console click, a tool on T's machine) goes to `plan/NEEDS_T.md`, not `plan/lessons.md`: it never climbs the 2× ladder, never becomes a `PHASE_CANDIDATES` automation row, and the loop ships no code to work around it. Ticks bump its `seen` and use its workaround; every `/march` tick lists the open rows; `/oversight` asks about them first; T clears a row by deleting it.
+- The retro first asks whose move the fix is. One only T can make (rotate or renew a token or secret, finish an OAuth, a console click, a tool on T's machine) goes to `plan/NEEDS_T.md`, not the lessons list: it never climbs the 2× ladder, never becomes a `PHASE_CANDIDATES` automation row, and the loop ships no code to work around it. Ticks bump its `seen` and use its workaround; every `/march` tick lists the open rows; `/oversight` asks about them first; T clears a row by deleting it.
 - `scripts/check-lessons.mjs` lints the new file and refuses a lesson whose rule hands the fix to T ("T to …") or a slug in both files.
-- First move: `env-token-stale` (the `.env` `GH_TOKEN` returning 401) leaves `lessons.md`; its 401-retry candidate is dropped and the keyring-loader candidate narrowed to the worktree case (`worktree-no-env`), which is the loop's.
+- First move: `env-token-stale` (the `.env` `GH_TOKEN` returning 401) leaves the lessons list; its 401-retry candidate is dropped and the keyring-loader candidate narrowed to the worktree case (`worktree-no-env`), which is the loop's.
 
 **D95 — Every PR but a plan merges on a green adversarial review.** (T, attended, 2026-10-20; amends D86. Ratified in session, ahead of the Part 4 shadow table the RV1 brief had made the trigger: T's call.)
 

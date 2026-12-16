@@ -168,7 +168,7 @@ Recorded as the next free D-numbers (D84 onward; D83 went to RC2) in
 |---|---|---|
 | a | Which ticks open a PR? | **Every tick whose diff touches anything outside `plan/`, `telemetry/`, `docs/reports/`.** Plan-only commits (queue rows, pass counters, build-plan ticks of a merged PR) and telemetry still push straight to `main`, or every PR conflicts on `AUDIT.md`/`CRITIQUE.md`. |
 | b | How many loop PRs may be open at once? | **3.** At the cap `/march` does triage and critique's audit pass (no fixes), reports "waiting on T: PRs #a, #b, #c", and ends. |
-| c | Who merges? | **T, by hand.** No auto-merge (the repo has it disabled; lessons.md deploy #4). A PR open 7 days is flagged in the tick's output, never closed by the loop. |
+| c | Who merges? | **T, by hand.** No auto-merge (the repo has it disabled; the lessons list's deploy #4). A PR open 7 days is flagged in the tick's output, never closed by the loop. |
 | d | What keeps a PR green? | **A Haiku `pr-autofix` run per red check, two attempts per PR**, then the label `loop:pr-stuck` and a line in the next tick's report. Conflicts with `main` are resolved by `pr-resolve` on every push to `main`. |
 | e | Content per surface (cards, keywords, enemies, relics, maps, NPCs, events, art) | **Cards and keywords: owner-only (D37). Everything else: loop-shippable only as a plotted phase with a brief T wrote or approved**; nothing from `/expand`. Art stays owner-only (B8). |
 | f | `/expand`'s posture now that T has `/plot` | **strict**: `/expand` files candidates only from measured signals (AUDIT, CRITIQUE, perf, telemetry) and never from design surfaces. `/oversight` still promotes; `/plot` is the owner's promoter. |
@@ -317,12 +317,12 @@ Recorded as the next free D-numbers (D84 onward; D83 went to RC2) in
 **5. The loop learns: retro and a counted lessons ladder.**
 - A **Retro** step closes `ship-a-phase`, `iterate`, `critique`, `fix-ci`
   and `plot` (even a tick that shipped nothing): bump or add a lesson in
-  `plan/lessons.md`; a lesson **seen twice** is automated in the same tick
+  the lessons list (retired into `identity/footguns.md` by D212); a lesson **seen twice** is automated in the same tick
   (a guard check, a test, a lint) or, if that is a phase of its own, a
   `PHASE_CANDIDATES` row naming the automation; tighten the skill's own
   file if one of its steps misled you (it may only get safer or clearer);
   "retro: clean" is a valid outcome. Commit `lessons: retro <verb> <N>`.
-- `plan/lessons.md` format: one bullet per lesson,
+- The lessons list's format: one bullet per lesson,
   `- **slug** · trap → rule · seen N× · last YYYY-MM-DD · open | guarded by <hook/test>`,
   ≤500 bytes, under its `@domain:` anchor. Migrate the six existing
   entries. The retro may promote to `plan/reflexes.md` directly when a
@@ -335,7 +335,7 @@ Recorded as the next free D-numbers (D84 onward; D83 went to RC2) in
   or is merged; the budget forces graduation).
 - Skills cite lessons inline where they bite (`… (lesson
   \`shared-tree-sweep\`)`), the way hunt's `next.md` names footguns.
-  Start with lessons.md deploy #1–#5 at the steps they came from.
+  Start with the lessons list's deploy #1–#5 at the steps they came from.
 
 **6. R0 archive and zero-invocation verbs** (unchanged from the R0 text).
 Review `git show archive-pre-revamp:plan/archive/2026-09-28-revamp-r0/...`

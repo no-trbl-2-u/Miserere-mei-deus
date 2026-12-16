@@ -7,9 +7,11 @@ budget: search it before adding a line, don't read it before building.
 **Guarded** lines are automated, and a line is marked guarded only after its test is run failing with the trap put back (spec 150, 2026-11-04). A run adds or bumps a line only through
 a pending file (`plan/pending/README.md`); settle writes this file.
 
-The loop's own moves, the counted retro ladder, stay in
-`plan/lessons.md`, and its always-read core in `plan/reflexes.md`. A
-trap has one home: search both lists before adding a line.
+This is the one memory (D212): what any Retro learns, the loop's own
+moves included, is a line here; there is no other lessons list.
+`plan/reflexes.md` is the short list read in full, and `plan/NEEDS_T.md`
+holds the fixes only T can make (D94). Search this file before adding a line.
+The guarded lines moved here from the retired lessons list (spec 207.7) were not re-proved by spec 150's trap-put-back run.
 
 One line each, at most 500 bytes, never wrapped:
 `- **slug** · trap → rule · seen N× · last YYYY-MM-DD · open | watch | guarded by <test/hook/file>`

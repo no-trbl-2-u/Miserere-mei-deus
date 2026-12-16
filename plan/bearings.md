@@ -202,7 +202,7 @@ Axiomancer/
 │   ├── bearings.md             # this file
 │   ├── AUDIT.md · CRITIQUE.md · CANDIDATES.md · NEEDS_T.md
 │   ├── revamp/                 # THE REVAMP record + part plans (D46–D83)
-│   ├── reflexes.md · lessons.md (counted retro ladder) · north-star-mork-borg.md
+│   ├── reflexes.md (always read) · north-star-mork-borg.md
 │   ├── README.md · NNN-<slug>.md · ARCHIVE.md   # nexus v2 roadmap, specs, archive (NX1d)
 │   ├── nexus.lock              # the kit ref this plan follows
 │   ├── ideas/ · labyrinth/     # art-pipeline options · Labyrinth design + acts
@@ -287,13 +287,16 @@ ambiguity.)
     T fires them (AGENTS.md rule 8). `/plot` is to the build plan what
     `/jot` is to `plan/CRITIQUE.md`.
   - **`/iterate` fixes in-tick defects** in their own commit (D90).
-  - **Every closing verb ends with a Retro** into the counted
-    `plan/lessons.md` ladder: seen 2× → automated that tick; seen 3×
-    across verbs → `reflexes.md`, reviewed by `/oversight` after the fact.
-    Only the loop's own moves are lessons: a fix only T can make (a
-    token, a secret, an OAuth, a console click) goes to
-    `plan/NEEDS_T.md`, listed every tick and asked first by
-    `/oversight`, never automated around (D94).
+  - **Every closing verb ends with a Retro, into one memory (D212):**
+    what it learns is a line of `identity/footguns.md`, filed through a
+    pending file (a `footguns:` sighting or a `## Footguns` line) and
+    written by settle, which counts it, keeps Open in budget and plots
+    its automation at 2 sightings. There is no other lessons list;
+    `plan/reflexes.md` is the short list read in full, and a rule enters
+    it only at `/oversight`, with T. A fix only T can make (a token, a
+    secret, an OAuth, a console click) goes to `plan/NEEDS_T.md`, listed
+    every tick and asked first by `/oversight`, never automated around
+    (D94).
   **The Act 1 checkpoint is tagged `v0.1.0-checkpoint`** (commit `9ddba0f8`,
   2026-10-02; GitHub release and EAS preview APK linked from it). To reset to
   it: `git switch -c <branch> v0.1.0-checkpoint`.
