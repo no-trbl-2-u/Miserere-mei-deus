@@ -23,8 +23,8 @@ Settle then retires the spec (file, row, a `spec complete`
 archive line, any `Follow-ups` to `plan/CANDIDATES.md`); with
 no `absorb:` the close is held and `pr-resolve` goes red.
 **The Retro's outcome is a front-matter line on every close:**
-`retro: clean`, or what it filed, `lesson:<slug>`, `footgun`
-(this file names a trap) and `needs-t:<slug>`, comma-separated.
+`retro:`, with the values `skills/next.md` Step 6 lists (the Retro is `skills/march.lanes.md`, the
+"Retro" note).
 `plan-check` fails the PR without it (`plan/pending/README.md`).
 <!-- /miserere:local -->
 

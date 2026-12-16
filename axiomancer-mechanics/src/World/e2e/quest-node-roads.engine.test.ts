@@ -40,7 +40,7 @@ function def(name: MapName, extra: Partial<MapDefinition>): MapDefinition {
 }
 
 const POOLS: Record<string, MapEventPayload> = {
-    q: { kind: 'quest', questline: 'ql1c-roads-line', node: 1 },
+    q: { kind: 'quest', questline: 'ql1c-roads-line', node: 1, description: 'A line.', lockedLine: 'Not yet.' },
     h: { kind: 'hazard', damage: 1 },
 };
 

@@ -21,7 +21,6 @@ import {
     type VillageVisit,
 } from '@mechanics';
 import { removableCards, selectVillageVM, villageHubCounters } from '../village.engine';
-import { VILLAGE_HOST_LINE } from '../village.copy';
 import type { AppStoreState } from '@/state/store';
 
 type VillageState = Pick<AppStoreState, 'event' | 'player'> & { flags?: readonly string[] };
@@ -73,6 +72,7 @@ function makeState(opts: {
                   event: {
                       kind,
                       villageName,
+                      description: 'A test host.',
                       merchants,
                       ...(rest ? { rest: { price: 6 } } : {}),
                       ...(cardShop ? { cardShop: { cardIds: CARDS, price: 6 } } : {}),
@@ -255,8 +255,8 @@ describe('the hub (168 A1)', () => {
         expect(villageHubCounters({ ...vm, anvil: { variants: [], cheapestWork: 4 } })).toEqual(['smith']);
     });
 
-    it("speaks the village's description as the host's line, else the placeholder", () => {
-        expect(selectVillageVM(makeState({})).hostLine).toBe(VILLAGE_HOST_LINE);
+    it("speaks the village's own description as the host's line", () => {
+        expect(selectVillageVM(makeState({})).hostLine).toBe('A test host.');
         const state = makeState({});
         (state.event.pending!.event as { description?: string }).description = 'Salt on everything.';
         expect(selectVillageVM(state).hostLine).toBe('Salt on everything.');

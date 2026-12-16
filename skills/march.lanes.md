@@ -137,7 +137,7 @@ whether `/iterate` hands an empty tick to `/expand`
 (`skills/iterate.md` §6, failure mode 6).
 
 Read `plan/bearings.md` → "Plan expansion posture", then the
-metadata header at the top of `plan/PHASE_CANDIDATES.md` (same
+metadata header at the top of `plan/CANDIDATES.md` (same
 shape as CRITIQUE's). Due when **all five** hold:
 
 1. Posture is not **strict**.
@@ -296,7 +296,7 @@ gh pr checks "loop/<verb>-<slug>" --repo "$GH_REPO" --required --watch --fail-fa
   ## Verify
   - `<command>` -> <summary>
 
-  Retro: <clean | lesson:<slug>, footgun, needs-t:<slug>>
+  Retro: <the outcome, as the "Retro" note below says>
 
   Closes #<mirror issue>
   ```
@@ -305,9 +305,8 @@ gh pr checks "loop/<verb>-<slug>" --repo "$GH_REPO" --required --watch --fail-fa
   critique and the other verbs that open their own PR; review-fix cannot
   edit a PR body, so its commit-body line is a note); a chunk's close carries `retro:` in its
   pending file instead. `pr-review.yml` runs `scripts/pr-retro.mjs`
-  and fails a `loop:pr` or `plot` PR with neither. A `lesson:<slug>` or
-  `needs-t:<slug>` names a row already in `plan/lessons.md` or
-  `plan/NEEDS_T.md` on the head.
+  and fails a `loop:pr` or `plot` PR with neither. The values, and what
+  each names, are the "Retro" note's step 5.
 
   `## Acceptance` lists the brief's IDs the PR closes; drop the
   section for a fix with no brief. **Each ticked line names its
@@ -364,8 +363,11 @@ gh pr checks "loop/<verb>-<slug>" --repo "$GH_REPO" --required --watch --fail-fa
 
 ### Retro
 
-Closes `ship-a-phase`, `iterate`, `critique`, `fix-ci`, `plot` and `review-fix`,
-even a tick that shipped nothing. Lesson format and the ladder live
+Closes `next`, `ship-a-chunk`, `iterate`, `critique`, `fix-ci`, `review-fix`,
+`plot`, `messy`, `bug`, `pilot`, `heads-down`, `oversight`, `digest`, `expand`,
+`triage`, `consolidate` and `lane-creator`, even a tick that shipped nothing.
+Every other file points here by this path (`skills/march.lanes.md`, the
+"Retro" note); none restates the steps or the token list. Lesson format and the ladder live
 in the `plan/lessons.md` header; `scripts/check-lessons.mjs` lints it.
 
 0. **Whose move is the fix? (D94)** For each thing that bit, ask who
@@ -374,7 +376,7 @@ in the `plan/lessons.md` header; `scripts/check-lessons.mjs` lints it.
    **not a lesson**: bump or add its row in `plan/NEEDS_T.md` (format
    in that file's header), use its workaround, and say so in the
    tick's output. It never climbs the ladder below, never becomes a
-   `PHASE_CANDIDATES` automation row, and the loop ships no code to
+   `plan/CANDIDATES.md` automation row, and the loop ships no code to
    work around it. What the loop itself can change (a step, a script,
    a test) goes on to step 1. A mixed case splits: T's half to
    `NEEDS_T.md`, the loop's half (if any stands on its own) a lesson.
@@ -383,7 +385,7 @@ in the `plan/lessons.md` header; `scripts/check-lessons.mjs` lints it.
    `seen N×` and `last` date; if not, add one under its `@domain:`.
 2. A lesson now **seen 2×** is automated in this tick (a guard check,
    a test, a lint) and marked `guarded by <hook/test>`; if the
-   automation is a phase of its own, file a `PHASE_CANDIDATES` row
+   automation is a phase of its own, file a `plan/CANDIDATES.md` row
    naming it.
 3. A lesson seen **3× across verbs** may be promoted to
    `plan/reflexes.md` directly; `/oversight` reviews promotions after
@@ -580,7 +582,7 @@ merge.
 
 #### Step 12.9 — Retro
 
-Run `skills/march.md` §3 "Retro" for this tick. A lessons commit
+Run the Retro (`skills/march.lanes.md`, the "Retro" note) for this tick. A lessons commit
 rides the PR (push it to the branch).
 
 #### Step 13 — Done
@@ -667,7 +669,7 @@ Canonical in `plan/revamp/README.md` §5; in short:
 
 The loop does not generate briefs (R11). A row without one is not
 pickable; the tick files "needs a brief: `/plot <N>`" in
-`plan/PHASE_CANDIDATES.md` and returns. T writes briefs with `/plot`
+`plan/CANDIDATES.md` and returns. T writes briefs with `/plot`
 or attended `/plan-a-phase`; the format is `skills/plan-a-phase.md`
 §4.
 

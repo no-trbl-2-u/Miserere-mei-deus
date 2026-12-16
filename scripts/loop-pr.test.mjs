@@ -45,6 +45,45 @@ test('pr-autofix fires on every verify-* workflow', () => {
   }
 })
 
+test('pr-autofix also fires on a failed pr-review run, gated on the verify-gate job', async () => {
+  assert.match(autofix, /workflows: \[[^\]]*\bpr-review\b/)
+  assert.match(autofix, /node scripts\/pr-autofix-gate\.mjs --run "\$RUN_ID"/)
+  assert.match(autofix, /if: steps\.run\.outputs\.fixable == 'true'/, 'the PR check waits on the run verdict')
+  assert.match(autofix, /\[ "\$verdict" = "fix" \]/)
+  assert.match(autofix, /fixable=true/)
+  assert.match(autofix, /fixable=false/)
+  assert.match(autofix, /--repo "\$GH_REPO"/)
+  assert.match(autofix, /sparse-checkout: scripts/)
+  assert.match(autofix, /ref: \$\{\{ github\.event\.repository\.default_branch \}\}/, 'the gate script is the default branch\'s')
+  assert.match(autofix.split(/\njobs:\n/)[0], /^ {2}actions: read$/m, 'workflow-level actions stays read')
+  assert.match(job(autofix, 'fix'), /^ {4}permissions:\n(?: {6}.*\n)*? {6}actions: read$/m, 'the agent job never writes actions')
+  assert.doesNotMatch(job(autofix, 'fix') + job(autofix, 'gate'), /actions: write/)
+  const rerun = job(autofix, 'rerun')
+  assert.match(rerun, /needs: \[gate, fix\]/)
+  assert.match(rerun, /needs\.fix\.result == 'success' && github\.event\.workflow_run\.name == 'pr-review'/)
+  assert.match(rerun, /^ {6}actions: write$/m)
+  assert.match(rerun, /GH_TOKEN: \$\{\{ github\.token \}\}/, 'the workflow token, not GH_PAT')
+  assert.match(rerun, /\[ "\$head" != "\$HEAD_SHA" \]/, 'only when the head did not move')
+  assert.match(rerun, /HEAD_SHA: \$\{\{ github\.event\.workflow_run\.head_sha \}\}/)
+  assert.match(rerun, /rerun-failed-jobs/)
+  const gate = read('scripts/pr-autofix-gate.mjs')
+  assert.match(gate, /actions\/runs\/\$\{id\}\/jobs\?per_page=100/)
+  assert.match(gate, /GATE_JOB = 'verify-gate'/)
+  const { decide } = await import('./pr-autofix-gate.mjs')
+  assert.equal(decide({ workflow: 'pr-review', jobs: [{ name: 'verify-gate', conclusion: 'failure', steps: [{ name: 'Retro recorded', conclusion: 'failure' }] }] }).fix, true)
+  assert.equal(decide({ workflow: 'pr-review', jobs: [{ name: 'verify-gate', conclusion: 'success' }, { name: 'review', conclusion: 'failure' }] }).fix, false)
+  assert.equal(decide({ workflow: 'pr-review', jobs: [] }).fix, false)
+  assert.equal(decide({ workflow: 'verify-mobile', jobs: [] }).fix, true)
+})
+
+test('fix-ci names the two fixable verify-gate reds and the re-run after a body edit', () => {
+  const s = read('skills/fix-ci.md')
+  assert.match(s, /Retro: clean/)
+  assert.match(s, /guard-test: /)
+  assert.match(s, /^### A red `verify-gate`/m)
+  assert.match(s, /`rerun` job/)
+})
+
 test('pr-autofix only acts on red, non-main, same-repo pull_request runs', () => {
   assert.match(autofix, /workflow_run\.conclusion == 'failure'/)
   assert.match(autofix, /workflow_run\.head_branch != 'main'/)
@@ -1220,9 +1259,10 @@ test('hasMarker finds conflict markers and nothing else', () => {
 // --- every closing verb ends with a Retro ------------------------------------
 
 test('a shipped chunk, iterate, critique, fix-ci, plot and review-fix each run the Retro', () => {
-  for (const f of ['march.lanes', 'iterate.lanes', 'critique', 'fix-ci', 'plot']) {
-    assert.match(read(`skills/${f}.md`), /skills\/march\.md` §3 "Retro"/, f)
+  for (const f of ['iterate.lanes', 'critique', 'fix-ci', 'plot']) {
+    assert.match(read(`skills/${f}.md`).replace(/\s+/g, ' '), /the Retro \(`skills\/march\.lanes\.md`, the "Retro" note\)/, f)
   }
+  assert.match(march, /Run the Retro \(`skills\/march\.lanes\.md`, the "Retro" note\) for this tick/)
   assert.match(read('skills/review-fix.md'), /\*\*Retro\.\*\*[^]*PR body's\s+`Retro:` line/, 'review-fix has a Retro step that rewrites the PR body line (207.4)')
   assert.match(march, /### Retro\n/)
 })
@@ -1244,7 +1284,7 @@ test('every skill that opens a PR through loop-land or gh pr create carries the 
 
 test('every closing path names where the Retro outcome is recorded', () => {
   const flat = (f) => read(f).replace(/\s+/g, ' ')
-  assert.match(flat('skills/next/land.md'), /`retro: clean`, or what it filed, `lesson:<slug>`, `footgun`/, 'land.md local block')
+  assert.match(flat('skills/next/land.md'), /`retro:`, with the values `skills\/next\.md` Step 6 lists/, 'land.md local block')
   assert.match(flat('skills/march.lanes.md'), /a chunk's pending close carries `retro: clean`/, 'the Retro notes, step 5')
   assert.match(flat('skills/heads-down.md'), /each iteration's close records the outcome as `retro:`/)
   assert.match(flat('skills/pilot.md'), /recorded in each worker's pending close as `retro:`/)
@@ -1253,9 +1293,9 @@ test('every closing path names where the Retro outcome is recorded', () => {
 
 test('the Retro and pr-watch wording edits are pinned as written', () => {
   const flat = (f) => read(f).replace(/\s+/g, ' ')
-  assert.match(flat('skills/next.md'), /a `peek` run has no pending close, so it records nothing and reports any trap/, 'next.md Step 6: peek has no close')
-  assert.match(flat('skills/plot.md'), /`lesson:<slug>` or `needs-t:<slug>` names a row already in `plan\/lessons\.md` or `plan\/NEEDS_T\.md` on the head/, 'plot.md slug note')
-  assert.match(read('skills/march.lanes.md'), /^ *Retro: <clean \| lesson:<slug>, footgun, needs-t:<slug>>$/m, 'march.lanes template: the Retro: line carries nothing after its value, since retroLine reads to end of line')
+  assert.match(flat('skills/next.md'), /a `peek` run records nothing/, 'next.md Step 6: peek has no close')
+  assert.match(flat('skills/plot.md'), /the outcome of 7\.1's Retro \(the values are the "Retro" note's\)/, 'plot.md slug note')
+  assert.match(read('skills/march.lanes.md'), /^ *Retro: <the outcome, as the "Retro" note below says>$/m, 'march.lanes template: the Retro: line carries nothing after its value, since retroLine reads to end of line')
   assert.match(flat('skills/march.lanes.md'), /each open `loop:pr` PR older than 7 days \("open 7d\+, waiting on T"; `node scripts\/loop-land\.mjs count` gives the numbers but no ages, so read each PR's `created_at`/, 'pr-watch run line')
 })
 

@@ -29,7 +29,8 @@ subagent, in the background (foreground when headless), L
 chunks to a Workflow (build, adversarial verify, fix). While
 a builder runs, the lead acts on a board `REBOOT` line. The
 lead runs the gate, writes the pending close, lands per owner
-mode, releases the claim and runs the retro.
+mode, releases the claim and runs the retro (`skills/march.lanes.md`, the
+"Retro" note).
 
 Under `/loop`, `/march` or `/heads-down` the user is not
 present: never ask, take the recommended default and list each

@@ -59,7 +59,7 @@ that fix it. You are reading the copy.
 <!-- miserere:local: a fix round runs the Retro again (spec 207, A5); docs/nexus-deviations.md § Carried -->
 5. **Retro.** Before the commit, ask what bit: a failed command, a
    fix that needed two tries, a HIGH that showed a trap. Run the Retro
-   note of `skills/march.lanes.md`, then rewrite the token where a
+   (`skills/march.lanes.md`, the "Retro" note), then rewrite the token where a
    reader looks: the pending close's `retro:` on the branch, or the
    PR body's `Retro:` line (`gh pr edit`). The commit body carries no
    `Retro:` line. Staying `clean` is allowed; the retro report lists a

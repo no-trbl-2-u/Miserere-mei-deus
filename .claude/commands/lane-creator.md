@@ -104,7 +104,9 @@ lands as one plan PR from a fresh branch off `origin/main`,
 `plan/<family>-<step slug>` (for example `plan/elementalist-ballot`), titled
 `plan: <Family> — <what this sitting did>`, labelled `area:cards`,
 `review:plan-only`, `risk:low`. It is not a `plot` PR, so it does not wait on
-T (D101). Step 8's PR is `/plot`'s.
+T (D101). Step 8's PR is `/plot`'s. Each plan PR's body ends with the
+`Retro:` line, as `/plot`'s does: run the Retro first (`skills/march.lanes.md`,
+the "Retro" note) and say how it went there.
 
 Close every sitting in two or three lines: the step done, the PR, and what is
 waiting on T next (the vote, a ruling, a merge).

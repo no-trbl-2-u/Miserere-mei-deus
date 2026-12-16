@@ -107,7 +107,8 @@ export interface VillagePayload {
     cardShop?: true;
     /** The Anvil counter, when this village has a smith. */
     anvil?: VillageAnvil;
-    description?: string;
+    /** The host's line on the hub; required, no fallback stands in for it. */
+    description: string;
 }
 
 export interface CutscenePayload {
@@ -263,13 +264,14 @@ export interface QuestPayload {
     questline: QuestlineId;
     /** 1-based: the node's place in the questline. */
     node: number;
-    description?: string;
+    /** The giver's offer line; required, no fallback stands in for it. */
+    description: string;
     /**
      * The node's own refusal line, shown when the player reaches it too early
      * (stage `locked`: the step it turns in is not yet held). Authored
-     * content, never saved.
+     * content, never saved; required, no fallback stands in for it.
      */
-    lockedLine?: string;
+    lockedLine: string;
     /**
      * The giver's line once the step this node turns in is being handed over
      * (stage `turn-in`) or has been paid. `description` speaks the other
@@ -330,7 +332,7 @@ export type ResolvedEvent =
         cardShop?: VillageCardShop;
         equipmentShop?: VillageEquipmentShop;
         anvil?: VillageAnvil;
-        description?: string;
+        description: string;
     }
     // `slot: 'before'`: a node's scene (`NodeScene.before`), played ahead of the
     // node's own event; the node is not spent and its arrival is still owed, so
@@ -361,8 +363,8 @@ export type ResolvedEvent =
         stage: QuestNodeStage;
         behind?: QuestStepView;
         ahead?: QuestStepView;
-        description?: string;
-        /** The node's refusal line, present only while the stage is `locked` and one is authored. */
+        description: string;
+        /** The node's refusal line, present only while the stage is `locked`. */
         lockedLine?: string;
         /** The node's turn-in line, when it has one (authored, never saved). */
         turnInLine?: string;

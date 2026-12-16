@@ -131,9 +131,9 @@ own loop shape with its own cadence.
      <one-line note>
    ```
 
-7. **Retro, then gate + commit + land.** First run `skills/march.md`
-   §3 "Retro", before the PR is opened: its outcome is the body's
-   `Retro:` line, and a lessons commit it makes goes on
+7. **Retro, then gate + commit + land.** First run the Retro (`skills/march.lanes.md`, the "Retro" note),
+   before the PR is opened: its outcome is the body's
+   `Retro:` line, and a commit it makes goes on
    `loop/consolidate-<YYYY-MM-DD>` before the push. Then
    `npm run verify` foreground, then
    one commit `consolidate: <YYYY-MM-DD>` on `loop/consolidate-<YYYY-MM-DD>`

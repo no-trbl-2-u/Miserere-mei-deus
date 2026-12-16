@@ -267,12 +267,13 @@ or a catch when its fix cites that pass's finding).
 
 ### Step 4.5 — Retro
 
-Run `skills/march.md` §3 "Retro" before the PR is opened (a transport hiccup, a flaky
-fixture, a finding the self-assess had to drop twice are all
-lessons). Its
-outcome (`clean`, or `lesson:<slug>`, `footgun`, `needs-t:<slug>`) is
-what the PR body's `Retro:` line says in the next step. A lessons
-commit the Retro makes goes on the branch now, so the push carries it.
+Run the Retro (`skills/march.lanes.md`, the "Retro" note) before the PR is opened (a transport hiccup, a flaky
+fixture, a finding the self-assess had to drop twice all count). Its
+outcome is what the PR body's `Retro:` line says in the next step, and any
+commit it makes goes on the branch now, so the push carries it. After the
+check watch, look again: a red check you fixed in this tick, or a trap the
+review named, is a Retro the PR did not have when it opened, so run the Retro
+once more and rewrite the `Retro:` line to match.
 
 ### Step 5 — Commit + land
 

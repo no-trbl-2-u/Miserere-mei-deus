@@ -172,9 +172,8 @@ gh issue close "$NUM" --repo "$GH_REPO" --reason "not planned"
 
 ### Step 4.5 — Retro
 
-Run `skills/march.md` §3 "Retro" before the PR is opened. Its
-outcome (`clean`, or `lesson:<slug>`, `footgun`, `needs-t:<slug>`) is
-what the PR body's `Retro:` line says in the next step. A lessons
+Run the Retro (`skills/march.lanes.md`, the "Retro" note) before the PR is opened. Its
+outcome is what the PR body's `Retro:` line says in the next step. A
 commit the Retro makes goes on the branch now, so the push carries it.
 
 ### Step 5 — Commit + land (if any backlog changes)

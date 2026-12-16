@@ -4,7 +4,7 @@
 > `reflexes.md` (always read in full), this file is read **by
 > offset**: a skill greps for its own `<!-- @domain:x -->` anchor and
 > reads from there. Written by the **Retro** step that closes every
-> shipping verb (`skills/march.md` §3 "Retro"); linted by
+> shipping verb (`skills/march.lanes.md`, the "Retro" note); linted by
 > `scripts/check-lessons.mjs` (root `npm test` and the post-write
 > guard).
 >
