@@ -158,7 +158,7 @@ test('kindOf maps each queue file', () => {
   assert.equal(kindOf('plan/CANDIDATES.md'), 'candidates')
   assert.equal(kindOf('plan/PHASE_CANDIDATES.md'), 'candidates')
   assert.equal(kindOf('plan/steps/01_build_plan.md'), 'status')
-  assert.equal(kindOf('plan/lessons.md'), null)
+  assert.equal(kindOf('plan/NEEDS_T.md'), null)
 })
 
 test('the live queue files pass', () => {

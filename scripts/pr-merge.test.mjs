@@ -276,7 +276,7 @@ test('the audit comment names the head and the run and carries the marker', () =
 
 // --- the merged-tree check (phase MD1c) ---------------------------------------
 
-const RED = [{ name: 'check-lessons', detail: 'plan/lessons.md: duplicate slug x' }]
+const RED = [{ name: 'check-lessons', detail: 'plan/NEEDS_T.md: duplicate slug x' }]
 
 test('treeVerdict: green goes on, red updates once, red after an update or a failed update holds naming the lint', () => {
   assert.equal(treeVerdict({ red: [] }).action, 'go')
@@ -319,7 +319,7 @@ test('the live plan passes the tree lints, and a doubled lessons row fails them 
     run('config', 'user.email', 't@example.com')
     run('config', 'user.name', 't')
     fs.cpSync(path.join(root, 'plan'), path.join(repo, 'plan'), { recursive: true })
-    const file = path.join(repo, 'plan', 'lessons.md')
+    const file = path.join(repo, 'plan', 'NEEDS_T.md')
     const lines = fs.readFileSync(file, 'utf8').split('\n')
     const at = lines.findIndex((l) => l.startsWith('- **'))
     lines.splice(at + 1, 0, lines[at])
@@ -534,14 +534,14 @@ test('no pending file names a bare dash as a footgun: settle reads it as a slug 
   assert.deepEqual(dashed, [], 'leave the footguns line empty, or out')
 })
 
-test('the footgun list passes its lint, and a trap has one home across it and the lessons', () => {
+test('the footgun list passes its lint, and no slug is both a footgun and one of T\'s moves', () => {
   const root = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
   const cfg = loadConfig(root)
   const text = fs.readFileSync(path.join(root, cfg.footguns), 'utf8')
   assert.deepEqual(lintFootguns(text, cfg.footguns, cfg.limits), [])
   const slugs = (t) => [...t.matchAll(/^- \*\*([a-z0-9-]+)\*\* · /gm)].map((m) => m[1])
-  const lessons = new Set(slugs(fs.readFileSync(path.join(root, 'plan/lessons.md'), 'utf8')))
-  assert.deepEqual(slugs(text).filter((s) => lessons.has(s)), [])
+  const needsT = new Set(slugs(fs.readFileSync(path.join(root, 'plan/NEEDS_T.md'), 'utf8')))
+  assert.deepEqual(slugs(text).filter((s) => needsT.has(s)), [])
 })
 
 test('a refused settle is a failure someone sees, and names why', () => {

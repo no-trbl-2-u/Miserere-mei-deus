@@ -6,7 +6,7 @@
 //   node scripts/pr-resolve.mjs scan
 //       For each open, same-repo `loop:pr` or `plot` PR GitHub reports CONFLICTING:
 //       merge origin/main into its branch. Conflicts only in append-only files
-//       (telemetry shards, the plan queues, lessons) are settled by a union of
+//       (telemetry shards, the plan queues) are settled by a union of
 //       rows, then committed and pushed. Any other conflict is aborted and the
 //       branch is listed for a Haiku run; the list goes to $GITHUB_OUTPUT as
 //       `claude=<json [{pr, branch}]>` (stdout when not on Actions).
@@ -67,7 +67,6 @@ export function isUnionPath(file) {
       'plan/AUDIT.md',
       'plan/CRITIQUE.md',
       'plan/CANDIDATES.md',
-      'plan/lessons.md',
     ].includes(file)
   )
 }
@@ -356,11 +355,11 @@ function stage(n, file, cwd = ROOT) {
  * The slug-aware merge drivers `.gitattributes` names. The SessionStart hook
  * registers them for a Claude session; a workflow runner never runs that
  * hook, so without this a merge here falls back to a line merge and the union
- * below keeps both sides' bumps of one lesson as two rows (lesson
+ * below keeps both sides' bumps of one NEEDS_T row as two rows (footgun
  * `lessons-merge-dup-slug`).
  */
 export const MERGE_DRIVERS = [
-  { key: 'lessons', name: 'lessons.md and NEEDS_T.md by slug', driver: 'node scripts/lessons-merge.mjs %O %A %B %P' },
+  { key: 'lessons', name: 'plan/NEEDS_T.md by slug', driver: 'node scripts/lessons-merge.mjs %O %A %B %P' },
   { key: 'deadlines', name: 'plan/deadlines.md, insertions unioned and rows by cell', driver: 'node scripts/deadlines-merge.mjs %O %A %B %P' },
   { key: 'audit', name: 'plan/AUDIT.md by row', driver: 'node scripts/audit-merge.mjs %O %A %B %P' },
 ]

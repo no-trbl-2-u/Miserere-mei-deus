@@ -84,12 +84,12 @@ test('a backdated close with no retro: does not stand in for the PR line; a curr
 })
 
 test('a body lesson: or needs-t: slug must exist on the head, as in a close', () => {
-  const rows = { 'plan/lessons.md': '- **guard-test-noop** · a trap → a rule · seen 1×\n', 'plan/NEEDS_T.md': '- **ruleset-bypass-for-t** · x\n' }
+  const rows = { 'identity/footguns.md': '- **guard-test-noop** · a trap → a rule · seen 1×\n', 'plan/NEEDS_T.md': '- **ruleset-bypass-for-t** · x\n' }
   const read = (f) => rows[f] ?? null
   assert.equal(decideRetro(pr({ body: 'Retro: lesson:guard-test-noop, needs-t:ruleset-bypass-for-t', read })).state, 'pass')
   const bad = decideRetro(pr({ body: 'Retro: lesson:no-such-slug', read }))
   assert.equal(bad.state, 'fail')
-  assert.match(bad.why, /lesson:no-such-slug is not in plan\/lessons\.md/)
+  assert.match(bad.why, /lesson:no-such-slug is not in identity\/footguns\.md/)
   assert.match(decideRetro(pr({ body: 'Retro: needs-t:guard-test-noop', read })).why, /needs-t:guard-test-noop is not in plan\/NEEDS_T\.md/)
   assert.equal(decideRetro(pr({ body: 'Retro: footgun', read })).state, 'pass', 'footgun and clean name no slug')
 })
@@ -112,7 +112,10 @@ function cli(args, { meta, files, pending, extra = {} }) {
     g('init', '-q', '-b', 'main')
     for (const [k, v] of [['user.email', 't@example.com'], ['user.name', 't']]) g('config', k, v)
     fs.writeFileSync(path.join(repo, 'plan/pending/12.1.md'), pending ?? 'x\n')
-    for (const [f, text] of Object.entries(extra)) fs.writeFileSync(path.join(repo, f), text)
+    for (const [f, text] of Object.entries(extra)) {
+      fs.mkdirSync(path.dirname(path.join(repo, f)), { recursive: true })
+      fs.writeFileSync(path.join(repo, f), text)
+    }
     g('add', '-A')
     g('commit', '-q', '-m', 'c')
     const bin = path.join(dir, 'bin')
@@ -145,13 +148,13 @@ test('--pr reads the pending close at the head: a current close passes, a backda
   assert.equal(cli(['--pr', '9', '--head', '<head>'], { meta: meta(), files: ['plan/pending/12.1.md'], pending: old.replace('says: x', 'says: x\nretro: clean') }).code, 0, 'a PR opened after the cutoff whose close says how its Retro went passes whatever the close is dated')
 })
 
-test('--pr reads lessons.md at the head: a body slug the head lacks fails, one it has passes', () => {
+test('--pr reads identity/footguns.md at the head: an old body lesson slug the head lacks fails, one it has passes', () => {
   const lessons = '- **real-slug** · a trap → a rule · seen 1×\n'
-  const run = (body) => cli(['--pr', '9', '--head', '<head>'], { meta: meta({ body }), files: ['scripts/a.mjs'], extra: { 'plan/lessons.md': lessons } })
+  const run = (body) => cli(['--pr', '9', '--head', '<head>'], { meta: meta({ body }), files: ['scripts/a.mjs'], extra: { 'identity/footguns.md': lessons } })
   assert.equal(run('Retro: lesson:real-slug').code, 0)
   const r = run('Retro: lesson:made-up')
   assert.equal(r.code, 1)
-  assert.match(r.out, /lesson:made-up is not in plan\/lessons\.md/)
+  assert.match(r.out, /lesson:made-up is not in identity\/footguns\.md/)
 })
 
 test('--body-file exits by the line, and no arguments is a usage error', () => {
@@ -169,7 +172,7 @@ test('--body-file exits by the line, and no arguments is a usage error', () => {
 
 test('slugErrors treats a slug as text, so a regex character neither throws nor matches another row', () => {
   const read = () => '- **abc** · a row\n'
-  assert.deepEqual(slugErrors(['lesson:('], read), ['lesson:( is not in plan/lessons.md'])
+  assert.deepEqual(slugErrors(['lesson:('], read), ['lesson:( is not in identity/footguns.md'])
   assert.deepEqual(slugErrors(['needs-t:a.c'], read), ['needs-t:a.c is not in plan/NEEDS_T.md'], 'a dot is not a wildcard')
 })
 
@@ -211,7 +214,7 @@ test('both exemptions stand from RETRO_ALL_FROM: a telemetry-only PR and a nexus
 })
 
 test('A8: from the retirement day a body naming lesson:<slug> fails; opened before it, the old token still reads', () => {
-  const lessons = (f) => (f === 'plan/lessons.md' ? '- **guard-test-noop** · a trap → a rule · seen 1×\n' : null)
+  const lessons = (f) => (f === 'identity/footguns.md' ? '- **guard-test-noop** · a trap → a rule · seen 1×\n' : null)
   const late = decideRetro(pr({ body: 'Retro: lesson:guard-test-noop', created: LESSON_RETIRED_FROM, read: lessons }))
   assert.equal(late.state, 'fail')
   assert.match(late.why, /lesson:<slug> retired on /)

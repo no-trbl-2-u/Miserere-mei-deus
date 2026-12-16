@@ -50,14 +50,14 @@ export function retroError(value, day = LESSON_RETIRED_FROM) {
 const hasSlug = (text, slug) => new RegExp(`^- \\*\\*${String(slug).replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\*\\* ·`, 'm').test(text ?? '');
 
 /**
- * The `lesson:<slug>` and `needs-t:<slug>` tokens whose slug has no row in plan/lessons.md or plan/NEEDS_T.md, each as
- * a sentence. `read` gives a repo-relative file's text or null. Shared by a pending close and a PR body's `Retro:` line.
+ * The `lesson:<slug>` and `needs-t:<slug>` tokens whose slug has no line in identity/footguns.md (where the lessons rows
+ * moved, slugs kept, spec 207.7) or no row in plan/NEEDS_T.md, each as a sentence. `read` gives a repo-relative file's text or null. Shared by a pending close and a PR body's `Retro:` line.
  */
 export function slugErrors(tokens, read) {
   const out = [];
   for (const t of tokens) {
     const [kind, slug] = t.split(':');
-    if (kind === 'lesson' && !hasSlug(read('plan/lessons.md'), slug)) out.push(`lesson:${slug} is not in plan/lessons.md`);
+    if (kind === 'lesson' && !hasSlug(read('identity/footguns.md'), slug)) out.push(`lesson:${slug} is not in identity/footguns.md`);
     if (kind === 'needs-t' && !hasSlug(read('plan/NEEDS_T.md'), slug)) out.push(`needs-t:${slug} is not in plan/NEEDS_T.md`);
   }
   return out;

@@ -50,7 +50,7 @@ test('retroReport counts from git: closes added since the date, after settle del
     fs.rmSync(path.join(root, 'plan/pending/11.2.md'))
     fs.writeFileSync(path.join(root, 'plan/ARCHIVE.md'), '# Archive\n- 2026-12-10 · 11.1 · It works\n- 2026-12-10 · 11.2 · It works\n- 2026-12-10 · 01 · spec complete: x\n')
     commit('plan: settle 11.1, 11.2', '2026-12-11T10:00:00Z')
-    fs.writeFileSync(path.join(root, 'plan/lessons.md'), 'x\n')
+    fs.writeFileSync(path.join(root, 'plan/NEEDS_T.md'), 'x\n')
     commit('lessons: retro fix-ci 3', '2026-12-12T10:00:00Z')
     const r = retroReport({ root, since: '2026-12-01', ref: 'main' })
     assert.deepEqual({ closes: r.closes, clean: r.clean, none: r.none, settled: r.settled }, { closes: 2, clean: 1, none: 0, settled: 2 })
