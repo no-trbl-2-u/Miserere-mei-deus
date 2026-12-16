@@ -145,6 +145,9 @@ Re-read the board first (`announce.mjs read`). Then (`next/land.md` §3-4):
   (`gh pr create`), then `node scripts/claims.mjs pr <id> <n>`.
   In a `/heads-down` package: push the package branch, no PR
   (the package opens one at the end).
+<!-- miserere:local: a fix round runs the Retro again (spec 207, A5); docs/nexus-deviations.md § Carried -->
+- A fix on the PR: run the Retro again (`skills/march.lanes.md`), rewrite `retro:` in the branch's close.
+<!-- /miserere:local -->
 - A run is not done until main (or the PR) holds every commit.
 
 ### Step 6 — Release, retro, report

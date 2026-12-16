@@ -66,6 +66,12 @@ In parallel where independent:
    reads legacy rows; it never writes new ones. The same sweep reads
    `plan/NEEDS_T.md` (T's own moves, D94): every row there is open
    until T deletes it.
+<!-- miserere:local: a fix round runs the Retro again (spec 207, A6); docs/nexus-deviations.md § Carried -->
+10. **The Retro report (standing).** `node scripts/plan/retro-report.mjs
+    --since <date of the last oversight commit>` (a full clone; it exits 2
+    naming the fetch when shallow). When `clean, then a fix round: N` has
+    N > 0, read T the list under it. It fails nothing.
+<!-- /miserere:local -->
 
 ## 4. The briefing (~25 lines max)
 

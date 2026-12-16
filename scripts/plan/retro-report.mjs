@@ -16,6 +16,68 @@ import { fileURLToPath } from 'node:url'
 
 import { retroTokens } from './retro-local.mjs'
 
+// <!-- miserere:local: A6, spec 207 (docs/nexus-deviations.md) --> the report also lists a `clean` that a fix round followed.
+/** A fix round is a commit on the pull request whose subject starts with one of these: what /fix-ci and /review-fix write. */
+export const FIX_ROUND_PREFIXES = ['fix(ci)', 'fix(review)']
+
+/** True when a commit subject is a fix round's. */
+export const isFixRound = (subject) => FIX_ROUND_PREFIXES.some((p) => subject.startsWith(p))
+
+/**
+ * The `clean` closes and PR body lines a fix round followed. Each entry is one pull request (or, with no PR found, one close),
+ * deduplicated by its key; `lookup.subjectsOf(pr)` gives the PR's commit subjects, `lookup.prOf(sha)` the PR a commit landed by.
+ *
+ * @param {{ id: string, sha: string, tokens: string[]|null }[]} closes
+ * @param {{ number?: number, merged_at?: string|null, body?: string|null }[]|null} prs merged PRs, as fetched
+ * @param {string} since YYYY-MM-DD
+ * @param {{ prOf: (sha: string) => number|null, subjectsOf: (pr: number) => string[]|null }|null} lookup null: not measurable
+ * @returns {{ n: number, items: { name: string, subjects: string[] }[] }|null} null with no lookup
+ */
+export function cleanThenFix(closes, prs, since, lookup) {
+  if (!lookup) return null
+  const seen = new Map()
+  const consider = (name, pr) => {
+    const key = pr ? `#${pr}` : name
+    if (seen.has(key)) return
+    const subjects = pr ? lookup.subjectsOf(pr) : null
+    const fixes = (subjects ?? []).filter(isFixRound)
+    if (fixes.length) seen.set(key, { name: pr && !name.includes(`#${pr}`) ? `${name} (#${pr})` : name, subjects: fixes })
+  }
+  for (const c of closes) if (c.tokens?.includes('clean')) consider(c.id, lookup.prOf(c.sha))
+  for (const pr of prs ?? []) {
+    if (!pr?.number || !pr.merged_at || pr.merged_at.slice(0, 10) < since) continue
+    const value = /^Retro:[ \t]*(.*)$/m.exec(pr.body ?? '')?.[1]
+    if (value !== undefined && retroTokens(value.trim().toLowerCase())?.includes('clean')) consider(`PR #${pr.number}`, pr.number)
+  }
+  const items = [...seen.values()]
+  return { n: items.length, items }
+}
+
+/** The real lookup: `gh` for a commit's pull request and a pull request's commit subjects; null (with a warning) when `gh` fails. */
+export function ghLookup(root) {
+  let warned = false
+  const gh = (args) => {
+    try {
+      return execFileSync('gh', args, { cwd: root, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] })
+    } catch {
+      if (!warned) console.error('retro report: gh failed, so "clean, then a fix round" is not measured')
+      warned = true
+      return null
+    }
+  }
+  return {
+    prOf: (sha) => {
+      const out = gh(['api', `repos/{owner}/{repo}/commits/${sha}/pulls`, '--jq', '.[0].number'])
+      return /^\d+$/.test(out?.trim() ?? '') ? Number(out.trim()) : null
+    },
+    subjectsOf: (pr) => {
+      const out = gh(['api', '--paginate', `repos/{owner}/{repo}/pulls/${pr}/commits`, '--jq', '.[].commit.message | split("\n")[0]'])
+      return out === null ? null : out.split('\n').filter(Boolean)
+    },
+  }
+}
+// <!-- /miserere:local -->
+
 /**
  * The outcome buckets for a list of pending-file texts. A file with no `close:` is no chunk close and is left out. A
  * close with several tokens counts under each (a lesson and a footgun are both filed); `none` is a close with no `retro:`.
@@ -87,7 +149,7 @@ export function assertHistoryReaches({ root, since, ref }) {
 /** The pull requests of the repo at `root` (closed ones), or null with no `gh` or when it fails. */
 export function fetchPrs(root) {
   try {
-    const out = execFileSync('gh', ['api', '--paginate', 'repos/{owner}/{repo}/pulls?state=closed&per_page=100', '--jq', '.[] | {merged_at, body}'], { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] })
+    const out = execFileSync('gh', ['api', '--paginate', 'repos/{owner}/{repo}/pulls?state=closed&per_page=100', '--jq', '.[] | {number, merged_at, body}'], { cwd: root, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024, stdio: ['ignore', 'pipe', 'ignore'] })
     return out.split('\n').filter(Boolean).map((l) => JSON.parse(l))
   } catch {
     return null
@@ -95,7 +157,7 @@ export function fetchPrs(root) {
 }
 
 /** Everything the report counts, read from `ref` since `since` (YYYY-MM-DD) in the repo at `root`. */
-export function retroReport({ root, since, ref = 'origin/main', prs = null }) {
+export function retroReport({ root, since, ref = 'origin/main', prs = null, lookup = null }) {
   assertHistoryReaches({ root, since, ref })
   const files = (filter) => {
     const log = git(root, ['log', ref, '--full-history', `--since=${since}`, `--diff-filter=${filter}`, '--name-only', '--format=%x00%H', '--', 'plan/pending/'])
@@ -111,16 +173,22 @@ export function retroReport({ root, since, ref = 'origin/main', prs = null }) {
   const newest = new Map()
   for (const [sha, f] of files('AM')) if (added.has(f) && !newest.has(f)) newest.set(f, sha)
   const texts = []
+  const closes = []
   for (const [f, sha] of newest) {
     try {
-      texts.push(git(root, ['show', `${sha}:${f}`]))
+      const text = git(root, ['show', `${sha}:${f}`])
+      texts.push(text)
+      const fm = /^---\r?\n([\s\S]*?)\r?\n---/.exec(text)?.[1] ?? ''
+      const id = /^close:[ \t]*(\S+)/m.exec(fm)?.[1]
+      const value = /^retro:[ \t]*(.*)$/m.exec(fm)?.[1]
+      if (id) closes.push({ id, sha, tokens: value === undefined ? null : retroTokens(value) })
     } catch {
       // a file the commit added and a later path rename lost is not countable
     }
   }
   const archive = git(root, ['log', ref, '--full-history', `--since=${since}`, '-p', '--format=', '--', 'plan/ARCHIVE.md'])
   const settled = archive.split('\n').filter((l) => /^\+- \d{4}-\d\d-\d\d · \d{2,}\.\w+ /.test(l)).length
-  return { since, ref, ...countRetros(texts), settled, prs: prs ? countPrRetros(prs, since) : null }
+  return { since, ref, ...countRetros(texts), settled, prs: prs ? countPrRetros(prs, since) : null, fixRounds: cleanThenFix(closes, prs, since, lookup) }
 }
 
 export function describeReport(r) {
@@ -136,6 +204,9 @@ export function describeReport(r) {
     ...(r.prs
       ? [`merged pull requests with a Retro: line (since ${r.since}): ${r.prs.merged} merged`, `  clean: ${r.prs.clean}`, `  lesson: ${r.prs.lesson}`, `  footgun: ${r.prs.footgun}`, `  needs-t: ${r.prs.needsT}`, `  none: ${r.prs.none}`]
       : ['merged pull requests: skipped (--no-prs, or gh missing or failed)']),
+    ...(r.fixRounds
+      ? [`clean, then a fix round: ${r.fixRounds.n}`, ...r.fixRounds.items.map((i) => `  ${i.name}: ${i.subjects.join('; ')}`)]
+      : ['clean, then a fix round: not measured (no gh, or --no-prs)']),
   ].join('\n')
 }
 
@@ -152,7 +223,7 @@ function main() {
   const root = arg('--root') ?? execFileSync('git', ['rev-parse', '--show-toplevel'], { encoding: 'utf8' }).trim()
   try {
     const prs = process.argv.includes('--no-prs') ? null : fetchPrs(root)
-    console.log(describeReport(retroReport({ root, since, ref: arg('--ref') ?? 'origin/main', prs })))
+    console.log(describeReport(retroReport({ root, since, ref: arg('--ref') ?? 'origin/main', prs, lookup: prs ? ghLookup(root) : null })))
   } catch (e) {
     if (e.code !== 'SHALLOW') throw e
     console.error(e.message)

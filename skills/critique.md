@@ -308,6 +308,12 @@ If **zero** findings (rare): still update metadata, commit
 
 ### Step 6 — Confirm deploy
 
+<!-- miserere:local: a fix round runs the Retro again (spec 207, A5); docs/nexus-deviations.md § Carried -->
+If the PR took a fix round (a `fix(ci)` or `fix(review)` commit, here or by
+`pr-autofix`), run the Retro note of `skills/march.lanes.md` again and
+rewrite the PR body's `Retro:` line (`gh pr edit`).
+<!-- /miserere:local -->
+
 ```bash
 npm run deploy:check
 ```
