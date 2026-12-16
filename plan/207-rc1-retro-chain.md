@@ -23,7 +23,7 @@ The sample is small: 16 closes and 9 body lines over 8 days. Items 3 to 7 do not
 
 ### What exists today
 
-- **D206** (2026-12-06): a close carries `retro:`, a loop or plot pull request that closes no chunk carries `Retro:`; `scripts/plan/retro-local.mjs` (grammar, `RETRO_FROM`), `scripts/pr-retro.mjs` (the `verify-gate` step), `scripts/loop-land.mjs open` (refuses a body the gate would fail, 206.1).
+- **D206** (2026-12-06): a close carries `retro:`, a loop or plot pull request that closes no chunk carries `Retro:` (from 2026-12-16, every same-repo pull request that closes no chunk, 207.3); `scripts/plan/retro-local.mjs` (grammar, `RETRO_FROM`), `scripts/pr-retro.mjs` (the `verify-gate` step), `scripts/loop-land.mjs open` (refuses a body the gate would fail, 206.1).
 - **Settle's footgun ladder** (`scripts/plan/settle.mjs`): a pending file's `footguns:` sighting bumps a line of `identity/footguns.md`; a new `## Footguns` line adds one; an open line that reaches 2 sightings gets an `automate <slug>` chunk in spec 99 and an Asap entry; single sightings move to Watch to keep Open at 30. `identity/footguns.md` holds 30 Open, 9 Watch and 18 Guarded lines in the row shape `plan/lessons.md` uses.
 - **Spec 206** (206.2 and 206.3 open): a red `verify-gate` on a `loop:pr` pull request gets the two-try `/fix-ci`. This spec changes nothing of it.
 
@@ -59,7 +59,6 @@ The sample is small: 16 closes and 9 body lines over 8 days. Items 3 to 7 do not
 
 - **A2** No file under `skills/`, `.claude/commands/` or `plan/` says `skills/march.md` §3 "Retro". Every `skills/` and `.claude/commands/` file that opens a pull request or writes a pending close names the Retro section by its real path. The token list is written out in that section and in `plan/pending/README.md` and nowhere else. `skills/next.md` Step 6 names every token a close may carry. A test in the root `npm test` holds all four.
 - **A3** `/messy` and `/lane-creator` say their pull request's body ends with the `Retro:` line, as `/plot` does. `/oversight`, `/digest`, `/expand`, `/triage` and `/consolidate` each have a Retro step in place of the comment. `/iterate` and `/critique` run the Retro before the pull request opens and look again after the watch. The Retro section names the verbs that exist, and no `skills/` file names `PHASE_CANDIDATES`.
-- **A4** `scripts/pr-retro.mjs` fails a same-repo pull request opened on or after the new date that closes no chunk and has no valid `Retro:` line, whatever its labels; a telemetry-only pull request and a `nexus-sync` one pass. `AGENTS.md` says an attended pull request's body ends with the line. Tests cover an unlabelled pull request on each side of the date and both exemptions.
 - **A5** `skills/fix-ci.md` (`--branch`) and `skills/review-fix.md` end a fix round on a pull request by running the Retro and rewriting the token, the pending close's `retro:` on the branch or the body's `Retro:` line, and `/iterate`, `/critique` and `/next` do the same after an in-tick fix. `/review-fix` no longer writes a `Retro:` line into a commit body.
 - **A6** The report prints `clean, then a fix round: N` and names each close or pull request behind the count. `/oversight`'s audit runs the report over the days since the last oversight and reads the list to T when N is above 0. No workflow step fails on it.
 - **A7** Each of `/next`, `/ship-a-chunk`, `/iterate`, `/critique`, `/plot`, `/messy`, `/bug`, `/fix-ci`, `/review-fix`, `/pilot` and `/heads-down` says, where it orients, to read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`. A test holds the list. The header of `plan/reflexes.md` says which verbs read it.
@@ -74,14 +73,11 @@ The sample is small: 16 closes and 9 body lines over 8 days. Items 3 to 7 do not
 
 ## Chunks
 
-Measure: 8 open · 1 closed · next A10
+Measure: 7 open · 2 closed · next A10
 
 - [ ] **207.2** One Retro text, and every closing verb points at it · M · closes A2, A3 · needs — · alias: RC1b
   - The "Retro" note of `skills/march.lanes.md` (header, `PHASE_CANDIDATES`, the token list); `skills/critique.md`, `fix-ci.md`, `iterate.lanes.md`, `pilot.md`, `plot.md`, `bug.md`, `heads-down.md`, `ship-a-chunk.md`, `messy.md`, `oversight.md`, `digest.md`, `expand.md`, `triage.md`, `consolidate.md`, `.claude/commands/lane-creator.md`; `skills/next.md` Step 6 and `skills/next/land.md` in marked local lines (`docs/nexus-deviations.md`); the Retro order in `/iterate` and `/critique`; a test beside `scripts/loop-pr.test.mjs`.
   - Measure: the test fails on main at `8501fe94` for each of A2's four rules and passes on the branch; `grep -rn 'march.md. §3 "Retro"' skills .claude plan/reflexes.md` is empty.
-- [ ] **207.3** Every pull request that closes no chunk carries a Retro line · S · closes A4 · needs 207.2 · alias: RC1c
-  - `scripts/pr-retro.mjs` (`decideRetro` drops the label test from the new date; the failure message), `scripts/plan/retro-local.mjs` (the date), `scripts/loop-land.mjs`'s `retroCheck` if it reads labels, `scripts/pr-retro.test.mjs`, `AGENTS.md`, D206's text through `## Edit`.
-  - Measure: the tests pass; `node scripts/pr-retro.mjs --dry-run --count 30` names the merged unlabelled pull requests that would have failed (#1922 is one).
 - [ ] **207.4** A fix round runs the Retro again, and the report lists a clean that took one · M · closes A5, A6 · needs 207.2 · alias: RC1d
   - `skills/fix-ci.md` §3.5 and step 8, `skills/review-fix.md` Step 5, the after-watch steps of `skills/iterate.lanes.md`, `skills/critique.md` and `skills/next.md` (marked local lines); `scripts/plan/retro-report.mjs` (each counted close or body line joined to its pull request's commit subjects) and its test; `skills/oversight.md`'s audit step.
   - Measure: the test feeds a `clean` close whose pull request has a `fix(ci)` commit and gets N = 1; on a full clone the report over 2026-12-06 to 2026-12-14 names 204.4 (#1909).
