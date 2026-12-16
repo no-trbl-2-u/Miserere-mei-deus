@@ -62,6 +62,14 @@ Superseded at the cut-over and left out: the v1 "Pickable phase" and
 claims, `scripts/claims.mjs`; TAKE), and the v1 procedure (v2's
 `skills/march.md` §3).
 
+### Parallel lanes share one scratchpad
+
+Sibling lanes (a `/pilot` wave, two march lanes in one session) share one session
+scratchpad, and a sibling rewrote another lane's `g.sh` and `issue.md` there (footgun
+`parallel-lane-scratchpad`). Each lane keeps every temp file in its own
+`scratchpad/<lane>/` subfolder, never at the scratchpad root;
+`scripts/parallel-lane-scratchpad.test.mjs` pins this rule and its pilot twin.
+
 ### Report sweep
 
 **Report sweep (phase RS1).** A hand-written report saved under a

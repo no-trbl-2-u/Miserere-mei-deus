@@ -221,7 +221,8 @@ like a report with no `SHOTS:` line.
 
 ### Step 5 — The callout bus
 
-Keep a running digest in the session's scratchpad: one block per
+Keep a running digest in the session's scratchpad, in `scratchpad/pilot/` (never the root:
+sibling lanes share it): one block per
 worker report, its callouts verbatim, and every `DEFAULTS:` and
 `PARKED:` entry tagged by chunk for the end gate. Beat its path
 once (`--set digest=<path>`), so a resumed session finds it. Paste
