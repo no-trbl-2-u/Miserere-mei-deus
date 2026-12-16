@@ -865,3 +865,5 @@
 - 2026-12-16 · 207.5 (alias: RC1e) · Eleven verbs read the Open footguns and reflexes where they orient · f4e7c142..5059da5e (#1960)
 - 2026-12-16 · 99.15 · The content-counts ratchet test is named as the footgun's guard · f25448e9..f25448e9 (#1966)
 - 2026-12-16 · 207.6 (alias: RC1f) · The Retro files into a pending file; lesson token retires · 611b0373..4043fdac (#1962)
+- 2026-12-16 · 207.7 (alias: RC1g) · The lessons rows are footguns; the lessons list retires · a5e54d5f..e97bd758 (#1968)
+- 2026-12-16 · 207 · spec complete: The Retro learns: one memory, read back, and a report that counts right · D212, D213, D214, pinned by scripts/retro-text.test.mjs, scripts/check-lessons.test.mjs and scripts/plan/retro-local.test.mjs · deleted in (this commit)

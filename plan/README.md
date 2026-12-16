@@ -49,6 +49,22 @@ needs are done):
 
 
 - **191.6** · DT1f: each closed card ballot asks for the next round (T, `/plot asap`, 2026-11-30)
+- **99.16** · automate footgun `green-is-not-ran` (seen 8×), spec 99's ladder chunk.
+- **99.17** · automate footgun `deploy-check-grace` (seen 17×), spec 99's ladder chunk.
+- **99.18** · automate footgun `plan-only-push-race` (seen 2×), spec 99's ladder chunk.
+- **99.19** · automate footgun `brief-pointer-drift` (seen 5×), spec 99's ladder chunk.
+- **99.20** · automate footgun `parallel-lane-scratchpad` (seen 2×), spec 99's ladder chunk.
+- **99.21** · automate footgun `worktree-no-env` (seen 2×), spec 99's ladder chunk.
+- **99.22** · automate footgun `sed-flattens-crlf` (seen 11×), spec 99's ladder chunk.
+- **99.23** · automate footgun `checks-not-yet-registered` (seen 4×), spec 99's ladder chunk.
+- **99.24** · automate footgun `harness-attribution-footer` (seen 11×), spec 99's ladder chunk.
+- **99.25** · automate footgun `msys-rev-path` (seen 6×), spec 99's ladder chunk.
+- **99.26** · automate footgun `ccr-graphql-403` (seen 2×), spec 99's ladder chunk.
+- **99.27** · automate footgun `worktree-no-node-modules` (seen 7×), spec 99's ladder chunk.
+- **99.28** · automate footgun `kind-cut-strands-route` (seen 2×), spec 99's ladder chunk.
+- **99.29** · automate footgun `brief-e2e-script-paths` (seen 2×), spec 99's ladder chunk.
+- **99.30** · automate footgun `gate-router-identity` (seen 2×), spec 99's ladder chunk.
+- **99.31** · automate footgun `red-leg-is-infra-noise` (seen 4×), spec 99's ladder chunk.
 
 
 
@@ -114,7 +130,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
 | 204 | The Foes ledger: every foe met, its description and its story | [204-fl1-foes-ledger.md](204-fl1-foes-ledger.md) | planned | 1 left |
 | 205 | The story so far: a Story page in the journal | [205-so1-story-so-far.md](205-so1-story-so-far.md) | planned | 1 left |
-| 207 | The Retro learns: one memory, read back, and a report that counts right | [207-rc1-retro-chain.md](207-rc1-retro-chain.md) | planned | 1 left |
+| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 16 left |
 
 ## How the loop reads this folder
 
@@ -160,7 +176,7 @@ plan/
 ├── deadlines.md     # the deadline plan (Items name chunk aliases)
 ├── AUDIT.md · CRITIQUE.md · CANDIDATES.md   # the queues
 ├── NEEDS_T.md       # fixes only T can make (D94)
-├── reflexes.md · lessons.md                 # the retro ladder
+├── reflexes.md      # the short always-read list (the Retro's memory is identity/footguns.md)
 ├── revamp/          # THE REVAMP part plans, kept as the record
 └── messy/           # gitignored: /messy dumps, never committed
 ```
@@ -201,14 +217,14 @@ A line `> Bias: <category> (set via oversight <date>)` at the
 top of `AUDIT.md` weights that category 1.5x in `/iterate`'s
 scoring. Set / cleared via `/oversight reset`.
 
-## Reflexes and lessons (adopt-by-need)
+## Reflexes and the one memory (D212)
 
-`reflexes.md` + `lessons.md` are a two-tier lessons layer, written
-by the Retro step that closes every shipping verb
-(`skills/march.md`). The format, the ladder (seen 2× → automated
-that tick; seen 3× across verbs → reflex), the caps and the drain
-path are stated in the two files' own headers;
-`scripts/check-lessons.mjs` lints them.
+What the Retro step that closes every verb learns is a line of
+`identity/footguns.md`, filed through a pending file and written by
+settle (`skills/march.lanes.md`, the "Retro" note); there is no other
+lessons list. `reflexes.md` is the short list read in full; a rule
+enters it only at `/oversight`, with T. `scripts/check-lessons.mjs`
+lints `reflexes.md` and `NEEDS_T.md`.
 
 ## Related skills
 
