@@ -66,8 +66,12 @@ Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.
    no `plan/` file). Then rewrite the token where a reader looks: the
    pending close's `retro:` on the branch, or the
    PR body's `Retro:` line (`gh pr edit`). The commit body carries no
-   `Retro:` line. Staying `clean` is allowed; the retro report lists a
-   clean that took a fix round either way.
+   `Retro:` line. A trap the round cannot file: never write `footgun`
+   (`scripts/pr-retro.mjs` fails it from 2026-12-17 unless the PR adds a
+   pending file naming one) nor a `needs-t` token (its slug needs a row of
+   `plan/NEEDS_T.md`); keep `Retro: clean` and add a body line `NEEDS_T:
+   <slug> · <trap> → <rule>` so the trap is not lost. The retro report lists
+   a clean that took a fix round either way.
 <!-- /miserere:local -->
 6. **Verify in the foreground:** run the test beside each file you
    changed (`node --test <file>` for `scripts/`, the package's

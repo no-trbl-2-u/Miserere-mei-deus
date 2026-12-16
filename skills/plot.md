@@ -230,8 +230,8 @@ file is written directly (it conflicts with nothing), and so is
 
 **Retro first, then the PR.** Before the commit and push below, run
 the Retro (`skills/march.lanes.md`, the "Retro" note). Its outcome is the `Retro:` line of 7.3's body, and a
-lessons commit it makes goes on `loop/plot-<slug>` before the push, so it
-rides the PR.
+trap it finds is filed through a pending file on `loop/plot-<slug>` before the
+push, so it rides the PR.
 
 ```bash
 git fetch origin main
