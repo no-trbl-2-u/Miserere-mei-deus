@@ -709,6 +709,24 @@ test('land: a branch that adds a chunk close carrying retro: opens without a bod
   }
 })
 
+test('land: from 2026-12-17 a Retro: footgun body needs a pending file naming one on the branch (spec 207.6, A8)', () => {
+  const { dir, work, g } = landRepo()
+  try {
+    g(work, 'rm', '-q', 'plan/pending/07.1.md')
+    g(work, 'commit', '-q', '-m', 'drop the close')
+    const { gh } = fakeGh()
+    const io = { git: (a) => g(work, ...a), gh, readBody: () => 'Fixes a row.\n\nRetro: footgun\n', today: '2026-12-17' }
+    assert.throws(() => land({ ...LAND, chunk: undefined }, io), /Retro gate.*says footgun but the PR adds no plan\/pending/)
+    fs.mkdirSync(path.join(work, 'plan/pending'), { recursive: true })
+    fs.writeFileSync(path.join(work, 'plan/pending/my-trap.md'), '---\ndate: 2026-12-17\nfootguns: guard-test-noop\n---\n')
+    g(work, 'add', '-A')
+    g(work, 'commit', '-q', '-m', 'file the trap')
+    assert.equal(land({ ...LAND, chunk: undefined }, io).state, 'opened')
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
 // The CLI against a stub `gh` first on PATH that prints a fixed PR list.
 function runLandCli(args, prs) {
   const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loop-land-cli-'))

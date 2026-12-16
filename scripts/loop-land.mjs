@@ -29,7 +29,7 @@ import { readFileSync } from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { closesChunk, decideRetro } from './pr-retro.mjs'
+import { branchFiles, closesChunk, decideRetro, pendingNamesFootgun } from './pr-retro.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -151,7 +151,7 @@ const safe = (fn, fallback) => {
 export function retroCheck({ branch, labels, title, body, base, today }, git) {
   const files = safe(() => git(['diff', '--name-only', `origin/${base}...HEAD`]), '').split('\n').filter(Boolean)
   const read = (f) => safe(() => git(['show', `HEAD:${f}`]), null)
-  return decideRetro({ title, labels, head: branch, body, created: today, files, closes: closesChunk(files, read), read })
+  return decideRetro({ title, labels, head: branch, body, created: today, files, closes: closesChunk(files, read), trap: pendingNamesFootgun(branchFiles(git, base), read), read })
 }
 
 const PR_URL = /\/pull\/(\d+)/

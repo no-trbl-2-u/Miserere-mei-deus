@@ -184,6 +184,7 @@ test('--body-file with a malformed slug reports the grammar, never a RegExp stac
       assert.match(r.stdout + r.stderr, /not clean, lesson:<slug>/, slug)
       const late = spawnSync('node', [path.join(ROOT, 'scripts/pr-retro.mjs'), '--body-file', f], { encoding: 'utf8', env: { ...process.env, PR_RETRO_TODAY: LESSON_RETIRED_FROM } })
       assert.equal(late.status, 1, slug)
+      assert.match(late.stdout + late.stderr, /retired on /, slug)
       assert.doesNotMatch(late.stdout + late.stderr, /SyntaxError|Invalid regular expression/, slug)
     }
   } finally {
@@ -243,4 +244,30 @@ test('A8: --pr reads the PR own pending files at the head for a body that says f
   const trap = '---\ndate: 2026-12-17\nfootguns: guard-test-noop\n---\n'
   assert.equal(cli(['--pr', '9', '--head', '<head>'], { meta: m, files: ['scripts/a.mjs'] }).code, 1)
   assert.equal(cli(['--pr', '9', '--head', '<head>'], { meta: m, files: ['scripts/a.mjs', 'plan/pending/12.1.md'], pending: trap }).code, 0)
+})
+
+test('A8: --body-file with a late Retro: footgun fails with no pending footgun on the branch and passes with one', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-retro-bf-'))
+  try {
+    const repo = path.join(dir, 'repo')
+    fs.mkdirSync(path.join(repo, 'plan/pending'), { recursive: true })
+    const g = (...a) => execFileSync('git', a, { cwd: repo, encoding: 'utf8' }).trim()
+    g('init', '-q', '-b', 'main')
+    for (const [k, v] of [['user.email', 't@example.com'], ['user.name', 't']]) g('config', k, v)
+    fs.writeFileSync(path.join(repo, 'a.txt'), 'a\n')
+    g('add', '-A')
+    g('commit', '-q', '-m', 'init')
+    const body = path.join(dir, 'body.md')
+    fs.writeFileSync(body, '## Summary\n\nRetro: footgun\n')
+    const run = () => spawnSync('node', [path.join(ROOT, 'scripts/pr-retro.mjs'), '--body-file', body], { encoding: 'utf8', env: { ...process.env, PR_RETRO_ROOT: repo, PR_RETRO_TODAY: LESSON_RETIRED_FROM } })
+    const none = run()
+    assert.equal(none.status, 1)
+    assert.match(none.stdout + none.stderr, /says footgun but this branch adds no plan\/pending/)
+    fs.writeFileSync(path.join(repo, 'plan/pending/my-trap.md'), '---\ndate: 2026-12-17\nfootguns: guard-test-noop\n---\n')
+    assert.equal(run().status, 0, 'an untracked pending file counts')
+    g('add', '-A')
+    assert.equal(run().status, 0, 'a staged one too, with no origin/main to diff against')
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
 })

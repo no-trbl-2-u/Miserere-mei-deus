@@ -43,6 +43,21 @@ export function namesFootgun(text) {
   return /^## Footguns[ \t]*\n(?:(?!## )[^\n]*\n)*?- \*\*[a-z0-9-]+\*\* · /m.test(t.replace(/\n?$/, '\n'))
 }
 
+/**
+ * The paths this branch adds or changes: against `origin/<base>` (when it exists), staged and untracked. `git(args)`
+ * returns the command's stdout and throws on failure. With no `origin/<base>` only the staged and untracked files count.
+ */
+export function branchFiles(git, base = 'main') {
+  const lines = (args) => {
+    try {
+      return git(args).split('\n').filter(Boolean)
+    } catch {
+      return []
+    }
+  }
+  return [...new Set([...lines(['diff', '--name-only', '--diff-filter=AM', `origin/${base}...HEAD`]), ...lines(['diff', '--cached', '--name-only']), ...lines(['ls-files', '--others', '--exclude-standard'])])]
+}
+
 /** Whether any pending file among `files` names a footgun, given `read(path)` for its text. */
 export function pendingNamesFootgun(files, read) {
   return files.filter(isPendingClose).some((f) => namesFootgun(read(f)))
@@ -110,16 +125,6 @@ function report(text) {
   if (process.env.GITHUB_STEP_SUMMARY) appendFileSync(process.env.GITHUB_STEP_SUMMARY, `${text}\n\n`)
 }
 
-/** The pending files this branch adds or changes against origin/main (untracked ones too); every pending file when git cannot say. */
-function localPending() {
-  const run = (a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] }).split('\n').filter(Boolean)
-  try {
-    return [...run(['diff', '--name-only', '--diff-filter=AM', 'origin/main...HEAD']), ...run(['ls-files', '--others', '--exclude-standard', 'plan/pending'])]
-  } catch {
-    return run(['ls-files', 'plan/pending'])
-  }
-}
-
 function liveDecision(pr, head) {
   const meta = JSON.parse(gh(['pr', 'view', String(pr), '--repo', repo(), '--json', 'title,labels,body,createdAt,headRefName']))
   const files = JSON.parse(gh(['api', '--paginate', `repos/${repo()}/pulls/${pr}/files?per_page=100`, '--jq', '[.[].filename]']).replace(/\]\s*\[/g, ','))
@@ -163,7 +168,7 @@ function main() {
     const today = process.env.PR_RETRO_TODAY ?? new Date().toISOString().slice(0, 10)
     const grammar = value === null ? null : retroError(value, today)
     const missing = value === null || grammar ? [] : slugErrors(retroTokens(value) ?? [], local)
-    const trapless = value !== null && !grammar && today >= LESSON_RETIRED_FROM && (retroTokens(value) ?? []).includes('footgun') && !pendingNamesFootgun(localPending(), local)
+    const trapless = value !== null && !grammar && today >= LESSON_RETIRED_FROM && (retroTokens(value) ?? []).includes('footgun') && !pendingNamesFootgun(branchFiles((a) => execFileSync('git', a, { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'ignore'] })), local)
     const bad = value === null ? 'has no "Retro:" line' : (grammar ?? (missing.length ? `names ${missing.join('; ')}` : trapless ? 'says footgun but this branch adds no plan/pending/<slug>.md that names one' : null))
     report(bad ? `pr-retro: the body ${bad}` : `pr-retro: Retro: ${value}`)
     process.exit(bad ? 1 : 0)
