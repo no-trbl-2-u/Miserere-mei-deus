@@ -33,6 +33,10 @@ run for everyone, and owner mode decides how work lands.
 
 ### Step 1 — Who and what
 
+<!-- miserere:local -->
+Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.
+<!-- /miserere:local -->
+
 1. `node scripts/claims.mjs whoami`: owner or contributor, and
    this session's id (the loop runs in this session, so its
    claims are this session's). `node scripts/ledger.mjs beat

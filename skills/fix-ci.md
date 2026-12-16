@@ -51,6 +51,8 @@ and take the newest run whose workflow name starts with
 
 ## 3. The procedure
 
+Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.
+
 1. **Sync:** `git pull --ff-only`. If HEAD has moved past the
    failing commit, first check whether the failure still
    reproduces on HEAD. A later tick may already have fixed it.

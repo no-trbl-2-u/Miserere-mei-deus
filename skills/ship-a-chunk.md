@@ -132,6 +132,10 @@ git pull --ff-only
 
 If divergence, stop per §10.
 
+<!-- miserere:local -->
+Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.
+<!-- /miserere:local -->
+
 ### Step 1 — Pick the chunk
 
 Read `plan/nexus.lock` first: `shape: chunks` is this skill's
