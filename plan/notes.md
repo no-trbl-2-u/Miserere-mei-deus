@@ -720,7 +720,7 @@ Defaults taken: the read line is wrapped in `miserere:local` markers in the eigh
 
 - Defaults taken (no T in the loop): the date constant is `2026-12-17`, the day after this pull request opens; a close or body dated before it is read by the old rule, so an open pull request is never stranded. `retroError(value, day)` takes the day and defaults to the retired rule. `scripts/plan/retro-report.mjs` is untouched: it already counts any `lesson:` token on an old close, so 207.4's edits to it merge clean.
 - `--body-file` checks a body against today's date (`PR_RETRO_TODAY` overrides it, for a test) and looks for the branch's pending files by `git diff origin/main...HEAD` and untracked files.
-- `skills/march.lanes.md` still names `plan/lessons.md` in its older notes (the lanes' "Notes" on the plan-only commit, lines 196 and 202); 207.7 moves the rows and retires the file.
+- `skills/march.lanes.md` still named the lessons file in its older notes (the lanes' "Notes" on the plan-only commit) when 207.6 closed; 207.7 moved the rows into `identity/footguns.md` and retired the file.
 
 - T's pilot-gate answers: open question 1 took the Or, so the 16 open rows seen twice or more arrive open and settle plots an `automate <slug>` chunk for each (spec 99, Asap lane); duplicates are merged into a named line and a row whose trap is gone is dropped by name. Open question 2: a rule enters `plan/reflexes.md` only at `/oversight`, with T. A row whose named hook, test or lint is on main moved as guarded; `fixed-date-wall-clock` (its `CLAIMS_NOW` pin is gone) and `sentry-esm-in-jest` (its guard is a setup stub, not a test) moved as watch.
 - The close says `retro: footgun`, not `clean`: it carries `## Footguns` lines, and `plan-check` refuses `clean` beside them.
