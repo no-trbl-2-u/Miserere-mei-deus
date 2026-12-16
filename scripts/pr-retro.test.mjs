@@ -12,9 +12,9 @@ import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-import { RETRO_ALL_FROM, RETRO_FROM, slugErrors } from './plan/retro-local.mjs'
+import { LESSON_RETIRED_FROM, RETRO_ALL_FROM, RETRO_FROM, slugErrors } from './plan/retro-local.mjs'
 import { PIPELINE_PATHS } from './pr-policy.mjs'
-import { closesChunk, decideRetro, retroLine } from './pr-retro.mjs'
+import { closesChunk, decideRetro, namesFootgun, pendingNamesFootgun, retroLine } from './pr-retro.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const pr = (extra = {}) => ({ title: 'loop: a fix', labels: ['loop:pr', 'size:S'], head: 'loop/iterate-x', body: '## Summary\nx\n', created: RETRO_FROM, files: ['scripts/a.mjs'], closes: false, ...extra })
@@ -178,10 +178,14 @@ test('--body-file with a malformed slug reports the grammar, never a RegExp stac
   try {
     for (const slug of ['(', 'a[b', '*', 'x.y']) {
       fs.writeFileSync(f, `## Summary\n\nRetro: lesson:${slug}\n`)
-      const r = spawnSync('node', [path.join(ROOT, 'scripts/pr-retro.mjs'), '--body-file', f], { encoding: 'utf8' })
+      const r = spawnSync('node', [path.join(ROOT, 'scripts/pr-retro.mjs'), '--body-file', f], { encoding: 'utf8', env: { ...process.env, PR_RETRO_TODAY: RETRO_FROM } })
       assert.equal(r.status, 1, slug)
       assert.doesNotMatch(r.stdout + r.stderr, /SyntaxError|Invalid regular expression|at new RegExp/, slug)
       assert.match(r.stdout + r.stderr, /not clean, lesson:<slug>/, slug)
+      const late = spawnSync('node', [path.join(ROOT, 'scripts/pr-retro.mjs'), '--body-file', f], { encoding: 'utf8', env: { ...process.env, PR_RETRO_TODAY: LESSON_RETIRED_FROM } })
+      assert.equal(late.status, 1, slug)
+      assert.match(late.stdout + late.stderr, /retired on /, slug)
+      assert.doesNotMatch(late.stdout + late.stderr, /SyntaxError|Invalid regular expression/, slug)
     }
   } finally {
     fs.rmSync(f, { force: true })
@@ -204,4 +208,66 @@ test('both exemptions stand from RETRO_ALL_FROM: a telemetry-only PR and a nexus
   const plain = { labels: [], created: RETRO_ALL_FROM }
   assert.equal(decideRetro(pr({ ...plain, files: ['telemetry/2026-12-16_abc.md'] })).state, 'exempt')
   assert.equal(decideRetro(pr({ ...plain, head: 'nexus/upgrade-2.5.0', title: 'plan: sync to nexus 2.5.0' })).state, 'exempt')
+})
+
+test('A8: from the retirement day a body naming lesson:<slug> fails; opened before it, the old token still reads', () => {
+  const lessons = (f) => (f === 'plan/lessons.md' ? '- **guard-test-noop** · a trap → a rule · seen 1×\n' : null)
+  const late = decideRetro(pr({ body: 'Retro: lesson:guard-test-noop', created: LESSON_RETIRED_FROM, read: lessons }))
+  assert.equal(late.state, 'fail')
+  assert.match(late.why, /lesson:<slug> retired on /)
+  assert.equal(decideRetro(pr({ body: 'Retro: lesson:guard-test-noop', created: '2026-12-16', read: lessons })).state, 'pass')
+  assert.equal(decideRetro(pr({ body: 'Retro: clean', created: LESSON_RETIRED_FROM })).state, 'pass')
+})
+
+test('A8: a body that says footgun needs a pending file in the same PR that names one', () => {
+  const body = 'Retro: footgun'
+  const late = { body, created: LESSON_RETIRED_FROM }
+  const no = decideRetro(pr({ ...late }))
+  assert.equal(no.state, 'fail')
+  assert.match(no.why, /says footgun but the PR adds no plan\/pending/)
+  assert.equal(decideRetro(pr({ ...late, trap: true })).state, 'pass')
+  assert.equal(decideRetro(pr({ body: 'Retro: needs-t:ruleset-bypass-for-t, footgun', created: LESSON_RETIRED_FROM, read: () => '- **ruleset-bypass-for-t** · x\n' })).state, 'fail')
+  assert.equal(decideRetro(pr({ body, created: '2026-12-16' })).state, 'pass', 'a PR opened before the day is read by the old rule')
+  const sighting = '---\ndate: 2026-12-17\nfootguns: guard-test-noop\n---\n'
+  const added = '---\ndate: 2026-12-17\n---\n## Footguns\n- **new-trap** · a trap → a rule · seen 1× · last 2026-12-17 · open\n'
+  assert.equal(namesFootgun(sighting), true)
+  assert.equal(namesFootgun(added), true)
+  assert.equal(namesFootgun('---\ndate: 2026-12-17\nfootguns: none\n---\n## Notes\nx\n'), false)
+  assert.equal(namesFootgun('---\ndate: 2026-12-17\n---\n## Footguns\n\n## Notes\n- **a** · b\n'), false, 'a line under another heading is no footgun')
+  assert.equal(pendingNamesFootgun(['scripts/a.mjs', 'plan/pending/x.md'], () => sighting), true)
+  assert.equal(pendingNamesFootgun(['plan/pending/README.md'], () => sighting), false)
+  assert.equal(pendingNamesFootgun(['plan/pending/x.md'], () => null), false, 'a deleted file names nothing')
+})
+
+test('A8: --pr reads the PR own pending files at the head for a body that says footgun', () => {
+  const m = meta({ body: 'Retro: footgun', createdAt: `${LESSON_RETIRED_FROM}T09:00:00Z` })
+  const trap = '---\ndate: 2026-12-17\nfootguns: guard-test-noop\n---\n'
+  assert.equal(cli(['--pr', '9', '--head', '<head>'], { meta: m, files: ['scripts/a.mjs'] }).code, 1)
+  assert.equal(cli(['--pr', '9', '--head', '<head>'], { meta: m, files: ['scripts/a.mjs', 'plan/pending/12.1.md'], pending: trap }).code, 0)
+})
+
+test('A8: --body-file with a late Retro: footgun fails with no pending footgun on the branch and passes with one', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-retro-bf-'))
+  try {
+    const repo = path.join(dir, 'repo')
+    fs.mkdirSync(path.join(repo, 'plan/pending'), { recursive: true })
+    const g = (...a) => execFileSync('git', a, { cwd: repo, encoding: 'utf8' }).trim()
+    g('init', '-q', '-b', 'main')
+    for (const [k, v] of [['user.email', 't@example.com'], ['user.name', 't']]) g('config', k, v)
+    fs.writeFileSync(path.join(repo, 'a.txt'), 'a\n')
+    g('add', '-A')
+    g('commit', '-q', '-m', 'init')
+    const body = path.join(dir, 'body.md')
+    fs.writeFileSync(body, '## Summary\n\nRetro: footgun\n')
+    const run = () => spawnSync('node', [path.join(ROOT, 'scripts/pr-retro.mjs'), '--body-file', body], { encoding: 'utf8', env: { ...process.env, PR_RETRO_ROOT: repo, PR_RETRO_TODAY: LESSON_RETIRED_FROM } })
+    const none = run()
+    assert.equal(none.status, 1)
+    assert.match(none.stdout + none.stderr, /says footgun but this branch adds no plan\/pending/)
+    fs.writeFileSync(path.join(repo, 'plan/pending/my-trap.md'), '---\ndate: 2026-12-17\nfootguns: guard-test-noop\n---\n')
+    assert.equal(run().status, 0, 'an untracked pending file counts')
+    g('add', '-A')
+    assert.equal(run().status, 0, 'a staged one too, with no origin/main to diff against')
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
 })

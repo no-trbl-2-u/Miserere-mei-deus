@@ -368,41 +368,42 @@ Closes `next`, `ship-a-chunk`, `iterate`, `critique`, `fix-ci`, `review-fix`,
 `triage`, `consolidate` and `lane-creator`, even a tick that shipped nothing.
 Every other file points here by this path (`skills/march.lanes.md`, the
 "Retro" note); none restates the steps or the token list. Lesson format and the ladder live
-in the `plan/lessons.md` header; `scripts/check-lessons.mjs` lints it.
+in the `identity/footguns.md` header; settle counts the sightings and plots the automation at 2.
 
 0. **Whose move is the fix? (D94)** For each thing that bit, ask who
    can fix it. If only T can (rotate or renew a token or secret,
    finish an OAuth, a console click, a tool on T's machine), it is
-   **not a lesson**: bump or add its row in `plan/NEEDS_T.md` (format
+   **not a footgun**: bump or add its row in `plan/NEEDS_T.md` (format
    in that file's header), use its workaround, and say so in the
-   tick's output. It never climbs the ladder below, never becomes a
+   tick's output. It never becomes a footgun line, never becomes a
    `plan/CANDIDATES.md` automation row, and the loop ships no code to
    work around it. What the loop itself can change (a step, a script,
    a test) goes on to step 1. A mixed case splits: T's half to
-   `NEEDS_T.md`, the loop's half (if any stands on its own) a lesson.
+   `NEEDS_T.md`, the loop's half (if any stands on its own) a footgun.
 1. Did anything in this tick bite (a wrong assumption, a step that
-   misled, a red check, a retry)? If it matches a lesson, bump its
-   `seen N×` and `last` date; if not, add one under its `@domain:`.
-2. A lesson now **seen 2×** is automated in this tick (a guard check,
-   a test, a lint) and marked `guarded by <hook/test>`; if the
-   automation is a phase of its own, file a `plan/CANDIDATES.md` row
-   naming it.
-3. A lesson seen **3× across verbs** may be promoted to
-   `plan/reflexes.md` directly; `/oversight` reviews promotions after
-   the fact (THE OPEN GATE).
+   misled, a red check, a retry)? File it through a pending file, never
+   by editing `identity/footguns.md`: a line of the close's `footguns:`
+   bumps one that exists, a `## Footguns` line adds a new one. A chunk's
+   close carries them; a PR that closes no chunk adds a
+   `plan/pending/<slug>.md` of its own (a `date:` and the same `footguns:`
+   or `## Footguns`, no `close:`).
+2. Settle does the rest: an open line seen **2×** gets an `automate <slug>`
+   chunk and an Asap entry, so the Retro never automates in the tick.
+3. The Retro never writes `plan/reflexes.md`: a rule enters it only at
+   `/oversight`, with T, for an open footgun no test, hook or lint can hold.
 4. If one of the verb's own steps misled you, tighten that step (it
    may only get safer or clearer).
 5. "retro: clean" is a valid outcome and needs no commit, but it is
    recorded, not left to the report: a chunk's pending close carries
-   `retro: clean` (or `lesson:<slug>`, `footgun`, `needs-t:<slug>`,
+   `retro: clean` (or `footgun`, `needs-t:<slug>`,
    comma-separated) in its front matter. A PR that closes no chunk
    runs the Retro before it opens the PR, and records its outcome in the
-   body's `Retro:` line (same values). Otherwise
-   commit `lessons: retro <verb> <N>` (plan-only: made before the push,
-   it rides the verb's own PR on the branch, else lands as its own `review:plan-only` PR on
-   `loop/retro-<verb>-<N>`). `plan-check` fails a close
+   body's `Retro:` line (same values); a body that says `footgun` comes with
+   its `plan/pending/<slug>.md` in the same PR (`pr-retro` checks it).
+   `plan-check` fails a close
    dated on or after `retroFrom` without it
-   (`scripts/plan/retro-local.mjs`). A direct push (a fix of red
+   (`scripts/plan/retro-local.mjs`). `lesson:<slug>` retired on 2026-12-17
+   (`LESSON_RETIRED_FROM`): a close or body dated from then on that names it fails. A direct push (a fix of red
    `main`, an attended session) has no PR to carry it and is exempt.
 
 
@@ -582,7 +583,7 @@ merge.
 
 #### Step 12.9 — Retro
 
-Run the Retro (`skills/march.lanes.md`, the "Retro" note) for this tick. A lessons commit
+Run the Retro (`skills/march.lanes.md`, the "Retro" note) for this tick. A footgun's pending file
 rides the PR (push it to the branch).
 
 #### Step 13 — Done

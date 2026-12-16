@@ -64,7 +64,8 @@ test('A2: the token list is written in the Retro note, plan/pending/README.md an
 test('A2: skills/next.md Step 6 names every token a close may carry, within its line budget', () => {
   const next = read('skills/next.md')
   const step6 = next.split('### Step 6')[1].split('\n## ')[0]
-  for (const tok of ['clean', 'lesson:<slug>', 'footgun', 'needs-t:<slug>']) assert.ok(step6.includes(tok), tok)
+  for (const tok of ['clean', 'footgun', 'needs-t:<slug>']) assert.ok(step6.includes(tok), tok)
+  assert.ok(!step6.includes('lesson:<slug>'), 'the lesson token retired (spec 207.6)')
   assert.ok(next.trimEnd().split('\n').length <= 200, 'skills/next.md stays at its budget')
   const marked = /<!-- miserere:local[^>]*-->[\s\S]*<!-- \/miserere:local -->/
   assert.match(step6, marked, 'Step 6 changes only inside marked local lines')
@@ -102,4 +103,14 @@ test('A3: the Retro note names the verbs that exist and no skills/ file names PH
     assert.ok(fs.existsSync(path.join(ROOT, `skills/${n}.md`)) || fs.existsSync(path.join(ROOT, `.claude/commands/${n}.md`)), n)
   }
   assert.deepEqual(walk('skills').filter((f) => read(f).includes('PHASE_CANDIDATES')), [])
+})
+
+test('A8: the Retro files what bit through a pending file, and no skill or the Retro note files into plan/lessons.md', () => {
+  const sec = retroSection()
+  assert.match(sec, /pending file/)
+  assert.match(sec, /`## Footguns` line adds a new one/)
+  assert.match(sec, /never writes `plan\/reflexes\.md`/)
+  assert.ok(!sec.includes('plan/lessons.md') && !sec.includes('lesson:<slug>` (or') && !/seen N/.test(sec))
+  assert.match(sec, /retired on 2026-12-17/)
+  assert.ok(!/`lesson:<slug>`, `footgun`/.test(read('plan/pending/README.md')))
 })
