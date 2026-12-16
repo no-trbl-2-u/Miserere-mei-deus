@@ -5,7 +5,7 @@
 > `/plot`, `/messy`, `/bug`, `/fix-ci`, `/review-fix`, `/pilot` and
 > `/heads-down` (a test holds that list), so it stays small on
 > purpose. A reflex is a lesson from `lessons.md` seen 3× across
-> verbs; the Retro step promotes it (`skills/march.md` §3 "Retro")
+> verbs; the Retro step promotes it (`skills/march.lanes.md`, the "Retro" note)
 > and `/oversight` reviews the promotion after the fact. Promoting it
 > here means every skill sees it without a domain lookup. `lessons.md`'s header states the
 > caps and the drain path (reflex → skill procedure edit).

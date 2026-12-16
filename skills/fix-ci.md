@@ -96,7 +96,7 @@ Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.
    node scripts/notify.mjs --title "fix-ci: stuck" --priority high
    ```
 
-8. **Retro:** run `skills/march.md` §3 "Retro" (plan-only; push
+8. **Retro:** run the Retro (`skills/march.lanes.md`, the "Retro" note) (plan-only; push
    `main`).
 
 ## 3.5 `--branch`: a red `loop:pr` PR (D87)

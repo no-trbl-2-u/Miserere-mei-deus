@@ -229,8 +229,7 @@ file is written directly (it conflicts with nothing), and so is
 `plan/deadlines.md` (its own merge driver).
 
 **Retro first, then the PR.** Before the commit and push below, run
-`skills/march.md` §3 "Retro" (the Retro notes in `skills/march.lanes.md`
-since the cut-over). Its outcome is the `Retro:` line of 7.3's body, and a
+the Retro (`skills/march.lanes.md`, the "Retro" note). Its outcome is the `Retro:` line of 7.3's body, and a
 lessons commit it makes goes on `loop/plot-<slug>` before the push, so it
 rides the PR.
 
@@ -356,12 +355,10 @@ with a call unanswered accepts its default.
 The next `/next` (or `/march` tick) can pick <first chunk> (or why it
 cannot: held, `needs` unmet).
 
-Retro: <clean | lesson:<slug>, footgun, needs-t:<slug>>
+Retro: <the outcome, as the "Retro" note says>
 ```
 
-A plot PR closes no chunk, so its body ends with the `Retro:` line, the outcome of 7.1's Retro (a
-`lesson:<slug>` or `needs-t:<slug>` names a row already in
-`plan/lessons.md` or `plan/NEEDS_T.md` on the head);
+A plot PR closes no chunk, so its body ends with the `Retro:` line, the outcome of 7.1's Retro (the values are the "Retro" note's);
 `scripts/pr-retro.mjs` fails the PR without it (spec 203).
 
 `## Your calls` sits second, right under `## What you'll see`, so T

@@ -337,10 +337,11 @@ Push comes in Step 6, after the tick commit, so the PR carries both.
 
 ### Step 5.5 — Retro
 
-Run `skills/march.md` §3 "Retro" before the PR is opened. Its outcome
-(`clean`, or `lesson:<slug>`, `footgun`, `needs-t:<slug>`) is what the
-PR body's `Retro:` line says in Step 6. A lessons commit the Retro
-makes goes on `loop/iterate-<slug>` now, so Step 6's push carries it.
+Run the Retro (`skills/march.lanes.md`, the "Retro" note) before the PR is opened. Its outcome is what the
+PR body's `Retro:` line says in Step 6. A commit the Retro makes
+goes on `loop/iterate-<slug>` now, so Step 6's push carries it. After the
+check watch, look again: a red check fixed in this tick, or a trap the review
+named, means the Retro runs once more and the `Retro:` line is rewritten.
 
 ## lane: tick-the-audit-notes
 - hook: dimensions

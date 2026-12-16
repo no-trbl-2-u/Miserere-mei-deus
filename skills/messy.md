@@ -95,6 +95,11 @@ open one pull request. Release the number reservations once
 main (or the PR) holds the specs; close the worktree with
 `node scripts/worktree.mjs close <path>`.
 
+<!-- miserere:local: the Retro by its real path (spec 207.2), docs/nexus-deviations.md -->
+Run the Retro (`skills/march.lanes.md`, the "Retro" note) before the pull
+request opens: its body ends with the `Retro:` line, as `/plot`'s does.
+<!-- /miserere:local -->
+
 ### Step 6 — Report
 
 Per theme, one line in this shape: the GUI parses each into a

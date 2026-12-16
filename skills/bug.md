@@ -94,7 +94,7 @@ fix open for its release (`skills/triage.md` §6).
 - Stop any preview server you started (by the process that owns
   its port); close the worktree through `node
   scripts/worktree.mjs close`.
-- Retro as `/next` Step 6: a trap the run fell into goes into
+- Retro as `/next` Step 6 (`skills/march.lanes.md`, the "Retro" note): a trap the run fell into goes into
   the pending file's `footguns:` or `## Footguns`. A bug class
   that keeps coming back becomes a footgun with a guard.
 - Report in 3-5 lines: what it was, the root cause, fixed or
