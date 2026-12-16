@@ -390,6 +390,10 @@ appears, then watch.
 
 Red on this fix: fix on the branch (push, never force), up to 3
 same-root-cause tries; then leave it to `pr-autofix` and report it.
+<!-- miserere:local: a fix round runs the Retro again (spec 207, A5); docs/nexus-deviations.md § Carried -->
+After a fix on the branch, run the Retro note of `skills/march.lanes.md`
+again and rewrite the PR body's `Retro:` line (`gh pr edit`).
+<!-- /miserere:local -->
 If the row carries `- issue: #N`, comment the PR URL on the issue
 (best-effort). The issue closes when T merges (`close-trailers`
 reads the trailer); `deploy-comment.yml` posts the deploy URL once

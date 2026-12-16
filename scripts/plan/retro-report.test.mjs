@@ -10,7 +10,7 @@ import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 
-import { countPrRetros, countRetros, describeReport, retroReport } from './retro-report.mjs'
+import { cleanThenFix, countPrRetros, countRetros, describeReport, FIX_ROUND_PREFIXES, retroReport } from './retro-report.mjs'
 
 const close = (id, retro, extra = '') => `---\nclose: ${id}\ndate: 2026-12-10\nsays: It works\n${retro === undefined ? '' : `retro: ${retro}\n`}${extra}---\n`
 
@@ -154,6 +154,49 @@ test('retroReport throws, naming the fetch, on a shallow clone that does not rea
     const res = spawnSync('node', [cli, '--since', '2026-12-01', '--root', clone, '--no-prs'], { encoding: 'utf8' })
     assert.equal(res.status, 2)
     assert.match(res.stderr, /--unshallow/)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('a clean close whose pull request has a fix(ci) commit counts once, named; a PR body line joins the same way', () => {
+  const closes = [{ id: '204.4', sha: 'a', tokens: ['clean'] }, { id: '5.1', sha: 'b', tokens: ['clean'] }, { id: '6.1', sha: 'c', tokens: ['footgun'] }]
+  const subjects = { 1909: ['plan: build', 'fix(ci): lint', 'plan: close 204.4'], 12: ['plan: build'], 13: ['fix(review): x'], 14: ['fix(review): y'] }
+  const lookup = { prOf: (sha) => ({ a: 1909, b: 12, c: 13 })[sha] ?? null, subjectsOf: (n) => subjects[n] ?? null }
+  const prs = [
+    { number: 1909, merged_at: '2026-12-10T00:00:00Z', body: 'Retro: clean' },
+    { number: 14, merged_at: '2026-12-10T00:00:00Z', body: 'x\nRetro: clean\n' },
+    { number: 13, merged_at: '2026-12-10T00:00:00Z', body: 'Retro: footgun' },
+    { number: 15, merged_at: '2026-11-01T00:00:00Z', body: 'Retro: clean' },
+  ]
+  const r = cleanThenFix(closes, prs, '2026-12-01', lookup)
+  assert.equal(r.n, 2)
+  assert.deepEqual(r.items.map((i) => i.name), ['204.4 (#1909)', 'PR #14'])
+  assert.equal(cleanThenFix(closes, prs, '2026-12-01', null), null)
+  assert.match(describeReport({ ref: 'm', since: 's', prs: null, fixRounds: r }), /clean, then a fix round: 2\n {2}204\.4 \(#1909\): fix\(ci\): lint/)
+})
+
+test('the fix-round prefixes are the ones /fix-ci and /review-fix write', () => {
+  assert.deepEqual(FIX_ROUND_PREFIXES, ['fix(ci)', 'fix(review)'])
+  const root = new URL('../../', import.meta.url).pathname
+  assert.match(fs.readFileSync(path.join(root, 'skills/fix-ci.md'), 'utf8'), /`fix\(ci\): </)
+  assert.match(fs.readFileSync(path.join(root, 'skills/review-fix.md'), 'utf8'), /`fix\(review\): </)
+})
+
+test('retroReport joins a clean close to its pull request through the lookup', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'retro-report-fix-'))
+  const g = (args, env = {}) => execFileSync('git', args, { cwd: root, encoding: 'utf8', env: { ...process.env, ...env } })
+  try {
+    g(['init', '-q', '-b', 'main'])
+    for (const [k, v] of [['user.email', 't@example.com'], ['user.name', 't']]) g(['config', k, v])
+    fs.mkdirSync(path.join(root, 'plan/pending'), { recursive: true })
+    fs.writeFileSync(path.join(root, 'plan/pending/20.1.md'), close('20.1', 'clean'))
+    g(['add', '-A'])
+    g(['commit', '-q', '-m', 'plan: close 20.1'], { GIT_AUTHOR_DATE: '2026-12-10T10:00:00Z', GIT_COMMITTER_DATE: '2026-12-10T10:00:00Z' })
+    const r = retroReport({ root, since: '2026-12-01', ref: 'main', lookup: { prOf: () => 77, subjectsOf: () => ['fix(ci): x'] } })
+    assert.equal(r.fixRounds.n, 1)
+    assert.match(describeReport(r), /clean, then a fix round: 1\n {2}20\.1 \(#77\)/)
+    assert.equal(retroReport({ root, since: '2026-12-01', ref: 'main' }).fixRounds, null)
   } finally {
     fs.rmSync(root, { recursive: true, force: true })
   }

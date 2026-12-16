@@ -58,14 +58,15 @@ Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.
    the second review decides.
 4. **MEDs:** fix a MED when it sits in a file you already changed for a
    HIGH and the fix is a few lines; leave the rest.
+<!-- miserere:local: a fix round runs the Retro again (spec 207, A5); docs/nexus-deviations.md § Carried -->
 5. **Retro.** Before the commit, ask what bit: a failed command, a
-   fix that needed two tries, a HIGH that showed a trap. A trap goes in the
-   commit body under `Retro:`, with the values of the Retro (`skills/march.lanes.md`, the "Retro" note)
-   (the trap itself is for a later tick: this run touches no `plan/` file);
-   nothing to learn is `Retro: clean`. Nothing reads the commit body, so this line is a
-   note for the next reader and no gate. The PR body already carries
-   its own `Retro:` line, which `pr-retro` read before the review and
-   you cannot edit. The Retro never adds a file to the PR.
+   fix that needed two tries, a HIGH that showed a trap. Run the Retro
+   (`skills/march.lanes.md`, the "Retro" note), then rewrite the token where a
+   reader looks: the pending close's `retro:` on the branch, or the
+   PR body's `Retro:` line (`gh pr edit`). The commit body carries no
+   `Retro:` line. Staying `clean` is allowed; the retro report lists a
+   clean that took a fix round either way.
+<!-- /miserere:local -->
 6. **Verify in the foreground:** run the test beside each file you
    changed (`node --test <file>` for `scripts/`, the package's
    `npm run verify` for `axiomancer-*`), and the root `npm test` when
@@ -77,7 +78,7 @@ Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.
    as unstaged changes, and they must stay unstaged. Commit as
    `fix(review): <the HIGH, in one line>`, body
    listing each row fixed as `HIGH <path:line>: <what changed>` and
-   each row left as `left <path:line>: <why>`, then the `Retro:` line.
+   each row left as `left <path:line>: <why>`.
    End the body with the line `<!-- pr-review-fix:attempt -->`. Then `git push origin
    <branch>`. One commit, one push, then stop.
 8. **Nothing to fix** (the head moved, every HIGH is wrong, or the

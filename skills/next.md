@@ -145,6 +145,9 @@ Re-read the board first (`announce.mjs read`). Then (`next/land.md` §3-4):
   (`gh pr create`), then `node scripts/claims.mjs pr <id> <n>`.
   In a `/heads-down` package: push the package branch, no PR
   (the package opens one at the end).
+<!-- miserere:local: a fix round runs the Retro again (spec 207, A5); docs/nexus-deviations.md § Carried -->
+- A fix on the PR: run the Retro again (`skills/march.lanes.md`), rewrite `retro:` in the branch's close.
+<!-- /miserere:local -->
 - A run is not done until main (or the PR) holds every commit.
 
 ### Step 6 — Release, retro, report
@@ -152,10 +155,7 @@ Re-read the board first (`announce.mjs read`). Then (`next/land.md` §3-4):
 1. Owner: `claims.mjs release <id>` once main holds it (a
    PR'd claim ends at merge); close the worktree (build §4).
 <!-- miserere:local: the Retro by its real path (spec 207.2), docs/nexus-deviations.md -->
-2. **Retro** (every run that closes a chunk; a `peek` run records nothing): run
-   `skills/march.lanes.md`, the "Retro" note. A trap goes into the pending
-   file's `footguns:` or `## Footguns`. The pending close carries `retro:` as
-   `clean` (alone) or a comma list of `lesson:<slug>`, `footgun`, `needs-t:<slug>`.
+2. **Retro** (every run that closes a chunk; a `peek` run records nothing): run `skills/march.lanes.md`, the "Retro" note. A trap goes into the pending file's `footguns:` or `## Footguns`. The pending close carries `retro:` as `clean` (alone) or a comma list of `lesson:<slug>`, `footgun`, `needs-t:<slug>`.
 <!-- /miserere:local -->
 3. Report: what works now (1-3 lines), the defaults, what the
    retro changed, the next pick, and the progress as it is.

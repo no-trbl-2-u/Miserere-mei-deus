@@ -273,6 +273,7 @@ finishes the row.
 | deadlines, NEEDS_T, DevLog, part plans, `ballots/` | KEEP | unchanged; aliases resolve through `deadlines-lib.mjs` (NX1c) | kept |
 | `[blocked: owner-led]`, `(attended)` rows (R2) | TAKE | Held lines in `plan/README.md` with `since`/`until`/`max_age` | carried |
 | the ten `[-]` rows (R7) | archive as dropped | `plan/ARCHIVE.md` dropped lines; one `plan/AUDIT.md` row for the carry-overs | carried |
+| a fix round runs the Retro again (spec 207, RC1d; A5, A6) | KEEP | marked local lines in `skills/fix-ci.md` §3.5 and step 8, `skills/review-fix.md` Step 5, `skills/iterate.lanes.md` (after the checks watch), `skills/critique.md` (Step 6) and `skills/next.md` Step 5 (all pointing at the Retro note of `skills/march.lanes.md`); the `miserere:local` block of `scripts/plan/retro-report.mjs` (`clean, then a fix round: N`, from the PR's `fix(ci)` / `fix(review)` commit subjects) and its test; `skills/oversight.md` audit item 10 | ours: a Retro that said `clean` before a fix round was never re-asked, so a clean that took a fix round read as a clean one; the report lists it and fails nothing |
 
 ---
 
