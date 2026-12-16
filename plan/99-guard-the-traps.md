@@ -7,7 +7,6 @@ its last chunk closes. Write nothing else here.
 ## Acceptance
 
 - **A19** `brief-pointer-drift` is guarded: a test, hook or lint fails on the trap, and its footgun line says `guarded by` it.
-- **A20** `parallel-lane-scratchpad` is guarded: a test, hook or lint fails on the trap, and its footgun line says `guarded by` it.
 - **A21** `worktree-no-env` is guarded: a test, hook or lint fails on the trap, and its footgun line says `guarded by` it.
 - **A22** `sed-flattens-crlf` is guarded: a test, hook or lint fails on the trap, and its footgun line says `guarded by` it.
 - **A23** `checks-not-yet-registered` is guarded: a test, hook or lint fails on the trap, and its footgun line says `guarded by` it.
@@ -22,7 +21,7 @@ its last chunk closes. Write nothing else here.
 - **A32** `create-enemy-drops-fields` is guarded: a test, hook or lint fails on the trap, and its footgun line says `guarded by` it.
 
 ## Chunks
-Measure: 14 open · 18 closed · next A33
+Measure: 13 open · 19 closed · next A33
 
 - [ ] **99.32** Automate footgun `create-enemy-drops-fields` (seen 2×): a test, hook or lint, then mark it guarded · S · closes A32 · needs —
 - [ ] **99.31** Automate footgun `red-leg-is-infra-noise` (seen 4×): a test, hook or lint, then mark it guarded · S · closes A31 · needs —
@@ -36,5 +35,4 @@ Measure: 14 open · 18 closed · next A33
 - [ ] **99.23** Automate footgun `checks-not-yet-registered` (seen 4×): a test, hook or lint, then mark it guarded · S · closes A23 · needs —
 - [ ] **99.22** Automate footgun `sed-flattens-crlf` (seen 11×): a test, hook or lint, then mark it guarded · S · closes A22 · needs —
 - [ ] **99.21** Automate footgun `worktree-no-env` (seen 2×): a test, hook or lint, then mark it guarded · S · closes A21 · needs —
-- [ ] **99.20** Automate footgun `parallel-lane-scratchpad` (seen 2×): a test, hook or lint, then mark it guarded · S · closes A20 · needs —
 - [ ] **99.19** Automate footgun `brief-pointer-drift` (seen 5×): a test, hook or lint, then mark it guarded · S · closes A19 · needs —

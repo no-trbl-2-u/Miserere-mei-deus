@@ -874,3 +874,4 @@
 - 2026-12-09 · 205 · spec complete: The story so far: a Story page in the journal · pinned by axiomancer-mechanics/src/Story/story-so-far.test.ts, axiomancer-mechanics/src/Story/story-beats.test.ts and scripts/check-prose.mjs · deleted in (this commit)
 - 2026-12-16 · 99.16 · A test fails when a test file is left out of the root test script · 0a0781bf..0a0781bf (#1971)
 - 2026-12-16 · 99.17 · A test fails when deploy:check stops announcing its ingest grace wait · 01e8447b..04b949be (#1979)
+- 2026-12-16 · 99.20 · A test fails when the per-lane scratchpad subfolder rule is dropped · 5579dcc1..5579dcc1 (#1982)
