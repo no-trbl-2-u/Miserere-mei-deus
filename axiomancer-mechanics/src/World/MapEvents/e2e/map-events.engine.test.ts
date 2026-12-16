@@ -96,7 +96,7 @@ describe('resolveMapEvent — per-kind', () => {
                 kind: 'village', weight: 1,
                 payload: {
                     kind: 'village',
-                    villageName: 'Salt Hollow',
+                    villageName: 'Salt Hollow', description: 'A test host.',
                     merchants: [{ name: 'Briny Trader', isShopkeeper: true }],
                 },
             }],

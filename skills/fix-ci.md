@@ -122,6 +122,30 @@ procedure as §3, with these differences:
    it labels the PR `loop:pr-stuck` after that, so do not loop past
    your one fix.
 
+### A red `verify-gate` (a `pr-review` run)
+
+`verify-gate` is a job of the `pr-review` workflow, so `pr-autofix`
+also passes a failed `pr-review` run, and only when its `verify-gate`
+job failed on one of those two steps (`scripts/pr-autofix-gate.mjs`). Read the job's log
+(`gh run view <run-id> --log-failed`). Two reds are fixable here; any
+other is not, and you exit with no commit and say why (the two-try
+cap then stops the PR):
+
+- **Retro line:** `scripts/pr-retro.mjs` says the PR "closes no chunk
+  and its body has no "Retro:" line". Add `Retro: clean` to the PR
+  body (`gh pr view <n> --json body --jq .body > body.md`, edit,
+  `gh api -X PATCH repos/<repo>/pulls/<n> -F body=@body.md`). No
+  commit. A body edit starts no run, so the workflow's `rerun` job
+  re-runs the failed gate for you when the head has not moved; do not
+  re-run it yourself.
+- **Guard test:** `scripts/pr-review.mjs parent-tests` says
+  "<test>: passes on the base, so it could not fail on this change"
+  and asks for a `// guard-test: <reason>` comment. If the test should
+  pin the change, fix it so it fails on the base. If it guards
+  behaviour that already holds, add a `// guard-test: <reason>`
+  line (the review's GUARD regex matches any line). Commit and push to the PR branch as in step 4;
+  the push starts the new run.
+
 ## 3.6 `--resolve`: finish a conflicted merge
 
 `pr-resolve` has already checked out `<branch>`, run `git merge

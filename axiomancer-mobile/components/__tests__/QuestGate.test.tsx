@@ -28,7 +28,7 @@ function makeStore(): AppStore {
     return createAppStore({ adapter: createMemoryAdapter() });
 }
 
-const open = { questline: 'fixture-line', node: 1 };
+const open = { questline: 'fixture-line', node: 1, description: 'A line.', lockedLine: 'Not yet.' };
 
 describe('QuestGate', () => {
     it('does not push with nothing open', () => {

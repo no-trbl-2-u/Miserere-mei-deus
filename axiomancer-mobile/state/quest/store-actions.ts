@@ -29,7 +29,7 @@ import { EMPTY_QUEST_SLICE, type AppStore, type MobileQuestPaid } from '../store
 export interface OpenQuestInput {
     questline: string;
     node: number;
-    description?: string;
+    description: string;
     lockedLine?: string;
     turnInLine?: string;
     giver?: { name: string; portrait: string };

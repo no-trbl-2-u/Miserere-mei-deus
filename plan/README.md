@@ -49,10 +49,9 @@ needs are done):
 
 
 - **191.6** · DT1f: each closed card ballot asks for the next round (T, `/plot asap`, 2026-11-30)
-- **177.22** · NV1v: no `[content]` fallback can reach a Chapter 1 screen (T, `/plot asap`, 2026-12-05)
 
 
-- **206.2** · LJ1b: a red verify-gate on a loop PR gets the two-try fix (T, `/plot asap`, 2026-12-14)
+- **99.15** · automate footgun `content-counts-ratchet` (seen 2×), spec 99's ladder chunk.
 
 **Held** (waits on a person's word; never picked until the
 line goes; each line is a lock that times out:
@@ -100,7 +99,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 
 | # | Initiative | Spec | Status | Progress |
 |---|---|---|---|---|
-| 177 | The Narrator's voice, and Chapter 1's unwritten lines in it | [177-nv1-narrator-voice.md](177-nv1-narrator-voice.md) | planned (**Asap**: NV1t, NV1u, NV1v, NV1w, NV1x) | 8 left |
+| 177 | The Narrator's voice, and Chapter 1's unwritten lines in it | [177-nv1-narrator-voice.md](177-nv1-narrator-voice.md) | planned (**Asap**: NV1t, NV1u, NV1v, NV1w, NV1x) | 7 left |
 | 163 | The published APK carries a tester token that can only post | [163-tk1-tester-api-token.md](163-tk1-tester-api-token.md) | planned (**Asap**: 163.3) | 2 left |
 | 166 | T's checks, in one place | [166-ck1-ts-checks.md](166-ck1-ts-checks.md) | planned | 5 left |
 | 119 | Ballots on the phone, verdicts in D1 | [119-bv1-ballot-verdicts.md](119-bv1-ballot-verdicts.md) | planned | 1 left |
@@ -116,8 +115,8 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
 | 204 | The Foes ledger: every foe met, its description and its story | [204-fl1-foes-ledger.md](204-fl1-foes-ledger.md) | planned | 1 left |
 | 205 | The story so far: a Story page in the journal | [205-so1-story-so-far.md](205-so1-story-so-far.md) | planned | 1 left |
-| 206 | A red verify-gate heals itself, and /iterate never doubles a PR | [206-lj1-loop-pr-jam.md](206-lj1-loop-pr-jam.md) | planned (**Asap**: LJ1a, LJ1b, LJ1c) | 1 left |
-| 207 | The Retro learns: one memory, read back, and a report that counts right | [207-rc1-retro-chain.md](207-rc1-retro-chain.md) | planned | 6 left |
+| 207 | The Retro learns: one memory, read back, and a report that counts right | [207-rc1-retro-chain.md](207-rc1-retro-chain.md) | planned | 5 left |
+| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 1 left |
 
 ## How the loop reads this folder
 
