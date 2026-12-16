@@ -863,3 +863,4 @@
 - 2026-12-15 · 207.2 (alias: RC1b) · One Retro text; every closing verb points at it · 84785b95..e8b2e872 (#1956)
 - 2026-12-16 · 207.4 (alias: RC1d) · A fix round reruns the Retro; the report lists it · ac5e1dbd..3f951fd5 (#1959)
 - 2026-12-16 · 207.5 (alias: RC1e) · Eleven verbs read the Open footguns and reflexes where they orient · f4e7c142..5059da5e (#1960)
+- 2026-12-16 · 99.15 · The content-counts ratchet test is named as the footgun's guard · f25448e9..f25448e9 (#1966)
