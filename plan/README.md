@@ -114,7 +114,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
 | 204 | The Foes ledger: every foe met, its description and its story | [204-fl1-foes-ledger.md](204-fl1-foes-ledger.md) | planned | 1 left |
 | 205 | The story so far: a Story page in the journal | [205-so1-story-so-far.md](205-so1-story-so-far.md) | planned | 1 left |
-| 207 | The Retro learns: one memory, read back, and a report that counts right | [207-rc1-retro-chain.md](207-rc1-retro-chain.md) | planned | 2 left |
+| 207 | The Retro learns: one memory, read back, and a report that counts right | [207-rc1-retro-chain.md](207-rc1-retro-chain.md) | planned | 1 left |
 
 ## How the loop reads this folder
 
