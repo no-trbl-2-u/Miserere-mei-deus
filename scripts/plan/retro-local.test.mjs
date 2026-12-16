@@ -12,7 +12,7 @@ import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
 import { parsePending, pendingFiles } from './pending.mjs'
-import { RETRO_FROM, retroError, retroProblems } from './retro-local.mjs'
+import { LESSON_RETIRED_FROM, RETRO_FROM, retroError, retroProblems } from './retro-local.mjs'
 import { settledView } from './settled.mjs'
 import { main as settleMain } from './settle.mjs'
 import { runCheck } from '../plan-check.mjs'
@@ -58,12 +58,26 @@ test('A1: clean with anything else, an unknown token and an empty value are name
   assert.match(retroError('lesson:Bad_Slug'), /"lesson:Bad_Slug"/)
   assert.match(retroError(''), /is empty/)
   assert.match(retroError('footgun,'), /""/)
-  assert.equal(retroError('footgun, lesson:a-b'), null)
+  assert.equal(retroError('footgun, lesson:a-b', RETRO_FROM), null)
   assert.equal(parse(close('retro: clean, footgun\n')).retro, 'clean, footgun', 'parsePending never throws on a retro value, so settle on main cannot block on one')
   assert.match(problemsOf(close('retro: clean, footgun\n'))[0], /07\.3\.md: retro says clean together/)
   assert.match(problemsOf(close('retro: nope\n'))[0], /retro has "nope"/)
   assert.match(problemsOf(close('retro:\n'))[0], /retro is empty/)
   assert.match(problemsOf('---\ndate: 2026-12-06\nretro: clean\n---\n## Notes\nhi\n')[0], /goes on a chunk's close/)
+})
+
+test('A8: from the retirement day lesson:<slug> is refused in a close; a close dated before it is still read', () => {
+  const day = LESSON_RETIRED_FROM
+  const before = '2026-12-16'
+  assert.ok(before < day)
+  assert.match(retroError('lesson:x-y', day), /lesson:x-y": lesson:<slug> retired on /)
+  assert.match(retroError('footgun, lesson:x-y', day), /retired/)
+  assert.equal(retroError('lesson:x-y', before), null)
+  assert.equal(retroError('footgun, needs-t:a-b', day), null)
+  assert.match(retroError('', day), /^is empty \(clean, or a list of footgun, needs-t:<slug>\)$/)
+  assert.match(problemsOf(close('retro: lesson:guard-test-noop\nfootguns: a-trap\n', day))[0], /retro has "lesson:guard-test-noop": lesson:<slug> retired/)
+  assert.deepEqual(problemsOf(close('retro: lesson:guard-test-noop\n', before)), [], 'an old lesson: close dated before the day still passes plan-check')
+  assert.deepEqual(problemsOf(close('retro: footgun\nfootguns: guard-test-noop\n', day)), [])
 })
 
 test('A2: a close dated on or after retroFrom with no retro fails by name; an earlier one passes', () => {

@@ -124,10 +124,11 @@ the empty copy (locked in Design)
   `absorb: D?map-rule, pinned by maps.test.mjs`.
 - `retro:` (Miserere, spec 203) goes on every chunk close: how
   its Retro went. `clean` (alone), or a comma list of what the
-  Retro filed: `lesson:<slug>` (in `plan/lessons.md`),
-  `footgun` (this file names a trap, in `footguns:` or
-  `## Footguns`) and `needs-t:<slug>` (in `plan/NEEDS_T.md`).
-  `plan-check` fails a close dated on or after `retroFrom`
+  Retro filed: `footgun` (this file names a trap, in `footguns:`
+  or `## Footguns`) and `needs-t:<slug>` (in `plan/NEEDS_T.md`).
+  `lesson:<slug>` retired on 2026-12-17 (spec 207, D212): a close
+  dated from then on that names it fails. `plan-check` fails a
+  close dated on or after `retroFrom`
   (`scripts/plan/retro-local.mjs`) with no `retro:`, `clean`
   beside a footgun, `footgun` with none, or a slug that is not
   there. Settle on main only warns, and settles anyway.

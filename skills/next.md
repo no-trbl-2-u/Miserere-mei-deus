@@ -155,7 +155,7 @@ Re-read the board first (`announce.mjs read`). Then (`next/land.md` §3-4):
 2. **Retro** (every run that closes a chunk; a `peek` run records nothing): run
    `skills/march.lanes.md`, the "Retro" note. A trap goes into the pending
    file's `footguns:` or `## Footguns`. The pending close carries `retro:` as
-   `clean` (alone) or a comma list of `lesson:<slug>`, `footgun`, `needs-t:<slug>`.
+   `clean` (alone) or a comma list of `footgun`, `needs-t:<slug>`.
 <!-- /miserere:local -->
 3. Report: what works now (1-3 lines), the defaults, what the
    retro changed, the next pick, and the progress as it is.

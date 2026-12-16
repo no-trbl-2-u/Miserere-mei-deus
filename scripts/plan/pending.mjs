@@ -13,7 +13,7 @@
 //   commits: 30a55bdc..4c99eb6e     optional: settle works the range out from git when it's left out
 //   footguns: guard-test-noop, clock-edge-test   optional: sightings to bump (seen +1, last = date)
 //   absorb: D?empty-copy            Miserere: a spec's last close, where its lasting rules went (scripts/plan/retire-local.mjs)
-//   retro: clean                    Miserere: how the close's Retro went: clean, or lesson:<slug>, footgun, needs-t:<slug> (scripts/plan/retro-local.mjs)
+//   retro: clean                    Miserere: how the close's Retro went: clean, or footgun, needs-t:<slug> (scripts/plan/retro-local.mjs)
 //   ---
 //   ## Edit plan/07-search.md               exact text, applied once at settle (the config's `editable` only)
 //   ~~~ old
