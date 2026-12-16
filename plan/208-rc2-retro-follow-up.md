@@ -56,8 +56,8 @@
 
 ## Open questions
 
-1. [T to confirm #1] How a review-fix round rewrites its Retro on a PR with no chunk close. Default: it cannot, so the body line stays and the report lists the PR; the fix job is not widened. Or: the `fix` job gets `pull-requests: write` and a `gh pr edit` allow rule for the body only (a pipeline change T merges, and an agent that reads the diff gains a write path to the PR text).
-2. [T to confirm #2] Where the `NEEDS_T:` line lives. Default: the fix round's commit body (the one place its job can write), also read from a PR body. Or: a pending file the round adds (`plan/pending/note-<slug>.md`), which settles into the notes inbox, and rule 4's exception widens to it.
+1. Confirmed by T (2026-12-16): a review-fix round on a PR with no chunk close does not rewrite the body's Retro; the body line stays, the report lists the PR, and the fix job is not widened.
+2. Confirmed by T (2026-12-16): the `NEEDS_T:` line lives in the fix round's commit body (the one place its job can write); the reader also accepts it from a PR body.
 
 ## Chunks
 
