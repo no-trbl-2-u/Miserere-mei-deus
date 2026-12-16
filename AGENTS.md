@@ -392,7 +392,10 @@ for T. Plan changes ride in the PR as `plan/pending/` files and settle on
 `main` once it merges (phase NX1e; `skills/next/land.md`'s local block). From the cut-over until
 NX1i, `march` and `night` stay disabled and nobody runs `/next`,
 `/heads-down` or `/pilot` unattended, so v2's land step never meets a
-landing it does not know yet. Every closing verb ends with a **Retro**
+landing it does not know yet. From 2026-12-16 every same-repo PR that
+closes no chunk ends its body with a `Retro:` line, an attended session's
+included (`scripts/pr-retro.mjs`; telemetry-only and `nexus-sync` PRs are
+exempt). Every closing verb ends with a **Retro**
 (`skills/march.md` §3, the notes in `skills/march.lanes.md`). Full
 context lives in `plan/bearings.md` and the nexus kit (`../nexus/`,
 read-only).

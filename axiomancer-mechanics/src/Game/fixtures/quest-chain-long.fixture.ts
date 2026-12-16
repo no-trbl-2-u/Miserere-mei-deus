@@ -100,14 +100,14 @@ export const LONG_CHAIN_DEF: MapDefinition = {
 export const LONG_CHAIN_POOLS: Readonly<Record<string, MapEventPayload>> = {
     cave:   { kind: 'hazard', damage: 1, description: '[content] The sea cave.' },
     elite1: { kind: 'encounter', enemySlug: 'green-jelly', level: 1, difficulty: 'elite' },
-    qA:     { kind: 'quest', questline: LONG_MAIN_LINE, node: 2 },
-    light:  { kind: 'quest', questline: LONG_MAIN_LINE, node: 3 },
-    castle: { kind: 'quest', questline: LONG_MAIN_LINE, node: 4 },
+    qA:     { kind: 'quest', questline: LONG_MAIN_LINE, node: 2, description: '[content] A fixture giver.', lockedLine: '[content] A fixture refusal.' },
+    light:  { kind: 'quest', questline: LONG_MAIN_LINE, node: 3, description: '[content] A fixture giver.', lockedLine: '[content] A fixture refusal.' },
+    castle: { kind: 'quest', questline: LONG_MAIN_LINE, node: 4, description: '[content] A fixture giver.', lockedLine: '[content] A fixture refusal.' },
     boss:   { kind: 'encounter', enemySlug: 'death-beholder', isBoss: true, level: 1 },
-    last:   { kind: 'quest', questline: LONG_MAIN_LINE, node: 5 },
-    side1:  { kind: 'quest', questline: LONG_SIDE_LINE, node: 1 },
+    last:   { kind: 'quest', questline: LONG_MAIN_LINE, node: 5, description: '[content] A fixture giver.', lockedLine: '[content] A fixture refusal.' },
+    side1:  { kind: 'quest', questline: LONG_SIDE_LINE, node: 1, description: '[content] A fixture giver.', lockedLine: '[content] A fixture refusal.' },
     w1:     { kind: 'encounter', enemySlug: 'float-eye', level: 1 },
-    side2:  { kind: 'quest', questline: LONG_SIDE_LINE, node: 2 },
+    side2:  { kind: 'quest', questline: LONG_SIDE_LINE, node: 2, description: '[content] A fixture giver.', lockedLine: '[content] A fixture refusal.' },
 };
 
 const xp = (amount: number): Reward => ({ kind: 'experience', amount });

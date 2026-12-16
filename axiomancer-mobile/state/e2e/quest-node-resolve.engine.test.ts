@@ -17,7 +17,7 @@ describe('resolving a quest node', () => {
         );
 
         const resolved = actions.resolveCurrentMapEvent(undefined, {
-            kind: 'quest', questline: 'fixture-line', node: 1,
+            kind: 'quest', questline: 'fixture-line', node: 1, description: 'A line.', lockedLine: 'Not yet.',
         });
 
         expect(resolved).toBe(true);

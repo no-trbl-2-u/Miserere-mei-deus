@@ -110,7 +110,7 @@ describe('/quest - the giver scene', () => {
             id: 'et1d-none', seed: 'et1d-none',
             world: { continent: 'coastal-continent', map: 'breakwater', node: FIXTURE_NODES[0] },
         });
-        handle.actions.resolveCurrentMapEvent(undefined, { kind: 'quest', questline: FIXTURE_LINE, node: 1 });
+        handle.actions.resolveCurrentMapEvent(undefined, { kind: 'quest', questline: FIXTURE_LINE, node: 1, description: 'A line.', lockedLine: 'Not yet.' });
         render(<GameStoreProvider store={handle.store}><QuestScreen /></GameStoreProvider>);
         expect(screen.queryByTestId('quest-giver')).toBeNull();
     });
