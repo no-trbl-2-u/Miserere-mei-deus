@@ -867,3 +867,8 @@
 - 2026-12-16 · 207.6 (alias: RC1f) · The Retro files into a pending file; lesson token retires · 611b0373..4043fdac (#1962)
 - 2026-12-16 · 207.7 (alias: RC1g) · The lessons rows are footguns; the lessons list retires · a5e54d5f..e97bd758 (#1968)
 - 2026-12-16 · 207 · spec complete: The Retro learns: one memory, read back, and a report that counts right · D212, D213, D214, pinned by scripts/retro-text.test.mjs, scripts/check-lessons.test.mjs and scripts/plan/retro-local.test.mjs · deleted in (this commit)
+- 2026-12-09 · 204.3 (alias: FL1c) · Chapter 1 foes carry their story and mercy story · ae09aaf6..29aa885a (#1910)
+- 2026-12-09 · 205.2 (alias: SO1b) · Chapter 1's eight story beats, in the Keeper's voice · e1f95496..e1f95496 (#1918)
+- 2026-12-16 · 99.18 · The no-skill-pushes-main test is named as the footgun's guard · 7f23c43f..7f23c43f (#1980)
+- 2026-12-09 · 204 · spec complete: The Foes ledger: every foe met, its description and its story · D209 and D210, pinned by axiomancer-mechanics/src/Enemy/e2e/foes-ledger-stories.engine.test.ts, axiomancer-mechanics/src/Game/bestiary.test.ts and scripts/check-prose.mjs · deleted in (this commit)
+- 2026-12-09 · 205 · spec complete: The story so far: a Story page in the journal · pinned by axiomancer-mechanics/src/Story/story-so-far.test.ts, axiomancer-mechanics/src/Story/story-beats.test.ts and scripts/check-prose.mjs · deleted in (this commit)
