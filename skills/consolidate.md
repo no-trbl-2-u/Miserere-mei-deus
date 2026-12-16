@@ -2,7 +2,7 @@
 
 > **The memory curator.** One tick a month: compact the loop's
 > durable memory (`plan/bearings.md`, `plan/CRITIQUE.md`,
-> `plan/lessons.md` + `plan/reflexes.md`) so the context tax of
+> `plan/reflexes.md`, and a read of `identity/footguns.md`) so the context tax of
 > "read first" files stays flat while the project grows.
 > Curation only — meaning is never changed, decisions are never
 > re-litigated, and anything ambiguous stays put.
@@ -18,7 +18,7 @@ Every skill's Step 0 reads `plan/bearings.md` and
 `plan/reflexes.md`; `/iterate` drains `plan/CRITIQUE.md`;
 `/expand` mines it. These files only ever grow — resolved
 critique rows pile up, bearings prose gets superseded a
-paragraph at a time, lessons duplicate each other in different
+paragraph at a time, footguns duplicate each other in different
 words. Unbounded growth is a tax on every future tick. This
 verb is the garbage collector: it merges and prunes
 **without changing what the memory says**.
@@ -38,7 +38,7 @@ own loop shape with its own cadence.
 1. **Sync:** `git pull --ff-only`. Record the before-sizes:
 
    ```bash
-   wc -l plan/bearings.md plan/CRITIQUE.md plan/lessons.md plan/reflexes.md
+   wc -l plan/bearings.md plan/CRITIQUE.md identity/footguns.md plan/reflexes.md
    ```
 
 2. **CRITIQUE.md — prune the closed.** Rows in `## Done`
@@ -71,17 +71,20 @@ own loop shape with its own cadence.
    into ambiguity. When in doubt, leave the passage alone —
    an over-long bearings file is a tax; a lossy one is a bug.
 
-4. **lessons.md + reflexes.md — run the two-tier hygiene.**
+4. **footguns.md + reflexes.md — one memory (D212).** What a Retro
+   learns is a line of `identity/footguns.md`; there is no other
+   lessons list. Settle writes that file and keeps its budgets (Open
+   at most 30, Watch at most 60), and plots the automation of an open
+   line seen twice, so this pass never edits it by hand.
 
-   - Merge duplicate lessons within a domain (same behavioral
-     change, different incidents → one entry citing both).
-   - Promotion is no longer this pass's call (R11): the Retro step
-     promotes a lesson seen 3× across verbs and `/oversight` reviews
-     it after the fact. This pass checks the result: every lesson
-     still matches the `plan/lessons.md` format
-     (`node scripts/check-lessons.mjs`), no `seen 2×` lesson is still
-     `open` without a `CANDIDATES` row naming its automation,
-     and the open count stays ≤40.
+   - Find duplicate footguns (same behavioral change, different
+     incidents) and merge each pair through a pending file's
+     `## Edit` (`plan/pending/README.md`): one line citing both,
+     the other taken out.
+   - Promotion into `plan/reflexes.md` is not this pass's call: a
+     rule enters it only at `/oversight`, with T, for an Open
+     footgun no test, hook or lint can hold. This pass checks the
+     file still lints (`node scripts/check-lessons.mjs`).
    - Flag drained reflexes: a reflex that has become an
      enforced rule (guard hook, CI job, deny wall) no longer
      needs to be read every tick — move it to the Drain log
@@ -126,7 +129,7 @@ own loop shape with its own cadence.
 
    ```
    - <YYYY-MM-DD>: bearings <N>→<M> lines, CRITIQUE <N>→<M>,
-     lessons <N>→<M>; <K> rows pruned, <J> merged; terminology
+     footguns <N>→<M>; <K> rows pruned, <J> merged; terminology
      sweep <clean | K lexicon rows added | K files banked/flagged>.
      <one-line note>
    ```
@@ -190,7 +193,7 @@ own loop shape with its own cadence.
 ```bash
 plan/bearings.md                      # compact prose, never contracts
 plan/CRITIQUE.md                      # prune Done >60d, collapse recurrences
-plan/lessons.md · plan/reflexes.md    # merge dupes, propose promotions, drain enforced
+identity/footguns.md · plan/reflexes.md  # merge dupes by a pending Edit, drain enforced reflexes
 node scripts/check-lexicon.mjs        # terminology sweep — should be green; hunt unknown-unknowns
 plan/AUDIT.md                         # suspected-dead files land here, not deleted
 npm run verify

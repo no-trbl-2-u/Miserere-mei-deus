@@ -267,31 +267,31 @@ test('a cell both plots changed to different values is listed for Haiku, as befo
 
 // --- the merge job's tree check (phase MD1c) ---------------------------------
 
-const LESSONS = 'plan/lessons.md'
-const lessonRow = (rule) => `- **zz-md1c-dup** · bit once (P1) → ${rule} · seen 1× · last 2026-10-28 · guarded by scripts/pr-resolve.test.mjs`
+const NEEDS = 'plan/NEEDS_T.md'
+const needsRow = (move) => `- **zz-md1c-dup** · ${move} · blocks: nothing · workaround: none · seen 1× · last 2026-10-28`
 
-/** Insert `line` after the `n`th lesson row of the live file. */
+/** Insert `line` after the `n`th row of the live file. */
 function insertRow(md, n, line) {
   const lines = md.split('\n')
   let seen = 0
   const at = lines.findIndex((l) => l.startsWith('- **') && ++seen === n)
-  assert.ok(at > 0, `the live lessons file has ${n} rows`)
+  assert.ok(at > 0, `the live NEEDS_T file has ${n} rows`)
   lines.splice(at + 1, 0, line)
   return lines.join('\n')
 }
 
-/** A scratch repo with the live lessons file; the branch and main add one slug in different places. */
-function lessonsClash(branchRule, mainRule, extra) {
+/** A scratch repo with the live NEEDS_T file; the branch and main add one slug in different places. */
+function needsClash(branchMove, mainMove, extra) {
   const made = scratch((d) => {
-    for (const f of [LESSONS, 'plan/AUDIT.md', 'plan/CRITIQUE.md', 'plan/CANDIDATES.md']) write(d, f, fs.readFileSync(path.join(ROOT, f), 'utf8'))
+    for (const f of [NEEDS, 'plan/AUDIT.md', 'plan/CRITIQUE.md', 'plan/CANDIDATES.md']) write(d, f, fs.readFileSync(path.join(ROOT, f), 'utf8'))
   })
   const { work } = made
   assert.throws(() => git(work, 'config', 'merge.lessons.driver'), 'the scratch repo registers no driver, as GitHub has none')
   branchWith(work, 'pr-branch', (d) => {
-    write(d, LESSONS, insertRow(read(d, LESSONS), 1, lessonRow(branchRule)))
+    write(d, NEEDS, insertRow(read(d, NEEDS), 1, needsRow(branchMove)))
     extra?.(d)
   })
-  write(work, LESSONS, insertRow(read(work, LESSONS), 12, lessonRow(mainRule)))
+  write(work, NEEDS, insertRow(read(work, NEEDS), 3, needsRow(mainMove)))
   git(work, 'commit', '-q', '-am', 'main bumps the same slug')
   git(work, 'push', '-q', 'origin', 'main')
   // The tree GitHub's merge button would make: a plain line merge, no driver.
@@ -305,13 +305,13 @@ function lessonsClash(branchRule, mainRule, extra) {
 const treeLints = (work, treeish) => lintTree({ scriptsDir: path.join(ROOT, 'scripts'), repo: work, treeish })
 const redOf = (results) => results.filter((r) => !r.ok)
 
-test('a same-slug lessons bump is red as GitHub merges it, green and one row after update, and the verdicts go update then go', () => {
-  const { dir, work, serverTree } = lessonsClash('a rule', 'a rule')
+test('a same-slug NEEDS_T add is red as GitHub merges it, green and one row after update, and the verdicts go update then go', () => {
+  const { dir, work, serverTree } = needsClash('a move', 'a move')
   try {
     const red = redOf(treeLints(work, serverTree))
     assert.deepEqual(red.map((r) => r.name), ['check-lessons'], 'the line merge keeps two rows of one slug')
     assert.match(red[0].detail, /zz-md1c-dup/)
-    assert.equal(count(git(work, 'show', `${serverTree}:${LESSONS}`), '**zz-md1c-dup**'), 2)
+    assert.equal(count(git(work, 'show', `${serverTree}:${NEEDS}`), '**zz-md1c-dup**'), 2)
     assert.equal(treeVerdict({ red }).action, 'update')
 
     let named = ''
@@ -319,7 +319,7 @@ test('a same-slug lessons bump is red as GitHub merges it, green and one row aft
     assert.equal(r.state, 'updated')
     assert.equal(named, r.head, 'the marker can name the new head before the push')
     assert.equal(git(work, 'rev-parse', 'origin/pr-branch').trim(), r.head, 'pushed')
-    assert.equal(count(git(work, 'show', `origin/pr-branch:${LESSONS}`), '**zz-md1c-dup**'), 1, 'one row')
+    assert.equal(count(git(work, 'show', `origin/pr-branch:${NEEDS}`), '**zz-md1c-dup**'), 1, 'one row')
     assert.deepEqual(redOf(treeLints(work, 'origin/pr-branch')), [], 'green under the same lints')
     assert.equal(treeVerdict({ red: [], updated: true }).action, 'go')
   } finally {
@@ -328,15 +328,17 @@ test('a same-slug lessons bump is red as GitHub merges it, green and one row aft
 })
 
 test('a clash the drivers cannot fix holds, naming the lint', () => {
-  const { dir, work, serverTree } = lessonsClash('the branch rule', 'the main rule')
+  const { dir, work, serverTree } = needsClash('the branch move', 'the main move')
   try {
     const red = redOf(treeLints(work, serverTree))
     assert.deepEqual(red.map((r) => r.name), ['check-lessons'])
     assert.equal(treeVerdict({ red }).action, 'update')
-    assert.equal(updateBranch('pr-branch', work).state, 'updated', 'the union settles the file, so the push happens')
-    const again = redOf(treeLints(work, 'origin/pr-branch'))
-    assert.deepEqual(again.map((x) => x.name), ['check-lessons'], 'both rewrites survive as two rows')
-    const held = treeVerdict({ red: again, updated: true })
+    const before = git(work, 'rev-parse', 'origin/pr-branch').trim()
+    const r = updateBranch('pr-branch', work)
+    assert.equal(r.state, 'conflict', 'the driver refuses two rewrites of one row, and the file is no union path')
+    assert.deepEqual(r.rest, [NEEDS])
+    assert.equal(git(work, 'rev-parse', 'origin/pr-branch').trim(), before, 'nothing pushed')
+    const held = treeVerdict({ red, updated: true, updateFailed: true })
     assert.equal(held.action, 'hold')
     assert.match(held.reason, /check-lessons/)
   } finally {
@@ -371,7 +373,7 @@ test('updateBranch aborts a conflict outside the union files and pushes nothing;
 test('update runs main\'s drivers and scripts by absolute path: the PR worktree\'s own copies never run', () => {
   const sentinel = path.join(os.tmpdir(), `md1c-sentinel-${process.pid}-${Date.now()}`)
   const poison = `import fs from 'node:fs'\nfs.writeFileSync(${JSON.stringify(sentinel)}, 'ran')\nprocess.exit(1)\n`
-  const { dir, work } = lessonsClash('a rule', 'a rule', (d) => {
+  const { dir, work } = needsClash('a move', 'a move', (d) => {
     write(d, 'scripts/lessons-merge.mjs', poison)
     write(d, 'scripts/deadlines.mjs', poison)
   })
@@ -389,7 +391,7 @@ test('update runs main\'s drivers and scripts by absolute path: the PR worktree\
       assert.ok(set.includes(path.join(mainRoot, 'scripts')), 'main\'s absolute script path')
       assert.ok(!set.includes(wt), 'never the worktree\'s')
     }
-    assert.equal(count(git(work, 'show', `origin/pr-branch:${LESSONS}`), '**zz-md1c-dup**'), 1, 'main\'s lessons driver merged by slug')
+    assert.equal(count(git(work, 'show', `origin/pr-branch:${NEEDS}`), '**zz-md1c-dup**'), 1, 'main\'s NEEDS_T driver merged by slug')
   } finally {
     fs.rmSync(sentinel, { force: true })
     fs.rmSync(dir, { recursive: true, force: true })
@@ -399,7 +401,7 @@ test('update runs main\'s drivers and scripts by absolute path: the PR worktree\
 test('the update CLI mode uses the invoking checkout\'s drivers, never the poisoned branch\'s', () => {
   const sentinel = path.join(os.tmpdir(), `md1c-cli-sentinel-${process.pid}-${Date.now()}`)
   const poison = `import fs from 'node:fs'\nfs.writeFileSync(${JSON.stringify(sentinel)}, 'ran')\nprocess.exit(1)\n`
-  const { dir, work } = lessonsClash('a rule', 'a rule', (d) => {
+  const { dir, work } = needsClash('a move', 'a move', (d) => {
     write(d, 'scripts/lessons-merge.mjs', poison)
     write(d, 'scripts/deadlines.mjs', poison)
   })
@@ -411,7 +413,7 @@ test('the update CLI mode uses the invoking checkout\'s drivers, never the poiso
     assert.match(r.stdout, /^updated [0-9a-f]{40}/)
     assert.equal(fs.existsSync(sentinel), false, 'no PR-branch script ran')
     assert.equal(git(work, 'branch', '--show-current').trim(), 'main', 'the invoking checkout stays on main')
-    assert.equal(count(git(work, 'show', `origin/pr-branch:${LESSONS}`), '**zz-md1c-dup**'), 1, 'main\'s lessons driver merged by slug')
+    assert.equal(count(git(work, 'show', `origin/pr-branch:${NEEDS}`), '**zz-md1c-dup**'), 1, 'main\'s NEEDS_T driver merged by slug')
     assert.ok(git(work, 'config', 'merge.lessons.driver').includes(path.join(work, 'scripts')), 'driver path is the invoking checkout\'s')
   } finally {
     fs.rmSync(sentinel, { force: true })

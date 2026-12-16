@@ -192,14 +192,14 @@ spec. Until it settles, every reader (plan-check, `order.mjs`, the
 deadline tools) counts a pending close as closed. What a Miserere
 pending file leaves out: `## Decisions` (D-entries go in the decisions
 log in the PR) and `## Notes`. A trap in what was built goes in
-`footguns:` or `## Footguns` (settle writes `identity/footguns.md`); a
-trap in the loop's own moves is a `plan/lessons.md` row, never both. A
+`footguns:` or `## Footguns` (settle writes `identity/footguns.md`), and
+so does a trap in the loop's own moves: one memory (D212). A
 settle that refuses, or that leaves a file pending, turns the
 `pr-resolve` run red, naming why. A close of a Held chunk
 carries an `## Edit plan/README.md` that takes its Held line out
 (settle tidies only the Asap lane and the table). Files with a merge of
 their own are still edited in the PR: a new file (a spec, a part plan),
-the union queues, `plan/lessons.md`, `plan/NEEDS_T.md`,
+the union queues, `plan/NEEDS_T.md`,
 `plan/deadlines.md` and the telemetry shard.
 
 `node scripts/loop-land.mjs open` does the push and the `gh pr create`

@@ -4,9 +4,9 @@
 > **Retro** step (`skills/march.lanes.md`, the "Retro" note) when a trap's fix is
 > T's move, not the loop's: rotate or renew a token or secret, finish
 > an OAuth, a console click, a tool on T's machine. These are never
-> lessons: they don't climb the `plan/lessons.md` ladder, never become
-> a `PHASE_CANDIDATES` automation row, and the loop ships no code to
-> work around them. Plan-only: a tick pushes its row to `main` (or it
+> footguns: they don't climb the `identity/footguns.md` ladder, never
+> become an automation chunk, and the loop ships no code to work around
+> them. Plan-only: a tick pushes its row to `main` (or it
 > rides the tick's PR).
 >
 > Every `/march` tick lists the open rows in its output beside
@@ -16,8 +16,8 @@
 > once it's done (git history keeps it).
 >
 > **Format.** One bullet per item, one line, ≤500 bytes; slugs are
-> lowercase-kebab, unique, and never also a slug in `lessons.md`
-> (linted by `scripts/check-lessons.mjs`):
+> lowercase-kebab, unique, and never also a slug in
+> `identity/footguns.md` (linted by `scripts/check-lessons.mjs`):
 >
 > `- **<slug>** · <what T does> · blocks: <what it stops> · workaround: <how ticks get by, or none> · seen <N>× · last <YYYY-MM-DD>`
 

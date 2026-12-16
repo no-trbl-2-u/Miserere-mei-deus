@@ -56,7 +56,7 @@ PHASE_CANDIDATES "Promoted". Themes 1 and 8 stay as written (T's ruleset move; n
 
 ### 4. The plan queue files (rank 4, S, prevents 1: the `pr-resolve` row split, c95114a2 and 49829988)
 
-- **What exists:** `scripts/pr-resolve.mjs` union-merges AUDIT, CRITIQUE, PHASE_CANDIDATES and lessons.md, then
+- **What exists:** `scripts/pr-resolve.mjs` union-merges AUDIT, CRITIQUE, PHASE_CANDIDATES and the lessons list (since retired, D212), then
   checks only for conflict markers. `scripts/check-lessons.mjs` is the only plan-file format lint (lessons,
   reflexes, NEEDS_T) and the model to copy.
 - **Overlap:** the held `[owner]` row "Shard the AUDIT and CRITIQUE queues per writer"; the lint is still needed

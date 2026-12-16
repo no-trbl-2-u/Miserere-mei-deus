@@ -23,15 +23,16 @@ const BEFORE = '2026-12-01'
 const close = (extra = '', date = AFTER) => `---\nclose: 07.3\ndate: ${date}\nsays: Empty query shows the empty state\n${extra}---\n`
 const parse = (text) => parsePending(text, 'plan/pending/07.3.md')
 
-const LESSONS = '# Lessons\n\n- **guard-test-noop** · a trap → a rule · seen 1× · last 2026-12-01 · open\n'
+const FOOTGUNS = '# Footguns\n\n## Watch\n\n- **guard-test-noop** · a trap → a rule · seen 1× · last 2026-12-01 · watch\n'
 const NEEDS_T = '# Needs T\n\n- **ruleset-bypass-for-t** · run a command · blocks: x · workaround: none · seen 1× · last 2026-12-01\n'
 const GUARD_LINE = '- **a-trap** · the trap → the rule · seen 1× · last 2026-12-06 · open'
 
-/** A scratch repo root holding plan/lessons.md, plan/NEEDS_T.md and one pending file. */
+/** A scratch repo root holding identity/footguns.md, plan/NEEDS_T.md and one pending file. */
 function scratch(pending) {
   const root = fs.mkdtempSync(path.join(os.tmpdir(), 'retro-local-'))
   fs.mkdirSync(path.join(root, 'plan/pending'), { recursive: true })
-  fs.writeFileSync(path.join(root, 'plan/lessons.md'), LESSONS)
+  fs.mkdirSync(path.join(root, 'identity'))
+  fs.writeFileSync(path.join(root, 'identity/footguns.md'), FOOTGUNS)
   fs.writeFileSync(path.join(root, 'plan/NEEDS_T.md'), NEEDS_T)
   fs.writeFileSync(path.join(root, 'plan/pending/07.3.md'), pending)
   return root
@@ -95,11 +96,11 @@ test('A3: clean contradicts footguns, footgun needs a trap, and a slug must exis
   assert.match(problemsOf(close('retro: footgun\n'))[0], /footgun needs a "footguns:" sighting or a "## Footguns" section/)
   assert.deepEqual(problemsOf(close('retro: footgun\nfootguns: guard-test-noop\n')), [])
   assert.deepEqual(problemsOf(`${close('retro: footgun\n')}## Footguns\n${GUARD_LINE}\n`), [])
-  assert.match(problemsOf(close('retro: lesson:missing-slug\n'))[0], /lesson:missing-slug is not in plan\/lessons\.md/)
+  assert.match(problemsOf(close('retro: lesson:missing-slug\n'))[0], /lesson:missing-slug is not in identity\/footguns\.md/)
   assert.deepEqual(problemsOf(close('retro: lesson:guard-test-noop\n')), [])
   assert.match(problemsOf(close('retro: needs-t:missing-slug\n'))[0], /needs-t:missing-slug is not in plan\/NEEDS_T\.md/)
   assert.deepEqual(problemsOf(close('retro: needs-t:ruleset-bypass-for-t\n')), [])
-  assert.match(problemsOf(close('retro: needs-t:guard-test-noop\n'))[0], /not in plan\/NEEDS_T\.md/, 'a lessons slug is not a NEEDS_T slug')
+  assert.match(problemsOf(close('retro: needs-t:guard-test-noop\n'))[0], /not in plan\/NEEDS_T\.md/, 'a footgun slug is not a NEEDS_T slug')
 })
 
 const SPEC = ['# 07 · Search', '', '## Acceptance', '', '- **A1** A query finds the offices.', '- **A2** A zip finds them too.', '', '## Chunks', '', 'Measure: 2 open · 0 closed · next A3', '', '- [ ] **07.3** Search · S · closes A1 · needs — · alias: XY1a', '- [ ] **07.4** Zip · S · closes A2 · needs — · alias: XY1b', ''].join('\n')

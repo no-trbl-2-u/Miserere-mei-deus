@@ -4,11 +4,11 @@
 > they orient, by `/next`, `/ship-a-chunk`, `/iterate`, `/critique`,
 > `/plot`, `/messy`, `/bug`, `/fix-ci`, `/review-fix`, `/pilot` and
 > `/heads-down` (a test holds that list), so it stays small on
-> purpose. A reflex is a lesson from `lessons.md` seen 3× across
-> verbs; the Retro step promotes it (`skills/march.lanes.md`, the "Retro" note)
-> and `/oversight` reviews the promotion after the fact. Promoting it
-> here means every skill sees it without a domain lookup. `lessons.md`'s header states the
-> caps and the drain path (reflex → skill procedure edit).
+> purpose. One memory (D212): what a Retro learns is a line of
+> `identity/footguns.md`, never a line here. A rule enters this file
+> only at `/oversight`, with T, for an Open footgun no test, hook or
+> lint can hold; it drains into a skill's procedure when one can.
+> Linted by `scripts/check-lessons.mjs` (at most 50 lines).
 
 1. Commit and push are one atomic act. No unpushed commits
    sit at the end of a turn — plan-only work is on
@@ -24,9 +24,9 @@
 
 ## Promotion log
 
-- <ISO> — promoted from `lessons.md` `<!-- @domain:<NAME> -->`
-  entry #<N>: "<one-line summary>".
-- 2026-10-21 — promoted from `lessons.md` `<!-- @domain:loop -->`
+- <ISO> — promoted at `/oversight` from footgun `<slug>`: "<one-line
+  summary>".
+- 2026-10-21 — promoted from the retired lessons list (`@domain:loop`)
   `loop-pr-label-missing` (seen 3× across ship and plot, latest
   ship AD1b guessing `area:tooling`): "take `area:*` from `gh
   label list`, never a workspace name".

@@ -1,7 +1,7 @@
 name: consolidate
 
 # The memory curator: /consolidate compacts the loop's durable memory
-# (plan/bearings.md, plan/CRITIQUE.md, plan/lessons.md + reflexes.md) so
+# (plan/bearings.md, plan/CRITIQUE.md, plan/reflexes.md) so
 # the always-read context stays flat as the project grows (see
 # skills/consolidate.md — it names this workflow). Monthly, on the 2nd at
 # an off-peak minute so it never queues behind the march cadence or the

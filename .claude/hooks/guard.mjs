@@ -20,8 +20,8 @@
 // Modes:
 //   pre-bash      check a Bash tool call against the forbidden list
 //   pre-write     block hand-edits to measured baselines
-//   post-write    run the lessons-ladder lint (check-lessons) when
-//                 plan/lessons.md, reflexes.md or NEEDS_T.md is written, and
+//   post-write    run the reflexes and NEEDS_T lint (check-lessons) when
+//                 plan/reflexes.md or plan/NEEDS_T.md is written, and
 //                 the retired-terminology lint (check-lexicon) on
 //                 the .md file just written; findings feed back as
 //                 exit 2 so the agent fixes them before CI does
@@ -683,12 +683,13 @@ function lexiconTargetFor(filePath) {
   return { root, script, rel }
 }
 
-// After a write to plan/lessons.md or plan/reflexes.md, run the lessons
-// ladder lint (scripts/check-lessons.mjs, Phase R11) from the written file's
-// own repository, so a malformed retro is fixed before the commit.
+// After a write to plan/reflexes.md or plan/NEEDS_T.md, run their lint
+// (scripts/check-lessons.mjs, Phase R11) from the written file's own
+// repository, so a malformed row is fixed before the commit. The footgun
+// list (identity/footguns.md) is settle's to write and lint.
 function lessonsTargetFor(filePath) {
   const target = lexiconTargetFor(filePath)
-  if (!target || !['plan/lessons.md', 'plan/reflexes.md', 'plan/NEEDS_T.md'].includes(target.rel)) return null
+  if (!target || !['plan/reflexes.md', 'plan/NEEDS_T.md'].includes(target.rel)) return null
   const script = path.join(target.root, 'scripts', 'check-lessons.mjs')
   return fs.existsSync(script) ? { root: target.root, script } : null
 }
@@ -704,7 +705,7 @@ function postWrite() {
     })
     if (!res.error && res.status !== null && res.status !== 0) {
       process.stderr.write(
-        'guard: plan/lessons.md or plan/reflexes.md breaks the ladder format:\n' +
+        'guard: plan/reflexes.md or plan/NEEDS_T.md breaks its format:\n' +
         `${(res.stderr || res.stdout || '').trim()}\n`,
       )
       return 2
@@ -929,9 +930,10 @@ function selfTest() {
     ['own checkout → root is this toplevel', !!own && path.resolve(own.root) === path.resolve(process.cwd())],
     ['other repo → its own root, not ../', !!other && other.rel === 'plan/AUDIT.md' && other.root !== own?.root],
     ['non-markdown → skipped', lexiconTargetFor('package.json') === null],
-    ['lessons.md → check-lessons runs', lessonsTargetFor(path.resolve('plan/lessons.md')) !== null],
+    ['reflexes.md → check-lessons runs', lessonsTargetFor(path.resolve('plan/reflexes.md')) !== null],
     ['NEEDS_T.md → check-lessons runs', lessonsTargetFor(path.resolve('plan/NEEDS_T.md')) !== null],
     ['AUDIT.md → no lessons lint', lessonsTargetFor(here) === null],
+    ['footguns.md → no lessons lint', lessonsTargetFor(path.resolve('identity/footguns.md')) === null],
   ]
   for (const [label, ok] of lexCases) {
     if (!ok) failed++

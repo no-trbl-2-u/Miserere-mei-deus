@@ -105,12 +105,15 @@ test('A3: the Retro note names the verbs that exist and no skills/ file names PH
   assert.deepEqual(walk('skills').filter((f) => read(f).includes('PHASE_CANDIDATES')), [])
 })
 
-test('A8: the Retro files what bit through a pending file, and no skill or the Retro note files into plan/lessons.md', () => {
+test('A8: the Retro files what bit through a pending file, and the Retro note names no retired lessons list', () => {
   const sec = retroSection()
   assert.match(sec, /pending file/)
   assert.match(sec, /`## Footguns` line adds a new one/)
   assert.match(sec, /never writes `plan\/reflexes\.md`/)
-  assert.ok(!sec.includes('plan/lessons.md') && !sec.includes('lesson:<slug>` (or') && !/seen N/.test(sec))
+  assert.ok(!/plan\/lessons\.md/.test(sec) && !sec.includes('lesson:<slug>` (or') && !/seen N/.test(sec))
   assert.match(sec, /retired on 2026-12-17/)
+  const fix = read('skills/review-fix.md').replace(/\s+/g, ' ')
+  assert.match(fix, /never write `footgun`/)
+  assert.match(fix, /keep `Retro: clean` and add a body line `NEEDS_T: <slug>/)
   assert.ok(!/`lesson:<slug>`, `footgun`/.test(read('plan/pending/README.md')))
 })

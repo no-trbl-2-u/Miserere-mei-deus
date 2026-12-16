@@ -227,11 +227,11 @@ worker report, its callouts verbatim, and every `DEFAULTS:` and
 once (`--set digest=<path>`), so a resumed session finds it. Paste
 the callouts tagged for a chunk into that chunk's worker prompt
 (Step 4, item 4) and every `all` callout into every later prompt.
-The digest is the session's working memory, not a lessons log:
-durable lessons reach `plan/lessons.md` only through each worker's
+The digest is the session's working memory, not a footgun log:
+durable footguns reach `identity/footguns.md` only through each worker's
 own retro (the Retro (`skills/march.lanes.md`, the "Retro" note)), recorded in each worker's
 pending close as `retro:` (`skills/next/land.md`). Never write a second
-lessons file, and never copy the digest into a skill.
+memory file, and never copy the digest into a skill.
 
 ### Step 6 — React, then the next wave
 
@@ -362,8 +362,8 @@ it into `.nexus/sessions/` on its first call and forwards `beat`,
 7. **One `plot` PR merges at a time.** Two open at once conflict on
    `plan/README.md` and `plan/deadlines.md`; `pr-resolve` settles it
    after the next push to `main`. Wait for it before the next merge.
-8. **Durable lessons go through the workers' own retro** into
-   `plan/lessons.md`; each worker's close carries `retro:` (`clean`
+8. **Durable footguns go through the workers' own retro** into
+   `identity/footguns.md` (a pending file's lines, D212); each worker's close carries `retro:` (`clean`
    or what it filed), which `plan-check` enforces on its PR; the
    callout digest is never a second log.
 9. **No emojis, no attribution trailers** (AGENTS.md rule 2).
