@@ -49,6 +49,9 @@ const sleep = (ms) => new Promise((r) => setTimeout(r, ms))
 // If you pushed multiple commits at once, the deploy resolves to the
 // last of them — others ride along but aren't directly addressable.
 // We log HEAD's subject so the message reflects what shipped.
+// A plan-only HEAD waits out the ingest grace before exiting 0; say so first, so a
+// caller under a short tool timeout sees why it is waiting (footgun deploy-check-grace).
+console.log(`deploy:check may wait ${INGEST_GRACE_MS / 1000}s (ingest grace) before it exits; give it a timeout above ${INGEST_GRACE_MS / 1000 + 30}s.`)
 console.log(`Checking deploy for HEAD ${sha.slice(0, 7)} ("${subject}") on ${PROVIDER}...`)
 
 // =====================================================================
