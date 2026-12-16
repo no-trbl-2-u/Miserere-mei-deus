@@ -167,6 +167,10 @@ git pull --ff-only
 npm run deploy:check
 ```
 
+<!-- miserere:local -->
+Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.
+<!-- /miserere:local -->
+
 If no green deploy: defer. Write a one-line entry to CRITIQUE.md
 "deferred at <date>: no green deploy" and exit 0. **Don't commit
 on no-ops.**
@@ -308,6 +312,12 @@ If **zero** findings (rare): still update metadata, commit
 `/march` reads.
 
 ### Step 6 — Confirm deploy
+
+<!-- miserere:local: a fix round runs the Retro again (spec 207, A5); docs/nexus-deviations.md § Carried -->
+If the PR took a fix round (a `fix(ci)` or `fix(review)` commit, here or by
+`pr-autofix`), run the Retro note of `skills/march.lanes.md` again and
+rewrite the PR body's `Retro:` line (`gh pr edit`).
+<!-- /miserere:local -->
 
 ```bash
 npm run deploy:check

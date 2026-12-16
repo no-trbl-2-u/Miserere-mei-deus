@@ -57,9 +57,6 @@ The sample is small: 16 closes and 9 body lines over 8 days. Items 3 to 7 do not
 
 ## Acceptance
 
-- **A5** `skills/fix-ci.md` (`--branch`) and `skills/review-fix.md` end a fix round on a pull request by running the Retro and rewriting the token, the pending close's `retro:` on the branch or the body's `Retro:` line, and `/iterate`, `/critique` and `/next` do the same after an in-tick fix. `/review-fix` no longer writes a `Retro:` line into a commit body.
-- **A6** The report prints `clean, then a fix round: N` and names each close or pull request behind the count. `/oversight`'s audit runs the report over the days since the last oversight and reads the list to T when N is above 0. No workflow step fails on it.
-- **A7** Each of `/next`, `/ship-a-chunk`, `/iterate`, `/critique`, `/plot`, `/messy`, `/bug`, `/fix-ci`, `/review-fix`, `/pilot` and `/heads-down` says, where it orients, to read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`. A test holds the list. The header of `plan/reflexes.md` says which verbs read it.
 - **A8** The Retro section files what bit through a pending file: a `footguns:` sighting or a `## Footguns` line, in the chunk's close or, for a pull request that closes no chunk, a `plan/pending/<slug>.md` of its own. From the new date the grammar is `clean`, `footgun`, `needs-t:<slug>`: `lesson:<slug>` is refused in a close and in a body, and a body that says `footgun` must come with a pending file in the same pull request that names one. Tests cover each refusal and an old `lesson:` close still read.
 - **A9** Every row of `plan/lessons.md` is a line of `identity/footguns.md`, merged into a named line, or dropped with its reason; the pull request's body lists all three groups. `plan/lessons.md` is gone, and outside history (`plan/ARCHIVE.md`, `plan/AUDIT.md`, `plan/CANDIDATES.md`, `devlog/`, `telemetry/`) nothing on main names it. `plan/bearings.md`, `AGENTS.md`, `skills/consolidate.md` and the headers of `identity/footguns.md` and `plan/reflexes.md` state the one-memory rule. The lint, the post-write guard and the merge driver cover `plan/reflexes.md` and `plan/NEEDS_T.md` only. `npm test` passes.
 
@@ -71,14 +68,8 @@ The sample is small: 16 closes and 9 body lines over 8 days. Items 3 to 7 do not
 
 ## Chunks
 
-Measure: 5 open · 4 closed · next A10
+Measure: 2 open · 7 closed · next A10
 
-- [ ] **207.4** A fix round runs the Retro again, and the report lists a clean that took one · M · closes A5, A6 · needs — · alias: RC1d
-  - `skills/fix-ci.md` §3.5 and step 8, `skills/review-fix.md` Step 5, the after-watch steps of `skills/iterate.lanes.md`, `skills/critique.md` and `skills/next.md` (marked local lines); `scripts/plan/retro-report.mjs` (each counted close or body line joined to its pull request's commit subjects) and its test; `skills/oversight.md`'s audit step.
-  - Measure: the test feeds a `clean` close whose pull request has a `fix(ci)` commit and gets N = 1; on a full clone the report over 2026-12-06 to 2026-12-14 names 204.4 (#1909).
-- [ ] **207.5** Every building and closing verb reads the memory where it orients · S · closes A7 · needs — · alias: RC1e
-  - The eleven skill files of A7 (kit files in marked local lines), the header of `plan/reflexes.md`, a test beside `scripts/loop-pr.test.mjs` holding the list.
-  - Measure: the test fails on main at `8501fe94` (`skills/next.md` names neither file) and passes on the branch.
 - [ ] **207.6** The Retro files into footguns.md, and the lesson token retires · M · closes A8 · needs — · alias: RC1f
   - The Retro section's steps 1 to 3, `scripts/plan/retro-local.mjs` (`TOKEN`, `slugErrors`, the date), `scripts/pr-retro.mjs` (a body's `footgun` checked against the pull request's pending files), `scripts/plan/retro-report.mjs` (an old `lesson:` still counted), their tests, `plan/pending/README.md`'s `retro:` bullet, D206's text through `## Edit`.
   - Measure: the tests pass; a scratch close dated after the new date with `retro: lesson:x` fails `plan-check`, and one dated before it passes.

@@ -64,7 +64,7 @@ park it in the `/oversight` queue, skip the chunk, release it.
 5. Read `plan/nexus.lock` (`shape: chunks`, else stop: the repo
    is on v1), `plan/README.md`, the picked spec,
    `plan/bearings.md`, the last ~15 lines of `plan/ARCHIVE.md`
-   and `plan/pending/`.
+   and `plan/pending/`. <!-- miserere:local -->Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.<!-- /miserere:local -->
 
 ### Step 1 — Pick
 
@@ -145,6 +145,9 @@ Re-read the board first (`announce.mjs read`). Then (`next/land.md` §3-4):
   (`gh pr create`), then `node scripts/claims.mjs pr <id> <n>`.
   In a `/heads-down` package: push the package branch, no PR
   (the package opens one at the end).
+<!-- miserere:local: a fix round runs the Retro again (spec 207, A5); docs/nexus-deviations.md § Carried -->
+- A fix on the PR: run the Retro again (`skills/march.lanes.md`), rewrite `retro:` in the branch's close.
+<!-- /miserere:local -->
 - A run is not done until main (or the PR) holds every commit.
 
 ### Step 6 — Release, retro, report

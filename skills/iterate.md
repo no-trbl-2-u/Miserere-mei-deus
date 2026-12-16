@@ -237,6 +237,10 @@ findings, cheapest-to-ship.
 git pull --ff-only
 ```
 
+<!-- miserere:local -->
+Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.
+<!-- /miserere:local -->
+
 ### Step 1 — Audit (or read latest)
 
 Run §4. Write to `plan/AUDIT.md`.

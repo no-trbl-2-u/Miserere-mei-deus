@@ -861,3 +861,5 @@
 - 2026-12-15 · 207.3 (alias: RC1c) · Every same-repo PR closing no chunk needs a Retro line · 52ceaa36..52ceaa36 (#1957)
 - 2026-12-14 · 206 · spec complete: A red verify-gate heals itself, and /iterate never doubles a PR · pinned by scripts/pr-autofix-gate.test.mjs and scripts/loop-pr.test.mjs; scripts/pr-autofix-gate.mjs held for T via PIPELINE_PATHS · deleted in (this commit)
 - 2026-12-15 · 207.2 (alias: RC1b) · One Retro text; every closing verb points at it · 84785b95..e8b2e872 (#1956)
+- 2026-12-16 · 207.4 (alias: RC1d) · A fix round reruns the Retro; the report lists it · ac5e1dbd..3f951fd5 (#1959)
+- 2026-12-16 · 207.5 (alias: RC1e) · Eleven verbs read the Open footguns and reflexes where they orient · f4e7c142..5059da5e (#1960)

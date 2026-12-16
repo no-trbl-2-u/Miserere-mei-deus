@@ -51,6 +51,8 @@ and take the newest run whose workflow name starts with
 
 ## 3. The procedure
 
+Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.
+
 1. **Sync:** `git pull --ff-only`. If HEAD has moved past the
    failing commit, first check whether the failure still
    reproduces on HEAD. A later tick may already have fixed it.
@@ -119,6 +121,13 @@ procedure as §3, with these differences:
 5. **One root cause per run.** The workflow allows two runs per PR;
    it labels the PR `loop:pr-stuck` after that, so do not loop past
    your one fix.
+<!-- miserere:local: a fix round runs the Retro again (spec 207, A5); docs/nexus-deviations.md § Carried -->
+6. **Retro again, after the push.** Run the Retro note of
+   `skills/march.lanes.md`, then rewrite the token: the PR body's
+   `Retro:` line (`gh pr edit`), or the `retro:` of the pending close
+   the branch carries (a commit on the branch). Stay `clean` only if
+   the fix round taught nothing.
+<!-- /miserere:local -->
 
 ### A red `verify-gate` (a `pr-review` run)
 
