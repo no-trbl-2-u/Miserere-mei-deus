@@ -3,11 +3,15 @@ date: 2026-12-16
 ---
 ## Edit plan/README.md
 ~~~ old
-| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 16 left |
+ left |
+
+## How the loop reads this folder
 ~~~
 ~~~ new
-| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 16 left |
+ left |
 | 208 | The review fixer's Retro route works, the report counts what the gate counts, and a trap a fix round could not file is read back | [208-rc2-retro-follow-up.md](208-rc2-retro-follow-up.md) | planned (**Asap**: RC2a, RC2b, RC2c) | 3 left |
+
+## How the loop reads this folder
 ~~~
 
 ## Edit plan/README.md
