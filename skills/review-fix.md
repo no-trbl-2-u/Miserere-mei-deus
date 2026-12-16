@@ -60,13 +60,14 @@ Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.
    HIGH and the fix is a few lines; leave the rest.
 <!-- miserere:local: a fix round runs the Retro again (spec 207, A5); docs/nexus-deviations.md § Carried -->
 5. **Retro.** Before the commit, ask what bit: a failed command, a
-   fix that needed two tries, a HIGH that showed a trap. A trap is filed
-   through a pending file, as the Retro (`skills/march.lanes.md`, the "Retro" note) says,
-   by a later tick (this run touches no `plan/` file), and the commit body names it under `Retro:`;
-   nothing to learn is `Retro: clean`. Nothing reads the commit body, so this line is a
-   note for the next reader and no gate. The PR body already carries
-   its own `Retro:` line, which `pr-retro` read before the review and
-   you cannot edit. The Retro never adds a file to the PR.
+   fix that needed two tries, a HIGH that showed a trap. Run the Retro
+   (`skills/march.lanes.md`, the "Retro" note): a trap is filed through a
+   pending file by a later tick, never in the commit body (this run touches
+   no `plan/` file). Then rewrite the token where a reader looks: the
+   pending close's `retro:` on the branch, or the
+   PR body's `Retro:` line (`gh pr edit`). The commit body carries no
+   `Retro:` line. Staying `clean` is allowed; the retro report lists a
+   clean that took a fix round either way.
 <!-- /miserere:local -->
 6. **Verify in the foreground:** run the test beside each file you
    changed (`node --test <file>` for `scripts/`, the package's
