@@ -1,10 +1,11 @@
 #!/usr/bin/env node
-// scripts/pr-retro.mjs: a loop or plot PR that closes no chunk says how its Retro went (spec 203, RT1c).
+// scripts/pr-retro.mjs: a same-repo PR that closes no chunk says how its Retro went (spec 203, RT1c).
 //
 // A chunk's pending close carries `retro:` and plan-check enforces it (scripts/plan/retro-local.mjs). The PRs that close
 // no chunk (iterate, critique, plot) have no pending close to carry it, so their body carries a `Retro:` line
 // with the same values (`clean`, or `lesson:<slug>`, `footgun`, `needs-t:<slug>`). This step reads that line on every
-// `loop:pr` and `plot` PR created on or after `retroFrom`; a PR that closes a chunk passes (plan-check holds its close to
+// `loop:pr` and `plot` PR created on or after `retroFrom`, and on every same-repo PR (whatever its labels) created on or
+// after `RETRO_ALL_FROM` (spec 207, A4); a PR that closes a chunk passes (plan-check holds its close to
 // `retro:`), and so do a `nexus-sync` PR and one that only adds telemetry. A PR counts as closing a chunk when it adds a
 // pending close dated on or after `retroFrom` (plan-check requires its `retro:`) or one that already carries `retro:`
 // whatever its date; a backdated close with no `retro:` is held to nothing, so the PR's own line stands in for it.
@@ -22,7 +23,7 @@ import { appendFileSync, readFileSync } from 'node:fs'
 import { dirname, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { RETRO_FROM, retroError, retroTokens, slugErrors } from './plan/retro-local.mjs'
+import { RETRO_ALL_FROM, RETRO_FROM, retroError, retroTokens, slugErrors } from './plan/retro-local.mjs'
 import { SYNC_HEAD, SYNC_LABEL, SYNC_TITLE } from './pr-policy.mjs'
 
 /** The first `Retro:` line of a PR body, its value trimmed, or null. */
@@ -46,13 +47,14 @@ export function decideRetro(pr) {
   const labels = pr.labels ?? []
   const title = pr.title ?? ''
   const plot = labels.includes('plot') || /^plot\b/i.test(title)
-  if (!labels.includes('loop:pr') && !plot) return { state: 'exempt', why: 'not a loop:pr or plot PR' }
+  const everyPr = (pr.created ?? '9999-12-31') >= RETRO_ALL_FROM
+  if (!everyPr && !labels.includes('loop:pr') && !plot) return { state: 'exempt', why: `not a loop:pr or plot PR (every PR is held to it from ${RETRO_ALL_FROM})` }
   if (labels.includes(SYNC_LABEL) || SYNC_HEAD.test(pr.head ?? '') || SYNC_TITLE.test(title)) return { state: 'exempt', why: 'a nexus-sync PR' }
   if (pr.files.length && pr.files.every((f) => f.startsWith('telemetry/'))) return { state: 'exempt', why: 'only telemetry changes' }
   if ((pr.created ?? '9999-12-31') < RETRO_FROM) return { state: 'exempt', why: `opened before ${RETRO_FROM}` }
   if (pr.closes) return { state: 'pass', why: 'closes a chunk: its pending close carries retro: (plan-check)' }
   const value = retroLine(pr.body)
-  if (value === null) return { state: 'fail', why: 'closes no chunk and its body has no "Retro:" line (Retro: clean, or lesson:<slug>, footgun, needs-t:<slug>)' }
+  if (value === null) return { state: 'fail', why: 'closes no chunk and its body has no "Retro:" line (add the line to the PR body, e.g. Retro: clean, or lesson:<slug>, footgun, needs-t:<slug>; a body edit starts no run, so re-run the check: gh api -X POST repos/<owner>/<repo>/actions/runs/<id>/rerun-failed-jobs)' }
   const bad = retroError(value)
   if (bad) return { state: 'fail', why: `its "Retro:" line ${bad}` }
   const missing = pr.read ? slugErrors(retroTokens(value) ?? [], pr.read) : []
@@ -104,16 +106,16 @@ function liveDecision(pr, head) {
 
 function dryRun(count) {
   const rows = JSON.parse(gh(['api', `repos/${repo()}/pulls?state=closed&per_page=100`, '--jq', '[.[] | select(.merged_at != null) | {n: .number, title, body, labels: [.labels[].name], head: .head.ref, created: .created_at[0:10]}]']))
-  const picked = rows.filter((r) => r.labels.includes('loop:pr') || r.labels.includes('plot') || /^plot\b/i.test(r.title)).slice(0, count)
+  const picked = rows.slice(0, count)
   const out = []
   for (const r of picked) {
     const files = JSON.parse(gh(['api', '--paginate', `repos/${repo()}/pulls/${r.n}/files?per_page=100`, '--jq', '[.[].filename]']).replace(/\]\s*\[/g, ','))
     const closes = files.some(isPendingClose) // the close's text is gone from the head by now; any pending file stands in
-    const d = decideRetro({ ...r, files, closes, created: RETRO_FROM })
+    const d = decideRetro({ ...r, files, closes, created: RETRO_ALL_FROM })
     out.push(`#${r.n} ${d.state}: ${r.title.slice(0, 60)} (${d.why})`)
   }
   const failing = out.filter((l) => / fail: /.test(l)).length
-  report(`pr-retro dry run over ${picked.length} merged loop:pr and plot PRs, judged as if opened on ${RETRO_FROM}: ${failing} would fail\n${out.join('\n')}`)
+  report(`pr-retro dry run over the last ${picked.length} merged PRs, judged as if opened on ${RETRO_ALL_FROM}: ${failing} would fail\n${out.join('\n')}`)
 }
 
 function main() {

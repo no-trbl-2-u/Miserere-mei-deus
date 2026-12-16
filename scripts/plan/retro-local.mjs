@@ -14,6 +14,9 @@
 /** A close dated on or after this day must carry `retro:`; an earlier one passes, so a branch cut before this landed is not stranded. */
 export const RETRO_FROM = '2026-12-10';
 
+/** A same-repo PR opened on or after this day that closes no chunk carries a `Retro:` line whatever its labels (spec 207, RC1c); an earlier one is held to it only when labelled `loop:pr` or `plot`. */
+export const RETRO_ALL_FROM = '2026-12-16';
+
 const SLUG = '[a-z0-9]+(?:-[a-z0-9]+)*';
 const TOKEN = new RegExp(`^(?:clean|footgun|lesson:${SLUG}|needs-t:${SLUG})$`);
 
