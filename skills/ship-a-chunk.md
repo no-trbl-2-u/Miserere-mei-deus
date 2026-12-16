@@ -281,6 +281,11 @@ The plan only shrinks. In the spec and the roadmap:
 
 Then run `node scripts/plan-check.mjs --since HEAD`.
 
+<!-- miserere:local: the Retro by its real path (spec 207.2), docs/nexus-deviations.md -->
+The close's pending file carries `retro:`: run the Retro first
+(`skills/march.lanes.md`, the "Retro" note).
+<!-- /miserere:local -->
+
 ### Step 10 — Commit + land (atomic)
 
 Stage explicitly. Conventional subject; body in 4–8 bullets

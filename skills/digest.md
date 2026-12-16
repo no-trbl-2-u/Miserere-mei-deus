@@ -311,9 +311,9 @@ its own cadence.
     - `published — <which trigger>`, or
     - `held — <why>`.
 
-6. **Retro, then gate + commit + land.** First run `skills/march.md`
-   §3 "Retro", before the PR is opened: its outcome is the body's
-   `Retro:` line, and a lessons commit it makes goes on
+6. **Retro, then gate + commit + land.** First run the Retro (`skills/march.lanes.md`, the "Retro" note),
+   before the PR is opened: its outcome is the body's
+   `Retro:` line, and a commit it makes goes on
    `loop/digest-<YYYY-MM-DD>` before the push. Then `npm run verify`, then `npm run
    site:public` (the public build, which is also the check that
    tonight's entry renders for a stranger — it reports any panel it
