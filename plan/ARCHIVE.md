@@ -872,3 +872,4 @@
 - 2026-12-16 · 99.18 · The no-skill-pushes-main test is named as the footgun's guard · 7f23c43f..7f23c43f (#1980)
 - 2026-12-09 · 204 · spec complete: The Foes ledger: every foe met, its description and its story · D209 and D210, pinned by axiomancer-mechanics/src/Enemy/e2e/foes-ledger-stories.engine.test.ts, axiomancer-mechanics/src/Game/bestiary.test.ts and scripts/check-prose.mjs · deleted in (this commit)
 - 2026-12-09 · 205 · spec complete: The story so far: a Story page in the journal · pinned by axiomancer-mechanics/src/Story/story-so-far.test.ts, axiomancer-mechanics/src/Story/story-beats.test.ts and scripts/check-prose.mjs · deleted in (this commit)
+- 2026-12-16 · 99.16 · A test fails when a test file is left out of the root test script · 0a0781bf..0a0781bf (#1971)
