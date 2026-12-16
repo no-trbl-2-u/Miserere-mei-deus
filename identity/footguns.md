@@ -46,7 +46,6 @@ One line each, at most 500 bytes, never wrapped:
 - **skillopt-wheel-no-prompts** · `pip install skillopt==0.2.0` ships no prompt files (wheel and sdist), so a training run stops at reflection with "Prompt 'analyst_success' not found" → copy `skillopt/prompts/*.md` from the v0.2.0 GitHub tag into the venv first (`scripts/skill-tune/skillopt/README.md`) · seen 1× · last 2026-11-30 · open
 - **scrim-label-eats-text** · a Pressable scrim with an `accessibilityLabel` and readable children makes iOS read only the label, so a label of "Dismiss" hides the sheet it covers → give such a scrim the words it covers then the way out (`dismissA11y`), or `accessible={false}` when the sheet holds its own close button. · seen 1× · last 2026-12-06 · open
 - **feature-map-template-href** · the feature map reads a navigation call's string literals, not a template's interpolated part, so `router.push(vm.href)` over a template href leaves the target route unreachable and a seam on it fails the drive → build the href in a function whose body holds the route's literal (`'/foes/[slug]'.replace(...)`) and push the call, not a field · seen 1× · last 2026-12-09 · open
-- **content-counts-ratchet** · removing a `[content]` constant → also lower `content-placeholders.counts.json`, or the ratchet test fails · seen 2× · last 2026-12-12 · open
 - **new-test-not-in-root-list** · a new `scripts/*.test.mjs` file runs in CI only once it is listed in the root `package.json` `test` script → add it there in the same commit · seen 1× · last 2026-12-14 · open
 ## Watch (seen once: searched before adding a line, not read before building)
 
@@ -63,6 +62,8 @@ One line each, at most 500 bytes, never wrapped:
 - **boon-copy-names-conviction** · blacksmith.engine.ts copy still says a BOON fires a Conviction payload, but the special now pays what the worn weapon sets → reword it from specialFaceText when the blacksmith is next touched · seen 1× · last 2026-11-01 · watch
 
 ## Guarded (automated: the line says by what)
+
+- **content-counts-ratchet** · removing a `[content]` constant → also lower `content-placeholders.counts.json`, or the ratchet test fails · seen 2× · last 2026-12-12 · guarded by axiomancer-mobile/state/__tests__/content-placeholders.test.ts (the "record is exact" case fails naming the file and its old and new count; shown failing with one record entry raised by 1)
 
 - **resolve-after-move-unsaved** · the move saves before the node's event resolves, so anything the resolve changes needs its own `save()` → a new resolve branch that changes persisted state calls `saveIfQuestsMoved` or saves at its outcome · seen 2× · last 2026-12-04 · guarded by axiomancer-mobile/state/__tests__/resolve-saves-source.test.ts (fails naming a resolve branch that neither saves nor opens a host that does)
 

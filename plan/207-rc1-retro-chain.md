@@ -57,7 +57,6 @@ The sample is small: 16 closes and 9 body lines over 8 days. Items 3 to 7 do not
 
 ## Acceptance
 
-- **A8** The Retro section files what bit through a pending file: a `footguns:` sighting or a `## Footguns` line, in the chunk's close or, for a pull request that closes no chunk, a `plan/pending/<slug>.md` of its own. From the new date the grammar is `clean`, `footgun`, `needs-t:<slug>`: `lesson:<slug>` is refused in a close and in a body, and a body that says `footgun` must come with a pending file in the same pull request that names one. Tests cover each refusal and an old `lesson:` close still read.
 - **A9** Every row of `plan/lessons.md` is a line of `identity/footguns.md`, merged into a named line, or dropped with its reason; the pull request's body lists all three groups. `plan/lessons.md` is gone, and outside history (`plan/ARCHIVE.md`, `plan/AUDIT.md`, `plan/CANDIDATES.md`, `devlog/`, `telemetry/`) nothing on main names it. `plan/bearings.md`, `AGENTS.md`, `skills/consolidate.md` and the headers of `identity/footguns.md` and `plan/reflexes.md` state the one-memory rule. The lint, the post-write guard and the merge driver cover `plan/reflexes.md` and `plan/NEEDS_T.md` only. `npm test` passes.
 
 ## Open questions
@@ -68,12 +67,9 @@ The sample is small: 16 closes and 9 body lines over 8 days. Items 3 to 7 do not
 
 ## Chunks
 
-Measure: 2 open · 7 closed · next A10
+Measure: 1 open · 8 closed · next A10
 
-- [ ] **207.6** The Retro files into footguns.md, and the lesson token retires · M · closes A8 · needs — · alias: RC1f
-  - The Retro section's steps 1 to 3, `scripts/plan/retro-local.mjs` (`TOKEN`, `slugErrors`, the date), `scripts/pr-retro.mjs` (a body's `footgun` checked against the pull request's pending files), `scripts/plan/retro-report.mjs` (an old `lesson:` still counted), their tests, `plan/pending/README.md`'s `retro:` bullet, D206's text through `## Edit`.
-  - Measure: the tests pass; a scratch close dated after the new date with `retro: lesson:x` fails `plan-check`, and one dated before it passes.
-- [ ] **207.7** The lessons rows move into footguns.md, and lessons.md retires · M · closes A9 · needs 207.6 · alias: RC1g
+- [ ] **207.7** The lessons rows move into footguns.md, and lessons.md retires · M · closes A9 · needs — · alias: RC1g
   - The 78 rows as `## Footguns` lines of this chunk's pending close (call #1 decides the 17); `plan/lessons.md` deleted; `scripts/check-lessons.mjs` and its test, `.claude/hooks/guard.mjs`, `.gitattributes`, `.claude/settings.json`, `scripts/pr-resolve.mjs` `MERGE_DRIVERS`; `plan/bearings.md`, `AGENTS.md`, `skills/consolidate.md`, `docs/nexus-deviations.md`, the headers of `identity/footguns.md` and `plan/reflexes.md`.
   - Before writing the close, run settle on a scratch copy with the pending file: it must take the lines, plot no `automate` chunk under call #1's default, and leave Open at or under 30 and Watch at or under 60. If settle refuses a watch line seen twice or more, stop and report; do not lower a count to pass.
   - Measure: `npm test` passes; `git grep -l 'lessons\.md' -- . ':!plan/ARCHIVE.md' ':!plan/AUDIT.md' ':!plan/CANDIDATES.md' ':!devlog' ':!telemetry' ':!scripts/eval/fixtures'` is empty; the pull request body's three lists add up to 78.
