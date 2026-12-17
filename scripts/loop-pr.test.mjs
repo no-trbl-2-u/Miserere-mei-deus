@@ -149,12 +149,15 @@ test('pr-autofix runs /fix-ci --branch on Haiku with a 30-minute cap', () => {
 
 // `npm run probe` spends about ten headless sessions a run, so no workflow and
 // no skills/ file may name it (a name there is how a tick would come to run it).
-const NAMES_PROBE = /npm run probe(?![\w-])/
+const NAMES_PROBE = /(?:npm run(?:-script)? probe(?![\w-])|node (?:\.\/)?scripts\/probe\/run\.mjs)/
 const filesUnder = (dir, pick) => fs.readdirSync(path.join(ROOT, dir), { recursive: true }).filter((f) => pick.test(String(f))).map((f) => `${dir}/${f}`)
 
 test('no workflow and no skills/ file names `npm run probe`, and the script is still wired', () => {
   assert.ok(NAMES_PROBE.test('npm run probe -- do-next'), 'control: the pattern matches a real call')
+  assert.ok(NAMES_PROBE.test('npm run-script probe'), 'control: the long spelling matches')
+  assert.ok(NAMES_PROBE.test('node scripts/probe/run.mjs --keep'), 'control: the direct call matches')
   assert.ok(!NAMES_PROBE.test('npm run probe-only'), 'control: the pattern stops at the word')
+  assert.ok(!NAMES_PROBE.test('npm run-script probe-only'), 'control: the long spelling stops at the word')
   const scanned = [...filesUnder(WF, /\.ya?ml$/), ...filesUnder('skills', /\.md$/)]
   assert.ok(scanned.length > 40, `scanned the workflows and the skills (${scanned.length} files)`)
   assert.deepEqual(scanned.filter((f) => NAMES_PROBE.test(read(f))), [])
