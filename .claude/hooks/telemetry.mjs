@@ -29,8 +29,11 @@
 //             skill              a Skill tool call started
 //             slash-command      a SlashCommand tool call started
 //             subagent           a Task/Agent spawn started
-//             verb-read          a loop verb's skills/<verb>.md was read
+//             verb-read          a loop verb's skills/<verb>.md was read in a
+//                                tick a loop verb's slash prompt opened
 //                                (no -end row; once per verb per tick)
+//             skill-file-read    the same read in any other tick (no -end
+//                                row; once per verb per session)
 //             script             a Bash call ran one of the visual/e2e
 //                                npm scripts (SCRIPT_RE below)
 //             skill-end          …and the matching call finished
@@ -100,7 +103,13 @@
 //    undercounted the loop. A Read of a root `skills/<verb>.md` now writes
 //    one `verb-read` row per verb per tick. Only the repo's own loop-verb
 //    directory counts: `.claude/skills/`, `plan/archive/` and
-//    `node_modules/` paths are ignored.
+//    `node_modules/` paths are ignored. Since HA1j (A13, 2026-12-17) the row
+//    is `verb-read` only when a loop verb's slash prompt (`/<name>` with a
+//    root `skills/<name>.md`) opened the tick; the prompt hook remembers it
+//    as `dispatchVerb` in the sidecar state. Any other read writes
+//    `skill-file-read`, once per verb per session (checked against the
+//    session's own shards). An audit that only read skill files had logged
+//    nine false `verb-read` rows. Rows already written are never edited.
 //
 // 5. VERBS READ THROUGH THE SHELL (R11, 2026-10-12). CI march ticks logged
 //    no `verb-read` row at all from 2026-09-28 to 2026-10-12, though they
@@ -365,6 +374,31 @@ function scriptOutcome(input) {
   return `${outcome}; matched ${counts.matched} / differing ${counts.differing} / missing ${counts.missing}`
 }
 
+/** True when `<root>/skills/<name>.md` exists: `name` is a loop verb. */
+function isLoopVerb(name) {
+  if (!/^[a-z0-9][a-z0-9-]*$/.test(name)) return false
+  try {
+    return fs.existsSync(path.join(ROOT, 'skills', `${name}.md`))
+  } catch {
+    return false
+  }
+}
+
+/** True when this session's shards already hold an `event` row for `name`. */
+function sessionHasRow(sessionId, event, name) {
+  try {
+    const id = String(sessionId ?? '').replace(/[^A-Za-z0-9_-]/g, '').slice(0, 64) || 'unknown-session'
+    if (!fs.existsSync(LOG_DIR)) return false
+    const want = `| ${event} | ${cell(name, 40)} |`
+    return fs
+      .readdirSync(LOG_DIR)
+      .filter((f) => f.endsWith(`_${id}.md`))
+      .some((f) => fs.readFileSync(path.join(LOG_DIR, f), 'utf-8').includes(want))
+  } catch {
+    return false
+  }
+}
+
 function verbOfRead(filePath) {
   const p = String(filePath ?? '').replace(/\\/g, '/')
   const m = p.match(/(?:^|\/)skills\/([a-z0-9][a-z0-9-]*)\.md$/i)
@@ -434,6 +468,21 @@ function toolStart(input) {
   const c = classify(input)
   if (!c) return
   const state = readState()
+  if (c.event === 'verb-read' && !state.dispatchVerb) {
+    // No loop verb's slash prompt opened this tick: the read is a read, not
+    // a dispatch (A13). One `skill-file-read` row per verb per session; the
+    // session's own shards are the memory, so a later prompt cannot reset it.
+    if (sessionHasRow(input?.session_id, 'skill-file-read', c.name)) return
+    appendRow({
+      sessionId: input?.session_id,
+      event: 'skill-file-read',
+      name: c.name,
+      model: resolveModel(input?.transcript_path) ?? '-',
+      dur: '-',
+      detail: '',
+    })
+    return
+  }
   if (c.noEnd) {
     // A verb read is a single row, once per verb per tick: a long skill
     // file read in chunks must not log a row per chunk.
@@ -511,7 +560,11 @@ function promptMode(input) {
   // tick-end row can only record a '-' duration. Anything still open
   // belonged to the previous tick. `logged` decides whether this tick has
   // earned a tick-end row; a verb invoked later in the tick sets it too.
-  writeState({ tickStart: Date.now(), open: {}, logged: isDispatch })
+  // `dispatchVerb` remembers the loop verb whose slash prompt opened the
+  // tick; only such a tick's reads of `skills/<verb>.md` are `verb-read`.
+  const cmd = prompt.split(/\s+/)[0].slice(1).toLowerCase()
+  const dispatchVerb = isDispatch && isLoopVerb(cmd) ? cmd : null
+  writeState({ tickStart: Date.now(), open: {}, logged: isDispatch, dispatchVerb })
   if (!isDispatch) return
   appendRow({
     sessionId: input?.session_id,
