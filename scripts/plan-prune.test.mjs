@@ -9,6 +9,7 @@ import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
+import { compactText } from './plan/state.mjs'
 import { AGES, ARCHIVE_FILE, BUDGETS, MIN_AGE, NOTES_CAP, blockDate, parseArchive, prune, restore } from './plan-prune.mjs'
 
 const TODAY = '2026-12-17'
@@ -322,4 +323,46 @@ test('CRLF bytes survive the move', () => {
   const left = fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8')
   assert.ok(!/[^\r]\n/.test(left))
   assert.equal(restore(left, fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8'), 'plan/AUDIT.md'), crlf)
+})
+
+test('restore puts back entries of two prune runs for one file, in their original order', () => {
+  const head = '# Audit\n\n'
+  const row = (name, date) => `### [x] [finding] ${name} (${date})\n- detail: x\n\n`
+  const audit = head + row('b ages in later', '2026-11-01') + row('a old at once', '2026-08-01') + '### [ ] [finding] open (2026-12-16)\n- detail: x\n'
+  const base = notesText(100)
+  const extra = notesText(60).replace(/note/g, 'later note')
+  const root = tree({ 'plan/AUDIT.md': audit, 'plan/notes.md': base })
+  const first = '2026-10-01'
+  prune(root, { today: first })
+  assert.ok(fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8').includes('b ages in later'))
+  fs.appendFileSync(path.join(root, 'plan/notes.md'), extra)
+  prune(root, { today: TODAY })
+  const archive = fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8')
+  const entries = parseArchive(archive)
+  assert.deepEqual([...new Set(entries.map((e) => e.run))], [0, 1])
+  assert.equal(entries.filter((e) => e.file === 'plan/notes.md' && e.line === 1).length, 2)
+  const left = snapshot(root)
+  assert.ok(!left['AUDIT.md'].includes('b ages in later'))
+  assert.equal(restore(left['AUDIT.md'], archive, 'plan/AUDIT.md'), audit)
+  assert.equal(restore(left['notes.md'], archive, 'plan/notes.md'), base + extra)
+})
+
+test('a ticked AUDIT row aged 40 days survives state.mjs compact and the prune archives it at its own age', () => {
+  const audit = '# Audit\n\n### [x] [finding] closed 40 days ago (2026-11-07)\n- detail: x\n\n### [ ] [finding] open (2026-12-16)\n- detail: x\n'
+  const doneRow = '### [x] [finding] kept by the prune\n- detail: closed 2026-11-07\n'
+  const critique = `# Critique\n\n## Pending\n\n${doneRow}`
+  const compacted = compactText(audit, { date: TODAY, file: 'plan/AUDIT.md' })
+  assert.equal(compacted.text, audit)
+  assert.deepEqual(compacted.removed, [])
+  assert.equal(compactText(audit, { date: TODAY }).removed.length, 1, 'a file the prune does not own still compacts')
+  assert.equal(compactText(critique, { date: TODAY, file: 'plan/CRITIQUE.md' }).removed.length, 1)
+  const root = tree({ 'plan/AUDIT.md': audit })
+  prune(root, { today: TODAY })
+  assert.equal(fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8'), audit, 'a 40-day row is under the prune age')
+  const later = '2026-12-25'
+  assert.equal(compactText(audit, { date: later, file: 'plan/AUDIT.md' }).removed.length, 0)
+  prune(root, { today: later })
+  const archive = fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8')
+  assert.ok(archive.includes('closed 40 days ago'))
+  assert.ok(!fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8').includes('closed 40 days ago'))
 })

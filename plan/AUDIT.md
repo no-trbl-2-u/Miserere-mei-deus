@@ -45,6 +45,48 @@
 
 ## Pending
 
+### [ ] [process] `state.mjs:117`: A ticked AUDIT row with no ISO date in its text is now skipped by `compact` and never moved by the… (PR #2021 review, 2026-12-17)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2021 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2021#issuecomment-7822770337). `scripts/plan/state.mjs:117`: [control] A ticked AUDIT row with no ISO date in its text is now skipped by `compact` and never moved by the prune (`blockDate` is null), so it stays forever; `compact` used to delete it by blame date. Two such rows exist today.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `plan-prune.test.mjs:350`: The A6 test calls `compactText` with `file` directly; no test covers `main`'s `file: rel` argument… (PR #2021 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2021 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2021#issuecomment-7822770337). `scripts/plan-prune.test.mjs:350`: [tests] The A6 test calls `compactText` with `file` directly; no test covers `main`'s `file: rel` argument, so dropping it would leave every test green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `telemetry.mjs:238`: `writeState` is a non-atomic `writeFileSync` on one file now shared by every session, and… (PR #2023 review, 2026-12-17)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2023 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2023#issuecomment-7822773155). `.claude/hooks/telemetry.mjs:238`: [a1:seams][a1:logic] `writeState` is a non-atomic `writeFileSync` on one file now shared by every session, and `saveSession` writes back a whole-file read taken earlier; a concurrent hook that reads a truncated file gets an empty state and its next save wipes the other sessions' entries. Write a temp file and rename it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `consolidate.md:45`: The text says the prune moves `## Done` rows of CRITIQUE.md and that a ticked row moves "under… (PR #2024 review, 2026-12-17)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2024 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2024#issuecomment-7822756174). `skills/consolidate.md:45`: The text says the prune moves `## Done` rows of CRITIQUE.md and that a ticked row moves "under whatever heading it sits"; `scripts/plan-prune.mjs` moves only CRITIQUE pass banners (`pickCritique`) and ticked rows of AUDIT.md only (`pickAudit`). The 9 ticked CRITIQUE Done rows never move (dry run: 0 rows), and the old delete-by-hand step is gone.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `loop-land.mjs:162`: `^\s*Co-Authored-By:` no longer flags a trailer behind a list or quote marker (`- `, `> `), which… (PR #2018 review, 2026-12-17)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2018 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2018#issuecomment-7822622040). `scripts/loop-land.mjs:162`: [a1:logic][a1:seams] `^\s*Co-Authored-By:` no longer flags a trailer behind a list or quote marker (`- `, `> `), which the old unanchored test caught; the "Generated with" pattern allows such prefixes, so the two are inconsistent.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `loop-pr.test.mjs:1732`: No assertion pins the emoji-led harness footer returning "Generated with" footer; dropping the… (PR #2018 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2018 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2018#issuecomment-7822622040). `scripts/loop-pr.test.mjs:1732`: [tests] No assertion pins the emoji-led harness footer returning "Generated with" footer; dropping the `^[^\w\n]*` prefix would still pass (the emoji check returns `emoji`).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `loop-land.mjs:219`: `land`'s `!number` guard still interpolates `url`, which now lives inside `createPr`; a REST reply… (PR #1989 review, 2026-12-17)
 - category: finding
 - impact: 5
@@ -115,14 +157,14 @@
 - detail: settle holds `plan/pending/209.4.md` back: closing it would leave `plan/209-ha1-harness-audit-fixes.md` with no chunk. Fix: give the close an `absorb:` key (where the spec's lasting rules went: `D?<slug>` decisions in the file, a file named, or `none`) so settle retires spec 209, or absorb the spec by hand. See `plan/pending/README.md`.
 - next: /iterate will pick up; reference #2006 in commit body.
 
-### [ ] [debt] `guard.mjs:639`: The retargeted message still says "Re-measure via npm run baseline:regen"; no package.json defines… (PR #1995 review, 2026-12-17)
+### [x] [debt] `guard.mjs:639`: The retargeted message still says "Re-measure via npm run baseline:regen"; no package.json defines… (PR #1995 review, 2026-12-17) — closed 2026-12-17, the message names `npm run measured:truth` and `guard.test.mjs` fails a guard `npm run` no package.json defines
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1995 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1995#issuecomment-7814130428). `.claude/hooks/guard.mjs:639`: [a2:seams] The retargeted message still says "Re-measure via npm run baseline:regen"; no package.json defines that script (the real one is `npm run measured-truth -w axiomancer-mechanics`), and the new lint only checks that the heading exists.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `check-instruction-chain.test.mjs:105`: Only `CLAUDE.md` and `AGENTS.md` are pinned to name the report path; `plan/bearings.md`… (PR #1995 review, 2026-12-17)
+### [x] [tests] `check-instruction-chain.test.mjs:105`: Only `CLAUDE.md` and `AGENTS.md` are pinned to name the report path; `plan/bearings.md`… (PR #1995 review, 2026-12-17) — closed 2026-12-17, `MUST_NAME_REPORT` covers all five files with a table-driven test (chunk 210.12)
 - category: tests
 - impact: 5
 - ease: 5
@@ -150,42 +192,42 @@
 - detail: MED from the `pass` verdict on #2000 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2000#issuecomment-7813229483). `scripts/check-e2e-script-paths.test.mjs:22`: [tests] `run()` and `markdown()` are only tested on the clean real tree; an empty walk or an over-wide SKIP would still return `[]` and pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `telemetry.test.mjs:411`: "a memory read starts no tick" uses a plain prompt, which never opens a tick, so it passes without… (PR #1998 review, 2026-12-17)
+### [x] [tests] `telemetry.test.mjs:411`: "a memory read starts no tick" uses a plain prompt, which never opens a tick, so it passes without… (PR #1998 review, 2026-12-17) — closed 2026-12-17, the test opens a tick, checks the state file is untouched and a logged call earns a tick-end (210.18)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1998 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1998#issuecomment-7812886055). `.claude/hooks/telemetry.test.mjs:411`: [tests] "a memory read starts no tick" uses a plain prompt, which never opens a tick, so it passes without the change.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `telemetry.test.mjs:395`: The negative-path memory-read test passes on the parent and has no positive control in the same… (PR #1998 review, 2026-12-17)
+### [x] [tests] `telemetry.test.mjs:395`: The negative-path memory-read test passes on the parent and has no positive control in the same… (PR #1998 review, 2026-12-17) — closed 2026-12-17, the negative-path test now ends with a positive control (210.18)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1998 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1998#issuecomment-7812886055). `.claude/hooks/telemetry.test.mjs:395`: [tests] The negative-path memory-read test passes on the parent and has no positive control in the same test.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [debt] `plan-prune.mjs:66`: AUDIT age is 45 days, but `iterate` runs `state.mjs compact --write` every tick, which deletes Done… (PR #1997 review, 2026-12-17)
+### [x] [debt] `plan-prune.mjs:66`: AUDIT age is 45 days, but `iterate` runs `state.mjs compact --write` every tick, which deletes Done… (PR #1997 review, 2026-12-17) — closed 2026-12-17, `compactText` leaves a ticked AUDIT row to the prune
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1997 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1997#issuecomment-7812791196). `scripts/plan-prune.mjs:66`: [a1:seams] AUDIT age is 45 days, but `iterate` runs `state.mjs compact --write` every tick, which deletes Done rows past 30 days (`DONE_DAYS`); ticked rows are gone before the prune can archive them.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [process] `plan-prune.mjs:249`: `restore` sorts by per-run `line=`; with two runs already archived, `plan/notes.md` (both `line=1`)… (PR #1997 review, 2026-12-17)
+### [x] [process] `plan-prune.mjs:249`: `restore` sorts by per-run `line=`; with two runs already archived, `plan/notes.md` (both `line=1`)… (PR #1997 review, 2026-12-17) — closed 2026-12-17, `restore` undoes archive runs newest first
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1997 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1997#issuecomment-7812791196). `scripts/plan-prune.mjs:249`: [control] `restore` sorts by per-run `line=`; with two runs already archived, `plan/notes.md` (both `line=1`) restores in the wrong order. The test covers one run only.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [process] `consolidate.md:59`: Doc says a `## Pending` row never moves, but the script moves ticked AUDIT rows under Pending. (PR #1997 review, 2026-12-17)
+### [x] [process] `consolidate.md:59`: Doc says a `## Pending` row never moves, but the script moves ticked AUDIT rows under Pending. (PR #1997 review, 2026-12-17) — closed 2026-12-17, the curator's text says a ticked row moves once old enough and an open row never does (210.6)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1997 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1997#issuecomment-7812791196). `skills/consolidate.md:59`: [control] Doc says a `## Pending` row never moves, but the script moves ticked AUDIT rows under Pending.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `plan-prune.test.mjs:157`: Asserts a ticked Pending row moves, the opposite of the PR body and spec 209 A5. (PR #1997 review, 2026-12-17)
+### [x] [tests] `plan-prune.test.mjs:157`: Asserts a ticked Pending row moves, the opposite of the PR body and spec 209 A5. (PR #1997 review, 2026-12-17) — closed 2026-12-17, T ruled a ticked row moves, so the test stands and the wording was wrong (210.6)
 - category: tests
 - impact: 5
 - ease: 5
@@ -199,7 +241,7 @@
 - detail: MED from the `pass` verdict on #1997 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1997#issuecomment-7812791196). `plan/CRITIQUE.md:495`: [control] 495 of 500 lines, with every remaining banner under MIN_AGE; the next pass goes over budget. The spec budget for CANDIDATES (900) disagrees with `BUDGETS` (1900).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [debt] `telemetry.mjs:471`: The gate needs a slash prompt, but the CI review and review-fix ticks (`pr-review.yml:293`, `:440`)… (PR #1993 review, 2026-12-17)
+### [x] [debt] `telemetry.mjs:471`: The gate needs a slash prompt, but the CI review and review-fix ticks (`pr-review.yml:293`, `:440`)… (PR #1993 review, 2026-12-17) — closed 2026-12-17, T ruled on 2026-12-17 that verb-read stays as built
 - category: debt
 - impact: 5
 - ease: 5
@@ -241,7 +283,7 @@
 - detail: MED from the `pass` verdict on #1987 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1987#issuecomment-7800190469). `scripts/check-msys-rev-path.test.mjs:21`: [tests] Fence-state toggling is not pinned (no `~~~` or nested-fence case).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `loop-land.mjs:160`: `/Generated with/i` and `/Co-Authored-By/i` are unanchored, so prose like "Regenerated with ..."… (PR #1986 review, 2026-12-17)
+### [x] [finding] `loop-land.mjs:160`: `/Generated with/i` and `/Co-Authored-By/i` are unanchored, so prose like "Regenerated with ..."… (PR #1986 review, 2026-12-17) — closed 2026-12-17, both patterns anchor to a line start; the harness footer and "Regenerated with" pass
 - category: finding
 - impact: 5
 - ease: 5

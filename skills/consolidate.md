@@ -41,10 +41,12 @@ own loop shape with its own cadence.
    wc -l plan/bearings.md plan/CRITIQUE.md identity/footguns.md plan/reflexes.md
    ```
 
-2. **CRITIQUE.md — prune the closed.** Rows in `## Done`
-   older than 60 days are deleted; the consolidation commit is
-   their record (there is no `plan/archive/`, D66). The
-   `## Pending` section is never pruned. Recurring findings (same defect observed
+2. **CRITIQUE.md — prune the closed.** The closed rows (pass
+   banners and `## Done` rows) are moved, never deleted, by the
+   scripted prune below: a ticked row moves once old enough, and
+   an open row and a row with no readable date never move.
+   Nothing is deleted by hand. The
+   `## Pending` section's open rows are never pruned. Recurring findings (same defect observed
    across ≥3 passes, e.g. a spacing nit that re-fires every
    pass) are collapsed to ONE row: keep the latest
    observation and the suggested fix, fold the prior
@@ -58,10 +60,11 @@ own loop shape with its own cadence.
    finished and old rows (ticked `plan/AUDIT.md` rows, `plan/CANDIDATES.md` items under
    Rejected and Considered, `plan/CRITIQUE.md` pass banners, the oldest lines of
    `plan/notes.md` past 150) to `plan/ARCHIVE-queues.md`. Never move one by hand: an open
-   row, a `## Pending` row and a row with no readable date never move. This is the one
+   row and a row with no readable date never move; a ticked row moves once old enough,
+   under whatever heading it sits. This is the one
    exception to rule 4 (git is the archive): `plan/ARCHIVE-queues.md` is append-only and
    exempt from every size budget. The budgets and ages are exported constants of the
-   script (`BUDGETS`, `AGES`, `NOTES_CAP`). `node scripts/check-plan-size.mjs` (in the root `npm test`) fails a queue file over its `BUDGETS` line count and says "run /consolidate". Put the script's counts in the pass log (step 6).
+   script (`BUDGETS`, `AGES`, `NOTES_CAP`). `node scripts/check-plan-size.mjs` (in the root `npm test`) fails a queue file over its `BUDGETS` line count and says "run /consolidate"; the lint runs through `scripts/check-plan-size.test.mjs` in the root suite. Put the script's counts in the pass log (step 6).
    `.github/workflows/plan-prune.yml` runs the same script weekly with no model and commits only when something moved, so a pass here finds the queue files already pruned.
    <!-- /miserere:local -->
 
@@ -180,9 +183,11 @@ own loop shape with its own cadence.
 3. **Pending work is untouchable.** `## Pending` critique
    rows, open AUDIT rows, and `[ ]` build-plan rows are the
    dispatcher's queue, not clutter.
-4. **Git is the archive** (D66). Anything removed from a live
+4. **Git is the archive** (D66). Prose you remove from a live
    file is deleted; never recreate `plan/archive/`. The commit
-   that removes it names what went.
+   that removes it names what went. A queue-file row is never
+   removed by hand: the scripted prune moves it to
+   `plan/ARCHIVE-queues.md`.
 5. **When in doubt, leave it.** A passage whose staleness you
    cannot verify against the tree stays put.
 6. One commit; the standing rules (no `Co-Authored-By`, no
@@ -205,7 +210,7 @@ own loop shape with its own cadence.
 
 ```bash
 plan/bearings.md                      # compact prose, never contracts
-plan/CRITIQUE.md                      # prune Done >60d, collapse recurrences
+plan/CRITIQUE.md                      # scripted prune moves old ticked rows, collapse recurrences
 identity/footguns.md · plan/reflexes.md  # merge dupes by a pending Edit, drain enforced reflexes
 node scripts/check-lexicon.mjs        # terminology sweep — should be green; hunt unknown-unknowns
 plan/AUDIT.md                         # suspected-dead files land here, not deleted

@@ -406,16 +406,74 @@ test('other docs files, nested and archived copies and outside paths write no me
   ])
     readFile('a14-none', f)
   assert.equal(memoryRows().length, m0)
+  // Positive control: the same session's real memory file does log, so the
+  // zero above is the path rules at work and not a dead hook.
+  readFile('a14-none', path.join(root, 'AGENTS.md'))
+  assert.equal(memoryRows().length, m0 + 1)
 })
 
 test('a memory read starts no tick: it earns no tick-end row', () => {
   clearTick()
   const s = { session_id: 'a14-quiet', transcript_path: transcript }
+  const tickEnds = () => rows().filter((r) => r.includes('| tick-end |')).length
+  const stateFile = path.join(root, '.claude', 'hooks', '.telemetry-state.json')
+  // A plain prompt opens a tick (state exists) but logs nothing.
   fire('prompt', { ...s, prompt: 'what are the rules?' })
+  const opened = fs.readFileSync(stateFile, 'utf-8')
+  assert.match(opened, /a14-quiet/)
   readFile('a14-quiet', path.join(root, 'AGENTS.md'))
-  const t0 = rows().filter((r) => r.includes('| tick-end |')).length
+  assert.equal(memoryRows().filter((r) => r.includes('| AGENTS.md |')).length > 0, true)
+  // The read neither opened a tick nor marked this one logged: state is untouched.
+  assert.equal(fs.readFileSync(stateFile, 'utf-8'), opened)
+  const t0 = tickEnds()
   fire('tick-end', s)
-  assert.equal(rows().filter((r) => r.includes('| tick-end |')).length, t0)
+  assert.equal(tickEnds(), t0)
+  // Positive control: the same session with a logged call earns a tick-end row.
+  fire('prompt', { ...s, prompt: 'again' })
+  fire('tool', { ...s, tool_name: 'Skill', tool_input: { skill: 'a14-control' } })
+  fire('tick-end', s)
+  assert.equal(tickEnds(), t0 + 1)
+})
+
+// A29: tick state is per session. Two sessions interleaved in one checkout
+// must not clear or overwrite each other's tick fields.
+test('a tick end for one session leaves another session\'s tick state intact', () => {
+  clearTick()
+  const stateFile = path.join(root, '.claude', 'hooks', '.telemetry-state.json')
+  const a = { session_id: 'a29-a', transcript_path: transcript }
+  const b = { session_id: 'a29-b', transcript_path: transcript }
+  fire('prompt', { ...a, prompt: '/march' }) // dispatchVerb march
+  readFile('a29-a', '/repo/skills/march.md') // verbsRead [march]
+  fire('prompt', { ...b, prompt: 'just talking' })
+  fire('tick-end', b) // quiet end for b
+  let sessions = JSON.parse(fs.readFileSync(stateFile, 'utf-8')).sessions
+  assert.equal(sessions['a29-a'].dispatchVerb, 'march')
+  assert.deepEqual(sessions['a29-a'].verbsRead, ['march'])
+  assert.ok(Number.isFinite(sessions['a29-a'].tickStart))
+  assert.equal(sessions['a29-b'], undefined)
+  // b's prompt did not reset a's dispatch: a's next read of the verb is still deduped.
+  const v0 = verbRows().length
+  readFile('a29-a', '/repo/skills/march.md')
+  assert.equal(verbRows().length, v0)
+  // a's own tick end closes a only.
+  fire('prompt', { ...b, prompt: '/next' })
+  fire('tick-end', a)
+  sessions = JSON.parse(fs.readFileSync(stateFile, 'utf-8')).sessions
+  assert.equal(sessions['a29-a'], undefined)
+  assert.equal(sessions['a29-b'].dispatchVerb, 'next')
+})
+
+test('stale session state is pruned on the next write', () => {
+  clearTick()
+  const stateFile = path.join(root, '.claude', 'hooks', '.telemetry-state.json')
+  fs.writeFileSync(
+    stateFile,
+    JSON.stringify({ sessions: { 'a29-old': { tickStart: 1, logged: true, at: Date.now() - 48 * 3600 * 1000 } } }),
+  )
+  fire('prompt', { session_id: 'a29-new', transcript_path: transcript, prompt: 'hi' })
+  const sessions = JSON.parse(fs.readFileSync(stateFile, 'utf-8')).sessions
+  assert.equal(sessions['a29-old'], undefined)
+  assert.ok(sessions['a29-new'])
 })
 
 // The visual/e2e suite's run record (VE1b): a Bash call running one of its
