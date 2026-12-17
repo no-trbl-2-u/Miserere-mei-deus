@@ -191,3 +191,5 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - 99.19 has not landed: the path-resolving helper is `resolveRepoPath` in `scripts/check-skill-anchors.mjs`; 99.19 should reuse it, or move it under itself, never fork it.
 - `skills/review.md` is a pipeline path: this PR waits for T's hand merge.
 - No `docs/nexus-deviations.md` § Carried row added (209.2 owns that file in this run); the lint is Miserere's own script, so no kit text is deviated from.
+
+- Built inline by the pilot worker (209.2). Defaults taken (no T in the loop): the byte budget is 38349, spec A3's rule (AGENTS.md's size on 2026-12-17, 34863 bytes, plus a tenth); the import line must equal `@AGENTS.md` exactly (no indent, no trailing text) and sit outside a code fence; call #6 stands as its default (bearings not imported).

@@ -22,7 +22,7 @@
 ## Design
 
 - **One answer, held by a lint (A1, A2).** The stale lines are rewritten to say what `docs/truth-sources.md` says: read `docs/reports/measured/latest.md`, name its stamp, and answer "not measured" only for what it does not cover. D57 stays as written (a measurement, not a gate). A new `scripts/check-instruction-chain.mjs`, in the root `npm test`, fails when one of the instruction files says no measurement exists, or when `CLAUDE.md` or `AGENTS.md` drops the report's path.
-- **`CLAUDE.md` imports `AGENTS.md` (A3). Confirmed by T (2026-12-16): import the whole file.** One `@AGENTS.md` line; the link sentence stays for a reader. The cost is about 8.7k tokens in every session, taken knowingly. The same lint pins the import line and a byte budget for `AGENTS.md`, so the cost cannot grow unseen. `plan/bearings.md` is not imported `[T to confirm #6]`.
+- **`CLAUDE.md` imports `AGENTS.md` (A3). Confirmed by T (2026-12-16): import the whole file.** One `@AGENTS.md` line; the link sentence stays for a reader. The cost is about 8.7k tokens in every session, taken knowingly. The same lint pins the import line and a byte budget for `AGENTS.md`, so the cost cannot grow unseen. `plan/bearings.md` is not imported (call #6, accepted at merge, default).
 - **A scripted prune, never a model's judgment (A4, A5).** `scripts/plan-prune.mjs` moves, byte for byte, rows that are finished and old out of the queue files into `plan/ARCHIVE-queues.md` (append-only, exempt from every budget): ticked AUDIT rows, CANDIDATES rows under Rejected and Considered, CRITIQUE pass banners, and the oldest lines of `plan/notes.md` `Accepted at merge (default)`. An open row, a Pending row and a row with no date it can read never move. `/consolidate` runs it as one step; a dry run prints the counts.
 - **A size lint (A6).** `scripts/check-plan-size.mjs`, in the root `npm test`, holds a line budget per queue file `Accepted at merge (default)` and says "run /consolidate" when one is passed. It lands after the first prune, so it is green on the day it merges.
 - **Watchers that see a long red (A7, A8, A9).** Heartbeat gains one shell step that opens a deduped issue when a named workflow's newest three completed push runs on `main` all failed (default list: `pr-resolve`). The `pr-resolve` scan reports a settle that would not apply as its own output and its own deduped issue naming the pending file; the run stays red and the merge scan still runs. `ci-autofix` watches every `verify-*` workflow that runs on a push to `main`, held by a test that reads the workflow files (call #3: Accepted at merge (default)).
@@ -50,7 +50,6 @@
 
 ## Acceptance
 
-- **A3** `CLAUDE.md` holds one `@AGENTS.md` import line. The lint fails when the line is gone and when `AGENTS.md` passes its byte budget (set at its size on the day plus a tenth). `docs/nexus-deviations.md` § Carried records that Miserere's `CLAUDE.md` imports the rules file.
 - **A6** `scripts/check-plan-size.mjs` runs in the root `npm test`, fails when a queue file passes its line budget, names the file, its count and "run /consolidate", and exempts `plan/ARCHIVE.md` and `plan/ARCHIVE-queues.md`. Its test is red on a fixture one line over.
 
 ## Open questions
@@ -60,18 +59,15 @@
 3. Accepted at merge (default) `verify-art-department` in `ci-autofix`. Default: exempt, with the reason written in the list (a Python toolchain `/fix-ci` has not been shown to reproduce); `verify-root`, `verify-prose` and `verify-drift` join.
 4. Accepted at merge (default) The routing probes spend model usage, about ten headless sessions a run. Default: build them, run by hand only. Or: skip 209.12.
 5. Accepted at merge (default) Hide `ship-data` too. Default: yes (Miserere has no data layer, `plan/bearings.md`); `bootstrap` stays visible.
-6. `[T to confirm #6]` Import `plan/bearings.md` into `CLAUDE.md` as well. Default: no; it is about 9.5k tokens more and every verb reads it at its first step.
+6. Accepted at merge (default) Import `plan/bearings.md` into `CLAUDE.md` as well. Default: no; it is about 9.5k tokens more and every verb reads it at its first step.
 7. Confirmed by T (2026-12-16): `CLAUDE.md` imports all of `AGENTS.md`.
 8. Confirmed by T (2026-12-16): the verbs that never run are hidden and their files kept.
 9. Confirmed by T (2026-12-16): locks 163.2, 177.3 and 122.2 keep waiting; each `since:` is reset.
 
 ## Chunks
 
-Measure: 2 open · 13 closed · next A16
+Measure: 1 open · 14 closed · next A16
 
-- [ ] **209.2** `CLAUDE.md` imports `AGENTS.md`, and the lint pins it · S · closes A3 · needs — · alias: HA1b
-  - `CLAUDE.md` (one `@AGENTS.md` line under the link sentence), `scripts/check-instruction-chain.mjs` and its test (the import line, the byte budget), `docs/nexus-deviations.md` § Carried. Label `review:rules-change`.
-  - Measure: the lint fails with the import line removed; a fresh session's context holds the nine standing rules without reading a file.
 - [ ] **209.4** A size lint for the queue files · S · closes A6 · needs — · alias: HA1d
   - New `scripts/check-plan-size.mjs` and its test, the root test list, one line in `skills/consolidate.md` naming the lint.
   - Measure: the lint is green on `main` after 209.3 and red on a fixture one line over.
