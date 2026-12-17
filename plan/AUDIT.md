@@ -54,6 +54,13 @@
 
 ## Pending
 
+### [ ] [finding] `check-walk-testids.mjs:1`: The guard runs only in root `npm test` (verify-root), whose path filters omit… (PR #1991 review, 2026-12-17)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1991 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1991#issuecomment-7809358275). `scripts/check-walk-testids.mjs:1`: [a1:logic] The guard runs only in root `npm test` (verify-root), whose path filters omit `axiomancer-mobile/**`; a PR that cuts a testid from app source runs verify-mobile only, so the guard fires late (next scripts/docs PR or main push). Copy the `check-worklets.mjs` step in verify-mobile.yml.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `99.25.md:23`: The new Guarded msys-rev-path line is about 650 bytes, over the 500-byte `footgunBytes` cap… (PR #1987 review, 2026-12-17)
 - category: process
 - impact: 5
