@@ -25,7 +25,7 @@ import { fileURLToPath } from 'node:url'
 
 import { parseCloseTrailers } from './loop-issue.mjs'
 import * as landModule from './loop-land.mjs'
-import { branchFor, inFlight, labelsFor, land, openLoopPrs, rowsCommand, tickedRows } from './loop-land.mjs'
+import { attributionIn, branchFor, inFlight, labelsFor, land, openLoopPrs, rowsCommand, tickedRows } from './loop-land.mjs'
 import { hasMarker, isUnionPath, keepCount, MERGE_DRIVERS, registerMergeDrivers, unionMerge } from './pr-resolve.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -693,6 +693,7 @@ test('land: a body with no Retro: line on a branch that closes no chunk is refus
     assert.equal(g(work, 'ls-remote', '--heads', 'origin', 'loop/next-07.1'), '', 'nothing was pushed')
     assert.equal(calls.some((c) => c[1] === 'create'), false, 'no PR was opened')
     assert.throws(() => land({ ...LAND, chunk: undefined }, io('Retro: bogus\n')), /Retro gate/)
+    assert.throws(() => land({ ...LAND, chunk: undefined }, io('Fixes a row.\n\nGenerated with a tool\n\nRetro: clean\n')), /carries a "Generated with" footer.*nothing was pushed/)
     assert.equal(land({ ...LAND, chunk: undefined }, io('Fixes a row.\n\nRetro: clean\n')).state, 'opened')
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
@@ -1637,4 +1638,11 @@ test('verbs that open their own PR run the Retro before the PR-opening step', ()
   }
   assert.doesNotMatch(read('skills/critique.md'), /Step 6\.5 — Retro/)
   assert.doesNotMatch(read('skills/iterate.lanes.md'), /Step 7\.5 — Retro/)
+})
+
+test('attributionIn flags a Generated-with footer, a Co-Authored-By trailer and emoji, and passes plain text', () => {
+  assert.equal(attributionIn('Generated with Claude Code'), '"Generated with" footer')
+  assert.equal(attributionIn('x\n\nCo-Authored-By: a <b@c>'), 'Co-Authored-By trailer')
+  assert.equal(attributionIn('done \u{1F916}'), 'emoji')
+  assert.equal(attributionIn('Fixes a row.\n\nRetro: clean\n'), null)
 })

@@ -726,3 +726,17 @@ Defaults taken: the read line is wrapped in `miserere:local` markers in the eigh
 - The close says `retro: footgun`, not `clean`: it carries `## Footguns` lines, and `plan-check` refuses `clean` beside them.
 - `parallel-journey-lists` (last 2026-08-19) and `verify-gap-claims` (last 2026-09-25) are cited by skills and will leave Watch by settle's 120-day rule (on a settle from 2026-12-18 and 2027-01-23); git keeps them.
 - `docs/reports/eval/ledger.json` still names the old file path in past pull requests' file lists: a record of what those PRs touched, left as written.
+
+- Defaults taken (no T in the loop): each paragraph matches the cruelty of its foe's approved description (stops 1 to 5, as the description sits) instead of asking How cruel; the Saint Beneath's story keeps its id `codex-saint-beneath` (J-01 and its tests name it) where the others are `journal-<slug>`; mercy stories are third person, past tense, with no reported speech in quotes, as a journal.
+- The spec's two open questions were settled by T on 2026-12-09 (descriptions stay; only placed foes are listed); 204.1's close records them, so this close edits no spec text.
+- Sparing one of the twelve now also unlocks its story in the codex and names it on the spare end screen (`journalEntryUnlocked`), as the Green Jelly's did: the existing path, now fed by real entries.
+
+Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts` (the package's rootDir is `src`, as 205.1 put the engine); check-prose reads `title` as a line and `body` as a journal (cap 200), and `story-beats.test.ts` holds the 40 to 90 word window; the eight beats trigger on three road scenes (windmill, harbour light pier, the wreck), quest steps 1 to 3, the Saint Beneath's defeat and the far bank scene. Open question 3 was already settled in the spec by 204/205.1's settle, so no Edit is needed.
+
+- Defaults taken (no T in the loop): the loop now lands every change by PR (spec 197), so the race cannot occur; the existing test already fails on a skill that pushes main, so the chunk adds no code and names that test as the guard, after running it red with a planted push and green restored. The candidate "retrying push helper" is moot.
+
+- Defaults taken (no T in the loop): the trap is broad, so the guard covers its mechanical shape, a test file that exists but is never run. It was red on the real tree (`pilot-waves.test.mjs` was missing from the root `test` script), so that file is now listed and passes (5 tests). The other shapes (a drain's log line, a hook proved on synthetic payloads) stay a rule in the footgun line's text. Built in the primary checkout on branch `next/99.16`, no worktree.
+
+- Defaults taken (no T in the loop): the trap is a caller's timeout, which no test can set, so the guard pins the script's own up-front notice of the wait. Built inline in the worktree (a small S chunk), not by a delegated builder.
+
+- Defaults taken (no T in the loop): the trap is behaviour of sibling sessions, which no test can run, so the guard pins the written rule (new note in skills/march.lanes.md, pilot digest moved to `scratchpad/pilot/`). Built inline in the worktree (a small S chunk), as 99.17 was.
