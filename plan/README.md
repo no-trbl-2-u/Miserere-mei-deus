@@ -62,7 +62,6 @@ needs are done):
 - **208.2** · RC2b: the retro report reads a Retro line as the gate does and says when it could not measure (T, `/plot asap`, 2026-12-16)
 - **208.3** · RC2c: a trap a fix round could not file reaches the footgun ladder or NEEDS_T through the report and /oversight (T, `/plot asap`, 2026-12-16)
 
-- **209.1** · HA1a: one answer on measured truth, held by a lint (T, `/plot`, 2026-12-16; asap because every tick reads these files)
 - **209.2** · HA1b: `CLAUDE.md` imports `AGENTS.md`, and the lint pins it (T, `/plot`, 2026-12-16; asap, T's ruling)
 
 **Held** (waits on a person's word; never picked until the
@@ -127,7 +126,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
 | 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 6 left |
 | 208 | The review fixer's Retro route works, the report counts what the gate counts, and a trap a fix round could not file is read back | [208-rc2-retro-follow-up.md](208-rc2-retro-follow-up.md) | planned (**Asap**: RC2a, RC2b, RC2c) | 3 left |
-| 209 | The harness audit's fixes: one answer per rule, memory that stays small, watchers that see a long red, and a log that tells a run from a read | [209-ha1-harness-audit-fixes.md](209-ha1-harness-audit-fixes.md) | planned (**Asap**: HA1a, HA1b) | 5 left |
+| 209 | The harness audit's fixes: one answer per rule, memory that stays small, watchers that see a long red, and a log that tells a run from a read | [209-ha1-harness-audit-fixes.md](209-ha1-harness-audit-fixes.md) | planned (**Asap**: HA1a, HA1b) | 3 left |
 
 ## How the loop reads this folder
 

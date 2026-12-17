@@ -144,7 +144,7 @@ run and any claim from memory is marked UNGROUNDED.
 |---|---|---|
 | **`axio-query` MCP** (`axio_overview` / `axio_cards` / `axio_effects` / `axio_keywords`) | The engine's OWN card/enemy/effect/keyword facts, generated from the live libraries | As current as the working tree — never stale |
 | **`kb-query` MCP** (`kb_overview` / `kb_find_games` / `kb_search` / `kb_read_doc` / `kb_cards` / `kb_keyword`) | External prior art: board-game rules + reception, Dawncaster corpus (1,692 cards / 141 keywords) — cite `kb:<game-slug>/<doc> (src-NNN)` | Live — served over HTTP by the KB's deployed Worker, current as of that repo's last deploy |
-| **Measured baselines** | Win-rate curves, status engagement | **Retired** (D57, R1): none is current until R9/B2 re-measure; the last one lives only under the `archive-pre-revamp` tag and describes a pre-revamp engine |
+| **Measured truth** (`docs/reports/measured/latest.md`) | Win rates and how close each Act 1 fight gets, per measured deck | As of the commit stamped at its top, re-run on every merge that touches `axiomancer-mechanics/src/`: name that stamp; a measurement, not a gate (D57); a question it does not cover is "not measured". The retired pre-revamp deck-matrix numbers (under the `archive-pre-revamp` tag) are never cited |
 
 Measuring is not tuning: a measurement is briefing. During the
 revamp, card and deck changes ship only from a brief T approved (D88, D99);

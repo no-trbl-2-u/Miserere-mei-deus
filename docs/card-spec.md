@@ -429,7 +429,7 @@ content: a rename is a T-approved brief, like this one (D99).
 T's call (ballot, 2026-10-13):
 
 - **Canonical lane size going forward?** → A family is 3 sub-lanes of about 10 (30 + grey); a lane is a sub-lane
-- **Which family is next?** → None until Blood Price is measured (R12a)
+- **Which family is next?** → None until Blood Price is measured (R12a). Done: Blood Price is measured in `docs/reports/measured/latest.md` (cite the stamp at its top)
 - **When do placeholder names become real names?** → Done for the Elementalist (its 30 got action names in CA3e, T's `/plot` brief); names are card content: a `/plot` brief T approves (D99; D37 lifted)
 ```
 

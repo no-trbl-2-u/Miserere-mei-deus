@@ -682,8 +682,9 @@ without a ruling from T.
   never a cost; `REPLACE_CARD` swaps one owned copy. Blood for Blood, a
   rare named by hand, takes three (its FREE DEAL grows; PAID's X cap rises and the
   third is 4X: the one cost an upgrade grows, by T's ruling).
-- No measured balance baseline (D57). A balance question gets "not
-  measured".
+- No gated balance baseline (D57). A balance question reads
+  `docs/reports/measured/latest.md` and names its stamp; what it does not
+  cover gets "not measured".
 
 ## Where this comes from
 
