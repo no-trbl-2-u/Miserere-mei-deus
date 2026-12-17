@@ -6,14 +6,14 @@ import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
-import { INSTRUCTION_FILES, MUST_NAME_REPORT, REPORT, findStale, run } from './check-instruction-chain.mjs'
+import { INSTRUCTION_FILES, MUST_NAME_REPORT, POINTER_FILES, REPORT, STALE, findStale, parseRoot, run } from './check-instruction-chain.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SCRIPT = join(ROOT, 'scripts', 'check-instruction-chain.mjs')
 
 function copyTree() {
     const dir = mkdtempSync(join(tmpdir(), 'instruction-chain-'))
-    for (const rel of INSTRUCTION_FILES) {
+    for (const rel of [...INSTRUCTION_FILES, ...POINTER_FILES, 'docs/truth-sources.md']) {
         mkdirSync(dirname(join(dir, rel)), { recursive: true })
         writeFileSync(join(dir, rel), readFileSync(join(ROOT, rel)))
     }
@@ -35,6 +35,58 @@ test('a "no measured baseline" line planted in each instruction file fails', () 
             assert.match(failures[0], new RegExp(`^${rel.replace(/\./g, '\\.')}:\\d+: says "no measured baseline"`))
         } finally { rmSync(dir, { recursive: true, force: true }) }
     }
+})
+
+const SAMPLES = {
+    'no measured baseline': 'There is no measured baseline during the revamp.',
+    'no measurement exists': 'No measurement exists for that.',
+    'none is current': 'Retired: none is current until R9 re-measures.',
+    'no baseline exists': 'No baseline exists for balance.',
+    'measured baselines retired': '| **Measured baselines** | Win-rate curves | **Retired** (D57) |',
+    'every balance question is "not measured"': 'A balance question gets "not measured".',
+}
+
+test('every STALE pattern, planted through run(), fails in a package instruction file', () => {
+    assert.deepEqual(Object.keys(SAMPLES).sort(), STALE.map(s => s.name).sort())
+    for (const [name, line] of Object.entries(SAMPLES)) {
+        const dir = copyTree()
+        try {
+            const p = join(dir, 'axiomancer-mechanics/CLAUDE.md')
+            writeFileSync(p, readFileSync(p, 'utf8') + '\n' + line + '\n')
+            const failures = run(dir)
+            assert.ok(failures.some(f => f.startsWith('axiomancer-mechanics/CLAUDE.md:') && f.includes(`(${name})`)), `${name}: ${failures.join('; ')}`)
+        } finally { rmSync(dir, { recursive: true, force: true }) }
+    }
+})
+
+test('a guard message pointing at a section its file lacks fails (the merge-base pointer)', () => {
+    const dir = copyTree()
+    try {
+        const p = join(dir, '.claude/hooks/guard.mjs')
+        const text = readFileSync(p, 'utf8')
+        assert.ok(text.includes('docs/truth-sources.md → "Measured truth"'))
+        writeFileSync(p, text.replace('docs/truth-sources.md → "Measured truth"', 'AGENTS.md → "Measured truth"'))
+        const failures = run(dir)
+        assert.equal(failures.length, 1, failures.join('; '))
+        assert.match(failures[0], /^\.claude\/hooks\/guard\.mjs:\d+: points at AGENTS\.md → "Measured truth", a section that file does not have$/)
+        writeFileSync(p, text.replace('docs/truth-sources.md → "Measured truth"', 'docs/nowhere.md → "Measured truth"'))
+        assert.match(run(dir)[0], /points at docs\/nowhere\.md, which does not exist/)
+    } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('--root with no value or not a directory is a usage error, not five missing files', () => {
+    assert.deepEqual(parseRoot(['node', 's'], '/x'), { root: '/x' })
+    assert.match(parseRoot(['node', 's', '--root'], '/x').error, /needs a directory/)
+    assert.match(parseRoot(['node', 's', '--root', join(ROOT, 'no-such-dir')], '/x').error, /not a directory/)
+    const r = spawnSync(process.execPath, [SCRIPT, '--root'], { encoding: 'utf8' })
+    assert.equal(r.status, 2)
+    assert.match(r.stderr, /usage:/)
+})
+
+test('an astral character before a match does not shift the reported line', () => {
+    const hits = findStale('\u{1F600}'.repeat(30) + '\nthere is no measured baseline\n' + 'x\n'.repeat(40))
+    assert.equal(hits.length, 1)
+    assert.equal(hits[0].line, 2)
 })
 
 test('the CLI exits 1 when plan/bearings.md says no measured baseline again', () => {

@@ -45,7 +45,9 @@ any mechanics work.
   isn't the applied number, a keyword with no popup, a card that can never
   be played). A test that fails when the game is *wrong* is a guard; a test
   that fails when the game is *different* is a repealed law.
-- **No measured baseline** (D57). `/combat-playtest` is rebuilt in Phase
+- **No gated baseline** (D57). A balance question reads the repo root's
+  `docs/reports/measured/latest.md` and names its stamp; what it does not
+  cover is "not measured". `/combat-playtest` is rebuilt in Phase
   R12; the stage matrix stays (`npm run combat-playtest`).
 
 Wants beyond what is built: `VISION.md`.
