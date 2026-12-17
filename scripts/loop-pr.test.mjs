@@ -1508,6 +1508,23 @@ test('heartbeat watches march and night with no model, and the loop workflows li
   }
 })
 
+test('heartbeat opens one deduped issue when a watched workflow is red three runs in a row (HA1e, A7)', () => {
+  const hb = loopWf('heartbeat.yml')
+  const block = hb.match(/# miserere:local begin[^\n]*\n([\s\S]*?)# miserere:local end/)
+  assert.ok(block, 'the step sits in a marked local block')
+  const step = block[1]
+  assert.match(step, /name: Alarm if a watched workflow is red three runs in a row/)
+  assert.match(step, /vars\.NEXUS_HEARTBEAT_STREAK \|\| 'pr-resolve'/)
+  assert.match(step, /--event push --status completed -L 3/)
+  assert.match(step, /--branch "\$branch"/)
+  assert.match(step, /\[ "\$\{reds:-0\}" = "3" \] \|\| continue/)
+  assert.match(step, /--title "Heartbeat: \$wf red 3 runs in a row"/)
+  assert.match(step, /in:title \\"Heartbeat: \$wf red 3 runs in a row\\"/)
+  assert.match(step, /--state open/)
+  assert.doesNotMatch(code(step), /claude-code-action|_claude-skill|gh run (cancel|rerun)|gh workflow (enable|disable)/)
+  assert.equal((step.match(/gh issue create/g) ?? []).length, 1, 'the issue is its only write')
+})
+
 test('tickedRows names the AUDIT or CRITIQUE rows a diff ticks, and none otherwise (LJ1c)', () => {
   const audit = { filename: 'plan/AUDIT.md', patch: '@@ -1,3 +1,3 @@\n-### [ ] [4.0] the thing (PR #1919 review)\n+### [x] [4.0] the thing (PR #1919 review) (shipped on 2026-12-09)\n - detail' }
   assert.deepEqual(tickedRows([audit]), [{ file: 'plan/AUDIT.md', heading: '[4.0] the thing (PR #1919 review)' }])
