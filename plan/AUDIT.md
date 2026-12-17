@@ -45,6 +45,27 @@
 
 ## Pending
 
+### [ ] [debt] `guard.mjs:639`: The retargeted message still says "Re-measure via npm run baseline:regen"; no package.json defines… (PR #1995 review, 2026-12-17)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1995 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1995#issuecomment-7814130428). `.claude/hooks/guard.mjs:639`: [a2:seams] The retargeted message still says "Re-measure via npm run baseline:regen"; no package.json defines that script (the real one is `npm run measured-truth -w axiomancer-mechanics`), and the new lint only checks that the heading exists.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `check-instruction-chain.test.mjs:105`: Only `CLAUDE.md` and `AGENTS.md` are pinned to name the report path; `plan/bearings.md`… (PR #1995 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1995 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1995#issuecomment-7814130428). `scripts/check-instruction-chain.test.mjs:105`: [tests] Only `CLAUDE.md` and `AGENTS.md` are pinned to name the report path; `plan/bearings.md`, `docs/game-model.md` and `docs/card-spec.md` can drop it or the stamp and still pass, though acceptance A1 says each names them.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `grade.test.mjs:1`: `scripts/probe/run.mjs` (`eventsOf`, `shardOf`) has no test and no verify workflow covers it; a… (PR #2002 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2002 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2002#issuecomment-7813654187). `scripts/probe/grade.test.mjs:1`: [tests] `scripts/probe/run.mjs` (`eventsOf`, `shardOf`) has no test and no verify workflow covers it; a wrong stream-json shape or shard filename would keep the suite green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `check-e2e-script-paths.test.mjs:13`: The pass case uses `plan-check.mjs` and `nope.mjs`, neither of which matches the `-e2e.mjs` regex… (PR #2000 review, 2026-12-17)
 - category: tests
 - impact: 5

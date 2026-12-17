@@ -19,7 +19,7 @@ import { lintTree, treeVerdict } from './pr-merge.mjs'
 import { mergeAudit } from './audit-merge.mjs'
 import { lintQueue } from './check-plan-queues.mjs'
 import { conclusionsFromRuns, decideRefresh, driverCommand, MERGE_DRIVERS, mainChecksFrom, mergeMain, refreshPr as refreshOne, unionMerge, updateBranch } from './pr-resolve.mjs'
-import { reportSettle, settleMain } from './pr-settle.mjs'
+import { reportSettle, settleMain, settleStuck } from './pr-settle.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const ARCHIVE = 'plan/ARCHIVE.md'
@@ -42,6 +42,12 @@ const COPIED_SCRIPTS = [
   'plan/retro-local.mjs',
   'plan/settle.mjs',
   'plan/settled.mjs',
+  // The scan CLI itself, for the stuck-settle report (spec 209 A8): pr-resolve.mjs loads pr-settle.mjs,
+  // which loads plan-check.mjs and its secrets manifest.
+  'plan-check.mjs',
+  'plan/secrets-manifest.mjs',
+  'pr-resolve.mjs',
+  'pr-settle.mjs',
 ]
 
 const read = (dir, rel) => fs.readFileSync(path.join(dir, rel), 'utf8')
@@ -429,13 +435,260 @@ test('a spec\'s last close without absorb: fails the run, and the failure names 
   })
   try {
     const lines = []
-    const failure = reportSettle(() => settleMain({ root: work, lint: () => [], log: () => {} }), (s) => lines.push(s))
+    // `{}`: never this test run's own $GITHUB_OUTPUT on Actions.
+    const failure = reportSettle(() => settleMain({ root: work, lint: () => [], log: () => {} }), (s) => lines.push(s), {})
     assert.match(failure, /held back plan\/pending\/904\.1\.md: it would leave plan\/904-fixture-zc\.md with no chunk: absorb the spec by hand/)
     assert.match(failure, /or give this close the missing "absorb:" key \(where the spec's lasting rules went: D\?<slug> decisions in this file, a file named, or none\)/)
     assert.match(lines.at(-1), /^::error::pr-settle: .*held back plan\/pending\/904\.1\.md/, 'the run goes red on it')
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
   }
+})
+
+// --- a settle that will not apply reports itself (spec 209 A8) ---------------
+//
+// 2026-12-10 to 2026-12-17: a pending `## Edit` whose old text main no longer held, then five
+// footgun lines over the byte cap, kept pr-resolve's scan red for days and nobody was told.
+
+const STUCK = 'plan/pending/904.1.md'
+
+const CLOSE_ZC1 = ['---', 'close: 904.1', 'date: 2026-11-01', 'says: fixture chunk ZC1 shipped', 'retro: clean', '---']
+
+/**
+ * A scratch main whose only pending file is a close of 904.1. By default its `## Edit` quotes text main
+ * no longer holds; `edit: false` makes it a plain close, and `asap` adds that line to plan/README.md's Asap lane.
+ */
+function stuckScratch({ edit = true, asap } = {}) {
+  return scratch((d) => {
+    fs.rmSync(path.join(d, 'plan', 'pending'), { recursive: true, force: true })
+    fs.mkdirSync(path.join(d, 'plan', 'pending'), { recursive: true })
+    addSpec(d, 'ZC', ['ZC1', 'ZC2'])
+    const body = edit ? [`## Edit ${specFile('ZC')}`, '~~~ old', 'a sentence main rewrote since', '~~~', '~~~ new', 'its new form', '~~~'] : []
+    write(d, STUCK, [...CLOSE_ZC1, ...body, ''].join('\n'))
+    if (asap) {
+      const readme = read(d, 'plan/README.md')
+      const head = readme.match(/^\*\*Asap\*\*[^\n]*\n[^\n]*\n/m)
+      assert.ok(head, 'plan/README.md has an Asap lane heading')
+      write(d, 'plan/README.md', readme.replace(head[0], `${head[0]}\n${asap}\n`))
+    }
+  })
+}
+
+/** Scratch files standing in for $GITHUB_OUTPUT and $GITHUB_STEP_SUMMARY. */
+function actionsEnv(dir) {
+  const env = { GITHUB_OUTPUT: path.join(dir, 'output.txt'), GITHUB_STEP_SUMMARY: path.join(dir, 'summary.md') }
+  for (const f of Object.values(env)) fs.writeFileSync(f, '')
+  return env
+}
+
+/** Run the scan CLI from `work`'s own scripts with a `gh` stub that lists `prs` for every label. */
+function runScan(dir, work, prs, env) {
+  const bin = path.join(dir, 'bin')
+  fs.mkdirSync(bin, { recursive: true })
+  fs.writeFileSync(path.join(bin, 'gh'), `#!/bin/sh\nif [ "$1 $2" = "pr list" ]; then printf '%s' '${JSON.stringify(prs)}'; exit 0; fi\necho "gh stub: $*" >&2\nexit 1\n`, { mode: 0o755 })
+  return spawnSync(process.execPath, [path.join(work, 'scripts', 'pr-resolve.mjs'), 'scan'], {
+    cwd: work, encoding: 'utf8', env: { ...process.env, ...env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, GH_REPO: 'o/r' },
+  })
+}
+
+test('a settle that will not apply sets settle_stuck and a summary line naming the pending file', () => {
+  const { dir, work } = stuckScratch()
+  try {
+    const env = actionsEnv(dir)
+    const lines = []
+    const r = settleMain({ root: work, lint: () => [], log: () => {} })
+    assert.equal(r.state, 'refused')
+    assert.deepEqual(settleStuck(r), [STUCK])
+    const failure = reportSettle(() => r, (s) => lines.push(s), env)
+    assert.match(failure, /settle settled nothing; these stay pending.*plan\/pending\/904\.1\.md/, 'the failure (and so the exit code) is as before')
+    assert.match(lines.at(-1), /^::error::pr-settle: /)
+    const out = read(dir, 'output.txt')
+    assert.match(out, /^settle_stuck=plan\/pending\/904\.1\.md$/m)
+    assert.match(out, /^settle_reason=settle settled nothing; .*plan\/pending\/904\.1\.md$/m)
+    assert.match(read(dir, 'summary.md'), /Settle will not apply:\*\* `plan\/pending\/904\.1\.md` stay pending on main/)
+    assert.ok(fs.existsSync(path.join(work, STUCK)), 'settle wrote nothing: the file stays pending')
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('a settle refused for a hand (settle exit 2) sets settle_stuck through the real settle', () => {
+  // An Asap lane line naming the closed chunk in prose settle will not rewrite: it stops for a hand.
+  const { dir, work } = stuckScratch({ edit: false, asap: '- Whatever 904.1 needs, it needs first.' })
+  try {
+    const env = actionsEnv(dir)
+    const r = settleMain({ root: work, lint: () => [], log: () => {} })
+    assert.equal(r.state, 'refused', JSON.stringify(r))
+    assert.match(r.reason, /settle left lines for a hand \(exit 2\).*plan\/README\.md:\d+ still names 904\.1/)
+    assert.match(reportSettle(() => r, () => {}, env), /exit 2/)
+    assert.match(read(dir, 'output.txt'), /^settle_stuck=plan\/pending\/904\.1\.md$/m)
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('a settle refused because it turns the plan lints red sets settle_stuck through the real settle', () => {
+  const { dir, work } = stuckScratch({ edit: false })
+  try {
+    const env = actionsEnv(dir)
+    let calls = 0
+    // Green before the settle, red after it: the settle adds a failure.
+    const r = settleMain({ root: work, lint: () => (calls++ % 2 ? ['plan-check: the settle broke something'] : []), log: () => {} })
+    assert.equal(r.state, 'refused', JSON.stringify(r))
+    assert.match(r.reason, /the settle turns the plan lints red: plan-check: the settle broke something/)
+    assert.match(reportSettle(() => r, () => {}, env), /lints red/)
+    const out = read(dir, 'output.txt')
+    assert.match(out, /^settle_stuck=plan\/pending\/904\.1\.md$/m)
+    assert.equal(out.match(/^settle_reason=(.*)$/m)[1], 'the settle turns the plan lints red: plan-check: the settle broke something')
+    git(work, 'fetch', '-q', 'origin')
+    assert.ok(git(work, 'ls-tree', '--name-only', 'origin/main', 'plan/pending/').includes(STUCK), 'nothing was pushed: the file stays pending')
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('settle_reason is one line: a carriage return or a newline in the failure never splits $GITHUB_OUTPUT', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-resolve-stuck-'))
+  try {
+    const env = actionsEnv(dir)
+    reportSettle(() => ({ state: 'refused', stuck: ['plan/pending/a.md'], reason: 'first\r\nsecond\rthird \n fourth' }), () => {}, env)
+    assert.equal(read(dir, 'output.txt'), 'settle_stuck=plan/pending/a.md\nsettle_reason=first second third fourth\n')
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('the scan CLI: a stuck settle sets settle_stuck and stays red; the merge scan still runs', () => {
+  const { dir, work } = stuckScratch()
+  try {
+    const env = actionsEnv(dir)
+    const before = git(work, 'rev-parse', 'origin/main').trim()
+    const r = runScan(dir, work, [], env)
+    assert.equal(r.status, 1, `the run stays red\n${r.stdout}\n${r.stderr}`)
+    const out = read(dir, 'output.txt')
+    assert.match(out, /^settle_stuck=plan\/pending\/904\.1\.md$/m)
+    assert.match(out, /^claude=\[\]$/m, 'the scan ran to its end and wrote its own output')
+    git(work, 'fetch', '-q', 'origin')
+    assert.equal(git(work, 'rev-parse', 'origin/main').trim(), before, 'nothing was pushed to main')
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('the scan CLI: a scan that fails on a merge, with nothing stuck, leaves settle_stuck unset', () => {
+  const { dir, work } = scratch((d) => {
+    fs.rmSync(path.join(d, 'plan', 'pending'), { recursive: true, force: true })
+  })
+  try {
+    const env = actionsEnv(dir)
+    // A conflicting PR whose branch origin does not have: the merge's fetch fails and the scan errors.
+    const r = runScan(dir, work, [{ number: 7, headRefName: 'loop/next-gone', headRefOid: 'a'.repeat(40), mergeable: 'CONFLICTING', isCrossRepository: false, labels: [{ name: 'loop:pr' }] }], env)
+    assert.equal(r.status, 1, 'the scan failed')
+    assert.match(r.stderr, /loop\/next-gone/)
+    assert.doesNotMatch(read(dir, 'output.txt'), /settle_stuck/)
+    assert.equal(read(dir, 'summary.md'), '')
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('reportSettle: only a settle that will not apply sets the outputs; an error or a lost push leaves them unset', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-resolve-stuck-'))
+  try {
+    const env = actionsEnv(dir)
+    const quiet = () => {}
+    assert.match(reportSettle(() => { throw new Error('no git') }, quiet, env), /settle errored/)
+    assert.match(reportSettle(() => ({ state: 'lost', reason: 'rejected 3 times' }), quiet, env), /rejected 3 times/)
+    assert.match(reportSettle(() => ({ state: 'refused', reason: 'settle exited 3' }), quiet, env), /exited 3/)
+    assert.equal(reportSettle(() => ({ state: 'nothing' }), quiet, env), null)
+    assert.equal(reportSettle(() => ({ state: 'settled', ids: ['07.1'], left: [] }), quiet, env), null)
+    assert.equal(read(dir, 'output.txt'), '', 'none of these is a settle that will not apply')
+    assert.equal(read(dir, 'summary.md'), '')
+    // A settle that landed but left a file pending names only that file.
+    assert.match(reportSettle(() => ({ state: 'settled', ids: ['07.1'], left: ['plan/pending/07.2.md'] }), quiet, env), /1 stay pending/)
+    assert.match(read(dir, 'output.txt'), /^settle_stuck=plan\/pending\/07\.2\.md$/m)
+    // A refusal for a hand or for red lints names every pending file it kept.
+    assert.deepEqual(settleStuck({ state: 'refused', stuck: ['plan/pending/a.md', 'plan/pending/b.md'], reason: 'x' }), ['plan/pending/a.md', 'plan/pending/b.md'])
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+/** The `run: |` script of the pr-resolve.yml step named `name`, its indentation stripped. */
+function stepScript(name) {
+  const lines = read(ROOT, '.github/workflows/pr-resolve.yml').replace(/\r\n/g, '\n').split('\n')
+  const at = lines.indexOf(`      - name: ${name}`)
+  assert.ok(at > 0, `pr-resolve.yml has the step "${name}"`)
+  const run = lines.findIndex((l, i) => i > at && l === '        run: |')
+  const out = []
+  for (let i = run + 1; i < lines.length && (lines[i] === '' || lines[i].startsWith('          ')); i++) out.push(lines[i].slice(10))
+  return `${out.join('\n').trimEnd()}\n`
+}
+
+/**
+ * Run the issue step's own script with a `gh` stub: `gh issue list` answers `issues` through the step's real
+ * `--jq` filter (jq stands in for gh's), and every other gh call is logged. Returns the logged calls.
+ */
+function runIssueStep(dir, issues) {
+  const bin = path.join(dir, 'bin')
+  fs.mkdirSync(bin, { recursive: true })
+  const log = path.join(dir, 'gh.log')
+  fs.writeFileSync(path.join(dir, 'issues.json'), JSON.stringify(issues))
+  fs.writeFileSync(path.join(bin, 'gh'), [
+    '#!/bin/sh',
+    'if [ "$1 $2" = "issue list" ]; then',
+    '  while [ $# -gt 0 ]; do if [ "$1" = "--jq" ]; then q="$2"; fi; shift; done',
+    `  jq -r "$q" "${path.join(dir, 'issues.json')}"; exit $?`,
+    'fi',
+    `printf '%s' "$*" | tr '\\n' ' ' >> "${log}"`,
+    `echo >> "${log}"`,
+    '',
+  ].join('\n'), { mode: 0o755 })
+  fs.writeFileSync(path.join(dir, 'step.sh'), stepScript('Report a settle that will not apply'))
+  const r = spawnSync('bash', ['-e', path.join(dir, 'step.sh')], {
+    encoding: 'utf8',
+    env: { ...process.env, PATH: `${bin}${path.delimiter}${process.env.PATH}`, GH_REPO: 'o/r', STUCK: STUCK, REASON: 'settle settled nothing', RUN_URL: 'https://example.invalid/run/1' },
+  })
+  assert.equal(r.status, 0, r.stderr)
+  return fs.existsSync(log) ? fs.readFileSync(log, 'utf8').trim().split('\n') : []
+}
+
+const ISSUE_TITLE = 'pr-resolve: a pending file will not settle on main'
+const HAS_JQ = spawnSync('jq', ['--version']).status === 0
+
+test('the issue step, run with a gh stub: an open issue of that exact title is edited, anything else creates one', { skip: !HAS_JQ && 'no jq on this machine' }, () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-resolve-issue-'))
+  try {
+    const edited = runIssueStep(dir, [{ number: 4, title: `${ISSUE_TITLE} (old)` }, { number: 5, title: ISSUE_TITLE }])
+    assert.equal(edited.length, 1, edited.join('\n'))
+    assert.match(edited[0], /^issue edit 5 --repo o\/r --body These pending files stay on main, because settle will not apply them: plan\/pending\/904\.1\.md/)
+    assert.match(edited[0], /Why \(newest run, https:\/\/example\.invalid\/run\/1\): settle settled nothing/)
+    fs.rmSync(path.join(dir, 'gh.log'))
+    // A near miss (search matches words, not the whole title) is not the same issue.
+    const nearMiss = runIssueStep(dir, [{ number: 4, title: `${ISSUE_TITLE} (old)` }, { number: 6, title: 'Heartbeat: pr-resolve red 3 runs in a row' }])
+    assert.equal(nearMiss.length, 1, nearMiss.join('\n'))
+    assert.match(nearMiss[0], new RegExp(`^issue create --repo o/r --title ${ISSUE_TITLE} --body These pending files`))
+    fs.rmSync(path.join(dir, 'gh.log'))
+    assert.match(runIssueStep(dir, [])[0], /^issue create /, 'no open issue: one is created')
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
+test('pr-resolve.yml opens one issue from settle_stuck, never fails the run, and names a title of its own', () => {
+  const yml = read(ROOT, '.github/workflows/pr-resolve.yml').replace(/\r\n/g, '\n')
+  const at = yml.indexOf('- name: Report a settle that will not apply')
+  assert.ok(at > yml.indexOf('node scripts/pr-resolve.mjs scan'), 'the step follows the scan')
+  const step = yml.slice(at, yml.indexOf('\n      - name:', at + 1))
+  assert.match(step, /if: \$\{\{ !cancelled\(\) && steps\.scan\.outputs\.settle_stuck != '' \}\}/, 'it runs after a red scan, only with the output set')
+  assert.match(step, /continue-on-error: true/)
+  assert.match(step, /STUCK: \$\{\{ steps\.scan\.outputs\.settle_stuck \}\}/)
+  assert.match(step, /title='pr-resolve: a pending file will not settle on main'/)
+  assert.doesNotMatch(step, /Heartbeat:/, 'a title of its own, apart from heartbeat\'s red-streak issue')
+  assert.match(step, /gh issue list [^\n]*--state open/, 'deduped by an open issue of that title')
+  assert.match(step, /gh issue edit "\$n"/)
+  assert.match(step, /gh issue create/)
+  assert.doesNotMatch(step, /exit 1|git push/, 'the step writes nothing but the issue')
 })
 
 // --- plan/AUDIT.md merges by row (2026-11-22: PRs #1680, #1686, #1689, #1695) ---

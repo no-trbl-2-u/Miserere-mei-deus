@@ -8,7 +8,8 @@ name: pr-resolve
 # (skills/fix-ci.md §3.6), between a scripted prepare and finish. Push,
 # never force. The loop never merges a PR (D86). The scan settles main's
 # plan/pending/ first, and a settle that refuses or leaves a file pending
-# turns this run red (scripts/pr-settle.mjs `settleFailure`).
+# turns this run red (scripts/pr-settle.mjs `settleFailure`) and keeps one issue open naming
+# the pending files (spec 209 A8).
 #
 # Two event shapes, one file:
 #   - push / bare workflow_dispatch -> `scan`. For each PR it cannot settle
@@ -77,6 +78,32 @@ jobs:
       - name: Merge main into conflicting loop PRs
         id: scan
         run: node scripts/pr-resolve.mjs scan
+      # A settle that will not apply (spec 209 A8): the scan step names the pending files in its
+      # `settle_stuck` output (scripts/pr-settle.mjs reportSettle), and this step keeps one open
+      # issue for it, its body rewritten on each red run. A scan that fails for another reason
+      # sets no output, so this step skips. It never changes the run's result: the scan step
+      # already failed, and a failed filing here is only a warning.
+      - name: Report a settle that will not apply
+        if: ${{ !cancelled() && steps.scan.outputs.settle_stuck != '' }}
+        continue-on-error: true
+        env:
+          STUCK: ${{ steps.scan.outputs.settle_stuck }}
+          REASON: ${{ steps.scan.outputs.settle_reason }}
+          RUN_URL: ${{ github.server_url }}/${{ github.repository }}/actions/runs/${{ github.run_id }}
+        run: |
+          title='pr-resolve: a pending file will not settle on main'
+          body="These pending files stay on main, because settle will not apply them: $STUCK
+
+          Why (newest run, $RUN_URL): $REASON
+
+          Every reader still counts their closes as closed, so nothing else shows it. Fix each file against main in a PR (plan/pending/README.md; /fix-ci reads the run). Close this issue once a pr-resolve run settles them; the next stuck settle opens a new one."
+          n=$(gh issue list --repo "$GH_REPO" --state open --search "in:title \"$title\"" --json number,title --jq "[.[] | select(.title == \"$title\")][0].number // empty")
+          if [ -n "$n" ]; then
+            gh issue edit "$n" --repo "$GH_REPO" --body "$body"
+            echo "updated #$n"
+          else
+            gh issue create --repo "$GH_REPO" --title "$title" --body "$body"
+          fi
       # A merged PR's pass verdict lists MED findings: file them to plan/AUDIT.md on main for
       # /iterate (scripts/pr-file-meds.mjs). Here, not in pr-review.yml's merge job, because that
       # job only turns on auto-merge; this push is the merge. After a red settle too, and it can
