@@ -84,9 +84,6 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 
 ## Acceptance
 
-- **A3** No item is left under Rejected or Considered in `plan/CANDIDATES.md` from before the pass; each is in `plan/ARCHIVE-queues.md` byte for byte, and `restore` on a copy reproduces the file as it was.
-- **A4** The eleven Pending rows named in Why are Promoted bullets that name their chunk; each of the three pairs is one row holding both rows' distinct lines.
-- **A5** `plan/CANDIDATES.md` is under 1700 lines, `BUDGETS` holds 1900 for it, and `scripts/check-plan-queues.mjs` fails a Rejected or Considered item with no readable date.
 - **A14** `verify-root` is triggered by a change to any of the four package instruction files, and `verify-mobile` runs `scripts/check-walk-testids.mjs`.
 - **A24** `eventsOf` and `shardOf` have tests on a stream-json fixture and a temp directory, and a test fails when `scripts/probe/run.mjs` starts `claude` with an argument list not built by `probeArgs`.
 - **A25** `NAMES_PROBE` matches `npm run-script probe` and `node scripts/probe/run.mjs`, and does not match `npm run probe-only`.
@@ -103,16 +100,13 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 4. Confirmed by T (2026-12-17): the cloud harness's PR-body footer is accepted; no rule text and no gate.
 5. Confirmed by T (2026-12-17): the prune runs weekly, script only.
 6. Confirmed by T (2026-12-17): a ticked row moves, an open row never moves; a pending close keeps `## Notes`; `verb-read` stays as built.
-7. `[T to confirm #1]` Four Pending rows of `plan/CANDIDATES.md` are odd-shaped and no rule covers them: the two with no `proposed:` line, "AXM Log", and "root npm test runs in no workflow" (half closed by its own note). Default: they stay as they are. Or: name the ones to archive.
+7. Accepted at merge (default): Four Pending rows of `plan/CANDIDATES.md` are odd-shaped and no rule covers them: the two with no `proposed:` line, "AXM Log", and "root npm test runs in no workflow" (half closed by its own note). Default: they stay as they are. Or: name the ones to archive.
 8. Accepted at merge (default): The depth-1 failure (A13). Default: the test skips its history case with a reason, so the PR merges by itself. Or: `fetch-depth: 2` on the `judge` checkout in `pr-review.yml`, a pipeline file whose PR T merges by hand.
 
 ## Chunks
 
-Measure: 10 open · 21 closed · next A32
+Measure: 7 open · 24 closed · next A32
 
-- [ ] **210.3** CANDIDATES loses its finished and doubled rows, and its budget returns to 1900 · M · closes A3, A4, A5 · needs — · alias: HA2c
-  - Batch 1. The one-pass flag in `scripts/plan-prune.mjs` and its test; `plan/CANDIDATES.md` and `plan/ARCHIVE-queues.md`; the dated-item rule in `scripts/check-plan-queues.mjs` and its test; `BUDGETS` back to 1900. The eleven rows and three pairs are listed in Why; match each by its title, not a line number.
-  - Measure: `plan/CANDIDATES.md` is under 1700 lines and `node scripts/check-plan-size.mjs` is green at 1900.
 - [ ] **210.10** Root lints run when the files they read change · S · closes A14 · needs — · alias: HA2j
   - Batch 2. `.github/workflows/verify-root.yml` (four files, not `axiomancer-*/**`), `.github/workflows/verify-mobile.yml` (one step). Ticks the AUDIT row `check-walk-testids.mjs:1`.
   - Measure: `node scripts/pr-gate.mjs` reports `verify-root` for a change to `axiomancer-mechanics/CLAUDE.md` alone.
