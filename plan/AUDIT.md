@@ -54,6 +54,27 @@
 
 ## Pending
 
+### [ ] [finding] `loop-land.mjs:160`: `/Generated with/i` and `/Co-Authored-By/i` are unanchored, so prose like "Regenerated with ..."… (PR #1986 review, 2026-12-17)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1986 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1986#issuecomment-7797620793). `scripts/loop-land.mjs:160`: [a1:logic][control] `/Generated with/i` and `/Co-Authored-By/i` are unanchored, so prose like "Regenerated with ..." makes `land()` throw; the emoji class also misses U+26A0, U+2714 and U+274C.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `loop-land.mjs:179`: The guard is only in `land()`; skills/plot.md, iterate.lanes.md and march.lanes.md open PRs with a… (PR #1986 review, 2026-12-17)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1986 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1986#issuecomment-7797620793). `scripts/loop-land.mjs:179`: [a1:seams][control] The guard is only in `land()`; skills/plot.md, iterate.lanes.md and march.lanes.md open PRs with a raw `gh pr create`, so the footgun is marked guarded while those paths are not.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `99.24.md:22`: The new Guarded footgun line is over the 500-byte `footgunBytes` cap, so settle may refuse the… (PR #1986 review, 2026-12-17)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1986 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1986#issuecomment-7797620793). `plan/pending/99.24.md:22`: [control] The new Guarded footgun line is over the 500-byte `footgunBytes` cap, so settle may refuse the pending file.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `check-checks-registered.mjs:16`: `MARK` matches any `verify-gate` text within 8 lines, so the `# exits 1 on a body the verify-gate… (PR #1985 review, 2026-12-17)
 - category: finding
 - impact: 5
