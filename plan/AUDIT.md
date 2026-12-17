@@ -45,6 +45,27 @@
 
 ## Pending
 
+### [ ] [debt] `check-plan-queues.mjs:190`: The dated-item rule treats every column-0 bullet under Rejected as an item, but `rejectCandidate`… (PR #2027 review, 2026-12-17)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2027 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2027#issuecomment-7823104965). `scripts/check-plan-queues.mjs:190`: [a1:seams][control] The dated-item rule treats every column-0 bullet under Rejected as an item, but `rejectCandidate` and `cutStale` (`scripts/plan/promote.mjs`) file `### [vetoed or rejected <date>]` rows whose original bullets carry no date; the next veto or stale cut turns root `npm test` red, and those bullets never move under the prune. Also `skills/expand.md:174` tells `/expand` to add an undated Considered note, which the lint now rejects. A future-dated mention also reads as "names no date" (message only).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:A5`: The ticked "CANDIDATES.md under 1700 lines" line names `scripts/check-plan-queues.test.mjs`, but no… (PR #2027 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2027 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2027#issuecomment-7823104965). `PR body:A5`: [tests] The ticked "CANDIDATES.md under 1700 lines" line names `scripts/check-plan-queues.test.mjs`, but no test asserts the live file's line count; the 1900 budget is only checked as a constant in `scripts/plan-prune.test.mjs:141`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:A4`: The ticked line "eleven rows are Promoted bullets naming their chunk; three pairs folded" cites… (PR #2027 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2027 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2027#issuecomment-7823104965). `PR body:A4`: [tests] The ticked line "eleven rows are Promoted bullets naming their chunk; three pairs folded" cites `node scripts/check-plan-queues.mjs`, which checks structure only; nothing checks the promotions or the folds.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `state.mjs:117`: A ticked AUDIT row with no ISO date in its text is now skipped by `compact` and never moved by the… (PR #2021 review, 2026-12-17)
 - category: process
 - impact: 5
