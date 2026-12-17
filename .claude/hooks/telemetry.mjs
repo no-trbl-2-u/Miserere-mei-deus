@@ -161,8 +161,10 @@ import path from 'node:path'
 const ROOT = process.env.CLAUDE_PROJECT_DIR || process.cwd()
 /** Directory holding one shard per session per UTC date. */
 const LOG_DIR = path.join(ROOT, 'telemetry')
-// Pairs *-end rows with their start rows and holds the tick's start
-// time. Session-scoped, gitignored, safe to delete at any point.
+// Pairs *-end rows with their start rows and holds each session's tick
+// state, keyed by session id (HA2r, A29): two sessions in one checkout
+// never overwrite each other's tick. Gitignored, safe to delete at any
+// point; a session idle for SESSION_TTL_MS is dropped on the next write.
 const STATE = path.join(ROOT, '.claude', 'hooks', '.telemetry-state.json')
 
 const HEADER = `# Telemetry shard — one session's skill & subagent invocations
@@ -205,12 +207,32 @@ const nowIso = () => new Date().toISOString().replace(/\.\d+Z$/, 'Z')
 
 // --- sidecar state --------------------------------------------------
 
+const SESSION_TTL_MS = 24 * 60 * 60 * 1000
+
+/** The whole state file: `{ sessions: { <id>: {...tick fields, at} } }`. A pre-HA2r flat file reads as empty. */
 const readState = () => {
   try {
-    return JSON.parse(fs.readFileSync(STATE, 'utf-8'))
+    const all = JSON.parse(fs.readFileSync(STATE, 'utf-8'))
+    if (all && typeof all.sessions === 'object' && all.sessions) return all
   } catch {
-    return {}
+    /* missing or unreadable: start clean */
   }
+  return { sessions: {} }
+}
+
+const sessionKey = (input) => String(input?.session_id || '-')
+
+/** One session's tick fields (a fresh object when it has none). */
+const sessionOf = (all, input) => all.sessions[sessionKey(input)] ?? {}
+
+/** Store one session's tick fields; an empty one is removed; idle sessions are pruned. */
+const saveSession = (all, input, s) => {
+  const now = Date.now()
+  if (Object.keys(s).length) all.sessions[sessionKey(input)] = { ...s, at: now }
+  else delete all.sessions[sessionKey(input)]
+  for (const [id, v] of Object.entries(all.sessions))
+    if (!Number.isFinite(v?.at) || now - v.at > SESSION_TTL_MS) delete all.sessions[id]
+  writeState(all)
 }
 
 const writeState = (next) => {
@@ -513,7 +535,8 @@ function toolStart(input) {
     })
     return
   }
-  const state = readState()
+  const all = readState()
+  const state = sessionOf(all, input)
   if (c.event === 'verb-read' && !state.dispatchVerb) {
     // No loop verb's slash prompt opened this tick: the read is a read, not
     // a dispatch (A13). One `skill-file-read` row per verb per session; the
@@ -537,7 +560,7 @@ function toolStart(input) {
     state.verbsRead.push(c.name)
     state.tickStart ??= Date.now()
     state.logged = true
-    writeState(state)
+    saveSession(all, input, state)
     appendRow({
       sessionId: input?.session_id,
       event: c.event,
@@ -552,7 +575,7 @@ function toolStart(input) {
   state.open[openKey(input?.session_id, c.event, c.name, c.detail)] = Date.now()
   state.tickStart ??= Date.now()
   state.logged = true // this tick invoked a verb, so it earns a tick-end row
-  writeState(state)
+  saveSession(all, input, state)
   appendRow({
     sessionId: input?.session_id,
     event: c.event,
@@ -567,12 +590,13 @@ function toolStart(input) {
 function toolEnd(input) {
   const c = classify(input)
   if (!c || c.noEnd) return
-  const state = readState()
+  const all = readState()
+  const state = sessionOf(all, input)
   const key = openKey(input?.session_id, c.event, c.name, c.detail)
   const started = state.open?.[key]
   if (state.open) delete state.open[key]
   state.logged = true // this tick invoked a verb, so it earns a tick-end row
-  writeState(state)
+  saveSession(all, input, state)
   appendRow({
     sessionId: input?.session_id,
     event: `${c.event}-end`,
@@ -610,7 +634,8 @@ function promptMode(input) {
   // tick; only such a tick's reads of `skills/<verb>.md` are `verb-read`.
   const cmd = prompt.split(/\s+/)[0].slice(1).toLowerCase()
   const dispatchVerb = isDispatch && isLoopVerb(cmd) ? cmd : null
-  writeState({ tickStart: Date.now(), open: {}, logged: isDispatch, dispatchVerb })
+  const all = readState()
+  saveSession(all, input, { tickStart: Date.now(), open: {}, logged: isDispatch, dispatchVerb })
   if (!isDispatch) return
   appendRow({
     sessionId: input?.session_id,
@@ -636,10 +661,11 @@ function promptMode(input) {
  * own commit.
  */
 function tickEnd(input) {
-  const state = readState()
+  const all = readState()
+  const state = sessionOf(all, input)
   const leaked = Object.keys(state.open ?? {}).length
   if (!state.logged && !leaked) {
-    writeState({})
+    saveSession(all, input, {})
     return
   }
   appendRow({
@@ -650,7 +676,7 @@ function tickEnd(input) {
     dur: state.tickStart ? humanDur(Date.now() - state.tickStart) : '-',
     detail: leaked ? `${leaked} call(s) never returned` : 'ok',
   })
-  writeState({})
+  saveSession(all, input, {})
 }
 
 /**
