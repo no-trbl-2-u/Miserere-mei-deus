@@ -167,3 +167,8 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - One Carried row in `docs/nexus-deviations.md` names the five shims (frontmatter has no local marker).
 - The first half of the Measure (a fresh session's skill list names none of the hidden verbs) cannot be shown from a worker; it needs a fresh interactive session.
 - The harness session reminder asked for a `Co-Authored-By` trailer and a PR footer; both were left out (AGENTS.md rule 2).
+
+- Built inline by the pilot worker. DEFAULTS: call #4 stands as its default: the probes are built and run by hand only (`npm run probe`), and `scripts/loop-pr.test.mjs` holds that no workflow and no `skills/` file names it.
+- The grader reads the session's telemetry shard and its transcript tool calls. A reached verb is a `skill`, `skill-file-read`, `verb-read`, `slash-command` or `slash-prompt` row, a Skill call, or a `/<verb>` offer in the reply, since the hook writes `verb-read` only in a tick a slash prompt opened.
+- A probe session gets only Read, Grep, Glob, Skill and AskUserQuestion (`--tools`), has Bash, Write, Edit and NotebookEdit denied and loads no MCP server (`--strict-mcp-config`), so a wrong route cannot write; the argument list is pinned in `grade.test.mjs`. The hand run was not made here (about ten model sessions); it is for T.
+- The harness session reminder asked for a `Co-Authored-By` trailer and a PR footer; both were left out (AGENTS.md rule 2).
