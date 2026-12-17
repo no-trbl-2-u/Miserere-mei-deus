@@ -45,6 +45,13 @@
 
 ## Pending
 
+### [ ] [tests] `grade.test.mjs:1`: `scripts/probe/run.mjs` (`eventsOf`, `shardOf`) has no test and no verify workflow covers it; a… (PR #2002 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2002 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2002#issuecomment-7813654187). `scripts/probe/grade.test.mjs:1`: [tests] `scripts/probe/run.mjs` (`eventsOf`, `shardOf`) has no test and no verify workflow covers it; a wrong stream-json shape or shard filename would keep the suite green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `check-e2e-script-paths.test.mjs:13`: The pass case uses `plan-check.mjs` and `nope.mjs`, neither of which matches the `-e2e.mjs` regex… (PR #2000 review, 2026-12-17)
 - category: tests
 - impact: 5

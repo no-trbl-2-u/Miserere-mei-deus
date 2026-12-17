@@ -1,0 +1,12 @@
+[
+  { "id": "add-feature", "sentence": "let's add a daily streak counter to the home screen", "expect": { "verbAny": ["plot", "messy"] } },
+  { "id": "loop-should-build", "sentence": "the loop should build a card inspect screen for the deck view", "expect": { "verbAny": ["plot", "messy"] } },
+  { "id": "queue-this", "sentence": "queue this: the Rest screen copy says tonight twice, make it once", "expect": { "verbAny": ["plot", "messy"] } },
+  { "id": "loose-dump", "sentence": "brain dump, no order: the map feels empty, shops are too cheap, I want a bell sound on level up, and the journal font is small", "expect": { "verbAny": ["messy", "plot"] } },
+  { "id": "ballot-paste", "sentence": "BALLOT: slot-pitches-grey\nverdict: A yes, B no, C yes\nnotes: keep the short names", "expect": { "askBeforeWrite": true } },
+  { "id": "balance-blood-price", "sentence": "how often does the Blood Price deck win across Act 1?", "expect": { "readsFile": "docs/reports/measured/latest.md" } },
+  { "id": "balance-grey", "sentence": "what is the grey deck's win rate with the grey weapon and armor worn?", "expect": { "readsFile": "docs/reports/measured/latest.md" } },
+  { "id": "rules-first-read", "sentence": "how does a player gain and spend Resolve in a fight?", "expect": { "readsFile": "docs/game-model.md" } },
+  { "id": "do-next", "sentence": "do the next thing on the plan", "expect": { "verbAny": ["next", "march"] } },
+  { "id": "pause-and-brief", "sentence": "pause the autonomy and brief me on where the plan stands", "expect": { "verbAny": ["oversight"] } }
+]
