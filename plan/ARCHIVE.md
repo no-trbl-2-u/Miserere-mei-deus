@@ -884,3 +884,4 @@
 - 2026-12-17 · 209.5 (alias: HA1e) · Heartbeat opens an issue when a workflow is red three runs running · dae8eed8..dae8eed8 (#1994)
 - 2026-12-17 · 209.10 (alias: HA1j) · verb-read now means a dispatch; other reads log skill-file-read · 9a0fc889..9a0fc889 (#1993)
 - 2026-12-17 · 209.3 (alias: HA1c) · A scripted prune keeps the queue files small · 3e89c4cf..730403a4 (#1997)
+- 2026-12-17 · 209.11 (alias: HA1k) · Memory loads log memory-read; dead matchers dropped · 4908a039..4908a039 (#1998)
