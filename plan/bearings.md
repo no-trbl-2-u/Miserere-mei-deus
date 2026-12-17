@@ -551,7 +551,8 @@ as an opt-in step of `preview-build.yml`.
 
 ### Post-push: the PR's checks, or `npm run deploy:check` on `main`
 
-A loop PR's gate is `gh pr checks <branch> --watch --fail-fast` (the
+A loop PR's gate is `gh pr checks <branch> --watch --fail-fast`, run once
+`verify-gate` is listed (`checks-not-yet-registered`; the
 `verify-*` workflows run on `pull_request`; `skills/march.md` §3). After
 a push to `main` (plan-only, `fix-ci`, an attended session):
 
@@ -633,7 +634,7 @@ npm run verify --workspace axiomancer-mechanics   # engine gate
 npm run verify --workspace axiomancer-mobile      # app gate
 npm run verify                                    # whole monorepo
 npm run deploy:check                              # post-push CI-green gate (main)
-gh pr checks <branch> --watch --fail-fast         # a loop PR's CI gate
+gh pr checks <branch> --watch --fail-fast         # a loop PR's CI gate (once verify-gate is listed)
 node scripts/check-lessons.mjs                    # the lessons ladder lint
 node scripts/check-plan-queues.mjs                # the queue-row structure lint (AUDIT, CRITIQUE, candidates, Status)
 node scripts/check-deadlines.mjs                  # deadline plan vs the specs' aliases lint (DL1a, NX1c)
