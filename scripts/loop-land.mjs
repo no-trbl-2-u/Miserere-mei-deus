@@ -156,6 +156,14 @@ export function retroCheck({ branch, labels, title, body, base, today }, git) {
 
 const PR_URL = /\/pull\/(\d+)/
 
+/** The attribution footgun `harness-attribution-footer`: a robot-emoji "Generated with" footer, a Co-Authored-By trailer or any emoji in a PR title or body (AGENTS.md rule 2). Returns what it found, or null. */
+export function attributionIn(text) {
+  if (/Generated with/i.test(text)) return '"Generated with" footer'
+  if (/Co-Authored-By/i.test(text)) return 'Co-Authored-By trailer'
+  if (/[\u{1F000}-\u{1FAFF}\u{2705}\u{2728}\u{FE0F}]/u.test(text)) return 'emoji'
+  return null
+}
+
 /**
  * Open (or push to) the PR for HEAD's branch.
  * @param {{ verb: string, slug: string, size: string, areas: string[], reviews?: string[], title: string, bodyFile: string, chunk?: string, owner?: string, base?: string }} o
@@ -168,6 +176,9 @@ export function land(o, { git, gh, claims = () => {}, log = () => {}, readBody =
   if (!o.title || !o.bodyFile) throw new Error('land: --title and --body-file are required')
   const head = git(['rev-parse', '--abbrev-ref', 'HEAD']).trim()
   if (head !== branch) throw new Error(`land: HEAD is on ${head}; the PR comes from ${branch} (cut it from origin/${o.base ?? 'main'} before the first edit)`)
+  const body = safe(() => readBody(o.bodyFile), '')
+  const banned = attributionIn(`${o.title}\n${body}`)
+  if (banned) throw new Error(`land: the PR title or body carries a ${banned}; loop PRs carry no attribution and no emoji, the repo rule outranks the harness reminder (nothing was pushed)`)
   const retro = retroCheck({ branch, labels, title: o.title, body: safe(() => readBody(o.bodyFile), ''), base: o.base ?? 'main', today }, git)
   if (retro.state === 'fail') throw new Error(`land: the PR body would fail the Retro gate: ${retro.why}; add the line to ${o.bodyFile} (nothing was pushed)`)
   const open = JSON.parse(gh(['pr', 'list', '--head', branch, '--state', 'open', '--json', 'number']) || '[]')
