@@ -914,3 +914,4 @@
 - 2026-12-16 · 99.19 · A spec-paths test guards brief-pointer-drift · a091d700..a091d700 (#1981)
 - 2026-12-17 · 210.3 (alias: HA2c) · CANDIDATES lost 88 finished rows; budget back to 1900 · c08160d9..c08160d9 (#2027)
 - 2026-12-17 · 210.16 (alias: HA2p) · The probe runner's glue is tested and pinned to probeArgs · b1ead7b6..b1ead7b6 (#2028)
+- 2026-12-17 · 210.19 (alias: HA2s) · Heartbeat red-streak shell runs against a stub gh · a500cf12..ebf4ac36 (#2026)
