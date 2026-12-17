@@ -1590,6 +1590,22 @@ test('heartbeat opens one deduped issue when a watched workflow is red three run
   assert.equal((step.match(/gh issue create/g) ?? []).length, 1, 'the issue is its only write')
 })
 
+test('plan-prune.yml runs the prune weekly with no model and commits only when something moved (HA2e, A8)', async () => {
+  const wf = loopWf('plan-prune.yml')
+  assert.match(wf, /cron: '\d+ \d+ \* \* \d'/, 'a weekly schedule: a fixed weekday, not a day of the month')
+  assert.match(wf, /workflow_dispatch:/)
+  assert.match(wf, /run: node scripts\/plan-prune\.mjs\n/)
+  assert.doesNotMatch(code(wf), /claude-code-action|_claude-skill|\/consolidate/)
+  const guard = wf.indexOf('git diff --cached --quiet')
+  assert.ok(guard > 0, 'the commit is guarded by a staged-diff check')
+  assert.ok(guard < wf.indexOf('git commit -m'), 'the guard comes before the commit')
+  assert.match(wf.slice(guard), /exit 0/)
+  assert.match(wf, /git push origin HEAD:main/)
+  assert.doesNotMatch(wf, /--force|push -f/)
+  const { lintWorkflow } = await import('./workflow-lint.mjs')
+  assert.deepEqual(lintWorkflow(`${WF}/plan-prune.yml`, wf), [])
+})
+
 test('tickedRows names the AUDIT or CRITIQUE rows a diff ticks, and none otherwise (LJ1c)', () => {
   const audit = { filename: 'plan/AUDIT.md', patch: '@@ -1,3 +1,3 @@\n-### [ ] [4.0] the thing (PR #1919 review)\n+### [x] [4.0] the thing (PR #1919 review) (shipped on 2026-12-09)\n - detail' }
   assert.deepEqual(tickedRows([audit]), [{ file: 'plan/AUDIT.md', heading: '[4.0] the thing (PR #1919 review)' }])
