@@ -92,7 +92,6 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 - **A7** `restore` on an archive holding entries of two prune runs for one file reproduces the original bytes.
 - **A9** `skills/consolidate.md` no longer says a Done row is deleted or that a ticked row under `## Pending` stays; it says a ticked row moves once old enough, an open row and a row with no readable date never move, and nothing is deleted by hand.
 - **A10** `skills/march.lanes.md` says a pending close keeps its defaults under `## Notes`; `docs/nexus-deviations.md` has a Carried row for the prune block and marks the two older `CLAUDE.md | MERGE` rows superseded.
-- **A13** `scripts/eval/worktree-root.test.mjs` passes in a `git clone --depth 1` copy and reports the history case as skipped with its reason; in a full clone the case still runs.
 - **A14** `verify-root` is triggered by a change to any of the four package instruction files, and `verify-mobile` runs `scripts/check-walk-testids.mjs`.
 - **A15** `AGENTS.md` rule 2 carries the footer line and stays under `AGENTS_BUDGET`; `attributionIn` returns null for the harness footer and for "Regenerated with", and still flags a `Co-Authored-By:` trailer and a "Generated with" line.
 - **A16** The instruction-chain lint fails when `plan/bearings.md`, `docs/game-model.md` or `docs/card-spec.md` mentions measured truth without naming `docs/reports/measured/latest.md`, and a table-driven test pins each file.
@@ -121,11 +120,11 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 5. Confirmed by T (2026-12-17): the prune runs weekly, script only.
 6. Confirmed by T (2026-12-17): a ticked row moves, an open row never moves; a pending close keeps `## Notes`; `verb-read` stays as built.
 7. `[T to confirm #1]` Four Pending rows of `plan/CANDIDATES.md` are odd-shaped and no rule covers them: the two with no `proposed:` line, "AXM Log", and "root npm test runs in no workflow" (half closed by its own note). Default: they stay as they are. Or: name the ones to archive.
-8. `[T to confirm #2]` The depth-1 failure (A13). Default: the test skips its history case with a reason, so the PR merges by itself. Or: `fetch-depth: 2` on the `judge` checkout in `pr-review.yml`, a pipeline file whose PR T merges by hand.
+8. Accepted at merge (default): The depth-1 failure (A13). Default: the test skips its history case with a reason, so the PR merges by itself. Or: `fetch-depth: 2` on the `judge` checkout in `pr-review.yml`, a pipeline file whose PR T merges by hand.
 
 ## Chunks
 
-Measure: 27 open · 4 closed · next A32
+Measure: 26 open · 5 closed · next A32
 
 - [ ] **210.2** The root test list leaves the one long line · M · closes A2 · needs — · alias: HA2b
   - Batch 3, built first of it: the root `package.json` `test` script and `scripts/every-test-runs.test.mjs`. Read how that test finds the list before choosing a list file or globs; the eight `node scripts/…` guards before `node --test` keep running first.
@@ -139,9 +138,6 @@ Measure: 27 open · 4 closed · next A32
 - [ ] **210.6** The curator's text says what the prune does · S · closes A9, A10 · needs — · alias: HA2f
   - Batch 1. `skills/consolidate.md` (step 2, the prune step, hard rule 4, the quick reference, and where the lint runs), `skills/march.lanes.md` (the "leaves out" line), `docs/nexus-deviations.md`. Ticks the two AUDIT rows from PR #1997 on the Pending wording.
   - Measure: `grep -n '60 days\|>60d' skills/consolidate.md` returns nothing.
-- [ ] **210.9** The root suite passes in a depth-1 checkout · S · closes A13 · needs — · alias: HA2i
-  - Batch 2. `scripts/eval/worktree-root.test.mjs` only (call 2's default).
-  - Measure: the file passes in a `git clone --depth 1` copy and in a full clone.
 - [ ] **210.10** Root lints run when the files they read change · S · closes A14 · needs — · alias: HA2j
   - Batch 2. `.github/workflows/verify-root.yml` (four files, not `axiomancer-*/**`), `.github/workflows/verify-mobile.yml` (one step). Ticks the AUDIT row `check-walk-testids.mjs:1`.
   - Measure: `node scripts/pr-gate.mjs` reports `verify-root` for a change to `axiomancer-mechanics/CLAUDE.md` alone.

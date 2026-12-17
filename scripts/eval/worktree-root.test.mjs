@@ -24,7 +24,19 @@ test('worktree.mjs and pr-risk.mjs name the repo root from their real location',
   assert.ok(same(pp, REPO), `pr-partition ROOT ${pp}`)
 })
 
-test('a copy under .review-tooling-test/scripts/ still names the repo root, not the copy', async () => {
+// The history case needs HEAD~1. The `judge` job checks out at depth 1, where
+// HEAD~1 does not exist, so the case reports as skipped with its reason.
+const hasParent = (() => {
+  try {
+    execFileSync('git', ['rev-parse', '--verify', '--quiet', 'HEAD~1'], { cwd: REPO, stdio: 'ignore' })
+    return true
+  } catch {
+    return false
+  }
+})()
+const NO_HISTORY = 'HEAD~1 does not exist (shallow checkout, depth 1): the pr-risk range HEAD~1..HEAD cannot be read'
+
+test('a copy under .review-tooling-test/scripts/ still names the repo root, not the copy', async (t) => {
   const scratch = join(REPO, '.review-tooling-test')
   rmSync(scratch, { recursive: true, force: true })
   mkdirSync(join(scratch, 'scripts', 'eval'), { recursive: true })
@@ -36,10 +48,12 @@ test('a copy under .review-tooling-test/scripts/ still names the repo root, not 
     assert.ok(same(wt.ROOT, REPO), `copied worktree ROOT ${wt.ROOT}`)
     assert.ok(same(pp.ROOT, REPO), `copied pr-partition ROOT ${pp.ROOT}`)
     assert.ok(!same(wt.ROOT, scratch) && !same(pp.ROOT, scratch), 'never the copy')
-    // pr-risk keeps ROOT private; its CLI must still read the repo from the copy.
-    const out = execFileSync('node', [join(scratch, 'scripts', 'pr-risk.mjs'), 'HEAD~1..HEAD'], { cwd: scratch, encoding: 'utf8' })
-    assert.match(out, /risk:(low|medium|high)/)
     assert.ok(pr, 'the copied pr-risk module loads')
+    // pr-risk keeps ROOT private; its CLI must still read the repo from the copy.
+    await t.test('the copied pr-risk CLI reads the repo history', { skip: hasParent ? false : NO_HISTORY }, () => {
+      const out = execFileSync('node', [join(scratch, 'scripts', 'pr-risk.mjs'), 'HEAD~1..HEAD'], { cwd: scratch, encoding: 'utf8' })
+      assert.match(out, /risk:(low|medium|high)/)
+    })
   } finally {
     rmSync(scratch, { recursive: true, force: true })
   }

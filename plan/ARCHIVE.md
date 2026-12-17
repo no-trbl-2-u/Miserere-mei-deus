@@ -901,3 +901,4 @@
 - 2026-12-17 · 210.7 (alias: HA2g) · A telemetry-only push keeps the last review's verdict · 2c0d2958..2c0d2958 (#2012)
 - 2026-12-17 · 210.8 (alias: HA2h) · The plan gate refuses a footgun line settle would refuse · 40c7240d..40c7240d (#2013)
 - 2026-12-17 · 210.5 (alias: HA2e) · The queue prune runs weekly, script only · d79b8939..d79b8939 (#2017)
+- 2026-12-17 · 210.9 (alias: HA2i) · Root suite passes in a depth-1 checkout · 52b7314f..52b7314f (#2016)
