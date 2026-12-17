@@ -11,8 +11,16 @@
 // with only kit-owned entries on the allowlist):
 //   - It sits in an inline code span or a link target, outside a fenced code
 //     block. Fenced blocks are shell transcripts and templates for text the
-//     verb writes; their paths are examples and are never read. A span is
-//     read within one line.
+//     verb writes; their paths are examples and are never read. A fence
+//     closes on its own marker only (a four-backtick fence holding a
+//     three-backtick line stays open; the helper is shared with
+//     check-instruction-chain). A span is read within one line; a span opened
+//     with N backticks closes on the next run of exactly N.
+//   - A `<ref>:<path>` pointer (`6848a79eb^:skills/x.md`, `origin/main:plan/README.md`)
+//     names a path at a git ref. When git resolves the ref, a path missing
+//     there fails; when it cannot (a shallow clone, a placeholder such as
+//     `pr-<n>`), the pointer is reported as skipped and is neither a pass nor
+//     a failure.
 //   - A span is split on whitespace, so `node scripts/x.mjs --flag` yields
 //     `scripts/x.mjs`. A trailing `:12`, `#anchor` or punctuation is dropped.
 //   - It is a file: a slash and a known file extension. A directory is never
@@ -37,6 +45,8 @@
 import { readFileSync, readdirSync, statSync, existsSync } from 'node:fs'
 import { join, dirname, relative, resolve, posix, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
+import { spawnSync } from 'node:child_process'
+import { fenceStep } from './check-instruction-chain.mjs'
 
 export const ALLOWLIST = 'scripts/check-skill-anchors.allow.json'
 
@@ -50,6 +60,25 @@ export const RUNTIME_ROOTS = ['.git']
 // Directories the kit's verbs name that Miserere has none of: a path under one
 // is checked, and fails unless the allowlist holds it.
 export const KIT_ROOTS = ['nexus', 'data']
+
+// Schemes a `scheme:path` word can open with; never a git ref.
+const URL_SCHEMES = new Set(['http', 'https', 'ftp', 'file', 'mailto', 'ssh', 'git', 'data', 'node'])
+
+function git(root, args) {
+    const r = spawnSync('git', ['-C', root, ...args], { encoding: 'utf8', stdio: ['ignore', 'ignore', 'ignore'] })
+    return r.status === 0
+}
+
+// Can git here resolve `ref` to a commit? False for a placeholder, a ref a
+// shallow clone does not hold, or a root that is no repository.
+export function refResolves(root, ref) {
+    if (/[<>]/.test(ref) || ref.startsWith('-')) return false
+    return git(root, ['rev-parse', '--verify', '--quiet', `${ref}^{commit}`])
+}
+
+export function pathAtRef(root, ref, path) {
+    return git(root, ['cat-file', '-e', `${ref}:${path}`])
+}
 
 function exists(p) {
     try { statSync(p); return true } catch { return false }
@@ -84,12 +113,12 @@ export function ignoredBy(gitignore, rel) {
     return false
 }
 
-function listMarkdown(dir, out = []) {
+function listMarkdown(dir, out = [], recurse = true) {
     let names
     try { names = readdirSync(dir, { withFileTypes: true }) } catch { return out }
     for (const e of names.sort((a, b) => a.name.localeCompare(b.name))) {
         const p = join(dir, e.name)
-        if (e.isDirectory()) listMarkdown(p, out)
+        if (e.isDirectory()) { if (recurse) listMarkdown(p, out) }
         else if (e.name.endsWith('.md')) out.push(p)
     }
     return out
@@ -97,6 +126,8 @@ function listMarkdown(dir, out = []) {
 
 export function scannedFiles(root) {
     const files = listMarkdown(join(root, 'skills'))
+    for (const f of listMarkdown(join(root, '.claude', 'skills'))) files.push(f)
+    for (const f of listMarkdown(join(root, '.claude', 'agents'), [], false)) files.push(f)
     let cmds = []
     try { cmds = readdirSync(join(root, '.claude', 'commands')).filter(n => n.endsWith('.md')) } catch { /* none */ }
     for (const n of cmds) files.push(join(root, '.claude', 'commands', n))
@@ -113,12 +144,14 @@ function topLevel(root) {
 export function refsInLine(line, tops) {
     const out = []
     const seen = new Set()
-    const add = (ref, kind) => {
+    const add = (ref, kind, extra) => {
         const key = kind === 'agent' ? 'agent ' + ref : ref
-        if (!seen.has(key)) { seen.add(key); out.push({ ref, kind }) }
+        if (!seen.has(key)) { seen.add(key); out.push({ ref, kind, ...extra }) }
     }
-    for (const m of line.matchAll(/(?<!\\)`([^`\n]+)`/g)) {
-        for (const word of m[1].split(/\s+/)) {
+    for (const m of line.matchAll(/(?<![`\\])(`+)(?!`)(.+?)(?<!`)\1(?!`)/g)) {
+        for (const word of m[2].split(/\s+/)) {
+            const rp = refPointerOf(word, tops)
+            if (rp) { add(`${rp.gitRef}:${rp.gitPath}`, 'gitref', rp); continue }
             const ref = pathOf(word, tops)
             if (ref) add(ref, 'path')
         }
@@ -130,6 +163,17 @@ export function refsInLine(line, tops) {
     for (const m of line.matchAll(/subagent_type: *"([^"]+)"/g)) add(m[1], 'agent')
     for (const m of line.matchAll(/\b[Ss]pawn `([^`\s/]+)`/g)) add(m[1], 'agent')
     return out
+}
+
+// `<ref>:<path>` in one word: a git ref, a colon, then a file path (a slash
+// and a known extension). Returns { gitRef, gitPath } or null.
+export function refPointerOf(word, tops) {
+    const t = word.replace(/^[("'*_]+/, '').replace(/[)"'*_,;.!?]+$/, '')
+    const m = /^(\w[\w.\/^~<>@{}-]*):(\w[^:\s]*)$/.exec(t)
+    if (!m || URL_SCHEMES.has(m[1].toLowerCase())) return null
+    const gitPath = pathOf(m[2], tops, true)
+    if (!gitPath || gitPath.startsWith('.')) return null
+    return { gitRef: m[1], gitPath }
 }
 
 export function pathOf(word, tops, link = false) {
@@ -155,13 +199,9 @@ export function scanText(text, tops) {
     const hits = []
     let fence = null
     text.split(/\r?\n/).forEach((line, i) => {
-        const f = /^\s*(`{3,}|~{3,})/.exec(line)
-        if (f) {
-            if (!fence) fence = f[1][0]
-            else if (f[1][0] === fence) fence = null
-            return
-        }
-        if (fence) return
+        const step = fenceStep(line, fence, Infinity)
+        fence = step.fence
+        if (step.marker || fence) return
         for (const r of refsInLine(line, tops)) hits.push({ ...r, line: i + 1 })
     })
     return hits
@@ -192,7 +232,18 @@ export function normalizeFrom(fromFile, ref) {
 }
 
 export function run(root) {
+    return check(root).failures
+}
+
+// Failures plus the ref pointers that could not be checked (a skip is neither).
+export function check(root) {
     const { entries, failures } = loadAllowlist(root)
+    const skips = []
+    const resolved = new Map()
+    const resolves = ref => {
+        if (!resolved.has(ref)) resolved.set(ref, refResolves(root, ref))
+        return resolved.get(ref)
+    }
     const tops = topLevel(root)
     let gitignore = ''
     try { gitignore = readFileSync(join(root, '.gitignore'), 'utf8') } catch { /* none */ }
@@ -201,6 +252,16 @@ export function run(root) {
         let text
         try { text = readFileSync(join(root, rel), 'utf8') } catch { continue }
         for (const h of scanText(text, tops)) {
+            if (h.kind === 'gitref') {
+                if (!resolves(h.gitRef)) {
+                    if (entries.has(h.ref)) used.add(h.ref)
+                    skips.push(`${rel}:${h.line}: ${h.ref}: ref ${h.gitRef} does not resolve here, not checked`)
+                } else if (!pathAtRef(root, h.gitRef, h.gitPath)) {
+                    if (entries.has(h.ref)) { used.add(h.ref); continue }
+                    failures.push(`${rel}:${h.line}: names ${h.gitPath} at ${h.gitRef}, which has no such path (fix the pointer, or allowlist ${h.ref} in ${ALLOWLIST} with a reason)`)
+                }
+                continue
+            }
             const ok = h.kind === 'agent'
                 ? existsSync(join(root, '.claude', 'agents', `${h.ref}.md`))
                 : resolveRepoPath(root, rel, h.ref, { link: h.kind === 'link' })
@@ -214,7 +275,7 @@ export function run(root) {
     for (const ref of entries.keys()) {
         if (!used.has(ref)) failures.push(`${ALLOWLIST}: entry "${ref}" matches no dead path in the scanned files (stale: remove it)`)
     }
-    return failures
+    return { failures, skips }
 }
 
 export function parseRoot(argv, fallback) {
@@ -234,11 +295,15 @@ if (process.argv[1] === fileURLToPath(import.meta.url)) {
         console.error(`check-skill-anchors: ${parsed.error}\nusage: node scripts/check-skill-anchors.mjs [--root <dir>]`)
         process.exit(2)
     }
-    const failures = run(parsed.root)
+    const { failures, skips } = check(parsed.root)
     if (failures.length) {
         console.error('check-skill-anchors: a verb names a path that is not there:')
         for (const f of failures) console.error(`  ${f}`)
         process.exit(1)
     }
-    console.log(`check-skill-anchors: ${scannedFiles(parsed.root).length} verb files, every named path resolves or is allowlisted`)
+    console.log(`check-skill-anchors: ${scannedFiles(parsed.root).length} files scanned, every named path resolves or is allowlisted`)
+    if (skips.length) {
+        console.log(`check-skill-anchors: ${skips.length} ref pointer(s) skipped, not checked (the ref does not resolve here):`)
+        for (const k of skips) console.log(`  skip: ${k}`)
+    }
 }
