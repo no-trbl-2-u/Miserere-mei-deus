@@ -61,7 +61,6 @@
 - **A10** `scripts/check-skill-anchors.mjs` runs in the root `npm test` and fails on a backticked or linked repo path in `skills/` or `.claude/commands/` that does not exist and is not on the allowlist. Each allowlist entry carries a reason; its test plants a dead path and sees it fail.
 - **A11** `skills/march.lanes.md`, `plan/bearings.md` and `skills/review.md` name no `plan/phases/`, `skills/plan-a-phase.md` or `plan/steps/01_build_plan.md` as a file to read; where the history matters the line names the git ref. The lint is green with nothing on the allowlist but kit-owned entries.
 - **A12** The command files of `design`, `moderate`, `ship-asset`, `ship-migration` (and `ship-data` unless T rules no) carry `disable-model-invocation: true`. A test lists them, checks each still has its `skills/<verb>.md`, and fails when a hidden verb is dispatched by a workflow or by `skills/march.md`. `docs/nexus-deviations.md` § Carried has the row.
-- **A13** In `.claude/hooks/telemetry.test.mjs`: a plain prompt that reads `skills/next.md` writes `skill-file-read` and no `verb-read`; a `/march` tick that reads `skills/critique.md` writes one `verb-read`; the same verb read in three plain prompts of one session writes one `skill-file-read`. `CLAUDE.md`'s telemetry paragraph names the new row.
 - **A14** A first read of `AGENTS.md` in a session writes one `memory-read` row naming it and a second writes none; a read of another docs file writes none. The matchers in `.claude/settings.json` hold neither `SlashCommand` nor `MultiEdit` and still hold `Task`; the hook tests pass.
 - **A15** `scripts/probe/grade.test.mjs` runs in the root `npm test` on canned shards: a "let's add..." sentence passes only with a `/plot` or `/messy` offer or run; a pasted `BALLOT:` passes only when a question comes before any ledger write; a balance question passes only with a read of `docs/reports/measured/latest.md`. `npm run probe` runs the live sessions and is named in no workflow and no `skills/` file.
 
@@ -79,7 +78,7 @@
 
 ## Chunks
 
-Measure: 14 open · 1 closed · next A16
+Measure: 13 open · 2 closed · next A16
 
 - [ ] **209.1** One answer on measured truth, held by a lint · M · closes A1, A2 · needs — · alias: HA1a
   - `plan/bearings.md` (the "No governing objective function" bullet), `AGENTS.md` (the Measured baselines row of the Truth sources table), `docs/game-model.md` and `docs/card-spec.md` (one line each; check each against `docs/reports/measured/latest.md` before rewriting), new `scripts/check-instruction-chain.mjs` and its test, the root `package.json` test list. The wording of the message in `.claude/hooks/guard.mjs` that names a "Measured truth" section only if it no longer points at a section that holds the rule.
@@ -108,13 +107,10 @@ Measure: 14 open · 1 closed · next A16
 - [ ] **209.9** The verbs that never run are hidden from the model · S · closes A12 · needs — · alias: HA1i
   - `.claude/commands/design.md`, `moderate.md`, `ship-asset.md`, `ship-migration.md` (and `ship-data.md` per call #5): one frontmatter line each. A test beside `scripts/loop-pr.test.mjs`'s shim checks. `docs/nexus-deviations.md` § Carried (frontmatter has no local marker). `skills/*.md` bodies unchanged.
   - Measure: a fresh session's skill list names none of the hidden verbs; `/design` typed by hand still loads `skills/design.md`.
-- [ ] **209.10** `verb-read` is written only for a dispatch · S · closes A13 · needs — · alias: HA1j
-  - `.claude/hooks/telemetry.mjs` (the tick remembers the slash prompt that opened it; `skill-file-read` for the rest, deduped per session), `.claude/hooks/telemetry.test.mjs`, the header of the hook, `CLAUDE.md`'s telemetry paragraph. Rows already in `telemetry/` are never edited.
-  - Measure: `node .claude/hooks/telemetry.test.mjs` passes with the three new cases, each red at the merge base.
-- [ ] **209.11** Memory loads leave a row, and the dead matcher names go · S · closes A14 · needs 209.10 · alias: HA1k
+- [ ] **209.11** Memory loads leave a row, and the dead matcher names go · S · closes A14 · needs — · alias: HA1k
   - `.claude/hooks/telemetry.mjs` and its test (`memory-read`), `.claude/settings.json` (drop `SlashCommand` and `MultiEdit`, keep `Task`), `scripts/telemetry-view.mjs` only if it filters by event name, `CLAUDE.md`'s telemetry paragraph.
   - Measure: the hook tests pass; `grep -c "SlashCommand\|MultiEdit" .claude/settings.json` prints 0; a session that reads `AGENTS.md` twice shows one `memory-read` row in its shard.
-- [ ] **209.12** Routing probes: ten sentences, a grader, a hand-run runner · M · closes A15 · needs 209.10 · alias: HA1l
+- [ ] **209.12** Routing probes: ten sentences, a grader, a hand-run runner · M · closes A15 · needs — · alias: HA1l
   - New `scripts/probe/routes.json`, `scripts/probe/run.mjs`, `scripts/probe/grade.mjs` and `scripts/probe/grade.test.mjs`, the root test list (the grader's test only), an `npm run probe` script. `scripts/loop-pr.test.mjs` gains a check that no workflow and no `skills/` file names `npm run probe`.
   - Skipped if T answers call #4 "skip": the close then says so and A15 leaves with it.
   - Measure: `node --test scripts/probe/grade.test.mjs` passes on the canned shards; one hand run of `npm run probe` prints a pass or fail per sentence.

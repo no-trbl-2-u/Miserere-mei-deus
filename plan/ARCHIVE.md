@@ -882,3 +882,4 @@
 - 2026-12-17 · 99.25 · Root npm test fails on a fenced git show ref:path with no MSYS guard · a100755b..a100755b (#1987)
 - 2026-12-17 · 99.28 · Root npm test fails when a browser walk names a testid the app lost · 676a0cd7..676a0cd7 (#1991)
 - 2026-12-17 · 209.5 (alias: HA1e) · Heartbeat opens an issue when a workflow is red three runs running · dae8eed8..dae8eed8 (#1994)
+- 2026-12-17 · 209.10 (alias: HA1j) · verb-read now means a dispatch; other reads log skill-file-read · 9a0fc889..9a0fc889 (#1993)
