@@ -45,6 +45,20 @@
 
 ## Pending
 
+### [ ] [tests] `telemetry.test.mjs:411`: "a memory read starts no tick" uses a plain prompt, which never opens a tick, so it passes without… (PR #1998 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1998 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1998#issuecomment-7812886055). `.claude/hooks/telemetry.test.mjs:411`: [tests] "a memory read starts no tick" uses a plain prompt, which never opens a tick, so it passes without the change.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `telemetry.test.mjs:395`: The negative-path memory-read test passes on the parent and has no positive control in the same… (PR #1998 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1998 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1998#issuecomment-7812886055). `.claude/hooks/telemetry.test.mjs:395`: [tests] The negative-path memory-read test passes on the parent and has no positive control in the same test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [debt] `plan-prune.mjs:66`: AUDIT age is 45 days, but `iterate` runs `state.mjs compact --write` every tick, which deletes Done… (PR #1997 review, 2026-12-17)
 - category: debt
 - impact: 5
