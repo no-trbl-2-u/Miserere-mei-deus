@@ -905,3 +905,4 @@
 - 2026-12-17 · 210.12 (alias: HA2l) · Instruction-chain lint covers five files, plain stale lines, wrapped pointers · 4adf8bb6..4adf8bb6 (#2019)
 - 2026-12-17 · 210.15 (alias: HA2o) · T's ballot answer in the card spec is verbatim again · b9c0fe4c..b9c0fe4c (#2020)
 - 2026-12-17 · 210.11 (alias: HA2k) · attributionIn anchors both patterns; harness footer is not flagged · 955443dd..955443dd (#2018)
+- 2026-12-17 · 210.13 (alias: HA2m) · Guard names a live script; write matchers include NotebookEdit · 037f1d14..037f1d14 (#2022)

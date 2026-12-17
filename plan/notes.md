@@ -230,3 +230,7 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - Default taken: T's pilot-gate answer "Test only, no rule text" changed the chunk, so `AGENTS.md` is untouched; the Design bullet, A15 and Open question 4 are corrected below.
 - Default taken: the chunk line and its sub-bullet in the spec's Chunks list still say "Rule 2 names the harness footer" and "One line under `AGENTS.md` rule 2"; settle takes them out with the close, so no `## Edit` of them.
 - Default taken: `Co-Authored-By` anchors as `^\s*Co-Authored-By:` and "Generated with" as `^[^\w\n]*Generated with\b`, so the emoji-led harness line is still caught (it is also an emoji hit).
+
+- Built inline by the pilot worker.
+- Default taken: the guard's `pre-write` and `post-write` now read `notebook_path` when `file_path` is absent, so the NotebookEdit matcher is not a no-op.
+- Default taken: the npm-script check scans the whole guard source (messages, comments, self-test fixtures), against the root and workspace `package.json` scripts.

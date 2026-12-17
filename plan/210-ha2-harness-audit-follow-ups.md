@@ -93,8 +93,6 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 - **A9** `skills/consolidate.md` no longer says a Done row is deleted or that a ticked row under `## Pending` stays; it says a ticked row moves once old enough, an open row and a row with no readable date never move, and nothing is deleted by hand.
 - **A10** `skills/march.lanes.md` says a pending close keeps its defaults under `## Notes`; `docs/nexus-deviations.md` has a Carried row for the prune block and marks the two older `CLAUDE.md | MERGE` rows superseded.
 - **A14** `verify-root` is triggered by a change to any of the four package instruction files, and `verify-mobile` runs `scripts/check-walk-testids.mjs`.
-- **A18** `.claude/hooks/guard.mjs` names `npm run measured:truth`, and a test fails when a guard message names an `npm run` script no `package.json` defines.
-- **A19** The guard's write matchers in `.claude/settings.json` name `NotebookEdit`, pinned by a test.
 - **A20** `scripts/check-skill-anchors.mjs` fails on a `<ref>:<path>` pointer whose path does not exist at a ref git resolves, and reports a skip, not a pass, when the ref cannot be resolved.
 - **A21** A dead path inside a four-backtick fence that holds an inner three-backtick line is not read; a dead path after the outer fence closes is.
 - **A22** The lint scans `.claude/skills/**` and `.claude/agents/*.md` and is green on `main`.
@@ -120,7 +118,7 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 
 ## Chunks
 
-Measure: 22 open · 9 closed · next A32
+Measure: 20 open · 11 closed · next A32
 
 - [ ] **210.2** The root test list leaves the one long line · M · closes A2 · needs — · alias: HA2b
   - Batch 3, built first of it: the root `package.json` `test` script and `scripts/every-test-runs.test.mjs`. Read how that test finds the list before choosing a list file or globs; the eight `node scripts/…` guards before `node --test` keep running first.
@@ -137,9 +135,6 @@ Measure: 22 open · 9 closed · next A32
 - [ ] **210.10** Root lints run when the files they read change · S · closes A14 · needs — · alias: HA2j
   - Batch 2. `.github/workflows/verify-root.yml` (four files, not `axiomancer-*/**`), `.github/workflows/verify-mobile.yml` (one step). Ticks the AUDIT row `check-walk-testids.mjs:1`.
   - Measure: `node scripts/pr-gate.mjs` reports `verify-root` for a change to `axiomancer-mechanics/CLAUDE.md` alone.
-- [ ] **210.13** The guard hook names a live command and its write matchers are pinned · S · closes A18, A19 · needs — · alias: HA2m
-  - Batch 3. `.claude/hooks/guard.mjs` and its test, `.claude/settings.json`. Ticks the AUDIT row `guard.mjs:639`.
-  - Measure: renaming the script in a fixture `package.json` fails the new test.
 - [ ] **210.14** The skill-path lint reads ref pointers, nested fences and the design skills · M · closes A20, A21, A22 · needs — · alias: HA2n
   - Batch 3. `scripts/check-skill-anchors.mjs`, its test and its allowlist; share the fence helper `hasImport` in `scripts/check-instruction-chain.mjs` already has.
   - Measure: the lint reports 81 files scanned and is green on `main`.
