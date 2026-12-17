@@ -6,7 +6,7 @@ import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
-import { INSTRUCTION_FILES, MUST_NAME_REPORT, POINTER_FILES, REPORT, STALE, findStale, parseRoot, run } from './check-instruction-chain.mjs'
+import { AGENTS_BUDGET, IMPORT_LINE, INSTRUCTION_FILES, MUST_NAME_REPORT, POINTER_FILES, REPORT, STALE, findStale, hasImport, parseRoot, run } from './check-instruction-chain.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SCRIPT = join(ROOT, 'scripts', 'check-instruction-chain.mjs')
@@ -146,4 +146,52 @@ test('findStale reports the line a wrapped match starts on', () => {
     const hits = findStale('one\ntwo\nthere is no measured\nbaseline here\n')
     assert.equal(hits.length, 1)
     assert.equal(hits[0].line, 3)
+})
+
+test('CLAUDE.md without the @AGENTS.md line fails; the line in a fence or a code span does not count', () => {
+    const dir = copyTree()
+    try {
+        const p = join(dir, 'CLAUDE.md')
+        const text = readFileSync(p, 'utf8')
+        assert.ok(text.split('\n').includes(IMPORT_LINE))
+        writeFileSync(p, text.split('\n').filter(l => l !== IMPORT_LINE).join('\n'))
+        const failures = run(dir)
+        assert.equal(failures.length, 1, failures.join('; '))
+        assert.match(failures[0], /^CLAUDE\.md: has no @AGENTS\.md line of its own/)
+        writeFileSync(p, text.replace(IMPORT_LINE, '`@AGENTS.md`'))
+        assert.equal(run(dir).length, 1)
+        writeFileSync(p, text.replace(IMPORT_LINE, 'see @AGENTS.md here'))
+        assert.equal(run(dir).length, 1)
+        writeFileSync(p, text.replace(IMPORT_LINE, '```\n@AGENTS.md\n```'))
+        assert.equal(run(dir).length, 1)
+    } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('hasImport: a line of its own outside a fence, CRLF included', () => {
+    assert.equal(hasImport('a\n\n@AGENTS.md\n\nb'), true)
+    assert.equal(hasImport('a\r\n@AGENTS.md\r\nb'), true)
+    assert.equal(hasImport('~~~\n@AGENTS.md\n~~~\n'), false)
+    assert.equal(hasImport('```\n@AGENTS.md\n```\n@AGENTS.md\n'), true)
+    assert.equal(hasImport('@AGENTS.md.bak\n'), false)
+    assert.equal(hasImport(' @AGENTS.md\n'), false)
+    assert.equal(hasImport('```\n~~~\n@AGENTS.md\n```\n'), false, 'a ~~~ line does not close a ``` fence')
+    assert.equal(hasImport('````\n```\n@AGENTS.md\n````\n'), false, 'a shorter closer does not close')
+    assert.equal(hasImport('```\n```js\n@AGENTS.md\n```\n'), false, 'a closer has no info string')
+    assert.equal(hasImport('```\nx\n@AGENTS.md\n'), false, 'an unclosed fence runs to the end')
+    assert.equal(hasImport('````\nx\n`````\n@AGENTS.md\n'), true, 'a longer closer closes')
+})
+
+test('AGENTS.md at the budget passes, one byte over fails naming file, size and budget', () => {
+    const dir = copyTree()
+    try {
+        const p = join(dir, 'AGENTS.md')
+        const text = readFileSync(p, 'utf8')
+        const pad = n => text + '\n' + 'x'.repeat(n - Buffer.byteLength(text) - 1)
+        writeFileSync(p, pad(AGENTS_BUDGET))
+        assert.deepEqual(run(dir), [])
+        writeFileSync(p, pad(AGENTS_BUDGET + 1))
+        const failures = run(dir)
+        assert.equal(failures.length, 1, failures.join('; '))
+        assert.match(failures[0], new RegExp(`^AGENTS\\.md: ${AGENTS_BUDGET + 1} bytes, over its budget of ${AGENTS_BUDGET}`))
+    } finally { rmSync(dir, { recursive: true, force: true }) }
 })
