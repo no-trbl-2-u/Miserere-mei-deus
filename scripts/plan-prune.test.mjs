@@ -137,7 +137,7 @@ test('the defaults are the ones spec 209 names', () => {
   assert.deepEqual(AGES, { audit: 45, banner: 45, candidates: 90 })
   assert.equal(NOTES_CAP, 150)
   assert.equal(BUDGETS['plan/AUDIT.md'], 1200)
-  assert.equal(BUDGETS['plan/CRITIQUE.md'], 500)
+  assert.equal(BUDGETS['plan/CRITIQUE.md'], 700)
   assert.ok(MIN_AGE > 0)
 })
 

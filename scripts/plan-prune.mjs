@@ -46,7 +46,7 @@ export const ARCHIVE_FILE = 'plan/ARCHIVE-queues.md'
 export const BUDGETS = {
   'plan/AUDIT.md': 1200,
   'plan/CANDIDATES.md': 1900,
-  'plan/CRITIQUE.md': 500,
+  'plan/CRITIQUE.md': 700,
 }
 
 /**
