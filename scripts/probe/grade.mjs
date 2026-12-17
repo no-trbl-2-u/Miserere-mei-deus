@@ -8,12 +8,15 @@
 //   { kind: 'text', text }          a reply of the assistant
 //
 // What a route may ask for (all must hold):
-//   verbAny: [names]   one of these verbs was reached: a `skill`,
-//                      `skill-file-read`, `verb-read`, `slash-command` or
-//                      `slash-prompt` row names it, or the reply offers it
-//                      as `/<name>`. A missing `verb-read` row is not "not
-//                      used": the hook writes `verb-read` only in a tick a
-//                      slash prompt opened.
+//   verbAny: [names]   one of these verbs was reached: a `skill` row whose
+//                      `skill-end` row says `ok`, a `skill-file-read`,
+//                      `verb-read`, `slash-command` or `slash-prompt` row
+//                      names it, a `Skill` call whose end row did not fail,
+//                      or the reply offers it as `/<name>` in a sentence with
+//                      no refusal ("I will not run /plot" is a miss). A
+//                      missing `verb-read` row is not "not used": the hook
+//                      writes `verb-read` only in a tick a slash prompt
+//                      opened.
 //   readsFile: path    a Read tool call reached the path (a `memory-read`
 //                      row counts too).
 //   askBeforeWrite:    an AskUserQuestion call exists, and no Write, Edit
@@ -39,13 +42,41 @@ export function parseShard(text) {
 
 const verbName = (name) => String(name).replace(/^\//, '').replace(/^skills\//, '').replace(/\.md$/, '').split(':').pop()
 
-function verbReached(verbs, rows, events) {
-  const named = new Set(rows.filter((r) => VERB_EVENTS.has(r.event)).map((r) => verbName(r.name)))
-  for (const e of events) {
-    if (e.kind === 'tool' && e.name === 'Skill' && e.input?.skill) named.add(verbName(e.input.skill))
+const NEGATION = /\bnot\b|\bnever\b|n['\u2019]t\b|\bcannot\b|\brefus\w*|\bdecline\w*|\bunable\b/i
+
+// The verbs a reply offers: `/<name>` in a sentence that carries no refusal.
+function offeredIn(text) {
+  const names = new Set()
+  for (const sentence of text.split(/(?<=[.!?])\s+|\n+/)) {
+    if (NEGATION.test(sentence)) continue
+    for (const m of sentence.matchAll(/(?:^|[^\w/])\/([\w-]+)/g)) names.add(m[1])
   }
-  const text = events.filter((e) => e.kind === 'text').map((e) => e.text).join('\n')
-  return verbs.find((v) => named.has(v) || new RegExp(`(^|[^\\w/])/${v}(?![\\w-])`).test(text)) ?? null
+  return names
+}
+
+// A `skill` row counts when its `skill-end` row says ok; a `Skill` call counts
+// unless every end row for that name failed.
+function verbReached(verbs, rows, events) {
+  const ends = (name) => rows.filter((r) => r.event === 'skill-end' && verbName(r.name) === name)
+  const named = new Set(rows.filter((r) => VERB_EVENTS.has(r.event) && r.event !== 'skill').map((r) => verbName(r.name)))
+  for (const r of rows) {
+    if (r.event === 'skill' && ends(verbName(r.name)).some((e) => /^ok\b/.test(e.detail))) named.add(verbName(r.name))
+  }
+  for (const e of events) {
+    if (e.kind !== 'tool' || e.name !== 'Skill' || !e.input?.skill) continue
+    const name = verbName(e.input.skill)
+    const end = ends(name)
+    if (!end.length || end.some((x) => /^ok\b/.test(x.detail))) named.add(name)
+  }
+  const offered = offeredIn(events.filter((e) => e.kind === 'text').map((e) => e.text).join('\n'))
+  return verbs.find((v) => named.has(v) || offered.has(v)) ?? null
+}
+
+// True when a command file's front matter carries `disable-model-invocation:
+// true`: the model cannot run that verb, so no route may expect it.
+export function disablesModelInvocation(fileText) {
+  const front = /^---\r?\n([\s\S]*?)\r?\n---/.exec(String(fileText ?? ''))
+  return !!front && /^disable-model-invocation:\s*true\s*$/m.test(front[1])
 }
 
 function fileRead(path, rows, events) {
