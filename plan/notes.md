@@ -263,3 +263,12 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 
 - Defaults taken (no T in the loop): the test scans plan/NNN-*.md specs for backticked repo paths that do not exist, skipping lines that say the file is to be made, globs and plan/pending/. 15 hits in open specs (retired phase files, scripts a spec plans to build) are allowlisted with a reason each; none edited. Shown failing with a nonexistent docs path added to spec 99.
 - The full root gate was not run in the worktree (no node_modules); the new test, plan-check and check-lessons pass locally, CI runs the rest.
+
+- Built inline by the pilot worker.
+- Took: the one pass is `node scripts/plan-prune.mjs --one-pass`. It reads `plan/CANDIDATES.md` alone, moves every Rejected and Considered item whatever its age, and writes the day of the pass (2026-12-17) as the date of the 86 items that name none. It was run once on this tree; a `restore` of that run's entries on a copy of the result gives the file as it was, byte for byte.
+- Took: the dated-item rule sits in `lintQueue` for the candidates kind (`undatedFinished` in `scripts/check-plan-queues.mjs`) and uses `blockDate` from `scripts/plan-prune.mjs`, so the lint and the prune agree on what a readable date is.
+- Took: the row "Root `npm test` names a missing install" is in both lists of the spec (an eleven row, built as 99.27, and a pair with "A fresh worktree cannot run the verify gate"). It became a Promoted bullet naming 99.27, and its text is also folded into the fresh-worktree row under a `folded in` line that says it is built, so the pair is one row holding both rows' lines.
+- Took: a folded row's lines go under the kept row as one indented `- folded in:` item, so the lint's fixed-field rule (`proposed`, `source signals`, ...) still sees each field once.
+- Took: the four odd-shaped Pending rows (spec Open question 7) stay as they are.
+- Took: the pairs "PR labels follow from the diff" (keeps its place, gains "Label preflight for gh pr create") and "Remove, don't tick" (keeps its text and its hold, gains "Shard the AUDIT and CRITIQUE queues").
+- `scripts/check-plan-queues.mjs` is in `PIPELINE_PATHS`: T or the orchestrator merges this PR by hand.
