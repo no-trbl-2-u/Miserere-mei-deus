@@ -254,3 +254,12 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - Built inline by the pilot worker.
 - Took: the two AUDIT rows ticked are `consolidate.md:59` and `plan-prune.test.mjs:157` (the two PR #1997 review rows on the Pending wording); the other two #1997 rows belong to chunk 210.4.
 - Took: the three kit lines outside the local block (step 2's opening, hard rule 4, the quick reference) are edited in place and recorded in a new Carried row of `docs/nexus-deviations.md`, not wrapped in markers.
+
+- Built inline by the pilot worker (owner pilot:c6e755bf), no nested builder.
+- Default taken: a `<ref>:<path>` pointer with a ref git cannot resolve (shallow clone, placeholder such as `pr-<n>`) is printed as a `skip:` line and exits 0; a resolvable ref with a missing path fails.
+- Default taken: one shared `fenceStep` helper lives in `scripts/check-instruction-chain.mjs` (`hasImport` uses it); the anchors lint passes indent `Infinity` to keep reading fences at any list depth, `hasImport` keeps its 0 to 3 space rule.
+- Default taken: an allowlist entry for a ref pointer is keyed `<ref>:<path>` as written, and counts as used even when the ref is skipped, so a shallow CI clone never reports it stale.
+- The new scan of `.claude/skills/**` and `.claude/agents/*.md` found no dead path: no allowlist entry was added; 81 files scanned.
+
+- Defaults taken (no T in the loop): the test scans plan/NNN-*.md specs for backticked repo paths that do not exist, skipping lines that say the file is to be made, globs and plan/pending/. 15 hits in open specs (retired phase files, scripts a spec plans to build) are allowlisted with a reason each; none edited. Shown failing with a nonexistent docs path added to spec 99.
+- The full root gate was not run in the worktree (no node_modules); the new test, plan-check and check-lessons pass locally, CI runs the rest.

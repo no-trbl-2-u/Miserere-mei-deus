@@ -88,9 +88,6 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 - **A4** The eleven Pending rows named in Why are Promoted bullets that name their chunk; each of the three pairs is one row holding both rows' distinct lines.
 - **A5** `plan/CANDIDATES.md` is under 1700 lines, `BUDGETS` holds 1900 for it, and `scripts/check-plan-queues.mjs` fails a Rejected or Considered item with no readable date.
 - **A14** `verify-root` is triggered by a change to any of the four package instruction files, and `verify-mobile` runs `scripts/check-walk-testids.mjs`.
-- **A20** `scripts/check-skill-anchors.mjs` fails on a `<ref>:<path>` pointer whose path does not exist at a ref git resolves, and reports a skip, not a pass, when the ref cannot be resolved.
-- **A21** A dead path inside a four-backtick fence that holds an inner three-backtick line is not read; a dead path after the outer fence closes is.
-- **A22** The lint scans `.claude/skills/**` and `.claude/agents/*.md` and is green on `main`.
 - **A24** `eventsOf` and `shardOf` have tests on a stream-json fixture and a temp directory, and a test fails when `scripts/probe/run.mjs` starts `claude` with an argument list not built by `probeArgs`.
 - **A25** `NAMES_PROBE` matches `npm run-script probe` and `node scripts/probe/run.mjs`, and does not match `npm run probe-only`.
 - **A26** The grader fails a route on the text "I will not run /plot" and on a `Skill` call whose end row failed, and passes on "Want to use /plot to turn this into a phase?".
@@ -111,7 +108,7 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 
 ## Chunks
 
-Measure: 13 open · 18 closed · next A32
+Measure: 10 open · 21 closed · next A32
 
 - [ ] **210.3** CANDIDATES loses its finished and doubled rows, and its budget returns to 1900 · M · closes A3, A4, A5 · needs — · alias: HA2c
   - Batch 1. The one-pass flag in `scripts/plan-prune.mjs` and its test; `plan/CANDIDATES.md` and `plan/ARCHIVE-queues.md`; the dated-item rule in `scripts/check-plan-queues.mjs` and its test; `BUDGETS` back to 1900. The eleven rows and three pairs are listed in Why; match each by its title, not a line number.
@@ -119,9 +116,6 @@ Measure: 13 open · 18 closed · next A32
 - [ ] **210.10** Root lints run when the files they read change · S · closes A14 · needs — · alias: HA2j
   - Batch 2. `.github/workflows/verify-root.yml` (four files, not `axiomancer-*/**`), `.github/workflows/verify-mobile.yml` (one step). Ticks the AUDIT row `check-walk-testids.mjs:1`.
   - Measure: `node scripts/pr-gate.mjs` reports `verify-root` for a change to `axiomancer-mechanics/CLAUDE.md` alone.
-- [ ] **210.14** The skill-path lint reads ref pointers, nested fences and the design skills · M · closes A20, A21, A22 · needs — · alias: HA2n
-  - Batch 3. `scripts/check-skill-anchors.mjs`, its test and its allowlist; share the fence helper `hasImport` in `scripts/check-instruction-chain.mjs` already has.
-  - Measure: the lint reports 81 files scanned and is green on `main`.
 - [ ] **210.16** The probe runner's glue is tested and pinned to its tool limits · S · closes A24, A25 · needs — · alias: HA2p
   - Batch 4. New `scripts/probe/glue.mjs` and its test, `scripts/probe/run.mjs`, `NAMES_PROBE` in `scripts/loop-pr.test.mjs`. Ticks the AUDIT row `grade.test.mjs:1`. Never run the probe itself in the build.
   - Measure: swapping `probeArgs(…)` for a literal array in a fixture copy fails the test.

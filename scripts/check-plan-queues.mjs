@@ -19,7 +19,10 @@
 //     line or a section heading and followed at once by a `- ` bullet, and
 //     no fixed field of the file's row schema appears twice in one row;
 //   - no row repeats (the same header twice; the same phase id twice);
-//   - no run of blank lines is longer than the file's norm.
+//   - no run of blank lines is longer than the file's norm;
+//   - an item under CANDIDATES' `## Rejected` or `## Considered` names a date
+//     the prune can read (`blockDate` in plan-prune.mjs), or it would sit there
+//     for good (spec 210, chunk 210.3).
 // Run by the root `npm test` (scripts/check-plan-queues.test.mjs), so
 // verify-gate fails a push that splits a row.
 //
@@ -28,6 +31,8 @@
 import fs from 'node:fs'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
+
+import { blockDate } from './plan-prune.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
@@ -119,7 +124,7 @@ function blankRuns(lines, max, from = 0, to = lines.length) {
  * @param {keyof typeof QUEUES} kind
  * @returns {{ findings: string[], rows: number }}
  */
-export function lintQueue(text, kind) {
+export function lintQueue(text, kind, { today = new Date().toISOString().slice(0, 10) } = {}) {
   const q = QUEUES[kind]
   const lines = text.split('\n')
   const findings = []
@@ -160,7 +165,34 @@ export function lintQueue(text, kind) {
     else seen.set(line, n)
   })
   findings.push(...blankRuns(lines, q.maxBlank))
+  if (kind === 'candidates') findings.push(...undatedFinished(lines, today))
   return { findings, rows }
+}
+
+/**
+ * The items under `## Rejected` and `## Considered` that name no date the
+ * prune can read (none, or one after today). Such an item never moves. Pure.
+ * @param {string[]} lines
+ * @param {string} today
+ */
+function undatedFinished(lines, today) {
+  const findings = []
+  let section = ''
+  let fence = false
+  for (let i = 0; i < lines.length; i++) {
+    const line = lines[i]
+    if (/^\s*(```|~~~)/.test(line)) fence = !fence
+    if (fence) continue
+    if (/^## /.test(line)) section = line
+    if (!/^## (Rejected|Considered)\b/.test(section) || !/^- /.test(line)) continue
+    let j = i + 1
+    while (j < lines.length && /^[ \t]+\S/.test(lines[j])) j++
+    if (blockDate(lines.slice(i, j).join('\n') + '\n', today) === null) {
+      findings.push(`line ${i + 1}: an item under '${section.replace(/^## /, '')}' names no date the prune can read (add one, like 2026-12-17)`)
+    }
+    i = j - 1
+  }
+  return findings
 }
 
 /**
