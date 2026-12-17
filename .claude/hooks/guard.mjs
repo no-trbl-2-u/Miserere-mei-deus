@@ -635,7 +635,7 @@ const WRITE_BLOCKS = [
     test: (rel) => /\bdocs\/reports\/baselines\/[^/]+\.json$/.test(rel),
     message:
       'guard: baseline files are MEASURED truth — hand-editing one forges ' +
-      'a measurement (see AGENTS.md → "Measured truth"). Re-measure via ' +
+      'a measurement (see docs/truth-sources.md → "Measured truth"). Re-measure via ' +
       'npm run baseline:regen instead.',
   },
 ]

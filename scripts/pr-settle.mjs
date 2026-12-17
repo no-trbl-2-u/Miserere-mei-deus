@@ -23,7 +23,9 @@
 // why: the pending files stay, and every reader still counts their closes as closed. A settle
 // that lands but skips a file, or holds back the one that would empty a spec (settle's exit 1),
 // leaves that file pending and the rest settled. Either is a failure someone has to see:
-// settleFailure names it, and `pr-resolve.yml`'s scan goes red on it.
+// settleFailure names it, and `pr-resolve.yml`'s scan goes red on it. reportSettle also names the
+// pending files in the step's `settle_stuck` output, and the workflow opens one issue for them
+// (spec 209 A8), so a settle that stays stuck for days is seen.
 //
 //   node scripts/pr-settle.mjs [--dry-run [--ref <rev>]]
 //     exit 0 settled or nothing to do, 1 refused or a file left pending, 3 push lost 3x,
@@ -149,7 +151,10 @@ export function settleMessage(ids) {
  * on `settled` HEAD holds the settle commit, ready to push.
  *
  * @param {string} wt  @param {{ lint?: (root: string) => string[], log?: (s: string) => void }} [deps]
- * @returns {{ state: 'nothing' | 'settled' | 'refused', ids?: string[], left?: string[], held?: string[], reason?: string }}
+ * A refusal by settle itself (a hand, nothing settled, the lints made red) carries `stuck`: the
+ * pending files that stay on main because of it (`settleStuck`).
+ *
+ * @returns {{ state: 'nothing' | 'settled' | 'refused', ids?: string[], left?: string[], held?: string[], stuck?: string[], reason?: string }}
  */
 export function settleOnce(wt, { lint = planLints, log = console.log } = {}) {
   const files = pendingFiles(wt)
@@ -183,12 +188,13 @@ export function settleOnce(wt, { lint = planLints, log = console.log } = {}) {
   } finally {
     console.log = print
   }
-  if (code === 2) return { state: 'refused', reason: `settle left lines for a hand (exit 2); the pending files stay: ${handLines(said).join('; ')}` }
+  const all = files.map((f) => f.file)
+  if (code === 2) return { state: 'refused', stuck: all, reason: `settle left lines for a hand (exit 2); the pending files stay: ${handLines(said).join('; ')}` }
   if (code !== 0 && code !== 1) return { state: 'refused', reason: `settle exited ${code}` }
   const ids = files.filter((f) => !fs.existsSync(path.join(wt, f.file))).map((f) => idOf.get(f.file))
   const left = files.filter((f) => fs.existsSync(path.join(wt, f.file))).map((f) => f.file)
   const held = heldLines(said)
-  if (!ids.length) return { state: 'refused', reason: `settle settled nothing; these stay pending, each skip named above: ${left.join(', ')}${heldClause(held)}` }
+  if (!ids.length) return { state: 'refused', stuck: left, reason: `settle settled nothing; these stay pending, each skip named above: ${left.join(', ')}${heldClause(held)}` }
   if (fs.existsSync(archiveFile)) {
     const after = fs.readFileSync(archiveFile, 'utf8').replace(/\r\n/g, '\n')
     const seen = new Set(archiveBefore.split('\n'))
@@ -212,7 +218,7 @@ export function settleOnce(wt, { lint = planLints, log = console.log } = {}) {
   }
   const was = new Set(before)
   const worse = lint(wt).filter((f) => !was.has(f))
-  if (worse.length) return { state: 'refused', ids, reason: `the settle turns the plan lints red: ${worse[0].slice(0, 300)}` }
+  if (worse.length) return { state: 'refused', ids, stuck: all, reason: `the settle turns the plan lints red: ${worse[0].slice(0, 300)}` }
   git(['commit', '-q', ...settleMessage(ids)], wt)
   log(`pr-settle: settled ${ids.join(', ')}${prs.size ? ` (PRs ${[...new Set(prs.values())].map((n) => `#${n}`).join(', ')})` : ''}`)
   return { state: 'settled', ids, left, held }
@@ -243,23 +249,52 @@ export function settleFailure(r) {
 }
 
 /**
+ * The pending files a settle will not apply (spec 209 A8): those a refusal by settle itself left
+ * on main, or those a settle that landed skipped or held back. Empty for anything else: nothing
+ * pending, a clean settle, a lost push, a settle that exited with a code of its own.
+ *
+ * @param {{ state: string, left?: string[], stuck?: string[] }} r
+ * @returns {string[]}
+ */
+export function settleStuck(r) {
+  if (r?.state === 'refused') return r.stuck ?? []
+  if (r?.state === 'settled') return r.left ?? []
+  return []
+}
+
+/**
  * Run a settle and report it for a workflow run: an `::error::` annotation on a failure, an
  * error thrown by the settle counting as one. Returns the failure, for the caller's exit code.
  *
- * @param {() => { state: string, ids?: string[], left?: string[], reason?: string }} run
+ * A settle that will not apply (`settleStuck`) is also reported on its own (spec 209 A8): on
+ * Actions, the step outputs `settle_stuck` (the pending files, space-separated) and
+ * `settle_reason` (the failure, one line), and a summary line names the files, so
+ * `pr-resolve.yml` can open one issue for it. Any other failure (an error, a lost push) leaves
+ * both outputs unset. Nothing here changes the failure returned or what settle wrote.
+ *
+ * @param {() => { state: string, ids?: string[], left?: string[], stuck?: string[], reason?: string }} run
  * @param {(s: string) => void} [log]
+ * @param {{ GITHUB_OUTPUT?: string, GITHUB_STEP_SUMMARY?: string }} [env]
  * @returns {string | null}
  */
-export function reportSettle(run, log = console.log) {
+export function reportSettle(run, log = console.log, env = process.env) {
   let failure
+  let stuck = []
   try {
     const r = run()
     if (r.state === 'settled') log(`settle: pushed the settle of ${r.ids.join(', ')}`)
     failure = settleFailure(r)
+    if (failure) stuck = settleStuck(r)
   } catch (err) {
     failure = `settle errored: ${String(err?.message ?? err).split('\n')[0]}`
   }
-  if (failure) log(`::error::pr-settle: ${failure.replace(/\s*\n\s*/g, ' ')}`)
+  if (!failure) return failure
+  const oneLine = failure.replace(/\s*[\r\n]+\s*/g, ' ')
+  log(`::error::pr-settle: ${oneLine}`)
+  if (stuck.length) {
+    if (env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `settle_stuck=${stuck.join(' ')}\nsettle_reason=${oneLine}\n`)
+    if (env.GITHUB_STEP_SUMMARY) fs.appendFileSync(env.GITHUB_STEP_SUMMARY, `**Settle will not apply:** ${stuck.map((f) => `\`${f}\``).join(', ')} stay pending on main. ${oneLine}\n\n`)
+  }
   return failure
 }
 

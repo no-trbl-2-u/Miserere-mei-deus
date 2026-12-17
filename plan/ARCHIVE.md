@@ -889,3 +889,5 @@
 - 2026-12-17 · 99.29 · Root npm test fails on a root call to an app e2e journey · a38284b6..2f5c2097 (#2000)
 - 2026-12-17 · 209.9 (alias: HA1i) · Never-run verbs hidden from the model, files kept · 71960f11..71960f11 (#2001)
 - 2026-12-17 · 209.12 (alias: HA1l) · Ten routing probes, a tested grader, a hand-run runner · 41b33f38..41b33f38 (#2002)
+- 2026-12-17 · 209.1 (alias: HA1a) · Instruction files agree on measured truth; a lint holds it · 802029eb..802029eb (#1995)
+- 2026-12-17 · 209.6 (alias: HA1f) · A settle that will not apply opens its own issue · 8d57169e..8d57169e (#1996)

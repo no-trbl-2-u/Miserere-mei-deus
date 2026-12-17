@@ -50,11 +50,8 @@
 
 ## Acceptance
 
-- **A1** None of `plan/bearings.md`, `AGENTS.md`, `docs/game-model.md` and `docs/card-spec.md` says that no measured baseline exists or that none is current; each line that spoke of it names `docs/reports/measured/latest.md` and its stamp, and D57's "a measurement, not a gate" is kept. `docs/truth-sources.md` and everything under `docs/reports/` are unchanged.
-- **A2** `scripts/check-instruction-chain.mjs` runs in the root `npm test`. Its test plants a "no measured baseline" line in a copy of each instruction file and sees it fail, and sees it fail when `CLAUDE.md` or `AGENTS.md` omits the report's path.
 - **A3** `CLAUDE.md` holds one `@AGENTS.md` import line. The lint fails when the line is gone and when `AGENTS.md` passes its byte budget (set at its size on the day plus a tenth). `docs/nexus-deviations.md` § Carried records that Miserere's `CLAUDE.md` imports the rules file.
 - **A6** `scripts/check-plan-size.mjs` runs in the root `npm test`, fails when a queue file passes its line budget, names the file, its count and "run /consolidate", and exempts `plan/ARCHIVE.md` and `plan/ARCHIVE-queues.md`. Its test is red on a fixture one line over.
-- **A8** A `pr-resolve` scan whose settle is refused or turns the plan lints red sets a step output and a summary line naming the pending file, and a following step opens one deduped issue with that name. A scan that fails for another reason leaves the output unset. The exit code and what settle writes to `main` are unchanged; tests cover both cases and are red at the merge base.
 - **A10** `scripts/check-skill-anchors.mjs` runs in the root `npm test` and fails on a backticked or linked repo path in `skills/` or `.claude/commands/` that does not exist and is not on the allowlist. Each allowlist entry carries a reason; its test plants a dead path and sees it fail.
 - **A11** `skills/march.lanes.md`, `plan/bearings.md` and `skills/review.md` name no `plan/phases/`, `skills/plan-a-phase.md` or `plan/steps/01_build_plan.md` as a file to read; where the history matters the line names the git ref. The lint is green with nothing on the allowlist but kit-owned entries.
 
@@ -72,22 +69,14 @@
 
 ## Chunks
 
-Measure: 7 open · 8 closed · next A16
+Measure: 4 open · 11 closed · next A16
 
-- [ ] **209.1** One answer on measured truth, held by a lint · M · closes A1, A2 · needs — · alias: HA1a
-  - `plan/bearings.md` (the "No governing objective function" bullet), `AGENTS.md` (the Measured baselines row of the Truth sources table), `docs/game-model.md` and `docs/card-spec.md` (one line each; check each against `docs/reports/measured/latest.md` before rewriting), new `scripts/check-instruction-chain.mjs` and its test, the root `package.json` test list. The wording of the message in `.claude/hooks/guard.mjs` that names a "Measured truth" section only if it no longer points at a section that holds the rule.
-  - It changes text agents take as rules: label the PR `review:rules-change`, so T merges it.
-  - Measure: `node --test scripts/check-instruction-chain.test.mjs` passes; putting "no measured baseline" back in `plan/bearings.md` fails `node scripts/check-instruction-chain.mjs`.
-- [ ] **209.2** `CLAUDE.md` imports `AGENTS.md`, and the lint pins it · S · closes A3 · needs 209.1 · alias: HA1b
+- [ ] **209.2** `CLAUDE.md` imports `AGENTS.md`, and the lint pins it · S · closes A3 · needs — · alias: HA1b
   - `CLAUDE.md` (one `@AGENTS.md` line under the link sentence), `scripts/check-instruction-chain.mjs` and its test (the import line, the byte budget), `docs/nexus-deviations.md` § Carried. Label `review:rules-change`.
   - Measure: the lint fails with the import line removed; a fresh session's context holds the nine standing rules without reading a file.
 - [ ] **209.4** A size lint for the queue files · S · closes A6 · needs — · alias: HA1d
   - New `scripts/check-plan-size.mjs` and its test, the root test list, one line in `skills/consolidate.md` naming the lint.
   - Measure: the lint is green on `main` after 209.3 and red on a fixture one line over.
-- [ ] **209.6** A settle that will not apply reports itself · M · closes A8 · needs — · alias: HA1f
-  - `scripts/pr-resolve.mjs` (the scan's settle report), `scripts/pr-settle.mjs`, `.github/workflows/pr-resolve.yml` (the output and the issue step), `scripts/pr-resolve.test.mjs` (footgun `settle-import-copy-list`: a new import joins `COPIED_SCRIPTS` in the same commit).
-  - Pipeline path: `pr-resolve.yml` and `pr-settle.mjs` are in `PIPELINE_PATHS` (`scripts/pr-policy.mjs`), so the PR never merges itself; T merges it by hand.
-  - Measure: a scratch repo with a pending file whose old text is gone sets the output and names the file; a scan that fails on a merge leaves it unset.
 - [ ] **209.8** A lint for the paths a skill names, and Miserere's own dead pointers fixed · M · closes A10, A11 · needs — · alias: HA1h
   - New `scripts/check-skill-anchors.mjs`, its test and its allowlist file, the root test list; `skills/march.lanes.md` (the carried v1 block's two pointers), `plan/bearings.md` (two `plan/phases/` lines), `skills/review.md` (line 4; a pipeline path, so T merges). Spec 99's 99.19 guards brief anchors: share its path-resolving helper if 99.19 has landed, never fork it.
   - Measure: `node scripts/check-skill-anchors.mjs` is green on the branch; deleting an allowlist entry for a `nexus/` link turns it red and names the file and line.
