@@ -156,7 +156,7 @@ upgrade either way.
 | AGENTS rule 9 | `Potential Assets/` is a store | D96 | none | KEEP |
 | kit rule 8 | "Blocked is loud" is missing (only in reflexes) | | v2 has it | TAKE |
 | AGENTS "Nexus" section | Stale: says T merges, lists v1 verbs, cites D58 | drift | | TAKE |
-| CLAUDE.md | Carries rules (routing, deadline reminder, telemetry) | accreted | v2: pointer only | MERGE (move to AGENTS; reminder must survive) |
+| CLAUDE.md | Carries rules (routing, deadline reminder, telemetry) | accreted | v2: pointer only | MERGE (move to AGENTS; reminder must survive); superseded by the Carried row for the `@AGENTS.md` import |
 | bearings | Loop law as D-citing paragraphs; stale R11 / revamp text | D84-D101 | v2 `identity/decisions/` | MERGE |
 | bearings knobs | march 2h, timeouts, digest odd days, `/expand` bold | as cited | v2 knob slots | KEEP values |
 | lessons / reflexes | Slug ladder, 2x automate, 3x reflex | R11, D94 | v2 footguns, better | TAKE (keep D94 split) |
@@ -269,7 +269,7 @@ finishes the row.
 | lints and `loop-pr.test.mjs` | KEEP | pins repointed to the lanes, plot §7, `next.md`, `plan-a-spec.md` | carried |
 | `.claude/settings.json` `.env` reads (R9) | KEEP | unchanged | kept |
 | AGENTS rules 1, 5, 7, 8, 9; THE OPEN GATE | KEEP | `AGENTS.md` (rule 1 loses the build-plan driver; rule 7 files chunks through `/plot`) | kept |
-| CLAUDE.md | MERGE | refs updated in place | move to AGENTS left for a later chunk |
+| CLAUDE.md | MERGE | refs updated in place | move to AGENTS left for a later chunk; superseded by the Carried row for the `@AGENTS.md` import |
 | bearings: D-citing loop law; knob values | MERGE / KEEP | `plan/bearings.md` (unchanged values, `## Loop knobs` added) | `identity/decisions/` not adopted yet |
 | deadlines, NEEDS_T, DevLog, part plans, `ballots/` | KEEP | unchanged; aliases resolve through `deadlines-lib.mjs` (NX1c) | kept |
 | `[blocked: owner-led]`, `(attended)` rows (R2) | TAKE | Held lines in `plan/README.md` with `since`/`until`/`max_age` | carried |
@@ -279,6 +279,7 @@ finishes the row.
 | ci-autofix: every `verify-*` gate on main (spec 209.7, HA1g; A9) | KEEP | the `workflows:` list in `.github/workflows/ci-autofix.yml`, in a `# miserere:local begin` / `# miserere:local end` pair (a sync keeps it) with `verify-art-department` the one exemption, its reason written beside the list; pinned by `scripts/loop-pr.test.mjs` | ours: the kit lists only the gates its template names, so a red `verify-root`, `verify-prose` or `verify-drift` on main reached no first responder; offer upstream at the first sync |
 | the verbs that never run are hidden from the model (spec 209, HA1i, T 2026-12-16) | KEEP | `disable-model-invocation: true` in the frontmatter of `.claude/commands/design.md`, `moderate.md`, `ship-asset.md`, `ship-migration.md` and `ship-data.md` (frontmatter has no local marker, so a sync that takes the kit's shim re-adds the line); pinned by `scripts/loop-pr.test.mjs`; `skills/*.md` bodies unchanged, a typed verb still loads | carried |
 | `CLAUDE.md` imports all of `AGENTS.md` (spec 209, HA1b; A3, T 2026-12-16) | KEEP | one `@AGENTS.md` line under the link sentence at the top of `CLAUDE.md`; `scripts/check-instruction-chain.mjs` pins the line (on its own, outside a code fence) and a byte budget for `AGENTS.md`, its test the cases; `plan/bearings.md` is not imported | ours: the kit's `CLAUDE.md` is a shim a sync may rewrite, and without the import a session holds none of the nine standing rules until it reads the file; costs about 8.7k tokens a session, taken knowingly |
+| the queue-file prune block in `skills/consolidate.md` (spec 209, 209.3; text in spec 210.6) | KEEP | the `<!-- miserere:local -->` block under step 2 (the scripted prune, the exemption to rule 4, where the size lint runs) and three kit lines edited to match it: step 2's opening (a ticked row moves once old enough, an open row and a row with no readable date never move, nothing deleted by hand), hard rule 4 and the quick reference's `plan/CRITIQUE.md` line; the script is `scripts/plan-prune.mjs`, its lint `scripts/check-plan-size.mjs` through `scripts/check-plan-size.test.mjs` | ours: the kit's text said Done rows older than 60 days are deleted, which the script never does; a sync that rewrites those three lines must keep them saying what the prune does |
 
 ---
 
