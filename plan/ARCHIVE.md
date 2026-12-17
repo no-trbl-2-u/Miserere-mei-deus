@@ -904,3 +904,4 @@
 - 2026-12-17 · 210.9 (alias: HA2i) · Root suite passes in a depth-1 checkout · 52b7314f..52b7314f (#2016)
 - 2026-12-17 · 210.12 (alias: HA2l) · Instruction-chain lint covers five files, plain stale lines, wrapped pointers · 4adf8bb6..4adf8bb6 (#2019)
 - 2026-12-17 · 210.15 (alias: HA2o) · T's ballot answer in the card spec is verbatim again · b9c0fe4c..b9c0fe4c (#2020)
+- 2026-12-17 · 210.11 (alias: HA2k) · attributionIn anchors both patterns; harness footer is not flagged · 955443dd..955443dd (#2018)

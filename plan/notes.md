@@ -225,3 +225,8 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 
 - Built inline by the pilot worker. Call: restored the fenced line to the text `git log -S` shows before 209.1 and put the measured note as prose after the closing fence, still naming `docs/reports/measured/latest.md` | took: as the brief states | why: spec A23.
 - Call: no AUDIT row names this line, so none ticked | took: none | why: nothing to tick.
+
+- Built inline by the pilot worker.
+- Default taken: T's pilot-gate answer "Test only, no rule text" changed the chunk, so `AGENTS.md` is untouched; the Design bullet, A15 and Open question 4 are corrected below.
+- Default taken: the chunk line and its sub-bullet in the spec's Chunks list still say "Rule 2 names the harness footer" and "One line under `AGENTS.md` rule 2"; settle takes them out with the close, so no `## Edit` of them.
+- Default taken: `Co-Authored-By` anchors as `^\s*Co-Authored-By:` and "Generated with" as `^[^\w\n]*Generated with\b`, so the emoji-led harness line is still caught (it is also an emoji hit).

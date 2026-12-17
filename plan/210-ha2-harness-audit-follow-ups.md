@@ -49,7 +49,7 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 - **The gate refuses what settle refuses (A12).** The settled view runs the same footgun lint settle runs and `plan-check` reports its refusal, naming the file and the byte count.
 - **The root suite passes at depth 1 (A13).** `scripts/eval/worktree-root.test.mjs` reports its history case as skipped, with the reason, when `HEAD~1` does not exist.
 - **Root lints run when their inputs change (A14).** `verify-root.yml` gains the four package instruction files; `verify-mobile.yml` runs `scripts/check-walk-testids.mjs` as a step.
-- **Rule 2 names the harness footer (A15).** Confirmed by T (2026-12-17): one line under `AGENTS.md` rule 2 says the footer the cloud harness appends to a PR body is not an author's attribution and no gate refuses it. `attributionIn` anchors its two patterns and a test pins that the footer line is not flagged.
+- **The attribution guard is anchored (A15).** Confirmed by T (2026-12-17): test only, no rule text; `AGENTS.md` is not touched. `attributionIn` anchors its two patterns to a line start and a test pins that the harness footer line and "Regenerated with" are not flagged.
 
 ### Batch 3: the lints
 
@@ -93,7 +93,6 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 - **A9** `skills/consolidate.md` no longer says a Done row is deleted or that a ticked row under `## Pending` stays; it says a ticked row moves once old enough, an open row and a row with no readable date never move, and nothing is deleted by hand.
 - **A10** `skills/march.lanes.md` says a pending close keeps its defaults under `## Notes`; `docs/nexus-deviations.md` has a Carried row for the prune block and marks the two older `CLAUDE.md | MERGE` rows superseded.
 - **A14** `verify-root` is triggered by a change to any of the four package instruction files, and `verify-mobile` runs `scripts/check-walk-testids.mjs`.
-- **A15** `AGENTS.md` rule 2 carries the footer line and stays under `AGENTS_BUDGET`; `attributionIn` returns null for the harness footer and for "Regenerated with", and still flags a `Co-Authored-By:` trailer and a "Generated with" line.
 - **A18** `.claude/hooks/guard.mjs` names `npm run measured:truth`, and a test fails when a guard message names an `npm run` script no `package.json` defines.
 - **A19** The guard's write matchers in `.claude/settings.json` name `NotebookEdit`, pinned by a test.
 - **A20** `scripts/check-skill-anchors.mjs` fails on a `<ref>:<path>` pointer whose path does not exist at a ref git resolves, and reports a skip, not a pass, when the ref cannot be resolved.
@@ -113,7 +112,7 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 1. Confirmed by T (2026-12-17): budgets AUDIT 1500 and CANDIDATES 2100 now; CANDIDATES returns to 1900 when its rows are pruned; CRITIQUE 700; the lint fails over budget.
 2. Confirmed by T (2026-12-17): archive all 88 Rejected and Considered items of `plan/CANDIDATES.md` once.
 3. Confirmed by T (2026-12-17): fold each of the three near-duplicate Pending pairs into one row.
-4. Confirmed by T (2026-12-17): the cloud harness's PR-body footer is accepted and named under rule 2; no gate.
+4. Confirmed by T (2026-12-17): the cloud harness's PR-body footer is accepted; no rule text and no gate.
 5. Confirmed by T (2026-12-17): the prune runs weekly, script only.
 6. Confirmed by T (2026-12-17): a ticked row moves, an open row never moves; a pending close keeps `## Notes`; `verb-read` stays as built.
 7. `[T to confirm #1]` Four Pending rows of `plan/CANDIDATES.md` are odd-shaped and no rule covers them: the two with no `proposed:` line, "AXM Log", and "root npm test runs in no workflow" (half closed by its own note). Default: they stay as they are. Or: name the ones to archive.
@@ -121,7 +120,7 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 
 ## Chunks
 
-Measure: 23 open · 8 closed · next A32
+Measure: 22 open · 9 closed · next A32
 
 - [ ] **210.2** The root test list leaves the one long line · M · closes A2 · needs — · alias: HA2b
   - Batch 3, built first of it: the root `package.json` `test` script and `scripts/every-test-runs.test.mjs`. Read how that test finds the list before choosing a list file or globs; the eight `node scripts/…` guards before `node --test` keep running first.
@@ -138,9 +137,6 @@ Measure: 23 open · 8 closed · next A32
 - [ ] **210.10** Root lints run when the files they read change · S · closes A14 · needs — · alias: HA2j
   - Batch 2. `.github/workflows/verify-root.yml` (four files, not `axiomancer-*/**`), `.github/workflows/verify-mobile.yml` (one step). Ticks the AUDIT row `check-walk-testids.mjs:1`.
   - Measure: `node scripts/pr-gate.mjs` reports `verify-root` for a change to `axiomancer-mechanics/CLAUDE.md` alone.
-- [ ] **210.11** Rule 2 names the harness footer, and the attribution guard is anchored · S · closes A15 · needs — · alias: HA2k
-  - Batch 2. One line under `AGENTS.md` rule 2; `attributionIn` in `scripts/loop-land.mjs` and its test. Ticks the AUDIT row `loop-land.mjs:160`.
-  - Measure: `node scripts/check-instruction-chain.mjs` is green (the byte budget holds) and the four `attributionIn` cases pass.
 - [ ] **210.13** The guard hook names a live command and its write matchers are pinned · S · closes A18, A19 · needs — · alias: HA2m
   - Batch 3. `.claude/hooks/guard.mjs` and its test, `.claude/settings.json`. Ticks the AUDIT row `guard.mjs:639`.
   - Measure: renaming the script in a fixture `package.json` fails the new test.
