@@ -216,3 +216,12 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - Took: a new workflow `plan-prune.yml` (Mondays 05:37 UTC) beside the deadlines.yml pattern (GH_PAT or github.token, claude[bot] identity, pull-rebase then push to main, never force), joined to the `nexus-loop` group so it queues behind a tick.
 
 - Built inline by the pilot worker. Call 2 took its default: the fix is in the test, which skips the pr-risk history case with its reason when HEAD~1 is missing; the workflow is untouched.
+
+- Built inline by the pilot worker.
+- Default taken: `MUST_NAME_REPORT` lists all five files (CLAUDE.md, AGENTS.md, plan/bearings.md, docs/game-model.md, docs/card-spec.md), so each must name the report path whether or not it says "measured truth"; stricter than "mentions it without naming it", and green on every file today.
+- Default taken: the plain stale phrasing is one new pattern, `baselines (are|is|was|were) retired`; "No gated balance baseline (D57)." and "Never cite the retired deck-matrix baseline." still pass.
+- Default taken: `POINTER` reads folded text with the reported line the pointer starts on, and allows a `//` or `*` comment leader on the wrapped line.
+- Ticked the AUDIT row `check-instruction-chain.test.mjs:105` in `plan/AUDIT.md`.
+
+- Built inline by the pilot worker. Call: restored the fenced line to the text `git log -S` shows before 209.1 and put the measured note as prose after the closing fence, still naming `docs/reports/measured/latest.md` | took: as the brief states | why: spec A23.
+- Call: no AUDIT row names this line, so none ticked | took: none | why: nothing to tick.

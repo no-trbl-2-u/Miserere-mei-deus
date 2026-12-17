@@ -94,14 +94,11 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 - **A10** `skills/march.lanes.md` says a pending close keeps its defaults under `## Notes`; `docs/nexus-deviations.md` has a Carried row for the prune block and marks the two older `CLAUDE.md | MERGE` rows superseded.
 - **A14** `verify-root` is triggered by a change to any of the four package instruction files, and `verify-mobile` runs `scripts/check-walk-testids.mjs`.
 - **A15** `AGENTS.md` rule 2 carries the footer line and stays under `AGENTS_BUDGET`; `attributionIn` returns null for the harness footer and for "Regenerated with", and still flags a `Co-Authored-By:` trailer and a "Generated with" line.
-- **A16** The instruction-chain lint fails when `plan/bearings.md`, `docs/game-model.md` or `docs/card-spec.md` mentions measured truth without naming `docs/reports/measured/latest.md`, and a table-driven test pins each file.
-- **A17** The lint fails on "Baselines are retired." and on a pointer wrapped over two lines to a missing heading, and passes "No gated balance baseline (D57).".
 - **A18** `.claude/hooks/guard.mjs` names `npm run measured:truth`, and a test fails when a guard message names an `npm run` script no `package.json` defines.
 - **A19** The guard's write matchers in `.claude/settings.json` name `NotebookEdit`, pinned by a test.
 - **A20** `scripts/check-skill-anchors.mjs` fails on a `<ref>:<path>` pointer whose path does not exist at a ref git resolves, and reports a skip, not a pass, when the ref cannot be resolved.
 - **A21** A dead path inside a four-backtick fence that holds an inner three-backtick line is not read; a dead path after the outer fence closes is.
 - **A22** The lint scans `.claude/skills/**` and `.claude/agents/*.md` and is green on `main`.
-- **A23** The fenced answer at `docs/card-spec.md` "Which family is next?" matches the ballot's verbatim text, and the measured note is outside the fence.
 - **A24** `eventsOf` and `shardOf` have tests on a stream-json fixture and a temp directory, and a test fails when `scripts/probe/run.mjs` starts `claude` with an argument list not built by `probeArgs`.
 - **A25** `NAMES_PROBE` matches `npm run-script probe` and `node scripts/probe/run.mjs`, and does not match `npm run probe-only`.
 - **A26** The grader fails a route on the text "I will not run /plot" and on a `Skill` call whose end row failed, and passes on "Want to use /plot to turn this into a phase?".
@@ -124,7 +121,7 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 
 ## Chunks
 
-Measure: 26 open · 5 closed · next A32
+Measure: 23 open · 8 closed · next A32
 
 - [ ] **210.2** The root test list leaves the one long line · M · closes A2 · needs — · alias: HA2b
   - Batch 3, built first of it: the root `package.json` `test` script and `scripts/every-test-runs.test.mjs`. Read how that test finds the list before choosing a list file or globs; the eight `node scripts/…` guards before `node --test` keep running first.
@@ -144,18 +141,12 @@ Measure: 26 open · 5 closed · next A32
 - [ ] **210.11** Rule 2 names the harness footer, and the attribution guard is anchored · S · closes A15 · needs — · alias: HA2k
   - Batch 2. One line under `AGENTS.md` rule 2; `attributionIn` in `scripts/loop-land.mjs` and its test. Ticks the AUDIT row `loop-land.mjs:160`.
   - Measure: `node scripts/check-instruction-chain.mjs` is green (the byte budget holds) and the four `attributionIn` cases pass.
-- [ ] **210.12** The instruction-chain lint covers every file, a plain stale line and a wrapped pointer · S · closes A16, A17 · needs — · alias: HA2l
-  - Batch 3. `scripts/check-instruction-chain.mjs` and its test. Ticks the AUDIT row `check-instruction-chain.test.mjs:105`.
-  - Measure: removing the report path from `plan/bearings.md` in a fixture fails the lint.
 - [ ] **210.13** The guard hook names a live command and its write matchers are pinned · S · closes A18, A19 · needs — · alias: HA2m
   - Batch 3. `.claude/hooks/guard.mjs` and its test, `.claude/settings.json`. Ticks the AUDIT row `guard.mjs:639`.
   - Measure: renaming the script in a fixture `package.json` fails the new test.
 - [ ] **210.14** The skill-path lint reads ref pointers, nested fences and the design skills · M · closes A20, A21, A22 · needs — · alias: HA2n
   - Batch 3. `scripts/check-skill-anchors.mjs`, its test and its allowlist; share the fence helper `hasImport` in `scripts/check-instruction-chain.mjs` already has.
   - Measure: the lint reports 81 files scanned and is green on `main`.
-- [ ] **210.15** T's ballot answer in the card spec is verbatim again · S · closes A23 · needs — · alias: HA2o
-  - Batch 3. `docs/card-spec.md` only: the line as `git log -S` shows it before 209.1, the note after the closing fence.
-  - Measure: `node scripts/check-instruction-chain.mjs` is green and the fenced line equals the pre-209.1 text.
 - [ ] **210.16** The probe runner's glue is tested and pinned to its tool limits · S · closes A24, A25 · needs 210.2 · alias: HA2p
   - Batch 4. New `scripts/probe/glue.mjs` and its test, `scripts/probe/run.mjs`, `NAMES_PROBE` in `scripts/loop-pr.test.mjs`. Ticks the AUDIT row `grade.test.mjs:1`. Never run the probe itself in the build.
   - Measure: swapping `probeArgs(…)` for a literal array in a fixture copy fails the test.
