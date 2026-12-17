@@ -351,6 +351,73 @@ test('the same verb read in three plain prompts of one session writes one skill-
   assert.equal(added.length, 1, added.join('\n'))
 })
 
+test('a slash prompt with no root skills/<name>.md is not a dispatch: its read is a skill-file-read', () => {
+  clearTick()
+  const s = { session_id: 'a13-nofile', transcript_path: transcript }
+  const v0 = verbRows().length
+  const f0 = fileReadRows().length
+  fire('prompt', { ...s, prompt: '/not-a-loop-verb' })
+  readFile('a13-nofile', '/repo/skills/next.md')
+  assert.equal(verbRows().length, v0)
+  assert.equal(fileReadRows().length, f0 + 1)
+})
+
+// A14: a load of a standing-memory file leaves one `memory-read` row, once
+// per file per session, with no `-end` row.
+const memoryRows = () => rows().filter((r) => r.includes('| memory-read |'))
+
+test('reading AGENTS.md twice writes one memory-read row', () => {
+  clearTick()
+  const m0 = memoryRows().length
+  readFile('a14-twice', path.join(root, 'AGENTS.md'))
+  readFile('a14-twice', path.join(root, 'AGENTS.md'))
+  const added = memoryRows().slice(m0)
+  assert.equal(added.length, 1, added.join('\n'))
+  assert.match(added[0], /\| memory-read \| AGENTS\.md \| claude-opus-5 \| - \| - \|/)
+  assert.equal(rows().filter((r) => r.includes('| memory-read-end |')).length, 0)
+})
+
+test('each memory file logs once per session, across prompts, and a new session logs again', () => {
+  clearTick()
+  const s = { session_id: 'a14-all', transcript_path: transcript }
+  const m0 = memoryRows().length
+  for (const prompt of ['one', 'two'])
+    for (const f of ['AGENTS.md', 'plan/bearings.md', 'plan/reflexes.md', 'identity/footguns.md']) {
+      fire('prompt', { ...s, prompt })
+      readFile('a14-all', path.join(root, f))
+    }
+  readFile('a14-other', 'AGENTS.md')
+  // Rows of one second sort arbitrarily: compare as a set.
+  const names = memoryRows().slice(m0).map((r) => r.split('|')[3].trim()).sort()
+  assert.deepEqual(names, ['AGENTS.md', 'AGENTS.md', 'identity/footguns.md', 'plan/bearings.md', 'plan/reflexes.md'])
+})
+
+test('other docs files, nested and archived copies and outside paths write no memory-read', () => {
+  clearTick()
+  const m0 = memoryRows().length
+  for (const f of [
+    path.join(root, 'CLAUDE.md'),
+    path.join(root, 'README.md'),
+    path.join(root, 'plan/README.md'),
+    path.join(root, 'axiomancer-mobile/AGENTS.md'),
+    path.join(root, 'plan/archive/x/plan/bearings.md'),
+    '/elsewhere/AGENTS.md',
+    '/repo/plan/reflexes.md',
+  ])
+    readFile('a14-none', f)
+  assert.equal(memoryRows().length, m0)
+})
+
+test('a memory read starts no tick: it earns no tick-end row', () => {
+  clearTick()
+  const s = { session_id: 'a14-quiet', transcript_path: transcript }
+  fire('prompt', { ...s, prompt: 'what are the rules?' })
+  readFile('a14-quiet', path.join(root, 'AGENTS.md'))
+  const t0 = rows().filter((r) => r.includes('| tick-end |')).length
+  fire('tick-end', s)
+  assert.equal(rows().filter((r) => r.includes('| tick-end |')).length, t0)
+})
+
 // The visual/e2e suite's run record (VE1b): a Bash call running one of its
 // npm scripts opens a `script` row and closes it with the exit-code outcome
 // and the smoke counts.
