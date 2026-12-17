@@ -94,6 +94,35 @@ jobs:
             fi
           done
 
+      # miserere:local begin (spec 209.5, A7: a kit file, a sync keeps this block)
+      # A long red, not a red: the step above sees only the newest
+      # run, so a workflow that stays red (pr-resolve failed 84 of
+      # 100 runs in a week) opens one issue and then looks the same
+      # as a fresh failure. The streak list (a repo variable, space-
+      # separated names; default pr-resolve) opens ONE issue when the
+      # newest three completed push runs on the default branch all
+      # failed. Shell only; the issue is its only write.
+      - name: Alarm if a watched workflow is red three runs in a row
+        env:
+          GH_TOKEN: ${{ github.token }}
+          STREAK: ${{ vars.NEXUS_HEARTBEAT_STREAK || 'pr-resolve' }}
+        run: |
+          branch=$(gh repo view --json defaultBranchRef --jq '.defaultBranchRef.name' 2>/dev/null || true)
+          branch=${branch:-main}
+          for wf in $STREAK; do
+            reds=$(gh run list --workflow "$wf" --branch "$branch" --event push --status completed -L 3 \
+              --json conclusion --jq '[.[] | select(.conclusion == "failure" or .conclusion == "timed_out" or .conclusion == "startup_failure")] | length' 2>/dev/null || echo 0)
+            echo "$wf: ${reds:-0} of its newest 3 completed push runs on $branch are red"
+            [ "${reds:-0}" = "3" ] || continue
+            existing=$(gh issue list --state open --search "in:title \"Heartbeat: $wf red 3 runs in a row\"" --json number --jq 'length')
+            if [ "$existing" -eq 0 ]; then
+              gh issue create \
+                --title "Heartbeat: $wf red 3 runs in a row" \
+                --body "The newest three completed push runs of $wf on $branch all failed. One red run is the gate's own report; three in a row is a cause nobody has fixed. Read the newest failure (gh run list --workflow $wf --branch $branch --event push -L 3, then gh run view <id> --log-failed), fix it under that workflow's own gate, and close this issue once a green run lands; the next /triage routes it into the loop's queue. This issue is the one report while it stays open."
+            fi
+          done
+      # miserere:local end
+
       # A disabled schedule produces no runs, so the cadence check
       # below cannot see it: watch the state itself. GitHub sets
       # disabled_inactivity after 60 days with no repo commits; a
