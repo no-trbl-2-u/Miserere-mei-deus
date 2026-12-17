@@ -900,3 +900,4 @@
 - 2026-12-17 · 99.27 · Root npm test fails first, naming a missing node_modules · 60461f5c..60461f5c (#1990)
 - 2026-12-17 · 210.7 (alias: HA2g) · A telemetry-only push keeps the last review's verdict · 2c0d2958..2c0d2958 (#2012)
 - 2026-12-17 · 210.8 (alias: HA2h) · The plan gate refuses a footgun line settle would refuse · 40c7240d..40c7240d (#2013)
+- 2026-12-17 · 210.5 (alias: HA2e) · The queue prune runs weekly, script only · d79b8939..d79b8939 (#2017)
