@@ -740,3 +740,15 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - Defaults taken (no T in the loop): the trap is a caller's timeout, which no test can set, so the guard pins the script's own up-front notice of the wait. Built inline in the worktree (a small S chunk), not by a delegated builder.
 
 - Defaults taken (no T in the loop): the trap is behaviour of sibling sessions, which no test can run, so the guard pins the written rule (new note in skills/march.lanes.md, pilot digest moved to `scratchpad/pilot/`). Built inline in the worktree (a small S chunk), as 99.17 was.
+
+- Defaults taken (no T in the loop): the trap is a missing `.env` in a worktree, which a test cannot cut, so the guard pins the entry point's `fillGhEnv` call beside the existing keyring-fill cases. Built inline in the worktree (a small S chunk), as 99.17 and 99.20 were.
+
+- Defaults taken (no T in the loop): the check diffs against the merge-base with origin/main (skipped when the ref is absent) and flags only a whole-file LF<->CRLF flip, not mixed files. Built inline in the worktree (a small S chunk), as 99.21 was.
+
+- Defaults taken (no T in the loop): the lint reads only fenced code blocks in skills/**/*.md and plan/bearings.md, and wants `verify-gate` or the lesson name within 8 lines. Built inline in the worktree (a small S chunk), as 99.22 was.
+
+- Defaults taken (no T in the loop): the guard sits in `land()` (the one path loop PRs open through), beside the Retro check, and reads title plus body. Built inline, as 99.23 was.
+
+- Defaults taken (no T in the loop): the lint reads fenced code blocks in skills/**/*.md and plan/bearings.md, and wants `MSYS_NO_PATHCONV=1` or the lesson name on the same line; it guards the path-mangling half of the trap (the tar and `/tmp` halves are covered by `windows-tar-tree-lint` and prose). Fixed skills/heads-down.md's one hit. Built inline, as 99.24 was.
+
+- Defaults taken (no T in the loop): the lint checks static testids in axiomancer-mobile/scripts against app source substrings; 15 runtime-built ids sit in COMPOSED, and one the source spells out fails. It guards the testid half of the trap; the map-node-kind half is still covered by `node scripts/feature-map.mjs`. Built inline.
