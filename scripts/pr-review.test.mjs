@@ -131,6 +131,31 @@ test('diffDigest hashes a patch stably, ignores hunk line numbers, and sees an e
   assert.equal(diffDigest('  \n'), null)
 })
 
+const TELEMETRY_SECTION = [
+  'diff --git a/telemetry/2026-12-17_abc.md b/telemetry/2026-12-17_abc.md', 'new file mode 100644', '--- /dev/null', '+++ b/telemetry/2026-12-17_abc.md', '@@ -0,0 +1,2 @@', '+| row |', '+| row2 |', '',
+].join('\n')
+
+test('a telemetry file section does not change the digest, and a head differing only by one reuses the verdict (A11)', () => {
+  const dg = diffDigest(PATCH)
+  assert.equal(diffDigest(PATCH + TELEMETRY_SECTION), dg, 'a section at the end')
+  assert.equal(diffDigest(TELEMETRY_SECTION + PATCH), dg, 'a section at the start')
+  assert.equal(diffDigest(TELEMETRY_SECTION), null, 'a telemetry-only diff has no digest')
+  const d = reviewWanted(pr({ head: 'c'.repeat(40), digest: diffDigest(PATCH + TELEMETRY_SECTION), comments: [headMarker('b'.repeat(40), dg)] }))
+  assert.equal(d.go, false)
+  assert.equal(d.reuse, true)
+})
+
+test('a head that changed any non-telemetry file never reuses a verdict, telemetry section or not', () => {
+  const dg = diffDigest(PATCH)
+  const verdict = headMarker('b'.repeat(40), dg)
+  const edited = PATCH.replace('+d', '+e')
+  for (const patch of [edited, edited + TELEMETRY_SECTION, PATCH + 'diff --git a/plan/x.md b/plan/x.md\n--- a/plan/x.md\n+++ b/plan/x.md\n@@ -1 +1 @@\n-a\n+b\n' + TELEMETRY_SECTION]) {
+    const d = reviewWanted(pr({ head: 'c'.repeat(40), digest: diffDigest(patch), comments: [verdict] }))
+    assert.equal(d.go, true)
+    assert.equal(d.reuse, undefined)
+  }
+})
+
 test('the marker is one line, greppable for the SHA, and reads back in both shapes', () => {
   const sha = 'e'.repeat(40)
   const dg = 'f'.repeat(40)
