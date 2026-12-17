@@ -128,7 +128,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
 | 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 7 left |
 | 208 | The review fixer's Retro route works, the report counts what the gate counts, and a trap a fix round could not file is read back | [208-rc2-retro-follow-up.md](208-rc2-retro-follow-up.md) | planned (**Asap**: RC2a, RC2b, RC2c) | 3 left |
-| 209 | The harness audit's fixes: one answer per rule, memory that stays small, watchers that see a long red, and a log that tells a run from a read | [209-ha1-harness-audit-fixes.md](209-ha1-harness-audit-fixes.md) | planned (**Asap**: HA1a, HA1b) | 9 left |
+| 209 | The harness audit's fixes: one answer per rule, memory that stays small, watchers that see a long red, and a log that tells a run from a read | [209-ha1-harness-audit-fixes.md](209-ha1-harness-audit-fixes.md) | planned (**Asap**: HA1a, HA1b) | 7 left |
 
 ## How the loop reads this folder
 

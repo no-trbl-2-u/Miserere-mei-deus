@@ -4,8 +4,8 @@
 //
 // Wired via .claude/settings.json:
 //
-//   PreToolUse  (Skill|SlashCommand|Task|Agent|Read|Bash) → telemetry.mjs tool
-//   PostToolUse (Skill|SlashCommand|Task|Agent|Bash) → telemetry.mjs tool-end
+//   PreToolUse  (Skill|Task|Agent|Read|Bash) → telemetry.mjs tool
+//   PostToolUse (Skill|Task|Agent|Bash) → telemetry.mjs tool-end
 //   PostToolUseFailure (same matcher)           → telemetry.mjs tool-end
 //   UserPromptSubmit                            → telemetry.mjs prompt
 //   Stop                                        → telemetry.mjs tick-end
@@ -34,6 +34,11 @@
 //                                (no -end row; once per verb per tick)
 //             skill-file-read    the same read in any other tick (no -end
 //                                row; once per verb per session)
+//             memory-read        a Read of AGENTS.md, plan/bearings.md,
+//                                plan/reflexes.md or identity/footguns.md at
+//                                the project root (no -end row; once per
+//                                file per session; name = the repo-relative
+//                                path, detail empty)
 //             script             a Bash call ran one of the visual/e2e
 //                                npm scripts (SCRIPT_RE below)
 //             skill-end          …and the matching call finished
@@ -136,6 +141,15 @@
 //    its `script-end` row. The scripts themselves know nothing about
 //    telemetry. A CI run is not a Claude session and writes no row; its
 //    record is the workflow step summary.
+//
+// 8. MEMORY LOADS (HA1k, A14, 2026-12-17). The files the loop treats as its
+//    standing memory were loaded with no trace, so a session that never
+//    read them was indistinguishable from one that did. A Read of one of
+//    MEMORY_FILES under the project root now writes one `memory-read` row,
+//    once per file per session (checked against the session's own shards,
+//    like `skill-file-read`). It starts no tick and earns no tick-end row.
+//    The dead matcher names `SlashCommand` and `MultiEdit` left
+//    .claude/settings.json; `Task` stays (the CI action may still send it).
 //
 // Zero dependencies. Newest rows last.
 
@@ -285,6 +299,22 @@ function appendRow({ sessionId, event, name, model, dur, detail }) {
 
 // --- event classification -------------------------------------------
 
+/** The standing-memory files whose load writes a `memory-read` row. */
+const MEMORY_FILES = ['AGENTS.md', 'plan/bearings.md', 'plan/reflexes.md', 'identity/footguns.md']
+
+/**
+ * The memory file a Read targets (its repo-relative path), or null. Only the
+ * file at the project root counts: a nested AGENTS.md, an archived copy or a
+ * path outside the root is another file.
+ */
+function memoryOfRead(filePath) {
+  const raw = String(filePath ?? '').replace(/\\/g, '/')
+  if (!raw) return null
+  const root = ROOT.replace(/\\/g, '/').replace(/\/+$/, '')
+  const rel = raw.startsWith(`${root}/`) ? raw.slice(root.length + 1) : raw.startsWith('/') ? null : raw.replace(/^\.\//, '')
+  return rel && MEMORY_FILES.includes(rel) ? rel : null
+}
+
 /**
  * The loop verb a Read targets, or null. Matches `<root>/skills/<verb>.md`
  * where the parent directory is the repo's top-level `skills/`, whatever
@@ -430,6 +460,8 @@ function classify(input) {
       pinnedModel: null,
     }
   if (tool === 'Read' || tool === 'Bash') {
+    const memory = tool === 'Read' ? memoryOfRead(ti.file_path) : null
+    if (memory) return { event: 'memory-read', name: memory, detail: '', pinnedModel: null, noEnd: true }
     const verb = tool === 'Read' ? verbOfRead(ti.file_path) : verbOfBash(ti.command)
     if (verb) return { event: 'verb-read', name: verb, detail: '', pinnedModel: null, noEnd: true }
     const script = tool === 'Bash' ? scriptOfBash(ti.command) : null
@@ -467,6 +499,20 @@ function outcomeOf(input) {
 function toolStart(input) {
   const c = classify(input)
   if (!c) return
+  if (c.event === 'memory-read') {
+    // One row per memory file per session, in or out of a tick; it neither
+    // opens a tick nor earns a tick-end row, so the sidecar state is left be.
+    if (sessionHasRow(input?.session_id, 'memory-read', c.name)) return
+    appendRow({
+      sessionId: input?.session_id,
+      event: 'memory-read',
+      name: c.name,
+      model: resolveModel(input?.transcript_path) ?? '-',
+      dur: '-',
+      detail: '',
+    })
+    return
+  }
   const state = readState()
   if (c.event === 'verb-read' && !state.dispatchVerb) {
     // No loop verb's slash prompt opened this tick: the read is a read, not

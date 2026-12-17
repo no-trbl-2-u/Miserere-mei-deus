@@ -45,6 +45,34 @@ test('pr-autofix fires on every verify-* workflow', () => {
   }
 })
 
+// --- ci-autofix.yml --------------------------------------------------------
+
+// Every verify-* workflow that runs on a push to main, read from the workflow
+// files, so a new gate that joins main is held to the list. The one exemption
+// is named here and its reason sits in ci-autofix.yml as a comment (spec 209.7).
+const CI_AUTOFIX_EXEMPT = { 'verify-art-department': 'a Python toolchain /fix-ci has not been shown to reproduce' }
+
+test('ci-autofix watches every verify-* workflow that runs on a push to main', () => {
+  const ci = read(`${WF}/ci-autofix.yml`)
+  const listed = ci.match(/^ {4}workflows: \[([^\]]*)\]/m)
+  assert.ok(listed, 'ci-autofix has a workflows list')
+  const watched = listed[1].split(',').map((s) => s.trim())
+  const onMain = fs.readdirSync(path.join(ROOT, WF)).filter((f) => /^verify-.*\.yml$/.test(f)).map((f) => f.replace(/\.yml$/, '')).filter((wf) => {
+    const on = read(`${WF}/${wf}.yml`).match(/^on:\n([\s\S]*?)(?=^\S)/m)?.[1] ?? ''
+    return /^ {2}push:\n(?: {4}.*\n)*? {4}branches:.*\bmain\b/m.test(on)
+  })
+  assert.ok(onMain.length >= 6, `found the verify-* workflows that push to main (${onMain.join(', ')})`)
+  for (const wf of onMain) {
+    if (wf in CI_AUTOFIX_EXEMPT) {
+      assert.ok(!watched.includes(wf), `${wf} is exempt, so it stays out of the list`)
+      assert.match(ci, /The art gate is the one exemption/, `${wf}'s reason is written in ci-autofix.yml`)
+    } else {
+      assert.ok(watched.includes(wf), `ci-autofix watches ${wf}`)
+    }
+  }
+  for (const wf of watched) assert.ok(onMain.includes(wf), `${wf} is a verify-* workflow that runs on a push to main`)
+})
+
 test('pr-autofix also fires on a failed pr-review run, gated on the verify-gate job', async () => {
   assert.match(autofix, /workflows: \[[^\]]*\bpr-review\b/)
   assert.match(autofix, /node scripts\/pr-autofix-gate\.mjs --run "\$RUN_ID"/)
