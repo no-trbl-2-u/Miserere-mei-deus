@@ -214,3 +214,5 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 
 - Built inline by the pilot worker.
 - Took: a new workflow `plan-prune.yml` (Mondays 05:37 UTC) beside the deadlines.yml pattern (GH_PAT or github.token, claude[bot] identity, pull-rebase then push to main, never force), joined to the `nexus-loop` group so it queues behind a tick.
+
+- Built inline by the pilot worker. Call 2 took its default: the fix is in the test, which skips the pr-risk history case with its reason when HEAD~1 is missing; the workflow is untouched.
