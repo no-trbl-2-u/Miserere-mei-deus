@@ -63,7 +63,6 @@ needs are done):
 - **208.3** · RC2c: a trap a fix round could not file reaches the footgun ladder or NEEDS_T through the report and /oversight (T, `/plot asap`, 2026-12-16)
 
 
-- **210.1** · HA2a: the queue budgets are the ones T ruled (T, `/plot`, 2026-12-17; asap because 33 more AUDIT lines or 21 more CANDIDATES lines turn the root suite red)
 - **210.8** · HA2h: the gate refuses a footgun line settle would refuse (T, `/plot`, 2026-12-17; asap because three closes stuck on it this week)
 
 **Held** (waits on a person's word; never picked until the
@@ -128,7 +127,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
 | 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 6 left |
 | 208 | The review fixer's Retro route works, the report counts what the gate counts, and a trap a fix round could not file is read back | [208-rc2-retro-follow-up.md](208-rc2-retro-follow-up.md) | planned (**Asap**: RC2a, RC2b, RC2c) | 3 left |
-| 210 | The harness audit's follow-ups: budgets with room, a prune that runs by itself, a gate that sees what settle refuses, and lints and probes that hold | [210-ha2-harness-audit-follow-ups.md](210-ha2-harness-audit-follow-ups.md) | planned (**Asap**: HA2a, HA2h) | 19 left |
+| 210 | The harness audit's follow-ups: budgets with room, a prune that runs by itself, a gate that sees what settle refuses, and lints and probes that hold | [210-ha2-harness-audit-follow-ups.md](210-ha2-harness-audit-follow-ups.md) | planned (**Asap**: HA2a, HA2h) | 18 left |
 
 ## How the loop reads this folder
 
