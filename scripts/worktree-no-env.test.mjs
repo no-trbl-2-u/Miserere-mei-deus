@@ -1,5 +1,7 @@
 // scripts/worktree-no-env.test.mjs
 //
+// guard-test: the entry-point fillGhEnv call already holds on main (loop-issue borrows the keyring token since before this PR); this pins it against regression
+//
 // Guards the footgun `worktree-no-env`: an isolated worktree has no `.env`, and the isolation guard
 // refuses `export GH_TOKEN=$(gh auth token)`, so `loop-issue.mjs phase-open` could not run there.
 // The script must borrow the gh keyring token itself, at its entry point, before `main` runs.
