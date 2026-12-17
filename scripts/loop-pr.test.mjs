@@ -1646,3 +1646,19 @@ test('attributionIn flags a Generated-with footer, a Co-Authored-By trailer and 
   assert.equal(attributionIn('done \u{1F916}'), 'emoji')
   assert.equal(attributionIn('Fixes a row.\n\nRetro: clean\n'), null)
 })
+
+test('land: when GraphQL is refused (footgun ccr-graphql-403) the PR lookup and open fall back to REST', () => {
+  const calls = []
+  const gh = (args) => {
+    calls.push(args)
+    if (args[0] === 'pr') throw new Error('GraphQL: 403')
+    if (args[1] === 'repos/{owner}/{repo}/pulls?state=open&per_page=100') return JSON.stringify([{ number: 3, head: { ref: 'loop/next-x' } }, { number: 4, head: { ref: 'other' } }])
+    if (args[1] === 'repos/{owner}/{repo}/pulls') return JSON.stringify({ number: 91 })
+    return ''
+  }
+  assert.deepEqual(landModule.openPrsFor(gh, 'loop/next-x'), [{ number: 3 }])
+  const n = landModule.createPr(gh, { base: 'main', branch: 'loop/next-y', labels: ['loop:pr', 'size:S'], title: 't', bodyFile: 'b.md', body: 'b' })
+  assert.equal(n, 91)
+  const lab = calls.find((c) => c[1] === 'repos/{owner}/{repo}/issues/91/labels')
+  assert.deepEqual(lab.filter((x) => x.startsWith('labels[]')), ['labels[]=loop:pr', 'labels[]=size:S'])
+})
