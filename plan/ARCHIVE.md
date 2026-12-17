@@ -916,3 +916,5 @@
 - 2026-12-17 · 210.16 (alias: HA2p) · The probe runner's glue is tested and pinned to probeArgs · b1ead7b6..b1ead7b6 (#2028)
 - 2026-12-17 · 210.19 (alias: HA2s) · Heartbeat red-streak shell runs against a stub gh · a500cf12..ebf4ac36 (#2026)
 - 2026-12-17 · 210.17 (alias: HA2q) · The probe grader fails a refusal; a run writes a report · 758305c1..758305c1 (#2030)
+- 2026-12-17 · 210.10 (alias: HA2j) · verify-root and verify-mobile run the root lints when their inputs change · 9e6013f1..9e6013f1 (#2015)
+- 2026-12-17 · 210 · spec complete: The harness audit's follow-ups: budgets with room, a prune that runs by itself, a gate that sees what settle refuses, and lints and probes that hold · pinned by scripts/check-plan-size.test.mjs, scripts/every-test-runs.test.mjs, scripts/plan-prune.test.mjs, scripts/check-plan-queues.test.mjs, scripts/check-instruction-chain.test.mjs, scripts/check-skill-anchors.test.mjs, scripts/heartbeat-streak.test.mjs, scripts/probe/glue.test.mjs, scripts/probe/grade.test.mjs, .claude/hooks/telemetry.test.mjs and .claude/hooks/guard.test.mjs · deleted in (this commit)
