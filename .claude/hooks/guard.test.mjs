@@ -379,3 +379,66 @@ describe('the hook end to end (stdin JSON → exit code)', () => {
     assert.equal(checkBash({}), null)
   })
 })
+
+// Every `npm run <script>` the guard names must be a script some package.json
+// defines, so a message never sends an agent to a command that does not exist.
+const REPO = path.resolve(path.dirname(GUARD), '..', '..')
+const npmRunNames = (text) => [...text.matchAll(/npm run ([\w:.-]+)/g)].map((m) => m[1])
+const scriptKeys = (root) => {
+  const manifest = (dir) => JSON.parse(fs.readFileSync(path.join(dir, 'package.json'), 'utf-8'))
+  const rootPkg = manifest(root)
+  const keys = new Set(Object.keys(rootPkg.scripts ?? {}))
+  for (const ws of rootPkg.workspaces ?? []) {
+    for (const k of Object.keys(manifest(path.join(root, ws)).scripts ?? {})) keys.add(k)
+  }
+  return keys
+}
+const undefinedNpmRuns = (text, root) => {
+  const keys = scriptKeys(root)
+  return [...new Set(npmRunNames(text))].filter((n) => !keys.has(n))
+}
+
+describe('guard messages name live npm scripts', () => {
+  const source = fs.readFileSync(GUARD, 'utf-8')
+
+  test('every npm run the guard names is defined in the root or a workspace package.json', () => {
+    assert.ok(npmRunNames(source).includes('measured:truth'), 'the baseline message names measured:truth')
+    assert.deepEqual(undefinedNpmRuns(source, REPO), [])
+  })
+
+  test('a fixture package.json without the script fails the check', () => {
+    const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'guard-npm-'))
+    try {
+      fs.writeFileSync(
+        path.join(dir, 'package.json'),
+        JSON.stringify({ scripts: { 'measured:truth-renamed': 'x', verify: 'x' } }),
+      )
+      assert.deepEqual(undefinedNpmRuns(source, dir), ['measured:truth'])
+    } finally {
+      fs.rmSync(dir, { recursive: true, force: true })
+    }
+  })
+})
+
+describe('settings.json pins the guard write matchers', () => {
+  const settings = JSON.parse(fs.readFileSync(path.join(REPO, '.claude', 'settings.json'), 'utf-8'))
+  const matchersFor = (event, sub) =>
+    settings.hooks[event]
+      .filter((g) => g.hooks.some((h) => h.command.includes(`guard.mjs" ${sub}`)))
+      .map((g) => g.matcher)
+
+  for (const [event, sub] of [['PreToolUse', 'pre-write'], ['PostToolUse', 'post-write']]) {
+    test(`${event} ${sub} matches Write, Edit and NotebookEdit`, () => {
+      assert.deepEqual(matchersFor(event, sub), ['Write|Edit|NotebookEdit'])
+    })
+  }
+
+  test('pre-write reads the notebook_path a NotebookEdit carries', () => {
+    const r = spawnSync(process.execPath, [GUARD, 'pre-write'], {
+      input: JSON.stringify({ tool_input: { notebook_path: 'docs/reports/baselines/x.json' } }),
+      encoding: 'utf-8',
+    })
+    assert.equal(r.status, 2)
+    assert.match(r.stderr, /npm run measured:truth/)
+  })
+})

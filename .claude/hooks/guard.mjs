@@ -636,13 +636,18 @@ const WRITE_BLOCKS = [
     message:
       'guard: baseline files are MEASURED truth — hand-editing one forges ' +
       'a measurement (see docs/truth-sources.md → "Measured truth"). Re-measure via ' +
-      'npm run baseline:regen instead.',
+      'npm run measured:truth instead.',
   },
 ]
 
+// Write and Edit carry file_path; NotebookEdit carries notebook_path.
+function writtenPath(input) {
+  return input?.tool_input?.file_path ?? input?.tool_input?.notebook_path
+}
+
 function preWrite() {
   const input = readStdinJson()
-  const rel = normalizeRel(input?.tool_input?.file_path)
+  const rel = normalizeRel(writtenPath(input))
   if (!rel) return 0
   for (const b of WRITE_BLOCKS) {
     if (b.test(rel)) {
@@ -696,7 +701,7 @@ function lessonsTargetFor(filePath) {
 
 function postWrite() {
   const input = readStdinJson()
-  const lessons = lessonsTargetFor(input?.tool_input?.file_path)
+  const lessons = lessonsTargetFor(writtenPath(input))
   if (lessons) {
     const res = spawnSync(process.execPath, [lessons.script], {
       cwd: lessons.root,
@@ -711,7 +716,7 @@ function postWrite() {
       return 2
     }
   }
-  const target = lexiconTargetFor(input?.tool_input?.file_path)
+  const target = lexiconTargetFor(writtenPath(input))
   if (!target) return 0
   const res = spawnSync(process.execPath, [target.script, target.rel], {
     cwd: target.root,

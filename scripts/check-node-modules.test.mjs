@@ -35,5 +35,5 @@ test('the root test runs the check first', () => {
     const root = join(dirname(fileURLToPath(import.meta.url)), '..')
     const pkg = JSON.parse(spawnSync('node', ['-p', 'JSON.stringify(require("./package.json").scripts.test)'], { cwd: root, encoding: 'utf8' }).stdout)
     assert.ok(pkg.startsWith('node scripts/check-node-modules.mjs && '))
-    assert.ok(pkg.includes('scripts/check-node-modules.test.mjs'))
+    assert.ok(pkg.includes('"scripts/**/*.test.mjs"'))
 })
