@@ -45,6 +45,13 @@
 
 ## Pending
 
+### [ ] [finding] `glue.mjs:41`: `claudeStarts` pin is weaker than claimed: `([^\n]*)` swallows a second same-line `claude` start… (PR #2028 review, 2026-12-17)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2028 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2028#issuecomment-7823108052). `scripts/probe/glue.mjs:41`: [a1:logic][tests] `claudeStarts` pin is weaker than claimed: `([^\n]*)` swallows a second same-line `claude` start into the first start's args (confirmed by running it), `args` is only checked with `startsWith('probeArgs(')` so `probeArgs(...).concat([...])` passes, non-literal `claude` forms are not found, and a `claude` string in a block comment counts as a start.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [debt] `check-plan-queues.mjs:190`: The dated-item rule treats every column-0 bullet under Rejected as an item, but `rejectCandidate`… (PR #2027 review, 2026-12-17)
 - category: debt
 - impact: 5
@@ -192,7 +199,7 @@
 - detail: MED from the `pass` verdict on #1995 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1995#issuecomment-7814130428). `scripts/check-instruction-chain.test.mjs:105`: [tests] Only `CLAUDE.md` and `AGENTS.md` are pinned to name the report path; `plan/bearings.md`, `docs/game-model.md` and `docs/card-spec.md` can drop it or the stamp and still pass, though acceptance A1 says each names them.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `grade.test.mjs:1`: `scripts/probe/run.mjs` (`eventsOf`, `shardOf`) has no test and no verify workflow covers it; a… (PR #2002 review, 2026-12-17)
+### [x] [tests] `grade.test.mjs:1`: `scripts/probe/run.mjs` (`eventsOf`, `shardOf`) has no test and no verify workflow covers it; a… (PR #2002 review, 2026-12-17) — closed 2026-12-17, `glue.mjs` holds both with `glue.test.mjs`, and a pin fails a `claude` start not built by `probeArgs` (210.16)
 - category: tests
 - impact: 5
 - ease: 5

@@ -85,12 +85,9 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 ## Acceptance
 
 - **A14** `verify-root` is triggered by a change to any of the four package instruction files, and `verify-mobile` runs `scripts/check-walk-testids.mjs`.
-- **A24** `eventsOf` and `shardOf` have tests on a stream-json fixture and a temp directory, and a test fails when `scripts/probe/run.mjs` starts `claude` with an argument list not built by `probeArgs`.
-- **A25** `NAMES_PROBE` matches `npm run-script probe` and `node scripts/probe/run.mjs`, and does not match `npm run probe-only`.
 - **A26** The grader fails a route on the text "I will not run /plot" and on a `Skill` call whose end row failed, and passes on "Want to use /plot to turn this into a phase?".
 - **A27** A test fails when a route in `scripts/probe/routes.json` expects a verb whose command file carries `disable-model-invocation: true`.
 - **A28** A probe run writes `docs/reports/probe/latest.md` with its date, the commit and one line per route; the writer is tested on canned results.
-- **A31** The heartbeat's red-streak shell, run against a stub `gh`, makes exactly one `gh issue create` call on three failed runs with no open issue, and none on two failed runs or when the issue is open.
 
 ## Open questions
 
@@ -105,17 +102,11 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 
 ## Chunks
 
-Measure: 7 open · 24 closed · next A32
+Measure: 4 open · 27 closed · next A32
 
 - [ ] **210.10** Root lints run when the files they read change · S · closes A14 · needs — · alias: HA2j
   - Batch 2. `.github/workflows/verify-root.yml` (four files, not `axiomancer-*/**`), `.github/workflows/verify-mobile.yml` (one step). Ticks the AUDIT row `check-walk-testids.mjs:1`.
   - Measure: `node scripts/pr-gate.mjs` reports `verify-root` for a change to `axiomancer-mechanics/CLAUDE.md` alone.
-- [ ] **210.16** The probe runner's glue is tested and pinned to its tool limits · S · closes A24, A25 · needs — · alias: HA2p
-  - Batch 4. New `scripts/probe/glue.mjs` and its test, `scripts/probe/run.mjs`, `NAMES_PROBE` in `scripts/loop-pr.test.mjs`. Ticks the AUDIT row `grade.test.mjs:1`. Never run the probe itself in the build.
-  - Measure: swapping `probeArgs(…)` for a literal array in a fixture copy fails the test.
-- [ ] **210.17** The probe grader fails a refusal and a run leaves a report · M · closes A26, A27, A28 · needs 210.16 · alias: HA2q
+- [ ] **210.17** The probe grader fails a refusal and a run leaves a report · M · closes A26, A27, A28 · needs — · alias: HA2q
   - Batch 4. `scripts/probe/grade.mjs` and its test, the report writer and its test, the call in `scripts/probe/run.mjs`.
   - Measure: the three grader cases of A26 pass, and the writer's output on canned results holds ten route lines.
-- [ ] **210.19** The heartbeat's red-streak step runs against a stub gh · M · closes A31 · needs — · alias: HA2s
-  - Batch 4. A test that extracts the step's shell from `.github/workflows/heartbeat.yml` and runs it with a stub `gh` on `PATH`, the way `scripts/pr-retro.test.mjs` stubs one. The workflow file changes only if the shell cannot be run as written.
-  - Measure: three failed runs and no open issue give one `gh issue create`; two failed runs give none.
