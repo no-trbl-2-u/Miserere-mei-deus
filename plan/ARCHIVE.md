@@ -910,3 +910,4 @@
 - 2026-12-17 · 210.2 (alias: HA2b) · Root test script globs test files; adding one edits no shared line · 7e0bf7b6..4522d46e (#2014)
 - 2026-12-17 · 210.4 (alias: HA2d) · Ticked AUDIT rows reach the archive; restore orders runs · d146c0ba..34876c73 (#2021)
 - 2026-12-17 · 210.6 (alias: HA2f) · The curator's text says what the prune does · 577af1af..577af1af (#2024)
+- 2026-12-17 · 210.14 (alias: HA2n) · Skill-path lint reads ref pointers, nested fences, design skills · 2683e616..2683e616 (#2025)
