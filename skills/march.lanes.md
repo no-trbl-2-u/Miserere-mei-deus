@@ -199,7 +199,7 @@ commit is pushed to main. So two PRs never collide in the roadmap or a
 spec. Until it settles, every reader (plan-check, `order.mjs`, the
 deadline tools) counts a pending close as closed. What a Miserere
 pending file leaves out: `## Decisions` (D-entries go in the decisions
-log in the PR) and `## Notes`. A trap in what was built goes in
+log in the PR). A close keeps the defaults it took under `## Notes`. A trap in what was built goes in
 `footguns:` or `## Footguns` (settle writes `identity/footguns.md`), and
 so does a trap in the loop's own moves: one memory (D212). A
 settle that refuses, or that leaves a file pending, turns the
