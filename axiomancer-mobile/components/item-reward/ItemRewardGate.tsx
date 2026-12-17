@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useRouter } from '@/lib/platform/router';
 
 import { useGameState } from '@/state/GameStoreProvider';
@@ -15,8 +15,16 @@ export function ItemRewardGate() {
     const hasPending = useGameState(selectHasPendingItemReward);
     const router = useRouter();
 
+    const pushed = useRef(false);
+
     useEffect(() => {
-        if (hasPending) router.push('/item-reward' as never);
+        if (!hasPending) {
+            pushed.current = false;
+            return;
+        }
+        if (pushed.current) return;
+        pushed.current = true;
+        router.push('/item-reward' as never);
     }, [hasPending, router]);
 
     return null;

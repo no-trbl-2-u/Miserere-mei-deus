@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useRouter } from '@/lib/platform/router';
 
 import { useGameState } from '@/state/GameStoreProvider';
@@ -14,8 +14,16 @@ export function BlacksmithGate() {
     const hasBlacksmith = useGameState(selectHasActiveBlacksmith);
     const router = useRouter();
 
+    const pushed = useRef(false);
+
     useEffect(() => {
-        if (hasBlacksmith) router.push('/blacksmith' as never);
+        if (!hasBlacksmith) {
+            pushed.current = false;
+            return;
+        }
+        if (pushed.current) return;
+        pushed.current = true;
+        router.push('/blacksmith' as never);
     }, [hasBlacksmith, router]);
 
     return null;
