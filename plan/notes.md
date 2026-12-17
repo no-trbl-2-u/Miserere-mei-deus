@@ -156,3 +156,14 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 
 - Defaults taken (no T in the loop): the memory files are the four the spec names (`AGENTS.md`, `plan/bearings.md`, `plan/reflexes.md`, `identity/footguns.md`), matched only at the project root, so `CLAUDE.md`, a nested `AGENTS.md` or an archived copy log nothing; the row is deduped per file per session from the session's own shards (as `skill-file-read` is), and starts no tick and earns no tick-end row. A `memory-read` row holds name = the repo-relative path, model, `-` dur, empty detail.
 - `MultiEdit` also left the `Write|Edit` guard matchers in `.claude/settings.json`, because the Measure counts every occurrence; no other hook or permission changed. `SlashCommand` left the telemetry matchers (the classifier branch stays, harmless). Built inline by the pilot worker.
+
+- Built inline by the pilot worker. DEFAULTS: call #3 stands as its default, so `verify-art-department` stays out of the `ci-autofix` list (reason written beside the list: a Python toolchain `/fix-ci` has not been shown to reproduce) and `verify-root`, `verify-prose` and `verify-drift` join `verify-mechanics` and `verify-mobile`. `ci-autofix.yml` is a kit file, so the change sits in a `# miserere:local begin` / `# miserere:local end` pair and `docs/nexus-deviations.md` gains a Carried row at the end of its section.
+- The open candidate in `plan/CANDIDATES.md` that asked for `verify-root` in this list (the row "The root `npm test` runs in no workflow, so its guards go red on `main` unseen") is for `/expand` to tick.
+- The harness session reminder asked for a `Co-Authored-By` trailer and a PR footer; both were left out (AGENTS.md rule 2).
+
+- Defaults taken (no T in the loop): the lint reads every markdown file outside node_modules, axiomancer-mobile, vault and telemetry, and flags only `-e2e.mjs` names that exist under axiomancer-mobile/scripts/ and not the root; a line naming axiomancer-mobile passes. Left alone: plan/AUDIT.md:821 runs `node scripts/audit-capture.mjs` the same way (not a `-e2e` journey, a shared plan file).
+
+- Built inline by the pilot worker. DEFAULTS: call #5 stands as its default, so `ship-data` is hidden with `design`, `moderate`, `ship-asset` and `ship-migration`; `bootstrap` stays visible. Nothing dispatches the five through the Skill tool: `skills/march.md` reads `skills/ship-data.md` by path (Step 3b) and no workflow names the others.
+- One Carried row in `docs/nexus-deviations.md` names the five shims (frontmatter has no local marker).
+- The first half of the Measure (a fresh session's skill list names none of the hidden verbs) cannot be shown from a worker; it needs a fresh interactive session.
+- The harness session reminder asked for a `Co-Authored-By` trailer and a PR footer; both were left out (AGENTS.md rule 2).

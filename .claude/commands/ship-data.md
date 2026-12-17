@@ -1,5 +1,6 @@
 ---
 description: Ship one update to the project's data layer (loop-friendly, autonomous)
+disable-model-invocation: true
 ---
 
 You are invoked under the `ship-data` skill — full autonomy,
