@@ -4287,3 +4287,473 @@ Defaults taken: the spec's `InteractionType` is named `InteractionTriggerType` i
 Defaults taken: the mobile queue-entry field `replaceIndex` became `position` too; the hazard puzzle's own cache call and test dropped `playerLevel`.
 
 <!-- plan-prune end -->
+
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-12-17 line=1436 -->
+- Card-face parity: bring the card-editor + devlog catalog onto THE PRINTED
+  PLATE: moot, since the library is the three grey cards (D36), the card
+  editor is deleted (D56), the DevLog catalog shows live content only (D57),
+  and any new card face is designed in the owner-led card sessions (D37).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-12-17 line=1440 -->
+- Run/meta-progression as a wrapper over `PRESET_LINEAGE`: moot, since the
+  presets and their lineage were purged with the card library (D36).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-12-17 line=1442 -->
+- The 27 damned exemplars + 81 besetting sins hiding inside Phase 44h: moot,
+  since the philosophy grid they re-skinned was removed with alignment and
+  philosophy in T6 (D39).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-12-17 line=1445 -->
+- Enchant/disenchant hooks are per-card engine code: moot, since every
+  enchant/disenchant card was purged (D36), carrier-less engine mechanics are
+  deleted (D50) and no swap pool exists to grow (D37).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-12-17 line=1448 -->
+- Pricing-lint paper credit on no-calendar non-DoT effects: moot, since the
+  MARK-style carriers it priced were purged (D36) and the carrier-less
+  mechanics and their pricing are deleted (D50).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-12-17 line=1451 -->
+- Starter-library trim + duplication pass: moot, since the purge cut the
+  library to the three grey cards and removed the presets (D36); the
+  duplication half has nothing left to duplicate.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-12-17 line=1454 -->
+- Swap-pool candidate authoring: moot, since the presets it refined were
+  purged (D36) and no card is authored outside a guided session with T (D37).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-12-17 line=1456 -->
+- Choice-width instrument: moot, since it was an instrument over the preset x
+  stage matrix; the presets are gone (D36) and the deck-matrix baseline is
+  retired until the retune (D57).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-12-17 line=1459 -->
+- Combat challenge-gradient retune: moot, since it tracked preset win curves
+  that no longer exist (D36, D57); the tuning doc it pointed to is archived.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-12-17 line=1461 -->
+- Enemy themed decks: moot, since the roster reset to three keyword-less
+  enemies (D48) and the ten-theme player library it borrowed from was purged
+  (D36).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-12-17 line=1464 -->
+- Mid-game preset deck library: moot, since the preset libraries were purged
+  (D36) and card libraries are built only in guided sessions with T (D37).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-12-17 line=1466 -->
+- Preset deck-budget lint: moot, since there are no presets (D36) and the
+  pricing machinery it would extend is deleted (D50).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-12-17 line=1468 -->
+- Doctrine-curve check in the nightly baseline: moot, since the presets are
+  gone (D36) and the nightly baseline is retired until the retune (D57).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-12-17 line=1470 -->
+- No player-applied "the foe takes more damage" debuff: met, since A Plain
+  Word applies VULNERABLE +25% to the foe (D42, D43); the rest of the row's
+  wiring plan is card-session work (D37).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-13 line=1623 -->
+- Pass 63 (2026-12-13): no candidates. The 2026-12-09 PR-review MED rows (#1907 to #1919: ten test gaps, four process rows) are the cluster pass 61's "Review MEDs on passing PRs have a drain" candidate already holds; no new source type. Nothing new in the 170 commits since pass 62 (nightly sims, truth runs, 177.x and 204/205 builds) outruns the plan.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-06 line=1624 -->
+- Pass 58 (2026-12-06): four rename-pin test-gap MEDs from PRs #1819 and #1820 (`position`, `accentForEffect`) are one cluster from two reviews, one source type; left in `plan/AUDIT.md` for `/iterate`. The expand queue already holds the open loop-tooling and Chapter 1 candidates; no new signal beat them.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1627 -->
+
+- (pass 22) The only SUMMON carrier can't reach wave 2 (CRITIQUE `[MED]`, with
+  Phase 90 `[-]`). It's enemy-roster work for `/adjust-enemies`, not a phase.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1630 -->
+- (pass 22) Hazard intros narrate the player as "he" (CRITIQUE `[MED]` pass 56).
+  It's one `/iterate` tick of copy across six hazards, too small for a phase.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1632 -->
+- (pass 23) The Minor Healing Potion heals 10 against a 160-170 VITAE pool
+  (CRITIQUE `[LOW]` pass 65). It is a number change on an existing item, so
+  it is a balance call for B2's pass and not a phase. Held for the
+  owner-led track.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1636 -->
+- (pass 24) Hazard route-select at 375: the top strip runs its three
+  segments together and the hand fan clips card names again (CRITIQUE
+  `[LOW]` x2, pass 68). Each is one `/iterate` tick, and B3 (hazard
+  redesign, owner-led) will rework this screen, so a phase would be spent
+  on a surface about to change.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1641 -->
+- (pass 24) Held for the owner-led track: no new content signals this pass.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1642 -->
+- (pass 25) Main menu on desktop: the rows run 1232px edge to edge
+  (CRITIQUE `[LOW]` pass 69). One `/iterate` tick: cap and centre the column.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1644 -->
+- (pass 25) RC walk items 6-10 (fight-summary "ph" and the empty DoT row,
+  Sea Cave opening as Cracked Cliff Path, the coach card over the detail
+  modal, the reward glyph overlap, the city backdrop in the Charcoal Wood).
+  Each is a separate one-tick fix on a different surface, with no shared
+  cause to make a phase. Items 2-5 and 11-13 are filed above.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1649 -->
+- (pass 25) Held for the owner-led track: no new content signals this pass.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1650 -->
+- (pass 26) Critique pass 71's hazard voice finding (the Creeping Rot's
+  "his arm") was fixed in `81ab72b6`, and the voice test now reads every
+  hazard string. No phase needed.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1653 -->
+- (pass 26) Held for the owner-led track: no new content signals this pass.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1654 -->
+- (pass 27) The 1280 combat hand-fan overlap, the 375 map pane's empty
+  band and the hazard hand's CLIFFRUNNER mid-word break (CRITIQUE pass 73).
+  Each is one `/iterate` tick on its own surface. The two fans
+  (`handFanLayout`, `routeFanOverlap`) do share a job, but the combat fan
+  seats between corner chrome and the hazard fan does not, so merging them
+  is not the cheap fix. Not a phase.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1660 -->
+- (pass 27) Held for the owner-led track: no new content signals this pass.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1661 -->
+- (pass 28) Critique pass 74's two rows (the A Plain Word paid column at
+  1280 and the title scrim seams) were fixed in `8d579f67` and
+  `85672440`. The desktop hand fixes since pass 27 (`cc556113`,
+  `8d579f67`) are one surface, the hand, fixed in two steps. Not a phase.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1665 -->
+- (pass 28) Held for the owner-led track: no new content signals this pass.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1666 -->
+- (pass 29) Critique pass 75's MED row (the phone hub opens the Breakwater
+  at the ~0.15x zoom floor, so the 44px node markers draw at ~6px). The
+  suggested fix, counter-scaling the marker and its press target by
+  `1/scale`, is one `/iterate` tick in `ExplorationNode`/`MapCanvas`. #339,
+  the camera issue it looks like, is already fixed (see the reconcile row).
+  Not a phase.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1672 -->
+- (pass 29) Critique pass 75's LOW row (a two-line hazard hand card clips
+  its paid row) is the fourth hazard hand-card text fix in a week
+  (`8d5aee2a`, `d63cf279`, `f9d7c190`). The pass 24 reasoning holds: B3
+  (owner-led) reworks this screen, so `/iterate` should handle it one tick
+  at a time and not as a phase.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1677 -->
+- (pass 29) Housekeeping: critique pass 75 (`aa973af0`) filed both of its
+  open rows under `## Done`, so `/iterate` could not see them. This pass
+  moved them into `## Pending` with their text unchanged. One occurrence
+  so far. If it happens again, the `/critique` filing step needs a look.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1681 -->
+- (pass 29) For `/oversight`: ten loop-shippable candidates are waiting
+  above, and every open build-plan row is attended (R11, R12, RC2) or
+  owner-led. Until something is promoted, `/march` falls through to
+  `/iterate` on every tick that has no critique or expand due.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1685 -->
+- (pass 29) Held for the owner-led track: no new content signals this pass.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1686 -->
+- (pass 30) Since pass 29, Blood Price BT and BT1 (D80, D81), the D79
+  colour-match removal and the Doorwarden ramp (D82) all shipped in T's
+  sessions, and their plan docs were updated in the same commits. Spec
+  and part-plan drift since the last pass is already reconciled. No phase
+  follows from it.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1691 -->
+- (pass 30) For `/oversight`: the pass 29 note still stands. Ten
+  loop-shippable candidates are waiting, and BT2, R11, R12 and RC2 are
+  all attended.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1694 -->
+- (pass 30) Held for the owner-led track: no new content signals this
+  pass. Blood Price is T's own track, now live.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1696 -->
+- (pass 31) RC2 walk item 1 (no aftermath panel after a victory, spare or
+  exploit) and item 7 (SPARE and EXPLOIT carry no explanation) are new
+  evidence for the existing "Victory and mercy panels do not say what the
+  player gained" candidate above, not a new row.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1700 -->
+- (pass 31) Critique pass 79's desktop row (the 520px menu column overhangs
+  the 464px title plate) is one more case for the existing "One desktop
+  column for every screen" candidate. Its two other rows (the title's
+  call-to-action left in the accessibility tree after EMBARK, and the
+  drive capturing the title 0.7s into a 2.65s intro) are one `/iterate`
+  tick each. Not a phase.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1706 -->
+- (pass 31) Housekeeping for `/iterate`: AUDIT's `[tooling]` row on the
+  guard's worktree lexicon false findings is still `[ ]`, but `a6803989`
+  shipped its fix and self-test. It wants ticking with that hash.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1709 -->
+- (pass 31) Held for the owner-led track (D58): the Brine Hag's 152 VITAE
+  in every region (AUDIT `[balance]`; a missing region scale is a bug for
+  `/iterate`, a retune is T's call, B2); WEAPON and ARMOR satchel slots
+  reading "bare" because nothing in Act 1 fits them (RC2 item 16, equipment
+  content); "Momentum" naming two things and "payload" / "souls" unexplained
+  (RC2 item 15, lexicon and keyword work under D37).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1715 -->
+- (pass 33) `pr-resolve` has failed on every push to `main` that needed a
+  Claude resolve (6 of the last 45 runs, all with "Unsupported event type:
+  push" from `claude-code-action` in `_claude-skill.yml`): a loop PR with a
+  non-union conflict is never resolved automatically. One infra fix, so it
+  is filed as an AUDIT `[infra]` row for `/iterate`, not a phase.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1720 -->
+- (pass 33) The Globals-stack docs row (`card-rules-inventory.md` §17 still
+  says "unique in play") is a one-line annotation for `/iterate`.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1722 -->
+- (pass 33) Held for the owner-led track: no new content signals this
+  pass. P-04c's rework (`f59eadf1`) was T's card session.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1724 -->
+- (pass 34) Shilling prices printed two ways: the village stalls read "12s"
+  (fixed in #531) and the anvil still reads "40s" (CRITIQUE `[LOW]`, iterate
+  residue). One root, two screens: one `/iterate` tick for the anvil, and a
+  shared price formatter if a third screen drifts. Not a phase.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1728 -->
+- (pass 34) BT2b (#529) drew three follow-up fixes within a day: the outer
+  card's FREE pill (`9d44ca5e`), the Plain Blow pill (#534) and the dock's
+  VITAE cap (#535). Under the 3-retry bar, and each follow-up is a signal
+  for an existing candidate ("Printed equals applied", "One desktop
+  column"), so no brief-refresh candidate.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1733 -->
+- (pass 34) The `pr-resolve` hand-dispatch guard (CRITIQUE `[LOW]`
+  antagonist on #526) is one workflow edit for `/iterate`.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1735 -->
+- (pass 34) Held for the owner-led track: no new content signals this pass.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1736 -->
+- (pass 35) The four combat a11y LOW rows (VITAE announced twice, two IN
+  PLAY chips with one label, the SACRIFICE-floor callout announcing
+  nothing, a die tap refused at the floor with no haptic or reject line)
+  are already split between "The combat board reads once, in order" and
+  "Refusals reach every channel". They add weight to those two candidates,
+  and neither needs a new one.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1742 -->
+- (pass 35) The village rest's Minor Healing Potion (10 VITAE against a
+  160-170 pool, CRITIQUE `[LOW]`) is an item tuning value. Held for T's
+  session (D37/D88 content surface); not filed.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1745 -->
+- (pass 35) PF3 and PF4 (T's mobile-perf plots) are both claimed by open
+  PRs (#549, #553), so nothing here duplicates them. PF2 stays attended.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1747 -->
+- (pass 35) Held for the owner-led track: no new content signals this pass.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1748 -->
+- (pass 36) The Act 1 enemy retune to the LV1 curve. Measured truth at
+  2f2a6c6 has every non-door Act 1 fight at 100% for both decks from L6 on,
+  with lowest-VITAE p10 at 0.79 to 0.98. The LV1 brief names that retune as
+  T's own follow-up ("T will `/plot` it"), and it is enemy content (D88/D89),
+  so it is not filed here.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1753 -->
+- (pass 36) The rest/cache line's tense slip (CRITIQUE `[LOW]` pass 89) and
+  the pr-resolve hand-dispatch guard (CRITIQUE `[LOW]`, antagonist on #526)
+  are each one `/iterate` tick.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1756 -->
+- (pass 36) Stale `loop:opened` issues: no new leak since pass 32's note
+  (#468). The reconcile candidate above stands at its score.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1758 -->
+- (pass 36) EV1c, EV1d and B3a-B3f are claimed or waiting on claimed rows
+  (#579, #581), so nothing here duplicates them.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1760 -->
+- (pass 36) Held for the owner-led track: no new card, keyword or art signals
+  this pass.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1762 -->
+- (pass 37) No new candidate. In the 22 first-parent commits since pass 36,
+  B3a-B3e, EV1c, EV1d, the Sentry perf signals and the dev-menu slim
+  shipped, RV1 was plotted (RV1a is claimed by #596) and measured truth ran
+  with 0 drift. No spec or design file changed. The new signals were
+  rescores of three existing rows (deploy-check-grace, the lexicon lint,
+  isolated-worktree-shell), not fresh clusters.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1768 -->
+- (pass 37) The "drag · pinch" desktop gesture line (CRITIQUE `[LOW]` pass
+  91) and the rest/cache tense slip (pass 89) are one `/iterate` tick each.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1770 -->
+- (pass 37) Lesson `background-then-end-turn` (ship EV1c, seen 1×) is
+  waiting for a second sighting before any automation.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1772 -->
+- (pass 37) B3's follow-ups (Act 1 rollout, cutting the three-round paths,
+  retiring "Hazard deck-thinning remove-card consumer") wait on T's B3f
+  verdict and a new `/plot`. Nothing is filed ahead of them.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1775 -->
+- (pass 37) Held for the owner-led track: no new card, keyword or art signals
+  this pass.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1777 -->
+- (pass 38) No new candidate. In the 21 first-parent commits since pass 37,
+  RV1a (#596) and RV1b (#602) shipped, RV1c is claimed by #610, critique 92
+  filed two LOW rows and measured truth ran with 0 drift. No spec or design
+  file changed. The new signals were four notes on existing rows (root
+  `npm test`, deploy-check-grace, PR labels, the queue shards).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1782 -->
+- (pass 38) The pointer-copy cluster (critique 91's "drag · pinch", and
+  critique 92's mouse-emulating mobile capture and desktop "tap" lines) is
+  closed: #598, #604 and #606 fixed all three. A lint for device verbs in
+  player copy belongs to the lexicon-lint candidate if a fourth one turns up.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1786 -->
+- (pass 38) The shadow reviewer's first verdicts (#606 pass with one LOW,
+  #610 pass) are too few to cluster. The Stage 2 read waits on 20 reviewed
+  merges (`plan/NEEDS_T.md` `pr-review-stage-2`).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1789 -->
+- (pass 38) Held for the owner-led track: no new card, keyword or art signals
+  this pass.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1791 -->
+- (pass 39) No new candidate. Of the 23 first-parent commits since pass
+  38, B3e2 (#619, #623) and RV1c (#610) shipped. Five `/iterate` ticks
+  drained critique 93's two rows and three older LOW rows, and HP1 and
+  HP2 were plotted (HP1a is claimed by #628, and the rest of HP1 and HP2
+  waits on it). Critique 94 found nothing. No spec or design file
+  changed. The new signals were three rescores: deploy-check-grace up,
+  the attribution lint up, and the screen-reader walk down.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1798 -->
+- (pass 39) Lessons `brief-ui-reuse-unnamed` (plot B3e2) and
+  `ccr-graphql-403` (ship B3e2) are each seen 1×, so they wait for a
+  second sighting. If `ccr-graphql-403` comes back, the fix is a REST
+  fallback in `scripts/loop-issue.mjs`, and that is the loop's to make.
+  Rotating anything is not part of it.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1803 -->
+- (pass 39) AUDIT `[tests]` "seeded review replay" is a measurement run
+  for `/iterate`, not a phase.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1805 -->
+- (pass 39) Held for the owner-led track: no new card, keyword or art
+  signals this pass.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1807 -->
+- (pass 40) AUDIT `[finding]` "Five reachable routes have no play path from
+  a fresh save" (FM1d drive): the Act 1 maps do stage anvil and rest nodes
+  (`World/MapEvents/content.ts` `blacksmithPool`, `innRestPool`,
+  `campRestPool` on all four regions); the gap is the drive's walk, not the
+  game. One `/iterate` tick on the drive, not a phase.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1812 -->
+- (pass 40) CRITIQUE `[LOW]` "the opening hand never reaches the fight's
+  event stream" (BE2f) and AUDIT `[debt]` "the escape ledger classifies past
+  PRs against today's filters" (LG1b): each names its own one-tick fix.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1815 -->
+- (pass 41) Spec drift since pass 40 is all T's: `plan/revamp/breakwater-map.md`
+  (each region a chapter, D106; the Act Boss at the end of Chapter 4),
+  `relics.md` (LR1, SG1, SB1, D107) and `cards.md`. Each change already has
+  its build-plan rows or its Item in `plan/deadlines.md`, so none is filed.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1819 -->
+- (pass 41) No phase is pickable: DF1a is claimed by #991 and LR1f by #987;
+  DF1b-DF1e and CH1f wait on them; HP2d is held on HP4e (HP4 Follow-ups);
+  UP1h needs B2 (blocked). Every other open row is attended.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1822 -->
+- (pass 41) CRITIQUE `[MED]` "the display face's zero reads as an 8" (pass
+  104) and `[LOW]` "WITHDRAW's sub-line at 1.95:1" each name a one-tick fix.
+  CRITIQUE `[MED]` "the hand fan cuts four of five names at 375" re-signals
+  the pending "Combat board first-hand legibility at 375" candidate (6.5),
+  unchanged.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1827 -->
+- (pass 41) Lessons `green-is-not-ran` (3×), `negative-result-needs-a-live-probe`
+  (4×) and `red-leg-is-infra-noise` (4×) are open with no candidate, but each
+  is already met by a mechanism: `pr-review.mjs`'s `could-not-fail` parent
+  gate, and `skills/fix-ci.md` §5 item 2's rerun-once. The next retro that
+  sees one should mark it `guarded by` that mechanism rather than file a row.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1832 -->
+- (pass 42) No phase is pickable: QL1b, DY1b and MD1b are claimed by #1017,
+  #1018 and #1016; QL1c-QL1g, DY1c-DY1d and MD1c wait on them; HP2d is held
+  on HP4e; UP1h needs B2 (blocked). Every other open row is attended.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1835 -->
+- (pass 42) CRITIQUE `[MED]` "the barred gothic zero still prints in about a
+  dozen numeric styles" (pass 106) re-signals pass 104's zero row after
+  #1005's three-style fix. Its suggested fix already carries the guard (a
+  `TYPE.figure` token or a lint on figure-named styles), so it is one
+  `/iterate` tick, not a phase; file a candidate only if a third pass finds
+  the zero again after that tick.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1841 -->
+- (pass 42) The pass-41 candidate "The Defender in measured truth" (6.0) is
+  now unblocked: DF1d (#1000) and DF1e (#1002) shipped, and
+  `docs/reports/measured/latest.md` at 77ecc5b still has no Defender column.
+  The pass-41 candidate "The critique drive sees the MVP's node screens"
+  (6.5) gains `/quest` (QL1c) and DY1b's return moment as screens no pass
+  will see; CRITIQUE's `/cache` and satchel row was raised to MED at pass
+  105. Both unchanged; promote with `/plot`.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1848 -->
+- (pass 42) QL1's A4 (no save migration; a pre-QL1 Breakwater save can
+  strand at bw-22) and DY1's follow-ups (a standing dying mark on the map, a
+  measured retry at 1 VITAE, dying's other effects after the MVP) are T's
+  calls or wait on play, each with one signal; not filed.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1852 -->
+- (pass 43) No candidate filed; three rescores (the critique drive 6.5 to
+  7.5, `deploy:check`'s grace 5.0 to 6.0, the missing-install message 3.0 to
+  3.5). Since pass 42, QL1a-QL1d, QL1g, DY1a-DY1d, MD1a-MD1c and DL2a shipped
+  from T's plots; the one spec diff (`breakwater-map.md`, QL1d) is that
+  phase's own record.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1857 -->
+- (pass 43) No phase is pickable: DL2b is claimed by #1027; QL1e, CH1e and
+  the rest are attended; QL1f and CH1f wait on them; HP2d is held on HP4e;
+  UP1h needs B2 (blocked).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1860 -->
+- (pass 43) Lesson `mobile-owns-save-timing` (ship DY1b) is seen 1×; it
+  waits for a second sighting.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1862 -->
+- (pass 44) One candidate filed (the truth run tells a moved ledger from a
+  balance drift, 7.0); two rescores (the critique drive 7.5 to 5.0, the
+  danger band 5.5 to 6.0). Since pass 43, MQ1a-MQ1c, NK1a-NK1d, WR1a-WR1b,
+  BW1a-BW1c and AL1 shipped from T's plots; the spec diffs (`spec.md` in
+  `dadbdd4c`, `breakwater-map.md`, `breakwater-vision.md`) are those phases'
+  own records and the docs catching up.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1868 -->
+- (pass 44) No phase is pickable: no `loop:pr` PR is open, but IT2a, BW1d,
+  CH1e and the rest are attended; IT2b, BW1e and CH1f wait on them; HP2d is
+  held on HP4e; UP1h needs B2 (blocked).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1871 -->
+- (pass 44) CRITIQUE's five node-screen copy rows from passes 109-110 (the
+  Anvil named twice and typed into the screen, rest full twice, "no walking
+  back out" against WR1's walk-back, repeated cache chips, the cache card
+  rolled from `Math.random`) are one `/iterate` tick each. The Anvil's
+  literals feed the lexicon-lint candidate (6.0) as one more UI string
+  surface no lint reads; not filed apart.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-12-17 line=1877 -->
+- (pass 44) CRITIQUE `[MED]` (the desktop hub frames the current node off
+  the pane) and issue #339 (the camera fits once and never re-frames) both
+  point at `computeFocusTransform`; the row has its fix and a test named,
+  so it is an `/iterate` tick, not a phase.
+<!-- plan-prune end -->

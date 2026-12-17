@@ -165,3 +165,30 @@ test('the live queue files pass', () => {
   const out = execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'check-plan-queues.mjs')], { encoding: 'utf8' })
   assert.match(out, /structure clean/)
 })
+
+const candidates = (...items) =>
+  ['# Phase candidates', '', '## Pending', '', '### [ ] [owner] [score 5.0] A row', '- proposed: 2026-12-01', '', '## Rejected', '', ...items, '', '## Considered (below threshold)', '', ''].join('\n')
+
+test('a Rejected or Considered item with no readable date is a finding', () => {
+  const dated = candidates('- A dated item, 2026-12-01.', '- A wrapped item:', '  its second line names 2026-11-30.')
+  assert.deepEqual(lintQueue(dated, 'candidates', { today: '2026-12-17' }).findings, [])
+  const undated = candidates('- A dated item, 2026-12-01.', '- No date here.', '  not on the second line either.')
+  const f = lintQueue(undated, 'candidates', { today: '2026-12-17' }).findings
+  assert.equal(f.length, 1)
+  assert.match(f[0], /line 11: an item under 'Rejected' names no date the prune can read/)
+  const future = lintQueue(candidates('- Due 2027-01-01.'), 'candidates', { today: '2026-12-17' }).findings
+  assert.match(future[0], /names no date the prune can read/)
+})
+
+test('an undated item under Considered is a finding; Pending, Promoted and Parked are not read', () => {
+  const text = ['# Phase candidates', '', '## Pending', '', '### [ ] [score 5.0] A row', '- proposed: x', '', '## Promoted', '', '- An undated promoted bullet.', '',
+    '## Parked until RC', '', '- An undated parked bullet.', '', '## Considered (below threshold)', '', '- (pass 22) an undated item.', ''].join('\n')
+  const f = lintQueue(text, 'candidates', { today: '2026-12-17' }).findings
+  assert.equal(f.length, 1)
+  assert.match(f[0], /line 18: an item under 'Considered \(below threshold\)'/)
+})
+
+test('the dated-item rule is read for CANDIDATES only', () => {
+  const audit = ['# Audit', '', '## Rejected', '', '- no date', '', '### [ ] [tests] a gap', '- category: tests', ''].join('\n')
+  assert.deepEqual(lintQueue(audit, 'audit').findings.filter((x) => /prune can read/.test(x)), [])
+})
