@@ -1,6 +1,7 @@
 ---
 description: The Claude Design round trip (opt-in) - write the paste prompt from the plan, an addendum with only what changed, or ingest the artifact and plot the port
 argument-hint: "prompt [<specs or keyword>] | addendum | ingest <link or folder>"
+disable-model-invocation: true
 ---
 
 You are invoked under the `design` skill. Read `skills/design.md`

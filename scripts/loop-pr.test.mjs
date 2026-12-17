@@ -1029,6 +1029,26 @@ test('no other skill dispatches /pilot, and it has a doorway', () => {
   assert.match(door, /Argument: \$ARGUMENTS/)
 })
 
+// The verbs that never run are hidden from the model, their files kept (spec 209, HA1i / A12).
+const HIDDEN_VERBS = ['design', 'moderate', 'ship-asset', 'ship-migration', 'ship-data']
+
+test('the verbs that never run carry disable-model-invocation, every other shim does not', () => {
+  const hiddenLine = /^disable-model-invocation: true$/m
+  const front = (f) => /^---\r?\n([\s\S]*?)\r?\n---/.exec(read(`.claude/commands/${f}`))?.[1] ?? ''
+  const shims = fs.readdirSync(path.join(ROOT, '.claude/commands')).filter((f) => f.endsWith('.md'))
+  for (const v of HIDDEN_VERBS) {
+    assert.ok(shims.includes(`${v}.md`), `${v} has a shim`)
+    assert.match(front(`${v}.md`), hiddenLine, v)
+    assert.ok(fs.existsSync(path.join(ROOT, 'skills', `${v}.md`)), `skills/${v}.md is kept`)
+    assert.match(read(`.claude/commands/${v}.md`), new RegExp(`skills/${v}\\.md`), `${v} still loads its skill`)
+  }
+  for (const f of shims.filter((f) => !HIDDEN_VERBS.includes(f.replace(/\.md$/, '')))) {
+    assert.doesNotMatch(front(f), /disable-model-invocation/, f)
+  }
+  assert.match(front('next.md'), /^description: /m, 'positive control: the frontmatter reader sees keys')
+  assert.doesNotMatch(front('next.md'), hiddenLine, 'positive control: a visible shim does not match')
+})
+
 test("/heads-down is the kit's, stock but for the marked Retro line; ours is retired into /pilot", () => {
   const hd = read('skills/heads-down.md')
   assert.match(hd, /^# Skill: heads-down \(nexus\)$/m)
