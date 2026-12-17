@@ -153,7 +153,7 @@
         ]
       },
       {
-        "matcher": "Write|Edit|MultiEdit",
+        "matcher": "Write|Edit",
         "hooks": [
           {
             "type": "command",
@@ -162,7 +162,7 @@
         ]
       },
       {
-        "matcher": "Skill|SlashCommand|Task|Agent|Read|Bash",
+        "matcher": "Skill|Task|Agent|Read|Bash",
         "hooks": [
           {
             "type": "command",
@@ -173,7 +173,7 @@
     ],
     "PostToolUse": [
       {
-        "matcher": "Write|Edit|MultiEdit",
+        "matcher": "Write|Edit",
         "hooks": [
           {
             "type": "command",
@@ -182,7 +182,7 @@
         ]
       },
       {
-        "matcher": "Skill|SlashCommand|Task|Agent|Bash",
+        "matcher": "Skill|Task|Agent|Bash",
         "hooks": [
           {
             "type": "command",
@@ -193,7 +193,7 @@
     ],
     "PostToolUseFailure": [
       {
-        "matcher": "Skill|SlashCommand|Task|Agent|Bash",
+        "matcher": "Skill|Task|Agent|Bash",
         "hooks": [
           {
             "type": "command",
