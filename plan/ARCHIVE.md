@@ -891,3 +891,5 @@
 - 2026-12-17 · 209.12 (alias: HA1l) · Ten routing probes, a tested grader, a hand-run runner · 41b33f38..41b33f38 (#2002)
 - 2026-12-17 · 209.1 (alias: HA1a) · Instruction files agree on measured truth; a lint holds it · 802029eb..802029eb (#1995)
 - 2026-12-17 · 209.6 (alias: HA1f) · A settle that will not apply opens its own issue · 8d57169e..8d57169e (#1996)
+- 2026-12-17 · 209.8 (alias: HA1h) · A lint fails on dead paths verbs name; pointers fixed · 403f8075..403f8075 (#2004)
+- 2026-12-17 · 209.2 (alias: HA1b) · CLAUDE.md imports AGENTS.md; the lint pins it · a0ba99d6..a0ba99d6 (#2003)
