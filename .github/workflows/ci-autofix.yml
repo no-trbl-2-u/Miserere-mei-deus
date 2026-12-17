@@ -9,7 +9,15 @@ name: ci-autofix
 
 on:
   workflow_run:
-    workflows: [verify-mechanics, verify-mobile]
+    # miserere:local begin (spec 209.7, A9: a kit file, a sync keeps this block)
+    # Every verify-* workflow that runs on a push to main is listed, held by
+    # scripts/loop-pr.test.mjs. The art gate is the one exemption (its
+    # workflow name is left out here: a sealed-tree test lets only that
+    # workflow name the tree): a Python toolchain /fix-ci has not
+    # been shown to reproduce, so a red run of it is left to T rather than
+    # handed to a fixer that cannot run it.
+    workflows: [verify-mechanics, verify-mobile, verify-root, verify-prose, verify-drift]
+    # miserere:local end
     types: [completed]
   workflow_dispatch:
 
