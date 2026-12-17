@@ -50,14 +50,8 @@ needs are done):
 
 - **191.6** · DT1f: each closed card ballot asks for the next round (T, `/plot asap`, 2026-11-30)
 - **99.19** · automate footgun `brief-pointer-drift` (seen 5×), spec 99's ladder chunk.
-- **99.21** · automate footgun `worktree-no-env` (seen 2×), spec 99's ladder chunk.
-- **99.22** · automate footgun `sed-flattens-crlf` (seen 11×), spec 99's ladder chunk.
-- **99.23** · automate footgun `checks-not-yet-registered` (seen 4×), spec 99's ladder chunk.
-- **99.24** · automate footgun `harness-attribution-footer` (seen 11×), spec 99's ladder chunk.
-- **99.25** · automate footgun `msys-rev-path` (seen 6×), spec 99's ladder chunk.
 - **99.26** · automate footgun `ccr-graphql-403` (seen 2×), spec 99's ladder chunk.
 - **99.27** · automate footgun `worktree-no-node-modules` (seen 7×), spec 99's ladder chunk.
-- **99.28** · automate footgun `kind-cut-strands-route` (seen 2×), spec 99's ladder chunk.
 - **99.29** · automate footgun `brief-e2e-script-paths` (seen 2×), spec 99's ladder chunk.
 - **99.30** · automate footgun `gate-router-identity` (seen 2×), spec 99's ladder chunk.
 - **99.31** · automate footgun `red-leg-is-infra-noise` (seen 4×), spec 99's ladder chunk.
@@ -132,9 +126,9 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (held: T, 2026-12-07) | 3 left |
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
-| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 13 left |
+| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 7 left |
 | 208 | The review fixer's Retro route works, the report counts what the gate counts, and a trap a fix round could not file is read back | [208-rc2-retro-follow-up.md](208-rc2-retro-follow-up.md) | planned (**Asap**: RC2a, RC2b, RC2c) | 3 left |
-| 209 | The harness audit's fixes: one answer per rule, memory that stays small, watchers that see a long red, and a log that tells a run from a read | [209-ha1-harness-audit-fixes.md](209-ha1-harness-audit-fixes.md) | planned (**Asap**: HA1a, HA1b) | 12 left |
+| 209 | The harness audit's fixes: one answer per rule, memory that stays small, watchers that see a long red, and a log that tells a run from a read | [209-ha1-harness-audit-fixes.md](209-ha1-harness-audit-fixes.md) | planned (**Asap**: HA1a, HA1b) | 9 left |
 
 ## How the loop reads this folder
 

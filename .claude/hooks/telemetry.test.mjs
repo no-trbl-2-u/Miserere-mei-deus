@@ -23,6 +23,9 @@ let transcript
 before(() => {
   root = fs.mkdtempSync(path.join(os.tmpdir(), 'telemetry-hook-'))
   fs.mkdirSync(path.join(root, '.claude', 'hooks'), { recursive: true })
+  // The loop verbs a slash prompt may dispatch: a root skills/<verb>.md.
+  fs.mkdirSync(path.join(root, 'skills'), { recursive: true })
+  for (const v of ['march', 'next']) fs.writeFileSync(path.join(root, 'skills', `${v}.md`), `# ${v}\n`)
   // A minimal transcript: one main-thread assistant turn, plus a sidechain
   // turn on a different model that resolveModel must NOT pick up.
   transcript = path.join(root, 'transcript.jsonl')
@@ -296,6 +299,56 @@ test('other shell commands are not verb-reads', () => {
   ])
     fire('tool', { ...base(), tool_name: 'Bash', tool_input: { command } })
   assert.equal(verbRows().length, before)
+})
+
+// A13: `verb-read` means a dispatch. A read in a tick no loop verb's slash
+// prompt opened is a `skill-file-read`, once per verb per session.
+const fileReadRows = () => rows().filter((r) => r.includes('| skill-file-read |'))
+const readFile = (session, file_path) =>
+  fire('tool', { session_id: session, transcript_path: transcript, tool_name: 'Read', tool_input: { file_path } })
+
+test('a plain prompt that reads skills/next.md writes skill-file-read and no verb-read', () => {
+  clearTick()
+  const s = { session_id: 'a13-plain', transcript_path: transcript }
+  const v0 = verbRows().length
+  const f0 = fileReadRows().length
+  fire('prompt', { ...s, prompt: 'audit the harness' })
+  readFile('a13-plain', '/repo/skills/next.md')
+  assert.equal(verbRows().length, v0)
+  const added = fileReadRows().slice(f0)
+  assert.equal(added.length, 1, added.join('\n'))
+  assert.match(added[0], /\| skill-file-read \| next \|/)
+})
+
+test('a /march tick that reads skills/critique.md writes one verb-read', () => {
+  clearTick()
+  const s = { session_id: 'a13-march', transcript_path: transcript }
+  const v0 = verbRows().length
+  const f0 = fileReadRows().length
+  fire('prompt', { ...s, prompt: '/march' })
+  readFile('a13-march', '/repo/skills/critique.md')
+  readFile('a13-march', '/repo/skills/critique.md')
+  const added = verbRows().slice(v0)
+  assert.equal(added.length, 1, added.join('\n'))
+  assert.match(added[0], /\| verb-read \| critique \|/)
+  assert.equal(fileReadRows().length, f0)
+  // The next, plain prompt ends the dispatch: its read is only a read.
+  fire('prompt', { ...s, prompt: 'what does critique do?' })
+  readFile('a13-march', '/repo/skills/march.md')
+  assert.equal(verbRows().length, v0 + 1)
+  assert.equal(fileReadRows().length, f0 + 1)
+})
+
+test('the same verb read in three plain prompts of one session writes one skill-file-read', () => {
+  clearTick()
+  const s = { session_id: 'a13-three', transcript_path: transcript }
+  const f0 = fileReadRows().length
+  for (const prompt of ['one', 'two', 'three']) {
+    fire('prompt', { ...s, prompt })
+    readFile('a13-three', '/repo/skills/next.md')
+  }
+  const added = fileReadRows().slice(f0)
+  assert.equal(added.length, 1, added.join('\n'))
 })
 
 // The visual/e2e suite's run record (VE1b): a Bash call running one of its

@@ -1,0 +1,4289 @@
+# Queue archive
+
+> Rows the scripted prune (`node scripts/plan-prune.mjs`, run by `/consolidate`) moved out of
+> `plan/AUDIT.md`, `plan/CANDIDATES.md`, `plan/CRITIQUE.md` and `plan/notes.md`, byte for byte.
+> Append-only: nothing here is edited, and no size budget applies to it. Each entry sits between
+> a `plan-prune begin` line (source file, section, date, original line) and a `plan-prune end`
+> line; the text between them is the source's own bytes. Cut an entry out and paste it back at
+> its `line` to restore the source.
+
+<!-- plan-prune begin file=plan/AUDIT.md section=- date=2026-11-25 line=18 -->
+### [x] [loop-call] 2026-11-25 — the R11 watch is over: final counts, 2026-10-31 to 2026-11-25 — CLOSED via /oversight 2026-11-25
+- call: T chose "measure, then remove". `skills/oversight.md` §3 item 10 and §5 "Standing question R11" are deleted (due 2026-11-11), with their row in `docs/nexus-deviations.md`. This row keeps the window's result.
+- ticks that picked nothing: 1 of 35 `/march` ticks in `npm run telemetry -- --since 2026-10-31`. The `march` workflow is active on its 2-hourly cron (run 1085 on 2026-11-25), so telemetry may not hold every cloud tick.
+- PRs stuck: 7 of 342 `loop:pr` PRs carried `loop:pr-stuck`; 341 merged, 0 open. `pr-autofix.yml` has 3919 runs in all, not split by window.
+- shadow reviews: `pr-review.yml` has 2558 runs in all, not split by window; `not-pass` verdicts not counted.
+- intake used: 14 `/plot` and 2 `/messy` skill calls in telemetry; 9 `phases: plot` commits and 1 `plan(<topic>):` commit.
+- retros that fired: 8 `lessons: retro` commits, the last on 2026-11-06, against 181 `plan: close` and 32 `plan: phase X shipped` commits. The prefix is no longer what closers write (see the open `[process]` Retro row below), so this count does not say retros stopped. `plan/lessons.md`: 23 entries at `seen 2×` or more, 40 `guarded by` lines.
+- reversible by T: restore both sections from `git show 3d41ec1c:skills/oversight.md`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-23 line=1087 -->
+
+### [x] [tests] `combat-encounter`'s first capture in a full `verify:visual` run differs by one pixel (2026-10-20) — CLOSED 2026-11-23 (the CI renderer does not show it)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: VE1b's `SMOKE_RUNS=5` (PR #663) found the one nondeterministic route. In a full 13-route run, the first
+  live-fight capture differs from runs 2-5 at (127,64), the antialiased top-left corner of a 1px `blood` rounded
+  border (rgb 210,84,64 vs 204,81,62). It is byte-stable shot alone, after one other route, and in a standalone
+  probe, and no CSS animation is running at the ready signal. It stays under the 0.5% gate, but it blocks VE1's
+  "0 nondeterministic routes" Measure and any parallel capture.
+- next: once VE1c's CI step runs `SMOKE_RUNS=2`, read whether the CI renderer shows it. If it does, bisect the
+  preceding routes (`SMOKE_ONLY` with growing prefixes) to find the one that leaves state behind, and fix that
+  leak or give the live fight a fresh browser.
+- measured 2026-11-23: the row's `next` was to read the CI renderer once VE1c ran `SMOKE_RUNS=2`. Across the 30 newest unexpired `visual-smoke-<sha>` artifacts (37 routes, two shots each), `combat-encounter` matched its baseline and was never nondeterministic. The local one-pixel corner is not reproduced on the renderer of record, so no bisect is needed. The one route CI does flag is `cutscene` (4 of 30), filed as its own row.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-23 line=1102 -->
+### [x] [ci] The shadow review burns runs on cancel-in-progress: 418 of ~1000 `pr-review.yml` runs cancelled (2026-10-17..27) (T, via /oversight 2026-10-27) — CLOSED 2026-11-23 (measured: the paid part is no longer thrown away)
+- category: ci
+- impact: 5
+- ease: 6
+- detail: R11 watch count for the window since the 2026-10-17 oversight:
+  `pr-review.yml` 506 success, 73 failure, 418 cancelled, 3 blank. The job's
+  concurrency `pr-review-<PR>` with `cancel-in-progress: true` (brief RV1)
+  throws away a review whenever a new head lands mid-run (autofix, merges of
+  main into the PR head, the loop's own follow-up pushes). Measure how many
+  cancelled runs had already reached the Claude step (the paid part), then
+  pick the fix: debounce (wait N minutes for the head to settle before the
+  Claude step), skip the review on heads that only merge `main`, or let a run
+  finish once Claude has started. File the choice as `[loop-call]` residue.
+- next: `/iterate` (measure, then the workflow change).
+- measured 2026-11-23: the last 100 `pr-review.yml` runs (2026-11-22T20:42Z to 2026-11-23T21:40Z) are 60 success, 23 failure, 16 cancelled, 1 blank, so the cancel share fell from 42% to 16%. Of the 16 cancelled runs, 15 were cancelled before the Claude step: in `verify-gate`'s free wait for the head's `verify-*` runs (11), in checkout or setup (4), or in the report-only mutation job. Only 1 reached "Run Claude Code", and it was cancelled after 2 minutes. The workflow now gates the review behind `verify-gate` (its own `pr-review-gate-<PR>` group), so a head that is superseded mid-CI is dropped before the paid step. No debounce is needed; reopen if a later window shows more than 2 cancels in 100 at the Claude step.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-23 line=1118 -->
+### [x] [tests] HIGH: the defender lane bot's end deck ties merciful on seed 7 after the mercy check moved to the lethal blow (fix-ci, verify-mechanics run 45254682167, 2026-11-23) — CLOSED 2026-11-23 (f98c0d02b took the row's second option: the lane-lead check reads only cleared runs, so a run that dies early is exempt; the bot's drafting rule and its policy test are unchanged; `jest sim/` green on main)
+- category: tests
+- impact: 7
+- ease: 5
+- detail: `axiomancer-mobile/sim/run-archetypes.test.ts` "the defender bot ends every run with more defender cards than of any other card lane" fails on seed 7 (`defender=6 does not lead merciful=6`); it reproduces on `main`. PRs #1711/#1712 (187.1, mercy check at the lethal blow) moved the check's rng draw into the fight loop, so every seeded run's stream shifted and seed 7 now offers the defender bot few defender cards (offers heavy in `mc-*`/`bp-*`). With no own-lane offer, `archetypePolicy.pickReward` (`axiomancer-mechanics/src/Game/run-sim/run-policy.archetypes.ts`) takes the best keyword-kin card via `bestLaneOffer`, which gave it five merciful cards (starter has one) and ended the run at defender=6, merciful=6. Not a hazard-pick issue (tried `pickHazardCard` lane-aware: seed 7 unchanged). Tried capping kin picks so a neighbour lane never catches the bot's own lane: seed 7 and the archetype test go green, but `run-policy.archetypes.test.ts` "pick their own lane first, then the elite upgrade of a lane card, then a card of their keywords, else skip" fails, because the pinned policy says kin cards are taken. Reverted: changing the bot's drafting rule is a design call, not a CI fix.
+- next: decide the rule (cap kin picks and update the policy test, or change the seed set / treat a run that ends in defeat as exempt from the lane-lead check), then apply in one change.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-23 line=1125 -->
+### [x] [content] Card-rules fence: 18 Blood Price cards pinned over the complexity budget (Phase CS1, 2026-10-13) — CLOSED 2026-11-23 (RK1a, #1712: every card is ranked by its text, so each card's rank now carries its keywords and conditions; all complexity-budget pins left `card-rules.exemptions.json`, and the fence passes on main)
+- category: content
+- impact: 4
+- ease: 6
+- source: Phase CS1 (`axiomancer-mechanics/src/Cards/e2e/card-rules.engine.test.ts`, rule `complexity-budget`); pinned in `card-rules.exemptions.json`.
+- detail: every Blood Price card is rank 1 (Ash), and the budget T ratified (ballot §9) allows Ash 1 keyword beyond DEAL and GUARD and no condition; a Global's trigger counts as a condition. One item per pinned card:
+  - [ ] P-03a: 1 condition (at half VITAE), max 0.
+  - [ ] P-04c: 1 condition (at half VITAE), max 0.
+  - [ ] P-05b: 2 keywords (SACRIFICE, VULNERABLE), max 1.
+  - [ ] P-08d: 2 keywords (SACRIFICE, TETHER), max 1.
+  - [ ] P-09b: 2 keywords (SACRIFICE, VULNERABLE), max 1.
+  - [ ] P-10c: 1 condition (trigger: sac), max 0.
+  - [ ] E-02d: 2 keywords (SACRIFICE, TETHER), max 1.
+  - [ ] E-03d: 2 keywords (LEECH, SACRIFICE), max 1; 1 condition (trigger: turn), max 0.
+  - [ ] E-04c: 2 keywords (SACRIFICE, WAIVE), max 1.
+  - [ ] E-05n (Open Vein): 3 keywords (LEECH, SACRIFICE, TETHER), max 1.
+  - [ ] E-09n (Crimson Pact): 1 condition (trigger: sac), max 0.
+  - [ ] E-10d: 2 keywords (SACRIFICE, TETHER), max 1.
+  - [ ] M-01d: 2 keywords (HEAL, LEECH), max 1.
+  - [ ] M-03d: 1 condition (at half VITAE), max 0.
+  - [ ] M-04n (Transfusion): 2 keywords (HEAL, SACRIFICE), max 1.
+  - [ ] M-05b: 1 condition (at half VITAE), max 0.
+  - [ ] M-07a: 2 keywords (HEAL, VULNERABLE), max 1; 1 condition (each time), max 0.
+  - [ ] M-08d: 2 keywords (LEECH, SACRIFICE), max 1; 1 condition (trigger: sac), max 0.
+- next: T's next card session (D37). Ballot §3 ("rank follows complexity") points at re-ranking these cards rather than cutting keywords; either way the change is a card change. Re-seed the fixture after it (`docs/card-spec.md` §17). The loop does not touch these cards.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-23 line=1151 -->
+### [x] [content] Card-rules fence: 22 Elementalist cards pinned over the complexity budget, one over the Global template (Phase EL1c, 2026-10-24) — CLOSED 2026-11-23 (RK1a, #1712: the re-rank clears every complexity-budget pin; no Elementalist exemption of any rule remains in `card-rules.exemptions.json`, so the Global-template item passes too, and the fence passes on main)
+- category: content
+- impact: 3
+- ease: 6
+- source: Phase EL1c (`axiomancer-mechanics/src/Cards/e2e/card-rules.engine.test.ts`); pinned in `card-rules.exemptions.json`.
+- detail: every Elementalist card is rank 1 (Ash), as Blood Price. Most print two or three weather keywords (BLIZZARD, DRAW, INFERNO, STORM, FROZEN, HEAL, VULNERABLE) where Ash allows 1, and the ⟳ Globals and the "if the foe is burning / FROZEN" lines carry a condition where Ash allows none:
+  - [ ] Over on keywords: P-06, P-08, P-09, E-03, E-05, E-07, E-08, E-10, M-01, M-02, M-03, M-04 (3), M-07, M-09.
+  - [ ] Over on conditions: P-01, M-06 (`if`); E-06 (trigger).
+  - [ ] Over on both: P-07, P-10, E-09, M-08, M-10.
+  - [ ] Global template: E-06 prints "(while in play)" in its body, a duration word (T's note's wording).
+- next: T's revisions (lane-creator step 7): re-rank or trim, as for Blood Price. Re-seed the fixture after it.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1163 -->
+### [x] [tooling] `guard.mjs` greps the whole command string, so quoted text trips its rules — CLOSED 2026-11-22 (T approved the attended rewrite via /oversight; this PR: argv matching)
+- category: tooling
+- impact: 4
+- ease: 5
+- detail: three confirmed instances of one shape. The 2026-08-22 content-pipelines
+  audit found two: an emoji inside quoted CARD TEXT read as a commit-trailer
+  violation, and `backgroundedGate`'s regex catching any command containing the
+  word "test". A third hit 2026-08-27 during Phase 72: a `git commit` was
+  rejected for a forbidden push flag that appeared only as QUOTED PROSE inside
+  the heredoc message — the brief was documenting which verbs stay denied. The
+  guard cannot tell a command from text inside a command.
+- why it matters: each instance costs a retry and teaches the loop to avoid
+  writing about the rules it enforces, which is the opposite of what the plan
+  files are for. The failure is silent-ish (a blocked tool call, not a wrong
+  result), so it accumulates rather than being fixed.
+- next: parse before matching. The push-flag and trailer rules should apply to
+  the command's own argv, not to heredoc bodies or `-m` message contents; the
+  `-m` body already has its own dedicated lint pass, so the general grep can
+  exclude it. `backgroundedGate` should match a test COMMAND, not the substring.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1183 -->
+### [x] [content] roster: the Bleeding Signet is granted by nothing (item-ungranted, RH1, 2026-10-13) — CLOSED 2026-11-22 (183.1: the Signet is an elite drop; roster health no longer pins it)
+- category: content
+- impact: 4
+- ease: -
+- detail: `npm run roster-health -w axiomancer-mechanics` reports
+  `relic-bleeding-signet` (`Items/relic.library.ts`) as an orphan: no
+  cache, shop, loot table, starting loadout or reward carries it; only the
+  dev menu's GET ALL RELICS hands it over. Pinned in
+  `World/e2e/roster-health.engine.test.ts` (`PINNED_ORPHANS`).
+- next: needs a brief T approves: stage it, grant it, or retire it (D88).
+  The pin changes in the same change.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1195 -->
+### [x] `deploy:check` is unusable from remote web sessions — 401 "Token rejected" — CLOSED 2026-11-22 (this PR: deploy-check.mjs token falls back GH_TOKEN, GITHUB_TOKEN, GH_PAT; bearings note; scripts/deploy-check-token.test.mjs)
+- category: debt
+- impact: 4
+- ease: 5
+- detail: filed 2026-07-18 (oversight session residue). Running
+  `npm run deploy:check` from a Claude Code web session fails with
+  `GitHub Actions API error: 401 Unauthorized / Token rejected` — the
+  script needs the repo-scoped `GH_TOKEN` from `.env`, which is
+  gitignored and absent in remote containers. The session fell back to
+  the GitHub MCP Actions API (which authenticates fine) to confirm
+  CI-green, but nothing records that fallback, so every skill step that
+  says "run `npm run deploy:check`" (oversight §7, ship-a-phase §10,
+  bearings' deploy gate) silently dead-ends in web sessions. Fix
+  options: teach `scripts/deploy-check.mjs` to fall back to a
+  `GITHUB_TOKEN`-style env var when `GH_TOKEN` is absent, and/or state
+  the MCP fallback in bearings' deploy-gate section so remote sessions
+  know the sanctioned path.
+- next: /iterate (deploy-check.mjs env fallback + a bearings note)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1214 -->
+### [x] [gap] `npx playwright install chromium --with-deps` hung on an unreachable apt mirror, killing a full `march` tick — CLOSED 2026-11-22 (this PR: step-level timeout-minutes: 10 on every playwright --with-deps install step)
+- category: gap
+- impact: 5
+- ease: 5
+- detail: filed 2026-08-19 (digest pulse). Run `32226765299` (the
+  2026-08-19 07:12 scheduled `march` tick) hung inside the shared
+  `_claude-skill.yml` setup step (`npx playwright install chromium
+  --with-deps`, used by both `march` and `night`) — its underlying
+  `apt-get update` retried `azure.archive.ubuntu.com` for over an hour
+  (07:13:53 -> 08:27:49, zero progress the entire window, log lines
+  `Ign:2..23` repeating) before the job's `timeout_minutes: 75` ceiling
+  force-cancelled it. No commit resulted; the tick is a total loss, not
+  a partial one — distinct from the already-filed "march ticks are
+  creeping toward the job timeout" row above (that one is real work
+  outgrowing the ceiling; this one is an idle apt-mirror hang eating
+  the whole budget while nothing runs). `verify-mechanics.yml` and
+  `verify-mobile.yml` carry their own copy of the same install command,
+  so the exposure isn't march-specific, just unluckiest there because
+  that job runs unattended on the longest cadence.
+- next: /iterate. `--with-deps` re-runs `apt-get update && apt-get
+  install` on every invocation with no cache and no timeout around the
+  network call; caching the installed apt packages (or the Playwright
+  browser + its system deps together, keyed on the pinned Playwright
+  version) removes the network dependency from the common path
+  entirely. A cheaper interim fix: wrap the install step in a short
+  step-level `timeout-minutes` so a mirror hang fails fast and loud
+  instead of silently eating the whole job ceiling.
+- recurrence (2026-08-21 digest pulse): run `32290461478` (the
+  2026-08-19 18:59 scheduled `march` tick) hit the identical signature —
+  `apt-get update` stuck retrying `azure.archive.ubuntu.com` from
+  18:59:49 with zero progress until the ceiling force-cancelled it at
+  20:14:33, another total loss. Second confirmed occurrence in 12 hours;
+  still unfixed, still `/iterate`-shaped, not re-scored.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1248 -->
+### [x] [debt] TRIM THE FAT T2a merged unverified — finish list (2026-09-25) — CLOSED 2026-11-22 (this PR: `MapState.hazardOutcomes` / `HazardNodeOutcome` / `HazardModifierEntry` removed from the shape and the new-map seed; the load-time cleanup `dropRetiredMapFields` strips the key from every map an old save holds, no version bump since only the current version loads; the `buff_all_stats_up` / `debuff_curse` half was already stale, both now only on the deprecated-effects list)
+- **Context:** owner call 2026-09-25 — T2a merged mid-work without re-running the gates. Full hand-off: the T2a hand-off brief (deleted; see history).
+- **Still open:** write-never `MapState.hazardOutcomes` / `HazardNodeOutcome` — left in place (a v26 hop to strip a harmless field is churn; strip it the next time a save hop lands for another reason). `buff_all_stats_up` / `debuff_curse` carry only an inert `rollModifier` and nothing applies them — `/adjust-keywords` call (deprecated-effects list).
+- **Deviation from the spec, kept deliberately:** `combat.autoplay` moved to `src/test-utils/` (three surviving tests use it); `isRouteBlocked` kept (live movement check); `validateInteractions` kept (guards the live interaction registry).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1253 -->
+### [x] [1.5] Unbounded keepsake/death flag growth on long saves — CLOSED 2026-11-22 (this PR: measured stale, no cap needed; the soak test `axiomancer-mobile/state/e2e/rest-flag-soak.engine.test.ts` runs 200 rest + loot-cache nights with a scarring cliff every tenth and pins the record flags at or under the new-game count. `night-keepsake:`, `cache-keepsake:` and `gleaning-token-banked:` have no writer left (memoir reads only what old saves carry, already de-duplicated); `hazard-scar:` is cleared by every rest; `hazard-death:` is one tombstone per survived hazard death that `hazardDeathCount` counts, and a run over empties `flags`, so a cap would change the memoir's count and none was added. The growth the soak did find, `hazard-card:` flags, is the hazard deck itself (one per CRACK dealt by a failed cliff), counted not capped)
+- category: debt
+- impact: 3
+- ease: 5
+- detail: `night-keepsake:`, `hazard-scar:`, `hazard-death:`,
+  `gleaning-token-banked:` accumulate with no consumer/cap. A
+  long-save soak test could trip on this.
+- next: /iterate
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1262 -->
+### [x] The Phase-169 loadout path is dead in the shipped runtime — CLOSED 2026-11-22 (T ruled delete, via /oversight; this PR: deleted `combat.loadout.ts` (codec, `addToLoadout`, `removeFromLoadout`), the `flags` read in `buildCombatDeck` and its `flags` parameters (`initializeCombatEncounter`, `removeCardFromCombatDeck`, `CombatEncounterPanel`), the removal loadout reconciliation and their tests; a stray flag is inert and the v23 hop already stripped them, so no migration)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: filed 2026-08-08 by Phase 52a. `createNewGameState` seeds only the
+  2 `STARTING_CARD_IDS` loadout flags and mobile never writes loadout flags
+  afterward, while `initializeCombatEncounter` calls `buildCombatDeck(player)`
+  with no flags at all. 52a's loadout reconciliation is correct and tested,
+  but nothing exercises it end to end. Pairs with the row above.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1272 -->
+### [x] [2.1] Two agent-e2e walkthroughs describe a deleted engine surface — CLOSED 2026-11-22 (this PR: deleted `skill-learning` and `tier2-skill-chain` (goal.md and json) and their two README rows)
+- category: gap
+- impact: 3
+- ease: 7
+- detail: spotted 2026-07-10 during the `/consolidate` terminology
+  sweep design (phase 25). `axiomancer-mechanics/automation/scripts/
+  walkthroughs/skill-learning.goal.md` names
+  `learnSkill(character, skillId)` from `src/Skills/skill.engine.ts`;
+  `tier2-skill-chain.goal.md` narrates `executeSkill`/`basePower` in
+  the same retired vocabulary (`base-power` and `src-skills-path` are
+  both live `lexicon.json` rows for exactly this concept). Neither
+  `src/Skills/` nor `learnSkill` exist in `axiomancer-mechanics/src`
+  today. Both files sit in `automation/`, a lexicon-exempt
+  dated-record zone, so `check-lexicon` never sees them, and their
+  paired `.json` scripts may already be dead too (`node
+  automation/agent-e2e.mjs skill-learning` / `tier2-skill-chain`
+  would confirm). Left un-deleted per the janitor mandate's
+  suspected-dead-file rule — the automation/README.md inventory
+  table and the harness owner should confirm dead-vs-superseded
+  before removal.
+- next: /iterate
+- update (`/iterate` investigation, 2026-09-11, no code shipped — this
+  tick's one fix went to the [1.8] tray-die a11y row instead): confirmed
+  dead, not superseded — `axiomancer-mechanics/docs/lexicon.json`'s own
+  `retired` registry (`src-skills-path`, since "2026-07 (PR #48 deleted
+  the dead src/Skills/ ability system; see CHANGELOG 'De-conflation')")
+  already rules this: the whole `src/Skills/` tier-ability system
+  (`learnSkill`, `executeSkill`, `SkillLookup`, `skillLibrary`) is gone
+  from `src/`, replaced by the SignatureSkill family (a separate living
+  concept). Both goal.md/json walkthrough pairs are safe to delete next
+  pick, per the row's own scoped ask. **Wider scope found while
+  checking:** `learnSkill`/`executeSkill` are NOT confined to these two
+  automation files — `README.md`'s Skills feature-table row,
+  `docs/testing.md`, `docs/oaths.md`, and specs 06/14/25/31 all still
+  describe the retired system in detail, several citing Phase
+  30-66-numbered work as if current. That is a much larger, higher-risk
+  doc-rewrite than this row's "two automation files" framing (touches
+  the canonical feature-table, not a lexicon-exempt dated-record zone)
+  — filed here rather than attempted blind; a future pick should treat
+  the automation-file deletion and the README/specs rewrite as two
+  separate scoped fixes, not one.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1314 -->
+### [x] Worktree sessions resolve the wrong TypeScript — mechanics verify gate fails with TS5095 — CLOSED 2026-11-22 (this PR: mechanics `tsconfig.json` uses `module`/`moduleResolution` `node16`, valid under TS 5.9 and 6; `ts-node` keeps commonjs+bundler via its own override; `game.cli.ts` lazy loads use `require` and one test import gains `.js`; `tsc`, cli, tests and build pass under both)
+- category: debt
+- impact: 4
+- ease: 7
+- detail: surfaced 2026-07-17 during the starter-deck-presets rename.
+  `npm run verify` in `axiomancer-mechanics` fails from any
+  `.claude/worktrees/*` checkout with `TS5095: Option 'bundler' can
+  only be used when 'module' is set to 'preserve' or es2015+`. Root
+  cause: the mechanics tsconfig (module `commonjs` +
+  moduleResolution `bundler`) is accepted by TypeScript 6.0.3
+  (installed at `axiomancer-mechanics/node_modules`) but rejected by
+  5.9.3 (repo-root `node_modules`); worktrees have no local install,
+  so Node walks up past the worktree into the root and picks 5.9.3.
+  Every worktree session must hand-invoke the 6.0.3 `tsc.js` to run
+  the gate. Fix options: align the root TypeScript devDependency to
+  6.x, make the tsconfig valid under both (e.g. module `preserve` or
+  moduleResolution `node`), or install per-worktree. A task chip was
+  also filed from the session.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1333 -->
+### [x] [content] Engine-generated "the enemy" strings survived the phase-40 card-text grammar pass — CLOSED 2026-11-22 (this PR: `mechanicHeadline` now says "the foe"; the seven `combat.cards.ts` sites were already fixed earlier; no test pinned the old prose)
+- category: content
+- impact: 3
+- ease: 5
+- detail: filed 2026-08-23 by phase 40 (card-text grammar + full copy
+  pass). That phase fixed the FIXED VOCABULARY rule ("the foe", not "the
+  enemy") across every AUTHORED string: `cards.library.ts`
+  `paidSummary`/`persistentEffect` (31 cards) and mobile
+  `state/combat/keywords.ts` `KEYWORD_GLOSS`/`SYSTEM_GLOSSARY` (17
+  entries), each now lint-enforced. Two adjacent surfaces still say "the
+  enemy" and were deliberately left out of that pass (bounded scope, not
+  an oversight): the ENGINE's own generated strings in
+  `axiomancer-mechanics/src/Combat/combat.cards.ts`
+  (`statePredicateText`'s `UNMOVED`/`enemy-drew-blood` clauses, the hex
+  `Attaches to the enemy.` suffix, the `lock_stance` and
+  `boost_all_dots` mechanic-text lines — 7 total sites) and the mobile
+  presenter's per-mechanic `verbLine` prose in
+  `axiomancer-mobile/state/presenters/combat-encounter.engine.ts`
+  (`mechanicHeadline`, ~30 entries, several also carrying stray em
+  dashes/semicolons the phase-40 lint never reached). Neither surface has
+  a lint today. A future pass: rename the 7 mechanics sites (cheap,
+  bounded — plus its `choir-card-wording.engine.test.ts` assertions that
+  pin `UNMOVED (the enemy dealt you no damage last round)` / `the enemy
+  drew blood since your last turn` / `Attaches to the enemy.` literally),
+  then decide whether `mechanicHeadline`'s much larger prose set is worth
+  a dedicated sweep or a standing lint of its own.
+- next: /iterate
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1361 -->
+### [x] [debt] Five code-side defects surfaced by the 2026-09-23 comments audit (2026-09-23) — CLOSED 2026-11-22 (this PR: `parsePricingComments` and its `pricing` field deleted from `export-catalog.ts`; `combat-sim.cli.ts` usage already matched its real flags (grey-strike, grey-ward); `axio-mcp-server.mjs` `ensureFresh` now stats the Cards, Effects, Enemy and Atlas trees plus `combat.cards.ts` and `combat.rewards.ts`; items 3 and 4 were already gone)
+- category: debt
+- impact: 4
+- ease: 6
+- detail: comment-vs-code mismatches where the CODE is the stale side. Each
+  was left untouched by the docs PR (the two one-liners it did fix:
+  `verify-drift.yml` now triggers on `enemy-keywords.ts`;
+  `check-naming-law.mjs` now sweeps `apocrypha.cards.ts`).
+  1. `axiomancer-mechanics/scripts/export-catalog.ts:106-113` —
+     `parsePricingComments` reads `src/Cards/cards.library.ts`, which is the
+     aggregator since THE BIG NUMBERS REWRITE; the `// pts:` blocks live in
+     `src/Cards/library/*.cards.ts`, so catalog pricing is always empty.
+     Confidence 60.
+  2. `axiomancer-mechanics/src/CLI/combat-sim.cli.ts:11-13,43-45` — usage
+     text and default loadout name `slippery-slope`, `brace-for-impact`,
+     `festering-argument`, `soft-word`; none exist in the card library.
+     Confidence 50 that the default path is broken (may fall through).
+  3. `axiomancer-mechanics/src/Effects/world-tick.ts` —
+     `processWorldEffectTick` has no caller outside tests in mechanics or
+     mobile; `World/world.reducer.ts:206` used to point at a
+     `Game/world.orchestrator.ts` that does not exist. Either wire it into
+     `moveToNode` or delete it. Confidence 60.
+  4. `axiomancer-mechanics/src/Effects/index.ts:167-190` —
+     `TIER1_EFFECT_MAP` maps to `tier1_*` ids absent from both effect
+     libraries (the deprecated-effects test bans them), so
+     `applyTier1CombatEffect` always returns `noChange`; likewise
+     `Enemy/enemy.library.ts:89-92` `T1_DEFAULT`. Delete or re-point.
+     Confidence 80.
+  5. `scripts/axio-mcp-server.mjs:39-62` — `ensureFresh` stats only
+     `Cards/cards.library.ts` and `Effects/effects.library.ts`; an edit to
+     `Cards/library/*.cards.ts` does not bump the mtime, so the "mid-session
+     edit is caught" claim in its header is false for card edits.
+     Confidence 50.
+  Also observed: `scripts/check-baseline-freshness.mjs:33-41` says
+  `World/Continents/**` is import-disjoint from Combat/Cards/Enemy/Character,
+  but `Enemy/index.ts` and `Enemy/types.ts` type-import `MapName` from
+  `../World/map.library` (runtime-erased, so the sweep numbers are unaffected).
+- next: `/iterate` — verify each with a failing test first (1, 4 and 5 are
+  cheap to witness), then fix or delete; 3 is a design call (wire or remove)
+  and needs a `[loop-call]` note in the commit body.
+- note 2026-09-25 (T4 compaction): items 3 (`Effects/world-tick.ts`) and 4
+  (`TIER1_EFFECT_MAP`, `T1_DEFAULT`) no longer exist — deleted in T2a. Items 1, 2
+  and 5 re-read live at `d615a35d`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1405 -->
+### [x] [debt] Source comments still name the retired `/deck-tuning` loop (2026-09-25) — CLOSED 2026-11-22 (this PR: reworded all 16 mentions in 8 mechanics src files to "the card-tuning loop" (no `/adjust-cards` command exists now; it is paused/retired too))
+- category: debt
+- impact: 2
+- ease: 8
+- detail: D10 retired `/deck-tuning` in T5 (#378). The instruction surfaces
+  were repointed to `/adjust-cards`, but about 30 provenance comments in
+  `axiomancer-mechanics/src/` still name it as the tuning loop. They were
+  left alone deliberately to keep the T5 PRs collision-free. Examples:
+  `combat.engine.ts:147-215`, `combat.playtest.ts`, `cards.pricing.ts`,
+  `cards.sandbox.ts`, `combat.objective.ts`, and the e2e headers.
+- next: `/iterate`, bundled with the next mechanics-source PR that
+  re-stamps the baseline anyway. Reword to `/adjust-cards`, or to "the
+  tuning loop (rebuild pending, jot `1fc33003`)" where the old loop's
+  A/B surface is meant.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1420 -->
+### [x] [content] measured drift: bw-k2/saint-beneath blood-price lowestVitaeFractionP10 0.66 -> 0.11 (even, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1516
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the blood-price deck (even spread) from 0.66 at 72b245d to 0.11 at a2fcf7b (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-11-09: body-mind 0.69 -> 0.21 at a2fcf7b
+- evidence 2026-11-09: body 0.67 -> 0.23 at a2fcf7b
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1430 -->
+### [x] [content] measured drift: bw-k2/saint-beneath elementalist lowestVitaeFractionP10 0.91 -> 0.75 (even, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1517
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the elementalist deck (even spread) from 0.91 at 72b245d to 0.75 at a2fcf7b (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1438 -->
+### [x] [content] measured drift: bw-k2/saint-beneath elementalist meanRounds 4.8 -> 7.8 (even, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1518
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-k2/saint-beneath with the elementalist deck (even spread) from 4.8 at 72b245d to 7.8 at a2fcf7b (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-11-09: body-mind 4.5 -> 7.2 at a2fcf7b
+- evidence 2026-11-09: body 4.4 -> 7.4 at a2fcf7b
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1448 -->
+### [x] [content] measured drift: bw-k2/saint-beneath blood-price+half lowestVitaeFractionP10 0.70 -> 0.33 (even, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1519
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the blood-price+half deck (even spread) from 0.70 at 72b245d to 0.33 at a2fcf7b (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-11-09: body-mind 0.73 -> 0.36 at a2fcf7b
+- evidence 2026-11-09: body 0.75 -> 0.37 at a2fcf7b
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1458 -->
+### [x] [content] measured drift: bw-k2/saint-beneath blood-price+half meanRounds 4.9 -> 7.8 (even, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1520
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-k2/saint-beneath with the blood-price+half deck (even spread) from 4.9 at 72b245d to 7.8 at a2fcf7b (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-11-09: body-mind 4.5 -> 7.6 at a2fcf7b
+- evidence 2026-11-09: body 4.3 -> 7.1 at a2fcf7b
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1468 -->
+### [x] [content] measured drift: bw-k2/saint-beneath elementalist~20of30 meanRounds 5.2 -> 8.8 (even, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1521
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-k2/saint-beneath with the elementalist~20of30 deck (even spread) from 5.2 at 72b245d to 8.8 at a2fcf7b (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-11-09: body-mind 4.9 -> 8.0 at a2fcf7b
+- evidence 2026-11-09: body 4.8 -> 8.0 at a2fcf7b
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1478 -->
+### [x] [content] measured drift: bw-k2/saint-beneath mixed~20of60 lowestVitaeFractionP10 0.74 -> 0.48 (even, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1522
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the mixed~20of60 deck (even spread) from 0.74 at 72b245d to 0.48 at a2fcf7b (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-11-09: body-mind 0.75 -> 0.49 at a2fcf7b
+- evidence 2026-11-09: body 0.76 -> 0.48 at a2fcf7b
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1488 -->
+### [x] [content] measured drift: cw-17/death-beholder grey+bare lowestVitaeFractionP10 0.28 -> 0.52 (even, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1523
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for cw-17/death-beholder with the grey+bare deck (even spread) from 0.28 at 72b245d to 0.52 at a2fcf7b (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-11-09: body 0.62 -> 0.77 at a2fcf7b
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1497 -->
+### [x] [content] measured drift: ld-16/death-beholder grey+bare lowestVitaeFractionP10 0.00 -> 0.22 (even, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1524
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for ld-16/death-beholder with the grey+bare deck (even spread) from 0.00 at 72b245d to 0.22 at a2fcf7b (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1505 -->
+### [x] [content] measured drift: bw-w5/wreckmaster grey meanRounds 8.9 -> 11.2 (even, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1493
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-w5/wreckmaster with the grey deck (even spread) from 8.9 at 587ec54 to 11.2 at beb11aa (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-11-09: body-mind 8.9 -> 11.2 at beb11aa
+- evidence 2026-11-09: body 8.9 -> 11.2 at beb11aa
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1515 -->
+### [x] [content] measured drift: bw-w5/wreckmaster grey+bare lowestVitaeFractionP10 0.08 -> 0.42 (even, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1494
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-w5/wreckmaster with the grey+bare deck (even spread) from 0.08 at 587ec54 to 0.42 at beb11aa (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-11-09: body-mind 0.08 -> 0.42 at beb11aa
+- evidence 2026-11-09: body 0.08 -> 0.42 at beb11aa
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1525 -->
+### [x] [content] measured drift: bw-w5/wreckmaster grey+bare meanRounds 11.0 -> 13.3 (even, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1495
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-w5/wreckmaster with the grey+bare deck (even spread) from 11.0 at 587ec54 to 13.3 at beb11aa (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-11-09: body-mind 11.0 -> 13.3 at beb11aa
+- evidence 2026-11-09: body 11.0 -> 13.3 at beb11aa
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1535 -->
+### [x] [content] measured drift: bw-k2/saint-beneath grey lowestVitaeFractionP10 0.38 -> 0.70 (even, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1485
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the grey deck (even spread) from 0.38 at 0105f1f to 0.70 at 587ec54 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-11-09: body-mind 0.44 -> 0.69 at 587ec54
+- evidence 2026-11-09: even 0.70 -> 0.54 at a2fcf7b
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1545 -->
+### [x] [content] measured drift: bw-k2/saint-beneath grey meanRounds 6.0 -> 10.0 (even, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1486
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-k2/saint-beneath with the grey deck (even spread) from 6.0 at 0105f1f to 10.0 at 587ec54 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-11-09: body-mind 5.5 -> 9.6 at 587ec54
+- evidence 2026-11-09: body 5.0 -> 9.4 at 587ec54
+- evidence 2026-11-09: even 10.0 -> 23.5 at a2fcf7b
+- evidence 2026-11-09: body-mind 9.6 -> 20.4 at a2fcf7b
+- evidence 2026-11-09: body 9.4 -> 17.8 at a2fcf7b
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1558 -->
+### [x] [content] measured drift: bw-k2/saint-beneath grey+bare winRate 84% -> 98% (even, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1487
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the grey+bare deck (even spread) from 84% at 0105f1f to 98% at 587ec54 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1566 -->
+### [x] [content] measured drift: bw-k2/saint-beneath grey+bare lowestVitaeFractionP10 0.00 -> 0.65 (even, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1488
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the grey+bare deck (even spread) from 0.00 at 0105f1f to 0.65 at 587ec54 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-11-09: body-mind 0.16 -> 0.68 at 587ec54
+- evidence 2026-11-09: body 0.40 -> 0.69 at 587ec54
+- evidence 2026-11-09: even 0.65 -> 0.49 at a2fcf7b
+- evidence 2026-11-09: body-mind 0.68 -> 0.51 at a2fcf7b
+- evidence 2026-11-09: body 0.69 -> 0.54 at a2fcf7b
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1579 -->
+### [x] [content] measured drift: bw-k2/saint-beneath grey+bare meanRounds 7.0 -> 12.4 (even, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1489
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-k2/saint-beneath with the grey+bare deck (even spread) from 7.0 at 0105f1f to 12.4 at 587ec54 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-11-09: body-mind 6.4 -> 10.8 at 587ec54
+- evidence 2026-11-09: body 5.8 -> 10.2 at 587ec54
+- evidence 2026-11-09: even 12.4 -> 32.6 at a2fcf7b
+- evidence 2026-11-09: body-mind 10.8 -> 25.8 at a2fcf7b
+- evidence 2026-11-09: body 10.2 -> 22.7 at a2fcf7b
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1592 -->
+### [x] [content] measured drift: bw-k2/saint-beneath mixed~20of60 meanRounds 4.5 -> 7.0 (even, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1490
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-k2/saint-beneath with the mixed~20of60 deck (even spread) from 4.5 at 0105f1f to 7.0 at 587ec54 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-11-09: body-mind 4.2 -> 6.6 at 587ec54
+- evidence 2026-11-09: body 4.0 -> 6.3 at 587ec54
+- evidence 2026-11-09: even 7.0 -> 11.7 at a2fcf7b
+- evidence 2026-11-09: body-mind 6.6 -> 11.0 at a2fcf7b
+- evidence 2026-11-09: body 6.3 -> 10.8 at a2fcf7b
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1605 -->
+### [x] [content] measured drift: bw-k2/saint-beneath blood-price meanRounds 3.1 -> 5.4 (body-mind, 2026-11-09) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1491
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-k2/saint-beneath with the blood-price deck (body-mind spread) from 3.1 at 0105f1f to 5.4 at 587ec54 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-11-09: body 2.9 -> 5.5 at 587ec54
+- evidence 2026-11-09: even 5.0 -> 8.8 at a2fcf7b
+- evidence 2026-11-09: body-mind 5.4 -> 8.2 at a2fcf7b
+- evidence 2026-11-09: body 5.5 -> 8.1 at a2fcf7b
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1617 -->
+### [x] [content] measured drift: bw-w5/green-jelly grey lowestVitaeFractionP10 0.25 -> 0.90 (even, 2026-10-30) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1141
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-w5/green-jelly with the grey deck (even spread) from 0.25 at e36c9b8 to 0.90 at 00e0876 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-10-30: body-mind 0.25 -> 0.90 at 00e0876
+- evidence 2026-10-30: body 0.25 -> 0.90 at 00e0876
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1627 -->
+### [x] [content] measured drift: bw-w5/green-jelly mixed~20of60 lowestVitaeFractionP10 0.72 -> 0.88 (even, 2026-10-30) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1142
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-w5/green-jelly with the mixed~20of60 deck (even spread) from 0.72 at e36c9b8 to 0.88 at 00e0876 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-10-30: body-mind 0.72 -> 0.88 at 00e0876
+- evidence 2026-10-30: body 0.72 -> 0.88 at 00e0876
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1637 -->
+### [x] [content] measured drift: bw-k2/death-beholder grey lowestVitaeFractionP10 0.00 -> 0.23 (body-mind, 2026-10-30) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1143
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/death-beholder with the grey deck (body-mind spread) from 0.00 at e36c9b8 to 0.23 at 00e0876 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1645 -->
+### [x] [content] measured drift: bw-c1/green-jelly grey lowestVitaeFractionP10 0.76 -> 0.96 (even, 2026-10-30) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1144
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-c1/green-jelly with the grey deck (even spread) from 0.76 at e36c9b8 to 0.96 at 00e0876 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-10-30: body-mind 0.76 -> 0.96 at 00e0876
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1654 -->
+### [x] [content] measured drift: bw-l4/green-jelly grey lowestVitaeFractionP10 0.78 -> 0.96 (even, 2026-10-30) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1145
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-l4/green-jelly with the grey deck (even spread) from 0.78 at e36c9b8 to 0.96 at 00e0876 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1662 -->
+### [x] [content] measured drift: bw-w2/float-eye grey lowestVitaeFractionP10 0.74 -> 0.95 (even, 2026-10-30) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1127
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-w2/float-eye with the grey deck (even spread) from 0.74 at 368f4f2 to 0.95 at 79c5899 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-10-30: body-mind 0.74 -> 0.95 at 79c5899
+- evidence 2026-10-30: body 0.74 -> 0.95 at 79c5899
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1672 -->
+### [x] [content] measured drift: bw-m1/float-eye grey lowestVitaeFractionP10 0.75 -> 0.96 (even, 2026-10-30) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1128
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-m1/float-eye with the grey deck (even spread) from 0.75 at 368f4f2 to 0.96 at 79c5899 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-10-30: body-mind 0.75 -> 0.96 at 79c5899
+- evidence 2026-10-30: body 0.75 -> 0.96 at 79c5899
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1682 -->
+### [x] [content] measured drift: bw-t1/float-eye grey lowestVitaeFractionP10 0.78 -> 0.97 (even, 2026-10-30) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1129
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-t1/float-eye with the grey deck (even spread) from 0.78 at 368f4f2 to 0.97 at 79c5899 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1690 -->
+### [x] [content] measured drift: bw-t2/float-eye grey lowestVitaeFractionP10 0.79 -> 0.97 (even, 2026-10-30) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1130
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-t2/float-eye with the grey deck (even spread) from 0.79 at 368f4f2 to 0.97 at 79c5899 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1698 -->
+### [x] [content] measured drift: bw-k2/death-beholder grey winRate 35% -> 45% (even, 2026-10-30) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1131
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/death-beholder with the grey deck (even spread) from 35% at 368f4f2 to 45% at 79c5899 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-10-30: even 45% -> 85% at 00e0876
+- evidence 2026-10-30: body-mind 80% -> 98% at 00e0876
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1708 -->
+### [x] [content] measured drift: ld-16/death-beholder grey lowestVitaeFractionP10 0.31 -> 0.50 (body-mind, 2026-10-30) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1132
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for ld-16/death-beholder with the grey deck (body-mind spread) from 0.31 at 368f4f2 to 0.50 at 79c5899 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-10-31: even 0.07 -> 0.28 at cf431a4
+- evidence 2026-11-01: even 0.28 -> 0.05 at 431ed71
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1718 -->
+### [x] [content] measured drift: cw-12/green-jelly grey lowestVitaeFractionP10 0.55 -> 0.78 (even, 2026-10-29) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1081
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for cw-12/green-jelly with the grey deck (even spread) from 0.55 at 62912e3 to 0.78 at 3993f2a (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-10-29: body-mind 0.73 -> 0.89 at 3993f2a
+- evidence 2026-10-30: even 0.78 -> 0.96 at 00e0876
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1728 -->
+### [x] [content] measured drift: cw-17/death-beholder grey winRate 50% -> 85% (even, 2026-10-29) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1082
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for cw-17/death-beholder with the grey deck (even spread) from 50% at 62912e3 to 85% at 3993f2a (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-10-29: body-mind 83% -> 100% at 3993f2a
+- evidence 2026-10-30: even 85% -> 100% at 00e0876
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1738 -->
+### [x] [content] measured drift: cw-17/death-beholder grey lowestVitaeFractionP10 0.00 -> 0.45 (body-mind, 2026-10-29) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1083
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for cw-17/death-beholder with the grey deck (body-mind spread) from 0.00 at 62912e3 to 0.45 at 3993f2a (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-10-29: body 0.37 -> 0.60 at 3993f2a
+- evidence 2026-10-30: even 0.00 -> 0.35 at 00e0876
+- evidence 2026-10-30: body-mind 0.45 -> 0.61 at 00e0876
+- evidence 2026-11-01: even 0.55 -> 0.35 at 431ed71
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1750 -->
+### [x] [content] measured drift: bc-15/death-beholder grey lowestVitaeFractionP10 0.23 -> 0.48 (body-mind, 2026-10-29) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1084
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bc-15/death-beholder with the grey deck (body-mind spread) from 0.23 at 62912e3 to 0.48 at 3993f2a (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-10-30: even 0.04 -> 0.27 at 79c5899
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1759 -->
+### [x] [content] measured drift: bw-8/green-jelly grey winRate 100% -> 83% (even, 2026-10-28) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1029
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-8/green-jelly with the grey deck (even spread) from 100% at 160385b to 83% at 6ba3c34 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-10-28: body-mind 100% -> 83% at 6ba3c34
+- evidence 2026-10-28: body 100% -> 83% at 6ba3c34
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1769 -->
+### [x] [content] measured drift: bw-8/green-jelly grey lowestVitaeFractionP10 0.25 -> 0.00 (even, 2026-10-28) — CLOSED 2026-11-22 (T accepted the shift as the intended result of the Oct-Nov enemy recasts, via /oversight; the measured report keeps the current numbers)
+- issue: #1030
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-8/green-jelly with the grey deck (even spread) from 0.25 at 160385b to 0.00 at 6ba3c34 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-10-28: body-mind 0.25 -> 0.00 at 6ba3c34
+- evidence 2026-10-28: body 0.25 -> 0.00 at 6ba3c34
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1779 -->
+### [x] [content] map copy: Breakwater node blurbs that do not match their events (AW1b, 2026-10-26) — CLOSED 2026-11-22 (T folded the six Breakwater blurbs into 177.3, the Chapter 1 line review, via /oversight)
+- category: content
+- impact: 3
+- ease: -
+- source: Phase AW1b, `axiomancer-mobile/state/exploration-maps/__tests__/node-blurb-event.test.ts` (`PINNED_MISMATCHES`); the swarm's R13 in `docs/reports/playtest-elementalist-act1-2026-10-24.md`.
+- detail: three Breakwater nodes share no content word between the map blurb (`axiomancer-mobile/state/exploration-maps/breakwater.layout.ts`) and the event copy the node opens (`axiomancer-mechanics/src/World/MapEvents/content.ts`). The two caches draw from the shared `COAST_LOOT_CACHES` rotation, not copy written for the place; the Anvil uses the one `ANVIL_LINE` every region shares.
+  - [ ] BW1b (2026-10-29) replaced the map: the 22-node ids above are gone. The test now pins the new
+    Breakwater's mismatches: bw-m3, bw-h8 and bw-d2 (loot caches on the shared `COAST_LOOT_CACHES`), and the two
+    villages bw-t4 and bw-m5 (the shared `ANVIL_LINE`). T's flavour follow-up for Chapter 1 settles them.
+  - [ ] BW1e (116.5, 2026-11-12) put T's ruled quest lines on the Chapter 1 quest nodes. Their event copy no longer
+    shares a word with the map blurb: bw-c2 (Fishermen's Camp) and bw-l5 (Lighthouse). The test pins both here until
+    T rewrites the blurbs or rules the pairs fine. bw-b1 (River Bridge) was unpinned by 177.13: its description is
+    now the placeholder `[content] The River Bridge.`, which shares words with its blurb.
+- next: T's call per node (map copy, D88): rewrite the blurb, give the node event copy of its own, or rule the pair fine. The test's pin for a node goes in the same change, or the stale-pin case fails.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1794 -->
+### [x] [content] map copy: Charcoal Wood node blurb that does not match its event (AW1b, 2026-10-26) — CLOSED 2026-11-22 (T ruled the pair fine (pin stays as an accepted mismatch), via /oversight)
+- category: content
+- impact: 3
+- ease: -
+- source: Phase AW1b, `axiomancer-mobile/state/exploration-maps/__tests__/node-blurb-event.test.ts` (`PINNED_MISMATCHES`).
+- detail: one Charcoal Wood node shares no content word between its map blurb (`charcoal-wood.layout.ts`) and its event copy (`World/MapEvents/content.ts`, the shared `ANVIL_LINE`).
+  - [ ] cw-18 The Well (blacksmith). Blurb: "A covered well. The cover is rotten." Event: "A lean-to forge, coals still breathing. The smith looks up from the anvil and nods at your dice."
+- next: T's call (map copy, D88): a blurb that names the forge, an Anvil line of its own for the well, or the pair ruled fine. The pin goes in the same change.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1803 -->
+### [x] [content] map copy: Beacon Crags node blurb that does not match its event (AW1b, 2026-10-26) — CLOSED 2026-11-22 (T ruled the pair fine (pin stays as an accepted mismatch), via /oversight)
+- category: content
+- impact: 3
+- ease: -
+- source: Phase AW1b, `axiomancer-mobile/state/exploration-maps/__tests__/node-blurb-event.test.ts` (`PINNED_MISMATCHES`).
+- detail: one Beacon Crags node shares no content word between its map blurb (`beacon-crags.layout.ts`) and its event copy (`World/MapEvents/content.ts`, the shared `ANVIL_LINE`).
+  - [ ] bc-12 The Gorge Falls (blacksmith). Blurb: "The water has cut the seam open. The iron is free." Event: "A lean-to forge, coals still breathing. The smith looks up from the anvil and nods at your dice."
+- next: T's call (map copy, D88): a blurb that names the forge, an Anvil line of its own for the falls, or the pair ruled fine. The pin goes in the same change.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1812 -->
+### [x] [tests] No state fixture wears a relic or boots a dying board, so the critique drive cannot see the relic icons or the DY1d skull (iterate 2026-10-28) — CLOSED 2026-11-22 (this PR: fixtures `wanderer-relic-satchel` (player.relics wears the Suppliant's Ring) and `wanderer-bw-fight-dying` (1 VITAE, `dying`, arrive on a fight); the drive's `satchel` entry uses the first and `combat-dying` the second; fixture tests added)
+- category: tests
+- impact: 4
+- ease: 6
+- detail: The critique drive now opens the satchel (`sage-bw-door-gate`) and `/death-return`, but every preset's `equipment` resolves to nothing (`Character/presets.ts`, "a run starts with none"), so the satchel shows only phials and IT1b's relic icons stay unseen; and no fixture stages a fight with the player dying, so DY1d's skull on the combat panes has no capture. Fix: a registry fixture with a `player.equipment` (or relic) override wearing one live relic, and one whose fight boots at 1 VITAE with `dying` set; then point the drive's `satchel` entry at the first and add a `combat-dying` entry. Fixture test data only, no roster change.
+- source: iterate (CRITIQUE pass 107 HIGH, follow-up)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1819 -->
+### [x] `HazardBoard.tsx` file-length outlier (~815 lines) — CLOSED 2026-11-22 (this PR: `HazardMeters.tsx` (SegBar, LiveMeter) and `HazardControls.tsx` (TrayDie, ApplyButton, PlayButton) extracted with their own styles, no behaviour change; HazardBoard.tsx 776 to 502 lines; a small test file each)
+- category: debt
+- impact: 3
+- ease: 5
+- detail: extraction candidate; several other mobile files are
+  length outliers. Extract sub-components with their own tests.
+- next: /iterate
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1827 -->
+### [x] [content] Six Breakwater enemy portraits break `verify-mobile` on `main`, and no CI-side fix closes it (fix-ci, verify-mobile run 42305194119, 2026-11-06) — CLOSED 2026-11-22 (stale: all six portraits have anim/backing sets and provenance; `FRAME_SET_EXEMPTIONS` is empty; AUDIT drain triage)
+- category: content
+- impact: 9
+- ease: 2
+- detail: `c2842354e` ("Add six Breakwater enemy portraits", PR #1406) added `bilge-stalker.webp`, `coralback.webp`, `quay-crab.webp`, `saint-beneath.webp`, `saltwick-swarm.webp` and `wreckmaster.webp` directly under `axiomancer-mobile/assets/images/enemies/`, with no registry or provenance entries — the PR's own body says this was deliberate ("This image-only PR leaves those entries for integration"). That alone fails `asset-provenance.test.mjs`'s "every art file is reachable from a registry" (6 orphans) — cheap to fix: an `ENEMY_ART_BY_KEY` entry per file plus a `provenance.json` record (verified locally, both go green). But `scripts/bake-backings.mjs`'s `rosterKeys()` treats every `<key>.webp` beside the registry as a foe that must draw its cells, and `scripts/enemy-backings.test.mjs`'s "the sweep found the roster and its cells" asserts `foe.planes.length === 24` for literally every roster key, unconditionally — it has no `FRAME_SET_EXEMPTIONS` awareness at all (confirmed: that name appears nowhere in `bake-backings.mjs` or `enemy-backings.test.mjs`). Phase AN5e closed the "every portrait animates" invariant for the prior 17 foes (each has an `anim/<key>/` set of 24 cells); these six have none, so they fall back to their single still (`drawnFiles()`), i.e. 1 cell, not 24. Registering them in `ENEMY_ART_BY_KEY` without a frame set also fails the jest suite `every-portrait-has-a-set.test.ts` (`ENEMY_ART_KEYS.length` goes 17 -> 23, and the new keys have neither a set nor an explicit `FRAME_SET_EXEMPTIONS` entry) — verified locally, 5 failures. Adding an explicit exemption would close that jest suite (it's designed for exactly this: "install a set, or exempt it explicitly") but does nothing for `enemy-backings.test.mjs`, which has no exemption path to honor it. So there is no change on the CI side alone that gets `npm run verify -w axiomancer-mobile` green: the real fix is a 24-cell animated frame set per foe (144 new cells total), which is new art content — out of scope for an autonomous CI fix (fix-ci hard rule 3) and owner-led per D58's content bias. Reverting the six files was considered and rejected for this run: pulling already-merged content back out unilaterally, with no T present to confirm, is a bigger call than this skill is meant to make unattended.
+- next: a content/process call, not a code fix: either (a) author the six frame sets as a normal "AN"-phase content chunk (`AN5a`-`AN5e` is the precedent) so the roster invariant holds the way it does for every other foe, or (b) teach `enemy-backings.test.mjs`/`bake-backings.mjs` to honor `FRAME_SET_EXEMPTIONS` so a still-only portrait can be declared exempt (a deliberate design relaxation, not a CI patch), or (c) T decides to pull the six files back out of `axiomancer-mobile/assets/images/enemies/` until their sets are ready. Until one of those lands, `main`'s `verify-mobile` stays red and blocks every other tick; this row is the record of why a code-only fix-ci pass could not close it. **Answered by spec 157 (plot, 2026-11-06):** T's enemy recast makes the six portraits six real library foes, which is route (a) with the sets already authored in PR #1409. Chunk **157.3 (EN3c)** closes this row — it wires the art registry, the provenance records, the six frame sets and the baked backings, and takes `asset-provenance.test.mjs`, `enemy-backings.test.mjs` and the one-enemy-per-installed-set guard green together. It requires 157.1 (EN3a), which creates the entries. Routes (b) and (c) are dropped: no set is retired by this recast, so `FRAME_SET_EXEMPTIONS` stays empty and nothing is pulled back out.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1834 -->
+### [x] [content] BUG1j's universal befriend collapses the greedy sim policy's chapter-clear rate from ~85% to ~12% (fix-ci, verify-mobile run 41245913757, 2026-10-31) — CLOSED 2026-11-22 (stale: BUG1j was retired 2026-11-03 and befriending removed (spec 144); AUDIT drain triage)
+- category: content
+- impact: 6
+- ease: 4
+- detail: `sim/run-driver.test.ts`'s "every Breakwater node kind" case (seed 1) went red on `main` after BUG1j (`b23c5f768`, "every foe can be befriended... no XP"): `isEnemyBefriendable` now holds for every foe (previously only the Green Jelly carried a `friendshipReward`), and the `greedy`/`blind` combat sim policy (`combat.sim-policies.ts`) already scored Befriend highest whenever a foe's VITAE was at or below 30% (`BAND_BEFRIEND_LOW_HP`, `LOW_HP_FRACTION`) — a threshold that happens to equal `BEFRIEND_TUNING.defaultHpGate` (also 0.3). Pre-BUG1j, that scoring never fired outside the Green Jelly; post-BUG1j it fires on nearly every winnable fight, so the `wanderer`/`greedy` headless run spares instead of finishing almost every fight it would have won, earning no XP or loot and dying well short of the Breakwater's villages. Measured over seeds 1-40 with `WANDERER_POLICY`: 34/40 `chapter-clear` before BUG1j (`950074f58`), 5/40 after (`0afc538bf`); most runs now die around `bw-t1`/`bw-h3`/`bw-h7`/`bw-c1`, never reaching `bw-t4`/`bw-m5`. Fixed the red run by repointing the test at seed 8 (also full node-kind coverage, `chapter-clear`) — a seed choice, not a balance assertion (the test's own docstring: "the tests check the driver, never the game's balance") — but the underlying survival-rate collapse of the designated "tuned balance witness" is a real content change worth a deliberate look, not an incidental one.
+- next: a design call on whether `greedy`'s Befriend-at-low-VITAE preference should still fire against every foe now that it pays no XP/loot (tune `BAND_BEFRIEND_LOW_HP` down, gate it to foes that still carry a `friendshipReward`-like marker, or accept the new survival curve and let `/iterate` or a measured-truth run re-baseline against it).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1841 -->
+### [x] [content] map content: the seven Act 1 gathering nodes grant materials nothing spends (AW1b, 2026-10-26) — CLOSED 2026-11-22 (stale: the gathering kind was cut (NK1a); no layout references it; AUDIT drain triage)
+- category: content
+- impact: 4
+- ease: -
+- source: Phase AW1b (A10); `plan/phases/phase_AW1_act1_walk.md` Sources; `plan/playtest-harness.md` "Where things stand".
+- detail: `kind: 'gathering'` is live, not minigame residue: it replaced the retired Gleaning minigame (save v18 to v19), grants one named material through the paced `/event` receipt, advances `collect` quest objectives and feeds the hazard puzzle outcome and the labyrinth pools. Seven Act 1 nodes carry it: bw-4, bw-11 (Breakwater), cw-4, cw-8, cw-14 (Charcoal Wood), bc-7 (Beacon Crags), ld-7 (Lantern Deep). But no code in mechanics or mobile spends a material, so every grant is a dead end for the player.
+- next: T's call (map content, D88), one of: (a) keep the nodes as they are; (b) give materials a use (a brief T approves: the Anvil, a quest, a shop); (c) re-point the seven nodes to another kind. The plot's leading option is (a) with (b) to follow.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1849 -->
+### [x] [tests] Run the seeded review replay on the three-lens reviewer once RV1c is on `main` (2026-10-17) — CLOSED 2026-11-22 (stale: RV1c merged (#610); `docs/reports/eval/latest.md` carries the seeded-review section; AUDIT drain triage)
+- category: tests
+- impact: 6
+- ease: 8
+- detail: phase RV1c (#610) shipped `node scripts/eval/seeded-replay.mjs
+  --judge review` and the three lenses in `skills/review.md`, but the
+  `review` job runs `main`'s copy of the skill (its `pre_run`), so neither
+  the fan-out nor its replay can be measured before T merges RV1c. The
+  seeded-review section of `docs/reports/eval/latest.md` reads "not
+  measured" until then. Once RV1c is on `main`: run the command (it pushes
+  eight `eval/*` branches, opens them as `eval:seed` drafts, dispatches
+  `pr-review.yml` on each, waits up to 35 min, then closes every PR and
+  deletes every branch), commit `docs/reports/eval/seeded.json` and
+  `latest.md`, and check `gh pr list --label eval:seed` is empty. This
+  also proves brief RV1 A7 and the RV1c Measure line (lens tags on a
+  verdict: read any medium or high `loop:pr` PR's verdict after the merge).
+- next: `/iterate` (a measurement run, plan-only diff under `docs/reports/`).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1867 -->
+### [x] [bug] "SACRIFICE any amount" never asks the player for an amount (RC2 walk, 2026-10-11) — CLOSED 2026-11-22 (stale: CombatBoard renders an xRange picker (`programXRange`); the blood-price test covers the amount; AUDIT drain triage)
+- source: RC2 walk 2026-10-11 (eb75f451, Blood Price test deck, attended; accepted for the v0.2.0 tag by T, D83)
+- category: bug
+- impact: 6
+- ease: 5
+- detail: Leg 1: Blood Price E-10d ("SACRIFICE any amount (max 15)") played with a die sacrificed 1 with no prompt (log seq 78, `vitae-sacrificed amount:1`), and Blood for Blood chose its X itself. The card's main decision is taken from the player.
+- next (`/iterate`): add an amount picker (a stepper or slider, 1..max, capped by VITAE) when a card has a variable SACRIFICE, and feed the chosen amount to the engine; engine test that the amount is honoured, mobile test for the picker.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1875 -->
+### [x] [balance] The Brine Hag keeps 152 VITAE in every region (RC2 walk, 2026-10-11) — CLOSED 2026-11-22 (stale: the Brine Hag is gone from the library (replaced by the Green Jelly); AUDIT drain triage)
+- source: RC2 walk 2026-10-11 (eb75f451, Blood Price test deck, attended; accepted for the v0.2.0 tag by T, D83)
+- category: balance
+- impact: 5
+- ease: 6
+- detail: All four walk Hags had 152 VITAE (Breakwater to Lantern Deep), while Float-Eye scaled 92 to 108 to 124 and the Doorwarden 258 to 312 to 368 to 422 as the pilgrim went from level 1 to 6. Honest Hag fights averaged 3.25 turns against D82's target of about 5; three of four ended through mercy at about 30%.
+- next (`/iterate`): check `scaleEnemyToLevel` and the map pins: is the elite missing its region scale (a bug: fix it and re-run the lane pacing sim), or is 152 pinned on purpose? Any retune of the Hag's numbers is T's call (attended, as D82 was); file a `[loop-call]` if it is ambiguous.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1883 -->
+### [x] [contract] Pre-purge saves keep purged card ids; combat throws on them (B4 F2, 2026-10-01) — RESOLVED 2026-10-02 (b09e1de0, RC session: `dropUnknownCardIds` runs on every load, mobile and CLI, with tests) — CLOSED 2026-11-22 (stale: already RESOLVED in b09e1de0 (`dropUnknownCardIds`); AUDIT drain triage)
+- category: contract
+- impact: 6
+- ease: 6
+- detail: no `game.migrate.ts` hop drops player card ids the P1 purge
+  deleted. A pre-purge save keeps them in `knownCards` /
+  `combatRewardCards`; `buildCombatDeck` (`combat.deck.ts:71`) deals them
+  and `executeCard` throws `not found in library` (`card.engine.ts:105`).
+  Traced by reading, not run. `plan/revamp/card-rules-inventory.md` §14.
+- next (`/iterate`): reproduce with a v26-era fixture save; add a hop that
+  filters both lists through `getCardById` (re-seed `STARTING_CARD_IDS` if
+  `knownCards` empties), with a migration test.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1896 -->
+### [x] [tests] The carrier rule (D45) has no enforcer; BLEED has no carrier (B4 F1, 2026-10-01) — CLOSED 2026-11-22 (stale: CS1's `card-rules.engine.test.ts` enforces the carrier rule; BLEED residue stays in the atlas-words row; AUDIT drain triage)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: nothing checks that an atlas row, gloss, silhouette or status
+  glyph has a live carrier. BLEED is registered in all four with none (the
+  "Bleeding" hazard never applies `debuff_bleed`). Dead rows also sit in
+  `KEYWORD_FAMILY`, `EFFECT_GLYPHS` and `FREE_KW_GLYPH`. Inventory §8, §9.
+- next (`/iterate`): add a carrier walk to `scripts/content-drift.mjs`
+  (cards, enemy decks, items, hazards, map events, dice, anvil), delete
+  the rows it fails (deletion only, D58), and keep it in root `npm test`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1908 -->
+### [x] [infra] A reconciled merge commit reached main with no verify-* run, tripping the deploy gate fail-closed (2026-09-29) — CLOSED 2026-11-22 (stale: the loop lands by PR now; deploy-check prints the diagnostic and pat-probe/deploy-comment cover the token case; AUDIT drain triage)
+- category: infra
+- impact: 5
+- ease: 5
+- detail: HEAD `19446f42` ("merge: reconcile with concurrent skip-comment
+  gate fix", #417) touches gated paths but no `verify-mechanics` /
+  `verify-mobile` workflow ever ran for it — only `ci-autofix` (skipped),
+  `deploy-comment` and `close-trailers` did. `npm run deploy:check` fails
+  closed against it ("grace window" expired, no gated workflow found),
+  with its own hint: a push made with the default `GITHUB_TOKEN` (as
+  opposed to the repo's `GH_PAT`) never triggers further workflow runs.
+  Not new to tonight — `709d6c2d` (PR #412's merge commit) shows the same
+  gap in `gh run list`, while `9dd4512e` (PR #411) got a full verify set —
+  so this looks like an intermittent gap around merge commits specifically
+  (a manual `git merge` conflict-resolution push, per the root CLAUDE.md's
+  PR check-in convention, rather than a `gh pr merge`), not a one-off.
+  The underlying commits (`aa12ff58`, `f47fb4c9`) were each verified green
+  before the merge, and this digest's own `npm run verify` (§3 step 6)
+  covers the same tree, so nothing is unverified in substance — only the
+  merge commit's own CI record is missing.
+- next (`/iterate` or `/fix-ci`): find why some merge-commit pushes don't
+  trigger `verify-*` (token identity used for the push, branch-protection
+  required-checks config, or a workflow trigger filter) and either fix the
+  trigger or teach `deploy:check` to treat a merge commit whose parents
+  are both already green as satisfied without its own run.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1934 -->
+### [x] [content] Consumable buffs borrow unrelated keyword glosses on their status chips (2026-09-28) — CLOSED 2026-11-22 (stale: `SUPPORT_KEYWORD` is empty; no support effect borrows a keyword gloss; AUDIT drain triage)
+- category: content
+- impact: 3
+- ease: 6
+- detail: `SUPPORT_KEYWORD` in `axiomancer-mobile/state/combat/keywords.ts`
+  maps consumable and engine buffs to the closest live keyword, so a crit
+  or status-chance buff shows a MARK chip with Mark's gloss, and haste
+  shows DRAW. The chip then explains a mechanic the buff does not have.
+  The keyword purge (D45) removed the FORETELL label from
+  `buff_accuracy_up`, which now shows its own effect name.
+- next (`/iterate` or `/adjust-equipment`): give each mapped buff its own
+  effect-name label (as `buff_accuracy_up` now does) unless it really
+  applies the keyword, and pin the mapping with a test.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1948 -->
+### [x] [balance] Post-purge: the level-3 King of Revenge is 0/40 against the grey deck (2026-09-27) — CLOSED 2026-11-22 (stale: the King of Revenge appears nowhere in source; the fishing village was recast; AUDIT drain triage)
+- category: balance
+- impact: 6
+- ease: 4
+- detail: measured in the P1 matrix (baseline stamp `c6fd758c`: early
+  60%, mid 83%, late 99%, impossible 67%). fishing-village's boss, reached
+  around level 3 with Blow 5 / Ward 3 / Word 2 and at most a few grey
+  rewards, wins 0 of 40 sims. The stage bands are healthy, so this is one
+  foe, not the curve. The fix is enemy-side (its phase count or VITAE) or
+  waits for the card agent's library (D37). Do not shrink numbers (pillar
+  1); buff the neighbours or re-pin the foe.
+- next: `/adjust-enemies`. Re-run the King's cell with `npm run
+  baseline:check` fresh, then decide re-pin vs wait. Record the choice here.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1962 -->
+### [x] [content] Post-purge: the colour systems are dormant, but the Momentum tutorial still teaches them (2026-09-27) — CLOSED 2026-11-22 (stale: no first-combat Momentum tutorial exists any more; only the momentum info popup; AUDIT drain triage)
+- category: content
+- impact: 4
+- ease: 5
+- detail: every live card is grey ("Any die can power this card"), so
+  momentum, surge and colour yields never fire for the player. The
+  first-combat Momentum tutorial still explains that system, so a new
+  player learns a rule they cannot use. The systems stay (the card agent
+  may bring colour back, D37). The copy is the problem.
+- next: gate the Momentum tutorial on the deck holding a coloured card,
+  and leave the system code alone. Revisit when coloured cards return.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=1974 -->
+### [x] [gap] Old Marrow's quest payoff can never be reached: no choice leads to `thanks`, and he stands before the boss on a forward-only map — CLOSED 2026-11-22 (stale: Old Marrow and its map are gone from source; AUDIT drain triage)
+- category: gap
+- impact: 5
+- ease: 5
+- detail: filed 2026-09-28 by `/adjust-npcs` pass 21, from a reachability
+  walk over every staged tree (root to `nextNodeId`). The `thanks` node on
+  Old Marrow's tree (`Coastal-Village/maps.ts`, ~line 86) has four
+  `questCompleted: 'starting-quest'` replies. They pay 25 or 12 gold, set
+  `marrow_pressed`, or start `get-to-forest` via `next_steps`. No choice
+  anywhere points at `thanks`, and a pickaxe search of the history
+  (`-S"nextNodeId: 'thanks'"`) finds that none ever did. The map rules out a
+  simple link as a fix. Marrow is staged only at `fv-2` (column 1). The King
+  of Revenge is at `fv-6` (column 8), and fishing-village's graph only moves
+  forward, so the player never meets Marrow after the kill. The knock-on
+  effects: `marrow_pressed` is never set, so Captain Blackwater's Phase 53e
+  read-back (`marrow_pressed_recognition`) never shows. `get-to-forest` is
+  granted by the `fv-10` travel door instead, as `content.ts` ~990 notes.
+  The quest's own `reward` still pays on completion, so the player loses no
+  money, only the beat. This is related to pass 58's pending "the village
+  still points at the breakwater" row: Marrow's `offer` line is part of the
+  same rework.
+- why not shipped in the steward tick: this is not a small fix. It needs a
+  post-boss Marrow node on fishing-village's graph, which displaces a node
+  and changes the map's kind spread and its e2e pins. It also needs a
+  `questCompleted`-gated greet reply into `thanks` and new prose, so it is
+  cross-surface and "large" under THE GROWTH FLOOR ¶2. The alternative is
+  to retire `thanks`/`next_steps` and the Blackwater read-back as dead
+  content. Pick one once the fishing-village breakwater-line row is worked,
+  because both edit Marrow's tree.
+- next (`/iterate`): either (a) re-stage Marrow at a column-9 node beside
+  the `fv-10` door and add a gated greet reply into `thanks`
+  (`content-curator` for the line), or (b) retire `thanks`, `next_steps`
+  and `marrow_pressed_recognition` as unreachable. Pin whichever you choose
+  with a reachability test.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2009 -->
+### [x] [gap] Act 1 has no shop, so the relic kit the 2026-09-23 owner call put "on the road" is five maps away — CLOSED 2026-11-22 (stale: Act 1 villages sell cards, rest and the Anvil (NK1c, VL1b); AUDIT drain triage)
+- category: gap
+- impact: 6
+- ease: 6
+- detail: filed 2026-09-27 by `/adjust-equipment` pass 21. The owner call of
+  2026-09-23 (THE VERY START) made a fresh run seed no relics. Only the
+  Suppliant's Ring comes at the first node, and "the markets sell them".
+  `nfForestMarket` (`MapEvents/content.ts` ~129, Glen Market, `nf-8`) says
+  in its comment that "the first market on the road stocks the Phase-19
+  starter kit's weapon, armor and charm, so the intended opening loadout is
+  buyable before the forest deepens". The map revamp moved that road. Across
+  the Breakwater, the Charcoal Wood, the Beacon Crags, the Lantern Deep
+  (M3a–M3d) and fishing-village, there is no `village` node and no `shop:`
+  (the only `shop:` payloads are northern-forest's and later maps'). So a
+  new game plays all of Act 1 plus fishing-village with one signature
+  (the ring). It has nowhere in Act 1 to spend its loot-cache and fight
+  currency; fishing-village's blacksmith swaps gear variants but sells no
+  relic. Glen Market is the sixth map. The Lantern Deep even has a "market grotto"
+  landmark (`ld-10`), but it is staged as a camp: "The traders let you sleep
+  behind the stalls."
+  Prior art: `kb:slay-the-spire-the-board-game/rules/actions` (src-006).
+  Shops that sell potions and relics are part of every act's map there, not
+  something saved for later acts.
+- why not shipped in the steward tick: the fix changes the kind spread of
+  maps authored under T's D21–D35 rulings, along with their e2e kind pins. That
+  makes it a cross-surface change, which is "large" under THE GROWTH FLOOR
+  ¶2. No new item, keyword or art is needed.
+- next (`/iterate`): stage one Act 1 `village` node with a merchant-less
+  `shop:` (`VillagePayload.merchants` may be empty, so D29 and the Act 1
+  people session (rows below) aren't touched). Stock it with the starter
+  kit (`relic-overwhelming`, `relic-read`, `relic-press-the-point`) plus
+  `minor-healing-potion`. There are two readings. (a) `ld-10`, the market
+  grotto: this is truest to the plate, but it comes late (map 4) and turns
+  one of three camps into a village. (b) A node in the Charcoal Wood (map 2):
+  the kit comes early, but no landmark there is named for a market. Pick
+  (a) unless a playtest shows the kit arriving too late. Update Glen
+  Market's comment and the map's kind-spread comment and test, and add an
+  e2e that pins a `shop:` reachable in Act 1 from the default start.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2048 -->
+### [x] [content] A pinned unique pays a full level of XP in Act 1 (the Charcoal Wood's kudan) — CLOSED 2026-11-22 (stale: the Kudan is in no source file; cw-7 is the Stone Circle; AUDIT drain triage)
+- category: content
+- impact: 3
+- ease: 5
+- detail: filed 2026-09-26 (M3e residue). `cw-7` stages `kudan`, a `unique`
+  foe (native level 10), pinned at level 2. `scaleEnemyToLevel` rescales its
+  default XP to 2 x 500 = 1,000, so this one fight is worth a full level:
+  more than the rest of the Charcoal Wood (410) and about a third of all of
+  Act 1 (~2,870). Every other Act 1 fight is `simple`/`normal`/`elite` (10 to
+  200 XP). D30 allows one elite per region; it says nothing about uniques, so
+  `act1-elites.engine.test.ts` does not catch it.
+- next: `/adjust-enemies` (enemies are in the steward rotation): swap cw-7 to
+  a `normal` foe from the northern forest roster, or pin its XP; then add a
+  "no `unique` in Act 1" case to `act1-elites.engine.test.ts`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2063 -->
+### [x] [gap] The Breakwater has no people of its own — an attended story-spec session (D34) [parked: R11 — via /oversight 2026-09-28] — CLOSED 2026-11-22 (stale: the Breakwater was rebuilt (BW1a-e) with quest givers at bw-c2 and bw-l5; AUDIT drain triage)
+- parked: people, story and art are content (D58). T parked this legacy
+  `[needs-user-call]` row via `/oversight` 2026-09-28; it returns with R11
+  (people, story) or B8 (art), after RC. `/iterate` skips it.
+- category: gap
+- impact: 5
+- ease: 4
+- detail: filed 2026-09-26. T chose (D34) to give the Breakwater NPCs of its
+  own rather than move fishing-village's there. Until then a new game meets
+  its first NPC and first quest (Old Marrow's starting quest, Phase 53c)
+  only after all of Act 1, in fishing-village, and
+  `quest-giver-reachable.engine.test.ts` pins `startMap: 'fishing-village'`,
+  so nothing checks the default start. The Breakwater's "What happens here"
+  in `content/story/story-overview.md` is still open, and hard rule 3 forbids
+  inventing a named character alone, so this is not a loop phase.
+- next: an attended `story-spec`/`character-spec` session with T: settle what
+  happens at the Breakwater, draft 1–2 people for T's sign-off, then stage
+  them (`npcs:` on the map, dialogue via `content-curator`) and point
+  `quest-giver-reachable` at the default start.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2083 -->
+### [x] [debt] T5 Tier 2 docs — named for archive but still have consumers (2026-09-25; archive part resolved, effects/enemy rewrite open) — CLOSED 2026-11-22 (stale: the Tier 2 docs (`docs/effects.md`, `docs/enemy.md`) no longer exist; AUDIT drain triage)
+- **Context:** trim T5 archived the Tier 2 docs rows
+  (`archive-pre-revamp:plan/archive/2026-09-25-trim-t5/`). Six files the spec named have inbound
+  pointers the trim could not repoint, because the pointers live under
+  `.claude/` (classifier-blocked for autonomous runs; see the T5 hand-off
+  item 2). Kept in place per the trim standing frame ¶1; the spec's Tier 2
+  row over-counted them.
+- `axiomancer-mechanics/docs/effects.md`, `docs/enemy.md` — cited by
+  `.claude/skills/brainstorm-mechanics/SKILL.md:40,42` and
+  `.claude/skills/world-spec/SKILL.md:44`, plus live docs (`quickstart.md`,
+  `api.md`, `combat.md`, `world.md`, `morality.md`, mobile
+  `asset-conventions.md`) and a `public-barrel.engine.test.ts` comment. These
+  are reference docs kept current in place (effects.md's API table was edited
+  in T3); their stale bodies are already filed in the "stale docs" row
+  below. Rewrite in place, do not archive.
+- **Resolved 2026-09-25 (attended, post-T5):** `profane-canon.md`, spec 10
+  and spec 35 archived to `archive-pre-revamp:plan/archive/2026-09-25-trim-t5/axiomancer-mechanics/`.
+  The `.claude/` citations were repointed: `card-expert.md` and
+  `combat-playtest.md` now cite the archive paths, and the three design
+  skills cite the live `docs/morality.md` in place of spec 10. So were
+  `skills/adjust-cards.md`, `skills/forge.md`, spec 34, the big-numbers
+  prompt, bearings and the `combat.objective.ts` comment. The
+  `swap-pool-fanout` ledger went in the T5 residue. Only the
+  `effects.md` / `enemy.md` rewrite-in-place item above stays open.
+- **Hazard duplicates (spec row "hazard docs ×3"):** only one was a true
+  copy — the mobile mirror `design/encounters/hazard-card-library.md`,
+  archived in T5 (the mechanics file is the one copy). The mobile
+  `design/encounters/hazard.md` and `design/hazard-minigame-mobile.md` are
+  distinct mobile-UX docs that already point at the mechanics rules docs;
+  kept.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2114 -->
+### [x] [content] The shipped Drowned Parish opening contradicts the ruled story — attended session needed (2026-09-24) — CLOSED 2026-11-22 (stale: `fvArrival` is gone; Chapter 1 opens on the Breakwater, so the premise no longer holds; AUDIT drain triage)
+- category: content
+- impact: 8
+- ease: 3
+- detail: `story-overview.md` rulings 7 and 10–12: play begins as X, a grown
+  man, flees the Drowned Parish with The Covenant tracking him. The player
+  knows nothing else at the start; the prologue arrives later as memories.
+  The shipped map (`axiomancer-mechanics/src/World/Continents/Coastal-Village/maps.ts`,
+  `src/World/MapEvents/content.ts` `FISHING_VILLAGE_NEW_PLAYER_POOLS`)
+  instead opens at the docks (`fv-1` `fvArrival`). Old Marrow hires a local
+  boy to kill the King of Revenge (`fv-2`, `starting-quest`; boss `fv-6`),
+  and three dinner-table dilemmas give him a father (`fv-4`
+  stranger's net, `fv-14` what do I tell father, `fv-16` borrowed hook).
+  The other 18 nodes (rest, hazard, loot, gathering, monster encounters) do
+  not depend on the story and can stay.
+- next: an attended `/story-spec` session on the Drowned Parish opening. One
+  was started 2026-09-24 and paused by T before any answer. It had put four
+  questions to T: who pressures X on the map (Covenant guards, the village,
+  or both), what happens to Old Marrow, what the three dilemma nodes become,
+  and what `fv-1` shows. Not loop-drainable: THE STORY IS THE ROAD forbids
+  inventing canon the overview does not carry.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2136 -->
+### [x] [content] Legacy story threads that likely contradict the new rulings: `boy-*` flags and the ribbon/advisor-selection rite (2026-09-24) — CLOSED 2026-11-22 (stale: `boy-*` and the ribbon-rite flag are absent from source; AUDIT drain triage)
+- category: content
+- impact: 5
+- ease: 3
+- detail: two shipped threads assume the discarded story.
+  (1) The `boy-*` flags (25 references in `src/World/MapEvents/content.ts`,
+  6 in `Coastal-Village/maps.ts`) assume a child; X is now a grown man who
+  served The Covenant. Renaming is engine work (THE BLANK PAGE ¶2).
+  (2) The ribbon/advisor-selection rite: the river court at `cr-9`, the
+  village-green rite at `tar-4` (sets `sweetheart-was-nominated`,
+  `content.ts` ~2000/2015), and the capital's Herald and Ribbon-Picker
+  (`Northern-Continent/maps.ts` ~838/906, gated on that flag). It gives
+  people a different reason to go to the capital than ruling 11 (the last
+  refuge from The Covenant). Confidence 70 that it conflicts; T has not ruled.
+- next: T call on the ribbon thread (keep, rewrite, or cut) in an attended
+  session. The flag rename follows whatever the Drowned Parish rewrite
+  decides.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2154 -->
+### [x] [docs] Live docs whose bodies describe retired systems — banner-only pass, rewrites owed (2026-09-23) — CLOSED 2026-11-22 (stale: the docs were closed per the row; playtester.md describes the dice-and-cards flow; AUDIT drain triage)
+- category: docs
+- impact: 5
+- ease: 4
+- detail: the 2026-09-23 comments/docs accuracy audit (PR from branch
+  `claude/comments-docs-audit-95f2sz`) fixed every single-fact error it could
+  prove, but these files describe whole retired subsystems and were only given
+  a dated `> **Superseded (2026-09-23)**` banner naming the live truth. Each
+  line: file — what the body still describes — live source of truth.
+  - `axiomancer-mechanics/docs/effects.md` — 88-effect catalogue, tier tables,
+    `src/Combat/phases/scenario.ts` call sites — `src/Effects/buffs.library.json`
+    (19), `src/Effects/debuffs.library.json` (10), `src/Combat/effects.ts`.
+  - `axiomancer-mechanics/docs/effects/README.md` + per-effect files under
+    `docs/effects/{buffs,debuffs}/` — ids that no longer exist, scenario.ts
+    pointers — same sources.
+  - `axiomancer-mechanics/docs/enemy.md` — 15/30-enemy library,
+    `enemy.logic.ts`, six AI strategies, `decideEnemyAction` — the 79-entry
+    `src/Enemy/enemy.library.ts`, `src/Enemy/types.ts`, `src/Combat/combat.engine.ts`.
+  - `axiomancer-mechanics/docs/combat.md` — six legacy sections (Tier 1
+    auto-effects, Spec 03 proc matrix, Damage Resistance sample using
+    `calculateSkillDamage`, Phase 60 friendship table naming enemies that no
+    longer exist, Combat Mechanics API `rollSkillCheck`/`getSkillDamageType`,
+    Card terminology `SKILLS_LIBRARY`) — `src/Combat/combat.engine.ts`
+    (`deal`), `src/Combat/index.ts`, `src/Enemy/enemy.library.ts`
+    (11 `friendshipReward` entries).
+  - `axiomancer-mechanics/docs/api.md` — Cards section (`canUseSkill`,
+    `SkillTier`, "21-card library") and the Phase 46 alignment-gate paragraph
+    — `src/Cards/library/*.cards.ts`, `src/Cards/card.engine.ts`, `src/index.ts`.
+  - `axiomancer-mechanics/README.md` — module-table rows for Enemy / Items /
+    Skills and the "Hazard public API" paragraph name exports that do not exist
+    — `src/index.ts` barrel.
+  - `axiomancer-mechanics/docs/quickstart-world.md` — sample calls
+    `resolveMapEvent(state, 'fv-2')` and kinds discovery/dialogue/trade/puzzle
+    — `src/World/MapEvents/resolve-map-event.ts` (`(state, rng?)`),
+    `src/World/MapEvents/types.ts` (eleven kinds).
+  - `axiomancer-mechanics/docs/oaths.md` "Authoring gates" card-gate bullet —
+    `SkillLearningRequirement.requiresAlignment`, `learnSkill`, `LEARN_SKILL`
+    — `src/Cards/card.engine.ts` (gate removed 2026-07-08).
+  - `axiomancer-mobile/docs/engine-integration-architecture.md` — code
+    examples on `state.combat` / `selectStance` / `resolveCombatRound` /
+    `choosing_stance` — `docs/combat.md`,
+    `state/presenters/combat-encounter.engine.ts`.
+  - ~~`axiomancer-mobile/specs/10-navigation-and-app-shell.md`,
+    `11-asset-pipeline.md`, `12-accessibility-and-theming.md`~~ — archived
+    2026-09-25 (trim T5) with the whole mobile `specs/` folder to
+    `archive-pre-revamp:plan/archive/2026-09-25-trim-t5/axiomancer-mobile/specs/`; no rewrite
+    needed.
+  - `.claude/agents/playtester.md` Path A steps 3-5 and Path B — prelude modal
+    / FIGHT-FLEE / stance / STAND-DO-CLASH-LET round loop —
+    `axiomancer-mobile/docs/combat.md`,
+    `components/combat/encounter/CombatEncounterPanel.tsx`.
+- status (2026-10-02): every doc above is closed. Phase R10c rewrote or
+  deleted the mechanics ones; Phase R10c3 deleted
+  `engine-integration-architecture.md`. Only `.claude/agents/playtester.md`
+  remains open.
+- next: one `/iterate` tick per file (or per section for combat.md): rewrite
+  the body from the named live source, drop the banner. Also dated-record
+  drift the audit saw but did not touch, for the same pass if cheap:
+  (the mobile `specs/README.md` DONE-date drift is moot: archived 2026-09-25,
+  trim T5); `axiomancer-mobile/docs/E2E_INVENTORY.md` is stamped against commit
+  12a485d; `axiomancer-mechanics/docs/world.md:306,393,414` still says
+  "all 8 MapEventKind" (union is eleven); `docs/hazard-minigame-api.md`
+  names a `HazardCardEffect` type that does not exist.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2218 -->
+### [x] [content][gap] Three of four Northern-Continent maps carry only 1 staged NPC — DECIDED, needs an attended character-spec/story-spec session (2026-09-05) — CLOSED 2026-11-22 (stale: the Northern-Continent maps the row named are gone; AUDIT drain triage)
+- category: content (found during `/adjust-npcs` pass 1's structural audit —
+  Step 1's "map with fewer than 2 staged NPCs → CREATE" signal)
+- detail: `caverns` (`theDelver` only), `connecting-river` (`theBoatwoman`
+  only), and `town-across-river` (`theSweetheart` only) each carry exactly
+  one rostered NPC; only `northern-city` (`theGateClerk`, `theShipwright`)
+  clears the skill's own ≥2 threshold. Read against the maps' own in-file
+  design commentary (Phase W3/W4, `Northern-Continent/maps.ts`'s header
+  block), this reads as deliberate rather than an oversight: each singleton
+  is explicitly the "guaranteed quest-giver on every route" pattern
+  (the fv-2/Old Marrow precedent, scaled to a sparser map), and
+  town-across-river is named in-file as "a homecoming, not a new front" —
+  deliberately small. No `specs/characters/` or `specs/story/` document
+  asks for additional voices on any of the three maps. Per this skill's
+  hard rule 3 ("don't invent a named character's personhood autonomously")
+  and Step 2's carve-out, filling this gap — even partially — means
+  designing 1-3 new named characters' full personhood (voice, motive,
+  history, at minimum a dialogue tree), which is `character-spec`/
+  `story-spec`'s interactive job, not something this autonomous tick can
+  responsibly improvise. Filed rather than actioned or silently dropped:
+  a future `/adjust-npcs` pass re-reads this row before treating the
+  signal as "already handled."
+- score: n/a — routing item, not a scored fix. Needs a user call on
+  whether Northern-Continent's minimalism is intentional (in which case
+  this row should be closed as "by design" and the skill's threshold
+  signal caveated) or whether one or more of the three maps should get a
+  `character-spec`/`story-spec` session for a second voice.
+
+**DECIDED via /oversight 2026-09-15:** not by design — needs more voices.
+Authorize `character-spec`/`story-spec` sessions to design 1-3 new named
+NPCs for `caverns`, `connecting-river`, and/or `town-across-river`. This is
+an attended-session task, not autonomously shippable (hard rule 3): tag
+changed from `[needs-user-call]` to `[gap]`, ready for `/march` to dispatch
+to an interactive `character-spec`/`story-spec` session next time T is
+present. Row stays open until that session runs.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2254 -->
+### [x] [gap] Art pipeline: two queued owner calls block everything [parked: B8 — via /oversight 2026-09-28] — CLOSED 2026-11-22 (stale: both calls were RESOLVED 2026-08-22; `Potential Assets/` is not in the repo; AUDIT drain triage)
+- parked: people, story and art are content (D58). T parked this legacy
+  `[needs-user-call]` row via `/oversight` 2026-09-28; it returns with R11
+  (people, story) or B8 (art), after RC. `/iterate` skips it.
+- category: gap
+- impact: 8
+- ease: 9
+- detail: filed 2026-08-22 by the content-pipelines audit. (1)
+  `plan/ideas/AI_ART_PIPELINE_OPTIONS.md` §9 "Decision needed"
+  (A gpt-image / B ComfyUI+FLUX / C hosted / Hold) has been unanswered
+  since 2026-07-19 — one line unblocks art-1. (2)
+  `Potential Assets/MCP-Axiomancer/images/` holds 116 painted card-art
+  PNGs keyed by live card names ("V7 fuel" per the masterplan) with no
+  license/provenance line — unusable until origin is stated. Also
+  loop-doable regardless of the calls: write the asset naming/ingest
+  convention doc, add a provenance-completeness + registry-drift test,
+  commit the alpha-matte/WebP post-process recipe (currently tacit
+  knowledge recorded only in provenance.json prose) behind a phase case.
+- next: /oversight
+- **PARTIAL 2026-08-22:** the loop-doable half shipped — conventions
+  doc at `axiomancer-mobile/docs/asset-conventions.md` (recipe written
+  down), acquisition pipeline queued as build-plan Phase 71.
+- **RESOLVED 2026-08-22 (walkthrough), both owner calls answered:**
+  (1) §9 route — T picked **Option 1, A-then-B** (hosted gpt-image-2
+  behind a swappable adapter, local LoRA later if style drift binds);
+  filed in `plan/bearings.md` § "ART PIPELINE ROUTE", the options doc
+  §9, and queued as **Phase 73**. Needs an OpenAI key in `.env` before
+  the generate leg runs. (2) The 116 paintings — T: **"Online as open
+  source art."** That rules out an unlicensed-scrape risk but does NOT
+  by itself license them: the per-image license and source are still
+  unrecorded, so no truthful `provenance.json` entry can be written
+  yet. NARROWED follow-up (not blocking any phase): recover the source
+  site / asset-pack name — the loop may trace them itself and wire any
+  image whose license it can evidence. See the bearings row.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2289 -->
+### [x] [contract] Cross-package impact checklist misses the world/enemy surfaces mobile consumes — CLOSED 2026-11-22 (stale: AGENTS.md's impact checklist lists Enemy, NPCs and World; `ci-e2e-scope.mjs` covers them; AUDIT drain triage)
+- category: contract
+- impact: 8
+- ease: 7
+- detail: filed 2026-08-22 by the content-pipelines audit. AGENTS.md's
+  impact checklist + `scripts/ci-e2e-scope.mjs` omit `src/Enemy/**`,
+  `src/World/MapEvents/**`, `src/World/Continents/**`,
+  `src/World/map.registry.ts` / `map.library.ts`, `src/NPCs/**`,
+  `src/World/Labyrinth/**`, `src/World/Blacksmith/**` — all consumed by
+  mobile (e.g. an engine map-node change breaks mobile's
+  `layout-engine-parity.test.ts` and CI never runs it; `portraitAsset`
+  renders via two presenters). The checklist's `src/World/Rest/**` entry
+  points at a directory that no longer exists (`RestChoice/` is the live
+  successor, unguarded). Extend checklist + classifier, delete the dead
+  entry.
+- next: /iterate
+- **RESOLVED 2026-08-22 (same PR):** AGENTS.md checklist extended
+  (Enemy, NPCs, all of World/**) with the dead Rest entry replaced;
+  `scripts/ci-e2e-scope.mjs` classifier updated (Enemy → combat +
+  encounters; NPCs + all remaining World/** → encounters) with new
+  test cases in `ci-e2e-scope.test.mjs`, runnable via the new root
+  `npm test`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2312 -->
+### [x] [contract] Allowlist omits the commands the skills instruct — attended ticks prompt-wall — CLOSED 2026-11-22 (stale: `.claude/settings.json` now allows baseline:check, branch, push and pr create; AUDIT drain triage)
+- category: contract
+- impact: 6
+- ease: 8
+- detail: filed 2026-08-22 by the content-pipelines audit. CI is masked
+  by skip-permissions, but local/attended ticks stall on:
+  `npm run baseline:check` / `baseline:regen` (the latter being
+  guard.mjs's own prescribed escape hatch for its baseline write-block),
+  the minigame CLIs (`npm run hazard` / `gathering` / loot-cache /
+  quest-board), `critique:drive`, `devlog:build` / `catalog*`,
+  `npx expo|playwright|tsx|vitest`, `check-lexicon.mjs` invocations, and
+  every tuning skill's PR-delivery verbs (`git checkout -b`,
+  `git push -u origin <branch>`, `gh pr create` — only
+  `git push origin main` is allowlisted). Also: the `reader` agent
+  declares `mcp__claude-in-chrome__*` tools granted nowhere (dead in
+  CI), and CI grants no kb-query/axio-query MCP tools. Extend
+  `.claude/settings.json` + `_claude-skill.yml` grants.
+- next: /iterate
+- **BLOCKED-THEN-QUEUED 2026-08-22:** the remote liberation session
+  was permission-blocked from editing `.claude/settings.json` itself
+  (the harness protects self-expanding allowlists — reasonable).
+  Queued as build-plan Phase 72 with the exact grant list, to land
+  from an attended/local session. The root `npm test` script (part of
+  the gap) DID ship.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2337 -->
+### [x] [divergence] Bearings says there is no hosted web surface; Cloudflare Pages has been publishing one — RULED via /oversight 2026-08-10: incidental, scope it down — CONFIRMED LIVE EXPOSURE via /oversight 2026-08-12, impact raised — CLOSED 2026-11-22 (stale: `plan/bearings.md` now names the one hosted web surface, the public DevLog; AUDIT drain triage)
+- category: divergence
+- impact: 8
+- ease: 6
+- detail: filed 2026-08-09 (first-map audit follow-up, offered to T at the
+  close of PR #186 and accepted). `plan/bearings.md` L35-37 states, as a
+  standing decision, "**No hosted web surface.** The product ships as a
+  mobile app via manual EAS builds; `main` does not auto-deploy," and
+  § Surface reinforces it: "This is not a website... an expo-web build used
+  only for dev/e2e/playtesting." Observed during PR #186: Cloudflare Pages
+  publishes a preview per branch. The repo already knows this in one
+  place — `.github/workflows/build-devlog.yml` L6 commits generated DevLog
+  HTML to `main` explicitly "so the existing Cloudflare Pages integration
+  can serve them" — so the integration is not a surprise to the tooling,
+  only to the doctrine file every skill reads first.
+- **confirmed first-party while this row was being filed.** PR #190 reports
+  two check runs, and one of them is named **`Cloudflare Pages`** —
+  `conclusion: success`, `details_url` pointing at
+  `dash.cloudflare.com/.../pages/view/axiomancer/<deployment>`. Pages is not
+  merely integrated; it builds and publishes on pull requests, and reports
+  back as a required-looking status check on the same PR list a reviewer
+  reads. Whatever the doctrine says, the repository has a deploy surface
+  with a per-PR URL.
+- **the URL shape, observed rather than inferred.** The Pages bot comments
+  on the PR with both addresses and edits the comment in place as the build
+  finishes:
+  - per-deployment: `https://<deploy-hash>.axiomancer.pages.dev`
+  - **per-branch: `https://<branch-slug>.axiomancer.pages.dev`** — for this
+    row's own branch, `https://claude-first-map-audit-minig.axiomancer.pages.dev`.
+    The slug is the branch name truncated, so the address is guessable from
+    a branch name alone.
+  That answers the "name the URL shape" half of this row for free. Still
+  open, still needing a ruling: whether these are intended and what is safe
+  to publish there. **Knowing the address is not deciding the door should be
+  open** — do not read this bullet as draining the question above it.
+- one thing deliberately NOT done while filing: the row asks whether
+  anything unintended is reachable without auth, the private DevLog being
+  the obvious candidate since `build-devlog.yml` commits its generated HTML
+  to `main` specifically for Pages to serve. Probing a live host for
+  unauthenticated private content is a deliberate act, not a side effect of
+  filing a row. Whoever drains this should do it knowingly.
+- why this matters beyond bookkeeping: the "no hosted surface" premise is
+  load-bearing in at least two places. `/critique` and the `reader`
+  subagent are built to visit a live site as a stranger; a doctrine that
+  says no such site exists tells them there is nothing to visit. And the
+  `[needs-user-call]` product-name row above weighs "Axiomancer" under a
+  whole-product pivot — a decision that reads differently if branch
+  previews are already public URLs versus if nothing is published at all.
+- `[needs-user-call]` on which way to reconcile: whether the previews are
+  intended (bearings should describe them, name the URL shape, and say
+  what is safe to publish there) or incidental (the Pages integration
+  should be scoped or turned off). Do not "fix" this by editing bearings
+  to match observed reality — the sentence is a standing decision, and
+  only T can restate it. What /iterate CAN do without a ruling is confirm
+  the current publish scope: which branches build, what the URLs are, and
+  whether anything unintended (the private DevLog among them) is reachable
+  without auth.
+- **RULING (T via /oversight 2026-08-10):** incidental — not an intended
+  public surface. Scope it down (restrict Cloudflare Pages to
+  internal/preview-only use, or turn it off) rather than rewrite
+  bearings to describe a public site. Bearings' "no hosted web surface"
+  sentence stands as the target state; this row stays open until the
+  Pages integration actually matches it.
+- next: /iterate or a small phase — confirm current publish scope first
+  (which branches build, whether the private DevLog is reachable
+  without auth per the bullet above), then restrict/disable the
+  Cloudflare Pages integration (`.github/workflows/build-devlog.yml`'s
+  Pages-serving comment, and/or the Cloudflare project's build settings,
+  which live outside this repo). This is an infra/config change, not a
+  plan edit — `/oversight` does not make it directly.
+- **CONFIRMED via /oversight 2026-08-12** (the "next" scoping step
+  above, done knowingly per this row's own instruction). The ruling's
+  scope-down action has NOT happened yet — no Cloudflare config exists
+  in-repo, `.github/workflows/build-devlog.yml` is unchanged since
+  2026-08-08 and still commits DevLog HTML to `main` for Pages to
+  serve. Live check: `https://axiomancer.pages.dev` (production domain)
+  returns the live site with no auth wall, and the DevLog it serves at
+  `/devlog/log.html` — generated HTML whose own header literally reads
+  "A private index of the game's content and the nightly development
+  log" — is reachable at that URL **right now, unauthenticated**.
+  Content labeled private is live on the public production domain.
+  Impact raised 6→8 on the strength of this confirmation; the fix
+  itself (restrict/disable Pages) is unchanged from the "next" note
+  above and still needs an infra/config actor, not `/oversight`.
+- **QUEUED via /oversight 2026-08-15 — build-plan Phase 57.** Shown that
+  the 2026-08-10 ruling had produced no change in five days precisely
+  because this row routed its whole fix to an actor outside the repo, T
+  ruled: queue the in-repo half now. Phase 57 stops
+  `.github/workflows/build-devlog.yml` committing DevLog HTML to `main`
+  for Pages to serve, and adds a check that fails if it reappears in the
+  served tree — which takes the private content out of what Pages
+  publishes without needing dashboard access. **This row stays open
+  after Phase 57 ships.** The Cloudflare project itself (production
+  domain, and the guessable per-branch
+  `https://<branch-slug>.axiomancer.pages.dev` previews) still needs a
+  human at the dashboard to restrict or disable; that is the remaining
+  half and the reason the row does not close on the phase alone.
+- **Phase 57 SHIPPED.** The in-repo half is drained: generated DevLog
+  HTML/data/catalog-art are untracked and gitignored,
+  `build-devlog.yml`'s commit-to-main step is deleted, `/digest` no
+  longer commits generated output, and `scripts/check-devlog-not-served.mjs`
+  guards against regression (pre-commit hook + weekly
+  `check-devlog-served.yml`). Post-deploy, the previously-live DevLog
+  URLs should 404. **Row stays open** — the Cloudflare project itself
+  (production domain, guessable per-branch previews) still needs a
+  human at the dashboard, per the text above.
+- **CONTENT POLICY REVERSED by T, 2026-09-20 — the row's shape changes.**
+  The DevLog, its evidence and the full catalog are now deliberately public
+  (`archive-pre-revamp:plan/archive/2026-09-25-trim-t4/plan/2026-09-20-devlog-public-publish.prompt.md`), so "content labeled
+  private is live on a public domain" is no longer the finding. What remains
+  of this row is unchanged and still open: bearings' "no hosted web surface"
+  sentence versus a Cloudflare project nobody in-repo controls, and the
+  guessable per-branch previews. Both still need a human at the dashboard.
+  The reversal did NOT loosen phase 57's mechanism: generated output stays
+  untracked, the guard stays wired, and publication happens at deploy time
+  from `dist/devlog-public/` (`npm run site:public`), a directory the guard
+  now also covers. Bearings' sentence is the one record that must change
+  when the second Pages project exists — filed below as a loop-call rather
+  than edited blind, because the project does not exist yet.
+- **ACTED ON by T, 2026-10-19 — the `axiomancer` Pages project is deleted.**
+  T ruled in an attended session that the per-branch previews were not worth
+  their cost: their only consumers were audits and agents, T plays on local
+  builds and EAS preview APKs, and the project auto-built **every pushed
+  branch** into a public URL — a standing accident path while the art
+  licensing is still in flight (it is why the `new-assets-extract` reskin,
+  full of extracted Buriedbornes 2 art, was never pushed). The project and
+  its deployments were deleted with `wrangler pages project delete`;
+  `axiomancer-devlog` is untouched and still builds. So the guessable
+  per-branch preview half of this row is **closed**, not scoped: there is no
+  longer a project to guess at.
+- **Still open, and still only T's to write:** bearings' "No hosted web
+  surface" sentence. It remains inaccurate — `axiomancer-devlog` is a hosted
+  public surface, deliberately so since the 2026-09-20 reversal. Deleting the
+  game project removed the *unintended* surface, not the sentence's error.
+  Per this row's own standing instruction, that sentence is a standing
+  decision and is not edited to match observed reality by anyone but T.
+- a replacement for what the previews were actually good for: Cloudflare built
+  from a clean clone, which is a real check — it is how the `Potential Assets`
+  sealing was confirmed on hardware that never had the directory (PR #645).
+  That proof is now unmanned. Worth a loop-call: an export step inside
+  `verify-gate` that builds the web bundle and publishes nothing.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2479 -->
+### [x] `specs/README.md` has no row for spec 34 — CLOSED 2026-11-22 (stale: `axiomancer-mechanics/specs/README.md` has the spec 34 row (RETIRED); AUDIT drain triage)
+- category: docs
+- impact: 3
+- ease: 10
+- detail: filed 2026-08-08 by Phase 42; the authoring agent's file ownership
+  forbade editing the index. One-line add.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2486 -->
+### [x] Fixture player rebuild seeds the relic kit a real new game no longer has — CLOSED 2026-11-22 (stale: `seedStartingRelics` is absent from the fixture builder; AUDIT drain triage)
+- category: divergence
+- impact: 3
+- ease: 7
+- detail: filed 2026-09-23 (docs-consistency pass after PR #360). Since
+  PR #360 `createNewGameState()` seeds NO relics (the very start).
+  `applyPlayer` in
+  `axiomancer-mechanics/src/Game/fixtures/state-fixture.builder.ts`
+  still rebuilds any fixture that overrides `level` or `baseStats` with
+  `createCharacter({ ..., inventory: current.inventory,
+  seedStartingRelics: true })`. So a preset-less fixture such as
+  "fresh game at level 3" boots wearing the full Phase-19 kit, a state
+  no real player can reach. When a preset is applied first, its
+  inventory already holds relics and the rebuild prepends a second
+  kit; that duplicate is unverified here. `docs/state-fixtures.md`
+  describes the code accurately; the code and the new-game contract
+  disagree.
+- next: decide whether a fixture rebuild should mirror the real start
+  (no kit unless the preset supplied one) and add a builder test
+  pinning the choice. Not fixed in the docs pass (code, out of scope).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2507 -->
+### [x] 2026-07-20 missing-layers survey — unpromoted findings (audio, settings, a11y, perf, flags, save export) — CLOSED 2026-11-22 (stale: audio (`expo-audio`) and settings (`app/settings`) shipped; the survey's headline gaps are closed; AUDIT drain triage)
+- category: gap
+- impact: 5
+- ease: 3
+- detail: filed 2026-07-20 (owner missing-layers survey session; "file
+  the residue"). The session surveyed all cross-cutting infrastructure
+  layers; the owner promoted TWO (in-house crash capture → candidate;
+  central juice layer → Phase 38) and deliberately did NOT promote the
+  rest. Recording those findings here as signal, NOT as candidates —
+  the owner saw this list and chose; do not self-promote, let `/expand`
+  re-propose when context changes. The unpromoted findings:
+  (1) **Audio — fully absent.** No expo-av/expo-audio, no SFX/music/
+  volume anywhere; haptics (~20 call sites) are the entire sensory
+  layer. The biggest player-facing absence for a mobile game.
+  (2) **Settings screen — absent.** No settings route; theme switching
+  lives in the SELF tab (`components/ThemeSwitcher.tsx`); nowhere to
+  put audio volume, a11y toggles, or data management. Partially blocks
+  (1) and (3).
+  (3) **A11y depth.** Reduced-motion + a11y labels exist; font scaling
+  (`allowFontScaling` largely unused), color contrast, and screen-
+  reader flow validation do not (`specs/12-accessibility-and-theming.md`
+  is the spec surface).
+  (4) **Feature-flag registry.** Flags are scattered per-feature
+  env + `__AXM_*` global reads (`state/combat/flags.ts` the pattern);
+  fine at ~3 flags, painful at 10; no central registry.
+  (5) **Perf instrumentation.** One perf regression test + font-bundle
+  splitting exist; no frame-budget hooks, no bundle-size CI gate.
+  (6) **Save export/backup.** Single-slot save is mature (migrations,
+  corruption modal) but there is no manual export/backup/restore.
+  Deliberate non-goals confirmed same session (do not re-file): product
+  analytics, i18n (copy doctrine cuts against it), backend/auth/cloud
+  saves (offline by design, `plan/bearings.md` § Auth).
+- next: /expand — re-propose individual items as candidates when their
+  blockers move (a settings screen unlocks audio + a11y toggles; the
+  flag registry becomes worth it at the next 2-3 flags).
+- update 2026-09-23 (PR #360): (2) **settings screen now exists**
+  (`/settings`; the theme picker moved there from the SELF tab) and (3)
+  gained a **text-size** step plus a reduced-motion override. (1) audio
+  is still absent — music/SFX volumes are persisted but nothing plays.
+  (6) saves are now **three slots** (`@axiomancer/save:v2:slot-*`);
+  export/backup is still absent. (4) and (5) unchanged. Row stays open
+  for (1), (4), (5), (6).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2550 -->
+### [x] hazard/gathering "paradox-token" reward vocabulary outlives the card category — OWNER CALL MADE 2026-08-08: rename to QUANDARY — CLOSED 2026-11-22 (stale: the hazard/gathering token system was removed with the gathering kind; AUDIT drain triage)
+- category: divergence
+- impact: 2
+- ease: 4
+- **decision (owner, /oversight 2026-08-08 — this row is no longer a
+  `[needs-user-call]`, it is a ready-to-ship /iterate row):** RENAME, do
+  not remove and do not leave. The reward economy stays exactly as it is;
+  only the vocabulary changes. **"paradox token" → "QUANDARY".** Removal
+  was explicitly declined — the token is a live reward tail in two
+  minigames, so deleting it is an economy change needing its own phase,
+  not an /iterate row. Leaving it was declined too: the word points at
+  nothing in the game after phase 37.
+- rename target vetting (done at the call): `quandary`, `conundrum` and
+  `sophism` are all zero-hit across `axiomancer-mechanics/src`,
+  `axiomancer-mobile/state` and `axiomancer-mobile/components`, so none
+  collides. `aporia` was ruled OUT — it is already W-01's continent
+  (`specs/world/W-01-aporia-labyrinth-continent.md`) and also appears in
+  C-01 and spec 32. QUANDARY chosen: same cold/archaic register, no
+  collision, and it means what the paradox token meant without pointing
+  at a retired card category.
+- scope when /iterate takes it (5 sites, all mobile, no engine change):
+  `HAZARD_TOKEN_FLAG_PREFIX` + its doc comment
+  (`state/hazard/store-actions.ts` ~L76/L484), the gathering flag prefix
+  + doc comment (`state/gathering/store-actions.ts` ~L64/L269), the two
+  reward blurbs `+${r.amount} paradox token(s)`
+  (`state/presenters/hazard.engine.ts` ~L369,
+  `state/presenters/gathering.engine.ts` ~L241), and the
+  `case 'paradox'` glyph (`components/hazard/glyphs.tsx`). Persisted
+  flag prefixes are save-visible — check whether the change needs a
+  `GAME_STATE_VERSION` migration before renaming the prefix strings, or
+  keep the prefix and rename only player-facing copy. Re-grep first;
+  distinguish from the `arrow-paradox` card id and `Item.category`
+  (both unrelated, both stay).
+- detail: filed 2026-07-18 (phase 37 planning residue). Phase 37 retires
+  the `fallacy`/`paradox` card **category** + the dead `combatResources`
+  token pool, but deliberately leaves the separate hazard/gathering
+  **reward** system that still speaks "paradox": `HAZARD_TOKEN_FLAG_PREFIX`
+  = `'hazard-token-banked:'` + the `token` reward doc'd as banking a
+  "paradox-token flag" (`axiomancer-mobile/state/hazard/store-actions.ts`
+  ~L76-77/L484, `state/gathering/store-actions.ts` ~L64/L269), and the
+  reward-blurb strings "+N paradox token(s)"
+  (`state/presenters/hazard.engine.ts` ~L369, `gathering.engine.ts` ~L241,
+  `components/hazard/glyphs.tsx` case `'paradox'`). These are a live reward
+  token, NOT the removed card category — but once phase 37 lands, "paradox"
+  survives ONLY as this reward vocabulary, which will read as an orphaned
+  reference to a concept the game no longer has. needs-user-call: rename the
+  reward token (to what?) vs. remove it vs. leave it. Do NOT bundle into
+  phase 37 (owner scoped it out). Re-grep before acting; distinguish from the
+  `arrow-paradox` card id (unrelated) and `Item.category` (unrelated).
+- next: /iterate — the owner call is made (rename → QUANDARY); execute it.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2601 -->
+### [x] [1.2] Skipped enemy stat-budget test (content decision — RESOLVED via oversight 2026-07-08) — CLOSED 2026-11-22 (stale: the candidate was rejected via /oversight 2026-09-28; the skipped test file is gone; AUDIT drain triage)
+- category: content
+- impact: 4
+- ease: 3
+- detail: `src/Enemy/e2e/new-enemies.engine.test.ts` skips its
+  `enemyStatBudget` assertion — the 30 authored enemies match the
+  budget at levels 1-4 but drift up to 2x at level 50 (authored
+  under old constants with gear-tier scaling baked into raw
+  stats). Decision (via `/oversight` 2026-07-08): the budget curve
+  is canon; the 30 authored enemies need re-authoring to comply
+  (reconstruct per-enemy gear-tier inputs so raw stats match the
+  budget formula through level 50), then unskip the assertion.
+  Promoted to `plan/PHASE_CANDIDATES.md` as a real content phase —
+  see "Enemy stat rewrite to budget-curve compliance".
+- next: /oversight (promote candidate to a build-plan phase when
+  queue has room)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2618 -->
+### [x] [2.0] Mobile `as any` clusters at the state boundary — CLOSED 2026-11-22 (stale: two non-test `as any` remain in mobile state; the drain is done; AUDIT drain triage)
+- category: debt
+- impact: 4
+- ease: 5
+- detail: cast clusters at state/test boundaries, esp. the
+  `state/actions.ts` engine-store bridge. Recurring drain target,
+  not a single fix.
+- update (verified via /oversight 2026-08-12): the originally-cited
+  `state/actions.ts` bridge is now clean of live `as any` casts (only a
+  resolution comment remains, citing the [2.5] event-audit fix);
+  `event.engine.ts` and `exploration.engine.ts` show the same pattern.
+  Remaining `as any` in `axiomancer-mobile/state/` is almost entirely
+  test-file mock casts plus one production line
+  (`state/persistence/migrations.ts:50`). Staying open as the
+  recurring-drain bucket it was always framed as, not because the
+  cited example is still broken.
+- next: /iterate
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2636 -->
+### [x] [content] "Blank Indenture" violates NL-8 and is grandfathered, not renamed — CLOSED 2026-11-22 (stale: the name appears in no source file; `check-naming-law.mjs` is gone; AUDIT drain triage)
+- category: content
+- impact: 2
+- ease: 7
+- detail: filed 2026-08-27 by Phase 70. The naming-law sweep that phase wired
+  into CI found exactly one violation across 114 shipped card and enemy names:
+  the card "Blank Indenture" begins with BLANK, a locked die-face word, which
+  NL-8 forbids ("a name may not be or begin with a locked/registry word"). The
+  card shipped before the naming law existed. Phase 70 put it on
+  `GRANDFATHERED_NAMES` in `scripts/check-naming-law.mjs` with its reason, so
+  the gate protects every new name while this one stays visible — the sweep
+  prints the exemption on every run rather than hiding it.
+- next: rule on the rename. It is a small, player-visible content change (the
+  card name plus one reference in `recoil-x.engine.test.ts`), and the name
+  carries real meaning — a blank contract — so a replacement should keep that
+  ("Unwritten Indenture", "Unsigned Indenture") rather than reach for a new
+  image. Removing the entry from GRANDFATHERED_NAMES is what closes this row.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-22 line=2654 -->
+### [x] [tooling] Concurrent `/march` ticks race for the same build-plan phase — CLOSED 2026-11-22 (stale: nexus v2 claims (`claims.mjs`) replace the pick-without-claim premise; AUDIT drain triage)
+- category: tooling
+- impact: 5
+- ease: 6
+- detail: observed 2026-08-27. A local `/loop /march` and the scheduled CI
+  `/march` both picked Phase 74 within ~30 seconds of each other. Both wrote a
+  brief (`phase_74_north_star_ratification.md` and
+  `phase_74_north_star_into_spec.md`); the CI tick also opened mirror #252. The
+  local tick noticed on its push rejection, yielded, and deleted its duplicate
+  brief — but only because the push happened to race. Had both pushed cleanly,
+  two agents would have edited spec 34 §2 concurrently.
+- root cause: `ship-a-phase` picks "the first `[ ]` row" with no notion of a
+  claim. The mirror issue is a perfect claim token — it is opened at start and
+  closed at ship — but it was only ever consulted as find-or-create, never as
+  "is someone else already here?".
+- MITIGATED 2026-08-27: `skills/ship-a-phase.md` gains Step 2.4, a claim check
+  that reads the open mirror before building and dispatches past a phase
+  another tick started in the last ~2 hours. An older open mirror is adopted
+  rather than skipped, so a crashed tick still gets finished.
+- residual: the check is advisory (a skill instruction, not a lock) and has a
+  ~30-second race window of its own — two ticks that check simultaneously both
+  see no mirror. Closing that properly needs an atomic claim, e.g. the mirror
+  opened BEFORE the brief is written and treated as a lock. Left open: the
+  cheap fix covers the observed failure, and a real lock is a bigger change to
+  a flow that is otherwise working.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-01 line=2680 -->
+### [x] [debt] `check-comments` is red on `main`: ten lines narrate spec/chunk history (fix-ci, verify-root run 41295273531, 2026-11-01) — CLOSED 2026-11-01 (fix-ci, verify-root run 41298604682: reworded all ten lines in `combat.card-program.ts`, `combat.encounter.types.ts`, `combat.engine.ts`, `combat.equipment-effects.ts`, `e2e/equipment-effects.engine.test.ts` and `Items/types.ts` to drop the "spec 136"/"A10"/"chunk 136.4" narration; `check-comments.mjs` reports clean, root `npm test` and mobile `npm run verify` both pass)
+- category: debt
+- impact: 5
+- ease: 8
+- detail: `npm test`'s `check-comments.test.mjs` fails on `main` (HEAD `bc3a49000` at filing time) with 10 history-narrating comment lines, all from the EQ3d/136.4-136.5 equipment-effects work (`3f76fd9d4`, `c9ec5c21b`): `combat.card-program.ts:260,345`, `combat.encounter.types.ts:525`, `combat.engine.ts:320,834,1111`, `combat.equipment-effects.ts:2`, `e2e/equipment-effects.engine.test.ts:2`, `Items/types.ts:81,100` — each names "(spec 136, A10)" or similar. `verify-root` run 41295273531 reported a different failure first (`feature-map` staleness, fixed separately this same tick) because the npm script chain (`plan-check && feature-map --check && feature-map-render --check && node --test ...`) short-circuits before reaching `node --test`; this is the next thing that chain will hit once that earlier gate is green, so it will still block merges to `main` until fixed.
+- next: reword each flagged line to state what the code does, not its phase/spec history (git blame already keeps that); `check-comments.mjs`'s own docstring explains the two guarded kinds (history, retired lexicon terms) and the `lexicon-ok` escape hatch for a line that must legitimately name a deleted thing.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-12 line=2687 -->
+### [x] [debt] Carry-overs of the ten pre-revamp partial rows, archived as dropped at the nexus v2 cut-over (NX1d, ruling R7, 2026-11-01)
+- category: debt
+- impact: 2
+- ease: 5
+- detail: the v1 build plan's `[-]` rows 90 (summoner half), 52b (the inn as a first-class rest), 47c-47e (Expo decouple: assets, device APIs, build and CI), V2 (map scene: torn frame, region-accent theming, legend refresh), V3 (shared eyebrow header, panel-furniture pass), V6 (glyph unification remainders), V7 (procedural illustrations; art is T's), W5 (per-map roster growth; enemies are T's B2) and the V1 residue bullet (the PixelHeartEmblem / PixelEmblem pair; the orphaned BodyDiagram, MindMark and FriendshipMeter) left the plan as `dropped` lines in `plan/ARCHIVE.md`. Most predate THE REVAMP and may be moot: verify each against current code before acting. Full text: `git show fd21d04ab:plan/steps/01_build_plan.md`.
+- next: /iterate checks the code-only ones (the emblem pair, the three orphans) and closes what the revamp already removed; anything that is content or art (V7, W5) is T's, filed only as a `/plot` candidate. — CLOSED 2026-11-12 (iterate: `PixelHeartEmblem`, `BodyDiagram`, `MindMark` and `FriendshipMeter` have no source left and `PixelEmblem` survives only in a test comment, so the code-only part is moot; V7 and W5 are T's art and enemies, left to B2/B8 and a `/plot` candidate if T wants them)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-27 line=2694 -->
+### [x] [content] Rename the grey starters: drop "A Plain" from every name (T, via /oversight 2026-10-27)
+- category: content
+- impact: 6
+- ease: 6
+- detail: CRITIQUE pass 100 [MED]: at 375 the hand fan covers every card but the
+  last, and BT2a A3 (one-line names, T 2026-10-13) leaves only "A PLAIN W…"
+  visible, so Blow, Word and Ward look the same. T's call: keep A3 and rename
+  the cards instead, dropping the "A Plain" prefix (`A Plain Blow` -> `Blow`,
+  `A Plain Ward` -> `Ward`, `A Plain Word` -> `Word`, and any other "A Plain"
+  card). Source: `axiomancer-mechanics/src/Cards/library/starters.cards.ts`;
+  pinned at least in `cards-sandbox.engine.test.ts`. Grep the tree (mobile
+  copy, glossary, guides, ballots, critique fixtures) for the old names. T
+  authored this content call, so D58 does not block it; the bias banner's
+  `[content]` skip does not apply to an owner-ruled rename. "Let's try this":
+  re-capture the 375 hand fan after the rename and note in the Done line
+  whether the covered names now read apart.
+- next: `/iterate` (rename + tests + a 375 capture).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-26 line=2712 -->
+### [x] [ci] SG1 leaves `route:item-reward` with no play path and no dev seam (feature-map drive red on PR #928) — CLOSED 2026-10-26 (fixed on the PR in e7a1033c8: the dev REWARDS row's RELIC REWARD offers the Bleeding Signet through `offerItemRewardAction`, and `SEAMS['route:item-reward']` reaches the route through it; `e2e:feature-map` passes locally)
+- category: ci
+- impact: 4
+- ease: 5
+- detail: run 40262955599 (`verify-mobile`, head 8a810580, branch
+  `loop/ship-SG1-no-starting-ring`) and `verify-mechanics` fail the
+  `e2e:feature-map` drive: `reachable route not reached: route:item-reward`
+  ("no play path and no dev seam reaches route:item-reward"). Root cause:
+  the reward screen was reached only through the first-node relic hand-over
+  (`ItemRewardGate` first-node arm), which SG1 deleted. The screen now opens
+  only for equipment with a signature or modifiers (`qualifiesForItemRewardScreen`),
+  and the cache, gathering, fight and hazard in the drive's play walk queue
+  none. The dev chips wear relics directly (SG1), so no `SEAMS` entry in
+  `scripts/feature-map-e2e.mjs` can open it. Fix needs a seam decision: a dev
+  control that offers a signature relic through `offerItemRewardAction`, or a
+  state-fixture field that stages a pending reward with `arrive` → `/item-reward`
+  (the fixture builder cannot stage the transient `itemReward` slice today).
+  Not a one-line fix, so it is filed here, not suppressed. Note the SEAMS
+  table and the feature map `driven` / `reachable` values for item-reward
+  must move with whichever seam lands.
+- proposed: add the dev seam, add a `SEAMS['route:item-reward']` entry, rerun
+  `npm run e2e:feature-map -w axiomancer-mobile` and `npm run verify -w axiomancer-mobile`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-25 line=2735 -->
+### [x] [contract] The Blood Price art index breaks the trial-set-removal contract (UP1a art, 2026-10-22) — CLOSED 2026-10-25 (already fixed in 3b4e618c, phase UP1b: `trial-set-removal.engine.test.ts` allowlists `axiomancer-mobile/assets/images/cards/index.ts`, since Metro needs a literal id per painting and an unmapped id falls back; the test passes on main; found unticked this pass)
+- category: contract
+- impact: 5
+- ease: 6
+- detail: `src/Cards/e2e/trial-set-removal.engine.test.ts` pins that no code
+  outside `blood-price.cards.ts` and its own test names a `bp-` card id, so
+  deleting that one file and its `TRIAL_SETS` line is a clean removal.
+  `feat(art): torio paintings for the 30 Blood Price cards` (7726a5730,
+  2026-10-22) added a `'bp-e-01n': require(...)` style dictionary to
+  `axiomancer-mobile/assets/images/cards/index.ts`, one entry per card, which
+  the test's whole-repo scan now flags: `npm run verify` is red on `main`
+  (confirmed on a clean checkout, unrelated to anything else). The PR that
+  shipped this only touched `axiomancer-mobile/assets/**`, so it never
+  triggered `verify-mechanics` (the workflow that runs this test) and
+  nothing caught it before merge — the mobile-vs-mechanics path-filter gap
+  LG1b was built to close, from the other direction (a mechanics-owned test
+  reads a mobile-owned path).
+- next: `/iterate` — decide whether the art index should key off a card's
+  art lookup type instead of its literal id string (so the scan stops
+  matching it), or whether the trial-set contract now only needs to hold for
+  `axiomancer-mechanics/src` since the Blood Price set is no longer slated
+  for removal post-D99; either way, read `plan/revamp/cards.md` ("The trial
+  set") before changing the rule, not just the index.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-25 line=2759 -->
+### [x] [debt] The escape ledger classifies past PRs against today's verify-* filters, so verify-root reads as expected-but-not-run on every older scripts/ PR (LG1b, 2026-10-22) — CLOSED 2026-10-25 (iterate: `escape-ledger.mjs` classifies each PR against `verifyWorkflowsAt(mergeCommit)`, the merge tree's `verify-*` files parsed by the new pure `verifyWorkflowsFrom` in `ledger-lib.mjs`; the ledger header and the Android seed keep today's filters; seed S4, which read unconfirmed once verify-root covered #526's paths, confirms again; `escape-ledger.test.mjs` pins it)
+- issue: #909
+- category: debt
+- impact: 4
+- ease: 7
+- detail: `scripts/eval/escape-ledger.mjs` reads the live `.github/workflows/verify-*.yml` filters once and classifies every merged PR in the window with them (`classifyPaths`, then `expectedNotRun`). Phase LG1b added `verify-root.yml`, which owns `scripts/`, `.github/`, `skills/` and the top-level files, so the next ledger run lists `verify-root.yml` as triggered but not run on every PR merged before it existed (#526 among them) and stops counting those paths as uncovered. Any earlier filter change had the same skew, just smaller. Reading each workflow's filter at the PR's merge commit (`git show <sha>:.github/workflows/<file>`, skipping a file that did not exist there) keeps the history as it was. The seeded replay should keep the live filters: it measures today's gate.
+- next: `/iterate` — a `verifyWorkflowsAt(sha)` in `escape-ledger.mjs` with a fixture test in `scripts/eval/escape-ledger.test.mjs`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-14 line=2767 -->
+### [x] [debt] pr-resolve's union merge splits a row one side moved Pending to Done and bloats CRITIQUE.md (iterate 2026-10-14) — CLOSED 2026-10-14 (80ea6f44: line order from `git merge-file --union`, the three-way count trim drops a trimmed heading's body first, blank runs capped; loop-pr.test.mjs pins it; CRITIQUE.md repaired)
+- issue: #542
+- category: debt
+- impact: 8
+- ease: 8
+- detail: `unionMerge` placed theirs' lines by an anchor walk, so shared generic lines jumped the anchor ahead. Every pr-resolve merge with clean inputs left a headerless body in Pending, appended its header near the end of the file and added about 85 blank lines; one AUDIT.md merge (5790525d) spliced a `[loop-call]` row into another row. Reproduced byte for byte on beac7799.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-14 line=2774 -->
+### [x] [infra] pr-resolve never resolves a non-union conflict: its Claude job fails "Unsupported event type: push" every time (expand pass 33, 2026-10-14) — CLOSED 2026-10-14 (761da24c: the push run's scan starts one workflow_dispatch run of pr-resolve.yml per conflicted PR, and the Claude resolve runs only there; loop-pr.test.mjs pins it. First live proof is the next non-union conflict)
+- issue: #524
+- category: infra
+- impact: 7
+- ease: 7
+- detail: `pr-resolve.yml` runs on `push` to `main`. Its `scan` job merges
+  main into conflicting `loop:pr` branches and hands any non-union conflict
+  to the `resolve` job, which calls `_claude-skill.yml`
+  (`anthropics/claude-code-action@v1` with a `prompt`). That step exits in
+  about 0.3s with `Action failed with error: Unsupported event type: push`.
+  All 6 failed runs in the last 45 are this (runs 38494524908 and
+  38502443273 checked: PRs #520 and #523), so no conflict has ever been
+  resolved by the Claude step; #520's was settled by hand (`fc4aa159`).
+  `ci-autofix` and `pr-autofix` work because they run on `workflow_run`.
+- next: give the resolve step an event the action accepts (have `scan`
+  start one `workflow_dispatch` run per item, or move `resolve` into a
+  `workflow_run` workflow keyed on pr-resolve), then prove it on a staged
+  conflict. Infra only; nothing about merging, closing or force-pushing
+  changes (D86).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-14 line=2794 -->
+### [x] [bug] The hazard dice cast's springs inherit Reanimated 4's mass 4, so they swing for many seconds (2026-10-14) — CLOSED 2026-10-14 (784d6a1e: TumblingDie uses DICE_ROLL_TIMING's springs; the stamp gets STAMP_SPRING, mass 1, threshold 0.01; HazardOverlays.test.tsx pins it under a second. The cast's 1700ms timer never waited on the springs)
+- issue: #544
+- category: bug
+- impact: 4
+- ease: 8
+- source: iterate (found while fixing the combat tray's dice springs, branch loop/iterate-drive-settle)
+- detail: `components/hazard/HazardOverlays.tsx` `TumblingDie` (~:49-50, :113)
+  calls `withSpring` with only damping and stiffness, the same configs the
+  combat tray used. Reanimated 4.1 fills an unset `mass` with 4 and
+  `energyThreshold` with 6e-9, so a damping-6 spring takes about 12s to
+  finish. On the combat tray this hung each die tilted above the tray and
+  kept the tap-to-skip layer over the dice for about 20s (fixed by naming
+  `mass: 1, energyThreshold: 0.01` in `DICE_ROLL_TIMING`). Whether the
+  hazard cast's interstitial waits on these callbacks is unchecked.
+- next: name mass and energyThreshold on the three hazard springs (or share
+  `DiceSpring` values), then check the cast's timing on the built app.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-27 line=2811 -->
+### [x] [loop-call] RV1 A7's seeded-branch push is still `[T to confirm]` (2026-10-19) — RATIFIED via /oversight 2026-10-27 (T confirmed the eval/* draft pushes as written; the brief records it, and the seeded-replay row below is unblocked on that side)
+- category: loop-call
+- impact: 3
+- ease: 9
+- detail: brief `plan/phases/phase_RV1_pr_review_pipeline.md` (Decisions, "A7 pushes seeded branches, as drafts,
+  and deletes them") amends EV1's "planted defects never leave the machine" for the review judge and is marked
+  `[T to confirm]`. RV1c shipped (#610). T's 2026-10-19 decision round confirmed every other open default but
+  was not asked this one. The seeded replay row below depends on it, since it pushes eight `eval/*` branches.
+- next: `/oversight` asks T once; record the answer in the brief (`(T confirmed <date>)` or the change).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-11-12 line=2821 -->
+### [x] [tooling] The guard's post-write lexicon check reports false findings in a worktree (2026-10-11) — CLOSED 2026-11-12 (iterate: already fixed in a68039899; `lexiconTargetFor` lints from the written file's own git toplevel, pinned by `guard.mjs self-test`, which passes)
+- category: tooling
+- impact: 4
+- ease: 7
+- detail: editing `plan/revamp/loop.md`, `plan/revamp/README.md` and
+  `plan/steps/01_build_plan.md` from a `.claude/worktrees/*` session made
+  the `post-write` hook (`.claude/hooks/guard.mjs` `postWrite`) block with
+  28 retired-term findings, all on lines the edit did not touch, printed as
+  `../.claude/Axiomancer/<worktree>/plan/...`. `node
+  scripts/check-lexicon.mjs` run inside the worktree on the same files is
+  clean. Likely cause: the hook runs from the main checkout
+  (`$CLAUDE_PROJECT_DIR`), so `check-lexicon`'s `ROOT` is the main
+  checkout and the worktree file's repo-relative path starts with `../`,
+  which no dated-record zone matches. Every worktree edit to a zoned file
+  trips it, and the noise trains sessions to ignore a real gate.
+- next: in `postWrite`, run `check-lexicon` with `cwd` set to the git
+  toplevel of the written file (`git -C <dir> rev-parse --show-toplevel`),
+  and pass the path relative to that root; add a `guard.mjs self-test`
+  case for a worktree path. R11's first retro is a natural home.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-13 line=2841 -->
+### [x] [bug] P-07b's printed "(max 30)" does not cap its paid line (RC2 walk, 2026-10-11) — CLOSED 2026-10-13 (0cd35985: DEAL body-scaled the resolved VITAE lost, 30 became 114; both lines now DEAL it `exact`, unscaled, like "HEAL the damage dealt"; blood-price.engine.test.ts pins the caps at body 19)
+- issue: #513
+- source: RC2 walk 2026-10-11 (eb75f451, Blood Price test deck, attended; accepted for the v0.2.0 tag by T, D83)
+- category: bug
+- impact: 8
+- ease: 7
+- detail: Leg 4 logged P-07b ("DEAL all the VITAE you lost this combat (max 30). EXILE.") paid plays dealing 114 (seq 3063, a Float-Eye at ld-11, after far less than 114 VITAE lost), 114 again on the Doorwarden (seq 3428), 48 and 32. Printed numbers elsewhere scale with stats, but the cap does not scale and 114 is not a scaled 30 either. Printed must equal applied.
+- next (`/iterate`): find where the card program resolves "VITAE lost this combat" and its cap in `axiomancer-mechanics/src/Combat/` (P-07b in the Blood Price library); check whether the cap is skipped on the paid line or scaled after capping; pin it with an engine test at the printed cap. Card numbers are D37-held: fix the code to match the printed card, never the card text.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-17 line=2850 -->
+### [x] [loop-call] A DEAL of VITAE lost lands unscaled; other derived DEALs still body-scale (2026-10-13) — RATIFIED via /oversight 2026-10-17
+- category: contract
+- impact: 4
+- ease: -
+- detail: fixing P-07b (0cd35985) the loop ruled that a DEAL whose amount is
+  VITAE already lost ("DEAL all the VITAE you lost") lands that number
+  unscaled, matching "HEAL the damage dealt" and TETHER's hit, so the
+  printed max holds. Two other derived DEALs still body-scale: Blood for
+  Blood's "DEAL 2X" (pinned "body-scaled" in blood-price.engine.test.ts)
+  and P-10c PAID's "DEAL n instead" (n = the VITAE sacrificed). Neither
+  prints a cap the scaling breaks, so they were left alone.
+- next: T confirms the ruling, or says derived DEALs should all scale (then
+  P-07b caps after scaling instead). A card-number question, so T's call (D37).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-13 line=2864 -->
+### [x] [bug] A die is spent on a staged card that cannot be played (RC2 walk, 2026-10-11) — CLOSED 2026-10-13 (8efb0375: the die drop, die tap and loose drop skip a card whose PAID line is blocked and refuse loudly with the engine's reason; a card neither of whose lines can be played now, a second copy of a Global included, is refused at the stage)
+- issue: #515
+- source: RC2 walk 2026-10-11 (eb75f451, Blood Price test deck, attended; accepted for the v0.2.0 tag by T, D83)
+- category: bug
+- impact: 7
+- ease: 7
+- detail: Leg 3: above half VITAE, stage Blood Price P-04C (marked "ONLY AT HALF VITAE OR LESS") and drag the WILD die onto it. The die is accepted and goes "spent" with no rejection flash, APPLY does nothing, and the card stayed staged from turn 2 to turn 7 of the Doorwarden fight while every END logged "Refused - only at half VITAE or less." A wrong-colour drop is refused loudly; this one loses the die. Same root as a second copy of a Global staging.
+- next (`/iterate`): refuse the die drop (and the stage) when the card's play condition fails, with the same loud reject flash as the colour rule (owner UI doctrine: illegal actions prevented loudly); unstaged cards return to the hand. Mobile combat drop handlers in `axiomancer-mobile/components/combat/`; add a test.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-15 line=2873 -->
+### [x] [bug] Scarred ("until you next rest at an inn") never clears (RC2 walk, 2026-10-11) — CLOSED 2026-10-15 (3d953081: every rest, inn or camp, mends banked scars; the gloss reads "until you next rest"; hazard-scar-rest-recovery.engine.test.ts pins camp and unmarked rests mending. See the [loop-call] below)
+- issue: #561
+- source: RC2 walk 2026-10-11 (eb75f451, Blood Price test deck, attended; accepted for the v0.2.0 tag by T, D83)
+- category: bug
+- impact: 6
+- ease: 7
+- detail: Leg 4: a lost hazard (ld-4 North Aqueduct) applied Scarred (-5 max VITAE, 302 to 297). Act 1 has no inn. Two rest nodes (ld-10, ld-2) and a reload left max VITAE at 297. In practice the scar is permanent, and the gloss names a place the game does not have.
+- next (`/iterate`): decide in code what lifts a scar in Act 1 (any REST node is the reading closest to the gloss), make it so and update the gloss to match; test it. If lifting it needs a design call, file a `[loop-call]` with the choice made.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-17 line=2882 -->
+### [x] [loop-call] A hazard scar mends at any rest; the inn keeps only its wording (2026-10-15) — RATIFIED via /oversight 2026-10-17
+- category: contract
+- impact: 4
+- ease: -
+- detail: fixing "Scarred never clears" (issue #561) the loop ruled that
+  every rest, inn or camp, mends banked hazard scars. The options were
+  (a) any rest mends, (b) keep the mend inn-only and word the gloss as
+  permanent past the Breakwater, (c) author inns in later regions
+  (content, D88). Picked (a): `docs/game-model.md` already says "until the
+  next rest", Act 1's only inns are the Breakwater's, and a -5 scar on a
+  ~300 pool is small. It retires Phase 52b's "inn-only privilege"; the
+  `shelter` marker stays and still words an inn night as a bed.
+- next: T confirms, or rules scars inn-only (then the gloss must say a
+  scar outlives every camp, or later regions get an inn by brief).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-11 line=2897 -->
+### [x] [perf] firstScreenMs budget breach: 306 ms vs 303 ms (2026-10-11) — CLOSED 2026-10-11 (afcd727c: a runner artifact. The run was on an Intel Xeon 8573C and the budgets were seeded on an AMD EPYC 9V74. Re-measured on the AMD at 52fabfbf: firstScreenMs 248, lcpMs 288, tbtMs 81, all under budget. Timing budgets now apply only on the seeding CPU)
+- issue: #489
+- category: perf
+- impact: 5
+- ease: 5
+- detail: the weekly performance audit measured firstScreenMs at 306 ms against a budget of 303 ms. Commit 9ae519f; previous history line at ca2e13d (`docs/reports/perf/history.jsonl`).
+- next (`/iterate`): bisect the commits between the two history lines; fix or raise the budget with T.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-11 line=2905 -->
+### [x] [perf] lcpMs budget breach: 352 ms vs 351 ms (2026-10-11) — CLOSED 2026-10-11 (afcd727c: a runner artifact. The run was on an Intel Xeon 8573C and the budgets were seeded on an AMD EPYC 9V74. Re-measured on the AMD at 52fabfbf: firstScreenMs 248, lcpMs 288, tbtMs 81, all under budget. Timing budgets now apply only on the seeding CPU)
+- issue: #490
+- category: perf
+- impact: 5
+- ease: 5
+- detail: the weekly performance audit measured lcpMs at 352 ms against a budget of 351 ms. Commit 9ae519f; previous history line at ca2e13d (`docs/reports/perf/history.jsonl`).
+- next (`/iterate`): bisect the commits between the two history lines; fix or raise the budget with T.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-11 line=2913 -->
+### [x] [perf] tbtMs budget breach: 112 ms vs 100 ms (2026-10-11) — CLOSED 2026-10-11 (afcd727c: a runner artifact. The run was on an Intel Xeon 8573C and the budgets were seeded on an AMD EPYC 9V74. Re-measured on the AMD at 52fabfbf: firstScreenMs 248, lcpMs 288, tbtMs 81, all under budget. Timing budgets now apply only on the seeding CPU)
+- issue: #491
+- category: perf
+- impact: 5
+- ease: 5
+- detail: the weekly performance audit measured tbtMs at 112 ms against a budget of 100 ms. Commit 9ae519f; previous history line at ca2e13d (`docs/reports/perf/history.jsonl`).
+- next (`/iterate`): bisect the commits between the two history lines; fix or raise the budget with T.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-10 line=2921 -->
+### [x] [tests] Root `npm test` is red on main: `check-comments` flags two "D41" decision-number comments (2026-10-10) — CLOSED 2026-10-10 (cbe0fa47: both comments state the rule without the decision number; check-comments clean, root `npm test` 224/224)
+- category: tests
+- issue: #480
+- impact: 5
+- ease: 9
+- detail: 9ccba038 added comments citing a decision number to
+  `axiomancer-mechanics/src/Combat/combat.engine.ts:941` ("Card statuses
+  land uncapped (D41)") and `src/Combat/e2e/fate-engine.engine.test.ts:46`
+  ("VULNERABLE is uncapped (D41)"). `node scripts/check-comments.mjs`
+  exits 1 on both, so the root `npm test` fails. CI's `verify-*` legs do
+  not run the guard, so `main` shows green.
+- next (`/iterate`): state the rule without the decision number (or move
+  the citation to `docs/game-model.md`), then run `node
+  scripts/check-comments.mjs` and the root `npm test`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-09 line=2936 -->
+### [x] [tooling] `tick-end` telemetry rows never land for any `/march`-dispatched tick (digest, 2026-10-09) — CLOSED 2026-10-09 (53a0c39b: `_claude-skill.yml` commits whatever the tick left in `telemetry/` in a best-effort step after Claude exits; the first CI tick after it should show a `telemetry: tick-end rows` commit)
+- issue: #476
+- category: debt
+- impact: 7
+- ease: 6
+- detail: `CLAUDE.md` and the hook's own header describe `tick-end` as
+  reliable modulo a rare edge case — "it only strands rows when a session
+  ends," landing in the next tick's commit otherwise. In practice, no
+  shard ever produced by a `/march` dispatch has a `tick-end` row, going
+  back at least to 2026-09-24 (every `slash-prompt | /march` shard checked
+  has exactly one row, the prompt itself). The 14 `tick-end` rows that do
+  exist in `telemetry/*.md` all sit after a `subagent`/`subagent-end` pair
+  from attended, interactive sessions — none follow a bare `/march`
+  dispatch.
+  Root cause: `.claude/settings.json`'s `Stop` hooks run `guard.mjs stop`
+  before `telemetry.mjs tick-end` (lines 218-231). `guard.mjs`'s
+  `stopCheck` (guard.mjs:245) only blocks the stop (forcing a continuation
+  turn that could commit a straggler row) when `NEXUS_STRICT_STOP=1`; that
+  env var is set nowhere in the repo (checked every `.yml`/`.md`), so in
+  CI `stopCheck` always just warns and returns 0. By the time
+  `telemetry.mjs tick-end` appends its row, the turn's last commit has
+  already happened and the GH Actions runner is torn down at job end with
+  no later step that commits stragglers (`_claude-skill.yml` has no
+  post-Claude git step). The row is written to a shard file that is never
+  pushed, on infrastructure that has been GH-Actions-per-tick since
+  `march.yml`'s introduction — this is not a recent regression, it is
+  true of every tick the workflow has ever run. `node
+  .claude/hooks/telemetry.test.mjs` is green throughout (16/16): it tests
+  the hook's local file-append logic in isolation and never models
+  whether that write reaches a commit, so it cannot see this gap.
+  Consequence: nobody can use `tick-end`/leaked-row detection to tell a
+  crashed `/march` tick from a clean one, and this digest's own "While you
+  were out" pulse (skills/digest.md §3.2) has to reconstruct tick outcomes
+  from `git log` and `gh run list` instead of reading the ledger it was
+  told to trust.
+- next: the Stop-hook ordering can't fix this alone (swapping it still
+  only warns, never blocks, without strict mode). The workable fix likely
+  lives in the skills themselves: have `/march` (and other verb-dispatch
+  points) write and commit their own `tick-end` row as part of their
+  existing final commit, rather than relying on a post-hoc Stop hook that
+  structurally always fires one commit too late on ephemeral CI runners.
+  Re-verify against both the CI cadence and an attended session before
+  shipping, since the latter's `tick-end` rows currently work by accident
+  of session continuity, not by design, and must not regress.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-11 line=2981 -->
+### [x] [tooling] `npm ci` in a fresh worktree leaves mobile typecheck red (perf audit, 2026-10-03) — CLOSED 2026-10-11 (911cacb4: `@types/react` 19.2.17 is a root devDependency, so npm 11 no longer skips it as an optional peer; a fresh worktree `npm ci` + mobile `tsc --noEmit` is green under npm 11.21.0, red before, and under npm 10.9.9)
+- issue: #495
+- category: debt
+- impact: 4
+- ease: 6
+- detail: the lockfile marks the hoisted `node_modules/@types/react`
+  (19.2.17) `optional` and `peer`, and npm 11.16 skips it on a clean install.
+  `react-native` is hoisted to the root and then resolves `react` with no
+  types, so `tsc --noEmit` reports 4138 errors (`'View' cannot be used as a
+  JSX component`) on untouched files. `AGENTS.md` says to `npm install` in a
+  worktree first; that does not fix it. Copying the package from the main
+  checkout does.
+- next: make `@types/react` resolvable from the root in a clean install (a
+  root devDependency or an override pinned to mobile's 19.1 line), then
+  confirm `npm ci && npm run verify -w axiomancer-mobile` is green in a
+  fresh worktree.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-10 line=2998 -->
+### [x] [copy] Combat die a11y label still says "SPECIAL face" (R10c3, 2026-10-02) — CLOSED 2026-10-10 (already fixed in bcb76681, issue #466: `combatDieA11yLabel` speaks "BOON face", matching the lexicon; found unticked this pass)
+- category: copy
+- impact: 2
+- ease: 9
+- detail: `combatDieA11yLabel` in
+  `components/combat/encounter/CombatDie.tsx` (~69) speaks "SPECIAL" for a
+  special face. `axiomancer-mechanics/docs/lexicon.json` retires "SPECIAL
+  face" for BOON, and the board's comments now say BOON. A screen reader
+  hears the retired word.
+- next: decide the spoken word (BOON per the lexicon, or "special" per
+  `docs/game-model.md` § Dice, which still writes it lowercase) and make the
+  label, its test and the game model agree.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-09 line=3011 -->
+### [x] [tooling] `combat-sim`'s default loadout names two deleted cards (R10c, 2026-10-02) — CLOSED 2026-10-09 (the default is `DEFAULT_LOADOUT`, the `GREY_OFFICE_CARDS` ids; a docs-examples test resolves it and every documented `--loadout` id through `getCardById`)
+- issue: #472
+- category: tooling
+- impact: 4
+- ease: 8
+- detail: the default `--loadout` in `src/CLI/combat-sim.cli.ts` is
+  `slippery-slope,brace-for-impact`; neither id is in the card library, so
+  `npm run combat-sim` with no flag plays no real card and every column
+  reads 0. Found writing `docs/cli.md`, which tells readers to pass a
+  loadout for now.
+- next (`/iterate`): default to the grey cards (`GREY_OFFICE_CARDS` ids),
+  with a test that the default loadout resolves through `getCardById`; then
+  drop the caveat from `docs/cli.md`.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-10 line=3025 -->
+### [x] [contract] The pip pass caps VULNERABLE at 30, cutting a stack above it (B4 F3, 2026-10-01) — CLOSED 2026-10-10 (9ccba038: the pip pass adds with no clamp, card statuses land uncapped per D41; fate-engine.engine.test.ts pins a printed 40 + 2 pips at 42)
+- issue: #477
+- category: contract
+- impact: 5
+- ease: 7
+- detail: `combat.engine.ts:977` clamps the pip intensity bonus to
+  `MAX_EFFECT_INTENSITY = 30`. A Plain Word at heart >= 7 lands VULNERABLE
+  above 30 (uncapped, D41), so a pipped play would lower it to 30. Traced
+  by reading; no test covers pips on VULNERABLE. Inventory §7.
+- next (`/iterate`): write the failing test first, then skip the clamp for
+  uncapped effects (the FREE path already passes `uncapped: true`, `:762`).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-09-29 line=3037 -->
+### [x] [tests] Root `npm test` is red on main: the DevLog marginalia assertion (2026-09-28) — CLOSED 2026-09-29 (confirmed by this digest)
+- category: tests
+- impact: 4
+- ease: 6
+- detail: `scripts/build-devlog-public.test.mjs:117` ("nothing that
+  carries meaning sits behind a script") fails on a clean `main` worktree
+  at `3c7e897`: the built post it picks has no `<details class="marg">`.
+  No CI workflow runs this file, so no check goes red; only the root
+  `npm test` shows it. Found by the keyword-purge PR's gate run (D45); not
+  caused by it.
+- next (`/iterate`): decide whether the newest DevLog entry should carry
+  marginalia or the test should pick a post that has them, then add the
+  file to a CI job so it cannot rot silently again.
+- **CLOSED 2026-09-29:** fixed as a side effect of phase R1 (`0cfea70c`,
+  "the marginalia case picked the front page ... instead of a post");
+  this digest re-ran root `npm test` clean on current `main` (213 pass, 0
+  fail) to confirm before closing. The "add it to a CI job" half of
+  `next:` is still undone — no workflow runs the root suite, so a similar
+  regression would rot silently again.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-10 line=3057 -->
+### [x] [ui] Post-purge: a staged A Plain Word wraps "+25%" mid-token to "+2/5%" (2026-09-27) — CLOSED 2026-10-10 (8d579f67: the PAID value keeps one line at a computed size on every small face, `paidLedgerFit`; CRITIQUE pass 74 MED, issue #479)
+- category: ui
+- impact: 4
+- ease: 6
+- detail: found in the P1 playtest (browser pane, 375 wide). The PAID
+  hero value on the narrow staged card breaks inside the token. This is
+  the same family as CRITIQUE pass 49's DoT chip wrap ("8/p"/"ay"), now
+  on a card every run deals. (Its FREE rail also read "×10" for a
+  percent status. That was fixed in the residue PR: `percentIntensity`,
+  `combat-encounter.engine.ts`.)
+- next (`/iterate`): give the hero value text `numberOfLines={1}` with
+  `adjustsFontSizeToFit` (or a min width) on the staged card, and pin it
+  with a visual capture of a staged grey-word.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-11 line=3071 -->
+### [x] [debt] Post-purge: WOUNDING has no payload — 13 foes carry it, its gloss promises a WOUND card that no longer exists (2026-09-27) — CLOSED 2026-10-11 (stale: the enemy keyword code went in R2b, 872de5a7; no `wounding` remains in `axiomancer-mechanics/src`; found unticked this pass)
+- category: debt
+- impact: 5
+- ease: 6
+- detail: D17 made WOUNDING's payload the curse card `the-wound`, and P1
+  purged every curse. The enemy keyword (`Enemy/enemy-keywords.ts` ~147,
+  gloss "puts a WOUND in your deck") still prints on 13 foes and does
+  nothing. That breaks the bug-detector law (a keyword with no effect).
+- next: `/adjust-enemies`. Either strip `wounding` from those foes and
+  retire the keyword with its gloss, or give it a non-card payload (for
+  example a short BLEED). The first is loop-shippable; the second is a
+  keyword design call for the card agent's session (D37).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-09-23 line=3084 -->
+### [x] [loop-call] `plan/bearings.md` still says there is no hosted web surface, and a second Pages project is about to exist (2026-09-20) — RATIFIED via /oversight 2026-09-23
+- category: divergence
+- impact: 5
+- ease: 9
+- detail: bearings L35-37 states "**No hosted web surface.**" as a standing
+  decision. It was already in tension with the game's Cloudflare project (the
+  open divergence row above); T's 2026-09-20 reversal makes a SECOND project
+  deliberate policy. The sentence was not edited in this branch because the
+  project does not exist yet and editing a record ahead of the tree is the
+  precise fault the burn-day audit was called to clean up.
+- next: when the Pages project is created (`docs/devlog-public-deploy.md` step
+  8), correct bearings' sentence and the § Surface paragraph in the same commit
+  that records the URL. Not before.
+- **RATIFIED via /oversight 2026-09-23:** correctly deferred as filed. No
+  action until the triggering event (Pages project creation).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-09-23 line=3100 -->
+### [x] [loop-call] The local verify gate and CI disagree about what green means: the Playwright journeys run only in CI (2026-09-20) — DECIDED via /oversight 2026-09-23
+- category: process
+- impact: 7
+- ease: 6
+- detail: filed by the burn-day audit 2026-09-19, found by the audit running
+  against itself. `npm run verify --workspace axiomancer-mobile` does not run
+  the Playwright journeys; `e2e:fixture`, `e2e:combat`, `e2e:encounters`,
+  `e2e:exploration-roundtrip` and the rest are separate scripts that only the
+  `verify + affected Playwright journeys` and `mechanics + affected consumers`
+  workflows invoke. Row 3.1 shipped behind a green foreground mobile gate
+  (308 suites / 2950 tests) and turned CI red on `e2e:fixture` case A: the
+  generalised arrival derivation treated a fixture placement as an unanswered
+  arrival, so `node-fv-9` never rendered. Five consecutive fix agents each ran
+  the full package gate before committing and none could have caught it. The
+  fix (`9f2bf6c`) is unrelated to this row; the gap is that a contributor's
+  definition of "gate green" excludes a suite that can reject their push.
+  This is the mirror of the existing observation that five root `npm test`
+  files run in no workflow (burn-day audit section 4, B-7): there, guards that
+  CI never runs; here, guards that only CI runs. Phase 57's own guard had the
+  same shape until row 3.6 wired `check-baseline-freshness` and
+  `regen-deck-matrix-baseline` into `verify-mechanics.yml` (`d8428d5`).
+- options: (a) add an opt-in `verify:journeys` script and name it in AGENTS.md
+  alongside the standing gate, so the reachable local command exists even if it
+  is not run every time; (b) fold the journeys into `npm run verify` and accept
+  the added minutes plus the browser dependency on every contributor run;
+  (c) leave the split and document it loudly in AGENTS.md so nobody again reads
+  a green package gate as a green tree. The audit did not choose — the cost of
+  (b) is a real change to every contributor's inner loop and is the loop's call
+  to weigh, not this session's to impose while shipping fourteen other rows.
+- source: burn-day audit 2026-09-19, section 9 residue
+- **DECIDED via /oversight 2026-09-23:** option (a) — add an opt-in
+  `verify:journeys` script, named in AGENTS.md alongside the standing gate,
+  so the reachable local command exists without adding minutes/a browser
+  dependency to every contributor's default `npm run verify`. Ready to ship;
+  routing to the next `/iterate` pass, tag dropped.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-09-23 line=3136 -->
+### [x] [loop-call] Two layers own save policy: the engine's DURABLE_ACTIONS allowlist and mobile's hand-placed checkpoints behind a deflecting adapter (2026-09-20) — DECIDED via /oversight 2026-09-23
+- category: contract
+- impact: 6
+- ease: 5
+- detail: filed by the burn-day audit 2026-09-19, row 3.7. The engine gates
+  autosave to a curated `DURABLE_ACTIONS` set (`axiomancer-mechanics/src/
+  Game/store.ts`, Phase 51 `4972f9a`). Mobile then makes that gate
+  unreachable: `wrapDeflectingAdapter` (`axiomancer-mobile/state/store.ts`)
+  swallows every engine autosave — durable actions included — unless it is
+  inside the passthrough that the explicit `store.save()` verb opens. So no
+  durable action has ever written on mobile, and persistence there is
+  carried entirely by hand-placed checkpoints: 15 `getState().save()` call
+  sites outside tests — `components/SaveOnExit.tsx`, `state/actions.ts`
+  (the exposed verb, the move checkpoint, the map crossing),
+  `state/combat/store-actions.ts` ×3, `state/hazard/store-actions.ts` ×3,
+  `state/blacksmith/store-actions.ts` ×2, `state/cache/store-actions.ts`,
+  `state/labyrinth/store-actions.ts`, `state/rest/store-actions.ts`. That
+  is 13 checkpoints plus the verb plus the exit flush. Neither layer knows
+  about the other, and nothing written down says which wins or where a new
+  checkpoint belongs — which is how Phase 99 came to justify a correct fix
+  with a rationale that named the wrong owner (PLAYTEST_BUGS_2026-09-18
+  BUG-03). The call: pick one owner (add the mobile verbs to the engine
+  allowlist and drop the wrapper, or keep the wrapper and say so in the
+  engine docs), or keep both and write the rule. Whichever way it goes, the
+  ownership as it stands today is now guarded — `axiomancer-mobile/state/
+  e2e/exploration.engine.test.ts`, "mobile owns save timing" — so the
+  decision has to be taken deliberately rather than drifted into.
+- next: /oversight
+- **DECIDED via /oversight 2026-09-23:** keep `wrapDeflectingAdapter`; mobile
+  stays the sole owner of save timing via its hand-placed checkpoints — least
+  churn, matches the already-shipped guard test
+  (`axiomancer-mobile/state/e2e/exploration.engine.test.ts`, "mobile owns
+  save timing"). Write this down explicitly as the ratified rule in the
+  engine's own docs (where `DURABLE_ACTIONS` is defined) so the next reader
+  doesn't mistake the allowlist for live behavior on mobile. Ready to ship
+  as a docs-only fix; routing to the next `/iterate` pass, tag dropped. The
+  companion mid-encounter persistence fix (`plan/PHASE_CANDIDATES.md`'s
+  "No single owner for save/persistence policy" row, second phase) stays
+  open — this decision unblocks it but does not implement it.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-06 line=3176 -->
+### [x] The loop's own docs still call the `Closes #N` trailer the closing mechanism — RESOLVED 2026-10-06 (9d86edbe)
+- category: docs
+- issue: #449
+- impact: 6
+- ease: 9
+- detail: filed 2026-08-08 by Phase 48. `skills/ship-a-phase.md:325`,
+  `skills/iterate.md:315` and `scripts/loop-issue.mjs:10` describe the
+  trailer as a "belt-and-suspenders backup", and `skills/iterate.md:193`'s
+  issue-body template promises "this issue auto-closes when the commit
+  pushes to main". Phase 48 proved the trailer is inert here and has never
+  closed anything. Those sentences are now TRUE for the first time — but
+  because `close-trailers.yml` runs the sweep, not because GitHub parses the
+  trailer. Reword them to name the sweep, or the next reader re-derives the
+  same wrong mental model this row's parent already cost five days to.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-10-17 line=3191 -->
+### [x] [loop-call] Timing perf budgets hold only on the CPU they were seeded on (2026-10-11) — RATIFIED via /oversight 2026-10-17
+- category: perf
+- impact: 5
+- ease: 8
+- detail: the PF1 brief said "Budgets still apply" across a runner change.
+  The first weekly run landed on an Intel Xeon 8573C, about 20% slower on
+  every timing than the AMD EPYC 9V74 the budgets were seeded on. That is
+  the same as the budget headroom, so it filed three load breaches (#489,
+  #490, #491). An AMD re-measure at the same code was flat against the seed
+  line. The loop chose to have `budgets.json` record its seeding CPU, check
+  timing budgets only on that CPU and note the skip in the history line.
+  Byte budgets always apply (commit afcd727c; PF1 brief rule 6 amended). Cost:
+  an Intel week checks no timing at all, so a real regression shows only on
+  the next AMD week.
+- next: `/oversight` ratifies or reverses. Alternatives: per-CPU budget sets
+  (seed each CPU once), or keep budgets everywhere and raise the headroom to
+  cover the slower runner.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-10-30 line=1436 -->
+- Claims for a second loop: a claims record so two loops or a batch never build the same row: briefed via `/plot` 2026-10-30 as Phase **HW1b** (T: "Build the claims branch"; its trigger, `/heads-down` batches, fired). Brief `plan/phases/phase_HW1_heads_down_gates_and_claims.md` § HW1b.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-10-29 line=1437 -->
+- Trace or replace the UNRESOLVED art, now that a public page shows the gap (parked until B8): superseded 2026-10-29 by D115 (T: "The images we use for everything are open source"); nothing is traced or replaced, the records take T's ruling and the DevLog publishes the art. Briefed via `/plot` as Phase **AL1**, `plan/phases/phase_AL1_art_licence_closed.md`.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-10-28 line=1438 -->
+- Server-side merges skip the lessons merge driver: check the merged tree before the merge job merges: briefed
+  via `/plot` 2026-10-28 as Phase **MD1c** (T folded it into the MD1 plot, PR #1009). Brief
+  `plan/phases/phase_MD1_deadlines_merge_driver.md` § MD1c.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-10-19 line=1441 -->
+- Mobile scripts spawn `npx` through a shell on Windows (lesson `e2e-export-windows`): briefed
+  into Phase VE1a on 2026-10-19 (`plan/phases/phase_VE1_visual_e2e_signal.md` A1: the one
+  `ensureWebExport` helper spawns `npx.cmd` with a shell on Windows and its unit test pins the
+  options), so the separate `/iterate` tick is not needed.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-10-19 line=1445 -->
+- Card evolution (cards that grow or specialise over a run), the pre-revamp `[needs-user-call]` row: retired by
+  T on 2026-10-19. It predates the reset and THE CARD HOLD (D37); T can raise it again in a card session.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-10-02 line=1447 -->
+- Re-anchor spec.md and VISION.md to the post-refactor product: moot
+  (R10b2, 2026-10-02), since R10b rewrote `spec.md`, VISION.md and the
+  doctrine against the post-revamp game (2a79e596).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-09-25 line=1450 -->
+- `/world-tuning` still lists rest `healFraction` as a tuning lever: moot,
+  since `/world-tuning` was retired in trim T5 (2026-09-25, D10).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-09-27 line=1472 -->
+- The Incompleteness premiseShed: moot, as the row's own 2026-09-27 note says;
+  the premise economy went with the purge (D36) and The Incompleteness retired
+  with the roster reset (D48).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-09-28 line=1492 -->
+- [score 7.0] Finish Act 1 after the map revamp: a shop on the road, one XP spike, fishing-village's stale pointers, and tests pinned to the real start (rejected via /oversight 2026-09-28): absorbed by the reset: R2 retires the kudan (the XP spike), R3 purges fishing-village and re-pins the tests to the Act 1 start, R5 re-points shops and caches (where Act 1 sells potions is R5's call), and RC's walk checks potions are obtainable.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-09-28 line=1493 -->
+- [score 6.5] Reconcile the shipped Drowned Parish opening and its legacy story threads with the new rulings (rejected via /oversight 2026-09-28): moot, since R3 purges fishing-village and its story threads (D53); Act 1's story returns with R11.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-10-12 line=1494 -->
+- Measured-balance evidence in the DevLog pipeline (rejected via /oversight 2026-09-28): moot, since the deck-matrix baseline is retired (D57); R12 decides what gets measured. Superseded 2026-10-12: Phase R12a (plotted by T) brings a measurement back as `docs/reports/measured/` with a `/digest` section.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-09-28 line=1495 -->
+- Author the Parish's coastal settlements if Phase 44f's brief reads thin (rejected via /oversight 2026-09-28): moot, since the world is Act 1 only (D53) and `/world-spec` was archived in R0 (D58).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-09-28 line=1496 -->
+- Fate Engine P2 — statuses rewrite the enemy's turn (spec 31 §3, §5 #13-18) (rejected via /oversight 2026-09-28): moot, since R2 strips every enemy keyword and affliction (D48) and B2 re-adds statuses one at a time with counters.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-09-28 line=1497 -->
+- Affix-provenance labels on ItemCard (mobile) (rejected via /oversight 2026-09-28): moot, since items reset to healing potions and relics (D49).
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-09-28 line=1498 -->
+- Character-preset deprecation resolution (mechanics) (rejected via /oversight 2026-09-28): moot, since the presets were purged with the card library (D36) and R7 deletes the one-entry preset file.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Rejected date=2026-09-28 line=1499 -->
+- Enemy stat rewrite to budget-curve compliance (content) (rejected via /oversight 2026-09-28): moot, since R2 cuts the roster to three foes and B2 regrows it against R9's curve.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-09-25 line=1655 -->
+- (pass 22) Rebuild the retired tuning/playtest commands (CRITIQUE `[MED]` jot,
+  2026-09-25). Real, but its own row says "once mechanics settle". S3 and P1
+  rewrite the stat model and the deck, so it re-scores after P1 `[x]`.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-09-27 line=1662 -->
+- (pass 23) Ten revamp phases split at ship time since 2026-09-27 (R2, R3,
+  R7c, R7e, R10b, R10c and their follow-ons). The briefs undersize work for
+  one tick. That is a loop-doctrine question, and loop changes belong to
+  R11 (`plan/revamp/loop.md`), so it waits there as an input.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-10-01 line=1666 -->
+- (pass 23) B4's contract findings F2 (pre-purge save throw) and F3 (pip
+  clamp on VULNERABLE), the memoir chronicle order bug and the `combat-sim`
+  default loadout (AUDIT, 2026-10-01/02). Each is one `/iterate` tick, and
+  with no phase pickable `/iterate` now runs every tick. They are cited
+  above as RC-rehearsal signals, not filed as a phase.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-10-03 line=1680 -->
+- (pass 24) Perf audit residue (AUDIT 2026-10-03): the fallback sheet's
+  canvas-wide SVG is dormant (no Act 1 map sets `chartTexture`), so it is
+  one `/iterate` tick at most; the device proof of the map SVG fix needs
+  T's phone and belongs to T, not the loop.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-10-09 line=1697 -->
+- (pass 27) `tick-end` telemetry rows never land for a `/march` tick
+  (AUDIT `[tooling]`, digest 2026-10-09, impact 7). It is a real bug, and
+  `CLAUDE.md` describes the hook as working. But it is one signal, and the
+  fix changes how every loop verb closes its tick (its own `tick-end` row
+  in the final commit) and touches `.claude/hooks/` and `.claude/settings.json`,
+  which are attended. It goes to R11 (`plan/revamp/loop.md`) as an input.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-10-11 line=1735 -->
+- (pass 30) The weekly perf audit's three `[perf]` rows (AUDIT
+  2026-10-11: firstScreenMs 306/303, lcpMs 352/351, tbtMs 112/100) are
+  three findings in one category, but they share one cause and it is not
+  the code. The second history line ran on a different CPU (AMD EPYC →
+  Intel Xeon, noted in `history.jsonl`), and every timing metric moved
+  together, including the engine's ms per combat. `perf-compare.mjs`
+  turns drift off on a runner change, but not the budget check, and the
+  budgets were seeded from a single AMD run. So each row's "bisect the
+  commits" step is the wrong first move. The tool fix (treat a budget
+  breach on a runner change the way drift is treated, or re-seed on the
+  new CPU) is one `/iterate` tick. Raising a budget is still T's call.
+  Not a phase. RC2 does not wait on it: open `[perf]` rows do not block
+  that gate.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-10-11 line=1771 -->
+- (pass 31) The R11 rewrite (`plan/revamp/loop.md`, `1e08ae16`, `fb320f41`)
+  is the large plan drift since pass 30. Its follow-ons are the five
+  `[owner]` rows T filed on 2026-10-11, held until the watch ends. No
+  further candidate follows from it.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-10-13 line=1786 -->
+- (pass 33) `programPlayVM` probing each program line about four extra
+  times per view-model build (CRITIQUE `[LOW]` antagonist on #523), next to
+  the 2026-10-13 run of combat-board perf commits (`89d328e1`..`1dcc0031`)
+  and PF2. Small at today's hand sizes and one engine read to fix: one
+  `/iterate` tick, not a phase. Re-score if PF2's Android numbers point at
+  the view-model rather than the SVGs.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-11-02 line=1887 -->
+- (pass 40) The puzzle chain (HP4f, HP4g, HP2d-HP2f) waits on one attended
+  row, HP4e (T plays the thirty). `LIVE_DEADLINES.md` already shows it to T,
+  due 2026-11-02, so a candidate would only copy it. The stale
+  `loop:opened` issues (#468 and the rest) are already the pass-32 note on
+  "Reconcile shipped `[x]` build-plan rows"; unchanged.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-10-27 line=1909 -->
+- (pass 42) No candidate filed. Every signal since pass 41 already has a
+  home: the plots QL1, DY1 and MD1 (T, 2026-10-27/28) are build-plan rows,
+  and the pass-41 candidate "Server-side merges skip the lessons merge
+  driver" became MD1c. Spec drift (`breakwater-map.md`'s questline routing,
+  `relics.md`'s DF1e relics) is T's and planned.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-10-27 line=1930 -->
+- (pass 42) AUDIT's two rows from the 2026-10-27 oversight (the grey
+  starters' rename, the shadow review's 418 cancelled runs) are `/iterate`
+  work as T filed them.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CANDIDATES.md section=Considered (below threshold) date=2026-10-28 line=1945 -->
+- (pass 43) The 2026-10-28 truth run at 6ba3c34 (QL1d) logged 6 drifts and
+  filed AUDIT `[content]` rows for bw-8/green-jelly (#1029, #1030); they are
+  T's content calls (D88), not a phase.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-12-02 line=42 -->
+> **[critique pass 127, 2026-12-02, commit b2ddeb97c] Unattended `/march`
+> tick.** `critique:drive` (§3.5), mobile 375x812, 19 screens, 0 nav
+> trouble, 0 console/page errors. Read the title and combat-board
+> captures. Only the already-filed hand-card DEAL/GUARD/VULNERABLE text
+> cut off at hand width reconfirmed, not re-filed. `deploy:check` could
+> not finish (it waits on the running march run); every other run on
+> main was green. Zero fresh findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-12-01 line=50 -->
+> **[critique pass 126, 2026-12-01, commit 691abc1c0] Unattended `/march`
+> tick.** `critique:drive` (§3.5), mobile 375x812, 19 screens, 0 nav
+> trouble, 0 console/page errors. Read the title, combat-board and satchel
+> captures. Only already-filed items reconfirmed and not re-filed: the
+> satchel filter tabs and the hand-card DEAL/GUARD/VULNERABLE text cut off
+> at hand width. Zero fresh findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-11-25 line=57 -->
+> **[critique pass 121, 2026-11-25, commit 88714df38] Unattended `/march`
+> tick.** `critique:drive` (§3.5), mobile 375x812, 19 screens, 0 nav
+> trouble, 0 console/page errors. Read the satchel, combat-board and
+> rest captures plus every screen's text. Only already-filed items
+> reconfirmed and not re-filed: the satchel filter tabs clipping
+> "PHIALS"/"SEALED" (pass 119, still Pending) and the hand-card
+> DEAL/GUARD/VULNERABLE text cut off at hand width. The `[content]`
+> lines on the rest, village, cache and death screens are fixture
+> placeholders, not findings. Zero fresh findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-09-25 line=67 -->
+> **[critique pass 51, 2026-09-25, commit e073bb6e] Unattended `/march`
+> tick.** Used the non-MCP `critique:drive` transport (§3.5,
+> `CRITIQUE_VIEWPORT=both`), mobile (375×812) and desktop (1280×800),
+> against the full 11-screen set (title, onboarding, combat preview,
+> live combat-board, exploration hub, dialogue, village, cutscene,
+> rest, hazard, late-game hub) — 22 captures, 0 nav trouble, 0
+> console/page errors. Read every screenshot directly across both
+> viewports. This pass lands right after the T2a trim merge
+> (`cb178978`/`e073bb6e` — legacy d20 pipeline + derived-stats cut) and
+> its CI-repair follow-up; confirmed no visible regression from that
+> work on any of the 11 screens. Previously-filed candidates
+> reconfirmed unchanged and not re-filed: the village "Void
+> Essence"/"Heart Draught" wearer wording (pass 41, still Pending), the
+> dialogue reply-card label echo ("WHAT NEEDS DOING?"/"LEAVE HIM BE.",
+> still Pending), the mobile and desktop combat-board's DoT paid-value
+> chip mid-token wrap (`SPOILED POULTICE` → "8/p"/"ay", pass 49, still
+> Pending; desktop `THE LONG LENT` "Deal 14" chip also still wraps at
+> the same card width), the late-game hub's faint unlabeled desktop
+> oval (declined per pass 34/39/40, still ambiguous). The relics'
+> description-repeats-signature-name pattern (e.g. Gorgon Brand: "A
+> blade that turns the argument to stone. Grants The Stilling.") was
+> checked against `relic.library.ts` and confirmed to be the
+> deliberate house format across all 11 relics, not a copy bug — not
+> filed. Zero fresh findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-09-25 line=92 -->
+> **[critique pass 52, 2026-09-25, commit 2a484f98] Unattended `/march`
+> tick.** Used the non-MCP `critique:drive` transport (§3.5,
+> `CRITIQUE_VIEWPORT=both`), mobile (375×812) and desktop (1280×800),
+> against the full 11-screen set — 22 captures, 0 nav trouble, 0
+> console/page errors. Read every screenshot directly across both
+> viewports. This pass lands 40 commits after pass 51 (e073bb6e), which
+> is entirely the T2a-tail through T5 trim/archive cycle (dead-code and
+> stale-doc removal, the Upgradeable-Dice flag collapse, a combat dice
+> off-color CI fix, GLYPHS-pilot and Codex-aesthetic cuts) — no surface
+> under critique's screen set was touched by any of it, and none shows
+> a regression. Previously-filed candidates reconfirmed unchanged and
+> not re-filed: the village "Void Essence"/"Heart Draught" wearer
+> wording (pass 41, still Pending), the dialogue reply-card label echo
+> (still Pending), the mobile/desktop combat-board DoT paid-value chip
+> mid-token wrap (pass 49, still Pending), the late-game hub's faint
+> unlabeled desktop oval (declined per pass 34/39/40, still ambiguous),
+> and the relics' description-repeats-signature-name pattern (confirmed
+> deliberate house format, not a bug — pass 51). Zero fresh findings
+> this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-09-26 line=112 -->
+> **[critique pass 54, 2026-09-26, commit 5d6eca56] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. First pass
+> since map revamp M3a moved the new-game start to the Breakwater. The
+> title screen copy was never updated for that move (filed MED). Also
+> filed LOW: the combat preview prints the opening tell twice.
+> Reconfirmed and not re-filed: the DoT chip mid-token wrap (pass 49,
+> Pending), the late-game hub's faint desktop oval (declined), and the
+> painted "AxiomanceR" wordmark (waits on new art, per bearings).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-09-26 line=122 -->
+> **[critique pass 55, 2026-09-26, commit bd517cf9] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route bounces to the title with no save, as before;
+> the fixture-booted late-game hub covers that screen). 24 commits after
+> pass 54: map revamp M3b/M3c, T's calls D30-D35 (#394), and the title-line
+> fix. Re-verified: pass 54's MED title finding now reads "Your path begins
+> on the coast, at a windmill above the breakwater." at both viewports
+> (fixed at `1f5fa3b3`/`048eef75`; the row still needs moving to Done).
+> Filed MED: D33 reworded two of fishing-village's "breakwater" lines, but
+> its arrival scene, Old Marrow's quest offer, the quest text and a gate
+> fight still send the player to "the breakwater", which is now the Act 1
+> map they walked first. Reconfirmed and not re-filed: the combat
+> preview's doubled opening tell (pass 54, Pending), the DoT chip
+> mid-token wrap (pass 49, Pending; desktop "Dea"/"14", "POIS"/"8/p"/"ay"),
+> the late-game hub's faint desktop oval (declined), and the relic
+> "Grants X" echo (pass 53, Pending).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-09-27 line=140 -->
+> **[critique pass 56, 2026-09-27, commit 16fb2990] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save; the
+> fixture-booted late-game hub covers that screen). 12 commits after pass
+> 55: map revamp M3d (the Lantern Deep) and M3e (fishing-village after Act
+> 1), the card hold (D36-D38), and two baseline re-stamps. No new map
+> surface is in the screen set yet, and none of the 11 screens shows a
+> regression. Housekeeping: moved pass 54's title row to Done, since it
+> was fixed at `1f5fa3b3` and verified on screen twice. Filed MED: all six
+> hazard intros narrate the player in the third person as "he", while
+> every other narrated screen says "you". Checked and not filed: the
+> late-game hub states the travel instruction three times, but the chip
+> fades after 5 s (`exploration/index.tsx:47`). The chart also shows
+> empty space past the sheet edge, which is the deliberate no-clamp trade
+> documented at `MapCanvas.tsx:323`. Reconfirmed and not re-filed: the
+> fishing-village "breakwater" lines (pass 55, Pending; the arrival and
+> quest strings are unchanged), the combat preview's doubled opening
+> tell (pass 54, Pending), the DoT chip mid-token wrap (pass 49,
+> Pending; desktop "POIS"/"8/p"/"ay"), and the relic "Grants X" echo
+> (Pending).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-09-27 line=162 -->
+> **[critique pass 57, 2026-09-27, commit 409b72bf] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save; the
+> fixture-booted late-game hub covers that screen). 14 commits after pass
+> 56. Only M4 (the Lantern Deep's vault door into the Aporia) touched
+> product. The rest were M5's map docs, the stat-model plan (D39-D42),
+> three zero-diff steward passes, a digest and a baseline re-stamp. The
+> Aporia door is not in the screen set, and none of the 11 screens shows a
+> regression. Checked and not filed: the combat preview's five
+> identically labelled "PHASE N · SURGES" rows are the Brine Hag's real
+> sequence, not a render bug. The late-game hub's GRACE meter is not
+> filed either, because T6 removes GRACE (D39). The mobile hand fan's
+> "CHILBLA IN ..." wrap is the ratified two-line-then-ellipsis rule
+> (Done, burn-day 3.13). Reconfirmed and not re-filed: the six hazard
+> intros' "he"/"his" (pass 56, Pending), fishing-village's "breakwater"
+> lines (pass 55, Pending), the doubled opening tell (pass 54, Pending),
+> the DoT chip mid-token wrap (pass 49, Pending; desktop "Dea"/"14",
+> "POIS"/"8/p"/"ay"), and the relic "Grants X" echo (Pending). Zero fresh
+> findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-09-27 line=183 -->
+> **[critique pass 58, 2026-09-27, commit 36238fd8] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save; the
+> fixture-booted late-game hub covers that screen). 22 commits after pass
+> 57: T6 (alignment, philosophy and GRACE removed), S3 (stat scaling), P1
+> (the purge: the player library is the grey office) and the keyword
+> audit. The hand is now A Plain Blow / Ward / Word, and the hazard intro
+> says "you" (pass 56's row is Done at `9cf50a65`). Filed MED: T6 ungated
+> the four "observer recognition" replies along with the rest, so a first
+> meeting with Old Marrow offers "sees who you have become" and answers
+> "since we last spoke". Filed MED: A Plain Word, in every starting hand,
+> shows its FREE VULNERABLE as "×24" beside its paid "+60%". Checked and not
+> filed: the Brine Hag's "shakes off 4 PLEA" is live, because the starting
+> Suppliant's Ring applies PLEA; "THE LEDGER" tab is the memoir, not the
+> deleted alignment Ledger. Reconfirmed and not re-filed: the DoT/debuff
+> chip mid-token wrap (pass 49, Pending; now also desktop "VUL"/"+6"/"%" on
+> A Plain Word), fishing-village's "breakwater" lines (pass 55, Pending;
+> Marrow's offer unchanged), the doubled opening tell (pass 54, Pending),
+> and the relic "Grants X" echo (Pending).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-09-28 line=204 -->
+> **[critique pass 59, 2026-09-28, commit 5ebc7c13] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save; the
+> fixture-booted late-game hub covers that screen). 41 commits after pass
+> 58. Almost all are plan and loop work: THE REVAMP (D46-D64), R0's
+> archive of the content stewards, and the keyword purge (D45). Product
+> changes are small: the VULNERABLE percent presenter change, the purged
+> glyphs and six retired NPC lines. None of the 11 screens shows a
+> regression. Old Marrow's first meeting now offers only "WHAT NEEDS
+> DOING?" and "LEAVE HIM BE."; the observer replies are gone. Updated, not
+> re-filed: pass 58's A Plain Word row is only half-fixed. The presenter
+> now emits "+24%", but `compactFree` drops the "%", so the card face
+> reads "+24" beside the paid "+60%" at both viewports (evidence added to
+> the row). Reconfirmed and not re-filed: fishing-village's "breakwater"
+> lines (pass 55, Pending; Marrow's crab offer at `maps.ts:62` is
+> unchanged), the doubled opening tell (pass 54, Pending), the relic
+> "Grants X" echo (Pending), and the desktop "VUL"/"+6"/"%" and "GUAR"
+> wrap on the hand faces (the `plan/AUDIT.md` row "Post-purge: a staged
+> A Plain Word wraps +25% mid-token"). Checked and not filed: the rest
+> fixture greys out THE CUT for two reasons, an empty purse and a deck at
+> its floor, but prints only the floor. That state is the fixture's
+> starting point, not one a player earned. Zero fresh findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-09-29 line=228 -->
+> **[critique pass 60, 2026-09-29, commit 2d918845] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save; the
+> fixture-booted late-game hub covers that screen). 16 commits after pass
+> 59: R1 (tooling reset), R2a/R2b (the enemy roster down to three foes,
+> the keyword code gone) and R3a (deep stair and vault door sealed,
+> northern maps parked). The unfixtured fight is the Brine Hag, one of
+> the three survivors, and her preview and board render cleanly at both
+> viewports. None of the 11 screens shows a regression. Filed MED: after
+> R3a, every state fixture except `fresh-start` boots onto fishing-village
+> or a parked map. So five of the six fixture-booted screens show places
+> no player can reach, and none shows Act 1. Three of those fixtures sit on
+> the map R3b deletes. Updated, not re-filed: pass 58's A Plain Word row
+> still reads "+24" beside "+60%" at both viewports (`compactFree`
+> unchanged). Checked and not filed: the village shop's Clarity Serum
+> ("CLEARS AFFLICTIONS") has nothing to clear now that R2a stripped the
+> afflictions, and the relics' "GRANTS …" lines point at purged keywords.
+> The ratified item and relic phases own both (`plan/revamp/items.md`
+> carrier sweep; R4). Reconfirmed and not re-filed: the doubled opening tell
+> (pass 54, Pending), fishing-village's "breakwater" lines (pass 55,
+> Pending; R3b deletes the map), the relic "Grants X" echo (Pending), and
+> the desktop "VUL"/"+6"/"%" wrap on the hand faces (the `plan/AUDIT.md`
+> post-purge row).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-09-29 line=253 -->
+> **[critique pass 61, 2026-09-29, commit 0be3bb1c] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save). 12
+> commits after pass 60: R3b (fishing-village purged), R3c (Act 1 hygiene,
+> shillings) and R4 (ten GUARD 5 signature placeholders, The Open Hand
+> befriend). The rest and late-game-hub fixtures now stand on the
+> Breakwater, and both render cleanly at both viewports. Filed MED: the
+> Breakwater's two inn rests (`bw-9`, `bw-13`) are described as paid
+> lodging, but the rest screen offers REST as "Sleep where you stand.
+> Free." Updated, not re-filed: pass 60's fixture row is half addressed
+> (dialogue, village, cutscene and hazard still boot onto parked maps);
+> pass 58's A Plain Word row still reads "+24" beside "+60%". Checked and
+> not filed: the village shop now sells three relics under three different
+> "GRANTS ..." names that all "RAISE GUARD 5 FOR 4 CONVICTION." at 35s to
+> 45s. That is D47's deliberate placeholder ("keep the names, flat cost",
+> `plan/revamp/relics.md` R4), and B1 (owner-led) replaces it. Every
+> relic-selling market sits on a parked map, which the `plan/AUDIT.md` row
+> "Act 1 has no shop" already tracks. The pass 55 fishing-village
+> "breakwater" row is now moot, since R3b deleted the map; `/iterate` can
+> close it. Reconfirmed and not re-filed: the doubled opening tell (pass
+> 54, Pending).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-09-30 line=276 -->
+> **[critique pass 62, 2026-09-30, commit 3293e959] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save). 15
+> commits after pass 61: R5 (healing potions only) and R6a (hazard reset),
+> plus plan rows for D68-D71. The Glen Market's stall now carries only the
+> Minor Healing Potion among consumables, with VITAE copy that reads
+> cleanly. Filed MED: on the 375-wide phone the combat rail's five-mark
+> phase ledger stacks as a vertical column under the hand. Reconfirmed and
+> not re-filed: pass 61's inn-rest wording, pass 60's fixture row (the
+> hazard capture is still caverns' Flooded Undercroft, so R6a's honest
+> reward screen has not been seen by the critique lens), pass 58's A Plain
+> Word "+24" beside "+60%", and pass 54's doubled opening tell.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-09-30 line=290 -->
+> **[critique pass 63, 2026-09-30, commit aea7593b] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save). 14
+> commits after pass 62: R6b (the minimal hazard deck) and the engine
+> purge R7a-R7c, plus the R7e plan row. No screen shows a regression from
+> the purge. Filed LOW: on the 375-wide phone the two corner medallions
+> cover the effect rows of the fan's two end cards, which are the only
+> cards the fan does not cover. Reconfirmed and not re-filed: pass 62's
+> phase ledger column, pass 61's inn-rest wording, pass 60's fixture row,
+> pass 58's A Plain Word "+24" beside "+60%", and pass 54's doubled
+> opening tell. Checked and not filed: on desktop the hand faces of A Plain
+> Ward and A Plain Word wrap their paid chips mid-token ("GUAR" / "12",
+> "+6" / "%"). That is the `plan/AUDIT.md` row "Post-purge: a staged A
+> Plain Word wraps +25% mid-token", seen here on the hand face as well as
+> the staged card, so its fix should cover both. The combat preview's
+> "they telegraph WHAT, not their stance", the board's "NO STANCE" and
+> "Punishes HEART / Yields to BODY" chips are stance UI that R7d removes.
+> The Glen Market's three GUARD 5 relics are R4's placeholders, and R7e
+> strips them.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-01 line=311 -->
+> **[critique pass 64, 2026-10-01, commit c46565c3] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save). 15
+> commits after pass 63: R7c2-R7c3 (engine purge), R7d-R7d2 (stance
+> removal), R7e (the parked world's content) and D73. No screen shows a
+> regression from them. Filed LOW: with stance gone, the threat sequence's
+> four collapsed rows read "PHASE n · ATTACKS" word for word and hide the
+> rising damage. Housekeeping: moved three rows to Done. Pass 60's fixture
+> row is fixed by R7e (every gated capture is on the Breakwater now). Pass
+> 54's doubled tell went with R7d's stance hint. Pass 55's fishing-village
+> row has been moot since R3b deleted the map. Reconfirmed and not
+> re-filed: pass 63's corner medallions over the end cards ("Dea" under
+> END), pass 62's phase ledger column, pass 61's inn-rest wording, and pass
+> 58's A Plain Word "+24" beside "+60%". Checked and not filed: the staged
+> dialogue, shop and cutscene print R7e's placeholder copy, which is
+> deliberate (D58). The mobile and desktop hazard captures show different
+> hazards (Cracked Cliff Path, The Famine March) from the same fixture,
+> because the hazard is drawn per arrival. The desktop hand's mid-token
+> chip wraps are the AUDIT row pass 63 cited.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-01 line=332 -->
+> **[critique pass 65, 2026-10-01, commit a6ee8167] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save). 13
+> commits after pass 64: R7e2 (the relic strip), B4 (the card-rules
+> inventory, docs only), R8 (mobile cleanup, grey card art, app label) and
+> R9 (progression retune). No screen shows a regression from them. R8's
+> paintings now sit on all three grey cards at both viewports. Filed LOW:
+> the Minor Healing Potion restores 10 VITAE (15 below half) against
+> starting pools of 160-170. It costs 12 shillings and heals about a
+> quarter of what the free rest gives (43). Reconfirmed and not re-filed:
+> pass 64's identical "PHASE n · ATTACKS" headers, pass 63's corner
+> medallions over the end cards ("Deal" under END), pass 62's phase ledger
+> column, pass 61's inn-rest wording ("Sleep where you stand. Free."
+> under the customs-house line), and pass 58's A Plain Word "+24" beside
+> "+60%". Checked and not filed: the painted "AxiomanceR" wordmark now
+> sits beside R8's "Miserere Mei, Deus" launcher label and the load
+> screen's "miserere mei, deus". The wordmark waits on new art, as
+> before. The mobile hub's dark band above the chart is the documented
+> no-clamp trade (pass 56). The Cut's footnote names the deck floor but
+> not the empty purse. One reason is enough to explain a disabled door.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-02 line=354 -->
+> **[critique pass 66, 2026-10-02, commit 630c40fa] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save). 14
+> commits after pass 65: R9a (fight checkpoint), D74's rehearsal plan,
+> R10 (every colour a theme token) and R10b-R10b2 (docs only). R10 is the
+> one change that could show on screen. No screen shows a colour
+> regression at either viewport: foe bar, dice, card faces, shop, rest,
+> hazard frame and hub chrome read as in pass 65. Housekeeping: moved the
+> burn-day "reload taken DURING a live encounter" row to Done. R9a shipped
+> its shape (a), and engine and mobile tests pin the re-offer. A reload
+> mid-fight is out of the transport's reach, so it was not seen on screen.
+> Reconfirmed and not re-filed: pass 65's Minor Healing Potion "RESTORES
+> 10 VITAE" against 160-170 pools, pass 64's identical "PHASE n · ATTACKS"
+> headers, pass 63's corner medallions over the end cards, pass 62's phase
+> ledger column, pass 61's inn-rest wording, and pass 58's A Plain Word
+> "+24" beside "+60%". Zero fresh findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-02 line=372 -->
+> **[critique pass 67, 2026-10-02, commit 0a5a3199] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save). 13
+> commits after pass 66: R10c, R10c2 and R10c3 (docs and code comments
+> only) and a consolidate pass. None of it touches a screen, and no
+> screen changed: the combat board, rest, hazard and late-game hub read
+> as in pass 66 at both viewports. Reconfirmed and not re-filed: pass
+> 65's Minor Healing Potion "RESTORES 10 VITAE" against 160-170 pools,
+> pass 64's identical "PHASE n · ATTACKS" headers, pass 63's corner
+> medallions over the end cards, pass 62's phase ledger column, pass
+> 61's inn-rest wording, pass 58's A Plain Word "+24" beside "+60%", and
+> the desktop "VUL"/"+6"/"%" and "GUAR"/"12" chip wraps (the
+> `plan/AUDIT.md` row "Post-purge: a staged A Plain Word wraps +25%
+> mid-token"). Zero fresh findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-06 line=388 -->
+> **[critique pass 68, 2026-10-06, commit 534b93f6] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save). 19
+> commits after pass 67: the RC walk fixes, R10d (tutorial removal), the
+> RC cut (D76) and the map perf pass (each road in its own strip). The
+> hub draws its roads on the sheet at both viewports with no visible
+> regression, and the first-fight coach card no longer appears on the
+> combat board. Filed two LOW rows on the hazard route-select screen:
+> the mobile top strip runs its three segments together, and the opening
+> hand's names are clipped by the next card again. Reconfirmed and not
+> re-filed: the RC walk row (the hub footer's "the paths close as you go
+> deeper" is still item 1), pass 65's Minor Healing Potion, pass 64's
+> identical "PHASE n · ATTACKS" headers, pass 63's corner medallions,
+> pass 62's phase ledger column, pass 61's inn-rest wording, pass 58's
+> A Plain Word "+24" beside "+60%", and the desktop "VUL"/"+6"/"%" and
+> "GUAR"/"12" chip wraps (`plan/AUDIT.md`).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-07 line=406 -->
+> **[critique pass 69, 2026-10-07, commit 60d52715] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save). 12
+> commits after pass 68, mostly critique fixes. Re-verified on screen:
+> the hub footer now reads "every path beside trodden ground stays open
+> — tap a glowing node to travel." at both viewports (RC walk item 1),
+> and the mobile combat rail's ledger reads "PHASE 1/5 · R1 · T1" on one
+> row. Filed two LOW rows: the map legend is 8px text with no backing
+> plate over the engraving, and the desktop main menu stretches its
+> rows 1232px wide under an empty upper half. Reconfirmed and not
+> re-filed: pass 68's hazard top strip and clipped hand names, pass 65's
+> Minor Healing Potion, pass 64's identical "PHASE n · ATTACKS"
+> headers, pass 63's corner medallions, pass 61's inn-rest wording, and
+> the desktop "GUAR"/"12" and "VUL" chip wraps (`plan/AUDIT.md`).
+> Checked and not filed: the mobile hub's black band above the sheet
+> (the documented no-clamp trade, pass 56).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-07 line=424 -->
+> **[critique pass 70, 2026-10-07, commit 560de043] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save). 13
+> commits after pass 69. Re-verified on screen: the desktop main menu
+> now holds its heading and rows in one centred 520px column, the map
+> legend sits on its smoked plate, and the threat headers read "PHASE 2
+> · ATTACKS · 16". Filed two LOW rows on the pre-fight preview: on
+> desktop its threat rows stretch edge to edge under a centred portrait,
+> and an opened phase repeats the header's figure as "(+11 damage)".
+> Reconfirmed and not re-filed: pass 68's hazard top strip and clipped
+> hand names, pass 65's Minor Healing Potion, pass 63's corner
+> medallions, pass 61's inn-rest wording, and the desktop "GUAR"/"12"
+> and "VUL" chip wraps (`plan/AUDIT.md`). Checked and not filed: the
+> mobile title's ~180px black band between the art and the tagline (the
+> documented `contain` trade in `TitleScreen.tsx`), and the fixture
+> dialogue/cutscene placeholder lines (fixture content, not shipped).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-08 line=442 -->
+> **[critique pass 71, 2026-10-08, commit 3c58c902] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save). 13
+> commits after pass 70. Re-verified on screen: the desktop combat
+> preview holds the foe and its threat rows in one centred column, an
+> opened phase reads "(11 damage)" unsigned, the inn's REST reads "A bed
+> for the night, on the house.", the hazard hand fan names every card
+> whole ("PILGRIM'S BLESSING", "SURE FOOTING"), and the mobile hazard top
+> strip keeps its segments apart. Filed a MED voice row (the Creeping Rot
+> hazard's `scenario` line still says "his arm"; the pass 56 fix and its
+> test cover `intro` only) and a LOW desktop row (the rest and shop rows
+> stretch edge to edge, so a price sits ~1200px from its name).
+> Reconfirmed and not re-filed: pass 65's Minor Healing Potion, pass 63's
+> corner medallions, and the desktop "GUAR"/"12" and "VUL" chip wraps.
+> Checked and not filed: the mobile hazard top strip now ellipsizes its
+> instruction to "CHOOSE TO PROC…" (the pass 68 fix's accepted trade);
+> the mobile hub's black band above the sheet (the no-clamp trade, pass
+> 56); the mobile title's black band (`contain` trade); and the fixture
+> placeholder lines in dialogue, cutscene and village (fixture content,
+> not shipped). The desktop hazard route panels are also full width but
+> carry a three-column threshold grid that uses the width, so they are
+> left out of the LOW row.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-09 line=466 -->
+> **[critique pass 72, 2026-10-09, commit 19459d23] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save). 12
+> commits after pass 71. Re-verified on screen: the rest and settlement
+> screens hold their rows in one centred 520px column on desktop, with
+> the price beside its name. Filed one LOW visual row: the settlement
+> screen's kicker and its TAKE THE ROAD bar sit on the 28px vignette
+> frame, not inside it. Reconfirmed and not re-filed: pass 65's Minor
+> Healing Potion ("RESTORES 10 VITAE" against "RESTORES 43 VITAE" at
+> rest), pass 63's corner medallions ("Dea" under END on mobile), RC
+> walk item 9 (the mobile hazard fan's PILGRIM'S BLESSING "RE-CAST +D"
+> clipped), and the desktop "GUAR"/"12" and "VU"/"+" chip wraps
+> (`plan/AUDIT.md`). Checked and not filed: the main menu's empty upper
+> half at both viewports (`MainMenu.tsx` seats the column at the bottom
+> on purpose; filling the space would take art); the mobile title's
+> black band (`contain` trade) and the mobile hub's black band above the
+> sheet (no-clamp trade, pass 56); the cutscene's SKIP straddling the
+> frame corner (a corner control, readable); and the fixture placeholder
+> lines in dialogue, cutscene and village (fixture content, not shipped).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-10 line=487 -->
+> **[critique pass 74, 2026-10-10, commit f91bc9e8] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save). 12
+> commits after pass 73. Re-verified on screen: the desktop hand lays its
+> five cards side by side with every paid column showing, and the desktop
+> hazard route select holds one centred column. Filed a MED row: that
+> same desktop fix now shows the long-standing paid-column wrap on every
+> A Plain Word, which reads "VU…" / "+6" / "0%" (the `plan/AUDIT.md`
+> post-purge row, raised here because the fan used to hide it). Filed a
+> LOW row: the desktop title's three-step scrim draws two hard horizontal
+> seams across the art, one through the king's crown and one through his
+> beard. Reconfirmed and not re-filed: pass 73's mobile hub black band,
+> pass 65's Minor Healing Potion, pass 63's corner medallions, and RC
+> walk item 9 (the mobile hazard fan's PILGRIM'S BLESSING "RE-CAST +D"
+> under IRON GRIP). Checked and not filed: the main menu's empty upper
+> half (bottom-seated on purpose), the mobile title's black band
+> (`contain` trade), and the fixture placeholder lines in dialogue,
+> cutscene and village (fixture content, not shipped).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-10 line=507 -->
+> **[critique pass 75, 2026-10-10, commit 720ca33d] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save). 18
+> commits after pass 74. Re-verified on screen: both desktop A Plain Word
+> cards print "VULNERABLE" and "+60%" whole, the desktop title's scrim
+> fades with no seam through the king, and the mobile map plate meets the
+> pane's top edge with no black band. Filed a MED row: the mobile hub
+> opens the Breakwater at the zoom-out floor (about 0.15x), so the 44px
+> node markers draw at about 6px and "tap a glowing node" has almost
+> nothing to tap. Filed a LOW row: a hazard hand card with a two-line name
+> clips its paid row's effect line ("RE-CAST +DIE", "DRAW 2") at its own
+> bottom edge, on desktop where no card overlaps it. Reconfirmed and not
+> re-filed: pass 65's Minor Healing Potion, pass 63's corner medallions,
+> and RC walk item 9. Checked and not filed: the main menu's empty upper
+> half (bottom-seated on purpose), the mobile title's black band
+> (`contain` trade), the mobile hazard strip's "CHOOSE TO PROC…" (pass 68
+> trade), and the fixture placeholder lines in dialogue, cutscene and
+> village (fixture content, not shipped).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-11 line=527 -->
+> **[critique pass 76, 2026-10-11, commit 69971f5c] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors (the cold
+> `exploration-hub` route still bounces to the title with no save). 13
+> commits after pass 75, and none of them changes a screen in the set
+> apart from the hazard crack overlay's highlight offset (`7c256e72`). The
+> route cards' crack strokes draw as before, and the capture logs no
+> `translateX`/`translateY` warning. Reconfirmed and not re-filed: pass
+> 75's mobile hub zoom floor (the Breakwater's nodes still draw as specks
+> at 375 wide), pass 75's hazard hand-card effect-line clip (desktop
+> PILGRIM'S BLESSING "RE-CAST +DIE", SURE FOOTING "DRAW 1"), pass 65's
+> Minor Healing Potion, pass 63's corner medallions, and RC walk item 9.
+> Checked and not filed: the customs-house line "The clerk takes
+> shillings, not names" above a FREE rest (pass 61's fix chose "on the
+> house", which squares the two), the main menu's empty upper half
+> (bottom-seated on purpose), the mobile title's black band (`contain`
+> trade), the mobile hazard strip's "CHOOSE TO PROC…" (pass 68 trade), and
+> the fixture placeholder lines in dialogue, cutscene and village (fixture
+> content, not shipped). Zero fresh findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-11 line=547 -->
+> **[critique pass 77, 2026-10-11, commit cb1f6e41] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 22 commits
+> after pass 76. Most of them are off the screen set: Blood Price revision
+> 2 and its relics, card programs on the board (no program card in the
+> fixture hand), the pacing sim, the dev menu, Open Vein's TETHER order,
+> the Doorwarden's ramp, and the cache/Anvil plate fix (neither screen is
+> in the set). On screen, the Brine Hag board's hand still reads A Plain
+> Word "+24%" free / "VULNERABLE +60%" paid and A Plain Blow "Deal 12",
+> both whole on desktop. Reconfirmed and not re-filed: pass 75's mobile
+> hub zoom floor, pass 75's hazard hand-card effect-line clip (desktop
+> BALANCE POLE "RE-CAST +DIE", SURE FOOTING "DRAW 1"), pass 65's Minor
+> Healing Potion, pass 63's corner medallions, and RC walk item 9. Checked
+> and not filed: the free row naming its effect by glyph alone ("+24%"
+> beside the VULNERABLE glyph, "+4" beside the GUARD shield). That is the
+> card face's own grammar, the same on every card, not a regression. Also
+> checked and not filed: the customs-house line above a FREE rest, the main
+> menu's empty upper half, the mobile title's black band, the mobile hazard
+> strip's "CHOOSE TO PROC…", and the fixture placeholder lines. Zero fresh
+> findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-11 line=568 -->
+> **[critique pass 78, 2026-10-11, commit a944d1a3] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 14 commits
+> after pass 77; two touch the screen set. The hub's map node marks hold
+> their 28px floor (pass 75's zoom-floor row, fixed in e6970c5c) and read
+> clearly at both viewports. On desktop the hazard hand's utility cards now
+> print their whole effect line ("DRAW 1", "DRAW 2", fixed in 05665523).
+> That fix was vertical. On the mobile hazard (Hunted by Bandits), Read the
+> Wind's effect line is cut short sideways by an ellipsis, so one fresh
+> LOW is filed. Reconfirmed and not re-filed: pass 65's Minor Healing
+> Potion, pass 63's corner medallions ("Dea" under END), and RC walk item
+> 9. Checked and not filed: the cold `/(tabs)/exploration` capture landing
+> on the title (the drive opens it with no save, by design) and the
+> fixture placeholder lines. One fresh finding this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-12 line=583 -->
+> **[critique pass 79, 2026-10-12, commit f2065459] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 21 commits
+> after pass 78; the one that touches the screen set is #499, the new
+> title sequence (the Doré shore plate, the "Miserere Mei, Deus" wordmark
+> carried from splash to menu). Three fresh LOWs, all on that screen: the
+> faded title copy stays in the accessibility tree under the menu, the
+> drive captures the title before its 2.65s intro reaches EMBARK, and the
+> desktop menu rows overhang the 464px plate. Checked and not filed: the
+> cold `/(tabs)/exploration` capture landing on the title (no save, by
+> design), the fixture placeholder lines, the hazard strip's "CHOOSE TO
+> PROC…" and the hub's "tap a glowing node" hint (RC2 walk item 13).
+> Three fresh findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-12 line=597 -->
+> **[critique pass 80, 2026-10-12, commit 01d3ce8d] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 15 commits
+> after pass 79, all loop and plan work (R11 reopening the loop); none
+> touches app or engine code (only the mechanics lexicon and CLAUDE.md),
+> so every screen matches pass 79. Reconfirmed and not re-filed: pass
+> 79's three title LOWs (the drive still captures the wordmark alone at
+> 0.7s; the desktop menu rows still overhang the plate), pass 65's Minor
+> Healing Potion ("RESTORES 10 VITAE, 15 BELOW HALF"), and pass 63's
+> corner medallions over the mobile fan's end cards. Checked and not
+> filed: the cold `/(tabs)/exploration` capture landing on the title (no
+> save, by design), the fixture placeholder lines, the mobile hazard
+> strip's "CHOOSE TO PROC…" (pass 68 trade), and the desktop combat
+> board's card faces (no chip wraps mid-token). Zero fresh findings this
+> pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-13 line=613 -->
+> **[critique pass 81, 2026-10-13, commit 63c8a6f1] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 23 commits
+> after pass 80: R12a (measured truth) and CS1 (card-spec lint) plus
+> telemetry and digest. No `axiomancer-mobile` change; the one engine
+> edit that touches play code (`walkAct1` now also returns
+> `fightLevels`) is read only by the measurement, so every screen
+> matches pass 80. Reconfirmed and not re-filed: pass 79's title LOWs
+> (the desktop menu rows still overhang the plate), pass 65's Minor
+> Healing Potion ("RESTORES 10 VITAE, 15 BELOW HALF"), and pass 63's
+> corner medallions over the mobile fan's end cards. Checked and not
+> filed: the cold `/(tabs)/exploration` capture landing on the title (no
+> save, by design), the mobile hazard strip's "CHOOSE TO PROC…" (pass 68
+> trade) and the hub's "tap a glowing node" hint (RC2 walk item 13).
+> Zero fresh findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-13 line=629 -->
+> **[critique pass 82, 2026-10-13, commit 330ec3e2] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 12 commits
+> after pass 81: RH1 (roster-health lenses, a mechanics CLI and its
+> engine test), the R12a truth run, expand pass 32 and telemetry. No
+> `axiomancer-mobile` change and no play-code edit, so every screen
+> matches pass 81. Reconfirmed and not re-filed: pass 79's title LOWs,
+> pass 63's corner medallions over the mobile fan's end cards. Checked
+> and not filed: the inn's "takes shillings" scene line beside REST's
+> "on the house" (pass 72's chosen copy), the dialogue fixture's
+> placeholder lines, and THE CUT dimmed at the 10-card floor (its reason
+> prints beneath it). Zero fresh findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-14 line=642 -->
+> **[critique pass 84, 2026-10-14, commit dd61ec90] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 39 commits
+> after pass 83: GS1 (Globals stack), BT2a (one card face, D91) and SF1
+> (SACRIFICE floor) merged. The live combat board was read but nothing
+> filed on it: BT2b (board layout, D92) is rewriting the fan, footer,
+> portrait and END, so the mobile hand cards running under the portrait
+> and END medallions belong to that PR (same root as pass 63's corner
+> medallions row). Reconfirmed and not re-filed: pass 83's capture-settle
+> row (fourth die still airborne in both `04-combat-board.png`), pass
+> 82's inn-line and THE CUT floor calls, the unfixtured exploration hub
+> bouncing to the title (no state, by design). Two fresh findings.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-14 line=655 -->
+> **[critique pass 85, 2026-10-14, commit 93f05dfe] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 16 commits
+> after pass 84: BT2b (combat board layout, D92: footer dock, full-width
+> hand, intent top-left) merged as #529, plus the pr-resolve fix (#526).
+> The only play-code change is the combat board, so the pass read the
+> live board closely; every other screen matches pass 84. Pass 63's
+> corner-medallion and the fan-hint rows are gone (closed by #529).
+> Reconfirmed and not re-filed: pass 83's capture-settle row (fourth die
+> still tilted in both `04-combat-board.png`), pass 84's sealed node mark
+> (claimed by #528) and village "12s" price, the antagonist's VITAE
+> double-announce row. Checked and not filed: the covered fan cards
+> cutting their names and effect rows (each card is whole when lifted)
+> and the top-left intent reading "−11" (D92 placement). Three fresh
+> findings.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-14 line=673 -->
+> **[critique pass 86, 2026-10-14, commit eb4b804b] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 12 commits
+> after pass 85: the sealed node mark (#528) and the village SHILLINGS
+> prices (#531) merged, plus expand pass 34. Verified on screen: the
+> stalls read "12 SHILLINGS" at both viewports, and every road on the
+> walked sheet now ends on a mark. Reconfirmed and not re-filed: pass
+> 83's capture-settle row (fourth die still airborne), pass 85's Blow
+> FREE pill and dock VITAE width (claimed by #534 and #535), the
+> unfixtured exploration hub bouncing to the title. Banner placed below
+> the archive note, not after pass 85, so it does not touch the lines
+> #534 and #535 rewrite. One fresh finding.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-14 line=686 -->
+> **[critique pass 87, 2026-10-14, commit a397d3a0] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 17 commits
+> after pass 86: the Blow FREE pill (#534), the dock VITAE cap (#535),
+> the drive settle (#537), the ledger label (#539), forge SHILLINGS
+> (#541), union merge moves (#543) and the hazard springs (#545).
+> Verified on screen: the title is captured at full opacity with EMBARK
+> lit, all four dice sit flat in both `04-combat-board.png`, and both
+> A Plain Blow cards carry a "+4" sword pill. Pass 83's capture-settle
+> row is closed by #537. Reconfirmed and not re-filed: the unfixtured
+> exploration hub bouncing to the title, the legend's SEALED key (pass
+> 86 row), the Minor Healing Potion (pass 65), the covered fan cards
+> cutting their names on a phone (each is whole when lifted). One fresh
+> finding: on desktop the capped VITAE column leaves END beside it, not
+> at the right.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-15 line=702 -->
+> **[critique pass 88, 2026-10-15, commit 1df5499e] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 13 commits
+> after pass 87: PF4 (no exploration map under live combat, #553), the
+> size and area/review PR labels, the repo rename and expand pass 35.
+> PF4 is not on screen here: the drive opens `/combat-encounter` on its
+> own, not through the hub's overlay. Every other screen matches pass 87.
+> Reconfirmed and not re-filed: pass 87's desktop END row (END still at
+> x~440-550), the unfixtured exploration hub bouncing to the title, the
+> top-left intent column far from the foe on desktop (D92 placement,
+> pass 85), the covered fan cards cutting their names and effect rows
+> on a phone (each is whole when lifted). One fresh finding: the board's
+> phase line is 9px, does not scale, and spells ROUND and TURN as "R"
+> and "T".
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-15 line=717 -->
+> **[critique pass 89, 2026-10-15, commit 2927472f] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 14 commits
+> after pass 88: the dock END row (#555), the HUD phase line (#557),
+> the SACRIFICE-floor announce (#559) and the any-rest scar mend
+> (#562). Verified on screen: desktop END sits at the far right, and
+> the phase line reads "PHASE 1/5 · ROUND 1 · TURN 1" in both
+> viewports, so pass 87's and pass 88's rows are closed. The scar mend
+> is not on screen (the rest fixture carries no scar); its rest-shelter
+> comment and the Scarred desc ("until you next rest") agree with it.
+> Reconfirmed and not re-filed: the unfixtured exploration hub bouncing
+> to the title, the mobile hazard strip's "CHOOSE TO PROC…" (pass 68
+> trade), the legend's SEALED key (pass 86 row), the covered fan cards
+> cutting their names on a phone. One fresh finding: the rest and cache
+> screens' line "The node is spent the moment you stopped here" mixes
+> tenses.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-16 line=734 -->
+> **[critique pass 90, 2026-10-16, commit 6b5e2b6d] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 14 commits
+> after pass 89: the combat route and the overlay-era delete (CR1a,
+> CR1b), the level curve (LV1), the parent-replay eval (EV1b), Sentry
+> perf (PF3) and two plots. No screen in the set changed shape; the
+> drive opens `/combat-encounter` on its own, so CR1b's route is not on
+> screen, and the SELF level-up modal is not in the set. Reconfirmed
+> and not re-filed: pass 89's "you stopped here" tense row (both rest
+> captures), the unfixtured exploration hub bouncing to the title, the
+> mobile hazard strip's "CHOOSE TO PROC…" (pass 68 trade), the legend's
+> SEALED key (pass 86 row). One fresh finding: after LV1 the late-game
+> hub's Sage reads LVL 15 with 680 VITAE, a pool no level-15 pilgrim
+> can reach.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-16 line=749 -->
+> **[critique pass 91, 2026-10-16, commit ef1d1dd3] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 19 commits
+> after pass 90: the hazard puzzle engine (B3a-B3d, no screen yet),
+> EV1c/EV1d, the dev-section collapse and map wheel zoom (#590), and the
+> RV1 plot. Only #590 reaches a screen in the set. Reconfirmed and not
+> re-filed: pass 90's level-15 Sage at 680 VITAE (both hub captures),
+> pass 89's "you stopped here" tense row (both rest captures), the
+> unfixtured exploration hub bouncing to the title, and the mobile hazard
+> strip's "CHOOSE TO PROC..." (pass 68 trade). One fresh finding: the map
+> gesture line still reads "drag · pinch" on desktop, where #590 made
+> the mouse wheel the zoom.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-17 line=762 -->
+> **[critique pass 92, 2026-10-17, commit c49902c7] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 19 commits
+> after pass 91: B3e hazard demo puzzles (dev-menu board, not in the
+> set), the /dev menu slim, RV1a verify-gate, the map gesture line
+> (#598) and the preset stat curve (#600). Confirmed fixed: pass 90's
+> level-15 Sage now reads 290/290 VITAE in both hub captures, and the
+> desktop chart reads "drag · scroll to zoom". Reconfirmed and not
+> re-filed: pass 89's "you stopped here" tense row (both rest captures),
+> the unfixtured exploration hub bouncing to the title, and the mobile
+> hazard strip's "CHOOSE TO PROC..." (pass 68 trade). Two fresh
+> findings, both born of #598: the transport's mobile viewport reports a
+> mouse, so mobile captures now show the desktop gesture line; and the
+> desktop hub and hazard still tell a mouse player to "tap".
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-18 line=777 -->
+> **[critique pass 93, 2026-10-18, commit 1a0e7b58] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 12 commits
+> after pass 92: the drive's touch context (#606), pointer-neutral verbs
+> (#604), the RV1b shadow reviewer and telemetry. Confirmed fixed: the
+> mobile hub capture now reads "drag · pinch" and desktop keeps "drag ·
+> scroll to zoom"; the desktop hub drawer reads "choose a glowing node"
+> and the hazard hand "CHOOSE A CARD TO READ IT". Reconfirmed and not
+> re-filed: pass 89's "you stopped here" tense row (both rest captures),
+> the desktop title menu overhanging its plate (Pending, PR #614 open),
+> the unfixtured exploration hub bouncing to the title, and the mobile
+> hazard strip's "CHOOSE TO PROC..." (pass 68 trade). Two fresh
+> findings: the cutscene still prints "· tap ·" to a mouse player, the
+> remainder #604 did not reach; and the CONVICTION caption under the
+> rune column's ◆ chip is 6px with font scaling off.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-18 line=793 -->
+> **[critique pass 94, 2026-10-18, commit 757d79ff] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 15 commits
+> after pass 93: the cutscene pointer verbs (#621), the CONVICTION
+> caption (#618), the desktop title menu plate (#614), the Global copy
+> label (#616), the VITAE double announce (#612), the B3e2 live puzzle
+> UI (dev board, not in the set), RV1c and the HP1 plot. Confirmed
+> fixed: the cutscene reads "· continue ·" at both viewports, the
+> desktop title menu sits inside its plate, and the CONVICTION caption
+> under the rune column's chip is legible at both viewports. Checked and
+> not filed: the faint strokes across the hazard risk-route card are the
+> deliberate `Cracks` overlay (`RouteSelect.tsx`), and the threat rows'
+> "PHASE n · ATTACKS · N" is the 2026-10-07 resolution. Reconfirmed and
+> not re-filed: pass 89's "you stopped here" tense row (both rest
+> captures), the unfixtured exploration hub bouncing to the title, and
+> the mobile hazard strip's "CHOOSE TO PROC..." (pass 68 trade). Zero
+> fresh findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-19 line=811 -->
+> **[critique pass 95, 2026-10-19, commit 5b2059cb] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 19 commits
+> after pass 94: HP1a, HP1b and HP1c (hazard puzzle engine: no bin,
+> signed costs; the puzzle board is a dev surface, not in the set), the
+> HP2/HP3/CT1/RS1 plots, the deadline reminder and the measured truth
+> runs. None of it reaches a screen in the set, and none of the 22
+> captures shows a regression against pass 94. Checked and not filed:
+> UNBROKEN OATH printing "DRAW 2" on both lines of the desktop hazard
+> hand is its data (`drawBase` = `drawPowered`, a gold major effect in
+> `hazard.content.ts`). Reconfirmed and not re-filed: pass 89's "you
+> stopped here" tense row (both rest captures), the unfixtured
+> exploration hub bouncing to the title, the mobile hazard strip's
+> "CHOOSE TO PROC..." (pass 68 trade), and the covered fan cards
+> cutting their names on a phone (pass 88; whole when lifted). Zero
+> fresh findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-19 line=828 -->
+> **[critique pass 96, 2026-10-19, commit 01b69c66] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 14 commits
+> after pass 95: HP1c2 (cost card rules), HP2a (card audit pool), HP3a
+> (puzzle roll and draw), a CI fixture fix and the measured truth runs.
+> All of it lands in the hazard puzzle engine and its dev board
+> (`/devpuzzle`, not in the set); the one live-screen diff is
+> `HazardOverlays.tsx` naming its 1700ms roll timeout
+> `DICE_ROLL_OVERLAY_MS`, no behaviour change. No capture shows a
+> regression against pass 95. Reconfirmed and not re-filed: the village
+> Minor Healing Potion row, the exploration legend's SEALED key, the
+> covered fan cards cutting their names on a phone (pass 88), and the
+> mobile hazard strip's "CHOOSE TO PROC..." (pass 68 trade). Zero fresh
+> findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-19 line=843 -->
+> **[critique pass 97, 2026-10-19, commit c9e41d58] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 14 commits
+> after pass 96: HP3b (puzzle rerolls replay the cast tumble), HP1d,
+> RV2, the potential-assets seal, the VE1 and TP1 plots and the measured
+> truth run. The one live-component diff is `HazardBoard.tsx` taking an
+> optional `dieRolls` prop that only the dev puzzle board passes, and
+> `TumblingDie` now wrapping the shared `DieTumble`; the live hazard tray
+> and cast interstitial render as before. No capture shows a regression
+> against pass 96. Reconfirmed and not re-filed: the rest/cache tense
+> row, the village Minor Healing Potion row, the exploration legend's
+> SEALED key, the covered fan cards cutting their names on a phone (pass
+> 88), the mobile hazard strip's "CHOOSE TO PROC..." (pass 68 trade) and
+> the unfixtured exploration hub bouncing to the title. Zero fresh
+> findings this pass.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-20 line=859 -->
+> **[critique pass 98, 2026-10-20, commit f8058ad6] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 22 commits
+> after pass 97: VE1a (one shared web export), VE1b (the web ready
+> signal), HP2b and HP2c (dev puzzle board, not in the set), the TP1a
+> title plate docs, the RV review fixes and a labyrinth e2e race fix.
+> The one live-app diff is `_layout.tsx` setting `data-axm-ready` once
+> the fonts settle; no player-facing screen changed, and the title,
+> combat, board, hub, village, dialogue, cutscene, rest and hazard
+> captures show no regression against pass 97. Reconfirmed and not
+> re-filed: the rest/cache tense row, the village Minor Healing Potion
+> row, the covered fan cards cutting their names on a phone (pass 88),
+> the mobile hazard strip's "CHOOSE TO PROC..." (pass 68 trade) and the
+> unfixtured exploration hub bouncing to the title (now caught on the
+> boot splash). One fresh finding, born of VE1b: the onboarding capture
+> no longer waits out the menu's fade-in, so both viewports show the
+> CHRONICLE menu ghosted under the title plate.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-21 line=877 -->
+> **[critique pass 99, 2026-10-21, commit 02f94d07] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 13 commits
+> after pass 98: HP4a to HP4d (the thirty candidate hazard puzzles,
+> decision pressure and the dev board's candidate groups, none of it in
+> the set), IT1a (item glyph resolver; satchel, not in the set), ML1a,
+> OV1b and the DL1/UP1/ML1/OV1 plots. No player-facing screen in the set
+> changed, and the title, combat, board, hub, village, dialogue,
+> cutscene, rest and late-game hub captures show no regression against
+> pass 98. No fresh row: the one new observation (the hazard route
+> select caught mid-stagger, its risk route and right-hand fan cards
+> ghosted at both viewports) shares pass 98's root cause, so it is
+> folded into that row, which is raised MED to HIGH because the lens is
+> now blind on three screens. Reconfirmed and not re-filed: the
+> rest/cache tense row, the village Minor Healing Potion row, the
+> covered fan cards cutting their names on a phone (pass 88), the
+> mobile hazard strip's "CHOOSE TO PROC..." (pass 68 trade), the
+> per-arrival hazard draw (pass 64), and the unfixtured exploration hub
+> caught on the boot splash.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-25 line=897 -->
+> **[critique pass 101, 2026-10-25, commit 83975010] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 13 commits
+> after pass 100: the hazard strip fit (#901), the rest/cache tense
+> (#912) and the hazard seed (#916) fixes, EM1 and AW1a (measurement and
+> the Act 1 walk audit, not in the set), and the plot PRs. The hazard
+> strip, hand fan and route cards render whole at both viewports, and
+> the rest screen reads in one tense. One fresh row (LOW, a11y): the
+> combat preview's "forfeit the path" line under WITHDRAW. Reconfirmed
+> and not re-filed: the covered fan names on a phone (pass 100, waiting
+> on T's BT2a call), the village Minor Healing Potion row, the map
+> legend's SEALED key, and the customs-house "takes shillings" line
+> above the free inn REST (pass 72's chosen copy).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-26 line=911 -->
+> **[critique pass 102, 2026-10-26, commit 4b316aa2] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 12 commits
+> after pass 101: BC1 (board cues: your own INFERNO, the BLIZZARD cut,
+> END on a dead tray, the float timing) and SG1 (no starting ring), plus
+> the plot PRs (LR1, EQ2, SG1 rework, IO1, RW1, PH1, TQ1, BC1). The BC1
+> cues need an Elementalist fight or an all-MISS tray, and the set's
+> Float-Eye opening board shows neither; its intent pill, chips, hand
+> and footer dock render as in pass 101 at both viewports. SG1 leaves no
+> mark on the fresh hub. No fresh row. Reconfirmed and not re-filed: the
+> WITHDRAW sub-line contrast (pass 101), the covered fan names on a phone
+> (pass 100, waiting on T's BT2a call), and the customs-house "takes
+> shillings" line above the free inn REST (pass 72's chosen copy).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-26 line=925 -->
+> **[critique pass 103, 2026-10-26, commit 79ecad63] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 13 commits
+> after pass 102: RW1b (the cache's card offer prints its face), PH1a-c
+> (the playtest session tool), IO1a/IO1c (iOS beta config and submit),
+> the lane-creator skill and the plot PRs (ER1, LR1e, SB1). The only
+> player-facing diff is `app/cache/index.tsx`, and `/cache` is not in
+> the set, so RW1b shipped unseen by any pass: one fresh row (LOW,
+> process). The 11 screens render as in pass 102 at both viewports.
+> Reconfirmed and not re-filed: the WITHDRAW sub-line contrast (pass
+> 101), the covered fan names on a phone (pass 100, waiting on T's BT2a
+> call), the village Minor Healing Potion row and the map legend's
+> SEALED key.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-27 line=939 -->
+> **[critique pass 104, 2026-10-27, commit f7f5530f] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 46 first-parent
+> commits after pass 103 (LR1e relics, EQ2a relic slot, art CLI fixes,
+> the truth run). Zoomed crops of the small numerals found one fresh
+> row: Pirata One's zero is a barred slab that reads as an 8, and three
+> screens print a live 0 in it (MED, comprehension). Reconfirmed and not
+> re-filed: the covered fan names on a phone (pass 100), the WITHDRAW
+> sub-line contrast (pass 101), the `/cache` gap (pass 103), the village
+> Minor Healing Potion row and the map legend's SEALED key. The
+> pre-fight "PHASE n · ATTACKS · N" header was checked against its
+> 2026-10-07 resolution and left alone.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-27 line=952 -->
+> **[critique pass 105, 2026-10-27, commit 02372412] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 12 first-parent
+> commits after pass 104: IT1b (T's relic icons with colour accents on
+> the item cards), DF1a/DF1b (the Defender's spikes engine, verbs and
+> keywords, with no card in the starter hand), the expand pass and two
+> truth runs. IT1b's only surface is the satchel's item cards, and no
+> screen in the set opens the satchel, so like RW1b's cache face it
+> shipped unseen. That is the `/cache` row's cause again, not a new one:
+> the row now names the satchel too and is raised LOW to MED. No fresh
+> row. Reconfirmed and not re-filed: the barred zero ("◆ 8 CONVICTION",
+> the rest screen's "PURSE 8"), the covered fan names on a phone, the
+> WITHDRAW sub-line contrast, the village Minor Healing Potion row and
+> the map legend's SEALED key. The dialogue and cutscene "A placeholder
+> line." and the "Fixture Shop" names are the fixtures' own content, not
+> findings.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-28 line=969 -->
+> **[critique pass 106, 2026-10-28, commit 4edd5433] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 24 first-parent
+> commits after pass 105: the pass-104 zero fix (#1005), DF1c-DF1e (the
+> Defender's spikes board, cards and relics), QL1's map-scoped kills,
+> three `plot` merges and the truth runs. The fix reached its three named
+> readouts (CONVICTION reads "◆ 0", the rest PURSE reads "0"), but an
+> enlarged crop of the hazard route ladder shows "RI 28" for a threshold
+> of 20: the same barred zero, in a style the fix did not touch. A grep
+> finds about a dozen more numeric styles still in `FONTS.gothic`. Filed
+> as one MED row for the sweep and a guard, not one per screen. Reconfirmed and not
+> re-filed: the covered fan names on a phone, the WITHDRAW sub-line
+> contrast, the `/cache` and satchel gap, the village Minor Healing
+> Potion row and the map legend's SEALED key. No screen in the set shows
+> a Defender card or relic, so DF1d/DF1e also shipped unseen. That is the
+> same coverage gap as the `/cache` row, so it gets no new row.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-28 line=986 -->
+> **[critique pass 107, 2026-10-28, commit bf5bae72] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), full 11-screen
+> set: 22 captures, 0 nav trouble, 0 console/page errors. 19 first-parent
+> commits after pass 106: QL1a-QL1c (the quest kind, step rules and the
+> new `/quest` screen), DY1a-DY1d (the death rule, the revive and its new
+> `/death-return` screen, the dying skull on the combat panes), MD1a/MD1b
+> (merge tooling) and the truth runs. No regression on any of the 11
+> screens. Both new routes are off the set: `/quest` has a registry
+> fixture (`apprentice-staged-quest`, `arrive` pushes it) and
+> `/death-return` has a `?preview=1` dev view, yet neither is a SCREENS
+> entry, and no fixture boots the board dying, so the DY1d skull went
+> unseen too. That is the `/cache` row's cause a fourth pass running, so
+> the row names both routes and is raised MED to HIGH; no fresh row.
+> Reconfirmed and not re-filed: the barred zero sweep, the covered fan
+> names on a phone, the WITHDRAW sub-line contrast.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-28 line=1002 -->
+> **[critique pass 108, 2026-10-28, commit 850ce863] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), the full 15-screen
+> set for the first time (#1033 added `/cache`, the satchel, `/quest` and
+> `/death-return`): 30 captures, 0 nav trouble, 0 console/page errors. 21
+> first-parent commits after pass 107: QL1d (Breakwater quest steps),
+> QL1g (the death seam), DY1c (hazard death), DL2a/DL2b and MD1c (tooling)
+> and the truth runs. No regression on the 11 known screens. Three rows
+> filed, all on the newly reached screens: the cache's column runs the
+> full desktop width where rest and quest cap at 520 (MED), TAKE THE GOODS
+> hides the rolled goods while the card offer prints its face (LOW), and a
+> satchel item tile on desktop is a 390px black well round a 28px glyph
+> (LOW). Checked and not filed: `/death-return` prints "[content] YOU
+> FELL" and a "[content]" body on purpose (`death-return.copy.ts`; the
+> copy waits on T, D88); `/quest` shows the fixture's placeholder giver
+> line and step name (fixture data, not shipped copy); the satchel's
+> "bare" WEAPON/ARMOR slots (RC2 row 16, accepted). Reconfirmed and not
+> re-filed: the barred zero sweep, the covered fan names on a phone, the
+> WITHDRAW sub-line contrast, the mobile hub's black band (the no-clamp
+> trade).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-29 line=1022 -->
+> **[critique pass 109, 2026-10-29, commit 1250f1d9] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), the 15-screen set:
+> 30 captures, 0 nav trouble, 0 console/page errors. 16 first-parent
+> commits after pass 108: the cache column and goods reveal, the satchel
+> tile width, the gothic figures, the WITHDRAW contrast, the opening-hand
+> recorder and #1046 (the map plate always covers the pane). Pass 108's
+> three rows read as fixed in the captures. Three rows filed: on desktop
+> the level-15 hub opens with the pilgrim's own node above the frame
+> (MED), TAKE THE GOODS prints two identical potions as two chips where
+> the satchel says x6 (LOW), and the cache's card offer is rolled from
+> `Math.random`, not the cache seed, so the two viewports offered
+> different cards (LOW). Checked and not filed: `/death-return`'s
+> "[content]" copy and `/quest`'s fixture lines (on purpose, as pass
+> 108); the Minor Healing Potion's "15 BELOW HALF" (open LOW row);
+> THE CUT dimmed with only the deck floor named while the purse is also
+> 0 (the floor is the binding reason). Reconfirmed and not re-filed: the
+> covered fan names on a phone (waits on T).
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-29 line=1040 -->
+> **[critique pass 111, 2026-10-29, commit 3a8c0821] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), the 15-screen set:
+> 30 captures, 0 nav trouble, 0 console/page errors. 13 first-parent
+> commits after pass 110: IT2 (T's potion icons, #1088), the Merciful
+> plan PRs and the docs drift fix. The satchel's Healing Potion tile now
+> draws the red-liquid flask at both viewports; no regression elsewhere.
+> Two rows filed: the hub's footer line still tells a desktop player to
+> "tap a trodden one" (LOW), and the quest pay prints "+40 XP" over
+> "+10 shillings" in two cases (LOW). Checked and not filed: the cache's
+> goods chips stay text-only beside the new icon (IT2's brief does not
+> name the cache); `/death-return` and `/quest` placeholder copy (on
+> purpose, as pass 108). Reconfirmed and not re-filed: the covered fan
+> names on a phone, the Anvil label twice, the rest "full" twice, the
+> cache's repeated potion chips.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/CRITIQUE.md section=- date=2026-10-30 line=1055 -->
+> **[critique pass 112, 2026-10-30, commit 0f0727a8] Unattended `/march`
+> tick.** `critique:drive` (`CRITIQUE_VIEWPORT=both`), the 15-screen set:
+> 30 captures, 0 nav trouble, 0 console/page errors. 12 first-parent
+> commits after pass 111: HD1a (the mechanics residue: the shop reducer
+> deleted, the Breakwater's Anvil villages named), the Merciful plan PRs,
+> the lane-creator spells plan and a measured truth run; nothing under
+> `axiomancer-mobile/` changed, and every capture matches pass 111. One
+> row filed: the satchel's purse prints "⚜ 75", a mark no other screen
+> uses, and its PURSE and BURDEN · STONE labels are typed into the screen
+> (LOW). Checked and not filed: `/death-return` and the fresh hub's
+> "[content]" quest lines and the "Player" name (placeholder content,
+> D88); "STONE" as the burden unit (voice, and the tooltip explains it).
+> Reconfirmed and not re-filed: the covered fan names on a phone, the
+> Anvil label twice (its desktop row still sits under the pinned TAKE THE
+> ROAD bar), the rest "full" twice, the cache's repeated potion chips,
+> the hub's "tap a trodden one", the quest pay's two cases.
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/notes.md section=- date=- line=1 -->
+
+
+Defaults taken: migration 0008 was the next free number; the cron's clock is `controller.scheduledTime`; child deletes also filter on `source IN ('sim','harness')`, so a stray `human` row sharing a bot run id is kept rather than deleted with the run.
+
+Live proof (first cron log line, `GET /v1/play-runs?source=sim` with no run older than 14 days) is a post-merge step after `backend-deploy` runs.
+
+- Shipped as HP6a in #1280 (merge c3c717f68) before the nexus v2 cut-over (NX1d), which carried the v1 brief into spec 110 with this chunk still open. This file closes it after the fact; no code changes.
+
+- `pickChapterHazardPuzzles` (hazard-puzzle.pick.ts) and `BREAKWATER_HAZARD_PUZZLES` (World/Continents/Coastal-Village/breakwater-puzzles.ts) shipped; the report ends with the six-node table, written by `npm run puzzle:sim`.
+- Defaults: one node takes the middle of the window; a window too small for `n` throws; the pick re-sorts the rows with `compareHazardPuzzleCurveRows`, so a curve passed in any order gives the same picks.
+- The table is node id to candidate id. After any HP4e cut or a change to the sim, re-run `npm run puzzle:sim` and copy the six-node table into `BREAKWATER_HAZARD_PUZZLES`; the pick test fails until it matches.
+- 110.1 was treated as done (shipped in #1280); its close file rides in #1317.
+
+- `state/hazard/puzzle-node-actions.ts` holds the puzzle on `hazard.puzzle` (never saved); `beginHazardAction` opens it when the node is in `BREAKWATER_HAZARD_PUZZLES` and no hazard id is pinned. `/hazard` renders `HazardPuzzleNodeBoard` (stakes card with the one goal, then the dev board with no route select); the run driver and the dev skip play it with `noisy-greedy`.
+- Measure: the `bw-h4` walk passes (`state/e2e/hazard-puzzle-node.engine.test.ts`); `npm run sim:run -- --policy wanderer --runs 10 --seed 1` gave 10 chapter-clears, every run playing all six puzzles.
+- Defaults: a pinned hazard id (option, `__AXM_HAZARD_ID__`, or the unified minigame config) keeps the three-round board, so dev entries and every Playwright harness that injects the default pin (smoke, critique, playtest) keep the old board at bw-m2; the smoke routes `hazard-puzzle-stakes` and `hazard-puzzle-node` drop the pin. The node is spent when its arrival resolves, as an old hazard's is (the held road opens on arrival, not on confirm); a reload mid-puzzle returns to the move's checkpoint, so the same puzzle opens again. New fixture `l30-cw-hazard-arrive` (cw-3) pins an old-board arrival.
+- The new smoke routes have no committed baseline: CI's restamp writes them (Windows renders differ from the Linux baselines).
+
+- Defaults taken under the loop: `RunRoadOption` also carries `distanceToStory` (the rusher needs "nearest the story's next step", which a one-road `story` flag cannot measure); `PLAYER_WITNESS` keeps greedy's `id` (`'greedy'`) because the `CombatSimPolicyId` union lives in `combat.sim-policies.ts`, left untouched; hazards are listed as the hazard library (any hazard node draws any hazard, by seed), hazard-crossing loot is not enumerated; `story` on a road is the current step's targets plus unspent held nodes plus an unbeaten boss.
+- Retro: `src/CLI/e2e/cli.process-smoke.engine.test.ts` timed out (spawnSync ETIMEDOUT) inside a loaded full `verify` on this Windows box and passed alone; timing only, no code cause.
+
+- The rows are counts for T to read; nothing grades the game from them (D57). `run-pacing` time is nodes resolved, since the sim has no clock.
+
+- Defaults taken: `measuredTruthCells` takes `worn` (`'grey-pair'` by default, `'none'`) and `bareLanes`; every deck and
+  family wears the grey pair through `wearGreyPair`, so the `grey even` column is the "grey even, grey pair worn" column;
+  a control deck `grey+bare` (the grey deck with nothing worn, `MEASURED_BARE_LANES`) sits after the half-upgraded deck
+  and each deck entry carries its `worn`; `renderLatest` names the column and marks each deck's loadout; the act-1 door
+  fixtures wear the pair and `bw-k2` joins the excused-free set (it wins about 99% with the pair worn).
+- Met here: the `stand-in-still-worn` footgun in 136.6's close and the `special-needs-a-weapon` one in 136.5's close;
+  `Combat/combat.grey-sword.ts` and its `GREY_SWORD_STAND_IN` / `wearGreySword` exports are deleted.
+- The run appended one `history.jsonl` line whose cells all moved (the pair is worn), so the next measured-truth run
+  compares against it and files no drift for this change.
+
+- Defaults taken: a wear from the ItemModal clears the picked row after it commits (so the next wear does not silently
+  replace the same row); the 55% column rule applies below 900 pt (tablet included), the wide layout above is
+  unchanged; the row glyph box shrank 40 to 34 pt, the gap and side padding 8 to 6 pt, so "Elementalist's Brooch" fits
+  the narrower column unellipsed even when its row is picked (the picked border is 2 pt); the superseded
+  `EquipmentDock.S3-sheet-C11.test.tsx` (slot column flexes) is deleted, its contract replaced by the rewritten
+  portrait-box test.
+
+- Defaults taken: a satchel tile on a touch device lifts after a 220 ms hold (on web, after 10 pt of movement), so the
+  satchel list still scrolls under a swipe; a dock row lifts after 10 pt everywhere, so its tap and long press stay;
+  the refusal line ("Only a relic fits RELIC I.") sits under the rows and clears after 2.4 s; a worn relic dragged from
+  its satchel tile onto another relic row moves it (`moveRelic`) rather than wearing it twice; the satchel list is lit
+  while a worn piece is dragged; built inline by the worker (no separate builder agent).
+
+- Defaults taken: the library exports `weaponLibrary`, `armorLibrary` and `equipmentLibrary` (both) beside
+  `EQUIPMENT_LANE` (the eight lane pieces only; the grey pair is absent), `greyPair()` and `wearGreyPair(character)`;
+  the grey pair is worn and also carried in the inventory as copies (the satchel lists only inventory rows, so a worn
+  piece missing from it could never be listed or kept on take-off); the pre-run shell (no character) wears nothing;
+  `buildStagePlayer` wears the whole grey pair through `wearGreyPair`, and the mobile sim now fights the player as they
+  stand (a new run wears the pair); the dice test players that kept a bare weapon wear the library blade alone; the dev
+  item chips gained a weapons-and-armor row and the by-id lookup resolves them (carried while the grey pair holds the
+  slots); `combat.grey-sword.ts` stays for the measured-truth cells and the act-1 door fixtures.
+
+- Defaults taken: one presenter (`state/presenters/equipment-effect-line.ts`) words every piece (`equipmentEffectLine`,
+  `equipmentEffectParts`, `specialFaceText`, `equipmentFiredText`); the satchel row and the dock row print the line
+  (a signet relic keeps "grants ..."), the detail card gets an EFFECT block in place of the empty stat block; a fired
+  piece is a player-side log line with no float, and a glyph chip beside the rune column (`CombatGear.tsx`) pulses and
+  counts its firings in its label; the dice tray's BOON gloss and die a11y label read the worn weapon's payload
+  (`vm.specialGloss`), the old Conviction figure from `dieGear` is no longer read by any surface.
+- Not done, named: the SELF screen has no effect line (its worn rows carry no sub-label today); the blacksmith copy
+  still says a BOON "pays its conviction payload".
+
+- Defaults taken: `EQUIPMENT_DROP_TUNING` lives in `Items/equipment-drop.ts` with the pool and the roll (`equipmentDropPool`,
+  `rollEquipmentDrop`, `carriedPieceIds`), and carries the shop fields (`shopCount` 2, `shopPrice` 40) for 136.9; the elite
+  piece rolls on top of the relic roll and is not the whole reward (the XP, loot and card draft stand), queued on
+  `/item-reward` under "DROPPED BY"; a befriended elite hands one at 100% under "GIVEN BY"; the cache roll is opt-in
+  (`rollCacheReward` takes a `carrier`, the hazard puzzle passes none) on its own seed stream, so no seed's consumables move;
+  `qualifiesForItemRewardScreen` now also says yes to a piece with an `effect` (a weapon or armor has no stat line or
+  signature, so a quest-paid one would have been silently granted inline).
+
+- Defaults taken: the stock is rolled when the village event resolves (`villageEquipmentShopFor`, seeded by the run and the node like the card shop, drawing `EQUIPMENT_DROP_TUNING.shopCount` ids from `equipmentDropPool`) and rides on the pending event as `equipmentShop`, only on a village that has a card shop; an empty pool omits the counter; `buyVillageEquipment` charges `shopPrice` and grants the piece unworn through `grantItem`; `VillageVisit.boughtEquipmentIds` is optional so older visit literals still type; the screen section sits under the card shop and above the Anvil, a row per piece (sprite, name, slot, price) in the counter's `wareRow` style; each row also shows the shared `equipmentEffectLine` (136.7 had merged); the game CLI's village menu does not list the counter yet.
+
+- Defaults taken: `checkFaceGrammar(cards, keywords?)` takes an optional atlas word set (the fence passes every atlas row; without it the capitalised words the cards print stand in), so the one-argument contract still holds; it reads `faceLines(card)`: FREE and PAID from `cardLinesText` (the discard rider included), or a Global's `text` and `paidDelta`, never the trigger opener or the "In play 3 turns." stand-in; one violation per card, keyed by card id; the closed lists (entities, logic words, `spent`) and `RETIRED_FORMS` sit in `Cards/card-rules.ts`; `checkTextOrder` compares the first appearance of each step keyword (a keyword after `=`, `your`, `foe's`, `has` or `each` is a value, not a step) with `recordVerbs`'s call order under both probe queries, judging only keywords both sides have; plain cards have no program, so only the grammar reads them; base cards only, as the sibling rules. Today: 123 of 123 library cards pinned under `face-grammar`, 0 under `text-order`. The fixture's new rows carry the reason "pinned at CF1a: today's wording, rewritten to docs/card-voice.md by CF1b".
+
+- Built inline by the pilot worker (no Workflow tool in a worker), gated by the lead's gate.
+- A4: 0 `face-grammar` and 0 `text-order` rows in `card-rules.exemptions.json`; the reseed also dropped two rows the rewrite fixed (`complexity-budget bp-e-04c`, `global-template el-e-06a`). Every `run` body is byte-for-byte except Callus (DEAL X FREE or PAID) and the Global type change (`ProgramGlobal.free`/`paid`/`paidDelta` became one `run`). A pin test prints the voice's twelve worked examples exactly (`card-rules.engine.test.ts`).
+- A5: `KEYWORD_GLOSS` gains `Discard` (always random, a cost); `Vulnerable` reads "VULNERABLE 25% means 25% more damage from every hit"; the systems glossary gains READING A LINE (left to right, debuffs land on the foe), HALF YOUR VITAE (half or less) and ELEMENTS, and GLOBAL says "3 turns played FREE, the whole combat played PAID".
+- A10: `checkGlobalTemplate` lost its PAID-change clause; `faceLines` and `checkTextOrder` read the one Global effect.
+- Defaults taken (T rules on the PR): DISCARD got an atlas row as a Rule keyword (it names the discard pile, so the budget skips it); 49 words the closed lists could not cover are accepted as "Pending T" (`docs/card-voice.md` §3, `FACE_PENDING_*` in `card-rules.ts`); the SACRIFICE trigger prints `When you SACRIFICE X:`; the face projection ends each program line with `. Costs 1 die.` and joins a discard rider with `. `; the lane bots' vocabulary skips CONVICTION (now printed in capitals by three lanes).
+
+- Built inline by the pilot worker. A6: the twelve sample cards each print their whole PAID line at 10px in at most three rows with nothing clipped on the 120 by 176 hand card, measured in the web export (before/after in the PR). A7: a Global's small face wears a GLOBAL plate where the FREE pill sits, no FREE line and no duration; its large face states "3 turns played FREE, the whole combat PAID".
+- The small face renders `face.paidLine` (`paidFaceLine` in `combat.cards.ts`): Bebas capitals for keywords, numbers and X, IM Fell for the logic words, sized by `paid-line.engine.ts` (10px, down to 8px for a line that needs more than three rows). The die cube rides the ledger's top-right corner. The large face keeps its keyword-and-value row.
+- Fixed from the 137.2 review: a Global's projected PAID text no longer doubles its full stop; the HEAL-times-a-board-number headline reads "HEAL varies". Stat-scaled grey cards now print the voice (`DEAL 6`, `VULNERABLE 35% for 2 turns`) at every stat, and a plain DEAL no longer carries a generated "over its run".
+- Defaults taken: the small face drops the stat-family tint on its numbers (the whole line is final numbers); the deck tab stays a row list (it never drew the small face); 31 of 123 library lines are longer than 44 characters and a few (the longest 109) need the 8px floor and still clip a third row, the large face prints them whole.
+
+- Built inline by the pilot worker. A8: `PlayerSettings.cardText` (`'words'` default; a save without it reads `words`, no schema version change) with a "Card text: Words / Glyphs" row under TEXT SIZE; glyph mode changes only each printed keyword's form on the small face, and the open card shows the glyph beside the word in both modes. A9: every printed keyword has a glyph (bar VITAE, CONVICTION and HOLDS, system words that stay words) (`components/keyword-glyphs/`, one component per keyword behind `KEYWORD_GLYPH_COMPONENT`, labelled with the keyword's word, coloured by category from `HUE.glyph*`); a test pins that the set equals the capital words the library prints, bar VITAE.
+- The mock's twelve glyphs are ported as drawn (MERCY a laurel); the other nine (HEAL, WAIVE, STORM, FROZEN, DRAW, THORNS, REFLECT, RETRIEVE, RADIANCE, YIELDING) are drawn here in the same hand and each differs from every other glyph.
+- The Measure, run once (Sonnet, no tools, faces plus legend plus glossary, 23 lines per mode, glyphs given as shape names with a legend): 0 confident wrong readings in both modes; mean confidence 4.13 (words) and 4.09 (glyphs). The table is in the PR body.
+- Defaults taken: colours by category as fixed hues, HEAL green, STORM yellow, EXILE salmon; the large face reads its glyph from the headline keyword or, when the headline is the whole line (`Deal 9`), the value's first word.
+
+- Built inline by the pilot worker. A11: the 17 pending logic words moved into `FACE_LOGIC_WORDS` and the 32 pending content words into `FACE_CONTENT_WORDS` in `card-rules.ts`; both pending sets and their check in `faceLineIssues` are gone, and `checkFaceGrammar`'s header names the closed lists without a pending clause. `docs/card-voice.md` §3 gains the logic rows (`+` between two values included) and a closed content list beside `spent`, each word with a library example; the "Pending T" heading and paragraph are deleted.
+- A unit test pins a formerly pending logic word (`+`), a content word (`debuffs`) and `this` passing, and a stranger word still failing. No card text changed; the exemptions fixture needed no reseed.
+- Defaults taken: T's "For now, approve them all" read as every one of the 49 words, with no word reworded. `only` joins the table with its one library use, `(foe only)`, noted as the line 137.6 (CF1f) rewords away.
+
+- Built inline by the pilot worker. Re-measured every library PAID line (base and every upgrade level, words and glyphs, with the die-and-colon lead) after e1d1fe8de: ten cards were over three rows at 10px, not three.
+- Reworded to fit in the closed word lists, no `run` body or number changed: Repaid in Kind, Pin with Lightning, Shed the Shell, Call Back a Kindness, Not Yet (`go` joins the closed words), Shatter the Frost (`for each spent`, T's pick).
+- Two effect changes by T's ruling (2026-11-01), against A12's "no run body changes": Boil to Steam's INFERNO is now ordinary (`c.inferno(x)` instead of foe-only), so it burns both sides by its own rule, and its lines print `BLIZZARD 2, INFERNO 1` and `Spend all your INFERNO. For each: BLIZZARD 2, INFERNO 2. EXILE`. Stay the Hand reads `its next attack deals N less` (`its` and `deals` join the closed words); no run change.
+- `paid-line.fit.engine.test.ts` fails any card over three rows unless it is in `PARKED_FOR_T`, and fails a parked card that now fits. Still parked: Boil to Steam and Stay the Hand (four rows at 10px in words, T picked the wording), Uneven Trade (T allows it), Feeding Mark (waits on a keyword T is designing). A12 stays open for those four.
+
+- Fired by T through `/bug`, fix now. A13: both faces print `f.paidLine` through `PaidLineText`; the old headline (`keywordGlyph`, `keywordText`, `paidValueFor`, `kwColor`, `tintFor`) and the staged card's dead `heroOverride` are gone. `armedValue` and the VM's `keyword`, `heroText` and `familyGlyph` fields stay, since the presenter's tests and other readers use them.
+- Defaults taken: the large line prints at 15 to 17 px by width (`largePaidLineSize`); a keyword with no glyph (VITAE, CONVICTION, HOLDS) stays a word in Glyphs mode, as on the small face; the colon takes the same ink as the line; no Asap lane entry, because the plot and its close land in one PR.
+
+- A14: an opened card shows no Global duration line, no meta strip and no system notes. Removed: `durationLine` and its `combat-card-face-duration` block in `CombatCardFace`'s large branch; the meta strip and the rarity pip row (`detailMetaRow`) in the combat detail; the meta line in `DeckCardDetailOverlay` and on the `DeckCardTile` list tile (stance dot and strip); the system-notes block and its `systemTerms` plumbing (`systemTermsForCard`, the match tables, `CombatCardDetailVM.systemTerms`, and the pip-row-only `rarityLabel`, `rarityPips`, `rarityColor`). Render tests fail on the old build and pass now.
+- Kept: `SYSTEM_GLOSSARY` and all its entries (a Rules Glossary button in Settings is plotted separately) (the board glossary reads CONVICTION, RESERVE & PIPS and GLOBAL; the keyword atlas and `scripts/content-drift.mjs` read the term list), `globalDurationLine` (the lifecycle sentence in `programLifecycle` uses it), and (T, 2026-11-02, "Remove it too") `metaChip` is deleted from both view models since nothing reads it.
+- Defaults taken: the whole tile row goes with the strip, its stance dot included; the rarity pips are the "trailing dot" T scribbled, so the combat detail loses them too (the large face still prints the rarity word).
+- T: a Rules Glossary button in Settings, plotted separately; until it lands no screen teaches the reading rules.
+
+- Closed by the deadlines reconcile of 2026-11-03 (T asked three times to remove the overdue items). No code changes; the Held line for 120.5 is removed in the same PR.
+
+Defaults taken: plates at the shared 640px recipe, plate-page crop only for Rousseau and Bierstadt (scan mounts), Bierstadt's artist corrected by hand in provenance, and the twelve requires parked in a `KEPT_ARENA_PLATE_ART` record in `combat/index.ts` so the provenance gate sees them until 146.2 builds the library.
+
+Defaults taken: the library is `ARENA_PLATES` keyed by plate id (exported with `ArenaPlateId` and `ARENA_PLATE_IDS` for 146.3); the Drowned Parish and the fallback stay outside the twelve, so a node cannot name them; the temporary `KEPT_ARENA_PLATE_ART` record is gone, the library's `require()`s keep the provenance gate green. Alt text was written from looking at each plate, and the Riesengebirge one says what is truly there: a pale empty sky over faint ridges.
+
+- T corrected the spec's premise at the /pilot gate: combat draws animation cells, not the roster stills, and the cells of all seventeen foes carry real transparency (alpha sampled across every cell, not the file flag), Death Beholder and Green Jelly included. T's answers: Backing source, "One per foe, all cells"; Open question 3, "Remove it".
+- The pane draws the matte only while `ARENA_PLATES_SHOWN` is true: over the black scene it showed as a faint blob, because the scene is `deepBg` and web's tint filter shifts a near-black (`#070509` renders as 13,0,13). 146.5's flip turns it on with no pane edit.
+- Defaults taken under the run: mattes live in `assets/images/enemies/backing/`, not beside the cells, because `scripts/frame-cells.test.mjs` counts every `.webp` under `anim/<key>/` as a cell. Mattes are not world plates, so `docs/art-catalog.json` is untouched. A detached spark under 0.4% of the cell gets no backing, so it does not hang a dark blot in the air on every frame.
+
+- The report composites what combat draws: the foe's idle-clip resting cell (`<key>-00.webp`) over its all-cells matte tinted to the default theme's `AXM.bg`, over the plate, at the pane's fallback figure geometry on a 390x844 phone. It does not model the HUD-measured top, idle breath, lunge or the scrims.
+- Region membership is read from `mapContent(def).enemies` per Act 1 map: the Breakwater stages all 17 foes, each other region stages Float-Eye, Green Jelly and Death Beholder. No foe is regionless.
+- With the backing on, separation is the same on every plate of a region by construction (the foe sits wholly on its matte); the report says so and tables the no-backing figure beside it. The aura is not measured.
+- Regenerate with `node axiomancer-mobile/scripts/measure-arena-separation.mjs`. A measurement, never a gate (D57).
+
+Defaults taken: `NodeLayout.arena?: ArenaPlateId` is a type-only import from assets (state layouts already import assets, assets import nothing from state). The resolver cannot look up layouts without a cycle, so `arenaBackdropFor` and `arenaAltTextFor` take `(region, nodePlate?)` and `nodeArenaFor(region, nodeId)` in `state/exploration-maps` turns the node into its plate; the pane calls both, and art and words follow one choice. The route already held `nodeId`; the panel now passes it to the board and the board to the pane. A fight with no node (labyrinth, dev sandbox) passes none. No layout names a plate yet.
+
+- A5's "a new decision supersedes D32" is met once, by `D?combat-plates-on` in `plan/pending/plot-arena-plates.md`, which already supersedes D32. This close files no second copy; it relies on that plot settling.
+- The pane's figure geometry is unchanged.
+- With plates on, a hard dark edge and a lighter rectangle showed under the HUD on web. Cause: the pane's three scrim `Svg`s named no size, and web draws that as the browser's default 300x150 box. They now say `width="100%" height="100%"`; native is unchanged.
+- `map-walk-e2e.mjs` asserted the black scene (no image); it now asserts the plate is drawn.
+
+Defaults taken: an elite drop adds its own satchel row when carried entries already hold the existing ones; spare-gear dedupe left id-only (not in this chunk's files).
+
+- T's bug from the v0.4.0 preview APK (Float-Eye fight): "It should also only be within the shape of the enemy." Root cause: `scripts/bake-backings.mjs` (146.4) cut one matte per foe from the union of all 24 cells, grew it and feathered it, and the pane drew that one matte under every frame; measured against the cell on screen it reached past the foe's own filled shape by 45% to 227% of the foe's area (mean per foe).
+- Fixed per cell, not by T's fallback: 408 backings (one per cell, lossless WebP, 331 KB in all against 96 KB for the 17 union mattes and 3.0 MB for the cells), drawn by `EnemyFramePlayer` inside each cell's own opacity layer, so no new sync was needed. The overreach is now at most 0.4% of the foe's area per foe on average, and nothing lies past the close radius plus the feather.
+- Defaults taken under the run: islands under 0.05% of the cell are dropped (specks of keying noise), down from 146.4's 0.4%, since a per-cell backing has no stray spark from another frame to hang in the air; a dark object enclosed between a foe's strokes (what the Brine-Widow holds in one pose) is backed, as a hole of the foe's own shape. `docs/reports/arena-separation.md` was re-measured with the resting cell's own backing.
+
+- BV1c: D1 `ballot_verdicts` returned 0 rows on 2026-11-04, so BV1c stays as written.
+
+- T, after the combat-overlay experiment: "Enemy looks great ... the worktree can open a PR now since it fixed the combat screen", on top of the earlier "The black overlay is WAY too much." Removed from `CombatCombatantPane`: the top scrim (`axmCombatTopScrim`, with `combatTopScrimStops`), the floor glow (`axmFloorGlow`), the dock scrim (`axmCombatDockScrim`) and the red hit-flash vignette (`combat-hit-flash`), plus their styles, the `woundVignette` colour and the tests that pinned them. The red flash on a hit is gone too; that is part of "remove any combat overlay". The title screen is untouched.
+- The dimming T saw was on Android and the web build never showed it, so T's phone is the real check. The likely cause is 43ef90b3c's resized scrims.
+
+The look table is `axiomancer-mobile/components/experience/looks.ts`: `LOOKS`,
+a plain place-id to look map holding T's pick for each of the 44 ledger places,
+and `PLACE_PIECES`, which records the converted pieces each place draws. No
+component hard-codes a look, so a change of heart is a one-line edit. The
+primitives are `components/experience/KitBackdrop.tsx` (`KitBackdrop`,
+`KitImage`, `KitHeader`, `KitDivider`), ported from closed PR #1398
+(`experience-brass-full`, `5dd8cf6e9`) and widened to both looks; the
+nine-slice stays flex rows and columns with percentage insets, never
+`capInsets`, which Android ignores. Thirty-six brass webps (carried
+byte-for-byte from `5dd8cf6e9`, narrowed from its 65 to the pieces T's picks
+name) and twelve new vellum webps are bundled under
+`assets/images/experience/brass` and `.../vellum`, merged by
+`.../experience/kit.ts`; every other delivered piece stays an unbundled PNG.
+Nothing is wired to a screen — 152.2 through 152.6 do that — and the gate
+fails if the title screen ever draws a kit piece.
+
+Defaults taken under the loop, since no question could reach T mid-run:
+`vellum-chip` was converted alongside the eleven vellum pieces the chunk note
+lists, because W-01's status card carries chips inside its oval and 152.2 would
+otherwise stall on a missing piece. The disk gate is named
+`scripts/experience-kit.test.mjs`, not the reference's `brass-kit.test.mjs`,
+because it now covers both looks. `scripts/asset-provenance.test.mjs` grew an
+`EXTRA_REGISTRY_ROOTS` entry so its registry-reachability sweep walks
+`experience/kit.ts` as well as `index.ts`; the reference build instead
+re-exported `BRASS` from `index.ts`, which would pull all 86 PNGs into the
+bundle.
+
+- **154.9 (UK2i) defaults, taken under the loop.** The fire is 240pt square, centred in the free space between the header and the two choices, shown in the offer phase only; the VITAE bar sits beside the purse on one strip line; the node's own line stays above the fire; the node-spent constant was only read by rest, so it is deleted from rest.copy.ts.
+
+- The look table gained thirteen round 2 places (E-01 to E-03, C-01, C-02, T-01, T-02, H-01, H-02, Q-01, Q-02, X-01, X-02); the village, rest and new-game places are left to the chunks that wire them.
+- Wired: the dialogue's spoken line (vellum) and choice rows (brass), the travel buttons (vellum), the stakes card (vellum), the quest cards (vellum), and the labyrinth's act rows and LEAVE on the act-select and completion screens (brass). The in-room LEAVE and MAP header links stay plain text.
+- Text on vellum reads `HUE.hzCardInk` and `hzCardInk2`, with `hzForceInk` (oxblood) for the accents that were gold or amber; no new token.
+- Each wired place reads its look (`lookOf`) once at module level; set to `normal` it renders today's styles and draws no kit piece, which `lookGate.normal.test.tsx` and `lookGate.worn.test.tsx` pin.
+- `KitSurface` and `KitPressable` (`components/experience/KitSurface.tsx`) are the shared box and button that wear a piece; a caller's padding must clear the piece's unstretched corners.
+
+- **152.3 (UK1c) — what shipped.** The five brass places read their look from the table: the reveal's ENTER COMBAT (`action-button-selected`) and WITHDRAW (`action-button-idle`), the intent badge's ring (`combat-intent-oxblood` for a hit, `combat-intent-brass` for anything else, per T's answer to #4) and its damage pill (`combat-badge` at 0.12), the conviction chip (`combat-badge` at 0.17), the player dock (`nav-dock-dark`) and the player VITAE bar (`combat-player-track` with `combat-player-fill`, or `combat-vitae-fill` below a quarter). The name rail, momentum chip, END and portrait ring keep today's code, untouched. No card changed.
+- **Every box is where it was, and that is measured, not asserted.** `CombatBoard.layout-pins.test.tsx` renders the board at 390x844 with the phone's insets and pins each element's flattened box against literals captured off `origin/main` before any art went in. It pins the brass places (intent ring 36pt, conviction chip 7/3 padding, dock 10/8/42 with gap 10 and minHeight 106, VITAE bar 8pt), the plain places (momentum chip's `alignSelf: center`, END's drawn border, the 48pt portrait), the exported dock and rune-column constants by name, the look table itself, and that no card in hand draws a kit source. Reproducing the reference build's own drift (VITAE bar 8 to 12) was confirmed to turn the suite red, so the pins bite.
+- **The reference build is a trap as much as a reference.** `5dd8cf6e9` (closed PR #1398) is the treatment T approved, but it also moved the intent disc 36 to 44, the dock's side padding 10 to 18, the VITAE bar 8 to 12 and the dock's VITAE column gap 4 to 2 — exactly what T then asked not to happen. It additionally skins END and the ledger's pending marks, which are not brass places, and puts `nav-count-plate-dark` on the MOMENTUM chip, which T kept plain. Copy its piece choices, not its stylesheet.
+- **The dock frame is wider than the dock's padding, on purpose.** `nav-dock-dark`'s end caps sit behind the portrait and END rather than pushing them inward. The alternative was to widen the dock's padding as the reference build did, which moves every cell. Holding the layout won.
+- **`nav-dock-dark`'s slices were wrong and are now measured.** They were `[0.12, 0.055, 0.12, 0.055]`, carried over from the reference build. The art's rails each carry a centre ornament reaching 37% of the height at the top and 30% at the bottom, so both ornaments sat in the middle band, which stretches 2.7x vertically to fill the dock — it dragged a smeared brass diamond down across the VITAE readout and the pile counts. Now `[0.38, 0.065, 0.3, 0.065]`: both rails whole, only the plain panel between them stretched. The numbers came from a column and row profile of the art, not from taste. **`nav-dock-vellum` carries the same original slices and is the tab bar's piece (152.2's) — it was converted on the same recipe, so it is very likely to have the same defect. It was left alone here.**
+- **The phase marks needed wrapping, and that is the RN-web trap in the flesh.** `LedgerMark` returns a bare `Svg`, which on RN-web is not a positioned box, so the dock's absolutely positioned backdrop can paint over it. Each mark is now wrapped in a `View` of its own 14pt size. The marks are otherwise untouched.
+- **The telegraph disc keeps today's colours, deliberately.** A `phases` foe draws one large 56pt disc whose colour names which of five kinds is coming. The kit has two rings, oxblood and brass, which cannot carry five kinds, and T's ruling is that the ring keeps carrying information. So the large disc keeps its colour-coded ring and only the ordinary badge and its pill wear brass, as the reference build also did. The board screenshot's foe is a telegraph foe, so the badge it shows is that unchanged disc.
+- **Two comment lines on `main` were reworked to unred a shared gate.** `check-comments` was failing on `main` for `looks.ts:3` and `looks.test.ts:22` (both naming spec numbers), which reds `verify-root` for every branch cut from it. Both lines were reworded here without touching `LOOKS` or `PLACE_PIECES`.
+
+- **156.2 (TY1b) built under the loop.**
+  - Faces come from `@expo-google-fonts/*` packages (uncial-antiqua, rosarivo, eagle-lake, marcellus-sc, medievalsharp, spectral, grenze, fondamento), imported per weight in `theme/fontFaces.ts` so Metro bundles one file per face. Spectral is only the 600 SemiBold (big numbers); every other face is 400.
+  - Uncial Antiqua and Rosarivo load before the splash hides; the other six load after start. Eagle Lake (narration) therefore swaps in a beat late.
+  - Three layout fixes where the wider faces clipped a whole screen: the title wordmark (`WORDMARK_EM_WIDTH` 6.87 to 11.3, Uncial's measured width), and the tab-bar labels (size 9 to 7, tracking 1 to 0, so THE LEDGER no longer ends in an ellipsis). `jest.config.js` now transforms `@expo-google-fonts/*`.
+  - The splash image is still drawn in Pirata One (`build-title-assets.mjs`), so the lift from splash to title now swaps lettering. 156.3 or the type's follow-up decides whether to redraw it.
+
+- **152.6 (UK1f) defaults, taken under the loop.** `MenuButton` gained a `place` prop (`M-01` on the main menu, `O-07` in Settings rows) so each reads its own look from the table; `OptionRow` reads O-03 (segments), O-04 (rings, via a new `radio` prop) and O-05 (a plain ON / OFF pair of booleans draws as the toggle); `StepperRow` reads O-06 and draws a slider between its verbs when given a `level`. Settings' REDUCED MOTION row is the radio group, the two volume rows take the diamond and quatrefoil sliders, and each heading is a `KitHeader` with a brass divider above all but the first. The row panels themselves (OptionRow and StepperRow roots) keep their plain border; only the controls are brass. `ThemeSwitcher`, the title screen and the hints are untouched, and a primary button keeps its dark label and hint on the gold plate. Shots at 360 and 390: the title screen is byte-identical to main's.
+
+- Self's VITAE bar is drawn by `StatBar look="brass"` (default `normal`, so the burden bar and every other consumer are untouched).
+- `KitHeader` with `look="vellum"` now inks its label in oxblood (`VELLUM_OXBLOOD`); `VELLUM_INK` and `VELLUM_OXBLOOD` live in `KitBackdrop.tsx` for the other vellum places to reuse.
+- Vellum tabs' zero count is `#4a3826` at 90% opacity, because today's 45% fade measures under 4.5:1 on parchment.
+
+- **157.1 (EN3a) landed.** Six `createEnemy` entries in
+  `axiomancer-mechanics/src/Enemy/enemy.library.ts` — The Saint Beneath (boss,
+  the Death Beholder's), Saltwick Swarm (the Green Jelly's), The Wreckmaster
+  (the Toll-Keeper's), Quay-Crab (the Crane-Hook's), Bilge-Stalker (the
+  Wreck-Picker's) and Coralback (the Lamprey-Knot's). Every mechanical field is
+  copied verbatim: `level`, `baseStats`, `difficulty`, `logic`, `phases`, and
+  for the boss `vitae: 320` and the three stages at 0.75 / 0.5 / 0.25. New
+  `id`, `name`, `description`, `portraitAsset`, `mapName: 'breakwater'`.
+  Nothing designed, retuned or removed; all ten cut foes stay in the library
+  with their entries, portraits and frame sets, and `FRAME_SET_EXEMPTIONS` is
+  untouched. `ENEMY_DECKS` gains `enemy-saint-beneath` with the Death
+  Beholder's three tiers and round gates 4 / 7; the Death Beholder keeps its
+  own. `EnemyLibrary`, `ENEMY_REGISTRY`, `EnemySlug` and `LIVE_ENEMY_IDS` all
+  gain the six and lose nothing. No node table touched: the six are in the
+  library and placed nowhere, which 157.2 fixes.
+- **Defaults taken under the loop.** The five non-boss names are the spec's,
+  verbatim (T, 157 Q1). The six descriptions are one drafted line each, read
+  off the portrait in the game's voice and marked `DRAFT (Claude)` for T to
+  rewrite (T, 157 Q4). The boss's `journalEntry` body is the Death Beholder's,
+  carried over with the title on this foe's own name, as T's answer says.
+  No number moved, `BW_DOOR_LEVEL` included (T, 157 Q5).
+- **The one place T's answer and the gate disagreed.** T's Q4 answer says the
+  six carry no `mercyLines`. But `aftermath-lines.engine.test.ts` requires a
+  Spare and a Finish line of **every** normal foe and of no other foe, and the
+  fourteen stand-ins the answer compares them to ("exactly as the stand-ins
+  are today") all carry one. So the four new normals plus Saltwick Swarm carry
+  a drafted Spare/Finish pair, also marked DRAFT; The Wreckmaster (elite) and
+  The Saint Beneath (boss) carry none. The mercy check is gameplay, not voice,
+  so this keeps the guard rather than exempting five normals from it.
+
+- **157.3 (EN3c) defaults, taken under the loop.** Found on arrival: most of A4's wiring was already on `main`. PR #1409 landed not only the six 24-cell `anim/<key>/` directories but their `ENEMY_ART_BY_KEY` requires, their six `ENEMY_FRAME_SETS` literals with the anchors T settled (centre for `saint-beneath` and `saltwick-swarm`, foot-line for the other four), the baked `backing/<key>/` sets and `backing/index.ts`, the six `provenance.json` records, and the count and prose fixtures the spec named (`ENEMY_ART_KEYS.length` 23, the BUNDLE COST sentence at 23 sets / 552 cells). So `asset-provenance.test.mjs`, `enemy-backings.test.mjs` and `CombatCombatantPane.action-clip.test.tsx` were all green on `main` before this chunk committed anything, and `frame-cells.test.mjs` derives its key list rather than hard-coding 17, so it needed nothing either. `FRAME_SET_EXEMPTIONS` is still `{}`, as the spec requires, and `scripts/frame-set-portraits.test.mjs` passes, so the six sheets are genuinely cut from the six portraits as committed — no hash mismatch to report. What this chunk added was the part nothing had done: a per-foe pane suite for each of the six, matching the 17 that exist, so each face is proved to animate in a live encounter rather than merely to be registered. The suites are modelled on the Wreck-Picker's, the spec's own stated model; the floating pair's anchor test asserts `anchor.kind` is `centre` and that no cell is pinned to a foot line, rather than pinning expo-image's normalised centre form, which nothing else in the tree asserts. `CombatCombatantPane.backing.test.tsx`'s floor moved 17 -> 23 as the spec asks, kept as `toBeGreaterThanOrEqual`. This chunk also swept the two standing `main` reds it was handed: `docs/feature-map/features.json` regenerated against the self-ledger-satchel suite, and the two comment lines naming a spec number (`self-ledger-satchel.test.tsx:2`, `theme/hue.ts:131`) rewritten to name their alias only.
+
+- **154.3 (UK2c) defaults, taken under the loop.** The dialogue screen drops its `LeaveRow` ("TIP YOUR CAP AND GO", `dialogue-leave`); `LeaveRow` stays for the blacksmith. The "starts an errand" chip is filtered from a reply's consequences by kind (`quest-start`); the reply's own words tell the errand.
+- **Live data.** No map NPC in play carries a `dialogueTree` today (only the fixtures do), so the exits test passes on the live rosters with no content change; it guards trees added later. The fixture tree's closing node gained a "Leave." reply.
+- **Scripts.** `fixture-gallery.mjs` and `labyrinth-combat-roundtrip-e2e.mjs` no longer press `dialogue-leave`; the entrance is a cutscene, so they skip and advance it. `narrative.md` drops the `dialogue-leave` id.
+
+- **153.1 (UX1a) defaults, taken under the loop.** `MainMenu` passes each view-model hint to `MenuButton` as the new optional `accessibilityHint` prop instead of `hint`, so nothing is drawn under CONTINUE, NEW GAME, LOAD GAME and SETTINGS. `MenuButton` keeps `hint` (Settings rows unchanged) and falls back to it for the spoken hint. The copy strings and the view-model `hint` fields stay in `main-menu.engine.ts`, since they are now the spoken text. `MainMenu.test.tsx` asserts the hints are absent from the tree and present as `accessibilityHint`.
+
+- **153.2 (UX1b) defaults.** The exploration screen already drew the node panel in place of the tracker (one ternary), so "steps aside" needed only a test. "Single step" is read as the next unmet objective having `requiredCount <= 1`. `questCounterText(current, required)` returns '' there and `n/m` otherwise; 154.6 (the quest panel) should call it, not re-derive the rule. `TRACKER_HEAD` is deleted.
+
+- **153.3 (UX1c) defaults, taken under the loop.** The tab bar drops its labels (`tabBarShowLabel: false`), draws every icon at 30pt (`TAB_ICON_SIZE`, in `tabs.engine.ts`), and keeps each tab's name as its `tabBarAccessibilityLabel`. The label size, tracking, glyph-width table and fit check are deleted with their tests. The vellum dock's nine-slice was wrong against the 800x74 art: slices are now `[0.27, 0.09, 0.14, 0.09]` at scale 0.8 (59pt art in the 60pt bar), and the bar pads 54pt each side, past the end flourishes.
+
+- **153.6 (UX1f) defaults, taken under the loop.** The kit place id B-02 stays in the looks catalog (its comment now says the place is removed) so the id list and its tests stay stable. The section header reads "SATCHEL · PURSE". The two burden presenter tests became one: sixty distinct items all show and the VM carries no weight or cap key.
+
+- **153.5 (UX1e) defaults, taken under the loop.** Self's link, `app/hazard-deck/`, its `_layout.tsx` stack entry, the `hazard-deck` rows in `lib/platform/router.ts`, the hazard-deck e2e script step and gallery/fresh-eyes capture entries, and both tests of the screen are gone (`hazard-stat-key.S7-hazard-C04.test.tsx` tested only the screen, so the whole file went; `HazardStatKey` itself stays, the card detail overlay still mounts it). `HazardRemoveGrid` (mounted only by the screen) and `hazard-deck.engine.ts` (imported only by the screen and the grid) went with their tests, and the playtest guide rows for the grid. The save's hazard deck data is untouched. `docs/feature-map/features.json` regenerated.
+
+- **154.7 (UK2g) defaults, taken under the loop.** The cave cache is `cw-6`, the one Act 1 cache whose line names a cave ("Shillings in a niche at the cave mouth"). T's two lines went there verbatim; the other eight caches and the Labyrinth's two rolled cache entries carry `[content]`. The outcome ledger after the pick is untouched: it still names the card, the items and the shillings. A7 hides the reward *before* the choice, and the rewards paid are unchanged. `CacheChoiceOfferVM` lost `card` and `goods` rather than keeping them unread, so nothing on the offer screen can name a reward again by accident. `CACHE_CHOICE_EYEBROW`, `CACHE_CHOICE_INTRO` and `CACHE_CHOICE_OFFER_DESC` were deleted from `cache.copy.ts` (the cache was their only reader; rest has its own copies in `rest.copy.ts`, untouched). `state/e2e/cache-card-preview.screen.test.tsx` was renamed to `cache-action-lines.screen.test.tsx`, and `docs/feature-map/` regenerated for it. The regeneration also drops `route:cache`'s couplings into Combat, Cards and Character, which the deleted `CombatCardFace` import was the only cause of.
+
+- **156.1 (TY1a) defaults, taken under the loop.** `docs/design-direction.md` states the spec's six parts, answers the outside reviewer's five tells by name, and grounds the UI in the game's own art: all 15 portraits, all 23 enemy stills, four card tiles, the title plate, two map plates, two arenas and 16 kit pieces were looked at, and their colours sampled from the pixels (hexes in the doc, each tied to its file). T asked for this (2026-11-06): "I want to lean into the art/style of our portraits and enemies". The finding that leads: no piece of the game's art sits on a warm brown-black; the portraits, enemies and cards stand on pure black, the Doré plates are neutral grey, the maps and vellum are a warm page. The doc gives the colour ballot (156.6) five starting palettes drawn from the art (Vestment, Rubric, Verdigris, Choir, Plate) with WCAG contrast, plus "now". "One hue per screen, from the subject" (the fight takes the foe's hue) is offered as a variant for 156.6 to test, not built. `AGENTS.md`'s reading order names the doc for visual design and UI work. No images committed.
+
+- **154.2 (UK2b) defaults, taken under the loop.** `looks.ts` gains N-01 (save slot rows, vellum), N-02 (BEGIN, vellum), N-03 (close, normal), N-04 (portrait and relic cards, brass), N-05 (HEART / BODY / MIND tiles, vellum), N-06 (CONFIRM, vellum), N-07 (roster grid, normal) and G-01 (death-return and game-over buttons, vellum). Each screen gates its kit pieces on `lookOf(place) !== 'normal'`, so a one-line table edit restores today's code. Every piece used (`quest-row-vellum`, `action-button-vellum`, `modal-panel-dark`, `vellum-chip`) already has a `SLICED` entry, so boxes whose width varies are nine-sliced. The brass cards are drawn at scale 0.2 and the slot row at 0.3 so the corners leave room on a phone. `KitSurface` gained an `accessibilityLabel` prop for the slot row.
+
+- **155.1 (DR1a) defaults, taken under the loop.** `getCardArt` was renamed `cardArtFor` (spec name; the one reader in `CombatBoard` follows, one line). `DeckCardVM` gains `art` and `lines` (`DeckLineVM { label, runs: DeckRunVM[] }`; `DeckRunVM` is text-only until 155.4 adds the keyword run). `DeckOpenCard` is a fixed 508 pt block (340 art, 168 lines box that scrolls inside itself), so the tab row 155.3 adds sits at one place. The grouped rows stay below as the interim deck: tapping one opens that card above. `DeckCardDetailOverlay` is no longer mounted by the screen but its file and test remain until 155.2 deletes them with the rest.
+
+- **155.2 (DR1b) defaults, taken under the loop.** `DeckCardTile` is a square art thumbnail (painting, name over a scrim, stance-colour mark top-left, copies badge top-right when more than one, opacity 0.45 when not the open card). The grid is four to a row at a 6 pt gap, the side measured from the grid's own layout. The colour mark is the card's stance colour. The per-type groups stay as separate grids until 155.3 filters by tab. `DeckCardDetailOverlay` and its test are deleted; the spec and old plan notes still name it as history. `RarityMark` is no longer drawn by the deck (the tile's a11y label still names the rarity).
+
+- **155.3 (DR1c) defaults, taken under the loop.** `DeckTypeTabs` is a fixed 40 pt row of flex-equal boxed tabs from palette tokens (divider border, sulfur when selected), labels from the group label, role `tab` with `selected` state. The screen holds the active type (first group when unset or when the type is gone) and renders only that grid, so one `onLayout` sets the tile width. The layout pin asserts the open block's fixed height plus margin is the same across two different open cards (jest has no layout engine, so it pins the style that decides the tab row's offset). No `verify:visual` deck route exists.
+
+- **159.2 (TU1b) defaults, taken under the pilot.** `TYPE_ROLES.cardName` is Fondamento (13/16, unchanged size). The hand/Spoils/detail face (`CombatCardFace` in `CombatBoard.tsx`) reads the role, prints the name in its own case (the `toUpperCase()` is gone) and wraps to two lines (was one). The longest Act 1 to Act 3 library name is "Stir the Thundersnow" / "Call Lightning Twice" / "Call Back a Kindness" (20 characters, 122 pt at 13 pt); the hand's 95 pt name column fits every name in at most two lines (measured off the Fondamento font file). Faces under `NARROW_FACE_W` (the 80 pt vellum Spoils tile, the 100 pt plain tile) drop the rarity spacer and trim the band padding to 3 pt and set the name at 10.5 pt in a 71 pt column, which also holds every library name in two lines with whole words (11 pt would leave 2 pt of slack on "Thundersnow"). The Deck thumbnail name moved off `FONTS.serif` onto the role (11/13). `DeckOpenCard`: the 96 pt `nameScrim` is gone, the name carries a soft text shadow instead. `deck.engine`: the open card's `lines` are the two play lines only (`outcomeLine` stays on the VM); each line's first run is a new `{ kind: 'label' }` run ("◇ No die", "◆ +Die") then " · " then the effect, so label and effect share one Text. `capitaliseKeywords` prints a registry keyword in capitals in the free line (the engine's free line is lower case) so `runsFor` presses it exactly as in the paid line, and the keyword run is drawn in registry Title case ("Vulnerable"). `FREE_LINE_LABEL` / `PAID_LINE_LABEL` changed spelling to "◇ No die" / "◆ +Die" (the combat detail keeps "NO DIE").
+
+- **159.3 (TU1c) defaults, taken under the pilot.** The black band is now an absolute view hung from the top of the status card's holder, its height half the card's measured height (`onLayout`); the map (`MapCanvas`) fills the whole stage behind the card and the foot, so the toggle off differs only by the missing band (the old `wilds-floating-top` id is now `wilds-top-card`, present either way). The quest tracker and the node panel sit in `wilds-foot`, absolute at the stage's bottom with no fill. The token is 82 (66 x 1.25). The tab dock is 76 pt plus the bottom inset (read from `SafeAreaInsetsContext`, 0 with no provider); the art is pinned to the top 76 pt at scale 1 (was 0.8 in a 60 pt bar), so the inset below stays empty; the end padding grew from 54 to 67. The bar is not absolute, so every tab screen already ends above it and no screen's bottom padding changed. The white strip T saw could not be reproduced here (no device); the bar sets `backgroundColor: 'transparent'`, no border, no elevation and no shadow.
+
+- **158.1 (VR1a) defaults, taken under the loop.** Spec 158's open questions took their defaults: the board's own line is 0.1% (`maxDiffRatio`, global stays 0.5%); no second board state (the opening board renders every place); the same lowest-level foe as the reveal route; no extra node routes. `enterLiveFight` has `intoBoard` (default off) and waits for `combat-board`, the dice layer to detach, finished animations and `waitForReady`.
+- **The places and their testIDs.** S-03 `combat-intent` (the foe here telegraphs, so it draws the disc, `combat-intent-disc`, not `combat-intent-ring`; the ring appears only for a non-telegraph foe and is left off the wait list), S-04 `combat-conviction`, S-05 `combat-momentum-v2` (always renders, "no momentum" when empty), S-06 `combat-rail`, S-07 `combat-end-phase`, S-08 `combat-player-medallion`, S-09 `combat-rail-vitae-bar`.
+
+- **159.1 (TU1a) defaults, taken under the loop.** The Spoils panel prints the title, the offers and the buttons only; `SPOILS_SUB` and `ELITE_REWARD_SUB` are deleted. The elite UPGRADE INSTEAD button keeps its own note (T struck only the TAKE NOTHING and TAKE CARD notes). `metaLine` left the view-model, the pane and its test; `phaseBadge`, `roundLabel` and `turnLabel` stay (the board keys a pending-die reset on `turnLabel`). Dock: END 72 x 48 (a 44 pt target either way), the portrait gets a 6 pt left inset (`DOCK_AVATAR_INSET`) and its rim is drawn at r 43.5 so the stroke fits the box; VITAE reads 16 pt, the pile counts 13 pt, both in parchment. The seam fog is `SeamFog.tsx`: an `AXM.bg` gradient (clear at the top, opaque at the plate's foot), `pointerEvents="none"`, laid between the pane and the interactive column so the hand and dice sit over it. Its top is the foe box's bottom edge: the scene band (`SCENE_BAND_PCT` 62) and the gap under the foe (`FIGURE_BOTTOM_PCT` 9) are now shared constants the pane reads, so the foe's lowest drawn pixel (the figure is bottom-aligned in its box, for every foe) is above the fog's top by construction.
+- **Card-face extra scope (from PR 1458's review).** The name band reserves the free-pill room only when the face shows a pill (`nameBandHeight(large, narrow, hasPill)`); a pill-less 80 x 118 Spoils tile now has 45 pt of art (33 with a pill). `NAME_LINE_H` and `NAME_PAD_V` are gone: `PLATE_NAME` and `PLATE_NAME_PAD_V` feed both the `plateName*` styles and the band height. The glyph-mode test budgets from `nameBandHeight(true, false, true)` (68), not a literal 52.
+
+- **159.4 (TU1d) defaults.** The plaque row used to be pulled 52 up under the portrait with an unsized wrapper per tile, and the nine-sliced `stat-tile` art keeps about 47 pt of frame on each side at its 0.6 scale, so the label and number landed on the frame. The row now spans the sheet's width below the portrait row (the negative margin is gone) as three equal plaques (`components/self/statTileLayout.ts`), the art scales with the plaque (about 0.33 at 390) and the content pads past the art's kept edge. Labels stay 13 pt, numbers 32 pt. The DEV TOOLS row is `<DevToolsLink />` after the body in `SettingsBody`, so both the tab and the `/settings` route carry it. Seven scripts now boot `/settings` (not `/character`) before the dev link; docs that named the SELF tab's link were updated.
+
+- **159.5 (TU1e) defaults, taken under the pilot.** Card names are one line on every face (T, 2026-11-08, overriding the spec's two-line Design). The font steps down in half-point steps from the nominal size (13 hand, 20 large, 10.5 Spoils) to a floor of 10, computed from Fondamento advance widths in `card-name-fit.ts` so web and native agree. The longest Act 1 name ("Stir the Thundersnow") gets 10 pt on the 95 pt hand column and about 7.5 pt on the 71 pt Spoils column; the Spoils floor is 7 because that name cannot hold one line at 10 in an 80 pt tile. `compactFree` drops the leading "+" and keeps a "-". The face's frame, name band and ledger are `HUE.black` (`CARD_FACE_BLACK`), and a 12 pt gradient at the art's top and bottom edge blends into it. The Deck's keyword runs draw `run.word` (capitals).
+
+- **159.6 (TU1f) defaults, taken under the loop.** A15: the Embark block is unmounted once its fade-out ends (the smallest fix the spec named), so no layer of it can sit over LOAD GAME; checked in a browser on all four menu buttons, with and without a save, with motion on and off. A16: the foe name steps its font down from 18 to a floor of 11 so its right edge stops short of the shield, kept on one line; the name row keeps one fixed line height (24) so the VITAE bar and shield stay where they were (browser: bar top 46, shield top 22, before and after). The longest names measured in the web export at 18 points are Smokehouse Gutter (214.7 wide), The Death Beholder (213.6) and The Tithe-Collector (212.9); at 390 they draw at 11.5 and at 360 at 11. A17: the relic name steps down until its longest word fits the plate ("Suppliant's Ring" draws at 15.5 at 390 and 13.5 at 360), so it breaks only between words. A18: Self's name wraps between words and steps down only until its longest word fits ("The Chosen" is 22 at 390 and 430, 18.5 at 360, on two lines where it cannot share one). New shared pieces: `components/FitText.tsx` and `lib/text-fit.ts`.
+- **The `combat-board` baseline is not re-stamped by hand.** A local capture drifts 0.9% from the baseline on text the change did not touch (the renderer of record is CI's Linux Chromium), so the PR leaves the PNG to `_visual-restamp.yml`.
+- **Trap met: a web `onLayout` read in the fallback face stays narrow.** The first layout of a hidden measuring twin landed before the game's font did, and react-native-web raised no second event, so the fit saw a 70-wide word that is 100 wide. `FitText` re-keys the twin on `document.fonts` loads and on the room's width. Pin fits against widths read from a render after the font is in, never from a first layout.
+
+- **99.9** The guard is `axiomancer-mobile/components/hazard/__tests__/StakesCard.vm-drawn.test.ts`: every `HazardStakesVM` field must be listed as drawn or rules-only, and `StakesCard.tsx` must read exactly the drawn ones. The footgun line moves from Open to Guarded.
+
+- **135.3** Defaults taken: a persona withdraws once per node (fledHere is 0), so a hurt player cannot pace between a node and a rest forever; cautious avoids an elite only while other unfinished work is one road away; at an elite the personas take the upgrade over a card; explorer and rusher buy and remove nothing at a village.
+
+- **123.2 (PF2a) defaults, taken under the loop.** `rasterLayer.ts` exports `RASTER_LAYER` (`renderToHardwareTextureAndroid` and `shouldRasterizeIOS`), spread on a wrapper `View` around each static SVG layer that exists today: the enemy HP crest shield and ground shadow (`CombatCombatantPane`), the fan shelf glow (`CombatBoard`), the card-detail halo (`CombatEncounterPanel`) and the seam fog (`SeamFog`, the scrim now). On `CombatDie` the props sit on its existing root `View`, which wraps the whole die. The spec's Scope lists a top scrim, floor glow, bottom scrim, figure plate and End-turn pulse glow that are no longer SVG in the code (checked 2026-11-09), so nothing was wrapped for them. The player avatar ring and the card-face art fades were left uncached (tiny; one per face). A1 is closed by `rasterLayer.test.tsx` plus the unchanged board snapshots. A2 and A3 stay with T (123.1).
+
+Defaults taken: the helper is `guardWhenHit` in `run-policy.fight.ts`; the personas fight with `PERSONA_FIGHT` (the player witness plus the helper), so `PLAYER_WITNESS` and `combat.sim-policies.ts` stay unchanged and the Wanderer keeps the plain witness.
+
+- **125.9 (LG1i) defaults, taken under the loop.** The flow opens the fight through SETTINGS, DEV TOOLS and the standard-foe trigger, as the web combat journey does, rather than through NEW GAME and a walk on the map; a preview build always has dev tools on. One combat round is one END pressed and resolved, so the flow plays no card and needs no drag. Maestro 2.12.1 is installed from its release zip, and the emulator is API 34 `google_apis` x86_64. The fresh-build path uses `eas-cli@latest` as `preview-build` does, and both paths resolve the APK through the Expo GraphQL API. The workflow and flow are pinned by `scripts/android-smoke.test.mjs` (in the root `npm test`), which also parses both as YAML. No test ids were added: every selector already existed in the 2026-11-08 build.
+- **Record run.** https://github.com/no-trbl-2-u/Miserere-mei-deus/actions/runs/42576780357, green on build `eac5d654-36ec-4ccc-a8e8-14603dfea41a`, recorded in `docs/reports/android-smoke.md`. KVM works on `ubuntu-latest`, so the `adb` variant is not needed.
+
+Defaults taken (T's calls #1 to #5 not yet answered): Brim Over counts every VITAE heal (HEAL, RADIANCE, signature heals, a LEECH triggered on your turn) and lets go when the foe's turn begins; Absolution counts player.effects debuffs plus BRINE, TANGLE, UNDERTOW, LEECH on you; both relics +5 Mind; both draw the Suppliant's Ring sprite with their own labels; Purifying Light unchanged.
+
+- **156.3 (TY1c) defaults, taken under the pilot.** Every `fontFamily` under `app/` and `components/` reads `TYPE_ROLES.<job>.fontFamily`; a component keeps its own size and line height, so no layout moved (taking the role's size too would have resized every screen). `theme/__tests__/type-roles-only.test.ts` fails a direct `FONTS.`, `TYPE.`, `getTypeWithFallbacks` or a string `fontFamily` there. The job was read from each style's name: figures go to `count` (Grenze) or, at 20 pt and over, `bigNumber` (Spectral); small labels, eyebrows and captions to `eyebrow` (Marcellus SC); in-panel headings to `sectionHead` (MedievalSharp); buttons, chips, tabs and badges to `button` and `chip`; screen titles and names to `title`; map names to `mapName`; foe names to `foeName`; sentences and hints that were tracked capitals or monospace to `rules` (Rosarivo); card text to `cardRules`; italic voice to `narration` or, for a speaker's line, `spoken` (Eagle Lake); quest, chronicle and log lines to `entry` (Fondamento); the dev screens' monospace to `count`. Tracking of 0.5 and over in a moved style became the role's (0 to 0.3), since none of T's faces is condensed capitals.
+- **Width-fit sites keep their face and tracking.** The hazard card, the route strip and the paid line's capitals and serif runs are sized from per-face width estimates (the font-width guard), so they took the role on the face they already had (`chip`, `title`, `cardRules`, `narration`, `count`) and kept their authored tracking. The guard's sites now name a role, not a `FONTS` slot. `no-gothic-figures.test.ts` now requires a figure-named style to use `count` or `bigNumber`.
+- **`FONTS` and `TYPE` stay exported** for engine code and tests, so a sibling branch that still adds a direct face fails the lint test with a clear line rather than the typecheck. The vendored Bebas Neue, IM Fell English (both) and JetBrains Mono files leave `assets/fonts/` with their licences; Pirata One stays, as the source `scripts/build-title-assets.mjs` draws the splash wordmark from. Every `@expo-google-fonts` package is used by a role (a test now fails a loaded face no role names).
+
+- **135.8 (SM2i) defaults.** `RunPolicy.visitAnvil` is asked before the village's other steps; the lane bots and personas share `greedyAnvil` (budget is the purse less the bed's price under half VITAE, one card upgrade first, then the favoured die honed and tempered until the anvil refuses). Personas favour their highest stat's die; lane bots their lane's stat. The Wanderer's `visitAnvil` and `visitVillage` draw from the engine's seeded stream (`ctx.rng`), replacing its bed rule. Per colour the driver hones, then tempers, until a refusal; swaps are not used. A zero budget skips the anvil. Nightly persona numbers move because the personas now spend their shillings at the anvil.
+
+- **135.9 (SM2j) defaults.** `--shillings` takes any positive number and rounds each rise in the purse (a spend is left alone). `--boss-level` re-registers the start map's boss pool for the run and puts it back after, since the pool lookup itself is private to its module and cannot be wrapped. `--no-guard` subtracts the guard band from each ranking, so only guard cards in a hit turn move. `--no-relic-stats` without a `--start-relic` is refused. `--post` with any tuning flag, or with a policy list, exits non-zero before a run is played.
+
+- **135.10 (SM2k) defaults.** A boss fight is one with no way out (the fight seam's `isBoss`); `bossDamagePct` is the share of its VITAE gone when the run's last such fight ended, to one decimal, null if never met and left out of the average. `--json` now prints `{ runs, table }` instead of the bare runs array. A stuck run counts as not cleared and ends where it stuck in the table. The table also prints with `--post`.
+
+- **139.1 (EQ4a) defaults.** The shipped `BLACKSMITH_WITNESS_VARIANTS` is `[]`; the village anvil and the debug trigger still pass it, and the Blacksmith screen already hides its swap section when `vm.swaps` is empty. The swap-path tests use a local fixture variant (heart, 1 BOON / 3 MANA). The legacy-save test (A2) puts the old `specialConviction: 3` key on the body rail (the test card is body-coloured) and loads it through `migrate`; a special still pays `SPECIAL_CONVICTION_DEFAULT` from the worn grey sword. `docs/keyword-atlas.md` and `docs/combat.md` already say the equipped gear sets the amount, so they are unchanged.
+
+- **156.6 (TY1f) defaults, taken under the loop.** Five palettes plus "now": Night of the Hours (Limbourg), Apocalypse Woodcut (Durer), Scrovegni Green Earth (Giotto), Isenheim Night (Grunewald), Purple Vellum, Silver Ink (Rossano Gospels). All dark-ground: the world plates are graded toward the void and a light ground would fail the art and the overlay text. The ThemeSpecs live in `plan/ballots/colours.md` only; no theme was added to `theme/palette.ts`, so Settings and the default are unchanged. The shots came from a throwaway local patch of `THEME_SPECS` with `__AXM_THEME__` set per context; the patch was reverted before the commit. The kit pieces are art and stay as drawn in every shot; each palette's Brass line says its treatment, and P-02 takes the T pick on it. 156.7 reads the verdict, pastes the winner into `THEME_SPECS` from `colours.md` and tightens the accent.
+
+- **152.4 (UK1d) defaults, taken under the loop.** `CombatSummaryModal` (P-01, P-02) and `CombatRewardsOverlay` (P-03, P-04) gate each vellum style on `lookOf('<place>') === 'vellum'`, so a one-line table edit restores today's code. The inks are `HUE` constants read through `spoils-ink.ts`: the body ink, oxblood for what was gold or amber, and two new outcome inks, `vellumVictory` and `vellumMercy`, darkened from `boonGreen` and `tickPurple`. `spoils-ink.test.ts` measures each ink against `vellumShadow`, the darkest parchment tone, a pure function over constants. The vellum stylesheet raises the small faces (row, totals, sub-line, rarity word and button note) by one to two points; none is smaller than today's. The rarity word on a tile is inked in the body ink, since the frame still carries the rarity hue.
+- **Left on today's code.** The upgrade sheet (`CardUpgradePicker`, shared and dark) and the tap-to-inspect preview panel are not in the Spoils' two places, so they keep the dark panel; the offer overlay's backdrop padding drops from 12 to 2 on vellum, and the vellum panel pads 40pt a side (the art's 42pt ornament band) with the offer faces narrowed to 80pt (90pt tiles, 270pt in all) so three clear the border at 360 (`VELLUM_*` in `spoils-ink.ts`, pinned in `spoils-ink.test.ts`). UPGRADE INSTEAD, an elite-only button on the same panel, wears the vellum plate with the other two.
+- **`hue.ts` and the spec's oxblood.** `vellumOxblood` is `#6e1a10`, as in 152.2's branch, not the spec's `#7a1f14`, which measures 4.35:1 on the darkest parchment. The spec's Design paragraph still names `#7a1f14` and needs one amendment.
+
+- **153.4 (UX1d) defaults, taken under the loop.** The app never printed "A FOE RISES" itself (that was the kit mixer's mock); the reveal's kicker line was the eyebrow above the portrait ("⚔ A FOE BARS THE WAY", and its elite and boss forms). All three tiers lose it: `RevealFrameVM.eyebrow` and the three `REVEAL_EYEBROW_*` copies are deleted, and the tier still reads off the portrait's frame and the boss's held title card. With the marks gone, the dock's `ledger` gloss term (`BOARD_GLOSSARY.ledger`, `BoardGlossLive.ledger`) and `ledgerA11y` had no reader and went too. `LedgerMark` itself stays in `components/hazard/glyphs.tsx`: the hazard board, its overlays and the puzzle outcome panel still draw it. `DOCK_LEDGER_MARK` is deleted. `CombatViewModel.ledger` stays (presenter data, also compared by the paid-column test). The new geometry: END 88 x 56 (was 116 x 56), the dock row 66 (was END's 56), so the dock's minimum at a 34pt inset is 116 (was 106); the cells centre in the taller row and keep their order. 66 is the most the row can grow while a five-rune signature column still fits above the tray at 375x667 (the sig-column pins); the tray top at 812 moves from 453 to 443.
+
+- **154.6 (UK2f) defaults, taken under the loop.** `QuestStepVM` lost its `rewards` lines, and `QUEST_REWARDS_HEAD` and `questProgressLine` were deleted, so nothing on the panel can name the pay again by accident. The objective counter now reads `questCounterText`, so it shows the short "2/3" form and is empty for a single-step objective; the screen skips the counter when it is empty. The rewards themselves are unchanged and still paid on turn-in (the presenter test reads them from the step). The PAID ledger shown after a turn-in is untouched. `questRewardLine` stays exported for its own test and has no screen reader now.
+
+- **155.4 (DR1d) defaults, taken under the loop.** `DeckRunVM` gains `{ kind: 'keyword'; word; keyword; gloss; minor }`; `runsFor` in `deck.engine.ts` splits each line on UPPERCASE words `keywordsInText` finds, the card's own `keywords[]` entry first (keeping `minor`), then `keywordGloss`. `TooltipKind` gains `card-keyword` (id is the registry name, resolved by `keywordGloss`). `show()` takes `pinned`, which skips the 6 s timer; a hold on a word whose timed tooltip is already up pins it instead of closing it. `TooltipTarget` takes `pinOnLongPress`. The keyword is a nested Text with onPress and onLongPress (accessibilityRole link), and its gloss is anchored to the line block, since a nested Text cannot be measured on native. The tooltip body is the registry gloss; the card-own `minor` note shows in the a11y hint and in the dimmer ink, not in the tooltip. The Deck screen already drew no `CardKeywordLedger` after 155.1; a test now pins it.
+
+- **157.2 (EN3b) defaults, taken under the loop.** The Design table was built unchanged (T's Q2 answer): 14 normal nodes, the `bw-w5` pair is Wreckmaster or Tide-Gate, the sea keep boss is `saint-beneath` at `BW_DOOR_LEVEL` 1 (Q5: live VITAE stays 129, no number moved). `ACT1_POOL` is the six normals on all seven maps. Float-Eye, Green Jelly and Death Beholder stay staged by the later Act 1 maps' tables, so `roster-health` pins seven orphans (Gallows Crow, Crane-Hook, Lamprey-Knot, Curfew-Ringer, Wreck-Picker, Smokehouse Gutter, Toll-Keeper), not ten. The Toll-Keeper's toll and DANGER walk was kept as its own test off the node tables. Reports `chapter1-enemies.md` (200 runs, seed 1) and `arena-separation.md` regenerated at de0628add. `DebugTriggerEncounter`'s COMBAT button now stages the lowest of the pool (Quay-Crab, level 3, was Float-Eye level 1); its test derives the level from the pool.
+
+- **157.2 review park.** `lane-pacing.cli.ts` measures the pre-recast trio (Float-Eye, Green Jelly, Death Beholder) at three player levels; its L1 Breakwater row no longer describes the live Breakwater. Its header now says so. Whether to recalibrate it now or in T's Breakwater re-tune (Nov 17) is T's call.
+
+- **162.6 (MV1f) defaults.** `BW_DOOR_LEVEL` is 8. The door fight now pays level-8 XP, so a full clear meets the later doors at levels 19, 20 and 22 (was 15, 17 and 20) and ends at 23 (was 21); `act1-progression.test` and `combat.measured-truth.test` pin the new levels. `act1-progression.test` staged the Death Beholder at every door, bw-k2 included; at level 8 that placeholder is unwinnable, so the test now stages the door's own boss (the Saint on `bw-`, the Beholder elsewhere), as the CLI already did. Win rates and arrival level are in the PR body; nothing was retuned.
+
+Defaults taken: both the legend and the gesture line leave the map frame (T's answer to confirm #1); RECENTRE stays bottom-right inside the frame. The viewport now tracks every layout, and the re-frame closures take the pane as an argument so a relayout never frames against a stale pane. No WILDS panned-foot verify:visual baseline was added: the harness has no map route (its exploration shot is the arrival cutscene) and the local renderer drifts every baseline.
+
+- 112.2 was built inline by its pilot worker (no Agent tool in that harness). Defaults it took under the pilot:
+  - The map ink is drawn by a root host (`MapInkHost`, beside `ToastHost`), not inside the exploration screen, so it covers the tab bar too; the screen only starts it.
+  - The fight route reads a one-shot handoff (`isMapInkHandoff`) in its options to open with `animation: 'none'`; the fight panel lifts the map ink on mount, and a covered spread clears itself after 2.5 s if no fight screen comes.
+  - The curtain recedes downward with a feathered lip and a thin bone sheen on its edge (ink colour unchanged, decision 10); hold trimmed 250 to 200 ms so confirm-to-settled stays near two seconds.
+  - With no host mounted (a test rendering the screen alone) a fight walk resolves on confirm, as before.
+
+Defaults taken: rules only, no per-keyword list (open question 1's default); the button sits in its own RULES section above FEEDBACK, with a short brass divider, so the divider count in the Settings test rose by one.
+
+- **99.6 defaults.** The guard reads advance widths from the shipped `@expo-google-fonts` TTFs and compares each estimate with the mean advance of its glyph class. It found five sites still short of the faces they now use (Uncial Antiqua capitals run about 0.78 em against 0.40 and 0.43; Rosarivo lowercase 0.53 against 0.41; Rosarivo space 0.31 against 0.24), parked on the test's STALE list rather than changed, since remeasuring moves layout and needs a screenshot. The list only shrinks: the test fails once a listed site covers its face. `tabs.engine.ts` no longer holds an estimate. Remeasuring the five sites is a follow-up for a plot.
+
+- **163.1 (TK1a), built inline under the pilot (no Agent tool in the worker's harness).** `isAllowed(request, env, route)` in `backend/src/auth.ts`: the owner token opens everything; `PUZZLE_TESTER_TOKEN` opens only a POST to a route with `tester: true` (the five `ROUTES` entries the app posts to, and `PLAY_RUN_END_ROUTE`). Reports (`REPORTS_ROUTE`) and the ballot route stay owner-only. Both comparisons use the existing constant-time `isAuthorized`; an empty or unset tester secret opens nothing.
+- **Defaults taken under the loop.** `ROUTES`, `PLAY_RUN_END_ROUTE` and `REPORTS_ROUTE` are exported from `backend/src/index.ts` so `backend/test/tester-token.test.ts` walks them; the test's own list of the six app paths is written out by hand, so `tester: true` on any other route turns it red (shown with the ballot route: 2 tests red). The deploy's tester step always runs and skips in the shell (`exit 0`) when the repo secret is empty, since a step `if:` cannot read a secret; `scripts/backend-deploy.test.mjs` pins it. 163.2 (the rotation) sets the repo secret, after which the next deploy sets the Worker secret.
+
+Defaults taken: `preview-build`'s puzzle API step also ran only for non-production profiles; its `if` is now `!= 'beta'` so a production dispatch bakes the same values as preview (A8). With `platform: all` that also bakes the tester token into the iOS production build.
+
+T's read of the human-versus-sim comparison (113's A17) stays unchecked: spec 166 took it as 166.2 (A3), attended and Held, so T can take it in any session. This close retires spec 113, which keeps its acceptance line in git. Its lasting rules are pinned by backend/test/play-log-source.test.ts (the human, sim and harness stamps) and the preview profile in axiomancer-mobile/eas.json; its Follow-ups section goes to plan/CANDIDATES.md at settle.
+
+T confirmed the Merciful trial-set check (A12) on the APK on 2026-11-09: his word in the session, no replay and no screenshot (spec 166 Decisions). Spec 115 had no other chunk and no open acceptance, so this close retires it. Its lasting rules are pinned by merciful.engine.test.ts and merciful-quest-relics.engine.test.ts (the lane's rules, the two quest relics and their no-mercy caveat); its Follow-ups section goes to plan/CANDIDATES.md at settle.
+
+T confirmed the Defender trial-set check (A11) on the APK on 2026-11-09: his word in the session, no replay and no screenshot (spec 166 Decisions). Spec 117 had no other chunk and no open acceptance, so this close retires it. Its lasting rules are pinned by defender.engine.test.ts and defender-verbs.engine.test.ts (THORNS, REFLECT and the discard cost); its Follow-ups section goes to plan/CANDIDATES.md at settle.
+
+T confirmed the Elementalist trial-set check (A8) on the APK on 2026-11-09: his word in the session, no replay and no screenshot (spec 166 Decisions). Spec 118 had no other chunk and no open acceptance, so this close retires it. Its lasting rules are pinned by elementalist.engine.test.ts and weather.engine.test.ts (the weather rules); its Follow-ups section goes to plan/CANDIDATES.md at settle.
+
+T's watched run of the Android smoke test (125's A8) stays unchecked: spec 166 took it as 166.4 (A5), attended and Held, so T can take it in any session. This close retires spec 125, which keeps its acceptance line in git. Its lasting rules are pinned by scripts/android-smoke.test.mjs and recorded in docs/reports/android-smoke.md (the workflow, which stays attended); its Follow-ups section goes to plan/CANDIDATES.md at settle.
+
+T's proof of the vault's conflict test (126's A11) stays unchecked: spec 166 took it as 166.5 (A6), attended and Held, so T can take it in any session. This close retires spec 126, which keeps its acceptance line in git. Its lasting rules are in docs/vault.md (the vault is a separate repo, its working copy ignored inside Miserere); its Follow-ups section goes to plan/CANDIDATES.md at settle.
+
+T's check of the play log rows (128's A11) stays unchecked: spec 166 took it as 166.3 (A4), attended and Held, so T can take it in any session. This close retires spec 128, which keeps its acceptance line in git. Its lasting rules are pinned by backend/test/play-log.test.ts (caps, whitelist, 413 on a big fight) and axiomancer-mobile/lib/__tests__/playLog.test.ts (the switch and the stamps); its Follow-ups section goes to plan/CANDIDATES.md at settle.
+
+T's look at the feature map (130's A10) stays unchecked: spec 166 took it as 166.6 (A7), attended and Held, so T can take it in any session. This close retires spec 130, which keeps its acceptance line in git. Its lasting rules are pinned by scripts/feature-map.test.mjs (the generated notes and canvases); its Follow-ups section goes to plan/CANDIDATES.md at settle.
+
+Wrote the eight last-chunk closes (115.5, 117.6, 118.4 confirmed by T on the APK on 2026-11-09; 113.9, 125.8, 126.4, 128.7 and 130.4 moved to 166.2, 166.4, 166.5, 166.3 and 166.6), each with an `absorb:` naming the tests or files that pin the spec's rules. `plan/deadlines.md`: the Dec 23 Item's Rows and the W5 line name CK1d in place of LG1h; the Unscheduled lines for the seven closed aliases (and the shipped SR1a) are gone, and CK1d's own line goes because the Item now names it.
+
+Defaults taken: no `## Decisions` entries on the eight closes, because each spec's rules already sit in a named test or file; the Held lines for the eight chunks leave with their specs (settle's retire step drops a retired spec's lane lines).
+
+The Rules Glossary now reads `allRegistryKeywords()` (42 entries at 360 wide,
+scrolling to the last), so a keyword added to the registry appears with no
+edit in `settings.engine.ts`. `RULES_GLOSSARY_KEYWORDS` is gone. The sheet
+already scrolled; `RulesGlossarySheet.tsx` is unchanged.
+
+Defaults taken: sort by upper-cased term with a plain code-unit comparison (not
+`localeCompare`), so the order is the same on every device.
+
+`npm run sim:report -- --build <sha>` reads `run-summary`, `run-ends`, `run-pacing`
+and `coverage` (source `sim`, that build) from the Worker plus `chapter1Content()`,
+writes `docs/reports/sim/latest.md` (stamp, then run health, pacing, how hard
+Chapter 1 is, coverage, since the last report; no cards) and appends one
+`history.jsonl` line. Everything is computed before the first write, so a refused
+read, a content failure or a missing URL or token exits non-zero and writes nothing.
+The `report` job in `sim-runs.yml` (`needs: sim`, `if: always()`, the schedule and a
+dispatch at `main`) runs it at the batch's sha and commits through `measured-truth`'s
+push path. Pinned by `scripts/sim-report.test.mjs` over a mocked Worker.
+
+The live proof (a dispatched `sim-runs` at `main` committing the report) is T's, after
+merge: `gh workflow run sim-runs.yml --ref main`.
+
+Defaults taken:
+
+- The batch's breaks reach the report job as an `sim-breaks` artifact (3 days) from the
+  sim job; a missing artifact is a night with no breaks listed.
+- A break's issue cell reads new (created that day), already open, reopened (the
+  issue's `state_reason`) or closed; a failed issue lookup drops the links and keeps
+  the report.
+- A region's level and VITAE are the player after resolving its last node on average
+  (the node with the highest nodes-resolved-before); its nodes resolved, rests and
+  withdrawals are per run.
+- A persona's `breaks` count is every break line of the night, the list is one row per key.
+- The report lists every sim policy in the build's `run-summary`, the four personas first.
+
+- A build posts when the puzzle API URL and token are baked in; the dev menu's play-log switch applies only where DEV TOOLS are on.
+- `preview-build` bakes the production values for `platform: android` only and refuses `all` with `production` before the verify gate.
+- Defaults taken: no consent screen (T, 2026-11-09); dev-tools.md edited only on the posting lines and the lines on which profiles the workflow skips.
+
+`EquipmentDetailModal` skips the flavor line when the view-model carries an effect block; a relic or effectless gear keeps
+it. `flavor` stays the item description in the view-model, because the item-reward screen prints only `flavor` (it has
+no effect block) and would otherwise show a found weapon with no text at all. Presenter, modal and item-reward screen
+tests pin the weapon, armor, relic and effectless cases. Before and after shots at 360 wide were taken from the web export and sent to T in
+session (the proxy refuses uploads).
+
+- Defaults taken: the settled view retires the spec an absorbing close empties (A5), `plan-check` skips a spec the view retired; the hold hint names `absorb:` only for a close without one; `followUpsRow` shifts every `#` line (fenced too) and indents a body line shaped like a row field.
+- Found on the dry run: `followUps` took a spec title that says "Follow-ups" (this spec's own) as a section and would have carried the whole spec to CANDIDATES; level-1 headings are skipped now, with a test.
+- Also paid (#1562): the run-log test with dev tools off and the URL and token baked in; `HazardPuzzlePost` now shows the poster still has its config with dev tools off; stale comments and docs (`dev-tools.md`, `DebugPlayLogSwitch.tsx`, `usePostEndedPuzzleAttempts.ts`, `puzzleAttempts.ts`).
+- Also paid (#1561): the `sim-runs.yml` report job also needs `github.ref_name == 'main'`; `sim-report.test.mjs` pins the whole `if:`, the sha output, the `sim-breaks` artifact on both ends and the `resolve_report` handler, and a closed-issue break link.
+- Left as notes, not fixed (design calls): the nexus-loop concurrency group the report job joins, and any dispatch counting as a night.
+
+Built inline (the run's worker is the builder). Defaults: cut-outs resized to
+640 px longest edge and WebP q44 (alpha q80) per the ingest recipe; table is
+`assets/images/keepers/index.ts` (`KEEPER_PORTRAITS`, `keeperPortrait(role)`).
+
+Built inline (the run's worker is the builder). The hub is `app/village/index.tsx`;
+the counters are `/village/rest` and `/village/shop` (`app/village/rest.tsx`,
+`shop.tsx`) on a shared keeper frame, `components/village/VillageCounterFrame.tsx`.
+Defaults: the paid rest is a keeper screen, not the campfire (the spec's A5 as T
+confirmed it, over the brief's older wording); the host speaks the village's own
+description when the event carries one, else a `[content]` placeholder; the
+merchants' voices sit under the hub's counters; the BLACKSMITH button keeps
+testID `village-anvil` and no price on its plate (the price is read aloud);
+the reusable brass action is `components/experience/BrassButton.tsx` on the new
+look-table place V-01. 168.4 redraws `app/village/shop.tsx` in place.
+
+- Defaults taken: the forge's intro phase is stepped past in the store (`beginBlacksmithAction` calls the engine's `beginBlacksmith`), so the engine and its tests are unchanged; the smith's line is a `[content]` placeholder in `blacksmith.copy.ts`; a fourth WILD tab keeps the wild die reachable; the brass plate is a local `components/blacksmith/BrassPlate.tsx` (a later cleanup can merge it with the village hub's plate); `blacksmith-intro` is gone from the fixture gallery.
+- The net draws six faces (one up, three across, two below the middle) as in ballot shot B-02b.
+
+Defaults: the shop row wraps (flexWrap) so five 104 pt cards fit 375 pt until 168.4 replaces the screen. The sim's economy reading at five cards is a follow-up, not part of this chunk.
+
+The lane-line edit this close carried (dropping `needs 168.2` from 168.4's line) is gone: 168.4 has closed, and settle drops its whole lane entry, so the edit had nothing left to match.
+
+- Defaults taken: the carousel is a stage with a pan responder (swipe) and two tappable neighbours (web and accessibility), not a paging ScrollView, so one tree serves web and native and the test renderer can step it by tapping a neighbour; the CARDS / GEAR toggle is one two-half button that flips sides, each side keeps its own position, and it is absent when the village has no gear; REMOVE A CARD moved beside the shopkeeper through a new `keeperExtra` slot on `VillageCounterFrame`; a sold ware reads SOLD on the brass plate, a refused one dims it and names the engine's reason under it.
+- Test ids moved with the redraw: only the card or piece in the middle has `village-card-<id>` / `village-equipment-<id>`; the price now rides the plate's detail line (`-price`), so it reads `6 SHILLINGS` (no `BUY ·`) and SOLD is the plate label.
+- A swipe is not exercised in jest (the renderer sends no touches); the neighbour tap calls the same step.
+
+- Default taken ([T to confirm #1]): every open Item naming a merged `PR #N` fails, whatever its verb.
+- The lint matches `PR #N` and `PRs #N, #M and #K` in the Item text; a bare `#N` names nothing. The merge is found in `git log --format=%s` of `origin/main`, else `HEAD`; this session's checkout is shallow, so the #1409 case was shown with its real merge subject added by hand.
+
+Defaults: the personas play as they do today (open question 1). The arrival and money numbers ride a run ledger file (`sim:run --ledger`, uploaded beside the breaks file) to `sim:report`, not the Worker. The regenerated report's ledger was played at the branch base, whose game code equals the Worker rows' build 2a77e8c8; the report prints both shas. The personas buy no shop card or gear and pay no removal, so those columns read 0.
+
+Defaults: the boss is found from the map's `boss` board kind and its node's own pool (not typed), staged the way the live node stages it (`sourceAtTier` then `scaleEnemyToLevel`), and printed once at its node's level (L8) against the four lanes at player levels 8 and 10. Regenerated at 100 runs, seed 1; a few non-boss cells moved by a tenth of a point from code changes since the last stamp.
+
+Defaults: [T to confirm #1] took the stated default, a shut way keeps the picture and scene line, shows the shut line in the question's place and MOVE disabled above STAY. Look place T-02 now wears the brass plate (T-01 stays normal, id kept). Test ids renamed travel-yes/travel-no to travel-move/travel-stay (act1-walk-e2e updated). The baselines were rendered locally on Linux Chromium; CI re-stamps them.
+
+- Defaults taken: the stand-in images the ballot names (Prophet, Guard A, Sword Master A) live in the Potential Assets store, which the build sandbox does not hold. The lighthouse keeper uses the Hermit (a copy of `keepers/host.webp`, as the spec wants); the other three are copies of the portraits the nodes already named. Recorded in `assets/images/givers/provenance.json`. T swaps each in the one table.
+- `eyebrow` and `questStepEyebrow` stay on the VM until 173.2 stops reading them.
+
+Defaults: the tap starts the fight straight onto the board (T confirmed). RevealGround gained a thin black side fade (8 percent each side) so the ground has no hard left or right edge on a wide window; the fight baseline was re-stamped for it. Elite and boss verify:visual routes enter through new fixtures `wanderer-bw-elite-arrive` (bw-w5) and `wanderer-bw-boss-arrive` (bw-k2).
+
+Left for later: "LEVEL " and " VITAE" are still literals in CombatEncounterPanel (moving them to reveal.copy.ts would make a content PR); buildRevealVM is not memoised.
+
+Defaults: `applyHazardOutcome` returns a `FightPaid` record (`state/presenters/fight-end.engine.ts`) and the panel keeps it in place of `shillingsPaid`; the summary still opens after a win (its removal is FE1b, call #3). The paid-line labels and the "LEVEL n" / "k XP to level n+1" lines print as the settled shot prints them, not as `[content]`. A level reached exactly ends the bar on a fresh, empty step (fillMs 0); XP withheld is one still step. The VM carries no headline: FE1b reads the engine summary's. `combat-round-e2e.mjs` now shoots `<mode>-seed-<n>-victory` when the offer opens.
+
+A1's driven half is not met: `combat-round-e2e.mjs` with `PRESET=l30` (seeds 8 and 16, 40 and 59 rounds) never wins (the Quay-Crab stands at 98/108 at the cap), so no driven victory shot exists; the harness now shoots `<mode>-seed-<n>-victory` when an offer opens, for FE1b or a stronger preset to fill.
+
+- Defaults taken (standing: every open call in spec 176 takes its stated default): #1 house look only, #2 the defeat panel names its cause.
+- `buildCombatSummary` now carries `defeatCause` ('vitae' | 'turn-limit') on a defeat, read from the final player VITAE; the two lines are `[content]` placeholders in `combat-summary.copy.ts`.
+- Game Over's button is a new look place `G-02` (brass) so G-01 stays the death return's vellum button until 176.3 moves it; the defeat panel wears the dark ground and `BrassButton` for defeats only (wins and spares wait for 176.2).
+- A dev-only `/devdefeat` route feeds the new `defeat-panel` verify:visual route; the `defeat-panel` and `game-over` baselines are approved by the visual job (no browser in the build worktree).
+
+Defaults: T unheld this chunk (2026-11-11) and asked for a TEMP stand-in. The bridge entry (`bw-b2`) now draws Rousseau's Pont de Batignies in the Forest of Compiegne (Commons, public domain, via `scripts/acquire-art.mjs`, key `bridge`), replacing the Charcoal Wood arena copy; provenance and the table comment mark it temporary. T will still replace it with their own image, and the deadline Item "Find the bridge travel image" stays T's act (not ticked). The far-bank travel baseline was not re-rendered on this Windows box; CI re-stamps it (`_visual-restamp`).
+
+- Defaults taken: the `cw-6` fixture is `apprentice-cw-cache` (the cave cache with T's lines); the card is drawn in `CombatCardFace` at 170 wide; the existing chest picture has a near-opaque black ground, so it shows a dark box over the region plate (T's art, not re-keyed here).
+- `cache.png`, `cache-goods.png` and `cache-card.png` baselines are new routes: CI's `_visual-restamp` stamps them (a Windows capture is advisory, never approved).
+
+Defaults: the chapter name is the map region without its leading "The", uppercased (empty off the map); the purse is `player.currency`; the panel's line is empty while a fill runs, "LEVEL n" during the hold, the settled line after. The dev preview is `/devvictory` (no level) and `/devvictory?levelled=1`, drawn settled; routes `victory-plain` and `victory-levelled` in `smoke-screens.mjs` and `critique-drive.mjs`. `BrassButton` gained an optional `labelSize` so two plates side by side fit TAKE NOTHING at 360-390 pt. The "finish" mercy line no longer shows anywhere: the victory screen carries no ledger line. The Playwright walks (`combat-round-e2e`, `act1-walk-e2e`, `map-walk-e2e`, `feature-map-e2e`, `perf-web`) tap the victory screen's buttons; they were syntax-checked, not driven.
+
+- Defaults taken: the calibration set and the five stops were copied from the stacked branch `claude/ballot-prs-consolidate-6ntsj1`, because `plan/ballots/` and the narrate skill are not on main yet (PR #1617 is open and #1619 merged into that branch, not main). No ballot file is touched here.
+
+- Defaults taken: a `[content]` or `[NPC Content Needed]` literal is skipped by every rule (the arrival-lines placeholder template carried a `!` that tripped the exclamation rule once the file was listed). The Narrator's archaic ban is thee, thou, thy, thine, hath, doth; `ye` is not banned there. Narrator fields keep the semicolon, exclamation and retired-term rules.
+- T raised the journal cap to 200 words (2026-11-12) so his saint beneath page, about 190 words, passes unchanged. Enemy journal `body` fields are in the Narrator table at `journal`; every shipped journal passes.
+- The Narrator table lists the cutscene `lines` (panel 80 words, six panels a screen, sentence 40) but the existing cutscenes in `content.ts` are short; 177.9 redraws them.
+
+Defaults taken (pilot worker, no questions asked):
+- The before-scene is read after the spent check, so a spent node (a walk back, an old save's consumed node) plays no scene.
+- A staged payload (`StateFixture.stagedEvent`) skips the scene slot: it stands in for the whole node.
+- `_clearMapEventPoolRegistry()` also clears the scene table, so `registerMapEventContent()` replays both.
+- The CLIs resolve again after a before-scene in code; their A4 proof is the reducer case in the SS1a e2e (the CLIs run no in-process route test).
+
+Defaults taken (pilot worker, no questions asked):
+- The sim driver (`sim/run-screens.ts`, `resolvePacedEvent`) calls `continueToNode` on a before-scene, so a scripted run reaches the node's own event instead of dropping it.
+- A fight node walked in animate mode still plays its ink spread before the scene (the resolve is deferred to the ink's cover); the scene then opens over the covered map. Left as is: the ink belongs to the walk onto a fight, and the scene is that fight's first beat.
+- The test registers its fixture scene and pool in the file's module registry (no registry clear), last-write-wins per test, as `quest-node-map.engine.test.ts` does.
+
+Defaults taken: the emotional jobs are drafted for T to confirm (open question 4); the audit ran on today's palette (no colour pick); the village, blacksmith and item reward are out of scope.
+
+The three worst screens, for 156.5: the hazard board, the fight with the hand open, the Satchel.
+
+Defects seen outside scope, not fixed: relic name breaks mid-word on character select; hazard hand card names break mid-word and the CONFIRM disc covers the rightmost card; Spoils card text is cut off ("VULNERABL"); `components/experience/looks.ts` still marks C-02 (cutscene SKIP) `normal` though the screen shows a brass SKIP; the eyebrow role is set on whole sentences on Rest, Self and Ledger.
+
+Defaults taken (pilot worker, no questions asked):
+- The three arrivals are `CutscenePayload` constants now, not pools; a `NODE_SCENES` table in `content.ts` lists each map's start-node scene and `registerMapEventContent()` walks it after the pool loops. Their start nodes have no pool, so the scene is followed by an empty waypoint (`none`).
+- The map e2e tests compute each node's kind past its scene (`ownEvent`), so the kind tallies count the start node as `none` and the Lantern Deep keeps only its two sealed-door cutscenes.
+- `ld-15` and `ld-18` are untouched.
+
+Defaults taken: a quest node's one `description` field (the giver line) takes the ledger's Given line (C-02, C-03) at the camp and the lighthouse, and C-04's turn-in line at the bridge, the only line that node speaks. Turn-in lines C-01 to C-03 and reward lines W-03 to W-06 have no field and stay in the ledger. The four objective descriptions and the keep gate's giver line (step 4 Given is not a line) keep their `[content]` placeholders.
+
+Retro: clean.
+
+Docs only: `NARRATOR.md` and the `/narrate` skill now say the Narrator is the
+Keeper (first person allowed, "you", present tense), that a cast-sheet person
+speaks inside his telling set off by a comma, that `[NPC Content Needed]`
+stays only for a speaker with no cast entry, and that many pieces rotate
+through the stops 1, 2, 1, 3, 1, 4, 1, 5. The withdrawn prologue is gone; a
+child's death is named, never shown. Default taken: the build ran inline (a
+docs edit of two files, no builder subagent). `scripts/check-prose.mjs` and its
+test: no rule there contradicted the above, so neither changed.
+
+Defaults taken (pilot worker, no questions asked; built inline, no builder subagent):
+- T's rulings at the gate, recorded on the spec: #1 overridden by T (`bw-l2` a hazard, not the Brine-Widow fight), #2 the windmill keeps its scene then nothing, #4 the three scenes carry over.
+- `bw-l2`'s puzzle is hand-pinned to curve rank 19 (`cand-cost-hard-06`, `BREAKWATER_PINNED_HAZARD_RANKS`), the middle third's free rank between `bw-t5` (18) and `bw-d4` (20): asking the curve rule for seven would move four of the six (ranks 11, 13, 14, 16, 17, 19, 20). The picks are derived from the curve at the pinned rank, so the drift test still covers it; a placeholder until T's hazard swap.
+- The two new caches' descriptions are `[content]` placeholders; their pictures fall to the cache picture table's default (D185).
+- The atlas's node kind stays the node's own kind (`none` for a start node whose only content is a scene).
+- The dev SKIP EVENT now owes a start node's arrival when it has a pool or a scene (as the map presenter does), and a before-scene skip continues to the node's own event instead of dismissing it.
+
+Tests only plus the narrate skill's last description sentence. Every landed string already matched the ledger, so no game string changed. Giver lines (`description` of bw-c2, bw-l5, bw-b1) left unpinned for 177.13.
+
+- Defaults taken: the Breakwater's map description also became `[content] The Breakwater.` (the spec says the four maps); the shared Anvil village line and T's cave cache action lines stay (villages and action lines are 177.6's); a cutscene's `description` took the same placeholder as its `lines`.
+
+Defaults taken: no price changed; the recounted floor (caches 44 + wages 252 = 296) makes the old "fourth and fifth cut approach a full act's income" reasoning false, so the comment says so and prices stay for T's tuning pass ([T to confirm #1]). The new pricing test reads two source files, so it is on the hermeticity IO allowlist.
+
+PR body mutations: M1 register each scene as the node's own cutscene event instead of a slot; M2 `playBeforeScene` also consumes the node; M3 `playBeforeScene` skips `seenScenes`. Each new assertion fails under them.
+
+Defaults taken: the reward lines W-03 to W-06 add no field; `bw-b1` waits on the `[content]` placeholder. Old saves are unsupported; `turnInLine` is authored and never saved. The turn-in line shows at stage `turn-in` and once the node's step is paid.
+
+Defaults taken: ids H-01, F-01, S-01 with letters a to c, one tick per screen; stills are static HTML mocks on today's palette with a system serif (the fonts of record are not installed on the runner); the mock sources were not committed. The design direction already lives in docs/design-direction.md (156.1), so nothing else to absorb.
+
+Defaults taken: a scene with no picture shows the picture of the nearest of the four with one (fewest roads on the Breakwater, the sea cave passage counted as a road, a tie to the first of windmill, chapel, watchtower, pass); a cutscene `description` is optional in the type, so none is written; `seenScenes` is still keyed by node id (no save change, old saves unsupported); the new `scripts/narrator-verdicts.test.mjs` is in the root `npm test` and 177.4 to 177.8 add their surfaces to it.
+
+- Defaults taken: scroll cue is a foot fade with a chevron that shows while more column lies below and drops at the foot; the relic banner moved from over the card's foot into the column under the card.
+- Retro: clean.
+
+The mobile Stryker config computed its related-test set once from the two combat presenters, so a PR that mutated any other mobile file ran no test ("no test relates to these lines"). `mutation-pr.mjs` now passes the changed files in `EVAL_STRYKER_MUTATE` and the config reads it. Checked by hand: for `app/cutscene/index.tsx` the set now holds `cutscene-leaves-first.test.tsx`.
+
+The line-96 survivor in the fixture builder is the `target.node !== undefined` operand, which is equivalent (a lookup on an undefined node finds no scene). The new per-node test kills the other mutants of that line.
+
+Built inline, no builder subagent (one S chunk). Defaults taken:
+- `retreatFromArrival` is a new engine function beside `answerUnsettledArrival`; `END_COMBAT` runs it for a flee outcome only (a defeat is still the death rule's to move), and the app's `answerArrivalAction` runs it for both the reveal's WITHDRAW and the prelude's FLEE. The reveal's WITHDRAW runs it twice (`fleeEncounter`, then `endCombat('flee')`): the second call finds `arrivedFrom` cleared and changes nothing, pinned by a test.
+- `retryable` in the exploration view model is now reached only by a loaded old save; it was left alone.
+- The hazard-free sim (`sim/run-fight.ts`) takes a road after a withdraw as before; from the previous node its next road may be the same fight again, which its once-per-node flee cap already bounds.
+- The `withdraw-sub` style guard test (CRITIQUE pass 101) and its hermeticity-audit exemption are deleted with the line they guarded; `WITHDRAW_COST` left the prose lint's table.
+- Visual baselines of the fight reveal (`combat-encounter.png`, `combat-elite.png`) change by the missing second line and are re-stamped by CI.
+
+useRouter in the router shim now returns one frozen handle, so gates with `router` in their effect deps push their screen once. The mobile mutation run drops related tests that read a mutated file's source and narrows large related sets in PR mode. Three quest relic and scroll-cue mutants are pinned.
+
+Defaults taken: `NARROW_OVER = 20`, PR mode only. Open question #1 and #2 are untouched; the log file lands with 180.1.
+
+Defaults taken: a new test file `Enemy/e2e/enemy-descriptions.engine.test.ts` pins the six lines; the mercy-line drafts and the Death Beholder phase line keep their DRAFT comments.
+
+The seven descriptions are word for word from rounds 3 and 4 of `plan/ballots/narrator-enemies.md`. The Tide-Gate's player-facing name is now The Half-Taken; its id, portrait key, slug, moves and TIDE are unchanged. Three chapter e2e tests (cave choir, lighthouse, keep causeway) pinned old descriptions inside `toMatchObject`; the description now lives only in `enemy-descriptions.engine.test.ts`, which covers all thirteen. Two mobile tests that assert or fixture the name were updated. The three DRAFT mercy-line blocks and the Death Beholder's DRAFT phase line are untouched.
+
+Four of the five points were wrong in the doc and are corrected against the code: the lethal hazard (a first fatal crossing returns the player, one while dying resets the run), the foe roster (23 foes, every one but the Death Beholder carries enemy words, 11 `ENEMY_KEYWORDS`), the Breakwater questline (four steps from `breakwater-chapter.questline.ts`, 40 XP each) and the scenes (22, played from node slots). The hazard count (seven) already agreed. The spec's "thirteen foes" was the audit's count; the doc follows the code. The relic-source lines (Brooch, Belt) were left for 183.1.
+
+Outside scope, unfixed: the `ACT1_POOL` comment in `axiomancer-mechanics/src/Enemy/enemy.library.ts` says six named normals and seventeen foes; the pool holds five and the library 23.
+
+Defaults taken: a Held chunk is "named" when an Item's Rows lists its id or alias; an act's name is the chunk line up to its first ` · `; a Held chunk whose needs are open counts as waiting on the loop.
+
+Defaults taken: the log lives in `docs/reports/ci-screens.md`; a flapping route is logged and named in the comment, and CI still re-stamps it. The recorder runs from the base branch's copy inside the re-stamp job, so it does nothing until this merges. A load-failed-only run, or a mutation comment on a PR with no re-stamp, is not recorded until someone runs the recorder by hand.
+
+`selectChapterCompleteSummary(state)` in `axiomancer-mobile/state/presenters/chapter-complete.engine.ts` returns ordered rows (`level`, `vitae`, `nodes`, `fights`, `quests`, `shillings`, `deck`, `relics`), each `{ id, label, value, count, of? }`; the labels and the screen strings 182.2 needs are in `chapter-complete.copy.ts`. A stat the state lacks has no row.
+
+Defaults (heads down; T confirmed the stat list 2026-11-22): the state counts neither deaths nor foes spared, so neither has a row. Fights won is the codex's `defeatedEnemies` length (each distinct foe once). Nodes resolved is a bare count. Quest steps read "n / 4" over the Breakwater questline only.
+
+T (2026-11-22, on the screenshot): the last row is RELICS ACQUIRED, the chapter's relics the player carries or wears (each once) out of every relic `chapter1Content` grants; a relic from outside the chapter does not count.
+
+`chapterHazards` lists one entry per Breakwater hazard node, its id the puzzle candidate id that `claimHazardPuzzleAction` logs (`BREAKWATER_HAZARD_PUZZLES`), and throws when a hazard node has no entry. Other maps still list `HAZARD_LIBRARY`. No change to `scripts/sim-report.mjs` or the Worker's `reports.ts` (the universe's shape is unchanged); `sim-report.test.mjs` pins `| hazards | 7 | 5 | 71% |` on a fixture.
+
+The three relics are `relicSource: 'elite'`; the elite pool holds seven. `orphanItems` in `World/roster-health.ts` now counts an elite-source relic as granted when a registered elite fight can drop it (`eliteDropIds`: an elite with no drop list draws from all of them; the tier follows the game's rule, payload tier else the foe's registry tier, #1701), so Crimson Circlet, the Elementalist's Signet, Thornback Signet and the Suppliant's Ring lose their orphan pins too. The pins left are the Carapace Belt, Brimming Locket and Penitent's Brooch.
+
+T (2026-11-22): those three go into the spare reward pool, dropping 5% from a spared normal foe and 15% from a spared elite. That is new work for `/plot`, not this chunk.
+
+Outside scope, unfixed: the test title "no live relic is elite-only yet" in `elite-relic-drop.engine.test.ts` is stale (its assertion holds).
+
+`takeTravelAction` on the crossing out of `STARTING_MAP` only sets the transient `travel.chapterComplete`; it records nothing and does not move the world, toast or save. `TravelGate` replaces `/travel` with `/chapter-complete` once; `CONTINUE` (`actions.continueChapter`) records the node, fires `recordRunClosed(..., 'chapter-clear')`, moves the world into the Charcoal Wood and saves, so a reload on the screen records nothing twice (#1702). A save reopened on the screen stands on the far bank with the crossing still to take. The cave shortcut and later crossings open no screen. The sim's run driver and `skip-event` call `continueChapter()` after the held crossing, so the sim still ends at `chapter-clear`.
+
+Defaults (heads down): CONTINUE walks on (T, 2026-11-22). The new smoke route's baseline PNG is CI's own capture (the renderer of record). The screenshot is 390 px wide (the smoke size); rows cap at 340 px, so 375 does not clip.
+
+The first five fights of a fresh run now take a median of 26 foe turns over wanderer seeds 1 to 100 (p25/p75 24/28), down from 32 (30/35). The run driver played the runs; the harness was a throwaway, not committed.
+
+Defaults taken (heads down, T accepted both calls at the plot's merge): early multiplier 1.5, last early level 3. `ENCOUNTER_ENEMY_HP_MULTIPLIER` is kept as the base value and `encounterEnemyHpMultiplier(level)` added beside it in `axiomancer-mobile/state/actions.ts`. `sim/run-driver.test.ts`'s boss-damage test raised its boss to level 50: the lighter opening lets the merciful seed-1 run clear a level-30 boss.
+
+Left as they are: `docs/reports/chapter1-enemies.md` (a generated report, re-recorded by its own run) and `lane-pacing.cli.ts`'s level 1 and 3 rows, which still play at the base x2 unless `--hp=1.5` is passed (the spec keeps the CLIs on the base value).
+
+- The filing runs in `pr-resolve.yml`'s `scan` job on the push to main a merge makes, not in the `merge` job the spec names: that job only arms GitHub auto-merge, so the PR is not merged yet when it runs.
+
+- Defaults taken heads down (190.1): a kept line is `kept-edited` when its note has a `*` or its Approved text differs from the drafted card; the split key is the slot id alone (sha256, under 30 of 100 held out), so a slot stays on one side across rounds; the voice ledger's round 1 maps to `narrator-voice-2026-11-08` by date, and the unchosen cards of its two locked slots count as cut (4 pairs); the quest reward lines and the Saint Beneath's entry in `narrator-chapter1.md` are left out because T delegated them unread. Counts on this commit: 109 records, 19 pairs (13 train, 6 held out).
+
+- Defaults taken heads down (190.2): a pair counts as agreed only when the judge picks T's keep in both A/B orders; T's keep is the drafted text, not T's edited text; agreement on all 19 pairs is printed beside the held-out gate as information (the judge is never tuned, so it cannot leak); `--dry-run` writes nothing. Result on this commit (`docs/reports/skill-tune/narrate-judge.md`): held out 2 of 6 agreed (33%), 3 order-inconsistent; all pairs 6 of 19 (32%), 11 order-inconsistent; not measurable (6 held-out pairs against a floor of 20, and the agreement is below chance). The lint passes 17 of 19 of T's keeps and all 19 cuts, so it does not separate them. 38 Sonnet calls.
+
+- Defaults taken heads down (190.3): the round uses the first pair of each slot (10 train slots, 5 held out) to fit the 100-call cap; a draft scores when it passes the lint and T's kept line does not win both A/B orders (one order on train slots, by a hash of the slot id); each candidate is one edit to the in-memory learned section and only the best can be kept; drafts are held in memory, never written. Result (`docs/reports/skill-tune/engine-trial.md`, Node engine): held out 60% before and after, 3 edits proposed (each scored 80%, one slot better), 0 kept because the judge is not measurable, 81 Sonnet calls, 681 s.
+
+- Defaults taken heads down (190.4): the venv, the GitHub clone, the run and every draft stay in the session scratchpad; a `claude` shim first on PATH counts every call, refuses past 100 and forces Sonnet; the draft task is a rewrite of T's cut line (the pairs carry no separate brief), scored when it passes the lint and the judge picks it in at least one A/B order; 1 epoch, 1 step, at most 3 edits; 2 of the 100 calls went on smoke tests. Result (`docs/reports/skill-tune/engine-trial.md`, SkillOpt package): held out 5 of 6 before and after, 3 edits proposed, 0 kept (a tie is not strictly higher), 79 calls for the round, 250 s. A defect gave the two pairs of a two-cut slot one id during the run (fixed in the adapter after it; a clean rerun needs about 79 calls). The two engines' scores are not on one scale; the report's side-by-side says why.
+
+- Defaults taken heads down (191.1): any slot note makes a keep `edited` (only T can say whether it changes the card; a note of "None" is no note); a `CUT slot` line is its own value, `cut`, with no keep; Merciful P-06's MERGE keeps P-06a with P-06c as `alsoKept`; the pitch is the ballot page's slot role, the sub-lane its tab; Blood Price's page has no ballot id, so the family name stands in; Globals read `trig` and `body` as FREE and `paidDelta` as PAID. Blood Price's eight purple "d" drafts are not on its ballot page (their text is in sandbox commit 7ae374fad), so those eight kept slots carry `keptOffPage` and a judge must skip them. Counts on this commit: 120 slots; clean keeps 30, 9, 11 and 18 (Blood Price, Elementalist, Defender, Merciful), edited 0, 20, 18 and 10.
+- The README edit drops the "needs" clauses from spec 191's Asap lane entries before a close can trip them (footgun `lane-prose-needs`).
+
+- Defaults taken heads down (191.2): `docs/lane-creator-drafting.md` is titled "Learned from T's picks" and holds only its header and "None has been adopted yet."; step 3 in `docs/lane-creator.md` and `.claude/commands/lane-creator.md` each gained one added sentence naming it, with no rule moved or reworded.
+
+<!-- plan-prune end -->
+
+<!-- plan-prune begin file=plan/notes.md section=- date=- line=1 -->
+- `fightsWornUnknown` (192.2, A3) reads `signatures_json IS NULL`, but migration 0005 made the column `NOT NULL DEFAULT '[]'`, so a pre-0005 fight reads `'[]'` and looks like "wore none"; the figure is always 0 on the live D1. Fixing E3 needs a migration or another marker; spec 192's wording assumes a null that cannot occur. (found by the 192.2 builder, 2026-12-01)
+
+- Defaults taken (191.3): one judge call per judged slot under the 100-call cap, so each family gets an equal share of 25 judgeable slots chosen by the lowest FNV-1a hash of `family/slot` (shares 22, 26, 26 and 26); the candidate order is a stable shuffle seeded by the same hash; card ids named inside a candidate's `why` line are replaced with "another card"; each family's Session 0 rulings go into the prompt verbatim; an unreadable reply counts as judged and not agreed; chance is the share of a slot's candidates T kept (higher for Merciful's MERGE slot); Blood Price's 8 off-page slots and 4 `CUT slot` lines are skipped. Result (`docs/reports/skill-tune/card-judge.md`): 46 of 100 overall (46%) against chance 34% and a floor of 50%, so not measurable; Blood Price 45%, Elementalist 46%, Defender 69%, Merciful 23% (below chance); picked position A 27%, B 50%, C 23%. 100 Sonnet calls.
+
+- Defaults taken (192.4): `REPORT_SPECS` in `backend/src/reports.ts` is keyed by `ReportName`, so a missing or extra report fails the type check; `handleReport` reads it for the `?source=` default and for whether `?card=` applies (only `card-usage`). `card-vs-bot` lists no filters (it reads neither); the handler still validates `?source=` for it, as before. `ADR-0004` names the table; `ADR-0001` documents only the list routes, so it is unchanged. `backend/test/report-specs.test.ts` walks every report name.
+
+- The cause was `resolveCurrentMapEventAction` never calling `save()`: the move's own save runs before the node's event resolves, so a scene's `giveQuestStep`, a reach tick or an arrival settle stayed in memory. `saveIfQuestsMoved` now saves when a resolve moves the quest log (quest-screen and generic paths). The bw-l5 loss is not the app's: every app write was issued; web localStorage commits lazily and a killed browser drops it (inferred, not reproduced).
+
+Defaults taken: the spec's `InteractionType` is named `InteractionTriggerType` in code; narrowed that to `'amplify_damage'`. `story-catalog.ts`'s `treeOf` read `npc.dialogue` through a cast; it now reads `npc.dialogueTree`.
+
+Defaults taken: the mobile queue-entry field `replaceIndex` became `position` too; the hazard puzzle's own cache call and test dropped `playerLevel`.
+
+<!-- plan-prune end -->
