@@ -162,3 +162,8 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - The harness session reminder asked for a `Co-Authored-By` trailer and a PR footer; both were left out (AGENTS.md rule 2).
 
 - Defaults taken (no T in the loop): the lint reads every markdown file outside node_modules, axiomancer-mobile, vault and telemetry, and flags only `-e2e.mjs` names that exist under axiomancer-mobile/scripts/ and not the root; a line naming axiomancer-mobile passes. Left alone: plan/AUDIT.md:821 runs `node scripts/audit-capture.mjs` the same way (not a `-e2e` journey, a shared plan file).
+
+- Built inline by the pilot worker. DEFAULTS: call #5 stands as its default, so `ship-data` is hidden with `design`, `moderate`, `ship-asset` and `ship-migration`; `bootstrap` stays visible. Nothing dispatches the five through the Skill tool: `skills/march.md` reads `skills/ship-data.md` by path (Step 3b) and no workflow names the others.
+- One Carried row in `docs/nexus-deviations.md` names the five shims (frontmatter has no local marker).
+- The first half of the Measure (a fresh session's skill list names none of the hidden verbs) cannot be shown from a worker; it needs a fresh interactive session.
+- The harness session reminder asked for a `Co-Authored-By` trailer and a PR footer; both were left out (AGENTS.md rule 2).

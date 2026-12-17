@@ -887,3 +887,4 @@
 - 2026-12-17 · 209.11 (alias: HA1k) · Memory loads log memory-read; dead matchers dropped · 4908a039..4908a039 (#1998)
 - 2026-12-17 · 209.7 (alias: HA1g) · ci-autofix watches every verify gate that runs on main · 73c408a9..73c408a9 (#1999)
 - 2026-12-17 · 99.29 · Root npm test fails on a root call to an app e2e journey · a38284b6..2f5c2097 (#2000)
+- 2026-12-17 · 209.9 (alias: HA1i) · Never-run verbs hidden from the model, files kept · 71960f11..71960f11 (#2001)
