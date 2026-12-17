@@ -45,6 +45,13 @@
 
 ## Pending
 
+### [ ] [tests] `plan-check.test.mjs:316`: Only one pending file edits the list; the carried-forward `list`, the held-file filter and the… (PR #2013 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2013 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2013#issuecomment-7822388112). `scripts/__tests__/plan-check.test.mjs:316`: [tests] Only one pending file edits the list; the carried-forward `list`, the held-file filter and the `catch { continue }` path (missing or doubled old text) are not exercised, so a mutation of any of them stays green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `check-node-modules.mjs:19`: The entry guard compares an unresolved `process.argv[1]` with the realpath-based `import.meta.url`… (PR #1990 review, 2026-12-17)
 - category: finding
 - impact: 5
