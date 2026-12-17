@@ -27,7 +27,7 @@
 - **A size lint (A6).** `scripts/check-plan-size.mjs`, in the root `npm test`, holds a line budget per queue file `Accepted at merge (default)` and says "run /consolidate" when one is passed. It lands after the first prune, so it is green on the day it merges.
 - **Watchers that see a long red (A7, A8, A9).** Heartbeat gains one shell step that opens a deduped issue when a named workflow's newest three completed push runs on `main` all failed (default list: `pr-resolve`). The `pr-resolve` scan reports a settle that would not apply as its own output and its own deduped issue naming the pending file; the run stays red and the merge scan still runs. `ci-autofix` watches every `verify-*` workflow that runs on a push to `main`, held by a test that reads the workflow files (call #3: Accepted at merge (default)).
 - **A lint for paths a skill names (A10, A11).** `scripts/check-skill-anchors.mjs`, in the root `npm test`, fails on a path in `skills/` or `.claude/commands/` that does not exist. An allowlist file names what the kit owns and Miserere will not fix here (the `nexus/` links, `brander`, `<content-curator>`, `data/BACKLOG.md`, `plan/MOD_AUDIT.md`), each with its reason. The pointers in Miserere's own files are fixed in the same chunk.
-- **Hidden, not deleted (A12). Confirmed by T (2026-12-16): hide the verbs that never run, keep their files.** `disable-model-invocation: true` on the command files of `design`, `moderate`, `ship-asset` and `ship-migration`, and of `ship-data` `[T to confirm #5]`. Typing the verb still runs it. `vault` and the reboot verbs stay as they are. `/march` dispatches by reading `skills/<verb>.md`, so the loop is not affected.
+- **Hidden, not deleted (A12). Confirmed by T (2026-12-16): hide the verbs that never run, keep their files.** `disable-model-invocation: true` on the command files of `design`, `moderate`, `ship-asset` and `ship-migration`, and of `ship-data` (call #5: Accepted at merge (default)). Typing the verb still runs it. `vault` and the reboot verbs stay as they are. `/march` dispatches by reading `skills/<verb>.md`, so the loop is not affected.
 - **`verb-read` means a dispatch (A13).** The hook writes `verb-read` only in a tick a loop verb's slash prompt opened; any other read of a verb file writes `skill-file-read`, once per verb per session. Rows already written are never edited.
 - **Memory loads leave a row (A14).** A read of `AGENTS.md`, `plan/bearings.md`, `plan/reflexes.md` or `identity/footguns.md` writes `memory-read`, once per file per session, with no `-end` row. `SlashCommand` and `MultiEdit` leave the matchers; `Task` stays, because the action in `_claude-skill.yml` is pinned only to a major version and may still send it.
 - **Routing probes, run by hand (A15) `[T to confirm #4]`.** About ten plain sentences in `scripts/probe/routes.json`, each with what must happen (a verb offered or run, a file read first, a question asked before a write). `scripts/probe/run.mjs` runs each in a headless session and grades the shard it wrote. Only the grader is tested in `npm test`, on canned shards. Never in `/march`, never in a loop tick.
@@ -57,7 +57,6 @@
 - **A8** A `pr-resolve` scan whose settle is refused or turns the plan lints red sets a step output and a summary line naming the pending file, and a following step opens one deduped issue with that name. A scan that fails for another reason leaves the output unset. The exit code and what settle writes to `main` are unchanged; tests cover both cases and are red at the merge base.
 - **A10** `scripts/check-skill-anchors.mjs` runs in the root `npm test` and fails on a backticked or linked repo path in `skills/` or `.claude/commands/` that does not exist and is not on the allowlist. Each allowlist entry carries a reason; its test plants a dead path and sees it fail.
 - **A11** `skills/march.lanes.md`, `plan/bearings.md` and `skills/review.md` name no `plan/phases/`, `skills/plan-a-phase.md` or `plan/steps/01_build_plan.md` as a file to read; where the history matters the line names the git ref. The lint is green with nothing on the allowlist but kit-owned entries.
-- **A12** The command files of `design`, `moderate`, `ship-asset`, `ship-migration` (and `ship-data` unless T rules no) carry `disable-model-invocation: true`. A test lists them, checks each still has its `skills/<verb>.md`, and fails when a hidden verb is dispatched by a workflow or by `skills/march.md`. `docs/nexus-deviations.md` § Carried has the row.
 - **A15** `scripts/probe/grade.test.mjs` runs in the root `npm test` on canned shards: a "let's add..." sentence passes only with a `/plot` or `/messy` offer or run; a pasted `BALLOT:` passes only when a question comes before any ledger write; a balance question passes only with a read of `docs/reports/measured/latest.md`. `npm run probe` runs the live sessions and is named in no workflow and no `skills/` file.
 
 ## Open questions
@@ -66,7 +65,7 @@
 2. `Accepted at merge (default)` `plan/notes.md`. Default: keep writing it, cap it at its newest 150 lines, older lines to the archive. Or: settle stops writing it (the note stays in the pending file's git history only).
 3. Accepted at merge (default) `verify-art-department` in `ci-autofix`. Default: exempt, with the reason written in the list (a Python toolchain `/fix-ci` has not been shown to reproduce); `verify-root`, `verify-prose` and `verify-drift` join.
 4. `[T to confirm #4]` The routing probes spend model usage, about ten headless sessions a run. Default: build them, run by hand only. Or: skip 209.12.
-5. `[T to confirm #5]` Hide `ship-data` too. Default: yes (Miserere has no data layer, `plan/bearings.md`); `bootstrap` stays visible.
+5. Accepted at merge (default) Hide `ship-data` too. Default: yes (Miserere has no data layer, `plan/bearings.md`); `bootstrap` stays visible.
 6. `[T to confirm #6]` Import `plan/bearings.md` into `CLAUDE.md` as well. Default: no; it is about 9.5k tokens more and every verb reads it at its first step.
 7. Confirmed by T (2026-12-16): `CLAUDE.md` imports all of `AGENTS.md`.
 8. Confirmed by T (2026-12-16): the verbs that never run are hidden and their files kept.
@@ -74,7 +73,7 @@
 
 ## Chunks
 
-Measure: 9 open · 6 closed · next A16
+Measure: 8 open · 7 closed · next A16
 
 - [ ] **209.1** One answer on measured truth, held by a lint · M · closes A1, A2 · needs — · alias: HA1a
   - `plan/bearings.md` (the "No governing objective function" bullet), `AGENTS.md` (the Measured baselines row of the Truth sources table), `docs/game-model.md` and `docs/card-spec.md` (one line each; check each against `docs/reports/measured/latest.md` before rewriting), new `scripts/check-instruction-chain.mjs` and its test, the root `package.json` test list. The wording of the message in `.claude/hooks/guard.mjs` that names a "Measured truth" section only if it no longer points at a section that holds the rule.
@@ -93,9 +92,6 @@ Measure: 9 open · 6 closed · next A16
 - [ ] **209.8** A lint for the paths a skill names, and Miserere's own dead pointers fixed · M · closes A10, A11 · needs — · alias: HA1h
   - New `scripts/check-skill-anchors.mjs`, its test and its allowlist file, the root test list; `skills/march.lanes.md` (the carried v1 block's two pointers), `plan/bearings.md` (two `plan/phases/` lines), `skills/review.md` (line 4; a pipeline path, so T merges). Spec 99's 99.19 guards brief anchors: share its path-resolving helper if 99.19 has landed, never fork it.
   - Measure: `node scripts/check-skill-anchors.mjs` is green on the branch; deleting an allowlist entry for a `nexus/` link turns it red and names the file and line.
-- [ ] **209.9** The verbs that never run are hidden from the model · S · closes A12 · needs — · alias: HA1i
-  - `.claude/commands/design.md`, `moderate.md`, `ship-asset.md`, `ship-migration.md` (and `ship-data.md` per call #5): one frontmatter line each. A test beside `scripts/loop-pr.test.mjs`'s shim checks. `docs/nexus-deviations.md` § Carried (frontmatter has no local marker). `skills/*.md` bodies unchanged.
-  - Measure: a fresh session's skill list names none of the hidden verbs; `/design` typed by hand still loads `skills/design.md`.
 - [ ] **209.12** Routing probes: ten sentences, a grader, a hand-run runner · M · closes A15 · needs — · alias: HA1l
   - New `scripts/probe/routes.json`, `scripts/probe/run.mjs`, `scripts/probe/grade.mjs` and `scripts/probe/grade.test.mjs`, the root test list (the grader's test only), an `npm run probe` script. `scripts/loop-pr.test.mjs` gains a check that no workflow and no `skills/` file names `npm run probe`.
   - Skipped if T answers call #4 "skip": the close then says so and A15 leaves with it.
