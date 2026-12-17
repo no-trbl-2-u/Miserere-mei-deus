@@ -913,3 +913,4 @@
 - 2026-12-17 · 210.14 (alias: HA2n) · Skill-path lint reads ref pointers, nested fences, design skills · 2683e616..2683e616 (#2025)
 - 2026-12-16 · 99.19 · A spec-paths test guards brief-pointer-drift · a091d700..a091d700 (#1981)
 - 2026-12-17 · 210.3 (alias: HA2c) · CANDIDATES lost 88 finished rows; budget back to 1900 · c08160d9..c08160d9 (#2027)
+- 2026-12-17 · 210.16 (alias: HA2p) · The probe runner's glue is tested and pinned to probeArgs · b1ead7b6..b1ead7b6 (#2028)
