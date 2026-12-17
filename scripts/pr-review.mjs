@@ -123,15 +123,32 @@ export function markedHeads(body) {
 }
 
 /**
+ * A unified diff without its `telemetry/` file sections. The tick-end commit a run
+ * pushes onto a PR branch adds one such section and nothing else, so leaving it out
+ * keeps the digest, and the verdict that rides on it, across that push.
+ *
+ * @param {string} patch a unified diff, as `gh pr diff` prints it.
+ * @returns {string} the diff with every `diff --git a/telemetry/... b/telemetry/...` section removed.
+ * @example withoutTelemetry('diff --git a/telemetry/x.md b/telemetry/x.md\n+a\n') // ''
+ */
+export function withoutTelemetry(patch) {
+  const parts = patch.split(/^(?=diff --git )/m)
+  return parts.filter((p) => !/^diff --git a\/telemetry\/\S* b\/telemetry\//.test(p)).join('')
+}
+
+/**
  * The stable identity of a unified diff: `git patch-id --stable` on stdin.
- * Hunk line numbers and file order do not change it; any edited line does.
+ * Hunk line numbers and file order do not change it; any edited line does; a
+ * `telemetry/` file section does not.
  *
  * @param {string} patch a unified diff, as `gh pr diff` prints it.
  * @returns {string | null} the 40-hex digest, or null for an empty diff or a failed run.
  * @example diffDigest('') // null
  */
 export function diffDigest(patch) {
-  if (!patch || !patch.trim()) return null
+  if (!patch) return null
+  patch = withoutTelemetry(patch)
+  if (!patch.trim()) return null
   try {
     const out = execFileSync('git', ['patch-id', '--stable'], { input: patch, encoding: 'utf8', maxBuffer: 256 * 1024 * 1024 })
     return /^([0-9a-f]{40})\b/.exec(out)?.[1] ?? null
