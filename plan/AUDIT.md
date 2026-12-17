@@ -101,14 +101,14 @@
 - detail: MED from the `pass` verdict on #1998 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1998#issuecomment-7812886055). `.claude/hooks/telemetry.test.mjs:395`: [tests] The negative-path memory-read test passes on the parent and has no positive control in the same test.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [debt] `plan-prune.mjs:66`: AUDIT age is 45 days, but `iterate` runs `state.mjs compact --write` every tick, which deletes Done… (PR #1997 review, 2026-12-17)
+### [x] [debt] `plan-prune.mjs:66`: AUDIT age is 45 days, but `iterate` runs `state.mjs compact --write` every tick, which deletes Done… (PR #1997 review, 2026-12-17) — closed 2026-12-17, `compactText` leaves a ticked AUDIT row to the prune
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1997 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1997#issuecomment-7812791196). `scripts/plan-prune.mjs:66`: [a1:seams] AUDIT age is 45 days, but `iterate` runs `state.mjs compact --write` every tick, which deletes Done rows past 30 days (`DONE_DAYS`); ticked rows are gone before the prune can archive them.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [process] `plan-prune.mjs:249`: `restore` sorts by per-run `line=`; with two runs already archived, `plan/notes.md` (both `line=1`)… (PR #1997 review, 2026-12-17)
+### [x] [process] `plan-prune.mjs:249`: `restore` sorts by per-run `line=`; with two runs already archived, `plan/notes.md` (both `line=1`)… (PR #1997 review, 2026-12-17) — closed 2026-12-17, `restore` undoes archive runs newest first
 - category: process
 - impact: 5
 - ease: 5

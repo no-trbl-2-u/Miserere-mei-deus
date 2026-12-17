@@ -259,24 +259,49 @@ function entryText(m) {
   return `<!-- plan-prune begin file=${m.file} section=${m.section} date=${m.date} line=${m.line} -->\n${m.text}<!-- plan-prune end -->\n`
 }
 
-/** The archive entries in a text, in order: { file, section, date, line, text }. */
+/**
+ * True when the prune archives a ticked row of this queue file, so
+ * `state.mjs compact` must leave it for the prune.
+ */
+export function prunesTickedRows(file, headingLine) {
+  const src = SOURCES.find((s) => s.file === file)
+  return src !== undefined && src.pick === pickAudit && /^### \[x\]/.test(headingLine)
+}
+
+/**
+ * The archive entries in a text, in order: { file, section, date, line, run, text }.
+ * `run` counts the prune runs: a run appends its entries after one blank line
+ * and with none between them, so a blank line between two entries starts a new run.
+ */
 export function parseArchive(text) {
   const out = []
   const re = /^<!-- plan-prune begin file=(\S+) section=(.*) date=(\S+) line=(\d+) -->\n([\s\S]*?)<!-- plan-prune end -->\n/gm
-  for (const m of text.matchAll(re)) out.push({ file: m[1], section: m[2], date: m[3], line: Number(m[4]), text: m[5] })
+  let run = 0
+  let lastEnd = -1
+  for (const m of text.matchAll(re)) {
+    if (lastEnd >= 0 && m.index !== lastEnd) run++
+    lastEnd = m.index + m[0].length
+    out.push({ file: m[1], section: m[2], date: m[3], line: Number(m[4]), run, text: m[5] })
+  }
   return out
 }
 
-/** Put an archive's entries for one file back into the file's text, each at its original line. */
+/**
+ * Put an archive's entries for one file back into the file's text. A run's
+ * `line`s count the file as that run found it, so the runs are undone newest
+ * first and, inside a run, each entry goes back at its own line in order.
+ */
 export function restore(sourceText, archiveText, file) {
-  const entries = parseArchive(archiveText)
-    .filter((e) => e.file === file)
-    .sort((a, b) => a.line - b.line)
+  const entries = parseArchive(archiveText).filter((e) => e.file === file)
   const { lines } = splitLines(sourceText)
   let result = lines
-  for (const e of entries) {
-    const at = Math.min(e.line - 1, result.length)
-    result = [...result.slice(0, at), ...e.text.replace(/\n$/, '').split('\n'), ...result.slice(at)]
+  const runs = [...new Set(entries.map((e) => e.run))].sort((a, b) => b - a)
+  for (const run of runs) {
+    const batch = entries.filter((e) => e.run === run).sort((a, b) => a.line - b.line)
+    for (const e of batch) {
+      const at = Math.min(e.line - 1, result.length)
+      result = [...result.slice(0, at), ...e.text.replace(/\n$/, '').split('\n'), ...result.slice(at)]
+    }
   }
   return result.join('\n') + '\n'
 }
