@@ -1,5 +1,6 @@
 ---
 description: Ship one database migration (loop-friendly, autonomous, additive-only)
+disable-model-invocation: true
 ---
 
 You are invoked under the `ship-migration` skill — full

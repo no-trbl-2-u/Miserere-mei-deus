@@ -1,5 +1,6 @@
 ---
 description: Drain one item from the moderation queues (loop-friendly, autonomous)
+disable-model-invocation: true
 ---
 
 You are invoked under the `moderate` skill — full autonomy for

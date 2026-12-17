@@ -1,5 +1,6 @@
 ---
 description: Render and ship one brand asset (OG image, favicon, social card). Demand-pull, Surface-gated.
+disable-model-invocation: true
 ---
 
 You are invoked under the `ship-asset` skill — full autonomy,
