@@ -234,3 +234,23 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - Built inline by the pilot worker.
 - Default taken: the guard's `pre-write` and `post-write` now read `notebook_path` when `file_path` is absent, so the NotebookEdit matcher is not a no-op.
 - Default taken: the npm-script check scans the whole guard source (messages, comments, self-test fixtures), against the root and workspace `package.json` scripts.
+
+- Built inline by the pilot worker.
+- Default taken: the state file keeps its name; the content moves to `{ sessions: { <id>: ... } }`, so `.gitignore` is unchanged and an old flat file reads as empty.
+- Default taken: a session idle over 24 hours is dropped on the next write, so stale state cannot grow without bound.
+- Default taken: the AUDIT row `telemetry.mjs:471` is ticked with T's 2026-12-17 ruling that `verb-read` stays as built; no `verb-read` behaviour changed.
+
+- Built inline by the pilot worker.
+- Took the glob shape, not a list file: `node --test "scripts/**/*.test.mjs" ".claude/hooks/*.test.mjs"` (Node 22 expands quoted globs; `engines` is `>=22.0.0`), so a new test file edits no line.
+- `scripts/art-department-sealed.test.mjs` asserted the root script names that file; it now asserts the `scripts/**/*.test.mjs` glob reaches it (a one-line change outside the named files, forced by the new shape).
+- The root script went from 4165 to 381 bytes; test files run stayed 117 before and after.
+- The footgun `green-is-not-ran` still says the root script "omits" a file; its guard text is stale in wording only and was left alone (no edit of `identity/footguns.md` from a worker).
+
+- Built inline by the pilot worker.
+- Call: leave every ticked `### [x]` AUDIT row to the prune (`prunesTickedRows` exported from plan-prune.mjs, used by `compactText` with a `file` option) | took: skip by the prune's own pick rule | why: one source for what the prune owns; `## Done` rows that are not `[x]` still compact.
+- Call: tell runs apart in `parseArchive` by the blank line the prune writes before each run's entries (new `run` field) | took: no format change | why: existing archive entries keep parsing, and the two `plan/notes.md` `line=1` entries already in `plan/ARCHIVE-queues.md` split into runs 0 and 1.
+- Call: tests go in `scripts/plan-prune.test.mjs`, which is already in the root suite | took: no new test file | why: `state.mjs` had no test file and a new one needs a root `test` entry that chunk 210.2 is rewriting.
+
+- Built inline by the pilot worker.
+- Took: the two AUDIT rows ticked are `consolidate.md:59` and `plan-prune.test.mjs:157` (the two PR #1997 review rows on the Pending wording); the other two #1997 rows belong to chunk 210.4.
+- Took: the three kit lines outside the local block (step 2's opening, hard rule 4, the quick reference) are edited in place and recorded in a new Carried row of `docs/nexus-deviations.md`, not wrapped in markers.

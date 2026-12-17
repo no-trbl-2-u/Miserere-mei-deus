@@ -906,3 +906,7 @@
 - 2026-12-17 · 210.15 (alias: HA2o) · T's ballot answer in the card spec is verbatim again · b9c0fe4c..b9c0fe4c (#2020)
 - 2026-12-17 · 210.11 (alias: HA2k) · attributionIn anchors both patterns; harness footer is not flagged · 955443dd..955443dd (#2018)
 - 2026-12-17 · 210.13 (alias: HA2m) · Guard names a live script; write matchers include NotebookEdit · 037f1d14..037f1d14 (#2022)
+- 2026-12-17 · 210.18 (alias: HA2r) · Telemetry hook keeps tick state per session · d8c4ea52..d8c4ea52 (#2023)
+- 2026-12-17 · 210.2 (alias: HA2b) · Root test script globs test files; adding one edits no shared line · 7e0bf7b6..4522d46e (#2014)
+- 2026-12-17 · 210.4 (alias: HA2d) · Ticked AUDIT rows reach the archive; restore orders runs · d146c0ba..34876c73 (#2021)
+- 2026-12-17 · 210.6 (alias: HA2f) · The curator's text says what the prune does · 577af1af..577af1af (#2024)
