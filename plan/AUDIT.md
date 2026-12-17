@@ -45,6 +45,20 @@
 
 ## Pending
 
+### [ ] [finding] `loop-land.mjs:162`: `^\s*Co-Authored-By:` no longer flags a trailer behind a list or quote marker (`- `, `> `), which… (PR #2018 review, 2026-12-17)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2018 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2018#issuecomment-7822622040). `scripts/loop-land.mjs:162`: [a1:logic][a1:seams] `^\s*Co-Authored-By:` no longer flags a trailer behind a list or quote marker (`- `, `> `), which the old unanchored test caught; the "Generated with" pattern allows such prefixes, so the two are inconsistent.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `loop-pr.test.mjs:1732`: No assertion pins the emoji-led harness footer returning "Generated with" footer; dropping the… (PR #2018 review, 2026-12-17)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2018 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2018#issuecomment-7822622040). `scripts/loop-pr.test.mjs:1732`: [tests] No assertion pins the emoji-led harness footer returning "Generated with" footer; dropping the `^[^\w\n]*` prefix would still pass (the emoji check returns `emoji`).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `loop-land.mjs:219`: `land`'s `!number` guard still interpolates `url`, which now lives inside `createPr`; a REST reply… (PR #1989 review, 2026-12-17)
 - category: finding
 - impact: 5
