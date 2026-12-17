@@ -3,6 +3,8 @@
 // Three failed runs and no open issue make one `gh issue create`; two failed runs, or an open issue, make none.
 //
 //   node --test scripts/heartbeat-streak.test.mjs
+//
+// guard-test: the red-streak step already behaves this way in heartbeat.yml; this pins its three-red, two-red and open-issue outcomes.
 
 import assert from 'node:assert/strict'
 import { spawnSync } from 'node:child_process'
