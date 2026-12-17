@@ -289,7 +289,7 @@ export function reportSettle(run, log = console.log, env = process.env) {
     failure = `settle errored: ${String(err?.message ?? err).split('\n')[0]}`
   }
   if (!failure) return failure
-  const oneLine = failure.replace(/\s*\n\s*/g, ' ')
+  const oneLine = failure.replace(/\s*[\r\n]+\s*/g, ' ')
   log(`::error::pr-settle: ${oneLine}`)
   if (stuck.length) {
     if (env.GITHUB_OUTPUT) fs.appendFileSync(env.GITHUB_OUTPUT, `settle_stuck=${stuck.join(' ')}\nsettle_reason=${oneLine}\n`)
