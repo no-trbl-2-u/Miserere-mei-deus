@@ -198,3 +198,7 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 
 - Built inline by the pilot worker. Call: comment names the owner ruling (2026-12-17) and that chunk 210.3 returns CANDIDATES to 1900 | took: as the brief states | why: spec A1.
 - Call: pinned CANDIDATES 2100 as well as AUDIT in the existing defaults test | took: add one assert | why: A1 asks the test to pin the three numbers.
+
+- Defaults taken (no T in the loop): the guard is code, not a lint, because the trap is an environment refusal; `land` (the loop's PR open) retries `gh pr list` and `gh pr create` through `gh api` when the porcelain throws, and labels the PR with a second REST call. Other scripts that call GraphQL-backed `gh` are not retrofitted.
+
+- Defaults taken (no T in the loop): a worktree's missing node_modules cannot be cut by a test, so the guard is a preflight leg at the front of root `npm test` that fails with the real cause and the plan-only escape; built inline, as 99.25 was.
