@@ -69,6 +69,9 @@ needs are done):
 - **208.2** · RC2b: the retro report reads a Retro line as the gate does and says when it could not measure (T, `/plot asap`, 2026-12-16)
 - **208.3** · RC2c: a trap a fix round could not file reaches the footgun ladder or NEEDS_T through the report and /oversight (T, `/plot asap`, 2026-12-16)
 
+- **209.1** · HA1a: one answer on measured truth, held by a lint (T, `/plot`, 2026-12-16; asap because every tick reads these files)
+- **209.2** · HA1b: `CLAUDE.md` imports `AGENTS.md`, and the lint pins it (T, `/plot`, 2026-12-16; asap, T's ruling)
+
 **Held** (waits on a person's word; never picked until the
 line goes; each line is a lock that times out:
 `- **<NN.k>** · <reason> · since: <date> · until: <date or
@@ -78,12 +81,12 @@ owner-led sessions (D88). An `until:` date is the deadline Item
 that names the chunk (`plan/deadlines.md`); past it, or past
 `max_age`, the loop asks T once (an issue), never releases it:
 
-- **177.3** · attended: T reviews the Chapter 1 lines still to be drafted from the new story; the scenes and the quest lines are approved (NV1c) · since: 2026-11-11 · until: T's word · max_age: 30d
+- **177.3** · attended: T reviews the Chapter 1 lines still to be drafted from the new story; the scenes and the quest lines are approved (NV1c) · since: 2026-12-16 · until: T's word · max_age: 30d
 - **177.28** · attended: T rules on the enemy aftermath drafts (NV2b) · since: 2026-12-06 · until: T's word · max_age: 30d
 - **196.3** · attended: T rules on the puzzle rules drafts (HR1c) · since: 2026-12-05 · until: T's word · max_age: 30d
 
 - **119.3** · attended: T does this one (BV1c) · since: 2026-11-01 · until: T's word · max_age: 55d
-- **122.2** · attended: T does this one (R12) · since: 2026-11-01 · until: 2026-12-12 · max_age: 48d
+- **122.2** · attended: T does this one (R12) · since: 2026-12-16 · until: 2026-12-26 · max_age: 48d
 - **123.1** · attended: T does this one (PF2) · since: 2026-11-01 · until: T's word · max_age: 55d
 - **146.7** · owner-led: art is owner-only (D88) (AP1g) · since: 2026-11-04 · until: T's word · max_age: 52d
 - **131.1** · attended: T does this one (SB1) · since: 2026-11-01 · until: T's word · max_age: 55d
@@ -106,7 +109,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 - **191.11** · attended: a session T starts drafts the two card A/B ballots, Blood Price and the Elementalist (DT1j) · since: 2026-12-08 · until: T's word · max_age: 45d
 - **191.12** · attended: T votes the two card A/B ballots and rules on the guidance (DT1k) · since: 2026-12-08 · until: T's word · max_age: 45d
 
-- **163.2** · attended: T does this one (TK1b) · since: 2026-11-09 · until: T's word · max_age: 30d
+- **163.2** · attended: T does this one (TK1b) · since: 2026-12-16 · until: T's word · max_age: 30d
 - **190.6** · held: T holds the /narrate tuning to focus on card drafting (T via `/oversight`) · since: 2026-12-07 · until: T's word · max_age: 30d
 - **190.8** · held: T holds the /narrate tuning to focus on card drafting (T via `/oversight`) · since: 2026-12-07 · until: T's word · max_age: 30d
 - **190.7** · attended: T rules on the first /narrate tuning proposal (NT1g) · since: 2026-11-30 · until: T's word · max_age: 30d
@@ -131,6 +134,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
 | 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 13 left |
 | 208 | The review fixer's Retro route works, the report counts what the gate counts, and a trap a fix round could not file is read back | [208-rc2-retro-follow-up.md](208-rc2-retro-follow-up.md) | planned (**Asap**: RC2a, RC2b, RC2c) | 3 left |
+| 209 | The harness audit's fixes: one answer per rule, memory that stays small, watchers that see a long red, and a log that tells a run from a read | [209-ha1-harness-audit-fixes.md](209-ha1-harness-audit-fixes.md) | planned (**Asap**: HA1a, HA1b) | 12 left |
 
 ## How the loop reads this folder
 
