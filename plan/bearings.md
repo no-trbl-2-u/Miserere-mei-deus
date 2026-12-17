@@ -332,10 +332,11 @@ ambiguity.)
   RELENT, CONDEMN, Pressure Tracks or `CombatPressureTracks`.
   <!-- lexicon-ok: pressure-tracks -->
 - **No governing objective function.** Combat is not graded against a
-  win-rate curve, a quality index or rank bands. There is no measured
-  baseline during the revamp (D57); a balance question is answered "not
-  measured" (`docs/truth-sources.md` § Measured truth). Hazard minigame
-  targets: CDR-0006.
+  win-rate curve, a quality index or rank bands. A balance question reads
+  `docs/reports/measured/latest.md` and names the stamp at its top; it is a
+  measurement, not a gate (D57), and only what it does not cover is
+  answered "not measured" (`docs/truth-sources.md` § Measured truth).
+  Hazard minigame targets: CDR-0006.
 - **LOCKED MECHANICS — the keep-list (T direct, /oversight 2026-08-08).**
   T, verbatim: *"the Conviction, Surge meter, and Dice mechanics system,
   those are LOCKED into place and will need to stay. Cards can effect them,
