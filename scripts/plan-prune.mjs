@@ -6,6 +6,13 @@
 //   node scripts/plan-prune.mjs --dry-run         # print the counts, write nothing
 //   node scripts/plan-prune.mjs --today 2026-12-17  # pin the clock (tests, reruns)
 //   node scripts/plan-prune.mjs --root <dir>      # prune another tree (tests)
+//   node scripts/plan-prune.mjs --one-pass        # the one pass: every Rejected and Considered item of
+//                                                 # plan/CANDIDATES.md moves, whatever its age, and one with no
+//                                                 # readable date is archived under the day of the pass;
+//                                                 # no other file or section is touched
+//   node scripts/plan-prune.mjs --one-pass        # the one pass: every Rejected and Considered item of
+//                                                 # plan/CANDIDATES.md moves, whatever its age; an undated one is
+//                                                 # archived under the day of the pass; nothing else is touched
 //
 // What moves, byte for byte, to plan/ARCHIVE-queues.md (append-only, exempt
 // from every size budget), and only when the date it can read is older than
@@ -38,13 +45,14 @@ export const ARCHIVE_FILE = 'plan/ARCHIVE-queues.md'
 
 /**
  * Line budget per queue file. The archive itself has none. Owner ruling
- * (2026-12-17): AUDIT 1500, CANDIDATES 2100, CRITIQUE 700. CANDIDATES holds
- * 2100 for now because its Pending section alone is about 1350 lines of open
- * rows, which never move; chunk 210.3 prunes rows and returns it to 1900.
+ * (2026-12-17): AUDIT 1500, CANDIDATES 1900, CRITIQUE 700. CANDIDATES held
+ * 2100 until its finished and doubled rows were pruned (its Pending section
+ * alone is about 1350 lines of open rows, which never move); the one pass
+ * (`--one-pass`) did that and returned it to 1900.
  */
 export const BUDGETS = {
   'plan/AUDIT.md': 1500,
-  'plan/CANDIDATES.md': 2100,
+  'plan/CANDIDATES.md': 1900,
   'plan/CRITIQUE.md': 700,
 }
 
@@ -195,7 +203,7 @@ function sectionLabel(section) {
 }
 
 /** What to cut from one dated queue file: its moves and the lines that remain. */
-function planFile(text, src, today) {
+function planFile(text, src, today, onePass = false) {
   const { lines, endsNl } = splitLines(text)
   if (!endsNl) return { moves: [], lines, endsNl, kept: lines }
   const moves = []
@@ -203,12 +211,14 @@ function planFile(text, src, today) {
   for (const b of findBlocks(lines, src.pick)) {
     const date = blockDate(b.text, today)
     const m = { file: src.file, section: sectionLabel(b.section), date, line: b.start + 1, start: b.start, end: b.end, text: b.text }
-    if (isOld(date, today, src.age)) moves.push(m)
+    // The one pass moves every block, and writes the day of the pass as the date of one that names none.
+    if (onePass) moves.push({ ...m, date: date ?? today })
+    else if (isOld(date, today, src.age)) moves.push(m)
     else if (isOld(date, today, MIN_AGE)) rest.push(m)
   }
   // Still over its budget: the oldest finished blocks go next, never one newer than MIN_AGE.
   const budget = BUDGETS[src.file] === undefined ? undefined : Math.floor(BUDGETS[src.file] * TARGET_SHARE)
-  if (budget !== undefined && lines.length - moves.reduce((n, m) => n + m.end - m.start, 0) > BUDGETS[src.file]) {
+  if (!onePass && budget !== undefined && lines.length - moves.reduce((n, m) => n + m.end - m.start, 0) > BUDGETS[src.file]) {
     let size = lines.length - moves.reduce((n, m) => n + m.end - m.start, 0)
     rest.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.start - b.start))
     for (const m of rest) {
@@ -259,24 +269,49 @@ function entryText(m) {
   return `<!-- plan-prune begin file=${m.file} section=${m.section} date=${m.date} line=${m.line} -->\n${m.text}<!-- plan-prune end -->\n`
 }
 
-/** The archive entries in a text, in order: { file, section, date, line, text }. */
+/**
+ * True when the prune archives a ticked row of this queue file, so
+ * `state.mjs compact` must leave it for the prune.
+ */
+export function prunesTickedRows(file, headingLine) {
+  const src = SOURCES.find((s) => s.file === file)
+  return src !== undefined && src.pick === pickAudit && /^### \[x\]/.test(headingLine)
+}
+
+/**
+ * The archive entries in a text, in order: { file, section, date, line, run, text }.
+ * `run` counts the prune runs: a run appends its entries after one blank line
+ * and with none between them, so a blank line between two entries starts a new run.
+ */
 export function parseArchive(text) {
   const out = []
   const re = /^<!-- plan-prune begin file=(\S+) section=(.*) date=(\S+) line=(\d+) -->\n([\s\S]*?)<!-- plan-prune end -->\n/gm
-  for (const m of text.matchAll(re)) out.push({ file: m[1], section: m[2], date: m[3], line: Number(m[4]), text: m[5] })
+  let run = 0
+  let lastEnd = -1
+  for (const m of text.matchAll(re)) {
+    if (lastEnd >= 0 && m.index !== lastEnd) run++
+    lastEnd = m.index + m[0].length
+    out.push({ file: m[1], section: m[2], date: m[3], line: Number(m[4]), run, text: m[5] })
+  }
   return out
 }
 
-/** Put an archive's entries for one file back into the file's text, each at its original line. */
+/**
+ * Put an archive's entries for one file back into the file's text. A run's
+ * `line`s count the file as that run found it, so the runs are undone newest
+ * first and, inside a run, each entry goes back at its own line in order.
+ */
 export function restore(sourceText, archiveText, file) {
-  const entries = parseArchive(archiveText)
-    .filter((e) => e.file === file)
-    .sort((a, b) => a.line - b.line)
+  const entries = parseArchive(archiveText).filter((e) => e.file === file)
   const { lines } = splitLines(sourceText)
   let result = lines
-  for (const e of entries) {
-    const at = Math.min(e.line - 1, result.length)
-    result = [...result.slice(0, at), ...e.text.replace(/\n$/, '').split('\n'), ...result.slice(at)]
+  const runs = [...new Set(entries.map((e) => e.run))].sort((a, b) => b - a)
+  for (const run of runs) {
+    const batch = entries.filter((e) => e.run === run).sort((a, b) => a.line - b.line)
+    for (const e of batch) {
+      const at = Math.min(e.line - 1, result.length)
+      result = [...result.slice(0, at), ...e.text.replace(/\n$/, '').split('\n'), ...result.slice(at)]
+    }
   }
   return result.join('\n') + '\n'
 }
@@ -293,17 +328,18 @@ function readIf(file) {
  * Prune a tree. Returns { today, files: [{ file, before, after, budget, rows, moved }], writes }.
  * With `dryRun` nothing is written.
  */
-export function prune(root, { today, dryRun = false } = {}) {
+export function prune(root, { today, dryRun = false, onePass = false } = {}) {
   const day = today ?? new Date().toISOString().slice(0, 10)
   const files = []
   const writes = []
   let entries = ''
-  const plans = SOURCES.map((s) => ({ file: s.file, plan: null, src: s }))
+  // The one pass reads plan/CANDIDATES.md alone.
+  const plans = SOURCES.filter((s) => !onePass || s.pick === pickCandidates).map((s) => ({ file: s.file, plan: null, src: s }))
   for (const p of plans) {
     const text = readIf(path.join(root, p.file))
-    if (text !== null) p.plan = planFile(text, p.src, day)
+    if (text !== null) p.plan = planFile(text, p.src, day, onePass)
   }
-  const notes = readIf(path.join(root, NOTES_FILE))
+  const notes = onePass ? null : readIf(path.join(root, NOTES_FILE))
   const planList = [...plans]
   if (notes !== null) planList.push({ file: NOTES_FILE, plan: planNotes(notes, NOTES_CAP) })
   for (const p of planList) {
@@ -343,11 +379,13 @@ function describe(result, dryRun) {
 
 function main(argv) {
   let dryRun = false
+  let onePass = false
   let today
   let root = ROOT
   for (let i = 0; i < argv.length; i++) {
     const a = argv[i]
     if (a === '--dry-run') dryRun = true
+    else if (a === '--one-pass') onePass = true
     else if (a === '--today') today = argv[++i]
     else if (a === '--root') root = path.resolve(argv[++i])
     else {
@@ -359,7 +397,7 @@ function main(argv) {
     console.error('plan-prune: --today takes YYYY-MM-DD')
     return 2
   }
-  console.log(describe(prune(root, { today, dryRun }), dryRun))
+  console.log(describe(prune(root, { today, dryRun, onePass }), dryRun))
   return 0
 }
 

@@ -6,7 +6,8 @@ import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
-import { ALLOWLIST, ignoredBy, loadAllowlist, parseRoot, pathOf, refsInLine, resolveRepoPath, run, scanText, scannedFiles } from './check-skill-anchors.mjs'
+import { ALLOWLIST, check, ignoredBy, loadAllowlist, parseRoot, pathOf, refPointerOf, refsInLine, resolveRepoPath, run, scanText, scannedFiles } from './check-skill-anchors.mjs'
+import { fenceStep } from './check-instruction-chain.mjs'
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 const SCRIPT = join(ROOT, 'scripts', 'check-skill-anchors.mjs')
@@ -214,19 +215,115 @@ test('resolveRepoPath: root first, a link also from its folder, never above the 
     } finally { rmSync(dir, { recursive: true, force: true }) }
 })
 
-test('the scan reads skills/ and .claude/commands/ and nothing else', () => {
+test('the scan reads skills/, .claude/commands/, .claude/skills/** and .claude/agents/*.md and nothing else', () => {
     const dir = fixture('x\n')
     mkdirSync(join(dir, '.claude', 'commands'), { recursive: true })
+    mkdirSync(join(dir, '.claude', 'skills', 'k', 'lenses'), { recursive: true })
+    mkdirSync(join(dir, '.claude', 'agents', 'nested'), { recursive: true })
+    writeFileSync(join(dir, '.claude', 'skills', 'k', 'SKILL.md'), 'x\n')
+    writeFileSync(join(dir, '.claude', 'skills', 'k', 'lenses', 'l.md'), 'x\n')
+    writeFileSync(join(dir, '.claude', 'agents', 'nested', 'n.md'), 'x\n')
+    writeFileSync(join(dir, '.claude', 'agents', 'note.txt'), 'x\n')
     mkdirSync(join(dir, 'skills', 'sub'), { recursive: true })
     writeFileSync(join(dir, '.claude', 'commands', 'c.md'), 'x\n')
     writeFileSync(join(dir, 'skills', 'sub', 's.md'), 'x\n')
     writeFileSync(join(dir, 'skills', 'notes.txt'), 'x\n')
     writeFileSync(join(dir, 'plan', 'other.md'), 'x\n')
+    writeFileSync(join(dir, '.claude', 'agents', 'a.md'), 'x\n')
     try {
-        assert.deepEqual(scannedFiles(dir).sort(), ['.claude/commands/c.md', 'skills/sub/s.md', 'skills/v.md'])
+        assert.deepEqual(scannedFiles(dir).sort(), ['.claude/agents/a.md', '.claude/commands/c.md', '.claude/skills/k/SKILL.md', '.claude/skills/k/lenses/l.md', 'skills/sub/s.md', 'skills/v.md'])
     } finally { rmSync(dir, { recursive: true, force: true }) }
     const real = scannedFiles(ROOT)
     assert.ok(real.includes('skills/next/build.md') && real.includes('.claude/commands/next.md'))
+    assert.ok(real.includes('.claude/skills/pitch/SKILL.md') && real.includes('.claude/agents/scout.md'))
+})
+
+test('A22: a dead path in a design skill or an agent file fails with its file and line', () => {
+    const dir = fixture('x\n', { agents: ['scout'] })
+    mkdirSync(join(dir, '.claude', 'skills', 'k'), { recursive: true })
+    writeFileSync(join(dir, '.claude', 'skills', 'k', 'SKILL.md'), '# k\n\nRead `plan/gone/a.md`.\n')
+    writeFileSync(join(dir, '.claude', 'agents', 'scout.md'), 'a\nRead `plan/gone/b.md`.\n')
+    try {
+        const f = lines(dir).sort()
+        assert.equal(f.length, 2, f.join('; '))
+        assert.match(f[0], /^\.claude\/agents\/scout\.md:2: names plan\/gone\/b\.md/)
+        assert.match(f[1], /^\.claude\/skills\/k\/SKILL\.md:3: names plan\/gone\/a\.md/)
+    } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('A21: a three-backtick line inside a four-backtick fence does not close it; the outer close does', () => {
+    const text = ['`plan/a.md`', '````md', '```', '`plan/b.md`', '```', '`plan/c.md`', '````', '`plan/d.md`'].join('\n')
+    assert.deepEqual(scanText(text, TOPS).map(h => [h.ref, h.line]), [['plan/a.md', 1], ['plan/d.md', 8]])
+    assert.deepEqual(fenceStep('```', '````'), { fence: '````', marker: true })
+    assert.deepEqual(fenceStep('````', '````'), { fence: null, marker: true })
+    assert.deepEqual(fenceStep('```js', '```'), { fence: '```', marker: true }, 'a line with an info string does not close')
+    assert.deepEqual(fenceStep('plain', null), { fence: null, marker: false })
+    const dir = fixture('Read `plan/real.md`.\n````md\n```\n`plan/gone/inner.md`\n```\n`plan/gone/still-inner.md`\n````\nThen `plan/gone/after.md`.\n')
+    try {
+        const f = lines(dir)
+        assert.equal(f.length, 1, f.join('; '))
+        assert.match(f[0], /^skills\/v\.md:8: names plan\/gone\/after\.md/)
+    } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('a double-backtick span pairs with its own closer and holds a single backtick', () => {
+    assert.deepEqual(refsInLine('see ``plan/a.md`` and `plan/b.md`', TOPS).map(r => r.ref), ['plan/a.md', 'plan/b.md'])
+    assert.deepEqual(refsInLine('see `` `x` plan/a.md `` ok', TOPS).map(r => r.ref), ['plan/a.md'])
+})
+
+// A20: a `<ref>:<path>` pointer is checked at the ref when git resolves it.
+function gitFixture(verb, opts) {
+    const dir = fixture(verb, opts)
+    const g = (...a) => spawnSync('git', ['-C', dir, '-c', 'user.name=t', '-c', 'user.email=t@example.com', '-c', 'commit.gpgsign=false', ...a], { encoding: 'utf8' })
+    assert.equal(g('init', '-q').status, 0)
+    assert.equal(g('add', 'plan/real.md').status, 0)
+    assert.equal(g('commit', '-q', '-m', 'one').status, 0)
+    return dir
+}
+
+test('A20: a ref pointer whose path is missing at a resolvable ref fails; one that is there passes', () => {
+    const dir = gitFixture('Old: `HEAD:plan/real.md`, dead: `HEAD:plan/gone/x.md`, link [l](HEAD:plan/real.md).\n')
+    try {
+        const { failures, skips } = check(dir)
+        assert.equal(failures.length, 1, failures.join('; '))
+        assert.match(failures[0], /^skills\/v\.md:1: names plan\/gone\/x\.md at HEAD, which has no such path/)
+        assert.deepEqual(skips, [])
+    } finally { rmSync(dir, { recursive: true, force: true }) }
+})
+
+test('A20: an unresolvable ref or a placeholder ref is a skip, never a pass or a failure', () => {
+    const text = 'a `nosuchref:plan/x.md`, b `pr-<n>:plan/x.md`, c `origin/<base>:plan/README.md`, d `6848a79eb^:skills/x.md`.\n'
+    const dir = gitFixture(text)
+    try {
+        const { failures, skips } = check(dir)
+        assert.deepEqual(failures, [])
+        assert.equal(skips.length, 4, skips.join('; '))
+        assert.match(skips[0], /^skills\/v\.md:1: nosuchref:plan\/x\.md: ref nosuchref does not resolve here, not checked/)
+    } finally { rmSync(dir, { recursive: true, force: true }) }
+    const notRepo = fixture(text)
+    try {
+        const { failures, skips } = check(notRepo)
+        assert.deepEqual(failures, [])
+        assert.equal(skips.length, 4)
+    } finally { rmSync(notRepo, { recursive: true, force: true }) }
+})
+
+test('A20: a ref pointer can be allowlisted with its reason, and the entry is used even when the ref is skipped', () => {
+    const dead = { ref: 'HEAD:plan/gone/x.md', reason: 'Kit-owned: a pointer into the kit history.' }
+    const dir = gitFixture('`HEAD:plan/gone/x.md`\n', { allow: [dead] })
+    try { assert.deepEqual(lines(dir), []) } finally { rmSync(dir, { recursive: true, force: true }) }
+    const shallow = fixture('`nosuchref:plan/x.md`\n', { allow: [{ ref: 'nosuchref:plan/x.md', reason: 'Kit-owned: x.' }] })
+    try { assert.deepEqual(lines(shallow), []) } finally { rmSync(shallow, { recursive: true, force: true }) }
+})
+
+test('a ref pointer is read as a pointer, not as a path or a URL', () => {
+    assert.deepEqual(refPointerOf('6848a79eb^:skills/plan-a-phase.md', TOPS), { gitRef: '6848a79eb^', gitPath: 'skills/plan-a-phase.md' })
+    assert.deepEqual(refPointerOf('origin/main:plan/README.md', TOPS), { gitRef: 'origin/main', gitPath: 'plan/README.md' })
+    assert.deepEqual(refPointerOf('pr-<n>:plan/x.md.', TOPS), { gitRef: 'pr-<n>', gitPath: 'plan/x.md' })
+    assert.equal(refPointerOf('https://example.com/a.md', TOPS), null)
+    assert.equal(refPointerOf('scripts/x.mjs:12', TOPS), null)
+    assert.equal(refPointerOf('main:plan/dir', TOPS), null, 'no extension, no file')
+    assert.deepEqual(refsInLine('git `6848a79eb^:plan/x.md` and `plan/y.md`', TOPS).map(r => [r.kind, r.ref]), [['gitref', '6848a79eb^:plan/x.md'], ['path', 'plan/y.md']])
 })
 
 // A11: the retired v1 files are named as a git ref, never as a file to read.

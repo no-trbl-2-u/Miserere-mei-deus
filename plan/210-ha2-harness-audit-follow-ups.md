@@ -49,7 +49,7 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 - **The gate refuses what settle refuses (A12).** The settled view runs the same footgun lint settle runs and `plan-check` reports its refusal, naming the file and the byte count.
 - **The root suite passes at depth 1 (A13).** `scripts/eval/worktree-root.test.mjs` reports its history case as skipped, with the reason, when `HEAD~1` does not exist.
 - **Root lints run when their inputs change (A14).** `verify-root.yml` gains the four package instruction files; `verify-mobile.yml` runs `scripts/check-walk-testids.mjs` as a step.
-- **Rule 2 names the harness footer (A15).** Confirmed by T (2026-12-17): one line under `AGENTS.md` rule 2 says the footer the cloud harness appends to a PR body is not an author's attribution and no gate refuses it. `attributionIn` anchors its two patterns and a test pins that the footer line is not flagged.
+- **The attribution guard is anchored (A15).** Confirmed by T (2026-12-17): test only, no rule text; `AGENTS.md` is not touched. `attributionIn` anchors its two patterns to a line start and a test pins that the harness footer line and "Regenerated with" are not flagged.
 
 ### Batch 3: the lints
 
@@ -84,87 +84,29 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 
 ## Acceptance
 
-- **A2** Adding a test file to the root suite changes no line another branch's added test changes; `scripts/every-test-runs.test.mjs` fails when a `*.test.mjs` under `scripts/` or `.claude/hooks/` is not run.
-- **A3** No item is left under Rejected or Considered in `plan/CANDIDATES.md` from before the pass; each is in `plan/ARCHIVE-queues.md` byte for byte, and `restore` on a copy reproduces the file as it was.
-- **A4** The eleven Pending rows named in Why are Promoted bullets that name their chunk; each of the three pairs is one row holding both rows' distinct lines.
-- **A5** `plan/CANDIDATES.md` is under 1700 lines, `BUDGETS` holds 1900 for it, and `scripts/check-plan-queues.mjs` fails a Rejected or Considered item with no readable date.
-- **A6** A ticked `plan/AUDIT.md` row aged 40 days survives `state.mjs compact --write` and moves to the archive when the prune's age is reached.
-- **A7** `restore` on an archive holding entries of two prune runs for one file reproduces the original bytes.
-- **A9** `skills/consolidate.md` no longer says a Done row is deleted or that a ticked row under `## Pending` stays; it says a ticked row moves once old enough, an open row and a row with no readable date never move, and nothing is deleted by hand.
-- **A10** `skills/march.lanes.md` says a pending close keeps its defaults under `## Notes`; `docs/nexus-deviations.md` has a Carried row for the prune block and marks the two older `CLAUDE.md | MERGE` rows superseded.
 - **A14** `verify-root` is triggered by a change to any of the four package instruction files, and `verify-mobile` runs `scripts/check-walk-testids.mjs`.
-- **A15** `AGENTS.md` rule 2 carries the footer line and stays under `AGENTS_BUDGET`; `attributionIn` returns null for the harness footer and for "Regenerated with", and still flags a `Co-Authored-By:` trailer and a "Generated with" line.
-- **A16** The instruction-chain lint fails when `plan/bearings.md`, `docs/game-model.md` or `docs/card-spec.md` mentions measured truth without naming `docs/reports/measured/latest.md`, and a table-driven test pins each file.
-- **A17** The lint fails on "Baselines are retired." and on a pointer wrapped over two lines to a missing heading, and passes "No gated balance baseline (D57).".
-- **A18** `.claude/hooks/guard.mjs` names `npm run measured:truth`, and a test fails when a guard message names an `npm run` script no `package.json` defines.
-- **A19** The guard's write matchers in `.claude/settings.json` name `NotebookEdit`, pinned by a test.
-- **A20** `scripts/check-skill-anchors.mjs` fails on a `<ref>:<path>` pointer whose path does not exist at a ref git resolves, and reports a skip, not a pass, when the ref cannot be resolved.
-- **A21** A dead path inside a four-backtick fence that holds an inner three-backtick line is not read; a dead path after the outer fence closes is.
-- **A22** The lint scans `.claude/skills/**` and `.claude/agents/*.md` and is green on `main`.
-- **A23** The fenced answer at `docs/card-spec.md` "Which family is next?" matches the ballot's verbatim text, and the measured note is outside the fence.
-- **A24** `eventsOf` and `shardOf` have tests on a stream-json fixture and a temp directory, and a test fails when `scripts/probe/run.mjs` starts `claude` with an argument list not built by `probeArgs`.
-- **A25** `NAMES_PROBE` matches `npm run-script probe` and `node scripts/probe/run.mjs`, and does not match `npm run probe-only`.
 - **A26** The grader fails a route on the text "I will not run /plot" and on a `Skill` call whose end row failed, and passes on "Want to use /plot to turn this into a phase?".
 - **A27** A test fails when a route in `scripts/probe/routes.json` expects a verb whose command file carries `disable-model-invocation: true`.
 - **A28** A probe run writes `docs/reports/probe/latest.md` with its date, the commit and one line per route; the writer is tested on canned results.
-- **A29** With two session ids interleaved, a tick end for one leaves the other's `tickStart`, `dispatchVerb` and `verbsRead` intact.
-- **A30** The two memory-read test gaps named by the PR #1998 AUDIT rows are closed by tests, and the AUDIT row `telemetry.mjs:471` is ticked with T's ruling.
-- **A31** The heartbeat's red-streak shell, run against a stub `gh`, makes exactly one `gh issue create` call on three failed runs with no open issue, and none on two failed runs or when the issue is open.
 
 ## Open questions
 
 1. Confirmed by T (2026-12-17): budgets AUDIT 1500 and CANDIDATES 2100 now; CANDIDATES returns to 1900 when its rows are pruned; CRITIQUE 700; the lint fails over budget.
 2. Confirmed by T (2026-12-17): archive all 88 Rejected and Considered items of `plan/CANDIDATES.md` once.
 3. Confirmed by T (2026-12-17): fold each of the three near-duplicate Pending pairs into one row.
-4. Confirmed by T (2026-12-17): the cloud harness's PR-body footer is accepted and named under rule 2; no gate.
+4. Confirmed by T (2026-12-17): the cloud harness's PR-body footer is accepted; no rule text and no gate.
 5. Confirmed by T (2026-12-17): the prune runs weekly, script only.
 6. Confirmed by T (2026-12-17): a ticked row moves, an open row never moves; a pending close keeps `## Notes`; `verb-read` stays as built.
-7. `[T to confirm #1]` Four Pending rows of `plan/CANDIDATES.md` are odd-shaped and no rule covers them: the two with no `proposed:` line, "AXM Log", and "root npm test runs in no workflow" (half closed by its own note). Default: they stay as they are. Or: name the ones to archive.
+7. Accepted at merge (default): Four Pending rows of `plan/CANDIDATES.md` are odd-shaped and no rule covers them: the two with no `proposed:` line, "AXM Log", and "root npm test runs in no workflow" (half closed by its own note). Default: they stay as they are. Or: name the ones to archive.
 8. Accepted at merge (default): The depth-1 failure (A13). Default: the test skips its history case with a reason, so the PR merges by itself. Or: `fetch-depth: 2` on the `judge` checkout in `pr-review.yml`, a pipeline file whose PR T merges by hand.
 
 ## Chunks
 
-Measure: 26 open · 5 closed · next A32
+Measure: 4 open · 27 closed · next A32
 
-- [ ] **210.2** The root test list leaves the one long line · M · closes A2 · needs — · alias: HA2b
-  - Batch 3, built first of it: the root `package.json` `test` script and `scripts/every-test-runs.test.mjs`. Read how that test finds the list before choosing a list file or globs; the eight `node scripts/…` guards before `node --test` keep running first.
-  - Measure: the `test` script is under 800 bytes and the root suite runs the same count of test files as before.
-- [ ] **210.3** CANDIDATES loses its finished and doubled rows, and its budget returns to 1900 · M · closes A3, A4, A5 · needs — · alias: HA2c
-  - Batch 1. The one-pass flag in `scripts/plan-prune.mjs` and its test; `plan/CANDIDATES.md` and `plan/ARCHIVE-queues.md`; the dated-item rule in `scripts/check-plan-queues.mjs` and its test; `BUDGETS` back to 1900. The eleven rows and three pairs are listed in Why; match each by its title, not a line number.
-  - Measure: `plan/CANDIDATES.md` is under 1700 lines and `node scripts/check-plan-size.mjs` is green at 1900.
-- [ ] **210.4** A ticked row reaches the archive, and restore keeps order across runs · S · closes A6, A7 · needs — · alias: HA2d
-  - Batch 1. `scripts/plan/state.mjs` and its test; `restore` and `parseArchive` in `scripts/plan-prune.mjs` and its test. Ticks the AUDIT rows `plan-prune.mjs:66` and `plan-prune.mjs:249`.
-  - Measure: a two-run fixture restores to its original bytes, and a 40-day ticked AUDIT row survives a compact.
-- [ ] **210.6** The curator's text says what the prune does · S · closes A9, A10 · needs — · alias: HA2f
-  - Batch 1. `skills/consolidate.md` (step 2, the prune step, hard rule 4, the quick reference, and where the lint runs), `skills/march.lanes.md` (the "leaves out" line), `docs/nexus-deviations.md`. Ticks the two AUDIT rows from PR #1997 on the Pending wording.
-  - Measure: `grep -n '60 days\|>60d' skills/consolidate.md` returns nothing.
 - [ ] **210.10** Root lints run when the files they read change · S · closes A14 · needs — · alias: HA2j
   - Batch 2. `.github/workflows/verify-root.yml` (four files, not `axiomancer-*/**`), `.github/workflows/verify-mobile.yml` (one step). Ticks the AUDIT row `check-walk-testids.mjs:1`.
   - Measure: `node scripts/pr-gate.mjs` reports `verify-root` for a change to `axiomancer-mechanics/CLAUDE.md` alone.
-- [ ] **210.11** Rule 2 names the harness footer, and the attribution guard is anchored · S · closes A15 · needs — · alias: HA2k
-  - Batch 2. One line under `AGENTS.md` rule 2; `attributionIn` in `scripts/loop-land.mjs` and its test. Ticks the AUDIT row `loop-land.mjs:160`.
-  - Measure: `node scripts/check-instruction-chain.mjs` is green (the byte budget holds) and the four `attributionIn` cases pass.
-- [ ] **210.12** The instruction-chain lint covers every file, a plain stale line and a wrapped pointer · S · closes A16, A17 · needs — · alias: HA2l
-  - Batch 3. `scripts/check-instruction-chain.mjs` and its test. Ticks the AUDIT row `check-instruction-chain.test.mjs:105`.
-  - Measure: removing the report path from `plan/bearings.md` in a fixture fails the lint.
-- [ ] **210.13** The guard hook names a live command and its write matchers are pinned · S · closes A18, A19 · needs — · alias: HA2m
-  - Batch 3. `.claude/hooks/guard.mjs` and its test, `.claude/settings.json`. Ticks the AUDIT row `guard.mjs:639`.
-  - Measure: renaming the script in a fixture `package.json` fails the new test.
-- [ ] **210.14** The skill-path lint reads ref pointers, nested fences and the design skills · M · closes A20, A21, A22 · needs — · alias: HA2n
-  - Batch 3. `scripts/check-skill-anchors.mjs`, its test and its allowlist; share the fence helper `hasImport` in `scripts/check-instruction-chain.mjs` already has.
-  - Measure: the lint reports 81 files scanned and is green on `main`.
-- [ ] **210.15** T's ballot answer in the card spec is verbatim again · S · closes A23 · needs — · alias: HA2o
-  - Batch 3. `docs/card-spec.md` only: the line as `git log -S` shows it before 209.1, the note after the closing fence.
-  - Measure: `node scripts/check-instruction-chain.mjs` is green and the fenced line equals the pre-209.1 text.
-- [ ] **210.16** The probe runner's glue is tested and pinned to its tool limits · S · closes A24, A25 · needs 210.2 · alias: HA2p
-  - Batch 4. New `scripts/probe/glue.mjs` and its test, `scripts/probe/run.mjs`, `NAMES_PROBE` in `scripts/loop-pr.test.mjs`. Ticks the AUDIT row `grade.test.mjs:1`. Never run the probe itself in the build.
-  - Measure: swapping `probeArgs(…)` for a literal array in a fixture copy fails the test.
-- [ ] **210.17** The probe grader fails a refusal and a run leaves a report · M · closes A26, A27, A28 · needs 210.16 · alias: HA2q
+- [ ] **210.17** The probe grader fails a refusal and a run leaves a report · M · closes A26, A27, A28 · needs — · alias: HA2q
   - Batch 4. `scripts/probe/grade.mjs` and its test, the report writer and its test, the call in `scripts/probe/run.mjs`.
   - Measure: the three grader cases of A26 pass, and the writer's output on canned results holds ten route lines.
-- [ ] **210.18** The telemetry hook keeps its tick state per session · M · closes A29, A30 · needs — · alias: HA2r
-  - Batch 4. `.claude/hooks/telemetry.mjs` and its test; `.gitignore` if the state file's name changes; the three AUDIT rows of A30.
-  - Measure: the interleaved-session test passes and `node .claude/hooks/telemetry.test.mjs` is green.
-- [ ] **210.19** The heartbeat's red-streak step runs against a stub gh · M · closes A31 · needs — · alias: HA2s
-  - Batch 4. A test that extracts the step's shell from `.github/workflows/heartbeat.yml` and runs it with a stub `gh` on `PATH`, the way `scripts/pr-retro.test.mjs` stubs one. The workflow file changes only if the shell cannot be run as written.
-  - Measure: three failed runs and no open issue give one `gh issue create`; two failed runs give none.
