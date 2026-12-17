@@ -911,3 +911,4 @@
 - 2026-12-17 · 210.4 (alias: HA2d) · Ticked AUDIT rows reach the archive; restore orders runs · d146c0ba..34876c73 (#2021)
 - 2026-12-17 · 210.6 (alias: HA2f) · The curator's text says what the prune does · 577af1af..577af1af (#2024)
 - 2026-12-17 · 210.14 (alias: HA2n) · Skill-path lint reads ref pointers, nested fences, design skills · 2683e616..2683e616 (#2025)
+- 2026-12-16 · 99.19 · A spec-paths test guards brief-pointer-drift · a091d700..a091d700 (#1981)

@@ -260,3 +260,6 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - Default taken: one shared `fenceStep` helper lives in `scripts/check-instruction-chain.mjs` (`hasImport` uses it); the anchors lint passes indent `Infinity` to keep reading fences at any list depth, `hasImport` keeps its 0 to 3 space rule.
 - Default taken: an allowlist entry for a ref pointer is keyed `<ref>:<path>` as written, and counts as used even when the ref is skipped, so a shallow CI clone never reports it stale.
 - The new scan of `.claude/skills/**` and `.claude/agents/*.md` found no dead path: no allowlist entry was added; 81 files scanned.
+
+- Defaults taken (no T in the loop): the test scans plan/NNN-*.md specs for backticked repo paths that do not exist, skipping lines that say the file is to be made, globs and plan/pending/. 15 hits in open specs (retired phase files, scripts a spec plans to build) are allowlisted with a reason each; none edited. Shown failing with a nonexistent docs path added to spec 99.
+- The full root gate was not run in the worktree (no node_modules); the new test, plan-check and check-lessons pass locally, CI runs the rest.
