@@ -202,3 +202,12 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - Defaults taken (no T in the loop): the guard is code, not a lint, because the trap is an environment refusal; `land` (the loop's PR open) retries `gh pr list` and `gh pr create` through `gh api` when the porcelain throws, and labels the PR with a second REST call. Other scripts that call GraphQL-backed `gh` are not retrofitted.
 
 - Defaults taken (no T in the loop): a worktree's missing node_modules cannot be cut by a test, so the guard is a preflight leg at the front of root `npm test` that fails with the real cause and the plan-only escape; built inline, as 99.25 was.
+
+- Defaults taken (no T in the loop): `telemetry/` file sections are left out inside `diffDigest` (through a new exported `withoutTelemetry`), so `prDigest` and every other caller share the rule; the `telemetry/` prefix is matched in place because `isBookkeeping` also covers `plan/`, which must keep changing the digest. Built inline by the pilot worker.
+
+- Built inline by the pilot worker (no nested builder). Defaults taken (no T in the loop):
+- Where the check lives: `settledView` in `scripts/plan/settled.mjs`, so plan-check and every other reader of the view get it. It applies a pending file's `## Edit identity/footguns.md` pairs to the list on disk, in settle's order, and calls `footgunsRefusal` (the check settle runs at write time); the cap is read from the config through it, never copied.
+- Why not `applyPlanChanges`: plan-check's `only` limits the view to `plan/`, so an edit of the list never reached the lint; the footgun pass therefore reads the list itself, outside `only`. A missing or doubled old text is skipped in this pass (the edit's own problem, reported where edits apply).
+- The `## Footguns` section needed no change: `parsePending` already refuses a line over `limits.footgunBytes`, and the view reports a pending file that does not parse. The test pins both routes.
+- No new import in a plan module (`settled.mjs` already imported `settle.mjs`), so `COPIED_SCRIPTS` in `scripts/pr-resolve.test.mjs` needs no entry.
+- The three AUDIT rows (`99.23.md:23`, `99.24.md:22`, `99.25.md:23`) are ticked in `plan/AUDIT.md`.

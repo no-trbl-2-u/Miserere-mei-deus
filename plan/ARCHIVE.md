@@ -898,3 +898,5 @@
 - 2026-12-17 · 210.1 (alias: HA2a) · Queue budgets are AUDIT 1500, CANDIDATES 2100, CRITIQUE 700 · c5083c9c..c5083c9c (#2011)
 - 2026-12-17 · 99.26 · Loop PR open and lookup fall back to REST when GraphQL is refused · 262b44ba..262b44ba (#1989)
 - 2026-12-17 · 99.27 · Root npm test fails first, naming a missing node_modules · 60461f5c..60461f5c (#1990)
+- 2026-12-17 · 210.7 (alias: HA2g) · A telemetry-only push keeps the last review's verdict · 2c0d2958..2c0d2958 (#2012)
+- 2026-12-17 · 210.8 (alias: HA2h) · The plan gate refuses a footgun line settle would refuse · 40c7240d..40c7240d (#2013)
