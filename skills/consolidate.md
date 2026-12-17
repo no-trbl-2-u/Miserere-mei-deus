@@ -61,7 +61,7 @@ own loop shape with its own cadence.
    row, a `## Pending` row and a row with no readable date never move. This is the one
    exception to rule 4 (git is the archive): `plan/ARCHIVE-queues.md` is append-only and
    exempt from every size budget. The budgets and ages are exported constants of the
-   script (`BUDGETS`, `AGES`, `NOTES_CAP`). Put the script's counts in the pass log (step 6).
+   script (`BUDGETS`, `AGES`, `NOTES_CAP`). `node scripts/check-plan-size.mjs` (in the root `npm test`) fails a queue file over its `BUDGETS` line count and says "run /consolidate". Put the script's counts in the pass log (step 6).
    <!-- /miserere:local -->
 
 3. **bearings.md — compact the prose, not the contract.**
