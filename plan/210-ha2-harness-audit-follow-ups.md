@@ -85,9 +85,6 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 ## Acceptance
 
 - **A14** `verify-root` is triggered by a change to any of the four package instruction files, and `verify-mobile` runs `scripts/check-walk-testids.mjs`.
-- **A26** The grader fails a route on the text "I will not run /plot" and on a `Skill` call whose end row failed, and passes on "Want to use /plot to turn this into a phase?".
-- **A27** A test fails when a route in `scripts/probe/routes.json` expects a verb whose command file carries `disable-model-invocation: true`.
-- **A28** A probe run writes `docs/reports/probe/latest.md` with its date, the commit and one line per route; the writer is tested on canned results.
 
 ## Open questions
 
@@ -102,11 +99,8 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 
 ## Chunks
 
-Measure: 4 open · 27 closed · next A32
+Measure: 1 open · 30 closed · next A32
 
 - [ ] **210.10** Root lints run when the files they read change · S · closes A14 · needs — · alias: HA2j
   - Batch 2. `.github/workflows/verify-root.yml` (four files, not `axiomancer-*/**`), `.github/workflows/verify-mobile.yml` (one step). Ticks the AUDIT row `check-walk-testids.mjs:1`.
   - Measure: `node scripts/pr-gate.mjs` reports `verify-root` for a change to `axiomancer-mechanics/CLAUDE.md` alone.
-- [ ] **210.17** The probe grader fails a refusal and a run leaves a report · M · closes A26, A27, A28 · needs — · alias: HA2q
-  - Batch 4. `scripts/probe/grade.mjs` and its test, the report writer and its test, the call in `scripts/probe/run.mjs`.
-  - Measure: the three grader cases of A26 pass, and the writer's output on canned results holds ten route lines.
