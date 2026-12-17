@@ -52,8 +52,6 @@
 
 - **A3** `CLAUDE.md` holds one `@AGENTS.md` import line. The lint fails when the line is gone and when `AGENTS.md` passes its byte budget (set at its size on the day plus a tenth). `docs/nexus-deviations.md` § Carried records that Miserere's `CLAUDE.md` imports the rules file.
 - **A6** `scripts/check-plan-size.mjs` runs in the root `npm test`, fails when a queue file passes its line budget, names the file, its count and "run /consolidate", and exempts `plan/ARCHIVE.md` and `plan/ARCHIVE-queues.md`. Its test is red on a fixture one line over.
-- **A10** `scripts/check-skill-anchors.mjs` runs in the root `npm test` and fails on a backticked or linked repo path in `skills/` or `.claude/commands/` that does not exist and is not on the allowlist. Each allowlist entry carries a reason; its test plants a dead path and sees it fail.
-- **A11** `skills/march.lanes.md`, `plan/bearings.md` and `skills/review.md` name no `plan/phases/`, `skills/plan-a-phase.md` or `plan/steps/01_build_plan.md` as a file to read; where the history matters the line names the git ref. The lint is green with nothing on the allowlist but kit-owned entries.
 
 ## Open questions
 
@@ -69,7 +67,7 @@
 
 ## Chunks
 
-Measure: 4 open · 11 closed · next A16
+Measure: 2 open · 13 closed · next A16
 
 - [ ] **209.2** `CLAUDE.md` imports `AGENTS.md`, and the lint pins it · S · closes A3 · needs — · alias: HA1b
   - `CLAUDE.md` (one `@AGENTS.md` line under the link sentence), `scripts/check-instruction-chain.mjs` and its test (the import line, the byte budget), `docs/nexus-deviations.md` § Carried. Label `review:rules-change`.
@@ -77,6 +75,3 @@ Measure: 4 open · 11 closed · next A16
 - [ ] **209.4** A size lint for the queue files · S · closes A6 · needs — · alias: HA1d
   - New `scripts/check-plan-size.mjs` and its test, the root test list, one line in `skills/consolidate.md` naming the lint.
   - Measure: the lint is green on `main` after 209.3 and red on a fixture one line over.
-- [ ] **209.8** A lint for the paths a skill names, and Miserere's own dead pointers fixed · M · closes A10, A11 · needs — · alias: HA1h
-  - New `scripts/check-skill-anchors.mjs`, its test and its allowlist file, the root test list; `skills/march.lanes.md` (the carried v1 block's two pointers), `plan/bearings.md` (two `plan/phases/` lines), `skills/review.md` (line 4; a pipeline path, so T merges). Spec 99's 99.19 guards brief anchors: share its path-resolving helper if 99.19 has landed, never fork it.
-  - Measure: `node scripts/check-skill-anchors.mjs` is green on the branch; deleting an allowlist entry for a `nexus/` link turns it red and names the file and line.
