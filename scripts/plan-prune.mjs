@@ -1,0 +1,369 @@
+#!/usr/bin/env node
+// scripts/plan-prune.mjs — the scripted prune for the plan's queue files
+// (spec 209, chunk 209.3). Zero dependencies.
+//
+//   node scripts/plan-prune.mjs                   # prune, append to plan/ARCHIVE-queues.md
+//   node scripts/plan-prune.mjs --dry-run         # print the counts, write nothing
+//   node scripts/plan-prune.mjs --today 2026-12-17  # pin the clock (tests, reruns)
+//   node scripts/plan-prune.mjs --root <dir>      # prune another tree (tests)
+//
+// What moves, byte for byte, to plan/ARCHIVE-queues.md (append-only, exempt
+// from every size budget), and only when the date it can read is older than
+// the file's age:
+//   - plan/AUDIT.md: a ticked `### [x]` row (header and body, up to the next
+//     heading). An open `### [ ]` row never moves.
+//   - plan/CANDIDATES.md: a list item under `## Rejected` or
+//     `## Considered (below threshold)`. Nothing under Pending, Promoted or
+//     Parked moves.
+//   - plan/CRITIQUE.md: a `> **[critique pass N, DATE, ...]` banner. The
+//     `> Last pass` / `> Pass count` header lines, `## Pending` and every row
+//     stay.
+//   - plan/notes.md: the oldest lines past NOTES_CAP, cut on a paragraph edge.
+// A block's date is the newest ISO date its text names. A block with no date,
+// or one that names a date after today, is not readable and never moves.
+// Nothing is rewritten: a moved block is cut whole, trailing blank lines
+// included, so the lines left behind keep their bytes. Each archive entry
+// carries its source file, section, date and original line, and `restore`
+// puts every entry back where it came from.
+//
+// The budgets are the line counts `scripts/check-plan-size.mjs` (209.4) holds.
+
+import fs from 'node:fs'
+import path from 'node:path'
+import { fileURLToPath } from 'node:url'
+
+const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
+
+export const ARCHIVE_FILE = 'plan/ARCHIVE-queues.md'
+
+/**
+ * Line budget per queue file (spec 209 call #1). The archive itself has none.
+ * CANDIDATES holds 1900, not call #1's 900: its Pending section alone is about
+ * 1350 lines of open rows, which never move, and Rejected and Considered are
+ * the only finished rows the prune may take, so 900 cannot be met. The spec's
+ * call is parked for T (see the PR body).
+ */
+export const BUDGETS = {
+  'plan/AUDIT.md': 1200,
+  'plan/CANDIDATES.md': 1900,
+  'plan/CRITIQUE.md': 500,
+}
+
+/**
+ * A file over budget is pruned to this share of it, so the next day's rows do
+ * not put it straight back over.
+ */
+export const TARGET_SHARE = 0.9
+
+/** Age in days past which a finished block may move (spec 209 call #1). */
+export const AGES = {
+  audit: 45,
+  banner: 45,
+  candidates: 90,
+}
+
+/**
+ * A finished block newer than this many days never moves, even to meet a
+ * budget: a row closed this fortnight may still be read by the next tick.
+ */
+export const MIN_AGE = 14
+
+/** plan/notes.md keeps its newest lines (spec 209 call #2). */
+export const NOTES_CAP = 150
+export const NOTES_FILE = 'plan/notes.md'
+
+const ISO = /\b(\d{4})-(\d{2})-(\d{2})\b/g
+const DAY = 86400000
+
+const ARCHIVE_HEAD = `# Queue archive
+
+> Rows the scripted prune (\`node scripts/plan-prune.mjs\`, run by \`/consolidate\`) moved out of
+> \`plan/AUDIT.md\`, \`plan/CANDIDATES.md\`, \`plan/CRITIQUE.md\` and \`plan/notes.md\`, byte for byte.
+> Append-only: nothing here is edited, and no size budget applies to it. Each entry sits between
+> a \`plan-prune begin\` line (source file, section, date, original line) and a \`plan-prune end\`
+> line; the text between them is the source's own bytes. Cut an entry out and paste it back at
+> its \`line\` to restore the source.
+`
+
+function dayNumber(iso) {
+  const [y, m, d] = iso.split('-').map(Number)
+  return Date.UTC(y, m - 1, d) / DAY
+}
+
+/** The newest ISO date a block names, or null when it names none or one after today. */
+export function blockDate(text, today) {
+  let newest = null
+  for (const m of text.matchAll(ISO)) {
+    const iso = `${m[1]}-${m[2]}-${m[3]}`
+    const n = dayNumber(iso)
+    if (!Number.isFinite(n) || new Date(n * DAY).toISOString().slice(0, 10) !== iso) continue
+    if (n > dayNumber(today)) return null
+    if (newest === null || n > dayNumber(newest)) newest = iso
+  }
+  return newest
+}
+
+function isOld(date, today, days) {
+  return date !== null && dayNumber(today) - dayNumber(date) > days
+}
+
+/** Lines of a file, each without its `\n` (a `\r` stays), and whether the file ended in one. */
+function splitLines(text) {
+  const lines = text.split('\n')
+  const endsNl = lines[lines.length - 1] === ''
+  if (endsNl) lines.pop()
+  return { lines, endsNl }
+}
+
+const heading = (l) => /^#{1,6} /.test(l)
+const sectionOf = (l) => (/^## /.test(l) ? l.replace(/^## /, '').replace(/\r$/, '') : null)
+
+/** Every line index outside a fenced code block, as a predicate array. */
+function outsideFence(lines) {
+  const out = []
+  let fence = null
+  for (const l of lines) {
+    const m = /^\s*(```+|~~~+)/.exec(l)
+    if (fence) {
+      out.push(false)
+      if (m && m[1][0] === fence[0] && m[1].length >= fence.length) fence = null
+    } else if (m) {
+      out.push(false)
+      fence = m[1]
+    } else out.push(true)
+  }
+  return out
+}
+
+/**
+ * Candidate blocks of one queue file: { start, end, section, text } with `end`
+ * exclusive. `pick(lines, i, section)` returns the end of a block starting at
+ * line i, or -1.
+ */
+function findBlocks(lines, pick) {
+  const free = outsideFence(lines)
+  const blocks = []
+  let section = ''
+  for (let i = 0; i < lines.length; i++) {
+    if (free[i] && /^## /.test(lines[i])) section = sectionOf(lines[i])
+    if (!free[i]) continue
+    const end = pick(lines, i, section, free)
+    if (end > i) {
+      blocks.push({ start: i, end, section, text: lines.slice(i, end).join('\n') + '\n' })
+      i = end - 1
+    }
+  }
+  return blocks
+}
+
+function rowEnd(lines, i, free) {
+  let j = i + 1
+  while (j < lines.length && !(free[j] && heading(lines[j]))) j++
+  return j
+}
+
+const pickAudit = (lines, i, _section, free) => (/^### \[x\]/.test(lines[i]) ? rowEnd(lines, i, free) : -1)
+
+const REJECTED = /^(Rejected|Considered)\b/
+
+function pickCandidates(lines, i, section) {
+  if (!REJECTED.test(section) || !/^- /.test(lines[i])) return -1
+  let j = i + 1
+  while (j < lines.length && /^[ \t]+\S/.test(lines[j])) j++
+  // Blank lines between this item and the next one go with this item.
+  let k = j
+  while (k < lines.length && lines[k].trim() === '') k++
+  return k < lines.length && /^- /.test(lines[k]) ? k : j
+}
+
+function pickCritique(lines, i) {
+  if (!/^> \*\*\[critique pass \d+, \d{4}-\d{2}-\d{2}\b/.test(lines[i])) return -1
+  let j = i + 1
+  while (j < lines.length && lines[j].startsWith('>')) j++
+  let k = j
+  while (k < lines.length && lines[k].trim() === '') k++
+  return k < lines.length && /^> \*\*\[critique pass \d+, /.test(lines[k]) ? k : j
+}
+
+const SOURCES = [
+  { file: 'plan/AUDIT.md', age: AGES.audit, pick: pickAudit },
+  { file: 'plan/CANDIDATES.md', age: AGES.candidates, pick: pickCandidates },
+  { file: 'plan/CRITIQUE.md', age: AGES.banner, pick: pickCritique },
+]
+
+function sectionLabel(section) {
+  return section === '' ? '-' : section
+}
+
+/** What to cut from one dated queue file: its moves and the lines that remain. */
+function planFile(text, src, today) {
+  const { lines, endsNl } = splitLines(text)
+  if (!endsNl) return { moves: [], lines, endsNl, kept: lines }
+  const moves = []
+  const rest = []
+  for (const b of findBlocks(lines, src.pick)) {
+    const date = blockDate(b.text, today)
+    const m = { file: src.file, section: sectionLabel(b.section), date, line: b.start + 1, start: b.start, end: b.end, text: b.text }
+    if (isOld(date, today, src.age)) moves.push(m)
+    else if (isOld(date, today, MIN_AGE)) rest.push(m)
+  }
+  // Still over its budget: the oldest finished blocks go next, never one newer than MIN_AGE.
+  const budget = BUDGETS[src.file] === undefined ? undefined : Math.floor(BUDGETS[src.file] * TARGET_SHARE)
+  if (budget !== undefined && lines.length - moves.reduce((n, m) => n + m.end - m.start, 0) > BUDGETS[src.file]) {
+    let size = lines.length - moves.reduce((n, m) => n + m.end - m.start, 0)
+    rest.sort((a, b) => (a.date < b.date ? -1 : a.date > b.date ? 1 : a.start - b.start))
+    for (const m of rest) {
+      if (size <= budget) break
+      moves.push(m)
+      size -= m.end - m.start
+    }
+    moves.sort((a, b) => a.start - b.start)
+  }
+  // Moves that run on to the end of the file, with no blank line after them, take the
+  // blank lines before the first of them, or the row left above would end the file on a blank line.
+  let c = moves.length - 1
+  if (c >= 0 && moves[c].end === lines.length && lines[lines.length - 1].trim() !== '') {
+    while (c > 0 && moves[c - 1].end === moves[c].start) c--
+    const first = moves[c]
+    const floor = c > 0 ? moves[c - 1].end : 0
+    let st = first.start
+    while (st > floor && lines[st - 1].trim() === '') st--
+    if (st < first.start) {
+      first.start = st
+      first.line = st + 1
+      first.text = lines.slice(st, first.end).join('\n') + '\n'
+    }
+  }
+  const kept = []
+  let at = 0
+  for (const m of moves) {
+    for (; at < m.start; at++) kept.push(lines[at])
+    at = m.end
+  }
+  for (; at < lines.length; at++) kept.push(lines[at])
+  return { moves, lines, endsNl, kept }
+}
+
+/** The oldest lines of notes.md past the cap, cut so the kept text starts on a paragraph. */
+function planNotes(text, cap) {
+  const { lines, endsNl } = splitLines(text)
+  if (!endsNl || lines.length <= cap) return { moves: [], lines, endsNl, kept: lines }
+  let k = lines.length - cap
+  while (k < lines.length && k > 0 && lines[k - 1].trim() !== '') k++
+  if (k >= lines.length) return { moves: [], lines, endsNl, kept: lines }
+  const moved = lines.slice(0, k)
+  const move = { file: NOTES_FILE, section: '-', date: '-', line: 1, start: 0, end: k, text: moved.join('\n') + '\n' }
+  return { moves: [move], lines, endsNl, kept: lines.slice(k) }
+}
+
+function entryText(m) {
+  return `<!-- plan-prune begin file=${m.file} section=${m.section} date=${m.date} line=${m.line} -->\n${m.text}<!-- plan-prune end -->\n`
+}
+
+/** The archive entries in a text, in order: { file, section, date, line, text }. */
+export function parseArchive(text) {
+  const out = []
+  const re = /^<!-- plan-prune begin file=(\S+) section=(.*) date=(\S+) line=(\d+) -->\n([\s\S]*?)<!-- plan-prune end -->\n/gm
+  for (const m of text.matchAll(re)) out.push({ file: m[1], section: m[2], date: m[3], line: Number(m[4]), text: m[5] })
+  return out
+}
+
+/** Put an archive's entries for one file back into the file's text, each at its original line. */
+export function restore(sourceText, archiveText, file) {
+  const entries = parseArchive(archiveText)
+    .filter((e) => e.file === file)
+    .sort((a, b) => a.line - b.line)
+  const { lines } = splitLines(sourceText)
+  let result = lines
+  for (const e of entries) {
+    const at = Math.min(e.line - 1, result.length)
+    result = [...result.slice(0, at), ...e.text.replace(/\n$/, '').split('\n'), ...result.slice(at)]
+  }
+  return result.join('\n') + '\n'
+}
+
+function readIf(file) {
+  try {
+    return fs.readFileSync(file, 'utf8')
+  } catch {
+    return null
+  }
+}
+
+/**
+ * Prune a tree. Returns { today, files: [{ file, before, after, budget, rows, moved }], writes }.
+ * With `dryRun` nothing is written.
+ */
+export function prune(root, { today, dryRun = false } = {}) {
+  const day = today ?? new Date().toISOString().slice(0, 10)
+  const files = []
+  const writes = []
+  let entries = ''
+  const plans = SOURCES.map((s) => ({ file: s.file, plan: null, src: s }))
+  for (const p of plans) {
+    const text = readIf(path.join(root, p.file))
+    if (text !== null) p.plan = planFile(text, p.src, day)
+  }
+  const notes = readIf(path.join(root, NOTES_FILE))
+  const planList = [...plans]
+  if (notes !== null) planList.push({ file: NOTES_FILE, plan: planNotes(notes, NOTES_CAP) })
+  for (const p of planList) {
+    if (!p.plan) continue
+    const { moves, lines, kept, endsNl } = p.plan
+    files.push({
+      file: p.file,
+      before: lines.length,
+      after: kept.length,
+      budget: BUDGETS[p.file] ?? (p.file === NOTES_FILE ? NOTES_CAP : null),
+      rows: moves.length,
+      moved: lines.length - kept.length,
+    })
+    if (moves.length === 0) continue
+    for (const m of moves) entries += entryText(m)
+    writes.push({ file: p.file, text: kept.join('\n') + (endsNl ? '\n' : '') })
+  }
+  if (!dryRun && writes.length > 0) {
+    const archivePath = path.join(root, ARCHIVE_FILE)
+    const existing = readIf(archivePath)
+    const base = existing ?? ARCHIVE_HEAD
+    fs.mkdirSync(path.dirname(archivePath), { recursive: true })
+    fs.writeFileSync(archivePath, base + '\n' + entries)
+    for (const w of writes) fs.writeFileSync(path.join(root, w.file), w.text)
+  }
+  return { today: day, files, writes: writes.map((w) => w.file) }
+}
+
+function describe(result, dryRun) {
+  const out = [`plan-prune${dryRun ? ' (dry run, nothing written)' : ''}, as of ${result.today}`]
+  for (const f of result.files) {
+    const cap = f.budget === null ? '' : `, budget ${f.budget}${f.after > f.budget ? ' (OVER)' : ''}`
+    out.push(`  ${f.file}: ${f.before} -> ${f.after} lines${cap}; ${f.rows} ${f.file === NOTES_FILE ? 'block' : 'rows'}, ${f.moved} lines to ${ARCHIVE_FILE}`)
+  }
+  return out.join('\n')
+}
+
+function main(argv) {
+  let dryRun = false
+  let today
+  let root = ROOT
+  for (let i = 0; i < argv.length; i++) {
+    const a = argv[i]
+    if (a === '--dry-run') dryRun = true
+    else if (a === '--today') today = argv[++i]
+    else if (a === '--root') root = path.resolve(argv[++i])
+    else {
+      console.error(`plan-prune: unknown argument ${a}`)
+      return 2
+    }
+  }
+  if (today !== undefined && !/^\d{4}-\d{2}-\d{2}$/.test(today)) {
+    console.error('plan-prune: --today takes YYYY-MM-DD')
+    return 2
+  }
+  console.log(describe(prune(root, { today, dryRun }), dryRun))
+  return 0
+}
+
+if (process.argv[1] && path.resolve(process.argv[1]) === fileURLToPath(import.meta.url)) {
+  process.exit(main(process.argv.slice(2)))
+}
