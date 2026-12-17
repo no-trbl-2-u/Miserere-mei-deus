@@ -1,6 +1,8 @@
 See [AGENTS.md](./AGENTS.md) for the monorepo guide, package layout, and hard
 rules.
 
+@AGENTS.md
+
 The autonomous **nexus** loop is live at the repo root: read
 [`plan/bearings.md`](./plan/bearings.md) for standing context and `skills/` for
 the loop verbs (`/next`, `/march`, `/iterate`, `/oversight`, …; nexus v2 since the NX1d cut-over, `plan/nexus.lock`). What ships next is `plan/README.md` (lanes, then the spec table); a chunk's requirements are its spec `plan/<NN>-<slug>.md`; what shipped is `plan/ARCHIVE.md`. Domain
@@ -77,7 +79,9 @@ invokes no verb writes nothing at all — it is the user talking, not a tick.
 A `verb-read` row (no `-end` pair) records a loop verb that `/march`
 dispatched by reading `skills/<verb>.md`, once per verb per tick, and only in
 a tick a loop verb's slash prompt opened; any other read of a verb file writes
-a `skill-file-read` row instead, once per verb per session.
+a `skill-file-read` row instead, once per verb per session. A read of `AGENTS.md`,
+`plan/bearings.md`, `plan/reflexes.md` or `identity/footguns.md` writes a `memory-read`
+row (no `-end` pair), once per file per session.
 A `-` in any column means the value was not knowable when the row was
 written — the hook never guesses. Behaviour is covered by
 `node .claude/hooks/telemetry.test.mjs` and

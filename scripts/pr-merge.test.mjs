@@ -558,7 +558,7 @@ test('a refused settle is a failure someone sees, and names why', () => {
     const why = /held back plan\/pending\/07\.1\.md: it would leave plan\/07-search\.md with no chunk/
     assert.match(settleFailure(refused), why)
     const lines = []
-    assert.match(reportSettle(() => refused, (s) => lines.push(s)), why)
+    assert.match(reportSettle(() => refused, (s) => lines.push(s), {}), why)
     assert.match(lines[0], /^::error::pr-settle: .*held back/)
     g(work, 'fetch', '-q', 'origin')
     assert.equal(g(work, 'rev-parse', 'origin/main'), tip, 'a refusal pushes nothing')
@@ -583,7 +583,7 @@ test('a settle with one file that empties a spec settles the rest, and names the
     assert.deepEqual(r.left, ['plan/pending/08.1.md'])
     assert.match(settleFailure(r), /held back plan\/pending\/08\.1\.md: it would leave plan\/08-maps\.md with no chunk: absorb the spec by hand/)
     const lines = []
-    reportSettle(() => r, (s) => lines.push(s))
+    reportSettle(() => r, (s) => lines.push(s), {})
     assert.match(lines.at(-1), /^::error::pr-settle: .*held back plan\/pending\/08\.1\.md/)
     g(work, 'fetch', '-q', 'origin')
     assert.equal(g(work, 'log', '-1', '--format=%s', 'origin/main'), 'plan: settle 07.1')

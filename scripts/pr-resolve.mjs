@@ -32,7 +32,8 @@
 // leave the PR red on check-deadlines.
 //
 // Before the scan it settles main's plan/pending/ files (`settleMain`, scripts/pr-settle.mjs,
-// phase NX1e): its one write to `main`, a `plan: settle` commit, pushed and never forced.
+// phase NX1e): its one write to `main`, a `plan: settle` commit, pushed and never forced. A settle
+// that will not apply names its pending files in the `settle_stuck` output (spec 209 A8).
 //
 // Never force-pushes, never rebases, and touches `main` only through that settle. A union merge of
 // an append-only file can double a row both sides edited (hunt's lesson
@@ -551,7 +552,11 @@ async function main() {
     // Settle first (phase NX1e): the push that started this run may be a merged PR whose
     // plan/pending/ files fold into the plan now. Never in the way of the scan, which runs to its
     // end, but a settle that refuses, errors or leaves a file pending fails this step, so the run
-    // goes red; the pending files keep counting as closed until a later push settles.
+    // goes red; the pending files keep counting as closed until a later push settles. A settle
+    // that will not apply also sets the step's `settle_stuck` output (the pending files) and a
+    // summary line, for the workflow's issue step (reportSettle, spec 209 A8); written here,
+    // before the scan, so a scan that later fails on a merge still carries it, and a scan that
+    // fails for any other reason never sets it.
     // Imported here, not at the top: the other modes (and the merge job, which imports this
     // file) need none of the plan scripts it loads.
     const { settleMain, reportSettle } = await import('./pr-settle.mjs')

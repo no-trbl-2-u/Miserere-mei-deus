@@ -45,6 +45,34 @@ test('pr-autofix fires on every verify-* workflow', () => {
   }
 })
 
+// --- ci-autofix.yml --------------------------------------------------------
+
+// Every verify-* workflow that runs on a push to main, read from the workflow
+// files, so a new gate that joins main is held to the list. The one exemption
+// is named here and its reason sits in ci-autofix.yml as a comment (spec 209.7).
+const CI_AUTOFIX_EXEMPT = { 'verify-art-department': 'a Python toolchain /fix-ci has not been shown to reproduce' }
+
+test('ci-autofix watches every verify-* workflow that runs on a push to main', () => {
+  const ci = read(`${WF}/ci-autofix.yml`)
+  const listed = ci.match(/^ {4}workflows: \[([^\]]*)\]/m)
+  assert.ok(listed, 'ci-autofix has a workflows list')
+  const watched = listed[1].split(',').map((s) => s.trim())
+  const onMain = fs.readdirSync(path.join(ROOT, WF)).filter((f) => /^verify-.*\.yml$/.test(f)).map((f) => f.replace(/\.yml$/, '')).filter((wf) => {
+    const on = read(`${WF}/${wf}.yml`).match(/^on:\n([\s\S]*?)(?=^\S)/m)?.[1] ?? ''
+    return /^ {2}push:\n(?: {4}.*\n)*? {4}branches:.*\bmain\b/m.test(on)
+  })
+  assert.ok(onMain.length >= 6, `found the verify-* workflows that push to main (${onMain.join(', ')})`)
+  for (const wf of onMain) {
+    if (wf in CI_AUTOFIX_EXEMPT) {
+      assert.ok(!watched.includes(wf), `${wf} is exempt, so it stays out of the list`)
+      assert.match(ci, /The art gate is the one exemption/, `${wf}'s reason is written in ci-autofix.yml`)
+    } else {
+      assert.ok(watched.includes(wf), `ci-autofix watches ${wf}`)
+    }
+  }
+  for (const wf of watched) assert.ok(onMain.includes(wf), `${wf} is a verify-* workflow that runs on a push to main`)
+})
+
 test('pr-autofix also fires on a failed pr-review run, gated on the verify-gate job', async () => {
   assert.match(autofix, /workflows: \[[^\]]*\bpr-review\b/)
   assert.match(autofix, /node scripts\/pr-autofix-gate\.mjs --run "\$RUN_ID"/)
@@ -115,6 +143,23 @@ test('pr-autofix runs /fix-ci --branch on Haiku with a 30-minute cap', () => {
   assert.match(autofix, /prompt: '\/fix-ci \$\{\{ needs\.gate\.outputs\.run_id \}\} --branch \$\{\{ needs\.gate\.outputs\.branch \}\}'/)
   assert.match(autofix, /model: 'haiku'/)
   assert.match(autofix, /timeout_minutes: 30/)
+})
+
+// --- the routing probes run by hand only (spec 209.12) -----------------------
+
+// `npm run probe` spends about ten headless sessions a run, so no workflow and
+// no skills/ file may name it (a name there is how a tick would come to run it).
+const NAMES_PROBE = /npm run probe(?![\w-])/
+const filesUnder = (dir, pick) => fs.readdirSync(path.join(ROOT, dir), { recursive: true }).filter((f) => pick.test(String(f))).map((f) => `${dir}/${f}`)
+
+test('no workflow and no skills/ file names `npm run probe`, and the script is still wired', () => {
+  assert.ok(NAMES_PROBE.test('npm run probe -- do-next'), 'control: the pattern matches a real call')
+  assert.ok(!NAMES_PROBE.test('npm run probe-only'), 'control: the pattern stops at the word')
+  const scanned = [...filesUnder(WF, /\.ya?ml$/), ...filesUnder('skills', /\.md$/)]
+  assert.ok(scanned.length > 40, `scanned the workflows and the skills (${scanned.length} files)`)
+  assert.deepEqual(scanned.filter((f) => NAMES_PROBE.test(read(f))), [])
+  assert.equal(JSON.parse(read('package.json')).scripts.probe, 'node scripts/probe/run.mjs')
+  assert.ok(fs.existsSync(path.join(ROOT, 'scripts/probe/run.mjs')))
 })
 
 // --- pr-resolve.yml --------------------------------------------------------
@@ -999,6 +1044,26 @@ test('no other skill dispatches /pilot, and it has a doorway', () => {
   assert.match(door, /- `peek \[<scope>\]` → [^\n]*launch nothing/)
   assert.match(door, /- `resume` →/)
   assert.match(door, /Argument: \$ARGUMENTS/)
+})
+
+// The verbs that never run are hidden from the model, their files kept (spec 209, HA1i / A12).
+const HIDDEN_VERBS = ['design', 'moderate', 'ship-asset', 'ship-migration', 'ship-data']
+
+test('the verbs that never run carry disable-model-invocation, every other shim does not', () => {
+  const hiddenLine = /^disable-model-invocation: true$/m
+  const front = (f) => /^---\r?\n([\s\S]*?)\r?\n---/.exec(read(`.claude/commands/${f}`))?.[1] ?? ''
+  const shims = fs.readdirSync(path.join(ROOT, '.claude/commands')).filter((f) => f.endsWith('.md'))
+  for (const v of HIDDEN_VERBS) {
+    assert.ok(shims.includes(`${v}.md`), `${v} has a shim`)
+    assert.match(front(`${v}.md`), hiddenLine, v)
+    assert.ok(fs.existsSync(path.join(ROOT, 'skills', `${v}.md`)), `skills/${v}.md is kept`)
+    assert.match(read(`.claude/commands/${v}.md`), new RegExp(`skills/${v}\\.md`), `${v} still loads its skill`)
+  }
+  for (const f of shims.filter((f) => !HIDDEN_VERBS.includes(f.replace(/\.md$/, '')))) {
+    assert.doesNotMatch(front(f), /disable-model-invocation/, f)
+  }
+  assert.match(front('next.md'), /^description: /m, 'positive control: the frontmatter reader sees keys')
+  assert.doesNotMatch(front('next.md'), hiddenLine, 'positive control: a visible shim does not match')
 })
 
 test("/heads-down is the kit's, stock but for the marked Retro line; ours is retired into /pilot", () => {

@@ -52,6 +52,18 @@ own loop shape with its own cadence.
    and commits. The metadata header (`> Last pass / Pass
    count`) is `/critique`'s — do not touch it.
 
+   <!-- miserere:local: the queue-file prune is scripted, never a model's judgment (spec 209, 209.3), kept by every sync -->
+   **Queue files — run the scripted prune.** `node scripts/plan-prune.mjs --dry-run`
+   prints the counts; then `node scripts/plan-prune.mjs` moves, byte for byte, the
+   finished and old rows (ticked `plan/AUDIT.md` rows, `plan/CANDIDATES.md` items under
+   Rejected and Considered, `plan/CRITIQUE.md` pass banners, the oldest lines of
+   `plan/notes.md` past 150) to `plan/ARCHIVE-queues.md`. Never move one by hand: an open
+   row, a `## Pending` row and a row with no readable date never move. This is the one
+   exception to rule 4 (git is the archive): `plan/ARCHIVE-queues.md` is append-only and
+   exempt from every size budget. The budgets and ages are exported constants of the
+   script (`BUDGETS`, `AGES`, `NOTES_CAP`). `node scripts/check-plan-size.mjs` (in the root `npm test`) fails a queue file over its `BUDGETS` line count and says "run /consolidate". Put the script's counts in the pass log (step 6).
+   <!-- /miserere:local -->
+
 3. **bearings.md — compact the prose, not the contract.**
    Three legal moves, applied section by section:
 

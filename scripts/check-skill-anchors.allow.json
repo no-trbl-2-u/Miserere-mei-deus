@@ -1,0 +1,96 @@
+{
+  "entries": [
+    {
+      "ref": "nexus/concepts/design-round-trip.md",
+      "reason": "Kit-owned: this file is in the nexus kit and the target lives only in the kit repo; Miserere does not fix it here (spec 209 Decisions), report it upstream."
+    },
+    {
+      "ref": "nexus/concepts/generators.md",
+      "reason": "Kit-owned: this file is in the nexus kit and the target lives only in the kit repo; Miserere does not fix it here (spec 209 Decisions), report it upstream."
+    },
+    {
+      "ref": "nexus/concepts/plan-shape.md",
+      "reason": "Kit-owned: this file is in the nexus kit and the target lives only in the kit repo; Miserere does not fix it here (spec 209 Decisions), report it upstream."
+    },
+    {
+      "ref": "nexus/customization/branding.md",
+      "reason": "Kit-owned: this file is in the nexus kit and the target lives only in the kit repo; Miserere does not fix it here (spec 209 Decisions), report it upstream."
+    },
+    {
+      "ref": "nexus/customization/data-layer.md",
+      "reason": "Kit-owned: this file is in the nexus kit and the target lives only in the kit repo; Miserere does not fix it here (spec 209 Decisions), report it upstream."
+    },
+    {
+      "ref": "nexus/customization/moderation-loop.md",
+      "reason": "Kit-owned: this file is in the nexus kit and the target lives only in the kit repo; Miserere does not fix it here (spec 209 Decisions), report it upstream."
+    },
+    {
+      "ref": "nexus/customization/plot-report.md",
+      "reason": "Kit-owned: this file is in the nexus kit and the target lives only in the kit repo; Miserere does not fix it here (spec 209 Decisions), report it upstream."
+    },
+    {
+      "ref": "nexus/customization/sub-agents.md",
+      "reason": "Kit-owned: this file is in the nexus kit and the target lives only in the kit repo; Miserere does not fix it here (spec 209 Decisions), report it upstream."
+    },
+    {
+      "ref": "nexus/playbooks/design-handoff.md",
+      "reason": "Kit-owned: this file is in the nexus kit and the target lives only in the kit repo; Miserere does not fix it here (spec 209 Decisions), report it upstream."
+    },
+    {
+      "ref": "nexus/playbooks/upgrade.md",
+      "reason": "Kit-owned: this file is in the nexus kit and the target lives only in the kit repo; Miserere does not fix it here (spec 209 Decisions), report it upstream."
+    },
+    {
+      "ref": "nexus/templates/design-prompt.md",
+      "reason": "Kit-owned: this file is in the nexus kit and the target lives only in the kit repo; Miserere does not fix it here (spec 209 Decisions), report it upstream."
+    },
+    {
+      "ref": "nexus/templates/plan/01-bootstrap.md",
+      "reason": "Kit-owned: this file is in the nexus kit and the target lives only in the kit repo; Miserere does not fix it here (spec 209 Decisions), report it upstream."
+    },
+    {
+      "ref": "nexus/templates/setup/00_files.md",
+      "reason": "Kit-owned: this file is in the nexus kit and the target lives only in the kit repo; Miserere does not fix it here (spec 209 Decisions), report it upstream."
+    },
+    {
+      "ref": "../../customization/bootstrap-automation.md",
+      "reason": "Kit-owned link, relative to the kit repo tree (not this repo); the verb is the kit's, Miserere does not fix it here (spec 209 Decisions)."
+    },
+    {
+      "ref": "../../customization/data-layer.md",
+      "reason": "Kit-owned link, relative to the kit repo tree (not this repo); the verb is the kit's, Miserere does not fix it here (spec 209 Decisions)."
+    },
+    {
+      "ref": "../../customization/external-services.md",
+      "reason": "Kit-owned link, relative to the kit repo tree (not this repo); the verb is the kit's, Miserere does not fix it here (spec 209 Decisions)."
+    },
+    {
+      "ref": "../../customization/moderation-loop.md",
+      "reason": "Kit-owned link, relative to the kit repo tree (not this repo); the verb is the kit's, Miserere does not fix it here (spec 209 Decisions)."
+    },
+    {
+      "ref": "../scripts/bootstrap.mjs",
+      "reason": "Kit-owned link, relative to the kit repo tree (not this repo); the verb is the kit's, Miserere does not fix it here (spec 209 Decisions)."
+    },
+    {
+      "ref": "../setup/bootstrap.example.json",
+      "reason": "Kit-owned link, relative to the kit repo tree (not this repo); the verb is the kit's, Miserere does not fix it here (spec 209 Decisions)."
+    },
+    {
+      "ref": "data/BACKLOG.md",
+      "reason": "Kit-owned: the kit verbs (march, iterate, triage, ship-data, ship-migration) read a data backlog; Miserere has no data layer (plan/bearings.md), so the file never exists here."
+    },
+    {
+      "ref": "plan/MOD_AUDIT.md",
+      "reason": "Kit-owned: the moderation audit trail of the kit moderate verb, which Miserere does not run (the verb is hidden, spec 209 A12)."
+    },
+    {
+      "ref": "brander",
+      "reason": "Kit-owned: the kit ship-asset verb spawns a brand-asset agent Miserere does not have (.claude/agents holds scout and playtester only)."
+    },
+    {
+      "ref": "<content-curator>",
+      "reason": "Kit-owned: a placeholder agent name in the kit verbs (iterate, ship-data) for a prose-drafting agent a project may define; Miserere defines none (content comes from T's briefs, D88, D99)."
+    }
+  ]
+}

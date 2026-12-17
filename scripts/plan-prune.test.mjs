@@ -1,0 +1,324 @@
+// scripts/plan-prune.test.mjs — fixtures for the scripted queue prune (spec 209, chunk 209.3).
+//   node --test scripts/plan-prune.test.mjs
+
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import fs from 'node:fs'
+import os from 'node:os'
+import path from 'node:path'
+import test from 'node:test'
+import { fileURLToPath } from 'node:url'
+
+import { AGES, ARCHIVE_FILE, BUDGETS, MIN_AGE, NOTES_CAP, blockDate, parseArchive, prune, restore } from './plan-prune.mjs'
+
+const TODAY = '2026-12-17'
+const SCRIPT = path.join(path.dirname(fileURLToPath(import.meta.url)), 'plan-prune.mjs')
+
+const AUDIT = `# Audit
+
+> Findings queue.
+
+### [x] [finding] an old finished row (PR #1 review, 2026-09-01)
+- category: finding
+- detail: closed 2026-09-02, shipped.
+
+### [x] [finding] a young finished row (PR #2 review, 2026-12-10)
+- category: finding
+- detail: closed 2026-12-11.
+
+### [x] [finding] a finished row with no date at all
+- category: finding
+- detail: nothing to read.
+
+### [x] [finding] a finished row that names a date after today
+- detail: old 2026-08-01 but due 2027-01-01.
+
+## Pending
+
+### [ ] [finding] an old open row (PR #3 review, 2026-08-01)
+- category: finding
+- detail: still open, so it stays.
+
+### [x] [tests] an old finished row under Pending (PR #4 review, 2026-08-05)
+- category: tests
+- detail: ticked in place.
+
+## Done
+
+### [x] [process] a finished row under Done (PR #5 review, 2026-10-01)
+- detail: moved.
+`
+
+const CANDIDATES = `# Phase candidates
+
+> Last pass: 2026-12-16 at commit abc
+> Pass count: 65
+
+## Pending
+
+### [ ] [score 5.0] an open candidate, 2026-01-01
+- proposed: 2026-01-01
+
+## Promoted
+
+- An old promoted row, 2026-01-01 (stays: Promoted never moves).
+
+## Rejected
+
+- An old rejected row: briefed via \`/plot\` 2026-07-01 as a phase.
+- An old rejected row that wraps:
+  its second line names 2026-07-02,
+  and its third names nothing.
+- A young rejected row, 2026-12-01.
+- A rejected row with no date.
+
+## Considered (below threshold)
+
+- Pass 12 (2026-08-20): no candidates.
+
+- Pass 63 (2026-12-13): no candidates.
+
+Earlier entries are archived elsewhere.
+
+- (pass 22) a row with no date.
+`
+
+const CRITIQUE = `# Critique log
+
+> Last pass: 2026-12-16 at commit 763296f58
+> Pass count: 131
+
+> External-observer feedback.
+
+> **[critique pass 131, 2026-12-16, commit 763296f58] Unattended tick.**
+> Zero fresh findings.
+
+> **[critique pass 100, 2026-10-01, commit 0f0727a8] Unattended tick.**
+> Zero fresh findings.
+
+> **[critique pass 99, 2026-09-30, commit 0f0727a9] Unattended tick.**
+> Zero fresh findings 2026-09-30.
+
+## Pending
+
+### [LOW] an open row from 2026-08-01
+- pass: 3
+
+## Done
+
+### [x] [LOW] a done row from 2026-08-01
+- pass: 2
+`
+
+function notesText(n) {
+  const out = []
+  for (let i = 1; i <= n; i++) {
+    out.push(`- note ${i} line one`, `  note ${i} line two`, '')
+  }
+  return out.join('\n')
+}
+
+function tree(files) {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'plan-prune-'))
+  fs.mkdirSync(path.join(root, 'plan'), { recursive: true })
+  for (const [f, t] of Object.entries(files)) fs.writeFileSync(path.join(root, f), t)
+  return root
+}
+
+const fixture = () => ({ 'plan/AUDIT.md': AUDIT, 'plan/CANDIDATES.md': CANDIDATES, 'plan/CRITIQUE.md': CRITIQUE, 'plan/notes.md': notesText(100) })
+
+function snapshot(root) {
+  const out = {}
+  for (const f of fs.readdirSync(path.join(root, 'plan'))) out[f] = fs.readFileSync(path.join(root, 'plan', f), 'utf8')
+  return out
+}
+
+test('the defaults are the ones spec 209 names', () => {
+  assert.deepEqual(AGES, { audit: 45, banner: 45, candidates: 90 })
+  assert.equal(NOTES_CAP, 150)
+  assert.equal(BUDGETS['plan/AUDIT.md'], 1200)
+  assert.equal(BUDGETS['plan/CRITIQUE.md'], 700)
+  assert.ok(MIN_AGE > 0)
+})
+
+test('blockDate reads the newest date and refuses a future one', () => {
+  assert.equal(blockDate('a 2026-01-02 b 2026-03-04 c', TODAY), '2026-03-04')
+  assert.equal(blockDate('no date here', TODAY), null)
+  assert.equal(blockDate('2026-01-02 and 2027-01-01', TODAY), null)
+  assert.equal(blockDate('not a date 2026-13-45', TODAY), null)
+})
+
+test('a ticked, old, dated AUDIT row moves; open, young, undated and future-dated rows stay', () => {
+  const root = tree(fixture())
+  prune(root, { today: TODAY })
+  const audit = fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8')
+  assert.ok(!audit.includes('an old finished row (PR #1'))
+  assert.ok(!audit.includes('a finished row under Done'))
+  assert.ok(!audit.includes('an old finished row under Pending'))
+  assert.ok(audit.includes('a young finished row'))
+  assert.ok(audit.includes('a finished row with no date at all'))
+  assert.ok(audit.includes('a finished row that names a date after today'))
+  assert.ok(audit.includes('an old open row'))
+  assert.ok(audit.includes('## Pending') && audit.includes('## Done'))
+  assert.ok(audit.startsWith('# Audit\n\n> Findings queue.\n'))
+})
+
+test('CANDIDATES moves only old dated items under Rejected and Considered', () => {
+  const root = tree(fixture())
+  prune(root, { today: TODAY })
+  const c = fs.readFileSync(path.join(root, 'plan/CANDIDATES.md'), 'utf8')
+  assert.ok(!c.includes('An old rejected row: briefed'))
+  assert.ok(!c.includes('its second line names 2026-07-02'))
+  assert.ok(!c.includes('Pass 12 (2026-08-20)'))
+  for (const keep of ['an open candidate', 'An old promoted row', 'A young rejected row', 'A rejected row with no date', 'Pass 63', 'Earlier entries are archived', '(pass 22) a row with no date']) {
+    assert.ok(c.includes(keep), keep)
+  }
+})
+
+test('CRITIQUE moves old pass banners and nothing else', () => {
+  const root = tree(fixture())
+  prune(root, { today: TODAY })
+  const c = fs.readFileSync(path.join(root, 'plan/CRITIQUE.md'), 'utf8')
+  assert.ok(!c.includes('critique pass 100'))
+  assert.ok(!c.includes('critique pass 99'))
+  assert.ok(c.includes('> Last pass: 2026-12-16 at commit 763296f58\n> Pass count: 131\n'))
+  assert.ok(c.includes('critique pass 131'))
+  assert.ok(c.includes('> External-observer feedback.'))
+  assert.ok(c.includes('### [LOW] an open row from 2026-08-01'))
+  assert.ok(c.includes('### [x] [LOW] a done row from 2026-08-01'))
+})
+
+test('notes.md keeps its newest lines, cut on a paragraph edge, and the rest is archived', () => {
+  const root = tree(fixture())
+  const before = fs.readFileSync(path.join(root, 'plan/notes.md'), 'utf8')
+  prune(root, { today: TODAY })
+  const after = fs.readFileSync(path.join(root, 'plan/notes.md'), 'utf8')
+  assert.ok(after.split('\n').length - 1 <= NOTES_CAP)
+  assert.ok(after.startsWith('- note '))
+  assert.ok(before.endsWith(after))
+  const entries = parseArchive(fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8')).filter((e) => e.file === 'plan/notes.md')
+  assert.equal(entries.length, 1)
+  assert.equal(entries[0].text + after, before)
+})
+
+test('the same input gives the same output', () => {
+  const a = tree(fixture())
+  const b = tree(fixture())
+  prune(a, { today: TODAY })
+  prune(b, { today: TODAY })
+  assert.deepEqual(snapshot(a), snapshot(b))
+})
+
+test('a second run moves nothing', () => {
+  const root = tree(fixture())
+  prune(root, { today: TODAY })
+  const once = snapshot(root)
+  const again = prune(root, { today: TODAY })
+  assert.deepEqual(snapshot(root), once)
+  assert.deepEqual(again.writes, [])
+})
+
+test('--dry-run writes nothing and prints a count per file', () => {
+  const root = tree(fixture())
+  const before = snapshot(root)
+  const out = execFileSync('node', [SCRIPT, '--dry-run', '--today', TODAY, '--root', root], { encoding: 'utf8' })
+  assert.deepEqual(snapshot(root), before)
+  assert.ok(!fs.existsSync(path.join(root, ARCHIVE_FILE)))
+  for (const f of ['plan/AUDIT.md', 'plan/CANDIDATES.md', 'plan/CRITIQUE.md', 'plan/notes.md']) assert.ok(out.includes(f), f)
+  assert.match(out, /dry run/)
+  assert.match(out, /plan\/AUDIT\.md: \d+ -> \d+ lines.*\d+ rows, \d+ lines/)
+})
+
+test('cutting the moved text from the archive and pasting it back gives the original bytes', () => {
+  const originals = fixture()
+  const root = tree(originals)
+  prune(root, { today: TODAY })
+  const archive = fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8')
+  const moved = snapshot(root)
+  for (const f of Object.keys(originals)) {
+    assert.notEqual(moved[path.basename(f)], originals[f], `${f} should have lost something`)
+    assert.equal(restore(moved[path.basename(f)], archive, f), originals[f], f)
+  }
+})
+
+test('a block that ended the file leaves no blank line at the end', () => {
+  const root = tree(fixture())
+  prune(root, { today: TODAY })
+  const audit = fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8')
+  assert.ok(audit.endsWith('\n') && !audit.endsWith('\n\n'))
+  assert.ok(audit.endsWith('## Done\n'))
+})
+
+test('two moved rows at the end of the file still leave no blank line at the end', () => {
+  const text = '# Audit\n\n### [ ] [finding] open (2026-12-16)\n- detail: x\n\n### [x] [finding] old a (2026-01-01)\n- detail: x\n\n### [x] [finding] old b (2026-01-02)\n- detail: x\n'
+  const root = tree({ 'plan/AUDIT.md': text })
+  prune(root, { today: TODAY })
+  const left = fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8')
+  assert.equal(left, '# Audit\n\n### [ ] [finding] open (2026-12-16)\n- detail: x\n')
+  assert.equal(restore(left, fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8'), 'plan/AUDIT.md'), text)
+})
+
+test('an archive entry names its source file, section and date', () => {
+  const root = tree(fixture())
+  prune(root, { today: TODAY })
+  const entries = parseArchive(fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8'))
+  const old = entries.find((e) => e.text.includes('an old finished row (PR #1'))
+  assert.deepEqual([old.file, old.section, old.date], ['plan/AUDIT.md', '-', '2026-09-02'])
+  const under = entries.find((e) => e.text.includes('a finished row under Done'))
+  assert.deepEqual([under.file, under.section, under.date], ['plan/AUDIT.md', 'Done', '2026-10-01'])
+  const rej = entries.find((e) => e.text.includes('An old rejected row: briefed'))
+  assert.deepEqual([rej.file, rej.section, rej.date], ['plan/CANDIDATES.md', 'Rejected', '2026-07-01'])
+})
+
+test('a second run appends to the archive and never rewrites it', () => {
+  const root = tree(fixture())
+  prune(root, { today: TODAY })
+  const first = fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8')
+  fs.appendFileSync(path.join(root, 'plan/CRITIQUE.md'), '\n> **[critique pass 98, 2026-08-01, commit x] Old.**\n')
+  // The appended banner sits after the rows, so it is a block too; a later run takes it.
+  prune(root, { today: TODAY })
+  const second = fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8')
+  assert.ok(second.startsWith(first))
+  assert.ok(second.length > first.length)
+})
+
+test('a file over budget gives up its oldest finished rows, never one younger than MIN_AGE', () => {
+  const rows = []
+  for (let d = 1; d <= 28; d++) {
+    const date = `2026-11-${String(d).padStart(2, '0')}`
+    rows.push(`### [x] [finding] row ${d} (${date})`, '- detail: x', '')
+  }
+  // Young enough that the age rule keeps all of it (today is 2026-12-17).
+  const young = '### [x] [finding] too young (2026-12-16)\n- detail: x\n'
+  const big = ['# Audit', '', ...rows, young].join('\n') + '\n'
+  const root = tree({ 'plan/AUDIT.md': big })
+  const old = BUDGETS['plan/AUDIT.md']
+  BUDGETS['plan/AUDIT.md'] = 60
+  try {
+    prune(root, { today: TODAY })
+  } finally {
+    BUDGETS['plan/AUDIT.md'] = old
+  }
+  const after = fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8')
+  assert.ok(after.split('\n').length - 1 <= 60)
+  assert.ok(after.includes('too young'))
+  assert.ok(!after.includes('row 1 ('))
+  assert.ok(after.includes('row 28 ('), 'the newest of the old rows is the last to go')
+})
+
+test('a fenced heading is not a row', () => {
+  const text = '# Audit\n\n```\n### [x] [finding] inside a fence (2026-01-01)\n- detail: x\n```\n\n### [ ] [finding] open (2026-01-01)\n- detail: x\n'
+  const root = tree({ 'plan/AUDIT.md': text })
+  const r = prune(root, { today: TODAY })
+  assert.deepEqual(r.writes, [])
+  assert.equal(fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8'), text)
+})
+
+test('CRLF bytes survive the move', () => {
+  const crlf = AUDIT.replace(/\n/g, '\r\n')
+  const root = tree({ 'plan/AUDIT.md': crlf })
+  prune(root, { today: TODAY })
+  const left = fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8')
+  assert.ok(!/[^\r]\n/.test(left))
+  assert.equal(restore(left, fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8'), 'plan/AUDIT.md'), crlf)
+})
