@@ -30,6 +30,7 @@ export const ALLOW = {
   'plan/146-ap1-arena-plates.md:scripts/bake-backings.mjs': PLANNED,
   'plan/163-tk1-tester-api-token.md:scripts/release-apk.mjs': PLANNED,
   'plan/190-nt1-narrate-tuning.md:scripts/skill-tune/status.mjs': PLANNED,
+  'plan/210-ha2-harness-audit-follow-ups.md:.claude/hooks/.telemetry-state.json': 'a runtime state file the telemetry hook writes, not tracked',
 };
 
 export function findMissingPaths(text, exists) {
