@@ -219,6 +219,21 @@ function planFile(text, src, today) {
     }
     moves.sort((a, b) => a.start - b.start)
   }
+  // Moves that run on to the end of the file, with no blank line after them, take the
+  // blank lines before the first of them, or the row left above would end the file on a blank line.
+  let c = moves.length - 1
+  if (c >= 0 && moves[c].end === lines.length && lines[lines.length - 1].trim() !== '') {
+    while (c > 0 && moves[c - 1].end === moves[c].start) c--
+    const first = moves[c]
+    const floor = c > 0 ? moves[c - 1].end : 0
+    let st = first.start
+    while (st > floor && lines[st - 1].trim() === '') st--
+    if (st < first.start) {
+      first.start = st
+      first.line = st + 1
+      first.text = lines.slice(st, first.end).join('\n') + '\n'
+    }
+  }
   const kept = []
   let at = 0
   for (const m of moves) {

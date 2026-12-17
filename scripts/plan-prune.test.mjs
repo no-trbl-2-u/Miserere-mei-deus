@@ -241,6 +241,23 @@ test('cutting the moved text from the archive and pasting it back gives the orig
   }
 })
 
+test('a block that ended the file leaves no blank line at the end', () => {
+  const root = tree(fixture())
+  prune(root, { today: TODAY })
+  const audit = fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8')
+  assert.ok(audit.endsWith('\n') && !audit.endsWith('\n\n'))
+  assert.ok(audit.endsWith('## Done\n'))
+})
+
+test('two moved rows at the end of the file still leave no blank line at the end', () => {
+  const text = '# Audit\n\n### [ ] [finding] open (2026-12-16)\n- detail: x\n\n### [x] [finding] old a (2026-01-01)\n- detail: x\n\n### [x] [finding] old b (2026-01-02)\n- detail: x\n'
+  const root = tree({ 'plan/AUDIT.md': text })
+  prune(root, { today: TODAY })
+  const left = fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8')
+  assert.equal(left, '# Audit\n\n### [ ] [finding] open (2026-12-16)\n- detail: x\n')
+  assert.equal(restore(left, fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8'), 'plan/AUDIT.md'), text)
+})
+
 test('an archive entry names its source file, section and date', () => {
   const root = tree(fixture())
   prune(root, { today: TODAY })
