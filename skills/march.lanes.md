@@ -417,7 +417,7 @@ in the `identity/footguns.md` header; settle counts the sightings and plots the 
 
 ### Shipping a chunk (the v1 ship-a-phase's mirror, PR and close steps)
 
-The v1 `skills/ship-a-phase.md` retired at the cut-over (v2's `/next`
+The v1 ship-a-phase verb retired at the cut-over (v2's `/next`
 and `/ship-a-chunk` build a chunk; `docs/nexus-deviations.md` row
 "ship-a-phase: TAKE the shape"). What it carried that the kit's land
 step does not is kept here, and `skills/next/land.md`'s local block
@@ -679,8 +679,8 @@ Canonical in `plan/revamp/README.md` §5; in short:
 The loop does not generate briefs (R11). A row without one is not
 pickable; the tick files "needs a brief: `/plot <N>`" in
 `plan/CANDIDATES.md` and returns. T writes briefs with `/plot`
-or attended `/plan-a-phase`; the format is `skills/plan-a-phase.md`
-§4.
+or attended `/plan-a-phase`; the format is git
+`6848a79eb^:skills/plan-a-phase.md` §4.
 
 #### ship-a-phase §10. Failure modes — when to actually stop
 
@@ -696,7 +696,7 @@ loop is unsafe to continue) end the tick entirely.
 **Phase-shaped** failures (this one phase can't ship; the rest
 of the plan is fine) additionally mark the phase row
 `[blocked: <short reason> <ISO-date>]` in
-`plan/steps/01_build_plan.md`, commit + push that state
+the v1 build plan (git `6848a79eb^:plan/steps/01_build_plan.md`), commit + push that state
 change, and return cleanly — the next `/march` tick dispatches
 past the blocked row into still-shippable work, and
 `/oversight` owns unblocking.
