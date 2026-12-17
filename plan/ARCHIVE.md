@@ -885,3 +885,6 @@
 - 2026-12-17 · 209.10 (alias: HA1j) · verb-read now means a dispatch; other reads log skill-file-read · 9a0fc889..9a0fc889 (#1993)
 - 2026-12-17 · 209.3 (alias: HA1c) · A scripted prune keeps the queue files small · 3e89c4cf..730403a4 (#1997)
 - 2026-12-17 · 209.11 (alias: HA1k) · Memory loads log memory-read; dead matchers dropped · 4908a039..4908a039 (#1998)
+- 2026-12-17 · 209.7 (alias: HA1g) · ci-autofix watches every verify gate that runs on main · 73c408a9..73c408a9 (#1999)
+- 2026-12-17 · 99.29 · Root npm test fails on a root call to an app e2e journey · a38284b6..2f5c2097 (#2000)
+- 2026-12-17 · 209.9 (alias: HA1i) · Never-run verbs hidden from the model, files kept · 71960f11..71960f11 (#2001)

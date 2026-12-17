@@ -45,6 +45,34 @@ test('pr-autofix fires on every verify-* workflow', () => {
   }
 })
 
+// --- ci-autofix.yml --------------------------------------------------------
+
+// Every verify-* workflow that runs on a push to main, read from the workflow
+// files, so a new gate that joins main is held to the list. The one exemption
+// is named here and its reason sits in ci-autofix.yml as a comment (spec 209.7).
+const CI_AUTOFIX_EXEMPT = { 'verify-art-department': 'a Python toolchain /fix-ci has not been shown to reproduce' }
+
+test('ci-autofix watches every verify-* workflow that runs on a push to main', () => {
+  const ci = read(`${WF}/ci-autofix.yml`)
+  const listed = ci.match(/^ {4}workflows: \[([^\]]*)\]/m)
+  assert.ok(listed, 'ci-autofix has a workflows list')
+  const watched = listed[1].split(',').map((s) => s.trim())
+  const onMain = fs.readdirSync(path.join(ROOT, WF)).filter((f) => /^verify-.*\.yml$/.test(f)).map((f) => f.replace(/\.yml$/, '')).filter((wf) => {
+    const on = read(`${WF}/${wf}.yml`).match(/^on:\n([\s\S]*?)(?=^\S)/m)?.[1] ?? ''
+    return /^ {2}push:\n(?: {4}.*\n)*? {4}branches:.*\bmain\b/m.test(on)
+  })
+  assert.ok(onMain.length >= 6, `found the verify-* workflows that push to main (${onMain.join(', ')})`)
+  for (const wf of onMain) {
+    if (wf in CI_AUTOFIX_EXEMPT) {
+      assert.ok(!watched.includes(wf), `${wf} is exempt, so it stays out of the list`)
+      assert.match(ci, /The art gate is the one exemption/, `${wf}'s reason is written in ci-autofix.yml`)
+    } else {
+      assert.ok(watched.includes(wf), `ci-autofix watches ${wf}`)
+    }
+  }
+  for (const wf of watched) assert.ok(onMain.includes(wf), `${wf} is a verify-* workflow that runs on a push to main`)
+})
+
 test('pr-autofix also fires on a failed pr-review run, gated on the verify-gate job', async () => {
   assert.match(autofix, /workflows: \[[^\]]*\bpr-review\b/)
   assert.match(autofix, /node scripts\/pr-autofix-gate\.mjs --run "\$RUN_ID"/)
@@ -999,6 +1027,26 @@ test('no other skill dispatches /pilot, and it has a doorway', () => {
   assert.match(door, /- `peek \[<scope>\]` → [^\n]*launch nothing/)
   assert.match(door, /- `resume` →/)
   assert.match(door, /Argument: \$ARGUMENTS/)
+})
+
+// The verbs that never run are hidden from the model, their files kept (spec 209, HA1i / A12).
+const HIDDEN_VERBS = ['design', 'moderate', 'ship-asset', 'ship-migration', 'ship-data']
+
+test('the verbs that never run carry disable-model-invocation, every other shim does not', () => {
+  const hiddenLine = /^disable-model-invocation: true$/m
+  const front = (f) => /^---\r?\n([\s\S]*?)\r?\n---/.exec(read(`.claude/commands/${f}`))?.[1] ?? ''
+  const shims = fs.readdirSync(path.join(ROOT, '.claude/commands')).filter((f) => f.endsWith('.md'))
+  for (const v of HIDDEN_VERBS) {
+    assert.ok(shims.includes(`${v}.md`), `${v} has a shim`)
+    assert.match(front(`${v}.md`), hiddenLine, v)
+    assert.ok(fs.existsSync(path.join(ROOT, 'skills', `${v}.md`)), `skills/${v}.md is kept`)
+    assert.match(read(`.claude/commands/${v}.md`), new RegExp(`skills/${v}\\.md`), `${v} still loads its skill`)
+  }
+  for (const f of shims.filter((f) => !HIDDEN_VERBS.includes(f.replace(/\.md$/, '')))) {
+    assert.doesNotMatch(front(f), /disable-model-invocation/, f)
+  }
+  assert.match(front('next.md'), /^description: /m, 'positive control: the frontmatter reader sees keys')
+  assert.doesNotMatch(front('next.md'), hiddenLine, 'positive control: a visible shim does not match')
 })
 
 test("/heads-down is the kit's, stock but for the marked Retro line; ours is retired into /pilot", () => {
