@@ -165,6 +165,33 @@ export function attributionIn(text) {
 }
 
 /**
+ * Footgun ccr-graphql-403: a claude.ai cloud session refuses every GitHub GraphQL call, which `gh pr list`
+ * and `gh pr create` use. Each falls back to REST (`gh api`) when the porcelain throws.
+ */
+export function openPrsFor(gh, branch) {
+  try {
+    return JSON.parse(gh(['pr', 'list', '--head', branch, '--state', 'open', '--json', 'number']) || '[]')
+  } catch {
+    const all = JSON.parse(gh(['api', 'repos/{owner}/{repo}/pulls?state=open&per_page=100']) || '[]')
+    return all.filter((p) => p.head?.ref === branch).map((p) => ({ number: p.number }))
+  }
+}
+
+export function createPr(gh, { base, branch, labels, title, bodyFile, body }) {
+  try {
+    const url = gh(['pr', 'create', '--base', base, '--head', branch, ...labels.flatMap((l) => ['--label', l]), '--title', title, '--body-file', bodyFile])
+    const n = Number(PR_URL.exec(url)?.[1])
+    if (!n) throw new Error(`land: gh pr create printed no PR URL: ${url.trim().slice(0, 200)}`)
+    return n
+  } catch (e) {
+    if (/printed no PR URL/.test(e.message)) throw e
+    const made = JSON.parse(gh(['api', 'repos/{owner}/{repo}/pulls', '-X', 'POST', '-f', `title=${title}`, '-f', `head=${branch}`, '-f', `base=${base}`, '-f', `body=${body}`]))
+    if (labels.length) gh(['api', `repos/{owner}/{repo}/issues/${made.number}/labels`, '-X', 'POST', ...labels.flatMap((l) => ['-f', `labels[]=${l}`])])
+    return made.number
+  }
+}
+
+/**
  * Open (or push to) the PR for HEAD's branch.
  * @param {{ verb: string, slug: string, size: string, areas: string[], reviews?: string[], title: string, bodyFile: string, chunk?: string, owner?: string, base?: string }} o
  * @param {{ git: (args: string[]) => string, gh: (args: string[]) => string, claims?: (args: string[]) => void, log?: (s: string) => void, readBody?: (file: string) => string, today?: string }} io
@@ -181,15 +208,14 @@ export function land(o, { git, gh, claims = () => {}, log = () => {}, readBody =
   if (banned) throw new Error(`land: the PR title or body carries a ${banned}; loop PRs carry no attribution and no emoji, the repo rule outranks the harness reminder (nothing was pushed)`)
   const retro = retroCheck({ branch, labels, title: o.title, body: safe(() => readBody(o.bodyFile), ''), base: o.base ?? 'main', today }, git)
   if (retro.state === 'fail') throw new Error(`land: the PR body would fail the Retro gate: ${retro.why}; add the line to ${o.bodyFile} (nothing was pushed)`)
-  const open = JSON.parse(gh(['pr', 'list', '--head', branch, '--state', 'open', '--json', 'number']) || '[]')
+  const open = openPrsFor(gh, branch)
   if (open.length) {
     git(['push', 'origin', branch])
     log(`land: pushed to #${open[0].number} (${branch}); one PR per branch`)
     return { state: 'pushed', branch, labels, number: open[0].number }
   }
   git(['push', '-u', 'origin', branch])
-  const url = gh(['pr', 'create', '--base', o.base ?? 'main', '--head', branch, ...labels.flatMap((l) => ['--label', l]), '--title', o.title, '--body-file', o.bodyFile])
-  const number = Number(PR_URL.exec(url)?.[1])
+  const number = createPr(gh, { base: o.base ?? 'main', branch, labels, title: o.title, bodyFile: o.bodyFile, body: safe(() => readBody(o.bodyFile), '') })
   if (!number) throw new Error(`land: gh pr create printed no PR URL: ${url.trim().slice(0, 200)}`)
   log(`land: opened #${number} from ${branch} [${labels.join(', ')}]${waitsForT(labels) ? '; T merges it' : '; the review merges it'}`)
   if (o.chunk) {
