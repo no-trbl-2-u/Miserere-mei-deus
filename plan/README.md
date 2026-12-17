@@ -49,7 +49,6 @@ needs are done):
 
 
 - **191.6** · DT1f: each closed card ballot asks for the next round (T, `/plot asap`, 2026-11-30)
-- **99.19** · automate footgun `brief-pointer-drift` (seen 5×), spec 99's ladder chunk.
 - **99.30** · automate footgun `gate-router-identity` (seen 2×), spec 99's ladder chunk.
 - **99.31** · automate footgun `red-leg-is-infra-noise` (seen 4×), spec 99's ladder chunk.
 - **99.32** · automate footgun `create-enemy-drops-fields` (seen 2×), spec 99's ladder chunk.
@@ -122,9 +121,9 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (held: T, 2026-12-07) | 3 left |
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
-| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 4 left |
+| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 3 left |
 | 208 | The review fixer's Retro route works, the report counts what the gate counts, and a trap a fix round could not file is read back | [208-rc2-retro-follow-up.md](208-rc2-retro-follow-up.md) | planned (**Asap**: RC2a, RC2b, RC2c) | 3 left |
-| 210 | The harness audit's follow-ups: budgets with room, a prune that runs by itself, a gate that sees what settle refuses, and lints and probes that hold | [210-ha2-harness-audit-follow-ups.md](210-ha2-harness-audit-follow-ups.md) | planned (**Asap**: HA2a, HA2h) | 5 left |
+| 210 | The harness audit's follow-ups: budgets with room, a prune that runs by itself, a gate that sees what settle refuses, and lints and probes that hold | [210-ha2-harness-audit-follow-ups.md](210-ha2-harness-audit-follow-ups.md) | planned (**Asap**: HA2a, HA2h) | 4 left |
 
 ## How the loop reads this folder
 
