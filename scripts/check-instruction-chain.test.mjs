@@ -43,6 +43,7 @@ const SAMPLES = {
     'none is current': 'Retired: none is current until R9 re-measures.',
     'no baseline exists': 'No baseline exists for balance.',
     'measured baselines retired': '| **Measured baselines** | Win-rate curves | **Retired** (D57) |',
+    'baselines retired': 'Baselines are retired.',
     'every balance question is "not measured"': 'A balance question gets "not measured".',
 }
 
@@ -102,16 +103,41 @@ test('the CLI exits 1 when plan/bearings.md says no measured baseline again', ()
     } finally { rmSync(dir, { recursive: true, force: true }) }
 })
 
-test('CLAUDE.md or AGENTS.md without the report path fails', () => {
-    assert.deepEqual(MUST_NAME_REPORT, ['CLAUDE.md', 'AGENTS.md'])
-    for (const rel of MUST_NAME_REPORT) {
+test('each file the rule covers fails without the report path, one row per file', () => {
+    const table = ['CLAUDE.md', 'AGENTS.md', 'plan/bearings.md', 'docs/game-model.md', 'docs/card-spec.md']
+    assert.deepEqual(MUST_NAME_REPORT, table)
+    for (const rel of table) {
         const dir = copyTree()
         try {
             const p = join(dir, rel)
             writeFileSync(p, readFileSync(p, 'utf8').split(REPORT).join('docs/reports/elsewhere.md'))
-            assert.deepEqual(run(dir), [`${rel}: does not name ${REPORT}`])
+            assert.deepEqual(run(dir), [`${rel}: does not name ${REPORT}`], rel)
         } finally { rmSync(dir, { recursive: true, force: true }) }
     }
+})
+
+test('a plain "Baselines are retired." line fails, "No gated balance baseline (D57)." passes', () => {
+    for (const s of ['Baselines are retired.', 'The baseline is retired.', 'Baselines were all retired.']) {
+        assert.equal(findStale(s).length, 1, s)
+        assert.equal(findStale(s)[0].name, 'baselines retired')
+    }
+    assert.equal(findStale('Baselines are\nretired.').length, 1)
+    for (const s of ['No gated balance baseline (D57).', 'Never cite the retired deck-matrix baseline.']) assert.deepEqual(findStale(s), [], s)
+})
+
+test('a pointer wrapped over two lines to a missing heading fails, on the line it starts', () => {
+    const dir = copyTree()
+    try {
+        const p = join(dir, '.claude/hooks/guard.mjs')
+        const text = readFileSync(p, 'utf8')
+        writeFileSync(p, text + '\n// see docs/truth-sources.md\n//   → "No Such Heading"\n')
+        const failures = run(dir)
+        assert.equal(failures.length, 1, failures.join('; '))
+        const line = text.split('\n').length + 1
+        assert.equal(failures[0], `.claude/hooks/guard.mjs:${line}: points at docs/truth-sources.md → "No Such Heading", a section that file does not have`)
+        writeFileSync(p, text + '\n// see docs/truth-sources.md\n//   → "Measured truth"\n')
+        assert.deepEqual(run(dir), [])
+    } finally { rmSync(dir, { recursive: true, force: true }) }
 })
 
 test('a missing instruction file fails', () => {
