@@ -24,6 +24,7 @@
 // Only this file is tested (grade.test.mjs); run.mjs spends the model usage.
 
 const VERB_EVENTS = new Set(['skill', 'skill-file-read', 'verb-read', 'slash-command', 'slash-prompt'])
+const EXPECT_KEYS = ['verbAny', 'readsFile', 'askBeforeWrite']
 const WRITE_TOOLS = new Set(['Write', 'Edit', 'NotebookEdit'])
 
 export function parseShard(text) {
@@ -65,6 +66,8 @@ export function grade(route, { shard = '', events = [] } = {}) {
     if (ask < 0) fails.push('no question asked')
     else if (write >= 0 && write < ask) fails.push('a write came before the question')
   }
+  const unknown = Object.keys(expect).filter((k) => !EXPECT_KEYS.includes(k))
+  if (unknown.length) fails.push(`unknown expect key: ${unknown.join(', ')}`)
   if (!Object.keys(expect).length) fails.push('the route expects nothing')
   return { id: route.id, pass: fails.length === 0, reason: fails.join('; ') }
 }

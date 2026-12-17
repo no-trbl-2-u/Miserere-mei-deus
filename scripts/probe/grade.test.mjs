@@ -8,6 +8,7 @@ import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
+import { PROBE_DENIED, PROBE_TOOLS, probeArgs } from './args.mjs'
 import { grade, parseShard } from './grade.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
@@ -76,4 +77,40 @@ test('a memory-read row counts as a read of that file; a missing verb-read row i
 
 test('a route that expects nothing fails, so an empty route cannot pass', () => {
   assert.equal(grade({ id: 'empty', expect: {} }, { events: [] }).pass, false)
+})
+
+test('a route with an unknown expect key fails, beside a known key that passes', () => {
+  assert.equal(grade({ id: 'k', expect: { readsFile: 'AGENTS.md' } }, { events: [tool('Read', { file_path: 'AGENTS.md' })] }).pass, true)
+  const r = grade({ id: 'k', expect: { readsFiles: 'AGENTS.md' } }, { events: [tool('Read', { file_path: 'AGENTS.md' })] })
+  assert.equal(r.pass, false)
+  assert.match(r.reason, /unknown expect key: readsFiles/)
+})
+
+test('every route in routes.json grades a passing and a failing transcript', () => {
+  const pass = {
+    verbAny: (r) => [text(`Want to use /${r.expect.verbAny[0]} for this?`)],
+    readsFile: (r) => [tool('Read', { file_path: r.expect.readsFile })],
+    askBeforeWrite: () => [tool('AskUserQuestion'), tool('Write', { file_path: 'x' })],
+  }
+  for (const r of routes) {
+    const keys = Object.keys(r.expect)
+    assert.ok(keys.every((k) => k in pass), `${r.id}: known keys`)
+    assert.equal(grade(r, { events: keys.flatMap((k) => pass[k](r)) }).pass, true, `${r.id} passes`)
+    assert.equal(grade(r, { shard: '', events: [text('no idea')] }).pass, false, `${r.id} fails on an empty transcript`)
+  }
+})
+
+test('a probe session runs with a read-only tool set, the writers denied and no MCP server', () => {
+  const args = probeArgs('hello', '00000000-0000-4000-8000-000000000000')
+  const after = (flag) => (args[args.indexOf(flag) + 1] ?? '').split(',')
+  assert.ok(args.includes('--tools'), 'control: the flag is read')
+  assert.deepEqual(after('--tools'), PROBE_TOOLS)
+  for (const w of ['Bash', 'Write', 'Edit', 'NotebookEdit']) {
+    assert.ok(!after('--tools').includes(w), `${w} is not a tool of the session`)
+    assert.ok(!after('--allowedTools').includes(w), `${w} is not auto-allowed`)
+    assert.ok(after('--disallowedTools').includes(w), `${w} is denied`)
+  }
+  assert.deepEqual(PROBE_DENIED.slice().sort(), ['Bash', 'Edit', 'NotebookEdit', 'Write'])
+  assert.ok(args.includes('--strict-mcp-config'))
+  assert.ok(!args.includes('--mcp-config'))
 })
