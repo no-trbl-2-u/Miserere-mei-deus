@@ -37,15 +37,14 @@ const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 export const ARCHIVE_FILE = 'plan/ARCHIVE-queues.md'
 
 /**
- * Line budget per queue file (spec 209 call #1). The archive itself has none.
- * CANDIDATES holds 1900, not call #1's 900: its Pending section alone is about
- * 1350 lines of open rows, which never move, and Rejected and Considered are
- * the only finished rows the prune may take, so 900 cannot be met. The spec's
- * call is parked for T (see the PR body).
+ * Line budget per queue file. The archive itself has none. Owner ruling
+ * (2026-12-17): AUDIT 1500, CANDIDATES 2100, CRITIQUE 700. CANDIDATES holds
+ * 2100 for now because its Pending section alone is about 1350 lines of open
+ * rows, which never move; chunk 210.3 prunes rows and returns it to 1900.
  */
 export const BUDGETS = {
-  'plan/AUDIT.md': 1200,
-  'plan/CANDIDATES.md': 1900,
+  'plan/AUDIT.md': 1500,
+  'plan/CANDIDATES.md': 2100,
   'plan/CRITIQUE.md': 700,
 }
 

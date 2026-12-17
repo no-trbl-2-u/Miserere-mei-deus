@@ -895,3 +895,4 @@
 - 2026-12-17 · 209.2 (alias: HA1b) · CLAUDE.md imports AGENTS.md; the lint pins it · a0ba99d6..a0ba99d6 (#2003)
 - 2026-12-17 · 209.4 (alias: HA1d) · Size lint fails root tests when a queue file passes budget · b594a8f5..b594a8f5 (#2005)
 - 2026-12-17 · 209 · spec complete: The harness audit's fixes: one answer per rule, memory that stays small, watchers that see a long red, and a log that tells a run from a read · pinned by scripts/check-instruction-chain.test.mjs, scripts/plan-prune.test.mjs, scripts/check-plan-size.test.mjs, scripts/check-skill-anchors.test.mjs, scripts/loop-pr.test.mjs, scripts/pr-resolve.test.mjs, .claude/hooks/telemetry.test.mjs, scripts/probe/grade.test.mjs · deleted in (this commit)
+- 2026-12-17 · 210.1 (alias: HA2a) · Queue budgets are AUDIT 1500, CANDIDATES 2100, CRITIQUE 700 · c5083c9c..c5083c9c (#2011)
