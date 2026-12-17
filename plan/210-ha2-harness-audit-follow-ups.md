@@ -90,7 +90,6 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 - **A5** `plan/CANDIDATES.md` is under 1700 lines, `BUDGETS` holds 1900 for it, and `scripts/check-plan-queues.mjs` fails a Rejected or Considered item with no readable date.
 - **A6** A ticked `plan/AUDIT.md` row aged 40 days survives `state.mjs compact --write` and moves to the archive when the prune's age is reached.
 - **A7** `restore` on an archive holding entries of two prune runs for one file reproduces the original bytes.
-- **A8** A scheduled workflow runs `node scripts/plan-prune.mjs` weekly with no model step, commits only when something moved, and `scripts/loop-pr.test.mjs` pins the step and its schedule; `skills/consolidate.md` names it.
 - **A9** `skills/consolidate.md` no longer says a Done row is deleted or that a ticked row under `## Pending` stays; it says a ticked row moves once old enough, an open row and a row with no readable date never move, and nothing is deleted by hand.
 - **A10** `skills/march.lanes.md` says a pending close keeps its defaults under `## Notes`; `docs/nexus-deviations.md` has a Carried row for the prune block and marks the two older `CLAUDE.md | MERGE` rows superseded.
 - **A13** `scripts/eval/worktree-root.test.mjs` passes in a `git clone --depth 1` copy and reports the history case as skipped with its reason; in a full clone the case still runs.
@@ -126,7 +125,7 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 
 ## Chunks
 
-Measure: 28 open · 3 closed · next A32
+Measure: 27 open · 4 closed · next A32
 
 - [ ] **210.2** The root test list leaves the one long line · M · closes A2 · needs — · alias: HA2b
   - Batch 3, built first of it: the root `package.json` `test` script and `scripts/every-test-runs.test.mjs`. Read how that test finds the list before choosing a list file or globs; the eight `node scripts/…` guards before `node --test` keep running first.
@@ -137,9 +136,6 @@ Measure: 28 open · 3 closed · next A32
 - [ ] **210.4** A ticked row reaches the archive, and restore keeps order across runs · S · closes A6, A7 · needs — · alias: HA2d
   - Batch 1. `scripts/plan/state.mjs` and its test; `restore` and `parseArchive` in `scripts/plan-prune.mjs` and its test. Ticks the AUDIT rows `plan-prune.mjs:66` and `plan-prune.mjs:249`.
   - Measure: a two-run fixture restores to its original bytes, and a 40-day ticked AUDIT row survives a compact.
-- [ ] **210.5** The prune runs weekly with no person · S · closes A8 · needs — · alias: HA2e
-  - Batch 1. One scheduled workflow step (a new workflow or a step beside the monthly one), its pin in `scripts/loop-pr.test.mjs`, one line in `skills/consolidate.md` inside the local block.
-  - Measure: the pin fails when the step, its schedule or its "commit only when something moved" guard is removed.
 - [ ] **210.6** The curator's text says what the prune does · S · closes A9, A10 · needs — · alias: HA2f
   - Batch 1. `skills/consolidate.md` (step 2, the prune step, hard rule 4, the quick reference, and where the lint runs), `skills/march.lanes.md` (the "leaves out" line), `docs/nexus-deviations.md`. Ticks the two AUDIT rows from PR #1997 on the Pending wording.
   - Measure: `grep -n '60 days\|>60d' skills/consolidate.md` returns nothing.
