@@ -84,7 +84,6 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 
 ## Acceptance
 
-- **A1** `BUDGETS` in `scripts/plan-prune.mjs` holds `plan/AUDIT.md` 1500, `plan/CANDIDATES.md` 2100 and `plan/CRITIQUE.md` 700, its comment says whose ruling and that CANDIDATES returns to 1900, and `scripts/plan-prune.test.mjs` pins the three numbers.
 - **A2** Adding a test file to the root suite changes no line another branch's added test changes; `scripts/every-test-runs.test.mjs` fails when a `*.test.mjs` under `scripts/` or `.claude/hooks/` is not run.
 - **A3** No item is left under Rejected or Considered in `plan/CANDIDATES.md` from before the pass; each is in `plan/ARCHIVE-queues.md` byte for byte, and `restore` on a copy reproduces the file as it was.
 - **A4** The eleven Pending rows named in Why are Promoted bullets that name their chunk; each of the three pairs is one row holding both rows' distinct lines.
@@ -129,15 +128,12 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 
 ## Chunks
 
-Measure: 31 open · 0 closed · next A32
+Measure: 30 open · 1 closed · next A32
 
-- [ ] **210.1** The queue budgets are the ones T ruled · S · closes A1 · needs — · alias: HA2a
-  - Batch 1. `BUDGETS` and its comment in `scripts/plan-prune.mjs`, the pins in `scripts/plan-prune.test.mjs`. Nothing else: the lint imports the map.
-  - Measure: `node scripts/check-plan-size.mjs` prints AUDIT against 1500 and CANDIDATES against 2100.
 - [ ] **210.2** The root test list leaves the one long line · M · closes A2 · needs — · alias: HA2b
   - Batch 3, built first of it: the root `package.json` `test` script and `scripts/every-test-runs.test.mjs`. Read how that test finds the list before choosing a list file or globs; the eight `node scripts/…` guards before `node --test` keep running first.
   - Measure: the `test` script is under 800 bytes and the root suite runs the same count of test files as before.
-- [ ] **210.3** CANDIDATES loses its finished and doubled rows, and its budget returns to 1900 · M · closes A3, A4, A5 · needs 210.1 · alias: HA2c
+- [ ] **210.3** CANDIDATES loses its finished and doubled rows, and its budget returns to 1900 · M · closes A3, A4, A5 · needs — · alias: HA2c
   - Batch 1. The one-pass flag in `scripts/plan-prune.mjs` and its test; `plan/CANDIDATES.md` and `plan/ARCHIVE-queues.md`; the dated-item rule in `scripts/check-plan-queues.mjs` and its test; `BUDGETS` back to 1900. The eleven rows and three pairs are listed in Why; match each by its title, not a line number.
   - Measure: `plan/CANDIDATES.md` is under 1700 lines and `node scripts/check-plan-size.mjs` is green at 1900.
 - [ ] **210.4** A ticked row reaches the archive, and restore keeps order across runs · S · closes A6, A7 · needs — · alias: HA2d
