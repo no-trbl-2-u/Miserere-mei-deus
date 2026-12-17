@@ -195,3 +195,24 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - Built inline by the pilot worker (209.2). Defaults taken (no T in the loop): the byte budget is 38349, spec A3's rule (AGENTS.md's size on 2026-12-17, 34863 bytes, plus a tenth); the import line must equal `@AGENTS.md` exactly (no indent, no trailing text) and sit outside a code fence; call #6 stands as its default (bearings not imported).
 
 - Built inline by the pilot worker (209.4). Defaults taken (no T in the loop): the lint fails (exit 1) over budget; budgets live only in the exported BUDGETS of scripts/plan-prune.mjs, with plan/CRITIQUE.md raised 500 to 700 per T's end-gate ruling and AUDIT 1200 and CANDIDATES 1900 unchanged; the lint covers the BUDGETS files only, so plan/notes.md (NOTES_CAP, held by the prune) is not linted; the lint runs in root npm test through its test file, the way check-plan-queues does.
+
+- Built inline by the pilot worker. Call: comment names the owner ruling (2026-12-17) and that chunk 210.3 returns CANDIDATES to 1900 | took: as the brief states | why: spec A1.
+- Call: pinned CANDIDATES 2100 as well as AUDIT in the existing defaults test | took: add one assert | why: A1 asks the test to pin the three numbers.
+
+- Defaults taken (no T in the loop): the guard is code, not a lint, because the trap is an environment refusal; `land` (the loop's PR open) retries `gh pr list` and `gh pr create` through `gh api` when the porcelain throws, and labels the PR with a second REST call. Other scripts that call GraphQL-backed `gh` are not retrofitted.
+
+- Defaults taken (no T in the loop): a worktree's missing node_modules cannot be cut by a test, so the guard is a preflight leg at the front of root `npm test` that fails with the real cause and the plan-only escape; built inline, as 99.25 was.
+
+- Defaults taken (no T in the loop): `telemetry/` file sections are left out inside `diffDigest` (through a new exported `withoutTelemetry`), so `prDigest` and every other caller share the rule; the `telemetry/` prefix is matched in place because `isBookkeeping` also covers `plan/`, which must keep changing the digest. Built inline by the pilot worker.
+
+- Built inline by the pilot worker (no nested builder). Defaults taken (no T in the loop):
+- Where the check lives: `settledView` in `scripts/plan/settled.mjs`, so plan-check and every other reader of the view get it. It applies a pending file's `## Edit identity/footguns.md` pairs to the list on disk, in settle's order, and calls `footgunsRefusal` (the check settle runs at write time); the cap is read from the config through it, never copied.
+- Why not `applyPlanChanges`: plan-check's `only` limits the view to `plan/`, so an edit of the list never reached the lint; the footgun pass therefore reads the list itself, outside `only`. A missing or doubled old text is skipped in this pass (the edit's own problem, reported where edits apply).
+- The `## Footguns` section needed no change: `parsePending` already refuses a line over `limits.footgunBytes`, and the view reports a pending file that does not parse. The test pins both routes.
+- No new import in a plan module (`settled.mjs` already imported `settle.mjs`), so `COPIED_SCRIPTS` in `scripts/pr-resolve.test.mjs` needs no entry.
+- The three AUDIT rows (`99.23.md:23`, `99.24.md:22`, `99.25.md:23`) are ticked in `plan/AUDIT.md`.
+
+- Built inline by the pilot worker.
+- Took: a new workflow `plan-prune.yml` (Mondays 05:37 UTC) beside the deadlines.yml pattern (GH_PAT or github.token, claude[bot] identity, pull-rebase then push to main, never force), joined to the `nexus-loop` group so it queues behind a tick.
+
+- Built inline by the pilot worker. Call 2 took its default: the fix is in the test, which skips the pr-risk history case with its reason when HEAD~1 is missing; the workflow is untouched.

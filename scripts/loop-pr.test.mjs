@@ -1590,6 +1590,22 @@ test('heartbeat opens one deduped issue when a watched workflow is red three run
   assert.equal((step.match(/gh issue create/g) ?? []).length, 1, 'the issue is its only write')
 })
 
+test('plan-prune.yml runs the prune weekly with no model and commits only when something moved (HA2e, A8)', async () => {
+  const wf = loopWf('plan-prune.yml')
+  assert.match(wf, /cron: '\d+ \d+ \* \* \d'/, 'a weekly schedule: a fixed weekday, not a day of the month')
+  assert.match(wf, /workflow_dispatch:/)
+  assert.match(wf, /run: node scripts\/plan-prune\.mjs\n/)
+  assert.doesNotMatch(code(wf), /claude-code-action|_claude-skill|\/consolidate/)
+  const guard = wf.indexOf('git diff --cached --quiet')
+  assert.ok(guard > 0, 'the commit is guarded by a staged-diff check')
+  assert.ok(guard < wf.indexOf('git commit -m'), 'the guard comes before the commit')
+  assert.match(wf.slice(guard), /exit 0/)
+  assert.match(wf, /git push origin HEAD:main/)
+  assert.doesNotMatch(wf, /--force|push -f/)
+  const { lintWorkflow } = await import('./workflow-lint.mjs')
+  assert.deepEqual(lintWorkflow(`${WF}/plan-prune.yml`, wf), [])
+})
+
 test('tickedRows names the AUDIT or CRITIQUE rows a diff ticks, and none otherwise (LJ1c)', () => {
   const audit = { filename: 'plan/AUDIT.md', patch: '@@ -1,3 +1,3 @@\n-### [ ] [4.0] the thing (PR #1919 review)\n+### [x] [4.0] the thing (PR #1919 review) (shipped on 2026-12-09)\n - detail' }
   assert.deepEqual(tickedRows([audit]), [{ file: 'plan/AUDIT.md', heading: '[4.0] the thing (PR #1919 review)' }])
@@ -1727,4 +1743,20 @@ test('attributionIn flags a Generated-with footer, a Co-Authored-By trailer and 
   assert.equal(attributionIn('x\n\nCo-Authored-By: a <b@c>'), 'Co-Authored-By trailer')
   assert.equal(attributionIn('done \u{1F916}'), 'emoji')
   assert.equal(attributionIn('Fixes a row.\n\nRetro: clean\n'), null)
+})
+
+test('land: when GraphQL is refused (footgun ccr-graphql-403) the PR lookup and open fall back to REST', () => {
+  const calls = []
+  const gh = (args) => {
+    calls.push(args)
+    if (args[0] === 'pr') throw new Error('GraphQL: 403')
+    if (args[1] === 'repos/{owner}/{repo}/pulls?state=open&per_page=100') return JSON.stringify([{ number: 3, head: { ref: 'loop/next-x' } }, { number: 4, head: { ref: 'other' } }])
+    if (args[1] === 'repos/{owner}/{repo}/pulls') return JSON.stringify({ number: 91 })
+    return ''
+  }
+  assert.deepEqual(landModule.openPrsFor(gh, 'loop/next-x'), [{ number: 3 }])
+  const n = landModule.createPr(gh, { base: 'main', branch: 'loop/next-y', labels: ['loop:pr', 'size:S'], title: 't', bodyFile: 'b.md', body: 'b' })
+  assert.equal(n, 91)
+  const lab = calls.find((c) => c[1] === 'repos/{owner}/{repo}/issues/91/labels')
+  assert.deepEqual(lab.filter((x) => x.startsWith('labels[]')), ['labels[]=loop:pr', 'labels[]=size:S'])
 })
