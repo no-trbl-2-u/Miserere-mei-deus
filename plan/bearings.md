@@ -471,7 +471,7 @@ ambiguity.)
   for anything outside that set — a new enemy, a new creature, any other surface
   — is content that needs a brief T approved (D88, D99), and the generator
   refuses it rather than asking. Phase AN1d is what this ruling unblocks;
-  `plan/phases/phase_AN1_enemy_animation.md` carries the detail.
+  git `6848a79eb^:plan/phases/phase_AN1_enemy_animation.md` carries the detail.
 
 - **`art-department/` IS A TREE, NOT AN NPM WORKSPACE (T, attended session
   2026-10-21, D98).** Art tooling lives at the repo root in `art-department/`
@@ -485,7 +485,7 @@ ambiguity.)
   `npm --workspace`; it is excluded from the EAS archive; and nothing in the
   repository resolves a path into it — the same boundary rule 9 (D96) puts on
   `Potential Assets/`, and enforced the same way, by a test. Phases AD1a and
-  AD1b build it; `plan/phases/phase_AD1_art_department.md` carries the detail.
+  AD1b build it; git `6848a79eb^:plan/phases/phase_AD1_art_department.md` carries the detail.
 
 ## AUDIT category taxonomy (this project)
 

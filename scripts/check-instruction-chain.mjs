@@ -8,6 +8,9 @@
 // measurement exists or none is current, and when `CLAUDE.md` or `AGENTS.md`
 // drops the report's path. It also fails when a hook message (guard.mjs)
 // sends an agent to a `<file>.md → "<Section>"` that has no such heading.
+// Spec 209 A3: `CLAUDE.md` imports `AGENTS.md` with a bare `@AGENTS.md`
+// line, and `AGENTS.md` stays under a byte budget, so the cost of the import
+// (every session reads the whole file) cannot grow unseen.
 //
 //   node scripts/check-instruction-chain.mjs [--root <dir>]
 
@@ -30,6 +33,26 @@ export const INSTRUCTION_FILES = [
 ]
 
 export const MUST_NAME_REPORT = ['CLAUDE.md', 'AGENTS.md']
+
+export const IMPORT_LINE = '@AGENTS.md'
+// Spec 209 A3: its size on the day plus a tenth. AGENTS.md was 34863 bytes on 2026-12-17; 34863 x 1.1 = 38349.
+export const AGENTS_BUDGET = 38349
+
+// True when `text` has the import on a line of its own outside a code fence.
+// An import inside a fence or a code span is not read, so neither counts.
+export function hasImport(text) {
+    let fence = null
+    for (const line of text.split(/\r?\n/)) {
+        const m = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line)
+        if (m) {
+            if (!fence) fence = m[1]
+            else if (m[1][0] === fence[0] && m[1].length >= fence.length && m[2].trim() === '') fence = null
+            continue
+        }
+        if (!fence && line === IMPORT_LINE) return true
+    }
+    return false
+}
 
 // Hook files whose messages send an agent to a section of a file. Each
 // `<path>.md → "<Section>"` they name must be a heading in that file.
@@ -91,6 +114,15 @@ export function run(root) {
         }
         if (MUST_NAME_REPORT.includes(rel) && !text.includes(REPORT)) {
             failures.push(`${rel}: does not name ${REPORT}`)
+        }
+        if (rel === 'CLAUDE.md' && !hasImport(text)) {
+            failures.push(`CLAUDE.md: has no ${IMPORT_LINE} line of its own outside a code fence (AGENTS.md is not in a session's context without it)`)
+        }
+        if (rel === 'AGENTS.md') {
+            const size = Buffer.byteLength(text)
+            if (size > AGENTS_BUDGET) {
+                failures.push(`AGENTS.md: ${size} bytes, over its budget of ${AGENTS_BUDGET} (CLAUDE.md imports it into every session; trim it or raise AGENTS_BUDGET in scripts/check-instruction-chain.mjs knowingly)`)
+            }
         }
     }
     for (const rel of POINTER_FILES) {

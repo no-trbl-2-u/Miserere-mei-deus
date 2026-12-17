@@ -1,7 +1,7 @@
 # Skill: review
 
 > **The adversarial reviewer** (phase RV1b, then RV3 and D95;
-> `plan/phases/phase_RV1_pr_review_pipeline.md`; design in
+> git `6848a79eb^:plan/phases/phase_RV1_pr_review_pipeline.md`; design in
 > `docs/reports/pr-review-research.md` Part 3). Reads one PR, posts
 > inline MED/HIGH findings and one `## Review verdict` comment, and may
 > raise the PR's `risk:*` label. The review is a fan-out of Sonnet
