@@ -1,4 +1,5 @@
 // Guard for footgun `brief-pointer-drift`: a plan spec names a repo file that does not exist.
+// guard-test: pins the current spec paths; main has no drift, so this passes on the base by design, and the planted-drift check in the PR body shows it fails on drift.
 import { test } from 'node:test';
 import assert from 'node:assert/strict';
 import { existsSync, readdirSync, readFileSync } from 'node:fs';
