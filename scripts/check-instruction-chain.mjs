@@ -39,17 +39,28 @@ export const IMPORT_LINE = '@AGENTS.md'
 // Spec 209 A3: its size on the day plus a tenth. AGENTS.md was 34863 bytes on 2026-12-17; 34863 x 1.1 = 38349.
 export const AGENTS_BUDGET = 38349
 
+// One step of a markdown fence tracker, shared with check-skill-anchors. `fence`
+// is the opener's marker run (or null outside a fence). A closing line has the
+// same character, at least as many of it as the opener, and no text after it,
+// so a four-backtick fence holding a three-backtick line stays open. `indent`
+// is how far a fence marker may be indented (Infinity for any depth). Returns the next fence state and
+// whether this line was a fence marker (opener or closer).
+export function fenceStep(line, fence, indent = 3) {
+    const m = new RegExp(`^ ${indent === Infinity ? '*' : `{0,${indent}}`}(\`{3,}|~{3,})(.*)$`).exec(line)
+    if (!m) return { fence, marker: false }
+    if (!fence) return { fence: m[1], marker: true }
+    if (m[1][0] === fence[0] && m[1].length >= fence.length && m[2].trim() === '') return { fence: null, marker: true }
+    return { fence, marker: true }
+}
+
 // True when `text` has the import on a line of its own outside a code fence.
 // An import inside a fence or a code span is not read, so neither counts.
 export function hasImport(text) {
     let fence = null
     for (const line of text.split(/\r?\n/)) {
-        const m = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line)
-        if (m) {
-            if (!fence) fence = m[1]
-            else if (m[1][0] === fence[0] && m[1].length >= fence.length && m[2].trim() === '') fence = null
-            continue
-        }
+        const step = fenceStep(line, fence)
+        fence = step.fence
+        if (step.marker) continue
         if (!fence && line === IMPORT_LINE) return true
     }
     return false
