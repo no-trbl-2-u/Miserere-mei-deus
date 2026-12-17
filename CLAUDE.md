@@ -1,6 +1,8 @@
 See [AGENTS.md](./AGENTS.md) for the monorepo guide, package layout, and hard
 rules.
 
+@AGENTS.md
+
 The autonomous **nexus** loop is live at the repo root: read
 [`plan/bearings.md`](./plan/bearings.md) for standing context and `skills/` for
 the loop verbs (`/next`, `/march`, `/iterate`, `/oversight`, …; nexus v2 since the NX1d cut-over, `plan/nexus.lock`). What ships next is `plan/README.md` (lanes, then the spec table); a chunk's requirements are its spec `plan/<NN>-<slug>.md`; what shipped is `plan/ARCHIVE.md`. Domain
