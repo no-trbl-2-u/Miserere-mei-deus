@@ -8,7 +8,8 @@
 //     pass's narrative goes in its commit body, never the header.
 //   - A queue file weighs at most NEXUS_STATE_MAX_KB kilobytes (default 256).
 //   - A Done row closed more than 30 days ago is deleted. Git keeps it, and the commit body gives the count. It never
-//     moves to ARCHIVE.md, whose lines are chunk-shaped and parsed by the gate. A row the scripted prune owns (a
+//     moves to ARCHIVE.md, whose lines are chunk-shaped and parsed by the gate.
+//     Miserere: a row the scripted prune owns (a
 //     ticked `### [x]` row of plan/AUDIT.md) is left alone: the prune archives it to plan/ARCHIVE-queues.md at its
 //     own age, so a compact that deleted it first would lose it.
 //
@@ -26,7 +27,7 @@ import { spawnSync } from 'node:child_process';
 import fs from 'node:fs';
 import path from 'node:path';
 import { pathToFileURL } from 'node:url';
-import { prunesTickedRows } from '../plan-prune.mjs';
+import { prunesTickedRows } from '../plan-prune.mjs'; // Miserere: compact leaves the ticked AUDIT rows the prune archives
 import { daysBetween, today } from './promote.mjs';
 
 export const QUEUE_FILES = Object.freeze(['plan/AUDIT.md', 'plan/CANDIDATES.md', 'plan/CRITIQUE.md']);
@@ -108,12 +109,12 @@ export function doneRows(text, { blame = () => null } = {}) {
 
 /**
  * `text` without its Done rows closed more than `days` before `date`: { text, removed } (removed: the rows).
- * With `file` named, a row the scripted prune archives from that file stays.
+ * Miserere: with `file` named, a row the scripted prune archives from that file stays.
  */
-export function compactText(text, { date = today(), days = DONE_DAYS, blame, file } = {}) {
+export function compactText(text, { date = today(), days = DONE_DAYS, blame, file } = {}) { // Miserere: `file`
   const eol = /\r\n/.test(text) ? '\r\n' : '\n';
   const lines = text.replace(/\r\n/g, '\n').split('\n');
-  const removed = doneRows(text, { blame }).filter((r) => r.date && daysBetween(r.date, date) > days && !(file && prunesTickedRows(file, r.heading)));
+  const removed = doneRows(text, { blame }).filter((r) => r.date && daysBetween(r.date, date) > days && !(file && prunesTickedRows(file, r.heading))); // Miserere: the prune's rows stay
   if (!removed.length) return { text, removed };
   const drop = new Set(removed.flatMap((r) => Array.from({ length: r.end - r.start }, (_, k) => r.start + k)));
   const kept = lines.filter((_, i) => !drop.has(i));
@@ -164,7 +165,7 @@ export function main(argv, { root = process.cwd(), env = process.env, log = cons
     const abs = path.join(root, ...rel.split('/'));
     if (!fs.existsSync(abs)) continue;
     const text = fs.readFileSync(abs, 'utf-8');
-    const { text: next, removed } = compactText(text, { date, days, blame: blame(rel), file: rel });
+    const { text: next, removed } = compactText(text, { date, days, blame: blame(rel), file: rel }); // Miserere: name the file
     if (!removed.length) continue;
     total += removed.length;
     log(`${rel}: ${removed.length} Done row${removed.length === 1 ? '' : 's'} older than ${days} days`);
