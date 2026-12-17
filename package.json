@@ -32,7 +32,7 @@
     "catalog": "npm run catalog:export && npm run catalog:build",
     "atlas:build": "node scripts/build-atlas.mjs",
     "site:build": "npm run catalog && npm run atlas:build && npm run devlog:build",
-    "test": "node scripts/plan-check.mjs && node scripts/check-eol-flip.mjs && node scripts/check-checks-registered.mjs && node scripts/check-msys-rev-path.mjs && node scripts/check-walk-testids.mjs && node scripts/check-e2e-script-paths.mjs && node scripts/feature-map.mjs --check && node scripts/feature-map-render.mjs --check && node --test \"scripts/**/*.test.mjs\" \".claude/hooks/*.test.mjs\"",
+    "test": "node scripts/check-node-modules.mjs && node scripts/plan-check.mjs && node scripts/check-eol-flip.mjs && node scripts/check-checks-registered.mjs && node scripts/check-msys-rev-path.mjs && node scripts/check-walk-testids.mjs && node scripts/check-e2e-script-paths.mjs && node scripts/feature-map.mjs --check && node scripts/feature-map-render.mjs --check && node --test \"scripts/**/*.test.mjs\" \".claude/hooks/*.test.mjs\"",
     "telemetry": "node scripts/telemetry-view.mjs",
     "probe": "node scripts/probe/run.mjs",
     "deadlines": "node scripts/deadlines.mjs",

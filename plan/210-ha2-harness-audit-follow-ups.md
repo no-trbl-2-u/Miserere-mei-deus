@@ -84,7 +84,6 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 
 ## Acceptance
 
-- **A1** `BUDGETS` in `scripts/plan-prune.mjs` holds `plan/AUDIT.md` 1500, `plan/CANDIDATES.md` 2100 and `plan/CRITIQUE.md` 700, its comment says whose ruling and that CANDIDATES returns to 1900, and `scripts/plan-prune.test.mjs` pins the three numbers.
 - **A2** Adding a test file to the root suite changes no line another branch's added test changes; `scripts/every-test-runs.test.mjs` fails when a `*.test.mjs` under `scripts/` or `.claude/hooks/` is not run.
 - **A3** No item is left under Rejected or Considered in `plan/CANDIDATES.md` from before the pass; each is in `plan/ARCHIVE-queues.md` byte for byte, and `restore` on a copy reproduces the file as it was.
 - **A4** The eleven Pending rows named in Why are Promoted bullets that name their chunk; each of the three pairs is one row holding both rows' distinct lines.
@@ -94,8 +93,6 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 - **A8** A scheduled workflow runs `node scripts/plan-prune.mjs` weekly with no model step, commits only when something moved, and `scripts/loop-pr.test.mjs` pins the step and its schedule; `skills/consolidate.md` names it.
 - **A9** `skills/consolidate.md` no longer says a Done row is deleted or that a ticked row under `## Pending` stays; it says a ticked row moves once old enough, an open row and a row with no readable date never move, and nothing is deleted by hand.
 - **A10** `skills/march.lanes.md` says a pending close keeps its defaults under `## Notes`; `docs/nexus-deviations.md` has a Carried row for the prune block and marks the two older `CLAUDE.md | MERGE` rows superseded.
-- **A11** The review digest of a patch with and without an added `telemetry/*.md` section is equal, and a head that differs from the reviewed head only by such a section reuses the verdict.
-- **A12** `node scripts/plan-check.mjs` exits 1, naming the pending file and the byte count, on a pending file whose footgun line (a `## Footguns` line or an `## Edit identity/footguns.md` new text) passes `limits.footgunBytes`.
 - **A13** `scripts/eval/worktree-root.test.mjs` passes in a `git clone --depth 1` copy and reports the history case as skipped with its reason; in a full clone the case still runs.
 - **A14** `verify-root` is triggered by a change to any of the four package instruction files, and `verify-mobile` runs `scripts/check-walk-testids.mjs`.
 - **A15** `AGENTS.md` rule 2 carries the footer line and stays under `AGENTS_BUDGET`; `attributionIn` returns null for the harness footer and for "Regenerated with", and still flags a `Co-Authored-By:` trailer and a "Generated with" line.
@@ -129,15 +126,12 @@ Four batches, in the order a wave would take them. A chunk in one batch needs no
 
 ## Chunks
 
-Measure: 31 open · 0 closed · next A32
+Measure: 28 open · 3 closed · next A32
 
-- [ ] **210.1** The queue budgets are the ones T ruled · S · closes A1 · needs — · alias: HA2a
-  - Batch 1. `BUDGETS` and its comment in `scripts/plan-prune.mjs`, the pins in `scripts/plan-prune.test.mjs`. Nothing else: the lint imports the map.
-  - Measure: `node scripts/check-plan-size.mjs` prints AUDIT against 1500 and CANDIDATES against 2100.
 - [ ] **210.2** The root test list leaves the one long line · M · closes A2 · needs — · alias: HA2b
   - Batch 3, built first of it: the root `package.json` `test` script and `scripts/every-test-runs.test.mjs`. Read how that test finds the list before choosing a list file or globs; the eight `node scripts/…` guards before `node --test` keep running first.
   - Measure: the `test` script is under 800 bytes and the root suite runs the same count of test files as before.
-- [ ] **210.3** CANDIDATES loses its finished and doubled rows, and its budget returns to 1900 · M · closes A3, A4, A5 · needs 210.1 · alias: HA2c
+- [ ] **210.3** CANDIDATES loses its finished and doubled rows, and its budget returns to 1900 · M · closes A3, A4, A5 · needs — · alias: HA2c
   - Batch 1. The one-pass flag in `scripts/plan-prune.mjs` and its test; `plan/CANDIDATES.md` and `plan/ARCHIVE-queues.md`; the dated-item rule in `scripts/check-plan-queues.mjs` and its test; `BUDGETS` back to 1900. The eleven rows and three pairs are listed in Why; match each by its title, not a line number.
   - Measure: `plan/CANDIDATES.md` is under 1700 lines and `node scripts/check-plan-size.mjs` is green at 1900.
 - [ ] **210.4** A ticked row reaches the archive, and restore keeps order across runs · S · closes A6, A7 · needs — · alias: HA2d
@@ -149,12 +143,6 @@ Measure: 31 open · 0 closed · next A32
 - [ ] **210.6** The curator's text says what the prune does · S · closes A9, A10 · needs — · alias: HA2f
   - Batch 1. `skills/consolidate.md` (step 2, the prune step, hard rule 4, the quick reference, and where the lint runs), `skills/march.lanes.md` (the "leaves out" line), `docs/nexus-deviations.md`. Ticks the two AUDIT rows from PR #1997 on the Pending wording.
   - Measure: `grep -n '60 days\|>60d' skills/consolidate.md` returns nothing.
-- [ ] **210.7** A bookkeeping-only push reuses the last review · S · closes A11 · needs — · alias: HA2g
-  - Batch 2. `prDigest` in `scripts/pr-review.mjs` and `scripts/pr-review.test.mjs`. `verify-gate` is untouched.
-  - Measure: the digest test passes, and a `not-pass` verdict is never reused for a head that changed a non-telemetry file.
-- [ ] **210.8** The gate refuses a footgun line settle would refuse · S · closes A12 · needs — · alias: HA2h
-  - Batch 2. `scripts/plan/settled.mjs` or `scripts/plan-check.mjs`, calling the check settle already uses; its test. Ticks the three AUDIT rows `99.23.md:23`, `99.24.md:22`, `99.25.md:23`.
-  - Measure: a fixture pending file with a 600-byte footgun line makes `node scripts/plan-check.mjs` exit 1.
 - [ ] **210.9** The root suite passes in a depth-1 checkout · S · closes A13 · needs — · alias: HA2i
   - Batch 2. `scripts/eval/worktree-root.test.mjs` only (call 2's default).
   - Measure: the file passes in a `git clone --depth 1` copy and in a full clone.

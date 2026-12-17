@@ -296,6 +296,33 @@ test('a contributor\'s unsettled plot passes: the roadmap is read with its pendi
   } finally { fs.rmSync(dir, { recursive: true, force: true }) }
 })
 
+// A footgun line over limits.footgunBytes is refused by settle on main; the gate refuses it on the branch.
+test('a pending footgun line over the byte cap is red, whether a ## Footguns line or an ## Edit of the list', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'plan-footgun-'))
+  const put = (rel, text) => { fs.mkdirSync(path.dirname(path.join(dir, rel)), { recursive: true }); fs.writeFileSync(path.join(dir, rel), text) }
+  const line = (pad) => `- **long-line** · a trap ${'x'.repeat(pad)} → a rule · seen 1× · last 2026-12-01 · watch`
+  const short = line(0)
+  const long = line(600)
+  try {
+    put('plan/07-search.md', `# 07 — Search\n\n${GOOD}`)
+    put('plan/README.md', `**Asap**\n\n- (none)\n\n| # | Initiative | Spec | Status | Progress |\n|---|---|---|---|---|\n${README}\n`)
+    put('plan/ARCHIVE.md', '# Archive\n')
+    put('identity/footguns.md', `# Footguns\n\n## Watch\n\n${short}\n`)
+    put('plan/pending/edit-footgun.md', `---\ndate: 2026-12-17\n---\n## Edit identity/footguns.md\n~~~ old\n${short}\n~~~\n~~~ new\n${short.replace('a trap', 'a trap y')}\n~~~\n`)
+    assert.deepEqual(runCheck({ repoAbs: dir }).failures, [], 'a short edited line is green')
+    put('plan/pending/edit-footgun.md', `---\ndate: 2026-12-17\n---\n## Edit identity/footguns.md\n~~~ old\n${short}\n~~~\n~~~ new\n${long}\n~~~\n`)
+    const edited = runCheck({ repoAbs: dir }).failures.join('\n')
+    assert.match(edited, /edit-footgun\.md: the footgun lint would refuse identity\/footguns\.md: .*footgun long-line is \d{3,} bytes \(cap 500\)/)
+    execFileSync('git', ['init', '-q'], { cwd: dir })
+    const r = spawnSync(process.execPath, [fileURLToPath(new URL('../plan-check.mjs', import.meta.url))], { cwd: dir, encoding: 'utf-8' })
+    assert.equal(r.status, 1, r.stdout + r.stderr)
+    assert.match(r.stdout, /edit-footgun\.md.* bytes \(cap 500\)/)
+    fs.rmSync(path.join(dir, 'plan/pending/edit-footgun.md'))
+    put('plan/pending/new-footgun.md', `---\ndate: 2026-12-17\n---\n## Footguns\n${long.replace('long-line', 'new-line')}\n`)
+    assert.match(runCheck({ repoAbs: dir }).failures.join('\n'), /new-footgun\.md: a footgun is at most 500 bytes; .* is \d{3,}/)
+  } finally { fs.rmSync(dir, { recursive: true, force: true }) }
+})
+
 // A chunk's `secrets` field names the secrets it needs (never a
 // value); nexus.secrets.json, beside plan/, must declare each one.
 test('parseChunk reads a secrets field, comma or space separated, and refuses a name that is not an env var', () => {
