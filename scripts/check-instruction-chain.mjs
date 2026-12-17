@@ -35,18 +35,18 @@ export const INSTRUCTION_FILES = [
 export const MUST_NAME_REPORT = ['CLAUDE.md', 'AGENTS.md']
 
 export const IMPORT_LINE = '@AGENTS.md'
-// AGENTS.md was 34863 bytes when the import landed (spec 209.2).
-export const AGENTS_BUDGET = 36000
+// Spec 209 A3: its size on the day plus a tenth. AGENTS.md was 34863 bytes on 2026-12-17; 34863 x 1.1 = 38349.
+export const AGENTS_BUDGET = 38349
 
 // True when `text` has the import on a line of its own outside a code fence.
 // An import inside a fence or a code span is not read, so neither counts.
 export function hasImport(text) {
     let fence = null
     for (const line of text.split(/\r?\n/)) {
-        const m = /^ {0,3}(`{3,}|~{3,})/.exec(line)
+        const m = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line)
         if (m) {
-            if (!fence) fence = m[1][0]
-            else if (m[1][0] === fence) fence = null
+            if (!fence) fence = m[1]
+            else if (m[1][0] === fence[0] && m[1].length >= fence.length && m[2].trim() === '') fence = null
             continue
         }
         if (!fence && line === IMPORT_LINE) return true

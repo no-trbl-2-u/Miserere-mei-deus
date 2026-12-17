@@ -174,6 +174,11 @@ test('hasImport: a line of its own outside a fence, CRLF included', () => {
     assert.equal(hasImport('```\n@AGENTS.md\n```\n@AGENTS.md\n'), true)
     assert.equal(hasImport('@AGENTS.md.bak\n'), false)
     assert.equal(hasImport(' @AGENTS.md\n'), false)
+    assert.equal(hasImport('```\n~~~\n@AGENTS.md\n```\n'), false, 'a ~~~ line does not close a ``` fence')
+    assert.equal(hasImport('````\n```\n@AGENTS.md\n````\n'), false, 'a shorter closer does not close')
+    assert.equal(hasImport('```\n```js\n@AGENTS.md\n```\n'), false, 'a closer has no info string')
+    assert.equal(hasImport('```\nx\n@AGENTS.md\n'), false, 'an unclosed fence runs to the end')
+    assert.equal(hasImport('````\nx\n`````\n@AGENTS.md\n'), true, 'a longer closer closes')
 })
 
 test('AGENTS.md at the budget passes, one byte over fails naming file, size and budget', () => {
