@@ -1433,22 +1433,6 @@ Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_
 
 ## Rejected
 
-- Claims for a second loop: a claims record so two loops or a batch never build the same row: briefed via `/plot` 2026-10-30 as Phase **HW1b** (T: "Build the claims branch"; its trigger, `/heads-down` batches, fired). Brief `plan/phases/phase_HW1_heads_down_gates_and_claims.md` § HW1b.
-- Trace or replace the UNRESOLVED art, now that a public page shows the gap (parked until B8): superseded 2026-10-29 by D115 (T: "The images we use for everything are open source"); nothing is traced or replaced, the records take T's ruling and the DevLog publishes the art. Briefed via `/plot` as Phase **AL1**, `plan/phases/phase_AL1_art_licence_closed.md`.
-- Server-side merges skip the lessons merge driver: check the merged tree before the merge job merges: briefed
-  via `/plot` 2026-10-28 as Phase **MD1c** (T folded it into the MD1 plot, PR #1009). Brief
-  `plan/phases/phase_MD1_deadlines_merge_driver.md` § MD1c.
-- Mobile scripts spawn `npx` through a shell on Windows (lesson `e2e-export-windows`): briefed
-  into Phase VE1a on 2026-10-19 (`plan/phases/phase_VE1_visual_e2e_signal.md` A1: the one
-  `ensureWebExport` helper spawns `npx.cmd` with a shell on Windows and its unit test pins the
-  options), so the separate `/iterate` tick is not needed.
-- Card evolution (cards that grow or specialise over a run), the pre-revamp `[needs-user-call]` row: retired by
-  T on 2026-10-19. It predates the reset and THE CARD HOLD (D37); T can raise it again in a card session.
-- Re-anchor spec.md and VISION.md to the post-refactor product: moot
-  (R10b2, 2026-10-02), since R10b rewrote `spec.md`, VISION.md and the
-  doctrine against the post-revamp game (2a79e596).
-- `/world-tuning` still lists rest `healFraction` as a tuning lever: moot,
-  since `/world-tuning` was retired in trim T5 (2026-09-25, D10).
 - Card-face parity: bring the card-editor + devlog catalog onto THE PRINTED
   PLATE: moot, since the library is the three grey cards (D36), the card
   editor is deleted (D56), the DevLog catalog shows live content only (D57),
@@ -1469,9 +1453,6 @@ Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_
   duplication half has nothing left to duplicate.
 - Swap-pool candidate authoring: moot, since the presets it refined were
   purged (D36) and no card is authored outside a guided session with T (D37).
-- The Incompleteness premiseShed: moot, as the row's own 2026-09-27 note says;
-  the premise economy went with the purge (D36) and The Incompleteness retired
-  with the roster reset (D48).
 - Choice-width instrument: moot, since it was an instrument over the preset x
   stage matrix; the presets are gone (D36) and the deck-matrix baseline is
   retired until the retune (D57).
@@ -1489,14 +1470,6 @@ Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_
 - No player-applied "the foe takes more damage" debuff: met, since A Plain
   Word applies VULNERABLE +25% to the foe (D42, D43); the rest of the row's
   wiring plan is card-session work (D37).
-- [score 7.0] Finish Act 1 after the map revamp: a shop on the road, one XP spike, fishing-village's stale pointers, and tests pinned to the real start (rejected via /oversight 2026-09-28): absorbed by the reset: R2 retires the kudan (the XP spike), R3 purges fishing-village and re-pins the tests to the Act 1 start, R5 re-points shops and caches (where Act 1 sells potions is R5's call), and RC's walk checks potions are obtainable.
-- [score 6.5] Reconcile the shipped Drowned Parish opening and its legacy story threads with the new rulings (rejected via /oversight 2026-09-28): moot, since R3 purges fishing-village and its story threads (D53); Act 1's story returns with R11.
-- Measured-balance evidence in the DevLog pipeline (rejected via /oversight 2026-09-28): moot, since the deck-matrix baseline is retired (D57); R12 decides what gets measured. Superseded 2026-10-12: Phase R12a (plotted by T) brings a measurement back as `docs/reports/measured/` with a `/digest` section.
-- Author the Parish's coastal settlements if Phase 44f's brief reads thin (rejected via /oversight 2026-09-28): moot, since the world is Act 1 only (D53) and `/world-spec` was archived in R0 (D58).
-- Fate Engine P2 — statuses rewrite the enemy's turn (spec 31 §3, §5 #13-18) (rejected via /oversight 2026-09-28): moot, since R2 strips every enemy keyword and affliction (D48) and B2 re-adds statuses one at a time with counters.
-- Affix-provenance labels on ItemCard (mobile) (rejected via /oversight 2026-09-28): moot, since items reset to healing potions and relics (D49).
-- Character-preset deprecation resolution (mechanics) (rejected via /oversight 2026-09-28): moot, since the presets were purged with the card library (D36) and R7 deletes the one-entry preset file.
-- Enemy stat rewrite to budget-curve compliance (content) (rejected via /oversight 2026-09-28): moot, since R2 cuts the roster to three foes and B2 regrows it against R9's curve.
 
 ## Parked until RC
 
@@ -1652,22 +1625,10 @@ re-sorts this section at R11.
 
 Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_CANDIDATES_2026.md`.
 
-- (pass 22) Rebuild the retired tuning/playtest commands (CRITIQUE `[MED]` jot,
-  2026-09-25). Real, but its own row says "once mechanics settle". S3 and P1
-  rewrite the stat model and the deck, so it re-scores after P1 `[x]`.
 - (pass 22) The only SUMMON carrier can't reach wave 2 (CRITIQUE `[MED]`, with
   Phase 90 `[-]`). It's enemy-roster work for `/adjust-enemies`, not a phase.
 - (pass 22) Hazard intros narrate the player as "he" (CRITIQUE `[MED]` pass 56).
   It's one `/iterate` tick of copy across six hazards, too small for a phase.
-- (pass 23) Ten revamp phases split at ship time since 2026-09-27 (R2, R3,
-  R7c, R7e, R10b, R10c and their follow-ons). The briefs undersize work for
-  one tick. That is a loop-doctrine question, and loop changes belong to
-  R11 (`plan/revamp/loop.md`), so it waits there as an input.
-- (pass 23) B4's contract findings F2 (pre-purge save throw) and F3 (pip
-  clamp on VULNERABLE), the memoir chronicle order bug and the `combat-sim`
-  default loadout (AUDIT, 2026-10-01/02). Each is one `/iterate` tick, and
-  with no phase pickable `/iterate` now runs every tick. They are cited
-  above as RC-rehearsal signals, not filed as a phase.
 - (pass 23) The Minor Healing Potion heals 10 against a 160-170 VITAE pool
   (CRITIQUE `[LOW]` pass 65). It is a number change on an existing item, so
   it is a balance call for B2's pass and not a phase. Held for the
@@ -1677,10 +1638,6 @@ Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_
   `[LOW]` x2, pass 68). Each is one `/iterate` tick, and B3 (hazard
   redesign, owner-led) will rework this screen, so a phase would be spent
   on a surface about to change.
-- (pass 24) Perf audit residue (AUDIT 2026-10-03): the fallback sheet's
-  canvas-wide SVG is dormant (no Act 1 map sets `chartTexture`), so it is
-  one `/iterate` tick at most; the device proof of the map SVG fix needs
-  T's phone and belongs to T, not the loop.
 - (pass 24) Held for the owner-led track: no new content signals this pass.
 - (pass 25) Main menu on desktop: the rows run 1232px edge to edge
   (CRITIQUE `[LOW]` pass 69). One `/iterate` tick: cap and centre the column.
@@ -1694,12 +1651,6 @@ Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_
   "his arm") was fixed in `81ab72b6`, and the voice test now reads every
   hazard string. No phase needed.
 - (pass 26) Held for the owner-led track: no new content signals this pass.
-- (pass 27) `tick-end` telemetry rows never land for a `/march` tick
-  (AUDIT `[tooling]`, digest 2026-10-09, impact 7). It is a real bug, and
-  `CLAUDE.md` describes the hook as working. But it is one signal, and the
-  fix changes how every loop verb closes its tick (its own `tick-end` row
-  in the final commit) and touches `.claude/hooks/` and `.claude/settings.json`,
-  which are attended. It goes to R11 (`plan/revamp/loop.md`) as an input.
 - (pass 27) The 1280 combat hand-fan overlap, the 375 map pane's empty
   band and the hazard hand's CLIFFRUNNER mid-word break (CRITIQUE pass 73).
   Each is one `/iterate` tick on its own surface. The two fans
@@ -1732,19 +1683,6 @@ Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_
   owner-led. Until something is promoted, `/march` falls through to
   `/iterate` on every tick that has no critique or expand due.
 - (pass 29) Held for the owner-led track: no new content signals this pass.
-- (pass 30) The weekly perf audit's three `[perf]` rows (AUDIT
-  2026-10-11: firstScreenMs 306/303, lcpMs 352/351, tbtMs 112/100) are
-  three findings in one category, but they share one cause and it is not
-  the code. The second history line ran on a different CPU (AMD EPYC →
-  Intel Xeon, noted in `history.jsonl`), and every timing metric moved
-  together, including the engine's ms per combat. `perf-compare.mjs`
-  turns drift off on a runner change, but not the budget check, and the
-  budgets were seeded from a single AMD run. So each row's "bisect the
-  commits" step is the wrong first move. The tool fix (treat a budget
-  breach on a runner change the way drift is treated, or re-seed on the
-  new CPU) is one `/iterate` tick. Raising a budget is still T's call.
-  Not a phase. RC2 does not wait on it: open `[perf]` rows do not block
-  that gate.
 - (pass 30) Since pass 29, Blood Price BT and BT1 (D80, D81), the D79
   colour-match removal and the Doorwarden ramp (D82) all shipped in T's
   sessions, and their plan docs were updated in the same commits. Spec
@@ -1768,10 +1706,6 @@ Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_
 - (pass 31) Housekeeping for `/iterate`: AUDIT's `[tooling]` row on the
   guard's worktree lexicon false findings is still `[ ]`, but `a6803989`
   shipped its fix and self-test. It wants ticking with that hash.
-- (pass 31) The R11 rewrite (`plan/revamp/loop.md`, `1e08ae16`, `fb320f41`)
-  is the large plan drift since pass 30. Its follow-ons are the five
-  `[owner]` rows T filed on 2026-10-11, held until the watch ends. No
-  further candidate follows from it.
 - (pass 31) Held for the owner-led track (D58): the Brine Hag's 152 VITAE
   in every region (AUDIT `[balance]`; a missing region scale is a bug for
   `/iterate`, a retune is T's call, B2); WEAPON and ARMOR satchel slots
@@ -1783,12 +1717,6 @@ Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_
   push" from `claude-code-action` in `_claude-skill.yml`): a loop PR with a
   non-union conflict is never resolved automatically. One infra fix, so it
   is filed as an AUDIT `[infra]` row for `/iterate`, not a phase.
-- (pass 33) `programPlayVM` probing each program line about four extra
-  times per view-model build (CRITIQUE `[LOW]` antagonist on #523), next to
-  the 2026-10-13 run of combat-board perf commits (`89d328e1`..`1dcc0031`)
-  and PF2. Small at today's hand sizes and one engine read to fix: one
-  `/iterate` tick, not a phase. Re-score if PF2's Android numbers point at
-  the view-model rather than the SVGs.
 - (pass 33) The Globals-stack docs row (`card-rules-inventory.md` §17 still
   says "unique in play") is a one-line annotation for `/iterate`.
 - (pass 33) Held for the owner-led track: no new content signals this
@@ -1884,11 +1812,6 @@ Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_
 - (pass 40) CRITIQUE `[LOW]` "the opening hand never reaches the fight's
   event stream" (BE2f) and AUDIT `[debt]` "the escape ledger classifies past
   PRs against today's filters" (LG1b): each names its own one-tick fix.
-- (pass 40) The puzzle chain (HP4f, HP4g, HP2d-HP2f) waits on one attended
-  row, HP4e (T plays the thirty). `LIVE_DEADLINES.md` already shows it to T,
-  due 2026-11-02, so a candidate would only copy it. The stale
-  `loop:opened` issues (#468 and the rest) are already the pass-32 note on
-  "Reconcile shipped `[x]` build-plan rows"; unchanged.
 - (pass 41) Spec drift since pass 40 is all T's: `plan/revamp/breakwater-map.md`
   (each region a chapter, D106; the Act Boss at the end of Chapter 4),
   `relics.md` (LR1, SG1, SB1, D107) and `cards.md`. Each change already has
@@ -1906,11 +1829,6 @@ Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_
   is already met by a mechanism: `pr-review.mjs`'s `could-not-fail` parent
   gate, and `skills/fix-ci.md` §5 item 2's rerun-once. The next retro that
   sees one should mark it `guarded by` that mechanism rather than file a row.
-- (pass 42) No candidate filed. Every signal since pass 41 already has a
-  home: the plots QL1, DY1 and MD1 (T, 2026-10-27/28) are build-plan rows,
-  and the pass-41 candidate "Server-side merges skip the lessons merge
-  driver" became MD1c. Spec drift (`breakwater-map.md`'s questline routing,
-  `relics.md`'s DF1e relics) is T's and planned.
 - (pass 42) No phase is pickable: QL1b, DY1b and MD1b are claimed by #1017,
   #1018 and #1016; QL1c-QL1g, DY1c-DY1d and MD1c wait on them; HP2d is held
   on HP4e; UP1h needs B2 (blocked). Every other open row is attended.
@@ -1927,9 +1845,6 @@ Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_
   (6.5) gains `/quest` (QL1c) and DY1b's return moment as screens no pass
   will see; CRITIQUE's `/cache` and satchel row was raised to MED at pass
   105. Both unchanged; promote with `/plot`.
-- (pass 42) AUDIT's two rows from the 2026-10-27 oversight (the grey
-  starters' rename, the shadow review's 418 cancelled runs) are `/iterate`
-  work as T filed them.
 - (pass 42) QL1's A4 (no save migration; a pre-QL1 Breakwater save can
   strand at bw-22) and DY1's follow-ups (a standing dying mark on the map, a
   measured retry at 1 VITAE, dying's other effects after the MVP) are T's
@@ -1942,9 +1857,6 @@ Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_
 - (pass 43) No phase is pickable: DL2b is claimed by #1027; QL1e, CH1e and
   the rest are attended; QL1f and CH1f wait on them; HP2d is held on HP4e;
   UP1h needs B2 (blocked).
-- (pass 43) The 2026-10-28 truth run at 6ba3c34 (QL1d) logged 6 drifts and
-  filed AUDIT `[content]` rows for bw-8/green-jelly (#1029, #1030); they are
-  T's content calls (D88), not a phase.
 - (pass 43) Lesson `mobile-owns-save-timing` (ship DY1b) is seen 1×; it
   waits for a second sighting.
 - (pass 44) One candidate filed (the truth run tells a moved ledger from a
