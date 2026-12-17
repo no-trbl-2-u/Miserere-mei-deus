@@ -154,7 +154,7 @@ Then invoke the `loop` skill (no interval) with it:
 
 ```bash
 node scripts/claims.mjs whoami | list | claim <ids…> [--package] | renew | release <ids…>
-git fetch origin && git show origin/main:plan/README.md
+git fetch origin && MSYS_NO_PATHCONV=1 git show origin/main:plan/README.md
 node scripts/plan/progress.mjs <NN…> --ref origin/main
 node scripts/ledger.mjs beat --chunk <id> --step <s> | --set-file loop=<f> | --add parked=<…>
 ```
