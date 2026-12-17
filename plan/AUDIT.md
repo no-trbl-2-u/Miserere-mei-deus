@@ -45,6 +45,13 @@
 
 ## Pending
 
+### [ ] [user-issue #2006] [MED] pr-resolve: pending file `plan/pending/209.4.md` will not settle on main
+- category: external-issue
+- impact: 6
+- ease: 8
+- detail: settle holds `plan/pending/209.4.md` back: closing it would leave `plan/209-ha1-harness-audit-fixes.md` with no chunk. Fix: give the close an `absorb:` key (where the spec's lasting rules went: `D?<slug>` decisions in the file, a file named, or `none`) so settle retires spec 209, or absorb the spec by hand. See `plan/pending/README.md`.
+- next: /iterate will pick up; reference #2006 in commit body.
+
 ### [ ] [debt] `guard.mjs:639`: The retargeted message still says "Re-measure via npm run baseline:regen"; no package.json defines… (PR #1995 review, 2026-12-17)
 - category: debt
 - impact: 5
