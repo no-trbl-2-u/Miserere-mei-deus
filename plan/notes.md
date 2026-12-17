@@ -195,3 +195,6 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - Built inline by the pilot worker (209.2). Defaults taken (no T in the loop): the byte budget is 38349, spec A3's rule (AGENTS.md's size on 2026-12-17, 34863 bytes, plus a tenth); the import line must equal `@AGENTS.md` exactly (no indent, no trailing text) and sit outside a code fence; call #6 stands as its default (bearings not imported).
 
 - Built inline by the pilot worker (209.4). Defaults taken (no T in the loop): the lint fails (exit 1) over budget; budgets live only in the exported BUDGETS of scripts/plan-prune.mjs, with plan/CRITIQUE.md raised 500 to 700 per T's end-gate ruling and AUDIT 1200 and CANDIDATES 1900 unchanged; the lint covers the BUDGETS files only, so plan/notes.md (NOTES_CAP, held by the prune) is not linted; the lint runs in root npm test through its test file, the way check-plan-queues does.
+
+- Built inline by the pilot worker. Call: comment names the owner ruling (2026-12-17) and that chunk 210.3 returns CANDIDATES to 1900 | took: as the brief states | why: spec A1.
+- Call: pinned CANDIDATES 2100 as well as AUDIT in the existing defaults test | took: add one assert | why: A1 asks the test to pin the three numbers.
