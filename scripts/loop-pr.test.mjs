@@ -1427,6 +1427,14 @@ test('the marked local Retro lines of fix-ci, iterate.lanes, critique, next and 
   assert.match(o, /When `clean, then a fix round: N` has N > 0, read T the list under it\. It fails nothing\./)
 })
 
+test('oversight item 10 reads the unfiled NEEDS_T lines to T and files neither half unasked (208.3)', () => {
+  const t = read('skills/oversight.md').replace(/\s+/g, ' ')
+  assert.match(t, /read T each `unfiled` line under `NEEDS_T lines: N \(M unfiled\)`/)
+  assert.match(t, /a `## Footguns` line in `plan\/pending\/<slug>\.md` \(`date:` first\)/)
+  assert.match(t, /a row of `plan\/NEEDS_T\.md` in the format that file's header gives/)
+  assert.match(t, /File neither without T's answer for that line; a `filed` line is not asked\./)
+})
+
 // --- the visual re-stamp (phase VE1c, A7) -------------------------------------
 
 const restamp = read(`${WF}/_visual-restamp.yml`)

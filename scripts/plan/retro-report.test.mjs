@@ -10,7 +10,7 @@ import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 
-import { cleanThenFix, countPrRetros, countRetros, describeReport, FIX_ROUND_PREFIXES, fetchPrs, ghLookup, retroReport } from './retro-report.mjs'
+import { cleanThenFix, countPrRetros, countRetros, describeReport, FIX_ROUND_PREFIXES, fetchPrs, ghLookup, needsTLines, parseNeedsT, retroReport } from './retro-report.mjs'
 
 const close = (id, retro, extra = '') => `---\nclose: ${id}\ndate: 2026-12-10\nsays: It works\n${retro === undefined ? '' : `retro: ${retro}\n`}${extra}---\n`
 
@@ -277,4 +277,57 @@ test('the CLI prints unmeasured when gh fails for the commits of a PR', () => {
     fs.rmSync(root, { recursive: true, force: true })
     fs.rmSync(bin, { recursive: true, force: true })
   }
+})
+
+test('parseNeedsT reads the 207.7 shape and ignores any other', () => {
+  const text = 'fix(review): x\n\nbody\nNEEDS_T: x-slug · a trap → a rule\n- NEEDS_T: second · t2 → r2\nNEEDS_T: Bad_Slug · t → r\nNEEDS_T: no-arrow · only a trap\nNEEDS_T:x-slug · t → r\n'
+  assert.deepEqual(parseNeedsT(text), [{ slug: 'x-slug', trap: 'a trap', rule: 'a rule' }, { slug: 'second', trap: 't2', rule: 'r2' }])
+  assert.deepEqual(parseNeedsT(null), [])
+})
+
+test('a fix-round commit ending a NEEDS_T line reaches the report as unfiled, and as filed once the slug is on a ladder', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'retro-needs-t-'))
+  const prs = [
+    { number: 5, merged_at: '2026-12-10T00:00:00Z', body: 'Retro: clean\nNEEDS_T: from-body · body trap → body rule' },
+    { number: 6, merged_at: '2026-12-10T00:00:00Z', body: 'Retro: clean' },
+    { number: 7, merged_at: '2026-11-01T00:00:00Z', body: 'NEEDS_T: too-old · t → r' },
+  ]
+  const commits = { 5: ['fix(review): a'], 6: ['fix(review): b\n\nNEEDS_T: x-slug · a trap → a rule\n\nattempt 1 of 2'], 7: ['NEEDS_T: too-old · t → r'] }
+  const lookup = { messagesOf: (n) => commits[n] ?? null }
+  try {
+    fs.mkdirSync(path.join(root, 'plan/pending'), { recursive: true })
+    fs.mkdirSync(path.join(root, 'identity'))
+    fs.writeFileSync(path.join(root, 'identity/footguns.md'), '- **from-body** · t → r · seen 1× · last 2026-12-10 · open\n')
+    const r = needsTLines(prs, '2026-12-01', lookup, root)
+    assert.deepEqual(r.items.map((i) => [i.pr, i.slug, i.filed]), [[5, 'from-body', true], [6, 'x-slug', false]])
+    assert.deepEqual({ n: r.n, unfiled: r.unfiled, unmeasured: r.unmeasured }, { n: 2, unfiled: 1, unmeasured: 0 })
+    assert.match(describeReport({ ref: 'm', since: 's', prs: null, fixRounds: null, needsTLines: r }), /NEEDS_T lines: 2 \(1 unfiled\)\n {2}#5 filed from-body · body trap → body rule\n {2}#6 unfiled x-slug · a trap → a rule/)
+    fs.writeFileSync(path.join(root, 'plan/pending/9.1.md'), '---\nclose: 9.1\n---\n## Footguns\n- **x-slug** · a trap → a rule · seen 1× · last 2026-12-11 · open\n')
+    assert.equal(needsTLines(prs, '2026-12-01', lookup, root).unfiled, 0)
+    fs.rmSync(path.join(root, 'plan/pending/9.1.md'))
+    fs.writeFileSync(path.join(root, 'plan/NEEDS_T.md'), '- **x-slug** · a click · blocks: x · seen 1× · last 2026-12-11\n')
+    assert.equal(needsTLines(prs, '2026-12-01', lookup, root).unfiled, 0)
+    assert.equal(needsTLines(null, '2026-12-01', lookup, root), null)
+    assert.equal(needsTLines(prs, '2026-12-01', { messagesOf: () => null }, root).unmeasured, 2, 'a PR gh could not read is counted, not skipped silently')
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
+test('retroReport carries the NEEDS_T lines of a scratch history, and ghLookup.messagesOf reads whole messages', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'retro-needs-t-hist-'))
+  try {
+    execFileSync('git', ['init', '-q', '-b', 'main'], { cwd: root })
+    execFileSync('git', ['-c', 'user.email=t@example.com', '-c', 'user.name=t', 'commit', '-q', '--allow-empty', '-m', 'x'], { cwd: root, env: { ...process.env, GIT_AUTHOR_DATE: '2026-12-10T10:00:00Z', GIT_COMMITTER_DATE: '2026-12-10T10:00:00Z' } })
+    const prs = [{ number: 3, merged_at: '2026-12-10T00:00:00Z', body: 'Retro: clean' }]
+    const lookup = { prOf: () => null, subjectsOf: () => ['fix(review): z'], messagesOf: () => ['fix(review): z\n\nNEEDS_T: x-slug · a trap → a rule'] }
+    const r = retroReport({ root, since: '2026-12-01', ref: 'main', prs, lookup })
+    assert.equal(r.needsTLines.unfiled, 1)
+    assert.match(describeReport(r), /#3 unfiled x-slug/)
+    assert.equal(retroReport({ root, since: '2026-12-01', ref: 'main' }).needsTLines, null)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+  withStubGh('"fix(review): a\\n\\nNEEDS_T: s-1 · t → r"\n', 0, (dir) => assert.deepEqual(ghLookup(dir).messagesOf(1), ['fix(review): a\n\nNEEDS_T: s-1 · t → r']))
+  withStubGh('', 1, (dir) => assert.equal(ghLookup(dir).messagesOf(1), null))
 })
