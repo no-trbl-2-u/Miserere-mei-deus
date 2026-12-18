@@ -108,11 +108,14 @@ export function parseNeedsT(text) {
   return [...(text ?? '').matchAll(NEEDS_T_LINE)].map((m) => ({ slug: m[1], trap: m[2], rule: m[3] }))
 }
 
-/** True when `slug` is a line of identity/footguns.md, a row of plan/NEEDS_T.md or a slug in a pending file under `root`. */
-export function slugIsFiled(root, slug) {
+/**
+ * True when `slug` is a line of identity/footguns.md, a row of plan/NEEDS_T.md or a slug in a pending file under `root`.
+ * With a `ref` the three are read from that commit, so a checkout behind it answers as the window does; without one, from the working tree.
+ */
+export function slugIsFiled(root, slug, ref = null) {
   const read = (f) => {
     try {
-      return fs.readFileSync(join(root, f), 'utf8')
+      return ref ? git(root, ['show', `${ref}:${f}`]) : fs.readFileSync(join(root, f), 'utf8')
     } catch {
       return ''
     }
@@ -121,7 +124,7 @@ export function slugIsFiled(root, slug) {
   if (mark.test(read('identity/footguns.md')) || mark.test(read('plan/NEEDS_T.md'))) return true
   let names = []
   try {
-    names = fs.readdirSync(join(root, 'plan/pending')).filter((n) => n.endsWith('.md') && n !== 'README.md')
+    names = (ref ? git(root, ['ls-tree', '--name-only', `${ref}:plan/pending/`]).split('\n') : fs.readdirSync(join(root, 'plan/pending'))).filter((n) => n.endsWith('.md') && n !== 'README.md')
   } catch {
     // no pending directory
   }
@@ -135,9 +138,10 @@ export function slugIsFiled(root, slug) {
  * @param {string} since YYYY-MM-DD
  * @param {{ messagesOf?: (pr: number) => string[]|null }|null} lookup null: only the bodies are read
  * @param {string} root the repo whose footgun ladder, NEEDS_T rows and pending files say what is filed
+ * @param {string|null} [ref] read them from this commit instead of the working tree
  * @returns {{ n: number, unfiled: number, items: { pr: number, slug: string, trap: string, rule: string, filed: boolean }[], unmeasured: number }|null}
  */
-export function needsTLines(prs, since, lookup, root) {
+export function needsTLines(prs, since, lookup, root, ref = null) {
   if (!prs) return null
   const items = []
   let unmeasured = 0
@@ -155,7 +159,7 @@ export function needsTLines(prs, since, lookup, root) {
         const key = `${l.slug}\0${l.trap}`
         if (seen.has(key)) continue
         seen.add(key)
-        items.push({ pr: pr.number, ...l, filed: slugIsFiled(root, l.slug) })
+        items.push({ pr: pr.number, ...l, filed: slugIsFiled(root, l.slug, ref) })
       }
     }
   }
@@ -273,7 +277,7 @@ export function retroReport({ root, since, ref = 'origin/main', prs = null, look
   }
   const archive = git(root, ['log', ref, '--full-history', `--since=${since}`, '-p', '--format=', '--', 'plan/ARCHIVE.md'])
   const settled = archive.split('\n').filter((l) => /^\+- \d{4}-\d\d-\d\d · \d{2,}\.\w+ /.test(l)).length
-  return { since, ref, ...countRetros(texts), settled, prs: prs ? countPrRetros(prs, since) : null, fixRounds: cleanThenFix(closes, prs, since, lookup), needsTLines: needsTLines(prs, since, lookup, root) }
+  return { since, ref, ...countRetros(texts), settled, prs: prs ? countPrRetros(prs, since) : null, fixRounds: cleanThenFix(closes, prs, since, lookup), needsTLines: needsTLines(prs, since, lookup, root, ref) }
 }
 
 export function describeReport(r) {
