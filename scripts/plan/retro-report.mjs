@@ -11,13 +11,14 @@
 //   node scripts/plan/retro-report.mjs --since 2026-11-06 [--ref origin/main] [--root <repo>] [--no-prs]
 
 import { execFileSync } from 'node:child_process'
-import { resolve } from 'node:path'
+import fs from 'node:fs'
+import { join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { retroTokens } from './retro-local.mjs'
 import { retroLine } from '../pr-retro.mjs'
 
-// <!-- miserere:local: A6, spec 207 (docs/nexus-deviations.md) --> the report also lists a `clean` that a fix round followed.
+// <!-- miserere:local: A6, spec 207; A6, spec 208 (docs/nexus-deviations.md) --> the report also lists a `clean` that a fix round followed.
 /** A fix round is a commit on the pull request whose subject starts with one of these: what /fix-ci and /review-fix write. */
 export const FIX_ROUND_PREFIXES = ['fix(ci)', 'fix(review)']
 
@@ -91,7 +92,74 @@ export function ghLookup(root) {
       const out = gh(['api', '--paginate', `repos/{owner}/{repo}/pulls/${pr}/commits`, '--jq', '.[].commit.message | split("\n")[0]'])
       return out === null ? null : out.split('\n').filter(Boolean)
     },
+    // Each commit's whole message, as one JSON string per line (a message has newlines); null when gh fails.
+    messagesOf: (pr) => {
+      const out = gh(['api', '--paginate', `repos/{owner}/{repo}/pulls/${pr}/commits`, '--jq', '.[].commit.message | tojson'])
+      return out === null ? null : out.split('\n').filter(Boolean).map((l) => JSON.parse(l))
+    },
   }
+}
+
+/** One `NEEDS_T: <slug> · <trap> → <rule>` line (spec 208, A6): a lowercase-kebab slug; any other shape is ignored. */
+const NEEDS_T_LINE = /^[ \t>*-]*NEEDS_T:[ \t]+([a-z0-9]+(?:-[a-z0-9]+)*)[ \t]+·[ \t]+(.+?)[ \t]+→[ \t]+(.+?)[ \t]*$/gm
+
+/** The `NEEDS_T:` lines of a text, as { slug, trap, rule }. */
+export function parseNeedsT(text) {
+  return [...(text ?? '').matchAll(NEEDS_T_LINE)].map((m) => ({ slug: m[1], trap: m[2], rule: m[3] }))
+}
+
+/** True when `slug` is a line of identity/footguns.md, a row of plan/NEEDS_T.md or a slug in a pending file under `root`. */
+export function slugIsFiled(root, slug) {
+  const read = (f) => {
+    try {
+      return fs.readFileSync(join(root, f), 'utf8')
+    } catch {
+      return ''
+    }
+  }
+  const mark = new RegExp(`\\*\\*${slug.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}\\*\\*`)
+  if (mark.test(read('identity/footguns.md')) || mark.test(read('plan/NEEDS_T.md'))) return true
+  let names = []
+  try {
+    names = fs.readdirSync(join(root, 'plan/pending')).filter((n) => n.endsWith('.md') && n !== 'README.md')
+  } catch {
+    // no pending directory
+  }
+  return names.some((n) => mark.test(read(`plan/pending/${n}`)) || new RegExp(`^footguns:.*\\b${slug}\\b`, 'm').test(read(`plan/pending/${n}`)))
+}
+
+/**
+ * The `NEEDS_T:` lines of the window's merged PRs: each PR's body and each of its commit messages. Read-only; it files nothing.
+ *
+ * @param {{ number?: number, merged_at?: string|null, body?: string|null }[]|null} prs
+ * @param {string} since YYYY-MM-DD
+ * @param {{ messagesOf?: (pr: number) => string[]|null }|null} lookup null: only the bodies are read
+ * @param {string} root the repo whose footgun ladder, NEEDS_T rows and pending files say what is filed
+ * @returns {{ n: number, unfiled: number, items: { pr: number, slug: string, trap: string, rule: string, filed: boolean }[], unmeasured: number }|null}
+ */
+export function needsTLines(prs, since, lookup, root) {
+  if (!prs) return null
+  const items = []
+  let unmeasured = 0
+  for (const pr of prs) {
+    if (!pr?.number || !pr.merged_at || pr.merged_at.slice(0, 10) < since) continue
+    const texts = [pr.body ?? '']
+    if (lookup?.messagesOf) {
+      const messages = lookup.messagesOf(pr.number)
+      if (messages === null) unmeasured++
+      else texts.push(...messages)
+    }
+    const seen = new Set()
+    for (const text of texts) {
+      for (const l of parseNeedsT(text)) {
+        const key = `${l.slug}\0${l.trap}`
+        if (seen.has(key)) continue
+        seen.add(key)
+        items.push({ pr: pr.number, ...l, filed: slugIsFiled(root, l.slug) })
+      }
+    }
+  }
+  return { n: items.length, unfiled: items.filter((i) => !i.filed).length, items, unmeasured }
 }
 // <!-- /miserere:local -->
 
@@ -205,7 +273,7 @@ export function retroReport({ root, since, ref = 'origin/main', prs = null, look
   }
   const archive = git(root, ['log', ref, '--full-history', `--since=${since}`, '-p', '--format=', '--', 'plan/ARCHIVE.md'])
   const settled = archive.split('\n').filter((l) => /^\+- \d{4}-\d\d-\d\d · \d{2,}\.\w+ /.test(l)).length
-  return { since, ref, ...countRetros(texts), settled, prs: prs ? countPrRetros(prs, since) : null, fixRounds: cleanThenFix(closes, prs, since, lookup) }
+  return { since, ref, ...countRetros(texts), settled, prs: prs ? countPrRetros(prs, since) : null, fixRounds: cleanThenFix(closes, prs, since, lookup), needsTLines: needsTLines(prs, since, lookup, root) }
 }
 
 export function describeReport(r) {
@@ -224,6 +292,12 @@ export function describeReport(r) {
     ...(r.fixRounds
       ? [`clean, then a fix round: ${r.fixRounds.n}${r.fixRounds.unmeasured ? ` (unmeasured for ${r.fixRounds.unmeasured} PR(s): gh could not read their commits)` : ''}`, ...r.fixRounds.items.map((i) => `  ${i.name}: ${i.subjects.join('; ')}`)]
       : ['clean, then a fix round: not measured (no gh, or --no-prs)']),
+    ...(r.needsTLines
+      ? [
+          `NEEDS_T lines: ${r.needsTLines.n} (${r.needsTLines.unfiled} unfiled)${r.needsTLines.unmeasured ? ` (unmeasured for ${r.needsTLines.unmeasured} PR(s): gh could not read their commits)` : ''}`,
+          ...r.needsTLines.items.map((i) => `  #${i.pr} ${i.filed ? 'filed' : 'unfiled'} ${i.slug} · ${i.trap} → ${i.rule}`),
+        ]
+      : ['NEEDS_T lines: not measured (no gh, or --no-prs)']),
   ].join('\n')
 }
 

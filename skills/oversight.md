@@ -70,7 +70,15 @@ In parallel where independent:
 10. **The Retro report (standing).** `node scripts/plan/retro-report.mjs
     --since <date of the last oversight commit>` (a full clone; it exits 2
     naming the fetch when shallow). When `clean, then a fix round: N` has
-    N > 0, read T the list under it. It fails nothing.
+    N > 0, read T the list under it. It fails nothing. Then read T each
+    `unfiled` line under `NEEDS_T lines: N (M unfiled)` (a fix round's trap
+    it could not file: PR, slug, trap, rule) and ask which half it is, in one
+    `AskUserQuestion` batch (`docs/asking-well.md`): the loop's half (a step,
+    a script or a test can fix it) is filed as a `## Footguns` line in
+    `plan/pending/<slug>.md` (`date:` first), so settle counts it and plots
+    the automation at 2 sightings; T's half (a token, a console click) is a
+    row of `plan/NEEDS_T.md` in the format that file's header gives. File
+    neither without T's answer for that line; a `filed` line is not asked.
 <!-- /miserere:local -->
 
 ## 4. The briefing (~25 lines max)
