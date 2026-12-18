@@ -49,8 +49,6 @@
 - **A1** `skills/review-fix.md` Step 5 names no route the `fix` job cannot run: no `gh pr edit` and no `gh api`. On a PR that closes a chunk it rewrites the pending close's `retro:`; on a PR that closes no chunk it leaves the body's `Retro:` line. Hard rule 4 names the pending close as its one exception. The commit body carries `NEEDS_T: <slug> · <trap> → <rule>` for a trap the round cannot file, and no `Retro:` line.
 - **A2** The "Retro" note's `Retro:` paragraph in `skills/march.lanes.md` and `skills/review-fix.md` Step 5 say the same thing, and the test that pinned the old sentence pins the new one.
 - **A3** Tests fail when any of these is dropped or mis-edited: the marked local lines of `skills/fix-ci.md`, `skills/iterate.lanes.md`, `skills/critique.md` and `skills/next.md`, `skills/oversight.md` audit item 10, and review-fix Step 5, the last bounded to Step 5 so a commit-body `Retro:` line coming back fails it. The `docs/nexus-deviations.md` row for RC1d names `skills/fix-ci.md` §3.5 step 6, not "step 8".
-- **A4** `scripts/plan/retro-report.mjs` reads a PR body's `Retro:` line with `retroLine` from `scripts/pr-retro.mjs`; a bullet, indented or bold line is counted. The report prints `unmeasured for N PR(s)` when `gh` could not read a PR's commits and never `0` for them. A `clean` close whose PR body names another outcome does not count as `clean`.
-- **A5** Tests run `ghLookup`, `fetchPrs` and the CLI path against a stubbed `gh` (success, failure, empty output).
 - **A6** The retro report lists each `NEEDS_T: <slug> · <trap> → <rule>` line of a merged PR's body and of its commit messages in the window, with the PR number and `filed` or `unfiled` (by the slug's presence in `identity/footguns.md`, `plan/NEEDS_T.md` or a pending file), prints the count, and fails nothing. A line of another shape is ignored.
 - **A7** `skills/oversight.md` audit item 10 reads the unfiled lines to T and files each as T answers: a `## Footguns` line in a pending file, or a row of `plan/NEEDS_T.md`; it files neither unasked. A test holds the item, and a pin on a scratch history shows a fix-round commit carrying the line reaching the report as `unfiled`.
 
@@ -61,15 +59,12 @@
 
 ## Chunks
 
-Measure: 7 open · 0 closed · next A8
+Measure: 5 open · 2 closed · next A8
 
 - [ ] **208.1** The review fixer's Retro route works, and the 207.4 edits are pinned · M · closes A1, A2, A3 · needs — · alias: RC2a
   - `skills/review-fix.md` Step 5 and rule 4 (the marked local block), the `Retro:` paragraph of the "Retro" note in `skills/march.lanes.md`, `scripts/loop-pr.test.mjs` (the review-fix pin and the new pins for the five skills and oversight item 10), `scripts/retro-text.test.mjs` (the `NEEDS_T:` pin now reads "commit body"), the RC1d row of `docs/nexus-deviations.md`.
   - Pipeline path: `skills/review-fix.md` is in `PIPELINE_PATHS` (`scripts/pr-policy.mjs`), so the PR never merges itself; T merges it by hand (T, 2026-10-20).
   - Measure: `node --test scripts/loop-pr.test.mjs scripts/retro-text.test.mjs` passes; deleting the marked block of any of the five skills, or putting `gh pr edit` back in Step 5, fails it.
-- [ ] **208.2** The retro report reads a Retro line as the gate does and says when it could not measure · M · closes A4, A5 · needs — · alias: RC2b
-  - `scripts/plan/retro-report.mjs` (marked local blocks only; `retroLine` imported from `scripts/pr-retro.mjs`, which is not edited) and `scripts/plan/retro-report.test.mjs` (stubbed `gh` on the `PATH` for `ghLookup`, `fetchPrs` and `main()`), the RC1d row of `docs/nexus-deviations.md` if its wording changes.
-  - Measure: the test feeds `- **Retro:** clean` and gets it counted; a lookup that fails for one PR prints `unmeasured for 1 PR(s)`; `node --test scripts/plan/retro-report.test.mjs` passes.
-- [ ] **208.3** A trap a fix round could not file reaches the footgun ladder or NEEDS_T through the report and `/oversight` · M · closes A6, A7 · needs 208.1, 208.2 · alias: RC2c
+- [ ] **208.3** A trap a fix round could not file reaches the footgun ladder or NEEDS_T through the report and `/oversight` · M · closes A6, A7 · needs 208.1 · alias: RC2c
   - `scripts/plan/retro-report.mjs` (a `needsT` block: parse, filed-or-unfiled lookup, `describeReport` lines) and its test, `skills/oversight.md` audit item 10 (marked local lines), a pin in `scripts/loop-pr.test.mjs`, a deviations row for the reader.
   - Measure: a scratch history whose PR has a `fix(review)` commit ending `NEEDS_T: x-slug · a trap → a rule` prints one `unfiled` line; the same slug added to a pending file prints `filed`; on a full clone the report since 2026-12-16 lists any such line a real PR carries.
