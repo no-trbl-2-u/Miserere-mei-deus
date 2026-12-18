@@ -125,7 +125,7 @@ export function slugIsFiled(root, slug) {
   } catch {
     // no pending directory
   }
-  return names.some((n) => mark.test(read(`plan/pending/${n}`)) || new RegExp(`^footguns:.*\\b${slug}\\b`, 'm').test(read(`plan/pending/${n}`)))
+  return names.some((n) => mark.test(read(`plan/pending/${n}`)) || new RegExp(`^footguns:.*(?<![\\w-])${slug}(?![\\w-])`, 'm').test(read(`plan/pending/${n}`)))
 }
 
 /**

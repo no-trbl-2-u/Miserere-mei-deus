@@ -10,7 +10,7 @@ import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 
-import { cleanThenFix, countPrRetros, countRetros, describeReport, FIX_ROUND_PREFIXES, fetchPrs, ghLookup, needsTLines, parseNeedsT, retroReport } from './retro-report.mjs'
+import { cleanThenFix, countPrRetros, countRetros, describeReport, FIX_ROUND_PREFIXES, fetchPrs, ghLookup, needsTLines, slugIsFiled, parseNeedsT, retroReport } from './retro-report.mjs'
 
 const close = (id, retro, extra = '') => `---\nclose: ${id}\ndate: 2026-12-10\nsays: It works\n${retro === undefined ? '' : `retro: ${retro}\n`}${extra}---\n`
 
@@ -330,4 +330,17 @@ test('retroReport carries the NEEDS_T lines of a scratch history, and ghLookup.m
   }
   withStubGh('"fix(review): a\\n\\nNEEDS_T: s-1 · t → r"\n', 0, (dir) => assert.deepEqual(ghLookup(dir).messagesOf(1), ['fix(review): a\n\nNEEDS_T: s-1 · t → r']))
   withStubGh('', 1, (dir) => assert.equal(ghLookup(dir).messagesOf(1), null))
+})
+
+test('a slug is not filed by a longer pending footguns line that only contains it between hyphens', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'retro-slug-boundary-'))
+  try {
+    fs.mkdirSync(path.join(root, 'plan/pending'), { recursive: true })
+    fs.writeFileSync(path.join(root, 'plan/pending/a.md'), 'footguns: fix-ci-foo\n')
+    assert.equal(slugIsFiled(root, 'fix'), false)
+    assert.equal(slugIsFiled(root, 'ci'), false)
+    assert.equal(slugIsFiled(root, 'fix-ci-foo'), true)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
 })
