@@ -45,6 +45,20 @@
 
 ## Pending
 
+### [ ] [finding] `retro-report.mjs:128`: The pending-file check `^footguns:.*\b<slug>\b` treats `-` as a word boundary, so slug `fix` reads… (PR #2037 review, 2026-12-18)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2037 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2037#issuecomment-7848847059). `scripts/plan/retro-report.mjs:128`: [a1:logic][a1:seams] The pending-file check `^footguns:.*\b<slug>\b` treats `-` as a word boundary, so slug `fix` reads as filed by `footguns: fix-ci-foo` and drops out of the `unfiled` count.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `retro-report.mjs:112`: `slugIsFiled` reads the working tree while the PR window comes from `ref`; a checkout behind… (PR #2037 review, 2026-12-18)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2037 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2037#issuecomment-7848847059). `scripts/plan/retro-report.mjs:112`: [a1:logic][a1:seams][control] `slugIsFiled` reads the working tree while the PR window comes from `ref`; a checkout behind `origin/main`, or a deleted `NEEDS_T.md` row, makes an answered line read `unfiled` again.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `pr-resolve.test.mjs:466`: new case passes at the merge base (`could-not-fail`): it pins settle's existing hold behaviour but… (PR #2042 review, 2026-12-18)
 - category: tests
 - impact: 5
