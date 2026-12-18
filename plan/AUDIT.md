@@ -45,7 +45,7 @@
 
 ## Pending
 
-### [ ] [finding] `retro-report.mjs:128`: The pending-file check `^footguns:.*\b<slug>\b` treats `-` as a word boundary, so slug `fix` reads… (PR #2037 review, 2026-12-18)
+### [x] [finding] `retro-report.mjs:128`: The pending-file check `^footguns:.*\b<slug>\b` treats `-` as a word boundary, so slug `fix` reads… (PR #2037 review, 2026-12-18)
 - category: finding
 - impact: 5
 - ease: 5
