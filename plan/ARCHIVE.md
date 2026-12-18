@@ -927,3 +927,4 @@
 - 2026-12-18 · 211.1 (alias: HA3a) · A cut or vetoed candidate row lints clean and archives whole · 73775e35..a213a253 (#2035)
 - 2026-12-18 · 211 · spec complete: A vetoed or cut candidate passes the queue lint and reaches the archive, and every marked kit edit is in the deviations list · pinned by scripts/check-plan-queues.test.mjs, scripts/plan-prune.test.mjs and scripts/plan-marked-scripts.test.mjs · deleted in (this commit)
 - 2026-12-17 · 99.30 · Root npm test fails on a route gate with no push latch · 8ef1a97f..8ef1a97f (#2010)
+- 2026-12-18 · 99.34 · A test guards parallel-last-close · 645b4a35..645b4a35 (#2042)
