@@ -56,7 +56,6 @@ needs are done):
 
 
 - **208.1** · RC2a: the review fixer's Retro route works, and the 207.4 edits are pinned (T, `/plot asap`, 2026-12-16)
-- **208.2** · RC2b: the retro report reads a Retro line as the gate does and says when it could not measure (T, `/plot asap`, 2026-12-16)
 - **208.3** · RC2c: a trap a fix round could not file reaches the footgun ladder or NEEDS_T through the report and /oversight (T, `/plot asap`, 2026-12-16)
 
 
@@ -126,7 +125,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (held: T, 2026-12-07) | 3 left |
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
 | 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 4 left |
-| 208 | The review fixer's Retro route works, the report counts what the gate counts, and a trap a fix round could not file is read back | [208-rc2-retro-follow-up.md](208-rc2-retro-follow-up.md) | planned (**Asap**: RC2a, RC2b, RC2c) | 3 left |
+| 208 | The review fixer's Retro route works, the report counts what the gate counts, and a trap a fix round could not file is read back | [208-rc2-retro-follow-up.md](208-rc2-retro-follow-up.md) | planned (**Asap**: RC2a, RC2b, RC2c) | 2 left |
 | 211 | A vetoed or cut candidate passes the queue lint and reaches the archive, and every marked kit edit is in the deviations list | [211-ha3-rejected-row-date.md](211-ha3-rejected-row-date.md) | planned (**Asap**: HA3a, HA3b) | 2 left |
 
 ## How the loop reads this folder
