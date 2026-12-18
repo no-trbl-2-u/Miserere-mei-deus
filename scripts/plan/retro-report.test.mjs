@@ -10,7 +10,7 @@ import os from 'node:os'
 import path from 'node:path'
 import test from 'node:test'
 
-import { cleanThenFix, countPrRetros, countRetros, describeReport, FIX_ROUND_PREFIXES, retroReport } from './retro-report.mjs'
+import { cleanThenFix, countPrRetros, countRetros, describeReport, FIX_ROUND_PREFIXES, fetchPrs, ghLookup, retroReport } from './retro-report.mjs'
 
 const close = (id, retro, extra = '') => `---\nclose: ${id}\ndate: 2026-12-10\nsays: It works\n${retro === undefined ? '' : `retro: ${retro}\n`}${extra}---\n`
 
@@ -199,5 +199,82 @@ test('retroReport joins a clean close to its pull request through the lookup', (
     assert.equal(retroReport({ root, since: '2026-12-01', ref: 'main' }).fixRounds, null)
   } finally {
     fs.rmSync(root, { recursive: true, force: true })
+  }
+})
+
+// A stub `gh` on the PATH: prints $GH_OUT and exits $GH_EXIT, so the real execFileSync paths run.
+function withStubGh(out, exit, fn) {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'retro-gh-'))
+  fs.writeFileSync(path.join(dir, 'gh'), '#!/bin/sh\nprintf "%s" "$GH_OUT"\nexit "$GH_EXIT"\n', { mode: 0o755 })
+  const saved = { PATH: process.env.PATH, GH_OUT: process.env.GH_OUT, GH_EXIT: process.env.GH_EXIT }
+  Object.assign(process.env, { PATH: `${dir}:${process.env.PATH}`, GH_OUT: out, GH_EXIT: String(exit) })
+  const quiet = console.error
+  console.error = () => {}
+  try {
+    return fn(dir)
+  } finally {
+    console.error = quiet
+    for (const [k, v] of Object.entries(saved)) if (v === undefined) delete process.env[k]
+    else process.env[k] = v
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+}
+
+test('a bulleted, indented or bold Retro: line counts, as the gate reads it', () => {
+  const prs = ['- **Retro:** clean', '  Retro: `clean`', '**Retro:** footgun'].map((body, i) => ({ number: i + 1, merged_at: '2026-12-10T00:00:00Z', body }))
+  const r = countPrRetros(prs, '2026-12-01')
+  assert.deepEqual({ merged: r.merged, clean: r.clean, footgun: r.footgun, none: r.none }, { merged: 3, clean: 2, footgun: 1, none: 0 })
+  const f = cleanThenFix([], prs, '2026-12-01', { prOf: () => null, subjectsOf: () => ['fix(ci): x'] })
+  assert.equal(f.n, 2)
+})
+
+test('a lookup that fails for a PR prints unmeasured, never a bare zero; a clean close its PR body rewrote does not count', () => {
+  const closes = [{ id: '1.1', sha: 'a', tokens: ['clean'] }, { id: '2.1', sha: 'b', tokens: ['clean'] }]
+  const prs = [{ number: 7, merged_at: '2026-12-10T00:00:00Z', body: 'Retro: footgun' }]
+  const lookup = { prOf: (sha) => ({ a: 5, b: 7 })[sha], subjectsOf: () => null }
+  const r = cleanThenFix(closes, prs, '2026-12-01', lookup)
+  assert.deepEqual({ n: r.n, unmeasured: r.unmeasured }, { n: 0, unmeasured: 1 })
+  assert.match(describeReport({ ref: 'm', since: 's', prs: null, fixRounds: r }), /clean, then a fix round: 0 \(unmeasured for 1 PR\(s\)/)
+})
+
+test('ghLookup and fetchPrs read a stubbed gh: success, failure and empty output', () => {
+  withStubGh('42\n', 0, (dir) => assert.equal(ghLookup(dir).prOf('abc'), 42))
+  withStubGh('plan: a\nfix(ci): b\n', 0, (dir) => assert.deepEqual(ghLookup(dir).subjectsOf(1), ['plan: a', 'fix(ci): b']))
+  withStubGh('', 1, (dir) => {
+    const l = ghLookup(dir)
+    assert.equal(l.prOf('abc'), null)
+    assert.equal(l.subjectsOf(1), null)
+    assert.equal(fetchPrs(dir), null)
+  })
+  withStubGh('', 0, (dir) => {
+    const l = ghLookup(dir)
+    assert.equal(l.prOf('abc'), null)
+    assert.deepEqual(l.subjectsOf(1), [])
+    assert.deepEqual(fetchPrs(dir), [])
+  })
+  withStubGh('{"number":3,"merged_at":"2026-12-10T00:00:00Z","body":"Retro: clean"}\n', 0, (dir) => assert.equal(fetchPrs(dir)[0].number, 3))
+})
+
+test('the CLI prints unmeasured when gh fails for the commits of a PR', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'retro-report-cli-'))
+  const g = (args, env = {}) => execFileSync('git', args, { cwd: root, encoding: 'utf8', env: { ...process.env, ...env } })
+  const bin = fs.mkdtempSync(path.join(os.tmpdir(), 'retro-gh-cli-'))
+  // the PR list works, a commit's PR is 9, and the PR's commits fail
+  fs.writeFileSync(path.join(bin, 'gh'), '#!/bin/sh\ncase "$*" in\n  *pulls?state=closed*) echo \'{"number":9,"merged_at":"2026-12-10T00:00:00Z","body":"Retro: clean"}\';;\n  *commits/*/pulls*) echo 9;;\n  *) exit 1;;\nesac\n', { mode: 0o755 })
+  try {
+    g(['init', '-q', '-b', 'main'])
+    for (const [k, v] of [['user.email', 't@example.com'], ['user.name', 't']]) g(['config', k, v])
+    fs.mkdirSync(path.join(root, 'plan/pending'), { recursive: true })
+    fs.writeFileSync(path.join(root, 'plan/pending/20.1.md'), close('20.1', 'clean'))
+    g(['add', '-A'])
+    g(['commit', '-q', '-m', 'plan: close 20.1'], { GIT_AUTHOR_DATE: '2026-12-10T10:00:00Z', GIT_COMMITTER_DATE: '2026-12-10T10:00:00Z' })
+    const script = new URL('./retro-report.mjs', import.meta.url).pathname
+    const r = spawnSync('node', [script, '--since', '2026-12-01', '--ref', 'main', '--root', root], { encoding: 'utf8', env: { ...process.env, PATH: `${bin}:${process.env.PATH}` } })
+    assert.equal(r.status, 0, r.stderr)
+    assert.match(r.stdout, /unmeasured for 1 PR\(s\)/)
+    assert.match(r.stdout, /clean: 1/)
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+    fs.rmSync(bin, { recursive: true, force: true })
   }
 })
