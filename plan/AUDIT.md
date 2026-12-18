@@ -45,6 +45,13 @@
 
 ## Pending
 
+### [ ] [tests] `plan-marked-scripts.test.mjs:28`: `parent-tests` reports could-not-fail: all three cases pass on the merge base. (PR #2036 review, 2026-12-18)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2036 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2036#issuecomment-7835132140). `scripts/plan-marked-scripts.test.mjs:28`: [tests] `parent-tests` reports could-not-fail: all three cases pass on the merge base. Acceptance A5 (the deviations row for the settled view's footgun check) names only this test, but `settled.mjs` is already named in two other rows, so the test cannot show that the new row exists. A6 is covered in kind by the scratch-copy case, which does fail when a marked script is unlisted.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `report.test.mjs:27`: A28's "a run writes the report" branch in `run.mjs` (full run writes, chosen ids do not) has no… (PR #2030 review, 2026-12-17)
 - category: tests
 - impact: 5
