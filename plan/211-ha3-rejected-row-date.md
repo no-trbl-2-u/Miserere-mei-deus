@@ -35,8 +35,6 @@
 - **A2** The lint still fails a column-0 item under Rejected or Considered that sits outside a heading row and names no date, fails a `### [rejected …]` or `### [vetoed …]` header whose date is missing or malformed, and fails either header outside `## Rejected`.
 - **A3** The prune moves a cut row and a vetoed row, heading and bullets as one entry, to `plan/ARCHIVE-queues.md` when the heading's date is past the candidates age, leaves a younger one whole, and `restore` returns the file byte for byte; `scripts/plan-prune.test.mjs` builds the rows with the real writers.
 - **A4** `skills/expand.md` tells `/expand` to write its Considered note with the pass's date, and a note of that shape passes the lint in a test.
-- **A5** `docs/nexus-deviations.md` has a row naming the `// Miserere:` lines of `scripts/plan/settled.mjs` that apply a pending file's footgun edits and call `footgunsRefusal`, with spec 210 (HA2h) as its source and the test that pins it.
-- **A6** A test fails when a script under `scripts/plan/` or `scripts/cloud/`, or `scripts/claims.mjs` or `scripts/plan-check.mjs`, carries a `// Miserere:` line and `docs/nexus-deviations.md` names neither its path nor its file name; it passes on today's seven files.
 
 ## Open questions
 
@@ -44,13 +42,10 @@
 
 ## Chunks
 
-Measure: 6 open · 0 closed · next A7
+Measure: 4 open · 2 closed · next A7
 
 - [ ] **211.1** A vetoed or cut candidate row passes the queue lint and reaches the archive · M · closes A1, A2, A3, A4 · needs — · alias: HA3a
   - `headerFault` and `undatedFinished` in `scripts/check-plan-queues.mjs` and `scripts/check-plan-queues.test.mjs`; `pickCandidates` and `blockDate` in `scripts/plan-prune.mjs` and `scripts/plan-prune.test.mjs`; one line of `skills/expand.md` §5. `scripts/plan/promote.mjs` is read, never edited. The close ticks the `plan/AUDIT.md` row `check-plan-queues.mjs:190`.
   - `scripts/check-plan-queues.mjs` is a pipeline path (`PIPELINE_PATHS` in `scripts/pr-policy.mjs`): the merge job holds this chunk's PR for T's merge. Say so in the PR body.
   - Run `npm run verify -w axiomancer-mobile` once: a mobile test reads the queue files (`axiomancer-mobile/state/exploration-maps/__tests__/node-blurb-event.test.ts`).
   - Measure: a scratch copy of the live `plan/CANDIDATES.md` after `cutStale` on its first Pending row gives zero lint findings (six today).
-- [ ] **211.2** The settled view's footgun check is in the deviations list, and a test holds every marked kit script to it · S · closes A5, A6 · needs — · alias: HA3b
-  - One row in `docs/nexus-deviations.md` beside the `state.mjs` row; one new test file under `scripts/` (the root suite's glob picks it up). The test file guards text that already holds for today's seven files, so it carries a `// guard-test:` comment with its reason.
-  - Measure: the test fails on a scratch copy of the deviations list with every `claims.mjs` mention removed.
