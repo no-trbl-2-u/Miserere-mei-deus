@@ -1,7 +1,7 @@
 # Critique log
 
-> Last pass: 2026-12-16 at commit 763296f58
-> Pass count: 131
+> Last pass: 2026-12-18 at commit d62a1b046
+> Pass count: 132
 
 > External-observer feedback for Axiomancer. Populated by
 > `/critique` (which drives the local expo-web build with the
@@ -50,6 +50,15 @@
 > village fixture (placeholder content, D88).
 
 ## Pending
+
+### [LOW] /satchel — the worn relic's grant line is cut off with an ellipsis ("GRANTS THE OPEN HA...")
+- pass: 132 (commit d62a1b046)
+- viewport: mobile
+- category: visual
+- observation: on the Inventory screen the Suppliant's Ring row prints its grant in one line that ends "GRANTS THE OPEN HA..." at 375px, so the player cannot read what the relic grants without opening it.
+- evidence: mobile/13-satchel.png, RELIC I row
+- suggested fix: let the grant line wrap to two lines in the relic row, or shorten the label, instead of truncating.
+- source: critique:drive
 
 ### [LOW] /cache — the chest art sits in a hard black square over the parchment map band, so it reads as a pasted image
 - pass: 125 (commit ceb3bb7f5)
