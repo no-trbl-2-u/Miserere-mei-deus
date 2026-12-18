@@ -118,3 +118,13 @@ test('/pilot peek on a plan fixture prints the waves and writes nothing', () => 
     fs.rmSync(dir, { recursive: true, force: true })
   }
 })
+
+// Footgun last-close-no-absorb: a worker prompt for a spec's last chunk must say so, or the close has no `absorb:`.
+test('the /pilot worker prompt tells a last chunk to carry absorb:, and the close lint names the key', () => {
+  const pilot = fs.readFileSync(path.join(HERE, '..', 'skills', 'pilot.md'), 'utf8')
+  const item1 = /^1\. the chunk id and alias[\s\S]*?(?=^2\. )/m.exec(pilot)?.[0] ?? ''
+  assert.match(item1, /only open chunk of its spec/, 'item 1 says when the chunk is the spec\'s last')
+  assert.match(item1, /`absorb:`/, 'item 1 names the absorb: line')
+  const land = fs.readFileSync(path.join(HERE, '..', 'skills', 'next', 'land.md'), 'utf8')
+  assert.match(land, /with\s+no `absorb:` the close is held/, 'the land step says a last close without absorb: is held')
+})
