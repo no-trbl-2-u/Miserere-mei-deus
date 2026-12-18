@@ -45,6 +45,13 @@
 
 ## Pending
 
+### [ ] [tests] `retro-report.test.mjs:348`: The new test calls `slugIsFiled(root, slug, ref)` directly; nothing runs `needsTLines(..., ref)` or… (PR #2045 review, 2026-12-18)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2045 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2045#issuecomment-7855261507). `scripts/plan/retro-report.test.mjs:348`: [tests] The new test calls `slugIsFiled(root, slug, ref)` directly; nothing runs `needsTLines(..., ref)` or `retroReport` with a ref, so dropping the `ref` argument at `retro-report.mjs:280` or in `needsTLines` would leave every test green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [finding] `retro-report.mjs:128`: The pending-file check `^footguns:.*\b<slug>\b` treats `-` as a word boundary, so slug `fix` reads… (PR #2037 review, 2026-12-18)
 - category: finding
 - impact: 5
