@@ -45,6 +45,83 @@
 
 ## Pending
 
+### [ ] [tests] `pr-resolve.test.mjs:466`: new case passes at the merge base (`could-not-fail`): it pins settle's existing hold behaviour but… (PR #2042 review, 2026-12-18)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2042 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2042#issuecomment-7846803073). `scripts/pr-resolve.test.mjs:466`: [tests] new case passes at the merge base (`could-not-fail`): it pins settle's existing hold behaviour but cannot fail if a worker omits `absorb:`, so "guarded by" overstates it
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `check-gate-latch.mjs:15`: LATCH is any `useRef` in the file and NAV matches only the literal `router.push(` or… (PR #2010 review, 2026-12-18)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `scripts/check-gate-latch.mjs:15`: [a2:logic][control] LATCH is any `useRef` in the file and NAV matches only the literal `router.push(` or `router.replace(`. A gate with an unrelated ref still pushing from a `[x, router]` effect passes, and `routerRef.current.push(`, a destructured `push` or `router?.push(` drop a gate out of the lint. The footgun line claims more than the lint checks.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `check-gate-latch.mjs:32`: The guard reads `axiomancer-mobile/components` but runs only in root `npm test`, whose… (PR #2010 review, 2026-12-18)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `scripts/check-gate-latch.mjs:32`: [a2:seams] The guard reads `axiomancer-mobile/components` but runs only in root `npm test`, whose `verify-root` lane excludes `axiomancer-mobile/**`. A mobile-only PR adding an unlatched `*Gate.tsx` skips it. `check-walk-testids.mjs` gets its own step in `verify-mobile.yml:134` for this reason.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CacheGate.test.tsx:35`: CacheGate's router mock is stable, so the fresh-router case the latch fixes is never exercised and… (PR #2010 review, 2026-12-18)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `axiomancer-mobile/components/__tests__/CacheGate.test.tsx:35`: [tests] CacheGate's router mock is stable, so the fresh-router case the latch fixes is never exercised and this suite passes without the change.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `BlacksmithGate.tsx:1`: The new latch has no gate test in the diff or the tree. (PR #2010 review, 2026-12-18)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `axiomancer-mobile/components/BlacksmithGate.tsx:1`: [tests] The new latch has no gate test in the diff or the tree.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `ItemRewardGate.tsx:1`: The new latch has no gate test in the diff or the tree. (PR #2010 review, 2026-12-18)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `axiomancer-mobile/components/item-reward/ItemRewardGate.tsx:1`: [tests] The new latch has no gate test in the diff or the tree.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `RestGate.test.tsx:119`: The fresh-router test covers one of four gates, and no test covers the re-arm path (slice empties… (PR #2010 review, 2026-12-18)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `axiomancer-mobile/components/__tests__/RestGate.test.tsx:119`: [tests][control] The fresh-router test covers one of four gates, and no test covers the re-arm path (slice empties, refills, pushes again).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `review-fix.md:76`: The text says the retro report reads the `NEEDS_T:` line from the PR's commits. (PR #2033 review, 2026-12-18)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2033 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2033#issuecomment-7830544951). `skills/review-fix.md:76`: The text says the retro report reads the `NEEDS_T:` line from the PR's commits. `scripts/plan/retro-report.mjs` reads only commit subjects and the PR body `Retro:` line, so nothing consumes the line.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `retro-text.test.mjs:117`: The assertion was loosened and now passes on the merge base (`could-not-fail`). (PR #2033 review, 2026-12-18)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2033 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2033#issuecomment-7830544951). `scripts/retro-text.test.mjs:117`: The assertion was loosened and now passes on the merge base (`could-not-fail`). It does not add the "commit body" check the PR body claims. `loop-pr.test.mjs` does pin the real wording.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `check-plan-queues.mjs:197`: A finished-row heading dated after today or not a real calendar date passes `FINISHED_HEAD` and is… (PR #2035 review, 2026-12-18)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2035 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2035#issuecomment-7832749607). `scripts/check-plan-queues.mjs:197`: [a1:logic][a1:seams][control] A finished-row heading dated after today or not a real calendar date passes `FINISHED_HEAD` and is skipped by `undatedFinished`, but `blockDate` returns null for it, so the prune never moves it and nothing reports it. Hand-edited headings only.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `plan-marked-scripts.test.mjs:28`: `parent-tests` reports could-not-fail: all three cases pass on the merge base. (PR #2036 review, 2026-12-18)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2036 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2036#issuecomment-7835132140). `scripts/plan-marked-scripts.test.mjs:28`: [tests] `parent-tests` reports could-not-fail: all three cases pass on the merge base. Acceptance A5 (the deviations row for the settled view's footgun check) names only this test, but `settled.mjs` is already named in two other rows, so the test cannot show that the new row exists. A6 is covered in kind by the scratch-copy case, which does fail when a marked script is unlisted.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `report.test.mjs:27`: A28's "a run writes the report" branch in `run.mjs` (full run writes, chosen ids do not) has no… (PR #2030 review, 2026-12-17)
 - category: tests
 - impact: 5
@@ -59,7 +136,7 @@
 - detail: MED from the `pass` verdict on #2028 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2028#issuecomment-7823108052). `scripts/probe/glue.mjs:41`: [a1:logic][tests] `claudeStarts` pin is weaker than claimed: `([^\n]*)` swallows a second same-line `claude` start into the first start's args (confirmed by running it), `args` is only checked with `startsWith('probeArgs(')` so `probeArgs(...).concat([...])` passes, non-literal `claude` forms are not found, and a `claude` string in a block comment counts as a start.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [debt] `check-plan-queues.mjs:190`: The dated-item rule treats every column-0 bullet under Rejected as an item, but `rejectCandidate`… (PR #2027 review, 2026-12-17)
+### [x] [debt] `check-plan-queues.mjs:190`: The dated-item rule treats every column-0 bullet under Rejected as an item, but `rejectCandidate`… (PR #2027 review, 2026-12-17) — closed 2026-12-18, a cut or vetoed row is one item dated by its heading in the lint and the prune; `/expand` dates its Considered note
 - category: debt
 - impact: 5
 - ease: 5

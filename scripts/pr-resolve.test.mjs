@@ -445,6 +445,35 @@ test('a spec\'s last close without absorb: fails the run, and the failure names 
   }
 })
 
+// Footgun parallel-last-close: two chunks of one spec built in parallel each saw the other open, so neither close
+// carried absorb: and the second to settle stranded on main. The rule: each such close carries it anyway (inert on a non-last close).
+function parallelClosesScratch(absorb) {
+  return scratch((d) => {
+    fs.rmSync(path.join(d, 'plan', 'pending'), { recursive: true, force: true })
+    fs.mkdirSync(path.join(d, 'plan', 'pending'), { recursive: true })
+    addSpec(d, 'ZC', ['ZC1', 'ZC2'])
+    const extra = absorb ? ['absorb: none'] : []
+    write(d, 'plan/pending/904.1.md', ['---', 'close: 904.1', 'date: 2026-11-01', 'says: fixture chunk ZC1 shipped', 'retro: clean', ...extra, '---', ''].join('\n'))
+    write(d, 'plan/pending/904.2.md', ['---', 'close: 904.2', 'date: 2026-11-02', 'says: fixture chunk ZC2 shipped', 'retro: clean', ...extra, '---', ''].join('\n'))
+  })
+}
+
+test('two parallel closes of one spec strand the second without absorb:, and settle cleanly when each carries it', () => {
+  const bare = parallelClosesScratch(false)
+  const armed = parallelClosesScratch(true)
+  try {
+    const trap = reportSettle(() => settleMain({ root: bare.work, lint: () => [], log: () => {} }), () => {}, {})
+    assert.match(trap, /held back plan\/pending\/904\.2\.md: it would leave plan\/904-fixture-zc\.md with no chunk/, 'the trap: the later close is held')
+    const ok = reportSettle(() => settleMain({ root: armed.work, lint: () => [], log: () => {} }), () => {}, {})
+    assert.ok(!ok, `absorb: on each close settles with no failure: ${ok}`)
+    git(armed.work, 'pull', '-q', '--ff-only', 'origin', 'main')
+    assert.equal(fs.existsSync(path.join(armed.work, specFile('ZC'))), false, 'the spec is retired by the last close')
+  } finally {
+    fs.rmSync(bare.dir, { recursive: true, force: true })
+    fs.rmSync(armed.dir, { recursive: true, force: true })
+  }
+})
+
 // --- a settle that will not apply reports itself (spec 209 A8) ---------------
 //
 // 2026-12-10 to 2026-12-17: a pending `## Edit` whose old text main no longer held, then five

@@ -9,6 +9,7 @@ import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
+import { cutStale, rejectCandidate } from './plan/promote.mjs'
 import { compactText } from './plan/state.mjs'
 import { AGES, ARCHIVE_FILE, BUDGETS, MIN_AGE, NOTES_CAP, blockDate, parseArchive, prune, restore } from './plan-prune.mjs'
 
@@ -415,4 +416,43 @@ test('--one-pass on the command line archives and --dry-run with it writes nothi
   execFileSync('node', [SCRIPT, '--root', root, '--today', TODAY, '--one-pass'], { encoding: 'utf8' })
   assert.ok(fs.existsSync(path.join(root, ARCHIVE_FILE)))
   assert.ok(!fs.readFileSync(path.join(root, 'plan/CANDIDATES.md'), 'utf8').includes('A rejected row with no date'))
+})
+
+const FINISHED_SRC = [
+  '# Phase candidates', '',
+  '## Pending', '',
+  '### [ ] [score 5.5] An old cut', '- proposed: 2026-06-01', '- proposed scope: 1 phase', '  - nested bullet', '- conflicts: none', '',
+  '### [ ] [score 5.0] A young cut', '- proposed: 2026-06-02', '- conflicts: none', '',
+  '## Promoted', '',
+  '### [promoted 2026-06-10 → spec 98] [score 6.0] An old veto', '- proposed: 2026-06-01', '- veto #44', '',
+  '### [promoted 2026-12-10 → spec 99] [score 6.0] A young veto', '- proposed: 2026-12-01', '- veto #55', '',
+  '## Rejected', '',
+  '(empty)', '',
+  '## Considered (below threshold)', '',
+  '- Pass 12 (2026-08-20): no candidates.', '',
+].join('\n')
+
+function finishedText() {
+  let t = cutStale(FINISHED_SRC, ['An old cut'], '2026-06-05')
+  t = cutStale(t, ['A young cut'], '2026-12-16')
+  t = rejectCandidate(t, 98, 44, '2026-06-06').text
+  return rejectCandidate(t, 99, 55, '2026-12-16').text
+}
+
+test('a cut row and a vetoed row move whole when their heading date is old, a younger one stays', () => {
+  const text = finishedText()
+  const root = tree({ 'plan/CANDIDATES.md': text })
+  prune(root, { today: TODAY })
+  const c = fs.readFileSync(path.join(root, 'plan/CANDIDATES.md'), 'utf8')
+  for (const gone of ['An old cut', 'nested bullet', 'An old veto', '- veto #44', 'proposed scope: 1 phase', 'Pass 12']) assert.ok(!c.includes(gone), gone)
+  for (const keep of ['### [rejected 2026-12-16] [score 5.0] A young cut', '- reason: stale: below cap cut 2026-12-16', '### [vetoed 2026-12-16 (#55)]', '- veto #55', '- conflicts: none']) {
+    assert.ok(c.includes(keep), keep)
+  }
+  const archive = fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8')
+  assert.ok(archive.includes('### [rejected 2026-06-05] [score 5.5] An old cut\n- reason: stale: below cap cut 2026-06-05\n- proposed: 2026-06-01'))
+  assert.ok(archive.includes('### [vetoed 2026-06-06 (#44)]'))
+  assert.equal(restore(c, archive, 'plan/CANDIDATES.md'), text)
+  const second = prune(root, { today: TODAY })
+  assert.equal(fs.readFileSync(path.join(root, 'plan/CANDIDATES.md'), 'utf8'), c)
+  assert.ok(second)
 })
