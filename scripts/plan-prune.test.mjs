@@ -9,6 +9,8 @@ import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
+import { cutStale, rejectCandidate } from './plan/promote.mjs'
+import { compactText } from './plan/state.mjs'
 import { AGES, ARCHIVE_FILE, BUDGETS, MIN_AGE, NOTES_CAP, blockDate, parseArchive, prune, restore } from './plan-prune.mjs'
 
 const TODAY = '2026-12-17'
@@ -136,7 +138,8 @@ function snapshot(root) {
 test('the defaults are the ones spec 209 names', () => {
   assert.deepEqual(AGES, { audit: 45, banner: 45, candidates: 90 })
   assert.equal(NOTES_CAP, 150)
-  assert.equal(BUDGETS['plan/AUDIT.md'], 1200)
+  assert.equal(BUDGETS['plan/AUDIT.md'], 1500)
+  assert.equal(BUDGETS['plan/CANDIDATES.md'], 1900)
   assert.equal(BUDGETS['plan/CRITIQUE.md'], 700)
   assert.ok(MIN_AGE > 0)
 })
@@ -321,4 +324,135 @@ test('CRLF bytes survive the move', () => {
   const left = fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8')
   assert.ok(!/[^\r]\n/.test(left))
   assert.equal(restore(left, fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8'), 'plan/AUDIT.md'), crlf)
+})
+
+test('restore puts back entries of two prune runs for one file, in their original order', () => {
+  const head = '# Audit\n\n'
+  const row = (name, date) => `### [x] [finding] ${name} (${date})\n- detail: x\n\n`
+  const audit = head + row('b ages in later', '2026-11-01') + row('a old at once', '2026-08-01') + '### [ ] [finding] open (2026-12-16)\n- detail: x\n'
+  const base = notesText(100)
+  const extra = notesText(60).replace(/note/g, 'later note')
+  const root = tree({ 'plan/AUDIT.md': audit, 'plan/notes.md': base })
+  const first = '2026-10-01'
+  prune(root, { today: first })
+  assert.ok(fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8').includes('b ages in later'))
+  fs.appendFileSync(path.join(root, 'plan/notes.md'), extra)
+  prune(root, { today: TODAY })
+  const archive = fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8')
+  const entries = parseArchive(archive)
+  assert.deepEqual([...new Set(entries.map((e) => e.run))], [0, 1])
+  assert.equal(entries.filter((e) => e.file === 'plan/notes.md' && e.line === 1).length, 2)
+  const left = snapshot(root)
+  assert.ok(!left['AUDIT.md'].includes('b ages in later'))
+  assert.equal(restore(left['AUDIT.md'], archive, 'plan/AUDIT.md'), audit)
+  assert.equal(restore(left['notes.md'], archive, 'plan/notes.md'), base + extra)
+})
+
+test('a ticked AUDIT row aged 40 days survives state.mjs compact and the prune archives it at its own age', () => {
+  const audit = '# Audit\n\n### [x] [finding] closed 40 days ago (2026-11-07)\n- detail: x\n\n### [ ] [finding] open (2026-12-16)\n- detail: x\n'
+  const doneRow = '### [x] [finding] kept by the prune\n- detail: closed 2026-11-07\n'
+  const critique = `# Critique\n\n## Pending\n\n${doneRow}`
+  const compacted = compactText(audit, { date: TODAY, file: 'plan/AUDIT.md' })
+  assert.equal(compacted.text, audit)
+  assert.deepEqual(compacted.removed, [])
+  assert.equal(compactText(audit, { date: TODAY }).removed.length, 1, 'a file the prune does not own still compacts')
+  assert.equal(compactText(critique, { date: TODAY, file: 'plan/CRITIQUE.md' }).removed.length, 1)
+  const root = tree({ 'plan/AUDIT.md': audit })
+  prune(root, { today: TODAY })
+  assert.equal(fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8'), audit, 'a 40-day row is under the prune age')
+  const later = '2026-12-25'
+  assert.equal(compactText(audit, { date: later, file: 'plan/AUDIT.md' }).removed.length, 0)
+  prune(root, { today: later })
+  const archive = fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8')
+  assert.ok(archive.includes('closed 40 days ago'))
+  assert.ok(!fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8').includes('closed 40 days ago'))
+})
+
+test('the one pass moves every Rejected and Considered item, dates the undated ones with the day, and touches nothing else', () => {
+  const root = tree(fixture())
+  const before = snapshot(root)
+  const r = prune(root, { today: TODAY, onePass: true })
+  assert.deepEqual(r.writes, ['plan/CANDIDATES.md'], 'only CANDIDATES is written')
+  const after = snapshot(root)
+  for (const f of ['AUDIT.md', 'CRITIQUE.md', 'notes.md']) assert.equal(after[f], before[f])
+  const left = after['CANDIDATES.md']
+  assert.ok(left.includes('an open candidate'), 'Pending stays')
+  assert.ok(left.includes('An old promoted row'), 'Promoted stays')
+  assert.ok(left.includes('Earlier entries are archived elsewhere.'), 'a paragraph that is no item stays')
+  for (const gone of ['An old rejected row:', 'A young rejected row', 'A rejected row with no date', 'Pass 12', 'Pass 63', '(pass 22)']) {
+    assert.ok(!left.includes(gone), `${gone} moved`)
+  }
+  const entries = parseArchive(fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8'))
+  assert.equal(entries.length, 7)
+  assert.ok(entries.every((e) => e.file === 'plan/CANDIDATES.md' && /^\d{4}-\d{2}-\d{2}$/.test(e.date)))
+  const dateOf = (needle) => entries.find((e) => e.text.includes(needle)).date
+  assert.equal(dateOf('A rejected row with no date'), TODAY)
+  assert.equal(dateOf('(pass 22)'), TODAY)
+  assert.equal(dateOf('A young rejected row'), '2026-12-01')
+  assert.equal(dateOf('An old rejected row that wraps'), '2026-07-02')
+})
+
+test('restore on a copy reproduces CANDIDATES as it was before the one pass', () => {
+  const root = tree(fixture())
+  prune(root, { today: TODAY, onePass: true })
+  const left = fs.readFileSync(path.join(root, 'plan/CANDIDATES.md'), 'utf8')
+  const archive = fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8')
+  assert.equal(restore(left, archive, 'plan/CANDIDATES.md'), CANDIDATES)
+})
+
+test('after the one pass the same prune finds no Rejected or Considered item to move', () => {
+  const root = tree(fixture())
+  prune(root, { today: TODAY, onePass: true })
+  const again = prune(root, { today: TODAY, onePass: true })
+  assert.deepEqual(again.writes, [])
+})
+
+test('--one-pass on the command line archives and --dry-run with it writes nothing', () => {
+  const root = tree(fixture())
+  const dry = execFileSync('node', [SCRIPT, '--root', root, '--today', TODAY, '--one-pass', '--dry-run'], { encoding: 'utf8' })
+  assert.match(dry, /plan\/CANDIDATES\.md: \d+ -> \d+ lines/)
+  assert.ok(!dry.includes('plan/AUDIT.md'), 'no other file is planned')
+  assert.ok(!fs.existsSync(path.join(root, ARCHIVE_FILE)))
+  execFileSync('node', [SCRIPT, '--root', root, '--today', TODAY, '--one-pass'], { encoding: 'utf8' })
+  assert.ok(fs.existsSync(path.join(root, ARCHIVE_FILE)))
+  assert.ok(!fs.readFileSync(path.join(root, 'plan/CANDIDATES.md'), 'utf8').includes('A rejected row with no date'))
+})
+
+const FINISHED_SRC = [
+  '# Phase candidates', '',
+  '## Pending', '',
+  '### [ ] [score 5.5] An old cut', '- proposed: 2026-06-01', '- proposed scope: 1 phase', '  - nested bullet', '- conflicts: none', '',
+  '### [ ] [score 5.0] A young cut', '- proposed: 2026-06-02', '- conflicts: none', '',
+  '## Promoted', '',
+  '### [promoted 2026-06-10 → spec 98] [score 6.0] An old veto', '- proposed: 2026-06-01', '- veto #44', '',
+  '### [promoted 2026-12-10 → spec 99] [score 6.0] A young veto', '- proposed: 2026-12-01', '- veto #55', '',
+  '## Rejected', '',
+  '(empty)', '',
+  '## Considered (below threshold)', '',
+  '- Pass 12 (2026-08-20): no candidates.', '',
+].join('\n')
+
+function finishedText() {
+  let t = cutStale(FINISHED_SRC, ['An old cut'], '2026-06-05')
+  t = cutStale(t, ['A young cut'], '2026-12-16')
+  t = rejectCandidate(t, 98, 44, '2026-06-06').text
+  return rejectCandidate(t, 99, 55, '2026-12-16').text
+}
+
+test('a cut row and a vetoed row move whole when their heading date is old, a younger one stays', () => {
+  const text = finishedText()
+  const root = tree({ 'plan/CANDIDATES.md': text })
+  prune(root, { today: TODAY })
+  const c = fs.readFileSync(path.join(root, 'plan/CANDIDATES.md'), 'utf8')
+  for (const gone of ['An old cut', 'nested bullet', 'An old veto', '- veto #44', 'proposed scope: 1 phase', 'Pass 12']) assert.ok(!c.includes(gone), gone)
+  for (const keep of ['### [rejected 2026-12-16] [score 5.0] A young cut', '- reason: stale: below cap cut 2026-12-16', '### [vetoed 2026-12-16 (#55)]', '- veto #55', '- conflicts: none']) {
+    assert.ok(c.includes(keep), keep)
+  }
+  const archive = fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8')
+  assert.ok(archive.includes('### [rejected 2026-06-05] [score 5.5] An old cut\n- reason: stale: below cap cut 2026-06-05\n- proposed: 2026-06-01'))
+  assert.ok(archive.includes('### [vetoed 2026-06-06 (#44)]'))
+  assert.equal(restore(c, archive, 'plan/CANDIDATES.md'), text)
+  const second = prune(root, { today: TODAY })
+  assert.equal(fs.readFileSync(path.join(root, 'plan/CANDIDATES.md'), 'utf8'), c)
+  assert.ok(second)
 })

@@ -11,6 +11,7 @@ import path from 'node:path'
 import test from 'node:test'
 import { fileURLToPath } from 'node:url'
 
+import { cutStale, rejectCandidate } from './plan/promote.mjs'
 import { headerFault, kindOf, lintQueue, lintStatus } from './check-plan-queues.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
@@ -164,4 +165,86 @@ test('kindOf maps each queue file', () => {
 test('the live queue files pass', () => {
   const out = execFileSync(process.execPath, [path.join(ROOT, 'scripts', 'check-plan-queues.mjs')], { encoding: 'utf8' })
   assert.match(out, /structure clean/)
+})
+
+const candidates = (...items) =>
+  ['# Phase candidates', '', '## Pending', '', '### [ ] [owner] [score 5.0] A row', '- proposed: 2026-12-01', '', '## Rejected', '', ...items, '', '## Considered (below threshold)', '', ''].join('\n')
+
+test('a Rejected or Considered item with no readable date is a finding', () => {
+  const dated = candidates('- A dated item, 2026-12-01.', '- A wrapped item:', '  its second line names 2026-11-30.')
+  assert.deepEqual(lintQueue(dated, 'candidates', { today: '2026-12-17' }).findings, [])
+  const undated = candidates('- A dated item, 2026-12-01.', '- No date here.', '  not on the second line either.')
+  const f = lintQueue(undated, 'candidates', { today: '2026-12-17' }).findings
+  assert.equal(f.length, 1)
+  assert.match(f[0], /line 11: an item under 'Rejected' names no date the prune can read/)
+  const future = lintQueue(candidates('- Due 2027-01-01.'), 'candidates', { today: '2026-12-17' }).findings
+  assert.match(future[0], /names no date the prune can read/)
+})
+
+test('an undated item under Considered is a finding; Pending, Promoted and Parked are not read', () => {
+  const text = ['# Phase candidates', '', '## Pending', '', '### [ ] [score 5.0] A row', '- proposed: x', '', '## Promoted', '', '- An undated promoted bullet.', '',
+    '## Parked until RC', '', '- An undated parked bullet.', '', '## Considered (below threshold)', '', '- (pass 22) an undated item.', ''].join('\n')
+  const f = lintQueue(text, 'candidates', { today: '2026-12-17' }).findings
+  assert.equal(f.length, 1)
+  assert.match(f[0], /line 18: an item under 'Considered \(below threshold\)'/)
+})
+
+test('the dated-item rule is read for CANDIDATES only', () => {
+  const audit = ['# Audit', '', '## Rejected', '', '- no date', '', '### [ ] [tests] a gap', '- category: tests', ''].join('\n')
+  assert.deepEqual(lintQueue(audit, 'audit').findings.filter((x) => /prune can read/.test(x)), [])
+})
+
+const PROMOTED = ['### [promoted 2026-12-10 → spec 99] [score 6.0] A promoted one', '- proposed: 2026-12-01', '- veto #55', '- conflicts: none', '']
+const withPromoted = (t) => t.replace('## Promoted\n', `## Promoted\n\n${PROMOTED.join('\n')}`)
+const WRITER_CANDS = [
+  '# Phase candidates', '',
+  '## Pending', '',
+  '### [ ] [score 5.5] A stale one', '- proposed: 2026-10-01', '- proposed scope: 1 phase', '- conflicts: none', '',
+  '### [ ] [score 6.0] A kept one', '- proposed: 2026-12-01', '',
+  '## Promoted', '',
+  '## Rejected', '',
+  '(empty)', '',
+  '## Considered (below threshold)', '',
+  '- Pass 66 (2026-12-18): nothing.', '',
+].join('\n')
+
+test('a row moved by cutStale or rejectCandidate passes the lint', () => {
+  const cut = cutStale(WRITER_CANDS, ['A stale one'], '2026-12-18')
+  assert.ok(cut.includes('### [rejected 2026-12-18] [score 5.5] A stale one'))
+  assert.deepEqual(lintQueue(cut, 'candidates', { today: '2026-12-18' }).findings, [])
+  const veto = rejectCandidate(withPromoted(WRITER_CANDS), 99, 55, '2026-12-18')
+  assert.ok(veto.moved && veto.text.includes('### [vetoed 2026-12-18 (#55)]'))
+  assert.deepEqual(lintQueue(veto.text, 'candidates', { today: '2026-12-18' }).findings, [])
+  const both = rejectCandidate(withPromoted(cut), 99, 55, '2026-12-18').text
+  assert.deepEqual(lintQueue(both, 'candidates', { today: '2026-12-18' }).findings, [])
+})
+
+test('a finished row header needs its date, and only under Rejected', () => {
+  const cut = cutStale(WRITER_CANDS, ['A stale one'], '2026-12-18')
+  const lint = (t) => lintQueue(t, 'candidates', { today: '2026-12-18' }).findings
+  assert.ok(lint(cut.replace('[rejected 2026-12-18]', '[rejected]')).length > 0)
+  assert.ok(lint(cut.replace('[rejected 2026-12-18]', '[rejected 2026-12-1]')).length > 0)
+  const veto = rejectCandidate(withPromoted(WRITER_CANDS), 99, 55, '2026-12-18').text
+  assert.ok(lint(veto.replace('[vetoed 2026-12-18 (#55)]', '[vetoed (#55)]')).length > 0)
+  assert.ok(lint(veto.replace('[vetoed 2026-12-18 (#55)]', '[vetoed 2026-12-18]')).length > 0)
+  const moved = cut.replace('## Considered', '## Pending\n\n### [rejected 2026-12-18] [score 1] Elsewhere\n- x\n\n## Considered')
+  assert.ok(lint(moved).some((f) => f.includes("outside '## Rejected'")))
+  assert.ok(headerFault('### [vetoed 2026-12-18 (#5)] [score 6.0] t', 'candidates', '## Promoted'))
+  assert.equal(headerFault('### [rejected 2026-12-18] [score 6.0] t', 'candidates', '## Rejected'), null)
+})
+
+test('a column-0 item outside a heading row still needs a date under Rejected and Considered', () => {
+  const lint = (t) => lintQueue(t, 'candidates', { today: '2026-12-18' }).findings
+  const cut = cutStale(WRITER_CANDS, ['A stale one'], '2026-12-18')
+  assert.equal(lint(cut.replace('- Pass 66 (2026-12-18): nothing.', '- Pass 66: nothing.')).length, 1)
+  assert.equal(lint(cut.replace('## Considered (below threshold)\n', '## Considered (below threshold)\n\n- an undated stray\n')).length, 1)
+  // a stray item after a finished row is a new item, not that row's bullet, once a plain section follows
+  const stray = cut.replace('## Promoted', '## Promoted\n\n- undated stray') // Promoted is not linted for dates
+  assert.deepEqual(lint(stray), [])
+})
+
+test('a Considered note that carries its date passes the lint', () => {
+  const cut = cutStale(WRITER_CANDS, ['A stale one'], '2026-12-18')
+  const t = cut.replace('- Pass 66 (2026-12-18): nothing.', '- Pass 66 (2026-12-18): a below-threshold note.')
+  assert.deepEqual(lintQueue(t, 'candidates', { today: '2026-12-18' }).findings.length, 0)
 })

@@ -127,6 +127,12 @@ jobs:
       - name: Test the worklet guard itself
         run: node --test scripts/check-worklets.test.mjs
 
+      # The walk testid guard reads mobile source, but verify-root's paths omit
+      # `axiomancer-mobile/**`, so a PR that cuts a testid from the app would
+      # reach main before it fired. Run it here beside the worklet guard.
+      - name: Check walk testids exist in app source
+        run: node scripts/check-walk-testids.mjs
+
       - name: Test E2E scope classifier
         run: node --test scripts/ci-e2e-scope.test.mjs
 

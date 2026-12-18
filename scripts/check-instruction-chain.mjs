@@ -5,8 +5,9 @@
 // rule: a balance question reads `docs/reports/measured/latest.md`, names its
 // stamp, and answers "not measured" only for what it does not cover (a
 // measurement, not a gate). This lint fails when an instruction file says no
-// measurement exists or none is current, and when `CLAUDE.md` or `AGENTS.md`
-// drops the report's path. It also fails when a hook message (guard.mjs)
+// measurement exists or none is current, and when `CLAUDE.md`, `AGENTS.md`,
+// `plan/bearings.md`, `docs/game-model.md` or `docs/card-spec.md` drops the
+// report's path. It also fails when a hook message (guard.mjs)
 // sends an agent to a `<file>.md → "<Section>"` that has no such heading.
 // Spec 209 A3: `CLAUDE.md` imports `AGENTS.md` with a bare `@AGENTS.md`
 // line, and `AGENTS.md` stays under a byte budget, so the cost of the import
@@ -32,32 +33,45 @@ export const INSTRUCTION_FILES = [
     'axiomancer-mobile/AGENTS.md',
 ]
 
-export const MUST_NAME_REPORT = ['CLAUDE.md', 'AGENTS.md']
+export const MUST_NAME_REPORT = ['CLAUDE.md', 'AGENTS.md', 'plan/bearings.md', 'docs/game-model.md', 'docs/card-spec.md']
 
 export const IMPORT_LINE = '@AGENTS.md'
 // Spec 209 A3: its size on the day plus a tenth. AGENTS.md was 34863 bytes on 2026-12-17; 34863 x 1.1 = 38349.
 export const AGENTS_BUDGET = 38349
+
+// One step of a markdown fence tracker, shared with check-skill-anchors. `fence`
+// is the opener's marker run (or null outside a fence). A closing line has the
+// same character, at least as many of it as the opener, and no text after it,
+// so a four-backtick fence holding a three-backtick line stays open. `indent`
+// is how far a fence marker may be indented (Infinity for any depth). Returns the next fence state and
+// whether this line was a fence marker (opener or closer).
+export function fenceStep(line, fence, indent = 3) {
+    const m = new RegExp(`^ ${indent === Infinity ? '*' : `{0,${indent}}`}(\`{3,}|~{3,})(.*)$`).exec(line)
+    if (!m) return { fence, marker: false }
+    if (!fence) return { fence: m[1], marker: true }
+    if (m[1][0] === fence[0] && m[1].length >= fence.length && m[2].trim() === '') return { fence: null, marker: true }
+    return { fence, marker: true }
+}
 
 // True when `text` has the import on a line of its own outside a code fence.
 // An import inside a fence or a code span is not read, so neither counts.
 export function hasImport(text) {
     let fence = null
     for (const line of text.split(/\r?\n/)) {
-        const m = /^ {0,3}(`{3,}|~{3,})(.*)$/.exec(line)
-        if (m) {
-            if (!fence) fence = m[1]
-            else if (m[1][0] === fence[0] && m[1].length >= fence.length && m[2].trim() === '') fence = null
-            continue
-        }
+        const step = fenceStep(line, fence)
+        fence = step.fence
+        if (step.marker) continue
         if (!fence && line === IMPORT_LINE) return true
     }
     return false
 }
 
 // Hook files whose messages send an agent to a section of a file. Each
-// `<path>.md → "<Section>"` they name must be a heading in that file.
+// `<path>.md → "<Section>"` they name must be a heading in that file. The
+// pointer is read on folded text, so a wrap (with a `//` or `*` comment
+// leader on the next line) still reads.
 export const POINTER_FILES = ['.claude/hooks/guard.mjs']
-const POINTER = /\b((?:[\w.-]+\/)*[\w.-]+\.md) → "([^"]+)"/g
+const POINTER = /\b((?:[\w.-]+\/)*[\w.-]+\.md) +(?:(?:\/\/|\*) +)?→ +(?:(?:\/\/|\*) +)?"([^"]+)"/g
 
 // Each pattern is matched against the file with every run of whitespace
 // folded to one space, so a sentence wrapped across lines still matches.
@@ -67,6 +81,7 @@ export const STALE = [
     { name: 'none is current', re: /\bnone is current\b/i },
     { name: 'no baseline exists', re: /\bno (?:measured )?baselines? (?:exists|is current)\b/i },
     { name: 'measured baselines retired', re: /\bmeasured baselines?\b[^.]{0,80}\bretired\b/i },
+    { name: 'baselines retired', re: /\bbaselines? (?:are|is|was|were) (?:all |now )?retired\b/i },
     { name: 'every balance question is "not measured"', re: /\bbalance question (?:is answered|gets) "not measured"/i },
 ]
 
@@ -131,9 +146,11 @@ export function run(root) {
             failures.push(`${rel}: missing (a hook file the chain reads)`)
             continue
         }
-        for (const m of text.matchAll(POINTER)) {
+        // Folded like STALE, so a pointer wrapped over two lines still reads; `line` is where it starts.
+        const { text: folded, lineOf } = fold(text)
+        for (const m of folded.matchAll(POINTER)) {
             const [, target, section] = m
-            const line = text.slice(0, m.index).split('\n').length
+            const line = lineOf[m.index]
             let doc
             try { doc = readFileSync(join(root, target), 'utf8') } catch {
                 failures.push(`${rel}:${line}: points at ${target}, which does not exist`)

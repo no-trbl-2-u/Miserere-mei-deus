@@ -199,7 +199,7 @@ commit is pushed to main. So two PRs never collide in the roadmap or a
 spec. Until it settles, every reader (plan-check, `order.mjs`, the
 deadline tools) counts a pending close as closed. What a Miserere
 pending file leaves out: `## Decisions` (D-entries go in the decisions
-log in the PR) and `## Notes`. A trap in what was built goes in
+log in the PR). A close keeps the defaults it took under `## Notes`. A trap in what was built goes in
 `footguns:` or `## Footguns` (settle writes `identity/footguns.md`), and
 so does a trap in the loop's own moves: one memory (D212). A
 settle that refuses, or that leaves a file pending, turns the
@@ -310,9 +310,11 @@ gh pr checks "loop/<verb>-<slug>" --repo "$GH_REPO" --required --watch --fail-fa
   ```
 
   The `Retro:` line is for a PR that closes no chunk (iterate,
-  critique and the other verbs that open their own PR; review-fix cannot
-  edit a PR body, so its commit-body line is a note); a chunk's close carries `retro:` in its
-  pending file instead. `pr-review.yml` runs `scripts/pr-retro.mjs`
+  critique and the other verbs that open their own PR); a chunk's close carries `retro:` in its
+  pending file instead. A review-fix round cannot edit a PR body: on a PR that closes a chunk it rewrites
+  the pending close's `retro:` on the branch, on one that closes none it leaves the body's `Retro:` line
+  (the retro report lists it as `clean, then a fix round`), and a trap it cannot file goes in its commit body as
+  `NEEDS_T: <slug> · <trap> → <rule>`, never a `Retro:` line. `pr-review.yml` runs `scripts/pr-retro.mjs`
   and fails a `loop:pr` or `plot` PR with neither. The values, and what
   each names, are the "Retro" note's step 5.
 

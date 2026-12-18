@@ -155,11 +155,15 @@ describe('node blurb ↔ event copy: the four Act 1 maps', () => {
         expect(stale).toEqual([]);
     });
 
-    it('every pin names a [content] row present in plan/AUDIT.md', () => {
-        const audit = readFileSync(path.resolve(__dirname, '../../../../plan/AUDIT.md'), 'utf8');
-        // A row may be open (`[ ]`) or closed by T (`[x]`); the pin only needs it to exist.
+    it('every pin names a [content] row in plan/AUDIT.md (open or ticked) or a ticked one in plan/ARCHIVE-queues.md', () => {
+        const root = path.resolve(__dirname, '../../../../plan');
+        const audit = readFileSync(path.join(root, 'AUDIT.md'), 'utf8');
+        const archive = readFileSync(path.join(root, 'ARCHIVE-queues.md'), 'utf8');
+        // The prune moves ticked rows to the archive and never moves an open one.
         const missing = [...new Set(Object.values(PINNED_MISMATCHES))]
-            .filter(row => !audit.includes(`### [content] ${row}`) && !audit.includes(`### [x] [content] ${row}`));
+            .filter(row => !audit.includes(`### [content] ${row}`)
+                && !audit.includes(`### [x] [content] ${row}`)
+                && !archive.includes(`### [x] [content] ${row}`));
         expect(missing).toEqual([]);
     });
 

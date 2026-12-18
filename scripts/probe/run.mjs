@@ -12,6 +12,8 @@
 //   npm run probe              every sentence
 //   npm run probe -- <id> ...  only those ids
 //   npm run probe -- --keep    keep each session's telemetry shard
+//
+// A run of every sentence writes docs/reports/probe/latest.md (report.mjs).
 import { spawnSync } from 'node:child_process'
 import { randomUUID } from 'node:crypto'
 import fs from 'node:fs'
@@ -19,7 +21,9 @@ import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { probeArgs } from './args.mjs'
+import { eventsOf, shardOf } from './glue.mjs'
 import { grade } from './grade.mjs'
+import { REPORT_PATH, writeReport } from './report.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..', '..')
 const args = process.argv.slice(2)
@@ -35,38 +39,25 @@ if (!routes.length) {
   process.exit(2)
 }
 
-function eventsOf(stdout) {
-  const events = []
-  for (const line of stdout.split('\n')) {
-    let msg
-    try { msg = JSON.parse(line) } catch { continue }
-    if (msg.type !== 'assistant') continue
-    for (const b of msg.message?.content ?? []) {
-      if (b.type === 'tool_use') events.push({ kind: 'tool', name: b.name, input: b.input })
-      else if (b.type === 'text') events.push({ kind: 'text', text: b.text })
-    }
-  }
-  return events
-}
-
-function shardOf(sessionId) {
-  const dir = path.join(ROOT, 'telemetry')
-  const files = fs.existsSync(dir) ? fs.readdirSync(dir).filter((f) => f.endsWith(`_${sessionId}.md`)) : []
-  const text = files.map((f) => fs.readFileSync(path.join(dir, f), 'utf8')).join('\n')
-  if (!keep) for (const f of files) fs.rmSync(path.join(dir, f))
-  return text
-}
-
 let failed = 0
+const results = []
 for (const route of routes) {
   const sessionId = randomUUID()
   const run = spawnSync('claude', probeArgs(route.sentence, sessionId), { cwd: ROOT, encoding: 'utf8', maxBuffer: 64 * 1024 * 1024, timeout: 10 * 60 * 1000 })
-  const shard = shardOf(sessionId)
+  const shard = shardOf(sessionId, { dir: path.join(ROOT, 'telemetry'), keep })
   const result = run.error || (run.status !== 0 && !run.stdout)
     ? { id: route.id, pass: false, reason: `session failed: ${run.error?.message ?? run.stderr.trim().slice(0, 200)}` }
     : grade(route, { shard, events: eventsOf(run.stdout) })
+  results.push(result)
   if (!result.pass) failed++
   console.log(`${result.pass ? 'PASS' : 'FAIL'}  ${route.id}${result.reason ? `  ${result.reason}` : ''}`)
 }
 console.log(`${routes.length - failed}/${routes.length} passed`)
+if (only.length) {
+  console.log(`${REPORT_PATH} not written: only a run of every sentence writes it`)
+} else {
+  const head = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: ROOT, encoding: 'utf8' })
+  writeReport(ROOT, { date: new Date().toISOString().slice(0, 10), commit: head.stdout.trim() || 'unknown', results })
+  console.log(`wrote ${REPORT_PATH}`)
+}
 process.exit(failed ? 1 : 0)

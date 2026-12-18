@@ -11,7 +11,7 @@ import { loadConfig } from './config.mjs';
 import { parsePending, pendingFiles } from './pending.mjs';
 import { retireSpec } from './retire-local.mjs'; // Miserere: the view retires a spec as settle does
 import { retroProblems } from './retro-local.mjs'; // Miserere: a close's retro: line
-import { applyPlanChanges, holdBack, holdReason, settleOrder, tookLastChunk } from './settle.mjs';
+import { applyEdits, applyPlanChanges, footgunsRefusal, holdBack, holdReason, settleOrder, tookLastChunk } from './settle.mjs';
 
 /**
  * The settled view of the checkout at `root`: `read(rel)` gives a repo-relative file's text (\r\n read as \n) with
@@ -74,6 +74,22 @@ export function settledView(root, { only = () => true, cfg = loadConfig(root) } 
   for (const [spec, p] of emptiedBy) {
     if (!holdReason({ ...p, absorb: null }, spec, read(spec)) || holdReason(p, spec, read(spec))) continue;
     for (const [file, text] of retireSpec({ spec, p, read, queue: cfg.queue }).writes) if (only(file)) changed.set(file, text);
+  }
+  // Miserere: the footgun list sits outside `only`'s folder, so its `## Edit` pairs are applied here, in settle's order, to
+  // the list on disk, and held to the lint settle holds them to (footgunsRefusal), the byte cap included.
+  let list = fs.existsSync(path.join(root, cfg.footguns)) ? fs.readFileSync(path.join(root, cfg.footguns), 'utf8').replace(/\r\n/g, '\n') : null;
+  for (const p of settleOrder(parsed).filter((x) => !held.has(x.file))) {
+    const edits = p.edits.filter((e) => e.path === cfg.footguns);
+    if (list === null || !edits.length) continue;
+    const scratch = new Map([[cfg.footguns, list]]);
+    try {
+      applyEdits(edits, (q) => scratch.get(q) ?? null, (q, t) => scratch.set(q, t));
+    } catch {
+      continue; // a missing or doubled old text is the edit's own problem, reported where the edits apply
+    }
+    const refusal = footgunsRefusal(list, scratch.get(cfg.footguns), cfg);
+    if (refusal) problems.push(`${p.file}: ${refusal}`);
+    list = scratch.get(cfg.footguns);
   }
   for (const p of parsed) problems.push(...retroProblems(p, read)); // Miserere: a close's retro: line
   return { read, problems, pending: parsed.length, changed: [...changed.keys()], numbers, held };
