@@ -298,3 +298,5 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - Built inline (an S chunk, docs plus one test file). The new row sits beside the `state.mjs` row of `docs/nexus-deviations.md`; its test column names `scripts/__tests__/plan-check.test.mjs` (210.8's pin) and the new guard.
 - `scripts/plan-marked-scripts.test.mjs` scans `scripts/plan/`, `scripts/cloud/`, `scripts/claims.mjs` and `scripts/plan-check.mjs` for a `// Miserere:` line and requires the list to name the path or the file name. A third test removes every `claims.mjs` mention from a scratch copy of the list and sees the guard fail.
 - Verified with the plan legs and the two test files; `npm ci` was not run in the worktree, so `check-utf8` and `check-comments` ran only in CI.
+
+- Defaults taken (no T in the loop): `skills/pilot.md` Step 4 item 1 now tells the prompt to say when the chunk is its spec's last and what `absorb:` holds; `scripts/pilot-waves.test.mjs` pins that clause and `land.md`'s "held" warning. Shown failing with the clause removed.

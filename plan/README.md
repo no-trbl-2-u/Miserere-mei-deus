@@ -61,7 +61,6 @@ needs are done):
 
 
 - **211.1** · HA3a: a vetoed or cut candidate row passes the queue lint and reaches the archive (T, `/plot asap`, 2026-12-17; asap because the next veto or stale cut turns the root suite red)
-- **99.33** · automate footgun `last-close-no-absorb` (seen 2×), spec 99's ladder chunk.
 
 **Held** (waits on a person's word; never picked until the
 line goes; each line is a lock that times out:
@@ -123,7 +122,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (held: T, 2026-12-07) | 3 left |
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
-| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 4 left |
+| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 3 left |
 | 208 | The review fixer's Retro route works, the report counts what the gate counts, and a trap a fix round could not file is read back | [208-rc2-retro-follow-up.md](208-rc2-retro-follow-up.md) | planned (**Asap**: RC2a, RC2b, RC2c) | 2 left |
 | 211 | A vetoed or cut candidate passes the queue lint and reaches the archive, and every marked kit edit is in the deviations list | [211-ha3-rejected-row-date.md](211-ha3-rejected-row-date.md) | planned (**Asap**: HA3a, HA3b) | 1 left |
 
