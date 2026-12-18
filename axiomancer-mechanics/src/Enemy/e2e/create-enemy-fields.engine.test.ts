@@ -7,6 +7,7 @@
  * is threaded through `CreateEnemyOptions` and the returned object.
  */
 
+// guard-test: pins existing createEnemy behaviour; passes today and fails the day a field is dropped
 import { readFileSync } from 'node:fs';
 import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
