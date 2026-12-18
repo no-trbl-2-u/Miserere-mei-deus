@@ -924,3 +924,5 @@
 - 2026-12-17 · 99.31 · A jest cache test guards red-leg-is-infra-noise · f062598d..f062598d (#2029)
 - 2026-12-18 · 99.32 · A test guards create-enemy-drops-fields · 27b5f999..27b5f999 (#2032)
 - 2026-12-18 · 208.1 (alias: RC2a) · Review-fix Step 5 uses routes its job can run; 207.4 edits pinned · b73992dc..9a3d2405 (#2033)
+- 2026-12-18 · 211.1 (alias: HA3a) · A cut or vetoed candidate row lints clean and archives whole · 73775e35..a213a253 (#2035)
+- 2026-12-18 · 211 · spec complete: A vetoed or cut candidate passes the queue lint and reaches the archive, and every marked kit edit is in the deviations list · pinned by scripts/check-plan-queues.test.mjs, scripts/plan-prune.test.mjs and scripts/plan-marked-scripts.test.mjs · deleted in (this commit)
