@@ -928,3 +928,5 @@
 - 2026-12-18 · 211 · spec complete: A vetoed or cut candidate passes the queue lint and reaches the archive, and every marked kit edit is in the deviations list · pinned by scripts/check-plan-queues.test.mjs, scripts/plan-prune.test.mjs and scripts/plan-marked-scripts.test.mjs · deleted in (this commit)
 - 2026-12-17 · 99.30 · Root npm test fails on a route gate with no push latch · 8ef1a97f..8ef1a97f (#2010)
 - 2026-12-18 · 99.34 · A test guards parallel-last-close · 645b4a35..645b4a35 (#2042)
+- 2026-12-18 · 208.3 (alias: RC2c) · Retro report lists NEEDS_T lines; oversight files them with T · e2fab023..e2fab023 (#2037)
+- 2026-12-18 · 208 · spec complete: The review fixer's Retro route works, the report counts what the gate counts, and a trap a fix round could not file is read back · pinned by scripts/retro-text.test.mjs, scripts/plan/retro-report.test.mjs and scripts/loop-pr.test.mjs · deleted in (this commit)
