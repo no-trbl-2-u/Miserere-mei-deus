@@ -921,3 +921,5 @@
 - 2026-12-18 · 208.2 (alias: RC2b) · Retro report reads Retro lines as the gate does, flags unmeasured PRs · becdf2f0..becdf2f0 (#2034)
 - 2026-12-18 · 211.2 (alias: HA3b) · Settled view's footgun check is listed; a test holds every marked kit script · 8c53c530..8c53c530 (#2036)
 - 2026-12-18 · 99.33 · A test guards last-close-no-absorb · daa56fbb..daa56fbb (#2038)
+- 2026-12-17 · 99.31 · A jest cache test guards red-leg-is-infra-noise · f062598d..f062598d (#2029)
+- 2026-12-18 · 99.32 · A test guards create-enemy-drops-fields · 27b5f999..27b5f999 (#2032)
