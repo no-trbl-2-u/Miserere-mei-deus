@@ -45,6 +45,20 @@
 
 ## Pending
 
+### [ ] [finding] `review-fix.md:76`: The text says the retro report reads the `NEEDS_T:` line from the PR's commits. (PR #2033 review, 2026-12-18)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2033 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2033#issuecomment-7830544951). `skills/review-fix.md:76`: The text says the retro report reads the `NEEDS_T:` line from the PR's commits. `scripts/plan/retro-report.mjs` reads only commit subjects and the PR body `Retro:` line, so nothing consumes the line.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `retro-text.test.mjs:117`: The assertion was loosened and now passes on the merge base (`could-not-fail`). (PR #2033 review, 2026-12-18)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2033 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2033#issuecomment-7830544951). `scripts/retro-text.test.mjs:117`: The assertion was loosened and now passes on the merge base (`could-not-fail`). It does not add the "commit body" check the PR body claims. `loop-pr.test.mjs` does pin the real wording.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `check-plan-queues.mjs:197`: A finished-row heading dated after today or not a real calendar date passes `FINISHED_HEAD` and is… (PR #2035 review, 2026-12-18)
 - category: finding
 - impact: 5
