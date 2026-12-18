@@ -920,3 +920,4 @@
 - 2026-12-17 · 210 · spec complete: The harness audit's follow-ups: budgets with room, a prune that runs by itself, a gate that sees what settle refuses, and lints and probes that hold · pinned by scripts/check-plan-size.test.mjs, scripts/every-test-runs.test.mjs, scripts/plan-prune.test.mjs, scripts/check-plan-queues.test.mjs, scripts/check-instruction-chain.test.mjs, scripts/check-skill-anchors.test.mjs, scripts/heartbeat-streak.test.mjs, scripts/probe/glue.test.mjs, scripts/probe/grade.test.mjs, .claude/hooks/telemetry.test.mjs and .claude/hooks/guard.test.mjs · deleted in (this commit)
 - 2026-12-18 · 208.2 (alias: RC2b) · Retro report reads Retro lines as the gate does, flags unmeasured PRs · becdf2f0..becdf2f0 (#2034)
 - 2026-12-18 · 211.2 (alias: HA3b) · Settled view's footgun check is listed; a test holds every marked kit script · 8c53c530..8c53c530 (#2036)
+- 2026-12-18 · 99.33 · A test guards last-close-no-absorb · daa56fbb..daa56fbb (#2038)

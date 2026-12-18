@@ -175,7 +175,10 @@ its own git worktree. The prompt is self-contained; the worker sees
 nothing of this conversation. It carries:
 
 1. the chunk id and alias, its spec path and chunk notes, and the
-   verb with its argument (`/next <id>`, branch `loop/next-<id>`);
+   verb with its argument (`/next <id>`, branch `loop/next-<id>`); when
+   it is the only open chunk of its spec, the prompt says it is the
+   spec's last and what the close's `absorb:` line holds (`D?<slug>`
+   decisions, a file or test, or `none`), or settle holds the close;
 2. the merged prerequisites (PR numbers and what they landed);
 3. what NOT to touch: every sibling worker's PR, branch and owned
    files, named one by one;
