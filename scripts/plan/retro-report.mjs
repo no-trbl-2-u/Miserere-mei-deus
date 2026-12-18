@@ -15,6 +15,7 @@ import { resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 import { retroTokens } from './retro-local.mjs'
+import { retroLine } from '../pr-retro.mjs'
 
 // <!-- miserere:local: A6, spec 207 (docs/nexus-deviations.md) --> the report also lists a `clean` that a fix round followed.
 /** A fix round is a commit on the pull request whose subject starts with one of these: what /fix-ci and /review-fix write. */
@@ -36,21 +37,37 @@ export const isFixRound = (subject) => FIX_ROUND_PREFIXES.some((p) => subject.st
 export function cleanThenFix(closes, prs, since, lookup) {
   if (!lookup) return null
   const seen = new Map()
+  const unmeasured = new Set()
+  const bodyTokens = (body) => {
+    const value = retroLine(body)
+    return value === null ? null : retroTokens(value.toLowerCase())
+  }
   const consider = (name, pr) => {
     const key = pr ? `#${pr}` : name
-    if (seen.has(key)) return
+    if (seen.has(key) || unmeasured.has(key)) return
     const subjects = pr ? lookup.subjectsOf(pr) : null
+    if (pr && subjects === null) {
+      unmeasured.add(key)
+      return
+    }
     const fixes = (subjects ?? []).filter(isFixRound)
     if (fixes.length) seen.set(key, { name: pr && !name.includes(`#${pr}`) ? `${name} (#${pr})` : name, subjects: fixes })
   }
-  for (const c of closes) if (c.tokens?.includes('clean')) consider(c.id, lookup.prOf(c.sha))
+  for (const c of closes) {
+    if (!c.tokens?.includes('clean')) continue
+    const pr = lookup.prOf(c.sha)
+    // A close the PR's own body later rewrote to another outcome is not a clean close.
+    const body = pr ? prs?.find((p) => p?.number === pr)?.body : undefined
+    const tokens = body === undefined ? null : bodyTokens(body)
+    if (tokens && !tokens.includes('clean')) continue
+    consider(c.id, pr)
+  }
   for (const pr of prs ?? []) {
     if (!pr?.number || !pr.merged_at || pr.merged_at.slice(0, 10) < since) continue
-    const value = /^Retro:[ \t]*(.*)$/m.exec(pr.body ?? '')?.[1]
-    if (value !== undefined && retroTokens(value.trim().toLowerCase())?.includes('clean')) consider(`PR #${pr.number}`, pr.number)
+    if (bodyTokens(pr.body)?.includes('clean')) consider(`PR #${pr.number}`, pr.number)
   }
   const items = [...seen.values()]
-  return { n: items.length, items }
+  return { n: items.length, items, unmeasured: unmeasured.size }
 }
 
 /** The real lookup: `gh` for a commit's pull request and a pull request's commit subjects; null (with a warning) when `gh` fails. */
@@ -118,8 +135,8 @@ export function countPrRetros(prs, since) {
   for (const pr of prs) {
     if (!pr?.merged_at || pr.merged_at.slice(0, 10) < since) continue
     out.merged++
-    const value = /^Retro:[ \t]*(.*)$/m.exec(pr.body ?? '')?.[1]
-    const tokens = value === undefined ? null : retroTokens(value.trim().toLowerCase())
+    const value = retroLine(pr.body)
+    const tokens = value === null ? null : retroTokens(value.toLowerCase())
     if (!tokens) {
       out.none++
       continue
@@ -205,7 +222,7 @@ export function describeReport(r) {
       ? [`merged pull requests with a Retro: line (since ${r.since}): ${r.prs.merged} merged`, `  clean: ${r.prs.clean}`, `  lesson: ${r.prs.lesson}`, `  footgun: ${r.prs.footgun}`, `  needs-t: ${r.prs.needsT}`, `  none: ${r.prs.none}`]
       : ['merged pull requests: skipped (--no-prs, or gh missing or failed)']),
     ...(r.fixRounds
-      ? [`clean, then a fix round: ${r.fixRounds.n}`, ...r.fixRounds.items.map((i) => `  ${i.name}: ${i.subjects.join('; ')}`)]
+      ? [`clean, then a fix round: ${r.fixRounds.n}${r.fixRounds.unmeasured ? ` (unmeasured for ${r.fixRounds.unmeasured} PR(s): gh could not read their commits)` : ''}`, ...r.fixRounds.items.map((i) => `  ${i.name}: ${i.subjects.join('; ')}`)]
       : ['clean, then a fix round: not measured (no gh, or --no-prs)']),
   ].join('\n')
 }
