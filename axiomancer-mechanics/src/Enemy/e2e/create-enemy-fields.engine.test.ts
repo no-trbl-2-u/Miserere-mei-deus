@@ -8,20 +8,17 @@
  */
 
 // guard-test: pins existing createEnemy behaviour; passes today and fails the day a field is dropped
-import { readFileSync } from 'node:fs';
-import { join } from 'node:path';
 import { describe, it, expect } from 'vitest';
 
 import { createEnemy } from '../index';
 import type { CreateEnemyOptions } from '../index';
-
-const ENEMY_DIR = join(__dirname, '..');
+import indexSource from '../index.ts?raw';
+import typesSource from '../types.ts?raw';
 
 /** Property names declared at the top level of `export interface <name> { ... }`. */
-function interfaceKeys(file: string, name: string): string[] {
-    const src = readFileSync(join(ENEMY_DIR, file), 'utf8');
+function interfaceKeys(src: string, name: string): string[] {
     const start = src.indexOf(`export interface ${name} {`);
-    expect(start, `${name} not found in ${file}`).toBeGreaterThanOrEqual(0);
+    expect(start, `${name} not found`).toBeGreaterThanOrEqual(0);
     const end = src.indexOf('\n}', start);
     const body = src.slice(start, end);
     return [...body.matchAll(/^ {4}([A-Za-z]\w*)\??:/gm)].map(m => m[1]);
@@ -31,8 +28,8 @@ function interfaceKeys(file: string, name: string): string[] {
 const NOT_COPIED = new Set(['health', 'maxHealth', 'authoredDifficulty']);
 
 describe('createEnemy keeps every Enemy field', () => {
-    const optionKeys = interfaceKeys('index.ts', 'CreateEnemyOptions');
-    const enemyKeys = interfaceKeys('types.ts', 'Enemy');
+    const optionKeys = interfaceKeys(indexSource, 'CreateEnemyOptions');
+    const enemyKeys = interfaceKeys(typesSource, 'Enemy');
 
     it('every Enemy field has a CreateEnemyOptions field, or is derived', () => {
         const missing = enemyKeys.filter(k => !NOT_COPIED.has(k) && !optionKeys.includes(k));
