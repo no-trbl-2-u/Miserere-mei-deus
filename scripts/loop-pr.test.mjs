@@ -1350,7 +1350,6 @@ test('a shipped chunk, iterate, critique, fix-ci, plot and review-fix each run t
     assert.match(read(`skills/${f}.md`).replace(/\s+/g, ' '), /the Retro \(`skills\/march\.lanes\.md`, the "Retro" note\)/, f)
   }
   assert.match(march, /Run the Retro \(`skills\/march\.lanes\.md`, the "Retro" note\) for this tick/)
-  assert.match(read('skills/review-fix.md'), /\*\*Retro\.\*\*[^]*PR body's\s+`Retro:` line/, 'review-fix has a Retro step that rewrites the PR body line (207.4)')
   assert.match(march, /### Retro\n/)
 })
 
@@ -1388,10 +1387,44 @@ test('the Retro and pr-watch wording edits are pinned as written', () => {
 
 test('review-fix is not among the PRs whose body carries the Retro: line', () => {
   const flat = read('skills/march.lanes.md').replace(/\s+/g, ' ')
-  const note = flat.slice(flat.indexOf('The `Retro:` line is for a PR'), flat.indexOf('pending file instead'))
+  const note = flat.slice(flat.indexOf('The `Retro:` line is for a PR'), flat.indexOf('The values, and what'))
   assert.ok(note.length > 0, 'the PR-body Retro note is present')
   assert.doesNotMatch(note, /\(iterate, critique, review-fix\)/, 'review-fix cannot edit a PR body')
-  assert.match(note, /review-fix cannot edit a PR body, so its commit-body line is a note/)
+  assert.match(note, /A review-fix round cannot edit a PR body: on a PR that closes a chunk it rewrites the pending close's `retro:` on the branch, on one that closes none it leaves the body's `Retro:` line/)
+  assert.match(note, /`NEEDS_T: <slug> · <trap> → <rule>`, never a `Retro:` line/)
+})
+
+test('review-fix Step 5 uses only routes the fix job can run, and rule 4 names the pending close (208.1)', () => {
+  const skill = read('skills/review-fix.md')
+  const flat = skill.replace(/\s+/g, ' ')
+  const a = flat.indexOf('5. **Retro.**')
+  const step = flat.slice(a, flat.indexOf('<!-- /miserere:local -->', a))
+  assert.ok(step.length > 0 && /\*\*Retro\.\*\*/.test(step), 'Step 5 present')
+  assert.doesNotMatch(step, /gh pr edit|gh api/, 'the fix job denies both')
+  assert.match(step, /rewrite `retro:` in the pending close on the branch/)
+  assert.match(step, /leave the body's `Retro:` line as it is/)
+  assert.match(step, /The commit body carries no `Retro:` line/)
+  assert.match(step, /end the commit body, above the attempt marker, with `NEEDS_T: <slug> · <trap> → <rule>`/)
+  assert.doesNotMatch(step, /add a (body|commit-body) line `Retro:/)
+  assert.match(flat, /`plan\/` files; the one exception is the PR's own pending close, whose `retro:` Step 5 rewrites/)
+})
+
+test('the marked local Retro lines of fix-ci, iterate.lanes, critique, next and oversight item 10 are pinned (208.1)', () => {
+  const block = (f, re) => {
+    const t = read(f)
+    const m = t.match(/<!-- miserere:local: [^\n]*-->\n([^]*?)<!-- \/miserere:local -->/g) || []
+    const hit = m.map((b) => b.replace(/\s+/g, ' ')).find((b) => re.test(b))
+    assert.ok(hit, `${f} keeps its marked local block`)
+    return hit
+  }
+  const again = /a fix round runs the Retro again/
+  assert.match(block('skills/fix-ci.md', again), /6\. \*\*Retro again, after the push\.\*\* Run the Retro note of `skills\/march\.lanes\.md`[^]*`Retro:` line \(`gh pr edit`\), or the `retro:` of the pending close/)
+  assert.match(block('skills/iterate.lanes.md', again), /run the Retro note of `skills\/march\.lanes\.md` again and rewrite the PR body's `Retro:` line \(`gh pr edit`\)/)
+  assert.match(block('skills/critique.md', again), /run the Retro note of `skills\/march\.lanes\.md` again and rewrite the PR body's `Retro:` line \(`gh pr edit`\)/)
+  assert.match(block('skills/next.md', again), /A fix on the PR: run the Retro again \(`skills\/march\.lanes\.md`\), rewrite `retro:` in the branch's close/)
+  const o = block('skills/oversight.md', again)
+  assert.match(o, /10\. \*\*The Retro report \(standing\)\.\*\* `node scripts\/plan\/retro-report\.mjs --since <date of the last oversight commit>`/)
+  assert.match(o, /When `clean, then a fix round: N` has N > 0, read T the list under it\. It fails nothing\./)
 })
 
 // --- the visual re-stamp (phase VE1c, A7) -------------------------------------

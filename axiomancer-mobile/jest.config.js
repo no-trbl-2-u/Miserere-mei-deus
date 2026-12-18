@@ -1,6 +1,9 @@
 /** @type {import('jest').Config} */
 module.exports = {
     preset: 'jest-expo',
+    // Per-checkout transform cache: the shared OS temp cache raced between
+    // worktree lanes and failed suites to load with EPERM.
+    cacheDirectory: '<rootDir>/node_modules/.cache/jest',
     setupFilesAfterEnv: ['./jest.setup.ts'],
     transformIgnorePatterns: [
         // `\\.pnpm` keeps the pnpm content-addressed store transformable;

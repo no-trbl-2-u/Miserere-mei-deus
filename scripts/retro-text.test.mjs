@@ -114,6 +114,6 @@ test('A8: the Retro files what bit through a pending file, and the Retro note na
   assert.match(sec, /retired on 2026-12-17/)
   const fix = read('skills/review-fix.md').replace(/\s+/g, ' ')
   assert.match(fix, /never write `footgun`/)
-  assert.match(fix, /keep `Retro: clean` and add a body line `NEEDS_T: <slug>/)
+  assert.match(fix, /`NEEDS_T: <slug>/)
   assert.ok(!/`lesson:<slug>`, `footgun`/.test(read('plan/pending/README.md')))
 })
