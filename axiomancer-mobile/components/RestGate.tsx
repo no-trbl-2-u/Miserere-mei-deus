@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useRouter } from '@/lib/platform/router';
 
 import { useGameState } from '@/state/GameStoreProvider';
@@ -14,8 +14,16 @@ export function RestGate() {
     const hasRest = useGameState(selectHasActiveRest);
     const router = useRouter();
 
+    const pushed = useRef(false);
+
     useEffect(() => {
-        if (hasRest) router.push('/rest' as never);
+        if (!hasRest) {
+            pushed.current = false;
+            return;
+        }
+        if (pushed.current) return;
+        pushed.current = true;
+        router.push('/rest' as never);
     }, [hasRest, router]);
 
     return null;

@@ -20,6 +20,7 @@ import {
 } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 
+let mockFreshRouter = false;
 const mockPush = jest.fn();
 const mockRouter = {
     push: mockPush,
@@ -32,10 +33,11 @@ jest.mock('@/lib/platform/router', () => ({
     // Return a stable reference so the RestGate useEffect's
     // [hasRest, router] dep array doesn't fire on every
     // re-render (matches expo-router's production behavior).
-    useRouter: () => mockRouter,
+    useRouter: () => (mockFreshRouter ? { ...mockRouter } : mockRouter),
 }));
 
 afterEach(() => {
+    mockFreshRouter = false;
     mockPush.mockClear();
 });
 
@@ -111,6 +113,19 @@ describe('RestGate: active rest sessions route to /rest', () => {
         });
         // The useEffect dep is the boolean from the selector, which is
         // stable across this re-render — no additional push.
+        expect(mockPush).toHaveBeenCalledTimes(1);
+    });
+
+    it('pushes once across re-renders when the router is a fresh object each render', () => {
+        mockFreshRouter = true;
+        const store = makeStore();
+        setActiveRestSession(store, makeActiveRestSession());
+        const tree = render(withProvider(store, <RestGate />));
+        for (let i = 0; i < 3; i += 1) {
+            act(() => {
+                tree.rerender(withProvider(store, <RestGate />));
+            });
+        }
         expect(mockPush).toHaveBeenCalledTimes(1);
     });
 

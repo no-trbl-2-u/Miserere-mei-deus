@@ -1,4 +1,4 @@
-import { useEffect } from 'react';
+import { useEffect, useRef } from 'react';
 import { useRouter } from '@/lib/platform/router';
 
 import { useGameState } from '@/state/GameStoreProvider';
@@ -14,8 +14,16 @@ export function CacheGate() {
     const hasCache = useGameState(selectHasActiveCache);
     const router = useRouter();
 
+    const pushed = useRef(false);
+
     useEffect(() => {
-        if (hasCache) router.push('/cache' as never);
+        if (!hasCache) {
+            pushed.current = false;
+            return;
+        }
+        if (pushed.current) return;
+        pushed.current = true;
+        router.push('/cache' as never);
     }, [hasCache, router]);
 
     return null;
