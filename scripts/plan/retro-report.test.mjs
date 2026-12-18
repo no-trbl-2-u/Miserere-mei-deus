@@ -344,3 +344,21 @@ test('a slug is not filed by a longer pending footguns line that only contains i
     fs.rmSync(root, { recursive: true, force: true })
   }
 })
+
+test('a slug is filed by what the ref holds, not by a checkout behind it', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'retro-slug-ref-'))
+  const run = (...a) => execFileSync('git', ['-c', 'user.email=t@example.com', '-c', 'user.name=t', ...a], { cwd: root })
+  try {
+    run('init', '-q', '-b', 'main')
+    run('commit', '-q', '--allow-empty', '-m', 'base')
+    fs.mkdirSync(path.join(root, 'plan/pending'), { recursive: true })
+    fs.writeFileSync(path.join(root, 'plan/pending/a.md'), 'footguns: ref-slug\n')
+    run('add', '.')
+    run('commit', '-q', '-m', 'file it')
+    run('checkout', '-q', 'HEAD~1')
+    assert.equal(slugIsFiled(root, 'ref-slug'), false, 'the working tree is behind')
+    assert.equal(slugIsFiled(root, 'ref-slug', 'main'), true, 'the ref has it')
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
