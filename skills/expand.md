@@ -171,6 +171,7 @@ Each candidate gets `expand_score` 0–10:
 | Conflicts with `spec.md` non-goals (explicit "we don't do this") | -5 (drop unless score still > 3) |
 
 Top **3 candidates per pass** ship. Others get a one-line note
+(carrying the pass's date as `YYYY-MM-DD`)
 under `## Considered (below threshold)` for the next pass to
 re-evaluate.
 

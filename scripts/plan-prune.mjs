@@ -97,10 +97,14 @@ function dayNumber(iso) {
   return Date.UTC(y, m - 1, d) / DAY
 }
 
+const FINISHED_ROW = /^### \[(?:rejected|vetoed) \d{4}-\d{2}-\d{2}[^\n]*/
+
 /** The newest ISO date a block names, or null when it names none or one after today. */
 export function blockDate(text, today) {
   let newest = null
-  for (const m of text.matchAll(ISO)) {
+  // A cut or vetoed row is dated by its heading.
+  const head = FINISHED_ROW.exec(text)
+  for (const m of (head ? head[0] : text).matchAll(ISO)) {
     const iso = `${m[1]}-${m[2]}-${m[3]}`
     const n = dayNumber(iso)
     if (!Number.isFinite(n) || new Date(n * DAY).toISOString().slice(0, 10) !== iso) continue
@@ -173,7 +177,13 @@ const pickAudit = (lines, i, _section, free) => (/^### \[x\]/.test(lines[i]) ? r
 
 const REJECTED = /^(Rejected|Considered)\b/
 
-function pickCandidates(lines, i, section) {
+function pickCandidates(lines, i, section, free) {
+  if (/^Rejected\b/.test(section) && FINISHED_ROW.test(lines[i])) {
+    let e = i + 1
+    while (e < lines.length && !(free[e] && /^#{2,3} /.test(lines[e]))) e++
+    // The blank lines before the next heading go with the row.
+    return e
+  }
   if (!REJECTED.test(section) || !/^- /.test(lines[i])) return -1
   let j = i + 1
   while (j < lines.length && /^[ \t]+\S/.test(lines[j])) j++

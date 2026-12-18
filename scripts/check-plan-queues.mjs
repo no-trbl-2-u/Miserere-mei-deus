@@ -87,6 +87,9 @@ export function kindOf(file) {
   return null
 }
 
+// The two headers the writers give a cut or vetoed row, dated by the heading.
+const FINISHED_HEAD = /^### \[(?:rejected \d{4}-\d{2}-\d{2}|vetoed \d{4}-\d{2}-\d{2} \(#\d+\))\] \S/
+
 /**
  * Why a `### ` header does not have its queue's shape, or null. Pure.
  * @param {string} line
@@ -95,6 +98,11 @@ export function kindOf(file) {
  */
 export function headerFault(line, kind, section = '') {
   const q = QUEUES[kind]
+  if (kind === 'candidates' && /^### \[(rejected|vetoed)\b/.test(line)) {
+    if (!/^## Rejected\b/.test(section)) return `a finished-row header outside '## Rejected'`
+    if (!FINISHED_HEAD.test(line)) return `header does not match '### [rejected YYYY-MM-DD] ...' or '### [vetoed YYYY-MM-DD (#N)] ...'`
+    return null
+  }
   const tags = q.tagRequired ? `(?:${q.tag} ?)+` : `(?:${q.tag} ?)*`
   const m = new RegExp(`^### (${CHECKBOX} )?${tags}([^\\s\\[].*)$`).exec(line)
   if (!m || !m[2].trim()) return `header does not match '${q.shape}'`
@@ -171,7 +179,8 @@ export function lintQueue(text, kind, { today = new Date().toISOString().slice(0
 
 /**
  * The items under `## Rejected` and `## Considered` that name no date the
- * prune can read (none, or one after today). Such an item never moves. Pure.
+ * prune can read (none, or one after today). Such an item never moves. A cut or
+ * vetoed row is one item dated by its heading, so its bullets are not items. Pure.
  * @param {string[]} lines
  * @param {string} today
  */
@@ -179,12 +188,14 @@ function undatedFinished(lines, today) {
   const findings = []
   let section = ''
   let fence = false
+  let finishedRow = false
   for (let i = 0; i < lines.length; i++) {
     const line = lines[i]
     if (/^\s*(```|~~~)/.test(line)) fence = !fence
     if (fence) continue
     if (/^## /.test(line)) section = line
-    if (!/^## (Rejected|Considered)\b/.test(section) || !/^- /.test(line)) continue
+    if (/^#{1,3} /.test(line)) finishedRow = /^## Rejected\b/.test(section) && FINISHED_HEAD.test(line)
+    if (finishedRow || !/^## (Rejected|Considered)\b/.test(section) || !/^- /.test(line)) continue
     let j = i + 1
     while (j < lines.length && /^[ \t]+\S/.test(lines[j])) j++
     if (blockDate(lines.slice(i, j).join('\n') + '\n', today) === null) {
