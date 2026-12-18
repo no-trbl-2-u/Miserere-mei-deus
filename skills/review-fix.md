@@ -62,16 +62,18 @@ Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.
 5. **Retro.** Before the commit, ask what bit: a failed command, a
    fix that needed two tries, a HIGH that showed a trap. Run the Retro
    (`skills/march.lanes.md`, the "Retro" note): a trap is filed through a
-   pending file by a later tick, never in the commit body (this run touches
-   no `plan/` file). Then rewrite the token where a reader looks: the
-   pending close's `retro:` on the branch, or the
-   PR body's `Retro:` line (`gh pr edit`). The commit body carries no
+   pending file by a later tick, never by this round. This job cannot edit a
+   PR body, so there are two cases and no other. A PR that closes a chunk:
+   rewrite `retro:` in the pending close on the branch (the PR's own
+   `plan/pending/<id>.md`). A PR that closes no chunk: leave the body's
+   `Retro:` line as it is; the retro report lists the PR under `clean, then a
+   fix round`, and staying `clean` is allowed. The commit body carries no
    `Retro:` line. A trap the round cannot file: never write `footgun`
    (`scripts/pr-retro.mjs` fails it from 2026-12-17 unless the PR adds a
    pending file naming one) nor a `needs-t` token (its slug needs a row of
-   `plan/NEEDS_T.md`); keep `Retro: clean` and add a body line `NEEDS_T:
-   <slug> · <trap> → <rule>` so the trap is not lost. The retro report lists
-   a clean that took a fix round either way.
+   `plan/NEEDS_T.md`); end the commit body, above the attempt marker, with
+   `NEEDS_T: <slug> · <trap> → <rule>` for each such trap, so the trap is
+   not lost. The retro report reads that line from the PR's commits.
 <!-- /miserere:local -->
 6. **Verify in the foreground:** run the test beside each file you
    changed (`node --test <file>` for `scripts/`, the package's
@@ -99,5 +101,7 @@ Read the Open lines of `identity/footguns.md` and all of `plan/reflexes.md`.
    rebase, amend a pushed commit, or merge `main` in.
 3. **Root cause, never suppression** (as `skills/fix-ci.md` §4).
 4. **Never touch `main`,** another branch, repository settings, or
-   `plan/` queues. A fix that needs any of them is T's: exit and say so.
+   `plan/` files; the one exception is the PR's own pending close, whose
+   `retro:` Step 5 rewrites. A fix that needs anything else is T's: exit
+   and say so.
 5. **No emojis**, plain prose, no attribution trailers.
