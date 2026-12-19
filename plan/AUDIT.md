@@ -227,7 +227,7 @@
 - detail: MED from the `pass` verdict on #2018 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2018#issuecomment-7822622040). `scripts/loop-pr.test.mjs:1732`: [tests] No assertion pins the emoji-led harness footer returning "Generated with" footer; dropping the `^[^\w\n]*` prefix would still pass (the emoji check returns `emoji`).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `loop-land.mjs:219`: `land`'s `!number` guard still interpolates `url`, which now lives inside `createPr`; a REST reply… (PR #1989 review, 2026-12-17)
+### [x] [finding] `loop-land.mjs:219`: `land`'s `!number` guard still interpolates `url`, which now lives inside `createPr`; a REST reply… (PR #1989 review, 2026-12-17) — closed 2026-12-19, the guard no longer names `url`; a test drives `land` through a REST reply with no number
 - category: finding
 - impact: 5
 - ease: 5
