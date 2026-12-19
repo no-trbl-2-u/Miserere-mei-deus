@@ -45,6 +45,13 @@
 
 ## Pending
 
+### [ ] [tests] `check-node-modules.test.mjs:50`: The changed `MESSAGE` names `node --test scripts/check-utf8.test.mjs`, but no test asserts on… (PR #2049 review, 2026-12-19)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2049 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2049#issuecomment-7862541226). `scripts/check-node-modules.test.mjs:50`: [tests] The changed `MESSAGE` names `node --test scripts/check-utf8.test.mjs`, but no test asserts on `check-utf8`, so reverting that wording leaves every test green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [tests] `retro-report.test.mjs:348`: The new test calls `slugIsFiled(root, slug, ref)` directly; nothing runs `needsTLines(..., ref)` or… (PR #2045 review, 2026-12-18) — closed 2026-12-19, a scratch-history test runs `needsTLines` and `retroReport` with a ref behind the checkout
 - category: tests
 - impact: 5
