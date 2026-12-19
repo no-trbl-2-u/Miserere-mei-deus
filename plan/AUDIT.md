@@ -45,6 +45,34 @@
 
 ## Pending
 
+### [ ] [finding] `pr-unstick.mjs:81`: check-runs is read with `filter=all`, but `checksGreen` forgives only a `cancelled` run replaced by… (PR #2048 review, 2026-12-19)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2048 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2048#issuecomment-7860948403). `scripts/pr-unstick.mjs:81`: [a1:logic][a1:seams] check-runs is read with `filter=all`, but `checksGreen` forgives only a `cancelled` run replaced by a later success. A `failure` or `timed_out` run re-run green on the same head (pr-autofix's own `rerun` job does this after a Retro fix) stays in the list, so the result is `keep` and the label never clears. Use `filter=latest` (as `pr-merge.mjs:438` does) or extend the replaced-by-later-success rule to every red conclusion.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `pr-autofix.yml:225`: The comment at line 188 says the dispatched pr-review "reuses the head's pass by digest", but… (PR #2048 review, 2026-12-19)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2048 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2048#issuecomment-7860948403). `.github/workflows/pr-autofix.yml:225`: [a1:logic] The comment at line 188 says the dispatched pr-review "reuses the head's pass by digest", but `reviewWanted` returns `go: true` for a dispatch before the head and digest reuse checks and before the pass cap, so every unstick starts a fresh full review and the merge job needs a new verdict on that head. Behaviour runs as written; the stated contract and the cost differ.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `loop-pr.test.mjs:107`: The unstick job is pinned only by regex over the job text. (PR #2048 review, 2026-12-19)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2048 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2048#issuecomment-7860948403). `scripts/loop-pr.test.mjs:107`: [tests] The unstick job is pinned only by regex over the job text. Nothing checks the `case`/`read -r _ pr sha` handoff or the order remove-label, comment, dispatch, so a reordered or broken step still passes.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `pr-autofix.yml:197`: The `unstick` job's permissions omit `checks: read`, which the check-runs read needs… (PR #2048 review, 2026-12-19)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2048 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2048#issuecomment-7860948403). `.github/workflows/pr-autofix.yml:197`: [a1:seams] The `unstick` job's permissions omit `checks: read`, which the check-runs read needs; `pr-review.yml:323` declares it for the same call. It may work on a public repo, but nothing pins it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `131-sb1-set-bonuses.md:90`: Open chunk's verify gate still runs `node scripts/check-deadlines.mjs`, which this PR deletes… (PR #2056 review, 2026-12-19)
 - category: process
 - impact: 5
