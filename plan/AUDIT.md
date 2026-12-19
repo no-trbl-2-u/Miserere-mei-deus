@@ -45,7 +45,7 @@
 
 ## Pending
 
-### [ ] [tests] `check-node-modules.test.mjs:50`: The changed `MESSAGE` names `node --test scripts/check-utf8.test.mjs`, but no test asserts on… (PR #2049 review, 2026-12-19)
+### [x] [tests] `check-node-modules.test.mjs:50`: The changed `MESSAGE` names `node --test scripts/check-utf8.test.mjs`, but no test asserts on… (PR #2049 review, 2026-12-19) — closed 2026-12-19, not reproduced: `check-node-modules.test.mjs:33-34` already asserts the command and that its file exists (b997bfe86)
 - category: tests
 - impact: 5
 - ease: 5
