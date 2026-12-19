@@ -225,19 +225,11 @@
           },
           {
             "type": "command",
-            "command": "git -C \"$CLAUDE_PROJECT_DIR\" config merge.deadlines.name 'plan/deadlines.md, insertions unioned and rows by cell' && git -C \"$CLAUDE_PROJECT_DIR\" config merge.deadlines.driver 'node scripts/deadlines-merge.mjs %O %A %B %P'"
-          },
-          {
-            "type": "command",
             "command": "git -C \"$CLAUDE_PROJECT_DIR\" config merge.audit.name 'plan/AUDIT.md by row' && git -C \"$CLAUDE_PROJECT_DIR\" config merge.audit.driver 'node scripts/audit-merge.mjs %O %A %B %P'"
           },
           {
             "type": "command",
             "command": "node \"$CLAUDE_PROJECT_DIR/.claude/hooks/guard.mjs\" session-start"
-          },
-          {
-            "type": "command",
-            "command": "node \"$CLAUDE_PROJECT_DIR/scripts/deadlines.mjs\" --remind"
           }
         ]
       }

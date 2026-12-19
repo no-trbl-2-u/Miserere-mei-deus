@@ -1,9 +1,7 @@
 // scripts/pr-resolve.test.mjs — witness for pr-resolve's merge of main into a
-// plot PR (Phase MD1b). Runs the real `mergeMain(branch, cwd)` against a
-// scratch bare origin: two plot branches that each add asap build-plan rows, an
-// Item, an Unscheduled line and a Change log line settle with no Haiku entry,
-// keep every added row once, re-derive the Item Status cells main's shipped
-// rows made stale, leave LIVE_DEADLINES.md alone, and pass check-deadlines.
+// PR branch (Phase MD1b). Runs the real `mergeMain(branch, cwd)` against a
+// scratch bare origin: two plot branches that each add a spec settle with no
+// Haiku entry and keep every added chunk once.
 //
 //   node --test scripts/pr-resolve.test.mjs
 
@@ -23,17 +21,11 @@ import { reportSettle, settleMain, settleStuck } from './pr-settle.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const ARCHIVE = 'plan/ARCHIVE.md'
-const DEADLINES = 'plan/deadlines.md'
 const COPIED_SCRIPTS = [
   'audit-merge.mjs',
-  'build-plan-merge.mjs',
-  'check-deadlines.mjs',
   'check-lessons.mjs',
-  'deadlines-lib.mjs',
-  'deadlines-merge.mjs',
-  'deadlines.mjs',
   'lessons-merge.mjs',
-  // check-deadlines reads plan/pending/ through the kit's plan modules (phase NX1e).
+  // settle reads plan/pending/ through the kit's plan modules (phase NX1e).
   'owner.mjs',
   'plan/config.mjs',
   'plan/footguns.mjs',
@@ -48,6 +40,7 @@ const COPIED_SCRIPTS = [
   'plan/secrets-manifest.mjs',
   'pr-resolve.mjs',
   'pr-settle.mjs',
+  'plan-sources.mjs',
 ]
 
 const read = (dir, rel) => fs.readFileSync(path.join(dir, rel), 'utf8')
@@ -66,7 +59,7 @@ const git = (dir, ...args) => execFileSync('git', args, { cwd: dir, encoding: 'u
 const SPEC_NUM = { ZA: 901, ZB: 902, ZS: 903, ZC: 904 }
 const specFile = (tag) => `plan/${SPEC_NUM[tag]}-fixture-${tag.toLowerCase()}.md`
 
-/** A spec with one attended chunk per id (aliases `ids`), so an Item's `Rows` may name them. */
+/** A spec with one attended chunk per id (aliases `ids`). */
 function addSpec(dir, tag, ids) {
   const n = SPEC_NUM[tag]
   const chunks = ids.map((id, i) => `- [ ] **${n}.${i + 1}** fixture chunk ${id} (attended) · S · closes A${i + 1} · needs — · alias: ${id}`)
@@ -84,26 +77,6 @@ function shipChunk(dir, tag, id) {
   write(dir, file, md.replace(`${line}\n`, ''))
   write(dir, ARCHIVE, `${read(dir, ARCHIVE).trimEnd()}\n- 2026-10-28 · ${chunk} (alias: ${id}) · fixture shipped · (#9001)\n`)
 }
-
-/** An Items row at the top of the table; its fixture rows are attended, so `Rows` may name them. */
-function addItem(md, name, due, rows) {
-  const lines = md.split('\n')
-  const head = lines.indexOf('| Status | Due | Item | Goal | How AI helps | Window | Rows | Waits on |')
-  assert.ok(head > 0)
-  lines.splice(head + 2, 0, `| [ ] | ${due} | ${name} | - | - | W1 | ${rows} | - |`)
-  return lines.join('\n')
-}
-
-/** A line at the end of `## Unscheduled`. */
-function addUnscheduled(md, id) {
-  return md.replace('\n## How a window closes', `- ${id} — fixture; date not set.\n\n## How a window closes`).replace(/\n\n\n## How a window closes/, '\n\n## How a window closes')
-}
-
-// The live plan is a queue: an act carries its window's milestone date, and the lint fails any other. Read W1's
-// from the plan, so moving a milestone never breaks these fixtures.
-const MILESTONE = fs.readFileSync(path.join(ROOT, DEADLINES), 'utf8').match(/^\| \[[ x]\] \| (\d{4}-\d{2}-\d{2}) \|[^\n]*\| W1 \|/m)[1]
-
-const addChangeLog = (md, what) => md.replace('\n## Change log\n\n', `\n## Change log\n\n- **2026-10-28** — **${what}** (T).\n`)
 
 /**
  * A scratch bare origin and a clone of it holding the live plan files, the
@@ -123,11 +96,10 @@ function scratch(base, root = ROOT) {
   fs.mkdirSync(path.join(work, 'plan'), { recursive: true })
   fs.mkdirSync(path.join(work, 'scripts', 'plan'), { recursive: true })
   const specs = fs.readdirSync(path.join(root, 'plan')).filter((n) => /^\d{2,}-[a-z0-9][a-z0-9-]*\.md$/.test(n)).map((n) => `plan/${n}`)
-  // The live plan includes its pending closes: a chunk closed by a pending file has already left deadlines.md's
-  // Unscheduled list, so a copy without them reads it as open with no home (NX1g, the first pending close).
+  // The live plan includes its pending closes, so the copy reads the plan as plan-check does (NX1g).
   fs.mkdirSync(path.join(work, 'plan', 'pending'), { recursive: true })
   const pending = fs.readdirSync(path.join(root, 'plan', 'pending')).filter((n) => n.endsWith('.md')).map((n) => `plan/pending/${n}`)
-  for (const f of ['.gitattributes', 'LIVE_DEADLINES.md', 'plan/README.md', ARCHIVE, DEADLINES, ...specs, ...pending]) write(work, f, fs.readFileSync(path.join(root, f), 'utf8'))
+  for (const f of ['.gitattributes', 'plan/README.md', ARCHIVE, ...specs, ...pending]) write(work, f, fs.readFileSync(path.join(root, f), 'utf8'))
   for (const f of COPIED_SCRIPTS) fs.copyFileSync(path.join(ROOT, 'scripts', f), path.join(work, 'scripts', f))
   write(work, 'notes.txt', 'one\n')
   base?.(work)
@@ -147,29 +119,11 @@ function branchWith(work, branch, edit) {
   git(work, 'switch', '-q', 'main')
 }
 
-// The live plan is the queue model (T, 2026-11-10): it lists T's acts only, so a plot adds an Item and a
-// change-log line, and its loop chunk (`${tag}2`) needs no line there.
-const plot = (tag, due) => (dir) => {
-  addSpec(dir, tag, [`${tag}1`, `${tag}2`])
-  const d = addItem(read(dir, DEADLINES), `Item ${tag}`, due, `${tag}1`)
-  write(dir, DEADLINES, addChangeLog(d, `plot ${tag}`))
-}
-
-const checkDeadlines = (dir) =>
-  execFileSync(process.execPath, ['scripts/check-deadlines.mjs'], { cwd: dir, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
-
-test('two plot branches settle through mergeMain: no Haiku entry, every added row once, Status re-derived, check-deadlines green', () => {
-  // ZS1 is an open row with no Item; plot B gives it one while main ships it.
-  const { dir, work } = scratch((d) => {
-    addSpec(d, 'ZS', ['ZS1'])
-  })
+test('two plot branches settle through mergeMain: no Haiku entry, every added chunk once', () => {
+  const { dir, work } = scratch((d) => addSpec(d, 'ZS', ['ZS1']))
   try {
-    assert.equal(checkDeadlines(work).length > 0, true, 'the base passes check-deadlines')
-    branchWith(work, 'plot-a', plot('ZA', MILESTONE))
-    branchWith(work, 'plot-b', (d) => {
-      plot('ZB', MILESTONE)(d)
-      write(d, DEADLINES, addItem(read(d, DEADLINES), 'Item ZS', MILESTONE, 'ZS1'))
-    })
+    branchWith(work, 'plot-a', (d) => addSpec(d, 'ZA', ['ZA1', 'ZA2']))
+    branchWith(work, 'plot-b', (d) => addSpec(d, 'ZB', ['ZB1', 'ZB2']))
     // main: plot A merges by the merge button, then ZS1 ships.
     git(work, 'merge', '-q', '--no-edit', '--no-ff', 'plot-a')
     shipChunk(work, 'ZS', 'ZS1')
@@ -182,55 +136,20 @@ test('two plot branches settle through mergeMain: no Haiku entry, every added ro
     assert.equal(merged, true)
     assert.deepEqual(rest, [], 'nothing is left for a Haiku run')
     const plan = ['ZA', 'ZB', 'ZS'].map((tag) => read(work, specFile(tag))).join('\n') + read(work, ARCHIVE)
-    const dl = read(work, DEADLINES)
     for (const needle of ['alias: ZA1', 'alias: ZA2', 'alias: ZB1', 'alias: ZB2', '(alias: ZS1)']) {
       assert.equal(count(plan, needle), 1, `plan: ${needle}`)
     }
-    for (const needle of ['| Item ZA |', '| Item ZB |', '| Item ZS |', 'plot ZA**', 'plot ZB**']) {
-      assert.equal(count(dl, needle), 1, `deadlines: ${needle}`)
-    }
-    assert.ok(!/^(<{7}|={7}|>{7})/m.test(plan + dl), 'no conflict marker')
-    assert.ok(dl.includes(`| [x] | ${MILESTONE} | Item ZS |`), 'the Status main made stale is re-derived')
-    assert.ok(dl.indexOf('| Item ZB |') < dl.indexOf('| Item ZA |'), 'new Items stay in due-date order')
+    assert.ok(!/^(<{7}|={7}|>{7})/m.test(plan), 'no conflict marker')
     const head = git(work, 'rev-list', '--parents', '-n', '1', 'HEAD').trim().split(' ')
     assert.equal(head.length, 3, 'HEAD is the merge commit')
-    assert.equal(Number(git(work, 'rev-list', '--count', 'HEAD').trim()) - before, 4, 'the Status edit amended the merge: no extra commit')
-    assert.equal(git(work, 'status', '--porcelain').trim(), '', 'LIVE_DEADLINES.md is back as the merge left it')
-    assert.equal(read(work, 'LIVE_DEADLINES.md'), fs.readFileSync(path.join(ROOT, 'LIVE_DEADLINES.md'), 'utf8'))
-    checkDeadlines(work) // throws when red
+    assert.equal(Number(git(work, 'rev-list', '--count', 'HEAD').trim()) - before, 4, 'no commit beyond the merge')
+    assert.equal(git(work, 'status', '--porcelain').trim(), '')
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
   }
 })
 
-test('the scratch repo carries the plan pending closes: without them a closed chunk reads open and its Item goes stale', () => {
-  // A live plan with a fixture chunk (904.1, alias ZC1) closed by a pending file, and a ticked Item naming it, as /next's close
-  // leaves it. A fixture, not a real chunk, so the test does not depend on which chunks the live plan has settled.
-  const live = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-resolve-live-'))
-  try {
-    fs.mkdirSync(path.join(live, 'plan', 'pending'), { recursive: true })
-    for (const n of ['.gitattributes', 'LIVE_DEADLINES.md']) fs.copyFileSync(path.join(ROOT, n), path.join(live, n))
-    for (const n of fs.readdirSync(path.join(ROOT, 'plan')).filter((n) => n.endsWith('.md'))) fs.copyFileSync(path.join(ROOT, 'plan', n), path.join(live, 'plan', n))
-    // The real pending files too: a pending plot adds Unscheduled lines whose rows live only there (plot 137, CF1e/CF1f).
-    for (const n of fs.readdirSync(path.join(ROOT, 'plan', 'pending')).filter((n) => n.endsWith('.md'))) fs.copyFileSync(path.join(ROOT, 'plan', 'pending', n), path.join(live, 'plan', 'pending', n))
-    addSpec(live, 'ZC', ['ZC1'])
-    write(live, DEADLINES, addItem(read(live, DEADLINES), 'Item ZC', MILESTONE, 'ZC1').replace(`| [ ] | ${MILESTONE} | Item ZC |`, `| [x] | ${MILESTONE} | Item ZC |`))
-    write(live, 'plan/pending/904.1.md', ['---', 'close: 904.1', 'date: 2026-11-01', 'says: fixture chunk ZC1 shipped', '---', ''].join('\n'))
-    const { dir, work } = scratch(undefined, live)
-    try {
-      assert.ok(fs.existsSync(path.join(work, 'plan/pending/904.1.md')), 'the pending close is copied')
-      checkDeadlines(work) // throws when red
-      fs.rmSync(path.join(work, 'plan/pending/904.1.md'))
-      assert.throws(() => checkDeadlines(work), /Item "Item ZC" has Status \[x\], but its rows say \[ \]/, 'without the copy the close is lost')
-    } finally {
-      fs.rmSync(dir, { recursive: true, force: true })
-    }
-  } finally {
-    fs.rmSync(live, { recursive: true, force: true })
-  }
-})
-
-test('a merge that touches neither deadline file adds no commit beyond the merge', () => {
+test('a code-only merge adds no commit beyond the merge', () => {
   const { dir, work } = scratch()
   try {
     branchWith(work, 'code-b', (d) => write(d, 'branch.txt', 'b\n'))
@@ -244,28 +163,6 @@ test('a merge that touches neither deadline file adds no commit beyond the merge
     assert.equal(git(work, 'log', '--format=%s', '-n', '1').trim().startsWith('Merge'), true)
     assert.equal(git(work, 'rev-list', '--count', 'HEAD').trim(), '4', 'base, the branch commit, main, one merge')
     assert.equal(git(work, 'status', '--porcelain').trim(), '')
-  } finally {
-    fs.rmSync(dir, { recursive: true, force: true })
-  }
-})
-
-test('a cell both plots changed to different values is listed for Haiku, as before', () => {
-  const { dir, work } = scratch((d) => {
-    addSpec(d, 'ZC', ['ZC1', 'ZC2', 'ZC3'])
-    write(d, DEADLINES, addItem(read(d, DEADLINES), 'Item ZC', '2026-10-31', 'ZC1'))
-    write(d, DEADLINES, addUnscheduled(addUnscheduled(read(d, DEADLINES), 'ZC2'), 'ZC3'))
-  })
-  try {
-    const setRows = (rows) => (d) => write(d, DEADLINES, read(d, DEADLINES).replace('| Item ZC | - | - | W1 | ZC1 | - |', `| Item ZC | - | - | W1 | ${rows} | - |`))
-    branchWith(work, 'plot-c', setRows('ZC1, ZC2'))
-    branchWith(work, 'plot-d', setRows('ZC1, ZC3'))
-    setRows('ZC1, ZC2')(work)
-    git(work, 'commit', '-q', '-am', 'plot C merged')
-    git(work, 'push', '-q', 'origin', 'main')
-    const { merged, rest } = mergeMain('plot-d', work)
-    assert.equal(merged, false)
-    assert.deepEqual(rest, [DEADLINES])
-    git(work, 'merge', '--abort')
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
   }
@@ -381,7 +278,6 @@ test('update runs main\'s drivers and scripts by absolute path: the PR worktree\
   const poison = `import fs from 'node:fs'\nfs.writeFileSync(${JSON.stringify(sentinel)}, 'ran')\nprocess.exit(1)\n`
   const { dir, work } = needsClash('a move', 'a move', (d) => {
     write(d, 'scripts/lessons-merge.mjs', poison)
-    write(d, 'scripts/deadlines.mjs', poison)
   })
   try {
     const mainRoot = path.join(dir, 'main-checkout')
@@ -409,7 +305,6 @@ test('the update CLI mode uses the invoking checkout\'s drivers, never the poiso
   const poison = `import fs from 'node:fs'\nfs.writeFileSync(${JSON.stringify(sentinel)}, 'ran')\nprocess.exit(1)\n`
   const { dir, work } = needsClash('a move', 'a move', (d) => {
     write(d, 'scripts/lessons-merge.mjs', poison)
-    write(d, 'scripts/deadlines.mjs', poison)
   })
   try {
     // `work` is main's checkout (on main, never switched); the CLI is its own copy of the script.

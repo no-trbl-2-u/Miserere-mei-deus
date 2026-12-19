@@ -325,7 +325,7 @@ jobs:
       group: pr-merge-${{ needs.review-wanted.outputs.pr }}
       cancel-in-progress: false
     env:
-      # GH_PAT, so the merge's push to main fires pr-resolve, deadlines and
+      # GH_PAT, so the merge's push to main fires pr-resolve and
       # the other push workflows; github.token would not. The decision reads
       # the head's own verify-gate check run; the ruleset is the second lock.
       GH_TOKEN: ${{ secrets.GH_PAT || github.token }}

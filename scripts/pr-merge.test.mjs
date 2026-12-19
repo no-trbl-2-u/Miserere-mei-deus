@@ -25,7 +25,7 @@ import { parsePending, pendingFiles } from './plan/pending.mjs'
 import { followUps, followUpsRow, addCandidate, retireSpec, specTitle } from './plan/retire-local.mjs'
 import { holdReason, listedChunks, nextChunkNumber } from './plan/settle.mjs'
 import { settledView } from './plan/settled.mjs'
-import { readPlanSources } from './check-deadlines.mjs'
+import { readPlanSources } from './plan-sources.mjs'
 import { runCheck } from './plan-check.mjs'
 import { lintQueue } from './check-plan-queues.mjs'
 
@@ -290,7 +290,7 @@ test('treeVerdict: green goes on, red updates once, red after an update or a fai
   const failed = treeVerdict({ red: RED, updateFailed: true })
   assert.equal(failed.action, 'hold')
   assert.match(failed.reason, /conflicted or changed nothing/)
-  assert.match(treeVerdict({ red: [{ name: 'check-deadlines' }, { name: 'check-plan-queues' }], updated: true }).reason, /check-deadlines, check-plan-queues/)
+  assert.match(treeVerdict({ red: [{ name: 'check-lessons' }, { name: 'check-plan-queues' }], updated: true }).reason, /check-lessons, check-plan-queues/)
 })
 
 test('treeUpdated: one update per head, from a trusted account only', () => {
@@ -691,10 +691,10 @@ test('a close that leaves open acceptance and no chunk is held too, and asks for
   }
 })
 
-// While a file waits, every other PR's root `npm test` reads the plan through plan-check and check-deadlines.
+// While a file waits, every other PR's root `npm test` reads the plan through plan-check.
 const lintsOf = (root) => {
   const sources = readPlanSources(root)
-  return [...runCheck({ repoAbs: root }).failures, ...sources.specs.filter((s) => !listedChunks(s.md).length).map((s) => `${s.file}: empty in the deadline view`)]
+  return [...runCheck({ repoAbs: root }).failures, ...sources.specs.filter((s) => !listedChunks(s.md).length).map((s) => `${s.file}: empty in the spec view`)]
 }
 const EDIT_EMPTIES = ['---', 'date: 2026-11-01', '---', '## Edit plan/08-maps.md', '~~~ old', '- [ ] **08.1** Map · S · closes A1 · needs — · alias: XY2a', '~~~', '~~~ new', '~~~', ''].join('\n')
 
@@ -782,7 +782,7 @@ test('a last close with absorb: retires its spec: file, row and lane line gone, 
     assert.match(row, /^### \[ \] \[owner\] Follow-ups carried from spec 08 when it retired: Maps\n- proposed: 2026-11-01/)
     assert.match(row, /#### Follow-ups\n\n- \*\*A map legend\*\*, if T wants one\.\n\n##### Later\n\n- The labyrinth, someday\.\n\n$/, 'the section verbatim, its headings moved under the row')
     assert.deepEqual(lintQueue(candidates, 'candidates').findings, [])
-    assert.deepEqual(lintsOf(work), [], 'plan-check and the deadline view stay green')
+    assert.deepEqual(lintsOf(work), [], 'plan-check and the spec view stay green')
   } finally {
     fs.rmSync(dir, { recursive: true, force: true })
   }
@@ -924,7 +924,7 @@ test('the settled view retires a spec an absorbing close\'s Edit empties, so pla
     assert.equal(view.read('plan/08-maps.md'), null, 'the spec is retired in the view')
     assert.doesNotMatch(view.read('plan/README.md'), /08-maps\.md|\*\*08\.1\*\*/, 'its row and lane line are gone')
     assert.match(view.read('plan/ARCHIVE.md'), /^- 2026-11-01 · 08 · spec complete: Maps · none · deleted in \(this commit\)$/m)
-    assert.deepEqual(lintsOf(work), [], 'plan-check and the deadline view stay green')
+    assert.deepEqual(lintsOf(work), [], 'plan-check and the spec view stay green')
     // Without absorb: the same close is held, and the view keeps the spec as it stands.
     fs.writeFileSync(path.join(work, 'plan/pending/08.1.md'), absorbing('08.1', 'none', EDIT_EMPTIES_ALL).replace('absorb: none\n', ''))
     const held = settledView(work)

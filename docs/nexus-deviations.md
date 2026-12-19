@@ -225,6 +225,14 @@ Where each KEEP and MERGE row above lives since the cut-over (phase NX1d,
 one a three-way merge should keep. "Deferred" names the NX1 phase that
 finishes the row.
 
+**Deadlines retired (T, 2026-12-19).** Every deadline row below is
+historical: `plan/deadlines.md`, `LIVE_DEADLINES.md`, `deadlines.yml`,
+`deadlines.mjs`, `deadlines-lib.mjs`, `check-deadlines.mjs`, the
+deadlines merge driver (and `build-plan-merge.mjs`, its core), the
+session-start reminder, the close-time Status rewrite and the plot and
+messy reconcile steps are gone. The alias readers `pr-settle.mjs` needs
+live in `scripts/plan-sources.mjs`.
+
 | Map row | Verdict | Lives now | State |
 |---|---|---|---|
 | march: landing split by path | MERGE | `skills/next/land.md` marked local block (`<!-- miserere:local -->`, a sync keeps it) pointing at `skills/march.lanes.md` notes "Landing a change"; `scripts/loop-land.mjs` (branch `loop/next-<id>`, labels); `scripts/pr-settle.mjs` (the merge job settles `plan/pending/` on main, called from `pr-resolve.mjs scan` and `pr-merge.mjs settle`); `plan/bearings.md` `Landing: pr` | adapted in NX1e: v2's contributor path plus our labels and settle-on-merge; the path split ended (D119) |

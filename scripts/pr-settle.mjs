@@ -12,9 +12,9 @@
 //      squash's `(#N)`);
 //   2. runs the kit's settle (`scripts/plan/settle.mjs --no-commit`, as the owner) unchanged;
 //   3. rewrites each ARCHIVE.md line settle wrote into Miserere's shape:
-//      `- <date> · <chunk> (alias: <X>) · <says> · <range> (#<PR>)`, so the deadline tools
-//      still resolve the alias once the chunk's line has left its spec;
-//   4. runs the plan lints (plan-check, check-deadlines) before and after, and refuses a
+//      `- <date> · <chunk> (alias: <X>) · <says> · <range> (#<PR>)`, so the alias still
+//      resolves once the chunk's line has left its spec;
+//   4. runs the plan lint (plan-check) before and after, and refuses a
 //      settle that adds a failure;
 //   5. commits with settle's message and pushes HEAD to main, never forced; a rejected push
 //      fetches and starts again, three times at most.
@@ -38,8 +38,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { checkDeadlines, readPlanSources } from './check-deadlines.mjs'
-import { parseSpecChunks, SPEC_FILE } from './deadlines-lib.mjs'
+import { parseSpecChunks, SPEC_FILE } from './plan-sources.mjs'
 import { runCheck } from './plan-check.mjs'
 import { CLOSE_ID, parsePending, pendingFiles } from './plan/pending.mjs'
 import { main as settle } from './plan/settle.mjs'
@@ -131,11 +130,6 @@ export function planLints(root) {
     failures.push(...runCheck({ repoAbs: root }).failures.map((f) => `plan-check: ${f}`))
   } catch (err) {
     failures.push(`plan-check: ${String(err?.message ?? err).split('\n')[0]}`)
-  }
-  try {
-    failures.push(...checkDeadlines(fs.readFileSync(path.join(root, 'plan/deadlines.md'), 'utf8'), readPlanSources(root)).map((f) => `check-deadlines: ${f}`))
-  } catch (err) {
-    failures.push(`check-deadlines: ${String(err?.message ?? err).split('\n')[0]}`)
   }
   return failures
 }
