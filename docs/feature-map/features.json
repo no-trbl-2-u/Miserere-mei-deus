@@ -602,7 +602,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/__tests__/chapter-complete.screen.test.tsx, axiomancer-mobile/components/__tests__/TravelGate.test.tsx, axiomancer-mobile/state/presenters/__tests__/chapter-complete.engine.test.ts"
+        "source": "axiomancer-mobile/app/__tests__/chapter-complete.screen.test.tsx, axiomancer-mobile/components/__tests__/TravelGate.test.tsx, axiomancer-mobile/state/presenters/__tests__/chapter-complete.engine.test.ts, ..."
       },
       "needsPitch": {
         "value": true,
