@@ -39,8 +39,6 @@
 
 ## Acceptance
 
-- **A1** A mechanics e2e plays one seeded Breakwater run from a new game to the Charcoal Wood using only the engine's public actions, and asserts the boss victory, the bridge closed before the step-4 turn-in and open after, and the travel at `bw-b2` reaching the Charcoal Wood.
-- **A2** The chapter summary built from that run reports the run's real level, 4/4 quest steps and the fights won, checked in the mobile presenter test from the e2e's final state; the boss's victory panel renders from a real boss win in a mobile test.
 - **A3** Two identical items in a cache outcome render as one chip with `×2`; a single item renders as today.
 - **A4** The hazard stakes card and the board header show the same place name for every Breakwater hazard node; the puzzle title is still shown on the board.
 - **A5** No tooltip line says "hp"; each says VITAE.
@@ -53,16 +51,12 @@
 
 ## Chunks
 
-Measure: 7 open · 0 closed · next A8
+Measure: 5 open · 2 closed · next A8
 
-- [ ] **213.1** Chapter 1 proven end to end: new game, boss, bridge, Chapter Complete · M · closes A1, A2 · needs — · alias: RX1a
-  - New e2e under `axiomancer-mechanics/src/World/e2e/` (beside `act1-walk`), seeded; a mobile presenter test for `selectChapterCompleteSummary` and the victory panel. A fault the test finds is fixed here, with the fix named in the PR.
-  - Touches `src/World/**`: run `npm run verify -w axiomancer-mobile` too (AGENTS.md cross-package checklist).
-  - Measure: the e2e passes on `main`'s engine with no `/dev` path; today no test walks the whole chapter to its summary.
 - [ ] **213.2** Three screen fixes: cache chips, hazard header, VITAE in tooltips · S · closes A3, A4, A5 · needs — · alias: RX1b
   - `state/presenters/cache.copy.ts` and its caller; the hazard board presenter that reads `hazard.content.ts`'s `title`; `state/presenters/tooltip.engine.ts`. Each with a presenter test; `node scripts/check-lexicon.mjs` passes.
   - Measure: the three tests pass; a phone-width screenshot of the cache outcome and the `bw-h4` board is in the PR.
-- [ ] **213.3** One version: 1.9.8 everywhere, tagged and released · S · closes A6, A7 · needs 213.1, 213.2 · alias: RX1c
+- [ ] **213.3** One version: 1.9.8 everywhere, tagged and released · S · closes A6, A7 · needs 213.2 · alias: RX1c
   - The four `package.json` files, `axiomancer-mobile/app.json`, `package-lock.json` (`npm install --package-lock-only`), and a version-agreement test in the mobile `verify`.
   - After the merge: `git tag -a v1.9.8` on the merge commit, push the tag, and `gh api repos/{owner}/{repo}/releases` with a title and body in the style of `v0.8.0`; close the six issues with the generated footer.
   - Measure: `git describe --tags` on `main` says `v1.9.8`; today the newest tag is `v0.8.0` and the app says 1.0.0.

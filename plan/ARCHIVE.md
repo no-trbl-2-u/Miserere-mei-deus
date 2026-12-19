@@ -930,3 +930,4 @@
 - 2026-12-18 · 99.34 · A test guards parallel-last-close · 645b4a35..645b4a35 (#2042)
 - 2026-12-18 · 208.3 (alias: RC2c) · Retro report lists NEEDS_T lines; oversight files them with T · e2fab023..e2fab023 (#2037)
 - 2026-12-18 · 208 · spec complete: The review fixer's Retro route works, the report counts what the gate counts, and a trap a fix round could not file is read back · pinned by scripts/retro-text.test.mjs, scripts/plan/retro-report.test.mjs and scripts/loop-pr.test.mjs · deleted in (this commit)
+- 2026-12-19 · 213.1 (alias: RX1a) · A seeded run plays Breakwater from new game to Charcoal Wood · 704c8d3e..704c8d3e (#2062)
