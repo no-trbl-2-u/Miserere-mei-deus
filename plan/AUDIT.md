@@ -290,7 +290,7 @@
 - detail: MED from the `pass` verdict on #1990 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1990#issuecomment-7822353888). `scripts/check-node-modules.test.mjs:8`: [tests] The CLI entry branch (guard, stderr, exit 1) is never run, so a guard that never matched would still pass every test.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [user-issue #2006] [MED] pr-resolve: pending file `plan/pending/209.4.md` will not settle on main
+### [x] [user-issue #2006] [MED] pr-resolve: pending file `plan/pending/209.4.md` will not settle on main — closed 2026-12-19, not reproduced: e0bcb788f settled 209.4 and spec 209 is retired
 - category: external-issue
 - impact: 6
 - ease: 8
