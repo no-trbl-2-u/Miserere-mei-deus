@@ -90,7 +90,14 @@ describe('/cache outcomes show what was rolled and MOVE ON pays it', () => {
         expect(screen.getByText('TAKE THE GOODS')).toBeTruthy();
         const outcome = store.getState().cache!.session!.outcome!;
         expect(outcome.items.length).toBeGreaterThan(0);
-        expect(screen.getAllByTestId(/^cache-good-/)).toHaveLength(outcome.items.length);
+        // Identical items fold into one row with a count; each distinct item keeps its own row.
+        const counts = new Map<string, number>();
+        for (const item of outcome.items) counts.set(item.id, (counts.get(item.id) ?? 0) + 1);
+        expect(screen.getAllByTestId(/^cache-good-/)).toHaveLength(counts.size);
+        for (const item of outcome.items) {
+            const n = counts.get(item.id)!;
+            expect(screen.getByText(`+ ${item.name.toUpperCase()}${n > 1 ? ` \u00d7${n}` : ''}`)).toBeTruthy();
+        }
         expect(screen.getByText(`+${CURRENCY} SHILLINGS`)).toBeTruthy();
         expect(screen.getByTestId('cache-purse').props.children).toBe(`${purse + CURRENCY} shillings`);
         expect(screen.queryByTestId('cache-outcome-card')).toBeNull();

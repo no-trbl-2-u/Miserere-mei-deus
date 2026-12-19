@@ -26,8 +26,10 @@ export function cachePurseLine(shillings: number): string {
     return `${shillings} shillings`;
 }
 
-export function cacheOutcomeItemChip(itemName: string): string {
-    return `+ ${itemName.toUpperCase()}`;
+/** `+ NAME`, or `+ NAME ×2` when `count` identical items were taken. */
+export function cacheOutcomeItemChip(itemName: string, count = 1): string {
+    const chip = `+ ${itemName.toUpperCase()}`;
+    return count > 1 ? `${chip} \u00d7${count}` : chip;
 }
 
 export function cacheOutcomeCurrencyChip(currency: number): string {

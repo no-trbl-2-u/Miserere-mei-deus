@@ -96,7 +96,7 @@ function GoodRow({ good }: { good: CacheGoodVM }) {
                 <ItemGlyph category={good.category} sub={good.sub} itemId={good.itemId} size={GOOD_ICON} />
             </View>
             <View style={styles.goodText}>
-                <Text style={styles.goodName}>{cacheOutcomeItemChip(good.name)}</Text>
+                <Text style={styles.goodName}>{cacheOutcomeItemChip(good.name, good.count)}</Text>
                 {good.line !== null && <Text style={styles.goodLine}>{good.line}</Text>}
             </View>
         </View>

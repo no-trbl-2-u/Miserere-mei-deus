@@ -246,7 +246,9 @@ function puzzleRouteChoices(layout: HazardPuzzleLayout): HazardRouteChoiceVM[] {
  *
  * Inputs: `layout`; `session`, the puzzle round (a preview session before
  * the route is picked); `phase`, `route-select` for the route pick, else
- * `playing` while the round runs (a resolved session reads `outcome`).
+ * `playing` while the round runs (a resolved session reads `outcome`);
+ * `place`, the node's place, which becomes the header's title with the
+ * puzzle's own title as the subtitle (the same name the stakes card shows).
  * Outputs: a `HazardViewModel` with no resolve flash, outcome or rewards;
  * the puzzle's own outcome panel shows the result.
  */
@@ -254,6 +256,7 @@ export function selectHazardPuzzleViewModel(
     layout: HazardPuzzleLayout,
     session: HazardPuzzleSession,
     phase: 'route-select' | 'playing' = 'playing',
+    place: string | null = null,
 ): HazardViewModel {
     const board = session.board;
     const def = getHazardDef(layout.hazardId);
@@ -267,7 +270,8 @@ export function selectHazardPuzzleViewModel(
     return {
         active: true,
         phase: routeSelect ? 'route-select' : playing ? 'playing' : 'outcome',
-        title: layout.title,
+        title: place ?? layout.title,
+        subtitle: place ? layout.title : null,
         scenario: def.scenario,
         boardHeadline: def.boardHeadline,
         boardNote: isRisk ? def.riskBoardNote : def.safeBoardNote,

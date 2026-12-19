@@ -144,6 +144,8 @@ export interface HazardViewModel {
     active: boolean;
     phase: HazardPhase;
     title: string;
+    /** A smaller line under the title (the puzzle's own title at a node, where the title is the place); absent otherwise. */
+    subtitle?: string | null;
     scenario: string;
     boardHeadline: string;
     boardNote: string;

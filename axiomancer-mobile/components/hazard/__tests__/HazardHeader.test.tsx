@@ -62,6 +62,13 @@ describe('HazardHeader', () => {
         expect(getByText('— Cast your dice')).toBeTruthy();
     });
 
+    it('draws the subtitle under the title when the vm has one', () => {
+        const { getByTestId, queryByTestId, rerender } = render(<HazardHeader vm={{ ...vm, title: 'The wreck', subtitle: 'CRACKED CLIFF PATH' } as HazardViewModel} />);
+        expect(getByTestId('hazard-header-subtitle')).toBeTruthy();
+        rerender(<HazardHeader vm={vm} />);
+        expect(queryByTestId('hazard-header-subtitle')).toBeNull();
+    });
+
     it('draws one ledger mark per round result', () => {
         const { getByTestId } = render(<HazardHeader vm={vm} />);
         expect(getByTestId('hazard-ledger').children).toHaveLength(2);

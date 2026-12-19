@@ -71,8 +71,8 @@ const STAT_CONTENT: Record<string, TooltipContent> = {
     },
     BODY: {
         title: 'BODY',
-        body: 'the weight you carry in the world. governs hp, physical attack, defense, and the keywords that scale by body.',
-        footnote: '+1 hp per body point',
+        body: 'the weight you carry in the world. governs vitae, physical attack, defense, and the keywords that scale by body.',
+        footnote: '+1 vitae per body point',
         accent: 'body',
     },
     MIND: {
@@ -183,7 +183,7 @@ const MAP_NODE_CONTENT: Record<string, TooltipContent> = {
     },
     rest: {
         title: 'REST',
-        body: 'a place to mend. recover hp + clear short-duration effects without leaving the map.',
+        body: 'a place to mend. recover vitae + clear short-duration effects without leaving the map.',
         footnote: 'no combat',
     },
     waypoint: {
@@ -272,7 +272,7 @@ export function formatEffectStatEffect(
 ): string {
     if (!payload) return fallback;
     if (payload.damageOverTime !== undefined) {
-        return `${sign(-payload.damageOverTime.damagePerRound)} hp / round`;
+        return `${sign(-payload.damageOverTime.damagePerRound)} vitae / round`;
     }
     if (payload.actionRestriction?.skipTurn) {
         return 'skip turn';

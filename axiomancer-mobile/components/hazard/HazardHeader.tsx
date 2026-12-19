@@ -24,6 +24,7 @@ export function HazardHeader({ vm }: { vm: HazardViewModel }) {
             <View style={styles.header}>
                 <View>
                     <Text style={styles.headerTitle}>{vm.title}</Text>
+                    {vm.subtitle ? <Text style={styles.headerSubtitle} testID="hazard-header-subtitle">{vm.subtitle}</Text> : null}
                     <View style={{ flexDirection: 'row', alignItems: 'center', gap: 6, marginTop: 3 }}>
                         <Text style={[styles.routeBadge, { backgroundColor: routeBadgeColor }]}>{vm.routeLabel}</Text>
                         <Text style={styles.roundLabel}>{vm.roundLabel}</Text>
@@ -58,6 +59,7 @@ const useStyles = makeStyles((AXM) => ({
         borderBottomColor: AXM.ash,
     },
     headerTitle: { fontFamily: TYPE_ROLES.sectionHead.fontFamily, fontSize: 16, lineHeight: 17, color: AXM.parchment},
+    headerSubtitle: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, marginTop: 2 },
     routeBadge: { fontFamily: TYPE_ROLES.chip.fontFamily, fontSize: 11, color: AXM.bg, paddingHorizontal: 5, paddingVertical: 1, overflow: 'hidden' },
     roundLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
     scene: { height: 64, overflow: 'hidden', borderBottomWidth: 1, borderBottomColor: AXM.ash, backgroundColor: HZ.stone, alignItems: 'center', justifyContent: 'center' },

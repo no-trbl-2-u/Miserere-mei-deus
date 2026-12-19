@@ -64,6 +64,12 @@ function failText(name: string, penaltyVitae: number | undefined): string | null
 }
 
 /** The node under the player and the roads it holds (the `opens` line). */
+/** The place name of the node the player stands on, the name both the stakes card and the board header wear; null off the map. */
+export function selectCurrentNodePlace(state: Pick<AppStoreState, 'world'>): string | null {
+    const nodeId = state.world?.currentMap?.currentNode as string | undefined;
+    return nodeId ? nodePlace(nodeId) ?? null : null;
+}
+
 function nodeAndOpens(state: Pick<AppStoreState, 'world'>): { nodeId: string | null; opens: string[] } {
     const map = state.world?.currentMap;
     const nodeId: string | null = map ? (map.currentNode as string) : null;

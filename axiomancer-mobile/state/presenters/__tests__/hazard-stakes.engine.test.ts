@@ -1,7 +1,8 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { createMapState, getMapDefinition } from '@mechanics';
-import { HAZARD_STAKES_CTA, selectHazardStakes } from '../hazard-stakes.engine';
+import { createHazardPuzzleSession, createMapState, getHazardPuzzleLayout, getMapDefinition } from '@mechanics';
+import { selectHazardPuzzleViewModel } from '../hazard-puzzle.engine';
+import { HAZARD_STAKES_CTA, selectCurrentNodePlace, selectHazardStakes } from '../hazard-stakes.engine';
 import { hazardPuzzleStakesGoalLine } from '../hazard-puzzle.copy';
 
 function stateAt(nodeId: string, hazardId = 'cracked-cliff') {
@@ -24,6 +25,23 @@ describe('the hazard stakes card', () => {
         expect(line(vm!, 'opens')).toEqual({ key: 'opens', label: 'Opens', values: ['the road to Moored ship'] });
         expect(vm!.cta).toBe(HAZARD_STAKES_CTA);
         expect(vm!.cta).toBe('Face it');
+    });
+
+    it('the board header wears the same place as the stakes card, with the puzzle title under it', () => {
+        const state = stateAt('bw-h4');
+        const place = selectCurrentNodePlace(state);
+        expect(place).toBe(selectHazardStakes(state)!.place);
+        const layout = getHazardPuzzleLayout('demo-undercroft-hard');
+        const vm = selectHazardPuzzleViewModel(layout, createHazardPuzzleSession(layout, 'safe'), 'playing', place);
+        expect(vm.title).toBe('The wreck');
+        expect(vm.subtitle).toBe(layout.title);
+    });
+
+    it('with no node place the board keeps the puzzle title and no subtitle', () => {
+        const layout = getHazardPuzzleLayout('demo-undercroft-hard');
+        const vm = selectHazardPuzzleViewModel(layout, createHazardPuzzleSession(layout, 'safe'));
+        expect(vm.title).toBe(layout.title);
+        expect(vm.subtitle).toBeNull();
     });
 
     it('the old three-round board draws no how-it-plays block', () => {
