@@ -45,6 +45,20 @@
 
 ## Pending
 
+### [ ] [process] `131-sb1-set-bonuses.md:90`: Open chunk's verify gate still runs `node scripts/check-deadlines.mjs`, which this PR deletes… (PR #2056 review, 2026-12-19)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2056 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2056#issuecomment-7870990578). `plan/131-sb1-set-bonuses.md:90`: [control] Open chunk's verify gate still runs `node scripts/check-deadlines.mjs`, which this PR deletes (MODULE_NOT_FOUND for the builder).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `119-bv1-ballot-verdicts.md:96`: Chunk 119.3's verify gate still lists the deleted `node scripts/check-deadlines.mjs`. (PR #2056 review, 2026-12-19)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2056 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2056#issuecomment-7870990578). `plan/119-bv1-ballot-verdicts.md:96`: [control] Chunk 119.3's verify gate still lists the deleted `node scripts/check-deadlines.mjs`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `131-sb1-set-bonuses.md:90`: Open chunk's verify gate still runs `node scripts/check-deadlines.mjs`, which PR #2056 deleted… (PR #2056 review, 2026-12-19)
 - category: finding
 - impact: 5
