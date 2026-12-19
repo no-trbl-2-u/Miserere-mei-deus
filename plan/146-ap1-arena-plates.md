@@ -7,7 +7,7 @@
 ### Sources
 
 - The Nov 7 deadline Items "Pick the title plate and the four arena backgrounds" and "Plot the arena-background swap"
-  (`plan/deadlines.md`), worked early in a channel thread with T, 2026-11-03 to 2026-11-04, attended. The candidates are
+  (the retired deadline plan), worked early in a channel thread with T, 2026-11-03 to 2026-11-04, attended. The candidates are
   T's Art Sourcing Dossier (an artifact page, graded through the plate pipeline's own recipe); the picks page that laid
   them out is a claude.ai artifact, not in the repo.
 - T's words, in that thread:

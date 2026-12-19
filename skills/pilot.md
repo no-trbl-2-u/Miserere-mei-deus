@@ -364,7 +364,7 @@ it into `.nexus/sessions/` on its first call and forwards `beat`,
    follow-up plot PR off `main` titled `plot: <N> — T's calls
    (<date>)` and comment a pointer on the merged PR.
 7. **One `plot` PR merges at a time.** Two open at once conflict on
-   `plan/README.md` and `plan/deadlines.md`; `pr-resolve` settles it
+   `plan/README.md`; `pr-resolve` settles it
    after the next push to `main`. Wait for it before the next merge.
 8. **Durable footguns go through the workers' own retro** into
    `identity/footguns.md` (a pending file's lines, D212); each worker's close carries `retro:` (`clean`

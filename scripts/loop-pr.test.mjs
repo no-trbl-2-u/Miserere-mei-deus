@@ -1265,7 +1265,7 @@ test("plot.md carries the Answering T's calls procedure, and merge means agreeme
   assert.ok(from > 0 && to > from + 200, 'section 7.4 exists before section 7.5')
   const ans = plot.slice(from, to)
   for (const re of [/Parse the answers/, /`Confirmed by T \(<YYYY-MM-DD>\): <answer/, /Regenerate the PR body/,
-    /check-deadlines|deadline lint/, /never force/, /reply on\s+the PR/, /rewrite the spec to match/]) {
+    /never force/, /reply on\s+the PR/, /rewrite the spec to match/]) {
     assert.match(ans, re)
   }
   assert.match(plot, /a call\s+still unanswered at merge is its default,\s+accepted/)

@@ -158,29 +158,17 @@ kit's steps above disagree, this section wins for Miserere.
   questions" list; with T present, ask up to 4 with `AskUserQuestion`
   (recommendation first, `docs/asking-well.md`) and record the answers
   there.
-- **Reconcile the deadline plan** (phase DL1c), in the same commit as
-  the candidates. A dump adds no chunks, so it owes no `## Items` row; the `/plot`
-  that promotes a candidate reconciles the queue (`skills/plot.md` §7). But a theme that
-  **supersedes, re-scopes or completes** an open Item in `plan/deadlines.md` edits
-  that Item itself (its name, hours, milestone or rows; `needs plot` when the work
-  is only a candidate), or a `T` Item T says is done is ticked `[x]`.
-  Every Item is a T act (phase DL2b): loop work the Item needs goes in
-  its `Waits on` cell, never into an Item's `Rows`. No lint sees an
-  Item whose premise is gone while its rows still exist; this step is
-  the only guard. Add one `## Change log` line at the top of that
-  section naming the edit and why, then run
-  `node scripts/check-deadlines.mjs`; it must be clean.
-- **It lands by PR** (D119): the part plan(s), `plan/CANDIDATES.md` and,
-  when edited, `plan/deadlines.md`, staged explicitly (never
+- **It lands by PR** (D119): the part plan(s) and `plan/CANDIDATES.md`,
+  staged explicitly (never
   `plan/messy/`), on `loop/messy-<slug>` as a PR labelled `plot` that T
   merges. A dump adds no roadmap row or chunk, so the PR edits those
   files directly (a part plan is a new file, `CANDIDATES.md` merges by
-  union and `plan/deadlines.md` by its driver); any edit of
+  union); any edit of
   `plan/README.md` or a spec goes through Step 4's pending file, which
   the merge job settles on main after T merges (phase NX1e):
 
   ```bash
-  git add plan/<topic>.md plan/CANDIDATES.md plan/deadlines.md
+  git add plan/<topic>.md plan/CANDIDATES.md
   git commit -m "plan(<topic>): messy <slug> — <K> themes, <M> candidates"
   git push -u origin "loop/messy-<slug>"
   ```

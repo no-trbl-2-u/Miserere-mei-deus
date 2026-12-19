@@ -14,7 +14,7 @@ export function missing(root) {
     return existsSync(join(root, 'node_modules', 'typescript')) ? null : join(root, 'node_modules', 'typescript')
 }
 
-export const MESSAGE = 'check-node-modules: no node_modules (an isolated worktree has none; footgun worktree-no-node-modules). Run `npm ci`, or on a plan-only diff run the plan legs alone (plan-check, check-deadlines, check-plan-queues, check-prose, and `node --test scripts/check-utf8.test.mjs`).'
+export const MESSAGE = 'check-node-modules: no node_modules (an isolated worktree has none; footgun worktree-no-node-modules). Run `npm ci`, or on a plan-only diff run the plan legs alone (plan-check, check-plan-queues, check-prose, and `node --test scripts/check-utf8.test.mjs`).'
 
 export function isEntry(argv1, metaUrl) {
     if (!argv1) return false

@@ -208,7 +208,6 @@ export function countAutoMerges(merged, now) {
 export const TREE_LINTS = Object.freeze([
   { name: 'check-lessons', script: 'check-lessons.mjs' },
   { name: 'check-plan-queues', script: 'check-plan-queues.mjs' },
-  { name: 'check-deadlines', script: 'check-deadlines.mjs' },
 ])
 
 /**
@@ -218,7 +217,7 @@ export const TREE_LINTS = Object.freeze([
  * @returns {{ action: 'go' | 'update' | 'hold', reason: string }} go on to the merge; update the branch and request no merge; or hold, naming the lint.
  */
 export function treeVerdict({ red = [], updated = false, updateFailed = false }) {
-  if (red.length === 0) return { action: 'go', reason: 'merged tree is green under check-lessons, check-plan-queues and check-deadlines' }
+  if (red.length === 0) return { action: 'go', reason: 'merged tree is green under check-lessons and check-plan-queues' }
   const names = red.map((r) => r.name).join(', ')
   const detail = red[0].detail ? `: ${red[0].detail}` : ''
   if (updateFailed) return { action: 'hold', reason: `merged tree is red under ${names}${detail}; updating the branch from main conflicted or changed nothing` }
