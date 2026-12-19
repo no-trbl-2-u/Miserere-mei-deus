@@ -69,7 +69,7 @@ export const SYNC_TITLE = /^plan: sync to nexus\b/i
 export const PIPELINE_PATHS = Object.freeze([
   '.github/workflows/pr-review.yml', '.github/workflows/_claude-skill.yml', '.github/workflows/pr-autofix.yml', '.github/workflows/pr-resolve.yml',
   'scripts/pr-merge.mjs', 'scripts/pr-review.mjs', 'scripts/pr-partition.mjs', 'scripts/pr-risk.mjs', 'scripts/pr-gate.mjs', 'scripts/pr-acceptance.mjs', 'scripts/pr-retro.mjs', 'scripts/plan/retro-local.mjs', 'scripts/pr-resolve.mjs',
-  'scripts/pr-policy.mjs', 'scripts/pr-settle.mjs', 'scripts/pr-files.mjs', 'scripts/pr-autofix-gate.mjs',
+  'scripts/pr-policy.mjs', 'scripts/pr-settle.mjs', 'scripts/pr-files.mjs', 'scripts/pr-autofix-gate.mjs', 'scripts/pr-unstick.mjs',
   // writes main from pr-resolve's scan, like the settle
   'scripts/pr-file-meds.mjs',
   // pr-file-meds imports and trusts both: its lint and its verdict regex decide what it writes to main

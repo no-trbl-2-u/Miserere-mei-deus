@@ -6,8 +6,11 @@ name: pr-autofix
 # this runs with), a Haiku run of `/fix-ci <run-id> --branch <head>` fixes
 # the root cause on the PR's branch (skills/fix-ci.md §3.5). Each attempt
 # is recorded as a PR comment carrying the marker below; after two the PR
-# is labelled `loop:pr-stuck` and left for T, and `/march` lists it every
-# tick. The loop never merges, closes or force-pushes a PR (D86).
+# is labelled `loop:pr-stuck` and `/march` lists it every tick. The label
+# clears itself: when a verify-* or pr-review run completes green on a stuck
+# PR's current head and every check on that head is green, the `unstick` job
+# removes it, comments, and dispatches pr-review so the merge job decides
+# again. The loop never merges, closes or force-pushes a PR (D86).
 #
 # Cost: GitHub-hosted runners are free for this public repo. The paid part
 # is Claude usage: one Haiku run per red check, at most two per PR.
@@ -18,9 +21,12 @@ name: pr-autofix
 # `Fail-on-parent for added tests`). Any other red step (the verify-* wait,
 # plan-queue lint, plan shape, acceptance proof, judge) is skipped and left
 # to its own owner or to T; a review not-pass or a merge hold is not a fix.
-# Only the `rerun` job holds `actions: write`: after a Retro fix (a body edit
+# Only the `rerun` and `unstick` jobs hold `actions: write`: after a Retro fix (a body edit
 # starts no run) it re-runs the failed gate job with the workflow's own token,
 # never the agent's.
+#
+# The `unstick` job runs `scripts/pr-unstick.mjs` from the default branch
+# (never the PR head) with the workflow's own token, not the agent's.
 #
 # `scripts/loop-pr.test.mjs` pins the label filter, the `head_branch !=
 # 'main'` guard, the same-repo guard, the two-attempt cap and the per-PR
@@ -111,7 +117,7 @@ jobs:
             gh label create loop:pr-stuck --repo "$GH_REPO" --color B60205 \
               --description "pr-autofix gave up after two runs; T decides" 2>/dev/null || true
             gh pr edit "$pr" --repo "$GH_REPO" --add-label loop:pr-stuck
-            gh pr comment "$pr" --repo "$GH_REPO" --body "pr-autofix: two runs did not turn this PR green (latest red run ${RUN_ID}). Labelled loop:pr-stuck; /march reports it each tick and nothing retries it until T removes the label."
+            gh pr comment "$pr" --repo "$GH_REPO" --body "pr-autofix: two runs did not turn this PR green (latest red run ${RUN_ID}). Labelled loop:pr-stuck; /march reports it each tick and nothing retries it. The label clears itself once the PR's head is green."
             exit 0
           fi
           n=$((attempts + 1))
@@ -174,3 +180,46 @@ jobs:
           head=$(gh api "repos/$GH_REPO/pulls/$PR" --jq .head.sha)
           if [ "$head" != "$HEAD_SHA" ]; then echo "Head moved to $head; the push started its own run."; exit 0; fi
           gh api -X POST "repos/$GH_REPO/actions/runs/$RUN_ID/rerun-failed-jobs"
+
+  # The other way out of loop:pr-stuck: a green run on the PR's current head.
+  # Decided by scripts/pr-unstick.mjs from the default branch; on `unstick` the
+  # label comes off, a marker comment names the head, and pr-review is
+  # dispatched (a label change starts no run) so the merge job decides again
+  # and reuses the head's pass by digest. The workflow's own token throughout.
+  unstick:
+    if: |
+      github.event_name == 'workflow_run' &&
+      github.event.workflow_run.conclusion == 'success' &&
+      github.event.workflow_run.event == 'pull_request' &&
+      github.event.workflow_run.head_branch != 'main' &&
+      github.event.workflow_run.head_repository.full_name == github.repository
+    runs-on: ubuntu-latest
+    permissions:
+      actions: write
+      pull-requests: write
+      issues: write
+      contents: read
+    env:
+      GH_TOKEN: ${{ github.token }}
+      GH_REPO: ${{ github.repository }}
+      RUN_ID: ${{ github.event.workflow_run.id }}
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: ${{ github.event.repository.default_branch }}
+          sparse-checkout: scripts
+      - name: Take the stuck label off a green head
+        shell: bash
+        run: |
+          set -euo pipefail
+          verdict=$(node scripts/pr-unstick.mjs --run "$RUN_ID" --repo "$GH_REPO")
+          echo "$verdict"
+          case "$verdict" in
+            "unstick "*) ;;
+            *) exit 0 ;;
+          esac
+          read -r _ pr sha <<< "$verdict"
+          gh pr edit "$pr" --repo "$GH_REPO" --remove-label loop:pr-stuck
+          gh pr comment "$pr" --repo "$GH_REPO" --body "<!-- pr-autofix:unstuck ${sha} -->
+          pr-autofix: head ${sha} is green on every check (run ${RUN_ID}), so loop:pr-stuck is off. Dispatching pr-review so the merge job decides again."
+          gh workflow run pr-review.yml --repo "$GH_REPO" --ref "${{ github.event.repository.default_branch }}" -f pr="$pr"

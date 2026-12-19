@@ -104,6 +104,35 @@ test('pr-autofix also fires on a failed pr-review run, gated on the verify-gate 
   assert.equal(decide({ workflow: 'verify-mobile', jobs: [] }).fix, true)
 })
 
+test('pr-autofix unstick job: green same-repo pull_request runs, default-branch checkout, actions: write only here and on rerun', () => {
+  const u = job(autofix, 'unstick')
+  assert.ok(u, 'an unstick job exists')
+  assert.match(u, /workflow_run\.conclusion == 'success'/)
+  assert.match(u, /workflow_run\.event == 'pull_request'/)
+  assert.match(u, /workflow_run\.head_branch != 'main'/)
+  assert.match(u, /workflow_run\.head_repository\.full_name == github\.repository/)
+  assert.match(u, /ref: \$\{\{ github\.event\.repository\.default_branch \}\}/, 'the script is the default branch\'s')
+  assert.match(u, /sparse-checkout: scripts/)
+  assert.match(u, /node scripts\/pr-unstick\.mjs --run "\$RUN_ID"/)
+  assert.match(u, /--remove-label loop:pr-stuck/)
+  assert.match(u, /pr-autofix:unstuck/)
+  assert.match(u, /gh workflow run pr-review\.yml/)
+  assert.match(u, /-f pr="\$pr"/)
+  assert.match(u, /GH_TOKEN: \$\{\{ github\.token \}\}/, 'the workflow token, not GH_PAT')
+  assert.match(u, /^ {6}actions: write$/m)
+  const writers = ['gate', 'fix', 'rerun', 'unstick'].filter((id) => /actions: write/.test(job(autofix, id)))
+  assert.deepEqual(writers, ['rerun', 'unstick'])
+  assert.match(autofix.split(/\njobs:\n/)[0], /^ {2}actions: read$/m)
+  assert.ok(read('scripts/pr-policy.mjs').includes("'scripts/pr-unstick.mjs'"), 'the script is a pipeline path')
+})
+
+test('no file says the stuck label waits for T to remove it', () => {
+  for (const f of [`${WF}/pr-autofix.yml`, `${WF}/README.md`, 'skills/march.lanes.md']) assert.doesNotMatch(read(f), /until T removes the label/, f)
+  assert.match(autofix, /clears itself once the PR's head is green/)
+  assert.match(read(`${WF}/README.md`), /label clears itself/)
+  assert.match(read('skills/march.lanes.md'), /clears itself on a green head/)
+})
+
 test('fix-ci names the two fixable verify-gate reds and the re-run after a body edit', () => {
   const s = read('skills/fix-ci.md')
   assert.match(s, /Retro: clean/)
