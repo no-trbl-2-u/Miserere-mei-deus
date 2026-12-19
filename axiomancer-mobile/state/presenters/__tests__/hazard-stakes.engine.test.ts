@@ -1,8 +1,9 @@
 import { describe, expect, it } from '@jest/globals';
 
-import { createHazardPuzzleSession, createMapState, getHazardPuzzleLayout, getMapDefinition } from '@mechanics';
+import { createHazardPuzzleSession, createHazardSession, hazardStarterBag, createMapState, getHazardPuzzleLayout, getMapDefinition } from '@mechanics';
 import { selectHazardPuzzleViewModel } from '../hazard-puzzle.engine';
-import { HAZARD_STAKES_CTA, selectCurrentNodePlace, selectHazardStakes } from '../hazard-stakes.engine';
+import { HAZARD_STAKES_CTA, selectHazardStakes } from '../hazard-stakes.engine';
+import { selectCurrentNodePlace, selectHazardViewModel } from '../hazard.engine';
 import { hazardPuzzleStakesGoalLine } from '../hazard-puzzle.copy';
 
 function stateAt(nodeId: string, hazardId = 'cracked-cliff') {
@@ -35,6 +36,16 @@ describe('the hazard stakes card', () => {
         const vm = selectHazardPuzzleViewModel(layout, createHazardPuzzleSession(layout, 'safe'), 'playing', place);
         expect(vm.title).toBe('The wreck');
         expect(vm.subtitle).toBe(layout.title);
+    });
+
+    it('the three-round board at bw-h4 wears the place too, with CRACKED CLIFF PATH under it', () => {
+        const state = stateAt('bw-h4') as { hazard: { session: unknown }; world: unknown };
+        const session = createHazardSession(7, hazardStarterBag(), 'cracked-cliff');
+        const vm = selectHazardViewModel({ hazard: { session }, world: state.world } as never);
+        expect(vm.title).toBe(selectHazardStakes(stateAt('bw-h4'))!.place);
+        expect(vm.title).toBe('The wreck');
+        expect(vm.subtitle).toBe('CRACKED CLIFF PATH');
+        expect(selectHazardViewModel({ hazard: { session } } as never).title).toBe('CRACKED CLIFF PATH');
     });
 
     it('with no node place the board keeps the puzzle title and no subtitle', () => {

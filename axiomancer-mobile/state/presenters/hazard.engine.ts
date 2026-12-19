@@ -11,6 +11,7 @@ import {
     HAZARD_CONSEQUENCES,
     HAZARD_KEYWORDS,
     HAZARD_REWARDS,
+    nodePlace,
 } from '@mechanics';
 import { dieCanPowerCard, hazardProjectedProgress } from '@mechanics';
 import type { AppStoreState } from '@/state/store';
@@ -529,10 +530,22 @@ const EMPTY_VM: HazardViewModel = Object.freeze({
 // Selector
 // ---------------------------------------------------------------------------
 
-export function selectHazardViewModel(state: Pick<AppStoreState, 'hazard'>): HazardViewModel {
+/** The place name of the node the player stands on, the name both the stakes card and the board header wear; null off the map. */
+export function selectCurrentNodePlace(state: Pick<AppStoreState, 'world'>): string | null {
+    const nodeId = state.world?.currentMap?.currentNode as string | undefined;
+    return nodeId ? nodePlace(nodeId) ?? null : null;
+}
+
+/**
+ * The hazard board's view model. When `state.world` stands on a node with a
+ * place, the header title is that place (the stakes card's name) and the
+ * hazard's own title is the subtitle.
+ */
+export function selectHazardViewModel(state: Pick<AppStoreState, 'hazard'> & Partial<Pick<AppStoreState, 'world'>>): HazardViewModel {
     const session = state.hazard?.session ?? null;
     if (!session) return EMPTY_VM;
     const def = getHazardDef(session.hazardId);
+    const place = selectCurrentNodePlace({ world: state.world ?? null } as Pick<AppStoreState, 'world'>);
     const proj = hazardProjectedProgress(session);
     const isRisk = session.route === 'risk';
 
@@ -626,7 +639,8 @@ export function selectHazardViewModel(state: Pick<AppStoreState, 'hazard'>): Haz
     return {
         active: true,
         phase: session.phase,
-        title: def.title,
+        title: place ?? def.title,
+        subtitle: place ? def.title : null,
         scenario: def.scenario,
         boardHeadline: def.boardHeadline,
         boardNote: isRisk ? def.riskBoardNote : def.safeBoardNote,

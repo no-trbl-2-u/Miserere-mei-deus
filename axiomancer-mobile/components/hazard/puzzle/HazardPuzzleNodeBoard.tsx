@@ -42,8 +42,9 @@ import {
     selectHazardPuzzleUnlockLine,
     selectHazardPuzzleViewModel,
 } from '@/state/presenters/hazard-puzzle.engine';
+import { selectCurrentNodePlace } from '@/state/presenters/hazard.engine';
 import { HAZARD_RULES_BOARD } from '@/state/presenters/hazard-rules.copy';
-import { selectCurrentNodePlace, selectHazardPuzzleStakes } from '@/state/presenters/hazard-stakes.engine';
+import { selectHazardPuzzleStakes } from '@/state/presenters/hazard-stakes.engine';
 import { HUE } from '@/theme/axm';
 
 import { HazardPuzzleOutcomePanel } from './HazardPuzzleOutcomePanel';
