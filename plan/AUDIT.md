@@ -45,6 +45,13 @@
 
 ## Pending
 
+### [ ] [user-issue #2060] [MED] pr-resolve: pending file `plan/pending/212.1.md` will not settle on main
+- category: external-issue
+- impact: 6
+- ease: 8
+- detail: settle holds `plan/pending/212.1.md` back: closing it would leave `plan/212-ps1-stuck-label-clears.md` with no chunk. Fix: give the close an `absorb:` key (where the spec's lasting rules went: `D?<slug>` decisions in the file, a file named, or `none`) so settle retires spec 212, or absorb the spec by hand. See `plan/pending/README.md`. Same shape as #2006 (209.4), which closed once settle retired the spec; verify on `main` first.
+- next: /iterate will pick up; reference #2060 in commit body.
+
 ### [ ] [finding] `pr-unstick.mjs:81`: check-runs is read with `filter=all`, but `checksGreen` forgives only a `cancelled` run replaced by… (PR #2048 review, 2026-12-19)
 - category: finding
 - impact: 5
