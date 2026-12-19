@@ -12,7 +12,7 @@ Carried from the v1 brief `phase_UP1_card_upgrades.md` at the nexus v2 cut-over 
   about card upgrades. What they offer a player, how we can test them, will they upgrade multiple times, what am
   I not asking yet"). The pitch file was folded into this brief in full (§ Pitch record, below) and then deleted,
   at T's request.
-- `plan/deadlines.md` W3 ("Card-upgrade path", "Upgrade grant call"); W4 (the Act Boss, Phase B2).
+- The retired deadline plan, W3 ("Card-upgrade path", "Upgrade grant call"); W4 (the Act Boss, Phase B2).
 - D8 (card upgrades deferred until a grant path is decided; this brief decides it), D37 (no card generation
   outside a guided session with T: the renames in UP1a and the rare in UP1c were directed by T in this guided
   session, and no new card is created), D57 (the measured report is a measurement, not a gate), D84, D88, D93.

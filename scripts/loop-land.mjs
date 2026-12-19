@@ -216,7 +216,7 @@ export function land(o, { git, gh, claims = () => {}, log = () => {}, readBody =
   }
   git(['push', '-u', 'origin', branch])
   const number = createPr(gh, { base: o.base ?? 'main', branch, labels, title: o.title, bodyFile: o.bodyFile, body: safe(() => readBody(o.bodyFile), '') })
-  if (!number) throw new Error(`land: gh pr create printed no PR URL: ${url.trim().slice(0, 200)}`)
+  if (!number) throw new Error('land: opening the PR returned no PR number')
   log(`land: opened #${number} from ${branch} [${labels.join(', ')}]${waitsForT(labels) ? '; T merges it' : '; the review merges it'}`)
   if (o.chunk) {
     try {

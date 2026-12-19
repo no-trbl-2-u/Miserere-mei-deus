@@ -26,11 +26,6 @@
 //       as the drivers (never the branch's), for a PR whose merged tree is red. Exit 3 (nothing pushed) when the
 //       branch was already current or the merge conflicted.
 //
-// After a merge it commits (or, for `finish`, is about to commit), it re-derives
-// the Status cell of every deadline Item (`rederiveStatus`: `deadlines.mjs
-// --write`, LIVE_DEADLINES.md put back), so rows that shipped on main do not
-// leave the PR red on check-deadlines.
-//
 // Before the scan it settles main's plan/pending/ files (`settleMain`, scripts/pr-settle.mjs,
 // phase NX1e): its one write to `main`, a `plan: settle` commit, pushed and never forced. A settle
 // that will not apply names its pending files in the `settle_stuck` output (spec 209 A8).
@@ -361,7 +356,6 @@ function stage(n, file, cwd = ROOT) {
  */
 export const MERGE_DRIVERS = [
   { key: 'lessons', name: 'plan/NEEDS_T.md by slug', driver: 'node scripts/lessons-merge.mjs %O %A %B %P' },
-  { key: 'deadlines', name: 'plan/deadlines.md, insertions unioned and rows by cell', driver: 'node scripts/deadlines-merge.mjs %O %A %B %P' },
   { key: 'audit', name: 'plan/AUDIT.md by row', driver: 'node scripts/audit-merge.mjs %O %A %B %P' },
 ]
 
@@ -389,50 +383,10 @@ export function registerMergeDrivers(cwd = ROOT, scriptsRoot = null) {
 }
 
 /**
- * Re-derive the Status cell of every phase Item in plan/deadlines.md once a
- * merge has put the build plan in its final state (the merge driver runs
- * mid-merge, when the build plan may not be merged yet, so it cannot do this).
- * `deadlines.mjs --write` also rewrites LIVE_DEADLINES.md, which the daily
- * workflow owns; that file goes back to the merged tree's copy. A changed
- * plan/deadlines.md is staged.
- * @param {string} [cwd] repository directory  @param {string | null} [scriptsRoot] a checkout of main to run the script from instead of `cwd`'s own
- * @returns {boolean} true when plan/deadlines.md changed
- */
-export function rederiveStatus(cwd = ROOT, scriptsRoot = null) {
-  if (!fs.existsSync(path.join(cwd, 'plan', 'deadlines.md'))) return false
-  if (scriptsRoot) {
-    // main's deadlines.mjs on a scratch copy of the worktree's plan/: it finds its files from its own
-    // location, and the branch's copy of the script must never run.
-    const tmp = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-rederive-'))
-    try {
-      fs.cpSync(path.join(scriptsRoot, 'scripts'), path.join(tmp, 'scripts'), { recursive: true })
-      fs.cpSync(path.join(cwd, 'plan'), path.join(tmp, 'plan'), { recursive: true })
-      execFileSync(process.execPath, ['scripts/deadlines.mjs', '--write'], { cwd: tmp, stdio: 'pipe' })
-      const next = fs.readFileSync(path.join(tmp, 'plan', 'deadlines.md'), 'utf8')
-      if (next === fs.readFileSync(path.join(cwd, 'plan', 'deadlines.md'), 'utf8')) return false
-      fs.writeFileSync(path.join(cwd, 'plan', 'deadlines.md'), next)
-      git(['add', '--', 'plan/deadlines.md'], { cwd })
-      return true
-    } finally {
-      fs.rmSync(tmp, { recursive: true, force: true })
-    }
-  }
-  if (!fs.existsSync(path.join(cwd, 'scripts', 'deadlines.mjs'))) return false
-  execFileSync(process.execPath, ['scripts/deadlines.mjs', '--write'], { cwd, stdio: 'pipe' })
-  const tracked = git(['ls-files', '--', 'LIVE_DEADLINES.md'], { cwd }).trim() !== ''
-  if (tracked) git(['checkout', '--', 'LIVE_DEADLINES.md'], { cwd })
-  else fs.rmSync(path.join(cwd, 'LIVE_DEADLINES.md'), { force: true })
-  const changed = git(['diff', '--name-only', '--', 'plan/deadlines.md'], { cwd }).trim() !== ''
-  if (changed) git(['add', '--', 'plan/deadlines.md'], { cwd })
-  return changed
-}
-
-/**
  * Merge origin/main into `branch` in the repository at `cwd`; settle union
- * files; re-derive the deadline Status cells. A clean merge is already
- * committed here, so a Status change amends that merge commit.
+ * files. A clean merge is already committed here.
  * @param {string} branch  @param {string} [cwd] repository directory (default the repo root)
- * @param {string | null} [scriptsRoot] a checkout of main whose scripts run the drivers and the Status re-derive, by absolute path; `cwd` then only sees plain git
+ * @param {string | null} [scriptsRoot] a checkout of main whose scripts run the drivers, by absolute path; `cwd` then only sees plain git
  * @returns {{ merged: boolean, rest: string[] }}
  */
 export function mergeMain(branch, cwd = ROOT, scriptsRoot = null) {
@@ -445,14 +399,7 @@ export function mergeMain(branch, cwd = ROOT, scriptsRoot = null) {
   } catch {
     clean = false // conflicts: fall through
   }
-  if (clean) {
-    if (rederiveStatus(cwd, scriptsRoot)) {
-      const parents = git(['rev-list', '--parents', '-n', '1', 'HEAD'], { cwd }).trim().split(' ').length - 1
-      if (parents > 1) git(['commit', '--amend', '--no-edit'], { cwd })
-      else git(['commit', '-m', 'plan: re-derive deadline Status after merging main'], { cwd })
-    }
-    return { merged: true, rest: [] }
-  }
+  if (clean) return { merged: true, rest: [] }
   const conflicted = git(['diff', '--name-only', '--diff-filter=U'], { cwd })
     .split('\n').filter(Boolean)
   const rest = []
@@ -471,7 +418,6 @@ export function mergeMain(branch, cwd = ROOT, scriptsRoot = null) {
     fs.writeFileSync(path.join(cwd, file), merged)
     git(['add', '--', file], { cwd })
   }
-  if (rest.length === 0) rederiveStatus(cwd, scriptsRoot) // the merge commit is still to come
   return { merged: false, rest }
 }
 
@@ -627,10 +573,7 @@ async function main() {
       git(['add', '--', file])
     }
     const midMerge = fs.existsSync(path.join(ROOT, '.git', 'MERGE_HEAD'))
-    if (midMerge) {
-      rederiveStatus()
-      commitAndPush(branch)
-    }
+    if (midMerge) commitAndPush(branch)
     else git(['push', 'origin', `HEAD:${branch}`])
     return
   }

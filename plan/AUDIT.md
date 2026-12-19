@@ -45,6 +45,27 @@
 
 ## Pending
 
+### [ ] [process] `131-sb1-set-bonuses.md:90`: Open chunk's verify gate still runs `node scripts/check-deadlines.mjs`, which this PR deletes… (PR #2056 review, 2026-12-19)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2056 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2056#issuecomment-7870990578). `plan/131-sb1-set-bonuses.md:90`: [control] Open chunk's verify gate still runs `node scripts/check-deadlines.mjs`, which this PR deletes (MODULE_NOT_FOUND for the builder).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `119-bv1-ballot-verdicts.md:96`: Chunk 119.3's verify gate still lists the deleted `node scripts/check-deadlines.mjs`. (PR #2056 review, 2026-12-19)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2056 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2056#issuecomment-7870990578). `plan/119-bv1-ballot-verdicts.md:96`: [control] Chunk 119.3's verify gate still lists the deleted `node scripts/check-deadlines.mjs`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [x] [tests] `check-node-modules.test.mjs:50`: The changed `MESSAGE` names `node --test scripts/check-utf8.test.mjs`, but no test asserts on… (PR #2049 review, 2026-12-19) — closed 2026-12-19, not reproduced: `check-node-modules.test.mjs:33-34` already asserts the command and that its file exists (b997bfe86)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2049 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2049#issuecomment-7862541226). `scripts/check-node-modules.test.mjs:50`: [tests] The changed `MESSAGE` names `node --test scripts/check-utf8.test.mjs`, but no test asserts on `check-utf8`, so reverting that wording leaves every test green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [tests] `retro-report.test.mjs:348`: The new test calls `slugIsFiled(root, slug, ref)` directly; nothing runs `needsTLines(..., ref)` or… (PR #2045 review, 2026-12-18) — closed 2026-12-19, a scratch-history test runs `needsTLines` and `retroReport` with a ref behind the checkout
 - category: tests
 - impact: 5
@@ -220,7 +241,7 @@
 - detail: MED from the `pass` verdict on #2018 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2018#issuecomment-7822622040). `scripts/loop-pr.test.mjs:1732`: [tests] No assertion pins the emoji-led harness footer returning "Generated with" footer; dropping the `^[^\w\n]*` prefix would still pass (the emoji check returns `emoji`).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `loop-land.mjs:219`: `land`'s `!number` guard still interpolates `url`, which now lives inside `createPr`; a REST reply… (PR #1989 review, 2026-12-17)
+### [x] [finding] `loop-land.mjs:219`: `land`'s `!number` guard still interpolates `url`, which now lives inside `createPr`; a REST reply… (PR #1989 review, 2026-12-17) — closed 2026-12-19, the guard no longer names `url`; a test drives `land` through a REST reply with no number
 - category: finding
 - impact: 5
 - ease: 5
@@ -262,28 +283,28 @@
 - detail: MED from the `pass` verdict on #2013 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2013#issuecomment-7822388112). `scripts/__tests__/plan-check.test.mjs:316`: [tests] Only one pending file edits the list; the carried-forward `list`, the held-file filter and the `catch { continue }` path (missing or doubled old text) are not exercised, so a mutation of any of them stays green.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `check-node-modules.mjs:19`: The entry guard compares an unresolved `process.argv[1]` with the realpath-based `import.meta.url`… (PR #1990 review, 2026-12-17)
+### [x] [finding] `check-node-modules.mjs:19`: The entry guard compares an unresolved `process.argv[1]` with the realpath-based `import.meta.url`… (PR #1990 review, 2026-12-17) — closed 2026-12-19, realpath entry guard, real check-utf8 command, CLI test
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1990 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1990#issuecomment-7822353888). `scripts/check-node-modules.mjs:19`: [a1:logic] The entry guard compares an unresolved `process.argv[1]` with the realpath-based `import.meta.url`, so it fails open: run through a symlink, the script exits 0 and checks nothing.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [debt] `check-node-modules.mjs:15`: `MESSAGE` names `check-utf8` as a plan-only leg, but no `scripts/check-utf8.mjs` exists, so… (PR #1990 review, 2026-12-17)
+### [x] [debt] `check-node-modules.mjs:15`: `MESSAGE` names `check-utf8` as a plan-only leg, but no `scripts/check-utf8.mjs` exists, so… (PR #1990 review, 2026-12-17) — closed 2026-12-19, realpath entry guard, real check-utf8 command, CLI test
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1990 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1990#issuecomment-7822353888). `scripts/check-node-modules.mjs:15`: [a1:seams] `MESSAGE` names `check-utf8` as a plan-only leg, but no `scripts/check-utf8.mjs` exists, so following it gives "Cannot find module".
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `check-node-modules.test.mjs:8`: The CLI entry branch (guard, stderr, exit 1) is never run, so a guard that never matched would… (PR #1990 review, 2026-12-17)
+### [x] [tests] `check-node-modules.test.mjs:8`: The CLI entry branch (guard, stderr, exit 1) is never run, so a guard that never matched would… (PR #1990 review, 2026-12-17) — closed 2026-12-19, realpath entry guard, real check-utf8 command, CLI test
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1990 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1990#issuecomment-7822353888). `scripts/check-node-modules.test.mjs:8`: [tests] The CLI entry branch (guard, stderr, exit 1) is never run, so a guard that never matched would still pass every test.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [user-issue #2006] [MED] pr-resolve: pending file `plan/pending/209.4.md` will not settle on main
+### [x] [user-issue #2006] [MED] pr-resolve: pending file `plan/pending/209.4.md` will not settle on main — closed 2026-12-19, not reproduced: e0bcb788f settled 209.4 and spec 209 is retired
 - category: external-issue
 - impact: 6
 - ease: 8

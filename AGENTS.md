@@ -180,8 +180,8 @@ at T's word in the moment; it writes the exact command as a
 `plan/NEEDS_T.md` row and T runs it (the 2026-10-20 ruleset, created
 in session without a bypass list, blocked every push to `main`).
 Before it requests a merge the job checks the tree GitHub would merge
-(`refs/pull/<n>/merge`) with main's `check-lessons`, `check-plan-queues` and
-`check-deadlines`; GitHub's server-side merge never runs the merge drivers, so
+(`refs/pull/<n>/merge`) with main's `check-lessons` and
+`check-plan-queues`; GitHub's server-side merge never runs the merge drivers, so
 a red tree gets one update of the PR branch from `main` (`updateBranchIsolated` in `pr-resolve.mjs`, called in-process; main's
 drivers and scripts by absolute path; no PR-branch code runs), then
 a hold naming the lint. The check is point-in-time (`--auto` merges later) and
@@ -368,14 +368,6 @@ where each kept deviation lives). It is live at the repo root:
   directory (D66): pre-revamp history is read with `git show
   archive-pre-revamp:plan/archive/<path>`, and only when T asks about
   history. Never read it to learn how the game works.
-- **Deadlines** (T, 2026-11-10: the queue): `plan/deadlines.md` is the whole deadline plan: two milestones, a
-  `## Budget` of T's hours a week, and the Items table, an ordered queue of T's acts. An act has no date of its
-  own: its `Due` cell holds its milestone's date, its place in the table is its priority, its hours are in its
-  name as `(N h)`. The Items table is the one list: T ticks an act there and nowhere else (the lint fails a
-  dated row outside it). `LIVE_DEADLINES.md` at the root is the queue's forecast and this week's acts, generated
-  from it daily by `.github/workflows/deadlines.yml` (never edit it by hand). A `/plot` of a queue act replaces
-  its `needs plot` with the new chunks' aliases when they wait on T. Loop rows are not listed there and take
-  their order from `plan/README.md`. An open Held chunk no Item names joins the queue by itself, marked "from the build plan", so a plot does not copy a Held chunk into the queue unless T wants it placed. The lint also fails an open Item naming a `PR #N` that `main` has merged: tick the Item or drop the number.
 - `scripts/` — the kit's `plan-check.mjs`, `plan/*.mjs` (order, lanes,
   locks, settle) and `cloud/*.mjs`; ours: `deploy-check.mjs` (CI-green
   deploy gate), `notify.mjs` (pager), `loop-issue.mjs` (GitHub issue
@@ -452,19 +444,8 @@ them; update here first.
    beside the hooks): one row per slug, higher `seen`, later `last`. It
    refuses with conflict markers where the result would break the byte cap
    or the two sides rewrote the same text; a human resolves those.
-   The build plan's own driver (`merge.buildplan`) retired with the build
-   plan at the nexus v2 cut-over (phase NX1d); `scripts/build-plan-merge.mjs`
-   stays only as the clash-settling core `deadlines-merge.mjs` imports. Two
-   plots that both add a roadmap row never meet in `plan/README.md`: each
-   adds it through its own `plan/pending/` file (phase NX1e).
-   `plan/deadlines.md` merges through `scripts/deadlines-merge.mjs`
-   (`merge.deadlines.driver`, same registration, and `MERGE_DRIVERS` in
-   `scripts/pr-resolve.mjs` for the runner): same-spot Items and Change log lines are all kept (new
-   acts stay grouped by milestone, in the order the merge met them), a row
-   both sides edited merges cell by cell, a cell changed two ways keeps its
-   markers, and a merge that would double an Items row is refused. (The
-   driver still handles `## Unscheduled` lines for a file of the dated
-   model; the queue has none.)
+   Two plots that both add a roadmap row never meet in `plan/README.md`:
+   each adds it through its own `plan/pending/` file (phase NX1e).
 2. **No `Co-Authored-By:` trailers, no emojis** — in commits, code, or
    content.
 3. **The verify gate is non-negotiable.** No `--no-verify`, no

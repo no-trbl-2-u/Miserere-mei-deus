@@ -197,8 +197,8 @@ first (`node scripts/pr-merge.mjs settle`, `scripts/pr-settle.mjs`):
 the kit's settle folds every pending file in, the archive line gets
 the chunk's `(alias: …)` and `(#<PR>)`, and one `plan: settle <ids>`
 commit is pushed to main. So two PRs never collide in the roadmap or a
-spec. Until it settles, every reader (plan-check, `order.mjs`, the
-deadline tools) counts a pending close as closed. What a Miserere
+spec. Until it settles, every reader (plan-check, `order.mjs`)
+counts a pending close as closed. What a Miserere
 pending file leaves out: `## Decisions` (D-entries go in the decisions
 log in the PR). A close keeps the defaults it took under `## Notes`. A trap in what was built goes in
 `footguns:` or `## Footguns` (settle writes `identity/footguns.md`), and
@@ -208,8 +208,7 @@ settle that refuses, or that leaves a file pending, turns the
 carries an `## Edit plan/README.md` that takes its Held line out
 (settle tidies only the Asap lane and the table). Files with a merge of
 their own are still edited in the PR: a new file (a spec, a part plan),
-the union queues, `plan/NEEDS_T.md`,
-`plan/deadlines.md` and the telemetry shard.
+the union queues, `plan/NEEDS_T.md` and the telemetry shard.
 
 `node scripts/loop-land.mjs open` does the push and the `gh pr create`
 below in one step: it refuses a HEAD off the named branch, pushes to an
@@ -425,7 +424,7 @@ and `/ship-a-chunk` build a chunk; `docs/nexus-deviations.md` row
 "ship-a-phase: TAKE the shape"). What it carried that the kit's land
 step does not is kept here, and `skills/next/land.md`'s local block
 points at it (phase NX1e): the phase mirror issue, the PR with its
-labels and `Closes #N`, the deadlines rewrite on close (DL1b), the
+labels and `Closes #N`, the
 check watch, the claim release and the retro. Read "phase" and "row" as
 the chunk (its alias names it in titles). The close is v2's pending
 file (Step 11), never an edit of the spec or `ARCHIVE.md`: settle takes
@@ -508,14 +507,10 @@ The PR's **last commit** is the close: `plan/pending/<chunk id>.md`
 (`skills/next/land.md` §2; `close`, `date`, `says`), which counts the
 chunk closed from that commit on and which the merge job settles on
 main once the PR merges. The chunk's spec, `plan/README.md` and
-`ARCHIVE.md` are not touched. In the same commit re-derive the deadline
-Items' Status cells: the deadline tools read a pending close as done, so
-if it finishes an Item, `scripts/check-deadlines.mjs` fails the root
-`npm test` until `plan/deadlines.md` says so (phase DL1b):
+`ARCHIVE.md` are not touched:
 
 ```bash
-node scripts/deadlines.mjs --write && git checkout -- LIVE_DEADLINES.md
-git add plan/pending/<chunk id>.md plan/deadlines.md
+git add plan/pending/<chunk id>.md
 git commit -m "plan: close <chunk id> — <one-line>" -m "Closes #<phase-issue-number>"
 git push -u origin "loop/next-<chunk id>"
 gh pr create --repo "$GH_REPO" --base main --head "loop/next-<chunk id>" \

@@ -302,11 +302,10 @@ ambiguity.)
   it: `git switch -c <branch> v0.1.0-checkpoint`.
   **`v0.2.0`** (commit `eb75f451`, 2026-10-11, D83) adds the Blood Price trial
   set on that core; GitHub release, no APK from the tag.
-- **DEADLINES (T, attended session 2026-11-10; replaces the 2026-10-19 windows).** `plan/deadlines.md` sets two
-  milestones (Act 1, Chapter 1 released on 2026-11-30, moved from Nov 17 by T on 2026-11-10; Act 1 released on 2026-12-26), a `## Budget` of T's hours a
-  week, and one ordered queue of T's acts with no dates of their own. The reminder forecasts each milestone against
-  the budget and lists the acts that fit this week. The loop is not restricted by it: `/march` keeps picking open
-  rows top to bottom from `plan/README.md`. New cards and the card-creator workflow are the lowest priority.
+- **NO DEADLINES (T, attended session 2026-12-19).** The deadline plan (`plan/deadlines.md`, its milestones,
+  budget and queue of T's acts), `LIVE_DEADLINES.md`, the session-start reminder, the deadline lint and merge driver
+  and `deadlines.yml` are retired. Nothing in the loop dates or forecasts work; `/march` picks open rows top to
+  bottom from `plan/README.md`, and T's own moves stay in the Held lane and `plan/NEEDS_T.md`.
 - **THE CARD HOLD IS LIFTED (T, attended session 2026-10-22, D99;
   supersedes D37).** Cards, keywords and art are ordinary content under
   D88: built only from a build-plan row whose brief T wrote or approved
@@ -638,10 +637,8 @@ npm run deploy:check                              # post-push CI-green gate (mai
 gh pr checks <branch> --watch --fail-fast         # a loop PR's CI gate (once verify-gate is listed)
 node scripts/check-lessons.mjs                    # the lessons ladder lint
 node scripts/check-plan-queues.mjs                # the queue-row structure lint (AUDIT, CRITIQUE, candidates, Status)
-node scripts/check-deadlines.mjs                  # deadline plan vs the specs' aliases lint (DL1a, NX1c)
 node scripts/plan-check.mjs                       # the v2 plan shape (specs, chunks, lanes, archive)
 node scripts/plan/order.mjs                       # what /next would pick, in order
-node scripts/deadlines.mjs --today=YYYY-MM-DD     # the deadline reminder, pinned to a date
 npm run game -- combat                            # play Hazard-Pattern Combat (CLI)
 npm run mobile -- start                           # expo dev server
 ```

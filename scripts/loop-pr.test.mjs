@@ -740,6 +740,22 @@ test('land: the PR comes from loop/next-<chunk> with loop:pr, size, area and rev
   }
 })
 
+test('land: a REST fallback reply with no PR number throws the intended error, not a ReferenceError', () => {
+  const { dir, work, g } = landRepo()
+  try {
+    const gh = (args) => {
+      if (args[0] === 'pr' && args[1] === 'list') throw new Error('GraphQL: 403')
+      if (args[0] === 'api' && args[1].includes('pulls?')) return '[]'
+      if (args[0] === 'pr' && args[1] === 'create') throw new Error('GraphQL: 403')
+      if (args[0] === 'api' && args.includes('POST')) return '{}'
+      throw new Error(`unexpected gh ${args.join(' ')}`)
+    }
+    assert.throws(() => land(LAND, { git: (a) => g(work, ...a), gh }), (e) => e.name === 'Error' && /returned no PR number/.test(e.message))
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
 test('land: there is no PR cap: any number of open loop:pr PRs never stops an open (T, 2026-12-07)', () => {
   const pr = (n, branch, labels = ['loop:pr']) => ({ number: n, headRefName: branch, labels: labels.map((name) => ({ name })) })
   const many = Array.from({ length: 12 }, (_, i) => pr(i + 1, `loop/next-9${i}.1`))
@@ -1278,7 +1294,7 @@ test("plot.md carries the Answering T's calls procedure, and merge means agreeme
   assert.ok(from > 0 && to > from + 200, 'section 7.4 exists before section 7.5')
   const ans = plot.slice(from, to)
   for (const re of [/Parse the answers/, /`Confirmed by T \(<YYYY-MM-DD>\): <answer/, /Regenerate the PR body/,
-    /check-deadlines|deadline lint/, /never force/, /reply on\s+the PR/, /rewrite the spec to match/]) {
+    /never force/, /reply on\s+the PR/, /rewrite the spec to match/]) {
     assert.match(ans, re)
   }
   assert.match(plot, /a call\s+still unanswered at merge is its default,\s+accepted/)

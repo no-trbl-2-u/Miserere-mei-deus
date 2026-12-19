@@ -225,8 +225,7 @@ row, its Held lines and any new work for an open spec go in
 `plan/pending/plot-<slug>.md`, and when T merges the PR the merge job
 settles it on main (`skills/march.lanes.md` notes "Landing a change"),
 so two plots never meet at one spot in `plan/README.md`. A new spec
-file is written directly (it conflicts with nothing), and so is
-`plan/deadlines.md` (its own merge driver).
+file is written directly (it conflicts with nothing).
 
 **Retro first, then the PR.** Before the commit and push below, run
 the Retro (`skills/march.lanes.md`, the "Retro" note). Its outcome is the `Retro:` line of 7.3's body, and a
@@ -237,8 +236,8 @@ push, so it rides the PR.
 git fetch origin main
 git worktree add -b "loop/plot-<slug>" ../miserere-wt/plot-<slug> origin/main
 # or, from a clean checkout: git switch -c "loop/plot-<slug>" origin/main
-# the spec, the pending file (roadmap row, Held lines), plan/deadlines.md edit here
-git add plan/<NN>-<slug>.md plan/pending/plot-<slug>.md plan/deadlines.md
+# the spec and the pending file (roadmap row, Held lines) here
+git add plan/<NN>-<slug>.md plan/pending/plot-<slug>.md
 git commit -m "plan: plot <NN> — <title>" -m "<k> chunk(s): <aliases>. <asap|anytime> because <reason>."
 git push -u origin "loop/plot-<slug>"
 # one chunk: size:S|M|L (its size); several chunks: size:multi-phase
@@ -253,48 +252,13 @@ The size label: `size:S`, `size:M` or `size:L` for a one-chunk plot,
 `size:multi-phase` for a plot that splits (the per-chunk sizes are in
 the PR's chunk table).
 
-### 7.2 Aliases, Held lines and the deadline plan
+### 7.2 Aliases and Held lines
 
-**Every new chunk carries an `alias:`** in the family-id style the
-deadlines tools read (`EQ3a`, `EQ3b`, ...), so `plan/deadlines.md`,
-PR titles and D-entries keep naming work the way they always have
-(`scripts/deadlines-lib.mjs` resolves an id only from an alias). A
-chunk only T can do (attended, owner-led) gets a Held line on the
-roadmap (`since:`, `until:` its act's milestone date or `T's word`, `max_age:`).
-
-**Reconcile the deadline plan** (phase DL1c), in the same commit as the
-spec. `plan/deadlines.md` is edited by hand here; nothing regenerates
-it except the Status cells:
-
-- **The Items table is a queue of T's acts** (T, 2026-11-10), and every
-  Item is a T act (phase DL2b). A loop chunk is not listed there: it goes
-  only in the `Waits on` cell of a T act that needs it, by its alias, and
-  never into an Item's `Rows` (the lint fails that). A chunk that waits
-  on T (a Held line) joins the queue by itself, marked "from the build plan",
-  after the written acts of the first milestone; do not copy it into the
-  table unless T wants it placed, and then name it in the `Rows` of its act. A `needs plot` Item this plot
-  answers is ticked `[x]` by hand, or its `needs plot` becomes the new
-  aliases when they wait on T. A new Item carries its milestone's date in
-  `Due` (never a date of its own) and that milestone's `Window`, its
-  hours in its name as `(N h)`, `Goal` and `How AI helps` (`-` when
-  nothing is known), and sits where its priority puts it: the table's
-  order is the order T works in. Never guess hours or a place for T;
-  ask, or add it last within its milestone (above every act of a
-  later one) and say so.
-- **Every Item the plot supersedes, re-scopes or completes** is edited
-  itself, not only its Rows cell. Read each open Item in the plot's
-  window and ask whether its premise still holds once these chunks
-  exist; no lint sees an Item whose premise is gone.
-- **One `## Change log` line** at the top of that section names what was
-  added, edited and ticked, and why.
-
-Then re-derive the Status cells and run the lint; both must be clean
-before the PR opens:
-
-```bash
-node scripts/deadlines.mjs --write && git checkout -- LIVE_DEADLINES.md
-node scripts/check-deadlines.mjs
-```
+**Every new chunk carries an `alias:`** in the family-id style
+(`EQ3a`, `EQ3b`, ...), so PR titles, the archive and D-entries keep
+naming work the way they always have. A chunk only T can do (attended,
+owner-led) gets a Held line on the roadmap (`since:`, `until:` `T's
+word`, `max_age:`).
 
 ### 7.3 The PR body
 
@@ -377,7 +341,7 @@ branch:
 
 1. **Read.** The PR body's `## Your calls`, the spec it adds
    (`plan/<NN>-<slug>.md`), its roadmap row and Held lines, and any
-   part-plan or `plan/deadlines.md` lines the plot touched
+   part-plan lines the plot touched
    (`gh pr diff <n>`).
 2. **Parse the answers.** Map each to a call number. `yes`, `ok`,
    `default` or `fine` keeps the default; a word that matches an
@@ -387,14 +351,12 @@ branch:
 3. **Then rewrite the spec to match:** each answered marker
    `[T to confirm #n]` becomes `Confirmed by T (<YYYY-MM-DD>): <answer in plain words>`
    (open calls keep their numbers); the acceptance IDs and chunks the
-   answer changes, the `Measure:` line kept true; any roadmap,
-   part-plan or `plan/deadlines.md` line the answer touches.
+   answer changes, the `Measure:` line kept true; any roadmap or
+   part-plan line the answer touches.
 4. **Regenerate the PR body** (`gh pr edit <n> --body-file`): each
    answered call reads `<n>. <question> Answered (<date>): <answer>`,
    and the size label follows the answer if it changes the size.
-5. **Re-run the deadline lint** (7.2's two commands); both must be
-   clean.
-6. **Commit and push** to the PR's branch (never force), then **reply on
+5. **Commit and push** to the PR's branch (never force), then **reply on
    the PR**: one line per call (kept, changed to, or still open and
    why).
 
