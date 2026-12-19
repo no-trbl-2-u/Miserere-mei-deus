@@ -5,7 +5,7 @@ import { tmpdir } from 'node:os'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 import { spawnSync } from 'node:child_process'
-import { symlinkSync, cpSync, writeFileSync } from 'node:fs'
+import { symlinkSync, cpSync, writeFileSync, existsSync } from 'node:fs'
 import { missing, MESSAGE, isEntry } from './check-node-modules.mjs'
 
 test('a tree with no node_modules is reported missing', () => {
@@ -30,6 +30,8 @@ test('a tree with node_modules/typescript passes', () => {
 test('the message names the lesson and the fix', () => {
     assert.match(MESSAGE, /worktree-no-node-modules/)
     assert.match(MESSAGE, /npm ci/)
+    assert.match(MESSAGE, /node --test scripts\/check-utf8\.test\.mjs/)
+    assert.ok(existsSync(join(dirname(fileURLToPath(import.meta.url)), 'check-utf8.test.mjs')))
 })
 
 test('the root test runs the check first', () => {
