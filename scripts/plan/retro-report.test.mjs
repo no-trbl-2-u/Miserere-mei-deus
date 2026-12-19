@@ -362,3 +362,24 @@ test('a slug is filed by what the ref holds, not by a checkout behind it', () =>
     fs.rmSync(root, { recursive: true, force: true })
   }
 })
+
+test('retroReport and needsTLines read a filed slug from the ref, not from a checkout behind it', () => {
+  const root = fs.mkdtempSync(path.join(os.tmpdir(), 'retro-needs-t-ref-'))
+  const env = { ...process.env, GIT_AUTHOR_DATE: '2026-12-10T10:00:00Z', GIT_COMMITTER_DATE: '2026-12-10T10:00:00Z' }
+  const run = (...a) => execFileSync('git', ['-c', 'user.email=t@example.com', '-c', 'user.name=t', ...a], { cwd: root, env })
+  try {
+    run('init', '-q', '-b', 'main')
+    run('commit', '-q', '--allow-empty', '-m', 'base')
+    fs.mkdirSync(path.join(root, 'plan/pending'), { recursive: true })
+    fs.writeFileSync(path.join(root, 'plan/pending/a.md'), 'footguns: ref-slug\n')
+    run('add', '.')
+    run('commit', '-q', '-m', 'file it')
+    run('checkout', '-q', 'HEAD~1')
+    const prs = [{ number: 4, merged_at: '2026-12-10T00:00:00Z', body: 'Retro: footgun\n\nNEEDS_T: ref-slug · a trap → a rule' }]
+    assert.equal(needsTLines(prs, '2026-12-01', null, root).unfiled, 1, 'the working tree is behind')
+    assert.equal(needsTLines(prs, '2026-12-01', null, root, 'main').unfiled, 0, 'the ref has it filed')
+    assert.equal(retroReport({ root, since: '2026-12-01', ref: 'main', prs, lookup: null }).needsTLines.unfiled, 0, 'retroReport passes its ref down')
+  } finally {
+    fs.rmSync(root, { recursive: true, force: true })
+  }
+})
