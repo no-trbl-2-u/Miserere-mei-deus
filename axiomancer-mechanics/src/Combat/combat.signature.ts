@@ -7,18 +7,18 @@
  *
  *   The Open Hand (the Suppliant's Ring, ◆4) — MERCY 6 on the foe, on the
  *     MERCY rules (`combat.mercy.ts`). It always casts when you can pay.
- *   Crimson Return (the Crimson Circlet, ◆5) — your next SACRIFICE HEALs
+ *   Debt Forgiven (the Crimson Circlet, ◆5) — your next SACRIFICE HEALs
  *     you by the VITAE it would have cost instead of costing it; it still
  *     counts as a SACRIFICE.
- *   Ruby Tithe (the Ruby Signet, ◆3) — your next SACRIFICE also adds LEECH
+ *   Owed in Blood (the Ruby Signet, ◆3) — your next SACRIFICE also adds LEECH
  *     to the foe equal to the VITAE paid, unscaled.
- *   Open Vein (the Bleeding Signet, ◆4) — HEAL 5, then trigger the foe's
+ *   Settle Up (the Bleeding Signet, ◆4) — HEAL 5, then trigger the foe's
  *     LEECH (it loses its potency now and you HEAL what it lost; no turn
  *     ticks off).
  *
- *   Thorn Mantle (the Thornback Signet, ◆5) — THORNS equal to your GUARD.
- *   Mirror Ward (the Mirror Brooch, ◆3) — REFLECT 50%.
- *   Hold the Line (the Carapace Belt, ◆4) — your GUARD is kept through the
+ *   Lee Shore (the Thornback Signet, ◆5) — THORNS equal to your GUARD.
+ *   Borrowed Light (the Mirror Brooch, ◆3) — REFLECT 50% for 2 turns.
+ *   Stand the Tide (the Carapace Belt, ◆4) — your GUARD is kept through the
  *     foe's next turn.
  *
  *   Brim Over (the Brimming Locket, ◆3) — this turn, healing past your max
@@ -26,8 +26,8 @@
  *   Absolution (the Penitent's Brooch, ◆3) — remove all your debuffs, then
  *     HEAL 2 for each. Neither Merciful quest relic touches MERCY.
  *
- * The Blood Price and Defender names and descriptions are plain placeholders
- * [content] for T to rewrite; the costs are T's.
+ * Every name is in-world and every description states exactly what the
+ * skill does; the costs are T's.
  *
  * `applySignatureSkill` is a pure transition; the engine wraps it in
  * `playSignatureSkill` to gate on `signatureCastBlock`, spend Conviction and
@@ -47,7 +47,7 @@ import type {
     SignatureSkillId, PlayerArchetype,
 } from './combat.encounter.types';
 
-/** Open Vein's HEAL (mind-scaled, as a card's HEAL). */
+/** Settle Up's HEAL (mind-scaled, as a card's HEAL). */
 export const OPEN_VEIN_HEAL = 5;
 
 /** The Open Hand's MERCY on the foe (heart-scaled, as a card's MERCY). */
@@ -60,16 +60,16 @@ export const SIGNATURE_SKILLS: Record<SignatureSkillId, SignatureSkill> = {
         description: `MERCY {mercy:${OPEN_HAND_MERCY}} on the foe: it heals {mercy:${OPEN_HAND_MERCY}}, and its MERCY grows by {mercy:${OPEN_HAND_MERCY}}. When the clock runs out, MERCY bursts for twice its total.`,
     },
     'sig-crimson-circlet': {
-        id: 'sig-crimson-circlet', name: 'Crimson Return', kind: 'sacrifice-heals', cost: 5,
-        description: 'Your next SACRIFICE heals you instead of costing VITAE. It still counts as a SACRIFICE.',
+        id: 'sig-crimson-circlet', name: 'Debt Forgiven', kind: 'sacrifice-heals', cost: 5,
+        description: 'Your next SACRIFICE costs no VITAE. It heals you by the VITAE it would have cost, and it still counts as a SACRIFICE.',
     },
     'sig-ruby-signet': {
-        id: 'sig-ruby-signet', name: 'Ruby Tithe', kind: 'sacrifice-leech', cost: 3,
-        description: 'Your next SACRIFICE also gives the foe LEECH equal to the VITAE paid.',
+        id: 'sig-ruby-signet', name: 'Owed in Blood', kind: 'sacrifice-leech', cost: 3,
+        description: 'Your next SACRIFICE also gives the foe LEECH equal to the VITAE it pays.',
     },
     'sig-bleeding-signet': {
-        id: 'sig-bleeding-signet', name: 'Open Vein', kind: 'heal-trigger-leech', cost: 4,
-        description: `HEAL {heal:${OPEN_VEIN_HEAL}}. Trigger the foe's LEECH: it loses its LEECH now and you HEAL what it lost.`,
+        id: 'sig-bleeding-signet', name: 'Settle Up', kind: 'heal-trigger-leech', cost: 4,
+        description: `HEAL {heal:${OPEN_VEIN_HEAL}}, then trigger the foe's LEECH: it loses its LEECH now, you HEAL what it lost, and no LEECH turn passes.`,
     },
     'sig-elementalist-signet': {
         id: 'sig-elementalist-signet', name: 'Eye of the Storm', kind: 'clear-yours-trigger-storm', cost: 6,
@@ -84,15 +84,15 @@ export const SIGNATURE_SKILLS: Record<SignatureSkillId, SignatureSkill> = {
         description: 'Turn all BLIZZARD into STORM.',
     },
     'sig-defender-signet': {
-        id: 'sig-defender-signet', name: 'Thorn Mantle', kind: 'guard-to-thorns', cost: 5,
+        id: 'sig-defender-signet', name: 'Lee Shore', kind: 'guard-to-thorns', cost: 5,
         description: 'Gain THORNS equal to your GUARD.',
     },
     'sig-defender-brooch': {
-        id: 'sig-defender-brooch', name: 'Mirror Ward', kind: 'reflect-half', cost: 3,
-        description: 'Gain REFLECT 50%.',
+        id: 'sig-defender-brooch', name: 'Borrowed Light', kind: 'reflect-half', cost: 3,
+        description: 'Gain REFLECT 50% for 2 turns. It adds to any REFLECT you have.',
     },
     'sig-defender-belt': {
-        id: 'sig-defender-belt', name: 'Hold the Line', kind: 'hold-guard', cost: 4,
+        id: 'sig-defender-belt', name: 'Stand the Tide', kind: 'hold-guard', cost: 4,
         description: "Your GUARD isn't lost at the end of the foe's next turn.",
     },
     'sig-merciful-locket': {
@@ -132,7 +132,7 @@ export function signatureText(skill: SignatureSkill, stats: BaseStats | undefine
  * Why this signature can't be cast right now, or null when it can. The engine
  * refuses on it and the signature bar prints it, so the two never disagree.
  * A refused cast spends nothing. A signature that would do nothing is refused
- * here with a reason; Open Vein never is (its HEAL always lands).
+ * here with a reason; Settle Up never is (its HEAL always lands).
  */
 export function signatureCastBlock(state: CombatEncounterState, skill: SignatureSkill): string | null {
     if (state.conviction < skill.cost) return `Need ${skill.cost} ◆ Conviction`;

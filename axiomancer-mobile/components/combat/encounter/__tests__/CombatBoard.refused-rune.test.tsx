@@ -9,9 +9,9 @@
  * (`signatureInfoLines`) put the reason first.
  *
  * The fight is the real one: the default fixture is bw-w2's Quay-Crab, with no
- * GUARD up, so Thorn Mantle is refused there whatever the Conviction; The Open
+ * GUARD up, so Lee Shore is refused there whatever the Conviction; The Open
  * Hand is never refused for a reason of its own. Each rune prints its own cost:
- * Ruby Tithe ◆3, The Open Hand ◆4, Thorn Mantle ◆5 (LR1d A11).
+ * Owed in Blood ◆3, The Open Hand ◆4, Lee Shore ◆5 (LR1d A11).
  */
 
 import React from 'react';
@@ -49,7 +49,7 @@ const sig = (combat: CombatEncounterState, id: string): CombatSignatureVM =>
     buildCombatViewModel(combat).signatures.find(s => s.id === id)!;
 
 describe('A6 — the signature VM splits short-of-Conviction from refused', () => {
-    it('with Conviction to spare, Ruby Tithe and The Open Hand are castable and Thorn Mantle is refused', () => {
+    it('with Conviction to spare, Owed in Blood and The Open Hand are castable and Lee Shore is refused', () => {
         const { combat } = fight(9);
         expect(combat.enemy.name).toMatch(/quay-crab/i);
         expect(sig(combat, RUBY)).toMatchObject({ affordable: true, refused: false, reason: null });
@@ -57,7 +57,7 @@ describe('A6 — the signature VM splits short-of-Conviction from refused', () =
         expect(sig(combat, THORN)).toMatchObject({ affordable: false, refused: true, reason: NO_GUARD });
     });
 
-    it('short of Conviction, The Open Hand reads short while Thorn Mantle still reads refused', () => {
+    it('short of Conviction, The Open Hand reads short while Lee Shore still reads refused', () => {
         const { combat } = fight(0);
         expect(sig(combat, HAND)).toMatchObject({ affordable: false, refused: false });
         expect(sig(combat, HAND).reason).toMatch(/Conviction/);
@@ -65,7 +65,7 @@ describe('A6 — the signature VM splits short-of-Conviction from refused', () =
         expect(sig(combat, THORN)).toMatchObject({ affordable: false, refused: true, reason: NO_GUARD });
     });
 
-    it('a Ruby Tithe whose next SACRIFICE is already armed is refused, not short', () => {
+    it('a Owed in Blood whose next SACRIFICE is already armed is refused, not short', () => {
         const { combat } = fight(9);
         const armed = { ...combat, program: { ...(combat.program ?? {}), nextSacLeech: true } } as CombatEncounterState;
         expect(sig(armed, RUBY)).toMatchObject({

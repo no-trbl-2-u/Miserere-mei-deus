@@ -68,7 +68,7 @@ export interface PacingRun {
 
 /** The human-like signature step: The Open Hand whenever it can be paid (and
  *  `mercy` is on); the Circlet's and the Ruby Signet's when the hand holds a
- *  SACRIFICE to arm; Open Vein when the foe carries LEECH or the HEAL would
+ *  SACRIFICE to arm; Settle Up when the foe carries LEECH or the HEAL would
  *  land in full. */
 function castSignatures(s: CombatEncounterState, mercy: boolean): CombatEncounterState {
     let state = s;
