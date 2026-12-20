@@ -62,7 +62,7 @@ describe('every dev relic grant wears while a position is free (SG1 A3)', () => 
         for (const id of expected) expect(carried(store)).toContain(id);
     });
 
-    it('a chip-added Signet reaches the next fight with Open Vein', () => {
+    it('a chip-added Signet reaches the next fight with Settle Up', () => {
         const store = storeWith(bare());
         createAppActions(store).addItemById(SIGNET);
         const fight = initializeCombatEncounter(

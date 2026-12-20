@@ -98,8 +98,10 @@ describe('a save made before the mercy check', () => {
         store.getState().startCombat(GreenJelly);
         const report = store.getState().endCombat('victory', undefined, { spared: true });
         expect(store.getState().flags.filter(f => f === NEW_FLAG)).toHaveLength(1);
-        // The journal entry and the ledger came through: nothing is unlocked twice.
-        expect(report.journalEntryUnlocked).toBeUndefined();
+        // The ledger came through. The old entry's id is not the new journal's,
+        // so the Spare unlocks the new journal once and the old id stays as it was.
+        expect(report.journalEntryUnlocked?.id).toBe(GreenJelly.journalEntry!.id);
+        expect(store.getState().codex.unlockedEntries.filter(id => id === GreenJelly.journalEntry!.id)).toHaveLength(1);
         expect(store.getState().codex.defeatedEnemies).toEqual(['green-jelly']);
     });
 

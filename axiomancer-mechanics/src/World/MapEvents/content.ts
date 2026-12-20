@@ -898,40 +898,75 @@ const BC_DOOR_LEVEL = 3;
 /** Arrival up the Charcoal Wood's stair, on the crag road. */
 const bcArrival: CutscenePayload = {
     kind: 'cutscene',
-    lines: ['[content] The Top Pass.'],
-    description: '[content] The Top Pass.',
+    lines: [
+        'The stair comes out of the cliff at last onto a road cut along the face of the crag, and the wind is waiting there. Below and behind you the wood smokes in its rings, and past it the coast lies grey at the rim of the world. You did not count the steps. I did.',
+        'Above you on the summit the beacon burns. It is the one point of fire you saw from the far bank of the river, on a mountain you had taken for cloud, and it is close now. It burns in an iron house, and the house is built with its back to the valley.',
+        'The valley lies below in the dark from wall to wall and not one light shows in it, not a farm, not a ford, not a shepherd’s lamp. Whatever the beacon warns, it does not warn them.',
+    ],
+    description: 'The crag road at the head of the stair, under a beacon that burns with its back to the valley.',
 };
 
 /** Every Beacon Crags fight, pinned (`cwEncounterPool` builds the pool). */
 export const BC_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
     // c1 — the summit beacon
-    'bc-2':  { slug: 'float-eye', level: BC_FIGHT_LEVEL_EARLY },
+    'bc-2':  {
+        slug: 'float-eye', level: BC_FIGHT_LEVEL_EARLY,
+        description: 'The beacon burns on the summit in an iron house, and its glass is turned down a shaft into the mountain. Frost has rimed the eyes that watch it half blind. It was lit the night you crossed the bridge. It was lit for you.',
+    },
     // c3 — the ruined chapel (the Green Jelly mid-region), the toll gate
-    'bc-8':  { slug: 'green-jelly', level: BC_FIGHT_LEVEL_EARLY, difficulty: 'elite' },
-    'bc-10': { slug: 'float-eye', level: BC_FIGHT_LEVEL_EARLY },
+    'bc-8':  {
+        slug: 'green-jelly', level: BC_FIGHT_LEVEL_EARLY, difficulty: 'elite',
+        description: 'The climbers who took the beacon for the Lamp were brought here when the mountain had done with them, and laid in the font for want of ground. Something green and patient keeps them. Tamsin was seven. Her mitten is on the rim.',
+    },
+    'bc-10': {
+        slug: 'float-eye', level: BC_FIGHT_LEVEL_EARLY,
+        description: 'A toll gate across the stair, the bar down and the booth shut. Its keepers sat out a winter in there for climbers who never came. They are in it still, the cash box between them.',
+    },
     // c4 — the arch bridge, the quarry
-    'bc-11': { slug: 'float-eye', level: BC_FIGHT_LEVEL_LATE },
-    'bc-13': { slug: 'float-eye', level: BC_FIGHT_LEVEL_LATE },
-    // c5 — the stone gate: the door fight, alone in its column: the exit's only way in
-    'bc-15': { slug: 'death-beholder', level: BC_DOOR_LEVEL, isBoss: true },
+    'bc-11': {
+        slug: 'float-eye', level: BC_FIGHT_LEVEL_LATE,
+        description: 'An old stone arch carried the road down the gorge by the easy way. The Beaconward broke out its keystone so that every climber must pass his gate. He did it in the hungry month, with the valley’s grain on the far side.',
+    },
+    'bc-13': {
+        slug: 'float-eye', level: BC_FIGHT_LEVEL_LATE,
+        description: 'Debtors cut the quarry by the block, each block chalked with the sum it pays. The stone goes down the mountain to the city that holds the debt. The overseers keep a book on which cutter will clear his account first. No one has collected.',
+    },
+    // c5 — the stone gate: the door fight, alone in its column: the exit's only way in.
+    // The Beaconward is the door's Death Beholder; this line names him.
+    'bc-15': {
+        slug: 'death-beholder', level: BC_DOOR_LEVEL, isBoss: true,
+        description: 'Silas Penhallow, the Beaconward, keeps the stone gate. He has watched the stair until his eyes emptied and lit the beacon for every fire that came up it. He never saw the one he lit it for. He asks you, Have you seen him.',
+    },
 };
 
 /** All three rests are CAMPS: inns live inside settlements. */
 const BC_CAMP_NODES: Record<string, string> = {
-    'bc-4':  '[content] The Shepherds’ Village.',
-    'bc-6':  '[content] The Cliff Monastery.',
-    'bc-14': '[content] The Mountain Inn.',
+    'bc-4':  'You sleep in the fold among the ewes, for the shepherds keep no fire to share. They pay the beacon in tallow by the head of the flock. The Beaconward takes it, and in a thin year he takes the lambs.',
+    // The house that will not buy a light: Brother Aldous makes the offer once.
+    'bc-6':  'The brothers keep the dark by rule and each night read out those who froze rather than buy fire. The novices say them back, the youngest name last. Brother Aldous says, We do not buy light. Put down what you carry and stay.',
+    'bc-14': 'The inn stands empty with its door on the latch. On the hearth a fire is laid, and the coin for it is on the mantel, left by someone who meant to come back. You light it. No one comes.',
 };
 
 const BC_HAZARD_NODES: Record<string, { damage: number; description: string }> = {
-    'bc-3':  { damage: 2, description: '[content] The Hanging Lake.' },
-    'bc-9':  { damage: 3, description: '[content] The Rope Bridge.' },
+    'bc-3':  { damage: 2, description: 'A lake hangs in a bowl of rock above a drop of a thousand feet, frozen from shore to lip. The beacon’s spill lies on the ice. Below, in all the valley, not one light answers it. The ice is thin at the lip.' },
+    'bc-9':  { damage: 3, description: 'A rope bridge spans the gorge, its planks grey and lashed with gut. I count them for you as you go, two hundred and twelve, and the hundred and ninth is gone. The gap is where I said. The wind swings the bridge under you.' },
 };
 
 const BC_LOOT_NODES: Record<string, AuthoredLootCache> = {
-    'bc-5':  { currency: 12, description: '[content] The Crag Castle.', actions: PLACEHOLDER_CACHE_ACTIONS },
-    'bc-16': { currency: 14, description: '[content] The Tunnel Bridge.', actions: PLACEHOLDER_CACHE_ACTIONS },
+    'bc-5':  {
+        currency: 12,
+        description: 'A castle on the crag stands with its gate open to the wind. Its lord sold his lamp to the city below to pay what he owed, and then he left. Nothing is in it but what he could not carry.',
+        actions: { card: 'Read the bill of sale nailed beside the empty bracket', item: 'Take what was too heavy for him to carry' },
+    },
+    'bc-16': {
+        currency: 14,
+        description: 'The bridge runs into the cliff and through it and out again over the gorge. For a hundred and four paces the wind cannot find you. Someone rested here before you and left a pack against the wall.',
+        actions: { card: 'Read the names scratched into the tunnel wall', item: 'Open the pack left against the wall' },
+    },
 };
+
+/** The falls village's own host line: Ruth Ancell keeps its door (the other maps keep `ANVIL_LINE`). */
+const BC_FALLS_LINE = 'The village sits under the falls, and the water is loud enough to sleep by. Ruth Ancell keeps the door. She says, Where are you bound. To the gate, then. They all are. Sit first.';
 
 /**
  * The glacier shrine — the Beacon Crags' door. A stair down under the ice into
@@ -945,7 +980,7 @@ const bcGlacierShrine: MapEventPool = {
         payload: {
             kind: 'travel',
             destination: { map: 'lantern-deep', continent: 'northern-continent' },
-            prompt: '[content] The Glacier Shrine.',
+            prompt: 'A stair goes down under the ice behind the shrine. At the bottom the great light hangs on its chain over the giant, and you hear him breathe before you see him. Slow. I should not know that.',
         },
     }],
 };
@@ -960,7 +995,7 @@ const BEACON_CRAGS_POOLS: ReadonlyArray<{ nodeId: string; pool: MapEventPool }> 
             } else if (nodeId === 'bc-17') {
                 out.push({ nodeId, pool: bcGlacierShrine });
             } else if (ANVIL_NODE_IDS.has(nodeId)) {
-                out.push({ nodeId, pool: anvilVillagePool(nodeId, ANVIL_LINE) });
+                out.push({ nodeId, pool: anvilVillagePool(nodeId, BC_FALLS_LINE) });
             } else if (BC_CAMP_NODES[nodeId]) {
                 out.push({ nodeId, pool: campRestPool(nodeId, BC_CAMP_NODES[nodeId]!) });
             } else if (WAYPOINT_NODE_IDS.has(nodeId)) {

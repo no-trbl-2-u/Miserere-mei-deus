@@ -67,6 +67,9 @@ export const CONTENT_SURFACES = [
   // Spec 316 (SW1e): the Lantern Deep's map description and node blurbs.
   'axiomancer-mechanics/src/World/Continents/Northern-Continent/lantern-deep.ts',
   'axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts',
+  // The Beacon Crags' map description and blurbs.
+  'axiomancer-mechanics/src/World/Continents/Northern-Continent/beacon-crags.ts',
+  'axiomancer-mobile/state/exploration-maps/beacon-crags.layout.ts',
   'axiomancer-mobile/components/combat/encounter/combat-summary.copy.ts',
   'axiomancer-mobile/components/combat/encounter/reveal.copy.ts',
   'axiomancer-mobile/state/presenters/death-return.copy.ts',
@@ -193,6 +196,7 @@ export const NARRATOR_FIELDS = [
     description: 'line', prompt: 'line', lockedLine: 'line', turnInLine: 'line', BREAKWATER_REST_DREAMS: 'line',
     card: 'cache-action', item: 'cache-action', lines: 'story',
     LD_CAMP_NODES: 'line', LD_FORGE_LINE: 'line',
+    BC_CAMP_NODES: 'line', BC_FALLS_LINE: 'line',
   } },
   { file: 'axiomancer-mechanics/src/World/MapEvents/arrival-lines.ts', fields: {
     BREAKWATER_ARRIVAL_LINES: 'arrival-line',
@@ -212,6 +216,10 @@ export const NARRATOR_FIELDS = [
   { file: 'axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts', fields: {
     description: 'map-blurb',
   } },
+  { file: 'axiomancer-mechanics/src/World/Continents/Northern-Continent/beacon-crags.ts', fields: {
+    description: 'line',
+  } },
+  { file: 'axiomancer-mobile/state/exploration-maps/beacon-crags.layout.ts', fields: {
   { file: 'axiomancer-mobile/components/combat/encounter/combat-summary.copy.ts', fields: {
     DEFEAT_CAUSE_LINES: 'screen',
   } },
@@ -230,9 +238,13 @@ export const NARRATOR_FIELDS = [
   } },
   // A foe's story and its mercy story (spec 204): the foes ledger's two paragraphs.
   // The story keeps the journal cap so T's Saint Beneath page (J-01) passes word
-  // for word; a mercy story is one ledger paragraph, 120 words at most.
+  // for word; a mercy story is one ledger paragraph, 120 words at most. The
+  // aftermath lines (the victory and defeat screens' one line) take the screen cap.
   { file: 'axiomancer-mechanics/src/Enemy/enemy.library.ts', fields: {
     description: 'line', 'journalEntry.body': 'journal', 'mercyEntry.body': 'foe-story',
+    'finalBlowLines.brutal': 'screen', 'finalBlowLines.quiet': 'screen', 'finalBlowLines.ironic': 'screen',
+    'causeLines.brutal': 'screen', 'causeLines.broken': 'screen', 'causeLines.quiet': 'screen',
+    'mercyLines.spare': 'screen', 'mercyLines.finish': 'screen',
   } },
   { file: 'axiomancer-mechanics/src/Story/story-beats.ts', fields: {
     title: 'line', body: 'journal',

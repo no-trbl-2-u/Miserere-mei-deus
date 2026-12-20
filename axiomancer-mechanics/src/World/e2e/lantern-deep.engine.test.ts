@@ -155,6 +155,12 @@ describe('the Lantern Deep\'s events (D29)', () => {
     });
 });
 
+describe('the removed story is gone from Chapters 2 to 4 (177.12, A13)', () => {
+    it('reads the Charcoal Wood description as its placeholder', () => {
+        expect(getMapDefinition('coastal-continent', 'charcoal-wood').description).toBe('[content] The Charcoal Wood.');
+    });
+});
+
 describe('the Lantern Deep is written: no placeholder left (316.5, A5)', () => {
     const PLACEHOLDER = /\[(?:content|NPC Content Needed)\]/;
 

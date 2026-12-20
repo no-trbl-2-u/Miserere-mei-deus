@@ -1,7 +1,7 @@
 /**
  * The removed story's node blurbs (177.12, A13): every node blurb of the
- * Charcoal Wood and the Beacon Crags reads its place's `[content] <place>.`
- * placeholder, exactly, until its lines are written. The Lantern Deep's are
+ * Charcoal Wood reads its place's `[content] <place>.` placeholder, exactly,
+ * until its lines are written. The Beacon Crags' and the Lantern Deep's are
  * written: none is a placeholder, and each is within the blurb cap.
  */
 
@@ -9,7 +9,7 @@ import { describe, expect, it } from '@jest/globals';
 import { getMapLayout } from '../index';
 
 describe('Chapters 2 to 4 node blurbs are placeholders', () => {
-    for (const mapId of ['charcoal-wood', 'beacon-crags'] as const) {
+    for (const mapId of ['charcoal-wood'] as const) {
         it(`reads every ${mapId} blurb as its label in a placeholder`, () => {
             const layout = getMapLayout(mapId)!;
             expect(layout.nodes.length).toBeGreaterThan(0);
