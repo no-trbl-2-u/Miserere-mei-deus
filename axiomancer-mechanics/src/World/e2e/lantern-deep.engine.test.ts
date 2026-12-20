@@ -99,10 +99,8 @@ describe('the Lantern Deep\'s events (D29)', () => {
     it('opens on the arrival down the stair, at the surface stair (D31): a slot scene, then an empty waypoint', () => {
         const first = resolveMapEvent(standingOn('ld-1'));
         expect(isBeforeScene(first.event)).toBe(true);
-        expect(first.event).toMatchObject({
-            kind: 'cutscene', slot: 'before',
-            lines: ['[content] The Surface Stair.'],
-        });
+        expect(first.event).toMatchObject({ kind: 'cutscene', slot: 'before' });
+        expect((first.event as { lines: readonly string[] }).lines[1]).toMatch(/^Nine hundred and twelve steps/);
         // Only a slot leaves the node owed: the scene is seen, the node unspent.
         expect(first.state.world.currentMap.consumedNodes).not.toContain('ld-1');
         expect(first.state.world.currentMap.seenScenes).toContain('ld-1');
@@ -135,7 +133,8 @@ describe('the Lantern Deep\'s events (D29)', () => {
 
     it('seals the vault door: the Labyrinth never opens in play (THE REVAMP R3a, D54)', () => {
         const r = resolveMapEvent(standingOn('ld-15'));
-        expect(r.event).toEqual({ kind: 'cutscene', lines: ['[content] The Vault Door.'] });
+        expect(r.event.kind).toBe('cutscene');
+        expect((r.event as { lines: readonly string[] }).lines.join(' ')).toContain('no keyhole');
         expect(r.state.world.currentMap.name).toBe('lantern-deep');
         expect(r.state.world.currentMap.currentNode).toBe('ld-15');
     });
@@ -149,27 +148,42 @@ describe('the Lantern Deep\'s events (D29)', () => {
 
     it('seals the deep stair: it leads nowhere and the map stays put (D61)', () => {
         const r = resolveMapEvent(standingOn('ld-18'));
-        expect(r.event).toEqual({ kind: 'cutscene', lines: ['[content] The Deep Stair.'] });
+        expect(r.event.kind).toBe('cutscene');
         expect(r.state.world.currentContinent.name).toBe('northern-continent');
         expect(r.state.world.currentMap.name).toBe('lantern-deep');
         expect(r.state.world.currentMap.currentNode).toBe('ld-18');
     });
 });
 
-describe('the removed story is gone from Chapters 2 to 4 (177.12, A13)', () => {
-    it('reads each map description as its placeholder', () => {
-        expect(getMapDefinition('coastal-continent', 'charcoal-wood').description).toBe('[content] The Charcoal Wood.');
-        expect(getMapDefinition('northern-continent', 'beacon-crags').description).toBe('[content] The Beacon Crags.');
-        expect(lanternDeep.description).toBe('[content] The Lantern Deep.');
+describe('the Lantern Deep is written: no placeholder left (316.5, A5)', () => {
+    const PLACEHOLDER = /\[(?:content|NPC Content Needed)\]/;
+
+    it('reads its map description as written', () => {
+        expect(lanternDeep.description).not.toMatch(PLACEHOLDER);
+        expect(lanternDeep.description).toContain('giant');
     });
 
-    it('reads the rest, hazard and loot lines as their placeholders', () => {
-        const rest = getNodeEventPool('northern-continent', 'lantern-deep', 'ld-2')!;
-        expect(rest.entries[0]!.payload).toMatchObject({ kind: 'rest', description: '[content] The Ferry Landing.' });
-        const hazard = getNodeEventPool('northern-continent', 'lantern-deep', 'ld-4')!;
-        expect(hazard.entries[0]!.payload).toMatchObject({ kind: 'hazard', description: '[content] The North Aqueduct.' });
-        const loot = getNodeEventPool('northern-continent', 'lantern-deep', 'ld-6')!;
-        expect(loot.entries[0]!.payload).toMatchObject({ kind: 'loot-cache', description: '[content] The West Tunnel.' });
+    it('carries no placeholder in any line of its pools, its cache actions included', () => {
+        for (const node of lanternDeep.nodes) {
+            const pool = getNodeEventPool('northern-continent', 'lantern-deep', node.id);
+            for (const entry of pool?.entries ?? []) {
+                expect(JSON.stringify(entry.payload), node.id).not.toMatch(PLACEHOLDER);
+            }
+        }
+    });
+
+    it('names the Creditor at the door fight', () => {
+        const door = getNodeEventPool('northern-continent', 'lantern-deep', 'ld-16')!.entries[0]!.payload;
+        expect(door).toMatchObject({ kind: 'encounter', enemySlug: 'death-beholder' });
+        expect((door as { description?: string }).description).toMatch(/^Obadiah Strand, the Creditor/);
+    });
+
+    it('ends Act 1 at the deep stair on the Keeper asking for the pieces', () => {
+        const stair = getNodeEventPool('northern-continent', 'lantern-deep', 'ld-18')!.entries[0]!.payload as { lines: readonly string[] };
+        expect(stair.lines.length).toBeLessThanOrEqual(6);
+        expect(stair.lines.join(' ')).toContain('I was paid to let the Lamp down');
+        expect(stair.lines.join(' ')).toContain('I forgive nothing');
+        expect(stair.lines.at(-1)).toMatch(/^So I ask it of you\. Give them to me/);
     });
 });
 

@@ -36,7 +36,7 @@ import { MapDefinition } from '../../types';
 const lanternDeep: MapDefinition = {
     name: 'lantern-deep',
     continent: 'northern-continent',
-    description: '[content] The Lantern Deep.',
+    description: 'Under the mountain a city lives in the light it owes for. The largest piece of the Lamp hangs over a giant that sleeps only while it burns, and the light is failing.',
     startingNode: {
         id: 'ld-1',
         location: [0, 0],

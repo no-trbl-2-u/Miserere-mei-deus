@@ -70,29 +70,29 @@ export const lanternDeepLayout: MapLayout = {
     sheet,
     nodes: [
         // ── c0 — the surface stair: arrival down from the glacier shrine ──
-        { id: 'ld-1',  ...at('ld-1'),  label: 'The Surface Stair', description: '[content] The Surface Stair.' },
+        { id: 'ld-1',  ...at('ld-1'),  label: 'The Surface Stair', description: 'The stair comes down through the cavern roof, and far below a light hangs over something vast.' },
         // ── c1 ──
-        { id: 'ld-2',  ...at('ld-2'),  label: 'The Ferry Landing', description: '[content] The Ferry Landing.' },
-        { id: 'ld-3',  ...at('ld-3'),  label: 'The Drowned Temple', description: '[content] The Drowned Temple.' },
-        { id: 'ld-4',  ...at('ld-4'),  label: 'The North Aqueduct', description: '[content] The North Aqueduct.' },
-        { id: 'ld-5',  ...at('ld-5'),  label: 'The Cathedral', description: '[content] The Cathedral.' },
+        { id: 'ld-2',  ...at('ld-2'),  label: 'The Ferry Landing', description: 'Walter Marl rows the black water for the Creditor\'s penny. The rope has parted twice this year.' },
+        { id: 'ld-3',  ...at('ld-3'),  label: 'The Drowned Temple', description: 'The sea\'s drowned stand in the nave facing an altar under water. This is where they were going.' },
+        { id: 'ld-4',  ...at('ld-4'),  label: 'The North Aqueduct', description: 'The Creditor bricked the sluice when the district missed a quarter. The channel is dry and rotten.' },
+        { id: 'ld-5',  ...at('ld-5'),  label: 'The Cathedral', description: 'Its windows face up, to the Lamp. Once nothing in this nave cast a shadow.' },
         // ── c2 ──
-        { id: 'ld-6',  ...at('ld-6'),  label: 'The West Tunnel', description: '[content] The West Tunnel.' },
-        { id: 'ld-7',  ...at('ld-7'),  label: 'The Crystal Grotto', description: '[content] The Crystal Grotto.' },
-        { id: 'ld-8',  ...at('ld-8'),  label: 'The Central Aqueduct', description: '[content] The Central Aqueduct.' },
-        { id: 'ld-9',  ...at('ld-9'),  label: 'The Sleeping Giant', description: '[content] The Sleeping Giant.' },
+        { id: 'ld-6',  ...at('ld-6'),  label: 'The West Tunnel', description: 'Debtors dig the tunnel by the foot. A dead man\'s feet pass to his children.' },
+        { id: 'ld-7',  ...at('ld-7'),  label: 'The Crystal Grotto', description: 'Crystals that hold no light of their own. In them you see yourself, and no one sees you.' },
+        { id: 'ld-8',  ...at('ld-8'),  label: 'The Central Aqueduct', description: 'A Breakwater man, lost before the town boat, hangs in the jelly. His coat\'s elbow is darned.' },
+        { id: 'ld-9',  ...at('ld-9'),  label: 'The Sleeping Giant', description: 'The giant sleeps under the largest piece and casts no shadow. When the light dims, it stirs.' },
         // ── c3 ──
-        { id: 'ld-10', ...at('ld-10'), label: 'The Market Grotto', description: '[content] The Market Grotto.' },
-        { id: 'ld-11', ...at('ld-11'), label: 'The Mushroom Forest', description: '[content] The Mushroom Forest.' },
-        { id: 'ld-12', ...at('ld-12'), label: 'The Ossuary', description: '[content] The Ossuary.' },
+        { id: 'ld-10', ...at('ld-10'), label: 'The Market Grotto', description: 'Light is sold here by the hour and candles weighed like flour. Everyone who buys it is thin.' },
+        { id: 'ld-11', ...at('ld-11'), label: 'The Mushroom Forest', description: 'Pale mushrooms that need no light. The only things in the Deep that owe nothing.' },
+        { id: 'ld-12', ...at('ld-12'), label: 'The Ossuary', description: 'The Creditor stacks the bones of those who died owing, sorted by account, so the sum still reads.' },
         // ── c4 ──
-        { id: 'ld-13', ...at('ld-13'), label: 'The Fortress Gate', description: '[content] The Fortress Gate.' },
-        { id: 'ld-14', ...at('ld-14'), label: 'The Forge', description: '[content] The Forge.' },
-        { id: 'ld-15', ...at('ld-15'), label: 'The Vault Door', description: '[content] The Vault Door.' },
+        { id: 'ld-13', ...at('ld-13'), label: 'The Fortress Gate', description: 'The Creditor\'s gate. Every lamp\'s debt in the land lies behind it, and the gate does not care.' },
+        { id: 'ld-14', ...at('ld-14'), label: 'The Forge', description: 'Lamp cradles cast for the Creditor and stamped with their debt before they cool.' },
+        { id: 'ld-15', ...at('ld-15'), label: 'The Vault Door', description: 'A vault door with no keyhole. The key the Breakwater paid would fit nothing here.' },
         // ── c5 ──
-        { id: 'ld-16', ...at('ld-16'), label: 'The Ruined City', description: '[content] The Ruined City.' },
-        { id: 'ld-17', ...at('ld-17'), label: 'The East Stairs', description: '[content] The East Stairs.' },
+        { id: 'ld-16', ...at('ld-16'), label: 'The Ruined City', description: 'The Creditor\'s counting house. He took a piece of the Lamp in pledge, and it has read him.' },
+        { id: 'ld-17', ...at('ld-17'), label: 'The East Stairs', description: 'The lamplighters\' poles lean by the door. Forty one. There were forty two.' },
         // ── c6 — the door ──
-        { id: 'ld-18', ...at('ld-18'), label: 'The Deep Stair', description: '[content] The Deep Stair.' },
+        { id: 'ld-18', ...at('ld-18'), label: 'The Deep Stair', description: 'The head of the deep stair. Someone sits on the top step, and he has waited long.' },
     ],
 };
