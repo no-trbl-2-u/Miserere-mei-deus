@@ -15,6 +15,14 @@ import type { CoastalContinentMapNames } from './map.library';
  */
 export const STARTING_MAP: CoastalContinentMapNames = 'breakwater';
 
+/** The coast, in the Keeper's voice: the harbour and the wood, and what each burns. */
+export const COASTAL_CONTINENT_BLURB =
+    'The coast runs from the sea wall to the burners\' wood, and every light on it was sold. The harbour burns its lamp where only the keep can see, and the wood is cut from a burying ground.';
+
+/** The north, in the Keeper's voice: the beacon that faces down, and the deep under it. */
+export const NORTHERN_CONTINENT_BLURB =
+    'The north is a mountain whose beacon faces down, and a deep beneath it where the largest light hangs over a sleeper. The cold on the stair keeps whoever it stops.';
+
 /** The two campaign continents, in catalogue order. The labyrinth is not one of them. */
 const CAMPAIGN_CONTINENTS: readonly ContinentName[] = ['coastal-continent', 'northern-continent'];
 
@@ -70,11 +78,11 @@ export function createStartingWorld(startMap: MapName = STARTING_MAP): WorldStat
     };
     const coastal = catalogueOf(
         'coastal-continent',
-        'The coastal continent is a landmass bordered by the sea to the east and west. It is home to a variety of biomes, including forests, mountains, and plains.',
+        COASTAL_CONTINENT_BLURB,
     );
     const northern = catalogueOf(
         'northern-continent',
-        'The northern continent begins underground. Iron caverns climb toward the first city; a river runs on from there. Nobody arrives by daylight.',
+        NORTHERN_CONTINENT_BLURB,
     );
     return {
         world: [coastal, northern],

@@ -1,25 +1,20 @@
 /**
- * The removed story's node blurbs (177.12, A13): every node blurb of the
- * Lantern Deep reads its place's `[content] <place>.` placeholder, exactly.
- * The Charcoal Wood's and the Beacon Crags' blurbs are written.
+ * The removed story's node blurbs (177.12, A13): the Charcoal Wood, Beacon
+ * Crags and Lantern Deep blurbs are all written. None is a placeholder, and
+ * each is within the blurb cap.
  */
 
 import { describe, expect, it } from '@jest/globals';
 import { getMapLayout } from '../index';
 
-describe('Chapter 4 node blurbs are placeholders', () => {
-    for (const mapId of ['lantern-deep'] as const) {
-        it(`reads every ${mapId} blurb as its label in a placeholder`, () => {
-            const layout = getMapLayout(mapId)!;
-            expect(layout.nodes.length).toBeGreaterThan(0);
-            for (const node of layout.nodes) {
-                expect(node.description).toBe(`[content] ${node.label}.`);
-            }
-        });
-    }
-
-    it('reads a blurb word for word', () => {
-        expect(getMapLayout('lantern-deep')!.nodes.find((n) => n.id === 'ld-15')!.description).toBe('[content] The Vault Door.');
+describe('the Lantern Deep blurbs are written', () => {
+    it('has no placeholder and no blurb over 18 words', () => {
+        const layout = getMapLayout('lantern-deep')!;
+        expect(layout.nodes).toHaveLength(18);
+        for (const node of layout.nodes) {
+            expect(node.description).not.toMatch(/\[(?:content|NPC Content Needed)\]/);
+            expect(node.description.split(/\s+/).length).toBeLessThanOrEqual(18);
+        }
     });
 });
 

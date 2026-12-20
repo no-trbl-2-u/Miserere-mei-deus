@@ -25,6 +25,8 @@ export function triggerFired(state: GameState, trigger: StoryTrigger): boolean {
             return heldMaps(state).some(m => m.name === trigger.map && (m.seenScenes ?? []).includes(trigger.node));
         case 'map':
             return heldMaps(state).some(m => m.name === trigger.map);
+        case 'node':
+            return heldMaps(state).some(m => m.name === trigger.map && (m.consumedNodes ?? []).includes(trigger.node));
         case 'boss':
             return (state.codex.defeatedEnemies ?? []).includes(trigger.enemy);
         case 'quest': {

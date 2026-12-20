@@ -248,8 +248,8 @@ describe('the chapter, windmill to far bank', () => {
         s = travelFrom(s, 'bw-b2');
         expect(s.world.currentMap.name).toBe('charcoal-wood');
 
-        // ── The story so far: every beat told, in story order ───────────
-        expect(told(s)).toEqual(STORY_BEATS.map(b => b.id));
+        // ── The story so far: every Chapter 1 beat told, in story order, then the Wood's arrival ──
+        expect(told(s)).toEqual([...STORY_BEATS.filter(b => b.chapter === 1).map(b => b.id), 'cw-burners']);
     });
 });
 
