@@ -325,7 +325,7 @@ head of the deep stair he is present in the flesh.
 | 5 | `ld-5` Cathedral | fight | 1 | Plant | A cathedral built under the great light, its windows set to face up. Once nothing in its nave cast a shadow. | The Keeper only |
 | 6 | `ld-6` West Tunnel | cache | 4 | Character | Debtors dig the tunnel by the foot, the tally chalked beside each, and a dead man's foot passes to his children. The columns are ruled in an old, fine hand. | The Keeper only |
 | 7 | `ld-7` Crystal Grotto | waypoint | 1 | Relief | Crystals that hold no light of their own and give back what you bring. Quiet. | The Keeper only |
-| 8 | `ld-8` Central Aqueduct | elite | 5 | Payoff | The green jelly sits in the aqueduct's basin. A harbour man hangs in it in his boat coat, Ann Greave's brother. His knife is still on his belt. | The Keeper only |
+| 8 | `ld-8` Central Aqueduct | elite | 5 | Payoff | The green jelly sits in the aqueduct's basin. A harbour man hangs in it in his boat coat, one the Breakwater's rocks gave to the sea before the town boat went down. His knife is still on his belt. | The Keeper only |
 | 9 | `ld-9` Sleeping Giant | hazard | 1 | Payoff | The giant asleep under the largest piece. It casts no shadow. The light over it is failing, and when the light dims it turns in its sleep. | The Keeper only |
 | 10 | `ld-10` Market Grotto | rest | 2 | Character | A market where light is sold by the hour and candles are weighed. People thin from it. You rest by a stall that has nothing left to sell. | The Keeper only |
 | 11 | `ld-11` Mushroom Forest | fight | 1 | Relief | Mushrooms that need no light, the only things down here that owe nothing. | The Keeper only |
@@ -401,7 +401,7 @@ them and sends a change through `/bug`.
    - The ossuary stacks debtors' bones by account.
    - The west tunnel's tally is ruled in an old, fine hand: the Keeper's,
      not said.
-   - Ann Greave's brother hangs in the central aqueduct's green jelly.
+   - A drowned Breakwater man, from a wreck before the town boat's, hangs in the central aqueduct's green jelly. (Not Ann Greave's brother: he lives, per the far-bank scene.)
    - The Creditor's own piece is a pledge kept in his counting house.
    - The lamplighters' poles at the east stairs are one short of the count:
      the Keeper's, not said.
