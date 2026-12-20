@@ -156,8 +156,9 @@ describe('the Lantern Deep\'s events (D29)', () => {
 });
 
 describe('the removed story is gone from Chapters 2 to 4 (177.12, A13)', () => {
-    it('reads the Charcoal Wood description as its placeholder', () => {
-        expect(getMapDefinition('coastal-continent', 'charcoal-wood').description).toBe('[content] The Charcoal Wood.');
+    it('reads the Charcoal Wood and Beacon Crags descriptions as written', () => {
+        expect(getMapDefinition('coastal-continent', 'charcoal-wood').description).toMatch(/^A wood that grows out of a burying ground/);
+        expect(getMapDefinition('northern-continent', 'beacon-crags').description).toMatch(/^The beacon burns for no one/);
     });
 });
 

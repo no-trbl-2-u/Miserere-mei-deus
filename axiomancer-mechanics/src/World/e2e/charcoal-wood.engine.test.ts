@@ -18,7 +18,7 @@
 import { describe, expect, it } from 'vitest';
 import { takeTravel } from '../MapEvents/travel';
 
-import { getMapDefinition, createMapState, resolveMapEvent, getNodeEventPool, isBeforeScene } from '../index';
+import { getMapDefinition, createMapState, resolveMapEvent, getNodeEventPool, getNodeScene, isBeforeScene } from '../index';
 import { auditMapTraversal } from '../world.reducer';
 import { createNewGameState } from '../../Game/game.reducer';
 import { EnemiesByMap } from '../../Enemy/enemy.library';
@@ -130,5 +130,39 @@ describe('the Act 1 chain so far', () => {
         const r = { state: takeTravel(offer.state) };
         expect(r.state.world.currentMap.name).toBe('charcoal-wood');
         expect(r.state.world.currentMap.currentNode).toBe('cw-1');
+    });
+});
+
+describe('the Charcoal Wood\'s written lines', () => {
+    const payloadOf = (id: string) => getNodeEventPool('coastal-continent', 'charcoal-wood', id)!.entries[0]!.payload as
+        { description?: string; prompt?: string };
+
+    it('tells the river bridge arrival in three panels, the Keeper under the Lamp last', () => {
+        const scene = getNodeScene('coastal-continent', 'charcoal-wood', 'cw-1')!.before!;
+        expect(scene.lines).toHaveLength(3);
+        expect(scene.lines[0]).toMatch(/^The bridge is two hundred and twelve paces/);
+        expect(scene.lines[1]).toMatch(/^Clearings cut in rings\. Clamps smoking under sod\./);
+        expect(scene.lines[2]).toContain('I stood under it.');
+        expect(scene.description).toBeUndefined();
+    });
+
+    it('names the Collier at the door fight, and every fight carries a line', () => {
+        expect(payloadOf('cw-17').description).toContain('Absalom Tarr, the Collier');
+        for (const id of ['cw-5', 'cw-7', 'cw-10', 'cw-12', 'cw-16', 'cw-19']) {
+            expect(payloadOf(id).description, id).toBeTruthy();
+        }
+    });
+
+    it('gives the well its own host line and the stair cave its prompt', () => {
+        expect(payloadOf('cw-18').description).toMatch(/Hester Coyle keeps it/);
+        expect(payloadOf('cw-20').prompt).toMatch(/the beacon burns\.$/);
+    });
+
+    it('carries no [content] placeholder on any node', () => {
+        for (let i = 2; i <= 20; i++) {
+            const pool = getNodeEventPool('coastal-continent', 'charcoal-wood', `cw-${i}`);
+            expect(JSON.stringify(pool ?? {}), `cw-${i}`).not.toContain('[content]');
+        }
+        expect(charcoalWood.description).not.toContain('[content]');
     });
 });

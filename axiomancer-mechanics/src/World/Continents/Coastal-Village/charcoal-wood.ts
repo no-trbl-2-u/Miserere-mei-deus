@@ -35,7 +35,7 @@ import { MapDefinition } from '../../types';
 const charcoalWood: MapDefinition = {
     name: 'charcoal-wood',
     continent: 'coastal-continent',
-    description: '[content] The Charcoal Wood.',
+    description: 'A wood that grows out of a burying ground, felled by the burners and stacked in clamps and sold back to the living as fire, by the night.',
     startingNode: {
         id: 'cw-1',
         location: [0, 0],
