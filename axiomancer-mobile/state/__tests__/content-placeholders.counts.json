@@ -9,18 +9,10 @@
   "axiomancer-mechanics/src/World/MapEvents/content.ts": 45,
   "axiomancer-mechanics/src/World/MapEvents/types.ts": 3,
   "axiomancer-mechanics/src/World/breakwater-chapter.questline.ts": 5,
-  "axiomancer-mobile/components/combat/encounter/combat-summary.copy.ts": 3,
   "axiomancer-mobile/state/actions.ts": 1,
   "axiomancer-mobile/state/cache/store-actions.ts": 1,
   "axiomancer-mobile/state/exploration-maps/beacon-crags.layout.ts": 17,
   "axiomancer-mobile/state/exploration-maps/charcoal-wood.layout.ts": 20,
   "axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts": 18,
-  "axiomancer-mobile/state/presenters/blacksmith.copy.ts": 1,
-  "axiomancer-mobile/state/presenters/cache.engine.ts": 2,
-  "axiomancer-mobile/state/presenters/death-return.copy.ts": 3,
-  "axiomancer-mobile/state/presenters/game-over.copy.ts": 2,
-  "axiomancer-mobile/state/presenters/hazard-rules.copy.ts": 4,
-  "axiomancer-mobile/state/presenters/relic-source.copy.ts": 1,
-  "axiomancer-mobile/state/presenters/village.copy.ts": 4,
-  "axiomancer-mobile/state/presenters/village.engine.ts": 1
+  "axiomancer-mobile/state/presenters/cache.engine.ts": 2
 }

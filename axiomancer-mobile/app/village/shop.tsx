@@ -36,7 +36,6 @@ import {
     VILLAGE_SHOP_LEAVE_LABEL,
     VILLAGE_SHOP_TITLE,
     VILLAGE_SHOPKEEPER_EYEBROW,
-    VILLAGE_SHOPKEEPER_LINE,
     villageCounterNote,
     villagePurseLine,
     villageRefusalNote,
@@ -105,7 +104,7 @@ export default function VillageShopScreen() {
             purse={villagePurseLine(vm.currency, vm.health, vm.maxHealth)}
             role="shopkeeper"
             keeperEyebrow={VILLAGE_SHOPKEEPER_EYEBROW}
-            keeperLine={VILLAGE_SHOPKEEPER_LINE}
+            keeperLine={vm.keepers.shopkeeper}
             backLabel={VILLAGE_SHOP_LEAVE_LABEL}
             onBack={back}
             testIDPrefix="village-shop"

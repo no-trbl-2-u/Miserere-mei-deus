@@ -31,7 +31,7 @@ import {
 import type { AppStoreState } from '@/state/store';
 import { rewardCardVMs, type CombatCardVM } from './combat-encounter.engine';
 import { equipmentEffectLine } from './equipment-effect-line';
-import { villageRestEffect } from './village.copy';
+import { villageKeeperLines, villageRestEffect, type VillageKeeperLines } from './village.copy';
 
 export interface VillageMerchantVM {
     name: string;
@@ -117,11 +117,14 @@ export interface VillageVM {
     active: boolean;
     villageName: string;
     body: string;
-    /**
-     * The host's line on the hub (V-02b): the village's own description when
-     * the event carries one, else the `[content]` placeholder until T writes it.
-     */
+    /** The host's line on the hub (V-02b): the village's own description. */
     hostLine: string;
+    /**
+     * This village's keepers' words (the innkeeper, the bed, the shopkeeper),
+     * by the node the player stands on; a village off the table, or no node,
+     * gets the lines true in any village.
+     */
+    keepers: VillageKeeperLines;
     merchants: readonly VillageMerchantVM[];
     currency: number;
     health: number;
@@ -160,6 +163,7 @@ const EMPTY_VM: VillageVM = Object.freeze({
     villageName: '',
     body: '',
     hostLine: '',
+    keepers: villageKeeperLines(null),
     merchants: Object.freeze([]),
     currency: 0,
     health: 0,
@@ -190,12 +194,16 @@ export function removableCards(deck: readonly string[]): VillageRemovableCardVM[
  *
  * @param state - the event slice (the pending `village` payload and this
  *   visit's record), the player (purse, VITAE, deck) and the flags (the deck's
- *   loadout).
+ *   loadout). The village's node, for its keepers' words, is read from
+ *   `world` when given, else from the state the pending event resolved on.
  * @returns the render-ready `VillageVM`, or the inactive `EMPTY_VM` when no
  *   village event is pending.
  */
 export function selectVillageVM(
-    state: Pick<AppStoreState, 'event' | 'player'> & { flags?: readonly string[] },
+    state: Pick<AppStoreState, 'event' | 'player'> & {
+        flags?: readonly string[];
+        world?: { currentMap?: { currentNode?: string } } | null;
+    },
 ): VillageVM {
     const pending = state.event?.pending;
     if (!pending || pending.event.kind !== 'village') return EMPTY_VM;
@@ -279,6 +287,9 @@ export function selectVillageVM(
         active: true,
         villageName: event.villageName,
         hostLine: event.description,
+        keepers: villageKeeperLines(
+            state.world?.currentMap?.currentNode ?? pending.state?.world?.currentMap?.currentNode,
+        ),
         body: event.description,
         merchants,
         currency,

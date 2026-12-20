@@ -109,7 +109,7 @@ export default function VillageScreen() {
                         {villagePurseLine(vm.currency, vm.health, vm.maxHealth)}
                     </Text>
                     <Text style={styles.hostEyebrow}>{VILLAGE_HOST_EYEBROW}</Text>
-                    <Text style={styles.hostLine} testID="village-host-line">“{vm.hostLine}”</Text>
+                    <Text style={styles.hostLine} testID="village-host-line">{vm.hostLine}</Text>
 
                     <View style={styles.stage} testID="village-stage">
                         <View style={styles.host} pointerEvents="none" testID="village-host">

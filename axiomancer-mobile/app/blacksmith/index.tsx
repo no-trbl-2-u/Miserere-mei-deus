@@ -173,7 +173,8 @@ export default function BlacksmithScreen() {
     const AXM = usePalette();
     const slice = useGameState((s) => s.blacksmith);
     const regionPlate = useGameState((s) => mapBackdropFor(s.world?.currentMap?.name));
-    const vm = useMemo(() => selectBlacksmithVM({ blacksmith: slice }), [slice]);
+    const world = useGameState((s) => s.world);
+    const vm = useMemo(() => selectBlacksmithVM({ blacksmith: slice, world }), [slice, world]);
     const actions = useGameActions();
     const router = useRouter();
     const [chosen, setChosen] = useState<BlacksmithDieVM['color']>('heart');

@@ -10,8 +10,21 @@
 
 import { arrivalLineAt, breakwaterEncounterTier, breakwaterPlaceAt, heldRoadPlaceAt } from '@mechanics';
 import {
-    BOSS_CARD_SUBTITLE, ELITE_CHIP, heldRoadLine,
+    bossCardSubtitle, ELITE_CHIP, heldRoadLine,
 } from '@/components/combat/encounter/reveal.copy';
+
+/** Act 1's maps by their node ids' prefix (`bw-k2` is the Breakwater's), for the boss card's subtitle. */
+const ACT1_MAP_BY_NODE_PREFIX: Readonly<Record<string, string>> = Object.freeze({
+    bw: 'breakwater',
+    cw: 'charcoal-wood',
+    bc: 'beacon-crags',
+    ld: 'lantern-deep',
+});
+
+/** The Act 1 map a node id belongs to, or undefined off Act 1's maps. */
+export function act1MapOfNode(nodeId: string | undefined): string | undefined {
+    return nodeId === undefined ? undefined : ACT1_MAP_BY_NODE_PREFIX[nodeId.split('-')[0]!];
+}
 
 export type RevealTier = 'fight' | 'elite' | 'boss';
 
@@ -34,7 +47,7 @@ export function buildRevealFrame(nodeId: string | undefined): RevealFrameVM {
         tier,
         arrivalLine: arrivalLineAt(nodeId) ?? null,
         heldLine: heldPlace === undefined ? null : heldRoadLine(heldPlace),
-        bossCard: tier === 'boss' ? { place: place ?? '', subtitle: BOSS_CARD_SUBTITLE } : null,
+        bossCard: tier === 'boss' ? { place: place ?? '', subtitle: bossCardSubtitle(act1MapOfNode(nodeId)) } : null,
     };
 }
 

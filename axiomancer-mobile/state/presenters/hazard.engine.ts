@@ -474,20 +474,20 @@ export function hazardMeterSpokenLabel(meter: HazardMeterVM): string {
 const OUTCOME_COPY: Record<HazardOutcomeTier, { word: string; sub: string; line: string; cta: string }> = {
     perfect: {
         word: 'PERFECT',
-        sub: 'EVERY ROUND HELD — FLAWLESS PASSAGE',
-        line: 'Not one stone gave way beneath you.',
+        sub: 'EVERY ROUND HELD',
+        line: 'Nothing here took anything from you. I mark it, because it is rare.',
         cta: '✠ CLAIM YOUR DUE ›',
     },
     complete: {
         word: 'COMPLETE',
-        sub: 'YOU CROSSED — BLOODIED BUT ALIVE',
-        line: 'The far side holds. Some of you stayed behind.',
+        sub: 'ACROSS, AND BLOODIED',
+        line: 'You come through and leave some of your blood on the way. The ground keeps it.',
         cta: '✠ CLAIM YOUR DUE ›',
     },
     failure: {
         word: 'FAILURE',
-        sub: 'THE PATH TOOK EVERYTHING',
-        line: 'You fall, and the cliff keeps what it caught.',
+        sub: 'THE GROUND TOOK ITS SHARE',
+        line: 'You go down, and the ground keeps what it caught. It has kept others, and it was not hungry for you in particular.',
         cta: '✠ FACE THE COST ›',
     },
 };

@@ -63,7 +63,7 @@ describe('HazardHeader', () => {
     });
 
     it('draws the subtitle under the title when the vm has one', () => {
-        const { getByTestId, queryByTestId, rerender } = render(<HazardHeader vm={{ ...vm, title: 'The wreck', subtitle: 'CRACKED CLIFF PATH' } as HazardViewModel} />);
+        const { getByTestId, queryByTestId, rerender } = render(<HazardHeader vm={{ ...vm, title: 'The wreck', subtitle: 'THE FAILING LEDGE' } as HazardViewModel} />);
         expect(getByTestId('hazard-header-subtitle')).toBeTruthy();
         rerender(<HazardHeader vm={vm} />);
         expect(queryByTestId('hazard-header-subtitle')).toBeNull();

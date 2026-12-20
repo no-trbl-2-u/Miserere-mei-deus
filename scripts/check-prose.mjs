@@ -71,6 +71,9 @@ export const CONTENT_SURFACES = [
   'axiomancer-mobile/state/presenters/quest.copy.ts',
   'axiomancer-mobile/state/presenters/village.copy.ts',
   'axiomancer-mobile/state/presenters/relic-source.copy.ts',
+  // Spec 316 (316.6): the smith's lines and the hazard puzzle's rules lines.
+  'axiomancer-mobile/state/presenters/blacksmith.copy.ts',
+  'axiomancer-mobile/state/presenters/hazard-rules.copy.ts',
   // Spec 205 (SO1b): the story beats the journal's Story page tells.
   'axiomancer-mechanics/src/Story/story-beats.ts',
 ]
@@ -211,9 +214,21 @@ export const NARRATOR_FIELDS = [
   { file: 'axiomancer-mobile/state/presenters/game-over.copy.ts', fields: {
     GAME_OVER_BODY: 'screen',
   } },
-  // The rest counter line only; the innkeeper and shopkeeper lines are spoken (the People).
+  // The bed's line is screen copy; the keepers' lines (the People, or the
+  // Narrator for the manor's unnamed keepers) take the description cap.
   { file: 'axiomancer-mobile/state/presenters/village.copy.ts', fields: {
-    VILLAGE_REST_LINE: 'screen',
+    VILLAGE_REST_LINE: 'screen', rest: 'screen',
+    VILLAGE_INNKEEPER_LINE: 'line', VILLAGE_SHOPKEEPER_LINE: 'line', innkeeper: 'line', shopkeeper: 'line',
+  } },
+  { file: 'axiomancer-mobile/state/presenters/blacksmith.copy.ts', fields: {
+    BLACKSMITH_SMITH_LINE: 'line', BLACKSMITH_SMITH_LINES: 'line',
+  } },
+  // The old hazard board's scene lines (spec 316, 316.6).
+  { file: 'axiomancer-mechanics/src/World/Hazard/hazard.content.ts', fields: {
+    scenario: 'line', intro: 'line',
+  } },
+  { file: 'axiomancer-mobile/state/presenters/mercy-check.copy.ts', fields: {
+    title: 'screen', sub: 'screen',
   } },
   { file: 'axiomancer-mobile/state/presenters/relic-source.copy.ts', fields: {
     questRewardSource: 'screen', spareGearSource: 'screen', eliteDropSource: 'screen',

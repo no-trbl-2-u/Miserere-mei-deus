@@ -563,7 +563,7 @@ describe('selectEventViewModel: narrative-choice composition', () => {
         const store = makeStore();
         setPending(store, makeVillageResult());
         const vm = selectEventViewModel(store.getState());
-        expect(vm.body).toBe('Roofs and smoke.');
+        expect(vm.body).toBe('Roofs and smoke, and someone at a door already naming a price.');
     });
 
     it('village body prefers the authored description over the placeholder (Phase 58)', () => {
@@ -597,7 +597,7 @@ describe('selectEventViewModel: narrative-choice composition', () => {
 
     it('canSkip is true on rest event with long body (forced by long description)', () => {
         const store = makeStore();
-        // Default body for rest is 'A quiet place.' (short); we override
+        // Default body for rest is the short generic line; we override
         // by passing an event with a description in a real flow. For the
         // pure VM test here, the canSkip threshold is body.length > 240
         // and the rest default is short, so this expects false:

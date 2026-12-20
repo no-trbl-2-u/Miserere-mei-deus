@@ -859,7 +859,7 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
         eventCallout: null,
         legend: {
             // SEALED, not SHUT: the counter at the other end of this strip
-            // says 'N sealed', the node tap-tip says 'This path is sealed.',
+            // says 'N sealed', the node tap-tip says 'This path is sealed. ...',
             // and every locked node's accessible name ends 'sealed'.
             left: MAP_LEGEND_LEFT,
             // Count the nodes the pips are drawn from (`classifyNode`), not
