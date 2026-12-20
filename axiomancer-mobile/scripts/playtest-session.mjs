@@ -177,6 +177,17 @@ export function buildSessionRecord({ agent, pid, controlPort, baseUrl, options, 
  * Resolve a caller's path against the caller's own cwd, not the session's.
  * Under `npm run` the cwd is the package; npm keeps the caller's in INIT_CWD.
  */
+export const FALLBACK_CHROME = '/opt/pw-browsers/chromium'
+
+// Which browser the launcher uses: PLAYTEST_SESSION_CHROME wins; else the
+// image's own chromium when Playwright's pinned build is not on disk (a cloud
+// container ships a different build); else undefined, Playwright's default.
+export function resolveChromePath({ env = {}, defaultExists, fallbackExists, fallback = FALLBACK_CHROME }) {
+    if (env.PLAYTEST_SESSION_CHROME) return env.PLAYTEST_SESSION_CHROME
+    if (!defaultExists && fallbackExists) return fallback
+    return undefined
+}
+
 export function callerPath(path, cwd = process.env.INIT_CWD ?? process.cwd()) {
     return isAbsolute(path) ? path : resolve(cwd, path)
 }
@@ -402,7 +413,12 @@ async function serve(raw) {
     const { agent, options } = JSON.parse(raw)
     const { chromium } = await import('playwright')
     const launch = { headless: true }
-    if (process.env.PLAYTEST_SESSION_CHROME) launch.executablePath = process.env.PLAYTEST_SESSION_CHROME
+    const chromePath = resolveChromePath({
+        env: process.env,
+        defaultExists: existsSync(chromium.executablePath()),
+        fallbackExists: existsSync(FALLBACK_CHROME),
+    })
+    if (chromePath) launch.executablePath = chromePath
     const browser = await chromium.launch(launch)
     let staticServer = null
     let baseUrl = options.baseUrl
