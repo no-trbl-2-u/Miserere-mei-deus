@@ -1,9 +1,6 @@
 {
-  "axiomancer-mechanics/src/World/Continents/Coastal-Village/breakwater-chapter.ts": 1,
-  "axiomancer-mechanics/src/World/Continents/Coastal-Village/charcoal-wood.ts": 1,
   "axiomancer-mechanics/src/World/LootCacheChoice/lootcachechoice.engine.ts": 1,
-  "axiomancer-mechanics/src/World/MapEvents/arrival-lines.ts": 3,
-  "axiomancer-mechanics/src/World/MapEvents/content.ts": 13,
+  "axiomancer-mechanics/src/World/MapEvents/arrival-lines.ts": 1,
   "axiomancer-mechanics/src/World/MapEvents/types.ts": 3,
   "axiomancer-mobile/state/actions.ts": 1,
   "axiomancer-mobile/state/cache/store-actions.ts": 1,

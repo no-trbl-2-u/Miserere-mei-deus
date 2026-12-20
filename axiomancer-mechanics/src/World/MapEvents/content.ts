@@ -19,7 +19,6 @@ import {
     registerNodeScene,
     setNodeEventPoolOverride,
 } from './resolve-map-event';
-import { PLACEHOLDER_CACHE_ACTIONS } from './types';
 import type { CutscenePayload, LootCacheActionLines, MapEventPayload, MapEventPool, NodeScene, QuestGiver } from './types';
 import type { EnemySlug } from '../../Enemy/enemy.library';
 import type { EnemyDifficulty } from '../../Enemy/types';
