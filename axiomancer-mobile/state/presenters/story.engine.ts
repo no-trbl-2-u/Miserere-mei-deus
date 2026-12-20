@@ -17,13 +17,16 @@ export type StoryInput = Pick<GameState, 'codex'>;
 export const STORY_TITLE = 'STORY';
 export const STORY_BACK_LABEL = 'BACK';
 export const STORY_ROW_EMPTY_LINE = 'Nothing told yet.';
-export const STORY_PAGE_EMPTY_LINE = 'The story has not begun. Walk on.';
+export const STORY_PAGE_EMPTY_LINE = 'Nothing is told yet. The telling starts at the sea, and it keeps the count of every step you take from there.';
 export const STORY_ROW_HINT = 'Open the story so far';
 export const STORY_UNREAD_LABEL = 'NEW';
 
 /** The chapters' names, keyed `act-chapter`; a chapter not listed is headed by its number alone. */
 const CHAPTER_NAMES: Readonly<Record<string, string>> = {
     '1-1': 'THE BREAKWATER',
+    '1-2': 'THE CHARCOAL WOOD',
+    '1-3': 'THE BEACON CRAGS',
+    '1-4': 'THE LANTERN DEEP',
 };
 
 /** `ACT 1 · CHAPTER 1 · THE BREAKWATER`. */

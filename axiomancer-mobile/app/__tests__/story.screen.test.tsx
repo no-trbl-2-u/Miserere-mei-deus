@@ -48,7 +48,7 @@ function mountStory(store: ReturnType<typeof storeWith>) {
 describe('/story: the page', () => {
     it('shows the empty line and no chapter while nothing is told', () => {
         mountStory(storeWith({}));
-        expect(screen.getByTestId('story-empty').props.children).toBe('The story has not begun. Walk on.');
+        expect(screen.getByTestId('story-empty').props.children).toBe('Nothing is told yet. The telling starts at the sea, and it keeps the count of every step you take from there.');
         expect(screen.queryByTestId('story-chapter-1-1')).toBeNull();
     });
 
@@ -130,7 +130,10 @@ describe('the journal STORY row', () => {
 describe('story.engine', () => {
     it('heads a chapter with its name where it has one, else its number alone', () => {
         expect(storyChapterHeading(1, 1)).toBe('ACT 1 · CHAPTER 1 · THE BREAKWATER');
-        expect(storyChapterHeading(1, 2)).toBe('ACT 1 · CHAPTER 2');
+        expect(storyChapterHeading(1, 2)).toBe('ACT 1 · CHAPTER 2 · THE CHARCOAL WOOD');
+        expect(storyChapterHeading(1, 3)).toBe('ACT 1 · CHAPTER 3 · THE BEACON CRAGS');
+        expect(storyChapterHeading(1, 4)).toBe('ACT 1 · CHAPTER 4 · THE LANTERN DEEP');
+        expect(storyChapterHeading(2, 1)).toBe('ACT 2 · CHAPTER 1');
     });
 
     it('builds the page and row from the codex alone', () => {
@@ -148,6 +151,6 @@ describe('story.engine', () => {
 
     it('lists a later chapter under its own heading', () => {
         const page = selectStoryPage({ codex: { storyBeats: ['a', 'd'] } as never });
-        expect(page.chapters.map((c) => c.heading)).toEqual(['ACT 1 · CHAPTER 1 · THE BREAKWATER', 'ACT 1 · CHAPTER 2']);
+        expect(page.chapters.map((c) => c.heading)).toEqual(['ACT 1 · CHAPTER 1 · THE BREAKWATER', 'ACT 1 · CHAPTER 2 · THE CHARCOAL WOOD']);
     });
 });

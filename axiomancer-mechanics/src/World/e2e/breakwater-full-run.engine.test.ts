@@ -82,9 +82,9 @@ describe('the whole chapter, played from a new game', () => {
     it('travels from the far bank into the Charcoal Wood', () => {
         const { final } = run;
         expect(final.world.currentMap.name).toBe('charcoal-wood');
-        // Every beat of the story was told on the way.
+        // Every Chapter 1 beat was told on the way, and the Wood's arrival on crossing.
         const told = gameReducer(final, { type: 'SAVE_GAME' }).codex.storyBeats ?? [];
-        expect(told).toEqual(STORY_BEATS.map(b => b.id));
+        expect(told).toEqual([...STORY_BEATS.filter(b => b.chapter === 1).map(b => b.id), 'cw-burners']);
     });
 
     it('leaves the state the chapter summary reads true to the run', () => {
