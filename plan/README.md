@@ -121,6 +121,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (held: T, 2026-12-07) | 3 left |
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
 | 213 | Chapter 1 ships as v1.9.8: the run proven end to end, three screen fixes, and one version everywhere | [213-rx1-chapter1-release-198.md](213-rx1-chapter1-release-198.md) | planned (**Asap**: RX1a, RX1b, RX1c) | 1 left |
+| 316 | Every line written: no placeholder left, and every line serves the story | [316-sw1-every-line-written.md](316-sw1-every-line-written.md) | planned (T, 2026-12-20: heads down now) | 10 left |
 | 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 1 left |
 
 ## How the loop reads this folder
