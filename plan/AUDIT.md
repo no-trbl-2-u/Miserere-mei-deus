@@ -45,6 +45,27 @@
 
 ## Pending
 
+### [ ] [debt] `keyword-atlas.md:67`: The SACRIFICE row still says "Crimson Return" (now Debt Forgiven); the PR updated combat.md and… (PR #2072 review, 2026-12-20)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2072 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2072#issuecomment-7881230559). `axiomancer-mechanics/docs/keyword-atlas.md:67`: [a1:seams][control] The SACRIFICE row still says "Crimson Return" (now Debt Forgiven); the PR updated combat.md and game-model.md but not this file.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [debt] `keyword-atlas.md:48`: The LEECH row still says "the Ruby Tithe and Open Vein signatures"; they are now Owed in Blood and… (PR #2072 review, 2026-12-20)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2072 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2072#issuecomment-7881230559). `axiomancer-mechanics/docs/keyword-atlas.md:48`: [a1:seams][control] The LEECH row still says "the Ruby Tithe and Open Vein signatures"; they are now Owed in Blood and Settle Up, and "Open Vein" is also a live Blood Price card, so it reads as the card.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `combat.signature.test.ts:283`: Nothing pins the six new descriptions or the Lee Shore, Borrowed Light and Stand the Tide names… (PR #2072 review, 2026-12-20)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2072 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2072#issuecomment-7881230559). `axiomancer-mechanics/src/Combat/combat.signature.test.ts:283`: [tests] Nothing pins the six new descriptions or the Lee Shore, Borrowed Light and Stand the Tide names; blood-price.engine.test.ts and CombatEncounterPanel.screen-events.test.tsx pass on the parent (could-not-fail).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `hazard-stakes.engine.ts:19`: `selectCurrentNodePlace` is imported but never used; the place is still computed inline at lines… (PR #2063 review, 2026-12-20)
 - category: finding
 - impact: 5
