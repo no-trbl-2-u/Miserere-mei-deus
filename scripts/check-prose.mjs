@@ -64,6 +64,9 @@ export const CONTENT_SURFACES = [
   'axiomancer-mechanics/src/World/breakwater-chapter.questline.ts',
   'axiomancer-mechanics/src/World/Continents/Coastal-Village/breakwater-chapter.ts',
   'axiomancer-mobile/state/exploration-maps/breakwater.layout.ts',
+  // The Charcoal Wood's map description and blurbs.
+  'axiomancer-mechanics/src/World/Continents/Coastal-Village/charcoal-wood.ts',
+  'axiomancer-mobile/state/exploration-maps/charcoal-wood.layout.ts',
   // Spec 316 (SW1e): the Lantern Deep's map description and node blurbs.
   'axiomancer-mechanics/src/World/Continents/Northern-Continent/lantern-deep.ts',
   'axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts',
@@ -199,6 +202,7 @@ export const NARRATOR_FIELDS = [
     description: 'line', prompt: 'line', lockedLine: 'line', turnInLine: 'line', BREAKWATER_REST_DREAMS: 'line',
     card: 'cache-action', item: 'cache-action', lines: 'story',
     BREAKWATER_HAZARD_LINES: 'line', BREAKWATER_REST_LINES: 'line', BREAKWATER_SMITH_LINES: 'line', ANVIL_LINE: 'line',
+    CW_CAMP_NODES: 'line', CW_HAZARD_NODES: 'line', CW_WELL_LINE: 'line',
     LD_CAMP_NODES: 'line', LD_FORGE_LINE: 'line',
     BC_CAMP_NODES: 'line', BC_FALLS_LINE: 'line',
   } },
@@ -212,6 +216,12 @@ export const NARRATOR_FIELDS = [
     KEEP_GATE_REASON: 'line', BRIDGE_GATE_REASON: 'line', description: 'line',
   } },
   { file: 'axiomancer-mobile/state/exploration-maps/breakwater.layout.ts', fields: {
+    description: 'map-blurb',
+  } },
+  { file: 'axiomancer-mechanics/src/World/Continents/Coastal-Village/charcoal-wood.ts', fields: {
+    description: 'line',
+  } },
+  { file: 'axiomancer-mobile/state/exploration-maps/charcoal-wood.layout.ts', fields: {
     description: 'map-blurb',
   } },
   { file: 'axiomancer-mechanics/src/World/Continents/Northern-Continent/lantern-deep.ts', fields: {

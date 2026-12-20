@@ -209,6 +209,18 @@ test('the content.ts Narrator fields cover the quest turn-in line', () => {
   assert.equal(row.fields.turnInLine, 'line')
 })
 
+test('the Charcoal Wood lines are Narrator fields at their caps', () => {
+  const content = NARRATOR_FIELDS.find((r) => r.file.endsWith('MapEvents/content.ts')).fields
+  assert.equal(content.CW_CAMP_NODES, 'line')
+  assert.equal(content.CW_HAZARD_NODES, 'line')
+  assert.equal(content.CW_WELL_LINE, 'line')
+  const map = NARRATOR_FIELDS.find((r) => r.file.endsWith('Coastal-Village/charcoal-wood.ts'))
+  const layout = NARRATOR_FIELDS.find((r) => r.file.endsWith('exploration-maps/charcoal-wood.layout.ts'))
+  assert.equal(map.fields.description, 'line')
+  assert.equal(layout.fields.description, 'map-blurb')
+  assert.ok(CONTENT_SURFACES.includes(map.file) && CONTENT_SURFACES.includes(layout.file))
+})
+
 test('the surface caps are the ones T kept (2026-11-12)', () => {
   const caps = Object.fromEntries(Object.entries(NARRATOR_SURFACES).map(([k, v]) => [k, v.cap]))
   assert.deepEqual(caps, {

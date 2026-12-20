@@ -790,9 +790,9 @@ export const BW_NODE_SCENES: ReadonlyArray<NodeSceneEntry> = [
 //
 // The Charcoal Wood uses the shared builders (hazard and loot, the caverns'
 // camp) and the northern forest's roster. It
-// adds no enemy, NPC, item or event kind of its own; the one-line
-// descriptions and the two arrival lines sit on the plate's landmarks (see
-// `Continents/Coastal-Village/charcoal-wood.ts`).
+// adds no enemy, NPC, item or event kind of its own. Every line follows the
+// Charcoal Wood beat sheet in `content/story/story-overview.md`: each node's
+// stop, job and speaker, in the order a player meets them.
 //
 // Kind spread over 20 nodes: 7 encounter, 3 rest, 3 loot-cache,
 // 3 empty waypoints, 1 hazard, 1 village (the Anvil, cw-18), 1 start node
@@ -820,12 +820,18 @@ const CW_FIGHT_LEVEL_EARLY = 2;
 const CW_FIGHT_LEVEL_LATE = 3;
 const CW_DOOR_LEVEL = 2;
 
-/** Arrival over the river bridge from the Breakwater. */
+/**
+ * Arrival over the river bridge from the Breakwater, told in panels. Like the
+ * Breakwater's scenes it has no `description`: the panels are the scene.
+ */
 const cwArrival: CutscenePayload = {
     kind: 'cutscene',
     scene: 'charcoal-wood-arrival',
-    lines: ['[content] The River Bridge.'],
-    description: '[content] The River Bridge.',
+    lines: [
+        'The bridge is two hundred and twelve paces from the chain to the far bank. I have walked it both ways. At the middle the water under you turns from clear to grey. The smoke that stood over this country all down the coast comes to meet you, and it smells of wet sod and of what lies under the sod.',
+        'Clearings cut in rings. Clamps smoking under sod. The burners are black to the eyes and they do not look up. Each mound breathes at a seam where the turf is cut back, and a man sits by every one with a rake across his knees and will sit there until morning, and in the morning he will be paid.',
+        'There was no fire to sell in this country once, for the Lamp hung over it and that was light enough for any man. I stood under it. I looked down and there was nothing at my feet, no shadow, and I did not think it strange. I was young and supposed it would hang there always.',
+    ],
 };
 
 export function cwEncounterPool(nodeId: string, foe: ActOneFoe): MapEventPool {
@@ -844,17 +850,38 @@ export function cwEncounterPool(nodeId: string, foe: ActOneFoe): MapEventPool {
 
 export const CW_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
     // c1 — the gibbet
-    'cw-5':  { slug: 'float-eye', level: CW_FIGHT_LEVEL_EARLY },
+    'cw-5':  {
+        slug: 'float-eye', level: CW_FIGHT_LEVEL_EARLY,
+        description: 'The gibbet’s cage hangs empty and turns on its chain with no wind to turn it. A thing risen with the smoke looks at you as if you were a light.',
+    },
     // c2 — the stone circle, the footbridge
-    'cw-7':  { slug: 'float-eye', level: CW_FIGHT_LEVEL_EARLY },
-    'cw-10': { slug: 'float-eye', level: CW_FIGHT_LEVEL_EARLY },
+    'cw-7':  {
+        slug: 'float-eye', level: CW_FIGHT_LEVEL_EARLY,
+        description: 'Stones older than the Lamp stand in a ring, and the burners go around it. Under the Lamp they cast no shadow. I stood among them and saw it.',
+    },
+    'cw-10': {
+        slug: 'float-eye', level: CW_FIGHT_LEVEL_EARLY,
+        description: 'The footbridge went soft in the thaw and a burner’s handcart went through it with the load still roped on. He did not let go of the shafts. Something watches you from the water.',
+    },
     // c3 — the root graveyard: the Green Jelly mid-region
-    'cw-12': { slug: 'green-jelly', level: CW_FIGHT_LEVEL_LATE, difficulty: 'elite' },
+    'cw-12': {
+        slug: 'green-jelly', level: CW_FIGHT_LEVEL_LATE, difficulty: 'elite',
+        description: 'The burying ground the wood grows from. The burners fell what roots in the graves and sell it to the mourners as fire by the night. Something green keeps the rest.',
+    },
     // c4 — the rock chapel, the wayside cross, the east cave
-    'cw-16': { slug: 'float-eye', level: CW_FIGHT_LEVEL_LATE },
-    // The door fight, alone in its column: the exit's only way in.
-    'cw-17': { slug: 'death-beholder', level: CW_DOOR_LEVEL, isBoss: true },
-    'cw-19': { slug: 'float-eye', level: CW_FIGHT_LEVEL_LATE },
+    'cw-16': {
+        slug: 'float-eye', level: CW_FIGHT_LEVEL_LATE,
+        description: 'A chapel cut into the rock. The Collier’s daughter lies here. He sold the fire that would have kept her through that winter. Her shoes are still on the step.',
+    },
+    // The door fight, alone in its column: the exit's only way in. Its lord is named here.
+    'cw-17': {
+        slug: 'death-beholder', level: CW_DOOR_LEVEL, isBoss: true,
+        description: 'Under the wayside cross the oldest kiln is banked over the piece Absalom Tarr, the Collier, buried there. Each night he covered it so as not to see, and each night he uncovered it to look. Now only the looking is left.',
+    },
+    'cw-19': {
+        slug: 'float-eye', level: CW_FIGHT_LEVEL_LATE,
+        description: 'Caves lie in the south where many have entered only to exit as a shadow of who they once were. They went in to wait out the cold.',
+    },
 };
 
 /**
@@ -862,21 +889,45 @@ export const CW_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
  * wood has none (the hunting lodge is shut; you sleep on its porch).
  */
 const CW_CAMP_NODES: Record<string, string> = {
-    'cw-9':  '[content] The Hunting Lodge.',
-    'cw-11': '[content] The Stilt Cottage.',
-    'cw-15': '[content] The Woodcutters’ Camp.',
+    'cw-9':  'The hunting lodge is barred and you sleep on its porch under the antlers nailed there. Under the Lamp no one hunted, for nothing could hide, and so nothing ran. I remember the deer standing in the open like cattle.',
+    'cw-11': 'A cottage stands on stilts above the flood ground, and whoever built it left the ladder down for the next one. You climb and pull it up after you and sleep above the water, and nothing below can reach.',
+    'cw-15': 'Caleb Sowerby, the burners’ reeve, gives the price before he gives his name. He says, The first night at the fire is free. That is how the second is sold. Then he says, Evening, and makes room for you on the log.',
 };
 
 const CW_HAZARD_NODES: Record<string, string> = {
-    'cw-3':  '[content] The Ruined Shrine.',
+    'cw-3':  'Before the shrine the bowls hold charcoal where a pilgrim once left bread, for here even prayer is paid in fire. The flags are laid thin over the old kiln pits, and they give under you.',
 };
 
+/** The ruined tower's two action lines: the card choice climbs, the goods choice searches the warden. */
+const CW_TOWER_CACHE_ACTIONS: LootCacheActionLines = Object.freeze({
+    card: 'Climb the bare wall to the cradle and see what the warden watched for',
+    item: 'Search the warden’s coat where he sat down beside the cradle',
+});
+
+/** The hermit's hut's two action lines: the card choice reads, the goods choice takes from the shelf. */
+const CW_HERMIT_CACHE_ACTIONS: LootCacheActionLines = Object.freeze({
+    card: 'Sit at the cold hearth and read what the hermit scratched above it',
+    item: 'Take what the hermit left on his shelf, and leave the kindling be',
+});
+
 const CW_LOOT_NODES: Record<string, AuthoredLootCache> = {
-    'cw-2':  { currency: 8,  description: '[content] The Ruined Tower.', actions: PLACEHOLDER_CACHE_ACTIONS },
-    // The cave cache — the one cache whose action lines T has written.
-    'cw-6':  { currency: 6,  description: '[content] The West Cave.', actions: CAVE_CACHE_ACTIONS },
-    'cw-13': { currency: 12, description: '[content] The Hermit’s Hut.', actions: PLACEHOLDER_CACHE_ACTIONS },
+    'cw-2':  {
+        currency: 8, actions: CW_TOWER_CACHE_ACTIONS,
+        description: 'A roofless watch tower with an empty iron cradle at its crown. One winter its warden sat beside the cradle with nothing to burn, and the cold took him there. The burners have since pulled its beams for the kilns.',
+    },
+    // The cave cache, with T's own two action lines.
+    'cw-6':  {
+        currency: 6, actions: CAVE_CACHE_ACTIONS,
+        description: 'The burners let this cave by the night to those who cannot buy fire, and collect at dawn. Whoever could not pay is here yet. Their nights are tallied in charcoal over runes older than the Lamp, and the dead are still charged.',
+    },
+    'cw-13': {
+        currency: 12, actions: CW_HERMIT_CACHE_ACTIONS,
+        description: 'A hermit lived in this hut without fire, by his own choosing, and kept a hearth laid that he never once lit. The kindling is dry yet. He is gone, and he did not say where.',
+    },
 };
+
+/** The well's host line: Hester Coyle keeps the one free water in the wood. */
+const CW_WELL_LINE = 'The village stands round a well, the one water in the wood the burners do not sell by the bucket. Hester Coyle keeps it. She says, It will not warm you. It will not light. It is only water, and it is free.';
 
 /**
  * The stair cave — the Charcoal Wood's door, on to the Beacon Crags (Act 1,
@@ -890,7 +941,7 @@ const cwStairCave: MapEventPool = {
         payload: {
             kind: 'travel',
             destination: { map: 'beacon-crags', continent: 'northern-continent' },
-            prompt: '[content] The Stair Cave.',
+            prompt: 'A stair is cut up through the southern cliff, four hundred and eighty steps, and I have counted them. In your coat the harbour’s splinter and the Collier’s piece will not lie quiet together. Above the last step the beacon burns.',
         },
     }],
 };
@@ -905,7 +956,7 @@ const CHARCOAL_WOOD_POOLS: ReadonlyArray<{ nodeId: string; pool: MapEventPool }>
             } else if (nodeId === 'cw-20') {
                 out.push({ nodeId, pool: cwStairCave });
             } else if (ANVIL_NODE_IDS.has(nodeId)) {
-                out.push({ nodeId, pool: anvilVillagePool(nodeId, ANVIL_LINE) });
+                out.push({ nodeId, pool: anvilVillagePool(nodeId, CW_WELL_LINE) });
             } else if (CW_CAMP_NODES[nodeId]) {
                 out.push({ nodeId, pool: campRestPool(nodeId, CW_CAMP_NODES[nodeId]!) });
             } else if (WAYPOINT_NODE_IDS.has(nodeId)) {
