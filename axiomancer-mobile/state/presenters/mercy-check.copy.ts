@@ -7,8 +7,8 @@
 
 /** The prompt. Nothing here may name or suggest what either choice pays. */
 export const MERCY_CHECK_PROMPT = {
-    title: 'It lies still.',
-    sub: 'It is yours to end.',
+    title: 'It lies still and does not ask.',
+    sub: 'It is yours to end, or to leave, and no lamp is lit to see which.',
     spare: 'Spare',
     finish: 'Finish',
 } as const;

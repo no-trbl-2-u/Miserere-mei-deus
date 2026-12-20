@@ -4,7 +4,21 @@
  */
 
 export const CHAPTER_COMPLETE_TITLE = 'CHAPTER COMPLETE';
-export const CHAPTER_COMPLETE_CHAPTER_NAME = 'THE BREAKWATER';
+/** The chapter's name under the title, by the map the chapter ends on. */
+export const CHAPTER_COMPLETE_CHAPTER_NAMES: Readonly<Record<string, string>> = Object.freeze({
+    breakwater: 'THE BREAKWATER',
+    'charcoal-wood': 'THE CHARCOAL WOOD',
+    'beacon-crags': 'THE BEACON CRAGS',
+    'lantern-deep': 'THE LANTERN DEEP',
+});
+
+/** The Breakwater's name: the chapter the screen stands in front of today, and the fallback off the table. */
+export const CHAPTER_COMPLETE_CHAPTER_NAME = CHAPTER_COMPLETE_CHAPTER_NAMES.breakwater!;
+
+/** The chapter's name for the map the player is leaving. */
+export function chapterCompleteChapterName(map: string | undefined): string {
+    return (map ? CHAPTER_COMPLETE_CHAPTER_NAMES[map] : undefined) ?? CHAPTER_COMPLETE_CHAPTER_NAME;
+}
 export const CHAPTER_COMPLETE_CONTINUE_LABEL = 'CONTINUE';
 
 export type ChapterStatId = 'level' | 'vitae' | 'nodes' | 'fights' | 'quests' | 'shillings' | 'deck' | 'relics';

@@ -70,20 +70,21 @@ export function selectEventArtSlug(event: ResolvedEvent): EventArtSlug {
 }
 
 /**
- * Kind-keyed default body text. Used when a `ResolvedEvent`'s payload
- * `description` is absent or empty. Kept short — the screen pairs it
- * with the kind-specific title/badge from the presenter.
+ * Kind-keyed default body text, the Narrator's. Used when a `ResolvedEvent`'s
+ * payload `description` is absent or empty, so each is true wherever its kind
+ * stands. Kept short: the screen pairs it with the kind-specific title/badge
+ * from the presenter.
  */
 const DEFAULT_BODY_BY_KIND: Record<ResolvedEvent['kind'], string> = {
-    encounter: 'Something stirs.',
-    rest: 'A quiet place.',
-    village: 'Roofs and smoke.',
+    encounter: 'Something here has waited a long time for whoever came next.',
+    rest: 'A place to lie down that no one is using. Use it.',
+    village: 'Roofs and smoke, and someone at a door already naming a price.',
     cutscene: '',
-    hazard: 'The air turns.',
-    'loot-cache': 'Forgotten goods.',
+    hazard: 'The ground here has taken others. I know how many.',
+    'loot-cache': 'Goods someone meant to come back for.',
     // A travel node carries its own prompt (the travel screen shows it);
     // the exhaustive record needs the entry.
-    travel: 'The road goes on. So do you.',
+    travel: 'The road goes on, and I know the count of it.',
     // The Labyrinth door never renders in the modal (its
     // interceptor enters the Aporia); the exhaustive record needs the entry.
     labyrinth: 'A door that was not open before.',

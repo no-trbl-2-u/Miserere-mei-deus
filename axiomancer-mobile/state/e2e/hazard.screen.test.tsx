@@ -59,7 +59,7 @@ describe('hazard screen — opening', () => {
         fireEvent.press(screen.getByTestId('hazard-stakes-face'));
         expect(screen.queryByTestId('hazard-stakes')).toBeNull();
         expect(screen.getByTestId('hazard-route-select')).toBeTruthy();
-        expect(screen.getAllByText('CRACKED CLIFF PATH').length).toBeGreaterThan(0);
+        expect(screen.getAllByText('THE FAILING LEDGE').length).toBeGreaterThan(0);
     });
 });
 
@@ -71,7 +71,7 @@ describe('hazard screen — route select', () => {
         });
         fireEvent.press(screen.getByTestId('hazard-stakes-face'));
         expect(screen.getByTestId('hazard-route-select')).toBeTruthy();
-        expect(screen.getAllByText('CRACKED CLIFF PATH').length).toBeGreaterThan(0);
+        expect(screen.getAllByText('THE FAILING LEDGE').length).toBeGreaterThan(0);
         expect(screen.getByTestId('hazard-opening-hand')).toBeTruthy();
         expect(screen.getByTestId('hazard-route-safe')).toBeTruthy();
         expect(screen.getByTestId('hazard-route-risk')).toBeTruthy();
