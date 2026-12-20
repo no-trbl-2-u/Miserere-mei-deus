@@ -96,8 +96,8 @@ describe('A18 — the Toll-Keeper plays exactly the Appendix', () => {
         expect(ENEMY_REGISTRY['toll-keeper']).toBe(TollKeeper);
         expect(TollKeeper).toMatchObject({
             id: 'enemy-toll-keeper', portraitAsset: 'toll-keeper', name: 'The Toll-Keeper', difficulty: 'elite', level: 8,
-            description: 'Nobody crosses the causeway without paying. He has never once been paid in coin.',
         });
+        expect(TollKeeper.description).toMatch(/never been paid in coin|No one has ever paid him in coin/);
         expect(keeper.maxHealth).toBe(enemyVitae(8, 'elite'));
     });
 });

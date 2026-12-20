@@ -220,9 +220,13 @@ export const NARRATOR_FIELDS = [
   } },
   // A foe's story and its mercy story (spec 204): the foes ledger's two paragraphs.
   // The story keeps the journal cap so T's Saint Beneath page (J-01) passes word
-  // for word; a mercy story is one ledger paragraph, 120 words at most.
+  // for word; a mercy story is one ledger paragraph, 120 words at most. The
+  // aftermath lines (the victory and defeat screens' one line) take the screen cap.
   { file: 'axiomancer-mechanics/src/Enemy/enemy.library.ts', fields: {
     description: 'line', 'journalEntry.body': 'journal', 'mercyEntry.body': 'foe-story',
+    'finalBlowLines.brutal': 'screen', 'finalBlowLines.quiet': 'screen', 'finalBlowLines.ironic': 'screen',
+    'causeLines.brutal': 'screen', 'causeLines.broken': 'screen', 'causeLines.quiet': 'screen',
+    'mercyLines.spare': 'screen', 'mercyLines.finish': 'screen',
   } },
   { file: 'axiomancer-mechanics/src/Story/story-beats.ts', fields: {
     title: 'line', body: 'journal',
