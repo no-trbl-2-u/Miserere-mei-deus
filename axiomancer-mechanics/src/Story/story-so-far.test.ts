@@ -62,6 +62,20 @@ describe('advanceStoryBeats triggers', () => {
         expect(advanceStoryBeats(done, [QUEST]).codex.storyBeats).toEqual(['d']);
     });
 
+    it('a node trigger tells its beat once that node is spent on that map, not on another map or node', () => {
+        const NODE = beat('n', 2, 1, { kind: 'node', map: 'charcoal-wood', node: 'cw-17' });
+        const spent = (name: MapName, consumedNodes: string[]): GameState => {
+            const s = onMap(fresh(), name);
+            return { ...s, world: { ...s.world, currentMap: { ...s.world.currentMap, consumedNodes } } };
+        };
+        expect(advanceStoryBeats(spent('charcoal-wood', ['cw-17']), [NODE]).codex.storyBeats).toEqual(['n']);
+        expect(advanceStoryBeats(spent('charcoal-wood', ['cw-16']), [NODE]).codex.storyBeats).toBeUndefined();
+        expect(advanceStoryBeats(spent('beacon-crags', ['cw-17']), [NODE]).codex.storyBeats).toBeUndefined();
+        const moved = spent('beacon-crags', []);
+        const departed = { ...moved, world: { ...moved.world, mapStates: { 'charcoal-wood': spent('charcoal-wood', ['cw-17']).world.currentMap } } };
+        expect(advanceStoryBeats(departed, [NODE]).codex.storyBeats).toEqual(['n']);
+    });
+
     it('a quest trigger naming an unregistered questline never fires', () => {
         const ghost = beat('g', 1, 1, { kind: 'quest', questline: 'no-such-line', step: 1 });
         expect(advanceStoryBeats(fresh(), [ghost]).codex.storyBeats).toBeUndefined();
