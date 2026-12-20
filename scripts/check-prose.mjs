@@ -220,6 +220,8 @@ export const NARRATOR_FIELDS = [
     description: 'line',
   } },
   { file: 'axiomancer-mobile/state/exploration-maps/beacon-crags.layout.ts', fields: {
+    description: 'map-blurb',
+  } },
   { file: 'axiomancer-mobile/components/combat/encounter/combat-summary.copy.ts', fields: {
     DEFEAT_CAUSE_LINES: 'screen',
   } },
