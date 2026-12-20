@@ -45,6 +45,34 @@
 
 ## Pending
 
+### [ ] [finding] `hazard-stakes.engine.ts:19`: `selectCurrentNodePlace` is imported but never used; the place is still computed inline at lines… (PR #2063 review, 2026-12-20)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2063 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2063#issuecomment-7873104308). `axiomancer-mobile/state/presenters/hazard-stakes.engine.ts:19`: [a1:logic][a1:seams][control] `selectCurrentNodePlace` is imported but never used; the place is still computed inline at lines 100 and 139, so the stakes card and board header are not tied to one function
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `RouteSelect.tsx:217`: The route select subtitle has no test; dropping it would pass every test (PR #2063 review, 2026-12-20)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2063 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2063#issuecomment-7873104308). `axiomancer-mobile/components/hazard/RouteSelect.tsx:217`: [tests] The route select subtitle has no test; dropping it would pass every test
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `tooltip.engine.test.ts:38`: Acceptance A5 (no tooltip says hp) asserts only 3 of the changed strings and has no sweep of… (PR #2063 review, 2026-12-20)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2063 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2063#issuecomment-7873104308). `axiomancer-mobile/state/presenters/__tests__/tooltip.engine.test.ts:38`: [tests] Acceptance A5 (no tooltip says hp) asserts only 3 of the changed strings and has no sweep of tooltip content
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `hazard-stakes.engine.test.ts:43`: The call-site wiring that passes the place in (`app/hazard/index.tsx`, `HazardPuzzleNodeBoard.tsx`)… (PR #2063 review, 2026-12-20)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2063 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2063#issuecomment-7873104308). `axiomancer-mobile/state/presenters/__tests__/hazard-stakes.engine.test.ts:43`: [tests] The call-site wiring that passes the place in (`app/hazard/index.tsx`, `HazardPuzzleNodeBoard.tsx`) is not covered; reverting either leaves tests green
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `pr-unstick.mjs:81`: `check-runs?filter=all` keeps old failed attempts; `checksGreen` forgives only a replaced… (PR #2048 review, 2026-12-19)
 - category: finding
 - impact: 5
