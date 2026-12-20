@@ -4757,3 +4757,367 @@ Defaults taken: the mobile queue-entry field `replaceIndex` became `position` to
   point at `computeFocusTransform`; the row has its fix and a test named,
   so it is an `/iterate` tick, not a phase.
 <!-- plan-prune end -->
+
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-30 line=1045 -->
+### [x] [finding] `narrate-round.mjs:107`: The `/m` flag makes `$` match at the end of the first line, so a non-dry rerun rewrites… (PR #1785 review, 2026-11-30)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1785 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1785#issuecomment-7295637310). `scripts/skill-tune/narrate-round.mjs:107`: [a1:logic][a1:seams][control] The `/m` flag makes `$` match at the end of the first line, so a non-dry rerun rewrites `engine-trial.md` with only the first line of the SkillOpt section (417 of about 10,300 chars). Drop `/m` or use `(?![\s\S])`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-30 line=1052 -->
+### [x] [tests] `claude-shim.sh:1`: The shim is the only enforcer of the 100-call cap for the SkillOpt round (exit 97, forced `--model… (PR #1785 review, 2026-11-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1785 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1785#issuecomment-7295637310). `scripts/skill-tune/skillopt/claude-shim.sh:1`: [tests] The shim is the only enforcer of the 100-call cap for the SkillOpt round (exit 97, forced `--model sonnet`) and nothing tests it; `scripts/` has no `verify-*` workflow.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced. (shipped: `claude-shim.test.mjs` pins the cap refusal, the forced model and the fake replies)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-30 line=1059 -->
+### [x] [tests] `pr-file-meds.test.mjs:396`: The unknown-before branches are untested: a well-formed sha missing from the repo (`isCommit`… (PR #1780 review, 2026-11-30) (shipped: the missing-sha and force-push lookbackBase cases are tested in `scripts/pr-file-meds.test.mjs`)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1780 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1780#issuecomment-7294610479). `scripts/pr-file-meds.test.mjs:396`: [tests] The unknown-before branches are untested: a well-formed sha missing from the repo (`isCommit` guard) and a real commit unrelated to after~30 (the `--is-ancestor` catch, a force-push) are never passed, so inverting either would still pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-30 line=1066 -->
+### [x] [finding] `strip-comments.mjs:62`: On CRLF files `ownLine` and `blankLineAt` fail on the trailing `\r`, so every comment-only line… (PR #1783 review, 2026-11-30) (fixed in the #1783 follow-up PR: `[ \t\r]` in both checks, same-line comments merged; CRLF and same-line tests in `scripts/strip-comments.test.mjs`)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1783 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1783#issuecomment-7294675861). `scripts/strip-comments.mjs:62`: [a1:logic][a1:seams][control] On CRLF files `ownLine` and `blankLineAt` fail on the trailing `\r`, so every comment-only line leaves a blank line behind (`x\r\n// c\r\ny\r\n` gives `x\r\n\r\ny\r\n`); two comments sharing one own line do the same.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-30 line=1073 -->
+### [x] [process] `AUDIT.md:75`: The tick note on the ADR 0004 row cites regression tests, but that row was fixed by a docs edit… (PR #1783 review, 2026-11-30) (fixed in the #1783 follow-up PR: the tick note now names the two doc edits)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1783 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1783#issuecomment-7294675861). `plan/AUDIT.md:75`: [control] The tick note on the ADR 0004 row cites regression tests, but that row was fixed by a docs edit that no test covers.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-30 line=1080 -->
+### [x] [tests] `strip-comments.test.mjs:51`: The anchored `DIRECTIVE` regex is tested only for the prose-is-stripped case; `lexicon-ok`… (PR #1783 review, 2026-11-30) (fixed in the #1783 follow-up PR: the cases are pinned in `scripts/strip-comments.test.mjs`)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1783 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1783#issuecomment-7294675861). `scripts/strip-comments.test.mjs:51`: [tests] The anchored `DIRECTIVE` regex is tested only for the prose-is-stripped case; `lexicon-ok` mid-comment and the kept directive forms are unpinned.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-30 line=1087 -->
+### [x] [tests] `strip-comments.test.mjs:31`: The rewritten own-line/trailing edit has no test for a comment at file start, a last-line comment… (PR #1783 review, 2026-11-30) (fixed in the #1783 follow-up PR: the cases are pinned in `scripts/strip-comments.test.mjs`)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1783 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1783#issuecomment-7294675861). `scripts/strip-comments.test.mjs:31`: [tests] The rewritten own-line/trailing edit has no test for a comment at file start, a last-line comment with no trailing newline, two comments on one line, or CRLF.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-30 line=1094 -->
+### [x] [finding] `strip-comments.mjs:29`: JSX text starting with `//` or `/*` is read as a comment; `<p>// x</p>` strips to `<p>`, breaking… (PR #1782 review, 2026-11-30) (fixed in the #1782 follow-up PR: regression tests in `scripts/strip-comments.test.mjs` and `scripts/check-comments.test.mjs`)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1782 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1782#issuecomment-7294457824). `scripts/strip-comments.mjs:29`: [a2:logic] JSX text starting with `//` or `/*` is read as a comment; `<p>// x</p>` strips to `<p>`, breaking valid JSX (same scan feeds `check-comments.mjs`).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-30 line=1101 -->
+### [x] [finding] `strip-comments.mjs:56`: Blank-line collapse and trailing-space trim run on raw lines, so they rewrite multi-line template… (PR #1782 review, 2026-11-30) (fixed in the #1782 follow-up PR: regression tests in `scripts/strip-comments.test.mjs` and `scripts/check-comments.test.mjs`)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1782 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1782#issuecomment-7294457824). `scripts/strip-comments.mjs:56`: [a2:logic] Blank-line collapse and trailing-space trim run on raw lines, so they rewrite multi-line template literal and string contents.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-29 line=1136 -->
+### [x] [process] `inventory.engine.ts:292`: The three-digit step does nothing for long labels (PHIALS, SEALED): they already sit at 8 for… (PR #1768 review, 2026-11-29) — closed 2026-11-29 (by design: the floor of 8 is deliberate, the comment says so, and a three-digit count on the PHIALS or SEALED tab is not reachable in Act 1)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1768 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1768#issuecomment-7260925217). `axiomancer-mobile/state/presenters/inventory.engine.ts:292`: [control] The three-digit step does nothing for long labels (PHIALS, SEALED): they already sit at 8 for counts of 10 to 99, and `Math.max(9 - 2, 8)` is 8 again at 100 and above, so the wider badge gets no extra room where the row is tightest. The new test pins this.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-29 line=1150 -->
+### [x] [tests] `InventoryTabs.test.tsx:206`: The new assertions call `tabLabelSize` directly; no test renders `InventoryTabs` with a count of 10… (PR #1765 review, 2026-11-29)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1765 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1765#issuecomment-7254781446). `axiomancer-mobile/components/inventory/__tests__/InventoryTabs.test.tsx:206`: [tests] The new assertions call `tabLabelSize` directly; no test renders `InventoryTabs` with a count of 10 or more, so reverting the `t.count` wiring leaves the suite green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced. (shipped on `loop/iterate-tabs-count-render`: a render test with a count of 12)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-29 line=1157 -->
+### [x] [process] `InventoryTabs.tsx:43`: The label size depends on label length only; a count of 10 or more widens the non-shrinking badge… (PR #1764 review, 2026-11-29)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1764 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1764#issuecomment-7253622317). `axiomancer-mobile/components/inventory/InventoryTabs.tsx:43`: [control] The label size depends on label length only; a count of 10 or more widens the non-shrinking badge and, by the readers' width estimate, can ellipsize STUFF (11 px) or SEALED (9 px) again on web at 375 wide. Unverified by a render.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-29 line=1164 -->
+### [x] [finding] `InventoryTabs.tsx:42`: `adjustsFontSizeToFit`/`minimumFontScale` is ignored by react-native-web (repo says so at… (PR #1763 review, 2026-11-29)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1763 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1763#issuecomment-7252366566). `axiomancer-mobile/components/inventory/InventoryTabs.tsx:42`: [a1:logic][a1:seams][control] `adjustsFontSizeToFit`/`minimumFontScale` is ignored by react-native-web (repo says so at paid-line.engine.ts:5, HazardCard.tsx:197, RouteSelect.tsx:184); on web the label only ellipsizes, it does not shrink to 70%
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-29 line=1171 -->
+### [x] [process] `InventoryTabs.test.tsx:190`: The test pins only the props, so it cannot catch the web no-op and nothing checks the fit at 375 (PR #1763 review, 2026-11-29)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1763 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1763#issuecomment-7252366566). `axiomancer-mobile/components/inventory/__tests__/InventoryTabs.test.tsx:190`: [control] The test pins only the props, so it cannot catch the web no-op and nothing checks the fit at 375
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-25 line=1178 -->
+### [x] [tests] `CombatEncounterPanel.win-effects.guard.test.tsx:136`: could-not-fail: the only test change loosens `WINS_A_FIGHT` by dropping `-panel` and passes against… (PR #1755 review, 2026-11-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1755 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1755#issuecomment-7174487891). `axiomancer-mobile/components/combat/encounter/__tests__/CombatEncounterPanel.win-effects.guard.test.tsx:136`: [tests] could-not-fail: the only test change loosens `WINS_A_FIGHT` by dropping `-panel` and passes against the parent code too
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-25 line=1185 -->
+### [x] [tests] `audit-capture.mjs:94`: the new loop break on `combat-victory`/`combat-rewards` and the guarded `combat-resolve-continue`… (PR #1755 review, 2026-11-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1755 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1755#issuecomment-7174487891). `axiomancer-mobile/scripts/audit-capture.mjs:94`: [tests] the new loop break on `combat-victory`/`combat-rewards` and the guarded `combat-resolve-continue` tap are not pinned by any test
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-27 line=1192 -->
+### [x] [finding] `pr-file-meds.mjs:283`: `pushedPrs` reads only the push's own range, and the `pr-resolve` group keeps one pending run, so a… (PR #1751 review, 2026-11-25) — closed 2026-11-27 (CLI scans 30 commits back; filing is idempotent)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1751 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1751#issuecomment-7144302405). `scripts/pr-file-meds.mjs:283`: [a1:logic][a1:seams] `pushedPrs` reads only the push's own range, and the `pr-resolve` group keeps one pending run, so a cancelled run's merge is never re-scanned and its MEDs are never filed, with no warning.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-25 line=1199 -->
+### [x] [finding] `pr-file-meds.mjs:54`: `cells()` splits on every unescaped pipe and `skills/review.md` never says to escape one, so a MED… (PR #1751 review, 2026-11-25)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1751 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1751#issuecomment-7144302405). `scripts/pr-file-meds.mjs:54`: [a1:logic] `cells()` splits on every unescaped pipe and `skills/review.md` never says to escape one, so a MED quoting `a \|\| b` makes the table unparsable and all of that PR's MEDs are dropped.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-26 line=1206 -->
+### [x] [tests] `pr-file-meds.test.mjs:178`: `run()` has no happy-path test asserting the arguments handed to `write`; the "rejected twice" test… (PR #1751 review, 2026-11-25) — closed 2026-11-26 (happy-path run() test pins the write() arguments)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1751 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1751#issuecomment-7144302405). `scripts/pr-file-meds.test.mjs:178`: [tests] `run()` has no happy-path test asserting the arguments handed to `write`; the "rejected twice" test mocks `write` so it proves no retry.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-26 line=1213 -->
+### [x] [tests] `pr-file-meds.test.mjs:290`: The lint-red `refused` guard has no test. (PR #1751 review, 2026-11-25) — closed 2026-11-26 (the lint-red refused guard is pinned)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1751 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1751#issuecomment-7144302405). `scripts/pr-file-meds.test.mjs:290`: [tests] The lint-red `refused` guard has no test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-26 line=1220 -->
+### [x] [tests] `pr-file-meds.test.mjs:11`: `pushedPrs` range logic and the `gh pr view` wrapper are never exercised. (PR #1751 review, 2026-11-25) — closed 2026-11-26 (`pushedPrs` is exported and pinned against a real repo: range, missing, zero and unknown `before`; the `gh pr view` mapping stays in `cli()`, untested)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1751 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1751#issuecomment-7144302405). `scripts/pr-file-meds.test.mjs:11`: [tests] `pushedPrs` range logic and the `gh pr view` wrapper are never exercised.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-26 line=1227 -->
+### [x] [finding] `audit-capture.mjs` cannot win a fight: its round loop targets testIDs no screen renders (PR #1744 review, 2026-11-24) — closed 2026-11-26 (PR #1755: the loop breaks on `combat-victory`/`combat-rewards`, the continue tap is guarded, `WINS_A_FIGHT` dropped `-panel`; pinned in PR #1757)
+- category: finding
+- impact: 4
+- ease: 6
+- detail: two MED findings from the `pass` verdict on #1744 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1744#issuecomment-7142778106), filed under T's rule of 2026-11-24 (a pass merges as-is, its MEDs go here; spec 189). (1) `axiomancer-mobile/scripts/audit-capture.mjs:101`: `playRound` (line ~218) taps `combat-resolve-continue` with no visibility guard, and no file in `app/` or `components/` renders that testID, so the first round waits 12 s and throws before a lethal blow; the mercy finish tap below it is unreachable. (2) `audit-capture.mjs:94`: the loop breaks on `combat-victory-panel`, which only the unmounted `CombatVictoryPanel` renders; the live win screen is `combat-victory` / `combat-rewards`, so after a finish tap the loop would call `playRound` on the win screen. Both predate #1742. Also LOW: the win-effects guard's `WINS_A_FIGHT` still accepts `combat-victory-panel`, and its header still says the walker half fails on this script.
+- next: `/iterate`: bring `playRound` and the loop's exit in line with the current combat screen (the board's END PHASE flow, break on `combat-victory`), run `node scripts/audit-capture.mjs` once to show the aftermath capture lands, and drop `combat-victory-panel` from `WINS_A_FIGHT`; or retire the script if nothing reads its captures.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/notes.md section=- date=- line=1 -->
+Defaults taken: cruelty stops rotate 1 to 5 across the slots, each slot's b draft at the next stop; no foe is named in a line; the mock is the cutscene vellum card (T, 2026-12-05); 18 slots, not 19, because one drawn node is a placeholder and gets no card (A24).
+
+Defaults taken: Rulebook voice read as plain rules words with FORCE, ESCAPE and CONFIRM spelled as in the game; the clock rule sits on the board line (B-1); the card lines stay under 48 characters and the board line under 60; the ballot draws its own small mock instead of the shell's card face. Open facts for T are in the ledger's "Unsure, for T" list (the safe route's single meter, die colours, unpowered cards).
+For HR1d (from #1830's review): check the board's rules line on a short 375 px viewport with two wrapped rows of staged cards, so the foot hints stay clear of the hand dock; give `mountStakes` in `test-utils/lookGate.tsx` the card's `rulesLines`; pin the rendered copy, not only the testIDs.
+
+Defaults taken: the three-line block shows on every Breakwater puzzle's stakes card (open question #1's default); slots `RULES_CARD_1..3` and `RULES_BOARD_1` live in `state/presenters/hazard-rules.copy.ts`; the board's existing resolve hint stays, the rules line sits under it; the five later hazards get no block.
+
+Run in a signed-in session (30 Sonnet calls; the cloud runner's nested `claude -p` was not logged in). Held-out agreement stayed 33.3% (2 of 6); all-pairs order-inconsistent fell from 11 to 3. The verdict stays "not measurable": the split holds 6 held-out pairs and the floor wants at least 20, so no judge can pass it until T's ballots yield more held-out pairs.
+
+Retro: clean. Edited with CRLF preserved (two test files are CRLF).
+
+Default: the line comes from `enemy.mercyLines.finish` whenever the foe fell, not from `mercyLineFor`, so a foe that dies without the mercy check keeps its line.
+
+Run in a signed-in session: 99 Sonnet calls (33 slots x 3 cyclic orders, cap 100; blood-price 9, elementalist 8, defender 8, merciful 8), four worked examples from training-side families only. Before (one order, no examples, 100 slots): 46.0% agreement (46 of 100), chance 33.7%, position B share 50.0%. After (all three picks must name T's keep): 30.3% (10 of 33) against 4.5% chance for all three; per-pick agreement 41.4% against 34.3% chance; position share even (A 32.3%, B 32.3%, C 35.4%); 10 of 33 slots changed a pick with the order. Per family after: blood-price 11.1%, elementalist 37.5%, defender 37.5%, merciful 37.5%. The verdict stays "not measurable": 30.3% is under the 50% floor. The two runs judge different slot subsets and the all-three rule is stricter, so the drop is not a like-for-like fall; the position bias is gone and the all-three rate is well above its chance.
+
+Defaults taken under the loop: T-to-confirm #3 (a scened node's arrival line is that scene's last panel) and #4 (the card plays once per run per node, via seenScenes). An elite's road line shares the card's panel after a newline. The 390 px screenshots were not produced in the cloud tick.
+
+Defaults taken under a loop: open question 2 took its default (one `unnamed` column for a stored sim run with no policy, `solver` no longer read).
+
+Defaults taken under the loop: the refresh covers only verify-root, verify-gate and judge (open question 1: pr-autofix keeps the other verify-*); "once per main head" is read as "head does not yet contain origin/main"; `scan --dry-run` added. The scan's real GitHub path ran only through stubs on recorded API shapes, not live. "Main is green" is read as the conclusion of the latest completed `verify-root` run on `main` (workflow runs API), one answer for every refresh check: a push to `main` starts the scan while `verify-root` is still running, and `verify-gate` and `judge` run on pull requests only, so `main`'s own head never carries them. The refresh merges in the isolated worktree `update` uses, so a PR branch's own scripts never run with the token.
+
+- 201 defaults taken under the loop: both open questions took the spec's default (no NPC is staged, so `dialogue` reads not played; the Labyrinth stays sealed per D54, so `labyrinth` reads not played). The flag is also set on engine areas (a played route couples to them) so every feature carries the same keys; the Played column shows it for areas too. `route:item-reward` is opened by the `quest` kind (a quest pays a relic) and `route:chapter-complete` by `travel` (the Breakwater crossing); `route:blacksmith` is the `village` kind plus the Anvil counter.
+
+- 201 defaults taken under the loop: the report prints the map's reason after "no play path"; a map with no `played` flag keeps the old plain wording.
+
+The guard is `axiomancer-mobile/state/__tests__/a11y-unlabelled.test.ts` with its record `a11y-unlabelled.counts.json`. It demands a role and a label together on a pressable, so it counts 41 pressable gaps (not the spec's 36, which counted tags with neither prop) and 28 image gaps over `app/` and `components/`. After this chunk the record reads 30 pressables and 28 images.
+
+Defaults taken: open question 1 (no screen-change focus chunk) and open question 2 (the guard counts presence only, labels stay free text). Combat labels are strings in `combat-encounter.engine.ts` (`COMBAT_DISMISS_A11Y`, `dismissA11y`); a scrim with no button inside reads the words it covers, then "Dismiss"; the card detail and pilgrim sheet scrims, which hold a close button, step out of the tab order (`accessible={false}`) so the sheet's words and its close stay reachable. `InkCurtain.tsx` (a combat file the spec's table missed) was named here too.
+
+202.2: the labyrinth's 13 pressable gaps are gone and the guard's record fell by 13 (30 to 17). Labels reuse `LABYRINTH_COPY` and the VM's own strings; a chip reads `disabled` once laid, the accordion strip reads `expanded`, an unaffordable hint reads `disabled`. The room's POI and door pressables already carried a label and gained the button role.
+
+202.3: the guard's record has no `pressables` left (17 to 0). Besides the spec's files it also named `menu/FeedbackSheet.tsx` and `settings/RulesGlossarySheet.tsx` (a backdrop each, labelled but with no role) and made `KitPressable` take a required `accessibilityLabel`. The shared scrim wording moved to `state/presenters/a11y-labels.ts` (`dismissA11y`, `DISMISS_A11Y`); a scrim whose sheet holds its own buttons (item and equipment modals, the hazard ledger tap) is `accessible={false}`, a scrim with none (the hazard flash and card detail, the tooltip) reads what it covers and then says how to leave.
+
+202.4: the 28 image gaps are gone and the guard's record is `{}`. Only the deck's open card art is meaningful and reads the card's own `a11yLabel` (role `image`); the other 27 are decorative or sit in a group that already names them, and carry `accessible={false}` and `importantForAccessibility="no"` (plus `accessibilityElementsHidden` where a labelled button, tile or wrapper holds the image). A follow-up, not a chunk: drop the record and assert zero. Render-side twin: `test-utils/unnamedImages.ts`.
+
+- Default taken: Open question 1 (drop the hatch and hills or keep them): dropped.
+
+Defaults taken under the loop: the new test finds its scene-less fight node as the first `BREAKWATER_ENCOUNTER_NODES` entry with no scene, and restores the arrival card source with `arrivalCardPanel`.
+
+- Defaults taken: held-out family defender; at most 6 train and 6 held-out slots; below the judge floor the round makes zero model calls.
+- The real-model path is covered with a fake model only; the card judge sits at 30.3% against the 50% floor, so no drafts exist yet.
+
+- 204.2's close already settled both open questions on main, so this close no longer edits question 1 and only extends question 2.
+- Seeding counts a foe whose journal entry is unlocked as spared once and not also felled (a spare writes both old records); a slug only in defeatedEnemies is felled once.
+- Foes placed by the three later maps (Float-Eye, Green Jelly, Death Beholder) are listed, because the maps place them.
+
+Defaults taken (no one to ask under the pilot):
+
+- Felled and spared marks are drawn as small SVG glyphs (a closed fist, an open hand) in `components/foes/FoeGlyph.tsx`, with a lock and a star beside them: the icon registry has no hand, lock or star, and the research asks for no new kit art.
+- Screen copy lives in `state/presenters/foes.engine.ts` (view-model fields), not in a `*.copy.ts`, so the PR is not a content PR.
+- Region swipe is a touch-start/touch-end threshold (`swipeRegionIndex`), not a horizontal pager, so the grid keeps one vertical scroll.
+- A region's tab star needs every foe beaten and, where a foe has a `mercyEntry`, spared; until 204.3 lands no foe has one, so beaten alone finishes a region.
+- `/foes` is registered in the route table and the linking config; tile taps push `/foes/<slug>`, which 204.5 must add to both.
+
+- Staged `plan/ballots/tuning/card-guidance-2026-12-09.md`: eight guidance lines (variety first), each citing ledger slots or family notes, plus a "Not drafted" list. `docs/lane-creator-drafting.md` is untouched; T rules in 191.5.
+- Default: the twelve "No max" notes are listed under Not drafted, not as a line, since "No caps" in `docs/lane-creator.md` is already a standing rule.
+- Spec 191 #3 (liked box on card ballots only) is left for 191.8 to record, since it edits the same spec lines.
+
+Defaults taken (no one to ask under the pilot):
+
+- The slot line is built by a pure `BallotKit.cardVerdictLine` in `ballot-kit.js` (the shell calls it), not inline in the shell, so the line with and without each segment is unit-tested; the spec named the shell and its test, the kit file is the one extra source file touched.
+- The kit's draft (device autosave) also stores `liked` and `reasons`, only when non-empty, so a reload keeps the second box; an online row restores neither (the Worker row has no such field) and leaves the ticks as they are.
+- The box is on when the page sets `const LIKED_BOX = true;`; the shell sets it true and a page copied from it keeps it.
+- A card cannot be both kept and liked: ticking one clears the other; a liked id that is also kept is dropped from the line.
+- A reason counts only beside a keep; on a CUT slot a liked mark still prints (`P-01: CUT slot | liked: P-01b`).
+- `card-data.mjs` fails a line whose liked id is not a candidate of the slot or is also the keep.
+
+Defaults taken (no one to ask under the pilot):
+
+- The A/B key format was unspecified; 191.9 fixes it (README "The reserve"): `## A/B key <ballot-id>` and `## A/B verdicts <ballot-id>` in the family's ledger, read strictly (the key accounts for every id on its page). 191.11 writes the key and 191.12 the verdicts in that shape.
+- A liked card is reserved whether it was new or original on an A/B ballot; only a kept card the key calls new is reserved as a kept draft.
+- Carried PR #1914 MEDs fixed here: `rowToDraft` now carries `liked` and `reasons` read from the row's `verdictText` (the Worker keeps no column for them), drops a liked id that is also kept, and leaves the box alone only for a row with no text; `apply` also refuses a kept+liked pair from a device draft. New behavioural tests drive the shell's exclusivity handler and `slotLine`, and the kit's `mount()` collect, restore and online-row replace, on a fake DOM in `scripts/ballot-kit.test.mjs` (the 191.8 note that an online row restores neither is now untrue).
+- `card-data.mjs` exports `readCardPage`, `section` and `fences` so the reserve reads an A/B page the way it reads a family page.
+- Narrator ballots keep no liked box (T, 2026-12-09, 191 #3); the Design line's open tag is settled by the Edit above.
+
+Defaults taken (no one to ask under the pilot):
+
+- "Where it was met" reads "Found at Quay end, Harbour light pier and Fishing hamlet." (all of a foe's nodes, map order) rather than the research's "Met on <place>", because a foe is placed at several nodes; the three placeholder foes read their region's name. No node data is stored in the codex.
+- The arena plate is the region's default plate (`arenaBackdropFor`) with the portrait on it and no backing matte; an unmet foe shows the silhouette on the plate, as the research sketch has it.
+- A foe whose story is not yet written shows `Not yet told.` with no condition once beaten (until 204.3's prose lands, no foe has a story or mercy story, so no mercy block is drawn).
+- The tile route gained `?region=<id>`; stepping uses `router.replace`.
+- Carried from the 204.4 review: the pager no longer writes a stale region on a tap (a test holds a stale touch handler across a tab press), the finished-region star has a screen test, glyph inks and the silhouette tint are asserted, the memoir totals line is left-aligned with its strip, and `/foes` and `/foes/<slug>` are in the visual smoke routes with baselines.
+- The spec's two open questions were settled by T on 2026-12-09 and 204.1's close records them, so this close edits no spec text.
+
+- Default taken (spec open question 4, still open for T): STORY is the journal tab's first row, above the chronicle.
+- Default taken: the page draws the NEW mark on beats unread when it opened, for that visit only, and marks every told beat read on open (`MARK_STORY_READ`).
+- Chapter headings read `ACT n · CHAPTER m · NAME` from a small name table in `story.engine.ts` (only 1-1, THE BREAKWATER, today); a later chapter's beats add its name there.
+- New route `/story` is registered in the router, the stack layout, the feature-map seams and the visual smoke routes (baselines `story.png`, `memoir.png`).
+
+- Removed from `enemy.library.ts`: Green Jelly's journal and final lines; the Death Beholder's stage lines, final lines and journal. Descriptions, moves, numbers, mercy lines, cause lines, the Jelly's spare flag and the Beholder's stage names and numbers stay. SC-10 to SC-14 are marked fixed in `plan/ballots/story-consistency.md` in the same commit.
+- A stage's `text` is now optional (`EnemyStage`), so the Beholder's three stages carry a name and numbers and no line; the log shows the banner alone for such a stage.
+- Not in the spec's list, so kept: the two foes' `causeLines` (the Beholder's still speak of "his chapel"), and the Beholder's stage names ("EVERY DOOR HE REMEMBERS", "THE HINGES TURN INWARD", "WHAT SHUTS, STAYS SHUT"). Both are for T or the 134.5 sessions.
+- Green Jelly no longer has a codex entry, so a Spare of it unlocks none and an old save's `codex-green-jelly` seeds no `spared` tally (it reads as felled). Tests that used the Jelly to pin the generic Spare-unlock path now use the Quay Crab, or a Jelly given a test entry.
+- "Face Broker" and "Hinge-Priest" now appear only in `plan/` (the consistency list, spec 177) and `plan/labyrinth/DESIGN.md`.
+
+Defaults taken: the far-bank scene's second panel would pass the 80-word panel cap with Ann's sentence, so it is split in two (S-22 now has 4 panels, ledger and test updated). SC-07, SC-08 and SC-09 had Old strings that stay in source by design (shared `ANVIL_LINE`, the place name, the turn-in), so their Old was re-pointed at text that is gone; the labyrinth row SC-15 stays open.
+
+Defaults taken: open question 1 resolved as the Design says (refuse, exit 64; never append). `loop-land.mjs` imports `decideRetro` and `closesChunk` from `pr-retro.mjs`, reads the branch's files with `git diff origin/<base>...HEAD`, and checks before any push. `/iterate`, `/critique` and `/digest` now say the `Retro:` line is required.
+
+- Measure differs from the spec: `--since 2026-12-06 --ref 8501fe94` reports 33 closes (17 clean, 3 footgun, 13 with no line), not 22 (13/3/6). The report is a faithful git count of the 33 pending files added in the window (by `git log --full-history`); the spec's 22 looks like an estimate. The footgun count matches.
+- Defaults taken: the shallow check compares the oldest root commit's date with `--since`; the PR window is by merge date; owner/repo come from `gh`'s `{owner}/{repo}` placeholders. `fetchPrs` and its skip note are untested (no `gh` in tests).
+
+Village and quest payload descriptions (and the quest locked line) are required types; `node-lines.test.ts` walks every registered pool. `VILLAGE_HOST_LINE`, `QUEST_GIVER_FALLBACK`, `QUEST_LOCKED_LINE` and the two unread shop lines are gone. The `[content]` ratchet in `content-placeholders.counts.json` was lowered with them (the first PR, #1898, failed CI on an npm ELOOP install error as well). Left alone: `DEFAULT_BODY_BY_KIND` in `event-assets.ts` (untagged generic body) and the NPC lines.
+
+Defaults taken: `RETRO_ALL_FROM` is 2026-12-16 (the day after this PR opens), set beside `RETRO_FROM` in `scripts/plan/retro-local.mjs`; `decideRetro` drops the label test from that day, and the failure message names the line to add and the `rerun-failed-jobs` re-run. `loop-land.mjs`'s `retroCheck` reads no labels itself (it calls `decideRetro`), so it needed no change. `--dry-run` now reads every merged PR and judges it as opened on the new date. Built while 207.2 (PR #1956) was still open, as `order.mjs` picked it; the new date follows both PRs' opening days.
+
+- Defaults taken (no T in the loop): the Retro note's steps still name the lessons list and `lesson:<slug>`; 207.6 and 207.7 retire them. `skills/next/land.md` was 147 lines before this chunk and is 146 now, over its 120 budget; not touched here.
+- `scripts/retro-text.test.mjs` holds A2's four rules and is in the root `npm test`; `loop-pr.test.mjs` had six assertions pinned to the old wording, updated.
+
+Defaults taken: a fix round is a PR commit whose subject starts `fix(ci)` or `fix(review)` (pinned in `retro-report.test.mjs` against what `/fix-ci` and `/review-fix` write); `fix(ci)` pushed straight to main has no PR and is not seen. `fix-ci.md` step 8 (red main) is left alone; the new step 6 of §3.5 covers `--branch`. The report's PR lookup is injected for tests, uses `gh api` in the real path and prints `not measured` without `gh`. `skills/next.md` is 204 lines (201 at base, kit text over the 200 budget; nothing enforces it). `loop-pr.test.mjs` still pins a sentence in the `skills/march.lanes.md` Retro note about review-fix's commit-body line; 207.2's rewrite of that note should update the assertion.
+
+Defaults taken: the read line is wrapped in `miserere:local` markers in the eight kit-text files and left bare in our own `fix-ci`, `review-fix` and `pilot`; one KEEP row in `docs/nexus-deviations.md`; `scripts/retro-memory-read.test.mjs` is in the root `npm test` list. `skills/next.md` was already 201 lines, so the line went on the end of Step 0 item 5. The reflexes header still carries the old "every skill's Step 0" wording; 207.2 owns it. The sandbox has no `typescript`, so `feature-map` and `check-comments` tests were not run here; plan-check and the touched tests passed.
+
+- Defaults taken (no T in the loop): the ratchet test already fails on this trap, so the chunk adds no code; it names that test as the guard, after running it with `state/actions.ts` raised from 1 to 2 in the record (red, "2 -> 1") and restored (green).
+
+- Defaults taken (no T in the loop): the date constant is `2026-12-17`, the day after this pull request opens; a close or body dated before it is read by the old rule, so an open pull request is never stranded. `retroError(value, day)` takes the day and defaults to the retired rule. `scripts/plan/retro-report.mjs` is untouched: it already counts any `lesson:` token on an old close, so 207.4's edits to it merge clean.
+- `--body-file` checks a body against today's date (`PR_RETRO_TODAY` overrides it, for a test) and looks for the branch's pending files by `git diff origin/main...HEAD` and untracked files.
+- `skills/march.lanes.md` still named the lessons file in its older notes (the lanes' "Notes" on the plan-only commit) when 207.6 closed; 207.7 moved the rows into `identity/footguns.md` and retired the file.
+
+- T's pilot-gate answers: open question 1 took the Or, so the 16 open rows seen twice or more arrive open and settle plots an `automate <slug>` chunk for each (spec 99, Asap lane); duplicates are merged into a named line and a row whose trap is gone is dropped by name. Open question 2: a rule enters `plan/reflexes.md` only at `/oversight`, with T. A row whose named hook, test or lint is on main moved as guarded; `fixed-date-wall-clock` (its `CLAIMS_NOW` pin is gone) and `sentry-esm-in-jest` (its guard is a setup stub, not a test) moved as watch.
+- The close says `retro: footgun`, not `clean`: it carries `## Footguns` lines, and `plan-check` refuses `clean` beside them.
+- `parallel-journey-lists` (last 2026-08-19) and `verify-gap-claims` (last 2026-09-25) are cited by skills and will leave Watch by settle's 120-day rule (on a settle from 2026-12-18 and 2027-01-23); git keeps them.
+- `docs/reports/eval/ledger.json` still names the old file path in past pull requests' file lists: a record of what those PRs touched, left as written.
+
+- Defaults taken (no T in the loop): each paragraph matches the cruelty of its foe's approved description (stops 1 to 5, as the description sits) instead of asking How cruel; the Saint Beneath's story keeps its id `codex-saint-beneath` (J-01 and its tests name it) where the others are `journal-<slug>`; mercy stories are third person, past tense, with no reported speech in quotes, as a journal.
+- The spec's two open questions were settled by T on 2026-12-09 (descriptions stay; only placed foes are listed); 204.1's close records them, so this close edits no spec text.
+- Sparing one of the twelve now also unlocks its story in the codex and names it on the spare end screen (`journalEntryUnlocked`), as the Green Jelly's did: the existing path, now fed by real entries.
+
+Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts` (the package's rootDir is `src`, as 205.1 put the engine); check-prose reads `title` as a line and `body` as a journal (cap 200), and `story-beats.test.ts` holds the 40 to 90 word window; the eight beats trigger on three road scenes (windmill, harbour light pier, the wreck), quest steps 1 to 3, the Saint Beneath's defeat and the far bank scene. Open question 3 was already settled in the spec by 204/205.1's settle, so no Edit is needed.
+
+- Defaults taken (no T in the loop): the loop now lands every change by PR (spec 197), so the race cannot occur; the existing test already fails on a skill that pushes main, so the chunk adds no code and names that test as the guard, after running it red with a planted push and green restored. The candidate "retrying push helper" is moot.
+
+- Defaults taken (no T in the loop): the trap is broad, so the guard covers its mechanical shape, a test file that exists but is never run. It was red on the real tree (`pilot-waves.test.mjs` was missing from the root `test` script), so that file is now listed and passes (5 tests). The other shapes (a drain's log line, a hook proved on synthetic payloads) stay a rule in the footgun line's text. Built in the primary checkout on branch `next/99.16`, no worktree.
+
+- Defaults taken (no T in the loop): the trap is a caller's timeout, which no test can set, so the guard pins the script's own up-front notice of the wait. Built inline in the worktree (a small S chunk), not by a delegated builder.
+
+- Defaults taken (no T in the loop): the trap is behaviour of sibling sessions, which no test can run, so the guard pins the written rule (new note in skills/march.lanes.md, pilot digest moved to `scratchpad/pilot/`). Built inline in the worktree (a small S chunk), as 99.17 was.
+
+- Defaults taken (no T in the loop): the trap is a missing `.env` in a worktree, which a test cannot cut, so the guard pins the entry point's `fillGhEnv` call beside the existing keyring-fill cases. Built inline in the worktree (a small S chunk), as 99.17 and 99.20 were.
+
+- Defaults taken (no T in the loop): the check diffs against the merge-base with origin/main (skipped when the ref is absent) and flags only a whole-file LF<->CRLF flip, not mixed files. Built inline in the worktree (a small S chunk), as 99.21 was.
+
+- Defaults taken (no T in the loop): the lint reads only fenced code blocks in skills/**/*.md and plan/bearings.md, and wants `verify-gate` or the lesson name within 8 lines. Built inline in the worktree (a small S chunk), as 99.22 was.
+
+- Defaults taken (no T in the loop): the guard sits in `land()` (the one path loop PRs open through), beside the Retro check, and reads title plus body. Built inline, as 99.23 was.
+
+- Defaults taken (no T in the loop): the lint reads fenced code blocks in skills/**/*.md and plan/bearings.md, and wants `MSYS_NO_PATHCONV=1` or the lesson name on the same line; it guards the path-mangling half of the trap (the tar and `/tmp` halves are covered by `windows-tar-tree-lint` and prose). Fixed skills/heads-down.md's one hit. Built inline, as 99.24 was.
+
+- Defaults taken (no T in the loop): the lint checks static testids in axiomancer-mobile/scripts against app source substrings; 15 runtime-built ids sit in COMPOSED, and one the source spells out fails. It guards the testid half of the trap; the map-node-kind half is still covered by `node scripts/feature-map.mjs`. Built inline.
+
+- Built inline by the pilot worker. Defaults taken: the streak list is the repo variable `NEXUS_HEARTBEAT_STREAK` (default `pr-resolve`), kept apart from `NEXUS_HEARTBEAT_WATCH` so the scheduled loops never join it; a red run is `failure`, `timed_out` or `startup_failure`, as in the step above it. The dispatch half of the Measure (a branch run opens one issue, a second opens none) is T's: a worker cannot dispatch a workflow.
+
+- Defaults taken (no T in the loop): a loop verb's slash prompt is any `/<name>` with a root `skills/<name>.md`, remembered as `dispatchVerb` in the hook's sidecar state at UserPromptSubmit; `skill-file-read` is deduped per session by looking for the row in the session's own shards, so no new state file. Built inline by the pilot worker.
+
+- Defaults taken (no T in the loop): built inline by the pilot worker; the prune ages are 45 days (AUDIT rows, CRITIQUE banners) and 90 (CANDIDATES), and a file still over its budget gives up its oldest finished rows, never one under 14 days old, down to 90% of the budget. `plan/CANDIDATES.md` is budgeted at 1900 lines, not call #1's 900: its Pending section alone is about 1350 lines of open rows and nothing else there is finished, so 900 cannot be met by a prune. A ticked AUDIT row moves wherever it sits, under Pending included, since most ticked rows are ticked in place. The first run's moves (about 5,300 lines out of the four files) ride in this PR as edits to the queue files, because no pending file can carry a move that size.
+
+- Defaults taken (no T in the loop): the memory files are the four the spec names (`AGENTS.md`, `plan/bearings.md`, `plan/reflexes.md`, `identity/footguns.md`), matched only at the project root, so `CLAUDE.md`, a nested `AGENTS.md` or an archived copy log nothing; the row is deduped per file per session from the session's own shards (as `skill-file-read` is), and starts no tick and earns no tick-end row. A `memory-read` row holds name = the repo-relative path, model, `-` dur, empty detail.
+- `MultiEdit` also left the `Write|Edit` guard matchers in `.claude/settings.json`, because the Measure counts every occurrence; no other hook or permission changed. `SlashCommand` left the telemetry matchers (the classifier branch stays, harmless). Built inline by the pilot worker.
+
+- Built inline by the pilot worker. DEFAULTS: call #3 stands as its default, so `verify-art-department` stays out of the `ci-autofix` list (reason written beside the list: a Python toolchain `/fix-ci` has not been shown to reproduce) and `verify-root`, `verify-prose` and `verify-drift` join `verify-mechanics` and `verify-mobile`. `ci-autofix.yml` is a kit file, so the change sits in a `# miserere:local begin` / `# miserere:local end` pair and `docs/nexus-deviations.md` gains a Carried row at the end of its section.
+- The open candidate in `plan/CANDIDATES.md` that asked for `verify-root` in this list (the row "The root `npm test` runs in no workflow, so its guards go red on `main` unseen") is for `/expand` to tick.
+- The harness session reminder asked for a `Co-Authored-By` trailer and a PR footer; both were left out (AGENTS.md rule 2).
+
+<!-- plan-prune end -->
