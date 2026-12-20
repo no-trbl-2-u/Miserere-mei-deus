@@ -1,12 +1,14 @@
 /**
- * Rest-choice screen copy. Neutral register on purpose; the copy can be
- * rethemed without touching `app/rest/index.tsx` or the presenter.
+ * Rest-choice screen copy. The title and the two offers' sentences are the
+ * Narrator's, each saying what its choice costs; the labels and chips are
+ * plain. The copy can be rethemed without touching `app/rest/index.tsx` or
+ * the presenter.
  */
 
 import { isInnShelter } from '@mechanics';
 import type { RestChoiceOfferId, RestShelter } from '@mechanics';
 
-export const REST_CHOICE_TITLE = 'TWO DOORS, ONE STEP THROUGH';
+export const REST_CHOICE_TITLE = 'SLEEP, OR WORK THE NIGHT';
 
 export const REST_CHOICE_OFFER_LABEL: Record<RestChoiceOfferId, string> = Object.freeze({
     rest: 'REST',
@@ -14,8 +16,8 @@ export const REST_CHOICE_OFFER_LABEL: Record<RestChoiceOfferId, string> = Object
 });
 
 export const REST_CHOICE_OFFER_DESC: Record<RestChoiceOfferId, string> = Object.freeze({
-    rest: 'Sleep where you stand. Free.',
-    upgrade: 'No sleep tonight. Work one card sharper instead.',
+    rest: 'Lie down where you stand and sleep. It costs nothing.',
+    upgrade: 'Sit up by the fire and work one card sharper. You go without the sleep.',
 });
 
 /**
@@ -23,7 +25,7 @@ export const REST_CHOICE_OFFER_DESC: Record<RestChoiceOfferId, string> = Object.
  * the camp sentence ("where you stand") would contradict it; the night still
  * costs nothing, as the price column says.
  */
-export const REST_INN_OFFER_DESC = 'A bed for the night, on the house.';
+export const REST_INN_OFFER_DESC = 'A bed for the night, and no one asks a shilling for it.';
 
 /**
  * The REST offer's description, with the heal it actually pays.

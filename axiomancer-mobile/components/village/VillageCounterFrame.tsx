@@ -77,7 +77,7 @@ export function VillageCounterFrame({
                         </View>
                         <View style={styles.keeperWords}>
                             <Text style={styles.keeperEyebrow}>{keeperEyebrow}</Text>
-                            <Text style={styles.keeperLine} testID={`${testIDPrefix}-keeper-line`}>“{keeperLine}”</Text>
+                            <Text style={styles.keeperLine} testID={`${testIDPrefix}-keeper-line`}>{keeperLine}</Text>
                             {keeperExtra ? <View style={styles.keeperExtra}>{keeperExtra}</View> : null}
                         </View>
                     </View>
