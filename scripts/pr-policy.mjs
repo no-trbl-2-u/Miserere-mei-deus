@@ -39,7 +39,7 @@ export const CONTENT_PATHS = Object.freeze([
   /^axiomancer-mechanics\/src\/World\/MapEvents\/(content|arrival-lines)\.ts$/,
   /^axiomancer-mechanics\/src\/World\/Labyrinth\/content\//,
   /^axiomancer-mechanics\/src\/World\/(Hazard\/hazard|RestChoice\/restchoice|Blacksmith\/blacksmith)\.content\.ts$/,
-  /^axiomancer-mechanics\/src\/World\/(quest\.library|breakwater-chapter\.questline|chapter1-content|chapter-story)\.ts$/,
+  /^axiomancer-mechanics\/src\/World\/(quest\.library|breakwater-chapter\.questline|chapter1-content|chapter-story|starting-world)\.ts$/,
   /^axiomancer-mechanics\/src\/World\/Continents\/[^/]+\/(?!.*(-puzzles|\.test\.))[^/]+\.ts$/,
   /^axiomancer-mechanics\/src\/Enemy\/enemy\.library\.ts$/,
   /^axiomancer-mechanics\/src\/Story\/story-beats\.ts$/,

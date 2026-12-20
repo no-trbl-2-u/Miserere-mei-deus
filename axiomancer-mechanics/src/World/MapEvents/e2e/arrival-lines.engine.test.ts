@@ -1,11 +1,13 @@
 /**
- * ET1a: the Breakwater's encounter arrival lines and tier reads.
+ * ET1a: the Breakwater's encounter arrival lines and tier reads, and the later
+ * maps' fight lines on the same card.
  */
 import { describe, it, expect } from 'vitest';
 import {
-    BREAKWATER_ARRIVAL_LINES, BREAKWATER_ENCOUNTER_NODES, arrivalCardPanel, arrivalLineAt, breakwaterEncounterTier,
-    heldRoadPlaceAt, isPlaceholderLine,
+    BREAKWATER_ARRIVAL_LINES, BREAKWATER_ENCOUNTER_NODES, LATER_MAP_ARRIVAL_LINES, arrivalCardPanel, arrivalLineAt,
+    breakwaterEncounterTier, heldRoadPlaceAt, isPlaceholderLine,
 } from '../arrival-lines';
+import { BC_ENCOUNTER_FOES, CW_ENCOUNTER_FOES, LD_ENCOUNTER_FOES } from '../content';
 
 /** The arrival line's word cap (NARRATOR.md rule 2). */
 const ARRIVAL_CAP = 32;
@@ -30,6 +32,19 @@ describe('ET1a: arrival lines', () => {
             const held = breakwaterEncounterTier(id) === 'elite' ? heldRoadPlaceAt(id) : undefined;
             expect(panel!.includes('\nHolds the road to '), id).toBe(held !== undefined);
         }
+    });
+
+    it('plays each later map\'s fight line on the arrival card, the door fights naming their lords', () => {
+        const tables = [CW_ENCOUNTER_FOES, BC_ENCOUNTER_FOES, LD_ENCOUNTER_FOES];
+        const written = tables.flatMap(t => Object.entries(t)).filter(([, foe]) => foe.description);
+        expect(Object.keys(LATER_MAP_ARRIVAL_LINES).sort()).toEqual(written.map(([id]) => id).sort());
+        for (const [id, foe] of written) {
+            expect(arrivalCardPanel(id), id).toBe(foe.description);
+            expect(isPlaceholderLine(foe.description!), id).toBe(false);
+        }
+        expect(arrivalCardPanel('cw-17')).toContain('Absalom Tarr, the Collier');
+        expect(arrivalCardPanel('bc-15')).toContain('Silas Penhallow, the Beaconward');
+        expect(arrivalCardPanel('ld-16')).toContain('Creditor');
     });
 
     it('gives a node with no line none', () => {

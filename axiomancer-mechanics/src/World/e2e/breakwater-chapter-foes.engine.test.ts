@@ -214,6 +214,6 @@ describe('the benched Toll-Keeper is drawn by no node but still plays its fight 
         let s = fightAsFoe('toll-keeper', 8);
         expect(s.enemy).toMatchObject({ id: source.id, difficulty: 'elite', level: 8 });
         s = payOneToll(s);
-        walkDangers(s, source, 'Compound Interest', 'Seize the Causeway');
+        walkDangers(s, source, 'Compound Interest', 'Seize the Pass');
     });
 });

@@ -17,6 +17,7 @@ import {
     type ExplorationOption,
 } from '@/state/presenters/exploration.engine';
 import { selectHasAnyActiveSession } from '@/state/presenters/navigation.engine';
+import { SEALED_NODE_TIP } from '@/state/presenters/narration.copy';
 import { selectIsInCombat } from '@mechanics';
 import { lookOf } from '@/components/experience/looks';
 import { BAND_BLACK } from '@/components/exploration/wildsInk';
@@ -148,7 +149,7 @@ export default function ExplorationScreen() {
             // confirm panel (the quest named, no way to travel); any other
             // locked node is simply out of reach.
             if (node.blockedReason) setSelectedNodeId((prev) => (prev === node.id ? null : node.id));
-            else setNodeTip('This path is sealed. I will not say for how long.');
+            else setNodeTip(SEALED_NODE_TIP);
             return;
         }
         if (node.kind === 'completed') {

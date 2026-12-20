@@ -221,6 +221,18 @@ test('the Charcoal Wood lines are Narrator fields at their caps', () => {
   assert.ok(CONTENT_SURFACES.includes(map.file) && CONTENT_SURFACES.includes(layout.file))
 })
 
+test('every Narrator table file is a linted content surface, the continents and the screen narration included', () => {
+  for (const row of NARRATOR_FIELDS) assert.ok(CONTENT_SURFACES.includes(row.file), `${row.file} has Narrator fields but is never linted`)
+  const world = NARRATOR_FIELDS.find((r) => r.file.endsWith('World/starting-world.ts')).fields
+  assert.equal(world.COASTAL_CONTINENT_BLURB, 'line')
+  assert.equal(world.NORTHERN_CONTINENT_BLURB, 'line')
+  const screens = NARRATOR_FIELDS.find((r) => r.file.endsWith('presenters/narration.copy.ts')).fields
+  for (const key of ['TITLE_FOOTER_LINE', 'HAZARD_OUTCOME_LINES', 'STORY_PAGE_EMPTY_LINE', 'SEALED_NODE_TIP']) {
+    assert.equal(screens[key], 'screen', key)
+  }
+  assert.equal(screens.EVENT_DEFAULT_BODIES, 'line')
+})
+
 test('the surface caps are the ones T kept (2026-11-12)', () => {
   const caps = Object.fromEntries(Object.entries(NARRATOR_SURFACES).map(([k, v]) => [k, v.cap]))
   assert.deepEqual(caps, {

@@ -18,7 +18,7 @@ const SUPPLIANTS_RING: Equipment = {
 const CRIMSON_CIRCLET: Equipment = {
     id: 'relic-crimson-circlet',
     name: 'Crimson Circlet',
-    description: '+5 Body and +20 max VITAE while worn. Your next SACRIFICE heals you instead of costing VITAE; it still counts as a SACRIFICE.',
+    description: '+5 Body and +20 max VITAE while worn. Grants Debt Forgiven: your next SACRIFICE costs no VITAE. It heals you by the VITAE it would have cost, and it still counts as a SACRIFICE.',
     category: 'equipment',
     slot: 'relic',
     statModifiers: [{ stat: 'body', value: 5 }, { stat: 'maxHp', value: 20 }],
@@ -30,7 +30,7 @@ const CRIMSON_CIRCLET: Equipment = {
 const RUBY_SIGNET: Equipment = {
     id: 'relic-ruby-signet',
     name: 'Ruby Signet',
-    description: '+5 Heart while worn. Your next SACRIFICE also gives the foe LEECH equal to the VITAE paid.',
+    description: '+5 Heart while worn. Grants Owed in Blood: your next SACRIFICE also gives the foe LEECH equal to the VITAE it pays.',
     category: 'equipment',
     slot: 'relic',
     statModifiers: [{ stat: 'heart', value: 5 }],
@@ -42,7 +42,7 @@ const RUBY_SIGNET: Equipment = {
 const BLEEDING_SIGNET: Equipment = {
     id: 'relic-bleeding-signet',
     name: 'Bleeding Signet',
-    description: "+5 Mind while worn. HEAL 5, then trigger the foe's LEECH.",
+    description: "+5 Mind while worn. Grants Settle Up: HEAL 5, then trigger the foe's LEECH. It loses its LEECH now, you HEAL what it lost, and no LEECH turn passes.",
     category: 'equipment',
     slot: 'relic',
     statModifiers: [{ stat: 'mind', value: 5 }],
@@ -54,7 +54,7 @@ const BLEEDING_SIGNET: Equipment = {
 const ELEMENTALIST_SIGNET: Equipment = {
     id: 'relic-elementalist-signet',
     name: "Elementalist's Signet",
-    description: "+5 Heart and +20 max VITAE while worn. Clear your INFERNO, then trigger the foe's STORM.",
+    description: "+5 Heart and +20 max VITAE while worn. Grants Eye of the Storm: clear your INFERNO, then trigger the foe's STORM. It loses its STORM now, and the STORM does not grow.",
     category: 'equipment',
     slot: 'relic',
     statModifiers: [{ stat: 'heart', value: 5 }, { stat: 'maxHp', value: 20 }],
@@ -66,7 +66,7 @@ const ELEMENTALIST_SIGNET: Equipment = {
 const ELEMENTALIST_BROOCH: Equipment = {
     id: 'relic-elementalist-brooch',
     name: "Elementalist's Brooch",
-    description: "+5 Mind while worn. Turn the foe's own INFERNO into STORM; INFERNO that burns you too stays.",
+    description: "+5 Mind while worn. Grants Kindle the Gale: turn the foe's own INFERNO into STORM. INFERNO that burns you too stays.",
     category: 'equipment',
     slot: 'relic',
     statModifiers: [{ stat: 'mind', value: 5 }],
@@ -78,7 +78,7 @@ const ELEMENTALIST_BROOCH: Equipment = {
 const ELEMENTALIST_BELT: Equipment = {
     id: 'relic-elementalist-belt',
     name: "Elementalist's Belt",
-    description: '+5 Body while worn. Turn all BLIZZARD into STORM.',
+    description: '+5 Body while worn. Grants Thaw into Thunder: turn all BLIZZARD into STORM.',
     category: 'equipment',
     slot: 'relic',
     statModifiers: [{ stat: 'body', value: 5 }],
@@ -90,7 +90,7 @@ const ELEMENTALIST_BELT: Equipment = {
 const THORNBACK_SIGNET: Equipment = {
     id: 'relic-thornback-signet',
     name: 'Thornback Signet',
-    description: '+5 Heart and +20 max VITAE while worn. Gain THORNS equal to your GUARD.',
+    description: '+5 Heart and +20 max VITAE while worn. Grants Lee Shore: gain THORNS equal to your GUARD.',
     category: 'equipment',
     slot: 'relic',
     statModifiers: [{ stat: 'heart', value: 5 }, { stat: 'maxHp', value: 20 }],
@@ -102,7 +102,7 @@ const THORNBACK_SIGNET: Equipment = {
 const MIRROR_BROOCH: Equipment = {
     id: 'relic-mirror-brooch',
     name: 'Mirror Brooch',
-    description: '+5 Mind while worn. Gain REFLECT 50%.',
+    description: '+5 Mind while worn. Grants Borrowed Light: gain REFLECT 50% for 2 turns. It adds to any REFLECT you have.',
     category: 'equipment',
     slot: 'relic',
     statModifiers: [{ stat: 'mind', value: 5 }],
@@ -114,7 +114,7 @@ const MIRROR_BROOCH: Equipment = {
 const CARAPACE_BELT: Equipment = {
     id: 'relic-carapace-belt',
     name: 'Carapace Belt',
-    description: "+5 Body while worn. Your GUARD isn't lost at the end of the foe's next turn.",
+    description: "+5 Body while worn. Grants Stand the Tide: your GUARD isn't lost at the end of the foe's next turn.",
     category: 'equipment',
     slot: 'relic',
     statModifiers: [{ stat: 'body', value: 5 }],
@@ -126,7 +126,7 @@ const CARAPACE_BELT: Equipment = {
 const BRIMMING_LOCKET: Equipment = {
     id: 'relic-brimming-locket',
     name: 'Brimming Locket',
-    description: '+5 Mind while worn. This turn, healing past your max VITAE becomes GUARD.',
+    description: '+5 Mind while worn. Grants Brim Over: this turn, healing past your max VITAE becomes GUARD.',
     category: 'equipment',
     slot: 'relic',
     statModifiers: [{ stat: 'mind', value: 5 }],
@@ -138,7 +138,7 @@ const BRIMMING_LOCKET: Equipment = {
 const PENITENTS_BROOCH: Equipment = {
     id: 'relic-penitents-brooch',
     name: "Penitent's Brooch",
-    description: '+5 Mind while worn. Remove all your debuffs, then HEAL 2 for each.',
+    description: '+5 Mind while worn. Grants Absolution: remove all your debuffs, then HEAL 2 for each.',
     category: 'equipment',
     slot: 'relic',
     statModifiers: [{ stat: 'mind', value: 5 }],

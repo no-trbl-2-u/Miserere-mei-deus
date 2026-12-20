@@ -14,8 +14,9 @@
  */
 
 import { breakwaterChapter, BREAKWATER_CHAPTER_HELD } from '../Continents/Coastal-Village/breakwater-chapter';
-import { BREAKWATER_CHAPTER_KINDS } from './content';
+import { BC_ENCOUNTER_FOES, BREAKWATER_CHAPTER_KINDS, CW_ENCOUNTER_FOES, LD_ENCOUNTER_FOES } from './content';
 import { registerArrivalCardSource } from './resolve-map-event';
+import { CACHE_ACTION_PLACEHOLDER } from './types';
 
 /** The tier a Breakwater encounter node frames its reveal at. */
 export type BreakwaterEncounterTier = 'fight' | 'elite' | 'boss';
@@ -51,6 +52,19 @@ export const BREAKWATER_ARRIVAL_LINES: Readonly<Record<string, string>> = Object
     'bw-k2': 'His eyes open. Thirty years he kept them shut upon what he bought, and now he looks, and what he sees is a thief come down his stair in wet boots.',
 });
 
+/**
+ * The later maps' fight lines: the Charcoal Wood's, the Beacon Crags' and the
+ * Lantern Deep's encounter rows that carry a line of their own (the door
+ * fights name their lords there). Each plays on the same narrator card as a
+ * Breakwater arrival line, before the reveal, since the reveal shows only the
+ * foe's own description.
+ */
+export const LATER_MAP_ARRIVAL_LINES: Readonly<Record<string, string>> = Object.freeze(Object.fromEntries(
+    [CW_ENCOUNTER_FOES, BC_ENCOUNTER_FOES, LD_ENCOUNTER_FOES]
+        .flatMap(table => Object.entries(table))
+        .flatMap(([id, foe]) => (foe.description ? [[id, foe.description] as const] : [])),
+));
+
 /** The arrival line for a node, or undefined when the node has none. */
 export function arrivalLineAt(nodeId: string | undefined): string | undefined {
     return nodeId === undefined ? undefined : BREAKWATER_ARRIVAL_LINES[nodeId];
@@ -82,7 +96,7 @@ export function breakwaterPlaceAt(nodeId: string | undefined): string | undefine
 
 /** True for a placeholder line (T has not approved words for it yet). */
 export function isPlaceholderLine(line: string): boolean {
-    return line.startsWith('[content]');
+    return line.startsWith(CACHE_ACTION_PLACEHOLDER);
 }
 
 /** Test-only approved lines, keyed by node id. */
@@ -96,11 +110,14 @@ export function _setApprovedArrivalLineForTest(nodeId: string, line: string | un
 
 /**
  * The panel the narrator card plays before a fight's reveal, or undefined when
- * the node has no approved arrival line. An elite's panel adds the road line
- * it holds on a second row.
+ * the node has no approved arrival line: a Breakwater node's arrival line, else
+ * a later map's fight line. A Breakwater elite's panel adds the road line it
+ * holds on a second row.
  */
 export function arrivalCardPanel(nodeId: string | undefined): string | undefined {
-    const line = nodeId === undefined ? undefined : (testApprovedLines.get(nodeId) ?? arrivalLineAt(nodeId));
+    const line = nodeId === undefined
+        ? undefined
+        : (testApprovedLines.get(nodeId) ?? arrivalLineAt(nodeId) ?? LATER_MAP_ARRIVAL_LINES[nodeId]);
     if (line === undefined || isPlaceholderLine(line)) return undefined;
     const held = breakwaterEncounterTier(nodeId) === 'elite' ? heldRoadPlaceAt(nodeId) : undefined;
     return held === undefined ? line : `${line}\nHolds the road to ${held}`;

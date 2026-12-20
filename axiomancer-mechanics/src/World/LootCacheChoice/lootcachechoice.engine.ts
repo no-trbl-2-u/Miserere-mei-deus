@@ -43,7 +43,7 @@ export interface CreateLootCacheChoiceOptions {
     actions?: LootCacheActionLines | null;
 }
 
-/** Both lines, always filled: the authored line, else the `[content]` placeholder. */
+/** Both lines, always filled: the authored line, else `CACHE_ACTION_PLACEHOLDER`. */
 function actionLines(actions: LootCacheActionLines | null | undefined): LootCacheActionLines {
     return {
         card: actions?.card?.trim() || CACHE_ACTION_PLACEHOLDER,

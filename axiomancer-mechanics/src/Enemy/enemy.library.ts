@@ -1,25 +1,22 @@
 /**
  * Enemy library — the roster.
  *
- * Act 1's foes, plus the `sandbag-01` dev dummy:
- *   - Float-Eye (L1, normal) — out of Chapter 1; the later Act 1 maps stage it; HP phases.
- *   - The Gallows Crow, the Net-Mender and the Crane-Hook (normals) —
- *     Chapter 1's fields and quays, bound per node in `MapEvents/content.ts`;
- *     HP phases.
- *   - The Brine-Widow, the Lamprey-Knot and the Curfew-Ringer (normals) —
- *     the long pier and the town; HP phases.
- *   - The Green Jelly (L5, normal, reworked) — the town's fight;
- *     HP phases.
- *   - The Wreck-Picker and the Smokehouse Gutter (normals) — the cliffs and
- *     the hamlet; the Tithe-Collector (elite) — one of the sea cave's two
- *     elites, drawn per run; HP phases.
- *   - The Cave Choir (L5, elite) — the sea cave's other elite, drawn per run;
- *     HP phases and its VERSE count.
- *   - The Lamplighter and the Wrecker (L7, elites) — the lighthouse path's
- *     two elites, drawn per run; HP phases, its lamp and its Bait.
- *   - The Toll-Keeper (L8, elite, the high pass's dead toll man) and the
- *     Tide-Gate (L8, elite, the keep causeway); HP phases, the TOLL and the TIDE.
- *   - The Death Beholder (L8, boss) — every region's door fight.
+ * Act 1's foes, plus the `sandbag-01` dev dummy. Where each one stands is
+ * `World/MapEvents/content.ts`; this list is only who is placed and who is not.
+ *   - The Breakwater's normals: the Quay-Crab, the Coralback, the Net-Mender,
+ *     the Brine-Widow and the Bilge-Stalker. HP phases.
+ *   - The Breakwater's elites, drawn per run at the sea cave (the Cave Choir,
+ *     the Tithe-Collector, the Saltwick Swarm), the lighthouse path (the
+ *     Lamplighter, the Wrecker) and the keep causeway (the Wreckmaster, the
+ *     Tide-Gate); HP phases, and each its own counter.
+ *   - The Saint Beneath (boss) — the sea keep.
+ *   - Float-Eye (normal) and the Green Jelly (normal, staged as an elite) —
+ *     the Charcoal Wood, the Beacon Crags and the Lantern Deep; HP phases.
+ *   - The Death Beholder (boss) — each later map's door fight, its lord.
+ *   - Placed nowhere (cut from Chapter 1, kept in the library): the Gallows
+ *     Crow, the Crane-Hook, the Lamprey-Knot, the Curfew-Ringer, the
+ *     Wreck-Picker, the Smokehouse Gutter and the Toll-Keeper. Each one's
+ *     lore still names the place it was written for.
  *
  * A `phases` foe plays T's moves: a fixed loop per phase, a DANGER on
  * each phase change, the enemy words as move fields and one conditional
@@ -659,15 +656,14 @@ export const DeathBeholder = createEnemy({
         id: 'journal-death-beholder',
         title: 'The Death Beholder',
         body:
-            'He was a man with a small country and the means to keep it, and when the pieces of ' +
-            'the Lamp were sold he paid for one. A true piece shows what is there and leaves ' +
-            'nothing in shadow. It showed him his country as it was, and what it stood on, and ' +
-            'what he had done to stand there. He could not stop looking. He kept the piece close, ' +
-            'and his people paid, as all people pay now, and never saw by it. Year on year the ' +
-            'looking took the rest of him, the eyes first and then the man behind them. What was ' +
-            'left kept the door. The penitent came through it at last and took the piece out of ' +
-            'his keeping. The looking went on a while after, at the place where the piece had ' +
-            'been.',
+            'Past the river three men held pieces of the Lamp, one buried in a kiln, one carried ' +
+            'up a stair, one taken in pledge. A true piece shows what is there and leaves ' +
+            'nothing in shadow. It showed each of them what his country stood on, and what he had ' +
+            'done to stand there, and none of them could stop looking. Their people paid, as all ' +
+            'people pay now, and never saw by it. Year on year the looking took the rest of them, ' +
+            'the eyes first and then the men behind them. What was left kept the door. The ' +
+            'penitent came through each door in turn and took the piece out of its keeping. The ' +
+            'looking went on a while after, at the place where the piece had been.',
     },
     finalBlowLines: {
         brutal: 'The gaze breaks off like a rope cut under load. What stares out of the sockets now is only the dark, the same dark that is everywhere else.',
@@ -1391,7 +1387,7 @@ export const TollKeeper = createEnemy({
         },
         {
             danger: {
-                name: 'Seize the Causeway', kind: 'danger',
+                name: 'Seize the Pass', kind: 'danger',
                 text: 'TOLL doubles, then 2 damage per TOLL.',
                 rider: { kind: 'toll-seize', damage: 2 },
             },

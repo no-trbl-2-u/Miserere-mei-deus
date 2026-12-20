@@ -23,7 +23,7 @@ import { weatherReading, foeInferno, yourInferno, type ElementState } from './co
 import { scaleFor } from './stat-scaling';
 import type { CombatEncounterState, SignatureSkill } from './combat.encounter.types';
 import { equipItem } from '../Character/equipment.reducer';
-import { getRelicById } from '../Items/relic.library';
+import { getRelicById, relicLibrary } from '../Items/relic.library';
 import { deepClone } from '../Utils';
 import { BLOOD_PRICE_SET } from '../Cards/library/blood-price.cards';
 
@@ -104,6 +104,17 @@ describe('A11 · each signature is gated and paid at its own cost', () => {
         expect(signatureCastBlock(sacFight(100, 6), six)).toBeNull();
         expect(signatureCastBlock(sacFight(100, 4), getSignatureSkill(CIRCLET)!)).toBe('Need 5 ◆ Conviction');
         expect(playSignatureSkill(sacFight(100, 5), CIRCLET).state.conviction).toBe(0);
+    });
+});
+
+describe('a relic names the signature it grants', () => {
+    it('reads Grants <signature>: on every relic that grants one, so its text cannot drift from the skill', () => {
+        const granting = relicLibrary.filter(r => r.grantsSignature);
+        expect(granting.length).toBeGreaterThan(0);
+        for (const relic of granting) {
+            const sig = getSignatureSkill(relic.grantsSignature!)!;
+            expect(relic.description, relic.id).toContain(`Grants ${sig.name}:`);
+        }
     });
 });
 

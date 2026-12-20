@@ -1642,7 +1642,7 @@ function resolveCurrentMapEventInner(store: AppStore, sourceNodeType?: string, s
                 tier: 'modest',
                 currency: result.event.currency,
                 description: result.event.description,
-                // The node's two action lines, authored or `[content]`.
+                // The node's two action lines, authored or the cache placeholder.
                 actions: result.event.actions,
             });
             return true;

@@ -162,15 +162,14 @@ function currencyLootPool(nodeId: string, currency: number, description: string,
 // region's exit, a step from its door fight: the Charcoal Wood's well, the
 // Beacon Crags' falls and the Lantern Deep's forge (column 4). The Breakwater
 // has two, its harbour town and its walled manor (`BREAKWATER_ANVIL_NODES`).
-// Same engine, budget and witness variants everywhere. `ANVIL_LINE` is the
-// shared smith line, true in every later village; a region that wants its own
-// adds a constant in its own block.
-const ANVIL_LINE = 'The forge burns bought coal, like every fire past the river, and the smith spends it as carefully as coin. He looks at your dice and reckons the heat they will cost.';
+// Same engine, budget and witness variants everywhere. Each village's
+// description is its host's line, shown under the host's portrait on the
+// village hub; the smith speaks on the Anvil screen (`blacksmith.copy.ts`).
 
-/** The Breakwater's two villages each have a smith of their own (the later maps keep `ANVIL_LINE`). */
-const BREAKWATER_SMITH_LINES: Readonly<Record<string, string>> = {
-    'bw-t4': 'Osric Kell keeps a cold forge. He forged the chain the harbour\'s lamp was let down on, and was paid by the link, and has made no chain since. He looks at your dice and says, Iron, and holds out his hand.',
-    'bw-m5': 'Behind the manor wall a forge is lit, and the coal was bought dear from inland. The smith looks at your dice and names no price.',
+/** The Breakwater's two villages' host lines, one each. */
+const BREAKWATER_HOST_LINES: Readonly<Record<string, string>> = {
+    'bw-t4': 'The harbour town keeps one lane lit for strangers, with the inn, the shop and the forge on it, and shutters on the rest. Behind the shutters the town counts your coin through the gap and lays wagers on the sum.',
+    'bw-m5': 'The manor was built before the lamp was sold, when a wall was only for the wind. Its gate stands open still, and every candle in its windows is marked down the side.',
 };
 export const ACT1_ANVIL_NODES: Readonly<Record<string, string>> = {
     'charcoal-wood': 'cw-18',
@@ -337,7 +336,7 @@ export function breakwaterVillagePool(nodeId: string, place: string): MapEventPo
     if (!BREAKWATER_ANVIL_NODES.includes(nodeId)) {
         throw new Error(`content: Breakwater village ${nodeId} is not in BREAKWATER_ANVIL_NODES`);
     }
-    return villagePool(nodeId, place, BREAKWATER_SMITH_LINES[nodeId] ?? ANVIL_LINE);
+    return villagePool(nodeId, place, BREAKWATER_HOST_LINES[nodeId]!);
 }
 
 function single(nodeId: string, payload: MapEventPayload): MapEventPool {
@@ -1045,7 +1044,7 @@ const BC_CAMP_NODES: Record<string, string> = {
 
 const BC_HAZARD_NODES: Record<string, { damage: number; description: string }> = {
     'bc-3':  { damage: 2, description: 'A lake hangs in a bowl of rock above a drop of a thousand feet, frozen from shore to lip. The beacon’s spill lies on the ice. Below, in all the valley, not one light answers it. The ice is thin at the lip.' },
-    'bc-9':  { damage: 3, description: 'A rope bridge spans the gorge, its planks grey and lashed with gut. I count them for you as you go, two hundred and twelve, and the hundred and ninth is gone. The gap is where I said. The wind swings the bridge under you.' },
+    'bc-9':  { damage: 3, description: 'A rope bridge spans the gorge, its planks grey and lashed with gut. I count them for you as you go, a hundred and sixty, and the hundred and ninth is gone. The gap is where I said. The wind swings the bridge under you.' },
 };
 
 const BC_LOOT_NODES: Record<string, AuthoredLootCache> = {
@@ -1061,7 +1060,7 @@ const BC_LOOT_NODES: Record<string, AuthoredLootCache> = {
     },
 };
 
-/** The falls village's own host line: Ruth Ancell keeps its door (the other maps keep `ANVIL_LINE`). */
+/** The falls village's host line: Ruth Ancell keeps its door. */
 const BC_FALLS_LINE = 'The village sits under the falls, and the water is loud enough to sleep by. Ruth Ancell keeps the door. She says, Where are you bound. To the gate, then. They all are. Sit first.';
 
 /**
@@ -1166,8 +1165,8 @@ const LD_CAMP_NODES: Record<string, string> = {
     'ld-17': 'The lamplighters came down these stairs behind the Lamp and none climbed back. Their poles lean by the door, a soot rag knotted at each hook. Forty one. There were forty two. You sleep beside them, and I do not count them again.',
 };
 
-/** The forge's own village line (the other later villages keep the shared `ANVIL_LINE`). */
-const LD_FORGE_LINE = 'The forge casts cradles for the Creditor\'s lamps and stamps each with its debt while still red. The apprentices are stamped as well, on the back of the hand. Ivo Bask says, Four hundred and nine, and looks at your dice.';
+/** The forge village's host line: Temperance Vosk keeps it for the Creditor. */
+const LD_FORGE_LINE = 'The forge casts cradles for the Creditor\'s lamps and stamps each with its debt while still red. The apprentices are stamped too, on the hand. Temperance Vosk says, You owe the Creditor for the stair and the bed. It is not my doing.';
 
 const LD_HAZARD_NODES: Record<string, { damage: number; description: string }> = {
     'ld-4':  { damage: 2, description: 'The north aqueduct runs dry along its whole length. When the district it fed missed one quarter\'s payment the Creditor had the sluice bricked shut, and the district drank what it could find. The lining has rotted to sponge underfoot.' },

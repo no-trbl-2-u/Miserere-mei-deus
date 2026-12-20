@@ -14,6 +14,7 @@
  */
 
 import type { ResolvedEvent } from '@mechanics';
+import { EVENT_DEFAULT_BODIES } from './narration.copy';
 
 // Only the kinds the modal renders with their own art keep a slug. Rest,
 // loot-cache and hazard never reach the event modal (their interceptors
@@ -76,20 +77,20 @@ export function selectEventArtSlug(event: ResolvedEvent): EventArtSlug {
  * from the presenter.
  */
 const DEFAULT_BODY_BY_KIND: Record<ResolvedEvent['kind'], string> = {
-    encounter: 'Something here has waited a long time for whoever came next.',
-    rest: 'A place to lie down that no one is using. Use it.',
-    village: 'Roofs and smoke, and someone at a door already naming a price.',
+    encounter: EVENT_DEFAULT_BODIES.encounter,
+    rest: EVENT_DEFAULT_BODIES.rest,
+    village: EVENT_DEFAULT_BODIES.village,
     cutscene: '',
-    hazard: 'The ground here has taken others. I know how many.',
-    'loot-cache': 'Goods someone meant to come back for.',
+    hazard: EVENT_DEFAULT_BODIES.hazard,
+    'loot-cache': EVENT_DEFAULT_BODIES.lootCache,
     // A travel node carries its own prompt (the travel screen shows it);
     // the exhaustive record needs the entry.
-    travel: 'The road goes on, and I know the count of it.',
+    travel: EVENT_DEFAULT_BODIES.travel,
     // The Labyrinth door never renders in the modal (its
     // interceptor enters the Aporia); the exhaustive record needs the entry.
-    labyrinth: 'A door that was not open before.',
+    labyrinth: EVENT_DEFAULT_BODIES.labyrinth,
     // A quest node routes to its own screen (QL1c); the record needs the entry.
-    quest: 'Someone is waiting on an answer.',
+    quest: EVENT_DEFAULT_BODIES.quest,
     none: '',
 };
 
