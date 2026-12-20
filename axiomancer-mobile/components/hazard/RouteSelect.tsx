@@ -214,6 +214,7 @@ export function RouteSelect({
                     <Animated.View entering={FadeInDown.delay(60).duration(300)} style={styles.header}>
                         <Text style={styles.headerEyebrow}>✠ HAZARD · {vm.totalRounds} ROUNDS</Text>
                         <Text style={styles.title}>{vm.title}</Text>
+                        {vm.subtitle ? <Text style={styles.subtitle} testID="hazard-route-subtitle">{vm.subtitle}</Text> : null}
                         <Text style={styles.scenario}>{vm.scenario}</Text>
                     </Animated.View>
 
@@ -292,6 +293,7 @@ const useStyles = makeStyles((AXM) => ({
     topStripMid: { flexShrink: 1, textAlign: 'center', fontFamily: TYPE_ROLES.count.fontFamily, fontSize: TOP_STRIP_SIZE, color: AXM.bone },
     header: { paddingHorizontal: 16, paddingTop: 14, paddingBottom: 10, borderBottomWidth: 1, borderBottomColor: AXM.ash },
     headerEyebrow: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, letterSpacing: 2, color: AXM.blood },
+    subtitle: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, marginTop: 3 },
     title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 28, lineHeight: 29, color: AXM.parchment, letterSpacing: 0.5, marginTop: 6, textShadowColor: HUE.black, textShadowOffset: { width: 1, height: 1 }, textShadowRadius: 0 },
     scenario: { fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 13, color: AXM.bone, marginTop: 5, lineHeight: 17 },
     handLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, letterSpacing: 1.6, color: AXM.bone, textAlign: 'center', marginTop: 12 },

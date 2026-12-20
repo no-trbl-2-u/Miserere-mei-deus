@@ -35,7 +35,7 @@ describe('selectTooltipContentFor', () => {
             const content = selectTooltipContentFor('stat', 'BODY', EMPTY_STATE);
             expect(content?.title).toBe('BODY');
             expect(content?.body).toContain('weight you carry');
-            expect(content?.footnote).toContain('hp');
+            expect(content?.footnote).toContain('vitae');
         });
 
         it('returns MIND content', () => {
@@ -188,7 +188,7 @@ describe('selectTooltipContentFor', () => {
             expect(content?.title).toBe('POISON');
             // Body is the formatted stat-effect line, not the engine
             // description.
-            expect(content?.body).toBe('-2 hp / round');
+            expect(content?.body).toBe('-2 vitae / round');
             // mentalAttack damage type → 'mind' accent.
             expect(content?.accent).toBe('mind');
             // Footnote dropped under the tighten — the body now
@@ -324,13 +324,13 @@ describe('accentForStat', () => {
 });
 
 describe('formatEffectStatEffect', () => {
-    it('formats damage-over-time as "-N hp / round"', () => {
+    it('formats damage-over-time as "-N vitae / round"', () => {
         expect(
             formatEffectStatEffect(
                 { damageOverTime: { damagePerRound: 3, accent: 'body' } },
                 'fallback',
             ),
-        ).toBe('-3 hp / round');
+        ).toBe('-3 vitae / round');
     });
 
     it('formats actionRestriction skipTurn', () => {

@@ -16,6 +16,7 @@ import {
     nodePlace,
 } from '@mechanics';
 import type { AppStoreState } from '@/state/store';
+import { selectCurrentNodePlace } from './hazard.engine';
 import { hazardPuzzleClockFor } from './hazard-puzzle.engine';
 import {
     HAZARD_PUZZLE_STAKES_CLEAR_LABEL,

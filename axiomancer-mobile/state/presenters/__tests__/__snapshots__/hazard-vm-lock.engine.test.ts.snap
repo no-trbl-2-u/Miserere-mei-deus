@@ -116,6 +116,7 @@ exports[`hazard view-model lock-in round-play VM contract is frozen (a staged, p
   "routeKey": "string",
   "routeLabel": "string",
   "scenario": "string",
+  "subtitle": "null",
   "thresholdLadder": [
     {
       "key": "string",
@@ -215,6 +216,7 @@ exports[`hazard view-model lock-in route-select VM contract is frozen: route-sel
   "routeKey": "null",
   "routeLabel": "string",
   "scenario": "string",
+  "subtitle": "null",
   "thresholdLadder": [],
   "title": "string",
   "totalRounds": "number",

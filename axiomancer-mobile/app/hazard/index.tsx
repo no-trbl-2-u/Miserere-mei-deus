@@ -42,7 +42,7 @@ declare global {
 export default function HazardScreen() {
     const hazard = useGameState((s) => s.hazard);
     const world = useGameState((s) => s.world);
-    const vm = useMemo(() => selectHazardViewModel({ hazard }), [hazard]);
+    const vm = useMemo(() => selectHazardViewModel({ hazard, world }), [hazard, world]);
     const stakes = useMemo(() => selectHazardStakes({ hazard, world }), [hazard, world]);
     // The stakes card shows once per hazard, before the route select.
     const [faced, setFaced] = useState(false);

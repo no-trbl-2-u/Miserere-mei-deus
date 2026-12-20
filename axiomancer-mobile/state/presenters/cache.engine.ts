@@ -47,6 +47,8 @@ export interface CacheGoodVM {
     sub: string | null;
     /** What it does, from the item's own numbers; `null` when it has no effect to word. */
     line: string | null;
+    /** How many of this item were taken; identical items fold into one row. */
+    count: number;
 }
 
 export interface CacheChoiceOutcomeVM {
@@ -125,7 +127,19 @@ function goodVM(item: Item): CacheGoodVM {
         category: item.category === 'equipment' ? 'equipment' : 'consumable',
         sub: item.category === 'equipment' ? SLOT_SUB[(item as Equipment).slot] ?? null : null,
         line: goodLine(item),
+        count: 1,
     };
+}
+
+/** One row per distinct item, in first-seen order, with the count of each. */
+export function foldGoods(items: readonly Item[]): CacheGoodVM[] {
+    const rows = new Map<string, CacheGoodVM>();
+    for (const item of items) {
+        const row = rows.get(item.id);
+        if (row) row.count += 1;
+        else rows.set(item.id, goodVM(item));
+    }
+    return [...rows.values()];
 }
 
 export function selectHasActiveCache(state: Pick<AppStoreState, 'cache'>): boolean {
@@ -144,7 +158,7 @@ export function selectCacheVM(state: Pick<AppStoreState, 'cache'> & Partial<Pick
         label: CACHE_CHOICE_OFFER_LABEL[o.chosen],
         moment: o.chosen === 'item' ? 'goods' : 'card',
         card: o.rewardCardId === null ? null : (rewardCardVMs([o.rewardCardId], state.player?.baseStats)[0] ?? null),
-        goods: o.items.map(goodVM),
+        goods: foldGoods(o.items),
         purseAfter,
         cardName: o.rewardCardId === null ? null : (getCardById(o.rewardCardId)?.name ?? o.rewardCardId),
         itemNames: o.items.map(i => i.name),

@@ -21,6 +21,7 @@ import {
 } from '@mechanics';
 import { cachePicture } from '@/assets/images/treasure/cache-pictures';
 import { TREASURE_CACHE_CARD_CAVERN, TREASURE_CHEST_CLOSED, TREASURE_GOLD_HOARD } from '@/assets/images/treasure';
+import { cacheOutcomeItemChip } from '@/state/presenters/cache.copy';
 import { selectCacheVM } from '@/state/presenters/cache.engine';
 
 const CAVE_ACTIONS: LootCacheActionLines = {
@@ -161,11 +162,21 @@ describe('selectCacheVM - the outcome carries what the screen draws (LC1a)', () 
         expect(o.goods).toEqual([{
             itemId: 'healing-potion', name: 'Healing Potion', spriteKey: 'healing-potion',
             category: 'consumable', sub: null,
-            line: 'Heal 20 VITAE · 30 below half VITAE',
+            line: 'Heal 20 VITAE · 30 below half VITAE', count: 1,
         }]);
         expect(o.currency).toBe(6);
         expect(o.purseAfter).toBe(21);
         expect(vm.purse).toBe(21);
+    });
+
+    it('identical items fold into one row with a count; a single item keeps count 1', () => {
+        const greater = getConsumableById('greater-healing-potion')!;
+        const potion = getConsumableById('healing-potion')!;
+        const vm = selectCacheVM(outcomeState({ chosen: 'item', rewardCardId: null, items: [greater, potion, greater], currency: 0 }, 0));
+        const goods = vm.outcome!.goods;
+        expect(goods.map((g) => [g.itemId, g.count])).toEqual([['greater-healing-potion', 2], ['healing-potion', 1]]);
+        expect(cacheOutcomeItemChip(goods[0].name, goods[0].count)).toBe('+ GREATER HEALING POTION \u00d72');
+        expect(cacheOutcomeItemChip(goods[1].name, goods[1].count)).toBe('+ HEALING POTION');
     });
 
     it("the offer shows today's purse and the choice moment, and names no reward", () => {

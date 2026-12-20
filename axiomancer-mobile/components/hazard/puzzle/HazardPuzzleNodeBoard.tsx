@@ -42,6 +42,7 @@ import {
     selectHazardPuzzleUnlockLine,
     selectHazardPuzzleViewModel,
 } from '@/state/presenters/hazard-puzzle.engine';
+import { selectCurrentNodePlace } from '@/state/presenters/hazard.engine';
 import { HAZARD_RULES_BOARD } from '@/state/presenters/hazard-rules.copy';
 import { selectHazardPuzzleStakes } from '@/state/presenters/hazard-stakes.engine';
 import { HUE } from '@/theme/axm';
@@ -98,7 +99,7 @@ export function HazardPuzzleNodeBoard({ play, clockPaused, line }: HazardPuzzleN
         return <StakesCard stakes={stakes} onFace={() => setFaced(true)} />;
     }
 
-    const vm = selectHazardPuzzleViewModel(layout, session);
+    const vm = selectHazardPuzzleViewModel(layout, session, 'playing', selectCurrentNodePlace({ world }));
     const outcome =
         play.claim !== null && session.result
             ? selectHazardPuzzleOutcomeVM(session.result, play.claim.outcome, play.timedOut, play.claim)
