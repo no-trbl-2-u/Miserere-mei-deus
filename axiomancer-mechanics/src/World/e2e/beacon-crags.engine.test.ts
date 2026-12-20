@@ -96,10 +96,12 @@ describe('the Beacon Crags\' events (D29)', () => {
     it('opens on the arrival up the stair, at the top pass: a slot scene, then an empty waypoint', () => {
         const first = resolveMapEvent(standingOn('bc-1'));
         expect(isBeforeScene(first.event)).toBe(true);
-        expect(first.event).toMatchObject({
-            kind: 'cutscene', slot: 'before',
-            lines: ['[content] The Top Pass.'],
-        });
+        expect(first.event).toMatchObject({ kind: 'cutscene', slot: 'before' });
+        // The Keeper's three panels: the crag road, the beacon, the dark valley.
+        const lines = first.event.kind === 'cutscene' ? first.event.lines : [];
+        expect(lines).toHaveLength(3);
+        expect(lines[1]).toContain('the beacon burns');
+        for (const line of lines) expect(line).not.toContain('[content]');
         // Only a slot leaves the node owed: the scene is seen, the node unspent.
         expect(first.state.world.currentMap.consumedNodes).not.toContain('bc-1');
         expect(first.state.world.currentMap.seenScenes).toContain('bc-1');

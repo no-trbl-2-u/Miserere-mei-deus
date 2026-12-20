@@ -1,16 +1,16 @@
 /**
  * Per-foe aftermath narrative lines.
  *
- * Pins the registration shape (`finalBlowLines` + `causeLines` on the
- * authored set; `mercyLines` on every normal foe);
+ * Pins the registration shape: every foe carries a description, a journal,
+ * `finalBlowLines` and `causeLines`, and every foe the mercy check can ask
+ * about (a normal or an elite) a mercy entry and `mercyLines`;
  * voice signatures spot-checked on the Float-Eye;
  * the Sandbag_01 regression pins that the fields stay strictly undefined
  * for the un-authored test sandbox so the consumer-side fallback path
  * stays intact.
  *
- * The 'every roster entry carries finalBlowLines + causeLines' test below
- * sweeps the full `EnemyLibrary` (not a hand-picked subset) so a future
- * enemy landing without aftermath prose fails CI immediately.
+ * The full-roster guard below sweeps the whole `EnemyLibrary` (not a
+ * hand-picked subset) so a future foe landing without its text fails CI.
  */
 import { describe, it, expect } from 'vitest';
 import { EnemyLibrary } from '../enemy.library';
@@ -18,31 +18,12 @@ import { createGameStore } from '../../Game/store';
 import { initializeCombatEncounter, processBetweenPhases } from '../../Combat/combat.engine';
 import { Player } from '../../Character/characters.mock';
 import { deepClone } from '../../Utils';
+import { canAskMercy } from '../../Combat/combat.mercy-check';
 import { nullAdapter } from '../../Game/persistence/null.adapter';
-import {
-    // A spare story: its flag; its older journal and final lines were removed (177.31).
-    GreenJelly,
-    // Sweep — finalBlowLines + causeLines.
-    FloatEye,
-    DeathBeholder,
-    // Un-authored regression — test sandbox.
-    Sandbag_01,
-} from '../enemy.library';
+import { GreenJelly, FloatEye, DeathBeholder, Sandbag_01 } from '../enemy.library';
 
 describe('per-foe aftermath narrative lines (art-driven roster)', () => {
-    const withStory = [GreenJelly];
-    const sweepOnly = [FloatEye, DeathBeholder];
-    const authored = [...withStory, ...sweepOnly];
-
-    // The older lore of two foes was removed (177.31, T 2026-12-09, call #11): their
-    // final lines, and their journals, are written with the enemy sessions (134.5).
-    const NO_FINAL_BLOW_YET = new Set([GreenJelly.id, DeathBeholder.id]);
-
-    it('the Green Jelly and the Death Beholder carry no older lore (177.31)', () => {
-        for (const enemy of [GreenJelly, DeathBeholder]) {
-            expect(enemy.finalBlowLines, `${enemy.id} finalBlowLines`).toBeUndefined();
-            expect(enemy.journalEntry, `${enemy.id} journalEntry`).toBeUndefined();
-        }
+    it('the Death Beholder keeps its description and its stages carry no text', () => {
         for (const stage of DeathBeholder.stages ?? []) {
             expect(stage.text, `stage ${stage.name} text`).toBeUndefined();
         }
@@ -63,62 +44,50 @@ describe('per-foe aftermath narrative lines (art-driven roster)', () => {
         ]);
     });
 
-    it('all authored enemies carry finalBlowLines + causeLines shape', () => {
-        for (const enemy of authored) {
-            if (!NO_FINAL_BLOW_YET.has(enemy.id)) {
-                expect(enemy.finalBlowLines, `${enemy.id} finalBlowLines`).toBeDefined();
-                expect(enemy.finalBlowLines!.brutal).toMatch(/\S/);
-                expect(enemy.finalBlowLines!.quiet).toMatch(/\S/);
-                expect(enemy.finalBlowLines!.ironic).toMatch(/\S/);
+    // Every foe the spec's A7 names: a description, a journal, the regular
+    // final-blow lines and the cause lines on every foe; a mercy entry and a
+    // Spare/Finish pair on every foe the mercy check can ask about (a normal or
+    // an elite, `canAskMercy`). A boss is never spared and carries neither.
+    it('every EnemyLibrary foe carries every A7 field (full-roster guard)', () => {
+        const missing: string[] = [];
+        const has = (v: unknown) => typeof v === 'string' && /\S/.test(v);
+        for (const enemy of EnemyLibrary) {
+            const need: Array<[string, unknown]> = [
+                ['description', enemy.description],
+                ['journalEntry.title', enemy.journalEntry?.title],
+                ['journalEntry.body', enemy.journalEntry?.body],
+                ['finalBlowLines.brutal', enemy.finalBlowLines?.brutal],
+                ['finalBlowLines.quiet', enemy.finalBlowLines?.quiet],
+                ['finalBlowLines.ironic', enemy.finalBlowLines?.ironic],
+                ['causeLines.brutal', enemy.causeLines?.brutal],
+                ['causeLines.broken', enemy.causeLines?.broken],
+                ['causeLines.quiet', enemy.causeLines?.quiet],
+            ];
+            if (canAskMercy(enemy)) {
+                need.push(
+                    ['mercyEntry.title', enemy.mercyEntry?.title],
+                    ['mercyEntry.body', enemy.mercyEntry?.body],
+                    ['mercyLines.spare', enemy.mercyLines?.spare],
+                    ['mercyLines.finish', enemy.mercyLines?.finish],
+                );
             }
+            for (const [field, value] of need) if (!has(value)) missing.push(`${enemy.id} ${field}`);
+        }
+        expect(missing).toEqual([]);
+    });
 
-            expect(enemy.causeLines, `${enemy.id} causeLines`).toBeDefined();
-            expect(enemy.causeLines!.brutal).toMatch(/\S/);
-            expect(enemy.causeLines!.broken).toMatch(/\S/);
-            expect(enemy.causeLines!.quiet).toMatch(/\S/);
+    it('a boss carries no mercy fields: it is never spared', () => {
+        const bosses = EnemyLibrary.filter(e => e.difficulty === 'boss');
+        expect(bosses.length).toBeGreaterThan(0);
+        for (const enemy of bosses) {
+            expect(enemy.mercyLines, `${enemy.id} mercyLines`).toBeUndefined();
+            expect(enemy.mercyEntry, `${enemy.id} mercyEntry`).toBeUndefined();
         }
     });
 
-    // Chapter 1's new normals ship with their one-line description only (the EN1
-    // brief, "Prose"); the board falls back to its own lines until T writes theirs.
-    const DESCRIPTION_ONLY = new Set([
-        'enemy-gallows-crow', 'enemy-net-mender', 'enemy-crane-hook',
-        'enemy-brine-widow', 'enemy-lamprey-knot', 'enemy-curfew-ringer',
-        'enemy-wreck-picker', 'enemy-smokehouse-gutter', 'enemy-tithe-collector',
-        'enemy-cave-choir',
-        'enemy-lamplighter', 'enemy-wrecker',
-        'enemy-toll-keeper', 'enemy-tide-gate',
-        // Chapter 1's recast faces (EN3a, T 2026-11-06, question 4): each
-        // ships with its one drafted description and no aftermath prose, the
-        // same way the stand-ins above do. The normals still carry a Spare
-        // and a Finish line — the mercy check is gameplay, not voice.
-        'enemy-quay-crab', 'enemy-coralback', 'enemy-saltwick-swarm',
-        'enemy-bilge-stalker', 'enemy-wreckmaster', 'enemy-saint-beneath',
-    ]);
-
-    it('Chapter 1\'s description-only foes carry no aftermath prose yet', () => {
-        for (const id of DESCRIPTION_ONLY) {
-            const enemy = EnemyLibrary.find(e => e.id === id);
-            expect(enemy, id).toBeDefined();
-            expect(enemy!.finalBlowLines, id).toBeUndefined();
-            expect(enemy!.causeLines, id).toBeUndefined();
-        }
-    });
-
-    it('every other EnemyLibrary entry carries finalBlowLines + causeLines (full-roster regression guard)', () => {
-        for (const enemy of EnemyLibrary.filter(e => !DESCRIPTION_ONLY.has(e.id))) {
-            if (!NO_FINAL_BLOW_YET.has(enemy.id)) {
-                expect(enemy.finalBlowLines, `${enemy.id} finalBlowLines`).toBeDefined();
-                expect(enemy.finalBlowLines!.brutal).toMatch(/\S/);
-                expect(enemy.finalBlowLines!.quiet).toMatch(/\S/);
-                expect(enemy.finalBlowLines!.ironic).toMatch(/\S/);
-            }
-
-            expect(enemy.causeLines, `${enemy.id} causeLines`).toBeDefined();
-            expect(enemy.causeLines!.brutal).toMatch(/\S/);
-            expect(enemy.causeLines!.broken).toMatch(/\S/);
-            expect(enemy.causeLines!.quiet).toMatch(/\S/);
-        }
+    it('no foe repeats a journal or mercy id', () => {
+        const ids = EnemyLibrary.flatMap(e => [e.journalEntry?.id, e.mercyEntry?.id]).filter(Boolean);
+        expect(new Set(ids).size).toBe(ids.length);
     });
 
     it('no roster aftermath line uses the archaic thee/thou/thy/thine/ye register (DELIVERY_REGISTER.md)', () => {
@@ -132,21 +101,6 @@ describe('per-foe aftermath narrative lines (art-driven roster)', () => {
             for (const line of lines) {
                 expect(line, `${enemy.id}: "${line}"`).not.toMatch(archaic);
             }
-        }
-    });
-
-    it('every difficulty normal foe has a Spare and a Finish line, and no other foe has either', () => {
-        // The library has no normal foe outside the approved table, so none is exempt.
-        // A new normal foe without both lines fails here.
-        const NO_APPROVED_LINE = new Set<string>();
-        const normals = EnemyLibrary.filter(e => e.difficulty === 'normal' && !NO_APPROVED_LINE.has(e.id));
-        expect(normals.length).toBeGreaterThan(0);
-        for (const enemy of normals) {
-            expect(enemy.mercyLines?.spare, `${enemy.id} Spare line`).toMatch(/\S/);
-            expect(enemy.mercyLines?.finish, `${enemy.id} Finish line`).toMatch(/\S/);
-        }
-        for (const enemy of EnemyLibrary.filter(e => e.difficulty !== 'normal')) {
-            expect(enemy.mercyLines, `${enemy.id} mercyLines should be absent`).toBeUndefined();
         }
     });
 
@@ -195,10 +149,10 @@ describe('per-foe aftermath narrative lines (art-driven roster)', () => {
 
         // Drive each variant against Float-Eye's authored lines.
         expect(FloatEye.finalBlowLines![pickFinalBlowVariant({ overkillRatio: 3 })])
-            .toMatch(/does not reopen/); // brutal
+            .toMatch(/struck lamp glass/); // brutal
         expect(FloatEye.finalBlowLines![pickFinalBlowVariant({ overkillRatio: 1 })])
-            .toMatch(/blinks once/);     // quiet
+            .toMatch(/lid comes down/);   // quiet
         expect(FloatEye.finalBlowLines![pickFinalBlowVariant({ sourceIsSelf: true })])
-            .toMatch(/disagreed/);       // ironic
+            .toMatch(/saw it coming/);   // ironic
     });
 });
