@@ -51,6 +51,20 @@
 
 ## Pending
 
+### [ ] [process] `2026-12-20-oracle-diff.md:56`: NC-06 (class A, Half-Taken spared) has no SC row in the ballot and is not listed under "Findings… (PR #2085 review, 2026-12-20)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2085 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2085#issuecomment-7886919143). `docs/reports/narrative/2026-12-20-oracle-diff.md:56`: [control] NC-06 (class A, Half-Taken spared) has no SC row in the ballot and is not listed under "Findings not filed as rows", so the claim that confirmed findings are rows SC-25 to SC-52 drops it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `narrative-extract.test.mjs:28`: Nothing runs `--check` against the committed narrative.md or the CLI exit path, and the… (PR #2085 review, 2026-12-20)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2085 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2085#issuecomment-7886919143). `scripts/narrative-extract.test.mjs:28`: [tests] Nothing runs `--check` against the committed narrative.md or the CLI exit path, and the missing-line test has no altered-line case; its escape replace is a no-op, so the "1,341 of 1,341" claim is not guarded.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `charcoal-wood.engine.test.ts:165`: The `[content]` sweep is the only check on the tower and hermit cache actions, the cw-6 actions and… (PR #2074 review, 2026-12-20)
 - category: tests
 - impact: 5
