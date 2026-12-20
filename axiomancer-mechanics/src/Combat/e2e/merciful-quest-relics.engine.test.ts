@@ -78,13 +78,13 @@ describe('A13 · Brim Over (the Brimming Locket)', () => {
         expect(full.guard).toBe(amt);
     });
 
-    it('a signature HEAL and a LEECH you trigger on your turn count (Open Vein, armed)', () => {
+    it('a signature HEAL and a LEECH you trigger on your turn count (Settle Up, armed)', () => {
         const vein = 'sig-bleeding-signet';
         let s = fight([SALVE], 100);
         s = { ...s, program: { ...initProgramLedger(), leechTurns: 2, leechPotency: 10, leechCardId: 'x' } };
         s = playSignatureSkill(s, LOCKET).state;
         s = playSignatureSkill(s, vein).state;
-        // Open Vein HEALs 5 (mind-scaled) and drains 10: all of it overflows at full VITAE.
+        // Settle Up HEALs 5 (mind-scaled) and drains 10: all of it overflows at full VITAE.
         expect(s.guard).toBe(mindHeal(5) + 10);
     });
 

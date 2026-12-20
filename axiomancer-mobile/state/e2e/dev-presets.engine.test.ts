@@ -219,7 +219,7 @@ describe('grantAllRelics: every relic once, and worn for real', () => {
                 return [sig.name, sig.cost];
             }),
         );
-        expect(bar.find((sig) => sig.name === 'Crimson Return')?.affordable).toBe(true);
+        expect(bar.find((sig) => sig.name === 'Debt Forgiven')?.affordable).toBe(true);
     });
 
     it('beside the Suppliant\'s Ring: the row fills, every worn signature on the bar', () => {
@@ -234,7 +234,7 @@ describe('grantAllRelics: every relic once, and worn for real', () => {
             .toEqual(['relic-disarming-plea', 'relic-crimson-circlet', 'relic-ruby-signet']);
         const fight = initializeCombatEncounter(player, startRealFight().enemy, ['grey-strike'], 1);
         expect(buildCombatViewModel(fight).signatures.map((sig) => sig.name))
-            .toEqual(['The Open Hand', 'Crimson Return', 'Ruby Tithe']);
+            .toEqual(['The Open Hand', 'Debt Forgiven', 'Owed in Blood']);
     });
 
     it('displaces nothing already worn', () => {
