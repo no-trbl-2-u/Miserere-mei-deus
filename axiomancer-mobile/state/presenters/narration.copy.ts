@@ -1,13 +1,10 @@
 /**
  * The Narrator's lines that sit on screens whose presenters are mostly logic:
- * the title footer, the event modal's fallback bodies, the hazard board's
- * outcome lines, the Story page's empty lines and the sealed node's tip. They
+ * the event modal's fallback bodies, the hazard board's outcome lines, the
+ * Story page's empty lines and the sealed node's tip. They
  * live here, in a copy file, so the prose lint reads them and a change to one
  * waits for T like any other game writing; the presenters import them.
  */
-
-/** The title screen's footer, under the wordmark. */
-export const TITLE_FOOTER_LINE = 'Your road begins on the coast, at a windmill above the breakwater, where a woman waits in the door.';
 
 /**
  * The event modal's body when a payload carries no description, by kind; each

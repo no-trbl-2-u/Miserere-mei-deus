@@ -227,7 +227,7 @@ test('every Narrator table file is a linted content surface, the continents and 
   assert.equal(world.COASTAL_CONTINENT_BLURB, 'line')
   assert.equal(world.NORTHERN_CONTINENT_BLURB, 'line')
   const screens = NARRATOR_FIELDS.find((r) => r.file.endsWith('presenters/narration.copy.ts')).fields
-  for (const key of ['TITLE_FOOTER_LINE', 'HAZARD_OUTCOME_LINES', 'STORY_PAGE_EMPTY_LINE', 'SEALED_NODE_TIP']) {
+  for (const key of ['HAZARD_OUTCOME_LINES', 'STORY_PAGE_EMPTY_LINE', 'SEALED_NODE_TIP']) {
     assert.equal(screens[key], 'screen', key)
   }
   assert.equal(screens.EVENT_DEFAULT_BODIES, 'line')

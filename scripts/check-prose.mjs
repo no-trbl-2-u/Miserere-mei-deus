@@ -86,8 +86,8 @@ export const CONTENT_SURFACES = [
   // Spec 205 (SO1b): the story beats the journal's Story page tells.
   'axiomancer-mechanics/src/Story/story-beats.ts',
   // Spec 316 (316.10): the continents' lines, and the Narrator's lines on
-  // screens whose presenters are mostly logic (title footer, event fallbacks,
-  // hazard outcomes, the Story page's empty lines, the sealed node's tip).
+  // screens whose presenters are mostly logic (event fallbacks, hazard
+  // outcomes, the Story page's empty lines, the sealed node's tip).
   'axiomancer-mechanics/src/World/starting-world.ts',
   'axiomancer-mobile/state/presenters/narration.copy.ts',
 ]
@@ -286,7 +286,7 @@ export const NARRATOR_FIELDS = [
     COASTAL_CONTINENT_BLURB: 'line', NORTHERN_CONTINENT_BLURB: 'line',
   } },
   { file: 'axiomancer-mobile/state/presenters/narration.copy.ts', fields: {
-    TITLE_FOOTER_LINE: 'screen', EVENT_DEFAULT_BODIES: 'line', HAZARD_OUTCOME_LINES: 'screen',
+    EVENT_DEFAULT_BODIES: 'line', HAZARD_OUTCOME_LINES: 'screen',
     STORY_ROW_EMPTY_LINE: 'screen', STORY_PAGE_EMPTY_LINE: 'screen', SEALED_NODE_TIP: 'screen',
   } },
   { file: 'axiomancer-mobile/state/presenters/rest.copy.ts', fields: {

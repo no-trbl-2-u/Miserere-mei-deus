@@ -19,14 +19,12 @@
  *   titleWordmarkFrames(layout)  the wordmark's splash and rest frames
  */
 
-import { TITLE_FOOTER_LINE } from './narration.copy';
-
 /** Every line of player-facing copy on the title screen. */
 export const TITLE_COPY = Object.freeze({
     wordmark: 'Miserere Mei, Deus',
     psalm: 'Have mercy upon me, O God, according to thy lovingkindness.',
     psalmSource: 'psalm 51',
-    footer: TITLE_FOOTER_LINE,
+    footer: 'Your road begins on the coast, at a windmill above the breakwater, where a woman waits in the door.',
     embarkHint: 'begin the pilgrimage',
     embarkLabel: 'Embark on your journey',
     plateLabel: 'Dante alone in a dark wood, a lion on the rock before him, an engraving by Gustave Doré',
