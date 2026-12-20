@@ -136,7 +136,8 @@ describe('resolveMapEvent dispatch', () => {
         state = { ...state, world: moveToNode(state.world, 'bw-w2') };
         state = { ...state, world: completeCurrentNode(state.world) };
         state = { ...state, world: moveToNode(state.world, 'bw-w3') };
-        const result = resolveMapEvent(state);
+        // Past the node's arrival card.
+        const result = resolvePastScene(state);
         expect(result.event.kind).toBe('encounter');
         if (result.event.kind === 'encounter') {
             expect(result.event.isBoss).toBe(false);

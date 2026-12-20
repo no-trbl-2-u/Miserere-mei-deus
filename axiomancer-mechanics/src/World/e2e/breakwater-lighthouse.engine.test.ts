@@ -9,7 +9,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { resolveMapEvent } from '../MapEvents/resolve-map-event';
+import { resolvePastScene } from '../../test-utils/past-scene';
 import { BW_ELITE_DRAWS } from '../MapEvents/content';
 import { createNewGameState } from '../../Game/game.reducer';
 import type { GameState } from '../../Game/types';
@@ -27,7 +27,8 @@ function fightAt(roll: number): CombatEncounterState {
         player: { ...fresh.player, health: 5000, maxHealth: 5000 },
         world: { ...fresh.world, currentMap: { ...fresh.world.currentMap, currentNode: 'bw-l4' } },
     };
-    const { event } = resolveMapEvent(state, () => roll);
+    // Past the node's arrival card, to the fight.
+    const { event } = resolvePastScene(state, () => roll);
     if (event.kind !== 'encounter') throw new Error(event.kind);
     return rollEncounterDice(initializeCombatEncounter(state.player, event.encounter.enemies[0]!, undefined, 7), rng).state;
 }

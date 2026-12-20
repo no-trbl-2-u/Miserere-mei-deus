@@ -201,6 +201,7 @@ export const NARRATOR_FIELDS = [
   { file: 'axiomancer-mechanics/src/World/MapEvents/content.ts', fields: {
     description: 'line', prompt: 'line', lockedLine: 'line', turnInLine: 'line', BREAKWATER_REST_DREAMS: 'line',
     card: 'cache-action', item: 'cache-action', lines: 'story',
+    BREAKWATER_HAZARD_LINES: 'line', BREAKWATER_REST_LINES: 'line', BREAKWATER_SMITH_LINES: 'line', ANVIL_LINE: 'line',
     CW_CAMP_NODES: 'line', CW_HAZARD_NODES: 'line', CW_WELL_LINE: 'line',
     LD_CAMP_NODES: 'line', LD_FORGE_LINE: 'line',
     BC_CAMP_NODES: 'line', BC_FALLS_LINE: 'line',
@@ -212,7 +213,7 @@ export const NARRATOR_FIELDS = [
     description: 'line', BREAKWATER_CHAPTER_STEPS: 'line',
   } },
   { file: 'axiomancer-mechanics/src/World/Continents/Coastal-Village/breakwater-chapter.ts', fields: {
-    KEEP_GATE_REASON: 'line', BRIDGE_GATE_REASON: 'line',
+    KEEP_GATE_REASON: 'line', BRIDGE_GATE_REASON: 'line', description: 'line',
   } },
   { file: 'axiomancer-mobile/state/exploration-maps/breakwater.layout.ts', fields: {
     description: 'map-blurb',

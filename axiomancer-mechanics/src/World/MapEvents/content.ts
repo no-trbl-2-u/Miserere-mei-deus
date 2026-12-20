@@ -19,7 +19,6 @@ import {
     registerNodeScene,
     setNodeEventPoolOverride,
 } from './resolve-map-event';
-import { PLACEHOLDER_CACHE_ACTIONS } from './types';
 import type { CutscenePayload, LootCacheActionLines, MapEventPayload, MapEventPool, NodeScene, QuestGiver } from './types';
 import type { EnemySlug } from '../../Enemy/enemy.library';
 import type { EnemyDifficulty } from '../../Enemy/types';
@@ -59,15 +58,36 @@ export const CAVE_CACHE_ACTIONS: LootCacheActionLines = Object.freeze({
     item: 'Plunder the corpses left by the previous patrons',
 });
 
-// Low-risk coastal scavenging — a few shillings the tide or a dead sailor left.
+// The Breakwater's five caches, in `LOOT_NODES` order: the pier end, the boat
+// sheds, the riverbank, the old watchtower (level 6 country, as the strongbox)
+// and the high pass (level 2 country, as the jar). Each says what the coin was
+// and whose, and its two action lines say what you do for each choice.
 export const COAST_LOOT_CACHES: ReadonlyArray<AuthoredLootCache> = [
-    { currency: 8,  description: 'A purse of shillings snagged in the netting, its owner long gone.', actions: PLACEHOLDER_CACHE_ACTIONS },
-    { currency: 12, description: 'A waterlogged strongbox wedged under the pilings.', actions: PLACEHOLDER_CACHE_ACTIONS },
-    { currency: 6,  description: 'Loose shillings spill from a cracked jar in the rocks.', actions: PLACEHOLDER_CACHE_ACTIONS },
-    // The old watchtower (level 6 country, as the strongbox) and the high pass
-    // (level 2 country, as the cracked jar): placeholders until T's loot pass.
-    { currency: 12, description: '[content] A coin box behind the watchtower\'s fallen stair.', actions: PLACEHOLDER_CACHE_ACTIONS },
-    { currency: 6,  description: '[content] A traveller\'s purse caught in the rocks of the high pass.', actions: PLACEHOLDER_CACHE_ACTIONS },
+    {
+        currency: 8,
+        description: 'A purse of shillings snagged in the netting at the pier end. Its owner went into the water in a winter gale, and the tide brought back only this.',
+        actions: { card: 'Read the knots the drowned man tied in the netting', item: 'Cut the purse free and say nothing, as the town does' },
+    },
+    {
+        currency: 12,
+        description: 'A strongbox under the pilings of the boat sheds. The hamlet hides here what it strips from the drowned before the town\'s book can count it, and at the year\'s end they draw lots for it over supper.',
+        actions: { card: 'Read the lots chalked under the lid', item: 'Take what the hamlet hid. Leave the wedding ring. Someone comes down at night to look for it' },
+    },
+    {
+        currency: 6,
+        description: 'A jar wedged among the stones where the river drops what it carries. The town sends its children along the bank after each flood to turn out the pockets of what comes down, and they missed this.',
+        actions: { card: 'Read the flood marks scored into the bank stones', item: 'Empty the jar the river kept' },
+    },
+    {
+        currency: 12,
+        description: 'The men of the watch put their pay in a box against the spring, to stand the relief a drink when it came. The box is under the fallen stair, and it is all there.',
+        actions: { card: 'Read the last page of the watch\'s log', item: 'Take the pay they saved for the relief' },
+    },
+    {
+        currency: 6,
+        description: 'A purse jammed deep in a cleft below the toll hut. A mother hid it there from the toll men and then could not trust them with it, and took her children back down the mountain. It held the whole toll.',
+        actions: { card: 'Read the names scratched into the toll hut wall', item: 'Take what she would not trust the toll men with' },
+    },
 ];
 export function lootCachePool(nodeId: string, cache: AuthoredLootCache): MapEventPool {
     return {
@@ -81,8 +101,8 @@ export function lootCachePool(nodeId: string, cache: AuthoredLootCache): MapEven
 
 // A village with all three counters: the paid rest, the card shop and the
 // Anvil. The mobile village screen opens the Anvil from this payload and seeds the session from the player's live rail
-// and wallet (`state/blacksmith/store-actions.ts`). The village name is a
-// placeholder until T writes the places.
+// and wallet (`state/blacksmith/store-actions.ts`). The village names are the
+// node labels of each later map's beat sheet (`ANVIL_VILLAGE_NAMES`).
 function anvilVillagePool(nodeId: string, description: string): MapEventPool {
     return villagePool(nodeId, ANVIL_VILLAGE_NAMES[nodeId] ?? 'The Smithy', description);
 }
@@ -142,12 +162,14 @@ function currencyLootPool(nodeId: string, currency: number, description: string,
 // region's exit, a step from its door fight: the Charcoal Wood's well, the
 // Beacon Crags' falls and the Lantern Deep's forge (column 4). The Breakwater
 // has two, its harbour town and its walled manor (`BREAKWATER_ANVIL_NODES`).
-// Same engine, budget, witness variants and line everywhere.
-const ANVIL_LINE = 'A lean-to forge, coals still breathing. The smith looks up from the anvil and nods at your dice.';
+// Same engine, budget and witness variants everywhere. `ANVIL_LINE` is the
+// shared smith line, true in every later village; a region that wants its own
+// adds a constant in its own block.
+const ANVIL_LINE = 'The forge burns bought coal, like every fire past the river, and the smith spends it as carefully as coin. He looks at your dice and reckons the heat they will cost.';
 
 /** The Breakwater's two villages each have a smith of their own (the later maps keep `ANVIL_LINE`). */
 const BREAKWATER_SMITH_LINES: Readonly<Record<string, string>> = {
-    'bw-t4': 'Osric Kell keeps a cold forge, and the anvil is bare. He looks at the dice you carry and says, Iron, and holds out his hand.',
+    'bw-t4': 'Osric Kell keeps a cold forge. He forged the chain the harbour\'s lamp was let down on, and was paid by the link, and has made no chain since. He looks at your dice and says, Iron, and holds out his hand.',
     'bw-m5': 'Behind the manor wall a forge is lit, and the coal was bought dear from inland. The smith looks at your dice and names no price.',
 };
 export const ACT1_ANVIL_NODES: Readonly<Record<string, string>> = {
@@ -194,7 +216,8 @@ export interface NodeSceneEntry { continent: string; map: string; nodeId: string
 // level (EN3b, 2026-11-07);
 // hazards are the shared damage hazard; rests, loot caches and villages
 // come from the shared builders, and the scenes sit in `BW_NODE_SCENES`.
-// Every new line is `[content]`.
+// Every hazard, rest and dream line is the node's own (`BREAKWATER_HAZARD_LINES`,
+// `BREAKWATER_REST_LINES`, `BREAKWATER_REST_DREAMS`).
 
 /** The Breakwater's elite, pinned low like every Act 1 fight. */
 export const BW_ELITE_LEVEL = 3;
@@ -276,14 +299,14 @@ const QUEST_NODES: Readonly<Record<string, { node: number; description: string; 
     },
     'bw-k1': {
         node: 4,
-        description: '[content] The keep gate, barred from the inside.',
+        description: 'Serjeant Dunmore says, The stair goes down. Keep to the wall. Do not look into the light. Do not. He draws the bar and does not watch you go.',
         turnInLine: 'Serjeant Dunmore says, None to pass without the key. That is the key. Then those are the orders. If he knows you in there, tell him. No. Tell him nothing. Pass.',
         lockedLine: 'The serjeant does not move from the gate. None to pass without the key, he says, and you have no key.',
         giver: { name: 'Serjeant Dunmore', portrait: 'gate-warden' },
     },
     'bw-b1': {
         node: 5,
-        description: '[content] The River Bridge.',
+        description: 'Tolliver Pease says, Is he done. No, I would feel it in the chain. The far bank pays the keep across this bridge and a penny in the shilling stops with me, so I will not hurry you, and you will not hurry me.',
         turnInLine: 'Tolliver Pease says, Well. He is done, then. I heard it in the chain, it has gone slack as a widow\'s purse. Cross. No charge. There is no one left to charge it to.',
         lockedLine: 'Tolliver Pease pats the chain as he would a dog. Not while he sits in that house, he says, and offers you the stool.',
         giver: { name: 'Tolliver Pease', portrait: 'bridge-keeper' },
@@ -297,11 +320,11 @@ const LOOT_NODES: Readonly<Record<string, number>> = { 'bw-h8': 0, 'bw-d2': 1, '
 const TRAVEL: Readonly<Record<string, MapEventPayload>> = {
     'bw-h6': {
         kind: 'travel', destination: { node: 'bw-c0' },
-        prompt: '[content] The sea cave runs under the cliff, down to a cove.',
+        prompt: 'The sea cave runs under the cliff to a cove no boat could find. The men of the lost boat could walk up it to the town in an hour. They have not. The master will not go, and they will not leave him.',
     },
     'bw-c0': {
         kind: 'travel', destination: { node: 'bw-h6' },
-        prompt: '[content] The cave runs back up toward the harbour.',
+        prompt: 'The cave runs back up under the cliff to the harbour, where the town waits on what the sea brings in. Behind you the cold light in the weed wakes and goes out.',
     },
     'bw-b2': {
         kind: 'travel', destination: { map: 'charcoal-wood', continent: 'coastal-continent' },
@@ -404,8 +427,8 @@ function poolFor(nodeId: string): MapEventPool | null {
             return cwEncounterPool(nodeId, { slug: 'green-jelly', level: BW_ELITE_LEVEL, difficulty: 'elite' });
         }
         case 'boss':     return cwEncounterPool(nodeId, { slug: 'saint-beneath', level: BW_DOOR_LEVEL, isBoss: true });
-        case 'hazard':   return hazardPool(nodeId, `[content] ${place}.`);
-        case 'rest':     return campRestPool(nodeId, `[content] ${place}.`, BREAKWATER_REST_DREAMS[nodeId]);
+        case 'hazard':   return hazardPool(nodeId, nodeLine(BREAKWATER_HAZARD_LINES, nodeId, kind));
+        case 'rest':     return campRestPool(nodeId, nodeLine(BREAKWATER_REST_LINES, nodeId, kind), BREAKWATER_REST_DREAMS[nodeId]);
         case 'loot':     return lootCachePool(nodeId, COAST_LOOT_CACHES[LOOT_NODES[nodeId]!]!);
         case 'village':  return breakwaterVillagePool(nodeId, place);
         case 'travel':   return single(nodeId, TRAVEL[nodeId]!);
@@ -420,14 +443,36 @@ function poolFor(nodeId: string): MapEventPool | null {
     }
 }
 
-/**
- * The dream line each Breakwater rest shows while the night passes (ET1c).
- * `[content]` until T's sitting writes them; keyed by node id, one per rest.
- */
+/** A node's own line from a per-node table; a node the table misses is an authoring error. */
+function nodeLine(table: Readonly<Record<string, string>>, nodeId: string, kind: string): string {
+    const line = table[nodeId];
+    if (line === undefined) throw new Error(`breakwater: ${kind} ${nodeId} has no line of its own`);
+    return line;
+}
+
+/** Each Breakwater hazard's line, keyed by node id: what the place does to you. */
+export const BREAKWATER_HAZARD_LINES: Readonly<Record<string, string>> = Object.freeze({
+    'bw-m2': 'The river has been over the meadow and gone back. It left a grey silt washed down off the far bank, and under it the ground is soft as gruel and takes you to the knee.',
+    'bw-p1': 'In the hungry years the toll men pulled down the cairns on the foothill path, so that none found the way up but by their guiding. The scree goes out from under you where the cairns stood.',
+    'bw-m4': 'A walled road toward the lit windows of the manor. The light does not reach the road. The ruts are axle deep and black with standing water, and the walls give you nothing to hold.',
+    'bw-h4': 'The ebb is short. The swell runs in through the gap where the tooth is gone and lifts the boat and drops her, and the weed on the reef goes out from under you like wet hide.',
+    'bw-t5': 'The back lanes run steep and unlit, and no lamp hangs at any corner, for a lamp is owed for. The cobbles are greased with fish oil. The shutters stay closed whatever you call out.',
+    'bw-l2': 'The chapel sits crooked on its old footings where the town rolled it round, and the floor has opened along the seam. Under the cracks the cliff drops straight to the sea. You cross it on your knees, as the town does.',
+    'bw-d4': 'The path doubles back up the face of the head, and rain has taken its edge in bites. Where it is gone you go on hands and knees, with the sea working at the rock below.',
+});
+
+/** Each Breakwater rest's line, keyed by node id: where you sleep. */
+export const BREAKWATER_REST_LINES: Readonly<Record<string, string>> = Object.freeze({
+    'bw-w4': 'A ledge below the cliff road, out of the wind. Across the water the keep stands black and not one of its windows is lit, though something in it is burning. You sleep with your back to it.',
+    'bw-h5': 'You sleep in a corner of the hulk\'s hold, among salvage chalked with the names of the houses it is owed to. The sea boots by your head are chalked with a child\'s name, in a child\'s hand.',
+    'bw-l3': 'You sleep in the lee of a stone hut built for the tower\'s men. The town took its door and its roof slates the year the lamp was sold, there being no further need.',
+});
+
+/** The dream line each Breakwater rest shows while the night passes (ET1c), keyed by node id, one per rest. */
 export const BREAKWATER_REST_DREAMS: Readonly<Record<string, string>> = Object.freeze({
-    'bw-w4': '[content] A dream of the West cliff road.',
-    'bw-h5': '[content] A dream of the Moored ship.',
-    'bw-l3': '[content] A dream of the Cliff road.',
+    'bw-w4': 'You dream of the walkers on the heath going in file toward the cresset, and of snow filling their tracks so that none who came after could follow, and none did.',
+    'bw-h5': 'You dream of the drowned being rowed out to the keep\'s sea door by night, and they sit up in the boats in their bare feet and look back at the town.',
+    'bw-l3': 'You dream of the tower lit. Its light lies on the water and the water is full of boats coming home, and not one casts a shadow, and not one comes any nearer.',
 });
 
 /** The 42 pools, in map-definition order: every node but the windmill, whose own event is none. */

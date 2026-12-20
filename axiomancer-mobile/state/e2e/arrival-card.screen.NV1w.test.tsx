@@ -1,9 +1,10 @@
 /**
- * NV1w (A24): a fight's approved arrival line plays on the narrator card before the reveal.
+ * NV1w (A24): a fight's arrival line plays on the narrator card before the reveal.
  *
- * A fight node with a (test-only) approved line resolves to a before-scene cutscene
- * carrying the line; an elite's card adds "Holds the road to <place>"; a node whose
- * line is still a placeholder resolves straight to its fight. The card plays once per
+ * Every Breakwater encounter node has a written line, so each resolves first to a
+ * before-scene cutscene carrying it: alone on a bare fight, as the last panel of a
+ * scened one. An elite's card adds "Holds the road to <place>". A (test-only)
+ * placeholder line gets no card: the mechanism stays. The card plays once per
  * node. The cutscene screen draws it.
  *
  * Hermetic = self-contained + deterministic + isolated. See docs/testing.md.
@@ -14,7 +15,7 @@ import { render } from '@testing-library/react-native';
 import React from 'react';
 import {
     createStartingWorld, resolveMapEvent, isBeforeScene, _setApprovedArrivalLineForTest,
-    BREAKWATER_ENCOUNTER_NODES, breakwaterEncounterTier,
+    BREAKWATER_ENCOUNTER_NODES, BREAKWATER_ARRIVAL_LINES, breakwaterEncounterTier,
     type GameState, type ResolveMapEventResult,
 } from '@mechanics';
 
@@ -102,9 +103,22 @@ describe('A24: the arrival card', () => {
         expect(resolveMapEvent(first.state).event.kind).toBe('encounter');
     });
 
-    it('shows no card for a node whose line is still a placeholder', () => {
+    it('plays its own written line on every Breakwater encounter node, once', () => {
         _setApprovedArrivalLineForTest(FIGHT, undefined);
+        _setApprovedArrivalLineForTest(ELITE, undefined);
         _setApprovedArrivalLineForTest(SCENED_FIGHT, undefined);
+        for (const id of BREAKWATER_ENCOUNTER_NODES) {
+            const first = resolveMapEvent(standOn(id).state);
+            expect(isBeforeScene(first.event)).toBe(true);
+            const lines = (first.event as unknown as { lines: string[] }).lines;
+            expect(lines[lines.length - 1]!.startsWith(BREAKWATER_ARRIVAL_LINES[id]!)).toBe(true);
+            expect(resolveMapEvent(first.state).event.kind).toBe('encounter');
+        }
+    });
+
+    it('shows no card for a node whose line is a placeholder', () => {
+        _setApprovedArrivalLineForTest(FIGHT, '[content] A placeholder.');
+        _setApprovedArrivalLineForTest(SCENED_FIGHT, '[content] A placeholder.');
         const { state } = standOn(FIGHT);
         const first = resolveMapEvent(state);
         expect(first.event.kind).toBe('encounter');

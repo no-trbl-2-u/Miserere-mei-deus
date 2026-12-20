@@ -15,6 +15,7 @@ comment ("flapping: <route>, see docs/reports/ci-screens.md"); CI still re-stamp
 
 | date | PR | run | route or file | symptom | cause | fix PR |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-20 | #2080 | 50586873619 | verify-mobile | cancelled by re-stamp | a visual: re-stamp commit landed mid-run | - |
 | 2026-12-07 | #1874 | head 99e19ae1 | mobile | mutation over budget | over budget (753s): 48 of 246 tested, 17 survived | - |
 | 2026-12-04 | #1813 | head 9549a597 | mobile | mutation over budget | over budget (899s): 22 of 24 tested, 5 survived | - |
 | 2026-11-12 | #1653 | - | app/quest/index.tsx | mutation dry run failed | first test run failed ("One or more tests failed in the initial test run") on both later heads while the same tests pass in verify-mobile | - |

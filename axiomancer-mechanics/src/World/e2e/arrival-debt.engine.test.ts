@@ -135,7 +135,8 @@ describe('resolving the arrival is what answers it', () => {
     it('a fight is the exception: the debt stands until the fight settles (R9a)', () => {
         const before = gameOn(walk(freshWorld(), 'bw-w2', 'bw-w3'));
 
-        const { state, event } = resolveMapEvent(before);
+        // Past the arrival card, which plays first and leaves the debt standing.
+        const { state, event } = resolvePastScene(before);
 
         expect(event.kind).toBe('encounter');
         expect(state.world.currentMap.pendingArrival).toBe('bw-w3');

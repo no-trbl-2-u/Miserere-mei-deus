@@ -39,18 +39,11 @@ const AUDIT_ROW = {
 
 /** Node id → the `plan/AUDIT.md` `[content]` row (heading text) that files it for T. */
 const PINNED_MISMATCHES: Readonly<Record<string, string>> = {
-    // The Chapter 1 Breakwater (BW1a): its caches draw the shared coast
-    // rotation and the harbour town (bw-t4) still opens a smith line its blurb does not echo (bw-m5 matches since 177.32).
-    // BW1e (116.5) put T's approved giver lines on the quest nodes; their map
-    // blurbs are rewritten from the new story in chunk 177.3 (T's review).
-    // bw-b1 is unpinned (177.13): its description is now `[content] The River
-    // Bridge.`, which shares words with its blurb.
-    'bw-c2': AUDIT_ROW.breakwater,
+    // The Chapter 1 Breakwater: every blurb is final and shares a word with its
+    // node's event, but for the lighthouse. Its blurb is the story-consistency
+    // fix SC-01 (the dark lamp room and the loose stair), kept as it is, and its
+    // event is Enoch Marrable handing over the key.
     'bw-l5': AUDIT_ROW.breakwater,
-    'bw-m3': AUDIT_ROW.breakwater,
-    'bw-h8': AUDIT_ROW.breakwater,
-    'bw-d2': AUDIT_ROW.breakwater,
-    'bw-t4': AUDIT_ROW.breakwater,
 };
 
 /** The hazard nodes, unpairable while their board is drawn at random. */

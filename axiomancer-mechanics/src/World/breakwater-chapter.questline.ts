@@ -16,7 +16,8 @@
  * relic, step 2 pays a weapon and step 4 an armor of the lane of the relic the
  * step before paid. The relics are placeholders from the relic library until
  * T names them (BW1d). The names and quest log lines are T's (BW1e, from
- * `plan/ballots/narrator-chapter1.md`); the four objective lines stay `[content]`.
+ * `plan/ballots/narrator-chapter1.md`); the four objective lines are written in
+ * the Narrator's voice.
  *
  * Registered on load by `quest.library.ts` (`AUTHORED_QUESTLINES`).
  */
@@ -113,7 +114,7 @@ export const BREAKWATER_CHAPTER_QUESTLINE: Questline = {
             step: 1,
             nodeId: 'bw-w1',
             quest: quest(BREAKWATER_CHAPTER_STEPS.fishermen, 'A town boat went onto the outer reef in the night. Her men are not aboard and the town will not look. Find them.', {
-                id: 'camp', type: 'reach', target: 'bw-c2', description: '[content] Find the fishermen.',
+                id: 'camp', type: 'reach', target: 'bw-c2', description: 'Find the men of the boat that did not come in. Ann Greave\'s brother is one of them.',
             }),
             rewards: [{ kind: 'experience', amount: STEP_XP }, relicReward(1)],
             settle: 'turn-in',
@@ -122,7 +123,7 @@ export const BREAKWATER_CHAPTER_QUESTLINE: Questline = {
             step: 2,
             nodeId: 'bw-c2',
             quest: quest(BREAKWATER_CHAPTER_STEPS.lighthouse, 'Abel Corse steered for a light on the head. No lamp has burned in that tower for thirty years. Ask its warden who lit it.', {
-                id: 'lighthouse', type: 'reach', target: 'bw-l5', description: '[content] Reach the lighthouse.',
+                id: 'lighthouse', type: 'reach', target: 'bw-l5', description: 'The boy is under stones above the wrack. Climb to the dark tower and ask its warden who lit the light.',
             }),
             rewards: [{ kind: 'experience', amount: STEP_XP }, BREAKWATER_KEEP_KEY, pieceReward(2)],
             settle: 'on-arrival',
@@ -131,7 +132,7 @@ export const BREAKWATER_CHAPTER_QUESTLINE: Questline = {
             step: 3,
             nodeId: 'bw-l5',
             quest: quest(BREAKWATER_CHAPTER_STEPS.keep, 'No one lit the tower. A sea door stands open under the keep on certain nights, and the light is there. The key Marrable was paid fits the keep gate.', {
-                id: 'key', type: 'carry', target: BREAKWATER_KEEP_KEY.id, description: '[content] Bring the keep key.',
+                id: 'key', type: 'carry', target: BREAKWATER_KEEP_KEY.id, description: 'Carry the key Enoch Marrable was paid to the keep gate. No one has ever turned it.',
             }),
             rewards: [{ kind: 'experience', amount: STEP_XP }, relicReward(3)],
             settle: 'turn-in',
@@ -141,7 +142,7 @@ export const BREAKWATER_CHAPTER_QUESTLINE: Questline = {
             step: 4,
             nodeId: 'bw-k1',
             quest: quest(BREAKWATER_CHAPTER_STEPS.boss, 'The lamp of the harbour burns under the keep, and the lord who bought it sits beside it. Go down.', {
-                id: 'boss', type: 'kill', foeClass: 'boss', description: '[content] Beat the sea keep\'s master.',
+                id: 'boss', type: 'kill', foeClass: 'boss', description: 'Go down under the keep to the lord the town feeds its drowned to, and take what he bought.',
             }),
             rewards: [{ kind: 'experience', amount: STEP_XP }, pieceReward(4)],
             settle: 'turn-in',

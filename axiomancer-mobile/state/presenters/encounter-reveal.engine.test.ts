@@ -5,6 +5,7 @@ import { describe, expect, it } from '@jest/globals';
 
 import { BOSS_CARD_SUBTITLE, bossCardSubtitle } from '@/components/combat/encounter/reveal.copy';
 import { act1MapOfNode, buildRevealFrame, buildRevealVM } from './encounter-reveal.engine';
+import { BREAKWATER_ARRIVAL_LINES } from '@mechanics';
 
 describe('buildRevealVM', () => {
     const foe = { name: 'Quay Crab', level: 3, hp: 42 };
@@ -57,7 +58,7 @@ describe('buildRevealFrame', () => {
         expect(f.tier).toBe('fight');
         expect(f.heldLine).toBeNull();
         expect(f.bossCard).toBeNull();
-        expect(f.arrivalLine).toMatch(/^\[content\]/);
+        expect(f.arrivalLine).toBe(BREAKWATER_ARRIVAL_LINES['bw-w2']);
     });
 
     it.each([

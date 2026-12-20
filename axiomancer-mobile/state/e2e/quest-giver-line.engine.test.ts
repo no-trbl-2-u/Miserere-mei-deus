@@ -92,10 +92,10 @@ describe('bw-l5, the lighthouse (step 2 settles on arrival)', () => {
 });
 
 describe('bw-b1, the river bridge', () => {
-    it('waits on the placeholder while the master lives', () => {
+    it('waits on Tolliver Pease\'s line while the master lives', () => {
         const { store } = openAt('bw-b1', [4], [1, 2, 3]);
         expect(vmOf(store).stage).toBe('waiting');
-        expect(vmOf(store).giverLine).toBe('[content] The River Bridge.');
+        expect(vmOf(store).giverLine).toBe("Tolliver Pease says, Is he done. No, I would feel it in the chain. The far bank pays the keep across this bridge and a penny in the shilling stops with me, so I will not hurry you, and you will not hurry me.");
     });
 
     it('hands in step 4 and speaks the turn-in line alone, there being no step ahead', () => {

@@ -150,13 +150,18 @@ export function getShadowedNodeOverrideKeys(): string[] {
     return shadowed.sort();
 }
 
-/** Test-only: clear every pool registration and every node scene. Used by hermetic tests. */
+/**
+ * Test-only: clear every pool registration, every node scene and the arrival
+ * card source, so a hermetic test's own fixtures are the whole map. Used by
+ * hermetic tests.
+ */
 export function _clearMapEventPoolRegistry(): void {
     poolRegistry.clear();
     defaultPoolByMap.clear();
     nodePoolOverrides.clear();
     nodePoolOverrideWrites.clear();
     nodeScenes.clear();
+    arrivalCardSource = () => undefined;
 }
 
 // ─── The scene slot ──────────────────────────────────────────────────────────────

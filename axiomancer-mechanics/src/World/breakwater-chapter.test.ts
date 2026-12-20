@@ -359,7 +359,7 @@ describe('Chapter 1 quest nodes speak by stage (A14, ledger plan/ballots/narrato
     it('pins the given lines of C-02 and C-03 at bw-c2 and bw-l5, and the other descriptions', () => {
         expect(questPayload('bw-c2').description).toBe("Abel Corse says, Ask the man in the tower who lit it. The master would know that much.");
         expect(questPayload('bw-l5').description).toBe("Enoch Marrable says, Take it. I will enter it as lost overboard.");
-        expect(questPayload('bw-b1').description).toBe("[content] The River Bridge.");
-        expect(questPayload('bw-k1').description).toBe("[content] The keep gate, barred from the inside.");
+        expect(questPayload('bw-b1').description).toBe("Tolliver Pease says, Is he done. No, I would feel it in the chain. The far bank pays the keep across this bridge and a penny in the shilling stops with me, so I will not hurry you, and you will not hurry me.");
+        expect(questPayload('bw-k1').description).toBe("Serjeant Dunmore says, The stair goes down. Keep to the wall. Do not look into the light. Do not. He draws the bar and does not watch you go.");
     });
 });

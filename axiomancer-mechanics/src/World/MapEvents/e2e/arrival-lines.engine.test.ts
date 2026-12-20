@@ -3,15 +3,32 @@
  */
 import { describe, it, expect } from 'vitest';
 import {
-    BREAKWATER_ARRIVAL_LINES, BREAKWATER_ENCOUNTER_NODES, arrivalLineAt, breakwaterEncounterTier, heldRoadPlaceAt,
+    BREAKWATER_ARRIVAL_LINES, BREAKWATER_ENCOUNTER_NODES, arrivalCardPanel, arrivalLineAt, breakwaterEncounterTier,
+    heldRoadPlaceAt, isPlaceholderLine,
 } from '../arrival-lines';
 
+/** The arrival line's word cap (NARRATOR.md rule 2). */
+const ARRIVAL_CAP = 32;
+
 describe('ET1a: arrival lines', () => {
-    it('holds a line for each of the 18 Breakwater encounter nodes', () => {
+    it('holds a written line for each of the 18 Breakwater encounter nodes, and for no other node', () => {
         expect(BREAKWATER_ENCOUNTER_NODES).toHaveLength(18);
+        expect(Object.keys(BREAKWATER_ARRIVAL_LINES).sort()).toEqual([...BREAKWATER_ENCOUNTER_NODES].sort());
         for (const id of BREAKWATER_ENCOUNTER_NODES) {
-            expect(BREAKWATER_ARRIVAL_LINES[id], id).toBeTruthy();
-            expect(BREAKWATER_ARRIVAL_LINES[id]).toMatch(/^\[content\]/);
+            const line = BREAKWATER_ARRIVAL_LINES[id]!;
+            expect(isPlaceholderLine(line), id).toBe(false);
+            expect(line, id).not.toContain('[content]');
+            expect(line.split(/\s+/).length, id).toBeLessThanOrEqual(ARRIVAL_CAP);
+        }
+    });
+
+    it('gives every encounter node an arrival card, and an elite its road line on it', () => {
+        for (const id of BREAKWATER_ENCOUNTER_NODES) {
+            const panel = arrivalCardPanel(id);
+            expect(panel, id).toBeDefined();
+            expect(panel!.startsWith(BREAKWATER_ARRIVAL_LINES[id]!), id).toBe(true);
+            const held = breakwaterEncounterTier(id) === 'elite' ? heldRoadPlaceAt(id) : undefined;
+            expect(panel!.includes('\nHolds the road to '), id).toBe(held !== undefined);
         }
     });
 
