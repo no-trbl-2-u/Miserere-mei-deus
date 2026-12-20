@@ -1083,8 +1083,11 @@ const LD_DOOR_LEVEL = 4;
 /** Arrival down the Beacon Crags' stair, through the cavern roof. */
 const ldArrival: CutscenePayload = {
     kind: 'cutscene',
-    lines: ['[content] The Surface Stair.'],
-    description: '[content] The Surface Stair.',
+    lines: [
+        'The stair from under the ice comes out through the roof of a cavern and goes down the rock face with no rail. Far below a light hangs on a chain in the dark, low and yellow, and under it lies something so large you take it for country.',
+        'Nine hundred and twelve steps to the floor. I have counted them going down and never coming up. I am near now. The pieces in your coat shift against each other as you descend, as dogs will turn toward a house they know.',
+    ],
+    description: 'The surface stair comes down through the cavern roof. Far below, a light hangs over something too large to be country, and I am near now.',
 };
 
 /** Every Lantern Deep fight, pinned (`cwEncounterPool` builds the pool). */
@@ -1099,24 +1102,36 @@ export const LD_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
     'ld-12': { slug: 'float-eye', level: LD_FIGHT_LEVEL_LATE },
     // c4 — the fortress gate
     'ld-13': { slug: 'float-eye', level: LD_FIGHT_LEVEL_LATE },
-    // c5 — the ruined city: the door fight, on the last fight column
-    'ld-16': { slug: 'death-beholder', level: LD_DOOR_LEVEL, isBoss: true },
+    // c5 — the ruined city: the door fight, on the last fight column. Its lord is named here.
+    'ld-16': {
+        slug: 'death-beholder', level: LD_DOOR_LEVEL, isBoss: true,
+        description: 'Obadiah Strand, the Creditor, holds the debt of every lamp in the land. He took a piece of the Lamp in pledge and read it like an account, until it had read him down to an empty eye. His pen stands in the ink.',
+    },
 };
 
 /** All three rests are CAMPS: inns live inside settlements. */
 const LD_CAMP_NODES: Record<string, string> = {
-    'ld-2':  '[content] The Ferry Landing.',
-    'ld-10': '[content] The Market Grotto.',
-    'ld-17': '[content] The East Stairs.',
+    'ld-2':  'Walter Marl says, The fee is a penny and it is the Creditor\'s. The water is black and slow and keeps what it takes. Twice this year the rope wore through halfway over. You sleep on the landing beside the bundles no one came back to claim.',
+    'ld-10': 'In the market grotto light is sold by the hour and candles are weighed like flour. Everyone is thin. You sleep beside a stall whose keeper sold her last stub at dusk and sits on in the dark.',
+    'ld-17': 'The lamplighters came down these stairs behind the Lamp and none climbed back. Their poles lean by the door, a soot rag knotted at each hook. Forty one. There were forty two. You sleep beside them, and I do not count them again.',
 };
+
+/** The forge's own village line (the other later villages keep the shared `ANVIL_LINE`). */
+const LD_FORGE_LINE = 'The forge casts cradles for the Creditor\'s lamps and stamps each with its debt while still red. The apprentices are stamped as well, on the back of the hand. Ivo Bask says, Four hundred and nine, and looks at your dice.';
 
 const LD_HAZARD_NODES: Record<string, { damage: number; description: string }> = {
-    'ld-4':  { damage: 2, description: '[content] The North Aqueduct.' },
-    'ld-9':  { damage: 3, description: '[content] The Sleeping Giant.' },
+    'ld-4':  { damage: 2, description: 'The north aqueduct runs dry along its whole length. When the district it fed missed one quarter\'s payment the Creditor had the sluice bricked shut, and the district drank what it could find. The lining has rotted to sponge underfoot.' },
+    'ld-9':  { damage: 3, description: 'The giant lies asleep under the largest piece of the Lamp, which hangs on its chain above it and gutters. The giant casts no shadow on the rock. When the light dims it turns in its sleep, and the floor turns with it.' },
 };
 
+/** The west tunnel's two action lines: the card choice reads the tally, the goods choice the dead diggers' picks. */
+const LD_TUNNEL_CACHE_ACTIONS: LootCacheActionLines = Object.freeze({
+    card: 'Read the ruled columns, foot by foot, in that old fine hand',
+    item: 'Go through the picks the dead diggers left, and the small ones beside them',
+});
+
 const LD_LOOT_NODES: Record<string, AuthoredLootCache> = {
-    'ld-6':  { currency: 12, description: '[content] The West Tunnel.', actions: PLACEHOLDER_CACHE_ACTIONS },
+    'ld-6':  { currency: 12, description: 'Debtors dig this tunnel by the foot and chalk each foot on the wall. When a digger dies his feet pass to his children, and the smallest are sent to the narrow end. The columns are ruled in an old and careful hand.', actions: LD_TUNNEL_CACHE_ACTIONS },
 };
 
 /**
@@ -1129,8 +1144,11 @@ const ldVaultDoor: MapEventPool = {
         kind: 'cutscene', weight: 1,
         payload: {
             kind: 'cutscene',
-            lines: ['[content] The Vault Door.'],
-            description: '[content] The Vault Door.',
+            lines: [
+                'A door is set in the rock, older than the city, and it has no keyhole and no handle and no seam you can find with your nails. The key the Breakwater paid for its lamp would fit nothing here.',
+                'No air comes under it and no sound. Whatever is behind it is not for this road, and not for this year. I will tell you when.',
+            ],
+            description: 'A sealed vault door in the rock with no keyhole. The key the Breakwater paid for its lamp would fit nothing here, and the door is not yet yours to open.',
         },
     }],
 };
@@ -1145,8 +1163,15 @@ const ldDeepStair: MapEventPool = {
         kind: 'cutscene', weight: 1,
         payload: {
             kind: 'cutscene',
-            lines: ['[content] The Deep Stair.'],
-            description: '[content] The Deep Stair.',
+            lines: [
+                'Past the ruined city the floor of the Deep breaks off, and a stair goes down into the dark, so steep it is more ladder than stair. At its head an old man sits on the top step with a lamplighter\'s pole across his knees. He is very thin. He has a shadow, and he has been waiting a long time.',
+                'That man is me, and the pole is mine. I have told you this road from the windmill down, and told it true, and I have left out one thing. I was the last lamplighter. I was paid to let the Lamp down, and I took the coin, and I turned the winch.',
+                'Four hundred links. I knew the count at the windmill because I counted them going. Then I kept the tally of what came after, every piece and every copy, who bought it and for how much, ruled in columns in my own hand. The debtors in the west tunnel chalk in my columns. That is how I knew the tower\'s steps and the bridge\'s planks before you trod them. The Creditor only holds the debts. The book is mine.',
+                'I kept one more column. Every one you spared in the dark, where you thought no eye was left, I saw. Every one you finished, I saw. I wrote them both down. You came all this way to stand in a light and be seen and forgiven. You are seen. I am the one witness left, and I forgive nothing.',
+                'The pieces in your coat have not lain quiet together since the Wood. They want to be whole. So do I. The light over the giant is failing, and when it goes out the giant wakes. I cannot carry the pieces down this stair. I have tried.',
+                'So I ask it of you. Give them to me, the harbour\'s splinter and the Collier\'s piece and the Beaconward\'s and the Creditor\'s pledge. I hold out my hands. They are black to the wrist with the soot of the first light, and the left thumbnail is split, from the winch.',
+            ],
+            description: 'At the head of the deep stair I wait for you in the flesh. I was paid to let the Lamp down, I kept the tally of every light and every mercy, and I ask you for the pieces.',
         },
     }],
 };
@@ -1163,7 +1188,7 @@ const LANTERN_DEEP_POOLS: ReadonlyArray<{ nodeId: string; pool: MapEventPool }> 
             } else if (nodeId === 'ld-18') {
                 out.push({ nodeId, pool: ldDeepStair });
             } else if (ANVIL_NODE_IDS.has(nodeId)) {
-                out.push({ nodeId, pool: anvilVillagePool(nodeId, ANVIL_LINE) });
+                out.push({ nodeId, pool: anvilVillagePool(nodeId, LD_FORGE_LINE) });
             } else if (LD_CAMP_NODES[nodeId]) {
                 out.push({ nodeId, pool: campRestPool(nodeId, LD_CAMP_NODES[nodeId]!) });
             } else if (WAYPOINT_NODE_IDS.has(nodeId)) {
