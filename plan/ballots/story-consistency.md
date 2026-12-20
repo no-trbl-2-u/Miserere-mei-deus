@@ -274,3 +274,283 @@ quotes its new line here and flips its status in the same pull request.
 - **Fix:** every relic that grants a signature reads `<stats> Grants <signature>: <the signature's rule>`, in the signature's own words; no number, cost or rule changes. Chunk 316.10.
 - **New:** `+5 Mind while worn. Grants Borrowed Light: gain REFLECT 50% for 2 turns. It adds to any REFLECT you have.` (and the same pattern on the other ten signature relics)
 - **Status:** fixed
+
+### SC-25 · The Lamp needed no tending, yet its lamplighters are black with its soot
+
+- **Where:** `axiomancer-mechanics/src/World/MapEvents/content.ts`
+- **Old:**
+  - `black to the wrist with the soot of the first light`
+- **Contradicts:** the opening scene, "burned without oil or tending" (`bw-w1`), and ruling 3, "It burned without fuel" (NC-01).
+- **Fix:** give the lamplighters a fuel-free task (the chain, the glass, the winch) and drop the soot from the deep stair and the poles; or T rules the Lamp was tended after all. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-26 · The fields went unsown "in living memory", yet the Keeper stood under the Lamp
+
+- **Where:** `axiomancer-mechanics/src/World/MapEvents/content.ts`
+- **Old:**
+  - `a grain no one has sown in living memory`
+- **Contradicts:** the Wood arrival, where the Keeper stood under the Lamp as a young man and is alive at the deep stair; and the windmill blurb, "No one has sown these fields since the lamp came down" (NC-02).
+- **Fix:** drop "in living memory" from the opening scene, or tie the unsown fields to the harbour lamp's sale thirty years ago. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-27 · Coralback spared both climbs on and does not
+
+- **Where:** `axiomancer-mechanics/src/Enemy/enemy.library.ts`
+- **Old:**
+  - `It climbs on toward the good houses. They will take it in for the crown.`
+- **Contradicts:** its own mercy entry, "Let go, it did not climb on" (NC-03). The spare line and the ledger story are earned by the same act.
+- **Fix:** one of the two is rewritten to agree with the other. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-28 · Bilge-Stalker spared goes two places
+
+- **Where:** `axiomancer-mechanics/src/Enemy/enemy.library.ts`
+- **Old:**
+  - `It slips back under the hulls. The town will feed it a stranger before it starves.`
+- **Contradicts:** its mercy entry, "Spared, it crouched at the roadside and did not run" (NC-04).
+- **Fix:** one place, in both lines. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-29 · Quay-Crab spared goes two places
+
+- **Where:** `axiomancer-mechanics/src/Enemy/enemy.library.ts`
+- **Old:**
+  - `It keeps a place in the mud below the gallows road`
+- **Contradicts:** its spare line, which sends it back under the quay (NC-05; the reader's quotes are in the report).
+- **Fix:** one place, in both lines. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-30 · The Lamplighter's spare line says no one climbs the tower
+
+- **Where:** `axiomancer-mechanics/src/Enemy/enemy.library.ts`
+- **Old:**
+  - `No one else has climbed to it in years.`
+- **Contradicts:** the lighthouse scene, "he climbs it at dusk every night of the year" (Enoch Marrable, `bw-l5`; NC-07).
+- **Fix:** drop the claim, or make it the lamp room no one sweeps. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-31 · Two lamplighters: a Breakwater foe and the Keeper
+
+- **Where:** `axiomancer-mechanics/src/Enemy/enemy.library.ts`
+- **Old:**
+  - `name: 'The Lamplighter'`
+- **Contradicts:** ruling 5, the Keeper is "the last lamplighter", and the deep stair's reveal, "I was the last lamplighter" (NC-09). The foe takes the reveal's key word in chapter 1; the blind reader could not tell whether they are one man.
+- **Fix:** rename the foe (a sweeper, a glass-boy) so "lamplighter" is the Keeper's word alone; the foe's pages keep their story. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-32 · The lighthouse-path card reads as the warden come to fight
+
+- **Where:** `axiomancer-mechanics/src/World/MapEvents/arrival-lines.ts`
+- **Old:**
+  - `Each dusk the warden climbs this path to log a light that is not there`
+- **Contradicts:** the fight that follows, which is not the warden, and the next node, where Enoch Marrable gives the quest (NC-10).
+- **Fix:** the `bw-l4` arrival line names what waits on the path, not the warden. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-33 · The harbour lamp leaves on a chain, on shoulders and over the causeway
+
+- **Where:** `axiomancer-mechanics/src/Enemy/enemy.library.ts`
+- **Old:**
+  - `him on the shoulders of paid men`
+- **Contradicts:** Osric Kell's line, "He forged the chain the lamp went away on" (`blacksmith.copy.ts`), and the Saint's journal, "He had it carried across the causeway at the ebb" (NC-11). The chain also echoes the great Lamp's four hundred links.
+- **Fix:** one way down for the harbour lamp; Osric's chain moves to something the town did sell by the link, or goes. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-34 · The Collier's daughter has two graves
+
+- **Where:** `axiomancer-mechanics/src/Story/story-beats.ts`
+- **Old:**
+  - `His daughter lay in that ground.`
+- **Contradicts:** the rock chapel, "The Collier's daughter lies here" (`cw-16`) and the overview's Wood facts, "His daughter is buried in the rock chapel" (NC-12).
+- **Fix:** the Story page beat puts her in the rock chapel. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-35 · The Failing Ledge speaks of toll men at the switchbacks
+
+- **Where:** `axiomancer-mechanics/src/World/Hazard/hazard.content.ts`
+- **Old:**
+  - `The toll men chalked a tally of the fallen on the rock`
+- **Contradicts:** the switchbacks blurb, "The path remembers no one coming down", and the toll men of the high pass (`bw-p3`; NC-13).
+- **Fix:** the puzzle intro tells the switchbacks, or the puzzle moves to the high pass. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-36 · The Rising Water has a stair on an open reef
+
+- **Where:** `axiomancer-mechanics/src/World/Hazard/hazard.content.ts`
+- **Old:**
+  - `Black water comes up the stair faster than you climb it.`
+- **Contradicts:** the wreck's own hazard line, the swell on the reef (`bw-h4`; NC-14).
+- **Fix:** the scenario tells the reef. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-37 · The Creeping Rot is marsh fever on dry scree
+
+- **Where:** `axiomancer-mechanics/src/World/Hazard/hazard.content.ts`
+- **Old:**
+  - `The marsh breathes out a fever older than the road.`
+- **Contradicts:** the foothills' hazard line, "The scree goes out from under you" (`bw-p1`; NC-15).
+- **Fix:** the scenario tells the scree, or the puzzle moves to wet ground. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-38 · Seven men or eight at the fishermen's camp
+
+- **Where:** `axiomancer-mechanics/src/Story/story-beats.ts`
+- **Old:**
+  - `You found seven men under an overhang`
+- **Contradicts:** the camp scene, seven at the fire "and the eighth sits apart ... That is Abel Corse" (NC-16). The blind reader could not tell whether Abel Corse is alive.
+- **Fix:** the recap counts him, and one line says plainly that he lives (or not, if T rules so). Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-39 · The Saint's eyes open in the fight and are shut when he kills you
+
+- **Where:** `axiomancer-mechanics/src/Enemy/enemy.library.ts`
+- **Old:**
+  - `and looks upon you with his eyes shut`
+- **Contradicts:** the `bw-k2` arrival card, "His eyes open. Thirty years he kept them shut" (NC-17).
+- **Fix:** the defeat line keeps his eyes open. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-40 · The Crags toll gate waits for climbers who never came
+
+- **Where:** `axiomancer-mechanics/src/World/MapEvents/content.ts`
+- **Old:**
+  - `Its keepers sat out a winter in there for climbers who never came.`
+- **Contradicts:** the Falls, "To the gate, then. They all are", and the arch bridge, "Every climber goes round by the gate now" (NC-18).
+- **Fix:** the toll keepers wait out a winter when the stair was shut, or for climbers who died below. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-41 · Coralback's post stands at the pier end
+
+- **Where:** `axiomancer-mechanics/src/Enemy/enemy.library.ts`
+- **Old:**
+  - `the cold iron post at the pier end`
+- **Contradicts:** the harbour light pier scene, which puts the fire-pan post on that pier, and the separate Pier End node (NC-19).
+- **Fix:** the mercy entry names the harbour light pier. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-42 · The vault says the Breakwater paid the key
+
+- **Where:** `axiomancer-mechanics/src/World/MapEvents/content.ts`
+- **Old:**
+  - `The key the Breakwater paid for its lamp would fit nothing here.`
+- **Contradicts:** Enoch Marrable, "They paid me a key when they took the lamp" (`bw-l5`), and the overview, "The key: payment for a lamp" (NC-20). The town sold the lamp; the key was paid to it.
+- **Fix:** the key the Breakwater was paid for its lamp. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-43 · The Keeper never came up from the Deep, yet stood in the thirty-year-old keep room
+
+- **Where:** `axiomancer-mechanics/src/World/MapEvents/content.ts`
+- **Old:**
+  - `I have counted them going down and never coming up.`
+- **Contradicts:** the sea keep scene, "I have stood in that room. I will not tell you when" (the harbour lamp has lain there since the sale thirty years ago), the river bridge, "I have walked it both ways", and ruling 7, the Keeper cannot carry the pieces down himself (NC-21).
+- **Fix:** T rules the Keeper's road: either he came up again (drop "never coming up"), or he has not stood in the keep room. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-44 · The beacon was lit the night you crossed a river a chapter away
+
+- **Where:** `axiomancer-mechanics/src/World/MapEvents/content.ts`
+- **Old:**
+  - `It was lit the night you crossed the bridge. It was lit for you.`
+- **Contradicts:** the Crags description, the beacon warns "that someone is on the stair with fire" (NC-22). Both are canon (the setup and payoff table, and the Crags answer); the text never joins them.
+- **Fix:** one line says the beacon is lit for fire on the road to the stair, so the bridge counts. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-45 · The Story page says no one could tell what the light was for
+
+- **Where:** `axiomancer-mechanics/src/Story/story-beats.ts`
+- **Old:**
+  - `No one could tell you what the light was for, only what it cost.`
+- **Contradicts:** the Lantern Deep description read on arrival, which tells it: the light keeps a giant asleep (NC-23).
+- **Fix:** the beat drops the claim, or the map description stops short of the answer and leaves it to the Creditor's books. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-46 · The Crags beat tells the monastery before the player reaches it
+
+- **Where:** `axiomancer-mechanics/src/Story/story-beats.ts`
+- **Old:**
+  - `A house of brothers on that mountain kept its rule in the dark`
+- **Contradicts:** the monastery node `bc-6`, which the player may not have reached or may never reach (NC-24).
+- **Fix:** the monastery moves to a beat told at `bc-6`, or the entry beat speaks of it as ahead. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-47 · The Story page says the player saw the galleries
+
+- **Where:** `axiomancer-mechanics/src/Story/story-beats.ts`
+- **Old:**
+  - `At the mine mouth I had told you the galleries before you saw them too.`
+- **Contradicts:** the mine entrance, "The mouth is still ahead"; no node shows the galleries (NC-25).
+- **Fix:** the beat says before you would have seen them. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-48 · The Saint's beat waits for a spare or finish a boss never offers
+
+- **Where:** `axiomancer-mechanics/src/Story/story-beats.ts`
+- **Old:**
+  - `title: 'The Saint Beneath'`
+- **Contradicts:** the mercy check, asked of normal and elite foes only (NC-27).
+- **Fix:** the beat's trigger is the boss beaten; the deep stair's count of mercies says nothing of bosses, or says so. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-49 · The stair to the northern continent climbs the southern cliff
+
+- **Where:** `axiomancer-mechanics/src/World/MapEvents/content.ts`
+- **Old:**
+  - `A stair is cut up through the southern cliff`
+- **Contradicts:** the Crags heading, "CONTINENT · NORTHERN" (NC-28).
+- **Fix:** the stair climbs the northern cliff, or the wood's edge is not named by a compass point. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-50 · The East Cave is "in the south" and out of voice
+
+- **Where:** `axiomancer-mechanics/src/World/MapEvents/content.ts`
+- **Old:**
+  - `Caves lie in the south where many have entered only to exit as a shadow of who they once were.`
+- **Contradicts:** the node, "The East Cave", and the house voice (NC-30, NC-31).
+- **Fix:** a line in the voice that places the cave east. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-51 · Stock phrases in foe descriptions
+
+- **Where:** `axiomancer-mechanics/src/Enemy/enemy.library.ts`
+- **Old:**
+  - `His will went from him many moons ago, but the collecting did not.`
+- **Contradicts:** the house voice, plain and concrete (NC-30; the Cave Choir's "heard but ignored by those who know better" too).
+- **Fix:** both descriptions rewritten in the voice. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open
+
+### SC-52 · The River Meadow has two hazards
+
+- **Where:** `axiomancer-mechanics/src/World/Hazard/hazard.content.ts`
+- **Old:**
+  - `Dogs on both ridges, every rib showing.`
+- **Contradicts:** the meadow's own hazard line, soft silt after the flood (`bw-m2`; NC-33). The puzzle's scenario tells a different danger on a different ground.
+- **Fix:** the scenario tells the meadow. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
+- **New:**
+- **Status:** open

@@ -1,0 +1,426 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Miserere: the story as a player reads it</title>
+<meta name="claude:search" content="An animated, step-through retelling of a dark fantasy game's story as a player reads it: a prologue of a great lamp let down and broken into pieces, a map of the road across four regions, a web of the people met and their fates, and a closing reveal. Dark, austere, lamp-lit SVG scenes with Back and Next controls. A story explainer, a visual synopsis.">
+<style>
+:root{color-scheme:dark;--bg:#0b0d11;--ink:#e6e0d4;--dim:#8d8a84;--faint:#3a3d44;--lamp:#fff3cf;--sea:#1b2a33;--sea2:#24394400;--rock:#1d1f24;--deep:#07080b;--blood:#b0443a}
+:root[data-theme=light],:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html,body{margin:0;background:var(--bg);color:var(--ink)}
+body{font:17px/1.55 "Iowan Old Style","Palatino Linotype",Palatino,Georgia,serif;overflow-x:clip}
+.band{padding:clamp(28px,5vw,64px) max(5vw,16px)}
+.wrap{max-width:1100px;margin:0 auto}
+h1{font-size:clamp(32px,5.4vw,52px);line-height:1.05;margin:0 0 .3em;font-weight:400;letter-spacing:.01em}
+h2{font-size:clamp(26px,3.6vw,38px);line-height:1.1;margin:0 0 .4em;font-weight:400}
+.lede{color:var(--dim);max-width:60ch;margin:0}
+nav{display:flex;flex-wrap:wrap;gap:6px 20px;margin-top:18px}
+nav a{color:var(--ink);text-decoration:none;border-bottom:1px solid var(--faint);padding:8px 0}
+nav a:hover,nav a:focus-visible{border-color:var(--lamp)}
+section.sc{border-top:1px solid #1a1c21}
+figure{margin:0}
+svg{display:block;width:100%;height:auto}
+svg text{font-family:inherit;fill:var(--ink)}
+.ctl{display:flex;align-items:center;gap:12px;margin-top:14px;flex-wrap:wrap}
+button{font:inherit;font-size:16px;color:var(--ink);background:#15181e;border:1px solid #2c3038;border-radius:4px;min-height:44px;min-width:88px;padding:0 16px;cursor:pointer}
+button:hover{border-color:#555b66}
+button:focus-visible,nav a:focus-visible{outline:2px solid var(--lamp);outline-offset:3px}
+button:disabled{opacity:.35;cursor:default}
+.ct{color:var(--dim);font-size:15px;font-variant-numeric:tabular-nums}
+.caps{min-height:3.2em;margin-top:6px;max-width:62ch}
+.caps p{margin:0;font-size:clamp(17px,2.2vw,21px)}
+.caps p[hidden]{display:none}
+.note{color:var(--dim);font-size:14px;margin-top:10px;max-width:70ch}
+footer{color:var(--dim);font-size:14px}
+
+/* stepping */
+.a1,.a2,.a3,.a4,.a5,.a6,.a7,.a8,.a9,.a10,.a11{opacity:0}
+.a1,.a2,.a3,.a4,.a5,.a6,.a7,.a8,.a9,.a10,.a11,.x1,.x2,.x3,.x4,.mv{transition:opacity 1s ease,transform 1.6s cubic-bezier(.3,.7,.2,1),stroke-dashoffset 2.2s ease,fill .8s}
+.on1 .a1,.on2 .a2,.on3 .a3,.on4 .a4,.on5 .a5,.on6 .a6,.on7 .a7,.on8 .a8,.on9 .a9,.on10 .a10,.on11 .a11{opacity:1}
+.on1 .x1,.on2 .x2,.on3 .x3,.on4 .x4{opacity:0}
+
+/* prologue */
+.chain{transform-box:fill-box;transform-origin:50% 0}
+.on2 .chain{transform:scaleY(2.8)}
+.on3 .chain{opacity:.25}
+.on2 .lamp{transform:translateY(176px)}
+.on3 .lamp{opacity:0}
+.pulse{animation:pulse 4s ease-in-out infinite}
+@keyframes pulse{50%{opacity:.55}}
+.wisp{transform:translate(0,0)}
+.on1 .wisp{transform:translate(var(--x),var(--y))}
+.sh{transform:translate(0,0)}
+.on3 .sh{transform:translate(var(--x),var(--y))}
+.walker{transform:translate(-60px,0)}
+.on4 .walker{transform:translate(70px,0)}
+.wave{animation:wave 7s ease-in-out infinite}
+@keyframes wave{50%{transform:translateX(-14px)}}
+
+/* road */
+.seg{fill:none;stroke:var(--lamp);stroke-width:2.4;stroke-dasharray:1 1;stroke-dashoffset:1;opacity:1}
+.on1 .s1,.on2 .s2,.on3 .s3,.on4 .s4,.on5 .s5,.on6 .s6{stroke-dashoffset:0}
+#dot{transition:transform 2s cubic-bezier(.4,.1,.2,1)}
+.stop{fill:#2a2e36;stroke:#4a4f58}
+.beacon{animation:flick 1.6s steps(2) infinite}
+@keyframes flick{50%{opacity:.55}}
+.smoke{animation:wave 9s ease-in-out infinite}
+
+/* cast */
+.nd circle{fill:#14171c;stroke:var(--dim);stroke-width:1.5}
+.nd.dead circle{stroke:var(--blood)}
+.nd.unsure circle{stroke-dasharray:4 4}
+.nd .nm{font-size:16px;text-anchor:middle}
+.nd .ft{font-size:13px;text-anchor:middle;fill:var(--dim)}
+.ln{stroke:var(--faint);stroke-width:1.4;fill:none}
+.ln.hot{stroke:#6e6a5f}
+.tie{stroke:var(--lamp);stroke-width:1;stroke-dasharray:2 5;fill:none;opacity:0}
+.on11 .tie{opacity:.55}
+
+/* reveal */
+.wheel{transform-box:fill-box;transform-origin:center;animation:turn 6s linear infinite}
+@keyframes turn{to{transform:rotate(360deg)}}
+.fall{transform:translateY(-14px)}
+.on3 .fall{transform:translateY(0)}
+.give{transform:translate(0,0)}
+.on5 .give{transform:translate(var(--x),var(--y))}
+.dim{animation:fail 2.4s ease-in-out infinite}
+@keyframes fail{40%{opacity:.25}60%{opacity:.8}}
+
+@media (prefers-reduced-motion:reduce){*,*::before,*::after{transition:none!important;animation:none!important}}
+</style>
+</head>
+<body>
+
+<header class="band">
+ <div class="wrap">
+  <h1>Miserere: the story as a player reads it</h1>
+  <p class="lede">One lamp, broken and sold. A road from the sea to the deep. Told only from what the game lets a player read.</p>
+  <nav class="scroll" aria-label="Scenes">
+   <a href="#prologue">The lamp</a><a href="#road">The road</a><a href="#cast">The people</a><a href="#reveal">The witness</a>
+  </nav>
+ </div>
+</header>
+
+<!-- 1. PROLOGUE -->
+<section class="sc band" id="prologue" data-n="4">
+ <div class="wrap">
+  <h2>The lamp</h2>
+  <figure>
+   <svg viewBox="0 0 800 450" role="img" aria-label="A lamp on a long chain lights the land so nothing casts a shadow; the shadows sink into the sea; the lamp is let down and breaks into five pieces carried off to those who could pay; long after, a walker comes.">
+    <defs>
+     <radialGradient id="gl"><stop offset="0" stop-color="#fff3cf" stop-opacity=".55"/><stop offset="1" stop-color="#fff3cf" stop-opacity="0"/></radialGradient>
+     <linearGradient id="seaG" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#16232b"/><stop offset="1" stop-color="#090d10"/></linearGradient>
+    </defs>
+    <rect width="800" height="450" fill="#0d1015"/>
+    <g class="x2"><circle class="pulse" cx="330" cy="112" r="240" fill="url(#gl)"/></g>
+    <!-- land and sea -->
+    <path d="M0 330 L540 330 L540 450 L0 450Z" fill="#15171b"/>
+    <path d="M540 330 L800 330 L800 450 L540 450Z" fill="url(#seaG)"/>
+    <g class="wave"><path d="M548 352 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#2d4350"/><path d="M560 382 q20 -6 40 0 t40 0 t40 0 t40 0 t40 0" fill="none" stroke="#243540"/></g>
+    <!-- chain and lamp -->
+    <line class="chain mv" x1="330" y1="0" x2="330" y2="96" stroke="#9a948a" stroke-width="2" stroke-dasharray="3 3"/>
+    <g class="lamp mv">
+     <circle cx="330" cy="112" r="17" fill="#fff3cf"/>
+     <path d="M314 112 L330 92 L346 112 L330 132Z" fill="none" stroke="#c9c1ad" stroke-width="1.5"/>
+    </g>
+    <text class="a2" x="346" y="210" font-size="17">four hundred links</text>
+    <!-- figures: a man, a beast, a standing stone -->
+    <g fill="#c9c3b6">
+     <circle cx="170" cy="292" r="7"/><path d="M170 300 L170 318 M170 318 L162 330 M170 318 L178 330 M160 306 L180 306" stroke="#c9c3b6" stroke-width="3" fill="none"/>
+     <path d="M232 304 h44 v12 h-44z M276 300 l10 -8 l3 10z"/><path d="M236 316 v14 M246 316 v14 M262 316 v14 M272 316 v14" stroke="#c9c3b6" stroke-width="3"/>
+     <rect x="410" y="278" width="22" height="52" rx="4"/>
+    </g>
+    <text x="300" y="356" font-size="15" fill="#8d8a84" text-anchor="middle" class="x1">no shadow on anything beneath it</text>
+    <!-- shadows that go into the sea -->
+    <g fill="#000" opacity=".9">
+     <ellipse class="wisp a1" style="--x:440px;--y:62px" cx="170" cy="334" rx="16" ry="4"/>
+     <ellipse class="wisp a1" style="--x:370px;--y:72px" cx="254" cy="334" rx="24" ry="4"/>
+     <ellipse class="wisp a1" style="--x:280px;--y:58px" cx="421" cy="334" rx="14" ry="4"/>
+    </g>
+    <text class="a1" x="672" y="428" font-size="17" text-anchor="middle">the Owed</text>
+    <!-- shards -->
+    <g class="a3">
+     <g class="sh" style="--x:-250px;--y:112px"><path d="M330 282 l6 -10 l5 12 l-7 6z" fill="#fff3cf"/></g>
+     <g class="sh" style="--x:-100px;--y:112px"><path d="M330 282 l8 -8 l3 13 l-9 3z" fill="#fff3cf"/></g>
+     <g class="sh" style="--x:40px;--y:112px"><path d="M330 282 l7 -9 l4 11 l-8 5z" fill="#fff3cf"/></g>
+     <g class="sh" style="--x:180px;--y:112px"><path d="M330 282 l6 -10 l6 10 l-6 6z" fill="#fff3cf"/></g>
+     <g class="sh" style="--x:320px;--y:104px"><path d="M326 284 l10 -16 l9 18 l-10 10z" fill="#fff3cf"/></g>
+    </g>
+    <g class="a3" font-size="15" text-anchor="middle">
+     <text x="84" y="420">a harbour</text><text x="234" y="420">a kiln</text><text x="374" y="420">a beacon</text><text x="514" y="420" fill="#e6e0d4">a pledge</text><text x="660" y="440" fill="#e6e0d4">the largest, over a sleeper</text>
+    </g>
+    <text class="a3" x="400" y="40" font-size="17" text-anchor="middle">sold to the houses of those who could pay</text>
+    <!-- after: shadows return; a walker comes -->
+    <g class="a4" fill="#000" opacity=".8"><path d="M170 331 l40 5 l-38 2z"/><path d="M232 331 l60 6 l-56 2z"/><path d="M412 331 l42 6 l-40 2z"/></g>
+    <g class="a4"><g class="walker mv"><circle cx="40" cy="296" r="6" fill="#e6e0d4"/><path d="M40 303 v16 M40 319 l-6 11 M40 319 l6 11 M34 308 l12 4" stroke="#e6e0d4" stroke-width="3" fill="none"/></g>
+     <text x="110" y="270" font-size="15" text-anchor="middle">you, long after</text></g>
+   </svg>
+  </figure>
+  <div class="caps" aria-live="polite">
+   <p>Before the roads, one lamp hung over all the country. It burned without oil, and nothing under it cast a shadow.</p>
+   <p hidden>The shadows it forbade did not die. They went into the sea. The coast calls them the Owed.</p>
+   <p hidden>Then the lamp was let down, link by link, four hundred links.</p>
+   <p hidden>It was broken, and the pieces were sold to whoever could pay.</p>
+   <p hidden>You come on foot, in the age that followed, to a windmill above a harbour.</p>
+  </div>
+  <div class="ctl"><button class="prev" type="button" id="prologue-prev">Back</button><button class="next" type="button" id="prologue-next">Next</button><span class="ct"></span></div>
+ </div>
+</section>
+
+<!-- 2. ROAD -->
+<section class="sc band" id="road" data-n="6">
+ <div class="wrap">
+  <h2>The road</h2>
+  <figure>
+   <svg viewBox="0 0 900 540" role="img" aria-label="The road: from the windmill through the harbour, the wreck, the lighthouse and the sea keep; across the river bridge into the Charcoal Wood; up a stair to the Beacon Crags; down under the ice into the Lantern Deep, ending at the deep stair. Four pieces gathered on the way.">
+    <defs><linearGradient id="sea2" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#16242c"/><stop offset="1" stop-color="#0a0f12"/></linearGradient></defs>
+    <rect width="900" height="540" fill="#0e1014"/>
+    <!-- sea -->
+    <path d="M0 210 C40 240 30 320 70 360 C40 400 60 470 150 500 C230 520 300 500 340 540 L0 540Z" fill="url(#sea2)"/>
+    <g class="wave"><path d="M10 470 q14 -5 28 0 t28 0 t28 0" stroke="#2d4350" fill="none"/><path d="M20 300 q14 -5 28 0 t28 0" stroke="#2d4350" fill="none"/></g>
+    <!-- river -->
+    <path d="M380 150 C350 250 360 330 330 420 C315 470 325 510 320 540" fill="none" stroke="#2b4250" stroke-width="7"/>
+    <!-- wood -->
+    <g fill="#1c241d"><path d="M392 360 l14 -32 l14 32z M420 330 l14 -36 l14 36z M452 370 l13 -30 l13 30z M470 320 l13 -34 l13 34z M498 360 l12 -28 l12 28z M430 395 l12 -26 l12 26z M400 300 l12 -26 l12 26z"/></g>
+    <g class="smoke"><path d="M380 270 C430 250 480 280 540 262" stroke="#3a3833" stroke-width="10" fill="none" opacity=".45"/></g>
+    <!-- crags -->
+    <path d="M520 330 L585 210 L630 150 L700 62 L760 118 L820 80 L900 190 L900 330Z" fill="#1a1c21"/>
+    <path d="M700 62 L716 86 L688 90Z" fill="#2a2d33"/>
+    <circle class="beacon" cx="700" cy="58" r="6" fill="#fff3cf"/>
+    <!-- deep -->
+    <path d="M560 540 L560 360 C620 336 820 336 900 360 L900 540Z" fill="#06070a"/>
+    <line x1="770" y1="352" x2="770" y2="420" stroke="#4a4740" stroke-dasharray="2 3"/>
+    <circle class="dim" cx="770" cy="426" r="7" fill="#fff3cf"/>
+    <ellipse cx="770" cy="500" rx="110" ry="22" fill="#121318"/>
+    <text x="770" y="506" font-size="14" text-anchor="middle" fill="#6a675f">the sleeper</text>
+    <!-- region names -->
+    <g font-size="16" fill="#8d8a84"><text x="90" y="200">i · the Breakwater</text><text x="388" y="440">ii · the Charcoal Wood</text><text x="560" y="38">iii · the Beacon Crags</text><text x="600" y="390">iv · the Lantern Deep</text></g>
+    <text x="356" y="140" font-size="13" fill="#6a675f">river</text>
+    <!-- route segments -->
+    <path class="seg s1" pathLength="1" d="M115 285 L170 390 L120 470 L215 462 L270 360 L180 300 L52 420"/>
+    <path class="seg s2" pathLength="1" d="M52 420 L170 400 L332 400"/>
+    <path class="seg s3" pathLength="1" d="M332 400 L420 360 L460 318"/>
+    <path class="seg s4" pathLength="1" d="M460 318 L545 250 L612 172 L720 104"/>
+    <path class="seg s5" pathLength="1" d="M720 104 L808 140 L812 330 L700 452"/>
+    <path class="seg s6" pathLength="1" d="M700 452 L840 470"/>
+    <!-- stops -->
+    <g>
+     <circle class="stop" cx="115" cy="285" r="6"/><circle class="stop" cx="170" cy="390" r="5"/><circle class="stop" cx="120" cy="470" r="5"/><circle class="stop" cx="215" cy="462" r="5"/><circle class="stop" cx="270" cy="360" r="5"/><circle class="stop" cx="52" cy="420" r="7"/>
+     <circle class="stop" cx="332" cy="400" r="6"/><circle class="stop" cx="460" cy="318" r="7"/><circle class="stop" cx="612" cy="172" r="5"/><circle class="stop" cx="720" cy="104" r="7"/><circle class="stop" cx="808" cy="140" r="5"/><circle class="stop" cx="700" cy="452" r="7"/><circle class="stop" cx="840" cy="470" r="7"/>
+    </g>
+    <g font-size="14">
+     <text x="126" y="280">windmill</text><text x="180" y="394">harbour</text><text x="84" y="494">the wreck</text><text x="224" y="482">the men</text><text x="280" y="356">lighthouse</text><text x="12" y="446">sea keep</text>
+     <text x="300" y="426">bridge</text><text x="470" y="312">wayside cross</text><text x="470" y="232" fill="#8d8a84">480 steps</text><text x="728" y="128">stone gate</text><text x="816" y="160" fill="#8d8a84">under the ice</text><text x="818" y="300" fill="#8d8a84">912 steps</text><text x="600" y="476">ruined city</text><text x="786" y="530">deep stair</text>
+    </g>
+    <!-- the coat -->
+    <g font-size="14"><text x="20" y="30" fill="#8d8a84">in your coat</text>
+     <g transform="translate(20 42)"><rect width="150" height="30" rx="4" fill="#14171c" stroke="#2c3038"/>
+      <path class="a1" d="M16 22 l5 -12 l5 12z" fill="#fff3cf"/><path class="a3" d="M50 22 l6 -13 l6 13z" fill="#fff3cf"/><path class="a4" d="M84 22 l6 -13 l6 13z" fill="#fff3cf"/><path class="a5" d="M118 22 l6 -13 l6 13z" fill="#fff3cf"/>
+     </g></g>
+    <!-- traveller -->
+    <g id="dot" style="transform:translate(115px,285px)"><circle r="9" fill="#fff3cf" opacity=".25"/><circle r="4.5" fill="#fff3cf"/></g>
+   </svg>
+  </figure>
+  <div class="caps" aria-live="polite">
+   <p>A woman at the windmill: her brother's boat did not come in. Find the men.</p>
+   <p hidden>The men sit in a hidden cove. Their master steered for a white light. The tower's warden logs a light that is not lit, and gives you a key. Under the sea keep sits the lord who bought the harbour's lamp. You carry out a splinter.</p>
+   <p hidden>The chain on the bridge goes slack. That night a fire shows on a far mountain. It was lit for you.</p>
+   <p hidden>A wood grown from a graveyard, sold back as fire by the night. Under the wayside cross, the Collier's piece.</p>
+   <p hidden>480 steps up. A beacon turned down into the mountain. At the stone gate, the Beaconward's piece.</p>
+   <p hidden>912 steps down. A city living on light it owes for. The Creditor's pledge.</p>
+   <p hidden>Past the city the floor breaks off. Someone sits on the top step of the deep stair.</p>
+  </div>
+  <div class="ctl"><button class="prev" type="button" id="road-prev">Back</button><button class="next" type="button" id="road-next">Next</button><span class="ct"></span></div>
+ </div>
+</section>
+
+<!-- 3. CAST -->
+<section class="sc band" id="cast" data-n="11">
+ <div class="wrap">
+  <h2>The people</h2>
+  <figure>
+   <svg viewBox="0 0 820 590" role="img" aria-label="Eleven people and powers around you, in the order you meet them, each with their fate: five living, four killed by you, one uncertain, and one voice unknown until the end.">
+    <rect width="820" height="590" fill="#0e1014"/>
+    <!-- spokes from you -->
+    <g class="ln">
+     <line class="a1" x1="410" y1="295" x2="109" y2="216"/><line class="a2" x1="410" y1="295" x2="209" y2="121"/><line class="a3" x1="410" y1="295" x2="368" y2="76"/><line class="a4" x1="410" y1="295" x2="536" y2="97"/><line class="a5 hot" x1="410" y1="295" x2="663" y2="176"/><line class="a6" x1="410" y1="295" x2="710" y2="290"/><line class="a7 hot" x1="410" y1="295" x2="663" y2="404"/><line class="a8 hot" x1="410" y1="295" x2="536" y2="483"/><line class="a9 hot" x1="410" y1="295" x2="368" y2="504"/><line class="a10" x1="410" y1="295" x2="209" y2="459"/>
+    </g>
+    <!-- ties between them -->
+    <g class="ln">
+     <path class="a2" d="M109 216 Q140 150 209 121"/><path class="a3" d="M209 121 Q290 80 368 76"/><path class="a4" d="M368 76 Q450 70 536 97"/><path class="a5" d="M536 97 Q610 120 663 176"/><path class="a6" d="M663 176 Q700 230 710 290"/>
+     <path class="a9" d="M663 404 L536 483 L368 504 Z" stroke="#b0443a" stroke-dasharray="3 4"/>
+    </g>
+    <text class="a9" x="530" y="440" font-size="13" fill="#b0443a" text-anchor="middle">one eye, three men</text>
+    <!-- the voice: counted all of it -->
+    <g class="tie">
+     <line x1="109" y1="364" x2="109" y2="216"/><line x1="109" y1="364" x2="209" y2="121"/><line x1="109" y1="364" x2="368" y2="76"/><line x1="109" y1="364" x2="536" y2="97"/><line x1="109" y1="364" x2="663" y2="176"/><line x1="109" y1="364" x2="710" y2="290"/><line x1="109" y1="364" x2="663" y2="404"/><line x1="109" y1="364" x2="536" y2="483"/><line x1="109" y1="364" x2="368" y2="504"/><line x1="109" y1="364" x2="209" y2="459"/><line x1="109" y1="364" x2="410" y2="295"/>
+    </g>
+    <!-- you -->
+    <g class="nd"><circle cx="410" cy="295" r="20" style="fill:#fff3cf;stroke:none"/><text class="nm" x="410" y="338">you</text></g>
+    <!-- nodes -->
+    <g class="nd a1"><circle cx="109" cy="216" r="12"/><text class="nm" x="109" y="248">Ann Greave</text><text class="ft" x="109" y="266">brother home</text></g>
+    <g class="nd unsure a2"><circle cx="209" cy="121" r="12"/><text class="nm" x="209" y="96">Abel Corse</text><text class="ft" x="209" y="153">"the master is not"</text></g>
+    <g class="nd a3"><circle cx="368" cy="76" r="12"/><text class="nm" x="368" y="50">Enoch Marrable</text><text class="ft" x="368" y="108">gives the key</text></g>
+    <g class="nd a4"><circle cx="536" cy="97" r="12"/><text class="nm" x="536" y="71">Serjeant Dunmore</text><text class="ft" x="536" y="129">son's shadow · lets you pass</text></g>
+    <g class="nd dead a5"><circle cx="663" cy="176" r="12"/><text class="nm" x="663" y="150">the Saint Beneath</text><text class="ft" x="663" y="208">killed · splinter taken</text></g>
+    <g class="nd a6"><circle cx="710" cy="290" r="12"/><text class="nm" x="710" y="264">Tolliver Pease</text><text class="ft" x="710" y="322">chain gone slack</text></g>
+    <g class="nd dead a7"><circle cx="663" cy="404" r="12"/><text class="nm" x="663" y="378">Absalom Tarr</text><text class="ft" x="663" y="436">killed · piece taken</text></g>
+    <g class="nd dead a8"><circle cx="536" cy="483" r="12"/><text class="nm" x="536" y="515">Silas Penhallow</text><text class="ft" x="536" y="533">killed · piece taken</text></g>
+    <g class="nd dead a9"><circle cx="368" cy="504" r="12"/><text class="nm" x="368" y="536">Obadiah Strand</text><text class="ft" x="368" y="554">killed · pledge taken</text></g>
+    <g class="nd a10"><circle cx="209" cy="459" r="16" style="fill:#06070a"/><circle class="dim" cx="209" cy="440" r="4" fill="#fff3cf"/><text class="nm" x="209" y="494">the sleeping giant</text><text class="ft" x="209" y="512">its light is failing</text></g>
+    <g class="nd unsure a11"><circle cx="109" cy="364" r="14"/><text x="109" y="370" font-size="16" text-anchor="middle">?</text><text class="nm" x="109" y="398">the voice</text><text class="ft" x="109" y="416">counted every step</text></g>
+   </svg>
+  </figure>
+  <div class="caps" aria-live="polite">
+   <p>You.</p>
+   <p hidden>Ann Greave, at the windmill. Her brother is among the seven who live.</p>
+   <p hidden>Abel Corse, master forty years, steered for the light. His grandson called the rocks twice. "Tell her the master is not." Alive or dead, the text does not quite say.</p>
+   <p hidden>Enoch Marrable logs a light that is not lit, thirty years. He was paid a key. He gives it to you.</p>
+   <p hidden>Serjeant Dunmore's son went into the keep at sixteen. He feeds him bread through a grate. He lets you pass.</p>
+   <p hidden>The Saint Beneath bought the harbour's lamp and sat beside it thirty years. You kill him and take the splinter.</p>
+   <p hidden>Tolliver Pease keeps the bridge chain for the lord. When the lord dies, the chain goes slack.</p>
+   <p hidden>Absalom Tarr, the Collier. His wood grew from a burying ground, and his daughter lay in it. He kept his piece in the oldest kiln.</p>
+   <p hidden>Silas Penhallow, the Beaconward, kept a gate for a master he never saw. "Have you seen him."</p>
+   <p hidden>Obadiah Strand, the Creditor, holds the debt of every lamp. All three men fight you as the same empty eye.</p>
+   <p hidden>Under the largest piece a giant sleeps, only while it burns. It is failing.</p>
+   <p hidden>And the voice that told you all of it, counting every step. Who?</p>
+  </div>
+  <div class="ctl"><button class="prev" type="button" id="cast-prev">Back</button><button class="next" type="button" id="cast-next">Next</button><span class="ct"></span></div>
+ </div>
+</section>
+
+<!-- 4. REVEAL -->
+<section class="sc band" id="reveal" data-n="5">
+ <div class="wrap">
+  <h2>The witness</h2>
+  <figure>
+   <svg viewBox="0 0 800 480" role="img" aria-label="At the head of a steep stair an old man sits with a lamplighter's pole. He is the narrator: the last lamplighter, who turned the winch to let the Lamp down, kept the book of every count, and recorded every mercy. He holds out his hands for the four pieces while the light over the giant fails.">
+    <rect width="800" height="480" fill="#07080b"/>
+    <!-- stair down -->
+    <path d="M330 200 h34 v26 h30 v26 h30 v26 h30 v26 h30 v26 h30 v26 h30 v26 h30 v26 h30" fill="none" stroke="#2c2f36" stroke-width="2"/>
+    <path d="M0 200 H330" stroke="#2c2f36" stroke-width="2"/>
+    <!-- failing light far below -->
+    <line x1="700" y1="300" x2="700" y2="400" stroke="#3a3833" stroke-dasharray="2 3"/>
+    <circle class="dim" cx="700" cy="408" r="8" fill="#fff3cf"/>
+    <ellipse cx="700" cy="465" rx="120" ry="18" fill="#111217"/>
+    <!-- the old man -->
+    <g fill="#c9c3b6">
+     <circle cx="300" cy="140" r="11"/>
+     <path d="M300 152 C292 170 290 184 292 198 L316 198 C316 186 312 170 300 152Z"/>
+     <path d="M292 198 l-8 0 l-4 0" stroke="#c9c3b6" stroke-width="3"/>
+    </g>
+    <line x1="250" y1="196" x2="352" y2="164" stroke="#8a8170" stroke-width="3"/>
+    <!-- his shadow -->
+    <path class="a1" d="M292 200 L210 204 L196 200 L222 196Z" fill="#000" stroke="#2c2f36"/>
+    <text class="a1" x="140" y="236" font-size="15" fill="#8d8a84">he has a shadow</text>
+    <text class="a1" x="300" y="100" font-size="18" text-anchor="middle">"That man is me."</text>
+    <!-- the winch, remembered -->
+    <g class="a2">
+     <circle cx="90" cy="70" r="26" fill="none" stroke="#9a948a" stroke-width="2"/>
+     <g class="wheel"><path d="M90 46 V94 M66 70 H114 M73 53 L107 87 M107 53 L73 87" stroke="#9a948a" stroke-width="2"/></g>
+     <line x1="116" y1="70" x2="180" y2="70" stroke="#9a948a" stroke-dasharray="3 3"/><line x1="180" y1="70" x2="180" y2="120" stroke="#9a948a" stroke-dasharray="3 3"/>
+     <circle cx="180" cy="128" r="7" fill="#fff3cf"/>
+     <text x="90" y="128" font-size="15" text-anchor="middle">the last lamplighter</text>
+     <text x="90" y="148" font-size="13" fill="#8d8a84" text-anchor="middle">paid, he turned the winch</text>
+    </g>
+    <!-- the book -->
+    <g class="a3">
+     <rect x="470" y="22" width="300" height="230" rx="3" fill="#121419" stroke="#2c3038"/>
+     <line x1="620" y1="30" x2="620" y2="244" stroke="#2c3038"/>
+     <text x="490" y="50" font-size="15" fill="#8d8a84">the book is mine</text>
+     <g font-size="15" class="fall">
+      <text x="490" y="80">400 links</text><text x="490" y="104">206 steps</text><text x="490" y="128">212 paces</text><text x="490" y="152">480 steps</text><text x="490" y="176">160 planks</text><text x="490" y="200">912 steps</text><text x="490" y="224">41 poles of 42</text>
+     </g>
+    </g>
+    <g class="a4" font-size="15">
+     <text x="636" y="80">spared</text><text x="704" y="80">finished</text>
+     <path d="M640 96 v8 M648 96 v8 M656 96 v8 M664 96 v8 M640 116 v8 M648 116 v8" stroke="#e6e0d4"/>
+     <path d="M708 96 v8 M716 96 v8 M724 96 v8 M732 96 v8 M740 96 v8 M708 116 v8 M716 116 v8 M724 116 v8" stroke="#b0443a"/>
+     <text x="696" y="200" text-anchor="middle" font-size="16">I forgive nothing.</text>
+    </g>
+    <!-- hands out; the four pieces -->
+    <g class="a5"><path d="M318 176 l22 -4 M318 182 l22 0" stroke="#1d1d1d" stroke-width="5" stroke-linecap="round"/></g>
+    <g class="a5" fill="#fff3cf">
+     <path class="give" style="--x:-280px;--y:-250px" d="M600 440 l5 -12 l5 12z"/>
+     <path class="give" style="--x:-262px;--y:-262px" d="M620 446 l5 -12 l5 12z"/>
+     <path class="give" style="--x:-280px;--y:-268px" d="M640 452 l5 -12 l5 12z"/>
+     <path class="give" style="--x:-296px;--y:-270px" d="M660 456 l5 -12 l5 12z"/>
+    </g>
+    <text class="a5" x="400" y="300" font-size="16" text-anchor="middle">"Give them to me."</text>
+   </svg>
+  </figure>
+  <div class="caps" aria-live="polite">
+   <p>At the head of the deep stair a thin old man sits with a lamplighter's pole across his knees.</p>
+   <p hidden>He has a shadow. "That man is me." The voice was his, from the windmill down.</p>
+   <p hidden>He was the last lamplighter. He was paid to let the Lamp down, and he turned the winch.</p>
+   <p hidden>He kept the tally of every piece and who bought it. The Creditor held the debts, but the book was his. That is how he knew every count.</p>
+   <p hidden>One more column: every foe you spared and every one you finished. "I am the one witness left, and I forgive nothing."</p>
+   <p hidden>The light over the giant is failing. He asks for the four pieces. The text stops before you answer.</p>
+  </div>
+  <p class="note">Left open by the text: whether he is also the harbour's lamplighter of chapter one, where the Lamp first hung, and what giving him the pieces would do.</p>
+  <div class="ctl"><button class="prev" type="button" id="reveal-prev">Back</button><button class="next" type="button" id="reveal-next">Next</button><span class="ct"></span></div>
+ </div>
+</section>
+
+<footer class="band"><div class="wrap">Built only from the lines a player can read (narrative extract at f06fcd50). Where the text is unsure, this page says so.</div></footer>
+
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+const ROAD = [[115,285],[52,420],[332,400],[460,318],[720,104],[700,452],[840,470]];
+const scenes = [...document.querySelectorAll('section.sc')];
+const touched = new Set();
+const timers = {};
+
+function setStep(sc, k) {
+  const n = +sc.dataset.n;
+  k = Math.max(0, Math.min(n, k));
+  sc.dataset.k = k;
+  const fig = sc.querySelector('svg');
+  for (let i = 1; i <= n; i++) fig.classList.toggle('on' + i, i <= k);
+  sc.querySelectorAll('.caps p').forEach((p, i) => { p.hidden = i !== k; });
+  sc.querySelector('.ct').textContent = (k + 1) + ' / ' + (n + 1);
+  sc.querySelector('.prev').disabled = k === 0;
+  sc.querySelector('.next').disabled = k === n;
+  if (sc.id === 'road') {
+    const p = ROAD[k];
+    document.getElementById('dot').style.transform = 'translate(' + p[0] + 'px,' + p[1] + 'px)';
+  }
+}
+
+function stopAuto(sc) { clearInterval(timers[sc.id]); timers[sc.id] = null; }
+
+function autoPlay(sc) {
+  if (reduce || touched.has(sc.id) || timers[sc.id]) return;
+  timers[sc.id] = setInterval(() => {
+    const k = +sc.dataset.k;
+    if (k >= +sc.dataset.n) { stopAuto(sc); touched.add(sc.id); return; }
+    setStep(sc, k + 1);
+  }, 3400);
+}
+
+scenes.forEach(sc => {
+  setStep(sc, reduce ? +sc.dataset.n : 0);
+  sc.querySelector('.prev').addEventListener('click', () => { stopAuto(sc); touched.add(sc.id); setStep(sc, +sc.dataset.k - 1); });
+  sc.querySelector('.next').addEventListener('click', () => { stopAuto(sc); touched.add(sc.id); setStep(sc, +sc.dataset.k + 1); });
+  sc.addEventListener('keydown', e => {
+    if (e.key === 'ArrowRight') { stopAuto(sc); touched.add(sc.id); setStep(sc, +sc.dataset.k + 1); }
+    if (e.key === 'ArrowLeft') { stopAuto(sc); touched.add(sc.id); setStep(sc, +sc.dataset.k - 1); }
+  });
+});
+
+if (!reduce && 'IntersectionObserver' in window) {
+  const io = new IntersectionObserver(entries => {
+    entries.forEach(en => {
+      const sc = en.target;
+      if (en.isIntersecting) autoPlay(sc); else stopAuto(sc);
+    });
+  }, { threshold: 0.45 });
+  scenes.forEach(sc => io.observe(sc));
+}
+}
+</script>
+</body>
+</html>
