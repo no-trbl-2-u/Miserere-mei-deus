@@ -71,7 +71,7 @@ describe('the Story page through Chapters 2 to 4', () => {
 
         s = throughExit(s, 'ld-18');
         expect(told(s)).toEqual([...ids(2), ...ids(3), ...ids(4)]);
-        expect(told(s).at(-1)).toBe('ld-asking');
+        expect(told(s)[told(s).length - 1]).toBe('ld-asking');
     });
 
     it('a lord is not named while his door fight is unbeaten', () => {
