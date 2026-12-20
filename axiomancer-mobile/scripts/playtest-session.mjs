@@ -173,10 +173,6 @@ export function buildSessionRecord({ agent, pid, controlPort, baseUrl, options, 
     }
 }
 
-/**
- * Resolve a caller's path against the caller's own cwd, not the session's.
- * Under `npm run` the cwd is the package; npm keeps the caller's in INIT_CWD.
- */
 export const FALLBACK_CHROME = '/opt/pw-browsers/chromium'
 
 // Which browser the launcher uses: PLAYTEST_SESSION_CHROME wins; else the
@@ -188,6 +184,10 @@ export function resolveChromePath({ env = {}, defaultExists, fallbackExists, fal
     return undefined
 }
 
+/**
+ * Resolve a caller's path against the caller's own cwd, not the session's.
+ * Under `npm run` the cwd is the package; npm keeps the caller's in INIT_CWD.
+ */
 export function callerPath(path, cwd = process.env.INIT_CWD ?? process.cwd()) {
     return isAbsolute(path) ? path : resolve(cwd, path)
 }
