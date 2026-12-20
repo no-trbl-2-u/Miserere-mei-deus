@@ -64,6 +64,9 @@ export const CONTENT_SURFACES = [
   'axiomancer-mechanics/src/World/breakwater-chapter.questline.ts',
   'axiomancer-mechanics/src/World/Continents/Coastal-Village/breakwater-chapter.ts',
   'axiomancer-mobile/state/exploration-maps/breakwater.layout.ts',
+  // The Charcoal Wood's map description and blurbs.
+  'axiomancer-mechanics/src/World/Continents/Coastal-Village/charcoal-wood.ts',
+  'axiomancer-mobile/state/exploration-maps/charcoal-wood.layout.ts',
   'axiomancer-mobile/components/combat/encounter/combat-summary.copy.ts',
   'axiomancer-mobile/components/combat/encounter/reveal.copy.ts',
   'axiomancer-mobile/state/presenters/death-return.copy.ts',
@@ -189,6 +192,7 @@ export const NARRATOR_FIELDS = [
   { file: 'axiomancer-mechanics/src/World/MapEvents/content.ts', fields: {
     description: 'line', prompt: 'line', lockedLine: 'line', turnInLine: 'line', BREAKWATER_REST_DREAMS: 'line',
     card: 'cache-action', item: 'cache-action', lines: 'story',
+    CW_CAMP_NODES: 'line', CW_HAZARD_NODES: 'line', CW_WELL_LINE: 'line',
   } },
   { file: 'axiomancer-mechanics/src/World/MapEvents/arrival-lines.ts', fields: {
     BREAKWATER_ARRIVAL_LINES: 'arrival-line',
@@ -200,6 +204,12 @@ export const NARRATOR_FIELDS = [
     KEEP_GATE_REASON: 'line', BRIDGE_GATE_REASON: 'line',
   } },
   { file: 'axiomancer-mobile/state/exploration-maps/breakwater.layout.ts', fields: {
+    description: 'map-blurb',
+  } },
+  { file: 'axiomancer-mechanics/src/World/Continents/Coastal-Village/charcoal-wood.ts', fields: {
+    description: 'line',
+  } },
+  { file: 'axiomancer-mobile/state/exploration-maps/charcoal-wood.layout.ts', fields: {
     description: 'map-blurb',
   } },
   { file: 'axiomancer-mobile/components/combat/encounter/combat-summary.copy.ts', fields: {

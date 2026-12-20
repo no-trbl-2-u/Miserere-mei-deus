@@ -52,7 +52,6 @@ const PINNED_MISMATCHES: Readonly<Record<string, string>> = {
     'bw-h8': AUDIT_ROW.breakwater,
     'bw-d2': AUDIT_ROW.breakwater,
     'bw-t4': AUDIT_ROW.breakwater,
-    'cw-18': AUDIT_ROW.charcoalWood,
     'bc-12': AUDIT_ROW.beaconCrags,
 };
 
