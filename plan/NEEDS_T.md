@@ -23,6 +23,7 @@
 
 ## Open
 
+- **release-v1-9-8** · run `gh release create v1.9.8 --target d4a7be02c2714260b717e2ff8415317714d9993a --title "v1.9.8: Chapter 1 plays end to end, the Foes ledger and the story so far" --notes-file docs/releases/v1.9.8.md` · blocks: the v1.9.8 tag and release (cloud sessions get 403 on release and tag pushes) · workaround: none · seen 1× · last 2026-12-20
 - **content-label-description** · run `gh label edit content --description "On a PR: generated game writing, T merges. On an issue: triage category."` · blocks: nothing, the hold works without it; the label's list entry just doesn't say so · workaround: none needed · seen 1× · last 2026-11-08
 - **local-api-token-stale** · copy the repo's `PUZZLE_API_TOKEN` secret into `~/.config/miserere/puzzle-api.env` on this machine · blocks: `npm run api -- signature-usage` and `card-usage` locally (401 from the Worker) · workaround: read D1 `miserere` directly through the Cloudflare connector · seen 1× · last 2026-10-31
 - **ruleset-bypass-for-t** · put T on the bypass list of ruleset 25469169 with the `gh api -X PUT .../rulesets/25469169` call in `.github/workflows/README.md` ("The `verify-gate` ruleset") · blocks: every direct push to `main` on T's token (plan-only ticks, telemetry, `fix-ci`, the `measured-truth` report commit) · workaround: open a PR from a throwaway branch instead of pushing `main`, and let `verify-gate` pass it · seen 14× · last 2026-10-31
