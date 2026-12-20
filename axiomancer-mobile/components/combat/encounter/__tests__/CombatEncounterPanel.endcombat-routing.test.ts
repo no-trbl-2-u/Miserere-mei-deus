@@ -146,7 +146,7 @@ describe('applyHazardOutcome: routes through endCombat (phase 54)', () => {
         const state = store.getState();
         expect(state.currentEncounter).toBeUndefined();
         expect(state.flags).toContain(greenJelly.spareStory!.flagSet);
-        expect(greenJelly.journalEntry).toBeUndefined();
+        expect(state.codex.unlockedEntries).toContain(greenJelly.journalEntry!.id);
         expect(state.player!.experience).toBe(xpBefore);
     });
 
