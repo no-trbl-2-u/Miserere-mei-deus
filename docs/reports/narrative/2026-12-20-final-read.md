@@ -69,5 +69,5 @@ cause lines sit at 5.
   `[NPC Content Needed]` mark in shipping source outside `MapEvents/types.ts`, which defines the
   mark. The mobile per-file count ratchet it replaces is retired.
 - `scripts/check-prose.mjs` (A12) now lints the continents' lines (`starting-world.ts`) and a new
-  `narration.copy.ts`, which holds the Narrator's lines from the title, event, hazard, Story page
+  `narration.copy.ts`, which holds the Narrator's lines from the event, hazard, Story page
   and map presenters, plus the rest screen's offer lines.
