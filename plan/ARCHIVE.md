@@ -931,3 +931,6 @@
 - 2026-12-18 · 208.3 (alias: RC2c) · Retro report lists NEEDS_T lines; oversight files them with T · e2fab023..e2fab023 (#2037)
 - 2026-12-18 · 208 · spec complete: The review fixer's Retro route works, the report counts what the gate counts, and a trap a fix round could not file is read back · pinned by scripts/retro-text.test.mjs, scripts/plan/retro-report.test.mjs and scripts/loop-pr.test.mjs · deleted in (this commit)
 - 2026-12-19 · 213.1 (alias: RX1a) · A seeded run plays Breakwater from new game to Charcoal Wood · 704c8d3e..704c8d3e (#2062)
+- 2026-12-19 · 212.1 (alias: PS1a) · Stuck loop PR that turns green loses its stuck label · b8809abf..9ccfa7b8 (#2048)
+- 2026-12-19 · 213.2 (alias: RX1b) · Cache chips fold with a count; hazard header names the place; tooltips say vitae · 7ec23fdb..9195cb22 (#2063)
+- 2026-12-19 · 212 · spec complete: A stuck loop PR that turns green loses its stuck label and goes on to merge · pinned by scripts/pr-unstick.test.mjs and scripts/loop-pr.test.mjs · deleted in (this commit)

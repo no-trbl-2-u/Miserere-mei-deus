@@ -33,30 +33,24 @@
 - **One run, one test (A1, A2).** A mechanics e2e at the highest public entry point plays a seeded new game through the Breakwater on the engine's own actions (no `/dev` jump, no skip hook): every quest step, the boss fight won, the step-4 turn-in, the bridge opened, the travel at `bw-b2`. It asserts what a player is owed at each beat: the boss's victory result, the bridge road open after the turn-in and closed before, and the chapter summary's level, quest steps (4/4) and fights won equal to the fights the run fought. The mobile side feeds that run's final state to `selectChapterCompleteSummary` and renders the boss's victory panel from a real (not skipped) boss win. A fault the test finds is fixed in the same chunk.
 - **Three screen fixes (A3, A4, A5).**
   - The cache outcome folds identical items into one chip with a count, `+ GREATER HEALING POTION ×2`; one item keeps today's chip.
-  - The hazard board's header shows the node's place, the same name as the stakes card, with the puzzle's own title as a smaller line under it. `[T to confirm #1]`
+  - The hazard board's header shows the node's place, the same name as the stakes card, with the puzzle's own title as a smaller line under it. Accepted at merge (default).
   - Tooltips say VITAE where they said hp, keeping the lexicon's casing.
 - **One version (A6, A7).** Every `package.json` in the repo (root, `axiomancer-mechanics`, `axiomancer-mobile`, `backend`) and `axiomancer-mobile/app.json` say `1.9.8`, the lockfile follows, and a test fails when `app.json` and the mobile `package.json` disagree. After the PR merges, the session tags `v1.9.8` on the merge commit and publishes a GitHub release in the style of `v0.8.0` (T's word, 2026-12-19). The six stale issues are closed with their evidence.
 
 ## Acceptance
 
-- **A3** Two identical items in a cache outcome render as one chip with `×2`; a single item renders as today.
-- **A4** The hazard stakes card and the board header show the same place name for every Breakwater hazard node; the puzzle title is still shown on the board.
-- **A5** No tooltip line says "hp"; each says VITAE.
 - **A6** Root, `axiomancer-mechanics`, `axiomancer-mobile` and `backend` `package.json` and `axiomancer-mobile/app.json` all say `1.9.8`, and a test fails when the app and mobile package versions differ.
 - **A7** Tag `v1.9.8` is on `main` and a GitHub release `v1.9.8` names what shipped since `v0.8.0`; issues #337, #338, #339, #340, #147 and #468 are closed with a comment naming the code that fixed each.
 
 ## Open questions
 
-1. `[T to confirm #1]` The hazard header. Default: the board shows the node's place ("The wreck"), with the puzzle title ("Cracked cliff path") as a smaller line under it. Or: the stakes card shows the puzzle title instead; or both screens show only the puzzle title.
+1. Accepted at merge (default): the hazard header. Default: the board shows the node's place ("The wreck"), with the puzzle title ("Cracked cliff path") as a smaller line under it. Or: the stakes card shows the puzzle title instead; or both screens show only the puzzle title.
 
 ## Chunks
 
-Measure: 5 open · 2 closed · next A8
+Measure: 2 open · 5 closed · next A8
 
-- [ ] **213.2** Three screen fixes: cache chips, hazard header, VITAE in tooltips · S · closes A3, A4, A5 · needs — · alias: RX1b
-  - `state/presenters/cache.copy.ts` and its caller; the hazard board presenter that reads `hazard.content.ts`'s `title`; `state/presenters/tooltip.engine.ts`. Each with a presenter test; `node scripts/check-lexicon.mjs` passes.
-  - Measure: the three tests pass; a phone-width screenshot of the cache outcome and the `bw-h4` board is in the PR.
-- [ ] **213.3** One version: 1.9.8 everywhere, tagged and released · S · closes A6, A7 · needs 213.2 · alias: RX1c
+- [ ] **213.3** One version: 1.9.8 everywhere, tagged and released · S · closes A6, A7 · needs — · alias: RX1c
   - The four `package.json` files, `axiomancer-mobile/app.json`, `package-lock.json` (`npm install --package-lock-only`), and a version-agreement test in the mobile `verify`.
   - After the merge: `git tag -a v1.9.8` on the merge commit, push the tag, and `gh api repos/{owner}/{repo}/releases` with a title and body in the style of `v0.8.0`; close the six issues with the generated footer.
   - Measure: `git describe --tags` on `main` says `v1.9.8`; today the newest tag is `v0.8.0` and the app says 1.0.0.

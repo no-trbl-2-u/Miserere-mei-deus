@@ -56,10 +56,9 @@ needs are done):
 
 
 
-- **212.1** · PS1a: a stuck loop PR that turns green loses its stuck label and goes on to merge (T, `/plot asap`, 2026-12-18; asap because a stale stuck label holds green, passed PRs until T merges them by hand)
 
-- **213.2** · RX1b: three screen fixes, cache chips, hazard header, VITAE in tooltips (T, `/plot asap`, 2026-12-19; same release)
 - **213.3** · RX1c: 1.9.8 everywhere, tagged and released (T, `/plot asap`, 2026-12-19; same release)
+- **99.35** · automate footgun `playtest-chrome-mismatch` (seen 2×), spec 99's ladder chunk.
 
 **Held** (waits on a person's word; never picked until the
 line goes; each line is a lock that times out:
@@ -121,8 +120,8 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (held: T, 2026-12-07) | 3 left |
 | 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
-| 212 | A stuck loop PR that turns green loses its stuck label and goes on to merge | [212-ps1-stuck-label-clears.md](212-ps1-stuck-label-clears.md) | planned (**Asap**: PS1a) | 1 left |
-| 213 | Chapter 1 ships as v1.9.8: the run proven end to end, three screen fixes, and one version everywhere | [213-rx1-chapter1-release-198.md](213-rx1-chapter1-release-198.md) | planned (**Asap**: RX1a, RX1b, RX1c) | 2 left |
+| 213 | Chapter 1 ships as v1.9.8: the run proven end to end, three screen fixes, and one version everywhere | [213-rx1-chapter1-release-198.md](213-rx1-chapter1-release-198.md) | planned (**Asap**: RX1a, RX1b, RX1c) | 1 left |
+| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 1 left |
 
 ## How the loop reads this folder
 
