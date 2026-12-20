@@ -104,9 +104,9 @@ the Expo app (`axiomancer-mobile`) presents it.
   the end of the turn. A SACRIFICE that "counts twice" (a `next-twice`
   SACRIFICE modifier) is paid once and fires its triggers and TETHER twice.
   A signature can arm the next SACRIFICE, across turns, until one resolves:
-  Crimson Return makes it HEAL what it would have cost instead of costing it
+  Debt Forgiven makes it HEAL what it would have cost instead of costing it
   (it still counts: TETHER deals that amount, the 🩸 Globals fire, the count
-  moves); Ruby Tithe makes it also add LEECH equal to the VITAE paid,
+  moves); Owed in Blood makes it also add LEECH equal to the VITAE paid,
   unscaled, with LEECH's 3 turns.
   The Elementalist's are the weather and DRAW (`Combat/combat.elements.ts`),
   all unscaled, lasting the whole combat and stacking by adding:
@@ -232,14 +232,14 @@ the Expo app (`axiomancer-mobile`) presents it.
 - **Conviction** is capped at `CONVICTION_CAP` = 12. It is spent only on
   signatures, each at its own cost (`SignatureSkill.cost`,
   `Combat/combat.signature.ts`), one per worn signet relic: The Open Hand
-  ◆4, Crimson Return ◆5, Ruby Tithe ◆3, Open Vein ◆4, Eye of the Storm ◆6,
-  Kindle the Gale ◆4, Thaw into Thunder ◆3, Thorn Mantle ◆5, Mirror Ward
-  ◆3, Hold the Line ◆4. A signature that would
-  do nothing is refused with a reason the bar prints (Crimson Return and Ruby
-  Tithe while one is already armed); Open Vein never is, its HEAL always lands. The Elementalist's three are refused
+  ◆4, Debt Forgiven ◆5, Owed in Blood ◆3, Settle Up ◆4, Eye of the Storm ◆6,
+  Kindle the Gale ◆4, Thaw into Thunder ◆3, Lee Shore ◆5, Borrowed Light
+  ◆3, Stand the Tide ◆4. A signature that would
+  do nothing is refused with a reason the bar prints (Debt Forgiven and Owed in
+  Blood while one is already armed); Settle Up never is, its HEAL always lands. The Elementalist's three are refused
   when the weather would not change (no INFERNO on you and no STORM; no foe-only
-  INFERNO; no BLIZZARD). Thorn Mantle is refused with no GUARD to turn into
-  THORNS and Hold the Line while your GUARD is already held; Mirror Ward
+  INFERNO; no BLIZZARD). Lee Shore is refused with no GUARD to turn into
+  THORNS and Stand the Tide while your GUARD is already held; Borrowed Light
   never is.
 - **GUARD** resets to 0 after each threat phase.
 - **The program ledger** (`CombatEncounterState.program`) exists only when
@@ -455,17 +455,17 @@ elites and bosses are pinned per node. Some of them in detail:
   the ring they were given, and a save's copy of a relic takes the library's words on
   load (`refreshRelicText`). Blood Price's three (phase LR1d), all opening the
   `blood-price` lane while worn: the Crimson Circlet (the elite drop's; +5 Body,
-  +20 max VITAE; Crimson Return), the Ruby Signet (a quest's; +5 Heart; Ruby
-  Tithe) and the Bleeding Signet (the elite drop's; +5 Mind; Open Vein: HEAL 5,
+  +20 max VITAE; Debt Forgiven), the Ruby Signet (a quest's; +5 Heart; Owed in
+  Blood) and the Bleeding Signet (the elite drop's; +5 Mind; Settle Up: HEAL 5,
   then trigger the foe's LEECH, which loses its potency now and heals you
   that, no turn ticking off). The Elementalist's three (phase LR1e), opening
   the `elementalist` lane: the Signet (the elite drop's; +5 Heart, +20 max VITAE; Eye
   of the Storm), the Brooch (the elite drop's; +5 Mind; Kindle the Gale) and the Belt
   (the elite drop's; +5 Body; Thaw into Thunder). The Defender's three (phase DF1),
   opening the `defender` lane: the Thornback Signet (the elite drop's; +5
-  Heart, +20 max VITAE; Thorn Mantle: THORNS equal to your GUARD), the Mirror
-  Brooch (a quest's, paid by Chapter 1's step 3; +5 Mind; Mirror Ward: REFLECT 50%)
-  and the Carapace Belt (the elite drop's, T 2026-12-03; +5 Body; Hold the Line:
+  Heart, +20 max VITAE; Lee Shore: THORNS equal to your GUARD), the Mirror
+  Brooch (a quest's, paid by Chapter 1's step 3; +5 Mind; Borrowed Light: REFLECT 50%)
+  and the Carapace Belt (the elite drop's, T 2026-12-03; +5 Body; Stand the Tide:
   your GUARD is not lost at the end of the foe's next turn). The Merciful's
   two quest relics (spec 115, MF1f; +5 Mind each, neither touches MERCY): the
   Brimming Locket (Brim Over ◆3: this turn, healing past your max VITAE becomes

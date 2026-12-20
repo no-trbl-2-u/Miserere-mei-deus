@@ -1,9 +1,9 @@
 /**
  * The signature kit (`plan/revamp/relics.md`): The Open Hand is MERCY 6 on the
  * foe, always cast when you can pay; the three
- * Blood Price signatures (phase LR1d): Crimson Return (the Crimson Circlet)
- * makes the next SACRIFICE heal instead of cost, Ruby Tithe (the Ruby Signet)
- * makes it add LEECH equal to the VITAE paid, and Open Vein (the Bleeding
+ * Blood Price signatures (phase LR1d): Debt Forgiven (the Crimson Circlet)
+ * makes the next SACRIFICE heal instead of cost, Owed in Blood (the Ruby Signet)
+ * makes it add LEECH equal to the VITAE paid, and Settle Up (the Bleeding
  * Signet) HEALs 5 and triggers the foe's LEECH. Each pays its own cost.
  */
 
@@ -201,7 +201,7 @@ describe('The Open Hand is MERCY 6 on the foe', () => {
     });
 });
 
-describe('A10 · Crimson Return (the Crimson Circlet)', () => {
+describe('A10 · Debt Forgiven (the Crimson Circlet)', () => {
     it('the next SACRIFICE heals what it would have cost instead of costing it, and still counts', () => {
         const armed = playSignatureSkill(sacFight(80, 5), CIRCLET).state;
         expect(armed.program!.nextSacHeals).toBe(true);
@@ -236,7 +236,7 @@ describe('A10 · Crimson Return (the Crimson Circlet)', () => {
     });
 });
 
-describe('A10 · Ruby Tithe (the Ruby Signet)', () => {
+describe('A10 · Owed in Blood (the Ruby Signet)', () => {
     it('the next SACRIFICE adds LEECH equal to the VITAE paid, unscaled, with its turns', () => {
         const armed = playSignatureSkill(sacFight(100, 3), RUBY).state;
         const after = strike(armed);
@@ -262,7 +262,7 @@ describe('A10 · Ruby Tithe (the Ruby Signet)', () => {
     });
 });
 
-describe('A10 · Open Vein (the Bleeding Signet)', () => {
+describe('A10 · Settle Up (the Bleeding Signet)', () => {
     const heal = scaleFor(OPEN_VEIN_HEAL, Player.baseStats, 'mind', 'one-shot');
 
     it('HEALs 5 (mind-scaled) and is not refused with no LEECH on the foe', () => {
@@ -280,7 +280,7 @@ describe('A10 · Open Vein (the Bleeding Signet)', () => {
         const skill = getSignatureSkill(VEIN)!;
         const applied = playSignatureSkill(minded, VEIN).state.player.health - 60;
         expect(applied).toBeGreaterThan(OPEN_VEIN_HEAL);
-        expect(signatureText(skill, minded.player.baseStats)).toContain(`HEAL ${applied}.`);
+        expect(signatureText(skill, minded.player.baseStats)).toContain(`HEAL ${applied},`);
     });
 
     it('triggers the foe\'s LEECH: it loses its potency now, you HEAL that, and no turn ticks off', () => {
@@ -399,7 +399,7 @@ describe('the Bleeding Signet worn beside the Suppliant\'s Ring', () => {
 describe('DF1e · the Defender\'s three signatures', () => {
     const withGuard = (guard: number, conviction: number): CombatEncounterState => ({ ...sacFight(100, conviction), guard });
 
-    it('Thorn Mantle gives THORNS equal to your GUARD, and is refused with no GUARD', () => {
+    it('Lee Shore gives THORNS equal to your GUARD, and is refused with no GUARD', () => {
         const sig = getSignatureSkill(D_SIGNET)!;
         expect(signatureCastBlock(withGuard(0, 5), sig)).toBe('No GUARD to turn into THORNS');
         const refused = playSignatureSkill(withGuard(0, 5), D_SIGNET);
@@ -412,7 +412,7 @@ describe('DF1e · the Defender\'s three signatures', () => {
         expect(cast.events).toContainEqual(expect.objectContaining({ kind: 'spikes-changed', spike: 'thorns', from: 0, to: 7 }));
     });
 
-    it('Mirror Ward adds REFLECT 50% for 2 turns, and a second cast adds and refreshes', () => {
+    it('Borrowed Light adds REFLECT 50% for 2 turns, and a second cast adds and refreshes', () => {
         const first = playSignatureSkill(withGuard(0, 6), D_BROOCH);
         expect(first.state.conviction).toBe(3);
         expect(first.state.program!.spikes).toMatchObject({ reflect: 50, reflectTurns: 2 });
@@ -421,7 +421,7 @@ describe('DF1e · the Defender\'s three signatures', () => {
         expect(playSignatureSkill(withGuard(0, 2), D_BROOCH).state.program?.spikes?.reflect ?? 0).toBe(0);
     });
 
-    it('Hold the Line keeps your GUARD through this round\'s foe turn, and is refused when already held', () => {
+    it('Stand the Tide keeps your GUARD through this round\'s foe turn, and is refused when already held', () => {
         const sig = getSignatureSkill(D_BELT)!;
         const start = withGuard(4, 8);
         expect(programHoldsGuard(start)).toBe(false);

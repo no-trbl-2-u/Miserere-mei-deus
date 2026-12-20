@@ -8,7 +8,7 @@
  * a position is free. This test presses the real chip on the real bw-w2
  * fight's store (stripped of relics), mounts the panel the way the route
  * does, and finds the rune; with Conviction at the cost a press casts it.
- * Since LR1d the Signet's signature is Open Vein, at its own cost of ◆4.
+ * Since LR1d the Signet's signature is Settle Up, at its own cost of ◆4.
  */
 
 import React from 'react';
@@ -54,7 +54,7 @@ function pressSignetChip() {
 }
 
 describe('the Bleeding Signet from the dev chip reaches the board (SG1 A4)', () => {
-    it('the chip wears the Signet, and the panel draws Open Vein at ◆4', () => {
+    it('the chip wears the Signet, and the panel draws Settle Up at ◆4', () => {
         const { store, actions } = pressSignetChip();
         expect(store.getState().player.equipment.relics.flatMap((a) => (a ? [a.id] : []))).toEqual([SIGNET]);
 
