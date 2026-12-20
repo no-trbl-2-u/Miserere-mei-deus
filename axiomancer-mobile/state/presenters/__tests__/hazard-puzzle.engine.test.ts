@@ -44,9 +44,9 @@ const HARD = getHazardPuzzleLayout('demo-undercroft-hard');
 describe('the demo list', () => {
     it('lists the three demos with their risk band', () => {
         expect(selectHazardPuzzleListVM().map((i) => [i.id, i.title, i.bandChip])).toEqual([
-            ['demo-cliff-easy', 'CRACKED CLIFF PATH', 'EASY ON THE RISK ROUTE'],
-            ['demo-ashfall-medium', 'ASHFALL CROSSING', 'MEDIUM ON THE RISK ROUTE'],
-            ['demo-undercroft-hard', 'FLOODED UNDERCROFT', 'HARD ON THE RISK ROUTE'],
+            ['demo-cliff-easy', 'THE FAILING LEDGE', 'EASY ON THE RISK ROUTE'],
+            ['demo-ashfall-medium', 'THE ASHFALL', 'MEDIUM ON THE RISK ROUTE'],
+            ['demo-undercroft-hard', 'THE RISING WATER', 'HARD ON THE RISK ROUTE'],
         ]);
     });
 });
@@ -67,11 +67,11 @@ describe('the candidate list, grouped by intended band (HP4d A8)', () => {
         expect(groups.map((g) => g.emptyLine)).toEqual([null, null, null]);
         expect(groups.map((g) => g.items.map((i) => [i.id, i.label, i.detail, i.testID]))).toEqual([
             [
-                ['cand-easy-a', 'one trap, two decoys', 'CRACKED CLIFF PATH · SAFE ROUTE', 'hazard-puzzle-candidate-cand-easy-a'],
-                ['cand-easy-b', 'spend the gold first', 'FLOODED UNDERCROFT · RISK ROUTE', 'hazard-puzzle-candidate-cand-easy-b'],
+                ['cand-easy-a', 'one trap, two decoys', 'THE FAILING LEDGE · SAFE ROUTE', 'hazard-puzzle-candidate-cand-easy-a'],
+                ['cand-easy-b', 'spend the gold first', 'THE RISING WATER · RISK ROUTE', 'hazard-puzzle-candidate-cand-easy-b'],
             ],
-            [['cand-medium-a', 'draw before you power', 'ASHFALL CROSSING · RISK ROUTE', 'hazard-puzzle-candidate-cand-medium-a']],
-            [['cand-hard-a', 'the long way round', 'CRACKED CLIFF PATH · SAFE ROUTE', 'hazard-puzzle-candidate-cand-hard-a']],
+            [['cand-medium-a', 'draw before you power', 'THE ASHFALL · RISK ROUTE', 'hazard-puzzle-candidate-cand-medium-a']],
+            [['cand-hard-a', 'the long way round', 'THE FAILING LEDGE · SAFE ROUTE', 'hazard-puzzle-candidate-cand-hard-a']],
         ]);
     });
 
@@ -105,7 +105,7 @@ describe('the route pick on the live RouteSelect (A19)', () => {
         const vm = selectHazardPuzzleRouteSelectVM(HARD, []);
         expect(vm.phase).toBe('route-select');
         expect(vm.totalRounds).toBe(1);
-        expect(vm.title).toBe('FLOODED UNDERCROFT');
+        expect(vm.title).toBe('THE RISING WATER');
         expect(vm.routeChoices.map((r) => [r.key, r.name, r.badge, r.dual])).toEqual([
             ['safe', 'THE LONG GALLERY', 'MEDIUM · 75 S', false],
             ['risk', 'THE DROWNED DOOR', 'HARD · 60 S', true],
@@ -169,7 +169,7 @@ describe('the board as the live hazard view model (A18, A21)', () => {
     it('shows one round: the hand, dice, goal meters and a CONFIRM resolve', () => {
         const vm = selectHazardPuzzleViewModel(HARD, createHazardPuzzleSession(HARD, 'risk'));
         expect(vm.phase).toBe('playing');
-        expect(vm.title).toBe('FLOODED UNDERCROFT');
+        expect(vm.title).toBe('THE RISING WATER');
         expect(vm.routeKey).toBe('risk');
         expect(vm.hand.map((c) => c.cardId)).toEqual(['footing', 'haul', 'scram']);
         expect(vm.dice.map((d) => d.kind)).toEqual(['purple', 'red', 'blue']);

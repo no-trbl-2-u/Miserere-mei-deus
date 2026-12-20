@@ -3,7 +3,8 @@
  */
 import { describe, expect, it } from '@jest/globals';
 
-import { buildRevealFrame, buildRevealVM } from './encounter-reveal.engine';
+import { BOSS_CARD_SUBTITLE, bossCardSubtitle } from '@/components/combat/encounter/reveal.copy';
+import { act1MapOfNode, buildRevealFrame, buildRevealVM } from './encounter-reveal.engine';
 import { BREAKWATER_ARRIVAL_LINES } from '@mechanics';
 
 describe('buildRevealVM', () => {
@@ -33,6 +34,21 @@ describe('buildRevealVM', () => {
         for (const id of ['mw-3', undefined]) {
             expect(buildRevealVM(id, foe)).toMatchObject({ tier: 'fight', chip: null, bossCard: null, level: 3, vitae: 42 });
         }
+    });
+});
+
+describe('the boss card names its chapter by map', () => {
+    it('reads each Act 1 map\'s chapter off its door node, and the Breakwater off any other', () => {
+        expect(act1MapOfNode('bw-k2')).toBe('breakwater');
+        expect(act1MapOfNode('cw-17')).toBe('charcoal-wood');
+        expect(act1MapOfNode('bc-15')).toBe('beacon-crags');
+        expect(act1MapOfNode('ld-16')).toBe('lantern-deep');
+        expect(act1MapOfNode('mw-3')).toBeUndefined();
+        expect(bossCardSubtitle('breakwater')).toBe('Chapter 1 boss');
+        expect(bossCardSubtitle('charcoal-wood')).toBe('Chapter 2 boss');
+        expect(bossCardSubtitle('beacon-crags')).toBe('Chapter 3 boss');
+        expect(bossCardSubtitle('lantern-deep')).toBe('Chapter 4 boss');
+        expect(bossCardSubtitle(undefined)).toBe(BOSS_CARD_SUBTITLE);
     });
 });
 

@@ -38,14 +38,14 @@ describe('the hazard stakes card', () => {
         expect(vm.subtitle).toBe(layout.title);
     });
 
-    it('the three-round board at bw-h4 wears the place too, with CRACKED CLIFF PATH under it', () => {
+    it('the three-round board at bw-h4 wears the place too, with THE FAILING LEDGE under it', () => {
         const state = stateAt('bw-h4') as { hazard: { session: unknown }; world: unknown };
         const session = createHazardSession(7, hazardStarterBag(), 'cracked-cliff');
         const vm = selectHazardViewModel({ hazard: { session }, world: state.world } as never);
         expect(vm.title).toBe(selectHazardStakes(stateAt('bw-h4'))!.place);
         expect(vm.title).toBe('The wreck');
-        expect(vm.subtitle).toBe('CRACKED CLIFF PATH');
-        expect(selectHazardViewModel({ hazard: { session } } as never).title).toBe('CRACKED CLIFF PATH');
+        expect(vm.subtitle).toBe('THE FAILING LEDGE');
+        expect(selectHazardViewModel({ hazard: { session } } as never).title).toBe('THE FAILING LEDGE');
     });
 
     it('with no node place the board keeps the puzzle title and no subtitle', () => {

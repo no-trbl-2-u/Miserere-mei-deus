@@ -1,5 +1,5 @@
 /**
- * Loot-cache-choice screen copy. Neutral register on purpose, same doctrine as `rest.copy.ts`.
+ * Loot-cache-choice screen copy. The title says what the choice costs; the rest is plain, same doctrine as `rest.copy.ts`.
  *
  * The choice screen says what you DO, never what you get: no
  * eyebrow, no "node is spent" line, no reward words. Each choice's own line
@@ -9,7 +9,7 @@
 
 import type { LootCacheChoiceOfferId } from '@mechanics';
 
-export const CACHE_CHOICE_TITLE = 'TWO WAYS TO LEAVE IT';
+export const CACHE_CHOICE_TITLE = 'TAKE ONE, LEAVE THE OTHER';
 
 export const CACHE_CHOICE_OFFER_LABEL: Record<LootCacheChoiceOfferId, string> = Object.freeze({
     card: 'TAKE A CARD',

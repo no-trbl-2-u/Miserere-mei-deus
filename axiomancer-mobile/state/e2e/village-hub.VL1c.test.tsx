@@ -114,7 +114,8 @@ describe('the village hub (168 A1)', () => {
         expect(screen.getByText('THE FISHING HAMLET')).toBeTruthy();
         expect(screen.getByTestId('village-purse').props.children).toBe('20 SHILLINGS · VITAE 20/100');
         expect(screen.getByTestId('village-host')).toBeTruthy();
-        expect(screen.getByTestId('village-host-line').props.children).toEqual(['“', HOST_LINE, '”']);
+        // Narration with any speech inside it: no quotation marks round it.
+        expect(screen.getByTestId('village-host-line').props.children).toBe(HOST_LINE);
         const counters = within(screen.getByTestId('village-counters'));
         for (const id of ['village-open-rest', 'village-open-shop', 'village-anvil']) {
             expect(counters.getByTestId(id)).toBeTruthy();

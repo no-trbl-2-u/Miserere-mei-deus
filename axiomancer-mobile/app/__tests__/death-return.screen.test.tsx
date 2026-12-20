@@ -48,14 +48,14 @@ beforeEach(() => {
 });
 
 describe('death-return presenter', () => {
-    it('is the placeholder copy, marked [content], and a CONTINUE', () => {
+    it('is the written copy, no placeholder left, and a CONTINUE', () => {
         const vm = selectDeathReturnVM();
         expect(vm.title).toBe(DEATH_RETURN_TITLE);
         expect(vm.body).toBe(DEATH_RETURN_BODY);
         expect(vm.title).toBe('YOU FELL');
         expect(vm.kept).toBe(DEATH_RETURN_KEPT);
-        expect(vm.kept).toContain('[content]');
-        expect(vm.body).toContain('[content]');
+        expect(vm.kept).not.toContain('[content]');
+        expect(vm.body).not.toContain('[content]');
         expect(vm.continueLabel).toBe(DEATH_RETURN_CONTINUE_LABEL);
     });
 });

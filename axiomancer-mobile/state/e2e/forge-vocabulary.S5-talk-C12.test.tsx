@@ -18,6 +18,7 @@ import { render } from '@testing-library/react-native';
 import React from 'react';
 
 import BlacksmithScreen from '@/app/blacksmith/index';
+import { BLACKSMITH_SMITH_LINE } from '@/state/presenters/blacksmith.copy';
 import { createAppActions } from '@/state/actions';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { createAppStore, type AppStore } from '@/state/store';
@@ -63,7 +64,8 @@ describe('the smith names the faces he is selling (S5-talk-C12)', () => {
 
         expect(r.queryByTestId('blacksmith-intro')).toBeNull();
         expect(r.queryByTestId('blacksmith-begin')).toBeNull();
-        expect(textOf(r.getByTestId('blacksmith-smith-line'))).toContain('[content]');
+        // The store stands on the windmill, a node with no smith of its own.
+        expect(textOf(r.getByTestId('blacksmith-smith-line'))).toContain(BLACKSMITH_SMITH_LINE);
         expect(r.getByTestId('blacksmith-forging')).toBeTruthy();
     });
 

@@ -28,7 +28,8 @@ export function useVillageCounter(): { vm: VillageVM; back: () => void } {
     const event = useGameState((s) => s.event);
     const player = useGameState((s) => s.player);
     const flags = useGameState((s) => s.flags);
-    const vm = useMemo(() => selectVillageVM({ event, player, flags }), [event, player, flags]);
+    const world = useGameState((s) => s.world);
+    const vm = useMemo(() => selectVillageVM({ event, player, flags, world }), [event, player, flags, world]);
     const router = useRouter();
 
     useEffect(() => {

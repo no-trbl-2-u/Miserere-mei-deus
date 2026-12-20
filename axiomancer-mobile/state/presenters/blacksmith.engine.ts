@@ -36,6 +36,7 @@ import type { AppStoreState } from '@/state/store';
 import {
     BLACKSMITH_CARD_UPGRADE_EFFECT,
     BLACKSMITH_SMITH_LINE,
+    blacksmithSmithLine,
     BLACKSMITH_CARD_UPGRADE_LABEL,
     blacksmithCardUpgradePriceLine,
     blacksmithUpgradedChip,
@@ -326,7 +327,9 @@ function cardUpgradeOffer(s: BlacksmithSession): BlacksmithOfferVM {
  *   the smith's line and the face-read key so
  *   no forge copy lives in the screen; every other field is unchanged.
  */
-export function selectBlacksmithVM(state: Pick<AppStoreState, 'blacksmith'>): BlacksmithVM {
+export function selectBlacksmithVM(
+    state: Pick<AppStoreState, 'blacksmith'> & { world?: { currentMap?: { currentNode?: string } } | null },
+): BlacksmithVM {
     const s = state.blacksmith?.session;
     if (!s) return EMPTY_VM;
 
@@ -391,7 +394,8 @@ export function selectBlacksmithVM(state: Pick<AppStoreState, 'blacksmith'>): Bl
     return {
         active: true,
         phase: s.phase,
-        smithLine: BLACKSMITH_SMITH_LINE,
+        // The forge's own smith, by the node the player stands on.
+        smithLine: blacksmithSmithLine(state.world?.currentMap?.currentNode),
         faceKey: FACE_KEY,
         budget,
         spent: s.spent,

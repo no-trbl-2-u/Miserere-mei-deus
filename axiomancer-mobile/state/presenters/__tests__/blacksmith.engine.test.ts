@@ -22,6 +22,7 @@ import {
 } from '@mechanics';
 
 import { selectBlacksmithVM, selectHasActiveBlacksmith } from '@/state/presenters/blacksmith.engine';
+import { BLACKSMITH_SMITH_LINE, BLACKSMITH_SMITH_LINES } from '@/state/presenters/blacksmith.copy';
 
 /** A local fixture: the shipped variant list is empty (EQ4a); the swap path is still generic. */
 const FIXTURE_VARIANT = {
@@ -101,11 +102,27 @@ describe('forge offer VM (enabled / disabled + reason)', () => {
         expect(wild.temper.reason).toMatch(/cap/i);
     });
 
+    it('each Act 1 village has its own smith, read off the node the player stands on', () => {
+        for (const nodeId of ['bw-t4', 'bw-m5', 'cw-18', 'bc-12', 'ld-14']) {
+            const at = (currentNode: string) => selectBlacksmithVM({
+                blacksmith: { session: forging(100) },
+                world: { currentMap: { currentNode } },
+            });
+            expect(at(nodeId).smithLine).toBe(BLACKSMITH_SMITH_LINES[nodeId]);
+            expect(at(nodeId).smithLine).not.toContain('[content]');
+        }
+        expect(BLACKSMITH_SMITH_LINES['bw-t4']).toMatch(/^Osric Kell says, /);
+        expect(selectBlacksmithVM({
+            blacksmith: { session: forging(100) },
+            world: { currentMap: { currentNode: 'mw-3' } },
+        }).smithLine).toBe(BLACKSMITH_SMITH_LINE);
+    });
+
     it('the shipped anvil offers no swap, and the smith line and face key say what they should', () => {
         expect(BLACKSMITH_WITNESS_VARIANTS).toEqual([]);
         const vm = selectBlacksmithVM({ blacksmith: { session: forging(100, BLACKSMITH_WITNESS_VARIANTS as never) } });
         expect(vm.swaps).toHaveLength(0);
-        expect(vm.smithLine).toContain('[content]');
+        expect(vm.smithLine).toBe(BLACKSMITH_SMITH_LINE);
         expect(vm.faceKey).toBe(
             "MANA pays for a card in its colour. BOON pays for a card and fires your weapon's special. MISS pays nothing.",
         );
