@@ -35,7 +35,7 @@ import { MapDefinition } from '../../types';
 const beaconCrags: MapDefinition = {
     name: 'beacon-crags',
     continent: 'northern-continent',
-    description: '[content] The Beacon Crags.',
+    description: 'The beacon burns for no one in the valley. Its glass is turned down into the mountain, to tell what lies under it that someone is on the stair with fire.',
     startingNode: {
         id: 'bc-1',
         location: [0, 0],
