@@ -123,6 +123,32 @@ export function dropClosedNeeds(spec, closed) {
     .join('\n')
 }
 
+/**
+ * A roadmap with `closed` chunks' Held lines out. The kit's settle tidies only the Asap lane and the
+ * table, so a Held line for a chunk a close just settled stays behind and plan-check refuses the
+ * settle ("the Held lane names 177.3, which no spec lists"). A Held line headed by closed chunks
+ * alone goes whole, with the lines it wraps onto; one that heads other chunks too is left.
+ *
+ * @param {string} readme  @param {Set<string>} closed chunk ids.
+ * @returns {string}
+ */
+export function dropClosedHeld(readme, closed) {
+  const lines = readme.split('\n')
+  const out = []
+  let held = false
+  for (let i = 0; i < lines.length; i++) {
+    if (/^\*\*Held\*\*/.test(lines[i])) held = true
+    else if (/^(## |\*\*[^*]+\*\*)/.test(lines[i])) held = false
+    const head = held ? /^- \*\*([^*]+)\*\*(?: · | |$)/.exec(lines[i]) : null
+    if (head && head[1].split(/,\s*|\s+and\s+/).every((x) => closed.has(x))) {
+      while (i + 1 < lines.length && /^ {2}\S/.test(lines[i + 1])) i++
+      continue
+    }
+    out.push(lines[i])
+  }
+  return out.join('\n')
+}
+
 /** The plan lints the settle is held to, run in-process on `root`'s plan: failure messages. */
 export function planLints(root) {
   const failures = []
@@ -208,6 +234,15 @@ export function settleOnce(wt, { lint = planLints, log = console.log } = {}) {
     if (tidied !== spec) {
       fs.writeFileSync(file, tidied)
       git(['add', '--', `plan/${name}`], wt)
+    }
+  }
+  const readmeFile = path.join(wt, 'plan', 'README.md')
+  if (fs.existsSync(readmeFile)) {
+    const readme = fs.readFileSync(readmeFile, 'utf8').replace(/\r\n/g, '\n')
+    const tidied = dropClosedHeld(readme, closed)
+    if (tidied !== readme) {
+      fs.writeFileSync(readmeFile, tidied)
+      git(['add', '--', 'plan/README.md'], wt)
     }
   }
   const was = new Set(before)

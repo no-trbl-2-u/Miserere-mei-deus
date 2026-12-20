@@ -18,7 +18,7 @@ import { fileURLToPath } from 'node:url'
 import * as policy from './pr-policy.mjs'
 import { AUTO_MARKER, HOLD_LABELS, PIPELINE_PATHS, PLAN_LABELS, TREE_LINTS, TRUSTED_AUTHORS, treeCheckSafe, auditComment, countAutoMerges, lintTree, mergeWanted, reviewStartedAt, treeUpdateComment, treeUpdated, treeVerdict, verdictFor, verifyGateGreen } from './pr-merge.mjs'
 import { headMarker, reviewWanted } from './pr-review.mjs'
-import { dropClosedNeeds, reportSettle, settleFailure, settleMain, settleMessage, shapeArchive } from './pr-settle.mjs'
+import { dropClosedHeld, dropClosedNeeds, reportSettle, settleFailure, settleMain, settleMessage, shapeArchive } from './pr-settle.mjs'
 import { loadConfig } from './plan/config.mjs'
 import { lintFootguns } from './plan/footguns.mjs'
 import { parsePending, pendingFiles } from './plan/pending.mjs'
@@ -526,6 +526,43 @@ test('dropClosedNeeds: a closed id leaves a needs list that an alias follows, an
   assert.equal(dropClosedNeeds(line('146.2'), closed), line('146.2'))
   const prose = '- **A1** It · needs 146.1 · says so'
   assert.equal(dropClosedNeeds(prose, closed), prose)
+})
+
+test('dropClosedHeld: a Held line headed by closed chunks goes whole, and nothing else moves', () => {
+  const readme = [
+    '**Asap** (built first):',
+    '',
+    '- **177.3** · an Asap line stays: the kit tidies that lane',
+    '',
+    '**Held** (waits on a person):',
+    '',
+    '- **177.3** · attended: T reviews the drafts · since: 2026-12-16 · until: T\'s word · max_age: 30d',
+    '- **177.28** · attended: T rules on the drafts',
+    '  wrapped onto a second line',
+    '- **196.3** · attended: T rules on the rules drafts',
+    '',
+    '## Specs',
+    '',
+    '- **177.3** · a line after the lanes stays',
+  ].join('\n')
+  const out = dropClosedHeld(readme, new Set(['177.3', '177.28']))
+  assert.equal(
+    out,
+    [
+      '**Asap** (built first):',
+      '',
+      '- **177.3** · an Asap line stays: the kit tidies that lane',
+      '',
+      '**Held** (waits on a person):',
+      '',
+      '- **196.3** · attended: T rules on the rules drafts',
+      '',
+      '## Specs',
+      '',
+      '- **177.3** · a line after the lanes stays',
+    ].join('\n'),
+  )
+  assert.equal(dropClosedHeld(readme, new Set(['99.1'])), readme)
 })
 
 test('no pending file names a bare dash as a footgun: settle reads it as a slug and skips the file', () => {
