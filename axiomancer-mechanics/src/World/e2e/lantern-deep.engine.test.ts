@@ -183,7 +183,7 @@ describe('the Lantern Deep is written: no placeholder left (316.5, A5)', () => {
         expect(stair.lines.length).toBeLessThanOrEqual(6);
         expect(stair.lines.join(' ')).toContain('I was paid to let the Lamp down');
         expect(stair.lines.join(' ')).toContain('I forgive nothing');
-        expect(stair.lines.at(-1)).toMatch(/^So I ask it of you\. Give them to me/);
+        expect(stair.lines[stair.lines.length - 1]).toMatch(/^So I ask it of you\. Give them to me/);
     });
 });
 
