@@ -15,6 +15,12 @@
 > Pass narrative through the eleventh pass (2026-09-24) and resolved rows
 > moved verbatim to `archive-pre-revamp:plan/archive/AUDIT_2026.md` (TRIM THE FAT T4, 2026-09-25).
 
+### [user-issue #2081] [HIGH] pr-resolve red 3 runs: settle of 14 pending files fails plan-check (Held lane names closed chunk 177.3)
+- category: external-issue
+- impact: 8
+- ease: 5
+- next: /iterate picks up; reference #2081 in commit body. pr-settle's tidy drops lane entries it recognises (213.3) but left the Held line `177.3 · attended: T reviews ...` (plan/README.md, `since:`/`max_age:` form), so plan-check fails "the Held lane names 177.3, which no spec lists"; also plan/pending/196.4.md is held back (no `absorb:` key, would leave spec 196 chunkless). Every push to main re-fails, pending files pile up. Fix settle's lane tidy for Held lines, add a pr-settle test, add `absorb:` to 196.4.
+
 # Site audit — 2026-10-25
 
 ## Top 5 findings (scored)
