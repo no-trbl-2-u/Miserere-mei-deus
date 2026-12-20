@@ -202,3 +202,75 @@ quotes its new line here and flips its status in the same pull request.
 - **Fix:** a blurb of at most 18 words for the still cove and the cold glow in the weed, from the beat sheet's cave face row. Chunk 316.2.
 - **New:** `Still water under the cliff, and a cold glow in the weed that is nobody's light.`
 - **Status:** fixed
+
+### SC-18 · The Saint's story beat says he could have been spared
+
+- **Where:** `axiomancer-mechanics/src/Story/story-beats.ts` (the sea keep's beat)
+- **Old:**
+  - `He was done now, by mercy or by the blade, and the town did not ask which.`
+- **Contradicts:** the mercy check, which normals and elites ask and "a boss never does" (`docs/game-model.md`); the Saint Beneath is the Breakwater's boss, so the blade is the only way he is done.
+- **Fix:** the beat's last sentence keeps the town's silence and drops the mercy. Chunk 316.10.
+- **New:** `He was done now, and the town did not ask how.`
+- **Status:** fixed
+
+### SC-19 · The Death Beholder's page tells one lord who bought his piece
+
+- **Where:** `axiomancer-mechanics/src/Enemy/enemy.library.ts` (`journal-death-beholder`)
+- **Old:**
+  - `He was a man with a small country and the means to keep it, and when the pieces of `
+- **Contradicts:** the overview's three later lords, all fought as the Death Beholder: the Collier "buried his piece in the oldest kiln", the Beaconward "carries his piece on him", and the Creditor's "own piece is a pledge he took". None of them paid for his piece, and one page cannot tell one man when it is read after three doors.
+- **Fix:** the page tells all three, each by how he came to hold his piece, and keeps the looking that took them. Chunk 316.10.
+- **New:** `Past the river three men held pieces of the Lamp, one buried in a kiln, one carried up a stair, one taken in pledge.` (the page's first sentence; the rest keeps the old page, made plural, and ends on the penitent coming through each door in turn)
+- **Status:** fixed
+
+### SC-20 · The Forge's host line is the smith's
+
+- **Where:** `axiomancer-mechanics/src/World/MapEvents/content.ts` (`LD_FORGE_LINE`, `ld-14`)
+- **Old:**
+  - `Ivo Bask says, Four hundred and nine, and looks at your dice.`
+- **Contradicts:** the cast sheet, "Temperance Vosk · Keeps the forge village for the Creditor. Formal. Says what you owe and that it is not her doing." A village's description is its host's line on the hub, under the host's portrait; Ivo Bask is the smith, and he speaks on the Anvil screen already (`blacksmith.copy.ts`, `Two thousand and six`), so the hub had the smith speak twice and the host never.
+- **Fix:** the host line keeps the forge's debt stamp and gives the last word to Temperance Vosk, at most 45 words. Chunk 316.10.
+- **New:** `The forge casts cradles for the Creditor's lamps and stamps each with its debt while still red. The apprentices are stamped too, on the hand. Temperance Vosk says, You owe the Creditor for the stair and the bed. It is not my doing.`
+- **Status:** fixed
+
+### SC-21 · The Breakwater's host lines are smith lines
+
+- **Where:** `axiomancer-mechanics/src/World/MapEvents/content.ts` (`breakwaterVillagePool`, `bw-t4` and `bw-m5`)
+- **Old:**
+  - `BREAKWATER_SMITH_LINES[nodeId] ?? ANVIL_LINE`
+- **Contradicts:** the village hub, which shows the village's description as the host's line under the host's portrait (`village.engine.ts`, `hostLine`), while the smith speaks on the Anvil screen (`blacksmith.copy.ts`: Osric Kell at `bw-t4`, the manor's smith at `bw-m5`). The hub had Osric Kell speak for the harbour's host and then again at his forge; S-10 gives the town's host no forge.
+- **Fix:** a host line of its own for each village, the town's lit lane and the manor's open gate, true to S-10 and S-21; the smith lines stay on the Anvil screen. `ANVIL_LINE`, read by no village since the later maps took their own lines, is removed. This replaces SC-07's New. Chunk 316.10.
+- **New:** `The harbour town keeps one lane lit for strangers, with the inn, the shop and the forge on it, and shutters on the rest. Behind the shutters the town counts your coin through the gap and lays wagers on the sum.` (`bw-t4`); `The manor was built before the lamp was sold, when a wall was only for the wind. Its gate stands open still, and every candle in its windows is marked down the side.` (`bw-m5`)
+- **Status:** fixed
+
+### SC-22 · The gorge bridge has the river bridge's count
+
+- **Where:** `axiomancer-mechanics/src/World/MapEvents/content.ts` (`bc-9` hazard)
+- **Old:**
+  - `I count them for you as you go, two hundred and twelve, and the hundred and ninth is gone.`
+- **Contradicts:** the river bridge, "two hundred and twelve paces from the chain to the far bank" (`cw-1`). The Keeper counts everything once and exactly; the same number for a second bridge reads as his slip, not his count.
+- **Fix:** another count for the gorge bridge's planks; the missing hundred and ninth stays. Chunk 316.10.
+- **New:** `I count them for you as you go, a hundred and sixty, and the hundred and ninth is gone.`
+- **Status:** fixed
+
+### SC-23 · The Toll-Keeper seizes a causeway he never kept
+
+- **Where:** `axiomancer-mechanics/src/Enemy/enemy.library.ts` (`enemy-toll-keeper`, the third phase's DANGER)
+- **Old:**
+  - `name: 'Seize the Causeway', kind: 'danger',`
+- **Contradicts:** his own description and page, which keep the toll on the high pass (`bw-p3`, the toll hut on the foothill path); the causeway is the keep's road, held by the Wreckmaster and the Tide-Gate.
+- **Fix:** the move's name only; its rule, its numbers and its text are unchanged. Chunk 316.10.
+- **New:** `Seize the Pass`
+- **Status:** fixed
+
+### SC-24 · Six relics say their signature in older words
+
+- **Where:** `axiomancer-mechanics/src/Items/relic.library.ts`
+- **Old:**
+  - `'+5 Mind while worn. Gain REFLECT 50%.'`
+  - `'+5 Body and +20 max VITAE while worn. Your next SACRIFICE heals you instead of costing VITAE; it still counts as a SACRIFICE.'`
+  - `"+5 Mind while worn. HEAL 5, then trigger the foe's LEECH."`
+- **Contradicts:** the signatures as 316.8 wrote them (`combat.signature.ts`): Borrowed Light lasts 2 turns and adds to any REFLECT; Debt Forgiven heals by the VITAE it would have cost; Settle Up says what triggering LEECH does. The relic's line told the player a shorter rule than the skill plays, and named no skill.
+- **Fix:** every relic that grants a signature reads `<stats> Grants <signature>: <the signature's rule>`, in the signature's own words; no number, cost or rule changes. Chunk 316.10.
+- **New:** `+5 Mind while worn. Grants Borrowed Light: gain REFLECT 50% for 2 turns. It adds to any REFLECT you have.` (and the same pattern on the other ten signature relics)
+- **Status:** fixed

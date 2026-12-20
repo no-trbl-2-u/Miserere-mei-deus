@@ -96,7 +96,7 @@ export const STORY_BEATS: readonly StoryBeat[] = [
     {
         id: 'bw-saint', act: 1, chapter: 1, order: 7,
         title: 'The Saint Beneath',
-        body: 'The lord of the sea keep bought the harbour lamp and sat down beside it to see what a man looked like who cast no shadow. He did not get up. The light took the edges from him year by year, and the town fed him its drowned through the sea door, and called him a saint because the ships still came. He was done now, by mercy or by the blade, and the town did not ask which.',
+        body: 'The lord of the sea keep bought the harbour lamp and sat down beside it to see what a man looked like who cast no shadow. He did not get up. The light took the edges from him year by year, and the town fed him its drowned through the sea door, and called him a saint because the ships still came. He was done now, and the town did not ask how.',
         trigger: { kind: 'boss', enemy: 'saint-beneath' },
     },
     {

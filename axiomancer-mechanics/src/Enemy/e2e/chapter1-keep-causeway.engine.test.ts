@@ -84,11 +84,11 @@ const shapeOf = (foe: Enemy) => (foe.phases ?? []).map(p => ({
 const vulnerableOn = (e: Enemy): number => e.effects.find(ae => ae.effectId === 'debuff_vulnerable')?.intensity ?? 0;
 
 describe('A18 — the Toll-Keeper plays exactly the Appendix', () => {
-    it('three phases: Compound Interest at 60%, Seize the Causeway at 30%', () => {
+    it('three phases: Compound Interest at 60%, Seize the Pass at 30%', () => {
         expect(shapeOf(TollKeeper)).toEqual([
             { danger: undefined, moves: ['attack Levy', 'defend Strongbox', 'status Writ'] },
             { danger: 'danger Compound Interest', moves: ['attack Levy', 'attack Distrain'] },
-            { danger: 'danger Seize the Causeway', moves: ['attack Levy', 'attack Distrain'] },
+            { danger: 'danger Seize the Pass', moves: ['attack Levy', 'attack Distrain'] },
         ]);
     });
 
@@ -150,8 +150,8 @@ describe('TOLL: rises 1 each foe turn', () => {
         expect(fired.events).toContainEqual({ kind: 'enemy-rider', rider: 'distrain', amount: 1 });
     });
 
-    it('Seize the Causeway: TOLL doubles, then 2 damage per TOLL, then the turn end adds 1', () => {
-        const s = withRiders(at(keeper, 'Seize the Causeway', 2), { tollOwed: 3 });
+    it('Seize the Pass: TOLL doubles, then 2 damage per TOLL, then the turn end adds 1', () => {
+        const s = withRiders(at(keeper, 'Seize the Pass', 2), { tollOwed: 3 });
         const hurt = { ...s, enemy: { ...s.enemy, health: Math.floor(s.enemy.maxHealth * 0.25) } };
         expect(threatHits(hurt)).toEqual([6 * s8(2)]);
         const fired = foeTurn(hurt);

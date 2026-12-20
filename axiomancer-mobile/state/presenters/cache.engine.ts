@@ -11,7 +11,7 @@
  * that side — and nothing about the reward: no card face, no
  * goods chips, no generic "straight into the deck" blurb. The line is the
  * cache node's own data; a cache T has not written yet carries the
- * `[content]` placeholder. The rewards are unchanged and still paid, and the
+ * cache placeholder (`CACHE_ACTION_PLACEHOLDER`). The rewards are unchanged and still paid, and the
  * outcome ledger after the pick still names them.
  */
 
@@ -32,7 +32,7 @@ import { equipmentEffectLine } from './equipment-effect-line';
 export interface CacheChoiceOfferVM {
     id: LootCacheChoiceOfferId;
     label: string;
-    /** What you do to earn this side, from the node's data; `[content]` when unwritten. */
+    /** What you do to earn this side, from the node's data; the cache placeholder when unwritten. */
     action: string;
 }
 

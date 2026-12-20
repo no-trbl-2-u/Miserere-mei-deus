@@ -10,14 +10,15 @@
 import { selectStorySoFar } from '@mechanics';
 import type { GameState, StoryBeat } from '@mechanics';
 import { freezeViewModel } from './freeze';
+import { STORY_PAGE_EMPTY_LINE, STORY_ROW_EMPTY_LINE } from './narration.copy';
+
+export { STORY_PAGE_EMPTY_LINE, STORY_ROW_EMPTY_LINE };
 
 /** The slice of the game state the Story page reads. */
 export type StoryInput = Pick<GameState, 'codex'>;
 
 export const STORY_TITLE = 'STORY';
 export const STORY_BACK_LABEL = 'BACK';
-export const STORY_ROW_EMPTY_LINE = 'Nothing told yet.';
-export const STORY_PAGE_EMPTY_LINE = 'Nothing is told yet. The telling starts at the sea, and it keeps the count of every step you take from there.';
 export const STORY_ROW_HINT = 'Open the story so far';
 export const STORY_UNREAD_LABEL = 'NEW';
 

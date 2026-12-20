@@ -15,6 +15,7 @@ import {
 } from '@mechanics';
 import { dieCanPowerCard, hazardProjectedProgress } from '@mechanics';
 import type { AppStoreState } from '@/state/store';
+import { HAZARD_OUTCOME_LINES } from './narration.copy';
 import {
     type HazardCardDef,
     type HazardColor,
@@ -475,19 +476,19 @@ const OUTCOME_COPY: Record<HazardOutcomeTier, { word: string; sub: string; line:
     perfect: {
         word: 'PERFECT',
         sub: 'EVERY ROUND HELD',
-        line: 'Nothing here took anything from you. I mark it, because it is rare.',
+        line: HAZARD_OUTCOME_LINES.perfect,
         cta: '✠ CLAIM YOUR DUE ›',
     },
     complete: {
         word: 'COMPLETE',
         sub: 'ACROSS, AND BLOODIED',
-        line: 'You come through and leave some of your blood on the way. The ground keeps it.',
+        line: HAZARD_OUTCOME_LINES.complete,
         cta: '✠ CLAIM YOUR DUE ›',
     },
     failure: {
         word: 'FAILURE',
         sub: 'THE GROUND TOOK ITS SHARE',
-        line: 'You go down, and the ground keeps what it caught. It has kept others, and it was not hungry for you in particular.',
+        line: HAZARD_OUTCOME_LINES.failure,
         cta: '✠ FACE THE COST ›',
     },
 };

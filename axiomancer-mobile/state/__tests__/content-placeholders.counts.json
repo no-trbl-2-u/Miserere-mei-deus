@@ -1,8 +1,0 @@
-{
-  "axiomancer-mechanics/src/World/LootCacheChoice/lootcachechoice.engine.ts": 1,
-  "axiomancer-mechanics/src/World/MapEvents/arrival-lines.ts": 1,
-  "axiomancer-mechanics/src/World/MapEvents/types.ts": 3,
-  "axiomancer-mobile/state/actions.ts": 1,
-  "axiomancer-mobile/state/cache/store-actions.ts": 1,
-  "axiomancer-mobile/state/presenters/cache.engine.ts": 2
-}

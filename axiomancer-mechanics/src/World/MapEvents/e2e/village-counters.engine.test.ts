@@ -126,12 +126,14 @@ describe('the regional Anvils — one per later Act 1 map, two on the Breakwater
         expect(BREAKWATER_ANVIL_NODES).toEqual(['bw-t4', 'bw-m5']);
     });
 
-    it('gives each Breakwater village a smith line of its own, not the shared one', () => {
+    it('gives each Breakwater village a host line of its own, never the smith\'s', () => {
         const line = (id: string) => (breakwaterVillagePool(id, 'x').entries[0]!.payload as { description: string }).description;
-        expect(line('bw-t4')).toMatch(/^Osric Kell keeps a cold forge/);
-        expect(line('bw-m5')).toMatch(/^Behind the manor wall/);
-        expect(line('bw-t4')).not.toContain('lean-to');
-        expect(line('bw-m5')).not.toContain('lean-to');
+        expect(line('bw-t4')).toMatch(/^The harbour town keeps one lane lit for strangers/);
+        expect(line('bw-m5')).toMatch(/^The manor was built before the lamp was sold, when a wall was only for the wind\./);
+        for (const id of ['bw-t4', 'bw-m5']) {
+            expect(line(id)).not.toContain('lean-to');
+            expect(line(id)).not.toMatch(/smith|Osric Kell/);
+        }
     });
 
     it('refuses a Breakwater village the lookup does not name', () => {

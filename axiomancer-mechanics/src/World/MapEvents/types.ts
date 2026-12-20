@@ -166,7 +166,7 @@ export interface LootCacheActionLines {
     item: string;
 }
 
-/** The only legal stand-in for an unwritten cache action line (the `[content]` rule). */
+/** The only legal stand-in for an unwritten line: the placeholder mark, defined here once. */
 export const CACHE_ACTION_PLACEHOLDER = '[content]';
 
 /** Both action lines unwritten. Lives here, not in `content.ts`, so importing it registers no pools. */
@@ -253,7 +253,7 @@ export interface LabyrinthDoorPayload {
  * accepted (QL1b); resolving one touches no state.
  */
 export interface QuestGiver {
-    /** Who gives the quest (authored `[content]`, never saved). */
+    /** Who gives the quest (authored, never saved). */
     name: string;
     /** A portrait slug the app resolves to art (a stand-in until T picks). */
     portrait: string;
