@@ -33,3 +33,11 @@ describe('the Charcoal Wood and Beacon Crags node blurbs are written', () => {
         });
     }
 });
+
+describe('the Charcoal Wood blurbs, word for word', () => {
+    it('reads the river bridge and the wayside cross as written', () => {
+        const wood = getMapLayout('charcoal-wood')!;
+        expect(wood.nodes.find((n) => n.id === 'cw-1')!.description).toBe('Two hundred and twelve paces from the chain into the smoke.');
+        expect(wood.nodes.find((n) => n.id === 'cw-17')!.description).toBe('The oldest kiln, under the cross. What he buried in its ash is yours to carry out.');
+    });
+});
