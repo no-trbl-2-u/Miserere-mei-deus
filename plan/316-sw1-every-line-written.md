@@ -89,7 +89,7 @@ Each chunk writes one pending close per chunk it closes. 177's A9 (no unapproved
 - **A7** Every foe in the library has a description, a journal entry, a mercy entry where it can be spared, and its aftermath lines (`finalBlowLines` and `causeLines`, `mercyLines` where it offers spare or finish). No foe's lore names a creature other than itself.
 - **A8** The six Blood Price and Defender signatures have final names and descriptions that state exactly what they do.
 - **A9** The story page and the journal's STORY row tell Chapters 2 to 4 as the overview's new beats rule. The continent blurbs agree with the story.
-- **A10** A root test (`scripts/no-content-placeholders.test.mjs`, in root `npm test`) fails on any `[content]` or `[NPC Content Needed]` in shipping source, outside tests, fixtures, and the placeholder mechanism's own definitions.
+- **A10** A new root test (`scripts/no-content-placeholders.test.mjs`, in root `npm test`) fails on any `[content]` or `[NPC Content Needed]` in shipping source, outside tests, fixtures, and the placeholder mechanism's own definitions.
 - **A11** A blind read of every line the player sees, against the overview, finds no contradiction left. Each one it found is fixed and listed in `plan/ballots/story-consistency.md`.
 - **A12** Every changed narrative file is in `scripts/check-prose.mjs`'s Narrator field table with its surface's cap, and `check-prose` passes.
 
