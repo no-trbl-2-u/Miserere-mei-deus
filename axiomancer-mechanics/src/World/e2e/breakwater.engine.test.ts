@@ -161,7 +161,7 @@ describe('the Breakwater\'s events (D29)', () => {
             .toMatchObject({ kind: 'loot-cache', currency: 12, description: COAST_LOOT_CACHES[3]!.description });
         expect(getNodeEventPool('coastal-continent', 'breakwater', 'bw-p3')!.entries[0]!.payload)
             .toMatchObject({ kind: 'loot-cache', currency: 6, description: COAST_LOOT_CACHES[4]!.description });
-        for (const c of COAST_LOOT_CACHES.slice(3)) expect(c.description).toMatch(/^\[content\] /);
+        for (const c of COAST_LOOT_CACHES) expect(c.description).not.toMatch(/\[content\]/);
     });
 
     it.each([

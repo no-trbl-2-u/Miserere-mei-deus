@@ -21,6 +21,7 @@ import {
 } from '../world.reducer';
 import { isBeforeScene, resolveMapEvent } from '../MapEvents/resolve-map-event';
 import { takeTravel } from '../MapEvents/travel';
+import { BREAKWATER_ARRIVAL_LINES } from '../MapEvents/arrival-lines';
 import { respawnElites } from '../elite-respawn';
 import { acceptQuestStep, resolveQuestNodeEvent, stepQuest, turnInQuestStep } from '../questline';
 import { carriedCount } from '../quest.engine';
@@ -321,7 +322,9 @@ describe('the gate lines and R-04 are pinned exactly (ledger plan/ballots/narrat
         const first = resolveMapEvent(staged, seededRng(1)).event;
         expect(first.kind).toBe('cutscene');
         if (first.kind !== 'cutscene') return;
-        expect(first.lines).toHaveLength(3);
+        // The scene's three panels, then the arrival card as the last.
+        expect(first.lines).toHaveLength(4);
+        expect(first.lines[3]).toBe(BREAKWATER_ARRIVAL_LINES['bw-k2']);
         expect(first.lines[1]).toBe(
             "The lord of the place lies beyond the lamp. Thirty years in that light have taken the edges from him, and he is grown long and pale and scaled, with an old man's face still set in the front of him, its eyes shut. About him on the floor lie the tithes of all those years, laid out in rows, and not one of them has been let to rot.",
         );
@@ -354,10 +357,10 @@ describe('A14: the bridge speaks by stage', () => {
         return arrived.event;
     }
 
-    it('waits on the placeholder while the master lives, and turns in on his line once he is beaten', () => {
+    it('waits on Tolliver Pease\'s line while the master lives, and turns in on his line once he is beaten', () => {
         const waiting = bridgeWith(false);
         expect(waiting.stage).toBe('waiting');
-        expect(waiting.description).toBe("[content] The River Bridge.");
+        expect(waiting.description).toBe("Tolliver Pease says, Is he done. No, I would feel it in the chain. The far bank pays the keep across this bridge and a penny in the shilling stops with me, so I will not hurry you, and you will not hurry me.");
         expect(waiting.turnInLine).toBe(
             "Tolliver Pease says, Well. He is done, then. I heard it in the chain, it has gone slack as a widow's purse. Cross. No charge. There is no one left to charge it to.",
         );

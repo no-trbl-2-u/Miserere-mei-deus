@@ -22,8 +22,8 @@ jest.mock('@/lib/platform/router', () => ({
 }));
 jest.mock('@/hooks/useReducedMotion', () => ({ useReducedMotion: () => true }));
 
-import { isBeforeScene, registerNodeScene, selectIsInCombat } from '@mechanics';
-import { registerMapEventPool, setNodeEventPoolOverride } from '@mechanics/World/MapEvents/resolve-map-event';
+import { arrivalCardPanel, isBeforeScene, registerNodeScene, selectIsInCombat } from '@mechanics';
+import { registerArrivalCardSource, registerMapEventPool, setNodeEventPoolOverride } from '@mechanics/World/MapEvents/resolve-map-event';
 import type { MapEventPayload } from '@mechanics';
 
 import CutsceneScreen from '@/app/cutscene';
@@ -93,9 +93,12 @@ const consumed = (store: AppStore) => store.getState().world.currentMap.consumed
 beforeEach(() => {
     jest.useFakeTimers();
     mockPush.mockClear();
+    // The fixture scene is the whole slot here: bw-w2's own arrival card is the NV1w test's.
+    registerArrivalCardSource(() => undefined);
 });
 
 afterEach(() => {
+    registerArrivalCardSource(arrivalCardPanel);
     jest.useRealTimers();
     jest.clearAllMocks();
 });

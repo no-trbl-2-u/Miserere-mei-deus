@@ -111,7 +111,7 @@ export const BRIDGE_GATE_REASON = 'The chain is drawn across the bridge while th
 const breakwaterChapter: MapDefinition = {
     name: 'breakwater',
     continent: 'coastal-continent',
-    description: '[content] The Breakwater.',
+    description: 'A harbour walled against a reef, a tower with no fire in it, and a keep out on the water. Thirty years ago the town sold its light to the keep, and it has lived since on what the rocks bring in.',
     startingNode: NODES[0]!,
     nodes: NODES,
     initialBlockedRoutes: [

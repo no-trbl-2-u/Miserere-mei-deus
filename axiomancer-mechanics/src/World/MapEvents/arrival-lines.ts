@@ -1,14 +1,14 @@
 /**
  * The Breakwater's encounter arrival lines and tier reads (phase ET1a).
  *
- * One line per encounter node. The line shows on the narrator card (the
- * cutscene screen) that plays before the fight's reveal (NV1w, A24): as the
- * last panel of the node's before-scene when it has one, else as a one-panel
- * card; an elite's card adds its "Holds the road to <place>" line. The
- * reveal itself draws neither. A node whose line is still a placeholder
- * gets no card. Kept in their own table, keyed by node id, apart
- * from the encounter pools, so the pool rewrites never touch them. Every line
- * is a placeholder until T's sitting writes the words.
+ * One line per encounter node, written in the Narrator's voice. The line shows
+ * on the narrator card (the cutscene screen) that plays before the fight's
+ * reveal: as the last panel of the node's before-scene when it has one, else as
+ * a one-panel card; an elite's card adds its "Holds the road to <place>" line.
+ * The card plays once a run per node, with the before-scenes. The reveal itself
+ * draws neither. A line that is still a placeholder gets no card (the mechanism
+ * stays; no node uses it). Kept in their own table, keyed by node id, apart from
+ * the encounter pools, so the pool rewrites never touch them.
  *
  * Authored content, never saved.
  */
@@ -20,17 +20,36 @@ import { registerArrivalCardSource } from './resolve-map-event';
 /** The tier a Breakwater encounter node frames its reveal at. */
 export type BreakwaterEncounterTier = 'fight' | 'elite' | 'boss';
 
-/** The Breakwater's 19 encounter nodes: 15 fights, 3 elites and the boss. */
+/** The Breakwater's 18 encounter nodes: 14 fights, 3 elites and the boss. */
 export const BREAKWATER_ENCOUNTER_NODES: readonly string[] = Object.entries(BREAKWATER_CHAPTER_KINDS)
     .filter(([, row]) => row.kind === 'fight' || row.kind === 'elite' || row.kind === 'boss')
     .map(([id]) => id);
 
-/** The arrival line each encounter node shows (`[content]` until T's sitting). */
-export const BREAKWATER_ARRIVAL_LINES: Readonly<Record<string, string>> = Object.freeze(
-    Object.fromEntries(
-        BREAKWATER_ENCOUNTER_NODES.map((id) => [id, `[content] ${BREAKWATER_CHAPTER_KINDS[id]!.place}.`]),
-    ),
-);
+/**
+ * The arrival line each encounter node shows, in the order a player meets them
+ * (column by column from the windmill). An elite's line names no foe: the node
+ * draws one of several.
+ */
+export const BREAKWATER_ARRIVAL_LINES: Readonly<Record<string, string>> = Object.freeze({
+    'bw-w2': 'Under the frame the ditch mud stirs, and something armoured comes up out of it sideways, as it has for every walker since the last rope rotted through.',
+    'bw-w3': 'Between the grey fields lie the old who walked out to glean one hungry winter and sat down. Something is moving among them, and it is coming your way.',
+    'bw-m1': 'At the fork the ditch water lies black and still, and then it does not. Whatever lives in this coast\'s mud has come inland for you.',
+    'bw-h1': 'One man on the quay goes on mending as you pass, and the rest will not look at him. They split his share the week he drowned. He has not noticed.',
+    'bw-w5': 'One shape in the shallows has turned from the keep to face you. The tide goes round it and not through.',
+    'bw-h2': 'What the town\'s book cannot price goes over the quay edge, and the children carry it down. The mud under the crane is fat on it, and so is what lives there.',
+    'bw-t1': 'The harbour steps are worn hollow. Something is on them with you, slow, the way the old go down to see what the sea has brought.',
+    'bw-h3': 'By the iron post a drowned man is mending. He raised his hand the night the lamp was sold. His share bought new nets. This is the last of them.',
+    'bw-t2': 'From under the bridge arch something the town dragged ashore in a hull looks up at you. Then it is coming up the bank.',
+    'bw-t3': 'A widow in a veil stiff with salt stands in the open gate. She has stood there so long the town goes round her, and no one remembers whose she was.',
+    'bw-h7': 'At the end of the long pier a figure in black holds a coil of rope and watches the water for a swimmer. Any swimmer will do.',
+    'bw-t6': 'In one window the chair is empty. That house put its grandmother out in the hard winter to save the fire, and she has come back up the hill changed.',
+    'bw-l1': 'Three roads part here, and I can tell you where each goes. The thing coming out of the gorse took none of them. It came up out of a hull.',
+    'bw-c1': 'The fishermen\'s children dare each other into this cave at the ebb, and the town lets them, for whatever comes out with them is salvage. What comes now is not.',
+    'bw-d1': 'Nets hang drying between the hamlet\'s doors, and one man is still at his, mending by feel in the dark, though the net is rotten and so is he.',
+    'bw-l4': 'Each dusk the warden climbs this path to log a light that is not there, and strange ships steer for it onto the reef. He climbs looking at his feet.',
+    'bw-d3': 'From the rise the whole coast lies dark below you, the keep, the tower, the town. Something has followed you up from the hamlet.',
+    'bw-k2': 'His eyes open. Thirty years he kept them shut upon what he bought, and now he looks, and what he sees is a thief come down his stair in wet boots.',
+});
 
 /** The arrival line for a node, or undefined when the node has none. */
 export function arrivalLineAt(nodeId: string | undefined): string | undefined {

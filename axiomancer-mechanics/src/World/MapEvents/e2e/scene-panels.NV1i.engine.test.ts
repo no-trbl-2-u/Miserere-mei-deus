@@ -6,6 +6,7 @@
  * `plan/ballots/narrator-chapter1.md`, is pinned by
  * `scripts/narrator-verdicts.test.mjs`. This file keeps the engine disk-free:
  * it plays each slot once and pins the panel counts and the chapter's two ends.
+ * On a fight node the arrival card follows the scene as its last panel.
  */
 
 import { describe, expect, it } from 'vitest';
@@ -14,6 +15,7 @@ import { BREAKWATER_CHAPTER_QUESTLINE_ID } from '../../breakwater-chapter.questl
 import { createMapState, createStartingWorld, getMapDefinition, getNodeScene, isBeforeScene, resolveMapEvent } from '../../index';
 import { createNewGameState } from '../../../Game/game.reducer';
 import type { GameState } from '../../../Game/types';
+import { arrivalCardPanel } from '../arrival-lines';
 import { BW_NODE_SCENES } from '../content';
 
 /** S-01 to S-22: the node each plays on, and how many panels the ledger gives it. */
@@ -44,7 +46,9 @@ describe('the Breakwater plays the approved scenes (NV1i)', () => {
             const slot = getNodeScene('coastal-continent', 'breakwater', nodeId)!.before;
             const first = resolveMapEvent(standingOn(nodeId));
             expect(isBeforeScene(first.event)).toBe(true);
-            expect(first.event).toMatchObject({ kind: 'cutscene', slot: 'before', lines: slot.lines });
+            const card = arrivalCardPanel(nodeId);
+            const played = card === undefined ? slot.lines : [...slot.lines, card];
+            expect(first.event).toMatchObject({ kind: 'cutscene', slot: 'before', lines: played });
             expect(slot.lines).toHaveLength(count);
             expect(first.state.world.currentMap.seenScenes).toContain(nodeId);
             expect(isBeforeScene(resolveMapEvent(first.state).event)).toBe(false);

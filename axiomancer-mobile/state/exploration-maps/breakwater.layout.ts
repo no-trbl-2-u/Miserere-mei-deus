@@ -98,32 +98,34 @@ export const breakwaterLayout: MapLayout = {
     // Ordinal only — no node/path count. Act 1, map 1 of 4.
     regionProgress: 'Map i of iv',
     sheet,
-    // Map blurbs M-01 to M-33: one random candidate (a or b) per slot from the open
-    // ballot `plan/ballots/narrator-chapter1-5.ballot.html`, put in the game on T's
-    // word (2026-11-23) while the ballot stays open; T's verdicts replace them.
+    // The 43 map blurbs are final (T's word, 2026-12-20: every line written, no
+    // ballot). Each is the Narrator's, at most 18 words, and does more than name
+    // its place. Where its node's event carries copy of its own, the blurb shares
+    // a word with it. Six were fixed against the story before and stay as they
+    // are (`plan/ballots/story-consistency.md`, SC-01 to SC-05 and SC-08).
     nodes: [
         // ── the windmill and the west ──
-        { id: 'bw-w1', ...at('bw-w1'), label: 'The Windmill', description: 'Sails lashed down. The sea is loud below.' },
+        { id: 'bw-w1', ...at('bw-w1'), label: 'The Windmill', description: 'Sails lashed, stones still. The miller\'s widow waits in the door for a boat that did not come.' },
         { id: 'bw-w2', ...at('bw-w2'), label: 'The Gallows Crossroads', description: 'The frame was the old gallows. They hung a cresset on it when its law was forgotten.' },
-        { id: 'bw-w3', ...at('bw-w3'), label: 'The Field Road', description: 'The barley rotted in the ear this wet year. Nobody has come to cut it.' },
-        { id: 'bw-w4', ...at('bw-w4'), label: 'The West Cliff Road', description: 'A ledge out of the wind, above water that has never once been still.' },
+        { id: 'bw-w3', ...at('bw-w3'), label: 'The Field Road', description: 'No one has sown these fields since the lamp came down. The grain comes up grey regardless.' },
+        { id: 'bw-w4', ...at('bw-w4'), label: 'The West Cliff Road', description: 'A ledge out of the wind. Below it the drowned are rowed to the keep by night.' },
         { id: 'bw-w5', ...at('bw-w5'), label: 'The Keep Causeway', description: 'Under water twice a day. Some who crossed on the turn are on it still.' },
         // ── the keep ──
-        { id: 'bw-k1', ...at('bw-k1'), label: 'The Keep Gate', description: 'The gate keeps its hours by the book. The book forgets those within.' },
+        { id: 'bw-k1', ...at('bw-k1'), label: 'The Keep Gate', description: 'A serjeant keeps the gate by his orders. His son is on the other side of it.' },
         { id: 'bw-k2', ...at('bw-k2'), label: 'The Sea Keep', description: 'The harbour\'s lamp on a bare floor. Thirty years of it wore him thin.' },
         // ── the harbour ──
         { id: 'bw-h1', ...at('bw-h1'), label: 'The Quay End', description: 'Men coil line in the dark by feel. Two of them lost fingers to the winter.' },
-        { id: 'bw-h2', ...at('bw-h2'), label: 'The Crane Quay', description: 'Cargo cranes over black mud. Something under it moves.' },
+        { id: 'bw-h2', ...at('bw-h2'), label: 'The Crane Quay', description: 'The crane that swings the wrecks\' cargo ashore. It has never once swung a man.' },
         { id: 'bw-h3', ...at('bw-h3'), label: 'The Harbour Light Pier', description: 'Each house that voted took its share. They drink to the sale each year.' },
-        { id: 'bw-h4', ...at('bw-h4'), label: 'The Wreck', description: 'Kelp has taken her. Mind the hull.' },
+        { id: 'bw-h4', ...at('bw-h4'), label: 'The Wreck', description: 'The town\'s own boat on the outer reef, her nets aboard and no one in her.' },
         { id: 'bw-h5', ...at('bw-h5'), label: 'The Moored Ship', description: 'The hulk where the town keeps its tally. Cargo first, then the swimmers.' },
         { id: 'bw-h6', ...at('bw-h6'), label: 'The Sea Cave Mouth', description: 'The sea runs into the cliff, and does not always bring back what it took.' },
         { id: 'bw-h7', ...at('bw-h7'), label: 'The Long Pier', description: 'The pier keeps one rule, cargo first. The town comes out to watch.' },
         { id: 'bw-h8', ...at('bw-h8'), label: 'The Pier End', description: 'What the pier lets go washes up here. Mothers look, and do not stay.' },
         // ── the cove, through the sea cave ──
-        { id: 'bw-c0', ...at('bw-c0'), label: 'The Cave Face', description: 'Still water under the cliff. Its fishermen went down with their pots.' },
-        { id: 'bw-c1', ...at('bw-c1'), label: 'The Sea Cave', description: 'The tide comes in faster than you leave.' },
-        { id: 'bw-c2', ...at('bw-c2'), label: 'The Fishermen’s Camp', description: 'The camp tallies its drowned on a board. Each winter it runs short.' },
+        { id: 'bw-c0', ...at('bw-c0'), label: 'The Cave Face', description: 'Still water under the cliff, and a cold glow in the weed that is nobody\'s light.' },
+        { id: 'bw-c1', ...at('bw-c1'), label: 'The Sea Cave', description: 'The cave holds its breath at the ebb. What drowned under the cliff comes in on the flood.' },
+        { id: 'bw-c2', ...at('bw-c2'), label: 'The Fishermen’s Camp', description: 'A fire of wreckwood under the overhang, where the sea cannot see it. The master sits apart.' },
         // ── the town ──
         { id: 'bw-t1', ...at('bw-t1'), label: 'The Harbour Steps', description: 'Steps worn hollow by the town going down to see what the sea has brought.' },
         { id: 'bw-t2', ...at('bw-t2'), label: 'The Bridge Approach', description: 'The bridge is shut with a chain. Those who waited for it sleep under it.' },
@@ -135,23 +137,23 @@ export const breakwaterLayout: MapLayout = {
         { id: 'bw-b1', ...at('bw-b1'), label: 'The River Bridge', description: 'Tolliver Pease keeps the chain. Across the bridge, a wood full of smoke.' },
         { id: 'bw-b2', ...at('bw-b2'), label: 'The Far Bank', description: 'The keep is dark and the chain gone slack. The black water moves toward the fire.' },
         // ── the lighthouse cliffs ──
-        { id: 'bw-l1', ...at('bw-l1'), label: 'The Cliff Crossroads', description: 'Three ways over the cliff. The wind takes the same one every time.' },
+        { id: 'bw-l1', ...at('bw-l1'), label: 'The Cliff Crossroads', description: 'Three roads part on the cliff. From here you see the dark tower and the keep at once.' },
         { id: 'bw-l2', ...at('bw-l2'), label: 'The Clifftop Chapel', description: 'The chapel was turned on rollers to face the keep. The town kneels there.' },
         { id: 'bw-l3', ...at('bw-l3'), label: 'The Cliff Road', description: 'The dark tower ahead. Men have rested here for the cold and not got up.' },
         { id: 'bw-l4', ...at('bw-l4'), label: 'The Lighthouse Path', description: 'The path to a tower whose lamp was sold. Someone walks it with a lantern.' },
         { id: 'bw-l5', ...at('bw-l5'), label: 'The Lighthouse', description: 'The lamp room is dark. Mind the stair. The seventh from the top is loose.' },
         // ── the hamlet and the watchtower ──
-        { id: 'bw-d1', ...at('bw-d1'), label: 'The Fishing Hamlet', description: 'Fish dry on the racks. Nobody is watching them.' },
+        { id: 'bw-d1', ...at('bw-d1'), label: 'The Fishing Hamlet', description: 'Fish dry on racks nobody watches. Every house here raised a hand to sell the lamp.' },
         { id: 'bw-d2', ...at('bw-d2'), label: 'The Boat Sheds', description: 'Boats turned keel up for winter. Some wait on men the sea has kept.' },
-        { id: 'bw-d3', ...at('bw-d3'), label: 'The Hamlet Rise', description: 'A rise above the hamlet. The whole coast below, and nothing moving on it.' },
-        { id: 'bw-d4', ...at('bw-d4'), label: 'The Tower Switchbacks', description: 'The path doubles back up to the tower. Rain has taken the edge in places.' },
+        { id: 'bw-d3', ...at('bw-d3'), label: 'The Hamlet Rise', description: 'From the rise the whole coast lies dark. Not one lamp burns on it that anyone can see.' },
+        { id: 'bw-d4', ...at('bw-d4'), label: 'The Tower Switchbacks', description: 'Six men went up these switchbacks with a season\'s stores. The path remembers no one coming down.' },
         { id: 'bw-d5', ...at('bw-d5'), label: 'The Old Watchtower', description: 'The tower watched for a relief that never came. Its log ends in weather.' },
         // ── the manor road ──
         { id: 'bw-m1', ...at('bw-m1'), label: 'The South Fork', description: 'The road forks for river and manor. The sign went for firewood one winter.' },
         { id: 'bw-m2', ...at('bw-m2'), label: 'The River Meadow', description: 'Each spring the river floods here and takes the lambs that cannot climb.' },
         { id: 'bw-m3', ...at('bw-m3'), label: 'The Riverbank', description: 'The river gives up what it carried here. Sometimes a man from upstream.' },
         { id: 'bw-m4', ...at('bw-m4'), label: 'The Manor Road', description: 'A walled road to lit windows. A candle costs a week of bread.' },
-        { id: 'bw-m5', ...at('bw-m5'), label: 'The Walled Manor', description: 'A bell rings in the yard. Nobody is at service.' },
+        { id: 'bw-m5', ...at('bw-m5'), label: 'The Walled Manor', description: 'Candles in every window, tallow bought dear from inland. No one at the gate asks your name.' },
         // ── the pass ──
         { id: 'bw-p1', ...at('bw-p1'), label: 'The Foothills', description: 'The foothills climb to the pass. The men at the top keep fee and boots.' },
         { id: 'bw-p3', ...at('bw-p3'), label: 'The High Pass', description: 'The toll men keep a tally of the boots they took, read aloud at feasts.' },
