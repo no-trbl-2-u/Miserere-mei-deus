@@ -73,9 +73,6 @@ export const CONTENT_SURFACES = [
   'axiomancer-mobile/state/presenters/relic-source.copy.ts',
   // Spec 205 (SO1b): the story beats the journal's Story page tells.
   'axiomancer-mechanics/src/Story/story-beats.ts',
-  // Spec 316 (SW1i): the Story page's empty line and the continent blurbs.
-  'axiomancer-mobile/state/presenters/story.engine.ts',
-  'axiomancer-mechanics/src/World/starting-world.ts',
 ]
 
 /**
@@ -229,12 +226,6 @@ export const NARRATOR_FIELDS = [
   } },
   { file: 'axiomancer-mechanics/src/Story/story-beats.ts', fields: {
     title: 'line', body: 'journal',
-  } },
-  { file: 'axiomancer-mobile/state/presenters/story.engine.ts', fields: {
-    STORY_ROW_EMPTY_LINE: 'screen', STORY_PAGE_EMPTY_LINE: 'screen',
-  } },
-  { file: 'axiomancer-mechanics/src/World/starting-world.ts', fields: {
-    COASTAL_CONTINENT_BLURB: 'line', NORTHERN_CONTINENT_BLURB: 'line',
   } },
 ]
 
