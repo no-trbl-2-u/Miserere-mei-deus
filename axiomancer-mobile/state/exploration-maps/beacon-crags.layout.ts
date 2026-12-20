@@ -65,28 +65,28 @@ export const beaconCragsLayout: MapLayout = {
     sheet,
     nodes: [
         // ── c0 — the top pass: arrival up the Charcoal Wood's stair ──
-        { id: 'bc-1',  ...at('bc-1'),  label: 'The Top Pass', description: '[content] The Top Pass.' },
+        { id: 'bc-1',  ...at('bc-1'),  label: 'The Top Pass', description: 'The stair comes out on the crag road. Above, the fire you saw from the coast.' },
         // ── c1 ──
-        { id: 'bc-2',  ...at('bc-2'),  label: 'The Summit Beacon', description: '[content] The Summit Beacon.' },
-        { id: 'bc-3',  ...at('bc-3'),  label: 'The Hanging Lake', description: '[content] The Hanging Lake.' },
-        { id: 'bc-4',  ...at('bc-4'),  label: 'The Shepherds’ Village', description: '[content] The Shepherds’ Village.' },
+        { id: 'bc-2',  ...at('bc-2'),  label: 'The Summit Beacon', description: 'Snow to the eaves of an iron house, and a fire inside that faces down.' },
+        { id: 'bc-3',  ...at('bc-3'),  label: 'The Hanging Lake', description: 'Ice in a bowl of rock, over nothing. The valley below shows no light.' },
+        { id: 'bc-4',  ...at('bc-4'),  label: 'The Shepherds’ Village', description: 'Folds on the high grass, and no fire in any house. Their fat goes up the mountain.' },
         // ── c2 ──
-        { id: 'bc-5',  ...at('bc-5'),  label: 'The Crag Castle', description: '[content] The Crag Castle.' },
-        { id: 'bc-6',  ...at('bc-6'),  label: 'The Cliff Monastery', description: '[content] The Cliff Monastery.' },
-        { id: 'bc-7',  ...at('bc-7'),  label: 'The Mine Entrance', description: '[content] The Mine Entrance.' },
+        { id: 'bc-5',  ...at('bc-5'),  label: 'The Crag Castle', description: 'Snow in the hall, and an empty bracket on the wall where a light hung.' },
+        { id: 'bc-6',  ...at('bc-6'),  label: 'The Cliff Monastery', description: 'A house that will not buy a light. Its dead are read aloud each night.' },
+        { id: 'bc-7',  ...at('bc-7'),  label: 'The Mine Entrance', description: 'Three galleries down, a hall, and a great light hanging at the bottom. The mouth is still ahead.' },
         // ── c3 ──
-        { id: 'bc-8',  ...at('bc-8'),  label: 'The Ruined Chapel', description: '[content] The Ruined Chapel.' },
-        { id: 'bc-9',  ...at('bc-9'),  label: 'The Rope Bridge', description: '[content] The Rope Bridge.' },
-        { id: 'bc-10', ...at('bc-10'), label: 'The Toll Gate', description: '[content] The Toll Gate.' },
+        { id: 'bc-8',  ...at('bc-8'),  label: 'The Ruined Chapel', description: 'A roofless chapel for the climbers who took the beacon for the Lamp. Some were small.' },
+        { id: 'bc-9',  ...at('bc-9'),  label: 'The Rope Bridge', description: 'Planks lashed with gut over the gorge. One is missing, and you will know which.' },
+        { id: 'bc-10', ...at('bc-10'), label: 'The Toll Gate', description: 'A bar across the stair and a booth with its shutter down. Someone is inside.' },
         // ── c4 ──
-        { id: 'bc-11', ...at('bc-11'), label: 'The Arch Bridge', description: '[content] The Arch Bridge.' },
-        { id: 'bc-12', ...at('bc-12'), label: 'The Gorge Falls', description: '[content] The Gorge Falls.' },
-        { id: 'bc-13', ...at('bc-13'), label: 'The Quarry', description: '[content] The Quarry.' },
+        { id: 'bc-11', ...at('bc-11'), label: 'The Arch Bridge', description: 'The old road down, broken at its keystone. Every climber goes round by the gate now.' },
+        { id: 'bc-12', ...at('bc-12'), label: 'The Gorge Falls', description: 'The last roofs on the way down. The falls drown out the stair.' },
+        { id: 'bc-13', ...at('bc-13'), label: 'The Quarry', description: 'Every block marked with what it pays. The stone goes down to the city.' },
         // ── c5 ──
-        { id: 'bc-14', ...at('bc-14'), label: 'The Mountain Inn', description: '[content] The Mountain Inn.' },
-        { id: 'bc-15', ...at('bc-15'), label: 'The Stone Gate', description: '[content] The Stone Gate.' },
-        { id: 'bc-16', ...at('bc-16'), label: 'The Tunnel Bridge', description: '[content] The Tunnel Bridge.' },
+        { id: 'bc-14', ...at('bc-14'), label: 'The Mountain Inn', description: 'An inn with no innkeeper. The door is on the latch for whoever is still climbing.' },
+        { id: 'bc-15', ...at('bc-15'), label: 'The Stone Gate', description: 'The Beaconward’s gate. He has kept it for a master he has never once seen.' },
+        { id: 'bc-16', ...at('bc-16'), label: 'The Tunnel Bridge', description: 'A bridge that goes into the mountain and comes out again. No wind inside.' },
         // ── c6 — the door ──
-        { id: 'bc-17', ...at('bc-17'), label: 'The Glacier Shrine', description: '[content] The Glacier Shrine.' },
+        { id: 'bc-17', ...at('bc-17'), label: 'The Glacier Shrine', description: 'A shrine in the glacier. Behind its altar the stair goes down, and warm air breathes up.' },
     ],
 };
