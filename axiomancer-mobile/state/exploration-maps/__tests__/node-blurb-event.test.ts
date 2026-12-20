@@ -34,8 +34,8 @@ const MAPS = [
 
 const AUDIT_ROW = {
     breakwater: 'map copy: Breakwater node blurbs that do not match their events (AW1b, 2026-10-26)',
-    charcoalWood: 'map copy: Charcoal Wood node blurb that does not match its event (AW1b, 2026-10-26)',
     beaconCrags: 'map copy: Beacon Crags node blurb that does not match its event (AW1b, 2026-10-26)',
+    charcoalWood: 'map copy: Charcoal Wood node blurb that does not match its event (AW1b, 2026-10-26)',
 } as const;
 
 /** Node id → the `plan/AUDIT.md` `[content]` row (heading text) that files it for T. */
@@ -53,6 +53,7 @@ const PINNED_MISMATCHES: Readonly<Record<string, string>> = {
     'bw-d2': AUDIT_ROW.breakwater,
     'bw-t4': AUDIT_ROW.breakwater,
     'bc-12': AUDIT_ROW.beaconCrags,
+    'cw-18': AUDIT_ROW.charcoalWood,
 };
 
 /** The hazard nodes, unpairable while their board is drawn at random. */

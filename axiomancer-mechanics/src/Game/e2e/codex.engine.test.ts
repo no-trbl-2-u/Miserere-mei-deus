@@ -8,7 +8,7 @@ import { describe, it, expect } from 'vitest';
 import { createGameStore } from '../store';
 import { nullAdapter } from '../persistence/null.adapter';
 import { createNewGameState } from '../game.reducer';
-import { QuayCrab, FloatEye } from '../../Enemy/enemy.library';
+import { QuayCrab, Sandbag_01 } from '../../Enemy/enemy.library';
 
 describe('Phase 73 — codex / journal-entry surface', () => {
     it('new game starts with an empty codex slice', () => {
@@ -37,9 +37,9 @@ describe('Phase 73 — codex / journal-entry surface', () => {
         expect(store.getState().codex.unlockedEntries).toEqual(['codex-test']);
     });
 
-    it('sparing FloatEye (no journalEntry) leaves codex empty + no report field', () => {
+    it('sparing a foe with no journalEntry (the Sandbag test dummy) leaves codex empty + no report field', () => {
         const store = createGameStore(nullAdapter);
-        store.getState().startCombat(FloatEye);
+        store.getState().startCombat({ ...Sandbag_01, difficulty: 'normal' });
         const report = store.getState().endCombat('victory', undefined, { spared: true });
         expect(report.spared).toBe(true);
         expect(store.getState().codex.unlockedEntries).toEqual([]);

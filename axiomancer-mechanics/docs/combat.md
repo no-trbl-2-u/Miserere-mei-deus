@@ -88,12 +88,12 @@ own `cost` in Conviction (`SignatureSkill.cost`; there is no single price).
 `signatureCastBlock` (`Combat/combat.signature.ts`) names why a cast is
 refused, and the UI prints the same string. `SIGNATURE_SKILLS` holds The Open
 Hand (`sig-disarming-plea`, ◆4, the Suppliant's Ring), which opens the mercy
-choice (see the ending below), and Blood Price's three: Crimson Return
-(`sig-crimson-circlet`, ◆5), Ruby Tithe (`sig-ruby-signet`, ◆3) and Open
-Vein (`sig-bleeding-signet`, ◆4), and the Elementalist's three: Eye of the
+choice (see the ending below), and Blood Price's three: Debt Forgiven
+(`sig-crimson-circlet`, ◆5), Owed in Blood (`sig-ruby-signet`, ◆3) and Settle
+Up (`sig-bleeding-signet`, ◆4), and the Elementalist's three: Eye of the
 Storm (`sig-elementalist-signet`, ◆6), Kindle the Gale (`sig-elementalist-brooch`,
-◆4) and Thaw into Thunder (`sig-elementalist-belt`, ◆3), and the Defender's three: Thorn Mantle
-(`sig-defender-signet`, ◆5), Mirror Ward (`sig-defender-brooch`, ◆3) and Hold the Line
+◆4) and Thaw into Thunder (`sig-elementalist-belt`, ◆3), and the Defender's three: Lee Shore
+(`sig-defender-signet`, ◆5), Borrowed Light (`sig-defender-brooch`, ◆3) and Stand the Tide
 (`sig-defender-belt`, ◆4), and the Merciful's two quest relics: Brim Over
 (`sig-merciful-locket`, ◆3: this turn every VITAE heal you make turns what it
 could not restore into GUARD, BRINE cutting it; it ends when the foe's turn

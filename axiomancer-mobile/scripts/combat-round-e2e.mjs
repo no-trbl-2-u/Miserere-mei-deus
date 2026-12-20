@@ -77,7 +77,7 @@
 // THE SIGNET (phase SG1). Before arming the fight the harness opens /dev
 // DECKS & ITEMS and presses the Bleeding Signet chip, which wears the relic
 // while a position is free. A run whose round-1 board draws no
-// `combat-signature-sig-bleeding-signet` rune (Open Vein) FAILS: that was T's "signature
+// `combat-signature-sig-bleeding-signet` rune (Settle Up) FAILS: that was T's "signature
 // skills do not work" report (the chip used to add the Signet unworn). The
 // summary prints the signatures drawn and fired.
 //

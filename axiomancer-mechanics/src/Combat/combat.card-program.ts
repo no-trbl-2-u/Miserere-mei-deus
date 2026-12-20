@@ -2176,7 +2176,7 @@ export function programSpikeSignatureLive(state: CombatEncounterState, op: Spike
 
 /**
  * A spike signature, outside any card line. The Signet adds THORNS equal to
- * your GUARD now (unscaled, as Ruby Tithe is). The Brooch adds REFLECT 50%
+ * your GUARD now (unscaled, as Owed in Blood is). The Brooch adds REFLECT 50%
  * (adds and refreshes to 2 turns). The Belt keeps your GUARD through this
  * round's foe turn.
  */

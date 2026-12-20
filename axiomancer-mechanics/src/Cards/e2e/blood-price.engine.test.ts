@@ -495,7 +495,7 @@ describe('the Blood Price signatures on the trial cards (LR1d)', () => {
         return s;
     }
 
-    it('Crimson Return: the SACRIFICE heals instead, and still fires TETHER and the 🩸 Global', () => {
+    it('Debt Forgiven: the SACRIFICE heals instead, and still fires TETHER and the 🩸 Global', () => {
         const base = tethered();
         const cost = getSignatureSkill('sig-crimson-circlet')!.cost;
         const armed = playSignatureSkill({ ...base, conviction: cost }, 'sig-crimson-circlet').state;
@@ -512,7 +512,7 @@ describe('the Blood Price signatures on the trial cards (LR1d)', () => {
         expect(healed.program!.sacrificeCount).toBe(paid.program!.sacrificeCount);
     });
 
-    it('Ruby Tithe: the SACRIFICE adds LEECH equal to the VITAE paid, beside the 🩸 Global\'s', () => {
+    it('Owed in Blood: the SACRIFICE adds LEECH equal to the VITAE paid, beside the 🩸 Global\'s', () => {
         const base = tethered();
         const armed = playSignatureSkill({ ...base, conviction: 3 }, 'sig-ruby-signet').state;
         const after = play(armed, 't2', false);

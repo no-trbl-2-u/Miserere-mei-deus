@@ -254,8 +254,9 @@ describe('the Green Jelly is the Brine Hag\'s fight, reworked into a town normal
         expect(ENEMY_DECKS['enemy-green-jelly']).toBeUndefined();
     });
 
-    it('keeps its story flag for a Spare, and carries no older journal entry (177.31, T 2026-12-09)', () => {
+    it('keeps its story flag for a Spare, and its journal is the one written for the later maps, not the older lore (177.31)', () => {
         expect(GreenJelly.spareStory?.flagSet).toBe('spared-green-jelly');
-        expect(GreenJelly.journalEntry).toBeUndefined();
+        expect(GreenJelly.journalEntry?.id).toBe('journal-green-jelly');
+        expect(GreenJelly.journalEntry?.body).not.toMatch(/\bshe\b|\bher\b/i);
     });
 });
