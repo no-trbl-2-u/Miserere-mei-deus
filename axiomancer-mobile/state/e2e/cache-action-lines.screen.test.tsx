@@ -64,7 +64,7 @@ function renderCache(store: AppStore) {
 describe('/cache — the choices say what you do', () => {
     it('shows the title, the purse, the flavour line, both action lines and a brass TAKE on each', () => {
         renderCache(cacheStore());
-        expect(screen.getByText('TWO WAYS TO LEAVE IT')).toBeTruthy();
+        expect(screen.getByText('TAKE ONE, LEAVE THE OTHER')).toBeTruthy();
         expect(screen.getByTestId('cache-purse')).toBeTruthy();
         expect(screen.getByTestId('cache-band-choice')).toBeTruthy();
         expect(screen.getAllByText('TAKE')).toHaveLength(2);

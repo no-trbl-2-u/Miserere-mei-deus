@@ -148,7 +148,7 @@ export default function ExplorationScreen() {
             // confirm panel (the quest named, no way to travel); any other
             // locked node is simply out of reach.
             if (node.blockedReason) setSelectedNodeId((prev) => (prev === node.id ? null : node.id));
-            else setNodeTip('This path is sealed.');
+            else setNodeTip('This path is sealed. I will not say for how long.');
             return;
         }
         if (node.kind === 'completed') {

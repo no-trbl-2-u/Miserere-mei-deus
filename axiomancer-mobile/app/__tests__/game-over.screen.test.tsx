@@ -34,12 +34,12 @@ beforeEach(() => {
 });
 
 describe('game-over presenter', () => {
-    it('is the placeholder copy, marked [content], and a NEW CHARACTER button', () => {
+    it('is the written copy, no placeholder left, and a NEW CHARACTER button', () => {
         const vm = selectGameOverVM();
         expect(vm.title).toBe(GAME_OVER_TITLE);
         expect(vm.title).toBe('GAME OVER');
         expect(vm.body).toBe(GAME_OVER_BODY);
-        expect(vm.body).toContain('[content]');
+        expect(vm.body).not.toContain('[content]');
         expect(vm.buttonLabel).toBe(GAME_OVER_BUTTON_LABEL);
     });
 });

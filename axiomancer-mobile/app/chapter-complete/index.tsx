@@ -19,9 +19,9 @@ import { ScreenBg } from '@/components/ScreenBg';
 import { useRouter } from '@/lib/platform/router';
 import { useGameActions, useGameState } from '@/state/GameStoreProvider';
 import {
-    CHAPTER_COMPLETE_CHAPTER_NAME,
     CHAPTER_COMPLETE_CONTINUE_LABEL,
     CHAPTER_COMPLETE_TITLE,
+    chapterCompleteChapterName,
 } from '@/state/presenters/chapter-complete.copy';
 import { selectChapterCompleteSummary } from '@/state/presenters/chapter-complete.engine';
 import { TYPE_ROLES } from '@/theme/axm';
@@ -57,7 +57,7 @@ export default function ChapterCompleteScreen() {
                         {CHAPTER_COMPLETE_TITLE}
                     </Text>
                     <Text style={styles.chapter} testID="chapter-complete-chapter">
-                        {CHAPTER_COMPLETE_CHAPTER_NAME}
+                        {chapterCompleteChapterName(world?.currentMap?.name)}
                     </Text>
                 </View>
                 <View style={styles.stats} testID="chapter-complete-stats">

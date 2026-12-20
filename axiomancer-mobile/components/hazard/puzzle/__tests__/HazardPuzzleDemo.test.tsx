@@ -436,7 +436,7 @@ describe('HazardPuzzleDemo — the candidates (HP4d A8)', () => {
         expect(within(easy).getByText('spend the gold first')).toBeTruthy();
         const hard = screen.getByTestId('hazard-puzzle-candidate-group-hard');
         expect(within(hard).getByText('the long way round')).toBeTruthy();
-        expect(within(hard).getByText('CRACKED CLIFF PATH · SAFE ROUTE')).toBeTruthy();
+        expect(within(hard).getByText('THE FAILING LEDGE · SAFE ROUTE')).toBeTruthy();
         expect(screen.queryByText('None authored yet.')).toBeNull();
     });
 

@@ -8,13 +8,13 @@ export function summaryShillingsValue(shillings: number): string {
 }
 
 /**
- * Why a fight was lost, one line under "Defeat". Placeholder lines
- * marked `[content]` until T writes the real ones. The cause is read
- * from the final fight state by the engine (`defeatCause`), never stored.
+ * Why a fight was lost, one line under "Defeat", in the Narrator's voice at
+ * the grief stop (cause lines always are). The cause is read from the final
+ * fight state by the engine (`defeatCause`), never stored.
  */
 export const DEFEAT_CAUSE_LINES: Record<'vitae' | 'turn-limit', string> = {
-    vitae: '[content] VITAE reached 0.',
-    'turn-limit': '[content] The turn limit ran out.',
+    vitae: 'Your VITAE ran out on the ground here. You came all this way to be seen, and the last thing to look at you was this. Your hands are still open.',
+    'turn-limit': 'The turns ran out with it still standing. You waited for a better moment and none came, and the waiting was yours. Your hand is still raised.',
 };
 
 /** The line for a defeat's cause; '' when the summary names none (an older save, a test fixture). */

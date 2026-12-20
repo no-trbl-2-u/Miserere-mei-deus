@@ -21,10 +21,8 @@ import { useGameActions } from '@/state/GameStoreProvider';
 import {
     VILLAGE_BACK_LABEL,
     VILLAGE_INNKEEPER_EYEBROW,
-    VILLAGE_INNKEEPER_LINE,
     VILLAGE_REST_BUY_LABEL,
     VILLAGE_REST_LABEL,
-    VILLAGE_REST_LINE,
     villageCounterNote,
     villagePurseLine,
     villageRefusalNote,
@@ -53,7 +51,7 @@ export default function VillageRestScreen() {
             purse={villagePurseLine(vm.currency, vm.health, vm.maxHealth)}
             role="innkeeper"
             keeperEyebrow={VILLAGE_INNKEEPER_EYEBROW}
-            keeperLine={VILLAGE_INNKEEPER_LINE}
+            keeperLine={vm.keepers.innkeeper}
             backLabel={VILLAGE_BACK_LABEL}
             onBack={back}
             testIDPrefix="village-rest-screen"
@@ -62,7 +60,7 @@ export default function VillageRestScreen() {
             {rest && (
                 <View style={styles.offer} testID="village-rest-offer">
                     <Text style={styles.effect} testID="village-rest-effect">{rest.effect}</Text>
-                    <Text style={styles.desc} testID="village-rest-desc">{VILLAGE_REST_LINE}</Text>
+                    <Text style={styles.desc} testID="village-rest-desc">{vm.keepers.rest}</Text>
                     <BrassButton
                         label={VILLAGE_REST_BUY_LABEL}
                         detail={`${rest.price} SHILLINGS`}
