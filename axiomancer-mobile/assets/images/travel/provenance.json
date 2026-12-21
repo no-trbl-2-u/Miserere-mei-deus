@@ -1,20 +1,17 @@
 [
   {
-    "generated_by": "public-domain-acquisition",
-    "date": "2026-11-11",
-    "tool": "scripts/acquire-art.mjs (Commons API + sharp)",
-    "source": "https://commons.wikimedia.org/wiki/File:Th%C3%A9odore_Rousseau_(1812-1867)_-_Pont_de_Batignies_in_the_Forest_of_Compi%C3%A8gne_-_CAI.56_-_Victoria_and_Albert_Museum.jpg",
-    "artist": "Théodore Rousseau",
-    "license": "Public domain",
-    "license_verified": "read from the Commons imageinfo extmetadata at acquisition, not asserted by the operator",
-    "post_process": "grayscale, brightness 0.62 / contrast 1.08 toward the void, longest edge <= 640px, WebP q44",
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "Create a full-bleed opaque landscape plate for Miserere Mei, Deus, 640 × 448 canvas ratio. Draw in the manner of a nineteenth-century Gustave Doré black-ink wood engraving, with dense irregular engraved crosshatching, deep blacks and dramatic chiaroscuro. Keep the composition legible after grayscale, brightness 0.62 and contrast 1.08. Three-quarter eye-level view from near the entrance to a weathered medieval stone river bridge, looking along its timber planked deck to the wooded far bank. The viewpoint shows one stone flank, rough rail and water beside it. A heavy iron toll chain hangs slack across the planks in the foreground, recognizable by several large individual links. Draw a crisp, unsmudged demarcation across the water midway under the bridge. The near water is clear and dark with visible submerged stones, the far water flat as ash grey. Low standing smoke hangs between the far bank's dark trees. A small cold glow low in the distant smoke is the sole light, catching only a thin rim on chain links and rail. Let the bridge and bank structure read by silhouette and hatch values. No people, border, lettering, numbers, animals, birds, insects or fish.",
+    "prompt_file": "bridge.prompt.txt",
+    "post_process": "Aspect-fitted and resized to requested pixel dimensions, neutral grayscale opaque WebP; brightness/contrast proofed separately.",
     "covers": [
       "bridge.webp"
     ],
     "used_by": [
-      "assets/images/travel/index.ts (TRAVEL_SCENES['bw-b2'])"
-    ],
-    "temp_stand_in": "TEMP stand-in (T, 2026-11-11): Rousseau's Pont de Batignies in the Forest of Compiegne, a bridge crossing into a wood. T will still replace it with their own bridge travel image (act 'Find the bridge travel image'; spec 171, chunk 171.2). It replaces the earlier Charcoal Wood arena copy.",
-    "note": "The two cave entries (bw-h6, bw-c0) in index.ts are crops of the Breakwater coast plate drawn at render time (assets/images/maps/act1-coast.webp, provenance in that directory); no file is written for them."
+      "assets/images/travel/index.ts (TRAVEL_SCENES)"
+    ]
   }
 ]

@@ -34,5 +34,35 @@
       "components/icons/item-sprites.ts (registry: ITEM_SPRITES)"
     ],
     "post_process": "node scripts/slice-item-sheet.mjs --sheet A=<sheet-a> --sheet D=<sheet-d>"
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "Generate one square inventory sprite sheet arranged as an invisible, precisely spaced 3-column by 3-row matrix of nine mutually distinct Brimming Locket designs. Each tile holds exactly one complete icon centered at its cell midpoint, with substantial visible transparent gutters separating every icon, including drops and chains. Strictly keep each complete icon inside the middle 76% of its own cell. No visible grid, labels or decorative sheet treatment. Use the supplied relics as references for fine dark outlines, glossy but restrained hand-painted metal and refractive glass highlights, and soft shading. Every design depicts a closed oval locket with a very short attached chain, pale worn gold filigree, a clear oval glass or crystal window, a bead of pale luminous liquid welling to the brim, and exactly one distinct pale drop spilling from the lower edge, conveying merciful healing overflow. Vary the major silhouettes and jewelry construction across the matrix. Top row, scalloped rim with a plain window, wide rope rim with sparse wirework, and elongated oval with a braided inset. Middle row, oval with a hinged clasp, low broad oval with a beaded rim, and tall oval with restrained leaf-like wirework. Bottom row, openwork outer frame, oval with a beveled crystal and minimal filigree, and etched double rim with spare scroll accents. Keep the chain short enough that the shape reads swiftly. Maintain actual transparent alpha throughout the background and chain-link gaps. No cast shadows, floor, extraneous glow, borders, portrait, text, letters, numbers, animals, birds, insects or fish.",
+    "prompt_file": "relic-brimming-locket.png.prompt.txt",
+    "post_process": "Cropped from generated 3x3 grid, alpha cleaned, centred in 256x256 transparent PNG; 6 px nominal padding; provisional selection pending T.",
+    "covers": [
+      "relic-brimming-locket.png"
+    ],
+    "used_by": [
+      "assets/images/items/index.ts (ITEM_SPRITE_FILES)"
+    ]
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "Generate one square inventory sprite sheet arranged as an invisible, precisely spaced 3-column by 3-row matrix of nine mutually distinct Penitent’s Brooch designs. Each tile holds exactly one complete icon centered at its cell midpoint, with substantial visible transparent gutters separating every icon, including pins and filigree. Strictly keep each complete icon inside the middle 76% of its own cell. No visible grid, labels or decorative sheet treatment. Use the supplied relics as references for fine dark outlines, restrained hand-painted metal and refractive glass highlights, and soft shading. Every design depicts a simple round dulled-silver clasp with a visible functional pin, thin beaten thornlike filigree smoothly worn down, and one small cracked pale glass cabochon with softly luminous clean glass and a fine gold thread visibly mending the crack. Treat all as humble confession tokens, with no precious surrounding gems. Vary the construction and silhouette. Top row, flat front with a lateral pin tip, slightly turned oval projection with a pin hinge peeking behind, and narrow double silver ring with pin diagonal. Middle row, broad hammered smooth ring with a small window, spare openwork thorn circlet with a clearly attached pin, and softly flattened circle with its pin spanning one side. Bottom row, asymmetrically worn ring with sparse curling thorns, rim with shallow punched texture and crescent pin hinge, and thin beaten ring around a slightly offset cabochon with a visible dark silver pin. Maintain actual transparent alpha throughout the background and openwork gaps. No cast shadows, floor, extraneous glow, borders, text, letters, numbers, animals, birds, insects or fish.",
+    "prompt_file": "relic-penitents-brooch.png.prompt.txt",
+    "post_process": "Cropped from generated 3x3 grid, alpha cleaned, centred in 256x256 transparent PNG; 6 px nominal padding; provisional selection pending T.",
+    "covers": [
+      "relic-penitents-brooch.png"
+    ],
+    "used_by": [
+      "assets/images/items/index.ts (ITEM_SPRITE_FILES)"
+    ]
   }
 ]

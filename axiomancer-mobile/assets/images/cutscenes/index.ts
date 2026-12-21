@@ -6,11 +6,7 @@
  * figure who tells every cutscene. T swaps an image here: a file, a line, and
  * its provenance entry. Nothing here resolves into `Potential Assets/`.
  *
- * Everything here is a TEMP stand-in (T, 2026-11-11), each with a provenance
- * entry, until T's own art arrives: the five scenes are public-domain
- * paintings (Ruisdael, Schinkel, Constable, Friedrich, Ruisdael) acquired
- * through scripts/acquire-art.mjs, and the narrator is the TOR Friar cut-out.
- * T will still replace them: a file, a line, and its provenance entry.
+ * Original scene plates and the Keeper illustration are recorded in provenance.json.
  */
 
 /** A scene's picture and the chapter's name drawn at the top left. */
@@ -46,6 +42,46 @@ export const CUTSCENE_SCENES: Readonly<Record<string, CutsceneScene>> = {
         id: 'charcoal-wood-arrival', chapter: CHARCOAL_WOOD,
         source: require('./scene-charcoal-wood-arrival.webp'),
     },
+    'gallows-crossroads': {
+        id: 'gallows-crossroads', chapter: BREAKWATER,
+        source: require('./scene-gallows-crossroads.webp'),
+    },
+    'harbour-quay': {
+        id: 'harbour-quay', chapter: BREAKWATER,
+        source: require('./scene-harbour-quay.webp'),
+    },
+    'wreck-reef': {
+        id: 'wreck-reef', chapter: BREAKWATER,
+        source: require('./scene-wreck-reef.webp'),
+    },
+    'sea-cave': {
+        id: 'sea-cave', chapter: BREAKWATER,
+        source: require('./scene-sea-cave.webp'),
+    },
+    'harbour-town': {
+        id: 'harbour-town', chapter: BREAKWATER,
+        source: require('./scene-harbour-town.webp'),
+    },
+    'lighthouse': {
+        id: 'lighthouse', chapter: BREAKWATER,
+        source: require('./scene-lighthouse.webp'),
+    },
+    'keep-gate': {
+        id: 'keep-gate', chapter: BREAKWATER,
+        source: require('./scene-keep-gate.webp'),
+    },
+    'sea-keep': {
+        id: 'sea-keep', chapter: BREAKWATER,
+        source: require('./scene-sea-keep.webp'),
+    },
+    'river-bridge': {
+        id: 'river-bridge', chapter: BREAKWATER,
+        source: require('./scene-river-bridge.webp'),
+    },
+    'walled-manor': {
+        id: 'walled-manor', chapter: BREAKWATER,
+        source: require('./scene-walled-manor.webp'),
+    },
 };
 
 /** The picture a cutscene with no (or an unknown) scene id draws: today's engraving. */
@@ -54,7 +90,7 @@ export const CUTSCENE_FALLBACK: CutsceneScene = {
     source: require('../maps/charon-crossing.webp'),
 };
 
-/** The one narrator, a full-figure cut-out standing over the panel (temp stand-in: the TOR Friar). */
+/** The one narrator, a full-figure cut-out standing over the panel. */
 export const CUTSCENE_NARRATOR: number = require('./narrator.webp');
 
 /** The scene for an id; the fallback for an absent or unknown one. */
