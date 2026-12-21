@@ -244,7 +244,7 @@
 - detail: MED from the `pass` verdict on #2048 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2048#issuecomment-7872235141). `scripts/pr-unstick.mjs:81`: [a1:logic][a1:seams][control] `check-runs?filter=all` keeps old failed attempts; `checksGreen` forgives only a replaced `cancelled` run, so a failure re-run green on the same head never unsticks (use `filter=latest`)
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [user-issue #2060] [MED] pr-resolve: pending file `plan/pending/212.1.md` will not settle on main
+### [x] [user-issue #2060] [MED] pr-resolve: pending file `plan/pending/212.1.md` will not settle on main — not reproduced on main 2026-12-21 (212.1 settled in 2785f4a5a; the Held-line stall that still strands other pending files is #2081, PR #2086)
 - category: external-issue
 - impact: 6
 - ease: 8
