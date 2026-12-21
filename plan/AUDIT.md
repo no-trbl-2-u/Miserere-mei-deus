@@ -51,6 +51,13 @@
 
 ## Pending
 
+### [ ] [tests] `DeckScreen.test.tsx:158`: Test is titled "draws the selected one in ivory" but only asserts the selected border differs from… (PR #2099 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2099 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2099#issuecomment-7921387164). `axiomancer-mobile/app/(tabs)/deck/__tests__/DeckScreen.test.tsx:158`: [tests] Test is titled "draws the selected one in ivory" but only asserts the selected border differs from the idle one; gold or any colour would pass, so the sulfur-to-parchment change is not pinned.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [debt] `status.mjs:52`: The `- Ballots seen: <ids>` line a `## Ruling` must carry is documented only in status.mjs and its… (PR #2102 review, 2026-12-21)
 - category: debt
 - impact: 5
