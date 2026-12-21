@@ -1476,6 +1476,12 @@
       "kind": "coupling",
       "from": "area:Cards",
       "to": "area:Character",
+      "file": "axiomancer-mechanics/src/Cards/card.free-lines.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Cards",
+      "to": "area:Character",
       "file": "axiomancer-mechanics/src/Cards/card.removal.pricing.ts"
     },
     {
@@ -1506,6 +1512,12 @@
       "kind": "coupling",
       "from": "area:Cards",
       "to": "area:Combat",
+      "file": "axiomancer-mechanics/src/Cards/card.free-lines.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Cards",
+      "to": "area:Combat",
       "file": "axiomancer-mechanics/src/Cards/card.removal.ts"
     },
     {
@@ -1525,6 +1537,12 @@
       "from": "area:Cards",
       "to": "area:Enemy",
       "file": "axiomancer-mechanics/src/Cards/card.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Cards",
+      "to": "area:Enemy",
+      "file": "axiomancer-mechanics/src/Cards/card.free-lines.ts"
     },
     {
       "kind": "coupling",
