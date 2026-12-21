@@ -1,7 +1,8 @@
 /**
- * A map node may name its arena plate (plan 146.3). Layouts name none yet; the
- * guard fails on any id that is not one of the twelve, and the resolver takes
- * the node's plate, else the region's default, else the fallback.
+ * A map node may name its arena plate (plan 146.3). The guard fails on any id
+ * that is not one of the twelve, and the resolver takes the node's plate, else
+ * the region's default, else the fallback. Which nodes name one is pinned in
+ * `node-plates.test.ts`.
  */
 
 import { describe, expect, it } from '@jest/globals';

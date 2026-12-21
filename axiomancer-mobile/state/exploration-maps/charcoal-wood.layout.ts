@@ -78,15 +78,15 @@ export const charcoalWoodLayout: MapLayout = {
         { id: 'cw-7',  ...at('cw-7'),  label: 'The Stone Circle', description: 'A ring of standing stones. Nothing grows inside it to be cut.' },
         { id: 'cw-8',  ...at('cw-8'),  label: 'The Great Tree', description: 'The one tree the burners never cut. Their children lie under it. Milk is left at its root.' },
         { id: 'cw-9',  ...at('cw-9'),  label: 'The Hunting Lodge', description: 'A lodge shut for the season. Its porch is dry and out of the smoke.' },
-        { id: 'cw-10', ...at('cw-10'), label: 'The Footbridge', description: 'Planks gone soft with the thaw. Charcoal in the water beneath, still roped in its sacks.' },
+        { id: 'cw-10', ...at('cw-10'), arena: 'arena-charcoal-wood-pheasantry', label: 'The Footbridge', description: 'Planks gone soft with the thaw. Charcoal in the water beneath, still roped in its sacks.' },
         // ── c3 ──
         { id: 'cw-11', ...at('cw-11'), label: 'The Stilt Cottage', description: 'Built high on stilts over the flood ground. The ladder is down.' },
-        { id: 'cw-12', ...at('cw-12'), label: 'The Root Graveyard', description: 'Graves under every root. The burners cut here first, where the growth is best.' },
+        { id: 'cw-12', ...at('cw-12'), arena: 'arena-charcoal-wood-pheasantry', label: 'The Root Graveyard', description: 'Graves under every root. The burners cut here first, where the growth is best.' },
         { id: 'cw-13', ...at('cw-13'), label: 'The Hermit’s Hut', description: 'A hut with a hearth laid and never lit.' },
         { id: 'cw-14', ...at('cw-14'), label: 'The Charcoal Clearing', description: 'Each household’s night of fire chalked on a board. Those who owe sit outside the ring and watch.' },
         // ── c4 ──
         { id: 'cw-15', ...at('cw-15'), label: 'The Woodcutters’ Camp', description: 'The burners’ fire, kept by their reeve. He will tell you the price.' },
-        { id: 'cw-16', ...at('cw-16'), label: 'The Rock Chapel', description: 'A chapel hewn in the rock. The Collier sat on its step each evening and never went in.' },
+        { id: 'cw-16', ...at('cw-16'), arena: 'arena-charcoal-wood-eldena', label: 'The Rock Chapel', description: 'A chapel hewn in the rock. The Collier sat on its step each evening and never went in.' },
         { id: 'cw-17', ...at('cw-17'), label: 'The Wayside Cross', description: 'The oldest kiln, under the cross. What he buried in its ash is yours to carry out.' },
         { id: 'cw-18', ...at('cw-18'), label: 'The Well', description: 'The one water in the wood that no one sells.' },
         { id: 'cw-19', ...at('cw-19'), label: 'The East Cave', description: 'Warm air breathes out of it in the cold months. Fewer come out than go in.' },

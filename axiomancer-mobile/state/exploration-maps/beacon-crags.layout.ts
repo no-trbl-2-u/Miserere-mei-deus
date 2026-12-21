@@ -75,16 +75,16 @@ export const beaconCragsLayout: MapLayout = {
         { id: 'bc-6',  ...at('bc-6'),  label: 'The Cliff Monastery', description: 'A house that will not buy a light. Its dead are read aloud each night.' },
         { id: 'bc-7',  ...at('bc-7'),  label: 'The Mine Entrance', description: 'Three galleries down, a hall, and a great light hanging at the bottom. The mouth is still ahead.' },
         // ── c3 ──
-        { id: 'bc-8',  ...at('bc-8'),  label: 'The Ruined Chapel', description: 'A roofless chapel for the climbers who took the beacon for the Lamp. Some were small.' },
+        { id: 'bc-8',  ...at('bc-8'),  arena: 'arena-charcoal-wood-eldena', label: 'The Ruined Chapel', description: 'A roofless chapel for the climbers who took the beacon for the Lamp. Some were small.' },
         { id: 'bc-9',  ...at('bc-9'),  label: 'The Rope Bridge', description: 'Planks lashed with gut over the gorge. One is missing, and you will know which.' },
         { id: 'bc-10', ...at('bc-10'), label: 'The Toll Gate', description: 'A bar across the stair and a booth with its shutter down. Someone is inside.' },
         // ── c4 ──
-        { id: 'bc-11', ...at('bc-11'), label: 'The Arch Bridge', description: 'The old road down, broken at its keystone. Every climber goes round by the gate now.' },
+        { id: 'bc-11', ...at('bc-11'), arena: 'arena-beacon-crags-rocky-mountains-storm', label: 'The Arch Bridge', description: 'The old road down, broken at its keystone. Every climber goes round by the gate now.' },
         { id: 'bc-12', ...at('bc-12'), label: 'The Gorge Falls', description: 'The last roofs on the way down. The falls drown out the stair.' },
-        { id: 'bc-13', ...at('bc-13'), label: 'The Quarry', description: 'Every block marked with what it pays. The stone goes down to the city.' },
+        { id: 'bc-13', ...at('bc-13'), arena: 'arena-beacon-crags-rocky-mountains-storm', label: 'The Quarry', description: 'Every block marked with what it pays. The stone goes down to the city.' },
         // ── c5 ──
         { id: 'bc-14', ...at('bc-14'), label: 'The Mountain Inn', description: 'An inn with no innkeeper. The door is on the latch for whoever is still climbing.' },
-        { id: 'bc-15', ...at('bc-15'), label: 'The Stone Gate', description: 'The Beaconward’s gate. He has kept it for a master he has never once seen.' },
+        { id: 'bc-15', ...at('bc-15'), arena: 'arena-beacon-crags-riesengebirge', label: 'The Stone Gate', description: 'The Beaconward’s gate. He has kept it for a master he has never once seen.' },
         { id: 'bc-16', ...at('bc-16'), label: 'The Tunnel Bridge', description: 'A bridge that goes into the mountain and comes out again. No wind inside.' },
         // ── c6 — the door ──
         { id: 'bc-17', ...at('bc-17'), label: 'The Glacier Shrine', description: 'A shrine in the glacier. Behind its altar the stair goes down, and warm air breathes up.' },
