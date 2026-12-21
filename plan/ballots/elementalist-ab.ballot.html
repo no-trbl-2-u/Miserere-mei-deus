@@ -1,0 +1,544 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Elementalist — A/B ballot</title>
+<!--
+  The Elementalist, A/B ballot (spec 191.11, phase DT1j), built from the ballot shell.
+  Each slot holds the family's original candidates and as many new drafts,
+  written under docs/lane-creator-drafting.md, shuffled under neutral ids.
+  Which ids are new lives only in plan/ballots/rehearsal-elementalist.md,
+  "## A/B key elementalist-ab-2026-12-21"; nothing on this page marks it.
+  The drafter's why stays in CARDS but is not shown, so no card is told
+  apart by how its why is written.
+  The drafts are ballot material only: a kept draft is recorded in the
+  result, never added to the game (spec 191, "Nothing reaches the game").
+-->
+<style>
+  /* ---- Colour tokens (light default, dark via media query or toggle) ---- */
+  :root {
+    --bg: #efe9dc;          /* page: aged paper */
+    --ink: #1b1714;         /* body text */
+    --muted: #6b6259;       /* secondary text */
+    --card: #fbf7ee;        /* card face */
+    --edge: #2a2420;        /* card border */
+    --accent: #8e1b1b;      /* banner accent */
+    --free: #3d5a40;        /* FREE line accent */
+    --paid: #7a5a12;        /* PAID line accent */
+    --art: #d9cfbd;         /* art box fill */
+    --sel: #1b1714;         /* selected card ring */
+    --btn: #1b1714;
+    --btn-ink: #fbf7ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141110; --ink: #ece4d6; --muted: #a39887; --card: #1f1a17;
+      --edge: #ece4d6; --accent: #e0504a; --free: #8fbf8f; --paid: #e0b54a;
+      --art: #2c2521; --sel: #ece4d6; --btn: #ece4d6; --btn-ink: #141110;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141110; --ink: #ece4d6; --muted: #a39887; --card: #1f1a17;
+    --edge: #ece4d6; --accent: #e0504a; --free: #8fbf8f; --paid: #e0b54a;
+    --art: #2c2521; --sel: #ece4d6; --btn: #ece4d6; --btn-ink: #141110;
+  }
+
+  /* ---- Layout ---- */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 Georgia, "Times New Roman", serif;
+  }
+  header, main, footer { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; letter-spacing: .02em; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  .legend { font-size: .9rem; color: var(--muted); margin-bottom: 16px; }
+  .legend b { color: var(--ink); }
+  .theme { float: right; }
+
+  /* One slot = heading + role + row of candidate cards + note field */
+  .slot { margin: 22px 0 8px; padding-top: 10px; border-top: 2px solid var(--edge); }
+  .slot h2 { font-size: 1.1rem; margin: 0; }
+  .slot .role { color: var(--muted); margin: 2px 0 10px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .cardwrap { display: flex; flex-direction: column; gap: 4px; }
+  .cardwrap label.card { flex: 1; }
+  .likebox { font-size: .8rem; color: var(--muted); cursor: pointer; padding: 0 4px; }
+  .likebox input { accent-color: var(--sel); margin-right: 4px; }
+  .note { width: 100%; margin-top: 8px; padding: 6px 8px; font: inherit;
+          background: var(--card); color: var(--ink); border: 1px solid var(--muted); border-radius: 4px; }
+
+  /* ---- Card face ---- */
+  label.card {
+    display: flex; flex-direction: column; cursor: pointer;
+    background: var(--card); border: 2px solid var(--edge); border-radius: 10px;
+    padding: 10px; min-height: 300px; position: relative;
+    transition: box-shadow .12s, transform .12s;
+  }
+  label.card:hover { transform: translateY(-2px); }
+  label.card.on { box-shadow: 0 0 0 4px var(--sel); }
+  .hue { font-weight: bold; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+  .name { font-weight: bold; }
+  .type { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); text-align: right; }
+  .art {
+    margin: 8px 0; height: 96px; border: 1px solid var(--edge); border-radius: 6px;
+    background: repeating-linear-gradient(45deg, var(--art) 0 6px, transparent 6px 12px);
+    display: grid; place-items: center; font-size: 2.6rem;
+  }
+  .line { margin: 4px 0; font-size: .92rem; }
+  .tag { display: inline-block; min-width: 42px; font-size: .7rem; font-weight: bold;
+         letter-spacing: .08em; padding: 1px 5px; border-radius: 3px; margin-right: 4px;
+         color: var(--card); vertical-align: 1px; }
+  .tag.free { background: var(--free); }
+  .tag.paid { background: var(--paid); }
+  .kw { font-variant: small-caps; font-weight: bold; }
+  .dur { display: flex; gap: 4px; margin: 2px 0 4px; }
+  .dur .tag { min-width: 0; }
+  .trig .ticon { display: inline-block; width: 1.3em; }
+  .why { margin-top: auto; padding-top: 8px; font-size: .8rem; color: var(--muted); font-style: italic; }
+  .pick { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; accent-color: var(--sel); }
+  .top { padding-right: 26px; }
+
+  .banner { margin: 0 0 10px; padding: 8px 10px; border: 2px dashed var(--accent); border-radius: 6px; color: var(--accent); }
+  /* ---- Tabs ---- */
+  .tabs { max-width: 1100px; margin: 0 auto; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+          position: sticky; top: 0; background: var(--bg); padding: 8px 0; z-index: 2; }
+  .tabs button { margin: 0; background: transparent; color: var(--ink); border: 2px solid var(--edge); }
+  .tabs button[aria-selected="true"] { background: var(--btn); color: var(--btn-ink); }
+  .tabs .n { font-size: .8rem; opacity: .8; margin-left: 4px; }
+  .family { font-size: .85rem; color: var(--muted); margin-left: auto; }
+  .panel[hidden] { display: none; }
+  .blurb { color: var(--muted); margin: 10px 0 0; }
+  .tally { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
+  /* ---- Footer / output ---- */
+  footer { margin-top: 28px; padding-top: 12px; border-top: 2px solid var(--edge); }
+  textarea { width: 100%; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace;
+             background: var(--card); color: var(--ink); border: 1px solid var(--muted);
+             border-radius: 4px; padding: 8px; }
+  #general { min-height: 60px; }
+  #out { min-height: 220px; margin-top: 10px; }
+  button { font: inherit; padding: 8px 18px; border-radius: 6px; border: 0;
+           background: var(--btn); color: var(--btn-ink); cursor: pointer; margin: 8px 8px 0 0; }
+  .count { color: var(--muted); margin-left: 6px; }
+</style>
+<script src="ballot-kit.js"></script>
+</head>
+<body>
+<header>
+  <button class="theme" id="themeBtn" type="button" aria-label="Toggle colour theme">◐</button>
+  <p class="banner" role="note"><b>A/B BALLOT</b> — each slot shows its original candidates and the same number of new drafts, shuffled, with nothing to say which is which. Keep one per slot as on any card ballot, and tick "liked, not chosen" on any other card you like. Nothing here enters the game.</p>
+  <h1>The Elementalist — A/B ballot</h1>
+  <p class="sub">The Elementalist: "I bend the elements." Three sub-lanes, one per tab: Payoff, Engine, Misc. 30 slots, 180 cards in all; keep about one per slot.</p>
+  <p class="legend">
+    <b>Tick</b> each card you keep. Ticking two in one slot means "merge". <b>Unticked = CUT</b>.
+    Use a slot's note box for a TWEAK (one number) or a merge rule.<br>
+    <b>DEAL</b>: damage. <b>GUARD</b>: block. <b>HEAL</b>: restore VITAE. <b>VULNERABLE</b>: the foe takes more damage from DEALs. <b>INFERNO</b> n: both sides burn, the foe for n at the start of its turn, you for half. <b>CHILL</b> n: takes n off each foe attack (its live name is BLIZZARD; this ballot keeps the word the family was drafted in). <b>FROZEN</b>: when CHILL is at least the foe's attack, its next DEAL taken is doubled. <b>STORM</b> n: the foe loses n at the start of its turn, then it grows by 1. <b>DRAW</b> n: draw n cards. "Trigger" an element: it ticks once more, now.
+    Numbers are base values before stat scaling. For reference, A Plain Blow is FREE DEAL 2 / PAID DEAL 5.<br>
+    <b>Spells:</b> a PAID Spell is EXILED after it resolves.
+    <b>Globals:</b> FREE ⏳3 = in play 3 turns, PAID ∞ = rest of combat; all open on ⟳ start of your turn. A PAID line, when there is one, shows only what changes.
+    <b>Scrap floor:</b> no line gives only "gain 1 Conviction".
+  </p>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="Sub-lanes"></nav>
+<main id="slots"></main>
+
+<footer>
+  <label for="general"><b>General notes</b> (optional)</label>
+  <textarea id="general" placeholder="Anything about the lane as a whole…"></textarea>
+  <button id="gen" type="button">Generate</button>
+  <button id="copy" type="button">Copy</button>
+  <span class="count" id="count"></span>
+  <textarea id="out" readonly placeholder="Press Save and submit or Mark complete, or Generate and copy this text back to Claude."></textarea>
+</footer>
+
+<script>
+/* =====================================================================
+   DATA — the ballot. One entry per candidate card.
+   slot: slot code; role: the slot's one-line job (shown once per slot);
+   el: optional family tag shown in the card header (an element, a sub-theme);
+   id: slot + candidate letter; type: Attack | Skill | Spell | Global;
+   free / paid: the two rules lines (plain text);
+   why: the drafter's one-line rationale.
+   ===================================================================== */
+const BALLOT_ID = 'elementalist-ab-2026-12-21';
+
+/* The second box: "liked, not chosen" on each candidate and a short why beside a
+   keep. A card-family ballot leaves it true; any other ballot sets it false and
+   shows neither (it adds `| liked:` and `| reason:` to a slot's verdict line only
+   when one is filled in, so a blank ballot reads exactly as before). */
+const LIKED_BOX = true;
+
+const TABS = [
+  {key: "P",name: "Payoff",blurb: "Benefits for having the elements up on the foe (and, for Fire, on you)."},
+  {key: "E",name: "Engine",blurb: "Puts INFERNO, CHILL and STORM up and makes them grow; E-10 is the bend."},
+  {key: "M",name: "Misc",blurb: "Related utility: putting out your own fire, Frost sustain, DRAW, extending the elements."},
+];
+
+const SLOTS = [
+  {slot: "P-01",el: "🔥",role: "Attack — DEAL more for the foe's INFERNO (capped)",glyph: "🔥"},
+  {slot: "P-02",el: "🔥",role: "Attack — a huge DEAL that also sets you burning",glyph: "☄"},
+  {slot: "P-03",el: "❄",role: "Skill — GUARD equal to the foe's CHILL",glyph: "🛡"},
+  {slot: "P-04",el: "❄",role: "Attack — Shatter: PAID spends the CHILL for more",glyph: "❅"},
+  {slot: "P-05",el: "⚡",role: "Spell — cash out: the foe pays for its STORM",glyph: "⚡"},
+  {slot: "P-06",el: "⚡",role: "Skill — GUARD that grows with the STORM",glyph: "🌀"},
+  {slot: "P-07",el: "🔥❄",role: "Attack — a hit built for FROZEN, plus INFERNO (balanced damage)",glyph: "♨"},
+  {slot: "P-08",el: "❄⚡",role: "Skill — sustain while CHILL and STORM are both up",glyph: "☂"},
+  {slot: "P-09",el: "🔥⚡",role: "Attack — high risk: grows with your own INFERNO and the STORM",glyph: "🌋"},
+  {slot: "P-10",el: "all",role: "Global — rewards each different element on the foe",glyph: "☯"},
+  {slot: "E-01",el: "🔥",role: "Spell — INFERNO (both burn)",glyph: "🔥"},
+  {slot: "E-02",el: "🔥",role: "Attack — DEAL, then INFERNO",glyph: "🗡"},
+  {slot: "E-03",el: "❄",role: "Spell — CHILL",glyph: "❄"},
+  {slot: "E-04",el: "❄",role: "Skill — GUARD and CHILL",glyph: "🧊"},
+  {slot: "E-05",el: "⚡",role: "Spell — STORM",glyph: "☁"},
+  {slot: "E-06",el: "⚡",role: "Spell — the STORM grows faster",glyph: "🌪"},
+  {slot: "E-07",el: "⚡",role: "Skill — DRAW, and add STORM",glyph: "🃏"},
+  {slot: "E-08",el: "🔥❄",role: "Spell — fire and frost on the foe, without burning you",glyph: "♨"},
+  {slot: "E-09",el: "❄⚡",role: "Global — CHILL and STORM every turn",glyph: "🌨"},
+  {slot: "E-10",el: "all",role: "Spell — BEND: turn one element into another",glyph: "⇄"},
+  {slot: "M-01",el: "🔥",role: "Skill — put yourself out (the Fire safety valve)",glyph: "💧"},
+  {slot: "M-02",el: "❄",role: "Skill — HEAL that grows with the foe's CHILL",glyph: "✚"},
+  {slot: "M-03",el: "⚡",role: "Skill — DRAW",glyph: "🂠"},
+  {slot: "M-04",el: "all",role: "Spell — extend: feed every element already up",glyph: "⏳"},
+  {slot: "M-05",el: "all",role: "Skill — Conviction for each element on the foe",glyph: "✦"},
+  {slot: "M-06",el: "❄",role: "Skill — GUARD, better while the foe is FROZEN",glyph: "🛡"},
+  {slot: "M-07",el: "⚡",role: "Spell — VULNERABLE and STORM (a cross-lane keyword)",glyph: "🜲"},
+  {slot: "M-08",el: "⚡",role: "Global — DRAW every turn",glyph: "🌩"},
+  {slot: "M-09",el: "🔥",role: "Skill — pass the flame: move your INFERNO onto the foe",glyph: "🕯"},
+  {slot: "M-10",el: "⚡",role: "Skill — eye of the storm: defence from the STORM",glyph: "👁"},
+];
+
+const CARDS = [
+  {id: "P-01a",type: "Attack",free: "INFERNO 2, then DEAL 4.",paid: "INFERNO 2, then DEAL 4. Trigger the foe's INFERNO.",why: "Light it, hit it, and let it burn now."},
+  {id: "P-01b",type: "Attack",free: "DEAL 3, + the foe's INFERNO.",paid: "DEAL 6, + twice the foe's INFERNO.",why: "The burn is the bonus; no cap."},
+  {id: "P-01c",type: "Attack",free: "DEAL 4, +1 per INFERNO on the foe (max +6).",paid: "DEAL 9, +2 per INFERNO on the foe (max +16).",why: "Reads the burn's strength; capped."},
+  {id: "P-01d",type: "Attack",free: "DEAL 3, INFERNO 2.",paid: "DEAL 8; the foe loses its INFERNO once more, now.",why: "Sets up, then cashes in a tick early."},
+  {id: "P-01e",type: "Attack",free: "DEAL 5.",paid: "DEAL 8, doubled if the foe is burning.",why: "One yes/no check, no arithmetic."},
+  {id: "P-01f",type: "Attack",free: "DEAL 5. If the foe is burning, INFERNO 1.",paid: "DEAL 10. If the foe is burning, double its INFERNO.",why: "Feeds a fire already lit."},
+  {id: "P-02a",type: "Attack",free: "DEAL 8; you take INFERNO 2.",paid: "DEAL 20; you take INFERNO 4.",why: "The purest risk: a big hit and you burn."},
+  {id: "P-02b",type: "Attack",free: "INFERNO 3, DEAL 5.",paid: "INFERNO 3, DEAL 5, then trigger your INFERNO and the foe's.",why: "Both burn now, the foe harder."},
+  {id: "P-02c",type: "Attack",free: "You take INFERNO 2, then DEAL 9.",paid: "You take INFERNO 4, then DEAL 18.",why: "The price first, then the blow."},
+  {id: "P-02d",type: "Attack",free: "DEAL 7; you take INFERNO 3.",paid: "DEAL 8, twice; you take INFERNO 3 after each.",why: "Two hits for FROZEN or VULNERABLE; you burn twice."},
+  {id: "P-02e",type: "Attack",free: "You take INFERNO 2, then DEAL 4 + your INFERNO.",paid: "You take INFERNO 4, then DEAL 8 + twice your INFERNO.",why: "The more you burn, the harder you hit."},
+  {id: "P-02f",type: "Attack",free: "DEAL 6.",paid: "DEAL 18; INFERNO 8 (you and the foe both burn).",why: "Safe FREE; PAID burns everybody."},
+  {id: "P-03a",type: "Skill",free: "GUARD equal to the foe's CHILL (max 8).",paid: "GUARD twice the foe's CHILL (max 20).",why: "Frost's two walls stack: CHILL cuts the hit, GUARD blocks the rest."},
+  {id: "P-03b",type: "Skill",free: "GUARD 3, CHILL 1.",paid: "GUARD 6, + the foe's CHILL (max +12).",why: "Never blank, even with no CHILL up."},
+  {id: "P-03c",type: "Skill",free: "GUARD 4.",paid: "GUARD 10, or 20 if the foe is FROZEN.",why: "Rewards hitting the freeze bar."},
+  {id: "P-03d",type: "Skill",free: "GUARD 3, + the foe's CHILL.",paid: "GUARD 3, + the foe's CHILL. The CHILL does not drop this round.",why: "A floor of GUARD, and the frost kept."},
+  {id: "P-03e",type: "Global",trig: "turn",body: "GUARD equal to the foe's CHILL.",paidDelta: null,why: "A standing rhythm: the frost walls you every turn."},
+  {id: "P-03f",type: "Skill",free: "GUARD 4; if the foe has CHILL, GUARD 4 more.",paid: "GUARD 8; if the foe has CHILL, GUARD 8 more.",why: "Any frost doubles the wall; flat numbers."},
+  {id: "P-04a",type: "Attack",free: "DEAL 5.",paid: "Spend all the foe's CHILL: DEAL 6, +2 per CHILL spent (max +20).",why: "Trades your defence for a finisher."},
+  {id: "P-04b",type: "Attack",free: "DEAL 4, or 8 if the foe has CHILL.",paid: "DEAL 10; spend half the foe's CHILL to DEAL that much again.",why: "Keeps half the wall."},
+  {id: "P-04c",type: "Attack",free: "DEAL 3, CHILL 2.",paid: "DEAL 12. If the foe is FROZEN, it stays FROZEN after this hit.",why: "One freeze doubles two hits."},
+  {id: "P-04d",type: "Attack",free: "DEAL 3, + the foe's CHILL.",paid: "Spend all the foe's CHILL: it becomes INFERNO on the foe, then DEAL 6.",why: "Shatter into steam: the frost turns to fire."},
+  {id: "P-04e",type: "Attack",free: "DEAL 4, CHILL 1.",paid: "Spend all the foe's CHILL: DEAL 4, + 3 per CHILL spent.",why: "Build the frost, then break it."},
+  {id: "P-04f",type: "Attack",free: "DEAL 5, or 10 if the foe is FROZEN.",paid: "Spend all the foe's CHILL: the foe is FROZEN now, then DEAL 10.",why: "Spend the frost to freeze, then the hit lands doubled."},
+  {id: "P-05a",type: "Spell",free: "DEAL equal to the foe's STORM.",paid: "DEAL three times the foe's STORM. EXILE.",why: "A DEAL, so VULNERABLE and FROZEN add to it."},
+  {id: "P-05b",type: "Spell",free: "STORM 1, DRAW 1.",paid: "Double the foe's STORM, then trigger it. EXILE.",why: "Double it, then let it break."},
+  {id: "P-05c",type: "Spell",free: "The foe loses VITAE equal to its STORM.",paid: "The foe loses twice its STORM; the STORM ends.",why: "PAID trades the whole storm for one strike."},
+  {id: "P-05d",type: "Spell",free: "STORM 1; DEAL equal to the foe's STORM.",paid: "DEAL twice the foe's STORM (max 30).",why: "Goes through DEAL, so FROZEN and VULNERABLE apply: a bridge to Frost."},
+  {id: "P-05e",type: "Spell",free: "DEAL 3.",paid: "The foe loses its STORM now (an extra tick); the STORM grows by 1.",why: "An extra tick that also speeds the storm."},
+  {id: "P-05f",type: "Spell",free: "STORM 2.",paid: "Trigger the foe's STORM three times. EXILE.",why: "Grow it, then cash it out at once."},
+  {id: "P-06a",type: "Skill",free: "GUARD 4.",paid: "GUARD 6, STORM 2.",why: "A plain block that feeds the storm."},
+  {id: "P-06b",type: "Skill",free: "GUARD 3, DRAW 1.",paid: "GUARD 5, + the foe's STORM (max +12). DRAW 1.",why: "Block plus a card."},
+  {id: "P-06c",type: "Skill",free: "GUARD equal to the foe's STORM (max 8).",paid: "GUARD twice the foe's STORM (max 20).",why: "Storm's defensive half."},
+  {id: "P-06d",type: "Global",trig: "turn",body: "GUARD equal to the foe's STORM.",paidDelta: null,why: "A standing rhythm: the wall grows as the storm does."},
+  {id: "P-06e",type: "Skill",free: "GUARD 3, STORM 1.",paid: "GUARD 6, STORM 2.",why: "A flat wall that feeds the storm."},
+  {id: "P-06f",type: "Skill",free: "GUARD 4; if the foe has 4 or more STORM, DRAW 1.",paid: "GUARD 8; if the foe has 4 or more STORM, DRAW 2.",why: "A big storm keeps the hand moving."},
+  {id: "P-07a",type: "Attack",free: "DEAL 5. If the foe is FROZEN, INFERNO 3.",paid: "DEAL 10. If the foe is FROZEN, double its INFERNO.",why: "The frozen hit also stokes the fire."},
+  {id: "P-07b",type: "Attack",free: "DEAL 4, twice.",paid: "DEAL 4, twice; then trigger the foe's INFERNO.",why: "Two hits, so FROZEN doubles one and the fire burns after."},
+  {id: "P-07c",type: "Attack",free: "CHILL 2, DEAL 4.",paid: "DEAL 9, twice; then INFERNO 3.",why: "The first hit eats FROZEN, then the fire is set."},
+  {id: "P-07d",type: "Attack",free: "CHILL 2, INFERNO 2, DEAL 3.",paid: "CHILL 4, INFERNO 4, DEAL 6.",why: "Frost and fire up, then the hit."},
+  {id: "P-07e",type: "Attack",free: "DEAL 5, INFERNO 2.",paid: "DEAL 10, INFERNO 4; if the foe is FROZEN, the INFERNO is doubled too.",why: "Shatter and burn."},
+  {id: "P-07f",type: "Attack",free: "DEAL 4, or 8 if the foe has both CHILL and INFERNO.",paid: "DEAL 10, or 22 if the foe has both.",why: "The pair check in its plainest form."},
+  {id: "P-08a",type: "Skill",free: "GUARD 4; HEAL 2 if the foe has CHILL and STORM.",paid: "GUARD 8; HEAL 5 if both are up.",why: "Long, sustainable defence."},
+  {id: "P-08b",type: "Global",trig: "turn",body: "If the foe has CHILL and STORM, HEAL 2 and GUARD 2.",paidDelta: null,why: "A standing rhythm for the long game."},
+  {id: "P-08c",type: "Skill",free: "HEAL 3.",paid: "HEAL 4; CHILL 2, STORM 2.",why: "Heals and keeps both running."},
+  {id: "P-08d",type: "Skill",free: "GUARD equal to the foe's CHILL + STORM.",paid: "GUARD twice the foe's CHILL + STORM.",why: "Both elements build the wall."},
+  {id: "P-08e",type: "Skill",free: "HEAL 3; if the foe has CHILL and STORM, DRAW 1.",paid: "HEAL 6; if the foe has CHILL and STORM, DRAW 2.",why: "Sustain that pays more with both up."},
+  {id: "P-08f",type: "Skill",free: "GUARD equal to the foe's CHILL + STORM (max 10).",paid: "The same (max 24); this GUARD lasts into your next turn.",why: "One number from two elements; PAID carries over."},
+  {id: "P-09a",type: "Attack",free: "DEAL 4, + your INFERNO (max +6).",paid: "DEAL 8, + your INFERNO + the foe's STORM (max +24).",why: "The more you burn, the harder you hit."},
+  {id: "P-09b",type: "Attack",free: "DEAL 5; you take INFERNO 2.",paid: "DEAL 10; the STORM grows by 2; you take INFERNO 3.",why: "You burn, the storm speeds up."},
+  {id: "P-09c",type: "Attack",free: "DEAL 3, + your INFERNO + the foe's STORM.",paid: "DEAL 6, + twice your INFERNO and the foe's STORM.",why: "Your fire and their storm both feed it."},
+  {id: "P-09d",type: "Attack",free: "DEAL 5; the STORM grows by 1; you take INFERNO 1.",paid: "DEAL 10; the STORM grows by 2; you take INFERNO 2.",why: "Flat risk, flat reward."},
+  {id: "P-09e",type: "Attack",free: "DEAL 3, STORM 1.",paid: "DEAL 6, doubled if you are burning and the foe has STORM.",why: "An all-in check."},
+  {id: "P-09f",type: "Attack",free: "DEAL 4, + your INFERNO.",paid: "DEAL 4, + your INFERNO, then trigger the foe's STORM.",why: "The burning hit breaks the storm."},
+  {id: "P-10a",type: "Global",trig: "turn",body: "If the foe has two or more elements, DEAL 5.",paidDelta: "DEAL 4 per element instead (two or more).",why: "Pairs are the goal; one threshold."},
+  {id: "P-10b",type: "Global",trig: "turn",body: "GUARD 2 for each element on the foe.",paidDelta: "DEAL 3 for each instead.",why: "Mirrors Blood Price P-10c: defence FREE, offence PAID."},
+  {id: "P-10c",type: "Global",trig: "turn",body: "DEAL 2 for each element on the foe.",paidDelta: "DEAL 3 for each instead.",why: "Rewards running all three."},
+  {id: "P-10d",type: "Global",trig: "turn",body: "HEAL 1 and DEAL 1 for each element on the foe.",paidDelta: null,why: "Each element is a little of both."},
+  {id: "P-10e",type: "Global",trig: "turn",body: "If the foe has all three elements, DEAL 8.",paidDelta: null,why: "One big reward for the full set."},
+  {id: "P-10f",type: "Global",trig: "turn",body: "Gain 1 Conviction and GUARD 1 for each element on the foe.",paidDelta: null,why: "Each element pays out in dice and wall."},
+  {id: "E-01a",type: "Spell",free: "INFERNO 2, DRAW 1.",paid: "INFERNO 6, then trigger the foe's INFERNO. EXILE.",why: "Light it and burn it now."},
+  {id: "E-01b",type: "Spell",free: "INFERNO 4.",paid: "INFERNO 9.",why: "The base fire."},
+  {id: "E-01c",type: "Spell",free: "INFERNO 2, DEAL 3.",paid: "INFERNO 6; you take no INFERNO from this card.",why: "PAID tilts the whole burn onto the foe."},
+  {id: "E-01d",type: "Spell",free: "INFERNO 3.",paid: "INFERNO 9. EXILE.",why: "Plain fire, three times over."},
+  {id: "E-01e",type: "Spell",free: "INFERNO 2; HEAL 2.",paid: "Double the foe's INFERNO; yours stays as it is. EXILE.",why: "The fire grows on the foe alone."},
+  {id: "E-01f",type: "Spell",free: "INFERNO 3, GUARD 2.",paid: "INFERNO 8, GUARD 5.",why: "The block offsets your half of the burn."},
+  {id: "E-02a",type: "Attack",free: "DEAL 5.",paid: "DEAL 8, then INFERNO equal to half the damage dealt (max 8).",why: "The harder the hit, the hotter the fire."},
+  {id: "E-02b",type: "Attack",free: "DEAL 3, then INFERNO 3.",paid: "DEAL 5, twice; INFERNO 2 after each.",why: "Two applications for two hits."},
+  {id: "E-02c",type: "Attack",free: "DEAL 3, then INFERNO 2 on the foe only.",paid: "DEAL 6, then INFERNO 4 on the foe only.",why: "A burn that spares you."},
+  {id: "E-02d",type: "Attack",free: "DEAL 3, INFERNO 1, twice.",paid: "DEAL 3, INFERNO 1, four times.",why: "Each hit adds a little fire."},
+  {id: "E-02e",type: "Attack",free: "DEAL 4, then double the foe's INFERNO.",paid: "DEAL 8, then double the foe's INFERNO.",why: "A hit that fans the flames."},
+  {id: "E-02f",type: "Attack",free: "DEAL 4, then INFERNO 2.",paid: "DEAL 9, then INFERNO 4.",why: "Hit and ignite."},
+  {id: "E-03a",type: "Spell",free: "CHILL 2, GUARD 2.",paid: "Double the foe's CHILL. EXILE.",why: "Doubled frost, now."},
+  {id: "E-03b",type: "Spell",free: "CHILL 3.",paid: "CHILL 9. EXILE.",why: "Plain frost, three times over."},
+  {id: "E-03c",type: "Spell",free: "CHILL 2; if the foe is FROZEN, DRAW 1.",paid: "CHILL 6; the foe is FROZEN now. EXILE.",why: "Freeze it outright."},
+  {id: "E-03d",type: "Spell",free: "CHILL 2.",paid: "CHILL 5; the foe's CHILL does not drop next round.",why: "Slows the thaw."},
+  {id: "E-03e",type: "Spell",free: "CHILL 2, DRAW 1.",paid: "CHILL 6, DRAW 1.",why: "Never a dead card."},
+  {id: "E-03f",type: "Spell",free: "CHILL 3.",paid: "CHILL 7.",why: "The base frost."},
+  {id: "E-04a",type: "Skill",free: "CHILL 2, then GUARD equal to the foe's CHILL.",paid: "CHILL 4, then GUARD twice the foe's CHILL.",why: "Set the frost up, then wall from it."},
+  {id: "E-04b",type: "Skill",free: "CHILL 3.",paid: "CHILL 5, then GUARD equal to the foe's CHILL (max 12).",why: "Order matters: CHILL first, then the GUARD reads it."},
+  {id: "E-04c",type: "Global",trig: "turn",body: "CHILL 1, GUARD 2.",paidDelta: null,why: "A standing rhythm of frost and wall."},
+  {id: "E-04d",type: "Skill",free: "GUARD 3, CHILL 2.",paid: "GUARD 7, CHILL 4.",why: "Both Frost walls in one card."},
+  {id: "E-04e",type: "Skill",free: "GUARD 4.",paid: "GUARD 7; GUARD left unused after the foe's attack becomes CHILL.",why: "A block that is never wasted."},
+  {id: "E-04f",type: "Skill",free: "Double the foe's CHILL; GUARD 2.",paid: "Triple the foe's CHILL; GUARD 4.",why: "Grow the frost already up, with a little wall."},
+  {id: "E-05a",type: "Spell",free: "STORM 2.",paid: "STORM 2; for the rest of combat it grows by 2 each turn instead of 1.",why: "A slow start, a faster storm."},
+  {id: "E-05b",type: "Spell",free: "STORM 1, GUARD 3.",paid: "STORM 3, then trigger the foe's STORM. EXILE.",why: "Start it, then break it once now."},
+  {id: "E-05c",type: "Spell",free: "STORM 1; the STORM grows by 1.",paid: "Triple the foe's STORM. EXILE.",why: "Feed a storm already up."},
+  {id: "E-05d",type: "Spell",free: "STORM 2.",paid: "STORM 5.",why: "The base storm."},
+  {id: "E-05e",type: "Spell",free: "STORM 1, DRAW 1.",paid: "STORM 3, DRAW 2.",why: "Storm's utility from the start."},
+  {id: "E-05f",type: "Spell",free: "STORM 2.",paid: "STORM 6. EXILE.",why: "Plain storm, three times over."},
+  {id: "E-06a",type: "Spell",free: "The STORM grows by 2.",paid: "The STORM grows by 6. EXILE.",why: "A burst of growth now."},
+  {id: "E-06b",type: "Spell",free: "The STORM grows by 1; GUARD 2.",paid: "Double the foe's STORM. EXILE.",why: "Doubled, all at once."},
+  {id: "E-06c",type: "Spell",free: "STORM 1; the STORM grows by 1 now.",paid: "The STORM doubles now (max +15).",why: "A spike instead of a ramp."},
+  {id: "E-06d",type: "Spell",free: "The STORM grows by 2 now.",paid: "The STORM grows by 1 more each turn for the rest of combat.",why: "The ramp itself."},
+  {id: "E-06e",type: "Global",trig: "turn",body: "The STORM grows by 1 more.",paidDelta: null,why: "A standing rhythm: the storm grows faster for good."},
+  {id: "E-06f",type: "Spell",free: "DRAW 1; the STORM grows by 1.",paid: "DRAW 2; the STORM grows by 3.",why: "Draw and growth together."},
+  {id: "E-07a",type: "Skill",free: "STORM 1, then DRAW 1 per 3 STORM on the foe.",paid: "STORM 2, then DRAW 1 per 2 STORM on the foe.",why: "A big storm fills the hand."},
+  {id: "E-07b",type: "Skill",free: "DRAW 2.",paid: "DRAW 2, then STORM equal to the cards in your hand (max 5).",why: "A big hand, a big storm."},
+  {id: "E-07c",type: "Skill",free: "DRAW 1; STORM 1 for each card drawn this turn.",paid: "DRAW 2; STORM 1 for each card drawn this turn.",why: "Every card drawn feeds the storm."},
+  {id: "E-07d",type: "Skill",free: "DRAW 1, STORM 1.",paid: "DRAW 2, STORM 2.",why: "The plain utility card."},
+  {id: "E-07e",type: "Global",trig: "turn",body: "DRAW 1, STORM 1.",paidDelta: null,why: "A standing rhythm of cards and storm."},
+  {id: "E-07f",type: "Skill",free: "GUARD 2, DRAW 1.",paid: "DRAW 2, STORM 3, GUARD 4.",why: "Utility that also blocks."},
+  {id: "E-08a",type: "Spell",free: "Move your INFERNO onto the foe; CHILL 1.",paid: "Move your INFERNO onto the foe, doubled; CHILL 3. EXILE.",why: "Your fire goes to the foe, frost with it."},
+  {id: "E-08b",type: "Spell",free: "CHILL 2, INFERNO 2 on the foe only.",paid: "CHILL 6, INFERNO 6 on the foe only. EXILE.",why: "Both on the foe, three times over."},
+  {id: "E-08c",type: "Spell",free: "CHILL 3.",paid: "CHILL 3; INFERNO 6 on the foe only.",why: "Safe FREE; the fire only on PAID."},
+  {id: "E-08d",type: "Spell",free: "CHILL 2, INFERNO 2.",paid: "Steam: remove your INFERNO; the foe gains that much CHILL and INFERNO.",why: "Your burn becomes the foe's problem twice over."},
+  {id: "E-08e",type: "Spell",free: "INFERNO 2 on the foe only; GUARD 2.",paid: "Double the foe's CHILL and INFERNO. EXILE.",why: "Doubles what is already up."},
+  {id: "E-08f",type: "Spell",free: "CHILL 2; INFERNO 2 on the foe only.",paid: "CHILL 4; INFERNO 5 on the foe only.",why: "The frost damps your half of the fire."},
+  {id: "E-09a",type: "Global",trig: "turn",body: "CHILL 2.",paidDelta: "Also STORM 1.",why: "Frost first; PAID adds the storm."},
+  {id: "E-09b",type: "Global",trig: "turn",body: "CHILL 1, STORM 1.",paidDelta: null,why: "Both, a little each turn."},
+  {id: "E-09c",type: "Global",trig: "turn",body: "CHILL 1, and the STORM grows by 1.",paidDelta: null,why: "Both slow engines, every turn."},
+  {id: "E-09d",type: "Global",trig: "turn",body: "CHILL equal to half the foe's STORM (max 4).",paidDelta: "CHILL equal to the foe's STORM (max 6) instead.",why: "The storm brings the cold."},
+  {id: "E-09e",type: "Global",trig: "turn",body: "If the foe has STORM, CHILL 2.",paidDelta: null,why: "The storm brings the frost."},
+  {id: "E-09f",type: "Global",trig: "turn",body: "The STORM grows by 1, and the foe's CHILL does not drop.",paidDelta: null,why: "Keeps both climbing."},
+  {id: "E-10a",type: "Spell",free: "Turn your INFERNO into CHILL on the foe, keeping its number.",paid: "Turn your INFERNO into INFERNO, CHILL and STORM on the foe, each at its number. EXILE.",why: "Your own fire, bent outward three ways."},
+  {id: "E-10b",type: "Spell",free: "Turn the foe's CHILL into STORM, keeping its number.",paid: "Turn every element on the foe into STORM, adding their numbers, then trigger it. EXILE.",why: "Everything becomes storm, and breaks."},
+  {id: "E-10c",type: "Spell",free: "Choose one: INFERNO 3, CHILL 3 or STORM 2.",paid: "BEND every element on the foe into one you choose, adding their numbers.",why: "FREE picks the element; PAID fuses them."},
+  {id: "E-10d",type: "Spell",free: "BEND: turn one element on the foe into another, keeping its number.",paid: "BEND, then that element +3.",why: "The fantasy card, plain."},
+  {id: "E-10e",type: "Spell",free: "DEAL 3.",paid: "Swap the numbers of two elements on the foe. DRAW 1.",why: "Safe FREE; PAID rearranges the board."},
+  {id: "E-10f",type: "Spell",free: "BEND one element on the foe into another, keeping its number; DRAW 1.",paid: "BEND every element on the foe into one, adding their numbers, then double it. EXILE.",why: "Gather the weather into one and double it."},
+  {id: "M-01a",type: "Skill",free: "HEAL 3.",paid: "Remove your INFERNO; for the rest of combat, INFERNO burns only the foe. EXILE.",why: "Fire immunity, once per combat."},
+  {id: "M-01b",type: "Skill",free: "Remove your INFERNO.",paid: "Remove your INFERNO; HEAL twice what it was.",why: "Put it out, and heal from it."},
+  {id: "M-01c",type: "Skill",free: "GUARD 3; your INFERNO drops by 2.",paid: "Remove your INFERNO; GUARD equal to what it was.",why: "Never blank."},
+  {id: "M-01d",type: "Skill",free: "Your INFERNO drops by 2; HEAL 2.",paid: "Your INFERNO drops by 4; HEAL 4.",why: "Flat numbers, cooled a little."},
+  {id: "M-01e",type: "Skill",free: "Remove your INFERNO.",paid: "Remove your INFERNO; HEAL 5.",why: "The plain safety valve."},
+  {id: "M-01f",type: "Skill",free: "Remove your INFERNO; CHILL equal to it.",paid: "Remove your INFERNO; CHILL and GUARD equal to it.",why: "Your fire turns to frost on the foe."},
+  {id: "M-02a",type: "Skill",free: "HEAL 3.",paid: "HEAL 8; CHILL 2.",why: "Heal and keep the cold up."},
+  {id: "M-02b",type: "Skill",free: "HEAL equal to the foe's CHILL (max 6).",paid: "The same (max 15); the CHILL does not drop this round.",why: "A pure reader."},
+  {id: "M-02c",type: "Skill",free: "HEAL 2, + the foe's CHILL (max +4).",paid: "HEAL 4, + twice the foe's CHILL (max +12).",why: "Frost sustain."},
+  {id: "M-02d",type: "Skill",free: "HEAL equal to the foe's CHILL.",paid: "HEAL twice the foe's CHILL.",why: "The frost is the heal; no cap."},
+  {id: "M-02e",type: "Global",trig: "turn",body: "If the foe has CHILL, HEAL 2.",paidDelta: null,why: "A standing rhythm of frost sustain."},
+  {id: "M-02f",type: "Skill",free: "CHILL 1, HEAL 2.",paid: "CHILL 2, HEAL 4.",why: "A flat pair, doubled."},
+  {id: "M-03a",type: "Skill",free: "DRAW 1, STORM 1.",paid: "DRAW 2, or 4 if the foe has STORM.",why: "The storm rewards you with cards."},
+  {id: "M-03b",type: "Skill",free: "DRAW 1, GUARD 2.",paid: "DRAW 2; gain 2 Conviction.",why: "Cards and fuel."},
+  {id: "M-03c",type: "Spell",free: "DRAW 1, gain 1 Conviction.",paid: "DRAW 3, gain 3 Conviction. EXILE.",why: "A burst of cards and dice."},
+  {id: "M-03d",type: "Skill",free: "DRAW 2.",paid: "DRAW 4.",why: "Plain draw, doubled."},
+  {id: "M-03e",type: "Skill",free: "DRAW 1, HEAL 2.",paid: "DRAW 2, HEAL 4.",why: "Draw that also mends."},
+  {id: "M-03f",type: "Skill",free: "DRAW 2.",paid: "DRAW 3, GUARD 3.",why: "The plain draw."},
+  {id: "M-04a",type: "Spell",free: "No element on the foe drops this round; DRAW 1.",paid: "Double each element on the foe. EXILE.",why: "Hold them, or double them."},
+  {id: "M-04b",type: "Spell",free: "The foe's lowest element rises to match its highest.",paid: "Every element on the foe rises to match its highest, then +2. EXILE.",why: "Levels the weather up."},
+  {id: "M-04c",type: "Spell",free: "GUARD 3.",paid: "Each element on the foe +2.",why: "Safe FREE."},
+  {id: "M-04d",type: "Spell",free: "The foe's CHILL does not drop this round; DRAW 1.",paid: "For 2 rounds, no element on the foe weakens or ends.",why: "Stops the clocks."},
+  {id: "M-04e",type: "Spell",free: "Each element on the foe +1.",paid: "Each element on the foe +3. EXILE.",why: "Feed them all, three times over."},
+  {id: "M-04f",type: "Spell",free: "INFERNO on the foe lasts 1 more turn; CHILL 1; the STORM grows by 1.",paid: "INFERNO lasts 3 more turns; CHILL 3; the STORM grows by 2.",why: "Feeds whatever is already up."},
+  {id: "M-05a",type: "Skill",free: "Gain 1 Conviction per element on the foe; DRAW 1.",paid: "Gain 2 Conviction per element on the foe; DRAW 2.",why: "Dice and cards for the weather up."},
+  {id: "M-05b",type: "Skill",free: "GUARD 2.",paid: "Gain 3 Conviction if the foe has two or more elements; otherwise 2.",why: "Never blank."},
+  {id: "M-05c",type: "Skill",free: "Gain 1 Conviction per element on the foe; GUARD 2.",paid: "Gain 2 Conviction per element on the foe.",why: "Pairs pay for Conviction cards."},
+  {id: "M-05d",type: "Skill",free: "Gain 2 Conviction; if the foe has all three elements, gain 2 more.",paid: "Gain 4 Conviction; if the foe has all three elements, gain 4 more.",why: "Pays anyway, more for the full set."},
+  {id: "M-05e",type: "Global",trig: "turn",body: "If the foe has two or more elements, gain 2 Conviction.",paidDelta: null,why: "A standing rhythm for a mixed deck."},
+  {id: "M-05f",type: "Skill",free: "DRAW 1; gain 1 Conviction.",paid: "DRAW 1; gain 2 Conviction per element on the foe (max 6).",why: "A card plus fuel."},
+  {id: "M-06a",type: "Skill",free: "GUARD 5; if the foe is FROZEN, CHILL 2.",paid: "GUARD 10; if the foe is FROZEN, CHILL 4.",why: "The wall keeps the foe frozen."},
+  {id: "M-06b",type: "Skill",free: "GUARD 4, doubled if the foe is FROZEN.",paid: "GUARD 9, doubled if the foe is FROZEN.",why: "The plain rule."},
+  {id: "M-06c",type: "Skill",free: "GUARD 3, HEAL 2 if the foe is FROZEN.",paid: "GUARD 6, HEAL 4 if the foe is FROZEN.",why: "The frozen turn is a mending turn."},
+  {id: "M-06d",type: "Skill",free: "GUARD 3, CHILL 1.",paid: "GUARD 6; if the foe is FROZEN, also HEAL 4.",why: "A freeze buys a breather."},
+  {id: "M-06e",type: "Global",trig: "turn",body: "If the foe is FROZEN, GUARD 4.",paidDelta: null,why: "A standing wall while the frost holds."},
+  {id: "M-06f",type: "Skill",free: "GUARD 5.",paid: "GUARD 6; this turn the foe is FROZEN if its CHILL is at least half its attack.",why: "Lowers the freeze bar once."},
+  {id: "M-07a",type: "Spell",free: "VULNERABLE +10% for 1 turn.",paid: "VULNERABLE +20% for 2 turns; DRAW 2.",why: "Setup plus cards."},
+  {id: "M-07b",type: "Spell",free: "VULNERABLE +5% per STORM on the foe, for 1 turn.",paid: "VULNERABLE +15% per STORM on the foe, for 1 turn. EXILE.",why: "The storm opens the foe; no cap."},
+  {id: "M-07c",type: "Spell",free: "STORM 2.",paid: "VULNERABLE +5% per STORM on the foe (max +50%) for 2 turns.",why: "The storm softens the foe."},
+  {id: "M-07d",type: "Spell",free: "VULNERABLE +10% for 1 turn, STORM 1.",paid: "VULNERABLE +25% for 2 turns, STORM 3.",why: "Setup for DEAL; a STORM tick is plain loss, so VULNERABLE does not touch it."},
+  {id: "M-07e",type: "Spell",free: "STORM 1, VULNERABLE +10% for 1 turn.",paid: "STORM 3, VULNERABLE +30% for 2 turns. EXILE.",why: "Both up, three times over."},
+  {id: "M-07f",type: "Spell",free: "VULNERABLE +10% for 1 turn, DRAW 1.",paid: "VULNERABLE +25% for 1 turn, then DEAL equal to the foe's STORM. EXILE.",why: "Open it, then a DEAL the size of the storm."},
+  {id: "M-08a",type: "Global",trig: "turn",body: "DRAW 1.",paidDelta: null,why: "Steady card advantage."},
+  {id: "M-08b",type: "Global",trig: "turn",body: "DRAW 1 if the foe has two or more elements.",paidDelta: null,why: "Draw while the weather is mixed."},
+  {id: "M-08c",type: "Global",trig: "turn",body: "DRAW 1, GUARD 1.",paidDelta: null,why: "A card and a little wall each turn."},
+  {id: "M-08d",type: "Global",trig: "turn",body: "DRAW 1 if the foe has STORM.",paidDelta: "Also, the STORM grows by 1.",why: "Tied to the storm."},
+  {id: "M-08e",type: "Global",trig: "turn",body: "STORM 1.",paidDelta: "Also DRAW 1.",why: "The storm first; cards on PAID."},
+  {id: "M-08f",type: "Global",trig: "turn",body: "DRAW 1; you take INFERNO 1.",paidDelta: null,why: "The fire's price for a full hand."},
+  {id: "M-09a",type: "Skill",free: "Move your INFERNO onto the foe; DRAW 1.",paid: "Move your INFERNO onto the foe; DRAW 2.",why: "Pass the flame and keep moving."},
+  {id: "M-09b",type: "Skill",free: "GUARD 3.",paid: "Move your INFERNO onto the foe; DEAL 5.",why: "Safe FREE."},
+  {id: "M-09c",type: "Attack",free: "Move your INFERNO onto the foe, then DEAL 3.",paid: "Move your INFERNO onto the foe, then DEAL 3 + the foe's INFERNO.",why: "The passed flame adds to the hit."},
+  {id: "M-09d",type: "Skill",free: "Move 2 of your INFERNO onto the foe.",paid: "Move all your INFERNO onto the foe, then trigger the foe's INFERNO.",why: "Pass it, then let it burn now."},
+  {id: "M-09e",type: "Skill",free: "Move half your INFERNO onto the foe.",paid: "Move all of it; HEAL what was moved.",why: "Out of danger, and healed."},
+  {id: "M-09f",type: "Skill",free: "Move your INFERNO onto the foe.",paid: "Move your INFERNO onto the foe, doubled.",why: "The bend, in fire form."},
+  {id: "M-10a",type: "Global",trig: "turn",body: "If the foe has STORM, GUARD 3.",paidDelta: null,why: "A standing calm while the storm blows."},
+  {id: "M-10b",type: "Skill",free: "GUARD 3, or 6 if the foe has STORM.",paid: "This turn, take 1 less damage per STORM on the foe (max 8).",why: "Defence from the storm's size."},
+  {id: "M-10c",type: "Skill",free: "GUARD 2, DRAW 1.",paid: "Until your next turn, the foe's attacks deal half its STORM less (max 6).",why: "A Frost-like effect from Storm: the Frost + Storm pair."},
+  {id: "M-10d",type: "Skill",free: "CHILL equal to the foe's STORM.",paid: "CHILL twice the foe's STORM.",why: "The storm cools the foe's blows."},
+  {id: "M-10e",type: "Skill",free: "HEAL 2, STORM 1.",paid: "HEAL equal to the foe's STORM (max 12).",why: "The storm as sustain."},
+  {id: "M-10f",type: "Skill",free: "GUARD 3, + the foe's STORM.",paid: "GUARD 6, + twice the foe's STORM.",why: "The eye: the storm walls you."},
+];
+
+/* The closed trigger set this family uses. */
+const TRIGGERS = {
+  turn:  { icon: '⟳', text: 'Start of your turn:' },
+};
+
+/* =====================================================================
+   RENDER — pure helpers that turn data into DOM nodes.
+   ===================================================================== */
+
+/** Escape text for safe insertion as HTML. */
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/** Wrap the known keywords in styled spans. */
+const markKeywords = (s) =>
+  esc(s).replace(/\b(DEAL|GUARD|HEAL|VULNERABLE|EXILE|BEND|INFERNO|CHILL|FROZEN|STORM|DRAW)\b/g, '<span class="kw">$1</span>');
+
+/** Body of a Global card: duration badges, trigger line, optional PAID delta. */
+const globalBody = (card) => {
+  const t = TRIGGERS[card.trig];
+  return `
+    <div class="dur"><span class="tag free">FREE ⏳3</span><span class="tag paid">PAID ∞</span></div>
+    <div class="line trig"><span class="ticon" aria-hidden="true">${t.icon}</span><b>${markKeywords(t.text)}</b> ${markKeywords(card.body)}</div>
+    ${card.paidDelta ? `<div class="line"><span class="tag paid">PAID</span>${markKeywords(card.paidDelta)}</div>` : ''}`;
+};
+
+/** FREE and PAID lines for every non-Global card. */
+const plainBody = (card) => `
+    <div class="line"><span class="tag free">FREE</span>${markKeywords(card.free)}</div>
+    <div class="line"><span class="tag paid">PAID</span>${markKeywords(card.paid)}</div>`;
+
+/** Build one card face as an HTML string. */
+const cardHtml = (card, glyph, el) => `
+  <div class="cardwrap">
+  <label class="card" data-id="${card.id}">
+    <input class="pick" type="checkbox" value="${card.id}" aria-label="Keep ${card.id}">
+    <div class="top"><span class="name">${card.id}</span><span class="type">${card.type}${el ? ` · ${el}` : ''}</span></div>
+    <div class="art" aria-hidden="true">${glyph}</div>
+    ${card.type === 'Global' ? globalBody(card) : plainBody(card)}
+  </label>${LIKED_BOX ? `
+  <label class="likebox"><input class="like" type="checkbox" value="${card.id}" aria-label="Liked, not chosen: ${card.id}">liked, not chosen</label>` : ''}
+  </div>`;
+
+/** Build one slot section: heading, role, its candidate cards, a note box. */
+const slotHtml = (s) => `
+  <section class="slot" data-slot="${s.slot}">
+    <h2>${s.slot}</h2>
+    <p class="role">${esc(s.role)}</p>
+    <div class="row">${CARDS.filter((c) => c.id.startsWith(s.slot)).map((c) => cardHtml(c, s.glyph, s.el)).join('')}</div>
+    ${LIKED_BOX ? `<input class="note" type="text" data-reason="${s.slot}" placeholder="Why this keep, in a few words (optional)">` : ''}
+    <input class="note" type="text" data-note="${s.slot}" placeholder="Note for ${s.slot}: TWEAK / merge rule / colour (optional)">
+  </section>`;
+
+/** One tab panel: blurb and its slots. Hidden unless it is the active tab. */
+const panelHtml = (t, i) => `
+  <div class="panel" id="panel-${t.key}" role="tabpanel" ${i ? 'hidden' : ''}>
+    <p class="blurb"><b>${t.name}</b>: ${esc(t.blurb)}</p>
+    ${SLOTS.filter((s) => s.slot.startsWith(t.key + '-')).map(slotHtml).join('')}
+  </div>`;
+
+/** Tab button with a live "kept / total" counter. */
+const tabHtml = (t, i) =>
+  `<button type="button" role="tab" data-tab="${t.key}" aria-selected="${i === 0}">${t.name}<span class="n" data-n="${t.key}"></span></button>`;
+
+document.getElementById('slots').innerHTML = TABS.map(panelHtml).join('');
+document.getElementById('tabs').innerHTML = TABS.map(tabHtml).join('');
+
+/** Show one tab's panel, hide the others. */
+const showTab = (key) => {
+  document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === key)));
+  TABS.forEach((t) => { document.getElementById(`panel-${t.key}`).hidden = t.key !== key; });
+};
+document.getElementById('tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tab]');
+  if (b) showTab(b.dataset.tab);
+});
+
+/* =====================================================================
+   STATE — read straight from the DOM (the kit saves and restores it).
+   ===================================================================== */
+
+/** Ids of every ticked card. */
+const kept = () => [...document.querySelectorAll('.pick:checked')].map((i) => i.value);
+
+/** Update the selected-card ring and the running counts. */
+const refresh = () => {
+  const k = kept();
+  document.querySelectorAll('label.card').forEach((l) =>
+    l.classList.toggle('on', l.querySelector('.pick').checked));
+  document.getElementById('count').textContent = `${k.length} kept of ${CARDS.length}`;
+  TABS.forEach((t) => {
+    const cards = CARDS.filter((c) => c.id.startsWith(t.key + '-'));
+    const here = k.filter((id) => id.startsWith(t.key + '-'));
+    document.querySelector(`[data-n="${t.key}"]`).textContent = `${here.length}/${cards.length}`;
+  });
+};
+/* A card cannot be both kept and "liked, not chosen": the last tick wins. */
+document.getElementById('slots').addEventListener('change', (e) => {
+  const box = e.target;
+  if (!box.checked || !box.closest) return;
+  const wrap = box.closest('.cardwrap');
+  if (!wrap) return;
+  const other = wrap.querySelector(box.classList.contains('pick') ? '.like' : '.pick');
+  if (other) other.checked = false;
+});
+document.getElementById('slots').addEventListener('change', refresh);
+refresh();
+
+/* =====================================================================
+   OUTPUT — build the plain-text verdict sheet from the current picks.
+   ===================================================================== */
+
+/** One line per slot: KEEP / MERGE / CUT, the cut candidates, liked, the reason, the note. */
+const slotLine = (s, keptIds) => {
+  const ids = CARDS.filter((c) => c.id.startsWith(s.slot)).map((c) => c.id);
+  const liked = LIKED_BOX ? [...document.querySelectorAll('.like:checked')].map((i) => i.value) : [];
+  const reasonBox = LIKED_BOX ? document.querySelector(`[data-reason="${s.slot}"]`) : null;
+  const note = document.querySelector(`[data-note="${s.slot}"]`).value;
+  return BallotKit.cardVerdictLine(s.slot, ids, keptIds, liked, reasonBox ? reasonBox.value : '', note);
+};
+
+/** The whole sheet: header, the kept count, one line per slot, general notes. */
+const sheet = () => {
+  const k = kept();
+  const general = document.getElementById('general').value.trim();
+  return [
+    'BALLOT — The Elementalist, A/B (elementalist-ab-2026-12-21)',
+    `kept ${k.length} of ${CARDS.length}`,
+    ...TABS.flatMap((t) => [
+      `-- ${t.name} --`,
+      ...SLOTS.filter((s) => s.slot.startsWith(t.key + '-')).map((s) => slotLine(s, k)),
+    ]),
+    general ? `general: ${general}` : null,
+  ].filter(Boolean).join('\n');
+};
+
+/* Generate, Copy, autosave, Clear, Save and submit and Mark complete come from the ballot kit. */
+BallotKit.mount({ ballotId: BALLOT_ID, sheet, onChange: refresh });
+
+/* Theme toggle: flips data-theme on <html>; no storage. */
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme
+    ? root.dataset.theme === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+});
+</script>
+</body>
+</html>

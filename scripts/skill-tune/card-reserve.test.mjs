@@ -19,6 +19,10 @@ function scratch(edit = (t) => t, extra = {}) {
   for (const f of FAMILIES) {
     for (const ext of ['md', 'ballot.html']) cpSync(`plan/ballots/rehearsal-${f}.${ext}`, join(root, `plan/ballots/rehearsal-${f}.${ext}`))
   }
+  // the pages the live ledgers' A/B keys name (spec 191.11), so a key already in a ledger still reads
+  for (const f of FAMILIES) {
+    for (const m of readFileSync(`plan/ballots/rehearsal-${f}.md`, 'utf8').matchAll(/^page: (plan\/ballots\/\S+)$/gm)) cpSync(m[1], join(root, m[1]))
+  }
   const ledger = join(root, LEDGER)
   writeFileSync(ledger, edit(readFileSync(ledger, 'utf8')))
   for (const [name, text] of Object.entries(extra)) writeFileSync(join(root, name), text)
