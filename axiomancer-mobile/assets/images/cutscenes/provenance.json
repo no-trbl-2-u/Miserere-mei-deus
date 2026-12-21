@@ -1,108 +1,255 @@
 [
   {
-    "generated_by": "user-supplied",
-    "date": "2026-11-11",
-    "tool": "external-illustration (torio, Javardry free material pack), cut out and re-encoded",
-    "prompt": "The narrator for every cutscene (T, 2026-11-11: \"All cutscenes should have the same narrator for now\"). TEMP stand-in: the TOR Friar, supplied by T in the pilot run for 172.3 until T makes the narrator figure. Copied out of the sorted entity library (Potential Assets store, portraits/Friar.jpg) and never read from it by code.",
-    "spec_section": "172 (CU1c), A6",
-    "covers": [
-      "narrator.webp (TOR Friar, Friar.jpg; temp stand-in, T will replace it)"
-    ],
-    "used_by": [
-      "assets/images/cutscenes/index.ts (CUTSCENE_NARRATOR)"
-    ],
-    "license": "open source (T, 2026-10-29, D115); artist's free-material grant in docs/licences/torio-javardry.md",
-    "license_note": "Art by torio. T, 2026-10-29, D115: all game images are open source. The artist's own licence note is docs/licences/torio-javardry.md.",
-    "post_process": "Black ground flood-filled away from the edges (max channel < 12), alpha blurred 1.2 px, trimmed to the figure, 249x640, WebP q44 (alpha q80, sharp). Replaces the Hermit copy narrator-standin.webp."
-  },
-  {
-    "generated_by": "public-domain-acquisition",
-    "date": "2026-11-11",
-    "tool": "scripts/acquire-art.mjs (Commons API + sharp)",
-    "source": "https://commons.wikimedia.org/wiki/File:The_Windmill_at_Wijk_bij_Duurstede_1670_Ruisdael.jpg",
-    "artist": "Jacob van Ruisdael",
-    "license": "Public domain",
-    "license_verified": "read from the Commons imageinfo extmetadata at acquisition, not asserted by the operator",
-    "post_process": "grayscale, brightness 0.62 / contrast 1.08 toward the void, longest edge <= 640px, WebP q44",
-    "covers": [
-      "scene-windmill-headland.webp"
-    ],
-    "used_by": [
-      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES)"
-    ],
-    "prompt": "TEMP stand-in scene picture (T, 2026-11-11: use a public-domain painting for now; T will still replace it). ",
-    "spec_section": "172 (CU1c), A6"
-  },
-  {
-    "generated_by": "public-domain-acquisition",
-    "date": "2026-11-11",
-    "tool": "scripts/acquire-art.mjs (Commons API + sharp)",
-    "source": "https://commons.wikimedia.org/wiki/File:Karl_Friedrich_Schinkel_Gotische_Kirche_auf_einem_Felsen_am_Meer.jpg",
-    "artist": "Karl Friedrich Schinkel",
-    "license": "Public domain",
-    "license_verified": "read from the Commons imageinfo extmetadata at acquisition, not asserted by the operator",
-    "post_process": "grayscale, brightness 0.62 / contrast 1.08 toward the void, longest edge <= 640px, WebP q44",
-    "covers": [
-      "scene-clifftop-chapel.webp"
-    ],
-    "used_by": [
-      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES)"
-    ],
-    "prompt": "TEMP stand-in scene picture (T, 2026-11-11: use a public-domain painting for now; T will still replace it). ",
-    "spec_section": "172 (CU1c), A6"
-  },
-  {
-    "generated_by": "public-domain-acquisition",
-    "date": "2026-11-11",
-    "tool": "scripts/acquire-art.mjs (Commons API + sharp)",
-    "source": "https://commons.wikimedia.org/wiki/File:John_Constable_-_Hadleigh_Castle_-_Google_Art_Project.jpg",
-    "artist": "John Constable",
-    "license": "Public domain",
-    "license_verified": "read from the Commons imageinfo extmetadata at acquisition, not asserted by the operator",
-    "post_process": "grayscale, brightness 0.62 / contrast 1.08 toward the void, longest edge <= 640px, WebP q44",
-    "covers": [
-      "scene-old-watchtower.webp"
-    ],
-    "used_by": [
-      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES)"
-    ],
-    "prompt": "TEMP stand-in scene picture (T, 2026-11-11: use a public-domain painting for now; T will still replace it). ",
-    "spec_section": "172 (CU1c), A6"
-  },
-  {
-    "generated_by": "public-domain-acquisition",
-    "date": "2026-11-11",
-    "tool": "scripts/acquire-art.mjs (Commons API + sharp)",
-    "source": "https://commons.wikimedia.org/wiki/File:Caspar_David_Friedrich_-_Der_Watzmann.jpg",
-    "artist": "Caspar David Friedrich",
-    "license": "Public domain",
-    "license_verified": "read from the Commons imageinfo extmetadata at acquisition, not asserted by the operator",
-    "post_process": "grayscale, brightness 0.62 / contrast 1.08 toward the void, longest edge <= 640px, WebP q44",
-    "covers": [
-      "scene-high-pass.webp"
-    ],
-    "used_by": [
-      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES)"
-    ],
-    "prompt": "TEMP stand-in scene picture (T, 2026-11-11: use a public-domain painting for now; T will still replace it). ",
-    "spec_section": "172 (CU1c), A6"
-  },
-  {
-    "generated_by": "public-domain-acquisition",
-    "date": "2026-11-11",
-    "tool": "scripts/acquire-art.mjs (Commons API + sharp)",
-    "source": "https://commons.wikimedia.org/wiki/File:Jacob_van_Ruisdael_-_The_Great_Forest_-_Google_Art_Project.jpg",
-    "artist": "Jacob van Ruisdael",
-    "license": "Public domain",
-    "license_verified": "read from the Commons imageinfo extmetadata at acquisition, not asserted by the operator",
-    "post_process": "grayscale, brightness 0.62 / contrast 1.08 toward the void, longest edge <= 640px, WebP q44",
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "Create a new original landscape cutscene plate for Miserere Mei, Deus, precisely composed for a 640 × 544 opaque WebP (20:17 aspect). Use all three attached repository images as direct visual references: the river bridge is the architectural continuity reference, the sacred grove is the woodland darkness and atmosphere reference, and the high pass is the directional engraving/hatching and weathered stone reference. Match their shared restrained neutral monochrome visual language, not their individual compositions. Viewpoint: standing at the far end of that very same long medieval stone river bridge, looking off it into the Charcoal Wood; fitted block parapets and worn uneven stone roadway consistent with the bridge image, just the last parapet stones and the roadway's edge visible in the near foreground, leading naturally toward the woods. Beyond, wide woodland clearings cut in rough concentric rings, stumps marking the rings; substantial distinct patches of completely burnt trees, charred bare snapped trunks and blackened ground contrasted with dark surviving canopy. In the central midground, exactly ONE low domed charcoal clamp banked under wet turf, serving as the men's single campfire. At its edge a pin-thin cut seam of small etched-white embers, the ONLY light source. Exactly TWO unique charcoal burners gathered beside it; one lean older man in a weathered short hooded coat, shoulders bent, one younger broad-shouldered man in a rough collarless coat and cap; distinct silhouettes, different seated poses, both back or three-quarter back to viewer, one long rake resting across the older man's knees, the other tending the same mound with a short tool. No other people, no repeated figures, no additional mounds or fire sources. Smoke seeps faintly from the single cut seam and gathers into ONE flat dense shelf of standing smoke beneath the woodland canopy, like a second lower sky, NOT billowing pillars or clouds. No celestial light or luminous sky; the ember seam gives a faint localized illumination to the men's silhouettes. Phone-readable large shapes: bridge, two unique men and one mound clearly separated in the central field, surrounded by simplified dark masses. Original full-bleed 19th-century Gustave Doré-style wood and steel engraving: dense directional crosshatching, subtle fine etched whites, crisp deep ink blacks, convincing terrain and weathered masonry; textured rather than photographic, opaque neutral grayscale, no tint. Already dark with overall mean luminance around 40–70 of 255: avoid bright external highlights or broad pale skies, but keep central silhouettes legible. No text, letters, numbers, signature, frame, border, animals, birds, insects or fish. Landscape 20:17 aspect with safe crop margins, full bleed.",
+    "prompt_file": "scene-charcoal-wood-arrival.prompt.txt",
+    "post_process": "Reference-directed generation with dark values baked into the source composition; neutral grayscale, Lanczos centre-cover export 640×544 opaque WebP q88, method 6. Decoded mean luminance 54.93/255; no further darkening. Verified two distinct men, one clamp, burned tree patches, horizontal smoke shelf, stone bridge foreground.",
     "covers": [
       "scene-charcoal-wood-arrival.webp"
     ],
     "used_by": [
-      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES)"
+      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
     ],
-    "prompt": "TEMP stand-in scene picture (T, 2026-11-11: use a public-domain painting for now; T will still replace it). ",
-    "spec_section": "172 (CU1c), A6"
+    "reference_images": [
+      "https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b3923c8a9092bdfe9ceb83cebcb1d1be2b7d69e2/axiomancer-mobile/assets/images/cutscenes/scene-river-bridge.webp",
+      "https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/8e04596d60059b2302dc048357898a18c3698401/axiomancer-mobile/assets/images/combat/arena-charcoal-wood-sacred-grove.webp",
+      "https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b3923c8a9092bdfe9ceb83cebcb1d1be2b7d69e2/axiomancer-mobile/assets/images/cutscenes/scene-high-pass.webp"
+    ],
+    "replace": "temp, replace before release of ACT 1 (T, 2026-12-21)"
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "A hidden cove deep beneath a black cliff overhang, low view from the mouth across a still lead-grey strip of water and shingle. Broken ribs of wreckwood protrude from the shingle. Far back in the shelter, a small low fire silhouettes exactly seven seated men, each with a readable head silhouette, sitting close as if exhausted after loss. Off to one side an eighth man alone, with his back turned to the fire, coils line by feel. In the foreground a faint glow caught low in submerged weed softly contours a tiny patch of otherwise motionless water. Exactly two light sources: the low fire and the very dim cold weed glow, both shown as neutral greyscale luminance. No daylight, stars, moon, lanterns or reflected sky. Keep the overhang black. Quiet dread, with relief and grief in their posture. Original full-bleed 19th-century Gustave Doré-style steel engraving for Miserere Mei, Deus, landscape 5:4 composed for 640 × 512 pixels. Opaque neutral monochrome, dense directional crosshatching, etched whites, deep ink blacks, dramatic chiaroscuro, physical historical textures. Keep the focal silhouettes readable at phone size after a grayscale grade at brightness 0.62 and contrast 1.08. No text, letters, numbers, signature, frame, border, animals, birds, insects or fish.",
+    "prompt_file": "scene-sea-cave.prompt.txt",
+    "post_process": "Aspect-fitted and resized to requested pixel dimensions, neutral grayscale opaque WebP; brightness/contrast proofed separately.",
+    "covers": [
+      "scene-sea-cave.webp"
+    ],
+    "used_by": [
+      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
+    ]
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "Create one full-bleed, opaque landscape plate composed for 640 × 480 (4:3). A historical Gustave Doré wood engraving in neutral grayscale, with hand-cut crosshatching, deep ink blacks, pale paper lights, and strong value separation that survives a brightness multiplier of 0.62 and contrast of 1.08. From the landward side, show a small stone chapel at the lip of a sea cliff under wind-driven low cloud. Its door and windows face inland toward a dark keep far down the coast. Inside the open door hangs one faintly luminous white glass float where the altar lamp would be. It casts a narrow pale wedge across the threshold and wind-flattened grass. Show curved ruts where the chapel was dragged around, readable as parallel tracks. Keep the chapel and threshold light in the central field for a mobile crop and leave the upper left quiet for an external label. Bleak, quiet, devotional, sea-worn. No frame, border, text, letters, numerals, people, animals, birds, insects, fish or other lights.",
+    "prompt_file": "scene-clifftop-chapel.prompt.txt",
+    "post_process": "Aspect-fitted and resized to requested pixel dimensions, neutral grayscale opaque WebP; brightness/contrast proofed separately.",
+    "covers": [
+      "scene-clifftop-chapel.webp"
+    ],
+    "used_by": [
+      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
+    ]
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "Create a single original monochrome scene plate for the mobile dark fantasy RPG Miserere Mei, Deus. Compose a 5:4 landscape image for a 640 × 512 opaque, full-bleed WebP destination. Draw it in the manner of Gustave Doré’s nineteenth-century wood engravings: dense deliberate cross-hatching, broken ink strokes on weathered surfaces, deep blacks, dramatic restrained light, and a clear hierarchy of big shapes. Use black, grey and bare-paper tonal values only. Keep the primary silhouette and its light edges readable at small sizes after a grayscale grade at brightness 0.62 and contrast 1.08. Fill the frame to every edge. No border, margin, inset, vignette frame, lettering, text, numerals, signature, watermark, animals, birds, insects, or fish. Show a narrow winding cliff road with cropped grass and scattered low sea thrift, climbing from foreground to a tall pale medieval stone lighthouse on the headland. Stage the tower at a useful scale, its lamp room clearly dark and empty in the silhouette. The sea lies far below as a nearly black plane. Place one small old man in a weathered coat partway up the path, seen from behind carrying a closed book, climbing toward the lighthouse door. The only light is the thin pale dusk horizon behind the tower. It makes a narrow bright edge along the stone silhouette and clarifies the ribbon of road. The road leads the eye from the old man to the silent tower. No lamp, flame, beam, lit windows, moon, extra figures, or other light sources.",
+    "prompt_file": "scene-lighthouse.prompt.txt",
+    "post_process": "Aspect-fitted and resized to requested pixel dimensions, neutral grayscale opaque WebP; brightness/contrast proofed separately.",
+    "covers": [
+      "scene-lighthouse.webp"
+    ],
+    "used_by": [
+      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
+    ],
+    "replace": "temp, replace before release of ACT 1 (T, 2026-12-21)"
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "Create one full-bleed, opaque landscape plate composed for 640 × 512 (5:4). A historical Gustave Doré wood engraving in neutral grayscale, with hand-cut crosshatching, deep ink blacks, pale paper lights, and strong value separation that survives a brightness multiplier of 0.62 and contrast of 1.08. An empty narrow mountain road climbs in visible switchbacks through bare rock, with thin remnants of snow caught in cracks. It leads to a low dry-stone hut at the saddle. A single abandoned cooking pot sits beside its dark door. A cold low sun behind the hut makes a bright notch in the pale sky between the slopes and silhouettes the hut. Use that notch and the winding road to lead the eye to the door. Keep the hut and switchbacks in the central field for a mobile crop and the upper left quiet for an external label. Bleak, quiet and devotional. No frame, border, text, letters, numerals, people, animals, birds, insects, fish or other lights.",
+    "prompt_file": "scene-high-pass.prompt.txt",
+    "post_process": "Aspect-fitted and resized to requested pixel dimensions, neutral grayscale opaque WebP; brightness/contrast proofed separately.",
+    "covers": [
+      "scene-high-pass.webp"
+    ],
+    "used_by": [
+      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
+    ]
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "A walled medieval working harbour at night, seen from the wet stone quay. Low tarred hulls crowd the water, stacked wicker creels rise on the quay and nets hang drying like shrouds. A few small men hunch over a rope coil in the dark. Put a stout iron post with an unmistakably empty fire pan in the near foreground where the edge of the pan and slick post can take the light. Beyond the harbour mole, an enormous old hulk lies chained to the inner wall. Pale moon through very thin cloud is the ONLY light, silvering the wet quay stones and post. The black tarred hulls and far hulk must still read as distinct shapes. No flame, lanterns or lit windows. Original full-bleed 19th-century Gustave Doré-style steel engraving for Miserere Mei, Deus, landscape 5:4 composed for 640 × 512 pixels. Opaque neutral monochrome, dense directional crosshatching, etched whites, deep ink blacks, dramatic chiaroscuro, physical historical textures. Keep the focal silhouettes readable at phone size after a grayscale grade at brightness 0.62 and contrast 1.08. No text, letters, numbers, signature, frame, border, animals, birds, insects or fish.",
+    "prompt_file": "scene-harbour-quay.prompt.txt",
+    "post_process": "Aspect-fitted and resized to requested pixel dimensions, neutral grayscale opaque WebP; brightness/contrast proofed separately.",
+    "covers": [
+      "scene-harbour-quay.webp"
+    ],
+    "used_by": [
+      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
+    ]
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "Create a single original monochrome scene plate for the mobile dark fantasy RPG Miserere Mei, Deus. Compose a 5:4 landscape image for a 640 × 512 opaque, full-bleed WebP destination. Draw it in the manner of Gustave Doré’s nineteenth-century wood engravings: dense deliberate cross-hatching, broken ink strokes on weathered surfaces, deep blacks, dramatic restrained light, and a clear hierarchy of big shapes. Use black, grey and bare-paper tonal values only. Keep the primary silhouette and its light edges readable at small sizes after a grayscale grade at brightness 0.62 and contrast 1.08. Fill the frame to every edge. No border, margin, inset, vignette frame, lettering, text, numerals, signature, watermark, animals, birds, insects, or fish. Show an oblique view of a causeway of fitted stones crossing black water to a dark sea keep built into rock. The causeway leads from the foreground directly to the massive oak gate, set low in the heavy stone keep. Along the nearest tide line a small row of offerings is legible: a tongueless bell tipped enough to see its empty mouth, a comb, and a christening spoon. Many faint humanlike upright silhouettes stand quietly in the shallows on either side, all facing the keep, discernible through restrained grey hatching and without individual faces. At the far end a lone soldier in a heavy coat kneels at a low grate in the iron-banded oak gate and pushes one piece of bread through. Bring the gate action close enough to read at small size. A faint cold glow at the foot of the grate is the only light. It just touches the bread, lower ironwork, and kneeling silhouette. Quiet, sea-worn, and devotional. No torch, moon, glowing windows, other lights, or gore.",
+    "prompt_file": "scene-keep-gate.prompt.txt",
+    "post_process": "Aspect-fitted and resized to requested pixel dimensions, neutral grayscale opaque WebP; brightness/contrast proofed separately.",
+    "covers": [
+      "scene-keep-gate.webp"
+    ],
+    "used_by": [
+      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
+    ],
+    "replace": "temp, replace before release of ACT 1 (T, 2026-12-21)"
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "At ebb tide a small broken wooden fishing boat lies athwart the outer reef. The reef itself is a huge fossil-pale jawbone, with curved teeth, wide empty sockets and surf pushing in and out among them. Stage the boat diagonally, visibly wedged in a gap between teeth, small against the jaw. Nets lie heaped aboard and the oars are shipped inside the boat. Low grey dawn directly behind the reef is the ONLY light, outlining the long curved teeth and rims of the sockets. Let the receding and advancing tide register as broken white hatching near the bone without blowing out the black sea. An empty shore and empty boat, no people. Original full-bleed 19th-century Gustave Doré-style steel engraving for Miserere Mei, Deus, landscape 5:4 composed for 640 × 512 pixels. Opaque neutral monochrome, dense directional crosshatching, etched whites, deep ink blacks, dramatic chiaroscuro, physical historical textures. Keep the focal silhouettes readable at phone size after a grayscale grade at brightness 0.62 and contrast 1.08. No text, letters, numbers, signature, frame, border, animals, birds, insects or fish.",
+    "prompt_file": "scene-wreck-reef.prompt.txt",
+    "post_process": "Aspect-fitted and resized to requested pixel dimensions, neutral grayscale opaque WebP; brightness/contrast proofed separately.",
+    "covers": [
+      "scene-wreck-reef.webp"
+    ],
+    "used_by": [
+      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
+    ],
+    "replace": "temp, replace before release of ACT 1 (T, 2026-12-21)"
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "Create a single full-length transparent cutout sprite for a Japanese fantasy RPG, using the attached narrator friar only as a reference for fine ink contour linework, economical cel shading, muted color, eye-level front-on framing and narrow full-length composition. The new character is the Keeper, the last lamplighter, a slightly stooped, patient, courteous guide of ambiguous intent. A plain long hooded coat in muted charcoal and slate with thin worn hems drapes nearly to the ground, with feet included beneath it. The dark hood completely obscures his upper face and eyes, leaving only a quiet, weathered lower face visible. Bare hands fold naturally low in front, with subtle old healed chain or winch scars on the hands and no soot. Restrained muted dark palette, subtle cool slate highlights that preserve the silhouette against a dark game backdrop, fine hand-drawn ink contours and shaped cel shadows. Fit the hood, hands, coat and feet into a centered, uncropped upright silhouette roughly 249:640 in proportion, with clean transparent space around it. Output only the character on genuine transparent alpha, with no backdrop, ground plane, cast shadow, engraving, staff, lamp, flame, emitted light, weapon, crest, gold, letters, text, numerals, animals, birds, insects or fish.",
+    "prompt_file": "narrator.webp.prompt.txt",
+    "post_process": "Full-figure native alpha; transparent 249x640 WebP, centred without distortion.",
+    "covers": [
+      "narrator.webp"
+    ],
+    "used_by": [
+      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
+    ],
+    "replace": "temp, replace before release of ACT 1 (T, 2026-12-21)"
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "Create a 5:4 landscape, opaque, edge-to-edge cutscene plate for Miserere Mei, Deus. An original 19th-century Gustave Doré-style monochrome steel engraving with dense fine crosshatching, deep black ink, dramatic value structure, and sea-worn, devotional austerity. View from just inside the entrance to a round, windowless medieval stone room under the Sea Keep. One shut sea door stands opposite. A small, brilliant white flame burns directly on the bare stone floor and is the sole source of light. Beyond the flame coils a long, pale, finely scaled supernatural lord, the cursed humanoid Saint Beneath. An old man's calm human face, eyes closed, is clearly set into the front of his elongated form. Make the human countenance and the unsettling curve of this one figure distinct. Orderly rows of small tithes and ordinary belongings lie on the floor around him. The light is uncanny and entirely shadowless. The flame, lord, offerings and architecture cast absolutely no shadows. Describe form and masonry using close-spaced ink marks, never a drop shadow. Keep the flame and pale lord legible at 640×512 after grayscale, brightness 0.62 and contrast 1.08. No typography, letters, numbers, borders, signatures, animals, birds, insects or fish.",
+    "prompt_file": "scene-sea-keep.prompt.txt",
+    "post_process": "Aspect-fitted and resized to requested pixel dimensions, neutral grayscale opaque WebP; brightness/contrast proofed separately.",
+    "covers": [
+      "scene-sea-keep.webp"
+    ],
+    "used_by": [
+      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
+    ],
+    "replace": "temp, replace before release of ACT 1 (T, 2026-12-21)"
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "Create a 5:4 landscape, opaque, edge-to-edge cutscene plate for Miserere Mei, Deus. An original 19th-century Gustave Doré-style monochrome steel engraving with dense fine crosshatching, deep black ink, dramatic value structure, and sea-worn, devotional austerity. Seen at dusk from the near bank, a modest medieval stone bridge leads across the whole width of a river to low wooded country. At the near bridgehead, make a heavy linked chain taut horizontally across the roadway at chest height between two stone posts. A plain stool and a small pot of something warm sit beside a post. View diagonally from the near approach so the roadway, the chain across it, and the water beside and below it are legible at once. The river has an unmistakable hard division at midstream: transparent near-bank water with stones dimly visible beneath the surface and opaque grey far-bank water, the two currents touching without mixing. Behind the far bank, a low, long bank of standing smoke stretches like a second sky. The sole light is a faint grey glow low behind that smoke at the far end of the bridge. Preserve the stone span, chain silhouette, and two river tones at 640×512 after grayscale, brightness 0.62 and contrast 1.08. No people, typography, letters, numbers, borders, signatures, animals, birds, insects or fish.",
+    "prompt_file": "scene-river-bridge.prompt.txt",
+    "post_process": "Aspect-fitted and resized to requested pixel dimensions, neutral grayscale opaque WebP; brightness/contrast proofed separately.",
+    "covers": [
+      "scene-river-bridge.webp"
+    ],
+    "used_by": [
+      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
+    ]
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "Create one full-bleed, opaque landscape plate composed for 640 × 544 (20:17). A historical Gustave Doré wood engraving in neutral grayscale, with hand-cut crosshatching, deep ink blacks, pale paper lights, and strong value separation that survives a brightness multiplier of 0.62 and contrast of 1.08. A squat, square, lone stone watchtower stands on a bare headland in heavy fog. Its slit window is shuttered and its door is ajar. Inside the dark doorway, give just a glimpse of a rough table and a blank open book. Fog erases the sea and the end of the headland. A weak sun behind the fog creates a pale field that silhouettes the tower and draws long, soft shadows across the ground. Keep the tower and doorway in the central field for a mobile crop and the upper left quiet for an external label. Bleak, quiet, devotional, sea-worn. No frame, border, text, letters, numerals, people, animals, birds, insects, fish or other lights.",
+    "prompt_file": "scene-old-watchtower.prompt.txt",
+    "post_process": "Aspect-fitted and resized to requested pixel dimensions, neutral grayscale opaque WebP; brightness/contrast proofed separately.",
+    "covers": [
+      "scene-old-watchtower.webp"
+    ],
+    "used_by": [
+      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
+    ]
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "A bare windswept heath at night beneath an immense, almost black sky. A fork in the rough tracks opens at the foot of a tall weathered oak gallows frame, centered against the horizon. An empty iron fire basket hangs from its transverse arm. Low cairns of stacked stones follow the ditch in the foreground, casting long shadows. On the far black heath, barely visible, a long single file of thin walking silhouettes recedes into darkness, an impression of thirty-one shadows, with indistinct faces and bodies. The ONLY light is a very thin cold moon low behind the frame, keeping its worn beam and cresset in striking silhouette and catching the cairns along one edge. No flame, stars, bodies hanging or extra light sources. Original full-bleed 19th-century Gustave Doré-style steel engraving for Miserere Mei, Deus, landscape 5:4 composed for 640 × 512 pixels. Opaque neutral monochrome, dense directional crosshatching, etched whites, deep ink blacks, dramatic chiaroscuro, physical historical textures. Keep the focal silhouettes readable at phone size after a grayscale grade at brightness 0.62 and contrast 1.08. No text, letters, numbers, signature, frame, border, animals, birds, insects or fish.",
+    "prompt_file": "scene-gallows-crossroads.prompt.txt",
+    "post_process": "Aspect-fitted and resized to requested pixel dimensions, neutral grayscale opaque WebP; brightness/contrast proofed separately.",
+    "covers": [
+      "scene-gallows-crossroads.webp"
+    ],
+    "used_by": [
+      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
+    ]
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "Create a 5:4 landscape, opaque, edge-to-edge cutscene plate for Miserere Mei, Deus. An original 19th-century Gustave Doré-style monochrome steel engraving with dense fine crosshatching, deep black ink, dramatic value structure, and sea-worn, devotional austerity. A small medieval stone manor stands inside its own wall atop a low hill at night. View from the path below and just outside the wall, with the open gate in the foreground and an unobstructed view of the house through it. Each visible manor window holds a small, steady tallow candle flame. A modest open doorway inside the gateway reveals the soft glow of a lit hearth, a quiet welcome at the end of a hard road. The house is a place of kindness and rest for one night. Beyond the wall, the moor and the sky are black, without moon, stars, or any other lights. The candles and hearth are the sole light, with enough local brightness to read the window openings and the route through the gate at 640×512 after grayscale, brightness 0.62 and contrast 1.08. Keep the wall and surrounding country in deep shadow. No people, typography, letters, numbers, borders, signatures, animals, birds, insects or fish.",
+    "prompt_file": "scene-walled-manor.prompt.txt",
+    "post_process": "Aspect-fitted and resized to requested pixel dimensions, neutral grayscale opaque WebP; brightness/contrast proofed separately.",
+    "covers": [
+      "scene-walled-manor.webp"
+    ],
+    "used_by": [
+      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
+    ]
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "Create one full-bleed, opaque landscape plate composed for 640 × 512 (5:4). A historical Gustave Doré wood engraving in neutral grayscale, with hand-cut crosshatching, deep ink blacks, pale paper lights, and strong value separation that survives a brightness multiplier of 0.62 and contrast of 1.08. On a bare coastal headland at dusk, dark fields of thistle and dock rise to a stone windmill with its sails lashed and still. A single small widow stands at the mill’s open door. Below, a walled harbour sits against a pale, toothed reef traced by curved surf. A tall, unlit tower stands on the far head above a black sea. Let the single source of light be the last pale glow low on the horizon behind the tower, catching the edges of the windmill sails. Keep the windmill, reef and distant tower distinct at mobile size, with the motifs in the central field for a crop and a quiet upper-left corner for an external label. Bleak, quiet, devotional, sea-worn. No frame, border, text, letters, numerals, animals, birds, insects, fish or other lights.",
+    "prompt_file": "scene-windmill-headland.prompt.txt",
+    "post_process": "Aspect-fitted and resized to requested pixel dimensions, neutral grayscale opaque WebP; brightness/contrast proofed separately.",
+    "covers": [
+      "scene-windmill-headland.webp"
+    ],
+    "used_by": [
+      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
+    ],
+    "replace": "temp, replace before release of ACT 1 (T, 2026-12-21)"
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "Create a 5:4 full-bleed black-and-white wood engraving of a medieval coastal town at night. Fine, closely spaced crosshatching describes wet stone and slate. A steep narrow street climbs from shuttered cottages in the foreground to tall dressed-stone houses along the hill. Each upstairs window faces the sea and a few frames show simple empty chairs inside. A pin-thin line of pale light shows under one closed cottage door. Past the rooftops, show a tiny fortress on a distant spit. A low moon over the water picks out the upper buildings and leaves the lower street in deep shadow. Quiet, unpeopled composition with architecture, sky, and water only. Make the large shapes readable in a dark print at small size. The image fills every edge with continuous artwork.",
+    "prompt_file": "scene-harbour-town.prompt.txt",
+    "post_process": "Aspect-fitted and resized to requested pixel dimensions, neutral grayscale opaque WebP; brightness/contrast proofed separately.",
+    "covers": [
+      "scene-harbour-town.webp"
+    ],
+    "used_by": [
+      "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
+    ],
+    "replace": "temp, replace before release of ACT 1 (T, 2026-12-21)"
   }
 ]

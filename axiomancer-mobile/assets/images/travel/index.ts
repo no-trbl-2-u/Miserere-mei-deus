@@ -36,16 +36,12 @@ export interface TravelCropScene {
 
 export type TravelScene = TravelImageScene | TravelCropScene;
 
-/**
- * TEMP stand-in for T's bridge image: Rousseau's Pont de Batignies (public
- * domain, acquired via scripts/acquire-art.mjs; see provenance.json). T will
- * still replace it.
- */
-const BRIDGE_STAND_IN: number = require('./bridge.webp');
+/** Original artwork for the crossing into the Charcoal Wood. */
+const BRIDGE_IMAGE: number = require('./bridge.webp');
 
 export const TRAVEL_SCENES: Readonly<Record<string, TravelScene>> = {
     // The far bank, on to the Charcoal Wood.
-    'bw-b2': { kind: 'image', source: BRIDGE_STAND_IN },
+    'bw-b2': { kind: 'image', source: BRIDGE_IMAGE },
     // The sea cave mouth: the map zoomed on the Cave Face, the end it leads to.
     'bw-h6': { kind: 'crop', plate: ACT1_PLATES.coast, landmarkSet: 'act1-coast', landmark: 'cave-face', zoom: TRAVEL_CROP_ZOOM },
     // The cave face: the map zoomed on the Sea Cave Mouth.

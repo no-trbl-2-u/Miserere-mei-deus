@@ -1,9 +1,9 @@
 /**
  * CU1a (A2) - the cutscene presenter and the one image module.
  *
- * The five authored scene ids resolve without the fallback; an absent or
+ * The authored scene ids resolve without the fallback; an absent or
  * unknown id gives the fallback picture; every cutscene gets the same narrator.
- * (The engine test pins that the content authors exactly these five ids.)
+ * (The engine tests pin the scene ids.)
  *
  * Hermetic = self-contained + deterministic + isolated. See docs/testing.md.
  */
@@ -14,7 +14,7 @@ import type { ResolvedEvent } from '@mechanics';
 import { CUTSCENE_FALLBACK, CUTSCENE_NARRATOR, CUTSCENE_SCENES } from '@/assets/images/cutscenes';
 import { cutsceneView } from '@/state/presenters/event.engine';
 
-const AUTHORED = ['windmill-headland', 'clifftop-chapel', 'old-watchtower', 'high-pass', 'charcoal-wood-arrival'];
+const AUTHORED = ['windmill-headland', 'clifftop-chapel', 'old-watchtower', 'high-pass', 'charcoal-wood-arrival', 'gallows-crossroads', 'harbour-quay', 'wreck-reef', 'sea-cave', 'harbour-town', 'lighthouse', 'keep-gate', 'sea-keep', 'river-bridge', 'walled-manor'];
 
 const ev = (lines: string[], scene?: string): ResolvedEvent =>
     scene === undefined ? { kind: 'cutscene', lines } : { kind: 'cutscene', lines, scene };

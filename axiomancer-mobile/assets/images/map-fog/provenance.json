@@ -1,17 +1,5 @@
 [
   {
-    "generated_by": "procedural (agent)",
-    "date": "2026-11-01",
-    "tool": "numpy tileable value-noise fbm + Pillow, run by the agent",
-    "seed": "7 (still), 23 (drift)",
-    "artist": "Procedural noise; no source image",
-    "license": "Generated for this project; no third-party input",
-    "post_process": "512x512 tileable fbm, six octaves; the still plate is tinted from near-black (7,5,9) to mist (118,120,130), the drift tile is a pale mist colour with the noise as alpha. WebP q70. Placeholder: T supplies the real fog image.",
-    "spec_section": "map edge fog (T, 2026-11-01): the plate's edge fades into screen-fixed fog that drifts only past the plate",
-    "covers": ["fog-still.webp", "fog-drift.webp"],
-    "used_by": ["assets/images/map-fog/index.ts (MAP_FOG)"]
-  },
-  {
     "generated_by": "derived (agent) from the owner-generated Act 1 plates",
     "date": "2026-11-01",
     "tool": "numpy + Pillow, run by the agent",
@@ -20,7 +8,45 @@
     "license": "As the source plates",
     "post_process": "Pixels unchanged; an alpha channel added that fades the outer 11% of the shorter side to transparent: per axis a = clamp(distance to the nearer edge / fade), alpha = 1 - clamp(hypot(1 - ax, 1 - ay)), smoothstepped, so the strips ramp linearly and the corners round. WebP q60 method 6 with alpha. Regenerate whenever a source plate changes.",
     "spec_section": "map edge fog (T, 2026-11-01)",
-    "covers": ["act1-coast.faded.webp", "act1-forest.faded.webp", "act1-mountains.faded.webp", "act1-underworld.faded.webp"],
-    "used_by": ["assets/images/map-fog/index.ts (ACT1_FADED_PLATES)", "state/exploration-maps/*.layout.ts (sheet.fadedBackdrop)"]
+    "covers": [
+      "act1-coast.faded.webp",
+      "act1-forest.faded.webp",
+      "act1-mountains.faded.webp",
+      "act1-underworld.faded.webp"
+    ],
+    "used_by": [
+      "assets/images/map-fog/index.ts (ACT1_FADED_PLATES)",
+      "state/exploration-maps/*.layout.ts (sheet.fadedBackdrop)"
+    ]
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "Generate a single 512 × 512 square seamless alpha texture tile for drifting map-edge fog in Miserere Mei, Deus. It must tile continuously left to right and top to bottom, including the four corners. Render a few softly billowing, wispy interleaved veils of mist that continue across the boundaries. Use one constant pale grey-blue ink color, RGB (190, 195, 205). Put all tonal variation in a real transparent alpha channel, ranging from fully transparent irregular gaps to approximately 70% opacity at the thickest wisps, with smooth feathering in between. Extend wisps naturally across tile edges. Avoid a central isolated cloud and avoid fading the whole tile to clear along the edges. No opaque backdrop, checkerboard, baked background, horizon, deliberate motif, faces, objects, lettering, numbers, animals, birds, insects or fish.",
+    "prompt_file": "fog-drift.prompt.txt",
+    "post_process": "512x512 WebP, tile edges reconciled and 2x2 seam proofed; still opaque, drift pale RGB with alpha.",
+    "covers": [
+      "fog-drift.webp"
+    ],
+    "used_by": [
+      "assets/images/map-fog/index.ts (MAP_FOG)"
+    ]
+  },
+  {
+    "generated_by": "OpenAI ImageGen, directed by T's art briefs",
+    "date": "2026-12-21",
+    "tool": "ChatGPT image generation and raster export",
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "prompt": "Generate a single opaque 512 × 512 square seamless texture tile for screen-fixed map-edge fog in Miserere Mei, Deus. It must repeat seamlessly across both axes with left and right edges continuing each other, top and bottom edges continuing each other, and all four corners matching as one continuous field in a 2 × 2 repeat. Across the entire square, create layered soft hand-drawn sea mist with delicate charcoal grain, diffuse translucency between drawn layers, subdued billows and no hard bands. Use a muted cold grey-blue-violet palette ranging from near-black RGB (7, 5, 9) to pale RGB (118, 120, 130). Spread cool highlights irregularly without a dominant clump or hotspot. The texture is fully opaque from edge to edge. Featureless mist only. No faces, objects, skyline, horizon, directional or point light source, framing, lettering, numbers, animals, birds, insects or fish.",
+    "prompt_file": "fog-still.prompt.txt",
+    "post_process": "512x512 WebP, tile edges reconciled and 2x2 seam proofed; still opaque, drift pale RGB with alpha.",
+    "covers": [
+      "fog-still.webp"
+    ],
+    "used_by": [
+      "assets/images/map-fog/index.ts (MAP_FOG)"
+    ]
   }
 ]
