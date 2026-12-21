@@ -15,6 +15,30 @@
 > Pass narrative through the eleventh pass (2026-09-24) and resolved rows
 > moved verbatim to `archive-pre-revamp:plan/archive/AUDIT_2026.md` (TRIM THE FAT T4, 2026-09-25).
 
+### [ ] [MED] The Pledge's PAID face reads "utility" at non-neutral stats (review of #2115, 321.1)
+- category: review-finding
+- impact: 6
+- ease: 7
+- next: the Pledge's PAID line lives only in `paidSummary`, and `scaleCardForStats` (`Combat/stat-scaling.ts`) deletes it at non-neutral stats, so `paidText` falls back to 'utility' (`combat.cards.ts:264`). Keep the summary through scaling, or give the Pledge a paid effect. Add a test that prints the Pledge at non-neutral stats. File: `axiomancer-mechanics/src/Cards/library/enemy-curses.cards.ts:41`.
+
+### [ ] [MED] No test plays the Pledge under TANGLE or the curfew; the FREE test does not pin GUARD 6 / DEAL 6 (review of #2115, 321.1)
+- category: review-finding
+- impact: 5
+- ease: 8
+- next: in `axiomancer-mechanics/src/Enemy/e2e/act-boss.engine.test.ts` (around line 177), play a Pledge under TANGLE and under the curfew and assert it is refused, and assert the FREE line's exact GUARD 6 and DEAL 6.
+
+### [ ] [MED] game-model.md still places the Toll-Keeper and the benched foes where they were before 321.2 (review of #2118)
+- category: review-finding
+- impact: 5
+- ease: 9
+- next: `docs/game-model.md:424` calls the Toll-Keeper a level-8 three-phase elite drawn 50/50 with the Tide-Gate at `bw-w5`. It is now a level-3 two-phase normal at `bc-10`. Lines 374 and 380 still keep the Wreck-Picker, the Smokehouse Gutter and the other benched foes off the later maps. Re-read the seven foes' homes from `src/World/MapEvents/content.ts`.
+
+### [ ] [MED] act1-elites' table-row case cannot fail (review of #2118, 321.2)
+- category: review-finding
+- impact: 3
+- ease: 7
+- next: in `axiomancer-mechanics/src/World/e2e/act1-elites.engine.test.ts:84`, the CW/BC/LD row maps fall back to Float-Eye when empty, so the case passes at the merge base. `benched-foes-home.engine.test.ts` pins the mapping, so this is redundancy. Make the rows fail on the parent, or drop them.
+
 ### [x] [user-issue #2081] [HIGH] pr-resolve red 3 runs: settle of 14 pending files fails plan-check (Held lane names closed chunk 177.3)
 - category: external-issue
 - impact: 8
