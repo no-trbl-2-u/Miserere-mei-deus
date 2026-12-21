@@ -166,8 +166,14 @@ the Expo app (`axiomancer-mobile`) presents it.
   (`player.startingLaneIds`, always, worn or not) plus the lane of each
   relic worn (an unworn relic opens nothing), grey never. A run with no
   character and no worn lane relic draws the grey office. The guaranteed
-  lane slots (`rewardLaneSlots`, D100) count worn relics only, so starting
-  lanes widen the pool and never add a slot. A cache offers one. Each offer draws its rarity first (common 60,
+  lane slots (`rewardLaneSlots`, D100) count the pieces worn of a lane's set
+  (`wornSetCounts`): its three relics, plus its weapon and its armor
+  (`EQUIPMENT_LANE`) while a relic of that lane is worn, so 1-2 pieces give
+  1 slot, 3-4 give 2 and all 5 give 3. A lane weapon or armor never opens a
+  lane: with no relic of its lane it counts for nothing (`setProgress`,
+  the read the screens take, says `counted: false`), and starting lanes
+  widen the pool and never add a slot. The set is read from the gear;
+  nothing is saved. A cache offers one. Each offer draws its rarity first (common 60,
   uncommon 30, rare 10, `CARD_REWARD_RARITY_WEIGHTS`), then a card of it. The dev
   menu's REWARD POOL can narrow the draft to card lanes (`CARD_LANES`: the
   grey office, Blood Price, the Elementalist and the Defender). A won elite fight

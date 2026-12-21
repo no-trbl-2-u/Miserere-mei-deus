@@ -32,4 +32,5 @@ export {
     EQUIPMENT_DROP_TUNING, carriedPieceIds, equipmentDropPool, rollEquipmentDrop,
 } from './equipment-drop';
 export type { EquipmentCarrier } from './equipment-drop';
-export { relicLaneId, wornLaneCounts } from './relic-lanes';
+export { relicLaneId, wornLaneCounts, wornSetCounts, setProgress, SET_SIZE } from './relic-lanes';
+export type { SetProgress } from './relic-lanes';
