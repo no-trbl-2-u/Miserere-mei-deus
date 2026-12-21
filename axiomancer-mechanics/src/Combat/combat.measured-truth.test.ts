@@ -99,7 +99,7 @@ describe('measuredTruthCells (R12a A1, A2; EM1 A1)', () => {
     });
 
     it('resolves every measured lane through the lane registry', () => {
-        expect(MEASURED_DECK_LANES).toContain('elementalist');
+        expect(MEASURED_DECK_LANES).toEqual(['grey', 'blood-price', 'elementalist', 'defender', 'merciful']);
         for (const id of MEASURED_DECK_LANES) {
             const deck = report.decks[id] as MeasuredTruthDeck;
             expect(deck.deckCards).toEqual([...getCardLane(id)!.testDeck]);
@@ -110,14 +110,28 @@ describe('measuredTruthCells (R12a A1, A2; EM1 A1)', () => {
 
     it('orders the decks: lanes, half-upgraded decks, then the sampled families', () => {
         expect(Object.keys(report.decks)).toEqual([
-            'grey', 'blood-price', 'elementalist', `blood-price${HALF_UPGRADED_DECK_SUFFIX}`,
-            `grey${BARE_DECK_SUFFIX}`, 'elementalist~20of30', 'mixed~20of60',
+            'grey', 'blood-price', 'elementalist', 'defender', 'merciful', `blood-price${HALF_UPGRADED_DECK_SUFFIX}`,
+            `grey${BARE_DECK_SUFFIX}`, 'elementalist~20of30', 'defender~20of30', 'merciful~20of30', 'mixed~20of60',
         ]);
     });
 
     it('measures the elementalist in every ledger fight at every spread', () => {
         for (const spread of MEASURED_SPREADS) {
             expect(report.cells.filter(c => c.deck === 'elementalist' && c.spread === spread)).toHaveLength(ledger.length);
+        }
+    });
+
+    it('measures the defender and the merciful in every ledger fight at every spread', () => {
+        for (const lane of ['defender', 'merciful']) {
+            for (const spread of MEASURED_SPREADS) {
+                expect(report.cells.filter(c => c.deck === lane && c.spread === spread)).toHaveLength(ledger.length);
+            }
+        }
+    });
+
+    it('has the greedy witness value every Defender card, so it plays a PAID discard line only when it can pay it', () => {
+        for (const id of getCardLane('defender')!.cardIds) {
+            expect(getCardById(id)!.program?.valueWitness, id).toBe(true);
         }
     });
 
@@ -136,7 +150,7 @@ describe('the half-upgraded Blood Price deck (UP1 A10)', () => {
 
     it('measures blood-price half-upgraded beside the plain deck', () => {
         expect(MEASURED_HALF_UPGRADED_LANES).toContain('blood-price');
-        expect(Object.keys(report.decks)).toEqual(['grey', 'blood-price', 'elementalist', id, `grey${BARE_DECK_SUFFIX}`]);
+        expect(Object.keys(report.decks)).toEqual(['grey', 'blood-price', 'elementalist', 'defender', 'merciful', id, `grey${BARE_DECK_SUFFIX}`]);
     });
 
     it('sits beside the plain deck in every ledger fight at every spread', () => {
@@ -175,7 +189,9 @@ describe('the sampled deck families (EM1 A2, A3)', () => {
     const report = measuredTruthCells({ runs: 3, seed: 1, sampleDraws: 3, fights });
 
     it('draws sampleDraws decks of 20 distinct cards from each family pool', () => {
-        expect(MEASURED_SAMPLED_FAMILIES.map(f => f.id)).toEqual(['elementalist~20of30', 'mixed~20of60']);
+        expect(MEASURED_SAMPLED_FAMILIES.map(f => f.id)).toEqual([
+            'elementalist~20of30', 'defender~20of30', 'merciful~20of30', 'mixed~20of60',
+        ]);
         for (const family of MEASURED_SAMPLED_FAMILIES) {
             const entry = report.decks[family.id] as MeasuredTruthFamily;
             const pool = new Set(laneRewardPool(family.laneIds));
@@ -190,6 +206,8 @@ describe('the sampled deck families (EM1 A2, A3)', () => {
             }
         }
         expect((report.decks['elementalist~20of30'] as MeasuredTruthFamily).poolSize).toBe(30);
+        expect((report.decks['defender~20of30'] as MeasuredTruthFamily).poolSize).toBe(30);
+        expect((report.decks['merciful~20of30'] as MeasuredTruthFamily).poolSize).toBe(29);
         expect((report.decks['mixed~20of60'] as MeasuredTruthFamily).poolSize).toBe(60);
     });
 

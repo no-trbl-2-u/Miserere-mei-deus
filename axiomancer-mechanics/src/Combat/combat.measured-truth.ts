@@ -43,7 +43,7 @@ import { simulateHazardPatternCombatDetailed } from './combat.encounter.sim';
 import { rewardLanesByCharacter, type RewardLanesOptions, type RewardLanesReport } from './combat.reward-lanes';
 
 /** The lanes whose test decks are measured, by lane id. */
-export const MEASURED_DECK_LANES: readonly string[] = ['grey', 'blood-price', 'elementalist'];
+export const MEASURED_DECK_LANES: readonly string[] = ['grey', 'blood-price', 'elementalist', 'defender', 'merciful'];
 
 /** The lanes also measured with half their test deck upgraded once. */
 export const MEASURED_HALF_UPGRADED_LANES: readonly string[] = ['blood-price'];
@@ -69,9 +69,11 @@ export interface MeasuredSampledFamily {
     drawSize: number;
 }
 
-/** The sampled families: the Elementalist's spread and the mixed-pool median. */
+/** The sampled families: each trial lane's spread and the mixed-pool median. */
 export const MEASURED_SAMPLED_FAMILIES: readonly MeasuredSampledFamily[] = [
     { id: 'elementalist~20of30', laneIds: ['elementalist'], drawSize: 20 },
+    { id: 'defender~20of30', laneIds: ['defender'], drawSize: 20 },
+    { id: 'merciful~20of30', laneIds: ['merciful'], drawSize: 20 },
     { id: 'mixed~20of60', laneIds: ['blood-price', 'elementalist'], drawSize: 20 },
 ];
 
