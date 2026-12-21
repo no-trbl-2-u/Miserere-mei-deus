@@ -48,7 +48,6 @@ needs are done):
 
 
 
-- **191.6** · DT1f: each closed card ballot asks for the next round (T, `/plot asap`, 2026-11-30)
 
 
 
@@ -69,7 +68,6 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 
 
 - **119.3** · attended: T does this one (BV1c) · since: 2026-11-01 · until: T's word · max_age: 55d
-- **122.2** · attended: T does this one (R12) · since: 2026-12-16 · until: 2026-12-26 · max_age: 48d
 - **123.1** · attended: T does this one (PF2) · since: 2026-11-01 · until: T's word · max_age: 55d
 - **146.7** · owner-led: art is owner-only (D88) (AP1g) · since: 2026-11-04 · until: T's word · max_age: 52d
 - **131.1** · attended: T does this one (SB1) · since: 2026-11-01 · until: T's word · max_age: 55d
@@ -77,18 +75,17 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 - **134.2** · owner-led: T's session 2026-09-28 (B1) · since: 2026-11-01 · until: 2026-12-26 · max_age: 55d
 - **134.4** · owner-led: T's session 2026-09-28 (B6) · since: 2026-11-01 · until: T's word · max_age: 55d
 - **134.5** · owner-led: T's session 2026-09-28 (B2) · since: 2026-11-03 · until: 2026-12-26 · max_age: 53d
-- **134.6** · owner-led: T's session 2026-09-28 (B10) · since: 2026-11-01 · until: T's word · max_age: 55d
 - **134.7** · owner-led: T's session 2026-09-28 (B7) · since: 2026-11-01 · until: T's word · max_age: 55d
-- **134.8** · owner-led: T's session 2026-09-28 (B8) · since: 2026-11-01 · until: T's word · max_age: 55d
 - **134.9** · owner-led: T's session 2026-09-28 (B9) · since: 2026-11-01 · until: T's word · max_age: 55d
+- **325.2** · owner-led: art is owner-only (D88); T paints the grey sheet (GW1b) · since: 2026-12-21 · until: T's word · max_age: 60d
+- **321.9** · owner-led: art is owner-only (D88) (EN4i) · since: 2026-12-21 · until: T's word · max_age: 30d
+- **322.1** · owner-led: T holds the labyrinth until Act 2 is written (LB1a) · since: 2026-12-21 · until: T's word · max_age: 60d
 
 - **166.2** · attended: T does this one (CK1b) · since: 2026-11-09 · until: T's word · max_age: 60d
 - **166.3** · attended: T does this one (CK1c) · since: 2026-11-09 · until: T's word · max_age: 60d
 - **166.4** · attended: T does this one (CK1d) · since: 2026-11-09 · until: 2026-12-23 · max_age: 60d
 - **166.5** · attended: T does this one (CK1e) · since: 2026-11-09 · until: T's word · max_age: 60d
 - **166.6** · attended: T does this one (CK1f) · since: 2026-11-09 · until: T's word · max_age: 60d
-- **191.5** · attended: T rules on the first card-drafting tuning proposal and the note pass's staged guidance (DT1e) · since: 2026-11-30 · until: T's word · max_age: 45d
-- **191.11** · attended: a session T starts drafts the two card A/B ballots, Blood Price and the Elementalist (DT1j) · since: 2026-12-08 · until: T's word · max_age: 45d
 - **191.12** · attended: T votes the two card A/B ballots and rules on the guidance (DT1k) · since: 2026-12-08 · until: T's word · max_age: 45d
 
 - **163.2** · attended: T does this one (TK1b) · since: 2026-12-16 · until: T's word · max_age: 30d
@@ -110,18 +107,21 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 163 | The published APK carries a tester token that can only post | [163-tk1-tester-api-token.md](163-tk1-tester-api-token.md) | planned (**Asap**: 163.3) | 2 left |
 | 166 | T's checks, in one place | [166-ck1-ts-checks.md](166-ck1-ts-checks.md) | planned | 5 left |
 | 119 | Ballots on the phone, verdicts in D1 | [119-bv1-ballot-verdicts.md](119-bv1-ballot-verdicts.md) | planned | 1 left |
-| 122 | New combat-playtest | [122-r12-new-combat-playtest.md](122-r12-new-combat-playtest.md) | planned | 1 left |
 | 123 | Combat SVG rasterisation | [123-pf2-combat-svg-raster.md](123-pf2-combat-svg-raster.md) | planned | 1 left |
 | 127 | Card upgrades carry the Act 1 power curve | [127-up1-card-upgrades.md](127-up1-card-upgrades.md) | planned | 1 left |
 | 131 | Set bonuses: T's design session | [131-sb1-set-bonuses.md](131-sb1-set-bonuses.md) | planned | 1 left |
 | 133 | Miserere on nexus v2, and kept current with it | [133-nx1-nexus-v2.md](133-nx1-nexus-v2.md) | planned | 1 left |
-| 134 | The owner-led rebuild sessions (B-track) | [134-owner-led-rebuild-sessions.md](134-owner-led-rebuild-sessions.md) | planned | 7 left |
-| 191 | Card drafting learns from T's ballot picks | [191-dt1-card-draft-tuning.md](191-dt1-card-draft-tuning.md) | planned (**Asap**: 191.6) | 4 left |
+| 134 | The owner-led rebuild sessions (B-track) | [134-owner-led-rebuild-sessions.md](134-owner-led-rebuild-sessions.md) | planned | 5 left |
+| 191 | Card drafting learns from T's ballot picks | [191-dt1-card-draft-tuning.md](191-dt1-card-draft-tuning.md) | planned | 1 left |
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (held: T, 2026-12-07) | 3 left |
 | 318 | The story canon: the backstory behind the lines, and where Act 1 is going | [318-sc1-story-canon.md](318-sc1-story-canon.md) | planned (T, 2026-12-21: do it) | 1 left |
 | 319 | The art record says what T knows: every image licensed and credited | [319-al1-art-labels.md](319-al1-art-labels.md) | planned (T, 2026-12-21: lock it in) | 1 left |
 | 323 | Card sessions: the four live families made whole, then the first pair bridge, then a fifth family | [323-ls1-card-sessions.md](323-ls1-card-sessions.md) | planned (T's stand-in, 2026-12-21; T merges) | 9 left |
+| 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 10 left |
+| 322 | The labyrinth becomes the vault: the maze behind the sealed door, re-themed | [322-lb1-labyrinth-vault.md](322-lb1-labyrinth-vault.md) | planned (held: T's 2026-12-09 hold until Act 2) | 5 left |
+| 325 | The grey cards get their own paintings, and the splash is set in the title's font | [325-gw1-grey-art-and-splash.md](325-gw1-grey-art-and-splash.md) | planned (T's stand-in, 2026-12-21; 325.2 waits on T's sheet) | 2 left |
+| 320 | Lane sets: a lane's weapon and armor count toward its reward slots, and the screens say so | [320-ls1-lane-sets.md](320-ls1-lane-sets.md) | planned (stand-in for T, 2026-12-21: SB1 and B1 sat; T's merge approves) | 2 left |
 
 ## How the loop reads this folder
 

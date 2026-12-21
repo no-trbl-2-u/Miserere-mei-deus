@@ -1202,6 +1202,7 @@ satisfied for exactly these.)
 - Unchanged: non-combat card rewards ignore relics (D68); there is no starting relic (D71).
 - Ratified, not built: the 2 random + 1 lane reward (D71) is itself not yet wired, so this ships with it.
 - Note (2026-10-26): with three relic slots (D105) the 5 row is reached, if at all, through a set bonus; T moved that question from B1 to Phase SB1 (`plan/phases/phase_SB1_set_bonuses.md`).
+- Note (2026-12-21): D225 counts this table in set pieces, a lane's three relics plus its weapon and armor, so the 5 row is reachable (`plan/revamp/sets.md`).
 
 ## Open follow-ups
 
