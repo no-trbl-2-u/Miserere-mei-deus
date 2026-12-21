@@ -99,6 +99,8 @@ export {
     // The keep causeway (phase EN1l): the toll, TOLL and TIDE
     payTheToll, tollPayBlock, tollPayShortfall, tollPayCost, TOLL_SOURCE,
     tollOwed, tideOf, carriesToll, carriesTide, TIDE_MAX, LOW_TIDE, LOW_TIDE_VULNERABLE_PCT,
+    // The Act Boss: DEBT and the Pledges in hand
+    debtOf, carriesDebt, pledgesInHand,
     // Card rewards and the starting deck
     COMBAT_REWARD_POOL, STARTING_CARD_IDS, rollCombatCardRewards, rewardPoolFor, addRewardCard,
     CARD_REWARD_RARITY_WEIGHTS, rewardRarityOrder,

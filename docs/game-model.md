@@ -317,6 +317,19 @@ the Expo app (`axiomancer-mobile`) presents it.
   A foe-only counter (the Tithe-Collector's LEDGER, a hoard) is fight state
   on the pane, not a word. Every foe in the library but the Death Beholder
   carries at least one word.
+- **The Act Boss tier** (`Enemy.actBoss`, beside `difficulty: 'boss'`): it
+  fights as a boss and never asks for mercy (`canAskMercy`), and the node
+  that stages it holds its onward road until it is won: the Lantern Deep's
+  ruined city (`ld-16`, `holdRoadsUntilSettled`) keeps the deep stair
+  (`ld-18`) shut. No live foe carries the tier yet. Its foe-only counter is
+  **DEBT** (`enemyRiders.debt`, `debtOf`), on its pane from the first turn
+  and always 0 at the fight's start. Its moves put a **Pledge** in your hand
+  (`pledge`, outside the player library, not a Curse): FREE is GUARD 6 and
+  DEAL 6 and DEBT +1; PAID takes any die and DEBT -1, never below 0; unplayed
+  it holds its slot, and it can be scrapped. The DEBT riders
+  (`combat.enemy-riders.ts`): +damage or +WARD per DEBT, DEBT +1 per Pledge
+  in hand, a hit per DEBT that then halves it, and a last DANGER that hits
+  per DEBT or, at DEBT 0, leaves the foe VULNERABLE instead.
 - **Escalation:** enemy damage rises `THREAT_ESCALATION_PER_ROUND` = 0.22 per
   round after `THREAT_ESCALATION_GRACE` = 1 round, up to
   `THREAT_ESCALATION_MAX` = ×2, and `THREAT_ESCALATION_BOSS_MULT` = 1.6×

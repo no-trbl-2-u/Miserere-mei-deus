@@ -22,7 +22,7 @@ const ENEMY_FIELDS: Record<keyof Enemy, true> = {
     baseStats: true, mapName: true, logic: true, difficulty: true, cards: true, xpReward: true,
     effects: true, spareStory: true, finalBlowLines: true, mercyLines: true, causeLines: true,
     journalEntry: true, mercyEntry: true, addedIn: true, tags: true, portraitAsset: true,
-    keywords: true, stages: true, phases: true, authoredDifficulty: true,
+    keywords: true, stages: true, phases: true, authoredDifficulty: true, actBoss: true,
 };
 
 /** Every CreateEnemyOptions field. Adding one fails type-check until it is listed. */
@@ -31,7 +31,7 @@ const OPTION_FIELDS: Record<keyof CreateEnemyOptions, true> = {
     logic: true, difficulty: true, cards: true, xpReward: true, effects: true, spareStory: true,
     finalBlowLines: true, mercyLines: true, causeLines: true, journalEntry: true, mercyEntry: true,
     addedIn: true, tags: true, portraitAsset: true, vitae: true, keywords: true, stages: true,
-    phases: true,
+    phases: true, actBoss: true,
 };
 
 const enemyKeys = Object.keys(ENEMY_FIELDS) as (keyof Enemy)[];

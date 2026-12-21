@@ -1,5 +1,5 @@
 /**
- * The Curses a foe's move puts in your hand. They are not in the player
+ * The cards a foe's move puts in your hand (the Barnacle Curse, the Pledge). They are not in the player
  * library (no reward, shop or deck ever holds one): `getCardById` resolves
  * them so the hand can show them, and the engine owns what they do.
  */
@@ -22,5 +22,25 @@ export const BARNACLE_CARD: Card = {
     tags: ['enemy-word', 'curse'],
 };
 
+/** The Act Boss's Pledge: a foe's move puts it in your hand. */
+export const PLEDGE_ID = 'pledge';
+
+/**
+ * PLEDGE: a foe-placed card, not a Curse. Its FREE line is GUARD 6 and DEAL 6
+ * and raises the foe's DEBT by 1; its PAID line takes any die and lowers DEBT
+ * by 1, never below 0 (`pledgeDebtAfterPlay`, `Combat/combat.enemy-riders.ts`).
+ * Unplayed it holds a hand slot; it can be scrapped; it never leaves the fight.
+ */
+export const PLEDGE_CARD: Card = {
+    id: PLEDGE_ID,
+    name: 'Pledge',
+    color: 'any',
+    description: 'Paper on what you do not have yet. Play it free and it lends: GUARD 6 and DEAL 6, and his debt rises 1. Spend any die on it and you repay: his debt falls 1.',
+    tier: 1, rank: 1, cardType: 'skill', targetType: 'enemy',
+    free: { guard: 6, damage: 6 },
+    paidSummary: 'Repay: his debt falls 1',
+    tags: ['enemy-word', 'pledge'],
+};
+
 /** Cards the engine can resolve by id that are not in the player library. */
-export const ENEMY_CURSE_CARDS: readonly Card[] = Object.freeze([BARNACLE_CARD]);
+export const ENEMY_CURSE_CARDS: readonly Card[] = Object.freeze([BARNACLE_CARD, PLEDGE_CARD]);
