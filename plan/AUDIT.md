@@ -51,6 +51,13 @@
 
 ## Pending
 
+### [user-issue #2108] [HIGH] pr-resolve: 27 pending files will not settle on main (settle holds back 177.7, 196.4, 316.9, 317.2)
+- category: external-issue
+- impact: 8
+- ease: 6
+- detail: every pr-resolve run on main has failed since 2026-12-21 07:02Z. `node scripts/pr-merge.mjs settle` holds back plan/pending/177.7, 196.4, 316.9 and 317.2 because each would leave its spec (177, 196, 316, 317) with no chunk and carries no `absorb:` key; the rest of the batch then retires spec 177 while plan/README.md:70 still lists 177.3 in the Held lane, so plan-check goes red and nothing settles. plan-check is green on main today, so the fault is in the settle's partial application, not the tree.
+- next: `/iterate`: give those four closes an `absorb:` key (or absorb the specs by hand), and make settle either hold the whole spec's closes together or drop Held lines of a spec it retires; then confirm a pr-resolve run settles the 27 files and close #2108.
+
 ### [x] [debt] `playtest-session.mjs:418`: `chromium.executablePath()` is the full chromium build, but headless launch uses… (PR #2070 review, 2026-12-21)
 - category: debt
 - impact: 5
