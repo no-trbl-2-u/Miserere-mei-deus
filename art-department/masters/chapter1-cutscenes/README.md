@@ -1,6 +1,6 @@
 # Miserere Mei, Deus — commissioned art batch
 
-Original generated artwork from T’s 21 briefs. All scene plates are full-bleed and ungraded grayscale; the requested brightness/contrast proof was reviewed separately. Prompts are verbatim generation inputs. See [relic options](../items/relic-variants/README.md) before selecting final Merciful icons.
+Original generated artwork from T’s 21 briefs. All scene plates are full-bleed grayscale; the Charcoal Wood arrival revision is intentionally dark at generation (measured mean 54.93/255), using three exact repository references. Other plates retain the strength of the original export. Prompts are verbatim generation inputs. See [relic options](../items/relic-variants/README.md) before selecting final Merciful icons.
 
 ## Deliverables
 
@@ -34,5 +34,5 @@ Original generated artwork from T’s 21 briefs. All scene plates are full-bleed
 - Both fogs: opposite edges exactly match on both axes after lossless export; inspected as 2×2 repeats. Drift contains RGB (190,195,205) with alpha 0–178; still uses (7,5,9) to (118,120,130).
 - The reassembled relic grids and all 18 candidate exports use true transparency; Locket 04 and Brooch 06 are provisional.
 - The narrow phone centre crop may trim the widow and part of the windmill sails, and may crop the far-off keep at the chapel; these details are present in the full plates. The distant gallows silhouettes intentionally read as a faint file rather than a countable group.
-- Scenes are desaturated as specified for value readability; Charcoal Wood’s embers are visible by luminance rather than red hue.
+- The revised Charcoal Wood arrival plate uses one smouldering mound, two distinct burners, burnt woodland patches and the continuing stone bridge; the only depicted emitter is its white ember seam. The three reference links are preserved in provenance.
 - Narrator ledger targeted test passed all 5 cases, including exact original approved panels and all 22 scene mappings. No engine rules or quest effects changed. Full workspace verification not run in this environment.
