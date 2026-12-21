@@ -43,3 +43,12 @@ None: no candidate beat the current guidance, so there is no after to show. Draf
 ## Current guidance (0 lines)
 
 None adopted yet.
+
+## Ruling (191.5)
+
+Stand-in for T (2026-12-21), in T's overnight session (nothing here is T's word until T merges the PR that carries
+it): **seen**. The round proposed nothing, since its judge was below the floor, so there is nothing to adopt or
+reject, and `docs/lane-creator-drafting.md` takes nothing from this file. Why: a round with no diff has no line to
+rule on; the guidance came by the direct route instead (`card-guidance-2026-12-09.md`, its "Ruling").
+
+- Ballots seen: blood-price-2026-09-30, elementalist-2026-10-22, defender-2026-10-26, merciful-2026-10-29
