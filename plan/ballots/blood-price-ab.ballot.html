@@ -1,0 +1,562 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood Price — A/B ballot</title>
+<!--
+  Blood Price, A/B ballot (spec 191.11, phase DT1j), built from the ballot shell.
+  Each slot holds the family's original candidates and as many new drafts,
+  written under docs/lane-creator-drafting.md, shuffled under neutral ids.
+  Which ids are new lives only in plan/ballots/rehearsal-blood-price.md,
+  "## A/B key blood-price-ab-2026-12-21"; nothing on this page marks it.
+  The drafter's why stays in CARDS but is not shown, so no card is told
+  apart by how its why is written.
+  The drafts are ballot material only: a kept draft is recorded in the
+  result, never added to the game (spec 191, "Nothing reaches the game").
+-->
+<style>
+  /* ---- Colour tokens (light default, dark via media query or toggle) ---- */
+  :root {
+    --bg: #efe9dc;          /* page: aged paper */
+    --ink: #1b1714;         /* body text */
+    --muted: #6b6259;       /* secondary text */
+    --card: #fbf7ee;        /* card face */
+    --edge: #2a2420;        /* card border */
+    --accent: #8e1b1b;      /* banner accent */
+    --free: #3d5a40;        /* FREE line accent */
+    --paid: #7a5a12;        /* PAID line accent */
+    --art: #d9cfbd;         /* art box fill */
+    --sel: #1b1714;         /* selected card ring */
+    --btn: #1b1714;
+    --btn-ink: #fbf7ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141110; --ink: #ece4d6; --muted: #a39887; --card: #1f1a17;
+      --edge: #ece4d6; --accent: #e0504a; --free: #8fbf8f; --paid: #e0b54a;
+      --art: #2c2521; --sel: #ece4d6; --btn: #ece4d6; --btn-ink: #141110;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141110; --ink: #ece4d6; --muted: #a39887; --card: #1f1a17;
+    --edge: #ece4d6; --accent: #e0504a; --free: #8fbf8f; --paid: #e0b54a;
+    --art: #2c2521; --sel: #ece4d6; --btn: #ece4d6; --btn-ink: #141110;
+  }
+
+  /* ---- Layout ---- */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 Georgia, "Times New Roman", serif;
+  }
+  header, main, footer { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; letter-spacing: .02em; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  .legend { font-size: .9rem; color: var(--muted); margin-bottom: 16px; }
+  .legend b { color: var(--ink); }
+  .theme { float: right; }
+
+  /* One slot = heading + role + row of candidate cards + note field */
+  .slot { margin: 22px 0 8px; padding-top: 10px; border-top: 2px solid var(--edge); }
+  .slot h2 { font-size: 1.1rem; margin: 0; }
+  .slot .role { color: var(--muted); margin: 2px 0 10px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .cardwrap { display: flex; flex-direction: column; gap: 4px; }
+  .cardwrap label.card { flex: 1; }
+  .likebox { font-size: .8rem; color: var(--muted); cursor: pointer; padding: 0 4px; }
+  .likebox input { accent-color: var(--sel); margin-right: 4px; }
+  .note { width: 100%; margin-top: 8px; padding: 6px 8px; font: inherit;
+          background: var(--card); color: var(--ink); border: 1px solid var(--muted); border-radius: 4px; }
+
+  /* ---- Card face ---- */
+  label.card {
+    display: flex; flex-direction: column; cursor: pointer;
+    background: var(--card); border: 2px solid var(--edge); border-radius: 10px;
+    padding: 10px; min-height: 300px; position: relative;
+    transition: box-shadow .12s, transform .12s;
+  }
+  label.card:hover { transform: translateY(-2px); }
+  label.card.on { box-shadow: 0 0 0 4px var(--sel); }
+  .hue { font-weight: bold; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+  .name { font-weight: bold; }
+  .type { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); text-align: right; }
+  .art {
+    margin: 8px 0; height: 96px; border: 1px solid var(--edge); border-radius: 6px;
+    background: repeating-linear-gradient(45deg, var(--art) 0 6px, transparent 6px 12px);
+    display: grid; place-items: center; font-size: 2.6rem;
+  }
+  .line { margin: 4px 0; font-size: .92rem; }
+  .tag { display: inline-block; min-width: 42px; font-size: .7rem; font-weight: bold;
+         letter-spacing: .08em; padding: 1px 5px; border-radius: 3px; margin-right: 4px;
+         color: var(--card); vertical-align: 1px; }
+  .tag.free { background: var(--free); }
+  .tag.paid { background: var(--paid); }
+  .kw { font-variant: small-caps; font-weight: bold; }
+  .dur { display: flex; gap: 4px; margin: 2px 0 4px; }
+  .dur .tag { min-width: 0; }
+  .trig .ticon { display: inline-block; width: 1.3em; }
+  .why { margin-top: auto; padding-top: 8px; font-size: .8rem; color: var(--muted); font-style: italic; }
+  .pick { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; accent-color: var(--sel); }
+  .top { padding-right: 26px; }
+
+  .banner { margin: 0 0 10px; padding: 8px 10px; border: 2px dashed var(--accent); border-radius: 6px; color: var(--accent); }
+  /* ---- Tabs ---- */
+  .tabs { max-width: 1100px; margin: 0 auto; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+          position: sticky; top: 0; background: var(--bg); padding: 8px 0; z-index: 2; }
+  .tabs button { margin: 0; background: transparent; color: var(--ink); border: 2px solid var(--edge); }
+  .tabs button[aria-selected="true"] { background: var(--btn); color: var(--btn-ink); }
+  .tabs .n { font-size: .8rem; opacity: .8; margin-left: 4px; }
+  .family { font-size: .85rem; color: var(--muted); margin-left: auto; }
+  .panel[hidden] { display: none; }
+  .blurb { color: var(--muted); margin: 10px 0 0; }
+  .tally { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
+  /* ---- Footer / output ---- */
+  footer { margin-top: 28px; padding-top: 12px; border-top: 2px solid var(--edge); }
+  textarea { width: 100%; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace;
+             background: var(--card); color: var(--ink); border: 1px solid var(--muted);
+             border-radius: 4px; padding: 8px; }
+  #general { min-height: 60px; }
+  #out { min-height: 220px; margin-top: 10px; }
+  button { font: inherit; padding: 8px 18px; border-radius: 6px; border: 0;
+           background: var(--btn); color: var(--btn-ink); cursor: pointer; margin: 8px 8px 0 0; }
+  .count { color: var(--muted); margin-left: 6px; }
+</style>
+<script src="ballot-kit.js"></script>
+</head>
+<body>
+<header>
+  <button class="theme" id="themeBtn" type="button" aria-label="Toggle colour theme">◐</button>
+  <p class="banner" role="note"><b>A/B BALLOT</b> — each slot shows its original candidates and the same number of new drafts, shuffled, with nothing to say which is which. Keep one per slot as on any card ballot, and tick "liked, not chosen" on any other card you like. Nothing here enters the game.</p>
+  <h1>Blood Price — A/B ballot</h1>
+  <p class="sub">Blood Price: "I pay in my own blood for power." Three sub-lanes, one per tab: Payoff, Engine, Misc. 30 slots, 196 cards in all; keep about one per slot.</p>
+  <p class="legend">
+    <b>Tick</b> each card you keep. Ticking two in one slot means "merge". <b>Unticked = CUT</b>.
+    Use a slot's note box for a TWEAK (one number) or a merge rule.<br>
+    <b>DEAL</b>: damage. <b>GUARD</b>: block. <b>HEAL</b>: restore VITAE. <b>VULNERABLE</b>: the foe takes more damage from DEALs. <b>SACRIFICE</b> n: lose n VITAE (each one counts for payoffs). <b>WAIVE</b>: your next SACRIFICE this turn costs nothing but still counts. <b>TETHER</b> n: for n turns, each SACRIFICE x makes the foe take DEAL x. <b>LEECH</b> n: the foe loses n at the start of its turns and you heal what it lost. <b>DRAW</b> n: draw n cards. "The foe loses n" is plain VITAE loss, not a DEAL.
+    Numbers are base values before stat scaling. For reference, A Plain Blow is FREE DEAL 2 / PAID DEAL 5.<br>
+    <b>Spells:</b> a PAID Spell is EXILED after it resolves.
+    <b>Globals:</b> FREE ⏳3 = in play 3 turns, PAID ∞ = rest of combat; each opens on its trigger (⟳ start of your turn, 🩸 when you SACRIFICE n, 📜 when you play a Curse). A PAID line, when there is one, shows only what changes.
+    <b>Scrap floor:</b> no line gives only "gain 1 Conviction".
+  </p>
+</header>
+
+<nav class="tabs" id="tabs" role="tablist" aria-label="Sub-lanes"></nav>
+<main id="slots"></main>
+
+<footer>
+  <label for="general"><b>General notes</b> (optional)</label>
+  <textarea id="general" placeholder="Anything about the lane as a whole…"></textarea>
+  <button id="gen" type="button">Generate</button>
+  <button id="copy" type="button">Copy</button>
+  <span class="count" id="count"></span>
+  <textarea id="out" readonly placeholder="Press Save and submit or Mark complete, or Generate and copy this text back to Claude."></textarea>
+</footer>
+
+<script>
+/* =====================================================================
+   DATA — the ballot. One entry per candidate card.
+   slot: slot code; role: the slot's one-line job (shown once per slot);
+   el: optional family tag shown in the card header (an element, a sub-theme);
+   id: slot + candidate letter; type: Attack | Skill | Spell | Global;
+   free / paid: the two rules lines (plain text);
+   why: the drafter's one-line rationale.
+   ===================================================================== */
+const BALLOT_ID = 'blood-price-ab-2026-12-21';
+
+/* The second box: "liked, not chosen" on each candidate and a short why beside a
+   keep. A card-family ballot leaves it true; any other ballot sets it false and
+   shows neither (it adds `| liked:` and `| reason:` to a slot's verdict line only
+   when one is filled in, so a blank ballot reads exactly as before). */
+const LIKED_BOX = true;
+
+const TABS = [
+  {key: "P",name: "Payoff",blurb: "Benefits for sacrificing."},
+  {key: "E",name: "Engine",blurb: "Helps you trigger SACRIFICE: Curses as fuel, repeat and free sacrifices."},
+  {key: "M",name: "Misc",blurb: "Related utility that is neither payoff nor engine: healing, Curse handling, low-VITAE defence, threshold rewards."},
+];
+
+const SLOTS = [
+  {slot: "P-01",role: "Attack — pay a little VITAE for a big DEAL",glyph: "🗡"},
+  {slot: "P-02",role: "Skill — pay VITAE for a big GUARD",glyph: "🛡"},
+  {slot: "P-03",role: "Attack — DEAL more while at half VITAE or less",glyph: "🩸"},
+  {slot: "P-04",role: "Attack — a huge hit that only works at low VITAE",glyph: "⚔"},
+  {slot: "P-05",role: "Spell — VULNERABLE that grows with VITAE lost (capped)",glyph: "👁"},
+  {slot: "P-06",role: "Skill — GUARD that grows with VITAE lost (capped)",glyph: "⛨"},
+  {slot: "P-07",role: "Attack — finisher fed by what you have paid (capped)",glyph: "☠"},
+  {slot: "P-08",role: "Skill — turn VITAE into Conviction",glyph: "✠"},
+  {slot: "P-09",role: "Spell — your blood becomes the foe's wound (ignores GUARD)",glyph: "⚱"},
+  {slot: "P-10",role: "Global — every SACRIFICE also hurts the foe",glyph: "☩"},
+  {slot: "E-01",role: "Spell — put the grey Curse in your hand for Conviction",glyph: "🕯"},
+  {slot: "E-02",role: "Skill — many small sacrifices (each one counts)",glyph: "🔪"},
+  {slot: "E-03",role: "Global — sacrifice automatically each turn",glyph: "⏳"},
+  {slot: "E-04",role: "Spell — a SACRIFICE that costs nothing but still counts",glyph: "🜍"},
+  {slot: "E-05",role: "Skill — play a Curse from hand cheaply",glyph: "📜"},
+  {slot: "E-06",role: "Attack — hit, then bleed",glyph: "🪓"},
+  {slot: "E-07",role: "Spell — double your next SACRIFICE",glyph: "♊"},
+  {slot: "E-08",role: "Skill — bring a Curse back from discard",glyph: "⚰"},
+  {slot: "E-09",role: "Global — reward for playing Curses",glyph: "⛧"},
+  {slot: "E-10",role: "Spell — SACRIFICE any amount you choose (X)",glyph: "⚖"},
+  {slot: "M-01",role: "Skill — plain healing",glyph: "✚"},
+  {slot: "M-02",role: "Attack — DEAL and heal from it",glyph: "🦇"},
+  {slot: "M-03",role: "Skill — stronger defence at low VITAE",glyph: "🏰"},
+  {slot: "M-04",role: "Spell — get rid of a Curse",glyph: "🔥"},
+  {slot: "M-05",role: "Skill — Conviction for being at low VITAE",glyph: "✦"},
+  {slot: "M-06",role: "Skill — last stand: cannot drop below 1",glyph: "⚓"},
+  {slot: "M-07",role: "Spell — mark the foe; heal when you hurt it",glyph: "🎯"},
+  {slot: "M-08",role: "Global — heal each turn",glyph: "🌿"},
+  {slot: "M-09",role: "Skill — healing past max becomes GUARD",glyph: "🫀"},
+  {slot: "M-10",role: "Spell — return the pain you took (capped)",glyph: "🪞"},
+];
+
+const CARDS = [
+  {id: "P-01a",type: "Attack",free: "SACRIFICE 2, DEAL 5.",paid: "SACRIFICE 4, DEAL 12.",why: "Always costs blood; beats Blow on both lines."},
+  {id: "P-01b",type: "Attack",free: "SACRIFICE 3, DEAL 8.",paid: "SACRIFICE 3, DEAL 8, twice.",why: "PAID counts as two sacrifices, which feeds per-SACRIFICE payoffs."},
+  {id: "P-01c",type: "Attack",free: "SACRIFICE 2, then DEAL 3 + the VITAE you SACRIFICED this turn.",paid: "SACRIFICE 4, then DEAL 6 + twice the VITAE you SACRIFICED this turn.",why: "Every drop paid this turn sharpens the blow."},
+  {id: "P-01d",type: "Attack",free: "SACRIFICE 3, DEAL 7.",paid: "WAIVE. SACRIFICE 6, DEAL 14.",why: "Paying the die makes the blood free."},
+  {id: "P-01e",type: "Attack",free: "TETHER 1. SACRIFICE 3, DEAL 4.",paid: "TETHER 2. SACRIFICE 6, DEAL 8.",why: "The price lands as a second hit through TETHER."},
+  {id: "P-01f",type: "Attack",free: "DEAL 3.",paid: "SACRIFICE 5, DEAL 14.",why: "Safe FREE line; the price is only on the big line."},
+  {id: "P-02a",type: "Skill",free: "TETHER 1. SACRIFICE 3, GUARD 6.",paid: "TETHER 2. SACRIFICE 6, GUARD 12.",why: "The wall's price also lands on the foe."},
+  {id: "P-02b",type: "Skill",free: "SACRIFICE 3, GUARD 7.",paid: "SACRIFICE 6, GUARD 10, DEAL 5.",why: "Blocks and hits; the most text."},
+  {id: "P-02c",type: "Skill",free: "SACRIFICE 3, GUARD 5, LEECH 1.",paid: "SACRIFICE 6, GUARD 10, LEECH 2.",why: "The wall, and the foe pays some of it back."},
+  {id: "P-02d",type: "Skill",free: "SACRIFICE 2, GUARD 5.",paid: "SACRIFICE 2, GUARD 5. This GUARD lasts into your next turn.",why: "A wall that holds for two foe turns."},
+  {id: "P-02e",type: "Skill",free: "SACRIFICE 2, GUARD 5.",paid: "SACRIFICE 4, GUARD 12.",why: "Always costs blood."},
+  {id: "P-02f",type: "Skill",free: "GUARD 3.",paid: "SACRIFICE 5, GUARD 14.",why: "Mirrors P-01b; the lane's two basics read the same."},
+  {id: "P-03a",type: "Attack",free: "At half VITAE or less, DEAL 6; otherwise SACRIFICE 2, DEAL 6.",paid: "At half VITAE or less, DEAL 12; otherwise SACRIFICE 4, DEAL 12.",why: "Above half it costs blood; below, it is free."},
+  {id: "P-03b",type: "Attack",free: "DEAL 4; at half VITAE or less, LEECH 2.",paid: "DEAL 8; at half VITAE or less, LEECH 4.",why: "Low, the blow also drains you back up."},
+  {id: "P-03c",type: "Attack",free: "DEAL 3. At half VITAE or less, DEAL 3 again.",paid: "DEAL 6. At half VITAE or less, DEAL 6 twice more.",why: "Low VITAE adds blows, not numbers."},
+  {id: "P-03d",type: "Attack",free: "DEAL 2.",paid: "DEAL 5, doubled at half VITAE or less.",why: "Shortest text; weak FREE line."},
+  {id: "P-03e",type: "Attack",free: "DEAL 3.",paid: "DEAL 5, +1 per 10 VITAE missing.",why: "Scales smoothly, but needs arithmetic."},
+  {id: "P-03f",type: "Attack",free: "DEAL 3, or 6 at half VITAE or less.",paid: "DEAL 6, or 14 at half VITAE or less.",why: "One clear threshold on both lines."},
+  {id: "P-04a",type: "Attack",free: "Only at one-third VITAE or less: DEAL 10.",paid: "Only at one-third VITAE or less: DEAL 25.",why: "The purest version; dead in hand most of the fight."},
+  {id: "P-04b",type: "Attack",free: "Only at half VITAE or less: DEAL 7, twice.",paid: "Only at half VITAE or less: DEAL 7, four times.",why: "Many hits, so every bonus to a DEAL counts more."},
+  {id: "P-04c",type: "Attack",free: "Only at half VITAE or less: DEAL 8.",paid: "Only at half VITAE or less: DEAL 18. EXILE.",why: "A one-shot finisher per combat."},
+  {id: "P-04d",type: "Attack",free: "Only at half VITAE or less: DEAL 9, then Heal 3.",paid: "Only at half VITAE or less: DEAL 18, then Heal 6.",why: "The desperate hit buys a little breath."},
+  {id: "P-04e",type: "Attack",free: "DEAL 2.",paid: "Only at half VITAE or less: DEAL 20.",why: "FREE is always playable, so it never jams your hand."},
+  {id: "P-04f",type: "Attack",free: "Only at half VITAE or less: SACRIFICE 3, DEAL 12.",paid: "Only at half VITAE or less: SACRIFICE 6, DEAL 24.",why: "Low, and paying more still: the biggest hit."},
+  {id: "P-05a",type: "Spell",free: "VULNERABLE +10% for 1 turn.",paid: "VULNERABLE +1% per VITAE missing for 2 turns.",why: "Pure scaling reader, capped."},
+  {id: "P-05b",type: "Spell",free: "VULNERABLE +1% per VITAE missing for 1 turn.",paid: "VULNERABLE +3% per VITAE missing for 2 turns. EXILE.",why: "The wound is the measure; no cap."},
+  {id: "P-05c",type: "Spell",free: "SACRIFICE 2, VULNERABLE +10% for 1 turn.",paid: "SACRIFICE 6, then VULNERABLE +5% per VITAE missing for 1 turn. EXILE.",why: "Pay first, then the mark reads the price."},
+  {id: "P-05d",type: "Spell",free: "SACRIFICE 3, VULNERABLE +15% for 1 turn.",paid: "SACRIFICE 6, VULNERABLE +40% for 2 turns.",why: "Pay up front, no tracking."},
+  {id: "P-05e",type: "Spell",free: "VULNERABLE +10% for 1 turn.",paid: "VULNERABLE +25% for 2 turns, or +50% at half VITAE or less.",why: "Same threshold as P-03a."},
+  {id: "P-05f",type: "Spell",free: "VULNERABLE +10% for 1 turn, or +25% at half VITAE or less.",paid: "VULNERABLE +30% for 2 turns, or +75% at half VITAE or less. EXILE.",why: "A step, not a slope: easy to read at a glance."},
+  {id: "P-06a",type: "Skill",free: "GUARD 3.",paid: "GUARD 1 per 5 VITAE missing.",why: "Scales with the wound; capped."},
+  {id: "P-06b",type: "Skill",free: "GUARD equal to VITAE you lost last turn.",paid: "GUARD equal to VITAE you lost last turn.",why: "Answers the last hit; needs a \"lost last turn\" tracker."},
+  {id: "P-06c",type: "Skill",free: "GUARD 4.",paid: "GUARD half the VITAE you are missing.",why: "Plain now; paid, the whole wound counts."},
+  {id: "P-06d",type: "Skill",free: "GUARD 3, or 7 at half VITAE or less.",paid: "GUARD 6, or 14 at half VITAE or less.",why: "A threshold wall, flat numbers."},
+  {id: "P-06e",type: "Skill",free: "GUARD equal to the VITAE you lost last turn.",paid: "GUARD twice the VITAE you lost last turn.",why: "Last turn's wound becomes this turn's wall."},
+  {id: "P-06f",type: "Skill",free: "SACRIFICE 3, then GUARD 1 per 3 VITAE missing.",paid: "SACRIFICE 6, then GUARD 1 per 2 VITAE missing.",why: "Bleed to build the wall higher."},
+  {id: "P-06g",type: "Skill",free: "GUARD 2.",paid: "GUARD 5, or 15 at half VITAE or less.",why: "The shared half-VITAE threshold."},
+  {id: "P-06h",type: "Skill",free: "GUARD 3.",paid: "LEECH 1 per 10 VITAE missing.",why: "LEECH on the foe: the wound becomes a drain"},
+  {id: "P-07a",type: "Attack",free: "DEAL 3, +1 per SACRIFICE you made this combat.",paid: "DEAL 6, +2 per SACRIFICE you made this combat.",why: "Counts the times you paid, not the amount."},
+  {id: "P-07b",type: "Attack",free: "DEAL half the VITAE you SACRIFICED this turn.",paid: "DEAL twice the VITAE you SACRIFICED this turn.",why: "A finisher for a big bleeding turn."},
+  {id: "P-07c",type: "Attack",free: "DEAL 4.",paid: "DEAL the VITAE you are missing.",why: "Everything you have lost, at once."},
+  {id: "P-07d",type: "Attack",free: "DEAL half the VITAE you lost this combat.",paid: "DEAL all the VITAE you lost this combat. EXILE.",why: "Counts every loss; a once-per-combat finisher."},
+  {id: "P-07e",type: "Attack",free: "DEAL 3.",paid: "DEAL equal to the VITAE you SACRIFICED this combat.",why: "Pays off the lane's own cost, not enemy damage."},
+  {id: "P-07f",type: "Attack",free: "DEAL 2.",paid: "DEAL 5, +1 per SACRIFICE you made this combat.",why: "Counts sacrifices, not VITAE; rewards many small payments."},
+  {id: "P-08a",type: "Global",trig: "sac",body: "Gain 1 Conviction and GUARD n.",paidDelta: null,why: "A standing rhythm: every payment also pays you."},
+  {id: "P-08b",type: "Skill",free: "WAIVE. SACRIFICE 3, gain 2 Conviction.",paid: "WAIVE. SACRIFICE 6, gain 4 Conviction.",why: "Conviction without the wound: the blood is waived, the SACRIFICE still counts."},
+  {id: "P-08c",type: "Skill",free: "SACRIFICE 2, gain 2 Conviction.",paid: "SACRIFICE any amount; gain 1 Conviction per 4 paid.",why: "You choose the price; an X cost."},
+  {id: "P-08d",type: "Skill",free: "GUARD 2; gain 1 Conviction per SACRIFICE you made this turn.",paid: "GUARD 4; gain 2 Conviction per SACRIFICE you made this turn.",why: "Pays out after a turn of small sacrifices."},
+  {id: "P-08e",type: "Skill",free: "SACRIFICE 3, gain 2 Conviction.",paid: "SACRIFICE 5, gain 3 Conviction.",why: "A straight VITAE-to-Conviction exchange."},
+  {id: "P-08f",type: "Skill",free: "SACRIFICE 2, gain 2 Conviction.",paid: "TETHER 3. SACRIFICE 4.",why: "TETHER on the foe: the exchange pays out in damage"},
+  {id: "P-08g",type: "Skill",free: "SACRIFICE 4, gain 2 Conviction.",paid: "SACRIFICE 4, gain 2 Conviction, GUARD 5.",why: "PAID adds a block to the exchange."},
+  {id: "P-08h",type: "Spell",free: "Gain 2 Conviction.",paid: "SACRIFICE any amount; gain 1 Conviction per 2 paid. EXILE.",why: "Plain now; paid, as much as you dare."},
+  {id: "P-09a",type: "Spell",free: "SACRIFICE 3; the foe loses 3 VITAE.",paid: "SACRIFICE 6; the foe loses 18 VITAE. EXILE.",why: "Blood for blood, then three times over."},
+  {id: "P-09b",type: "Spell",free: "SACRIFICE 4; the foe loses 4 VITAE.",paid: "SACRIFICE 8; the foe loses 8 VITAE, VULNERABLE +25% for 1 turn.",why: "Even trade, plus a setup on PAID."},
+  {id: "P-09c",type: "Spell",free: "SACRIFICE 3, LEECH 2.",paid: "SACRIFICE 6, LEECH 6. EXILE.",why: "The wound drains the foe turn after turn."},
+  {id: "P-09d",type: "Spell",free: "The foe loses 2 VITAE for each SACRIFICE you made this turn.",paid: "The foe loses 3 VITAE for each SACRIFICE you made this combat. EXILE.",why: "Every payment so far comes due at once."},
+  {id: "P-09e",type: "Spell",free: "SACRIFICE 3; the foe loses 3 VITAE.",paid: "SACRIFICE 6; the foe loses 12 VITAE.",why: "PAID doubles your blood into their wound."},
+  {id: "P-09f",type: "Spell",free: "DEAL 3.",paid: "SACRIFICE 5; the foe loses 15 VITAE, ignoring GUARD.",why: "Safe FREE; PAID is a 1:3 trade."},
+  {id: "P-10a",type: "Global",trig: "sac",body: "DEAL n.",paidDelta: null,why: "Each payment is also a hit."},
+  {id: "P-10b",type: "Global",trig: "sac",body: "The foe loses n VITAE.",paidDelta: null,why: "The lane's engine piece in its simplest form."},
+  {id: "P-10c",type: "Global",trig: "sac",body: "GUARD n.",paidDelta: "DEAL n instead.",why: "Defensive FREE, offensive PAID."},
+  {id: "P-10d",type: "Global",trig: "sac",body: "DEAL n÷2.",paidDelta: "DEAL n instead.",why: "Routes through DEAL, so GUARD and VULNERABLE apply."},
+  {id: "P-10e",type: "Global",trig: "sac",body: "LEECH 1.",paidDelta: null,why: "Each payment deepens the drain."},
+  {id: "P-10f",type: "Global",trig: "sac",body: "VULNERABLE +5% for 1 turn.",paidDelta: null,why: "Each payment opens the foe a little more."},
+  {id: "E-01a",type: "Spell",free: "Add a grey Curse to your hand. DEAL 4.",paid: "Add a grey Curse to your hand. Gain 2 Conviction, DEAL 8.",why: "Never a blank turn: it always hits."},
+  {id: "E-01b",type: "Spell",free: "Add a grey Curse to your hand. Gain 2 Conviction, GUARD 2.",paid: "Add 2 grey Curses to your hand. Gain 6 Conviction. EXILE.",why: "Fuel and a little cover."},
+  {id: "E-01c",type: "Spell",free: "Add a grey Curse to your hand. Gain 1 Conviction, DRAW 1.",paid: "Add a grey Curse to your hand. Gain 3 Conviction, DRAW 3. EXILE.",why: "The Curse replaces the card you draw past."},
+  {id: "E-01d",type: "Spell",free: "Add a grey Curse to the top of your draw pile. Gain 3 Conviction.",paid: "Add 3 grey Curses to your draw pile. Gain 9 Conviction. EXILE.",why: "Conviction now, the Curse later."},
+  {id: "E-01e",type: "Spell",free: "GUARD 3.",paid: "Add a grey Curse to your hand. Gain 3 Conviction. EXILE.",why: "Safe FREE; the Curse only on PAID, once per combat."},
+  {id: "E-01f",type: "Spell",free: "Add a grey Curse to your hand. Gain 2 Conviction.",paid: "Add 2 grey Curses to your hand. Gain 3 Conviction.",why: "Pure fuel: Curses in, Conviction out."},
+  {id: "E-02a",type: "Skill",free: "SACRIFICE 1, twice.",paid: "SACRIFICE 1, four times.",why: "Cheapest way to count many sacrifices."},
+  {id: "E-02b",type: "Skill",free: "SACRIFICE 1, three times.",paid: "SACRIFICE 1, six times.",why: "Many small payments, each one counts."},
+  {id: "E-02c",type: "Skill",free: "SACRIFICE 1, twice. GUARD 2.",paid: "SACRIFICE 2, three times. GUARD 5.",why: "Counts and blocks."},
+  {id: "E-02d",type: "Attack",free: "DEAL 2 and SACRIFICE 1, twice.",paid: "DEAL 3 and SACRIFICE 1, four times.",why: "Each cut is a hit."},
+  {id: "E-02e",type: "Skill",free: "SACRIFICE 2.",paid: "SACRIFICE 1 for each card in your hand.",why: "Scales with hand size; Curses in hand help."},
+  {id: "E-02f",type: "Skill",free: "SACRIFICE 1, twice, then GUARD 2 for each SACRIFICE you made this turn.",paid: "SACRIFICE 1, four times, then GUARD 2 for each SACRIFICE you made this turn.",why: "Counts the turn's payments as a wall."},
+  {id: "E-02g",type: "Skill",free: "SACRIFICE 1, twice. DRAW 1.",paid: "SACRIFICE 1, four times. DRAW 2.",why: "Small payments that keep the hand full."},
+  {id: "E-02h",type: "Skill",free: "SACRIFICE 1, twice.",paid: "TETHER 2. SACRIFICE 1, three times.",why: "TETHER on the foe: many small SACRIFICES, each a hit"},
+  {id: "E-03a",type: "Global",trig: "turn",body: "SACRIFICE 2, LEECH 2.",paidDelta: "LEECH 3 instead.",why: "LEECH on the foe each turn: the drip feeds you back"},
+  {id: "E-03b",type: "Global",trig: "turn",body: "SACRIFICE 2, gain 1 Conviction.",paidDelta: "SACRIFICE 3 instead.",why: "The drip pays for itself."},
+  {id: "E-03c",type: "Global",trig: "turn",body: "TETHER 1, then SACRIFICE 2.",paidDelta: null,why: "The daily payment always lands on the foe."},
+  {id: "E-03d",type: "Global",trig: "turn",body: "SACRIFICE 2.",paidDelta: null,why: "The simplest steady drip."},
+  {id: "E-03e",type: "Global",trig: "turn",body: "SACRIFICE 3, DRAW 1.",paidDelta: null,why: "The price of a bigger hand."},
+  {id: "E-03f",type: "Global",trig: "turn",body: "SACRIFICE 1, twice.",paidDelta: null,why: "Two payments a turn, so every payoff fires twice."},
+  {id: "E-03g",type: "Global",trig: "turn",body: "SACRIFICE 2, then DEAL 4.",paidDelta: null,why: "The turn opens with blood and a blow."},
+  {id: "E-03h",type: "Global",trig: "turn",body: "SACRIFICE 3, GUARD 3.",paidDelta: null,why: "The drip is partly covered by the block."},
+  {id: "E-04a",type: "Spell",free: "GUARD 3.",paid: "Your next SACRIFICE this turn costs no VITAE but still counts. Gain 1 Conviction.",why: "Safe FREE line."},
+  {id: "E-04b",type: "Spell",free: "Your next SACRIFICE this turn costs no VITAE but still counts.",paid: "Your SACRIFICES this turn cost no VITAE but still count.",why: "PAID is a free-for-all turn."},
+  {id: "E-04c",type: "Spell",free: "WAIVE. GUARD 3.",paid: "Your next SACRIFICE this turn costs nothing and counts twice. EXILE.",why: "Free, and counted twice when paid."},
+  {id: "E-04d",type: "Spell",free: "Your next SACRIFICE this turn costs half.",paid: "Your next 2 SACRIFICES this turn cost no VITAE but still count.",why: "Bounded: at most 2 free sacrifices."},
+  {id: "E-04e",type: "Spell",free: "WAIVE.",paid: "Your SACRIFICES this turn and next cost no VITAE but still count. EXILE.",why: "One free payment, or two turns of them."},
+  {id: "E-04f",type: "Spell",free: "WAIVE. DRAW 1.",paid: "WAIVE. DRAW 3. EXILE.",why: "A free payment that also digs."},
+  {id: "E-05a",type: "Skill",free: "Play a Curse from your hand on its FREE line at no VITAE cost.",paid: "Play a Curse from your hand on its PAID line at no VITAE cost.",why: "Direct: clears Curses for free."},
+  {id: "E-05b",type: "Skill",free: "Play a Curse from your hand. GUARD equal to its SACRIFICE.",paid: "Play 2 Curses from your hand. GUARD equal to their SACRIFICE.",why: "The Curse's price comes back as a wall."},
+  {id: "E-05c",type: "Attack",free: "Play a Curse from your hand at no VITAE cost, then DEAL 3.",paid: "Play a Curse from your hand at no VITAE cost, then DEAL 6.",why: "A free Curse with a hit behind it."},
+  {id: "E-05d",type: "Skill",free: "DEAL 3.",paid: "Play a Curse from your hand on its PAID line at no VITAE cost; it still counts as a SACRIFICE.",why: "Safe FREE; PAID feeds payoffs."},
+  {id: "E-05e",type: "Skill",free: "Play a Curse from your hand; its SACRIFICE is halved.",paid: "Play every Curse in your hand; their SACRIFICE is halved.",why: "Mass clear at a discount."},
+  {id: "E-05f",type: "Skill",free: "Play a Curse from your hand at no VITAE cost; it still counts as a SACRIFICE.",paid: "Play every Curse in your hand at no VITAE cost; each still counts as a SACRIFICE.",why: "One Curse, or the whole hand of them."},
+  {id: "E-06a",type: "Attack",free: "DEAL 3, then SACRIFICE 2; your next DEAL this turn deals +2.",paid: "DEAL 6, then SACRIFICE 4; your next DEAL this turn deals +4.",why: "The bleed sharpens the next blow."},
+  {id: "E-06b",type: "Attack",free: "DEAL 4, then SACRIFICE 2 and LEECH 1.",paid: "DEAL 8, then SACRIFICE 4 and LEECH 2.",why: "You bleed, and the foe bleeds back to you."},
+  {id: "E-06c",type: "Attack",free: "DEAL 5, then SACRIFICE 2.",paid: "DEAL 12, then SACRIFICE 3.",why: "Hits above Blow; the bleed comes after."},
+  {id: "E-06d",type: "Attack",free: "DEAL 3.",paid: "SACRIFICE 3, DEAL 10, then SACRIFICE 3 again.",why: "Bleeds on both sides of the hit."},
+  {id: "E-06e",type: "Attack",free: "DEAL 4, then SACRIFICE 2.",paid: "DEAL 7, twice; SACRIFICE 2 after each.",why: "Two hits, two sacrifices."},
+  {id: "E-06f",type: "Attack",free: "DEAL 6 and SACRIFICE 3.",paid: "DEAL 6 and SACRIFICE 3, twice.",why: "The same bleed, twice over."},
+  {id: "E-07a",type: "Spell",free: "Your next SACRIFICE this turn counts twice.",paid: "Your next SACRIFICE this turn counts three times.",why: "Multiplies payoffs, not the cost."},
+  {id: "E-07b",type: "Spell",free: "Your next SACRIFICE this turn is doubled (its cost and its payoffs).",paid: "Same, and gain 2 Conviction.",why: "Honest: double cost for double reward."},
+  {id: "E-07c",type: "Spell",free: "Your next SACRIFICE this turn counts twice. GUARD 2.",paid: "Your SACRIFICES this turn count three times. EXILE.",why: "Twice, or every payment three times."},
+  {id: "E-07d",type: "Spell",free: "GUARD 3.",paid: "Your SACRIFICES this turn count twice (you pay once).",why: "Safe FREE; a big PAID turn."},
+  {id: "E-07e",type: "Spell",free: "Your next SACRIFICE this turn costs half and counts twice.",paid: "Your next 3 SACRIFICES this turn cost half and count twice. EXILE.",why: "Cheaper and doubled."},
+  {id: "E-07f",type: "Spell",free: "SACRIFICE 2. Your next SACRIFICE this turn counts twice.",paid: "SACRIFICE 2. Your SACRIFICES this turn and next count twice. EXILE.",why: "It pays once to start the chain."},
+  {id: "E-08a",type: "Skill",free: "Return a Curse from your discard to your hand. GUARD 3.",paid: "Return a Curse from your discard to your hand. GUARD 8.",why: "Recycles and blocks."},
+  {id: "E-08b",type: "Skill",free: "Return a Curse from your discard to your hand.",paid: "Return a Curse from your discard and play it at no VITAE cost.",why: "Straight from discard into play."},
+  {id: "E-08c",type: "Skill",free: "Return a Curse from your discard to your hand. LEECH 1.",paid: "Return a Curse from your discard to your hand. LEECH 2.",why: "The Curse returns, and the foe pays for it."},
+  {id: "E-08d",type: "Skill",free: "Put a Curse from your discard on top of your draw pile. DRAW 1.",paid: "Put every Curse from your discard on top of your draw pile. DRAW 2.",why: "Stack the Curses where you will draw them."},
+  {id: "E-08e",type: "Skill",free: "Return a Curse from your discard to your hand. Gain 2 Conviction.",paid: "Return 2 Curses from your discard to your hand. Gain 4 Conviction.",why: "The Curse comes back with Conviction."},
+  {id: "E-08f",type: "Skill",free: "Return a Curse from your discard to your hand.",paid: "Return every Curse from your discard to your hand. Gain 1 Conviction each.",why: "Recycles fuel."},
+  {id: "E-09a",type: "Global",trig: "curse",body: "DRAW 1, gain 1 Conviction.",paidDelta: null,why: "Each Curse replaces itself."},
+  {id: "E-09b",type: "Global",trig: "curse",body: "DEAL 4.",paidDelta: "DEAL 6 instead.",why: "Curses become damage."},
+  {id: "E-09c",type: "Global",trig: "curse",body: "DEAL 3, GUARD 3.",paidDelta: null,why: "Each Curse played is a blow and a wall."},
+  {id: "E-09d",type: "Global",trig: "curse",body: "LEECH 2.",paidDelta: null,why: "Each Curse played drains the foe."},
+  {id: "E-09e",type: "Global",trig: "curse",body: "Gain 1 Conviction.",paidDelta: null,why: "Curses become an economy."},
+  {id: "E-09f",type: "Global",trig: "curse",body: "GUARD 4.",paidDelta: "Also gain 1 Conviction.",why: "Curses become defence."},
+  {id: "E-10a",type: "Spell",free: "SACRIFICE 3.",paid: "SACRIFICE any amount; it counts as one SACRIFICE per 5 paid.",why: "One big payment reads as several."},
+  {id: "E-10b",type: "Spell",free: "SACRIFICE any amount; the foe loses that much.",paid: "SACRIFICE any amount; the foe loses three times that much. EXILE.",why: "Name the price; the foe pays it too."},
+  {id: "E-10c",type: "Spell",free: "SACRIFICE any amount; GUARD that much.",paid: "SACRIFICE any amount; GUARD three times that much. EXILE.",why: "Name the price, take the wall."},
+  {id: "E-10d",type: "Spell",free: "SACRIFICE any amount; gain 1 Conviction per 3 paid.",paid: "SACRIFICE any amount; gain 1 Conviction per VITAE paid. EXILE.",why: "Blood straight into Conviction."},
+  {id: "E-10e",type: "Spell",free: "SACRIFICE any amount; it counts as one SACRIFICE per 3 paid.",paid: "SACRIFICE any amount; each VITAE paid counts as a SACRIFICE. EXILE.",why: "One big payment that fires every payoff many times."},
+  {id: "E-10f",type: "Spell",free: "SACRIFICE any amount; GUARD that much.",paid: "SACRIFICE any amount; gain 1 Conviction per 5 paid.",why: "The dial has its own reward."},
+  {id: "E-10g",type: "Spell",free: "SACRIFICE any amount.",paid: "SACRIFICE any amount.",why: "A pure dial; only useful with payoffs out."},
+  {id: "E-10h",type: "Spell",free: "TETHER 1. SACRIFICE 2.",paid: "TETHER 1. SACRIFICE any amount.",why: "TETHER on the foe: the X SACRIFICE lands as damage"},
+  {id: "M-01a",type: "Skill",free: "Heal 4.",paid: "Heal 12. EXILE.",why: "A big heal, once per combat."},
+  {id: "M-01b",type: "Skill",free: "Heal 1 for each card in your hand.",paid: "Heal 2 for each card in your hand.",why: "A slow turn, a big mend."},
+  {id: "M-01c",type: "Skill",free: "Heal 3, GUARD 3.",paid: "Heal 6, GUARD 6.",why: "Mend and cover, flat numbers."},
+  {id: "M-01d",type: "Skill",free: "Heal 3.",paid: "LEECH 4.",why: "LEECH on the foe: healing drawn from the foe"},
+  {id: "M-01e",type: "Skill",free: "Heal 3.",paid: "Heal 10.",why: "The plain heal."},
+  {id: "M-01f",type: "Skill",free: "Heal 2, +2 per SACRIFICE you made this turn.",paid: "Heal 4, +4 per SACRIFICE you made this turn.",why: "Heals back what the turn cost."},
+  {id: "M-01g",type: "Skill",free: "GUARD 2.",paid: "Heal 8. GUARD 4.",why: "Heal plus a block."},
+  {id: "M-01h",type: "Skill",free: "Heal 2 now and 2 at the start of your next turn.",paid: "Heal 4 now and 4 at the start of your next turn.",why: "Healing spread across two turns."},
+  {id: "M-02a",type: "Attack",free: "DEAL 2.",paid: "DEAL 6; heal all the damage dealt.",why: "A full drain, capped."},
+  {id: "M-02b",type: "Attack",free: "DEAL 4.",paid: "DEAL 8; heal 4 if you are at half VITAE or less.",why: "Heals only when you need it."},
+  {id: "M-02c",type: "Attack",free: "DEAL 4; Heal 2.",paid: "DEAL 8; Heal 4.",why: "Flat numbers, no reading needed."},
+  {id: "M-02d",type: "Attack",free: "DEAL 3; heal 1.",paid: "DEAL 8; heal half the damage dealt.",why: "Classic lifesteal."},
+  {id: "M-02e",type: "Attack",free: "DEAL 3; heal the damage dealt.",paid: "DEAL 6; heal the damage dealt.",why: "What lands, you drink."},
+  {id: "M-02f",type: "Attack",free: "DEAL 3, LEECH 1.",paid: "DEAL 6, LEECH 2.",why: "A hit that keeps draining after."},
+  {id: "M-03a",type: "Skill",free: "GUARD 3.",paid: "LEECH 3, or 6 at half VITAE or less.",why: "LEECH on the foe: a stronger drain when low"},
+  {id: "M-03b",type: "Skill",free: "GUARD 4. At half VITAE or less, this GUARD lasts into your next turn.",paid: "GUARD 8. At half VITAE or less, this GUARD lasts into your next turn.",why: "Low, the wall holds for two foe turns."},
+  {id: "M-03c",type: "Skill",free: "GUARD 1 per 4 VITAE missing.",paid: "GUARD 1 per 2 VITAE missing.",why: "The wall grows with the wound."},
+  {id: "M-03d",type: "Skill",free: "GUARD 3; at half VITAE or less, Heal 3.",paid: "GUARD 6; at half VITAE or less, Heal 6.",why: "Low, the wall also mends."},
+  {id: "M-03e",type: "Skill",free: "GUARD 3.",paid: "GUARD 8; heal 3 at half VITAE or less.",why: "Block, plus a heal when low."},
+  {id: "M-03f",type: "Skill",free: "GUARD 2.",paid: "GUARD 5; at half VITAE or less, this GUARD also lasts into your next turn.",why: "A lasting block when low."},
+  {id: "M-03g",type: "Skill",free: "GUARD 3, or 6 at half VITAE or less.",paid: "GUARD 6, or 14 at half VITAE or less.",why: "The shared half-VITAE threshold."},
+  {id: "M-03h",type: "Skill",free: "GUARD 3, + the VITAE you lost last turn.",paid: "GUARD 6, + twice the VITAE you lost last turn.",why: "Hurt last turn, walled this turn."},
+  {id: "M-04a",type: "Spell",free: "EXILE a Curse from your hand.",paid: "EXILE a Curse from your hand. Gain 2 Conviction.",why: "Clean removal."},
+  {id: "M-04b",type: "Spell",free: "Put a Curse from your hand at the bottom of your draw pile. DRAW 1.",paid: "Put every Curse in your hand at the bottom of your draw pile. DRAW that many, plus 1. EXILE.",why: "Bury the Curse instead of burning it."},
+  {id: "M-04c",type: "Spell",free: "EXILE a Curse from your hand. DEAL 4.",paid: "EXILE every Curse in your hand. DEAL 12 for each. EXILE.",why: "Each Curse thrown out is a blow."},
+  {id: "M-04d",type: "Spell",free: "GUARD 3.",paid: "EXILE a Curse from your hand. DEAL 10.",why: "Removal that hits."},
+  {id: "M-04e",type: "Spell",free: "EXILE a Curse from your hand. Heal 3.",paid: "EXILE every Curse in your hand and discard. Heal 3 for each. EXILE.",why: "Burn the Curse out and mend."},
+  {id: "M-04f",type: "Spell",free: "Discard a Curse from your hand at no cost.",paid: "EXILE every Curse in your hand; heal 3 for each.",why: "Mass clear that heals."},
+  {id: "M-05a",type: "Global",trig: "turn",body: "If you are at half VITAE or less, gain 2 Conviction.",paidDelta: null,why: "A standing rhythm for a deck that lives low."},
+  {id: "M-05b",type: "Skill",free: "GUARD 3.",paid: "At one-third VITAE or less: gain 4 Conviction. EXILE.",why: "A deep-threshold burst."},
+  {id: "M-05c",type: "Skill",free: "At half VITAE or less, gain 3 Conviction; otherwise GUARD 3.",paid: "At half VITAE or less, gain 6 Conviction; otherwise GUARD 6.",why: "Useful high or low."},
+  {id: "M-05d",type: "Skill",free: "GUARD 2.",paid: "Gain 2 Conviction, or 4 at half VITAE or less.",why: "Never blank."},
+  {id: "M-05e",type: "Skill",free: "At half VITAE or less: gain 2 Conviction.",paid: "At half VITAE or less: gain 4 Conviction.",why: "Pure threshold reward; blank when you are healthy."},
+  {id: "M-05f",type: "Skill",free: "Gain 1 Conviction per 10 VITAE missing; GUARD 2.",paid: "Gain 2 Conviction per 10 VITAE missing; GUARD 4.",why: "The deeper the wound, the more Conviction."},
+  {id: "M-06a",type: "Skill",free: "At one-third VITAE or less: GUARD 6.",paid: "At one-third VITAE or less: GUARD 12.",why: "A last wall, flat numbers."},
+  {id: "M-06b",type: "Skill",free: "At half VITAE or less: GUARD 4.",paid: "Until your next turn, damage cannot take you below 1 VITAE.",why: "Repeatable, but costs a die."},
+  {id: "M-06c",type: "Skill",free: "GUARD 3.",paid: "This turn, your VITAE cannot drop below 1. EXILE.",why: "A once-per-combat save."},
+  {id: "M-06d",type: "Spell",free: "GUARD 3.",paid: "Until your next turn, damage cannot take you below 1 VITAE. Heal 5. EXILE.",why: "The plain wall, or the last stand."},
+  {id: "M-06e",type: "Skill",free: "If you are at 1 VITAE, Heal 6; otherwise GUARD 3.",paid: "If you are at 1 VITAE, Heal 12; otherwise GUARD 6.",why: "Pulls you back from the edge."},
+  {id: "M-06f",type: "Skill",free: "Heal 2.",paid: "This turn, damage cannot take you below 1 VITAE; heal 5 next turn. EXILE.",why: "Save, then recover."},
+  {id: "M-07a",type: "Spell",free: "For 1 turn, heal 1 whenever you damage the foe.",paid: "For 3 turns, heal 2 whenever you damage the foe.",why: "A pure drain mark."},
+  {id: "M-07b",type: "Spell",free: "VULNERABLE +10% for 1 turn; this turn, heal 1 each time you DEAL damage.",paid: "VULNERABLE +30% for 1 turn; this turn, heal 3 each time you DEAL damage. EXILE.",why: "Open the foe and drink from each blow."},
+  {id: "M-07c",type: "Spell",free: "VULNERABLE +10% for 1 turn.",paid: "VULNERABLE +25% for 2 turns; heal 2 each time you damage the foe while it lasts.",why: "Setup plus sustain."},
+  {id: "M-07d",type: "Spell",free: "This turn, heal half the damage your DEALs do.",paid: "This turn, heal all the damage your DEALs do, and DEAL 6. EXILE.",why: "A MARK keyword would carry this; the plain words do for now."},
+  {id: "M-07e",type: "Spell",free: "VULNERABLE +10% for 1 turn.",paid: "VULNERABLE +20% for 2 turns. Heal 5.",why: "Simple: setup and a flat heal."},
+  {id: "M-07f",type: "Spell",free: "LEECH 2.",paid: "LEECH 6. EXILE.",why: "The mark is the drain itself."},
+  {id: "M-08a",type: "Global",trig: "turn",body: "LEECH 1.",paidDelta: "LEECH 2 instead.",why: "LEECH on the foe each turn: regen taken from the foe"},
+  {id: "M-08b",type: "Global",trig: "turn",body: "Heal 3.",paidDelta: null,why: "Plain healing every turn."},
+  {id: "M-08c",type: "Global",trig: "turn",body: "Heal 3.",paidDelta: "Heal 2 and GUARD 2 instead.",why: "Regen plus block."},
+  {id: "M-08d",type: "Global",trig: "turn",body: "Heal 2, GUARD 2.",paidDelta: null,why: "A little mending and a little wall."},
+  {id: "M-08e",type: "Global",trig: "turn",body: "Heal 2.",paidDelta: "Heal 3 instead.",why: "Steady regen."},
+  {id: "M-08f",type: "Global",trig: "turn",body: "If you are at half VITAE or less, Heal 4.",paidDelta: null,why: "Healing that wakes when you are low."},
+  {id: "M-08g",type: "Global",trig: "turn",body: "Heal 1 per Curse in your hand.",paidDelta: "Heal 2 per Curse in your hand instead.",why: "Curses in hand become sustain."},
+  {id: "M-08h",type: "Global",trig: "turn",body: "Heal 1, +1 per SACRIFICE you made last turn.",paidDelta: null,why: "Heals back last turn's payments."},
+  {id: "M-09a",type: "Skill",free: "GUARD 3.",paid: "For the rest of combat, healing past max VITAE becomes GUARD. EXILE.",why: "A rule-changer, once per combat."},
+  {id: "M-09b",type: "Skill",free: "Heal 4; healing past max VITAE becomes GUARD.",paid: "Heal 10; healing past max VITAE becomes GUARD.",why: "Never a wasted heal."},
+  {id: "M-09c",type: "Skill",free: "LEECH 2; what it heals past max VITAE becomes GUARD.",paid: "LEECH 4; what it heals past max VITAE becomes GUARD.",why: "The drain overflows into a wall."},
+  {id: "M-09d",type: "Skill",free: "Heal 6. If you were already at max VITAE, GUARD 6 instead.",paid: "Heal 12. If you were already at max VITAE, GUARD 12 instead.",why: "Never wasted: a heal or a wall."},
+  {id: "M-09e",type: "Skill",free: "Heal 3.",paid: "Heal 8; GUARD equal to the healing done.",why: "Heal and block together."},
+  {id: "M-09f",type: "Global",trig: "turn",body: "Heal 2; healing past max VITAE becomes GUARD.",paidDelta: null,why: "A standing rhythm: the steady heal turns to wall when full."},
+  {id: "M-10a",type: "Spell",free: "The foe loses VITAE equal to the damage you took last turn.",paid: "The foe loses three times the damage you took last turn. EXILE.",why: "Last turn's pain, returned."},
+  {id: "M-10b",type: "Spell",free: "DEAL half the damage you took last turn.",paid: "DEAL the VITAE you lost this combat. EXILE.",why: "A DEAL, so VULNERABLE adds to it."},
+  {id: "M-10c",type: "Spell",free: "LEECH equal to half the damage you took last turn.",paid: "LEECH equal to the damage you took last turn, and DEAL that much. EXILE.",why: "The pain returns slowly, or all at once."},
+  {id: "M-10d",type: "Spell",free: "DEAL 3.",paid: "DEAL equal to the damage you took last turn.",why: "Goes through DEAL, so GUARD and VULNERABLE apply."},
+  {id: "M-10e",type: "Spell",free: "VULNERABLE +10% for 1 turn.",paid: "The foe loses half the VITAE you lost this combat. EXILE.",why: "A once-per-combat revenge."},
+  {id: "M-10f",type: "Spell",free: "The foe loses VITAE equal to the damage you took last turn.",paid: "Same.",why: "An eye for an eye, capped."},
+];
+
+/* The closed trigger set this family uses. */
+const TRIGGERS = {
+  turn:  { icon: '⟳', text: 'Start of your turn:' },
+  sac:   { icon: '🩸', text: 'When you SACRIFICE n:' },
+  curse: { icon: '📜', text: 'When you play a Curse:' },
+};
+
+/* =====================================================================
+   RENDER — pure helpers that turn data into DOM nodes.
+   ===================================================================== */
+
+/** Escape text for safe insertion as HTML. */
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+
+/** Wrap the known keywords in styled spans. */
+const markKeywords = (s) =>
+  esc(s).replace(/\b(DEAL|GUARD|VULNERABLE|EXILE|SACRIFICE|WAIVE|TETHER|LEECH|DRAW)\b/g, '<span class="kw">$1</span>');
+
+/** Body of a Global card: duration badges, trigger line, optional PAID delta. */
+const globalBody = (card) => {
+  const t = TRIGGERS[card.trig];
+  return `
+    <div class="dur"><span class="tag free">FREE ⏳3</span><span class="tag paid">PAID ∞</span></div>
+    <div class="line trig"><span class="ticon" aria-hidden="true">${t.icon}</span><b>${markKeywords(t.text)}</b> ${markKeywords(card.body)}</div>
+    ${card.paidDelta ? `<div class="line"><span class="tag paid">PAID</span>${markKeywords(card.paidDelta)}</div>` : ''}`;
+};
+
+/** FREE and PAID lines for every non-Global card. */
+const plainBody = (card) => `
+    <div class="line"><span class="tag free">FREE</span>${markKeywords(card.free)}</div>
+    <div class="line"><span class="tag paid">PAID</span>${markKeywords(card.paid)}</div>`;
+
+/** Build one card face as an HTML string. */
+const cardHtml = (card, glyph, el) => `
+  <div class="cardwrap">
+  <label class="card" data-id="${card.id}">
+    <input class="pick" type="checkbox" value="${card.id}" aria-label="Keep ${card.id}">
+    <div class="top"><span class="name">${card.id}</span><span class="type">${card.type}${el ? ` · ${el}` : ''}</span></div>
+    <div class="art" aria-hidden="true">${glyph}</div>
+    ${card.type === 'Global' ? globalBody(card) : plainBody(card)}
+  </label>${LIKED_BOX ? `
+  <label class="likebox"><input class="like" type="checkbox" value="${card.id}" aria-label="Liked, not chosen: ${card.id}">liked, not chosen</label>` : ''}
+  </div>`;
+
+/** Build one slot section: heading, role, its candidate cards, a note box. */
+const slotHtml = (s) => `
+  <section class="slot" data-slot="${s.slot}">
+    <h2>${s.slot}</h2>
+    <p class="role">${esc(s.role)}</p>
+    <div class="row">${CARDS.filter((c) => c.id.startsWith(s.slot)).map((c) => cardHtml(c, s.glyph, s.el)).join('')}</div>
+    ${LIKED_BOX ? `<input class="note" type="text" data-reason="${s.slot}" placeholder="Why this keep, in a few words (optional)">` : ''}
+    <input class="note" type="text" data-note="${s.slot}" placeholder="Note for ${s.slot}: TWEAK / merge rule / colour (optional)">
+  </section>`;
+
+/** One tab panel: blurb and its slots. Hidden unless it is the active tab. */
+const panelHtml = (t, i) => `
+  <div class="panel" id="panel-${t.key}" role="tabpanel" ${i ? 'hidden' : ''}>
+    <p class="blurb"><b>${t.name}</b>: ${esc(t.blurb)}</p>
+    ${SLOTS.filter((s) => s.slot.startsWith(t.key + '-')).map(slotHtml).join('')}
+  </div>`;
+
+/** Tab button with a live "kept / total" counter. */
+const tabHtml = (t, i) =>
+  `<button type="button" role="tab" data-tab="${t.key}" aria-selected="${i === 0}">${t.name}<span class="n" data-n="${t.key}"></span></button>`;
+
+document.getElementById('slots').innerHTML = TABS.map(panelHtml).join('');
+document.getElementById('tabs').innerHTML = TABS.map(tabHtml).join('');
+
+/** Show one tab's panel, hide the others. */
+const showTab = (key) => {
+  document.querySelectorAll('[data-tab]').forEach((b) => b.setAttribute('aria-selected', String(b.dataset.tab === key)));
+  TABS.forEach((t) => { document.getElementById(`panel-${t.key}`).hidden = t.key !== key; });
+};
+document.getElementById('tabs').addEventListener('click', (e) => {
+  const b = e.target.closest('[data-tab]');
+  if (b) showTab(b.dataset.tab);
+});
+
+/* =====================================================================
+   STATE — read straight from the DOM (the kit saves and restores it).
+   ===================================================================== */
+
+/** Ids of every ticked card. */
+const kept = () => [...document.querySelectorAll('.pick:checked')].map((i) => i.value);
+
+/** Update the selected-card ring and the running counts. */
+const refresh = () => {
+  const k = kept();
+  document.querySelectorAll('label.card').forEach((l) =>
+    l.classList.toggle('on', l.querySelector('.pick').checked));
+  document.getElementById('count').textContent = `${k.length} kept of ${CARDS.length}`;
+  TABS.forEach((t) => {
+    const cards = CARDS.filter((c) => c.id.startsWith(t.key + '-'));
+    const here = k.filter((id) => id.startsWith(t.key + '-'));
+    document.querySelector(`[data-n="${t.key}"]`).textContent = `${here.length}/${cards.length}`;
+  });
+};
+/* A card cannot be both kept and "liked, not chosen": the last tick wins. */
+document.getElementById('slots').addEventListener('change', (e) => {
+  const box = e.target;
+  if (!box.checked || !box.closest) return;
+  const wrap = box.closest('.cardwrap');
+  if (!wrap) return;
+  const other = wrap.querySelector(box.classList.contains('pick') ? '.like' : '.pick');
+  if (other) other.checked = false;
+});
+document.getElementById('slots').addEventListener('change', refresh);
+refresh();
+
+/* =====================================================================
+   OUTPUT — build the plain-text verdict sheet from the current picks.
+   ===================================================================== */
+
+/** One line per slot: KEEP / MERGE / CUT, the cut candidates, liked, the reason, the note. */
+const slotLine = (s, keptIds) => {
+  const ids = CARDS.filter((c) => c.id.startsWith(s.slot)).map((c) => c.id);
+  const liked = LIKED_BOX ? [...document.querySelectorAll('.like:checked')].map((i) => i.value) : [];
+  const reasonBox = LIKED_BOX ? document.querySelector(`[data-reason="${s.slot}"]`) : null;
+  const note = document.querySelector(`[data-note="${s.slot}"]`).value;
+  return BallotKit.cardVerdictLine(s.slot, ids, keptIds, liked, reasonBox ? reasonBox.value : '', note);
+};
+
+/** The whole sheet: header, the kept count, one line per slot, general notes. */
+const sheet = () => {
+  const k = kept();
+  const general = document.getElementById('general').value.trim();
+  return [
+    'BALLOT — Blood Price, A/B (blood-price-ab-2026-12-21)',
+    `kept ${k.length} of ${CARDS.length}`,
+    ...TABS.flatMap((t) => [
+      `-- ${t.name} --`,
+      ...SLOTS.filter((s) => s.slot.startsWith(t.key + '-')).map((s) => slotLine(s, k)),
+    ]),
+    general ? `general: ${general}` : null,
+  ].filter(Boolean).join('\n');
+};
+
+/* Generate, Copy, autosave, Clear, Save and submit and Mark complete come from the ballot kit. */
+BallotKit.mount({ ballotId: BALLOT_ID, sheet, onChange: refresh });
+
+/* Theme toggle: flips data-theme on <html>; no storage. */
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme
+    ? root.dataset.theme === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+});
+</script>
+</body>
+</html>

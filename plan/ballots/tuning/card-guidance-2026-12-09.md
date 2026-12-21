@@ -52,3 +52,25 @@ Replaces "None has been adopted yet." under `## Guidance` with:
 - **Stacking keywords** (`el/M-04`: "We need to discuss what it means to stack these keywords"): an open design question, not guidance.
 - **One-offs, each a single note with no second like it:** `el/M-05` ("Each unique element?"), `def/P-06` (FREE and PAID rewritten wholly, a different card), `def/E-09` (lose 3 VITAE for THORNS 3: a self-cost Global, once), `mer/E-09` ("Whenever you heal past your max, draw a card"), `mer/P-09` ("Guard x where X is equal to your VITAE missing"), `mer/P-06` ("I want both" is a MERGE, cited in line 1 only), `def/M-04` (PAID "You don't lose your GUARD at the end of the enemy's turn" is one card's idea), `def/M-09` (a discard-triggered THORNS, once).
 - **Blood Price:** thirty clean keeps, no notes, no reasons. It has nothing to learn from and is the family the A/B ballot (191.11) will test the guidance on.
+
+## Ruling (191.5)
+
+Stand-in for T (2026-12-21), in T's overnight session: T was asleep and asked for a stand-in to make T's calls as
+draft PRs. Nothing here is T's word until T merges the PR that carries it; T may edit or close it. The ruling: **adopt
+in part** (six lines as drafted, three edited, none cut). `docs/lane-creator-drafting.md` now holds the lines below.
+
+- Ballots seen: blood-price-2026-09-30, elementalist-2026-10-22, defender-2026-10-26, merciful-2026-10-29
+
+| Line | Ruling | Why |
+|---|---|---|
+| 1. Variety | Stand-in for T (2026-12-21): adopt | It is T's own words from 2026-12-08, and the Merciful ledger shows the three-numbers trap. |
+| 2. FREE flat, PAID doubled | Stand-in for T (2026-12-21): adopt, edited | T rewrote twelve lines this way; the edit lets PAID add line 5's status act and defers to the Spell rules, so the lines never pull against each other. |
+| 3. A Global's PAID reads as its FREE | Stand-in for T (2026-12-21): adopt | T said it twice in plain words (`el/P-10`, `el/M-08`). |
+| 4. Standing rhythms become Globals | Stand-in for T (2026-12-21): adopt | Three notes ask for it, and it echoes T's "rest of combat is just a global". |
+| 5. PAID acts on the status | Stand-in for T (2026-12-21): adopt | Seven notes across three families; it is the clearest taste in the ledgers. |
+| 6. Percentages | Stand-in for T (2026-12-21): adopt, edited | VULNERABLE keeps its turns in the game (Word: 10% for 1 turn), so "never as turns" was wrong; the edit says "never as a bare count", which is what `def/M-03` asked. |
+| 7. Order and plain conditions | Stand-in for T (2026-12-21): adopt | Four notes, and it is how the engine resolves a line. |
+| 8. A missing keyword is named | Stand-in for T (2026-12-21): adopt, edited | Naming the wish in the `why` keeps T's door open; drafting the card on a keyword that does not exist makes a candidate nobody can build or fairly compare, and a keyword is T's card-spec call. |
+
+The A/B ballots (191.11) test these eight lines. Their result, and T's own word on whether the guidance stays, changes
+or goes, is 191.12's.

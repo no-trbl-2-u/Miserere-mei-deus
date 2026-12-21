@@ -80,6 +80,8 @@ Say the step back to T in one line before doing anything.
    slot notes and general note), then set the `BALLOTS` entry
    `closed`. Then regenerate the reserve, `node scripts/skill-tune/card-reserve.mjs`, and commit
    `plan/ballots/card-reserve.md` with the ledger. If no `final` row exists yet, say so and stop.
+   Then run `node scripts/skill-tune/status.mjs`: when the card target shows new slots, run a card tuning round
+   (spec 191) and have T rule on it before the next family's step 3.
 6. **The sims (session).** Simulate the kept cards against the Act 1 fights
    on a `sandbox/<family>-sims` branch, as `sandbox/elementalist-sims` did,
    and write the numbers and what they suggest into the ledger. A
