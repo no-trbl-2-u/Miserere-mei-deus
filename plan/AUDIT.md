@@ -51,6 +51,34 @@
 
 ## Pending
 
+### [ ] [finding] `act1-playtest.ts:60`: The fight key, foe and level name only the first foe of an elite node (`bw-c1`, `bw-l4`, `bw-w5`… (PR #2101 review, 2026-12-21)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2101 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2101#issuecomment-7921424329). `axiomancer-mechanics/src/Game/act1-playtest.ts:60`: [a2:logic] The fight key, foe and level name only the first foe of an elite node (`bw-c1`, `bw-l4`, `bw-w5` draw one of 2 to 3); `arrive` runs the seeded draw, so the sheet can show numbers for a foe that does not open.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `combat-playtest.mjs:220`: `record` rebuilds the rows from the current measured history, not the sheet T played; a refresh in… (PR #2101 review, 2026-12-21)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2101 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2101#issuecomment-7921424329). `scripts/combat-playtest.mjs:220`: [a1:logic] `record` rebuilds the rows from the current measured history, not the sheet T played; a refresh in between can renumber rows and misattribute verdicts.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `combat-playtest.test.mjs:1`: `main()` (sheet and record modes, the CLI spawn, the report write, `--dry-run`) has no test; only… (PR #2101 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2101 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2101#issuecomment-7921424329). `scripts/combat-playtest.test.mjs:1`: [tests] `main()` (sheet and record modes, the CLI spawn, the report write, `--dry-run`) has no test; only pure helpers are covered.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `state-fixture.engine.test.ts:122`: No test that an inline JSON fixture returns null with dev tools off; the only off-case uses a… (PR #2101 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2101 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2101#issuecomment-7921424329). `axiomancer-mobile/state/e2e/state-fixture.engine.test.ts:122`: [tests] No test that an inline JSON fixture returns null with dev tools off; the only off-case uses a registry id.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `DeckScreen.test.tsx:158`: Test is titled "draws the selected one in ivory" but only asserts the selected border differs from… (PR #2099 review, 2026-12-21)
 - category: tests
 - impact: 5
