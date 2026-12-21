@@ -98,7 +98,10 @@ Inputs for that session:
   in the 3-card combat reward; 3-4 give 2; all 5 relic slots give 3.
   Only three relic slots exist (D105), so the 3-of-3 row is reached, if at
   all, by a set bonus: T's design session SB1
-  (`plan/phases/phase_SB1_set_bonuses.md`), not B1.
+  (`plan/phases/phase_SB1_set_bonuses.md`), not B1. SB1's draft
+  (`sets.md`, 2026-12-21, stand-in for T): the table counts set pieces, a
+  lane's three relics plus its weapon and armor, and the weapon and armor
+  count only while a relic of the lane is worn. All five give 3.
 - **Relic sources (D71), for now:** quests give designated relics;
   elites have a low chance of dropping a random relic. There is no starting relic:
   the first lane opens with the first lane relic (D71).
@@ -165,3 +168,76 @@ placeholders `[content]` for T; no icons picked (fallback glyph). No quest hands
 out the Brooch or Belt yet. Helpers: `programSpikeSignature` and
 `programSpikeSignatureLive`. The sim witness's `ALL_SIGNATURE_KINDS` is left
 without the three kinds so the witness stays as measured.
+
+## B1 — the relic pass, sat (stand-in, 2026-12-21)
+
+Sat on 2026-12-21 by a stand-in for T during T's overnight heads-down,
+together with SB1 (`sets.md`). DRAFT until T merges the PR that carries it;
+chunk 134.2 stays open and Held until then. Sources: this file's B1 inputs
+above, D47, D68, D71, D73, D88, D99, D100, D105, D107, D108, D124, D129;
+the code at main b311a0c1f (`Items/relic.library.ts`,
+`Items/equipment.library.ts`, `Combat/combat.signature.ts`,
+`Character/roster.ts`). Prior art: Slay the Spire keeps relics independent
+and deals them from Relic and Boss Relic decks
+(kb:slay-the-spire-the-board-game/rules/setup (src-002)); Dawncaster counts
+pieces of one family (kb:dawncaster/cards/0024-aeternal-mitre-20988
+(src-001)).
+
+What the pass found: the inputs above were mostly answered by later phases.
+R7e deleted the Butcher's Bill with the other placeholder relics. LR1, DF1
+and the Merciful plot authored twelve relics, three per lane, each with a
+lane, a stat line and a signature with a name. EQ2 and EQ3 added one weapon
+and one armor per lane. So the pass is mostly a ruling that the roster is
+whole, plus the set rule and one guard.
+
+The roster as it stands (data from the libraries; names are T's or already
+shipped):
+
+| Lane | Relics (source) | Weapon | Armor |
+|---|---|---|---|
+| Blood Price | Crimson Circlet (elite), Ruby Signet (quest), Bleeding Signet (elite) | Siphoning Blade | Bloodward Mail |
+| Elementalist | Elementalist's Signet (elite), Elementalist's Brooch (elite), Elementalist's Belt (elite) | Stormcaller Staff | Flame Guard |
+| Defender | Thornback Signet (elite), Mirror Brooch (quest), Carapace Belt (elite) | Bulwark Mace | Scavenger's Coat |
+| Merciful | Suppliant's Ring (elite; the Chosen's starting relic), Brimming Locket (quest), Penitent's Brooch (quest) | Humbling Rod | Mending Vestments |
+
+The calls:
+
+- **B1.1** Stand-in for T (2026-12-21): the roster is whole. B1 authors no
+  new relic, weapon or armor. A new relic comes with a new lane, through
+  the lane-creator flow (D102), three per lane. — why: three relics per lane
+  fill the three relic slots exactly, and with the lane's weapon and armor
+  each lane is a five-piece set (`sets.md` S1).
+- **B1.2** Stand-in for T (2026-12-21): there is no stat-only relic. Every
+  relic names a lane and grants a signature. The discriminator stays as it
+  is. — why: a relic with no lane sits outside every set and the reward
+  pool. It would take a slot and give the lane nothing, a mechanism for one
+  stat line.
+- **B1.3** Stand-in for T (2026-12-21): the starting ring stays. The
+  Suppliant's Ring is the Chosen's starting relic, in the Merciful lane, and
+  The Open Hand lays MERCY. R4's "real befriend" above is historical:
+  befriending was cut (D129). — why: T cut befriending; the ring already
+  works without it.
+- **B1.4** Stand-in for T (2026-12-21): the Butcher's Bill rule outlives the
+  Bill. No signature may read "per stack" without a cap or a count of
+  distinct effects. — why: the Bill is gone; the trap is not.
+- **B1.5** Stand-in for T (2026-12-21): signature costs stay at T's pitch
+  (3 to 6 Conviction, `combat.signature.ts`). Nothing is retuned here. —
+  why: T set them "to revisit after playthroughs", and engine numbers move
+  only inside a ratified phase.
+- **B1.6** Stand-in for T (2026-12-21): relic sources stay as the library
+  tags them. The LR1b table above is T's first pitch; D111 and D124 moved
+  the quest payouts since. Every lane keeps at least one elite-only relic.
+  — why: the library is the truth, and the quest line (D124) already pays
+  the Ruby Signet and the Mirror Brooch.
+- **B1.7** Stand-in for T (2026-12-21): the set rule is SB1's
+  (`sets.md`): a lane's three relics plus its weapon and armor are one set.
+  The weapon and armor count only while a relic of the lane is worn. — why:
+  it makes D100's top row reachable with the gear that already exists.
+- **B1.8** Stand-in for T (2026-12-21): one guard ships with the set rule.
+  A library test fails if a relic has no lane or no signature, or if a lane
+  with relics lacks exactly three relics, one weapon and one armor. — why:
+  the set rule assumes five pieces per lane, and a new lane must not ship
+  half a set by accident.
+
+Calls for T from this pass: none beyond `sets.md`'s two. Build rows: spec
+320 (`plan/320-ls1-lane-sets.md`); B1.8 is part of 320.1.
