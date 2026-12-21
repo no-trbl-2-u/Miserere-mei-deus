@@ -75,7 +75,6 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 - **131.1** · attended: T does this one (SB1) · since: 2026-11-01 · until: T's word · max_age: 55d
 - **133.9** · attended: T does this one (NX1i) · since: 2026-11-01 · until: T's word · max_age: 55d
 - **134.2** · owner-led: T's session 2026-09-28 (B1) · since: 2026-11-01 · until: 2026-12-26 · max_age: 55d
-- **134.3** · owner-led: T's session 2026-09-28 (B5) · since: 2026-11-01 · until: T's word · max_age: 55d
 - **134.4** · owner-led: T's session 2026-09-28 (B6) · since: 2026-11-01 · until: T's word · max_age: 55d
 - **134.5** · owner-led: T's session 2026-09-28 (B2) · since: 2026-11-03 · until: 2026-12-26 · max_age: 53d
 - **134.6** · owner-led: T's session 2026-09-28 (B10) · since: 2026-11-01 · until: T's word · max_age: 55d
@@ -97,6 +96,13 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 - **190.8** · held: T holds the /narrate tuning to focus on card drafting (T via `/oversight`) · since: 2026-12-07 · until: T's word · max_age: 30d
 - **190.7** · attended: T rules on the first /narrate tuning proposal (NT1g) · since: 2026-11-30 · until: T's word · max_age: 30d
 
+- **323.4** · attended: T's health pass on Blood Price (LS1d) · since: 2026-12-21 · until: T's word · max_age: 60d
+- **323.5** · attended: T's health pass on the Defender (LS1e) · since: 2026-12-21 · until: T's word · max_age: 60d
+- **323.6** · attended: T's health pass on the Merciful (LS1f) · since: 2026-12-21 · until: T's word · max_age: 60d
+- **323.7** · attended: T's health pass on the Elementalist (LS1g) · since: 2026-12-21 · until: T's word · max_age: 60d
+- **323.8** · attended: T's first pair-bridge ballot, the Defender and Blood Price (LS1h) · since: 2026-12-21 · until: T's word · max_age: 60d
+- **323.9** · held: T pitches a fresh fifth family once Chapter 1 is complete (T, 2026-12-21) · since: 2026-12-21 · until: T's word · max_age: 60d
+
 ## Specs
 
 | # | Initiative | Spec | Status | Progress |
@@ -109,12 +115,13 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 127 | Card upgrades carry the Act 1 power curve | [127-up1-card-upgrades.md](127-up1-card-upgrades.md) | planned | 1 left |
 | 131 | Set bonuses: T's design session | [131-sb1-set-bonuses.md](131-sb1-set-bonuses.md) | planned | 1 left |
 | 133 | Miserere on nexus v2, and kept current with it | [133-nx1-nexus-v2.md](133-nx1-nexus-v2.md) | planned | 1 left |
-| 134 | The owner-led rebuild sessions (B-track) | [134-owner-led-rebuild-sessions.md](134-owner-led-rebuild-sessions.md) | planned | 8 left |
+| 134 | The owner-led rebuild sessions (B-track) | [134-owner-led-rebuild-sessions.md](134-owner-led-rebuild-sessions.md) | planned | 7 left |
 | 191 | Card drafting learns from T's ballot picks | [191-dt1-card-draft-tuning.md](191-dt1-card-draft-tuning.md) | planned (**Asap**: 191.6) | 4 left |
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (held: T, 2026-12-07) | 3 left |
 | 318 | The story canon: the backstory behind the lines, and where Act 1 is going | [318-sc1-story-canon.md](318-sc1-story-canon.md) | planned (T, 2026-12-21: do it) | 1 left |
 | 319 | The art record says what T knows: every image licensed and credited | [319-al1-art-labels.md](319-al1-art-labels.md) | planned (T, 2026-12-21: lock it in) | 1 left |
+| 323 | Card sessions: the four live families made whole, then the first pair bridge, then a fifth family | [323-ls1-card-sessions.md](323-ls1-card-sessions.md) | planned (T's stand-in, 2026-12-21; T merges) | 9 left |
 
 ## How the loop reads this folder
 

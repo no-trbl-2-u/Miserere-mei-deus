@@ -26,7 +26,6 @@ None beyond Design.
 ## Acceptance
 
 - **A1** The relic pass. `plan/revamp/relics.md`.
-- **A2** Card-creator workflow. `plan/revamp/cards.md`.
 - **A3** Card sessions. Plan B, one slice per lane; families of sub-lanes and bridge cards within a family (D73). `plan/revamp/cards.md`.
 - **A4** Enemy revamp, what is left: Chapters 2-4's enemies and the Act Boss (Chapter 1's part is done). `plan/revamp/enemies.md`.
 - **A5** Dev menu revamp (the reset leaves the dev menu alone except compile fixes). `plan/revamp/mobile.md`.
@@ -40,11 +39,11 @@ None beyond Design.
 
 ## Chunks
 
-Measure: 8 open · 0 closed · next A9
+Measure: 7 open · 1 closed · next A9
 
 - [ ] **134.2** The relic pass (owner-led) · M · closes A1 · needs — · alias: B1
-- [ ] **134.3** Card-creator workflow (owner-led) · M · closes A2 · needs — · alias: B5
-- [ ] **134.4** Card sessions (owner-led) · M · closes A3 · needs 134.3 · alias: B6
+- [ ] **134.4** Card sessions (owner-led) · M · closes A3 · needs — · alias: B6
+  - Planned as spec 323 (`plan/323-ls1-card-sessions.md`, record `plan/revamp/card-sessions.md`): the health passes, the first pair bridge, then a fifth family. Bridges within a family are met by construction. This row closes when 323.8 does.
 - [ ] **134.5** Enemy revamp: Chapters 2-4 and the Act Boss (owner-led) · M · closes A4 · needs — · alias: B2
 - [ ] **134.6** Dev menu revamp (owner-led) · M · closes A5 · needs — · alias: B10
   - Note for T's next owner-led session (150.2): ST1b (132.2) moves the dev menu into Settings, so this row may shrink. Check ST1b first.

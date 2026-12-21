@@ -962,3 +962,4 @@
 - 2026-12-20 · 213 · spec complete: Chapter 1 ships as v1.9.8: the run proven end to end, three screen fixes, and one version everywhere · axiomancer-mobile/__tests__/version-agreement.test.ts · deleted in (this commit)
 - 2026-12-20 · 316 · spec complete: Every line written: no placeholder left, and every line serves the story · none · deleted in (this commit)
 - 2026-12-20 · 317 · spec complete: Chapter 1 tightened: the continuity swaps and a blind retelling · none · deleted in (this commit)
+- 2026-12-21 · 134.3 (alias: B5) · The card-creator workflow is lane-creator v1, run four times · 11036d3e..11036d3e (#2097)
