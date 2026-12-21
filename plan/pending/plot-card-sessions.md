@@ -24,7 +24,7 @@ date: 2026-12-21
 - **323.6** · attended: T's health pass on the Merciful (LS1f) · since: 2026-12-21 · until: T's word · max_age: 60d
 - **323.7** · attended: T's health pass on the Elementalist (LS1g) · since: 2026-12-21 · until: T's word · max_age: 60d
 - **323.8** · attended: T's first pair-bridge ballot, the Defender and Blood Price (LS1h) · since: 2026-12-21 · until: T's word · max_age: 60d
-- **323.9** · attended: T's fifth family Session 0 (LS1i) · since: 2026-12-21 · until: T's word · max_age: 60d
+- **323.9** · held: T pitches a fresh fifth family once Chapter 1 is complete (T, 2026-12-21) · since: 2026-12-21 · until: T's word · max_age: 60d
 
 ## Specs
 ~~~

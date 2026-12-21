@@ -120,9 +120,7 @@ the pool. This stretches D73's "within a family", so it is a call for T in the P
 
 Blood Price's Session 0 left three fantasies unpicked: The Vigil, Rot and Omen, and Loaded Dice
 (`rehearsal-blood-price.md`, Session 0). The Vigil's ground is now largely the Defender's and the
-Merciful's. **Stand-in for T (2026-12-21): the fifth family's Session 0 opens on Rot and Omen and Loaded
-Dice as the two pitches, and T picks one or writes a new fantasy.** Why: the fantasy is T's sentence; the
-stand-in only names the open ones. A fifth family also needs the fourth measured first ("The rules a lane
+Merciful's. **Confirmed by T (2026-12-21): "Defer. I want to do something fresh once we get Chapter 1 completed".** Rot and Omen and Loaded Dice are dropped as the default pitches, and the fifth family's Session 0 is Held until Chapter 1 is complete. Why: the fantasy is T's sentence. A fifth family also needs the fourth measured first ("The rules a lane
 meets"), which 323.1 does.
 
 ## The pipeline, now and with spec 323
