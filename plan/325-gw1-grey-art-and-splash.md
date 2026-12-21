@@ -52,7 +52,7 @@ What shipped, with receipts:
 
 Found in the audit, not in the part plan:
 
-- **The splash is still blackletter.** `scripts/build-title-assets.mjs` renders `splash-icon.png` in Pirata One. T's font ballot (156.2, #1424, 2026-11-07) moved the title wordmark to Uncial Antiqua, so the launch's first frame is blackletter and the title screen's is uncial. `title.engine.ts` says the two must be the same frame. This is one of the five tells in the design direction.
+- **The splash is still blackletter.** `axiomancer-mobile/scripts/build-title-assets.mjs` renders `splash-icon.png` in Pirata One. T's font ballot (156.2, #1424, 2026-11-07) moved the title wordmark to Uncial Antiqua, so the launch's first frame is blackletter and the title screen's is uncial. `title.engine.ts` says the two must be the same frame. This is one of the five tells in the design direction.
 - **The Barnacle curse has no painting.** A foe's BARNACLE word puts it in the player's hand, and it falls back to `circe-placeholder.jpg`.
 
 - Stand-in for T (2026-12-21): close 134.8 and carry what is left here as 325.1 and 325.2. — why: the lanes and the wordmark are done; what is left is one code fix and one sheet of T's art, and both fit a chunk.
@@ -83,7 +83,7 @@ flowchart LR
 
 ### 325.1: the splash in Uncial Antiqua
 
-- `scripts/build-title-assets.mjs` renders the wordmark from the Uncial Antiqua TTF that `@expo-google-fonts/uncial-antiqua` ships (the package the app already loads), not `assets/fonts/PirataOne_400Regular.ttf`. The script finds the font with `require.resolve`, so the font is not committed twice.
+- `axiomancer-mobile/scripts/build-title-assets.mjs` renders the wordmark from the Uncial Antiqua TTF that `@expo-google-fonts/uncial-antiqua` ships (the package the app already loads), not `assets/fonts/PirataOne_400Regular.ttf`. The script finds the font with `require.resolve`, so the font is not committed twice.
 - Run `node scripts/build-title-assets.mjs --wordmark-only` and commit the new `splash-icon.png`. `app.json`'s `imageWidth` stays 180 and `SPLASH_WORDMARK_WIDTH` with it (a test pins the two).
 - If nothing else reads Pirata One, delete `assets/fonts/PirataOne_400Regular.ttf` and its `assets/fonts/LICENSES` entry, and fix the comments that name it (`app/_layout.tsx`, `HazardCard.tsx`, `title.engine.ts`).
 - `icon.provenance.json` says the splash is set in Uncial Antiqua (OFL) from that package.
@@ -99,12 +99,12 @@ flowchart LR
 ## Acceptance
 
 - **A1** The launch splash's wordmark is set in Uncial Antiqua, the same face as the title screen's, and nothing in the app's assets is drawn in Pirata One. The title, icon and asset tests pass.
-- **A2** Blow, Ward, Word and the Barnacle each show their own painting from T's grey sheet, recorded in `provenance.json`. `card-art.test.ts` and the mobile asset tests pass.
+- **A2** Blow, Ward, Word and the Barnacle each show their own painting from T's grey sheet (the Barnacle's reads obviously as a curse), recorded in `provenance.json`. `card-art.test.ts` and the mobile asset tests pass.
 
 ## Open questions
 
-- [T to confirm #1] The Barnacle is named for an animal, which the card-art rule (no animals, names included) forbids. Default: keep the name (it is a foe's word, not a player card) and paint it as a salt-stone crust, with no shells. Or: rename it, which is T's word (D88) and touches the foe's word and its glosses.
-- [T to confirm #2] A painted title wordmark. Default: none; the typeset wordmark stays. Or: T runs the Follow-ups prompt and a chunk swaps it in on splash, title and menu at once.
+- Confirmed by T (2026-12-21) #1: "there shouldn't be a ban on animals. When I called that out originally, it was situational. In this case, however, we do need to get new card art. The card needs to be very obviously a curse (or whatever we called dead cards)." The Barnacle (`cardType: 'curse'`, a dead card) keeps its name and gets a new painting that reads at a glance as a curse. The animal rule is not a blanket ban: animals are allowed and T rules case by case.
+- Confirmed by T (2026-12-21) #2: keep the typeset wordmark; no painted wordmark.
 
 ## Follow-ups
 
@@ -118,7 +118,7 @@ Measure: 2 open · 0 closed · next A3
   - Re-render with the script, retire Pirata One if nothing else reads it, update the splash's record.
   - Measure: the new `splash-icon.png` is uncial beside the title screen's first frame; the icons, store-submission and title tests pass.
 - [ ] **325.2** The grey cards and the Barnacle wear T's paintings · S · closes A2 · needs — · alias: GW1b
-  - Held until T supplies `grey/sheet-1.webp`. The prompt is `art-department/masters/cards/prompts/grey.md`.
+  - Held until T supplies `grey/sheet-1.webp`. The prompt is `art-department/masters/cards/prompts/grey.md`. The Barnacle's painting must read obviously as a curse (a dead card), at a glance.
   - Measure: `card-art.test.ts` passes with the new case; no grey card and not the Barnacle resolves to a pool painting or the fallback.
 
 **Gate note:** tests run capped (jest `--maxWorkers=1`), never a bare `npm run verify`. CI runs the full verify.

@@ -3,7 +3,7 @@
 > **Superseded look (T, 2026-10-30 evening).** T's final sheets for all four lanes moved to the app's own
 > character-portrait style (Japanese fantasy RPG illustration, fine ink contours, cel-shaded colour planes; "NOT Dore
 > engraving"). The look of record is the `sheet-<n>-prompt.txt` files T saved beside the masters in `../<lane>/`. The rest
-> of this page still holds: black ground, no text, centred subject, magenta gutters, no animals, action names.
+> of this page still holds: black ground, no text, centred subject, magenta gutters, action names. (Animals are allowed since T, 2026-12-21; see rule 9.)
 
 > **Superseded in part (T, 2026-10-31).** The Defender and Merciful sheets this page calls "the house paintings"
 > were deleted with Phases CA1 and CA2; T has new sheets for all four lanes, in the same format (1536 x 1024, 3 x 2,
@@ -49,10 +49,11 @@ engraving: the linework is ink, the light and the magic are colour.
 7. **Same hand, same weight.** Line thickness, hatching density and lighting direction (top-left key light) stay
    the same across every card of a lane.
 8. **Grim, not gory.** Wounds and blood are fine and in keeping; no gore close-ups.
-9. **No animals or insects, anywhere** (T, 2026-10-30): no beasts, birds, insects, fish or reptiles, and none of
-   their parts (wings, feathers, claws, beaks, scales, quills, carapaces, sea or creature shells). Armour, shields and spikes are
-   forged metal, wood or thorn; the Defender's "shell" is always forged armour. This covers card names and every word of a card's painting brief. Humanoid
-   foes (ghouls, devils, demons) are people, not animals, and stay.
+9. **Animals are allowed; T rules case by case** (T, 2026-12-21, superseding the blanket ban of 2026-10-30): "there shouldn't be a
+   ban on animals. When I called that out originally, it was situational." The four lane sheets were briefed without
+   animals and keep that brief; a new sheet or name may use one when T approves it. The Barnacle curse is the first case
+   (grey sheet, spec 325). Armour, shields and spikes stay forged metal, wood or thorn; the Defender's "shell" stays
+   forged armour. Humanoid foes (ghouls, devils, demons) are people and stay.
 
 ## Names are actions (T, 2026-10-30)
 
