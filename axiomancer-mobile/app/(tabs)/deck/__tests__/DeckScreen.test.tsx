@@ -146,6 +146,28 @@ describe('DeckScreen: type tabs', () => {
         expect(within(screen.getByTestId('deck-tab-attack')).queryByText(/\d/)).toBeNull();
     });
 
+    it('prints each tab in title case, untracked, and draws the selected one in ivory', () => {
+        mount([BLOW, WARD, WORD]);
+
+        expect(within(screen.getByTestId('deck-tab-attack')).getByText('Attacks')).toBeTruthy();
+        expect(within(screen.getByTestId('deck-tab-skill')).getByText('Skills')).toBeTruthy();
+        expect(screen.queryByText('ATTACKS')).toBeNull();
+
+        const selected = StyleSheet.flatten(screen.getByTestId('deck-tab-attack').props.style);
+        const idle = StyleSheet.flatten(screen.getByTestId('deck-tab-skill').props.style);
+        expect(selected.borderColor).not.toBe(idle.borderColor);
+        expect(selected.backgroundColor).toBeUndefined();
+        const word = StyleSheet.flatten(within(screen.getByTestId('deck-tab-attack')).getByText('Attacks').props.style);
+        expect(word.letterSpacing).toBe(0);
+    });
+
+    it('stands the thumbnails on the void: no border on a tile', () => {
+        mount([BLOW, WARD, WORD]);
+
+        const tile = StyleSheet.flatten(screen.getByTestId(`deck-card-${BLOW}`).props.style);
+        expect(tile.borderWidth ?? 0).toBe(0);
+    });
+
     it('swaps the grid when a tab is pressed', () => {
         mount([BLOW, WARD, WORD]);
         expect(screen.getByTestId(`deck-card-${BLOW}`)).toBeTruthy();

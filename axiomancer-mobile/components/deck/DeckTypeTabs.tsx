@@ -3,6 +3,10 @@
  * type the run holds, no counts. Drawn from palette tokens only (the Deck
  * screen wears no kit look). The row has a fixed height so it never changes
  * the layout of what sits under it.
+ *
+ * The boxes stand on the void with no fill, the word in title case with no
+ * tracking. The selected tab is drawn in ivory, not the gold accent: the
+ * screen's one bold thing is the open card's painting, so the tabs stay quiet.
  */
 
 import React from 'react';
@@ -16,7 +20,7 @@ import { makeStyles } from '@/theme/runtime';
 export const DECK_TAB_HEIGHT = 40;
 
 export interface DeckTypeTabsProps {
-    groups: readonly Pick<DeckGroupVM, 'key' | 'label'>[];
+    groups: readonly Pick<DeckGroupVM, 'key' | 'label' | 'title'>[];
     activeKey: string;
     onSelect: (key: DeckGroupVM['key']) => void;
 }
@@ -33,12 +37,12 @@ export function DeckTypeTabs({ groups, activeKey, onSelect }: DeckTypeTabsProps)
                         style={[styles.tab, selected && styles.tabSelected]}
                         onPress={() => onSelect(g.key)}
                         accessibilityRole="tab"
-                        accessibilityLabel={`${g.label} cards`}
+                        accessibilityLabel={`${g.title} cards`}
                         accessibilityState={{ selected }}
                         testID={`deck-tab-${g.key}`}
                     >
                         <Text style={[styles.label, selected && styles.labelSelected]} numberOfLines={1}>
-                            {g.label}
+                            {g.title}
                         </Text>
                     </Pressable>
                 );
@@ -56,14 +60,13 @@ const useStyles = makeStyles((AXM) => ({
         justifyContent: 'center',
         borderWidth: 1,
         borderColor: AXM.divider,
-        backgroundColor: AXM.panelBg,
     },
-    tabSelected: { borderColor: AXM.sulfur },
+    tabSelected: { borderColor: AXM.parchment },
     label: {
         fontFamily: TYPE_ROLES.chip.fontFamily,
         fontSize: TYPE_ROLES.chip.fontSize,
-        letterSpacing: 0.5,
+        letterSpacing: TYPE_ROLES.chip.letterSpacing,
         color: AXM.bone,
     },
-    labelSelected: { color: AXM.sulfur },
+    labelSelected: { color: AXM.parchment },
 }));

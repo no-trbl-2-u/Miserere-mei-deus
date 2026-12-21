@@ -137,6 +137,11 @@ export interface DeckGroupVM {
     key: CardType;
     /** 'ATTACKS' | 'SKILLS' | 'SPELLS'. */
     label: string;
+    /**
+     * The tab's printed word, in title case ('Attacks'): the chip type role is
+     * set mixed case with no tracking, so the tab never prints `label`'s capitals.
+     */
+    title: string;
     /** Distinct cards in the group, sorted for display. */
     cards: DeckCardVM[];
     /** Total COPIES in the group (not distinct rows). */
@@ -195,6 +200,14 @@ const CARD_TYPE_LABEL: Readonly<Record<CardType, string>> = Object.freeze({
     spell: 'SPELLS',
     global: 'GLOBALS',
     curse: 'CURSES',
+});
+
+const CARD_TYPE_TITLE: Readonly<Record<CardType, string>> = Object.freeze({
+    attack: 'Attacks',
+    skill: 'Skills',
+    spell: 'Spells',
+    global: 'Globals',
+    curse: 'Curses',
 });
 
 const STANCE_LABEL: Readonly<Record<string, string>> = Object.freeze({
@@ -419,6 +432,7 @@ export function selectDeckViewModel(
         groups.push({
             key,
             label: CARD_TYPE_LABEL[key],
+            title: CARD_TYPE_TITLE[key],
             cards: inGroup,
             count: inGroup.reduce((sum, c) => sum + c.count, 0),
         });

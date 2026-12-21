@@ -110,7 +110,7 @@ export default function DeckScreen() {
 
 const useStyles = makeStyles((AXM) => ({
     fill: { flex: 1 },
-    emptyPanel: { borderWidth: 1, borderColor: AXM.divider, padding: 18 },
+    emptyPanel: { padding: 18 },
     emptyText: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 14, lineHeight: 20, color: AXM.bone },
     grid: { flexDirection: 'row', flexWrap: 'wrap', gap: GRID_GAP, marginTop: 12 },
 }));
