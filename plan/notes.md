@@ -147,3 +147,7 @@
 - Defaults taken (no T in the loop): the guard is a settle fixture in `scripts/pr-resolve.test.mjs`: two parallel closes of one two-chunk spec, neither with `absorb:`, strand the second (held); each carrying `absorb: none` settles and retires the spec. Adding plan-check to the merge-tree lints was not done: it needs a git checkout the scratch tree lacks, and `pr-merge.mjs` is a review-pipeline path that waits for T.
 
 - Defaults taken: the attempt count stays (label returns on a later red, no new autofix run); the builder-versus-autofix race stays out of scope; check-run fixtures are hand-built from the PRs' recorded heads.
+
+The version bump and agreement test landed in 2a38721fb; tag `v1.9.8`, the
+GitHub release and the six closed issues (#337, #338, #339, #340, #147,
+#468) were done by hand before this tick. This close only records it.
