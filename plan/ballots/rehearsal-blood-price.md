@@ -224,7 +224,7 @@ now EXILEs on PAID (P-04c already did). FREE lines are unchanged.
 The A/B ballot (spec 191.11, phase DT1j), drafted on 2026-12-21 by T's stand-in in T's overnight session; it opens for
 T's vote once T merges the PR that adds it. It tests the drafting guidance adopted that day
 (`docs/lane-creator-drafting.md`) on Blood Price, the family with the fewest notes (none): does the guidance carry to a family T wrote nothing about? Each slot holds its original candidates and as many new drafts,
-shuffled under neutral ids on `plan/ballots/blood-price-ab.ballot.html`. Its eight purple "d" drafts, whose text was never on the 2026-09-30 page, are on it as originals, from sandbox commit 7ae374fad, so those slots hold four originals and four drafts. The page never says which card is which, and does not
+shuffled under neutral ids on `plan/ballots/blood-price-ab.ballot.html`. Confirmed by T (2026-12-21): the originals' "(max n)" caps are stripped on the page, so a cap does not mark an original; the first-ballot votes recorded above are unchanged. Its eight purple "d" drafts, whose text was never on the 2026-09-30 page, are on it as originals, from sandbox commit 7ae374fad, so those slots hold four originals and four drafts. The page never says which card is which, and does not
 show any card's `why`. This key is the only record of it: 196 cards, 98 new, over 30 slots. A kept or liked new draft
 is a hit (spec 191, A15); a kept draft is ballot material and never enters the game by this ballot (D88, D99).
 

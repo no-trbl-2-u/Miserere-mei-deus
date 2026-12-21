@@ -354,7 +354,7 @@ T: "elementalist cards are great!!" Notes, none of them built yet:
 The A/B ballot (spec 191.11, phase DT1j), drafted on 2026-12-21 by T's stand-in in T's overnight session; it opens for
 T's vote once T merges the PR that adds it. It tests the drafting guidance adopted that day
 (`docs/lane-creator-drafting.md`) on the Elementalist, the family with the most notes (20 slot notes and one family-wide note): do the drafts land where T's notes pointed? The drafts were written from the adopted guidance, never from this ledger's slot notes. Each slot holds its original candidates and as many new drafts,
-shuffled under neutral ids on `plan/ballots/elementalist-ab.ballot.html`. Its candidates keep the word CHILL, as drafted in 2026-10; the game calls it BLIZZARD. The page never says which card is which, and does not
+shuffled under neutral ids on `plan/ballots/elementalist-ab.ballot.html`. Confirmed by T (2026-12-21): the originals' "(max n)" caps are stripped on the page, so a cap does not mark an original; the first-ballot votes recorded above are unchanged. Its candidates keep the word CHILL, as drafted in 2026-10; the game calls it BLIZZARD. The page never says which card is which, and does not
 show any card's `why`. This key is the only record of it: 180 cards, 90 new, over 30 slots. A kept or liked new draft
 is a hit (spec 191, A15); a kept draft is ballot material and never enters the game by this ballot (D88, D99).
 
