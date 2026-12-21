@@ -92,6 +92,7 @@
 - ease: 3
 - detail: `docs/reports/narrative/2026-12-20-story-beats.md` § "The ending(s)". The deep stair is the last scene the narrative reaches. A reader cannot tell whether the player hands the pieces over, keeps them or carries them down, or what follows. The only other ending is the failure line, where another traveller is already climbing. T decides whether the ending is unwritten work for Act 1 or a deliberate cut to Act 2.
 - next: T call. If it is Act 1 work, plot the deep-stair choice and its outcomes. ([loop-call] for T: not loop-buildable until decided.)
+- answered: T, 2026-12-21: the Keeper is revealed as a participant and takes the remade Lamp for his own gain (direction, not locked). Recorded as spec 318 R1; the brief is `canon/act1-ending.md` (318.1). How the Lamp was broken and scattered after its sale is still open (318 R2).
 
 ### [ ] [finding] The blind read cannot name the player's sin, or tell whether sparing and killing change anything (blind read, 2026-12-21)
 - category: content
@@ -99,6 +100,7 @@
 - ease: 4
 - detail: `2026-12-20-story-beats.md` § "What I'm unsure of". Death lines, the Death Beholder journal and the deep stair all call the player a penitent come for a witness and a pardon, but no crime is ever named. The mercy prompt says no light is watching; at the deep stair the Keeper says he saw each one. No line shows the tally reaching any outcome. These may be deliberate silences. If they are, the reader still needs one line that marks them as silences, so they do not read as gaps.
 - next: T call: name the sin or mark the silence; decide whether the mercy tally reaches the ending. ([loop-call] for T: not loop-buildable until decided.)
+- answered: T, 2026-12-21: "I genuinely don't know yet." Still open; recorded in `canon/open.md` (spec 318 R3).
 
 ### [ ] [finding] Eight smaller gaps the blind read could not close: Abel Corse and the master, the Far Bank, the timeline, the Beaconward's master, the Death Beholder, Dunmore's son, the coastal dead and Ann's brother (blind read, 2026-12-21)
 - category: content
@@ -106,6 +108,7 @@
 - ease: 5
 - detail: `2026-12-20-story-beats.md` § "What I'm unsure of". (1) Abel Corse is named as the master but speaks of the master in the third person (CH1-11 meant him to cover for a living master; the reader did not get it). (2) The Far Bank's black water: homecoming, judgement or salvation? (3) How old the narrator is, and how far the Lamp's fall lies from the harbour sale thirty years ago. (4) Whether the Beaconward serves the giant, the Creditor or the Keeper. (5) Whether the Death Beholder, boss of all three inland chapters, is one creature or three men. (6) What is behind the Keep Gate grate. (7) How the coastal drowned reach the Deep. (8) How Ann's brother came home. The vault door is held for Act 2 and is not counted here.
 - next: T marks each as resolve or keep as a mystery; the resolve set goes into the chapter 2 to 4 pass, (1) into a chapter 1 swap.
+- answered: T, 2026-12-21: "write whatever keeps everything consistent". Spec 318.1 answers all eight in the canon folder; this row closes when 318.1 merges.
 
 ### [x] [process] `story-overview.md:49`: Ruling 9 still says "Every other enemy name is open to change, and none is changed yet", but this… (PR #2088 review, 2026-12-21)
 - category: process
