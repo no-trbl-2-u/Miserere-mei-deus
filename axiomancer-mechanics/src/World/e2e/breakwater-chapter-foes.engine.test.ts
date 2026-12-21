@@ -208,12 +208,17 @@ describe('the keep causeway draws the Wreckmaster or the Tide-Gate, each firing 
     });
 });
 
-describe('the benched Toll-Keeper is drawn by no node but still plays its fight (EN3b)', () => {
-    it('collects its TOLL and fires both its DANGERs at level 8', () => {
+describe('the Toll-Keeper, homed at the Beacon Crags as a two-phase normal, still plays its fight (EN4b)', () => {
+    it('collects its TOLL and fires its one DANGER at its 30% line, at level 3', () => {
         const source = ENEMY_REGISTRY['toll-keeper'];
-        let s = fightAsFoe('toll-keeper', 8);
-        expect(s.enemy).toMatchObject({ id: source.id, difficulty: 'elite', level: 8 });
+        let s = fightAsFoe('toll-keeper', 3);
+        expect(s.enemy).toMatchObject({ id: source.id, difficulty: 'normal', level: 3 });
         s = payOneToll(s);
-        walkDangers(s, source, 'Compound Interest', 'Seize the Pass');
+        const crossed = resolveThreatPhase({ ...s, enemy: { ...s.enemy, health: Math.floor(s.enemy.maxHealth * 0.3) } }, rng);
+        expect(crossed.events).toContainEqual({ kind: 'enemy-phase-entered', enemyId: source.id, phase: 1, danger: 'Compound Interest' });
+        expect(telegraph(crossed.state)).toMatchObject({ phase: 1, danger: true, kind: 'danger', name: 'Compound Interest' });
+        const res = resolveThreatPhase(crossed.state, rng);
+        expect(fired(res.events)[0]).toMatch(/^Compound Interest: /);
+        expect(source.phases).toHaveLength(2);
     });
 });
