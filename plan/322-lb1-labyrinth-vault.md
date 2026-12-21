@@ -83,7 +83,7 @@ Measure: 5 open · 0 closed · next A6
 - [ ] **322.1** T releases the vault direction for Act 2 (owner-led) · S · closes A1 · needs — · alias: LB1a
   - Held: T's hold of 2026-12-09 stands until T opens Act 2; on 2026-12-21 T said "For now, nothing".
 - [ ] **322.2** The vault's words: the Sophist and the fallacies out, the Keeper and the room names in · M · closes A2 · needs 322.1 · alias: LB1b
-- [ ] **322.3** The debt becomes DEBT, with its migration · M · closes A3 · needs 322.1, 321.1 · alias: LB1c
+- [ ] **322.3** The debt becomes DEBT, with its migration · M · closes A3 · needs 322.1 · alias: LB1c
 - [ ] **322.4** The vault draws the Deep's roster · S · closes A4 · needs 322.1, 321.2 · alias: LB1d
 - [ ] **322.5** The vault door opens after the deep stair · S · closes A5 · needs 322.2, 322.3 · alias: LB1e
 

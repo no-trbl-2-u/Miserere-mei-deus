@@ -78,9 +78,6 @@ flowchart TD
 
 ## Acceptance
 
-- **A1** One lane relic, its lane's weapon and its lane's armor worn give 2 lane slots. Three relics plus the weapon and armor give 3. The weapon and armor with no relic of their lane give no lane slots and add no lane to the pool. A weapon of lane A worn with a relic of lane B gives lane B 1 slot. Hermetic engine tests at `rewardLaneSlots` and at the combat reward roll prove each case.
-- **A2** `setProgress` reports the worn count, the total and whether the pieces are counted, and is exported from `src/index.ts`. `docs/game-model.md` states the set rule.
-- **A3** The roster guard test fails on a relic with no lane or no signature, and on a lane missing a piece of its five. It passes on main's libraries.
 - **A4** The item detail of every lane relic, weapon and armor shows the set line and the next-tier line in the draft words; the dock shows the leading set and its pips; the reward screen's lane line names the set count. Presenter tests pin each string. A playtester screenshot shows the dock and one item detail with three pieces worn.
 
 ## Open questions
@@ -96,9 +93,7 @@ flowchart TD
 
 ## Chunks
 
-Measure: 4 open · 0 closed · next A5
+Measure: 1 open · 3 closed · next A5
 
-- [ ] **320.1** Lane sets in the engine: weapon and armor count toward the lane slots, the read for screens, the roster guard · S · closes A1, A2, A3 · needs — · alias: LS1a
-  - Mechanics only, plus the mobile verify (impact paths). `npm test` at the root for the comment lint.
-- [ ] **320.2** Lane sets on screen: item detail, the dock, the reward line · M · closes A4 · needs 320.1 · alias: LS1b
+- [ ] **320.2** Lane sets on screen: item detail, the dock, the reward line · M · closes A4 · needs — · alias: LS1b
   - Mobile only. A playtester screenshot for the dock and one item detail.
