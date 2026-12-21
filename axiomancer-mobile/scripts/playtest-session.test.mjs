@@ -14,6 +14,8 @@ import {
     COMMANDS,
     defaultShotPath,
     parseArgs,
+    resolveChromePath,
+    FALLBACK_CHROME,
     recordPath,
     sessionContextOptions,
     startOptions,
@@ -114,4 +116,19 @@ test('records and default shots live under the sessions dir, never .playwright-m
 test('a relative shot path resolves against the caller, not the session', () => {
     assert.equal(callerPath('shots/a.png', '/work'), resolve('/work', 'shots/a.png'))
     assert.equal(callerPath('/abs/a.png', '/work'), '/abs/a.png')
+})
+
+test('resolveChromePath: PLAYTEST_SESSION_CHROME wins over everything', () => {
+    const env = { PLAYTEST_SESSION_CHROME: '/x/chrome' }
+    assert.equal(resolveChromePath({ env, defaultExists: false, fallbackExists: true }), '/x/chrome')
+    assert.equal(resolveChromePath({ env, defaultExists: true, fallbackExists: false }), '/x/chrome')
+})
+
+test('resolveChromePath: falls back to the image chromium when the pinned build is missing', () => {
+    assert.equal(resolveChromePath({ env: {}, defaultExists: false, fallbackExists: true }), FALLBACK_CHROME)
+})
+
+test('resolveChromePath: leaves the default alone when present, or when no fallback exists', () => {
+    assert.equal(resolveChromePath({ env: {}, defaultExists: true, fallbackExists: true }), undefined)
+    assert.equal(resolveChromePath({ env: {}, defaultExists: false, fallbackExists: false }), undefined)
 })
