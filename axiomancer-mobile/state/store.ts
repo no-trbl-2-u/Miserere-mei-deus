@@ -225,6 +225,8 @@ export interface MobileCombatRewardSlice {
      * owned can be upgraded, so the overlay hides the option.
      */
     upgrade: EliteRewardUpgrade | null;
+    /** The draft's lane set line; absent or null when no set fills a slot. */
+    laneLine?: string | null;
     /**
      * After an elite fight, the elite-only relic it dropped
      * (`rollEliteRelicDrop`), queued on the item-reward screen once the draft

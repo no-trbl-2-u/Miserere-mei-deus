@@ -51,6 +51,7 @@ import {
 
 import { equipmentEffectParts } from './equipment-effect-line';
 import { freezeViewModel } from './freeze';
+import { itemSetLines, type ItemSetLines } from './lane-set.engine';
 import { findOwnedEquipment, loadoutActionFor } from './loadout';
 
 // ---------------------------------------------------------------------------
@@ -100,6 +101,8 @@ export interface EquipmentSignatureInfo {
  *                       (`equipmentEffectParts`), or `null` when it has no effect.
  * @property lane      - `Lane: <lane name> (while worn)` for a relic whose
  *                       resolved lane is registered, else `null`.
+ * @property set       - The lane set's count and next tier, for a lane relic,
+ *                       weapon or armor; else `null`.
  * @property flavor    - The item's engine description (flavour prose).
  * @property action   - The loadout action the card's button performs.
  */
@@ -112,6 +115,7 @@ export interface EquipmentDetailViewModel {
     signature: EquipmentSignatureInfo | null;
     effect: readonly string[] | null;
     lane: string | null;
+    set: ItemSetLines | null;
     flavor: string;
     action: EquipmentDetailAction;
 }
@@ -280,6 +284,7 @@ export function selectEquipmentDetailViewModel(
         signature: buildSignature(item, player.baseStats ? statsWithWorn(player) : undefined),
         effect: buildEffect(item),
         lane: buildLaneLine(item),
+        set: itemSetLines(player, item),
         flavor: item.description,
         action: { mode, label },
     });

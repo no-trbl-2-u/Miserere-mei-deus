@@ -58,6 +58,8 @@ export interface VictoryScreenProps {
     onPick: (cardId: string | null) => void;
     upgradeRows?: readonly CardUpgradeRowVM[] | null;
     onUpgrade?: (cardId: string) => void;
+    /** The offer's lane set line. */
+    laneLine?: string | null;
     /** CONTINUE, when there is no offer. */
     onContinue: () => void;
     /** Draw the level panel at its settled end (the dev preview's shot). */
@@ -117,7 +119,7 @@ function VictoryHeader({ headline, paid, chapter, purse, arena, foeArt, foeName,
 export function VictoryScreen(props: VictoryScreenProps) {
     const styles = useStyles();
     const AXM = usePalette();
-    const { offers, onPick, upgradeRows, onUpgrade, onContinue } = props;
+    const { offers, onPick, upgradeRows, onUpgrade, laneLine, onContinue } = props;
     const reveal = useAftermathReveal(props.settled);
     const header = <VictoryHeader {...props} reveal={reveal} />;
     if (offers.length > 0) {
@@ -130,6 +132,7 @@ export function VictoryScreen(props: VictoryScreenProps) {
                     onPick={onPick}
                     upgradeRows={upgradeRows}
                     onUpgrade={onUpgrade}
+                    laneLine={laneLine}
                 />
             </View>
         );
