@@ -177,7 +177,7 @@ the Expo app (`axiomancer-mobile`) presents it.
   uncommon 30, rare 10, `CARD_REWARD_RARITY_WEIGHTS`), then a card of it. The dev
   menu's REWARD POOL can narrow the draft to card lanes (`CARD_LANES`: the
   grey office, Blood Price, the Elementalist and the Defender). A won elite fight
-  (`difficulty: 'elite'`; the sea cave draws the Cave Choir, the Tithe-Collector or Saltwick Swarm, the other elite slots stage the Green Jelly at that tier) pays the elite reward instead
+  (`difficulty: 'elite'`; the sea cave draws the Cave Choir, the Tithe-Collector or Saltwick Swarm, the Wood's root graveyard the Green Jelly or the Root-Wife, the other elite slots stage the Green Jelly at that tier) pays the elite reward instead
   (`rollEliteReward`, Phase UP1f): the best 3 cards by rarity (all rares
   while the pool holds three), the first from a lane the deck draws on
   (`deckLaneIds`) only when such a card reaches the band the best 3 reach, or one upgrade of a random owned
@@ -382,8 +382,9 @@ the Expo app (`axiomancer-mobile`) presents it.
 
 ## The foes
 
-Twenty-three enemies (`EnemyLibrary`, `Enemy/enemy.library.ts`): Chapter 1's
-foes, the cut ones that stay for the other regions, and the Death Beholder.
+Twenty-five enemies (`EnemyLibrary`, `Enemy/enemy.library.ts`): Chapter 1's
+foes, the cut ones that stay for the other regions, the Charcoal Wood's own
+two, and the Death Beholder.
 Every one but the Death Beholder carries enemy words on its phase moves
 (`ENEMY_KEYWORDS` lists eleven ids: WARD, MEND, SCOUR, BRINE, VULNERABLE, LEECH,
 TANGLE, SEIZED, BARNACLE, SHOCK and UNBROKEN, see A fight; `enemyPhaseKeywords`
@@ -449,6 +450,19 @@ elites and bosses are pinned per node. Some of them in detail:
   every card Distrain took. It is not a card play. The Tide-Gate's TIDE (0 to
   5) rises 1 each foe turn, 2 in its third phase, and at TIDE 0-1 the gate is
   VULNERABLE 25%; its two DANGERs set the TIDE to 5 and to 0.
+- **The Night-Seller:** the Charcoal Wood's normal at the rock chapel (`cw-16`)
+  and the east cave (`cw-19`), two HP phases. Rake the Clamp (6, +2 for every
+  round past the third), Bank (WARD 9; UNBROKEN: BARNACLE 1) and Sell the Night
+  (INFERNO 2 on both sides); its 30% DANGER, The Morning Fee, hits 4 for every
+  round so far, at most 24. A long fight costs more.
+- **The Root-Wife:** the Charcoal Wood's elite, drawn 50/50 against the Green
+  Jelly at the root graveyard (`cw-12`, `CW_ELITE_DRAWS`), three HP phases.
+  Grasp (6; if it gets through your GUARD, SEIZED on your body die), Graft
+  (WARD 10; UNBROKEN: BARNACLE 1) and Bury (the top card of your discard is
+  buried in her: the hoard's state, shown on her pane as Buried). Her 60%
+  DANGER, Harvest, MENDs 5 per buried card and gives them back to your hand;
+  her 30% DANGER, Felled for Fire, hits 4 per buried card and gives them back;
+  her last loop adds Tend (MEND 3 per buried card).
 - **The Death Beholder:** boss, 320 VITAE at level 8, three stages (at 75%,
   50% and 25% VITAE: the boss lines, so four phases). It holds the door of the Charcoal Wood, the Beacon Crags and the Lantern Deep
   (the Saint Beneath holds the Breakwater's), each pinned at its own level

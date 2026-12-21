@@ -846,6 +846,9 @@ export function cwEncounterPool(nodeId: string, foe: ActOneFoe): MapEventPool {
     };
 }
 
+/** The root graveyard's line. It names no foe: the node draws one of two. */
+const CW_ROOT_GRAVEYARD_LINE = 'The burying ground the wood grows from. The burners fell what roots in the graves and sell it to the mourners as fire by the night. Something here keeps the rest.';
+
 export const CW_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
     // c1 — the gibbet
     'cw-5':  {
@@ -861,14 +864,14 @@ export const CW_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
         slug: 'smokehouse-gutter', level: CW_FIGHT_LEVEL_EARLY,
         description: 'The footbridge went soft in the thaw and a burner’s handcart went through it with the load still roped on. He did not let go of the shafts. Beyond it a smokehouse keeps a thin fire, and a man at its bench with a knife.',
     },
-    // c3 — the root graveyard: the Green Jelly mid-region
+    // c3 — the root graveyard: the elite node, drawn per run (`CW_ELITE_DRAWS`); this row is its Green Jelly
     'cw-12': {
         slug: 'green-jelly', level: CW_FIGHT_LEVEL_LATE, difficulty: 'elite',
-        description: 'The burying ground the wood grows from. The burners fell what roots in the graves and sell it to the mourners as fire by the night. Something green keeps the rest.',
+        description: CW_ROOT_GRAVEYARD_LINE,
     },
-    // c4 — the rock chapel, the wayside cross, the east cave
+    // c4 — the rock chapel, the wayside cross, the east cave: the Night-Seller sells the night at two of them
     'cw-16': {
-        slug: 'float-eye', level: CW_FIGHT_LEVEL_LATE,
+        slug: 'night-seller', level: CW_FIGHT_LEVEL_LATE,
         description: 'A chapel cut into the rock. The Collier’s daughter lies here. He sold the fire that would have kept her through that winter. Her shoes are still on the step.',
     },
     // The door fight, alone in its column: the exit's only way in. Its lord is named here.
@@ -877,9 +880,21 @@ export const CW_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
         description: 'Under the wayside cross the oldest kiln is banked over the piece Absalom Tarr, the Collier, buried there. Each night he covered it so as not to see, and each night he uncovered it to look. Now only the looking is left.',
     },
     'cw-19': {
-        slug: 'float-eye', level: CW_FIGHT_LEVEL_LATE,
+        slug: 'night-seller', level: CW_FIGHT_LEVEL_LATE,
         description: 'Caves lie in the south where many have entered only to exit as a shadow of who they once were. They went in to wait out the cold.',
     },
+};
+
+/**
+ * The Charcoal Wood's elite node, drawn per run as the Breakwater's are: the
+ * root graveyard (`cw-12`) holds the Green Jelly (its `CW_ENCOUNTER_FOES`
+ * row) or the Root-Wife, with equal odds, at the same level and line.
+ */
+export const CW_ELITE_DRAWS: Readonly<Record<string, readonly ActOneFoe[]>> = {
+    'cw-12': [
+        CW_ENCOUNTER_FOES['cw-12']!,
+        { slug: 'root-wife', level: CW_FIGHT_LEVEL_LATE, description: CW_ROOT_GRAVEYARD_LINE },
+    ],
 };
 
 /**
@@ -964,9 +979,10 @@ const CHARCOAL_WOOD_POOLS: ReadonlyArray<{ nodeId: string; pool: MapEventPool }>
             } else if (CW_LOOT_NODES[nodeId]) {
                 out.push({ nodeId, pool: lootCachePool(nodeId, CW_LOOT_NODES[nodeId]!) });
             } else {
+                const draw = CW_ELITE_DRAWS[nodeId];
                 const foe = CW_ENCOUNTER_FOES[nodeId];
                 if (!foe) throw new Error(`charcoal-wood: ${nodeId} has no authored event kind or foe.`);
-                out.push({ nodeId, pool: cwEncounterPool(nodeId, foe) });
+                out.push({ nodeId, pool: draw ? eliteDrawPool(nodeId, draw) : cwEncounterPool(nodeId, foe) });
             }
         }
         return out;

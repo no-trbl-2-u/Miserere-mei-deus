@@ -23,7 +23,7 @@ describe('selectBestiary: totals and locked regions', () => {
         const empty = b.regions[b.regions.length - 1]!;
         expect(empty).toMatchObject({ locked: true, entries: [], seen: 0, beaten: 0, total: 0 });
         expect(b.regions.slice(0, -1).every(r => !r.locked)).toBe(true);
-        expect(b.total).toBe(13 + 5 + 5 + 6);
+        expect(b.total).toBe(13 + 7 + 5 + 6);
     });
 
     it('region and ledger totals sum over mixed tallies in more than one region', () => {
@@ -36,13 +36,13 @@ describe('selectBestiary: totals and locked regions', () => {
         }));
         const [bw, cw, bc, ld] = b.regions;
         expect(bw).toMatchObject({ seen: 3, beaten: 2, total: 13 });
-        expect(cw).toMatchObject({ seen: 2, beaten: 1, total: 5, locked: false });
+        expect(cw).toMatchObject({ seen: 2, beaten: 1, total: 7, locked: false });
         expect(bc).toMatchObject({ seen: 2, beaten: 1, total: 5, locked: false });
         expect(ld).toMatchObject({ seen: 2, beaten: 1, total: 6, locked: false });
         expect(b.seen).toBe(b.regions.reduce((n, r) => n + r.seen, 0));
         expect(b.beaten).toBe(b.regions.reduce((n, r) => n + r.beaten, 0));
         expect(b.total).toBe(b.regions.reduce((n, r) => n + r.total, 0));
-        expect(b).toMatchObject({ seen: 9, beaten: 5, total: 29 });
+        expect(b).toMatchObject({ seen: 9, beaten: 5, total: 31 });
     });
 
     it('story and mercy story ride along with their told flags', () => {

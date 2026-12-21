@@ -100,6 +100,20 @@ describe('the hoard and the LEDGER stand on the foe\'s side as counters', () => 
         expect(vm.player.effects.some((e) => e.effectId.startsWith('enemy-counter-'))).toBe(false);
     });
 
+    it('a foe that buries (the Root-Wife) shows its hoard as buried cards, given back at its DANGER', () => {
+        const s = fightAt('bw-l1');
+        const wife = { ...s, enemy: { ...s.enemy, ...ENEMY_REGISTRY['root-wife'], effects: [] } };
+        expect(buildCombatViewModel(wife).enemy.effects.some((e) => e.effectId === 'enemy-counter-buried')).toBe(false);
+        const vm = buildCombatViewModel({ ...wife, enemyRiders: { hoard: ['grey-strike'] } });
+        const chip = vm.enemy.effects.find((e) => e.effectId === 'enemy-counter-buried')!;
+        expect(chip.intensity).toBe(1);
+        expect(chip.glyph.label).toBe('Buried');
+        expect(chip.caption).toBe('1 card buried from your discard');
+        expect(chip.gloss).toMatch(/DANGERs give them back/);
+        expect(effectChipA11y(chip)).toContain('until its DANGER gives them back');
+        expect(vm.enemy.effects.some((e) => e.effectId === 'enemy-counter-hoard')).toBe(false);
+    });
+
     it('the LEDGER shows what it has counted, and clears with its Audit', () => {
         const s = fightAt('bw-c1');
         expect(buildCombatViewModel(s).enemy.effects.some((e) => e.effectId === 'enemy-counter-ledger')).toBe(false);

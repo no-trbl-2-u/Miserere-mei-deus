@@ -24,13 +24,13 @@ export type EnemyKeyword = (typeof ENEMY_KEYWORDS)[number];
 export function moveKeywords(move: EnemyMove): EnemyKeyword[] {
     const has: Record<EnemyKeyword, boolean> = {
         ward: (move.ward ?? 0) > 0,
-        mend: (move.enemyHeal ?? 0) > 0,
+        mend: (move.enemyHeal ?? 0) > 0 || move.rider?.kind === 'bury-mend',
         scour: (move.enemyCleanse ?? 0) > 0,
         brine: (move.brine ?? 0) > 0,
         vulnerable: (move.vulnerable?.pct ?? 0) > 0 && (move.vulnerable?.turns ?? 0) > 0,
         leech: (move.leech ?? 0) > 0,
         tangle: (move.tangle ?? 0) > 0 || move.rider?.kind === 'hand-size-tangle',
-        seized: move.undertow !== undefined,
+        seized: move.undertow !== undefined || move.rider?.kind === 'seize-if-through',
         barnacle: (move.barnacle ?? 0) > 0 || (move.unbroken?.barnacle ?? 0) > 0
             || (move.rider?.kind === 'curse-count-hit' && (move.rider.barnacleIfNone ?? 0) > 0),
         shock: (move.shock ?? 0) > 0 || (move.unbroken?.shock ?? 0) > 0,
