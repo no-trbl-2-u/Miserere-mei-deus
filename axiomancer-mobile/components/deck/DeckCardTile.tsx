@@ -8,6 +8,9 @@
  * unreadable, but a square painting with a name under it is, and that is what
  * makes the thumbnail work. The screen-reader label still names the rarity,
  * so nothing here leans on colour alone.
+ *
+ * The painting stands on the void with no border and no panel fill, the way
+ * the art stands on black; the copies badge is ivory, not the gold accent.
  */
 
 import React from 'react';
@@ -15,7 +18,7 @@ import { Pressable, StyleSheet, Text, View } from 'react-native';
 
 import { Image } from '@/lib/platform/image';
 import type { DeckCardVM } from '@/state/presenters/deck.engine';
-import { TYPE_ROLES } from '@/theme/axm';
+import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 
 /** A thumbnail that is not the open card. */
@@ -57,7 +60,7 @@ export function DeckCardTile({ card, onPress, open = false, size }: DeckCardTile
             {card.count > 1 && (
                 <View style={styles.badge}>
                     <Text
-                        style={[styles.count, { color: AXM.sulfur }]}
+                        style={[styles.count, { color: AXM.parchment }]}
                         testID={`deck-card-count-${card.cardId}`}
                     >
                         ×{card.count}
@@ -71,9 +74,7 @@ export function DeckCardTile({ card, onPress, open = false, size }: DeckCardTile
 const useStyles = makeStyles((AXM) => ({
     tile: {
         overflow: 'hidden',
-        borderWidth: StyleSheet.hairlineWidth,
-        borderColor: AXM.divider,
-        backgroundColor: AXM.panelBg,
+        backgroundColor: HUE.black,
     },
     tileFluid: { width: '23.5%', aspectRatio: 1 },
     name: {

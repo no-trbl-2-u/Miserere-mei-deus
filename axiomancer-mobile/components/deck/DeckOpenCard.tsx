@@ -26,7 +26,7 @@ import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { useTooltip } from '@/hooks/useTooltip';
 import { Image } from '@/lib/platform/image';
 import type { DeckCardVM, DeckLineVM, DeckRunVM } from '@/state/presenters/deck.engine';
-import { TYPE_ROLES } from '@/theme/axm';
+import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
 
 /** T's banner height (pt). */
@@ -123,7 +123,7 @@ function RunText({ run, anchorRef }: { run: DeckRunVM; anchorRef: React.RefObjec
 }
 
 const useStyles = makeStyles((AXM) => ({
-    root: { height: OPEN_CARD_HEIGHT, marginBottom: 14, backgroundColor: AXM.panelBg },
+    root: { height: OPEN_CARD_HEIGHT, marginBottom: 14, backgroundColor: HUE.black },
     art: { height: OPEN_CARD_ART_HEIGHT, overflow: 'hidden', justifyContent: 'flex-end' },
     name: {
         fontFamily: TYPE_ROLES.cardName.fontFamily,

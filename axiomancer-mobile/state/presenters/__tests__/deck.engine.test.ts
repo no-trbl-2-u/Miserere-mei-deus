@@ -137,6 +137,16 @@ describe('selectDeckViewModel: grouping by card type', () => {
         }
     });
 
+    it('gives each group a title-case tab word, never the capitals', () => {
+        const vm = selectDeckViewModel(runWith([BLOW, WARD, WORD]));
+
+        expect(vm.groups.map((g) => g.title)).toEqual(['Attacks', 'Skills', 'Spells']);
+        for (const group of vm.groups) {
+            expect(group.title.toUpperCase()).toBe(group.label);
+            expect(group.title).not.toBe(group.label);
+        }
+    });
+
     it('counts group totals in COPIES, not rows', () => {
         const vm = selectDeckViewModel(runWith([BLOW, BLOW, WORD]));
         const attacks = vm.groups.find((g) => g.key === 'attack');
