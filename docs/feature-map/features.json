@@ -2358,6 +2358,12 @@
       "kind": "coupling",
       "from": "area:Game",
       "to": "area:Enemy",
+      "file": "axiomancer-mechanics/src/Game/act1-playtest.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Game",
+      "to": "area:Enemy",
       "file": "axiomancer-mechanics/src/Game/act1-progression.ts"
     },
     {
@@ -2521,6 +2527,12 @@
       "from": "area:Game",
       "to": "area:Story",
       "file": "axiomancer-mechanics/src/Game/index.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Game",
+      "to": "area:World",
+      "file": "axiomancer-mechanics/src/Game/act1-playtest.ts"
     },
     {
       "kind": "coupling",
