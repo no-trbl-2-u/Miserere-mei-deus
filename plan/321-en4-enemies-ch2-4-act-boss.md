@@ -184,7 +184,6 @@ Why this is a boss check for 127.8: a plain deck has few big plays, so it borrow
 
 ## Acceptance
 
-- **A2** The seven benched foes are bound at the nodes in the roster tables (the Toll-Keeper staged as a normal with two phases), their lore re-pointed as DRAFTs, and the Breakwater still binds none of them. The Death Beholder is in the library and placed nowhere.
 - **A3** The Night-Seller and the Root-Wife play exactly their table's moves; `cw-12` draws the Root-Wife or the Green Jelly per run; an e2e fights each Wood node.
 - **A4** The Collier fights at `cw-17` with his four phases, entries and DANGERs as tabled.
 - **A5** The Rimed Climber and the Lightless Brother play their moves; `bc-8` draws per run; an e2e fights each Crags node.
@@ -207,20 +206,17 @@ Why this is a boss check for 127.8: a plain deck has few big plays, so it borrow
 
 ## Chunks
 
-Measure: 9 open · 1 closed · next A11
+Measure: 8 open · 2 closed · next A11
 
-- [ ] **321.2** The seven benched foes come home · M · closes A2 · needs — · alias: EN4b
-  - Scope: the CW, BC and LD node tables; the Toll-Keeper's two-phase normal staging; lore re-pointed through narrate as DRAFTs.
-  - Measure: an e2e fights `cw-5`, `cw-10`, `bc-10`, `bc-13`, `ld-3`, `ld-12` and `ld-13` with their new foes; the recast test still finds none in the Breakwater.
-- [ ] **321.3** The Wood's Night-Seller and Root-Wife · L · closes A3 · needs 321.2 · alias: EN4c
+- [ ] **321.3** The Wood's Night-Seller and Root-Wife · L · closes A3 · needs — · alias: EN4c
   - New riders: round-count bonus, buried cards (on the hoard path), MEND per buried card.
 - [ ] **321.4** Absalom Tarr, the Collier, at the Wayside Cross · M · closes A4 · needs 321.3 · alias: EN4d
   - New rider: bonus if his WARD held last turn.
-- [ ] **321.5** The Crags' Rimed Climber and Lightless Brother · L · closes A5 · needs 321.2 · alias: EN4e
+- [ ] **321.5** The Crags' Rimed Climber and Lightless Brother · L · closes A5 · needs — · alias: EN4e
   - New riders: no-GUARD bonus, missing-VITAE hit, NAMES (on the Cave Choir's verse path), WARD per NAME.
 - [ ] **321.6** Silas Penhallow, the Beaconward, at the Stone Gate · M · closes A6 · needs 321.5 · alias: EN4f
   - New rider: SIGNAL from dice paid; the UNKNOWN move's two outcomes.
-- [ ] **321.7** The Deep's Tallyman and Lampwright · L · closes A7 · needs 321.2 · alias: EN4g
+- [ ] **321.7** The Deep's Tallyman and Lampwright · L · closes A7 · needs — · alias: EN4g
   - New rider: hot WARD (a DEAL into it returns 2).
 - [ ] **321.8** Obadiah Strand, the Creditor, the Act Boss at the Ruined City · L · closes A8 · needs 321.7 · alias: EN4h
 - [ ] **321.9** Portraits for the nine new foes (owner-led) · M · closes A9 · needs 321.3, 321.5, 321.7 · alias: EN4i
