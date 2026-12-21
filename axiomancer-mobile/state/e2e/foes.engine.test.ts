@@ -48,12 +48,12 @@ describe('selectFoesLedger', () => {
         const vm = selectFoesLedger(MIXED);
         const bw = vm.regions[0];
         expect(bw.countLine).toBe('BREAKWATER · SEEN 3 / 13 · BEATEN 2');
-        for (const r of vm.regions.slice(1)) {
-            expect(r.countLine).toContain('SEEN 0 / 3 · BEATEN 0');
-        }
+        vm.regions.slice(1).forEach((r, i) => {
+            expect(r.countLine).toContain(`SEEN 0 / ${[5, 5, 6][i]} · BEATEN 0`);
+        });
         const b = selectBestiary(MIXED);
-        expect(b.regions.map((r) => [r.seen, r.beaten, r.total])).toEqual([[3, 2, 13], [0, 0, 3], [0, 0, 3], [0, 0, 3]]);
-        expect([b.seen, b.beaten, b.total]).toEqual([3, 2, 22]);
+        expect(b.regions.map((r) => [r.seen, r.beaten, r.total])).toEqual([[3, 2, 13], [0, 0, 5], [0, 0, 5], [0, 0, 6]]);
+        expect([b.seen, b.beaten, b.total]).toEqual([3, 2, 29]);
         expect(vm.totalsLine).toBe('SEEN 3 · BEATEN 2');
     });
 

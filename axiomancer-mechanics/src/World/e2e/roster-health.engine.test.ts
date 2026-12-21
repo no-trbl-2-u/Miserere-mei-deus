@@ -25,20 +25,7 @@ import { GreenJelly as LiveGreenJelly, FloatEye as LiveFloatEye, Sandbag_01 } fr
 const LIVE = auditRosterHealth();
 
 /** The orphans on the live tree, by lens and id. Change with the content. */
-const PINNED_ORPHANS: ReadonlyArray<{ lens: string; id: string }> = [
-    // Chapter 1's recast (EN3b, T 2026-11-06): ten of its seventeen foes are
-    // out of the chapter ("they're just not in chapter 1") and stay in the
-    // library drawn by no Breakwater node and no wandering pool. These seven
-    // are the ones no other map's table stages either (the Float-Eye, the Green
-    // Jelly and the Death Beholder are still pinned in the later Act 1 maps).
-    { lens: 'enemy-unpooled', id: 'enemy-gallows-crow' },
-    { lens: 'enemy-unpooled', id: 'enemy-crane-hook' },
-    { lens: 'enemy-unpooled', id: 'enemy-lamprey-knot' },
-    { lens: 'enemy-unpooled', id: 'enemy-curfew-ringer' },
-    { lens: 'enemy-unpooled', id: 'enemy-wreck-picker' },
-    { lens: 'enemy-unpooled', id: 'enemy-smokehouse-gutter' },
-    { lens: 'enemy-unpooled', id: 'enemy-toll-keeper' },
-];
+const PINNED_ORPHANS: ReadonlyArray<{ lens: string; id: string }> = [];
 
 describe('roster health — live tree', () => {
     it('183.1 A1: none of the six lane relics of Blood Price and the Elementalist is an orphan', () => {

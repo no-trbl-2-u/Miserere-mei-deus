@@ -1,7 +1,9 @@
 /**
  * Hermetic E2E — the keep causeway's two elites (phase EN1l, A18 and A19).
  *
- * The Toll-Keeper plays the Appendix's three phases with its TOLL as fight
+ * The Toll-Keeper (now a two-phase normal at the Beacon Crags' toll gate; the
+ * TOLL machinery is exercised here on its old three-phase elite shape, with
+ * the third phase rebuilt in the test) plays the Appendix's moves with its TOLL as fight
  * state (`enemyRiders.tollOwed`), rising 1 each foe turn; you pay the toll
  * on your own turn (`payTheToll`) as a SACRIFICE equal to the TOLL through
  * the card-program path, which resets it and returns any distrained card.
@@ -22,7 +24,7 @@ import type { Character } from '../../Character/types';
 import type { Enemy } from '../types';
 import { ENEMY_REGISTRY, TideGate, TollKeeper } from '../enemy.library';
 import { PHASES_AUTHORED_LEVEL } from '../enemy-phases';
-import { enemyVitae } from '../index';
+import { enemyStatBudget, enemyVitae } from '../index';
 import { deepClone } from '../../Utils';
 import { scaleEnemyToLevel } from '../../World/encounter';
 import { registerSandboxCards } from '../../Cards/cards.sandbox';
@@ -57,7 +59,21 @@ function makePlayer(): Character {
     return p;
 }
 
-const keeper: Enemy = { ...scaleEnemyToLevel(TollKeeper, 8), effects: [] };
+/** The retired third phase, kept here so the TOLL machinery (the doubling Levy, the seize) stays under test. */
+const SEIZE_PHASE: NonNullable<Enemy['phases']>[number] = {
+    danger: {
+        name: 'Seize the Pass', kind: 'danger',
+        text: 'TOLL doubles, then 2 damage per TOLL.',
+        rider: { kind: 'toll-seize', damage: 2 },
+    },
+    moves: [
+        { name: 'Levy', kind: 'attack', text: '5 damage + double TOLL.', damage: 5, rider: { kind: 'toll-levy', damage: 2 } },
+        TollKeeper.phases![1]!.moves[1]!,
+    ],
+};
+const KEEPER_ELITE: Enemy = { ...TollKeeper, difficulty: 'elite', level: 8, baseStats: enemyStatBudget(8),
+    maxHealth: enemyVitae(8, 'elite'), health: enemyVitae(8, 'elite'), phases: [...TollKeeper.phases!, SEIZE_PHASE] };
+const keeper: Enemy = { ...scaleEnemyToLevel(KEEPER_ELITE, 8), effects: [] };
 const gate: Enemy = { ...scaleEnemyToLevel(TideGate, 8), effects: [] };
 
 /** The fight with `foe` about to play `move` (in `phase`, 0 = the opening loop). */
@@ -84,20 +100,21 @@ const shapeOf = (foe: Enemy) => (foe.phases ?? []).map(p => ({
 const vulnerableOn = (e: Enemy): number => e.effects.find(ae => ae.effectId === 'debuff_vulnerable')?.intensity ?? 0;
 
 describe('A18 — the Toll-Keeper plays exactly the Appendix', () => {
-    it('three phases: Compound Interest at 60%, Seize the Pass at 30%', () => {
+    it('two phases as a normal: its 30% DANGER is Compound Interest', () => {
         expect(shapeOf(TollKeeper)).toEqual([
             { danger: undefined, moves: ['attack Levy', 'defend Strongbox', 'status Writ'] },
             { danger: 'danger Compound Interest', moves: ['attack Levy', 'attack Distrain'] },
-            { danger: 'danger Seize the Pass', moves: ['attack Levy', 'attack Distrain'] },
         ]);
     });
 
-    it('is a registered level-8 elite with its own id, portrait key and VITAE', () => {
+    it('is a registered normal at the Beacon Crags with its own id, portrait key and VITAE', () => {
         expect(ENEMY_REGISTRY['toll-keeper']).toBe(TollKeeper);
         expect(TollKeeper).toMatchObject({
-            id: 'enemy-toll-keeper', portraitAsset: 'toll-keeper', name: 'The Toll-Keeper', difficulty: 'elite', level: 8,
+            id: 'enemy-toll-keeper', portraitAsset: 'toll-keeper', name: 'The Toll-Keeper', difficulty: 'normal',
+            level: 3, mapName: 'beacon-crags',
         });
         expect(TollKeeper.description).toMatch(/never been paid in coin|No one has ever paid him in coin/);
+        expect(scaleEnemyToLevel(TollKeeper, 3).maxHealth).toBe(enemyVitae(3, 'normal'));
         expect(keeper.maxHealth).toBe(enemyVitae(8, 'elite'));
     });
 });

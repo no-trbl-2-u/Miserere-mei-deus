@@ -849,8 +849,8 @@ export function cwEncounterPool(nodeId: string, foe: ActOneFoe): MapEventPool {
 export const CW_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
     // c1 — the gibbet
     'cw-5':  {
-        slug: 'float-eye', level: CW_FIGHT_LEVEL_EARLY,
-        description: 'The gibbet’s cage hangs empty and turns on its chain with no wind to turn it. A thing risen with the smoke looks at you as if you were a light.',
+        slug: 'gallows-crow', level: CW_FIGHT_LEVEL_EARLY,
+        description: 'The gibbet’s cage hangs empty and turns on its chain with no wind to turn it. The last of the roost sits its arm, and looks at you as its kind looked at the hanged.',
     },
     // c2 — the stone circle, the footbridge
     'cw-7':  {
@@ -858,8 +858,8 @@ export const CW_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
         description: 'Stones older than the Lamp stand in a ring, and the burners go around it. Under the Lamp they cast no shadow. I stood among them and saw it.',
     },
     'cw-10': {
-        slug: 'float-eye', level: CW_FIGHT_LEVEL_EARLY,
-        description: 'The footbridge went soft in the thaw and a burner’s handcart went through it with the load still roped on. He did not let go of the shafts. Something watches you from the water.',
+        slug: 'smokehouse-gutter', level: CW_FIGHT_LEVEL_EARLY,
+        description: 'The footbridge went soft in the thaw and a burner’s handcart went through it with the load still roped on. He did not let go of the shafts. Beyond it a smokehouse keeps a thin fire, and a man at its bench with a knife.',
     },
     // c3 — the root graveyard: the Green Jelly mid-region
     'cw-12': {
@@ -1014,7 +1014,7 @@ export const BC_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
         description: 'The climbers who took the beacon for the Lamp were brought here when the mountain had done with them, and laid in the font for want of ground. Something green and patient keeps them. Tamsin was seven. Her mitten is on the rim.',
     },
     'bc-10': {
-        slug: 'float-eye', level: BC_FIGHT_LEVEL_EARLY,
+        slug: 'toll-keeper', level: BC_FIGHT_LEVEL_EARLY,
         description: 'A toll gate across the stair, the bar down and the booth shut. Its keepers sat out a winter in there for climbers who never came. They are in it still, the cash box between them.',
     },
     // c4 — the arch bridge, the quarry
@@ -1023,7 +1023,7 @@ export const BC_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
         description: 'An old stone arch carried the road down the gorge by the easy way. The Beaconward broke out its keystone so that every climber must pass his gate. He did it in the hungry month, with the valley’s grain on the far side.',
     },
     'bc-13': {
-        slug: 'float-eye', level: BC_FIGHT_LEVEL_LATE,
+        slug: 'crane-hook', level: BC_FIGHT_LEVEL_LATE,
         description: 'Debtors cut the quarry by the block, each block chalked with the sum it pays. The stone goes down the mountain to the city that holds the debt. The overseers keep a book on which cutter will clear his account first. No one has collected.',
     },
     // c5 — the stone gate: the door fight, alone in its column: the exit's only way in.
@@ -1142,15 +1142,15 @@ const ldArrival: CutscenePayload = {
 /** Every Lantern Deep fight, pinned (`cwEncounterPool` builds the pool). */
 export const LD_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
     // c1 — the drowned temple, the cathedral
-    'ld-3':  { slug: 'float-eye', level: LD_FIGHT_LEVEL_EARLY },
+    'ld-3':  { slug: 'lamprey-knot', level: LD_FIGHT_LEVEL_EARLY },
     'ld-5':  { slug: 'float-eye', level: LD_FIGHT_LEVEL_EARLY },
     // c2 — the central aqueduct: the Green Jelly mid-region
     'ld-8':  { slug: 'green-jelly', level: LD_FIGHT_LEVEL_EARLY, difficulty: 'elite' },
     // c3 — the mushroom forest, the ossuary
     'ld-11': { slug: 'float-eye', level: LD_FIGHT_LEVEL_LATE },
-    'ld-12': { slug: 'float-eye', level: LD_FIGHT_LEVEL_LATE },
+    'ld-12': { slug: 'wreck-picker', level: LD_FIGHT_LEVEL_LATE },
     // c4 — the fortress gate
-    'ld-13': { slug: 'float-eye', level: LD_FIGHT_LEVEL_LATE },
+    'ld-13': { slug: 'curfew-ringer', level: LD_FIGHT_LEVEL_LATE },
     // c5 — the ruined city: the door fight, on the last fight column. Its lord is named here.
     'ld-16': {
         slug: 'death-beholder', level: LD_DOOR_LEVEL, isBoss: true,

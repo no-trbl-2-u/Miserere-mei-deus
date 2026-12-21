@@ -51,6 +51,20 @@
 
 ## Pending
 
+### [ ] [finding] `combat.reward-lanes.ts:159`: `lanesOfCard` credits every registered lane that lists the card, including lanes outside the… (PR #2120 review, 2026-12-21)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2120 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2120#issuecomment-7926910515). `axiomancer-mechanics/src/Combat/combat.reward-lanes.ts:159`: [a1:logic] `lanesOfCard` credits every registered lane that lists the card, including lanes outside the state's pool (`unlockedLaneIds`), so `shares` can hold a lane that `lanes` omits.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `character-roster.engine.test.ts:161`: The two-lane deck-check case passes on the parent (could-not-fail). (PR #2120 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2120 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2120#issuecomment-7926910515). `axiomancer-mechanics/src/Character/e2e/character-roster.engine.test.ts:161`: [tests] The two-lane deck-check case passes on the parent (could-not-fail). It pins existing behaviour. The acceptance line is still covered by the share-crediting test, which does fail on the parent.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `enemy-curses.cards.ts:41`: The Pledge's PAID line is only a `paidSummary`, and `scaleCardForStats` deletes it at non-neutral… (PR #2115 review, 2026-12-21)
 - category: process
 - impact: 5

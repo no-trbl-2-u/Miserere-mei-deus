@@ -131,7 +131,7 @@ describe('the keep causeway stages the Tide-Gate', () => {
     });
 });
 
-describe('the benched Toll-Keeper keeps its TOLL on the board, staged directly (EN3b)', () => {
+describe('the Toll-Keeper keeps its TOLL on the board, staged directly (EN3b, EN4b)', () => {
     const tollKeeper = (): CombatEncounterState => {
         const s = fightAt('enemy-wreckmaster');
         const enemy = { ...ENEMY_REGISTRY['toll-keeper'] };
@@ -142,7 +142,7 @@ describe('the benched Toll-Keeper keeps its TOLL on the board, staged directly (
         const vm = buildCombatViewModel(tollKeeper());
         expect(vm.enemy.name).toBe('The Toll-Keeper');
         expect(vm.enemy.artKey).toBe('toll-keeper');
-        expect(vm.enemy.dangers?.map((d) => d.name)).toEqual([null, null]);
+        expect(vm.enemy.dangers?.map((d) => d.name)).toEqual([null]);
     });
 
     it('shows TOLL and the distrained cards once owed', () => {

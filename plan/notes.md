@@ -158,3 +158,11 @@ GitHub release and the six closed issues (#337, #338, #339, #340, #147,
 - Stand-in for T (2026-12-21): verdicts land only in `axiomancer-mechanics/docs/reports/combat-playtest/`, no AUDIT row. Why: report-only, and T routes any fix through `/plot`.
 
 Default taken: reward-lane shares credit a two-lane card to both lanes, so a state's shares can sum above 1. The pool dedupe and the character deck check already handled two lanes; tests now pin them.
+
+Defaults taken (no question asked):
+
+- Node levels stay at each map's existing pinned level; the band moves belong to 321.10's table, and raising them now would shift the Act 1 door levels the progression and measured-truth tests pin.
+- The Toll-Keeper is a library normal with two phases (its old 60% DANGER, Compound Interest, now fires at 30%); the third phase is dropped, its `toll-seize` rider kept in the engine and still tested on a test-built elite shape.
+- The seven foes' lore (descriptions, journals, mercy entries, spare, finish and cause lines) is re-pointed by word swaps to the gibbet, footbridge, toll gate, quarry, drowned temple, ossuary and fortress gate, all DRAFT for T; each foe's `mapName` follows its new map.
+- The bestiary tables list the new normals after Float-Eye in each later region, so Float-Eye keeps its number.
+- `cw-5` and `cw-10` node lines are rewritten as DRAFTs, since they named Float-Eye's watcher; the other five node lines already fit.

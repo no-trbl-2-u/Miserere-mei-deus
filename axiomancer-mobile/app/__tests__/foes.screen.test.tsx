@@ -107,7 +107,7 @@ describe('/foes: the regions', () => {
         }
         fireEvent.press(screen.getByTestId('foes-tab-charcoal-wood'));
         expect(screen.getByTestId('foes-region-charcoal-wood')).toBeTruthy();
-        expect(screen.getByTestId('foes-grid').children).toHaveLength(3);
+        expect(screen.getByTestId('foes-grid').children).toHaveLength(5);
     });
 
     it('opens on the region the player is in', () => {

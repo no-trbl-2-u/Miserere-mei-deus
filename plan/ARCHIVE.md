@@ -974,3 +974,4 @@
 - 2026-12-21 · 320.1 (alias: LS1a) · Lane weapon and armor count toward the lane's slots · 6bdbabbb..c3465e55 (#2116)
 - 2026-12-21 · 321.1 (alias: EN4a) · Act Boss tier, DEBT and the Pledge fight on a fixture · bd846ed9..bd846ed9 (#2115)
 - 2026-12-21 · 323.3 (alias: LS1c) · A card listed in two lanes counts for both · cb120d04..cb120d04 (#2120)
+- 2026-12-21 · 321.2 (alias: EN4b) · Seven benched foes come home to the Wood, Crags and Deep · e88dbdbf..dedd4b58 (#2118)
