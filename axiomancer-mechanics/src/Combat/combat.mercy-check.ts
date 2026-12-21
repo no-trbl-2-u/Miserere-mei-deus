@@ -61,7 +61,8 @@ export function spareWage(level: number): number {
 }
 
 /** The foes that can ask at the lethal blow: normals and elites. A boss never does. */
-export function canAskMercy(enemy: Pick<Enemy, 'difficulty'>): boolean {
+export function canAskMercy(enemy: Pick<Enemy, 'difficulty' | 'actBoss'>): boolean {
+    if (enemy.actBoss) return false;
     return enemy.difficulty === 'normal' || enemy.difficulty === 'elite';
 }
 

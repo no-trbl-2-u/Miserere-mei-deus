@@ -184,7 +184,6 @@ Why this is a boss check for 127.8: a plain deck has few big plays, so it borrow
 
 ## Acceptance
 
-- **A1** A foe with `actBoss: true` fights as a boss (4 phases, no mercy check), DEBT is fight state on the pane, and the Pledge card's FREE line raises it by 1 and its PAID line lowers it by 1 (not below 0). The opening DEBT is always 0; no carried state sets it. `ld-18` refuses to play before the Act Boss is beaten. Engine and mobile tests.
 - **A2** The seven benched foes are bound at the nodes in the roster tables (the Toll-Keeper staged as a normal with two phases), their lore re-pointed as DRAFTs, and the Breakwater still binds none of them. The Death Beholder is in the library and placed nowhere.
 - **A3** The Night-Seller and the Root-Wife play exactly their table's moves; `cw-12` draws the Root-Wife or the Green Jelly per run; an e2e fights each Wood node.
 - **A4** The Collier fights at `cw-17` with his four phases, entries and DANGERs as tabled.
@@ -208,11 +207,8 @@ Why this is a boss check for 127.8: a plain deck has few big plays, so it borrow
 
 ## Chunks
 
-Measure: 10 open · 0 closed · next A11
+Measure: 9 open · 1 closed · next A11
 
-- [ ] **321.1** The Act Boss tier, DEBT and the Pledge · L · closes A1 · needs — · alias: EN4a
-  - Scope: `Enemy/types.ts` (`actBoss`), the Pledge card beside the Barnacle, DEBT fight state and its riders (advance, audit per DEBT, the books, compound, call the note, every lamp's debt), the fixed opening of 0, the `ld-18` guard, the mobile pane and card. A fixture foe carries it; no live foe moves.
-  - Measure: a new `act-boss.engine.test.ts` drives FREE, PAID and unplayed Pledges and each DEBT rider; a mobile pane test.
 - [ ] **321.2** The seven benched foes come home · M · closes A2 · needs — · alias: EN4b
   - Scope: the CW, BC and LD node tables; the Toll-Keeper's two-phase normal staging; lore re-pointed through narrate as DRAFTs.
   - Measure: an e2e fights `cw-5`, `cw-10`, `bc-10`, `bc-13`, `ld-3`, `ld-12` and `ld-13` with their new foes; the recast test still finds none in the Breakwater.
@@ -224,9 +220,9 @@ Measure: 10 open · 0 closed · next A11
   - New riders: no-GUARD bonus, missing-VITAE hit, NAMES (on the Cave Choir's verse path), WARD per NAME.
 - [ ] **321.6** Silas Penhallow, the Beaconward, at the Stone Gate · M · closes A6 · needs 321.5 · alias: EN4f
   - New rider: SIGNAL from dice paid; the UNKNOWN move's two outcomes.
-- [ ] **321.7** The Deep's Tallyman and Lampwright · L · closes A7 · needs 321.1, 321.2 · alias: EN4g
+- [ ] **321.7** The Deep's Tallyman and Lampwright · L · closes A7 · needs 321.2 · alias: EN4g
   - New rider: hot WARD (a DEAL into it returns 2).
-- [ ] **321.8** Obadiah Strand, the Creditor, the Act Boss at the Ruined City · L · closes A8 · needs 321.1, 321.7 · alias: EN4h
+- [ ] **321.8** Obadiah Strand, the Creditor, the Act Boss at the Ruined City · L · closes A8 · needs 321.7 · alias: EN4h
 - [ ] **321.9** Portraits for the nine new foes (owner-led) · M · closes A9 · needs 321.3, 321.5, 321.7 · alias: EN4i
   - The art department makes candidates; T picks; the pick ships with its provenance (D?art-licensed). Held for T.
 - [ ] **321.10** The Chapters 2 to 4 tuning table and the Act Boss's level · S · closes A10 · needs 321.4, 321.6, 321.8 · alias: EN4j

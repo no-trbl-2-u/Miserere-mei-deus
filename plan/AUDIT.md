@@ -51,6 +51,20 @@
 
 ## Pending
 
+### [ ] [process] `enemy-curses.cards.ts:41`: The Pledge's PAID line is only a `paidSummary`, and `scaleCardForStats` deletes it at non-neutral… (PR #2115 review, 2026-12-21)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2115 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2115#issuecomment-7925097343). `axiomancer-mechanics/src/Cards/library/enemy-curses.cards.ts:41`: [control] The Pledge's PAID line is only a `paidSummary`, and `scaleCardForStats` deletes it at non-neutral stats, so the PAID face falls back to "utility" instead of "Repay: his debt falls 1".
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `act-boss.engine.test.ts:177`: No test plays a Pledge under TANGLE or the curfew, and the FREE test does not check GUARD 6 and… (PR #2115 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2115 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2115#issuecomment-7925097343). `axiomancer-mechanics/src/Enemy/e2e/act-boss.engine.test.ts:177`: [tests] No test plays a Pledge under TANGLE or the curfew, and the FREE test does not check GUARD 6 and DEAL 6.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `cutscene-view.CU1a.engine.test.ts:17`: The 10 new scene ids live in three hand-typed lists (AUTHORED here, SCENES in cutscenes.test.ts… (PR #2094 review, 2026-12-21)
 - category: tests
 - impact: 5

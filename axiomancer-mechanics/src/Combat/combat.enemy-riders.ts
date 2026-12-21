@@ -16,7 +16,8 @@
  *
  * The Wreck-Picker's hoard and the Tithe-Collector's LEDGER ride the same
  * state (`EnemyRidersState`): the hoard fills in `applyRiderAfterMove`, the
- * LEDGER counts your scraps and spent Conviction in `riderAfterSpend`.
+ * LEDGER counts your scraps and spent Conviction in `riderAfterSpend`. The
+ * Act Boss's DEBT rides it too: its section at the end of this file.
  *
  * Two more points serve the riders that change the board before the move
  * (`riderBeforeMove`) and the rule they leave for your next turn
@@ -30,7 +31,7 @@
 
 import type { Enemy, EnemyMoveRider, EnemyMoveRiderKind } from '../Enemy/types';
 import { lookupEffect, applyEffect } from '../Effects';
-import { BARNACLE_ID } from '../Cards/library/enemy-curses.cards';
+import { BARNACLE_ID, PLEDGE_ID } from '../Cards/library/enemy-curses.cards';
 import { isCurseCard } from './combat.card-program';
 import { wordsOf } from './combat.enemy-words';
 import { foeInferno, initElementState, weatherEvents, yourInferno } from './combat.elements';
@@ -130,6 +131,16 @@ export function scaleRider(rider: EnemyMoveRider, scale: (n: number) => number):
             return { ...rider, ward: scale(rider.ward) };
         case 'distrain':
         case 'tide-ebb':
+            return rider;
+        // The Act Boss's DEBT.
+        case 'debt-hit':
+        case 'debt-call':
+        case 'debt-every-lamp':
+            return { ...rider, damage: scale(rider.damage) };
+        case 'debt-ward':
+            return { ...rider, ward: scale(rider.ward) };
+        case 'pledge-advance':
+        case 'debt-compound':
             return rider;
     }
 }
@@ -325,6 +336,12 @@ export function planRiderTurn(state: CombatEncounterState, action: CombatThreatA
             case 'tide-ward':
             case 'tide-surge':
                 effects = planCausewayMove(state, effects, rider);
+                break;
+            case 'debt-hit':
+            case 'debt-ward':
+            case 'debt-call':
+            case 'debt-every-lamp':
+                effects = planDebtMove(state, effects, rider);
                 break;
             default:
                 break;
@@ -664,6 +681,15 @@ export function applyRiderAfterMove(
         case 'tide-surge':
         case 'tide-ebb': {
             const after = causewayAfterMove(state, rider, outcome.rng);
+            state = after.state;
+            events.push(...after.events);
+            break;
+        }
+        case 'pledge-advance':
+        case 'debt-compound':
+        case 'debt-call':
+        case 'debt-every-lamp': {
+            const after = debtAfterMove(state, rider);
             state = after.state;
             events.push(...after.events);
             break;
@@ -1178,4 +1204,118 @@ export function tollOwedBlock(state: Pick<CombatEncounterState, 'enemy' | 'enemy
 export function settleToll(state: CombatEncounterState): CombatEncounterState {
     const { distrained = [], ...rest } = state.enemyRiders ?? {};
     return { ...state, hand: [...state.hand, ...distrained], enemyRiders: { ...rest, tollOwed: 0 } };
+}
+
+// ─── The Act Boss: DEBT and the Pledge ──────────────────────────────────────
+//
+// DEBT is fight state on the foe (`enemyRiders.debt`), not a keyword. It
+// opens at 0 in every fight: nothing the player carries sets it. A foe that
+// carries a DEBT rider (`carriesDebt`) shows it on its pane from the first
+// turn. The Pledge (`PLEDGE_ID`) is the foe-placed card that moves it:
+// played FREE it lends (DEBT +1), played PAID with any die it repays (DEBT
+// -1, never below 0). The foe's moves read DEBT:
+//
+//   pledge-advance   a Pledge into your hand (Advance)
+//   debt-hit         +damage per DEBT on the hit (Audit)
+//   debt-ward        +WARD per DEBT (The Books)
+//   debt-compound    DEBT +per for each Pledge in your hand (Compound)
+//   debt-call        damage per DEBT, then DEBT halves (Call the Note)
+//   debt-every-lamp  +damage per DEBT; at DEBT 0, VULNERABLE on the foe instead (Every Lamp's Debt)
+//
+// The API a foe chunk needs: `debtOf`, `carriesDebt`, `pledgesInHand` and the
+// rider kinds above. `pledgeDebtAfterPlay` is the card play's hook.
+
+/** The riders that mark a foe as one that keeps DEBT. */
+const DEBT_RIDERS: readonly EnemyMoveRiderKind[] = [
+    'pledge-advance', 'debt-hit', 'debt-ward', 'debt-compound', 'debt-call', 'debt-every-lamp',
+];
+
+/** The foe's DEBT: what you have borrowed on its Pledges, less what you repaid. Always 0 at the fight's start. */
+export function debtOf(state: Pick<CombatEncounterState, 'enemyRiders'>): number {
+    return state.enemyRiders?.debt ?? 0;
+}
+
+/** True for a foe whose moves read or move DEBT (its pane shows DEBT from the first turn, 0 included). */
+export function carriesDebt(enemy: Pick<Enemy, 'phases'>): boolean {
+    return enemyCarriesRider(enemy, DEBT_RIDERS);
+}
+
+/** The Pledges in your hand. */
+export function pledgesInHand(state: Pick<CombatEncounterState, 'hand'>): number {
+    return state.hand.filter(h => h.cardId === PLEDGE_ID).length;
+}
+
+/** The state with DEBT set to `n` (never below 0). */
+function withDebt(state: CombatEncounterState, n: number): CombatEncounterState {
+    return { ...state, enemyRiders: { ...state.enemyRiders, debt: Math.max(0, n) } };
+}
+
+type DebtPlanRider = Extract<EnemyMoveRider, { kind: 'debt-hit' | 'debt-ward' | 'debt-call' | 'debt-every-lamp' }>;
+
+/** A DEBT move's effects from the board: Audit's bonus, The Books' WARD, the Note's hit, Every Lamp's Debt. */
+function planDebtMove(state: CombatEncounterState, effects: CombatThreatEffect[], rider: DebtPlanRider): CombatThreatEffect[] {
+    const debt = debtOf(state);
+    switch (rider.kind) {
+        case 'debt-hit':
+            return bumpFirstHit(effects, rider.damage * debt).effects;
+        case 'debt-ward': {
+            const extra = rider.ward * debt;
+            if (extra <= 0) return effects;
+            const i = effects.findIndex(e => (e.ward ?? 0) > 0);
+            return i < 0
+                ? [...effects, { ward: extra }]
+                : effects.map((e, k) => (k === i ? { ...e, ward: e.ward! + extra } : e));
+        }
+        case 'debt-call':
+            return withHits(effects, [rider.damage * debt]);
+        case 'debt-every-lamp':
+            return debt <= 0 ? withHits(effects, []) : bumpFirstHit(effects, rider.damage * debt).effects;
+    }
+}
+
+/** What a DEBT move leaves: Pledges advanced, DEBT compounded, the Note's halving, Every Lamp's VULNERABLE at DEBT 0. */
+function debtAfterMove(
+    state: CombatEncounterState,
+    rider: Extract<EnemyMoveRider, { kind: 'pledge-advance' | 'debt-compound' | 'debt-call' | 'debt-every-lamp' }>,
+): { state: CombatEncounterState; events: CombatEvent[] } {
+    const debt = debtOf(state);
+    switch (rider.kind) {
+        case 'pledge-advance': {
+            if (rider.pledges <= 0) return { state, events: [] };
+            let uid = state.enemyRiders?.pledgeUid ?? 0;
+            const added = Array.from({ length: rider.pledges }, () => ({ uid: `pl${++uid}`, cardId: PLEDGE_ID }));
+            return {
+                state: { ...state, hand: [...state.hand, ...added], enemyRiders: { ...state.enemyRiders, pledgeUid: uid } },
+                events: [{ kind: 'enemy-rider', rider: rider.kind, amount: rider.pledges }],
+            };
+        }
+        case 'debt-compound': {
+            const n = rider.per * pledgesInHand(state);
+            if (n <= 0) return { state, events: [] };
+            return { state: withDebt(state, debt + n), events: [{ kind: 'enemy-rider', rider: rider.kind, amount: n }] };
+        }
+        case 'debt-call': {
+            const halved = Math.floor(debt / 2);
+            if (halved === debt) return { state, events: [] };
+            return { state: withDebt(state, halved), events: [{ kind: 'enemy-rider', rider: rider.kind, amount: debt - halved }] };
+        }
+        case 'debt-every-lamp': {
+            if (debt > 0) return { state, events: [] };
+            const enemy = holdFoeVulnerable(state.enemy, state.round, rider.pct, rider.turns + 1);
+            return { state: { ...state, enemy }, events: [{ kind: 'enemy-rider', rider: rider.kind, amount: rider.pct }] };
+        }
+    }
+}
+
+/**
+ * After a card play: a Pledge played FREE raises DEBT by 1; played PAID (any
+ * die) it lowers DEBT by 1, never below 0. `events` are the play's own events;
+ * any other play (or a refused one) returns the state as is. DEBT is a live
+ * number on the pane, like GUARD, so the change writes no event of its own.
+ */
+export function pledgeDebtAfterPlay(state: CombatEncounterState, events: readonly CombatEvent[]): CombatEncounterState {
+    const played = events.find((e): e is Extract<CombatEvent, { kind: 'card-played' }> =>
+        e.kind === 'card-played' && e.cardId === PLEDGE_ID);
+    if (!played) return state;
+    return withDebt(state, debtOf(state) + (played.useBottom ? -1 : 1));
 }

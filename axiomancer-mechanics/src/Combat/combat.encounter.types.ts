@@ -344,6 +344,10 @@ export interface EnemyRidersState {
     distrained?: CombatHandEntry[];
     /** The Tide-Gate's TIDE, 0 to 5 (absent reads 0). */
     tide?: number;
+    /** The Act Boss's DEBT: +1 per Pledge played FREE, -1 per Pledge played PAID (absent reads 0; it opens at 0). */
+    debt?: number;
+    /** Counter for the uids of the Pledges put in your hand. */
+    pledgeUid?: number;
 }
 
 /** A status a `copy-last-status` rider can throw back at you. */

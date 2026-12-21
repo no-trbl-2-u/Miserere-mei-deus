@@ -99,6 +99,8 @@ export {
     // The keep causeway (phase EN1l): the toll, TOLL and TIDE
     payTheToll, tollPayBlock, tollPayShortfall, tollPayCost, TOLL_SOURCE,
     tollOwed, tideOf, carriesToll, carriesTide, TIDE_MAX, LOW_TIDE, LOW_TIDE_VULNERABLE_PCT,
+    // The Act Boss: DEBT and the Pledges in hand
+    debtOf, carriesDebt, pledgesInHand,
     // Card rewards and the starting deck
     COMBAT_REWARD_POOL, STARTING_CARD_IDS, rollCombatCardRewards, rewardPoolFor, addRewardCard,
     CARD_REWARD_RARITY_WEIGHTS, rewardRarityOrder,
@@ -247,6 +249,9 @@ export type {
     CacheLootTier, EquipmentCarrier,
     GrantOutcome,
 } from './Items';
+// A lane's set: three relics, its weapon and its armor; read from the gear for screens.
+export { wornSetCounts, setProgress, SET_SIZE } from './Items';
+export type { SetProgress } from './Items';
 
 // What a won fight pays.
 export {
