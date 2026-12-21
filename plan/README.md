@@ -57,8 +57,6 @@ needs are done):
 
 
 
-- **213.3** · RX1c: 1.9.8 everywhere, tagged and released (T, `/plot asap`, 2026-12-19; same release)
-- **99.35** · automate footgun `playtest-chrome-mismatch` (seen 2×), spec 99's ladder chunk.
 
 **Held** (waits on a person's word; never picked until the
 line goes; each line is a lock that times out:
@@ -69,9 +67,6 @@ owner-led sessions (D88). An `until:` date is the deadline Item
 that names the chunk (`plan/deadlines.md`); past it, or past
 `max_age`, the loop asks T once (an issue), never releases it:
 
-- **177.3** · attended: T reviews the Chapter 1 lines still to be drafted from the new story; the scenes and the quest lines are approved (NV1c) · since: 2026-12-16 · until: T's word · max_age: 30d
-- **177.28** · attended: T rules on the enemy aftermath drafts (NV2b) · since: 2026-12-06 · until: T's word · max_age: 30d
-- **196.3** · attended: T rules on the puzzle rules drafts (HR1c) · since: 2026-12-05 · until: T's word · max_age: 30d
 
 - **119.3** · attended: T does this one (BV1c) · since: 2026-11-01 · until: T's word · max_age: 55d
 - **122.2** · attended: T does this one (R12) · since: 2026-12-16 · until: 2026-12-26 · max_age: 48d
@@ -106,7 +101,6 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 
 | # | Initiative | Spec | Status | Progress |
 |---|---|---|---|---|
-| 177 | The Narrator's voice, and Chapter 1's unwritten lines in it | [177-nv1-narrator-voice.md](177-nv1-narrator-voice.md) | planned (**Asap**: NV1t, NV1u, NV1v, NV1w, NV1x) | 7 left |
 | 163 | The published APK carries a tester token that can only post | [163-tk1-tester-api-token.md](163-tk1-tester-api-token.md) | planned (**Asap**: 163.3) | 2 left |
 | 166 | T's checks, in one place | [166-ck1-ts-checks.md](166-ck1-ts-checks.md) | planned | 5 left |
 | 119 | Ballots on the phone, verdicts in D1 | [119-bv1-ballot-verdicts.md](119-bv1-ballot-verdicts.md) | planned | 1 left |
@@ -119,10 +113,8 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 191 | Card drafting learns from T's ballot picks | [191-dt1-card-draft-tuning.md](191-dt1-card-draft-tuning.md) | planned (**Asap**: 191.6) | 4 left |
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (held: T, 2026-12-07) | 3 left |
-| 196 | The hazard puzzle says how it plays | [196-hr1-puzzle-rules.md](196-hr1-puzzle-rules.md) | planned | 2 left |
-| 213 | Chapter 1 ships as v1.9.8: the run proven end to end, three screen fixes, and one version everywhere | [213-rx1-chapter1-release-198.md](213-rx1-chapter1-release-198.md) | planned (**Asap**: RX1a, RX1b, RX1c) | 1 left |
-| 316 | Every line written: no placeholder left, and every line serves the story | [316-sw1-every-line-written.md](316-sw1-every-line-written.md) | planned (T, 2026-12-20: heads down now) | 10 left |
-| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 1 left |
+| 318 | The story canon: the backstory behind the lines, and where Act 1 is going | [318-sc1-story-canon.md](318-sc1-story-canon.md) | planned (T, 2026-12-21: do it) | 1 left |
+| 319 | The art record says what T knows: every image licensed and credited | [319-al1-art-labels.md](319-al1-art-labels.md) | planned (T, 2026-12-21: lock it in) | 1 left |
 
 ## How the loop reads this folder
 
