@@ -51,14 +51,22 @@
 
 ## Pending
 
-### [ ] [debt] `playtest-session.mjs:418`: `chromium.executablePath()` is the full chromium build, but headless launch uses… (PR #2070 review, 2026-12-21)
+### [x] [user-issue #2108] [HIGH] pr-resolve: 27 pending files will not settle on main (settle holds back 177.7, 196.4, 316.9, 317.2)
+- category: external-issue
+- impact: 8
+- ease: 6
+- detail: every pr-resolve run on main has failed since 2026-12-21 07:02Z. `node scripts/pr-merge.mjs settle` holds back plan/pending/177.7, 196.4, 316.9 and 317.2 because each would leave its spec (177, 196, 316, 317) with no chunk and carries no `absorb:` key; the rest of the batch then retires spec 177 while plan/README.md:70 still lists 177.3 in the Held lane, so plan-check goes red and nothing settles. plan-check is green on main today, so the fault is in the settle's partial application, not the tree.
+- issue: #2108 (shipped on `loop/iterate-absorb-held-closes`)
+- next: `/iterate`: give those four closes an `absorb:` key (or absorb the specs by hand), and make settle either hold the whole spec's closes together or drop Held lines of a spec it retires; then confirm a pr-resolve run settles the 27 files and close #2108.
+
+### [x] [debt] `playtest-session.mjs:418`: `chromium.executablePath()` is the full chromium build, but headless launch uses… (PR #2070 review, 2026-12-21)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2070 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2070#issuecomment-7880717859). `axiomancer-mobile/scripts/playtest-session.mjs:418`: [a1:seams] `chromium.executablePath()` is the full chromium build, but headless launch uses `chromium_headless_shell`; the fallback check tests a different binary than the one launched
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `playtest-session.test.mjs:121`: Tests cover pure `resolveChromePath` only, not the `serve()` wiring that caused the footgun (PR #2070 review, 2026-12-21)
+### [x] [tests] `playtest-session.test.mjs:121`: Tests cover pure `resolveChromePath` only, not the `serve()` wiring that caused the footgun (PR #2070 review, 2026-12-21)
 - category: tests
 - impact: 5
 - ease: 5
@@ -244,7 +252,7 @@
 - detail: MED from the `pass` verdict on #2048 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2048#issuecomment-7872235141). `scripts/pr-unstick.mjs:81`: [a1:logic][a1:seams][control] `check-runs?filter=all` keeps old failed attempts; `checksGreen` forgives only a replaced `cancelled` run, so a failure re-run green on the same head never unsticks (use `filter=latest`)
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [user-issue #2060] [MED] pr-resolve: pending file `plan/pending/212.1.md` will not settle on main
+### [x] [user-issue #2060] [MED] pr-resolve: pending file `plan/pending/212.1.md` will not settle on main — not reproduced on main 2026-12-21 (212.1 settled in 2785f4a5a; the Held-line stall that still strands other pending files is #2081, PR #2086)
 - category: external-issue
 - impact: 6
 - ease: 8
