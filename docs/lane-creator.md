@@ -29,6 +29,8 @@ measured (R12a's report carries its columns). Card names are content T approves 
 | 7 | **The revisions.** T's cuts, additions and number changes; the open keyword math settled; names; each kept card's colour, split evenly (below, "Colours after the picks"); the test deck; the family relic. | Session with T | Ledger, "Revisions" |
 | 8 | **The trial set.** A `/plot` for the removable trial set (its own library file, one `TRIAL_SETS` line, its lane and test deck) and any engine work its keywords need. T merges the plot; the loop builds it. | Session plots, T merges, loop builds | A `plot` PR, then `loop:pr` PRs |
 | 9 | **Measured.** The trial set joins the measured-truth report's decks. | Loop | `docs/reports/measured/latest.md` columns |
+| 10 | **The health pass.** For a live family: the session reads the FREE-line floor report (`docs/reports/cards/free-lines.md`), the family's measured columns and the play log's `card-usage` report; T picks the flagged cards to rework; three different ideas per card, FREE line only, on a small ballot; the verdicts; T's `/plot` of the build. Below, "Health and bridges". | Session with T | Ledger, "Health pass (date)"; a `plot` PR |
+| 11 | **A pair bridge.** Cards that pay off two families at once: Session 0 for the pair, ten slot pitches, thirty candidates, then steps 4 to 8 as for a family. Below, "Health and bridges". | Session with T | `rehearsal-bridge-<a>-<b>.md`; a `plot` PR |
 
 ## Spells
 
@@ -72,9 +74,25 @@ what scales a number is its keyword (D40), whatever the card's colour.
   from its text.
 - Ballots voted before CL1 (Blood Price, the Elementalist) stand as voted.
 
+## Health and bridges
+
+Steps 10 and 11 were drafted by T's stand-in on 2026-12-21 (spec 323, `plan/revamp/card-sessions.md`) and
+stand once T merges that plan PR.
+
+- **Why a health pass.** Every card has a FREE line someone would actually choose; a dead card is a bug,
+  fixed by making the line better. The scrap floor and the measured dead-card rate miss two kinds of weak
+  line: one that does nothing in an empty fight (it reads off a status, a hit or missing VITAE that is not
+  there yet), and one no better than a grey card's FREE line with nothing of its family in it. The report
+  flags both; T judges each, because many conditional lines are the family's point.
+- **What a health ballot changes.** The FREE line only. PAID lines, names and colours stay as T voted them.
+  The three candidates per card are three different ideas, never one idea at three numbers.
+- **A pair bridge.** The first pair is the Chosen's, the Defender and Blood Price. A kept bridge card is
+  listed in both families' lanes and is offered whenever either lane is in the reward pool.
+- **Order.** Live families are made healthy before they are bridged, and bridged before a new family opens.
+
 ## What T does
 
-Steps 1, 2 and 7 in conversation; step 4 on the phone; merging the step 8 `plot` PR. Everything else is the
+Steps 1, 2, 7, 10 and 11 in conversation; step 4 on the phone; merging the step 8 `plot` PR. Everything else is the
 session's or the loop's.
 
 ## v2 (not yet)

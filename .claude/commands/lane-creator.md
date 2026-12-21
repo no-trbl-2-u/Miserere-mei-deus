@@ -3,7 +3,7 @@ description: Run the lane-creator v1 flow with T for one card family (a new lane
 ---
 
 You are running the lane-creator flow with T. Read `docs/lane-creator.md` end
-to end first: it is the single source of truth for the nine steps, the rules a
+to end first: it is the single source of truth for the eleven steps, the rules a
 lane meets and how colours are split after T picks (D102, D110). Then read the newest
 family's ledger as a worked example (`plan/ballots/rehearsal-elementalist.md`,
 and `rehearsal-blood-price.md` when a step's shape is unclear) and
@@ -96,6 +96,21 @@ Say the step back to T in one line before doing anything.
    T merges it and the loop builds it.
 9. **Measured.** The loop's (the trial set joins the measured-truth report).
    Nothing to run here.
+10. **The health pass (with T), for a live family** (`/lane-creator <family> 10`).
+    Read the FREE-line floor report (spec 323's 323.2 builds it; regenerate it
+    with `npm run free-lines -w axiomancer-mechanics` if it is older than the
+    family's file; until it exists, read the family's FREE lines by hand), the family's
+    measured columns, and the `card-usage` report (`npm run api`) when it has
+    rows. Show T the family's flagged cards and ask which to rework. For each
+    picked card draft three different ideas for its FREE line only, under step
+    3's rules; PAID, name and colour stay. Put them on a small ballot as in
+    step 3, then run steps 4 and 5 for it, writing `## Health pass (<date>)`
+    in the family's ledger. End in T's `/plot` of the build.
+11. **A pair bridge (with T)** (`/lane-creator bridge <a> <b>`). Steps 1 to 8
+    for a pair of live families, in a ledger
+    `plan/ballots/rehearsal-bridge-<a>-<b>.md`: Session 0 asks which keywords
+    meet and what a card that wants both families does; ten slot pitches,
+    thirty candidates. The trial set lists each kept card in both lanes.
 
 ## Landing
 
