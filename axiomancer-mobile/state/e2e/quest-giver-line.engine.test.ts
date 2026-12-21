@@ -19,7 +19,7 @@ import {
 import { selectQuestVM } from '@/state/presenters/quest.engine';
 import { arriveFromFixture, createFixtureStore } from '@/test-utils/fixtureStore';
 
-const C01_ENDS = "Abel Corse says, Seven living. Tell her that her brother is one of the seven. Tell her the master is not.";
+const C01_ENDS = "Abel Corse says, Seven living. Tell her that her brother is one of the seven. The master lives too. Tell her the master will not come home.";
 const C02_GIVEN = "Abel Corse says, Ask the man in the tower who lit it. The master would know that much.";
 const C02_ENDS = "Enoch Marrable says, Entered as lit. It was not lit. Your man saw the sea door under the keep, standing open, and the light of it laid along the head. They paid me a key when they took the lamp. I have not used it.";
 const C03_GIVEN = "Enoch Marrable says, Take it. I will enter it as lost overboard.";

@@ -15,7 +15,7 @@ export type StoryTrigger =
     | { kind: 'scene'; map: MapName; node: NodeId }
     /** Step `step` of questline `questline` is completed. */
     | { kind: 'quest'; questline: string; step: number }
-    /** The foe `enemy` has been beaten (spared or finished). */
+    /** The boss `enemy` has been beaten. A boss never takes the mercy check. */
     | { kind: 'boss'; enemy: EnemySlug }
     /** The player has entered `map`. */
     | { kind: 'map'; map: MapName }
@@ -60,7 +60,7 @@ export const STORY_BEATS: readonly StoryBeat[] = [
     {
         id: 'bw-lamp', act: 1, chapter: 1, order: 1,
         title: 'The one lamp',
-        body: 'There was one lamp over all this country, hung on a chain of four hundred links. It burned without oil, and nothing beneath it cast a shadow. Then it was let down and broken and the pieces were sold to those who could pay. You came to the coast long after, on foot, and at the windmill a woman asked you to find her brother, and no one else would go.',
+        body: 'There was one Lamp over all this country, hung above a mountain inland on a chain of four hundred links. It burned without oil, and nothing beneath it cast a shadow. Then it was let down and broken and the pieces were sold to those who could pay. You came to the coast long after, on foot, and at the windmill a woman asked you to find her brother, and no one else would go.',
         trigger: { kind: 'scene', map: 'breakwater', node: 'bw-w1' },
     },
     {
@@ -78,7 +78,7 @@ export const STORY_BEATS: readonly StoryBeat[] = [
     {
         id: 'bw-master', act: 1, chapter: 1, order: 4,
         title: 'What the master did',
-        body: "You found seven men under an overhang where the sea could not see their fire. Abel Corse had been master of the boat for forty years. That night he saw a white light on the head and put her on the rocks himself, and called it home. His daughter's boy was in the bow, eleven years old, and called the rocks twice.",
+        body: "You found the boat's men under an overhang where the sea could not see their fire, seven at it and the master apart. Abel Corse had been master of the boat for forty years. That night he saw a white light on the head and put her on the rocks himself, and called it home. His daughter's boy was in the bow, eleven years old, and called the rocks twice. The master lived. The boy did not.",
         trigger: { kind: 'quest', questline: CHAPTER_1_LINE, step: 1 },
     },
     {
@@ -90,19 +90,19 @@ export const STORY_BEATS: readonly StoryBeat[] = [
     {
         id: 'bw-gate', act: 1, chapter: 1, order: 6,
         title: "The serjeant's bread",
-        body: 'The warden had been paid a key with the lamp, and he had never turned it. At the keep gate Serjeant Dunmore took it and let you pass, and told you to tell his son nothing. The boy went in at sixteen to serve the lord, and his shadow came out alone that evening. Each night the serjeant kneels and puts bread through the grate, and something takes it.',
+        body: 'The warden had been paid a key when the lamp was taken, and he had never turned it. At the keep gate Serjeant Dunmore took it and let you pass, and told you to tell his son nothing. The boy went in at sixteen to serve the lord, and his shadow came out alone that evening. Each night the serjeant kneels and puts bread through the grate, and something takes it.',
         trigger: { kind: 'quest', questline: CHAPTER_1_LINE, step: 3 },
     },
     {
         id: 'bw-saint', act: 1, chapter: 1, order: 7,
-        title: 'The Saint Beneath',
+        title: 'What the Saint bought',
         body: 'The lord of the sea keep bought the harbour lamp and sat down beside it to see what a man looked like who cast no shadow. He did not get up. The light took the edges from him year by year, and the town fed him its drowned through the sea door, and called him a saint because the ships still came. He was done now, and the town did not ask how.',
         trigger: { kind: 'boss', enemy: 'saint-beneath' },
     },
     {
         id: 'bw-far-bank', act: 1, chapter: 1, order: 8,
         title: 'The fire on the cliff',
-        body: 'From the far bank the keep was dark and the tower was dark. You had carried a splinter of the lamp out of that room, no longer than your thumb. At nightfall the town built a fire on the cliff with its own hands, and stood its children at the rail before it, and waited for what the water would do. Inland a mountain showed one point of fire that had not been there at dusk.',
+        body: 'From the far bank the keep was dark and the tower was dark. You had carried the harbour\'s lamp out of that room, a splinter of the Lamp no longer than your thumb. At nightfall the town built a fire on the cliff with its own hands, and stood its children at the rail before it, and waited for what the water would do. Inland a mountain showed one point of fire that had not been there at dusk.',
         trigger: { kind: 'scene', map: 'breakwater', node: 'bw-b2' },
     },
     {

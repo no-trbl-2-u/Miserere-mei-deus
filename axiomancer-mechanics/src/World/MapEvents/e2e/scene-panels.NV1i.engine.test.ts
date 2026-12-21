@@ -61,10 +61,10 @@ describe('the Breakwater plays the approved scenes (NV1i)', () => {
 
     it('opens the chapter with the Keeper\'s telling and ends the chapter\'s road on the fire', () => {
         const opening = getNodeScene('coastal-continent', 'breakwater', 'bw-w1')!.before.lines;
-        expect(opening[0]).toMatch(/^Before the roads there was one lamp over all this country\./);
+        expect(opening[0]).toMatch(/^Before the roads there was one Lamp over all this country\./);
         expect(opening[3]).toMatch(/^Ann Greave says, You are going down\./);
         const far = getNodeScene('coastal-continent', 'breakwater', 'bw-b2')!.before.lines;
-        expect(far[3]).toMatch(/^I have seen it done on other coasts\./);
+        expect(far[3]).toMatch(/^Other coasts have built the same fire\b/);
     });
 
     it('brings Ann Greave to the far bank\'s rail with her brother, since the camp has sent her word', () => {
