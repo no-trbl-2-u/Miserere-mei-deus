@@ -51,6 +51,13 @@
 
 ## Pending
 
+### [ ] [finding] `2026-12-21_004320ff-cd7a-5c39-8406-77187175466f.md:15`: The diff deletes 24 rows already on main from this shard (the 06:13 to 06:22 pilot, lane-creator… (PR #2112 review, 2026-12-21)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2112 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2112#issuecomment-7921364288). `telemetry/2026-12-21_004320ff-cd7a-5c39-8406-77187175466f.md:15`: The diff deletes 24 rows already on main from this shard (the 06:13 to 06:22 pilot, lane-creator, plot and consolidate rows) and writes 12 new ones in their place, so the append-only log loses the overnight session's rows. The PR body says the shard covers the overnight run and the follow-up, but only the follow-up's rows remain. The new rows should have been appended below the existing ones.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [user-issue #2108] [HIGH] pr-resolve: 27 pending files will not settle on main (settle holds back 177.7, 196.4, 316.9, 317.2)
 - category: external-issue
 - impact: 8
