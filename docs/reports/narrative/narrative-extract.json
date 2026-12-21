@@ -539,7 +539,7 @@
   "surface": "turnInLine",
   "mapId": "breakwater",
   "nodeId": "bw-c2",
-  "text": "Abel Corse says, Seven living. Tell her that her brother is one of the seven. Tell her the master is not."
+  "text": "Abel Corse says, Seven living. Tell her that her brother is one of the seven. The master lives too. Tell her the master will not come home."
  },
  {
   "file": "axiomancer-mechanics/src/World/MapEvents/content.ts",
@@ -818,7 +818,7 @@
   "surface": "lines",
   "mapId": "breakwater",
   "nodeId": "bw-w1",
-  "text": "Before the roads there was one lamp over all this country. It hung from a chain of four hundred links and burned without oil or tending, and whatever stood beneath it cast no shadow, neither man nor beast nor standing stone. I know the count of the links. The shadows it forbade did not perish. They went into the sea, and the folk of this coast call them the Owed."
+  "text": "Before the roads there was one Lamp over all this country. It hung above a mountain inland from a chain of four hundred links and burned without oil or tending, and whatever stood beneath it cast no shadow, neither man nor beast nor standing stone. I know the count of the links. The shadows it forbade did not perish. They went into the sea, and the folk of this coast call them the Owed."
  },
  {
   "file": "axiomancer-mechanics/src/World/MapEvents/content.ts",
@@ -827,7 +827,7 @@
   "surface": "lines",
   "mapId": "breakwater",
   "nodeId": "bw-w1",
-  "text": "Then the lamp was let down and broken, and the pieces were carried off like the relics of a murdered saint to the houses of those who could pay. You come to the coast in the age that followed, on foot, through fields gone to thistle and dock and the grey stalks of a grain no one has sown in living memory. The sea beyond is black from shore to rim."
+  "text": "Then the Lamp was let down and broken, and the pieces were carried off like the relics of a murdered saint to the houses of those who could pay. You come to the coast in the age that followed, on foot, through fields gone to thistle and dock and the grey stalks of a grain no one has sown since the Lamp came down. The sea beyond is black from shore to rim."
  },
  {
   "file": "axiomancer-mechanics/src/World/MapEvents/content.ts",
@@ -1142,7 +1142,7 @@
   "surface": "lines",
   "mapId": "breakwater",
   "nodeId": "bw-k2",
-  "text": "He turns toward you what serves him for a face. I have stood in that room. I will not tell you when."
+  "text": "He turns toward you what serves him for a face. I know what was paid for this room, and by whom, to the shilling."
  },
  {
   "file": "axiomancer-mechanics/src/World/MapEvents/content.ts",
@@ -1196,7 +1196,7 @@
   "surface": "lines",
   "mapId": "breakwater",
   "nodeId": "bw-b2",
-  "text": "From the far bank you look back. The keep is dark and the tower is dark. What you carried out of that room is a splinter no longer than your thumb, white and cold to hold. The town has watched you go."
+  "text": "From the far bank you look back. The keep is dark and the tower is dark. What you carried out of that room is the whole of the harbour's lamp, a splinter of the Lamp no longer than your thumb, white and cold to hold. The town has watched you go."
  },
  {
   "file": "axiomancer-mechanics/src/World/MapEvents/content.ts",
@@ -1223,14 +1223,14 @@
   "surface": "lines",
   "mapId": "breakwater",
   "nodeId": "bw-b2",
-  "text": "I have seen it done on other coasts. Inland a mountain you had taken for cloud shows one point of fire near its summit, and it was not there at dusk."
+  "text": "Other coasts have built the same fire, and I have each one entered, and what came to it. Inland a mountain you had taken for cloud shows one point of fire near its summit, and it was not there at dusk."
  },
  {
   "file": "axiomancer-mechanics/src/World/MapEvents/content.ts",
   "line": 829,
   "symbol": "cwArrival.lines",
   "surface": "lines",
-  "text": "The bridge is two hundred and twelve paces from the chain to the far bank. I have walked it both ways. At the middle the water under you turns from clear to grey. The smoke that stood over this country all down the coast comes to meet you, and it smells of wet sod and of what lies under the sod."
+  "text": "The bridge is two hundred and twelve paces from the chain to the far bank. I walked it both ways before ever a chain was drawn across it. At the middle the water under you turns from clear to grey. The smoke that stood over this country all down the coast comes to meet you, and it smells of wet sod and of what lies under the sod."
  },
  {
   "file": "axiomancer-mechanics/src/World/MapEvents/content.ts",
@@ -1449,7 +1449,7 @@
   "surface": "description",
   "mapId": "beacon-crags",
   "nodeId": "bc-2",
-  "text": "The beacon burns on the summit in an iron house, and its glass is turned down a shaft into the mountain. Frost has rimed the eyes that watch it half blind. It was lit the night you crossed the bridge. It was lit for you."
+  "text": "The beacon's glass is turned down a shaft into the mountain, and frost has rimed the eyes that watch it. It was lit the night you carried the harbour's piece over the bridge, onto the road to the stair. It was lit for you."
  },
  {
   "file": "axiomancer-mechanics/src/World/MapEvents/content.ts",
@@ -1621,7 +1621,7 @@
   "line": 1137,
   "symbol": "ldArrival.lines",
   "surface": "lines",
-  "text": "Nine hundred and twelve steps to the floor. I have counted them going down and never coming up. I am near now. The pieces in your coat shift against each other as you descend, as dogs will turn toward a house they know."
+  "text": "Nine hundred and twelve steps to the floor. I counted them once, going down, and I have not climbed them since. I am near now. The pieces in your coat shift against each other as you descend, as dogs will turn toward a house they know."
  },
  {
   "file": "axiomancer-mechanics/src/World/MapEvents/content.ts",
@@ -1664,7 +1664,7 @@
   "surface": "ld-17",
   "mapId": "lantern-deep",
   "nodeId": "ld-17",
-  "text": "The lamplighters came down these stairs behind the Lamp and none climbed back. Their poles lean by the door, a soot rag knotted at each hook. Forty one. There were forty two. You sleep beside them, and I do not count them again."
+  "text": "The lamplighters came down these stairs behind the Lamp and none climbed back. Their poles lean by the door, a glass cloth knotted at each hook. Forty one. There were forty two. You sleep beside them, and I do not count them again."
  },
  {
   "file": "axiomancer-mechanics/src/World/MapEvents/content.ts",
@@ -1719,7 +1719,7 @@
   "line": 1197,
   "symbol": "ldVaultDoor.entries.payload.lines",
   "surface": "lines",
-  "text": "A door is set in the rock, older than the city, and it has no keyhole and no handle and no seam you can find with your nails. The key the Breakwater paid for its lamp would fit nothing here."
+  "text": "A door is set in the rock, older than the city, and it has no keyhole and no handle and no seam you can find with your nails. The key the Breakwater was paid for its lamp would fit nothing here."
  },
  {
   "file": "axiomancer-mechanics/src/World/MapEvents/content.ts",
@@ -1733,7 +1733,7 @@
   "line": 1200,
   "symbol": "ldVaultDoor.entries.payload.description",
   "surface": "description",
-  "text": "A sealed vault door in the rock with no keyhole. The key the Breakwater paid for its lamp would fit nothing here, and the door is not yet yours to open."
+  "text": "A sealed vault door in the rock with no keyhole. The key the Breakwater was paid for its lamp would fit nothing here, and the door is not yet yours to open."
  },
  {
   "file": "axiomancer-mechanics/src/World/MapEvents/content.ts",
@@ -1747,7 +1747,7 @@
   "line": 1217,
   "symbol": "ldDeepStair.entries.payload.lines",
   "surface": "lines",
-  "text": "That man is me, and the pole is mine. I have told you this road from the windmill down, and told it true, and I have left out one thing. I was the last lamplighter. I was paid to let the Lamp down, and I took the coin, and I turned the winch."
+  "text": "That man is me, and the pole is mine. I have told you this road from the windmill down, and told it true, and I have left out one thing. I was the last lamplighter. We kept the Lamp's chain and its glass, and the others called me the Keeper, for I kept the count. I was paid to let the Lamp down, and I took the coin, and I turned the winch."
  },
  {
   "file": "axiomancer-mechanics/src/World/MapEvents/content.ts",
@@ -1775,7 +1775,7 @@
   "line": 1221,
   "symbol": "ldDeepStair.entries.payload.lines",
   "surface": "lines",
-  "text": "So I ask it of you. Give them to me, the harbour's splinter and the Collier's piece and the Beaconward's and the Creditor's pledge. I hold out my hands. They are black to the wrist with the soot of the first light, and the left thumbnail is split, from the winch."
+  "text": "So I ask it of you. Give them to me, the harbour's splinter and the Collier's piece and the Beaconward's and the Creditor's pledge. I hold out my hands. The palms are scored across where the chain ran through them, and the left thumbnail is split, from the winch."
  },
  {
   "file": "axiomancer-mechanics/src/World/MapEvents/content.ts",
@@ -1926,7 +1926,7 @@
   "surface": "bw-l4",
   "mapId": "breakwater",
   "nodeId": "bw-l4",
-  "text": "Each dusk the warden climbs this path to log a light that is not there, and strange ships steer for it onto the reef. He climbs looking at his feet."
+  "text": "The charts inland still show a light on this head, and strange ships steer for it onto the reef. Something keeps this path at night, between the dark tower and the sea."
  },
  {
   "file": "axiomancer-mechanics/src/World/MapEvents/arrival-lines.ts",
@@ -2478,14 +2478,14 @@
   "line": 158,
   "symbol": "HAZARD_LIBRARY.scenario",
   "surface": "scenario",
-  "text": "The ledge sheds itself into the dark a stone at a time. It was cut by men paid by the step. Those who fell from it were stripped by the same men, and the boots sold to the next to climb."
+  "text": "The ledge sheds itself into the dark a stone at a time. It was cut for men who meant to come back down it. None did, and no one has mended it since."
  },
  {
   "file": "axiomancer-mechanics/src/World/Hazard/hazard.content.ts",
   "line": 159,
   "symbol": "HAZARD_LIBRARY.intro",
   "surface": "intro",
-  "text": "The toll men chalked a tally of the fallen on the rock, by the week, and laid wagers on the count. The chalk is fresh."
+  "text": "Rain has taken the edge in bites, and where it is gone the only hold is the rock face. The rock face is wet."
  },
  {
   "file": "axiomancer-mechanics/src/World/Hazard/hazard.content.ts",
@@ -2506,7 +2506,7 @@
   "line": 174,
   "symbol": "HAZARD_LIBRARY.scenario",
   "surface": "scenario",
-  "text": "Black water comes up the stair faster than you climb it. The sea is older than any stair and in no hurry. What it takes it gives back, changed."
+  "text": "Black water comes in over the rock faster than you can climb it. The sea is in no hurry. What it takes it gives back, changed."
  },
  {
   "file": "axiomancer-mechanics/src/World/Hazard/hazard.content.ts",
@@ -2590,7 +2590,7 @@
   "line": 222,
   "symbol": "HAZARD_LIBRARY.scenario",
   "surface": "scenario",
-  "text": "Dogs on both ridges, every rib showing. No one has fed them in a long while, and they have learned to herd what they cannot run down."
+  "text": "Dogs on the high ground either side, every rib showing. No one has fed them in a long while, and they have learned to wait for what the low ground slows."
  },
  {
   "file": "axiomancer-mechanics/src/World/Hazard/hazard.content.ts",
@@ -2618,7 +2618,7 @@
   "line": 238,
   "symbol": "HAZARD_LIBRARY.scenario",
   "surface": "scenario",
-  "text": "The marsh breathes out a fever older than the road. It has found the cut on your arm and follows the vein up, unhurried."
+  "text": "A fever older than the road has found a cut on your hand. It follows the vein up, unhurried."
  },
  {
   "file": "axiomancer-mechanics/src/World/Hazard/hazard.content.ts",
@@ -4845,7 +4845,7 @@
   "symbol": "TitheCollector.description",
   "surface": "description",
   "enemySlug": "enemy-tithe-collector",
-  "text": "Every light on this coast is owed for, and someone must call to collect. He no longer remembers why he must. His will went from him many moons ago, but the collecting did not."
+  "text": "Every light on this coast is owed for, and someone must call to collect. He was a clerk of the town's book once. He went down into this cave to make a count come right, and he is counting yet."
  },
  {
   "file": "axiomancer-mechanics/src/Enemy/enemy.library.ts",
@@ -4957,7 +4957,7 @@
   "symbol": "CaveChoir.description",
   "surface": "description",
   "enemySlug": "enemy-cave-choir",
-  "text": "The sea took them as they rowed home from the chapel on the cliff, the whole congregation in one boat in one squall. Under the cliff they hold the service still. The hymn is heard but ignored by those who know better."
+  "text": "The sea took them as they rowed home from the chapel on the cliff, the whole congregation in one boat in one squall. Under the cliff they hold the service still. The town has learned not to hear the hymn."
  },
  {
   "file": "axiomancer-mechanics/src/Enemy/enemy.library.ts",
@@ -5221,7 +5221,7 @@
   "symbol": "TideGate.mercyLines.spare",
   "surface": "spare",
   "enemySlug": "enemy-tide-gate",
-  "text": "You leave him the other half. He sits back down on the causeway to wait for the tide, as his father told him to, because no one has ever told him he may stop."
+  "text": "You leave him the other half. He looks along the causeway to the town and then to the keep, and no one tells him which. He goes toward the keep."
  },
  {
   "file": "axiomancer-mechanics/src/Enemy/enemy.library.ts",
@@ -5285,7 +5285,7 @@
   "symbol": "Lamplighter.name",
   "surface": "name",
   "enemySlug": "enemy-lamplighter",
-  "text": "The Lamplighter"
+  "text": "The Glass-Boy"
  },
  {
   "file": "axiomancer-mechanics/src/Enemy/enemy.library.ts",
@@ -5301,7 +5301,7 @@
   "symbol": "Lamplighter.journalEntry.title",
   "surface": "title",
   "enemySlug": "enemy-lamplighter",
-  "text": "The Lamplighter"
+  "text": "The Glass-Boy"
  },
  {
   "file": "axiomancer-mechanics/src/Enemy/enemy.library.ts",
@@ -5309,7 +5309,7 @@
   "symbol": "Lamplighter.journalEntry.body",
   "surface": "body",
   "enemySlug": "enemy-lamplighter",
-  "text": "He came to the tower as a boy to sweep and was never more than that. The lamp wanted no oil and no trimming, so the work was all in the glass and the stair, and he did both and was glad of them. He was on the stair the evening the lamp went down past him on the shoulders of paid men. He stood aside to let it by. He did not think to ask where it was going. He has never forgiven himself for standing aside, and so he climbs."
+  "text": "He came to the tower as a boy to sweep and was never more than that. The lamp wanted no oil and no trimming, so the work was all in the glass and the stair, and he did both and was glad of them. He was on the stair the evening the lamp went down past him on a short chain, in a paid man's fist. He stood aside to let it by. He did not think to ask where it was going. He has never forgiven himself for standing aside, and so he climbs."
  },
  {
   "file": "axiomancer-mechanics/src/Enemy/enemy.library.ts",
@@ -5317,7 +5317,7 @@
   "symbol": "Lamplighter.mercyEntry.title",
   "surface": "title",
   "enemySlug": "enemy-lamplighter",
-  "text": "The Lamplighter"
+  "text": "The Glass-Boy"
  },
  {
   "file": "axiomancer-mechanics/src/Enemy/enemy.library.ts",
@@ -5333,7 +5333,7 @@
   "symbol": "Lamplighter.mercyLines.spare",
   "surface": "spare",
   "enemySlug": "enemy-lamplighter",
-  "text": "He goes on up the path with his lantern, late to a dark tower whose glass still wants sweeping. No one else has climbed to it in years."
+  "text": "He goes on up the path with his lantern, late to a dark tower whose glass still wants sweeping. The warden passes him on the stair each dusk and does not look up."
  },
  {
   "file": "axiomancer-mechanics/src/Enemy/enemy.library.ts",
@@ -5655,7 +5655,7 @@
   "symbol": "SaintBeneath.causeLines.brutal",
   "surface": "brutal",
   "enemySlug": "enemy-saint-beneath",
-  "text": "You came down here to stand in the light and be seen. He lays you out among his drowned, whole, in the rows, and looks upon you with his eyes shut."
+  "text": "You came down here to stand in the light and be seen. He lays you out among his drowned and looks upon you with his eyes open, the first thing he has looked at in thirty years."
  },
  {
   "file": "axiomancer-mechanics/src/Enemy/enemy.library.ts",
@@ -6253,7 +6253,7 @@
   "symbol": "QuayCrab.mercyEntry.body",
   "surface": "body",
   "enemySlug": "enemy-quay-crab",
-  "text": "It keeps a place in the mud below the gallows road, a hollow scraped clean, and it lays there the things it has held longest. A buckle. A boot heel. A finger bone it will not eat. Spared, it went back to that hollow and not to the quays, and turned each thing over in its claw, and set them down again in their order. It was never taught to count. It counts."
+  "text": "It keeps a place in the mud under the crane quay, a hollow scraped clean, and it lays there the things it has held longest. A buckle off the gallows road. A boot heel. A finger bone it will not eat. Spared, it backed under the quay to that hollow, and turned each thing over in its claw, and set them down again in their order. It was never taught to count. It counts."
  },
  {
   "file": "axiomancer-mechanics/src/Enemy/enemy.library.ts",
@@ -6325,7 +6325,7 @@
   "symbol": "BilgeStalker.mercyLines.spare",
   "surface": "spare",
   "enemySlug": "enemy-bilge-stalker",
-  "text": "It slips back under the hulls. The town will feed it a stranger before it starves."
+  "text": "It crouches in the ditch and watches the shuttered houses. The town would feed it a stranger before it let it starve."
  },
  {
   "file": "axiomancer-mechanics/src/Enemy/enemy.library.ts",
@@ -6437,7 +6437,7 @@
   "symbol": "Coralback.mercyLines.spare",
   "surface": "spare",
   "enemySlug": "enemy-coralback",
-  "text": "It climbs on toward the good houses. They will take it in for the crown."
+  "text": "It turns on the step and looks back down at the harbour a long while. By morning it is climbing again."
  },
  {
   "file": "axiomancer-mechanics/src/Enemy/enemy.library.ts",
@@ -6477,7 +6477,7 @@
   "symbol": "Coralback.mercyEntry.body",
   "surface": "body",
   "enemySlug": "enemy-coralback",
-  "text": "Let go, it did not climb on. It turned on the step and looked down the way it had come, to the harbour and the pier and the cold iron post at the pier end. It held there a long while. Then it went down and not up, and laid its crown against the foot of the post as it lay once beneath the flame, and stayed until the tide came for it. By morning it was climbing again. It does not remember that it stopped."
+  "text": "Let go, it did not climb on. It turned on the step and looked down the way it had come, to the harbour light pier and the cold iron post that stands on it. It held there a long while. Then it went down and not up, and laid its crown against the foot of the post as it lay once beneath the flame, and stayed until the tide came for it. By morning it was climbing again. It does not remember that it stopped."
  },
  {
   "file": "axiomancer-mechanics/src/Enemy/enemy.library.ts",
@@ -6777,7 +6777,7 @@
   "line": 63,
   "symbol": "STORY_BEATS.body",
   "surface": "body",
-  "text": "There was one lamp over all this country, hung on a chain of four hundred links. It burned without oil, and nothing beneath it cast a shadow. Then it was let down and broken and the pieces were sold to those who could pay. You came to the coast long after, on foot, and at the windmill a woman asked you to find her brother, and no one else would go."
+  "text": "There was one Lamp over all this country, hung above a mountain inland on a chain of four hundred links. It burned without oil, and nothing beneath it cast a shadow. Then it was let down and broken and the pieces were sold to those who could pay. You came to the coast long after, on foot, and at the windmill a woman asked you to find her brother, and no one else would go."
  },
  {
   "file": "axiomancer-mechanics/src/Story/story-beats.ts",
@@ -6819,7 +6819,7 @@
   "line": 81,
   "symbol": "STORY_BEATS.body",
   "surface": "body",
-  "text": "You found seven men under an overhang where the sea could not see their fire. Abel Corse had been master of the boat for forty years. That night he saw a white light on the head and put her on the rocks himself, and called it home. His daughter's boy was in the bow, eleven years old, and called the rocks twice."
+  "text": "You found the boat's men under an overhang where the sea could not see their fire, seven at it and the master apart. Abel Corse had been master of the boat for forty years. That night he saw a white light on the head and put her on the rocks himself, and called it home. His daughter's boy was in the bow, eleven years old, and called the rocks twice. The master lived. The boy did not."
  },
  {
   "file": "axiomancer-mechanics/src/Story/story-beats.ts",
@@ -6847,14 +6847,14 @@
   "line": 93,
   "symbol": "STORY_BEATS.body",
   "surface": "body",
-  "text": "The warden had been paid a key with the lamp, and he had never turned it. At the keep gate Serjeant Dunmore took it and let you pass, and told you to tell his son nothing. The boy went in at sixteen to serve the lord, and his shadow came out alone that evening. Each night the serjeant kneels and puts bread through the grate, and something takes it."
+  "text": "The warden had been paid a key when the lamp was taken, and he had never turned it. At the keep gate Serjeant Dunmore took it and let you pass, and told you to tell his son nothing. The boy went in at sixteen to serve the lord, and his shadow came out alone that evening. Each night the serjeant kneels and puts bread through the grate, and something takes it."
  },
  {
   "file": "axiomancer-mechanics/src/Story/story-beats.ts",
   "line": 98,
   "symbol": "STORY_BEATS.title",
   "surface": "title",
-  "text": "The Saint Beneath"
+  "text": "What the Saint bought"
  },
  {
   "file": "axiomancer-mechanics/src/Story/story-beats.ts",
@@ -6875,7 +6875,7 @@
   "line": 105,
   "symbol": "STORY_BEATS.body",
   "surface": "body",
-  "text": "From the far bank the keep was dark and the tower was dark. You had carried a splinter of the lamp out of that room, no longer than your thumb. At nightfall the town built a fire on the cliff with its own hands, and stood its children at the rail before it, and waited for what the water would do. Inland a mountain showed one point of fire that had not been there at dusk."
+  "text": "From the far bank the keep was dark and the tower was dark. You had carried the harbour's lamp out of that room, a splinter of the Lamp no longer than your thumb. At nightfall the town built a fire on the cliff with its own hands, and stood its children at the rail before it, and waited for what the water would do. Inland a mountain showed one point of fire that had not been there at dusk."
  },
  {
   "file": "axiomancer-mechanics/src/Story/story-beats.ts",
@@ -9067,7 +9067,7 @@
   "surface": "description",
   "mapId": "breakwater",
   "nodeId": "bw-w3",
-  "text": "No one has sown these fields since the lamp came down. The grain comes up grey regardless."
+  "text": "No one has sown these fields since the Lamp came down. The grain comes up grey regardless."
  },
  {
   "file": "axiomancer-mobile/state/exploration-maps/breakwater.layout.ts",
@@ -10279,7 +10279,7 @@
   "surface": "description",
   "mapId": "lantern-deep",
   "nodeId": "ld-5",
-  "text": "Its windows face up, to the Lamp. Once nothing in this nave cast a shadow."
+  "text": "Its windows face up, to the great light. Once nothing in this nave cast a shadow."
  },
  {
   "file": "axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts",
@@ -10459,7 +10459,7 @@
   "surface": "description",
   "mapId": "lantern-deep",
   "nodeId": "ld-15",
-  "text": "A vault door with no keyhole. The key the Breakwater paid would fit nothing here."
+  "text": "A vault door with no keyhole. The key the Breakwater was paid would fit nothing here."
  },
  {
   "file": "axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts",

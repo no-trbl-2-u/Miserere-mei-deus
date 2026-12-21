@@ -412,9 +412,9 @@ elites and bosses are pinned per node. Some of them in detail:
   (3 damage per Curse carried, or a BARNACLE with none). The Bilge-Stalker: Quick
   Claws, Into the Dark, Stagnant (BRINE 2), Drag Under (at most 2 cards next
   turn). The town's `bw-t2` is a Bilge-Stalker and `bw-t6` a Coralback, both level 5.
-- **The Lamplighter and the Wrecker:** level 7, elites with three HP phases
+- **The Glass-Boy and the Wrecker:** level 7, elites with three HP phases
   (EN1k), drawn one per run at the lighthouse path (`bw-l4`). The
-  Lamplighter's lamp (fight state on its pane, LIT or DARK, not a word) starts
+  Glass-Boy's lamp (fight state on its pane, LIT or DARK, not a word) starts
   Lit. While Dark every intent it shows reads UNKNOWN with no name and Glare is
   skipped. Its Shutter puts it Dark (in phase 2 every other time, relit the
   time between), its 60% DANGER Lure Light relights it, and its 30% DANGER The
