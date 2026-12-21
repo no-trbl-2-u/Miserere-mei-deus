@@ -1,5 +1,5 @@
 /**
- * Hermetic E2E: the FREE-line floor report (spec 323, A2).
+ * Hermetic E2E: the FREE-line floor report.
  *
  * Fixture lane cards pin one flagged and one unflagged line, and one card on
  * the FREE-differs-from-PAID list and several off it. The report is a
