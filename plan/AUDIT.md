@@ -51,6 +51,34 @@
 
 ## Pending
 
+### [ ] [finding] `combat.reward-lanes.ts:159`: `lanesOfCard` credits every registered lane that lists the card, including lanes outside the… (PR #2120 review, 2026-12-21)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2120 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2120#issuecomment-7926910515). `axiomancer-mechanics/src/Combat/combat.reward-lanes.ts:159`: [a1:logic] `lanesOfCard` credits every registered lane that lists the card, including lanes outside the state's pool (`unlockedLaneIds`), so `shares` can hold a lane that `lanes` omits.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `character-roster.engine.test.ts:161`: The two-lane deck-check case passes on the parent (could-not-fail). (PR #2120 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2120 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2120#issuecomment-7926910515). `axiomancer-mechanics/src/Character/e2e/character-roster.engine.test.ts:161`: [tests] The two-lane deck-check case passes on the parent (could-not-fail). It pins existing behaviour. The acceptance line is still covered by the share-crediting test, which does fail on the parent.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `enemy-curses.cards.ts:41`: The Pledge's PAID line is only a `paidSummary`, and `scaleCardForStats` deletes it at non-neutral… (PR #2115 review, 2026-12-21)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2115 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2115#issuecomment-7925097343). `axiomancer-mechanics/src/Cards/library/enemy-curses.cards.ts:41`: [control] The Pledge's PAID line is only a `paidSummary`, and `scaleCardForStats` deletes it at non-neutral stats, so the PAID face falls back to "utility" instead of "Repay: his debt falls 1".
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `act-boss.engine.test.ts:177`: No test plays a Pledge under TANGLE or the curfew, and the FREE test does not check GUARD 6 and… (PR #2115 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2115 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2115#issuecomment-7925097343). `axiomancer-mechanics/src/Enemy/e2e/act-boss.engine.test.ts:177`: [tests] No test plays a Pledge under TANGLE or the curfew, and the FREE test does not check GUARD 6 and DEAL 6.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `cutscene-view.CU1a.engine.test.ts:17`: The 10 new scene ids live in three hand-typed lists (AUTHORED here, SCENES in cutscenes.test.ts… (PR #2094 review, 2026-12-21)
 - category: tests
 - impact: 5

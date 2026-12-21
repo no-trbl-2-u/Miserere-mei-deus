@@ -971,3 +971,6 @@
 - 2026-12-21 · 191.6 (alias: DT1f) · The status script counts card slots since the last ruling · f0d3914b..d6835240 (#2102)
 - 2026-12-21 · 122 · spec complete: New combat-playtest · .claude/commands/combat-playtest.md · deleted in (this commit)
 - 2026-12-21 · 323.2 (alias: LS1b) · FREE-line floor report: npm run free-lines writes the table · 53323eff..413285ad (#2117)
+- 2026-12-21 · 320.1 (alias: LS1a) · Lane weapon and armor count toward the lane's slots · 6bdbabbb..c3465e55 (#2116)
+- 2026-12-21 · 321.1 (alias: EN4a) · Act Boss tier, DEBT and the Pledge fight on a fixture · bd846ed9..bd846ed9 (#2115)
+- 2026-12-21 · 323.3 (alias: LS1c) · A card listed in two lanes counts for both · cb120d04..cb120d04 (#2120)

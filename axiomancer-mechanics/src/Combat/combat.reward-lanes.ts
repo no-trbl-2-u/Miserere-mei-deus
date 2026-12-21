@@ -95,11 +95,14 @@ function seededRng(seed: number): () => number {
     };
 }
 
-/** The lane a card is counted under: its registered non-grey lane, else grey, else unlaned. */
-function laneOfCard(cardId: string, lanes: readonly CardLane[]): string {
-    const lane = lanes.find(l => l.id !== GREY_LANE.id && l.cardIds.includes(cardId));
-    if (lane) return lane.id;
-    return GREY_LANE.cardIds.includes(cardId) ? GREY_LANE.id : UNLANED_KEY;
+/**
+ * The lanes a card is counted under: every registered non-grey lane that lists
+ * it, else grey, else unlaned. A card listed in two lanes is credited to both.
+ */
+function lanesOfCard(cardId: string, lanes: readonly CardLane[]): string[] {
+    const own = lanes.filter(l => l.id !== GREY_LANE.id && l.cardIds.includes(cardId)).map(l => l.id);
+    if (own.length > 0) return [...new Set(own)];
+    return [GREY_LANE.cardIds.includes(cardId) ? GREY_LANE.id : UNLANED_KEY];
 }
 
 /**
@@ -136,7 +139,11 @@ export function lateRelicPicks(
     return picks;
 }
 
-/** Rolls the state's rewards and reads its lanes and shares. */
+/**
+ * Rolls the state's rewards and reads its lanes and shares. A share is the
+ * lane's credits over the cards offered; a two-lane card is credited to both,
+ * so the shares of a state can sum above 1.
+ */
 function measureState(
     player: Character,
     lanes: readonly CardLane[],
@@ -149,8 +156,7 @@ function measureState(
     for (let i = 0; i < rolls; i++) {
         const cards = rollCombatCardRewards(player, seededRng(seed + i), OFFERS_PER_ROLL, lanes, relics);
         for (const id of cards) {
-            const lane = laneOfCard(id, lanes);
-            counts.set(lane, (counts.get(lane) ?? 0) + 1);
+            for (const lane of lanesOfCard(id, lanes)) counts.set(lane, (counts.get(lane) ?? 0) + 1);
             offered += 1;
         }
     }
