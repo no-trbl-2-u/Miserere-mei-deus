@@ -247,6 +247,9 @@ export type {
     CacheLootTier, EquipmentCarrier,
     GrantOutcome,
 } from './Items';
+// A lane's set: three relics, its weapon and its armor; read from the gear for screens.
+export { wornSetCounts, setProgress, SET_SIZE } from './Items';
+export type { SetProgress } from './Items';
 
 // What a won fight pays.
 export {

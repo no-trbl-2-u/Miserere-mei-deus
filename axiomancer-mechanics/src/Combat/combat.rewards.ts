@@ -25,7 +25,8 @@ import { cardLibrary, getCardById } from '../Cards/cards.library';
 import { CARD_LANES, GREY_LANE, deckLaneIds, laneRewardPool, type CardLane } from '../Cards/card.lanes';
 import type { Equipment } from '../Items/types';
 import { relicLibrary } from '../Items/relic.library';
-import { wornLaneCounts, wornPieces, type Wearer } from '../Items/relic-lanes';
+import { wornLaneCounts, wornPieces, wornSetCounts, type EquipmentLanes, type Wearer } from '../Items/relic-lanes';
+import { EQUIPMENT_LANE } from '../Items/equipment.library';
 import { EQUIPMENT_DROP_TUNING, rollEquipmentDrop, type EquipmentCarrier } from '../Items/equipment-drop';
 import { ELITE_RELIC_DROP_CHANCE } from '../Game/game-mechanics.constants';
 import { deepClone } from '../Utils';
@@ -144,10 +145,10 @@ function wornLaneIds(
 }
 
 /**
- * How many of a 3-card reward's slots come from one lane, by the number of
- * relics worn from it: 0 gives 0, 1-2 give 1, 3-4 give 2, 5 or more give 3.
+ * How many of a 3-card reward's slots come from one lane, by the pieces of
+ * its set worn: 0 gives 0, 1-2 give 1, 3-4 give 2, 5 or more give 3.
  *
- * @param wornFromLane - Relics worn that open the lane.
+ * @param wornFromLane - Set pieces worn from the lane ({@link wornSetCounts}).
  * @example laneSlotCount(3) // 2
  */
 export function laneSlotCount(wornFromLane: number): number {
@@ -164,22 +165,25 @@ export interface RewardLaneSlots {
 }
 
 /**
- * The reward's lane slots: the lane the player wears the most relics from
- * (a tie broken by `rng`, drawn only when there is a tie) and its
- * {@link laneSlotCount}. Null when no worn relic opens a lane.
+ * The reward's lane slots: the lane the player wears the most set pieces
+ * from (its relics, plus its weapon and armor while one of its relics is
+ * worn; {@link wornSetCounts}), a tie broken by `rng`, drawn only when there
+ * is a tie, and its {@link laneSlotCount}. Null when no worn relic opens a lane.
  *
- * @param player - The wearer.
- * @param rng    - The roll's seeded rng.
- * @param lanes  - The lane registry; defaults to {@link CARD_LANES}.
- * @param relics - The relic library; defaults to {@link relicLibrary}.
+ * @param player    - The wearer.
+ * @param rng       - The roll's seeded rng.
+ * @param lanes     - The lane registry; defaults to {@link CARD_LANES}.
+ * @param relics    - The relic library; defaults to {@link relicLibrary}.
+ * @param equipment - Each lane weapon's and armor's lane; defaults to {@link EQUIPMENT_LANE}.
  */
 export function rewardLaneSlots(
     player: Wearer,
     rng: () => number,
     lanes: readonly CardLane[] = CARD_LANES,
     relics: readonly Equipment[] = relicLibrary,
+    equipment: EquipmentLanes = EQUIPMENT_LANE,
 ): RewardLaneSlots | null {
-    const counts = wornLaneCounts(player, lanes, relics);
+    const counts = wornSetCounts(player, lanes, relics, equipment);
     const ranked = wornLaneIds(player, lanes, relics);
     if (ranked.length === 0) return null;
     const most = Math.max(...ranked.map(id => counts.get(id) ?? 0));
