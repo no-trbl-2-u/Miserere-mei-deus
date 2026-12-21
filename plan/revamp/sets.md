@@ -164,11 +164,11 @@ Where the player sees a set. The words in quotes are **drafts for T**
 
 ## Calls for T
 
-1. **A second bonus for the full set.** Chosen: none (S5). The alternative:
+1. **Confirmed by T (2026-12-21): "For now, no, but in the future, stat bonuses".** No bonus now. **A second bonus for the full set.** Chosen: none (S5). The alternative:
    the full set also makes that lane's signatures cost 1 less Conviction. If
    T picks it, spec 320.1 gains one constant and one test, and the item
    detail's "Set complete." line names the discount.
-2. **The key.** Chosen: weapon and armor count only with a relic of the lane
+2. **Confirmed by T (2026-12-21): the key as chosen.** **The key.** Chosen: weapon and armor count only with a relic of the lane
    worn (S3). The alternative: they always count, but only toward a lane
    already in the pool (a starting lane would then count as a key). If T
    picks it, 320.1's key check reads the pool instead of the worn relics.

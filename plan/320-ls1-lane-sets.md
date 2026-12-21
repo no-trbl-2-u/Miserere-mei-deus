@@ -41,9 +41,9 @@ flowchart TD
   - the dock: one line with the leading set's name and five pips;
   - the reward screen: the set count on the lane slot line.
 
-  The words are drafts for T, given below. The builder ships them as written; T edits them in this file before merging if he wants others.
+  The words are given below; T confirmed them as drafted (2026-12-21). The builder ships them as written.
 
-### Draft words (for T, D88)
+### Words (D88; confirmed by T, 2026-12-21: ship as drafted)
 
 | Where | Draft |
 |---|---|
@@ -85,7 +85,14 @@ flowchart TD
 
 ## Open questions
 
-(None. The two calls the sitting left for T are in `sets.md` § "Calls for T"; each is accepted at merge as its default.)
+- **Confirmed by T (2026-12-21):** the key. A lane's weapon and armor count toward its set only while a relic of that lane is worn.
+- **Confirmed by T (2026-12-21):** a bonus besides the slots. "For now, no, but in the future, stat bonuses". No bonus now; D100's table, counted in pieces, is the whole bonus.
+- **Confirmed by T (2026-12-21):** the draft words. Ship as drafted.
+- **Accepted at merge (default):** no new relics; every lane already has its five pieces.
+
+## Follow-ups
+
+- A later phase gives full sets stat bonuses (T's direction, 2026-12-21; not built here, no chunk yet).
 
 ## Chunks
 
