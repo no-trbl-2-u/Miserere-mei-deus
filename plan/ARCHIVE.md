@@ -970,3 +970,4 @@
 - 2026-12-21 · 191.5 (alias: DT1e) · The first guidance is ruled and adopted, by T's stand-in · f0d3914b..d6835240 (#2102)
 - 2026-12-21 · 191.6 (alias: DT1f) · The status script counts card slots since the last ruling · f0d3914b..d6835240 (#2102)
 - 2026-12-21 · 122 · spec complete: New combat-playtest · .claude/commands/combat-playtest.md · deleted in (this commit)
+- 2026-12-21 · 323.2 (alias: LS1b) · FREE-line floor report: npm run free-lines writes the table · 53323eff..413285ad (#2117)
