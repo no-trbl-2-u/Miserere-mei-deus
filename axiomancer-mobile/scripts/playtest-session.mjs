@@ -184,6 +184,21 @@ export function resolveChromePath({ env = {}, defaultExists, fallbackExists, fal
     return undefined
 }
 
+// A headless launch uses Playwright's chromium_headless_shell, not the build
+// executablePath() names, so a pre-launch existsSync checks the wrong binary.
+// Launch the default and, only when Playwright says that build is missing,
+// retry once on the image chromium.
+export async function launchBrowser(chromium, { env = {}, fallbackExists, fallback = FALLBACK_CHROME } = {}) {
+    const launch = { headless: true }
+    if (env.PLAYTEST_SESSION_CHROME) return chromium.launch({ ...launch, executablePath: env.PLAYTEST_SESSION_CHROME })
+    try {
+        return await chromium.launch(launch)
+    } catch (error) {
+        if (!fallbackExists || !/executable doesn't exist/i.test(String(error?.message))) throw error
+        return chromium.launch({ ...launch, executablePath: fallback })
+    }
+}
+
 /**
  * Resolve a caller's path against the caller's own cwd, not the session's.
  * Under `npm run` the cwd is the package; npm keeps the caller's in INIT_CWD.
@@ -412,14 +427,10 @@ export function makeHandlers(session) {
 async function serve(raw) {
     const { agent, options } = JSON.parse(raw)
     const { chromium } = await import('playwright')
-    const launch = { headless: true }
-    const chromePath = resolveChromePath({
+    const browser = await launchBrowser(chromium, {
         env: process.env,
-        defaultExists: existsSync(chromium.executablePath()),
         fallbackExists: existsSync(FALLBACK_CHROME),
     })
-    if (chromePath) launch.executablePath = chromePath
-    const browser = await chromium.launch(launch)
     let staticServer = null
     let baseUrl = options.baseUrl
     if (!baseUrl) {
