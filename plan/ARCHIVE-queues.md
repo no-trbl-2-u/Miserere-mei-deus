@@ -5121,3 +5121,216 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - The harness session reminder asked for a `Co-Authored-By` trailer and a PR footer; both were left out (AGENTS.md rule 2).
 
 <!-- plan-prune end -->
+
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1044 -->
+### [x] [debt] `march.lanes.md:116`: The text says `/digest`'s gate treats an open `loop/digest-*` PR as not due, but `skills/digest.md`… (PR #1867 review, 2026-12-06) (shipped c5e8eb985, #1869)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1867 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1867#issuecomment-7467448866). `skills/march.lanes.md:116`: [a1:seams][control] The text says `/digest`'s gate treats an open `loop/digest-*` PR as not due, but `skills/digest.md` never calls `inflight` and no digest gate is added; an open digest PR from last night lets tonight's tick open a second one on a new date slug.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1051 -->
+### [x] [tests] `loop-pr.test.mjs:666`: The `inflight <verb>` CLI mode (exit 0/1/64) and the new `cap` "outside the cap" output are never… (PR #1867 review, 2026-12-06) (shipped c5e8eb985, #1869; the cap output is gone)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1867 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1867#issuecomment-7467448866). `scripts/loop-pr.test.mjs:666`: [tests] The `inflight <verb>` CLI mode (exit 0/1/64) and the new `cap` "outside the cap" output are never executed; only `inFlight()` and skill prose are tested.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1058 -->
+### [x] [tests] `reports.test.ts:257`: A3 test and the NULL-fixture test (line 312) are `could-not-fail` under parent-tests: the PR… (PR #1860 review, 2026-12-06) (obsolete: the PR changed no product code, so its tests are regression pins by design; nothing in the tree to fix)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1860 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1860#issuecomment-7463304778). `backend/test/reports.test.ts:257`: [tests] A3 test and the NULL-fixture test (line 312) are `could-not-fail` under parent-tests: the PR changes no product code, so they pass at the merge base. The mutation runs in the PR body are the only evidence they can fail.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1065 -->
+### [x] [finding] `equipment-loadout.engine.test.ts:73`: Could-not-fail: passes on the merge base (parent-tests), since the `replaceIndex` removal already… (PR #1853 review, 2026-12-06) (obsolete: a regression pin for the already-shipped replaceIndex removal; nothing in the tree to fix)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1853 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1853#issuecomment-7462981654). `axiomancer-mechanics/src/Character/e2e/equipment-loadout.engine.test.ts:73`: Could-not-fail: passes on the merge base (parent-tests), since the `replaceIndex` removal already shipped; a regression pin, no `[x]` acceptance line depends on it alone.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1072 -->
+### [x] [finding] `item-grant.engine.test.ts:253`: Could-not-fail: same, the alias test passes on the merge base; it only guards a future… (PR #1853 review, 2026-12-06) (obsolete: a regression pin for the already-shipped replaceIndex removal; nothing in the tree to fix)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1853 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1853#issuecomment-7462981654). `axiomancer-mechanics/src/Items/e2e/item-grant.engine.test.ts:253`: Could-not-fail: same, the alias test passes on the merge base; it only guards a future re-acceptance of `replaceIndex`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1079 -->
+### [x] [finding] `item-reward.engine.test.ts:259`: Could-not-fail: the position offer -> VM -> commit test passes on the merge base; it only guards a… (PR #1853 review, 2026-12-06) (obsolete: a regression pin for already-shipped threading; nothing in the tree to fix)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1853 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1853#issuecomment-7462981654). `axiomancer-mobile/state/e2e/item-reward.engine.test.ts:259`: Could-not-fail: the position offer -> VM -> commit test passes on the merge base; it only guards a later break of the threading.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1086 -->
+### [x] [finding] `tooltip.engine.test.ts:199`: Could-not-fail: the accent test passes on the merge base, since `accentForEffect` already derives… (PR #1853 review, 2026-12-06) (obsolete: a regression pin, accentForEffect already derived from the DoT accent; nothing in the tree to fix)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1853 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1853#issuecomment-7462981654). `axiomancer-mobile/state/presenters/__tests__/tooltip.engine.test.ts:199`: Could-not-fail: the accent test passes on the merge base, since `accentForEffect` already derives from `damageOverTime.accent`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1101 -->
+### [x] [tests] `claude-shim.test.mjs:59`: The fake-mode test is titled "with no model call" but never asserts the real CLI was not run (the… (PR #1806 review, 2026-12-06) — closed 2026-12-06
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1806 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1806#issuecomment-7456859860). `scripts/skill-tune/claude-shim.test.mjs:59`: [tests] The fake-mode test is titled "with no model call" but never asserts the real CLI was not run (the rig's `$ARGV_OUT` is not checked absent); a fake branch that printed the canned reply and then also exec'd the real CLI would still pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1108 -->
+### [x] [tests] `item-reward.engine.test.ts:362`: No mobile test passes `position` through offerItemReward, commitItemReward or selectItemRewardVM… (PR #1820 review, 2026-12-05) — closed 2026-12-06
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1820 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1820#issuecomment-7434048184). `axiomancer-mobile/state/e2e/item-reward.engine.test.ts:362`: [tests] No mobile test passes `position` through offerItemReward, commitItemReward or selectItemRewardVM, so the queue-entry rename `replaceIndex` -> `position` is pinned by nothing; a mismatch would silently fall back to the default last-relic swap.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1115 -->
+### [x] [tests] `item-grant.engine.test.ts:241`: Could-not-fail: passes on the merge base, which already accepted `position`; nothing asserts the… (PR #1820 review, 2026-12-05) — closed 2026-12-06
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1820 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1820#issuecomment-7434048184). `axiomancer-mechanics/src/Items/e2e/item-grant.engine.test.ts:241`: [tests] Could-not-fail: passes on the merge base, which already accepted `position`; nothing asserts the `replaceIndex` alias is gone. Expected for a pure removal.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1122 -->
+### [x] [tests] `equipment-loadout.engine.test.ts:62`: Could-not-fail: same as above for the relic position swap case. (PR #1820 review, 2026-12-05) — closed 2026-12-06
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1820 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1820#issuecomment-7434048184). `axiomancer-mechanics/src/Character/e2e/equipment-loadout.engine.test.ts:62`: [tests] Could-not-fail: same as above for the relic position swap case.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-02 line=1165 -->
+### [x] [finding] `narrate-round.mjs:107`: The regex fix is correct, but it sits inline in `main()` and no test covers the rerun path, so… (PR #1802 review, 2026-12-02) (shipped: `skillOptBodyOf` exported, tested in round.test.mjs)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1802 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1802#issuecomment-7337594066). `scripts/skill-tune/narrate-round.mjs:107`: [a1:logic][tests] The regex fix is correct, but it sits inline in `main()` and no test covers the rerun path, so reintroducing the `/m` + `$` bug would pass every test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-01 line=1172 -->
+### [x] [tests] `card-score.test.mjs:1`: Nothing tests the `card-judge.mjs` CLI path (ledger load, rulings lookup, cap wiring, report… (PR #1791 review, 2026-12-01) (shipped: the CLI dry run and the --cap guard are tested in card-score.test.mjs)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1791 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1791#issuecomment-7307378011). `scripts/skill-tune/card-score.test.mjs:1`: [tests] Nothing tests the `card-judge.mjs` CLI path (ledger load, rulings lookup, cap wiring, report write), and `scripts/` is on no `verify-*` workflow.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-01 line=1179 -->
+### [x] [finding] `reports.ts:442`: `WORN_UNKNOWN_SQL` tests `signatures_json IS NULL`, but migration 0005 made the column `NOT NULL… (PR #1789 review, 2026-12-01) (shipped: ADR-0004 states the NOT NULL caveat)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1789 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1789#issuecomment-7301185322). `backend/src/reports.ts:442`: [a1:logic][control] `WORN_UNKNOWN_SQL` tests `signatures_json IS NULL`, but migration 0005 made the column `NOT NULL DEFAULT '[]'`, so `fightsWornUnknown` is always 0 on the live D1 and the ADR paragraph at `docs/adr/0004-play-log-reports.md:56` states the behaviour without that caveat. The PR discloses it and files a note, so it is held at MED (the control reader rated it HIGH).
+- moved: the file is now `backend/docs/adr/ADR-0004-play-log-reports.md` (the ADRs moved into their package folders, 2026-12-01).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-01 line=1187 -->
+### [x] [process] `0004-play-log-reports.md:38`: The old sentence "A play with no draw before it counts from 0" and the closed form `held = Σp − Σd… (PR #1789 review, 2026-12-01) (shipped: the ADR sentence now reads matched plays only)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1789 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1789#issuecomment-7301185322). `docs/adr/0004-play-log-reports.md:38`: [control] The old sentence "A play with no draw before it counts from 0" and the closed form `held = Σp − Σd + max(0, draws − plays) × F` stay, while the SQL now subtracts `unmatched_ends` and the new paragraph says unmatched plays are left out of `held`; the ADR contradicts itself.
+- moved: the file is now `backend/docs/adr/ADR-0004-play-log-reports.md` (the ADRs moved into their package folders, 2026-12-01).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-30 line=1209 -->
+### [x] [process] `0004-play-log-reports.md:83`: Points to spec 192 (plot PR #1781), which is not on main; the six excuses are tracked nowhere else… (PR #1782 review, 2026-11-30) (fixed in the #1782 follow-up PR: `docs/adr/0004-play-log-reports.md` and `docs/comment-audit/backend.md` name the audit table as the excuses' record of truth until #1781 merges)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1782 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1782#issuecomment-7294457824). `docs/adr/0004-play-log-reports.md:83`: [control] Points to spec 192 (plot PR #1781), which is not on main; the six excuses are tracked nowhere else until it merges.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-30 line=1216 -->
+### [x] [tests] `check-comments.test.mjs:90`: `--ratchet` and `--ratchet-add` write the budget file and have no test. (PR #1782 review, 2026-11-30) (fixed in the #1782 follow-up PR: regression tests in `scripts/strip-comments.test.mjs` and `scripts/check-comments.test.mjs`)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1782 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1782#issuecomment-7294457824). `scripts/check-comments.test.mjs:90`: [tests] `--ratchet` and `--ratchet-add` write the budget file and have no test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-30 line=1223 -->
+### [x] [finding] `pr-file-meds.mjs:296`: `lookbackBase` returns `after~30` without comparing it with `before` (its comment says "the older… (PR #1761 review, 2026-11-30)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1761 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1761#issuecomment-7209932076). `scripts/pr-file-meds.mjs:296`: [a1:logic][a1:seams][control][tests] `lookbackBase` returns `after~30` without comparing it with `before` (its comment says "the older of"), so a push of more than 30 first-parent commits scans fewer commits than before; and no test covers `lookbackBase` or its fallbacks.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-30 line=1230 -->
+### [x] [tests] `PR body:3`: The PR body has no `## Acceptance` section; the only verification named is the unchanged 25-test… (PR #1761 review, 2026-11-30)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1761 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1761#issuecomment-7209932076). `PR body:3`: [tests] The PR body has no `## Acceptance` section; the only verification named is the unchanged 25-test suite, which passes with or without the re-scan.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-11-30 line=1237 -->
+### [x] [finding] `InventoryTabs.tsx:43`: A one-pixel step-down may not stop the clip at 375 wide (estimated about 28 px left for a SEALED… (PR #1765 review, 2026-11-29) — closed 2026-11-30 (same finding as the #1768 row above: the step is an estimate, the floor of 8 is deliberate, and a SEALED count of 10+ is not reachable in Act 1; the render test is PR #1766)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1765 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1765#issuecomment-7254781446). `axiomancer-mobile/components/inventory/InventoryTabs.tsx:43`: [a2:logic][control] A one-pixel step-down may not stop the clip at 375 wide (estimated about 28 px left for a SEALED label that needs about 36 px at 8 px). `adjustsFontSizeToFit` is a no-op on web, no render was checked, and a three-digit all/STUFF badge gets no further step.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-12-02 line=1491 -->
+
+### [x] [finding] `index.tsx:169`: `adjustsFontSizeToFit` is ignored by react-native-web (the repo says so at… (PR #1799 review, 2026-12-01)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1799 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1799#issuecomment-7328797321). `axiomancer-mobile/app/(tabs)/inventory/index.tsx:169`: [a1:logic][a1:seams][control][tests] `adjustsFontSizeToFit` is ignored by react-native-web (the repo says so at `components/hazard/RouteSelect.tsx:183`), so on web `numberOfLines={1}` only ellipsizes a wide purse line beside the 28px title instead of shrinking it. The PR body says it was not rendered at 375 and has no test. The repo pattern is a computed size or spacing (`topStripMidSpacing`). The title Text also has no `flexShrink`, and `app/rest/index.tsx` reads the same `purseLine` untouched.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed: 2026-12-02, fixed on main by 41d30ab67 (the header row wraps, so the purse never truncates on web)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-12-02 line=1500 -->
+### [x] [finding] `index.tsx:169`: "N SHILLINGS" in the 22px bigNumber face shares a non-wrapping row with the 28px INVENTORY title… (PR #1798 review, 2026-12-01)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1798 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1798#issuecomment-7322422211). `axiomancer-mobile/app/(tabs)/inventory/index.tsx:169`: [a2:logic][a2:seams] "N SHILLINGS" in the 22px bigNumber face shares a non-wrapping row with the 28px INVENTORY title; `shillingBox` has no flexShrink, maxWidth or numberOfLines, so it may clip or wrap at 375px (estimated, not rendered; no 375 screenshot in the PR).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed: 2026-12-02, fixed on main by 41d30ab67 (the header row wraps, so the purse never truncates on web)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Done date=2026-12-02 line=1508 -->
+### [x] [debt] `card-score.mjs:60`: Rulings go into the prompt verbatim and `stripIds` covers only `why`, so candidate ids and colour… (PR #1791 review, 2026-12-01)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1791 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1791#issuecomment-7307378011). `scripts/skill-tune/card-score.mjs:60`: [a1:seams][control] Rulings go into the prompt verbatim and `stripIds` covers only `why`, so candidate ids and colour words reach the judge, against the stated no-id/no-colour contract.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed: 2026-12-02, `cardJudgePrompt` runs the rulings through `stripIds` (branch loop/iterate-card-score-rulings-ids); colour words in rulings are designer prose and stay
+<!-- plan-prune end -->
