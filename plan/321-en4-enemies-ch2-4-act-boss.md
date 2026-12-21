@@ -2,7 +2,7 @@
 
 > The Charcoal Wood, the Beacon Crags and the Lantern Deep each get a roster of their own, each region's door fight becomes its own lord, and the Creditor fights as the Act Boss: a fight about what you borrow.
 
-This is the stand-in record of the 134.5 (B2) sitting. T was asleep; the lead session summoned a stand-in to make T's calls (2026-12-21). Every call below is `Stand-in for T`, not T's word, until T merges this spec. 134.5 stays open: T closes it by merging, or reruns the sitting.
+This is the stand-in record of the 134.5 (B2) sitting. T was asleep; the lead session summoned a stand-in to make T's calls (2026-12-21). Calls marked `Confirmed by T (2026-12-21)` are T's word; every other call below is `Stand-in for T` and is accepted at merge (default). 134.5 stays open: T closes it by merging, or reruns the sitting.
 
 ## Why
 
@@ -15,7 +15,7 @@ This is the stand-in record of the 134.5 (B2) sitting. T was asleep; the lead se
 - **Measured truth:** `docs/reports/measured/latest.md` at 6fbd61d (2026-12-21). Every Chapter 2 to 4 fight is won 100% by every deck. The door fights are pinned at levels 2 to 4 while a full clear brings the player to 19 to 22 (cw-17 L19 v L2, bc-15 L20 v L3, ld-16 L22 v L4). Plain Blood Price beats the Saint Beneath 92% (p10 0.11), so nothing in Act 1 is a boss check today.
 - **Truth sources:** `axio-query` was stale this run (its catalog export failed); the engine facts here come from grep of `Enemy/enemy.library.ts`, `Enemy/types.ts` (`EnemyMoveRider`), `Enemy/enemy-phases.ts` and `World/MapEvents/content.ts`. Prior art from `kb-query`:
   - `kb:aeons-end/rules/setup (src-003)`: the Nemesis deck is built in three tiers, stacked so the fight escalates in order. Our boss stages do the same job with HP lines.
-  - `kb:bloodborne-the-card-game/rules/scoring-endgame (src-002)`: the Final Boss's ability "has applied for the entire game" before you meet it. The Act Boss's DEBT is taught by a Deep normal before the door, and the shillings you carry set its opening count.
+  - `kb:bloodborne-the-card-game/rules/scoring-endgame (src-002)`: the Final Boss's ability "has applied for the entire game" before you meet it. The Act Boss's DEBT is taught by a Deep normal before the door. The Creditor opens at DEBT 0 (T, 2026-12-21).
 - **Decisions:** D45, D57, D58, D64, D88, D97, D99, D106, D115, D116, D?act1-keeper-takes-lamp, D?art-licensed.
 
 ## The sitting (stand-in record, 2026-12-21)
@@ -24,11 +24,11 @@ This is the stand-in record of the 134.5 (B2) sitting. T was asleep; the lead se
 
 1. Stand-in for T (2026-12-21): **every Chapter 2 to 4 foe uses Chapter 1's model unchanged** (D116 phases, kinds, the words). No new enemy keyword. Each new foe-only count (DEBT, SIGNAL, NAMES, the buried cards) is fight state on the pane, as the Tithe-Collector's LEDGER is. — why: one model the player already reads; T likes fewer, deeper mechanisms.
 2. Stand-in for T (2026-12-21): **the seven benched foes come home.** T benched them from Chapter 1 only ("they're just not in chapter 1", 2026-11-06). Each goes to the later node its name already fits: the Gallows Crow to the Wood's gibbet, the Toll-Keeper to the Crags' toll gate, the Crane-Hook to the quarry. They keep their moves and art; their lore is re-pointed. — why: seven finished foes with portraits sit unused, and several already name a node in Chapters 2 to 4.
-3. Stand-in for T (2026-12-21): **each lord is his own foe.** The Collier, the Beaconward and the Creditor replace the Death Beholder at `cw-17`, `bc-15` and `ld-16`. The Death Beholder stays in the library, placed nowhere, like the other benched foes. — why: three lords with three stories should not share one fight; the beat sheets already name each one at his door.
-4. Stand-in for T (2026-12-21): **the Act Boss is the Creditor, fought at `ld-16`.** He is both the Deep's region boss and the Act Boss; there is no second Deep boss. In code he is `difficulty: 'boss'` with a new `actBoss: true`; the `difficulty` enum does not change (`simple` stays for the dev dummy, `unique` stays unused). — why: the overview names him the Act 1 boss at that node, and one fight that ends the act reads cleaner than two.
+3. Confirmed by T (2026-12-21): **each lord is his own foe.** The Collier, the Beaconward and the Creditor replace the Death Beholder at `cw-17`, `bc-15` and `ld-16`. The Death Beholder stays in the library, placed nowhere, like the other benched foes. — why: three lords with three stories should not share one fight; the beat sheets already name each one at his door.
+4. Confirmed by T (2026-12-21): **the Act Boss is the Creditor, fought at `ld-16`.** He is both the Deep's region boss and the Act Boss; there is no second Deep boss. In code he is `difficulty: 'boss'` with a new `actBoss: true`; the `difficulty` enum does not change (`simple` stays for the dev dummy, `unique` stays unused). — why: the overview names him the Act 1 boss at that node, and one fight that ends the act reads cleaner than two.
 5. Stand-in for T (2026-12-21): **the three lords form one arc of what you owe.** The Collier prices your timing (hit him when he looks). The Beaconward prices the fire you carry (every die you pay is fire on his stair). The Creditor prices what you borrow (his Pledges). — why: each lord answers his map's question, and each fight teaches a different counter to the same idea.
-6. Stand-in for T (2026-12-21): **the Creditor lends.** His STATUS move puts a Pledge in your hand. A Pledge is a foe-placed card, outside the player library, like the Barnacle. FREE: GUARD 6 and DEAL 6, and his DEBT goes up 1. PAID (any die): his DEBT goes down 1. His DANGERs call the DEBT in. — why: the game's premise (what you owe is a mechanical input) made into one legible choice; both lines are ones a player would choose.
-7. Stand-in for T (2026-12-21): **the shillings you carry set his opening DEBT:** 1 per 50 shillings, at most 3. — why: a consequence that travels (spend before the Deep, at the forge village, or walk in owing). [T to confirm #1]
+6. Confirmed by T (2026-12-21): **the Creditor lends.** His STATUS move puts a Pledge in your hand. A Pledge is a foe-placed card, outside the player library, like the Barnacle. FREE: GUARD 6 and DEAL 6, and his DEBT goes up 1. PAID (any die): his DEBT goes down 1. His DANGERs call the DEBT in. — why: the game's premise (what you owe is a mechanical input) made into one legible choice; both lines are ones a player would choose.
+7. Confirmed by T (2026-12-21): **the Creditor always opens at DEBT 0.** T: "0 for now". No state travels into the fight; the shillings you carry change nothing about it. A shillings link may come back later (Follow-ups).
 8. Stand-in for T (2026-12-21): **one new elite per chapter, drawn per run against the Green Jelly** at the chapter's elite node, as the sea cave draws its three. The Green Jelly stays because the story threads it through all three maps (the root graveyard, the chapel font, the harbour man in the aqueduct). — why: keeps 316's story beats and still gives each chapter an elite of its own.
 9. Stand-in for T (2026-12-21): **levels are starting points for T's tuning session**, as Chapter 1's were: a band per chapter (table below), then 321.10's table. The lords sit at the level a full clear brings to their door (the Saint Beneath's parity, L8 v L8). — why: today's levels 2 to 4 against a level 19 to 22 player make every later fight a formality.
 10. Stand-in for T (2026-12-21): **the Act Boss's level is set by 127.8's band**, the only win-rate target T has written for Act 1: Blood Price half-upgraded above 50%, plain at or below 25%. If no level gives that band, 321.10 records the nearest and files a CRITIQUE row; it never touches cards (D37, D88). — why: 127.8 is T's own measure and waits on this boss.
@@ -139,7 +139,7 @@ An unplayed Pledge stays in your hand and holds the slot. It can be scrapped. It
 ```mermaid
 stateDiagram-v2
   direction LR
-  [*] --> Lending: fight starts, DEBT = shillings / 50, at most 3
+  [*] --> Lending: fight starts, DEBT = 0
   Lending: Phase 1 · THE BOOKS ARE OPEN
   Lending: Advance (S) · Audit (A) · The Books (D)
   Reading: Phase 2 · HE READS YOU LIKE AN ACCOUNT
@@ -184,7 +184,7 @@ Why this is a boss check for 127.8: a plain deck has few big plays, so it borrow
 
 ## Acceptance
 
-- **A1** A foe with `actBoss: true` fights as a boss (4 phases, no mercy check), DEBT is fight state on the pane, and the Pledge card's FREE line raises it by 1 and its PAID line lowers it by 1 (not below 0). The opening DEBT is 1 per 50 shillings carried, at most 3. `ld-18` refuses to play before the Act Boss is beaten. Engine and mobile tests.
+- **A1** A foe with `actBoss: true` fights as a boss (4 phases, no mercy check), DEBT is fight state on the pane, and the Pledge card's FREE line raises it by 1 and its PAID line lowers it by 1 (not below 0). The opening DEBT is always 0; no carried state sets it. `ld-18` refuses to play before the Act Boss is beaten. Engine and mobile tests.
 - **A2** The seven benched foes are bound at the nodes in the roster tables (the Toll-Keeper staged as a normal with two phases), their lore re-pointed as DRAFTs, and the Breakwater still binds none of them. The Death Beholder is in the library and placed nowhere.
 - **A3** The Night-Seller and the Root-Wife play exactly their table's moves; `cw-12` draws the Root-Wife or the Green Jelly per run; an e2e fights each Wood node.
 - **A4** The Collier fights at `cw-17` with his four phases, entries and DANGERs as tabled.
@@ -197,16 +197,21 @@ Why this is a boss check for 127.8: a plain deck has few big plays, so it borrow
 
 ## Open questions
 
-- [T to confirm #1] The shillings set the Creditor's opening DEBT (1 per 50, at most 3). Or: he opens at DEBT 0 and the fight stands alone.
-- [T to confirm #2] The Creditor is both the Deep's region boss and the Act Boss. Or: a separate Deep region boss at `ld-13`, and the Act Boss at `ld-16`.
-- [T to confirm #3] The three lords replace the Death Beholder. Or: the Death Beholder stays as one door creature with three names. Spec 318's `people.md` answers "the Death Beholder, one creature or three"; if it says one, this call yields to it and 321.4, 321.6 and 321.8 keep its portrait.
+- Confirmed by T (2026-12-21): the Creditor opens at DEBT 0; the shillings do not set it. T: "0 for now".
+- Confirmed by T (2026-12-21): the Creditor is both the Deep's region boss and the Act Boss, one fight at `ld-16`.
+- Confirmed by T (2026-12-21): the three lords are three separate foes; the Death Beholder is benched. (Spec 318's `people.md` does not override this.)
+- Confirmed by T (2026-12-21): the Creditor lends, with the Pledge and DEBT as tabled.
+
+## Follow-ups
+
+- A link from the shillings you carry to the Creditor's opening DEBT may come back later (T: "0 for now"). Not built, not planned.
 
 ## Chunks
 
 Measure: 10 open · 0 closed · next A11
 
 - [ ] **321.1** The Act Boss tier, DEBT and the Pledge · L · closes A1 · needs — · alias: EN4a
-  - Scope: `Enemy/types.ts` (`actBoss`), the Pledge card beside the Barnacle, DEBT fight state and its riders (advance, audit per DEBT, the books, compound, call the note, every lamp's debt), the shillings opening, the `ld-18` guard, the mobile pane and card. A fixture foe carries it; no live foe moves.
+  - Scope: `Enemy/types.ts` (`actBoss`), the Pledge card beside the Barnacle, DEBT fight state and its riders (advance, audit per DEBT, the books, compound, call the note, every lamp's debt), the fixed opening of 0, the `ld-18` guard, the mobile pane and card. A fixture foe carries it; no live foe moves.
   - Measure: a new `act-boss.engine.test.ts` drives FREE, PAID and unplayed Pledges and each DEBT rider; a mobile pane test.
 - [ ] **321.2** The seven benched foes come home · M · closes A2 · needs — · alias: EN4b
   - Scope: the CW, BC and LD node tables; the Toll-Keeper's two-phase normal staging; lore re-pointed through narrate as DRAFTs.

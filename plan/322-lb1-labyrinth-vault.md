@@ -2,7 +2,7 @@
 
 > The parked labyrinth (The Aporia) is re-themed as the Creditor's vault behind the Lantern Deep's sealed door: no fallacies, no Sophist, and its debt becomes the DEBT the Act Boss taught, carried into the vault's last fight. Direction now; built when T opens Act 2.
 
-This is the stand-in record of the 134.9 (B9) sitting. T was asleep; the lead session summoned a stand-in to make T's calls (2026-12-21). Every call is `Stand-in for T`, not T's word, until T merges this spec. 134.9 stays open.
+This is the stand-in record of the 134.9 (B9) sitting. T was asleep; the lead session summoned a stand-in to make T's calls (2026-12-21). **Confirmed by T (2026-12-21): the re-theme is NOT adopted now.** T: "For now, nothing. For now, access is granted from the menu". This spec is a held, unbuilt proposal: the labyrinth stays exactly as it is, and no chunk of it is ready. Today the labyrinth is reached from the dev menu (`/dev`, "DEBUG · THE APORIA", `actions.enterLabyrinth` for acts I, II and III; `<LabyrinthGate>` opens `/labyrinth`); its Lantern Deep vault door (`ld-15`) stays sealed (D54), so no chunk for menu access is needed. The calls below are the stand-in's direction, kept for when T opens Act 2; none is T's word. 134.9 stays open.
 
 ## Why
 
@@ -57,6 +57,7 @@ flowchart TD
 
 ## Design
 
+- **Held as a whole (T, 2026-12-21).** Nothing here is built now.
 - **322.1 is T's.** T reads this direction when Act 2's story is ready and releases it, changes it, or closes this spec. Until then 322.1 is Held and no chunk below can start.
 - **Save compatibility.** `borrowedPremiseStacks` and its fields are removed only with a migration in `Game/game.migrate.ts` that turns any saved debt points into the new DEBT field, with a test (`plan/revamp/README.md` §5 rule 4).
 - **Words.** Room names, room prose and the Keeper's vault lines are drafts through the narrate skill, checked against the overview and spec 318's canon.
@@ -72,15 +73,15 @@ flowchart TD
 
 ## Open questions
 
-- [T to confirm #1] The labyrinth becomes the Creditor's vault (Act 2's first place). Or: it is retired, and Act 2 starts somewhere new.
-- [T to confirm #2] The debt becomes DEBT for the vault's last fight. Or: the debt economy goes and the maze has no cost for hints.
+- Confirmed by T (2026-12-21): not now. T: "For now, nothing. For now, access is granted from the menu". The labyrinth does not become the Creditor's vault yet; whether it ever does is T's call when Act 2 opens.
+- Not adopted now (follows the answer above): the debt economy stays as it is, and the debt does not become DEBT. It returns with the vault direction, if T opens it.
 
 ## Chunks
 
 Measure: 5 open · 0 closed · next A6
 
 - [ ] **322.1** T releases the vault direction for Act 2 (owner-led) · S · closes A1 · needs — · alias: LB1a
-  - Held: T's hold of 2026-12-09 stands until T opens Act 2.
+  - Held: T's hold of 2026-12-09 stands until T opens Act 2; on 2026-12-21 T said "For now, nothing".
 - [ ] **322.2** The vault's words: the Sophist and the fallacies out, the Keeper and the room names in · M · closes A2 · needs 322.1 · alias: LB1b
 - [ ] **322.3** The debt becomes DEBT, with its migration · M · closes A3 · needs 322.1, 321.1 · alias: LB1c
 - [ ] **322.4** The vault draws the Deep's roster · S · closes A4 · needs 322.1, 321.2 · alias: LB1d
