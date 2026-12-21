@@ -1306,7 +1306,7 @@ export const TollKeeper = createEnemy({
         id: 'journal-toll-keeper',
         title: 'The Toll-Keeper',
         body:
-            'He was the youngest of the men who kept the booth at the gate on the stair in the hungry years. Families came up the stair from the valley with their bedding on their backs, and the men asked a toll in coin. Few had any. The coin went into the older men\'s purses, and he was given the cooking pots of those who could not pay, and cut a mark on the booth wall for each house turned back. The men laid wagers on how far down the road each house would get before it sat down. When no more came up the others went down with what they had taken. He stayed, for he had never been paid. The snow sbooth the door on him that winter. The marks come to four hundred and eleven.',
+            'He was the youngest of the men who kept the booth at the gate on the stair in the hungry years. Families came up the stair from the valley with their bedding on their backs, and the men asked a toll in coin. Few had any. The coin went into the older men\'s purses, and he was given the cooking pots of those who could not pay, and cut a mark on the booth wall for each house turned back. The men laid wagers on how far down the road each house would get before it sat down. When no more came up the others went down with what they had taken. He stayed, for he had never been paid. The snow shut the door on him that winter. The marks come to four hundred and eleven.',
     },
     mercyEntry: {
         id: 'mercy-toll-keeper',
