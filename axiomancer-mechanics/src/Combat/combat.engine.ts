@@ -90,13 +90,13 @@ import {
 } from './combat.enemy-words.resolve';
 import {
     applyRiderAfterMove, planRiderTurn, playLimitBlock, riderAfterPlay, riderBeforeMove, riderGuardShare,
-    riderAfterSpend, riderStealPerHit, riderTurnEnd,
+    riderAfterSpend, riderStealPerHit, riderTurnEnd, pledgeDebtAfterPlay,
 } from './combat.enemy-riders';
 import {
     causewayFightStart, causewayFoeTurnEnd, settleToll, tollOwed, tollOwedBlock,
 } from './combat.enemy-riders';
 export { playLimitBlock };
-import { BARNACLE_ID } from '../Cards/library/enemy-curses.cards';
+import { BARNACLE_ID, PLEDGE_ID } from '../Cards/library/enemy-curses.cards';
 import type {
     CombatCard, CombatDieColor, CombatEncounterState, CombatEvent, CardPlay,
     CombatManaDie, CombatPhaseResult, CombatTransition, LandedEffect,
@@ -546,7 +546,10 @@ export function playCombatCard(
     if (held && !useBottom && (state.enemyWords?.tangle ?? 0) > 0) {
         return refuse(TANGLE_FREE_REFUSAL);
     }
-    const played = playCombatCardCore(state, cardRef, useBottom, dieId, rng, x);
+    const core = playCombatCardCore(state, cardRef, useBottom, dieId, rng, x);
+    // A Pledge moves the Act Boss's DEBT: FREE lends (+1), PAID repays (-1).
+    const debtState = pledgeDebtAfterPlay(core.state, core.events);
+    const played = debtState === core.state ? core : { ...core, state: debtState };
     const words = enemyWordsAfterPlay(state, played.state, played.events, useBottom, dieId);
     // A rider that lengthens the next status you put on the foe.
     const lid = riderAfterPlay(state, words.state);
@@ -1076,7 +1079,11 @@ function playBottomAction(
 
     // 3. Execute the card (the shared effect machinery) against a shim.
     const before = intensityMap(state.enemy.effects);
-    const res = executeCard(cardShim(state), sourceCard.id, lookupCard);
+    // A foe-placed card (the Pledge) is in no player's deck and its PAID line
+    // prints no effect: the die is spent and the foe's own hook reads the play.
+    const res = sourceCard.id === PLEDGE_ID
+        ? { state: cardShim(state), events: [] }
+        : executeCard(cardShim(state), sourceCard.id, lookupCard);
 
     let player = res.state.player as Character;
     // VULNERABLE — the foe's incoming-damage multiplier, read from state.enemy

@@ -45,6 +45,8 @@ import {
     LOW_TIDE, LOW_TIDE_VULNERABLE_PCT, TIDE_MAX,
     type ProgramShortfall,
 } from '@mechanics';
+// The Act Boss: the DEBT chip.
+import { carriesDebt, debtOf } from '@mechanics';
 // The card-text projection. The detail panel's printed clauses are DERIVED in
 // mechanics from the effect data; this presenter only formats them (keyword
 // casing, separators, de-abbreviation). It never decides what is in the list.
@@ -2120,7 +2122,7 @@ export function enemyWordChips(state: CombatEncounterState, side: 'enemy' | 'pla
  */
 export function foeCounterChips(state: CombatEncounterState, side: 'enemy' | 'player'): CombatEffectChipVM[] {
     const r = state.enemyRiders;
-    if (!r) return causewayCounterChips(state, side);
+    if (!r) return [...causewayCounterChips(state, side), ...debtCounterChips(state, side)];
     const chip = (id: string, label: string, intensity: number, glyph: string, color: string, gloss: string, caption?: string): CombatEffectChipVM => ({
         effectId: `enemy-counter-${id}`, intensity, duration: 0,
         glyph: { glyph, color, kind: 'control', label },
@@ -2150,8 +2152,27 @@ export function foeCounterChips(state: CombatEncounterState, side: 'enemy' | 'pl
         const left = Math.max(0, r.curfew! - (r.played ?? 0));
         out.push(chip('curfew', 'Curfew', left, '☾', GLYPH_COLORS.statdown, ENEMY_COUNTER_GLOSS.curfew, `${left} of ${r.curfew} plays left`));
     }
-    return [...out, ...causewayCounterChips(state, side)];
+    return [...out, ...causewayCounterChips(state, side), ...debtCounterChips(state, side)];
 }
+
+/**
+ * The Act Boss's DEBT on its side, from the first turn, 0 included: what you
+ * have borrowed on its Pledges, less what you repaid. A live number, like
+ * GUARD; never on the telegraph.
+ */
+function debtCounterChips(state: CombatEncounterState, side: 'enemy' | 'player'): CombatEffectChipVM[] {
+    if (side !== 'enemy' || !carriesDebt(state.enemy)) return [];
+    const debt = debtOf(state);
+    return [{
+        effectId: 'enemy-counter-debt', intensity: debt, duration: 0,
+        glyph: { glyph: '₤', color: GLYPH_COLORS.statdown, kind: 'control', label: 'Debt' },
+        gloss: DEBT_GLOSS,
+        caption: debt === 0 ? 'nothing borrowed' : 'its moves grow with it',
+    }];
+}
+
+/** What the DEBT chip says when tapped (state of the fight, not a keyword). */
+const DEBT_GLOSS = 'What you owe the foe. Play a Pledge free and it lends: DEBT rises 1. Spend any die on a Pledge to repay: DEBT falls 1. Its moves grow with DEBT, and its DANGERs call it in.';
 
 // ── The keep causeway (phase EN1l): TOLL, the distrained cards, TIDE ─────────
 

@@ -173,6 +173,13 @@ export interface Enemy {
      * either tier. Absent = the foe's own `difficulty`.
      */
     authoredDifficulty?: EnemyDifficulty;
+    /**
+     * The Act Boss: the one fight that ends the act. Set only beside
+     * `difficulty: 'boss'`, so it fights as a boss (four phases, never a
+     * mercy check). The node that stages it holds its onward road until it is
+     * beaten (`holdRoadsUntilSettled`), so nothing past it plays first.
+     */
+    actBoss?: true;
 }
 
 /** The telegraph kind of an enemy move: what the board says it will do. */
@@ -314,6 +321,13 @@ export interface EnemyMove {
  *   tide-ward                WARD `ward` per TIDE.
  *   tide-surge               TIDE jumps to `to`, then one hit of `damage` per TIDE.
  *   tide-ebb                 TIDE drops to `to`, then the foe takes VULNERABLE `pct`% for `turns`.
+ *   pledge-advance           `pledges` Pledge cards join your hand (FREE: DEBT +1; PAID, any die: DEBT -1).
+ *   debt-hit                 +`damage` on the hit per DEBT.
+ *   debt-ward                +`ward` WARD per DEBT on the move's WARD.
+ *   debt-compound            DEBT rises `per` for each Pledge in your hand.
+ *   debt-call                one hit of `damage` per DEBT, then DEBT halves (round down).
+ *   debt-every-lamp          +`damage` on the hit per DEBT; at DEBT 0 there is no hit and the foe
+ *                            takes VULNERABLE `pct`% for `turns` instead.
  */
 export type EnemyMoveRider =
     | { kind: 'unplayed-card-bonus'; damage: number }
@@ -377,7 +391,14 @@ export type EnemyMoveRider =
     | { kind: 'tide-wash'; damage: number; twiceAt?: number; rise?: number }
     | { kind: 'tide-ward'; ward: number }
     | { kind: 'tide-surge'; damage: number; to: number }
-    | { kind: 'tide-ebb'; to: number; pct: number; turns: number };
+    | { kind: 'tide-ebb'; to: number; pct: number; turns: number }
+    // The Act Boss's DEBT and the Pledge (`Combat/combat.enemy-riders.ts`, "DEBT").
+    | { kind: 'pledge-advance'; pledges: number }
+    | { kind: 'debt-hit'; damage: number }
+    | { kind: 'debt-ward'; ward: number }
+    | { kind: 'debt-compound'; per: number }
+    | { kind: 'debt-call'; damage: number }
+    | { kind: 'debt-every-lamp'; damage: number; pct: number; turns: number };
 
 /** A rider's kind, e.g. `half-guard`. */
 export type EnemyMoveRiderKind = EnemyMoveRider['kind'];

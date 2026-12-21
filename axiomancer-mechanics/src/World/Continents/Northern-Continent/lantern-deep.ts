@@ -23,7 +23,10 @@
  *   c6  the deep stair                                        (the door, terminal)
  *
  * The door fight holds a column of its own and is the deep stair's only way
- * in, so no route reaches the exit past the Death Beholder.
+ * in, so no route reaches the exit past it. The ruined city is the Act
+ * Boss's node: it holds its road to the deep stair until its fight is won
+ * (`holdRoadsUntilSettled`), so the deep stair never plays before the Act
+ * Boss is beaten.
  *
  * Lanes run west to east in every band, so every lateral rib joins two
  * landmarks that are neighbours on the plate. The vault door is the
@@ -69,6 +72,8 @@ const lanternDeep: MapDefinition = {
         // ── c6 — the deep stair. Terminal column: the door. ────────────
         { id: 'ld-18', location: [6, 0],  connectedNodes: [] },
     ],
+    // The Act Boss's door: the deep stair stays shut until the ruined city is won.
+    holdRoadsUntilSettled: ['ld-16'],
     npcs: [],
     enemies: [],
     uniqueEvents: [],

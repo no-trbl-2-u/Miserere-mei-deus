@@ -58,6 +58,8 @@ export interface CreateEnemyOptions {
     stages?: EnemyStage[];
     /** HP phases (see `Enemy.phases`). A foe with phases gets no default stages. */
     phases?: EnemyPhase[];
+    /** The Act Boss tier (see `Enemy.actBoss`); set only beside `difficulty: 'boss'`. */
+    actBoss?: true;
 }
 
 /**
@@ -211,7 +213,7 @@ export function createEnemy(options: CreateEnemyOptions): Enemy {
         finalBlowLines, mercyLines, causeLines,
         journalEntry, mercyEntry, addedIn, tags,
         portraitAsset,
-        vitae, keywords, stages, phases,
+        vitae, keywords, stages, phases, actBoss,
     } = options;
     const phased = (phases?.length ?? 0) > 0;
 
@@ -243,6 +245,7 @@ export function createEnemy(options: CreateEnemyOptions): Enemy {
         // A foe with HP phases changes shape at its phase lines, not stages.
         stages: stages ?? (phased ? [] : defaultEnemyStages(difficulty, maxHealth)),
         ...(phased ? { phases } : {}),
+        ...(actBoss ? { actBoss } : {}),
     };
 }
 
