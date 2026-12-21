@@ -15,7 +15,7 @@
 > Pass narrative through the eleventh pass (2026-09-24) and resolved rows
 > moved verbatim to `archive-pre-revamp:plan/archive/AUDIT_2026.md` (TRIM THE FAT T4, 2026-09-25).
 
-### [user-issue #2081] [HIGH] pr-resolve red 3 runs: settle of 14 pending files fails plan-check (Held lane names closed chunk 177.3)
+### [x] [user-issue #2081] [HIGH] pr-resolve red 3 runs: settle of 14 pending files fails plan-check (Held lane names closed chunk 177.3)
 - category: external-issue
 - impact: 8
 - ease: 5
@@ -50,6 +50,20 @@
 - next: `/iterate`: the recorder stamps one `hand-drawn` at ms 0
 
 ## Pending
+
+### [ ] [tests] `cutscene-view.CU1a.engine.test.ts:17`: The 10 new scene ids live in three hand-typed lists (AUTHORED here, SCENES in cutscenes.test.ts… (PR #2094 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2094 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2094#issuecomment-7923147398). `axiomancer-mobile/state/e2e/cutscene-view.CU1a.engine.test.ts:17`: [tests] The 10 new scene ids live in three hand-typed lists (AUTHORED here, SCENES in cutscenes.test.ts, PICTURES in narrator-verdicts.test.mjs). No test checks that every `scene:` id in content.ts is a key of CUTSCENE_SCENES, and the mechanics test still pins only the original four. An id in content.ts and PICTURES but missing from the registry would show the fallback picture and pass every test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `item-sprites.test.ts:1`: The two relic sprites moved from the ring placeholder to new PNGs and their labels changed, but no… (PR #2094 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2094 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2094#issuecomment-7923147398). `axiomancer-mobile/components/icons/__tests__/item-sprites.test.ts:1`: [tests] The two relic sprites moved from the ring placeholder to new PNGs and their labels changed, but no test changed. The existing tests check only that a sprite and a label exist, so they pass with the old relic-disarming-plea.png still wired in.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [ ] [finding] `act1-playtest.ts:60`: The fight key, foe and level name only the first foe of an elite node (`bw-c1`, `bw-l4`, `bw-w5`… (PR #2101 review, 2026-12-21)
 - category: finding

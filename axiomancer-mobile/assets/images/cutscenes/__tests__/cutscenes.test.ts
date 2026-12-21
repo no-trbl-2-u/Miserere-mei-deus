@@ -1,5 +1,5 @@
 /**
- * The cutscenes asset module bundles its narrator and five scene pictures with
+ * The cutscenes asset module bundles its narrator and fifteen scene pictures with
  * provenance. Hermetic: reads only the registry, the bundled files and the
  * provenance record.
  */
@@ -7,7 +7,7 @@ import fs from 'fs';
 import path from 'path';
 
 const DIR = path.resolve(__dirname, '..');
-const SCENES = ['windmill-headland', 'clifftop-chapel', 'old-watchtower', 'high-pass', 'charcoal-wood-arrival'];
+const SCENES = ['windmill-headland', 'clifftop-chapel', 'old-watchtower', 'high-pass', 'charcoal-wood-arrival', 'gallows-crossroads', 'harbour-quay', 'wreck-reef', 'sea-cave', 'harbour-town', 'lighthouse', 'keep-gate', 'sea-keep', 'river-bridge', 'walled-manor'];
 
 const covered = (): string => {
     const record = JSON.parse(fs.readFileSync(path.join(DIR, 'provenance.json'), 'utf-8'));

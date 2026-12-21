@@ -151,3 +151,8 @@
 The version bump and agreement test landed in 2a38721fb; tag `v1.9.8`, the
 GitHub release and the six closed issues (#337, #338, #339, #340, #147,
 #468) were done by hand before this tick. This close only records it.
+
+- Stand-in for T (2026-12-21) proposes this close; it is not T's word until T merges the PR. The command exists and runs (sheet and report dry-run in the PR); what is missing is only T's first played session, which needs no further build.
+- Stand-in for T (2026-12-21): the survivors are, per Act 1 foe, the ledger fight where the measured new-run deck (grey, even, grey pair worn) gets closest to death, plus every door: 14 fights today. Why: one fight per foe at its sharpest, and the doors are the fights that should bite.
+- Stand-in for T (2026-12-21): the matrix measures what R12a measures, lowest VITAE included; the command reads it and changes nothing in it. Why: R12a already records lowest VITAE per fight, and the brief keeps the matrix CLI.
+- Stand-in for T (2026-12-21): verdicts land only in `axiomancer-mechanics/docs/reports/combat-playtest/`, no AUDIT row. Why: report-only, and T routes any fix through `/plot`.

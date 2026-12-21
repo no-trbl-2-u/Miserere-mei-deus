@@ -19,14 +19,31 @@ const read = (rel) => readFileSync(join(ROOT, rel), 'utf8')
 
 const LEDGER = 'plan/ballots/narrator-chapter1.md'
 const CONTENT = 'axiomancer-mechanics/src/World/MapEvents/content.ts'
-const MAP = 'axiomancer-mechanics/src/World/Continents/Coastal-Village/breakwater-chapter.ts'
 
-/** The four scenes that have a picture of their own, in tie-break order. */
+/** Each approved Chapter 1 scene has an explicitly commissioned scene plate. */
 const PICTURES = [
   ['bw-w1', 'windmill-headland'],
+  ['bw-w2', 'gallows-crossroads'],
+  ['bw-h1', 'harbour-quay'],
+  ['bw-h3', 'harbour-quay'],
+  ['bw-h4', 'wreck-reef'],
+  ['bw-h5', 'harbour-quay'],
+  ['bw-c0', 'sea-cave'],
+  ['bw-c2', 'sea-cave'],
+  ['bw-t2', 'river-bridge'],
+  ['bw-t4', 'harbour-town'],
+  ['bw-t6', 'harbour-town'],
   ['bw-l2', 'clifftop-chapel'],
+  ['bw-l3', 'lighthouse'],
+  ['bw-l5', 'lighthouse'],
+  ['bw-w5', 'keep-gate'],
+  ['bw-k1', 'keep-gate'],
+  ['bw-k2', 'sea-keep'],
   ['bw-d5', 'old-watchtower'],
+  ['bw-b1', 'river-bridge'],
   ['bw-p3', 'high-pass'],
+  ['bw-m5', 'walled-manor'],
+  ['bw-b2', 'river-bridge'],
 ]
 
 /** The ledger's scenes: id, node, and the panels with their list markers cut off. */
@@ -91,42 +108,6 @@ export function gameScenes() {
     })
 }
 
-/** The Breakwater's roads, both ways, plus the sea cave passage. */
-export function breakwaterGraph() {
-  const src = read(MAP)
-  const adj = new Map()
-  const link = (a, b) => {
-    if (!adj.has(a)) adj.set(a, new Set())
-    if (!adj.has(b)) adj.set(b, new Set())
-    adj.get(a).add(b)
-    adj.get(b).add(a)
-  }
-  for (const m of src.matchAll(/\{ id: '(bw-[a-z0-9]+)', location: \[[^\]]*\],\s*connectedNodes: \[([^\]]*)\] \}/g)) {
-    link(m[1], m[1])
-    for (const t of m[2].matchAll(/'(bw-[a-z0-9]+)'/g)) link(m[1], t[1])
-  }
-  link('bw-h6', 'bw-c0') // the passage: each names the other as its travel destination
-  return adj
-}
-
-/** The picture for a node: the nearest of the four by roads, a tie to the first in order. */
-export function nearestPicture(adj, node) {
-  const dist = new Map([[node, 0]])
-  const queue = [node]
-  while (queue.length) {
-    const n = queue.shift()
-    for (const t of adj.get(n)) {
-      if (!dist.has(t)) {
-        dist.set(t, dist.get(n) + 1)
-        queue.push(t)
-      }
-    }
-  }
-  let best = PICTURES[0]
-  for (const p of PICTURES) if (dist.get(p[0]) < dist.get(best[0])) best = p
-  return best[1]
-}
-
 test('the ledger holds 22 scenes, S-01 to S-22, each with panels', () => {
   const scenes = ledgerScenes()
   assert.deepEqual(scenes.map((s) => s.id), Array.from({ length: 22 }, (_, i) => `S-${String(i + 1).padStart(2, '0')}`))
@@ -161,12 +142,9 @@ test('only the windmill gives a quest step, and it gives step 1', () => {
   }
 })
 
-test('each scene shows the picture of the nearest scene that has one', () => {
-  const adj = breakwaterGraph()
-  for (const g of gameScenes()) {
-    assert.equal(g.scene, nearestPicture(adj, g.node), `${g.node} picture`)
-  }
-  for (const [node, picture] of PICTURES) {
-    assert.equal(gameScenes().find((g) => g.node === node).scene, picture, `${node} keeps its own picture`)
-  }
+test('each scene shows its commissioned picture', () => {
+  const expected = new Map(PICTURES)
+  const game = gameScenes()
+  assert.equal(game.length, expected.size)
+  for (const g of game) assert.equal(g.scene, expected.get(g.node), `${g.node} picture`)
 })

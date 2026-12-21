@@ -147,3 +147,4 @@ engine row says so.
 Measure: 6 open · 0 closed · next A7
 
 - [ ] **131.1** Set bonuses (attended) · S · closes A1, A2, A3, A4, A5, A6 · needs — · alias: SB1
+  - Sat by a stand-in for T, 2026-12-21: `plan/revamp/sets.md`, build rows in spec 320 (A5 maps to spec 320, not a candidates file). Open until T closes it.

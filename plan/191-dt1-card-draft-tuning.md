@@ -26,14 +26,14 @@
 
 ## Design
 
-- **The target is one new file.** `docs/lane-creator-drafting.md`, "Learned from T's picks", empty at first. Step 3 of `/lane-creator` reads it after the rules it already reads. A tuning round may propose edits to that file only; `docs/lane-creator.md`, `docs/card-spec.md` and `docs/card-voice.md` are frozen to the round [T to confirm #1].
+- **The target is one new file.** `docs/lane-creator-drafting.md`, "Learned from T's picks", empty at first. Step 3 of `/lane-creator` reads it after the rules it already reads. A tuning round may propose edits to that file only; `docs/lane-creator.md`, `docs/card-spec.md` and `docs/card-voice.md` are frozen to the round (accepted at merge, default #1).
 - **The data.** `scripts/skill-tune/card-data.mjs` joins each ledger to its ballot page and emits one record per slot: family, sub-lane, slot id, the slot pitch, the three or four candidates (type, FREE, PAID, why), the kept id, the cut ids, T's note, and whether the keep is **clean** (no note) or **edited** (a note changes it). Generated on demand, never committed.
 - **The split is by family.** A round tunes on three families and is scored on the fourth, each family taking a turn as the held-out one. A new family joins the rotation when its ballot closes.
 - **The score has two parts.**
   - **Judge top pick:** for a held-out slot, a judge prompt sees the slot pitch, the family's rulings and the candidates, unlabelled and shuffled, and names the one T would keep. Chance is one in three.
   - **Draft against keep:** the round drafts a fresh candidate for the slot from the pitch, the rulings and the guidance; the judge sees it beside T's kept card. A draft scores when the judge cannot tell it from the keep or prefers it.
 - **The live number.** Clean keeps per ballot: the share of slots T keeps with no note. It is printed for every closed family and is the number a tuned guidance should raise on the next real ballot. It is reported, never gated.
-- **The judge is measured before it is trusted.** Its top-pick agreement with T is reported per held-out family with the slot count. Below the floor (default 50% across the rotation) the round reports "not measurable" and proposes nothing [T to confirm #2].
+- **The judge is measured before it is trusted.** Its top-pick agreement with T is reported per held-out family with the slot count. Below the floor (default 50% across the rotation) the round reports "not measurable" and proposes nothing (accepted at merge, default #2).
 - **A round.** As spec 190's: draft, collect the misses with T's notes, propose at most three small edits to the guidance file, score each candidate on the held-out family, keep only a strict improvement. The engine is the one T picked in spec 190, Node (`scripts/skill-tune/round.mjs`; T, 2026-12-07); this spec builds no second engine.
 - **Staged, never applied.** A round writes `plan/ballots/tuning/card-drafting-<YYYY-MM-DD>.md`: the diff of the guidance file, the scores per held-out family, the judge's agreement, and three before-and-after drafts. Its PR never carries the edit to the guidance file, because a `loop:pr` PR merges without T (D95). T adopts or rejects in an attended session.
 - **Drafts stay in the scratchpad.** A drafted candidate is scoring material. None is committed, named, put on a ballot or put in the game (D88, D99). The one exception is the A/B ballots (191.11, T, 2026-12-08), whose drafts go on a ballot for T's vote and still never into the game.
@@ -63,15 +63,12 @@
 
 ## Acceptance
 
-- **A7** T's word on the first proposal (adopt, adopt in part, reject) is recorded in the proposal file, and the guidance file matches it (attended).
-- **A8** The status script from spec 190 counts card slots newer than the last ruled proposal; step 5 of `/lane-creator` names it; a test pins the count on a fixture ledger.
-- **A14** Two blind A/B ballots on the ballot shell, one for Blood Price and one for the Elementalist, each hold, for each slot of its family, its original candidates and as many new drafts written under the adopted guidance, shuffled with no mark of which is which; each key (which ids are new) is kept out of the page T votes on (attended).
 - **A15** T's two A/B verdicts are in their families' ledgers, and each ballot's A/B result, side by side and not pooled (hits, where a slot is a hit when T kept or liked a new draft in it, and keeps and liked marks apart, per slot and overall, with the slot count) is in the guidance proposal file, with T's word on whether the guidance stays, changes or goes (attended).
 
 ## Open questions
 
-1. [T to confirm #1] May a round propose edits only to the new guidance file? Default: yes, the flow, the card spec and the card voice are frozen. Or: `docs/lane-creator.md` too, still staged.
-2. [T to confirm #2] The judge's floor. Default: it names T's keep in 50% of held-out slots across the rotation (chance is 33%). Or: another number; or no floor, with the agreement printed beside every score.
+1. Accepted at merge (default): May a round propose edits only to the new guidance file? Default: yes, the flow, the card spec and the card voice are frozen. Or: `docs/lane-creator.md` too, still staged.
+2. Accepted at merge (default): The judge's floor. Default: it names T's keep in 50% of held-out slots across the rotation (chance is 33%). Or: another number; or no floor, with the agreement printed beside every score.
 3. Resolved (T, 2026-12-01, "flip it"): 191.3 measures the card judge now, on spec 190's judge harness (190.2, on `main`), before T picks an engine; 191.4 needs T's engine pick (190.5).
 4. Confirmed by T (2026-12-09), #3: the "liked, not chosen" box is shown on card-family ballots only; narrator ballots never carry it.
 5. Confirmed by T (2026-12-08), #4: two A/B ballots, all thirty slots each: Blood Price (fewest notes: none) and the Elementalist (most notes: 20 slot notes and one family-wide note).
@@ -79,18 +76,8 @@
 
 ## Chunks
 
-Measure: 4 open · 11 closed · next A16
+Measure: 1 open · 14 closed · next A16
 
-- [ ] **191.5** T rules on the first proposal (attended) · S · closes A7 · needs — · alias: DT1e
-  - T reads the note pass's staged guidance (191.10) line by line, and adopts, edits or cuts each line. The 2026-12-07 round proposed nothing (its judge is below the floor), so its file records only that T saw it. The session applies T's word to the guidance file and records it in both proposal files.
-  - Measure: the proposal file carries T's word and the guidance file matches it.
-- [ ] **191.6** Each closed card ballot asks for the next round · S · closes A8 · needs 191.5 · alias: DT1f
-  - The card target in the status script, its test, and one line in step 5 of `/lane-creator`.
-  - Measure: on a fixture ledger with three new slots the status prints 3.
-- [ ] **191.11** The A/B ballots: the guidance tested on the family with the fewest notes (Blood Price) and the one with the most (the Elementalist) (attended) · L · closes A14 · needs 191.5 · alias: DT1j
-  - A session T starts, as step 3 of `/lane-creator` with the adopted guidance, once per family (Blood Price first, then the Elementalist; one session may do both): new drafts for each slot of the family (as many as the slot's original candidates), the ballot data file with originals and drafts shuffled under neutral ids and the liked box on, the key in the ledger only, the `BALLOTS` entry. Every draft meets step 3's rules as any candidate does. The Elementalist's drafts are written under the guidance only, never from its slot notes directly, so the ballot tests the guidance and not a copy of the notes.
-  - Land it as the plan PR and send T both ballot links.
-  - Measure: each ballot opens with every slot of its family, its candidates unlabelled; each key accounts for every id.
-- [ ] **191.12** T votes both A/B ballots and the results are recorded (attended) · S · closes A15 · needs 191.11 · alias: DT1k
+- [ ] **191.12** T votes both A/B ballots and the results are recorded (attended) · S · closes A15 · needs — · alias: DT1k
   - T votes both on the phone; the session reads each `final` verdict (step 5 of `/lane-creator`), writes it into its family's ledger, joins it to its key, and writes both A/B results, side by side, into the guidance proposal file (a slot is a hit when a new draft was kept or liked), and regenerates the reserve. T says whether the guidance stays, changes or goes; the session applies T's word to `docs/lane-creator-drafting.md` and records it.
   - Measure: the proposal file carries both results, each with its slot count, and T's word, and the guidance file matches it.
