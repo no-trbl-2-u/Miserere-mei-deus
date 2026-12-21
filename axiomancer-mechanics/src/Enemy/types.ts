@@ -333,6 +333,8 @@ export interface EnemyMove {
  *   bury                     the top `cards` cards of your discard are buried in the foe (its hoard).
  *   bury-mend                it MENDs `mend` per buried card; with `returns`, the buried cards then come back to your hand.
  *   seize-if-through         if a hit gets through your GUARD, SEIZED on your `die` die.
+ *   ward-held-bonus          +`damage` on the hit if its WARD held through your last turn (some was left at its turn).
+ *   unguarded-hit            with no GUARD up as your turn ends, the hit becomes `damage`.
  */
 export type EnemyMoveRider =
     | { kind: 'unplayed-card-bonus'; damage: number }
@@ -409,7 +411,10 @@ export type EnemyMoveRider =
     | { kind: 'round-fee'; damage: number; cap: number }
     | { kind: 'bury'; cards: number }
     | { kind: 'bury-mend'; mend: number; returns?: boolean }
-    | { kind: 'seize-if-through'; die: 'heart' | 'body' | 'mind' };
+    | { kind: 'seize-if-through'; die: 'heart' | 'body' | 'mind' }
+    // The Collier: his banked kiln and the looking.
+    | { kind: 'ward-held-bonus'; damage: number }
+    | { kind: 'unguarded-hit'; damage: number };
 
 /** A rider's kind, e.g. `half-guard`. */
 export type EnemyMoveRiderKind = EnemyMoveRider['kind'];

@@ -48,15 +48,15 @@ describe('selectBestiary: totals and locked regions', () => {
     it('story and mercy story ride along with their told flags', () => {
         const b = selectBestiary(withFoes({
             'green-jelly': { met: 2, spared: 1, felled: 1 },
-            'death-beholder': { met: 1, spared: 0, felled: 1 },
+            collier: { met: 1, spared: 0, felled: 1 },
             'float-eye': { met: 1, spared: 0, felled: 0 },
         }));
         const entries = b.regions[1]!.entries;
-        const [eye, jelly, beholder] = ['float-eye', 'green-jelly', 'death-beholder'].map(slug => entries.find(e => e.slug === slug));
+        const [eye, jelly, beholder] = ['float-eye', 'green-jelly', 'collier'].map(slug => entries.find(e => e.slug === slug));
         expect(jelly).toMatchObject({ slug: 'green-jelly', storyTold: true, mercyStoryTold: true });
         expect(jelly!.story).toBe(ENEMY_REGISTRY['green-jelly'].journalEntry);
         expect(beholder).toMatchObject({ storyTold: true, mercyStoryTold: false });
-        expect(beholder!.story).toBe(ENEMY_REGISTRY['death-beholder'].journalEntry);
+        expect(beholder!.story).toBe(ENEMY_REGISTRY.collier.journalEntry);
         expect(eye).toMatchObject({ state: 'met', storyTold: false, mercyStoryTold: false });
         expect(jelly!.mercyStory).toBe(ENEMY_REGISTRY['green-jelly'].mercyEntry);
     });

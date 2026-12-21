@@ -119,7 +119,7 @@ export const BESTIARY_REGIONS: ReadonlyArray<{
             { slug: 'night-seller', rank: 'normal' },
             { slug: 'green-jelly', rank: 'elite' },
             { slug: 'root-wife', rank: 'elite' },
-            { slug: 'death-beholder', rank: 'boss' },
+            { slug: 'collier', rank: 'boss' },
         ],
     },
     {
