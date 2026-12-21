@@ -7,7 +7,7 @@
 
 import { describe, expect, it } from 'vitest';
 
-import { CARD_LANES, GREY_LANE, getCardLane, type CardLane } from '../Cards/card.lanes';
+import { CARD_LANES, GREY_LANE, getCardLane, laneRewardPool, type CardLane } from '../Cards/card.lanes';
 import { CHARACTER_ROSTER, type CharacterDefinition } from '../Character/roster';
 import type { Equipment } from '../Items/types';
 import { rewardLanesByCharacter, lateRelicPicks } from './combat.reward-lanes';
@@ -132,5 +132,36 @@ describe('the section rides the measured report (CH1d A5)', () => {
         expect(report.rewardLanes.rolls).toBe(10);
         expect(report.rewardLanes.rows.map(r => r.character)).toEqual(CHARACTER_ROSTER.map(c => c.id));
         expect(CARD_LANES.length).toBeGreaterThan(0);
+    });
+});
+
+describe('a card listed in two lanes (LS1 A3)', () => {
+    const [c1, c2, c3] = BLOOD as [string, string, string];
+    const LANE_P = laneOf('fx-p', [c1, c2]);
+    const LANE_Q = laneOf('fx-q', [c2, c3]);
+    const shared = [GREY_LANE, LANE_P, LANE_Q];
+    const sharedRelic = relic('fx-shared-relic', 'fx-p');
+    const owner: CharacterDefinition = {
+        ...FIXTURE,
+        id: 'fx-shared',
+        startingRelicId: sharedRelic.id,
+        startingLaneIds: ['fx-p', 'fx-q'],
+        startingCardIds: [c1, c3, c2],
+    };
+
+    it('the reward pool lists the shared card once', () => {
+        const pool = laneRewardPool(['fx-p', 'fx-q'], shared);
+        expect(pool.filter(id => id === c2)).toHaveLength(1);
+        expect(pool).toHaveLength(3);
+    });
+
+    it('credits the shared card to both lanes, so shares can sum above one', () => {
+        const report = rewardLanesByCharacter({
+            roster: [owner], lanes: shared, relics: [sharedRelic], rolls: 60, seed: 3,
+        });
+        const { shares, offered } = report.rows[0]!.start;
+        expect(offered).toBe(60 * 3);
+        expect(shares['fx-p']).toBeCloseTo(2 / 3, 3);
+        expect(shares['fx-q']).toBeCloseTo(2 / 3, 3);
     });
 });
