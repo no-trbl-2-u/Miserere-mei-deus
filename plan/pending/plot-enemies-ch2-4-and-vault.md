@@ -9,7 +9,7 @@ date: 2026-12-21
 ~~~
 ~~~ new
  left |
-| 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (stand-in for T, 2026-12-21; T's merge approves) | 10 left |
+| 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 10 left |
 | 322 | The labyrinth becomes the vault: the maze behind the sealed door, re-themed | [322-lb1-labyrinth-vault.md](322-lb1-labyrinth-vault.md) | planned (held: T's 2026-12-09 hold until Act 2) | 5 left |
 
 ## How the loop reads this folder
@@ -34,5 +34,5 @@ date: 2026-12-21
 ~~~
 
 ## Decisions
-- **D?act-boss-creditor** · 2026-12-21 · The Act Boss is the Creditor at `ld-16`, a boss with `actBoss: true` (no new `difficulty` value). He lends: his Pledge's FREE line raises his DEBT, its PAID line repays it, and his DANGERs call it in. Each later lord is his own foe; the Death Beholder is benched (spec 321). *Why:* stand-in for T, 2026-12-21, the B2 sitting; T's merge of spec 321 approves it.
-- **D?vault-direction** · 2026-12-21 · The parked labyrinth is the Creditor's vault behind `ld-15`, Act 2's first place: the Keeper narrates it, the Sophist and the fallacies go, and its debt points become the last fight's opening DEBT. Nothing is built until T opens Act 2 (spec 322). *Why:* stand-in for T, 2026-12-21, the B9 sitting; T's 2026-12-09 hold stands.
+- **D?act-boss-creditor** · 2026-12-21 · The Act Boss is the Creditor at `ld-16`, a boss with `actBoss: true` (no new `difficulty` value). He lends: his Pledge's FREE line raises his DEBT, its PAID line repays it, and his DANGERs call it in. Each later lord is his own foe; the Death Beholder is benched (spec 321). *Why:* T, 2026-12-21, the B2 sitting (opens at DEBT 0: "0 for now").
+- **D?vault-direction** · 2026-12-21 · The labyrinth is not re-themed now. T: "For now, nothing. For now, access is granted from the menu". Spec 322 is a held, unbuilt proposal (the Creditor's vault behind `ld-15`, the Keeper narrating, debt points as DEBT); the labyrinth stays as it is, reached from the dev menu. *Why:* T, 2026-12-21; his 2026-12-09 hold stands.
