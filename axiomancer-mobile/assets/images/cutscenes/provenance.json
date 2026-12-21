@@ -17,7 +17,8 @@
       "https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b3923c8a9092bdfe9ceb83cebcb1d1be2b7d69e2/axiomancer-mobile/assets/images/cutscenes/scene-river-bridge.webp",
       "https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/8e04596d60059b2302dc048357898a18c3698401/axiomancer-mobile/assets/images/combat/arena-charcoal-wood-sacred-grove.webp",
       "https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b3923c8a9092bdfe9ceb83cebcb1d1be2b7d69e2/axiomancer-mobile/assets/images/cutscenes/scene-high-pass.webp"
-    ]
+    ],
+    "replace": "temp, replace before release of ACT 1 (T, 2026-12-21)"
   },
   {
     "generated_by": "OpenAI ImageGen, directed by T's art briefs",
@@ -62,7 +63,8 @@
     ],
     "used_by": [
       "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
-    ]
+    ],
+    "replace": "temp, replace before release of ACT 1 (T, 2026-12-21)"
   },
   {
     "generated_by": "OpenAI ImageGen, directed by T's art briefs",
@@ -107,7 +109,8 @@
     ],
     "used_by": [
       "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
-    ]
+    ],
+    "replace": "temp, replace before release of ACT 1 (T, 2026-12-21)"
   },
   {
     "generated_by": "OpenAI ImageGen, directed by T's art briefs",
@@ -122,7 +125,8 @@
     ],
     "used_by": [
       "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
-    ]
+    ],
+    "replace": "temp, replace before release of ACT 1 (T, 2026-12-21)"
   },
   {
     "generated_by": "OpenAI ImageGen, directed by T's art briefs",
@@ -137,7 +141,8 @@
     ],
     "used_by": [
       "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
-    ]
+    ],
+    "replace": "temp, replace before release of ACT 1 (T, 2026-12-21)"
   },
   {
     "generated_by": "OpenAI ImageGen, directed by T's art briefs",
@@ -152,7 +157,8 @@
     ],
     "used_by": [
       "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
-    ]
+    ],
+    "replace": "temp, replace before release of ACT 1 (T, 2026-12-21)"
   },
   {
     "generated_by": "OpenAI ImageGen, directed by T's art briefs",
@@ -227,7 +233,8 @@
     ],
     "used_by": [
       "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
-    ]
+    ],
+    "replace": "temp, replace before release of ACT 1 (T, 2026-12-21)"
   },
   {
     "generated_by": "OpenAI ImageGen, directed by T's art briefs",
@@ -242,6 +249,7 @@
     ],
     "used_by": [
       "assets/images/cutscenes/index.ts (CUTSCENE_SCENES or CUTSCENE_NARRATOR)"
-    ]
+    ],
+    "replace": "temp, replace before release of ACT 1 (T, 2026-12-21)"
   }
 ]

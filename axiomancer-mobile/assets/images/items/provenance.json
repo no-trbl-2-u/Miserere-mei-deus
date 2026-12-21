@@ -63,6 +63,7 @@
     ],
     "used_by": [
       "assets/images/items/index.ts (ITEM_SPRITE_FILES)"
-    ]
+    ],
+    "replace": "temp, replace before release of ACT 1 (T, 2026-12-21)"
   }
 ]
