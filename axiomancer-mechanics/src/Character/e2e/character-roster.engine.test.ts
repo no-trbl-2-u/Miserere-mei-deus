@@ -158,6 +158,20 @@ describe('character roster (CH1 A1)', () => {
         expect(all).not.toContain('card-in-relic-lane');
     });
 
+    it('a card listed in two lanes passes the deck check for either lane (LS1 A3)', () => {
+        const twoLanes: readonly CardLane[] = [
+            GREY_LANE,
+            lane('lane-a', [cardA, cardD]),
+            lane('lane-b', [cardB, cardD]),
+            lane('lane-c', [cardC]),
+        ];
+        const check = (cards: [string, string, string]) =>
+            characterProblems({ ...SOUND, startingCardIds: cards }, twoLanes, RELICS).map(p => p.code);
+        expect(check([cardD, cardB, cardC])).toEqual([]);
+        expect(check([cardA, cardD, cardC])).toEqual([]);
+        expect(check([cardD, cardA, cardB])).toEqual(['cards-not-one-per-lane']);
+    });
+
     it('checks against the real registry and library by default', () => {
         const problems = characterProblems(SOUND).map(p => p.code);
         expect(problems).toContain('relic-unknown');
