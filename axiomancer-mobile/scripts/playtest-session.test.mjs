@@ -14,6 +14,9 @@ import {
     COMMANDS,
     defaultShotPath,
     parseArgs,
+    resolveChromePath,
+    launchBrowser,
+    FALLBACK_CHROME,
     recordPath,
     sessionContextOptions,
     startOptions,
@@ -114,4 +117,50 @@ test('records and default shots live under the sessions dir, never .playwright-m
 test('a relative shot path resolves against the caller, not the session', () => {
     assert.equal(callerPath('shots/a.png', '/work'), resolve('/work', 'shots/a.png'))
     assert.equal(callerPath('/abs/a.png', '/work'), '/abs/a.png')
+})
+
+test('resolveChromePath: PLAYTEST_SESSION_CHROME wins over everything', () => {
+    const env = { PLAYTEST_SESSION_CHROME: '/x/chrome' }
+    assert.equal(resolveChromePath({ env, defaultExists: false, fallbackExists: true }), '/x/chrome')
+    assert.equal(resolveChromePath({ env, defaultExists: true, fallbackExists: false }), '/x/chrome')
+})
+
+test('resolveChromePath: falls back to the image chromium when the pinned build is missing', () => {
+    assert.equal(resolveChromePath({ env: {}, defaultExists: false, fallbackExists: true }), FALLBACK_CHROME)
+})
+
+test('resolveChromePath: leaves the default alone when present, or when no fallback exists', () => {
+    assert.equal(resolveChromePath({ env: {}, defaultExists: true, fallbackExists: true }), undefined)
+    assert.equal(resolveChromePath({ env: {}, defaultExists: false, fallbackExists: false }), undefined)
+})
+
+function fakeChromium(failFirst) {
+    const calls = []
+    return {
+        calls,
+        async launch(options) {
+            calls.push(options)
+            if (failFirst && calls.length === 1) throw new Error("browserType.launch: Executable doesn't exist at /x/headless_shell")
+            return { options }
+        },
+    }
+}
+
+test('launchBrowser: the default launch stands when it works', async () => {
+    const chromium = fakeChromium(false)
+    await launchBrowser(chromium, { env: {}, fallbackExists: true })
+    assert.deepEqual(chromium.calls, [{ headless: true }])
+})
+
+test('launchBrowser: a missing default build retries once on the image chromium', async () => {
+    const chromium = fakeChromium(true)
+    await launchBrowser(chromium, { env: {}, fallbackExists: true })
+    assert.deepEqual(chromium.calls, [{ headless: true }, { headless: true, executablePath: FALLBACK_CHROME }])
+})
+
+test('launchBrowser: no image chromium rethrows, and the env path launches directly', async () => {
+    await assert.rejects(launchBrowser(fakeChromium(true), { env: {}, fallbackExists: false }), /Executable doesn't exist/)
+    const chromium = fakeChromium(false)
+    await launchBrowser(chromium, { env: { PLAYTEST_SESSION_CHROME: '/x/chrome' }, fallbackExists: true })
+    assert.deepEqual(chromium.calls, [{ headless: true, executablePath: '/x/chrome' }])
 })

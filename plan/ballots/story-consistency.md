@@ -281,9 +281,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `black to the wrist with the soot of the first light`
 - **Contradicts:** the opening scene, "burned without oil or tending" (`bw-w1`), and ruling 3, "It burned without fuel" (NC-01).
-- **Fix:** give the lamplighters a fuel-free task (the chain, the glass, the winch) and drop the soot from the deep stair and the poles; or T rules the Lamp was tended after all. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** give the lamplighters a fuel-free task (the chain, the glass, the winch) and drop the soot from the deep stair and the poles; or T rules the Lamp was tended after all. Chunk 317.1, swap CH1-14.
+- **New:** `So I ask it of you. Give them to me, the harbour's splinter and the Collier's piece and the Beaconward's and the Creditor's pledge. I hold out my hands. The palms are scored across where the chain ran through them, and the left thumbnail is split, from the winch.`
+- **Status:** fixed
 
 ### SC-26 · The fields went unsown "in living memory", yet the Keeper stood under the Lamp
 
@@ -291,9 +291,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `a grain no one has sown in living memory`
 - **Contradicts:** the Wood arrival, where the Keeper stood under the Lamp as a young man and is alive at the deep stair; and the windmill blurb, "No one has sown these fields since the lamp came down" (NC-02).
-- **Fix:** drop "in living memory" from the opening scene, or tie the unsown fields to the harbour lamp's sale thirty years ago. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** drop "in living memory" from the opening scene, or tie the unsown fields to the harbour lamp's sale thirty years ago. Chunk 317.1, swap CH1-02.
+- **New:** `Then the Lamp was let down and broken, and the pieces were carried off like the relics of a murdered saint to the houses of those who could pay. You come to the coast in the age that followed, on foot, through fields gone to thistle and dock and the grey stalks of a grain no one has sown since the Lamp came down. The sea beyond is black from shore to rim.`
+- **Status:** fixed
 
 ### SC-27 · Coralback spared both climbs on and does not
 
@@ -301,9 +301,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `It climbs on toward the good houses. They will take it in for the crown.`
 - **Contradicts:** its own mercy entry, "Let go, it did not climb on" (NC-03). The spare line and the ledger story are earned by the same act.
-- **Fix:** one of the two is rewritten to agree with the other. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** one of the two is rewritten to agree with the other. Chunk 317.1, swap CH1-20.
+- **New:** `It turns on the step and looks back down at the harbour a long while. By morning it is climbing again.`
+- **Status:** fixed
 
 ### SC-28 · Bilge-Stalker spared goes two places
 
@@ -311,9 +311,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `It slips back under the hulls. The town will feed it a stranger before it starves.`
 - **Contradicts:** its mercy entry, "Spared, it crouched at the roadside and did not run" (NC-04).
-- **Fix:** one place, in both lines. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** one place, in both lines. Chunk 317.1, swap CH1-22.
+- **New:** `It crouches in the ditch and watches the shuttered houses. The town would feed it a stranger before it let it starve.`
+- **Status:** fixed
 
 ### SC-29 · Quay-Crab spared goes two places
 
@@ -321,9 +321,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `It keeps a place in the mud below the gallows road`
 - **Contradicts:** its spare line, which sends it back under the quay (NC-05; the reader's quotes are in the report).
-- **Fix:** one place, in both lines. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** one place, in both lines. Chunk 317.1, swap CH1-23.
+- **New:** `It keeps a place in the mud under the crane quay, a hollow scraped clean, and it lays there the things it has held longest. A buckle off the gallows road. A boot heel. A finger bone it will not eat. Spared, it backed under the quay to that hollow, and turned each thing over in its claw, and set them down again in their order. It was never taught to count. It counts.`
+- **Status:** fixed
 
 ### SC-30 · The Lamplighter's spare line says no one climbs the tower
 
@@ -331,9 +331,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `No one else has climbed to it in years.`
 - **Contradicts:** the lighthouse scene, "he climbs it at dusk every night of the year" (Enoch Marrable, `bw-l5`; NC-07).
-- **Fix:** drop the claim, or make it the lamp room no one sweeps. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** drop the claim, or make it the lamp room no one sweeps. Chunk 317.1, swap CH1-18.
+- **New:** `He goes on up the path with his lantern, late to a dark tower whose glass still wants sweeping. The warden passes him on the stair each dusk and does not look up.`
+- **Status:** fixed
 
 ### SC-31 · Two lamplighters: a Breakwater foe and the Keeper
 
@@ -341,9 +341,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `name: 'The Lamplighter'`
 - **Contradicts:** ruling 5, the Keeper is "the last lamplighter", and the deep stair's reveal, "I was the last lamplighter" (NC-09). The foe takes the reveal's key word in chapter 1; the blind reader could not tell whether they are one man.
-- **Fix:** rename the foe (a sweeper, a glass-boy) so "lamplighter" is the Keeper's word alone; the foe's pages keep their story. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** rename the foe (a sweeper, a glass-boy) so "lamplighter" is the Keeper's word alone; the foe's pages keep their story. Chunk 317.1, swap CH1-15.
+- **New:** `The Glass-Boy`
+- **Status:** fixed
 
 ### SC-32 · The lighthouse-path card reads as the warden come to fight
 
@@ -351,9 +351,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `Each dusk the warden climbs this path to log a light that is not there`
 - **Contradicts:** the fight that follows, which is not the warden, and the next node, where Enoch Marrable gives the quest (NC-10).
-- **Fix:** the `bw-l4` arrival line names what waits on the path, not the warden. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** the `bw-l4` arrival line names what waits on the path, not the warden. Chunk 317.1, swap CH1-38.
+- **New:** `The charts inland still show a light on this head, and strange ships steer for it onto the reef. Something keeps this path at night, between the dark tower and the sea.`
+- **Status:** fixed
 
 ### SC-33 · The harbour lamp leaves on a chain, on shoulders and over the causeway
 
@@ -361,9 +361,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `him on the shoulders of paid men`
 - **Contradicts:** Osric Kell's line, "He forged the chain the lamp went away on" (`blacksmith.copy.ts`), and the Saint's journal, "He had it carried across the causeway at the ebb" (NC-11). The chain also echoes the great Lamp's four hundred links.
-- **Fix:** one way down for the harbour lamp; Osric's chain moves to something the town did sell by the link, or goes. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** one way down for the harbour lamp; Osric's chain moves to something the town did sell by the link, or goes. Chunk 317.1, swap CH1-19.
+- **New:** `He came to the tower as a boy to sweep and was never more than that. The lamp wanted no oil and no trimming, so the work was all in the glass and the stair, and he did both and was glad of them. He was on the stair the evening the lamp went down past him on a short chain, in a paid man's fist. He stood aside to let it by. He did not think to ask where it was going. He has never forgiven himself for standing aside, and so he climbs.`
+- **Status:** fixed
 
 ### SC-34 · The Collier's daughter has two graves
 
@@ -381,9 +381,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `The toll men chalked a tally of the fallen on the rock`
 - **Contradicts:** the switchbacks blurb, "The path remembers no one coming down", and the toll men of the high pass (`bw-p3`; NC-13).
-- **Fix:** the puzzle intro tells the switchbacks, or the puzzle moves to the high pass. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** the puzzle intro tells the switchbacks, or the puzzle moves to the high pass. Chunk 317.1, swap CH1-34.
+- **New:** `Rain has taken the edge in bites, and where it is gone the only hold is the rock face. The rock face is wet.`
+- **Status:** fixed
 
 ### SC-36 · The Rising Water has a stair on an open reef
 
@@ -391,9 +391,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `Black water comes up the stair faster than you climb it.`
 - **Contradicts:** the wreck's own hazard line, the swell on the reef (`bw-h4`; NC-14).
-- **Fix:** the scenario tells the reef. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** the scenario tells the reef. Chunk 317.1, swap CH1-35.
+- **New:** `Black water comes in over the rock faster than you can climb it. The sea is in no hurry. What it takes it gives back, changed.`
+- **Status:** fixed
 
 ### SC-37 · The Creeping Rot is marsh fever on dry scree
 
@@ -401,9 +401,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `The marsh breathes out a fever older than the road.`
 - **Contradicts:** the foothills' hazard line, "The scree goes out from under you" (`bw-p1`; NC-15).
-- **Fix:** the scenario tells the scree, or the puzzle moves to wet ground. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** the scenario tells the scree, or the puzzle moves to wet ground. Chunk 317.1, swap CH1-36.
+- **New:** `A fever older than the road has found a cut on your hand. It follows the vein up, unhurried.`
+- **Status:** fixed
 
 ### SC-38 · Seven men or eight at the fishermen's camp
 
@@ -411,9 +411,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `You found seven men under an overhang`
 - **Contradicts:** the camp scene, seven at the fire "and the eighth sits apart ... That is Abel Corse" (NC-16). The blind reader could not tell whether Abel Corse is alive.
-- **Fix:** the recap counts him, and one line says plainly that he lives (or not, if T rules so). Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** the recap counts him, and one line says plainly that he lives (or not, if T rules so). Chunk 317.1, swap CH1-29.
+- **New:** `You found the boat's men under an overhang where the sea could not see their fire, seven at it and the master apart. Abel Corse had been master of the boat for forty years. That night he saw a white light on the head and put her on the rocks himself, and called it home. His daughter's boy was in the bow, eleven years old, and called the rocks twice. The master lived. The boy did not.`
+- **Status:** fixed
 
 ### SC-39 · The Saint's eyes open in the fight and are shut when he kills you
 
@@ -421,9 +421,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `and looks upon you with his eyes shut`
 - **Contradicts:** the `bw-k2` arrival card, "His eyes open. Thirty years he kept them shut" (NC-17).
-- **Fix:** the defeat line keeps his eyes open. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** the defeat line keeps his eyes open. Chunk 317.1, swap CH1-25.
+- **New:** `You came down here to stand in the light and be seen. He lays you out among his drowned and looks upon you with his eyes open, the first thing he has looked at in thirty years.`
+- **Status:** fixed
 
 ### SC-40 · The Crags toll gate waits for climbers who never came
 
@@ -441,9 +441,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `the cold iron post at the pier end`
 - **Contradicts:** the harbour light pier scene, which puts the fire-pan post on that pier, and the separate Pier End node (NC-19).
-- **Fix:** the mercy entry names the harbour light pier. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** the mercy entry names the harbour light pier. Chunk 317.1, swap CH1-21.
+- **New:** `Let go, it did not climb on. It turned on the step and looked down the way it had come, to the harbour light pier and the cold iron post that stands on it. It held there a long while. Then it went down and not up, and laid its crown against the foot of the post as it lay once beneath the flame, and stayed until the tide came for it. By morning it was climbing again. It does not remember that it stopped.`
+- **Status:** fixed
 
 ### SC-42 · The vault says the Breakwater paid the key
 
@@ -451,9 +451,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `The key the Breakwater paid for its lamp would fit nothing here.`
 - **Contradicts:** Enoch Marrable, "They paid me a key when they took the lamp" (`bw-l5`), and the overview, "The key: payment for a lamp" (NC-20). The town sold the lamp; the key was paid to it.
-- **Fix:** the key the Breakwater was paid for its lamp. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** the key the Breakwater was paid for its lamp. Chunk 317.1, swap CH1-10.
+- **New:** `A door is set in the rock, older than the city, and it has no keyhole and no handle and no seam you can find with your nails. The key the Breakwater was paid for its lamp would fit nothing here.`
+- **Status:** fixed
 
 ### SC-43 · The Keeper never came up from the Deep, yet stood in the thirty-year-old keep room
 
@@ -461,9 +461,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `I have counted them going down and never coming up.`
 - **Contradicts:** the sea keep scene, "I have stood in that room. I will not tell you when" (the harbour lamp has lain there since the sale thirty years ago), the river bridge, "I have walked it both ways", and ruling 7, the Keeper cannot carry the pieces down himself (NC-21).
-- **Fix:** T rules the Keeper's road: either he came up again (drop "never coming up"), or he has not stood in the keep room. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** T rules the Keeper's road: either he came up again (drop "never coming up"), or he has not stood in the keep room. Chunk 317.1, swap CH1-09.
+- **New:** `Nine hundred and twelve steps to the floor. I counted them once, going down, and I have not climbed them since. I am near now. The pieces in your coat shift against each other as you descend, as dogs will turn toward a house they know.`
+- **Status:** fixed
 
 ### SC-44 · The beacon was lit the night you crossed a river a chapter away
 
@@ -471,9 +471,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `It was lit the night you crossed the bridge. It was lit for you.`
 - **Contradicts:** the Crags description, the beacon warns "that someone is on the stair with fire" (NC-22). Both are canon (the setup and payoff table, and the Crags answer); the text never joins them.
-- **Fix:** one line says the beacon is lit for fire on the road to the stair, so the bridge counts. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** one line says the beacon is lit for fire on the road to the stair, so the bridge counts. Chunk 317.1, swap CH1-08.
+- **New:** `The beacon's glass is turned down a shaft into the mountain, and frost has rimed the eyes that watch it. It was lit the night you carried the harbour's piece over the bridge, onto the road to the stair. It was lit for you.`
+- **Status:** fixed
 
 ### SC-45 · The Story page says no one could tell what the light was for
 
@@ -511,9 +511,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `title: 'The Saint Beneath'`
 - **Contradicts:** the mercy check, asked of normal and elite foes only (NC-27).
-- **Fix:** the beat's trigger is the boss beaten; the deep stair's count of mercies says nothing of bosses, or says so. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** the beat's trigger is the boss beaten; the deep stair's count of mercies says nothing of bosses, or says so. Chunk 317.1, swap CH1-31.
+- **New:** `What the Saint bought`
+- **Status:** fixed
 
 ### SC-49 · The stair to the northern continent climbs the southern cliff
 
@@ -541,9 +541,9 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `His will went from him many moons ago, but the collecting did not.`
 - **Contradicts:** the house voice, plain and concrete (NC-30; the Cave Choir's "heard but ignored by those who know better" too).
-- **Fix:** both descriptions rewritten in the voice. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** both descriptions rewritten in the voice. Chunk 317.1, swap CH1-26.
+- **New:** `Every light on this coast is owed for, and someone must call to collect. He was a clerk of the town's book once. He went down into this cave to make a count come right, and he is counting yet.`
+- **Status:** fixed
 
 ### SC-52 · The River Meadow has two hazards
 
@@ -551,6 +551,6 @@ quotes its new line here and flips its status in the same pull request.
 - **Old:**
   - `Dogs on both ridges, every rib showing.`
 - **Contradicts:** the meadow's own hazard line, soft silt after the flood (`bw-m2`; NC-33). The puzzle's scenario tells a different danger on a different ground.
-- **Fix:** the scenario tells the meadow. Open, for T's read; found by the narrative continuity pass (`docs/reports/narrative/2026-12-20-inconsistencies.md`).
-- **New:**
-- **Status:** open
+- **Fix:** the scenario tells the meadow. Chunk 317.1, swap CH1-37.
+- **New:** `Dogs on the high ground either side, every rib showing. No one has fed them in a long while, and they have learned to wait for what the low ground slows.`
+- **Status:** fixed

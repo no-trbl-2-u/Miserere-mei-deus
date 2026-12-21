@@ -285,7 +285,7 @@ const QUEST_NODES: Readonly<Record<string, { node: number; description: string; 
     'bw-c2': {
         node: 2,
         description: 'Abel Corse says, Ask the man in the tower who lit it. The master would know that much.',
-        turnInLine: 'Abel Corse says, Seven living. Tell her that her brother is one of the seven. Tell her the master is not.',
+        turnInLine: 'Abel Corse says, Seven living. Tell her that her brother is one of the seven. The master lives too. Tell her the master will not come home.',
         lockedLine: 'The men by the fire look past you. You were not sent, and they have nothing for one who was not sent.',
         giver: { name: 'Abel Corse', portrait: 'fishermen-elder' },
     },
@@ -500,8 +500,8 @@ export const BW_NODE_SCENES: ReadonlyArray<NodeSceneEntry> = [
                 kind: 'cutscene',
                 scene: 'windmill-headland',
                 lines: [
-                    'Before the roads there was one lamp over all this country. It hung from a chain of four hundred links and burned without oil or tending, and whatever stood beneath it cast no shadow, neither man nor beast nor standing stone. I know the count of the links. The shadows it forbade did not perish. They went into the sea, and the folk of this coast call them the Owed.',
-                    'Then the lamp was let down and broken, and the pieces were carried off like the relics of a murdered saint to the houses of those who could pay. You come to the coast in the age that followed, on foot, through fields gone to thistle and dock and the grey stalks of a grain no one has sown in living memory. The sea beyond is black from shore to rim.',
+                    'Before the roads there was one Lamp over all this country. It hung above a mountain inland from a chain of four hundred links and burned without oil or tending, and whatever stood beneath it cast no shadow, neither man nor beast nor standing stone. I know the count of the links. The shadows it forbade did not perish. They went into the sea, and the folk of this coast call them the Owed.',
+                    'Then the Lamp was let down and broken, and the pieces were carried off like the relics of a murdered saint to the houses of those who could pay. You come to the coast in the age that followed, on foot, through fields gone to thistle and dock and the grey stalks of a grain no one has sown since the Lamp came down. The sea beyond is black from shore to rim.',
                     'A windmill stands on the headland with its sails lashed and its stones still. Below it lies a walled harbour built against a reef that curves out of the surf pale and toothed, and on the far head a tower with no fire in it. A woman waits in the door of the mill.',
                     'Ann Greave says, You are going down. Am I wrong. I am not. A boat of ours did not come in last night and my brother is in her, and who in that town has an hour to walk the shore and look. No one. So it is you. She looks at your hands and then at the road. Find her men, she says, and she does not say it twice.',
                 ],
@@ -713,7 +713,7 @@ export const BW_NODE_SCENES: ReadonlyArray<NodeSceneEntry> = [
                 lines: [
                     'The stair goes down and not up. Under the keep is a round room with one door to the sea, shut now, and the lamp of the harbour burns on the bare floor, white and soundless. You look for your shadow and there is the floor and the light upon it.',
                     "The lord of the place lies beyond the lamp. Thirty years in that light have taken the edges from him, and he is grown long and pale and scaled, with an old man's face still set in the front of him, its eyes shut. About him on the floor lie the tithes of all those years, laid out in rows, and not one of them has been let to rot.",
-                    'He turns toward you what serves him for a face. I have stood in that room. I will not tell you when.',
+                    'He turns toward you what serves him for a face. I know what was paid for this room, and by whom, to the shilling.',
                 ],
             },
         },
@@ -774,10 +774,10 @@ export const BW_NODE_SCENES: ReadonlyArray<NodeSceneEntry> = [
                 kind: 'cutscene',
                 scene: 'windmill-headland',
                 lines: [
-                    'From the far bank you look back. The keep is dark and the tower is dark. What you carried out of that room is a splinter no longer than your thumb, white and cold to hold. The town has watched you go.',
+                    'From the far bank you look back. The keep is dark and the tower is dark. What you carried out of that room is the whole of the harbour\'s lamp, a splinter of the Lamp no longer than your thumb, white and cold to hold. The town has watched you go.',
                     'At nightfall they come out along the cliff with timber and pitch. You watch them build the fire with their own hands on the head above the reef.',
                     'Then they go down to the rail and stand in a row with their children before them and wait, and someone has brought the book. Ann Greave stands at the rail with her brother beside her and holds his sleeve. Beyond the reef the black water has begun to move toward the fire.',
-                    'I have seen it done on other coasts. Inland a mountain you had taken for cloud shows one point of fire near its summit, and it was not there at dusk.',
+                    'Other coasts have built the same fire, and I have each one entered, and what came to it. Inland a mountain you had taken for cloud shows one point of fire near its summit, and it was not there at dusk.',
                 ],
             },
         },
@@ -826,7 +826,7 @@ const cwArrival: CutscenePayload = {
     kind: 'cutscene',
     scene: 'charcoal-wood-arrival',
     lines: [
-        'The bridge is two hundred and twelve paces from the chain to the far bank. I have walked it both ways. At the middle the water under you turns from clear to grey. The smoke that stood over this country all down the coast comes to meet you, and it smells of wet sod and of what lies under the sod.',
+        'The bridge is two hundred and twelve paces from the chain to the far bank. I walked it both ways before ever a chain was drawn across it. At the middle the water under you turns from clear to grey. The smoke that stood over this country all down the coast comes to meet you, and it smells of wet sod and of what lies under the sod.',
         'Clearings cut in rings. Clamps smoking under sod. The burners are black to the eyes and they do not look up. Each mound breathes at a seam where the turf is cut back, and a man sits by every one with a rake across his knees and will sit there until morning, and in the morning he will be paid.',
         'There was no fire to sell in this country once, for the Lamp hung over it and that was light enough for any man. I stood under it. I looked down and there was nothing at my feet, no shadow, and I did not think it strange. I was young and supposed it would hang there always.',
     ],
@@ -1006,7 +1006,7 @@ export const BC_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
     // c1 — the summit beacon
     'bc-2':  {
         slug: 'float-eye', level: BC_FIGHT_LEVEL_EARLY,
-        description: 'The beacon burns on the summit in an iron house, and its glass is turned down a shaft into the mountain. Frost has rimed the eyes that watch it half blind. It was lit the night you crossed the bridge. It was lit for you.',
+        description: 'The beacon\'s glass is turned down a shaft into the mountain, and frost has rimed the eyes that watch it. It was lit the night you carried the harbour\'s piece over the bridge, onto the road to the stair. It was lit for you.',
     },
     // c3 — the ruined chapel (the Green Jelly mid-region), the toll gate
     'bc-8':  {
@@ -1134,7 +1134,7 @@ const ldArrival: CutscenePayload = {
     kind: 'cutscene',
     lines: [
         'The stair from under the ice comes out through the roof of a cavern and goes down the rock face with no rail. Far below a light hangs on a chain in the dark, low and yellow, and under it lies something so large you take it for country.',
-        'Nine hundred and twelve steps to the floor. I have counted them going down and never coming up. I am near now. The pieces in your coat shift against each other as you descend, as dogs will turn toward a house they know.',
+        'Nine hundred and twelve steps to the floor. I counted them once, going down, and I have not climbed them since. I am near now. The pieces in your coat shift against each other as you descend, as dogs will turn toward a house they know.',
     ],
     description: 'The surface stair comes down through the cavern roof. Far below, a light hangs over something too large to be country, and I am near now.',
 };
@@ -1162,7 +1162,7 @@ export const LD_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
 const LD_CAMP_NODES: Record<string, string> = {
     'ld-2':  'Walter Marl says, The fee is a penny and it is the Creditor\'s. The water is black and slow and keeps what it takes. Twice this year the rope wore through halfway over. You sleep on the landing beside the bundles no one came back to claim.',
     'ld-10': 'In the market grotto light is sold by the hour and candles are weighed like flour. Everyone is thin. You sleep beside a stall whose keeper sold her last stub at dusk and sits on in the dark.',
-    'ld-17': 'The lamplighters came down these stairs behind the Lamp and none climbed back. Their poles lean by the door, a soot rag knotted at each hook. Forty one. There were forty two. You sleep beside them, and I do not count them again.',
+    'ld-17': 'The lamplighters came down these stairs behind the Lamp and none climbed back. Their poles lean by the door, a glass cloth knotted at each hook. Forty one. There were forty two. You sleep beside them, and I do not count them again.',
 };
 
 /** The forge village's host line: Temperance Vosk keeps it for the Creditor. */
@@ -1194,10 +1194,10 @@ const ldVaultDoor: MapEventPool = {
         payload: {
             kind: 'cutscene',
             lines: [
-                'A door is set in the rock, older than the city, and it has no keyhole and no handle and no seam you can find with your nails. The key the Breakwater paid for its lamp would fit nothing here.',
+                'A door is set in the rock, older than the city, and it has no keyhole and no handle and no seam you can find with your nails. The key the Breakwater was paid for its lamp would fit nothing here.',
                 'No air comes under it and no sound. Whatever is behind it is not for this road, and not for this year. I will tell you when.',
             ],
-            description: 'A sealed vault door in the rock with no keyhole. The key the Breakwater paid for its lamp would fit nothing here, and the door is not yet yours to open.',
+            description: 'A sealed vault door in the rock with no keyhole. The key the Breakwater was paid for its lamp would fit nothing here, and the door is not yet yours to open.',
         },
     }],
 };
@@ -1214,11 +1214,11 @@ const ldDeepStair: MapEventPool = {
             kind: 'cutscene',
             lines: [
                 'Past the ruined city the floor of the Deep breaks off, and a stair goes down into the dark, so steep it is more ladder than stair. At its head an old man sits on the top step with a lamplighter\'s pole across his knees. He is very thin. He has a shadow, and he has been waiting a long time.',
-                'That man is me, and the pole is mine. I have told you this road from the windmill down, and told it true, and I have left out one thing. I was the last lamplighter. I was paid to let the Lamp down, and I took the coin, and I turned the winch.',
+                'That man is me, and the pole is mine. I have told you this road from the windmill down, and told it true, and I have left out one thing. I was the last lamplighter. We kept the Lamp\'s chain and its glass, and the others called me the Keeper, for I kept the count. I was paid to let the Lamp down, and I took the coin, and I turned the winch.',
                 'Four hundred links. I knew the count at the windmill because I counted them going. Then I kept the tally of what came after, every piece and every copy, who bought it and for how much, ruled in columns in my own hand. The debtors in the west tunnel chalk in my columns. That is how I knew the tower\'s steps and the bridge\'s planks before you trod them. The Creditor only holds the debts. The book is mine.',
                 'I kept one more column. Every one you spared in the dark, where you thought no eye was left, I saw. Every one you finished, I saw. I wrote them both down. You came all this way to stand in a light and be seen and forgiven. You are seen. I am the one witness left, and I forgive nothing.',
                 'The pieces in your coat have not lain quiet together since the Wood. They want to be whole. So do I. The light over the giant is failing, and when it goes out the giant wakes. I cannot carry the pieces down this stair. I have tried.',
-                'So I ask it of you. Give them to me, the harbour\'s splinter and the Collier\'s piece and the Beaconward\'s and the Creditor\'s pledge. I hold out my hands. They are black to the wrist with the soot of the first light, and the left thumbnail is split, from the winch.',
+                'So I ask it of you. Give them to me, the harbour\'s splinter and the Collier\'s piece and the Beaconward\'s and the Creditor\'s pledge. I hold out my hands. The palms are scored across where the chain ran through them, and the left thumbnail is split, from the winch.',
             ],
             description: 'At the head of the deep stair I wait for you in the flesh. I was paid to let the Lamp down, I kept the tally of every light and every mercy, and I ask you for the pieces.',
         },

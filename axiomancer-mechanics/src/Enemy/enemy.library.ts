@@ -1220,7 +1220,7 @@ export const TitheCollector = createEnemy({
     portraitAsset: 'tithe-collector',
     name: 'The Tithe-Collector',
     description:
-        'Every light on this coast is owed for, and someone must call to collect. He no longer remembers why he must. His will went from him many moons ago, but the collecting did not.',
+        'Every light on this coast is owed for, and someone must call to collect. He was a clerk of the town\'s book once. He went down into this cave to make a count come right, and he is counting yet.',
     level: 5,
     baseStats: enemyStatBudget(5),
     mapName: 'breakwater',
@@ -1294,7 +1294,7 @@ export const CaveChoir = createEnemy({
     portraitAsset: 'cave-choir',
     name: 'The Cave Choir',
     description:
-        'The sea took them as they rowed home from the chapel on the cliff, the whole congregation in one boat in one squall. Under the cliff they hold the service still. The hymn is heard but ignored by those who know better.',
+        'The sea took them as they rowed home from the chapel on the cliff, the whole congregation in one boat in one squall. Under the cliff they hold the service still. The town has learned not to hear the hymn.',
     level: 5,
     baseStats: enemyStatBudget(5),
     mapName: 'breakwater',
@@ -1491,7 +1491,7 @@ export const TideGate = createEnemy({
     addedIn: CHAPTER1_ADDED,
     tags: ['early-game', 'enemy', 'elite'],
     mercyLines: {
-        spare: 'You leave him the other half. He sits back down on the causeway to wait for the tide, as his father told him to, because no one has ever told him he may stop.',
+        spare: 'You leave him the other half. He looks along the causeway to the town and then to the keep, and no one tells him which. He goes toward the keep.',
         finish: 'You finish him and he thanks you, as he thanked no one before, and the tide comes in over the loaves and takes the rest. No one goes up to tell the house that drew the lot.',
     },
     finalBlowLines: {
@@ -1510,7 +1510,7 @@ export const TideGate = createEnemy({
 export const Lamplighter = createEnemy({
     id: 'enemy-lamplighter',
     portraitAsset: 'lamplighter',
-    name: 'The Lamplighter',
+    name: 'The Glass-Boy',
     description:
         'He climbs the lighthouse path each night with a lantern, as though the tower were lit and he were late to it. He swept the lamp room before the lamp was sold, and the winters since have taken all of him but the habit.',
     level: 7,
@@ -1540,18 +1540,18 @@ export const Lamplighter = createEnemy({
     // Its story, told once it is beaten, and its mercy story, told once spared.
     journalEntry: {
         id: 'journal-lamplighter',
-        title: 'The Lamplighter',
+        title: 'The Glass-Boy',
         body:
             'He came to the tower as a boy to sweep and was never more than that. The lamp wanted ' +
             'no oil and no trimming, so the work was all in the glass and the stair, and he did ' +
             'both and was glad of them. He was on the stair the evening the lamp went down past ' +
-            'him on the shoulders of paid men. He stood aside to let it by. He did not think to ' +
+            'him on a short chain, in a paid man\'s fist. He stood aside to let it by. He did not think to ' +
             'ask where it was going. He has never forgiven himself for standing aside, and so he ' +
             'climbs.',
     },
     mercyEntry: {
         id: 'mercy-lamplighter',
-        title: 'The Lamplighter',
+        title: 'The Glass-Boy',
         body:
             'Spared, he held up his lantern to see who had let him go, as he held it up on the ' +
             'stair for the men going by. The flame in it is a common flame, bought in the town, ' +
@@ -1562,7 +1562,7 @@ export const Lamplighter = createEnemy({
     addedIn: CHAPTER1_ADDED,
     tags: ['early-game', 'enemy', 'elite'],
     mercyLines: {
-        spare: 'He goes on up the path with his lantern, late to a dark tower whose glass still wants sweeping. No one else has climbed to it in years.',
+        spare: 'He goes on up the path with his lantern, late to a dark tower whose glass still wants sweeping. The warden passes him on the stair each dusk and does not look up.',
         finish: 'You finish him and the lantern goes over, and out of his coat spill the receipts, a week to each, for flame carried up to a lamp that was gone. The wind takes them down the cliff.',
     },
     finalBlowLines: {
@@ -1762,7 +1762,7 @@ export const SaintBeneath = createEnemy({
         ironic: 'So small a blow, after thirty years. He bought the light to keep it safe, and he kept it safe, and a stranger carries it up the stair in one hand.',
     },
     causeLines: {
-        brutal: 'You came down here to stand in the light and be seen. He lays you out among his drowned, whole, in the rows, and looks upon you with his eyes shut.',
+        brutal: 'You came down here to stand in the light and be seen. He lays you out among his drowned and looks upon you with his eyes open, the first thing he has looked at in thirty years.',
         broken: 'It is a long time in the light. The tide comes up through the floor and goes down, and your strength goes with it, a little each ebb, until you sit down beside the lamp as he did.',
         quiet: 'A small cold at the end, the sea come up to the ankle. You look down for your shadow out of old habit. There is the floor, and the light upon it, and your two feet.',
     },
@@ -2052,9 +2052,9 @@ export const QuayCrab = createEnemy({
         id: 'mercy-quay-crab',
         title: 'Quay-Crab',
         body:
-            'It keeps a place in the mud below the gallows road, a hollow scraped clean, and it ' +
-            'lays there the things it has held longest. A buckle. A boot heel. A finger bone it ' +
-            'will not eat. Spared, it went back to that hollow and not to the quays, and turned ' +
+            'It keeps a place in the mud under the crane quay, a hollow scraped clean, and it ' +
+            'lays there the things it has held longest. A buckle off the gallows road. A boot heel. A finger bone it ' +
+            'will not eat. Spared, it backed under the quay to that hollow, and turned ' +
             'each thing over in its claw, and set them down again in their order. It was never ' +
             'taught to count. It counts.',
     },
@@ -2087,7 +2087,7 @@ export const BilgeStalker = createEnemy({
     difficulty: 'normal',
     mercyLines: {
         // Ballot pick (random a/b, S-03 and S-04, open ballot narrator-chapter1-5; T's word 2026-11-23).
-        spare: 'It slips back under the hulls. The town will feed it a stranger before it starves.',
+        spare: 'It crouches in the ditch and watches the shuttered houses. The town would feed it a stranger before it let it starve.',
         finish: 'It goes down in the bilge water. Nobody behind the shutters opens one to look.',
     },
     logic: 'balanced',
@@ -2147,7 +2147,7 @@ export const Coralback = createEnemy({
     difficulty: 'normal',
     mercyLines: {
         // Ballot pick (random a/b, S-05 and S-06, open ballot narrator-chapter1-5; T's word 2026-11-23).
-        spare: 'It climbs on toward the good houses. They will take it in for the crown.',
+        spare: 'It turns on the step and looks back down at the harbour a long while. By morning it is climbing again.',
         finish: 'The crown goes grey. Someone in the upper town will have it on a mantel by morning.',
     },
     logic: 'balanced',
@@ -2172,7 +2172,7 @@ export const Coralback = createEnemy({
         title: 'Coralback',
         body:
             'Let go, it did not climb on. It turned on the step and looked down the way it had ' +
-            'come, to the harbour and the pier and the cold iron post at the pier end. It held ' +
+            'come, to the harbour light pier and the cold iron post that stands on it. It held ' +
             'there a long while. Then it went down and not up, and laid its crown against the ' +
             'foot of the post as it lay once beneath the flame, and stayed until the tide came ' +
             'for it. By morning it was climbing again. It does not remember that it stopped.',

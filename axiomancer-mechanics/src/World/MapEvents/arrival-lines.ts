@@ -47,7 +47,7 @@ export const BREAKWATER_ARRIVAL_LINES: Readonly<Record<string, string>> = Object
     'bw-l1': 'Three roads part here, and I can tell you where each goes. The thing coming out of the gorse took none of them. It came up out of a hull.',
     'bw-c1': 'The fishermen\'s children dare each other into this cave at the ebb, and the town lets them, for whatever comes out with them is salvage. What comes now is not.',
     'bw-d1': 'Nets hang drying between the hamlet\'s doors, and one man is still at his, mending by feel in the dark, though the net is rotten and so is he.',
-    'bw-l4': 'Each dusk the warden climbs this path to log a light that is not there, and strange ships steer for it onto the reef. He climbs looking at his feet.',
+    'bw-l4': 'The charts inland still show a light on this head, and strange ships steer for it onto the reef. Something keeps this path at night, between the dark tower and the sea.',
     'bw-d3': 'From the rise the whole coast lies dark below you, the keep, the tower, the town. Something has followed you up from the hamlet.',
     'bw-k2': 'His eyes open. Thirty years he kept them shut upon what he bought, and now he looks, and what he sees is a thief come down his stair in wet boots.',
 });

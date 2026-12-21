@@ -350,7 +350,7 @@ describe('Chapter 1 quest nodes speak by stage (A14, ledger plan/ballots/narrato
     };
 
     it("pins the Ends lines of C-01, C-02 and C-03 and C-04's as turn-in lines", () => {
-        expect(questPayload('bw-c2').turnInLine).toBe("Abel Corse says, Seven living. Tell her that her brother is one of the seven. Tell her the master is not.");
+        expect(questPayload('bw-c2').turnInLine).toBe("Abel Corse says, Seven living. Tell her that her brother is one of the seven. The master lives too. Tell her the master will not come home.");
         expect(questPayload('bw-l5').turnInLine).toBe("Enoch Marrable says, Entered as lit. It was not lit. Your man saw the sea door under the keep, standing open, and the light of it laid along the head. They paid me a key when they took the lamp. I have not used it.");
         expect(questPayload('bw-k1').turnInLine).toBe("Serjeant Dunmore says, None to pass without the key. That is the key. Then those are the orders. If he knows you in there, tell him. No. Tell him nothing. Pass.");
         expect(questPayload('bw-b1').turnInLine).toBe("Tolliver Pease says, Well. He is done, then. I heard it in the chain, it has gone slack as a widow's purse. Cross. No charge. There is no one left to charge it to.");

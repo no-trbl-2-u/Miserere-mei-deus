@@ -107,7 +107,7 @@ export const breakwaterLayout: MapLayout = {
         // ── the windmill and the west ──
         { id: 'bw-w1', ...at('bw-w1'), label: 'The Windmill', description: 'Sails lashed, stones still. The miller\'s widow waits in the door for a boat that did not come.' },
         { id: 'bw-w2', ...at('bw-w2'), label: 'The Gallows Crossroads', description: 'The frame was the old gallows. They hung a cresset on it when its law was forgotten.' },
-        { id: 'bw-w3', ...at('bw-w3'), label: 'The Field Road', description: 'No one has sown these fields since the lamp came down. The grain comes up grey regardless.' },
+        { id: 'bw-w3', ...at('bw-w3'), label: 'The Field Road', description: 'No one has sown these fields since the Lamp came down. The grain comes up grey regardless.' },
         { id: 'bw-w4', ...at('bw-w4'), label: 'The West Cliff Road', description: 'A ledge out of the wind. Below it the drowned are rowed to the keep by night.' },
         { id: 'bw-w5', ...at('bw-w5'), label: 'The Keep Causeway', description: 'Under water twice a day. Some who crossed on the turn are on it still.' },
         // ── the keep ──
