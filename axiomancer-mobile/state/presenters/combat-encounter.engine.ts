@@ -2235,7 +2235,7 @@ const ENEMY_COUNTER_GLOSS = {
     ledger: 'The Tithe-Collector counts every card you scrap and every Conviction you spend. His Audit reads it, then it clears.',
     curfew: "A curfew: this turn only this many more cards can be played, FREE or PAID. It ends at the foe's next turn.",
     verse: 'Verses the choir has sung. Each Hymn adds one. Crescendo hits for each. The Amen spends them all, hitting and mending for each.',
-    lamp: 'The Lamplighter\'s lamp. While Lit its intents show and its Wick-Lash sets you alight. A Shutter puts it Dark, and while Dark every intent reads UNKNOWN and Glare is skipped. Lure Light lights it again. Once The Lamp Goes Out it stays Dark.',
+    lamp: 'The Glass-Boy\'s lamp. While Lit its intents show and its Wick-Lash sets you alight. A Shutter puts it Dark, and while Dark every intent reads UNKNOWN and Glare is skipped. Lure Light lights it again. Once The Lamp Goes Out it stays Dark.',
     bait: "The Wrecker's Bait reads your turn end. End your turn with GUARD up and it takes WARD instead. End it without GUARD and it hits you.",
 } as const;
 

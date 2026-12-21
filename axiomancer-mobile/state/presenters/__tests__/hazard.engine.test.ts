@@ -42,7 +42,7 @@ describe('hazard presenter — reveal phase', () => {
         expect(vm.active).toBe(true);
         expect(vm.phase).toBe('route-select');
         expect(vm.title).toBe('THE FAILING LEDGE');
-        expect(vm.scenario).toContain('paid by the step');
+        expect(vm.scenario).toContain('meant to come back down it');
         expect(vm.hand).toHaveLength(5);
         expect(vm.dice).toHaveLength(0);
         expect(vm.routeChoices.map((r) => r.key)).toEqual(['safe', 'risk']);

@@ -29,7 +29,7 @@ function lighthouse(seed: string): CombatEncounterState {
 }
 
 /** The first run seed whose draw at `bw-l4` is the named foe. */
-function drawn(name: 'The Lamplighter' | 'The Wrecker'): CombatEncounterState {
+function drawn(name: 'The Glass-Boy' | 'The Wrecker'): CombatEncounterState {
     for (let i = 0; i < 40; i++) {
         const s = lighthouse(`fixture-en1k-bw-l4-${i}`);
         if (s.enemy.name === name) return s;
@@ -49,7 +49,7 @@ const chip = (s: CombatEncounterState, id: string): CombatEffectChipVM | undefin
 
 describe('the lighthouse path stages one of its two elites', () => {
     it('the Lamplighter and the Wrecker, each with its stand-in portrait and two unnamed DANGERs', () => {
-        const lamp = buildCombatViewModel(drawn('The Lamplighter'));
+        const lamp = buildCombatViewModel(drawn('The Glass-Boy'));
         expect(lamp.enemy.artKey).toBe('lamplighter');
         expect(lamp.enemy.dangers?.map((d) => d.name)).toEqual([null, null]);
         const wreck = buildCombatViewModel(drawn('The Wrecker'));
@@ -60,7 +60,7 @@ describe('the lighthouse path stages one of its two elites', () => {
 
 describe('A16 — the Lamplighter\'s lamp on its pane', () => {
     it('opens Lit: a state chip with no badge number, and its intents named', () => {
-        const s = at(drawn('The Lamplighter'), 'Wick-Lash', 0);
+        const s = at(drawn('The Glass-Boy'), 'Wick-Lash', 0);
         const lit = chip(s, 'enemy-counter-lamp')!;
         expect(lit).toMatchObject({ noBadge: true, caption: 'Its intents show', glyph: { label: 'Lit' } });
         expect(lit.gloss).toMatch(/Glare is skipped/);
@@ -70,7 +70,7 @@ describe('A16 — the Lamplighter\'s lamp on its pane', () => {
     });
 
     it('while Dark every intent reads UNKNOWN with no name, the next preview too', () => {
-        const s = { ...at(drawn('The Lamplighter'), 'Wick-Lash', 0), enemyRiders: { lamp: 'dark' as const } };
+        const s = { ...at(drawn('The Glass-Boy'), 'Wick-Lash', 0), enemyRiders: { lamp: 'dark' as const } };
         const intent = buildCombatViewModel(s).enemy.intent;
         expect([intent.type, intent.label, intent.moveName, intent.description]).toEqual(['unknown', 'UNKNOWN', null, '']);
         expect([intent.next?.type, intent.next?.moveName]).toEqual(['unknown', null]);
@@ -83,19 +83,19 @@ describe('A16 — the Lamplighter\'s lamp on its pane', () => {
     });
 
     it('once Lure Light has lit it, phase 1\'s own Shutter can relight it too', () => {
-        const s = { ...at(drawn('The Lamplighter'), 'Wick-Lash', 1), enemyRiders: { lamp: 'dark' as const } };
+        const s = { ...at(drawn('The Glass-Boy'), 'Wick-Lash', 1), enemyRiders: { lamp: 'dark' as const } };
         const dark = chip(s, 'enemy-counter-lamp')!;
         expect(dark).toMatchObject({ glyph: { label: 'Dark' }, caption: 'Its intents read UNKNOWN' });
         expect(effectChipA11y(dark)).toContain('until a Shutter lights it again');
     });
 
     it('a DANGER while Dark reads UNKNOWN too', () => {
-        const s = { ...at(drawn('The Lamplighter'), 'Lure Light', 1), enemyRiders: { lamp: 'dark' as const } };
+        const s = { ...at(drawn('The Glass-Boy'), 'Lure Light', 1), enemyRiders: { lamp: 'dark' as const } };
         expect(buildCombatViewModel(s).enemy.intent.type).toBe('unknown');
     });
 
     it('once the lamp is out the chip says so, and that it lasts the fight', () => {
-        const s = { ...at(drawn('The Lamplighter'), 'Wick-Lash', 2), enemyRiders: { lamp: 'out' as const } };
+        const s = { ...at(drawn('The Glass-Boy'), 'Wick-Lash', 2), enemyRiders: { lamp: 'out' as const } };
         const out = chip(s, 'enemy-counter-lamp')!;
         expect(out).toMatchObject({ glyph: { label: 'Dark' }, caption: 'The lamp is out for good' });
         expect(effectChipA11y(out)).toContain('for the rest of the fight');
@@ -103,7 +103,7 @@ describe('A16 — the Lamplighter\'s lamp on its pane', () => {
     });
 
     it('the lamp stands only on the Lamplighter\'s side', () => {
-        const s = drawn('The Lamplighter');
+        const s = drawn('The Glass-Boy');
         expect(buildCombatViewModel(s).player.effects.some((e) => e.effectId === 'enemy-counter-lamp')).toBe(false);
         expect(chip(drawn('The Wrecker'), 'enemy-counter-lamp')).toBeUndefined();
     });

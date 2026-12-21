@@ -283,9 +283,9 @@ async function newGame(page, baseUrl) {
 
     // D31: a new game opens on the windmill's arrival scene, not a rest.
     await waitFor(page, 'cutscene-advance', 'the windmill arrival scene')
-    // S-01 is four panels, each over 240 characters, so eight pages ("1 of 8" .. "8 of 8", NV1o): the windmill
-    // is named on the fifth page (the third panel's first), Ann Greave on the seventh (the fourth panel's first).
-    const PAGES = 8
+    // S-01 is four panels, each over 240 characters, so nine pages ("1 of 9" .. "9 of 9", NV1o; the first panel splits in three): the windmill
+    // is named on the sixth page (the third panel's first), Ann Greave on the eighth (the fourth panel's first).
+    const PAGES = 9
     const panels = []
     for (let k = 0; k < PAGES; k++) {
         await waitFor(page, `cutscene-line-${k}`, `the windmill scene, page ${k + 1}`, 5000)
@@ -297,7 +297,7 @@ async function newGame(page, baseUrl) {
             await sleep(900)
         }
     }
-    if (!/windmill/i.test(panels[4]) || !/Ann Greave/.test(panels[6])) fail('the opening scene is not the windmill arrival')
+    if (!/windmill/i.test(panels[5]) || !/Ann Greave/.test(panels[7])) fail('the opening scene is not the windmill arrival')
     log('new game: windmill arrival scene')
     await playOutCutscene(page)
 

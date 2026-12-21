@@ -96,7 +96,7 @@ describe('A16 — the Lamplighter plays exactly the Appendix', () => {
     it('is a registered elite with its own id, portrait key, VITAE and enemy words', () => {
         expect(ENEMY_REGISTRY.lamplighter).toBe(Lamplighter);
         expect(Lamplighter).toMatchObject({
-            id: 'enemy-lamplighter', portraitAsset: 'lamplighter', name: 'The Lamplighter',
+            id: 'enemy-lamplighter', portraitAsset: 'lamplighter', name: 'The Glass-Boy',
             difficulty: 'elite', level: 7,
         });
         expect(lamplighter.maxHealth).toBe(enemyVitae(7, 'elite'));

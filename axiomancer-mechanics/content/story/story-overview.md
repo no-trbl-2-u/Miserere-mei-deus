@@ -414,6 +414,49 @@ them and sends a change through `/bug`.
 8. **The rotation:** it runs per map in meeting order. The door fights and
    the deep stair stand outside it at stop 5.
 
+## Continuity rulings (T, 2026-12-20)
+
+From the Chapter 1 continuity pass (`docs/reports/narrative/2026-12-20-ch1-swaps.md`).
+
+1. **The Keeper's road (Confirmed by T, 2026-12-20).** The Keeper followed
+   the Lamp down and has not left the Deep since. Lines about what he did
+   before the fall stand: he stood under the Lamp young, walked the river
+   bridge before any chain was drawn on it, and knew the coast. What he knows
+   of the surface since the fall, he knows from the tally. He has never stood
+   in the Saint's room, and he did not see any coast build its fire.
+2. **The Lamp needed no tending (Default, T to confirm).** It burned without
+   fuel and left no soot. The lamplighters kept its chain, its glass and the
+   winch. The Keeper's hands are marked by chain and winch, not by soot.
+3. **Where the Lamp hung (Default, T to confirm).** The whole Lamp hung over
+   the mountain of the Beacon Crags and lit the country from there. It was
+   lowered on its chain down through the mountain into the Deep and broken
+   there. The largest piece still hangs at the bottom. The lamplighters
+   followed it down the stairs and none climbed back. The windmill scene
+   plants this: the Lamp hung "above a mountain inland". The cathedral in the
+   Deep was built under the largest piece after it came down, and its windows
+   face that piece.
+4. **The Keeper's name (Default, T to confirm).** The narrator says "the
+   Keeper" once, at the deep stair: the other lamplighters called him the
+   Keeper, for he kept the count.
+5. **Facts the swaps rely on (Default, T to confirm; each is the smallest that
+   served):**
+   - The harbour's lamp is the whole of the Saint's piece: a splinter of the
+     Lamp no longer than a thumb (far bank, CH1-04, CH1-32).
+   - The harbour's lamp left the tower on the short chain Osric Kell forged,
+     carried by a paid man down the tower stair and across the causeway at the
+     ebb (CH1-19; the cast sheet's chain is kept).
+   - The key was paid to the town's warden when the lamp was taken. The
+     Breakwater was paid it; it did not pay it (CH1-10, CH1-11, CH1-30,
+     CH1-41).
+   - The Breakwater foe once called the Lamplighter is the Glass-Boy. He swept
+     the tower's glass and stair as a boy. "Lamplighter" names only the
+     lamplighters of the Lamp, the Keeper among them (CH1-15 to CH1-17; ruling
+     9 leaves every enemy name but the Saint's open).
+   - Abel Corse lives. He will not go home to the town (CH1-06, CH1-29).
+   - The beacon counts a piece of the Lamp on the road to the stair as fire on
+     the stair. That road begins at the river bridge, so the beacon was lit the
+     night the penitent crossed it with the harbour's piece (CH1-08).
+
 ## Open questions
 
 1. The wording of every Chapter 1 line: drafted, not yet approved by T.

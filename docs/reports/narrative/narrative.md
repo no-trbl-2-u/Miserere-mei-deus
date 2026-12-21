@@ -24,9 +24,9 @@ Sections: 1. The Breakwater. 2. The Charcoal Wood, the Beacon Crags and the Lant
 
 *(place name in the chapter's node list)* Windmill <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:238@f06fcd50 BREAKWATER_CHAPTER_KINDS.bw-w1.place -->
 
-*(scene, once a run, before the node's own event)* Before the roads there was one lamp over all this country. It hung from a chain of four hundred links and burned without oil or tending, and whatever stood beneath it cast no shadow, neither man nor beast nor standing stone. I know the count of the links. The shadows it forbade did not perish. They went into the sea, and the folk of this coast call them the Owed. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:503@f06fcd50 BW_NODE_SCENES.scene.before.lines -->
+*(scene, once a run, before the node's own event)* Before the roads there was one Lamp over all this country. It hung above a mountain inland from a chain of four hundred links and burned without oil or tending, and whatever stood beneath it cast no shadow, neither man nor beast nor standing stone. I know the count of the links. The shadows it forbade did not perish. They went into the sea, and the folk of this coast call them the Owed. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:503@f06fcd50 BW_NODE_SCENES.scene.before.lines -->
 
-*(scene, once a run, before the node's own event)* Then the lamp was let down and broken, and the pieces were carried off like the relics of a murdered saint to the houses of those who could pay. You come to the coast in the age that followed, on foot, through fields gone to thistle and dock and the grey stalks of a grain no one has sown in living memory. The sea beyond is black from shore to rim. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:504@f06fcd50 BW_NODE_SCENES.scene.before.lines -->
+*(scene, once a run, before the node's own event)* Then the Lamp was let down and broken, and the pieces were carried off like the relics of a murdered saint to the houses of those who could pay. You come to the coast in the age that followed, on foot, through fields gone to thistle and dock and the grey stalks of a grain no one has sown since the Lamp came down. The sea beyond is black from shore to rim. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:504@f06fcd50 BW_NODE_SCENES.scene.before.lines -->
 
 *(scene, once a run, before the node's own event)* A windmill stands on the headland with its sails lashed and its stones still. Below it lies a walled harbour built against a reef that curves out of the surf pale and toothed, and on the far head a tower with no fire in it. A woman waits in the door of the mill. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:505@f06fcd50 BW_NODE_SCENES.scene.before.lines -->
 
@@ -56,7 +56,7 @@ Sections: 1. The Breakwater. 2. The Charcoal Wood, the Beacon Crags and the Lant
 
 *(node name on the map)* The Field Road <!-- axiomancer-mobile/state/exploration-maps/breakwater.layout.ts:110@f06fcd50 breakwaterLayout.nodes.label -->
 
-*(node description on the map)* No one has sown these fields since the lamp came down. The grain comes up grey regardless. <!-- axiomancer-mobile/state/exploration-maps/breakwater.layout.ts:110@f06fcd50 breakwaterLayout.nodes.description -->
+*(node description on the map)* No one has sown these fields since the Lamp came down. The grain comes up grey regardless. <!-- axiomancer-mobile/state/exploration-maps/breakwater.layout.ts:110@f06fcd50 breakwaterLayout.nodes.description -->
 
 *(place name in the chapter's node list)* Field road <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:240@f06fcd50 BREAKWATER_CHAPTER_KINDS.bw-w3.place -->
 
@@ -246,7 +246,7 @@ Sections: 1. The Breakwater. 2. The Charcoal Wood, the Beacon Crags and the Lant
 
 *(scene, once a run, before the node's own event)* The lord of the place lies beyond the lamp. Thirty years in that light have taken the edges from him, and he is grown long and pale and scaled, with an old man's face still set in the front of him, its eyes shut. About him on the floor lie the tithes of all those years, laid out in rows, and not one of them has been let to rot. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:715@f06fcd50 BW_NODE_SCENES.scene.before.lines -->
 
-*(scene, once a run, before the node's own event)* He turns toward you what serves him for a face. I have stood in that room. I will not tell you when. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:716@f06fcd50 BW_NODE_SCENES.scene.before.lines -->
+*(scene, once a run, before the node's own event)* He turns toward you what serves him for a face. I know what was paid for this room, and by whom, to the shilling. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:716@f06fcd50 BW_NODE_SCENES.scene.before.lines -->
 
 *(arrival card, last panel, before the fight)* His eyes open. Thirty years he kept them shut upon what he bought, and now he looks, and what he sees is a thief come down his stair in wet boots. <!-- axiomancer-mechanics/src/World/MapEvents/arrival-lines.ts:52@f06fcd50 BREAKWATER_ARRIVAL_LINES.bw-k2 -->
 
@@ -352,13 +352,13 @@ Sections: 1. The Breakwater. 2. The Charcoal Wood, the Beacon Crags and the Lant
 
 *(place name in the chapter's node list)* Far bank <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:263@f06fcd50 BREAKWATER_CHAPTER_KINDS.bw-b2.place -->
 
-*(scene, once a run, before the node's own event)* From the far bank you look back. The keep is dark and the tower is dark. What you carried out of that room is a splinter no longer than your thumb, white and cold to hold. The town has watched you go. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:777@f06fcd50 BW_NODE_SCENES.scene.before.lines -->
+*(scene, once a run, before the node's own event)* From the far bank you look back. The keep is dark and the tower is dark. What you carried out of that room is the whole of the harbour's lamp, a splinter of the Lamp no longer than your thumb, white and cold to hold. The town has watched you go. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:777@f06fcd50 BW_NODE_SCENES.scene.before.lines -->
 
 *(scene, once a run, before the node's own event)* At nightfall they come out along the cliff with timber and pitch. You watch them build the fire with their own hands on the head above the reef. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:778@f06fcd50 BW_NODE_SCENES.scene.before.lines -->
 
 *(scene, once a run, before the node's own event)* Then they go down to the rail and stand in a row with their children before them and wait, and someone has brought the book. Ann Greave stands at the rail with her brother beside her and holds his sleeve. Beyond the reef the black water has begun to move toward the fire. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:779@f06fcd50 BW_NODE_SCENES.scene.before.lines -->
 
-*(scene, once a run, before the node's own event)* I have seen it done on other coasts. Inland a mountain you had taken for cloud shows one point of fire near its summit, and it was not there at dusk. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:780@f06fcd50 BW_NODE_SCENES.scene.before.lines -->
+*(scene, once a run, before the node's own event)* Other coasts have built the same fire, and I have each one entered, and what came to it. Inland a mountain you had taken for cloud shows one point of fire near its summit, and it was not there at dusk. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:780@f06fcd50 BW_NODE_SCENES.scene.before.lines -->
 
 *(travel prompt)* Behind you Tolliver Pease keeps a chain gone slack. Ahead the road runs into a wood full of smoke. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:330@f06fcd50 TRAVEL.bw-b2.prompt -->
 
@@ -538,7 +538,7 @@ Sections: 1. The Breakwater. 2. The Charcoal Wood, the Beacon Crags and the Lant
 
 *(refusal, if you reach it before the earlier quest is taken)* The men by the fire look past you. You were not sent, and they have nothing for one who was not sent. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:289@f06fcd50 QUEST_NODES.bw-c2.lockedLine -->
 
-*(once the earlier quest is ready to turn in, or turned in)* Abel Corse says, Seven living. Tell her that her brother is one of the seven. Tell her the master is not. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:288@f06fcd50 QUEST_NODES.bw-c2.turnInLine -->
+*(once the earlier quest is ready to turn in, or turned in)* Abel Corse says, Seven living. Tell her that her brother is one of the seven. The master lives too. Tell her the master will not come home. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:288@f06fcd50 QUEST_NODES.bw-c2.turnInLine -->
 
 *(the giver's line)* Abel Corse says, Ask the man in the tower who lit it. The master would know that much. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:287@f06fcd50 QUEST_NODES.bw-c2.description -->
 
@@ -558,7 +558,7 @@ Sections: 1. The Breakwater. 2. The Charcoal Wood, the Beacon Crags and the Lant
 
 *(place name in the chapter's node list)* Lighthouse path <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:267@f06fcd50 BREAKWATER_CHAPTER_KINDS.bw-l4.place -->
 
-*(arrival card, last panel, before the fight)* Each dusk the warden climbs this path to log a light that is not there, and strange ships steer for it onto the reef. He climbs looking at his feet. <!-- axiomancer-mechanics/src/World/MapEvents/arrival-lines.ts:50@f06fcd50 BREAKWATER_ARRIVAL_LINES.bw-l4 -->
+*(arrival card, last panel, before the fight)* The charts inland still show a light on this head, and strange ships steer for it onto the reef. Something keeps this path at night, between the dark tower and the sea. <!-- axiomancer-mechanics/src/World/MapEvents/arrival-lines.ts:50@f06fcd50 BREAKWATER_ARRIVAL_LINES.bw-l4 -->
 
 ### The Boat Sheds
 
@@ -672,7 +672,7 @@ Two hundred and twelve paces from the chain into the smoke. <!-- axiomancer-mobi
 
 *(plays on arriving at the River Bridge, the first node)*
 
-The bridge is two hundred and twelve paces from the chain to the far bank. I have walked it both ways. At the middle the water under you turns from clear to grey. The smoke that stood over this country all down the coast comes to meet you, and it smells of wet sod and of what lies under the sod. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:829@f06fcd50 cwArrival.lines -->
+The bridge is two hundred and twelve paces from the chain to the far bank. I walked it both ways before ever a chain was drawn across it. At the middle the water under you turns from clear to grey. The smoke that stood over this country all down the coast comes to meet you, and it smells of wet sod and of what lies under the sod. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:829@f06fcd50 cwArrival.lines -->
 
 *(plays on arriving at the River Bridge, the first node)*
 
@@ -948,7 +948,7 @@ Snow to the eaves of an iron house, and a fire inside that faces down. <!-- axio
 
 *(fight: shown on the narrator card before the foe is revealed, then as the foe's own description)*
 
-The beacon burns on the summit in an iron house, and its glass is turned down a shaft into the mountain. Frost has rimed the eyes that watch it half blind. It was lit the night you crossed the bridge. It was lit for you. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:1009@f06fcd50 BC_ENCOUNTER_FOES.bc-2.description -->
+The beacon's glass is turned down a shaft into the mountain, and frost has rimed the eyes that watch it. It was lit the night you carried the harbour's piece over the bridge, onto the road to the stair. It was lit for you. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:1009@f06fcd50 BC_ENCOUNTER_FOES.bc-2.description -->
 
 #### The Hanging Lake <!-- axiomancer-mobile/state/exploration-maps/beacon-crags.layout.ts:71@f06fcd50 beaconCragsLayout.nodes.label -->
 
@@ -1158,7 +1158,7 @@ The stair from under the ice comes out through the roof of a cavern and goes dow
 
 *(plays on arriving at the Surface Stair, the first node)*
 
-Nine hundred and twelve steps to the floor. I have counted them going down and never coming up. I am near now. The pieces in your coat shift against each other as you descend, as dogs will turn toward a house they know. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:1137@f06fcd50 ldArrival.lines -->
+Nine hundred and twelve steps to the floor. I counted them once, going down, and I have not climbed them since. I am near now. The pieces in your coat shift against each other as you descend, as dogs will turn toward a house they know. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:1137@f06fcd50 ldArrival.lines -->
 
 *(the arrival scene's one-line description)*
 
@@ -1194,7 +1194,7 @@ The north aqueduct runs dry along its whole length. When the district it fed mis
 
 *(node blurb on the map)*
 
-Its windows face up, to the Lamp. Once nothing in this nave cast a shadow. <!-- axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts:78@f06fcd50 lanternDeepLayout.nodes.description -->
+Its windows face up, to the great light. Once nothing in this nave cast a shadow. <!-- axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts:78@f06fcd50 lanternDeepLayout.nodes.description -->
 
 #### The West Tunnel <!-- axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts:80@f06fcd50 lanternDeepLayout.nodes.label -->
 
@@ -1294,11 +1294,11 @@ Ivo Bask says, Two thousand and six. That is the cradle on the anvil. He stamps 
 
 *(node blurb on the map)*
 
-A vault door with no keyhole. The key the Breakwater paid would fit nothing here. <!-- axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts:91@f06fcd50 lanternDeepLayout.nodes.description -->
+A vault door with no keyhole. The key the Breakwater was paid would fit nothing here. <!-- axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts:91@f06fcd50 lanternDeepLayout.nodes.description -->
 
 *(sealed door scene, nothing opens)*
 
-A door is set in the rock, older than the city, and it has no keyhole and no handle and no seam you can find with your nails. The key the Breakwater paid for its lamp would fit nothing here. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:1197@f06fcd50 ldVaultDoor.entries.payload.lines -->
+A door is set in the rock, older than the city, and it has no keyhole and no handle and no seam you can find with your nails. The key the Breakwater was paid for its lamp would fit nothing here. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:1197@f06fcd50 ldVaultDoor.entries.payload.lines -->
 
 *(sealed door scene, nothing opens)*
 
@@ -1306,7 +1306,7 @@ No air comes under it and no sound. Whatever is behind it is not for this road, 
 
 *(the scene's one-line description)*
 
-A sealed vault door in the rock with no keyhole. The key the Breakwater paid for its lamp would fit nothing here, and the door is not yet yours to open. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:1200@f06fcd50 ldVaultDoor.entries.payload.description -->
+A sealed vault door in the rock with no keyhole. The key the Breakwater was paid for its lamp would fit nothing here, and the door is not yet yours to open. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:1200@f06fcd50 ldVaultDoor.entries.payload.description -->
 
 #### The East Stairs <!-- axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts:94@f06fcd50 lanternDeepLayout.nodes.label -->
 
@@ -1316,7 +1316,7 @@ The lamplighters' poles lean by the door. Forty one. There were forty two. <!-- 
 
 *(camp: a place to rest)*
 
-The lamplighters came down these stairs behind the Lamp and none climbed back. Their poles lean by the door, a soot rag knotted at each hook. Forty one. There were forty two. You sleep beside them, and I do not count them again. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:1165@f06fcd50 LD_CAMP_NODES.ld-17 -->
+The lamplighters came down these stairs behind the Lamp and none climbed back. Their poles lean by the door, a glass cloth knotted at each hook. Forty one. There were forty two. You sleep beside them, and I do not count them again. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:1165@f06fcd50 LD_CAMP_NODES.ld-17 -->
 
 #### The Ruined City <!-- axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts:93@f06fcd50 lanternDeepLayout.nodes.label -->
 
@@ -1340,7 +1340,7 @@ Past the ruined city the floor of the Deep breaks off, and a stair goes down int
 
 *(sealed terminal scene, no travel follows)*
 
-That man is me, and the pole is mine. I have told you this road from the windmill down, and told it true, and I have left out one thing. I was the last lamplighter. I was paid to let the Lamp down, and I took the coin, and I turned the winch. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:1217@f06fcd50 ldDeepStair.entries.payload.lines -->
+That man is me, and the pole is mine. I have told you this road from the windmill down, and told it true, and I have left out one thing. I was the last lamplighter. We kept the Lamp's chain and its glass, and the others called me the Keeper, for I kept the count. I was paid to let the Lamp down, and I took the coin, and I turned the winch. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:1217@f06fcd50 ldDeepStair.entries.payload.lines -->
 
 *(sealed terminal scene, no travel follows)*
 
@@ -1356,7 +1356,7 @@ The pieces in your coat have not lain quiet together since the Wood. They want t
 
 *(sealed terminal scene, no travel follows)*
 
-So I ask it of you. Give them to me, the harbour's splinter and the Collier's piece and the Beaconward's and the Creditor's pledge. I hold out my hands. They are black to the wrist with the soot of the first light, and the left thumbnail is split, from the winch. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:1221@f06fcd50 ldDeepStair.entries.payload.lines -->
+So I ask it of you. Give them to me, the harbour's splinter and the Collier's piece and the Beaconward's and the Creditor's pledge. I hold out my hands. The palms are scored across where the chain ran through them, and the left thumbnail is split, from the winch. <!-- axiomancer-mechanics/src/World/MapEvents/content.ts:1221@f06fcd50 ldDeepStair.entries.payload.lines -->
 
 *(the scene's one-line description)*
 
@@ -1435,7 +1435,7 @@ It was a common crab once, no bigger than a hand, and it lived as its kind live,
 
 Quay-Crab <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:2053@f06fcd50 QuayCrab.mercyEntry.title -->
 
-It keeps a place in the mud below the gallows road, a hollow scraped clean, and it lays there the things it has held longest. A buckle. A boot heel. A finger bone it will not eat. Spared, it went back to that hollow and not to the quays, and turned each thing over in its claw, and set them down again in their order. It was never taught to count. It counts. <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:2055@f06fcd50 QuayCrab.mercyEntry.body -->
+It keeps a place in the mud under the crane quay, a hollow scraped clean, and it lays there the things it has held longest. A buckle off the gallows road. A boot heel. A finger bone it will not eat. Spared, it backed under the quay to that hollow, and turned each thing over in its claw, and set them down again in their order. It was never taught to count. It counts. <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:2055@f06fcd50 QuayCrab.mercyEntry.body -->
 
 ### Coralback <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:2139@f06fcd50 Coralback.name -->
 
@@ -1467,7 +1467,7 @@ It climbs the harbour steps toward the upper town, where every window faces the 
 
 *(only if the mercy check appears at the killing blow and you spare it)*
 
-It climbs on toward the good houses. They will take it in for the crown. <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:2150@f06fcd50 Coralback.mercyLines.spare -->
+It turns on the step and looks back down at the harbour a long while. By morning it is climbing again. <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:2150@f06fcd50 Coralback.mercyLines.spare -->
 
 *(only if the mercy check appears at the killing blow and you finish it)*
 
@@ -1507,7 +1507,7 @@ It grew under the harbour light pier when there was still a light there. Each du
 
 Coralback <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:2172@f06fcd50 Coralback.mercyEntry.title -->
 
-Let go, it did not climb on. It turned on the step and looked down the way it had come, to the harbour and the pier and the cold iron post at the pier end. It held there a long while. Then it went down and not up, and laid its crown against the foot of the post as it lay once beneath the flame, and stayed until the tide came for it. By morning it was climbing again. It does not remember that it stopped. <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:2174@f06fcd50 Coralback.mercyEntry.body -->
+Let go, it did not climb on. It turned on the step and looked down the way it had come, to the harbour light pier and the cold iron post that stands on it. It held there a long while. Then it went down and not up, and laid its crown against the foot of the post as it lay once beneath the flame, and stayed until the tide came for it. By morning it was climbing again. It does not remember that it stopped. <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:2174@f06fcd50 Coralback.mercyEntry.body -->
 
 ### Net-Mender <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:750@f06fcd50 NetMender.name -->
 
@@ -1682,7 +1682,7 @@ It came up out of the hulls the town drags ashore. This has been a year of poor 
 
 *(only if the mercy check appears at the killing blow and you spare it)*
 
-It slips back under the hulls. The town will feed it a stranger before it starves. <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:2090@f06fcd50 BilgeStalker.mercyLines.spare -->
+It crouches in the ditch and watches the shuttered houses. The town would feed it a stranger before it let it starve. <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:2090@f06fcd50 BilgeStalker.mercyLines.spare -->
 
 *(only if the mercy check appears at the killing blow and you finish it)*
 
@@ -1730,7 +1730,7 @@ Spared, it crouched at the roadside and did not run. Close to, it is smaller tha
 
 *(description; shown in the Foes ledger once you have met it)*
 
-The sea took them as they rowed home from the chapel on the cliff, the whole congregation in one boat in one squall. Under the cliff they hold the service still. The hymn is heard but ignored by those who know better.<!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1297@f06fcd50 CaveChoir.description -->
+The sea took them as they rowed home from the chapel on the cliff, the whole congregation in one boat in one squall. Under the cliff they hold the service still. The town has learned not to hear the hymn.<!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1297@f06fcd50 CaveChoir.description -->
 
 *(move; also used by Curfew-Ringer)*
 
@@ -1810,7 +1810,7 @@ Spared, the two who led the singing fell silent, and the voices behind them in t
 
 *(description; shown in the Foes ledger once you have met it)*
 
-Every light on this coast is owed for, and someone must call to collect. He no longer remembers why he must. His will went from him many moons ago, but the collecting did not.<!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1223@f06fcd50 TitheCollector.description -->
+Every light on this coast is owed for, and someone must call to collect. He was a clerk of the town's book once. He went down into this cave to make a count come right, and he is counting yet.<!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1223@f06fcd50 TitheCollector.description -->
 
 *(move)*
 
@@ -1947,7 +1947,7 @@ Saltwick Swarm <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1929@f06fcd5
 
 Spared, the five drew apart and hung over the still water at the height of a man's chest, each where a lantern would hang at the bow of a boat. Five boats went out from the cove that winter and none came in. The lights keep the places, bow and bow and bow, and go out on the ebb in their order and come in again on the flood. They have never set a pot. They do not know the boats are gone. They only know where the light should be. <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1931@f06fcd50 SaltwickSwarm.mercyEntry.body -->
 
-### The Lamplighter <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1513@f06fcd50 Lamplighter.name -->
+### The Glass-Boy <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1513@f06fcd50 Lamplighter.name -->
 
 *(elite; Breakwater, Lighthouse path: one of Lamplighter or Wrecker, drawn at random with equal odds)*
 
@@ -1992,7 +1992,7 @@ He climbs the lighthouse path each night with a lantern, as though the tower wer
 
 *(only if the mercy check appears at the killing blow and you spare it)*
 
-He goes on up the path with his lantern, late to a dark tower whose glass still wants sweeping. No one else has climbed to it in years. <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1565@f06fcd50 Lamplighter.mercyLines.spare -->
+He goes on up the path with his lantern, late to a dark tower whose glass still wants sweeping. The warden passes him on the stair each dusk and does not look up. <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1565@f06fcd50 Lamplighter.mercyLines.spare -->
 
 *(only if the mercy check appears at the killing blow and you finish it)*
 
@@ -2024,13 +2024,13 @@ A small flame, bought in the town, and it is enough. You go down on the loose st
 
 *(journal entry; shown in the Foes ledger once you have beaten it, spared or felled)*
 
-The Lamplighter <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1543@f06fcd50 Lamplighter.journalEntry.title -->
+The Glass-Boy <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1543@f06fcd50 Lamplighter.journalEntry.title -->
 
-He came to the tower as a boy to sweep and was never more than that. The lamp wanted no oil and no trimming, so the work was all in the glass and the stair, and he did both and was glad of them. He was on the stair the evening the lamp went down past him on the shoulders of paid men. He stood aside to let it by. He did not think to ask where it was going. He has never forgiven himself for standing aside, and so he climbs. <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1545@f06fcd50 Lamplighter.journalEntry.body -->
+He came to the tower as a boy to sweep and was never more than that. The lamp wanted no oil and no trimming, so the work was all in the glass and the stair, and he did both and was glad of them. He was on the stair the evening the lamp went down past him on a short chain, in a paid man's fist. He stood aside to let it by. He did not think to ask where it was going. He has never forgiven himself for standing aside, and so he climbs. <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1545@f06fcd50 Lamplighter.journalEntry.body -->
 
 *(mercy entry; shown in the Foes ledger only once you have spared it)*
 
-The Lamplighter <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1554@f06fcd50 Lamplighter.mercyEntry.title -->
+The Glass-Boy <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1554@f06fcd50 Lamplighter.mercyEntry.title -->
 
 Spared, he held up his lantern to see who had let him go, as he held it up on the stair for the men going by. The flame in it is a common flame, bought in the town, and he pays for it every week, as every light on this coast is paid for. He has paid since the night of the sale and kept every receipt in his coat. Then he turned and went on up the path, late, and careful of the loose step near the top. <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1556@f06fcd50 Lamplighter.mercyEntry.body -->
 
@@ -2227,7 +2227,7 @@ He was left on the tide line as an offering for the one in the keep, and the sea
 
 *(only if the mercy check appears at the killing blow and you spare it)*
 
-You leave him the other half. He sits back down on the causeway to wait for the tide, as his father told him to, because no one has ever told him he may stop. <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1494@f06fcd50 TideGate.mercyLines.spare -->
+You leave him the other half. He looks along the causeway to the town and then to the keep, and no one tells him which. He goes toward the keep. <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1494@f06fcd50 TideGate.mercyLines.spare -->
 
 *(only if the mercy check appears at the killing blow and you finish it)*
 
@@ -2324,7 +2324,7 @@ So small a blow, after thirty years. He bought the light to keep it safe, and he
 
 *(on death: the line the defeat screen shows, whatever the cause)*
 
-You came down here to stand in the light and be seen. He lays you out among his drowned, whole, in the rows, and looks upon you with his eyes shut. <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1765@f06fcd50 SaintBeneath.causeLines.brutal -->
+You came down here to stand in the light and be seen. He lays you out among his drowned and looks upon you with his eyes open, the first thing he has looked at in thirty years. <!-- axiomancer-mechanics/src/Enemy/enemy.library.ts:1765@f06fcd50 SaintBeneath.causeLines.brutal -->
 
 *(on death: not shown by the defeat screen, which reads only the brutal cause line)*
 
@@ -3416,7 +3416,7 @@ No one is waiting. The words are done. <!-- axiomancer-mobile/state/presenters/d
 
 THE RISING WATER <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:173@f06fcd50 HAZARD_LIBRARY.title -->
 
-Black water comes up the stair faster than you climb it. The sea is older than any stair and in no hurry. What it takes it gives back, changed. <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:174@f06fcd50 HAZARD_LIBRARY.scenario -->
+Black water comes in over the rock faster than you can climb it. The sea is in no hurry. What it takes it gives back, changed. <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:174@f06fcd50 HAZARD_LIBRARY.scenario -->
 
 The cold is at your knees, then your waist. The water does not rage. It rises as it has always risen, and it will be here when you are not. <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:175@f06fcd50 HAZARD_LIBRARY.intro -->
 
@@ -3428,7 +3428,7 @@ THE WATER RISES <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:176
 
 THE LOOSED DOGS <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:221@f06fcd50 HAZARD_LIBRARY.title -->
 
-Dogs on both ridges, every rib showing. No one has fed them in a long while, and they have learned to herd what they cannot run down. <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:222@f06fcd50 HAZARD_LIBRARY.scenario -->
+Dogs on the high ground either side, every rib showing. No one has fed them in a long while, and they have learned to wait for what the low ground slows. <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:222@f06fcd50 HAZARD_LIBRARY.scenario -->
 
 They do not bark. They keep pace on the high ground and close by a little each time you look back. Hunger has made them patient. <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:223@f06fcd50 HAZARD_LIBRARY.intro -->
 
@@ -3440,7 +3440,7 @@ THE PACK CLOSES <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:224
 
 THE CREEPING ROT <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:237@f06fcd50 HAZARD_LIBRARY.title -->
 
-The marsh breathes out a fever older than the road. It has found the cut on your arm and follows the vein up, unhurried. <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:238@f06fcd50 HAZARD_LIBRARY.scenario -->
+A fever older than the road has found a cut on your hand. It follows the vein up, unhurried. <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:238@f06fcd50 HAZARD_LIBRARY.scenario -->
 
 Black lines climb toward the elbow. The fever does not hate you. It does not know you are there. <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:239@f06fcd50 HAZARD_LIBRARY.intro -->
 
@@ -3476,9 +3476,9 @@ THE HUNGER DEEPENS <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:
 
 THE FAILING LEDGE <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:157@f06fcd50 HAZARD_LIBRARY.title -->
 
-The ledge sheds itself into the dark a stone at a time. It was cut by men paid by the step. Those who fell from it were stripped by the same men, and the boots sold to the next to climb. <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:158@f06fcd50 HAZARD_LIBRARY.scenario -->
+The ledge sheds itself into the dark a stone at a time. It was cut for men who meant to come back down it. None did, and no one has mended it since. <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:158@f06fcd50 HAZARD_LIBRARY.scenario -->
 
-The toll men chalked a tally of the fallen on the rock, by the week, and laid wagers on the count. The chalk is fresh. <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:159@f06fcd50 HAZARD_LIBRARY.intro -->
+Rain has taken the edge in bites, and where it is gone the only hold is the rock face. The rock face is wet. <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:159@f06fcd50 HAZARD_LIBRARY.intro -->
 
 THE LEDGE GIVES <!-- axiomancer-mechanics/src/World/Hazard/hazard.content.ts:160@f06fcd50 HAZARD_LIBRARY.boardHeadline -->
 
@@ -4013,7 +4013,7 @@ THE LANTERN DEEP <!-- axiomancer-mobile/state/presenters/story.engine.ts:30@f06f
 
 The one lamp <!-- axiomancer-mechanics/src/Story/story-beats.ts:62@f06fcd50 STORY_BEATS.title -->
 
-There was one lamp over all this country, hung on a chain of four hundred links. It burned without oil, and nothing beneath it cast a shadow. Then it was let down and broken and the pieces were sold to those who could pay. You came to the coast long after, on foot, and at the windmill a woman asked you to find her brother, and no one else would go. <!-- axiomancer-mechanics/src/Story/story-beats.ts:63@f06fcd50 STORY_BEATS.body -->
+There was one Lamp over all this country, hung above a mountain inland on a chain of four hundred links. It burned without oil, and nothing beneath it cast a shadow. Then it was let down and broken and the pieces were sold to those who could pay. You came to the coast long after, on foot, and at the windmill a woman asked you to find her brother, and no one else would go. <!-- axiomancer-mechanics/src/Story/story-beats.ts:63@f06fcd50 STORY_BEATS.body -->
 
 *(told when the scene at The Harbour Light Pier has played)*
 
@@ -4031,7 +4031,7 @@ She lay on the outer reef with her back broken across it. Her nets were aboard a
 
 What the master did <!-- axiomancer-mechanics/src/Story/story-beats.ts:80@f06fcd50 STORY_BEATS.title -->
 
-You found seven men under an overhang where the sea could not see their fire. Abel Corse had been master of the boat for forty years. That night he saw a white light on the head and put her on the rocks himself, and called it home. His daughter's boy was in the bow, eleven years old, and called the rocks twice. <!-- axiomancer-mechanics/src/Story/story-beats.ts:81@f06fcd50 STORY_BEATS.body -->
+You found the boat's men under an overhang where the sea could not see their fire, seven at it and the master apart. Abel Corse had been master of the boat for forty years. That night he saw a white light on the head and put her on the rocks himself, and called it home. His daughter's boy was in the bow, eleven years old, and called the rocks twice. The master lived. The boy did not. <!-- axiomancer-mechanics/src/Story/story-beats.ts:81@f06fcd50 STORY_BEATS.body -->
 
 *(told after the quest "The Light He Saw" is completed)*
 
@@ -4043,11 +4043,11 @@ Enoch Marrable climbed the tower each dusk and entered a light that was not ther
 
 The serjeant's bread <!-- axiomancer-mechanics/src/Story/story-beats.ts:92@f06fcd50 STORY_BEATS.title -->
 
-The warden had been paid a key with the lamp, and he had never turned it. At the keep gate Serjeant Dunmore took it and let you pass, and told you to tell his son nothing. The boy went in at sixteen to serve the lord, and his shadow came out alone that evening. Each night the serjeant kneels and puts bread through the grate, and something takes it. <!-- axiomancer-mechanics/src/Story/story-beats.ts:93@f06fcd50 STORY_BEATS.body -->
+The warden had been paid a key when the lamp was taken, and he had never turned it. At the keep gate Serjeant Dunmore took it and let you pass, and told you to tell his son nothing. The boy went in at sixteen to serve the lord, and his shadow came out alone that evening. Each night the serjeant kneels and puts bread through the grate, and something takes it. <!-- axiomancer-mechanics/src/Story/story-beats.ts:93@f06fcd50 STORY_BEATS.body -->
 
 *(told once the Saint Beneath is beaten, spared or finished)*
 
-The Saint Beneath <!-- axiomancer-mechanics/src/Story/story-beats.ts:98@f06fcd50 STORY_BEATS.title -->
+What the Saint bought <!-- axiomancer-mechanics/src/Story/story-beats.ts:98@f06fcd50 STORY_BEATS.title -->
 
 The lord of the sea keep bought the harbour lamp and sat down beside it to see what a man looked like who cast no shadow. He did not get up. The light took the edges from him year by year, and the town fed him its drowned through the sea door, and called him a saint because the ships still came. He was done now, and the town did not ask how. <!-- axiomancer-mechanics/src/Story/story-beats.ts:99@f06fcd50 STORY_BEATS.body -->
 
@@ -4055,7 +4055,7 @@ The lord of the sea keep bought the harbour lamp and sat down beside it to see w
 
 The fire on the cliff <!-- axiomancer-mechanics/src/Story/story-beats.ts:104@f06fcd50 STORY_BEATS.title -->
 
-From the far bank the keep was dark and the tower was dark. You had carried a splinter of the lamp out of that room, no longer than your thumb. At nightfall the town built a fire on the cliff with its own hands, and stood its children at the rail before it, and waited for what the water would do. Inland a mountain showed one point of fire that had not been there at dusk. <!-- axiomancer-mechanics/src/Story/story-beats.ts:105@f06fcd50 STORY_BEATS.body -->
+From the far bank the keep was dark and the tower was dark. You had carried the harbour's lamp out of that room, a splinter of the Lamp no longer than your thumb. At nightfall the town built a fire on the cliff with its own hands, and stood its children at the rail before it, and waited for what the water would do. Inland a mountain showed one point of fire that had not been there at dusk. <!-- axiomancer-mechanics/src/Story/story-beats.ts:105@f06fcd50 STORY_BEATS.body -->
 
 #### ACT 1 · CHAPTER 2 · THE CHARCOAL WOOD
 

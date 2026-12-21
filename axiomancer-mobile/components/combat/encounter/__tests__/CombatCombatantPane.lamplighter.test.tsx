@@ -28,7 +28,7 @@ const SET = ENEMY_FRAME_SETS['lamplighter'];
 
 function enemyVM(): CombatEnemyPaneVM {
     return {
-        name: 'The Lamplighter', artKey: 'lamplighter', isBoss: false, artNonce: 3,
+        name: 'The Glass-Boy', artKey: 'lamplighter', isBoss: false, artNonce: 3,
         hp: 30, maxHp: 34, hpPct: 0.88, effects: [],
         intent: {
             type: 'attack', icon: 'blade', label: 'wick-lashes', damage: 6, branch: null, next: null,
@@ -70,7 +70,7 @@ function rowOf(cell: number): number {
     return Math.floor(cell / SET.manifest.columns);
 }
 
-describe('The Lamplighter animates in a live encounter (phase AN5d, A5)', () => {
+describe('The Glass-Boy animates in a live encounter (phase AN5d, A5)', () => {
     beforeEach(() => {
         jest.useFakeTimers();
         jest.spyOn(AccessibilityInfo, 'isReduceMotionEnabled')
@@ -81,7 +81,7 @@ describe('The Lamplighter animates in a live encounter (phase AN5d, A5)', () => 
         jest.restoreAllMocks();
     });
 
-    it('is registered against the key the engine gives The Lamplighter, and is valid', () => {
+    it('is registered against the key the engine gives The Glass-Boy, and is valid', () => {
         // The pane looks the set up by the roster's portraitAsset; a rename on
         // either side would silently return the enemy to a still painting.
         const enemy = EnemyLibrary.find((e) => e.id === 'enemy-lamplighter');

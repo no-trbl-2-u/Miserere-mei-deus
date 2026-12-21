@@ -155,8 +155,8 @@ export const HAZARD_LIBRARY: HazardDef[] = [
     {
         id: 'cracked-cliff',
         title: 'THE FAILING LEDGE',
-        scenario: 'The ledge sheds itself into the dark a stone at a time. It was cut by men paid by the step. Those who fell from it were stripped by the same men, and the boots sold to the next to climb.',
-        intro: 'The toll men chalked a tally of the fallen on the rock, by the week, and laid wagers on the count. The chalk is fresh.',
+        scenario: 'The ledge sheds itself into the dark a stone at a time. It was cut for men who meant to come back down it. None did, and no one has mended it since.',
+        intro: 'Rain has taken the edge in bites, and where it is gone the only hold is the rock face. The rock face is wet.',
         boardHeadline: 'THE LEDGE GIVES',
         safeBoardNote: 'reach the passage mark to cross',
         riskBoardNote: 'clear both meters to cross',
@@ -171,7 +171,7 @@ export const HAZARD_LIBRARY: HazardDef[] = [
     {
         id: 'flooded-undercroft',
         title: 'THE RISING WATER',
-        scenario: 'Black water comes up the stair faster than you climb it. The sea is older than any stair and in no hurry. What it takes it gives back, changed.',
+        scenario: 'Black water comes in over the rock faster than you can climb it. The sea is in no hurry. What it takes it gives back, changed.',
         intro: 'The cold is at your knees, then your waist. The water does not rage. It rises as it has always risen, and it will be here when you are not.',
         boardHeadline: 'THE WATER RISES',
         safeBoardNote: 'wade the long gallery before it fills',
@@ -219,7 +219,7 @@ export const HAZARD_LIBRARY: HazardDef[] = [
     {
         id: 'bandit-hunt',
         title: 'THE LOOSED DOGS',
-        scenario: 'Dogs on both ridges, every rib showing. No one has fed them in a long while, and they have learned to herd what they cannot run down.',
+        scenario: 'Dogs on the high ground either side, every rib showing. No one has fed them in a long while, and they have learned to wait for what the low ground slows.',
         intro: 'They do not bark. They keep pace on the high ground and close by a little each time you look back. Hunger has made them patient.',
         boardHeadline: 'THE PACK CLOSES',
         safeBoardNote: 'go to ground and slip the cordon',
@@ -235,7 +235,7 @@ export const HAZARD_LIBRARY: HazardDef[] = [
     {
         id: 'fever-rot',
         title: 'THE CREEPING ROT',
-        scenario: 'The marsh breathes out a fever older than the road. It has found the cut on your arm and follows the vein up, unhurried.',
+        scenario: 'A fever older than the road has found a cut on your hand. It follows the vein up, unhurried.',
         intro: 'Black lines climb toward the elbow. The fever does not hate you. It does not know you are there.',
         boardHeadline: 'THE FEVER CLIMBS',
         safeBoardNote: 'sweat it out at the hermit fires',
