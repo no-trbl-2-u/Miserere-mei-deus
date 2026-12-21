@@ -51,6 +51,62 @@
 
 ## Pending
 
+### [ ] [finding] `content.ts:942`: The Beacon Crags stair prompt says "I have counted them" without placing the count before the fall, as its siblings at 829 and 1137 now do (PR #2088 review, 2026-12-21)
+- category: content
+- impact: 4
+- ease: 9
+- detail: LOW from the `pass` verdict on #2088 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2088#issuecomment-7899497267). `axiomancer-mechanics/src/World/MapEvents/content.ts:942`: the narrator never left the Deep (spec 317 ruling R1), so a count made on this stair has to be one he made before the Lamp fell. Swaps CH1-07 and CH1-12 reworded the other two stairs to say so; this one was missed.
+- next: `/iterate`: reword in the voice of the CH1-07 and CH1-12 swaps, then update `narrative.md` and `narrative-extract.json`.
+
+### [ ] [finding] `hazard.content.ts:174`: The Rising Water now comes "in over the rock", but its safe note, route names and id still describe an interior gallery (PR #2088 review, 2026-12-21)
+- category: content
+- impact: 4
+- ease: 7
+- detail: LOW from the `pass` verdict on #2088. `axiomancer-mechanics/src/World/Hazard/hazard.content.ts:174`: swap CH1-35 moved the scenario onto the open reef (SC-36), but `safeBoardNote` "wade the long gallery before it fills", `safeRouteName` "THE LONG GALLERY", `riskRouteName` "THE DROWNED DOOR" and the id `flooded-undercroft` still put it indoors. Keep the id, since saves and tests key on it; reword the three display strings only.
+- next: `/iterate`: reword the three strings, re-run check-prose and hazard.engine.test.
+
+### [ ] [tests] `CombatCombatantPane.lamplighter.test.tsx:31`: The test cannot fail; the #2088 diff only renamed its fixture and titles (PR #2088 review, 2026-12-21)
+- category: tests
+- impact: 3
+- ease: 8
+- detail: LOW from the `pass` verdict on #2088. `axiomancer-mobile/components/combat/encounter/__tests__/CombatCombatantPane.lamplighter.test.tsx:31`: the test passes on the merge base too. The Glass-Boy name is pinned by the Enemy engine tests, so this pane test should pin something of its own: the lamp tooltip in `combat-encounter.engine.ts:2238`, read through the pane, or nothing.
+- next: `/iterate`: make it fail on the merge base, or delete it.
+
+### [ ] [process] Content swaps must run the root `npm test`: #2088 merged green, then turned `main` red on the narrator-verdicts ledger (spec 317, 2026-12-21)
+- category: process
+- impact: 6
+- ease: 7
+- detail: `scripts/narrator-verdicts.test.mjs` pins `BW_NODE_SCENES` in content.ts to `plan/ballots/narrator-chapter1.md`, character for character. PR #2088 changed six Breakwater panels. Its checks passed and it merged, then the root lane on `main` failed. #2089 fixed it by carrying CH1-01 to 06 into the ledger. Either the PR lanes do not run that test when only content.ts changes, or they ran before the ledger mismatch existed. Find out which. Then make a content.ts change trigger the root test on the PR, and add the ledger step to the content-swap close-out.
+- next: `/iterate`: check the verify-root path filter for content.ts; fix it, or add the ledger step to `skills/next/build.md`.
+
+### [ ] [finding] Eight story-consistency rows are still open: seven in chapters 2 to 4 (SC-34, 40, 45, 46, 47, 49, 50) and SC-15, held for Act 2 (spec 317 residue, 2026-12-21)
+- category: content
+- impact: 6
+- ease: 5
+- detail: Spec 317 covered only chapter 1; these rows are outside its rulings. SC-15 (the labyrinth's second narrator) is held by T's call #12 until Act 2. The other seven are SC-34 (the Collier's daughter has two graves), SC-40 (the Crags toll gate), SC-45 and SC-47 (the Story page), SC-46 (the Crags beat comes too early), SC-49 (the northern stair on the southern cliff) and SC-50 (the East Cave). Each row in `plan/ballots/story-consistency.md` has its Old strings and a proposed Fix.
+- next: plot a chapter 2 to 4 tightening pass, the twin of spec 317: rulings first, then swaps.
+
+### [ ] [finding] The blind read after spec 317 lost the ending: the Keeper asks for the four pieces and the scene is terminal, with no choice and no outcome (blind read, 2026-12-21)
+- category: content
+- impact: 8
+- ease: 3
+- detail: `docs/reports/narrative/2026-12-20-story-beats.md` § "The ending(s)". The deep stair is the last scene the narrative reaches. A reader cannot tell whether the player hands the pieces over, keeps them or carries them down, or what follows. The only other ending is the failure line, where another traveller is already climbing. T decides whether the ending is unwritten work for Act 1 or a deliberate cut to Act 2.
+- next: T call. If it is Act 1 work, plot the deep-stair choice and its outcomes. ([loop-call] for T: not loop-buildable until decided.)
+
+### [ ] [finding] The blind read cannot name the player's sin, or tell whether sparing and killing change anything (blind read, 2026-12-21)
+- category: content
+- impact: 7
+- ease: 4
+- detail: `2026-12-20-story-beats.md` § "What I'm unsure of". Death lines, the Death Beholder journal and the deep stair all call the player a penitent come for a witness and a pardon, but no crime is ever named. The mercy prompt says no light is watching; at the deep stair the Keeper says he saw each one. No line shows the tally reaching any outcome. These may be deliberate silences. If they are, the reader still needs one line that marks them as silences, so they do not read as gaps.
+- next: T call: name the sin or mark the silence; decide whether the mercy tally reaches the ending. ([loop-call] for T: not loop-buildable until decided.)
+
+### [ ] [finding] Eight smaller gaps the blind read could not close: Abel Corse and the master, the Far Bank, the timeline, the Beaconward's master, the Death Beholder, Dunmore's son, the coastal dead and Ann's brother (blind read, 2026-12-21)
+- category: content
+- impact: 5
+- ease: 5
+- detail: `2026-12-20-story-beats.md` § "What I'm unsure of". (1) Abel Corse is named as the master but speaks of the master in the third person (CH1-11 meant him to cover for a living master; the reader did not get it). (2) The Far Bank's black water: homecoming, judgement or salvation? (3) How old the narrator is, and how far the Lamp's fall lies from the harbour sale thirty years ago. (4) Whether the Beaconward serves the giant, the Creditor or the Keeper. (5) Whether the Death Beholder, boss of all three inland chapters, is one creature or three men. (6) What is behind the Keep Gate grate. (7) How the coastal drowned reach the Deep. (8) How Ann's brother came home. The vault door is held for Act 2 and is not counted here.
+- next: T marks each as resolve or keep as a mystery; the resolve set goes into the chapter 2 to 4 pass, (1) into a chapter 1 swap.
+
 ### [x] [process] `story-overview.md:49`: Ruling 9 still says "Every other enemy name is open to change, and none is changed yet", but this… (PR #2088 review, 2026-12-21)
 - category: process
 - impact: 5
