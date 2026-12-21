@@ -6,8 +6,9 @@
 > effects are the EFFICIENT path to dropping it — the harness exists to keep
 > that true at every stage of the campaign.
 >
-> Loops that consume this: none until Phase R12 writes a new combat-playtest
-> command (the old one was archived in R0).
+> Loops that consume this: none. The `/combat-playtest` command (Phase R12)
+> does not run the matrix: T plays the survivors and the command reads the
+> measured-truth and sim reports for the numbers.
 > Card changes ship only from a brief T approved (D88, D99). Engine constants
 > are tuned manually against this harness's evidence.
 

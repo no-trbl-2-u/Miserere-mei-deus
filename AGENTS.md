@@ -95,7 +95,8 @@ each along with the minigame it tuned. `deck-tuning`, `hazard-tuning`,
 decision D10) with zero invocations in six weeks; they are to be rebuilt
 once the mechanics settle (after the D4 stat hooks and the card rework).
 The `/combat-playtest` command was archived in R0 (2026-09-28); Phase R12
-writes a new one. The playtest matrix stays as
+wrote a new one (T plays the Act 1 survivors and judges each winnable and
+dangerous; `scripts/combat-playtest.mjs`). The playtest matrix stays as
 `npm run combat-playtest -w axiomancer-mechanics`.
 
 ## Root `.claude/`
@@ -104,10 +105,15 @@ Live, at the repo root:
 - `.claude/commands/` — the loop verbs' doorways, plus T's attended `/vault`
   session (`docs/vault.md`, phase OV1b) and `/lane-creator`, which runs the
   lane-creator v1 flow with T for one card family (`docs/lane-creator.md`, D102), and `/pilot`,
-  T's orchestrated parallel shipping (`skills/pilot.md`), beside the kit's stock `/heads-down`. No domain command is live: `combat-tuning`, `legacy-combat-tuning`, `playtest`,
-  `resolve-playtest` and `bump-engine` were trimmed earlier, the eight
-  tuning/playtest commands above went in trim T5 (D10), and `combat-playtest`
-  was archived in R0 (Phase R12 rebuilds it).
+  T's orchestrated parallel shipping (`skills/pilot.md`), beside the kit's stock `/heads-down`. One domain command is live,
+  `/combat-playtest` (attended, Phase R12): it preps a one-screen sheet of the
+  Act 1 survivors (a fixture link and the measured numbers per fight), T plays
+  them and says per fight whether it is winnable and whether it is dangerous,
+  and `scripts/combat-playtest.mjs` writes the verdicts to
+  `axiomancer-mechanics/docs/reports/combat-playtest/`. `combat-tuning`,
+  `legacy-combat-tuning`, `playtest`, `resolve-playtest` and `bump-engine`
+  were trimmed earlier, and the eight tuning/playtest commands above went in
+  trim T5 (D10).
 - `.claude/agents/` — `scout` (web research with citations) and
   `playtester` (plays seeded encounters via Playwright, report only).
 
@@ -412,7 +418,7 @@ harness and warn on unclean turn-ends. Personal overrides go in
 Self-test the guard any time with
 `node .claude/hooks/guard.mjs self-test`.
 
-Domain commands (none live until R12's new combat-playtest) are a separate
+Domain commands (`/combat-playtest`, Phase R12) are a separate
 layer from the loop verbs. Do not merge the two.
 
 ## Nexus standing rules (canonical)

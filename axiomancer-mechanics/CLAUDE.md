@@ -47,8 +47,9 @@ any mechanics work.
   that fails when the game is *different* is a repealed law.
 - **No gated baseline** (D57). A balance question reads the repo root's
   `docs/reports/measured/latest.md` and names its stamp; what it does not
-  cover is "not measured". `/combat-playtest` is rebuilt in Phase
-  R12; the stage matrix stays (`npm run combat-playtest`).
+  cover is "not measured". `/combat-playtest` (Phase
+  R12) is T's played verdicts per survivor; the stage matrix stays
+  (`npm run combat-playtest`).
 
 Wants beyond what is built: `VISION.md`.
 

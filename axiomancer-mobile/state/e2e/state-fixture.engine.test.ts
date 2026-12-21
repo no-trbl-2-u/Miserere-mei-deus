@@ -28,7 +28,7 @@ import {
     getBootFixture,
 } from '@/state/fixtures';
 import { createFixtureBootAdapter } from '@/state/persistence/fixtureBootAdapter';
-import { selectPacedEventRoute } from '@/state/presenters/event.engine';
+import { selectEventViewModel, selectPacedEventRoute } from '@/state/presenters/event.engine';
 import { arriveFromFixture, createFixtureStore } from '@/test-utils/fixtureStore';
 
 afterEach(() => {
@@ -117,6 +117,31 @@ describe('store boot through the fixture adapter', () => {
         // What <FixtureBoot> does once navigation is ready.
         expect(actions.resolveCurrentMapEvent(undefined, boot.fixture.stagedEvent)).toBe(true);
         expect(selectPacedEventRoute(store.getState())).toBe('/cutscene');
+    });
+
+    it('an inline fixture in the URL (the /combat-playtest link) boots on its fight and opens it', () => {
+        const inline = {
+            id: 'playtest-bw-k2', seed: 'playtest-bw-k2', arrive: true,
+            player: { level: 8, baseStats: { body: 10, mind: 9, heart: 10 } },
+            world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-k2' },
+        };
+        const search = `?${FIXTURE_QUERY_PARAM}=${encodeURIComponent(JSON.stringify(inline))}`;
+        const request = readFixtureRequest(search);
+        expect(request).toEqual({ source: 'url', ref: JSON.stringify(inline) });
+        const boot = resolveBootFixture({ request, devToolsEnabled: true })!;
+        expect(boot.fixture.id).toBe('playtest-bw-k2');
+        expect(boot.state.player.level).toBe(8);
+        expect(boot.state.world.currentMap.currentNode).toBe('bw-k2');
+        const store = createAppStore({ adapter: createFixtureBootAdapter(boot.state) });
+        expect(createAppActions(store).resolveCurrentMapEvent()).toBe(true);
+        // What <CombatGate> engages onto /combat-encounter.
+        expect(selectEventViewModel(store.getState()).kind).toBe('combat-prelude');
+    });
+
+    it('a malformed inline URL fixture falls back to a normal boot', () => {
+        expect(() => resolveFixtureRequest({ source: 'url', ref: '{"id":' })).toThrow(/not valid JSON/);
+        expect(resolveBootFixture({ request: { source: 'url', ref: '{"id":' }, devToolsEnabled: true })).toBeNull();
+        expect(resolveBootFixture({ request: { source: 'url', ref: '{"id":"Bad Id"}' }, devToolsEnabled: true })).toBeNull();
     });
 
     it('`wanderer-staged-village` arrives on the village screen', () => {

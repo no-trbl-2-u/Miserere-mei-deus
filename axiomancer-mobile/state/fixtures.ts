@@ -10,7 +10,10 @@
  *   1. `globalThis.__AXM_FIXTURE__` — a registry id OR an inline fixture
  *      object, set by `page.addInitScript` before boot
  *      (`scripts/fixture-injector.mjs`).
- *   2. `?fixture=<id>` on the web URL — hand-typable deep link.
+ *   2. `?fixture=<id>` on the web URL — hand-typable deep link. The value
+ *      may instead be a URL-encoded inline fixture (JSON starting with
+ *      `{`), so a generated link (the `/combat-playtest` sheet) can open a
+ *      state the registry does not hold.
  *
  * Gate: honoured only when `isDevToolsEnabled()` is true (dev builds, or an
  * export with `__AXM_FORCE_DEV_TOOLS__`). Production ignores both channels
@@ -76,9 +79,18 @@ export function readFixtureRequest(search: string = readLocationSearch()): Fixtu
     return fromUrl ? { source: 'url', ref: fromUrl } : null;
 }
 
-/** A registry id → its fixture (throws with the known ids); an object → validated. */
+/** A registry id → its fixture (throws with the known ids); an object or inline JSON → validated. */
 export function resolveFixtureRequest(request: FixtureRequest): StateFixture {
     if (typeof request.ref !== 'string') return validateStateFixture(request.ref);
+    if (request.ref.trimStart().startsWith('{')) {
+        let raw: unknown;
+        try {
+            raw = JSON.parse(request.ref);
+        } catch (err) {
+            throw new Error(`Inline state fixture is not valid JSON: ${err instanceof Error ? err.message : String(err)}`);
+        }
+        return validateStateFixture(raw);
+    }
     const fixture = getStateFixtureById(request.ref);
     if (!fixture) {
         throw new Error(`Unknown state fixture '${request.ref}'. Known ids: ${listStateFixtureIds().join(', ')}.`);
