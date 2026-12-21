@@ -1,20 +1,3 @@
-/**
- * Lane sets: a lane's three relics, its weapon and its armor are one set of
- * five, and the weapon and armor count toward the lane's reward slots while a
- * relic of that lane is worn (spec 320, A1 to A3).
- *
- * The contract this file pins, against the live libraries:
- *   · one lane relic plus the lane's weapon and armor give 2 lane slots; three
- *     relics plus both give 3 (A1);
- *   · the weapon and armor with no relic of their lane give no lane slots and
- *     open no lane in the pool; a weapon of lane A beside a relic of lane B
- *     gives lane B 1 slot (A1);
- *   · `setProgress` reports the worn count, the total of 5 and whether the
- *     pieces count, and the package root exports it (A2);
- *   · the roster guard fails on a relic with no lane or no signature, and on a
- *     lane missing a piece of its five, and passes on the live libraries (A3).
- */
-
 import { describe, it, expect } from 'vitest';
 
 import * as engine from '../../index';
@@ -37,7 +20,6 @@ const pieceOf = (laneId: string, slot: 'weapon' | 'armor'): Equipment =>
 
 const BLOOD_CARDS = new Set(getCardLane(BLOOD)!.cardIds);
 
-/** A player wearing `relics` and the given weapon and armor, starting in `startingLaneIds`. */
 function wearer(
     relics: Equipment[],
     weapon: Equipment | null,

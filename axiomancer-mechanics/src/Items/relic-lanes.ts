@@ -33,13 +33,10 @@ export function wornLaneCounts(
     return counts;
 }
 
-/** The pieces of one lane's set: three relics, one weapon, one armor. */
 export const SET_SIZE = 5;
 
-/** The lane each lane weapon and armor belongs to, by item id. */
 export type EquipmentLanes = Readonly<Record<string, string>>;
 
-/** The lane a worn weapon or armor belongs to, when the registry carries it. */
 function equipmentLane(
     piece: Pick<Equipment, 'id'> | null | undefined,
     lanes: readonly CardLane[],
@@ -49,18 +46,6 @@ function equipmentLane(
     return named === undefined ? undefined : getCardLane(named, lanes)?.id;
 }
 
-/**
- * The pieces worn from each lane's set: its worn relics, plus 1 for a worn
- * weapon and 1 for a worn armor of that lane. Only a lane a worn relic opens
- * is in the map: a weapon or armor never opens a lane by itself.
- *
- * @param player    - The wearer.
- * @param lanes     - The lane registry; defaults to {@link CARD_LANES}.
- * @param relics    - The relic library; defaults to {@link relicLibrary}.
- * @param equipment - Each lane weapon's and armor's lane; defaults to {@link EQUIPMENT_LANE}.
- * @returns Lane id to pieces worn, at most {@link SET_SIZE} each.
- * @example wornSetCounts(wearingABloodRelicAndTheSiphoningBlade).get('blood-price') // 2
- */
 export function wornSetCounts(
     player: Wearer,
     lanes: readonly CardLane[] = CARD_LANES,
@@ -75,26 +60,13 @@ export function wornSetCounts(
     return counts;
 }
 
-/** One lane's set as the screens show it. */
 export interface SetProgress {
     readonly laneId: string;
-    /** The lane's pieces worn: relics, weapon and armor, counted or not. */
     readonly worn: number;
     readonly total: typeof SET_SIZE;
-    /** False while no relic of the lane is worn: its weapon and armor then count for nothing. */
     readonly counted: boolean;
 }
 
-/**
- * How much of one lane's set the player wears. Read from the gear; nothing is saved.
- *
- * @param player    - The wearer.
- * @param laneId    - The lane.
- * @param lanes     - The lane registry; defaults to {@link CARD_LANES}.
- * @param relics    - The relic library; defaults to {@link relicLibrary}.
- * @param equipment - Each lane weapon's and armor's lane; defaults to {@link EQUIPMENT_LANE}.
- * @example setProgress(wearingOnlyTheSiphoningBlade, 'blood-price') // { laneId: 'blood-price', worn: 1, total: 5, counted: false }
- */
 export function setProgress(
     player: Wearer,
     laneId: string,
@@ -108,15 +80,6 @@ export function setProgress(
     return { laneId, worn: relicCount + gear, total: SET_SIZE, counted: relicCount > 0 };
 }
 
-/**
- * What a roster lacks to make every lane a set of five: a relic with no lane
- * or no signature, and a lane with relics that lacks exactly three relics,
- * one weapon and one armor. Empty when the roster is whole.
- *
- * @param relics    - The relic library.
- * @param pieces    - The weapon and armor library.
- * @param equipment - Each lane weapon's and armor's lane.
- */
 export function setRosterGaps(
     relics: readonly Equipment[] = relicLibrary,
     pieces: readonly Equipment[] = equipmentLibrary,
