@@ -51,6 +51,20 @@
 
 ## Pending
 
+### [ ] [debt] `status.mjs:52`: The `- Ballots seen: <ids>` line a `## Ruling` must carry is documented only in status.mjs and its… (PR #2102 review, 2026-12-21)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2102 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2102#issuecomment-7921407790). `scripts/skill-tune/status.mjs:52`: [a1:seams] The `- Ballots seen: <ids>` line a `## Ruling` must carry is documented only in status.mjs and its tests (not in the spec, `plan/ballots/README.md`, `docs/lane-creator-drafting.md` or the card-round staging). A ruling written without it makes `lastRuledCardProposal` throw and crashes step 5 of /lane-creator; a ruling on the A/B results that omits the two A/B ballot ids counts those slots as new forever.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `card-reserve.test.mjs:24`: `parent-tests` reports could-not-fail: the new loop only copies the pages the live ledgers' `page:`… (PR #2102 review, 2026-12-21)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2102 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2102#issuecomment-7921407790). `scripts/skill-tune/card-reserve.test.mjs:24`: [tests] `parent-tests` reports could-not-fail: the new loop only copies the pages the live ledgers' `page:` keys name, adds no assertion, and passes on the parent. No test pins the new A/B keys or pages (id coverage, shuffle, no leaked "new"/"original" or old ids; the Playwright check is not committed).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `2026-12-21_004320ff-cd7a-5c39-8406-77187175466f.md:15`: The diff deletes 24 rows already on main from this shard (the 06:13 to 06:22 pilot, lane-creator… (PR #2112 review, 2026-12-21)
 - category: finding
 - impact: 5
