@@ -51,14 +51,14 @@
 
 ## Pending
 
-### [ ] [debt] `playtest-session.mjs:418`: `chromium.executablePath()` is the full chromium build, but headless launch uses… (PR #2070 review, 2026-12-21)
+### [x] [debt] `playtest-session.mjs:418`: `chromium.executablePath()` is the full chromium build, but headless launch uses… (PR #2070 review, 2026-12-21)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2070 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2070#issuecomment-7880717859). `axiomancer-mobile/scripts/playtest-session.mjs:418`: [a1:seams] `chromium.executablePath()` is the full chromium build, but headless launch uses `chromium_headless_shell`; the fallback check tests a different binary than the one launched
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `playtest-session.test.mjs:121`: Tests cover pure `resolveChromePath` only, not the `serve()` wiring that caused the footgun (PR #2070 review, 2026-12-21)
+### [x] [tests] `playtest-session.test.mjs:121`: Tests cover pure `resolveChromePath` only, not the `serve()` wiring that caused the footgun (PR #2070 review, 2026-12-21)
 - category: tests
 - impact: 5
 - ease: 5
