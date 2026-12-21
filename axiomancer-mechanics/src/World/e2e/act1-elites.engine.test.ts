@@ -20,7 +20,14 @@ import { getMapDefinition, getNodeEventPool, isEliteNode, eliteRelicDropsAt } fr
 import { BREAKWATER_CHAPTER_HELD } from '../Continents/Coastal-Village/breakwater-chapter';
 import { ENEMY_REGISTRY } from '../../Enemy/enemy.library';
 import { payloadDifficulty } from '../encounter-tier';
-import { BW_ELITE_DRAWS, BW_ENCOUNTER_FOES } from '../MapEvents/content';
+import {
+    BC_ENCOUNTER_FOES, BW_ELITE_DRAWS, BW_ENCOUNTER_FOES, CW_ENCOUNTER_FOES, LD_ENCOUNTER_FOES, type ActOneFoe,
+} from '../MapEvents/content';
+
+/** Each later Act 1 map's pinned fight rows, by map name. */
+const ROWS_BY_MAP: Readonly<Record<string, Readonly<Record<string, ActOneFoe>>>> = {
+    'charcoal-wood': CW_ENCOUNTER_FOES, 'beacon-crags': BC_ENCOUNTER_FOES, 'lantern-deep': LD_ENCOUNTER_FOES,
+};
 import type { Enemy } from '../../Enemy/types';
 
 const ACT1_MAPS = [
@@ -74,11 +81,11 @@ describe.each(ACT1_MAPS)('Act 1 fights on %s / %s (D30, D61)', (continent, mapNa
         expect(elites[0]!.node.location[0]).toBeLessThan(lastColumn);
     });
 
-    it('every other fight is its table row on the Breakwater, and Float-Eye elsewhere', () => {
+    it('every other fight is its table row (a later map\'s unlisted fight is Float-Eye)', () => {
         const rest = fights.filter(f => !f.payload.isBoss && f.difficulty !== 'elite');
         expect(rest.length).toBeGreaterThan(0);
         for (const f of rest) {
-            const row = mapName === 'breakwater' ? BW_ENCOUNTER_FOES[f.node.id] : undefined;
+            const row = (mapName === 'breakwater' ? BW_ENCOUNTER_FOES : ROWS_BY_MAP[mapName])?.[f.node.id];
             if (mapName === 'breakwater') expect(row, f.node.id).toBeDefined();
             expect(f.payload.enemySlug, f.node.id).toBe(row?.slug ?? 'float-eye');
             if (row) expect(f.payload.level, f.node.id).toBe(row.level);

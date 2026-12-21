@@ -176,7 +176,7 @@ describe('the other animated foes\' moves are unchanged (A7)', () => {
         'enemy-cave-choir': [['Hymn', 'The Pews', 'Hush'], ['!Toll for the Drowned', 'Crescendo', 'Hymn', 'Sea-Water Psalm'], ['!Amen', 'Antiphon', 'Crescendo']],
         'enemy-lamplighter': [['Wick-Lash', 'Shutter', 'Glare'], ['!Lure Light', 'Wick-Lash', 'Shutter', 'Glare'], ['!The Lamp Goes Out', 'Wick-Lash', 'Shutter']],
         'enemy-wrecker': [["Wrecker's Bait", 'Cudgel', 'Rope'], ['!Onto the Rocks', "Wrecker's Bait", 'Salvage Hook', "Wrecker's Bait"], ['!Strip the Wreck', 'Cudgel', 'Salvage Hook', "Wrecker's Bait"]],
-        'enemy-toll-keeper': [['Levy', 'Strongbox', 'Writ'], ['!Compound Interest', 'Levy', 'Distrain'], ['!Seize the Pass', 'Levy', 'Distrain']],
+        'enemy-toll-keeper': [['Levy', 'Strongbox', 'Writ'], ['!Compound Interest', 'Levy', 'Distrain']],
         'enemy-tide-gate': [['Wash Over', 'Sluice', 'Undertow'], ['!Spring Tide', 'Wash Over', 'Sluice'], ['!The Gate Opens', 'Wash Over']],
     };
 

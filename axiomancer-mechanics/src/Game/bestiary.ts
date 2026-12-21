@@ -114,6 +114,8 @@ export const BESTIARY_REGIONS: ReadonlyArray<{
         id: 'charcoal-wood', name: 'Charcoal Wood',
         foes: [
             { slug: 'float-eye', rank: 'normal' },
+            { slug: 'gallows-crow', rank: 'normal' },
+            { slug: 'smokehouse-gutter', rank: 'normal' },
             { slug: 'green-jelly', rank: 'elite' },
             { slug: 'death-beholder', rank: 'boss' },
         ],
@@ -122,6 +124,8 @@ export const BESTIARY_REGIONS: ReadonlyArray<{
         id: 'beacon-crags', name: 'Beacon Crags',
         foes: [
             { slug: 'float-eye', rank: 'normal' },
+            { slug: 'toll-keeper', rank: 'normal' },
+            { slug: 'crane-hook', rank: 'normal' },
             { slug: 'green-jelly', rank: 'elite' },
             { slug: 'death-beholder', rank: 'boss' },
         ],
@@ -130,6 +134,9 @@ export const BESTIARY_REGIONS: ReadonlyArray<{
         id: 'lantern-deep', name: 'Lantern Deep',
         foes: [
             { slug: 'float-eye', rank: 'normal' },
+            { slug: 'lamprey-knot', rank: 'normal' },
+            { slug: 'wreck-picker', rank: 'normal' },
+            { slug: 'curfew-ringer', rank: 'normal' },
             { slug: 'green-jelly', rank: 'elite' },
             { slug: 'death-beholder', rank: 'boss' },
         ],

@@ -13,10 +13,11 @@
  *   - Float-Eye (normal) and the Green Jelly (normal, staged as an elite) —
  *     the Charcoal Wood, the Beacon Crags and the Lantern Deep; HP phases.
  *   - The Death Beholder (boss) — each later map's door fight, its lord.
- *   - Placed nowhere (cut from Chapter 1, kept in the library): the Gallows
- *     Crow, the Crane-Hook, the Lamprey-Knot, the Curfew-Ringer, the
- *     Wreck-Picker, the Smokehouse Gutter and the Toll-Keeper. Each one's
- *     lore still names the place it was written for.
+ *   - The seven foes cut from Chapter 1 now stand later: the Gallows Crow
+ *     (`cw-5`) and the Smokehouse Gutter (`cw-10`) in the Charcoal Wood, the
+ *     Toll-Keeper (`bc-10`, a two-phase normal) and the Crane-Hook (`bc-13`) in
+ *     the Beacon Crags, the Lamprey-Knot (`ld-3`), the Wreck-Picker (`ld-12`)
+ *     and the Curfew-Ringer (`ld-13`) in the Lantern Deep.
  *
  * A `phases` foe plays T's moves: a fixed loop per phase, a DANGER on
  * each phase change, the enemy words as move fields and one conditional
@@ -218,7 +219,7 @@ const HUSH: EnemyMove = {
     tangle: 2,
 };
 
-// The cliffs and hamlet: the Wreck-Picker's hoard and the Smokehouse Gutter's fire.
+// The Ossuary and the footbridge smokehouse: the Wreck-Picker's hoard and the Smokehouse Gutter's fire.
 /** Pick Over takes one card into the hoard, two in the second phase. */
 function pickOver(cards: number): EnemyMove {
     return {
@@ -333,8 +334,8 @@ const ANTIPHON: EnemyMove = {
     rider: { kind: 'antiphon', ward: 10, damage: 3, hits: 2, verse: 2 },
 };
 
-// The Toll-Keeper and the Tide-Gate (phase EN1l), the keep causeway's two
-// elites: numbers authored at level 3 (`PHASES_AUTHORED_LEVEL.elite`).
+// The Toll-Keeper (a normal, authored at level 2) and the Tide-Gate (the keep
+// causeway's elite, authored at level 3, `PHASES_AUTHORED_LEVEL`).
 
 const LEVY: EnemyMove = {
     name: 'Levy', kind: 'attack',
@@ -355,11 +356,6 @@ const DISTRAIN: EnemyMove = {
     name: 'Distrain', kind: 'attack',
     text: '4 damage and takes a random card from your hand until you pay the TOLL.',
     damage: 4, rider: { kind: 'distrain' },
-};
-const DOUBLE_LEVY: EnemyMove = {
-    name: 'Levy', kind: 'attack',
-    text: '5 damage + double TOLL.',
-    damage: 5, rider: { kind: 'toll-levy', damage: 2 },
 };
 
 const WASH_OVER: EnemyMove = {
@@ -672,18 +668,16 @@ export const DeathBeholder = createEnemy({
     },
 });
 
-/** Fields & south road: lives on the crossroads gibbet. */
+/** The Charcoal Wood's gibbet (`cw-5`). */
 export const GallowsCrow = createEnemy({
     id: 'enemy-gallows-crow',
     portraitAsset: 'gallows-crow',
     name: 'Gallows Crow',
     description:
-        'It sits the arm of the crossroads gallows, last of a roost that fattened there when ' +
-        'the law it served was still remembered. The last rope rotted through. Hunger has ' +
-        'made it bold, and it looks at you as its kind looked at the hanged.',
+        'It sits the arm of the wood\'s gibbet, last of a roost that fattened there when the law it served was still remembered. The last rope rotted through. Hunger has made it bold, and it looks at you as its kind looked at the hanged.',
     level: 2,
     baseStats: enemyStatBudget(2),
-    mapName: 'breakwater',
+    mapName: 'charcoal-wood',
     difficulty: 'normal',
     mercyLines: {
         spare: 'It flies up to the bare arm and settles where the rope was. The winter will finish what you would not.',
@@ -711,35 +705,23 @@ export const GallowsCrow = createEnemy({
         id: 'journal-gallows-crow',
         title: 'Gallows Crow',
         body:
-            'Its roost came to the gallows when the gallows was new, and for an age the ' +
-            'crossroads fed them. They grew many and loud, and at evening the arm was black with ' +
-            'them. Then the law the gallows served went out of use, and no one could say when or ' +
-            'why, and the ropes hung empty and greyed in the weather. The roost thinned by ' +
-            'winters, the young first and then the old. One spring the last rope rotted through ' +
-            'and what hung there came down into the ditch by itself, and the rains carried it off ' +
-            'before the bird could reach it. It has not left the arm since. It does not know what ' +
-            'else a crow is for.',
+            'Its roost came to the gibbet when the gibbet was new, and for an age the wood fed them. They grew many and loud, and at evening the arm was black with them. Then the law the gibbet served went out of use, and no one could say when or why, and the ropes hung empty and greyed in the weather. The roost thinned by winters, the young first and then the old. One spring the last rope rotted through and what hung there came down into the ditch by itself, and the rains carried it off before the bird could reach it. It has not left the arm since. It does not know what else a crow is for.',
     },
     mercyEntry: {
         id: 'mercy-gallows-crow',
         title: 'Gallows Crow',
         body:
-            'Spared, it went back up to the arm and walked the length of it to where the knot had ' +
-            'been. It worked at the grey stub of rope with its beak, as the old birds taught it ' +
-            'to work at a knot until the knot gave. The stub gave nothing. It is a hand of hemp ' +
-            'gone hard as horn. The crow works at it each dusk all the same, and no one comes by ' +
-            'the crossroads to see it at its work. In the morning there is a little more grey ' +
-            'fibre on the road.',
+            'Spared, it went back up to the arm and walked the length of it to where the knot had been. It worked at the grey stub of rope with its beak, as the old birds taught it to work at a knot until the knot gave. The stub gave nothing. It is a hand of hemp gone hard as horn. The crow works at it each dusk all the same, and no one comes by the wood to see it at its work. In the morning there is a little more grey fibre on the road.',
     },
     finalBlowLines: {
-        brutal: 'The blow takes it off the arm in a burst of black, and the feathers come down over the crossroads for a long time after. There is no one left of its kind to call.',
+        brutal: 'The blow takes it off the arm in a burst of black, and the feathers come down over the wood for a long time after. There is no one left of its kind to call.',
         quiet: 'It drops to the road and lies there light as a glove. Hunger had done most of the work before you came.',
         ironic: 'A small blow, and enough. There was little left in it but feathers and the habit of waiting.',
     },
     causeLines: {
-        brutal: 'You came this road to be seen and forgiven. You lie under the old gallows, and the one eye that comes down to look at you is round and black, and it is only hungry.',
+        brutal: 'You came this road to be seen and forgiven. You lie under the old gibbet, and the one eye that comes down to look at you is round and black, and it is only hungry.',
         broken: 'It takes a little at each pass and you go on paying, as you have paid for everything since you set out. At last you kneel under the arm where the rope hung, and it collects.',
-        quiet: 'One peck, small as a coin. It is enough. You go down at the foot of the gallows with your hand still out, as though there were something left to pay.',
+        quiet: 'One peck, small as a coin. It is enough. You go down at the foot of the gibbet with your hand still out, as though there were something left to pay.',
     },
 });
 
@@ -807,22 +789,20 @@ export const NetMender = createEnemy({
     },
 });
 
-/** The quays: an iron dock crane that swings on its own. */
+/** The Beacon Crags' quarry (`bc-13`): an iron crane that swings on its own. */
 export const CraneHook = createEnemy({
     id: 'enemy-crane-hook',
     portraitAsset: 'crane-hook',
     name: 'Crane-Hook',
     description:
-        'An iron crane on the quay, raised to bring the cargo in before any swimmer. It ' +
-        'swings of itself now. Its hook goes down into the dark water, and what comes up is ' +
-        'what the man at its brake once chose.',
+        'An iron crane at the quarry lip, raised to bring the blocks up before any cutter. It swings of itself now. Its hook goes down into the flooded cut, and what comes up is what the man at its brake once chose.',
     level: 3,
     baseStats: enemyStatBudget(3),
-    mapName: 'breakwater',
+    mapName: 'beacon-crags',
     difficulty: 'normal',
     mercyLines: {
         spare: 'The hook swings out over the deep water and dips, and comes back empty. It learned that from the man at the brake.',
-        finish: 'The jib comes down across the quay and the hook goes slack in the water, where it once dipped a swimmer off. By morning the quay men have rigged it again for cargo.',
+        finish: 'The jib comes down across the lip and the hook goes slack in the water, where it once dipped a cutter off. By morning the overseers have rigged it again for stone.',
     },
     logic: 'balanced',
     phases: [
@@ -843,34 +823,23 @@ export const CraneHook = createEnemy({
         id: 'journal-crane-hook',
         title: 'Crane-Hook',
         body:
-            'The town raised it on the quay in a fat year, with iron from inland paid for out of ' +
-            'every household\'s share, so that a wreck\'s cargo might be ashore in one tide and not ' +
-            'in three. A swimmer from one such wreck came in under the quay and took hold of the ' +
-            'hook among the bales as it rose. The man at the brake looked to the quay master, and ' +
-            'the quay master shook his head. The brake man swung the load out over the deep water ' +
-            'and dipped it once, and the swimmer let go. Then he swung it home and set the bales ' +
-            'on the stones, and they were dry. The crane has swung of itself since that night. It ' +
-            'has never again brought a bale ashore.',
+            'The overseers raised it in a fat year, with iron paid for out of every cutter\'s account, so that a block might be on the cart in one day and not three. A cutter from the lower face fell into the flooded cut and took hold of the hook among the chalked blocks as it rose. The man at the brake looked to the overseer, and the overseer shook his head. The brake man swung the block out over the deep water and dipped it once, and the cutter let go. Then he swung it home and set the block on the cart, and it was dry. The crane has swung of itself since that night. It has never again brought a block up.',
     },
     mercyEntry: {
         id: 'mercy-crane-hook',
         title: 'Crane-Hook',
         body:
-            'Let go, the hook went down into the water under the quay and stayed there, and the ' +
-            'chain ran out until it was taut. It held so a long while, as a hand holds that has ' +
-            'been told to let go and will not. Then it came up. There was nothing on it but weed ' +
-            'and a twist of wet cloth gone the colour of the harbour. No one on the quay turned ' +
-            'to look. The crane set the cloth down on the stones, carefully, where the bales go.',
+            'Let go, the hook went down into the water under the lip and stayed there, and the chain ran out until it was taut. It held so a long while, as a hand holds that has been told to let go and will not. Then it came up. There was nothing on it but weed and a twist of wet cloth gone the colour of the cut. No one at the face turned to look. The crane set the cloth down on the stones, carefully, where the blocks go.',
     },
     finalBlowLines: {
-        brutal: 'The jib breaks at the pin and the hook goes into the harbour with all its chain behind it. The town will fish for that iron before it fishes for any man.',
-        quiet: 'The brake catches and holds. The hook hangs still over the dark water, a little out from the quay, where the man at the brake once held it for a swimmer to let go.',
-        ironic: 'A light blow, and the iron stops. It was raised to lift what the town could sell, and you were never worth its weight.',
+        brutal: 'The jib breaks at the pin and the hook goes into the flooded cut with all its chain behind it. The overseers will fish for that iron before they fish for any man.',
+        quiet: 'The brake catches and holds. The hook hangs still over the dark water, a little out from the lip, where the man at the brake once held it for a cutter to let go.',
+        ironic: 'A light blow, and the iron stops. It was raised to lift what the quarry could sell, and you were never worth its weight.',
     },
     causeLines: {
-        brutal: 'The hook takes you under the arm and swings you out over the deep water, and dips once. You let go, as the swimmer did. On the quay the bales are dry.',
-        broken: 'Swing by swing it weighs you, and each time finds you lighter. At the last it lifts you as easily as a bale, and the town would rather have had the bale.',
-        quiet: 'A small knock from the hook, no more than it gives a cask settling. You sit down on the quay stones, and the hook goes on swinging over you, looking for something worth the lift.',
+        brutal: 'The hook takes you under the arm and swings you out over the deep water, and dips once. You let go, as the cutter did. On the cart the blocks are dry.',
+        broken: 'Swing by swing it weighs you, and each time finds you lighter. At the last it lifts you as easily as a block, and the overseers would rather have had the block.',
+        quiet: 'A small knock from the hook, no more than it gives a cask settling. You sit down on the quarry stones, and the hook goes on swinging over you, looking for something worth the lift.',
     },
 });
 
@@ -937,22 +906,20 @@ export const BrineWidow = createEnemy({
     },
 });
 
-/** The harbour steps: a ball of lampreys knotted round a pier pile. */
+/** The Lantern Deep's drowned temple (`ld-3`): a ball of lampreys knotted round a pillar. */
 export const LampreyKnot = createEnemy({
     id: 'enemy-lamprey-knot',
     portraitAsset: 'lamprey-knot',
     name: 'Lamprey-Knot',
     description:
-        'Lampreys knotted round a pile at the harbour steps, where the town ties its drowned ' +
-        'to wait for the night row to the keep. The knot has learned the hour of the tying. ' +
-        'Children sit on the stair above to watch it feed.',
+        'Lampreys knotted round a pillar of the drowned temple, where the sea\'s drowned stand to wait for the altar under the water. The knot has learned the hour of the standing. The ferrymen sit on the stair above to watch it feed.',
     level: 4,
     baseStats: enemyStatBudget(4),
-    mapName: 'breakwater',
+    mapName: 'lantern-deep',
     difficulty: 'normal',
     mercyLines: {
-        spare: 'It slides off the pile into the black water to wait for dark and the next one made fast there. On the stair above, the children groan and go home.',
-        finish: 'It comes undone mouth by mouth and drifts off the steps in pieces. The pile is bare to the iron. Tonight a household will make its own drowned fast there, and go home, and sleep.',
+        spare: 'It slides off the pillar into the black water to wait for dark and the next one made fast there. On the stair above, the ferrymen groan and go home.',
+        finish: 'It comes undone mouth by mouth and drifts off the stair in pieces. The pillar is bare to the stone. Tonight the sea will bring another of its drowned to stand there, and the ferrymen will go home, and sleep.',
     },
     logic: 'balanced',
     phases: [
@@ -973,51 +940,36 @@ export const LampreyKnot = createEnemy({
         id: 'journal-lamprey-knot',
         title: 'Lamprey-Knot',
         body:
-            'They were common lampreys of the river mouth once, and came round to the harbour in ' +
-            'a hungry year. It is the custom here that the drowned, once the boots are off them, ' +
-            'are made fast to the pile at the foot of the harbour steps to wait for dark and the ' +
-            'row to the keep. The water there is cold and keeps them. The lampreys learned the ' +
-            'hour of the making fast. In time they knotted round that one pile and would not ' +
-            'leave it. The book on the hulk began to enter a small deduction against the tithe, ' +
-            'by the pound, and headed it the sea\'s share. The children who had first pick of the ' +
-            'boots came down after with their bread, to sit on the steps and watch the knot at ' +
-            'its supper.',
+            'They were common lampreys of the river mouth once, and came down into the Deep in a hungry year, in the wake of the drowned. It is the custom that the drowned, once the boots are off them, are made fast to the pillar at the foot of the nave stair to wait for dark and the long walk to the altar. The water there is cold and keeps them. The lampreys learned the hour of the making fast. In time they knotted round that one pillar and would not leave it. The ferrymen who had first pick of the boots came down after with their bread, to sit on the stair and watch the knot at its supper.',
     },
     mercyEntry: {
         id: 'mercy-lamprey-knot',
         title: 'Lamprey-Knot',
         body:
-            'Let go, the knot slid from the pile and lay a while on the black water at the foot ' +
-            'of the steps, each mouth working at nothing. Then the lampreys drew apart one from ' +
-            'another, slowly, as if each had forgotten there were others. Some went out with the ' +
-            'ebb. Some went back to the pile. One climbed the lowest stair on its belly as far as ' +
-            'the water let it and lay with its mouth against the stone where the children sit. ' +
-            'There was no one on the stair. It found the crumbs.',
+            'Let go, the knot slid from the pillar and lay a while on the black water at the foot of the nave, each mouth working at nothing. Then the lampreys drew apart one from another, slowly, as if each had forgotten there were others. Some went out with the current. Some went back to the pillar. One climbed the lowest stair on its belly as far as the water let it and lay with its mouth against the stone where the ferrymen sit. There was no one on the stair. It found the crumbs.',
     },
     finalBlowLines: {
-        brutal: 'You tear it from the pile in one pull and it comes apart across the steps, the mouths still working at the stone. On the stair the children cheer, as they cheer the feeding.',
-        quiet: 'It slackens and slides down the pile to the waterline and hangs there. A child on the stair throws a crust at it to see it move, and it does not.',
-        ironic: 'A small blow loosens it. A whole town fed it every night, and a stranger comes down the steps and takes it off the book.',
+        brutal: 'You tear it from the pillar in one pull and it comes apart across the stair, the mouths still working at the stone. Above, the ferrymen cheer, as they cheer the feeding.',
+        quiet: 'It slackens and slides down the pillar to the waterline and hangs there. A ferryman on the stair throws a crust at it to see it move, and it does not.',
+        ironic: 'A small blow loosens it. The whole Deep fed it every night, and a stranger comes down the stair and takes it off the book.',
     },
     causeLines: {
-        brutal: 'It knots about you at the foot of the steps and holds you under at the pile, where the town makes its drowned fast. In the morning a child takes your boots, and is pleased with them.',
-        broken: 'Mouth by mouth it takes what it wants, and you go on climbing the harbour steps, and each stair is higher than the last. You sit down on one. The water comes up to it.',
-        quiet: 'One more mouth finds you, no harder than a kiss. You lie down at the foot of the steps among the drowned waiting for dark. There is a rope by you, coiled ready.',
+        brutal: 'It knots about you at the foot of the nave and holds you under at the pillar, where the drowned are made fast. In the morning a ferryman takes your boots, and is pleased with them.',
+        broken: 'Mouth by mouth it takes what it wants, and you go on climbing the nave stair, and each step is higher than the last. You sit down on one. The water comes up to it.',
+        quiet: 'One more mouth finds you, no harder than a kiss. You lie down at the foot of the nave among the drowned waiting for dark. There is a rope by you, coiled ready.',
     },
 });
 
-/** The town: rings it to bed. */
+/** The Lantern Deep's fortress gate (`ld-13`): rings it to bed. */
 export const CurfewRinger = createEnemy({
     id: 'enemy-curfew-ringer',
     portraitAsset: 'curfew-ringer',
     name: 'Curfew-Ringer',
     description:
-        'He rings the town in at dusk, and the town goes in behind its shutters and draws the ' +
-        'bar. No door opens after the bell. He kept that rule once against his wife\'s ' +
-        'knocking. It is past the bell, and you are out.',
+        'He rings the fortress in at dusk, and the gate goes down behind him and the bar goes across. No door opens after the bell. He kept that rule once against his wife\'s knocking. It is past the bell, and you are out.',
     level: 5,
     baseStats: enemyStatBudget(5),
-    mapName: 'breakwater',
+    mapName: 'lantern-deep',
     difficulty: 'normal',
     mercyLines: {
         spare: 'The bell stays still in his hand. He goes home through the dark and sits on his own step, and does not knock.',
@@ -1042,54 +994,40 @@ export const CurfewRinger = createEnemy({
         id: 'journal-curfew-ringer',
         title: 'Curfew-Ringer',
         body:
-            'He was the town\'s bellman. The bell was first rung the winter the lamp was sold, by ' +
-            'order of the council, so that no window would show toward the sea on a night a ship ' +
-            'stood in. No one was to be on the shore to see what came of it. He rang it well and ' +
-            'was proud of it. The rule was that no door opens after the bell, for any knocking. ' +
-            'One evening his wife went down to the tide line for driftwood and the fog came in ' +
-            'and she was late. He heard her at the door. He kept the bar down, because the street ' +
-            'was listening and because it was his bell. In the morning she was sitting on the ' +
-            'step with her back to the door and her apron full of wood. He burned the wood. It ' +
-            'was a poor year and there was no other.',
+            'He was the fortress\'s bellman. The bell was first rung the winter the lamp was sold, by order of the Creditor\'s clerks, so that no window would show toward the Deep on a night a debt came due. No one was to be on the wall to see what came of it. He rang it well and was proud of it. The rule was that no door opens after the bell, for any knocking. One evening his wife went down to the slag heaps for kindling and the dark came in and she was late. He heard her at the door. He kept the bar down, because the street was listening and because it was his bell. In the morning she was sitting on the step with her back to the door and her apron full of wood. He burned the wood. It was a poor year and there was no other.',
     },
     mercyEntry: {
         id: 'mercy-curfew-ringer',
         title: 'Curfew-Ringer',
         body:
-            'Spared, he did not ring. He stood in the lane with the bell held against his coat ' +
-            'and the clapper in his fist, and the dusk went on past its hour. In one house ' +
-            'someone said a neighbour\'s name across the lane in an ordinary voice. Then he went ' +
-            'home. He did not go in. He sat down on his own step with his back to his own door, ' +
-            'and stayed there until it was light, to learn how cold the stone gets.',
+            'Spared, he did not ring. He stood in the lane with the bell held against his coat and the clapper in his fist, and the dusk went on past its hour. In one house someone said a neighbour\'s name across the lane in an ordinary voice. Then he went home. He did not go in. He sat down on his own step with his back to his own door, and stayed there until it was light, to learn how cold the stone gets.',
     },
     finalBlowLines: {
-        brutal: 'You strike him down in the lane and the bell goes ringing down the hill. Behind the shutters every bar is already drawn. At his own door the bar is down, and no one is inside to lift it.',
+        brutal: 'You strike him down in the lane and the bell goes ringing down the wall. Behind the shutters every bar is already drawn. At his own door the bar is down, and no one is inside to lift it.',
         quiet: 'He sits down in the lane with the bell in his lap and covers its mouth with his hand, so that it will not ring for him. Then he is still.',
         ironic: 'A small blow, and he goes down as softly as a man knocking at a door he knows will not open.',
     },
     causeLines: {
         brutal: 'The bell comes down on you and you fall against a door. You knock. Inside someone sets down a spoon, very carefully, so as not to be heard.',
         broken: 'You go down the lane door by door with the bell behind you, and knock at each, and each house is at its supper. At the last you sit down with your back to the door.',
-        quiet: 'One stroke of the bell, no louder than the town at its supper. You lie down on a stranger\'s step. The bar behind the door has been down since dusk.',
+        quiet: 'One stroke of the bell, no louder than the fortress at its supper. You lie down on a stranger\'s step. The bar behind the door has been down since dusk.',
     },
 });
 
-/** The cliffs: strips what the sea brings in, and what you carry. */
+/** The Lantern Deep's ossuary (`ld-12`): strips what the dead leave, and what you carry. */
 export const WreckPicker = createEnemy({
     id: 'enemy-wreck-picker',
     portraitAsset: 'wreck-picker',
     name: 'Wreck-Picker',
     description:
-        'Under the dark tower the rocks bring in what the sea lets go of, and she has picked ' +
-        'them since she was small enough to be let down first. She has more hands now than ' +
-        'she was born with, and all of them pick.',
+        'Under the Creditor\'s stacks lie the bones of those who died owing, and she has sorted them since she was small enough to be let down first. She has more hands now than she was born with, and all of them pick.',
     level: 6,
     baseStats: enemyStatBudget(6),
-    mapName: 'breakwater',
+    mapName: 'lantern-deep',
     difficulty: 'normal',
     mercyLines: {
-        spare: 'She lets go of what she took and goes back down to the rocks. The sea has more to bring her than you ever will.',
-        finish: 'You put her down on the rocks she taught the children to work. By the next low water they have her boots off, quick and sure, as she showed them. Nobody looks at her face.',
+        spare: 'She lets go of what she took and goes back down among the stacks. The dead have more to give her than you ever will.',
+        finish: 'You put her down among the stacks she taught the children to work. By the next sorting they have her boots off, quick and sure, as she showed them. Nobody looks at her face.',
     },
     logic: 'balanced',
     phases: [
@@ -1110,53 +1048,40 @@ export const WreckPicker = createEnemy({
         id: 'journal-wreck-picker',
         title: 'Wreck-Picker',
         body:
-            'She was let down among the drowned in her sixth year, the smallest on the rocks, and ' +
-            'her mother called from the rail which boots to take. Her hands were quick and sure, ' +
-            'and the book set a fuller share against her house for it. After that the mothers ' +
-            'sent their children to her to learn the buckles. She taught them on the dead in the ' +
-            'order the tide laid them, the best boots first, and never to look at a face, for a ' +
-            'face slows the hands. She picked the rocks under the tower all her life. In a hungry ' +
-            'spring she went down alone at low water and the sea came in over her. It gave her ' +
-            'back on the next tide with hands enough to strip a wreck alone.',
+            'She was let down among the dead in her sixth year, the smallest in the ossuary, and her mother called from the rim which boots to take. Her hands were quick and sure, and the Creditor\'s book set a fuller share against her house for it. After that the mothers sent their children to her to learn the buckles. She taught them on the dead in the order the clerks stacked them, the best boots first, and never to look at a face, for a face slows the hands. She sorted the ossuary all her life. In a hungry spring she went down alone at the flood and the water came in over her. It gave her back on the next flood with hands enough to strip a vault alone.',
     },
     mercyEntry: {
         id: 'mercy-wreck-picker',
         title: 'Wreck-Picker',
         body:
-            'Let go, she went back down to the tide line under the dark tower and crouched in the ' +
-            'weed with all her hands spread, as she taught the children to crouch. The sea ' +
-            'brought her a boot with nothing in it. She worked the laces loose all the same, ' +
-            'quick and sure, and set it on a ledge above the wrack beside the others. There are ' +
-            'some hundreds on that ledge. Her own feet are bare. They always were.',
+            'Let go, she went back down among the stacks and crouched in the dust with all her hands spread, as she taught the children to crouch. The water brought her a boot with nothing in it. She worked the laces loose all the same, quick and sure, and set it on a ledge above the stacks beside the others. There are some hundreds on that ledge. Her own feet are bare. They always were.',
     },
     finalBlowLines: {
-        brutal: 'She goes down hard among the rocks and the tide comes in over her as it comes in over everything on this shore. The rocks were here before the town and they keep no count.',
-        quiet: 'She folds down in the weed with her hands still spread for whatever the sea brings next. The tide brings nothing. It is not obliged to.',
-        ironic: 'So small a blow, and she is only one more thing the tide brings in under the dark tower.',
+        brutal: 'She goes down hard among the bones and the black water comes up over her as it comes up over everything in the Deep. The bones were here before the ledger and keep no count of their own.',
+        quiet: 'She folds down in the dust with her hands still spread for whatever the water brings next. The water brings nothing. It is not obliged to.',
+        ironic: 'So small a blow, and she is only one more thing sorted into the stacks.',
     },
     causeLines: {
-        brutal: 'She has the boots off you before you are cold, then the belt, then the pack, quick and sure. The tide comes for the rest. She does not look at your face. She was never taught to.',
-        broken: 'Piece by piece she takes what you carry, until your hands are as empty as the boots on her ledge. You came down to the rocks like everyone on this coast. Everything comes in at last.',
-        quiet: 'One small blow among the weed and you lie down. She is already at your laces. Somewhere above you a mother at a rail would once have called down which pair to take.',
+        brutal: 'She has the boots off you before you are cold, then the belt, then the pack, quick and sure. The water comes for the rest. She does not look at your face. She was never taught to.',
+        broken: 'Piece by piece she takes what you carry, until your hands are as empty as the boots on her ledge. You came down to the stacks like everyone in the Deep. Everything is entered at last.',
+        quiet: 'One small blow among the bones and you lie down. She is already at your laces. Somewhere above you a mother at a rim would once have called down which pair to take.',
     },
 });
 
-/** The hamlet: gutted and hung on the smoking racks, still working. */
+/** The Charcoal Wood's footbridge (`cw-10`): gutted and hung on the smoking racks, still working. */
 export const SmokehouseGutter = createEnemy({
     id: 'enemy-smokehouse-gutter',
     portraitAsset: 'smokehouse-gutter',
     name: 'Smokehouse Gutter',
     description:
-        'The hamlet\'s smokehouse has had no herring in two years and the racks hang empty in ' +
-        'a thin smoke. Its gutter keeps the bench yet. His face has gone yellow and hard in ' +
-        'that smoke like the fish he split, and his knife wants work.',
+        'The smokehouse by the footbridge has had no eels in two years and the racks hang empty in a thin smoke. Its gutter keeps the bench yet. His face has gone yellow and hard like the fish he split, and his knife wants work.',
     level: 6,
     baseStats: enemyStatBudget(6),
-    mapName: 'breakwater',
+    mapName: 'charcoal-wood',
     difficulty: 'normal',
     mercyLines: {
-        spare: 'He goes back to his bench and his thin smoke. There will be no herring this year either, and the knife will keep.',
-        finish: 'He goes down by the fire he kept in all the hungry winter for whoever came in cold. No one feeds it now. By morning the hamlet\'s one warm room is cold, and his knife lies wiped on the bench.',
+        spare: 'He goes back to his bench and his thin smoke. There will be no eels this year either, and the knife will keep.',
+        finish: 'He goes down by the fire he kept in all the hungry winter for whoever came in cold. No one feeds it now. By morning the clearing\'s one warm room is cold, and his knife lies wiped on the bench.',
     },
     logic: 'balanced',
     phases: [
@@ -1181,36 +1106,23 @@ export const SmokehouseGutter = createEnemy({
         id: 'journal-smokehouse-gutter',
         title: 'Smokehouse Gutter',
         body:
-            'He split herring at the smokehouse bench from the year he could hold a knife, and in ' +
-            'a good season the racks hung so thick the smoke could not find the door. Then the ' +
-            'herring stopped. The town keeps a book of wrecks with a share for every house, and ' +
-            'the hamlet sent to ask to be written in. The council said the shares were set in ' +
-            'their grandfathers\' time and could not be cut again. That winter he kept the fire in ' +
-            'on driftwood with nothing on the racks, because a cold smokehouse does not open ' +
-            'again. On the hungriest night he lay down by the fire for its warmth and the smoke ' +
-            'went on working. It kept him as it kept everything hung in it. In the morning he ' +
-            'went back to the bench.',
+            'He split eels at the smokehouse bench from the year he could hold a knife, and in a good season the racks hung so thick the smoke could not find the door. Then the eels stopped. The reeve keeps a book of the fire owed with a share for every house, and the clearing sent to ask to be written down lower. The reeve said the shares were set in their grandfathers\' time and could not be cut again. That winter he kept the fire in on brushwood with nothing on the racks, because a cold smokehouse does not open again. On the hungriest night he lay down by the fire for its warmth and the smoke went on working. It kept him as it kept everything hung in it. In the morning he went back to the bench.',
     },
     mercyEntry: {
         id: 'mercy-smokehouse-gutter',
         title: 'Smokehouse Gutter',
         body:
-            'Spared, he went back to the bench and laid his knife beside it, and wiped the board ' +
-            'with the flat of his hand as though there were scales on it. There were none. He fed ' +
-            'the fire from a stack of wreckwood and stood in the smoke where it was thickest and ' +
-            'turned slowly, as the fish were turned on the racks, so that it would take him ' +
-            'evenly. He does not eat. He keeps the fire in for whoever in the hamlet comes in ' +
-            'cold. The door is propped open with an empty herring cask.',
+            'Spared, he went back to the bench and laid his knife beside it, and wiped the board with the flat of his hand as though there were scales on it. There were none. He fed the fire from a stack of alder and stood in the smoke where it was thickest and turned slowly, as the fish were turned on the racks, so that it would take him evenly. He does not eat. He keeps the fire in for whoever in the clearing comes in cold. The door is propped open with an empty eel cask.',
     },
     finalBlowLines: {
         brutal: 'You open him along the seam of his apron and there is nothing in him but smoke. Two hungry winters had the rest long before you came.',
-        quiet: 'He sits down on his bench. The cold that came into the hamlet with the second winter comes into the smokehouse now, and the fire does not hold it off.',
+        quiet: 'He sits down on his bench. The cold that came into the clearing with the second winter comes into the smokehouse now, and the fire does not hold it off.',
         ironic: 'The smoke kept him through two winters with nothing to eat. It cannot keep him past so small a cut.',
     },
     causeLines: {
-        brutal: 'He opens you on the bench with the knife he kept sharp for herring that never came, and hangs you where the smoke is thickest. His racks have been empty two years. He is glad of the work.',
-        broken: 'The smoke gets into you turn by turn until you cannot tell your breath from his fire. You came in out of the cold like the rest of the hamlet. It is warm, at least.',
-        quiet: 'A small cut, and you sit down by his fire because it is the only warm place on this shore. He wipes the knife on his apron. He does not hurry. There is no herring to get to.',
+        brutal: 'He opens you on the bench with the knife he kept sharp for eels that never came, and hangs you where the smoke is thickest. His racks have been empty two years. He is glad of the work.',
+        broken: 'The smoke gets into you turn by turn until you cannot tell your breath from his fire. You came in out of the cold like the rest of the clearing. It is warm, at least.',
+        quiet: 'A small cut, and you sit down by his fire because it is the only warm place in this wood. He wipes the knife on his apron. He does not hurry. There are no eels to get to.',
     },
 });
 
@@ -1361,19 +1273,17 @@ export const CaveChoir = createEnemy({
     },
 });
 
-/** The high pass's dead toll man (phase EN1l; staged by no map): the TOLL rises each turn until you pay it. */
+/** The Beacon Crags' toll gate (`bc-10`), a two-phase normal: the TOLL rises each turn until you pay it. */
 export const TollKeeper = createEnemy({
     id: 'enemy-toll-keeper',
     portraitAsset: 'toll-keeper',
     name: 'The Toll-Keeper',
     description:
-        'A hut of stones keeps the top of the one road inland, and he keeps the hut. He asks ' +
-        'his toll in coin of a coast that never had any, and it rises while you stand there. ' +
-        'No one has ever paid him in coin.',
-    level: 8,
-    baseStats: enemyStatBudget(8),
-    mapName: 'breakwater',
-    difficulty: 'elite',
+        'A booth of stones keeps the gate across the stair, and he keeps the booth. He asks his toll in coin of a mountain that never had any, and it rises while you stand there. No one has ever paid him in coin.',
+    level: 3,
+    baseStats: enemyStatBudget(3),
+    mapName: 'beacon-crags',
+    difficulty: 'normal',
     logic: 'strategic',
     phases: [
         { moves: [LEVY, STRONGBOX, WRIT] },
@@ -1385,53 +1295,34 @@ export const TollKeeper = createEnemy({
             },
             moves: [LEVY, DISTRAIN],
         },
-        {
-            danger: {
-                name: 'Seize the Pass', kind: 'danger',
-                text: 'TOLL doubles, then 2 damage per TOLL.',
-                rider: { kind: 'toll-seize', damage: 2 },
-            },
-            moves: [DOUBLE_LEVY, DISTRAIN],
-        },
     ],
     addedIn: CHAPTER1_ADDED,
-    tags: ['early-game', 'enemy', 'elite'],
+    tags: ['early-game', 'enemy'],
     mercyLines: {
-        spare: 'He stands aside and lets the road go on inland. What you paid him he counts as paid, though it was never coin.',
-        finish: 'You put him down in the door of the hut, under four hundred and eleven marks. The pots of the houses he turned back are stacked by the hearth, scoured clean. He never cooked in one.',
+        spare: 'He stands aside and lets the stair go on up. What you paid him he counts as paid, though it was never coin.',
+        finish: 'You put him down in the door of the booth, under four hundred and eleven marks. The pots of the houses he turned back are stacked by the hearth, scoured clean. He never cooked in one.',
     },
     journalEntry: {
         id: 'journal-toll-keeper',
         title: 'The Toll-Keeper',
         body:
-            'He was the youngest of the men who kept the hut at the top of the pass in the hungry ' +
-            'years. Families came up from the coast with their bedding on their backs, and the ' +
-            'men asked a toll in coin. Few had any. The coin went into the older men\'s purses, ' +
-            'and he was given the cooking pots of those who could not pay, and cut a mark on the ' +
-            'hut wall for each house turned back. The men laid wagers on how far down the road ' +
-            'each house would get before it sat down. When no more came up the others went down ' +
-            'with what they had taken. He stayed, for he had never been paid. The snow shut the ' +
-            'door on him that winter. The marks come to four hundred and eleven.',
+            'He was the youngest of the men who kept the booth at the gate on the stair in the hungry years. Families came up the stair from the valley with their bedding on their backs, and the men asked a toll in coin. Few had any. The coin went into the older men\'s purses, and he was given the cooking pots of those who could not pay, and cut a mark on the booth wall for each house turned back. The men laid wagers on how far down the road each house would get before it sat down. When no more came up the others went down with what they had taken. He stayed, for he had never been paid. The snow shut the door on him that winter. The marks come to four hundred and eleven.',
     },
     mercyEntry: {
         id: 'mercy-toll-keeper',
         title: 'The Toll-Keeper',
         body:
-            'Spared, he stood aside from the road, which he never once did in life, and held out ' +
-            'his hand. What the fight had cost he counted as paid. He went into the hut and cut ' +
-            'one more mark on the wall below the hundreds, the first mark there for anyone let ' +
-            'by. Then he sat down in the door to wait for coin, with the sword across his knees ' +
-            'and the hand still out.',
+            'Spared, he stood aside from the stair, which he never once did in life, and held out his hand. What the fight had cost he counted as paid. He went into the booth and cut one more mark on the wall below the hundreds, the first mark there for anyone let by. Then he sat down in the door to wait for coin, with the sword across his knees and the hand still out.',
     },
     finalBlowLines: {
-        brutal: 'He comes apart in the door of the hut, plate from plate, and the wind off the pass goes through what is left. The road was here before any toll and it takes no notice.',
-        quiet: 'He sits down in the door of the hut with his sword across his knees, as he sat the winter the snow came. The pass is quiet. No one is coming up.',
+        brutal: 'He comes apart in the door of the booth, plate from plate, and the wind off the stair goes through what is left. The stair was here before any toll and it takes no notice.',
+        quiet: 'He sits down in the door of the booth with his sword across his knees, as he sat the winter the snow came. The stair is quiet. No one is coming up.',
         ironic: 'He asked coin of everyone who came up the road and never once got it. A small blow settles the account, and that is not coin either.',
     },
     causeLines: {
-        brutal: 'You pay and pay and the toll is never met. He takes the last of you at the door of the hut and cuts your mark on the wall among the hundreds. Then he turns you back down the road.',
-        broken: 'Turn by turn the toll climbs past anything you carry. You pay it in blood because you have no coin, as no one on this coast ever had. He writes you down as one who could not pay.',
-        quiet: 'One small blow and you sit down in the snow below the hut, as the families sat who came up with their bedding on their backs. He does not watch you go. He never watched any of them.',
+        brutal: 'You pay and pay and the toll is never met. He takes the last of you at the door of the booth and cuts your mark on the wall among the hundreds. Then he turns you back down the stair.',
+        broken: 'Turn by turn the toll climbs past anything you carry. You pay it in blood because you have no coin, as no one on this mountain ever had. He writes you down as one who could not pay.',
+        quiet: 'One small blow and you sit down in the snow below the booth, as the families sat who came up with their bedding on their backs. He does not watch you go. He never watched any of them.',
     },
 });
 
