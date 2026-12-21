@@ -35,9 +35,9 @@
 
 ### S-01 · `bw-w1` Windmill · stop 1 (plain) · speaks: Ann Greave
 
-1. Before the roads there was one lamp over all this country. It hung from a chain of four hundred links and burned without oil or tending, and whatever stood beneath it cast no shadow, neither man nor beast nor standing stone. I know the count of the links. The shadows it forbade did not perish. They went into the sea, and the folk of this coast call them the Owed.
+1. Before the roads there was one Lamp over all this country. It hung above a mountain inland from a chain of four hundred links and burned without oil or tending, and whatever stood beneath it cast no shadow, neither man nor beast nor standing stone. I know the count of the links. The shadows it forbade did not perish. They went into the sea, and the folk of this coast call them the Owed.
 
-2. Then the lamp was let down and broken, and the pieces were carried off like the relics of a murdered saint to the houses of those who could pay. You come to the coast in the age that followed, on foot, through fields gone to thistle and dock and the grey stalks of a grain no one has sown in living memory. The sea beyond is black from shore to rim.
+2. Then the Lamp was let down and broken, and the pieces were carried off like the relics of a murdered saint to the houses of those who could pay. You come to the coast in the age that followed, on foot, through fields gone to thistle and dock and the grey stalks of a grain no one has sown since the Lamp came down. The sea beyond is black from shore to rim.
 
 3. A windmill stands on the headland with its sails lashed and its stones still. Below it lies a walled harbour built against a reef that curves out of the surf pale and toothed, and on the far head a tower with no fire in it. A woman waits in the door of the mill.
 
@@ -141,7 +141,7 @@ T, 2026-11-12: "Portrait wins"; panel 2 redrawn through /narrate at stop 1 and a
 
 2. The lord of the place lies beyond the lamp. Thirty years in that light have taken the edges from him, and he is grown long and pale and scaled, with an old man's face still set in the front of him, its eyes shut. About him on the floor lie the tithes of all those years, laid out in rows, and not one of them has been let to rot.
 
-3. He turns toward you what serves him for a face. I have stood in that room. I will not tell you when.
+3. He turns toward you what serves him for a face. I know what was paid for this room, and by whom, to the shilling.
 
 ### S-18 · `bw-d5` Old watchtower · stop 2 (hard)
 
@@ -163,13 +163,13 @@ T, 2026-11-12: "Portrait wins"; panel 2 redrawn through /narrate at stop 1 and a
 
 ### S-22 · `bw-b2` Far bank · stop 4 (cruelty at 11)
 
-1. From the far bank you look back. The keep is dark and the tower is dark. What you carried out of that room is a splinter no longer than your thumb, white and cold to hold. The town has watched you go.
+1. From the far bank you look back. The keep is dark and the tower is dark. What you carried out of that room is the whole of the harbour's lamp, a splinter of the Lamp no longer than your thumb, white and cold to hold. The town has watched you go.
 
 2. At nightfall they come out along the cliff with timber and pitch. You watch them build the fire with their own hands on the head above the reef.
 
 3. Then they go down to the rail and stand in a row with their children before them and wait, and someone has brought the book. Ann Greave stands at the rail with her brother beside her and holds his sleeve. Beyond the reef the black water has begun to move toward the fire.
 
-4. I have seen it done on other coasts. Inland a mountain you had taken for cloud shows one point of fire near its summit, and it was not there at dusk.
+4. Other coasts have built the same fire, and I have each one entered, and what came to it. Inland a mountain you had taken for cloud shows one point of fire near its summit, and it was not there at dusk.
 
 ## Quest chain
 
@@ -177,7 +177,7 @@ T, 2026-11-12: "Portrait wins"; panel 2 redrawn through /narrate at stop 1 and a
 
 - **Quest log:** A town boat went onto the outer reef in the night. Her men are not aboard and the town will not look. Find them.
 - **Given:** Ann Greave, in the windmill scene.
-- **Ends:** Abel Corse says, Seven living. Tell her that her brother is one of the seven. Tell her the master is not.
+- **Ends:** Abel Corse says, Seven living. Tell her that her brother is one of the seven. The master lives too. Tell her the master will not come home.
 
 ### C-02 · step 2 · The Light He Saw
 

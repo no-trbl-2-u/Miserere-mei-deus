@@ -51,12 +51,13 @@
 
 ## Pending
 
-### [ ] [process] `story-overview.md:49`: Ruling 9 still says "Every other enemy name is open to change, and none is changed yet", but this… (PR #2088 review, 2026-12-21)
+### [x] [process] `story-overview.md:49`: Ruling 9 still says "Every other enemy name is open to change, and none is changed yet", but this… (PR #2088 review, 2026-12-21)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2088 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2088#issuecomment-7899497267). `axiomancer-mechanics/content/story/story-overview.md:49`: [control] Ruling 9 still says "Every other enemy name is open to change, and none is changed yet", but this PR renames the Lamplighter to The Glass-Boy and the new ruling near line 451 relies on it; the overview contradicts itself and the code.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed: 2026-12-21, ruling 9 records the Glass-Boy rename (branch loop/next-317.2, PR #2089)
 
 ### [ ] [process] `2026-12-20-oracle-diff.md:56`: NC-06 (class A, Half-Taken spared) has no SC row in the ballot and is not listed under "Findings… (PR #2085 review, 2026-12-20)
 - category: process
