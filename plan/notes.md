@@ -160,3 +160,6 @@ Defaults taken (no question asked; a builder subagent built it, the lead gated i
 - No portrait key: the frame engine's fallback shows until T's pick (321.9).
 - All new writing (descriptions, journals, mercy entries, spare and finish lines, final-blow and cause lines, the bc-8 node line) is DRAFT for T.
 - Seen, not fixed: `moveKeywords` omits WARD for `hoard-ward`, `tide-ward` and `debt-ward` moves.
+
+- Defaults taken: Call It In counts every Pledge played (FREE or PAID); the Tallyman shows a Pledged count, not DEBT; the hot WARD's return of 2 scales with level and skips GUARD; node levels unchanged (321.10 owns them); no portraits (frame fallback); ld-8 and ld-11 carry no node line.
+- All names, move names and words for both foes are DRAFT for T.

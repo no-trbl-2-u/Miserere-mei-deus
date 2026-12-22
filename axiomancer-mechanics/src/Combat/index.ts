@@ -73,7 +73,7 @@ export {
     tollOwed, tideOf, carriesToll, carriesTide, TIDE_MAX, LOW_TIDE, LOW_TIDE_VULNERABLE_PCT,
 } from './combat.enemy-riders';
 // The Act Boss: DEBT and the Pledges in hand.
-export { debtOf, carriesDebt, pledgesInHand } from './combat.enemy-riders';
+export { debtOf, carriesDebt, pledgesInHand, pledgesPlayedOf, countsPledgesPlayed, statusesOnFoe, hotWardOf } from './combat.enemy-riders';
 // The Beacon Crags: the Lightless Brother's NAMES, the Rimed Climber's GUARD read.
 export { namesOf, carriesNames, guardGainedThisTurn, foeCarriesStatus } from './combat.enemy-riders';
 // The Charcoal Wood: the Root-Wife's buried cards.

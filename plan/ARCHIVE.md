@@ -978,3 +978,4 @@
 - 2026-12-21 · 321.3 (alias: EN4c) · The Wood's Night-Seller and Root-Wife fight at their nodes · 51761b4f..51761b4f (#2124)
 - 2026-12-21 · 321.4 (alias: EN4d) · The Collier fights at the Wayside Cross in four phases · 954c7013..954c7013 (#2125)
 - 2026-12-22 · 321.5 (alias: EN4e) · The Crags' Rimed Climber and Lightless Brother fight at their nodes · 205ffbba..e7126e87 (#2128)
+- 2026-12-22 · 321.7 (alias: EN4g) · The Tallyman and Lampwright fight in the Deep; ld-8 draws · a9ee2c36..547928b3 (#2130)
