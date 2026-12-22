@@ -986,3 +986,5 @@
 - 2026-12-22 · 321.10 (alias: EN4j) · Chapters 2 to 4 foes have their levels and table · 7bda3121..83d9d3fe (#2141)
 - 2026-12-22 · 127.8 (alias: UP1h) · Boss check measured; plain Blood Price misses the band · 11b7335d..11b7335d (#2143)
 - 2026-12-22 · 127 · spec complete: Card upgrades carry the Act 1 power curve · D229, card-upgrade-law.engine.test.ts, scripts/measured-compare.test.mjs · deleted in (this commit)
+- 2026-12-21 · 320.2 (alias: LS1b) · Item detail, dock and draft show the lane set · 79eef552..79eef552 (#2122)
+- 2026-12-21 · 320 · spec complete: Lane sets: a lane's weapon and armor count toward its reward slots, and the screens say so · none · deleted in (this commit)

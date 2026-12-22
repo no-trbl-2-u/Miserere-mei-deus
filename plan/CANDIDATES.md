@@ -1384,6 +1384,15 @@ it.
 - T asked whether cards should carry only rarity and no tier. `Card.tier` is the effect-resist tier and also
   gates stage pools (`Combat/combat.stage-profiles.ts:176`). Removing it is its own phase if T wants it.
 
+### [ ] [owner] Follow-ups carried from spec 320 when it retired: Lane sets: a lane's weapon and armor count toward its reward slots, and the screens say so
+- proposed: 2026-12-21, settle retired spec 320 (its last close's `absorb:`); kept verbatim, some may already be done, T triages
+- source signals: the Follow-ups section of `plan/320-ls1-lane-sets.md`, deleted in the settle commit that added this row.
+- proposed scope: none yet; each is plotted on its own.
+
+#### Follow-ups
+
+- A later phase gives full sets stat bonuses (T's direction, 2026-12-21; not built here, no chunk yet).
+
 ## Promoted
 
 Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_CANDIDATES_2026.md`.

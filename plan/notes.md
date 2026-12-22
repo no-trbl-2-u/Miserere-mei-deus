@@ -192,3 +192,6 @@ Defaults taken (no question asked; a builder subagent built it, the lead gated i
 
 - A11 is unmet on the plain half only. The CRITIQUE row 321.10 filed covers it; no second row.
 - The test pins the report's boss row and its two Blood Price columns, not the band.
+
+- The draft lane line shows on the post-combat draft only, not on a quest's card draft.
+- The line shows whenever a set fills a slot, relics alone included.
