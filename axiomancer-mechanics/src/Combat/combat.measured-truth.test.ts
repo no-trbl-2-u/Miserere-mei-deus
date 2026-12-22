@@ -35,7 +35,9 @@ function greyPlayer(health: number, maxHealth: number): Character {
 
 describe('lowest VITAE in the combat sim (R12a A3)', () => {
     const floatEye = scaleEnemyToLevel(ENEMY_REGISTRY['float-eye'], 1);
-    const doorwarden = scaleEnemyToLevel(ENEMY_REGISTRY['death-beholder'], 4);
+    // The Act 1 door's own foe at the level its node pins.
+    const lastDoor = act1FightLedger().find(f => f.nodeId === 'ld-16')!;
+    const doorwarden = scaleEnemyToLevel(ENEMY_REGISTRY[lastDoor.enemySlug], lastDoor.level!);
 
     it('a player too deep to dent never drops below full', () => {
         const r = runOneEncounter(greyPlayer(1_000_000, 1_000_000), floatEye, 1);
@@ -94,8 +96,9 @@ describe('measuredTruthCells (R12a A1, A2; EM1 A1)', () => {
 
     it('meets each door at the full-clear level, against its pinned level', () => {
         const doors = report.cells.filter(c => c.isBoss && c.deck === 'grey' && c.spread === 'even');
-        expect(doors.map(d => d.playerLevel)).toEqual([8, 19, 20, 22]);
-        expect(doors.map(d => d.enemyLevel)).toEqual([8, 2, 3, 4]);
+        expect(doors.map(d => d.playerLevel)).toEqual([8, 21, 27, 30]);
+        expect(doors.map(d => d.enemyLevel)).toEqual([8, 19, 20, 67]);
+        expect(doors.map(d => d.actBoss)).toEqual([undefined, undefined, undefined, true]);
     });
 
     it('resolves every measured lane through the lane registry', () => {

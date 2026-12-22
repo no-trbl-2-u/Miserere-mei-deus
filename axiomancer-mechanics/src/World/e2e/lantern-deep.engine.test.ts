@@ -110,7 +110,7 @@ describe('the Lantern Deep\'s events (D29)', () => {
         expect(second.state.world.currentMap.consumedNodes).toContain('ld-1');
     });
 
-    it('pins every fight low: 3 above the aqueducts, 4 below them', () => {
+    it('pins every fight: normals at 13 and 14, the elite at 14, the Act Boss at 67', () => {
         const fights = payloads.filter(p => p.kind === 'encounter');
         expect(fights).toHaveLength(7);
         for (const payload of fights) {
@@ -118,8 +118,8 @@ describe('the Lantern Deep\'s events (D29)', () => {
             expect(payload.enemySlug).toBeDefined();
             // A live foe; a new one with no portrait yet shows the frame engine's fallback.
             expect(EnemyLibrary.map(e => e.id)).toContain(ENEMY_REGISTRY[payload.enemySlug as keyof typeof ENEMY_REGISTRY]?.id);
-            expect(payload.level).toBeGreaterThanOrEqual(3);
-            expect(payload.level).toBeLessThanOrEqual(4);
+            if (payload.isBoss) expect(payload.level).toBe(67);
+            else expect([13, 14]).toContain(payload.level);
         }
     });
 

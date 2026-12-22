@@ -3,7 +3,9 @@ import { act1FightLedger, stageStats, walkAct1 } from './act1-progression';
 import { createCharacter } from '../Character';
 import { ENEMY_REGISTRY } from '../Enemy/enemy.library';
 import { scaleEnemyToLevel } from '../World/encounter';
-import { simulateHazardPatternCombat } from '../Combat/combat.encounter.sim';
+import { simulateHazardPatternCombat, simulateHazardPatternCombatDetailed } from '../Combat/combat.encounter.sim';
+import { halfUpgradedDeck } from '../Combat/combat.measured-truth';
+import { getCardLane } from '../Cards/card.lanes';
 import { STARTING_CARD_IDS } from '../Combat/combat.rewards';
 import { wearGreyPair } from '../Items/equipment.library';
 
@@ -21,13 +23,15 @@ describe('the Act 1 XP ledger (LV1)', () => {
     // and the keep causeway's at level 8 (EN1l), so the Breakwater pays more
     // XP than its old level-2 Float-Eyes and level-3 elites did. Cutting the
     // mountain path's fight (2026-11-01) took the third door from 18 to 17.
-    // The Saint Beneath's door fights at level 8 (MV1f), so its win pays level-8 XP and the
-    // later doors are met at 19, 20 and 22 instead of 15, 17 and 20.
-    it('a full clear meets the doors at levels 8, 19, 20 and 22 and ends at level 23', () => {
+    // The Saint Beneath's door fights at level 8 (MV1f), so its win pays level-8 XP. The
+    // Chapter 2 to 4 foes fight at levels 10 to 14 and their lords at 19, 20 and
+    // 67, so they pay far more XP than the old level-2 to 4 pins and the later
+    // doors are met at 21, 27 and 30.
+    it('a full clear meets the doors at levels 8, 21, 27 and 30 and ends at level 35', () => {
         const walk = walkAct1(ledger);
-        expect(walk.doors.map(d => d.playerLevel)).toEqual([8, 19, 20, 22]);
-        expect(walk.doors.map(d => d.doorLevel)).toEqual([8, 2, 3, 4]);
-        expect(walk.finalLevel).toBe(23);
+        expect(walk.doors.map(d => d.playerLevel)).toEqual([8, 21, 27, 30]);
+        expect(walk.doors.map(d => d.doorLevel)).toEqual([8, 19, 20, 67]);
+        expect(walk.finalLevel).toBe(35);
     });
 
     it('counts an elite node\'s pair as one fight, at the pair\'s shared level (EN1k)', () => {
@@ -47,22 +51,16 @@ describe('the Act 1 XP ledger (LV1)', () => {
     it('a door-only route meets the Breakwater door at level 1', () => {
         const walk = walkAct1(ledger.filter(f => f.isBoss));
         expect(walk.doors[0]!.playerLevel).toBe(1);
-        expect(walk.finalLevel).toBeLessThan(23);
+        expect(walk.finalLevel).toBeLessThan(35);
     });
 
-    // The rebuilt Breakwater stages 19 fights, so a full clear reaches the
-    // Beacon Crags door at level 19 (17 before EN1j's, EN1k's and EN1l's elites), where the placeholder Death Beholder is
-    // won about 92% of the time: winnable but free. Chapter 1's normals
-    // (EN1f, EN1g, EN1h) and the elites (EN1k's level 7, EN1l's level 8) pay
-    // more XP, so the Charcoal Wood door and the Lantern Deep door are free
-    // too. XP1a (a fifth less XP per kill) moved the doors to levels 8, 15, 18
-    // and 20, and the Breakwater's own door (level 8) is no longer free.
-    // The doors are played wearing the grey pair a new run opens with: its
-    // armor and +2 Conviction special lift the Breakwater door from 85% to
-    // near free, so it joins the excused set too.
-    // T's tuning session after EN1i retunes the ledger; until then these
-    // doors are held to "winnable" only. Filed for T in plan/CRITIQUE.md (BW1b).
-    const FREE_UNTIL_RETUNED: ReadonlySet<string> = new Set(['bw-k2', 'cw-17', 'bc-15', 'ld-16']);
+    // The Breakwater door and the Beacon Crags door are still near free for a
+    // full clear wearing the grey pair a new run opens with, so they are held
+    // to "winnable" only until a retune (plan/CRITIQUE.md). The Charcoal Wood
+    // door is a real fight since the Collier went to level 19. The Act Boss is
+    // not fought with the starting cards at all: his level is set against the
+    // Blood Price decks, and the starting deck does not beat him.
+    const FREE_UNTIL_RETUNED: ReadonlySet<string> = new Set(['bw-k2', 'bc-15']);
 
     it('still finds each excused door free (drop it from the set once the retune lands)', () => {
         for (const door of walkAct1(ledger).doors.filter(d => FREE_UNTIL_RETUNED.has(d.nodeId))) {
@@ -76,8 +74,8 @@ describe('the Act 1 XP ledger (LV1)', () => {
         }
     });
 
-    it('each door is winnable, not free, at its expected stage (even spread, greedy witness)', () => {
-        for (const door of walkAct1(ledger).doors) {
+    it('each lord\'s door is winnable, not free, at its expected stage (even spread, greedy witness)', () => {
+        for (const door of walkAct1(ledger).doors.filter(d => d.nodeId !== 'ld-16')) {
             const player = wearGreyPair(createCharacter({
                 name: 'Stage', level: door.playerLevel,
                 baseStats: stageStats(door.playerLevel, 'even'), knownCards: [...STARTING_CARD_IDS],
@@ -88,5 +86,19 @@ describe('the Act 1 XP ledger (LV1)', () => {
             expect(winRate, door.nodeId).toBeGreaterThan(0.1);
             if (!FREE_UNTIL_RETUNED.has(door.nodeId)) expect(winRate, door.nodeId).toBeLessThan(0.9);
         }
+    });
+
+    it('the Act Boss is winnable and not free for the half-upgraded Blood Price deck he is set against', () => {
+        const door = walkAct1(ledger).doors.find(d => d.nodeId === 'ld-16')!;
+        const deck = halfUpgradedDeck(getCardLane('blood-price')!.testDeck);
+        const player = wearGreyPair(createCharacter({
+            name: 'Stage', level: door.playerLevel,
+            baseStats: stageStats(door.playerLevel, 'even'), knownCards: [...new Set(deck)],
+        }));
+        const slug = ledger.find(f => f.nodeId === door.nodeId)!.enemySlug;
+        const foe = scaleEnemyToLevel(ENEMY_REGISTRY[slug], door.doorLevel!);
+        const { winRate } = simulateHazardPatternCombatDetailed({ player, enemy: foe, runs: 100, deck }).stats;
+        expect(winRate).toBeGreaterThan(0.1);
+        expect(winRate).toBeLessThan(0.9);
     });
 });

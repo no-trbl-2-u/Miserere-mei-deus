@@ -983,3 +983,4 @@
 - 2026-12-22 · 321.8 (alias: EN4h) · The Creditor fights at ld-16 as the Act Boss · 6f145ec2..6f145ec2 (#2137)
 - 2026-12-22 · 319.1 (alias: AL1a) · Art records call licensed art licensed; only for-now pieces marked · 13461e1f..2c230cce (#2140)
 - 2026-12-22 · 319 · spec complete: The art record says what T knows: every image licensed and credited · none · deleted in (this commit)
+- 2026-12-22 · 321.10 (alias: EN4j) · Chapters 2 to 4 foes have their levels and table · 7bda3121..83d9d3fe (#2141)

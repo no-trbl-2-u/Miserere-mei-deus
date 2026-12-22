@@ -118,8 +118,10 @@ describe.each(ACT1_MAPS)('Act 1 fights on %s / %s (D30, D61)', (continent, mapNa
     it('pins the elite to an Act 1 level', () => {
         for (const elite of fights.filter(f => f.difficulty === 'elite')) {
             expect(elite.payload.level).toBeGreaterThanOrEqual(2);
-            // Chapter 1's elites bind below level 10 (the EN1 brief).
-            expect(elite.payload.level).toBeLessThan(mapName === 'breakwater' ? 10 : 5);
+            // Chapter 1's elites bind below level 10 (the EN1 brief); Chapters 2
+            // to 4 pin theirs at 11, 13 and 14, below each region's lord.
+            const lord = fights.find(f => f.payload.isBoss)!.payload.level!;
+            expect(elite.payload.level).toBeLessThan(mapName === 'breakwater' ? 10 : lord);
         }
     });
 });

@@ -391,7 +391,11 @@ Every one but the Death Beholder carries enemy words on its phase moves
 (`ENEMY_KEYWORDS` lists eleven ids: WARD, MEND, SCOUR, BRINE, VULNERABLE, LEECH,
 TANGLE, SEIZED, BARNACLE, SHOCK and UNBROKEN, see A fight; `enemyPhaseKeywords`
 reads a foe's words back). The wandering pool draws the Chapter 1 normals;
-elites and bosses are pinned per node. Some of them in detail:
+elites and bosses are pinned per node. Past the Breakwater the pins are:
+Charcoal Wood normals 10 and 11, elite 11, the Collier 19; Beacon Crags normals
+12, elite 13, the Beaconward 20; Lantern Deep normals 13 and 14, elite 14, the
+Creditor 67 (`World/MapEvents/content.ts`; measured in
+`docs/reports/chapter2-4-enemies.md`). Some of them in detail:
 
 - **Float-Eye:** level 1, normal, 38 VITAE. Out of Chapter 1 and its wandering
   pool; the Charcoal Wood, Beacon Crags and Lantern Deep still stage it.
