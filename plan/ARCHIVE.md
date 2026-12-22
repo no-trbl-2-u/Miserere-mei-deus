@@ -989,3 +989,5 @@
 - 2026-12-21 · 320.2 (alias: LS1b) · Item detail, dock and draft show the lane set · 79eef552..79eef552 (#2122)
 - 2026-12-21 · 320 · spec complete: Lane sets: a lane's weapon and armor count toward its reward slots, and the screens say so · none · deleted in (this commit)
 - 2026-12-22 · 325.1 (alias: GW1a) · Splash wordmark set in Uncial Antiqua; Pirata One font retired · f04f19f7..f04f19f7 (#2145)
+- 2026-12-22 · 318.1 (alias: SC1a) · Story canon folder written, overview links it, defaults confirmed · eb5f3fd6..c1a9798c (#2136)
+- 2026-12-22 · 318 · spec complete: The story canon: the backstory behind the lines, and where Act 1 is going · none · deleted in (this commit)
