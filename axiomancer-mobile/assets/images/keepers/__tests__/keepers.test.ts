@@ -4,7 +4,7 @@
  */
 import fs from 'fs';
 import path from 'path';
-import { KEEPER_PORTRAITS, KEEPER_ROLES, UPGRADE_FIGURE_STANDIN, keeperPortrait } from '../index';
+import { KEEPER_PORTRAITS, KEEPER_ROLES, UPGRADE_FIGURE, keeperPortrait } from '../index';
 
 const DIR = path.resolve(__dirname, '..');
 
@@ -36,7 +36,7 @@ describe('village keeper portraits', () => {
     });
 
     it('bundles the upgrade screen stand-in figure with its provenance (UP1i)', () => {
-        expect(UPGRADE_FIGURE_STANDIN).toBeDefined();
+        expect(UPGRADE_FIGURE).toBeDefined();
         expect(fs.existsSync(path.join(DIR, 'upgrade-figure.webp'))).toBe(true);
         const record = JSON.parse(fs.readFileSync(path.join(DIR, 'provenance.json'), 'utf-8'));
         const covers = record.flatMap((e: { covers: string[] }) => e.covers).join('\n');

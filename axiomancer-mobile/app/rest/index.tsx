@@ -25,7 +25,7 @@ import { StatBar } from '@/components/StatBar';
 import { CampfireFrames } from '@/components/rest/CampfireFrames';
 import { NightPassing } from '@/components/rest/NightPassing';
 import { CardUpgradePicker } from '@/components/upgrade/CardUpgradePicker';
-import { UPGRADE_FIGURE_STANDIN } from '@/assets/images/keepers';
+import { UPGRADE_FIGURE } from '@/assets/images/keepers';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { resolveJuiceMode } from '@/lib/juice/instant';
 import { useGameActions, useGameState } from '@/state/GameStoreProvider';
@@ -172,7 +172,7 @@ export default function RestScreen() {
                         <View testID="rest-upgrade-pick">
                             <CardUpgradePicker
                                 rows={vm.upgrade}
-                                figure={UPGRADE_FIGURE_STANDIN}
+                                figure={UPGRADE_FIGURE}
                                 onConfirm={(cardId) => actions.pickRestChoiceUpgrade(cardId)}
                             />
                             {/* #7: the way back to both offers, like the Anvil's back row. */}

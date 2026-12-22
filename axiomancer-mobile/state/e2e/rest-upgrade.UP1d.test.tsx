@@ -20,7 +20,7 @@ import React from 'react';
 import { buildCombatDeck, cardLibrary, getCardById, upgradeLimit } from '@mechanics';
 
 import RestScreen from '@/app/rest/index';
-import { UPGRADE_FIGURE_STANDIN } from '@/assets/images/keepers';
+import { UPGRADE_FIGURE } from '@/assets/images/keepers';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { REST_CHOICE_TITLE, REST_UPGRADE_BACK_LABEL } from '@/state/presenters/rest.copy';
 import { beginRestAction } from '@/state/rest/store-actions';
@@ -96,7 +96,7 @@ describe('rest site: upgrade a card (Phase UP1d)', () => {
         fireEvent.press(r.getByTestId('rest-choice-offer-upgrade'));
         const pick = r.getByTestId('rest-upgrade-pick');
         // The figure slot carries the stand-in all three hosts share until T's art (#8).
-        const figure = within(within(pick).getByTestId('card-upgrade-figure')).UNSAFE_getByProps({ source: UPGRADE_FIGURE_STANDIN });
+        const figure = within(within(pick).getByTestId('card-upgrade-figure')).UNSAFE_getByProps({ source: UPGRADE_FIGURE });
         expect(figure).toBeTruthy();
         expect(within(pick).getByTestId('card-upgrade-hold')).toBeTruthy();
         expect(within(pick).getByTestId('rest-upgrade-back')).toHaveTextContent(REST_UPGRADE_BACK_LABEL);
