@@ -197,3 +197,7 @@ Defaults taken (no question asked; a builder subagent built it, the lead gated i
 - The line shows whenever a set fills a slot, relics alone included.
 
 Defaults taken: the HazardCard `GOTHIC_CAP_EM` constant is kept (measured, not font-bound); only its comment was reworded.
+
+- Defaults taken: [T to confirm #1] accepted at merge (the canon's R2 draft and one alternative; R2 stays T's to rule in `open.md`); [T to confirm #2] accepted at merge (the folder sits under `axiomancer-mechanics/content/story/canon/`).
+- The canon names the Beaconward's master as the Keeper; `open.md` lists the optional swap for "the thing below".
+- Swap candidate SC-34 (the Collier's daughter's grave) is a real contradiction, listed in `open.md`, no game line changed.

@@ -106,10 +106,10 @@ export const breakwaterLayout: MapLayout = {
     nodes: [
         // ── the windmill and the west ──
         { id: 'bw-w1', ...at('bw-w1'), label: 'The Windmill', description: 'Sails lashed, stones still. The miller\'s widow waits in the door for a boat that did not come.' },
-        { id: 'bw-w2', ...at('bw-w2'), label: 'The Gallows Crossroads', description: 'The frame was the old gallows. They hung a cresset on it when its law was forgotten.' },
-        { id: 'bw-w3', ...at('bw-w3'), label: 'The Field Road', description: 'No one has sown these fields since the Lamp came down. The grain comes up grey regardless.' },
+        { id: 'bw-w2', ...at('bw-w2'), arena: 'arena-breakwater-kuste-bei-mondschein', label: 'The Gallows Crossroads', description: 'The frame was the old gallows. They hung a cresset on it when its law was forgotten.' },
+        { id: 'bw-w3', ...at('bw-w3'), arena: 'arena-breakwater-mondscheinnacht-ruegen', label: 'The Field Road', description: 'No one has sown these fields since the Lamp came down. The grain comes up grey regardless.' },
         { id: 'bw-w4', ...at('bw-w4'), label: 'The West Cliff Road', description: 'A ledge out of the wind. Below it the drowned are rowed to the keep by night.' },
-        { id: 'bw-w5', ...at('bw-w5'), label: 'The Keep Causeway', description: 'Under water twice a day. Some who crossed on the turn are on it still.' },
+        { id: 'bw-w5', ...at('bw-w5'), arena: 'arena-breakwater-kuste-bei-mondschein', label: 'The Keep Causeway', description: 'Under water twice a day. Some who crossed on the turn are on it still.' },
         // ── the keep ──
         { id: 'bw-k1', ...at('bw-k1'), label: 'The Keep Gate', description: 'A serjeant keeps the gate by his orders. His son is on the other side of it.' },
         { id: 'bw-k2', ...at('bw-k2'), label: 'The Sea Keep', description: 'The harbour\'s lamp on a bare floor. Thirty years of it wore him thin.' },
@@ -124,7 +124,7 @@ export const breakwaterLayout: MapLayout = {
         { id: 'bw-h8', ...at('bw-h8'), label: 'The Pier End', description: 'What the pier lets go washes up here. Mothers look, and do not stay.' },
         // ── the cove, through the sea cave ──
         { id: 'bw-c0', ...at('bw-c0'), label: 'The Cave Face', description: 'Still water under the cliff, and a cold glow in the weed that is nobody\'s light.' },
-        { id: 'bw-c1', ...at('bw-c1'), label: 'The Sea Cave', description: 'The cave holds its breath at the ebb. What drowned under the cliff comes in on the flood.' },
+        { id: 'bw-c1', ...at('bw-c1'), arena: 'arena-breakwater-kuste-bei-mondschein', label: 'The Sea Cave', description: 'The cave holds its breath at the ebb. What drowned under the cliff comes in on the flood.' },
         { id: 'bw-c2', ...at('bw-c2'), label: 'The Fishermen’s Camp', description: 'A fire of wreckwood under the overhang, where the sea cannot see it. The master sits apart.' },
         // ── the town ──
         { id: 'bw-t1', ...at('bw-t1'), label: 'The Harbour Steps', description: 'Steps worn hollow by the town going down to see what the sea has brought.' },
@@ -137,15 +137,15 @@ export const breakwaterLayout: MapLayout = {
         { id: 'bw-b1', ...at('bw-b1'), label: 'The River Bridge', description: 'Tolliver Pease keeps the chain. Across the bridge, a wood full of smoke.' },
         { id: 'bw-b2', ...at('bw-b2'), label: 'The Far Bank', description: 'The keep is dark and the chain gone slack. The black water moves toward the fire.' },
         // ── the lighthouse cliffs ──
-        { id: 'bw-l1', ...at('bw-l1'), label: 'The Cliff Crossroads', description: 'Three roads part on the cliff. From here you see the dark tower and the keep at once.' },
+        { id: 'bw-l1', ...at('bw-l1'), arena: 'arena-breakwater-mondscheinnacht-ruegen', label: 'The Cliff Crossroads', description: 'Three roads part on the cliff. From here you see the dark tower and the keep at once.' },
         { id: 'bw-l2', ...at('bw-l2'), label: 'The Clifftop Chapel', description: 'The chapel was turned on rollers to face the keep. The town kneels there.' },
         { id: 'bw-l3', ...at('bw-l3'), label: 'The Cliff Road', description: 'The dark tower ahead. Men have rested here for the cold and not got up.' },
-        { id: 'bw-l4', ...at('bw-l4'), label: 'The Lighthouse Path', description: 'The path to a tower whose lamp was sold. Someone walks it with a lantern.' },
+        { id: 'bw-l4', ...at('bw-l4'), arena: 'arena-breakwater-mondscheinnacht-ruegen', label: 'The Lighthouse Path', description: 'The path to a tower whose lamp was sold. Someone walks it with a lantern.' },
         { id: 'bw-l5', ...at('bw-l5'), label: 'The Lighthouse', description: 'The lamp room is dark. Mind the stair. The seventh from the top is loose.' },
         // ── the hamlet and the watchtower ──
         { id: 'bw-d1', ...at('bw-d1'), label: 'The Fishing Hamlet', description: 'Fish dry on racks nobody watches. Every house here raised a hand to sell the lamp.' },
         { id: 'bw-d2', ...at('bw-d2'), label: 'The Boat Sheds', description: 'Boats turned keel up for winter. Some wait on men the sea has kept.' },
-        { id: 'bw-d3', ...at('bw-d3'), label: 'The Hamlet Rise', description: 'From the rise the whole coast lies dark. Not one lamp burns on it that anyone can see.' },
+        { id: 'bw-d3', ...at('bw-d3'), arena: 'arena-breakwater-mondscheinnacht-ruegen', label: 'The Hamlet Rise', description: 'From the rise the whole coast lies dark. Not one lamp burns on it that anyone can see.' },
         { id: 'bw-d4', ...at('bw-d4'), label: 'The Tower Switchbacks', description: 'Six men went up these switchbacks with a season\'s stores. The path remembers no one coming down.' },
         { id: 'bw-d5', ...at('bw-d5'), label: 'The Old Watchtower', description: 'The tower watched for a relief that never came. Its log ends in weather.' },
         // ── the manor road ──
