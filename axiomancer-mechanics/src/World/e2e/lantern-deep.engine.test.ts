@@ -182,7 +182,7 @@ describe('the Lantern Deep is written: no placeholder left (316.5, A5)', () => {
 
     it('names the Creditor at the door fight', () => {
         const door = getNodeEventPool('northern-continent', 'lantern-deep', 'ld-16')!.entries[0]!.payload;
-        expect(door).toMatchObject({ kind: 'encounter', enemySlug: 'death-beholder' });
+        expect(door).toMatchObject({ kind: 'encounter', enemySlug: 'creditor', isBoss: true });
         expect((door as { description?: string }).description).toMatch(/^Obadiah Strand, the Creditor/);
     });
 

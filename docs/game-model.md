@@ -322,7 +322,7 @@ the Expo app (`axiomancer-mobile`) presents it.
   fights as a boss and never asks for mercy (`canAskMercy`), and the node
   that stages it holds its onward road until it is won: the Lantern Deep's
   ruined city (`ld-16`, `holdRoadsUntilSettled`) keeps the deep stair
-  (`ld-18`) shut. No live foe carries the tier yet. Its foe-only counter is
+  (`ld-18`) shut. The Creditor carries it (see The foes). Its foe-only counter is
   **DEBT** (`enemyRiders.debt`, `debtOf`), on its pane from the first turn
   and always 0 at the fight's start. Its moves put a **Pledge** in your hand
   (`pledge`, outside the player library, not a Curse): FREE is GUARD 6 and
@@ -383,10 +383,10 @@ the Expo app (`axiomancer-mobile`) presents it.
 
 ## The foes
 
-Thirty-one enemies (`EnemyLibrary`, `Enemy/enemy.library.ts`): Chapter 1's
+Thirty-two enemies (`EnemyLibrary`, `Enemy/enemy.library.ts`): Chapter 1's
 foes, the cut ones that stay for the other regions, the Charcoal Wood's own
 three (its two and its lord), the Beacon Crags' own three (its two and its lord), the Lantern Deep's own
-two, and the Death Beholder.
+three (its two and its lord, the Act Boss), and the Death Beholder, placed on no map.
 Every one but the Death Beholder carries enemy words on its phase moves
 (`ENEMY_KEYWORDS` lists eleven ids: WARD, MEND, SCOUR, BRINE, VULNERABLE, LEECH,
 TANGLE, SEIZED, BARNACLE, SHOCK and UNBROKEN, see A fight; `enemyPhaseKeywords`
@@ -508,11 +508,22 @@ elites and bosses are pinned per node. Some of them in detail:
   Smother (TANGLE 2, INFERNO 3 on both sides), Her Shoes on the Step (3 for each
   card in your discard; the third loop is Look, Rake, Rake) and Only the Looking
   (16, or 24 with no GUARD up; the last loop is Rake, Look, no more WARD).
+- **The Creditor (Obadiah Strand):** the Lantern Deep's lord and the Act Boss
+  (`actBoss`) at the Ruined City (`ld-16`, pinned at its door level), four HP
+  phases (75%, 50%, 25%) and 420 VITAE at level 8. DEBT opens at 0. His loop is
+  Advance (a Pledge into your hand), Audit (8, +2 per DEBT) and The Books (WARD 6,
+  +3 per DEBT); the second adds Compound (DEBT +1 per Pledge in your hand). His
+  DANGERs are Call the Note (4 per DEBT, then DEBT halves), Foreclose (takes every
+  banked die, WARD 4 per die; the third loop is Advance, Audit and Distrain, 6, +3
+  per Pledge in your hand) and Every Lamp's Debt (16, +6 per DEBT; at DEBT 0 no
+  hit, and he is VULNERABLE 50% for 2 turns; the last loop is Audit, Audit,
+  Advance). The deep stair (`ld-18`) opens only once he is beaten.
 - **The Death Beholder:** boss, 320 VITAE at level 8, three stages (at 75%,
-  50% and 25% VITAE: the boss lines, so four phases). It holds the door of the Lantern Deep
-  (the Saint Beneath holds the Breakwater's, the Collier the Wood's, the Beaconward the Crags'), each pinned at its own level
-  (`World/MapEvents/content.ts`); `scaleEnemyToLevel` scales its VITAE to
-  the pin. Its deck opens tier 2 on round 4 and tier 3 on round 7 (the
+  50% and 25% VITAE: the boss lines, so four phases). It holds no door now
+  (the Saint Beneath holds the Breakwater's, the Collier the Wood's, the
+  Beaconward the Crags', the Creditor the Deep's, each pinned at its own level in
+  `World/MapEvents/content.ts`; `scaleEnemyToLevel` scales VITAE to the pin);
+  the labyrinth's acts still name it. Its deck opens tier 2 on round 4 and tier 3 on round 7 (the
   default gates are 3 and 6) and its card weights sit at 0.8-1.15, so its
   damage steps up at rounds 7-8 and the fight runs about seven turns.
 - **The Saint Beneath:** the Breakwater's door boss (`bw-k2`, pinned at level 8),
@@ -574,7 +585,7 @@ elites and bosses are pinned per node. Some of them in detail:
 ## The world
 
 - **Act 1 only:** Breakwater, Charcoal Wood, Beacon Crags, the Lantern
-  Deep. Each region ends at its lord's door: the Saint Beneath, the Collier, the Beaconward, and the Death Beholder in the Lantern Deep. The Lantern Deep's deep stair
+  Deep. Each region ends at its lord's door: the Saint Beneath, the Collier, the Beaconward, and the Creditor, the Act Boss, in the Lantern Deep. The Lantern Deep's deep stair
   (`ld-18`) and the Labyrinth vault door (`ld-15`) are sealed cutscenes.
   The Labyrinth and the other continents' maps are parked and unreachable.
 - **Nodes** in play: encounter, hazard, rest, village (one per region, with

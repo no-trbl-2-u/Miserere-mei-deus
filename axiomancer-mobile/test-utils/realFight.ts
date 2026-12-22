@@ -12,7 +12,11 @@
  * fight level); `REAL_BOSS_FIGHT_FIXTURE` is its chapter boss (bw-k2). Pass another fixture ref to fight a different node's foe;
  * pass `deck` and `seed` where a test needs a known hand, as the panel's own
  * `deck` and `seed` props do, and `player` where it needs exact save fields
- * (a known-card set, a health pool) on the fixture's player.
+ * (a known-card set, a health pool) on the fixture's player. `foe` swaps the
+ * node's foe for another library foe at the node's level before the fight
+ * is entered: no map node stages a foe that plays a deck now, so the deck
+ * readouts are tested on the Death Beholder at the Act Boss's door
+ * (`REAL_DECK_BOSS_FIGHT_FIXTURE` with `DECK_BOSS_FOE`).
  *
  * Functions:
  *   realFightFixture(player)    the default fixture with player overrides
@@ -20,7 +24,9 @@
  *   startRealFight(ref, opts)   { store, actions, enemy, nodeEnemy, combat, … }
  */
 
+import { scaleEnemyToLevel } from '@mechanics/World/encounter';
 import {
+    ENEMY_REGISTRY,
     initializeCombatEncounter,
     type CombatEncounterState,
     type Character,
@@ -54,14 +60,21 @@ export const REAL_BOSS_FIGHT_FIXTURE: StateFixture = Object.freeze<StateFixture>
     world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-k2' },
 });
 
-/** An Apprentice at the Lantern Deep's door (ld-16, the Death Beholder), the one foe that still plays a deck. */
+/**
+ * An Apprentice at the Lantern Deep's door (ld-16). The node stages the
+ * Creditor, the Act Boss; a deck-foe test passes `foe: DECK_BOSS_FOE` to
+ * fight the Death Beholder there instead, the one foe that still plays a deck.
+ */
 export const REAL_DECK_BOSS_FIGHT_FIXTURE: StateFixture = Object.freeze<StateFixture>({
     ...REAL_BOSS_FIGHT_FIXTURE,
     id: 'real-fight-apprentice-ld-16',
-    description: 'Apprentice on the Lantern Deep\'s ld-16 door (the Death Beholder); `arrive` opens its combat prelude. Mobile combat tests.',
+    description: 'Apprentice on the Lantern Deep\'s ld-16 door (the Creditor; deck-foe tests swap in the Death Beholder); `arrive` opens its combat prelude. Mobile combat tests.',
     seed: 'fixture-real-fight-apprentice-ld-16',
     world: { continent: 'northern-continent', map: 'lantern-deep', node: 'ld-16' },
 });
+
+/** The one library foe that still plays a deck, placed on no map node: pass it as `foe`. */
+export const DECK_BOSS_FOE = 'death-beholder' as const;
 
 /** The default fixture with `player` overrides (level, stats, known cards, …). */
 export function realFightFixture(player: NonNullable<StateFixture['player']>): StateFixture {
@@ -81,6 +94,8 @@ export interface RealFightOptions {
      * (they add known cards, and derive max health from the level).
      */
     readonly player?: Partial<Character>;
+    /** A library foe fought in place of the node's own, at the node's level. */
+    readonly foe?: keyof typeof ENEMY_REGISTRY;
 }
 
 export interface RealFight extends RealFightArrival {
@@ -112,8 +127,13 @@ export function arriveAtRealFight(ref: FixtureRef = REAL_FIGHT_FIXTURE, options:
     if (!pending || pending.event.kind !== 'encounter') {
         throw new Error(`startRealFight: fixture '${handle.fixture.id}' did not arrive at an encounter.`);
     }
-    const nodeEnemy = pending.event.encounter.enemies[0];
-    if (!nodeEnemy) throw new Error(`startRealFight: fixture '${handle.fixture.id}' staged no foe.`);
+    const staged = pending.event.encounter.enemies[0];
+    if (!staged) throw new Error(`startRealFight: fixture '${handle.fixture.id}' staged no foe.`);
+    if (!options.foe) return { ...handle, nodeEnemy: staged };
+    const nodeEnemy = scaleEnemyToLevel(ENEMY_REGISTRY[options.foe], staged.level);
+    const event = { ...pending.event, encounter: { ...pending.event.encounter, enemies: [nodeEnemy] } };
+    const slice = handle.store.getState().event!;
+    handle.store.setState({ event: { ...slice, pending: { ...pending, event } } });
     return { ...handle, nodeEnemy };
 }
 

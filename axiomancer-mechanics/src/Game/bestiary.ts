@@ -144,7 +144,7 @@ export const BESTIARY_REGIONS: ReadonlyArray<{
             { slug: 'tallyman', rank: 'normal' },
             { slug: 'green-jelly', rank: 'elite' },
             { slug: 'lampwright', rank: 'elite' },
-            { slug: 'death-beholder', rank: 'boss' },
+            { slug: 'creditor', rank: 'boss' },
         ],
     },
 ];

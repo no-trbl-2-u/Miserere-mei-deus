@@ -25,7 +25,11 @@ import { GreenJelly as LiveGreenJelly, FloatEye as LiveFloatEye, Sandbag_01 } fr
 const LIVE = auditRosterHealth();
 
 /** The orphans on the live tree, by lens and id. Change with the content. */
-const PINNED_ORPHANS: ReadonlyArray<{ lens: string; id: string }> = [];
+const PINNED_ORPHANS: ReadonlyArray<{ lens: string; id: string }> = [
+    // Benched once the Creditor took the Lantern Deep's door: it stays in the
+    // library, placed on no map, as the spec's call on the three lords rules.
+    { lens: 'enemy-unpooled', id: 'enemy-death-beholder' },
+];
 
 describe('roster health — live tree', () => {
     it('183.1 A1: none of the six lane relics of Blood Price and the Elementalist is an orphan', () => {
