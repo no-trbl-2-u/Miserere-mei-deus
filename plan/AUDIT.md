@@ -1088,46 +1088,11 @@
 - detail: MED from the `pass` verdict on #1897 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1897#issuecomment-7506073984). `scripts/skill-tune/card-round.test.mjs:131`: [tests] Both new cases pass at the merge base (`could-not-fail`), as expected for a test-only PR over existing `main()`. The no-file assertion is weak if today's tuning file already exists.
 - next: shipped on `loop/iterate-card-round-nofile`: the dry-run test snapshots the tuning dir (mtime, size) and any existing file's content, so a rewrite fails it; the other half (could-not-fail over existing `main()`) is the intended pin, no change
 
-### [x] [finding] `card-round.mjs:118`: parseDraft sets `why: ""`, so the judge sees a blank "Why:" on the draft only and can tell it from… (PR #1890 review, 2026-12-07)
-- category: finding
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.mjs:118`: [a1:logic][control] parseDraft sets `why: ""`, so the judge sees a blank "Why:" on the draft only and can tell it from the kept card; this biases keptWins and the before/after scores once the judge is measurable.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
 ### [ ] [process] `card-round.mjs:146`: keptWins judges a 2-card order with no worked examples, not the judge the 50% floor certified; also… (PR #1890 review, 2026-12-07)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.mjs:146`: [control][a1:logic] keptWins judges a 2-card order with no worked examples, not the judge the 50% floor certified; also an unparseable reply (-1) counts as "draft not beaten" and inflates scores.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `card-round.test.mjs:63`: The only measurable-path test covers the keep case; no test rejects a candidate that does not… (PR #1890 review, 2026-12-07) (shipped on `loop/iterate-card-round-test`, a tie is rejected)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.test.mjs:63`: [tests] The only measurable-path test covers the keep case; no test rejects a candidate that does not strictly beat the baseline or checks the held-out split.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `card-round.test.mjs:52`: `main()` and the CLI wiring (judge report read, floor, `dry` branch, proposal write) are untested. (PR #1890 review, 2026-12-07) (shipped on `loop/iterate-card-round-main`: the dry branch and arg checks are pinned; the live write path stays unpinned, it calls the model)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.test.mjs:52`: [tests] `main()` and the CLI wiring (judge report read, floor, `dry` branch, proposal write) are untested.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `retro-report.test.mjs:64`: could-not-fail: the retro-report fix is already on main (19206fedd) and this diff does not touch… (PR #1878 review, 2026-12-07) (shipped 19206fedd, #1883)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1878 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1878#issuecomment-7482549160). `scripts/plan/retro-report.test.mjs:64`: [tests] could-not-fail: the retro-report fix is already on main (19206fedd) and this diff does not touch `retro-report.mjs`, so the test is a regression pin and PR body Finding 1 credits this PR with a fix main already has
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `status-depth.engine.test.ts:40`: The positive `evaluateInteractions` test (poison + bleed gives amplify_damage 1.5x) was deleted. (PR #1861 review, 2026-12-07)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1861 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1861#issuecomment-7464030954). `axiomancer-mechanics/src/Effects/e2e/status-depth.engine.test.ts:40`: [tests] The positive `evaluateInteractions` test (poison + bleed gives amplify_damage 1.5x) was deleted. The registry is now empty, so the "Registry integrity" tests pass vacuously and nothing fails if the interaction machinery breaks on a non-empty registry.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [ ] [tests] `status-depth-selectors.engine.test.ts:108`: Only the empty case is pinned; `getActiveDotAmplifications` and the combo path stay but no test… (PR #1861 review, 2026-12-07)
@@ -1142,13 +1107,6 @@
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1861 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1861#issuecomment-7464030954). `PR body:Acceptance "Engine faces RIPOSTE/FORETELL/PIERCE"`: [tests] The line names no test or script that asserts the engine kind, flag or state is gone; only the glossary half is backed (`keywords.test.ts`). The "no `debuff_bleed`" line is likewise unbacked, and `debuff_bleed` strings remain in `hazard-pattern-combat.engine.test.ts:166` and `tooltip.engine.test.ts:200`.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [finding] `combat.attribution.ts:162`: The new doc says a tick logs the whole hit, overkill included, but ticks are logged clamped to the… (PR #1880 review, 2026-12-07)
-- category: finding
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1880 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1880#issuecomment-7471241021). `axiomancer-mechanics/src/Combat/combat.attribution.ts:162`: [a1:logic] The new doc says a tick logs the whole hit, overkill included, but ticks are logged clamped to the HP that left the bar (`effects.ts` processDamageOverTime, and the storm and elemental ticks in `combat.card-program.ts`). The `CombatSummary.fellingDamage` doc points here and inherits it.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [x] [process] `TooltipProvider.tsx:249`: The scrim is last in the JSX but has `zIndex: -1`; React Native reorders z-indexed siblings on iOS… (PR #1879 review, 2026-12-07)
@@ -1226,65 +1184,6 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - resolved: 2026-12-08, not reproduced on `main`: b5d370aca marks the named node's before-slot seen whether or not it has a scene (`state-fixture.builder.ts:106`, `sceneSeen = target.node !== undefined`)
 
-### [x] [tests] `tooltip.engine.test.ts:318`: Passes on the parent; nothing asserts the accent `accentForEffect` derives from… (PR #1819 review, 2026-12-05) — closed 2026-12-06
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1819 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1819#issuecomment-7432313769). `axiomancer-mobile/state/presenters/__tests__/tooltip.engine.test.ts:318`: [tests] Passes on the parent; nothing asserts the accent `accentForEffect` derives from `damageOverTime.accent`, so a missed rename would fall back to neutral unnoticed.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [process] `actions.ts:1687`: On the quest-node path `pendingArrival` is already cleared when the save runs, so the slot records… (PR #1814 review, 2026-12-04) (shipped 4a34a87ad, #1863: pendingArrival is restored before the save)
-- category: process
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1814 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1814#issuecomment-7421760811). `axiomancer-mobile/state/actions.ts:1687`: [control] On the quest-node path `pendingArrival` is already cleared when the save runs, so the slot records nothing owed on an unspent quest node. After a kill the quest screen is not re-offered until the node is tapped again. This contradicts the `saveIfQuestsMoved` docstring, and no test reloads the slot.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-- plotted: QA1a (198.1) in spec 198 (2026-12-06, T triage)
-
-### [x] [tests] `quest-save-lands.CA1b.engine.test.ts:149`: The bw-l5 case passes without the fix, so the arrival-settle half of A5 has no fix-sensitive test. (PR #1814 review, 2026-12-04) — closed 2026-12-06
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1814 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1814#issuecomment-7421760811). `axiomancer-mobile/state/persistence/e2e/quest-save-lands.CA1b.engine.test.ts:149`: [tests] The bw-l5 case passes without the fix, so the arrival-settle half of A5 has no fix-sensitive test.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `quest-save-lands.CA1b.engine.test.ts:137`: Only the reach-tick assertion in the bw-c2 case depends on the fix. (PR #1814 review, 2026-12-04) — closed 2026-12-06
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1814 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1814#issuecomment-7421760811). `axiomancer-mobile/state/persistence/e2e/quest-save-lands.CA1b.engine.test.ts:137`: [tests] Only the reach-tick assertion in the bw-c2 case depends on the fix. The turn-in and accept steps likely save on their own, so the 'A4 + A5' label overstates what it proves.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `CombatEncounterPanel.play-hint.test.tsx:74`: The "reload" only remounts over the same in-memory store, so the test never checks that `save()`… (PR #1813 review, 2026-12-04) — closed 2026-12-06
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1813 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1813#issuecomment-7418306565). `axiomancer-mobile/components/combat/encounter/__tests__/CombatEncounterPanel.play-hint.test.tsx:74`: [tests] The "reload" only remounts over the same in-memory store, so the test never checks that `save()` ran or that the slot holds `ui:card-staged`; removing the `save()` call would still pass.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `reports.test.ts:249`: `fightsWornUnknown` is only asserted as 0; no fixture can seed a NULL, so a constant-0 query would… (PR #1789 review, 2026-12-01) — closed 2026-12-06
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1789 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1789#issuecomment-7301185322). `backend/test/reports.test.ts:249`: [tests] `fightsWornUnknown` is only asserted as 0; no fixture can seed a NULL, so a constant-0 query would pass.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `reports.test.ts:118`: The OLDHAND fixtures never reach the multi-exit logic (`rnk`, `drawn_before`, `gap`) or the… (PR #1789 review, 2026-12-01) — closed 2026-12-06
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1789 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1789#issuecomment-7301185322). `backend/test/reports.test.ts:118`: [tests] The OLDHAND fixtures never reach the multi-exit logic (`rnk`, `drawn_before`, `gap`) or the unmatched-scrap path.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [process] The queue-only verbs still push `main` themselves after NX1e (D119 says every change lands by PR; 2026-11-01)
-- category: process
-- impact: 5
-- ease: 5
-- detail: NX1e moved `/next`'s close and `/plot`'s rows onto `plan/pending/` files in the PR, settled on main by the merge job (`scripts/pr-settle.mjs`). The bookkeeping commits of `skills/critique.md`, `triage.md`, `expand.md`, `oversight.md`, `consolidate.md`, `digest.md` and `iterate.lanes.md`'s plan-only fix still `git push origin main` (D84). Each as a `loop:pr` PR would count toward the cap of 5 (D85) and wait on the review, so the move needs its own call: a `review:plan-only` PR outside the cap, or a batched bookkeeping PR. AGENTS.md rule 1 names the gap.
-- decided (T, via /oversight 2026-11-25): each queue-only commit lands as a `review:plan-only` PR that does not count toward the cap of 5 (D85); not a batched bookkeeping PR, not a D119 exception.
-- next (`/iterate`): move those verbs onto `scripts/loop-land.mjs` (or the pending files where they edit `plan/README.md` or a spec) in that shape, and keep the plan-only PR outside the cap count.
-- plotted: QV1a, QV1b in spec 197 (2026-12-06, T triage)
-
 ### [content] Card-rules fence: 5 atlas words pinned under the carrier rule or the admission bar (Phase CS1, 2026-10-13)
 - category: content
 - impact: 3
@@ -1299,34 +1198,6 @@
 - 2026-12-06: T keeps WAIVE (one carrier, E-04c); discussing why it is used once.
 - next: T's next card session (D37). BOON, HONE and TEMPER fail the bar because the atlas files them as Card keywords (the dice section) while no card prints them: T either moves them to Rule keywords or adds them to the bar's system exemptions (CONVICTION, RESERVE, WILD, PIP today). WAIVE needs a second carrier or a cut. Re-seed after.
 
-### [x] [tests] `cutscene` is the one nondeterministic `verify:visual` route in CI: 4 of 30 runs (2026-11-23) — closed 2026-12-06
-- category: tests
-- impact: 5
-- ease: 5
-- detail: the CI visual step shoots every route twice (`SMOKE_RUNS=2`). Across the 30 newest unexpired `visual-smoke-<sha>` artifacts on 2026-11-23 (main and loop branches), 26 runs have no nondeterministic route and 4 flag `cutscene` alone (e.g. artifact 14862273168, `loop/next-187.2` at 79fb2c6). It stays report-only, but a route whose two shots disagree cannot be judged by the gate, and it blocks a "0 nondeterministic routes" claim.
-- traced 2026-11-23: all four flagged CI runs differ in the same 588 pixels, box (298,27)-(366,36) at 390x844: the SKIP `BrassButton` label's glyphs, max channel delta 12, and nothing else. It reproduces locally (`SMOKE_ONLY=cutscene SMOKE_RUNS=5 SMOKE_CHROME=/opt/pw-browsers/chromium npm run verify:visual`): runs 1, 3 and 5 match, runs 2 and 4 match each other, so the label rasterizes in one of two fixed states. Ruled out: an animation on `BrassButton` (it has none), and LCD text antialiasing (`--disable-lcd-text` in `BROWSER_ARGS` still gave 1 nondeterministic route in 2 tries of 5 runs).
-- traced further 2026-11-24 (6-run probes, each tried twice): the differing pixels are not the glyphs but a band of the plate's stretched centre slice, rows 27-36 across x 299-366, behind the label (`KitBackdrop` piece `action-button-idle`, inside a `Pressable`). Ruled out: the button's position (identical every run, x 285.375; snapping the label to whole pixels still flaked), a longer wait before the shot (1500 ms more still flaked), `--disable-gpu-rasterization` and `--disable-gpu`, and no web animation is running at the shot.
-- next: check whether the `Pressable` renders the `-selected` or hovered plate on some runs (log which `KitBackdrop` piece is mounted at the shot, and where the harness leaves the mouse); else read `KitBackdrop`'s nine-slice for a centre slice drawn as a scaled image whose filtering can vary, and draw it at integer size.
-
-### [x] [perf] Map SVG fix is unproven on a device (perf audit, 2026-10-03) — closed 2026-12-06
-- closed: T played the fixed build on their phone; no lag (T, 2026-12-06).
-- category: bug
-- impact: 8
-- ease: 6
-- detail: T reported the `v0.1.0-checkpoint` preview APK as laggy everywhere.
-  The audit found the Act 1 map drawing its roads in one canvas-wide `<Svg>`
-  (2400dp square), which `react-native-svg` on Android rasterises into one
-  ARGB bitmap of the view's size: 92MB at density 2, 159MB at 2.625, 207MB at
-  3, mounted under every screen. Roads and halos now draw in per-road strips
-  (12 to 17MB per map at density 3; `MapCanvas.raster.test.tsx` holds the
-  budget). The JS thread was ruled out on the web build (no long task at
-  idle or on node select, one 60ms task on travel). No Android device or
-  emulator was available, so the cause is proven from the library source and
-  arithmetic, not from a frame trace.
-- next: build a preview APK from the fix and play it on T's phone. If it
-  still lags, capture `adb shell dumpsys gfxinfo com.axiomancer.mobile` and
-  `dumpsys meminfo` on the map screen before looking elsewhere.
-
 ### [perf] The fallback map sheet still mounts a canvas-wide SVG (perf audit, 2026-10-03)
 - category: debt
 - impact: 3
@@ -1339,22 +1210,6 @@
 - next: before any map ships with `chartTexture: true`, draw the texture as
   a tiled image or drop it; extend the raster test to the fallback sheet.
 - plotted: FS1a (199.1) in spec 199 (2026-12-06, T triage)
-
-### [x] [debt] Engine faces still print RIPOSTE / FORETELL / PIERCE words that have no gloss (2026-09-28) — closed 2026-12-06
-- category: debt
-- impact: 2
-- ease: 5
-- detail: after D45 the `riposte` and `foretell` kinds and the
-  `deal.pierce` flag stay in the engine, and the mobile presenter still
-  names them on a face (`combat-encounter.engine.ts`: the riposte face
-  kind, the foretell headline fallback, the FREE rider pairs, the
-  `VITAE · PIERCE` sub-line). No live card reaches those paths, so nothing
-  prints today. A card that returns one of them in a guided session (D37)
-  must re-add the gloss and glyph in the same PR, or the face prints an
-  undefined word.
-- next (guided card session): treat as part of re-admitting the keyword;
-  no loop action while no card carries it.
-- closed 2026-12-06 (T: delete the dead kinds): the `foretell` kind, `deal.pierce` flag and the mobile face paths for them were already gone on main; this closes the last of them, the `riposte` state, its `riposte-fired` event and the mobile float and log line for it, with the tests that only pinned them.
 
 ### [gap] The rest of Act 1 has no people either: the Charcoal Wood, the Beacon Crags, the Lantern Deep [parked: R11 — via /oversight 2026-09-28]
 - parked: people, story and art are content (D58). T parked this legacy
@@ -1433,24 +1288,6 @@
 - score: impact 4 x ease 5 / 10 = 2.0
 - plotted: NV1y, NV2a, NV2b, NV2c in spec 177 (2026-12-06, T triage). Re-counted on main: 20 of 23 roster foes carry no aftermath prose, 13 of them on the Breakwater map; the seven cut foes wait for 134.5; no screen shows either field today, so NV1y wires one first.
 
-### [x] Telemetry attribution is best-effort; CI logging path unverified — closed 2026-12-06
-- closed: dropped by T (2026-12-06 triage). CI ticks now write and commit per-session shards, so the CI path is shown working; the attribution guess waits on harness hook fields, with no pull.
-- category: debt
-- impact: 3
-- ease: 4
-- detail: TELEMETRY.md (shipped 2026-07-17, commit 03969cea) scrapes
-  model and main-vs-subagent from the transcript tail because hooks
-  don't expose either directly — expect `unknown` cells and possible
-  misattribution near sidechain boundaries; a call racing a sidechain
-  boundary can be attributed to the wrong side. Also unverified: in
-  cloud ticks, skills arrive as '/command' prompts and should land as
-  slash-prompt rows via UserPromptSubmit — confirm rows appear (and
-  ride the tick's commit) after the first few cloud runs. If the
-  harness later exposes agent id / model in hook input, replace the
-  transcript-tail scrape in .claude/hooks/telemetry.mjs.
-- next: /iterate (verify after next cloud tick; upgrade when harness
-  allows)
-
 ### kb-query MCP could surface kb/ sync age
 - category: gap
 - impact: 2
@@ -1471,14 +1308,6 @@
   prior critique. Ongoing drain.
 - next: /iterate
 - plotted: MA1a, MA1b, MA1c, MA1d in spec 202 (2026-12-06, T triage)
-
-### [x] [1.5] `HazardBoard.tsx` file-length outlier (~815 lines) — closed 2026-12-06
-- category: debt
-- impact: 3
-- ease: 5
-- detail: extraction candidate; several other mobile files are
-  length outliers. Extract sub-components with their own tests.
-- next: /iterate
 
 ### [debt] T2b dice-flag collapse — live content the OFF path was carrying (2026-09-25)
 - **Context:** D7 deleted the Upgradeable-Dice OFF path (stance draft, hidden read, STAKE, v1 wheel, fate-X powering). The shipped model already ignored all of these; the items below were already inert in players' builds and are now visibly so.
@@ -1513,13 +1342,5 @@
 - plotted: RT1a, RT1b, RT1c, RT1d in spec 203 (2026-12-06, T triage)
 - 2026-12-06 baseline (`node scripts/plan/retro-report.mjs --since 2026-11-06`, `origin/main`): 192 settled close lines added to `plan/ARCHIVE.md`, 2 `lessons: retro` commits, 136 pending closes added, 0 carrying a `retro:` line. Box left open: a later `/iterate` ticks it once the report over a fortnight after `retroFrom` shows no close without a `retro:`.
 - 2026-12-15 baseline restated from the fixed report (`node scripts/plan/retro-report.mjs --since 2026-12-06 --ref origin/main --no-prs`, full clone, `--full-history` on both walks, so a close a merge resolved away is counted): 36 settled close lines added to `plan/ARCHIVE.md`, 34 pending closes added (18 clean, 3 footgun, 0 lesson, 0 needs-t, 13 with no `retro:` line). The 2026-12-06 line counted from 2026-11-06 and the old report used default history simplification and read `lessons: retro` commits, a number the report no longer prints.
-
-### [x] [finding] Five reachable routes have no play path from a fresh save, only shell-gate edges (FM1d drive, 2026-10-21) (shipped 587e753d and f229f05f, #1865: the map marks each route played with the reason, the drive report names the seam-only ones)
-- category: finding
-- impact: 4
-- ease: 5
-- detail: The feature map marks blacksmith, rest, village, dialogue and labyrinth reachable because every shell gate (BlacksmithGate, RestGate, EventGate, LabyrinthGate) is mounted at the root layout, so each route gets a flow edge from every other. The FM1d drive reaches all five only through a dev seam or a state fixture: the Act 1 walk does not pass a rest or anvil node, Act 1 stages no NPC and no shop (R7e, the STORY dev section lists 0 NPCs), and the labyrinth is late-game. The map's `reachable` is therefore "a gate exists", not "a player gets there". A finer reachability (node kinds on the start maps, staged events) would make the flag honest; until then the drive report marks these routes "dev seam or state fixture only".
-- 2026-11-22: left open. The honest flag needs data the map builder does not read today (node kinds on the start maps and staged events, in `axiomancer-mechanics`), and the shell-gate test (`isShellGateEdge`) lives in `feature-map-render.mjs`, not in `feature-map.evidence.mjs` `reachability`. Flipping gate-only routes to `reachable: false` would change the committed map, the render and the drive report together, and would mark routes a player does reach (by gate) as unreachable. Not a modest change; wants a spec that says what `reachable` means (a gate exists, or a play path exists) before code.
-- plotted: FM3a, FM3b in spec 201 (2026-12-06, T triage). Re-verified on main: rest, village and blacksmith now have play paths (Chapter 1 nodes; `e2e:act1-walk` plays them); dialogue (no NPC staged) and labyrinth (sealed, D54) have none.
 
 ## Done
