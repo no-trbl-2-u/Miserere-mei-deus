@@ -13,7 +13,7 @@ import {
     buildCombatViewModel, NO_DANGERS_SEEN, revealDangers, selectCombatLogHistory, telegraphName, threatPhaseHeader,
     UNSEEN_DANGER_LINE,
 } from '../combat-encounter.engine';
-import { REAL_BOSS_FIGHT_FIXTURE, REAL_DECK_BOSS_FIGHT_FIXTURE, realFightFixture, startRealFight } from '@/test-utils/realFight';
+import { DECK_BOSS_FOE, REAL_BOSS_FIGHT_FIXTURE, REAL_DECK_BOSS_FIGHT_FIXTURE, realFightFixture, startRealFight } from '@/test-utils/realFight';
 
 // guard-test: 162.3 moved the Saint off its deck, so the no-phases case now reads the Death Beholder's door; the rule it guards did not change.
 const DANGER_NAME = 'Gallows Toll';
@@ -116,7 +116,8 @@ describe('DANGER is named only once seen (A5)', () => {
 
     it('lists no dangers for a foe without phases', () => {
         // The Death Beholder keeps its deck.
-        const { combat } = startRealFight({ ...REAL_DECK_BOSS_FIGHT_FIXTURE, player: { level: 1 } }, { deck: ['grey-strike'], seed: 1 });
+        const { combat, enemy } = startRealFight({ ...REAL_DECK_BOSS_FIGHT_FIXTURE, player: { level: 1 } }, { deck: ['grey-strike'], seed: 1, foe: DECK_BOSS_FOE });
+        expect(enemy.phases).toBeUndefined();
         expect(buildCombatViewModel(combat).enemy.dangers).toEqual([]);
     });
 

@@ -800,8 +800,8 @@ export const BW_NODE_SCENES: ReadonlyArray<NodeSceneEntry> = [
 
 /**
  * One pinned Act 1 fight. Float-Eye takes the normal fights, the Green Jelly
- * one mid-region node, each region's lord its door fight (the Collier in the Wood, the
- * Death Beholder elsewhere until its own lord lands). A node with
+ * one mid-region node, each region's lord its door fight (the Saint Beneath, the
+ * Collier, the Beaconward and the Creditor). A node with
  * no line of its own falls back to the foe's own description.
  */
 /**
@@ -1148,16 +1148,18 @@ const BEACON_CRAGS_POOLS: ReadonlyArray<{ nodeId: string; pool: MapEventPool }> 
 // ─── The Lantern Deep (Act 1, map 4) ─────────────────────────────────────────
 //
 // The underworld uses the caverns like the Beacon Crags do: the roster and the
-// camp, hazard and loot builders. It adds no enemy, NPC, item or
-// event kind of its own; the one-line descriptions and the two arrival lines
+// camp, hazard and loot builders. It adds three foes of its own (the Tallyman
+// at the mushroom forest, the Lampwright drawn at the central aqueduct, the
+// Creditor, the Act Boss, at the ruined city) and no NPC, item or event kind;
+// the one-line descriptions and the two arrival lines
 // sit on the plate's landmarks (see
 // `Continents/Northern-Continent/lantern-deep.ts`).
 //
 // Kind spread over 18 nodes: 7 encounter, 3 rest, 1 loot-cache, 1 empty waypoint,
 // 2 hazard, 1 village (the Anvil, ld-14), 1 start node (an empty waypoint with
 // an arrival scene in its slot), 2 sealed
-// doors (the vault door and the deep stair). No boss; one elite on the last
-// fight column. Every fight pinned low, level with the Beacon Crags: 3 above
+// doors (the vault door and the deep stair). The door fight is the Act Boss;
+// the deep stair opens only once he is beaten. Every fight pinned low, level with the Beacon Crags: 3 above
 // the aqueducts, 4 below them.
 
 const LD_FIGHT_LEVEL_EARLY = 3;
@@ -1185,9 +1187,9 @@ export const LD_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
     'ld-12': { slug: 'wreck-picker', level: LD_FIGHT_LEVEL_LATE },
     // c4 — the fortress gate
     'ld-13': { slug: 'curfew-ringer', level: LD_FIGHT_LEVEL_LATE },
-    // c5 — the ruined city: the door fight, on the last fight column. Its lord is named here.
+    // c5 — the ruined city: the door fight, on the last fight column. The Creditor, the Act Boss, holds it.
     'ld-16': {
-        slug: 'death-beholder', level: LD_DOOR_LEVEL, isBoss: true,
+        slug: 'creditor', level: LD_DOOR_LEVEL, isBoss: true,
         description: 'Obadiah Strand, the Creditor, holds the debt of every lamp in the land. He took a piece of the Lamp in pledge and read it like an account, until it had read him down to an empty eye. His pen stands in the ink.',
     },
 };

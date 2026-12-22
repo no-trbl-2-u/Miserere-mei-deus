@@ -12,7 +12,8 @@
  *   - The Saint Beneath (boss) — the sea keep.
  *   - Float-Eye (normal) and the Green Jelly (normal, staged as an elite) —
  *     the Charcoal Wood, the Beacon Crags and the Lantern Deep; HP phases.
- *   - The Death Beholder (boss) — the Lantern Deep's door fight.
+ *   - The Death Beholder (boss) — placed on no map; the labyrinth's bosses and
+ *     tests still fight it.
  *   - The Beacon Crags' own foes: the Rimed Climber (normal, `bc-11`), the
  *     Lightless Brother (elite, drawn per run against the Green Jelly at
  *     `bc-8`) and their lord, the Beaconward (boss, the door fight `bc-15`).
@@ -27,7 +28,8 @@
  *     and the Curfew-Ringer (`ld-13`) in the Lantern Deep.
  *   - The Lantern Deep's own: the Tallyman (normal, `ld-11`), who lends
  *     Pledges, and the Lampwright (elite), drawn per run against the Green
- *     Jelly at the central aqueduct (`ld-8`), whose WARD is hot iron.
+ *     Jelly at the central aqueduct (`ld-8`), whose WARD is hot iron, and
+ *     their lord, the Creditor (the Act Boss, the door fight `ld-16`), who lends.
  *
  * A `phases` foe plays T's moves: a fixed loop per phase, a DANGER on
  * each phase change, the enemy words as move fields and one conditional
@@ -2495,6 +2497,108 @@ export const Lampwright = createEnemy({
     },
 });
 
+// ─── The Act Boss: Obadiah Strand, the Creditor ─────────────────────────────
+//
+// The Lantern Deep's lord and the Act Boss (authored at the boss's level 2),
+// four HP phases on the boss lines. He lends: Advance puts a Pledge in your
+// hand, and every Pledge played FREE raises his DEBT, which his Audit, his
+// Books and every DANGER read. He opens at DEBT 0. Foreclose takes your banked
+// dice for WARD; Distrain hits harder for each Pledge you still hold. His
+// words are drafts for T.
+
+const AUDIT: EnemyMove = {
+    name: 'Audit', kind: 'attack',
+    text: '8 damage, +2 per DEBT.',
+    damage: 8, rider: { kind: 'debt-hit', damage: 2 },
+};
+const THE_BOOKS: EnemyMove = {
+    name: 'The Books', kind: 'defend',
+    text: 'WARD 6, +3 per DEBT.',
+    ward: 6, rider: { kind: 'debt-ward', ward: 3 },
+};
+const COMPOUND: EnemyMove = {
+    name: 'Compound', kind: 'status',
+    text: 'DEBT +1 for each Pledge in your hand.',
+    rider: { kind: 'debt-compound', per: 1 },
+};
+const CREDITOR_DISTRAIN: EnemyMove = {
+    name: 'Distrain', kind: 'attack',
+    text: '6 damage, +3 for each Pledge in your hand.',
+    damage: 6, rider: { kind: 'pledge-hand-hit', damage: 3 },
+};
+const CALL_THE_NOTE: EnemyMove = {
+    name: 'Call the Note', kind: 'danger',
+    text: '4 damage per DEBT, then his DEBT halves (round down).',
+    rider: { kind: 'debt-call', damage: 4 },
+};
+const FORECLOSE: EnemyMove = {
+    name: 'Foreclose', kind: 'danger',
+    text: 'Takes every die you have banked. WARD 4 per die taken.',
+    rider: { kind: 'strip-wreck', conviction: 0, ward: 4 },
+};
+const EVERY_LAMPS_DEBT: EnemyMove = {
+    name: 'Every Lamp\'s Debt', kind: 'danger',
+    text: '16 damage, +6 per DEBT. With DEBT 0, no hit: he is VULNERABLE 50% for 2 turns instead.',
+    damage: 16, rider: { kind: 'debt-every-lamp', damage: 6, pct: 50, turns: 2 },
+};
+
+/** The Ruined City (`ld-16`), the Lantern Deep's door and the Act Boss: he lends, and he calls it in. */
+export const Creditor = createEnemy({
+    id: 'enemy-creditor',
+    name: 'The Creditor',
+    description: 'He holds the debt of every lamp in the land, and he will lend you more.',
+    level: 8,
+    baseStats: enemyStatBudget(8, { heart: 1, body: 3, mind: 2 }),
+    mapName: 'lantern-deep',
+    difficulty: 'boss',
+    actBoss: true,
+    logic: 'boss',
+    vitae: 420,
+    // He opens on the books: Advance, Audit and The Books from the first
+    // phase; each DANGER opens its phase at the boss lines (75%, 50%, 25%).
+    phases: [
+        { moves: [ADVANCE, AUDIT, THE_BOOKS] },
+        {
+            entry: { name: 'HE READS YOU LIKE AN ACCOUNT', text: 'He turns a page and runs his finger down it to your name, and the finger stops there.' },
+            danger: CALL_THE_NOTE,
+            moves: [ADVANCE, AUDIT, THE_BOOKS, COMPOUND],
+        },
+        {
+            entry: { name: 'FORECLOSURE', text: 'He rules a line under your account. Clerks you did not see come out of the stacks to take what you have put by.' },
+            danger: FORECLOSE,
+            moves: [ADVANCE, AUDIT, CREDITOR_DISTRAIN],
+        },
+        {
+            entry: { name: 'HE TAKES UP THE PLEDGE', text: 'He shuts the books. He takes up the pledge from the desk and holds it to his eye, and the light of it reads every debt in the land.' },
+            danger: EVERY_LAMPS_DEBT,
+            moves: [AUDIT, AUDIT, ADVANCE],
+        },
+    ],
+    addedIn: DEEP_ADDED,
+    tags: ['early-game', 'boss', 'enemy'],
+    journalEntry: {
+        id: 'journal-creditor',
+        title: 'Obadiah Strand, the Creditor',
+        body:
+            'He kept the city\'s books, and then he kept the debt of every lamp in the land. The burners\' ' +
+            'smoke ran into his columns, and the crag tolls, and the ferry\'s fee. When a district missed ' +
+            'its quarter he bricked its aqueduct shut and ruled the line. A piece of the Lamp came to him ' +
+            'in pledge against a debt, and he took it as he took everything, and set it on his desk in ' +
+            'the counting house. He read it as he read an account. It read him back. He read it until ' +
+            'only the reading was left of him, and his pen stood wet in the ink.',
+    },
+    finalBlowLines: {
+        brutal: 'He goes down across his desk and the books slide from it into the dark. You take the pledge out of his hand. It is the last piece, and it is yours now.',
+        quiet: 'He sits back in his chair and lays the pledge on the open page as a man sets down what he has finished reading. You take it up. It is the last piece.',
+        ironic: 'So small a sum to settle him. He held every lamp\'s debt in the land, and he could not cover this. The pledge is yours.',
+    },
+    causeLines: {
+        brutal: 'He calls the note and you have nothing left to pay it with. He enters you in the book under the others, in the old fine hand, and blots the line.',
+        broken: 'Each Pledge you took kept you standing one turn more. He let you take them. At the last he reads out the sum, and it is all of you.',
+        quiet: 'You sit down on the counting house floor among the stacks. He does not look up from the book. He wets his pen and writes your name, and rules it off.',
+    },
+});
+
 // ─── The Charcoal Wood's own foes ─────────────────────────────────────────────
 //
 // The Night-Seller (a normal, authored at level 2) walks the clamps by night
@@ -2800,7 +2904,7 @@ export const EnemyLibrary = [
     // The Charcoal Wood's own foes.
     NightSeller, RootWife, Collier,
     // The Lantern Deep's own foes.
-    Tallyman, Lampwright,
+    Tallyman, Lampwright, Creditor,
 ] as const;
 
 /**
@@ -2880,6 +2984,7 @@ export const ENEMY_REGISTRY = {
     // The Lantern Deep's own foes.
     'tallyman':        Tallyman,
     'lampwright':      Lampwright,
+    'creditor':        Creditor,
 } as const;
 
 export type EnemySlug = keyof typeof ENEMY_REGISTRY;

@@ -49,14 +49,14 @@ const CRAGS_IDS = ['enemy-rimed-climber', 'enemy-lightless-brother', 'enemy-beac
 const WOOD_IDS = ['enemy-night-seller', 'enemy-root-wife', 'enemy-collier'];
 
 /** The Lantern Deep's own foes, in library order. */
-const DEEP_IDS = ['enemy-tallyman', 'enemy-lampwright'];
+const DEEP_IDS = ['enemy-tallyman', 'enemy-lampwright', 'enemy-creditor'];
 
 describe('the R2 roster', () => {
     it('ENEMY_REGISTRY is exactly sandbag, the three survivors and Chapter 1 normals', () => {
         expect(Object.keys(ENEMY_REGISTRY).sort())
             .toEqual([
                 'beaconward', 'bilge-stalker',
-                'brine-widow', 'cave-choir', 'collier', 'coralback', 'crane-hook', 'curfew-ringer', 'death-beholder',
+                'brine-widow', 'cave-choir', 'collier', 'coralback', 'crane-hook', 'creditor', 'curfew-ringer', 'death-beholder',
                 'float-eye', 'gallows-crow',
                 'green-jelly', 'lamplighter', 'lamprey-knot', 'lampwright', 'lightless-brother', 'net-mender',
                 'night-seller', 'quay-crab', 'rimed-climber', 'root-wife', 'saint-beneath', 'saltwick-swarm',
@@ -155,14 +155,14 @@ describe('the R2 Act 1 pools and pins (D61)', () => {
         ]);
     });
 
-    /** Each map's door boss: the Saint Beneath, the Collier, the Beaconward, the Death Beholder elsewhere. */
+    /** Each map's door boss: the Saint Beneath, the Collier, the Beaconward, the Creditor. */
     const DOOR_BOSS: Record<string, string> = {
-        breakwater: 'saint-beneath', 'charcoal-wood': 'collier', 'beacon-crags': 'beaconward',
+        breakwater: 'saint-beneath', 'charcoal-wood': 'collier', 'beacon-crags': 'beaconward', 'lantern-deep': 'creditor',
     };
 
-    it.each(ACT1)('$map pins its boss at the door ($door): the Saint Beneath on the Breakwater, the Collier in the Wood, the Beaconward on the Crags, the Death Beholder elsewhere', ({ continent, map, door }) => {
+    it.each(ACT1)('$map pins its boss at the door ($door): the Saint Beneath on the Breakwater, the Collier in the Wood, the Beaconward on the Crags, the Creditor in the Deep', ({ continent, map, door }) => {
         const payload = encounterAt(continent, map, door);
-        expect(payload.enemySlug).toBe(DOOR_BOSS[map] ?? 'death-beholder');
+        expect(payload.enemySlug).toBe(DOOR_BOSS[map]);
         expect(payload.isBoss).toBe(true);
         expect(ENEMY_REGISTRY[payload.enemySlug as keyof typeof ENEMY_REGISTRY].difficulty).toBe('boss');
     });
