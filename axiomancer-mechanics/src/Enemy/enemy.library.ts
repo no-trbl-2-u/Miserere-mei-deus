@@ -2213,7 +2213,7 @@ export const Lampwright = createEnemy({
         id: 'journal-lampwright',
         title: 'The Lampwright',
         body:
-            'He came to the forge as an apprentice and was stamped on the hand like the rest, with the number of what his indenture cost. He learned to pour the cradles and to strike the debt into each before it cooled, and he was the best at it the forge had. The Creditor raised his number for that. He worked forty years to bring it down and never once saw it fall, for the stamp on his hand was the one thing in the Deep he could not strike again. In the end he held the hand in the pour to take the number off. The iron kept the hand. It kept him.',
+            'He came to the forge as an apprentice and was stamped on the hand like the rest, with the number of what his indenture cost. He learned to pour the cradles and to strike the debt into each before it cooled, and he was the best the forge had. The Creditor raised his number for that. He worked forty years to bring it down and never saw it fall, for the stamp on his hand was the one thing in the Deep he could not strike again. In the end he held the hand in the pour to take the number off. The iron kept the hand. It kept him.',
     },
     mercyEntry: {
         id: 'mercy-lampwright',
