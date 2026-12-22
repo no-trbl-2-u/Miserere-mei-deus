@@ -300,7 +300,7 @@ values below are the default `ashen-gold` theme from `theme/palette.ts`):
 
 Fonts:
 
-- **Pirata One** — gothic display headers.
+- **Uncial Antiqua** — display headers.
 - **IM Fell English** — body serif (with italic variant).
 - **Bebas Neue** — sans labels (button captions, section labels).
 - **JetBrains Mono** — numerics (HP / damage / rolls).

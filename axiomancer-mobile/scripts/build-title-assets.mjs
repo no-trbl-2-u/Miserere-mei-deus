@@ -8,7 +8,8 @@
 // Two outputs, two sources:
 //
 // 1. The splash wordmark (`assets/images/splash-icon.png`): "Miserere Mei, Deus"
-//    set in the game's own Pirata One (`assets/fonts/`), parchment on a
+//    set in Uncial Antiqua, the title screen's face (the TTF the
+//    `@expo-google-fonts/uncial-antiqua` package ships), parchment on a
 //    transparent field. The native splash draws it centred over the splash
 //    background, and the title screen opens on the same wordmark at the same
 //    size and place before lifting it into the plate's sky, so the launch reads
@@ -43,6 +44,10 @@ export const GROUND = [0x0b, 0x0a, 0x09]
 export const PARCHMENT = [0xec, 0xe0, 0xc8]
 
 export const WORDMARK_TEXT = 'Miserere Mei, Deus'
+
+/** The wordmark's face: the title screen's Uncial Antiqua, from the package the app already loads. */
+export const WORDMARK_FONT = 'Uncial Antiqua'
+const WORDMARK_FONT_FILE = '@expo-google-fonts/uncial-antiqua/400Regular/UncialAntiqua_400Regular.ttf'
 
 /**
  * The icon square inside the plate, as fractions of the plate box: the three
@@ -87,8 +92,8 @@ async function renderWordmark(sharp, widthPx) {
   const big = await sharp({
     text: {
       text: `<span foreground="#${PARCHMENT.map((c) => c.toString(16).padStart(2, '0')).join('')}">${WORDMARK_TEXT}</span>`,
-      font: 'Pirata One 300',
-      fontfile: path.join(MOBILE, 'assets', 'fonts', 'PirataOne_400Regular.ttf'),
+      font: `${WORDMARK_FONT} 300`,
+      fontfile: require.resolve(WORDMARK_FONT_FILE),
       rgba: true,
       dpi: 72,
     },
