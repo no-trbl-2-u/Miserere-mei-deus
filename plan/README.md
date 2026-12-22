@@ -93,6 +93,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 - **190.8** · held: T holds the /narrate tuning to focus on card drafting (T via `/oversight`) · since: 2026-12-07 · until: T's word · max_age: 30d
 - **190.7** · attended: T rules on the first /narrate tuning proposal (NT1g) · since: 2026-11-30 · until: T's word · max_age: 30d
 
+- **326.4** · attended: T's FREE session on the 18 lines that need new words (FF1d) · since: 2026-12-22 · until: T's word · max_age: 60d
 - **323.4** · attended: T's health pass on Blood Price (LS1d) · since: 2026-12-21 · until: T's word · max_age: 60d
 - **323.5** · attended: T's health pass on the Defender (LS1e) · since: 2026-12-21 · until: T's word · max_age: 60d
 - **323.6** · attended: T's health pass on the Merciful (LS1f) · since: 2026-12-21 · until: T's word · max_age: 60d
@@ -115,6 +116,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (held: T, 2026-12-07) | 3 left |
 | 318 | The story canon: the backstory behind the lines, and where Act 1 is going | [318-sc1-story-canon.md](318-sc1-story-canon.md) | planned (T, 2026-12-21: do it) | 1 left |
+| 326 | A card's FREE play reads at a glance: glyph, two-tone tile, or a hex that points at the PAID line | [326-ff1-free-line-faces.md](326-ff1-free-line-faces.md) | planned (T's pitch, 2026-12-22; T merges) | 4 left |
 | 323 | Card sessions: the four live families made whole, then the first pair bridge, then a fifth family | [323-ls1-card-sessions.md](323-ls1-card-sessions.md) | planned (T's stand-in, 2026-12-21; T merges) | 7 left |
 | 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 1 left |
 | 322 | The labyrinth becomes the vault: the maze behind the sealed door, re-themed | [322-lb1-labyrinth-vault.md](322-lb1-labyrinth-vault.md) | planned (held: T's 2026-12-09 hold until Act 2) | 5 left |
