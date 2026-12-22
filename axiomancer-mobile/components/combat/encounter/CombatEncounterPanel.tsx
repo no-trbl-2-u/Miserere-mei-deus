@@ -373,6 +373,7 @@ export function CombatEncounterPanel({
     const rewardOffers = useGameState((s) => s.combatReward?.offers ?? EMPTY_OFFERS);
     const rewardsClaimed = useGameState((s) => s.combatReward?.claimed ?? false);
     const rewardUpgrade = useGameState((s) => s.combatReward?.upgrade ?? null);
+    const rewardLane = useGameState((s) => s.combatReward?.laneLine ?? null);
     const spare = useGameState((s) => s.combatReward?.spare ?? null);
     // What the engine paid for this fight (shillings, XP, levels), for the
     // summary and the victory screen; null until the settle has run.
@@ -1342,6 +1343,7 @@ export function CombatEncounterPanel({
                     offers={rewardsClaimed ? [] : rewardCardVMs(rewardOffers, live.player.baseStats)}
                     onPick={onRewardPick}
                     upgradeRows={rewardUpgradeRows}
+                    laneLine={rewardLane}
                     onUpgrade={onRewardUpgrade}
                     onContinue={handleExit}
                 />

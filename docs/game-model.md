@@ -177,7 +177,7 @@ the Expo app (`axiomancer-mobile`) presents it.
   uncommon 30, rare 10, `CARD_REWARD_RARITY_WEIGHTS`), then a card of it. The dev
   menu's REWARD POOL can narrow the draft to card lanes (`CARD_LANES`: the
   grey office, Blood Price, the Elementalist and the Defender). A won elite fight
-  (`difficulty: 'elite'`; the sea cave draws the Cave Choir, the Tithe-Collector or Saltwick Swarm, the Crags' ruined chapel the Green Jelly or the Lightless Brother, the other elite slots stage the Green Jelly at that tier) pays the elite reward instead
+  (`difficulty: 'elite'`; the sea cave draws the Cave Choir, the Tithe-Collector or Saltwick Swarm, the Crags' ruined chapel the Green Jelly or the Lightless Brother, the Wood's root graveyard the Green Jelly or the Root-Wife, the other elite slots stage the Green Jelly at that tier) pays the elite reward instead
   (`rollEliteReward`, Phase UP1f): the best 3 cards by rarity (all rares
   while the pool holds three), the first from a lane the deck draws on
   (`deckLaneIds`) only when such a card reaches the band the best 3 reach, or one upgrade of a random owned
@@ -383,9 +383,9 @@ the Expo app (`axiomancer-mobile`) presents it.
 
 ## The foes
 
-Twenty-six enemies (`EnemyLibrary`, `Enemy/enemy.library.ts`): Chapter 1's
-foes, the cut ones that stay for the other regions, the Beacon Crags' own
-three, and the Death Beholder.
+Twenty-nine enemies (`EnemyLibrary`, `Enemy/enemy.library.ts`): Chapter 1's
+foes, the cut ones that stay for the other regions, the Charcoal Wood's own
+two and its lord, the Beacon Crags' own three, and the Death Beholder.
 Every one but the Death Beholder carries enemy words on its phase moves
 (`ENEMY_KEYWORDS` lists eleven ids: WARD, MEND, SCOUR, BRINE, VULNERABLE, LEECH,
 TANGLE, SEIZED, BARNACLE, SHOCK and UNBROKEN, see A fight; `enemyPhaseKeywords`
@@ -475,9 +475,30 @@ elites and bosses are pinned per node. Some of them in detail:
   (75%, SIGNAL +2 and SHOCK 2), Fire on the Stair (50%, 6 per SIGNAL, then
   SIGNAL clears) and He Lights It From His Piece (25%, INFERNO 4 on both);
   his last phase loops Light the Beacon twice, then Have You Seen Him.
+- **The Night-Seller:** the Charcoal Wood's normal at the rock chapel (`cw-16`)
+  and the east cave (`cw-19`), two HP phases. Rake the Clamp (6, +2 for every
+  round past the third), Bank (WARD 9; UNBROKEN: BARNACLE 1) and Sell the Night
+  (INFERNO 2 on both sides); its 30% DANGER, The Morning Fee, hits 4 for every
+  round so far, at most 24. A long fight costs more.
+- **The Root-Wife:** the Charcoal Wood's elite, drawn 50/50 against the Green
+  Jelly at the root graveyard (`cw-12`, `CW_ELITE_DRAWS`), three HP phases.
+  Grasp (6; if it gets through your GUARD, SEIZED on your body die), Graft
+  (WARD 10; UNBROKEN: BARNACLE 1) and Bury (the top card of your discard is
+  buried in her: the hoard's state, shown on her pane as Buried). Her 60%
+  DANGER, Harvest, MENDs 5 per buried card and gives them back to your hand;
+  her 30% DANGER, Felled for Fire, hits 4 per buried card and gives them back;
+  her last loop adds Tend (MEND 3 per buried card).
+- **The Collier (Absalom Tarr):** the Charcoal Wood's lord at the Wayside Cross
+  (`cw-17`, pinned at its door level), a boss with four HP phases (75%, 50% and
+  25%) and 320 VITAE at level 8. His loop is Bank the Kiln (WARD 14; UNBROKEN:
+  BARNACLE 1), Rake (7, +4 if his WARD held through your last turn) and Look (he
+  takes VULNERABLE 50% for 1 turn; SEIZED on your mind die). His DANGERs are
+  Smother (TANGLE 2, INFERNO 3 on both sides), Her Shoes on the Step (3 for each
+  card in your discard; the third loop is Look, Rake, Rake) and Only the Looking
+  (16, or 24 with no GUARD up; the last loop is Rake, Look, no more WARD).
 - **The Death Beholder:** boss, 320 VITAE at level 8, three stages (at 75%,
-  50% and 25% VITAE: the boss lines, so four phases). It holds the door of the Charcoal Wood and the Lantern Deep
-  (the Saint Beneath holds the Breakwater's, the Beaconward the Beacon Crags'), each pinned at its own level
+  50% and 25% VITAE: the boss lines, so four phases). It holds the door of the Lantern Deep
+  (the Saint Beneath holds the Breakwater's, the Collier the Wood's, the Beaconward the Crags'), each pinned at its own level
   (`World/MapEvents/content.ts`); `scaleEnemyToLevel` scales its VITAE to
   the pin. Its deck opens tier 2 on round 4 and tier 3 on round 7 (the
   default gates are 3 and 6) and its card weights sit at 0.8-1.15, so its
@@ -541,7 +562,7 @@ elites and bosses are pinned per node. Some of them in detail:
 ## The world
 
 - **Act 1 only:** Breakwater, Charcoal Wood, Beacon Crags, the Lantern
-  Deep. Each region ends at its door boss's fight (the Saint Beneath, the Beaconward, the Death Beholder for the other two). The Lantern Deep's deep stair
+  Deep. Each region ends at its lord's door: the Saint Beneath, the Collier, the Beaconward, and the Death Beholder in the Lantern Deep. The Lantern Deep's deep stair
   (`ld-18`) and the Labyrinth vault door (`ld-15`) are sealed cutscenes.
   The Labyrinth and the other continents' maps are parked and unreachable.
 - **Nodes** in play: encounter, hazard, rest, village (one per region, with

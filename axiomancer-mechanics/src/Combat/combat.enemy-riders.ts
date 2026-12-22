@@ -159,6 +159,20 @@ export function scaleRider(rider: EnemyMoveRider, scale: (n: number) => number):
         case 'signal-ask':
         case 'signal-gain':
             return rider;
+        // The Charcoal Wood: the Night-Seller's clock, the Root-Wife's buried cards.
+        case 'round-bonus':
+            return { ...rider, damage: scale(rider.damage) };
+        case 'round-fee':
+            return { ...rider, damage: scale(rider.damage), cap: scale(rider.cap) };
+        case 'bury-mend':
+            return { ...rider, mend: scale(rider.mend) };
+        case 'bury':
+        case 'seize-if-through':
+            return rider;
+        // The Collier.
+        case 'ward-held-bonus':
+        case 'unguarded-hit':
+            return { ...rider, damage: scale(rider.damage) };
     }
 }
 
@@ -372,6 +386,18 @@ export function planRiderTurn(state: CombatEncounterState, action: CombatThreatA
                 break;
             case 'signal-call':
                 effects = withHits(effects, [rider.damage * signalDue(state)]);
+                break;
+            case 'round-bonus':
+            case 'round-fee':
+            case 'bury-mend':
+                effects = planWoodMove(state, effects, rider);
+                break;
+            case 'ward-held-bonus':
+                // Read before the foe's turn start fades its WARD: any left held through your turn.
+                if (wordsOf(state).ward > 0) effects = bumpFirstHit(effects, rider.damage).effects;
+                break;
+            case 'unguarded-hit':
+                if ((state.guard ?? 0) <= 0) effects = withHits(effects, [rider.damage]);
                 break;
             default:
                 break;
@@ -736,6 +762,14 @@ export function applyRiderAfterMove(
         case 'signal-gain':
         case 'signal-call': {
             const after = signalAfterMove(state, rider);
+            state = after.state;
+            events.push(...after.events);
+            break;
+        }
+        case 'bury':
+        case 'bury-mend':
+        case 'seize-if-through': {
+            const after = woodAfterMove(state, rider, outcome);
             state = after.state;
             events.push(...after.events);
             break;
@@ -1457,6 +1491,41 @@ function cragsAfterMove(
     }
 }
 
+// ─── The Charcoal Wood: the Night-Seller's clock, the Root-Wife's buried cards ─
+//
+// The Night-Seller reads the round: its Rake grows past round `after`, and
+// its Morning Fee charges for every round so far. The Root-Wife buries the
+// top of your discard in her (the hoard's state, `enemyRiders.hoard`), MENDs
+// per buried card, and gives them back at her DANGERs (`bury-mend` with
+// `returns`, or `hoard-return`). Her Grasp SEIZEs a die only if it gets
+// through your GUARD.
+
+/** The cards the foe has buried (the Root-Wife), or hoarded (the Wreck-Picker): one count, one state. */
+export function buriedCards(state: Pick<CombatEncounterState, 'enemyRiders'>): number {
+    return state.enemyRiders?.hoard?.length ?? 0;
+}
+
+/** True for a foe that buries your cards (its hoard reads as buried on the pane). */
+export function carriesBury(enemy: Pick<Enemy, 'phases'>): boolean {
+    return enemyCarriesRider(enemy, ['bury', 'bury-mend']);
+}
+
+type WoodPlanRider = Extract<EnemyMoveRider, { kind: 'round-bonus' | 'round-fee' | 'bury-mend' }>;
+
+/** A Wood move's effects from the board: the Rake's round bonus, the Morning Fee, the MEND per buried card. */
+function planWoodMove(state: CombatEncounterState, effects: CombatThreatEffect[], rider: WoodPlanRider): CombatThreatEffect[] {
+    switch (rider.kind) {
+        case 'round-bonus':
+            return bumpFirstHit(effects, rider.damage * Math.max(0, state.round - rider.after)).effects;
+        case 'round-fee':
+            return withHits(effects, [Math.min(rider.cap, rider.damage * Math.max(1, state.round))]);
+        case 'bury-mend': {
+            const mend = rider.mend * buriedCards(state);
+            return mend > 0 ? [...effects, { enemyHeal: mend }] : effects;
+>        }
+    }
+}
+
 // ─── The Beaconward's SIGNAL ────────────────────────────────────────────────
 //
 // SIGNAL is fight state on the foe (`enemyRiders.signal`), not a keyword. The
@@ -1546,6 +1615,53 @@ function signalAfterMove(
             return {
                 state: { ...state, enemyRiders: { ...riders, signal: 0 } },
                 events: [{ kind: 'enemy-rider', rider: rider.kind, amount: signal }],
+            };
+        }
+    }
+}
+
+/** What a Wood move leaves: cards buried, buried cards given back, a die SEIZED by a Grasp that got through. */
+function woodAfterMove(
+    state: CombatEncounterState,
+    rider: Extract<EnemyMoveRider, { kind: 'bury' | 'bury-mend' | 'seize-if-through' }>,
+    outcome: RiderMoveOutcome,
+): { state: CombatEncounterState; events: CombatEvent[] } {
+    const riders = state.enemyRiders ?? {};
+    switch (rider.kind) {
+        case 'bury': {
+            const n = Math.min(rider.cards, state.discard.length);
+            if (n <= 0) return { state, events: [] };
+            const got = state.discard.slice(-n).reverse();
+            return {
+                state: {
+                    ...state, discard: state.discard.slice(0, -n),
+                    enemyRiders: { ...riders, hoard: [...(riders.hoard ?? []), ...got] },
+                },
+                events: [{ kind: 'enemy-rider', rider: rider.kind, amount: n }],
+            };
+        }
+        case 'bury-mend': {
+            const hoard = riders.hoard ?? [];
+            if (!rider.returns || hoard.length === 0) return { state, events: [] };
+            let uid = riders.hoardUid ?? 0;
+            const back = hoard.map(cardId => ({ uid: `hd${++uid}`, cardId }));
+            const { hoard: _gone, ...rest } = riders;
+            return {
+                state: { ...state, hand: [...state.hand, ...back], enemyRiders: { ...rest, hoardUid: uid } },
+                events: [{ kind: 'enemy-rider', rider: rider.kind, amount: hoard.length }],
+            };
+        }
+        case 'seize-if-through': {
+            if ((outcome.hitsThrough ?? 0) <= 0) return { state, events: [] };
+            const words = wordsOf(state);
+            if (words.undertow === rider.die || words.undertowAlso === rider.die) return { state, events: [] };
+            const next = words.undertow ? { ...words, undertowAlso: rider.die } : { ...words, undertow: rider.die };
+            return {
+                state: { ...state, enemyWords: next },
+                events: [
+                    { kind: 'enemy-word', word: 'undertow', op: 'gained', amount: 1 },
+                    { kind: 'enemy-rider', rider: rider.kind, amount: 1 },
+                ],
             };
         }
     }

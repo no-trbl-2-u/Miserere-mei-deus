@@ -21,7 +21,7 @@ import { BREAKWATER_CHAPTER_HELD } from '../Continents/Coastal-Village/breakwate
 import { ENEMY_REGISTRY } from '../../Enemy/enemy.library';
 import { payloadDifficulty } from '../encounter-tier';
 import {
-    BC_ELITE_DRAWS, BC_ENCOUNTER_FOES, BW_ELITE_DRAWS, BW_ENCOUNTER_FOES, CW_ENCOUNTER_FOES, LD_ENCOUNTER_FOES, type ActOneFoe,
+    BC_ELITE_DRAWS, BC_ENCOUNTER_FOES, BW_ELITE_DRAWS, BW_ENCOUNTER_FOES, CW_ELITE_DRAWS, CW_ENCOUNTER_FOES, LD_ENCOUNTER_FOES, type ActOneFoe,
 } from '../MapEvents/content';
 
 /** Each later Act 1 map's pinned fight rows, by map name. */
@@ -52,9 +52,11 @@ describe.each(ACT1_MAPS)('Act 1 fights on %s / %s (D30, D61)', (continent, mapNa
         return [{ node, payload, foe: roster.get(payload.enemySlug!), difficulty: payloadDifficulty(payload) }];
     });
 
-    it('has exactly one boss — the Saint Beneath on the Breakwater (EN3b), the Beaconward on the Crags, the Death Beholder elsewhere, on the last fight column or where the map stages it (D61)', () => {
+    it('has exactly one boss — the Saint Beneath on the Breakwater (EN3b), the Collier in the Wood, the Beaconward on the Crags, the Death Beholder elsewhere, on the last fight column or where the map stages it (D61)', () => {
         const bosses = fights.filter(f => f.payload.isBoss);
-        const door = mapName === 'breakwater' ? 'saint-beneath' : mapName === 'beacon-crags' ? 'beaconward' : 'death-beholder';
+        const door = mapName === 'breakwater' ? 'saint-beneath'
+            : mapName === 'charcoal-wood' ? 'collier'
+            : mapName === 'beacon-crags' ? 'beaconward' : 'death-beholder';
         expect(bosses.map(f => f.payload.enemySlug)).toEqual([door]);
         if (staged) {
             expect(bosses[0]!.node.id).toBe(staged.boss);
@@ -80,9 +82,12 @@ describe.each(ACT1_MAPS)('Act 1 fights on %s / %s (D30, D61)', (continent, mapNa
         expect(elites.map(f => f.payload.enemySlug)).toEqual(['green-jelly']);
         // The Crags' ruined chapel draws the Green Jelly or the Lightless Brother.
         const cragsDraw = mapName === 'beacon-crags' ? BC_ELITE_DRAWS[elites[0]!.node.id] : undefined;
-        if (cragsDraw) {
+        // The Wood's root graveyard draws the Green Jelly or the Root-Wife.
+        const woodDraw = mapName === 'charcoal-wood' ? CW_ELITE_DRAWS[elites[0]!.node.id] : undefined;
+        const draw = cragsDraw ?? woodDraw;
+        if (draw) {
             const drawn = getNodeEventPool(continent, mapName, elites[0]!.node.id)!.entries.map(e => e.payload.kind === 'encounter' ? e.payload.enemySlug : undefined);
-            expect(drawn).toEqual(cragsDraw.map(d => d.slug));
+            expect(drawn).toEqual(draw.map(d => d.slug));
         }
         const lastColumn = Math.max(...fights.map(f => f.node.location[0]));
         expect(elites[0]!.node.location[0]).toBeLessThan(lastColumn);

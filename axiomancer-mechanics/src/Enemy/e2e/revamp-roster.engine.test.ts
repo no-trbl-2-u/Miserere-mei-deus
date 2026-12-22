@@ -45,16 +45,18 @@ const RECAST_IDS = [
 ];
 /** The Beacon Crags' own foes, in library order. */
 const CRAGS_IDS = ['enemy-rimed-climber', 'enemy-lightless-brother', 'enemy-beaconward'];
+/** The Charcoal Wood's own foes, in library order. */
+const WOOD_IDS = ['enemy-night-seller', 'enemy-root-wife', 'enemy-collier'];
 
 describe('the R2 roster', () => {
     it('ENEMY_REGISTRY is exactly sandbag, the three survivors and Chapter 1 normals', () => {
         expect(Object.keys(ENEMY_REGISTRY).sort())
             .toEqual([
                 'beaconward', 'bilge-stalker',
-                'brine-widow', 'cave-choir', 'coralback', 'crane-hook', 'curfew-ringer', 'death-beholder',
+                'brine-widow', 'cave-choir', 'collier', 'coralback', 'crane-hook', 'curfew-ringer', 'death-beholder',
                 'float-eye', 'gallows-crow',
-                'green-jelly', 'lamplighter', 'lamprey-knot', 'lightless-brother', 'net-mender', 'quay-crab',
-                'rimed-climber', 'saint-beneath', 'saltwick-swarm',
+                'green-jelly', 'lamplighter', 'lamprey-knot', 'lightless-brother', 'net-mender', 'night-seller',
+                'quay-crab', 'rimed-climber', 'root-wife', 'saint-beneath', 'saltwick-swarm',
                 'sandbag', 'smokehouse-gutter', 'tide-gate',
                 'tithe-collector', 'toll-keeper', 'wreck-picker', 'wrecker', 'wreckmaster',
             ]);
@@ -66,6 +68,7 @@ describe('the R2 roster', () => {
             'enemy-death-beholder',
             ...RECAST_IDS,
             ...CRAGS_IDS,
+            ...WOOD_IDS,
         ]);
         expect([...LIVE_ENEMY_IDS].sort())
             .toEqual([
@@ -75,6 +78,7 @@ describe('the R2 roster', () => {
                 'enemy-toll-keeper', 'enemy-tide-gate',
                 ...RECAST_IDS,
                 ...CRAGS_IDS,
+                ...WOOD_IDS,
             ].sort());
     });
 
@@ -146,10 +150,12 @@ describe('the R2 Act 1 pools and pins (D61)', () => {
         ]);
     });
 
-    /** Each map's door boss: the Saint Beneath, the Beaconward, the Death Beholder elsewhere. */
-    const DOOR_BOSS: Record<string, string> = { breakwater: 'saint-beneath', 'beacon-crags': 'beaconward' };
+    /** Each map's door boss: the Saint Beneath, the Collier, the Beaconward, the Death Beholder elsewhere. */
+    const DOOR_BOSS: Record<string, string> = {
+        breakwater: 'saint-beneath', 'charcoal-wood': 'collier', 'beacon-crags': 'beaconward',
+    };
 
-    it.each(ACT1)('$map pins its boss at the door ($door): the Saint Beneath on the Breakwater, the Beaconward on the Crags, the Death Beholder elsewhere', ({ continent, map, door }) => {
+    it.each(ACT1)('$map pins its boss at the door ($door): the Saint Beneath on the Breakwater, the Collier in the Wood, the Beaconward on the Crags, the Death Beholder elsewhere', ({ continent, map, door }) => {
         const payload = encounterAt(continent, map, door);
         expect(payload.enemySlug).toBe(DOOR_BOSS[map] ?? 'death-beholder');
         expect(payload.isBoss).toBe(true);

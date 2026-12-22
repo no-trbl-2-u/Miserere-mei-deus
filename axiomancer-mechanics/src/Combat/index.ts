@@ -78,6 +78,8 @@ export { debtOf, carriesDebt, pledgesInHand } from './combat.enemy-riders';
 export { namesOf, carriesNames, guardGainedThisTurn, foeCarriesStatus } from './combat.enemy-riders';
 // The Beaconward's SIGNAL and the dice you paid toward it.
 export { signalOf, signalDue, paidDiceOf, carriesSignal, SIGNAL_PAID_DICE } from './combat.enemy-riders';
+// The Charcoal Wood: the Root-Wife's buried cards.
+export { buriedCards, carriesBury } from './combat.enemy-riders';
 // Card programs: the Global / Curse / SACRIFICE ledger and its reads.
 export {
     isProgramCard, isCurseCard, GLOBAL_FREE_TURNS, DISCARD_SHORTFALL_REASON,

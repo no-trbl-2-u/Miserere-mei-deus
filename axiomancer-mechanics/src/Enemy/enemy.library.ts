@@ -12,11 +12,14 @@
  *   - The Saint Beneath (boss) — the sea keep.
  *   - Float-Eye (normal) and the Green Jelly (normal, staged as an elite) —
  *     the Charcoal Wood, the Beacon Crags and the Lantern Deep; HP phases.
- *   - The Death Beholder (boss) — the Charcoal Wood's and the Lantern Deep's
- *     door fights. Benched from the Beacon Crags' door.
+ *   - The Death Beholder (boss) — the Lantern Deep's door fight.
  *   - The Beacon Crags' own foes: the Rimed Climber (normal, `bc-11`), the
  *     Lightless Brother (elite, drawn per run against the Green Jelly at
  *     `bc-8`) and their lord, the Beaconward (boss, the door fight `bc-15`).
+ *   - The Collier (boss) — the Charcoal Wood's door fight (`cw-17`), its lord.
+ *   - The Charcoal Wood's own foes: the Night-Seller (normal, `cw-16` and
+ *     `cw-19`) and the Root-Wife (elite, drawn per run against the Green Jelly
+ *     at `cw-12`).
  *   - The seven foes cut from Chapter 1 now stand later: the Gallows Crow
  *     (`cw-5`) and the Smokehouse Gutter (`cw-10`) in the Charcoal Wood, the
  *     Toll-Keeper (`bc-10`, a two-phase normal) and the Crane-Hook (`bc-13`) in
@@ -2341,6 +2344,273 @@ export const Coralback = createEnemy({
     },
 });
 
+// ─── The Charcoal Wood's own foes ─────────────────────────────────────────────
+//
+// The Night-Seller (a normal, authored at level 2) walks the clamps by night
+// and charges for every round. The Root-Wife (the root graveyard's elite, drawn
+// against the Green Jelly, authored at level 3) buries the top of your discard
+// and gives it back at her DANGERs. Their words are drafts for T.
+
+const WOOD_ADDED = '2026-12-21';
+
+const RAKE_THE_CLAMP: EnemyMove = {
+    name: 'Rake the Clamp', kind: 'attack',
+    text: '6 damage, +2 for every round past the third.',
+    damage: 6, rider: { kind: 'round-bonus', damage: 2, after: 3 },
+};
+const BANK: EnemyMove = {
+    name: 'Bank', kind: 'defend',
+    text: 'WARD 9. UNBROKEN: BARNACLE 1.',
+    ward: 9, unbroken: { barnacle: 1 },
+};
+const SELL_THE_NIGHT: EnemyMove = {
+    name: 'Sell the Night', kind: 'status',
+    text: 'INFERNO 2 on both sides.',
+    rider: { kind: 'inferno-both', amount: 2 },
+};
+const THE_MORNING_FEE: EnemyMove = {
+    name: 'The Morning Fee', kind: 'danger',
+    text: '4 damage for every round so far, at most 24.',
+    rider: { kind: 'round-fee', damage: 4, cap: 24 },
+};
+
+const GRASP: EnemyMove = {
+    name: 'Grasp', kind: 'attack',
+    text: '6 damage. If it gets through your GUARD, SEIZED: your body die sits out your next roll.',
+    damage: 6, rider: { kind: 'seize-if-through', die: 'body' },
+};
+const GRAFT: EnemyMove = {
+    name: 'Graft', kind: 'defend',
+    text: 'WARD 10. UNBROKEN: BARNACLE 1.',
+    ward: 10, unbroken: { barnacle: 1 },
+};
+const BURY: EnemyMove = {
+    name: 'Bury', kind: 'status',
+    text: 'The top card of your discard is buried in her.',
+    rider: { kind: 'bury', cards: 1 },
+};
+const TEND: EnemyMove = {
+    name: 'Tend', kind: 'attack',
+    text: 'MEND 3 per buried card.',
+    rider: { kind: 'bury-mend', mend: 3 },
+};
+const HARVEST: EnemyMove = {
+    name: 'Harvest', kind: 'danger',
+    text: 'MEND 5 per buried card, then the buried cards come back to your hand.',
+    rider: { kind: 'bury-mend', mend: 5, returns: true },
+};
+const FELLED_FOR_FIRE: EnemyMove = {
+    name: 'Felled for Fire', kind: 'danger',
+    text: '4 damage per buried card, then the buried cards come back to your hand.',
+    rider: { kind: 'hoard-return', damage: 4 },
+};
+
+/** The rock chapel and the east cave (`cw-16`, `cw-19`): he sells the night by the hour. */
+export const NightSeller = createEnemy({
+    id: 'enemy-night-seller',
+    name: 'The Night-Seller',
+    description:
+        'He walks the clamps after dark with a shovel of coals and a slate, and sells the night to ' +
+        'whoever is out in it. The price is chalked by the hour. By morning it is more than anyone has.',
+    level: 10,
+    baseStats: enemyStatBudget(10),
+    mapName: 'charcoal-wood',
+    difficulty: 'normal',
+    mercyLines: {
+        spare: 'He chalks a price on his slate and wipes it out with his thumb. He goes off among the clamps and does not ask you for it.',
+        finish: 'He goes down with his coals spilled round him in the ash. Nobody on the road pays the morning fee tonight, and nobody comes to collect it.',
+    },
+    logic: 'balanced',
+    phases: [
+        { moves: [RAKE_THE_CLAMP, BANK, SELL_THE_NIGHT] },
+        { danger: THE_MORNING_FEE, moves: [RAKE_THE_CLAMP, BANK, SELL_THE_NIGHT] },
+    ],
+    addedIn: WOOD_ADDED,
+    tags: ['early-game', 'enemy'],
+    journalEntry: {
+        id: 'journal-night-seller',
+        title: 'The Night-Seller',
+        body:
+            'He was a burner\'s son and kept a clamp of his own before he could grow a beard. He learned ' +
+            'early that fire sells best to a man who is already cold, and best of all near morning. So he ' +
+            'left the clamp to others and went out after dark with a shovel of coals and a slate. He found ' +
+            'travellers in the rock chapel and the caves and named the first hour cheap. Every hour after ' +
+            'he chalked the price higher, and the cold did his talking for him. At dawn he came for the ' +
+            'morning fee. Whoever could not pay he left where they sat, and took his coals back. One winter ' +
+            'he sat down to reckon a long night and let his own coals go grey rather than spend one. He is ' +
+            'out there yet with the slate, and the price has gone on rising.',
+    },
+    mercyEntry: {
+        id: 'mercy-night-seller',
+        title: 'The Night-Seller',
+        body:
+            'Spared, he went back among the clamps and sat down with the slate on his knee. He chalked a ' +
+            'price on it and wiped it out, and chalked it lower, and lower again, until the slate was ' +
+            'clean. Then he sat and looked at it a long while. He did not get up to sell. The coals in his ' +
+            'shovel went grey at morning, unsold, and he let them.',
+    },
+    finalBlowLines: {
+        brutal: 'He goes down in the ash with his coals scattered round him, still glowing. They are worth something, and nobody stoops for them.',
+        quiet: 'He sits down on the step with his slate across his knees and the last price still chalked on it. The morning comes up grey and finds him owed.',
+        ironic: 'So small a blow, and the night he sold so dear ends for him at no charge.',
+    },
+    causeLines: {
+        brutal: 'He rakes you down across the coals and chalks the hour on his slate. By morning the price is more than you have, and he takes it all the same.',
+        broken: 'The night goes on and the price goes up with it, hour on hour, and you pay in what you have. At dawn there is nothing left for the fee.',
+        quiet: 'One more hour, cheap at the price. You sit down to wait for the morning and the cold sits down beside you. He chalks it on the slate.',
+    },
+});
+
+/** The root graveyard's elite (`cw-12`), drawn per run against the Green Jelly: what she buries comes back. */
+export const RootWife = createEnemy({
+    id: 'enemy-root-wife',
+    name: 'The Root-Wife',
+    description:
+        'She kneels among the graves with her hands in the soil to the wrist, and roots grow out ' +
+        'between her fingers. What she buries comes up in the trees. When the burners fell them, it ' +
+        'comes back.',
+    level: 11,
+    baseStats: enemyStatBudget(11),
+    mapName: 'charcoal-wood',
+    difficulty: 'elite',
+    mercyLines: {
+        spare: 'She kneels again and puts her hands back into the soil. The roots close over her wrists and she does not look up.',
+        finish: 'She goes down among the graves and the roots let go of her hands. By spring the burners have cut the sapling she would not let them fell.',
+    },
+    logic: 'strategic',
+    phases: [
+        { moves: [GRASP, GRAFT, BURY] },
+        { danger: HARVEST, moves: [GRASP, GRAFT, BURY] },
+        { danger: FELLED_FOR_FIRE, moves: [GRASP, GRAFT, BURY, TEND] },
+    ],
+    addedIn: WOOD_ADDED,
+    tags: ['early-game', 'enemy', 'elite'],
+    journalEntry: {
+        id: 'journal-root-wife',
+        title: 'The Root-Wife',
+        body:
+            'She buried her husband in the root ground in a hard winter, the year the burners first cut ' +
+            'the graves. In spring a sapling stood on him, and she would not let it be felled. She sat by ' +
+            'it all that summer with her hands in the soil about its roots, and the roots took her hands ' +
+            'and held them. The burners left her be, for there was other wood. Every grave she tended put ' +
+            'up a tree, and every tree they cut and sold back to the mourners as fire by the night. She did ' +
+            'not stop them. She only buried more, that there would be more to grow.',
+    },
+    mercyEntry: {
+        id: 'mercy-root-wife',
+        title: 'The Root-Wife',
+        body:
+            'Let go, she went back to the sapling on her husband\'s grave and knelt and put her hands to ' +
+            'the soil. The roots came up round her wrists as they always do. She buried nothing that day. ' +
+            'She sat with her head against the bark, and the burners passing with their saws went round ' +
+            'her by the long way and did not cut it.',
+    },
+    finalBlowLines: {
+        brutal: 'The roots tear out of her wrists and she goes down among the graves she kept. The soil takes her as it took the rest.',
+        quiet: 'She lies down on her husband\'s grave with her hands still in the soil. In spring something grows there.',
+        ironic: 'So small a cut, and she gives up the ground she would not give the burners in all her winters.',
+    },
+    causeLines: {
+        brutal: 'She takes you by the wrist and the roots come up with her hand and hold you down. She buries you where the burners will cut next.',
+        broken: 'She buries what you carry a piece at a time, and gives it back, and buries it again, until you are more in the ground than out of it.',
+        quiet: 'One last grasp, and you sit down in the soft ground among the graves. The roots are patient. By spring there is a tree on you.',
+    },
+});
+
+// ─── Absalom Tarr, the Collier: the Charcoal Wood's lord ──────────────────────
+//
+// The Wood's door fight (`cw-17`), a boss with four HP phases authored at
+// level 2. He banks the kiln over his piece, and he looks: hit him when he
+// looks, and break his WARD so his Rake stays small. His words are drafts for T.
+
+const BANK_THE_KILN: EnemyMove = {
+    name: 'Bank the Kiln', kind: 'defend',
+    text: 'WARD 14. UNBROKEN: BARNACLE 1.',
+    ward: 14, unbroken: { barnacle: 1 },
+};
+const RAKE: EnemyMove = {
+    name: 'Rake', kind: 'attack',
+    text: '7 damage, +4 if his WARD held through your last turn.',
+    damage: 7, rider: { kind: 'ward-held-bonus', damage: 4 },
+};
+const LOOK: EnemyMove = {
+    name: 'Look', kind: 'status',
+    text: 'He is VULNERABLE 50% for 1 turn. SEIZED: your mind die sits out your next roll.',
+    undertow: 'mind', rider: { kind: 'self-vulnerable', pct: 50, turns: 1 },
+};
+const SMOTHER: EnemyMove = {
+    name: 'Smother', kind: 'danger',
+    text: 'TANGLE 2, and INFERNO 3 on both sides.',
+    tangle: 2, rider: { kind: 'inferno-both', amount: 3 },
+};
+const HER_SHOES_ON_THE_STEP: EnemyMove = {
+    name: 'Her Shoes on the Step', kind: 'danger',
+    text: '3 damage for each card in your discard.',
+    damage: 3, rider: { kind: 'hits-per-discard', per: 1, min: 0 },
+};
+const ONLY_THE_LOOKING: EnemyMove = {
+    name: 'Only the Looking', kind: 'danger',
+    text: '16 damage. With no GUARD up, 24.',
+    damage: 16, rider: { kind: 'unguarded-hit', damage: 24 },
+};
+
+/** The Charcoal Wood's lord, at the Wayside Cross (`cw-17`): he banks the kiln, then looks. */
+export const Collier = createEnemy({
+    id: 'enemy-collier',
+    name: 'The Collier',
+    description:
+        'He banked the oldest kiln over his piece so as not to see what it showed him, and ' +
+        'uncovered it every night to look.',
+    level: 8,
+    baseStats: enemyStatBudget(8, { heart: 1, body: 3, mind: 2 }),
+    mapName: 'charcoal-wood',
+    difficulty: 'boss',
+    logic: 'boss',
+    vitae: 320,
+    phases: [
+        { moves: [BANK_THE_KILN, RAKE, LOOK] },
+        {
+            entry: { name: 'THE KILN IS BANKED', text: 'He heaps the sod over the kiln mouth, and the smoke comes out low along the ground to meet you.' },
+            danger: SMOTHER,
+            moves: [BANK_THE_KILN, RAKE, LOOK],
+        },
+        {
+            entry: { name: 'HE UNCOVERS IT', text: 'He rakes the sod back from the kiln, and a light comes up out of the ash that leaves nothing in shadow.' },
+            danger: HER_SHOES_ON_THE_STEP,
+            moves: [LOOK, RAKE, RAKE],
+        },
+        {
+            entry: { name: 'ONLY THE LOOKING', text: 'He does not bank it again. He only looks.' },
+            danger: ONLY_THE_LOOKING,
+            moves: [RAKE, LOOK],
+        },
+    ],
+    journalEntry: {
+        id: 'journal-collier',
+        title: 'The Collier',
+        body:
+            'Absalom Tarr was the first of the burners to sell fire by the night, and the richest. ' +
+            'The winter his daughter took ill he had a full clamp burning and a buyer at the ring for ' +
+            'every load of it, and he sold it all. She is in the rock chapel. Her shoes are on the ' +
+            'step. When the piece came to him it showed him what his wood grew from, and her among it, ' +
+            'and he could not bear it. He buried it in the oldest kiln under the wayside cross and ' +
+            'banked the kiln over it so as not to see. Every night he uncovered it to look. He looked ' +
+            'until nothing was left of him but the looking.',
+    },
+    addedIn: WOOD_ADDED,
+    tags: ['early-game', 'boss', 'enemy'],
+    finalBlowLines: {
+        brutal: 'He goes down across the kiln mouth and the ash comes up round him. You reach past him into the heat and take out the piece he could not stop looking at.',
+        quiet: 'He sits down by the kiln with his rake across his knees, as the burners sit by their clamps till morning. The looking goes out of him last.',
+        ironic: 'So small a blow. He banked a kiln every night for years so as not to see, and he never once stopped seeing.',
+    },
+    causeLines: {
+        brutal: 'He rakes you down into the ash of the oldest kiln and banks it over you as he banked it over the piece. Then he sits down to look.',
+        broken: 'Night after night he banks the kiln and uncovers it, and you wear down between the two. At the last you lie in the ash where the heat is, and he does not look at you.',
+        quiet: 'One small blow and you sit down by the kiln for the warmth. It is not free. Nothing in this wood is. He goes on looking past you at the ash.',
+    },
+});
+
 // ─── Test fixture (NOT part of the roster) ───────────────────────────────────
 
 /**
@@ -2376,6 +2646,8 @@ export const EnemyLibrary = [
     SaintBeneath,
     // The Beacon Crags' own foes.
     RimedClimber, LightlessBrother, Beaconward,
+    // The Charcoal Wood's own foes.
+    NightSeller, RootWife, Collier,
 ] as const;
 
 /**
@@ -2448,6 +2720,10 @@ export const ENEMY_REGISTRY = {
     'rimed-climber':      RimedClimber,
     'lightless-brother':  LightlessBrother,
     'beaconward':         Beaconward,
+    // The Charcoal Wood's own foes.
+    'night-seller':    NightSeller,
+    'root-wife':       RootWife,
+    'collier':         Collier,
 } as const;
 
 export type EnemySlug = keyof typeof ENEMY_REGISTRY;
