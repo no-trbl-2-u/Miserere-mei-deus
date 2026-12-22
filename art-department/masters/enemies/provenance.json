@@ -13,7 +13,7 @@
     "method": "No image model was used and nothing was generated. The shipped painting is split into two layers — the body with the eye disc erased and refilled from the body's own black, and a feathered disc holding the eye — and each of the 24 frames is an affine pose of those layers plus a colour grade. Every pixel therefore descends from the existing asset.",
     "clips": "idle (8f @12fps, loop), hit (8f @16fps, one-shot), strike (8f @14fps, one-shot); one clip per row, 8 columns",
     "license": "open source (T, 2026-10-29, D115)",
-    "license_note": "Derivative of float-eye.webp, an owner-supplied external illustration (no source traced). T, 2026-10-29, D115: \"The images we use for everything are open source.\"",
+    "license_note": "Derivative of float-eye.webp, an owner-supplied external illustration. T, 2026-10-29, D115: \"The images we use for everything are open source.\"",
     "used_by": [
       "axiomancer-mobile/assets/images/enemies/anim/float-eye/ — phase AN1e cut this master into 24 per-cell WebP with tools/split-spritesheet.py and ingested them --no-grade; those cells ship and are bound to the float-eye key in the frame registry. The master itself still does not ship and must not: nothing outside this tree may resolve a path into it."
     ],
@@ -61,7 +61,7 @@
   {
     "generated_by": "image model (T's built-in image generator)",
     "date": "2026-10-30",
-    "tool": "T's image generator, one sheet per enemy from its shipped stand-in portrait; re-encoded PNG -> WebP q95 exact alpha by the /plot AN5 session (no pixel edits)",
+    "tool": "T's image generator, one sheet per enemy from its shipped portrait; re-encoded PNG -> WebP q95 exact alpha by the /plot AN5 session (no pixel edits)",
     "covers": [
       "brine-widow.sheet.webp",
       "brine-widow.prompt.txt",
@@ -92,7 +92,7 @@
       "wrecker.prompt.txt",
       "ai-sheets.layout-report.json"
     ],
-    "source": "axiomancer-mobile/assets/images/enemies/<key>.webp, the stand-in portrait of each enemy",
+    "source": "axiomancer-mobile/assets/images/enemies/<key>.webp, the portrait of each enemy",
     "method": "Requested 2048x768, 8x3 cells of 256px, rows idle / struck / attacking. Each prompt is in <key>.prompt.txt (gallows-crow, approved earlier, has none). Not yet cleaned or split: tithe-collector is 2043x770, and paint crosses inner gridlines on 13 of 14 sheets. Phase AN5 cleans, splits and installs them. The layout report also lists three sheets (float-eye, death-beholder, green-jelly) deleted as duplicates of installed sets.",
     "license": "open source (T, 2026-10-29, D115)",
     "used_by": [

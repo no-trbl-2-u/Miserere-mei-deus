@@ -114,7 +114,7 @@ flowchart LR
 
 Measure: 2 open · 0 closed · next A3
 
-- [ ] **325.1** The splash wordmark set in Uncial Antiqua · S · closes A1 · needs 319.1 · alias: GW1a
+- [ ] **325.1** The splash wordmark set in Uncial Antiqua · S · closes A1 · needs — · alias: GW1a
   - Re-render with the script, retire Pirata One if nothing else reads it, update the splash's record.
   - Measure: the new `splash-icon.png` is uncial beside the title screen's first frame; the icons, store-submission and title tests pass.
 - [ ] **325.2** The grey cards and the Barnacle wear T's paintings · S · closes A2 · needs — · alias: GW1b

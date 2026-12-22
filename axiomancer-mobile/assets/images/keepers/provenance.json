@@ -3,7 +3,7 @@
     "generated_by": "user-supplied",
     "date": "2026-11-10",
     "tool": "external-illustration (torio, Javardry free material pack), cut out and re-encoded",
-    "prompt": "Stand-in village keeper portraits, approved by T 2026-11-10 (\"for now, yes to all the images you used so far, I can always swap them out\"). Copied out of the sorted entity library (Potential Assets store) and never read from it by code.",
+    "prompt": "Village keeper portraits, approved by T; T may swap them. Approved 2026-11-10 (\"for now, yes to all the images you used so far, I can always swap them out\"). Copied out of the sorted entity library (Potential Assets store) and never read from it by code.",
     "spec_section": "168 (VL1a), A6",
     "covers": [
       "host.webp (TOR-0424 Hermit, Hermit A.png)",
@@ -22,13 +22,13 @@
     "generated_by": "user-supplied",
     "date": "2026-11-10",
     "tool": "external-illustration (torio, Javardry free material pack), cut out and re-encoded",
-    "prompt": "Stand-in figure for the card upgrade screen (the string of beads), named by T's settled pitch (braindump/2026-11-09-card-upgrade-screen.md; spec 127, The string of beads). Copied out of the sorted entity library (Potential Assets store) and never read from it by code.",
+    "prompt": "Figure for the card upgrade screen, approved by T; T may swap it. Named (the string of beads), named by T's settled pitch (braindump/2026-11-09-card-upgrade-screen.md; spec 127, The string of beads). Copied out of the sorted entity library (Potential Assets store) and never read from it by code.",
     "spec_section": "127 (UP1i), The string of beads",
     "covers": [
       "upgrade-figure.webp (TOR-0007 Ahimsa, items/Ahimsa.jpg)"
     ],
     "used_by": [
-      "assets/images/keepers/index.ts (UPGRADE_FIGURE_STANDIN)",
+      "assets/images/keepers/index.ts (UPGRADE_FIGURE)",
       "components/upgrade/CardUpgradePicker.tsx (the default figure)"
     ],
     "license": "open source (T, 2026-10-29, D115); artist's free-material grant in docs/licences/torio-javardry.md",

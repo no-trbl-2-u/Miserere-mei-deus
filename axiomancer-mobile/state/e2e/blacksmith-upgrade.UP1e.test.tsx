@@ -21,7 +21,7 @@ import React from 'react';
 import { ANVIL_VERB_PRICING, buildCombatDeck, getCardById } from '@mechanics';
 
 import BlacksmithScreen from '@/app/blacksmith/index';
-import { UPGRADE_FIGURE_STANDIN } from '@/assets/images/keepers';
+import { UPGRADE_FIGURE } from '@/assets/images/keepers';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { beginBlacksmithAction } from '@/state/blacksmith/store-actions';
 import { createAppStore, type AppStore } from '@/state/store';
@@ -118,7 +118,7 @@ describe('blacksmith: upgrade a card (Phase UP1e)', () => {
         const scroll = r.getByTestId('blacksmith-scroll');
         const pick = within(scroll).getByTestId('blacksmith-upgrade-pick');
         expect(within(pick).getByTestId('card-upgrade-price')).toHaveTextContent(/5 shillings/);
-        expect(within(within(pick).getByTestId('card-upgrade-figure')).UNSAFE_getByProps({ source: UPGRADE_FIGURE_STANDIN })).toBeTruthy();
+        expect(within(within(pick).getByTestId('card-upgrade-figure')).UNSAFE_getByProps({ source: UPGRADE_FIGURE })).toBeTruthy();
         expect(within(pick).getByTestId('card-upgrade-hold')).toBeTruthy();
         // The taller screen scrolls, so the back row under HOLD stays reachable.
         expect(within(pick).getByTestId('blacksmith-upgrade-back')).toBeTruthy();

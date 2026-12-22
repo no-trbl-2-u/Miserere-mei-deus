@@ -179,3 +179,8 @@ Defaults taken (no question asked; a builder subagent built it, the lead gated i
 - The Death Beholder is benched: in the library, placed on no map, pinned as a roster-health orphan. Mobile deck-foe tests fight it at `ld-16` through a new `foe` option on `startRealFight` (`DECK_BOSS_FOE`); no assertion loosened.
 - The `ld-16` node line is unchanged: it already names the Creditor.
 - All new words (description, journal, phase entries, move texts, final-blow and death lines) are DRAFT for T.
+
+- Defaults taken: the credit list is the provenance records and `docs/licences/`; no Credits screen built (#1).
+- `UPGRADE_FIGURE_STANDIN` renamed `UPGRADE_FIGURE` across nine files.
+- Seven cutscene scenes carry `replace` (2026-12-21), not the five the spec names; the report follows the records.
+- Left for a later pass: the `BW_NODE_SCENES` comment in `axiomancer-mechanics/src/World/MapEvents/content.ts` still says "until T supplies art"; `chapter1-missing-content.md` section 3 still says the locket icon is T's pick.
