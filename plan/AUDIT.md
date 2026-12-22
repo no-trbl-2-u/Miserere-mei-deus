@@ -15,6 +15,18 @@
 > Pass narrative through the eleventh pass (2026-09-24) and resolved rows
 > moved verbatim to `archive-pre-revamp:plan/archive/AUDIT_2026.md` (TRIM THE FAT T4, 2026-09-25).
 
+### [ ] [MED] The deck-boss fixture's BLIZZARD-cut case could not fail on the Creditor change (review of #2137, 321.8)
+- category: review-finding
+- impact: 3
+- ease: 7
+- next: `axiomancer-mobile/state/presenters/__tests__/board-cues.engine.test.ts:103` only gained `foe: DECK_BOSS_FOE`, so it passes at the merge base; it guards the test-only foe swap in `test-utils/realFight.ts`, not the Creditor. Add a case that fails if `startRealFight`'s `foe` option is ignored (assert the staged foe's id), so the swap itself is tested.
+
+### [ ] [MED] The "no dangers for a foe without phases" case could not fail on the Creditor change (review of #2137, 321.8)
+- category: review-finding
+- impact: 3
+- ease: 7
+- next: `axiomancer-mobile/state/presenters/__tests__/telegraph-kind.engine.test.ts:119` holds on the old code: the Death Beholder had no phases before too. Pair it with a case on a phased foe at the same node (the Creditor at ld-16) that lists its dangers once seen, so the readout is tested on both sides.
+
 ### [ ] [MED] The draft screen's lane line has no test from the store to the screen (review of #2122, 320.2)
 - category: review-finding
 - impact: 4
@@ -86,6 +98,20 @@
 - next: `/iterate`: the recorder stamps one `hand-drawn` at ms 0
 
 ## Pending
+
+### [ ] [tests] `board-cues.engine.test.ts:103`: could-not-fail: only adds `foe: DECK_BOSS_FOE`, passes at the merge base; guards the fixture swap… (PR #2137 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2137 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2137#issuecomment-7946135708). `axiomancer-mobile/state/presenters/__tests__/board-cues.engine.test.ts:103`: [tests] could-not-fail: only adds `foe: DECK_BOSS_FOE`, passes at the merge base; guards the fixture swap, not the Creditor change
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `telegraph-kind.engine.test.ts:119`: could-not-fail: the Death Beholder had no phases before the change, so the case holds on the old… (PR #2137 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2137 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2137#issuecomment-7946135708). `axiomancer-mobile/state/presenters/__tests__/telegraph-kind.engine.test.ts:119`: [tests] could-not-fail: the Death Beholder had no phases before the change, so the case holds on the old code
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [ ] [tests] `act1-progression.test.ts:73`: File is `could-not-fail` (passes on the merge base); the ledger-lookup edit does not assert that… (PR #2129 review, 2026-12-22)
 - category: tests
