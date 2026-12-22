@@ -335,3 +335,23 @@ describe('the Lightless Brother\'s NAMES stand on his side as a counter', () => 
         expect(one.caption).toBe('1 name read over the font');
     });
 });
+
+describe('the Beaconward\'s SIGNAL stands on his side as a counter', () => {
+    it('shows from the first turn, 0 included, with the dice paid this turn toward it', () => {
+        const s = asFoe(fightAt('bw-l1'), 'beaconward');
+        const chip = (st: CombatEncounterState) =>
+            buildCombatViewModel(st).enemy.effects.find((e) => e.effectId === 'enemy-counter-signal');
+        expect(chip(s)).toMatchObject({ intensity: 0, glyph: { label: 'Signal', color: GLYPH_COLORS.dot } });
+        expect(chip(s)!.caption).toBe('0 of 3 dice paid this turn');
+        const lit = chip({ ...s, enemyRiders: { signal: 2, paidDice: 2 } })!;
+        expect(lit.intensity).toBe(2);
+        expect(lit.caption).toBe('2 of 3 dice paid this turn');
+        expect(chip({ ...s, enemyRiders: { paidDice: 5 } })!.caption).toBe('3 of 3 dice paid this turn');
+        expect(lit.gloss).toMatch(/Pay 3 or more dice in a turn and SIGNAL rises 1/);
+        expect(effectChipA11y(lit)).toContain('until Fire on the Stair clears it');
+        const vm = buildCombatViewModel({ ...s, enemyRiders: { signal: 2 } });
+        expect(vm.player.effects.some((e) => e.effectId === 'enemy-counter-signal')).toBe(false);
+        // A foe with no SIGNAL shows none.
+        expect(chip(asFoe(fightAt('bw-l1'), 'lightless-brother'))).toBeUndefined();
+    });
+});

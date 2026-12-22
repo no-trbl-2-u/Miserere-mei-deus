@@ -45,8 +45,8 @@ import {
     LOW_TIDE, LOW_TIDE_VULNERABLE_PCT, TIDE_MAX,
     type ProgramShortfall,
 } from '@mechanics';
-// The Act Boss: the DEBT chip. The Beacon Crags: the Lightless Brother's NAMES chip.
-import { carriesDebt, carriesNames, debtOf } from '@mechanics';
+// The Act Boss: the DEBT chip. The Beacon Crags: the Lightless Brother's NAMES chip, the Beaconward's SIGNAL chip.
+import { carriesDebt, carriesNames, carriesSignal, debtOf, paidDiceOf, signalOf, SIGNAL_PAID_DICE } from '@mechanics';
 // The card-text projection. The detail panel's printed clauses are DERIVED in
 // mechanics from the effect data; this presenter only formats them (keyword
 // casing, separators, de-abbreviation). It never decides what is in the list.
@@ -2122,7 +2122,7 @@ export function enemyWordChips(state: CombatEncounterState, side: 'enemy' | 'pla
  */
 export function foeCounterChips(state: CombatEncounterState, side: 'enemy' | 'player'): CombatEffectChipVM[] {
     const r = state.enemyRiders;
-    if (!r) return [...causewayCounterChips(state, side), ...debtCounterChips(state, side)];
+    if (!r) return [...causewayCounterChips(state, side), ...debtCounterChips(state, side), ...signalCounterChips(state, side)];
     const chip = (id: string, label: string, intensity: number, glyph: string, color: string, gloss: string, caption?: string): CombatEffectChipVM => ({
         effectId: `enemy-counter-${id}`, intensity, duration: 0,
         glyph: { glyph, color, kind: 'control', label },
@@ -2156,7 +2156,7 @@ export function foeCounterChips(state: CombatEncounterState, side: 'enemy' | 'pl
         const left = Math.max(0, r.curfew! - (r.played ?? 0));
         out.push(chip('curfew', 'Curfew', left, '☾', GLYPH_COLORS.statdown, ENEMY_COUNTER_GLOSS.curfew, `${left} of ${r.curfew} plays left`));
     }
-    return [...out, ...causewayCounterChips(state, side), ...debtCounterChips(state, side)];
+    return [...out, ...causewayCounterChips(state, side), ...debtCounterChips(state, side), ...signalCounterChips(state, side)];
 }
 
 /**
@@ -2174,6 +2174,25 @@ function debtCounterChips(state: CombatEncounterState, side: 'enemy' | 'player')
         caption: debt === 0 ? 'nothing borrowed' : 'its moves grow with it',
     }];
 }
+
+/**
+ * The Beaconward's SIGNAL on his side, from the first turn, 0 included, with
+ * the dice you have paid this turn toward the next one. A live number, like
+ * GUARD; never on the telegraph.
+ */
+function signalCounterChips(state: CombatEncounterState, side: 'enemy' | 'player'): CombatEffectChipVM[] {
+    if (side !== 'enemy' || !carriesSignal(state.enemy)) return [];
+    const paid = paidDiceOf(state);
+    return [{
+        effectId: 'enemy-counter-signal', intensity: signalOf(state), duration: 0,
+        glyph: { glyph: '✶', color: GLYPH_COLORS.dot, kind: 'control', label: 'Signal' },
+        gloss: SIGNAL_GLOSS,
+        caption: `${Math.min(paid, SIGNAL_PAID_DICE)} of ${SIGNAL_PAID_DICE} dice paid this turn`,
+    }];
+}
+
+/** What the SIGNAL chip says when tapped (state of the fight, not a keyword). */
+const SIGNAL_GLOSS = `Fire seen on his stair. Pay ${SIGNAL_PAID_DICE} or more dice in a turn and SIGNAL rises 1 at the start of his turn. Light the Beacon hits harder for each. Have You Seen Him takes a banked die, or with none banked raises it. Fire on the Stair hits for each, then clears it.`;
 
 /** What the DEBT chip says when tapped (state of the fight, not a keyword). */
 const DEBT_GLOSS = 'What you owe the foe. Play a Pledge free and it lends: DEBT rises 1. Spend any die on a Pledge to repay: DEBT falls 1. Its moves grow with DEBT, and its DANGERs call it in.';
@@ -2365,6 +2384,7 @@ export function effectChipA11y(e: CombatEffectChipVM): string {
         : e.effectId === 'enemy-counter-curfew' ? "until the foe's next turn"
         : e.effectId === 'enemy-counter-verse' ? 'until the Amen spends it'
         : e.effectId === 'enemy-counter-names' ? 'until The Youngest Name Last clears them'
+        : e.effectId === 'enemy-counter-signal' ? 'until Fire on the Stair clears it'
         : e.effectId === 'enemy-counter-lamp' ? (e.span ?? lampSpan(e))
         : e.effectId === 'enemy-counter-bait' ? 'until your turn ends and the Bait reads it'
         : e.effectId === 'enemy-counter-toll-owed' || e.effectId === 'enemy-counter-distrained' ? 'until you pay the toll'
