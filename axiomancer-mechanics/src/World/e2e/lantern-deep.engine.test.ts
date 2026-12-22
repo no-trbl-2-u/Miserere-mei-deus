@@ -24,7 +24,7 @@ import {
 } from '../index';
 import { auditMapTraversal } from '../world.reducer';
 import { createNewGameState } from '../../Game/game.reducer';
-import { EnemiesByMap, EnemyLibrary } from '../../Enemy/enemy.library';
+import { ENEMY_REGISTRY, EnemiesByMap, EnemyLibrary } from '../../Enemy/enemy.library';
 import type { GameState } from '../../Game/types';
 
 const lanternDeep = getMapDefinition('northern-continent', 'lantern-deep');
@@ -74,7 +74,7 @@ describe('the Lantern Deep\'s events (D29)', () => {
     const kinds = Object.fromEntries(
         lanternDeep.nodes.map(n => [n.id, ownEvent(standingOn(n.id)).event.kind]),
     );
-    /** Each node's authored payload (every Lantern Deep pool has one entry). */
+    /** Each node's authored payload (the first entry: the central aqueduct's pool draws one of two). */
     const payloads = lanternDeep.nodes.flatMap(
         n => getNodeEventPool('northern-continent', 'lantern-deep', n.id)?.entries[0]?.payload ?? [],
     );
@@ -116,7 +116,8 @@ describe('the Lantern Deep\'s events (D29)', () => {
         for (const payload of fights) {
             if (payload.kind !== 'encounter') continue;
             expect(payload.enemySlug).toBeDefined();
-            expect(EnemyLibrary.map(e => e.portraitAsset)).toContain(payload.enemySlug);
+            // A live foe; a new one with no portrait yet shows the frame engine's fallback.
+            expect(EnemyLibrary.map(e => e.id)).toContain(ENEMY_REGISTRY[payload.enemySlug as keyof typeof ENEMY_REGISTRY]?.id);
             expect(payload.level).toBeGreaterThanOrEqual(3);
             expect(payload.level).toBeLessThanOrEqual(4);
         }

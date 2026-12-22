@@ -328,6 +328,11 @@ export interface EnemyMove {
  *   debt-call                one hit of `damage` per DEBT, then DEBT halves (round down).
  *   debt-every-lamp          +`damage` on the hit per DEBT; at DEBT 0 there is no hit and the foe
  *                            takes VULNERABLE `pct`% for `turns` instead.
+ *   pledge-hand-hit          +`damage` on the hit per Pledge in your hand.
+ *   pledge-call              one hit of `damage` per Pledge you played this fight (FREE or PAID).
+ *   hot-ward                 until its next turn, each DEAL its WARD soaks costs you `damage` VITAE.
+ *   foe-status-hit           +`damage` on the hit per status on the foe (each affliction, its LEECH,
+ *                            its INFERNO, BLIZZARD and STORM).
  *   no-guard-bonus           +`damage` on the hit if you gained no GUARD this turn.
  *   missing-vitae-hit        one hit of its missing VITAE divided by `per`; then it loses its own
  *                            VITAE divided by `self` (never the last of it).
@@ -336,7 +341,7 @@ export interface EnemyMove {
  *   names-snuff              +`damage` on the hit per NAME; with a status of yours on it, SCOUR `scour`.
  *   names-call               one hit of `damage` per NAME, then NAMES clear.
  *   round-bonus              +`damage` on the hit for every round past `after`.
- *   round-fee                one hit of `damage` per round so far, at most `cap`.
+ *   round-fee               one hit of `damage` per round so far, at most `cap`.
  *   bury                     the top `cards` cards of your discard are buried in the foe (its hoard).
  *   bury-mend                it MENDs `mend` per buried card; with `returns`, the buried cards then come back to your hand.
  *   seize-if-through         if a hit gets through your GUARD, SEIZED on your `die` die.
@@ -413,6 +418,11 @@ export type EnemyMoveRider =
     | { kind: 'debt-compound'; per: number }
     | { kind: 'debt-call'; damage: number }
     | { kind: 'debt-every-lamp'; damage: number; pct: number; turns: number }
+    // The Lantern Deep's Tallyman and Lampwright (`Combat/combat.enemy-riders.ts`, "The Deep").
+    | { kind: 'pledge-hand-hit'; damage: number }
+    | { kind: 'pledge-call'; damage: number }
+    | { kind: 'hot-ward'; damage: number }
+    | { kind: 'foe-status-hit'; damage: number }
     // The Beacon Crags: the Rimed Climber's rope and the Lightless Brother's NAMES.
     | { kind: 'no-guard-bonus'; damage: number }
     | { kind: 'missing-vitae-hit'; per: number; self: number }
