@@ -47,7 +47,7 @@ A SACRIFICE counts as a keyword. EXILE and DISCARD costs printed only on the PAI
 | Mark | Drawn as | Cards |
 |---|---|---|
 | Glyph | today's pill | 27 one-keyword lines |
-| Tile | a box split down the middle; the left half dark with an ivory glyph, the right half ivory with a dark glyph; the amount under each glyph | 34 two-keyword lines, plus Shared Wound, Cracking Swing and Crack the Armour, whose second or first keyword also has a duration |
+| Tile | a box split down the middle; the left half dark with an ivory glyph, the right half ivory with a dark glyph; the amount beside each glyph | 34 two-keyword lines, plus Shared Wound, Cracking Swing and Crack the Armour, whose second or first keyword also has a duration |
 | Hex, one amount | an ivory hexagon, the amount in dark ink | Brimming `4`, Spiked Shell `4`, Shared Mending `3`, Call Back a Kindness `1`, Repaid in Kind `1×` |
 | Hex, either | one hexagon, `n\|m` | Cornered `3\|6`, Brace in Rime `4\|8`, What Grace Owes `3\|6`, Sanctuary `3\|5`, Stay the Hand `2\|3`, Overflowing Cup `4\|2` |
 | Glyph with a multiplier | the keyword's glyph with a small hexagon in the PAID pill's colour | Full Tally DEAL `½`, Raise the Drift GUARD `1×`, Spite Growth THORNS `½`, Weight of Grace DEAL `1×`, Spread the Mantle GUARD `1×` |
@@ -61,7 +61,7 @@ That is 27 + 37 + 22 = 86 of the 104 lane cards. The other 18 are rule 5.
 
 - **One pure presenter decides the mark.** `state/presenters/free-face.engine.ts` exports `freeFace(card)`, returning the mark, its glyph keys and amounts, and the spans of the PAID line to put a pill behind. It reads the printed lines (`programFaceText`), after stats and upgrades, so the mark and the line can never disagree. The board, the reward offer, the shop, the cache and the opened card all draw through it. No rule or number moves in mechanics.
 - **The class comes from the lines, never from a list of card names.** A test sweeps every lane card and pins the counts and each hex card above, so a new or reworded card that falls to rule 5 is seen (footgun `iff-rule-needs-sweep`).
-- **The tile is 46 by 36 pt on the hand card,** glyph 15 pt, amount 11 pt, checked in a mock at that size on 2026-12-22: it clears a one-line card name. It straddles the same corner as the pill. The narrow faces (`NARROW_FACE_W`) keep the same tile or shrink it, whichever keeps the name readable. The large face scales it as the pill scales. [T to confirm #1]
+- **The tile is flat: 68 by 26 pt on the hand card,** each half a glyph (15 pt) with its amount (11 pt) beside it, the same height and corner as today's pill. Mocked at that size on 2026-12-22 beside a taller 46 by 36 pt one, and it clears the card name. The narrow faces (`NARROW_FACE_W`) keep it or shrink it, whichever keeps the name readable. The large face scales it as the pill scales. The blind reads used the tall form, so A6's read is the first of this one. Confirmed by T (2026-12-22): "I like the wider than the tall one."
 - **PAID pills sit only on hex and multiplier cards (22).** On a glyph or tile card the FREE mark already says everything, and a pill there would send the player to the PAID line for nothing. [T to confirm #2]
 - **An upgrade preview's ink wins.** When an upgrade changed an amount that has a pill, the pill stays and the amount takes the upgrade ink.
 - **CONVICTION on a tile is `◆`,** its mark everywhere else on the board. No new glyph is drawn. This replaces the "CONVICTION glyph T picks" of the pitch, which rested on my wrong claim that it had no mark. [T to confirm #3]
@@ -88,7 +88,7 @@ That is 27 + 37 + 22 = 86 of the 104 lane cards. The other 18 are rule 5.
 
 ## Open questions
 
-1. [T to confirm #1] The tile is taller than today's pill (36 pt against 26). Default: yes, glyph over amount as T picked. Alternative: a flat 68 by 26 pt tile with each amount beside its glyph.
+1. Confirmed by T (2026-12-22): the wide, flat tile, not the tall one.
 2. [T to confirm #2] PAID pills only on the 22 cards whose FREE mark points at the PAID line. Alternative: on every card whose two lines differ in an amount.
 3. [T to confirm #3] CONVICTION is `◆` on a tile. Alternative: T picks a new glyph.
 4. [T to confirm #4] The 18 rewrites are one sitting (326.4). Alternative: fold each family's share into its health pass (323.4 to 323.7), so no FREE line is voted twice; it means waiting for those four sessions.
