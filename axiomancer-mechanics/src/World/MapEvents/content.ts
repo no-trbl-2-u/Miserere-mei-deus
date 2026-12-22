@@ -800,7 +800,8 @@ export const BW_NODE_SCENES: ReadonlyArray<NodeSceneEntry> = [
 
 /**
  * One pinned Act 1 fight. Float-Eye takes the normal fights, the Green Jelly
- * one mid-region node, the Death Beholder every region's door fight. A node with
+ * one mid-region node, each region's lord its door fight (the Collier in the Wood, the
+ * Death Beholder elsewhere until its own lord lands). A node with
  * no line of its own falls back to the foe's own description.
  */
 /**
@@ -876,7 +877,7 @@ export const CW_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
     },
     // The door fight, alone in its column: the exit's only way in. Its lord is named here.
     'cw-17': {
-        slug: 'death-beholder', level: CW_DOOR_LEVEL, isBoss: true,
+        slug: 'collier', level: CW_DOOR_LEVEL, isBoss: true,
         description: 'Under the wayside cross the oldest kiln is banked over the piece Absalom Tarr, the Collier, buried there. Each night he covered it so as not to see, and each night he uncovered it to look. Now only the looking is left.',
     },
     'cw-19': {

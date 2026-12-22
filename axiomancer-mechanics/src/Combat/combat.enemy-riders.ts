@@ -152,6 +152,10 @@ export function scaleRider(rider: EnemyMoveRider, scale: (n: number) => number):
         case 'bury':
         case 'seize-if-through':
             return rider;
+        // The Collier.
+        case 'ward-held-bonus':
+        case 'unguarded-hit':
+            return { ...rider, damage: scale(rider.damage) };
     }
 }
 
@@ -357,6 +361,13 @@ export function planRiderTurn(state: CombatEncounterState, action: CombatThreatA
             case 'round-fee':
             case 'bury-mend':
                 effects = planWoodMove(state, effects, rider);
+                break;
+            case 'ward-held-bonus':
+                // Read before the foe's turn start fades its WARD: any left held through your turn.
+                if (wordsOf(state).ward > 0) effects = bumpFirstHit(effects, rider.damage).effects;
+                break;
+            case 'unguarded-hit':
+                if ((state.guard ?? 0) <= 0) effects = withHits(effects, [rider.damage]);
                 break;
             default:
                 break;

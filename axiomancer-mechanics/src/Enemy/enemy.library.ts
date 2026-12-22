@@ -12,7 +12,9 @@
  *   - The Saint Beneath (boss) — the sea keep.
  *   - Float-Eye (normal) and the Green Jelly (normal, staged as an elite) —
  *     the Charcoal Wood, the Beacon Crags and the Lantern Deep; HP phases.
- *   - The Death Beholder (boss) — each later map's door fight, its lord.
+ *   - The Death Beholder (boss) — the Beacon Crags' and the Lantern Deep's door
+ *     fights, until their own lords land.
+ *   - The Collier (boss) — the Charcoal Wood's door fight (`cw-17`), its lord.
  *   - The Charcoal Wood's own foes: the Night-Seller (normal, `cw-16` and
  *     `cw-19`) and the Root-Wife (elite, drawn per run against the Green Jelly
  *     at `cw-12`).
@@ -2258,6 +2260,100 @@ export const RootWife = createEnemy({
     },
 });
 
+// ─── Absalom Tarr, the Collier: the Charcoal Wood's lord ──────────────────────
+//
+// The Wood's door fight (`cw-17`), a boss with four HP phases authored at
+// level 2. He banks the kiln over his piece, and he looks: hit him when he
+// looks, and break his WARD so his Rake stays small. His words are drafts for T.
+
+const BANK_THE_KILN: EnemyMove = {
+    name: 'Bank the Kiln', kind: 'defend',
+    text: 'WARD 14. UNBROKEN: BARNACLE 1.',
+    ward: 14, unbroken: { barnacle: 1 },
+};
+const RAKE: EnemyMove = {
+    name: 'Rake', kind: 'attack',
+    text: '7 damage, +4 if his WARD held through your last turn.',
+    damage: 7, rider: { kind: 'ward-held-bonus', damage: 4 },
+};
+const LOOK: EnemyMove = {
+    name: 'Look', kind: 'status',
+    text: 'He is VULNERABLE 50% for 1 turn. SEIZED: your mind die sits out your next roll.',
+    undertow: 'mind', rider: { kind: 'self-vulnerable', pct: 50, turns: 1 },
+};
+const SMOTHER: EnemyMove = {
+    name: 'Smother', kind: 'danger',
+    text: 'TANGLE 2, and INFERNO 3 on both sides.',
+    tangle: 2, rider: { kind: 'inferno-both', amount: 3 },
+};
+const HER_SHOES_ON_THE_STEP: EnemyMove = {
+    name: 'Her Shoes on the Step', kind: 'danger',
+    text: '3 damage for each card in your discard.',
+    damage: 3, rider: { kind: 'hits-per-discard', per: 1, min: 0 },
+};
+const ONLY_THE_LOOKING: EnemyMove = {
+    name: 'Only the Looking', kind: 'danger',
+    text: '16 damage. With no GUARD up, 24.',
+    damage: 16, rider: { kind: 'unguarded-hit', damage: 24 },
+};
+
+/** The Charcoal Wood's lord, at the Wayside Cross (`cw-17`): he banks the kiln, then looks. */
+export const Collier = createEnemy({
+    id: 'enemy-collier',
+    name: 'The Collier',
+    description:
+        'He banked the oldest kiln over his piece so as not to see what it showed him, and ' +
+        'uncovered it every night to look.',
+    level: 8,
+    baseStats: enemyStatBudget(8, { heart: 1, body: 3, mind: 2 }),
+    mapName: 'charcoal-wood',
+    difficulty: 'boss',
+    logic: 'boss',
+    vitae: 320,
+    phases: [
+        { moves: [BANK_THE_KILN, RAKE, LOOK] },
+        {
+            entry: { name: 'THE KILN IS BANKED', text: 'He heaps the sod over the kiln mouth, and the smoke comes out low along the ground to meet you.' },
+            danger: SMOTHER,
+            moves: [BANK_THE_KILN, RAKE, LOOK],
+        },
+        {
+            entry: { name: 'HE UNCOVERS IT', text: 'He rakes the sod back from the kiln, and a light comes up out of the ash that leaves nothing in shadow.' },
+            danger: HER_SHOES_ON_THE_STEP,
+            moves: [LOOK, RAKE, RAKE],
+        },
+        {
+            entry: { name: 'ONLY THE LOOKING', text: 'He does not bank it again. He only looks.' },
+            danger: ONLY_THE_LOOKING,
+            moves: [RAKE, LOOK],
+        },
+    ],
+    journalEntry: {
+        id: 'journal-collier',
+        title: 'The Collier',
+        body:
+            'Absalom Tarr was the first of the burners to sell fire by the night, and the richest. ' +
+            'The winter his daughter took ill he had a full clamp burning and a buyer at the ring for ' +
+            'every load of it, and he sold it all. She is in the rock chapel. Her shoes are on the ' +
+            'step. When the piece came to him it showed him what his wood grew from, and her among it, ' +
+            'and he could not bear it. He buried it in the oldest kiln under the wayside cross and ' +
+            'banked the kiln over it so as not to see. Every night he uncovered it to look. He looked ' +
+            'until nothing was left of him but the looking.',
+    },
+    addedIn: WOOD_ADDED,
+    tags: ['early-game', 'boss', 'enemy'],
+    finalBlowLines: {
+        brutal: 'He goes down across the kiln mouth and the ash comes up round him. You reach past him into the heat and take out the piece he could not stop looking at.',
+        quiet: 'He sits down by the kiln with his rake across his knees, as the burners sit by their clamps till morning. The looking goes out of him last.',
+        ironic: 'So small a blow. He banked a kiln every night for years so as not to see, and he never once stopped seeing.',
+    },
+    causeLines: {
+        brutal: 'He rakes you down into the ash of the oldest kiln and banks it over you as he banked it over the piece. Then he sits down to look.',
+        broken: 'Night after night he banks the kiln and uncovers it, and you wear down between the two. At the last you lie in the ash where the heat is, and he does not look at you.',
+        quiet: 'One small blow and you sit down by the kiln for the warmth. It is not free. Nothing in this wood is. He goes on looking past you at the ash.',
+    },
+});
+
 // ─── Test fixture (NOT part of the roster) ───────────────────────────────────
 
 /**
@@ -2292,7 +2388,7 @@ export const EnemyLibrary = [
     Wreckmaster,
     SaintBeneath,
     // The Charcoal Wood's own foes.
-    NightSeller, RootWife,
+    NightSeller, RootWife, Collier,
 ] as const;
 
 /**
@@ -2364,6 +2460,7 @@ export const ENEMY_REGISTRY = {
     // The Charcoal Wood's own foes.
     'night-seller':    NightSeller,
     'root-wife':       RootWife,
+    'collier':         Collier,
 } as const;
 
 export type EnemySlug = keyof typeof ENEMY_REGISTRY;
