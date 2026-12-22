@@ -32,6 +32,26 @@ export function skillOptBodyOf(text) {
   return m && m[1].trim() ? m[1].trim() : SKILLOPT_STUB
 }
 
+/** The no-model stand-in of a dry run. */
+export const fakeRun = (prompt) => (/^Which line would the editor keep/m.test(prompt) || /Answer with a single letter/.test(prompt) ? 'A' : /^Propose at most|Reply with only edit lines/m.test(prompt) ? 'ADD: Name the place, not the feeling.' : 'The tide takes the lamp and keeps it.')
+
+/** What runRound reads from the repo: the skill, the split pairs and how to describe a slot. */
+export function roundContext(root = ROOT) {
+  const data = loadAll(root)
+  const rec = new Map(data.records.map((r) => [`${r.ballot}|${r.slot}`, r]))
+  const briefs = new Map()
+  for (const pg of loadBallotPages(root).values()) for (const s of pg.slots) briefs.set(`${pg.id}|${s.slot}`, [s.foe ?? s.name, s.role].filter(Boolean).join(': '))
+  const key = (p) => `${p.ballot}|${p.slot}`
+  return {
+    skillText: readFileSync(join(root, '.claude/skills/narrate/SKILL.md'), 'utf8'),
+    trainPairs: data.pairs.filter((p) => p.side === 'train'),
+    heldPairs: data.pairs.filter((p) => p.side === 'heldout'),
+    surfaceOf: (p) => rec.get(key(p))?.surface ?? '',
+    stopOf: (p) => rec.get(key(p))?.stop ?? null,
+    briefOf: (p) => briefs.get(key(p)) ?? '',
+  }
+}
+
 const pct = (x) => `${(100 * x).toFixed(1)}%`
 const secs = (ms) => `${(ms / 1000).toFixed(1)} s`
 
@@ -82,29 +102,10 @@ function main() {
   const cap = ci >= 0 ? Number(argv[ci + 1]) : DEFAULT_CAP
   if (!Number.isInteger(cap) || cap < 1) throw new Error('--cap needs a positive integer')
 
-  const data = loadAll(ROOT)
-  const pages = loadBallotPages(ROOT)
-  const rec = new Map(data.records.map((r) => [`${r.ballot}|${r.slot}`, r]))
-  const briefs = new Map()
-  for (const pg of pages.values()) for (const s of pg.slots) briefs.set(`${pg.id}|${s.slot}`, [s.foe ?? s.name, s.role].filter(Boolean).join(': '))
-  const key = (p) => `${p.ballot}|${p.slot}`
-  const skillText = readFileSync(join(ROOT, '.claude/skills/narrate/SKILL.md'), 'utf8')
   const judgeText = existsSync(join(ROOT, JUDGE_REPORT)) ? readFileSync(join(ROOT, JUDGE_REPORT), 'utf8') : ''
   const verdict = judgeVerdict(judgeText)
-
-  const fake = (prompt) => (/^Which line would the editor keep/m.test(prompt) || /Answer with a single letter/.test(prompt) ? 'A' : /^Propose at most|Reply with only edit lines/m.test(prompt) ? 'ADD: Name the place, not the feeling.' : 'The tide takes the lamp and keeps it.')
-  const model = makeModel({ cap, run: dry ? fake : undefined })
-  const res = runRound({
-    skillText,
-    model,
-    measurable: verdict === 'measurable',
-    trainPairs: data.pairs.filter((p) => p.side === 'train'),
-    heldPairs: data.pairs.filter((p) => p.side === 'heldout'),
-    surfaceOf: (p) => rec.get(key(p))?.surface ?? '',
-    stopOf: (p) => rec.get(key(p))?.stop ?? null,
-    briefOf: (p) => briefs.get(key(p)) ?? '',
-    log: (l) => console.error(l),
-  })
+  const model = makeModel({ cap, run: dry ? fakeRun : undefined })
+  const res = runRound({ ...roundContext(ROOT), model, measurable: verdict === 'measurable', log: (l) => console.error(l) })
   const sha = execFileSync('git', ['rev-parse', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).trim()
   const date = new Date().toISOString().slice(0, 10)
   const path = join(ROOT, REPORT)
