@@ -87,6 +87,13 @@
 
 ## Pending
 
+### [ ] [tests] `act1-progression.test.ts:73`: File is `could-not-fail` (passes on the merge base); the ledger-lookup edit does not assert that… (PR #2129 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2129 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2129#issuecomment-7943877391). `axiomancer-mechanics/src/Game/act1-progression.test.ts:73`: [tests] File is `could-not-fail` (passes on the merge base); the ledger-lookup edit does not assert that bc-15 resolves to beaconward. Not the test A6 names.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `lantern-deep.layout.ts:82`: The ld-8 blurb still says a Breakwater man "hangs in the jelly", but the node now draws the Green… (PR #2130 review, 2026-12-22)
 - category: process
 - impact: 5
