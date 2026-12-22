@@ -76,6 +76,8 @@ export {
 export { debtOf, carriesDebt, pledgesInHand } from './combat.enemy-riders';
 // The Beacon Crags: the Lightless Brother's NAMES, the Rimed Climber's GUARD read.
 export { namesOf, carriesNames, guardGainedThisTurn, foeCarriesStatus } from './combat.enemy-riders';
+// The Charcoal Wood: the Root-Wife's buried cards.
+export { buriedCards, carriesBury } from './combat.enemy-riders';
 // Card programs: the Global / Curse / SACRIFICE ledger and its reads.
 export {
     isProgramCard, isCurseCard, GLOBAL_FREE_TURNS, DISCARD_SHORTFALL_REASON,
