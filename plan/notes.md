@@ -184,3 +184,8 @@ Defaults taken (no question asked; a builder subagent built it, the lead gated i
 - `UPGRADE_FIGURE_STANDIN` renamed `UPGRADE_FIGURE` across nine files.
 - Seven cutscene scenes carry `replace` (2026-12-21), not the five the spec names; the report follows the records.
 - Left for a later pass: the `BW_NODE_SCENES` comment in `axiomancer-mechanics/src/World/MapEvents/content.ts` still says "until T supplies art"; `chapter1-missing-content.md` section 3 still says the locket icon is T's pick.
+
+- Defaults taken (no question asked): normals at 10 and 11 (Wood), 12 (Crags), 13 and 14 (Deep); elites at 11, 13 and 14; the Collier at 19, the Beaconward at 20. The lords keep the spec's single values although a full clear now arrives higher.
+- The Creditor is pinned at 67: the lowest level with the smallest total shortfall from the band, at the measured report's foe VITAE and the even spread.
+- The measured report was rerun in the branch so the retune files no drift rows on main.
+- The starting deck cannot beat the Act Boss, so the door-winnability test plays him with the half-upgraded Blood Price deck instead.

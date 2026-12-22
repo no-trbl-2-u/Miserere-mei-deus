@@ -67,6 +67,15 @@
 
 ## Pending
 
+### [HIGH] combat / Act Boss — no Creditor level gives the boss check, so he is pinned at the nearest, L67
+- pass: 321.10 (measured at 6c4bba5b2)
+- viewport: n/a (measured, not observed)
+- category: balance
+- observation: the band (Blood Price half-upgraded above 50%, plain at or below 25%, even spread) is met by no level from 22 to 90. The nearest is L67 (half 54%, plain 29%), against a player at L30. The grey deck wins 0% there, the Elementalist 86%. A full clear now arrives at L21, L27 and L30 at the three lord doors (the raised foes pay more XP), so the Collier (L19) and Beaconward (L20) sit below the player.
+- evidence: docs/reports/chapter2-4-enemies.md, "The Act Boss's level" and "The lords against the player's level"
+- suggested fix: T's call. Retune the band, the Creditor's VITAE or numbers, the XP curve or the lord bands; none of these is a level move within the spec.
+- source: chunk 321.10
+
 ### [LOW] /satchel — the worn relic's grant line is cut off with an ellipsis ("GRANTS THE OPEN HA...")
 - pass: 132 (commit d62a1b046)
 - viewport: mobile
