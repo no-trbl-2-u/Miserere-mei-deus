@@ -43,6 +43,8 @@ const RECAST_IDS = [
     'enemy-quay-crab', 'enemy-coralback', 'enemy-saltwick-swarm', 'enemy-bilge-stalker',
     'enemy-wreckmaster', 'enemy-saint-beneath',
 ];
+/** The Beacon Crags' own foes, in library order. */
+const CRAGS_IDS = ['enemy-rimed-climber', 'enemy-lightless-brother'];
 /** The Charcoal Wood's own foes, in library order. */
 const WOOD_IDS = ['enemy-night-seller', 'enemy-root-wife', 'enemy-collier'];
 
@@ -53,8 +55,8 @@ describe('the R2 roster', () => {
                 'bilge-stalker',
                 'brine-widow', 'cave-choir', 'collier', 'coralback', 'crane-hook', 'curfew-ringer', 'death-beholder',
                 'float-eye', 'gallows-crow',
-                'green-jelly', 'lamplighter', 'lamprey-knot', 'net-mender', 'night-seller', 'quay-crab',
-                'root-wife', 'saint-beneath', 'saltwick-swarm',
+                'green-jelly', 'lamplighter', 'lamprey-knot', 'lightless-brother', 'net-mender', 'night-seller',
+                'quay-crab', 'rimed-climber', 'root-wife', 'saint-beneath', 'saltwick-swarm',
                 'sandbag', 'smokehouse-gutter', 'tide-gate',
                 'tithe-collector', 'toll-keeper', 'wreck-picker', 'wrecker', 'wreckmaster',
             ]);
@@ -65,6 +67,7 @@ describe('the R2 roster', () => {
             'enemy-toll-keeper', 'enemy-tide-gate',
             'enemy-death-beholder',
             ...RECAST_IDS,
+            ...CRAGS_IDS,
             ...WOOD_IDS,
         ]);
         expect([...LIVE_ENEMY_IDS].sort())
@@ -74,6 +77,7 @@ describe('the R2 roster', () => {
                 ENEMY_REGISTRY.sandbag.id,
                 'enemy-toll-keeper', 'enemy-tide-gate',
                 ...RECAST_IDS,
+                ...CRAGS_IDS,
                 ...WOOD_IDS,
             ].sort());
     });
