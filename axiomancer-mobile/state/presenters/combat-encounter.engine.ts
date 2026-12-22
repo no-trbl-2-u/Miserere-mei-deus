@@ -45,10 +45,8 @@ import {
     LOW_TIDE, LOW_TIDE_VULNERABLE_PCT, TIDE_MAX,
     type ProgramShortfall,
 } from '@mechanics';
-// The Act Boss: the DEBT chip.
-import { carriesDebt, debtOf } from '@mechanics';
-// The Beacon Crags: the Lightless Brother's NAMES chip.
-import { carriesNames } from '@mechanics';
+// The Act Boss: the DEBT chip. The Beacon Crags: the Lightless Brother's NAMES chip.
+import { carriesDebt, carriesNames, debtOf } from '@mechanics';
 // The card-text projection. The detail panel's printed clauses are DERIVED in
 // mechanics from the effect data; this presenter only formats them (keyword
 // casing, separators, de-abbreviation). It never decides what is in the list.
