@@ -348,6 +348,8 @@ export interface EnemyRidersState {
     debt?: number;
     /** Counter for the uids of the Pledges put in your hand. */
     pledgeUid?: number;
+    /** The GUARD a held GUARD carried past the foe's last turn: GUARD above it was gained this turn. */
+    guardMark?: number;
 }
 
 /** A status a `copy-last-status` rider can throw back at you. */

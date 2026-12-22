@@ -331,3 +331,21 @@ describe('the FREE shortfall belongs to the SACRIFICE floor alone', () => {
         expect(shut.paidDiscard).toBeNull();
     });
 });
+
+describe('the Lightless Brother\'s NAMES stand on his side as a counter', () => {
+    it('shows the names read, on the VERSE state, as Names and never as Verse', () => {
+        const s = asFoe(fightAt('bw-l1'), 'lightless-brother');
+        expect(buildCombatViewModel(s).enemy.effects.some((e) => e.effectId === 'enemy-counter-names')).toBe(false);
+        const vm = buildCombatViewModel({ ...s, enemyRiders: { verse: 3 } });
+        const chip = vm.enemy.effects.find((e) => e.effectId === 'enemy-counter-names')!;
+        expect(chip).toMatchObject({ intensity: 3, glyph: { label: 'Names', color: GLYPH_COLORS.dot } });
+        expect(chip.caption).toBe('3 names read over the font');
+        expect(chip.gloss).toMatch(/The Youngest Name Last hits for each, then clears them/);
+        expect(effectChipA11y(chip)).toContain('until The Youngest Name Last clears them');
+        expect(vm.enemy.effects.some((e) => e.effectId === 'enemy-counter-verse')).toBe(false);
+        expect(vm.player.effects.some((e) => e.effectId.startsWith('enemy-counter-'))).toBe(false);
+        const one = buildCombatViewModel({ ...s, enemyRiders: { verse: 1 } }).enemy.effects
+            .find((e) => e.effectId === 'enemy-counter-names')!;
+        expect(one.caption).toBe('1 name read over the font');
+    });
+});

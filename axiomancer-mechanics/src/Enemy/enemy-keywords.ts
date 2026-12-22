@@ -23,9 +23,9 @@ export type EnemyKeyword = (typeof ENEMY_KEYWORDS)[number];
 /** The keywords one move carries, in `ENEMY_KEYWORDS` order. */
 export function moveKeywords(move: EnemyMove): EnemyKeyword[] {
     const has: Record<EnemyKeyword, boolean> = {
-        ward: (move.ward ?? 0) > 0,
+        ward: (move.ward ?? 0) > 0 || move.rider?.kind === 'names-ward',
         mend: (move.enemyHeal ?? 0) > 0 || move.rider?.kind === 'bury-mend',
-        scour: (move.enemyCleanse ?? 0) > 0,
+        scour: (move.enemyCleanse ?? 0) > 0 || (move.rider?.kind === 'names-snuff' && move.rider.scour > 0),
         brine: (move.brine ?? 0) > 0,
         vulnerable: (move.vulnerable?.pct ?? 0) > 0 && (move.vulnerable?.turns ?? 0) > 0,
         leech: (move.leech ?? 0) > 0,
