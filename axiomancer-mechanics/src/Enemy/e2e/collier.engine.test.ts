@@ -4,8 +4,8 @@
  * entry and DANGER; Bank the Kiln, Rake (bigger when his WARD held through
  * your turn) and Look (he opens himself, and your mind die sits out).
  *
- * The Collier fights at the Wood's door level, 2, which is the boss tier's
- * authored level, so every number is the table's own. Fixed RNG; no disk /
+ * His moves are played at the boss tier's authored level, 2, so every number
+ * is the table's own; the node tests read the level the Wood's door pins. Fixed RNG; no disk /
  * network / TTY.
  */
 
@@ -52,8 +52,10 @@ function makePlayer(): Character {
     return p;
 }
 
-const DOOR_LEVEL = 2;
-const AT_DOOR: Enemy = { ...scaleEnemyToLevel(Collier, DOOR_LEVEL), effects: [] };
+const AUTHORED = 2;
+/** The level the Wayside Cross pins. */
+const DOOR_LEVEL = CW_ENCOUNTER_FOES['cw-17']!.level;
+const AT_DOOR: Enemy = { ...scaleEnemyToLevel(Collier, AUTHORED), effects: [] };
 
 /** Opens the fight with the Collier about to play `move` (in `phase`, 0 = the opening loop). */
 function at(move: string, phase = 0): CombatEncounterState {
@@ -79,7 +81,7 @@ describe('A4 — the Collier plays exactly his table', () => {
         expect(Collier.description).toBe(
             'He banked the oldest kiln over his piece so as not to see what it showed him, and uncovered it every night to look.',
         );
-        expect(DOOR_LEVEL).toBe(PHASES_AUTHORED_LEVEL.boss);
+        expect(AUTHORED).toBe(PHASES_AUTHORED_LEVEL.boss);
         const phases = Collier.phases!;
         expect(phases.map(p => p.moves.map(m => `${m.kind} ${m.name}`))).toEqual([
             ['defend Bank the Kiln', 'attack Rake', 'status Look'],

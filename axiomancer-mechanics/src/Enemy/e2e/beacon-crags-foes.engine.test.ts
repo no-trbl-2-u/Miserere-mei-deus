@@ -172,10 +172,10 @@ describe('the Rimed Climber\'s riders (at the arch bridge\'s level)', () => {
         expect(res.next.enemyWords?.unbroken).toMatchObject({ shock: 1 });
     });
 
-    it('Whiteout: BRINE 2', () => {
+    it('Whiteout: BRINE 2, scaled to the level', () => {
         const res = foeTurn(at(climber, 'Whiteout'));
         expect(res.lost).toBe(0);
-        expect(res.next.enemyWords?.brine).toBe(2);
+        expect(res.next.enemyWords?.brine).toBe(nc(2));
     });
 
     it('Fall Together: a quarter of the VITAE it is missing, then it loses a tenth of its own', () => {
