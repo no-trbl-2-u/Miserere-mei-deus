@@ -13,8 +13,10 @@ import {
     CHARACTER_ROSTER,
     DEFENDER_POLICY,
     WANDERER_POLICY,
+    buildCombatDeck,
     characterDeck,
     getRunPolicy,
+    nextUpgradeId,
     type RunPolicy,
 } from '@mechanics';
 
@@ -208,7 +210,7 @@ describe('the headless run driver', () => {
             store.setState({ player: { ...store.getState().player, currency: PURSE } } as never);
 
         /** Play one run with a full purse, logging each anvil ask and answer and the final player. */
-        function withAnvilLog(base: RunPolicy, seed: number, answer?: RunPolicy['visitAnvil']) {
+        function withAnvilLog(base: RunPolicy, seed: number, answer?: RunPolicy['visitAnvil'], onStep?: PlayRunOptions['onStep']) {
             const asks: { ctx: Parameters<RunPolicy['visitAnvil']>[0]; decision: ReturnType<RunPolicy['visitAnvil']> }[] = [];
             const policy: RunPolicy = {
                 ...base,
@@ -218,26 +220,39 @@ describe('the headless run driver', () => {
                     return decision;
                 },
             };
-            const result = playRun({ policy, seed, onStart: rich });
+            const result = playRun({ policy, seed, onStart: rich, onStep });
             return { asks, result };
         }
 
         it.each([['a lane bot', DEFENDER_POLICY], ['a persona', CAUTIOUS_POLICY]] as const)(
             '%s with shillings spends them at an anvil and owns the result', (_name, base) => {
-                const { asks } = withAnvilLog(base, 4);
+                // The deck as it stands on the first step after the first paying visit.
+                let asked = false;
+                let deckAfter: string[] | null = null;
+                const { asks, result } = withAnvilLog(
+                    base,
+                    4,
+                    (ctx) => {
+                        const decision = base.visitAnvil(ctx);
+                        asked ||= decision.budget > 0;
+                        return decision;
+                    },
+                    (store) => {
+                        if (asked) deckAfter ??= buildCombatDeck(store.getState().player);
+                    },
+                );
                 const spending = asks.find((a) => a.decision.budget > 0);
                 expect(spending).toBeDefined();
                 expect(spending!.ctx.prices).toEqual({
                     hone: ANVIL_VERB_PRICING.hone, temper: ANVIL_VERB_PRICING.temper, upgrade: ANVIL_VERB_PRICING.upgrade,
                 });
-                // The shillings went into the anvil: the same run with the anvil shut ends richer.
-                const probe = playRun({
-                    policy: { ...base, visitAnvil: (ctx) => ({ ...base.visitAnvil(ctx), budget: 0 }) },
-                    seed: 4,
-                    onStart: rich,
-                });
-                const spent = withAnvilLog(base, 4).result;
-                expect(spent.currency).toBeLessThan(probe.currency);
+                // The shillings went into the anvil, by the run's own ledger. Never compare this run's end
+                // purse with an anvil-shut run's: the two take different paths after the first visit.
+                expect(result.money.spent.anvil).toBeGreaterThanOrEqual(ANVIL_VERB_PRICING.upgrade);
+                // And the card it asked to upgrade came out upgraded.
+                const upgraded = nextUpgradeId(spending!.decision.upgradeCardId!)!;
+                const copies = (deck: readonly string[]) => deck.filter((id) => id === upgraded).length;
+                expect(copies(deckAfter!)).toBe(copies(spending!.ctx.deck) + 1);
             });
 
         it('keeps back the bed\'s price when under half VITAE', () => {
