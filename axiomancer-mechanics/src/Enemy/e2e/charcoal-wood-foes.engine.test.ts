@@ -89,7 +89,8 @@ function foeTurn(s: CombatEncounterState, roll: () => number = rng) {
 }
 
 const pile = (n: number) => Array.from({ length: n }, () => CARD);
-const LEVEL = CW_ENCOUNTER_FOES['cw-16']!.level;
+/** Pinned literal: the scaled numbers below must not follow whatever level the source table holds. */
+const LEVEL = 11;
 const n3 = (n: number) => scaleMoveNumber(n, LEVEL, PHASES_AUTHORED_LEVEL.normal);
 const e3 = (n: number) => scaleMoveNumber(n, LEVEL, PHASES_AUTHORED_LEVEL.elite);
 
