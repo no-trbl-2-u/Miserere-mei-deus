@@ -127,6 +127,14 @@ test('fileDrifts: no Pending heading is an error only when there is a row to add
   assert.equal(fileDrifts('# Audit\n', [], '2026-10-13').text, '# Audit\n')
 })
 
+test('historyLine and latest.md: the Act Boss is kept and marked on its row', () => {
+  const report = { runs: 300, seed: 1, cells: [cell({ fight: 'ld-16/creditor', actBoss: true })], decks: {} }
+  const h = historyLine(report, { date: '2026-12-22', commit: 'ddddddd' })
+  assert.equal(h.cells[0].actBoss, true)
+  assert.match(renderLatest(line(h.cells)), /\| ld-16\/creditor \(door, Act Boss\) \|/)
+  assert.equal('actBoss' in historyLine({ ...report, cells: [cell()] }, { date: 'd', commit: 'c' }).cells[0], false)
+})
+
 test('historyLine: stamps the report and slims each cell', () => {
   const report = { runs: 300, seed: 1, cells: [{ ...cell(), map: 'breakwater', nodeId: 'bw-17', enemySlug: 'death-beholder', runs: 300, seed: 1 }], decks: {} }
   const h = historyLine(report, { date: '2026-10-13', commit: 'bbbbbbb' })

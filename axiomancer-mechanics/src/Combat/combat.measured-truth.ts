@@ -89,6 +89,8 @@ export interface MeasuredTruthCell {
     nodeId: string;
     enemySlug: EnemySlug;
     isBoss: boolean;
+    /** Set when the foe is the Act Boss. */
+    actBoss?: true;
     playerLevel: number;
     enemyLevel: number;
     spread: StatSpread;
@@ -257,6 +259,38 @@ function fightEnemyLevel(fight: Act1Fight, playerLevel: number): number {
     return fight.level ?? Math.max(ENEMY_REGISTRY[fight.enemySlug].level, playerLevel);
 }
 
+/** A measured plain deck: its id, its cards (copies kept) and what the fighter wears with it. */
+export interface MeasuredDeckList {
+    id: string;
+    cards: string[];
+    worn: MeasuredWorn;
+}
+
+/**
+ * The plain (unsampled) decks a run measures: the lanes, then the
+ * half-upgraded lanes, then the bare-handed controls.
+ *
+ * @param options - the lanes and the loadout; the defaults are the report's.
+ * @returns The decks in report order.
+ * @throws When a lane id names no registered lane.
+ * @example measuredDecks().map(d => d.id) // ['grey', 'blood-price', 'elementalist', 'blood-price+half', 'grey+bare']
+ */
+export function measuredDecks(options: MeasuredTruthOptions = {}): MeasuredDeckList[] {
+    const worn: MeasuredWorn = options.worn ?? 'grey-pair';
+    const testDeck = (id: string): readonly string[] => {
+        const lane = getCardLane(id);
+        if (!lane) throw new Error(`measuredTruthCells: no card lane '${id}'`);
+        return lane.testDeck;
+    };
+    return [
+        ...(options.deckLanes ?? MEASURED_DECK_LANES).map(id => ({ id, cards: [...testDeck(id)], worn })),
+        ...(options.halfUpgradedLanes ?? MEASURED_HALF_UPGRADED_LANES).map(id => (
+            { id: `${id}${HALF_UPGRADED_DECK_SUFFIX}`, cards: halfUpgradedDeck(testDeck(id)), worn })),
+        ...(options.bareLanes ?? MEASURED_BARE_LANES).map(id => (
+            { id: `${id}${BARE_DECK_SUFFIX}`, cards: [...testDeck(id)], worn: 'none' as const })),
+    ];
+}
+
 /**
  * Measures every cell.
  *
@@ -269,23 +303,8 @@ export function measuredTruthCells(options: MeasuredTruthOptions = {}): Measured
     const runs = options.runs ?? 300;
     const seed = options.seed ?? 1;
     const fights = options.fights ?? act1FightLedger();
-    const laneIds = options.deckLanes ?? MEASURED_DECK_LANES;
     const worn: MeasuredWorn = options.worn ?? 'grey-pair';
-    const decks: { id: string; cards: string[]; worn: MeasuredWorn }[] = laneIds.map(id => {
-        const lane = getCardLane(id);
-        if (!lane) throw new Error(`measuredTruthCells: no card lane '${id}'`);
-        return { id, cards: [...lane.testDeck], worn };
-    });
-    for (const id of options.halfUpgradedLanes ?? MEASURED_HALF_UPGRADED_LANES) {
-        const lane = getCardLane(id);
-        if (!lane) throw new Error(`measuredTruthCells: no card lane '${id}'`);
-        decks.push({ id: `${id}${HALF_UPGRADED_DECK_SUFFIX}`, cards: halfUpgradedDeck(lane.testDeck), worn });
-    }
-    for (const id of options.bareLanes ?? MEASURED_BARE_LANES) {
-        const lane = getCardLane(id);
-        if (!lane) throw new Error(`measuredTruthCells: no card lane '${id}'`);
-        decks.push({ id: `${id}${BARE_DECK_SUFFIX}`, cards: [...lane.testDeck], worn: 'none' });
-    }
+    const decks = measuredDecks(options);
     const sampleDraws = options.sampleDraws ?? DEFAULT_SAMPLE_DRAWS;
     const families = (options.sampledFamilies ?? MEASURED_SAMPLED_FAMILIES).map(family => ({
         family, ...sampledFamilyDraws(family, seed, sampleDraws),
@@ -318,7 +337,8 @@ export function measuredTruthCells(options: MeasuredTruthOptions = {}): Measured
         };
         const at = (spread: StatSpread, deck: string) => ({
             fight: key, map: fight.map, nodeId: fight.nodeId, enemySlug: fight.enemySlug,
-            isBoss: fight.isBoss, playerLevel, enemyLevel, spread, deck,
+            isBoss: fight.isBoss, ...(enemy.actBoss ? { actBoss: enemy.actBoss } : {}),
+            playerLevel, enemyLevel, spread, deck,
         });
         for (const spread of MEASURED_SPREADS) {
             for (const deck of decks) {

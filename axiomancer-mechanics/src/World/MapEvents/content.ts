@@ -795,8 +795,9 @@ export const BW_NODE_SCENES: ReadonlyArray<NodeSceneEntry> = [
 // Kind spread over 20 nodes: 7 encounter, 3 rest, 3 loot-cache,
 // 3 empty waypoints, 1 hazard, 1 village (the Anvil, cw-18), 1 start node
 // (an empty waypoint with an arrival scene in its slot), 1 travel. The northern forest's roster is level 9 and up, so
-// every fight here is pinned to a low absolute level,
-// ramping ring by ring from 2 to 3.
+// every fight here is pinned to an absolute level:
+// normals at 10 early and 11 late, the elite at 11, the Collier at 19
+// (`docs/reports/chapter2-4-enemies.md`).
 
 /**
  * One pinned Act 1 fight. Float-Eye takes the normal fights, the Green Jelly
@@ -815,9 +816,9 @@ export interface ActOneFoe {
     difficulty?: EnemyDifficulty;
 }
 
-const CW_FIGHT_LEVEL_EARLY = 2;
-const CW_FIGHT_LEVEL_LATE = 3;
-const CW_DOOR_LEVEL = 2;
+const CW_FIGHT_LEVEL_EARLY = 10;
+const CW_FIGHT_LEVEL_LATE = 11;
+const CW_DOOR_LEVEL = 19;
 
 /**
  * Arrival over the river bridge from the Breakwater, told in panels. Like the
@@ -1001,13 +1002,12 @@ const CHARCOAL_WOOD_POOLS: ReadonlyArray<{ nodeId: string; pool: MapEventPool }>
 // Kind spread over 17 nodes: 6 encounter, 3 rest, 2 loot-cache, 1 empty waypoint,
 // 2 hazard, 1 village (the Anvil, bc-12), 1 start node (an empty waypoint with
 // an arrival scene in its slot), 1 travel.
-// The caverns' roster is level 13 and up, so every fight is pinned low, one
-// step above the Charcoal Wood: 3 on the upper mountain, 4 below
-// the gorge.
+// Every fight is pinned to an absolute level, one step above the Charcoal
+// Wood: normals at 12, the elite at 13, the Beaconward at 20.
 
-const BC_FIGHT_LEVEL_EARLY = 3;
-const BC_FIGHT_LEVEL_LATE = 4;
-const BC_DOOR_LEVEL = 3;
+const BC_FIGHT_LEVEL = 12;
+const BC_ELITE_LEVEL = 13;
+const BC_DOOR_LEVEL = 20;
 
 /** Arrival up the Charcoal Wood's stair, on the crag road. */
 const bcArrival: CutscenePayload = {
@@ -1027,25 +1027,25 @@ const BC_RUINED_CHAPEL_LINE = 'The climbers who took the beacon for the Lamp wer
 export const BC_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
     // c1 — the summit beacon
     'bc-2':  {
-        slug: 'float-eye', level: BC_FIGHT_LEVEL_EARLY,
+        slug: 'float-eye', level: BC_FIGHT_LEVEL,
         description: 'The beacon\'s glass is turned down a shaft into the mountain, and frost has rimed the eyes that watch it. It was lit the night you carried the harbour\'s piece over the bridge, onto the road to the stair. It was lit for you.',
     },
     // c3 — the ruined chapel: the elite node, drawn per run (`BC_ELITE_DRAWS`); this row is its Green Jelly. The toll gate.
     'bc-8':  {
-        slug: 'green-jelly', level: BC_FIGHT_LEVEL_EARLY, difficulty: 'elite',
+        slug: 'green-jelly', level: BC_ELITE_LEVEL, difficulty: 'elite',
         description: BC_RUINED_CHAPEL_LINE,
     },
     'bc-10': {
-        slug: 'toll-keeper', level: BC_FIGHT_LEVEL_EARLY,
+        slug: 'toll-keeper', level: BC_FIGHT_LEVEL,
         description: 'A toll gate across the stair, the bar down and the booth shut. Its keepers sat out a winter in there for climbers who never came. They are in it still, the cash box between them.',
     },
     // c4 — the arch bridge (the Rimed Climber), the quarry
     'bc-11': {
-        slug: 'rimed-climber', level: BC_FIGHT_LEVEL_LATE,
+        slug: 'rimed-climber', level: BC_FIGHT_LEVEL,
         description: 'An old stone arch carried the road down the gorge by the easy way. The Beaconward broke out its keystone so that every climber must pass his gate. He did it in the hungry month, with the valley’s grain on the far side.',
     },
     'bc-13': {
-        slug: 'crane-hook', level: BC_FIGHT_LEVEL_LATE,
+        slug: 'crane-hook', level: BC_FIGHT_LEVEL,
         description: 'Debtors cut the quarry by the block, each block chalked with the sum it pays. The stone goes down the mountain to the city that holds the debt. The overseers keep a book on which cutter will clear his account first. No one has collected.',
     },
     // c5 — the stone gate: the door fight, alone in its column: the exit's only way in.
@@ -1064,7 +1064,7 @@ export const BC_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
 export const BC_ELITE_DRAWS: Readonly<Record<string, readonly ActOneFoe[]>> = {
     'bc-8': [
         BC_ENCOUNTER_FOES['bc-8']!,
-        { slug: 'lightless-brother', level: BC_FIGHT_LEVEL_EARLY, description: BC_RUINED_CHAPEL_LINE },
+        { slug: 'lightless-brother', level: BC_ELITE_LEVEL, description: BC_RUINED_CHAPEL_LINE },
     ],
 };
 
@@ -1159,12 +1159,17 @@ const BEACON_CRAGS_POOLS: ReadonlyArray<{ nodeId: string; pool: MapEventPool }> 
 // 2 hazard, 1 village (the Anvil, ld-14), 1 start node (an empty waypoint with
 // an arrival scene in its slot), 2 sealed
 // doors (the vault door and the deep stair). The door fight is the Act Boss;
-// the deep stair opens only once he is beaten. Every fight pinned low, level with the Beacon Crags: 3 above
-// the aqueducts, 4 below them.
+// the deep stair opens only once he is beaten. Every fight is pinned to an
+// absolute level: normals at 13 above the aqueducts and 14 below them, the
+// elite at 14. The Act Boss is pinned at 67, far above the rest: the lowest
+// level nearest to the check he has to pass, where the half-upgraded Blood
+// Price deck wins more than half its fights and the plain one a quarter or
+// less (`docs/reports/chapter2-4-enemies.md`; no level gives both).
 
-const LD_FIGHT_LEVEL_EARLY = 3;
-const LD_FIGHT_LEVEL_LATE = 4;
-const LD_DOOR_LEVEL = 4;
+const LD_FIGHT_LEVEL_EARLY = 13;
+const LD_FIGHT_LEVEL_LATE = 14;
+const LD_ELITE_LEVEL = 14;
+const LD_DOOR_LEVEL = 67;
 
 /** Arrival down the Beacon Crags' stair, through the cavern roof. */
 const ldArrival: CutscenePayload = {
@@ -1202,8 +1207,8 @@ export const LD_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
  */
 export const LD_ELITE_DRAWS: Readonly<Record<string, readonly ActOneFoe[]>> = {
     'ld-8': [
-        { slug: 'green-jelly', level: LD_FIGHT_LEVEL_EARLY, difficulty: 'elite' },
-        { slug: 'lampwright', level: LD_FIGHT_LEVEL_EARLY },
+        { slug: 'green-jelly', level: LD_ELITE_LEVEL, difficulty: 'elite' },
+        { slug: 'lampwright', level: LD_ELITE_LEVEL },
     ],
 };
 
