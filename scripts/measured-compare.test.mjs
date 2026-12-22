@@ -2,6 +2,7 @@
 
 import { test } from 'node:test'
 import assert from 'node:assert/strict'
+import { readFileSync } from 'node:fs'
 
 import {
   auditRowPrefix, compare, familyCellText, fileDrifts, historyLine, renderAuditRow, renderDigestSection,
@@ -308,4 +309,19 @@ test('renderLatest: names the grey pair worn column and the bare control, and ma
 test('renderLatest: an old line with no worn field renders no worn sentence', () => {
   const md = renderLatest(line([cell()]))
   assert.doesNotMatch(md, /grey pair worn/i)
+})
+
+test('the committed measured report carries the Creditor as the Act 1 boss, plain and half-upgraded Blood Price', () => {
+  const report = readFileSync(new URL('../docs/reports/measured/latest.md', import.meta.url), 'utf8')
+  const lines = report.split(/\r?\n/)
+  const start = lines.findIndex((l) => l.startsWith('| fight | level |'))
+  assert.ok(start >= 0, 'the report has no fight table')
+  const length = lines.slice(start).findIndex((l) => !l.startsWith('|'))
+  const [header, , ...rows] = lines.slice(start, start + length).map((l) => l.split('|').slice(1, -1).map((c) => c.trim()))
+  const bosses = rows.filter((r) => r[0].includes('Act Boss'))
+  assert.deepEqual(bosses.map((r) => r[0]), ['ld-16/creditor (door, Act Boss)'])
+  for (const column of ['blood-price even', 'blood-price+half even']) {
+    assert.ok(header.includes(column), `the fight table has no "${column}" column`)
+    assert.match(bosses[0][header.indexOf(column)], /^\d+% \/ \d\.\d\d$/, column)
+  }
 })
