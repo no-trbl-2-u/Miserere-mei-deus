@@ -15,13 +15,13 @@
 > Pass narrative through the eleventh pass (2026-09-24) and resolved rows
 > moved verbatim to `archive-pre-revamp:plan/archive/AUDIT_2026.md` (TRIM THE FAT T4, 2026-09-25).
 
-### [ ] [MED] Charcoal Wood foe test reads its level from the source table (review of #2141, 321.10)
+### [x] [MED] Charcoal Wood foe test reads its level from the source table (review of #2141, 321.10)
 - category: review-finding
 - impact: 3
 - ease: 8
 - next: `axiomancer-mechanics/src/Enemy/e2e/charcoal-wood-foes.engine.test.ts:92` sets `LEVEL` from `CW_ENCOUNTER_FOES['cw-16'].level`, so the scaled-number assertions follow any level; could-not-fail on the parent. Pin the literal level (10) or assert the scaled numbers against fixed values.
 
-### [ ] [MED] Collier test asserts the door level against the table it read it from (review of #2141, 321.10)
+### [x] [MED] Collier test asserts the door level against the table it read it from (review of #2141, 321.10)
 - category: review-finding
 - impact: 3
 - ease: 8
@@ -131,14 +131,14 @@
 - detail: MED from the `pass` verdict on #2145 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2145#issuecomment-7952188717). `PR body:Acceptance A1`: [tests] A1 is ticked as "the splash wordmark is Uncial Antiqua", but the named test never renders the wordmark or checks the shipped PNG.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `charcoal-wood-foes.engine.test.ts:92`: `LEVEL` is read from `CW_ENCOUNTER_FOES['cw-16'].level`, so the scaled-number assertions follow… (PR #2141 review, 2026-12-22)
+### [x] [tests] `charcoal-wood-foes.engine.test.ts:92`: `LEVEL` is read from `CW_ENCOUNTER_FOES['cw-16'].level`, so the scaled-number assertions follow… (PR #2141 review, 2026-12-22)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2141 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2141#issuecomment-7950092963). `axiomancer-mechanics/src/Enemy/e2e/charcoal-wood-foes.engine.test.ts:92`: [tests] `LEVEL` is read from `CW_ENCOUNTER_FOES['cw-16'].level`, so the scaled-number assertions follow whatever level the source holds; could-not-fail on the parent. The pinned levels are asserted only in the World/e2e tests.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `collier.engine.test.ts:57`: `DOOR_LEVEL` is read from the source table and asserted back against it, so a wrong Collier level… (PR #2141 review, 2026-12-22)
+### [x] [tests] `collier.engine.test.ts:57`: `DOOR_LEVEL` is read from the source table and asserted back against it, so a wrong Collier level… (PR #2141 review, 2026-12-22)
 - category: tests
 - impact: 5
 - ease: 5
