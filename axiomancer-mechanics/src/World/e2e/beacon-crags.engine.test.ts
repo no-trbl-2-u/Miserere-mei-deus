@@ -21,7 +21,7 @@ import { getMapDefinition, createMapState, resolveMapEvent, getNodeEventPool, is
 import { takeTravel } from '../MapEvents/travel';
 import { auditMapTraversal } from '../world.reducer';
 import { createNewGameState } from '../../Game/game.reducer';
-import { EnemiesByMap, EnemyLibrary } from '../../Enemy/enemy.library';
+import { ENEMY_REGISTRY, EnemiesByMap, EnemyLibrary } from '../../Enemy/enemy.library';
 import type { GameState } from '../../Game/types';
 
 const beaconCrags = getMapDefinition('northern-continent', 'beacon-crags');
@@ -117,7 +117,10 @@ describe('the Beacon Crags\' events (D29)', () => {
         for (const payload of fights) {
             if (payload.kind !== 'encounter') continue;
             expect(payload.enemySlug).toBeDefined();
-            expect(EnemyLibrary.map(e => e.portraitAsset)).toContain(payload.enemySlug);
+            const foe = ENEMY_REGISTRY[payload.enemySlug as keyof typeof ENEMY_REGISTRY];
+            expect(EnemyLibrary).toContain(foe);
+            // A new foe shows the frame engine's fallback until its portrait is picked, never another foe's face.
+            if (foe.portraitAsset !== undefined) expect(foe.portraitAsset).toBe(payload.enemySlug);
             expect(payload.level).toBeGreaterThanOrEqual(3);
             expect(payload.level).toBeLessThanOrEqual(4);
         }

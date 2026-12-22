@@ -3,7 +3,7 @@ import { selectBestiary, BESTIARY_REGIONS } from './bestiary';
 import { createNewGameState } from './game.reducer';
 import { ENEMY_REGISTRY } from '../Enemy/enemy.library';
 import {
-    BW_ENCOUNTER_FOES, BW_ELITE_DRAWS, CW_ENCOUNTER_FOES, BC_ENCOUNTER_FOES, LD_ENCOUNTER_FOES,
+    BW_ENCOUNTER_FOES, BW_ELITE_DRAWS, CW_ENCOUNTER_FOES, BC_ELITE_DRAWS, BC_ENCOUNTER_FOES, LD_ENCOUNTER_FOES,
 } from '../World/MapEvents/content';
 
 const withCodex = (codex: object) => ({ ...createNewGameState(), codex: { unlockedEntries: [], ...codex } });
@@ -61,7 +61,9 @@ describe('selectBestiary', () => {
         const table = (id: string) => new Set<string>(BESTIARY_REGIONS.find(r => r.id === id)!.foes.map(f => f.slug));
         expect(table('breakwater')).toEqual(bwPlaced);
         expect(table('charcoal-wood')).toEqual(slugs(CW_ENCOUNTER_FOES));
-        expect(table('beacon-crags')).toEqual(slugs(BC_ENCOUNTER_FOES));
+        expect(table('beacon-crags')).toEqual(new Set([
+            ...slugs(BC_ENCOUNTER_FOES), ...Object.values(BC_ELITE_DRAWS).flat().map(f => f.slug),
+        ]));
         expect(table('lantern-deep')).toEqual(slugs(LD_ENCOUNTER_FOES));
     });
 

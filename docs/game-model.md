@@ -177,7 +177,7 @@ the Expo app (`axiomancer-mobile`) presents it.
   uncommon 30, rare 10, `CARD_REWARD_RARITY_WEIGHTS`), then a card of it. The dev
   menu's REWARD POOL can narrow the draft to card lanes (`CARD_LANES`: the
   grey office, Blood Price, the Elementalist and the Defender). A won elite fight
-  (`difficulty: 'elite'`; the sea cave draws the Cave Choir, the Tithe-Collector or Saltwick Swarm, the other elite slots stage the Green Jelly at that tier) pays the elite reward instead
+  (`difficulty: 'elite'`; the sea cave draws the Cave Choir, the Tithe-Collector or Saltwick Swarm, the Crags' ruined chapel the Green Jelly or the Lightless Brother, the other elite slots stage the Green Jelly at that tier) pays the elite reward instead
   (`rollEliteReward`, Phase UP1f): the best 3 cards by rarity (all rares
   while the pool holds three), the first from a lane the deck draws on
   (`deckLaneIds`) only when such a card reaches the band the best 3 reach, or one upgrade of a random owned
@@ -382,8 +382,9 @@ the Expo app (`axiomancer-mobile`) presents it.
 
 ## The foes
 
-Twenty-three enemies (`EnemyLibrary`, `Enemy/enemy.library.ts`): Chapter 1's
-foes, the cut ones that stay for the other regions, and the Death Beholder.
+Twenty-five enemies (`EnemyLibrary`, `Enemy/enemy.library.ts`): Chapter 1's
+foes, the cut ones that stay for the other regions, the Beacon Crags' own
+two, and the Death Beholder.
 Every one but the Death Beholder carries enemy words on its phase moves
 (`ENEMY_KEYWORDS` lists eleven ids: WARD, MEND, SCOUR, BRINE, VULNERABLE, LEECH,
 TANGLE, SEIZED, BARNACLE, SHOCK and UNBROKEN, see A fight; `enemyPhaseKeywords`
@@ -449,6 +450,18 @@ elites and bosses are pinned per node. Some of them in detail:
   every card Distrain took. It is not a card play. The Tide-Gate's TIDE (0 to
   5) rises 1 each foe turn, 2 in its third phase, and at TIDE 0-1 the gate is
   VULNERABLE 25%; its two DANGERs set the TIDE to 5 and to 0.
+- **The Rimed Climber:** the Beacon Crags' normal at the arch bridge (`bc-11`),
+  two HP phases. Ice-Axe (7, +3 if you gained no GUARD this turn; GUARD a held
+  GUARD carried in does not count), Rope Up (WARD 8; UNBROKEN: SHOCK 1) and
+  Whiteout (BRINE 2); its 30% DANGER, Fall Together, hits for a quarter of the
+  VITAE it is missing, then it loses a tenth of its own (never the last).
+- **The Lightless Brother:** the Beacon Crags' elite, drawn 50/50 against the
+  Green Jelly at the ruined chapel (`bc-8`, `BC_ELITE_DRAWS`), three HP
+  phases. Read a Name adds 1 to his NAMES (the Cave Choir's VERSE state, shown
+  on his pane as Names), Vigil is WARD 4 per NAME and Snuff hits 6, +2 per
+  NAME, and SCOURs 1 when you have a status on him. His 60% DANGER, Put Down
+  What You Carry, is TANGLE 3 and SEIZED on your heart die; his 30% DANGER, The
+  Youngest Name Last, hits 4 per NAME, then the NAMES clear.
 - **The Death Beholder:** boss, 320 VITAE at level 8, three stages (at 75%,
   50% and 25% VITAE: the boss lines, so four phases). It holds the door of the Charcoal Wood, the Beacon Crags and the Lantern Deep
   (the Saint Beneath holds the Breakwater's), each pinned at its own level

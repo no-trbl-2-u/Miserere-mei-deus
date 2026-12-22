@@ -328,6 +328,13 @@ export interface EnemyMove {
  *   debt-call                one hit of `damage` per DEBT, then DEBT halves (round down).
  *   debt-every-lamp          +`damage` on the hit per DEBT; at DEBT 0 there is no hit and the foe
  *                            takes VULNERABLE `pct`% for `turns` instead.
+ *   no-guard-bonus           +`damage` on the hit if you gained no GUARD this turn.
+ *   missing-vitae-hit        one hit of its missing VITAE divided by `per`; then it loses its own
+ *                            VITAE divided by `self` (never the last of it).
+ *   names-read               adds `names` to the foe's NAMES (the VERSE count's state).
+ *   names-ward               WARD `ward` per NAME.
+ *   names-snuff              +`damage` on the hit per NAME; with a status of yours on it, SCOUR `scour`.
+ *   names-call               one hit of `damage` per NAME, then NAMES clear.
  */
 export type EnemyMoveRider =
     | { kind: 'unplayed-card-bonus'; damage: number }
@@ -398,7 +405,14 @@ export type EnemyMoveRider =
     | { kind: 'debt-ward'; ward: number }
     | { kind: 'debt-compound'; per: number }
     | { kind: 'debt-call'; damage: number }
-    | { kind: 'debt-every-lamp'; damage: number; pct: number; turns: number };
+    | { kind: 'debt-every-lamp'; damage: number; pct: number; turns: number }
+    // The Beacon Crags: the Rimed Climber's rope and the Lightless Brother's NAMES.
+    | { kind: 'no-guard-bonus'; damage: number }
+    | { kind: 'missing-vitae-hit'; per: number; self: number }
+    | { kind: 'names-read'; names: number }
+    | { kind: 'names-ward'; ward: number }
+    | { kind: 'names-snuff'; damage: number; scour: number }
+    | { kind: 'names-call'; damage: number };
 
 /** A rider's kind, e.g. `half-guard`. */
 export type EnemyMoveRiderKind = EnemyMoveRider['kind'];

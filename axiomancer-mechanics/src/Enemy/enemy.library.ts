@@ -13,6 +13,9 @@
  *   - Float-Eye (normal) and the Green Jelly (normal, staged as an elite) —
  *     the Charcoal Wood, the Beacon Crags and the Lantern Deep; HP phases.
  *   - The Death Beholder (boss) — each later map's door fight, its lord.
+ *   - The Beacon Crags' own foes: the Rimed Climber (normal, `bc-11`) and the
+ *     Lightless Brother (elite, drawn per run against the Green Jelly at
+ *     `bc-8`).
  *   - The seven foes cut from Chapter 1 now stand later: the Gallows Crow
  *     (`cw-5`) and the Smokehouse Gutter (`cw-10`) in the Charcoal Wood, the
  *     Toll-Keeper (`bc-10`, a two-phase normal) and the Crane-Hook (`bc-13`) in
@@ -1326,6 +1329,170 @@ export const TollKeeper = createEnemy({
     },
 });
 
+// ─── The Beacon Crags' own foes ──────────────────────────────────────────────
+//
+// The Rimed Climber (a normal, authored at level 2) ropes itself to you at the
+// arch bridge: its Fall Together hits for the VITAE it is missing and costs it
+// some of its own. The Lightless Brother (the ruined chapel's elite, drawn
+// against the Green Jelly, authored at level 3) reads NAMES, wards and hits
+// per NAME, and strips the light you put on him. Their words are drafts for T.
+
+const CRAGS_ADDED = '2026-12-22';
+
+const ICE_AXE: EnemyMove = {
+    name: 'Ice-Axe', kind: 'attack',
+    text: '7 damage, +3 if you gained no GUARD this turn.',
+    damage: 7, rider: { kind: 'no-guard-bonus', damage: 3 },
+};
+const ROPE_UP: EnemyMove = {
+    name: 'Rope Up', kind: 'defend',
+    text: 'WARD 8. UNBROKEN: SHOCK 1.',
+    ward: 8, unbroken: { shock: 1 },
+};
+const WHITEOUT: EnemyMove = {
+    name: 'Whiteout', kind: 'status',
+    text: 'BRINE 2.',
+    brine: 2,
+};
+const FALL_TOGETHER: EnemyMove = {
+    name: 'Fall Together', kind: 'danger',
+    text: 'Damage equal to a quarter of the VITAE it is missing. Then it loses a tenth of its own.',
+    rider: { kind: 'missing-vitae-hit', per: 4, self: 10 },
+};
+
+const READ_A_NAME: EnemyMove = {
+    name: 'Read a Name', kind: 'status',
+    text: 'NAMES +1.',
+    rider: { kind: 'names-read', names: 1 },
+};
+const VIGIL: EnemyMove = {
+    name: 'Vigil', kind: 'defend',
+    text: 'WARD 4 per NAME.',
+    rider: { kind: 'names-ward', ward: 4 },
+};
+const SNUFF: EnemyMove = {
+    name: 'Snuff', kind: 'attack',
+    text: '6 damage, +2 per NAME. If you have a status on him, he SCOURs 1.',
+    damage: 6, rider: { kind: 'names-snuff', damage: 2, scour: 1 },
+};
+const PUT_DOWN_WHAT_YOU_CARRY: EnemyMove = {
+    name: 'Put Down What You Carry', kind: 'danger',
+    text: 'TANGLE 3. SEIZED: your heart die sits out your next roll.',
+    tangle: 3, undertow: 'heart',
+};
+const THE_YOUNGEST_NAME_LAST: EnemyMove = {
+    name: 'The Youngest Name Last', kind: 'danger',
+    text: '4 damage per NAME, then his NAMES clear.',
+    rider: { kind: 'names-call', damage: 4 },
+};
+
+/** The arch bridge (`bc-11`): roped to you, the harder you hit it, the harder it falls. */
+export const RimedClimber = createEnemy({
+    id: 'enemy-rimed-climber',
+    name: 'The Rimed Climber',
+    description:
+        'He took the old road down the gorge the winter the keystone went, roped to the man behind him, ' +
+        'and the arch was not there. The rime has him now. He climbs back up the rope to whoever comes, and ties on.',
+    level: 12,
+    baseStats: enemyStatBudget(12),
+    mapName: 'beacon-crags',
+    difficulty: 'normal',
+    mercyLines: {
+        spare: 'He unties the rope from your belt with stiff fingers and lets it fall into the gorge. He sits down at the broken arch and does not climb again.',
+        finish: 'He goes over the edge with the rope tied to nothing. The wind takes him down the gorge by the old road, the way he meant to go.',
+    },
+    logic: 'balanced',
+    phases: [
+        { moves: [ICE_AXE, ROPE_UP, WHITEOUT] },
+        { danger: FALL_TOGETHER, moves: [ICE_AXE, ROPE_UP, WHITEOUT] },
+    ],
+    addedIn: CRAGS_ADDED,
+    tags: ['early-game', 'enemy'],
+    journalEntry: {
+        id: 'journal-rimed-climber',
+        title: 'The Rimed Climber',
+        body:
+            'He was a drover from the valley and knew the old road down the gorge in the dark. In the ' +
+            'hungry month the Beaconward broke out the keystone so that every climber must pass his gate. ' +
+            'The drover did not know it. He went down by the arch with his brother roped behind him and the ' +
+            'grain money on his belt. Where the arch had been there was wind. His brother held him all that ' +
+            'night and cut the rope at morning to save himself. The rime took the drover where he hung. Now ' +
+            'he climbs to whoever crosses and ties on.',
+    },
+    mercyEntry: {
+        id: 'mercy-rimed-climber',
+        title: 'The Rimed Climber',
+        body:
+            'Spared, he sat down at the broken arch with the end of the rope in his lap. He turned it over ' +
+            'in his hands, the clean cut his brother made. He did not tie on to anyone after. Climbers ' +
+            'going round by the gate saw him there all that winter, looking at the cut, and none of them stopped.',
+    },
+    finalBlowLines: {
+        brutal: 'The rope parts and he drops into the gorge without a sound. The rime comes off him on the way down and the wind takes it.',
+        quiet: 'He sits down at the edge of the broken arch with the rope across his knees. The cut end is clean. He looks at it until the frost closes his eyes.',
+        ironic: 'So small a blow, and he finishes the road down the gorge he set out on that winter.',
+    },
+    causeLines: {
+        brutal: 'He ties on to you and goes over the edge, and the rope takes you after him. The gorge is deep. You both reach the bottom of it.',
+        broken: 'Every blow you land, the rope pulls harder, and he drags you to the edge a step at a time. In the end you go over together.',
+        quiet: 'One small pull at the rope and you are at the edge, and then past it. The wind is cold in the gorge. Somewhere above you a man cuts the rope.',
+    },
+});
+
+/** The ruined chapel's elite (`bc-8`), drawn per run against the Green Jelly: he reads the names in the dark. */
+export const LightlessBrother = createEnemy({
+    id: 'enemy-lightless-brother',
+    name: 'The Lightless Brother',
+    description:
+        'A brother of the house that will not buy a light, come down to the ruined chapel to keep vigil. ' +
+        'He reads the names of the dead over the font in the dark, the youngest name last. He does not need to see them.',
+    level: 13,
+    baseStats: enemyStatBudget(13),
+    mapName: 'beacon-crags',
+    difficulty: 'elite',
+    mercyLines: {
+        spare: 'He bows his head and goes on reading the names over the font, low, in the dark. He has come to the youngest and does not look up as you go.',
+        finish: 'He goes down by the font with a name still in his mouth. The brothers on the cliff read his name that night, and the novices say it back.',
+    },
+    logic: 'strategic',
+    phases: [
+        { moves: [READ_A_NAME, VIGIL, SNUFF] },
+        { danger: PUT_DOWN_WHAT_YOU_CARRY, moves: [READ_A_NAME, VIGIL, SNUFF] },
+        { danger: THE_YOUNGEST_NAME_LAST, moves: [READ_A_NAME, VIGIL, SNUFF] },
+    ],
+    addedIn: CRAGS_ADDED,
+    tags: ['early-game', 'enemy', 'elite'],
+    journalEntry: {
+        id: 'journal-lightless-brother',
+        title: 'The Lightless Brother',
+        body:
+            'He came to the house on the cliff as a novice and learned its rule, that the brothers keep the ' +
+            'dark and do not buy a light. Each night they read out the names of those who froze rather than ' +
+            'buy fire, and the novices said them back, the youngest name last. In the hard winter the ' +
+            'climbers came down dead from the beacon and were laid in the font of the ruined chapel. The ' +
+            'brothers had no names for them. He went down to learn them. He keeps them there still in the ' +
+            'dark, and puts out any light that comes.',
+    },
+    mercyEntry: {
+        id: 'mercy-lightless-brother',
+        title: 'The Lightless Brother',
+        body:
+            'Spared, he went back up the cliff to the house and took his place at the reading. When the ' +
+            'youngest name came round he added one more, a girl of seven from the chapel font. The brothers ' +
+            'said it back. He did not go down to the chapel again.',
+    },
+    finalBlowLines: {
+        brutal: 'He falls against the font and the water closes over his hands. The names stop. In the dark nobody is left to read them.',
+        quiet: 'He kneels by the font and says the last name very low, the youngest. Then he puts his hand over his mouth and is still.',
+        ironic: 'So small a blow, and the house that would not buy a light loses one more brother to the dark.',
+    },
+    causeLines: {
+        brutal: 'He puts you down in the dark beside the font, among the climbers. He does not light a candle for you. He does not need one to learn your name.',
+        broken: 'Name after name he reads, and each one weighs on you, until you carry more of the dead than of yourself. You put it all down at last, as the brothers asked.',
+        quiet: 'One small blow, and you sit down by the font among the climbers. He reads your name over you with the others. You are the newest, and he reads it last.',
+    },
+});
+
 /** The keep causeway's second elite (phase EN1l): the TIDE rises each turn, and at low tide it is VULNERABLE. */
 export const TideGate = createEnemy({
     id: 'enemy-tide-gate',
@@ -2115,6 +2282,8 @@ export const EnemyLibrary = [
     QuayCrab, Coralback, SaltwickSwarm, BilgeStalker,
     Wreckmaster,
     SaintBeneath,
+    // The Beacon Crags' own foes.
+    RimedClimber, LightlessBrother,
 ] as const;
 
 /**
@@ -2183,6 +2352,9 @@ export const ENEMY_REGISTRY = {
     'bilge-stalker':   BilgeStalker,
     'wreckmaster':     Wreckmaster,
     'saint-beneath':   SaintBeneath,
+    // The Beacon Crags' own foes.
+    'rimed-climber':      RimedClimber,
+    'lightless-brother':  LightlessBrother,
 } as const;
 
 export type EnemySlug = keyof typeof ENEMY_REGISTRY;
