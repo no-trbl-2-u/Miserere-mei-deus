@@ -1179,10 +1179,9 @@ export const LD_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
     // c1 — the drowned temple, the cathedral
     'ld-3':  { slug: 'lamprey-knot', level: LD_FIGHT_LEVEL_EARLY },
     'ld-5':  { slug: 'float-eye', level: LD_FIGHT_LEVEL_EARLY },
-    // c2 — the central aqueduct: the Green Jelly mid-region
-    'ld-8':  { slug: 'green-jelly', level: LD_FIGHT_LEVEL_EARLY, difficulty: 'elite' },
-    // c3 — the mushroom forest, the ossuary
-    'ld-11': { slug: 'float-eye', level: LD_FIGHT_LEVEL_LATE },
+    // c2 — the central aqueduct is the elite node: its draw is `LD_ELITE_DRAWS`.
+    // c3 — the mushroom forest (the Tallyman), the ossuary
+    'ld-11': { slug: 'tallyman', level: LD_FIGHT_LEVEL_LATE },
     'ld-12': { slug: 'wreck-picker', level: LD_FIGHT_LEVEL_LATE },
     // c4 — the fortress gate
     'ld-13': { slug: 'curfew-ringer', level: LD_FIGHT_LEVEL_LATE },
@@ -1191,6 +1190,19 @@ export const LD_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
         slug: 'death-beholder', level: LD_DOOR_LEVEL, isBoss: true,
         description: 'Obadiah Strand, the Creditor, holds the debt of every lamp in the land. He took a piece of the Lamp in pledge and read it like an account, until it had read him down to an empty eye. His pen stands in the ink.',
     },
+};
+
+/**
+ * The Lantern Deep's elite node, drawn per run (`eliteDrawPool`, the map's
+ * seeded pool roll on arrival): the central aqueduct holds the Green Jelly or
+ * the Lampwright, an even chance. Neither row carries a node line, so each
+ * shows its own description and the node names neither.
+ */
+export const LD_ELITE_DRAWS: Readonly<Record<string, readonly ActOneFoe[]>> = {
+    'ld-8': [
+        { slug: 'green-jelly', level: LD_FIGHT_LEVEL_EARLY, difficulty: 'elite' },
+        { slug: 'lampwright', level: LD_FIGHT_LEVEL_EARLY },
+    ],
 };
 
 /** All three rests are CAMPS: inns live inside settlements. */
@@ -1283,6 +1295,8 @@ const LANTERN_DEEP_POOLS: ReadonlyArray<{ nodeId: string; pool: MapEventPool }> 
             } else if (LD_LOOT_NODES[nodeId]) {
                 const l = LD_LOOT_NODES[nodeId]!;
                 out.push({ nodeId, pool: currencyLootPool(nodeId, l.currency, l.description, l.actions) });
+            } else if (LD_ELITE_DRAWS[nodeId]) {
+                out.push({ nodeId, pool: eliteDrawPool(nodeId, LD_ELITE_DRAWS[nodeId]!) });
             } else {
                 const foe = LD_ENCOUNTER_FOES[nodeId];
                 if (!foe) throw new Error(`lantern-deep: ${nodeId} has no authored event kind or foe.`);

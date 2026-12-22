@@ -118,7 +118,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 318 | The story canon: the backstory behind the lines, and where Act 1 is going | [318-sc1-story-canon.md](318-sc1-story-canon.md) | planned (T, 2026-12-21: do it) | 1 left |
 | 319 | The art record says what T knows: every image licensed and credited | [319-al1-art-labels.md](319-al1-art-labels.md) | planned (T, 2026-12-21: lock it in) | 1 left |
 | 323 | Card sessions: the four live families made whole, then the first pair bridge, then a fifth family | [323-ls1-card-sessions.md](323-ls1-card-sessions.md) | planned (T's stand-in, 2026-12-21; T merges) | 7 left |
-| 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 5 left |
+| 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 4 left |
 | 322 | The labyrinth becomes the vault: the maze behind the sealed door, re-themed | [322-lb1-labyrinth-vault.md](322-lb1-labyrinth-vault.md) | planned (held: T's 2026-12-09 hold until Act 2) | 5 left |
 | 325 | The grey cards get their own paintings, and the splash is set in the title's font | [325-gw1-grey-art-and-splash.md](325-gw1-grey-art-and-splash.md) | planned (T's stand-in, 2026-12-21; 325.2 waits on T's sheet) | 2 left |
 | 320 | Lane sets: a lane's weapon and armor count toward its reward slots, and the screens say so | [320-ls1-lane-sets.md](320-ls1-lane-sets.md) | planned (stand-in for T, 2026-12-21: SB1 and B1 sat; T's merge approves) | 1 left |

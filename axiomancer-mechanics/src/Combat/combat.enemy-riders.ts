@@ -34,7 +34,7 @@ import { lookupEffect, applyEffect } from '../Effects';
 import { BARNACLE_ID, PLEDGE_ID } from '../Cards/library/enemy-curses.cards';
 import { isCurseCard } from './combat.card-program';
 import { wordsOf } from './combat.enemy-words';
-import { foeInferno, initElementState, weatherEvents, yourInferno } from './combat.elements';
+import { elementsOnFoe, foeInferno, initElementState, weatherEvents, yourInferno } from './combat.elements';
 import { initProgramLedger } from './combat.card-program';
 import { initSpikeState, spikeEvents } from './combat.spikes';
 import type {
@@ -142,6 +142,12 @@ export function scaleRider(rider: EnemyMoveRider, scale: (n: number) => number):
         case 'pledge-advance':
         case 'debt-compound':
             return rider;
+        // The Lantern Deep's Tallyman and Lampwright.
+        case 'pledge-hand-hit':
+        case 'pledge-call':
+        case 'hot-ward':
+        case 'foe-status-hit':
+            return { ...rider, damage: scale(rider.damage) };
         // The Beacon Crags: the Rimed Climber's rope, the Lightless Brother's NAMES.
         case 'no-guard-bonus':
         case 'names-snuff':
@@ -374,6 +380,15 @@ export function planRiderTurn(state: CombatEncounterState, action: CombatThreatA
             case 'debt-every-lamp':
                 effects = planDebtMove(state, effects, rider);
                 break;
+            case 'pledge-hand-hit':
+                effects = bumpFirstHit(effects, rider.damage * pledgesInHand(state)).effects;
+                break;
+            case 'pledge-call':
+                effects = withHits(effects, [rider.damage * pledgesPlayedOf(state)]);
+                break;
+            case 'foe-status-hit':
+                effects = bumpFirstHit(effects, rider.damage * statusesOnFoe(state)).effects;
+                break;
             case 'no-guard-bonus':
             case 'missing-vitae-hit':
             case 'names-ward':
@@ -406,10 +421,11 @@ export function planRiderTurn(state: CombatEncounterState, action: CombatThreatA
     let riders: EnemyRidersState | undefined = before ? { ...before } : undefined;
     if (infernoRead !== undefined) riders = { ...(riders ?? {}), infernoRead };
     if (riders) {
-        // The lid opens, the veil lifts and the curfew ends at the foe's turn.
+        // The lid opens, the veil lifts, the curfew ends and the iron cools at the foe's turn.
         delete riders.lengthenStatus;
         delete riders.veil;
         delete riders.curfew;
+        delete riders.hotWard;
         if ((riders.unhitBonus ?? 0) > 0) {
             if (dealt <= 0) riders.nextAttackBonus = (riders.nextAttackBonus ?? 0) + riders.unhitBonus!;
             delete riders.unhitBonus;
@@ -750,6 +766,9 @@ export function applyRiderAfterMove(
             events.push(...after.events);
             break;
         }
+        case 'hot-ward':
+            if (rider.damage > 0) state = { ...state, enemyRiders: { ...riders(), hotWard: rider.damage } };
+            break;
         case 'missing-vitae-hit':
         case 'names-read':
         case 'names-call': {
@@ -1305,9 +1324,12 @@ export function settleToll(state: CombatEncounterState): CombatEncounterState {
 // The API a foe chunk needs: `debtOf`, `carriesDebt`, `pledgesInHand` and the
 // rider kinds above. `pledgeDebtAfterPlay` is the card play's hook.
 
-/** The riders that mark a foe as one that keeps DEBT. */
+/**
+ * The riders that mark a foe as one that keeps DEBT. Advance alone does not:
+ * the Tallyman hands out Pledges but reads only how many you hold and play.
+ */
 const DEBT_RIDERS: readonly EnemyMoveRiderKind[] = [
-    'pledge-advance', 'debt-hit', 'debt-ward', 'debt-compound', 'debt-call', 'debt-every-lamp',
+    'debt-hit', 'debt-ward', 'debt-compound', 'debt-call', 'debt-every-lamp',
 ];
 
 /** The foe's DEBT: what you have borrowed on its Pledges, less what you repaid. Always 0 at the fight's start. */
@@ -1397,7 +1419,67 @@ export function pledgeDebtAfterPlay(state: CombatEncounterState, events: readonl
     const played = events.find((e): e is Extract<CombatEvent, { kind: 'card-played' }> =>
         e.kind === 'card-played' && e.cardId === PLEDGE_ID);
     if (!played) return state;
-    return withDebt(state, debtOf(state) + (played.useBottom ? -1 : 1));
+    const counted = { ...state, enemyRiders: { ...state.enemyRiders, pledgesPlayed: pledgesPlayedOf(state) + 1 } };
+    return withDebt(counted, debtOf(state) + (played.useBottom ? -1 : 1));
+}
+
+// ─── The Lantern Deep: the Tallyman and the Lampwright ──────────────────────
+//
+// The Tallyman teaches the Pledge before the Creditor's door. His Advance is
+// `pledge-advance`; Chalk reads the Pledges you hold (`pledge-hand-hit`) and
+// Call It In the Pledges you played this fight, either line
+// (`pledge-call`, `pledgesPlayedOf`). He keeps no DEBT.
+//
+// The Lampwright's Quench is hot iron (`hot-ward`): until his next turn each
+// DEAL his WARD soaks costs you VITAE, straight off, past your GUARD
+// (`hotWardAfterPlay`, run after each card play). VULNERABLE's extra, LEECH
+// and INFERNO never meet WARD, so they never touch the iron. Number It reads
+// the statuses on him (`foe-status-hit`, `statusesOnFoe`).
+
+/** The Pledges you have played this fight, FREE or PAID. */
+export function pledgesPlayedOf(state: Pick<CombatEncounterState, 'enemyRiders'>): number {
+    return state.enemyRiders?.pledgesPlayed ?? 0;
+}
+
+/** True for a foe whose move reads the Pledges you played (its pane counts them). */
+export function countsPledgesPlayed(enemy: Pick<Enemy, 'phases'>): boolean {
+    return enemyCarriesRider(enemy, ['pledge-call']);
+}
+
+/**
+ * The statuses on the foe: each affliction on it (VULNERABLE, SHOCK and the
+ * rest), its LEECH, and each of its INFERNO, BLIZZARD and STORM.
+ */
+export function statusesOnFoe(state: Pick<CombatEncounterState, 'enemy' | 'program'>): number {
+    const afflictions = state.enemy.effects.filter(ae => lookupEffect(ae.effectId)?.type === 'debuff').length;
+    const leech = (state.program?.leechTurns ?? 0) > 0 ? 1 : 0;
+    return afflictions + leech + elementsOnFoe(state.program?.el ?? initElementState());
+}
+
+/** The VITAE each DEAL into the foe's WARD costs you now (0 = the iron is cold). */
+export function hotWardOf(state: Pick<CombatEncounterState, 'enemyRiders' | 'enemyWords'>): number {
+    return (state.enemyWords?.ward ?? 0) > 0 ? (state.enemyRiders?.hotWard ?? 0) : 0;
+}
+
+/**
+ * After a card play: each DEAL the hot WARD soaked (one `soaked` event each)
+ * costs you the hot-ward number in VITAE, past your GUARD. A play that ended
+ * the fight or opened the mercy check burns nothing. Returns the burn so the
+ * engine can end a fight it killed you in.
+ */
+export function hotWardAfterPlay(
+    state: CombatEncounterState, events: readonly CombatEvent[],
+): { state: CombatEncounterState; events: CombatEvent[] } {
+    const per = state.enemyRiders?.hotWard ?? 0;
+    if (per <= 0 || state.finalOutcome || state.mercyCheck === 'offered') return { state, events: [] };
+    const deals = events.filter(e => e.kind === 'enemy-word' && e.word === 'ward' && e.op === 'soaked').length;
+    const burn = per * deals;
+    if (burn <= 0) return { state, events: [] };
+    const health = Math.max(0, state.player.health - burn);
+    return {
+        state: { ...state, player: { ...state.player, health } },
+        events: [{ kind: 'enemy-rider', rider: 'hot-ward', amount: state.player.health - health }],
+    };
 }
 
 // ─── The Beacon Crags: the Rimed Climber's rope, the Lightless Brother's NAMES ─

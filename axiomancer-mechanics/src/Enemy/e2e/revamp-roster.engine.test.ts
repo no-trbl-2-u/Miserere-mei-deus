@@ -48,6 +48,9 @@ const CRAGS_IDS = ['enemy-rimed-climber', 'enemy-lightless-brother', 'enemy-beac
 /** The Charcoal Wood's own foes, in library order. */
 const WOOD_IDS = ['enemy-night-seller', 'enemy-root-wife', 'enemy-collier'];
 
+/** The Lantern Deep's own foes, in library order. */
+const DEEP_IDS = ['enemy-tallyman', 'enemy-lampwright'];
+
 describe('the R2 roster', () => {
     it('ENEMY_REGISTRY is exactly sandbag, the three survivors and Chapter 1 normals', () => {
         expect(Object.keys(ENEMY_REGISTRY).sort())
@@ -55,9 +58,9 @@ describe('the R2 roster', () => {
                 'beaconward', 'bilge-stalker',
                 'brine-widow', 'cave-choir', 'collier', 'coralback', 'crane-hook', 'curfew-ringer', 'death-beholder',
                 'float-eye', 'gallows-crow',
-                'green-jelly', 'lamplighter', 'lamprey-knot', 'lightless-brother', 'net-mender', 'night-seller',
-                'quay-crab', 'rimed-climber', 'root-wife', 'saint-beneath', 'saltwick-swarm',
-                'sandbag', 'smokehouse-gutter', 'tide-gate',
+                'green-jelly', 'lamplighter', 'lamprey-knot', 'lampwright', 'lightless-brother', 'net-mender',
+                'night-seller', 'quay-crab', 'rimed-climber', 'root-wife', 'saint-beneath', 'saltwick-swarm',
+                'sandbag', 'smokehouse-gutter', 'tallyman', 'tide-gate',
                 'tithe-collector', 'toll-keeper', 'wreck-picker', 'wrecker', 'wreckmaster',
             ]);
         expect(EnemyLibrary.map(e => e.id)).toEqual([
@@ -69,6 +72,7 @@ describe('the R2 roster', () => {
             ...RECAST_IDS,
             ...CRAGS_IDS,
             ...WOOD_IDS,
+            ...DEEP_IDS,
         ]);
         expect([...LIVE_ENEMY_IDS].sort())
             .toEqual([
@@ -79,6 +83,7 @@ describe('the R2 roster', () => {
                 ...RECAST_IDS,
                 ...CRAGS_IDS,
                 ...WOOD_IDS,
+                ...DEEP_IDS,
             ].sort());
     });
 

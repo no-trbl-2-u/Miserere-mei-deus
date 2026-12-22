@@ -87,6 +87,20 @@
 
 ## Pending
 
+### [ ] [process] `lantern-deep.layout.ts:82`: The ld-8 blurb still says a Breakwater man "hangs in the jelly", but the node now draws the Green… (PR #2130 review, 2026-12-22)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2130 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2130#issuecomment-7942225911). `axiomancer-mobile/state/exploration-maps/lantern-deep.layout.ts:82`: [control] The ld-8 blurb still says a Breakwater man "hangs in the jelly", but the node now draws the Green Jelly or the Lampwright (`LD_ELITE_DRAWS`), so half of runs show a jelly blurb over a Lampwright fight. This file is not in the diff, so no inline comment.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `lantern-deep.engine.test.ts:120`: The loosened portrait check is true for any registered foe and passes on the merge base… (PR #2130 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2130 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2130#issuecomment-7942225911). `axiomancer-mechanics/src/World/e2e/lantern-deep.engine.test.ts:120`: [tests] The loosened portrait check is true for any registered foe and passes on the merge base (could-not-fail); the new nodes are covered by `lantern-deep-fights.engine.test.ts`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `act1-progression.test.ts:11`: `doorBossSlug` maps every non-`bw-` door to `death-beholder`, but this PR moves `cw-17` to the… (PR #2125 review, 2026-12-22)
 - category: process
 - impact: 5

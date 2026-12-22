@@ -3,7 +3,7 @@ import { selectBestiary, BESTIARY_REGIONS } from './bestiary';
 import { createNewGameState } from './game.reducer';
 import { ENEMY_REGISTRY } from '../Enemy/enemy.library';
 import {
-    BW_ENCOUNTER_FOES, BW_ELITE_DRAWS, CW_ELITE_DRAWS, CW_ENCOUNTER_FOES, BC_ELITE_DRAWS, BC_ENCOUNTER_FOES, LD_ENCOUNTER_FOES,
+    BW_ENCOUNTER_FOES, BW_ELITE_DRAWS, CW_ELITE_DRAWS, CW_ENCOUNTER_FOES, BC_ELITE_DRAWS, BC_ENCOUNTER_FOES, LD_ENCOUNTER_FOES, LD_ELITE_DRAWS,
 } from '../World/MapEvents/content';
 
 const withCodex = (codex: object) => ({ ...createNewGameState(), codex: { unlockedEntries: [], ...codex } });
@@ -66,7 +66,10 @@ describe('selectBestiary', () => {
         expect(table('beacon-crags')).toEqual(new Set([
             ...slugs(BC_ENCOUNTER_FOES), ...Object.values(BC_ELITE_DRAWS).flat().map(f => f.slug),
         ]));
-        expect(table('lantern-deep')).toEqual(slugs(LD_ENCOUNTER_FOES));
+        expect(table('lantern-deep')).toEqual(new Set([
+            ...slugs(LD_ENCOUNTER_FOES),
+            ...Object.values(LD_ELITE_DRAWS).flat().map(f => f.slug),
+        ]));
     });
 
     it('every table slug is in the registry, and the order is normals, elites, boss', () => {

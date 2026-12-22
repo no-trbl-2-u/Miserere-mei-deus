@@ -46,8 +46,11 @@ import {
     type ProgramShortfall,
 } from '@mechanics';
 // The Act Boss: the DEBT chip. The Beacon Crags: the Lightless Brother's NAMES chip, the Beaconward's SIGNAL chip.
-// The Charcoal Wood: the Root-Wife's BURY chip.
-import { carriesBury, carriesDebt, carriesNames, carriesSignal, debtOf, paidDiceOf, signalOf, SIGNAL_PAID_DICE } from '@mechanics';
+// The Charcoal Wood: the Root-Wife's BURY chip. The Lantern Deep: the Pledges played and hot WARD.
+import {
+    carriesBury, carriesDebt, carriesNames, carriesSignal, countsPledgesPlayed, debtOf, hotWardOf,
+    paidDiceOf, pledgesPlayedOf, signalOf, SIGNAL_PAID_DICE,
+} from '@mechanics';
 // The card-text projection. The detail panel's printed clauses are DERIVED in
 // mechanics from the effect data; this presenter only formats them (keyword
 // casing, separators, de-abbreviation). It never decides what is in the list.
@@ -2123,7 +2126,10 @@ export function enemyWordChips(state: CombatEncounterState, side: 'enemy' | 'pla
  */
 export function foeCounterChips(state: CombatEncounterState, side: 'enemy' | 'player'): CombatEffectChipVM[] {
     const r = state.enemyRiders;
-    if (!r) return [...causewayCounterChips(state, side), ...debtCounterChips(state, side), ...signalCounterChips(state, side)];
+    if (!r) return [
+        ...causewayCounterChips(state, side), ...debtCounterChips(state, side),
+        ...signalCounterChips(state, side), ...deepCounterChips(state, side),
+    ];
     const chip = (id: string, label: string, intensity: number, glyph: string, color: string, gloss: string, caption?: string): CombatEffectChipVM => ({
         effectId: `enemy-counter-${id}`, intensity, duration: 0,
         glyph: { glyph, color, kind: 'control', label },
@@ -2160,7 +2166,10 @@ export function foeCounterChips(state: CombatEncounterState, side: 'enemy' | 'pl
         const left = Math.max(0, r.curfew! - (r.played ?? 0));
         out.push(chip('curfew', 'Curfew', left, '☾', GLYPH_COLORS.statdown, ENEMY_COUNTER_GLOSS.curfew, `${left} of ${r.curfew} plays left`));
     }
-    return [...out, ...causewayCounterChips(state, side), ...debtCounterChips(state, side), ...signalCounterChips(state, side)];
+    return [
+        ...out, ...causewayCounterChips(state, side), ...debtCounterChips(state, side),
+        ...signalCounterChips(state, side), ...deepCounterChips(state, side),
+    ];
 }
 
 /**
@@ -2200,6 +2209,43 @@ const SIGNAL_GLOSS = `Fire seen on his stair. Pay ${SIGNAL_PAID_DICE} or more di
 
 /** What the DEBT chip says when tapped (state of the fight, not a keyword). */
 const DEBT_GLOSS = 'What you owe the foe. Play a Pledge free and it lends: DEBT rises 1. Spend any die on a Pledge to repay: DEBT falls 1. Its moves grow with DEBT, and its DANGERs call it in.';
+
+
+/**
+ * The Lantern Deep's two counts on the foe's side: the Pledges you have played
+ * this fight, from the first turn against a foe whose move reads them (0
+ * included), and the Lampwright's hot WARD while it stands. Live numbers, like
+ * GUARD; never on the telegraph.
+ */
+function deepCounterChips(state: CombatEncounterState, side: 'enemy' | 'player'): CombatEffectChipVM[] {
+    if (side !== 'enemy') return [];
+    const out: CombatEffectChipVM[] = [];
+    if (countsPledgesPlayed(state.enemy)) {
+        const n = pledgesPlayedOf(state);
+        out.push({
+            effectId: 'enemy-counter-pledged', intensity: n, duration: 0,
+            glyph: { glyph: '✎', color: GLYPH_COLORS.statdown, kind: 'control', label: 'Pledged' },
+            gloss: PLEDGED_GLOSS,
+            caption: n === 0 ? 'no Pledge played yet' : `${n} Pledge${n === 1 ? '' : 's'} played this fight`,
+        });
+    }
+    const hot = hotWardOf(state);
+    if (hot > 0) {
+        out.push({
+            effectId: 'enemy-counter-hot-ward', intensity: hot, duration: 0,
+            glyph: { glyph: '♨', color: GLYPH_COLORS.dot, kind: 'control', label: 'Hot' },
+            gloss: HOT_WARD_GLOSS,
+            caption: `each DEAL into its WARD costs you ${hot} VITAE`,
+        });
+    }
+    return out;
+}
+
+/** What the Pledged chip says when tapped (state of the fight, not a keyword). */
+const PLEDGED_GLOSS = 'The Pledges you have played this fight, FREE or PAID. Its DANGER calls them all in, a hit for each.';
+
+/** What the Hot chip says when tapped (state of the fight, not a keyword). */
+const HOT_WARD_GLOSS = 'Its WARD is hot iron until its next turn. Each DEAL the WARD soaks costs you VITAE, past your GUARD. VULNERABLE\'s extra, LEECH and INFERNO never touch the WARD.';
 
 // ── The keep causeway (phase EN1l): TOLL, the distrained cards, TIDE ─────────
 

@@ -101,6 +101,8 @@ export {
     tollOwed, tideOf, carriesToll, carriesTide, TIDE_MAX, LOW_TIDE, LOW_TIDE_VULNERABLE_PCT,
     // The Act Boss: DEBT and the Pledges in hand
     debtOf, carriesDebt, pledgesInHand,
+    // The Lantern Deep: the Pledges played, the statuses on the foe, hot WARD
+    pledgesPlayedOf, countsPledgesPlayed, statusesOnFoe, hotWardOf,
     // The Beacon Crags: the Lightless Brother's NAMES, the Rimed Climber's GUARD read
     namesOf, carriesNames, guardGainedThisTurn, foeCarriesStatus,
     // The Beaconward's SIGNAL and the dice you paid toward it

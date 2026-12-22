@@ -91,6 +91,7 @@ import {
 import {
     applyRiderAfterMove, planRiderTurn, playLimitBlock, riderAfterPlay, riderBeforeMove, riderGuardShare,
     riderAfterSpend, riderStealPerHit, riderTurnEnd, pledgeDebtAfterPlay, signalFoeTurnStart, signalPaidAfterPlay,
+    hotWardAfterPlay,
 } from './combat.enemy-riders';
 import {
     causewayFightStart, causewayFoeTurnEnd, settleToll, tollOwed, tollOwedBlock,
@@ -554,12 +555,16 @@ export function playCombatCard(
     const words = enemyWordsAfterPlay(state, played.state, played.events, useBottom, dieId);
     // A rider that lengthens the next status you put on the foe.
     const lid = riderAfterPlay(state, words.state);
-    const extra = [...words.events, ...lid.events];
+    // Hot WARD: each DEAL it soaked costs you VITAE.
+    const iron = hotWardAfterPlay(lid.state, played.events);
+    const extra = [...words.events, ...lid.events, ...iron.events];
     if (extra.length === 0) {
         // A rider may still have counted the play or taken the card.
         return lid.state === played.state ? played : { state: lid.state, events: played.events };
     }
-    return { state: withLog(lid.state, extra), events: [...played.events, ...extra] };
+    const next = withLog(iron.state, extra);
+    const all = [...played.events, ...extra];
+    return iron.events.length > 0 && isDefeated(next.player) ? endCombat(next, 'defeat', all) : { state: next, events: all };
 }
 
 function playCombatCardCore(

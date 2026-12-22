@@ -383,9 +383,10 @@ the Expo app (`axiomancer-mobile`) presents it.
 
 ## The foes
 
-Twenty-nine enemies (`EnemyLibrary`, `Enemy/enemy.library.ts`): Chapter 1's
+Thirty enemies (`EnemyLibrary`, `Enemy/enemy.library.ts`): Chapter 1's
 foes, the cut ones that stay for the other regions, the Charcoal Wood's own
-two and its lord, the Beacon Crags' own three, and the Death Beholder.
+three (its two and its lord), the Beacon Crags' own two, the Lantern Deep's own
+two, and the Death Beholder.
 Every one but the Death Beholder carries enemy words on its phase moves
 (`ENEMY_KEYWORDS` lists eleven ids: WARD, MEND, SCOUR, BRINE, VULNERABLE, LEECH,
 TANGLE, SEIZED, BARNACLE, SHOCK and UNBROKEN, see A fight; `enemyPhaseKeywords`
@@ -451,6 +452,17 @@ elites and bosses are pinned per node. Some of them in detail:
   every card Distrain took. It is not a card play. The Tide-Gate's TIDE (0 to
   5) rises 1 each foe turn, 2 in its third phase, and at TIDE 0-1 the gate is
   VULNERABLE 25%; its two DANGERs set the TIDE to 5 and to 0.
+- **The Tallyman and the Lampwright:** the Lantern Deep's own (spec 321). The
+  Tallyman is a two-phase normal at the mushroom forest (`ld-11`): Chalk (5,
+  +2 per Pledge in your hand), Advance (a Pledge into your hand) and Close the
+  Book (WARD 8; UNBROKEN: BARNACLE 1); at 30% Call It In hits 5 per Pledge you
+  played this fight, FREE or PAID (the count stands on his pane). He keeps no
+  DEBT. The Lampwright is a three-phase elite drawn per run against the Green
+  Jelly at the central aqueduct (`ld-8`, `LD_ELITE_DRAWS`): Hammer (8), Quench
+  (WARD 12, hot: until his next turn each DEAL the WARD soaks costs you 2
+  VITAE, past your GUARD, and can kill you) and Stamp (SHOCK 2); Pour the
+  Cradle (INFERNO 4 on both) at 60%, Number It (10, +3 per status on him: each
+  affliction, his LEECH, INFERNO, BLIZZARD and STORM) at 30%.
 - **The Rimed Climber:** the Beacon Crags' normal at the arch bridge (`bc-11`),
   two HP phases. Ice-Axe (7, +3 if you gained no GUARD this turn; GUARD a held
   GUARD carried in does not count), Rope Up (WARD 8; UNBROKEN: SHOCK 1) and
