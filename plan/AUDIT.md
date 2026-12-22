@@ -87,6 +87,20 @@
 
 ## Pending
 
+### [ ] [tests] `board-cues.engine.test.ts:103`: could-not-fail: only adds `foe: DECK_BOSS_FOE`, passes at the merge base; guards the fixture swap… (PR #2137 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2137 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2137#issuecomment-7946135708). `axiomancer-mobile/state/presenters/__tests__/board-cues.engine.test.ts:103`: [tests] could-not-fail: only adds `foe: DECK_BOSS_FOE`, passes at the merge base; guards the fixture swap, not the Creditor change
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `telegraph-kind.engine.test.ts:119`: could-not-fail: the Death Beholder had no phases before the change, so the case holds on the old… (PR #2137 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2137 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2137#issuecomment-7946135708). `axiomancer-mobile/state/presenters/__tests__/telegraph-kind.engine.test.ts:119`: [tests] could-not-fail: the Death Beholder had no phases before the change, so the case holds on the old code
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `act1-progression.test.ts:73`: File is `could-not-fail` (passes on the merge base); the ledger-lookup edit does not assert that… (PR #2129 review, 2026-12-22)
 - category: tests
 - impact: 5
