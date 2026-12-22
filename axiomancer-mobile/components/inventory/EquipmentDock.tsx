@@ -210,6 +210,23 @@ export function EquipmentDock({
                     ))}
                 </View>
             </View>
+            {vm.set ? (
+                <View
+                    style={styles.dockSetRow}
+                    testID="equipment-dock-set"
+                    accessible
+                    accessibilityLabel={vm.set.a11yLabel}
+                >
+                    <Text style={styles.dockSetName} testID="equipment-dock-set-name">{vm.set.laneName}</Text>
+                    {Array.from({ length: vm.set.total }, (_, i) => (
+                        <View
+                            key={i}
+                            style={[styles.pip, i < (vm.set?.filled ?? 0) && styles.pipFilled]}
+                            testID={`equipment-dock-pip-${i < (vm.set?.filled ?? 0) ? 'filled' : 'empty'}`}
+                        />
+                    ))}
+                </View>
+            ) : null}
             {drag?.refusal ? (
                 <Text
                     key={drag.refusal.n}
@@ -267,6 +284,31 @@ const useStyles = makeStyles((AXM) => ({
         // Wide layout: the bust is a fixed square and the gear list takes the rest.
         flex: 1,
         flexShrink: 1,
+    },
+    // The leading set, under the five slots.
+    dockSetRow: {
+        flexDirection: 'row',
+        justifyContent: 'flex-end',
+        alignItems: 'center',
+        gap: 5,
+        marginTop: 8,
+    },
+    dockSetName: {
+        fontFamily: TYPE_ROLES.rules.fontFamily,
+        fontSize: 11,
+        color: AXM.parchment,
+        marginRight: 4,
+    },
+    pip: {
+        width: 8,
+        height: 8,
+        borderWidth: 1,
+        borderColor: AXM.bone,
+        transform: [{ rotate: '45deg' }],
+    },
+    pipFilled: {
+        backgroundColor: AXM.sulfur,
+        borderColor: AXM.sulfur,
     },
     // A refused drop's one-line reason, under the rows.
     dockRefusal: {

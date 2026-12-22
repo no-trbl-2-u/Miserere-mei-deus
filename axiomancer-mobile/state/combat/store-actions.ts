@@ -31,6 +31,7 @@ import {
 
 import { deckEventPoster, deckEventRunId, deckEventWhere, runDeck, type DeckEventState } from '@/lib/deckEvents';
 
+import { rewardLaneLine } from '../presenters/lane-set.engine';
 import { recordDeckTransform, recordDeckUpgrade, recordItemGained } from '../run-log';
 import { EMPTY_COMBAT_REWARD_SLICE, type AppStore } from '../store';
 import { offerEliteRelicAction, offerElitePieceAction } from '../item-reward/relic-sources';
@@ -172,7 +173,8 @@ export function rollCombatRewardAction(
         return elite.cards;
     }
     const offers = rollCombatCardRewards(player, Math.random, COMBAT_REWARD_OFFER_COUNT);
-    store.setState({ combatReward: { offers, claimed: false, upgrade: null } } as never);
+    const laneLine = rewardLaneLine(player, offers);
+    store.setState({ combatReward: { offers, claimed: false, upgrade: null, laneLine } } as never);
     return offers;
 }
 
