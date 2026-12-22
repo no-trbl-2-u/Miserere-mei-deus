@@ -69,12 +69,6 @@
 - ease: 8
 - next: in `axiomancer-mechanics/src/Enemy/e2e/act-boss.engine.test.ts` (around line 177), play a Pledge under TANGLE and under the curfew and assert it is refused, and assert the FREE line's exact GUARD 6 and DEAL 6.
 
-### [ ] [MED] game-model.md still places the Toll-Keeper and the benched foes where they were before 321.2 (review of #2118)
-- category: review-finding
-- impact: 5
-- ease: 9
-- next: `docs/game-model.md:424` calls the Toll-Keeper a level-8 three-phase elite drawn 50/50 with the Tide-Gate at `bw-w5`. It is now a level-3 two-phase normal at `bc-10`. Lines 374 and 380 still keep the Wreck-Picker, the Smokehouse Gutter and the other benched foes off the later maps. Re-read the seven foes' homes from `src/World/MapEvents/content.ts`.
-
 ### [ ] [MED] act1-elites' table-row case cannot fail (review of #2118, 321.2)
 - category: review-finding
 - impact: 3
@@ -220,13 +214,6 @@
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2122 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2122#issuecomment-7927958494). `axiomancer-mobile/state/presenters/__tests__/lane-set.engine.test.tsx:155`: [tests] The draft-line test hands `laneLine` to `CombatRewardsOverlay` directly, and the store test checks the slice separately. The `CombatEncounterPanel` to `VictoryScreen` to overlay hop is untested, so dropping either leaves every test green.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [ ] [process] `game-model.md:424`: Page still says the Toll-Keeper is a level 8 three-phase elite drawn 50/50 with the Tide-Gate at… (PR #2118 review, 2026-12-21)
-- category: process
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2118 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2118#issuecomment-7927030301). `docs/game-model.md:424`: [control] Page still says the Toll-Keeper is a level 8 three-phase elite drawn 50/50 with the Tide-Gate at `bw-w5`; it is now a level 3 two-phase normal at `bc-10`. Lines 374 and 380 also still place the Wreck-Picker, Smokehouse Gutter and the other benched foes off the later maps. The PR does not touch the page.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [ ] [tests] `act1-elites.engine.test.ts:84`: could-not-fail: the reworked "every other fight is its table row" case passes at the merge base… (PR #2118 review, 2026-12-21)

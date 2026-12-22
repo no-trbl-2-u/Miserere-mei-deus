@@ -403,8 +403,9 @@ Creditor 67 (`World/MapEvents/content.ts`; measured in
   next cards you play inside it, shows you your own face and throws your last
   status back. Placed on no Breakwater node since MV1d; an elite slot stages it at the elite
   tier until its own foe lands. Its second phase begins at 30% VITAE.
-- **Wreck-Picker and Smokehouse Gutter:** level 6 normals with HP phases (EN1h), on the cliffs
-  and the hamlet. The Wreck-Picker takes cards from your discard into its hoard
+- **Wreck-Picker and Smokehouse Gutter:** level 6 normals with HP phases (EN1h), staged off
+  the Breakwater since 321: the Gutter at the Charcoal Wood hamlet (`cw-10`, level 10) and the
+  Wreck-Picker at the Lantern Deep (`ld-12`, level 14). The Wreck-Picker takes cards from your discard into its hoard
   (shown on its pane; its Hurl Flotsam and Hide in the Hoard grow with it, and its
   DANGER hands the cards back to your hand). The Gutter reads the INFERNO on it,
   mends and burns: its DANGER lights INFERNO on both sides.
@@ -447,8 +448,10 @@ Creditor 67 (`World/MapEvents/content.ts`; measured in
   Lamp Goes Out leaves it Dark for the fight. The Wrecker's Bait telegraphs
   UNKNOWN and reads your GUARD as your turn ends: GUARD up and it takes WARD,
   none and it hits. A BAIT chip stands on its pane while the Bait is next.
-- **The Toll-Keeper and the Tide-Gate:** level 8, elites with three HP phases
-  (EN1l), drawn 50/50 at the keep causeway (`bw-w5`). The Toll-Keeper's TOLL
+- **The Toll-Keeper and the Tide-Gate:** the Tide-Gate is a level 8 elite with three HP phases
+  (EN1l), drawn 50/50 with the Wreckmaster at the keep causeway (`bw-w5`). The Toll-Keeper is
+  a level 3 normal with two HP phases, staged at the Beacon Crags toll gate (`bc-10`, level 12).
+  The Toll-Keeper's TOLL
   (fight state on its pane) rises 1 each foe turn and its Levy adds it to the
   hit; on your turn "Pay the toll (n)" pays it as a SACRIFICE equal to the
   TOLL through the card-program path (WAIVE, TETHER and the SACRIFICE Globals
