@@ -5334,3 +5334,263 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed: 2026-12-02, `cardJudgePrompt` runs the rulings through `stripIds` (branch loop/iterate-card-score-rulings-ids); colour words in rulings are designer prose and stay
 <!-- plan-prune end -->
+
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-07 line=1091 -->
+### [x] [finding] `card-round.mjs:118`: parseDraft sets `why: ""`, so the judge sees a blank "Why:" on the draft only and can tell it from… (PR #1890 review, 2026-12-07)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.mjs:118`: [a1:logic][control] parseDraft sets `why: ""`, so the judge sees a blank "Why:" on the draft only and can tell it from the kept card; this biases keptWins and the before/after scores once the judge is measurable.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-07 line=1105 -->
+### [x] [tests] `card-round.test.mjs:63`: The only measurable-path test covers the keep case; no test rejects a candidate that does not… (PR #1890 review, 2026-12-07) (shipped on `loop/iterate-card-round-test`, a tie is rejected)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.test.mjs:63`: [tests] The only measurable-path test covers the keep case; no test rejects a candidate that does not strictly beat the baseline or checks the held-out split.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-07 line=1112 -->
+### [x] [tests] `card-round.test.mjs:52`: `main()` and the CLI wiring (judge report read, floor, `dry` branch, proposal write) are untested. (PR #1890 review, 2026-12-07) (shipped on `loop/iterate-card-round-main`: the dry branch and arg checks are pinned; the live write path stays unpinned, it calls the model)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1890 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1890#issuecomment-7492650677). `scripts/skill-tune/card-round.test.mjs:52`: [tests] `main()` and the CLI wiring (judge report read, floor, `dry` branch, proposal write) are untested.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-07 line=1119 -->
+### [x] [tests] `retro-report.test.mjs:64`: could-not-fail: the retro-report fix is already on main (19206fedd) and this diff does not touch… (PR #1878 review, 2026-12-07) (shipped 19206fedd, #1883)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1878 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1878#issuecomment-7482549160). `scripts/plan/retro-report.test.mjs:64`: [tests] could-not-fail: the retro-report fix is already on main (19206fedd) and this diff does not touch `retro-report.mjs`, so the test is a regression pin and PR body Finding 1 credits this PR with a fix main already has
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-07 line=1126 -->
+### [x] [tests] `status-depth.engine.test.ts:40`: The positive `evaluateInteractions` test (poison + bleed gives amplify_damage 1.5x) was deleted. (PR #1861 review, 2026-12-07)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1861 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1861#issuecomment-7464030954). `axiomancer-mechanics/src/Effects/e2e/status-depth.engine.test.ts:40`: [tests] The positive `evaluateInteractions` test (poison + bleed gives amplify_damage 1.5x) was deleted. The registry is now empty, so the "Registry integrity" tests pass vacuously and nothing fails if the interaction machinery breaks on a non-empty registry.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-07 line=1147 -->
+### [x] [finding] `combat.attribution.ts:162`: The new doc says a tick logs the whole hit, overkill included, but ticks are logged clamped to the… (PR #1880 review, 2026-12-07)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1880 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1880#issuecomment-7471241021). `axiomancer-mechanics/src/Combat/combat.attribution.ts:162`: [a1:logic] The new doc says a tick logs the whole hit, overkill included, but ticks are logged clamped to the HP that left the bar (`effects.ts` processDamageOverTime, and the storm and elemental ticks in `combat.card-program.ts`). The `CombatSummary.fellingDamage` doc points here and inherits it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1229 -->
+### [x] [tests] `tooltip.engine.test.ts:318`: Passes on the parent; nothing asserts the accent `accentForEffect` derives from… (PR #1819 review, 2026-12-05) — closed 2026-12-06
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1819 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1819#issuecomment-7432313769). `axiomancer-mobile/state/presenters/__tests__/tooltip.engine.test.ts:318`: [tests] Passes on the parent; nothing asserts the accent `accentForEffect` derives from `damageOverTime.accent`, so a missed rename would fall back to neutral unnoticed.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1236 -->
+### [x] [process] `actions.ts:1687`: On the quest-node path `pendingArrival` is already cleared when the save runs, so the slot records… (PR #1814 review, 2026-12-04) (shipped 4a34a87ad, #1863: pendingArrival is restored before the save)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1814 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1814#issuecomment-7421760811). `axiomancer-mobile/state/actions.ts:1687`: [control] On the quest-node path `pendingArrival` is already cleared when the save runs, so the slot records nothing owed on an unspent quest node. After a kill the quest screen is not re-offered until the node is tapped again. This contradicts the `saveIfQuestsMoved` docstring, and no test reloads the slot.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- plotted: QA1a (198.1) in spec 198 (2026-12-06, T triage)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1244 -->
+### [x] [tests] `quest-save-lands.CA1b.engine.test.ts:149`: The bw-l5 case passes without the fix, so the arrival-settle half of A5 has no fix-sensitive test. (PR #1814 review, 2026-12-04) — closed 2026-12-06
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1814 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1814#issuecomment-7421760811). `axiomancer-mobile/state/persistence/e2e/quest-save-lands.CA1b.engine.test.ts:149`: [tests] The bw-l5 case passes without the fix, so the arrival-settle half of A5 has no fix-sensitive test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1251 -->
+### [x] [tests] `quest-save-lands.CA1b.engine.test.ts:137`: Only the reach-tick assertion in the bw-c2 case depends on the fix. (PR #1814 review, 2026-12-04) — closed 2026-12-06
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1814 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1814#issuecomment-7421760811). `axiomancer-mobile/state/persistence/e2e/quest-save-lands.CA1b.engine.test.ts:137`: [tests] Only the reach-tick assertion in the bw-c2 case depends on the fix. The turn-in and accept steps likely save on their own, so the 'A4 + A5' label overstates what it proves.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1258 -->
+### [x] [tests] `CombatEncounterPanel.play-hint.test.tsx:74`: The "reload" only remounts over the same in-memory store, so the test never checks that `save()`… (PR #1813 review, 2026-12-04) — closed 2026-12-06
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1813 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1813#issuecomment-7418306565). `axiomancer-mobile/components/combat/encounter/__tests__/CombatEncounterPanel.play-hint.test.tsx:74`: [tests] The "reload" only remounts over the same in-memory store, so the test never checks that `save()` ran or that the slot holds `ui:card-staged`; removing the `save()` call would still pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1265 -->
+### [x] [tests] `reports.test.ts:249`: `fightsWornUnknown` is only asserted as 0; no fixture can seed a NULL, so a constant-0 query would… (PR #1789 review, 2026-12-01) — closed 2026-12-06
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1789 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1789#issuecomment-7301185322). `backend/test/reports.test.ts:249`: [tests] `fightsWornUnknown` is only asserted as 0; no fixture can seed a NULL, so a constant-0 query would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1272 -->
+### [x] [tests] `reports.test.ts:118`: The OLDHAND fixtures never reach the multi-exit logic (`rnk`, `drawn_before`, `gap`) or the… (PR #1789 review, 2026-12-01) — closed 2026-12-06
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1789 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1789#issuecomment-7301185322). `backend/test/reports.test.ts:118`: [tests] The OLDHAND fixtures never reach the multi-exit logic (`rnk`, `drawn_before`, `gap`) or the unmatched-scrap path.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1279 -->
+### [x] [process] The queue-only verbs still push `main` themselves after NX1e (D119 says every change lands by PR; 2026-11-01)
+- category: process
+- impact: 5
+- ease: 5
+- detail: NX1e moved `/next`'s close and `/plot`'s rows onto `plan/pending/` files in the PR, settled on main by the merge job (`scripts/pr-settle.mjs`). The bookkeeping commits of `skills/critique.md`, `triage.md`, `expand.md`, `oversight.md`, `consolidate.md`, `digest.md` and `iterate.lanes.md`'s plan-only fix still `git push origin main` (D84). Each as a `loop:pr` PR would count toward the cap of 5 (D85) and wait on the review, so the move needs its own call: a `review:plan-only` PR outside the cap, or a batched bookkeeping PR. AGENTS.md rule 1 names the gap.
+- decided (T, via /oversight 2026-11-25): each queue-only commit lands as a `review:plan-only` PR that does not count toward the cap of 5 (D85); not a batched bookkeeping PR, not a D119 exception.
+- next (`/iterate`): move those verbs onto `scripts/loop-land.mjs` (or the pending files where they edit `plan/README.md` or a spec) in that shape, and keep the plan-only PR outside the cap count.
+- plotted: QV1a, QV1b in spec 197 (2026-12-06, T triage)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1302 -->
+### [x] [tests] `cutscene` is the one nondeterministic `verify:visual` route in CI: 4 of 30 runs (2026-11-23) — closed 2026-12-06
+- category: tests
+- impact: 5
+- ease: 5
+- detail: the CI visual step shoots every route twice (`SMOKE_RUNS=2`). Across the 30 newest unexpired `visual-smoke-<sha>` artifacts on 2026-11-23 (main and loop branches), 26 runs have no nondeterministic route and 4 flag `cutscene` alone (e.g. artifact 14862273168, `loop/next-187.2` at 79fb2c6). It stays report-only, but a route whose two shots disagree cannot be judged by the gate, and it blocks a "0 nondeterministic routes" claim.
+- traced 2026-11-23: all four flagged CI runs differ in the same 588 pixels, box (298,27)-(366,36) at 390x844: the SKIP `BrassButton` label's glyphs, max channel delta 12, and nothing else. It reproduces locally (`SMOKE_ONLY=cutscene SMOKE_RUNS=5 SMOKE_CHROME=/opt/pw-browsers/chromium npm run verify:visual`): runs 1, 3 and 5 match, runs 2 and 4 match each other, so the label rasterizes in one of two fixed states. Ruled out: an animation on `BrassButton` (it has none), and LCD text antialiasing (`--disable-lcd-text` in `BROWSER_ARGS` still gave 1 nondeterministic route in 2 tries of 5 runs).
+- traced further 2026-11-24 (6-run probes, each tried twice): the differing pixels are not the glyphs but a band of the plate's stretched centre slice, rows 27-36 across x 299-366, behind the label (`KitBackdrop` piece `action-button-idle`, inside a `Pressable`). Ruled out: the button's position (identical every run, x 285.375; snapping the label to whole pixels still flaked), a longer wait before the shot (1500 ms more still flaked), `--disable-gpu-rasterization` and `--disable-gpu`, and no web animation is running at the shot.
+- next: check whether the `Pressable` renders the `-selected` or hovered plate on some runs (log which `KitBackdrop` piece is mounted at the shot, and where the harness leaves the mouse); else read `KitBackdrop`'s nine-slice for a centre slice drawn as a scaled image whose filtering can vary, and draw it at integer size.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1311 -->
+### [x] [perf] Map SVG fix is unproven on a device (perf audit, 2026-10-03) — closed 2026-12-06
+- closed: T played the fixed build on their phone; no lag (T, 2026-12-06).
+- category: bug
+- impact: 8
+- ease: 6
+- detail: T reported the `v0.1.0-checkpoint` preview APK as laggy everywhere.
+  The audit found the Act 1 map drawing its roads in one canvas-wide `<Svg>`
+  (2400dp square), which `react-native-svg` on Android rasterises into one
+  ARGB bitmap of the view's size: 92MB at density 2, 159MB at 2.625, 207MB at
+  3, mounted under every screen. Roads and halos now draw in per-road strips
+  (12 to 17MB per map at density 3; `MapCanvas.raster.test.tsx` holds the
+  budget). The JS thread was ruled out on the web build (no long task at
+  idle or on node select, one 60ms task on travel). No Android device or
+  emulator was available, so the cause is proven from the library source and
+  arithmetic, not from a frame trace.
+- next: build a preview APK from the fix and play it on T's phone. If it
+  still lags, capture `adb shell dumpsys gfxinfo com.axiomancer.mobile` and
+  `dumpsys meminfo` on the map screen before looking elsewhere.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1343 -->
+### [x] [debt] Engine faces still print RIPOSTE / FORETELL / PIERCE words that have no gloss (2026-09-28) — closed 2026-12-06
+- category: debt
+- impact: 2
+- ease: 5
+- detail: after D45 the `riposte` and `foretell` kinds and the
+  `deal.pierce` flag stay in the engine, and the mobile presenter still
+  names them on a face (`combat-encounter.engine.ts`: the riposte face
+  kind, the foretell headline fallback, the FREE rider pairs, the
+  `VITAE · PIERCE` sub-line). No live card reaches those paths, so nothing
+  prints today. A card that returns one of them in a guided session (D37)
+  must re-add the gloss and glyph in the same PR, or the face prints an
+  undefined word.
+- next (guided card session): treat as part of re-admitting the keyword;
+  no loop action while no card carries it.
+- closed 2026-12-06 (T: delete the dead kinds): the `foretell` kind, `deal.pierce` flag and the mobile face paths for them were already gone on main; this closes the last of them, the `riposte` state, its `riposte-fired` event and the mobile float and log line for it, with the tests that only pinned them.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1436 -->
+### [x] Telemetry attribution is best-effort; CI logging path unverified — closed 2026-12-06
+- closed: dropped by T (2026-12-06 triage). CI ticks now write and commit per-session shards, so the CI path is shown working; the attribution guess waits on harness hook fields, with no pull.
+- category: debt
+- impact: 3
+- ease: 4
+- detail: TELEMETRY.md (shipped 2026-07-17, commit 03969cea) scrapes
+  model and main-vs-subagent from the transcript tail because hooks
+  don't expose either directly — expect `unknown` cells and possible
+  misattribution near sidechain boundaries; a call racing a sidechain
+  boundary can be attributed to the wrong side. Also unverified: in
+  cloud ticks, skills arrive as '/command' prompts and should land as
+  slash-prompt rows via UserPromptSubmit — confirm rows appear (and
+  ride the tick's commit) after the first few cloud runs. If the
+  harness later exposes agent id / model in hook input, replace the
+  transcript-tail scrape in .claude/hooks/telemetry.mjs.
+- next: /iterate (verify after next cloud tick; upgrade when harness
+  allows)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1475 -->
+### [x] [1.5] `HazardBoard.tsx` file-length outlier (~815 lines) — closed 2026-12-06
+- category: debt
+- impact: 3
+- ease: 5
+- detail: extraction candidate; several other mobile files are
+  length outliers. Extract sub-components with their own tests.
+- next: /iterate
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1517 -->
+### [x] [finding] Five reachable routes have no play path from a fresh save, only shell-gate edges (FM1d drive, 2026-10-21) (shipped 587e753d and f229f05f, #1865: the map marks each route played with the reason, the drive report names the seam-only ones)
+- category: finding
+- impact: 4
+- ease: 5
+- detail: The feature map marks blacksmith, rest, village, dialogue and labyrinth reachable because every shell gate (BlacksmithGate, RestGate, EventGate, LabyrinthGate) is mounted at the root layout, so each route gets a flow edge from every other. The FM1d drive reaches all five only through a dev seam or a state fixture: the Act 1 walk does not pass a rest or anvil node, Act 1 stages no NPC and no shop (R7e, the STORY dev section lists 0 NPCs), and the labyrinth is late-game. The map's `reachable` is therefore "a gate exists", not "a player gets there". A finer reachability (node kinds on the start maps, staged events) would make the flag honest; until then the drive report marks these routes "dev seam or state fixture only".
+- 2026-11-22: left open. The honest flag needs data the map builder does not read today (node kinds on the start maps and staged events, in `axiomancer-mechanics`), and the shell-gate test (`isShellGateEdge`) lives in `feature-map-render.mjs`, not in `feature-map.evidence.mjs` `reachability`. Flipping gate-only routes to `reachable: false` would change the committed map, the render and the drive report together, and would mark routes a player does reach (by gate) as unreachable. Not a modest change; wants a spec that says what `reachable` means (a gate exists, or a play path exists) before code.
+- plotted: FM3a, FM3b in spec 201 (2026-12-06, T triage). Re-verified on main: rest, village and blacksmith now have play paths (Chapter 1 nodes; `e2e:act1-walk` plays them); dialogue (no NPC staged) and labyrinth (sealed, D54) have none.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/notes.md section=- date=- line=1 -->
+- Defaults taken (no T in the loop): the lint reads every markdown file outside node_modules, axiomancer-mobile, vault and telemetry, and flags only `-e2e.mjs` names that exist under axiomancer-mobile/scripts/ and not the root; a line naming axiomancer-mobile passes. Left alone: plan/AUDIT.md:821 runs `node scripts/audit-capture.mjs` the same way (not a `-e2e` journey, a shared plan file).
+
+- Built inline by the pilot worker. DEFAULTS: call #5 stands as its default, so `ship-data` is hidden with `design`, `moderate`, `ship-asset` and `ship-migration`; `bootstrap` stays visible. Nothing dispatches the five through the Skill tool: `skills/march.md` reads `skills/ship-data.md` by path (Step 3b) and no workflow names the others.
+- One Carried row in `docs/nexus-deviations.md` names the five shims (frontmatter has no local marker).
+- The first half of the Measure (a fresh session's skill list names none of the hidden verbs) cannot be shown from a worker; it needs a fresh interactive session.
+- The harness session reminder asked for a `Co-Authored-By` trailer and a PR footer; both were left out (AGENTS.md rule 2).
+
+- Built inline by the pilot worker. DEFAULTS: call #4 stands as its default: the probes are built and run by hand only (`npm run probe`), and `scripts/loop-pr.test.mjs` holds that no workflow and no `skills/` file names it.
+- The grader reads the session's telemetry shard and its transcript tool calls. A reached verb is a `skill`, `skill-file-read`, `verb-read`, `slash-command` or `slash-prompt` row, a Skill call, or a `/<verb>` offer in the reply, since the hook writes `verb-read` only in a tick a slash prompt opened.
+- A probe session gets only Read, Grep, Glob, Skill and AskUserQuestion (`--tools`), has Bash, Write, Edit and NotebookEdit denied and loads no MCP server (`--strict-mcp-config`), so a wrong route cannot write; the argument list is pinned in `grade.test.mjs`. The hand run was not made here (about ten model sessions); it is for T.
+- The harness session reminder asked for a `Co-Authored-By` trailer and a PR footer; both were left out (AGENTS.md rule 2).
+
+- Built inline by the pilot worker (no nested builder). Defaults taken (no T in the loop):
+- `docs/card-spec.md`: the stale line is T's verbatim ballot answer ("None until Blood Price is measured (R12a)"), so it is kept and annotated (Done: measured in `docs/reports/measured/latest.md`, cite its stamp), as the third answer there already is, rather than rewritten.
+- The lint runs in the root `npm test` through its test file alone (one entry in the `--test` list; the test asserts the repository is green), not also as a separate `node scripts/check-instruction-chain.mjs` step.
+- `.claude/hooks/guard.mjs`: its baseline message pointed at `AGENTS.md` "Measured truth", a section that does not exist; it now points at `docs/truth-sources.md` "Measured truth".
+- Review fix round (#1995, pass with 2 MED): `axiomancer-mechanics/CLAUDE.md` said "No measured baseline" too; it is rewritten, and the lint now reads all six `CLAUDE.md`/`AGENTS.md` files plus the four docs, and checks that every `<file>.md → "<Section>"` a guard message names is a heading in that file. Retro rerun: unchanged.
+
+- Built inline by the pilot worker (209.6). Defaults taken (no T in the loop): the report lives in `reportSettle` (scripts/pr-settle.mjs), behind an optional `env` argument, because `scripts/pr-merge.test.mjs` pins the scan's `reportSettle(() => settleMain({ root: ROOT }))` call; the issue is kept as one open issue whose body is rewritten on each red run (no comment per push); its title, "pr-resolve: a pending file will not settle on main", is apart from heartbeat's red-streak issue (209.5).
+
+- Built inline by the pilot worker (no nested builder). Defaults taken (no T in the loop):
+- What counts as a path: a file (slash plus a known extension) in an inline code span or a link target, outside fenced blocks; its first directory a top-level entry of the repo or `nexus`/`data` (the kit roots); a folder-relative name only as a link or with `./`, `../`. Directories and bare file names are never checked. Anything the repo's `.gitignore` ignores (`.nexus/`, `vault/`, `plan/messy/`, `.review-tooling/`, `devlog/index.html`) or under `.git/` is a run-time path, one rule, no entries.
+- Fenced blocks are never read: they are transcripts and templates for text the verb writes. Tested both ways (a dead path in prose fails, the same string in a fence passes).
+- An allowlist entry that matches nothing fails the lint (stale). Chosen over leniency: a kit sync that drops a link then asks for the entry to go, which keeps the file true.
+- The allowlist holds only kit-owned entries: 13 `nexus/` links, 6 links relative to the kit tree (`../../customization/...`, `../scripts/bootstrap.mjs`, `../setup/bootstrap.example.json`), `data/BACKLOG.md`, `plan/MOD_AUDIT.md`, `brander`, `<content-curator>`.
+- `skills/march.lanes.md` line 420 named the retired `skills/ship-a-phase.md` as history; the backticks around the path came off (one word of prose) so the allowlist needs no non-kit entry.
+- A11: the five pointers now name the git ref `6848a79eb^` (the parent of the v2 upgrade commit), because `archive-pre-revamp` does not hold the RV1, AN1 and AD1 phase files; it holds `plan-a-phase.md` and `steps/01_build_plan.md` too, but one ref for all five is simpler.
+- 99.19 has not landed: the path-resolving helper is `resolveRepoPath` in `scripts/check-skill-anchors.mjs`; 99.19 should reuse it, or move it under itself, never fork it.
+- `skills/review.md` is a pipeline path: this PR waits for T's hand merge.
+- No `docs/nexus-deviations.md` § Carried row added (209.2 owns that file in this run); the lint is Miserere's own script, so no kit text is deviated from.
+
+- Built inline by the pilot worker (209.2). Defaults taken (no T in the loop): the byte budget is 38349, spec A3's rule (AGENTS.md's size on 2026-12-17, 34863 bytes, plus a tenth); the import line must equal `@AGENTS.md` exactly (no indent, no trailing text) and sit outside a code fence; call #6 stands as its default (bearings not imported).
+
+- Built inline by the pilot worker (209.4). Defaults taken (no T in the loop): the lint fails (exit 1) over budget; budgets live only in the exported BUDGETS of scripts/plan-prune.mjs, with plan/CRITIQUE.md raised 500 to 700 per T's end-gate ruling and AUDIT 1200 and CANDIDATES 1900 unchanged; the lint covers the BUDGETS files only, so plan/notes.md (NOTES_CAP, held by the prune) is not linted; the lint runs in root npm test through its test file, the way check-plan-queues does.
+
+- Built inline by the pilot worker. Call: comment names the owner ruling (2026-12-17) and that chunk 210.3 returns CANDIDATES to 1900 | took: as the brief states | why: spec A1.
+- Call: pinned CANDIDATES 2100 as well as AUDIT in the existing defaults test | took: add one assert | why: A1 asks the test to pin the three numbers.
+
+<!-- plan-prune end -->
