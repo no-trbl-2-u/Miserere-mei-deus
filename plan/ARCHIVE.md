@@ -979,3 +979,4 @@
 - 2026-12-21 · 321.4 (alias: EN4d) · The Collier fights at the Wayside Cross in four phases · 954c7013..954c7013 (#2125)
 - 2026-12-22 · 321.5 (alias: EN4e) · The Crags' Rimed Climber and Lightless Brother fight at their nodes · 205ffbba..e7126e87 (#2128)
 - 2026-12-22 · 321.7 (alias: EN4g) · The Tallyman and Lampwright fight in the Deep; ld-8 draws · a9ee2c36..547928b3 (#2130)
+- 2026-12-22 · 321.6 (alias: EN4f) · The Beaconward fights at the Stone Gate with SIGNAL · 6881a83f..91be5850 (#2129)

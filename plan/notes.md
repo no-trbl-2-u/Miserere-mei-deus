@@ -163,3 +163,12 @@ Defaults taken (no question asked; a builder subagent built it, the lead gated i
 
 - Defaults taken: Call It In counts every Pledge played (FREE or PAID); the Tallyman shows a Pledged count, not DEBT; the hot WARD's return of 2 scales with level and skips GUARD; node levels unchanged (321.10 owns them); no portraits (frame fallback); ld-8 and ld-11 carry no node line.
 - All names, move names and words for both foes are DRAFT for T.
+
+Defaults taken (no question asked; a builder subagent built it, the lead gated it):
+
+- He is `beaconward`, a region boss at `bc-15`; the Death Beholder stays in the library and still holds `cw-17` and `ld-16` until 321.4 and 321.8. The node keeps its pinned level 3; his library level is 20 (Chapter 3 band). 321.10 owns the level table.
+- SIGNAL counts each `die-spent` event of the player's card plays this turn; at the start of his turn it rises by 1 if 3 or more were paid, then the count resets. Four new riders: `signal-hit`, `signal-ask`, `signal-gain`, `signal-call`.
+- Have You Seen Him with no die banked on a turn you paid 3 dice raises SIGNAL by 2 (turn-start +1 and the ask's +1), as the table reads.
+- The pane shows a Signal chip with "n of 3 dice paid this turn".
+- All new writing (description, journal, phase entries, final-blow and death lines, move texts) is DRAFT for T.
+- Seen, not fixed: the story overview's Chapter 3 cast table still lists the Beaconward's portrait as `death-beholder` (canon, T's).
