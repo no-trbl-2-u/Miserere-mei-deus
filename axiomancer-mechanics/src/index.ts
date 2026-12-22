@@ -105,6 +105,8 @@ export {
     pledgesPlayedOf, countsPledgesPlayed, statusesOnFoe, hotWardOf,
     // The Beacon Crags: the Lightless Brother's NAMES, the Rimed Climber's GUARD read
     namesOf, carriesNames, guardGainedThisTurn, foeCarriesStatus,
+    // The Beaconward's SIGNAL and the dice you paid toward it
+    signalOf, signalDue, paidDiceOf, carriesSignal, SIGNAL_PAID_DICE,
     // The Charcoal Wood: the Root-Wife's buried cards
     buriedCards, carriesBury,
     // Card rewards and the starting deck

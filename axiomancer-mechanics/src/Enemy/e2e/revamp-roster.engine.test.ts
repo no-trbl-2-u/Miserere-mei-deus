@@ -44,7 +44,7 @@ const RECAST_IDS = [
     'enemy-wreckmaster', 'enemy-saint-beneath',
 ];
 /** The Beacon Crags' own foes, in library order. */
-const CRAGS_IDS = ['enemy-rimed-climber', 'enemy-lightless-brother'];
+const CRAGS_IDS = ['enemy-rimed-climber', 'enemy-lightless-brother', 'enemy-beaconward'];
 /** The Charcoal Wood's own foes, in library order. */
 const WOOD_IDS = ['enemy-night-seller', 'enemy-root-wife', 'enemy-collier'];
 
@@ -55,7 +55,7 @@ describe('the R2 roster', () => {
     it('ENEMY_REGISTRY is exactly sandbag, the three survivors and Chapter 1 normals', () => {
         expect(Object.keys(ENEMY_REGISTRY).sort())
             .toEqual([
-                'bilge-stalker',
+                'beaconward', 'bilge-stalker',
                 'brine-widow', 'cave-choir', 'collier', 'coralback', 'crane-hook', 'curfew-ringer', 'death-beholder',
                 'float-eye', 'gallows-crow',
                 'green-jelly', 'lamplighter', 'lamprey-knot', 'lampwright', 'lightless-brother', 'net-mender',
@@ -155,10 +155,14 @@ describe('the R2 Act 1 pools and pins (D61)', () => {
         ]);
     });
 
-    it.each(ACT1)('$map pins its boss at the door ($door): the Saint Beneath on the Breakwater, the Collier in the Wood, the Death Beholder elsewhere', ({ continent, map, door }) => {
+    /** Each map's door boss: the Saint Beneath, the Collier, the Beaconward, the Death Beholder elsewhere. */
+    const DOOR_BOSS: Record<string, string> = {
+        breakwater: 'saint-beneath', 'charcoal-wood': 'collier', 'beacon-crags': 'beaconward',
+    };
+
+    it.each(ACT1)('$map pins its boss at the door ($door): the Saint Beneath on the Breakwater, the Collier in the Wood, the Beaconward on the Crags, the Death Beholder elsewhere', ({ continent, map, door }) => {
         const payload = encounterAt(continent, map, door);
-        const lord = map === 'breakwater' ? 'saint-beneath' : map === 'charcoal-wood' ? 'collier' : 'death-beholder';
-        expect(payload.enemySlug).toBe(lord);
+        expect(payload.enemySlug).toBe(DOOR_BOSS[map] ?? 'death-beholder');
         expect(payload.isBoss).toBe(true);
         expect(ENEMY_REGISTRY[payload.enemySlug as keyof typeof ENEMY_REGISTRY].difficulty).toBe('boss');
     });
