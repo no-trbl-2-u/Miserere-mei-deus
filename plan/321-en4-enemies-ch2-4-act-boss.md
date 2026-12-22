@@ -184,7 +184,6 @@ Why this is a boss check for 127.8: a plain deck has few big plays, so it borrow
 
 ## Acceptance
 
-- **A8** The Creditor fights at `ld-16` as the Act Boss with the four phases, the Pledge and DEBT as tabled, and his death line hands over the last piece.
 - **A9** Each of the nine new foes has a portrait T picked, with its provenance record (owner-led).
 - **A10** A new report, `docs/reports/chapter2-4-enemies.md`, gives, for every Chapter 2 to 4 fight at its level, turns to kill, lowest-VITAE p10 and the share of fights reaching each phase, for the measured decks. The measured report's `ld-16` row reads the Creditor, marked Act Boss. The Creditor's level is the lowest that gives 127.8's band, or the nearest, recorded with a CRITIQUE row. A measurement, not a gate (D57).
 
@@ -201,12 +200,11 @@ Why this is a boss check for 127.8: a plain deck has few big plays, so it borrow
 
 ## Chunks
 
-Measure: 3 open · 7 closed · next A11
+Measure: 2 open · 8 closed · next A11
 
-- [ ] **321.8** Obadiah Strand, the Creditor, the Act Boss at the Ruined City · L · closes A8 · needs — · alias: EN4h
 - [ ] **321.9** Portraits for the nine new foes (owner-led) · M · closes A9 · needs — · alias: EN4i
   - The art department makes candidates; T picks; the pick ships with its provenance (D?art-licensed). Held for T.
-- [ ] **321.10** The Chapters 2 to 4 tuning table and the Act Boss's level · S · closes A10 · needs 321.8 · alias: EN4j
+- [ ] **321.10** The Chapters 2 to 4 tuning table and the Act Boss's level · S · closes A10 · needs — · alias: EN4j
   - A script over `simulatePacing` and the measured-truth harness. It moves foe levels only, within this spec's bands, and the Creditor's to 127.8's band.
 
 **Gate note:** tests run capped (vitest `--maxWorkers=2`, jest `--maxWorkers=1`), never a bare `npm run verify`. Every build chunk runs the mechanics and mobile gates and root `npm test`.

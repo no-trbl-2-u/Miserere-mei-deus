@@ -24,7 +24,7 @@ import {
 import { effectGlyph } from '@/components/combat/statusGlyphs';
 import { HUE } from '@/theme/axm';
 import { lookupEffect } from '@mechanics';
-import { REAL_DECK_BOSS_FIGHT_FIXTURE, realFightFixture, startRealFight } from '@/test-utils/realFight';
+import { DECK_BOSS_FOE, REAL_DECK_BOSS_FIGHT_FIXTURE, realFightFixture, startRealFight } from '@/test-utils/realFight';
 
 // One program card in the deck gives the fight its weather ledger.
 const WEATHER_CARD: Card = {
@@ -100,7 +100,7 @@ describe('the BLIZZARD cut reaches the intent (A3)', () => {
         // no number), so this reads the Death Beholder.
         const { combat } = startRealFight(
             { ...REAL_DECK_BOSS_FIGHT_FIXTURE, player: { level: 1, baseStats: { heart: 5, body: 5, mind: 5 } } },
-            { deck: ['bc-inferno', 'grey-strike', 'grey-ward', 'grey-word', 'grey-strike', 'grey-ward'], seed: 5 },
+            { deck: ['bc-inferno', 'grey-strike', 'grey-ward', 'grey-word', 'grey-strike', 'grey-ward'], seed: 5, foe: DECK_BOSS_FOE },
         );
         const rolled = rollEncounterDice(combat).state;
         const clear = { ...rolled, guard: 0, player: { ...rolled.player, health: 100 } };
