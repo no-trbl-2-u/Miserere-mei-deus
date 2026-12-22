@@ -12,15 +12,14 @@
  *   - The Saint Beneath (boss) — the sea keep.
  *   - Float-Eye (normal) and the Green Jelly (normal, staged as an elite) —
  *     the Charcoal Wood, the Beacon Crags and the Lantern Deep; HP phases.
- *   - The Death Beholder (boss) — the Beacon Crags' and the Lantern Deep's door
- *     fights, until their own lords land.
+ *   - The Death Beholder (boss) — the Lantern Deep's door fight.
+ *   - The Beacon Crags' own foes: the Rimed Climber (normal, `bc-11`), the
+ *     Lightless Brother (elite, drawn per run against the Green Jelly at
+ *     `bc-8`) and their lord, the Beaconward (boss, the door fight `bc-15`).
  *   - The Collier (boss) — the Charcoal Wood's door fight (`cw-17`), its lord.
  *   - The Charcoal Wood's own foes: the Night-Seller (normal, `cw-16` and
  *     `cw-19`) and the Root-Wife (elite, drawn per run against the Green Jelly
  *     at `cw-12`).
- *   - The Beacon Crags' own foes: the Rimed Climber (normal, `bc-11`) and the
- *     Lightless Brother (elite, drawn per run against the Green Jelly at
- *     `bc-8`).
  *   - The seven foes cut from Chapter 1 now stand later: the Gallows Crow
  *     (`cw-5`) and the Smokehouse Gutter (`cw-10`) in the Charcoal Wood, the
  *     Toll-Keeper (`bc-10`, a two-phase normal) and the Crane-Hook (`bc-13`) in
@@ -1501,6 +1500,97 @@ export const LightlessBrother = createEnemy({
     },
 });
 
+// ─── The Beacon Crags' lord: Silas Penhallow, the Beaconward ────────────────
+//
+// A region boss (authored at the boss's level 2), four HP phases on the boss
+// lines. Every die you pay is fire on his stair: three or more paid in a turn
+// raise his SIGNAL at his next turn start, and Light the Beacon hits harder
+// per SIGNAL. Have You Seen Him (UNKNOWN: its result is yours) takes a banked
+// Reserve die, or with none banked raises the SIGNAL. His words are drafts for T.
+
+const LIGHT_THE_BEACON: EnemyMove = {
+    name: 'Light the Beacon', kind: 'attack',
+    text: '4 damage, +3 per SIGNAL.',
+    damage: 4, rider: { kind: 'signal-hit', damage: 3 },
+};
+const WATCH_THE_STAIR: EnemyMove = {
+    name: 'Watch the Stair', kind: 'defend',
+    text: 'WARD 8. UNBROKEN: SHOCK 1.',
+    ward: 8, unbroken: { shock: 1 },
+};
+const HAVE_YOU_SEEN_HIM: EnemyMove = {
+    name: 'Have You Seen Him', kind: 'unknown',
+    text: 'Takes your newest banked Reserve die. With none banked, SIGNAL +1.',
+    rider: { kind: 'signal-ask', signal: 1 },
+};
+const BEACON_LOOP: readonly EnemyMove[] = [LIGHT_THE_BEACON, WATCH_THE_STAIR, HAVE_YOU_SEEN_HIM];
+
+/** The Stone Gate (`bc-15`), the Beacon Crags' door: he lights the beacon for every fire you pay. */
+export const Beaconward = createEnemy({
+    id: 'enemy-beaconward',
+    name: 'The Beaconward',
+    description: 'He lights the beacon for every fire that comes up the stair, for a master he has never seen.',
+    level: 20,
+    baseStats: enemyStatBudget(20),
+    mapName: 'beacon-crags',
+    difficulty: 'boss',
+    logic: 'boss',
+    // Attack, defend and UNKNOWN from the first phase; each DANGER opens its
+    // phase at the boss lines (75%, 50%, 25%).
+    phases: [
+        { moves: [...BEACON_LOOP] },
+        {
+            entry: { name: 'THE GLASS TURNS', text: 'He climbs to the iron house and turns the glass down the shaft. Under the mountain something sees it.' },
+            danger: {
+                name: 'The Glass Turns', kind: 'danger',
+                text: 'SIGNAL +2. SHOCK 2.',
+                shock: 2, rider: { kind: 'signal-gain', signal: 2 },
+            },
+            moves: [...BEACON_LOOP],
+        },
+        {
+            entry: { name: 'HE ASKS', text: 'He has not spoken in all the years of the gate. He comes down a step and asks you, Have you seen him.' },
+            danger: {
+                name: 'Fire on the Stair', kind: 'danger',
+                text: '6 damage per SIGNAL, then his SIGNAL clears.',
+                rider: { kind: 'signal-call', damage: 6 },
+            },
+            moves: [...BEACON_LOOP],
+        },
+        {
+            entry: { name: 'THE GLASS GOES DOWN', text: 'The beacon gutters out. He opens his coat on his piece, and its light is on his hands and on yours.' },
+            danger: {
+                name: 'He Lights It From His Piece', kind: 'danger',
+                text: 'INFERNO 4 on both of you.',
+                rider: { kind: 'inferno-both', amount: 4 },
+            },
+            moves: [LIGHT_THE_BEACON, LIGHT_THE_BEACON, HAVE_YOU_SEEN_HIM],
+        },
+    ],
+    addedIn: CRAGS_ADDED,
+    tags: ['early-game', 'boss', 'enemy'],
+    journalEntry: {
+        id: 'journal-beaconward',
+        title: 'Silas Penhallow, the Beaconward',
+        body:
+            'He was given the stone gate in a hard year, and a piece of the Lamp to carry, and no word of whom ' +
+            'the signal was for. He was told to light the beacon when fire came up the stair. He lit it for ' +
+            'pedlars and for pilgrims and for a child with a coal in a pot. He broke the arch in the hungry ' +
+            'month so that none would pass unseen. He turned the glass down the shaft as he was bidden. He ' +
+            'watched the stair until the watching took his eyes. No one ever came up out of the mountain to tell him it was enough.',
+    },
+    finalBlowLines: {
+        brutal: 'He goes down on the stair with his coat open and the piece rolls from his hand. The beacon above burns on a while without him, then it goes out.',
+        quiet: 'He sits down on the top step of his gate and looks down the stair, the way he always looked. You take the piece from his hand. He does not ask again.',
+        ironic: 'So small a blow, and the man who watched for every fire on the stair never saw the one that came for him.',
+    },
+    causeLines: {
+        brutal: 'He lights the beacon one more time, from you. The glass turns down the shaft, and under the mountain something sees your fire go out.',
+        broken: 'Every die you paid was fire on his stair, and he signalled every one. Something below has counted them. You sit down at the gate and wait to see who comes.',
+        quiet: 'You lie on the stair with the wind on you. He bends to your face and looks at it a long while. He asks you, Have you seen him. You have not.',
+    },
+});
+
 /** The keep causeway's second elite (phase EN1l): the TIDE rises each turn, and at low tide it is VULNERABLE. */
 export const TideGate = createEnemy({
     id: 'enemy-tide-gate',
@@ -2706,7 +2796,7 @@ export const EnemyLibrary = [
     Wreckmaster,
     SaintBeneath,
     // The Beacon Crags' own foes.
-    RimedClimber, LightlessBrother,
+    RimedClimber, LightlessBrother, Beaconward,
     // The Charcoal Wood's own foes.
     NightSeller, RootWife, Collier,
     // The Lantern Deep's own foes.
@@ -2782,6 +2872,7 @@ export const ENEMY_REGISTRY = {
     // The Beacon Crags' own foes.
     'rimed-climber':      RimedClimber,
     'lightless-brother':  LightlessBrother,
+    'beaconward':         Beaconward,
     // The Charcoal Wood's own foes.
     'night-seller':    NightSeller,
     'root-wife':       RootWife,

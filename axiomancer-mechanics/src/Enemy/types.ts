@@ -340,6 +340,14 @@ export interface EnemyMove {
  *   names-ward               WARD `ward` per NAME.
  *   names-snuff              +`damage` on the hit per NAME; with a status of yours on it, SCOUR `scour`.
  *   names-call               one hit of `damage` per NAME, then NAMES clear.
+ *   signal-hit               +`damage` on the hit per SIGNAL.
+ *   signal-ask               takes your newest banked die; with none banked, SIGNAL +`signal`.
+ *   signal-gain              SIGNAL +`signal`.
+ *   signal-call              one hit of `damage` per SIGNAL, then SIGNAL clears.
+ *
+ * A foe with a SIGNAL rider also gains SIGNAL 1 at the start of its turn if
+ * you paid `SIGNAL_PAID_DICE` or more dice on your turn before it.
+ *
  *   round-bonus              +`damage` on the hit for every round past `after`.
  *   round-fee               one hit of `damage` per round so far, at most `cap`.
  *   bury                     the top `cards` cards of your discard are buried in the foe (its hoard).
@@ -430,6 +438,11 @@ export type EnemyMoveRider =
     | { kind: 'names-ward'; ward: number }
     | { kind: 'names-snuff'; damage: number; scour: number }
     | { kind: 'names-call'; damage: number }
+    // The Beaconward's SIGNAL.
+    | { kind: 'signal-hit'; damage: number }
+    | { kind: 'signal-ask'; signal: number }
+    | { kind: 'signal-gain'; signal: number }
+    | { kind: 'signal-call'; damage: number }
     // The Charcoal Wood: the Night-Seller's clock and the Root-Wife's buried cards.
     | { kind: 'round-bonus'; damage: number; after: number }
     | { kind: 'round-fee'; damage: number; cap: number }

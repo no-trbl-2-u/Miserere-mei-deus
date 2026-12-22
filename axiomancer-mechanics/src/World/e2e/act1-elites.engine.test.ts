@@ -52,10 +52,12 @@ describe.each(ACT1_MAPS)('Act 1 fights on %s / %s (D30, D61)', (continent, mapNa
         return [{ node, payload, foe: roster.get(payload.enemySlug!), difficulty: payloadDifficulty(payload) }];
     });
 
-    it('has exactly one boss — the Saint Beneath on the Breakwater (EN3b), the Collier in the Wood, the Death Beholder elsewhere, on the last fight column or where the map stages it (D61)', () => {
+    it('has exactly one boss — the Saint Beneath on the Breakwater (EN3b), the Collier in the Wood, the Beaconward on the Crags, the Death Beholder elsewhere, on the last fight column or where the map stages it (D61)', () => {
         const bosses = fights.filter(f => f.payload.isBoss);
-        const lord = mapName === 'breakwater' ? 'saint-beneath' : mapName === 'charcoal-wood' ? 'collier' : 'death-beholder';
-        expect(bosses.map(f => f.payload.enemySlug)).toEqual([lord]);
+        const door = mapName === 'breakwater' ? 'saint-beneath'
+            : mapName === 'charcoal-wood' ? 'collier'
+            : mapName === 'beacon-crags' ? 'beaconward' : 'death-beholder';
+        expect(bosses.map(f => f.payload.enemySlug)).toEqual([door]);
         if (staged) {
             expect(bosses[0]!.node.id).toBe(staged.boss);
             expect(bosses[0]!.node.connectedNodes).toEqual([]);
@@ -80,12 +82,9 @@ describe.each(ACT1_MAPS)('Act 1 fights on %s / %s (D30, D61)', (continent, mapNa
         expect(elites.map(f => f.payload.enemySlug)).toEqual(['green-jelly']);
         // The Crags' ruined chapel draws the Green Jelly or the Lightless Brother.
         const cragsDraw = mapName === 'beacon-crags' ? BC_ELITE_DRAWS[elites[0]!.node.id] : undefined;
-        if (cragsDraw) {
-            const drawn = getNodeEventPool(continent, mapName, elites[0]!.node.id)!.entries.map(e => e.payload.kind === 'encounter' ? e.payload.enemySlug : undefined);
-            expect(drawn).toEqual(cragsDraw.map(d => d.slug));
-        }
-        // A later map's drawn elite node draws the Green Jelly or its own elite (the Wood's root graveyard).
-        const draw = mapName === 'charcoal-wood' ? CW_ELITE_DRAWS[elites[0]!.node.id] : undefined;
+        // The Wood's root graveyard draws the Green Jelly or the Root-Wife.
+        const woodDraw = mapName === 'charcoal-wood' ? CW_ELITE_DRAWS[elites[0]!.node.id] : undefined;
+        const draw = cragsDraw ?? woodDraw;
         if (draw) {
             const drawn = getNodeEventPool(continent, mapName, elites[0]!.node.id)!.entries.map(e => e.payload.kind === 'encounter' ? e.payload.enemySlug : undefined);
             expect(drawn).toEqual(draw.map(d => d.slug));

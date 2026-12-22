@@ -158,6 +158,13 @@ export function scaleRider(rider: EnemyMoveRider, scale: (n: number) => number):
         case 'missing-vitae-hit':
         case 'names-read':
             return rider;
+        // The Beaconward's SIGNAL.
+        case 'signal-hit':
+        case 'signal-call':
+            return { ...rider, damage: scale(rider.damage) };
+        case 'signal-ask':
+        case 'signal-gain':
+            return rider;
         // The Charcoal Wood: the Night-Seller's clock, the Root-Wife's buried cards.
         case 'round-bonus':
             return { ...rider, damage: scale(rider.damage) };
@@ -388,6 +395,12 @@ export function planRiderTurn(state: CombatEncounterState, action: CombatThreatA
             case 'names-snuff':
             case 'names-call':
                 effects = planCragsMove(state, effects, rider);
+                break;
+            case 'signal-hit':
+                effects = bumpFirstHit(effects, rider.damage * signalDue(state)).effects;
+                break;
+            case 'signal-call':
+                effects = withHits(effects, [rider.damage * signalDue(state)]);
                 break;
             case 'round-bonus':
             case 'round-fee':
@@ -760,6 +773,14 @@ export function applyRiderAfterMove(
         case 'names-read':
         case 'names-call': {
             const after = cragsAfterMove(state, rider);
+            state = after.state;
+            events.push(...after.events);
+            break;
+        }
+        case 'signal-ask':
+        case 'signal-gain':
+        case 'signal-call': {
+            const after = signalAfterMove(state, rider);
             state = after.state;
             events.push(...after.events);
             break;
@@ -1583,6 +1604,100 @@ function planWoodMove(state: CombatEncounterState, effects: CombatThreatEffect[]
         case 'bury-mend': {
             const mend = rider.mend * buriedCards(state);
             return mend > 0 ? [...effects, { enemyHeal: mend }] : effects;
+        }
+    }
+}
+
+// ─── The Beaconward's SIGNAL ────────────────────────────────────────────────
+//
+// SIGNAL is fight state on the foe (`enemyRiders.signal`), not a keyword. The
+// dice you pay on your turn are counted (`paidDice`, from each play's
+// `die-spent`); at the start of the foe's turn SIGNAL rises 1 if you paid
+// `SIGNAL_PAID_DICE` or more, and the count starts again. Light the Beacon hits
+// harder per SIGNAL, Have You Seen Him takes a banked die or raises SIGNAL,
+// and Fire on the Stair calls the SIGNAL in and clears it.
+
+/** Dice paid in one turn of yours that raise SIGNAL 1 at the foe's next turn start. */
+export const SIGNAL_PAID_DICE = 3;
+
+/** The riders that mark a foe as the Beaconward (it counts the dice you pay). */
+const SIGNAL_RIDERS: readonly EnemyMoveRiderKind[] = ['signal-hit', 'signal-ask', 'signal-gain', 'signal-call'];
+
+/** The Beaconward's SIGNAL as it stands. */
+export function signalOf(state: Pick<CombatEncounterState, 'enemyRiders'>): number {
+    return state.enemyRiders?.signal ?? 0;
+}
+
+/** The dice you have paid since the foe's last turn. */
+export function paidDiceOf(state: Pick<CombatEncounterState, 'enemyRiders'>): number {
+    return state.enemyRiders?.paidDice ?? 0;
+}
+
+/** The SIGNAL the foe's next turn opens with: its SIGNAL, +1 if you paid enough dice. */
+export function signalDue(state: Pick<CombatEncounterState, 'enemyRiders'>): number {
+    return signalOf(state) + (paidDiceOf(state) >= SIGNAL_PAID_DICE ? 1 : 0);
+}
+
+/** True for a foe whose moves read SIGNAL. */
+export function carriesSignal(enemy: Pick<Enemy, 'phases'>): boolean {
+    return enemyCarriesRider(enemy, SIGNAL_RIDERS);
+}
+
+/** After a card play: each die it paid is counted for SIGNAL. */
+export function signalPaidAfterPlay(state: CombatEncounterState, events: readonly CombatEvent[]): CombatEncounterState {
+    if (!carriesSignal(state.enemy)) return state;
+    const paid = events.filter(e => e.kind === 'die-spent').length;
+    if (paid <= 0) return state;
+    return { ...state, enemyRiders: { ...state.enemyRiders, paidDice: paidDiceOf(state) + paid } };
+}
+
+/**
+ * The start of the foe's turn: SIGNAL rises 1 if you paid `SIGNAL_PAID_DICE`
+ * or more dice since its last turn, and the count clears. A foe with no
+ * SIGNAL rider returns the state as is.
+ */
+export function signalFoeTurnStart(state: CombatEncounterState): { state: CombatEncounterState; events: CombatEvent[] } {
+    if (!carriesSignal(state.enemy)) return { state, events: [] };
+    const due = signalDue(state);
+    const rose = due - signalOf(state);
+    const { paidDice: _counted, ...rest } = state.enemyRiders ?? {};
+    return {
+        state: { ...state, enemyRiders: { ...rest, signal: due } },
+        events: rose > 0 ? [{ kind: 'enemy-rider', rider: 'signal-gain', amount: rose }] : [],
+    };
+}
+
+/** What a SIGNAL move leaves: a banked die taken or SIGNAL raised, SIGNAL raised, SIGNAL cleared. */
+function signalAfterMove(
+    state: CombatEncounterState, rider: Extract<EnemyMoveRider, { kind: 'signal-ask' | 'signal-gain' | 'signal-call' }>,
+): { state: CombatEncounterState; events: CombatEvent[] } {
+    const riders = state.enemyRiders ?? {};
+    switch (rider.kind) {
+        case 'signal-ask': {
+            const reserve = state.reserve ?? [];
+            if (reserve.length > 0) {
+                return {
+                    state: { ...state, reserve: reserve.slice(0, -1) },
+                    events: [{ kind: 'enemy-rider', rider: rider.kind, amount: 1 }],
+                };
+            }
+            return {
+                state: { ...state, enemyRiders: { ...riders, signal: signalOf(state) + rider.signal } },
+                events: [{ kind: 'enemy-rider', rider: 'signal-gain', amount: rider.signal }],
+            };
+        }
+        case 'signal-gain':
+            return {
+                state: { ...state, enemyRiders: { ...riders, signal: signalOf(state) + rider.signal } },
+                events: [{ kind: 'enemy-rider', rider: rider.kind, amount: rider.signal }],
+            };
+        case 'signal-call': {
+            const signal = signalOf(state);
+            if (signal <= 0) return { state, events: [] };
+            return {
+                state: { ...state, enemyRiders: { ...riders, signal: 0 } },
+                events: [{ kind: 'enemy-rider', rider: rider.kind, amount: signal }],
+            };
         }
     }
 }

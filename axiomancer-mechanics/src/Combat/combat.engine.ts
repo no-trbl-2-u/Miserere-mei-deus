@@ -90,7 +90,8 @@ import {
 } from './combat.enemy-words.resolve';
 import {
     applyRiderAfterMove, planRiderTurn, playLimitBlock, riderAfterPlay, riderBeforeMove, riderGuardShare,
-    riderAfterSpend, riderStealPerHit, riderTurnEnd, pledgeDebtAfterPlay, hotWardAfterPlay,
+    riderAfterSpend, riderStealPerHit, riderTurnEnd, pledgeDebtAfterPlay, signalFoeTurnStart, signalPaidAfterPlay,
+    hotWardAfterPlay,
 } from './combat.enemy-riders';
 import {
     causewayFightStart, causewayFoeTurnEnd, settleToll, tollOwed, tollOwedBlock,
@@ -548,7 +549,8 @@ export function playCombatCard(
     }
     const core = playCombatCardCore(state, cardRef, useBottom, dieId, rng, x);
     // A Pledge moves the Act Boss's DEBT: FREE lends (+1), PAID repays (-1).
-    const debtState = pledgeDebtAfterPlay(core.state, core.events);
+    // The Beaconward counts the dice you pay for his SIGNAL.
+    const debtState = signalPaidAfterPlay(pledgeDebtAfterPlay(core.state, core.events), core.events);
     const played = debtState === core.state ? core : { ...core, state: debtState };
     const words = enemyWordsAfterPlay(state, played.state, played.events, useBottom, dieId);
     // A rider that lengthens the next status you put on the foe.
@@ -1512,6 +1514,10 @@ export function resolveThreatPhase(stateRaw: CombatEncounterState, rng: () => nu
     // this move's hits) only takes effect once the move actually fires below —
     // a hindered turn never cashes it, so it carries to the foe's next real turn.
     if (!hindered && plan.riders) state = { ...state, enemyRiders: plan.riders };
+    // The Beaconward's SIGNAL rises at its turn start for the dice you paid (`signalDue`, which the plan read).
+    const signalStart = signalFoeTurnStart(state);
+    state = signalStart.state;
+    events.push(...signalStart.events);
 
     let player = state.player;
     let enemy = state.enemy;

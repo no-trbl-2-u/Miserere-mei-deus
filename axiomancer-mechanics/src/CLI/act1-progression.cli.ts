@@ -22,10 +22,11 @@ import {
 
 const SPREADS: readonly StatSpread[] = ['even', 'body-mind', 'body'];
 
-/** The door boss of a node's map: the Saint Beneath on the Breakwater (EN3b, 2026-11-07), the Death Beholder elsewhere. */
-const doorBoss = (nodeId: string) => nodeId.startsWith('bw-')
-    ? { slug: 'saint-beneath', name: 'Saint Beneath' } as const
-    : { slug: 'death-beholder', name: 'Death Beholder' } as const;
+/** The door boss of a node's map, as the map pins it. */
+const doorBoss = (nodeId: string) => {
+    const slug = act1FightLedger().find(f => f.isBoss && f.nodeId === nodeId)!.enemySlug;
+    return { slug, name: ENEMY_REGISTRY[slug].name };
+};
 
 function printWalk(label: string, walk: Act1Walk): void {
     process.stdout.write(`\n${label}: ends level ${walk.finalLevel} (${walk.finalExperience} XP)\n`);

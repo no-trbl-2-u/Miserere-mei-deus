@@ -54,13 +54,13 @@ export const REAL_BOSS_FIGHT_FIXTURE: StateFixture = Object.freeze<StateFixture>
     world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-k2' },
 });
 
-/** An Apprentice at the Beacon Crags' door (bc-15, the Death Beholder), the one foe that still plays a deck. */
+/** An Apprentice at the Lantern Deep's door (ld-16, the Death Beholder), the one foe that still plays a deck. */
 export const REAL_DECK_BOSS_FIGHT_FIXTURE: StateFixture = Object.freeze<StateFixture>({
     ...REAL_BOSS_FIGHT_FIXTURE,
-    id: 'real-fight-apprentice-bc-15',
-    description: 'Apprentice on the Beacon Crags\' bc-15 door (the Death Beholder); `arrive` opens its combat prelude. Mobile combat tests.',
-    seed: 'fixture-real-fight-apprentice-bc-15',
-    world: { continent: 'northern-continent', map: 'beacon-crags', node: 'bc-15' },
+    id: 'real-fight-apprentice-ld-16',
+    description: 'Apprentice on the Lantern Deep\'s ld-16 door (the Death Beholder); `arrive` opens its combat prelude. Mobile combat tests.',
+    seed: 'fixture-real-fight-apprentice-ld-16',
+    world: { continent: 'northern-continent', map: 'lantern-deep', node: 'ld-16' },
 });
 
 /** The default fixture with `player` overrides (level, stats, known cards, …). */

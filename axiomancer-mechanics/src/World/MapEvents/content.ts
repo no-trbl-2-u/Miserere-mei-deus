@@ -992,9 +992,9 @@ const CHARCOAL_WOOD_POOLS: ReadonlyArray<{ nodeId: string; pool: MapEventPool }>
 // ─── The Beacon Crags (Act 1, map 3) ─────────────────────────────────────────
 //
 // The mountains use the caverns' roster and its camp, hazard and
-// loot builders. They add two foes of their own (the Rimed Climber at the arch
-// bridge, the Lightless Brother drawn at the ruined chapel) and no NPC, item
-// or event kind; the
+// loot builders. They add three foes of their own (the Rimed Climber at the
+// arch bridge, the Lightless Brother drawn at the ruined chapel, the Beaconward
+// at the stone gate) and no NPC, item or event kind; the
 // one-line descriptions and the two arrival lines sit on the plate's landmarks (see
 // `Continents/Northern-Continent/beacon-crags.ts`).
 //
@@ -1049,9 +1049,9 @@ export const BC_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
         description: 'Debtors cut the quarry by the block, each block chalked with the sum it pays. The stone goes down the mountain to the city that holds the debt. The overseers keep a book on which cutter will clear his account first. No one has collected.',
     },
     // c5 — the stone gate: the door fight, alone in its column: the exit's only way in.
-    // The Beaconward is the door's Death Beholder; this line names him.
+    // The Beaconward, the Crags' lord, holds it.
     'bc-15': {
-        slug: 'death-beholder', level: BC_DOOR_LEVEL, isBoss: true,
+        slug: 'beaconward', level: BC_DOOR_LEVEL, isBoss: true,
         description: 'Silas Penhallow, the Beaconward, keeps the stone gate. He has watched the stair until his eyes emptied and lit the beacon for every fire that came up it. He never saw the one he lit it for. He asks you, Have you seen him.',
     },
 };
