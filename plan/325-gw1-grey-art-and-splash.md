@@ -98,7 +98,6 @@ flowchart LR
 
 ## Acceptance
 
-- **A1** The launch splash's wordmark is set in Uncial Antiqua, the same face as the title screen's, and nothing in the app's assets is drawn in Pirata One. The title, icon and asset tests pass.
 - **A2** Blow, Ward, Word and the Barnacle each show their own painting from T's grey sheet (the Barnacle's reads obviously as a curse), recorded in `provenance.json`. `card-art.test.ts` and the mobile asset tests pass.
 
 ## Open questions
@@ -112,11 +111,8 @@ flowchart LR
 
 ## Chunks
 
-Measure: 2 open · 0 closed · next A3
+Measure: 1 open · 1 closed · next A3
 
-- [ ] **325.1** The splash wordmark set in Uncial Antiqua · S · closes A1 · needs — · alias: GW1a
-  - Re-render with the script, retire Pirata One if nothing else reads it, update the splash's record.
-  - Measure: the new `splash-icon.png` is uncial beside the title screen's first frame; the icons, store-submission and title tests pass.
 - [ ] **325.2** The grey cards and the Barnacle wear T's paintings · S · closes A2 · needs — · alias: GW1b
   - Held until T supplies `grey/sheet-1.webp`. The prompt is `art-department/masters/cards/prompts/grey.md`. The Barnacle's painting must read obviously as a curse (a dead card), at a glance.
   - Measure: `card-art.test.ts` passes with the new case; no grey card and not the Barnacle resolves to a pool painting or the fallback.

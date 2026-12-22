@@ -188,7 +188,7 @@ const PIP_CLEAR = 9;
 const HAND_NAME_SIZE = 13;
 /** Hand-mode text width: the 90px card less its 1.5px borders and 4px padding. */
 const HAND_TEXT_W = 90 - 3 - 8;
-/** Pirata One capital width per px of font size, letter spacing included, with a little slack. */
+/** Gothic capital width per px of font size, letter spacing included, with a little slack. */
 export const GOTHIC_CAP_EM = 0.43;
 
 /** Hand-mode name size. A multi-word name wraps at its spaces; a single word cannot, so
