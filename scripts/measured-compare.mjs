@@ -8,7 +8,7 @@
 // A history line is `{ date, commit, runs, seed, cells, decks }`; a cell is
 // `{ fight, isBoss, playerLevel, enemyLevel, spread, deck, winRate,
 // meanRounds, lowestVitaeFractionMean, lowestVitaeFractionP10,
-// playerHpTakenMean, selfBurnMean }`, and a sampled-family cell (phase EM1)
+// playerHpTakenMean, selfBurnMean }` (the Act Boss's cells add `actBoss`), and a sampled-family cell (phase EM1)
 // adds `winRateMin`, `winRateMax`, `lowestVitaeFractionP10Min` and
 // `lowestVitaeFractionP10Max`; a family's `decks` entry carries `family: true`.
 // A line may also carry `rewardLanes` (phase CH1d): one row per roster
@@ -192,7 +192,7 @@ const OPTIONAL_CELL_FIELDS = Object.freeze([
  */
 export function historyLine(report, { date, commit }) {
   const cells = report.cells.map((c) => ({
-    fight: c.fight, isBoss: c.isBoss, playerLevel: c.playerLevel, enemyLevel: c.enemyLevel,
+    fight: c.fight, isBoss: c.isBoss, ...(c.actBoss ? { actBoss: true } : {}), playerLevel: c.playerLevel, enemyLevel: c.enemyLevel,
     spread: c.spread, deck: c.deck,
     winRate: c.winRate, meanRounds: c.meanRounds,
     lowestVitaeFractionMean: c.lowestVitaeFractionMean, lowestVitaeFractionP10: c.lowestVitaeFractionP10,
@@ -241,7 +241,8 @@ function tableRows(line, filter = () => true, { families = false } = {}) {
     const row = line.cells.filter((c) => c.fight === fight)
     const first = row[0]
     const cols = decks.flatMap((d) => spreads.map((s) => text(row.find((c) => c.deck === d && c.spread === s))))
-    rows.push(`| ${fight}${first.isBoss ? ' (door)' : ''} | L${first.playerLevel} v L${first.enemyLevel} | ${cols.join(' | ')} |`)
+    const mark = first.actBoss ? ' (door, Act Boss)' : first.isBoss ? ' (door)' : ''
+    rows.push(`| ${fight}${mark} | L${first.playerLevel} v L${first.enemyLevel} | ${cols.join(' | ')} |`)
   }
   return rows
 }

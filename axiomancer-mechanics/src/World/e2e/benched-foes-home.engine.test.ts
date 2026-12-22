@@ -33,13 +33,13 @@ type Home = {
 
 /** The seven nodes and the foe each one holds, from the roster tables. */
 const HOMES: readonly Home[] = [
-    { node: 'cw-5', continent: 'coastal-continent', map: 'charcoal-wood', slug: 'gallows-crow', level: 2 },
-    { node: 'cw-10', continent: 'coastal-continent', map: 'charcoal-wood', slug: 'smokehouse-gutter', level: 2 },
-    { node: 'bc-10', continent: 'northern-continent', map: 'beacon-crags', slug: 'toll-keeper', level: 3 },
-    { node: 'bc-13', continent: 'northern-continent', map: 'beacon-crags', slug: 'crane-hook', level: 4 },
-    { node: 'ld-3', continent: 'northern-continent', map: 'lantern-deep', slug: 'lamprey-knot', level: 3 },
-    { node: 'ld-12', continent: 'northern-continent', map: 'lantern-deep', slug: 'wreck-picker', level: 4 },
-    { node: 'ld-13', continent: 'northern-continent', map: 'lantern-deep', slug: 'curfew-ringer', level: 4 },
+    { node: 'cw-5', continent: 'coastal-continent', map: 'charcoal-wood', slug: 'gallows-crow', level: 10 },
+    { node: 'cw-10', continent: 'coastal-continent', map: 'charcoal-wood', slug: 'smokehouse-gutter', level: 10 },
+    { node: 'bc-10', continent: 'northern-continent', map: 'beacon-crags', slug: 'toll-keeper', level: 12 },
+    { node: 'bc-13', continent: 'northern-continent', map: 'beacon-crags', slug: 'crane-hook', level: 12 },
+    { node: 'ld-3', continent: 'northern-continent', map: 'lantern-deep', slug: 'lamprey-knot', level: 13 },
+    { node: 'ld-12', continent: 'northern-continent', map: 'lantern-deep', slug: 'wreck-picker', level: 14 },
+    { node: 'ld-13', continent: 'northern-continent', map: 'lantern-deep', slug: 'curfew-ringer', level: 14 },
 ];
 
 const TABLES = { 'charcoal-wood': CW_ENCOUNTER_FOES, 'beacon-crags': BC_ENCOUNTER_FOES, 'lantern-deep': LD_ENCOUNTER_FOES };

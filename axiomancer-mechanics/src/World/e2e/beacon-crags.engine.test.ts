@@ -111,7 +111,7 @@ describe('the Beacon Crags\' events (D29)', () => {
         expect(second.state.world.currentMap.consumedNodes).toContain('bc-1');
     });
 
-    it('pins every fight low: 3 on the upper mountain, 4 below the gorge', () => {
+    it('pins every fight: normals at 12, the elite at 13, the Beaconward at 20', () => {
         const fights = payloads.filter(p => p.kind === 'encounter');
         expect(fights).toHaveLength(6);
         for (const payload of fights) {
@@ -121,8 +121,8 @@ describe('the Beacon Crags\' events (D29)', () => {
             expect(EnemyLibrary).toContain(foe);
             // A new foe shows the frame engine's fallback until its portrait is picked, never another foe's face.
             if (foe.portraitAsset !== undefined) expect(foe.portraitAsset).toBe(payload.enemySlug);
-            expect(payload.level).toBeGreaterThanOrEqual(3);
-            expect(payload.level).toBeLessThanOrEqual(4);
+            if (payload.isBoss) expect(payload.level).toBe(20);
+            else expect([12, 13]).toContain(payload.level);
         }
     });
 

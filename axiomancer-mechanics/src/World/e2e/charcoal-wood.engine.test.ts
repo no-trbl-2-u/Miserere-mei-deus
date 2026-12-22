@@ -98,14 +98,14 @@ describe('the Charcoal Wood\'s events (D29)', () => {
         expect(resolveMapEvent(first.state).event.kind).toBe('none');
     });
 
-    it('pins every fight to a low level, never above the Act 1 door fight\'s level (3)', () => {
+    it('pins every fight: 10 and 11 around the wood, the Collier at 19', () => {
         const fights = payloads.filter(p => p.kind === 'encounter');
         expect(fights).toHaveLength(7);
         for (const payload of fights) {
             if (payload.kind !== 'encounter') continue;
             expect(payload.enemySlug).toBeDefined();
-            expect(payload.level).toBeGreaterThanOrEqual(2);
-            expect(payload.level).toBeLessThanOrEqual(3);
+            if (payload.isBoss) expect(payload.level).toBe(19);
+            else expect([10, 11]).toContain(payload.level);
         }
     });
 
