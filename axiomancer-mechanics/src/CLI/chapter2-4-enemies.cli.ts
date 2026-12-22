@@ -107,7 +107,7 @@ export interface ChapterCell {
     lowestVitaeP10: number;
     /** Mean player turns over the won fights; NaN when none was won. */
     turnsToKill: number;
-    /** Share of fights that entered each of the foe's phases, phase 1 first. */
+    /** Share of fights that entered each of the foe's phases, in order. */
     phaseShares: number[];
 }
 

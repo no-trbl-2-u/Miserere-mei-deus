@@ -109,7 +109,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mechanics/src/Atlas/atlas.data.test.ts, axiomancer-mechanics/src/CLI/e2e/cli.docs-examples.engine.test.ts, axiomancer-mechanics/src/CLI/e2e/combat.cli.engine.test.ts, ..."
+        "source": "axiomancer-mechanics/src/Atlas/atlas.data.test.ts, axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts, axiomancer-mechanics/src/CLI/e2e/cli.docs-examples.engine.test.ts, ..."
       },
       "needsPitch": {
         "value": false,
