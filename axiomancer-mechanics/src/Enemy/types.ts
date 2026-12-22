@@ -328,6 +328,11 @@ export interface EnemyMove {
  *   debt-call                one hit of `damage` per DEBT, then DEBT halves (round down).
  *   debt-every-lamp          +`damage` on the hit per DEBT; at DEBT 0 there is no hit and the foe
  *                            takes VULNERABLE `pct`% for `turns` instead.
+ *   round-bonus              +`damage` on the hit for every round past `after`.
+ *   round-fee                one hit of `damage` per round so far, at most `cap`.
+ *   bury                     the top `cards` cards of your discard are buried in the foe (its hoard).
+ *   bury-mend                it MENDs `mend` per buried card; with `returns`, the buried cards then come back to your hand.
+ *   seize-if-through         if a hit gets through your GUARD, SEIZED on your `die` die.
  */
 export type EnemyMoveRider =
     | { kind: 'unplayed-card-bonus'; damage: number }
@@ -398,7 +403,13 @@ export type EnemyMoveRider =
     | { kind: 'debt-ward'; ward: number }
     | { kind: 'debt-compound'; per: number }
     | { kind: 'debt-call'; damage: number }
-    | { kind: 'debt-every-lamp'; damage: number; pct: number; turns: number };
+    | { kind: 'debt-every-lamp'; damage: number; pct: number; turns: number }
+    // The Charcoal Wood: the Night-Seller's clock and the Root-Wife's buried cards.
+    | { kind: 'round-bonus'; damage: number; after: number }
+    | { kind: 'round-fee'; damage: number; cap: number }
+    | { kind: 'bury'; cards: number }
+    | { kind: 'bury-mend'; mend: number; returns?: boolean }
+    | { kind: 'seize-if-through'; die: 'heart' | 'body' | 'mind' };
 
 /** A rider's kind, e.g. `half-guard`. */
 export type EnemyMoveRiderKind = EnemyMoveRider['kind'];
