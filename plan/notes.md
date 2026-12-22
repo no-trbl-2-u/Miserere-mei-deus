@@ -195,3 +195,5 @@ Defaults taken (no question asked; a builder subagent built it, the lead gated i
 
 - The draft lane line shows on the post-combat draft only, not on a quest's card draft.
 - The line shows whenever a set fills a slot, relics alone included.
+
+Defaults taken: the HazardCard `GOTHIC_CAP_EM` constant is kept (measured, not font-bound); only its comment was reworded.
