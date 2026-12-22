@@ -111,6 +111,20 @@
 
 ## Pending
 
+### [ ] [tests] `narrate-tune.test.mjs:67`: A7 (the proposal holds diff, scores, agreement, three drafts) is proven only on `renderProposal`… (PR #2155 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2155 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2155#issuecomment-7972473103). `scripts/skill-tune/narrate-tune.test.mjs:67`: [tests] A7 (the proposal holds diff, scores, agreement, three drafts) is proven only on `renderProposal` output from a fake model; no test reads the committed `plan/ballots/tuning/narrate-2026-12-22.md` or `docs/reports/skill-tune/narrate-round.md`, so a malformed or missing staged file would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `narrate-tune.test.mjs:39`: The only test of the real change set skips when `origin/main` is absent and returns with no… (PR #2155 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2155 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2155#issuecomment-7972473103). `scripts/skill-tune/narrate-tune.test.mjs:39`: [tests] The only test of the real change set skips when `origin/main` is absent and returns with no assertion when no narrate proposal is in the diff; `main()` (the refusal and the file writes) has no test, so A8 is enforced only by the pure `checkChangeSet` unit tests.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `the-lamp.md:34`: The canon contradicts itself on the boy's shadow. (PR #2136 review, 2026-12-22)
 - category: process
 - impact: 5
