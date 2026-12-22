@@ -184,8 +184,6 @@ Why this is a boss check for 127.8: a plain deck has few big plays, so it borrow
 
 ## Acceptance
 
-- **A3** The Night-Seller and the Root-Wife play exactly their table's moves; `cw-12` draws the Root-Wife or the Green Jelly per run; an e2e fights each Wood node.
-- **A4** The Collier fights at `cw-17` with his four phases, entries and DANGERs as tabled.
 - **A5** The Rimed Climber and the Lightless Brother play their moves; `bc-8` draws per run; an e2e fights each Crags node.
 - **A6** The Beaconward fights at `bc-15`; SIGNAL counts paid dice as tabled; tests resolve his UNKNOWN move both ways.
 - **A7** The Tallyman and the Lampwright play their moves; `ld-8` draws per run; an e2e fights each Deep node.
@@ -206,12 +204,8 @@ Why this is a boss check for 127.8: a plain deck has few big plays, so it borrow
 
 ## Chunks
 
-Measure: 8 open · 2 closed · next A11
+Measure: 6 open · 4 closed · next A11
 
-- [ ] **321.3** The Wood's Night-Seller and Root-Wife · L · closes A3 · needs — · alias: EN4c
-  - New riders: round-count bonus, buried cards (on the hoard path), MEND per buried card.
-- [ ] **321.4** Absalom Tarr, the Collier, at the Wayside Cross · M · closes A4 · needs 321.3 · alias: EN4d
-  - New rider: bonus if his WARD held last turn.
 - [ ] **321.5** The Crags' Rimed Climber and Lightless Brother · L · closes A5 · needs — · alias: EN4e
   - New riders: no-GUARD bonus, missing-VITAE hit, NAMES (on the Cave Choir's verse path), WARD per NAME.
 - [ ] **321.6** Silas Penhallow, the Beaconward, at the Stone Gate · M · closes A6 · needs 321.5 · alias: EN4f
@@ -219,9 +213,9 @@ Measure: 8 open · 2 closed · next A11
 - [ ] **321.7** The Deep's Tallyman and Lampwright · L · closes A7 · needs — · alias: EN4g
   - New rider: hot WARD (a DEAL into it returns 2).
 - [ ] **321.8** Obadiah Strand, the Creditor, the Act Boss at the Ruined City · L · closes A8 · needs 321.7 · alias: EN4h
-- [ ] **321.9** Portraits for the nine new foes (owner-led) · M · closes A9 · needs 321.3, 321.5, 321.7 · alias: EN4i
+- [ ] **321.9** Portraits for the nine new foes (owner-led) · M · closes A9 · needs 321.5, 321.7 · alias: EN4i
   - The art department makes candidates; T picks; the pick ships with its provenance (D?art-licensed). Held for T.
-- [ ] **321.10** The Chapters 2 to 4 tuning table and the Act Boss's level · S · closes A10 · needs 321.4, 321.6, 321.8 · alias: EN4j
+- [ ] **321.10** The Chapters 2 to 4 tuning table and the Act Boss's level · S · closes A10 · needs 321.6, 321.8 · alias: EN4j
   - A script over `simulatePacing` and the measured-truth harness. It moves foe levels only, within this spec's bands, and the Creditor's to 127.8's band.
 
 **Gate note:** tests run capped (vitest `--maxWorkers=2`, jest `--maxWorkers=1`), never a bare `npm run verify`. Every build chunk runs the mechanics and mobile gates and root `npm test`.

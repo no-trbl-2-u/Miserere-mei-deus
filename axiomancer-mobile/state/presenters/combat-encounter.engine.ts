@@ -45,8 +45,8 @@ import {
     LOW_TIDE, LOW_TIDE_VULNERABLE_PCT, TIDE_MAX,
     type ProgramShortfall,
 } from '@mechanics';
-// The Act Boss's DEBT chip, and the Lantern Deep's Pledges played and hot WARD.
-import { carriesDebt, countsPledgesPlayed, debtOf, hotWardOf, pledgesPlayedOf } from '@mechanics';
+// The Act Boss's DEBT chip, the Lantern Deep's Pledges played and hot WARD, and the Charcoal Wood's buried cards.
+import { carriesBury, carriesDebt, countsPledgesPlayed, debtOf, hotWardOf, pledgesPlayedOf } from '@mechanics';
 // The card-text projection. The detail panel's printed clauses are DERIVED in
 // mechanics from the effect data; this presenter only formats them (keyword
 // casing, separators, de-abbreviation). It never decides what is in the list.
@@ -2135,7 +2135,10 @@ export function foeCounterChips(state: CombatEncounterState, side: 'enemy' | 'pl
         if (held > 0) out.push(chip('held', 'Held', held, '◍', GLYPH_COLORS.control, ENEMY_COUNTER_GLOSS.held));
         if ((r.tolls ?? 0) > 0) out.push(chip('toll', 'Toll', r.tolls!, '♪', GLYPH_COLORS.dot, ENEMY_COUNTER_GLOSS.toll));
         const hoard = r.hoard?.length ?? 0;
-        if (hoard > 0) {
+        if (hoard > 0 && carriesBury(state.enemy)) {
+            out.push(chip('buried', 'Buried', hoard, '◈', GLYPH_COLORS.control, ENEMY_COUNTER_GLOSS.buried,
+                `${hoard} card${hoard === 1 ? '' : 's'} buried from your discard`));
+        } else if (hoard > 0) {
             out.push(chip('hoard', 'Hoard', hoard, '◈', GLYPH_COLORS.control, ENEMY_COUNTER_GLOSS.hoard,
                 `${hoard} card${hoard === 1 ? '' : 's'} taken from your discard`));
         }
@@ -2290,6 +2293,7 @@ const ENEMY_COUNTER_GLOSS = {
     held: 'Cards the foe has swallowed, out of your discard. They drop back into your discard when it spits them out.',
     toll: 'Tolls the foe has rung this fight. Each new Toll hits harder for every one already rung.',
     hoard: 'Cards the foe has taken from your discard. Its moves grow with the hoard, and they come back when it dies.',
+    buried: 'Cards the foe has buried from your discard. It MENDs for each, and its DANGERs give them back to your hand.',
     ledger: 'The Tithe-Collector counts every card you scrap and every Conviction you spend. His Audit reads it, then it clears.',
     curfew: "A curfew: this turn only this many more cards can be played, FREE or PAID. It ends at the foe's next turn.",
     verse: 'Verses the choir has sung. Each Hymn adds one. Crescendo hits for each. The Amen spends them all, hitting and mending for each.',
@@ -2376,6 +2380,7 @@ export function weatherChips(state: CombatEncounterState, side: 'enemy' | 'playe
 /** How long each enemy word's chip lasts, where it is not "the foe's next turn". */
 const ENEMY_WORD_SPAN: Record<string, string> = {
     'enemy-counter-hoard': 'until the foe dies',
+    'enemy-counter-buried': 'until its DANGER gives them back',
     'enemy-counter-ledger': 'until its Audit clears it',
     'enemy-word-brine': 'until the end of your next turn',
     'enemy-word-tangle': 'until that many cards are played',

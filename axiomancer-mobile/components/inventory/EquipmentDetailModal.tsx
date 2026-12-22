@@ -160,6 +160,16 @@ export function EquipmentDetailModal({ vm, onClose, onEquip, onUnequip }: Equipm
                                     {vm.lane !== null && (
                                         <Text style={styles.laneLine} testID="equip-detail-lane">{vm.lane}</Text>
                                     )}
+
+                                    {/* The lane set: its count, then what the next tier gives. */}
+                                    {vm.set !== null && (
+                                        <View testID="equip-detail-set">
+                                            <Text style={styles.laneLine} testID="equip-detail-set-line">{vm.set.line}</Text>
+                                            {vm.set.next !== null && (
+                                                <Text style={styles.setNext} testID="equip-detail-set-next">{vm.set.next}</Text>
+                                            )}
+                                        </View>
+                                    )}
                                 </View>
                             </View>
 
@@ -333,6 +343,13 @@ const useStyles = makeStyles((AXM) => ({
         lineHeight: 17,
         color: AXM.sulfur,
         marginTop: 8,
+    },
+    setNext: {
+        fontFamily: TYPE_ROLES.cardRules.fontFamily,
+        fontSize: 12,
+        lineHeight: 17,
+        color: AXM.bone,
+        marginTop: 2,
     },
     // Deliberately borderless — the owner's one exception to the rounded-edge rule.
     flavor: {

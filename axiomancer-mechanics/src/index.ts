@@ -103,6 +103,8 @@ export {
     debtOf, carriesDebt, pledgesInHand,
     // The Lantern Deep: the Pledges played, the statuses on the foe, hot WARD
     pledgesPlayedOf, countsPledgesPlayed, statusesOnFoe, hotWardOf,
+    // The Charcoal Wood: the Root-Wife's buried cards
+    buriedCards, carriesBury,
     // Card rewards and the starting deck
     COMBAT_REWARD_POOL, STARTING_CARD_IDS, rollCombatCardRewards, rewardPoolFor, addRewardCard,
     CARD_REWARD_RARITY_WEIGHTS, rewardRarityOrder,

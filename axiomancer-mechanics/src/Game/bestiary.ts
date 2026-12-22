@@ -116,8 +116,10 @@ export const BESTIARY_REGIONS: ReadonlyArray<{
             { slug: 'float-eye', rank: 'normal' },
             { slug: 'gallows-crow', rank: 'normal' },
             { slug: 'smokehouse-gutter', rank: 'normal' },
+            { slug: 'night-seller', rank: 'normal' },
             { slug: 'green-jelly', rank: 'elite' },
-            { slug: 'death-beholder', rank: 'boss' },
+            { slug: 'root-wife', rank: 'elite' },
+            { slug: 'collier', rank: 'boss' },
         ],
     },
     {

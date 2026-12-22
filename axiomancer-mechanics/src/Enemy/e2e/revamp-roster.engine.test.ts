@@ -43,6 +43,8 @@ const RECAST_IDS = [
     'enemy-quay-crab', 'enemy-coralback', 'enemy-saltwick-swarm', 'enemy-bilge-stalker',
     'enemy-wreckmaster', 'enemy-saint-beneath',
 ];
+/** The Charcoal Wood's own foes, in library order. */
+const WOOD_IDS = ['enemy-night-seller', 'enemy-root-wife', 'enemy-collier'];
 
 /** The Lantern Deep's own foes, in library order. */
 const DEEP_IDS = ['enemy-tallyman', 'enemy-lampwright'];
@@ -52,10 +54,10 @@ describe('the R2 roster', () => {
         expect(Object.keys(ENEMY_REGISTRY).sort())
             .toEqual([
                 'bilge-stalker',
-                'brine-widow', 'cave-choir', 'coralback', 'crane-hook', 'curfew-ringer', 'death-beholder',
+                'brine-widow', 'cave-choir', 'collier', 'coralback', 'crane-hook', 'curfew-ringer', 'death-beholder',
                 'float-eye', 'gallows-crow',
-                'green-jelly', 'lamplighter', 'lamprey-knot', 'lampwright', 'net-mender', 'quay-crab',
-                'saint-beneath', 'saltwick-swarm',
+                'green-jelly', 'lamplighter', 'lamprey-knot', 'lampwright', 'net-mender', 'night-seller', 'quay-crab',
+                'root-wife', 'saint-beneath', 'saltwick-swarm',
                 'sandbag', 'smokehouse-gutter', 'tallyman', 'tide-gate',
                 'tithe-collector', 'toll-keeper', 'wreck-picker', 'wrecker', 'wreckmaster',
             ]);
@@ -66,6 +68,7 @@ describe('the R2 roster', () => {
             'enemy-toll-keeper', 'enemy-tide-gate',
             'enemy-death-beholder',
             ...RECAST_IDS,
+            ...WOOD_IDS,
             ...DEEP_IDS,
         ]);
         expect([...LIVE_ENEMY_IDS].sort())
@@ -74,7 +77,7 @@ describe('the R2 roster', () => {
                 'enemy-lamplighter', 'enemy-wrecker',
                 ENEMY_REGISTRY.sandbag.id,
                 'enemy-toll-keeper', 'enemy-tide-gate',
-                ...RECAST_IDS, ...DEEP_IDS,
+                ...RECAST_IDS, ...WOOD_IDS, ...DEEP_IDS,
             ].sort());
     });
 
@@ -146,9 +149,10 @@ describe('the R2 Act 1 pools and pins (D61)', () => {
         ]);
     });
 
-    it.each(ACT1)('$map pins its boss at the door ($door): the Saint Beneath on the Breakwater, the Death Beholder elsewhere', ({ continent, map, door }) => {
+    it.each(ACT1)('$map pins its boss at the door ($door): the Saint Beneath on the Breakwater, the Collier in the Wood, the Death Beholder elsewhere', ({ continent, map, door }) => {
         const payload = encounterAt(continent, map, door);
-        expect(payload.enemySlug).toBe(map === 'breakwater' ? 'saint-beneath' : 'death-beholder');
+        const lord = map === 'breakwater' ? 'saint-beneath' : map === 'charcoal-wood' ? 'collier' : 'death-beholder';
+        expect(payload.enemySlug).toBe(lord);
         expect(payload.isBoss).toBe(true);
         expect(ENEMY_REGISTRY[payload.enemySlug as keyof typeof ENEMY_REGISTRY].difficulty).toBe('boss');
     });

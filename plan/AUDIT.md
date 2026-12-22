@@ -15,6 +15,18 @@
 > Pass narrative through the eleventh pass (2026-09-24) and resolved rows
 > moved verbatim to `archive-pre-revamp:plan/archive/AUDIT_2026.md` (TRIM THE FAT T4, 2026-09-25).
 
+### [ ] [MED] The draft screen's lane line has no test from the store to the screen (review of #2122, 320.2)
+- category: review-finding
+- impact: 4
+- ease: 7
+- next: `axiomancer-mobile/state/presenters/__tests__/lane-set.engine.test.tsx:155` gives `laneLine` straight to `CombatRewardsOverlay`, and the store test checks `combatReward.laneLine` on its own. Nothing tests the step between them: `CombatEncounterPanel` reads `combatReward.laneLine` and passes it to `VictoryScreen`, which forwards it to the overlay. Add a render test that runs that whole path.
+
+### [ ] [MED] The Act 1 door tests and the door report still use the Death Beholder at cw-17 (review of #2125, 321.4)
+- category: review-finding
+- impact: 5
+- ease: 8
+- next: `doorBossSlug` in `axiomancer-mechanics/src/Game/act1-progression.test.ts:11` and `doorBoss()` in `src/CLI/act1-progression.cli.ts:28` return `death-beholder` for every door not on `bw-`. The Collier now holds cw-17, and the Beaconward and the Creditor take bc-15 and ld-16. Map each door to the foe the fight ledger pins there.
+
 ### [ ] [MED] The Pledge's PAID face reads "utility" at non-neutral stats (review of #2115, 321.1)
 - category: review-finding
 - impact: 6
@@ -74,6 +86,27 @@
 - next: `/iterate`: the recorder stamps one `hand-drawn` at ms 0
 
 ## Pending
+
+### [ ] [process] `act1-progression.test.ts:11`: `doorBossSlug` maps every non-`bw-` door to `death-beholder`, but this PR moves `cw-17` to the… (PR #2125 review, 2026-12-22)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2125 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2125#issuecomment-7928810431). `axiomancer-mechanics/src/Game/act1-progression.test.ts:11`: [control] `doorBossSlug` maps every non-`bw-` door to `death-beholder`, but this PR moves `cw-17` to the Collier; the "winnable, not free" and "still free" door tests (lines 76, 87) simulate the Death Beholder at cw-17 and never exercise the new boss. They pass while testing the wrong foe (the Collier shares the Death Beholder's door numbers, so this is a proxy, not a check).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `act1-progression.cli.ts:28`: `doorBoss()` hardcodes `death-beholder` for every non-`bw-` node, so the door win-rate report and… (PR #2125 review, 2026-12-22)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2125 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2125#issuecomment-7928810431). `axiomancer-mechanics/src/CLI/act1-progression.cli.ts:28`: [control] `doorBoss()` hardcodes `death-beholder` for every non-`bw-` node, so the door win-rate report and `printWalk` label cw-17 as the Death Beholder, not the Collier that `act1FightLedger` now pins there.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `lane-set.engine.test.tsx:155`: The draft-line test hands `laneLine` to `CombatRewardsOverlay` directly, and the store test checks… (PR #2122 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2122 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2122#issuecomment-7927958494). `axiomancer-mobile/state/presenters/__tests__/lane-set.engine.test.tsx:155`: [tests] The draft-line test hands `laneLine` to `CombatRewardsOverlay` directly, and the store test checks the slice separately. The `CombatEncounterPanel` to `VictoryScreen` to overlay hop is untested, so dropping either leaves every test green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [ ] [process] `game-model.md:424`: Page still says the Toll-Keeper is a level 8 three-phase elite drawn 50/50 with the Tide-Gate at… (PR #2118 review, 2026-12-21)
 - category: process

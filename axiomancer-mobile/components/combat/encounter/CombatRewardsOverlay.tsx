@@ -14,8 +14,9 @@
  *  2. SKIP IS A CHOICE, not an escape hatch. It is styled as a peer of TAKE,
  *     not a greyed-out afterthought. The Threadbare Office exists to teach
  *     that a lean deck draws its good cards more often. The panel prints no
- *     small print: no eyebrow, no sub-line, no note under TAKE NOTHING or
- *     TAKE CARD. The elite UPGRADE INSTEAD button keeps its own note.
+ *     small print: no eyebrow, no note under TAKE NOTHING or TAKE CARD. Its
+ *     one line under the title names the lane set that fills a slot. The
+ *     elite UPGRADE INSTEAD button keeps its own note.
  *
  * After an elite fight the draft carries a second option (Phase UP1f): one
  * upgrade of a card the player owns, drawn at random by the engine. UPGRADE
@@ -88,6 +89,7 @@ export function CombatRewardsOverlay({
     onPick,
     upgradeRows = null,
     onUpgrade,
+    laneLine = null,
     ground = false,
     header = null,
 }: {
@@ -98,6 +100,8 @@ export function CombatRewardsOverlay({
     upgradeRows?: readonly CardUpgradeRowVM[] | null;
     /** Commits the upgrade of `cardId`, from the shared picker's confirm. */
     onUpgrade?: (cardId: string) => void;
+    /** The lane set behind the first offers, under the title. */
+    laneLine?: string | null;
     /** The victory screen's offer (FE1b): the screen's dark ground, no vellum,
      *  the buttons on the brass plate, the whole screen scrolling under `header`. */
     ground?: boolean;
@@ -147,7 +151,10 @@ export function CombatRewardsOverlay({
     const panel = (
             <View style={ground ? styles.groundPanel : v ? styles.vPanel : [styles.panel, { borderColor: AXM.sulfur }]} testID="combat-rewards-panel">
                 {v && <KitBackdrop piece="modal-panel-vellum" />}
-                <Text style={[styles.title, v && styles.vBody, styles.titleGap]}>{SPOILS_OFFER_TITLE}</Text>
+                <Text style={[styles.title, v && styles.vBody, !laneLine && styles.titleGap]}>{SPOILS_OFFER_TITLE}</Text>
+                {laneLine ? (
+                    <Text style={[styles.laneLine, v && styles.vBody]} testID="combat-reward-lane-line">{laneLine}</Text>
+                ) : null}
 
                 <View style={[styles.offerRow, v && styles.vOfferRow]}>
                     {offers.map((card) => {
@@ -370,6 +377,7 @@ const useStyles = makeStyles((AXM) => ({
     panel: { width: '100%', maxWidth: 420, borderWidth: 2, backgroundColor: AXM.panelBg, paddingHorizontal: 12, paddingVertical: 16, alignItems: 'center' },
     title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 20, color: AXM.parchment, textAlign: 'center' },
     titleGap: { marginBottom: 14 },
+    laneLine: { fontFamily: TYPE_ROLES.cardRules.fontFamily, fontSize: 12, lineHeight: 17, color: AXM.bone, textAlign: 'center', marginTop: 4, marginBottom: 14 },
     offerRow: { flexDirection: 'row', gap: 8, justifyContent: 'center' },
     offerFrame: { borderWidth: OFFER_FRAME_BORDER, padding: OFFER_FRAME_PAD, alignItems: 'center' },
     // The rarity word under each offer face. Hue matches the frame it sits in,
