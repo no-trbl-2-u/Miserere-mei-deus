@@ -35,11 +35,16 @@ describe('village keeper portraits', () => {
         for (const role of KEEPER_ROLES) expect(covers).toContain(`${role}.webp`);
     });
 
-    it('bundles the upgrade screen stand-in figure with its provenance (UP1i)', () => {
+    it('bundles the upgrade screen figure with its provenance (UP1i)', () => {
         expect(UPGRADE_FIGURE).toBeDefined();
         expect(fs.existsSync(path.join(DIR, 'upgrade-figure.webp'))).toBe(true);
         const record = JSON.parse(fs.readFileSync(path.join(DIR, 'provenance.json'), 'utf-8'));
         const covers = record.flatMap((e: { covers: string[] }) => e.covers).join('\n');
         expect(covers).toContain('upgrade-figure.webp (TOR-0007 Ahimsa');
+    });
+
+    it('carries no stale placeholder label in provenance.json', () => {
+        const raw = fs.readFileSync(path.join(DIR, 'provenance.json'), 'utf-8');
+        expect(raw).not.toMatch(/stand-in|\bTEMP\b|no source traced/i);
     });
 });
