@@ -1522,7 +1522,7 @@ function planWoodMove(state: CombatEncounterState, effects: CombatThreatEffect[]
         case 'bury-mend': {
             const mend = rider.mend * buriedCards(state);
             return mend > 0 ? [...effects, { enemyHeal: mend }] : effects;
->        }
+        }
     }
 }
 
