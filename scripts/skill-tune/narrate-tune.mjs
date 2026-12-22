@@ -8,7 +8,7 @@
 // and the rejected edits, which a later round is told not to propose again). It never
 // edits SKILL.md or a game package (checkChangeSet). --save keeps the raw result,
 // drafts included, outside the repo. --dry-run uses a fake model and writes nothing.
-// A measurement, not a gated baseline (D57).
+// A measurement, not a gated baseline.
 
 import { execFileSync } from 'node:child_process'
 import { existsSync, mkdirSync, readFileSync, writeFileSync } from 'node:fs'
