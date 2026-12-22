@@ -5,10 +5,10 @@ Commit 60ccc07f7, 2026-12-19.
 | category | count |
 |---|---|
 | TEXT (strings holding `[content]` or placeholder words) | 71 |
-| ART (TEMP, stand-in, temp-art-pass or no traced source, by asset group) | 15 |
+| ART (marked for now by T, or no picture of its own; section 2) | 11 |
 | ITEMS and DESIGN PICKS | 5 |
 | RELEASE IDENTITY | 1 |
-| **Total** | **92** |
+| **Total** | **88** |
 
 Spec 177 (`plan/177-nv1-narrator-voice.md`, chunks 177.3 to 177.7) plans the text side; this index covers T-owned content only, so it excludes the Charcoal Wood onward except the River Bridge scene that closes Chapter 1.
 
@@ -157,27 +157,34 @@ These three eyebrows carry no `[content]` marker on the string, but the file hea
 
 ## 2. ART
 
-Every row is a provenance record marking the asset TEMP, a stand-in, from the `temp-art-pass`, or with no traced source. Paths are under `axiomancer-mobile/assets/images/`; the record is that directory's `provenance.json`. Each row is one asset group (15 rows); file totals are in the second column.
+Every image in the game is AI-generated or open source or public domain, and credited (T, 2026-12-21); the records are each directory's `provenance.json` under `axiomancer-mobile/assets/images/`. This section lists only what T marked for now, and what has no picture of its own. The handoff list (checkboxes and a prompt per piece) lives in an artifact outside the repo; its link is added here later.
 
-| item | what is needed | file:line or path |
+Keeper, giver and enemy portraits T approved "for now" are not listed: T may swap them.
+
+### 2.1 Marked for now by T
+
+Each record carries `replace: "T, for now (<date>)"`, except the fog, whose record is T's note of 2026-11-01.
+
+| item | where it plays | record |
 |---|---|---|
-| Narrator figure (every cutscene) | T makes the narrator figure; today the TOR Friar, marked "TEMP stand-in, T will replace it" | cutscenes/narrator.webp |
-| Scene picture: windmill headland | T replaces a public-domain painting (Ruisdael); serves 15 of the 22 Chapter 1 scenes (`bw-w1, w2, w5, h1, h3, h4, h5, c0, c2, t2, k1, k2, b1, m5, b2`) | cutscenes/scene-windmill-headland.webp |
-| Scene picture: clifftop chapel | T replaces a public-domain painting (Friedrich); serves `bw-l2, l3, l5, t4, t6` | cutscenes/scene-clifftop-chapel.webp |
-| Scene picture: old watchtower | T replaces a public-domain painting (Constable); serves `bw-d5` | cutscenes/scene-old-watchtower.webp |
-| Scene picture: high pass | T replaces a public-domain painting (Friedrich); serves `bw-p3` | cutscenes/scene-high-pass.webp |
-| Scene picture: Charcoal Wood arrival (river bridge) | T replaces a public-domain painting; plays at the end of Chapter 1 | cutscenes/scene-charcoal-wood-arrival.webp |
-| Travel picture: far bank bridge (`bw-b2`) | T's own bridge travel image; today Rousseau's Pont de Batignies, marked TEMP stand-in | travel/bridge.webp (code: travel/index.ts:41-45) |
-| Loot cache card picture (all Chapter 1 caches) | T's row-14 art (runes cut into a cave wall, one lantern); today a public-domain cavern, TEMP stand-in. Also 4 temp-art-pass files with no source traced: `treasure-box-a`, `treasure-box-re-b`, `treasure2`, `creeping-coin-small-a` | treasure/cache-card-cavern.webp (code: treasure/cache-pictures.ts:7,29-31); treasure/*.webp |
-| Quest giver figures (4 Chapter 1 givers) | T swaps each stand-in: Hermit for the lighthouse keeper (Enoch Marrable), Prophet for the fishermen elder (Abel Corse), Guard A for the gate warden (Serjeant Dunmore), Sword Master A for the bridge keeper (Tolliver Pease) | givers/lighthouse-keeper.webp, givers/fishermen-elder.webp, givers/gate-warden.webp, givers/bridge-keeper.webp |
-| Village keeper portraits (both villages) | T swaps stand-ins: Hermit (host), Harbalist (innkeeper), Evil Merchant (shopkeeper), Stonehead (smith). Also the card upgrade figure (Ahimsa), a stand-in | keepers/host.webp, innkeeper.webp, shopkeeper.webp, smith.webp, upgrade-figure.webp |
-| Enemy portraits, stand-in (7 Chapter 1 foes) | T's portrait swap for Brine-Widow, Net-Mender, Cave Choir, Tithe-Collector, Lamplighter, Wrecker, Tide-Gate; temp-art-pass, no source traced | enemies/{brine-widow,net-mender,cave-choir,tithe-collector,lamplighter,wrecker,tide-gate}.webp |
-| Enemy animation frames and backings for the same 7 foes | Each set (24 cells + 24 backings per foe, 336 files) is drawn from the stand-in portrait, so they are redone when the portrait is | enemies/anim/<slug>/, enemies/backing/<slug>/ for the 7 slugs above |
-| Card art (all cards; 137 files) | T's card art; the whole directory is the temp-art-pass drop with no source traced | cards/*.webp |
-| Player portraits (15 files) | T's portrait art; the whole directory is the temp-art-pass drop with no source traced | portraits/*.webp |
-| Map edge fog (every Chapter 1 map view) | T supplies the real fog image; both files are a procedural placeholder (record: "Placeholder: T supplies the real fog image") | map-fog/fog-still.webp, map-fog/fog-drift.webp |
+| Cutscene narrator figure (T, 2026-11-11) | every cutscene | cutscenes/narrator.webp |
+| Cutscene scene pictures (T, 2026-11-11): windmill headland, Charcoal Wood arrival, lighthouse, keep gate, sea keep, wreck reef, harbour town | the scenes that use them (windmill headland and keep gate serve several nodes) | cutscenes/scene-{windmill-headland,charcoal-wood-arrival,lighthouse,keep-gate,sea-keep,wreck-reef,harbour-town}.webp |
+| Travel picture: the far bank bridge (`bw-b2`), T, 2026-12-21 | travel card | travel/bridge.webp (code: travel/index.ts) |
+| Map edge fog (T, 2026-11-01) | every Chapter 1 map view | map-fog/fog-still.webp, map-fog/fog-drift.webp |
+| Merciful relic icons, provisional picks pending T (T, 2026-12-21): Penitent's Brooch (`relic-penitents-brooch`); the Brimming Locket (`relic-brimming-locket`) is also a pick pending T | relic icons | items/relic-penitents-brooch.png, items/relic-brimming-locket.png |
 
-Outside Chapter 1 and left out: the 8 cut foes in `enemies/` (Float-Eye, Gallows Crow, Crane-Hook, Curfew-Ringer, Lamprey-Knot, Wreck-Picker, Smokehouse-Gutter, Toll-Keeper, none placed in the chapter), `labyrinth/doors` and `labyrinth/walls` (no source traced).
+### 2.2 Missing
+
+No picture of its own. A scene with no picture shows the picture of the nearest scene that has one (`BW_NODE_SCENES`, `axiomancer-mechanics/src/World/MapEvents/content.ts`), so these Chapter 1 nodes show another node's scene picture:
+
+| scene picture shared | nodes that share it |
+|---|---|
+| `harbour-quay` | `bw-h1`, `bw-h3`, `bw-h5` |
+| `sea-cave` | `bw-c0`, `bw-c2` |
+| `harbour-town` | `bw-t4`, `bw-t6` |
+| `lighthouse` | `bw-l3`, `bw-l5` |
+| `keep-gate` | `bw-w5`, `bw-k1` |
+| `river-bridge` | `bw-t2`, `bw-b1`, `bw-b2` |
 
 ## 3. ITEMS and DESIGN PICKS
 
@@ -186,7 +193,7 @@ Outside Chapter 1 and left out: the 8 cut foes in `enemies/` (Float-Eye, Gallows
 | Relic paid by step 1 (`relic-ruby-signet`, Ruby Signet, Blood Price) | T names the relic (BW1d); also drives the step 2 weapon, picked as the lane piece of this relic | axiomancer-mechanics/src/World/breakwater-chapter.questline.ts:17,52-55 (pieces derived at :62-67); icon axiomancer-mobile/assets/images/items/relic-ruby-signet.png |
 | Relic paid by step 3 (`relic-mirror-brooch`, Mirror Brooch, Defender) | T names the relic (BW1d); also drives the step 4 armor | axiomancer-mechanics/src/World/breakwater-chapter.questline.ts:17,52-55 (pieces derived at :62-67); icon axiomancer-mobile/assets/images/items/relic-mirror-brooch.png |
 | Icon for `relic-brimming-locket` (Merciful lane quest relic) | T picks an icon; it draws the Suppliant's Ring (`relic-disarming-plea.png`). Not paid by the Chapter 1 chain | axiomancer-mobile/assets/images/items/index.ts:30-31; axiomancer-mobile/components/icons/item-sprites.ts:49 |
-| Icon for `relic-penitents-brooch` (Merciful lane quest relic) | T picks an icon; same stand-in. Not paid by the Chapter 1 chain | axiomancer-mobile/assets/images/items/index.ts:30,32; axiomancer-mobile/components/icons/item-sprites.ts:50 |
+| Icon for `relic-penitents-brooch` (Merciful lane quest relic) | T picks an icon; today a provisional pick. Not paid by the Chapter 1 chain | axiomancer-mobile/assets/images/items/index.ts:30,32; axiomancer-mobile/components/icons/item-sprites.ts:50 |
 | Hazard puzzle for the Clifftop chapel (`bw-l2`) | T chooses its puzzle; today pinned to rank 19 as `cand-cost-hard-06`, "a placeholder pick until T chooses the chapel's puzzle" | axiomancer-mechanics/src/World/Continents/Coastal-Village/breakwater-puzzles.ts:28-33,46 |
 
 ## 4. RELEASE IDENTITY

@@ -35,7 +35,7 @@ import Animated, {
 import Svg, { Circle, Defs, Ellipse, Path, RadialGradient, Stop } from 'react-native-svg';
 
 import { cardArtFor } from '@/assets/images/cards';
-import { UPGRADE_FIGURE_STANDIN } from '@/assets/images/keepers';
+import { UPGRADE_FIGURE } from '@/assets/images/keepers';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { useReducedMotion } from '@/hooks/useReducedMotion';
@@ -215,7 +215,7 @@ function HoldRing({ progress, gold }: { progress: SharedValue<number>; gold: str
     );
 }
 
-export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE_FIGURE_STANDIN }: CardUpgradePickerProps) {
+export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE_FIGURE }: CardUpgradePickerProps) {
     const styles = useStyles();
     const AXM = usePalette();
     const reduced = useReducedMotion();

@@ -22,7 +22,7 @@ import { describe, expect, it, jest } from '@jest/globals';
 import { getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 
 import { cardLibrary, getCardById, upgradeLimit } from '@mechanics';
-import { UPGRADE_FIGURE_STANDIN } from '@/assets/images/keepers';
+import { UPGRADE_FIGURE } from '@/assets/images/keepers';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
 import { UPGRADE_A11Y_ACTION } from '@/components/upgrade/CardUpgradePicker';
@@ -359,7 +359,7 @@ describe('CombatRewardsOverlay — the elite upgrade', () => {
     it('the one-bead wheel sits at the centre under the stand-in figure and does not turn (A16, #8)', () => {
         renderElite();
         fireEvent.press(screen.getByTestId('combat-reward-upgrade-open'));
-        expect(within(screen.getByTestId('card-upgrade-figure')).UNSAFE_getByProps({ source: UPGRADE_FIGURE_STANDIN })).toBeTruthy();
+        expect(within(screen.getByTestId('card-upgrade-figure')).UNSAFE_getByProps({ source: UPGRADE_FIGURE })).toBeTruthy();
         // A solid ground: the fight's VITAE bar does not show through (T, PR #1579).
         expect(StyleSheet.flatten(screen.getByTestId('combat-rewards').props.style).backgroundColor).toBe(THEME_SPECS[DEFAULT_THEME_ID].spec.bg);
         // The elite reward prints no price: the card is the prize.

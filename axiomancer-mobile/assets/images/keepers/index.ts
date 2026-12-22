@@ -1,5 +1,5 @@
 /**
- * Village keeper portraits (stand-in art).
+ * Village keeper portraits (approved by T; T may swap).
  *
  * One table keyed by role supplies every village keeper's portrait, so swapping
  * a keeper's image is a one-line change here (plus its file and provenance
@@ -32,8 +32,7 @@ export function keeperPortrait(role: KeeperRole): number {
 
 /**
  * The upgrade screen's figure (the string of beads): a
- * stand-in statue (TOR-0007 Ahimsa) that holds the space until T supplies the
- * art. Not a village keeper, so it sits outside the role table; it lives
- * here because it is the same kind of cut-out, on a plate, with provenance.
+ * statue (TOR-0007 Ahimsa), approved by T; T may swap it. Not a village
+ * keeper, so it sits outside the role table; it lives here because it is the same kind of cut-out, on a plate, with provenance.
  */
-export const UPGRADE_FIGURE_STANDIN: number = require('./upgrade-figure.webp');
+export const UPGRADE_FIGURE: number = require('./upgrade-figure.webp');

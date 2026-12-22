@@ -24,7 +24,7 @@
       "egypt-door-open.webp",
       "egypt-door-sealed.webp"
     ],
-    "license_note": "Owner-supplied via commit c561d1a8 (2026-07-07), no source traced. T, 2026-10-29, D115: \"The images we use for everything are open source.\"",
+    "license_note": "Owner-supplied via commit c561d1a8 (2026-07-07). T, 2026-10-29, D115: \"The images we use for everything are open source.\"",
     "used_by": [
       "assets/images/labyrinth/index.ts (door hotspot art)"
     ],
