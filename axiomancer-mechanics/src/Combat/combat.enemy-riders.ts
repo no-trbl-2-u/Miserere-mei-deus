@@ -147,6 +147,7 @@ export function scaleRider(rider: EnemyMoveRider, scale: (n: number) => number):
         case 'pledge-call':
         case 'hot-ward':
         case 'foe-status-hit':
+            return { ...rider, damage: scale(rider.damage) };
         // The Charcoal Wood: the Night-Seller's clock, the Root-Wife's buried cards.
         case 'round-bonus':
             return { ...rider, damage: scale(rider.damage) };
