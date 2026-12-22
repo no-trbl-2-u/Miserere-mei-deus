@@ -980,3 +980,4 @@
 - 2026-12-22 · 321.5 (alias: EN4e) · The Crags' Rimed Climber and Lightless Brother fight at their nodes · 205ffbba..e7126e87 (#2128)
 - 2026-12-22 · 321.7 (alias: EN4g) · The Tallyman and Lampwright fight in the Deep; ld-8 draws · a9ee2c36..547928b3 (#2130)
 - 2026-12-22 · 321.6 (alias: EN4f) · The Beaconward fights at the Stone Gate with SIGNAL · 6881a83f..91be5850 (#2129)
+- 2026-12-22 · 321.8 (alias: EN4h) · The Creditor fights at ld-16 as the Act Boss · 6f145ec2..6f145ec2 (#2137)

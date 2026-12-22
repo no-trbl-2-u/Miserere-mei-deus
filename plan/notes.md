@@ -172,3 +172,10 @@ Defaults taken (no question asked; a builder subagent built it, the lead gated i
 - The pane shows a Signal chip with "n of 3 dice paid this turn".
 - All new writing (description, journal, phase entries, final-blow and death lines, move texts) is DRAFT for T.
 - Seen, not fixed: the story overview's Chapter 3 cast table still lists the Beaconward's portrait as `death-beholder` (canon, T's).
+
+- Defaults taken (no question asked; built inline by the pilot worker, gated by it): he is `creditor`, `actBoss: true`, 420 VITAE at library level 8 (the Collier's and the Saint's parity); `ld-16` keeps its pinned level 4 (321.10 owns the level table). No portrait (frame fallback; 321.9).
+- Foreclose reuses `strip-wreck` with no Conviction taken (every banked die, WARD 4 per die). Distrain, which the table names without numbers, is 6 damage, +3 per Pledge in your hand (`pledge-hand-hit`). No new rider kind.
+- Phase 1's entry, THE BOOKS ARE OPEN, is not authored: the engine plays no entry for the opening phase.
+- The Death Beholder is benched: in the library, placed on no map, pinned as a roster-health orphan. Mobile deck-foe tests fight it at `ld-16` through a new `foe` option on `startRealFight` (`DECK_BOSS_FOE`); no assertion loosened.
+- The `ld-16` node line is unchanged: it already names the Creditor.
+- All new words (description, journal, phase entries, move texts, final-blow and death lines) are DRAFT for T.
