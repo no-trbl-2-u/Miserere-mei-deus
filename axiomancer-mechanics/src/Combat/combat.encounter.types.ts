@@ -348,6 +348,10 @@ export interface EnemyRidersState {
     debt?: number;
     /** Counter for the uids of the Pledges put in your hand. */
     pledgeUid?: number;
+    /** Pledges you have played this fight, FREE or PAID (the Tallyman's Call It In reads it). */
+    pledgesPlayed?: number;
+    /** Hot WARD: until the foe's next turn, each DEAL its WARD soaks returns this much to you as lost VITAE. */
+    hotWard?: number;
 }
 
 /** A status a `copy-last-status` rider can throw back at you. */

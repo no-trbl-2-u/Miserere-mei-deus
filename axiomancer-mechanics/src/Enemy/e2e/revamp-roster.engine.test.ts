@@ -44,6 +44,9 @@ const RECAST_IDS = [
     'enemy-wreckmaster', 'enemy-saint-beneath',
 ];
 
+/** The Lantern Deep's own foes, in library order. */
+const DEEP_IDS = ['enemy-tallyman', 'enemy-lampwright'];
+
 describe('the R2 roster', () => {
     it('ENEMY_REGISTRY is exactly sandbag, the three survivors and Chapter 1 normals', () => {
         expect(Object.keys(ENEMY_REGISTRY).sort())
@@ -51,9 +54,9 @@ describe('the R2 roster', () => {
                 'bilge-stalker',
                 'brine-widow', 'cave-choir', 'coralback', 'crane-hook', 'curfew-ringer', 'death-beholder',
                 'float-eye', 'gallows-crow',
-                'green-jelly', 'lamplighter', 'lamprey-knot', 'net-mender', 'quay-crab',
+                'green-jelly', 'lamplighter', 'lamprey-knot', 'lampwright', 'net-mender', 'quay-crab',
                 'saint-beneath', 'saltwick-swarm',
-                'sandbag', 'smokehouse-gutter', 'tide-gate',
+                'sandbag', 'smokehouse-gutter', 'tallyman', 'tide-gate',
                 'tithe-collector', 'toll-keeper', 'wreck-picker', 'wrecker', 'wreckmaster',
             ]);
         expect(EnemyLibrary.map(e => e.id)).toEqual([
@@ -63,6 +66,7 @@ describe('the R2 roster', () => {
             'enemy-toll-keeper', 'enemy-tide-gate',
             'enemy-death-beholder',
             ...RECAST_IDS,
+            ...DEEP_IDS,
         ]);
         expect([...LIVE_ENEMY_IDS].sort())
             .toEqual([
@@ -70,7 +74,7 @@ describe('the R2 roster', () => {
                 'enemy-lamplighter', 'enemy-wrecker',
                 ENEMY_REGISTRY.sandbag.id,
                 'enemy-toll-keeper', 'enemy-tide-gate',
-                ...RECAST_IDS,
+                ...RECAST_IDS, ...DEEP_IDS,
             ].sort());
     });
 

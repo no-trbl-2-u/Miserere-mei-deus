@@ -18,6 +18,9 @@
  *     Toll-Keeper (`bc-10`, a two-phase normal) and the Crane-Hook (`bc-13`) in
  *     the Beacon Crags, the Lamprey-Knot (`ld-3`), the Wreck-Picker (`ld-12`)
  *     and the Curfew-Ringer (`ld-13`) in the Lantern Deep.
+ *   - The Lantern Deep's own: the Tallyman (normal, `ld-11`), who lends
+ *     Pledges, and the Lampwright (elite), drawn per run against the Green
+ *     Jelly at the central aqueduct (`ld-8`), whose WARD is hot iron.
  *
  * A `phases` foe plays T's moves: a fixed loop per phase, a DANGER on
  * each phase change, the enemy words as move fields and one conditional
@@ -2082,6 +2085,154 @@ export const Coralback = createEnemy({
     },
 });
 
+// ─── The Lantern Deep's own foes ─────────────────────────────────────────────
+//
+// The Tallyman (normal, authored at level 2) teaches the Pledge one map
+// before the Creditor. The Lampwright (elite, authored at level 3) teaches the
+// WARD counters: his Quench is hot iron, and every DEAL into it burns you.
+// Names and words are drafts for T.
+
+/** Provenance stamp for the Lantern Deep's own foes. */
+const DEEP_ADDED = '2026-12-22';
+
+const CHALK: EnemyMove = {
+    name: 'Chalk', kind: 'attack',
+    text: '5 damage, +2 for each Pledge in your hand.',
+    damage: 5, rider: { kind: 'pledge-hand-hit', damage: 2 },
+};
+const ADVANCE: EnemyMove = {
+    name: 'Advance', kind: 'status',
+    text: 'A Pledge goes into your hand.',
+    rider: { kind: 'pledge-advance', pledges: 1 },
+};
+const CLOSE_THE_BOOK: EnemyMove = {
+    name: 'Close the Book', kind: 'defend',
+    text: 'WARD 8. UNBROKEN: BARNACLE 1.',
+    ward: 8, unbroken: { barnacle: 1 },
+};
+const CALL_IT_IN: EnemyMove = {
+    name: 'Call It In', kind: 'danger',
+    text: '5 damage for each Pledge you have played this fight.',
+    rider: { kind: 'pledge-call', damage: 5 },
+};
+
+const HAMMER: EnemyMove = {
+    name: 'Hammer', kind: 'attack',
+    text: '8 damage.',
+    damage: 8,
+};
+const QUENCH: EnemyMove = {
+    name: 'Quench', kind: 'defend',
+    text: 'WARD 12. Until his next turn, each DEAL into it costs you 2 VITAE.',
+    ward: 12, rider: { kind: 'hot-ward', damage: 2 },
+};
+const STAMP: EnemyMove = {
+    name: 'Stamp', kind: 'status',
+    text: 'SHOCK 2.',
+    shock: 2,
+};
+const POUR_THE_CRADLE: EnemyMove = {
+    name: 'Pour the Cradle', kind: 'danger',
+    text: 'INFERNO 4 on both sides.',
+    rider: { kind: 'inferno-both', amount: 4 },
+};
+const NUMBER_IT: EnemyMove = {
+    name: 'Number It', kind: 'danger',
+    text: '10 damage, +3 for each status on him.',
+    damage: 10, rider: { kind: 'foe-status-hit', damage: 3 },
+};
+
+/** The Lantern Deep's mushroom forest (`ld-11`): the Creditor's tallyman, who lends. */
+export const Tallyman = createEnemy({
+    id: 'enemy-tallyman',
+    name: 'The Tallyman',
+    description:
+        'The Creditor sends him among the mushrooms, the one thing in the Deep that owes nothing, and he finds a debt in them all the same. He presses a Pledge into your hand and chalks the sum on your coat before you have said yes.',
+    level: 4,
+    baseStats: enemyStatBudget(4),
+    mapName: 'lantern-deep',
+    difficulty: 'normal',
+    mercyLines: {
+        spare: 'He shuts the book on your page and goes back among the mushrooms. The sum stands. He will find you again at the gate.',
+        finish: 'He goes down among the mushrooms with his chalk still in his fist. By the next bell another tallyman walks his round with his book, and your page is in it.',
+    },
+    logic: 'balanced',
+    phases: [
+        { moves: [CHALK, ADVANCE, CLOSE_THE_BOOK] },
+        { danger: CALL_IT_IN, moves: [CHALK, ADVANCE, CLOSE_THE_BOOK] },
+    ],
+    addedIn: DEEP_ADDED,
+    tags: ['enemy'],
+    journalEntry: {
+        id: 'journal-tallyman',
+        title: 'The Tallyman',
+        body:
+            'He was born in the west tunnel to a man who owed eleven hundred feet. At nine he could chalk a foot faster than the clerks, and the Creditor took him from the tunnel for the knack and set him to the tally. He chalked his father\'s last foot himself and ruled it off. After that he walked the Deep with the book and a lump of chalk, and lent where he was bidden, a Pledge here and a Pledge there, small, so that none felt the weight until the book was called. He was the first to mark that the mushrooms owed nothing. He wrote them down as owing.',
+    },
+    mercyEntry: {
+        id: 'mercy-tallyman',
+        title: 'The Tallyman',
+        body:
+            'Spared, he sat down among the mushrooms with the book open on his knees and turned to your page and read it a long while. Then he wet his thumb and rubbed at the last line until the paper went thin as skin. The sum stood. He shut the book on it and sat on in the dark among the things that owe nothing, and did not chalk them.',
+    },
+    finalBlowLines: {
+        brutal: 'He goes down in the soft rot under the mushrooms and the book falls open in the wet. The mushrooms grow over the page as they grow over everything. They do not read.',
+        quiet: 'He sits down with his back to a stalk as pale as he is. The chalk drops from his fingers. Nothing here owes him anything now.',
+        ironic: 'So small a sum, and he is ruled off.',
+    },
+    causeLines: {
+        brutal: 'He chalks you down on the floor of the forest where you fall, the sum and the date and the mark beside it, and turns the page. The mushrooms come up through you by spring.',
+        broken: 'Each Pledge you took he calls in, one and then another, until there is nothing left to set against them. He rules the line under you in a fine hand.',
+        quiet: 'One small debt more and you lie down among the mushrooms. He stands over you a while with the chalk raised. Then he writes it in.',
+    },
+});
+
+/** The Lantern Deep's central aqueduct (`ld-8`): drawn per run against the Green Jelly. The forge's iron, hot. */
+export const Lampwright = createEnemy({
+    id: 'enemy-lampwright',
+    name: 'The Lampwright',
+    description:
+        'He casts the cradles the Creditor\'s lamps hang in and stamps each with its debt while the iron is red. He has come up out of the forge with the iron still hot. Lay a hand on it and it keeps the skin.',
+    level: 5,
+    baseStats: enemyStatBudget(5),
+    mapName: 'lantern-deep',
+    difficulty: 'elite',
+    mercyLines: {
+        spare: 'He goes back down the aqueduct toward the forge glow with his hammer on his shoulder. There are cradles to pour by morning, and numbers to stamp in them.',
+        finish: 'He goes down in the dry channel and the iron on him hisses and goes dark. At the forge they will cast the next cradle without him, and stamp it all the same.',
+    },
+    logic: 'strategic',
+    phases: [
+        { moves: [HAMMER, QUENCH, STAMP] },
+        { danger: POUR_THE_CRADLE, moves: [HAMMER, QUENCH, STAMP] },
+        { danger: NUMBER_IT, moves: [HAMMER, QUENCH, STAMP] },
+    ],
+    addedIn: DEEP_ADDED,
+    tags: ['elite', 'enemy'],
+    journalEntry: {
+        id: 'journal-lampwright',
+        title: 'The Lampwright',
+        body:
+            'He came to the forge as an apprentice and was stamped on the hand like the rest, with the number of what his indenture cost. He learned to pour the cradles and to strike the debt into each before it cooled, and he was the best at it the forge had. The Creditor raised his number for that. He worked forty years to bring it down and never once saw it fall, for the stamp on his hand was the one thing in the Deep he could not strike again. In the end he held the hand in the pour to take the number off. The iron kept the hand. It kept him.',
+    },
+    mercyEntry: {
+        id: 'mercy-lampwright',
+        title: 'The Lampwright',
+        body:
+            'Let go, he went back along the aqueduct to the forge and stood at the pour with the apprentices around him. He took up a cradle new from the mould and turned it in his iron hand and held the stamp over it a long while. Then he set the stamp down unstruck. Ivo Bask struck it after him and said the number.',
+    },
+    finalBlowLines: {
+        brutal: 'He goes down in the aqueduct\'s dry bed and the iron of him cracks across like a cradle poured too cold. The stone does not warm.',
+        quiet: 'He lowers himself to the channel floor as an old man sits down after a shift. The glow goes out of him slowly. It is dark in the Deep again.',
+        ironic: 'All that iron, and so small a blow finds the one cold place in it.',
+    },
+    causeLines: {
+        brutal: 'He lays you on the channel floor like a cradle on the anvil and strikes your number into you while you are still red.',
+        broken: 'The iron takes a little of your skin with every blow you give it, until you have nothing left to strike with. He did not need to hit you at all.',
+        quiet: 'One blow, small, and you sit down in the dry channel. He bends and presses his thumb to your hand, and it is hot, and it leaves a mark.',
+    },
+});
+
 // ─── Test fixture (NOT part of the roster) ───────────────────────────────────
 
 /**
@@ -2115,6 +2266,8 @@ export const EnemyLibrary = [
     QuayCrab, Coralback, SaltwickSwarm, BilgeStalker,
     Wreckmaster,
     SaintBeneath,
+    // The Lantern Deep's own foes.
+    Tallyman, Lampwright,
 ] as const;
 
 /**
@@ -2183,6 +2336,9 @@ export const ENEMY_REGISTRY = {
     'bilge-stalker':   BilgeStalker,
     'wreckmaster':     Wreckmaster,
     'saint-beneath':   SaintBeneath,
+    // The Lantern Deep's own foes.
+    'tallyman':        Tallyman,
+    'lampwright':      Lampwright,
 } as const;
 
 export type EnemySlug = keyof typeof ENEMY_REGISTRY;
