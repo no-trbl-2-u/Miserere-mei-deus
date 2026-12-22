@@ -15,6 +15,24 @@
 > Pass narrative through the eleventh pass (2026-09-24) and resolved rows
 > moved verbatim to `archive-pre-revamp:plan/archive/AUDIT_2026.md` (TRIM THE FAT T4, 2026-09-25).
 
+### [ ] [MED] Charcoal Wood foe test reads its level from the source table (review of #2141, 321.10)
+- category: review-finding
+- impact: 3
+- ease: 8
+- next: `axiomancer-mechanics/src/Enemy/e2e/charcoal-wood-foes.engine.test.ts:92` sets `LEVEL` from `CW_ENCOUNTER_FOES['cw-16'].level`, so the scaled-number assertions follow any level; could-not-fail on the parent. Pin the literal level (10) or assert the scaled numbers against fixed values.
+
+### [ ] [MED] Collier test asserts the door level against the table it read it from (review of #2141, 321.10)
+- category: review-finding
+- impact: 3
+- ease: 8
+- next: `axiomancer-mechanics/src/Enemy/e2e/collier.engine.test.ts:57` reads `DOOR_LEVEL` from `CW_ENCOUNTER_FOES['cw-17'].level` and asserts it back; a wrong Collier level passes. Pin 19 as a literal.
+
+### [ ] [MED] No test ties the boss sweep's nearest-band pick to the pinned Act Boss level 67 (review of #2141, 321.10)
+- category: review-finding
+- impact: 3
+- ease: 6
+- next: `axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts:50` only checks the win rate falls as level rises. Add a case asserting `nearestBandLevel(bossSweep(...))` equals the Creditor's pinned level.
+
 ### [ ] [MED] The deck-boss fixture's BLIZZARD-cut case could not fail on the Creditor change (review of #2137, 321.8)
 - category: review-finding
 - impact: 3
