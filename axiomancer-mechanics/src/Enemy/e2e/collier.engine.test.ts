@@ -54,7 +54,8 @@ function makePlayer(): Character {
 
 const AUTHORED = 2;
 /** The level the Wayside Cross pins. */
-const DOOR_LEVEL = CW_ENCOUNTER_FOES['cw-17']!.level;
+/** Pinned literal: the Collier's door level, not read back from the table it is asserted against. */
+const DOOR_LEVEL = 19;
 const AT_DOOR: Enemy = { ...scaleEnemyToLevel(Collier, AUTHORED), effects: [] };
 
 /** Opens the fight with the Collier about to play `move` (in `phase`, 0 = the opening loop). */
