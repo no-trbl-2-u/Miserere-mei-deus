@@ -383,9 +383,9 @@ the Expo app (`axiomancer-mobile`) presents it.
 
 ## The foes
 
-Thirty enemies (`EnemyLibrary`, `Enemy/enemy.library.ts`): Chapter 1's
+Thirty-one enemies (`EnemyLibrary`, `Enemy/enemy.library.ts`): Chapter 1's
 foes, the cut ones that stay for the other regions, the Charcoal Wood's own
-three (its two and its lord), the Beacon Crags' own two, the Lantern Deep's own
+three (its two and its lord), the Beacon Crags' own three (its two and its lord), the Lantern Deep's own
 two, and the Death Beholder.
 Every one but the Death Beholder carries enemy words on its phase moves
 (`ENEMY_KEYWORDS` lists eleven ids: WARD, MEND, SCOUR, BRINE, VULNERABLE, LEECH,
