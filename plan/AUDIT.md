@@ -75,6 +75,13 @@
 
 ## Pending
 
+### [ ] [tests] `lane-set.engine.test.tsx:155`: The draft-line test hands `laneLine` to `CombatRewardsOverlay` directly, and the store test checks… (PR #2122 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2122 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2122#issuecomment-7927958494). `axiomancer-mobile/state/presenters/__tests__/lane-set.engine.test.tsx:155`: [tests] The draft-line test hands `laneLine` to `CombatRewardsOverlay` directly, and the store test checks the slice separately. The `CombatEncounterPanel` to `VictoryScreen` to overlay hop is untested, so dropping either leaves every test green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `game-model.md:424`: Page still says the Toll-Keeper is a level 8 three-phase elite drawn 50/50 with the Tide-Gate at… (PR #2118 review, 2026-12-21)
 - category: process
 - impact: 5
