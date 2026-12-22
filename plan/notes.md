@@ -201,3 +201,8 @@ Defaults taken: the HazardCard `GOTHIC_CAP_EM` constant is kept (measured, not f
 - Defaults taken: [T to confirm #1] accepted at merge (the canon's R2 draft and one alternative; R2 stays T's to rule in `open.md`); [T to confirm #2] accepted at merge (the folder sits under `axiomancer-mechanics/content/story/canon/`).
 - The canon names the Beaconward's master as the Keeper; `open.md` lists the optional swap for "the thing below".
 - Swap candidate SC-34 (the Collier's daughter's grave) is a real contradiction, listed in `open.md`, no game line changed.
+
+- Released from Held by T (2026-12-22); 190.7 and 190.8 stay held.
+- Result: nothing proposed. The judge is not measurable: the ledgers hold 6 held-out pairs and the floor asks for 20, so no round can propose until more narrator ballots add pairs, however well a candidate scores.
+- One candidate scored 80% against the current skill's 40% on 5 held-out slots; it is not proposed, and at 20 points a slot it may be noise. 190.7 reads the drafts in `plan/ballots/tuning/narrate-2026-12-22.md`.
+- Defaults taken: a new runner `scripts/skill-tune/narrate-tune.mjs` writes the proposal, leaving the engine trial's report as it was; the judge's agreement is quoted from its 2026-12-06 report, not measured again.

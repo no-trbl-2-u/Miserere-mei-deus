@@ -54,8 +54,6 @@
 
 ## Acceptance
 
-- **A7** A tuning round writes `plan/ballots/tuning/narrate-<date>.md` with the diff, the scores, the judge's agreement and three before-and-after drafts, and proposes nothing when no candidate beats the current skill on held-out pairs.
-- **A8** A test fails when a tuning round's change set touches `.claude/skills/narrate/SKILL.md` outside an attended adoption, or any file under the two game packages.
 - **A9** T's word on the first proposal (adopt, adopt in part, reject) is recorded in the proposal file, and `SKILL.md`'s learned section matches it (attended).
 - **A10** `node scripts/skill-tune/status.mjs` prints the count of verdict pairs newer than the last ruled proposal; the ledger-writing step and `/digest` name it; a test pins the count on a fixture ledger.
 
@@ -68,12 +66,9 @@
 
 ## Chunks
 
-Measure: 4 open · 7 closed · next A12
+Measure: 2 open · 9 closed · next A12
 
-- [ ] **190.6** The first tuning round on /narrate, staged · M · closes A7, A8 · needs — · alias: NT1f
-  - The learned section added to `SKILL.md`, empty, in this chunk (the one edit to the skill a loop PR makes). One round with the picked engine; the proposal file; the test of A8.
-  - Measure: a proposal file exists with its scores, or the run reports that no candidate beat the current skill.
-- [ ] **190.7** T rules on the first proposal (attended) · S · closes A9 · needs 190.6 · alias: NT1g
+- [ ] **190.7** T rules on the first proposal (attended) · S · closes A9 · needs — · alias: NT1g
   - T reads the three before-and-after drafts and the diff, and adopts, adopts in part or rejects. The session applies T's word to the learned section and records it in the proposal file.
   - Measure: the proposal file carries T's word and the skill matches it.
 - [ ] **190.8** Each closed narrator ballot asks for the next round · S · closes A10 · needs 190.7 · alias: NT1h
