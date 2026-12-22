@@ -108,7 +108,6 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 166 | T's checks, in one place | [166-ck1-ts-checks.md](166-ck1-ts-checks.md) | planned | 5 left |
 | 119 | Ballots on the phone, verdicts in D1 | [119-bv1-ballot-verdicts.md](119-bv1-ballot-verdicts.md) | planned | 1 left |
 | 123 | Combat SVG rasterisation | [123-pf2-combat-svg-raster.md](123-pf2-combat-svg-raster.md) | planned | 1 left |
-| 127 | Card upgrades carry the Act 1 power curve | [127-up1-card-upgrades.md](127-up1-card-upgrades.md) | planned | 1 left |
 | 131 | Set bonuses: T's design session | [131-sb1-set-bonuses.md](131-sb1-set-bonuses.md) | planned | 1 left |
 | 133 | Miserere on nexus v2, and kept current with it | [133-nx1-nexus-v2.md](133-nx1-nexus-v2.md) | planned | 1 left |
 | 134 | The owner-led rebuild sessions (B-track) | [134-owner-led-rebuild-sessions.md](134-owner-led-rebuild-sessions.md) | planned | 5 left |
@@ -120,7 +119,6 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 1 left |
 | 322 | The labyrinth becomes the vault: the maze behind the sealed door, re-themed | [322-lb1-labyrinth-vault.md](322-lb1-labyrinth-vault.md) | planned (held: T's 2026-12-09 hold until Act 2) | 5 left |
 | 325 | The grey cards get their own paintings, and the splash is set in the title's font | [325-gw1-grey-art-and-splash.md](325-gw1-grey-art-and-splash.md) | planned (T's stand-in, 2026-12-21; 325.2 waits on T's sheet) | 2 left |
-| 320 | Lane sets: a lane's weapon and armor count toward its reward slots, and the screens say so | [320-ls1-lane-sets.md](320-ls1-lane-sets.md) | planned (stand-in for T, 2026-12-21: SB1 and B1 sat; T's merge approves) | 1 left |
 
 ## How the loop reads this folder
 

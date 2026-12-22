@@ -1366,6 +1366,33 @@ it.
 - **Scene after (B).** `NodeScene.after`: a scene played after a node's event settles (after a won fight, a taken cache), on the same table and the same once-a-run record. T agreed to it sharing the mechanism (2026-11-12); plot it when the story asks for one.
 - **Scenes fired by game state (C).** A scene that plays on a condition (a quest step done, a level reached) wherever the player stands. Deferred by T (2026-11-12).
 
+### [ ] [owner] Follow-ups carried from spec 127 when it retired: Card upgrades carry the Act 1 power curve
+- proposed: 2026-12-22, settle retired spec 127 (its last close's `absorb:`); kept verbatim, some may already be done, T triages
+- source signals: the Follow-ups section of `plan/127-up1-card-upgrades.md`, deleted in the settle commit that added this row.
+- proposed scope: none yet; each is plotted on its own.
+
+#### Follow-ups (out of scope)
+
+- Branches of equal power behind the "???" slot (owner content).
+- Hidden lane keywords unlocked by an upgrade (owner content, D37).
+- A skill tree for rares; a unique card that starts weak and takes four upgrades.
+- Authored upgrade patches for individual cards.
+- More uncommons and rares (B5, B6 stretch).
+- T's elite rule for B2: a deck with no upgrades that beats an elite at full health should end with at most 25%
+  of its health. Read as median end VITAE of 0.25 or less; today's lowest-VITAE p10 against brine-hag is 0.66
+  (bw-8) and 0.75 (cw-12). `[T to confirm]` the reading.
+- T asked whether cards should carry only rarity and no tier. `Card.tier` is the effect-resist tier and also
+  gates stage pools (`Combat/combat.stage-profiles.ts:176`). Removing it is its own phase if T wants it.
+
+### [ ] [owner] Follow-ups carried from spec 320 when it retired: Lane sets: a lane's weapon and armor count toward its reward slots, and the screens say so
+- proposed: 2026-12-21, settle retired spec 320 (its last close's `absorb:`); kept verbatim, some may already be done, T triages
+- source signals: the Follow-ups section of `plan/320-ls1-lane-sets.md`, deleted in the settle commit that added this row.
+- proposed scope: none yet; each is plotted on its own.
+
+#### Follow-ups
+
+- A later phase gives full sets stat bonuses (T's direction, 2026-12-21; not built here, no chunk yet).
+
 ## Promoted
 
 Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_CANDIDATES_2026.md`.
