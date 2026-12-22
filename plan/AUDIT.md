@@ -99,6 +99,20 @@
 
 ## Pending
 
+### [ ] [tests] `PR body:15`: Acceptance A1 is ticked as proven by `npm run assets:check`, but that script (asset-provenance and… (PR #2140 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2140 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2140#issuecomment-7948292702). `PR body:15`: [tests] Acceptance A1 is ticked as proven by `npm run assets:check`, but that script (asset-provenance and its siblings) checks only that date, tool, license and covers are present; nothing greps for "stand-in", "TEMP" or "no source traced", so the stale labels could return with it green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `keepers.test.ts:38`: The test title still says "upgrade screen stand-in figure", and it asserts only that the export is… (PR #2140 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2140 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2140#issuecomment-7948292702). `axiomancer-mobile/assets/images/keepers/__tests__/keepers.test.ts:38`: [tests][control] The test title still says "upgrade screen stand-in figure", and it asserts only that the export is defined and the covers text names the figure; it does not check the stand-in label is gone from `provenance.json`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `board-cues.engine.test.ts:103`: could-not-fail: only adds `foe: DECK_BOSS_FOE`, passes at the merge base; guards the fixture swap… (PR #2137 review, 2026-12-22)
 - category: tests
 - impact: 5
