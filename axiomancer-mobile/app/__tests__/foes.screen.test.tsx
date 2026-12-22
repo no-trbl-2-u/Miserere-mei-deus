@@ -113,6 +113,8 @@ describe('/foes: the regions', () => {
     it('opens on the region the player is in', () => {
         mount(storeWith(MIXED, 'beacon-crags'));
         expect(screen.getByTestId('foes-region-beacon-crags')).toBeTruthy();
+        // The Crags' seven: its five, the Rimed Climber and the Lightless Brother.
+        expect(screen.getByTestId('foes-grid').children).toHaveLength(7);
     });
 
     it('swipes to the next region and back', () => {

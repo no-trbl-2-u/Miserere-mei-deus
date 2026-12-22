@@ -47,6 +47,8 @@ import {
 } from '@mechanics';
 // The Act Boss: the DEBT chip.
 import { carriesDebt, debtOf } from '@mechanics';
+// The Beacon Crags: the Lightless Brother's NAMES chip.
+import { carriesNames } from '@mechanics';
 // The card-text projection. The detail panel's printed clauses are DERIVED in
 // mechanics from the effect data; this presenter only formats them (keyword
 // casing, separators, de-abbreviation). It never decides what is in the list.
@@ -2143,8 +2145,12 @@ export function foeCounterChips(state: CombatEncounterState, side: 'enemy' | 'pl
             out.push(chip('ledger', 'Ledger', r.ledger!, '▤', GLYPH_COLORS.dot, ENEMY_COUNTER_GLOSS.ledger,
                 'your scraps and spent Conviction'));
         }
-        // The Cave Choir's VERSE (phase EN1j).
-        if ((r.verse ?? 0) > 0) {
+        // The Lightless Brother's NAMES ride the VERSE count; his pane reads them as Names.
+        if ((r.verse ?? 0) > 0 && carriesNames(state.enemy)) {
+            out.push(chip('names', 'Names', r.verse!, '☰', GLYPH_COLORS.dot, ENEMY_COUNTER_GLOSS.names,
+                `${r.verse} name${r.verse === 1 ? '' : 's'} read over the font`));
+        } else if ((r.verse ?? 0) > 0) {
+            // The Cave Choir's VERSE (phase EN1j).
             out.push(chip('verse', 'Verse', r.verse!, '♫', GLYPH_COLORS.dot, ENEMY_COUNTER_GLOSS.verse,
                 'Crescendo and the Amen hit harder per verse'));
         }
@@ -2256,6 +2262,7 @@ const ENEMY_COUNTER_GLOSS = {
     ledger: 'The Tithe-Collector counts every card you scrap and every Conviction you spend. His Audit reads it, then it clears.',
     curfew: "A curfew: this turn only this many more cards can be played, FREE or PAID. It ends at the foe's next turn.",
     verse: 'Verses the choir has sung. Each Hymn adds one. Crescendo hits for each. The Amen spends them all, hitting and mending for each.',
+    names: 'Names the brother has read. Each Read a Name adds one. Vigil wards and Snuff hits harder for each. The Youngest Name Last hits for each, then clears them.',
     lamp: 'The Glass-Boy\'s lamp. While Lit its intents show and its Wick-Lash sets you alight. A Shutter puts it Dark, and while Dark every intent reads UNKNOWN and Glare is skipped. Lure Light lights it again. Once The Lamp Goes Out it stays Dark.',
     bait: "The Wrecker's Bait reads your turn end. End your turn with GUARD up and it takes WARD instead. End it without GUARD and it hits you.",
 } as const;
@@ -2359,6 +2366,7 @@ export function effectChipA11y(e: CombatEffectChipVM): string {
         : e.effectId === 'program-mercy' ? `bursts in ${e.duration} turn${e.duration === 1 ? '' : 's'}`
         : e.effectId === 'enemy-counter-curfew' ? "until the foe's next turn"
         : e.effectId === 'enemy-counter-verse' ? 'until the Amen spends it'
+        : e.effectId === 'enemy-counter-names' ? 'until The Youngest Name Last clears them'
         : e.effectId === 'enemy-counter-lamp' ? (e.span ?? lampSpan(e))
         : e.effectId === 'enemy-counter-bait' ? 'until your turn ends and the Bait reads it'
         : e.effectId === 'enemy-counter-toll-owed' || e.effectId === 'enemy-counter-distrained' ? 'until you pay the toll'
