@@ -99,6 +99,27 @@
 
 ## Pending
 
+### [ ] [tests] `charcoal-wood-foes.engine.test.ts:92`: `LEVEL` is read from `CW_ENCOUNTER_FOES['cw-16'].level`, so the scaled-number assertions follow… (PR #2141 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2141 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2141#issuecomment-7950092963). `axiomancer-mechanics/src/Enemy/e2e/charcoal-wood-foes.engine.test.ts:92`: [tests] `LEVEL` is read from `CW_ENCOUNTER_FOES['cw-16'].level`, so the scaled-number assertions follow whatever level the source holds; could-not-fail on the parent. The pinned levels are asserted only in the World/e2e tests.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `collier.engine.test.ts:57`: `DOOR_LEVEL` is read from the source table and asserted back against it, so a wrong Collier level… (PR #2141 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2141 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2141#issuecomment-7950092963). `axiomancer-mechanics/src/Enemy/e2e/collier.engine.test.ts:57`: [tests] `DOOR_LEVEL` is read from the source table and asserted back against it, so a wrong Collier level passes; could-not-fail on the parent. Only `charcoal-wood.engine.test.ts` pins 19.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `chapter2-4-enemies.engine.test.ts:50`: No test links `nearestBandLevel(bossSweep(...))` to the pinned Act Boss level 67; the sweep test… (PR #2141 review, 2026-12-22)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2141 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2141#issuecomment-7950092963). `axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts:50`: [tests] No test links `nearestBandLevel(bossSweep(...))` to the pinned Act Boss level 67; the sweep test only checks the win rate falls as level rises.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `PR body:15`: Acceptance A1 is ticked as proven by `npm run assets:check`, but that script (asset-provenance and… (PR #2140 review, 2026-12-22)
 - category: tests
 - impact: 5
