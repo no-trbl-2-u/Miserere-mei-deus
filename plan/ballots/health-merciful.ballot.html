@@ -1,0 +1,262 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>The Merciful — health pass</title>
+<!--
+  The Merciful's health pass (spec 323.6, lane-creator step 10), with the FREE
+  faces session's lines for this family (spec 326.4). FREE lines only, plus one
+  yes/no for each empty slot (E-05, M-03). Candidates carry no colour. A vote
+  changes nothing in the game; the build is a later /plot.
+  A mark drawn beside a line is the face spec 326 would give it.
+-->
+<style>
+  :root { --bg:#efe9dc; --ink:#1b1714; --muted:#6b6259; --card:#fbf7ee; --edge:#2a2420;
+          --free:#3d5a40; --paid:#7a5a12; --btn:#1b1714; --btn-ink:#fbf7ee;
+          --dark:#241f1b; --ivory:#f1e7d0; }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) { --bg:#141110; --ink:#ece4d6; --muted:#a39887; --card:#1f1a17;
+      --edge:#ece4d6; --free:#8fbf8f; --paid:#e0b54a; --btn:#ece4d6; --btn-ink:#141110; }
+  }
+  :root[data-theme="dark"] { --bg:#141110; --ink:#ece4d6; --muted:#a39887; --card:#1f1a17;
+    --edge:#ece4d6; --free:#8fbf8f; --paid:#e0b54a; --btn:#ece4d6; --btn-ink:#141110; }
+
+  * { box-sizing: border-box; }
+  body { margin:0; padding:14px; background:var(--bg); color:var(--ink);
+         font:16px/1.4 Georgia,"Times New Roman",serif; }
+  header, main, footer { max-width:520px; margin:0 auto; }
+  h1 { font-size:1.35rem; margin:0 0 4px; }
+  .sub { color:var(--muted); margin:0 0 6px; font-size:.9rem; }
+  .theme { float:right; margin:0 0 8px 10px; }
+
+  .slot { background:var(--card); border:2px solid var(--edge); border-radius:12px; padding:12px; margin:16px 0; }
+  .slot h2 { font-size:1.15rem; margin:0; }
+  .slot h2 small { font-size:.75rem; font-weight:normal; color:var(--muted); margin-left:6px; }
+  .why { margin:4px 0 8px; font-size:.9rem; }
+  .today { font-size:.9rem; margin:0 0 8px; padding:6px 8px; border-left:4px solid var(--muted); }
+  .tag { display:inline-block; min-width:40px; font-size:.68rem; font-weight:bold; letter-spacing:.08em; }
+  .tag.free { color:var(--free); } .tag.paid { color:var(--paid); }
+  .kw { font-variant:small-caps; font-weight:bold; }
+
+  label.opt { display:flex; gap:10px; align-items:center; min-height:56px; padding:8px 10px; margin-top:8px;
+              border:2px solid var(--muted); border-radius:10px; cursor:pointer; }
+  label.opt.on { border-color:var(--ink); box-shadow:0 0 0 3px var(--ink); }
+  label.opt input { width:22px; height:22px; flex:none; margin:0; accent-color:var(--btn); }
+  .txt { flex:1; min-width:0; }
+  .txt .line { display:block; }
+  .txt .hint { display:block; font-size:.76rem; color:var(--muted); font-style:italic; }
+  .mk { flex:none; width:84px; display:flex; justify-content:flex-end; align-items:center; gap:3px; }
+
+  /* the marks of spec 326 */
+  .pill, .tile { display:inline-flex; align-items:center; height:30px; border-radius:6px; overflow:hidden;
+                 font:bold 14px/1 system-ui,sans-serif; border:1px solid var(--edge); }
+  .pill, .half { gap:2px; padding:0 6px; height:100%; display:inline-flex; align-items:center; }
+  .pill { height:30px; background:var(--dark); color:var(--ivory); }
+  .half.l { background:var(--dark); color:var(--ivory); }
+  .half.r { background:var(--ivory); color:var(--dark); }
+  svg.g { width:17px; height:17px; fill:currentColor; }
+  .hex { display:inline-grid; place-items:center; min-width:30px; height:30px; padding:0 7px;
+         background:var(--ivory); color:var(--dark); font:bold 13px/1 system-ui,sans-serif;
+         clip-path:polygon(25% 0,75% 0,100% 50%,75% 100%,25% 100%,0 50%);
+         filter:drop-shadow(0 0 0 var(--edge)); }
+  :root:not([data-theme="dark"]) .hex { background:#d9c79e; }
+  .nomark { font-size:.7rem; color:var(--muted); text-align:right; }
+
+  .note { width:100%; margin-top:10px; padding:8px; font:inherit; font-size:.9rem;
+          background:transparent; color:var(--ink); border:1px solid var(--muted); border-radius:6px; }
+  details { font-size:.85rem; color:var(--muted); margin:8px 0; }
+  footer { margin-top:24px; border-top:2px solid var(--edge); padding-top:12px; }
+  textarea { width:100%; font:13px/1.4 ui-monospace,Menlo,monospace; background:var(--card); color:var(--ink);
+             border:1px solid var(--muted); border-radius:6px; padding:8px; }
+  #general { min-height:60px; } #out { min-height:200px; margin-top:10px; }
+  button { font:inherit; padding:9px 16px; border-radius:8px; border:0; background:var(--btn);
+           color:var(--btn-ink); cursor:pointer; margin:8px 8px 0 0; }
+  .count { color:var(--muted); }
+</style>
+<script src="ballot-kit.js"></script>
+</head>
+<body>
+<header>
+  <button class="theme" id="themeBtn" type="button" aria-label="Toggle colour theme">◐</button>
+  <h1>The Merciful: health pass</h1>
+  <p class="sub">6 cards, FREE line only. 2 empty slots, yes or no. One pick each; no pick means no change.</p>
+  <p class="sub"><b>Balance is not measured.</b> Numbers are first guesses. A vote changes nothing in the game yet.</p>
+  <details>
+    <summary>Words and marks</summary>
+    <p><b>MERCY n</b>: the foe heals, then takes twice the total when its 3-turn clock bursts.
+    <b>RADIANCE n</b>: you heal n, the foe takes what you healed.
+    <b>SACRIFICE n</b>: you lose n VITAE.</p>
+    <p>Marks: a dark pill is one effect. A split box is two. A hexagon means "like the PAID line, other amount".
+    "No mark" means the card face cannot sum it up at a glance.</p>
+  </details>
+</header>
+
+<main id="slots"></main>
+
+<footer>
+  <label for="general"><b>Anything else</b> (optional)</label>
+  <textarea id="general"></textarea>
+  <button id="gen" type="button">Generate</button>
+  <button id="copy" type="button">Copy</button>
+  <span class="count" id="count"></span>
+  <textarea id="out" readonly placeholder="Save and submit, Mark complete, or Generate and Copy."></textarea>
+</footer>
+
+<script>
+const BALLOT_ID = 'health-merciful-2026-12-22';
+
+/* Glyph paths from axiomancer-mobile/components/combat/glyphShapes.ts. */
+const PATHS = {
+  sword: 'M12 2 L14 5 V15 H18 V17 H13 V20 A1 1 0 0 1 11 20 V17 H6 V15 H10 V5 Z',
+  shield: 'M12 2 L21 5 V12 C21 17 17 21 12 22 C7 21 3 17 3 12 V5 Z',
+  heart: 'M12 21 C5 16 3 12 3 8 A4.6 4.6 0 0 1 12 7 A4.6 4.6 0 0 1 21 8 C21 12 19 16 12 21 Z',
+  drop: 'M12 2 C8 8 5 12 5 15 A7 7 0 0 0 19 15 C19 12 16 8 12 2 Z',
+  cards: 'M4 7 H14 V21 H4 Z M8 3 H19 A1 1 0 0 1 20 4 V17 H16 V6 H8 Z',
+  sun: 'M12 7 A5 5 0 1 0 12 17 A5 5 0 1 0 12 7 Z M11 1 H13 V5 H11 Z M11 19 H13 V23 H11 Z M1 11 H5 V13 H1 Z M19 11 H23 V13 H19 Z M4.2 5.6 L5.6 4.2 L8.4 7 L7 8.4 Z M15.6 17 L17 15.6 L19.8 18.4 L18.4 19.8 Z M15.6 7 L18.4 4.2 L19.8 5.6 L17 8.4 Z M4.2 18.4 L7 15.6 L8.4 17 L5.6 19.8 Z',
+  dove: 'M21 5 C18 5 16 6.5 15 8 C14 6 12 4.5 9 4 C10 6 10.5 7.5 10 9 C7 9.5 4 11.5 2 15 C4.5 14.5 6.5 14.5 8.5 15 C7.5 17 7 19 7 21 C9.5 19.5 11.5 17.5 13 15.5 C16 14 18 11 18.5 8 C19.5 7.5 20.5 6.5 21 5 Z',
+};
+
+/* A mark: ['pill', glyph, amount] | ['tile', g1, n1, g2, n2] | ['mult', glyph, amount] |
+   ['two', a, b] | ['none'] (no mark that sums the line up). */
+/* The candidates, three per card; an id's first four letters are its slot. */
+const CARDS = [
+  { id: 'P-05a', free: "MERCY 2, the foe's MERCY bursts 1 turn sooner", mark: ['none'], hint: 'Starts the clock, then hurries it.' },
+  { id: 'P-05b', free: "DEAL = half foe's MERCY", mark: ['mult', 'sword', '½'], hint: 'An early taste. Needs MERCY first.' },
+  { id: 'P-05c', free: 'DRAW 2', mark: ['pill', 'cards', '2'], hint: 'Dig for more MERCY. Card turns uncommon.' },
+  { id: 'P-09a', free: 'GUARD = half your missing VITAE', mark: ['mult', 'shield', '½'], hint: 'The PAID line, halved. Nothing at full VITAE.' },
+  { id: 'P-09b', free: 'SACRIFICE 3, GUARD 6', mark: ['tile', 'drop', '3', 'shield', '6'], hint: 'Wound yourself, so PAID grows.' },
+  { id: 'P-09c', free: 'GUARD 4', mark: ['pill', 'shield', '4'], hint: 'A plain wall.' },
+  { id: 'E-03a', free: 'HEAL 4', mark: ['pill', 'heart', '4'], hint: 'Heals by itself.' },
+  { id: 'E-03b', free: 'DRAW 1, +3 to each HEAL this turn', mark: ['tile', 'cards', '1', 'heart', '+3'], hint: "Today's line, plus a dig. Card turns uncommon." },
+  { id: 'E-03c', free: '2× your next HEAL this turn', mark: ['none'], hint: 'PAID, but for one heal only.' },
+  { id: 'E-06a', free: 'Each HEAL this turn is RADIANCE', mark: ['mult', 'sun', '1×'], hint: 'The PAID line without the 2×.' },
+  { id: 'E-06b', free: 'RADIANCE 2, GUARD 3', mark: ['tile', 'sun', '2', 'shield', '3'], hint: 'Works on its own.' },
+  { id: 'E-06c', free: 'SACRIFICE 3, RADIANCE 4', mark: ['tile', 'drop', '3', 'sun', '4'], hint: 'Make room, then hit. Card turns rare.' },
+  { id: 'M-05a', free: '+4 max VITAE this combat, HEAL = half your missing VITAE', mark: ['two', '+4', '½'], hint: 'PAID, smaller. Card turns common.' },
+  { id: 'M-05b', free: 'RADIANCE 4', mark: ['pill', 'sun', '4'], hint: 'Draw from the well as a hit.' },
+  { id: 'M-05c', free: 'HEAL 3, GUARD 3', mark: ['tile', 'heart', '3', 'shield', '3'], hint: 'Steady yourself. Card turns common.' },
+  { id: 'M-07a', free: 'DEAL 2, MERCY 2', mark: ['tile', 'sword', '2', 'dove', '2'], hint: 'Cut and kindness.' },
+  { id: 'M-07b', free: 'DEAL 3, DRAW 1', mark: ['tile', 'sword', '3', 'cards', '1'], hint: 'A clean poke. No heal for the foe.' },
+  { id: 'M-07c', free: 'MERCY 3, GUARD 2', mark: ['tile', 'dove', '3', 'shield', '2'], hint: 'No cut. Build the debt, take cover.' },
+];
+
+const SLOTS = [
+  { slot: 'P-05', name: 'Hastened Reckoning', type: 'Spell',
+    why: 'With no MERCY on the foe it does nothing (the report also says nothing with MERCY, but it only misses the clock moving).',
+    free: "The foe's MERCY bursts 1 turn sooner", paid: "The foe's MERCY bursts. EXILE", now: ['pill', 'dove', 'X'] },
+  { slot: 'P-09', name: 'Scarred Resolve', type: 'Skill',
+    why: 'A number plus a growing rider: too much for one mark.',
+    free: 'GUARD 2 +1 for each 5 VITAE missing', paid: 'GUARD = your missing VITAE', now: ['pill', 'shield', '2'] },
+  { slot: 'E-03', name: 'Swelling Grace', type: 'Spell',
+    why: 'Alone it does nothing: it only adds to another HEAL.',
+    free: '+3 to each HEAL this turn', paid: '2× each HEAL this turn. EXILE', now: ['pill', 'heart', 'X'] },
+  { slot: 'E-06', name: 'Kindled Prayer', type: 'Spell',
+    why: 'Alone it does nothing, and it shows no number.',
+    free: 'Your next HEAL this turn is RADIANCE', paid: 'Each HEAL this turn is RADIANCE with 2× DEAL. EXILE', now: ['pill', 'heart', 'X'] },
+  { slot: 'M-05', name: 'Deep Well', type: 'Spell',
+    why: 'The face shows only DRAW 1; the FREE line never heals, the PAID one does.',
+    free: '+4 max VITAE this combat, DRAW 1', paid: '+6 max VITAE this combat, HEAL = your missing VITAE. EXILE', now: ['pill', 'cards', '1'] },
+  { slot: 'M-07', name: 'Kind Cut', type: 'Attack',
+    why: 'Three keywords; the face shows only MERCY.',
+    free: 'DEAL 1, MERCY 1, DRAW 1', paid: 'DEAL 2, MERCY 2, DRAW 1', now: ['pill', 'dove', '1'] },
+];
+
+/* The two slots T cut on 2026-10-29. Yes or no only: no card is drafted. */
+const EMPTY = [
+  { slot: 'E-05', what: 'For a MERCY card that heals the foe less, so bad timing costs you less.' },
+  { slot: 'M-03', what: 'For a VULNERABLE card, so your hits, RADIANCE included, land harder.' },
+];
+
+SLOTS.forEach((s) => { s.options = CARDS.filter((c) => c.id.startsWith(s.slot)); });
+
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const kw = (s) => esc(s).replace(/\b(DEAL|GUARD|HEAL|MERCY|RADIANCE|SACRIFICE|DRAW|EXILE)\b/g, '<span class="kw">$1</span>');
+const glyph = (g) => `<svg class="g" viewBox="0 0 24 24" aria-hidden="true"><path d="${PATHS[g]}"/></svg>`;
+const hex = (t) => `<span class="hex">${t}</span>`;
+const mark = (m) => {
+  if (m[0] === 'pill') return `<span class="pill">${glyph(m[1])}${m[2]}</span>`;
+  if (m[0] === 'tile') return `<span class="tile"><span class="half l">${glyph(m[1])}${m[2]}</span><span class="half r">${glyph(m[3])}${m[4]}</span></span>`;
+  if (m[0] === 'mult') return `<span class="pill">${glyph(m[1])}</span>${hex(m[2])}`;
+  if (m[0] === 'two') return hex(m[1]) + hex(m[2]);
+  return '<span class="nomark">no mark</span>';
+};
+const opt = (id, body, side, label) => `
+  <label class="opt"><input class="pick" type="checkbox" value="${id}" aria-label="${label}">
+    <span class="txt">${body}</span><span class="mk">${side}</span></label>`;
+
+const slotHtml = (s) => `
+  <section class="slot" data-slot="${s.slot}">
+    <h2>${s.name}<small>${s.slot} · ${s.type}</small></h2>
+    <p class="why">${kw(s.why)}</p>
+    <div class="today"><span class="tag free">FREE</span> ${kw(s.free)}<br><span class="tag paid">PAID</span> ${kw(s.paid)}</div>
+    ${s.options.map((o) => opt(o.id, `<span class="line">${kw(o.free)}</span><span class="hint">${kw(o.hint)}</span>`, mark(o.mark), `${s.name}: ${o.free}`)).join('')}
+    ${opt(s.slot + 'k', "<span class=\"line\"><b>Keep today's line</b></span>", mark(s.now), `${s.name}: keep today's line`)}
+    <input class="note" type="text" data-note="${s.slot}" placeholder="Note (optional)">
+  </section>`;
+
+const emptyHtml = (e) => `
+  <section class="slot" data-slot="${e.slot}">
+    <h2>Empty slot ${e.slot}</h2>
+    <p class="why">${kw(e.what)}</p>
+    <p class="why"><b>Should it get a card?</b></p>
+    ${opt(e.slot + 'y', '<span class="line">Yes, give it a card</span>', '', `${e.slot}: yes`)}
+    ${opt(e.slot + 'n', '<span class="line">No, leave it empty</span>', '', `${e.slot}: no`)}
+    <input class="note" type="text" data-note="${e.slot}" placeholder="Note (optional)">
+  </section>`;
+
+const ALL = [...SLOTS, ...EMPTY];
+document.getElementById('slots').innerHTML = SLOTS.map(slotHtml).join('') + EMPTY.map(emptyHtml).join('');
+
+const kept = () => [...document.querySelectorAll('.pick:checked')].map((i) => i.value);
+const refresh = () => {
+  document.querySelectorAll('label.opt').forEach((l) => l.classList.toggle('on', l.querySelector('.pick').checked));
+  const n = ALL.filter((s) => document.querySelector(`[data-slot="${s.slot}"] .pick:checked`)).length;
+  document.getElementById('count').textContent = `${n} of ${ALL.length} answered`;
+};
+/* One pick per slot: the last tick wins. */
+document.getElementById('slots').addEventListener('change', (e) => {
+  const box = e.target;
+  if (box.classList.contains('pick') && box.checked) {
+    box.closest('.slot').querySelectorAll('.pick').forEach((p) => { if (p !== box) p.checked = false; });
+  }
+  refresh();
+});
+refresh();
+
+/* What an id stands for, so the pasted text reads on its own. */
+const words = (s, id) => {
+  if (s.options) {
+    const o = s.options.find((x) => x.id === id);
+    return o ? o.free : "keep today's line";
+  }
+  return id.endsWith('y') ? 'yes, give it a card' : 'no card';
+};
+const slotLine = (s, k) => {
+  const ids = s.options ? [...s.options.map((o) => o.id), s.slot + 'k'] : [s.slot + 'y', s.slot + 'n'];
+  const id = ids.find((i) => k.includes(i));
+  const note = document.querySelector(`[data-note="${s.slot}"]`).value.trim();
+  if (!id) return `${s.slot}: NO PICK${note ? ' | note: ' + note : ''}`;
+  const line = BallotKit.cardVerdictLine(s.slot, ids, [id], [], '', note);
+  return line.replace(`KEEP ${id}`, `KEEP ${id} (${words(s, id)})`);
+};
+const sheet = () => {
+  const k = kept();
+  const general = document.getElementById('general').value.trim();
+  return [
+    `BALLOT — The Merciful, health pass (${BALLOT_ID})`,
+    ...ALL.map((s) => slotLine(s, k)),
+    general ? `general: ${general}` : null,
+  ].filter(Boolean).join('\n');
+};
+
+BallotKit.mount({ ballotId: BALLOT_ID, sheet, onChange: refresh });
+
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme ? root.dataset.theme === 'dark' : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+});
+</script>
+</body>
+</html>
