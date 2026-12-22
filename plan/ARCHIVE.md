@@ -977,3 +977,4 @@
 - 2026-12-21 · 321.2 (alias: EN4b) · Seven benched foes come home to the Wood, Crags and Deep · e88dbdbf..dedd4b58 (#2118)
 - 2026-12-21 · 321.3 (alias: EN4c) · The Wood's Night-Seller and Root-Wife fight at their nodes · 51761b4f..51761b4f (#2124)
 - 2026-12-21 · 321.4 (alias: EN4d) · The Collier fights at the Wayside Cross in four phases · 954c7013..954c7013 (#2125)
+- 2026-12-22 · 321.5 (alias: EN4e) · The Crags' Rimed Climber and Lightless Brother fight at their nodes · 205ffbba..e7126e87 (#2128)

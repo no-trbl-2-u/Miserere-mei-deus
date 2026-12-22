@@ -184,7 +184,6 @@ Why this is a boss check for 127.8: a plain deck has few big plays, so it borrow
 
 ## Acceptance
 
-- **A5** The Rimed Climber and the Lightless Brother play their moves; `bc-8` draws per run; an e2e fights each Crags node.
 - **A6** The Beaconward fights at `bc-15`; SIGNAL counts paid dice as tabled; tests resolve his UNKNOWN move both ways.
 - **A7** The Tallyman and the Lampwright play their moves; `ld-8` draws per run; an e2e fights each Deep node.
 - **A8** The Creditor fights at `ld-16` as the Act Boss with the four phases, the Pledge and DEBT as tabled, and his death line hands over the last piece.
@@ -204,16 +203,14 @@ Why this is a boss check for 127.8: a plain deck has few big plays, so it borrow
 
 ## Chunks
 
-Measure: 6 open · 4 closed · next A11
+Measure: 5 open · 5 closed · next A11
 
-- [ ] **321.5** The Crags' Rimed Climber and Lightless Brother · L · closes A5 · needs — · alias: EN4e
-  - New riders: no-GUARD bonus, missing-VITAE hit, NAMES (on the Cave Choir's verse path), WARD per NAME.
-- [ ] **321.6** Silas Penhallow, the Beaconward, at the Stone Gate · M · closes A6 · needs 321.5 · alias: EN4f
+- [ ] **321.6** Silas Penhallow, the Beaconward, at the Stone Gate · M · closes A6 · needs — · alias: EN4f
   - New rider: SIGNAL from dice paid; the UNKNOWN move's two outcomes.
 - [ ] **321.7** The Deep's Tallyman and Lampwright · L · closes A7 · needs — · alias: EN4g
   - New rider: hot WARD (a DEAL into it returns 2).
 - [ ] **321.8** Obadiah Strand, the Creditor, the Act Boss at the Ruined City · L · closes A8 · needs 321.7 · alias: EN4h
-- [ ] **321.9** Portraits for the nine new foes (owner-led) · M · closes A9 · needs 321.5, 321.7 · alias: EN4i
+- [ ] **321.9** Portraits for the nine new foes (owner-led) · M · closes A9 · needs 321.7 · alias: EN4i
   - The art department makes candidates; T picks; the pick ships with its provenance (D?art-licensed). Held for T.
 - [ ] **321.10** The Chapters 2 to 4 tuning table and the Act Boss's level · S · closes A10 · needs 321.6, 321.8 · alias: EN4j
   - A script over `simulatePacing` and the measured-truth harness. It moves foe levels only, within this spec's bands, and the Creditor's to 127.8's band.
