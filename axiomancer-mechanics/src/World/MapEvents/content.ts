@@ -992,7 +992,9 @@ const CHARCOAL_WOOD_POOLS: ReadonlyArray<{ nodeId: string; pool: MapEventPool }>
 // ─── The Beacon Crags (Act 1, map 3) ─────────────────────────────────────────
 //
 // The mountains use the caverns' roster and its camp, hazard and
-// loot builders. They add no enemy, NPC, item or event kind of their own; the
+// loot builders. They add two foes of their own (the Rimed Climber at the arch
+// bridge, the Lightless Brother drawn at the ruined chapel) and no NPC, item
+// or event kind; the
 // one-line descriptions and the two arrival lines sit on the plate's landmarks (see
 // `Continents/Northern-Continent/beacon-crags.ts`).
 //
@@ -1018,6 +1020,9 @@ const bcArrival: CutscenePayload = {
     description: 'The crag road at the head of the stair, under a beacon that burns with its back to the valley.',
 };
 
+/** The ruined chapel's line. It names no foe: the node draws one of two. */
+const BC_RUINED_CHAPEL_LINE = 'The climbers who took the beacon for the Lamp were brought here when the mountain had done with them, and laid in the font for want of ground. Something patient keeps them. Tamsin was seven. Her mitten is on the rim.';
+
 /** Every Beacon Crags fight, pinned (`cwEncounterPool` builds the pool). */
 export const BC_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
     // c1 — the summit beacon
@@ -1025,18 +1030,18 @@ export const BC_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
         slug: 'float-eye', level: BC_FIGHT_LEVEL_EARLY,
         description: 'The beacon\'s glass is turned down a shaft into the mountain, and frost has rimed the eyes that watch it. It was lit the night you carried the harbour\'s piece over the bridge, onto the road to the stair. It was lit for you.',
     },
-    // c3 — the ruined chapel (the Green Jelly mid-region), the toll gate
+    // c3 — the ruined chapel: the elite node, drawn per run (`BC_ELITE_DRAWS`); this row is its Green Jelly. The toll gate.
     'bc-8':  {
         slug: 'green-jelly', level: BC_FIGHT_LEVEL_EARLY, difficulty: 'elite',
-        description: 'The climbers who took the beacon for the Lamp were brought here when the mountain had done with them, and laid in the font for want of ground. Something green and patient keeps them. Tamsin was seven. Her mitten is on the rim.',
+        description: BC_RUINED_CHAPEL_LINE,
     },
     'bc-10': {
         slug: 'toll-keeper', level: BC_FIGHT_LEVEL_EARLY,
         description: 'A toll gate across the stair, the bar down and the booth shut. Its keepers sat out a winter in there for climbers who never came. They are in it still, the cash box between them.',
     },
-    // c4 — the arch bridge, the quarry
+    // c4 — the arch bridge (the Rimed Climber), the quarry
     'bc-11': {
-        slug: 'float-eye', level: BC_FIGHT_LEVEL_LATE,
+        slug: 'rimed-climber', level: BC_FIGHT_LEVEL_LATE,
         description: 'An old stone arch carried the road down the gorge by the easy way. The Beaconward broke out its keystone so that every climber must pass his gate. He did it in the hungry month, with the valley’s grain on the far side.',
     },
     'bc-13': {
@@ -1049,6 +1054,18 @@ export const BC_ENCOUNTER_FOES: Record<string, ActOneFoe> = {
         slug: 'death-beholder', level: BC_DOOR_LEVEL, isBoss: true,
         description: 'Silas Penhallow, the Beaconward, keeps the stone gate. He has watched the stair until his eyes emptied and lit the beacon for every fire that came up it. He never saw the one he lit it for. He asks you, Have you seen him.',
     },
+};
+
+/**
+ * The Beacon Crags' elite node, drawn per run as the Breakwater's are: the
+ * ruined chapel (`bc-8`) holds the Green Jelly (its `BC_ENCOUNTER_FOES` row)
+ * or the Lightless Brother, with equal odds, at the same level and line.
+ */
+export const BC_ELITE_DRAWS: Readonly<Record<string, readonly ActOneFoe[]>> = {
+    'bc-8': [
+        BC_ENCOUNTER_FOES['bc-8']!,
+        { slug: 'lightless-brother', level: BC_FIGHT_LEVEL_EARLY, description: BC_RUINED_CHAPEL_LINE },
+    ],
 };
 
 /** All three rests are CAMPS: inns live inside settlements. */
@@ -1119,9 +1136,10 @@ const BEACON_CRAGS_POOLS: ReadonlyArray<{ nodeId: string; pool: MapEventPool }> 
                 const l = BC_LOOT_NODES[nodeId]!;
                 out.push({ nodeId, pool: currencyLootPool(nodeId, l.currency, l.description, l.actions) });
             } else {
+                const draw = BC_ELITE_DRAWS[nodeId];
                 const foe = BC_ENCOUNTER_FOES[nodeId];
                 if (!foe) throw new Error(`beacon-crags: ${nodeId} has no authored event kind or foe.`);
-                out.push({ nodeId, pool: cwEncounterPool(nodeId, foe) });
+                out.push({ nodeId, pool: draw ? eliteDrawPool(nodeId, draw) : cwEncounterPool(nodeId, foe) });
             }
         }
         return out;

@@ -333,8 +333,15 @@ export interface EnemyMove {
  *   hot-ward                 until its next turn, each DEAL its WARD soaks costs you `damage` VITAE.
  *   foe-status-hit           +`damage` on the hit per status on the foe (each affliction, its LEECH,
  *                            its INFERNO, BLIZZARD and STORM).
- *   round-bonus             +`damage` on the hit for every round past `after`.
- *   round-fee                one hit of `damage` per round so far, at most `cap`.
+ *   no-guard-bonus           +`damage` on the hit if you gained no GUARD this turn.
+ *   missing-vitae-hit        one hit of its missing VITAE divided by `per`; then it loses its own
+ *                            VITAE divided by `self` (never the last of it).
+ *   names-read               adds `names` to the foe's NAMES (the VERSE count's state).
+ *   names-ward               WARD `ward` per NAME.
+ *   names-snuff              +`damage` on the hit per NAME; with a status of yours on it, SCOUR `scour`.
+ *   names-call               one hit of `damage` per NAME, then NAMES clear.
+ *   round-bonus              +`damage` on the hit for every round past `after`.
+ *   round-fee               one hit of `damage` per round so far, at most `cap`.
  *   bury                     the top `cards` cards of your discard are buried in the foe (its hoard).
  *   bury-mend                it MENDs `mend` per buried card; with `returns`, the buried cards then come back to your hand.
  *   seize-if-through         if a hit gets through your GUARD, SEIZED on your `die` die.
@@ -416,6 +423,13 @@ export type EnemyMoveRider =
     | { kind: 'pledge-call'; damage: number }
     | { kind: 'hot-ward'; damage: number }
     | { kind: 'foe-status-hit'; damage: number }
+    // The Beacon Crags: the Rimed Climber's rope and the Lightless Brother's NAMES.
+    | { kind: 'no-guard-bonus'; damage: number }
+    | { kind: 'missing-vitae-hit'; per: number; self: number }
+    | { kind: 'names-read'; names: number }
+    | { kind: 'names-ward'; ward: number }
+    | { kind: 'names-snuff'; damage: number; scour: number }
+    | { kind: 'names-call'; damage: number }
     // The Charcoal Wood: the Night-Seller's clock and the Root-Wife's buried cards.
     | { kind: 'round-bonus'; damage: number; after: number }
     | { kind: 'round-fee'; damage: number; cap: number }

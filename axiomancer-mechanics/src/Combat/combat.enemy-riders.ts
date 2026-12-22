@@ -148,6 +148,16 @@ export function scaleRider(rider: EnemyMoveRider, scale: (n: number) => number):
         case 'hot-ward':
         case 'foe-status-hit':
             return { ...rider, damage: scale(rider.damage) };
+        // The Beacon Crags: the Rimed Climber's rope, the Lightless Brother's NAMES.
+        case 'no-guard-bonus':
+        case 'names-snuff':
+        case 'names-call':
+            return { ...rider, damage: scale(rider.damage) };
+        case 'names-ward':
+            return { ...rider, ward: scale(rider.ward) };
+        case 'missing-vitae-hit':
+        case 'names-read':
+            return rider;
         // The Charcoal Wood: the Night-Seller's clock, the Root-Wife's buried cards.
         case 'round-bonus':
             return { ...rider, damage: scale(rider.damage) };
@@ -372,6 +382,13 @@ export function planRiderTurn(state: CombatEncounterState, action: CombatThreatA
             case 'foe-status-hit':
                 effects = bumpFirstHit(effects, rider.damage * statusesOnFoe(state)).effects;
                 break;
+            case 'no-guard-bonus':
+            case 'missing-vitae-hit':
+            case 'names-ward':
+            case 'names-snuff':
+            case 'names-call':
+                effects = planCragsMove(state, effects, rider);
+                break;
             case 'round-bonus':
             case 'round-fee':
             case 'bury-mend':
@@ -422,12 +439,12 @@ export function planRiderTurn(state: CombatEncounterState, action: CombatThreatA
 
 /** The riders' state as the foe's turn ends: what you dealt it is marked, and your plays are counted afresh. */
 export function riderTurnEnd(
-    riders: EnemyRidersState | undefined, directDamage: number, hindered = false,
+    riders: EnemyRidersState | undefined, directDamage: number, hindered = false, guardLeft = 0,
 ): EnemyRidersState {
     // A hindered foe turn never spoke, so a standing curfew's play count stands.
-    const { played: _gone, ...rest } = riders ?? {};
+    const { played: _gone, guardMark: _mark, ...rest } = riders ?? {};
     const kept = hindered && riders?.played !== undefined ? { ...rest, played: riders.played } : rest;
-    return { ...kept, dealtMark: directDamage };
+    return { ...kept, dealtMark: directDamage, ...(guardLeft > 0 ? { guardMark: guardLeft } : {}) };
 }
 
 /** The share of your GUARD that counts against the move's hits. */
@@ -739,6 +756,14 @@ export function applyRiderAfterMove(
         case 'hot-ward':
             if (rider.damage > 0) state = { ...state, enemyRiders: { ...riders(), hotWard: rider.damage } };
             break;
+        case 'missing-vitae-hit':
+        case 'names-read':
+        case 'names-call': {
+            const after = cragsAfterMove(state, rider);
+            state = after.state;
+            events.push(...after.events);
+            break;
+        }
         case 'bury':
         case 'bury-mend':
         case 'seize-if-through': {
@@ -1434,6 +1459,97 @@ export function hotWardAfterPlay(
         state: { ...state, player: { ...state.player, health } },
         events: [{ kind: 'enemy-rider', rider: 'hot-ward', amount: state.player.health - health }],
     };
+}
+
+// ─── The Beacon Crags: the Rimed Climber's rope, the Lightless Brother's NAMES ─
+//
+// The Rimed Climber hits harder on a turn you gained no GUARD (your GUARD now,
+// less what a held GUARD carried in: `guardMark`), and its Fall Together hits
+// for a share of the VITAE it is missing, then costs it a share of what it has
+// left. The Lightless Brother's NAMES ride the Cave Choir's VERSE state
+// (`enemyRiders.verse`): Read a Name adds one, Vigil wards and Snuff hits per
+// NAME, and The Youngest Name Last calls them all and clears them.
+
+/** The GUARD you gained this turn: your GUARD, less what a held GUARD carried over from the foe's last turn. */
+export function guardGainedThisTurn(state: Pick<CombatEncounterState, 'guard' | 'enemyRiders'>): number {
+    return Math.max(0, (state.guard ?? 0) - (state.enemyRiders?.guardMark ?? 0));
+}
+
+/** The Lightless Brother's NAMES: the names he has read this fight (the VERSE count's state). */
+export function namesOf(state: Pick<CombatEncounterState, 'enemyRiders'>): number {
+    return verseOf(state);
+}
+
+/** True for a foe that reads NAMES (its VERSE count reads as NAMES on the pane). */
+export function carriesNames(enemy: Pick<Enemy, 'phases'>): boolean {
+    return enemyCarriesRider(enemy, ['names-read', 'names-ward', 'names-snuff', 'names-call']);
+}
+
+/** A status of yours on the foe: an affliction, a LEECH, your INFERNO on it or a STORM (what SCOUR strips). */
+export function foeCarriesStatus(state: CombatEncounterState): boolean {
+    const l = state.program;
+    if (l && l.leechTurns > 0 && l.leechPotency > 0) return true;
+    const el = l?.el ?? initElementState();
+    if (l && (foeInferno(el) > 0 || el.storm > 0)) return true;
+    return state.enemy.effects.some(ae => lookupEffect(ae.effectId)?.type === 'debuff');
+}
+
+type CragsPlanRider = Extract<EnemyMoveRider, { kind: 'no-guard-bonus' | 'missing-vitae-hit' | 'names-ward' | 'names-snuff' | 'names-call' }>;
+
+/** A Crags move's effects from the board: the Ice-Axe's bonus, the Fall, the Vigil's WARD, the Snuff, the call. */
+function planCragsMove(state: CombatEncounterState, effects: CombatThreatEffect[], rider: CragsPlanRider): CombatThreatEffect[] {
+    const names = namesOf(state);
+    switch (rider.kind) {
+        case 'no-guard-bonus':
+            return guardGainedThisTurn(state) > 0 ? effects : bumpFirstHit(effects, rider.damage).effects;
+        case 'missing-vitae-hit': {
+            const missing = Math.max(0, state.enemy.maxHealth - state.enemy.health);
+            return withHits(effects, [Math.floor(missing / rider.per)]);
+        }
+        case 'names-ward': {
+            const ward = rider.ward * names;
+            const rest = effects.filter(e => (e.ward ?? 0) <= 0);
+            return ward > 0 ? [...rest, { ward }] : rest;
+        }
+        case 'names-snuff': {
+            const hit = bumpFirstHit(effects, rider.damage * names).effects;
+            return rider.scour > 0 && foeCarriesStatus(state) ? [...hit, { scour: rider.scour }] : hit;
+        }
+        case 'names-call':
+            return withHits(effects, [rider.damage * names]);
+    }
+}
+
+/** What a Crags move leaves: the Fall's cost to the foe, a NAME read, the NAMES cleared. */
+function cragsAfterMove(
+    state: CombatEncounterState, rider: Extract<EnemyMoveRider, { kind: 'missing-vitae-hit' | 'names-read' | 'names-call' }>,
+): { state: CombatEncounterState; events: CombatEvent[] } {
+    switch (rider.kind) {
+        case 'missing-vitae-hit': {
+            const health = state.enemy.health;
+            const loss = Math.min(Math.floor(health / rider.self), health - 1);
+            if (loss <= 0) return { state, events: [] };
+            return {
+                state: { ...state, enemy: { ...state.enemy, health: health - loss } },
+                events: [{ kind: 'enemy-rider', rider: rider.kind, amount: loss }],
+            };
+        }
+        case 'names-read': {
+            const names = namesOf(state) + rider.names;
+            return {
+                state: { ...state, enemyRiders: { ...state.enemyRiders, verse: names } },
+                events: [{ kind: 'enemy-rider', rider: rider.kind, amount: rider.names }],
+            };
+        }
+        case 'names-call': {
+            const names = namesOf(state);
+            if (names <= 0) return { state, events: [] };
+            return {
+                state: { ...state, enemyRiders: { ...state.enemyRiders, verse: 0 } },
+                events: [{ kind: 'enemy-rider', rider: rider.kind, amount: names }],
+            };
+        }
+    }
 }
 
 // ─── The Charcoal Wood: the Night-Seller's clock, the Root-Wife's buried cards ─

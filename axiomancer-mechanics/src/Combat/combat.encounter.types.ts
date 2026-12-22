@@ -352,6 +352,8 @@ export interface EnemyRidersState {
     pledgesPlayed?: number;
     /** Hot WARD: until the foe's next turn, each DEAL its WARD soaks returns this much to you as lost VITAE. */
     hotWard?: number;
+    /** The GUARD a held GUARD carried past the foe's last turn: GUARD above it was gained this turn. */
+    guardMark?: number;
 }
 
 /** A status a `copy-last-status` rider can throw back at you. */

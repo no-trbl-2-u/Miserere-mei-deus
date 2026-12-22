@@ -103,6 +103,8 @@ export {
     debtOf, carriesDebt, pledgesInHand,
     // The Lantern Deep: the Pledges played, the statuses on the foe, hot WARD
     pledgesPlayedOf, countsPledgesPlayed, statusesOnFoe, hotWardOf,
+    // The Beacon Crags: the Lightless Brother's NAMES, the Rimed Climber's GUARD read
+    namesOf, carriesNames, guardGainedThisTurn, foeCarriesStatus,
     // The Charcoal Wood: the Root-Wife's buried cards
     buriedCards, carriesBury,
     // Card rewards and the starting deck

@@ -1732,7 +1732,9 @@ export function resolveThreatPhase(stateRaw: CombatEncounterState, rng: () => nu
         ...(state.program ? { program: programRecordDamage(state.program, Math.max(0, state.player.health - player.health)) } : {}),
         lastThreatFullyBlocked: !hindered && attacksLanded > 0 && attacksFullyBlocked === attacksLanded,
         // A `phases` foe's riders measure "what you dealt it last turn" from here.
-        ...(hasEnemyPhases(enemy) ? { enemyRiders: riderTurnEnd(state.enemyRiders, directDamage, hindered) } : {}),
+        ...(hasEnemyPhases(enemy) ? {
+            enemyRiders: riderTurnEnd(state.enemyRiders, directDamage, hindered, programHoldsGuard(state) ? guard : 0),
+        } : {}),
         phase: 'phase-resolve',
         threatMarks,
         phaseResults: [...state.phaseResults, result],
