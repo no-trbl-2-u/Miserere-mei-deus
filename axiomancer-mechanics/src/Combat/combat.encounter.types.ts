@@ -350,6 +350,10 @@ export interface EnemyRidersState {
     pledgeUid?: number;
     /** The GUARD a held GUARD carried past the foe's last turn: GUARD above it was gained this turn. */
     guardMark?: number;
+    /** The Beaconward's SIGNAL (absent reads 0). */
+    signal?: number;
+    /** The dice you paid since the foe's last turn, for the Beaconward's SIGNAL. */
+    paidDice?: number;
 }
 
 /** A status a `copy-last-status` rider can throw back at you. */

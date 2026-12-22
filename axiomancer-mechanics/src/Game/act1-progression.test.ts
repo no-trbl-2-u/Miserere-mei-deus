@@ -7,9 +7,6 @@ import { simulateHazardPatternCombat } from '../Combat/combat.encounter.sim';
 import { STARTING_CARD_IDS } from '../Combat/combat.rewards';
 import { wearGreyPair } from '../Items/equipment.library';
 
-/** The door boss of a node's map: the Saint Beneath on the Breakwater, the Death Beholder elsewhere. */
-const doorBossSlug = (nodeId: string) => (nodeId.startsWith('bw-') ? 'saint-beneath' : 'death-beholder') as 'saint-beneath' | 'death-beholder';
-
 describe('the Act 1 XP ledger (LV1)', () => {
     const ledger = act1FightLedger();
 
@@ -73,7 +70,8 @@ describe('the Act 1 XP ledger (LV1)', () => {
                 name: 'Stage', level: door.playerLevel,
                 baseStats: stageStats(door.playerLevel, 'even'), knownCards: [...STARTING_CARD_IDS],
             }));
-            const foe = scaleEnemyToLevel(ENEMY_REGISTRY[doorBossSlug(door.nodeId)], door.doorLevel!);
+            const slug = ledger.find(f => f.nodeId === door.nodeId)!.enemySlug;
+            const foe = scaleEnemyToLevel(ENEMY_REGISTRY[slug], door.doorLevel!);
             expect(simulateHazardPatternCombat(player, foe, 100, 1).winRate, door.nodeId).toBeGreaterThanOrEqual(0.9);
         }
     });
@@ -84,7 +82,8 @@ describe('the Act 1 XP ledger (LV1)', () => {
                 name: 'Stage', level: door.playerLevel,
                 baseStats: stageStats(door.playerLevel, 'even'), knownCards: [...STARTING_CARD_IDS],
             }));
-            const foe = scaleEnemyToLevel(ENEMY_REGISTRY[doorBossSlug(door.nodeId)], door.doorLevel!);
+            const slug = ledger.find(f => f.nodeId === door.nodeId)!.enemySlug;
+            const foe = scaleEnemyToLevel(ENEMY_REGISTRY[slug], door.doorLevel!);
             const { winRate } = simulateHazardPatternCombat(player, foe, 100, 1);
             expect(winRate, door.nodeId).toBeGreaterThan(0.1);
             if (!FREE_UNTIL_RETUNED.has(door.nodeId)) expect(winRate, door.nodeId).toBeLessThan(0.9);

@@ -314,7 +314,8 @@ the Expo app (`axiomancer-mobile`) presents it.
     are DEALs: SHOCK adds to them, BLIZZARD cuts them, and the GUARD the foe's
     turn left, then BARRIER, soak them. A foe dead before your turn starts pays
     nothing. Counter: break the WARD.
-  A foe-only counter (the Tithe-Collector's LEDGER, a hoard) is fight state
+  A foe-only counter (the Tithe-Collector's LEDGER, a hoard, the Beaconward's
+  SIGNAL) is fight state
   on the pane, not a word. Every foe in the library but the Death Beholder
   carries at least one word.
 - **The Act Boss tier** (`Enemy.actBoss`, beside `difficulty: 'boss'`): it
@@ -382,9 +383,9 @@ the Expo app (`axiomancer-mobile`) presents it.
 
 ## The foes
 
-Twenty-five enemies (`EnemyLibrary`, `Enemy/enemy.library.ts`): Chapter 1's
+Twenty-six enemies (`EnemyLibrary`, `Enemy/enemy.library.ts`): Chapter 1's
 foes, the cut ones that stay for the other regions, the Beacon Crags' own
-two, and the Death Beholder.
+three, and the Death Beholder.
 Every one but the Death Beholder carries enemy words on its phase moves
 (`ENEMY_KEYWORDS` lists eleven ids: WARD, MEND, SCOUR, BRINE, VULNERABLE, LEECH,
 TANGLE, SEIZED, BARNACLE, SHOCK and UNBROKEN, see A fight; `enemyPhaseKeywords`
@@ -462,9 +463,21 @@ elites and bosses are pinned per node. Some of them in detail:
   NAME, and SCOURs 1 when you have a status on him. His 60% DANGER, Put Down
   What You Carry, is TANGLE 3 and SEIZED on your heart die; his 30% DANGER, The
   Youngest Name Last, hits 4 per NAME, then the NAMES clear.
+- **The Beaconward** (Silas Penhallow): the Beacon Crags' lord, the boss at
+  the Stone Gate (`bc-15`), level 20 in the library (the door pins its own
+  level), four HP phases on the boss lines. His **SIGNAL** (fight state on
+  his pane, `enemyRiders.signal`, from 0) rises 1 at the start of his turn if
+  you paid 3 or more dice on your turn before it (`SIGNAL_PAID_DICE`; each
+  `die-spent` of a card play counts, FREE lines count nothing). Light the
+  Beacon hits 4, +3 per SIGNAL; Watch the Stair is WARD 8, UNBROKEN: SHOCK 1;
+  Have You Seen Him telegraphs UNKNOWN and takes your newest banked Reserve
+  die, or with none banked raises SIGNAL 1. His DANGERs: The Glass Turns
+  (75%, SIGNAL +2 and SHOCK 2), Fire on the Stair (50%, 6 per SIGNAL, then
+  SIGNAL clears) and He Lights It From His Piece (25%, INFERNO 4 on both);
+  his last phase loops Light the Beacon twice, then Have You Seen Him.
 - **The Death Beholder:** boss, 320 VITAE at level 8, three stages (at 75%,
-  50% and 25% VITAE: the boss lines, so four phases). It holds the door of the Charcoal Wood, the Beacon Crags and the Lantern Deep
-  (the Saint Beneath holds the Breakwater's), each pinned at its own level
+  50% and 25% VITAE: the boss lines, so four phases). It holds the door of the Charcoal Wood and the Lantern Deep
+  (the Saint Beneath holds the Breakwater's, the Beaconward the Beacon Crags'), each pinned at its own level
   (`World/MapEvents/content.ts`); `scaleEnemyToLevel` scales its VITAE to
   the pin. Its deck opens tier 2 on round 4 and tier 3 on round 7 (the
   default gates are 3 and 6) and its card weights sit at 0.8-1.15, so its
@@ -528,7 +541,7 @@ elites and bosses are pinned per node. Some of them in detail:
 ## The world
 
 - **Act 1 only:** Breakwater, Charcoal Wood, Beacon Crags, the Lantern
-  Deep. Each region ends at a Death Beholder's door. The Lantern Deep's deep stair
+  Deep. Each region ends at its door boss's fight (the Saint Beneath, the Beaconward, the Death Beholder for the other two). The Lantern Deep's deep stair
   (`ld-18`) and the Labyrinth vault door (`ld-15`) are sealed cutscenes.
   The Labyrinth and the other continents' maps are parked and unreachable.
 - **Nodes** in play: encounter, hazard, rest, village (one per region, with

@@ -52,9 +52,10 @@ describe.each(ACT1_MAPS)('Act 1 fights on %s / %s (D30, D61)', (continent, mapNa
         return [{ node, payload, foe: roster.get(payload.enemySlug!), difficulty: payloadDifficulty(payload) }];
     });
 
-    it('has exactly one boss — the Saint Beneath on the Breakwater (EN3b), the Death Beholder elsewhere, on the last fight column or where the map stages it (D61)', () => {
+    it('has exactly one boss — the Saint Beneath on the Breakwater (EN3b), the Beaconward on the Crags, the Death Beholder elsewhere, on the last fight column or where the map stages it (D61)', () => {
         const bosses = fights.filter(f => f.payload.isBoss);
-        expect(bosses.map(f => f.payload.enemySlug)).toEqual([mapName === 'breakwater' ? 'saint-beneath' : 'death-beholder']);
+        const door = mapName === 'breakwater' ? 'saint-beneath' : mapName === 'beacon-crags' ? 'beaconward' : 'death-beholder';
+        expect(bosses.map(f => f.payload.enemySlug)).toEqual([door]);
         if (staged) {
             expect(bosses[0]!.node.id).toBe(staged.boss);
             expect(bosses[0]!.node.connectedNodes).toEqual([]);

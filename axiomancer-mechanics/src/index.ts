@@ -103,6 +103,8 @@ export {
     debtOf, carriesDebt, pledgesInHand,
     // The Beacon Crags: the Lightless Brother's NAMES, the Rimed Climber's GUARD read
     namesOf, carriesNames, guardGainedThisTurn, foeCarriesStatus,
+    // The Beaconward's SIGNAL and the dice you paid toward it
+    signalOf, signalDue, paidDiceOf, carriesSignal, SIGNAL_PAID_DICE,
     // Card rewards and the starting deck
     COMBAT_REWARD_POOL, STARTING_CARD_IDS, rollCombatCardRewards, rewardPoolFor, addRewardCard,
     CARD_REWARD_RARITY_WEIGHTS, rewardRarityOrder,

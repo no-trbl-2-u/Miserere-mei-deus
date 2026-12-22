@@ -44,13 +44,13 @@ const RECAST_IDS = [
     'enemy-wreckmaster', 'enemy-saint-beneath',
 ];
 /** The Beacon Crags' own foes, in library order. */
-const CRAGS_IDS = ['enemy-rimed-climber', 'enemy-lightless-brother'];
+const CRAGS_IDS = ['enemy-rimed-climber', 'enemy-lightless-brother', 'enemy-beaconward'];
 
 describe('the R2 roster', () => {
     it('ENEMY_REGISTRY is exactly sandbag, the three survivors and Chapter 1 normals', () => {
         expect(Object.keys(ENEMY_REGISTRY).sort())
             .toEqual([
-                'bilge-stalker',
+                'beaconward', 'bilge-stalker',
                 'brine-widow', 'cave-choir', 'coralback', 'crane-hook', 'curfew-ringer', 'death-beholder',
                 'float-eye', 'gallows-crow',
                 'green-jelly', 'lamplighter', 'lamprey-knot', 'lightless-brother', 'net-mender', 'quay-crab',
@@ -146,9 +146,12 @@ describe('the R2 Act 1 pools and pins (D61)', () => {
         ]);
     });
 
-    it.each(ACT1)('$map pins its boss at the door ($door): the Saint Beneath on the Breakwater, the Death Beholder elsewhere', ({ continent, map, door }) => {
+    /** Each map's door boss: the Saint Beneath, the Beaconward, the Death Beholder elsewhere. */
+    const DOOR_BOSS: Record<string, string> = { breakwater: 'saint-beneath', 'beacon-crags': 'beaconward' };
+
+    it.each(ACT1)('$map pins its boss at the door ($door): the Saint Beneath on the Breakwater, the Beaconward on the Crags, the Death Beholder elsewhere', ({ continent, map, door }) => {
         const payload = encounterAt(continent, map, door);
-        expect(payload.enemySlug).toBe(map === 'breakwater' ? 'saint-beneath' : 'death-beholder');
+        expect(payload.enemySlug).toBe(DOOR_BOSS[map] ?? 'death-beholder');
         expect(payload.isBoss).toBe(true);
         expect(ENEMY_REGISTRY[payload.enemySlug as keyof typeof ENEMY_REGISTRY].difficulty).toBe('boss');
     });

@@ -129,7 +129,7 @@ export const BESTIARY_REGIONS: ReadonlyArray<{
             { slug: 'rimed-climber', rank: 'normal' },
             { slug: 'green-jelly', rank: 'elite' },
             { slug: 'lightless-brother', rank: 'elite' },
-            { slug: 'death-beholder', rank: 'boss' },
+            { slug: 'beaconward', rank: 'boss' },
         ],
     },
     {
