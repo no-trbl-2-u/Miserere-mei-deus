@@ -328,7 +328,7 @@ export interface EnemyMove {
  *   debt-call                one hit of `damage` per DEBT, then DEBT halves (round down).
  *   debt-every-lamp          +`damage` on the hit per DEBT; at DEBT 0 there is no hit and the foe
  *                            takes VULNERABLE `pct`% for `turns` instead.
- *   no-guard-bonus          +`damage` on the hit if you gained no GUARD this turn.
+ *   no-guard-bonus           +`damage` on the hit if you gained no GUARD this turn.
  *   missing-vitae-hit        one hit of its missing VITAE divided by `per`; then it loses its own
  *                            VITAE divided by `self` (never the last of it).
  *   names-read               adds `names` to the foe's NAMES (the VERSE count's state).
@@ -343,14 +343,14 @@ export interface EnemyMove {
  * A foe with a SIGNAL rider also gains SIGNAL 1 at the start of its turn if
  * you paid `SIGNAL_PAID_DICE` or more dice on your turn before it.
  *
- *   round-bonus             +`damage` on the hit for every round past `after`.
+ *   round-bonus              +`damage` on the hit for every round past `after`.
  *   round-fee                one hit of `damage` per round so far, at most `cap`.
  *   bury                     the top `cards` cards of your discard are buried in the foe (its hoard).
  *   bury-mend                it MENDs `mend` per buried card; with `returns`, the buried cards then come back to your hand.
  *   seize-if-through         if a hit gets through your GUARD, SEIZED on your `die` die.
  *   ward-held-bonus          +`damage` on the hit if its WARD held through your last turn (some was left at its turn).
  *   unguarded-hit            with no GUARD up as your turn ends, the hit becomes `damage`.
-> */
+ */
 export type EnemyMoveRider =
     | { kind: 'unplayed-card-bonus'; damage: number }
     | { kind: 'hand-size-damage'; damage: number }

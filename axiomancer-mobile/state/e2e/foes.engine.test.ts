@@ -53,7 +53,7 @@ describe('selectFoesLedger', () => {
         });
         const b = selectBestiary(MIXED);
         expect(b.regions.map((r) => [r.seen, r.beaten, r.total])).toEqual([[3, 2, 13], [0, 0, 7], [0, 0, 7], [0, 0, 6]]);
-        expect([b.seen, b.beaten, b.total]).toEqual([3, 2, 31]);
+        expect([b.seen, b.beaten, b.total]).toEqual([3, 2, 33]);
         expect(vm.totalsLine).toBe('SEEN 3 · BEATEN 2');
     });
 
