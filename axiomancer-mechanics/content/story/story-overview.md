@@ -5,6 +5,11 @@
 > under "Rulings" is canon. The beat sheet is canon as a plan of what each
 > scene tells; the wording of every line is still to be approved by T and is
 > not in this file. The old overview is recoverable at commit `f2e4482`.
+>
+> **The canon** (`canon/`, spec 318) holds the backstory behind these lines:
+> the timeline, the Lamp, the people and places the lines lean on, the brief
+> for the end of Act 1, and what is still open. This overview stays the
+> summary of record and outranks the canon (`canon/README.md`).
 
 ## The direction (T, 2026-11-12)
 
@@ -424,10 +429,10 @@ From the Chapter 1 continuity pass (`docs/reports/narrative/2026-12-20-ch1-swaps
    bridge before any chain was drawn on it, and knew the coast. What he knows
    of the surface since the fall, he knows from the tally. He has never stood
    in the Saint's room, and he did not see any coast build its fire.
-2. **The Lamp needed no tending (Default, T to confirm).** It burned without
+2. **The Lamp needed no tending (T confirmed 2026-12-21).** It burned without
    fuel and left no soot. The lamplighters kept its chain, its glass and the
    winch. The Keeper's hands are marked by chain and winch, not by soot.
-3. **Where the Lamp hung (Default, T to confirm).** The whole Lamp hung over
+3. **Where the Lamp hung (T confirmed 2026-12-21).** The whole Lamp hung over
    the mountain of the Beacon Crags and lit the country from there. It was
    lowered on its chain down through the mountain into the Deep and broken
    there. The largest piece still hangs at the bottom. The lamplighters
@@ -435,10 +440,10 @@ From the Chapter 1 continuity pass (`docs/reports/narrative/2026-12-20-ch1-swaps
    plants this: the Lamp hung "above a mountain inland". The cathedral in the
    Deep was built under the largest piece after it came down, and its windows
    face that piece.
-4. **The Keeper's name (Default, T to confirm).** The narrator says "the
+4. **The Keeper's name (T confirmed 2026-12-21).** The narrator says "the
    Keeper" once, at the deep stair: the other lamplighters called him the
    Keeper, for he kept the count.
-5. **Facts the swaps rely on (Default, T to confirm; each is the smallest that
+5. **Facts the swaps rely on (T confirmed 2026-12-21; each is the smallest that
    served):**
    - The harbour's lamp is the whole of the Saint's piece: a splinter of the
      Lamp no longer than a thumb (far bank, CH1-04, CH1-32).
@@ -463,5 +468,14 @@ From the Chapter 1 continuity pass (`docs/reports/narrative/2026-12-20-ch1-swaps
 2. Pictures for the 18 scenes that have none.
 3. Whether the Keeper's body at the deep stair is the narrator figure or new art.
 4. Chapters 2 to 4 beat by beat: drafted 2026-12-20 (spec 316, chunk 316.1) and awaiting T's read. The beat sheets and casts are above, and every fact they add is under "Drafted 2026-12-20 (T to read)".
-5. What the penitent did.
+5. **T's (R3, 2026-12-21: "I genuinely don't know yet."):** what the penitent
+   did, and whether the mercy tally reaches the ending. Recorded open in
+   `canon/open.md`; the canon answers neither.
 6. The labyrinth (Aporia). It was written before The Carried Light and sits behind the Lantern Deep's sealed vault, which the story gives to Act 2. It is left as it is (T, 2026-12-09). Its Sophist calls himself the narrator, against ruling 5 (the Keeper is the Narrator), and its lore names a door-warden the story does not know. It is rewritten or retired when Act 2 is written, and until then the Sophist stays its own narrator. Listed as SC-15 in `plan/ballots/story-consistency.md`.
+7. **T's (R2, 2026-12-21):** how and why the Lamp was broken and scattered
+   after it was bought. `canon/the-lamp.md` drafts a default and one
+   alternative; nothing in the game says it until T rules.
+8. **The end of Act 1 (R1, T 2026-12-21, direction, not locked):** the Keeper
+   is revealed as a participant, and when the penitent puts the pieces back
+   together he takes the Lamp for his own gain. The brief, and what must be
+   decided first, is `canon/act1-ending.md`.
