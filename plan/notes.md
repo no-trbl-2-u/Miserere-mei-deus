@@ -166,3 +166,23 @@ Defaults taken (no question asked):
 - The seven foes' lore (descriptions, journals, mercy entries, spare, finish and cause lines) is re-pointed by word swaps to the gibbet, footbridge, toll gate, quarry, drowned temple, ossuary and fortress gate, all DRAFT for T; each foe's `mapName` follows its new map.
 - The bestiary tables list the new normals after Float-Eye in each later region, so Float-Eye keeps its number.
 - `cw-5` and `cw-10` node lines are rewritten as DRAFTs, since they named Float-Eye's watcher; the other five node lines already fit.
+
+Defaults taken (no question asked; built inline, no Agent or Workflow tool in this worker):
+
+- Node levels stay at the Wood's pinned levels (cw-12, cw-16, cw-19 at 3); the bands move in 321.10's table. Library levels sit at the spec's band starting points (the Night-Seller 10, the Root-Wife 11).
+- The Root-Wife's buried cards ride the hoard's state (`enemyRiders.hoard`): Felled for Fire is the existing `hoard-return`; Bury and Harvest/Tend are new riders (`bury`, `bury-mend`). The pane labels her hoard "Buried".
+- Grasp's "if it gets through, SEIZED body" is a new rider, `seize-if-through`, read from the hits that got past GUARD.
+- Tend telegraphs as an attack, as the table marks it (A), though it only MENDs.
+- cw-12 draws the Green Jelly first, then the Root-Wife (`CW_ELITE_DRAWS`), each weight 1; its node line no longer names anything green.
+- No portrait key: the frame engine's fallback shows until T's pick (321.9).
+- All of the two foes' writing (descriptions, journals, mercy entries, spare and finish lines, final-blow and cause lines) and the cw-12 node line are DRAFTs for T.
+
+Defaults taken (no question asked; built inline, no Agent or Workflow tool in this worker):
+
+- The Collier keeps the Death Beholder's door numbers: library level 8, 320 VITAE, pinned at the Wood's door level (2), so the door fight's VITAE is unchanged; the spec's level 19 is 321.10's to set.
+- Rake's bonus is a new rider, `ward-held-bonus`: any of his WARD left when his turn starts held through yours. Only the Looking's "with no GUARD, 24" is a second new rider, `unguarded-hit`, read from your GUARD as your turn ends.
+- Her Shoes on the Step is the existing `hits-per-discard` (3 a card, no minimum), as the Saltwick Swarm's Whole Bloom reads "a hit per card in your discard".
+- Look's VULNERABLE is on him (the existing `self-vulnerable` rider), so it is not a player word on his pane.
+- The mobile deck-boss fixture (`REAL_DECK_BOSS_FIGHT_FIXTURE`) moves from cw-17 to bc-15, where the Death Beholder still plays its deck.
+- No portrait key: the frame engine's fallback shows until T's pick (321.9).
+- His description is the spec's; the entry lines, journal, final-blow and cause lines are DRAFTs for T.
