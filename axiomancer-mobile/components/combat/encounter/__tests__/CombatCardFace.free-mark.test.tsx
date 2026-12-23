@@ -25,16 +25,17 @@ const SIZES = [
 const LANE_IDS = [...new Set(CARD_LANES.filter((l) => l.id !== 'grey').flatMap((l) => l.cardIds))]
     .filter((id) => !getCardById(id)!.program?.global);
 
+const idOf = (name: string): string => LANE_IDS.find((id) => getCardById(id)!.name === name)!;
 const vmOf = (id: string) => rewardCardVMs([id])[0]!;
 const corner = () => screen.getByTestId('combat-card-face-free-corner');
 /** The text of every boxed PAID piece, in order. */
 const boxed = (): string[] => screen.queryAllByTestId('combat-card-face-paid-pill').map((n) => [n.props.children].flat().join(''));
 
 describe.each(SIZES)('the FREE mark at the $name size', ({ width, height, large }) => {
-    const draw = (id: string) => render(<CombatCardFace card={vmOf(id)} width={width} height={height} large={large} />);
+    const draw = (name: string) => render(<CombatCardFace card={vmOf(idOf(name))} width={width} height={height} large={large} />);
 
     it('splits a two-keyword line into a dark half and an ivory half, both amounts shown', () => {
-        draw('mc-e-01b'); // Salve: HEAL 2, DRAW 1
+        draw('Salve');
         const [left, right] = [screen.getByTestId('free-mark-half-0'), screen.getByTestId('free-mark-half-1')];
         expect(within(left).getByTestId('free-mark-glyph-HEAL')).toBeTruthy();
         expect(within(left).getByTestId('combat-card-face-free-value')).toHaveTextContent('2');
@@ -47,7 +48,7 @@ describe.each(SIZES)('the FREE mark at the $name size', ({ width, height, large 
     });
 
     it('keeps the name band clear: the mark is no taller than the pill it replaces', () => {
-        draw('mc-e-01b');
+        draw('Salve');
         const style = StyleSheet.flatten(corner().props.style);
         expect(style.height).toBe(large ? 34 : 26);
         expect(style.top).toBe(large ? -18 : -15);
@@ -55,25 +56,25 @@ describe.each(SIZES)('the FREE mark at the $name size', ({ width, height, large 
     });
 
     it('draws one hexagon for one amount and for either, and boxes what it replaces', () => {
-        draw('bp-m-09a'); // Brimming
+        draw('Brimming');
         expect(within(corner()).getByTestId('free-mark-hexagon')).toBeTruthy();
         expect(screen.getByTestId('combat-card-face-free-value')).toHaveTextContent('4');
         expect(boxed()).toEqual(['10']);
         screen.unmount();
-        draw('bp-p-03a'); // Cornered
+        draw('Cornered');
         expect(screen.getByTestId('combat-card-face-free-value')).toHaveTextContent('3|6');
         expect(boxed()).toEqual(['6', '14']);
     });
 
     it('draws a multiplier as the glyph with a small hexagon', () => {
-        draw('bp-p-07b'); // Full Tally
+        draw('Full Tally');
         expect(within(corner()).getByTestId('free-mark-glyph-DEAL')).toBeTruthy();
         expect(within(corner()).getByTestId('free-mark-hexagon')).toHaveTextContent('½');
         expect(boxed()).toEqual(['=']);
     });
 
     it("keeps today's pill on a two-amount card and boxes both PAID amounts", () => {
-        draw('bp-m-04n'); // Transfusion
+        draw('Transfusion');
         expect(screen.queryByTestId('free-mark-hexagon')).toBeNull();
         expect(screen.getByTestId('combat-card-face-free-glyph')).toBeTruthy();
         expect(boxed()).toEqual(['5', '12']);
@@ -93,10 +94,10 @@ describe('the mark over every lane card', () => {
     });
 
     it('explains a marked card in the glossary words, and says nothing for a glyph card', () => {
-        render(<FreeMarkLegend face={vmOf('mc-e-01b').face.freeFace} />);
+        render(<FreeMarkLegend face={vmOf(idOf('Salve')).face.freeFace} />);
         expect(screen.getByTestId('combat-free-mark-legend')).toHaveTextContent(/SPLIT TILE: /);
         screen.unmount();
-        render(<FreeMarkLegend face={vmOf('bp-m-01d').face.freeFace} />);
+        render(<FreeMarkLegend face={vmOf(idOf('Siphon')).face.freeFace} />);
         expect(screen.queryByTestId('combat-free-mark-legend')).toBeNull();
     });
 
