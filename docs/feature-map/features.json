@@ -3390,6 +3390,12 @@
       "kind": "coupling",
       "from": "route:(tabs)/deck",
       "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/deck",
+      "to": "area:Items",
       "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
     },
     {
@@ -4206,6 +4212,12 @@
       "kind": "coupling",
       "from": "route:blacksmith",
       "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Items",
       "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
     },
     {
@@ -4339,6 +4351,12 @@
       "from": "route:cache",
       "to": "area:Items",
       "file": "axiomancer-mobile/state/presenters/character-select.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:cache",
+      "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
     },
     {
       "kind": "coupling",
@@ -5143,6 +5161,12 @@
       "from": "route:combat-encounter",
       "to": "area:Items",
       "file": "axiomancer-mobile/state/presenters/character-select.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
     },
     {
       "kind": "coupling",
@@ -6138,6 +6162,12 @@
       "kind": "coupling",
       "from": "route:devvictory",
       "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devvictory",
+      "to": "area:Items",
       "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
     },
     {
@@ -6894,6 +6924,12 @@
       "kind": "coupling",
       "from": "route:quest",
       "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:quest",
+      "to": "area:Items",
       "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
     },
     {
@@ -7051,6 +7087,12 @@
       "from": "route:rest",
       "to": "area:Items",
       "file": "axiomancer-mobile/state/presenters/character-select.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
     },
     {
       "kind": "coupling",
@@ -7410,6 +7452,12 @@
       "kind": "coupling",
       "from": "route:village",
       "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village",
+      "to": "area:Items",
       "file": "axiomancer-mobile/state/presenters/equipment-effect-line.ts"
     },
     {
@@ -7501,6 +7549,12 @@
       "from": "route:village/rest",
       "to": "area:Game",
       "file": "axiomancer-mobile/state/store.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village/rest",
+      "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
     },
     {
       "kind": "coupling",
@@ -7669,6 +7723,12 @@
       "from": "route:village/shop",
       "to": "area:Items",
       "file": "axiomancer-mobile/state/presenters/character-select.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village/shop",
+      "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/combat-encounter.engine.ts"
     },
     {
       "kind": "coupling",

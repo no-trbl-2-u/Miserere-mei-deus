@@ -138,3 +138,18 @@ describe('the rule pieces', () => {
         expect(say('free-twice', 0)).toBe('Iron: the gold die is dead.');
     });
 });
+
+describe('the six rule pieces as the library ships them', () => {
+    const cases: Array<[string, string]> = [
+        ['weapon-boat-breakers-hook', 'First scrap: swap with top discard, no Conviction · Special: +2 Conviction'],
+        ['weapon-colliers-rake', 'Bank 2 dice. Banked dice gain no pips · Special: +2 Conviction'],
+        ['weapon-climbers-irons', 'Surge: any order. Broken chain: -1 Conviction · Special: +2 Conviction'],
+        ['weapon-cradle-hammer', 'Second die: DEAL twice (max +16). Hand 4 · Special: +2 Conviction'],
+        ['armor-wreck-salvors-harness', 'Hand 6. Turn end: 1 VITAE per card held, never last'],
+        ['armor-dark-rule-habit', 'First FREE Attack or Skill twice. Gold die: special only'],
+    ];
+    it.each(cases)('%s says its rule', (id, line) => {
+        const piece = [...weaponLibrary, ...armorLibrary].find((p) => p.id === id);
+        expect(equipmentEffectLine(piece?.effect)).toBe(line);
+    });
+});

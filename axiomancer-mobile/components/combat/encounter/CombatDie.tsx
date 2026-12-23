@@ -65,6 +65,7 @@ export function combatDieA11yLabel(
         return `${noun}: ${state}`;
     }
     if (die.cracked) return `${noun}, CRACKED face: dead this round, powers nothing`;
+    if (die.deadened) return `${noun}, DEADENED: it powers a card only on its special face, so this one is dead`;
     if (die.face === 'miss') return `${noun}, MISS face: dead, powers nothing`;
     const face = die.face === 'special' ? 'BOON' : 'MANA';
     const target = wild ? 'a staged card of any colour' : `a staged ${colour} card`;
@@ -146,6 +147,7 @@ export const CombatDie = React.memo(function CombatDie({ die, size = 54, dimmed 
     const accent = die.colorHex;
     const special = die.face === 'special';
     const cracked = die.cracked === true;
+    const deadened = die.deadened === true;
     // A "dead" face powers nothing — the X die OR a miss/cracked face.
     // EVERY dead face greys out: a miss must read
     // as an undraggable dead die at a glance, so it drops its stance colour
@@ -156,7 +158,9 @@ export const CombatDie = React.memo(function CombatDie({ die, size = 54, dimmed 
     // not an animated primitive.
     const spentTreatment = spentDieTreatment({ spent: die.spent === true, dead });
     const greyed = spentTreatment.greyed;
-    const ring = cracked ? HUE.dieCrackedRing : greyed ? HUE.deadGrey : special ? accent : `${accent}aa`;
+    // A deadened die keeps its own colour on the rim and across the face, so
+    // it reads as a die taken from you, not a miss you rolled.
+    const ring = cracked ? HUE.dieCrackedRing : deadened ? accent : greyed ? HUE.deadGrey : special ? accent : `${accent}aa`;
     const glow = !dead && !dimmed;
     // Cube face colours — lit top, shaded right, dark front (the art surface).
     const liteFace = greyed ? HUE.dieGreyLite : mixHex(accent, HUE.white, 0.35);
@@ -292,6 +296,9 @@ export const CombatDie = React.memo(function CombatDie({ die, size = 54, dimmed 
                             <Path d={sparklePath(33, 36, 5)} fill={HUE.white} opacity={0.8} />
                             <Path d={sparklePath(62, 63, 4.5)} fill={HUE.white} opacity={0.7} />
                         </>
+                    )}
+                    {deadened && (
+                        <Path d="M 22 78 L 78 22" stroke={accent} strokeWidth={8} fill="none" strokeLinecap="round" testID={`combat-die-deadened-bar-${die.id}`} />
                     )}
                     {/* CRACKED — a distinct struck-out streak across the dead gem */}
                     {cracked && (

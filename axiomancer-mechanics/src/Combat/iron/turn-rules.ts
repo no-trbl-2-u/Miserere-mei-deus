@@ -5,7 +5,7 @@
  */
 
 import { RESERVE_MAX, ripenReserve } from '../combat.dice';
-import { advanceMomentumV2, MOMENTUM_SURGE_LENGTH, type MomentumV2 } from '../combat.upgradeable-dice';
+import { advanceMomentumV2, MOMENTUM_CHAIN_ORDER, MOMENTUM_SURGE_LENGTH, type MomentumV2 } from '../combat.upgradeable-dice';
 import type { CombatEncounterState, CombatEvent, CombatManaDie, WheelStance } from '../combat.encounter.types';
 import { ironFired, wornIron } from './worn';
 
@@ -103,6 +103,17 @@ function chainColours(state: CombatEncounterState): WheelStance[] {
     if (!live) return [];
     const kept = state.iron?.chain;
     return kept && kept.length === live.length && kept[kept.length - 1] === live.color ? kept : [live.color];
+}
+
+/**
+ * The chain as the board shows it under `any-order-surge`: the colours in the
+ * live chain, oldest first, and the colours that would advance it. Null when
+ * no worn piece takes any order (the wheel then has its one next colour).
+ */
+export function ironSurgeReading(state: CombatEncounterState): { chain: WheelStance[]; next: WheelStance[] } | null {
+    if (!wornIron(state.iron, 'any-order-surge')) return null;
+    const chain = chainColours(state);
+    return { chain, next: MOMENTUM_CHAIN_ORDER.filter(c => !chain.includes(c)) };
 }
 
 /**

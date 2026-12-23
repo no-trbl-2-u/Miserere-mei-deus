@@ -89,6 +89,7 @@ import { KitBackdrop } from '@/components/experience/KitBackdrop';
 import { lookOf } from '@/components/experience/looks';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import { boardGlossView, MOMENTUM_GLOSS } from '@/state/combat/keywords';
+import { MOMENTUM_ANY_ORDER_GLOSS } from '@/state/combat/momentum';
 import type { BoardGlossLive, BoardTermId } from '@/state/combat/keywords';
 
 /** The mark the gloss plaque's burst wears for each board term. */
@@ -465,6 +466,8 @@ export function CombatEncounterPanel({
     // ── momentum chain — `vm.momentumV2` is read
     // straight off engine state; the panel owns only the how-it-works popup. ──
     const [momentumInfoOpen, setMomentumInfoOpen] = useState(false);
+    // The popup teaches the chain you have: a worn piece may take any order.
+    const momentumGloss = vm.momentumV2.anyOrder ? { ...MOMENTUM_GLOSS, ...MOMENTUM_ANY_ORDER_GLOSS } : MOMENTUM_GLOSS;
     // The board glossary: one word or mark the player touched, shown in the
     // same plaque the effect chips use.
     const [gloss, setGloss] = useState<{ ids: readonly BoardTermId[]; live?: BoardGlossLive } | null>(null);
@@ -1154,7 +1157,7 @@ export function CombatEncounterPanel({
                     testID="combat-momentum-info"
                     onPress={() => setMomentumInfoOpen(false)}
                     accessibilityRole="button"
-                    accessibilityLabel={dismissA11y(COMBAT_BADGE_COMBO, MOMENTUM_GLOSS.title, MOMENTUM_GLOSS.def, MOMENTUM_GLOSS.surge, MOMENTUM_GLOSS.meta)}
+                    accessibilityLabel={dismissA11y(COMBAT_BADGE_COMBO, momentumGloss.title, momentumGloss.def, momentumGloss.surge, momentumGloss.meta)}
                 >
                     <View style={[styles.tipPlaque, { borderColor: `${AXM.sulfur}66` }]}>
                         <View style={[styles.tipCorner, styles.tipCornerTl, { borderColor: AXM.sulfur }]} pointerEvents="none" />
@@ -1162,10 +1165,10 @@ export function CombatEncounterPanel({
                         <View style={[styles.tipCorner, styles.tipCornerBl, { borderColor: AXM.sulfur }]} pointerEvents="none" />
                         <View style={[styles.tipCorner, styles.tipCornerBr, { borderColor: AXM.sulfur }]} pointerEvents="none" />
                         <GlyphBurst color={AXM.sulfur} glyph="✦" />
-                        <Text style={[styles.tipName, { color: AXM.sulfur, textShadowColor: AXM.sulfur }]}>{MOMENTUM_GLOSS.title}</Text>
-                        <Text style={styles.tipGloss} testID="combat-momentum-info-def">{MOMENTUM_GLOSS.def}</Text>
-                        <Text style={styles.tipGloss} testID="combat-momentum-info-surge">{MOMENTUM_GLOSS.surge}</Text>
-                        <Text style={styles.tipMeta}>{MOMENTUM_GLOSS.meta}</Text>
+                        <Text style={[styles.tipName, { color: AXM.sulfur, textShadowColor: AXM.sulfur }]}>{momentumGloss.title}</Text>
+                        <Text style={styles.tipGloss} testID="combat-momentum-info-def">{momentumGloss.def}</Text>
+                        <Text style={styles.tipGloss} testID="combat-momentum-info-surge">{momentumGloss.surge}</Text>
+                        <Text style={styles.tipMeta}>{momentumGloss.meta}</Text>
                         <View style={styles.tipBadgeWrap} pointerEvents="none">
                             <Svg width={128} height={30} viewBox="0 0 128 30">
                                 <Polygon points="14,1 114,1 127,15 114,29 14,29 1,15" fill={AXM.panelBg} stroke={AXM.sulfur} strokeWidth={1.5} />
