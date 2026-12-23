@@ -6,8 +6,8 @@
  */
 
 import React from 'react';
-import { render, screen } from '@testing-library/react-native';
-import { describe, expect, it, jest } from '@jest/globals';
+import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { SafeAreaInsetsContext } from 'react-native-safe-area-context';
 
 import {
@@ -18,10 +18,13 @@ import { CombatGear, useGearFired } from '@/components/combat/encounter/CombatGe
 import {
     CombatBoard, type CombatBoardProps, type DragController,
 } from '@/components/combat/encounter/CombatBoard';
+import { CombatEncounterPanel } from '@/components/combat/encounter/CombatEncounterPanel';
 import { combatDieA11yLabel } from '@/components/combat/encounter/CombatDie';
 import {
     buildCombatViewModel, dieCanPowerCardVM, selectCombatLogHistory, selectCombatLogLines,
 } from '@/state/presenters/combat-encounter.engine';
+import { MOMENTUM_GLOSS } from '@/state/combat/keywords';
+import { MOMENTUM_ANY_ORDER_GLOSS } from '@/state/combat/momentum';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
@@ -166,5 +169,49 @@ describe('the six rule pieces on the gear chips', () => {
     it.each(cases)('%s has a chip that says its rule', (id, line) => {
         const { combat } = fight(id);
         expect(buildCombatViewModel(combat).gear.find((g) => g.itemId === id)?.line).toBe(line);
+    });
+});
+
+/** The panel's Surge popup, opened from the momentum chip on a real fight. */
+function openMomentumPopup(...ids: string[]) {
+    const { store, enemy } = startRealFight(REAL_FIGHT_FIXTURE, { seed: 16, player: { equipment: wearing(...ids) } });
+    render(withAllProviders(
+        <CombatEncounterPanel enemy={enemy} bootstrapPlayer={store.getState().player} seed={7} onExit={jest.fn()} />,
+        { store },
+    ).tree);
+    act(() => { fireEvent.press(screen.getByTestId('combat-enter')); });
+    act(() => { jest.advanceTimersByTime(5000); });
+    act(() => { fireEvent.press(screen.getByTestId('combat-momentum-v2')); });
+    return screen.getByTestId('combat-momentum-info-def').props.children as string;
+}
+
+describe('the Surge popup', () => {
+    beforeEach(() => { jest.useFakeTimers(); });
+    afterEach(() => { jest.useRealTimers(); });
+
+    it("says any order under the Climber's Irons", () => {
+        expect(openMomentumPopup('weapon-climbers-irons')).toBe(MOMENTUM_ANY_ORDER_GLOSS.def);
+    });
+
+    it('keeps the wheel\'s words without them', () => {
+        expect(openMomentumPopup()).toBe(MOMENTUM_GLOSS.def);
+    });
+});
+
+describe('the broken chain, read aloud', () => {
+    const broken = (...ids: string[]) => {
+        const state = rollEncounterDice(fight(...ids).combat).state;
+        return buildCombatViewModel({
+            ...state, momentumV2: null, log: [...state.log, { kind: 'momentum-broken' } as CombatEvent],
+        }).momentumV2.a11y;
+    };
+
+    it('names the repeated colour under the Irons, and the wheel\'s order without them', () => {
+        expect(broken('weapon-climbers-irons')).toBe(
+            'Momentum BROKEN — a repeated colour collapsed the chain. Play any coloured card to start again.',
+        );
+        expect(broken()).toBe(
+            'Momentum BROKEN — the chain collapsed to nothing. Play the right next colour to rebuild it.',
+        );
     });
 });

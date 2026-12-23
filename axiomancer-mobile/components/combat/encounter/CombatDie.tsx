@@ -158,8 +158,8 @@ export const CombatDie = React.memo(function CombatDie({ die, size = 54, dimmed 
     // not an animated primitive.
     const spentTreatment = spentDieTreatment({ spent: die.spent === true, dead });
     const greyed = spentTreatment.greyed;
-    // A deadened die keeps its own colour on the rim and across the face, so
-    // it reads as a die taken from you, not a miss you rolled.
+    // A deadened die keeps its own colour on the rim and the bar only, so it
+    // reads as a die taken from you, not a miss you rolled.
     const ring = cracked ? HUE.dieCrackedRing : deadened ? accent : greyed ? HUE.deadGrey : special ? accent : `${accent}aa`;
     const glow = !dead && !dimmed;
     // Cube face colours — lit top, shaded right, dark front (the art surface).
