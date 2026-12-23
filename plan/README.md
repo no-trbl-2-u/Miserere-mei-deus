@@ -74,6 +74,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 - **134.4** · owner-led: T's session 2026-09-28 (B6) · since: 2026-11-01 · until: T's word · max_age: 91d
 - **134.9** · owner-led: T's session 2026-09-28 (B9) · since: 2026-11-01 · until: T's word · max_age: 91d
 - **321.9** · owner-led: art is owner-only (D88) (EN4i) · since: 2026-12-21 · until: T's word · max_age: 30d
+- **321.13** · held: T tunes the Creditor once, after all four card families' voted lines are in (EN4m) · since: 2026-12-23 · until: the Merciful's and the Elementalist's voted lines ship (323.6, 323.7 and their builds) · max_age: 60d
 - **322.1** · owner-led: T holds the labyrinth until Act 2 is written (LB1a) · since: 2026-12-21 · until: T's word · max_age: 60d
 
 - **166.2** · attended: T does this one (CK1b) · since: 2026-11-09 · until: T's word · max_age: 60d
