@@ -107,8 +107,8 @@ export interface BlacksmithUpgradedVM {
 export interface BlacksmithCardVM {
     title: string;
     body: string;
-    verb: 'hone' | 'temper' | 'swap' | 'upgrade';
-    /** The die worked on; null for the card upgrade. */
+    verb: 'hone' | 'temper' | 'swap' | 'upgrade' | 'iron';
+    /** The die worked on; null for the card upgrade or the iron. */
     color: DieGearColor | null;
     cost: number;
     refused: boolean;

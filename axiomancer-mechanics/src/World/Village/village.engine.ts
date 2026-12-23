@@ -12,7 +12,8 @@
  *  - EQUIPMENT: up to `EQUIPMENT_DROP_TUNING.shopCount` weapons and armor the
  *    player does not carry (`villageEquipmentShopFor`, seeded like the card
  *    shop) for `EQUIPMENT_DROP_TUNING.shopPrice` each; a bought piece enters
- *    the satchel unworn. The grey pair never sells.
+ *    the satchel unworn. The grey pair never sells. A node with a smith's
+ *    armor (`IRON_ARMOR_NODES`) lists it beside the random pieces.
  *  - REMOVE: one deck card for the escalating removal price
  *    (`cardRemovalPriceFor`), through `removeCardFromCombatDeck`, which owns
  *    the deck floor and bumps `Character.cardRemovals`.
@@ -29,6 +30,7 @@ import type { Character } from '../../Character/types';
 import { EQUIPMENT_DROP_TUNING, carriedPieceIds, equipmentDropPool } from '../../Items/equipment-drop';
 import { equipmentLibrary } from '../../Items/equipment.library';
 import { grantItem } from '../../Items/item-grant';
+import { ironArmorFor } from '../../Items/iron-trade';
 import { previewRestChoiceHeal } from '../RestChoice/restchoice.engine';
 import { seedInputToUint32 } from '../seed';
 import { VILLAGE_TUNING } from './village.content';
@@ -235,8 +237,8 @@ export function villageEquipmentShopSeed(runId: string, nodeId: string): number 
 /**
  * The equipment counter a village offers this player: `shopCount` pieces of
  * the lane the player does not carry (`equipmentDropPool`), seeded by the run
- * and the village's node. Fewer when the pool is smaller, none when the player
- * carries every lane piece.
+ * and the village's node. Fewer when the pool is smaller. The node's own armor
+ * (`ironArmorFor`) follows them; none when there is neither.
  *
  * @param state  - the run id and the player (whose satchel and loadout are read).
  * @param nodeId - the village's node.
@@ -246,12 +248,14 @@ export function villageEquipmentShopFor(
     nodeId: string,
 ): VillageEquipmentShop {
     const pool = equipmentDropPool(state.player).map(piece => piece.id);
+    const rolled = rollVillageCardShop(
+        pool,
+        villageEquipmentShopSeed(state.runId, nodeId),
+        EQUIPMENT_DROP_TUNING.shopCount,
+    );
+    const armor = ironArmorFor(state.player, nodeId);
     return {
-        pieceIds: rollVillageCardShop(
-            pool,
-            villageEquipmentShopSeed(state.runId, nodeId),
-            EQUIPMENT_DROP_TUNING.shopCount,
-        ),
+        pieceIds: armor === null ? rolled : [...rolled, armor],
         price: EQUIPMENT_DROP_TUNING.shopPrice,
     };
 }

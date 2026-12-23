@@ -2736,6 +2736,12 @@
       "kind": "coupling",
       "from": "area:Items",
       "to": "area:Character",
+      "file": "axiomancer-mechanics/src/Items/iron-trade.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Items",
+      "to": "area:Character",
       "file": "axiomancer-mechanics/src/Items/item-grant.ts"
     },
     {
@@ -3073,6 +3079,18 @@
       "from": "area:World",
       "to": "area:Game",
       "file": "axiomancer-mechanics/src/World/questline.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:World",
+      "to": "area:Items",
+      "file": "axiomancer-mechanics/src/World/Blacksmith/blacksmith.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:World",
+      "to": "area:Items",
+      "file": "axiomancer-mechanics/src/World/Blacksmith/blacksmith.types.ts"
     },
     {
       "kind": "coupling",

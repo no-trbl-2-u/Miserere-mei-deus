@@ -35,7 +35,7 @@ export interface VillageCardShop {
  * not carry (`villageEquipmentShopFor`).
  */
 export interface VillageEquipmentShop {
-    /** Equipment ids on offer, distinct, at most `EQUIPMENT_DROP_TUNING.shopCount`. */
+    /** Equipment ids on offer, distinct: at most `EQUIPMENT_DROP_TUNING.shopCount` rolled, plus a node's own armor. */
     pieceIds: readonly string[];
     /** Shillings each piece costs (`EQUIPMENT_DROP_TUNING.shopPrice`). */
     price: number;
