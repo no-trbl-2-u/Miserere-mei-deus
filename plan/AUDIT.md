@@ -111,6 +111,13 @@
 
 ## Pending
 
+### [ ] [tests] `DeckScreen.directions.test.tsx:95`: The "closes its sheet" test never asserts `deck-sheet` was present after the card press, so… (PR #2157 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2157 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2157#issuecomment-7973635518). `axiomancer-mobile/app/(tabs)/deck/__tests__/DeckScreen.directions.test.tsx:95`: [tests] The "closes its sheet" test never asserts `deck-sheet` was present after the card press, so `queryByTestId('deck-sheet')` being null also passes if the sheet never opened or the testID is wrong.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `narrate-tune.test.mjs:67`: A7 (the proposal holds diff, scores, agreement, three drafts) is proven only on `renderProposal`… (PR #2155 review, 2026-12-22)
 - category: tests
 - impact: 5
