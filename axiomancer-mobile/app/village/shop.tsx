@@ -104,7 +104,7 @@ export default function VillageShopScreen() {
             purse={villagePurseLine(vm.currency, vm.health, vm.maxHealth)}
             role="shopkeeper"
             keeperEyebrow={VILLAGE_SHOPKEEPER_EYEBROW}
-            keeperLine={vm.keepers.shopkeeper}
+            keeperLine={(side === 'gear' ? piece?.keeperLine : undefined) ?? vm.keepers.shopkeeper}
             backLabel={VILLAGE_SHOP_LEAVE_LABEL}
             onBack={back}
             testIDPrefix="village-shop"

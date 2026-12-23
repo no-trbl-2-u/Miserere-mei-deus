@@ -10,7 +10,8 @@
  *
  * The die-gear upgrade surface: HONE (add a mana face), TEMPER (mana face →
  * special face), gear SWAP, and one card UPGRADE a visit on the shared
- * upgrade screen (Phase UP1e). All rules live in `axiomancer-mechanics`
+ * upgrade screen (Phase UP1e). Four smiths also trade their own iron for a
+ * weapon the player carries: offer, pick, confirm, result. All rules live in `axiomancer-mechanics`
  * (World/Blacksmith); this screen renders the presenter VM and dispatches
  * store actions only.
  *
@@ -41,6 +42,11 @@ import {
 } from '@/state/presenters/blacksmith.engine';
 import {
     BLACKSMITH_CARD_UPGRADE_BACK,
+    BLACKSMITH_IRON_BACK,
+    BLACKSMITH_IRON_CONFIRM,
+    BLACKSMITH_IRON_CONFIRM_TITLE,
+    BLACKSMITH_IRON_PICK_HINT,
+    BLACKSMITH_IRON_SECTION_LABEL,
     blacksmithUpgradedChip,
 } from '@/state/presenters/blacksmith.copy';
 import { TYPE_ROLES } from '@/theme/axm';
@@ -174,7 +180,11 @@ export default function BlacksmithScreen() {
     const slice = useGameState((s) => s.blacksmith);
     const regionPlate = useGameState((s) => mapBackdropFor(s.world?.currentMap?.name));
     const world = useGameState((s) => s.world);
-    const vm = useMemo(() => selectBlacksmithVM({ blacksmith: slice, world }), [slice, world]);
+    const player = useGameState((s) => s.player);
+    const vm = useMemo(
+        () => selectBlacksmithVM({ blacksmith: slice, world, player }),
+        [slice, world, player],
+    );
     const actions = useGameActions();
     const router = useRouter();
     const [chosen, setChosen] = useState<BlacksmithDieVM['color']>('heart');
@@ -199,7 +209,10 @@ export default function BlacksmithScreen() {
 
     return (
         <ScreenBg scrollable={false} art="blacksmith" regionPlate={regionPlate}>
+            {/* A new step of the trade starts at its top, not where the
+                anvil was scrolled to. */}
             <ScrollView
+                key={vm.phase.startsWith('iron') ? vm.phase : 'anvil'}
                 style={styles.scrollOuter}
                 contentContainerStyle={styles.scroll}
                 testID="blacksmith-scroll"
@@ -258,6 +271,34 @@ export default function BlacksmithScreen() {
                             </View>
                         )}
 
+                        {vm.iron !== null && (
+                            <View style={styles.wide} testID="blacksmith-iron">
+                                <Text style={styles.sectionLabel}>{BLACKSMITH_IRON_SECTION_LABEL}</Text>
+                                <BrassPlate
+                                    accessibilityLabel={
+                                        vm.iron.enabled
+                                            ? `${vm.iron.name} for ${vm.iron.priceLine.toLowerCase()}`
+                                            : `${vm.iron.name} unavailable: ${vm.iron.reason}`
+                                    }
+                                    disabled={!vm.iron.enabled}
+                                    label={vm.iron.name}
+                                    sub={vm.iron.priceLine}
+                                    subTestID="blacksmith-iron-price"
+                                    onPress={() => {
+                                        hapticImpact(Haptics.ImpactFeedbackStyle.Medium);
+                                        actions.chooseBlacksmithIron();
+                                    }}
+                                    testID="blacksmith-iron-offer"
+                                />
+                                <Text style={styles.ironText} testID="blacksmith-iron-text">{vm.iron.text}</Text>
+                                {!vm.iron.enabled && (
+                                    <Text style={styles.offerReason} testID="blacksmith-iron-reason">
+                                        {vm.iron.reason}
+                                    </Text>
+                                )}
+                            </View>
+                        )}
+
                         {vm.swaps.length > 0 && (
                             <>
                                 <Text style={styles.sectionLabel}>ON OFFER</Text>
@@ -299,6 +340,64 @@ export default function BlacksmithScreen() {
                     </View>
                 )}
 
+                {vm.phase === 'iron-pick' && vm.iron !== null && (
+                    <View style={styles.card} testID="blacksmith-iron-pick">
+                        <Text style={styles.cardTitle}>{vm.iron.name}</Text>
+                        {vm.iron.keeperLine !== '' && (
+                            <Text style={styles.smithLine} testID="blacksmith-iron-line">{vm.iron.keeperLine}</Text>
+                        )}
+                        <Text style={styles.body}>{vm.iron.text}</Text>
+                        <Text style={styles.faceKey}>{BLACKSMITH_IRON_PICK_HINT}</Text>
+                        {vm.iron.weapons.map((w) => (
+                            <View style={styles.wide} key={`${w.weaponId}:${w.worn}`}>
+                                <BrassPlate
+                                    accessibilityLabel={`Hand over ${w.name}, ${w.where.toLowerCase()}`}
+                                    label={w.name}
+                                    sub={w.where}
+                                    onPress={() => actions.pickBlacksmithIronWeapon(w.weaponId, w.worn)}
+                                    testID={`blacksmith-iron-weapon-${w.weaponId}-${w.worn ? 'worn' : 'satchel'}`}
+                                />
+                            </View>
+                        ))}
+                        <LeaveRow
+                            label={BLACKSMITH_IRON_BACK}
+                            accessibilityLabel="Back to the anvil without trading"
+                            onPress={actions.cancelBlacksmithIron}
+                            testID="blacksmith-iron-back"
+                        />
+                    </View>
+                )}
+
+                {vm.phase === 'iron-confirm' && vm.iron !== null && vm.iron.trade !== null && (
+                    <View style={styles.card} testID="blacksmith-iron-confirm">
+                        <Text style={styles.cardTitle}>{BLACKSMITH_IRON_CONFIRM_TITLE}</Text>
+                        <Text style={styles.body} testID="blacksmith-iron-confirm-line">
+                            {vm.iron.trade.confirmLine}
+                        </Text>
+                        {vm.iron.trade.landingLine !== '' && (
+                            <Text style={styles.body} testID="blacksmith-iron-landing">{vm.iron.trade.landingLine}</Text>
+                        )}
+                        <Text style={styles.body}>{vm.iron.text}</Text>
+                        <View style={styles.wide}>
+                            <BrassPlate
+                                accessibilityLabel={vm.iron.trade.confirmLine}
+                                label={BLACKSMITH_IRON_CONFIRM}
+                                onPress={() => {
+                                    hapticImpact(Haptics.ImpactFeedbackStyle.Medium);
+                                    actions.confirmBlacksmithIron();
+                                }}
+                                testID="blacksmith-iron-yes"
+                            />
+                        </View>
+                        <LeaveRow
+                            label={BLACKSMITH_IRON_BACK}
+                            accessibilityLabel="Back to the anvil without trading"
+                            onPress={actions.cancelBlacksmithIron}
+                            testID="blacksmith-iron-back"
+                        />
+                    </View>
+                )}
+
                 {vm.phase === 'card' && vm.card !== null && (
                     <View
                         style={[styles.card, vm.card.refused && { borderColor: AXM.blood }]}
@@ -315,11 +414,16 @@ export default function BlacksmithScreen() {
                                     <Text style={styles.chip} testID="blacksmith-card-upgraded">
                                         {blacksmithUpgradedChip(vm.card.upgraded.fromName, vm.card.upgraded.toName)}
                                     </Text>
+                                ) : vm.card.verb === 'iron' && vm.iron?.trade ? (
+                                    <Text style={styles.chip} testID="blacksmith-card-traded">{vm.iron.trade.chip}</Text>
                                 ) : vm.card.color !== null && (
                                     <Text style={styles.chip}>{vm.card.verb.toUpperCase()} · {vm.card.color.toUpperCase()}</Text>
                                 )}
                             </View>
                         )}
+                        {vm.card.verb === 'iron' && !vm.card.refused && vm.iron?.trade?.landingLine ? (
+                            <Text style={styles.body} testID="blacksmith-card-landing">{vm.iron.trade.landingLine}</Text>
+                        ) : null}
                         <View style={styles.wide}>
                             <BrassPlate
                                 accessibilityLabel="Continue"
@@ -445,6 +549,14 @@ const useStyles = makeStyles((AXM) => ({
         color: AXM.bone,
         textAlign: 'center',
         marginBottom: 8,
+    },
+    ironText: {
+        fontFamily: TYPE_ROLES.rules.fontFamily,
+        fontSize: 13,
+        lineHeight: 19,
+        color: AXM.parchment,
+        textAlign: 'center',
+        marginTop: 4,
     },
     dieName: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 16, color: AXM.parchment, letterSpacing: TYPE_ROLES.title.letterSpacing },
     dieFaces: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 10, color: AXM.bone, marginTop: 2 },
