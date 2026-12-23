@@ -81,15 +81,30 @@ The Collier, the Beaconward and the Saint Beneath move by 5 points or less.
 - **[T to confirm #1]** Uneven Trade keeps 6 and 17 although its DEAL now grows with Body. Default: keep them. Alternative: lower the PAID base.
 - **[T to confirm #2]** The Creditor gets easier for Blood Price: the plain deck on even stats goes from 24% to 28%, just past the 25% he was set for. Default: accept it and look at him once, after all four families' new lines are in. Alternative: retune him with this chunk.
 
+### The Defender's voted lines (T, 2026-12-23)
+
+T's verdict on the ballot `health-defender-2026-12-22`, pasted and marked complete: pick M-02b, and T's own line for E-04. The pasted text is in `plan/ballots/rehearsal-defender.md`. Numbers are base values.
+
+| Card | Line | Today | After |
+|---|---|---|---|
+| Mend the Shell `df-m-02b` | FREE | HEAL = your GUARD | THORNS 2, HEAL 2 |
+| Hedge Strike `df-e-04a` | FREE | DEAL 2, GUARD 2, THORNS 1 | GUARD 2, THORNS 2 |
+
+Both PAID lines, names, costs, colours and pictures stay. Tried in a scratch copy on 2026-12-23.
+
+- **Upgrades grow both lines.** Mend the Shell goes 3 and 4, then 4 and 6; Hedge Strike goes 4 and 3. Mend the Shell had no number to grow, so it leaves the list of cards an upgrade cannot help (19 become 18).
+- **Hedge Strike stays an Attack** whose FREE line no longer hits. PAID still does.
+- **The marks need no screen code:** both FREE lines are two keywords, so both wear a split tile.
+
 ## Acceptance
 
-- **A5** The Defender's health pass, as A4 (attended).
 - **A6** The Merciful's health pass, as A4, with T's word on its empty slots E-05 and M-03 (attended).
 - **A7** The Elementalist's health pass, as A4 (attended).
 - **A8** The first pair-bridge ballot, the Defender and Blood Price: Session 0, ten slot pitches, the ballot, T's verdicts in its ledger, and the trial set plotted (attended).
 - **A9** The fifth family's Session 0 is in a new ledger `plan/ballots/rehearsal-<family>.md` (attended). Held until Chapter 1 is complete; T then pitches a fresh fantasy.
 - **A10** The five Blood Price cards print and do the lines T voted, FREE and PAID, at every upgrade level, and Raised Stakes is unchanged.
 - **A11** Uneven Trade, Pinpricks, Feeding Mark and Grim Resolve wear a split tile and Reclaim a hexagon with its PAID amount boxed, read from the lines.
+- **A12** Mend the Shell and Hedge Strike print and do the FREE lines T voted at every upgrade level, their PAID lines are unchanged, and both wear a split tile.
 
 ## Open questions
 
@@ -101,18 +116,15 @@ The Collier, the Beaconward and the Saint Beneath move by 5 points or less.
 
 ## Chunks
 
-Measure: 7 open · 4 closed · next A12
+Measure: 7 open · 5 closed · next A13
 
-- [ ] **323.5** The Defender's health pass (attended) · M · closes A5 · needs — · alias: LS1e
-  - As 323.4, on the Defender, read beside its new measured column.
-  - Measure: as 323.4.
 - [ ] **323.6** The Merciful's health pass and its two empty slots (attended) · M · closes A6 · needs — · alias: LS1f
   - As 323.4, on the Merciful. T also rules whether E-05 and M-03 get cards (their own three candidates each on the same ballot) or the family stays at 29.
   - Measure: as 323.4, plus T's word on E-05 and M-03 in the ledger.
 - [ ] **323.7** The Elementalist's health pass (attended) · M · closes A7 · needs — · alias: LS1g
   - As 323.4, on the Elementalist. If 191.11's A/B ballot is open, this one waits for its verdict so T never votes the same slots twice at once.
   - Measure: as 323.4.
-- [ ] **323.8** The first pair bridge: the Defender and Blood Price (attended) · M · closes A8 · needs 323.5 · alias: LS1h
+- [ ] **323.8** The first pair bridge: the Defender and Blood Price (attended) · M · closes A8 · needs — · alias: LS1h
   - `/lane-creator` step 11: Session 0 for the pair (which keywords meet), ten slot pitches, thirty candidates, the vote, the verdicts, sims, revisions, and T's `/plot` of the trial set listed in both lanes.
   - Measure: the bridge ledger holds every step's section; the trial set is a roadmap row.
 - [ ] **323.9** The fifth family's Session 0 (attended, held until Chapter 1 is complete) · S · closes A9 · needs 323.6, 323.7 · alias: LS1i
@@ -126,3 +138,7 @@ Measure: 7 open · 4 closed · next A12
   - Tests play each new line and pin what it does: Uneven Trade above Body 5 and into a WARD, Reclaim's FREE heal against a nearly dead foe, Feeding Mark's DEAL under its own VULNERABLE.
   - Docs: `docs/card-voice.md` (Reclaim's wording; its `lose` example no longer prints), the FREE-line report re-run (`npm run free-lines -w axiomancer-mechanics`).
   - No foe, relic or engine number changes. The PR body gives the Creditor's before and after.
+- [ ] **323.11** The Defender's voted lines · S · closes A12 · needs — · alias: LS1k
+  - Owns `Cards/library/defender.cards.ts` and its test, the count in `card-upgrade-law.engine.test.ts`, and in mobile, tests only: `free-face.engine.test.ts` and the `card-text-parsers` snapshot.
+  - Shares those mobile tests and the FREE-line report with 323.10, so the two may ship in one PR.
+  - No foe, relic or engine number changes.
