@@ -5773,3 +5773,77 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - The new scan of `.claude/skills/**` and `.claude/agents/*.md` found no dead path: no allowlist entry was added; 81 files scanned.
 
 <!-- plan-prune end -->
+
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1354 -->
+### [x] [perf] The fallback map sheet still mounts a canvas-wide SVG (perf audit, 2026-10-03) (shipped 5543d0761, 199.1, 2026-12-06)
+- category: debt
+- impact: 3
+- ease: 5
+- detail: `MapCanvas` keeps one whole-canvas `<Svg>` for the chart texture
+  (hatch and contour hills) when a sheet sets `chartTexture`. Only
+  `FALLBACK_SHEET` (936x1040dp, about 27MB at density 2.625) does; no Act 1
+  map uses it. The same defect class as the row above at a seventh of the
+  size.
+- next: before any map ships with `chartTexture: true`, draw the texture as
+  a tiled image or drop it; extend the raster test to the fallback sheet.
+- plotted: FS1a (199.1) in spec 199 (2026-12-06, T triage)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1456 -->
+### [x] [1.6] Mobile accessibility gaps (shipped #1868, 202.1 to 202.4, 2026-12-06; spec 202 left screen-change focus out, no concrete finding)
+- category: a11y
+- impact: 4
+- ease: 4
+- detail: focus management + a11y labels surfaced repeatedly in
+  prior critique. Ongoing drain.
+- next: /iterate
+- plotted: MA1a, MA1b, MA1c, MA1d in spec 202 (2026-12-06, T triage)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/notes.md section=- date=- line=1 -->
+- Defaults taken (no T in the loop): the test scans plan/NNN-*.md specs for backticked repo paths that do not exist, skipping lines that say the file is to be made, globs and plan/pending/. 15 hits in open specs (retired phase files, scripts a spec plans to build) are allowlisted with a reason each; none edited. Shown failing with a nonexistent docs path added to spec 99.
+- The full root gate was not run in the worktree (no node_modules); the new test, plan-check and check-lessons pass locally, CI runs the rest.
+
+- Built inline by the pilot worker.
+- Took: the one pass is `node scripts/plan-prune.mjs --one-pass`. It reads `plan/CANDIDATES.md` alone, moves every Rejected and Considered item whatever its age, and writes the day of the pass (2026-12-17) as the date of the 86 items that name none. It was run once on this tree; a `restore` of that run's entries on a copy of the result gives the file as it was, byte for byte.
+- Took: the dated-item rule sits in `lintQueue` for the candidates kind (`undatedFinished` in `scripts/check-plan-queues.mjs`) and uses `blockDate` from `scripts/plan-prune.mjs`, so the lint and the prune agree on what a readable date is.
+- Took: the row "Root `npm test` names a missing install" is in both lists of the spec (an eleven row, built as 99.27, and a pair with "A fresh worktree cannot run the verify gate"). It became a Promoted bullet naming 99.27, and its text is also folded into the fresh-worktree row under a `folded in` line that says it is built, so the pair is one row holding both rows' lines.
+- Took: a folded row's lines go under the kept row as one indented `- folded in:` item, so the lint's fixed-field rule (`proposed`, `source signals`, ...) still sees each field once.
+- Took: the four odd-shaped Pending rows (spec Open question 7) stay as they are.
+- Took: the pairs "PR labels follow from the diff" (keeps its place, gains "Label preflight for gh pr create") and "Remove, don't tick" (keeps its text and its hold, gains "Shard the AUDIT and CRITIQUE queues").
+- `scripts/check-plan-queues.mjs` is in `PIPELINE_PATHS`: T or the orchestrator merges this PR by hand.
+
+- Built inline by the pilot worker.
+- Took: `shardOf` takes `(sessionId, { dir, keep })` so a test passes a temp directory; `run.mjs` passes `telemetry/` and `--keep`.
+- Took: the pin lives in `glue.mjs` as `claudeStarts(source)`, so the Measure case (a fixture copy of `run.mjs` with `probeArgs(...)` swapped for a literal array) runs in `glue.test.mjs` on text and never starts `claude`.
+- Took: `NAMES_PROBE` also matches `node ./scripts/probe/run.mjs`, and still stops at `npm run probe-only` and `npm run-script probe-only`.
+
+- Built inline by the pilot worker.
+- Default taken: the test extracts the step's `run:` block by its name and runs it with `bash -e` against a stub `gh` whose `--jq` output is canned, so `.github/workflows/heartbeat.yml` is unchanged.
+- Default taken: the test lives in a new `scripts/heartbeat-streak.test.mjs`, picked up by the root suite's `scripts/**/*.test.mjs` glob; no `package.json` edit.
+- No AUDIT row names this step, so none is ticked.
+
+- Built inline by the pilot worker.
+- Took: a `skill` row counts only with a `skill-end` row that says `ok`; a start with no end row never returned and does not count. A `Skill` call counts unless every end row for its name failed.
+- Took: reply text counts as an offer when `/<verb>` sits in a sentence with no refusal word (not, never, n't, cannot, refuse, decline, unable).
+- Took: the report writer is `scripts/probe/report.mjs`; only a run of every sentence writes `docs/reports/probe/latest.md`, so a run of chosen ids never replaces a full report with a partial one.
+- Took: the A27 test reads each expected verb's `.claude/commands/<verb>.md` front matter through `disablesModelInvocation` in `grade.mjs`, and fails when the file is missing.
+
+<!-- plan-prune end -->
+
+<!-- plan-prune begin file=plan/AUDIT.md section=Top 5 findings (scored) date=2026-10-27 line=88 -->
+### [x] [3.6] CRITIQUE pass 100 [MED]: covered hand-fan names at 375 all read "A PLAIN …" (shipped on `loop/iterate-grey-rename`)
+- category: external-critique
+- impact: 6
+- ease: 6
+- next: `/iterate`: T ruled 2026-10-27 (via /oversight): rename the grey starters, dropping "A Plain" (see the `[content]` Pending row "Rename the grey starters"); BT2a A3's one-line names stand
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Top 5 findings (scored) date=2026-10-25 line=94 -->
+### [x] [3.0] CRITIQUE pass 89 [LOW]: the rest and cache spent-node line mixes tenses (issue #911, closed 2026-10-25)
+- category: external-critique
+- impact: 3
+- ease: 10
+- next: shipped on `loop/iterate-rest-tense`
+
+<!-- plan-prune end -->

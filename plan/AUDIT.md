@@ -85,18 +85,6 @@
 
 ## Top 5 findings (scored)
 
-### [3.6] CRITIQUE pass 100 [MED]: covered hand-fan names at 375 all read "A PLAIN …" (shipped on `loop/iterate-grey-rename`)
-- category: external-critique
-- impact: 6
-- ease: 6
-- next: `/iterate`: T ruled 2026-10-27 (via /oversight): rename the grey starters, dropping "A Plain" (see the `[content]` Pending row "Rename the grey starters"); BT2a A3's one-line names stand
-
-### [3.0] CRITIQUE pass 89 [LOW]: the rest and cache spent-node line mixes tenses (picked; issue #911)
-- category: external-critique
-- impact: 3
-- ease: 10
-- next: shipped on `loop/iterate-rest-tense`
-
 ### [x] [2.4] CRITIQUE pass 100 [LOW]: the critique-drive hazard capture is unseeded (shipped db0dc4f6, `openScreenContext` injects the shared seeds)
 - category: external-critique
 - impact: 3
@@ -1351,19 +1339,6 @@
 - 2026-12-06: T keeps WAIVE (one carrier, E-04c); discussing why it is used once.
 - next: T's next card session (D37). BOON, HONE and TEMPER fail the bar because the atlas files them as Card keywords (the dice section) while no card prints them: T either moves them to Rule keywords or adds them to the bar's system exemptions (CONVICTION, RESERVE, WILD, PIP today). WAIVE needs a second carrier or a cut. Re-seed after.
 
-### [perf] The fallback map sheet still mounts a canvas-wide SVG (perf audit, 2026-10-03)
-- category: debt
-- impact: 3
-- ease: 5
-- detail: `MapCanvas` keeps one whole-canvas `<Svg>` for the chart texture
-  (hatch and contour hills) when a sheet sets `chartTexture`. Only
-  `FALLBACK_SHEET` (936x1040dp, about 27MB at density 2.625) does; no Act 1
-  map uses it. The same defect class as the row above at a seventh of the
-  size.
-- next: before any map ships with `chartTexture: true`, draw the texture as
-  a tiled image or drop it; extend the raster test to the fallback sheet.
-- plotted: FS1a (199.1) in spec 199 (2026-12-06, T triage)
-
 ### [gap] The rest of Act 1 has no people either: the Charcoal Wood, the Beacon Crags, the Lantern Deep [parked: R11 — via /oversight 2026-09-28]
 - parked: people, story and art are content (D58). T parked this legacy
   `[needs-user-call]` row via `/oversight` 2026-09-28; it returns with R11
@@ -1452,15 +1427,6 @@
   would put corpus freshness in front of the consumer that actually
   cites it.
 - next: /iterate
-
-### [1.6] Mobile accessibility gaps
-- category: a11y
-- impact: 4
-- ease: 4
-- detail: focus management + a11y labels surfaced repeatedly in
-  prior critique. Ongoing drain.
-- next: /iterate
-- plotted: MA1a, MA1b, MA1c, MA1d in spec 202 (2026-12-06, T triage)
 
 ### [debt] T2b dice-flag collapse — live content the OFF path was carrying (2026-09-25)
 - **Context:** D7 deleted the Upgradeable-Dice OFF path (stance draft, hidden read, STAKE, v1 wheel, fate-X powering). The shipped model already ignored all of these; the items below were already inert in players' builds and are now visibly so.
