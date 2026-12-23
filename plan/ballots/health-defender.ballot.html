@@ -1,0 +1,270 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Defender health — ballot</title>
+<!--
+  The Defender's health pass (spec 323.5), with its share of the FREE session
+  (spec 326.4). FREE lines only: the PAID line, name, cost, colour and art of
+  both cards stay. Built from the ballot shell; runs on ballot-kit.js.
+  An unticked card is NO PICK and keeps today's line; it is never a cut.
+-->
+<style>
+  /* ---- Colour tokens (light default, dark via media query or toggle) ---- */
+  :root {
+    --bg: #efe9dc;          /* page: aged paper */
+    --ink: #1b1714;         /* body text */
+    --muted: #6b6259;       /* secondary text */
+    --card: #fbf7ee;        /* card face */
+    --edge: #2a2420;        /* card border */
+    --accent: #8e1b1b;      /* banner accent */
+    --free: #3d5a40;        /* FREE line accent */
+    --paid: #7a5a12;        /* PAID line accent */
+    --art: #d9cfbd;         /* art box fill */
+    --sel: #1b1714;         /* selected card ring */
+    --btn: #1b1714;
+    --btn-ink: #fbf7ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141110; --ink: #ece4d6; --muted: #a39887; --card: #1f1a17;
+      --edge: #ece4d6; --accent: #e0504a; --free: #8fbf8f; --paid: #e0b54a;
+      --art: #2c2521; --sel: #ece4d6; --btn: #ece4d6; --btn-ink: #141110;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141110; --ink: #ece4d6; --muted: #a39887; --card: #1f1a17;
+    --edge: #ece4d6; --accent: #e0504a; --free: #8fbf8f; --paid: #e0b54a;
+    --art: #2c2521; --sel: #ece4d6; --btn: #ece4d6; --btn-ink: #141110;
+  }
+
+  /* ---- Layout ---- */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 Georgia, "Times New Roman", serif;
+  }
+  header, main, footer { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; letter-spacing: .02em; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  .legend { font-size: .9rem; color: var(--muted); margin-bottom: 16px; }
+  .legend b { color: var(--ink); }
+  .theme { float: right; }
+
+  /* One slot = heading + role + row of candidate cards + note field */
+  .slot { margin: 22px 0 8px; padding-top: 10px; border-top: 2px solid var(--edge); }
+  .slot h2 { font-size: 1.1rem; margin: 0; }
+  .slot .role { color: var(--muted); margin: 2px 0 10px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .cardwrap { display: flex; flex-direction: column; gap: 4px; }
+  .cardwrap label.card { flex: 1; }
+  .note { width: 100%; margin-top: 8px; padding: 6px 8px; font: inherit;
+          background: var(--card); color: var(--ink); border: 1px solid var(--muted); border-radius: 4px; }
+
+  /* ---- Card face ---- */
+  label.card {
+    display: flex; flex-direction: column; cursor: pointer;
+    background: var(--card); border: 2px solid var(--edge); border-radius: 10px;
+    padding: 10px; min-height: 300px; position: relative;
+    transition: box-shadow .12s, transform .12s;
+  }
+  label.card:hover { transform: translateY(-2px); }
+  label.card.on { box-shadow: 0 0 0 4px var(--sel); }
+  .hue { font-weight: bold; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+  .name { font-weight: bold; }
+  .type { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); text-align: right; }
+  .art {
+    margin: 8px 0; height: 96px; border: 1px solid var(--edge); border-radius: 6px;
+    background: repeating-linear-gradient(45deg, var(--art) 0 6px, transparent 6px 12px);
+    display: grid; place-items: center; font-size: 2.6rem;
+  }
+  .line { margin: 4px 0; font-size: .92rem; }
+  .tag { display: inline-block; min-width: 42px; font-size: .7rem; font-weight: bold;
+         letter-spacing: .08em; padding: 1px 5px; border-radius: 3px; margin-right: 4px;
+         color: var(--card); vertical-align: 1px; }
+  .tag.free { background: var(--free); }
+  .tag.paid { background: var(--paid); }
+  .kw { font-variant: small-caps; font-weight: bold; }
+  .dur { display: flex; gap: 4px; margin: 2px 0 4px; }
+  .dur .tag { min-width: 0; }
+  .trig .ticon { display: inline-block; width: 1.3em; }
+  .why { margin-top: auto; padding-top: 8px; font-size: .8rem; color: var(--muted); font-style: italic; }
+  .pick { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; accent-color: var(--sel); }
+  .top { padding-right: 26px; }
+
+  .banner { margin: 0 0 10px; padding: 8px 10px; border: 2px dashed var(--accent); border-radius: 6px; color: var(--accent); }
+  /* ---- Tabs ---- */
+  .tabs { max-width: 1100px; margin: 0 auto; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+          position: sticky; top: 0; background: var(--bg); padding: 8px 0; z-index: 2; }
+  .tabs button { margin: 0; background: transparent; color: var(--ink); border: 2px solid var(--edge); }
+  .tabs button[aria-selected="true"] { background: var(--btn); color: var(--btn-ink); }
+  .tabs .n { font-size: .8rem; opacity: .8; margin-left: 4px; }
+  .family { font-size: .85rem; color: var(--muted); margin-left: auto; }
+  .panel[hidden] { display: none; }
+  .blurb { color: var(--muted); margin: 10px 0 0; }
+  .tally { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
+  /* ---- Footer / output ---- */
+  footer { margin-top: 28px; padding-top: 12px; border-top: 2px solid var(--edge); }
+  textarea { width: 100%; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace;
+             background: var(--card); color: var(--ink); border: 1px solid var(--muted);
+             border-radius: 4px; padding: 8px; }
+  #general { min-height: 60px; }
+  #out { min-height: 220px; margin-top: 10px; }
+  button { font: inherit; padding: 8px 18px; border-radius: 6px; border: 0;
+           background: var(--btn); color: var(--btn-ink); cursor: pointer; margin: 8px 8px 0 0; }
+  .count { color: var(--muted); margin-left: 6px; }
+
+  /* ---- health ballot ---- */
+  .now { background: var(--card); border: 1px dashed var(--muted); border-radius: 8px; padding: 8px 10px; margin: 8px 0; }
+  .why1 { margin: 8px 0; }
+  label.card { min-height: 0; gap: 8px; }
+  .row { grid-template-columns: repeat(auto-fill, minmax(240px, 1fr)); }
+  .line { font-size: 1rem; }
+  .marks { display: flex; align-items: center; gap: 8px; min-height: 30px; font: bold 15px/1 system-ui, sans-serif; }
+  .pill, .tile { display: inline-flex; align-items: stretch; height: 28px; border: 2px solid #1b1714; border-radius: 7px; overflow: hidden; }
+  .half { display: inline-flex; align-items: center; gap: 4px; padding: 0 9px; background: #1b1714; color: #fbf7ee; }
+  .half + .half { background: #fbf7ee; color: #1b1714; }
+  .tile, .pill { border-color: var(--muted); }
+  .half svg { width: 16px; height: 16px; fill: currentColor; }
+  .mk { font: 12px system-ui, sans-serif; color: var(--muted); }
+</style>
+<script src="ballot-kit.js"></script>
+</head>
+<body>
+<header>
+  <button class="theme" id="themeBtn" type="button" aria-label="Toggle colour theme">◐</button>
+  <h1>Defender health</h1>
+  <p class="sub">2 cards. FREE line only. Tick one per card.</p>
+  <p class="banner" role="note">Balance is <b>not measured</b>. Nothing changes in the game until you plot the verdict.</p>
+  <p class="legend">Numbers are base values. Grey best FREE: DEAL 2, GUARD 2, or VULNERABLE 10%. The drawn mark is a sketch, not the game's art. "No mark" = the new FREE-line marks cannot show this line at a glance.</p>
+</header>
+<main id="slots"></main>
+<footer>
+  <label for="general"><b>General notes</b> (optional)</label>
+  <textarea id="general"></textarea>
+  <button id="gen" type="button">Generate</button>
+  <button id="copy" type="button">Copy</button>
+  <span class="count" id="count"></span>
+  <textarea id="out" readonly placeholder="Press Save and submit or Mark complete, or Generate and copy this text back to Claude."></textarea>
+</footer>
+<script>
+const BALLOT_ID = 'health-defender-2026-12-22';
+const LIKED_BOX = false; // health passes: one pick a card, no second box
+
+/* A mark: ['tile', [glyph, amount], [glyph, amount]] | ['pill', [glyph, amount]] | ['none']. */
+const SLOTS = [
+  { slot: 'M-02', name: 'Mend the Shell', type: 'Skill',
+    free: 'HEAL = your GUARD', paid: 'HEAL = your GUARD + your THORNS',
+    why: 'Played first in a turn it does nothing: you have no GUARD yet and full VITAE.', },
+  { slot: 'E-04', name: 'Hedge Strike', type: 'Attack',
+    free: 'DEAL 2, GUARD 2, THORNS 1', paid: 'DEAL 3, GUARD 4, THORNS 2',
+    why: 'It does three things, and the card face cannot show three (today it shows only DEAL 2).',
+    note: 'No hex choice here: PAID does three things, a new line may do two.', },
+];
+
+/* The candidates, by slot id prefix; the `k` one keeps today's line. */
+const CARDS = [
+  { id: 'M-02a', free: 'GUARD 2, HEAL = your GUARD', idea: 'Make the shell, then mend from it.', mark: ['none'] },
+  { id: 'M-02b', free: 'THORNS 2, HEAL 2', idea: 'Regrow spikes, which PAID reads.', mark: ['tile', ['thorns', '2'], ['heal', '2']] },
+  { id: 'M-02c', free: 'HEAL 2 + your THORNS', idea: 'PAID\'s THORNS, without its GUARD. Still nothing at full VITAE.', mark: ['none'] },
+  { id: 'M-02k', free: 'HEAL = your GUARD', idea: 'Today\'s pill stays.', mark: ['pill', ['heal', 'X']] },
+  { id: 'E-04a', free: 'DEAL 3, THORNS 1', idea: 'Drop the shell, hit harder.', mark: ['tile', ['deal', '3'], ['thorns', '1']] },
+  { id: 'E-04b', free: 'DEAL 2, GUARD 3', idea: 'Drop the spikes, cover more.', mark: ['tile', ['deal', '2'], ['guard', '3']] },
+  { id: 'E-04c', free: 'DEAL 2, REFLECT 25%', idea: 'Hit, then send their hit back.', mark: ['tile', ['deal', '2'], ['reflect', '25%']] },
+  { id: 'E-04k', free: 'DEAL 2, GUARD 2, THORNS 1', idea: 'Today\'s pill stays.', mark: ['pill', ['deal', '2']] },
+];
+SLOTS.forEach((s) => { s.options = CARDS.filter((c) => c.id.startsWith(s.slot)); });
+
+const GLYPHS = {
+  deal: '<path d="M14 1 15 2 7 11 9 13 8 14 6 12 3 15 1 13 4 10 2 8 3 7 5 9Z"/>',
+  guard: '<path d="M8 1 14 3V8C14 12 11 14 8 15 5 14 2 12 2 8V3Z"/>',
+  thorns: '<path d="M8 0 10 5 15 3 12 8 16 11 10 11 8 16 6 11 0 11 4 8 1 3 6 5Z"/>',
+  heal: '<path d="M8 14C3 10 1 8 1 5A3.5 3.5 0 0 1 8 4A3.5 3.5 0 0 1 15 5C15 8 13 10 8 14Z"/>',
+  reflect: '<path d="M6 2 1 7 6 12V9C10 9 12 11 12 15 16 9 13 5 6 5Z"/>',
+};
+const NAMES = { deal: 'DEAL', guard: 'GUARD', thorns: 'THORNS', heal: 'HEAL', reflect: 'REFLECT' };
+
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const kw = (s) => esc(s).replace(/\b(DEAL|GUARD|HEAL|THORNS|REFLECT|VULNERABLE|VITAE)\b/g, '<span class="kw">$1</span>');
+const half = ([g, n]) => `<span class="half"><svg viewBox="0 0 16 16" role="img" aria-label="${NAMES[g]}">${GLYPHS[g]}</svg>${n}</span>`;
+const markHtml = ([kind, ...parts], keep) => {
+  if (kind === 'none') return '<span class="mk">no mark</span>';
+  return `<span class="${kind}">${parts.map(half).join('')}</span><span class="mk">${keep ? "today's pill" : kind === 'tile' ? 'tile' : 'glyph'}</span>`;
+};
+
+const optionHtml = (s, o) => `
+  <div class="cardwrap">
+  <label class="card" data-id="${o.id}">
+    <input class="pick" type="checkbox" value="${o.id}" aria-label="Keep ${o.id}">
+    <div class="top"><span class="name">${o.id.endsWith('k') ? "Keep today's line" : o.id.slice(-1)}</span></div>
+    <div class="line"><span class="tag free">FREE</span>${kw(o.free)}</div>
+    <div class="marks">${markHtml(o.mark, o.id.endsWith('k'))}</div>
+    <div class="why">${kw(o.idea)}</div>
+  </label>
+  </div>`;
+
+document.getElementById('slots').innerHTML = SLOTS.map((s) => `
+  <section class="slot" data-slot="${s.slot}">
+    <h2>${s.name}</h2>
+    <p class="role">${s.slot} · ${s.type}</p>
+    <div class="now">
+      <div class="line"><span class="tag free">FREE</span>${kw(s.free)}</div>
+      <div class="line"><span class="tag paid">PAID</span>${kw(s.paid)}</div>
+    </div>
+    <p class="why1">${kw(s.why)}</p>
+    ${s.note ? `<p class="role">${kw(s.note)}</p>` : ''}
+    <div class="row">${s.options.map((o) => optionHtml(s, o)).join('')}</div>
+    <input class="note" type="text" data-note="${s.slot}" placeholder="Change a number? (optional)">
+  </section>`).join('');
+
+const SLOT_IDS = SLOTS.map((s) => s.slot);
+/* ---- The same on all four health ballots: one pick a card, the same sheet. ---- */
+const kept = () => [...document.querySelectorAll('.pick:checked')].map((i) => i.value);
+const refresh = () => {
+  document.querySelectorAll('.pick').forEach((p) => p.closest('label').classList.toggle('on', p.checked));
+  const picked = new Set(kept().map((id) => id.slice(0, 4))).size;
+  document.getElementById('count').textContent = `${picked} of ${SLOT_IDS.length} picked`;
+};
+/* One pick per card: the last tick wins. */
+document.getElementById('slots').addEventListener('change', (e) => {
+  const box = e.target;
+  if (box.checked && box.classList.contains('pick')) {
+    box.closest('.slot').querySelectorAll('.pick').forEach((p) => { if (p !== box) p.checked = false; });
+  }
+  refresh();
+});
+refresh();
+
+/* An untouched card is NO PICK: today's line stays, and nothing is cut. */
+const slotLine = (slot, keptIds) => {
+  const ids = [...document.querySelectorAll(`[data-slot="${slot}"] .pick`)].map((i) => i.value);
+  const note = document.querySelector(`[data-note="${slot}"]`).value.trim();
+  const id = ids.find((i) => keptIds.includes(i));
+  if (!id) return `${slot}: NO PICK${note ? ` | note: ${note}` : ''}`;
+  return BallotKit.cardVerdictLine(slot, ids, [id], [], '', note);
+};
+const sheet = () => {
+  const k = kept();
+  const general = document.getElementById('general').value.trim();
+  return [
+    `BALLOT: ${BALLOT_ID} (the Defender, health pass, FREE lines only)`,
+    `picked ${new Set(k.map((id) => id.slice(0, 4))).size} of ${SLOT_IDS.length}`,
+    ...SLOT_IDS.map((slot) => slotLine(slot, k)),
+    general ? `general: ${general}` : null,
+  ].filter(Boolean).join('\n');
+};
+
+BallotKit.mount({ ballotId: BALLOT_ID, sheet, onChange: refresh });
+
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme
+    ? root.dataset.theme === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+});
+</script>
+</body>
+</html>

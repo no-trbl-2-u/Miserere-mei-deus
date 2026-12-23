@@ -441,3 +441,32 @@ The trial set is plotted as Phase MF1 (`plan/phases/phase_MF1_merciful_trial_set
 lane complete (T, 2026-10-30).
 
 - **2026-10-31, action names (Phase CA3e, T's CA3 plot):** three cards renamed to verbs: Shelter of Grace to Spread the Mantle (mc-p-06c), Morning Absolution to Absolve at Dawn (mc-p-10c), Remembered Kindness to Call Back a Kindness (mc-m-09c); What Grace Owes keeps its name. Source: T, 2026-10-30, "rename the card itself so that the card is a verb"; names table in `plan/phases/phase_CA3_lane_card_art.md`. Names only.
+
+## Health pass (2026-12-22)
+
+Ballot [`health-merciful.ballot.html`](health-merciful.ballot.html), id `health-merciful-2026-12-22` (spec 323.6, with this
+family's share of T's FREE session, 326.4). FREE lines only; PAID, name, cost, colour and art stay. Agents chose the
+cards (T, 2026-12-22); T votes. Balance is not measured. One pick a card: `a`, `b`, `c`, or `k` for today's line. An
+untouched card is `NO PICK` and keeps today's line. No "liked, not chosen" box.
+
+No slot here is on an open A/B ballot.
+
+| Slot | Card | Why it is on the ballot |
+|---|---|---|
+| P-05 | Hastened Reckoning | Does nothing with no MERCY on the foe. |
+| P-09 | Scarred Resolve | A number plus a growing rider: no one mark holds it. |
+| E-03 | Swelling Grace | Alone it does nothing. |
+| E-06 | Kindled Prayer | Alone it does nothing, and it shows no number. |
+| M-05 | Deep Well | The face shows only DRAW 1; FREE never heals. |
+| M-07 | Kind Cut | Three keywords; the face shows only MERCY. |
+
+Empty slots, yes or no only (no card drafted): E-05 (a MERCY card that heals the foe less) and M-03 (a VULNERABLE
+card). Their verdict lines read `E-05: YES, give it a card` or `NO, leave it empty`.
+
+Left off, though flagged empty-state: Searing Mend, Weight of Grace, Spread the Mantle, Mended Wrath, Shared Mending,
+Absolve at Dawn, Purifying Light, Steady Pulse, Call Back a Kindness. Each works once you are hurt, the foe carries
+MERCY, or a MERCY card has been played.
+
+No mark under spec 326 (read through `freeFace`): P-05a, P-05b, P-09a, E-03b, E-03c, E-06a, M-05a.
+
+When T's verdict arrives, paste it under this heading, not under `## Verdicts` (which holds the family's card picks).
