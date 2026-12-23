@@ -111,6 +111,13 @@
 
 ## Pending
 
+### [ ] [tests] `CombatBoard.iron-rules.test.tsx:68`: The Surge popup's any-order text (`MOMENTUM_ANY_ORDER_GLOSS`, the `momentumGloss` swap, the… (PR #2175 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2175 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2175#issuecomment-7985078694). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.iron-rules.test.tsx:68`: [tests] The Surge popup's any-order text (`MOMENTUM_ANY_ORDER_GLOSS`, the `momentumGloss` swap, the any-order broken a11y branch) has no test; reverting the swap leaves every test green
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `iron-trade.engine.test.ts:253`: The armor-counter tests assert a bare `toBe(40)` for `shop.price` (and for `bought.spent` at line… (PR #2174 review, 2026-12-23)
 - category: tests
 - impact: 5
