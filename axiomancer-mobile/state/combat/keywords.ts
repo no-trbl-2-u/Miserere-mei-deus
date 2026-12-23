@@ -230,7 +230,7 @@ export const SYSTEM_GLOSSARY: readonly { term: string; def: string }[] = [
     { term: 'SPLIT TILE', def: "A card's corner is its FREE play, with no die. A corner split in two does both halves, the left one first." },
     { term: 'HEXAGON', def: "A corner hexagon: your FREE play is the PAID line, but with the hexagon's number where PAID has its boxed one." },
     { term: 'HEXAGON n|m', def: "Two numbers in one hexagon are one or the other, never both. They take the two boxed places of the PAID line, left to right." },
-    { term: 'TWO HEXAGONS', def: 'Two corner hexagons replace two numbers of the PAID line at once, in the order that line prints them.' },
+    { term: 'TWO HEXAGONS', def: 'Two corner hexagons replace two amounts of the PAID line at once, in the order that line prints them. An amount is a number, the word "all", or the once a bare "your THORNS" means (1× your THORNS).' },
     { term: 'BOXED NUMBER', def: "A boxed PAID amount is one the FREE hexagon swaps. EXILE and DISCARD on a PAID line are the PAID play's alone." },
     { term: 'CURSE', def: 'A dead card that holds a hand slot until played. It cannot be scrapped.' },
     { term: 'HOLDS', def: 'GUARD holds: you have taken no damage this turn. A card that works "while GUARD holds" stops the moment a hit gets through.' },
