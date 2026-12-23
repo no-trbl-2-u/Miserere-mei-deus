@@ -1419,6 +1419,15 @@ it.
 - Offering our proven pieces upstream (acceptance proofs and the judge, first-parent gate counts, the PR
   pipeline) is nexus work, out of scope: T is not touching nexus.
 
+### [ ] [owner] Follow-ups carried from spec 325 when it retired: The grey cards get their own paintings, and the splash is set in the title's font
+- proposed: 2026-12-23, settle retired spec 325 (its last close's `absorb:`); kept verbatim, some may already be done, T triages
+- source signals: the Follow-ups section of `plan/325-gw1-grey-art-and-splash.md`, deleted in the settle commit that added this row.
+- proposed scope: none yet; each is plotted on its own.
+
+#### Follow-ups
+
+- **A painted wordmark, only if T wants one.** Brief: "Miserere Mei, Deus" lettered by hand as an uncial, like the display capitals of an early gospel book; parchment ivory with one rubricated initial M in the oxblood of the combat intent; no gold, no blackletter, no frame. It must read at 180 points wide on a phone splash. Prompt: "Hand-lettered title 'Miserere Mei, Deus' in an insular uncial script like the display capitals of an early medieval gospel book. Ivory parchment-coloured ink strokes with a slightly rough quill edge, the first capital M rubricated in deep oxblood red with a thin ink outline. Transparent background (or pure black #000000 if transparency is not possible). One line, centred, no extra ornament, no frame, no gold, no gothic blackletter, no drop shadow. Wide landscape, 2400 x 400."
+
 ## Promoted
 
 Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_CANDIDATES_2026.md`.

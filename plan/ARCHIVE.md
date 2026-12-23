@@ -1020,3 +1020,5 @@
 - 2026-12-23 · 134.5 (alias: B2) · Chapters 2 to 4 foes and the Act Boss accepted · d166574c..d166574c (#2197)
 - 2026-12-23 · 131 · spec complete: Set bonuses: T's design session · plan/revamp/sets.md · deleted in (this commit)
 - 2026-12-23 · 133 · spec complete: Miserere on nexus v2, and kept current with it · docs/nexus-deviations.md · deleted in (this commit)
+- 2026-12-23 · 325.2 (alias: GW1b) · Grey cards and Barnacle wear their own paintings · 08c6bc5d..4eca040e (#2196)
+- 2026-12-23 · 325 · spec complete: The grey cards get their own paintings, and the splash is set in the title's font · assets/images/cards/__tests__/card-art.test.ts · deleted in (this commit)

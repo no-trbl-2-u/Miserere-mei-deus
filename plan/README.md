@@ -73,7 +73,6 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 - **146.7** · owner-led: art is owner-only (D88) (AP1g) · since: 2026-11-04 · until: T's word · max_age: 88d
 - **134.4** · owner-led: T's session 2026-09-28 (B6) · since: 2026-11-01 · until: T's word · max_age: 91d
 - **134.9** · owner-led: T's session 2026-09-28 (B9) · since: 2026-11-01 · until: T's word · max_age: 91d
-- **325.2** · owner-led: art is owner-only (D88); T paints the grey sheet (GW1b) · since: 2026-12-21 · until: T's word · max_age: 60d
 - **321.9** · owner-led: art is owner-only (D88) (EN4i) · since: 2026-12-21 · until: T's word · max_age: 30d
 - **322.1** · owner-led: T holds the labyrinth until Act 2 is written (LB1a) · since: 2026-12-21 · until: T's word · max_age: 60d
 
@@ -111,7 +110,6 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 323 | Card sessions: the four live families made whole, then the first pair bridge, then a fifth family | [323-ls1-card-sessions.md](323-ls1-card-sessions.md) | planned (T's stand-in, 2026-12-21; T merges) | 4 left |
 | 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 2 left |
 | 322 | The labyrinth becomes the vault: the maze behind the sealed door, re-themed | [322-lb1-labyrinth-vault.md](322-lb1-labyrinth-vault.md) | planned (held: T's 2026-12-09 hold until Act 2) | 5 left |
-| 325 | The grey cards get their own paintings, and the splash is set in the title's font | [325-gw1-grey-art-and-splash.md](325-gw1-grey-art-and-splash.md) | planned (T's stand-in, 2026-12-21; 325.2 waits on T's sheet) | 1 left |
 
 ## How the loop reads this folder
 
