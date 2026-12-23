@@ -80,7 +80,7 @@ returned from EXILE). T approved them on 2026-11-01 ("For now, approve them all"
 | `spent` | the units a `Spend all` used up | `DEAL 3 +2 for each spent` |
 | `combat`, `time` | how long, how often | `DEAL half the VITAE you lost this combat`, `HEAL 2 each time the foe loses VITAE` |
 | `damage`, `dealt`, `took`, `lost`, `healed`, `missing` | an amount the board already counted | `THORNS = the damage you dealt this turn`, `DEAL = all you healed this turn`, `GUARD = your missing VITAE` |
-| `lose`, `loses` | a plain VITAE loss | `SACRIFICE 4, the foe loses 6 VITAE` |
+| `lose`, `loses` | a plain VITAE loss | `The foe loses VITAE = the damage you took last turn` |
 | `played`, `discarded` | a card's past action | `Return the last MERCY card you played to your hand`, `If discarded, THORNS 2` |
 | `card`, `cards`, `deck`, `return` | cards and where they go | `Return 1 random card from EXILE to your deck`, `STORM = cards in your hand` |
 | `random` | a random pick (DISCARD is random without saying so) | `Return 1 random card from EXILE to your deck` |
@@ -106,6 +106,7 @@ A word outside every list here is still a lint failure, and a new word is T's ca
 - `your GUARD`, `your VITAE`, `your hand`.
 - After `=`, the foe's possessive drops its `the`: `= foe's MERCY`.
 - Everywhere else it keeps it: `if the foe has INFERNO`, `Spend all the foe's BLIZZARD`.
+- Reclaim's `HEAL damage dealt` prints no `=` and no `the`: T's own wording (2026-12-23), for that card only.
 
 ## 6. Globals
 
