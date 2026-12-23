@@ -1000,3 +1000,4 @@
 - 2026-12-23 · 327.1 (alias: SI1a) · Six rule pieces exist, and the engine has their seams · 3037739f..6b9cbdd7 (#2168)
 - 2026-12-23 · 321.12 · Grey deck wins about 30% against both region lords · fd92d1a6..6bb9d78f (#2169)
 - 2026-12-23 · 327.2 (alias: SI1b) · The Hook, the Rake and the Irons now act · eeb996d4..eeb996d4 (#2170)
+- 2026-12-23 · 327.3 (alias: SI1c) · The Harness and Hammer resize the hand, Harness levies · 6c1bfc33..56754141 (#2172)

@@ -160,3 +160,6 @@ Defaults taken: the HazardCard `GOTHIC_CAP_EM` constant is kept (measured, not f
 
 - A foe that counts spent Conviction reads the drop between two states, so a broken chain's cost is taken off it through `ironConvictionForfeited`.
 - `iron.chain` holds the colours under the live Surge chain; `momentumV2` still says whether a chain is live.
+
+- `resolveCombatPhase` resolves the threat without `endTurn`, so like the dice bank, the Harness levy is not paid on that batch path. The app and the sim's play phase call `endTurn`.
+- The levy opens no program ledger: a fight with none counts damage taken nowhere either.
