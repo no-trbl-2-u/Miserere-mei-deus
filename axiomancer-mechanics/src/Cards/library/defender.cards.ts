@@ -245,6 +245,7 @@ const idOf = (e: Entry): string => `df-${e.slot.toLowerCase()}${e.option === 'ne
 function toCard(e: Entry): Card {
     const withRider = (u: UpgradeScale): CardProgram => ({
         ...e.program(u),
+        valueWitness: true,
         ...(e.onDiscard ? { onDiscard: e.onDiscard(u) } : {}),
     });
     return {

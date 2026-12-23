@@ -91,6 +91,8 @@ const ALLOWED = new Set([
     path.join('axiomancer-mobile', 'components', 'upgrade', '__tests__', 'CardUpgradePicker.test.tsx'),
     // The village Shop's carousel test stocks five cards, two of them trial cards, to fill the five slots.
     path.join('axiomancer-mobile', 'state', 'e2e', 'village-shop-carousel.VL1d.test.tsx'),
+    // The FREE-face presenter's test pins a Global card's mark; only a trial card carries a Global FREE line.
+    path.join('axiomancer-mobile', 'state', 'presenters', '__tests__', 'free-face.engine.test.ts'),
 ]);
 const SKIP_DIRS = new Set(['node_modules', '.expo', '.audit-dist', '.smoke-dist', 'dist', 'android', 'ios', 'screenshots']);
 

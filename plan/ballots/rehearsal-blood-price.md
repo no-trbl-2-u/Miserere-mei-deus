@@ -530,3 +530,28 @@ M-10d was M-10b
 M-10e was M-10c
 M-10f was M-10a
 ```
+
+## Health pass (2026-12-22)
+
+Ballot [`health-blood-price.ballot.html`](health-blood-price.ballot.html), id `health-blood-price-2026-12-22` (spec 323.4, with this
+family's share of T's FREE session, 326.4). FREE lines only; PAID, name, cost, colour and art stay. Agents chose the
+cards (T, 2026-12-22); T votes. Balance is not measured. One pick a card: `a`, `b`, `c`, or `k` for today's line. An
+untouched card is `NO PICK` and keeps today's line. No "liked, not chosen" box.
+
+T, 2026-12-23: open this FREE-line ballot now; the Blood Price A/B ballot can wait. The voting stays with T.
+
+| Slot | Card | Why it is on the ballot |
+|---|---|---|
+| P-09 | Uneven Trade | On the FREE session list; the face shows the blood paid and nothing gained. |
+| E-02 | Pinpricks | On the FREE session list; alone it only costs VITAE. |
+| E-07 | Raised Stakes | On the FREE session list; it does nothing unless a SACRIFICE follows. |
+| M-07 | Feeding Mark | On the FREE session list and flagged at or under grey. |
+| M-02 | Reclaim | Flagged at or under grey. |
+| M-05 | Grim Resolve | Flagged at or under grey. |
+
+Left off: the cards that do nothing in the empty state (Returned Twofold, Full Tally, Siphon, Not Yet, Repaid in
+Kind). They are conditional by design, and the family loses VITAE constantly.
+
+No mark under spec 326 (read through `freeFace`): P-09a, P-09k, E-02a, E-02k, E-07b, E-07c, E-07k, M-05b.
+
+When T's verdict arrives, paste it under this heading, not under `## Verdicts` (which holds the family's card picks).

@@ -993,3 +993,4 @@
 - 2026-12-22 · 318 · spec complete: The story canon: the backstory behind the lines, and where Act 1 is going · none · deleted in (this commit)
 - 2026-12-22 · 190.6 (alias: NT1f) · First narrate tuning round staged; nothing proposed · cbee8734..da3f8b50 (#2155)
 - 2026-12-22 · 326.1 (alias: FF1a) · One presenter decides each FREE line's mark, pinned · 729452d8..729452d8 (#2156)
+- 2026-12-21 · 323.1 (alias: LS1a) · Defender and Merciful join the measured-truth decks and 20-of-30 families · c93563c1..c93563c1 (#2114)

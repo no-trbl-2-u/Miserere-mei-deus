@@ -90,6 +90,7 @@ describe('deck direction contact', () => {
         mount(<DeckScreen />);
 
         fireEvent.press(screen.getByTestId(`deck-card-${DECK[0]}`));
+        expect(screen.getByTestId('deck-sheet')).toBeTruthy();
         fireEvent.press(screen.getByTestId('deck-sheet-close'));
 
         expect(screen.queryByTestId('deck-sheet')).toBeNull();

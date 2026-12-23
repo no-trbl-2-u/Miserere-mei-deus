@@ -111,6 +111,27 @@
 
 ## Pending
 
+### [ ] [tests] `run-driver.test.ts:228`: parent-tests reports the rewritten anvil test `could-not-fail` (it passes on the merge base); it… (PR #2114 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2114 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2114#issuecomment-7973525059). `axiomancer-mobile/sim/run-driver.test.ts:228`: [tests] parent-tests reports the rewritten anvil test `could-not-fail` (it passes on the merge base); it repairs a flaky cross-run comparison rather than guarding the change, and no acceptance line names it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `measured-truth.yml:49`: `timeout-minutes: 40` is unchanged while the PR adds 2 decks and 2 sampled families; the PR body… (PR #2114 review, 2026-12-23)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2114 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2114#issuecomment-7973525059). `.github/workflows/measured-truth.yml:49`: [control] `timeout-minutes: 40` is unchanged while the PR adds 2 decks and 2 sampled families; the PR body says a local run already exceeds 25 minutes. No CI wall-clock was checked, so a cancelled run would write no history line or `latest.md`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [x] [tests] `DeckScreen.directions.test.tsx:95`: The "closes its sheet" test never asserts `deck-sheet` was present after the card press, so… (PR #2157 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2157 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2157#issuecomment-7973635518). `axiomancer-mobile/app/(tabs)/deck/__tests__/DeckScreen.directions.test.tsx:95`: [tests] The "closes its sheet" test never asserts `deck-sheet` was present after the card press, so `queryByTestId('deck-sheet')` being null also passes if the sheet never opened or the testID is wrong.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `narrate-tune.test.mjs:67`: A7 (the proposal holds diff, scores, agreement, three drafts) is proven only on `renderProposal`… (PR #2155 review, 2026-12-22)
 - category: tests
 - impact: 5
