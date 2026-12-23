@@ -77,8 +77,6 @@ That is 27 + 37 + 22 = 86 of the 103 lane cards. The other 17 are rule 5. Feedin
 
 ## Acceptance
 
-- **A5** The six "both" cards wear two small hexes.
-- **A6** Three fresh readers read the shipped component from screenshots at true hand-card size, with the glossary entries as the only legend. Each mark passes card-voice §12: no confident wrong reading and a mean confidence of 3.5 or more. The scores go in the PR.
 - **A8** T has ruled on each of the 18 waiting FREE lines, the verdicts are written down, and the build is plotted (attended).
 
 ## Open questions
@@ -90,11 +88,8 @@ That is 27 + 37 + 22 = 86 of the 103 lane cards. The other 17 are rule 5. Feedin
 
 ## Chunks
 
-Measure: 3 open · 5 closed · next A9
+Measure: 1 open · 7 closed · next A9
 
-- [ ] **326.3** Two small hexes for "both amounts", read blind first · S · closes A5, A6 · needs — · alias: FF1c
-  - Same read, same bar, before it ships. If it fails twice, the runner-up is one hexagon with `3·6`, which read at 4.00 as a mock with readers noting it could pass for 3.6 or 3 times 6; it must pass the same read.
-  - Measure: the read scores in the PR; a component test per card.
 - [ ] **326.4** T's FREE session: the 18 lines that need new words (attended) · M · closes A8 · needs — · alias: FF1d
   - Three have three keywords: Weave the Three, Hedge Strike, Kind Cut. Fifteen have a FREE effect the PAID line does not share: Uneven Trade, Pinpricks, Raised Stakes, Feeding Mark, Call Lightning Twice, Stir the Thundersnow, Hurl Your Fire, Douse the Flames, Spit Fire, Mend the Shell, Hastened Reckoning, Scarred Resolve, Swelling Grace, Kindled Prayer, Deep Well.
   - T rules card by card: new FREE words that fit a mark, or keep the line. FREE lines only. Claude's starting suggestions, not approved and not checked for balance, are on the pitch page T holds. It ends in T's `/plot` of the build.

@@ -1007,3 +1007,4 @@
 - 2026-12-23 · 327.7 (alias: SI1g) · The board shows the four passive iron rules · 9e5fc570..f9eb185c (#2175)
 - 2026-12-23 · 327.10 (alias: SI1j) · The six iron pieces are measured against their limits · b004d4f4..216f50ed (#2178)
 - 2026-12-23 · 327.8 (alias: SI1h) · The second die can be staged on the board · c35f231b..033958a8 (#2179)
+- 2026-12-23 · 326.3 (alias: FF1c) · Two small hexagons on the six both-amounts cards · 760482b8..ee1bdd5d (#2164)
