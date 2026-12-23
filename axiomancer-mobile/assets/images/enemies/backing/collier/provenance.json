@@ -1,0 +1,18 @@
+[
+  {
+    "generated_by": "derived",
+    "date": "2026-12-23",
+    "tool": "scripts/bake-backings.mjs (sharp)",
+    "model": "none - no image model was called and nothing was spent",
+    "post_process": "one backing per cell, from that cell alone: threshold 64, close 0.012 of the cell edge, fill holes, drop islands under 0.0005 of the cell, no grow, feather 0.6px, black, lossless WebP; full-size stills skip morphological close to preserve fine transparent gaps",
+    "graded": false,
+    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
+    "source": "collier.webp, static portrait. Holds only the silhouette: no pixel of colour survives.",
+    "covers": [
+      "collier.backing.webp"
+    ],
+    "used_by": [
+      "assets/images/enemies/backing/index.ts"
+    ]
+  }
+]

@@ -89,7 +89,8 @@ const foes = await Promise.all(
 
 test('the sweep found the roster and its cells', () => {
   assert.ok(keys.length >= 17, `only ${keys.length} foes`)
-  for (const foe of foes) assert.equal(foe.planes.length, 24, `${foe.key} no longer draws 24 cells`)
+  const stills = new Set(["night-seller","root-wife","collier","rimed-climber","lightless-brother","beaconward","tallyman","lampwright","creditor"])
+  for (const foe of foes) assert.equal(foe.planes.length, stills.has(foe.key) ? 1 : 24, `${foe.key}: wrong drawn cell count`)
 })
 
 test('every cell of a foe that draws transparent art has a backing on disk', async () => {
@@ -274,3 +275,4 @@ test('the shape steps do what they say', () => {
   const spark = Uint8Array.from([1, 0, 1, 1])
   assert.deepEqual([...dropIslands(spark, 4, 2)], [0, 0, 1, 1])
 })
+

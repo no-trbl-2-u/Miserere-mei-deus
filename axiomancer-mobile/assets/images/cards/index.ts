@@ -3,8 +3,7 @@
  * the one place a card id meets a file path; the mechanics package stays
  * art-free.
  *
- * The three grey starters borrow paintings from the pool as placeholders
- * until the card art revamp (B8) decides art per card type. The other
+ * The grey starters and two hostile cards have dedicated paintings. The other
  * paintings in this folder stay as that pool (`CARD_ART_POOL`,
  * `provenance.json`). The 30 Blood Price cards each have their own
  * painting (`bp-*.webp`, T's sheets), the 30 Defender cards each have their
@@ -43,9 +42,11 @@ export const CARD_ART_POOL: readonly number[] = [
 export const FALLBACK_CARD_ART = require('./circe-placeholder.jpg');
 
 const CARD_ART_BY_ID: Record<string, number> = {
-    'grey-strike': iceSword,
-    'grey-ward': guardTorso,
-    'grey-word': godEye,
+    'grey-strike': require('./grey-strike.webp'),
+    'grey-ward': require('./grey-ward.webp'),
+    'grey-word': require('./grey-word.webp'),
+    'barnacle': require('./barnacle.webp'),
+    'pledge': require('./pledge.webp'),
     // Blood Price lane: T's paintings (provenance.json), one per card.
     'bp-e-01n': require('./bp-e-01n.webp'),
     'bp-e-02d': require('./bp-e-02d.webp'),

@@ -1,0 +1,10 @@
+{
+  "lane": "grey",
+  "grid": {"cols": 3, "rows": 2},
+  "gutter": "#FF00FF",
+  "sheets": [
+    {"file": "sheet-1.webp", "tiles": ["grey-strike", "grey-ward", "grey-word", null, "pledge", "barnacle"]}
+  ],
+  "source": "OpenAI ImageGen, Act 1 art brief from T (2026-12-23); see sheet-1.prompt.txt",
+  "license": "Generated specifically for this project; project art intended as open source per T's standing art policy"
+}

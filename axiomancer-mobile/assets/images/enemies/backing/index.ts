@@ -17,6 +17,9 @@
 import type { ImageSourcePropType } from 'react-native';
 
 export const ENEMY_BACKINGS: Readonly<Record<string, readonly ImageSourcePropType[]>> = {
+    'beaconward': [
+        require('./beaconward/beaconward.backing.webp'),
+    ],
     'bilge-stalker': [
         require('./bilge-stalker/bilge-stalker-00.backing.webp'),
         require('./bilge-stalker/bilge-stalker-01.backing.webp'),
@@ -95,6 +98,9 @@ export const ENEMY_BACKINGS: Readonly<Record<string, readonly ImageSourcePropTyp
         require('./cave-choir/cave-choir-22.backing.webp'),
         require('./cave-choir/cave-choir-23.backing.webp'),
     ],
+    'collier': [
+        require('./collier/collier.backing.webp'),
+    ],
     'coralback': [
         require('./coralback/coralback-00.backing.webp'),
         require('./coralback/coralback-01.backing.webp'),
@@ -146,6 +152,9 @@ export const ENEMY_BACKINGS: Readonly<Record<string, readonly ImageSourcePropTyp
         require('./crane-hook/crane-hook-21.backing.webp'),
         require('./crane-hook/crane-hook-22.backing.webp'),
         require('./crane-hook/crane-hook-23.backing.webp'),
+    ],
+    'creditor': [
+        require('./creditor/creditor.backing.webp'),
     ],
     'curfew-ringer': [
         require('./curfew-ringer/curfew-ringer-00.backing.webp'),
@@ -329,6 +338,12 @@ export const ENEMY_BACKINGS: Readonly<Record<string, readonly ImageSourcePropTyp
         require('./lamprey-knot/lamprey-knot-22.backing.webp'),
         require('./lamprey-knot/lamprey-knot-23.backing.webp'),
     ],
+    'lampwright': [
+        require('./lampwright/lampwright.backing.webp'),
+    ],
+    'lightless-brother': [
+        require('./lightless-brother/lightless-brother.backing.webp'),
+    ],
     'net-mender': [
         require('./net-mender/net-mender-00.backing.webp'),
         require('./net-mender/net-mender-01.backing.webp'),
@@ -355,6 +370,9 @@ export const ENEMY_BACKINGS: Readonly<Record<string, readonly ImageSourcePropTyp
         require('./net-mender/net-mender-22.backing.webp'),
         require('./net-mender/net-mender-23.backing.webp'),
     ],
+    'night-seller': [
+        require('./night-seller/night-seller.backing.webp'),
+    ],
     'quay-crab': [
         require('./quay-crab/quay-crab-00.backing.webp'),
         require('./quay-crab/quay-crab-01.backing.webp'),
@@ -380,6 +398,12 @@ export const ENEMY_BACKINGS: Readonly<Record<string, readonly ImageSourcePropTyp
         require('./quay-crab/quay-crab-21.backing.webp'),
         require('./quay-crab/quay-crab-22.backing.webp'),
         require('./quay-crab/quay-crab-23.backing.webp'),
+    ],
+    'rimed-climber': [
+        require('./rimed-climber/rimed-climber.backing.webp'),
+    ],
+    'root-wife': [
+        require('./root-wife/root-wife.backing.webp'),
     ],
     'saint-beneath': [
         require('./saint-beneath/saint-beneath-00.backing.webp'),
@@ -458,6 +482,9 @@ export const ENEMY_BACKINGS: Readonly<Record<string, readonly ImageSourcePropTyp
         require('./smokehouse-gutter/smokehouse-gutter-21.backing.webp'),
         require('./smokehouse-gutter/smokehouse-gutter-22.backing.webp'),
         require('./smokehouse-gutter/smokehouse-gutter-23.backing.webp'),
+    ],
+    'tallyman': [
+        require('./tallyman/tallyman.backing.webp'),
     ],
     'tide-gate': [
         require('./tide-gate/tide-gate-00.backing.webp'),
