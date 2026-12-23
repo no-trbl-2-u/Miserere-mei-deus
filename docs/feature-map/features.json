@@ -1704,6 +1704,12 @@
       "kind": "coupling",
       "from": "area:Combat",
       "to": "area:Cards",
+      "file": "axiomancer-mechanics/src/Combat/combat.iron-report.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Combat",
+      "to": "area:Cards",
       "file": "axiomancer-mechanics/src/Combat/combat.measured-truth.ts"
     },
     {
@@ -1783,6 +1789,12 @@
       "from": "area:Combat",
       "to": "area:Character",
       "file": "axiomancer-mechanics/src/Combat/combat.equipment-effects.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Combat",
+      "to": "area:Character",
+      "file": "axiomancer-mechanics/src/Combat/combat.iron-report.ts"
     },
     {
       "kind": "coupling",
@@ -1980,6 +1992,12 @@
       "kind": "coupling",
       "from": "area:Combat",
       "to": "area:Enemy",
+      "file": "axiomancer-mechanics/src/Combat/combat.iron-report.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Combat",
+      "to": "area:Enemy",
       "file": "axiomancer-mechanics/src/Combat/combat.measured-truth.ts"
     },
     {
@@ -2046,6 +2064,12 @@
       "kind": "coupling",
       "from": "area:Combat",
       "to": "area:Game",
+      "file": "axiomancer-mechanics/src/Combat/combat.iron-report.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Combat",
+      "to": "area:Game",
       "file": "axiomancer-mechanics/src/Combat/combat.measured-truth.ts"
     },
     {
@@ -2094,6 +2118,12 @@
       "kind": "coupling",
       "from": "area:Combat",
       "to": "area:Items",
+      "file": "axiomancer-mechanics/src/Combat/combat.iron-report.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Combat",
+      "to": "area:Items",
       "file": "axiomancer-mechanics/src/Combat/combat.measured-truth.ts"
     },
     {
@@ -2137,6 +2167,12 @@
       "from": "area:Combat",
       "to": "area:Log",
       "file": "axiomancer-mechanics/src/Combat/combat.mercy-check.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Combat",
+      "to": "area:World",
+      "file": "axiomancer-mechanics/src/Combat/combat.iron-report.ts"
     },
     {
       "kind": "coupling",

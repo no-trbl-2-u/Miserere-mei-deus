@@ -204,6 +204,12 @@ differently:
   its own commit stamp, seed and run count. A measurement for T's tuning
   session, not a gate. Re-record it with `npm run chapter1-enemies -w
   axiomancer-mechanics -- --commit=<sha> --write=../docs/reports/chapter1-enemies.md`.
+- **The smiths' iron** (each of the six rule pieces against the grey pair on
+  the five lane test decks, over the Act 1 ledger, marked inside or over its
+  limits) is in **`docs/reports/measured/smiths-iron.md`** (spec 327), with
+  its own commit stamp, seed and run count. A measurement, not a gate, and
+  not re-run on merges; by hand: `npm run iron-report -w
+  axiomancer-mechanics`.
 - **The loop's own gates** (how often CI, `verify`, the antagonist, the
   merge gate and the builder's `[x]` let an escape through) are measured
   in **`docs/reports/eval/latest.md`** (phase EV1): the escape ledger,

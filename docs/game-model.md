@@ -199,8 +199,7 @@ the Expo app (`axiomancer-mobile`) presents it.
   wears with the Bracing Coat) is `SPECIAL_CONVICTION_DEFAULT` = 2 Conviction.
   The ten weapons and armor (a grey pair and a pair per lane, one fight effect
   and one dice effect each, no stats) are in
-  `axiomancer-mechanics/docs/equipment.md`, with six rule pieces the library
-  holds and no source offers yet.
+  `axiomancer-mechanics/docs/equipment.md`, with six rule pieces (below).
 - **Where the lane pieces come from** (`EQUIPMENT_DROP_TUNING`, `Items/equipment-drop.ts`,
   the one table of rates and shop numbers): a won elite fight drops one the
   player does not carry, and that a quest does not pay in that same fight, at 25%,
@@ -228,6 +227,41 @@ the Expo app (`axiomancer-mobile`) presents it.
   A player long-presses a die or taps the chip, pile, ledger or `IN PLAY`
   label to read its entry. A card's amount the face does not print reads
   `varies`, never a bare X (the X die is a different thing).
+
+## The rule pieces
+
+Six pieces bend one rule of the turn each (`EquipmentRule`; the rules are in
+`Combat/iron/`). They are in no lane (`EQUIPMENT_LANE`), so they never drop
+and count toward no lane. The four weapons carry the grey special (2
+Conviction); the two armors change no die. A turn's once-a-turn flags clear
+when the dice are rolled, and every rule that acts logs `iron-fired`. The
+hand, scrap, Reserve and Surge numbers elsewhere on this page are the plain
+rules.
+
+- **Boat-Breaker's Hook** (`scrap-recall`): the first scrap of a turn made
+  with a card in the discard puts the top of the discard in your hand. That
+  scrap pays no Conviction and uses no paying scrap; it still counts as a
+  scrap.
+- **Collier's Rake** (`bank-two`): at turn end every unspent die is banked,
+  special faces first, until the Reserve holds `RESERVE_MAX` = 2. No Reserve
+  die gains a pip.
+- **Climber's Irons** (`any-order-surge`): any three colours in any order
+  surge. A colour already in the chain breaks it and builds nothing, and takes
+  `BREAK_COST` = 1 Conviction if you have any. That loss is not spending.
+- **Cradle Hammer** (`second-die`): your hand fills to 4
+  (`SECOND_DIE_FEWER` = 1). Once a turn an Attack's PAID line with a DEAL
+  takes a second die under the Color Law, and the card's DEAL lands again, at
+  most `HAMMER_SECOND_DEAL_CAP` = 16 scaled by body, before WARD. The rest of
+  the line happens once; only the first die fires its special and moves the
+  chain.
+- **Wreck-Salvor's Harness** (`big-hand`): your hand fills to 6
+  (`BIG_HAND_EXTRA` = 1; 5 with the Hammer). At turn end, before the bank,
+  you lose `LEVY_PER_CARD` = 1 VITAE for each card held, never below
+  `LEVY_FLOOR` = 1. It is VITAE lost, not damage taken or a SACRIFICE.
+- **The Dark-Rule Habit** (`free-twice`): the first FREE line of an Attack or
+  Skill each turn lands twice, its costs paid once. A rolled gold die showing a
+  mana face is dead: it powers nothing, is not banked and cannot be
+  OVERHEATed. The surge die and the coveted die are not rolled.
 
 ## A fight
 
