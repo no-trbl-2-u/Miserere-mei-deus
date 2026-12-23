@@ -99,6 +99,13 @@
 
 ## Pending
 
+### [ ] [tests] `CombatBoard.iron-rules.test.tsx:176`: The new Surge popup and broken-chain cases pass on the merge base (could-not-fail); they pin 327.7… (PR #2179 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2179 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2179#issuecomment-7986832047). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.iron-rules.test.tsx:176`: [tests] The new Surge popup and broken-chain cases pass on the merge base (could-not-fail); they pin 327.7 behaviour this PR does not change.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `iron-report.engine.test.ts:62`: The sim's `biggestPlay` has no assertion against a real run; `bigPlayRuns` is never asserted, and… (PR #2178 review, 2026-12-23)
 - category: tests
 - impact: 5
