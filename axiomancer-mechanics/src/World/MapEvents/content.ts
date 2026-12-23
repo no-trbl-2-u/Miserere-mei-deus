@@ -1012,6 +1012,7 @@ const BC_DOOR_LEVEL = 27;
 /** Arrival up the Charcoal Wood's stair, on the crag road. */
 const bcArrival: CutscenePayload = {
     kind: 'cutscene',
+    scene: 'beacon-crags-arrival',
     lines: [
         'The stair comes out of the cliff at last onto a road cut along the face of the crag, and the wind is waiting there. Below and behind you the wood smokes in its rings, and past it the coast lies grey at the rim of the world. You did not count the steps. I did.',
         'Above you on the summit the beacon burns. It is the one point of fire you saw from the far bank of the river, on a mountain you had taken for cloud, and it is close now. It burns in an iron house, and the house is built with its back to the valley.',
@@ -1173,6 +1174,7 @@ const LD_DOOR_LEVEL = 31;
 /** Arrival down the Beacon Crags' stair, through the cavern roof. */
 const ldArrival: CutscenePayload = {
     kind: 'cutscene',
+    scene: 'lantern-deep-arrival',
     lines: [
         'The stair from under the ice comes out through the roof of a cavern and goes down the rock face with no rail. Far below a light hangs on a chain in the dark, low and yellow, and under it lies something so large you take it for country.',
         'Nine hundred and twelve steps to the floor. I counted them once, going down, and I have not climbed them since. I am near now. The pieces in your coat shift against each other as you descend, as dogs will turn toward a house they know.',
@@ -1246,6 +1248,7 @@ const ldVaultDoor: MapEventPool = {
         kind: 'cutscene', weight: 1,
         payload: {
             kind: 'cutscene',
+            scene: 'vault-door',
             lines: [
                 'A door is set in the rock, older than the city, and it has no keyhole and no handle and no seam you can find with your nails. The key the Breakwater was paid for its lamp would fit nothing here.',
                 'No air comes under it and no sound. Whatever is behind it is not for this road, and not for this year. I will tell you when.',
@@ -1265,6 +1268,7 @@ const ldDeepStair: MapEventPool = {
         kind: 'cutscene', weight: 1,
         payload: {
             kind: 'cutscene',
+            scene: 'deep-stair',
             lines: [
                 'Past the ruined city the floor of the Deep breaks off, and a stair goes down into the dark, so steep it is more ladder than stair. At its head an old man sits on the top step with a lamplighter\'s pole across his knees. He is very thin. He has a shadow, and he has been waiting a long time.',
                 'That man is me, and the pole is mine. I have told you this road from the windmill down, and told it true, and I have left out one thing. I was the last lamplighter. We kept the Lamp\'s chain and its glass, and the others called me the Keeper, for I kept the count. I was paid to let the Lamp down, and I took the coin, and I turned the winch.',

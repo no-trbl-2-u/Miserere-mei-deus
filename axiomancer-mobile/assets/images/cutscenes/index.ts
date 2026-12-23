@@ -21,6 +21,9 @@ export interface CutsceneScene {
 const BREAKWATER = 'THE BREAKWATER';
 const CHARCOAL_WOOD = 'THE CHARCOAL WOOD';
 
+const BEACON_CRAGS = 'THE BEACON CRAGS';
+const LANTERN_DEEP = 'THE LANTERN DEEP';
+
 export const CUTSCENE_SCENES: Readonly<Record<string, CutsceneScene>> = {
     'windmill-headland': {
         id: 'windmill-headland', chapter: BREAKWATER,
@@ -81,6 +84,22 @@ export const CUTSCENE_SCENES: Readonly<Record<string, CutsceneScene>> = {
     'walled-manor': {
         id: 'walled-manor', chapter: BREAKWATER,
         source: require('./scene-walled-manor.webp'),
+    },
+    'beacon-crags-arrival': {
+        id: 'beacon-crags-arrival', chapter: BEACON_CRAGS,
+        source: require('./scene-beacon-crags-arrival.webp'),
+    },
+    'lantern-deep-arrival': {
+        id: 'lantern-deep-arrival', chapter: LANTERN_DEEP,
+        source: require('./scene-lantern-deep-arrival.webp'),
+    },
+    'vault-door': {
+        id: 'vault-door', chapter: LANTERN_DEEP,
+        source: require('./scene-vault-door.webp'),
+    },
+    'deep-stair': {
+        id: 'deep-stair', chapter: LANTERN_DEEP,
+        source: require('./scene-deep-stair.webp'),
     },
 };
 

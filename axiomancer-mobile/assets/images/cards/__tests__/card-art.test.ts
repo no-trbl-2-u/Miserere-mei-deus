@@ -1,12 +1,21 @@
 import * as fs from 'fs';
 import * as path from 'path';
 import { STARTING_CARD_IDS, getCardLane } from '@mechanics';
-import { FALLBACK_CARD_ART, cardArtFor } from '../index';
+import { CARD_ART_POOL, FALLBACK_CARD_ART, cardArtFor } from '../index';
 
 describe('card art registry', () => {
     it('gives every starting card a painting, not the fallback', () => {
         for (const id of new Set(STARTING_CARD_IDS)) {
             expect(cardArtFor(id)).not.toBe(FALLBACK_CARD_ART);
+        }
+    });
+
+    it('gives the grey starters and hostile cards five unique non-pool paintings', () => {
+        const art = ['grey-strike', 'grey-ward', 'grey-word', 'barnacle', 'pledge'].map(cardArtFor);
+        expect(new Set(art).size).toBe(5);
+        for (const a of art) {
+            expect(a).not.toBe(FALLBACK_CARD_ART);
+            expect(CARD_ART_POOL).not.toContain(a);
         }
     });
 

@@ -1398,6 +1398,7 @@ const THE_YOUNGEST_NAME_LAST: EnemyMove = {
 /** The arch bridge (`bc-11`): roped to you, the harder you hit it, the harder it falls. */
 export const RimedClimber = createEnemy({
     id: 'enemy-rimed-climber',
+    portraitAsset: 'rimed-climber',
     name: 'The Rimed Climber',
     description:
         'He took the old road down the gorge the winter the keystone went, roped to the man behind him, ' +
@@ -1451,6 +1452,7 @@ export const RimedClimber = createEnemy({
 /** The ruined chapel's elite (`bc-8`), drawn per run against the Green Jelly: he reads the names in the dark. */
 export const LightlessBrother = createEnemy({
     id: 'enemy-lightless-brother',
+    portraitAsset: 'lightless-brother',
     name: 'The Lightless Brother',
     description:
         'A brother of the house that will not buy a light, come down to the ruined chapel to keep vigil. ' +
@@ -1530,6 +1532,7 @@ const BEACON_LOOP: readonly EnemyMove[] = [LIGHT_THE_BEACON, WATCH_THE_STAIR, HA
 /** The Stone Gate (`bc-15`), the Beacon Crags' door: he lights the beacon for every fire you pay. */
 export const Beaconward = createEnemy({
     id: 'enemy-beaconward',
+    portraitAsset: 'beaconward',
     name: 'The Beaconward',
     description: 'He lights the beacon for every fire that comes up the stair, for a master he has never seen.',
     level: 20,
@@ -2410,6 +2413,7 @@ const NUMBER_IT: EnemyMove = {
 /** The Lantern Deep's mushroom forest (`ld-11`): the Creditor's tallyman, who lends. */
 export const Tallyman = createEnemy({
     id: 'enemy-tallyman',
+    portraitAsset: 'tallyman',
     name: 'The Tallyman',
     description:
         'The Creditor sends him among the mushrooms, the one thing in the Deep that owes nothing, and he finds a debt in them all the same. He presses a Pledge into your hand and chalks the sum on your coat before you have said yes.',
@@ -2455,6 +2459,7 @@ export const Tallyman = createEnemy({
 /** The Lantern Deep's central aqueduct (`ld-8`): drawn per run against the Green Jelly. The forge's iron, hot. */
 export const Lampwright = createEnemy({
     id: 'enemy-lampwright',
+    portraitAsset: 'lampwright',
     name: 'The Lampwright',
     description:
         'He casts the cradles the Creditor\'s lamps hang in and stamps each with its debt while the iron is red. He has come up out of the forge with the iron still hot. Lay a hand on it and it keeps the skin.',
@@ -2546,6 +2551,7 @@ const EVERY_LAMPS_DEBT: EnemyMove = {
 /** The Ruined City (`ld-16`), the Lantern Deep's door and the Act Boss: he lends, and he calls it in. */
 export const Creditor = createEnemy({
     id: 'enemy-creditor',
+    portraitAsset: 'creditor',
     name: 'The Creditor',
     description: 'He holds the debt of every lamp in the land, and he will lend you more.',
     level: 8,
@@ -2664,6 +2670,7 @@ const FELLED_FOR_FIRE: EnemyMove = {
 /** The rock chapel and the east cave (`cw-16`, `cw-19`): he sells the night by the hour. */
 export const NightSeller = createEnemy({
     id: 'enemy-night-seller',
+    portraitAsset: 'night-seller',
     name: 'The Night-Seller',
     description:
         'He walks the clamps after dark with a shovel of coals and a slate, and sells the night to ' +
@@ -2720,6 +2727,7 @@ export const NightSeller = createEnemy({
 /** The root graveyard's elite (`cw-12`), drawn per run against the Green Jelly: what she buries comes back. */
 export const RootWife = createEnemy({
     id: 'enemy-root-wife',
+    portraitAsset: 'root-wife',
     name: 'The Root-Wife',
     description:
         'She kneels among the graves with her hands in the soil to the wrist, and roots grow out ' +
@@ -2813,6 +2821,7 @@ const ONLY_THE_LOOKING: EnemyMove = {
 /** The Charcoal Wood's lord, at the Wayside Cross (`cw-17`): he banks the kiln, then looks. */
 export const Collier = createEnemy({
     id: 'enemy-collier',
+    portraitAsset: 'collier',
     name: 'The Collier',
     description:
         'He banked the oldest kiln over his piece so as not to see what it showed him, and ' +

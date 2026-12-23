@@ -33,4 +33,10 @@ export const ITEM_SPRITE_FILES = {
     'minor-healing-potion': require('./minor-healing-potion.png'),
     'healing-potion': require('./healing-potion.png'),
     'greater-healing-potion': require('./greater-healing-potion.png'),
+    'weapon-boat-breakers-hook': require('./weapon-boat-breakers-hook.png'),
+    'armor-wreck-salvors-harness': require('./armor-wreck-salvors-harness.png'),
+    'weapon-colliers-rake': require('./weapon-colliers-rake.png'),
+    'weapon-climbers-irons': require('./weapon-climbers-irons.png'),
+    'armor-dark-rule-habit': require('./armor-dark-rule-habit.png'),
+    'weapon-cradle-hammer': require('./weapon-cradle-hammer.png'),
 } as const;

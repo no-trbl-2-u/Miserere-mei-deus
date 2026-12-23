@@ -12,8 +12,8 @@
  * There is no "one asset per enemy" law. An enemy may carry a single
  * painting, or a painting plus an animated FRAME SET — see `./frames.ts`. The
  * float-eye carries both: its painting below, and the 24 cells under
- * `anim/float-eye/` that phase AN1e installed. Every registered painting now
- * has a frame set. The bindings below hold either way: a frame set is additional art for an enemy,
+ * `anim/float-eye/` that phase AN1e installed. The first 23 registered paintings
+ * have frame sets; later still portraits are explicitly exempted. The bindings below hold either way: a frame set is additional art for an enemy,
  * never a replacement for its key, and an enemy with no set (one exempted in
  * `FRAME_SET_EXEMPTIONS`, say after a portrait swap retires its set) renders
  * through `getEncounterEnemyArt` exactly as it always did.
@@ -71,6 +71,15 @@ export const ENEMY_ART_BY_KEY: Readonly<Record<string, number>> = {
     'saint-beneath': require('./saint-beneath.webp'),
     'saltwick-swarm': require('./saltwick-swarm.webp'),
     'wreckmaster': require('./wreckmaster.webp'),
+    'night-seller': require('./night-seller.webp'),
+    'root-wife': require('./root-wife.webp'),
+    'collier': require('./collier.webp'),
+    'rimed-climber': require('./rimed-climber.webp'),
+    'lightless-brother': require('./lightless-brother.webp'),
+    'beaconward': require('./beaconward.webp'),
+    'tallyman': require('./tallyman.webp'),
+    'lampwright': require('./lampwright.webp'),
+    'creditor': require('./creditor.webp'),
 };
 
 /**

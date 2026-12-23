@@ -46,8 +46,7 @@ describe('installing a frame set took nothing away from the static registry', ()
         expect(getEnemyFrameSet(key)).toBe(installed ? ENEMY_FRAME_SETS[key] : null);
     });
 
-    // Phase AN3b framed the last enemy on the roster, so the static side of
-    // the enumeration above is now empty. The static path itself is not gone:
+    // Phase AN3b framed the last enemy on the roster, and new still portraits are now explicitly exempted. The static path itself is not gone:
     // a key with no set renders its single painting, and the float-eye's
     // encounter suite still drives the pane for keys with none. This pins the
     // count, so the next enemy added static, or framed, is a decision this
@@ -62,9 +61,8 @@ describe('installing a frame set took nothing away from the static registry', ()
         // Chapter 1's stand-in portraits animated one AN5 phase at a time; the
         // Gallows Crow went first (AN5a), five normals followed (AN5b), then
         // the Wreck-Picker and the Tithe-Collector (AN5c), the four elites
-        // (AN5d), and the Smokehouse Gutter and the Tide-Gate last (AN5e). No
-        // enemy is static now; `every-portrait-has-a-set.test.ts` keeps it so.
-        expect(keys.filter((k) => !hasEnemyFrames(k)).sort()).toEqual([]);
+        // (AN5d), and the Smokehouse Gutter and the Tide-Gate last (AN5e). The new Act 1 stills await sheets.
+        expect(keys.filter((k) => !hasEnemyFrames(k)).sort()).toEqual(["beaconward","collier","creditor","lampwright","lightless-brother","night-seller","rimed-climber","root-wife","tallyman"]);
     });
 
     it('an unknown key still falls back to the hash pick, as it always did', () => {
@@ -322,3 +320,4 @@ describe('every installed frame set validates', () => {
         expect(validateFrameSet(key, ENEMY_FRAME_SETS[key])).toEqual([]);
     });
 });
+

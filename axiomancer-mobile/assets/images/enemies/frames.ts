@@ -900,7 +900,17 @@ export const ENEMY_FRAME_SETS: Readonly<Record<string, EnemyFrameSet>> = {
  * has to be written down here, not a set somebody forgot to install. An entry
  * is how a portrait swap (A7 retires the old set) waits for its new sheet.
  */
-export const FRAME_SET_EXEMPTIONS: Readonly<Record<string, string>> = {};
+export const FRAME_SET_EXEMPTIONS: Readonly<Record<string, string>> = {
+    'night-seller': 'still portrait; awaiting its sheet',
+    'root-wife': 'still portrait; awaiting its sheet',
+    'collier': 'still portrait; awaiting its sheet',
+    'rimed-climber': 'still portrait; awaiting its sheet',
+    'lightless-brother': 'still portrait; awaiting its sheet',
+    'beaconward': 'still portrait; awaiting its sheet',
+    'tallyman': 'still portrait; awaiting its sheet',
+    'lampwright': 'still portrait; awaiting its sheet',
+    'creditor': 'still portrait; awaiting its sheet',
+};
 
 /**
  * AN5e: every portrait has a set. Given the static registry's keys, names each

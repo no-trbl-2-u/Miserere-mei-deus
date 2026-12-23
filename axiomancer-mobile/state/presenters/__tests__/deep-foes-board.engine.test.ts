@@ -48,8 +48,8 @@ describe('the Tallyman pane', () => {
         expect(chip(repaid, 'enemy-counter-pledged')).toMatchObject({ intensity: 2, caption: '2 Pledges played this fight' });
     });
 
-    it('has no portrait of its own: the frame engine falls back, never another foe\'s face', () => {
-        expect(tally.portraitAsset).toBeUndefined();
+    it('has its own portrait key', () => {
+        expect(tally.portraitAsset).toBe('tallyman');
         expect(buildCombatViewModel(fightWith(tally)).enemy.name).toBe('The Tallyman');
     });
 });
@@ -73,8 +73,8 @@ describe('the Lampwright pane', () => {
         expect(chip(hot, 'enemy-counter-pledged')).toBeUndefined();
     });
 
-    it('has no portrait of its own', () => {
-        expect(lamp.portraitAsset).toBeUndefined();
+    it('has its own portrait key', () => {
+        expect(lamp.portraitAsset).toBe('lampwright');
     });
 });
 
@@ -105,8 +105,8 @@ describe('the Creditor pane, at the Ruined City (ld-16)', () => {
         expect(chip(repaid, 'enemy-counter-debt')!.intensity).toBe(0);
     });
 
-    it('has no portrait of his own: the frame engine falls back, never another foe\'s face', () => {
-        expect((ENEMY_REGISTRY.creditor as Enemy).portraitAsset).toBeUndefined();
+    it('has his own portrait key', () => {
+        expect((ENEMY_REGISTRY.creditor as Enemy).portraitAsset).toBe('creditor');
         expect(buildCombatViewModel(door()).enemy.name).toBe('The Creditor');
     });
 });

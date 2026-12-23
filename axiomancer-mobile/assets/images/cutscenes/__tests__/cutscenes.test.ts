@@ -1,13 +1,14 @@
 /**
- * The cutscenes asset module bundles its narrator and fifteen scene pictures with
+ * The cutscenes asset module bundles its narrator and nineteen scene pictures with
  * provenance. Hermetic: reads only the registry, the bundled files and the
  * provenance record.
  */
 import fs from 'fs';
 import path from 'path';
+import { cutsceneScene, CUTSCENE_FALLBACK } from '../index';
 
 const DIR = path.resolve(__dirname, '..');
-const SCENES = ['windmill-headland', 'clifftop-chapel', 'old-watchtower', 'high-pass', 'charcoal-wood-arrival', 'gallows-crossroads', 'harbour-quay', 'wreck-reef', 'sea-cave', 'harbour-town', 'lighthouse', 'keep-gate', 'sea-keep', 'river-bridge', 'walled-manor'];
+const SCENES = ['windmill-headland', 'clifftop-chapel', 'old-watchtower', 'high-pass', 'charcoal-wood-arrival', 'gallows-crossroads', 'harbour-quay', 'wreck-reef', 'sea-cave', 'harbour-town', 'lighthouse', 'keep-gate', 'sea-keep', 'river-bridge', 'walled-manor', 'beacon-crags-arrival', 'lantern-deep-arrival', 'vault-door', 'deep-stair'];
 
 const covered = (): string => {
     const record = JSON.parse(fs.readFileSync(path.join(DIR, 'provenance.json'), 'utf-8'));
@@ -28,8 +29,15 @@ describe('cutscenes asset module', () => {
         expect(src).toContain(`require('./scene-${id}.webp')`);
     });
 
+    it('resolves the four new scenes to distinct assets, not the fallback', () => {
+        const images = ["beacon-crags-arrival","lantern-deep-arrival","vault-door","deep-stair"].map(cutsceneScene);
+        expect(new Set(images.map(i => i.source)).size).toBe(4);
+        for (const img of images) expect(img.source).not.toBe(CUTSCENE_FALLBACK.source);
+    });
+
     it('never points into Potential Assets', () => {
         const src = fs.readFileSync(path.join(DIR, 'index.ts'), 'utf-8');
         for (const m of src.matchAll(/require\('([^']*)'\)/g)) expect(m[1]).not.toContain('Potential Assets');
     });
 });
+

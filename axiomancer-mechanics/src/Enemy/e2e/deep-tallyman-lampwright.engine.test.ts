@@ -99,7 +99,7 @@ describe('A7 — the Tallyman plays his table', () => {
         ]);
         expect(Tallyman.phases![1]!.danger).toMatchObject({ name: 'Call It In', kind: 'danger' });
         expect(Tallyman.phases![1]!.moves.map(m => m.name)).toEqual(['Chalk', 'Advance', 'Close the Book']);
-        expect(Tallyman.portraitAsset).toBeUndefined();
+        expect(Tallyman.portraitAsset).toBe('tallyman');
     });
 
     it('Chalk: 5, +2 for each Pledge in your hand', () => {
@@ -150,7 +150,7 @@ describe('A7 — the Lampwright plays his table', () => {
         }
         expect(Lampwright.phases![1]!.danger).toMatchObject({ name: 'Pour the Cradle', kind: 'danger' });
         expect(Lampwright.phases![2]!.danger).toMatchObject({ name: 'Number It', kind: 'danger' });
-        expect(Lampwright.portraitAsset).toBeUndefined();
+        expect(Lampwright.portraitAsset).toBe('lampwright');
     });
 
     it('Hammer: 8', () => {

@@ -1,5 +1,5 @@
 /**
- * Every item draws its picture. `ITEM_SPRITES` holds the 25 ids of
+ * Every item draws its picture. `ITEM_SPRITES` holds the 31 ids of
  * the item icon table (the ten weapon and armor ids included, ahead of their content), each
  * with a label, and a relic or consumable in the libraries without a sprite
  * fails here. Once weapons and armors exist, the weapon and armor libraries join the check
@@ -21,6 +21,12 @@ const SPEC_IDS = [
     'relic-thornback-signet', 'relic-mirror-brooch', 'relic-carapace-belt',
     'relic-brimming-locket', 'relic-penitents-brooch',
     'minor-healing-potion', 'healing-potion', 'greater-healing-potion',
+    'weapon-boat-breakers-hook',
+    'armor-wreck-salvors-harness',
+    'weapon-colliers-rake',
+    'weapon-climbers-irons',
+    'armor-dark-rule-habit',
+    'weapon-cradle-hammer',
 ];
 
 /** Weapon and armor libraries, once they are exported. */
@@ -36,15 +42,12 @@ const LIBRARIES: readonly (readonly { id: string }[])[] = [
 ];
 
 /** Pieces that draw the category glyph until their picture is made. */
-const AWAITING_ART = [
-    'weapon-boat-breakers-hook', 'weapon-colliers-rake', 'weapon-climbers-irons', 'weapon-cradle-hammer',
-    'armor-wreck-salvors-harness', 'armor-dark-rule-habit',
-];
+const AWAITING_ART: string[] = [];
 
 describe('ITEM_SPRITES', () => {
-    it('holds the 25 ids of "The icons"', () => {
+    it('holds the 31 ids of "The icons"', () => {
         expect(Object.keys(ITEM_SPRITES).sort()).toEqual([...SPEC_IDS].sort());
-        expect(SPEC_IDS).toHaveLength(25);
+        expect(SPEC_IDS).toHaveLength(31);
     });
 
     it('every sprite is a bundled module and has a label', () => {
