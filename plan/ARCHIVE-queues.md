@@ -5594,3 +5594,182 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - Call: pinned CANDIDATES 2100 as well as AUDIT in the existing defaults test | took: add one assert | why: A1 asks the test to pin the three numbers.
 
 <!-- plan-prune end -->
+
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-08 line=1240 -->
+### [x] [finding] `status-depth.engine.test.ts:81`: The three new cases pass on the merge base (`parent-tests` reports could-not-fail), because the PR… (PR #1900 review, 2026-12-08)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1900 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1900#issuecomment-7514297931). `axiomancer-mechanics/src/Effects/e2e/status-depth.engine.test.ts:81`: The three new cases pass on the merge base (`parent-tests` reports could-not-fail), because the PR changes no source. They are regression pins on `evaluateInteractions`, which is already correct, so they can only fail on a future break. The PR body does not say this.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- resolved: 2026-12-08, not a defect: the cases are regression pins on `evaluateInteractions` (test-only by design, 2cf7cf8bb); they pass on `main` (7 of 7) and exist to fail on a future break
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-08 line=1248 -->
+### [x] [tests] `card-round.test.mjs:131`: Both new cases pass at the merge base (`could-not-fail`), as expected for a test-only PR over… (PR #1897 review, 2026-12-08)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1897 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1897#issuecomment-7506073984). `scripts/skill-tune/card-round.test.mjs:131`: [tests] Both new cases pass at the merge base (`could-not-fail`), as expected for a test-only PR over existing `main()`. The no-file assertion is weak if today's tuning file already exists.
+- next: shipped on `loop/iterate-card-round-nofile`: the dry-run test snapshots the tuning dir (mtime, size) and any existing file's content, so a rewrite fails it; the other half (could-not-fail over existing `main()`) is the intended pin, no change
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-07 line=1276 -->
+### [x] [process] `TooltipProvider.tsx:249`: The scrim is last in the JSX but has `zIndex: -1`; React Native reorders z-indexed siblings on iOS… (PR #1879 review, 2026-12-07)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1879 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1879#issuecomment-7470737574). `axiomancer-mobile/components/tooltip/TooltipProvider.tsx:249`: [control] The scrim is last in the JSX but has `zIndex: -1`; React Native reorders z-indexed siblings on iOS and Android, so a screen reader may still reach Dismiss first. The new test checks only JSX order and `zIndex < 0`. Plausible, not run on a device.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- resolved: 2026-12-07, not reproduced on `main` (fixed by 19ecedb6f and 025881382: the scrim sits first in the JSX, the gloss label joins each section title, `fellingDamageOf` reads `riposte-fired`)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-07 line=1284 -->
+### [x] [process] `retro-report.mjs:57`: The report reads each pending close from the commit that first added it, so a `retro:` line added… (PR #1870 review, 2026-12-07)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1870 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1870#issuecomment-7468359752). `scripts/plan/retro-report.mjs:57`: [control] The report reads each pending close from the commit that first added it, so a `retro:` line added in a later commit on the branch is never seen and the close still counts as having none; the count may never reach 0.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-07 line=1291 -->
+### [x] [tests] `retro-local.test.mjs:139`: No test shows plan-check fails a late close with no `retro:`; `runCheck` is only run on the clean… (PR #1870 review, 2026-12-07) (shipped: runCheck on a scratch repo with a late close, tested)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1870 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1870#issuecomment-7468359752). `scripts/plan/retro-local.test.mjs:139`: [tests] No test shows plan-check fails a late close with no `retro:`; `runCheck` is only run on the clean tree, so removing the `view.problems` wiring would still pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-07 line=1298 -->
+### [x] [finding] `combat.attribution.ts:166`: `fellingDamageOf` skips `riposte-fired`, which can fell the foe; the walk then returns an older hit… (PR #1874 review, 2026-12-07)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1874 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1874#issuecomment-7469535015). `axiomancer-mechanics/src/Combat/combat.attribution.ts:166`: [a5:logic][a5:seams][control] `fellingDamageOf` skips `riposte-fired`, which can fell the foe; the walk then returns an older hit or null and `victoryLineFor` plays the wrong tier (ironic on null).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- resolved: 2026-12-07, not reproduced on `main` (fixed by 19ecedb6f and 025881382: the scrim sits first in the JSX, the gloss label joins each section title, `fellingDamageOf` reads `riposte-fired`)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-07 line=1306 -->
+### [x] [tests] `playtest-guides.test.mjs:371`: The changed test is `could-not-fail`: it only builds an orphan fixture and passes at the merge base. (PR #1874 review, 2026-12-07) (shipped 19ecedb6f, #1879: a test that fails on the old guides)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1874 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1874#issuecomment-7469535015). `scripts/playtest-guides.test.mjs:371`: [tests] The changed test is `could-not-fail`: it only builds an orphan fixture and passes at the merge base.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-07 line=1313 -->
+### [x] [tests] `CombatRewardsOverlay.test.tsx:243`: The "two plate buttons" test passes on the merge base (could-not-fail): the plate labels already… (PR #1871 review, 2026-12-07) (obsolete: a regression pin for behaviour main already had; the finding is about the PR's evidence, nothing in the tree to fix)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1871 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1871#issuecomment-7468623744). `axiomancer-mobile/components/combat/encounter/__tests__/CombatRewardsOverlay.test.tsx:243`: [tests] The "two plate buttons" test passes on the merge base (could-not-fail): the plate labels already existed and only the test changed. It is the only test the "Plate buttons" acceptance line names. It is a regression guard, not a test of this change.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-07 line=1320 -->
+### [x] [finding] `TooltipProvider.tsx:242`: Backdrop keeps `accessible={false}` while gaining a button role and `Dismiss` label, so it is not a… (PR #1868 review, 2026-12-07)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1868 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1868#issuecomment-7467949462). `axiomancer-mobile/components/tooltip/TooltipProvider.tsx:242`: [a1:logic] Backdrop keeps `accessible={false}` while gaining a button role and `Dismiss` label, so it is not a focus stop and the label is never read; the test only reads props.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- resolved: 2026-12-07, not reproduced on `main` (fixed by 19ecedb6f and 025881382: the scrim sits first in the JSX, the gloss label joins each section title, `fellingDamageOf` reads `riposte-fired`)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-07 line=1328 -->
+### [x] [finding] `CombatEncounterPanel.tsx:1187`: Gloss scrim label joins `def`/`more` but drops `s.title`, which the plaque prints for every section… (PR #1868 review, 2026-12-07)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1868 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1868#issuecomment-7467949462). `axiomancer-mobile/components/combat/encounter/CombatEncounterPanel.tsx:1187`: [a4:logic][a4:seams] Gloss scrim label joins `def`/`more` but drops `s.title`, which the plaque prints for every section after the first; the second and later terms are read unnamed.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- resolved: 2026-12-07, not reproduced on `main` (fixed by 19ecedb6f and 025881382: the scrim sits first in the JSX, the gloss label joins each section title, `fellingDamageOf` reads `riposte-fired`)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-07 line=1336 -->
+### [x] [tests] `CombatRewardsOverlay.test.tsx:233`: "the two plate buttons are buttons that carry a name" passes at the merge base (could-not-fail); PR… (PR #1868 review, 2026-12-07) (obsolete: a regression pin for behaviour main already had; the finding is about the PR's evidence, nothing in the tree to fix)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1868 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1868#issuecomment-7467949462). `axiomancer-mobile/components/combat/encounter/__tests__/CombatRewardsOverlay.test.tsx:233`: [tests] "the two plate buttons are buttons that carry a name" passes at the merge base (could-not-fail); PR body A2 names this file.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-08 line=1343 -->
+### [x] [process] `state-fixture.builder.ts:107`: `sceneSeen` is true only when `getNodeScene` exists, so a fixture placed on a scene-less fight node… (PR #1837 review, 2026-12-06)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1837 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1837#issuecomment-7459909232). `axiomancer-mechanics/src/Game/fixtures/state-fixture.builder.ts:107`: [control] `sceneSeen` is true only when `getNodeScene` exists, so a fixture placed on a scene-less fight node is not marked seen. Once an arrival line is approved, `resolveMapEvent` plays the arrival card before the staged fight. Latent today: every line is a `[content]` placeholder.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- resolved: 2026-12-08, not reproduced on `main`: b5d370aca marks the named node's before-slot seen whether or not it has a scene (`state-fixture.builder.ts:106`, `sceneSeen = target.node !== undefined`)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/notes.md section=- date=- line=1 -->
+- Defaults taken (no T in the loop): the guard is code, not a lint, because the trap is an environment refusal; `land` (the loop's PR open) retries `gh pr list` and `gh pr create` through `gh api` when the porcelain throws, and labels the PR with a second REST call. Other scripts that call GraphQL-backed `gh` are not retrofitted.
+
+- Defaults taken (no T in the loop): a worktree's missing node_modules cannot be cut by a test, so the guard is a preflight leg at the front of root `npm test` that fails with the real cause and the plan-only escape; built inline, as 99.25 was.
+
+- Defaults taken (no T in the loop): `telemetry/` file sections are left out inside `diffDigest` (through a new exported `withoutTelemetry`), so `prDigest` and every other caller share the rule; the `telemetry/` prefix is matched in place because `isBookkeeping` also covers `plan/`, which must keep changing the digest. Built inline by the pilot worker.
+
+- Built inline by the pilot worker (no nested builder). Defaults taken (no T in the loop):
+- Where the check lives: `settledView` in `scripts/plan/settled.mjs`, so plan-check and every other reader of the view get it. It applies a pending file's `## Edit identity/footguns.md` pairs to the list on disk, in settle's order, and calls `footgunsRefusal` (the check settle runs at write time); the cap is read from the config through it, never copied.
+- Why not `applyPlanChanges`: plan-check's `only` limits the view to `plan/`, so an edit of the list never reached the lint; the footgun pass therefore reads the list itself, outside `only`. A missing or doubled old text is skipped in this pass (the edit's own problem, reported where edits apply).
+- The `## Footguns` section needed no change: `parsePending` already refuses a line over `limits.footgunBytes`, and the view reports a pending file that does not parse. The test pins both routes.
+- No new import in a plan module (`settled.mjs` already imported `settle.mjs`), so `COPIED_SCRIPTS` in `scripts/pr-resolve.test.mjs` needs no entry.
+- The three AUDIT rows (`99.23.md:23`, `99.24.md:22`, `99.25.md:23`) are ticked in `plan/AUDIT.md`.
+
+- Built inline by the pilot worker.
+- Took: a new workflow `plan-prune.yml` (Mondays 05:37 UTC) beside the deadlines.yml pattern (GH_PAT or github.token, claude[bot] identity, pull-rebase then push to main, never force), joined to the `nexus-loop` group so it queues behind a tick.
+
+- Built inline by the pilot worker. Call 2 took its default: the fix is in the test, which skips the pr-risk history case with its reason when HEAD~1 is missing; the workflow is untouched.
+
+- Built inline by the pilot worker.
+- Default taken: `MUST_NAME_REPORT` lists all five files (CLAUDE.md, AGENTS.md, plan/bearings.md, docs/game-model.md, docs/card-spec.md), so each must name the report path whether or not it says "measured truth"; stricter than "mentions it without naming it", and green on every file today.
+- Default taken: the plain stale phrasing is one new pattern, `baselines (are|is|was|were) retired`; "No gated balance baseline (D57)." and "Never cite the retired deck-matrix baseline." still pass.
+- Default taken: `POINTER` reads folded text with the reported line the pointer starts on, and allows a `//` or `*` comment leader on the wrapped line.
+- Ticked the AUDIT row `check-instruction-chain.test.mjs:105` in `plan/AUDIT.md`.
+
+- Built inline by the pilot worker. Call: restored the fenced line to the text `git log -S` shows before 209.1 and put the measured note as prose after the closing fence, still naming `docs/reports/measured/latest.md` | took: as the brief states | why: spec A23.
+- Call: no AUDIT row names this line, so none ticked | took: none | why: nothing to tick.
+
+- Built inline by the pilot worker.
+- Default taken: T's pilot-gate answer "Test only, no rule text" changed the chunk, so `AGENTS.md` is untouched; the Design bullet, A15 and Open question 4 are corrected below.
+- Default taken: the chunk line and its sub-bullet in the spec's Chunks list still say "Rule 2 names the harness footer" and "One line under `AGENTS.md` rule 2"; settle takes them out with the close, so no `## Edit` of them.
+- Default taken: `Co-Authored-By` anchors as `^\s*Co-Authored-By:` and "Generated with" as `^[^\w\n]*Generated with\b`, so the emoji-led harness line is still caught (it is also an emoji hit).
+
+- Built inline by the pilot worker.
+- Default taken: the guard's `pre-write` and `post-write` now read `notebook_path` when `file_path` is absent, so the NotebookEdit matcher is not a no-op.
+- Default taken: the npm-script check scans the whole guard source (messages, comments, self-test fixtures), against the root and workspace `package.json` scripts.
+
+- Built inline by the pilot worker.
+- Default taken: the state file keeps its name; the content moves to `{ sessions: { <id>: ... } }`, so `.gitignore` is unchanged and an old flat file reads as empty.
+- Default taken: a session idle over 24 hours is dropped on the next write, so stale state cannot grow without bound.
+- Default taken: the AUDIT row `telemetry.mjs:471` is ticked with T's 2026-12-17 ruling that `verb-read` stays as built; no `verb-read` behaviour changed.
+
+- Built inline by the pilot worker.
+- Took the glob shape, not a list file: `node --test "scripts/**/*.test.mjs" ".claude/hooks/*.test.mjs"` (Node 22 expands quoted globs; `engines` is `>=22.0.0`), so a new test file edits no line.
+- `scripts/art-department-sealed.test.mjs` asserted the root script names that file; it now asserts the `scripts/**/*.test.mjs` glob reaches it (a one-line change outside the named files, forced by the new shape).
+- The root script went from 4165 to 381 bytes; test files run stayed 117 before and after.
+- The footgun `green-is-not-ran` still says the root script "omits" a file; its guard text is stale in wording only and was left alone (no edit of `identity/footguns.md` from a worker).
+
+- Built inline by the pilot worker.
+- Call: leave every ticked `### [x]` AUDIT row to the prune (`prunesTickedRows` exported from plan-prune.mjs, used by `compactText` with a `file` option) | took: skip by the prune's own pick rule | why: one source for what the prune owns; `## Done` rows that are not `[x]` still compact.
+- Call: tell runs apart in `parseArchive` by the blank line the prune writes before each run's entries (new `run` field) | took: no format change | why: existing archive entries keep parsing, and the two `plan/notes.md` `line=1` entries already in `plan/ARCHIVE-queues.md` split into runs 0 and 1.
+- Call: tests go in `scripts/plan-prune.test.mjs`, which is already in the root suite | took: no new test file | why: `state.mjs` had no test file and a new one needs a root `test` entry that chunk 210.2 is rewriting.
+
+- Built inline by the pilot worker.
+- Took: the two AUDIT rows ticked are `consolidate.md:59` and `plan-prune.test.mjs:157` (the two PR #1997 review rows on the Pending wording); the other two #1997 rows belong to chunk 210.4.
+- Took: the three kit lines outside the local block (step 2's opening, hard rule 4, the quick reference) are edited in place and recorded in a new Carried row of `docs/nexus-deviations.md`, not wrapped in markers.
+
+- Built inline by the pilot worker (owner pilot:c6e755bf), no nested builder.
+- Default taken: a `<ref>:<path>` pointer with a ref git cannot resolve (shallow clone, placeholder such as `pr-<n>`) is printed as a `skip:` line and exits 0; a resolvable ref with a missing path fails.
+- Default taken: one shared `fenceStep` helper lives in `scripts/check-instruction-chain.mjs` (`hasImport` uses it); the anchors lint passes indent `Infinity` to keep reading fences at any list depth, `hasImport` keeps its 0 to 3 space rule.
+- Default taken: an allowlist entry for a ref pointer is keyed `<ref>:<path>` as written, and counts as used even when the ref is skipped, so a shallow CI clone never reports it stale.
+- The new scan of `.claude/skills/**` and `.claude/agents/*.md` found no dead path: no allowlist entry was added; 81 files scanned.
+
+<!-- plan-prune end -->
