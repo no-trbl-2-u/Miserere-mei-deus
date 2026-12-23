@@ -623,6 +623,11 @@ const DiceRow = React.memo(function DiceRow({
                                 ⏳{die.pips ? ` +${die.pips}✦` : ''} BANKED
                             </Text>
                         ) : null}
+                        {die.deadened ? (
+                            <Text style={[styles.dieConv, { color: AXM.bone }]} testID={`combat-deadened-${die.id}`}>
+                                ✕ DEAD
+                            </Text>
+                        ) : null}
                         {die.floating ? (
                             <Text style={[styles.dieConv, { color: AXM.sulfur }]} testID={`combat-floating-${die.id}`}>
                                 ✦ GHOST
@@ -857,7 +862,8 @@ export const CHIP_INFO_MARK_GAP = 5;
 const MomentumChainChip = React.memo(function MomentumChainChip({ vm, onPress }: { vm: CombatMomentumV2VM; onPress?: () => void }) {
     const AXM = usePalette();
     const styles = useStyles();
-    const { color, length, chain, surgeAt, next, broke, surged, a11y } = vm;
+    const { color, length, chain, surgeAt, next, anyOf, broke, surged, a11y } = vm;
+    const advancing = next ? [next] : anyOf;
     return (
         <Pressable
             style={styles.wheelRow}
@@ -903,9 +909,14 @@ const MomentumChainChip = React.memo(function MomentumChainChip({ vm, onPress }:
                             </View>
                         );
                     })}
-                    {next ? (
-                        <Text style={[styles.chainNext, { color: STANCE_COLORS[next] ?? AXM.bone }]} allowFontScaling={false}>
-                            → {CHAIN_GLYPHS[next] ?? ''}
+                    {advancing.length > 0 ? (
+                        <Text style={[styles.chainNext, { color: AXM.bone }]} allowFontScaling={false} testID="combat-momentum-next">
+                            →
+                            {advancing.map((c) => (
+                                <Text key={c} style={{ color: STANCE_COLORS[c] ?? AXM.bone }} testID={`combat-momentum-next-${c}`}>
+                                    {' '}{CHAIN_GLYPHS[c] ?? ''}
+                                </Text>
+                            ))}
                         </Text>
                     ) : null}
                 </>
