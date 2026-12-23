@@ -55,7 +55,7 @@
 ## Open questions
 
 1. Confirmed by T (2026-12-23): shimmering gold corners, in their quiet version, and foil on any card upgraded three times.
-2. [T to confirm #2] The `+` after the name stays beside the sign. Alternative: the sign replaces it, which gives long names more room.
+2. Accepted at merge (default): The `+` after the name stays beside the sign. Alternative: the sign replaces it, which gives long names more room.
 
 ## Chunks
 
