@@ -51,7 +51,11 @@ import type {
     CombatMomentumV2VM,
 } from '@/state/presenters/combat-encounter.engine';
 import { dieCanPowerCardVM, DEAD_TRAY_COPY, selectDeadTray, STANCE_COLORS, PROGRAM_COPY } from '@/state/presenters/combat-encounter.engine';
-import { largePaidLineSize, paidLineCube, paidLineFit, paidLineGap, paidLineLead, paidLineRuns, paidLineWords, GLYPH_EM, GLYPH_GAP, PAID_LINE_LEADING, PAID_LINE_ROWS, PAID_CAPS_SPACING } from '@/state/presenters/paid-line.engine';
+import { compactFree } from './free-value';
+export { compactFree };
+import { drawnFreeFace, FreeFaceMark } from './FreeFaceMark';
+import { largePaidLineSize, paidLineCube, paidLineFit, paidLineGap, paidLineLead, paidLineRuns, paidLineWords, GLYPH_EM, GLYPH_GAP, PAID_LINE_LEADING, PAID_LINE_ROWS, PAID_CAPS_SPACING, type PaidRun } from '@/state/presenters/paid-line.engine';
+import type { PaidPill } from '@/state/presenters/free-face.engine';
 import { KeywordGlyph } from '@/components/keyword-glyphs';
 import { fitCardNameSize } from '@/components/combat/encounter/card-name-fit';
 import { useSetting, type CardTextMode } from '@/state/settings';
@@ -1726,37 +1730,6 @@ function artMirrored(cardId: string): boolean {
     return (h & 1) === 1;
 }
 
-/**
- * Compact the FREE value to what sits INSIDE the glyph — its intensity (the
- * effect owns the duration): "i1 d1" → "1", "3 rounds" → "3r", "2" → "2",
- * "×4 · 3t" → "×4", "+24% · 1t" → "24%" (a percent keeps its unit). The pill never
- * prints a leading "+"; a "-" stays ("-2" → "-2").
- *
- * Input: the face's raw FREE value (or its hero line), or null.
- * Output: a WHOLE value, never a fragment — '' when nothing whole fits.
- *
- * The ×N intensity has its own branch, and the last resort keeps a whole
- * short token or prints nothing — never a mid-word slice (the glyph still
- * carries the read; the inspect overlay carries the full truth).
- */
-export function compactFree(v: string | null): string {
-    if (!v) return '';
-    const s = v.trim();
-    const im = s.match(/i(\d+)/i);
-    if (im) return im[1]!;
-    const rm = s.match(/^(\d+)\s*rounds?$/i);
-    if (rm) return `${rm[1]}r`;
-    // The presenter's applyEffect rail: '×4 · 3t', '×1 (enemy)', '×4 · 3t +'.
-    const xm = s.match(/×\s*(\d+)/);
-    if (xm) return `×${xm[1]}`;
-    const neg = s.match(/^[-−–]\s*(\d+)(%?)/);
-    if (neg) return `-${neg[1]}${neg[2]}`;
-    const nm = s.match(/^\+?(\d+)(%?)/);
-    if (nm) return `${nm[1]}${nm[2]}`;
-    const head = s.split(/\s+/)[0];
-    return head.length <= 3 ? head : '';
-}
-
 // Darken a #rrggbb by a factor (0..1) — the stance cube's shaded faces.
 function darkenHex(hex: string, f: number): string {
     const m = /^#?([0-9a-f]{6})$/i.exec(hex);
@@ -1824,7 +1797,7 @@ export const NARROW_FACE_W = 112;
  * value in white, straddling the face's top-left corner. Rendered by
  * `CombatCardFace` as a sibling of the frame, never inside it.
  */
-function FreeCornerPill({ shape, glyph, value, ink, large, valueInk }: {
+function FreeCornerPill({ shape, glyph, value, ink, large, valueInk, line }: {
     shape: ReturnType<typeof glyphShapeFor>;
     glyph: string;
     value: string;
@@ -1832,6 +1805,8 @@ function FreeCornerPill({ shape, glyph, value, ink, large, valueInk }: {
     large: boolean;
     /** The value's ink when an upgrade changed it. */
     valueInk?: string;
+    /** The FREE line, word for word, for a screen reader. */
+    line: string;
 }) {
     const styles = useStyles();
     const size = large ? FREE_PILL_GLYPH_LARGE : FREE_PILL_GLYPH;
@@ -1839,6 +1814,9 @@ function FreeCornerPill({ shape, glyph, value, ink, large, valueInk }: {
         <View
             pointerEvents="none"
             testID="combat-card-face-free-corner"
+            accessible
+            accessibilityRole="text"
+            accessibilityLabel={`Free: ${line}`}
             style={[
                 styles.freePill,
                 large && styles.freePillLarge,
@@ -1905,6 +1883,8 @@ function GlobalPlate({ ink, large }: { ink: string; large: boolean }) {
 export interface CardFaceChanged {
     paid: readonly number[];
     free: boolean;
+    /** The changed amounts of a split tile or hexagon, by their order on it. */
+    freeAmounts?: readonly number[];
     ink: string;
 }
 
@@ -1913,7 +1893,7 @@ export interface CardFaceChanged {
  * every keyword that has one. `rows` caps it (the small face); left out, it
  * wraps as far as it needs (the large face).
  */
-function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, changed }: {
+function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, changed, pills }: {
     line: string;
     mode: CardTextMode;
     size: number;
@@ -1925,23 +1905,50 @@ function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, ch
     testID: string;
     /** Numbers to print in `ink` instead, by their order in the line (the upgrade's changed numbers). */
     changed?: CardFaceChanged | null;
+    /** The amounts to box: the ones the FREE mark's hexagon replaces. */
+    pills?: readonly PaidPill[];
 }) {
     const styles = useStyles();
     const rowH = Math.round(size * PAID_LINE_LEADING);
     // Every run of digits is its own capital run, so counting the runs that
     // hold a digit counts the line's numbers in order.
     let numberAt = -1;
-    const runProps = (caps: boolean, text: string) => {
+    // Where each run starts in the line, so a pill's span can be found in it.
+    let cursor = 0;
+    const printRun = ({ text, caps }: PaidRun, key: number) => {
+        const start = line.indexOf(text, cursor);
+        cursor = start + text.length;
         const isNumber = /\d/.test(text);
         if (isNumber) numberAt += 1;
         const lit = isNumber && changed != null && changed.paid.includes(numberAt);
-        return {
-            style: [
-                caps ? styles.paidRunCaps : styles.paidRunSerif,
-                { fontSize: size, lineHeight: rowH, color: lit ? changed.ink : ink },
-            ],
-            testID: lit ? 'combat-card-face-changed-number' : undefined,
-        };
+        const runStyle = [
+            caps ? styles.paidRunCaps : styles.paidRunSerif,
+            { fontSize: size, lineHeight: rowH, color: lit ? changed.ink : ink },
+        ];
+        const litId = lit ? 'combat-card-face-changed-number' : undefined;
+        const boxes = (pills ?? []).filter((p) => p.start < cursor && p.end > start);
+        if (boxes.length === 0) return <Text key={key} style={runStyle} testID={litId} allowFontScaling={false}>{text}</Text>;
+        const piece = (from: number, to: number, boxed: boolean) => (
+            <Text
+                key={`${key}:${from}`}
+                style={[...runStyle, boxed ? styles.paidPill : null, boxed && lit ? { color: changed.ink } : null]}
+                testID={boxed ? 'combat-card-face-paid-pill' : litId}
+                allowFontScaling={false}
+            >
+                {line.slice(from, to)}
+            </Text>
+        );
+        const parts: React.ReactNode[] = [];
+        let at = start;
+        for (const box of boxes) {
+            const from = Math.max(box.start, start);
+            const to = Math.min(box.end, cursor);
+            if (from > at) parts.push(piece(at, from, false));
+            parts.push(piece(from, to, true));
+            at = to;
+        }
+        if (cursor > at) parts.push(piece(at, cursor, false));
+        return parts;
     };
     if (mode === 'glyphs') {
         // A glyph is a view, which a Text cannot hold: each word is a token in a wrapping row.
@@ -1954,13 +1961,11 @@ function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, ch
             >
                 {paidLineWords(line, mode).map((word, wi) => (
                     <View key={wi} style={styles.paidToken}>
-                        {word.map((run, i) => run.glyph ? (
+                        {word.flatMap((run, i) => run.glyph ? (
                             <View key={i} style={{ marginHorizontal: GLYPH_GAP }} testID="combat-card-face-glyph">
                                 <KeywordGlyph keyword={run.glyph} size={Math.round(GLYPH_EM * size)} color={glyphInk} />
                             </View>
-                        ) : (
-                            <Text key={i} {...runProps(run.caps, run.text)} allowFontScaling={false}>{run.text}</Text>
-                        ))}
+                        ) : printRun(run, i))}
                     </View>
                 ))}
             </View>
@@ -1974,7 +1979,7 @@ function PaidLineText({ line, mode, size, ink, glyphInk, rows, style, testID, ch
             accessibilityLabel={line}
             testID={testID}
         >
-            {paidLineRuns(line).map((run, i) => <Text key={i} {...runProps(run.caps, run.text)}>{run.text}</Text>)}
+            {paidLineRuns(line).flatMap(printRun)}
         </Text>
     );
 }
@@ -2087,6 +2092,9 @@ export const CombatCardFace = React.memo(function CombatCardFace({
     // Effect-shaped silhouette for the FREE glyph;
     // keywords without a shape keep the text rune.
     const freeShape = glyphShapeFor(f.freeGlyphKey);
+    // A two-keyword or "PAID with other numbers" FREE line wears its own mark in the pill's place.
+    const mark = drawnFreeFace(f.freeFace);
+    const paidPills = f.freeFace && 'pills' in f.freeFace ? f.freeFace.pills : undefined;
     // The card's own colour: the pill's ring and glyph match the frame.
     const cardInk = f.inert ? AXM.ash : (accent ?? band);
     // The ledger ink: the armed read tint, else parchment. The one armed
@@ -2217,7 +2225,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                                 <Text style={[styles.paidLeadColon, { fontSize: paidSize, lineHeight: paidRowH, color: ledgerInk }]} allowFontScaling={false}>:</Text>
                             </View>
                             <View style={styles.paidColumn}>
-                                <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={legibleAccent} style={styles.paidLineLarge} testID="combat-card-face-paid-line" changed={changed} />
+                                <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={legibleAccent} style={styles.paidLineLarge} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} />
                             </View>
                         </View>
                     </View>
@@ -2234,7 +2242,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                                 :
                             </Text>
                         </View>
-                        <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={legibleAccent} rows={PAID_LINE_ROWS} style={styles.paidLineSmall} testID="combat-card-face-paid-line" changed={changed} />
+                        <PaidLineText line={f.paidLine} mode={cardText} size={paidSize} ink={ledgerInk} glyphInk={legibleAccent} rows={PAID_LINE_ROWS} style={styles.paidLineSmall} testID="combat-card-face-paid-line" changed={changed} pills={paidPills} />
                     </View>
                 )}
                 {children}
@@ -2244,8 +2252,10 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                 Global wears the GLOBAL plate in its place. */}
             {f.isGlobal ? (
                 <GlobalPlate ink={cardInk} large={large} />
+            ) : mark ? (
+                <FreeFaceMark face={mark} ink={cardInk} large={large} changed={changed?.freeAmounts} changedInk={changed?.ink} />
             ) : hasFree ? (
-                <FreeCornerPill shape={freeShape} glyph={f.freeGlyph} value={freeInner} ink={cardInk} large={large} valueInk={changed?.free ? changed.ink : undefined} />
+                <FreeCornerPill shape={freeShape} glyph={f.freeGlyph} value={freeInner} ink={cardInk} large={large} valueInk={changed?.free ? changed.ink : undefined} line={f.freeHeroText} />
             ) : null}
         </View>
     );
@@ -2311,7 +2321,7 @@ export const FanCard = React.memo(function FanCard({
                 // screen-reader player gets it. This pressable is
                 // `accessible`, which collapses the face's own
                 // track label, so the word has to be said here.
-                accessibilityLabel={`${card.name}, ${RARITY_LABEL[rarityFor(card)]}, ${card.stance} card. ${card.face.verbLine}.`}
+                accessibilityLabel={`${card.name}, ${RARITY_LABEL[rarityFor(card)]}, ${card.stance} card. ${card.face.verbLine}.${card.face.freeFace && !card.face.isGlobal ? ` Free: ${card.face.freeHeroText}.` : ''}`}
                 accessibilityHint="Drag up to stage, or tap to read"
             >
                 <Animated.View style={liftDimStyle}>
@@ -2622,6 +2632,9 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     paidToken: { flexDirection: 'row', alignItems: 'center' },
     paidRunCaps: { fontFamily: TYPE_ROLES.chip.fontFamily, letterSpacing: PAID_CAPS_SPACING },
     paidRunSerif: { fontFamily: TYPE_ROLES.cardRules.fontFamily },
+    // The boxed amount: a filled plate, so it reads by shape and not by ink alone.
+    // It adds no width, so the line wraps exactly as it does unboxed.
+    paidPill: { backgroundColor: HUE.paidPill, color: HUE.markIvory, borderRadius: 3 },
     // The GLOBAL plate sits in the FREE pill's place and shape, text only.
     globalPlate: { paddingHorizontal: 7 },
     globalPlateLarge: { paddingHorizontal: 11 },

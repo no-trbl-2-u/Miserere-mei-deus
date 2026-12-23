@@ -55,8 +55,10 @@ export interface CardUpgradeChangedVM {
     /** The changed numbers of the PAID line, by order: the n-th run of digits
      *  in `afterCard.face.paidLine` (counting from 0). */
     paid: number[];
-    /** The FREE pill's value changed. */
+    /** The FREE mark's value changed. */
     free: boolean;
+    /** The changed amounts of a split tile or hexagon, by their order on it. */
+    freeAmounts: number[];
 }
 
 export interface CardUpgradePreviewVM {
@@ -120,6 +122,14 @@ export function cardUpgradeRowsVM(
     return rows;
 }
 
+/** The amounts a card's FREE mark draws, in the order it draws them. */
+function markAmounts(card: CombatCardVM): string[] {
+    const face = card.face.freeFace;
+    if (face?.mark === 'tile') return face.parts.map((p) => p.amount);
+    if (face?.mark === 'hex') return face.amounts;
+    return face?.mark === 'multiplier' ? [face.amount] : [];
+}
+
 /**
  * The preview for one picked card: as it is, and after this one upgrade.
  * Null when the card cannot take another upgrade (so a screen never shows
@@ -136,6 +146,8 @@ export function cardUpgradePreviewVM(cardId: string): CardUpgradePreviewVM | nul
     if (!before || !after || stepLabel === null || !beforeCard || afterCard?.cardId !== to) return null;
     const paid = cardUpgradeLineChange(beforeCard.face.paidLine, afterCard.face.paidLine);
     const free = cardUpgradeLineChange(before.freeText, after.freeText);
+    const amountsBefore = markAmounts(beforeCard);
+    const freeAmounts = markAmounts(afterCard).flatMap((a, i) => (a === amountsBefore[i] ? [] : [i]));
     return {
         before,
         after,
@@ -145,7 +157,8 @@ export function cardUpgradePreviewVM(cardId: string): CardUpgradePreviewVM | nul
         changeLine: paid.text ?? free.text,
         changed: {
             paid: paid.changedNumbers,
-            free: (beforeCard.face.freeValue ?? '') !== (afterCard.face.freeValue ?? ''),
+            free: (beforeCard.face.freeValue ?? '') !== (afterCard.face.freeValue ?? '') || freeAmounts.length > 0,
+            freeAmounts,
         },
     };
 }

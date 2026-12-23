@@ -121,7 +121,7 @@ describe('CardUpgradePicker: the string of beads', () => {
         const siphon = 'bp-m-01d';
         fireEvent.press(screen.getByTestId(`card-upgrade-bead-${siphon}`));
         const vm = cardUpgradePreviewVM(siphon)!;
-        expect(vm.changed).toEqual({ paid: [0], free: true });
+        expect(vm.changed).toEqual({ paid: [0], free: true, freeAmounts: [] });
         const after = within(screen.getByTestId('card-upgrade-after'));
         const now = within(screen.getByTestId('card-upgrade-now'));
         const [moved] = after.getAllByTestId('combat-card-face-changed-number');

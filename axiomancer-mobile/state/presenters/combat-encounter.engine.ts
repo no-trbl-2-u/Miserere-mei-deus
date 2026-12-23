@@ -69,6 +69,7 @@ import {
     programFreeCell, programHeadline, programLinesFor, programLifecycle, programPlayVM, programTypeTag,
     type ProgramPlayVM,
 } from '@/state/presenters/card-program.engine';
+import { freeFace, type FreeFace } from '@/state/presenters/free-face.engine';
 
 // ── Stance palette (Heart/Body/Mind/Wild/X/Any) ──────────────────────────────
 
@@ -452,6 +453,9 @@ export interface CombatCardFaceVM {
     heroSub: string | null;        // e.g. '(18)'
     freeHeroText: string;          // the no-die value
     freeHeroSub: string | null;
+    /** A program card's FREE mark (`freeFace`), read off the scaled card the
+     *  face draws. Absent on a card with no program. */
+    freeFace?: FreeFace;
     /** Split rail — the FREE column's
      *  KEYWORD · value projection of the authored free rider (e.g. TICK · 1).
      *  null keyword = no free effect; the overlay's freePill keeps the full
@@ -1638,6 +1642,7 @@ function programFaceStats(card: CombatCard, sourceCard: Card): Omit<CombatCardFa
         heroSub: null,
         freeHeroText: lines.free,
         freeHeroSub: null,
+        freeFace: freeFace(sourceCard),
         freeKeyword: freeCell?.keyword ?? null,
         freeValue: freeCell?.value ?? null,
         typeStrip: typeStripText(card),
