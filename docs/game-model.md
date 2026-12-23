@@ -486,14 +486,14 @@ Creditor 31. Each lord sits at the level a full clear brings to his door
   Youngest Name Last, hits 4 per NAME, then the NAMES clear.
 - **The Beaconward** (Silas Penhallow): the Beacon Crags' lord, the boss at
   the Stone Gate (`bc-15`), level 20 in the library (the door pins its own
-  level), four HP phases on the boss lines. His **SIGNAL** (fight state on
+  level), four HP phases on the boss lines and 181 VITAE at level 20. His **SIGNAL** (fight state on
   his pane, `enemyRiders.signal`, from 0) rises 1 at the start of his turn if
   you paid 3 or more dice on your turn before it (`SIGNAL_PAID_DICE`; each
   `die-spent` of a card play counts, FREE lines count nothing). Light the
-  Beacon hits 4, +3 per SIGNAL; Watch the Stair is WARD 8, UNBROKEN: SHOCK 1;
+  Beacon hits 6, +4 per SIGNAL; Watch the Stair is WARD 11, UNBROKEN: SHOCK 1;
   Have You Seen Him telegraphs UNKNOWN and takes your newest banked Reserve
   die, or with none banked raises SIGNAL 1. His DANGERs: The Glass Turns
-  (75%, SIGNAL +2 and SHOCK 2), Fire on the Stair (50%, 6 per SIGNAL, then
+  (75%, SIGNAL +2 and SHOCK 2), Fire on the Stair (50%, 8 per SIGNAL, then
   SIGNAL clears) and He Lights It From His Piece (25%, INFERNO 4 on both);
   his last phase loops Light the Beacon twice, then Have You Seen Him.
 - **The Night-Seller:** the Charcoal Wood's normal at the rock chapel (`cw-16`)
@@ -511,12 +511,12 @@ Creditor 31. Each lord sits at the level a full clear brings to his door
   her last loop adds Tend (MEND 3 per buried card).
 - **The Collier (Absalom Tarr):** the Charcoal Wood's lord at the Wayside Cross
   (`cw-17`, pinned at its door level), a boss with four HP phases (75%, 50% and
-  25%) and 320 VITAE at level 8. His loop is Bank the Kiln (WARD 14; UNBROKEN:
+  25%) and 176 VITAE at level 8. His loop is Bank the Kiln (WARD 15; UNBROKEN:
   BARNACLE 1), Rake (7, +4 if his WARD held through your last turn) and Look (he
   takes VULNERABLE 50% for 1 turn; SEIZED on your mind die). His DANGERs are
   Smother (TANGLE 2, INFERNO 3 on both sides), Her Shoes on the Step (3 for each
   card in your discard; the third loop is Look, Rake, Rake) and Only the Looking
-  (16, or 24 with no GUARD up; the last loop is Rake, Look, no more WARD).
+  (17, or 25 with no GUARD up; the last loop is Rake, Look, no more WARD).
 - **The Creditor (Obadiah Strand):** the Lantern Deep's lord and the Act Boss
   (`actBoss`) at the Ruined City (`ld-16`, pinned at its door level), four HP
   phases (75%, 50%, 25%) and 273 VITAE at level 8. DEBT opens at 0. His loop is
