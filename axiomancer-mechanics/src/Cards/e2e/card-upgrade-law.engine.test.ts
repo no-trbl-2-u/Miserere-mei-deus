@@ -219,12 +219,12 @@ describe('A3 — every upgrade makes the numbers bigger, never a cost', () => {
     const upgradable = cardLibrary.filter(canUpgrade);
     const noPayoff = new Set(cardsWithNoPayoff(cardLibrary));
 
-    it('only the pinned cards have nothing to grow: two Blood Price, six Elementalist, five Defender, six Merciful', () => {
-        expect(noPayoff.size).toBe(19);
-        // The Defender's five: formulas and holds (THORNS or HEAL read off the fight, a Global GUARD
+    it('only the pinned cards have nothing to grow: two Blood Price, six Elementalist, four Defender, six Merciful', () => {
+        expect(noPayoff.size).toBe(18);
+        // The Defender's four: formulas and holds (THORNS read off the fight, a Global GUARD
         // equal to THORNS, DRAW 1, RETRIEVE and the exile return).
         const defender = cardLibrary.filter(c => noPayoff.has(c.id) && c.tags?.includes('defender'));
-        expect(defender.map(c => c.name)).toEqual(['Spite Growth', 'Don the Brambles', 'Mend the Shell', 'Steady Shell', 'Rummage']);
+        expect(defender.map(c => c.name)).toEqual(['Spite Growth', 'Don the Brambles', 'Steady Shell', 'Rummage']);
         // The Merciful's six: the clock tick and the burst, two "equal to the foe's MERCY" cards, the
         // SACRIFICE and DRAW card, the heal-mode Spell, and the card that returns MERCY cards.
         const merciful = cardLibrary.filter(c => noPayoff.has(c.id) && c.tags?.includes('merciful'));

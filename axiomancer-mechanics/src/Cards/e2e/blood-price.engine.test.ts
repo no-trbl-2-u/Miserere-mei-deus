@@ -66,6 +66,9 @@ function fight(hand: string[], vitae = 100, stats?: BaseStats, foe: Enemy = Sand
     };
 }
 
+const vulnerable = (s: CombatEncounterState): number | undefined =>
+    s.enemy.effects.find(e => e.effectId === 'debuff_vulnerable')?.intensity;
+
 const play = (s: CombatEncounterState, uid: string, paid: boolean, x?: number): CombatEncounterState =>
     playCombatCard({ ...s, dice: [{ ...WILD }] }, { uid }, paid, paid ? 'w' : undefined, undefined, x).state;
 
@@ -214,6 +217,37 @@ describe('SACRIFICE, WAIVE, HEAL, EXILE', () => {
         const finisher = play({ ...low, enemy: { ...low.enemy, health: 5 } }, 't0', true);
         expect(finisher.enemy.health).toBe(0);
         expect(finisher.player.health).toBe(105);
+    });
+
+    it('M-02b FREE heals what its DEAL took, and no more than the foe had left', () => {
+        const s = play(fight(['bp-m-02b'], 100, { body: 10, mind: 10, heart: 5 }), 't0', false);
+        expect([500 - s.enemy.health, s.player.health]).toEqual([4, 104]);
+        const low = fight(['bp-m-02b'], 100);
+        expect(play({ ...low, enemy: { ...low.enemy, health: 1 } }, 't0', false).player.health).toBe(101);
+    });
+
+    it('P-09b DEALs on both lines: Body raises it, WARD soaks it, and its own VULNERABLE lands after', () => {
+        const body = (n: number) => fight(['bp-p-09b'], 100, { body: n, mind: 5, heart: 5 });
+        for (const [n, free, paid] of [[5, 6, 17], [10, 12, 34]] as const) {
+            expect(500 - play(body(n), 't0', false).enemy.health).toBe(free);
+            const s = play(body(n), 't0', true);
+            expect(500 - s.enemy.health).toBe(paid);
+            expect([s.player.health, vulnerable(s)]).toEqual([92, 35]);
+            expect(s.program!.exiled).toContain('bp-p-09b');
+        }
+        const warded = body(5);
+        const s = play({ ...warded, enemyWords: { ward: 4, brine: 0, leechTurns: 0, leechPotency: 0 } }, 't0', false);
+        expect([500 - s.enemy.health, s.player.health]).toEqual([2, 96]);
+    });
+
+    it('M-07a FREE puts VULNERABLE up first, so its own DEAL takes it', () => {
+        const s = play(fight(['bp-m-07a'], 100, { body: 50, mind: 5, heart: 5 }), 't0', false);
+        expect([vulnerable(s), 500 - s.enemy.health]).toEqual([10, 33]);
+    });
+
+    it('M-05b FREE raises GUARD and CONVICTION together', () => {
+        const s = play(fight(['bp-m-05b']), 't0', false);
+        expect([s.guard, s.conviction]).toEqual([3, 1]);
     });
 
     it('P-07b deals the VITAE you lost, unscaled, with no cap', () => {
@@ -753,12 +787,27 @@ describe('Blood Price upgrades (Phase UP1b)', () => {
             .toBe('VITAE cannot go below 1 this turn, HEAL {heal:5} next turn. EXILE');
     });
 
+    it('the voted FREE lines print at every upgrade', () => {
+        const free = (id: string, n: number) => getCardById(`${id}${'+'.repeat(n)}`)?.program?.free?.text;
+        const card = (id: string) => LANE_CARDS.find(c => c.id === id)!;
+        const lines = (id: string) => Array.from({ length: upgradeLimit(card(id)) + 1 }, (_, n) => free(id, n));
+        expect(lines('bp-p-09b')).toEqual([6, 8, 11].map(n => `SACRIFICE 4, DEAL {deal:${n}}`));
+        expect(lines('bp-m-02b')).toEqual([2, 4].map(n => `DEAL {deal:${n}}, HEAL damage dealt`));
+        expect(lines('bp-m-05b')).toEqual([[3, 1], [5, 2], [7, 3]].map(([g, c]) => `GUARD {guard:${g}}, CONVICTION ${c}`));
+        expect(lines('bp-m-07a')).toEqual([[10, 3], [14, 5], [20, 7]]
+            .map(([v, d]) => `VULNERABLE {vuln:${v}}% for 1 turn, DEAL {deal:${d}}`));
+        expect(getCardById('bp-m-02b')?.program?.paid?.text).toBe('DEAL {deal:6}, HEAL damage dealt');
+        expect(getCardById('bp-p-09b')?.program?.paid?.text)
+            .toBe('SACRIFICE 8, DEAL {deal:17}, VULNERABLE {vuln:35}% for 1 turn. EXILE');
+    });
+
     it('a Global adds to its trigger amount', () => {
         expect(getCardById('bp-p-10c+')?.program?.global?.text).toBe('DEAL X +2');
         expect(getCardById('bp-e-09n+')?.program?.global?.text).toBe('+X +2 to your next DEAL this turn');
     });
 
     it('Pinpricks and Name Your Price print no payoff, so their upgrade changes no number', () => {
+        expect(getCardById('bp-e-02d')?.program?.free?.text).toBe('SACRIFICE 1, SACRIFICE 1');
         for (const id of ['bp-e-02d', 'bp-e-10d']) {
             const base = getCardById(id)?.program;
             const up = getCardById(`${id}+`)?.program;

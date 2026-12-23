@@ -224,7 +224,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   "bp-m-05b": {
     "free": {
       "keyword": "GUARD",
-      "value": "2",
+      "value": "3",
     },
     "keywords": [
       "CONVICTION",
@@ -255,6 +255,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
       "value": "+10%",
     },
     "keywords": [
+      "DEAL",
       "EXILE",
       "HEAL",
       "VULNERABLE",
@@ -426,13 +427,14 @@ exports[`face-text parsers guard every library card parses to the keywords, head
       "value": "−4",
     },
     "keywords": [
+      "DEAL",
       "EXILE",
       "SACRIFICE",
       "VULNERABLE",
     ],
     "paid": {
       "keyword": null,
-      "value": "Foe −17",
+      "value": "Deal 17",
     },
   },
   "bp-p-10c": {
@@ -609,8 +611,8 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   },
   "df-m-02b": {
     "free": {
-      "keyword": "GUARD",
-      "value": "X",
+      "keyword": "HEAL",
+      "value": "2",
     },
     "keywords": [
       "GUARD",
