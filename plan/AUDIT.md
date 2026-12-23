@@ -99,6 +99,20 @@
 
 ## Pending
 
+### [ ] [tests] `iron-report.engine.test.ts:62`: The sim's `biggestPlay` has no assertion against a real run; `bigPlayRuns` is never asserted, and… (PR #2178 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2178 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2178#issuecomment-7986675218). `axiomancer-mechanics/src/Combat/e2e/iron-report.engine.test.ts:62`: [tests] The sim's `biggestPlay` has no assertion against a real run; `bigPlayRuns` is never asserted, and the Hammer's "over" verdict rests on it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `iron-report.engine.test.ts:72`: The markdown test never checks the inside/over mark on a heading, the firings columns or the limits… (PR #2178 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2178 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2178#issuecomment-7986675218). `axiomancer-mechanics/src/Combat/e2e/iron-report.engine.test.ts:72`: [tests] The markdown test never checks the inside/over mark on a heading, the firings columns or the limits section that A16 names.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `CombatBoard.iron-rules.test.tsx:68`: The Surge popup's any-order text (`MOMENTUM_ANY_ORDER_GLOSS`, the `momentumGloss` swap, the… (PR #2175 review, 2026-12-23)
 - category: tests
 - impact: 5
