@@ -166,8 +166,6 @@ A new report, `docs/reports/measured/smiths-iron.md`, written by its own command
 
 ## Acceptance
 
-- **A1** The library holds the six pieces with the ids, slots, rules and weapon special above; none is in `EQUIPMENT_LANE`; none appears in the drop pool, the random equipment counter, spare rewards, quest rewards or a lane set count.
-- **A2** A save written before this spec, at the same `GAME_STATE_VERSION`, loads unchanged; a fight with no iron worn produces the same state and events as before for the same seed.
 - **A3** Hook: tests pin the trade, the empty discard, once a turn, no Conviction and the two paying scraps intact.
 - **A4** Rake: tests pin two dice banked, one into a part-full Reserve, none into a full one, and no pips after a round.
 - **A5** Irons: tests pin a surge in a non-cycle order, a break on a repeat, 1 Conviction lost, and none at 0.
@@ -189,19 +187,16 @@ A new report, `docs/reports/measured/smiths-iron.md`, written by its own command
 
 ## Chunks
 
-Measure: 16 open · 0 closed · next A17
+Measure: 14 open · 2 closed · next A17
 
-- [ ] **327.1** The rule shape, six pieces, seams and save pin · M · closes A1, A2 · needs — · alias: SI1a
-  - Owns: `Items/types.ts`, `Items/equipment.library.ts`, `Items/index.ts`, `index.ts` (additive), `Combat/combat.encounter.types.ts`, the seam calls in `Combat/combat.engine.ts`, the three new `Combat/iron/*.ts` files as pass-throughs, the equipment-library tests; mobile `state/presenters/equipment-effect-line.ts` and its test, the `iron-fired` log case in `combat-encounter.engine.ts`, `components/icons/__tests__/item-sprites.test.ts`.
-  - Seams: scrap, turn-end bank, ripen, Surge advance, hand target (opening and refill), turn-end levy, turn start.
-- [ ] **327.2** Hook, Rake and Irons · S · closes A3, A4, A5 · needs 327.1 · alias: SI1b
+- [ ] **327.2** Hook, Rake and Irons · S · closes A3, A4, A5 · needs — · alias: SI1b
   - Owns: `Combat/iron/turn-rules.ts` and its test.
-- [ ] **327.3** Hand sizes and the Harness levy · S · closes A6 · needs 327.1 · alias: SI1c
+- [ ] **327.3** Hand sizes and the Harness levy · S · closes A6 · needs — · alias: SI1c
   - Owns: `Combat/iron/hand-rules.ts` and its test. The levy adds to the program ledger's VITAE lost this combat and this round, never to damage taken.
-- [ ] **327.4** The Hammer and the Habit · M · closes A7, A8, A9 · needs 327.1 · alias: SI1d
+- [ ] **327.4** The Hammer and the Habit · M · closes A7, A8, A9 · needs — · alias: SI1d
   - Owns: `Combat/iron/play-rules.ts` and its tests, the play paths of `Combat/combat.engine.ts` (`playCombatCard` and below), `Combat/combat.card-program.ts`.
   - `playCombatCard` gains an optional second die; no other signature moves. A pure "may this card take a second die, and what would it add" is exported for the board.
-- [ ] **327.5** The trade and the two armor counters, engine · M · closes A10, A11 · needs 327.1 · alias: SI1e
+- [ ] **327.5** The trade and the two armor counters, engine · M · closes A10, A11 · needs — · alias: SI1e
   - Owns: new `Items/iron-trade.ts` (the node table, the price, the atomic swap), `World/Blacksmith/blacksmith.engine.ts` and `blacksmith.types.ts`, `World/Village/village.engine.ts`, their tests. Not `blacksmith.content.ts`.
 - [ ] **327.6** The Anvil's trade on screen · M · closes A12 · needs 327.5 · alias: SI1f
   - Owns: mobile `state/blacksmith/store-actions.ts`, `state/presenters/blacksmith.engine.ts`, `state/presenters/blacksmith.copy.ts`, `state/presenters/village.copy.ts`, `app/blacksmith/`.
