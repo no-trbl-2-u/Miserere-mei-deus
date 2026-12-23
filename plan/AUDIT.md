@@ -111,7 +111,7 @@
 
 ## Pending
 
-### [ ] [tests] `DeckScreen.directions.test.tsx:95`: The "closes its sheet" test never asserts `deck-sheet` was present after the card press, so… (PR #2157 review, 2026-12-23)
+### [x] [tests] `DeckScreen.directions.test.tsx:95`: The "closes its sheet" test never asserts `deck-sheet` was present after the card press, so… (PR #2157 review, 2026-12-23)
 - category: tests
 - impact: 5
 - ease: 5
