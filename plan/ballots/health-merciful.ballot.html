@@ -69,13 +69,13 @@
            color:var(--btn-ink); cursor:pointer; margin:8px 8px 0 0; }
   .count { color:var(--muted); }
 </style>
-<script src="ballot-kit.js"></script>
 </head>
 <body>
 <header>
   <button class="theme" id="themeBtn" type="button" aria-label="Toggle colour theme">◐</button>
   <h1>The Merciful: health pass</h1>
   <p class="sub">6 cards, FREE line only. 2 empty slots, yes or no. One pick each; no pick means no change.</p>
+  <p class="sub" role="note"><b>CLOSED</b>: T voted on 2026-12-23 (P-09a, E-06a, M-05b, T's own lines for P-05, E-03 and M-07, and no card for E-05 or M-03). The verdict is in rehearsal-merciful.md.</p>
   <p class="sub">Balance is <b>not measured</b>. Nothing changes in the game until you plot the verdict. Numbers are first guesses.</p>
   <details>
     <summary>Words and marks</summary>
@@ -217,28 +217,6 @@ document.getElementById('slots').addEventListener('change', (e) => {
   refresh();
 });
 refresh();
-
-/* An untouched card is NO PICK: today's line stays, and nothing is cut. */
-const slotLine = (slot, keptIds) => {
-  const ids = [...document.querySelectorAll(`[data-slot="${slot}"] .pick`)].map((i) => i.value);
-  const note = document.querySelector(`[data-note="${slot}"]`).value.trim();
-  const id = ids.find((i) => keptIds.includes(i));
-  if (!id) return `${slot}: NO PICK${note ? ` | note: ${note}` : ''}`;
-  if (/[yn]$/.test(id)) return `${slot}: ${id.endsWith('y') ? 'YES, give it a card' : 'NO, leave it empty'}${note ? ` | note: ${note}` : ''}`;
-  return BallotKit.cardVerdictLine(slot, ids, [id], [], '', note);
-};
-const sheet = () => {
-  const k = kept();
-  const general = document.getElementById('general').value.trim();
-  return [
-    `BALLOT: ${BALLOT_ID} (the Merciful, health pass, FREE lines only)`,
-    `picked ${new Set(k.map((id) => id.slice(0, 4))).size} of ${SLOT_IDS.length}`,
-    ...SLOT_IDS.map((slot) => slotLine(slot, k)),
-    general ? `general: ${general}` : null,
-  ].filter(Boolean).join('\n');
-};
-
-BallotKit.mount({ ballotId: BALLOT_ID, sheet, onChange: refresh });
 
 document.getElementById('themeBtn').addEventListener('click', () => {
   const root = document.documentElement;
