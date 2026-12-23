@@ -181,3 +181,5 @@ Confidence it is at stop <n>: <0-100>
 ```
 
 Then one line offering the same piece one stop up and one stop down.
+
+## Learned from T's verdicts

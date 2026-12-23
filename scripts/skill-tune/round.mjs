@@ -3,9 +3,9 @@
 // ENGINE-NEUTRAL. runRound takes an injected `model` (prompt => text, counted and
 // capped, see model.mjs) and an injected `measurable` verdict, and touches no disk.
 //
-// THE SKILL UNDER TUNING is the text of .claude/skills/narrate/SKILL.md with the
-// section "## Learned from T's verdicts" appended in memory (empty at first). Edits
-// change only that section. SKILL.md is never written. Drafts live in memory only.
+// THE SKILL UNDER TUNING is the text of .claude/skills/narrate/SKILL.md, whose last
+// section "## Learned from T's verdicts" (empty at first) is the only part an edit
+// changes, in memory. SKILL.md is never written. Drafts live in memory only.
 //
 // THE SCORE of a draft, for one slot, is 1 when BOTH hold:
 //   - the lint passes the draft (lintPass, no model), and
@@ -43,9 +43,22 @@ export const MAX_EDITS = 3
 
 // ---------------------------------------------------------------- the skill
 
-/** The skill text with the learned section (an array of lines) appended in memory. */
+/** The skill text above the learned section, trailing space trimmed. */
+export function frozenPart(skillText) {
+  const at = skillText.search(new RegExp(`^${LEARNED_HEADING}[ \\t]*$`, 'm'))
+  return (at < 0 ? skillText : skillText.slice(0, at)).replace(/\s+$/, '')
+}
+
+/** The rule lines the skill's learned section holds now ([] with no section). */
+export function learnedLines(skillText) {
+  const at = skillText.search(new RegExp(`^${LEARNED_HEADING}[ \\t]*$`, 'm'))
+  if (at < 0) return []
+  return skillText.slice(at).split('\n').slice(1).map((l) => l.trim()).filter(Boolean)
+}
+
+/** The skill text with its learned section replaced, in memory, by `learned` (an array of lines). */
 export function composeSkill(skillText, learned = []) {
-  const body = skillText.replace(/\s+$/, '')
+  const body = frozenPart(skillText)
   return `${body}\n\n${LEARNED_HEADING}\n\n${learned.length ? learned.join('\n') : '(nothing yet)'}\n`
 }
 
@@ -105,7 +118,7 @@ export function draftPrompt({ skill, surface, brief, stop }) {
   ].filter((l) => l !== '').join('\n')
 }
 
-export function optimizerPrompt({ learned, losses }) {
+export function optimizerPrompt({ learned, losses, rejected = [] }) {
   return [
     "You tune a game-narration skill. Its learned section holds short rules drawn from the editor's verdicts.",
     '',
@@ -120,6 +133,7 @@ export function optimizerPrompt({ learned, losses }) {
       `   Draft: ${x.draft}`,
       x.note ? `   Editor's note: ${x.note}` : '',
     ].filter(Boolean)),
+    ...(rejected.length ? ['', 'Edits an earlier round tried and rejected (do not propose them again):', ...rejected.map((l) => `  ${l}`)] : []),
     '',
     `Propose at most ${MAX_EDITS} small edits to the learned section: each one a short rule line that would make the draft more like what the editor keeps.`,
     'Reply with only edit lines, one per line, in exactly these forms:',
@@ -157,7 +171,9 @@ export function planBudget({ trainN, heldN, cap, maxCandidates = MAX_EDITS }) {
 /**
  * The round. Returns { before, after, proposed, kept, calls, wallMs, plan, verdict, ... }.
  * ctx: { skillText, trainPairs, heldPairs, briefOf(pair), surfaceOf(pair), stopOf(pair),
- *        model (counted), measurable (bool), now = Date.now, log }
+ *        model (counted), measurable (bool), rejected (edit lines), now = Date.now, log }
+ * `samples` pairs the first three held-out drafts of the current skill with those of the
+ * best-scored candidate (`sampleEdit`), kept or not.
  */
 export function runRound(ctx) {
   const { skillText, model, measurable, now = Date.now, log = () => {} } = ctx
@@ -184,13 +200,17 @@ export function runRound(ctx) {
     const y = prefers(pair, draft, false)
     return lintPass(draft) && !(x === 'kept' && y === 'kept') ? 1 : 0
   }
-  const heldScore = (learned) => {
+  const heldScore = (learned, keep) => {
     let s = 0
-    for (const p of held) s += scoreHeld(p, draftFor(p, learned))
+    for (const p of held) {
+      const draft = draftFor(p, learned)
+      s += scoreHeld(p, draft)
+      keep?.push({ slot: p.slot, surface: ctx.surfaceOf(p), brief: ctx.briefOf(p), draft })
+    }
     return held.length ? s / held.length : 0
   }
 
-  const res = { plan, learned: [], proposed: [], kept: [], candidates: [], before: null, after: null, trainScore: null, stoppedAt: null, notMeasurable: !measurable, calls: 0, wallMs: 0, rawProposal: '' }
+  const res = { plan, learned: learnedLines(skillText), proposed: [], kept: [], candidates: [], samples: [], sampleEdit: null, before: null, after: null, trainScore: null, stoppedAt: null, notMeasurable: !measurable, calls: 0, wallMs: 0, rawProposal: '' }
   const finish = () => {
     res.calls = model.calls ?? 0
     res.wallMs = now() - t0
@@ -209,18 +229,27 @@ export function runRound(ctx) {
     res.trainScore = train.length ? ts / train.length : 0
     // 3. propose (the reflection is the losses list)
     if (losses.length) {
-      res.rawProposal = model(optimizerPrompt({ learned: res.learned, losses }))
+      res.rawProposal = model(optimizerPrompt({ learned: res.learned, losses, rejected: ctx.rejected }))
       res.proposed = parseEdits(res.rawProposal, res.learned)
     } else res.rawProposal = '(no train losses: no optimizer call)'
     // 4. gate on the held-out slots
-    res.before = heldScore(res.learned)
+    const base = []
+    res.before = heldScore(res.learned, base)
     res.after = res.before
+    const drafts = []
     for (const e of res.proposed.slice(0, plan.candidates)) {
-      const cand = { edit: e, score: heldScore(applyEdit(res.learned, e)) }
+      const out = []
+      const cand = { edit: e, score: heldScore(applyEdit(res.learned, e), out) }
       res.candidates.push(cand)
+      drafts.push(out)
     }
     if (res.proposed.length > plan.candidates) res.skipped = res.proposed.slice(plan.candidates)
     const best = res.candidates.reduce((b, c) => (!b || c.score > b.score ? c : b), null)
+    if (best) {
+      res.sampleEdit = best.edit
+      const after = drafts[res.candidates.indexOf(best)]
+      res.samples = base.slice(0, 3).map((b, i) => ({ slot: b.slot, surface: b.surface, brief: b.brief, before: b.draft, after: after[i].draft }))
+    }
     if (best && best.score > res.before && measurable) {
       res.kept = [best.edit]
       res.after = best.score
