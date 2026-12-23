@@ -298,10 +298,10 @@ function cell(m: IronMove, text: string): string {
 const FIRED_MEANS: Record<string, string> = {
     'weapon-boat-breakers-hook': 'a scrap that traded places with the top of the discard',
     'weapon-colliers-rake': 'a turn end that banked dice; the amount is how many, so 1 is what the plain rule would also bank',
-    'weapon-climbers-irons': '1 is a broken chain that took Conviction, 0 a step the wheel would have refused; a surge the wheel would allow fires nothing',
+    'weapon-climbers-irons': 'a broken chain that took Conviction (amount 1), or a step the wheel would have refused (amount 0); a surge the wheel would allow fires nothing',
     'weapon-cradle-hammer': 'a second landing; the amount is its DEAL after WARD',
     'armor-wreck-salvors-harness': 'a levy; the amount is the VITAE paid',
-    'armor-dark-rule-habit': '1 is a FREE line that landed twice, 0 a dead gold die',
+    'armor-dark-rule-habit': 'a FREE line that landed twice (amount 1), or a dead gold die (amount 0)',
 };
 
 /**
@@ -317,6 +317,9 @@ export function ironReportMarkdown(cells: readonly IronCell[], meta: { commit: s
     const runs = cells[0]?.runs ?? 0;
     const fights = new Set(cells.map(c => c.fight)).size;
     const bosses = new Set(cells.filter(c => c.isBoss).map(c => c.fight)).size;
+
+    const controls = comparisons.filter(c => c.loadout === pieces[0]);
+    const capped = controls.filter(c => c.win.control > 1 - IRON_LIMITS.winRise).length;
 
     const summary = pieces.map(id => {
         const rows = of(id);
@@ -350,6 +353,7 @@ export function ironReportMarkdown(cells: readonly IronCell[], meta: { commit: s
         const near = rows.flatMap(c => movesOf(c)
             .filter(([, m]) => m.error > 0 && Math.abs(m.move - m.limit) <= 2 * m.error)
             .map(([what]) => `${c.deck}/${c.spread} ${what}`));
+        const silent = rows.filter(c => c.firingsPerFight === 0).map(c => `${c.deck}/${c.spread}`);
         return [
             `## ${name(id)}: ${ironVerdict(rows)}`,
             '',
@@ -359,6 +363,9 @@ export function ironReportMarkdown(cells: readonly IronCell[], meta: { commit: s
             `|---|---|---|---|---|---|---|---|${big ? '---|---|' : ''}---|`,
             ...table,
             '',
+            ...(silent.length > 0
+                ? [`The rule never fired on ${silent.join(', ')}: what it does there is not measured, and those rows show only what else the swap changed.`, '']
+                : []),
             near.length > 0
                 ? `Within two sampling errors of a limit: ${near.join('; ')}.`
                 : 'No figure is within two sampling errors of a limit.',
@@ -373,7 +380,7 @@ export function ironReportMarkdown(cells: readonly IronCell[], meta: { commit: s
         '',
         `> measured at ${meta.commit}, ${meta.date}, ${runs} runs, seed ${meta.seed}`,
         '',
-        `Each of the six rule pieces against the grey pair (the control), on the same deck and stat spread, over the ${fights} fights of the Act 1 ledger at their levels, ${bosses} of them door fights and the Act Boss. A weapon is worn with the grey armor, an armor with the grey weapon. The greedy witness plays. A measurement, not a gate, and not a licence to tune: what is over a limit is a finding, and tuning is T's.`,
+        `Each of the six rule pieces against the grey pair (the control), on the same deck and stat spread, over the ${fights} fights of the Act 1 ledger at their levels, ${bosses} of them door fights and the Act Boss. A weapon is worn with the grey armor, an armor with the grey weapon, so a weapon row also gives up the Opening Blade's +2 on the first DEAL each turn, and an armor row the Bracing Coat's +2 on the first GUARD and its better gold die. The greedy witness plays. A measurement, not a gate, and not a licence to tune: what is over a limit is a finding, and tuning is T's.`,
         '',
         '## Limits',
         '',
@@ -392,7 +399,7 @@ export function ironReportMarkdown(cells: readonly IronCell[], meta: { commit: s
         '- The witness is a script. It plays each rule by one fixed step: it trades with the Hook only when the top of the discard ranks higher than its worst card; it gives the Hammer a second die whenever that adds a DEAL, whatever else the die could have done; under the Irons it only orders its dice, and does not choose a wild die\'s card to keep the chain; under the Habit it plays the best FREE line first and does not hold a turn for a better one. The Rake and the Harness ask nothing of it: it does not scrap to shrink the levy, or hold a die for the bank.',
         '- A person would likely do better with each piece: plan the Hook\'s trades and scrap riders, build for two banked dice, shape the Irons chain across turns, pick the turn for the Hammer, empty the hand before the levy and save a large FREE line for the Habit. So "inside" is not proof a piece is safe in a player\'s hands, and a weak row is not proof it is weak.',
         '- The five decks are the measured lane test decks, none built for any of these pieces. The stats stop at the two spreads, and no relic is worn.',
-        '- Where the control already wins every door fight, the win-rate limit cannot be reached; rounds and lowest VITAE are then the only signal.',
+        `- A control that already wins more than ${100 - IRON_LIMITS.winRise * 100}% of its door fights cannot rise past the win-rate limit. That is so on ${capped} of the ${controls.length} deck and spread pairs, where rounds and lowest VITAE are the only signal.`,
         '- The error in brackets is one standard error of the move, from these runs, treating the piece and the control as independent. It covers seed noise only, not the witness or the choice of decks. A move within two errors of a limit could land the other side of it on another seed. The verdict is read on ten deck and spread pairs, so the chance that noise alone puts one over is higher than for any one row.',
         '',
         ...sections,
