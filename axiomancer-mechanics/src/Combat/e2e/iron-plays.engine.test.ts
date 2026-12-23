@@ -7,10 +7,16 @@
  *   · a refused second die spends nothing;
  *   · the Habit lands the turn's first FREE line of an Attack or Skill twice,
  *     pays its costs once, and deadens a rolled gold die's mana face.
+ *
+ * The program lines are sandbox cards; the cap on the library's uncapped and X
+ * lines is pinned in each card set's own test.
  */
 
-import { describe, expect, it } from 'vitest';
+import { afterAll, beforeAll, describe, expect, it } from 'vitest';
 
+import type { CardProgram } from '../../Cards/card-program.types';
+import { clearSandboxCards, registerSandboxCards } from '../../Cards/cards.sandbox';
+import type { Card, CardAspect } from '../../Cards/types';
 import { Player } from '../../Character/characters.mock';
 import { FloatEye } from '../../Enemy/enemy.library';
 import { cloneEquipmentPiece, getEquipmentPieceById } from '../../Items/equipment.library';
@@ -27,6 +33,48 @@ const HABIT = 'armor-dark-rule-habit';
 
 const die = (id: string, color: CombatDieColor, more: Partial<CombatManaDie> = {}): CombatManaDie =>
     ({ id, color, face: 'mana', state: 'available', temporary: false, ...more });
+
+const card = (
+    id: string, cardType: Card['cardType'], program: CardProgram, color: CardAspect = 'body',
+): Card => ({
+    id, name: id, color, description: id, tier: 1, rank: 1, cardType, targetType: 'enemy', program,
+});
+
+const SANDBOX: Card[] = [
+    card('test-forfeit', 'attack', {
+        free: { text: 'SACRIFICE 2, DEAL 7', run: c => { c.sacrifice(2); c.deal(7); } },
+        paid: { text: 'SACRIFICE 4, DEAL 16', run: c => { c.sacrifice(4); c.deal(16); } },
+    }),
+    card('test-twice', 'attack', {
+        paid: { text: 'DEAL 9, twice', run: c => { c.deal(9); c.sacrifice(2); c.deal(9); c.sacrifice(2); } },
+    }),
+    card('test-pinpricks', 'skill', {
+        free: { text: 'SACRIFICE 1, twice', run: c => { c.sacrifice(1); c.sacrifice(1); } },
+    }),
+    card('test-reclaim', 'attack', {
+        paid: { text: 'DEAL 6, HEAL = the damage dealt', run: c => { const d = c.deal(6); c.heal(d, { exact: true }); } },
+    }),
+    card('test-barb', 'attack', {
+        paid: { text: 'DISCARD 1. DEAL 3, REFLECT 75%', run: c => { c.discardRandom(1); c.deal(3); c.reflect(75); } },
+    }),
+    card('test-tally', 'attack', {
+        paid: {
+            text: 'DEAL the VITAE lost. EXILE', exile: true,
+            run: c => { c.deal(c.q.lostThisCombat, { exact: true }); },
+        },
+    }),
+    card('test-cup', 'attack', {
+        paid: {
+            text: 'DEAL 9 at max VITAE; if not, MERCY 5',
+            run: c => { if (c.q.foeAtMax) c.deal(9); else c.mercy(5); },
+        },
+    }),
+    card('test-spell', 'spell', { paid: { text: 'DEAL 8', run: c => { c.deal(8); } } }),
+    card('test-callus', 'global', { global: { trigger: 'sac', text: 'DEAL x', run: (c, n) => { c.deal(n); } } }),
+];
+
+beforeAll(() => registerSandboxCards(SANDBOX));
+afterAll(() => clearSandboxCards());
 
 interface Setup {
     hand: string[];
@@ -74,48 +122,31 @@ const paid = (state: CombatEncounterState, x?: number, second: string | undefine
 const free = (state: CombatEncounterState, uid = 'h0') => playCombatCard(state, { uid }, false);
 
 describe('the Cradle Hammer: the second landing and its cap', () => {
-    it.each([
-        ['bp-e-08n', 12, 8, 57, 25],
-        ['bp-e-08n', 12, 34, 244, 108],
-        ['bp-e-08n+++', 21, 8, 134, 25],
-        ['bp-e-08n+++', 21, 34, 571, 108],
-    ])('holds Blood for Blood (%s, X %i, body %i) to %i then %i', (cardId, x, body, first, second) => {
-        const state = fight({ hand: [cardId], hammer: true, body });
-        expect(secondDieOffer(state, 'h0', 'b', 'a', x)).toEqual({ ok: true, adds: second, cap: second });
-        const played = paid(state, x);
-        expect(deals(played.events)).toEqual([first, second]);
-        expect(played.state.enemy.health).toBe(100000 - first - second);
-        expect(of(played.events, 'vitae-sacrificed')).toHaveLength(1);
-        expect(played.state.player.health).toBe(100 - x);
-    });
-
     it('doubles an attack under the cap in full', () => {
-        const played = paid(fight({ hand: ['bp-p-01a'], hammer: true }));
+        const played = paid(fight({ hand: ['test-forfeit'], hammer: true }));
         expect(deals(played.events)).toEqual([16, 16]);
         expect(of(played.events, 'iron-fired')).toEqual([
             { kind: 'iron-fired', rule: 'second-die', itemId: HAMMER, itemName: 'Cradle Hammer', amount: 16 },
         ]);
     });
 
-    it.each([
-        ['Full Tally', 'bp-p-07b', { lostThisCombat: 90 }, 90],
-        ['Weight of Grace', 'mc-p-06a', { mercy: { total: 45, clock: 3 } }, 90],
-        ['Mended Wrath', 'mc-p-07b', { heals: { times: 1, plus: 0, nextRadiance: 0, allRadianceDouble: false, healed: 40 } }, 88],
-    ])('holds %s, which has no printed ceiling, to the same cap', (_name, cardId, program, first) => {
-        const state = fight({ hand: [cardId], hammer: true, vitae: 50, program: program as Partial<ProgramLedger> });
-        const played = paid(state);
-        expect(deals(played.events)).toEqual([first, 16]);
+    it('holds a line with no printed ceiling to the cap, printed at your body', () => {
+        for (const [body, cap] of [[8, 25], [34, 108]]) {
+            const state = fight({ hand: ['test-tally'], hammer: true, body, program: { lostThisCombat: 900 } });
+            expect(secondDieOffer(state, 'h0', 'b', 'a')).toEqual({ ok: true, adds: cap, cap });
+            expect(deals(paid(state).events)).toEqual([900, cap]);
+        }
     });
 
     it('lands every DEAL of a card as one extra DEAL, its SACRIFICES paid once', () => {
-        const played = paid(fight({ hand: ['bp-e-06b'], hammer: true }));
+        const played = paid(fight({ hand: ['test-twice'], hammer: true }));
         expect(deals(played.events)).toEqual([9, 9, 16]);
         expect(of(played.events, 'vitae-sacrificed')).toHaveLength(2);
         expect(played.state.player.health).toBe(96);
     });
 
     it('adds no VULNERABLE again: the first landing rises, the cap does not', () => {
-        const state = fight({ hand: ['bp-p-01a'], hammer: true });
+        const state = fight({ hand: ['test-forfeit'], hammer: true });
         const marked = playCombatCard(
             { ...state, hand: [...state.hand, { uid: 'v', cardId: 'grey-word' }], dice: [...state.dice, die('c', 'wild')] },
             { uid: 'v' }, true, 'c',
@@ -124,7 +155,7 @@ describe('the Cradle Hammer: the second landing and its cap', () => {
     });
 
     it('lets WARD soak its share of each landing', () => {
-        const played = paid(fight({ hand: ['bp-p-01a'], hammer: true, ward: 20 }));
+        const played = paid(fight({ hand: ['test-forfeit'], hammer: true, ward: 20 }));
         expect(deals(played.events)).toEqual([12]);
         expect(of(played.events, 'iron-fired')[0].amount).toBe(12);
     });
@@ -161,7 +192,7 @@ describe('the Cradle Hammer: the second landing and its cap', () => {
     });
 
     it('fires the special and moves the chain on the first die only', () => {
-        const state = fight({ hand: ['bp-p-01a'], hammer: true });
+        const state = fight({ hand: ['test-forfeit'], hammer: true });
         const specials = { ...state, dice: [die('a', 'wild', { face: 'special' }), die('b', 'wild', { face: 'special' })] };
         const played = paid(specials);
         expect(of(played.events, 'special-fired').map(e => e.dieId)).toEqual(['a']);
@@ -170,36 +201,35 @@ describe('the Cradle Hammer: the second landing and its cap', () => {
     });
 
     it('lands HEAL = the damage dealt from the first landing only', () => {
-        const played = paid(fight({ hand: ['bp-m-02b'], hammer: true, vitae: 50 }));
+        const played = paid(fight({ hand: ['test-reclaim'], hammer: true, vitae: 50 }));
         expect(deals(played.events)).toEqual([6, 6]);
         expect(of(played.events, 'player-healed').map(e => e.amount)).toEqual([6]);
     });
 
     it('does not land TETHER, a Global, THORNS or REFLECT twice', () => {
         const state = fight({
-            hand: ['bp-p-01a'], hammer: true,
+            hand: ['test-forfeit'], hammer: true,
             program: {
-                tetherUntil: 99, tetherCardId: 'bp-p-08d',
-                globals: [{ uid: 'g1', cardId: 'bp-p-10c', paid: true, turnsLeft: null }],
+                tetherUntil: 99, tetherCardId: 'test-forfeit',
+                globals: [{ uid: 'g1', cardId: 'test-callus', paid: true, turnsLeft: null }],
                 spikes: { ...initProgramLedger().spikes, thorns: 5, reflect: 50, reflectTurns: 2 },
             },
         });
         const played = paid(state);
-        // Forfeit Strike SACRIFICE 4: Callus DEALs 4, TETHER DEALs 4, then the card's 16 and the second 16.
+        // SACRIFICE 4: the Global DEALs 4, TETHER DEALs 4, then the card's 16 and the second 16.
         expect(deals(played.events)).toEqual([4, 4, 16, 16]);
         expect(of(played.events, 'vitae-sacrificed')).toHaveLength(1);
         expect(secondDieOffer(state, 'h0', 'b', 'a')).toMatchObject({ adds: 16 });
     });
 
     it('discards, EXILEs and lays its statuses once', () => {
-        // Mirror Barb: DISCARD 1, DEAL 3, REFLECT 75%.
-        const barb = paid(fight({ hand: ['df-p-04a', 'grey-ward', 'grey-ward', 'grey-ward'], hammer: true }));
+        const barb = paid(fight({ hand: ['test-barb', 'grey-ward', 'grey-ward', 'grey-ward'], hammer: true }));
         expect(of(barb.events, 'cards-discarded')).toHaveLength(1);
         expect(barb.state.hand).toHaveLength(2);
         expect(barb.state.program?.spikes.reflect).toBe(75);
         expect(deals(barb.events)).toEqual([3, 3]);
-        const exiled = paid(fight({ hand: ['bp-p-07b'], hammer: true, program: { lostThisCombat: 8 } }));
-        expect(exiled.state.program?.exiled).toEqual(['bp-p-07b']);
+        const exiled = paid(fight({ hand: ['test-tally'], hammer: true, program: { lostThisCombat: 8 } }));
+        expect(exiled.state.program?.exiled).toEqual(['test-tally']);
         expect(of(exiled.events, 'card-exiled')).toHaveLength(1);
         expect(deals(exiled.events)).toEqual([8, 8]);
     });
@@ -223,7 +253,7 @@ describe('the Cradle Hammer: the second landing and its cap', () => {
     });
 
     it('leaves the state and the seeded rng alone when only asked', () => {
-        const state = fight({ hand: ['bp-p-01a'], hammer: true });
+        const state = fight({ hand: ['test-forfeit'], hammer: true });
         const before = deepClone(state);
         const seed = getRng().getState();
         secondDieOffer(state, 'h0', 'b');
@@ -244,11 +274,11 @@ describe('the Cradle Hammer: refusals spend nothing', () => {
     });
 
     it('refuses a Spell that deals damage', () => {
-        refused(fight({ hand: ['bp-p-09b'], hammer: true }), /only an Attack/);
+        refused(fight({ hand: ['test-spell'], hammer: true }), /only an Attack/);
     });
 
     it('refuses a die of the wrong colour', () => {
-        const state = fight({ hand: ['bp-p-01a'], hammer: true });
+        const state = fight({ hand: ['test-forfeit'], hammer: true });
         refused({ ...state, dice: [die('a', 'wild'), die('b', 'mind')] }, /colors must match/);
     });
 
@@ -263,13 +293,13 @@ describe('the Cradle Hammer: refusals spend nothing', () => {
     });
 
     it('refuses an attack with no DEAL right now', () => {
-        const cup = fight({ hand: ['mc-m-10c'], hammer: true });
+        const cup = fight({ hand: ['test-cup'], hammer: true });
         refused({ ...cup, enemy: { ...cup.enemy, health: 500 } }, /no DEAL right now/);
-        refused(fight({ hand: ['bp-p-07b'], hammer: true }), /no DEAL right now/);
+        refused(fight({ hand: ['test-tally'], hammer: true }), /no DEAL right now/);
     });
 
-    it('takes the second die on Overflowing Cup at the foe’s max VITAE', () => {
-        expect(deals(paid(fight({ hand: ['mc-m-10c'], hammer: true })).events)).toEqual([9, 9]);
+    it('takes the second die on a conditional DEAL once it holds', () => {
+        expect(deals(paid(fight({ hand: ['test-cup'], hammer: true })).events)).toEqual([9, 9]);
     });
 
     it('refuses a second use in a turn, and allows one the next turn', () => {
@@ -292,7 +322,7 @@ describe('the Cradle Hammer: refusals spend nothing', () => {
     });
 
     it('spends nothing when the first die is refused', () => {
-        const state = fight({ hand: ['bp-p-01a'], hammer: true });
+        const state = fight({ hand: ['test-forfeit'], hammer: true });
         const bad = paid({ ...state, dice: [die('a', 'mind'), die('b', 'wild')] });
         expect(bad.state.dice.map(d => d.state)).toEqual(['available', 'available']);
         expect(bad.state.iron?.turn).toEqual({});
@@ -302,22 +332,22 @@ describe('the Cradle Hammer: refusals spend nothing', () => {
 describe('the Dark-Rule Habit: the FREE line twice', () => {
     it('gives everything twice and pays the SACRIFICE once', () => {
         const played = free(fight({
-            hand: ['bp-p-01a'], habit: true,
-            program: { globals: [{ uid: 'g1', cardId: 'bp-p-10c', paid: true, turnsLeft: null }] },
+            hand: ['test-forfeit'], habit: true,
+            program: { globals: [{ uid: 'g1', cardId: 'test-callus', paid: true, turnsLeft: null }] },
         }));
-        // Callus answers the one SACRIFICE once; the card's DEAL 7 lands twice.
+        // The Global answers the one SACRIFICE once; the card's DEAL 7 lands twice.
         expect(deals(played.events)).toEqual([2, 7, 7]);
         expect(of(played.events, 'vitae-sacrificed')).toHaveLength(1);
         expect(played.state.player.health).toBe(98);
         expect(of(played.events, 'card-played')).toHaveLength(1);
-        expect(played.state.discard).toEqual(expect.arrayContaining(['bp-p-01a']));
+        expect(played.state.discard).toEqual(expect.arrayContaining(['test-forfeit']));
         expect(of(played.events, 'iron-fired')).toEqual([
             { kind: 'iron-fired', rule: 'free-twice', itemId: HABIT, itemName: 'The Dark-Rule Habit', amount: 1 },
         ]);
     });
 
-    it('replays a chosen SACRIFICE amount without paying it again', () => {
-        const played = free(fight({ hand: ['bp-e-02d'], habit: true }));
+    it('pays none of a line’s SACRIFICES on the second landing', () => {
+        const played = free(fight({ hand: ['test-pinpricks'], habit: true }));
         expect(of(played.events, 'vitae-sacrificed')).toHaveLength(2);
         expect(played.state.player.health).toBe(98);
     });
@@ -343,7 +373,7 @@ describe('the Dark-Rule Habit: the FREE line twice', () => {
     });
 
     it('is not used up by a refused play', () => {
-        const state = fight({ hand: ['bp-p-01a', 'grey-ward'], habit: true, vitae: 2 });
+        const state = fight({ hand: ['test-forfeit', 'grey-ward'], habit: true, vitae: 2 });
         const broke = free(state);
         expect(broke.events).toEqual([expect.objectContaining({ kind: 'effect-fizzled' })]);
         expect(broke.state.iron?.turn.habitUsed).toBeUndefined();
@@ -353,7 +383,7 @@ describe('the Dark-Rule Habit: the FREE line twice', () => {
     });
 
     it('stops at a kill on the first landing', () => {
-        for (const cardId of ['bp-p-01a', 'grey-strike']) {
+        for (const cardId of ['test-forfeit', 'grey-strike']) {
             const state = fight({ hand: [cardId], habit: true });
             const played = free({ ...state, mercyCheckChance: 0, enemy: { ...state.enemy, health: 1 } });
             expect(played.state.finalOutcome).toBe('victory');
@@ -363,7 +393,7 @@ describe('the Dark-Rule Habit: the FREE line twice', () => {
     });
 
     it('does not echo again through another echo', () => {
-        const state = fight({ hand: ['bp-p-01a'], habit: true, program: { nextTwice: true } });
+        const state = fight({ hand: ['test-forfeit'], habit: true, program: { nextTwice: true } });
         const played = free(state);
         expect(of(played.events, 'vitae-sacrificed')).toEqual([expect.objectContaining({ amount: 2, counted: 4 })]);
         expect(deals(played.events)).toEqual([7, 7]);
