@@ -1830,6 +1830,12 @@
       "kind": "coupling",
       "from": "area:Combat",
       "to": "area:Character",
+      "file": "axiomancer-mechanics/src/Combat/iron/worn.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Combat",
+      "to": "area:Character",
       "file": "axiomancer-mechanics/src/Combat/stat-scaling.ts"
     },
     {
@@ -2101,6 +2107,12 @@
       "from": "area:Combat",
       "to": "area:Items",
       "file": "axiomancer-mechanics/src/Combat/combat.stage-profiles.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Combat",
+      "to": "area:Items",
+      "file": "axiomancer-mechanics/src/Combat/iron/worn.ts"
     },
     {
       "kind": "coupling",
