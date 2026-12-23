@@ -155,3 +155,14 @@ Defaults taken: the HazardCard `GOTHIC_CAP_EM` constant is kept (measured, not f
 
 - The DRAFT mark for names and item text is in `axiomancer-mechanics/docs/equipment.md`: `Items/` is under the comment ratchet, so the library takes no comment.
 - The once-a-turn flags and the unpaid-scrap count are cleared by one shared helper, `Combat/iron/worn.ts`, so no rule file has to.
+
+- The search never takes a lord's VITAE under half of his first number, so he stays a lord's fight.
+
+- A foe that counts spent Conviction reads the drop between two states, so a broken chain's cost is taken off it through `ironConvictionForfeited`.
+- `iron.chain` holds the colours under the live Surge chain; `momentumV2` still says whether a chain is live.
+
+- `resolveCombatPhase` resolves the threat without `endTurn`, so like the dice bank, the Harness levy is not paid on that batch path. The app and the sim's play phase call `endTurn`.
+- The levy opens no program ledger: a fight with none counts damage taken nowhere either.
+
+- The board asks `secondDieOffer(state, uid, secondDieId, firstDieId, x)` and passes the second die as the seventh argument of `playCombatCard`.
+- A gold die the Habit leaves dead is written as a rolled miss, with `deadened: true` to say why.

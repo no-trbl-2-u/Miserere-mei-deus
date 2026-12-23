@@ -111,6 +111,13 @@
 
 ## Pending
 
+### [ ] [tests] `PR body:Acceptance A13`: A13 (grey wins 25% to 35% against each lord, seeds 1 and 1001) is ticked with no test or command… (PR #2169 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2169 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2169#issuecomment-7982209086). `PR body:Acceptance A13`: [tests] A13 (grey wins 25% to 35% against each lord, seeds 1 and 1001) is ticked with no test or command that re-measures it. The Act Boss gets a recorded-search test plus a live re-measure of its pick; the lords have neither, so a later sim or engine change could leave them out of band with every test still green.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [finding] `enemy.library.ts:2502`: The comment "authored at library level 8" is wrong: boss move numbers are authored at… (PR #2167 review, 2026-12-23)
 - category: finding
 - impact: 5

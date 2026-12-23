@@ -207,7 +207,7 @@ The band is read at the app's VITAE (T, 2026-12-23; the last row), where the pro
 | Collier | 19 to 21 | 55% to 35% | 99% to 97% | 100% to 99% | 100% to 100% |
 | Beaconward | 20 to 27 | 100% to 68% | 100% to 99% | 100% to 100% | 100% to 100% |
 
-Only their levels move; their numbers stay.
+Their levels move to the arrival level. **Confirmed by T (2026-12-23):** their numbers move too, superseding "their numbers stay": the grey starting deck should win about 30% against each, at the app's VITAE. Only each lord's own VITAE and the damage and WARD digits of his moves and riders change.
 
 - **Confirmed by T (2026-12-23):** the band is read at the app's VITAE (live VITAE: the foe's measured VITAE times `LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER`, 2 today), what the phone stages, not at the measured VITAE call 10 and 127's A11 read. The probe's L30 setting gives 5% / 21% there, so the search starts weaker than it (less VITAE or smaller digits) and works up.
 - **[T to confirm #2]** The grey starting deck wins 0% against the Creditor. Default: accept it; he is the act's deck check. Alternative: give the grey deck a floor T names.
@@ -231,7 +231,7 @@ No card, deck, keyword, relic or engine constant changes, and no normal or elite
 
 ## Chunks
 
-Measure: 1 open · 11 closed · next A13
+Measure: 1 open · 12 closed · next A14
 
 - [ ] **321.9** Portraits for the nine new foes (owner-led) · M · closes A9 · needs — · alias: EN4i
   - The art department makes candidates; T picks; the pick ships with its provenance (D?art-licensed). Held for T.
