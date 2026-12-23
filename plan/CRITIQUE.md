@@ -67,6 +67,15 @@
 
 ## Pending
 
+### [MED] combat / mobile — Transfusion's PAID line is cut off on the hand card
+- pass: 326.3 blind read (web export, 2026-12-23); not caused by PR #2164
+- viewport: mobile
+- category: visual
+- observation: on the 120 by 176 pt hand card Transfusion's PAID line needs 4 rows in a 3-row clamp, so it ends "at the start of your ne / turn".
+- evidence: web export hand card. Likely place: `paidLineFit`, as used in `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx`.
+- suggested fix: fit the line into three rows (a smaller step or shorter wrap) so no word is cut.
+- source: blind read
+
 ### [HIGH] combat / Act Boss — no searched Creditor setting gives the boss check on both seeds
 - pass: 321.11
 - viewport: n/a (measured, not observed)

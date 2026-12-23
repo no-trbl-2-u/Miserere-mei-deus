@@ -33,6 +33,7 @@ import type { GameState } from '../../Game/types';
 import {
     initializeCombatEncounter, rollEncounterDice, playCombatCard, resolveThreatPhase, startTurn,
 } from '../../Combat/combat.engine';
+import { initProgramLedger, type ProgramLedger } from '../../Combat/combat.card-program';
 import { programFaceText } from '../../Combat/combat.cards';
 import { runOneEncounter } from '../../Combat/combat.encounter.sim';
 import { eliteRelicPool } from '../../Combat/combat.rewards';
@@ -348,5 +349,32 @@ describe('printed equals applied', () => {
             if (!playable) never.push(card.id);
         }
         expect(never).toEqual([]);
+    });
+});
+
+describe('the Cradle Hammer on the set’s uncapped lines', () => {
+    /** The PAID line with the Cradle Hammer worn and a second gold die, at `body`. */
+    function hammered(cardId: string, body: number, program: Partial<ProgramLedger>, x?: number): number[] {
+        const s = fight([cardId], { vitae: 50 });
+        const worn = { rule: 'second-die' as const, itemId: 'weapon-cradle-hammer', itemName: 'Cradle Hammer' };
+        const state: CombatEncounterState = {
+            ...s,
+            iron: { worn: [worn], turn: {} },
+            program: { ...initProgramLedger(), ...s.program, ...program },
+            player: { ...s.player, baseStats: { ...s.player.baseStats, body, heart: 5, mind: 5 } },
+            enemy: { ...s.enemy, health: 100000, maxHealth: 100000 },
+            dice: [{ ...WILD }, { ...WILD, id: 'w2' }],
+        };
+        const played = playCombatCard(state, { uid: 't0' }, true, 'w', undefined, x, 'w2');
+        return played.events.flatMap(e => (e.kind === 'damage-dealt' ? [e.amount] : []));
+    }
+
+    it('holds Weight of Grace to DEAL 16 at your body', () => {
+        expect(hammered('mc-p-06a', 5, { mercy: { total: 45, clock: 3 } })).toEqual([90, 16]);
+    });
+
+    it('holds Mended Wrath to DEAL 16 at your body', () => {
+        const heals = { times: 1, plus: 0, nextRadiance: 0, allRadianceDouble: false, healed: 40 };
+        expect(hammered('mc-p-07b', 5, { heals })).toEqual([88, 16]);
     });
 });

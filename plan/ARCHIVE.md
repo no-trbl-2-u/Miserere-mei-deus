@@ -998,3 +998,6 @@
 - 2026-12-23 · 326.2 (alias: FF1b) · Split tiles, hexagons and boxed numbers on card faces · 342fc370..79ce1b3b (#2160)
 - 2026-12-23 · 134.7 (alias: B7) · The Deck tab is the Ledger in every build · ba1e2a10..ba1e2a10 (#2166)
 - 2026-12-23 · 327.1 (alias: SI1a) · Six rule pieces exist, and the engine has their seams · 3037739f..6b9cbdd7 (#2168)
+- 2026-12-23 · 321.12 · Grey deck wins about 30% against both region lords · fd92d1a6..6bb9d78f (#2169)
+- 2026-12-23 · 327.2 (alias: SI1b) · The Hook, the Rake and the Irons now act · eeb996d4..eeb996d4 (#2170)
+- 2026-12-23 · 327.3 (alias: SI1c) · The Harness and Hammer resize the hand, Harness levies · 6c1bfc33..56754141 (#2172)

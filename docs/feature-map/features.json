@@ -167,7 +167,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts, axiomancer-mechanics/src/CLI/e2e/cli.docs-examples.engine.test.ts, axiomancer-mechanics/src/CLI/e2e/combat.cli.engine.test.ts, ..."
+        "source": "axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts, axiomancer-mechanics/src/CLI/chapter2-4-lords.engine.test.ts, axiomancer-mechanics/src/CLI/e2e/cli.docs-examples.engine.test.ts, ..."
       },
       "needsPitch": {
         "value": false,
@@ -1746,6 +1746,12 @@
       "kind": "coupling",
       "from": "area:Combat",
       "to": "area:Cards",
+      "file": "axiomancer-mechanics/src/Combat/iron/play-rules.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Combat",
+      "to": "area:Cards",
       "file": "axiomancer-mechanics/src/Combat/stat-scaling.ts"
     },
     {
@@ -1825,6 +1831,12 @@
       "from": "area:Combat",
       "to": "area:Character",
       "file": "axiomancer-mechanics/src/Combat/combat.stage-profiles.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:Combat",
+      "to": "area:Character",
+      "file": "axiomancer-mechanics/src/Combat/iron/play-rules.ts"
     },
     {
       "kind": "coupling",

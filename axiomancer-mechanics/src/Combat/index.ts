@@ -28,6 +28,8 @@ export type {
 // `heal`, also exported under the name `healCharacter`.
 export { heal as healCharacter } from './health';
 
+export type { SecondDieOffer } from './iron/play-rules';
+
 // ─── Hazard-pattern combat ───────────────────────────────────────────────────
 // The card-and-dice combat driver, built on the effects + card engines.
 export type {
@@ -47,6 +49,8 @@ export type {
 } from './combat.encounter.types';
 export {
     initializeCombatEncounter, rollEncounterDice, playCombatCard,
+    // The Cradle Hammer: may this PAID attack take a second die, and what would it add
+    secondDieOffer,
     resolveThreatPhase, processBetweenPhases,
     getCard,
     handCards, buildCombatSummary, finalBlowTier,

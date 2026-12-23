@@ -37,6 +37,7 @@ import { wordsOf } from './combat.enemy-words';
 import { elementsOnFoe, foeInferno, initElementState, weatherEvents, yourInferno } from './combat.elements';
 import { initProgramLedger } from './combat.card-program';
 import { initSpikeState, spikeEvents } from './combat.spikes';
+import { ironConvictionForfeited } from './iron/turn-rules';
 import type {
     CombatEncounterState, CombatEvent, CombatThreatAction, CombatThreatEffect, EnemyRidersState,
     ReflectedStatus,
@@ -855,7 +856,8 @@ type PlayStep = (before: CombatEncounterState, after: CombatEncounterState) => {
 function ledgerStep(before: CombatEncounterState, after: CombatEncounterState, spent?: number): { state: CombatEncounterState; events: CombatEvent[] } {
     if (!enemyCarriesRider(after.enemy, ['audit'])) return { state: after, events: [] };
     const scraps = Math.max(0, (after.scrapsThisTurn ?? 0) - (before.scrapsThisTurn ?? 0));
-    const n = scraps + (spent ?? Math.max(0, before.conviction - after.conviction));
+    const dropped = before.conviction - after.conviction - ironConvictionForfeited(before, after);
+    const n = scraps + (spent ?? Math.max(0, dropped));
     if (n <= 0) return { state: after, events: [] };
     return {
         state: { ...after, enemyRiders: { ...after.enemyRiders, ledger: (after.enemyRiders?.ledger ?? 0) + n } },
