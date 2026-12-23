@@ -1,7 +1,7 @@
 /**
  * The worn gear by the signature column: one small glyph per worn weapon,
  * armor or relic whose effect can fire this fight. Each `equipment-fired`
- * event pulses its piece's glyph (the log line is the presenter's, in
+ * or `iron-fired` event pulses its piece's glyph (the log line is the presenter's, in
  * `selectCombatLogLines`), so a trigger the player did not tap still shows
  * itself on the board.
  *
@@ -29,12 +29,12 @@ export function useGearFired(fx: CombatFx | undefined): Record<string, number> {
     useEffect(() => {
         if (!fx || seen.current === fx.seq) return;
         seen.current = fx.seq;
-        const fired = fx.events.filter((e) => e.kind === 'equipment-fired');
+        const fired = fx.events.filter((e) => e.kind === 'equipment-fired' || e.kind === 'iron-fired');
         if (fired.length === 0) return;
         setCounts((prev) => {
             const next = { ...prev };
             for (const e of fired) {
-                if (e.kind === 'equipment-fired') next[e.itemId] = (next[e.itemId] ?? 0) + 1;
+                if (e.kind === 'equipment-fired' || e.kind === 'iron-fired') next[e.itemId] = (next[e.itemId] ?? 0) + 1;
             }
             return next;
         });

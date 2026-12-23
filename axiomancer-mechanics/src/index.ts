@@ -73,6 +73,8 @@ export {
     initializeCombatEncounter, rollEncounterDice, playCombatCard,
     // The Cradle Hammer: may this PAID attack take a second die, and what would it add
     secondDieOffer,
+    // Climber's Irons: the chain's colours and what would advance it
+    ironSurgeReading,
     resolveThreatPhase, processBetweenPhases,
     getCard,
     handCards, buildCombatSummary, finalBlowTier,

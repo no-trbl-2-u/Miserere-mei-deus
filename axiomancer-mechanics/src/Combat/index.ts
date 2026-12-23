@@ -29,6 +29,7 @@ export type {
 export { heal as healCharacter } from './health';
 
 export type { SecondDieOffer } from './iron/play-rules';
+export { ironSurgeReading } from './iron/turn-rules';
 
 // ─── Hazard-pattern combat ───────────────────────────────────────────────────
 // The card-and-dice combat driver, built on the effects + card engines.

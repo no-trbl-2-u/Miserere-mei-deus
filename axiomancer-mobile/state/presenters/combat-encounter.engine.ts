@@ -38,6 +38,8 @@ import {
     type SpikeReading,
     hasEnemyPhases, nextEnemyPhaseIndex, playLimitBlock,
     lampOf, intentsInTheDark, baitSet,
+    // The smiths' rule pieces: the any-order chain and the two item libraries.
+    ironSurgeReading, weaponLibrary, armorLibrary,
 } from '@mechanics';
 // The keep causeway (phase EN1l): the toll button and the TOLL and TIDE chips.
 import {
@@ -357,6 +359,8 @@ export interface CombatDieVM {
     /** An OVERHEAT crack forced this die's color
      *  all-miss this round; it reads as a distinct struck-out state. */
     cracked?: boolean;
+    /** A rolled gold die a worn piece turned dead (its face reads `miss`). */
+    deadened?: boolean;
 }
 /**
  * THE COLOR LAW, UI-side: the board PREVENTS illegal die placement rather
@@ -604,8 +608,14 @@ export interface CombatMomentumV2VM {
     chain: WheelStance[];
     /** The chain length that surges (`MOMENTUM_SURGE_LENGTH`). */
     surgeAt: number;
-    /** The stance that ADVANCES the chain next (null when no chain). */
+    /** The stance that ADVANCES the chain next (null when no chain, and
+     *  when the chain takes any order: read `anyOf`). */
     next: WheelStance | null;
+    /** The chain takes any three colours in any order (a worn piece's rule). */
+    anyOrder: boolean;
+    /** Under `anyOrder`, the colours that advance the live chain (empty when
+     *  there is no chain, or the wheel's one `next` applies). */
+    anyOf: WheelStance[];
     /** LOUD state — the chain just BROKE to null. */
     broke: boolean;
     /** Celebratory state — the chain just SURGED (gold die granted). */
@@ -1288,6 +1298,7 @@ function diceVM(state: CombatEncounterState): CombatDieVM[] {
             draggable: !isMiss && !isX && !spent,
             ...(face ? { face } : {}),
             ...(cracked ? { cracked: true } : {}),
+            ...(d.deadened ? { deadened: true } : {}),
         };
     });
     // The Reserve renders in the same tray as a second power source.
@@ -2632,18 +2643,20 @@ function momentumV2VM(state: CombatEncounterState): CombatMomentumV2VM {
             if (ev.kind === 'momentum-advanced') break;  // a live chain formed after
         }
     }
-    const next = color ? nextChainColor(color) : null;
+    const irons = ironSurgeReading(state);
+    const next = color && !irons ? nextChainColor(color) : null;
+    const anyOf = color && irons ? irons.next : [];
     const surgeAt = MOMENTUM_SURGE_LENGTH;
     // The played sequence, reconstructed backwards from the chain's end: link i
     // sits (length-1-i) steps BEFORE `color` in the cyclic chain order.
-    const chain: WheelStance[] = color === null ? [] : Array.from({ length }, (_u, i) => {
+    const chain: WheelStance[] = color === null ? [] : irons ? irons.chain : Array.from({ length }, (_u, i) => {
         const at = MOMENTUM_CHAIN_ORDER.indexOf(color) - (length - 1 - i);
         return MOMENTUM_CHAIN_ORDER[((at % MOMENTUM_CHAIN_ORDER.length) + MOMENTUM_CHAIN_ORDER.length) % MOMENTUM_CHAIN_ORDER.length];
     });
     return {
-        color, length, chain, surgeAt, next, broke, surged,
+        color, length, chain, surgeAt, next, anyOrder: !!irons, anyOf, broke, surged,
         colorHex: color ? STANCE_COLORS[color] : HUE.inertGrey,
-        a11y: momentumV2A11y({ color, length, next, surgeAt, broke, surged }),
+        a11y: momentumV2A11y({ color, length, next, anyOrder: !!irons, anyOf, surgeAt, broke, surged }),
     };
 }
 
@@ -2674,9 +2687,20 @@ const GEAR_SUB: Record<'weapon' | 'armor' | 'relic', CombatWornGearVM['sub']> = 
 };
 
 function wornGearVM(state: CombatEncounterState): CombatWornGearVM[] {
-    return (state.equipmentEffects?.worn ?? []).map((w) => ({
+    const fired = (state.equipmentEffects?.worn ?? []).map((w) => ({
         itemId: w.itemId, name: w.itemName, sub: GEAR_SUB[w.slot], line: equipmentEffectLine(w.effect) ?? '',
     }));
+    // A rule piece has no trigger, so it is not in `equipmentEffects`: it
+    // gets its slot from `iron`, so `iron-fired` has a chip to light.
+    const rules = (state.iron?.worn ?? []).map((w) => {
+        const weapon = weaponLibrary.find((p) => p.id === w.itemId);
+        const piece = weapon ?? armorLibrary.find((p) => p.id === w.itemId);
+        return {
+            itemId: w.itemId, name: w.itemName, sub: GEAR_SUB[weapon ? 'weapon' : 'armor'],
+            line: equipmentEffectLine(piece?.effect) ?? '',
+        };
+    });
+    return [...fired, ...rules];
 }
 
 function dieGearRailVM(state: CombatEncounterState): CombatDieGearRailVM {

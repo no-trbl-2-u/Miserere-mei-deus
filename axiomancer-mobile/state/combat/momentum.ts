@@ -17,6 +17,10 @@ export function momentumV2A11y(m: {
     color: WheelStance | null;
     length: number;
     next: WheelStance | null;
+    /** The chain takes any order (a worn piece's rule). */
+    anyOrder?: boolean;
+    /** Under `anyOrder`, the colours that advance the live chain. */
+    anyOf?: readonly WheelStance[];
     surgeAt: number;
     broke: boolean;
     surged: boolean;
@@ -25,11 +29,26 @@ export function momentumV2A11y(m: {
         return 'Momentum SURGED — a wild momentum die waits in your tray; the chain resets.';
     }
     if (m.broke) {
+        if (m.anyOrder) {
+            return 'Momentum BROKEN — a repeated colour collapsed the chain. Play any coloured card to start again.';
+        }
         return 'Momentum BROKEN — the chain collapsed to nothing. Play the right next colour to rebuild it.';
     }
     if (m.color === null || m.length === 0) {
         return 'No momentum — play any coloured card to start the chain.';
     }
+    if (m.anyOrder) {
+        return `Momentum ${m.length} of ${m.surgeAt} — any order;`
+            + ` ${(m.anyOf ?? []).map((c) => c.toUpperCase()).join(' or ')} to advance.`;
+    }
     return `Momentum ${m.length} of ${m.surgeAt} — chain on ${m.color.toUpperCase()};`
         + ` next colour ${m.next?.toUpperCase() ?? ''} to advance.`;
 }
+
+/** The momentum popup while the chain takes any order, in place of the
+ *  wheel's `def` and `meta`. */
+export const MOMENTUM_ANY_ORDER_GLOSS = {
+    def: 'Play three different colours, in any order. Each new colour lights the next node. '
+        + 'A colour already lit breaks the chain and costs 1 Conviction, if you have any.',
+    meta: 'a repeated colour resets · the GHOST die lasts until spent or the fight ends',
+} as const;

@@ -20,7 +20,7 @@ import {
 } from '../combat.engine';
 import { advanceMomentumV2, SURGE_DIE_PREFIX } from '../combat.upgradeable-dice';
 import type { CombatEncounterState, CombatEvent, CombatManaDie, WheelStance } from '../combat.encounter.types';
-import { ironAdvanceSurge, ironBankDice, ironRipenReserve, ironScrap } from './turn-rules';
+import { ironAdvanceSurge, ironBankDice, ironRipenReserve, ironScrap, ironSurgeReading } from './turn-rules';
 
 registerSandboxCards((['heart', 'body', 'mind'] as const).map(color => ({
     id: `it-${color}`, name: `IT ${color}`, color, description: 'chain fixture', tier: 1,
@@ -298,5 +298,17 @@ describe("the Climber's Irons", () => {
         const broke = play(one, 'heart');
         expect(broke.state.conviction).toBe(2);
         expect(broke.state.enemyRiders?.ledger ?? 0).toBe(0);
+    });
+});
+
+describe("the Irons' reading for the board", () => {
+    it('is null unless the Irons are worn', () => {
+        expect(ironSurgeReading(chain(fight(), 'heart'))).toBeNull();
+    });
+
+    it('offers every colour with no chain, then the colours not yet in it, in the played order', () => {
+        expect(ironSurgeReading(fight(IRONS))).toEqual({ chain: [], next: ['heart', 'body', 'mind'] });
+        expect(ironSurgeReading(chain(fight(IRONS), 'mind'))).toEqual({ chain: ['mind'], next: ['heart', 'body'] });
+        expect(ironSurgeReading(chain(fight(IRONS), 'mind', 'heart'))).toEqual({ chain: ['mind', 'heart'], next: ['body'] });
     });
 });
