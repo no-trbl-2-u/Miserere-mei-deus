@@ -78,6 +78,13 @@ export interface CombatManaDie {
      * Absent on dice that are not rolled (GHOST/forged dice, state literals).
      */
     face?: 'special' | 'mana' | 'miss';
+    /**
+     * A rolled gold die a worn rule left dead (`combat/iron/play-rules.ts`). It
+     * is written exactly as a rolled miss (`face: 'miss'`, `state: 'locked'`),
+     * so every read of a die treats it as one; this flag only says why. Absent
+     * on every other die.
+     */
+    deadened?: boolean;
 }
 
 // ---------------------------------------------------------------------------

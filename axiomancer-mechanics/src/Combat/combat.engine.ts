@@ -76,6 +76,7 @@ import {
     programElementFoeTurnStart, programFrozenCheck, programElementDrift,
     programSpikeStrike, programSpikeDrift, programDiscardShortfall, type DiscardShortfall,
     programSpikeAttackStart, programHoldsGuard, programOnScrap, programMercyFoeTurnStart, playSpecialPayload, programEndYourTurn,
+    type OwnDeals,
 } from './combat.card-program';
 import {
     programPaySacrifice, programSacrificeCost, programSacrificeShortfall, SACRIFICE_FLOOR_REASON,
@@ -83,9 +84,12 @@ import {
 import { weatherEvents } from './combat.elements';
 import { equipmentTurnStart, fireEquipment, initEquipmentDice, initEquipmentEffects } from './combat.equipment-effects';
 import { ironHandTarget, ironTurnEndLevy } from './iron/hand-rules';
-import { ironTurnStartDice } from './iron/play-rules';
+import {
+    hammerCap, ironFreeTwice, ironFreeTwiceUsed, ironSecondLanding, ironTurnStartDice, secondDieBlock,
+    secondLandingSize, type SecondDieOffer,
+} from './iron/play-rules';
 import { ironAdvanceSurge, ironBankDice, ironRipenReserve, ironScrap } from './iron/turn-rules';
-import { initIronState, ironTurnReset } from './iron/worn';
+import { initIronState, ironFired, ironTurnReset } from './iron/worn';
 import { spikeEvents } from './combat.spikes';
 import { TANGLE_FREE_REFUSAL, cutGuardGain, soakDealWithWard, unbrokenPayout } from './combat.enemy-words';
 import {
@@ -522,6 +526,10 @@ function withLog(state: CombatEncounterState, events: CombatEvent[]): CombatEnco
  * Plays one card from hand. `useBottom` powers the full effect (costs the named
  * die, executes the card, drives impact + the die-refresh loop); the free top
  * action fires the card's authored FREE rider with no die.
+ *
+ * `secondDieId` is a second die on a PAID attack, for a worn rule that takes
+ * one (`secondDieOffer`). A play that cannot take it is refused and spends
+ * nothing.
  */
 export function playCombatCard(
     state: CombatEncounterState,
@@ -530,6 +538,7 @@ export function playCombatCard(
     dieId?: string,
     rng: () => number = defaultRng,
     x?: number,
+    secondDieId?: string,
 ): CombatTransition {
     if (state.phase !== 'phase-play') return { state, events: [] };
     const held = cardRef.uid
@@ -548,12 +557,20 @@ export function playCombatCard(
     if (held && !useBottom && (state.enemyWords?.tangle ?? 0) > 0) {
         return refuse(TANGLE_FREE_REFUSAL);
     }
-    const core = playCombatCardCore(state, cardRef, useBottom, dieId, rng, x);
+    if (held && secondDieId !== undefined) {
+        const offer = useBottom
+            ? secondDieOffer(state, held.uid, secondDieId, dieId, x)
+            : { ok: false as const, reason: 'only a PAID line takes a second die' };
+        if (!offer.ok) return refuse(offer.reason);
+    }
+    const core = playCombatCardCore(state, cardRef, useBottom, dieId, rng, x, secondDieId);
     // A Pledge moves the Act Boss's DEBT: FREE lends (+1), PAID repays (-1).
     // The Beaconward counts the dice you pay for his SIGNAL.
     const debtState = signalPaidAfterPlay(pledgeDebtAfterPlay(core.state, core.events), core.events);
     const played = debtState === core.state ? core : { ...core, state: debtState };
-    const words = enemyWordsAfterPlay(state, played.state, played.events, useBottom, dieId);
+    // A spent body die knocks a Barnacle off, whichever of a play's two dice it is.
+    const bodyDie = [dieId, secondDieId].find(id => played.events.some(e => e.kind === 'die-spent' && e.dieId === id && e.color === 'body'));
+    const words = enemyWordsAfterPlay(state, played.state, played.events, useBottom, bodyDie ?? dieId);
     // A rider that lengthens the next status you put on the foe.
     const lid = riderAfterPlay(state, words.state);
     // Hot WARD: each DEAL it soaked costs you VITAE.
@@ -575,6 +592,7 @@ function playCombatCardCore(
     dieId?: string,
     rng: () => number = defaultRng,
     x?: number,
+    secondDieId?: string,
 ): CombatTransition {
 
     const entry = cardRef.uid
@@ -586,24 +604,90 @@ function playCombatCardCore(
     if (!card) return { state, events: [] };
 
     // A program card resolves in combat.card-program.ts; BOON and momentum
-    // still run for its PAID play. `x` is the amount chosen for a
-    // "SACRIFICE any amount" line.
-    if (isProgramCard(card.id)) {
-        const withLedger = state.program ? state : { ...state, program: initProgramLedger() };
-        const pp = playProgramCard(withLedger, entry.uid, useBottom, dieId, PROGRAM_KIT, x);
-        if (pp.events.length === 0) return { state, events: [] };
-        const fizzled = pp.events.length === 1 && pp.events[0].kind === 'effect-fizzled';
-        if (fizzled) return { state: withLog(state, pp.events), events: pp.events };
-        const played = checkImmediateOutcome(withLog(pp.state, pp.events), pp.events, rng);
-        return applyBoonAndMomentumV2(state, played, card.stance, useBottom, rng);
-    }
+    // still run for its PAID play.
+    const habit = useBottom ? undefined : ironFreeTwice(state, card.id);
+    const again = habit ? ironFired(habit, 1) : undefined;
+    const line: LinePlay = useBottom && !isProgramCard(card.id)
+        ? playBottomAction(state, entry.uid, card, dieId)
+        : isProgramCard(card.id)
+            ? playProgramLine(state, entry.uid, useBottom, dieId, x, again)
+            : playTopAction(state, entry.uid, card, again);
+    if (line.events.length === 0) return { state, events: [] };
+    if (line.refused) return { state: withLog(state, line.events), events: line.events };
 
-    const transition = useBottom
-        ? playBottomAction(state, entry.uid, card, dieId, rng)
-        : playTopAction(state, entry.uid, card, rng);
+    let next = habit ? ironFreeTwiceUsed(line.state) : line.state;
+    const events = [...line.events];
+    if (secondDieId !== undefined && line.own) {
+        const second = ironSecondLanding(next, card.id, secondDieId, line.own);
+        next = second.state;
+        events.push(...second.events);
+    }
     // The BOON payload + the null-reset momentum chain; FREE plays
     // never touch either.
+    const transition = checkImmediateOutcome(withLog(next, events), events, rng);
     return applyBoonAndMomentumV2(state, transition, card.stance, useBottom, rng);
+}
+
+/** One card's line resolved, not yet logged or checked for an outcome. */
+interface LinePlay {
+    state: CombatEncounterState;
+    events: CombatEvent[];
+    /** What a PAID play's own DEALs sent. */
+    own?: OwnDeals;
+    /** The play was refused: nothing changed but the log. */
+    refused?: boolean;
+}
+
+/** A program card's line. `x` is the amount chosen for a "SACRIFICE any amount" line. */
+function playProgramLine(
+    state: CombatEncounterState, uid: string, useBottom: boolean, dieId: string | undefined,
+    x: number | undefined, again: CombatEvent | undefined,
+): LinePlay {
+    const withLedger = state.program ? state : { ...state, program: initProgramLedger() };
+    const pp = playProgramCard(withLedger, uid, useBottom, dieId, PROGRAM_KIT, x, again);
+    return { ...pp, refused: pp.events.length === 1 && pp.events[0].kind === 'effect-fizzled' };
+}
+
+/** The die a dry run powers its card with: gold, so it passes the color law, and on no table. */
+const PROBE_DIE: CombatManaDie = { id: 'second-die-probe', color: 'wild', face: 'mana', state: 'available', temporary: false };
+
+/**
+ * May the hand card `uid` take `secondDieId` as a second die on its PAID line,
+ * and what would that add? `adds` is the DEAL of the second landing, capped,
+ * before the foe's WARD (0 = the first landing already ends the fight, and the
+ * die is kept). Pure: the state and the seeded rng are left as they were.
+ *
+ * @param firstDieId - The die already staged on the card, if any.
+ * @param x - The amount chosen for a "SACRIFICE any amount" line.
+ * @example secondDieOffer(state, 'c3', 't2-u-body', 't2-u-wild') // { ok: true, adds: 25, cap: 25 }
+ */
+export function secondDieOffer(
+    state: CombatEncounterState, uid: string, secondDieId: string, firstDieId?: string, x?: number,
+): SecondDieOffer {
+    const entry = state.hand.find(h => h.uid === uid);
+    const card = entry ? getCard(entry.cardId) : null;
+    if (!entry || !card) return { ok: false, reason: 'not in hand' };
+    const curfew = playLimitBlock(state);
+    if (curfew) return { ok: false, reason: curfew };
+    const block = secondDieBlock(state, card.id, firstDieId, secondDieId);
+    if (block) return { ok: false, reason: block };
+
+    const rng = getRng();
+    const seed = rng.getState();
+    const probe = { ...state, dice: [...state.dice, PROBE_DIE] };
+    const line = isProgramCard(card.id)
+        ? playProgramLine(probe, uid, true, PROBE_DIE.id, x, undefined)
+        : playBottomAction(probe, uid, card, PROBE_DIE.id);
+    rng.setState(seed);
+    if (line.refused || !line.own) {
+        const why = line.events.find(e => e.kind === 'effect-fizzled');
+        return { ok: false, reason: why?.kind === 'effect-fizzled' ? why.message : 'this card cannot be played' };
+    }
+    const cap = hammerCap(state.player.baseStats);
+    if (isDefeated(line.state.enemy)) return { ok: true, adds: 0, cap };
+    const adds = secondLandingSize(state, line.own);
+    if (adds <= 0) return { ok: false, reason: 'this attack has no DEAL right now' };
+    return { ok: true, adds, cap };
 }
 
 /**
@@ -999,8 +1083,8 @@ function playTopAction(
     state: CombatEncounterState,
     uid: string,
     card: CombatCard,
-    rng: () => number,
-): CombatTransition {
+    again: CombatEvent | undefined,
+): LinePlay {
     const sourceCard = lookupCard(card.id);
     const events: CombatEvent[] = [
         { kind: 'card-played', cardId: card.id, useBottom: false, dieId: null },
@@ -1014,10 +1098,13 @@ function playTopAction(
     const playerPrePlay = intensityMap(state.player.effects);
     if (sourceCard?.free) {
         next = applyRiderToState(next, card.id, sourceCard.free, events);
+        if (again && !isDefeated(next.enemy) && !isDefeated(next.player)) {
+            events.push(again);
+            next = applyRiderToState(next, card.id, sourceCard.free, events);
+        }
     }
     next = fireFreePlayClock(next, enemyPrePlay, playerPrePlay, events);
-    next = withLog(next, events);
-    return checkImmediateOutcome(next, events, rng);
+    return { state: next, events };
 }
 
 /**
@@ -1031,8 +1118,7 @@ function playBottomAction(
     uid: string,
     card: CombatCard,
     dieId: string | undefined,
-    rng: () => number,
-): CombatTransition {
+): LinePlay {
     const sourceCard = lookupCard(card.id);
     if (!sourceCard) return { state, events: [] };
 
@@ -1045,7 +1131,7 @@ function playBottomAction(
     let poweringSource: 'reserve' | 'floating' | 'tray';
     if (dieId === undefined) {
         const events: CombatEvent[] = [{ kind: 'effect-fizzled', cardId: card.id, effectId: '', message: 'choose a die to power this card' }];
-        return { state: withLog(state, events), events };
+        return { state, events, refused: true };
     }
     const banked = reserveIn.find(d => d.id === dieId);
     const floating = state.dice.find(d => d.id === dieId && d.floating && d.state === 'available');
@@ -1066,7 +1152,7 @@ function playBottomAction(
                 ? 'a miss face is dead — it powers nothing this round'
                 : 'that die cannot power this card',
         }];
-        return { state: withLog(state, events), events };
+        return { state, events, refused: true };
     }
 
     // 1b. THE COLOR LAW: a die can only power a
@@ -1079,7 +1165,7 @@ function playBottomAction(
             kind: 'effect-fizzled', cardId: card.id, effectId: '',
             message: `a ${powering.color} die cannot power a ${card.stance} card — colors must match`,
         }];
-        return { state: withLog(state, events), events };
+        return { state, events, refused: true };
     }
 
     // 2. Every play lands at its printed numbers: the die that powers it
@@ -1156,6 +1242,7 @@ function playBottomAction(
     // VULNERABLE), and what they pay (HEAL, GUARD, Conviction, draw) rides
     // on `gear` into the play's result.
     let gear: CombatEncounterState = state;
+    const own: OwnDeals = { sent: 0, preVuln: 0 };
     for (const mech of mechs) {
         if (mech.kind !== 'deal') continue;
         if (isDefeated(enemy)) break;
@@ -1167,7 +1254,10 @@ function playBottomAction(
         const pending = gear.program?.nextDealBonus ?? 0;
         if (pending > 0 && gear.program) gear = { ...gear, program: { ...gear.program, nextDealBonus: 0 } };
         const base = scaleFor(mech.amount, stats, 'body', 'one-shot') + fired.bonus + pending + getDamageTakenFlat(enemy);
-        const warded = soakDealWithWard(wardState, base, scalePlayerHit({ base, vulnMult }), events);
+        const sent = scalePlayerHit({ base, vulnMult });
+        own.sent += sent;
+        own.preVuln += base;
+        const warded = soakDealWithWard(wardState, base, sent, events);
         wardState = warded.state;
         const dmg = warded.dealt;
         if (dmg <= 0) continue;
@@ -1271,8 +1361,7 @@ function playBottomAction(
     } else {
         next = discardEntry(next, uid);
     }
-    next = withLog(next, events);
-    return checkImmediateOutcome(next, events, rng);
+    return { state: next, events, own };
 }
 
 
