@@ -68,22 +68,18 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 `max_age`, the loop asks T once (an issue), never releases it:
 
 
-- **119.3** · attended: T does this one (BV1c) · since: 2026-11-01 · until: T's word · max_age: 55d
-- **123.1** · attended: T does this one (PF2) · since: 2026-11-01 · until: T's word · max_age: 55d
-- **146.7** · owner-led: art is owner-only (D88) (AP1g) · since: 2026-11-04 · until: T's word · max_age: 52d
-- **131.1** · attended: T does this one (SB1) · since: 2026-11-01 · until: T's word · max_age: 55d
-- **133.9** · attended: T does this one (NX1i) · since: 2026-11-01 · until: T's word · max_age: 55d
-- **134.2** · owner-led: T's session 2026-09-28 (B1) · since: 2026-11-01 · until: 2026-12-26 · max_age: 55d
-- **134.4** · owner-led: T's session 2026-09-28 (B6) · since: 2026-11-01 · until: T's word · max_age: 55d
-- **134.5** · owner-led: T's session 2026-09-28 (B2) · since: 2026-11-03 · until: 2026-12-26 · max_age: 53d
-- **134.9** · owner-led: T's session 2026-09-28 (B9) · since: 2026-11-01 · until: T's word · max_age: 55d
+- **119.3** · attended: T does this one (BV1c) · since: 2026-11-01 · until: T's word · max_age: 91d
+- **123.1** · attended: T does this one (PF2) · since: 2026-11-01 · until: T's word · max_age: 91d
+- **146.7** · owner-led: art is owner-only (D88) (AP1g) · since: 2026-11-04 · until: T's word · max_age: 88d
+- **134.4** · owner-led: T's session 2026-09-28 (B6) · since: 2026-11-01 · until: T's word · max_age: 91d
+- **134.9** · owner-led: T's session 2026-09-28 (B9) · since: 2026-11-01 · until: T's word · max_age: 91d
 - **325.2** · owner-led: art is owner-only (D88); T paints the grey sheet (GW1b) · since: 2026-12-21 · until: T's word · max_age: 60d
 - **321.9** · owner-led: art is owner-only (D88) (EN4i) · since: 2026-12-21 · until: T's word · max_age: 30d
 - **322.1** · owner-led: T holds the labyrinth until Act 2 is written (LB1a) · since: 2026-12-21 · until: T's word · max_age: 60d
 
 - **166.2** · attended: T does this one (CK1b) · since: 2026-11-09 · until: T's word · max_age: 60d
 - **166.3** · attended: T does this one (CK1c) · since: 2026-11-09 · until: T's word · max_age: 60d
-- **166.4** · attended: T does this one (CK1d) · since: 2026-11-09 · until: 2026-12-23 · max_age: 60d
+- **166.4** · attended: T does this one (CK1d) · since: 2026-11-09 · until: 2027-01-31 · max_age: 83d
 - **166.5** · attended: T does this one (CK1e) · since: 2026-11-09 · until: T's word · max_age: 60d
 - **166.6** · attended: T does this one (CK1f) · since: 2026-11-09 · until: T's word · max_age: 60d
 - **191.12** · attended: T votes the two card A/B ballots and rules on the guidance (DT1k) · since: 2026-12-08 · until: T's word · max_age: 45d
@@ -106,16 +102,14 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 166 | T's checks, in one place | [166-ck1-ts-checks.md](166-ck1-ts-checks.md) | planned | 5 left |
 | 119 | Ballots on the phone, verdicts in D1 | [119-bv1-ballot-verdicts.md](119-bv1-ballot-verdicts.md) | planned | 1 left |
 | 123 | Combat SVG rasterisation | [123-pf2-combat-svg-raster.md](123-pf2-combat-svg-raster.md) | planned | 1 left |
-| 131 | Set bonuses: T's design session | [131-sb1-set-bonuses.md](131-sb1-set-bonuses.md) | planned | 1 left |
-| 133 | Miserere on nexus v2, and kept current with it | [133-nx1-nexus-v2.md](133-nx1-nexus-v2.md) | planned | 1 left |
-| 134 | The owner-led rebuild sessions (B-track) | [134-owner-led-rebuild-sessions.md](134-owner-led-rebuild-sessions.md) | planned | 4 left |
+| 134 | The owner-led rebuild sessions (B-track) | [134-owner-led-rebuild-sessions.md](134-owner-led-rebuild-sessions.md) | planned | 2 left |
 | 191 | Card drafting learns from T's ballot picks | [191-dt1-card-draft-tuning.md](191-dt1-card-draft-tuning.md) | planned | 1 left |
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (held: T, 2026-12-07) | 2 left |
 | 328 | An upgraded card keeps its own painting, and wears gold corners that say it was upgraded | [328-ua1-upgraded-card-art.md](328-ua1-upgraded-card-art.md) | planned (T, 2026-12-23; T picked gold corners and foil) | 3 left |
 | 326 | A card's FREE play reads at a glance: glyph, two-tone tile, or a hex that points at the PAID line | [326-ff1-free-line-faces.md](326-ff1-free-line-faces.md) | planned (T's pitch, 2026-12-22; T merges) | 1 left |
 | 323 | Card sessions: the four live families made whole, then the first pair bridge, then a fifth family | [323-ls1-card-sessions.md](323-ls1-card-sessions.md) | planned (T's stand-in, 2026-12-21; T merges) | 4 left |
-| 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 1 left |
+| 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 2 left |
 | 322 | The labyrinth becomes the vault: the maze behind the sealed door, re-themed | [322-lb1-labyrinth-vault.md](322-lb1-labyrinth-vault.md) | planned (held: T's 2026-12-09 hold until Act 2) | 5 left |
 | 325 | The grey cards get their own paintings, and the splash is set in the title's font | [325-gw1-grey-art-and-splash.md](325-gw1-grey-art-and-splash.md) | planned (T's stand-in, 2026-12-21; 325.2 waits on T's sheet) | 1 left |
 
@@ -139,8 +133,8 @@ that names the chunk (`plan/deadlines.md`); past it, or past
    `review:rules-change` and `nexus-sync` PRs that T merges.
    Plan changes ride in the PR as `plan/pending/` files, and the
    merge job settles them here once it merges (phase NX1e,
-   `skills/next/land.md`'s local block). The loop stays off
-   (`march` and `night` disabled) until NX1i.
+   `skills/next/land.md`'s local block). The loop is on:
+   `march` and `night` are enabled on GitHub.
 4. **Bearings.** `bearings.md` holds stack pins, contracts,
    visual defaults, the sub-agent registry and standing
    decisions. Read once per session, with `docs/game-model.md`
@@ -240,6 +234,11 @@ lints `reflexes.md` and `NEEDS_T.md`.
 Every queue mutation T asks for through another brain (Hermes; `plan/bearings.md`)
 adds a line here in the same commit. The v1 build plan's log, through
 2026-10-31, is in git: `git show fd21d04ab:plan/steps/01_build_plan.md`.
+
+- **2026-12-23** — actor: **T, in session** (`/oversight`). Action: **closed 131.1, 133.9, 134.2 and 134.5**, and
+  **extended the Held locks** of 119.3, 123.1, 134.4, 134.9, 146.7 and 166.4 to 2027-01-31. Confirmed T's request: T
+  ticked all four rows in `AskUserQuestion`, whose text said the rest of the expiring locks would be extended. Reason:
+  not stated. Commit: this one.
 
 - **2026-11-29** — actor: **T, in session** (`/oversight`). Action: **dropped spec 129 (iPhone beta builds), chunks
   129.2 (IO1b) and 129.4 (IO1d)**; spec file deleted, two ARCHIVE lines. **Held locks extended**: every Held line
