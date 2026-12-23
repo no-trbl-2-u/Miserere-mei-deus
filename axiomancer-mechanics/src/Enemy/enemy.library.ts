@@ -2508,13 +2508,13 @@ export const Lampwright = createEnemy({
 
 const AUDIT: EnemyMove = {
     name: 'Audit', kind: 'attack',
-    text: '8 damage, +2 per DEBT.',
-    damage: 8, rider: { kind: 'debt-hit', damage: 2 },
+    text: '30 damage, +8 per DEBT.',
+    damage: 30, rider: { kind: 'debt-hit', damage: 8 },
 };
 const THE_BOOKS: EnemyMove = {
     name: 'The Books', kind: 'defend',
-    text: 'WARD 6, +3 per DEBT.',
-    ward: 6, rider: { kind: 'debt-ward', ward: 3 },
+    text: 'WARD 23, +11 per DEBT.',
+    ward: 23, rider: { kind: 'debt-ward', ward: 11 },
 };
 const COMPOUND: EnemyMove = {
     name: 'Compound', kind: 'status',
@@ -2523,23 +2523,23 @@ const COMPOUND: EnemyMove = {
 };
 const CREDITOR_DISTRAIN: EnemyMove = {
     name: 'Distrain', kind: 'attack',
-    text: '6 damage, +3 for each Pledge in your hand.',
-    damage: 6, rider: { kind: 'pledge-hand-hit', damage: 3 },
+    text: '23 damage, +11 for each Pledge in your hand.',
+    damage: 23, rider: { kind: 'pledge-hand-hit', damage: 11 },
 };
 const CALL_THE_NOTE: EnemyMove = {
     name: 'Call the Note', kind: 'danger',
-    text: '4 damage per DEBT, then his DEBT halves (round down).',
-    rider: { kind: 'debt-call', damage: 4 },
+    text: '15 damage per DEBT, then his DEBT halves (round down).',
+    rider: { kind: 'debt-call', damage: 15 },
 };
 const FORECLOSE: EnemyMove = {
     name: 'Foreclose', kind: 'danger',
-    text: 'Takes every die you have banked. WARD 4 per die taken.',
-    rider: { kind: 'strip-wreck', conviction: 0, ward: 4 },
+    text: 'Takes every die you have banked. WARD 15 per die taken.',
+    rider: { kind: 'strip-wreck', conviction: 0, ward: 15 },
 };
 const EVERY_LAMPS_DEBT: EnemyMove = {
     name: 'Every Lamp\'s Debt', kind: 'danger',
-    text: '16 damage, +6 per DEBT. With DEBT 0, no hit: he is VULNERABLE 50% for 2 turns instead.',
-    damage: 16, rider: { kind: 'debt-every-lamp', damage: 6, pct: 50, turns: 2 },
+    text: '60 damage, +23 per DEBT. With DEBT 0, no hit: he is VULNERABLE 50% for 2 turns instead.',
+    damage: 60, rider: { kind: 'debt-every-lamp', damage: 23, pct: 50, turns: 2 },
 };
 
 /** The Ruined City (`ld-16`), the Lantern Deep's door and the Act Boss: he lends, and he calls it in. */
@@ -2553,7 +2553,7 @@ export const Creditor = createEnemy({
     difficulty: 'boss',
     actBoss: true,
     logic: 'boss',
-    vitae: 420,
+    vitae: 273,
     // He opens on the books: Advance, Audit and The Books from the first
     // phase; each DANGER opens its phase at the boss lines (75%, 50%, 25%).
     phases: [

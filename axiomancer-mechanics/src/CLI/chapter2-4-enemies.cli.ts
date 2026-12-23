@@ -1,11 +1,11 @@
 /**
  * Chapters 2 to 4 tuning table: every Charcoal Wood, Beacon Crags and Lantern
- * Deep fight at its node's level, against the measured decks, and the level
- * sweep that sets the Act Boss's.
+ * Deep fight at its node's level, against the measured decks, and the search
+ * over the Act Boss's VITAE and digits that sets his numbers.
  *
  * Usage:
  *   npm run chapter2-4-enemies -w axiomancer-mechanics
- *   npm run chapter2-4-enemies -w axiomancer-mechanics -- [--runs=300] [--seed=1] [--commit=<sha>] [--write=<path>]
+ *   npm run chapter2-4-enemies -w axiomancer-mechanics -- [--runs=300] [--search-runs=600] [--seed=1] [--commit=<sha>] [--write=<path>]
  *
  * The foes come from the three maps' encounter tables and elite draws, so both
  * foes of an elite node get a row. The player is the measured-truth fighter:
@@ -22,7 +22,7 @@ import path from 'node:path';
 import { createCharacter } from '../Character';
 import type { Character } from '../Character/types';
 import { ENEMY_REGISTRY, type EnemySlug } from '../Enemy/enemy.library';
-import type { Enemy } from '../Enemy/types';
+import type { Enemy, EnemyMove } from '../Enemy/types';
 import { wearGreyPair } from '../Items/equipment.library';
 import { act1FightLedger, stageStats, walkAct1, type StatSpread } from '../Game/act1-progression';
 import { scaleEnemyToLevel } from '../World/encounter';
@@ -49,11 +49,40 @@ export const CHAPTERS = [
 /** The Act Boss's node. */
 export const ACT_BOSS_NODE = 'ld-16';
 
-/** The win rates the Act Boss's level is set by: half-upgraded above the first, plain at or below the second. */
+/** The band the Act Boss's numbers are set by, at live VITAE: half-upgraded above the first, plain at or below the second. */
 export const BOSS_BAND = { halfAbove: 0.5, plainAtMost: 0.25 } as const;
 
-/** The levels searched for the Act Boss. */
-export const SWEEP_LEVELS: readonly number[] = Array.from({ length: 69 }, (_, i) => 22 + i);
+/** The Act Boss's numbers as first authored, which every searched setting multiplies. */
+export const BOSS_BASE = {
+    vitae: 420,
+    moves: {
+        'Audit': { damage: 8, riderDamage: 2 },
+        'The Books': { ward: 6, riderWard: 3 },
+        'Distrain': { damage: 6, riderDamage: 3 },
+        'Call the Note': { riderDamage: 4 },
+        'Foreclose': { riderWard: 4 },
+        'Every Lamp\'s Debt': { damage: 16, riderDamage: 6 },
+    },
+} as const;
+
+/** One searched setting: factors on the base VITAE and on every base damage and WARD digit. */
+export interface BossSetting {
+    vitae: number;
+    digits: number;
+}
+
+/** The settings searched: VITAE 0.45 to 0.8 of the base by 0.05, digits 3 to 5 times it by a quarter. */
+export const BOSS_GRID: readonly BossSetting[] = Array.from({ length: 8 }, (_, i) => (45 + 5 * i) / 100)
+    .flatMap(vitae => Array.from({ length: 9 }, (_, j) => ({ vitae, digits: 3 + j / 4 })));
+
+/** The setting the Act Boss is shipped at: the search's pick. */
+export const BOSS_PICK: BossSetting = { vitae: 0.65, digits: 3.75 };
+
+/** The seeds the search reads, as offsets from the first: far enough apart that no fight repeats. */
+export const SEARCH_SEED_OFFSETS: readonly number[] = [0, 1000];
+
+/** Runs per cell of the search. */
+export const SEARCH_RUNS = 600;
 
 const PLAIN_DECK = 'blood-price';
 const HALF_DECK = `${PLAIN_DECK}${HALF_UPGRADED_DECK_SUFFIX}`;
@@ -83,18 +112,18 @@ export function chapterFights(): ChapterFight[] {
     });
 }
 
-function stage(foe: ActOneFoe, level: number = foe.level): Enemy {
+export function stage(foe: ActOneFoe, level: number = foe.level): Enemy {
     return scaleEnemyToLevel(sourceAtTier(ENEMY_REGISTRY[foe.slug as EnemySlug], foe.difficulty), level);
 }
 
-function fighter(level: number, spread: StatSpread, deck: MeasuredDeckList): Character {
+export function fighter(level: number, spread: StatSpread, deck: MeasuredDeckList): Character {
     const fresh = createCharacter({
         name: 'Measured', level, baseStats: stageStats(level, spread), knownCards: [...new Set(deck.cards)],
     });
     return deck.worn === 'grey-pair' ? wearGreyPair(fresh) : fresh;
 }
 
-function harness(player: Character, enemy: Enemy, deck: MeasuredDeckList, runs: number, seed: number) {
+export function harness(player: Character, enemy: Enemy, deck: MeasuredDeckList, runs: number, seed: number) {
     return simulateHazardPatternCombatDetailed({
         player, enemy, runs, startSeed: seed, policy: 'greedy', deck: [...deck.cards],
     }).stats;
@@ -139,36 +168,91 @@ export function chapterRows(runs: number, seed: number, multiplier: number, figh
     });
 }
 
-/** The two Blood Price win rates against the Act Boss at one level. */
-export interface SweepRow {
-    level: number;
+function retunedMove(move: EnemyMove, digits: number): EnemyMove {
+    const base: { damage?: number; ward?: number; riderDamage?: number; riderWard?: number } | undefined =
+        BOSS_BASE.moves[move.name as keyof typeof BOSS_BASE.moves];
+    if (!base) return move;
+    const at = (n: number) => Math.round(n * digits);
+    const rider = move.rider && {
+        ...move.rider,
+        ...(base.riderDamage === undefined ? {} : { damage: at(base.riderDamage) }),
+        ...(base.riderWard === undefined ? {} : { ward: at(base.riderWard) }),
+    } as EnemyMove['rider'];
+    return {
+        ...move,
+        ...(base.damage === undefined ? {} : { damage: at(base.damage) }),
+        ...(base.ward === undefined ? {} : { ward: at(base.ward) }),
+        ...(rider ? { rider } : {}),
+    };
+}
+
+/** The Act Boss's library entry with a setting's VITAE and digits (its move text is left as it is). */
+export function retunedBoss(setting: BossSetting): Enemy {
+    const source = ENEMY_REGISTRY.creditor;
+    const vitae = Math.round(BOSS_BASE.vitae * setting.vitae);
+    return {
+        ...source,
+        health: vitae,
+        maxHealth: vitae,
+        phases: source.phases!.map(phase => ({
+            ...phase,
+            ...(phase.danger ? { danger: retunedMove(phase.danger, setting.digits) } : {}),
+            moves: phase.moves.map(m => retunedMove(m, setting.digits)),
+        })),
+    };
+}
+
+/** The two Blood Price win rates against the Act Boss on one seed. */
+export interface BossRates {
     plain: number;
     half: number;
 }
 
-/** Sweeps the Act Boss's level at the even spread. */
-export function bossSweep(runs: number, seed: number, multiplier: number, levels: readonly number[] = SWEEP_LEVELS): SweepRow[] {
-    const boss = chapterFights().find(f => f.nodeId === ACT_BOSS_NODE)!;
+/** One searched setting and what it measures, one entry per seed. */
+export interface SearchRow extends BossSetting {
+    seeds: BossRates[];
+}
+
+function bossFight(): ChapterFight {
+    return chapterFights().find(f => f.nodeId === ACT_BOSS_NODE)!;
+}
+
+/** The two Blood Price decks against one staged Act Boss, at the even spread. */
+function bloodPriceRates(enemy: Enemy, playerLevel: number, runs: number, seed: number): BossRates {
     const [plain, half] = [PLAIN_DECK, HALF_DECK].map(id => measuredDecks().find(d => d.id === id)!);
-    return levels.map(level => {
-        const enemy = scaleEnemyVitae(stage(boss.foe, level), multiplier);
-        const rate = (deck: MeasuredDeckList) => harness(fighter(boss.playerLevel, 'even', deck), enemy, deck, runs, seed).winRate;
-        return { level, plain: rate(plain!), half: rate(half!) };
+    const rate = (deck: MeasuredDeckList) => harness(fighter(playerLevel, 'even', deck), enemy, deck, runs, seed).winRate;
+    return { plain: rate(plain!), half: rate(half!) };
+}
+
+/** Measures settings at the node's level, the foe's VITAE times `multiplier`. */
+export function bossSearch(
+    runs: number, seeds: readonly number[], multiplier: number, settings: readonly BossSetting[] = BOSS_GRID,
+): SearchRow[] {
+    const boss = bossFight();
+    return settings.map(setting => {
+        const enemy = scaleEnemyVitae(scaleEnemyToLevel(retunedBoss(setting), boss.foe.level), multiplier);
+        return { ...setting, seeds: seeds.map(seed => bloodPriceRates(enemy, boss.playerLevel, runs, seed)) };
     });
 }
 
-/** How far a level is from the band, in win rate: 0 when it gives the band. */
-export function bandShortfall(row: SweepRow): number {
-    const halfShort = row.half > BOSS_BAND.halfAbove ? 0 : BOSS_BAND.halfAbove - row.half + 1e-9;
-    return halfShort + Math.max(0, row.plain - BOSS_BAND.plainAtMost);
+/** How far one seed's rates are from the band, in win rate: 0 when they give it. */
+export function bandShortfall(rates: BossRates): number {
+    const halfShort = rates.half > BOSS_BAND.halfAbove ? 0 : BOSS_BAND.halfAbove - rates.half + 1e-9;
+    return halfShort + Math.max(0, rates.plain - BOSS_BAND.plainAtMost);
 }
 
-/** The lowest level with the smallest shortfall: the band's level, or the nearest to it. */
-export function nearestBandLevel(rows: readonly SweepRow[]): SweepRow {
-    return rows.reduce((best, row) => (bandShortfall(row) < bandShortfall(best) - 1e-6 ? row : best));
+/** A setting's shortfall on its worst seed. */
+export function worstShortfall(row: SearchRow): number {
+    return Math.max(...row.seeds.map(bandShortfall));
+}
+
+/** The first setting with the smallest worst-seed shortfall: in the band, or the nearest to it. */
+export function nearestBandSetting(rows: readonly SearchRow[]): SearchRow {
+    return rows.reduce((best, row) => (worstShortfall(row) < worstShortfall(best) - 1e-6 ? row : best));
 }
 
 const pct = (x: number): string => `${Math.round(x * 100)}%`;
+const pct1 = (x: number): string => `${(x * 100).toFixed(1)}%`;
 const num = (x: number): string => (Number.isNaN(x) ? 'n/a' : x.toFixed(1));
 
 function label(r: ChapterRow): string {
@@ -198,29 +282,36 @@ function tables(rows: readonly ChapterRow[]): string[] {
     });
 }
 
-/** The levels the table prints: the ends, every tenth and the six either side of the pick. */
-function shownLevels(measured: readonly SweepRow[]): SweepRow[] {
-    const best = nearestBandLevel(measured).level;
-    return measured.filter(r => r.level % 10 === 0 || r.level === 22 || Math.abs(r.level - best) <= 6);
+/** The settings the table prints: the nearest, and the shipped one if it is not among them. */
+function shownSettings(rows: readonly SearchRow[]): SearchRow[] {
+    const sorted = [...rows].sort((a, b) => worstShortfall(a) - worstShortfall(b));
+    const shown = sorted.slice(0, 10);
+    const pick = sorted.find(r => isPick(r));
+    return pick && !shown.includes(pick) ? [...shown, pick] : shown;
 }
 
-function sweepTable(measured: readonly SweepRow[], live: readonly SweepRow[]): string[] {
-    const best = nearestBandLevel(measured).level;
-    const shown = shownLevels(measured);
+function isPick(s: BossSetting): boolean {
+    return s.vitae === BOSS_PICK.vitae && s.digits === BOSS_PICK.digits;
+}
+
+function searchTable(live: readonly SearchRow[], measured: readonly SearchRow[], seeds: readonly number[]): string[] {
+    const head = seeds.flatMap(s => [`plain, live VITAE, seed ${s}`, `half-upgraded, live VITAE, seed ${s}`]);
+    const tail = ['plain, measured VITAE', 'half-upgraded, measured VITAE'];
     return [
-        '| level | plain, measured VITAE | half-upgraded, measured VITAE | shortfall | plain, live VITAE | half-upgraded, live VITAE |',
-        '|---|---|---|---|---|---|',
-        ...shown.map(r => {
-            const l = live.find(x => x.level === r.level)!;
-            return `| ${r.level}${r.level === best ? ' (nearest)' : ''} | ${pct(r.plain)} | ${pct(r.half)} | ${Math.round(bandShortfall(r) * 100)} | ${pct(l.plain)} | ${pct(l.half)} |`;
+        `| VITAE x | digits x | ${head.join(' | ')} | worst shortfall | ${tail.join(' | ')} |`,
+        `|---|---|${head.map(() => '---').join('|')}|---|---|---|`,
+        ...shownSettings(live).map(r => {
+            const m = measured.find(x => x.vitae === r.vitae && x.digits === r.digits)!.seeds[0]!;
+            const cells = r.seeds.flatMap(x => [pct1(x.plain), pct1(x.half)]).join(' | ');
+            return `| ${r.vitae}${isPick(r) ? ' (shipped)' : ''} | ${r.digits} | ${cells} | ${(worstShortfall(r) * 100).toFixed(1)} | ${pct(m.plain)} | ${pct(m.half)} |`;
         }),
     ];
 }
 
 /** The Act Boss at its pinned level for the three stat spreads. */
-function bossSpreadTable(runs: number, seed: number): string[] {
-    const boss = chapterFights().find(f => f.nodeId === ACT_BOSS_NODE)!;
-    const enemy = stage(boss.foe);
+function bossSpreadTable(runs: number, seed: number, multiplier: number): string[] {
+    const boss = bossFight();
+    const enemy = scaleEnemyVitae(stage(boss.foe), multiplier);
     const decks = measuredDecks();
     return [
         `| spread | ${decks.map(d => d.id).join(' | ')} |`,
@@ -230,21 +321,24 @@ function bossSpreadTable(runs: number, seed: number): string[] {
 }
 
 /** The report's markdown. */
-export function renderReport(o: { runs: number; seed: number; commit: string; date: string }): string {
+export function renderReport(o: { runs: number; searchRuns: number; seed: number; commit: string; date: string }): string {
     const fights = chapterFights();
     const boss = fights.find(f => f.nodeId === ACT_BOSS_NODE)!;
     const live = LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER;
-    const sweep = bossSweep(o.runs, o.seed, 1);
-    const sweepLive = bossSweep(o.runs, o.seed, live, shownLevels(sweep).map(r => r.level));
-    const best = nearestBandLevel(sweep);
-    const inBand = bandShortfall(best) === 0;
+    const seeds = SEARCH_SEED_OFFSETS.map(k => o.seed + k);
+    const search = bossSearch(o.searchRuns, seeds, live);
+    const measured = bossSearch(o.searchRuns, [o.seed], 1, shownSettings(search));
+    const best = nearestBandSetting(search);
+    const pick = search.find(isPick)!;
+    const rates = (r: SearchRow) => r.seeds.map((x, i) => `seed ${seeds[i]}: plain ${pct1(x.plain)}, half-upgraded ${pct1(x.half)}`).join('; ');
+    const staged = stage(boss.foe);
     const lords = fights.filter(f => f.foe.isBoss).map(f => `${f.foe.slug} L${f.playerLevel} v L${f.foe.level}`);
     return [
         '# Chapters 2 to 4 enemies: the tuning table',
         '',
         '<!-- Generated by axiomancer-mechanics/src/CLI/chapter2-4-enemies.cli.ts; do not edit. -->',
         '',
-        `> measured at ${o.commit}, ${o.date}, ${o.runs} runs per cell, seed ${o.seed}`,
+        `> measured at ${o.commit}, ${o.date}, ${o.runs} runs per cell (the Act Boss search: ${o.searchRuns}), seed ${o.seed}`,
         '',
         'Every Charcoal Wood, Beacon Crags and Lantern Deep fight at its node\'s level, both foes of each elite node',
         'included, against the measured decks. A measurement, not a gate, and not a licence to tune cards. Cite it',
@@ -254,26 +348,32 @@ export function renderReport(o: { runs: number; seed: number; commit: string; da
         '',
         '- The player is the level a full clear brings to the node, an even stat spread, the grey pair worn (`grey+bare` wears nothing), playing the greedy witness.',
         '- Turns to kill is the mean player turns over the fights the deck won (`n/a`: it won none). Lowest-VITAE p10 is the low one fight in ten reaches, as a share of max VITAE.',
-        `- "Measured VITAE" is the foe's VITAE as the measured report plays it (and as the band below is read). "Live VITAE" is that times ${live}, what the app stages.`,
+        `- "Measured VITAE" is the foe's VITAE as the measured report plays it. "Live VITAE" is that times ${live}, what the app stages; the Act Boss's band is read there.`,
         '- Sampled deck families are left out. Mercy checks are answered as the witness answers them.',
         '',
-        '## The Act Boss\'s level',
+        '## The Act Boss\'s numbers',
         '',
-        `The band: \`${HALF_DECK}\` wins more than ${pct(BOSS_BAND.halfAbove)} and \`${PLAIN_DECK}\` wins ${pct(BOSS_BAND.plainAtMost)} or less, at the even spread and measured VITAE.`,
-        `Searched levels ${SWEEP_LEVELS[0]} to ${SWEEP_LEVELS[SWEEP_LEVELS.length - 1]}, the player at L${boss.playerLevel}. ${inBand
-            ? `The lowest level that gives the band is **L${best.level}**.`
-            : `**No level gives the band.** The nearest (smallest total shortfall, lowest level on a tie) is **L${best.level}**: plain ${pct(best.plain)}, half-upgraded ${pct(best.half)}.`}`,
-        `The node is pinned at L${boss.foe.level}.`,
+        `The band: \`${HALF_DECK}\` wins more than ${pct(BOSS_BAND.halfAbove)} and \`${PLAIN_DECK}\` wins ${pct(BOSS_BAND.plainAtMost)} or less, at the even spread and live VITAE.`,
+        `The node is pinned at L${boss.foe.level}, the player's level there. Searched ${BOSS_GRID.length} settings, factors on his first VITAE (${BOSS_BASE.vitae} at library level) and on every damage and WARD digit, each on seeds ${seeds.join(' and ')}. A setting's shortfall is read on its worst seed.`,
         '',
-        ...sweepTable(sweep, sweepLive),
+        worstShortfall(best) === 0
+            ? `**A setting gives the band on every searched seed:** VITAE x${best.vitae}, digits x${best.digits} (${rates(best)}).`
+            : `**No searched setting gives the band on both seeds.** The nearest is VITAE x${best.vitae}, digits x${best.digits} (${rates(best)}).`,
+        `He is shipped at VITAE x${pick.vitae}, digits x${pick.digits}: ${Math.round(BOSS_BASE.vitae * pick.vitae)} VITAE at library level, ${staged.maxHealth} as staged, ${staged.maxHealth * live} in the app.`,
+        '',
+        ...searchTable(search, measured, seeds),
+        '',
+        `### Win rate at L${boss.foe.level} by stat spread (live VITAE)`,
+        '',
+        ...bossSpreadTable(o.runs, o.seed, live),
         '',
         `### Win rate at L${boss.foe.level} by stat spread (measured VITAE)`,
         '',
-        ...bossSpreadTable(o.runs, o.seed),
+        ...bossSpreadTable(o.runs, o.seed, 1),
         '',
         '## The lords against the player\'s level',
         '',
-        `The level bands were set for a player arriving at about 18, 20 and 21. Raising the foes' levels raised the XP they pay, so a full clear now arrives higher: ${lords.join('; ')}.`,
+        `Each lord sits at the level a full clear brings to his door: ${lords.join('; ')}.`,
         '',
         '## At measured VITAE',
         '',
@@ -292,6 +392,7 @@ function arg(name: string, fallback: string): string {
 function main(): void {
     const md = renderReport({
         runs: Number(arg('runs', '300')),
+        searchRuns: Number(arg('search-runs', String(SEARCH_RUNS))),
         seed: Number(arg('seed', '1')),
         commit: arg('commit', 'working tree'),
         date: new Date().toISOString().slice(0, 10),
