@@ -69,7 +69,7 @@ export function DeckOpenCard({ card }: DeckOpenCardProps) {
                 testID="deck-open-card-lines"
             >
                 {card.lines.map((line, i) => (
-                    <Line key={`${line.label}-${i}`} line={line} index={i} />
+                    <DeckPlayLine key={`${line.label}-${i}`} line={line} index={i} />
                 ))}
                 {card.stacksText !== null && (
                     <Text style={styles.footnote} testID="deck-open-card-stacks">{card.stacksText}</Text>
@@ -80,16 +80,20 @@ export function DeckOpenCard({ card }: DeckOpenCardProps) {
     );
 }
 
-function Line({ line, index }: { line: DeckLineVM; index: number }) {
+/**
+ * One play line with its pressable keywords. `onVoid` swaps the vellum's inks
+ * for light ones, for a line that stands on the dark ground.
+ */
+export function DeckPlayLine({ line, index, onVoid = false }: { line: DeckLineVM; index: number; onVoid?: boolean }) {
     const styles = useStyles();
     // A nested Text cannot be measured reliably on native, so the gloss is
     // anchored to the line's own block.
     const anchorRef = useRef<View | null>(null);
     return (
         <View ref={anchorRef} style={styles.line} testID={`deck-open-card-line-${index}`}>
-            <Text style={styles.lineText}>
+            <Text style={[styles.lineText, onVoid && styles.onVoid]}>
                 {line.runs.map((run, i) => (
-                    <RunText key={i} run={run} anchorRef={anchorRef} />
+                    <RunText key={i} run={run} anchorRef={anchorRef} onVoid={onVoid} />
                 ))}
             </Text>
         </View>
@@ -100,16 +104,16 @@ function Line({ line, index }: { line: DeckLineVM; index: number }) {
  * One run, in order. A keyword run is a nested Text in the keyword's ink: a
  * tap shows its gloss over the line, a hold pins it.
  */
-function RunText({ run, anchorRef }: { run: DeckRunVM; anchorRef: React.RefObject<View | null> }) {
+function RunText({ run, anchorRef, onVoid }: { run: DeckRunVM; anchorRef: React.RefObject<View | null>; onVoid: boolean }) {
     const styles = useStyles();
     const tooltip = useTooltip();
     if (run.kind === 'text') return <Text>{run.text}</Text>;
-    if (run.kind === 'label') return <Text style={styles.lineLabel}>{run.text}</Text>;
+    if (run.kind === 'label') return <Text style={[styles.lineLabel, onVoid && styles.onVoidSoft]}>{run.text}</Text>;
     const show = (pinned: boolean) =>
         tooltip.show({ kind: 'card-keyword', id: run.keyword, anchorRef, pinned });
     return (
         <Text
-            style={[styles.keyword, run.minor ? styles.keywordMinor : null]}
+            style={[styles.keyword, run.minor ? styles.keywordMinor : null, onVoid && styles.onVoid]}
             onPress={() => show(false)}
             onLongPress={() => show(true)}
             accessibilityRole="link"
@@ -158,5 +162,7 @@ const useStyles = makeStyles((AXM) => ({
         textDecorationLine: 'underline',
     },
     keywordMinor: { color: SPOILS_INK.soft },
+    onVoid: { color: AXM.parchment },
+    onVoidSoft: { color: AXM.bone },
     footnote: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 13, lineHeight: 18, color: SPOILS_INK.soft },
 }));

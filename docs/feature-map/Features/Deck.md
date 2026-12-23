@@ -31,11 +31,13 @@ route in Tabs, from `axiomancer-mobile/app/(tabs)/deck/index.tsx`.
 Code it uses, as plain text so Graph view draws player flow only.
 
 - Cards
+- VITAE and stats
 - A fight
 - Effects
 - The foes
 - Game
 - Items
+- Log
 - NPCs
 - The world
 
