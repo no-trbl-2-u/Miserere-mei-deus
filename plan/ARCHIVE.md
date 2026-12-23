@@ -996,3 +996,4 @@
 - 2026-12-21 · 323.1 (alias: LS1a) · Defender and Merciful join the measured-truth decks and 20-of-30 families · c93563c1..c93563c1 (#2114)
 - 2026-12-23 · 321.11 (alias: EN4k) · Lords sit at the player's level; boss nearest band · dae9e66b..c72cb1fb (#2162)
 - 2026-12-23 · 326.2 (alias: FF1b) · Split tiles, hexagons and boxed numbers on card faces · 342fc370..79ce1b3b (#2160)
+- 2026-12-23 · 134.7 (alias: B7) · The Deck tab is the Ledger in every build · ba1e2a10..ba1e2a10 (#2166)

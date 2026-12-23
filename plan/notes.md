@@ -150,3 +150,5 @@ Defaults taken: the HazardCard `GOTHIC_CAP_EM` constant is kept (measured, not f
 - A11 is met. A12 is not: no searched Creditor setting gives the band on both seeds. He ships at the nearest (VITAE x0.65, digits x3.75) and the CRITIQUE row stays open, as the chunk line allows.
 
 - Defaults: the glossary explains two hexagons before 326.3 draws them; the six "both" cards keep today's pill but box their PAID amounts; a tile's amounts sit toward the split so a fanned neighbour hides less.
+
+- 2026-12-23 · 134.7 · T's pick: "ship the Ledger layout". Defaults taken: the list opens with every row closed; Android back keeps the tab navigator's behaviour and does not close an open row; `RarityMark.tsx` had no user before this chunk and is left in place.
