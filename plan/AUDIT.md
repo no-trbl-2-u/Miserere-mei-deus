@@ -99,7 +99,7 @@
 
 ## Pending
 
-### [ ] [finding] `keywords.ts:233`: The TWO HEXAGONS entry defines an amount as a number, "all", or "the 1x a bare 'your THORNS'… (PR #2164 review, 2026-12-23)
+### [x] [finding] `keywords.ts:233`: The TWO HEXAGONS entry defines an amount as a number, "all", or "the 1x a bare 'your THORNS'… (PR #2164 review, 2026-12-23) — closed 2026-12-23: the entry now names ½ for "half" and 1× for "=" or a bare stat
 - category: finding
 - impact: 5
 - ease: 5

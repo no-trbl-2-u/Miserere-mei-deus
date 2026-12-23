@@ -554,4 +554,20 @@ Kind). They are conditional by design, and the family loses VITAE constantly.
 
 No mark under spec 326 (read through `freeFace`): P-09a, P-09k, E-02a, E-02k, E-07b, E-07c, E-07k, M-05b.
 
-When T's verdict arrives, paste it under this heading, not under `## Verdicts` (which holds the family's card picks).
+### Verdict, 2026-12-23 (pasted by T, marked complete)
+
+The pasted text is the verdict in force; it needs no `final` row in D1.
+
+```
+BALLOT: health-blood-price-2026-12-22 (Blood Price, health pass, FREE lines only)
+picked 4 of 6
+P-09: NO PICK | note: Sacrifice 4, Deal 6 (split glyph) and update the paid line to switch to DEAL
+E-02: NO PICK | note: Sacrifice 1, Sacrifice 1 (Still do two glyphs)
+E-07: KEEP E-07k | cut: E-07a, E-07b, E-07c
+M-07: KEEP M-07b | cut: M-07a, M-07c, M-07k
+M-02: KEEP M-02a | cut: M-02b, M-02c, M-02k | note: Change wording to "HEAL damage dealt"
+M-05: KEEP M-05a | cut: M-05b, M-05c, M-05k
+```
+
+T marked the paste complete, so the notes on P-09 and E-02 are the verdict on those two cards. The P-09 note also
+changes the PAID line. Plotted as LS1j (spec 323).
