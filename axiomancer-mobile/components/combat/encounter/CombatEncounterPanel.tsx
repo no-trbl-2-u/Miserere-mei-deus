@@ -27,7 +27,7 @@ import { Pressable, ScrollView, StyleSheet, Text, View, useWindowDimensions } fr
 import Animated, { FadeInDown, useAnimatedStyle, useSharedValue } from 'react-native-reanimated';
 import Svg, { Circle, Defs, Line, Polygon, RadialGradient, Stop } from 'react-native-svg';
 import {
-    initializeCombatEncounter, rollEncounterDice, playCombatCard, resolveThreatPhase,
+    initializeCombatEncounter, rollEncounterDice, playCombatCard, secondDieOffer, resolveThreatPhase,
     startTurn, endTurn, discardCombatCard, playSignatureSkill, payTheToll,
     getFloatingDiceColors, unbrokenPayoutEvents,
     buildCombatSummary,
@@ -609,7 +609,7 @@ export function CombatEncounterPanel({
     // APPLY one staged card (hazard model — the die is OPTIONAL). `power` true →
     // the dragged die powers the card (bottom action); `power` false → the FREE
     // base action (top action, no die). One commit; the card leaves staging.
-    const onApply = useCallback((uid: string, dieId: string | null, power: boolean, x?: number) => {
+    const onApply = useCallback((uid: string, dieId: string | null, power: boolean, x?: number, secondDieId?: string) => {
         if (resolvingRef.current) return; // a drag must not land mid-resolution
         if (mercyCheckOpen(screenRef.current.live)) return; // the prompt is the only input
         apply((s) => {
@@ -619,13 +619,18 @@ export function CombatEncounterPanel({
             // "choose a die to power this card"). `playCombatCard` also
             // advances the momentum wheel and grants its die internally.
             // `x`: the amount chosen for a "SACRIFICE any amount" line.
-            const t = playCombatCard(s, { uid }, power, dieId ?? undefined, undefined, x);
+            const t = playCombatCard(s, { uid }, power, dieId ?? undefined, undefined, x, secondDieId);
             fxRef.current = t.events;
             return t.state;
         });
         setFxSeq((n) => n + 1);
         unstageUid(uid);
     }, [apply, unstageUid]);
+    // Asked of the live fight, and only while a worn piece takes a second die.
+    const secondDie = useMemo(() => (vm.takesSecondDie
+        ? (uid: string, secondDieId: string, firstDieId: string, x?: number) =>
+            secondDieOffer(live, uid, secondDieId, firstDieId, x)
+        : undefined), [vm.takesSecondDie, live]);
     const onDiscard = useCallback((uid: string) => { apply((s) => discardCombatCard(s, uid).state); unstageUid(uid); }, [apply, unstageUid]);
     // A tap on a rune that cannot fire opens its info and is a refused tap in the
     // play log (LR1g); a long-press opens the same info and is not.
@@ -834,6 +839,7 @@ export function CombatEncounterPanel({
                     onApply={onApply}
                     onStage={onStage}
                     onUnstage={onUnstage}
+                    secondDie={secondDie}
                     onDiscard={onDiscard}
                     onSignature={onSignature}
                     onEndPhase={onEndPhase}

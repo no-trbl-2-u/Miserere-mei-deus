@@ -50,7 +50,8 @@ import type {
     CombatSignatureVM, CombatEffectChipVM,
     CombatMomentumV2VM,
 } from '@/state/presenters/combat-encounter.engine';
-import { dieCanPowerCardVM, DEAD_TRAY_COPY, selectDeadTray, STANCE_COLORS, PROGRAM_COPY } from '@/state/presenters/combat-encounter.engine';
+import type { SecondDieOffer } from '@mechanics';
+import { dieCanPowerCardVM, DEAD_TRAY_COPY, SECOND_DIE_COPY, selectDeadTray, STANCE_COLORS, PROGRAM_COPY } from '@/state/presenters/combat-encounter.engine';
 import { compactFree } from './free-value';
 export { compactFree };
 import { drawnFreeFace, FreeFaceMark } from './FreeFaceMark';
@@ -182,6 +183,8 @@ function measureRect(ref: React.RefObject<View | null>): Promise<Rect | null> {
  * `blockOf` names why a card's PAID line cannot be played now (the engine's
  * `paidBlock`, null = it can); a die never lands on such a card, so it is
  * never held by a card whose APPLY would refuse it.
+ * `takesSecond` says a card that already holds a die can take this one too
+ * (the engine's `secondDieOffer`); a loose drop arms a dieless card first.
  */
 export function resolveDieDropTarget(
     die: { color: string; isX?: boolean },
@@ -191,15 +194,15 @@ export function resolveDieDropTarget(
     stanceOf: (uid: string) => string | undefined,
     pendingByUid: Record<string, string>,
     blockOf: (uid: string) => string | null = () => null,
+    takesSecond: (uid: string) => boolean = () => false,
 ): string | null {
     const legal = (uid: string) => {
         const stance = stanceOf(uid);
         return !!stance && dieCanPowerCardVM(die, stance) && !pendingByUid[uid] && !blockOf(uid);
     };
-    if (hitUid) return legal(hitUid) ? hitUid : null;
+    if (hitUid) return legal(hitUid) || takesSecond(hitUid) ? hitUid : null;
     if (!inPlayArea) return null;
-    const eligible = stagedUids.filter(legal);
-    return eligible[0] ?? null;
+    return stagedUids.find(legal) ?? stagedUids.find(takesSecond) ?? null;
 }
 
 /**
@@ -667,7 +670,15 @@ const DiceRow = React.memo(function DiceRow({
 export const StagedCard = React.memo(function StagedCard({
     card, assignedDie, onApply, gesture, register, compact = false, popKey = 0, socketPulse = false,
     dropIneligible = false, rejectKey = 0, freeProminent = false, x = null, onX, onRefuse, onRefuseDiscard,
+    secondDie = null, secondAdds = null, onReturnDie,
 }: {
+    /** The second die staged on this card (a worn piece takes one). */
+    secondDie?: CombatDieVM | null;
+    /** The capped second DEAL: with `secondDie` what it adds, without it what
+     *  one could add (the cue). Null = no second die can be had. */
+    secondAdds?: number | null;
+    /** Takes one of the two staged dice back (uid, which). */
+    onReturnDie?: (uid: string, which: 'first' | 'second') => void;
     card: CombatCardVM;
     /** A refused APPLY on an armed PAID line whose random discard cannot be
      *  paid: the board shakes this card and names the shortfall (uid). */
@@ -730,9 +741,13 @@ export const StagedCard = React.memo(function StagedCard({
         ? `✕ ${blocked}`
         : !armed
         ? 'APPLY · FREE'
+        : secondDie
+            ? 'APPLY · 2 DICE'
         : assignedDie?.color
             ? `APPLY · ${assignedDie.color.toUpperCase()} DIE`
             : 'APPLY · POWERED';
+    const secondA11y = secondAdds === null ? ''
+        : ` ${secondDie ? SECOND_DIE_COPY.a11y(secondAdds) : SECOND_DIE_COPY.cueA11y(secondAdds)}`;
     return (
         <View style={styles.stagedCol}>
             <GestureDetector gesture={gesture}>
@@ -748,7 +763,7 @@ export const StagedCard = React.memo(function StagedCard({
                             ? `${card.name} staged — ${PROGRAM_COPY.blocked(card.name, card.play.paidBlock)}.`
                             : `${card.name} staged — only a ${card.stance.toUpperCase()} or WILD die can power this card.`
                         : assignedDie
-                            ? `${card.name} staged — ${f.verbLine}. ${combatDieA11yLabel(assignedDie, { assigned: true })}. Tap to unstage.`
+                            ? `${card.name} staged — ${f.verbLine}. ${combatDieA11yLabel(assignedDie, { assigned: true })}.${secondA11y} Tap to unstage.`
                             : `${card.name} staged — ${f.verbLine}. Tap to unstage.`}
                 >
                   {/* inner wrappers carry the drop-pop scale + reject shake so
@@ -788,6 +803,43 @@ export const StagedCard = React.memo(function StagedCard({
                   </Animated.View>
                 </Animated.View>
             </GestureDetector>
+            {/* The second die, under the card and outside its gesture, so a
+                touch here never unstages the card. */}
+            {assignedDie && secondAdds !== null ? (
+                <View style={[styles.secondRow, { minWidth: cardW }, socketPulse && !secondDie ? styles.secondRowPulse : null]} testID={`combat-second-${card.uid}`}>
+                    {secondDie ? (
+                        <>
+                            {([['first', assignedDie], ['second', secondDie]] as const).map(([which, die]) => (
+                                <Pressable
+                                    key={which}
+                                    onPress={() => onReturnDie?.(card.uid, which)}
+                                    hitSlop={4}
+                                    accessibilityRole="button"
+                                    accessibilityLabel={SECOND_DIE_COPY.returnA11y(die.stanceLabel)}
+                                    testID={`combat-return-${which}-${card.uid}`}
+                                >
+                                    <CombatDie die={die} size={18} testID={`combat-strip-die-${which}`} assigned nested />
+                                </Pressable>
+                            ))}
+                            <Text style={styles.secondAdds} numberOfLines={1} testID={`combat-second-adds-${card.uid}`}>
+                                {SECOND_DIE_COPY.staged(secondAdds)}
+                            </Text>
+                        </>
+                    ) : (
+                        <>
+                            <View style={styles.secondSocket} testID={`combat-second-socket-${card.uid}`}>
+                                <Text style={styles.secondSocketGlyph}>＋</Text>
+                            </View>
+                            <View>
+                                <Text style={styles.secondLabel} numberOfLines={1}>{SECOND_DIE_COPY.label}</Text>
+                                <Text style={styles.secondAdds} numberOfLines={1} testID={`combat-second-adds-${card.uid}`}>
+                                    {SECOND_DIE_COPY.staged(secondAdds)}
+                                </Text>
+                            </View>
+                        </>
+                    )}
+                </View>
+            ) : null}
             {xRange && x !== null ? (
                 <View style={[styles.xRow, { width: cardW }]} testID={`combat-x-${card.uid}`}>
                     <Pressable onPress={() => onX?.(card.uid, -1)} hitSlop={6} accessibilityRole="button" accessibilityLabel={PROGRAM_COPY.xLess} testID={`combat-x-less-${card.uid}`}>
@@ -936,8 +988,12 @@ export interface CombatBoardProps {
     /** Commit the staged card. `power` true → power it with `dieId` (the die the
      *  player dropped on it); `power` false → the FREE base action, no die
      *  (hazard model — the die is optional). */
-    /** `x` is the amount chosen for a "SACRIFICE any amount" line. */
-    onApply: (uid: string, dieId: string | null, power: boolean, x?: number) => void;
+    /** `x` is the amount chosen for a "SACRIFICE any amount" line;
+     *  `secondDieId` the second die on a PAID attack. */
+    onApply: (uid: string, dieId: string | null, power: boolean, x?: number, secondDieId?: string) => void;
+    /** The engine's `secondDieOffer` on the live fight. Given only while a
+     *  worn piece takes a second die (`vm.takesSecondDie`). */
+    secondDie?: (uid: string, secondDieId: string, firstDieId: string, x?: number) => SecondDieOffer;
     onStage: (uid: string) => void;
     onUnstage: (uid: string) => void;
     onDiscard: (uid: string) => void;
@@ -982,7 +1038,7 @@ export interface CombatBoardProps {
 
 export const CombatBoard = React.memo(function CombatBoard({
     vm, drag, stagedUids, showPlayHint = false, onApply, onStage, onUnstage, onDiscard, onSignature, onEndPhase, resolving = false, onInspect, onChip, onGloss, onSignatureInfo, onPlayerInspect, onMomentumInfo, fx,
-    onHudLayout, region, nodeId, onPayToll,
+    onHudLayout, region, nodeId, onPayToll, secondDie,
 }: CombatBoardProps) {
     const AXM = usePalette();
     const styles = useStyles();
@@ -1009,6 +1065,8 @@ export const CombatBoard = React.memo(function CombatBoard({
     // but not yet APPLYd. Local UI state — selecting/re-selecting is free; APPLY is
     // the commit. Each staged card shows exactly the die dragged onto it.
     const [pendingDieByUid, setPendingDieByUid] = useState<Record<string, string>>({});
+    // The second die per staged card, under a worn piece that takes one.
+    const [pendingSecondByUid, setPendingSecondByUid] = useState<Record<string, string>>({});
     // The amount chosen per staged card for a "SACRIFICE any amount" line.
     const [xByUid, setXByUid] = useState<Record<string, number>>({});
     // Rising drop-confirmation nonce for the card a die just landed on (scale-pop).
@@ -1043,10 +1101,11 @@ export const CombatBoard = React.memo(function CombatBoard({
     }, [vitaeCallout]);
     const stagedKey = stagedUids.join(',');
     // Clear pending selections when the turn's dice change…
-    useEffect(() => { setPendingDieByUid(clearPending); }, [vm.turnLabel]);
+    useEffect(() => { setPendingDieByUid(clearPending); setPendingSecondByUid(clearPending); }, [vm.turnLabel]);
     // …and drop entries for cards that are no longer staged.
     useEffect(() => {
         setPendingDieByUid((prev) => prunePending(prev, stagedUids));
+        setPendingSecondByUid((prev) => prunePending(prev, stagedUids));
         // eslint-disable-next-line react-hooks/exhaustive-deps
     }, [stagedKey]);
 
@@ -1067,8 +1126,67 @@ export const CombatBoard = React.memo(function CombatBoard({
         const stance = stanceOfUid(uid);
         return d && !d.spent && !d.isX && stance && dieCanPowerCardVM(d, stance) ? d : null;
     };
-    // Dim every die that's pending-assigned to some card.
-    const assignedDieIds = useMemo(() => new Set<string>(Object.values(pendingDieByUid)), [pendingDieByUid]);
+    // An armed X line's amount: the player's pick, clamped to the engine's
+    // range, starting at the minimum.
+    const xFor = (uid: string): number | null => {
+        const range = vm.hand.find((c) => c.uid === uid)?.play?.xRange;
+        if (!range || range.max < range.min) return null;
+        return Math.max(range.min, Math.min(range.max, xByUid[uid] ?? range.min));
+    };
+
+    // ── the second die ───────────────────────────────────────────────────────
+    // What the engine says of `dieId` as the second die on a card that holds
+    // one: null where the question does not arise.
+    const offerFor = (uid: string, dieId: string): SecondDieOffer | null => {
+        const first = assignedDieFor(uid);
+        return secondDie && first ? secondDie(uid, dieId, first.id, xFor(uid) ?? undefined) : null;
+    };
+    // The die staged second, shown and committed only while the engine still
+    // takes it and it would add something (the belt to the drop's braces).
+    const assignedSecondFor = (uid: string): { die: CombatDieVM; adds: number } | null => {
+        const die = vm.dice.find((d) => d.id === pendingSecondByUid[uid]);
+        if (!die || die.spent) return null;
+        const offer = offerFor(uid, die.id);
+        return offer?.ok && offer.adds > 0 ? { die, adds: offer.adds } : null;
+    };
+    // One second die is staged at a time across the board.
+    const secondHolder = (): CombatCardVM | undefined =>
+        vm.hand.find((c) => stagedUids.includes(c.uid) && assignedSecondFor(c.uid) !== null);
+    const takesSecond = (uid: string, dieId: string): boolean => {
+        const offer = offerFor(uid, dieId);
+        return !!offer?.ok && offer.adds > 0 && !assignedDieIds.has(dieId) && secondHolder() === undefined;
+    };
+    // The cue: what a die still free in the tray would add, or null.
+    const secondCueFor = (uid: string): number | null => {
+        if (!secondDie || secondHolder() !== undefined) return null;
+        for (const d of vm.dice) {
+            if (d.spent || !d.draggable || assignedDieIds.has(d.id)) continue;
+            const offer = offerFor(uid, d.id);
+            if (offer?.ok && offer.adds > 0) return offer.adds;
+        }
+        return null;
+    };
+    // Why a die dropped on an armed card is not taken as its second.
+    const secondRefusal = (uid: string, dieId: string): string | null => {
+        const offer = offerFor(uid, dieId);
+        if (!offer) return null;
+        if (!offer.ok) return offer.reason;
+        if (offer.adds === 0) return SECOND_DIE_COPY.kills;
+        const holder = secondHolder();
+        return holder ? SECOND_DIE_COPY.held(holder.name) : null;
+    };
+    // Dim every die that sits on a card. A second die counts only while shown.
+    const shownSecondKey = stagedUids.map((uid) => assignedSecondFor(uid)?.die.id ?? '').join(',');
+    const assignedDieIds = useMemo(
+        () => new Set<string>([...Object.values(pendingDieByUid), ...shownSecondKey.split(',').filter(Boolean)]),
+        [pendingDieByUid, shownSecondKey],
+    );
+    // Puts a die the resolver accepted on `uid`: its first, else its second.
+    const assignDie = (uid: string, dieId: string) => {
+        const set = pendingDieByUid[uid] ? setPendingSecondByUid : setPendingDieByUid;
+        set((prev) => ({ ...prev, [uid]: dieId }));
+        setDropPop((prev) => ({ uid, n: prev.n + 1 }));   // confirm the drop landed HERE
+    };
 
     const resolveDrop = useCallback(async (payload: DragPayload, x: number, y: number) => {
         if (x < 0 && y < 0) return;
@@ -1094,12 +1212,11 @@ export const CombatBoard = React.memo(function CombatBoard({
             // on a color-legal card only.
             const target = resolveDieDropTarget(
                 payload.die, hitUid, inPlayArea, stagedUids, stanceOfUid, pendingDieByUid, paidBlockOfUid,
+                (uid) => takesSecond(uid, payload.dieId),
             );
             if (target) {
                 juiceHaptics.impact(Haptics.ImpactFeedbackStyle.Rigid);
-                const t = target;
-                setPendingDieByUid((prev) => ({ ...prev, [t]: payload.dieId }));
-                setDropPop((prev) => ({ uid: t, n: prev.n + 1 }));   // confirm the drop landed HERE
+                assignDie(target, payload.dieId);
             } else if (hitUid || inPlayArea) {
                 // LOUD rejection: the refusing card
                 // shakes and the reason renders as a visible line — never just
@@ -1108,11 +1225,13 @@ export const CombatBoard = React.memo(function CombatBoard({
                 const card = hitUid ? vm.hand.find((c) => c.uid === hitUid) : undefined;
                 const reason = card
                     ? (pendingDieByUid[hitUid!]
-                        ? `${card.name} already holds a die — tap it to unstage first`
+                        ? secondRefusal(card.uid, payload.dieId) ?? `${card.name} already holds a die — tap it to unstage first`
                         : !dieCanPowerCardVM(payload.die, card.stance)
                             ? `only a ${card.stance.toUpperCase()} or WILD die can power ${card.name}`
                             : PROGRAM_COPY.blocked(card.name, paidBlockOfUid(card.uid) ?? ''))
-                    : 'no staged card can take this die';
+                    // With one card staged the engine's reason is the one to give.
+                    : (stagedUids.length === 1 ? secondRefusal(stagedUids[0], payload.dieId) : null)
+                        ?? 'no staged card can take this die';
                 juiceHaptics.notify(Haptics.NotificationFeedbackType.Error);
                 setDropReject((prev) => ({ uid: hitUid ?? '', reason, n: prev.n + 1 }));
                 flagShortfall(refusedDieShortfall(payload.die, hitUid, stagedUids, vm.hand, pendingDieByUid));
@@ -1163,7 +1282,7 @@ export const CombatBoard = React.memo(function CombatBoard({
         // `vm.hand` / `vm.dice`: the drop reads the tray and each card's play read at
         // release, so a closure from before a die was spent would stage a dieless card.
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [onDiscard, onStage, onApply, onUnstage, onInspect, stagedKey, pendingDieByUid, vm.hand, vm.dice]);
+    }, [onDiscard, onStage, onApply, onUnstage, onInspect, stagedKey, pendingDieByUid, pendingSecondByUid, secondDie, xByUid, vm.hand, vm.dice]);
 
     (drag as DragController & { resolveDrop?: typeof resolveDrop }).resolveDrop = resolveDrop;
 
@@ -1209,16 +1328,21 @@ export const CombatBoard = React.memo(function CombatBoard({
         if (stagedUids.length !== 1) return;
         const die = diceMapRef.current.get(dieId);
         if (!die || !die.draggable) return;
-        const target = resolveDieDropTarget(die, stagedUids[0], true, stagedUids, stanceOfUid, pendingDieByUid, paidBlockOfUid);
+        const target = resolveDieDropTarget(
+            die, stagedUids[0], true, stagedUids, stanceOfUid, pendingDieByUid, paidBlockOfUid,
+            (uid) => takesSecond(uid, dieId),
+        );
         if (!target) {
+            // A second die the engine will not take says why.
+            const why = secondDie && !assignedDieIds.has(dieId) ? secondRefusal(stagedUids[0], dieId) : null;
+            if (why) setDropReject((prev) => ({ uid: stagedUids[0], reason: why, n: prev.n + 1 }));
             // A colour-legal die refused by the card's PAID line: point at the
             // VITAE ring when that refusal is the SACRIFICE floor.
             flagShortfall(refusedDieShortfall(die, stagedUids[0], stagedUids, vm.hand, pendingDieByUid));
             return;
         }
         juiceHaptics.impact(Haptics.ImpactFeedbackStyle.Rigid);
-        setPendingDieByUid((prev) => ({ ...prev, [target]: dieId }));
-        setDropPop((prev) => ({ uid: target, n: prev.n + 1 }));
+        assignDie(target, dieId);
     };
     const tapDieJS = useCallback((dieId: string) => { dieTapRef.current(dieId); }, []);
 
@@ -1341,6 +1465,7 @@ export const CombatBoard = React.memo(function CombatBoard({
     // there — readable cards the corners float over, never a row of slivers.
     const { overlap } = handFanLayout(screenW, n);
     const draggingDieId = drag.active?.type === 'die' ? drag.active.dieId : null;
+    const secondCue = stagedCards.reduce<number | null>((adds, c) => adds ?? secondCueFor(c.uid), null);
     // The full VM of the die in flight — the COLOR LAW dimming keys off its color.
     const draggingDie = drag.active?.type === 'die' ? drag.active.die : null;
     const draggingCardUid = drag.active?.type === 'card' ? drag.active.uid : null;
@@ -1352,7 +1477,8 @@ export const CombatBoard = React.memo(function CombatBoard({
     // law) or cannot play its PAID line now — mirrors `resolveDieDropTarget`
     // exactly, so the dim always predicts the rejection.
     const dropIneligibleFor = (card: CombatCardVM): boolean =>
-        !!draggingDie && (!dieCanPowerCardVM(draggingDie, card.stance) || !!pendingDieByUid[card.uid] || !!card.play?.paidBlock);
+        !!draggingDie && !takesSecond(card.uid, draggingDie.id)
+        && (!dieCanPowerCardVM(draggingDie, card.stance) || !!pendingDieByUid[card.uid] || !!card.play?.paidBlock);
 
     // Ghost ✕ cue: on die-drag begin, measure
     // every INELIGIBLE staged card once and hand the rects to the panel's
@@ -1413,18 +1539,22 @@ export const CombatBoard = React.memo(function CombatBoard({
         const dieId: string | null = armedDie ? armedDie.id : null;
         const power = armedDie !== null;
         const x = power ? xFor(uid) : null;
-        if (x !== null) onApply(uid, dieId, power, x);
+        const second = power ? assignedSecondFor(uid) : null;
+        if (second) onApply(uid, dieId, power, x ?? undefined, second.die.id);
+        else if (x !== null) onApply(uid, dieId, power, x);
         else onApply(uid, dieId, power);
         setPendingDieByUid((prev) => { const next = { ...prev }; delete next[uid]; return next; });
+        setPendingSecondByUid((prev) => { const next = { ...prev }; delete next[uid]; return next; });
     };
     const handleApply = useCallback((uid: string) => handleApplyRef.current(uid), []);
-    // An armed X line's amount: the player's pick, clamped to the engine's
-    // range, starting at the minimum.
-    const xFor = (uid: string): number | null => {
-        const range = vm.hand.find((c) => c.uid === uid)?.play?.xRange;
-        if (!range || range.max < range.min) return null;
-        return Math.max(range.min, Math.min(range.max, xByUid[uid] ?? range.min));
+    // Taking the first die back leaves the other as the die that powers the card.
+    const handleReturnRef = useRef<(uid: string, which: 'first' | 'second') => void>(() => undefined);
+    handleReturnRef.current = (uid: string, which: 'first' | 'second') => {
+        const other = pendingSecondByUid[uid];
+        if (which === 'first' && other) setPendingDieByUid((prev) => ({ ...prev, [uid]: other }));
+        setPendingSecondByUid((prev) => { const next = { ...prev }; delete next[uid]; return next; });
     };
+    const handleReturnDie = useCallback((uid: string, which: 'first' | 'second') => handleReturnRef.current(uid, which), []);
     const handleXRef = useRef<(uid: string, delta: number) => void>(() => undefined);
     handleXRef.current = (uid: string, delta: number) => {
         const cur = xFor(uid);
@@ -1520,6 +1650,7 @@ export const CombatBoard = React.memo(function CombatBoard({
                         <View style={styles.stagedRow} pointerEvents="box-none">
                             {stagedCards.map((card) => {
                                 const adie = assignedDieFor(card.uid);
+                                const second = assignedSecondFor(card.uid);
                                 // THE COLOR LAW + staging law during the drag: a
                                 // card the die in flight cannot LAND on (off-color
                                 // or already armed) dims + reads disabled; only
@@ -1543,6 +1674,9 @@ export const CombatBoard = React.memo(function CombatBoard({
                                         onX={handleX}
                                         onRefuse={flagShortfall}
                                         onRefuseDiscard={handleRefuseDiscard}
+                                        secondDie={second?.die ?? null}
+                                        secondAdds={second ? second.adds : secondCueFor(card.uid)}
+                                        onReturnDie={handleReturnDie}
                                     />
                                 );
                             })}
@@ -1556,6 +1690,11 @@ export const CombatBoard = React.memo(function CombatBoard({
                         {showPlayHint && stagedCards.length === 0 && !cardDragLive && !dropReject.reason ? (
                             <Text style={styles.stageHint} numberOfLines={1} testID="combat-stage-hint">
                                 {PLAY_HINT_COPY}
+                            </Text>
+                        ) : null}
+                        {secondCue !== null && !cardDragLive && !dropReject.reason ? (
+                            <Text style={styles.stageHint} numberOfLines={1} testID="combat-second-hint">
+                                {SECOND_DIE_COPY.hint(secondCue)}
                             </Text>
                         ) : null}
                         {stagedCards.length > 0 && !stagedCards.some((c) => assignedDieFor(c.uid)) && !cardDragLive && !dropReject.reason ? (
@@ -2403,6 +2542,20 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     },
     stagedCol: { alignItems: 'center' },
     dieSocket: { position: 'absolute', top: -10, right: -10, zIndex: 4 },
+    // The second die's row, between a staged card and its ribbon.
+    secondRow: {
+        flexDirection: 'row', alignItems: 'center', justifyContent: 'center', gap: 4, marginTop: 2,
+        paddingHorizontal: 4, paddingVertical: 2, borderRadius: 4, borderWidth: 1, borderColor: 'transparent',
+        backgroundColor: 'rgba(0,0,0,0.65)',
+    },
+    secondRowPulse: { borderColor: AXM.sulfur },
+    secondSocket: {
+        width: 26, height: 26, borderRadius: 13, borderWidth: 1.5, borderStyle: 'dashed', borderColor: AXM.sulfur,
+        alignItems: 'center', justifyContent: 'center',
+    },
+    secondSocketGlyph: { fontSize: 13, color: AXM.sulfur },
+    secondLabel: { fontFamily: TYPE_ROLES.rules.fontFamily, fontSize: 10, color: AXM.bone },
+    secondAdds: { fontFamily: TYPE_ROLES.button.fontFamily, fontSize: 11, color: AXM.sulfur },
     dieSocketEmpty: {
         width: 30, height: 30, borderRadius: 15, borderWidth: 1.5, borderStyle: 'dashed', borderColor: AXM.bone,
         backgroundColor: 'rgba(0,0,0,0.6)', alignItems: 'center', justifyContent: 'center',

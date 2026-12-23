@@ -413,6 +413,20 @@ export const DEAD_TRAY_COPY = {
     endConsequence: 'unusable dice are discarded · fresh roll next phase',
 } as const;
 
+/** The second die on a staged card: its cue, its staged number and its
+ *  take-back. `adds` is the engine's capped second DEAL, before the foe's WARD. */
+export const SECOND_DIE_COPY = {
+    hint: (adds: number) => `drag a second die onto it · DEAL +${adds}`,
+    label: '2nd die',
+    staged: (adds: number) => `DEAL +${adds}`,
+    /** The first landing already kills, so a second die would do nothing. */
+    kills: 'the first DEAL already kills',
+    held: (name: string) => `the second die is already on ${name}`,
+    cueA11y: (adds: number) => `A second die can be added: DEAL lands again for ${adds}.`,
+    a11y: (adds: number) => `Second die staged: DEAL lands again for ${adds}.`,
+    returnA11y: (colour: string) => `Take the ${colour} die back`,
+} as const;
+
 export type CombatCardKind =
     | 'dot' | 'stun' | 'guard' | 'weaken' | 'inert'
     | 'vulnerable'   // debuff_vulnerable / debuff_vulnerability_* — foe takes +N% damage
@@ -683,6 +697,9 @@ export interface CombatViewModel {
     gear: CombatWornGearVM[];
     /** What a special face does this fight (the weapon's payload, or that it only powers its card). */
     specialGloss: string;
+    /** A worn piece takes a second die on a PAID attack. What it takes, and
+     *  what that adds, is the engine's `secondDieOffer`. */
+    takesSecondDie: boolean;
 }
 
 // ── Helpers ──────────────────────────────────────────────────────────────────
@@ -2736,6 +2753,7 @@ export function buildCombatViewModel(state: CombatEncounterState, seen: SeenDang
         dieGear: dieGearRailVM(state),
         globals: globalsVM(state),
         gear: wornGearVM(state),
+        takesSecondDie: (state.iron?.worn ?? []).some((w) => w.rule === 'second-die'),
         specialGloss: specialFaceText(state.equipmentDice?.special),
     };
 }
