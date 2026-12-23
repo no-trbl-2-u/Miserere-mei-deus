@@ -62,6 +62,7 @@ import {
 } from '@/state/presenters/combat-reward.copy';
 // The ONE mobile source for the rarity band: the draft frame and the face's
 // pips both read `RARITY_COLOR`, so they cannot drift apart.
+import { upgradePhrase } from '@/state/presenters/card-upgrade.copy';
 import { rarityFor, RARITY_LABEL, RARITY_COLOR } from '@/state/presenters/card-rarity.engine';
 
 /** Offer-tile face size. Smaller than the hand card (three must fit a phone
@@ -173,7 +174,7 @@ export function CombatRewardsOverlay({
                                 testID={`combat-reward-${card.cardId}`}
                                 accessibilityRole="button"
                                 accessibilityState={{ selected: on }}
-                                accessibilityLabel={`${card.name}, ${RARITY_LABEL[band]}, ${card.stance} card. ${card.detail.outcomeLine}.${card.face.freeFace && !card.face.isGlobal ? ` Free: ${card.face.freeHeroText}.` : ''} ${SPOILS_TILE_HINT}${on ? ', selected' : ''}`}
+                                accessibilityLabel={`${[card.name, RARITY_LABEL[band], upgradePhrase(card.cardId), `${card.stance} card`].filter(Boolean).join(', ')}. ${card.detail.outcomeLine}.${card.face.freeFace && !card.face.isGlobal ? ` Free: ${card.face.freeHeroText}.` : ''} ${SPOILS_TILE_HINT}${on ? ', selected' : ''}`}
                                 style={[
                                     styles.offerFrame,
                                     {
