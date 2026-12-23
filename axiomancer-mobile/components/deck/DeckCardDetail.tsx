@@ -1,14 +1,13 @@
 /**
- * The opened card in all three deck directions: the combat card face (the one
- * the hand draws) beside its play lines, whose keywords open their gloss.
- * Shared, so the directions differ only in how the deck is laid out.
+ * The opened card on the DECK tab: the combat card face (the one the hand
+ * draws) beside its play lines, whose keywords open their gloss.
  */
 
 import React, { useMemo } from 'react';
 import { Text, View } from 'react-native';
 
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
-import { DeckPlayLine } from '@/components/deck/DeckOpenCard';
+import { DeckPlayLine } from '@/components/deck/DeckPlayLine';
 import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
 import type { DeckCardVM } from '@/state/presenters/deck.engine';
 import { TYPE_ROLES } from '@/theme/axm';
@@ -31,7 +30,7 @@ export function DeckCardDetail({ card }: { card: DeckCardVM }) {
             <View style={styles.lines}>
                 <Text style={styles.name}>{card.name}</Text>
                 {card.lines.map((line, i) => (
-                    <DeckPlayLine key={`${line.label}-${i}`} line={line} index={i} onVoid />
+                    <DeckPlayLine key={`${line.label}-${i}`} line={line} index={i} />
                 ))}
                 {card.stacksText !== null && <Text style={styles.footnote}>{card.stacksText}</Text>}
             </View>

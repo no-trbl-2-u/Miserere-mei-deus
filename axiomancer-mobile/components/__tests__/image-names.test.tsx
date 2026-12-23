@@ -12,8 +12,7 @@ import React from 'react';
 import { SCREEN_ART_KEYS } from '@/assets/images/screens';
 import { createNewGameState, type Character } from '@mechanics';
 import { CampfireFrames } from '@/components/rest/CampfireFrames';
-import { DeckCardTile } from '@/components/deck/DeckCardTile';
-import { DeckOpenCard } from '@/components/deck/DeckOpenCard';
+import { DeckThumb } from '@/components/deck/DeckThumb';
 import { KitBackdrop, KitImage } from '@/components/experience/KitBackdrop';
 import { ScreenBg } from '@/components/ScreenBg';
 import { Splatter } from '@/components/Splatter';
@@ -57,17 +56,9 @@ describe('image names', () => {
         expect(unnamedImages(UNSAFE_root)).toEqual([]);
     });
 
-    it('a deck tile hides its art from the reader (the tile is labelled), and the open card labels its art with the card name', () => {
-        const card = deckCard();
-        const tile = render(withAllProviders(<DeckCardTile card={card} onPress={() => undefined} />).tree);
-        expect(imageCount(tile.UNSAFE_root)).toBeGreaterThan(0);
-        expect(unnamedImages(tile.UNSAFE_root)).toEqual([]);
-        tile.unmount();
-        const open = render(withAllProviders(<DeckOpenCard card={card} />).tree);
-        expect(unnamedImages(open.UNSAFE_root)).toEqual([]);
-        const art = images(open.UNSAFE_root).filter((image) => image.contentPosition === 'top');
-        expect(art).toHaveLength(1);
-        expect(art[0].accessibilityRole).toBe('image');
-        expect(art[0].accessibilityLabel).toBe(card.a11yLabel);
+    it('a deck row thumbnail is hidden (the row is labelled)', () => {
+        const thumb = render(withAllProviders(<DeckThumb card={deckCard()} style={{}} />).tree);
+        expect(imageCount(thumb.UNSAFE_root)).toBeGreaterThan(0);
+        expect(unnamedImages(thumb.UNSAFE_root)).toEqual([]);
     });
 });
