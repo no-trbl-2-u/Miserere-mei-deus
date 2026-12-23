@@ -8,6 +8,7 @@ import { describe, expect, it } from 'vitest';
 import {
     ANVIL_VERB_PRICING,
     FRESH_VILLAGE_VISIT,
+    GAME_STATE_VERSION,
     GREY_ARMOR_ID,
     GREY_WEAPON_ID,
     IRON_PRICE,
@@ -31,6 +32,10 @@ import {
     villageEquipmentShopFor,
 } from '../../index';
 import { concreteDefaultRail } from '../../Character/dieGear.reducer';
+import {
+    dropCutNodes, dropRetiredFlags, dropRetiredMapFields, dropUnknownCardIds, migrate, refreshRelicText,
+    seedFoesLedger,
+} from '../../Game/game.migrate';
 import type { BlacksmithSession, Character, GameState, IronTrade } from '../../index';
 
 const HOOK = 'weapon-boat-breakers-hook';
@@ -271,5 +276,64 @@ describe('the armors on the equipment counter', () => {
         expect(bought.state.player.equipment.armor?.id).toBe(GREY_ARMOR_ID);
         expect(bought.state.player.inventory.some(i => i.id === sold[0])).toBe(true);
         expect(villageEquipmentShopFor(state(bought.state.player), 'bw-t4').pieceIds).not.toContain(sold[0]);
+    });
+});
+
+describe('a save written while only the older pieces existed', () => {
+    const weapon = (id: string, name: string, description: string, effect: object) =>
+        ({ id, name, description, category: 'equipment', slot: 'weapon', effect });
+    const armor = (id: string, name: string, description: string, effect: object) =>
+        ({ ...weapon(id, name, description, effect), slot: 'armor' });
+
+    const staff = weapon('weapon-stormcaller-staff', 'Stormcaller Staff',
+        'Your DEALs deal +2 while the foe has any weather on it. Your special lays INFERNO 2 on the foe.',
+        { condition: 'foe-has-weather', bonus: 2, special: { kind: 'inferno', amount: 2 } });
+    const coat = armor('armor-scavengers-coat', "Scavenger's Coat",
+        'Each time you pay by discarding, draw 1. +1 hit on the purple die.',
+        { trigger: 'discard-pay', payoff: { kind: 'draw', amount: 1 }, die: { color: 'heart', change: 'miss-to-mana' } });
+    const blade = weapon('weapon-siphoning-blade', 'Siphoning Blade',
+        'HEAL 3 on each card DEAL. Your special heals 4.',
+        { trigger: 'card-deal', payoff: { kind: 'heal', amount: 3 }, special: { kind: 'heal', amount: 4 } });
+    const mail = armor('armor-bloodward-mail', 'Bloodward Mail',
+        'Each SACRIFICE gives you GUARD 2. One hit on the red die becomes a special.',
+        { trigger: 'sacrifice', payoff: { kind: 'guard', amount: 2 }, die: { color: 'body', change: 'mana-to-special' } });
+
+    const written = () => {
+        const state = createNewGameState({ characterId: 'the-chosen' });
+        const relics = state.player.equipment.relics;
+        return JSON.stringify({
+            ...state,
+            player: {
+                ...state.player,
+                currency: 55,
+                equipment: { weapon: staff, armor: coat, relics },
+                inventory: [staff, coat, blade, mail, ...relics.filter(r => r !== null)],
+            },
+        });
+    };
+
+    const load = (json: string): GameState => {
+        const raw = JSON.parse(json);
+        return seedFoesLedger(refreshRelicText(dropRetiredMapFields(dropCutNodes(dropRetiredFlags(
+            dropUnknownCardIds(migrate(raw, raw.version)))))));
+    };
+
+    it('loads at the same version with every worn and carried piece unchanged', () => {
+        const json = written();
+        const before = JSON.parse(json);
+        const loaded = load(json);
+        expect(GAME_STATE_VERSION).toBe(41);
+        expect(loaded.version).toBe(41);
+        expect(loaded.player.equipment).toEqual(before.player.equipment);
+        expect(loaded.player.inventory).toEqual(before.player.inventory);
+        expect(loaded.player.currency).toBe(55);
+    });
+
+    it('can then trade one of those pieces away at a smith', () => {
+        const loaded = load(written()).player;
+        const after = claim(loaded, trade(anvil(loaded), 'weapon-stormcaller-staff', true));
+        expect(after.equipment.weapon?.id).toBe(HOOK);
+        expect(after.equipment.armor).toEqual(coat);
+        expect(weaponIds(after)).toEqual(['weapon-siphoning-blade', HOOK]);
     });
 });
