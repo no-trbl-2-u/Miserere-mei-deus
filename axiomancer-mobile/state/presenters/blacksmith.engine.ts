@@ -15,11 +15,17 @@
  * The card upgrade (Phase UP1e) follows the same doctrine: its offer's
  * reason is the engine's own `blacksmithCardUpgradeRefusal`, and the pick
  * step hands the shared upgrade screen the rows the rest site uses.
+ *
+ * The smith's iron does the same with `blacksmithIronRefusal`; where the iron
+ * lands is read off `applyIronTrade` run on the player, not decided here.
  */
 
 import {
     ANVIL_VERB_PRICING,
+    applyIronTrade,
     blacksmithCardUpgradeRefusal,
+    blacksmithIronRefusal,
+    getEquipmentPieceById,
     getCardById,
     validateDieGear,
     dieGearMissFaces,
@@ -28,8 +34,10 @@ import {
 } from '@mechanics';
 import type {
     BlacksmithSession,
+    Character,
     DieGearColor,
     DieGearRail,
+    IronTrade,
     UpgradeableDieGear,
 } from '@mechanics';
 import type { AppStoreState } from '@/state/store';
@@ -40,6 +48,13 @@ import {
     BLACKSMITH_CARD_UPGRADE_LABEL,
     blacksmithCardUpgradePriceLine,
     blacksmithUpgradedChip,
+    BLACKSMITH_IRON_CARRIED,
+    BLACKSMITH_IRON_LINES,
+    BLACKSMITH_IRON_WORN,
+    blacksmithIronConfirmLine,
+    blacksmithIronLandingLine,
+    blacksmithIronPrice,
+    blacksmithTradedChip,
 } from './blacksmith.copy';
 import { cardUpgradeRowsVM, type CardUpgradeRowVM } from './card-upgrade.engine';
 
@@ -104,6 +119,42 @@ export interface BlacksmithUpgradedVM {
     toName: string;
 }
 
+/** One weapon the player may hand the smith. */
+export interface BlacksmithIronWeaponVM {
+    weaponId: string;
+    name: string;
+    worn: boolean;
+    /** Where it is now: worn, or in the satchel. */
+    where: string;
+}
+
+/** The trade as picked or agreed: what is handed over and what comes back. */
+export interface BlacksmithIronTradeVM {
+    /** Both pieces named, and his keeping yours. */
+    confirmLine: string;
+    /** "TRADED: X → Y". */
+    chip: string;
+    /** Whether the iron will be worn or packed; '' when the engine would refuse. */
+    landingLine: string;
+}
+
+/** The smith's own iron on this visit; null where he sells none. */
+export interface BlacksmithIronVM {
+    pieceId: string;
+    name: string;
+    /** The piece's item text. */
+    text: string;
+    priceLine: string;
+    enabled: boolean;
+    /** Loud reason when `!enabled`; '' when takeable. */
+    reason: string;
+    /** What the smith says when asked; '' for a smith with no line. */
+    keeperLine: string;
+    weapons: readonly BlacksmithIronWeaponVM[];
+    /** The picked or agreed trade, or null before a weapon is picked. */
+    trade: BlacksmithIronTradeVM | null;
+}
+
 export interface BlacksmithCardVM {
     title: string;
     body: string;
@@ -143,6 +194,7 @@ export interface BlacksmithVM {
     upgradeRows: readonly CardUpgradeRowVM[] | null;
     /** The anvil's price line above the upgrade screen's list. */
     upgradePriceLine: string;
+    iron: BlacksmithIronVM | null;
     card: BlacksmithCardVM | null;
     outcome: BlacksmithOutcomeVM | null;
 }
@@ -197,6 +249,7 @@ const EMPTY_VM: BlacksmithVM = Object.freeze({
     cardUpgrade: null,
     upgradeRows: null,
     upgradePriceLine: blacksmithCardUpgradePriceLine(ANVIL_VERB_PRICING.upgrade),
+    iron: null,
     card: null,
     outcome: null,
 });
@@ -319,16 +372,66 @@ function cardUpgradeOffer(s: BlacksmithSession): BlacksmithOfferVM {
     };
 }
 
+function pieceName(pieceId: string): string {
+    return getEquipmentPieceById(pieceId)?.name ?? pieceId;
+}
+
+function ironTradeVM(s: BlacksmithSession, player: Character | null): BlacksmithIronTradeVM | null {
+    const offer = s.iron;
+    const given = s.ironTrade?.given ?? s.ironGiven;
+    if (!offer || !given) return null;
+    const givenName = offer.weapons.find(w => w.weaponId === given.weaponId && w.worn === given.worn)?.name
+        ?? pieceName(given.weaponId);
+    const name = pieceName(offer.pieceId);
+    const trade: IronTrade = { pieceId: offer.pieceId, price: offer.price, given };
+    const result = player ? applyIronTrade(player, trade) : null;
+    return {
+        confirmLine: blacksmithIronConfirmLine(givenName, name, offer.price),
+        chip: blacksmithTradedChip(givenName, name),
+        landingLine: result?.ok
+            ? blacksmithIronLandingLine(name, result.player.equipment.weapon?.id === offer.pieceId)
+            : '',
+    };
+}
+
+function ironVM(
+    s: BlacksmithSession,
+    player: Character | null,
+    nodeId: string | undefined,
+): BlacksmithIronVM | null {
+    const offer = s.iron;
+    if (!offer) return null;
+    const reason = blacksmithIronRefusal(s) ?? '';
+    return {
+        pieceId: offer.pieceId,
+        name: pieceName(offer.pieceId),
+        text: getEquipmentPieceById(offer.pieceId)?.description ?? '',
+        priceLine: blacksmithIronPrice(offer.price),
+        enabled: reason === '',
+        reason,
+        keeperLine: (nodeId ? BLACKSMITH_IRON_LINES[nodeId] : undefined) ?? '',
+        weapons: offer.weapons.map(w => ({
+            ...w,
+            where: w.worn ? BLACKSMITH_IRON_WORN : BLACKSMITH_IRON_CARRIED,
+        })),
+        trade: ironTradeVM(s, player),
+    };
+}
+
 /**
  * Compose the forge screen's view-model from the engine session.
  *
- * @param state - the blacksmith slice; `session === null` means no visit.
+ * @param state - the blacksmith slice (`session === null` means no visit), the
+ *   node underfoot for the smith's lines, and the player for where his iron lands.
  * @returns the render-ready `BlacksmithVM`, or the inactive `EMPTY_VM`. Carries
  *   the smith's line and the face-read key so
  *   no forge copy lives in the screen; every other field is unchanged.
  */
 export function selectBlacksmithVM(
-    state: Pick<AppStoreState, 'blacksmith'> & { world?: { currentMap?: { currentNode?: string } } | null },
+    state: Pick<AppStoreState, 'blacksmith'> & {
+        world?: { currentMap?: { currentNode?: string } } | null;
+        player?: Character | null;
+    },
 ): BlacksmithVM {
     const s = state.blacksmith?.session;
     if (!s) return EMPTY_VM;
@@ -383,12 +486,18 @@ export function selectBlacksmithVM(
         upgraded: upgradedVM(s.card.cardUpgrade),
     };
 
+    const iron = ironVM(s, state.player ?? null, state.world?.currentMap?.currentNode);
+
     const outcome: BlacksmithOutcomeVM | null = s.outcome === null ? null : {
         spent: s.outcome.spent,
         honed: s.outcome.honed,
         tempered: s.outcome.tempered,
         swapped: s.outcome.swapped,
-        chips: composeOutcomeChips(s.outcome, upgradedVM(s.outcome.cardUpgrade)),
+        chips: composeOutcomeChips(
+            s.outcome,
+            upgradedVM(s.outcome.cardUpgrade),
+            s.outcome.ironTrade ? { chip: iron?.trade?.chip ?? '', price: s.outcome.ironTrade.price } : null,
+        ),
     };
 
     return {
@@ -404,6 +513,7 @@ export function selectBlacksmithVM(
         cardUpgrade: cardUpgradeOffer(s),
         upgradeRows: s.phase === 'upgrade-pick' ? cardUpgradeRowsVM(s.upgradableCardIds, s.deckCardIds) : null,
         upgradePriceLine: blacksmithCardUpgradePriceLine(ANVIL_VERB_PRICING.upgrade),
+        iron,
         card,
         outcome,
     };
@@ -417,13 +527,16 @@ function composeOutcomeChips(
         spent: number;
     },
     upgraded: BlacksmithUpgradedVM | null,
+    traded: { chip: string; price: number } | null,
 ): string[] {
     const chips: string[] = [];
     if (outcome.honed > 0) chips.push(`${outcome.honed} HONED`);
     if (outcome.tempered > 0) chips.push(`${outcome.tempered} TEMPERED`);
     if (outcome.swapped > 0) chips.push(`${outcome.swapped} RE-GEARED`);
     if (upgraded !== null) chips.push(blacksmithUpgradedChip(upgraded.fromName, upgraded.toName));
-    if (outcome.spent > 0) chips.push(`−${outcome.spent}${CURRENCY_SUFFIX}`);
+    if (traded !== null) chips.push(traded.chip);
+    const paid = outcome.spent + (traded?.price ?? 0);
+    if (paid > 0) chips.push(`−${paid}${CURRENCY_SUFFIX}`);
     if (chips.length === 0) chips.push('LEFT AS FOUND');
     return chips;
 }

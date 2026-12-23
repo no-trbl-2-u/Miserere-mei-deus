@@ -17,6 +17,7 @@
 
 import {
     ANVIL_VERB_PRICING,
+    IRON_ARMOR_NODES,
     FRESH_VILLAGE_VISIT,
     buildCombatDeck,
     equipmentLibrary,
@@ -31,7 +32,12 @@ import {
 import type { AppStoreState } from '@/state/store';
 import { rewardCardVMs, type CombatCardVM } from './combat-encounter.engine';
 import { equipmentEffectLine } from './equipment-effect-line';
-import { villageKeeperLines, villageRestEffect, type VillageKeeperLines } from './village.copy';
+import {
+    VILLAGE_IRON_ARMOR_LINES,
+    villageKeeperLines,
+    villageRestEffect,
+    type VillageKeeperLines,
+} from './village.copy';
 
 export interface VillageMerchantVM {
     name: string;
@@ -79,6 +85,8 @@ export interface VillageShopPieceVM {
     sold: boolean;
     enabled: boolean;
     refusal: string | null;
+    /** The shopkeeper's line over the armor only she sells; absent on any other ware. */
+    keeperLine?: string;
 }
 
 /** One row of the removal picker: a deck card, its copies counted. */
@@ -208,6 +216,7 @@ export function selectVillageVM(
     const pending = state.event?.pending;
     if (!pending || pending.event.kind !== 'village') return EMPTY_VM;
     const event = pending.event;
+    const nodeId = state.world?.currentMap?.currentNode ?? pending.state?.world?.currentMap?.currentNode;
     const visit: VillageVisit = state.event?.villageVisit ?? FRESH_VILLAGE_VISIT;
     const player = state.player;
     const currency = player?.currency ?? 0;
@@ -279,6 +288,9 @@ export function selectVillageVM(
                 sold: (visit.boughtEquipmentIds ?? []).includes(pieceId),
                 enabled: quote.refusal === null,
                 refusal: quote.refusal,
+                ...(nodeId && IRON_ARMOR_NODES[nodeId] === pieceId && VILLAGE_IRON_ARMOR_LINES[nodeId]
+                    ? { keeperLine: VILLAGE_IRON_ARMOR_LINES[nodeId] }
+                    : {}),
             }];
         });
     }
@@ -287,9 +299,7 @@ export function selectVillageVM(
         active: true,
         villageName: event.villageName,
         hostLine: event.description,
-        keepers: villageKeeperLines(
-            state.world?.currentMap?.currentNode ?? pending.state?.world?.currentMap?.currentNode,
-        ),
+        keepers: villageKeeperLines(nodeId),
         body: event.description,
         merchants,
         currency,

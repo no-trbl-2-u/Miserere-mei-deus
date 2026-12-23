@@ -97,6 +97,15 @@ export function villageKeeperLines(nodeId: string | null | undefined): VillageKe
     return (nodeId ? VILLAGE_KEEPER_LINES[nodeId] : undefined) ?? VILLAGE_DEFAULT_KEEPER_LINES;
 }
 
+/**
+ * What a shopkeeper says over the one armor only she sells, by her village's
+ * node; a village off the table sells none.
+ */
+export const VILLAGE_IRON_ARMOR_LINES: Readonly<Record<string, string>> = Object.freeze({
+    'bw-t4': "Verity Scole says, A salvor's harness. Carry more. What you leave on the rocks you pay for.",
+    'bc-12': "Mags Prowse says, A brother's habit. It came down the stair without its brother.",
+});
+
 /** The card shop counter. */
 export const VILLAGE_CARD_SHOP_LABEL = 'THE CARD SHOP';
 export const VILLAGE_CARD_BUY_LABEL = 'BUY';

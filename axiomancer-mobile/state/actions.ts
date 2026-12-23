@@ -113,6 +113,10 @@ import {
     beginBlacksmithAction,
     cancelBlacksmithCardUpgradeAction,
     chooseBlacksmithCardUpgradeAction,
+    cancelBlacksmithIronAction,
+    chooseBlacksmithIronAction,
+    confirmBlacksmithIronAction,
+    pickBlacksmithIronWeaponAction,
     claimBlacksmithOutcomeAction,
     continueBlacksmithCardAction,
     honeBlacksmithAction,
@@ -600,6 +604,11 @@ export interface AppActions {
     cancelBlacksmithCardUpgrade: () => void;
     /** Upgrade the picked card for the anvil's price. Must be one of the upgradable ids. */
     pickBlacksmithCardUpgrade: (cardId: string) => void;
+    /** The smith's iron: ask, pick the weapon to hand over, back out, agree. */
+    chooseBlacksmithIron: () => void;
+    pickBlacksmithIronWeapon: (weaponId: string, worn: boolean) => void;
+    cancelBlacksmithIron: () => void;
+    confirmBlacksmithIron: () => void;
     /** Leave the anvil, sealing the ledger: forging → outcome. */
     leaveBlacksmith: () => void;
     /** Confirm the ledger; writes the rail, deducts the spend, persists. */
@@ -1009,6 +1018,10 @@ export function createAppActions(store: AppStore): AppActions {
         chooseBlacksmithCardUpgrade: () => chooseBlacksmithCardUpgradeAction(store),
         cancelBlacksmithCardUpgrade: () => cancelBlacksmithCardUpgradeAction(store),
         pickBlacksmithCardUpgrade: (cardId) => pickBlacksmithCardUpgradeAction(store, cardId),
+        chooseBlacksmithIron: () => chooseBlacksmithIronAction(store),
+        pickBlacksmithIronWeapon: (weaponId, worn) => pickBlacksmithIronWeaponAction(store, weaponId, worn),
+        cancelBlacksmithIron: () => cancelBlacksmithIronAction(store),
+        confirmBlacksmithIron: () => confirmBlacksmithIronAction(store),
         leaveBlacksmith: () => leaveBlacksmithAction(store),
         claimBlacksmithOutcome: () => claimBlacksmithOutcomeAction(store),
         abandonBlacksmith: () => abandonBlacksmithAction(store),

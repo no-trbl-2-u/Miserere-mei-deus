@@ -17,6 +17,9 @@
  * The anvil also upgrades one card a visit (Phase UP1e): the session is
  * seeded with the deck (`buildCombatDeck`), and the claim swaps the one
  * picked copy through `replaceCard`, the rest site's split.
+ *
+ * At a smith who sells his own iron the session is also seeded with
+ * `ironOfferFor`, and the claim swaps and charges through `applyIronTrade`.
  */
 
 import type { GameState } from '@mechanics';
@@ -32,6 +35,12 @@ import {
     chooseBlacksmithCardUpgrade as engineChooseCardUpgrade,
     cancelBlacksmithCardUpgrade as engineCancelCardUpgrade,
     pickBlacksmithCardUpgrade as enginePickCardUpgrade,
+    chooseBlacksmithIron as engineChooseIron,
+    pickBlacksmithIronWeapon as enginePickIronWeapon,
+    cancelBlacksmithIron as engineCancelIron,
+    confirmBlacksmithIron as engineConfirmIron,
+    applyIronTrade,
+    ironOfferFor,
     buildCombatDeck,
     concreteDefaultRail,
     replaceCard,
@@ -104,13 +113,15 @@ export function beginBlacksmithAction(store: AppStore, options: BeginBlacksmithO
     const budget = options.budget ?? gameState.player?.currency ?? 0;
     const variants = options.variants ?? [];
     const deck = gameState.player ? buildCombatDeck(gameState.player) : [];
+    const nodeId = gameState.world?.currentMap?.currentNode;
+    const iron = gameState.player && nodeId ? ironOfferFor(gameState.player, nodeId) : null;
 
     store.setState({
         blacksmith: {
             // The forge opens straight onto the work screen (168.5): the
             // engine's `intro` phase is stepped past here, so no screen ever
             // shows it. The engine itself still starts in `intro`.
-            session: engineBegin(createBlacksmithSession(seed, rail, budget, variants, deck)),
+            session: engineBegin(createBlacksmithSession(seed, rail, budget, variants, deck, iron)),
         },
     });
     return true;
@@ -168,6 +179,34 @@ export function pickBlacksmithCardUpgradeAction(store: AppStore, cardId: string)
     setSession(store, enginePickCardUpgrade(s, cardId));
 }
 
+/** Ask for the smith's iron: forging → iron-pick (or a loud refusal card). */
+export function chooseBlacksmithIronAction(store: AppStore): void {
+    const s = store.getState().blacksmith?.session;
+    if (!s) return;
+    setSession(store, engineChooseIron(s));
+}
+
+/** Pick the weapon to hand over: iron-pick → iron-confirm. */
+export function pickBlacksmithIronWeaponAction(store: AppStore, weaponId: string, worn: boolean): void {
+    const s = store.getState().blacksmith?.session;
+    if (!s) return;
+    setSession(store, enginePickIronWeapon(s, weaponId, worn));
+}
+
+/** Back out of the trade: iron-pick or iron-confirm → forging, nothing moved. */
+export function cancelBlacksmithIronAction(store: AppStore): void {
+    const s = store.getState().blacksmith?.session;
+    if (!s) return;
+    setSession(store, engineCancelIron(s));
+}
+
+/** Agree the trade: iron-confirm → card. The swap itself waits for the claim. */
+export function confirmBlacksmithIronAction(store: AppStore): void {
+    const s = store.getState().blacksmith?.session;
+    if (!s) return;
+    setSession(store, engineConfirmIron(s));
+}
+
 /** Acknowledge the open result/refusal flash: card → forging. */
 export function continueBlacksmithCardAction(store: AppStore): void {
     const s = store.getState().blacksmith?.session;
@@ -190,6 +229,8 @@ export interface ClaimBlacksmithResult {
     swapped: number;
     /** The upgraded id now in the deck (`<id>+`), or null when no card was upgraded. */
     upgradedToCardId: string | null;
+    /** The iron's piece id when a weapon was traded for it, else null. */
+    ironPieceId: string | null;
 }
 
 const NOOP_CLAIM: ClaimBlacksmithResult = Object.freeze({
@@ -199,13 +240,15 @@ const NOOP_CLAIM: ClaimBlacksmithResult = Object.freeze({
     tempered: 0,
     swapped: 0,
     upgradedToCardId: null,
+    ironPieceId: null,
 });
 
 /**
  * Confirms the ledger and applies the outcome to the engine `GameState`:
  * `outcome.rail` is written to `Character.dieGear`, `outcome.spent` is
- * deducted from the wallet (floors at 0), and a card upgrade swaps exactly
- * one owned copy for its upgraded id. Clears the slice and persists.
+ * deducted from the wallet (floors at 0), a card upgrade swaps exactly one
+ * owned copy for its upgraded id, and an iron trade swaps the weapons and
+ * charges its own price (`applyIronTrade`). Clears the slice and persists.
  */
 export function claimBlacksmithOutcomeAction(store: AppStore): ClaimBlacksmithResult {
     const s = store.getState().blacksmith?.session;
@@ -216,6 +259,15 @@ export function claimBlacksmithOutcomeAction(store: AppStore): ClaimBlacksmithRe
     const outcome = s.outcome;
     const state = store.getState() as unknown as GameState;
     let player = state.player;
+
+    let ironPieceId: string | null = null;
+    if (outcome.ironTrade) {
+        const traded = applyIronTrade(player, outcome.ironTrade);
+        if (traded.ok) {
+            player = traded.player;
+            ironPieceId = outcome.ironTrade.pieceId;
+        }
+    }
 
     let upgradedToCardId: string | null = null;
     if (outcome.cardUpgrade) {
@@ -242,7 +294,7 @@ export function claimBlacksmithOutcomeAction(store: AppStore): ClaimBlacksmithRe
     }
 
     // The run log: what the visit came to, and the card upgrade as a deck change.
-    const forged = outcome.honed + outcome.tempered + outcome.swapped > 0;
+    const forged = outcome.honed + outcome.tempered + outcome.swapped > 0 || ironPieceId !== null;
     recordNodeResolved(store, upgradedToCardId !== null ? 'upgrade' : forged ? 'forge' : 'leave');
     if (upgradedToCardId !== null && outcome.cardUpgrade) {
         recordDeckUpgrade(store, outcome.cardUpgrade.fromCardId, upgradedToCardId, 'blacksmith');
@@ -255,6 +307,7 @@ export function claimBlacksmithOutcomeAction(store: AppStore): ClaimBlacksmithRe
         tempered: outcome.tempered,
         swapped: outcome.swapped,
         upgradedToCardId,
+        ironPieceId,
     };
 }
 

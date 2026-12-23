@@ -48,3 +48,40 @@ export const BLACKSMITH_SMITH_LINES: Readonly<Record<string, string>> = Object.f
 export function blacksmithSmithLine(nodeId: string | null | undefined): string {
     return (nodeId ? BLACKSMITH_SMITH_LINES[nodeId] : undefined) ?? BLACKSMITH_SMITH_LINE;
 }
+
+/** The smith's own iron: the offer, the pick and the confirm. */
+export const BLACKSMITH_IRON_SECTION_LABEL = "THE SMITH'S IRON";
+export const BLACKSMITH_IRON_PICK_HINT = 'Choose the weapon you hand him.';
+export const BLACKSMITH_IRON_WORN = 'WORN';
+export const BLACKSMITH_IRON_CARRIED = 'IN THE SATCHEL';
+export const BLACKSMITH_IRON_CONFIRM_TITLE = 'HAND IT OVER?';
+export const BLACKSMITH_IRON_CONFIRM = 'HAND IT OVER';
+export const BLACKSMITH_IRON_BACK = 'NOT THIS ONE';
+
+/** What the smith says when you ask for his iron, by his village's node. */
+export const BLACKSMITH_IRON_LINES: Readonly<Record<string, string>> = Object.freeze({
+    'bw-t4': 'Osric Kell says, Leave me the old one. Iron is iron and I have none.',
+    'cw-18': "Amos Wray says, A collier's rake. It keeps what is still hot. Give me yours.",
+    'bc-12': 'Jory Hale says, Climbing irons. They hold on any rock and they do not forgive a slip.',
+    'ld-14': 'Ivo Bask says, Two thousand and seven. This one strikes twice. Once for the cradle, once for the number.',
+});
+
+/** The offer's price: the shillings and the weapon. */
+export function blacksmithIronPrice(price: number): string {
+    return `${price} SHILLINGS AND A WEAPON`;
+}
+
+/** The confirm: both pieces named, and his keeping yours. */
+export function blacksmithIronConfirmLine(given: string, piece: string, price: number): string {
+    return `Your ${given} and ${price} shillings for the ${piece}. He keeps your ${given}.`;
+}
+
+/** Where the iron lands once paid for. */
+export function blacksmithIronLandingLine(piece: string, worn: boolean): string {
+    return worn ? `You will wear the ${piece}.` : `The ${piece} goes into your satchel.`;
+}
+
+/** The result chip and the ledger chip: the weapon handed over and the iron. */
+export function blacksmithTradedChip(given: string, piece: string): string {
+    return `TRADED: ${given} → ${piece}`;
+}

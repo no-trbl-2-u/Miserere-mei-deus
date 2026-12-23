@@ -1414,7 +1414,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/state/e2e/rest-village-column.critique-71.test.tsx, axiomancer-mobile/state/e2e/stall-price-shillings.critique-84.test.tsx, axiomancer-mobile/state/e2e/village-counters.NK1c.test.tsx, ..."
+        "source": "axiomancer-mobile/state/e2e/rest-village-column.critique-71.test.tsx, axiomancer-mobile/state/e2e/smiths-iron-trade.SI1f.test.tsx, axiomancer-mobile/state/e2e/stall-price-shillings.critique-84.test.tsx, ..."
       },
       "needsPitch": {
         "value": true,
@@ -3588,6 +3588,12 @@
       "kind": "coupling",
       "from": "route:(tabs)/exploration",
       "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/blacksmith.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/exploration",
+      "to": "area:Items",
       "file": "axiomancer-mobile/state/presenters/cache.engine.ts"
     },
     {
@@ -4218,6 +4224,12 @@
       "kind": "coupling",
       "from": "route:blacksmith",
       "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/blacksmith.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Items",
       "file": "axiomancer-mobile/state/presenters/character-select.engine.ts"
     },
     {
@@ -4597,6 +4609,12 @@
       "from": "route:character-select",
       "to": "area:Game",
       "file": "axiomancer-mobile/state/store.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:character-select",
+      "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/blacksmith.engine.ts"
     },
     {
       "kind": "coupling",
@@ -5149,6 +5167,12 @@
       "from": "route:combat-encounter",
       "to": "area:Items",
       "file": "axiomancer-mobile/state/item-reward/relic-sources.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/blacksmith.engine.ts"
     },
     {
       "kind": "coupling",
@@ -6528,6 +6552,12 @@
       "kind": "coupling",
       "from": "route:index",
       "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/blacksmith.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:index",
+      "to": "area:Items",
       "file": "axiomancer-mobile/state/presenters/cache.engine.ts"
     },
     {
@@ -7207,6 +7237,12 @@
       "from": "route:saves",
       "to": "area:Game",
       "file": "axiomancer-mobile/state/store.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:saves",
+      "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/blacksmith.engine.ts"
     },
     {
       "kind": "coupling",
