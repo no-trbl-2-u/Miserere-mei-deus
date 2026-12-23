@@ -12,6 +12,10 @@
  * from here. Deck EDITING (thin / swap) is out of scope — see the hazard deck
  * screen's own blocked remove-grid for the precedent on not shipping a
  * mutation the engine has not opened.
+ *
+ * Three other layouts (`components/deck/directions/`) draw the same
+ * view-model. A dev build picks one from the dev menu (`deckLayout`); the
+ * default, and every production build, is the screen described above.
  */
 
 import React, { useCallback, useMemo, useState } from 'react';
@@ -20,7 +24,12 @@ import { Text, View, type LayoutChangeEvent } from 'react-native';
 import { DeckCardTile } from '@/components/deck/DeckCardTile';
 import { DeckOpenCard } from '@/components/deck/DeckOpenCard';
 import { DeckTypeTabs } from '@/components/deck/DeckTypeTabs';
+import { DeckContactSheet } from '@/components/deck/directions/DeckContactSheet';
+import { DeckLedger } from '@/components/deck/directions/DeckLedger';
+import { DeckReader } from '@/components/deck/directions/DeckReader';
 import { ScreenBg } from '@/components/ScreenBg';
+import { isDevToolsEnabled } from '@/lib/buildProfile';
+import { useDevSetting } from '@/state/dev/dev-settings';
 import { useGameState } from '@/state/GameStoreProvider';
 import { selectDeckViewModel, type DeckCardVM } from '@/state/presenters/deck.engine';
 import { TYPE_ROLES } from '@/theme/axm';
@@ -65,6 +74,21 @@ export default function DeckScreen() {
     const [gridW, setGridW] = useState(0);
     const onGridLayout = useCallback((e: LayoutChangeEvent) => setGridW(e.nativeEvent.layout.width), []);
     const tile = gridW > 0 ? (gridW - GRID_GAP * (GRID_COLUMNS - 1)) / GRID_COLUMNS : undefined;
+
+    const picked = useDevSetting('deckLayout');
+    const layout = isDevToolsEnabled() ? picked : 'today';
+
+    if (!vm.empty && layout !== 'today') {
+        return (
+            <View style={styles.fill}>
+                <ScreenBg scrollable={layout !== 'contact'}>
+                    {layout === 'ledger' && <DeckLedger vm={vm} />}
+                    {layout === 'contact' && <DeckContactSheet vm={vm} />}
+                    {layout === 'reader' && <DeckReader vm={vm} />}
+                </ScreenBg>
+            </View>
+        );
+    }
 
     return (
         <View style={styles.fill}>
