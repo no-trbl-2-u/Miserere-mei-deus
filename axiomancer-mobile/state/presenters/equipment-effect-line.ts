@@ -21,6 +21,7 @@ import type {
     EquipmentDieColor,
     EquipmentEffect,
     EquipmentPayoff,
+    EquipmentRule,
     EquipmentTrigger,
     SpecialPayload,
 } from '@mechanics';
@@ -49,6 +50,16 @@ const DIE_WORD: Record<EquipmentDieColor, string> = {
     mind: 'Blue',
     heart: 'Purple',
     wild: 'Gold',
+};
+
+/** What each rule piece does, as its line. */
+const RULE_LINE: Record<EquipmentRule, string> = {
+    'scrap-recall': 'First scrap: swap with top discard, no Conviction',
+    'bank-two': 'Bank 2 dice. Banked dice gain no pips',
+    'any-order-surge': 'Surge: any order. Broken chain: -1 Conviction',
+    'second-die': 'Second die: DEAL twice (max +16). Hand 4',
+    'big-hand': 'Hand 6. Turn end: 1 VITAE per card held, never last',
+    'free-twice': 'First FREE Attack or Skill twice. Gold die: special only',
 };
 
 function payoffWord(p: EquipmentPayoff): string {
@@ -96,7 +107,7 @@ function mainText(e: EquipmentEffect): string | null {
 
 /**
  * Every line an effect has, in the order they are read: the trigger or
- * condition, the weapon's special, the armor's die change. Empty for a piece
+ * condition or rule, the weapon's special, the armor's die change. Empty for a piece
  * with no effect.
  */
 export function equipmentEffectParts(effect: EquipmentEffect | null | undefined): string[] {
@@ -104,6 +115,7 @@ export function equipmentEffectParts(effect: EquipmentEffect | null | undefined)
     const parts: string[] = [];
     const main = mainText(effect);
     if (main !== null) parts.push(main);
+    if (effect.rule) parts.push(RULE_LINE[effect.rule]);
     if (effect.special) parts.push(`Special: ${specialPayloadText(effect.special)}`);
     if (effect.die) parts.push(dieChangeText(effect.die));
     return parts;
@@ -137,5 +149,18 @@ export function equipmentFiredText(
         case 'conviction': return `${e.itemName}: +${n} Conviction.`;
         case 'draw': return `${e.itemName}: Draw ${n}.`;
         case 'deal-bonus': return `${e.itemName}: +${n} DEAL.`;
+    }
+}
+
+/** The combat log sentence for a rule piece that acted; `amount` as the `iron-fired` event says. */
+export function ironFiredText(e: { itemName: string; rule: EquipmentRule; amount: number }): string {
+    const n = e.amount;
+    switch (e.rule) {
+        case 'scrap-recall': return `${e.itemName}: the top discard comes back.`;
+        case 'bank-two': return `${e.itemName}: banks ${n === 1 ? '1 die' : `${n} dice`}.`;
+        case 'any-order-surge': return n > 0 ? `${e.itemName}: -${n} Conviction.` : `${e.itemName}: any order.`;
+        case 'second-die': return `${e.itemName}: +${n} DEAL.`;
+        case 'big-hand': return `${e.itemName}: -${n} VITAE.`;
+        case 'free-twice': return n > 0 ? `${e.itemName}: FREE lands twice.` : `${e.itemName}: the gold die is dead.`;
     }
 }

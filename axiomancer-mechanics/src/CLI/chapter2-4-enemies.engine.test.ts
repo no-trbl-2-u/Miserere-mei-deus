@@ -1,14 +1,17 @@
 /**
  * The Chapters 2 to 4 tuning table: every fight has a row, and the Act Boss's
- * shipped numbers are the setting its search picks.
+ * shipped numbers are the setting its search picks. The search is too long for
+ * the suite, so its committed record is what the pick rule reads, and a live
+ * run of the picked setting holds that record to the engine.
  */
 
 import { describe, expect, it } from 'vitest';
 
 import {
-    ACT_BOSS_NODE, BOSS_GRID, BOSS_PICK, CHAPTERS, SEARCH_RUNS, bandShortfall, bossSearch, chapterFights,
-    chapterRows, nearestBandSetting, retunedBoss,
+    ACT_BOSS_NODE, BOSS_GRID, BOSS_PICK, CHAPTERS, SEARCH_RUNS, SEARCH_SEED, SEARCH_SEED_OFFSETS, bandShortfall,
+    bossSearch, chapterFights, chapterRows, nearestBandSetting, retunedBoss,
 } from './chapter2-4-enemies.cli';
+import record from './chapter2-4-enemies.search.json';
 import { measuredDecks } from '../Combat/combat.measured-truth';
 import { ENEMY_REGISTRY } from '../Enemy/enemy.library';
 import { LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER } from '../Combat/combat.pacing.sim';
@@ -71,17 +74,26 @@ describe('chapter2-4-enemies tuning table', () => {
         }
     });
 
-    it('the shipped setting is the nearest of its neighbours on the search\'s own seeds', async () => {
-        const at = BOSS_GRID.filter(s =>
-            (Math.abs(s.vitae - BOSS_PICK.vitae) < 0.06 && s.digits === BOSS_PICK.digits)
-            || (s.vitae === BOSS_PICK.vitae && Math.abs(s.digits - BOSS_PICK.digits) < 0.3));
-        expect(at).toHaveLength(5);
-        const rows = [];
-        for (const setting of at) {
-            rows.push(...bossSearch(SEARCH_RUNS, [1, 1001], LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER, [setting]));
+    it('picks BOSS_PICK from the recorded search of the whole grid', () => {
+        expect(record.runs).toBe(SEARCH_RUNS);
+        expect(record.seeds).toEqual(SEARCH_SEED_OFFSETS.map(k => SEARCH_SEED + k));
+        expect(record.multiplier).toBe(LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER);
+        expect(record.rows.map(({ vitae, digits }) => ({ vitae, digits }))).toEqual(BOSS_GRID);
+        for (const row of record.rows) expect(row.seeds).toHaveLength(record.seeds.length);
+        const { vitae, digits } = nearestBandSetting(record.rows);
+        expect({ vitae, digits }).toEqual(BOSS_PICK);
+    });
+
+    it('measures the picked setting exactly as the recorded search did', async () => {
+        const recorded = record.rows.find(r => r.vitae === BOSS_PICK.vitae && r.digits === BOSS_PICK.digits)!;
+        const live = [];
+        for (const seed of record.seeds) {
+            live.push(...bossSearch(record.runs, [seed], record.multiplier, [BOSS_PICK])[0]!.seeds);
             // A long synchronous run starves the test runner's own messages.
             await new Promise(resolve => setImmediate(resolve));
         }
-        expect(nearestBandSetting(rows)).toMatchObject(BOSS_PICK);
-    }, 240_000);
+        expect(live, 'stale search record: rerun `npm run chapter2-4-enemies -w axiomancer-mechanics -- '
+            + '--write=../docs/reports/chapter2-4-enemies.md` and commit the report and the record')
+            .toEqual(recorded.seeds);
+    }, 120_000);
 });

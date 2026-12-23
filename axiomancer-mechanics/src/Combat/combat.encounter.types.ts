@@ -22,7 +22,7 @@ import type { CardAspect, CardType } from '../Cards/types';
 import type { ProgramLedger } from './combat.card-program';
 import type { EquipmentDiceState, EquipmentEffectsState } from './combat.equipment-effects';
 import type {
-    EquipmentCondition, EquipmentPayoffKind, EquipmentSlot, EquipmentTrigger, SpecialPayload,
+    EquipmentCondition, EquipmentPayoffKind, EquipmentRule, EquipmentSlot, EquipmentTrigger, SpecialPayload,
 } from '../Items/types';
 
 // ---------------------------------------------------------------------------
@@ -656,6 +656,12 @@ export type CombatEvent =
     // card (the owner-ratified use-triggered rule).
     // `conviction` is the Conviction it paid (0 for any other payload, which
     // names itself in `payload`); `total` is the Conviction after.
+    /** A worn rule piece acted (`combat/iron/`). `amount` by rule: `scrap-recall`
+     *  cards brought back; `bank-two` dice banked; `any-order-surge` Conviction
+     *  lost to a break (0 = an order the wheel would refuse); `second-die` DEAL
+     *  the second landing added; `big-hand` VITAE lost; `free-twice` 1 for a
+     *  FREE line landed twice, 0 for a gold die left dead. */
+    | { kind: 'iron-fired'; rule: EquipmentRule; itemId: string; itemName: string; amount: number }
     | { kind: 'special-fired'; dieId: string; conviction: number; total: number; payload?: SpecialPayload }
     // The 7-object table ceiling refused a die grant; it converted to +1◆.
     | { kind: 'die-overflowed'; source: 'surge' | 'kindle' | 'materialize' | 'coveted'; total: number }
@@ -671,6 +677,32 @@ export type CombatEvent =
 // ---------------------------------------------------------------------------
 // Top-level encounter state
 // ---------------------------------------------------------------------------
+
+/** One worn piece that carries a rule. */
+export interface IronWorn {
+    rule: EquipmentRule;
+    itemId: string;
+    itemName: string;
+}
+
+/** The rule pieces' per-turn record, emptied when the turn's dice are rolled. */
+export interface IronTurn {
+    hookUsed?: boolean;
+    hammerUsed?: boolean;
+    habitUsed?: boolean;
+    /** Scraps this turn that paid nothing: they do not use up the paying scraps. */
+    unpaidScraps?: number;
+}
+
+export interface IronState {
+    /** Weapon, then armor. */
+    worn: IronWorn[];
+    turn: IronTurn;
+    /** The colours in the Surge chain, for a rule that takes them in any order. */
+    chain?: WheelStance[];
+    /** Counter for the hand uids of cards a rule returns. */
+    uid?: number;
+}
 
 export interface CombatEncounterState {
     phase: CombatEncounterPhase;
@@ -844,6 +876,9 @@ export interface CombatEncounterState {
      *  (`combat.equipment-effects.ts`), read at fight setup. Absent when
      *  neither is worn; with no weapon a special only powers its card. */
     equipmentDice?: EquipmentDiceState;
+    /** The worn rule pieces (`combat/iron/`), read at fight setup. Absent when
+     *  none is worn. */
+    iron?: IronState;
     /** The enemy words' state (WARD, BRINE, LEECH on you). Absent = none. */
     enemyWords?: EnemyWordsState;
     /** The move riders' state (`combat.enemy-riders.ts`). Absent = none. */

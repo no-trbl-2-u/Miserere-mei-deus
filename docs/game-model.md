@@ -199,7 +199,8 @@ the Expo app (`axiomancer-mobile`) presents it.
   wears with the Bracing Coat) is `SPECIAL_CONVICTION_DEFAULT` = 2 Conviction.
   The ten weapons and armor (a grey pair and a pair per lane, one fight effect
   and one dice effect each, no stats) are in
-  `axiomancer-mechanics/docs/equipment.md`.
+  `axiomancer-mechanics/docs/equipment.md`, with six rule pieces the library
+  holds and no source offers yet.
 - **Where the lane pieces come from** (`EQUIPMENT_DROP_TUNING`, `Items/equipment-drop.ts`,
   the one table of rates and shop numbers): a won elite fight drops one the
   player does not carry, and that a quest does not pay in that same fight, at 25%,

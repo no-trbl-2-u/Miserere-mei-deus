@@ -9,7 +9,10 @@ import {
     EQUIPMENT_LANE, armorLibrary, cloneEquipmentPiece, equipmentLaneId, equipmentLibrary, getEquipmentPieceById,
     greyPair, weaponLibrary, wearGreyPair,
 } from '../equipment.library';
-import type { Equipment, EquipmentEffect } from '../types';
+import { equipmentDropPool } from '../equipment-drop';
+import { wornSetCounts } from '../relic-lanes';
+import { relicLibrary } from '../relic.library';
+import type { Equipment, EquipmentEffect, EquipmentRule } from '../types';
 
 const SLATE: ReadonlyArray<readonly [string, string, EquipmentEffect]> = [
     ['weapon-opening-blade', 'Opening Blade', {
@@ -44,15 +47,25 @@ const SLATE: ReadonlyArray<readonly [string, string, EquipmentEffect]> = [
     }],
 ];
 
+const IRON: ReadonlyArray<readonly [string, string, Equipment['slot'], EquipmentRule]> = [
+    ['weapon-boat-breakers-hook', "Boat-Breaker's Hook", 'weapon', 'scrap-recall'],
+    ['weapon-colliers-rake', "Collier's Rake", 'weapon', 'bank-two'],
+    ['weapon-climbers-irons', "Climber's Irons", 'weapon', 'any-order-surge'],
+    ['weapon-cradle-hammer', 'Cradle Hammer', 'weapon', 'second-die'],
+    ['armor-wreck-salvors-harness', "Wreck-Salvor's Harness", 'armor', 'big-hand'],
+    ['armor-dark-rule-habit', 'The Dark-Rule Habit', 'armor', 'free-twice'],
+];
+const IRON_IDS = IRON.map(([id]) => id);
+
 describe('the equipment library: the slate', () => {
-    it('holds the ten pieces, weapons then armor, five of each', () => {
-        expect(equipmentLibrary).toHaveLength(10);
-        expect(weaponLibrary).toHaveLength(5);
-        expect(armorLibrary).toHaveLength(5);
+    it('holds the sixteen pieces, weapons then armor', () => {
+        expect(equipmentLibrary).toHaveLength(16);
+        expect(weaponLibrary).toHaveLength(9);
+        expect(armorLibrary).toHaveLength(7);
         expect(weaponLibrary.every(p => p.slot === 'weapon')).toBe(true);
         expect(armorLibrary.every(p => p.slot === 'armor')).toBe(true);
-        expect(new Set(equipmentLibrary.map(p => p.id)).size).toBe(10);
-        expect(equipmentLibrary.map(p => p.id).sort()).toEqual(SLATE.map(([id]) => id).sort());
+        expect(new Set(equipmentLibrary.map(p => p.id)).size).toBe(16);
+        expect(equipmentLibrary.map(p => p.id).sort()).toEqual([...SLATE.map(([id]) => id), ...IRON_IDS].sort());
     });
 
     for (const [id, name, effect] of SLATE) {
@@ -70,7 +83,7 @@ describe('the equipment library: the slate', () => {
             expect(w.effect?.special).toBeDefined();
             expect(w.effect?.die).toBeUndefined();
         }
-        for (const a of armorLibrary) {
+        for (const a of armorLibrary.filter(p => !IRON_IDS.includes(p.id))) {
             expect(a.effect?.die).toBeDefined();
             expect(a.effect?.special).toBeUndefined();
         }
@@ -117,6 +130,32 @@ describe('the equipment library: the slate', () => {
         expect([a.weapon.id, a.armor.id]).toEqual(['weapon-opening-blade', 'armor-bracing-coat']);
         expect(a.weapon).not.toBe(b.weapon);
         expect(a.weapon).not.toBe(getEquipmentPieceById('weapon-opening-blade'));
+    });
+});
+
+describe('the equipment library: the six rule pieces', () => {
+    for (const [id, name, slot, rule] of IRON) {
+        it(`${id} is ${name}, a ${slot} with the ${rule} rule`, () => {
+            const piece = getEquipmentPieceById(id)!;
+            expect([piece.name, piece.slot]).toEqual([name, slot]);
+            expect(piece.effect).toEqual(slot === 'weapon'
+                ? { rule, special: { kind: 'conviction', amount: 2 } }
+                : { rule });
+        });
+    }
+
+    it('none has a lane, so none drops, is stocked or counts toward a set', () => {
+        for (const id of IRON_IDS) expect(EQUIPMENT_LANE[id]).toBeUndefined();
+        const pool = equipmentDropPool({}).map(p => p.id);
+        expect(pool.filter(id => IRON_IDS.includes(id))).toEqual([]);
+        const relics = relicLibrary.filter(r => r.laneId === 'defender').slice(0, 1);
+        const wearing = (weapon: Equipment | null, armor: Equipment | null) => {
+            const p = deepClone(Player);
+            p.equipment = { ...p.equipment, weapon, armor, relics };
+            return wornSetCounts(p);
+        };
+        expect(wearing(getEquipmentPieceById('weapon-cradle-hammer')!, getEquipmentPieceById('armor-dark-rule-habit')!))
+            .toEqual(wearing(null, null));
     });
 });
 

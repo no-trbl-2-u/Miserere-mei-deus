@@ -135,12 +135,80 @@ const MENDING_VESTMENTS: Equipment = {
     },
 };
 
+const BOAT_BREAKERS_HOOK: Equipment = {
+    id: 'weapon-boat-breakers-hook',
+    name: "Boat-Breaker's Hook",
+    description: 'Once a turn, a card you scrap trades places with the top card of your discard. That scrap pays no Conviction. Your special pays +2 Conviction.',
+    category: 'equipment',
+    slot: 'weapon',
+    effect: {
+        rule: 'scrap-recall',
+        special: { kind: 'conviction', amount: SPECIAL_CONVICTION_DEFAULT },
+    },
+};
+
+const COLLIERS_RAKE: Equipment = {
+    id: 'weapon-colliers-rake',
+    name: "Collier's Rake",
+    description: 'At turn end you bank up to two unspent dice. Banked dice never gain pips. Your special pays +2 Conviction.',
+    category: 'equipment',
+    slot: 'weapon',
+    effect: {
+        rule: 'bank-two',
+        special: { kind: 'conviction', amount: SPECIAL_CONVICTION_DEFAULT },
+    },
+};
+
+const CLIMBERS_IRONS: Equipment = {
+    id: 'weapon-climbers-irons',
+    name: "Climber's Irons",
+    description: 'The Surge chain takes any three colours in any order. A broken chain costs 1 Conviction. Your special pays +2 Conviction.',
+    category: 'equipment',
+    slot: 'weapon',
+    effect: {
+        rule: 'any-order-surge',
+        special: { kind: 'conviction', amount: SPECIAL_CONVICTION_DEFAULT },
+    },
+};
+
+const CRADLE_HAMMER: Equipment = {
+    id: 'weapon-cradle-hammer',
+    name: 'Cradle Hammer',
+    description: "Once a turn, a second die makes a PAID attack's DEAL land twice (the second DEAL 16 at most). You draw up to 4. Your special pays +2 Conviction.",
+    category: 'equipment',
+    slot: 'weapon',
+    effect: {
+        rule: 'second-die',
+        special: { kind: 'conviction', amount: SPECIAL_CONVICTION_DEFAULT },
+    },
+};
+
+const WRECK_SALVORS_HARNESS: Equipment = {
+    id: 'armor-wreck-salvors-harness',
+    name: "Wreck-Salvor's Harness",
+    description: 'You draw up to 6. At turn end each card left in your hand costs 1 VITAE, never your last.',
+    category: 'equipment',
+    slot: 'armor',
+    effect: { rule: 'big-hand' },
+};
+
+const DARK_RULE_HABIT: Equipment = {
+    id: 'armor-dark-rule-habit',
+    name: 'The Dark-Rule Habit',
+    description: 'Your first FREE Attack or Skill each turn lands twice. Your gold die powers a card only on its special face.',
+    category: 'equipment',
+    slot: 'armor',
+    effect: { rule: 'free-twice' },
+};
+
 export const weaponLibrary: readonly Equipment[] = [
     OPENING_BLADE, SIPHONING_BLADE, STORMCALLER_STAFF, BULWARK_MACE, HUMBLING_ROD,
+    BOAT_BREAKERS_HOOK, COLLIERS_RAKE, CLIMBERS_IRONS, CRADLE_HAMMER,
 ];
 
 export const armorLibrary: readonly Equipment[] = [
     BRACING_COAT, BLOODWARD_MAIL, FLAME_GUARD, SCAVENGERS_COAT, MENDING_VESTMENTS,
+    WRECK_SALVORS_HARNESS, DARK_RULE_HABIT,
 ];
 
 export const equipmentLibrary: readonly Equipment[] = [...weaponLibrary, ...armorLibrary];

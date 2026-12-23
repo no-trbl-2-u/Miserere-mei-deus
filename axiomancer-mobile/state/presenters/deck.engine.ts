@@ -100,7 +100,7 @@ export interface DeckCardVM {
     name: string;
     /** The card's painting (required asset id; the fallback when unmapped). */
     art: number;
-    /** The play lines only (no outcome summary on this screen): free, then paid when there is one. */
+    /** The play lines of the open card (no outcome summary among them): free, then paid when there is one. */
     lines: DeckLineVM[];
     /** Copies of this card in the deck the next fight deals. */
     count: number;
@@ -124,11 +124,11 @@ export interface DeckCardVM {
     /** Keyword ledger — FIRST in the detail, per finding 5. */
     keywords: { name: string; def: string; minor: boolean }[];
     /**
-     * Authored prose (`Card.description`). No screen draws it since the Reader
-     * (DR1); kept here so a later screen can pick it up without a data change.
+     * Authored prose (`Card.description`). No screen draws it; kept here so a
+     * later screen can pick it up without a data change.
      */
     flavor: string | null;
-    /** Screen-reader sentence for the tile (rarity named, never colour-only). */
+    /** Screen-reader sentence for the row (rarity named, never colour-only). */
     a11yLabel: string;
 }
 
@@ -353,8 +353,8 @@ function deckCardVM(cardId: string, count: number): DeckCardVM | null {
     const copies = count > 1 ? `, ${count} copies` : '';
 
     const own = detail.keywords;
-    // The outcome line restates the +DIE effect, so this screen leaves it out
-    // (T, 2026-11-08); it stays on the VM for any other reader.
+    // The outcome line restates the +DIE effect, so the open card leaves it out
+    // (T, 2026-11-08); it is the closed row's one line.
     const lines: DeckLineVM[] = [playLine(FREE_LINE_LABEL, detail.freePill, own)];
     if (detail.diePaidLine !== null) lines.push(playLine(PAID_LINE_LABEL, detail.diePaidLine, own));
 

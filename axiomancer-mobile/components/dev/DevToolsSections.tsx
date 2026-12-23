@@ -70,7 +70,6 @@ const DebugRunControls = lazyNamed(() => import('@/components/DebugRunControls')
 const DebugLogViewer = lazyNamed(() => import('@/components/DebugLogViewer'), 'DebugLogViewer');
 const DebugPlayLogSwitch = lazyNamed(() => import('@/components/DebugPlayLogSwitch'), 'DebugPlayLogSwitch');
 const DebugWildsBandSwitch = lazyNamed(() => import('@/components/DebugWildsBandSwitch'), 'DebugWildsBandSwitch');
-const DebugDeckLayoutSwitch = lazyNamed(() => import('@/components/DebugDeckLayoutSwitch'), 'DebugDeckLayoutSwitch');
 const DebugCrashTest = lazyNamed(() => import('@/components/DebugCrashTest'), 'DebugCrashTest');
 
 function LoadingFallback() {
@@ -132,9 +131,8 @@ export function DevToolsSections() {
                 <DebugEffectApply />
             </DevSection>
 
-            <DevSection label="DECKS & ITEMS" hint="satchel · deck layout" testID="dev-section-decks">
+            <DevSection label="DECKS & ITEMS" hint="satchel" testID="dev-section-decks">
                 <DebugItemPicker />
-                <DebugDeckLayoutSwitch />
             </DevSection>
 
             <DevSection label="CARDS" hint="lane deck · reward pool" testID="dev-section-cards">

@@ -2500,7 +2500,7 @@ export const Lampwright = createEnemy({
 
 // ─── The Act Boss: Obadiah Strand, the Creditor ─────────────────────────────
 //
-// The Lantern Deep's lord and the Act Boss (authored at the boss's level 2),
+// The Lantern Deep's lord and the Act Boss (authored at library level 8),
 // four HP phases on the boss lines. He lends: Advance puts a Pledge in your
 // hand, and every Pledge played FREE raises his DEBT, which his Audit, his
 // Books and every DANGER read. He opens at DEBT 0. Foreclose takes your banked
