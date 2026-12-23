@@ -102,9 +102,6 @@ Both PAID lines, names, costs, colours and pictures stay. Tried in a scratch cop
 - **A7** The Elementalist's health pass, as A4 (attended).
 - **A8** The first pair-bridge ballot, the Defender and Blood Price: Session 0, ten slot pitches, the ballot, T's verdicts in its ledger, and the trial set plotted (attended).
 - **A9** The fifth family's Session 0 is in a new ledger `plan/ballots/rehearsal-<family>.md` (attended). Held until Chapter 1 is complete; T then pitches a fresh fantasy.
-- **A10** The five Blood Price cards print and do the lines T voted, FREE and PAID, at every upgrade level, and Raised Stakes is unchanged.
-- **A11** Uneven Trade, Pinpricks, Feeding Mark and Grim Resolve wear a split tile and Reclaim a hexagon with its PAID amount boxed, read from the lines.
-- **A12** Mend the Shell and Hedge Strike print and do the FREE lines T voted at every upgrade level, their PAID lines are unchanged, and both wear a split tile.
 
 ## Open questions
 
@@ -116,7 +113,7 @@ Both PAID lines, names, costs, colours and pictures stay. Tried in a scratch cop
 
 ## Chunks
 
-Measure: 7 open · 5 closed · next A13
+Measure: 4 open · 8 closed · next A13
 
 - [ ] **323.6** The Merciful's health pass and its two empty slots (attended) · M · closes A6 · needs — · alias: LS1f
   - As 323.4, on the Merciful. T also rules whether E-05 and M-03 get cards (their own three candidates each on the same ballot) or the family stays at 29.
@@ -132,13 +129,3 @@ Measure: 7 open · 5 closed · next A13
   - Measure: the new ledger's Session 0 section is written with T's rulings.
 
 **Gate note:** tests run capped (vitest `--maxWorkers=2`, jest `--maxWorkers=1`), never a bare `npm run verify`. 323.1 to 323.3 touch `src/Combat/**` or `src/Cards/**`, so each also runs the mobile gate (AGENTS.md, cross-package checklist).
-- [ ] **323.10** Blood Price's voted lines · M · closes A10, A11 · needs — · alias: LS1j
-  - Owns `Cards/library/blood-price.cards.ts` and its tests; in mobile, tests only: `free-face.engine.test.ts` (counts, names, Feeding Mark's mark), `paid-line.fit.engine.test.ts` (Uneven Trade now fits, so it leaves the parked list) and the `card-text-parsers` snapshot.
-  - Uneven Trade's `spellLaw` baseline moves from `foeLoses` to `deal`, still 12.
-  - Tests play each new line and pin what it does: Uneven Trade above Body 5 and into a WARD, Reclaim's FREE heal against a nearly dead foe, Feeding Mark's DEAL under its own VULNERABLE.
-  - Docs: `docs/card-voice.md` (Reclaim's wording; its `lose` example no longer prints), the FREE-line report re-run (`npm run free-lines -w axiomancer-mechanics`).
-  - No foe, relic or engine number changes. The PR body gives the Creditor's before and after.
-- [ ] **323.11** The Defender's voted lines · S · closes A12 · needs — · alias: LS1k
-  - Owns `Cards/library/defender.cards.ts` and its test, the count in `card-upgrade-law.engine.test.ts`, and in mobile, tests only: `free-face.engine.test.ts` and the `card-text-parsers` snapshot.
-  - Shares those mobile tests and the FREE-line report with 323.10, so the two may ship in one PR.
-  - No foe, relic or engine number changes.

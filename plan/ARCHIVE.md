@@ -1012,3 +1012,5 @@
 - 2026-12-23 · 327 · spec complete: The smiths' own iron: six weapons and armor that each bend a rule of the turn · the six pieces and their trades are in docs/game-model.md, pinned by the Combat/iron tests · deleted in (this commit)
 - 2026-12-23 · 323.4 (alias: LS1d) · Blood Price's health pass is voted and its build plotted · 080df7ef..080df7ef (#2192)
 - 2026-12-23 · 323.5 (alias: LS1e) · the Defender's health pass is voted and its build plotted · 6037eaa2..6037eaa2 (#2194)
+- 2026-12-23 · 323.10 (alias: LS1j) · Blood Price's five voted lines ship; the Creditor stays as he is until all four families' lines are in · 55e83673..33ac6a0f (#2195)
+- 2026-12-23 · 323.11 (alias: LS1k) · the Defender's two voted FREE lines ship · 55e83673..33ac6a0f (#2195)
