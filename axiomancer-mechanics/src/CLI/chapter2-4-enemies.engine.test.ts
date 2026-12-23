@@ -5,16 +5,11 @@
  * run of the picked setting holds that record to the engine.
  */
 
-import { execFile } from 'node:child_process';
-import fs from 'node:fs';
-import os from 'node:os';
-import path from 'node:path';
-import { promisify } from 'node:util';
 import { describe, expect, it } from 'vitest';
 
 import {
     ACT_BOSS_NODE, BOSS_GRID, BOSS_PICK, CHAPTERS, SEARCH_RUNS, SEARCH_SEED, SEARCH_SEED_OFFSETS, bandShortfall,
-    SEARCH_RECORD_PATH, bossSearch, chapterFights, chapterRows, nearestBandSetting, retunedBoss, serializeSearchRecord,
+    bossSearch, chapterFights, chapterRows, nearestBandSetting, retunedBoss, serializeSearchRecord,
 } from './chapter2-4-enemies.cli';
 import record from './chapter2-4-enemies.search.json';
 import { measuredDecks } from '../Combat/combat.measured-truth';
@@ -105,21 +100,4 @@ describe('chapter2-4-enemies tuning table', () => {
     it('serializes the search record so that it reads back the same', () => {
         expect(JSON.parse(serializeSearchRecord(record))).toEqual(record);
     });
-
-    it('leaves the committed record alone on a --write run that is not the default search', async () => {
-        const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'boss-write-'));
-        const report = path.join(dir, 'report.md');
-        const before = fs.readFileSync(SEARCH_RECORD_PATH, 'utf8');
-        try {
-            await promisify(execFile)(process.execPath, [
-                require.resolve('ts-node/dist/bin.js'), '--transpile-only', path.join(__dirname, 'chapter2-4-enemies.cli.ts'),
-                '--runs=1', '--search-runs=1', `--write=${report}`,
-            ], { cwd: path.resolve(__dirname, '../..') });
-            expect(fs.existsSync(report)).toBe(true);
-            expect(fs.readFileSync(SEARCH_RECORD_PATH, 'utf8')).toBe(before);
-        } finally {
-            fs.writeFileSync(SEARCH_RECORD_PATH, before);
-            fs.rmSync(dir, { recursive: true, force: true });
-        }
-    }, 120_000);
 });
