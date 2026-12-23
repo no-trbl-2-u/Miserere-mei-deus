@@ -3360,6 +3360,12 @@
       "kind": "coupling",
       "from": "route:(tabs)/deck",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatBoard.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/deck",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/CombatCombatantPane.tsx"
     },
     {
@@ -4188,6 +4194,12 @@
       "kind": "coupling",
       "from": "route:blacksmith",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatBoard.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/CombatCombatantPane.tsx"
     },
     {
@@ -4339,6 +4351,12 @@
       "from": "route:cache",
       "to": "area:Character",
       "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:cache",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatBoard.tsx"
     },
     {
       "kind": "coupling",
@@ -4891,6 +4909,12 @@
       "from": "route:combat-encounter",
       "to": "area:Combat",
       "file": "axiomancer-mobile/app/combat-encounter/index.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatBoard.tsx"
     },
     {
       "kind": "coupling",
@@ -6114,6 +6138,12 @@
       "kind": "coupling",
       "from": "route:devvictory",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatBoard.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devvictory",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/CombatCombatantPane.tsx"
     },
     {
@@ -6906,6 +6936,12 @@
       "kind": "coupling",
       "from": "route:quest",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatBoard.tsx"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:quest",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/components/combat/encounter/CombatCombatantPane.tsx"
     },
     {
@@ -7063,6 +7099,12 @@
       "from": "route:rest",
       "to": "area:Character",
       "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatBoard.tsx"
     },
     {
       "kind": "coupling",
@@ -7693,6 +7735,12 @@
       "from": "route:village/shop",
       "to": "area:Character",
       "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village/shop",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/components/combat/encounter/CombatBoard.tsx"
     },
     {
       "kind": "coupling",
