@@ -73,11 +73,24 @@ describe.each(SIZES)('the FREE mark at the $name size', ({ width, height, large 
         expect(boxed()).toEqual(['=']);
     });
 
-    it("keeps today's pill on a two-amount card and boxes both PAID amounts", () => {
-        draw('Transfusion');
-        expect(screen.queryByTestId('free-mark-hexagon')).toBeNull();
-        expect(screen.getByTestId('combat-card-face-free-glyph')).toBeTruthy();
-        expect(boxed()).toEqual(['5', '12']);
+    it.each([
+        ['Transfusion', ['3', '6'], ['5', '12']],
+        ['Cool the Burn', ['2', '1×'], null],
+        ['Bristling Blow', ['2', '½'], null],
+        ['Thornwall', ['2', '1×'], null],
+        ['Mended Wrath', ['2', '1×'], null],
+        ['Purifying Light', ['1', '2'], null],
+    ])('draws two small hexagons for %s, one per amount, with a pill on each changed amount', (name, amounts, pills) => {
+        draw(name as string);
+        const hexes = within(corner()).getAllByTestId('free-mark-hexagon');
+        expect(hexes).toHaveLength(2);
+        amounts.length && amounts.forEach((a, i) => expect(within(hexes[i]).getByTestId('combat-card-face-free-value')).toHaveTextContent(a));
+        const face = freeFace(getCardById(idOf(name as string))!);
+        expect(face.mark === 'hex' && face.form === 'both' ? face.amounts : null).toEqual(amounts);
+        expect(corner().props.accessibilityLabel).toBe(`Free: ${face.freeLine}`);
+        expect(boxed()).toEqual('pills' in face ? face.pills.map((p) => p.text) : []);
+        if (pills) expect(boxed()).toEqual(pills);
+        expect(StyleSheet.flatten(corner().props.style).height).toBe(large ? 34 : 26);
     });
 });
 

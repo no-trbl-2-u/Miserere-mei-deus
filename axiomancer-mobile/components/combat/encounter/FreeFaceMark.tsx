@@ -5,7 +5,8 @@
  *
  *   tile         two halves, left then right: dark with an ivory glyph, ivory
  *                with a dark glyph, the amount beside each
- *   hex          an ivory hexagon: one amount, or `n|m` for one or the other
+ *   hex          an ivory hexagon: one amount, or `n|m` for one or the other;
+ *                two small ivory hexagons, one per amount, for both
  *   multiplier   the keyword's glyph with a small hexagon in the colour of the
  *                PAID line's boxed number
  *
@@ -23,15 +24,13 @@ import { keywordGloss, SYSTEM_GLOSSARY } from '@/state/combat/keywords';
 import type { FreeFace, FreeFaceKey } from '@/state/presenters/free-face.engine';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 
-/** A mark this file draws: a tile, a one-hexagon hex, or a multiplier. The two
- *  small hexes of a "both amounts" card are not drawn yet. */
+/** A mark this file draws: a tile, a hex, or a multiplier. */
 export type DrawnFreeFace = Extract<FreeFace, { mark: 'tile' | 'hex' | 'multiplier' }>;
 
 /** Narrows a face to the marks this file draws. */
 export function drawnFreeFace(face: FreeFace | undefined): DrawnFreeFace | null {
     if (!face) return null;
-    if (face.mark === 'tile' || face.mark === 'multiplier') return face;
-    return face.mark === 'hex' && face.form !== 'both' ? face : null;
+    return face.mark === 'tile' || face.mark === 'multiplier' || face.mark === 'hex' ? face : null;
 }
 
 /** The corner mark's height, small and large face: the FREE pill's own. */
@@ -128,6 +127,19 @@ export function FreeFaceMark({ face, ink, large, changed, changedInk }: {
             </View>
         );
     }
+    if (face.mark === 'hex' && face.form === 'both') {
+        return (
+            <View {...frame} style={[corner, styles.pair]}>
+                {face.amounts.map((amount, i) => (
+                    <Hexagon key={i} width={30 * k} height={h} fill={HUE.markIvory} ring={ink}>
+                        <Text style={[styles.amount, { fontSize: (amount.length > 2 ? 10 : 13) * k, lineHeight: 16 * k, color: amountInk(i, true, HUE.medallionBg) }]} allowFontScaling={false} testID="combat-card-face-free-value">
+                            {amount}
+                        </Text>
+                    </Hexagon>
+                ))}
+            </View>
+        );
+    }
     if (face.mark === 'hex') {
         const width = (face.form === 'either' ? 44 : 34) * k;
         return (
@@ -181,6 +193,7 @@ const styles = StyleSheet.create({
     half: { flexDirection: 'row', alignItems: 'center', gap: 1 },
     halfLeft: { justifyContent: 'flex-end', paddingLeft: 3, paddingRight: 2 },
     halfRight: { justifyContent: 'flex-start', paddingLeft: 2, paddingRight: 3 },
+    pair: { gap: 2 },
     hexagon: { alignItems: 'center', justifyContent: 'center' },
     multiplier: { borderWidth: 1.5, backgroundColor: HUE.medallionBg, paddingLeft: 5, paddingRight: 2, gap: 2 },
     amount: { fontFamily: TYPE_ROLES.count.fontFamily, fontWeight: '700' },
