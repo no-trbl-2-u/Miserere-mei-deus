@@ -445,6 +445,8 @@ export interface PlayPhaseResult {
     decisionPoints: number;
     /** Σ legal card options at those decisions. */
     liveOptions: number;
+    /** The most enemy VITAE one card play took this phase. */
+    biggestPlay: number;
 }
 
 /**
@@ -486,13 +488,19 @@ function playUpgradeablePhase(
     let statusPlays = 0;
     let decisionPoints = 0;
     let liveOptions = 0;
+    let biggestPlay = 0;
+    const took = (before: CombatEncounterState, after: CombatEncounterState): void => {
+        biggestPlay = Math.max(biggestPlay, before.enemy.health - after.enemy.health);
+    };
     let guard = 0;
     const fizzledUids = new Set<string>();
 
     // ── The ONE legal tray roll for this phase (rolls the four fixed dice). ───
     if (working.dice.length === 0 && !working.turnTakenThisPhase) {
         working = startTurn(working).state;
-        if (working.phase !== 'phase-play') return { state: working, plays, statusPlays, decisionPoints, liveOptions };
+        if (working.phase !== 'phase-play') {
+            return { state: working, plays, statusPlays, decisionPoints, liveOptions, biggestPlay };
+        }
     }
 
     // ── Powered plays: iterate the live dice, momentum-steered. ──────────────
@@ -541,6 +549,7 @@ function playUpgradeablePhase(
                 break;
             }
             lineRow(lines, card.card.id).paidHpSwing += playHpSwing(working, res.state, res.events);
+            took(working, res.state);
             working = res.state;
             plays++;
             const landed = res.events.some(e => e.kind === 'effect-landed' && e.target === 'enemy');
@@ -578,6 +587,7 @@ function playUpgradeablePhase(
         const play = playCombatCard(working, { uid: resT.uid }, false);
         const row = lineRow(lines, resT.card.id);
         row.freeHpSwing += playHpSwing(working, play.state, play.events);
+        took(working, play.state);
         if (play.events.some(e => e.kind === 'effect-fizzled')) {
             row.fizzles++;
             heldUids.add(resT.uid);
@@ -589,7 +599,7 @@ function playUpgradeablePhase(
     if (working.phase === 'phase-play' && !working.finalOutcome && working.turnTakenThisPhase) {
         working = endTurn(working).state;
     }
-    return { state: working, plays, statusPlays, decisionPoints, liveOptions };
+    return { state: working, plays, statusPlays, decisionPoints, liveOptions, biggestPlay };
 }
 
 /**
@@ -643,6 +653,10 @@ export function runOneEncounter(
     /** The lowest player VITAE this run reached, as a fraction of max VITAE:
      *  sampled after every enemy action and once more at the end. */
     lowestVitaeFraction: number;
+    /** The most enemy VITAE one card play took this run. */
+    biggestPlay: number;
+    /** The `amount` of every `iron-fired` event, in order. */
+    ironFirings: number[];
     /** Round-turn law — `turn-law-blocked` events in the run's
      *  transcript. A legal policy NEVER trips the law: pinned 0 by the
      *  turn-law e2e. */
@@ -709,6 +723,7 @@ export function runOneEncounter(
     const enemyHpSamples: number[] = [];
     let decisionPoints = 0;
     let liveOptions = 0;
+    let biggestPlay = 0;
     const activeEffectSamples: number[] = [];
     const cardUsage: Record<string, CombatCardUsage> = {};
     const cardLineTelemetry: Record<string, CombatCardLineTelemetry> = {};
@@ -723,6 +738,7 @@ export function runOneEncounter(
             statusPlays += r.statusPlays;
             decisionPoints += r.decisionPoints;
             liveOptions += r.liveOptions;
+            biggestPlay = Math.max(biggestPlay, r.biggestPlay);
             if (state.finalOutcome) break;
             if (state.phase === 'phase-play') {
                 // Every hand entry still here is about to be discarded
@@ -826,6 +842,8 @@ export function runOneEncounter(
         playerHpTaken,
         selfBurn,
         lowestVitaeFraction,
+        biggestPlay,
+        ironFirings: state.log.flatMap(ev => (ev.kind === 'iron-fired' ? [ev.amount] : [])),
         activeEffectSamples,
         cardUsage,
         cardLineTelemetry,
