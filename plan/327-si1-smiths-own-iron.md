@@ -169,7 +169,6 @@ A new report, `docs/reports/measured/smiths-iron.md`, written by its own command
 - **A12** The Anvil screen at the four nodes offers the iron, picks the weapon, confirms and shows the result; a component test walks it and a screenshot is in the PR.
 - **A13** The board reads the four passive rules: the Surge chip's next colours under the Irons, the dead gold die under the Habit, hands of 4 to 6 without clipping, and a log line for every `iron-fired`.
 - **A14** The player can add the second die on the board, sees both dice staged and the capped second number before APPLY, and can take it back.
-- **A15** The sim's witness uses the Hook, the Hammer, the Irons' order and the Habit's dice; a test shows each rule firing in a seeded fight.
 - **A16** `smiths-iron.md` is written with the loadouts, decks and limits above, each piece marked inside or over, with how often its rule fired.
 
 ## Open questions
@@ -178,7 +177,7 @@ A new report, `docs/reports/measured/smiths-iron.md`, written by its own command
 
 ## Chunks
 
-Measure: 5 open · 11 closed · next A17
+Measure: 4 open · 12 closed · next A17
 
 - [ ] **327.6** The Anvil's trade on screen · M · closes A12 · needs — · alias: SI1f
   - Owns: mobile `state/blacksmith/store-actions.ts`, `state/presenters/blacksmith.engine.ts`, `state/presenters/blacksmith.copy.ts`, `state/presenters/village.copy.ts`, `app/blacksmith/`.
@@ -188,7 +187,5 @@ Measure: 5 open · 11 closed · next A17
   - If PR #2164 (326.3) is still open, keep off the files it changes (`FreeFaceMark.tsx`, `state/combat/keywords.ts`).
 - [ ] **327.8** The second die on the board · M · closes A14 · needs 327.7 · alias: SI1h
   - Owns: the same mobile files as 327.7, after it.
-- [ ] **327.9** The sim witness knows the rules · S · closes A15 · needs — · alias: SI1i
-  - Owns: `Combat/combat.encounter.sim.ts`, `Combat/combat.sim-policies.ts`, their new tests.
-- [ ] **327.10** Measure the six · S · closes A16 · needs 327.9 · alias: SI1j
+- [ ] **327.10** Measure the six · S · closes A16 · needs — · alias: SI1j
   - Owns: new `Combat/combat.iron-report.ts`, `CLI/iron-report.cli.ts`, one `package.json` script, `docs/reports/measured/smiths-iron.md`. Not `combat.measured-truth.ts`.
