@@ -111,6 +111,13 @@
 
 ## Pending
 
+### [ ] [tests] `iron-trade.engine.test.ts:253`: The armor-counter tests assert a bare `toBe(40)` for `shop.price` (and for `bought.spent` at line… (PR #2174 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2174 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2174#issuecomment-7983846695). `axiomancer-mechanics/src/Items/e2e/iron-trade.engine.test.ts:253`: [tests] The armor-counter tests assert a bare `toBe(40)` for `shop.price` (and for `bought.spent` at line 267) instead of `IRON_PRICE`, so the shillings price is a unit-less magic number.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `PR body:Acceptance A13`: A13 (grey wins 25% to 35% against each lord, seeds 1 and 1001) is ticked with no test or command… (PR #2169 review, 2026-12-23)
 - category: tests
 - impact: 5
