@@ -399,7 +399,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/(tabs)/deck/__tests__/DeckScreen.directions.test.tsx, axiomancer-mobile/app/(tabs)/deck/__tests__/DeckScreen.test.tsx, axiomancer-mobile/components/__tests__/image-names.test.tsx, ..."
+        "source": "axiomancer-mobile/app/(tabs)/deck/__tests__/DeckScreen.test.tsx, axiomancer-mobile/components/__tests__/image-names.test.tsx, axiomancer-mobile/components/deck/__tests__/DeckPlayLine.keywords.test.tsx, ..."
       },
       "needsPitch": {
         "value": false,
@@ -747,7 +747,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/app/(tabs)/deck/__tests__/DeckScreen.directions.test.tsx, axiomancer-mobile/components/__tests__/DebugCardLanes.test.tsx, axiomancer-mobile/components/__tests__/DebugCurrencyControl.test.tsx, ..."
+        "source": "axiomancer-mobile/components/__tests__/DebugCardLanes.test.tsx, axiomancer-mobile/components/__tests__/DebugCurrencyControl.test.tsx, axiomancer-mobile/components/__tests__/DebugDialogueJump.test.tsx, ..."
       },
       "needsPitch": {
         "value": false,
@@ -3385,12 +3385,6 @@
       "from": "route:(tabs)/deck",
       "to": "area:Items",
       "file": "axiomancer-mobile/state/store.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:(tabs)/deck",
-      "to": "area:Log",
-      "file": "axiomancer-mobile/state/dev/dev-settings.ts"
     },
     {
       "kind": "coupling",

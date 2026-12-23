@@ -19,11 +19,6 @@
  *   in the kit mixer, so T can compare the two. Not a debugging aid, so a production
  *   build reads the default and never shows the switch.
  *
- * - `deckLayout`: which layout the DECK tab draws. `today` is the shipped
- *   screen; `ledger`, `contact` and `reader` are the three mocked directions
- *   (`plan/ballots/deck-directions.html`), built to be compared on a phone.
- *   A production build always draws `today`.
- *
  * Same tiny external-store shape as `state/settings.ts`, so the poster in
  * `lib/playLog.ts` reads it synchronously and the dev row subscribes with
  * `useDevSetting`.
@@ -39,22 +34,16 @@ import AsyncStorage from '@react-native-async-storage/async-storage';
 import { useSyncExternalStore } from 'react';
 import { getLogger } from '@mechanics';
 
-/** The DECK tab's layouts; `today` is what a player sees. */
-export const DECK_LAYOUTS = ['today', 'ledger', 'contact', 'reader'] as const;
-export type DeckLayout = (typeof DECK_LAYOUTS)[number];
-
 export interface DevSettings {
     readonly playLogging: boolean;
     readonly forceMercyCheck: boolean;
     readonly wildsBlackBand: boolean;
-    readonly deckLayout: DeckLayout;
 }
 
 export const DEFAULT_DEV_SETTINGS: DevSettings = Object.freeze({
     playLogging: true,
     forceMercyCheck: false,
     wildsBlackBand: true,
-    deckLayout: 'today',
 });
 
 /** Its own key, never the player settings key. `:v1` so a shape change can migrate. */
@@ -67,7 +56,6 @@ export function sanitizeDevSettings(raw: unknown): DevSettings {
         playLogging: typeof r.playLogging === 'boolean' ? r.playLogging : DEFAULT_DEV_SETTINGS.playLogging,
         forceMercyCheck: typeof r.forceMercyCheck === 'boolean' ? r.forceMercyCheck : DEFAULT_DEV_SETTINGS.forceMercyCheck,
         wildsBlackBand: typeof r.wildsBlackBand === 'boolean' ? r.wildsBlackBand : DEFAULT_DEV_SETTINGS.wildsBlackBand,
-        deckLayout: DECK_LAYOUTS.find((l) => l === r.deckLayout) ?? DEFAULT_DEV_SETTINGS.deckLayout,
     };
 }
 
@@ -106,7 +94,6 @@ export function createDevSettingsStore(options: DevSettingsStoreOptions = {}): D
                 next.playLogging === current.playLogging
                 && next.forceMercyCheck === current.forceMercyCheck
                 && next.wildsBlackBand === current.wildsBlackBand
-                && next.deckLayout === current.deckLayout
             ) return;
             current = next;
             emit();
