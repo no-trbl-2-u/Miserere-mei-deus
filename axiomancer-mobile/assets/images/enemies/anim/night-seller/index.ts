@@ -1,0 +1,28 @@
+import type { ImageSourcePropType } from 'react-native';
+
+export const NIGHT_SELLER_CELLS: readonly ImageSourcePropType[] = [
+    require('./night-seller-00.webp'),
+    require('./night-seller-01.webp'),
+    require('./night-seller-02.webp'),
+    require('./night-seller-03.webp'),
+    require('./night-seller-04.webp'),
+    require('./night-seller-05.webp'),
+    require('./night-seller-06.webp'),
+    require('./night-seller-07.webp'),
+    require('./night-seller-08.webp'),
+    require('./night-seller-09.webp'),
+    require('./night-seller-10.webp'),
+    require('./night-seller-11.webp'),
+    require('./night-seller-12.webp'),
+    require('./night-seller-13.webp'),
+    require('./night-seller-14.webp'),
+    require('./night-seller-15.webp'),
+    require('./night-seller-16.webp'),
+    require('./night-seller-17.webp'),
+    require('./night-seller-18.webp'),
+    require('./night-seller-19.webp'),
+    require('./night-seller-20.webp'),
+    require('./night-seller-21.webp'),
+    require('./night-seller-22.webp'),
+    require('./night-seller-23.webp'),
+];

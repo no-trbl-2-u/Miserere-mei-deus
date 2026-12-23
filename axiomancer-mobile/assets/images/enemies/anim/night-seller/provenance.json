@@ -1,0 +1,56 @@
+[
+  {
+    "generated_by": "derived",
+    "date": "2026-12-23",
+    "tool": "ChatGPT image generation, clean-ai-sheet.py, split-spritesheet.py, ingest-art.mjs --no-grade",
+    "model": "ChatGPT built-in image generator",
+    "source": "art-department/masters/enemies/night-seller.sheet.webp and night-seller.prompt.txt",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "portrait": "night-seller.webp",
+    "portrait_sha256": "dd327a7ffb1d29d83846dd15b159ba7bb06b15f32974091a83e5e2bbc5c898c9",
+    "master_sha256": "c45478f8fe10e20540f89130904631471e198dde38554fb6451e689e8fb4e73f",
+    "graded": false,
+    "graded_in_this_run": false,
+    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 176px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting.",
+    "measured": "174068 B total, 7253 B mean, 9418 B max against 56036 B static.",
+    "used_by": [
+      "assets/images/enemies/frames.ts (registry for night-seller)"
+    ],
+    "covers": [
+      "night-seller-00.webp",
+      "night-seller-01.webp",
+      "night-seller-02.webp",
+      "night-seller-03.webp",
+      "night-seller-04.webp",
+      "night-seller-05.webp",
+      "night-seller-06.webp",
+      "night-seller-07.webp",
+      "night-seller-08.webp",
+      "night-seller-09.webp",
+      "night-seller-10.webp",
+      "night-seller-11.webp",
+      "night-seller-12.webp",
+      "night-seller-13.webp",
+      "night-seller-14.webp",
+      "night-seller-15.webp",
+      "night-seller-16.webp",
+      "night-seller-17.webp",
+      "night-seller-18.webp",
+      "night-seller-19.webp",
+      "night-seller-20.webp",
+      "night-seller-21.webp",
+      "night-seller-22.webp",
+      "night-seller-23.webp"
+    ],
+    "cleanup_report": "art-department/masters/enemies/night-seller.cleanup-report.json",
+    "sheet_manifest": "art-department/masters/enemies/night-seller.sheet.json",
+    "backing_qa": {
+      "key": "night-seller",
+      "minCoverage": 0.995768688293371,
+      "maxOvershoot": 0.0002443195699975568,
+      "meanOvershoot": 3.087161602727444e-05,
+      "beyond": 0,
+      "backingBytes": 18674
+    }
+  }
+]

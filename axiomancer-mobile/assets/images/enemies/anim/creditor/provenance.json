@@ -1,0 +1,56 @@
+[
+  {
+    "generated_by": "derived",
+    "date": "2026-12-23",
+    "tool": "ChatGPT image generation, clean-ai-sheet.py, split-spritesheet.py, ingest-art.mjs --no-grade",
+    "model": "ChatGPT built-in image generator",
+    "source": "art-department/masters/enemies/creditor.sheet.webp and creditor.prompt.txt",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "portrait": "creditor.webp",
+    "portrait_sha256": "44899c0d7cf15d6a6573464749ff5a9a62b164e7abc4e5bf2778dd5a55306a22",
+    "master_sha256": "700df50ce7f7e09975c2fe26484ab3d58adff72ef5e3b16db6f621cfae184cc2",
+    "graded": false,
+    "graded_in_this_run": false,
+    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 176px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting.",
+    "measured": "143394 B total, 5975 B mean, 8576 B max against 41666 B static.",
+    "used_by": [
+      "assets/images/enemies/frames.ts (registry for creditor)"
+    ],
+    "covers": [
+      "creditor-00.webp",
+      "creditor-01.webp",
+      "creditor-02.webp",
+      "creditor-03.webp",
+      "creditor-04.webp",
+      "creditor-05.webp",
+      "creditor-06.webp",
+      "creditor-07.webp",
+      "creditor-08.webp",
+      "creditor-09.webp",
+      "creditor-10.webp",
+      "creditor-11.webp",
+      "creditor-12.webp",
+      "creditor-13.webp",
+      "creditor-14.webp",
+      "creditor-15.webp",
+      "creditor-16.webp",
+      "creditor-17.webp",
+      "creditor-18.webp",
+      "creditor-19.webp",
+      "creditor-20.webp",
+      "creditor-21.webp",
+      "creditor-22.webp",
+      "creditor-23.webp"
+    ],
+    "cleanup_report": "art-department/masters/enemies/creditor.cleanup-report.json",
+    "sheet_manifest": "art-department/masters/enemies/creditor.sheet.json",
+    "backing_qa": {
+      "key": "creditor",
+      "minCoverage": 0.9986542696354294,
+      "maxOvershoot": 0,
+      "meanOvershoot": 0,
+      "beyond": 0,
+      "backingBytes": 17116
+    }
+  }
+]

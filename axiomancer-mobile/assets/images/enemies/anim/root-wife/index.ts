@@ -1,0 +1,28 @@
+import type { ImageSourcePropType } from 'react-native';
+
+export const ROOT_WIFE_CELLS: readonly ImageSourcePropType[] = [
+    require('./root-wife-00.webp'),
+    require('./root-wife-01.webp'),
+    require('./root-wife-02.webp'),
+    require('./root-wife-03.webp'),
+    require('./root-wife-04.webp'),
+    require('./root-wife-05.webp'),
+    require('./root-wife-06.webp'),
+    require('./root-wife-07.webp'),
+    require('./root-wife-08.webp'),
+    require('./root-wife-09.webp'),
+    require('./root-wife-10.webp'),
+    require('./root-wife-11.webp'),
+    require('./root-wife-12.webp'),
+    require('./root-wife-13.webp'),
+    require('./root-wife-14.webp'),
+    require('./root-wife-15.webp'),
+    require('./root-wife-16.webp'),
+    require('./root-wife-17.webp'),
+    require('./root-wife-18.webp'),
+    require('./root-wife-19.webp'),
+    require('./root-wife-20.webp'),
+    require('./root-wife-21.webp'),
+    require('./root-wife-22.webp'),
+    require('./root-wife-23.webp'),
+];

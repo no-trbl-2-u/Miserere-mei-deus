@@ -1,0 +1,326 @@
+{
+  "key": "root-wife",
+  "source": "root-wife.sheet.webp",
+  "source_sha256": "bbee23b1eb9db78b6b40cf809f03587376f4645741b23ddfa496ed6b471fa433",
+  "generator": "art-department/tools/clean-ai-sheet.py",
+  "canvas": {
+    "input_size": [
+      2048,
+      768
+    ],
+    "canvas": [
+      2048,
+      768
+    ],
+    "resampled": false
+  },
+  "components": {
+    "cores": 249,
+    "soft_islands": 1591,
+    "welded_split": 0,
+    "welded_necked": 0
+  },
+  "anchor": {
+    "kind": "foot-line",
+    "x": 85.6,
+    "y": 145.3,
+    "why": "stands: the idle foot line moves 2px (0.8% of the 256px cell, within 6%); anchored at the median foot line y 232.5 and the body's median centre x 136.9; after the fit (scale 1.0, shift 0,0) and the cut at 160px it sits at (85.6, 145.3)",
+    "foot_spread_px": 2.0
+  },
+  "global_scale": 1.0,
+  "global_shift": [
+    0,
+    0
+  ],
+  "out_frame": 160,
+  "totals": {
+    "sliver_px_removed": 186,
+    "cells_with_slivers": 4,
+    "px_reassembled": 186,
+    "cells_reassembled": 4
+  },
+  "a9": {
+    "idle_centre_drift_px": 0.86,
+    "row_start_offset_px": {
+      "struck": 0.33,
+      "attacking": 0.49
+    },
+    "max_px": 3.0,
+    "pass": true
+  },
+  "pixels_sha256": "2ecbb7977cda9418ad8da09b9308139b2ac96cc855b7901f728b164092c4f405",
+  "cells": [
+    {
+      "cell": 0,
+      "row": "idle",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 0,
+      "translate": [
+        0,
+        -2
+      ]
+    },
+    {
+      "cell": 1,
+      "row": "idle",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 0,
+      "translate": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 2,
+      "row": "idle",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 0,
+      "translate": [
+        -1,
+        0
+      ]
+    },
+    {
+      "cell": 3,
+      "row": "idle",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 0,
+      "translate": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 4,
+      "row": "idle",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 0,
+      "translate": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 5,
+      "row": "idle",
+      "sliver_px_removed": 1,
+      "sliver_sources": [
+        6
+      ],
+      "px_reassembled": 0,
+      "translate": [
+        0,
+        0
+      ]
+    },
+    {
+      "cell": 6,
+      "row": "idle",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 1,
+      "translate": [
+        1,
+        0
+      ]
+    },
+    {
+      "cell": 7,
+      "row": "idle",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 0,
+      "translate": [
+        1,
+        0
+      ]
+    },
+    {
+      "cell": 8,
+      "row": "struck",
+      "sliver_px_removed": 1,
+      "sliver_sources": [
+        9
+      ],
+      "px_reassembled": 0,
+      "translate": [
+        0,
+        2
+      ]
+    },
+    {
+      "cell": 9,
+      "row": "struck",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 1,
+      "translate": [
+        0,
+        2
+      ]
+    },
+    {
+      "cell": 10,
+      "row": "struck",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 0,
+      "translate": [
+        0,
+        2
+      ]
+    },
+    {
+      "cell": 11,
+      "row": "struck",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 0,
+      "translate": [
+        0,
+        2
+      ]
+    },
+    {
+      "cell": 12,
+      "row": "struck",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 180,
+      "translate": [
+        0,
+        2
+      ]
+    },
+    {
+      "cell": 13,
+      "row": "struck",
+      "sliver_px_removed": 180,
+      "sliver_sources": [
+        12
+      ],
+      "px_reassembled": 0,
+      "translate": [
+        0,
+        2
+      ]
+    },
+    {
+      "cell": 14,
+      "row": "struck",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 0,
+      "translate": [
+        0,
+        2
+      ]
+    },
+    {
+      "cell": 15,
+      "row": "struck",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 0,
+      "translate": [
+        0,
+        2
+      ]
+    },
+    {
+      "cell": 16,
+      "row": "attacking",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 0,
+      "translate": [
+        1,
+        2
+      ]
+    },
+    {
+      "cell": 17,
+      "row": "attacking",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 0,
+      "translate": [
+        1,
+        2
+      ]
+    },
+    {
+      "cell": 18,
+      "row": "attacking",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 0,
+      "translate": [
+        1,
+        2
+      ]
+    },
+    {
+      "cell": 19,
+      "row": "attacking",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 0,
+      "translate": [
+        1,
+        2
+      ]
+    },
+    {
+      "cell": 20,
+      "row": "attacking",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 0,
+      "translate": [
+        1,
+        2
+      ]
+    },
+    {
+      "cell": 21,
+      "row": "attacking",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 0,
+      "translate": [
+        1,
+        2
+      ]
+    },
+    {
+      "cell": 22,
+      "row": "attacking",
+      "sliver_px_removed": 4,
+      "sliver_sources": [
+        23
+      ],
+      "px_reassembled": 0,
+      "translate": [
+        1,
+        2
+      ]
+    },
+    {
+      "cell": 23,
+      "row": "attacking",
+      "sliver_px_removed": 0,
+      "sliver_sources": [],
+      "px_reassembled": 4,
+      "translate": [
+        1,
+        2
+      ]
+    }
+  ]
+}

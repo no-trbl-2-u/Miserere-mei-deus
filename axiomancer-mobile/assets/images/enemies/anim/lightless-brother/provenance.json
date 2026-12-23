@@ -1,0 +1,56 @@
+[
+  {
+    "generated_by": "derived",
+    "date": "2026-12-23",
+    "tool": "ChatGPT image generation, clean-ai-sheet.py, split-spritesheet.py, ingest-art.mjs --no-grade",
+    "model": "ChatGPT built-in image generator",
+    "source": "art-department/masters/enemies/lightless-brother.sheet.webp and lightless-brother.prompt.txt",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "portrait": "lightless-brother.webp",
+    "portrait_sha256": "a6501b179b2c4b38be626b3af7480aa6d2194451a9d9202ca8d0f65ee0877935",
+    "master_sha256": "428c4c7bfd75b989bb332e491ce09453edb12ff73a329e5a11113994f1fd8179",
+    "graded": false,
+    "graded_in_this_run": false,
+    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 176px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting.",
+    "measured": "185442 B total, 7727 B mean, 11266 B max against 37946 B static.",
+    "used_by": [
+      "assets/images/enemies/frames.ts (registry for lightless-brother)"
+    ],
+    "covers": [
+      "lightless-brother-00.webp",
+      "lightless-brother-01.webp",
+      "lightless-brother-02.webp",
+      "lightless-brother-03.webp",
+      "lightless-brother-04.webp",
+      "lightless-brother-05.webp",
+      "lightless-brother-06.webp",
+      "lightless-brother-07.webp",
+      "lightless-brother-08.webp",
+      "lightless-brother-09.webp",
+      "lightless-brother-10.webp",
+      "lightless-brother-11.webp",
+      "lightless-brother-12.webp",
+      "lightless-brother-13.webp",
+      "lightless-brother-14.webp",
+      "lightless-brother-15.webp",
+      "lightless-brother-16.webp",
+      "lightless-brother-17.webp",
+      "lightless-brother-18.webp",
+      "lightless-brother-19.webp",
+      "lightless-brother-20.webp",
+      "lightless-brother-21.webp",
+      "lightless-brother-22.webp",
+      "lightless-brother-23.webp"
+    ],
+    "cleanup_report": "art-department/masters/enemies/lightless-brother.cleanup-report.json",
+    "sheet_manifest": "art-department/masters/enemies/lightless-brother.sheet.json",
+    "backing_qa": {
+      "key": "lightless-brother",
+      "minCoverage": 0.9986417144581949,
+      "maxOvershoot": 0.001028957812729678,
+      "meanOvershoot": 0.00025979240765915015,
+      "beyond": 0,
+      "backingBytes": 18964
+    }
+  }
+]

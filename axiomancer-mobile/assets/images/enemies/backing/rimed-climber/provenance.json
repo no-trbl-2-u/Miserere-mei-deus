@@ -4,15 +4,35 @@
     "date": "2026-12-23",
     "tool": "scripts/bake-backings.mjs (sharp)",
     "model": "none - no image model was called and nothing was spent",
-    "post_process": "one backing per cell, from that cell alone: threshold 64, close 0.012 of the cell edge, fill holes, drop islands under 0.0005 of the cell, no grow, feather 0.6px, black, lossless WebP; full-size stills skip morphological close to preserve fine transparent gaps",
+    "post_process": "one backing per cell, from that cell alone: threshold 64, close 0.012 of the cell edge, fill holes, drop islands under 0.0005 of the cell, no grow, feather 0.6px, black, lossless WebP",
     "graded": false,
-    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
-    "source": "rimed-climber.webp, static portrait. Holds only the silhouette: no pixel of colour survives.",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "source": "anim/rimed-climber/, each cell backed by the file of the same index. Holds only the silhouette: no pixel of colour survives.",
     "covers": [
-      "rimed-climber.backing.webp"
-    ],
-    "used_by": [
-      "assets/images/enemies/backing/index.ts"
+      "rimed-climber-00.backing.webp",
+      "rimed-climber-01.backing.webp",
+      "rimed-climber-02.backing.webp",
+      "rimed-climber-03.backing.webp",
+      "rimed-climber-04.backing.webp",
+      "rimed-climber-05.backing.webp",
+      "rimed-climber-06.backing.webp",
+      "rimed-climber-07.backing.webp",
+      "rimed-climber-08.backing.webp",
+      "rimed-climber-09.backing.webp",
+      "rimed-climber-10.backing.webp",
+      "rimed-climber-11.backing.webp",
+      "rimed-climber-12.backing.webp",
+      "rimed-climber-13.backing.webp",
+      "rimed-climber-14.backing.webp",
+      "rimed-climber-15.backing.webp",
+      "rimed-climber-16.backing.webp",
+      "rimed-climber-17.backing.webp",
+      "rimed-climber-18.backing.webp",
+      "rimed-climber-19.backing.webp",
+      "rimed-climber-20.backing.webp",
+      "rimed-climber-21.backing.webp",
+      "rimed-climber-22.backing.webp",
+      "rimed-climber-23.backing.webp"
     ]
   }
 ]

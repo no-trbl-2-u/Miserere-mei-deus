@@ -1,0 +1,56 @@
+[
+  {
+    "generated_by": "derived",
+    "date": "2026-12-23",
+    "tool": "ChatGPT image generation, clean-ai-sheet.py, split-spritesheet.py, ingest-art.mjs --no-grade",
+    "model": "ChatGPT built-in image generator",
+    "source": "art-department/masters/enemies/root-wife.sheet.webp and root-wife.prompt.txt",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "portrait": "root-wife.webp",
+    "portrait_sha256": "be88dcad343571f412427d70ec124cf895178f0bf449519ea71bb290e351de5e",
+    "master_sha256": "bbee23b1eb9db78b6b40cf809f03587376f4645741b23ddfa496ed6b471fa433",
+    "graded": false,
+    "graded_in_this_run": false,
+    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 160px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting.",
+    "measured": "196014 B total, 8167 B mean, 11822 B max against 91980 B static.",
+    "used_by": [
+      "assets/images/enemies/frames.ts (registry for root-wife)"
+    ],
+    "covers": [
+      "root-wife-00.webp",
+      "root-wife-01.webp",
+      "root-wife-02.webp",
+      "root-wife-03.webp",
+      "root-wife-04.webp",
+      "root-wife-05.webp",
+      "root-wife-06.webp",
+      "root-wife-07.webp",
+      "root-wife-08.webp",
+      "root-wife-09.webp",
+      "root-wife-10.webp",
+      "root-wife-11.webp",
+      "root-wife-12.webp",
+      "root-wife-13.webp",
+      "root-wife-14.webp",
+      "root-wife-15.webp",
+      "root-wife-16.webp",
+      "root-wife-17.webp",
+      "root-wife-18.webp",
+      "root-wife-19.webp",
+      "root-wife-20.webp",
+      "root-wife-21.webp",
+      "root-wife-22.webp",
+      "root-wife-23.webp"
+    ],
+    "cleanup_report": "art-department/masters/enemies/root-wife.cleanup-report.json",
+    "sheet_manifest": "art-department/masters/enemies/root-wife.sheet.json",
+    "backing_qa": {
+      "key": "root-wife",
+      "minCoverage": 0.9992793312193716,
+      "maxOvershoot": 0.0010902153175252113,
+      "meanOvershoot": 6.976364446074673e-05,
+      "beyond": 0,
+      "backingBytes": 21212
+    }
+  }
+]

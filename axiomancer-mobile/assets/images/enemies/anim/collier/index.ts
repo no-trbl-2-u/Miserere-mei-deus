@@ -1,0 +1,28 @@
+import type { ImageSourcePropType } from 'react-native';
+
+export const COLLIER_CELLS: readonly ImageSourcePropType[] = [
+    require('./collier-00.webp'),
+    require('./collier-01.webp'),
+    require('./collier-02.webp'),
+    require('./collier-03.webp'),
+    require('./collier-04.webp'),
+    require('./collier-05.webp'),
+    require('./collier-06.webp'),
+    require('./collier-07.webp'),
+    require('./collier-08.webp'),
+    require('./collier-09.webp'),
+    require('./collier-10.webp'),
+    require('./collier-11.webp'),
+    require('./collier-12.webp'),
+    require('./collier-13.webp'),
+    require('./collier-14.webp'),
+    require('./collier-15.webp'),
+    require('./collier-16.webp'),
+    require('./collier-17.webp'),
+    require('./collier-18.webp'),
+    require('./collier-19.webp'),
+    require('./collier-20.webp'),
+    require('./collier-21.webp'),
+    require('./collier-22.webp'),
+    require('./collier-23.webp'),
+];

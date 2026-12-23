@@ -4,15 +4,35 @@
     "date": "2026-12-23",
     "tool": "scripts/bake-backings.mjs (sharp)",
     "model": "none - no image model was called and nothing was spent",
-    "post_process": "one backing per cell, from that cell alone: threshold 64, close 0.012 of the cell edge, fill holes, drop islands under 0.0005 of the cell, no grow, feather 0.6px, black, lossless WebP; full-size stills skip morphological close to preserve fine transparent gaps",
+    "post_process": "one backing per cell, from that cell alone: threshold 64, close 0.012 of the cell edge, fill holes, drop islands under 0.0005 of the cell, no grow, feather 0.6px, black, lossless WebP",
     "graded": false,
-    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
-    "source": "beaconward.webp, static portrait. Holds only the silhouette: no pixel of colour survives.",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "source": "anim/beaconward/, each cell backed by the file of the same index. Holds only the silhouette: no pixel of colour survives.",
     "covers": [
-      "beaconward.backing.webp"
-    ],
-    "used_by": [
-      "assets/images/enemies/backing/index.ts"
+      "beaconward-00.backing.webp",
+      "beaconward-01.backing.webp",
+      "beaconward-02.backing.webp",
+      "beaconward-03.backing.webp",
+      "beaconward-04.backing.webp",
+      "beaconward-05.backing.webp",
+      "beaconward-06.backing.webp",
+      "beaconward-07.backing.webp",
+      "beaconward-08.backing.webp",
+      "beaconward-09.backing.webp",
+      "beaconward-10.backing.webp",
+      "beaconward-11.backing.webp",
+      "beaconward-12.backing.webp",
+      "beaconward-13.backing.webp",
+      "beaconward-14.backing.webp",
+      "beaconward-15.backing.webp",
+      "beaconward-16.backing.webp",
+      "beaconward-17.backing.webp",
+      "beaconward-18.backing.webp",
+      "beaconward-19.backing.webp",
+      "beaconward-20.backing.webp",
+      "beaconward-21.backing.webp",
+      "beaconward-22.backing.webp",
+      "beaconward-23.backing.webp"
     ]
   }
 ]

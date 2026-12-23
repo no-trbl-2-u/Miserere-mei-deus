@@ -1,0 +1,56 @@
+[
+  {
+    "generated_by": "derived",
+    "date": "2026-12-23",
+    "tool": "ChatGPT image generation, clean-ai-sheet.py, split-spritesheet.py, ingest-art.mjs --no-grade",
+    "model": "ChatGPT built-in image generator",
+    "source": "art-department/masters/enemies/beaconward.sheet.webp and beaconward.prompt.txt",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "portrait": "beaconward.webp",
+    "portrait_sha256": "0ee0e398ada48bf95568d87f06ec18a15b8d4bada6bee63a221e25d5555d089d",
+    "master_sha256": "050e4c1ab8b51693086858e65ea173cf8e8063a110b9d3da4a56746706132ef2",
+    "graded": false,
+    "graded_in_this_run": false,
+    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 176px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting.",
+    "measured": "164904 B total, 6871 B mean, 9162 B max against 66840 B static.",
+    "used_by": [
+      "assets/images/enemies/frames.ts (registry for beaconward)"
+    ],
+    "covers": [
+      "beaconward-00.webp",
+      "beaconward-01.webp",
+      "beaconward-02.webp",
+      "beaconward-03.webp",
+      "beaconward-04.webp",
+      "beaconward-05.webp",
+      "beaconward-06.webp",
+      "beaconward-07.webp",
+      "beaconward-08.webp",
+      "beaconward-09.webp",
+      "beaconward-10.webp",
+      "beaconward-11.webp",
+      "beaconward-12.webp",
+      "beaconward-13.webp",
+      "beaconward-14.webp",
+      "beaconward-15.webp",
+      "beaconward-16.webp",
+      "beaconward-17.webp",
+      "beaconward-18.webp",
+      "beaconward-19.webp",
+      "beaconward-20.webp",
+      "beaconward-21.webp",
+      "beaconward-22.webp",
+      "beaconward-23.webp"
+    ],
+    "cleanup_report": "art-department/masters/enemies/beaconward.cleanup-report.json",
+    "sheet_manifest": "art-department/masters/enemies/beaconward.sheet.json",
+    "backing_qa": {
+      "key": "beaconward",
+      "minCoverage": 0.9994844031967002,
+      "maxOvershoot": 0.0006110228522546743,
+      "meanOvershoot": 3.105738663471013e-05,
+      "beyond": 0,
+      "backingBytes": 19764
+    }
+  }
+]

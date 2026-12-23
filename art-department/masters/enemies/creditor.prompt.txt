@@ -1,0 +1,74 @@
+Make ONE animation sprite sheet for an enemy in my dark fantasy game: The Creditor. The sheet has 24 frames: 8 idle, 8 getting struck, 8 attacking. A script cuts it up automatically, so the layout must be exact.
+
+ATTACHED IMAGES. If one is missing, stop and ask me for it. Do not work from memory.
+1. creditor.webp (https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/main/axiomancer-mobile/assets/images/enemies/creditor.webp) This is the enemy. It is the reference for every frame: same person, same drawing style, same colours.
+2. wreckmaster.sheet.png (https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/main/art-department/masters/enemies/wreckmaster.sheet.png) This is a finished sheet for a different enemy. Use it ONLY for the grid, the small figure size and the empty space round each frame. Do not copy its character, colours or weapons.
+
+THE ONE HARD RULE: DO NOT CHANGE THE ART
+Every frame must look as if the artist of image 1 drew it by hand. Keep the heavy dark ink outline, the dry-brush streaks, the flat planes of colour, the palette, the light direction, the proportions and the level of detail. Do not restyle, smooth, clean up, add detail or make it more modern. Not 3D, not anime, not pixel art, not airbrushed.
+
+WHO THIS IS (it decides how the body moves)
+The lord who holds the debt of every lamp in the land. He is calm, courteous and in no hurry. He never raises a fist. He writes, or he closes his hand on the light, and you lose something. The stillest figure in the game, and the most frightening.
+
+MUST BE THE SAME IN ALL 24 FRAMES
+- Tall, narrow, upright. Long straight silver-white hair, lined pale face, level eyes, no expression.
+- High-collared deep crimson robe edged in dull gold, white cravat, wide hanging sleeves, hem almost to the ground with the tips of two black shoes showing.
+- Seven small unlit lanterns on chains hanging down the robe, each with a blank paper tag.
+- On the LEFT of the picture: a hand holding a long black quill. On the RIGHT: an open palm with one small glowing white shard of light, shaped like a flame, floating just above it.
+- Nothing swaps hands or sides. Nothing is added, lost or recoloured. "Left" and "right" always mean left and right of the picture.
+
+SHEET LAYOUT (exact)
+- One PNG, 2048 x 768 pixels, landscape.
+- 8 columns x 3 rows. Every cell is 256 x 256 pixels. No gutters, grid lines, borders, labels, numbers or text.
+- Background fully transparent: real alpha, 0 in every empty pixel. No checkerboard, black, white, paper, haze, glow or vignette behind the figures.
+- One complete figure in each cell. Rows read left to right.
+- Row 1 is IDLE. Row 2 is STRUCK. Row 3 is ATTACK.
+
+SIZE AND POSITION IN EVERY CELL
+- Draw small full figures. The figure is at most 180 px tall and 160 px wide, quill, sleeves and light included. Use one scale for all 24 frames: work out the widest attack frame first, then draw everything at that scale.
+- The hem of the robe sits on the same ground line in every frame, 218 px down from the top of the cell. The body is centred at 128 px across.
+- Everything, including weapons, cloth, sparks and light, stays between 30 px and 226 px in both directions. Nothing touches or crosses a cell edge. If an effect would not fit, make the effect smaller.
+- The figure faces the same way as in image 1. The body leans and twists, but never walks, slides or turns round.
+- No ground, cast shadow, scenery or second character.
+
+ROW 1: IDLE (8 frames, loops forever at about 10 frames a second). Very small, slow movement.
+- Frames 1 and 2: neutral pose exactly as the attached still in frame 1, barely starting to move in frame 2.
+- Frames 3 and 4: the white light rises 2 px and brightens; the lanterns sway by 1 px.
+- Frames 5 and 6: the light at its highest; his eyes move down to it; the robe hem stirs.
+- Frames 7 and 8: the light sinks back; his eyes return to the viewer; the lanterns are still.
+- Frame 8 must flow back into frame 1 with no jump. In each pair, the second frame moves half a step further than the first.
+
+ROW 2: STRUCK (8 frames, plays once at about 16 frames a second)
+- Frame 1: the blow lands: only his head turns, sharply, and his hair swings; the lanterns jolt and one tag flips up; the white light shrinks to a point; a thin bone-white rim flash on one edge only.
+- Frame 2: furthest recoil: one small step of the shoulders, no more; a thin crease of anger between the eyes.
+- Frames 3 and 4: the lanterns clatter back against the robe.
+- Frames 5 and 6: he turns his face back to the viewer, slowly.
+- Frame 7: the white light grows back to its size in his palm.
+- Frame 8: neutral pose, identical to idle frame 1, perfectly composed.
+
+ROW 3: ATTACK (8 frames, plays once at about 12 frames a second). Frame 4 is the most dramatic drawing on the sheet.
+- Frame 1: he raises the quill to shoulder height; the light in his palm brightens.
+- Frame 2: full wind-up: the quill drawn back, the sleeve hanging open, every lantern tag lifting as if in a wind toward him.
+- Frame 3: he slashes the quill across in front of him in one clean stroke, leaving a thin black ink line in the air.
+- Frame 4: STRIKE: his palm closes hard on the light; a sharp white burst escapes between the fingers and the seven dead lanterns glint white for this frame only; the ink line hangs across the cell.
+- Frame 5: the ink line breaks into a few drops; crimson sleeves still flying.
+- Frame 6: the drops fade out; he opens the hand; a small light is there again.
+- Frame 7: the quill lowers; tags and lanterns settle.
+- Frame 8: neutral pose, identical to idle frame 1.
+
+NEVER
+- The lanterns are dark in every frame except attack frame 4. The tags stay blank; the ink line is a plain stroke, never writing. No crown, scales, coins, horns, throne or red eyes. He never leaves his spot.
+- No motion ghosts, double limbs, cropped heads or feet, or half figures. Show speed by the pose and a few dry-brush streaks.
+- No text, letters, readable numbers, watermark or signature.
+
+CHECK BEFORE YOU SHOW ME. Redraw until every answer is yes.
+1. Is the image exactly 2048 x 768, with 8 columns and 3 rows, 24 whole figures?
+2. Is every empty pixel fully transparent?
+3. Are the head size and ground line the same in all 24 frames?
+4. Are idle frame 1, struck frame 8 and attack frame 8 the same drawing?
+5. Is there clear empty space between every figure and its cell edges, even in attack frame 4?
+6. Is every item in the "same in all 24 frames" list there, on the correct side, in every frame?
+
+If you cannot make 2048 x 768 or the 8 x 3 grid in one image, tell me. Do not change the layout quietly. Give me the PNG as a file to download, named creditor.sheet.png.
+
+Additional execution note: use the attached exact character still as the visual reference, and the 8-by-3 example ONLY as grid geometry. The canvas MUST be very wide (8:3), eight unmistakably separated complete poses across each of exactly three rows. Give generous transparent separation at cell boundaries; do not add a grid overlay. Do not use a 4x6, 6x4, or 3x8 grid.

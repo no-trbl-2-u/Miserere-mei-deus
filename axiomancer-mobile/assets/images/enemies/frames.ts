@@ -61,9 +61,9 @@
  * The gallows crow (AN5a) overshot at 256px (max 16760 B: an image-model
  * drawing is busier than a rig's pose) and was cut at 176px like the
  * beholder: 24 cells, 177768 B, max 9548 B, against 45124 B static.
- * THE WHOLE ROSTER: 23 sets, 552 cells,
- * 4026512 B (3932.1 KB) in total, against 941120 B for the static
- * portraits. The heaviest cell is 11754 B (`coralback-08.webp`).
+ * THE WHOLE ROSTER: 32 sets, 768 cells,
+ * 5578128 B (5447.4 KB) in total, against 1469214 B for the static
+ * portraits. The heaviest cell is 11822 B (`root-wife-19.webp`).
  * Each set's own numbers are in its `anim/<key>/provenance.json`, and
  * `scripts/frame-cells.test.mjs` checks the roster total here against disk.
  * `FRAME_CELL_MAX_BYTES` below is that ceiling, and
@@ -96,6 +96,15 @@ import { QUAY_CRAB_CELLS } from './anim/quay-crab';
 import { SAINT_BENEATH_CELLS } from './anim/saint-beneath';
 import { SALTWICK_SWARM_CELLS } from './anim/saltwick-swarm';
 import { WRECKMASTER_CELLS } from './anim/wreckmaster';
+import { NIGHT_SELLER_CELLS } from './anim/night-seller';
+import { ROOT_WIFE_CELLS } from './anim/root-wife';
+import { COLLIER_CELLS } from './anim/collier';
+import { RIMED_CLIMBER_CELLS } from './anim/rimed-climber';
+import { LIGHTLESS_BROTHER_CELLS } from './anim/lightless-brother';
+import { BEACONWARD_CELLS } from './anim/beaconward';
+import { TALLYMAN_CELLS } from './anim/tallyman';
+import { LAMPWRIGHT_CELLS } from './anim/lampwright';
+import { CREDITOR_CELLS } from './anim/creditor';
 
 /** How a cell is registered against the frame beneath it. */
 export type FrameAnchorKind = 'foot-line' | 'centre';
@@ -858,6 +867,204 @@ const WRECKMASTER_FRAME_SET: EnemyFrameSet = {
     frames: WRECKMASTER_CELLS,
 };
 
+const NIGHT_SELLER_FRAME_SET: EnemyFrameSet = {
+    manifest: {
+        frame: 176,
+        columns: 8,
+        rows: 3,
+        anchor: {
+            kind: 'foot-line',
+            x: 91.7,
+            y: 164.3,
+            why: "stands: the idle foot line moves 0px (0.0% of the 256px cell, within 6%); anchored at the median foot line y 239.0 and the body's median centre x 139.4; after the fit (scale 0.988, shift -6,0) and the cut at 176px it sits at (91.7, 164.3)",
+        },
+        clips: {
+            idle: { row: 0, frames: 8, fps: 10, loop: true, rest: 0 },
+            struck: { row: 1, frames: 8, fps: 16, loop: false, rest: 7 },
+            attacking: { row: 2, frames: 8, fps: 12, loop: false, rest: 7 },
+        },
+        graded: false,
+        source: 'see anim/night-seller/provenance.json',
+    },
+    frames: NIGHT_SELLER_CELLS,
+};
+
+const ROOT_WIFE_FRAME_SET: EnemyFrameSet = {
+    manifest: {
+        frame: 160,
+        columns: 8,
+        rows: 3,
+        anchor: {
+            kind: 'foot-line',
+            x: 85.6,
+            y: 145.3,
+            why: "stands: the idle foot line moves 2px (0.8% of the 256px cell, within 6%); anchored at the median foot line y 232.5 and the body's median centre x 136.9; after the fit (scale 1.0, shift 0,0) and the cut at 160px it sits at (85.6, 145.3)",
+        },
+        clips: {
+            idle: { row: 0, frames: 8, fps: 10, loop: true, rest: 0 },
+            struck: { row: 1, frames: 8, fps: 16, loop: false, rest: 7 },
+            attacking: { row: 2, frames: 8, fps: 12, loop: false, rest: 7 },
+        },
+        graded: false,
+        source: 'see anim/root-wife/provenance.json',
+    },
+    frames: ROOT_WIFE_CELLS,
+};
+
+const COLLIER_FRAME_SET: EnemyFrameSet = {
+    manifest: {
+        frame: 176,
+        columns: 8,
+        rows: 3,
+        anchor: {
+            kind: 'foot-line',
+            x: 92.8,
+            y: 164.3,
+            why: "stands: the idle foot line moves 0px (0.0% of the 256px cell, within 6%); anchored at the median foot line y 239.0 and the body's median centre x 135.0; after the fit (scale 1.0, shift 0,0) and the cut at 176px it sits at (92.8, 164.3)",
+        },
+        clips: {
+            idle: { row: 0, frames: 8, fps: 10, loop: true, rest: 0 },
+            struck: { row: 1, frames: 8, fps: 16, loop: false, rest: 7 },
+            attacking: { row: 2, frames: 8, fps: 12, loop: false, rest: 7 },
+        },
+        graded: false,
+        source: 'see anim/collier/provenance.json',
+    },
+    frames: COLLIER_CELLS,
+};
+
+const RIMED_CLIMBER_FRAME_SET: EnemyFrameSet = {
+    manifest: {
+        frame: 176,
+        columns: 8,
+        rows: 3,
+        anchor: {
+            kind: 'foot-line',
+            x: 98.4,
+            y: 162.2,
+            why: "stands: the idle foot line moves 2px (0.8% of the 256px cell, within 6%); anchored at the median foot line y 236.0 and the body's median centre x 143.2; after the fit (scale 1.0, shift 0,0) and the cut at 176px it sits at (98.4, 162.2)",
+        },
+        clips: {
+            idle: { row: 0, frames: 8, fps: 10, loop: true, rest: 0 },
+            struck: { row: 1, frames: 8, fps: 16, loop: false, rest: 7 },
+            attacking: { row: 2, frames: 8, fps: 12, loop: false, rest: 7 },
+        },
+        graded: false,
+        source: 'see anim/rimed-climber/provenance.json',
+    },
+    frames: RIMED_CLIMBER_CELLS,
+};
+
+const LIGHTLESS_BROTHER_FRAME_SET: EnemyFrameSet = {
+    manifest: {
+        frame: 176,
+        columns: 8,
+        rows: 3,
+        anchor: {
+            kind: 'foot-line',
+            x: 102.2,
+            y: 162.2,
+            why: "stands: the idle foot line moves 1px (0.4% of the 256px cell, within 6%); anchored at the median foot line y 236.0 and the body's median centre x 148.6; after the fit (scale 1.0, shift 0,0) and the cut at 176px it sits at (102.2, 162.2)",
+        },
+        clips: {
+            idle: { row: 0, frames: 8, fps: 10, loop: true, rest: 0 },
+            struck: { row: 1, frames: 8, fps: 16, loop: false, rest: 7 },
+            attacking: { row: 2, frames: 8, fps: 12, loop: false, rest: 7 },
+        },
+        graded: false,
+        source: 'see anim/lightless-brother/provenance.json',
+    },
+    frames: LIGHTLESS_BROTHER_CELLS,
+};
+
+const BEACONWARD_FRAME_SET: EnemyFrameSet = {
+    manifest: {
+        frame: 176,
+        columns: 8,
+        rows: 3,
+        anchor: {
+            kind: 'foot-line',
+            x: 92.8,
+            y: 158.8,
+            why: "stands: the idle foot line moves 0px (0.0% of the 256px cell, within 6%); anchored at the median foot line y 231.0 and the body's median centre x 135.0; after the fit (scale 1.0, shift 0,0) and the cut at 176px it sits at (92.8, 158.8)",
+        },
+        clips: {
+            idle: { row: 0, frames: 8, fps: 10, loop: true, rest: 0 },
+            struck: { row: 1, frames: 8, fps: 16, loop: false, rest: 7 },
+            attacking: { row: 2, frames: 8, fps: 12, loop: false, rest: 7 },
+        },
+        graded: false,
+        source: 'see anim/beaconward/provenance.json',
+    },
+    frames: BEACONWARD_CELLS,
+};
+
+const TALLYMAN_FRAME_SET: EnemyFrameSet = {
+    manifest: {
+        frame: 176,
+        columns: 8,
+        rows: 3,
+        anchor: {
+            kind: 'foot-line',
+            x: 99.5,
+            y: 166.4,
+            why: "stands: the idle foot line moves 1px (0.4% of the 256px cell, within 6%); anchored at the median foot line y 242.0 and the body's median centre x 144.7; after the fit (scale 1.0, shift 0,0) and the cut at 176px it sits at (99.5, 166.4)",
+        },
+        clips: {
+            idle: { row: 0, frames: 8, fps: 10, loop: true, rest: 0 },
+            struck: { row: 1, frames: 8, fps: 16, loop: false, rest: 7 },
+            attacking: { row: 2, frames: 8, fps: 12, loop: false, rest: 7 },
+        },
+        graded: false,
+        source: 'see anim/tallyman/provenance.json',
+    },
+    frames: TALLYMAN_CELLS,
+};
+
+const LAMPWRIGHT_FRAME_SET: EnemyFrameSet = {
+    manifest: {
+        frame: 176,
+        columns: 8,
+        rows: 3,
+        anchor: {
+            kind: 'foot-line',
+            x: 98.6,
+            y: 162.9,
+            why: "stands: the idle foot line moves 0px (0.0% of the 256px cell, within 6%); anchored at the median foot line y 237.0 and the body's median centre x 143.4; after the fit (scale 1.0, shift 0,0) and the cut at 176px it sits at (98.6, 162.9)",
+        },
+        clips: {
+            idle: { row: 0, frames: 8, fps: 10, loop: true, rest: 0 },
+            struck: { row: 1, frames: 8, fps: 16, loop: false, rest: 7 },
+            attacking: { row: 2, frames: 8, fps: 12, loop: false, rest: 7 },
+        },
+        graded: false,
+        source: 'see anim/lampwright/provenance.json',
+    },
+    frames: LAMPWRIGHT_CELLS,
+};
+
+const CREDITOR_FRAME_SET: EnemyFrameSet = {
+    manifest: {
+        frame: 176,
+        columns: 8,
+        rows: 3,
+        anchor: {
+            kind: 'foot-line',
+            x: 106.1,
+            y: 160.2,
+            why: "stands: the idle foot line moves 1px (0.4% of the 256px cell, within 6%); anchored at the median foot line y 233.0 and the body's median centre x 153.3; after the fit (scale 0.966, shift 1,0) and the cut at 176px it sits at (106.1, 160.2)",
+        },
+        clips: {
+            idle: { row: 0, frames: 8, fps: 10, loop: true, rest: 0 },
+            struck: { row: 1, frames: 8, fps: 16, loop: false, rest: 7 },
+            attacking: { row: 2, frames: 8, fps: 12, loop: false, rest: 7 },
+        },
+        graded: false,
+        source: 'see anim/creditor/provenance.json',
+    },
+    frames: CREDITOR_CELLS,
+};
+
 /**
  * THE REGISTRY. An enemy absent from here resolves through
  * `getEncounterEnemyArt` exactly as it always has. AN1a shipped this empty on
@@ -892,6 +1099,15 @@ export const ENEMY_FRAME_SETS: Readonly<Record<string, EnemyFrameSet>> = {
     'saint-beneath': SAINT_BENEATH_FRAME_SET,
     'saltwick-swarm': SALTWICK_SWARM_FRAME_SET,
     'wreckmaster': WRECKMASTER_FRAME_SET,
+    'night-seller': NIGHT_SELLER_FRAME_SET,
+    'root-wife': ROOT_WIFE_FRAME_SET,
+    'collier': COLLIER_FRAME_SET,
+    'rimed-climber': RIMED_CLIMBER_FRAME_SET,
+    'lightless-brother': LIGHTLESS_BROTHER_FRAME_SET,
+    'beaconward': BEACONWARD_FRAME_SET,
+    'tallyman': TALLYMAN_FRAME_SET,
+    'lampwright': LAMPWRIGHT_FRAME_SET,
+    'creditor': CREDITOR_FRAME_SET,
 };
 
 /**
@@ -901,15 +1117,6 @@ export const ENEMY_FRAME_SETS: Readonly<Record<string, EnemyFrameSet>> = {
  * is how a portrait swap (A7 retires the old set) waits for its new sheet.
  */
 export const FRAME_SET_EXEMPTIONS: Readonly<Record<string, string>> = {
-    'night-seller': 'still portrait; awaiting its sheet',
-    'root-wife': 'still portrait; awaiting its sheet',
-    'collier': 'still portrait; awaiting its sheet',
-    'rimed-climber': 'still portrait; awaiting its sheet',
-    'lightless-brother': 'still portrait; awaiting its sheet',
-    'beaconward': 'still portrait; awaiting its sheet',
-    'tallyman': 'still portrait; awaiting its sheet',
-    'lampwright': 'still portrait; awaiting its sheet',
-    'creditor': 'still portrait; awaiting its sheet',
 };
 
 /**

@@ -1,0 +1,28 @@
+import type { ImageSourcePropType } from 'react-native';
+
+export const LIGHTLESS_BROTHER_CELLS: readonly ImageSourcePropType[] = [
+    require('./lightless-brother-00.webp'),
+    require('./lightless-brother-01.webp'),
+    require('./lightless-brother-02.webp'),
+    require('./lightless-brother-03.webp'),
+    require('./lightless-brother-04.webp'),
+    require('./lightless-brother-05.webp'),
+    require('./lightless-brother-06.webp'),
+    require('./lightless-brother-07.webp'),
+    require('./lightless-brother-08.webp'),
+    require('./lightless-brother-09.webp'),
+    require('./lightless-brother-10.webp'),
+    require('./lightless-brother-11.webp'),
+    require('./lightless-brother-12.webp'),
+    require('./lightless-brother-13.webp'),
+    require('./lightless-brother-14.webp'),
+    require('./lightless-brother-15.webp'),
+    require('./lightless-brother-16.webp'),
+    require('./lightless-brother-17.webp'),
+    require('./lightless-brother-18.webp'),
+    require('./lightless-brother-19.webp'),
+    require('./lightless-brother-20.webp'),
+    require('./lightless-brother-21.webp'),
+    require('./lightless-brother-22.webp'),
+    require('./lightless-brother-23.webp'),
+];
