@@ -91,7 +91,7 @@ That is 27 + 37 + 22 = 86 of the 103 lane cards. The other 17 are rule 5. Feedin
 Measure: 1 open · 7 closed · next A9
 
 - [ ] **326.4** T's FREE session: the 18 lines that need new words (attended) · M · closes A8 · needs — · alias: FF1d
-  - Three have three keywords: Weave the Three, Hedge Strike, Kind Cut. Fifteen have a FREE effect the PAID line does not share: Uneven Trade, Pinpricks, Raised Stakes, Feeding Mark, Call Lightning Twice, Stir the Thundersnow, Hurl Your Fire, Douse the Flames, Spit Fire, Mend the Shell, Hastened Reckoning, Scarred Resolve, Swelling Grace, Kindled Prayer, Deep Well.
+  - Three have three keywords: Weave the Three, Hedge Strike, Kind Cut. Fifteen have a FREE effect the PAID line does not share: Uneven Trade, Pinpricks, Raised Stakes, Feeding Mark (these four ruled by T on 2026-12-23, on Blood Price's health ballot), Call Lightning Twice, Stir the Thundersnow, Hurl Your Fire, Douse the Flames, Spit Fire, Mend the Shell, Hastened Reckoning, Scarred Resolve, Swelling Grace, Kindled Prayer, Deep Well.
   - T rules card by card: new FREE words that fit a mark, or keep the line. FREE lines only. Claude's starting suggestions, not approved and not checked for balance, are on the pitch page T holds. It ends in T's `/plot` of the build.
   - Measure: a verdict for each of the 18; the build is a roadmap row.
 

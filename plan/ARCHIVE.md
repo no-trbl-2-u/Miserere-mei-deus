@@ -1010,3 +1010,4 @@
 - 2026-12-23 · 326.3 (alias: FF1c) · Two small hexagons on the six both-amounts cards · 760482b8..ee1bdd5d (#2164)
 - 2026-12-23 · 327.6 (alias: SI1f) · The Anvil trades the smiths' iron on screen · 17344ef5..a96acc23 (#2177)
 - 2026-12-23 · 327 · spec complete: The smiths' own iron: six weapons and armor that each bend a rule of the turn · the six pieces and their trades are in docs/game-model.md, pinned by the Combat/iron tests · deleted in (this commit)
+- 2026-12-23 · 323.4 (alias: LS1d) · Blood Price's health pass is voted and its build plotted · 080df7ef..080df7ef (#2192)

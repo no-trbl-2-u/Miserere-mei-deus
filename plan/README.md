@@ -22,6 +22,8 @@ fd21d04ab:plan/steps/01_build_plan.md`.
 **Asap** (built before the table, in this order, once their
 needs are done):
 
+- **323.10** · LS1j: Blood Price's voted lines, five cards (T's ballot, 2026-12-23)
+
 
 
 
@@ -92,7 +94,6 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 - **190.7** · attended: T rules on the first /narrate tuning proposal (NT1g) · since: 2026-11-30 · until: T's word · max_age: 30d
 
 - **326.4** · attended: T's FREE session on the 18 lines that need new words (FF1d) · since: 2026-12-22 · until: T's word · max_age: 60d
-- **323.4** · attended: T's health pass on Blood Price (LS1d) · since: 2026-12-21 · until: T's word · max_age: 60d
 - **323.5** · attended: T's health pass on the Defender (LS1e) · since: 2026-12-21 · until: T's word · max_age: 60d
 - **323.6** · attended: T's health pass on the Merciful (LS1f) · since: 2026-12-21 · until: T's word · max_age: 60d
 - **323.7** · attended: T's health pass on the Elementalist (LS1g) · since: 2026-12-21 · until: T's word · max_age: 60d
