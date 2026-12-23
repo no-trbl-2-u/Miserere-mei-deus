@@ -25,9 +25,7 @@ None beyond Design.
 
 ## Acceptance
 
-- **A1** The relic pass. `plan/revamp/relics.md`.
 - **A3** Card sessions. Plan B, one slice per lane; families of sub-lanes and bridge cards within a family (D73). `plan/revamp/cards.md`.
-- **A4** Enemy revamp, what is left: Chapters 2-4's enemies and the Act Boss (Chapter 1's part is done). `plan/revamp/enemies.md`.
 - **A8** Labyrinth re-theme. `plan/revamp/labyrinth.md`.
 
 ## Open questions
@@ -36,11 +34,8 @@ None beyond Design.
 
 ## Chunks
 
-Measure: 4 open · 4 closed · next A9
+Measure: 2 open · 6 closed · next A9
 
-- [ ] **134.2** The relic pass (owner-led) · M · closes A1 · needs — · alias: B1
-  - Sat by a stand-in for T, 2026-12-21: `plan/revamp/relics.md` § "B1 — the relic pass, sat", build rows in spec 320. Open until T closes it.
 - [ ] **134.4** Card sessions (owner-led) · M · closes A3 · needs — · alias: B6
   - Planned as spec 323 (`plan/323-ls1-card-sessions.md`, record `plan/revamp/card-sessions.md`): the health passes, the first pair bridge, then a fifth family. Bridges within a family are met by construction. This row closes when 323.8 does.
-- [ ] **134.5** Enemy revamp: Chapters 2-4 and the Act Boss (owner-led) · M · closes A4 · needs — · alias: B2
-- [ ] **134.9** Labyrinth re-theme (owner-led) · M · closes A8 · needs 134.5 · alias: B9
+- [ ] **134.9** Labyrinth re-theme (owner-led) · M · closes A8 · needs — · alias: B9

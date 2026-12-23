@@ -7,7 +7,7 @@
 import React from 'react';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 
-import { ENEMY_FRAME_SETS, REQUIRED_CLIPS } from '@/assets/images/enemies/frames';
+import { ENEMY_FRAME_SETS, FRAME_SET_EXEMPTIONS, REQUIRED_CLIPS } from '@/assets/images/enemies/frames';
 import { ENEMY_ART_KEYS } from '@/assets/images/enemies';
 
 import DevFrameHarness from '../devframes/index';
@@ -75,11 +75,15 @@ describe('the enemy frame harness', () => {
     // including the six Breakwater portraits. It reads the static registry
     // so a
     // portrait whose set went missing is a missing button here too.
-    it('offers a set for every one of the 23 portraits (A8)', () => {
+    it('offers every installed set, excluding still portraits awaiting sheets (A8)', () => {
         render(<DevFrameHarness />);
-        expect(ENEMY_ART_KEYS).toHaveLength(23);
+        expect(ENEMY_ART_KEYS).toHaveLength(32);
         for (const key of ENEMY_ART_KEYS) {
-            expect(screen.getByTestId(`devframes-set-${key}`)).toBeTruthy();
+            if (Object.prototype.hasOwnProperty.call(FRAME_SET_EXEMPTIONS, key)) {
+                expect(screen.queryByTestId(`devframes-set-${key}`)).toBeNull();
+            } else {
+                expect(screen.getByTestId(`devframes-set-${key}`)).toBeTruthy();
+            }
         }
     });
 
@@ -106,3 +110,4 @@ describe('the enemy frame harness', () => {
         expect(screen.queryByTestId('devframes-player')).toBeNull();
     });
 });
+

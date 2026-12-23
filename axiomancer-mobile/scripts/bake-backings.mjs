@@ -189,7 +189,12 @@ export async function bakeAlpha(sharp, plane, tuning = BACKING_TUNING) {
   const { alpha, width, height } = plane
   const mask = alpha.map((a) => (a >= tuning.threshold ? 1 : 0))
   const closeR = Math.max(1, width * tuning.closeFrac)
-  const closed = erode(dilate(mask, width, height, closeR), width, height, closeR)
+  // Full-size transparent stills have intact alpha rather than keyed animation
+  // strokes. Closing their fine root/rope silhouettes can bridge large gaps.
+  // Keep the existing <=256px animation-cell recipe unchanged.
+  const closed = Math.max(width, height) > 256
+    ? mask.slice()
+    : erode(dilate(mask, width, height, closeR), width, height, closeR)
   // A close can only erode back what its dilate added, so the figure stays in.
   for (let i = 0; i < closed.length; i++) if (mask[i]) closed[i] = 1
   const filled = dropIslands(fillHoles(closed, width, height), width, width * height * tuning.islandFrac)
@@ -218,9 +223,10 @@ const asList = (record) => (Array.isArray(record) ? record : [record])
 /** One foe's provenance entry: its licence is the cells' own (or the still's, for a foe with no set). */
 export function provenanceEntry(key, files, enemiesDir, date) {
   const cellRecord = path.join(enemiesDir, 'anim', key, 'provenance.json')
-  const source = fs.existsSync(cellRecord)
-    ? asList(JSON.parse(fs.readFileSync(cellRecord, 'utf-8')))[0]
-    : asList(JSON.parse(fs.readFileSync(path.join(enemiesDir, 'provenance.json'), 'utf-8')))[0]
+  const hasCells = fs.existsSync(cellRecord)
+  const record = asList(JSON.parse(fs.readFileSync(hasCells ? cellRecord : path.join(enemiesDir, 'provenance.json'), 'utf-8')))
+  const source = hasCells ? record[0] : record.find((e) => Array.isArray(e.covers) && e.covers.includes(`${key}.webp`))
+  if (!source) throw new Error(`Missing provenance for ${key}`)
   const t = BACKING_TUNING
   const entry = {
     generated_by: 'derived',
@@ -231,9 +237,12 @@ export function provenanceEntry(key, files, enemiesDir, date) {
       + `fill holes, drop islands under ${t.islandFrac} of the cell, no grow, feather ${t.featherPx}px, black, lossless WebP`,
     graded: false,
     license: source.license,
-    source: `anim/${key}/, each cell backed by the file of the same index. Holds only the silhouette: no pixel of colour survives.`,
+    source: hasCells
+      ? `anim/${key}/, each cell backed by the file of the same index. Holds only the silhouette: no pixel of colour survives.`
+      : `${key}.webp, static portrait. Holds only the silhouette: no pixel of colour survives.`,
     covers: files.map((f) => backingFile(f)),
   }
+  if (!hasCells) entry.post_process += "; full-size stills skip morphological close to preserve fine transparent gaps"
   if (source.license_note) entry.license_note = source.license_note
   return entry
 }

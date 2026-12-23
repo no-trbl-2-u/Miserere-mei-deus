@@ -16,16 +16,26 @@ import {
 } from '../frames';
 
 describe('every portrait has a valid frame set', () => {
-    it('enumerates the real registries, and all 23 keys pass', () => {
+    it('enumerates the real registries, and all 32 keys pass', () => {
         // The parse-free guard against a vacuous pass: keep the registered portrait count explicit.
-        expect(ENEMY_ART_KEYS.length).toBe(23);
+        expect(ENEMY_ART_KEYS.length).toBe(32);
         expect(portraitsWithoutAValidSet(ENEMY_ART_KEYS)).toEqual([]);
     });
 
-    it('needs no exemption today: every key animates', () => {
-        expect(FRAME_SET_EXEMPTIONS).toEqual({});
+    it('exempts exactly the nine still portraits; all other keys animate', () => {
+        expect(FRAME_SET_EXEMPTIONS).toEqual({
+            'night-seller': 'still portrait; awaiting its sheet',
+            'root-wife': 'still portrait; awaiting its sheet',
+            'collier': 'still portrait; awaiting its sheet',
+            'rimed-climber': 'still portrait; awaiting its sheet',
+            'lightless-brother': 'still portrait; awaiting its sheet',
+            'beaconward': 'still portrait; awaiting its sheet',
+            'tallyman': 'still portrait; awaiting its sheet',
+            'lampwright': 'still portrait; awaiting its sheet',
+            'creditor': 'still portrait; awaiting its sheet',
+        });
         for (const key of ENEMY_ART_KEYS) {
-            expect(Object.prototype.hasOwnProperty.call(ENEMY_FRAME_SETS, key)).toBe(true);
+            expect(Object.prototype.hasOwnProperty.call(ENEMY_FRAME_SETS, key)).toBe(!Object.prototype.hasOwnProperty.call(FRAME_SET_EXEMPTIONS, key));
         }
     });
 
@@ -38,12 +48,12 @@ describe('every portrait has a valid frame set', () => {
 
     it('an explicit exemption clears that key, and only that key', () => {
         const keys = [...ENEMY_ART_KEYS, 'fixture-portrait'];
-        const exemptions = { 'fixture-portrait': 'portrait swapped; awaiting its new sheet' };
+        const exemptions = { ...FRAME_SET_EXEMPTIONS, 'fixture-portrait': 'portrait swapped; awaiting its new sheet' };
         expect(portraitsWithoutAValidSet(keys, ENEMY_FRAME_SETS, exemptions)).toEqual([]);
     });
 
     it('a stale exemption, naming no portrait, is reported', () => {
-        const problems = portraitsWithoutAValidSet(ENEMY_ART_KEYS, ENEMY_FRAME_SETS, { 'gone': 'retired' });
+        const problems = portraitsWithoutAValidSet(ENEMY_ART_KEYS, ENEMY_FRAME_SETS, { ...FRAME_SET_EXEMPTIONS, 'gone': 'retired' });
         expect(problems).toEqual(['gone: is exempted from a frame set but has no portrait; drop the exemption']);
     });
 

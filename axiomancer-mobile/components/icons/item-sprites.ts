@@ -51,6 +51,12 @@ export const ITEM_SPRITE_LABELS: Readonly<Record<keyof typeof ITEM_SPRITE_FILES,
     'minor-healing-potion': 'Vial',
     'healing-potion': 'Heart flask',
     'greater-healing-potion': 'Perfume bottle',
+    'weapon-boat-breakers-hook': "Boat-breaker's hook",
+    'armor-wreck-salvors-harness': "Wreck salvors' harness",
+    'weapon-colliers-rake': "Collier's rake",
+    'weapon-climbers-irons': "Climber's irons",
+    'armor-dark-rule-habit': "Dark Rule habit",
+    'weapon-cradle-hammer': "Cradle hammer",
 };
 
 /** What a sprite shows, or `null` for an id with none. */

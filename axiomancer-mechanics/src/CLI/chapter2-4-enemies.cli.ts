@@ -10,8 +10,8 @@
  *
  * `--write` puts the report at `<path>`. At the default search runs and seed it
  * also rewrites `chapter2-4-enemies.search.json` beside this file, the full
- * search's rates per setting and seed, which the unit suite holds `BOSS_PICK`
- * to. Rerun it whenever a change moves the Act Boss fight.
+ * search's rates per setting and seed, which the unit suite reads the held
+ * `BOSS_PICK` against. Rerun it whenever a change moves the Act Boss fight.
  *
  * The foes come from the three maps' encounter tables and elite draws, so both
  * foes of an elite node get a row. The player is the measured-truth fighter:
@@ -81,7 +81,11 @@ export interface BossSetting {
 export const BOSS_GRID: readonly BossSetting[] = Array.from({ length: 8 }, (_, i) => (45 + 5 * i) / 100)
     .flatMap(vitae => Array.from({ length: 9 }, (_, j) => ({ vitae, digits: 3 + j / 4 })));
 
-/** The setting the Act Boss is shipped at: the search's pick. */
+/**
+ * The setting the Act Boss is shipped at. It is held while the card families'
+ * voted FREE lines land, so the search may name a nearer one: he is set again
+ * once, when all four families' lines are in.
+ */
 export const BOSS_PICK: BossSetting = { vitae: 0.65, digits: 3.75 };
 
 /** The seeds the search reads, as offsets from the first: far enough apart that no fight repeats. */
@@ -90,7 +94,7 @@ export const SEARCH_SEED_OFFSETS: readonly number[] = [0, 1000];
 /** Runs per cell of the search. */
 export const SEARCH_RUNS = 600;
 
-/** The first seed of the search that `BOSS_PICK` is read from. */
+/** The first seed of the committed search. */
 export const SEARCH_SEED = 1;
 
 /** Where the full search's result is committed. */
@@ -630,7 +634,7 @@ function main(): void {
         return;
     }
     fs.writeFileSync(path.resolve(out), md);
-    // Only the search `BOSS_PICK` is read from may replace the committed record.
+    // Only a search at the default runs and seed may replace the committed record.
     if (record.runs === SEARCH_RUNS && seed === SEARCH_SEED) fs.writeFileSync(SEARCH_RECORD_PATH, serializeSearchRecord(record));
 }
 

@@ -27,6 +27,7 @@ function hexRow(face: FreeFace): string | null {
 
 const HEXES: Record<string, string> = {
     Brimming: 'one 4 -> 10',
+    Reclaim: 'one 2 -> 6',
     'Spiked Shell': 'one 4 -> 9',
     'Shared Mending': 'one 3 -> 6',
     'Call Back a Kindness': 'one 1 -> 2',
@@ -52,28 +53,26 @@ const HEXES: Record<string, string> = {
 };
 
 const WAITING = [
-    'Weave the Three', 'Hedge Strike', 'Kind Cut', 'Uneven Trade', 'Pinpricks', 'Raised Stakes',
+    'Weave the Three', 'Kind Cut', 'Raised Stakes',
     'Call Lightning Twice', 'Stir the Thundersnow', 'Hurl Your Fire', 'Douse the Flames',
-    'Spit Fire', 'Mend the Shell', 'Hastened Reckoning', 'Scarred Resolve', 'Swelling Grace',
+    'Spit Fire', 'Hastened Reckoning', 'Scarred Resolve', 'Swelling Grace',
     'Kindled Prayer', 'Deep Well',
 ];
 
-// Feeding Mark is one keyword and an amount, so it wears a glyph, although the
-// spec also lists it for new words: that is why the lane cards count 103.
 describe('freeFace over every lane card', () => {
     const faces = LANE_CARDS.map((card) => ({ name: card.name, face: freeFace(card) }));
     const named = (...marks: FreeFace['mark'][]): string[] =>
         faces.filter((f) => marks.includes(f.face.mark)).map((f) => f.name);
 
-    it('splits the 103 into 27 glyph, 37 tile, 22 hex and multiplier, 17 waiting', () => {
+    it('splits the 103 into 24 glyph, 43 tile, 23 hex and multiplier, 13 waiting', () => {
         expect(LANE_CARDS).toHaveLength(103);
-        expect(named('glyph')).toHaveLength(27);
-        expect(named('tile')).toHaveLength(37);
-        expect(named('hex', 'multiplier')).toHaveLength(22);
+        expect(named('glyph')).toHaveLength(24);
+        expect(named('tile')).toHaveLength(43);
+        expect(named('hex', 'multiplier')).toHaveLength(23);
         expect(named('waiting').sort()).toEqual([...WAITING].sort());
     });
 
-    it('names the 22 hex and multiplier cards with their amounts and PAID pills', () => {
+    it('names the 23 hex and multiplier cards with their amounts and PAID pills', () => {
         const rows = faces.flatMap((f) => {
             const row = hexRow(f.face);
             return row ? [[f.name, row]] : [];
@@ -112,8 +111,16 @@ describe('freeFace parts', () => {
         expect(faceOf('Collect the Debt')).toMatchObject({ mark: 'glyph', part: { keyword: 'GUARD', amount: '3' } });
     });
 
-    it('keeps Feeding Mark a glyph under its duration', () => {
-        expect(faceOf('Feeding Mark')).toMatchObject({ mark: 'glyph', part: { keyword: 'VULNERABLE', amount: '+10%' } });
+    it.each([
+        ['Uneven Trade', ['SACRIFICE', '−4'], ['DEAL', '6']],
+        ['Pinpricks', ['SACRIFICE', '−1'], ['SACRIFICE', '−1']],
+        ['Feeding Mark', ['VULNERABLE', '+10%'], ['DEAL', '3']],
+        ['Grim Resolve', ['GUARD', '3'], ['CONVICTION', '+1']],
+        ['Mend the Shell', ['THORNS', '2'], ['HEAL', '2']],
+        ['Hedge Strike', ['GUARD', '2'], ['THORNS', '2']],
+    ])('splits %s into its two voted halves', (name, ...halves) => {
+        const parts = halves.map(([keyword, amount]) => ({ keyword, amount }));
+        expect(faceOf(name)).toMatchObject({ mark: 'tile', parts });
     });
 
     it('gives a tile both keywords in printed order', () => {
