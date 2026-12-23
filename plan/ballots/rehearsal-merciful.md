@@ -469,4 +469,22 @@ MERCY, or a MERCY card has been played.
 
 No mark under spec 326 (read through `freeFace`): P-05a, P-05b, P-09a, E-03b, E-03c, E-06a, M-05a.
 
-When T's verdict arrives, paste it under this heading, not under `## Verdicts` (which holds the family's card picks).
+### Verdict, 2026-12-23 (pasted by T, marked complete)
+
+The pasted text is the verdict in force; it needs no `final` row in D1.
+
+```
+BALLOT: health-merciful-2026-12-22 (the Merciful, health pass, FREE lines only)
+picked 5 of 8
+P-05: NO PICK | note: MERCY 3
+P-09: KEEP P-09a | cut: P-09b, P-09c, P-09k | note: Except use the hexagon with a 1/2
+E-03: NO PICK | note: HEAL 3, DRAW 1
+E-06: KEEP E-06a | cut: E-06b, E-06c, E-06k | note: Use hexagon with 1x
+M-05: KEEP M-05b | cut: M-05a, M-05c, M-05k
+M-07: NO PICK | note: Free: Mercy 3, Draw 1 ; Paid: MERCY 3, DEAL 3, DRAW 1
+E-05: NO, leave it empty
+M-03: NO, leave it empty
+```
+
+T marked the paste complete, so the notes on P-05, E-03 and M-07 are the verdict on those cards; the M-07 note also
+changes its PAID line. The family stays at 29 cards. Plotted as LS1l (spec 323).
