@@ -81,7 +81,7 @@ function CornerLight({ corner, size, inside, side, x, clock }: {
     x: number;
     clock: ReturnType<typeof useUpgradeClock>['clock'];
 }) {
-    const lit = useAnimatedStyle(() => ({ opacity: shimmerAt(clock.value, x) }));
+    const lit = useAnimatedStyle(() => ({ opacity: shimmerAt(clock.value, x) })); // worklet-safe: shimmerAt is a worklet
     // A corner on the right is drawn turned round, so its own left is the card's right.
     const nearFrame = (side === 'left') === (TURN[corner][0] === 1);
     const id = `axmGoldLight-${nearFrame ? 'near' : 'far'}`;
@@ -171,7 +171,7 @@ function FoilBand({ id, stops, ends, cardWidth: width, cardHeight, height, left 
     const { clock, moving } = useUpgradeClock();
     const travel = width * (FOIL_SPAN - 1);
     const slide = useAnimatedStyle(() => ({
-        transform: [{ translateX: -travel * (moving ? foilAt(clock.value) : FOIL_STILL) }],
+        transform: [{ translateX: -travel * (moving ? foilAt(clock.value) : FOIL_STILL) }], // worklet-safe: foilAt is a worklet
     }), [moving, travel]);
     const span = width * FOIL_SPAN;
     // The gradient runs square to the lean, so a line down the band keeps one colour.
@@ -208,7 +208,7 @@ const RAYS = Array.from({ length: 72 }, (_, i) => {
 function RayLight({ at, color }: { at: 0 | 0.5 | 1; color: string }) {
     const { clock, moving } = useUpgradeClock();
     const lit = useAnimatedStyle(() => ({
-        opacity: falloff(foilCentre(moving ? foilAt(clock.value) : FOIL_STILL) - at, 0.5),
+        opacity: falloff(foilCentre(moving ? foilAt(clock.value) : FOIL_STILL) - at, 0.5), // worklet-safe: falloff, foilCentre and foilAt are worklets
     }), [moving, at]);
     const id = `axmFoilRays-${at * 2}`;
     return (
