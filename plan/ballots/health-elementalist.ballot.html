@@ -1,0 +1,261 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Elementalist FREE lines</title>
+<!-- Health pass, the Elementalist (spec 323.7 with 326.4). FREE lines only; nothing here ships. -->
+<style>
+  /* ---- Colour tokens (light default, dark via media query or toggle) ---- */
+  :root {
+    --bg: #efe9dc;          /* page: aged paper */
+    --ink: #1b1714;         /* body text */
+    --muted: #6b6259;       /* secondary text */
+    --card: #fbf7ee;        /* card face */
+    --edge: #2a2420;        /* card border */
+    --accent: #8e1b1b;      /* banner accent */
+    --free: #3d5a40;        /* FREE line accent */
+    --paid: #7a5a12;        /* PAID line accent */
+    --art: #d9cfbd;         /* art box fill */
+    --sel: #1b1714;         /* selected card ring */
+    --btn: #1b1714;
+    --btn-ink: #fbf7ee;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #141110; --ink: #ece4d6; --muted: #a39887; --card: #1f1a17;
+      --edge: #ece4d6; --accent: #e0504a; --free: #8fbf8f; --paid: #e0b54a;
+      --art: #2c2521; --sel: #ece4d6; --btn: #ece4d6; --btn-ink: #141110;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #141110; --ink: #ece4d6; --muted: #a39887; --card: #1f1a17;
+    --edge: #ece4d6; --accent: #e0504a; --free: #8fbf8f; --paid: #e0b54a;
+    --art: #2c2521; --sel: #ece4d6; --btn: #ece4d6; --btn-ink: #141110;
+  }
+
+  /* ---- Layout ---- */
+  * { box-sizing: border-box; }
+  body {
+    margin: 0; padding: 16px; background: var(--bg); color: var(--ink);
+    font: 15px/1.45 Georgia, "Times New Roman", serif;
+  }
+  header, main, footer { max-width: 1100px; margin: 0 auto; }
+  h1 { font-size: 1.5rem; margin: 0 0 4px; letter-spacing: .02em; }
+  .sub { color: var(--muted); margin: 0 0 12px; }
+  .legend { font-size: .9rem; color: var(--muted); margin-bottom: 16px; }
+  .legend b { color: var(--ink); }
+  .theme { float: right; }
+
+  /* One slot = heading + role + row of candidate cards + note field */
+  .slot { margin: 22px 0 8px; padding-top: 10px; border-top: 2px solid var(--edge); }
+  .slot h2 { font-size: 1.1rem; margin: 0; }
+  .slot .role { color: var(--muted); margin: 2px 0 10px; }
+  .row { display: grid; grid-template-columns: repeat(auto-fill, minmax(230px, 1fr)); gap: 14px; }
+  .cardwrap { display: flex; flex-direction: column; gap: 4px; }
+  .cardwrap label.card { flex: 1; }
+  .note { width: 100%; margin-top: 8px; padding: 6px 8px; font: inherit;
+          background: var(--card); color: var(--ink); border: 1px solid var(--muted); border-radius: 4px; }
+
+  /* ---- Card face ---- */
+  label.card {
+    display: flex; flex-direction: column; cursor: pointer;
+    background: var(--card); border: 2px solid var(--edge); border-radius: 10px;
+    padding: 10px; position: relative;
+    transition: box-shadow .12s, transform .12s;
+  }
+  label.card:hover { transform: translateY(-2px); }
+  label.card.on { box-shadow: 0 0 0 4px var(--sel); }
+  .hue { font-weight: bold; }
+  .top { display: flex; justify-content: space-between; align-items: baseline; gap: 6px; }
+  .name { font-weight: bold; }
+  .type { font-size: .75rem; text-transform: uppercase; letter-spacing: .08em; color: var(--muted); text-align: right; }
+  .art {
+    margin: 8px 0; height: 96px; border: 1px solid var(--edge); border-radius: 6px;
+    background: repeating-linear-gradient(45deg, var(--art) 0 6px, transparent 6px 12px);
+    display: grid; place-items: center; font-size: 2.6rem;
+  }
+  .line { margin: 4px 0; font-size: .92rem; }
+  .tag { display: inline-block; min-width: 42px; font-size: .7rem; font-weight: bold;
+         letter-spacing: .08em; padding: 1px 5px; border-radius: 3px; margin-right: 4px;
+         color: var(--card); vertical-align: 1px; }
+  .tag.free { background: var(--free); }
+  .tag.paid { background: var(--paid); }
+  .kw { font-variant: small-caps; font-weight: bold; }
+  .dur { display: flex; gap: 4px; margin: 2px 0 4px; }
+  .dur .tag { min-width: 0; }
+  .trig .ticon { display: inline-block; width: 1.3em; }
+  .mark { font-size: .8rem; margin: 4px 0; color: var(--muted); }
+  .mark b { color: var(--ink); }
+  .today { border-left: 4px solid var(--edge); padding: 2px 8px; margin: 0 0 10px; }
+  .why { margin-top: auto; padding-top: 8px; font-size: .8rem; color: var(--muted); font-style: italic; }
+  .pick { position: absolute; top: 8px; right: 8px; width: 20px; height: 20px; accent-color: var(--sel); }
+  .top { padding-right: 26px; }
+
+  .banner { margin: 0 0 10px; padding: 8px 10px; border: 2px dashed var(--accent); border-radius: 6px; color: var(--accent); }
+  /* ---- Tabs ---- */
+  .tabs { max-width: 1100px; margin: 0 auto; display: flex; gap: 6px; flex-wrap: wrap; align-items: center;
+          position: sticky; top: 0; background: var(--bg); padding: 8px 0; z-index: 2; }
+  .tabs button { margin: 0; background: transparent; color: var(--ink); border: 2px solid var(--edge); }
+  .tabs button[aria-selected="true"] { background: var(--btn); color: var(--btn-ink); }
+  .tabs .n { font-size: .8rem; opacity: .8; margin-left: 4px; }
+  .family { font-size: .85rem; color: var(--muted); margin-left: auto; }
+  .panel[hidden] { display: none; }
+  .blurb { color: var(--muted); margin: 10px 0 0; }
+  .tally { color: var(--muted); font-size: .9rem; margin: 4px 0 0; }
+  /* ---- Footer / output ---- */
+  footer { margin-top: 28px; padding-top: 12px; border-top: 2px solid var(--edge); }
+  textarea { width: 100%; font: 13px/1.4 ui-monospace, Menlo, Consolas, monospace;
+             background: var(--card); color: var(--ink); border: 1px solid var(--muted);
+             border-radius: 4px; padding: 8px; }
+  #general { min-height: 60px; }
+  #out { min-height: 220px; margin-top: 10px; }
+  button { min-height: 44px; font: inherit; padding: 8px 18px; border-radius: 6px; border: 0;
+           background: var(--btn); color: var(--btn-ink); cursor: pointer; margin: 8px 8px 0 0; }
+  .count { color: var(--muted); margin-left: 6px; }
+</style>
+<script src="ballot-kit.js"></script>
+</head>
+<body>
+<header>
+  <button class="theme" id="themeBtn" type="button" aria-label="Toggle colour theme">◐</button>
+  <p class="banner" role="note">FREE lines only. PAID stays. Balance is <b>not measured</b>. Nothing changes in the game until you plot the verdict.</p>
+  <h1>Elementalist: FREE lines</h1>
+  <p class="legend">Tick one per card. "Mark" is how the hand card would show it. &quot;No mark&quot; = the new FREE-line marks cannot show this line at a glance. Grey cards: DEAL 2, GUARD 2.</p>
+</header>
+
+<main id="slots"></main>
+
+<footer>
+  <label for="general"><b>General notes</b> (optional)</label>
+  <textarea id="general" placeholder="Anything about the lane as a whole…"></textarea>
+  <button id="gen" type="button">Generate</button>
+  <button id="copy" type="button">Copy</button>
+  <span class="count" id="count"></span>
+  <textarea id="out" readonly placeholder="Press Save and submit or Mark complete, or Generate and copy this text back to Claude."></textarea>
+</footer>
+
+<script>
+/* =====================================================================
+   DATA — the ballot. One entry per candidate card.
+   slot: slot code; role: the slot's one-line job (shown once per slot);
+   el: optional family tag shown in the card header (an element, a sub-theme);
+   id: slot + candidate letter; type: Attack | Skill | Spell | Global;
+   free / paid: the two rules lines (plain text);
+   why: the drafter's one-line rationale.
+   ===================================================================== */
+const BALLOT_ID = 'health-elementalist-2026-12-22';
+const LIKED_BOX = false; // health passes: one pick a card, no second box
+
+const SLOTS = [{"slot": "P-05", "name": "Call Lightning Twice", "type": "Spell", "free": "STORM 1, DEAL = foe's STORM", "paid": "The foe loses VITAE = foe's STORM, twice. EXILE", "role": "FREE does something PAID does not."},
+  {"slot": "P-08", "name": "Stir the Thundersnow", "type": "Skill", "free": "GUARD = foe's BLIZZARD + STORM", "paid": "2× foe's BLIZZARD, 2× foe's STORM", "role": "Does nothing in an empty fight."},
+  {"slot": "P-09", "name": "Hurl Your Fire", "type": "Attack", "free": "DEAL 2 + your INFERNO", "paid": "DEAL 4 + your INFERNO + the foe's STORM", "role": "FREE is grey DEAL 2 until you burn."},
+  {"slot": "M-01", "name": "Douse the Flames", "type": "Skill", "free": "Remove your INFERNO", "paid": "HEAL 2× your INFERNO, remove your INFERNO", "role": "Blank whenever you are not burning."},
+  {"slot": "M-04", "name": "Weave the Three", "type": "Spell", "free": "INFERNO 1, BLIZZARD 1, STORM 1", "paid": "INFERNO 5, BLIZZARD 5, STORM 5. EXILE", "role": "Three keywords: too many for one mark."},
+  {"slot": "M-09", "name": "Spit Fire", "type": "Skill", "free": "Move half your INFERNO to the foe", "paid": "HEAL = your INFERNO, move all your INFERNO to the foe", "role": "Blank whenever you are not burning."}];
+
+const CARDS = [{"id": "P-05a", "free": "The foe loses VITAE = foe's STORM", "idea": "PAID, once", "mark": "no mark", "why": "Nothing without STORM."},
+  {"id": "P-05b", "free": "STORM 2", "idea": "Build the storm", "mark": "STORM glyph, 2", "why": "Never blank."},
+  {"id": "P-05c", "free": "DEAL 3, STORM 1", "idea": "Hit and seed", "mark": "tile DEAL 3 | STORM 1", "why": "Flat, never blank."},
+  {"id": "P-05k", "free": "STORM 1, DEAL = foe's STORM", "idea": "Keep today's line", "mark": "today's pill", "why": ""},
+  {"id": "P-08a", "free": "2× foe's STORM", "idea": "Half of PAID", "mark": "no mark", "why": "Nothing without STORM."},
+  {"id": "P-08b", "free": "BLIZZARD 2, STORM 1", "idea": "Set up what PAID doubles", "mark": "tile BLIZZARD 2 | STORM 1", "why": "Never blank."},
+  {"id": "P-08c", "free": "GUARD 3 + foe's STORM", "idea": "A wall that is never empty", "mark": "no mark", "why": "Never blank."},
+  {"id": "P-08k", "free": "GUARD = foe's BLIZZARD + STORM", "idea": "Keep today's line", "mark": "today's pill", "why": ""},
+  {"id": "P-09a", "free": "DEAL 3, INFERNO 2", "idea": "Light the fire", "mark": "tile DEAL 3 | INFERNO 2", "why": "You burn too."},
+  {"id": "P-09b", "free": "DEAL 2 + the foe's STORM", "idea": "Read the storm instead", "mark": "no mark", "why": "No need to burn."},
+  {"id": "P-09c", "free": "DEAL 4", "idea": "Plain hit", "mark": "DEAL glyph, 4", "why": "Never blank, no element."},
+  {"id": "P-09k", "free": "DEAL 2 + your INFERNO", "idea": "Keep today's line", "mark": "today's pill", "why": ""},
+  {"id": "M-01a", "free": "HEAL 1× your INFERNO, remove your INFERNO", "idea": "PAID, smaller", "mark": "HEAL glyph, hex 1×", "why": "Blank unless burning."},
+  {"id": "M-01b", "free": "GUARD 3 + your INFERNO", "idea": "Your fire makes a wall", "mark": "no mark", "why": "Keeps you burning."},
+  {"id": "M-01c", "free": "HEAL 2, DRAW 1", "idea": "Cool down, move on", "mark": "tile HEAL 2 | DRAW 1", "why": "Keeps you burning."},
+  {"id": "M-01k", "free": "Remove your INFERNO", "idea": "Keep today's line", "mark": "today's pill", "why": ""},
+  {"id": "M-04a", "free": "BLIZZARD 2, STORM 2", "idea": "Two of the three, no self-burn", "mark": "tile BLIZZARD 2 | STORM 2", "why": "No INFERNO on FREE."},
+  {"id": "M-04b", "free": "INFERNO 3", "idea": "One big element", "mark": "INFERNO glyph, 3", "why": "You burn too."},
+  {"id": "M-04c", "free": "DEAL 3 for each element the foe has", "idea": "Cash in the weather", "mark": "no mark", "why": "Nothing in an empty fight."},
+  {"id": "M-04k", "free": "INFERNO 1, BLIZZARD 1, STORM 1", "idea": "Keep today's line", "mark": "today's pill", "why": ""},
+  {"id": "M-09a", "free": "HEAL = half your INFERNO, move half your INFERNO to the foe", "idea": "PAID, halved", "mark": "no mark", "why": "Blank unless burning."},
+  {"id": "M-09b", "free": "INFERNO 2, HEAL 3", "idea": "Burn and bandage", "mark": "tile INFERNO 2 | HEAL 3", "why": "Never blank."},
+  {"id": "M-09c", "free": "DEAL 2 + the foe's INFERNO", "idea": "Spit at a burning foe", "mark": "no mark", "why": "Never blank."},
+  {"id": "M-09k", "free": "Move half your INFERNO to the foe", "idea": "Keep today's line", "mark": "today's pill", "why": ""}
+];
+
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const markKeywords = (s) =>
+  esc(s).replace(/\b(DEAL|GUARD|HEAL|DRAW|INFERNO|BLIZZARD|STORM|EXILE)\b/g, '<span class="kw">$1</span>');
+
+const cardHtml = (card) => `
+  <div class="cardwrap">
+  <label class="card" data-id="${card.id}">
+    <input class="pick" type="checkbox" value="${card.id}" aria-label="Keep ${card.id}">
+    <div class="top"><span class="name">${esc(card.idea)}</span></div>
+    <div class="line"><span class="tag free">FREE</span>${markKeywords(card.free)}</div>
+    <div class="mark">Mark: <b>${esc(card.mark)}</b></div>
+    <div class="why">${esc(card.why)}</div>
+  </label>
+  </div>`;
+
+const slotHtml = (s) => `
+  <section class="slot" data-slot="${s.slot}">
+    <h2>${esc(s.name)}</h2>
+    <p class="role">${s.slot} · ${s.type}. ${esc(s.role)}</p>
+    <div class="today">
+      <div class="line"><span class="tag free">FREE</span>${markKeywords(s.free)}</div>
+      <div class="line"><span class="tag paid">PAID</span>${markKeywords(s.paid)}</div>
+    </div>
+    <div class="row">${CARDS.filter((c) => c.id.startsWith(s.slot)).map(cardHtml).join('')}</div>
+    <input class="note" type="text" data-note="${s.slot}" placeholder="Note (optional)">
+  </section>`;
+
+document.getElementById('slots').innerHTML = SLOTS.map(slotHtml).join('');
+
+const SLOT_IDS = SLOTS.map((s) => s.slot);
+/* ---- The same on all four health ballots: one pick a card, the same sheet. ---- */
+const kept = () => [...document.querySelectorAll('.pick:checked')].map((i) => i.value);
+const refresh = () => {
+  document.querySelectorAll('.pick').forEach((p) => p.closest('label').classList.toggle('on', p.checked));
+  const picked = new Set(kept().map((id) => id.slice(0, 4))).size;
+  document.getElementById('count').textContent = `${picked} of ${SLOT_IDS.length} picked`;
+};
+/* One pick per card: the last tick wins. */
+document.getElementById('slots').addEventListener('change', (e) => {
+  const box = e.target;
+  if (box.checked && box.classList.contains('pick')) {
+    box.closest('.slot').querySelectorAll('.pick').forEach((p) => { if (p !== box) p.checked = false; });
+  }
+  refresh();
+});
+refresh();
+
+/* An untouched card is NO PICK: today's line stays, and nothing is cut. */
+const slotLine = (slot, keptIds) => {
+  const ids = [...document.querySelectorAll(`[data-slot="${slot}"] .pick`)].map((i) => i.value);
+  const note = document.querySelector(`[data-note="${slot}"]`).value.trim();
+  const id = ids.find((i) => keptIds.includes(i));
+  if (!id) return `${slot}: NO PICK${note ? ` | note: ${note}` : ''}`;
+  return BallotKit.cardVerdictLine(slot, ids, [id], [], '', note);
+};
+const sheet = () => {
+  const k = kept();
+  const general = document.getElementById('general').value.trim();
+  return [
+    `BALLOT: ${BALLOT_ID} (the Elementalist, health pass, FREE lines only)`,
+    `picked ${new Set(k.map((id) => id.slice(0, 4))).size} of ${SLOT_IDS.length}`,
+    ...SLOT_IDS.map((slot) => slotLine(slot, k)),
+    general ? `general: ${general}` : null,
+  ].filter(Boolean).join('\n');
+};
+
+BallotKit.mount({ ballotId: BALLOT_ID, sheet, onChange: refresh });
+
+/* Theme toggle: flips data-theme on <html>; no storage. */
+document.getElementById('themeBtn').addEventListener('click', () => {
+  const root = document.documentElement;
+  const dark = root.dataset.theme
+    ? root.dataset.theme === 'dark'
+    : matchMedia('(prefers-color-scheme: dark)').matches;
+  root.dataset.theme = dark ? 'light' : 'dark';
+});
+</script>
+</body>
+</html>

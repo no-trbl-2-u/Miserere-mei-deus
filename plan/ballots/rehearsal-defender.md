@@ -351,3 +351,21 @@ T chose the sims' suggested changes 1, 2, 3, 4, 6 and 7 for the trial set; THORN
   rarely worth paying.
 
 - **2026-10-31, action names (Phase CA3e, T's CA3 plot):** five cards renamed to verbs: Mirrorhide to Turn the Blow, Turtle Up to Draw In, Bramble Carapace to Don the Brambles, Lacquered Shell to Lacquer the Plate, Loose Spine to Loose the Barbs. Source: T, 2026-10-30, "rename the card itself so that the card is a verb"; names table in `plan/phases/phase_CA3_lane_card_art.md`. Names only.
+
+## Health pass (2026-12-22)
+
+Ballot [`health-defender.ballot.html`](health-defender.ballot.html), id `health-defender-2026-12-22` (spec 323.5, with this
+family's share of T's FREE session, 326.4). FREE lines only; PAID, name, cost, colour and art stay. Agents chose the
+cards (T, 2026-12-22); T votes. Balance is not measured. One pick a card: `a`, `b`, `c`, or `k` for today's line. An
+untouched card is `NO PICK` and keeps today's line. No "liked, not chosen" box.
+
+| Slot | Card | Today's FREE | Why it is on the ballot |
+|---|---|---|---|
+| M-02 | Mend the Shell | HEAL = your GUARD | Does nothing with no GUARD and full VITAE. |
+| E-04 | Hedge Strike | DEAL 2, GUARD 2, THORNS 1 | Three keywords, which no spec 326 mark can show. |
+
+Left off: Spite Growth and Rummage are flagged for the empty state but depend on play order.
+
+No mark under spec 326 (read through `freeFace`): M-02a, M-02c, M-02k, E-04k.
+
+When T's verdict arrives, paste it under this heading, not under `## Verdicts` (which holds the family's card picks).

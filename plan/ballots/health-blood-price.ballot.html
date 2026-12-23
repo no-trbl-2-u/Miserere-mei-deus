@@ -1,0 +1,192 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Blood Price health: six FREE lines</title>
+<!-- Health pass (spec 323.4) with the FREE session (326.4). Runs on the shared kit beside this file. -->
+<style>
+  :root { --bg:#efe9dc; --ink:#1b1714; --muted:#6b6259; --card:#fbf7ee; --edge:#2a2420; --accent:#8e1b1b;
+          --free:#3d5a40; --paid:#7a5a12; --btn:#1b1714; --btn-ink:#fbf7ee; --pill:#241f1b; --ivory:#f1e9d8; }
+  @media (prefers-color-scheme: dark) {
+    :root { --bg:#141110; --ink:#ece4d6; --muted:#a39887; --card:#1f1a17; --edge:#6d6258; --accent:#e0504a;
+            --free:#8fbf8f; --paid:#e0b54a; --btn:#ece4d6; --btn-ink:#141110; --pill:#000; }
+  }
+  * { box-sizing: border-box; }
+  body { margin:0; padding:12px; background:var(--bg); color:var(--ink); font:16px/1.4 Georgia,"Times New Roman",serif; overflow-wrap:break-word; }
+  header, main, footer { max-width:620px; margin:0 auto; }
+  h1 { font-size:1.3rem; margin:0 0 4px; }
+  .sub, .legend { color:var(--muted); font-size:.9rem; margin:4px 0; }
+  .banner { margin:8px 0; padding:6px 10px; border:2px dashed var(--accent); border-radius:6px; font-size:.9rem; }
+  .slot { margin:26px 0 0; padding-top:10px; border-top:3px solid var(--edge); }
+  .slot h2 { font-size:1.15rem; margin:0; }
+  .slot h2 small { color:var(--muted); font-weight:normal; font-size:.8rem; }
+  .today { margin:6px 0; font-size:.92rem; }
+  .tag { display:inline-block; min-width:42px; font-size:.68rem; font-weight:bold; letter-spacing:.08em; padding:1px 5px; border-radius:3px; margin-right:6px; color:var(--card); vertical-align:1px; }
+  .tag.free { background:var(--free); } .tag.paid { background:var(--paid); }
+  .why-on { color:var(--muted); font-style:italic; margin:4px 0 10px; font-size:.92rem; }
+  .cardwrap { margin:0 0 12px; }
+  label.card { display:block; position:relative; cursor:pointer; background:var(--card); border:2px solid var(--edge); border-radius:10px; padding:10px 40px 10px 10px; }
+  label.card.on { box-shadow:0 0 0 4px var(--ink); }
+  .pick { position:absolute; top:10px; right:10px; width:24px; height:24px; }
+  .line { font-weight:bold; margin:8px 0 2px; }
+  .why { color:var(--muted); font-size:.85rem; }
+  .pl { font-size:.82rem; margin-top:6px; }
+  .pl i { font-style:normal; border:1px solid var(--paid); border-radius:9px; padding:0 6px; font-weight:bold; }
+  .note { width:100%; margin-top:6px; padding:8px; font:inherit; background:var(--card); color:var(--ink); border:1px solid var(--muted); border-radius:4px; }
+  /* Marks (spec 326) */
+  .mark { display:inline-flex; gap:4px; align-items:center; font:bold 15px/1 system-ui,sans-serif; vertical-align:middle; }
+  .mark svg { width:19px; height:19px; fill:none; stroke:currentColor; stroke-width:2; stroke-linecap:round; stroke-linejoin:round; }
+  .pill { display:inline-flex; gap:4px; align-items:center; height:30px; min-width:52px; justify-content:center; padding:0 9px; border-radius:8px; background:var(--pill); color:var(--ivory); border:1px solid var(--edge); }
+  .tile { display:inline-flex; height:30px; border-radius:8px; overflow:hidden; border:1px solid var(--edge); }
+  .half { display:inline-flex; gap:3px; align-items:center; justify-content:center; min-width:44px; padding:0 6px; }
+  .half.a { background:var(--pill); color:#f1e9d8; } .half.b { background:#f1e9d8; color:#241f1b; }
+  .hex { display:inline-flex; align-items:center; justify-content:center; min-width:42px; height:32px; padding:0 10px; background:#f1e9d8; color:#241f1b;
+         clip-path:polygon(22% 0,78% 0,100% 50%,78% 100%,22% 100%,0 50%); filter:none; }
+  .hexwrap { display:inline-flex; filter:drop-shadow(0 0 1px #241f1b); }
+  .dia { font-size:15px; }
+  .marklabel { font-size:.75rem; color:var(--muted); margin-left:8px; }
+  footer { margin-top:28px; padding-top:12px; border-top:3px solid var(--edge); }
+  textarea { width:100%; font:13px/1.4 ui-monospace,Menlo,Consolas,monospace; background:var(--card); color:var(--ink); border:1px solid var(--muted); border-radius:4px; padding:8px; }
+  #general { min-height:60px; } #out { min-height:180px; margin-top:10px; }
+  button { font:inherit; padding:10px 16px; border-radius:6px; border:0; background:var(--btn); color:var(--btn-ink); cursor:pointer; margin:8px 8px 0 0; }
+  .count { color:var(--muted); }
+</style>
+<script src="ballot-kit.js"></script>
+</head>
+<body>
+<header>
+  <h1>Blood Price: six FREE lines</h1>
+  <p class="sub">Tick one per card. FREE line only; PAID line, name, cost, colour and art stay.</p>
+  <p class="banner" role="note">Balance is <b>not measured</b>. Nothing changes in the game until you plot the verdict.</p>
+  <p class="legend">This votes the FREE line of the card you have now.</p>
+  <p class="legend">Marks: dark pill = one keyword. Split tile = two. Hexagon = the PAID line with other amounts. ◆ = CONVICTION. &quot;No mark&quot; = the new FREE-line marks cannot show this line at a glance. Numbers are base values.</p>
+</header>
+<main id="slots"></main>
+<footer>
+  <label for="general"><b>General notes</b></label>
+  <textarea id="general" placeholder="Optional"></textarea>
+  <button id="gen" type="button">Generate</button>
+  <button id="copy" type="button">Copy</button>
+  <span class="count" id="count"></span>
+  <textarea id="out" readonly placeholder="Save and submit, Mark complete, or Generate."></textarea>
+</footer>
+<script>
+const BALLOT_ID = 'health-blood-price-2026-12-22';
+const LIKED_BOX = false; // health passes: one pick a card, no second box
+const GLYPHS = {"DEAL": "<path d=\"M14.5 3H21v6.5L10 20.5 3.5 14z\"/> <path d=\"M6 17l-3 4M8 13l3 3\"/>", "GUARD": "<path d=\"M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z\"/>", "HEAL": "<path d=\"M9 4h6v5h5v6h-5v5H9v-5H4V9h5z\"/>", "SACRIFICE": "<path d=\"M12 3c3 4.5 6 7.6 6 11a6 6 0 0 1-12 0c0-3.4 3-6.5 6-11z\"/>", "VULNERABLE": "<path d=\"M12 3l7 3v5c0 5-3.5 8-7 10-3.5-2-7-5-7-10V6z\"/> <path d=\"M12 6l-2 5 3 2-2 5\"/>", "TETHER": "<path d=\"M10 14a4 4 0 0 0 5.7 0l3-3a4 4 0 0 0-5.7-5.7l-1 1\"/> <path d=\"M14 10a4 4 0 0 0-5.7 0l-3 3a4 4 0 0 0 5.7 5.7l1-1\"/>", "LEECH": "<path d=\"M5 4h14l-3 7-2-3-2 8-2-8-2 3z\"/>", "DRAW": "<rect x=\"7\" y=\"2.5\" width=\"10\" height=\"12\" rx=\"1.5\" /> <path d=\"M12 17.5V22M9.5 19.5L12 22l2.5-2.5\"/>", "RETRIEVE": "<path d=\"M5 9h9a5 5 0 0 1 0 10H8\"/> <path d=\"M8 5L4.5 9 8 13\"/>", "THORNS": "<path d=\"M3 20h18\"/> <path d=\"M4 20L7 9l3 11M9 20L13 4l4 16M16 20l2.5-9 2.5 9\"/>"};;
+const SLOTS = [
+  {"slot": "P-09", "name": "Uneven Trade", "type": "Spell", "free": "SACRIFICE 4, the foe loses 6 VITAE", "paid": "SACRIFICE 8, the foe loses 17 VITAE, VULNERABLE 35% for 1 turn. EXILE", "why": "The face shows the blood you pay and nothing you get for it."},
+  {"slot": "E-02", "name": "Pinpricks", "type": "Skill", "free": "SACRIFICE 1, twice", "paid": "TETHER 2, SACRIFICE 1, SACRIFICE 1, SACRIFICE 1", "why": "Alone it only costs VITAE; it needs something in play to pay you."},
+  {"slot": "E-07", "name": "Raised Stakes", "type": "Spell", "free": "2× your next SACRIFICE this turn", "paid": "2× your next SACRIFICE this turn, CONVICTION 3. EXILE", "why": "It does nothing unless another card SACRIFICES after it."},
+  {"slot": "M-07", "name": "Feeding Mark", "type": "Spell", "free": "VULNERABLE 10% for 1 turn", "paid": "VULNERABLE 35% for 2 turns, HEAL 4 each time the foe loses VITAE for 2 turns. EXILE", "why": "It is the grey card's FREE line word for word, with nothing of Blood Price in it."},
+  {"slot": "M-02", "name": "Reclaim", "type": "Attack", "free": "DEAL 2", "paid": "DEAL 6, HEAL = the damage dealt", "why": "It is no better than a Blow's FREE line and takes nothing back."},
+  {"slot": "M-05", "name": "Grim Resolve", "type": "Skill", "free": "GUARD 2", "paid": "CONVICTION 2 or 4 at half your VITAE", "why": "It is a Ward's FREE line, and it shares nothing with its PAID line."},
+];
+const CARDS = [
+  {"id": "P-09a", "free": "The foe loses 4 VITAE", "why": "Take without bleeding.", "mark": ["none"]},
+  {"id": "P-09b", "free": "SACRIFICE 4, LEECH 3", "why": "Bleed now, drink it back slowly.", "mark": ["tile", "SACRIFICE", "4", "LEECH", "3"]},
+  {"id": "P-09c", "free": "SACRIFICE 4, DRAW 2", "why": "Trade blood for cards.", "mark": ["tile", "SACRIFICE", "4", "DRAW", "2"]},
+  {"id": "P-09k", "free": "SACRIFICE 4, the foe loses 6 VITAE", "why": "Today's pill stays.", "mark": ["glyph", "SACRIFICE", "−4"], "keep": true},
+  {"id": "E-02a", "free": "TETHER 1, SACRIFICE 1, SACRIFICE 1, SACRIFICE 1", "why": "The PAID line, tied for one turn.", "mark": ["none"]},
+  {"id": "E-02b", "free": "SACRIFICE 1, DEAL 4", "why": "A prick that also cuts.", "mark": ["tile", "SACRIFICE", "1", "DEAL", "4"]},
+  {"id": "E-02c", "free": "SACRIFICE 1, DRAW 1", "why": "A cheap trigger that keeps cards coming.", "mark": ["tile", "SACRIFICE", "1", "DRAW", "1"]},
+  {"id": "E-02k", "free": "SACRIFICE 1, twice", "why": "Today's pill stays.", "mark": ["glyph", "SACRIFICE", "−1"], "keep": true},
+  {"id": "E-07a", "free": "2× your next SACRIFICE this turn, CONVICTION 1", "why": "The PAID line, with less will.", "mark": ["hex", "1"], "paid": "2× your next SACRIFICE this turn, CONVICTION [3]. EXILE"},
+  {"id": "E-07b", "free": "SACRIFICE 2, +6 to your next DEAL this turn", "why": "Stake blood on the next hit.", "mark": ["none"]},
+  {"id": "E-07c", "free": "TETHER 2, 2× your next SACRIFICE this turn", "why": "The doubled blood hurts the foe.", "mark": ["none"]},
+  {"id": "E-07k", "free": "2× your next SACRIFICE this turn", "why": "Today's pill stays.", "mark": ["glyph", "SACRIFICE", "×2"], "keep": true},
+  {"id": "M-07a", "free": "VULNERABLE 15% for 1 turn, HEAL 2 each time the foe loses VITAE for 1 turn", "why": "The PAID line: the mark that feeds you.", "mark": ["hex", "15%", "2"], "paid": "VULNERABLE [35%] for 2 turns, HEAL [4] each time the foe loses VITAE for 2 turns. EXILE"},
+  {"id": "M-07b", "free": "VULNERABLE 10% for 1 turn, DEAL 3", "why": "Mark and bite.", "mark": ["tile", "VULNERABLE", "10%", "DEAL", "3"]},
+  {"id": "M-07c", "free": "LEECH 2", "why": "A feeding mark that stays.", "mark": ["glyph", "LEECH", "2"]},
+  {"id": "M-07k", "free": "VULNERABLE 10% for 1 turn", "why": "Today's pill stays.", "mark": ["glyph", "VULNERABLE", "+10%"], "keep": true},
+  {"id": "M-02a", "free": "DEAL 2, HEAL = the damage dealt", "why": "The PAID line, smaller: take it back.", "mark": ["hex", "2"], "paid": "DEAL [6], HEAL = the damage dealt"},
+  {"id": "M-02b", "free": "DEAL 3, RETRIEVE 1", "why": "Reclaim a spent card.", "mark": ["tile", "DEAL", "3", "RETRIEVE", "1"]},
+  {"id": "M-02c", "free": "DEAL 3, LEECH 1", "why": "Claim it back over three turns.", "mark": ["tile", "DEAL", "3", "LEECH", "1"]},
+  {"id": "M-02k", "free": "DEAL 2", "why": "Today's pill stays.", "mark": ["glyph", "DEAL", "2"], "keep": true},
+  {"id": "M-05a", "free": "GUARD 3, CONVICTION 1", "why": "Hold, and steel yourself.", "mark": ["tile", "GUARD", "3", "CONVICTION", "1"]},
+  {"id": "M-05b", "free": "GUARD = the VITAE you lost this turn", "why": "The more you bled, the harder you stand. Nothing on a turn with no blood lost.", "mark": ["none"]},
+  {"id": "M-05c", "free": "GUARD 2, THORNS 2", "why": "Stand there and let it hurt them.", "mark": ["tile", "GUARD", "2", "THORNS", "2"]},
+  {"id": "M-05k", "free": "GUARD 2", "why": "Today's pill stays.", "mark": ["glyph", "GUARD", "2"], "keep": true},
+];
+
+const esc = (s) => s.replace(/[&<>"]/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c]));
+const icon = (k) => k === 'CONVICTION' ? '<span class="dia">◆</span>'
+  : `<svg viewBox="0 0 24 24" role="img" aria-label="${k}">${GLYPHS[k]}</svg>`;
+const hexOf = (inner) => `<span class="hexwrap"><span class="hex">${inner}</span></span>`;
+
+/** The mark a FREE line would wear (spec 326). */
+const mark = (c) => {
+  const [kind, ...a] = c.mark;
+  if (kind === 'none') return '<span class="marklabel">no mark</span>';
+  if (kind === 'tile') return `<span class="mark" data-kind="tile"><span class="tile"><span class="half a">${icon(a[0])}${a[1]}</span><span class="half b">${icon(a[2])}${a[3]}</span></span></span><span class="marklabel">tile</span>`;
+  if (kind === 'hex') return `<span class="mark" data-kind="hex">${a.map(hexOf).join('')}</span><span class="marklabel">${a.length > 1 ? 'two hexes' : 'hex'}</span>`;
+  return `<span class="mark" data-kind="glyph"><span class="pill">${icon(a[0])}${a[1]}</span></span><span class="marklabel">${c.keep ? "today's pill" : 'glyph'}</span>`;
+};
+/** A PAID line with pills behind the amounts a hex points at. */
+const pilled = (s) => esc(s).replace(/\[([^\]]+)\]/g, '<i>$1</i>');
+
+const cardHtml = (c) => `
+  <div class="cardwrap">
+  <label class="card" data-id="${c.id}">
+    <input class="pick" type="checkbox" value="${c.id}" aria-label="Keep ${c.id}">
+    <div>${mark(c)}</div>
+    <div class="line">${c.keep ? "Keep today's line: " : ''}${esc(c.free)}</div>
+    <div class="why">${esc(c.why)}</div>
+    ${c.paid ? `<div class="pl"><span class="tag paid">PAID</span>${pilled(c.paid)}</div>` : ''}
+  </label>
+  </div>`;
+
+const slotHtml = (s) => `
+  <section class="slot" data-slot="${s.slot}">
+    <h2>${s.name} <small>${s.type} · ${s.slot}</small></h2>
+    <div class="today"><span class="tag free">FREE</span>${esc(s.free)}</div>
+    <div class="today"><span class="tag paid">PAID</span>${esc(s.paid)}</div>
+    <p class="why-on">${esc(s.why)}</p>
+    ${CARDS.filter((c) => c.id.startsWith(s.slot)).map(cardHtml).join('')}
+    <input class="note" type="text" data-note="${s.slot}" placeholder="Change a number or word (optional)">
+  </section>`;
+
+document.getElementById('slots').innerHTML = SLOTS.map(slotHtml).join('');
+
+const SLOT_IDS = SLOTS.map((s) => s.slot);
+/* ---- The same on all four health ballots: one pick a card, the same sheet. ---- */
+const kept = () => [...document.querySelectorAll('.pick:checked')].map((i) => i.value);
+const refresh = () => {
+  document.querySelectorAll('.pick').forEach((p) => p.closest('label').classList.toggle('on', p.checked));
+  const picked = new Set(kept().map((id) => id.slice(0, 4))).size;
+  document.getElementById('count').textContent = `${picked} of ${SLOT_IDS.length} picked`;
+};
+/* One pick per card: the last tick wins. */
+document.getElementById('slots').addEventListener('change', (e) => {
+  const box = e.target;
+  if (box.checked && box.classList.contains('pick')) {
+    box.closest('.slot').querySelectorAll('.pick').forEach((p) => { if (p !== box) p.checked = false; });
+  }
+  refresh();
+});
+refresh();
+
+/* An untouched card is NO PICK: today's line stays, and nothing is cut. */
+const slotLine = (slot, keptIds) => {
+  const ids = [...document.querySelectorAll(`[data-slot="${slot}"] .pick`)].map((i) => i.value);
+  const note = document.querySelector(`[data-note="${slot}"]`).value.trim();
+  const id = ids.find((i) => keptIds.includes(i));
+  if (!id) return `${slot}: NO PICK${note ? ` | note: ${note}` : ''}`;
+  return BallotKit.cardVerdictLine(slot, ids, [id], [], '', note);
+};
+const sheet = () => {
+  const k = kept();
+  const general = document.getElementById('general').value.trim();
+  return [
+    `BALLOT: ${BALLOT_ID} (Blood Price, health pass, FREE lines only)`,
+    `picked ${new Set(k.map((id) => id.slice(0, 4))).size} of ${SLOT_IDS.length}`,
+    ...SLOT_IDS.map((slot) => slotLine(slot, k)),
+    general ? `general: ${general}` : null,
+  ].filter(Boolean).join('\n');
+};
+
+BallotKit.mount({ ballotId: BALLOT_ID, sheet, onChange: refresh });
+</script>
+</body>
+</html>
