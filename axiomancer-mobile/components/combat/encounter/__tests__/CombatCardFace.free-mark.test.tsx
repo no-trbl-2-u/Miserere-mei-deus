@@ -101,6 +101,14 @@ describe('the mark over every lane card', () => {
         expect(screen.queryByTestId('combat-free-mark-legend')).toBeNull();
     });
 
+    it('prints a hexagon legend for a drawn hexagon, and none for the undrawn "both amounts" card', () => {
+        render(<FreeMarkLegend face={vmOf(idOf('Cornered')).face.freeFace} />);
+        expect(screen.getByTestId('combat-free-mark-legend')).toHaveTextContent(/^HEXAGON n\|m: /);
+        screen.unmount();
+        render(<FreeMarkLegend face={vmOf(idOf('Transfusion')).face.freeFace} />);
+        expect(screen.queryByTestId('combat-free-mark-legend')).toBeNull();
+    });
+
     it('colours a changed amount on the mark', () => {
         const id = LANE_IDS.find((i) => {
             const face = freeFace(getCardById(i)!);

@@ -178,7 +178,7 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - fixed 2026-12-23: `--write` commits the full search as `chapter2-4-enemies.search.json`; the suite applies the pick rule to all 72 cells and re-measures only the picked one. The file took 60.8s before and 15.1s after on the same machine.
 
-### [ ] [finding] `FreeFaceMark.tsx:160`: `freeMarkEntry` returns the TWO HEXAGONS legend for a hex with form `both`, which `drawnFreeFace`… (PR #2160 review, 2026-12-23)
+### [x] [finding] `FreeFaceMark.tsx:160`: `freeMarkEntry` returns the TWO HEXAGONS legend for a hex with form `both`, which `drawnFreeFace`… (PR #2160 review, 2026-12-23) — RESOLVED 2026-12-23 (branch loop/iterate-free-legend-both: freeMarkEntry narrows through drawnFreeFace; pinned in CombatCardFace.free-mark.test.tsx)
 - category: finding
 - impact: 5
 - ease: 5
