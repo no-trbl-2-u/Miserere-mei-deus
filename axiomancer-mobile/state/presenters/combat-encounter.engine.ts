@@ -58,7 +58,7 @@ import {
 // barrel.
 import { paidClauses, type CardClause } from '@mechanics/Combat/combat.card-text';
 import { momentumV2A11y } from '@/state/combat/momentum';
-import { equipmentEffectLine, equipmentFiredText, specialFaceText } from '@/state/presenters/equipment-effect-line';
+import { equipmentEffectLine, equipmentFiredText, ironFiredText, specialFaceText } from '@/state/presenters/equipment-effect-line';
 
 /** The barrel doesn't re-export the union, so derive it from Card. */
 type CardSpecialMechanic = NonNullable<Card['specialMechanics']>[number];
@@ -829,6 +829,9 @@ export function selectCombatLogLines(events: readonly CombatEvent[]): CombatLogL
             // on the board and a float would repeat it.
             case 'equipment-fired':
                 out.push({ kind: e.kind, side: 'player', color: HUE.goldAccent, text: equipmentFiredText(e), float: null });
+                break;
+            case 'iron-fired':
+                out.push({ kind: e.kind, side: 'player', color: HUE.goldAccent, text: ironFiredText(e), float: null });
                 break;
             case 'weather-changed':
                 out.push(weatherLine(e));

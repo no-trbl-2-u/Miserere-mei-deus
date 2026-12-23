@@ -9,7 +9,7 @@ import {
 } from '@mechanics';
 
 import {
-    dieChangeText, equipmentEffectLine, equipmentEffectParts, equipmentFiredText, specialFaceText,
+    dieChangeText, equipmentEffectLine, equipmentEffectParts, equipmentFiredText, ironFiredText, specialFaceText,
     specialPayloadText,
 } from '../equipment-effect-line';
 
@@ -114,5 +114,27 @@ describe('the tray and the log', () => {
             .toBe('Bracing Coat: GUARD 2.');
         expect(equipmentFiredText({ itemName: 'Siphoning Blade', payoff: 'heal', amount: 0 }))
             .toBe('Siphoning Blade: nothing to give.');
+    });
+});
+
+describe('the rule pieces', () => {
+    it('says the rule, then the special', () => {
+        expect(equipmentEffectParts({ rule: 'bank-two', special: { kind: 'conviction', amount: 2 } }))
+            .toEqual(['Bank 2 dice. Banked dice gain no pips', 'Special: +2 Conviction']);
+        expect(equipmentEffectLine({ rule: 'big-hand' })).toBe('Hand 6. Turn end: 1 VITAE per card held, never last');
+    });
+
+    it('logs what each rule did', () => {
+        const say = (rule: Parameters<typeof ironFiredText>[0]['rule'], amount: number) =>
+            ironFiredText({ itemName: 'Iron', rule, amount });
+        expect(say('scrap-recall', 1)).toBe('Iron: the top discard comes back.');
+        expect(say('bank-two', 1)).toBe('Iron: banks 1 die.');
+        expect(say('bank-two', 2)).toBe('Iron: banks 2 dice.');
+        expect(say('any-order-surge', 1)).toBe('Iron: -1 Conviction.');
+        expect(say('any-order-surge', 0)).toBe('Iron: any order.');
+        expect(say('second-die', 25)).toBe('Iron: +25 DEAL.');
+        expect(say('big-hand', 3)).toBe('Iron: -3 VITAE.');
+        expect(say('free-twice', 1)).toBe('Iron: FREE lands twice.');
+        expect(say('free-twice', 0)).toBe('Iron: the gold die is dead.');
     });
 });

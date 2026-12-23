@@ -37,6 +37,29 @@ equipment step pays the lane of the relic the step before paid.
 | Defender | Bulwark Mace: DEALs +2 while your GUARD holds; special gives GUARD 6 | Scavenger's Coat: draw 1 each time you pay by discarding; +1 hit on the purple die |
 | Merciful | Humbling Rod: DEALs +2 while the foe is above half VITAE; special lays VULNERABLE for a turn | Mending Vestments: each HEAL gives GUARD 2; one hit on the blue die becomes a special |
 
+### The rule pieces
+
+Six more weapons and armor each change a rule of the turn
+(`effect.rule`, an `EquipmentRule`) in place of a fight effect. The names and
+item text are DRAFT. None is in `EQUIPMENT_LANE`: they never drop, the random
+counter never stocks them and they count toward no set. No source offers them
+yet. The weapons carry the grey special; the armors change no die.
+
+| Id | Slot | `rule` |
+|---|---|---|
+| `weapon-boat-breakers-hook` | weapon | `scrap-recall` |
+| `weapon-colliers-rake` | weapon | `bank-two` |
+| `weapon-climbers-irons` | weapon | `any-order-surge` |
+| `weapon-cradle-hammer` | weapon | `second-die` |
+| `armor-wreck-salvors-harness` | armor | `big-hand` |
+| `armor-dark-rule-habit` | armor | `free-twice` |
+
+The worn rules are read once at fight setup into `CombatEncounterState.iron`,
+absent with none worn. The engine calls them at fixed seams in
+`src/Combat/iron/` (`turn-rules.ts`, `hand-rules.ts`, `play-rules.ts`), and a
+rule that acts pushes an `iron-fired` event. A seam whose rule is not written
+yet keeps the plain rule of the turn.
+
 The fight effect is `Equipment.effect` (a trigger and a payoff, or a condition
 and a DEAL bonus), run by `Combat/combat.equipment-effects.ts`; the dice half
 is `effect.die` (armor) and `effect.special` (weapon). The numbers are tuned
