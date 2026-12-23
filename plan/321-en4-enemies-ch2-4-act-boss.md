@@ -263,7 +263,7 @@ Measure: 3 open · 12 closed · next A16
   - The art department makes candidates; T picks; the pick ships with its provenance (D?art-licensed). Held for T.
 
 **Gate note:** tests run capped (vitest `--maxWorkers=2`, jest `--maxWorkers=1`), never a bare `npm run verify`. Every build chunk runs the mechanics and mobile gates and root `npm test`.
-- [ ] **321.13** Search the Creditor's DEBT numbers and ship the best · M · closes A14, A15 · needs 323.10 · alias: EN4m
+- [ ] **321.13** Search the Creditor's DEBT numbers and ship the best · M · closes A14, A15 · needs — · alias: EN4m
   - Owns `CLI/chapter2-4-enemies.cli.ts`, its search record and test, the Creditor in `Enemy/enemy.library.ts`, `Enemy/e2e/creditor.engine.test.ts` and the report. Group 3 only: `Cards/library/enemy-curses.cards.ts` and the Tallyman's tests.
   - Closes the CRITIQUE row "no searched Creditor setting gives the boss check on both seeds" if the pick holds; otherwise updates its numbers.
   - Runs the mobile gate (`src/Enemy/**`). The PR carries `review:rules-change`, so T merges it.
