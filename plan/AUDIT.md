@@ -99,6 +99,13 @@
 
 ## Pending
 
+### [ ] [tests] `chapter2-4-enemies.engine.test.ts:84`: The test is marked could-not-fail: the three changed Creditor cases pass on the base. (PR #2195 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2195 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2195#issuecomment-8010885331). `axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts:84`: [tests] The test is marked could-not-fail: the three changed Creditor cases pass on the base. The pick-equals-search assertion is now `worstShortfall(held) < 0.05` plus a trivially true `nearestBandSetting <= held`. Nothing here fails if the new FREE lines push the held setting up to 5 points out of its band.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [finding] `keywords.ts:233`: The TWO HEXAGONS entry defines an amount as a number, "all", or "the 1x a bare 'your THORNS'… (PR #2164 review, 2026-12-23) — closed 2026-12-23: the entry now names ½ for "half" and 1× for "=" or a bare stat
 - category: finding
 - impact: 5
