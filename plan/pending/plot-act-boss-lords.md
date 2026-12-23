@@ -27,7 +27,7 @@ T's answers at the end of the pilot run that built 321.10: the Creditor gets a *
 | L30, VITAE x1.3, digits x2.75 (600 runs, two seeds) | 25% | 58% | 69% to 72% | 0% |
 | the same at the app's doubled VITAE (300 runs) | 5% | 21% | 67% | 0% |
 
-The probe sits on the 25% edge, so the build searches near it and takes a setting that holds with margin on more than one seed.
+The band is read at the app's VITAE (T, 2026-12-23; the last row), where the probe is far below it, so the build searches below that setting and takes one that holds with margin on more than one seed. The measured-VITAE numbers stay in the report as a second column.
 
 **The lords at the arrival level** (same probe, 200 runs, measured VITAE):
 
@@ -38,19 +38,19 @@ The probe sits on the 25% edge, so the build searches near it and takes a settin
 
 Only their levels move; their numbers stay.
 
-- **[T to confirm #1]** The band is read at measured VITAE, as call 10 and 127's A11 read it. The app doubles every foe's VITAE, so on the phone he is harder than the band says. Default: keep measured VITAE. Alternative: read the band at the app's VITAE.
+- **Confirmed by T (2026-12-23):** the band is read at the app's VITAE (live VITAE: the foe's measured VITAE times `LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER`, 2 today), what the phone stages, not at the measured VITAE call 10 and 127's A11 read. The probe's L30 setting gives 5% / 21% there, so the search starts weaker than it (less VITAE or smaller digits) and works up.
 - **[T to confirm #2]** The grey starting deck wins 0% against the Creditor. Default: accept it; he is the act's deck check. Alternative: give the grey deck a floor T names.
 
 No card, deck, keyword, relic or engine constant changes, and no normal or elite foe moves (D37, D88).
 ~~~
 ~~~ acceptance
 - **A?lords-arrive** The Collier, the Beaconward and the Creditor each sit at the level a full clear brings to their door, and a test fails when a lord's level and the `walkAct1` arrival level differ.
-- **A?creditor-band** At that level the Creditor gives the band at the even spread and measured VITAE: Blood Price half-upgraded wins above 50% and plain at or below 25%, on at least two seeds of 600 runs. `docs/reports/chapter2-4-enemies.md` and the measured report's Act Boss row show it, and the CRITIQUE row "no Creditor level gives the boss check" is closed.
+- **A?creditor-band** At that level the Creditor gives the band at the even spread and the app's VITAE (live VITAE, `LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER` times measured): Blood Price half-upgraded wins above 50% and plain at or below 25%, on at least two seeds of 600 runs. `docs/reports/chapter2-4-enemies.md` and the measured report's Act Boss row show it, and the CRITIQUE row "no Creditor level gives the boss check" is closed.
 ~~~
 ~~~ chunks
 - [ ] **321.?boss-lords** The Creditor at the player's level, the lords at theirs · M · closes A?lords-arrive, A?creditor-band · needs — · alias: EN4k
   - Lords first, in map order, re-walking after each; then the Creditor's VITAE and digits. Foe data and its tests only.
-  - The sweep in `CLI/chapter2-4-enemies.cli.ts` becomes a search over his VITAE and digits at the fixed level; the report keeps both VITAE columns and drops the "nearest level" wording.
+  - The sweep in `CLI/chapter2-4-enemies.cli.ts` becomes a search over his VITAE and digits at the fixed level; the report keeps both VITAE columns, reads the band at live VITAE (its band line and `BOSS_BAND` check say so) and drops the "nearest level" wording.
   - Pin levels as literals in the tests that read them from the source table (`charcoal-wood-foes`, `collier`), and tie the boss's shipped numbers to the search: this closes #2141's three AUDIT rows.
   - If no setting gives the band, ship the lords, record the nearest and keep the CRITIQUE row open. Never tune cards.
 ~~~
