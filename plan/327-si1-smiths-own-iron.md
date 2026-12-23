@@ -167,7 +167,6 @@ A new report, `docs/reports/measured/smiths-iron.md`, written by its own command
 ## Acceptance
 
 - **A12** The Anvil screen at the four nodes offers the iron, picks the weapon, confirms and shows the result; a component test walks it and a screenshot is in the PR.
-- **A13** The board reads the four passive rules: the Surge chip's next colours under the Irons, the dead gold die under the Habit, hands of 4 to 6 without clipping, and a log line for every `iron-fired`.
 - **A14** The player can add the second die on the board, sees both dice staged and the capped second number before APPLY, and can take it back.
 - **A16** `smiths-iron.md` is written with the loadouts, decks and limits above, each piece marked inside or over, with how often its rule fired.
 
@@ -177,15 +176,12 @@ A new report, `docs/reports/measured/smiths-iron.md`, written by its own command
 
 ## Chunks
 
-Measure: 4 open · 12 closed · next A17
+Measure: 3 open · 13 closed · next A17
 
 - [ ] **327.6** The Anvil's trade on screen · M · closes A12 · needs — · alias: SI1f
   - Owns: mobile `state/blacksmith/store-actions.ts`, `state/presenters/blacksmith.engine.ts`, `state/presenters/blacksmith.copy.ts`, `state/presenters/village.copy.ts`, `app/blacksmith/`.
   - It adds keeper lines in `.copy.ts` files, so its PR waits for T's merge as game writing.
-- [ ] **327.7** The board reads the passive rules · M · closes A13 · needs — · alias: SI1g
-  - Owns: mobile `state/presenters/combat-encounter.engine.ts`, `state/combat/momentum.ts`, `components/combat/encounter/CombatBoard.tsx`, `CombatEncounterPanel.tsx`.
-  - If PR #2164 (326.3) is still open, keep off the files it changes (`FreeFaceMark.tsx`, `state/combat/keywords.ts`).
-- [ ] **327.8** The second die on the board · M · closes A14 · needs 327.7 · alias: SI1h
+- [ ] **327.8** The second die on the board · M · closes A14 · needs — · alias: SI1h
   - Owns: the same mobile files as 327.7, after it.
 - [ ] **327.10** Measure the six · S · closes A16 · needs — · alias: SI1j
   - Owns: new `Combat/combat.iron-report.ts`, `CLI/iron-report.cli.ts`, one `package.json` script, `docs/reports/measured/smiths-iron.md`. Not `combat.measured-truth.ts`.
