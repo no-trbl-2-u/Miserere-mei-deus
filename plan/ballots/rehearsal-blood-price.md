@@ -570,4 +570,4 @@ M-05: KEEP M-05a | cut: M-05b, M-05c, M-05k
 ```
 
 T marked the paste complete, so the notes on P-09 and E-02 are the verdict on those two cards. The P-09 note also
-changes the PAID line. Not yet plotted.
+changes the PAID line. Plotted as LS1j (spec 323).

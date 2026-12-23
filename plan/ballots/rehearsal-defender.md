@@ -368,4 +368,15 @@ Left off: Spite Growth and Rummage are flagged for the empty state but depend on
 
 No mark under spec 326 (read through `freeFace`): M-02a, M-02c, M-02k, E-04k.
 
-When T's verdict arrives, paste it under this heading, not under `## Verdicts` (which holds the family's card picks).
+### Verdict, 2026-12-23 (pasted by T, marked complete)
+
+The pasted text is the verdict in force; it needs no `final` row in D1.
+
+```
+BALLOT: health-defender-2026-12-22 (the Defender, health pass, FREE lines only)
+picked 1 of 2
+M-02: KEEP M-02b | cut: M-02a, M-02c, M-02k
+E-04: NO PICK | note: Guard 2, thorns 2
+```
+
+T marked the paste complete, so the note on E-04 is the verdict on that card. Plotted as LS1k (spec 323).
