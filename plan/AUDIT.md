@@ -33,7 +33,7 @@
 - ease: 6
 - next: `axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts:50` only checks the win rate falls as level rises. Add a case asserting `nearestBandLevel(bossSweep(...))` equals the Creditor's pinned level.
 
-### [ ] [MED] The deck-boss fixture's BLIZZARD-cut case could not fail on the Creditor change (review of #2137, 321.8)
+### [x] [MED] The deck-boss fixture's BLIZZARD-cut case could not fail on the Creditor change (review of #2137, 321.8)
 - category: review-finding
 - impact: 3
 - ease: 7
