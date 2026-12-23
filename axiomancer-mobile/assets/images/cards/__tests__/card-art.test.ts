@@ -1,6 +1,7 @@
 import * as fs from 'fs';
 import * as path from 'path';
-import { STARTING_CARD_IDS, getCardLane } from '@mechanics';
+import { CARD_LANES, STARTING_CARD_IDS, getCardLane, nextUpgradeId } from '@mechanics';
+import { artMirrored } from '@/components/combat/encounter/card-art-facing';
 import { FALLBACK_CARD_ART, cardArtFor } from '../index';
 
 describe('card art registry', () => {
@@ -54,5 +55,22 @@ describe('card art registry', () => {
 
     it('falls back for an unmapped id', () => {
         expect(cardArtFor('no-such-card')).toBe(FALLBACK_CARD_ART);
+        expect(cardArtFor('no-such-card+')).toBe(FALLBACK_CARD_ART);
+    });
+
+    it('keeps the base painting, the same way round, at every upgrade a card can take', () => {
+        const bases = new Set([...STARTING_CARD_IDS, ...CARD_LANES.flatMap((lane) => lane.cardIds)]);
+        const deepest = new Map<string, number>();
+        for (const base of bases) {
+            let level = 0;
+            for (let id = nextUpgradeId(base); id !== undefined; id = nextUpgradeId(id)) {
+                level += 1;
+                expect({ id, art: cardArtFor(id), mirrored: artMirrored(id) })
+                    .toEqual({ id, art: cardArtFor(base), mirrored: artMirrored(base) });
+            }
+            deepest.set(base, level);
+        }
+        // The sweep reached one, two and three upgrades.
+        expect(new Set(deepest.values())).toEqual(new Set([1, 2, 3]));
     });
 });

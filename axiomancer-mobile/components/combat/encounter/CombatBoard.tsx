@@ -87,6 +87,7 @@ import { juiceHaptics, useJuicePulse, useJuiceShake } from '@/lib/juice';
 // Per-card art registry (temp art pass) — keyed by cardId, falls back to the
 // circe placeholder for unmapped ids. Stance tint + glyph still ride on top.
 import { cardArtFor } from '@/assets/images/cards';
+import { artMirrored } from './card-art-facing';
 
 // ── Layout-animation builders (hoisted, identity-stable) ─────────────────────
 // Reanimated compares an Animated component's `layout` / `exiting` prop by
@@ -1871,14 +1872,6 @@ export const CombatBoard = React.memo(function CombatBoard({
 });
 
 // ── A small fanned hand card ─────────────────────────────────────────────────
-
-// Deterministic per-card art variation (the temp art pool is smaller than the
-// card pool, so paintings are shared): mirror for ~half the cards, keyed off id.
-function artMirrored(cardId: string): boolean {
-    let h = 0;
-    for (let i = 0; i < cardId.length; i++) h = (h * 31 + cardId.charCodeAt(i)) | 0;
-    return (h & 1) === 1;
-}
 
 // Darken a #rrggbb by a factor (0..1) — the stance cube's shaded faces.
 function darkenHex(hex: string, f: number): string {

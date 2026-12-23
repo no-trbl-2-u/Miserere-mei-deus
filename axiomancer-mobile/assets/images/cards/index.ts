@@ -11,8 +11,11 @@
  * own painting (`df-*.webp`, T's sheets), the 29 Merciful cards theirs
  * (`mc-*.webp`), and the 30 Elementalist cards have theirs (`el-*.webp`).
  * Unmapped ids (sandbox and fixture cards) fall back
- * to the circe placeholder.
+ * to the circe placeholder. An upgraded card (`bp-e-08n++`) shows the painting
+ * of the card it came from.
  */
+
+import { baseCardId } from '@mechanics';
 
 const godEye = require('./god-eye-silver.webp');
 const iceSword = require('./ice-sword.webp');
@@ -172,5 +175,5 @@ const CARD_ART_BY_ID: Record<string, number> = {
 };
 
 export function cardArtFor(cardId: string): number {
-    return CARD_ART_BY_ID[cardId] ?? FALLBACK_CARD_ART;
+    return CARD_ART_BY_ID[baseCardId(cardId)] ?? FALLBACK_CARD_ART;
 }
