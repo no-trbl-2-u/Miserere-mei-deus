@@ -10,6 +10,7 @@
 
 import { describe, expect, it } from 'vitest';
 
+import { cardLibrary } from '../../Cards/cards.library';
 import { BARNACLE_ID } from '../../Cards/library/enemy-curses.cards';
 import { Player } from '../../Character/characters.mock';
 import { FloatEye } from '../../Enemy/enemy.library';
@@ -26,7 +27,8 @@ const HARNESS = 'armor-wreck-salvors-harness';
 const HAMMER = 'weapon-cradle-hammer';
 /** Eight cards with no program line: the fight holds no program ledger. */
 const PLAIN = Array<string>(8).fill('strike-body');
-const FULL_TALLY = 'bp-p-07b';
+/** A card whose lines read VITAE lost this combat, looked up by its name. */
+const FULL_TALLY = cardLibrary.find(c => c.name === 'Full Tally')!.id;
 
 const piece = (id: string): Equipment => cloneEquipmentPiece(getEquipmentPieceById(id)!);
 const harness = () => piece(HARNESS);
