@@ -636,3 +636,28 @@ M-10b was M-10a
 M-10c was M-10b
 M-10e was M-10c
 ```
+
+## Health pass (2026-12-22)
+
+Ballot [`health-elementalist.ballot.html`](health-elementalist.ballot.html), id `health-elementalist-2026-12-22` (spec 323.7, with this
+family's share of T's FREE session, 326.4). FREE lines only; PAID, name, cost, colour and art stay. Agents chose the
+cards (T, 2026-12-22); T votes. Balance is not measured. One pick a card: `a`, `b`, `c`, or `k` for today's line. An
+untouched card is `NO PICK` and keeps today's line. No "liked, not chosen" box.
+
+T, 2026-12-23: open this FREE-line ballot now; the Elementalist A/B ballot can wait. The voting stays with T.
+
+| Slot | Card | Why it is on the ballot |
+|---|---|---|
+| P-05 | Call Lightning Twice | FREE has an effect PAID does not (326.4). |
+| P-08 | Stir the Thundersnow | Nothing in the empty state; FREE and PAID differ. |
+| P-09 | Hurl Your Fire | FREE is grey DEAL 2 until you burn. |
+| M-01 | Douse the Flames | Blank whenever you are not burning. |
+| M-04 | Weave the Three | Three keywords, too many for one mark. |
+| M-09 | Spit Fire | Blank whenever you are not burning. |
+
+Draw the Lightning (E-06) is left off: its report flag is a probe artefact, and a Global has no FREE line of its own.
+
+No mark under spec 326 (read through `freeFace`): P-05a, P-05k, P-08a, P-08c, P-08k, P-09b, P-09k, M-01b, M-01k,
+M-04c, M-04k, M-09a, M-09c, M-09k.
+
+When T's verdict arrives, paste it under this heading, not under `## Verdicts` (which holds the family's card picks).
