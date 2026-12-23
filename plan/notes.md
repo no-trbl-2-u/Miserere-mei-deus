@@ -151,3 +151,7 @@ Defaults taken: the HazardCard `GOTHIC_CAP_EM` constant is kept (measured, not f
 
 - `docs/reports/measured/smiths-iron.md`: the Cradle Hammer is over its single-play limit (blood-price and defender at body); the other five are inside. T's to tune.
 - A side run with the witness never adding the second die kept both decks under the single-play limit and won no more door fights than with it: the over comes from the second landing, and the weaker win rates from the rest of the swap.
+
+- The board asks `secondDieOffer` through a `secondDie` prop the panel gives only while `vm.takesSecondDie`; `playCombatCard` gets the die as its 7th argument.
+- One second die is staged at a time across the board, since the use is once a turn.
+- END states no VITAE loss, so it does not name the Harness's turn-end levy; that readout is still only the dead-tray line.

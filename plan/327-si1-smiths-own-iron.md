@@ -167,7 +167,6 @@ A new report, `docs/reports/measured/smiths-iron.md`, written by its own command
 ## Acceptance
 
 - **A12** The Anvil screen at the four nodes offers the iron, picks the weapon, confirms and shows the result; a component test walks it and a screenshot is in the PR.
-- **A14** The player can add the second die on the board, sees both dice staged and the capped second number before APPLY, and can take it back.
 
 ## Open questions
 
@@ -175,10 +174,8 @@ A new report, `docs/reports/measured/smiths-iron.md`, written by its own command
 
 ## Chunks
 
-Measure: 2 open · 14 closed · next A17
+Measure: 1 open · 15 closed · next A17
 
 - [ ] **327.6** The Anvil's trade on screen · M · closes A12 · needs — · alias: SI1f
   - Owns: mobile `state/blacksmith/store-actions.ts`, `state/presenters/blacksmith.engine.ts`, `state/presenters/blacksmith.copy.ts`, `state/presenters/village.copy.ts`, `app/blacksmith/`.
   - It adds keeper lines in `.copy.ts` files, so its PR waits for T's merge as game writing.
-- [ ] **327.8** The second die on the board · M · closes A14 · needs — · alias: SI1h
-  - Owns: the same mobile files as 327.7, after it.
