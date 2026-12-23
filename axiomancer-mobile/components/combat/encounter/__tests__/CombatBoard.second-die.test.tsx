@@ -120,6 +120,7 @@ describe('the second die, with the Cradle Hammer worn', () => {
         const { restage } = renderBoard(fight());
         await tapCombatDie('a');
         await tapCombatDie('b');
+        expect(screen.getByTestId(`combat-return-second-${UID}`)).toBeTruthy();
         restage([]);
         restage([UID]);
         expect(screen.queryByTestId('combat-staged-die')).toBeNull();
