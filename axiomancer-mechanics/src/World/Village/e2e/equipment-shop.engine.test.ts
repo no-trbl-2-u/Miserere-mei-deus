@@ -1,8 +1,8 @@
 /**
  * The village equipment counter — hermetic engine suite.
  *
- * Pins: the stock is `EQUIPMENT_DROP_TUNING.shopCount` lane pieces the player
- * does not carry, never the grey pair, the same for one run and node and a
+ * Pins: at a node with no smith's armor, the stock is
+ * `EQUIPMENT_DROP_TUNING.shopCount` lane pieces the player does not carry, never the grey pair, the same for one run and node and a
  * different roll for another; a bought piece costs `shopPrice`, enters the
  * satchel unworn and sells once per visit; a short purse, an unoffered piece
  * and a piece already carried are refused and move nothing; the village event
@@ -38,7 +38,7 @@ function game(currency: number): GameState {
 describe('the equipment counter stock', () => {
     it('offers shopCount distinct lane pieces the player does not carry', () => {
         const state = game(100);
-        const shop = villageEquipmentShopFor(state, 'bw-t4');
+        const shop = villageEquipmentShopFor(state, 'bw-m5');
         expect(shop.pieceIds).toHaveLength(EQUIPMENT_DROP_TUNING.shopCount);
         expect(new Set(shop.pieceIds).size).toBe(shop.pieceIds.length);
         expect(shop.price).toBe(EQUIPMENT_DROP_TUNING.shopPrice);

@@ -483,12 +483,17 @@ export {
     createBlacksmithSession, beginBlacksmith, honeBlacksmith, temperBlacksmith,
     swapBlacksmith, chooseBlacksmithCardUpgrade, cancelBlacksmithCardUpgrade,
     pickBlacksmithCardUpgrade, blacksmithCardUpgradeRefusal,
+    blacksmithIronRefusal, chooseBlacksmithIron, pickBlacksmithIronWeapon,
+    cancelBlacksmithIron, confirmBlacksmithIron,
     continueBlacksmithCard, leaveBlacksmith,
     claimBlacksmithOutcome,
 } from './World/Blacksmith';
 export type {
     BlacksmithVariantOffer, BlacksmithSession, BlacksmithCardUpgrade,
 } from './World/Blacksmith';
+// The smiths' own iron: the node table, the price and the swap.
+export { IRON_PRICE, IRON_WEAPON_NODES, IRON_ARMOR_NODES, ironOfferFor, applyIronTrade } from './Items/iron-trade';
+export type { IronOffer, IronTrade, IronTradeResult, IronWeaponChoice } from './Items/iron-trade';
 // Rest-choice encounter — the rest node's one irreversible choice of
 // `rest` / `upgrade`.
 export {

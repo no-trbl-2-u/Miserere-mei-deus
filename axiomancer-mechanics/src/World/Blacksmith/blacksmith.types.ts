@@ -25,11 +25,12 @@ import type { SeedInput } from '../seed';
 import type { UpgradeableDieGear } from '../../Combat/combat.encounter.types';
 import type { DieGearColor, DieGearRail } from '../../Character/dieGear.reducer';
 import type { BlacksmithRngState } from './blacksmith.rng';
+import type { IronOffer, IronTrade } from '../../Items/iron-trade';
 
 export type { DieGearColor, DieGearRail };
 
-/** The service verbs the anvil offers (§6 keywords, the gear swap, the card upgrade). */
-export type BlacksmithVerb = 'hone' | 'temper' | 'swap' | 'upgrade';
+/** The service verbs the anvil offers (§6 keywords, the gear swap, the card upgrade, the smith's iron). */
+export type BlacksmithVerb = 'hone' | 'temper' | 'swap' | 'upgrade' | 'iron';
 
 /** The one card a visit's upgrade changed: the copy swapped out and the id it becomes. */
 export interface BlacksmithCardUpgrade {
@@ -56,11 +57,11 @@ export interface BlacksmithCard {
     title: string;
     body: string;
     verb: BlacksmithVerb;
-    /** The die worked on; null for a card upgrade, which works no die. */
+    /** The die worked on; null for a card upgrade or the iron, which work no die. */
     color: DieGearColor | null;
     /** Budget spent by this action (0 on a refusal). */
     cost: number;
-    /** The die's gear AFTER the action (the pre-action gear on a refusal); null for a card upgrade. */
+    /** The die's gear AFTER the action (the pre-action gear on a refusal); null for a card upgrade or the iron. */
     gear: UpgradeableDieGear | null;
     /** The card upgraded by this action; null for a die verb or a refusal. */
     cardUpgrade: BlacksmithCardUpgrade | null;
@@ -76,7 +77,7 @@ export interface BlacksmithCard {
  */
 export interface BlacksmithOutcome {
     rail: DieGearRail;
-    /** Total budget spent across the visit. */
+    /** Shillings spent on the die and card services; the iron's price rides on `ironTrade`. */
     spent: number;
     honed: number;
     tempered: number;
@@ -86,12 +87,19 @@ export interface BlacksmithOutcome {
      * when the visit upgraded no card.
      */
     cardUpgrade: BlacksmithCardUpgrade | null;
+    /**
+     * The weapon trade the host passes to `applyIronTrade` at claim, which
+     * charges its price with the swap. Absent when the visit bought no iron.
+     */
+    ironTrade?: IronTrade;
 }
 
 export type BlacksmithPhase =
     | 'intro'        // the anvil, described
     | 'forging'      // choosing an upgrade (hone / temper / swap / card) or leaving
     | 'upgrade-pick' // choosing the one card to upgrade
+    | 'iron-pick'    // choosing the weapon to hand the smith
+    | 'iron-confirm' // both pieces named, nothing moved yet
     | 'card'         // a result / refusal flash is open
     | 'outcome'      // the ledger
     | 'done';        // host claimed
@@ -117,6 +125,12 @@ export interface BlacksmithSession {
     /** This visit's card upgrade, once taken; the anvil works one card a visit. */
     cardUpgrade: BlacksmithCardUpgrade | null;
     card: BlacksmithCard | null;
+    /** The smith's iron on offer; absent where this smith sells none. */
+    iron?: IronOffer;
+    /** The weapon picked for the trade, while it awaits the confirm. */
+    ironGiven?: IronTrade['given'];
+    /** This visit's trade, once confirmed; one iron a visit. */
+    ironTrade?: IronTrade;
     outcome: BlacksmithOutcome | null;
     seed: SeedInput;
     rng: BlacksmithRngState;
