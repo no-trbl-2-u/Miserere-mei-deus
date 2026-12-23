@@ -120,6 +120,9 @@ describe('the mark over every lane card', () => {
         screen.unmount();
         render(<FreeMarkLegend face={vmOf(idOf('Transfusion')).face.freeFace} />);
         expect(screen.getByTestId('combat-free-mark-legend')).toHaveTextContent(/^TWO HEXAGONS: /);
+        screen.unmount();
+        render(<FreeMarkLegend face={vmOf(idOf('Bristling Blow')).face.freeFace} />);
+        expect(screen.getByTestId('combat-free-mark-legend')).toHaveTextContent(/½ for "half"/);
     });
 
     it('colours a changed amount on the mark', () => {
