@@ -26,7 +26,7 @@ function flag(key: string): string | undefined {
 /** Runs one shard in a child process, which leaves its cells in `out`. */
 function shard(k: number, jobs: number, runs: number, seed: number, out: string): Promise<void> {
     const args = [
-        ...process.execArgv, require.resolve('ts-node/dist/bin'), '--transpile-only', __filename,
+        require.resolve('ts-node/dist/bin'), '--transpile-only', __filename,
         `--shard=${k}/${jobs}`, `--runs=${runs}`, `--seed=${seed}`, `--cells=${out}`,
     ];
     return new Promise((resolve, reject) => {
