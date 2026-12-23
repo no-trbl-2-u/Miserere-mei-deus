@@ -255,6 +255,18 @@ interface Work {
     discard?: number;
     /** GUARD an earlier verb on the line gained (value mode), so a later read sees it. */
     guardPlus?: number;
+    /** The played card's own DEALs, summed (apply mode). */
+    own?: OwnDeals;
+    /** The X the line's SACRIFICE paid, replayed when the line lands again. */
+    xPaid?: number;
+    /** Cards the line's discard cost threw, replayed when the line lands again. */
+    discarded?: number;
+}
+
+/** What a card's own DEALs sent at the foe: `sent` before WARD, `preVuln` the part WARD can soak. */
+export interface OwnDeals {
+    sent: number;
+    preVuln: number;
 }
 
 interface Frame {
@@ -271,6 +283,10 @@ interface Frame {
     waived: boolean;
     /** MERCY applications the line has made (a card whose line added MERCY is a MERCY card). */
     mercyApps?: number;
+    /** The played card's own line: its DEALs are summed into `Work.own`. */
+    own?: boolean;
+    /** The line landing a second time: its SACRIFICE and discard costs are already paid. */
+    repeat?: boolean;
 }
 
 const CONVICTION_VALUE = 1.5;
@@ -383,6 +399,10 @@ class LineCtx implements ProgramCtx {
         const preVuln = dmg;
         const vuln = getDamageTakenMultiplier(enemy);
         if (vuln !== 1) dmg = Math.round(dmg * vuln);
+        if (this.mode === 'apply' && this.f.own && this.w.own) {
+            this.w.own.sent += dmg;
+            this.w.own.preVuln += preVuln;
+        }
         // The foe's WARD soaks the part before VULNERABLE; only a real play spends it.
         if (this.mode === 'apply') {
             const warded = soakDealWithWard(this.w.s, preVuln, dmg, this.w.events);
@@ -591,8 +611,10 @@ class LineCtx implements ProgramCtx {
 
     sacrificeX(max: number): number {
         if (this.mode === 'cost') this.w.xMax = Math.max(this.w.xMax ?? 0, max);
+        if (this.f.repeat) return this.w.xPaid ?? 0;
         const x = this.chooseX(max);
         if (x <= 0) return 0;
+        this.w.xPaid = x;
         this.sacrificeEvent(x);
         return x;
     }
@@ -614,7 +636,7 @@ class LineCtx implements ProgramCtx {
      *  each instance it counts as fires the 🩸 Globals and TETHER. A WAIVED
      *  SACRIFICE pays 0 and still counts. */
     private sacrificeEvent(nominalIn: number): void {
-        if (nominalIn <= 0) return;
+        if (nominalIn <= 0 || this.f.repeat) return;
         const l = this.w.l;
         // Doubled: the cost and the count double. Counts twice: the count
         // doubles and each instance carries the whole payment.
@@ -1114,6 +1136,7 @@ class LineCtx implements ProgramCtx {
         if (n <= 0) return 0;
         if (this.mode === 'cost') { this.w.discard = (this.w.discard ?? 0) + n; return n; }
         if (this.mode === 'value') { this.w.value -= this.discardCost(n); return Math.min(n, discardPool(this.w.s).length); }
+        if (this.f.repeat) return this.w.discarded ?? 0;
         const pool = discardPool(this.w.s).slice();
         const picks: CombatHandEntry[] = [];
         for (let i = 0; i < n && pool.length > 0; i++) {
@@ -1126,12 +1149,14 @@ class LineCtx implements ProgramCtx {
         if (this.mode === 'cost') { this.w.discard = Math.max(this.w.discard ?? 0, 1); return 1; }
         const pool = discardPool(this.w.s);
         if (this.mode === 'value') { this.w.value -= this.discardCost(pool.length); return pool.length; }
+        if (this.f.repeat) return this.w.discarded ?? 0;
         return this.discardEntries(pool.slice());
     }
 
     /** Moves the picks from hand to the discard, then fires each one's "if this card is discarded". */
     private discardEntries(picks: readonly CombatHandEntry[]): number {
         if (picks.length === 0) return 0;
+        this.w.discarded = picks.length;
         const gone = new Set(picks.map(p => p.uid));
         this.w.s = {
             ...this.w.s,
@@ -1711,6 +1736,10 @@ export function programLineVerbs(state: CombatEncounterState, cardId: string, pa
 export interface ProgramPlayResult {
     state: CombatEncounterState;
     events: CombatEvent[];
+    /** What a played card's own DEALs sent (`playProgramCard` only). */
+    own?: OwnDeals;
+    /** The line landed a second time (`playProgramCard` with `again`). */
+    repeated?: boolean;
 }
 
 /**
@@ -1721,10 +1750,14 @@ export interface ProgramPlayResult {
  *
  * @param x - The amount chosen for a "SACRIFICE any amount" line (the witness
  *            picks one when it is absent).
+ * @param again - Given, the line lands a second time with its SACRIFICE and
+ *            discard costs already paid; this event goes between the two. A
+ *            first landing that ends the fight stops the second.
  */
 export function playProgramCard(
     state: CombatEncounterState, uid: string, useBottom: boolean, dieId: string | undefined, kit: ProgramKit,
     x?: number,
+    again?: CombatEvent,
 ): ProgramPlayResult {
     const entry = state.hand.find(h => h.uid === uid);
     const card = entry ? getCardById(entry.cardId) : undefined;
@@ -1771,8 +1804,10 @@ export function playProgramCard(
     if (usedDie) events.push({ kind: 'die-spent', dieId: usedDie.id, color: usedDie.color });
 
     const ledger = cloneLedger(ledgerIn);
-    const w: Work = { s: { ...withoutEntry(s, uid), program: ledger }, l: ledger, events, kit, cost: 0, value: 0, x };
-    const frame: Frame = { cardId: card.id, waived: false };
+    const own: OwnDeals = { sent: 0, preVuln: 0 };
+    const w: Work = { s: { ...withoutEntry(s, uid), program: ledger }, l: ledger, events, kit, cost: 0, value: 0, x, own };
+    const frame: Frame = { cardId: card.id, waived: false, own: true };
+    let repeated = false;
 
     if (program.global) {
         const turnsLeft = useBottom ? null : GLOBAL_FREE_TURNS;
@@ -1782,8 +1817,14 @@ export function playProgramCard(
     } else {
         const line = lineFor(program, useBottom) as ProgramLine;
         line.run(new LineCtx(w, 'apply', frame));
+        const second: Frame = { cardId: card.id, waived: false, own: true, repeat: true };
+        if (again && !isDefeated(w.s.enemy) && !isDefeated(w.s.player)) {
+            w.events.push(again);
+            line.run(new LineCtx(w, 'apply', second));
+            repeated = true;
+        }
         // A card whose line added MERCY is a MERCY card: M-09c returns it.
-        if ((frame.mercyApps ?? 0) > 0) w.l.mercyCards = [...(w.l.mercyCards ?? []), card.id];
+        if ((frame.mercyApps ?? 0) + (second.mercyApps ?? 0) > 0) w.l.mercyCards = [...(w.l.mercyCards ?? []), card.id];
         if (useBottom && line.exile) {
             w.l.exiled.push(card.id);
             w.events.push({ kind: 'card-exiled', cardId: card.id });
@@ -1795,7 +1836,30 @@ export function playProgramCard(
     if (useBottom) w.s = { ...w.s, spellsPlayedThisTurn: (w.s.spellsPlayedThisTurn ?? 0) + 1 };
     w.events.push(...weatherEvents(ledgerIn.el, w.l.el));
     w.events.push(...spikeEvents(ledgerIn.spikes, w.l.spikes));
-    return { state: { ...w.s, program: w.l }, events: w.events };
+    return { state: { ...w.s, program: w.l }, events: w.events, own, repeated };
+}
+
+/**
+ * One more DEAL of a card that has already resolved: `sent` at the foe, its
+ * WARD soaking at most `preVuln` of it. It is a DEAL already sized, so no
+ * FROZEN, SHOCK, VULNERABLE, next-DEAL or gear bonus joins it. A fight with no
+ * program ledger is given none. `dealt` is what got past WARD.
+ *
+ * @param countsDealt - The card's DEALs count toward the VITAE your DEALs took this turn.
+ */
+export function landExtraDeal(
+    state: CombatEncounterState, cardId: string, sent: number, preVuln: number, countsDealt: boolean,
+): { state: CombatEncounterState; events: CombatEvent[]; dealt: number } {
+    const events: CombatEvent[] = [];
+    const warded = soakDealWithWard(state, Math.min(preVuln, sent), sent, events);
+    const dealt = warded.dealt;
+    if (dealt <= 0) return { state: warded.state, events, dealt: 0 };
+    const ledger = cloneLedger(warded.state.program ?? initProgramLedger());
+    if (countsDealt) ledger.dealtThisTurn = (ledger.dealtThisTurn ?? 0) + Math.min(dealt, warded.state.enemy.health);
+    const w: Work = { s: { ...warded.state, program: ledger }, l: ledger, events, kit: NO_KIT, cost: 0, value: 0 };
+    new LineCtx(w, 'apply', { cardId, waived: false }).hitFoe(dealt, true);
+    const { program: _made, ...rest } = w.s;
+    return { state: state.program ? { ...w.s, program: ledger } : rest, events, dealt };
 }
 
 /** The VULNERABLE a weapon's special lays on the foe, in percent (the turns come from the payload). */

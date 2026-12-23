@@ -37,7 +37,7 @@ import {
 } from '../../Combat/combat.engine';
 import {
     programIllegalReason, programXRange, programDrawFallback, programLineValue,
-    programRecordDamage, programRollRound, initProgramLedger,
+    programRecordDamage, programRollRound, initProgramLedger, type ProgramLedger,
 } from '../../Combat/combat.card-program';
 import { runOneEncounter } from '../../Combat/combat.encounter.sim';
 import type { CombatEncounterState } from '../../Combat/combat.encounter.types';
@@ -772,5 +772,36 @@ describe('Blood Price upgrades (Phase UP1b)', () => {
             expect(getCardById(top)?.id).toBe(top);
             expect(getCardById(`${top}+`)).toBeUndefined();
         }
+    });
+});
+
+describe('the Cradle Hammer on the set’s uncapped lines', () => {
+    /** The PAID line with the Cradle Hammer worn and a second gold die, at `body`. */
+    function hammered(cardId: string, body: number, program: Partial<ProgramLedger>, x?: number): number[] {
+        const s = fight([cardId], 100);
+        const worn = { rule: 'second-die' as const, itemId: 'weapon-cradle-hammer', itemName: 'Cradle Hammer' };
+        const state: CombatEncounterState = {
+            ...s,
+            iron: { worn: [worn], turn: {} },
+            program: { ...initProgramLedger(), ...s.program, ...program },
+            player: { ...s.player, baseStats: { ...s.player.baseStats, body, heart: 5, mind: 5 } },
+            enemy: { ...s.enemy, health: 100000, maxHealth: 100000 },
+            dice: [{ ...WILD }, { ...WILD, id: 'w2' }],
+        };
+        const played = playCombatCard(state, { uid: 't0' }, true, 'w', undefined, x, 'w2');
+        return played.events.flatMap(e => (e.kind === 'damage-dealt' ? [e.amount] : []));
+    }
+
+    it.each([
+        ['bp-e-08n', 12, 8, 57, 25],
+        ['bp-e-08n', 12, 34, 244, 108],
+        ['bp-e-08n+++', 21, 8, 134, 25],
+        ['bp-e-08n+++', 21, 34, 571, 108],
+    ])('holds Blood for Blood (%s, X %i, body %i) to %i then %i', (cardId, x, body, first, second) => {
+        expect(hammered(cardId, body, {}, x)).toEqual([first, second]);
+    });
+
+    it('holds Full Tally to DEAL 16 at your body', () => {
+        expect(hammered('bp-p-07b', 5, { lostThisCombat: 90 })).toEqual([90, 16]);
     });
 });
