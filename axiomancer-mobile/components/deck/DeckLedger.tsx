@@ -1,14 +1,15 @@
 /**
- * Deck direction A, the Ledger: one column of rows of one height, a painting
- * leading each, a hairline between. A tap opens the row in place.
+ * The DECK tab's ledger: one column of rows of one height under a heading per
+ * card type, a painting leading each, a hairline between. A tap opens the row
+ * in place; a second tap closes it.
  */
 
 import React, { useState } from 'react';
 import { Pressable, Text, View } from 'react-native';
 
-import { DeckCardDetail } from '@/components/deck/directions/DeckCardDetail';
-import { DeckGroupHeading, DeckSummaryHeader } from '@/components/deck/directions/DeckSummaryHeader';
-import { DeckThumb } from '@/components/deck/directions/DeckThumb';
+import { DeckCardDetail } from '@/components/deck/DeckCardDetail';
+import { DeckGroupHeading, DeckSummaryHeader } from '@/components/deck/DeckSummaryHeader';
+import { DeckThumb } from '@/components/deck/DeckThumb';
 import type { DeckCardVM, DeckViewModel } from '@/state/presenters/deck.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
@@ -16,8 +17,8 @@ import { makeStyles } from '@/theme/runtime';
 export function DeckLedger({ vm }: { vm: DeckViewModel }) {
     const [openId, setOpenId] = useState<string | null>(null);
     return (
-        <View testID="deck-layout-ledger">
-            <DeckSummaryHeader vm={vm} mix />
+        <View testID="deck-ledger">
+            <DeckSummaryHeader vm={vm} />
             {vm.groups.map((group) => (
                 <View key={group.key}>
                     <DeckGroupHeading title={group.title} count={group.count} />
@@ -38,7 +39,7 @@ export function DeckLedger({ vm }: { vm: DeckViewModel }) {
 function Row({ card, open, onPress }: { card: DeckCardVM; open: boolean; onPress: () => void }) {
     const styles = useStyles();
     return (
-        <View style={styles.wrap}>
+        <View style={styles.wrap} testID={`deck-row-${card.cardId}`}>
             <Pressable
                 style={styles.row}
                 onPress={onPress}

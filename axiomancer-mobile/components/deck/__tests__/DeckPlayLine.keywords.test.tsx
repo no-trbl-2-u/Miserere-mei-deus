@@ -1,5 +1,6 @@
 /**
- * Keywords in the open card's own text: tapped for the gloss, held to pin it.
+ * Keywords in an opened deck card's text: tapped for the gloss, held to pin
+ * it, and dimmed when minor.
  */
 
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
@@ -7,7 +8,8 @@ import React from 'react';
 import { StyleSheet, View } from 'react-native';
 
 import { createNewGameState, type Character } from '@mechanics';
-import { DeckOpenCard } from '@/components/deck/DeckOpenCard';
+import { DeckCardDetail } from '@/components/deck/DeckCardDetail';
+import { DeckPlayLine } from '@/components/deck/DeckPlayLine';
 import { selectDeckViewModel, type DeckCardVM } from '@/state/presenters/deck.engine';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
@@ -35,11 +37,11 @@ function card(): DeckCardVM {
 }
 
 function mount() {
-    const { tree } = withAllProviders(<DeckOpenCard card={card()} />);
+    const { tree } = withAllProviders(<DeckPlayLine line={card().lines[0]!} index={0} />);
     return render(tree);
 }
 
-describe('DeckOpenCard keywords', () => {
+describe('DeckPlayLine keywords', () => {
     beforeEach(() => {
         jest.useFakeTimers();
         // Host views have no layout under jest: answer every measure.
@@ -59,18 +61,20 @@ describe('DeckOpenCard keywords', () => {
         expect(screen.getByTestId('deck-keyword-Boon').props.accessibilityHint).toContain('minor');
     });
 
-    it('draws the label and the effect in one Text, with no band under the name', () => {
+    it('draws the label and the effect in one Text', () => {
         mount();
-        const line = screen.getByTestId('deck-open-card-line-0');
+        const line = screen.getByTestId('deck-line-0');
         // One Text child in the line: the label is a run of it, not its own row.
         expect(React.Children.count(line.props.children)).toBe(1);
         expect(screen.getByText('◇ No die')).toBeTruthy();
         expect(screen.getByTestId('deck-keyword-Guard').props.children).toBe('GUARD');
-        expect(screen.getByTestId('deck-open-card-art')).toBeTruthy();
-        expect(screen.queryByTestId('deck-open-card-scrim')).toBeNull();
-        const name = StyleSheet.flatten(screen.getByTestId('deck-open-card-name').props.style) as Record<string, unknown>;
-        expect(name.textShadowColor).toBeTruthy();
-        expect(name.textShadowRadius).toBeGreaterThan(0);
+    });
+
+    it('dims a minor keyword on the dark ground', () => {
+        mount();
+        const ink = (id: string) => StyleSheet.flatten(screen.getByTestId(id).props.style).color;
+        expect(ink('deck-keyword-Boon')).toBeDefined();
+        expect(ink('deck-keyword-Boon')).not.toBe(ink('deck-keyword-Guard'));
     });
 
     it('a tap shows the gloss and it times out', () => {
@@ -121,12 +125,12 @@ describe('DeckOpenCard keywords', () => {
     });
 });
 
-describe('DeckOpenCard keyword case on a real card', () => {
+describe('DeckCardDetail keyword case on a real card', () => {
     it('Word prints VULNERABLE in capitals in both play lines, and each is pressable', () => {
         const player = createNewGameState().player as Character;
         const run = { player: { ...player, knownCards: ['grey-word'], combatRewardCards: [] }, flags: [] } as never;
         const word = selectDeckViewModel(run).groups.flatMap((g) => g.cards).find((c) => c.cardId === 'grey-word')!;
-        const { tree } = withAllProviders(<DeckOpenCard card={word} />);
+        const { tree } = withAllProviders(<DeckCardDetail card={word} />);
         render(tree);
         const nodes = screen.getAllByTestId('deck-keyword-Vulnerable');
         expect(nodes.length).toBe(2);
