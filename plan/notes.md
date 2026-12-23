@@ -163,3 +163,6 @@ Defaults taken: the HazardCard `GOTHIC_CAP_EM` constant is kept (measured, not f
 
 - `resolveCombatPhase` resolves the threat without `endTurn`, so like the dice bank, the Harness levy is not paid on that batch path. The app and the sim's play phase call `endTurn`.
 - The levy opens no program ledger: a fight with none counts damage taken nowhere either.
+
+- The board asks `secondDieOffer(state, uid, secondDieId, firstDieId, x)` and passes the second die as the seventh argument of `playCombatCard`.
+- A gold die the Habit leaves dead is written as a rolled miss, with `deadened: true` to say why.

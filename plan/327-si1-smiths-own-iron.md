@@ -166,9 +166,6 @@ A new report, `docs/reports/measured/smiths-iron.md`, written by its own command
 
 ## Acceptance
 
-- **A7** Hammer: tests pin costs paid once, DEAL twice, the cap on Blood for Blood `+++` and on Full Tally, once a turn, on both the program path and the grey Strike.
-- **A8** Hammer refusals: a Skill, Spell, a wrong-colour die and an attack with no DEAL refuse the second die and spend nothing.
-- **A9** Habit: tests pin the FREE line twice with a SACRIFICE paid once, a grey card, a Spell that does not use it up, a dead gold mana face and a working surge die.
 - **A10** Trade engine: tests pin the worn-only swap, the satchel swap, each refusal, cancel, and that the weapon count never drops to zero.
 - **A11** `bw-t4` and `bc-12` sell their armor beside the usual counter; no other village does; a carried armor is not offered.
 - **A12** The Anvil screen at the four nodes offers the iron, picks the weapon, confirms and shows the result; a component test walks it and a screenshot is in the PR.
@@ -183,22 +180,19 @@ A new report, `docs/reports/measured/smiths-iron.md`, written by its own command
 
 ## Chunks
 
-Measure: 10 open · 6 closed · next A17
+Measure: 7 open · 9 closed · next A17
 
-- [ ] **327.4** The Hammer and the Habit · M · closes A7, A8, A9 · needs — · alias: SI1d
-  - Owns: `Combat/iron/play-rules.ts` and its tests, the play paths of `Combat/combat.engine.ts` (`playCombatCard` and below), `Combat/combat.card-program.ts`.
-  - `playCombatCard` gains an optional second die; no other signature moves. A pure "may this card take a second die, and what would it add" is exported for the board.
 - [ ] **327.5** The trade and the two armor counters, engine · M · closes A10, A11 · needs — · alias: SI1e
   - Owns: new `Items/iron-trade.ts` (the node table, the price, the atomic swap), `World/Blacksmith/blacksmith.engine.ts` and `blacksmith.types.ts`, `World/Village/village.engine.ts`, their tests. Not `blacksmith.content.ts`.
 - [ ] **327.6** The Anvil's trade on screen · M · closes A12 · needs 327.5 · alias: SI1f
   - Owns: mobile `state/blacksmith/store-actions.ts`, `state/presenters/blacksmith.engine.ts`, `state/presenters/blacksmith.copy.ts`, `state/presenters/village.copy.ts`, `app/blacksmith/`.
   - It adds keeper lines in `.copy.ts` files, so its PR waits for T's merge as game writing.
-- [ ] **327.7** The board reads the passive rules · M · closes A13 · needs 327.4 · alias: SI1g
+- [ ] **327.7** The board reads the passive rules · M · closes A13 · needs — · alias: SI1g
   - Owns: mobile `state/presenters/combat-encounter.engine.ts`, `state/combat/momentum.ts`, `components/combat/encounter/CombatBoard.tsx`, `CombatEncounterPanel.tsx`.
   - If PR #2164 (326.3) is still open, keep off the files it changes (`FreeFaceMark.tsx`, `state/combat/keywords.ts`).
 - [ ] **327.8** The second die on the board · M · closes A14 · needs 327.7 · alias: SI1h
   - Owns: the same mobile files as 327.7, after it.
-- [ ] **327.9** The sim witness knows the rules · S · closes A15 · needs 327.4 · alias: SI1i
+- [ ] **327.9** The sim witness knows the rules · S · closes A15 · needs — · alias: SI1i
   - Owns: `Combat/combat.encounter.sim.ts`, `Combat/combat.sim-policies.ts`, their new tests.
 - [ ] **327.10** Measure the six · S · closes A16 · needs 327.9 · alias: SI1j
   - Owns: new `Combat/combat.iron-report.ts`, `CLI/iron-report.cli.ts`, one `package.json` script, `docs/reports/measured/smiths-iron.md`. Not `combat.measured-truth.ts`.
