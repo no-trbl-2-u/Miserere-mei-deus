@@ -166,8 +166,6 @@ A new report, `docs/reports/measured/smiths-iron.md`, written by its own command
 
 ## Acceptance
 
-- **A10** Trade engine: tests pin the worn-only swap, the satchel swap, each refusal, cancel, and that the weapon count never drops to zero.
-- **A11** `bw-t4` and `bc-12` sell their armor beside the usual counter; no other village does; a carried armor is not offered.
 - **A12** The Anvil screen at the four nodes offers the iron, picks the weapon, confirms and shows the result; a component test walks it and a screenshot is in the PR.
 - **A13** The board reads the four passive rules: the Surge chip's next colours under the Irons, the dead gold die under the Habit, hands of 4 to 6 without clipping, and a log line for every `iron-fired`.
 - **A14** The player can add the second die on the board, sees both dice staged and the capped second number before APPLY, and can take it back.
@@ -180,11 +178,9 @@ A new report, `docs/reports/measured/smiths-iron.md`, written by its own command
 
 ## Chunks
 
-Measure: 7 open · 9 closed · next A17
+Measure: 5 open · 11 closed · next A17
 
-- [ ] **327.5** The trade and the two armor counters, engine · M · closes A10, A11 · needs — · alias: SI1e
-  - Owns: new `Items/iron-trade.ts` (the node table, the price, the atomic swap), `World/Blacksmith/blacksmith.engine.ts` and `blacksmith.types.ts`, `World/Village/village.engine.ts`, their tests. Not `blacksmith.content.ts`.
-- [ ] **327.6** The Anvil's trade on screen · M · closes A12 · needs 327.5 · alias: SI1f
+- [ ] **327.6** The Anvil's trade on screen · M · closes A12 · needs — · alias: SI1f
   - Owns: mobile `state/blacksmith/store-actions.ts`, `state/presenters/blacksmith.engine.ts`, `state/presenters/blacksmith.copy.ts`, `state/presenters/village.copy.ts`, `app/blacksmith/`.
   - It adds keeper lines in `.copy.ts` files, so its PR waits for T's merge as game writing.
 - [ ] **327.7** The board reads the passive rules · M · closes A13 · needs — · alias: SI1g

@@ -1002,3 +1002,4 @@
 - 2026-12-23 · 327.2 (alias: SI1b) · The Hook, the Rake and the Irons now act · eeb996d4..eeb996d4 (#2170)
 - 2026-12-23 · 327.3 (alias: SI1c) · The Harness and Hammer resize the hand, Harness levies · 6c1bfc33..56754141 (#2172)
 - 2026-12-23 · 327.4 (alias: SI1d) · The Cradle Hammer and the Dark-Rule Habit work · c92d6fdd..3a29336f (#2173)
+- 2026-12-23 · 327.5 (alias: SI1e) · Smiths trade iron, and two counters sell the armors · 0b1d6347..26c0e8f1 (#2174)
