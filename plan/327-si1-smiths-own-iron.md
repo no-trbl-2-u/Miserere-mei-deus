@@ -166,9 +166,6 @@ A new report, `docs/reports/measured/smiths-iron.md`, written by its own command
 
 ## Acceptance
 
-- **A3** Hook: tests pin the trade, the empty discard, once a turn, no Conviction and the two paying scraps intact.
-- **A4** Rake: tests pin two dice banked, one into a part-full Reserve, none into a full one, and no pips after a round.
-- **A5** Irons: tests pin a surge in a non-cycle order, a break on a repeat, 1 Conviction lost, and none at 0.
 - **A6** Hand rules: tests pin 6 with the Harness, 4 with the Hammer, 5 with both, the levy per card with its floor at 1 VITAE, and no discard of a hand above the target.
 - **A7** Hammer: tests pin costs paid once, DEAL twice, the cap on Blood for Blood `+++` and on Full Tally, once a turn, on both the program path and the grey Strike.
 - **A8** Hammer refusals: a Skill, Spell, a wrong-colour die and an attack with no DEAL refuse the second die and spend nothing.
@@ -187,10 +184,8 @@ A new report, `docs/reports/measured/smiths-iron.md`, written by its own command
 
 ## Chunks
 
-Measure: 14 open · 2 closed · next A17
+Measure: 11 open · 5 closed · next A17
 
-- [ ] **327.2** Hook, Rake and Irons · S · closes A3, A4, A5 · needs — · alias: SI1b
-  - Owns: `Combat/iron/turn-rules.ts` and its test.
 - [ ] **327.3** Hand sizes and the Harness levy · S · closes A6 · needs — · alias: SI1c
   - Owns: `Combat/iron/hand-rules.ts` and its test. The levy adds to the program ledger's VITAE lost this combat and this round, never to damage taken.
 - [ ] **327.4** The Hammer and the Habit · M · closes A7, A8, A9 · needs — · alias: SI1d
@@ -201,12 +196,12 @@ Measure: 14 open · 2 closed · next A17
 - [ ] **327.6** The Anvil's trade on screen · M · closes A12 · needs 327.5 · alias: SI1f
   - Owns: mobile `state/blacksmith/store-actions.ts`, `state/presenters/blacksmith.engine.ts`, `state/presenters/blacksmith.copy.ts`, `state/presenters/village.copy.ts`, `app/blacksmith/`.
   - It adds keeper lines in `.copy.ts` files, so its PR waits for T's merge as game writing.
-- [ ] **327.7** The board reads the passive rules · M · closes A13 · needs 327.2, 327.3, 327.4 · alias: SI1g
+- [ ] **327.7** The board reads the passive rules · M · closes A13 · needs 327.3, 327.4 · alias: SI1g
   - Owns: mobile `state/presenters/combat-encounter.engine.ts`, `state/combat/momentum.ts`, `components/combat/encounter/CombatBoard.tsx`, `CombatEncounterPanel.tsx`.
   - If PR #2164 (326.3) is still open, keep off the files it changes (`FreeFaceMark.tsx`, `state/combat/keywords.ts`).
 - [ ] **327.8** The second die on the board · M · closes A14 · needs 327.7 · alias: SI1h
   - Owns: the same mobile files as 327.7, after it.
-- [ ] **327.9** The sim witness knows the rules · S · closes A15 · needs 327.2, 327.3, 327.4 · alias: SI1i
+- [ ] **327.9** The sim witness knows the rules · S · closes A15 · needs 327.3, 327.4 · alias: SI1i
   - Owns: `Combat/combat.encounter.sim.ts`, `Combat/combat.sim-policies.ts`, their new tests.
 - [ ] **327.10** Measure the six · S · closes A16 · needs 327.9 · alias: SI1j
   - Owns: new `Combat/combat.iron-report.ts`, `CLI/iron-report.cli.ts`, one `package.json` script, `docs/reports/measured/smiths-iron.md`. Not `combat.measured-truth.ts`.
