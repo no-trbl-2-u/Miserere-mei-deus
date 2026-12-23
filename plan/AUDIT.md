@@ -27,7 +27,7 @@
 - ease: 8
 - next: `axiomancer-mechanics/src/Enemy/e2e/collier.engine.test.ts:57` reads `DOOR_LEVEL` from `CW_ENCOUNTER_FOES['cw-17'].level` and asserts it back; a wrong Collier level passes. Pin 19 as a literal.
 
-### [ ] [MED] No test ties the boss sweep's nearest-band pick to the pinned Act Boss level 67 (review of #2141, 321.10)
+### [x] [MED] No test ties the boss sweep's nearest-band pick to the pinned Act Boss level 67 (review of #2141, 321.10)
 - category: review-finding
 - impact: 3
 - ease: 6
@@ -110,6 +110,34 @@
 - next: `/iterate`: the recorder stamps one `hand-drawn` at ms 0
 
 ## Pending
+
+### [ ] [debt] `chapter2-4-enemies.engine.test.ts:74`: The neighbours test re-runs 5 settings x 2 seeds x 600 runs (about 95 to 140s of sim) in the unit… (PR #2162 review, 2026-12-23)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2162 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2162#issuecomment-7977103776). `axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts:74`: [a2:seams][tests] The neighbours test re-runs 5 settings x 2 seeds x 600 runs (about 95 to 140s of sim) in the unit suite and showed a vitest worker onTaskUpdate timeout once, so it can flake CI; it also would not catch BOSS_PICK drifting to another locally nearest cell.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `FreeFaceMark.tsx:160`: `freeMarkEntry` returns the TWO HEXAGONS legend for a hex with form `both`, which `drawnFreeFace`… (PR #2160 review, 2026-12-23)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2160 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2160#issuecomment-7976404700). `axiomancer-mobile/components/combat/encounter/FreeFaceMark.tsx:160`: [a1:logic][a1:seams][control] `freeMarkEntry` returns the TWO HEXAGONS legend for a hex with form `both`, which `drawnFreeFace` does not draw (the face keeps the plain pill); the opened card and reward preview print a legend for hexagons that are not there.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:A7`: Ticked, but the one test renders the legend only for Salve (tile) and Siphon (none); the hexagon… (PR #2160 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2160 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2160#issuecomment-7976404700). `PR body:A7`: [tests] Ticked, but the one test renders the legend only for Salve (tile) and Siphon (none); the hexagon, `n\|m`, two-hexagon and boxed-number entries, and the legend mounts in the opened card and reward preview, are never asserted.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:A4`: Names `free-face.engine.test.ts`, which classifies faces but never renders a card; the component… (PR #2160 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2160 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2160#issuecomment-7976404700). `PR body:A4`: [tests] Names `free-face.engine.test.ts`, which classifies faces but never renders a card; the component test draws only three cards by name and its all-cards loop checks boxed text and the label, not that the right mark is present.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [ ] [tests] `run-driver.test.ts:228`: parent-tests reports the rewritten anvil test `could-not-fail` (it passes on the merge base); it… (PR #2114 review, 2026-12-23)
 - category: tests

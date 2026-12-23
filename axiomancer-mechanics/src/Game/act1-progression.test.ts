@@ -1,5 +1,6 @@
 import { describe, expect, it } from 'vitest';
 import { act1FightLedger, stageStats, walkAct1 } from './act1-progression';
+import { scaleEnemyVitae, LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER } from '../Combat/combat.pacing.sim';
 import { createCharacter } from '../Character';
 import { ENEMY_REGISTRY } from '../Enemy/enemy.library';
 import { scaleEnemyToLevel } from '../World/encounter';
@@ -24,14 +25,18 @@ describe('the Act 1 XP ledger (LV1)', () => {
     // XP than its old level-2 Float-Eyes and level-3 elites did. Cutting the
     // mountain path's fight (2026-11-01) took the third door from 18 to 17.
     // The Saint Beneath's door fights at level 8 (MV1f), so its win pays level-8 XP. The
-    // Chapter 2 to 4 foes fight at levels 10 to 14 and their lords at 19, 20 and
-    // 67, so they pay far more XP than the old level-2 to 4 pins and the later
-    // doors are met at 21, 27 and 30.
-    it('a full clear meets the doors at levels 8, 21, 27 and 30 and ends at level 35', () => {
+    // Chapter 2 to 4 foes fight at levels 10 to 14 and pay far more XP than the
+    // old level-2 to 4 pins, so the later doors are met at 21, 27 and 31.
+    it('a full clear meets the doors at levels 8, 21, 27 and 31 and ends at level 33', () => {
         const walk = walkAct1(ledger);
-        expect(walk.doors.map(d => d.playerLevel)).toEqual([8, 21, 27, 30]);
-        expect(walk.doors.map(d => d.doorLevel)).toEqual([8, 19, 20, 67]);
-        expect(walk.finalLevel).toBe(35);
+        expect(walk.doors.map(d => d.playerLevel)).toEqual([8, 21, 27, 31]);
+        expect(walk.finalLevel).toBe(33);
+    });
+
+    it('pins each lord at the level a full clear brings to his door', () => {
+        const lords = walkAct1(ledger).doors.filter(d => d.nodeId !== 'bw-k2');
+        expect(lords.map(d => d.nodeId)).toEqual(['cw-17', 'bc-15', 'ld-16']);
+        for (const door of lords) expect(door.doorLevel, door.nodeId).toBe(door.playerLevel);
     });
 
     it('counts an elite node\'s pair as one fight, at the pair\'s shared level (EN1k)', () => {
@@ -51,16 +56,16 @@ describe('the Act 1 XP ledger (LV1)', () => {
     it('a door-only route meets the Breakwater door at level 1', () => {
         const walk = walkAct1(ledger.filter(f => f.isBoss));
         expect(walk.doors[0]!.playerLevel).toBe(1);
-        expect(walk.finalLevel).toBeLessThan(35);
+        expect(walk.finalLevel).toBeLessThan(33);
     });
 
-    // The Breakwater door and the Beacon Crags door are still near free for a
-    // full clear wearing the grey pair a new run opens with, so they are held
-    // to "winnable" only until a retune (plan/CRITIQUE.md). The Charcoal Wood
-    // door is a real fight since the Collier went to level 19. The Act Boss is
-    // not fought with the starting cards at all: his level is set against the
-    // Blood Price decks, and the starting deck does not beat him.
-    const FREE_UNTIL_RETUNED: ReadonlySet<string> = new Set(['bw-k2', 'bc-15']);
+    // The Breakwater door is still near free for a full clear wearing the grey
+    // pair a new run opens with, so it is held to "winnable" only until a retune
+    // (plan/CRITIQUE.md). The Charcoal Wood and Beacon Crags doors are real
+    // fights with their lords at the player's level. The Act Boss is not fought
+    // with the starting cards at all: his numbers are set against the Blood
+    // Price decks, and the starting deck does not beat him.
+    const FREE_UNTIL_RETUNED: ReadonlySet<string> = new Set(['bw-k2']);
 
     it('still finds each excused door free (drop it from the set once the retune lands)', () => {
         for (const door of walkAct1(ledger).doors.filter(d => FREE_UNTIL_RETUNED.has(d.nodeId))) {
@@ -88,7 +93,7 @@ describe('the Act 1 XP ledger (LV1)', () => {
         }
     });
 
-    it('the Act Boss is winnable and not free for the half-upgraded Blood Price deck he is set against', () => {
+    it('the Act Boss is winnable and not free, at the app\'s VITAE, for the half-upgraded Blood Price deck he is set against', () => {
         const door = walkAct1(ledger).doors.find(d => d.nodeId === 'ld-16')!;
         const deck = halfUpgradedDeck(getCardLane('blood-price')!.testDeck);
         const player = wearGreyPair(createCharacter({
@@ -96,7 +101,7 @@ describe('the Act 1 XP ledger (LV1)', () => {
             baseStats: stageStats(door.playerLevel, 'even'), knownCards: [...new Set(deck)],
         }));
         const slug = ledger.find(f => f.nodeId === door.nodeId)!.enemySlug;
-        const foe = scaleEnemyToLevel(ENEMY_REGISTRY[slug], door.doorLevel!);
+        const foe = scaleEnemyVitae(scaleEnemyToLevel(ENEMY_REGISTRY[slug], door.doorLevel!), LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER);
         const { winRate } = simulateHazardPatternCombatDetailed({ player, enemy: foe, runs: 100, deck }).stats;
         expect(winRate).toBeGreaterThan(0.1);
         expect(winRate).toBeLessThan(0.9);

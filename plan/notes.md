@@ -146,3 +146,7 @@ Defaults taken: the HazardCard `GOTHIC_CAP_EM` constant is kept (measured, not f
 - Defaults taken: a new runner `scripts/skill-tune/narrate-tune.mjs` writes the proposal, leaving the engine trial's report as it was; the judge's agreement is quoted from its 2026-12-06 report, not measured again.
 
 - Defaults: a "both" or multiplier card pills only amounts the PAID line prints (Bristling Blow: one pill); Purifying Light pills "all".
+
+- A11 is met. A12 is not: no searched Creditor setting gives the band on both seeds. He ships at the nearest (VITAE x0.65, digits x3.75) and the CRITIQUE row stays open, as the chunk line allows.
+
+- Defaults: the glossary explains two hexagons before 326.3 draws them; the six "both" cards keep today's pill but box their PAID amounts; a tile's amounts sit toward the split so a fanned neighbour hides less.

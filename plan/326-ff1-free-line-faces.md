@@ -77,12 +77,8 @@ That is 27 + 37 + 22 = 86 of the 103 lane cards. The other 17 are rule 5. Feedin
 
 ## Acceptance
 
-- **A2** On the hand card, a two-keyword FREE line shows both glyphs and both amounts in a two-tone tile, and no card name is covered at the hand, reward and opened sizes.
-- **A3** On each of the 22 hex and multiplier cards, every PAID amount the FREE play changes sits on a pill, no other card has a pill, and the line still fits its rows (`paid-line.engine.ts`).
-- **A4** The 16 hex and multiplier cards that need one mark (all but the six "both" cards) wear it.
 - **A5** The six "both" cards wear two small hexes.
 - **A6** Three fresh readers read the shipped component from screenshots at true hand-card size, with the glossary entries as the only legend. Each mark passes card-voice §12: no confident wrong reading and a mean confidence of 3.5 or more. The scores go in the PR.
-- **A7** The rules glossary explains the tile, the hexagon, `n|m`, two hexagons and the pill, and `docs/card-voice.md` §7 and §8 state the rule.
 - **A8** T has ruled on each of the 18 waiting FREE lines, the verdicts are written down, and the build is plotted (attended).
 
 ## Open questions
@@ -94,13 +90,9 @@ That is 27 + 37 + 22 = 86 of the 103 lane cards. The other 17 are rule 5. Feedin
 
 ## Chunks
 
-Measure: 7 open · 1 closed · next A9
+Measure: 3 open · 5 closed · next A9
 
-- [ ] **326.2** Two-tone tile, hexagon, multiplier and PAID pills on every card face · M · closes A2, A3, A4, A7 · needs — · alias: FF1b
-  - The marks in `CombatBoard.tsx`, the glossary entries, the card-voice edit, and changed visual baselines. The six "both" cards keep today's pill until 326.3.
-  - The build runs A6's read on the marks it ships, before it opens the PR. A mark that fails is redrawn once and read again; if it fails again its cards keep today's pill and the PR says so.
-  - Measure: component tests at the hand, reward and opened sizes; `verify:visual`; the read scores in the PR.
-- [ ] **326.3** Two small hexes for "both amounts", read blind first · S · closes A5, A6 · needs 326.2 · alias: FF1c
+- [ ] **326.3** Two small hexes for "both amounts", read blind first · S · closes A5, A6 · needs — · alias: FF1c
   - Same read, same bar, before it ships. If it fails twice, the runner-up is one hexagon with `3·6`, which read at 4.00 as a mock with readers noting it could pass for 3.6 or 3 times 6; it must pass the same read.
   - Measure: the read scores in the PR; a component test per card.
 - [ ] **326.4** T's FREE session: the 18 lines that need new words (attended) · M · closes A8 · needs — · alias: FF1d
