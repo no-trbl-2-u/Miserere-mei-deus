@@ -1,7 +1,8 @@
 /**
  * Chapters 2 to 4 tuning table: every Charcoal Wood, Beacon Crags and Lantern
  * Deep fight at its node's level, against the measured decks, and the search
- * over the Act Boss's VITAE and digits that sets his numbers.
+ * over the Act Boss's VITAE and digits that sets his numbers, and the same
+ * search over the two region lords' numbers, set by the grey deck.
  *
  * Usage:
  *   npm run chapter2-4-enemies -w axiomancer-mechanics
@@ -168,9 +169,22 @@ export function chapterRows(runs: number, seed: number, multiplier: number, figh
     });
 }
 
-function retunedMove(move: EnemyMove, digits: number): EnemyMove {
-    const base: { damage?: number; ward?: number; riderDamage?: number; riderWard?: number } | undefined =
-        BOSS_BASE.moves[move.name as keyof typeof BOSS_BASE.moves];
+/** A move's first authored damage and WARD digits, on the move and on its rider. */
+interface MoveDigits {
+    damage?: number;
+    ward?: number;
+    riderDamage?: number;
+    riderWard?: number;
+}
+
+/** A foe's numbers as first authored, which a searched setting multiplies. */
+interface FoeBase {
+    vitae: number;
+    moves: Readonly<Record<string, MoveDigits>>;
+}
+
+function retunedMove(move: EnemyMove, moves: FoeBase['moves'], digits: number): EnemyMove {
+    const base = moves[move.name];
     if (!base) return move;
     const at = (n: number) => Math.round(n * digits);
     const rider = move.rider && {
@@ -186,20 +200,24 @@ function retunedMove(move: EnemyMove, digits: number): EnemyMove {
     };
 }
 
-/** The Act Boss's library entry with a setting's VITAE and digits (its move text is left as it is). */
-export function retunedBoss(setting: BossSetting): Enemy {
-    const source = ENEMY_REGISTRY.creditor;
-    const vitae = Math.round(BOSS_BASE.vitae * setting.vitae);
+/** A library entry with a setting's VITAE and digits (its move text is left as it is). */
+function retunedFoe(source: Enemy, base: FoeBase, setting: BossSetting): Enemy {
+    const vitae = Math.round(base.vitae * setting.vitae);
     return {
         ...source,
         health: vitae,
         maxHealth: vitae,
         phases: source.phases!.map(phase => ({
             ...phase,
-            ...(phase.danger ? { danger: retunedMove(phase.danger, setting.digits) } : {}),
-            moves: phase.moves.map(m => retunedMove(m, setting.digits)),
+            ...(phase.danger ? { danger: retunedMove(phase.danger, base.moves, setting.digits) } : {}),
+            moves: phase.moves.map(m => retunedMove(m, base.moves, setting.digits)),
         })),
     };
+}
+
+/** The Act Boss at a searched setting. */
+export function retunedBoss(setting: BossSetting): Enemy {
+    return retunedFoe(ENEMY_REGISTRY.creditor, BOSS_BASE, setting);
 }
 
 /** The two Blood Price win rates against the Act Boss on one seed. */
@@ -320,6 +338,178 @@ function bossSpreadTable(runs: number, seed: number, multiplier: number): string
     ];
 }
 
+// ─── The region lords ───────────────────────────────────────────────────────
+
+export type LordSlug = 'collier' | 'beaconward';
+
+export const LORD_SLUGS: readonly LordSlug[] = ['collier', 'beaconward'];
+
+/** The band each region lord's numbers are set by: the grey starting deck's win rate at live VITAE. */
+export const GREY_BAND = { atLeast: 0.25, target: 0.3, atMost: 0.35 } as const;
+
+/** Each lord's numbers as first authored, which every searched setting multiplies. */
+export const LORD_BASE: Readonly<Record<LordSlug, FoeBase>> = {
+    collier: {
+        vitae: 320,
+        moves: {
+            'Bank the Kiln': { ward: 14 },
+            'Rake': { damage: 7, riderDamage: 4 },
+            'Her Shoes on the Step': { damage: 3 },
+            'Only the Looking': { damage: 16, riderDamage: 24 },
+        },
+    },
+    beaconward: {
+        vitae: 361,
+        moves: {
+            'Light the Beacon': { damage: 4, riderDamage: 3 },
+            'Watch the Stair': { ward: 8 },
+            'Fire on the Stair': { riderDamage: 6 },
+        },
+    },
+};
+
+const steps = (from: number, to: number, step: number): number[] =>
+    Array.from({ length: Math.round((to - from) / step) + 1 }, (_, i) => Math.round((from + i * step) * 100) / 100);
+
+const grid = (vitae: readonly number[], digits: readonly number[]): BossSetting[] =>
+    vitae.flatMap(v => digits.map(d => ({ vitae: v, digits: d })));
+
+/** The settings searched for each lord: never under half of his first VITAE, so that he stays a lord's fight. */
+export const LORD_GRIDS: Readonly<Record<LordSlug, readonly BossSetting[]>> = {
+    collier: grid([0.5, 0.55, 0.6, 0.7, 0.8, 0.9, 1], steps(0.65, 1.1, 0.05)),
+    beaconward: grid([0.5, 0.55, 0.6, 0.7, 0.8, 0.9, 1], steps(0.8, 1.4, 0.1)),
+};
+
+/** The setting each lord is shipped at: the search's pick. */
+export const LORD_PICKS: Readonly<Record<LordSlug, BossSetting>> = {
+    collier: { vitae: 0.55, digits: 1.05 },
+    beaconward: { vitae: 0.5, digits: 1.4 },
+};
+
+/** The numbers a lord had before his search. */
+export const FIRST_SETTING: BossSetting = { vitae: 1, digits: 1 };
+
+/** A region lord at a searched setting. */
+export function retunedLord(slug: LordSlug, setting: BossSetting): Enemy {
+    return retunedFoe(ENEMY_REGISTRY[slug], LORD_BASE[slug], setting);
+}
+
+/** The decks that are not the grey starting deck, worn or bare: the lanes a lord must still be a fight for. */
+export function laneDecks(): MeasuredDeckList[] {
+    return measuredDecks().filter(d => !d.id.startsWith('grey'));
+}
+
+/** One searched lord setting: the grey deck's win rate per seed, and the lane decks' where it is in the band. */
+export interface LordRow extends BossSetting {
+    grey: number[];
+    /** Mean win rate of the lane decks over every seed; absent outside the band. */
+    lanes?: number;
+}
+
+function lordFight(slug: LordSlug): ChapterFight {
+    return chapterFights().find(f => f.foe.slug === slug)!;
+}
+
+function stagedLord(slug: LordSlug, setting: BossSetting, multiplier: number): Enemy {
+    return scaleEnemyVitae(scaleEnemyToLevel(retunedLord(slug, setting), lordFight(slug).foe.level), multiplier);
+}
+
+/** How far the grey deck's worst seed falls outside the band: 0 inside it. */
+export function greyShortfall(grey: readonly number[]): number {
+    return Math.max(0, ...grey.map(g => Math.max(GREY_BAND.atLeast - g, g - GREY_BAND.atMost)));
+}
+
+/** Measures a lord's settings at live VITAE and the even spread. */
+export function lordSearch(
+    slug: LordSlug, runs: number, seeds: readonly number[], settings: readonly BossSetting[] = LORD_GRIDS[slug],
+): LordRow[] {
+    const { playerLevel } = lordFight(slug);
+    const grey = measuredDecks().find(d => d.id === 'grey')!;
+    const mean = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
+    return settings.map(setting => {
+        const enemy = stagedLord(slug, setting, LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER);
+        const rate = (deck: MeasuredDeckList, seed: number) =>
+            harness(fighter(playerLevel, 'even', deck), enemy, deck, runs, seed).winRate;
+        const rates = seeds.map(seed => rate(grey, seed));
+        const lanes = greyShortfall(rates) > 0
+            ? {}
+            : { lanes: mean(laneDecks().flatMap(deck => seeds.map(seed => rate(deck, seed)))) };
+        return { ...setting, grey: rates, ...lanes };
+    });
+}
+
+const fromTarget = (row: LordRow): number => Math.max(...row.grey.map(g => Math.abs(g - GREY_BAND.target)));
+
+/**
+ * The setting to ship: of those in the band on every seed, the one whose lane decks win least (then the one
+ * nearest the target). With none in the band, the nearest to it.
+ */
+export function lordChoice(rows: readonly LordRow[]): LordRow {
+    const order = (a: LordRow, b: LordRow): number =>
+        greyShortfall(a.grey) - greyShortfall(b.grey)
+        || (a.lanes ?? 1) - (b.lanes ?? 1)
+        || fromTarget(a) - fromTarget(b);
+    return [...rows].sort(order)[0]!;
+}
+
+/** A lord's before and after, every measured deck, at live VITAE. */
+function lordBeforeAfter(slug: LordSlug, runs: number, seeds: readonly number[]): string[] {
+    const fight = lordFight(slug);
+    const live = LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER;
+    const measure = (setting: BossSetting, seed: number) => {
+        const staged = scaleEnemyToLevel(retunedLord(slug, setting), fight.foe.level);
+        return new Map(measuredDecks().map(deck => {
+            const player = fighter(fight.playerLevel, 'even', deck);
+            const stats = harness(player, scaleEnemyVitae(staged, live), deck, runs, seed);
+            const pacing = simulatePacing({
+                player, enemy: staged, deck: deck.cards, policy: 'witness', runs, startSeed: seed, enemyHpMultiplier: live,
+            });
+            return [deck.id, { win: stats.winRate, p10: stats.lowestVitaeFractionP10, turns: pacing.meanTurnsWon }];
+        }));
+    };
+    const read = seeds.map(seed => ({ before: measure(FIRST_SETTING, seed), after: measure(LORD_PICKS[slug], seed) }));
+    return [
+        `| deck | ${seeds.flatMap(s => [`win, seed ${s}`, `turns to kill, seed ${s}`, `lowest-VITAE p10, seed ${s}`]).join(' | ')} |`,
+        `|---|${seeds.flatMap(() => ['---', '---', '---']).join('|')}|`,
+        ...measuredDecks().map(d => `| ${d.id} | ${read.flatMap(r => {
+            const b = r.before.get(d.id)!;
+            const a = r.after.get(d.id)!;
+            return [`${pct(b.win)} → ${pct(a.win)}`, `${num(b.turns)} → ${num(a.turns)}`, `${b.p10.toFixed(2)} → ${a.p10.toFixed(2)}`];
+        }).join(' | ')} |`),
+    ];
+}
+
+/** One lord's section of the report. */
+function lordSection(slug: LordSlug, runs: number, seeds: readonly number[]): string[] {
+    const fight = lordFight(slug);
+    const pick = LORD_PICKS[slug];
+    const rows = lordSearch(slug, runs, seeds);
+    const best = lordChoice(rows);
+    const inBand = rows.filter(r => greyShortfall(r.grey) === 0).sort((a, b) => a.lanes! - b.lanes!);
+    const shipped = rows.find(r => r.vitae === pick.vitae && r.digits === pick.digits)!;
+    const shown = inBand.slice(0, 8);
+    if (!shown.includes(shipped)) shown.push(shipped);
+    const staged = scaleEnemyToLevel(retunedLord(slug, pick), fight.foe.level);
+    const vitae = (s: BossSetting) => Math.round(LORD_BASE[slug].vitae * s.vitae);
+    return [
+        `### ${ENEMY_REGISTRY[slug].name} (\`${fight.nodeId}\`, L${fight.foe.level})`,
+        '',
+        inBand.length > 0
+            ? `${inBand.length} of ${rows.length} settings hold the band on seeds ${seeds.join(' and ')}. Lane decks win least at VITAE x${best.vitae}, digits x${best.digits}.`
+            : `**No searched setting holds the band on both seeds.** The nearest is VITAE x${best.vitae}, digits x${best.digits}.`,
+        `He is shipped at VITAE x${pick.vitae}, digits x${pick.digits}: ${vitae(pick)} VITAE at library level (from ${LORD_BASE[slug].vitae}), ${staged.maxHealth} as staged, ${staged.maxHealth * LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER} in the app.`,
+        '',
+        `| VITAE x | digits x | ${seeds.map(s => `grey, seed ${s}`).join(' | ')} | lane decks, mean |`,
+        `|---|---|${seeds.map(() => '---').join('|')}|---|`,
+        ...shown.map(r => `| ${r.vitae}${r === shipped ? ' (shipped)' : ''} | ${r.digits} | ${r.grey.map(pct1).join(' | ')} | ${r.lanes === undefined ? 'n/a' : pct1(r.lanes)} |`),
+        '',
+        'Before → after, every deck, even spread, live VITAE.',
+        '',
+        ...lordBeforeAfter(slug, runs, seeds),
+        '',
+    ];
+}
+
 /** The report's markdown. */
 export function renderReport(o: { runs: number; searchRuns: number; seed: number; commit: string; date: string }): string {
     const fights = chapterFights();
@@ -371,6 +561,11 @@ export function renderReport(o: { runs: number; searchRuns: number; seed: number
         '',
         ...bossSpreadTable(o.runs, o.seed, 1),
         '',
+        '## The region lords\' numbers',
+        '',
+        `The band: \`grey\` wins ${pct(GREY_BAND.atLeast)} to ${pct(GREY_BAND.atMost)} (aim ${pct(GREY_BAND.target)}) at the even spread and live VITAE, on both seeds, ${o.searchRuns} runs per cell. The settings multiply each lord's first VITAE and first damage and WARD digits. "Lane decks" are every deck but the two grey ones.`,
+        '',
+        ...LORD_SLUGS.flatMap(slug => lordSection(slug, o.searchRuns, seeds)),
         '## The lords against the player\'s level',
         '',
         `Each lord sits at the level a full clear brings to his door: ${lords.join('; ')}.`,
