@@ -95,6 +95,13 @@ describe('the self INFERNO log line (A2)', () => {
 
 // guard-test: 162.3 moved the Saint off its deck, so the wall-math case now reads the Death Beholder's door; the rule it guards did not change.
 describe('the BLIZZARD cut reaches the intent (A3)', () => {
+    it('the foe option stages the Death Beholder in place of the node\'s own foe', () => {
+        const swapped = startRealFight(REAL_DECK_BOSS_FIGHT_FIXTURE, { foe: DECK_BOSS_FOE });
+        const own = startRealFight(REAL_DECK_BOSS_FIGHT_FIXTURE);
+        expect(swapped.enemy.portraitAsset).toBe('death-beholder');
+        expect(own.enemy.portraitAsset).not.toBe('death-beholder');
+    });
+
     it('forwards the engine cut, and 0 with no BLIZZARD', () => {
         // Wall math is a deck foe's readout (a `phases` foe's telegraph carries
         // no number), so this reads the Death Beholder.
