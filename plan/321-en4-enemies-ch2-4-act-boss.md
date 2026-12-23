@@ -31,7 +31,7 @@ This is the stand-in record of the 134.5 (B2) sitting. T was asleep; the lead se
 7. Confirmed by T (2026-12-21): **the Creditor always opens at DEBT 0.** T: "0 for now". No state travels into the fight; the shillings you carry change nothing about it. A shillings link may come back later (Follow-ups).
 8. Stand-in for T (2026-12-21): **one new elite per chapter, drawn per run against the Green Jelly** at the chapter's elite node, as the sea cave draws its three. The Green Jelly stays because the story threads it through all three maps (the root graveyard, the chapel font, the harbour man in the aqueduct). — why: keeps 316's story beats and still gives each chapter an elite of its own.
 9. Stand-in for T (2026-12-21): **levels are starting points for T's tuning session**, as Chapter 1's were: a band per chapter (table below), then 321.10's table. The lords sit at the level a full clear brings to their door (the Saint Beneath's parity, L8 v L8). — why: today's levels 2 to 4 against a level 19 to 22 player make every later fight a formality.
-10. Stand-in for T (2026-12-21): **the Act Boss's level is set by 127.8's band**, the only win-rate target T has written for Act 1: Blood Price half-upgraded above 50%, plain at or below 25%. If no level gives that band, 321.10 records the nearest and files a CRITIQUE row; it never touches cards (D37, D88). — why: 127.8 is T's own measure and waits on this boss.
+10. Stand-in for T (2026-12-21): **the Act Boss's level is set by 127.8's band**, the only win-rate target T has written for Act 1: Blood Price half-upgraded above 50%, plain at or below 25%. If no level gives that band, 321.10 records the nearest and files a CRITIQUE row; it never touches cards (D37, D88). — why: 127.8 is T's own measure and waits on this boss. **Superseded by T (2026-12-22):** no level gave the band (nearest L67: 54% / 29%), so his level follows the player and his own numbers give the band ("The Act Boss and lords retune", under Design).
 11. Stand-in for T (2026-12-21): **names, descriptions and lines below are drafts for T** (D88), marked DRAFT. Portraits for the six new foes and three lords are AI-generated candidates T picks (D?art-licensed); until then a new foe shows the enemy frame engine's fallback, never another foe's face. — why: game words and art are T's.
 12. Stand-in for T (2026-12-21): **the Act Boss blocks the act.** The deep stair's reveal (`ld-18`) plays only after the Creditor is beaten, and his death line hands the last piece to the penitent, setting up D?act1-keeper-takes-lamp. — why: the part plan's Act Boss gate, and the story's last payoff needs the last piece in hand.
 
@@ -182,9 +182,43 @@ Why this is a boss check for 127.8: a plain deck has few big plays, so it borrow
 - The labyrinth is spec 322's.
 - Each region's door fight stays where it is; no map node changes kind.
 
+### The Act Boss and lords retune (T, 2026-12-22)
+
+T's answers at the end of the pilot run that built 321.10: the Creditor gets a **lower level and a stronger base**, and the Collier and the Beaconward are **raised to the level the player really arrives at**. This replaces the lord column of the level bands table and call 10's level search.
+
+**Why he is at L67 today.** 321.10 could move his level only. His VITAE (420 at library level 8) and his moves (authored at level 2) are too small for a level 30 player, so the search kept adding levels. Level grows his VITAE and his damage together, and no single level gave the band.
+
+**The rule for all three lords:** a lord's level is the level a full clear brings to his door (`walkAct1`). Set them in map order, because a raised lord pays more XP and moves every later arrival: the Collier, re-walk, the Beaconward, re-walk, the Creditor. Repeat until a walk changes nothing. Today's walk gives 21, 27 and 30.
+
+**The Creditor's numbers.** At his new level, change only his own VITAE and the damage and WARD digits of his moves and riders, each move's `text` digits kept equal to its numbers. His loop, DANGERs, phase lines, DEBT and Pledge rules, names and lines stay as they are. Starting point, from a throwaway probe (not a committed measurement): L30 with 1.3 times the VITAE (about 1,565 as staged, 546 at library level 8) and 2.75 times the damage and WARD digits.
+
+| Creditor | plain Blood Price | half-upgraded | Elementalist | grey |
+|---|---|---|---|---|
+| L67 as shipped (the report, 300 runs) | 29% | 54% | 86% | 0% |
+| L30, VITAE x1.3, digits x2.75 (600 runs, two seeds) | 25% | 58% | 69% to 72% | 0% |
+| the same at the app's doubled VITAE (300 runs) | 5% | 21% | 67% | 0% |
+
+The band is read at the app's VITAE (T, 2026-12-23; the last row), where the probe is far below it, so the build searches below that setting and takes one that holds with margin on more than one seed. The measured-VITAE numbers stay in the report as a second column.
+
+**The lords at the arrival level** (same probe, 200 runs, measured VITAE):
+
+| Lord | level | grey | plain Blood Price | half-upgraded | Elementalist |
+|---|---|---|---|---|---|
+| Collier | 19 to 21 | 55% to 35% | 99% to 97% | 100% to 99% | 100% to 100% |
+| Beaconward | 20 to 27 | 100% to 68% | 100% to 99% | 100% to 100% | 100% to 100% |
+
+Only their levels move; their numbers stay.
+
+- **Confirmed by T (2026-12-23):** the band is read at the app's VITAE (live VITAE: the foe's measured VITAE times `LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER`, 2 today), what the phone stages, not at the measured VITAE call 10 and 127's A11 read. The probe's L30 setting gives 5% / 21% there, so the search starts weaker than it (less VITAE or smaller digits) and works up.
+- **[T to confirm #2]** The grey starting deck wins 0% against the Creditor. Default: accept it; he is the act's deck check. Alternative: give the grey deck a floor T names.
+
+No card, deck, keyword, relic or engine constant changes, and no normal or elite foe moves (D37, D88).
+
 ## Acceptance
 
 - **A9** Each of the nine new foes has a portrait T picked, with its provenance record (owner-led).
+- **A11** The Collier, the Beaconward and the Creditor each sit at the level a full clear brings to their door, and a test fails when a lord's level and the `walkAct1` arrival level differ.
+- **A12** At that level the Creditor gives the band at the even spread and the app's VITAE (live VITAE, `LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER` times measured): Blood Price half-upgraded wins above 50% and plain at or below 25%, on at least two seeds of 600 runs. `docs/reports/chapter2-4-enemies.md` and the measured report's Act Boss row show it, and the CRITIQUE row "no Creditor level gives the boss check" is closed.
 
 ## Open questions
 
@@ -199,9 +233,14 @@ Why this is a boss check for 127.8: a plain deck has few big plays, so it borrow
 
 ## Chunks
 
-Measure: 1 open · 9 closed · next A11
+Measure: 3 open · 9 closed · next A13
 
 - [ ] **321.9** Portraits for the nine new foes (owner-led) · M · closes A9 · needs — · alias: EN4i
   - The art department makes candidates; T picks; the pick ships with its provenance (D?art-licensed). Held for T.
 
 **Gate note:** tests run capped (vitest `--maxWorkers=2`, jest `--maxWorkers=1`), never a bare `npm run verify`. Every build chunk runs the mechanics and mobile gates and root `npm test`.
+- [ ] **321.11** The Creditor at the player's level, the lords at theirs · M · closes A11, A12 · needs — · alias: EN4k
+  - Lords first, in map order, re-walking after each; then the Creditor's VITAE and digits. Foe data and its tests only.
+  - The sweep in `CLI/chapter2-4-enemies.cli.ts` becomes a search over his VITAE and digits at the fixed level; the report keeps both VITAE columns, reads the band at live VITAE (its band line and `BOSS_BAND` check say so) and drops the "nearest level" wording.
+  - Pin levels as literals in the tests that read them from the source table (`charcoal-wood-foes`, `collier`), and tie the boss's shipped numbers to the search: this closes #2141's three AUDIT rows.
+  - If no setting gives the band, ship the lords, record the nearest and keep the CRITIQUE row open. Never tune cards.
