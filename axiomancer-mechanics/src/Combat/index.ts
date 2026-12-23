@@ -35,7 +35,7 @@ export type {
     CombatManaDie, CombatDieColor,
     CombatCard, CombatVerbClass, CardEffectKind,
     CombatThreatPhase, CombatThreatAction, CombatThreatEffect,
-    CombatOutcome, CombatEvent,
+    CombatOutcome, CombatEvent, IronState, IronTurn, IronWorn,
     CombatSummary, DefeatCause, FinalBlowTier,
     // Intents and signature skills
     CombatIntentType,

@@ -55,9 +55,13 @@ export interface SpecialPayload {
     amount: number;
 }
 
+export type EquipmentRule =
+    | 'scrap-recall' | 'bank-two' | 'any-order-surge' | 'second-die' | 'big-hand' | 'free-twice';
+
 export interface EquipmentDiceFields {
     die?: EquipmentDieChange;
     special?: SpecialPayload;
+    rule?: EquipmentRule;
 }
 
 export interface EquipmentTriggerEffect extends EquipmentDiceFields {

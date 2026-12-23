@@ -45,11 +45,11 @@ import {
 import {
     dieHasStance,
     combatDieCanPower, availableDiceFor, spendDice, availableDieCount,
-    RESERVE_MAX, ripenReserve, materializeFloatingDice,
+    materializeFloatingDice,
 } from './combat.dice';
 import {
     rollUpgradeableDice, rollGoldLeadPair,
-    crackedColorsForTurn, expireCrackedDice, advanceMomentumV2,
+    crackedColorsForTurn, expireCrackedDice,
     isChainStance, tableHasRoom,
     UPGRADEABLE_TABLE_CEILING,
     OVERHEAT_CRACK_CHANCE, SPECIAL_FIRES_ON_USE, SURGE_DIE_PREFIX, COVETED_DIE_PREFIX,
@@ -82,6 +82,10 @@ import {
 } from './combat.card-program';
 import { weatherEvents } from './combat.elements';
 import { equipmentTurnStart, fireEquipment, initEquipmentDice, initEquipmentEffects } from './combat.equipment-effects';
+import { ironHandTarget, ironTurnEndLevy } from './iron/hand-rules';
+import { ironTurnStartDice } from './iron/play-rules';
+import { ironAdvanceSurge, ironBankDice, ironRipenReserve, ironScrap } from './iron/turn-rules';
+import { initIronState, ironTurnReset } from './iron/worn';
 import { spikeEvents } from './combat.spikes';
 import { TANGLE_FREE_REFUSAL, cutGuardGain, soakDealWithWard, unbrokenPayout } from './combat.enemy-words';
 import {
@@ -246,9 +250,10 @@ export function initializeCombatEncounter(
     const openingBranch = commitThreatBranch(threatPhases, 0, clonedEnemy, false);
     if (openingBranch) threatPhases = openingBranch.phases;
 
-    // Draw the opening hand (5) from a shuffled deck.
+    // Draw the opening hand (5, or what a worn rule makes it) from a shuffled deck.
+    const iron = initIronState(clonedPlayer.equipment);
     const shuffled = shuffleCombatDeck(deck);
-    const draw = drawCombatCards(shuffled, [], deck, COMBAT_HAND_SIZE);
+    const draw = drawCombatCards(shuffled, [], deck, ironHandTarget(iron, COMBAT_HAND_SIZE));
 
     let uid = 0;
     const hand = draw.drawn.map(cardId => ({ uid: `c${++uid}`, cardId }));
@@ -319,6 +324,8 @@ export function initializeCombatEncounter(
         ...(equipmentEffects ? { equipmentEffects } : {}),
         // The worn armor's die change and the worn weapon's special payload.
         ...(equipmentDice ? { equipmentDice } : {}),
+        // The worn rule pieces: absent with none worn.
+        ...(iron ? { iron } : {}),
     };
 }
 
@@ -376,6 +383,9 @@ export function startTurn(
     if ((state.permanentWildDice ?? 0) > 0) {
         dice = [...dice, ...rollGoldLeadPair(turn, state, rng)];
     }
+    // A worn rule may deaden a rolled die; floating dice are not rolled.
+    const gate = ironTurnStartDice(state, dice);
+    dice = gate.dice;
     if ((state.floatingDice ?? []).length > 0) {
         dice = [...dice, ...(state.floatingDice ?? []).map(d => ({ ...d, state: 'available' as const }))];
     }
@@ -414,8 +424,9 @@ export function startTurn(
     };
     events.push({ kind: 'turn-dice-rolled', turn, dice });
     events.push({ kind: 'dice-rolled', dice });
+    events.push(...gate.events);
     // The worn gear's "first each turn" triggers re-arm.
-    let started = withLog(equipmentTurnStart(next), events);
+    let started = withLog(ironTurnReset(equipmentTurnStart(next)), events);
     // A foe's LEECH on you ticks at the start of your turn, and can kill you.
     const leeched = enemyWordsPlayerTurnStart(started);
     if (leeched.events.length > 0) {
@@ -444,25 +455,15 @@ export function startTurn(
     return { state: started, events };
 }
 
-/** Ends the turn: at end of round, ONE unspent mana/special tray
- *  die banks to the Reserve (cap RESERVE_MAX), best face first (special >
- *  mana — a banked special still fires its payload when spent from the
- *  Reserve, use-triggered). Unbanked dice simply expire — misses were always
- *  worth 0◆ and unspent mana earns nothing (income is specials + yield
- *  bonuses only, never leftovers). */
+/** Ends the turn: a worn rule's levy on the hand is paid, then unspent dice
+ *  bank to the Reserve (`ironBankDice`: one die, unless a worn rule says
+ *  otherwise). Unbanked dice simply expire. */
 export function endTurn(state: CombatEncounterState): CombatTransition {
     if (state.phase !== 'phase-play') return { state, events: [] };
-    const events: CombatEvent[] = [];
-    let reserve = state.reserve ?? [];
-    if (reserve.length < RESERVE_MAX) {
-        const candidates = state.dice.filter(d => !d.floating && d.state === 'available' && d.face !== 'miss');
-        const best = candidates.find(d => d.face === 'special') ?? candidates[0];
-        if (best) {
-            reserve = [...reserve, { ...best, pips: 0 }];
-            events.push({ kind: 'die-banked', dieId: best.id, color: best.color, pips: 0 });
-        }
-    }
-    const next: CombatEncounterState = { ...state, dice: [], reserve };
+    const levy = ironTurnEndLevy(state);
+    const bank = ironBankDice(levy.state);
+    const events: CombatEvent[] = [...levy.events, ...bank.events];
+    const next: CombatEncounterState = { ...levy.state, dice: [], reserve: bank.reserve };
     return { state: withLog(next, events), events };
 }
 
@@ -662,8 +663,8 @@ function applyBoonAndMomentumV2(
     // 2. Momentum — the three chain colours only (wild/x synthetics never
     // move it: "wilds don't shift it").
     if (isChainStance(stance)) {
-        const result = advanceMomentumV2(state.momentumV2 ?? null, stance);
-        state = { ...state, momentumV2: result.momentum };
+        const result = ironAdvanceSurge(state, stance);
+        state = { ...result.state, momentumV2: result.momentum };
         if (result.broke) {
             events.push({ kind: 'momentum-broken', by: stance });
         } else if (result.surged) {
@@ -684,6 +685,7 @@ function applyBoonAndMomentumV2(
         } else {
             events.push({ kind: 'momentum-advanced', color: stance, length: result.momentum?.length ?? 1 });
         }
+        events.push(...result.events);
     }
 
     if (events.length === 0) return transition;
@@ -713,17 +715,24 @@ export function discardCombatCard(state: CombatEncounterState, uid: string): Com
         }];
         return { state: withLog(state, events), events };
     }
+    // A worn rule acts before the card moves; its scrap may pay nothing.
+    const rule = ironScrap(state, uid);
+    const from = rule.state;
     const scrapsThisTurn = state.scrapsThisTurn ?? 0;
-    const pays = scrapsThisTurn < SCRAP_CONVICTION_CAP_PER_TURN;
-    const conviction = pays ? Math.min(CONVICTION_CAP, state.conviction + 1) : state.conviction;
+    const pays = !rule.free && scrapsThisTurn - (state.iron?.turn.unpaidScraps ?? 0) < SCRAP_CONVICTION_CAP_PER_TURN;
+    const conviction = pays ? Math.min(CONVICTION_CAP, from.conviction + 1) : from.conviction;
     let next: CombatEncounterState = {
-        ...state,
-        hand: state.hand.filter(h => h.uid !== uid),
-        discard: [...state.discard, entry.cardId],
+        ...from,
+        hand: from.hand.filter(h => h.uid !== uid),
+        discard: [...from.discard, entry.cardId],
         conviction,
         scrapsThisTurn: scrapsThisTurn + 1,
+        ...(rule.free && from.iron
+            ? { iron: { ...from.iron, turn: { ...from.iron.turn, unpaidScraps: (from.iron.turn.unpaidScraps ?? 0) + 1 } } }
+            : {}),
     };
     const events: CombatEvent[] = [
+        ...rule.events,
         { kind: 'conviction-gained', amount: pays ? 1 : 0, total: conviction, reason: 'scrap', cardId: entry.cardId },
     ];
     // "If this card is discarded" fires on the scrap as on a random discard.
@@ -1975,22 +1984,18 @@ export function processBetweenPhases(
 
     // Fate Engine — RESERVE dice RIPEN: +1 pip per threat phase survived
     // (cap RESERVE_PIP_CAP). Holding a die through a telegraph is the gamble.
-    let reserve = omenState.reserve ?? [];
-    if (reserve.length > 0) {
-        const ripened = ripenReserve(reserve);
-        reserve = ripened.reserve;
-        for (const id of ripened.ripenedIds) {
-            events.push({ kind: 'die-ripened', dieId: id, pips: reserve.find(d => d.id === id)?.pips ?? 0 });
-        }
-    }
+    const ripened = ironRipenReserve(omenState);
+    const reserve = ripened.reserve;
+    events.push(...ripened.events);
 
     // 5. Refill the hand up to COMBAT_HAND_SIZE (keep-hand rule):
-    //    unplayed cards STAY in hand and occupy draw room, so holding a card
+    //    A worn rule may raise or lower that target (`ironHandTarget`).
+    //    Unplayed cards STAY in hand and occupy draw room, so holding a card
     //    is a real cost — a dead card clogs the hand until it is played or
     //    scrapped. `bonusDraw` lets a caller raise the refill target (no
     //    live caller does today).
     const keptHand = omenState.hand;
-    const refillTarget = COMBAT_HAND_SIZE + bonusDraw;
+    const refillTarget = ironHandTarget(omenState.iron, COMBAT_HAND_SIZE) + bonusDraw;
     const draw = drawCombatCards(
         omenState.drawPile, omenState.discard, programDrawFallback(omenState),
         Math.max(0, refillTarget - keptHand.length), rng,
