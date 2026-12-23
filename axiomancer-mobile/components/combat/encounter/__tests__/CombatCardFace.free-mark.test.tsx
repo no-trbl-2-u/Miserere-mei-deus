@@ -114,7 +114,7 @@ describe('the mark over every lane card', () => {
         expect(screen.queryByTestId('combat-free-mark-legend')).toBeNull();
     });
 
-    it('prints the legend of the hexagon it draws: one for "either", two for "both"', () => {
+    it('prints a hexagon legend for a drawn hexagon, and the two-hexagon legend for a "both amounts" card', () => {
         render(<FreeMarkLegend face={vmOf(idOf('Cornered')).face.freeFace} />);
         expect(screen.getByTestId('combat-free-mark-legend')).toHaveTextContent(/^HEXAGON n\|m: /);
         screen.unmount();
