@@ -151,6 +151,37 @@ describe('the Anvil: the smith\'s own iron', () => {
         expect(after.currency).toBe(0);
     });
 
+    it('an iron-only visit shows the traded chip in the ledger, never LEFT AS FOUND', () => {
+        const { r } = anvilAt('bw-t4', GREY_WEAPON_ID, [], IRON_PRICE);
+        fireEvent.press(r.getByTestId('blacksmith-iron-offer'));
+        fireEvent.press(r.getByTestId(`blacksmith-iron-weapon-${GREY_WEAPON_ID}-worn`));
+        fireEvent.press(r.getByTestId('blacksmith-iron-yes'));
+        fireEvent.press(r.getByTestId('blacksmith-continue'));
+        fireEvent.press(r.getByTestId('blacksmith-leave'));
+        expect(r.getByText(`TRADED: ${piece(GREY_WEAPON_ID).name} → ${piece(HOOK).name}`)).toBeTruthy();
+        expect(r.queryByText('LEFT AS FOUND')).toBeNull();
+    });
+
+    it('trades with exactly 40 shillings and refuses with 39', () => {
+        expect(IRON_PRICE).toBe(40);
+        const exact = anvilAt('bw-t4', GREY_WEAPON_ID, [], 40);
+        fireEvent.press(exact.r.getByTestId('blacksmith-iron-offer'));
+        fireEvent.press(exact.r.getByTestId(`blacksmith-iron-weapon-${GREY_WEAPON_ID}-worn`));
+        fireEvent.press(exact.r.getByTestId('blacksmith-iron-yes'));
+        fireEvent.press(exact.r.getByTestId('blacksmith-continue'));
+        fireEvent.press(exact.r.getByTestId('blacksmith-leave'));
+        fireEvent.press(exact.r.getByTestId('blacksmith-claim'));
+        expect(playerOf(exact.store).equipment.weapon?.id).toBe(HOOK);
+        expect(playerOf(exact.store).currency).toBe(0);
+        exact.r.unmount();
+
+        const short = anvilAt('bw-t4', GREY_WEAPON_ID, [], 39);
+        fireEvent.press(short.r.getByTestId('blacksmith-iron-offer'));
+        expect(short.r.queryByTestId('blacksmith-iron-pick')).toBeNull();
+        expect(short.r.getByTestId('blacksmith-iron-reason')).toHaveTextContent(/can't cover the 40/);
+        expect(playerOf(short.store).currency).toBe(39);
+    });
+
     it('charges a die service and the iron together', () => {
         const { store, r } = anvilAt('bw-t4', GREY_WEAPON_ID, [], 45);
         fireEvent.press(r.getByTestId('blacksmith-iron-offer'));
@@ -229,10 +260,14 @@ describe.each(Object.entries(IRON_ARMOR_NODES))('the Shop at %s: the armor only 
             </GameStoreProvider>,
         );
         expect(r.getByText(villageKeeperLines(node).shopkeeper)).toBeTruthy();
+        expect(equipmentShop.pieceIds).toHaveLength(3);
         for (let i = 1; i < equipmentShop.pieceIds.length; i += 1) {
             fireEvent.press(r.getByTestId('village-gear-peek-next'));
         }
-        expect(equipmentShop.pieceIds.at(-1)).toBe(armorId);
+        expect(equipmentShop.pieceIds[2]).toBe(armorId);
+        expect(r.getByTestId('village-gear-counter')).toHaveTextContent('3 of 3');
+        expect(r.getByTestId(`village-equipment-${armorId}-panel`)).toHaveTextContent(new RegExp(piece(armorId).name));
+        expect(r.getByTestId(`village-equipment-${armorId}-price`)).toHaveTextContent('40 SHILLINGS');
         expect(r.getByText(VILLAGE_IRON_ARMOR_LINES[node]!)).toBeTruthy();
         expect(r.queryByText(villageKeeperLines(node).shopkeeper)).toBeNull();
     });
