@@ -114,10 +114,10 @@ describe('A4 — the Collier plays exactly his table', () => {
 });
 
 describe('his moves at the door', () => {
-    it('Bank the Kiln: WARD 14, UNBROKEN BARNACLE 1', () => {
+    it('Bank the Kiln: WARD 15, UNBROKEN BARNACLE 1', () => {
         const res = foeTurn(at('Bank the Kiln'));
         expect(res.lost).toBe(0);
-        expect(res.next.enemyWords?.ward).toBe(14);
+        expect(res.next.enemyWords?.ward).toBe(15);
         expect(res.next.enemyWords?.unbroken).toMatchObject({ barnacle: 1 });
     });
 
@@ -126,7 +126,7 @@ describe('his moves at the door', () => {
         expect(threatHits(s)).toEqual([7]);
         expect(threatHits(withWard(s, 1))).toEqual([11]);
         expect(foeTurn(s).lost).toBe(7);
-        expect(foeTurn(withWard(s, 14)).lost).toBe(11);
+        expect(foeTurn(withWard(s, 15)).lost).toBe(11);
     });
 
     it('Bank then Rake: the WARD you leave standing makes the Rake 11, the WARD you break keeps it 7', () => {
@@ -161,13 +161,13 @@ describe('his moves at the door', () => {
         expect(foeTurn(four).lost).toBe(12);
     });
 
-    it('Only the Looking: 16, or 24 with no GUARD up', () => {
+    it('Only the Looking: 17, or 25 with no GUARD up', () => {
         const s = at('Only the Looking', 3);
-        expect(threatHits(s)).toEqual([24]);
-        expect(foeTurn(s).lost).toBe(24);
+        expect(threatHits(s)).toEqual([25]);
+        expect(foeTurn(s).lost).toBe(25);
         const guarded = { ...s, guard: 5 };
-        expect(threatHits(guarded)).toEqual([16]);
-        expect(foeTurn(guarded).lost).toBe(11);
+        expect(threatHits(guarded)).toEqual([17]);
+        expect(foeTurn(guarded).lost).toBe(12);
     });
 });
 
