@@ -9,7 +9,7 @@ import { describe, expect, it } from 'vitest';
 
 import {
     ACT_BOSS_NODE, BOSS_GRID, BOSS_PICK, CHAPTERS, SEARCH_RUNS, SEARCH_SEED, SEARCH_SEED_OFFSETS, bandShortfall,
-    bossSearch, chapterFights, chapterRows, nearestBandSetting, retunedBoss,
+    bossSearch, chapterFights, chapterRows, nearestBandSetting, retunedBoss, serializeSearchRecord,
 } from './chapter2-4-enemies.cli';
 import record from './chapter2-4-enemies.search.json';
 import { measuredDecks } from '../Combat/combat.measured-truth';
@@ -96,4 +96,8 @@ describe('chapter2-4-enemies tuning table', () => {
             + '--write=../docs/reports/chapter2-4-enemies.md` and commit the report and the record')
             .toEqual(recorded.seeds);
     }, 120_000);
+
+    it('serializes the search record so that it reads back the same', () => {
+        expect(JSON.parse(serializeSearchRecord(record))).toEqual(record);
+    });
 });

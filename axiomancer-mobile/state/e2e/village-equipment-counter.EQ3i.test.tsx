@@ -48,7 +48,7 @@ function makeStore(currency: number, stocked = true): AppStore {
                     kind: 'village',
                     villageName: 'The Fishing Hamlet',
                     merchants: [],
-                    ...(stocked ? { equipmentShop: villageEquipmentShopFor({ ...base, player }, 'bw-t4') } : {}),
+                    ...(stocked ? { equipmentShop: villageEquipmentShopFor({ ...base, player }, 'bw-m5') } : {}),
                 } as never,
             },
         },

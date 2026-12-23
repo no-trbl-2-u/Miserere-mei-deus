@@ -703,14 +703,20 @@ Creditor 31. Each lord sits at the level a full clear brings to his door
   cards from the player's reward pool at 6 shillings each, seeded by the run
   and the node so a village offers the same three all run (each sells once a
   visit), and removes a card for 5, 10, 15 … shillings
-  (`CARD_REMOVAL_PRICING`). It sells no items and buys nothing back. Every
+  (`CARD_REMOVAL_PRICING`). Its equipment counter sells up to two lane
+  weapons or armors the player does not carry, at 40 shillings; the harbour
+  town adds the Wreck-Salvor's Harness and the Falls the Dark-Rule Habit
+  (`IRON_ARMOR_NODES`, `Items/iron-trade.ts`). It buys nothing back. Every
   refusal (a short purse, rested this visit, the deck floor) is shown.
 - **The Anvil** (the village's third counter; `ANVIL_VERB_PRICING`,
   `World/Blacksmith/blacksmith.engine.ts`): HONE turns a miss face to mana
   (3 shillings), TEMPER a mana face to special (5), SWAP changes a die's
   gear (8). This is the only way dice grow. It also upgrades one card a
   visit for 5 shillings (Phase UP1e), on the rest site's upgrade screen;
-  refused when the purse is short or no card can take another upgrade.
+  refused when the purse is short or no card can take another upgrade. Four
+  smiths also trade one weapon of their own for 40 shillings and a weapon
+  handed over, one a visit (`Items/iron-trade.ts`); the engine carries the
+  trade and no screen offers it yet.
 - **Items** are healing potions (`Items/consumable.library.ts`): Minor 10
   VITAE (15 below half), Healing 20 (30), Greater 50 (75).
 - **Is X reachable in play?** `npm run roster-health -w axiomancer-mechanics`
