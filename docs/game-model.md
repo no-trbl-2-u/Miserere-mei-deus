@@ -715,8 +715,8 @@ Creditor 31. Each lord sits at the level a full clear brings to his door
   visit for 5 shillings (Phase UP1e), on the rest site's upgrade screen;
   refused when the purse is short or no card can take another upgrade. Four
   smiths also trade one weapon of their own for 40 shillings and a weapon
-  handed over, one a visit (`Items/iron-trade.ts`); the engine carries the
-  trade and no screen offers it yet.
+  handed over, one a visit (`Items/iron-trade.ts`), offered on the Anvil's
+  screen below the card upgrade.
 - **Items** are healing potions (`Items/consumable.library.ts`): Minor 10
   VITAE (15 below half), Healing 20 (30), Greater 50 (75).
 - **Is X reachable in play?** `npm run roster-health -w axiomancer-mechanics`
