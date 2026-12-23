@@ -99,6 +99,13 @@
 
 ## Pending
 
+### [ ] [finding] `keywords.ts:233`: The TWO HEXAGONS entry defines an amount as a number, "all", or "the 1x a bare 'your THORNS'… (PR #2164 review, 2026-12-23)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2164 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2164#issuecomment-7978224452). `axiomancer-mobile/state/combat/keywords.ts:233`: [a1:logic][control] The TWO HEXAGONS entry defines an amount as a number, "all", or "the 1x a bare 'your THORNS' means", but Bristling Blow's second hexagon shows `½` (from "half your THORNS"), which the entry never explains; the bare-THORNS 1x sits on the PAID side. "all" shows in no hexagon on the six cards, and the 1x on Thornwall, Mended Wrath and Cool the Burn comes from `=` or a bare BLIZZARD, not THORNS. The legend under the opened face (`FreeFaceMark.tsx:172`) reads this entry, so the weakest blind-read card (Bristling Blow, 3.0) gets the least accurate text.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [tests] `CombatBoard.iron-rules.test.tsx:176`: The new Surge popup and broken-chain cases pass on the merge base (could-not-fail); they pin 327.7… (PR #2179 review, 2026-12-23) — closed 2026-12-23: not reproduced; the Surge popup and broken-chain cases are on main and guard it
 - category: tests
 - impact: 5
