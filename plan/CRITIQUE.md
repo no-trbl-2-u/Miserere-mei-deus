@@ -67,6 +67,15 @@
 
 ## Pending
 
+### [MED] docs / loop — four files still say the loop is off until NX1i, which T closed
+- pass: `/oversight`, 2026-12-23
+- viewport: n/a
+- category: docs
+- observation: `march` and `night` are enabled on GitHub, but the text still says they are disabled and that nobody runs `/next` unattended.
+- evidence: AGENTS.md ("From the cut-over until NX1i"), `.github/workflows/README.md` (the `march.yml` and `night.yml` rows), and the NX1i comments in those two workflows.
+- suggested fix: say the loop is on, and drop the NX1i wording.
+- source: T, via `/oversight`
+
 ### [MED] combat / mobile — Transfusion's PAID line is cut off on the hand card
 - pass: 326.3 blind read (web export, 2026-12-23); not caused by PR #2164
 - viewport: mobile
@@ -83,6 +92,7 @@
 - observation: at L31 (the player's level) and the app's VITAE, the band (Blood Price half-upgraded above 50%, plain at or below 25%, even spread, two seeds of 600 runs) is met by none of 72 VITAE and digit settings. He ships at the nearest, VITAE x0.65 and digits x3.75: seed 1 plain 23.8% and half 49.3%, seed 1001 plain 24.5% and half 51.5%. The two decks are only about 25 to 28 points apart wherever plain is near 25%, so run noise (about 2 points) decides the last point. The grey deck wins 0%.
 - evidence: docs/reports/chapter2-4-enemies.md, "The Act Boss's numbers"
 - suggested fix: T's call. Widen the band (plain 25% or less with half 45% or more), or change something outside the chunk's limits (his DEBT or Pledge numbers, or the cards).
+- answered: T, 2026-12-23 (`/oversight`): rework his DEBT, by a sim search for the best numbers. Plotted on spec 321 (alias EN4m); not `/iterate`'s to fix.
 - source: chunks 321.10, 321.11
 
 ### [LOW] /satchel — the worn relic's grant line is cut off with an ellipsis ("GRANTS THE OPEN HA...")
