@@ -117,8 +117,23 @@ A word outside every list here is still a lint failure, and a new word is T's ca
 
 ## 7. FREE lines
 
-The same rules. The goal is a FREE line made of glyphs alone, one to three keywords; 62 of 104 already are, and the
-rest wait for T's FREE session (spec 137, Follow-ups).
+The same rules. The goal is a FREE line made of glyphs alone, one or two keywords; the rest wait for T's FREE
+session (spec 326.4).
+
+The card's corner draws the line as one mark, decided from the two printed lines (`free-face.engine.ts`):
+
+| The FREE line is | The mark |
+|---|---|
+| one keyword and an amount | the glyph and the amount |
+| two keywords, each with an amount | a split tile, a half for each |
+| the PAID line with one other amount | an ivory hexagon with that amount |
+| the PAID line with `or` amounts | one hexagon, `n\|m` |
+| the PAID line with another multiplier on a keyword | the keyword's glyph and a small hexagon |
+| the PAID line with two other amounts | two hexagons (not drawn yet: today's pill) |
+| anything else | today's pill, until the line is rewritten |
+
+On a hexagon card the PAID amounts it replaces are boxed. On a mark, `=` is printed `1×` and `half` is `½`; a
+duration is left off. An upgrade that changes an amount colours it, boxed or not.
 
 ## 8. What the glossary carries
 
@@ -131,7 +146,9 @@ system notes under its NO DIE / +DIE rows (T, 2026-11-01), so these sit in the s
 - `VULNERABLE N%` means N% more damage from every hit;
 - DISCARD is always random;
 - `at half your VITAE` means half or less;
-- GLOBAL lasts 3 turns played FREE and the whole combat PAID.
+- GLOBAL lasts 3 turns played FREE and the whole combat PAID;
+- what the split tile, the hexagon, `n|m`, two hexagons and the boxed number mean;
+- EXILE and DISCARD on a PAID line belong to the PAID play alone.
 
 ## 9. Retired forms
 

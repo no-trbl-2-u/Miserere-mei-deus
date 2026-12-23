@@ -37,6 +37,7 @@ import type { PressableProps, StyleProp, ViewStyle } from 'react-native';
 
 import { CardKeywordLedger } from '@/components/card/CardKeywordLedger';
 import { CombatCardFace } from '@/components/combat/encounter/CombatBoard';
+import { FreeMarkLegend } from '@/components/combat/encounter/FreeFaceMark';
 import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
 import { KitBackdrop } from '@/components/experience/KitBackdrop';
@@ -172,7 +173,7 @@ export function CombatRewardsOverlay({
                                 testID={`combat-reward-${card.cardId}`}
                                 accessibilityRole="button"
                                 accessibilityState={{ selected: on }}
-                                accessibilityLabel={`${card.name}, ${RARITY_LABEL[band]}, ${card.stance} card. ${card.detail.outcomeLine}. ${SPOILS_TILE_HINT}${on ? ', selected' : ''}`}
+                                accessibilityLabel={`${card.name}, ${RARITY_LABEL[band]}, ${card.stance} card. ${card.detail.outcomeLine}.${card.face.freeFace && !card.face.isGlobal ? ` Free: ${card.face.freeHeroText}.` : ''} ${SPOILS_TILE_HINT}${on ? ', selected' : ''}`}
                                 style={[
                                     styles.offerFrame,
                                     {
@@ -298,6 +299,7 @@ export function CombatRewardsOverlay({
                     <View style={[styles.previewPanel, { borderColor: previewCard.face.categoryColor }]} testID="combat-reward-preview-panel">
                         <ScrollView contentContainerStyle={styles.previewScroll}>
                             <CombatCardFace card={previewCard} width={PREVIEW_W} height={PREVIEW_H} large />
+                            <FreeMarkLegend face={previewCard.face.freeFace} />
                             {/* The face carries only KEYWORD · value, so the preview states the two plays itself —
                                 "nothing is committed to the run unread" still has to hold. */}
                             <View style={styles.previewPlays}>

@@ -29,6 +29,11 @@ export const HUE = {
     medallionBg: '#0c0a06',
     medallionDeep: '#070509',
 
+    // The card's FREE marks and the boxed amount on its PAID line
+    markIvory: '#ece3cc',
+    markUpgradeOnIvory: '#6e5200',
+    paidPill: '#574a7d',
+
     // Combat feedback (floaters, intents, status glyphs, outcomes)
     damageRed: '#e2543b',
     tickPurple: '#a86bdc',

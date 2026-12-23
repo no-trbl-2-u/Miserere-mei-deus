@@ -382,7 +382,7 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
                             card={preview.afterCard}
                             width={NEW_W}
                             height={NEW_H}
-                            changed={{ paid: preview.changed.paid, free: preview.changed.free, ink: gold }}
+                            changed={{ ...preview.changed, ink: gold }}
                         />
                     </View>
                 </View>

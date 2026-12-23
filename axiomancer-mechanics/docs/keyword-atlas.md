@@ -185,6 +185,10 @@ in `SYSTEM_GLOSSARY`.
 
 | term | what it is |
 |---|---|
+| SPLIT TILE | A card's corner split in two: the FREE play does both halves. |
+| HEXAGON | The FREE play is the PAID line with the hexagon's number in place of the boxed one. `HEXAGON n\|m` is one or the other. |
+| TWO HEXAGONS | Two numbers of the PAID line replaced at once. |
+| BOXED NUMBER | A PAID amount the FREE hexagon swaps. |
 | CONVICTION ◆ | A spend-anytime resource banked from unspent dice and overflow. It never decays. |
 | RESERVE & PIPS | Up to 2 dice held between phases instead of played. Each gains +1 pip per phase it survives, spent for extra intensity or Guard. |
 | WILD / X | A WILD die (the gold die) counts as any color. A dead X die (a miss face) powers nothing. |

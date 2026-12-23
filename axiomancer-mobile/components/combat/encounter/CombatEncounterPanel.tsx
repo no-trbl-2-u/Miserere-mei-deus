@@ -37,6 +37,7 @@ import {
 } from '@mechanics';
 
 import { CardKeywordLedger } from '@/components/card/CardKeywordLedger';
+import { FreeMarkLegend } from '@/components/combat/encounter/FreeFaceMark';
 import { CombatBoard, CombatCardFace, OutcomeText, HAND_CARD_W, HAND_CARD_H, type DragController, type DragPayload, type Rect } from '@/components/combat/encounter/CombatBoard';
 import { useDragInterruptRecovery } from '@/components/combat/encounter/useDragInterruptRecovery';
 import { startDragSpan, type DragSpanEnd, type DragSpanKind, type DragSpanOutcome } from '@/lib/monitoring';
@@ -1006,6 +1007,7 @@ export function CombatEncounterPanel({
                                 </View>
                                 <CombatCardFace card={detailCard} width={detailCardW} height={Math.round(detailCardW * 1.43)} large />
                             </View>
+                            <FreeMarkLegend face={detailCard.face.freeFace} />
                             {/* (3) the NO-DIE / +DIE fork. The face is bare, so this is the
                                 only place a player can read what the card actually does. Keywords bold out of the sentence and are defined
                                 in the ledger at the top. */}
