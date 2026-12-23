@@ -153,8 +153,10 @@ export function FreeFaceMark({ face, ink, large, changed, changedInk }: {
 }
 
 /** The rules-glossary entry that explains a mark, or null for a mark that
- *  needs none. */
-export function freeMarkEntry(face: FreeFace | undefined): { term: string; def: string } | null {
+ *  needs none, or one this file does not draw (a legend never describes a
+ *  hexagon that is not on the face). */
+export function freeMarkEntry(shown: FreeFace | undefined): { term: string; def: string } | null {
+    const face = drawnFreeFace(shown);
     const term = face?.mark === 'tile' ? 'SPLIT TILE'
         : face?.mark === 'multiplier' ? 'HEXAGON'
             : face?.mark === 'hex' ? (face.form === 'one' ? 'HEXAGON' : face.form === 'either' ? 'HEXAGON n|m' : 'TWO HEXAGONS')
