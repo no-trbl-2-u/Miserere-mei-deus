@@ -1,0 +1,24 @@
+{
+  "generated_by": "scripts/devlog-shots.mjs",
+  "date": "2026-12-23",
+  "since": "6fbd61d",
+  "sinceDate": "2026-12-20",
+  "shots": [
+    {
+      "screen": "cutscene",
+      "before": true,
+      "ratio": 0.20212966338558755
+    },
+    {
+      "screen": "exploration",
+      "before": true,
+      "ratio": 0.19428241584639688
+    },
+    {
+      "screen": "travel",
+      "before": true,
+      "ratio": 0.11864442824158464
+    }
+  ],
+  "catalogEvidence": true
+}
