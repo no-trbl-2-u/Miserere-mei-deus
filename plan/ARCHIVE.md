@@ -994,3 +994,5 @@
 - 2026-12-22 · 190.6 (alias: NT1f) · First narrate tuning round staged; nothing proposed · cbee8734..da3f8b50 (#2155)
 - 2026-12-22 · 326.1 (alias: FF1a) · One presenter decides each FREE line's mark, pinned · 729452d8..729452d8 (#2156)
 - 2026-12-21 · 323.1 (alias: LS1a) · Defender and Merciful join the measured-truth decks and 20-of-30 families · c93563c1..c93563c1 (#2114)
+- 2026-12-23 · 321.11 (alias: EN4k) · Lords sit at the player's level; boss nearest band · dae9e66b..c72cb1fb (#2162)
+- 2026-12-23 · 326.2 (alias: FF1b) · Split tiles, hexagons and boxed numbers on card faces · 342fc370..79ce1b3b (#2160)

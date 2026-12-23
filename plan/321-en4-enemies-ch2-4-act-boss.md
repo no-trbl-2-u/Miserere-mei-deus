@@ -217,8 +217,6 @@ No card, deck, keyword, relic or engine constant changes, and no normal or elite
 ## Acceptance
 
 - **A9** Each of the nine new foes has a portrait T picked, with its provenance record (owner-led).
-- **A11** The Collier, the Beaconward and the Creditor each sit at the level a full clear brings to their door, and a test fails when a lord's level and the `walkAct1` arrival level differ.
-- **A12** At that level the Creditor gives the band at the even spread and the app's VITAE (live VITAE, `LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER` times measured): Blood Price half-upgraded wins above 50% and plain at or below 25%, on at least two seeds of 600 runs. `docs/reports/chapter2-4-enemies.md` and the measured report's Act Boss row show it, and the CRITIQUE row "no Creditor level gives the boss check" is closed.
 
 ## Open questions
 
@@ -233,14 +231,9 @@ No card, deck, keyword, relic or engine constant changes, and no normal or elite
 
 ## Chunks
 
-Measure: 3 open · 9 closed · next A13
+Measure: 1 open · 11 closed · next A13
 
 - [ ] **321.9** Portraits for the nine new foes (owner-led) · M · closes A9 · needs — · alias: EN4i
   - The art department makes candidates; T picks; the pick ships with its provenance (D?art-licensed). Held for T.
 
 **Gate note:** tests run capped (vitest `--maxWorkers=2`, jest `--maxWorkers=1`), never a bare `npm run verify`. Every build chunk runs the mechanics and mobile gates and root `npm test`.
-- [ ] **321.11** The Creditor at the player's level, the lords at theirs · M · closes A11, A12 · needs — · alias: EN4k
-  - Lords first, in map order, re-walking after each; then the Creditor's VITAE and digits. Foe data and its tests only.
-  - The sweep in `CLI/chapter2-4-enemies.cli.ts` becomes a search over his VITAE and digits at the fixed level; the report keeps both VITAE columns, reads the band at live VITAE (its band line and `BOSS_BAND` check say so) and drops the "nearest level" wording.
-  - Pin levels as literals in the tests that read them from the source table (`charcoal-wood-foes`, `collier`), and tie the boss's shipped numbers to the search: this closes #2141's three AUDIT rows.
-  - If no setting gives the band, ship the lords, record the nearest and keep the CRITIQUE row open. Never tune cards.
