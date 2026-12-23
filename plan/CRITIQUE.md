@@ -1,7 +1,7 @@
 # Critique log
 
-> Last pass: 2026-12-22 at commit 2ea68ff43
-> Pass count: 135
+> Last pass: 2026-12-23 at commit 67b8f4edc
+> Pass count: 136
 
 > External-observer feedback for Axiomancer. Populated by
 > `/critique` (which drives the local expo-web build with the
