@@ -86,6 +86,8 @@ const ALLOWED = new Set([
     path.join('axiomancer-mechanics', 'src', 'Cards', 'library', 'merciful.cards.ts'),
     path.join('axiomancer-mechanics', 'src', 'Cards', 'e2e', 'merciful.engine.test.ts'),
     path.join('axiomancer-mechanics', 'src', 'Cards', 'e2e', 'merciful-lines.engine.test.ts'),
+    // The Hammer's cap and the Habit's doubling are pinned on uncapped, X and discard lines; only trial cards have them.
+    path.join('axiomancer-mechanics', 'src', 'Combat', 'e2e', 'iron-plays.engine.test.ts'),
     path.join('axiomancer-mobile', 'assets', 'images', 'cards', 'index.ts'),
     // The upgrade picker's test needs upgradable cards with paid and free changes; only trial cards have them.
     path.join('axiomancer-mobile', 'components', 'upgrade', '__tests__', 'CardUpgradePicker.test.tsx'),

@@ -71,6 +71,8 @@ export type {
 // lethal blow on a normal or elite foe may ask spare or finish instead.
 export {
     initializeCombatEncounter, rollEncounterDice, playCombatCard,
+    // The Cradle Hammer: may this PAID attack take a second die, and what would it add
+    secondDieOffer,
     resolveThreatPhase, processBetweenPhases,
     getCard,
     handCards, buildCombatSummary, finalBlowTier,
@@ -127,6 +129,7 @@ export {
     DEFAULT_DIE_GEAR, activeDieGear,
 } from './Combat';
 export type { UpgradeableDieGear, EliteReward, EliteRewardUpgrade, RewardLaneSlots } from './Combat';
+export type { SecondDieOffer } from './Combat';
 // Stat scaling.
 export {
     scaleAmount, scaleFor, statFor, scaleRider, scaleCardForStats,
