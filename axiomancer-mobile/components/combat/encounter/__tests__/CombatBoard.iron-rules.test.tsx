@@ -153,3 +153,18 @@ describe('iron-fired', () => {
         expect(screen.getByTestId(`combat-gear-${GREY_WEAPON_ID}`).props.accessibilityLabel).toContain('Fired 0 times');
     });
 });
+
+describe('the six rule pieces on the gear chips', () => {
+    const cases: Array<[string, string]> = [
+        ['weapon-boat-breakers-hook', 'First scrap: swap with top discard, no Conviction · Special: +2 Conviction'],
+        ['weapon-colliers-rake', 'Bank 2 dice. Banked dice gain no pips · Special: +2 Conviction'],
+        ['weapon-climbers-irons', 'Surge: any order. Broken chain: -1 Conviction · Special: +2 Conviction'],
+        ['weapon-cradle-hammer', 'Second die: DEAL twice (max +16). Hand 4 · Special: +2 Conviction'],
+        ['armor-wreck-salvors-harness', 'Hand 6. Turn end: 1 VITAE per card held, never last'],
+        ['armor-dark-rule-habit', 'First FREE Attack or Skill twice. Gold die: special only'],
+    ];
+    it.each(cases)('%s has a chip that says its rule', (id, line) => {
+        const { combat } = fight(id);
+        expect(buildCombatViewModel(combat).gear.find((g) => g.itemId === id)?.line).toBe(line);
+    });
+});
