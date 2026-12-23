@@ -19,7 +19,7 @@ import type { Equipment } from '../../Items/types';
 import { deepClone } from '../../Utils';
 import { initProgramLedger } from '../combat.card-program';
 import {
-    discardCombatCard, endTurn, initializeCombatEncounter, playCombatCard, processBetweenPhases, rollEncounterDice,
+    discardCombatCard, endTurn, initializeCombatEncounter, playCombatCard, processBetweenPhases, resolveThreatPhase, rollEncounterDice,
 } from '../combat.engine';
 import type { CombatEncounterState } from '../combat.encounter.types';
 
@@ -71,6 +71,15 @@ describe('the hand target', () => {
         }
     });
 
+    it.each(cases)('refills through a whole turn with %s', (_name, weapon, armor, size) => {
+        let state = inPlay(fight(weapon, armor));
+        for (const card of state.hand.slice(0, 3)) state = discardCombatCard(state, card.uid).state;
+        expect(state.hand).toHaveLength(size - 3);
+        const next = resolveThreatPhase(endTurn(state).state).state;
+        expect(next.finalOutcome).toBeNull();
+        expect(next.hand).toHaveLength(size);
+    });
+
     it.each(cases)('discards nothing from a hand above the target with %s', (_name, weapon, armor) => {
         const state = inPlay(fight(weapon, armor));
         const hand = held(Array<string>(9).fill('strike-body'));
@@ -100,7 +109,7 @@ describe('the hand target', () => {
 describe('the Harness levy', () => {
     const start = (deck?: string[]) => inPlay(fight(greyPair().weapon, harness(), deck));
 
-    it('takes 1 VITAE per card held, before the dice bank', () => {
+    it('takes 1 VITAE per card held', () => {
         const state = start();
         const ended = endTurn(state);
         expect(ended.state.player.health).toBe(state.player.health - 6);
@@ -110,6 +119,12 @@ describe('the Harness levy', () => {
         });
         expect(ended.state.log).toContainEqual(ended.events[0]);
         expect(levied(ended.events)).toHaveLength(1);
+    });
+
+    it('is paid before the dice bank', () => {
+        const ended = endTurn(start());
+        expect(ended.events.map(e => e.kind)).toEqual(['iron-fired', 'die-banked']);
+        expect(ended.state.log.slice(-2)).toEqual(ended.events);
     });
 
     it('charges for every card above the target, Curses and Barnacles included', () => {
