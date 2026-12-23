@@ -111,12 +111,13 @@
 
 ## Pending
 
-### [ ] [debt] `chapter2-4-enemies.engine.test.ts:74`: The neighbours test re-runs 5 settings x 2 seeds x 600 runs (about 95 to 140s of sim) in the unit… (PR #2162 review, 2026-12-23)
+### [x] [debt] `chapter2-4-enemies.engine.test.ts:74`: The neighbours test re-runs 5 settings x 2 seeds x 600 runs (about 95 to 140s of sim) in the unit… (PR #2162 review, 2026-12-23)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2162 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2162#issuecomment-7977103776). `axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts:74`: [a2:seams][tests] The neighbours test re-runs 5 settings x 2 seeds x 600 runs (about 95 to 140s of sim) in the unit suite and showed a vitest worker onTaskUpdate timeout once, so it can flake CI; it also would not catch BOSS_PICK drifting to another locally nearest cell.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- fixed 2026-12-23: `--write` commits the full search as `chapter2-4-enemies.search.json`; the suite applies the pick rule to all 72 cells and re-measures only the picked one. The file took 60.8s before and 15.1s after on the same machine.
 
 ### [ ] [finding] `FreeFaceMark.tsx:160`: `freeMarkEntry` returns the TWO HEXAGONS legend for a hex with form `both`, which `drawnFreeFace`… (PR #2160 review, 2026-12-23)
 - category: finding
