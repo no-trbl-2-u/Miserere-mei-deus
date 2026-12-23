@@ -40,6 +40,7 @@ needs are done):
 
 
 
+- **323.12** · LS1l: the Merciful's voted lines, six cards (T's ballot, 2026-12-23)
 - **163.3** · TK1c: preview builds refuse the owner token, and a release can carry its APK (T, `/plot asap`, 2026-11-09)
 
 
@@ -89,7 +90,6 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 - **190.7** · attended: T rules on the first /narrate tuning proposal (NT1g) · since: 2026-11-30 · until: T's word · max_age: 30d
 
 - **326.4** · attended: T's FREE session on the 18 lines that need new words (FF1d) · since: 2026-12-22 · until: T's word · max_age: 60d
-- **323.6** · attended: T's health pass on the Merciful (LS1f) · since: 2026-12-21 · until: T's word · max_age: 60d
 - **323.7** · attended: T's health pass on the Elementalist (LS1g) · since: 2026-12-21 · until: T's word · max_age: 60d
 - **323.8** · attended: T's first pair-bridge ballot, the Defender and Blood Price (LS1h) · since: 2026-12-21 · until: T's word · max_age: 60d
 - **323.9** · held: T pitches a fresh fifth family once Chapter 1 is complete (T, 2026-12-21) · since: 2026-12-21 · until: T's word · max_age: 60d
