@@ -554,8 +554,9 @@ class LineCtx implements ProgramCtx {
         // This turn's heal modifiers (the Merciful): times, then plus; and a HEAL turned RADIANCE.
         const h = this.heals();
         const amt = modifiedHeal(h, base);
-        if (h.allRadianceDouble || h.nextRadiance > 0) {
-            if (!h.allRadianceDouble && this.mode !== 'cost') h.nextRadiance -= 1;
+        const all = h.allRadianceDouble || h.allRadiance;
+        if (all || h.nextRadiance > 0) {
+            if (!all && this.mode !== 'cost') h.nextRadiance -= 1;
             return this.radianceExact(amt, opts?.overflowToGuard === true);
         }
         return this.healExact(amt, opts?.overflowToGuard === true);
@@ -1368,6 +1369,15 @@ class LineCtx implements ProgramCtx {
             return;
         }
         this.heals().nextRadiance += 1;
+    }
+
+    allHealsRadiance(): void {
+        if (this.mode === 'cost') return;
+        if (this.mode === 'value') {
+            this.w.value += Math.min(HEAL_MOD_BASE * this.healCardsInHand(), this.missingVitae());
+            return;
+        }
+        this.heals().allRadiance = true;
     }
 
     allHealsRadianceDouble(): void {

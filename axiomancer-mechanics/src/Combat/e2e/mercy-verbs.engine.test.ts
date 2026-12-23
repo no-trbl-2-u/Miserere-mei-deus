@@ -72,6 +72,7 @@ const CARDS: Card[] = [
     card('mv-plus-3', c => c.healsPlus(3)),
     card('mv-times-2', c => c.healsTimes(2)),
     card('mv-next-radiance', c => c.nextHealRadiance()),
+    card('mv-each-radiance', c => c.allHealsRadiance()),
     card('mv-all-radiance', c => c.allHealsRadianceDouble()),
     card('mv-max-4', c => c.maxVitae(4)),
     card('mv-max-6-full', c => { c.maxVitae(6); c.healToFull(); }),
@@ -278,6 +279,23 @@ describe('heal modifiers', () => {
         let s = play(fight(['mv-times-2', 'mv-plus-3', 'mv-heal-2'], { vitae: 50 }), 't0');
         s = play(s, 't1');
         expect(play(s, 't2').player.health).toBe(50 + 2 * 2 + 3);
+    });
+
+    it('each HEAL this turn is RADIANCE: every one hits for what it heals, once', () => {
+        let s = play(fight(['mv-each-radiance', 'mv-heal-2', 'mv-heal-2', 'mv-radiance-2'], { vitae: 50, foeVitae: 300 }), 't0');
+        for (const uid of ['t1', 't2', 't3']) s = play(s, uid);
+        expect(s.player.health).toBe(56);
+        expect(s.enemy.health).toBe(294);
+        const next = startTurn(resolveThreatPhase(s).state).state;
+        expect(next.program!.heals!.allRadiance ?? false).toBe(false);
+    });
+
+    it('the witness values "each HEAL is RADIANCE" by the HEALs in hand, below the doubled one', () => {
+        const worth = (id: string, ...rest: string[]) =>
+            programLineValue(fight([id, ...rest], { vitae: 50 }), 't0', false, PROGRAM_KIT);
+        expect(worth('mv-each-radiance')).toBe(0);
+        expect(worth('mv-each-radiance', 'mv-heal-2')).toBeGreaterThan(0);
+        expect(worth('mv-all-radiance', 'mv-heal-2')).toBeGreaterThan(worth('mv-each-radiance', 'mv-heal-2'));
     });
 
     it('the modifiers last the turn only', () => {

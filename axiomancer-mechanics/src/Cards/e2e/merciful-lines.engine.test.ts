@@ -145,7 +145,7 @@ describe('exact numbers on the lines that read the fight', () => {
         expect(delta('mc-p-08b', false, A).mercy).toBe(1);
         expect(delta('mc-p-08b', true, A).mercy).toBe(3);
         expect(delta('mc-p-09c', true, A).guard).toBe(60);
-        expect(delta('mc-p-09c', false, A).guard).toBe(2 + 12);
+        expect(delta('mc-p-09c', false, A).guard).toBe(30);
     });
 
     it('guard and deal branches: M-01 3 or 5, M-10 DEAL at full or MERCY, M-06 heals more below half', () => {
@@ -161,8 +161,9 @@ describe('exact numbers on the lines that read the fight', () => {
     it('MERCY adds: P-03, E-02 and M-07 and M-02; M-08 cuts the attack or adds MERCY', () => {
         expect(delta('mc-p-03b', false, A).mercy).toBe(5);
         expect(delta('mc-e-02c', true, A).mercy).toBe(4);
-        expect(delta('mc-m-07c', false, A).mercy).toBe(1);
-        expect(delta('mc-m-07c', true, A).mercy).toBe(2);
+        expect(delta('mc-m-07c', false, A).mercy).toBe(3);
+        expect(delta('mc-m-07c', true, A).mercy).toBe(3);
+        expect(delta('mc-p-05a', false, A).mercy).toBe(3);
         expect(delta('mc-m-02b', false, A).mercy).toBe(3);
         expect(delta('mc-m-08a', false, A).mercy).toBe(3);
         expect(delta('mc-m-08a', false, B).atkLess).toBe(2);
@@ -185,7 +186,7 @@ describe('exact numbers on the lines that read the fight', () => {
         expect(burst.foe).toBe(8 - 2 * (8 + 8));
         expect(burst.mercy).toBe(-8);
         expect(delta('mc-p-05a', true, B).foe).toBe(-16);
-        expect(delta('mc-m-05c', false, A).max).toBe(4);
+        expect(delta('mc-m-05c', false, A).max).toBe(0);
         expect(delta('mc-m-05c', true, A).max).toBe(6);
         expect(delta('mc-m-05c', true, A).hp).toBe(66);
     });

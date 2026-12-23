@@ -84,6 +84,8 @@ export interface HealMods {
     nextRadiance: number;
     /** Every HEAL this turn is RADIANCE, and every RADIANCE deals double. */
     allRadianceDouble: boolean;
+    /** Every HEAL this turn is RADIANCE, dealing what it heals (absent: no). */
+    allRadiance?: boolean;
 }
 
 export function initHealMods(): HealMods {

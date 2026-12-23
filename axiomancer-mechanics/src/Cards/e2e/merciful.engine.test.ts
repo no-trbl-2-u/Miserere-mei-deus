@@ -145,6 +145,14 @@ describe('the Merciful set', () => {
         expect(paid('mc-p-08b')).toBe('HEAL {heal:6}, MERCY half all you healed this turn');
         expect(paid('mc-e-01b')).toBe('HEAL {heal:5}, DRAW 2');
         expect(paid('mc-e-03b')).toBe('2× each HEAL this turn. EXILE');
+        // T's votes of 2026-12-23.
+        expect(free('mc-p-05a')).toBe('MERCY {mercy:3}');
+        expect(free('mc-p-09c')).toBe('GUARD = half your missing VITAE');
+        expect(free('mc-e-03b')).toBe('HEAL {heal:3}, DRAW 1');
+        expect(free('mc-e-06a')).toBe('Each HEAL this turn is RADIANCE');
+        expect(free('mc-m-05c')).toBe('RADIANCE {radiance:4}');
+        expect(free('mc-m-07c')).toBe('MERCY {mercy:3}, DRAW 1');
+        expect(paid('mc-m-07c')).toBe('MERCY {mercy:3}, DEAL {deal:3}, DRAW 1');
         expect(paid('mc-m-05c')).toBe('+6 max VITAE this combat, HEAL = your missing VITAE. EXILE');
         // T: "bursts", never "triggers"; a number a face prints stays out of the printed word list.
         for (const card of CARDS) {
@@ -285,9 +293,11 @@ describe('the cards play RADIANCE and MERCY', () => {
         expect(card.color).toBe('heart');
     });
 
-    it('M-05 PAID: +6 max VITAE then HEAL to full; FREE +4 and a card', () => {
-        const free = play(fight(['mc-m-05c'], { vitae: 60 }), 't0');
-        expect(free.player.maxHealth).toBe(104);
+    it('M-05 PAID: +6 max VITAE then HEAL to full; FREE RADIANCE 4', () => {
+        const free = play(fight(['mc-m-05c'], { vitae: 60, foeVitae: 300 }), 't0');
+        expect(free.player.maxHealth).toBe(100);
+        expect(free.player.health).toBe(64);
+        expect(free.enemy.health).toBe(296);
         const paid = play(fight(['mc-m-05c'], { vitae: 60 }), 't0', true);
         expect(paid.player.maxHealth).toBe(106);
         expect(paid.player.health).toBe(106);

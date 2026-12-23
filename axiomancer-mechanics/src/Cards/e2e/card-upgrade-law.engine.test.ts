@@ -225,11 +225,11 @@ describe('A3 — every upgrade makes the numbers bigger, never a cost', () => {
         // equal to THORNS, DRAW 1, RETRIEVE and the exile return).
         const defender = cardLibrary.filter(c => noPayoff.has(c.id) && c.tags?.includes('defender'));
         expect(defender.map(c => c.name)).toEqual(['Spite Growth', 'Don the Brambles', 'Steady Shell', 'Rummage']);
-        // The Merciful's six: the clock tick and the burst, two "equal to the foe's MERCY" cards, the
+        // The Merciful's six: two "equal to the foe's MERCY" cards, the "missing VITAE" GUARD, the
         // SACRIFICE and DRAW card, the heal-mode Spell, and the card that returns MERCY cards.
         const merciful = cardLibrary.filter(c => noPayoff.has(c.id) && c.tags?.includes('merciful'));
         expect(merciful.map(c => c.name)).toEqual([
-            'Hastened Reckoning', 'Weight of Grace', 'Spread the Mantle', 'Open the Wound', 'Kindled Prayer', 'Call Back a Kindness',
+            'Weight of Grace', 'Spread the Mantle', 'Scarred Resolve', 'Open the Wound', 'Kindled Prayer', 'Call Back a Kindness',
         ]);
     });
 

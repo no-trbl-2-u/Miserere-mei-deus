@@ -101,8 +101,8 @@ function tokens(line: string): Token[] {
             i += 2;
             continue;
         }
-        // "= 2× damage" prints the multiplier; a bare "= the damage" is once it.
-        if (word === '=' && next?.endsWith('×')) continue;
+        // "= 2× damage" and "= half your X" print the multiplier; a bare "= the damage" is once it.
+        if (word === '=' && (next === 'half' || next?.endsWith('×'))) continue;
         if (/^\d/.test(word)) out.push(amountToken(word, at));
         else if (word === '=') out.push(amountToken('1×', at));
         else if (word === 'half') out.push(amountToken('½', at));
@@ -131,6 +131,11 @@ function tokens(line: string): Token[] {
 function hexFace(freeLine: string, paidLine: string): FreeFace | null {
     const free = tokens(freeLine);
     const paid = tokens(paidLine);
+    // PAID ends "with 2× DEAL" and FREE says nothing of it: FREE has it once.
+    const tail = paid.slice(-3);
+    if (free.length === paid.length - 3 && tail[0].shape === 'with' && tail[1].amount?.endsWith('×')) {
+        free.push(tail[0], amountToken('1×'), tail[2]);
+    }
     if (free.length !== paid.length || free.some((t, i) => t.shape !== paid[i].shape)) return null;
     const changed = free.flatMap((t, i) => (t.amount !== undefined && t.amount !== paid[i].amount ? [i] : []));
     if (changed.length === 0 || changed.length > 2) return null;
