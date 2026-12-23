@@ -392,9 +392,10 @@ Every one but the Death Beholder carries enemy words on its phase moves
 TANGLE, SEIZED, BARNACLE, SHOCK and UNBROKEN, see A fight; `enemyPhaseKeywords`
 reads a foe's words back). The wandering pool draws the Chapter 1 normals;
 elites and bosses are pinned per node. Past the Breakwater the pins are:
-Charcoal Wood normals 10 and 11, elite 11, the Collier 19; Beacon Crags normals
-12, elite 13, the Beaconward 20; Lantern Deep normals 13 and 14, elite 14, the
-Creditor 67 (`World/MapEvents/content.ts`; measured in
+Charcoal Wood normals 10 and 11, elite 11, the Collier 21; Beacon Crags normals
+12, elite 13, the Beaconward 27; Lantern Deep normals 13 and 14, elite 14, the
+Creditor 31. Each lord sits at the level a full clear brings to his door
+(`World/MapEvents/content.ts`; measured in
 `docs/reports/chapter2-4-enemies.md`). Some of them in detail:
 
 - **Float-Eye:** level 1, normal, 38 VITAE. Out of Chapter 1 and its wandering
@@ -517,12 +518,12 @@ Creditor 67 (`World/MapEvents/content.ts`; measured in
   (16, or 24 with no GUARD up; the last loop is Rake, Look, no more WARD).
 - **The Creditor (Obadiah Strand):** the Lantern Deep's lord and the Act Boss
   (`actBoss`) at the Ruined City (`ld-16`, pinned at its door level), four HP
-  phases (75%, 50%, 25%) and 420 VITAE at level 8. DEBT opens at 0. His loop is
-  Advance (a Pledge into your hand), Audit (8, +2 per DEBT) and The Books (WARD 6,
-  +3 per DEBT); the second adds Compound (DEBT +1 per Pledge in your hand). His
-  DANGERs are Call the Note (4 per DEBT, then DEBT halves), Foreclose (takes every
-  banked die, WARD 4 per die; the third loop is Advance, Audit and Distrain, 6, +3
-  per Pledge in your hand) and Every Lamp's Debt (16, +6 per DEBT; at DEBT 0 no
+  phases (75%, 50%, 25%) and 273 VITAE at level 8. DEBT opens at 0. His loop is
+  Advance (a Pledge into your hand), Audit (30, +8 per DEBT) and The Books (WARD 23,
+  +11 per DEBT); the second adds Compound (DEBT +1 per Pledge in your hand). His
+  DANGERs are Call the Note (15 per DEBT, then DEBT halves), Foreclose (takes every
+  banked die, WARD 15 per die; the third loop is Advance, Audit and Distrain, 23, +11
+  per Pledge in your hand) and Every Lamp's Debt (60, +23 per DEBT; at DEBT 0 no
   hit, and he is VULNERABLE 50% for 2 turns; the last loop is Audit, Audit,
   Advance). The deep stair (`ld-18`) opens only once he is beaten.
 - **The Death Beholder:** boss, 320 VITAE at level 8, three stages (at 75%,

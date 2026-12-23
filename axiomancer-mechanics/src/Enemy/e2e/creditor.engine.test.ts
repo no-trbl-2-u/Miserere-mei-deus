@@ -85,7 +85,7 @@ function shape(foe: Enemy) {
 
 describe('A8 — the Creditor plays exactly his table', () => {
     it('the Act Boss: a boss with the tier, four phases on the boss lines, each DANGER with its entry', () => {
-        expect(Creditor).toMatchObject({ difficulty: 'boss', actBoss: true, mapName: 'lantern-deep', maxHealth: 420 });
+        expect(Creditor).toMatchObject({ difficulty: 'boss', actBoss: true, mapName: 'lantern-deep', maxHealth: 273 });
         expect(enemyPhaseTier(Creditor.difficulty)).toBe('boss');
         expect(Creditor.phases).toHaveLength(PHASE_LINES.boss.length + 1);
         expect(shape(Creditor)).toEqual([
@@ -102,14 +102,14 @@ describe('A8 — the Creditor plays exactly his table', () => {
         ]);
         const [advance, audit, books] = Creditor.phases![0]!.moves;
         expect(advance!.rider).toEqual({ kind: 'pledge-advance', pledges: 1 });
-        expect(audit).toMatchObject({ damage: 8, rider: { kind: 'debt-hit', damage: 2 } });
-        expect(books).toMatchObject({ ward: 6, rider: { kind: 'debt-ward', ward: 3 } });
+        expect(audit).toMatchObject({ damage: 30, rider: { kind: 'debt-hit', damage: 8 } });
+        expect(books).toMatchObject({ ward: 23, rider: { kind: 'debt-ward', ward: 11 } });
         expect(Creditor.phases![1]!.moves[3]!.rider).toEqual({ kind: 'debt-compound', per: 1 });
-        expect(Creditor.phases![1]!.danger!.rider).toEqual({ kind: 'debt-call', damage: 4 });
-        expect(Creditor.phases![2]!.danger!.rider).toEqual({ kind: 'strip-wreck', conviction: 0, ward: 4 });
-        expect(Creditor.phases![2]!.moves[2]).toMatchObject({ damage: 6, rider: { kind: 'pledge-hand-hit', damage: 3 } });
+        expect(Creditor.phases![1]!.danger!.rider).toEqual({ kind: 'debt-call', damage: 15 });
+        expect(Creditor.phases![2]!.danger!.rider).toEqual({ kind: 'strip-wreck', conviction: 0, ward: 15 });
+        expect(Creditor.phases![2]!.moves[2]).toMatchObject({ damage: 23, rider: { kind: 'pledge-hand-hit', damage: 11 } });
         expect(Creditor.phases![3]!.danger).toMatchObject({
-            damage: 16, rider: { kind: 'debt-every-lamp', damage: 6, pct: 50, turns: 2 },
+            damage: 60, rider: { kind: 'debt-every-lamp', damage: 23, pct: 50, turns: 2 },
         });
         expect(enemyPhaseKeywords(Creditor)).toEqual(['ward']);
     });
@@ -144,14 +144,14 @@ describe('A8 — the Creditor\'s moves (at the Ruined City\'s level)', () => {
         expect(debtOf(res.next)).toBe(0);
     });
 
-    it('Audit: 8, +2 per DEBT', () => {
-        expect(threatHits(at('Audit'))).toEqual([c(8)]);
-        expect(foeTurn(withDebt(at('Audit'), 3)).lost).toBe(c(8) + 3 * c(2));
+    it('Audit: 30, +8 per DEBT', () => {
+        expect(threatHits(at('Audit'))).toEqual([c(30)]);
+        expect(foeTurn(withDebt(at('Audit'), 3)).lost).toBe(c(30) + 3 * c(8));
     });
 
-    it('The Books: WARD 6, +3 per DEBT', () => {
-        expect(foeTurn(at('The Books')).next.enemyWords?.ward).toBe(c(6));
-        expect(foeTurn(withDebt(at('The Books'), 2)).next.enemyWords?.ward).toBe(c(6) + 2 * c(3));
+    it('The Books: WARD 23, +11 per DEBT', () => {
+        expect(foeTurn(at('The Books')).next.enemyWords?.ward).toBe(c(23));
+        expect(foeTurn(withDebt(at('The Books'), 2)).next.enemyWords?.ward).toBe(c(23) + 2 * c(11));
     });
 
     it('Compound: DEBT +1 for each Pledge in your hand', () => {
@@ -160,31 +160,31 @@ describe('A8 — the Creditor\'s moves (at the Ruined City\'s level)', () => {
         expect(debtOf(foeTurn(withDebt(at('Compound', 1), 1)).next)).toBe(1);
     });
 
-    it('Distrain: 6, +3 for each Pledge in your hand', () => {
-        expect(foeTurn(at('Distrain', 2)).lost).toBe(c(6));
-        expect(foeTurn({ ...at('Distrain', 2), hand: pledges(2) }).lost).toBe(c(6) + 2 * c(3));
+    it('Distrain: 23, +11 for each Pledge in your hand', () => {
+        expect(foeTurn(at('Distrain', 2)).lost).toBe(c(23));
+        expect(foeTurn({ ...at('Distrain', 2), hand: pledges(2) }).lost).toBe(c(23) + 2 * c(11));
     });
 
-    it('Call the Note: 4 per DEBT, then DEBT halves (round down)', () => {
+    it('Call the Note: 15 per DEBT, then DEBT halves (round down)', () => {
         const res = foeTurn(withDebt(at('Call the Note', 1), 5));
-        expect(res.lost).toBe(5 * c(4));
+        expect(res.lost).toBe(5 * c(15));
         expect(debtOf(res.next)).toBe(2);
         expect(threatHits(at('Call the Note', 1))).toEqual([]);
     });
 
-    it('Foreclose: takes every banked die, WARD 4 per die; with none banked, nothing', () => {
+    it('Foreclose: takes every banked die, WARD 15 per die; with none banked, nothing', () => {
         const res = foeTurn({ ...at('Foreclose', 2), reserve: [die('a'), die('b'), die('c')], conviction: 3 });
         expect(res.lost).toBe(0);
         expect(res.next.reserve ?? []).toEqual([]);
-        expect(res.next.enemyWords?.ward).toBe(3 * c(4));
+        expect(res.next.enemyWords?.ward).toBe(3 * c(15));
         expect(res.next.conviction).toBe(3);
         const none = foeTurn(at('Foreclose', 2));
         expect(none.next.enemyWords?.ward ?? 0).toBe(0);
     });
 
-    it("Every Lamp's Debt: 16, +6 per DEBT; at DEBT 0, no hit and he is VULNERABLE 50% instead", () => {
+    it("Every Lamp's Debt: 60, +23 per DEBT; at DEBT 0, no hit and he is VULNERABLE 50% instead", () => {
         const owed = foeTurn(withDebt(at("Every Lamp's Debt", 3), 2));
-        expect(owed.lost).toBe(c(16) + 2 * c(6));
+        expect(owed.lost).toBe(c(60) + 2 * c(23));
         expect(vulnerableOn(owed.next.enemy)).toBe(0);
         const clear = foeTurn(at("Every Lamp's Debt", 3));
         expect(clear.lost).toBe(0);

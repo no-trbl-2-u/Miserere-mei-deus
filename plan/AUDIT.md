@@ -27,7 +27,7 @@
 - ease: 8
 - next: `axiomancer-mechanics/src/Enemy/e2e/collier.engine.test.ts:57` reads `DOOR_LEVEL` from `CW_ENCOUNTER_FOES['cw-17'].level` and asserts it back; a wrong Collier level passes. Pin 19 as a literal.
 
-### [ ] [MED] No test ties the boss sweep's nearest-band pick to the pinned Act Boss level 67 (review of #2141, 321.10)
+### [x] [MED] No test ties the boss sweep's nearest-band pick to the pinned Act Boss level 67 (review of #2141, 321.10)
 - category: review-finding
 - impact: 3
 - ease: 6

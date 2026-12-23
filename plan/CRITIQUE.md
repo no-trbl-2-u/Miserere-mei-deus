@@ -67,14 +67,14 @@
 
 ## Pending
 
-### [HIGH] combat / Act Boss — no Creditor level gives the boss check, so he is pinned at the nearest, L67
-- pass: 321.10 (measured at 6c4bba5b2)
+### [HIGH] combat / Act Boss — no searched Creditor setting gives the boss check on both seeds
+- pass: 321.11
 - viewport: n/a (measured, not observed)
 - category: balance
-- observation: the band (Blood Price half-upgraded above 50%, plain at or below 25%, even spread) is met by no level from 22 to 90. The nearest is L67 (half 54%, plain 29%), against a player at L30. The grey deck wins 0% there, the Elementalist 86%. A full clear now arrives at L21, L27 and L30 at the three lord doors (the raised foes pay more XP), so the Collier (L19) and Beaconward (L20) sit below the player.
-- evidence: docs/reports/chapter2-4-enemies.md, "The Act Boss's level" and "The lords against the player's level"
-- suggested fix: T's call. Retune the band, the Creditor's VITAE or numbers, the XP curve or the lord bands; none of these is a level move within the spec.
-- source: chunk 321.10
+- observation: at L31 (the player's level) and the app's VITAE, the band (Blood Price half-upgraded above 50%, plain at or below 25%, even spread, two seeds of 600 runs) is met by none of 72 VITAE and digit settings. He ships at the nearest, VITAE x0.65 and digits x3.75: seed 1 plain 23.8% and half 49.3%, seed 1001 plain 24.5% and half 51.5%. The two decks are only about 25 to 28 points apart wherever plain is near 25%, so run noise (about 2 points) decides the last point. The grey deck wins 0%.
+- evidence: docs/reports/chapter2-4-enemies.md, "The Act Boss's numbers"
+- suggested fix: T's call. Widen the band (plain 25% or less with half 45% or more), or change something outside the chunk's limits (his DEBT or Pledge numbers, or the cards).
+- source: chunks 321.10, 321.11
 
 ### [LOW] /satchel — the worn relic's grant line is cut off with an ellipsis ("GRANTS THE OPEN HA...")
 - pass: 132 (commit d62a1b046)

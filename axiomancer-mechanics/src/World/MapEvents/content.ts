@@ -796,7 +796,7 @@ export const BW_NODE_SCENES: ReadonlyArray<NodeSceneEntry> = [
 // 3 empty waypoints, 1 hazard, 1 village (the Anvil, cw-18), 1 start node
 // (an empty waypoint with an arrival scene in its slot), 1 travel. The northern forest's roster is level 9 and up, so
 // every fight here is pinned to an absolute level:
-// normals at 10 early and 11 late, the elite at 11, the Collier at 19
+// normals at 10 early and 11 late, the elite at 11, the Collier at 21
 // (`docs/reports/chapter2-4-enemies.md`).
 
 /**
@@ -818,7 +818,7 @@ export interface ActOneFoe {
 
 const CW_FIGHT_LEVEL_EARLY = 10;
 const CW_FIGHT_LEVEL_LATE = 11;
-const CW_DOOR_LEVEL = 19;
+const CW_DOOR_LEVEL = 21;
 
 /**
  * Arrival over the river bridge from the Breakwater, told in panels. Like the
@@ -1003,11 +1003,11 @@ const CHARCOAL_WOOD_POOLS: ReadonlyArray<{ nodeId: string; pool: MapEventPool }>
 // 2 hazard, 1 village (the Anvil, bc-12), 1 start node (an empty waypoint with
 // an arrival scene in its slot), 1 travel.
 // Every fight is pinned to an absolute level, one step above the Charcoal
-// Wood: normals at 12, the elite at 13, the Beaconward at 20.
+// Wood: normals at 12, the elite at 13, the Beaconward at 27.
 
 const BC_FIGHT_LEVEL = 12;
 const BC_ELITE_LEVEL = 13;
-const BC_DOOR_LEVEL = 20;
+const BC_DOOR_LEVEL = 27;
 
 /** Arrival up the Charcoal Wood's stair, on the crag road. */
 const bcArrival: CutscenePayload = {
@@ -1161,15 +1161,14 @@ const BEACON_CRAGS_POOLS: ReadonlyArray<{ nodeId: string; pool: MapEventPool }> 
 // doors (the vault door and the deep stair). The door fight is the Act Boss;
 // the deep stair opens only once he is beaten. Every fight is pinned to an
 // absolute level: normals at 13 above the aqueducts and 14 below them, the
-// elite at 14. The Act Boss is pinned at 67, far above the rest: the lowest
-// level nearest to the check he has to pass, where the half-upgraded Blood
-// Price deck wins more than half its fights and the plain one a quarter or
-// less (`docs/reports/chapter2-4-enemies.md`; no level gives both).
+// elite at 14. The Act Boss, like each region's lord, is pinned at the level a
+// full clear brings to his door; his numbers, not his level, set the check
+// (`docs/reports/chapter2-4-enemies.md`).
 
 const LD_FIGHT_LEVEL_EARLY = 13;
 const LD_FIGHT_LEVEL_LATE = 14;
 const LD_ELITE_LEVEL = 14;
-const LD_DOOR_LEVEL = 67;
+const LD_DOOR_LEVEL = 31;
 
 /** Arrival down the Beacon Crags' stair, through the cavern roof. */
 const ldArrival: CutscenePayload = {
