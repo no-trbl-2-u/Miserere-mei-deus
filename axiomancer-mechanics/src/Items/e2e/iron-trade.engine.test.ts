@@ -1,8 +1,3 @@
-/**
- * The smiths' own iron — hermetic engine suite: the trade at the Anvil from
- * offer to claim, each refusal, and the two armors on the equipment counter.
- */
-
 import { describe, expect, it } from 'vitest';
 
 import {
@@ -44,7 +39,6 @@ const BLADE = 'weapon-siphoning-blade';
 
 const piece = (id: string) => cloneEquipmentPiece(getEquipmentPieceById(id)!);
 
-/** A new run's player with `currency` shillings and `spares` in the satchel. */
 function player(currency = 100, spares: readonly string[] = []): Character {
     const base = createNewGameState({ characterId: 'the-chosen' }).player;
     return { ...base, currency, inventory: [...base.inventory, ...spares.map(piece)] };
@@ -56,12 +50,10 @@ const weaponIds = (p: Character) =>
 const anvil = (p: Character, node = 'bw-t4'): BlacksmithSession =>
     beginBlacksmith(createBlacksmithSession(1, concreteDefaultRail(), p.currency, [], [], ironOfferFor(p, node)));
 
-/** Offer, pick, confirm. */
 function trade(s: BlacksmithSession, weaponId: string, worn: boolean): BlacksmithSession {
     return confirmBlacksmithIron(pickBlacksmithIronWeapon(chooseBlacksmithIron(s), weaponId, worn));
 }
 
-/** The host's claim: the trade, then the Anvil's other spend. */
 function claim(p: Character, s: BlacksmithSession): Character {
     const outcome = leaveBlacksmith(continueBlacksmithCard(s)).outcome!;
     const settled = applyIronTrade(p, outcome.ironTrade!);
