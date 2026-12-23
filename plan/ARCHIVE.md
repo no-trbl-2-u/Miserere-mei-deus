@@ -1004,3 +1004,4 @@
 - 2026-12-23 · 327.4 (alias: SI1d) · The Cradle Hammer and the Dark-Rule Habit work · c92d6fdd..3a29336f (#2173)
 - 2026-12-23 · 327.5 (alias: SI1e) · Smiths trade iron, and two counters sell the armors · 0b1d6347..26c0e8f1 (#2174)
 - 2026-12-23 · 327.9 (alias: SI1i) · The sim witness plays the six iron rules · ce9c20c0..ce9c20c0 (#2176)
+- 2026-12-23 · 327.7 (alias: SI1g) · The board shows the four passive iron rules · 9e5fc570..f9eb185c (#2175)
