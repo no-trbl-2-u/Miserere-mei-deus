@@ -129,7 +129,7 @@ The card's corner draws the line as one mark, decided from the two printed lines
 | the PAID line with one other amount | an ivory hexagon with that amount |
 | the PAID line with `or` amounts | one hexagon, `n\|m` |
 | the PAID line with another multiplier on a keyword | the keyword's glyph and a small hexagon |
-| the PAID line with two other amounts | two hexagons (not drawn yet: today's pill) |
+| the PAID line with two other amounts | two small hexagons, one per amount |
 | anything else | today's pill, until the line is rewritten |
 
 On a hexagon card the PAID amounts it replaces are boxed. On a mark, `=` is printed `1×` and `half` is `½`; a
