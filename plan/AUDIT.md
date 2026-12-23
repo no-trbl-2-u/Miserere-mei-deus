@@ -111,6 +111,27 @@
 
 ## Pending
 
+### [ ] [tests] `PR body:Acceptance (third [x])`: The "byte-identical to main over 180 seeded fights" line names no test ("a one-time comparison of… (PR #2168 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2168 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2168#issuecomment-7980003157). `PR body:Acceptance (third [x])`: [tests] The "byte-identical to main over 180 seeded fights" line names no test ("a one-time comparison of two trees"); it is the only guard for the combat.engine.ts refactor with no iron worn, and the A2 test asserts only that `iron` is absent.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `iron-seams.engine.test.ts:31`: No test makes a rule act at any of the new seams (scrap, bank, ripen, Surge, levy-before-bank… (PR #2168 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2168 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2168#issuecomment-7980003157). `axiomancer-mechanics/src/Combat/e2e/iron-seams.engine.test.ts:31`: [tests] No test makes a rule act at any of the new seams (scrap, bank, ripen, Surge, levy-before-bank, turn-start gate); only setup, flag clearing and the absent case are tested.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `iron-seams.engine.test.ts:65`: The older-save case round-trips `createNewGameState()`, which wears none of the six pieces, and the… (PR #2168 review, 2026-12-23)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2168 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2168#issuecomment-7980003157). `axiomancer-mechanics/src/Combat/e2e/iron-seams.engine.test.ts:65`: [tests] The older-save case round-trips `createNewGameState()`, which wears none of the six pieces, and the version case asserts only the constant 41; neither proves a save carrying its pieces loads unchanged.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [debt] `chapter2-4-enemies.engine.test.ts:74`: The neighbours test re-runs 5 settings x 2 seeds x 600 runs (about 95 to 140s of sim) in the unit… (PR #2162 review, 2026-12-23)
 - category: debt
 - impact: 5
