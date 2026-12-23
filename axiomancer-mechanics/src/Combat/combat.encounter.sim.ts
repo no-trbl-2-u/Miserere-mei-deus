@@ -21,9 +21,11 @@ import {
     initializeCombatEncounter, rollEncounterDice, playCombatCard,
     resolveThreatPhase, startTurn, endTurn,
     playSignatureSkill, handCards, getSignatureSkill,
-    signatureCastBlock, PROGRAM_KIT,
+    signatureCastBlock, PROGRAM_KIT, discardCombatCard, secondDieOffer,
 } from './combat.engine';
-import { programIllegalReason, programLineValue } from './combat.card-program';
+import { ironFreeTwice } from './iron/play-rules';
+import { wornIron } from './iron/worn';
+import { isCurseCard, programIllegalReason, programLineValue } from './combat.card-program';
 import { chooseMercyCheck } from './combat.mercy-check';
 import { getCardById } from '../Cards/cards.library';
 import { MOMENTUM_CHAIN_ORDER } from './combat.upgradeable-dice';
@@ -215,9 +217,67 @@ function witnessLineValue(s: CombatEncounterState, uid: string, paid: boolean): 
     return programLineValue(s, uid, paid, PROGRAM_KIT);
 }
 
-/** What spending a die on this card gains over playing it FREE. */
+/** What spending a die on this card gains over playing it FREE. The card whose
+ *  FREE line a worn rule would land twice gives up both landings. */
 function witnessDieGain(s: CombatEncounterState, uid: string): number {
-    return witnessLineValue(s, uid, true) - Math.max(0, witnessLineValue(s, uid, false));
+    const landings = echoCard(s)?.uid === uid ? 2 : 1;
+    return witnessLineValue(s, uid, true) - landings * Math.max(0, witnessLineValue(s, uid, false));
+}
+
+// ── Worn rules ────────────────────────────────────────────────────────────────
+// What the witness does differently under a rule piece. Each returns nothing
+// with no such piece worn, and consumes no rng then. A die a rule deadens is
+// never `available`, so the source list leaves it out on its own.
+
+interface Source { dieId: string; color: string }
+
+function dieFits(card: CombatCard, color: string): boolean {
+    return color === 'wild' || card.stance === 'any' || card.stance === color;
+}
+
+/** `free-twice`: the card with the best FREE line among those that would land
+ *  twice now; none once the turn's doubling is used. */
+function echoCard(s: CombatEncounterState, held?: ReadonlySet<string>): { uid: string; card: CombatCard } | undefined {
+    if (!wornIron(s.iron, 'free-twice')) return undefined;
+    let best: { uid: string; card: CombatCard } | undefined;
+    let bestValue = 0;
+    for (const c of handCards(s)) {
+        if (held?.has(c.uid) || !ironFreeTwice(s, c.card.id)) continue;
+        const value = witnessLineValue(s, c.uid, false);
+        if (value > bestValue || (!best && value === bestValue)) { best = c; bestValue = value; }
+    }
+    return best;
+}
+
+/** `scrap-recall`: the hand card to trade for the top of the discard, when the
+ *  top ranks higher. A card no die on the table can power ranks lowest. */
+function hookScrap(
+    s: CombatEncounterState, policy: CombatSimPolicy, rng: () => number, sources: readonly Source[],
+): { uid: string; card: CombatCard } | undefined {
+    const top = s.discard[s.discard.length - 1];
+    if (!wornIron(s.iron, 'scrap-recall') || s.iron?.turn.hookUsed || top === undefined || isCurseCard(top)) return undefined;
+    const rank = (card: CombatCard): number =>
+        sources.some(d => dieFits(card, d.color)) ? policy.rankCard(s, card, rng) : -Infinity;
+    const [back] = handCards({ ...s, hand: [{ uid: 'discard-top', cardId: top }] });
+    let worst: { uid: string; card: CombatCard } | undefined;
+    let worstRank = Infinity;
+    for (const c of handCards(s)) {
+        if (c.card.verbClass === 'retreat' || isCurseCard(c.card.id)) continue;
+        const r = rank(c.card);
+        if (!worst || r < worstRank) { worst = c; worstRank = r; }
+    }
+    return back && worst && rank(back.card) > worstRank ? worst : undefined;
+}
+
+/** `second-die`: the least wanted die that adds a second landing to this card. */
+function secondDie(
+    s: CombatEncounterState, uid: string, firstDieId: string, sources: readonly Source[],
+): string | undefined {
+    if (!wornIron(s.iron, 'second-die') || s.iron?.turn.hammerUsed) return undefined;
+    return [...sources].reverse().find(d => {
+        const offer = d.dieId !== firstDieId && secondDieOffer(s, uid, d.dieId, firstDieId);
+        return offer && offer.ok && offer.adds > 0;
+    })?.dieId;
 }
 
 /**
@@ -328,6 +388,13 @@ function playHpSwing(
     return swing;
 }
 
+/** The card's usage row, created zeroed on first touch. */
+function usageRow(usage: Record<string, CombatCardUsage>, cardId: string): CombatCardUsage {
+    return usage[cardId] ?? (usage[cardId] = {
+        cardId, plays: 0, bottomPlays: 0, topPlays: 0, statusLands: 0, discards: 0,
+    });
+}
+
 /** Records one play against the card's usage row (keyed by card/card id). */
 function bumpUsage(
     usage: Record<string, CombatCardUsage>,
@@ -335,32 +402,33 @@ function bumpUsage(
     kind: 'top' | 'bottom',
     landedStatus = false,
 ): void {
-    const key = card.id;
-    const row = usage[key] ?? (usage[key] = {
-        cardId: key, plays: 0, bottomPlays: 0, topPlays: 0, statusLands: 0, discards: 0,
-    });
+    const row = usageRow(usage, card.id);
     row.plays++;
     if (kind === 'top') row.topPlays++;
     else row.bottomPlays++;
     if (landedStatus) row.statusLands++;
 }
 
-/** §3 — the chain-successor color to build toward from the current momentum
- *  (null when momentum is null — any color legally starts a fresh chain, so
- *  there's no single "advance" target to steer for). */
-function momentumSuccessor(momentum: CombatEncounterState['momentumV2']): string | null {
-    if (!momentum) return null;
+/** §3 — the colors that advance the live chain: its successor, or under
+ *  `any-order-surge` every color not yet in it. Empty when momentum is null —
+ *  any color legally starts a fresh chain, so there is nothing to steer for. */
+function momentumWanted(s: CombatEncounterState): readonly string[] {
+    const momentum = s.momentumV2;
+    if (!momentum) return [];
+    if (wornIron(s.iron, 'any-order-surge')) {
+        const chain = s.iron?.chain ?? [momentum.color];
+        return MOMENTUM_CHAIN_ORDER.filter(c => !chain.includes(c));
+    }
     const i = MOMENTUM_CHAIN_ORDER.indexOf(momentum.color);
-    return i < 0 ? null : MOMENTUM_CHAIN_ORDER[(i + 1) % MOMENTUM_CHAIN_ORDER.length];
+    return i < 0 ? [] : [MOMENTUM_CHAIN_ORDER[(i + 1) % MOMENTUM_CHAIN_ORDER.length]];
 }
 
-/** Momentum-steer ordering: a die that can produce the chain-successor stance
- *  (its own color, or wild which powers any) sorts first, so the policy builds
- *  toward a surge instead of breaking to null. No preference when `want` is
- *  null (momentum null / off-chain). */
-function momentumSourceScore(color: string, want: string | null): number {
-    if (!want) return 0;
-    if (color === want) return 2;
+/** Momentum-steer ordering: a die that can produce a wanted stance (its own
+ *  color, or wild which powers any) sorts first, so the policy builds toward a
+ *  surge instead of breaking to null. */
+function momentumSourceScore(color: string, want: readonly string[]): number {
+    if (want.length === 0) return 0;
+    if (want.includes(color)) return 2;
     if (color === 'wild') return 1;
     return 0;
 }
@@ -383,7 +451,8 @@ export interface PlayPhaseResult {
  * Plays a single threat phase to a stop — the four-die round under the
  * ROUND-TURN LAW (ONE tray roll per phase). No draft: the
  * four fixed dice (+ Reserve + surge floats) each power one paid line of their
- * color (gold = wild), momentum-steered toward the chain successor. A whiffed
+ * color (gold = wild), momentum-steered toward the chain successor. A worn
+ * rule piece adds its own step (see "Worn rules" above). A whiffed
  * round Presses Fate (a `reroll`-kind signature, 1◆) when
  * it can afford it. FREE tops drain the leftover hand, then `endTurn` banks the
  * best unspent die to Reserve. A pure measurement instrument — legible, not an
@@ -439,15 +508,22 @@ function playUpgradeablePhase(
             }
         }
 
-        const sources: { dieId: string; color: string }[] = [];
+        const sources: Source[] = [];
         for (const d of working.dice) {
             if (d.state !== 'available' || d.color === 'x') continue;
             if (d.floating || d.face === 'special' || d.face === 'mana') sources.push({ dieId: d.id, color: d.color });
         }
         for (const banked of working.reserve ?? []) sources.push({ dieId: banked.id, color: banked.color });
         if (sources.length === 0) break;
-        const want = momentumSuccessor(working.momentumV2);
+        const want = momentumWanted(working);
         sources.sort((a, b) => momentumSourceScore(b.color, want) - momentumSourceScore(a.color, want));
+
+        const scrap = hookScrap(working, policy, rng, sources);
+        if (scrap) {
+            working = discardCombatCard(working, scrap.uid).state;
+            usageRow(usage, scrap.card.id).discards++;
+            continue;
+        }
 
         let attempted = false;
         for (const src of sources) {
@@ -457,7 +533,8 @@ function playUpgradeablePhase(
             // Decision width, sampled where the driver actually chose.
             decisionPoints++;
             liveOptions += countLiveOptions(working, fizzledUids, src.color);
-            const res = playCombatCard(working, { uid: card.uid }, true, src.dieId);
+            const second = secondDie(working, card.uid, src.dieId, sources);
+            const res = playCombatCard(working, { uid: card.uid }, true, src.dieId, undefined, undefined, second);
             if (res.events.some(e => e.kind === 'effect-fizzled')) {
                 lineRow(lines, card.card.id).fizzles++;
                 fizzledUids.add(card.uid);
@@ -481,9 +558,11 @@ function playUpgradeablePhase(
     const heldUids = new Set<string>();
     while (working.phase === 'phase-play' && !working.finalOutcome && drain < 30) {
         drain++;
-        let resT = handCards(working).find(c => c.card.verbClass !== 'retreat' && !heldUids.has(c.uid));
+        // A FREE line that would land twice goes first.
+        const echo = echoCard(working, heldUids);
+        let resT = echo ?? handCards(working).find(c => c.card.verbClass !== 'retreat' && !heldUids.has(c.uid));
         if (!resT) break;
-        if (isValueWitnessCard(resT.card.id)) {
+        if (!echo && isValueWitnessCard(resT.card.id)) {
             // The best FREE line first; one worth less than nothing is held.
             let bestV = -Infinity;
             for (const c of handCards(working)) {
