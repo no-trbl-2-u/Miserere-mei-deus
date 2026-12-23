@@ -1512,13 +1512,13 @@ export const LightlessBrother = createEnemy({
 
 const LIGHT_THE_BEACON: EnemyMove = {
     name: 'Light the Beacon', kind: 'attack',
-    text: '4 damage, +3 per SIGNAL.',
-    damage: 4, rider: { kind: 'signal-hit', damage: 3 },
+    text: '6 damage, +4 per SIGNAL.',
+    damage: 6, rider: { kind: 'signal-hit', damage: 4 },
 };
 const WATCH_THE_STAIR: EnemyMove = {
     name: 'Watch the Stair', kind: 'defend',
-    text: 'WARD 8. UNBROKEN: SHOCK 1.',
-    ward: 8, unbroken: { shock: 1 },
+    text: 'WARD 11. UNBROKEN: SHOCK 1.',
+    ward: 11, unbroken: { shock: 1 },
 };
 const HAVE_YOU_SEEN_HIM: EnemyMove = {
     name: 'Have You Seen Him', kind: 'unknown',
@@ -1537,6 +1537,7 @@ export const Beaconward = createEnemy({
     mapName: 'beacon-crags',
     difficulty: 'boss',
     logic: 'boss',
+    vitae: 181,
     // Attack, defend and UNKNOWN from the first phase; each DANGER opens its
     // phase at the boss lines (75%, 50%, 25%).
     phases: [
@@ -1554,8 +1555,8 @@ export const Beaconward = createEnemy({
             entry: { name: 'HE ASKS', text: 'He has not spoken in all the years of the gate. He comes down a step and asks you, Have you seen him.' },
             danger: {
                 name: 'Fire on the Stair', kind: 'danger',
-                text: '6 damage per SIGNAL, then his SIGNAL clears.',
-                rider: { kind: 'signal-call', damage: 6 },
+                text: '8 damage per SIGNAL, then his SIGNAL clears.',
+                rider: { kind: 'signal-call', damage: 8 },
             },
             moves: [...BEACON_LOOP],
         },
@@ -2780,8 +2781,8 @@ export const RootWife = createEnemy({
 
 const BANK_THE_KILN: EnemyMove = {
     name: 'Bank the Kiln', kind: 'defend',
-    text: 'WARD 14. UNBROKEN: BARNACLE 1.',
-    ward: 14, unbroken: { barnacle: 1 },
+    text: 'WARD 15. UNBROKEN: BARNACLE 1.',
+    ward: 15, unbroken: { barnacle: 1 },
 };
 const RAKE: EnemyMove = {
     name: 'Rake', kind: 'attack',
@@ -2805,8 +2806,8 @@ const HER_SHOES_ON_THE_STEP: EnemyMove = {
 };
 const ONLY_THE_LOOKING: EnemyMove = {
     name: 'Only the Looking', kind: 'danger',
-    text: '16 damage. With no GUARD up, 24.',
-    damage: 16, rider: { kind: 'unguarded-hit', damage: 24 },
+    text: '17 damage. With no GUARD up, 25.',
+    damage: 17, rider: { kind: 'unguarded-hit', damage: 25 },
 };
 
 /** The Charcoal Wood's lord, at the Wayside Cross (`cw-17`): he banks the kiln, then looks. */
@@ -2821,7 +2822,7 @@ export const Collier = createEnemy({
     mapName: 'charcoal-wood',
     difficulty: 'boss',
     logic: 'boss',
-    vitae: 320,
+    vitae: 176,
     phases: [
         { moves: [BANK_THE_KILN, RAKE, LOOK] },
         {

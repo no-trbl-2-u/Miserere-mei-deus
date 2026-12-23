@@ -123,11 +123,11 @@ describe('A6 — the Beaconward plays exactly his table', () => {
             },
         ]);
         const [light, watch, ask] = Beaconward.phases![0]!.moves;
-        expect(light).toMatchObject({ damage: 4, rider: { kind: 'signal-hit', damage: 3 } });
-        expect(watch).toMatchObject({ ward: 8, unbroken: { shock: 1 } });
+        expect(light).toMatchObject({ damage: 6, rider: { kind: 'signal-hit', damage: 4 } });
+        expect(watch).toMatchObject({ ward: 11, unbroken: { shock: 1 } });
         expect(ask!.rider).toEqual({ kind: 'signal-ask', signal: 1 });
         expect(Beaconward.phases![1]!.danger).toMatchObject({ shock: 2, rider: { kind: 'signal-gain', signal: 2 } });
-        expect(Beaconward.phases![2]!.danger!.rider).toEqual({ kind: 'signal-call', damage: 6 });
+        expect(Beaconward.phases![2]!.danger!.rider).toEqual({ kind: 'signal-call', damage: 8 });
         expect(Beaconward.phases![3]!.danger!.rider).toEqual({ kind: 'inferno-both', amount: 4 });
         expect(enemyPhaseKeywords(Beaconward)).toEqual(['ward', 'shock', 'unbroken']);
     });
@@ -187,11 +187,11 @@ describe('A6 — SIGNAL counts the dice you paid', () => {
         const s = yourTurn(at('Light the Beacon'), 3);
         expect(paidDiceOf(s)).toBe(3);
         // The board already reads the SIGNAL his turn will open with.
-        expect(threatHits(s)).toEqual([b(4) + b(3)]);
+        expect(threatHits(s)).toEqual([b(6) + b(4)]);
         const res = foeTurn(s);
         expect(signalOf(res.next)).toBe(1);
         expect(paidDiceOf(res.next)).toBe(0);
-        expect(res.lost).toBe(b(4) + b(3));
+        expect(res.lost).toBe(b(6) + b(4));
         expect(res.events).toContainEqual({ kind: 'enemy-rider', rider: 'signal-gain', amount: 1 });
     });
 
@@ -201,7 +201,7 @@ describe('A6 — SIGNAL counts the dice you paid', () => {
             expect(paidDiceOf(s), `${paid} paid`).toBe(paid);
             const res = foeTurn(s);
             expect(signalOf(res.next), `${paid} paid, ${free} free`).toBe(0);
-            expect(res.lost).toBe(b(4));
+            expect(res.lost).toBe(b(6));
         }
     });
 
@@ -216,16 +216,16 @@ describe('A6 — SIGNAL counts the dice you paid', () => {
 });
 
 describe('the Beaconward\'s moves (at the Stone Gate\'s level)', () => {
-    it('Light the Beacon: 4, +3 per SIGNAL', () => {
-        expect(threatHits(at('Light the Beacon'))).toEqual([b(4)]);
-        expect(threatHits(withSignal(at('Light the Beacon'), 3))).toEqual([b(4) + b(3) * 3]);
-        expect(foeTurn(withSignal(at('Light the Beacon'), 2)).lost).toBe(b(4) + b(3) * 2);
+    it('Light the Beacon: 6, +4 per SIGNAL', () => {
+        expect(threatHits(at('Light the Beacon'))).toEqual([b(6)]);
+        expect(threatHits(withSignal(at('Light the Beacon'), 3))).toEqual([b(6) + b(4) * 3]);
+        expect(foeTurn(withSignal(at('Light the Beacon'), 2)).lost).toBe(b(6) + b(4) * 2);
     });
 
-    it('Watch the Stair: WARD 8 with UNBROKEN SHOCK 1', () => {
+    it('Watch the Stair: WARD 11 with UNBROKEN SHOCK 1', () => {
         const res = foeTurn(at('Watch the Stair'));
         expect(res.lost).toBe(0);
-        expect(res.next.enemyWords?.ward).toBe(b(8));
+        expect(res.next.enemyWords?.ward).toBe(b(11));
         expect(res.next.enemyWords?.unbroken).toMatchObject({ shock: 1 });
     });
 
@@ -257,11 +257,11 @@ describe('the Beaconward\'s moves (at the Stone Gate\'s level)', () => {
         expect(res.next.player.effects.find(e => e.effectId === 'debuff_shock')?.intensity).toBe(2);
     });
 
-    it('Fire on the Stair: 6 per SIGNAL, then the SIGNAL clears', () => {
+    it('Fire on the Stair: 8 per SIGNAL, then the SIGNAL clears', () => {
         const s = withSignal(at('Fire on the Stair', 2), 3);
-        expect(threatHits(s)).toEqual([b(6) * 3]);
+        expect(threatHits(s)).toEqual([b(8) * 3]);
         const res = foeTurn(s);
-        expect(res.lost).toBe(b(6) * 3);
+        expect(res.lost).toBe(b(8) * 3);
         expect(signalOf(res.next)).toBe(0);
         expect(res.events).toContainEqual({ kind: 'enemy-rider', rider: 'signal-call', amount: 3 });
         // With no SIGNAL it has nothing to call.

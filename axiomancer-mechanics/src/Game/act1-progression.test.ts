@@ -62,7 +62,8 @@ describe('the Act 1 XP ledger (LV1)', () => {
     // The Breakwater door is still near free for a full clear wearing the grey
     // pair a new run opens with, so it is held to "winnable" only until a retune
     // (plan/CRITIQUE.md). The Charcoal Wood and Beacon Crags doors are real
-    // fights with their lords at the player's level. The Act Boss is not fought
+    // fights with their lords at the player's level, read at the app's VITAE:
+    // their numbers are set there for the starting deck. The Act Boss is not fought
     // with the starting cards at all: his numbers are set against the Blood
     // Price decks, and the starting deck does not beat him.
     const FREE_UNTIL_RETUNED: ReadonlySet<string> = new Set(['bw-k2']);
@@ -86,7 +87,10 @@ describe('the Act 1 XP ledger (LV1)', () => {
                 baseStats: stageStats(door.playerLevel, 'even'), knownCards: [...STARTING_CARD_IDS],
             }));
             const slug = ledger.find(f => f.nodeId === door.nodeId)!.enemySlug;
-            const foe = scaleEnemyToLevel(ENEMY_REGISTRY[slug], door.doorLevel!);
+            const staged = scaleEnemyToLevel(ENEMY_REGISTRY[slug], door.doorLevel!);
+            const foe = FREE_UNTIL_RETUNED.has(door.nodeId)
+                ? staged
+                : scaleEnemyVitae(staged, LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER);
             const { winRate } = simulateHazardPatternCombat(player, foe, 100, 1);
             expect(winRate, door.nodeId).toBeGreaterThan(0.1);
             if (!FREE_UNTIL_RETUNED.has(door.nodeId)) expect(winRate, door.nodeId).toBeLessThan(0.9);
