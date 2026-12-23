@@ -88,6 +88,7 @@ One line each, at most 500 bytes, never wrapped:
 - **dead-end-dialogue** · with the leave row gone, a node whose replies all loop, sit behind a `requires` gate, or that has no replies strands the player → `dialogue.exits.engine.test.ts` walks every dialogue tree in play (the rosters plus the fixture trees) and fails any node with no route to an ungated reply that ends the talk; a new tree with a closing node needs a "Leave." reply · seen 1× · last 2026-11-07 · watch
 - **stale-entrance-route** · the labyrinth gallery shots waited for `/dialogue` on the act entrance, but entrances play a `/cutscene`; a script keyed to a removed testid or route fails silently → key gallery and e2e steps to `cutscene-skip` / `cutscene-advance` · seen 1× · last 2026-11-07 · watch
 - **single-step-counter-rule** · the "hide a lone 0/1" rule is `questCounterText` in `quest.copy.ts`; re-deriving it in the quest panel would let the two screens disagree → import the helper, never re-test `requiredCount` · seen 1× · last 2026-11-07 · watch
+- **spec-split-counts-overlap** · spec 326 counted Feeding Mark both as a glyph and as waiting, so its split summed to 104 over 103 cards → sweep the real library before pinning a spec's counts, and check the groups do not overlap · seen 1× · last 2026-12-22 · watch
 
 ## Guarded (automated: the line says by what)
 

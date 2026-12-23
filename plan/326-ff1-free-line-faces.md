@@ -53,7 +53,7 @@ A SACRIFICE counts as a keyword. EXILE and DISCARD costs printed only on the PAI
 | Glyph with a multiplier | the keyword's glyph with a small hexagon in the PAID pill's colour | Full Tally DEAL `½`, Raise the Drift GUARD `1×`, Spite Growth THORNS `½`, Weight of Grace DEAL `1×`, Spread the Mantle GUARD `1×` |
 | Two small hexes | one hexagon per amount, side by side, in the PAID line's order | Transfusion `3` `6`, Cool the Burn `2` `1×`, Bristling Blow `2` `½`, Thornwall `2` `1×`, Mended Wrath `2` `1×`, Purifying Light `1` `2` |
 
-That is 27 + 37 + 22 = 86 of the 104 lane cards. The other 18 are rule 5.
+That is 27 + 37 + 22 = 86 of the 103 lane cards. The other 17 are rule 5. Feeding Mark, listed in 326.4, is one keyword and an amount, so it wears a glyph until T rules its words.
 
 `=` on a FREE line is printed `1×` on the mark, because blind readers took a bare `=` two ways. Repaid in Kind takes a plain hex because "the foe loses VITAE" is not DEAL (GUARD does not stop it) and has no glyph.
 
@@ -77,7 +77,6 @@ That is 27 + 37 + 22 = 86 of the 104 lane cards. The other 18 are rule 5.
 
 ## Acceptance
 
-- **A1** `freeFace` returns the mark in the table above for every lane card; a sweep test pins 27 glyph, 37 tile, 22 hex and multiplier, and 18 waiting, and names each of the 22 with its amounts.
 - **A2** On the hand card, a two-keyword FREE line shows both glyphs and both amounts in a two-tone tile, and no card name is covered at the hand, reward and opened sizes.
 - **A3** On each of the 22 hex and multiplier cards, every PAID amount the FREE play changes sits on a pill, no other card has a pill, and the line still fits its rows (`paid-line.engine.ts`).
 - **A4** The 16 hex and multiplier cards that need one mark (all but the six "both" cards) wear it.
@@ -95,12 +94,9 @@ That is 27 + 37 + 22 = 86 of the 104 lane cards. The other 18 are rule 5.
 
 ## Chunks
 
-Measure: 8 open · 0 closed · next A9
+Measure: 7 open · 1 closed · next A9
 
-- [ ] **326.1** The mark each FREE line wears, decided in one place · S · closes A1 · needs — · alias: FF1a
-  - `free-face.engine.ts`, its sweep and its unit tests. Nothing on screen changes.
-  - Measure: the sweep pins the four counts and the 22 named cards.
-- [ ] **326.2** Two-tone tile, hexagon, multiplier and PAID pills on every card face · M · closes A2, A3, A4, A7 · needs 326.1 · alias: FF1b
+- [ ] **326.2** Two-tone tile, hexagon, multiplier and PAID pills on every card face · M · closes A2, A3, A4, A7 · needs — · alias: FF1b
   - The marks in `CombatBoard.tsx`, the glossary entries, the card-voice edit, and changed visual baselines. The six "both" cards keep today's pill until 326.3.
   - The build runs A6's read on the marks it ships, before it opens the PR. A mark that fails is redrawn once and read again; if it fails again its cards keep today's pill and the PR says so.
   - Measure: component tests at the hand, reward and opened sizes; `verify:visual`; the read scores in the PR.

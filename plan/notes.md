@@ -206,3 +206,5 @@ Defaults taken: the HazardCard `GOTHIC_CAP_EM` constant is kept (measured, not f
 - Result: nothing proposed. The judge is not measurable: the ledgers hold 6 held-out pairs and the floor asks for 20, so no round can propose until more narrator ballots add pairs, however well a candidate scores.
 - One candidate scored 80% against the current skill's 40% on 5 held-out slots; it is not proposed, and at 20 points a slot it may be noise. 190.7 reads the drafts in `plan/ballots/tuning/narrate-2026-12-22.md`.
 - Defaults taken: a new runner `scripts/skill-tune/narrate-tune.mjs` writes the proposal, leaving the engine trial's report as it was; the judge's agreement is quoted from its 2026-12-06 report, not measured again.
+
+- Defaults: a "both" or multiplier card pills only amounts the PAID line prints (Bristling Blow: one pill); Purifying Light pills "all".
