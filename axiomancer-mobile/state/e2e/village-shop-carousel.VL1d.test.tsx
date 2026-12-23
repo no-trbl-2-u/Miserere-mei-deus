@@ -64,7 +64,7 @@ function makeStore(currency: number, opts: { gear?: boolean } = {}): AppStore {
                     villageName: 'The Fishing Hamlet',
                     merchants: [],
                     cardShop: { cardIds: FIVE, price: 6 },
-                    ...(opts.gear ? { equipmentShop: villageEquipmentShopFor({ ...base, player }, 'bw-t4') } : {}),
+                    ...(opts.gear ? { equipmentShop: villageEquipmentShopFor({ ...base, player }, 'bw-m5') } : {}),
                 } as never,
             },
         },
