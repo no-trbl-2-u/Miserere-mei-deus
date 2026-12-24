@@ -11,7 +11,11 @@
 import { afterEach, describe, it, expect, jest } from '@jest/globals';
 import { render, screen } from '@testing-library/react-native';
 import React from 'react';
-import { createGameStore, listQuestlines } from '@mechanics';
+import {
+    BREAKWATER_CHAPTER_QUESTLINE, ENEMY_REGISTRY, completeQuest, createGameStore, createStartingWorld,
+    listQuestlines, placeOnNode, startQuest, stepQuest,
+    type GameState, type QuestLog, type RunLogEntry,
+} from '@mechanics';
 
 import MemoirScreen from '@/app/(tabs)/memoir/index';
 
@@ -20,7 +24,11 @@ import {
     selectMemoirViewModel,
     type MemoirViewModel,
 } from '@/state/presenters/memoir.engine';
-import { createAppStore, getEmitterForStore, type AppStoreState } from '@/state/store';
+import { createAppStore, getEmitterForStore, type AppStore, type AppStoreState } from '@/state/store';
+import { createAppActions } from '@/state/actions';
+import { hydrateStoreWithGameState } from '@/state/menu/store-actions';
+import { openQuestScreenAction } from '@/state/quest/store-actions';
+import { questTitle } from '@/state/presenters/engine-id-copy';
 import { withAllProviders } from '@/test-utils/withAllProviders';
 
 jest.mock('@/lib/platform/router', () => ({
@@ -268,242 +276,150 @@ describe('selectMemoirViewModel: quests section', () => {
 });
 
 // ---------------------------------------------------------------------------
-// Chronicle from _recentEvents (the engine's ring buffer)
-//
-// The mapper folds engine events into
-// reverse-chronological ChronicleEntry rows. Combat outcomes →
-// FELLED/ROUTED/FLED; levelups → ROSE TO N; world:moved (continent
-// change only) → CROSSED INTO X; dialogue:applied (when NPC name
-// extractable) → SPOKE WITH X. All other event kinds skipped.
+// Chronicle and fall count from the run's log, newest first
 // ---------------------------------------------------------------------------
 
-type RecentEvent = {
-    type: string;
-    payload?: Record<string, unknown>;
-};
-
-/** `events` is newest-first, the order the live store keeps the buffer in. */
-function setRecentEvents(
-    store: ReturnType<typeof createGameStore>,
-    events: RecentEvent[],
-): void {
-    // Type assertion needed for test mock data - setState expects AppStoreState partial
-    store.setState({ _recentEvents: events } as unknown as Partial<AppStoreState>);
+function setRunLog(store: ReturnType<typeof createGameStore>, runLog: RunLogEntry[]): void {
+    store.setState({ runLog } as Partial<AppStoreState>);
 }
 
-describe('selectMemoirViewModel: chronicle (Tick D)', () => {
-    it('returns an empty chronicle when _recentEvents is empty', () => {
+function chronicleOf(store: AppStore): string[] {
+    return selectMemoirViewModel(store.getState()).chronicle.map((e) => e.label);
+}
+
+function fallsOf(store: AppStore): number {
+    return selectMemoirViewModel(store.getState()).remains.deathCount;
+}
+
+const FOE = ENEMY_REGISTRY['death-beholder']!;
+const LINE = BREAKWATER_CHAPTER_QUESTLINE;
+const LAST = LINE.steps[LINE.steps.length - 1]!;
+
+/**
+ * One fight won, the chapter's last errand turned in at the river bridge and
+ * one fall, each through the app's own store actions.
+ */
+function playedRun() {
+    const adapter = createMemoryAdapter();
+    const store = createAppStore({ adapter, overrides: { world: placeOnNode(createStartingWorld('breakwater'), 'bw-b1') } });
+    const actions = createAppActions(store);
+    actions.startCombat(FOE);
+    actions.endCombat('victory');
+    let quests = store.getState().quests;
+    for (const step of LINE.steps.slice(0, -1)) {
+        quests = completeQuest(startQuest(quests, stepQuest(LINE, step)), step.quest.name);
+    }
+    quests = completeQuestObjectives(startQuest(quests, stepQuest(LINE, LAST)), LAST.quest.name);
+    store.setState({ quests } as never);
+    openQuestScreenAction(store, { questline: LINE.id, node: LINE.steps.length + 1, description: 'A line.' });
+    expect(actions.turnInQuestStep()).toBe(true);
+    actions.playerDied('fight');
+    return { adapter, store, actions };
+}
+
+/** A finished objective set, as the fight or the road would leave it. */
+function completeQuestObjectives(log: QuestLog, name: string): QuestLog {
+    return {
+        ...log,
+        active: log.active.map((q) =>
+            q.name !== name
+                ? q
+                : { ...q, objectives: q.objectives.map((o) => ({ ...o, currentCount: o.requiredCount })) },
+        ),
+    };
+}
+
+const PLAYED = [
+    'FELL IN A FIGHT',
+    `FINISHED ${LAST.quest.name.toUpperCase()}`,
+    `FELLED ${FOE.name.toUpperCase()}`,
+];
+
+describe('selectMemoirViewModel: chronicle', () => {
+    it('is empty for a run with no log', () => {
         const store = createGameStore(createMemoryAdapter());
-        const vm = selectMemoirViewModel(store.getState());
-        expect(vm.chronicle).toEqual([]);
+        expect(selectMemoirViewModel(store.getState()).chronicle).toEqual([]);
     });
 
-    it('maps a combat:ended victory event to FELLED with xp body', () => {
+    it('reads each kind of entry, newest first', () => {
         const store = createGameStore(createMemoryAdapter());
-        setRecentEvents(store, [
-            {
-                type: 'combat:ended',
-                payload: { report: { outcome: 'victory', xpGained: 7, loot: [] } },
-            },
+        setRunLog(store, [
+            { kind: 'fight', foe: 'enemy-a', foeName: 'Old Marrow', node: 'bw-w1', spared: false },
+            { kind: 'fight', foe: 'enemy-a', foeName: 'Old Marrow', node: 'bw-w2', spared: true },
+            { kind: 'fall', cause: 'hazard', node: 'bw-w3' },
+            { kind: 'fall', cause: 'fight', node: 'bw-w4' },
+            { kind: 'errand', quest: 'starting-quest' },
         ]);
-        const vm = selectMemoirViewModel(store.getState());
-        expect(vm.chronicle).toHaveLength(1);
-        expect(vm.chronicle[0]?.kind).toBe('combat:ended');
-        expect(vm.chronicle[0]?.label).toBe('FELLED');
-        expect(vm.chronicle[0]?.body).toBe('a foe falls. +7 xp.');
-    });
-
-    it('maps a combat:ended defeat event to ROUTED BY', () => {
-        const store = createGameStore(createMemoryAdapter());
-        setRecentEvents(store, [
-            {
-                type: 'combat:ended',
-                payload: { report: { outcome: 'defeat', xpGained: 0, loot: [] } },
-            },
+        const rows = selectMemoirViewModel(store.getState()).chronicle;
+        expect(rows.map((r) => [r.kind, r.label, r.body])).toEqual([
+            ['errand', `FINISHED ${questTitle('starting-quest').toUpperCase()}`, 'an errand is done.'],
+            ['fall', 'FELL IN A FIGHT', 'the path turns dark.'],
+            ['fall', 'FELL TO A HAZARD', 'the path turns dark.'],
+            ['fight', 'SPARED OLD MARROW', 'mercy, and it was owed.'],
+            ['fight', 'FELLED OLD MARROW', 'a foe falls.'],
         ]);
-        const vm = selectMemoirViewModel(store.getState());
-        expect(vm.chronicle[0]?.label).toBe('ROUTED BY');
-        expect(vm.chronicle[0]?.body).toBe('the path turns dark.');
+        expect(new Set(rows.map((r) => r.id)).size).toBe(rows.length);
     });
 
-    it('maps a combat:ended flee event to FLED', () => {
+    it('lists every entry of the run, past twelve', () => {
         const store = createGameStore(createMemoryAdapter());
-        setRecentEvents(store, [
-            {
-                type: 'combat:ended',
-                payload: { report: { outcome: 'flee', xpGained: 0, loot: [] } },
-            },
-        ]);
-        const vm = selectMemoirViewModel(store.getState());
-        expect(vm.chronicle[0]?.label).toBe('FLED');
-        expect(vm.chronicle[0]?.body).toBe('the path bends away.');
+        setRunLog(store, Array.from({ length: 30 }, (_, i) => ({
+            kind: 'fight' as const, foe: `enemy-${i}`, foeName: `Foe ${i}`, node: 'bw-w1', spared: false,
+        })));
+        const rows = selectMemoirViewModel(store.getState()).chronicle;
+        expect(rows).toHaveLength(30);
+        expect(rows[0]?.label).toBe('FELLED FOE 29');
+        expect(rows[29]?.label).toBe('FELLED FOE 0');
     });
 
-    it('maps a combat:ended spared victory to SPARED, not FELLED', () => {
-        const store = createGameStore(createMemoryAdapter());
-        setRecentEvents(store, [
-            {
-                type: 'combat:ended',
-                payload: { report: { outcome: 'victory', spared: true, xpGained: 0, loot: [] } },
-            },
-        ]);
-        const vm = selectMemoirViewModel(store.getState());
-        expect(vm.chronicle[0]?.label).toBe('SPARED');
-        expect(vm.chronicle[0]?.body).toBe('mercy, and it was owed.');
+    it('draws the rows on the screen', () => {
+        mountLedger({ runLog: [{ kind: 'fall', cause: 'hazard', node: 'bw-w3' }] });
+        expect(screen.getByText('FELL TO A HAZARD')).toBeTruthy();
     });
 
-    it('maps a character:levelup event to ROSE TO <level>', () => {
-        const store = createGameStore(createMemoryAdapter());
-        setRecentEvents(store, [
-            {
-                type: 'character:levelup',
-                payload: { state: { player: { level: 5 } } },
-            },
-        ]);
-        const vm = selectMemoirViewModel(store.getState());
-        expect(vm.chronicle[0]?.kind).toBe('character:levelup');
-        expect(vm.chronicle[0]?.label).toBe('ROSE TO 5');
+    it('lists the fight, the errand and the fall the app played', () => {
+        expect(chronicleOf(playedRun().store)).toEqual(PLAYED);
     });
 
-    it('emits world:moved only when the continent CHANGES', () => {
-        // Engine `WorldState.currentContinent: Continent` is an
-        // OBJECT with `.name`, not a string. Fixtures shape the
-        // currentContinent as `{name: <string>}` to match the
-        // engine type.
-        const store = createGameStore(createMemoryAdapter());
-        // Newest-first: Ash Marches, Ash Marches again, then Bell Vale.
-        setRecentEvents(store, [
-            {
-                type: 'world:moved',
-                payload: { state: { world: { currentContinent: { name: 'Bell Vale' } } } }, // change
-            },
-            {
-                type: 'world:moved',
-                payload: { state: { world: { currentContinent: { name: 'Ash Marches' } } } }, // same
-            },
-            {
-                type: 'world:moved',
-                payload: { state: { world: { currentContinent: { name: 'Ash Marches' } } } },
-            },
-        ]);
-        const vm = selectMemoirViewModel(store.getState());
-        // reverse-chronological output of two non-redundant crossings
-        expect(vm.chronicle).toHaveLength(2);
-        expect(vm.chronicle[0]?.label).toBe('CROSSED INTO BELL VALE');
-        expect(vm.chronicle[1]?.label).toBe('CROSSED INTO ASH MARCHES');
+    it('still lists the run after a reload', () => {
+        const { adapter, store } = playedRun();
+        store.getState().save();
+
+        const rebooted = createAppStore({ adapter });
+        expect(chronicleOf(rebooted)).toEqual(PLAYED);
+
+        const loaded = createAppStore({ adapter: createMemoryAdapter() });
+        hydrateStoreWithGameState(loaded, adapter.load()!);
+        expect(chronicleOf(loaded)).toEqual(PLAYED);
+        expect(fallsOf(loaded)).toBe(1);
     });
 
-    it('maps a dialogue:applied event to SPOKE WITH <npc> when tree carries npcName', () => {
-        // Engine `EnginePayload.action: GameAction` is a
-        // discriminated union; the dialogue path narrows on
-        // `action.type === 'APPLY_DIALOGUE'`. Fixtures must
-        // include the discriminator. Memoir-audit [3.0] fix.
-        const store = createGameStore(createMemoryAdapter());
-        setRecentEvents(store, [
-            {
-                type: 'dialogue:applied',
-                payload: {
-                    action: {
-                        type: 'APPLY_DIALOGUE',
-                        payload: { tree: { npcName: 'Old Marrow' } },
-                    },
-                },
-            },
-        ]);
-        const vm = selectMemoirViewModel(store.getState());
-        expect(vm.chronicle[0]?.kind).toBe('dialogue:applied');
-        expect(vm.chronicle[0]?.label).toBe('SPOKE WITH OLD MARROW');
-    });
-
-    it('skips dialogue:applied events when no NPC name can be extracted', () => {
-        const store = createGameStore(createMemoryAdapter());
-        setRecentEvents(store, [
-            {
-                type: 'dialogue:applied',
-                payload: {
-                    action: {
-                        type: 'APPLY_DIALOGUE',
-                        payload: { tree: {} }, // no npcName / name
-                    },
-                },
-            },
-        ]);
-        const vm = selectMemoirViewModel(store.getState());
-        expect(vm.chronicle).toEqual([]);
-    });
-
-    it('skips noise event kinds (inventory:changed, combat:round, game:saved)', () => {
-        const store = createGameStore(createMemoryAdapter());
-        setRecentEvents(store, [
-            { type: 'inventory:changed', payload: { action: { type: 'ADD_ITEM' } } },
-            { type: 'combat:round', payload: { state: {} } },
-            { type: 'game:saved', payload: { state: {} } },
-        ]);
-        const vm = selectMemoirViewModel(store.getState());
-        expect(vm.chronicle).toEqual([]);
-    });
-
-    it('returns reverse-chronological entries and caps at 12 visible rows', () => {
-        const store = createGameStore(createMemoryAdapter());
-        // 15 levelups with rising levels, stored newest-first (15 down to 1).
-        const events: RecentEvent[] = Array.from({ length: 15 }, (_, i) => ({
-            type: 'character:levelup',
-            payload: { state: { player: { level: 15 - i } } },
-        }));
-        setRecentEvents(store, events);
-        const vm = selectMemoirViewModel(store.getState());
-        expect(vm.chronicle).toHaveLength(12);
-        // Reverse-chronological: highest level appears first.
-        expect(vm.chronicle[0]?.label).toBe('ROSE TO 15');
-        expect(vm.chronicle[11]?.label).toBe('ROSE TO 4');
-    });
-
-    it('reads the buffer in the order the live store writes it', () => {
-        // Feed events through the store's own emitter handler, not a
-        // hand-built fixture, so the test breaks if the buffer's order
-        // and the mapper's reading of it drift apart again.
-        const store = createAppStore({ adapter: createMemoryAdapter() });
-        const emitter = getEmitterForStore(store);
-        expect(emitter).not.toBeNull();
-        const moveTo = (name: string) =>
-            emitter!.emit({
-                type: 'world:moved',
-                payload: { state: { world: { currentContinent: { name } } } } as never,
-            });
-        moveTo('Ash Marches');
-        moveTo('Bell Vale');
-        moveTo('Bell Vale');
-        moveTo('Ash Marches');
-        for (let level = 2; level <= 20; level++) {
-            emitter!.emit({
-                type: 'character:levelup',
-                payload: { state: { player: { level } } } as never,
-            });
+    it('loses nothing to a burst of other events', () => {
+        const { store } = playedRun();
+        const emitter = getEmitterForStore(store)!;
+        for (let level = 2; level <= 60; level++) {
+            emitter.emit({ type: 'character:levelup', payload: { state: { player: { level } } } as never });
         }
+        expect(chronicleOf(store)).toEqual(PLAYED);
+    });
 
-        // 23 events, capacity 20: the three oldest crossings fall out,
-        // leaving the return to Ash Marches as the oldest buffered event.
-        const vm = selectMemoirViewModel(store.getState());
-        expect(vm.chronicle).toHaveLength(12);
-        expect(vm.chronicle[0]?.label).toBe('ROSE TO 20');
-        expect(vm.chronicle[11]?.label).toBe('ROSE TO 9');
-        expect(vm.chronicle.some((e) => e.kind === 'world:moved')).toBe(false);
+    it('does not carry the last run into a loaded save with no log', () => {
+        const { store } = playedRun();
+        const { runLog: _none, ...older } = createGameStore(createMemoryAdapter()).getState();
+        hydrateStoreWithGameState(store, older as GameState);
+        expect(chronicleOf(store)).toEqual([]);
+        expect(fallsOf(store)).toBe(0);
+    });
+});
 
-        // With room to spare, the crossings read newest first and the
-        // repeated Bell Vale move is not a crossing.
-        const fresh = createAppStore({ adapter: createMemoryAdapter() });
-        const freshEmitter = getEmitterForStore(fresh)!;
-        for (const name of ['Ash Marches', 'Bell Vale', 'Bell Vale', 'Ash Marches']) {
-            freshEmitter.emit({
-                type: 'world:moved',
-                payload: { state: { world: { currentContinent: { name } } } } as never,
-            });
-        }
-        expect(selectMemoirViewModel(fresh.getState()).chronicle.map((e) => e.label)).toEqual([
-            'CROSSED INTO ASH MARCHES',
-            'CROSSED INTO BELL VALE',
-            'CROSSED INTO ASH MARCHES',
-        ]);
+describe('selectMemoirViewModel: the fall count', () => {
+    it.each(['fight', 'hazard'] as const)('rises by one after a survived death (%s)', (cause) => {
+        const { store, actions } = playedRun();
+        // A rest's heal, so the next death is survived too.
+        store.setState({ dying: undefined } as never);
+        expect(actions.playerDied(cause)).toBe('revived');
+        expect(fallsOf(store)).toBe(2);
+        expect(selectMemoirViewModel(store.getState()).remains.deathLine).toBe('you have fallen 2 times.');
     });
 });
 
@@ -540,17 +456,15 @@ describe('selectMemoirViewModel: remains (Phase 6)', () => {
         expect(screen.getByTestId('memoir-keepsake-0').props.children).toBe('kept');
     });
 
-    it('counts hazard-death: flags via hazardDeathCount and pluralizes the line', () => {
+    it('counts the logged falls, not the hazard-death flags', () => {
         const store = createGameStore(createMemoryAdapter());
-        setFlags(store, ['hazard-death:1000']);
+        setFlags(store, ['hazard-death:1000', 'hazard-death:2000']);
+        expect(selectMemoirViewModel(store.getState()).remains.deathCount).toBe(0);
+
+        setRunLog(store, [{ kind: 'fall', cause: 'fight', node: 'bw-w1' }]);
         expect(selectMemoirViewModel(store.getState()).remains.deathLine).toBe(
             'you have fallen once.',
         );
-
-        setFlags(store, ['hazard-death:1000', 'hazard-death:2000', 'hazard-death:3000']);
-        const vm = selectMemoirViewModel(store.getState());
-        expect(vm.remains.deathCount).toBe(3);
-        expect(vm.remains.deathLine).toBe('you have fallen 3 times.');
     });
 
     it('merges night-keepsake and cache-keepsake flags with the prefix stripped', () => {
