@@ -69,6 +69,9 @@ export default function InventoryScreen() {
         // eslint-disable-next-line react-hooks/exhaustive-deps
         [store, activeTab, expandedItemId, selectedRow, player],
     );
+    // The presenter moves off a tab that has gone; keep that choice, so the
+    // tab coming back does not take the selection with it.
+    if (vm.activeTab !== activeTab) setActiveTab(vm.activeTab);
 
     const modalVm = useMemo<ItemModalViewModel | null>(() => {
         if (modalItemId === null) return null;
