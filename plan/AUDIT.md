@@ -99,6 +99,27 @@
 
 ## Pending
 
+### [ ] [tests] `card-art.test.ts:77`: the facing sweep passes if `artMirrored` always returns the same answer (spec 328 residue, 2026-12-24)
+- category: tests
+- impact: 3
+- ease: 9
+- detail: the sweep compares `artMirrored(id)` with `artMirrored(base)` only, so a version that never flips a painting passes. A Stryker run on `components/combat/encounter/card-art-facing.ts` alone left 9 of 10 mutants alive. The shipped function is right; nothing holds it there.
+- next: `/iterate`: in the same test, assert that some base cards are mirrored and some are not, and pin one id of each.
+
+### [ ] [process] `mutation-pr.mjs`: the mutation report gives no score on a PR that touches `CombatBoard.tsx` (PR #2198, 2026-12-24)
+- category: process
+- impact: 4
+- ease: 5
+- detail: all three CI runs on #2198 ended with no score: two said "One or more tests failed in the initial test run" with no test named, the third and a local run said "Initial test run timed out!" at 5 minutes. The four small files alone (`upgrade-sign.engine.ts`, `useUpgradeClock.ts`, `card-art-facing.ts`, `card-upgrade.copy.ts`) scored in 227 s, so the likely cause is the board's related suites being too slow once instrumented; which test failed in CI is not known. Report only, so nothing is blocked.
+- next: `/iterate`: print the failing test's name in the report, then narrow the related set for the board or mutate file by file, so one heavy file does not cost the others their score.
+
+### [ ] [tests] `smoke-screens.mjs`: no baseline shot shows a card upgraded two or three times, or the foil (spec 328 residue, 2026-12-24)
+- category: tests
+- impact: 4
+- ease: 6
+- detail: `rest-upgrade` shows one corner on one card. The second and third corners and the foil were looked at by hand on #2198 and no shot holds them, so a change could lose the foil with every visual check green.
+- next: `/iterate`: add one route on a fixture whose deck holds a rare at two and at three upgrades, shot with motion stilled.
+
 ### [ ] [content] measured drift: cw-17/collier grey winRate 55% -> 87% (even, 2026-12-24)
 - issue: #2208
 - category: content
