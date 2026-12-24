@@ -1,0 +1,135 @@
+[
+  {
+    "generated_by": "third party",
+    "date": "2026-12-24",
+    "tool": "none (downloaded recording)",
+    "source": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
+    "pack": "54 Casino sound effects (cards, dice, chips)",
+    "author": "Kenney",
+    "license": "CC0 1.0",
+    "license_note": "The source page and the pack state CC0. Text in docs/licences/cc0-act1-sounds.md.",
+    "placeholder": "Act 1",
+    "original_file": "kenney_casino-audio.zip: card-place-4.ogg",
+    "post_process": "silence trimmed, mixed to mono, MP3 (libmp3lame, 44.1 kHz, 96 kb/s)",
+    "covers": [
+      "card.mp3"
+    ],
+    "used_by": [
+      "state/presenters/sound.engine.ts"
+    ]
+  },
+  {
+    "generated_by": "third party",
+    "date": "2026-12-24",
+    "tool": "none (downloaded recording)",
+    "source": "https://opengameart.org/content/54-casino-sound-effects-cards-dice-chips",
+    "pack": "54 Casino sound effects (cards, dice, chips)",
+    "author": "Kenney",
+    "license": "CC0 1.0",
+    "license_note": "The source page and the pack state CC0. Text in docs/licences/cc0-act1-sounds.md.",
+    "placeholder": "Act 1",
+    "original_file": "kenney_casino-audio.zip: die-throw-1.ogg",
+    "post_process": "silence trimmed, mixed to mono, MP3 (libmp3lame, 44.1 kHz, 96 kb/s)",
+    "covers": [
+      "die.mp3"
+    ],
+    "used_by": [
+      "state/presenters/sound.engine.ts"
+    ]
+  },
+  {
+    "generated_by": "third party",
+    "date": "2026-12-24",
+    "tool": "none (downloaded recording)",
+    "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "pack": "75 CC0 breaking / falling / hit sfx",
+    "author": "rubberduck",
+    "license": "CC0 1.0",
+    "license_note": "The source page and the pack state CC0. Text in docs/licences/cc0-act1-sounds.md.",
+    "placeholder": "Act 1",
+    "original_file": "sfx_breaking_and_falling.zip: bfh1_hit_07.ogg",
+    "post_process": "silence trimmed, mixed to mono, MP3 (libmp3lame, 44.1 kHz, 96 kb/s)",
+    "covers": [
+      "hit.mp3"
+    ],
+    "used_by": [
+      "state/presenters/sound.engine.ts"
+    ]
+  },
+  {
+    "generated_by": "third party",
+    "date": "2026-12-24",
+    "tool": "none (downloaded recording)",
+    "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "pack": "75 CC0 breaking / falling / hit sfx",
+    "author": "rubberduck",
+    "license": "CC0 1.0",
+    "license_note": "The source page and the pack state CC0. Text in docs/licences/cc0-act1-sounds.md.",
+    "placeholder": "Act 1",
+    "original_file": "sfx_breaking_and_falling.zip: bfh1_metal_hit_05.ogg",
+    "post_process": "silence trimmed, mixed to mono, MP3 (libmp3lame, 44.1 kHz, 96 kb/s)",
+    "covers": [
+      "block.mp3"
+    ],
+    "used_by": [
+      "state/presenters/sound.engine.ts"
+    ]
+  },
+  {
+    "generated_by": "third party",
+    "date": "2026-12-24",
+    "tool": "none (downloaded recording)",
+    "source": "https://opengameart.org/content/75-cc0-breaking-falling-hit-sfx",
+    "pack": "75 CC0 breaking / falling / hit sfx",
+    "author": "rubberduck",
+    "license": "CC0 1.0",
+    "license_note": "The source page and the pack state CC0. Text in docs/licences/cc0-act1-sounds.md.",
+    "placeholder": "Act 1",
+    "original_file": "sfx_breaking_and_falling.zip: bfh1_hit_02.ogg",
+    "post_process": "silence trimmed, mixed to mono, MP3 (libmp3lame, 44.1 kHz, 96 kb/s)",
+    "covers": [
+      "fall.mp3"
+    ],
+    "used_by": [
+      "state/presenters/sound.engine.ts"
+    ]
+  },
+  {
+    "generated_by": "third party",
+    "date": "2026-12-24",
+    "tool": "none (downloaded recording)",
+    "source": "https://opengameart.org/content/interface-sounds",
+    "pack": "Interface Sounds",
+    "author": "Kenney",
+    "license": "CC0 1.0",
+    "license_note": "The source page and the pack state CC0. Text in docs/licences/cc0-act1-sounds.md.",
+    "placeholder": "Act 1",
+    "original_file": "kenney_interfaceSounds.zip: confirmation_001.ogg",
+    "post_process": "played at 0.75 speed (lower and longer), silence trimmed, mixed to mono, MP3 (libmp3lame, 44.1 kHz, 96 kb/s)",
+    "covers": [
+      "win.mp3"
+    ],
+    "used_by": [
+      "state/presenters/sound.engine.ts"
+    ]
+  },
+  {
+    "generated_by": "third party",
+    "date": "2026-12-24",
+    "tool": "none (downloaded recording)",
+    "source": "https://opengameart.org/content/50-rpg-sound-effects",
+    "pack": "50 RPG sound effects",
+    "author": "Kenney",
+    "license": "CC0 1.0",
+    "license_note": "The source page and the pack state CC0. Text in docs/licences/cc0-act1-sounds.md.",
+    "placeholder": "Act 1",
+    "original_file": "RPGsounds_Kenney.zip: handleCoins.ogg",
+    "post_process": "silence trimmed, mixed to mono, MP3 (libmp3lame, 44.1 kHz, 96 kb/s)",
+    "covers": [
+      "reward.mp3"
+    ],
+    "used_by": [
+      "state/presenters/sound.engine.ts"
+    ]
+  }
+]

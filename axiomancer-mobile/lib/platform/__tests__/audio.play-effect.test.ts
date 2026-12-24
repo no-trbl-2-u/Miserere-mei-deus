@@ -38,7 +38,7 @@ jest.mock('expo-audio', () => ({
 }));
 
 import { createLoopingPlayer, playEffect } from '@/lib/platform/audio';
-import { EFFECT_IDS, SOUND_EFFECTS, type EffectId } from '@/state/presenters/sound.engine';
+import { SOUND_EFFECTS, type EffectId } from '@/state/presenters/sound.engine';
 import { settingsStore } from '@/state/settings';
 
 /** Register a file for one id, as the table will hold it. */
@@ -88,8 +88,9 @@ describe('playEffect', () => {
         expect(mockPlayers).toHaveLength(0);
     });
 
-    it('is silent for every id while the table holds no file, and for an unknown id', () => {
-        for (const id of EFFECT_IDS) playEffect(id);
+    it('is silent for an id with no file, and for an unknown id', () => {
+        jest.replaceProperty(SOUND_EFFECTS, 'card', null);
+        playEffect('card');
         playEffect('drum' as EffectId);
         expect(mockPlayers).toHaveLength(0);
     });
