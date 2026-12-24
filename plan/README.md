@@ -73,7 +73,6 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 - **146.7** · owner-led: art is owner-only (D88) (AP1g) · since: 2026-11-04 · until: T's word · max_age: 88d
 - **134.4** · owner-led: T's session 2026-09-28 (B6) · since: 2026-11-01 · until: T's word · max_age: 91d
 - **134.9** · owner-led: T's session 2026-09-28 (B9) · since: 2026-11-01 · until: T's word · max_age: 91d
-- **321.9** · owner-led: art is owner-only (D88) (EN4i) · since: 2026-12-21 · until: T's word · max_age: 30d
 - **321.13** · held: T tunes the Creditor once, after all four card families' voted lines are in (EN4m) · since: 2026-12-23 · until: the Merciful's and the Elementalist's voted lines ship (323.6, 323.7 and their builds) · max_age: 60d
 - **322.1** · owner-led: T holds the labyrinth until Act 2 is written (LB1a) · since: 2026-12-21 · until: T's word · max_age: 60d
 
@@ -107,7 +106,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (held: T, 2026-12-07) | 2 left |
 | 326 | A card's FREE play reads at a glance: glyph, two-tone tile, or a hex that points at the PAID line | [326-ff1-free-line-faces.md](326-ff1-free-line-faces.md) | planned (T's pitch, 2026-12-22; T merges) | 1 left |
 | 323 | Card sessions: the four live families made whole, then the first pair bridge, then a fifth family | [323-ls1-card-sessions.md](323-ls1-card-sessions.md) | planned (T's stand-in, 2026-12-21; T merges) | 3 left |
-| 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 2 left |
+| 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 1 left |
 | 322 | The labyrinth becomes the vault: the maze behind the sealed door, re-themed | [322-lb1-labyrinth-vault.md](322-lb1-labyrinth-vault.md) | planned (held: T's 2026-12-09 hold until Act 2) | 5 left |
 
 ## How the loop reads this folder
