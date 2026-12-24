@@ -11,9 +11,15 @@
  * Usage:
  *   npm run measured-truth
  *   npm run measured-truth -- --runs=300 --seed=1 --draws=16 --json
+ *   npm run measured-truth -- --shard=1/4 --out=<file>    # every fourth fight, from the first
+ *   npm run measured-truth -- --merge=<file>,<file> --json # the shards joined
  */
 
-import { measuredTruthCells, type MeasuredTruthReport } from '../Combat/combat.measured-truth';
+import { readFileSync, writeFileSync } from 'node:fs';
+
+import {
+    measuredTruthPart, mergeMeasuredTruth, type MeasuredTruthPart, type MeasuredTruthReport,
+} from '../Combat/combat.measured-truth';
 
 function pct(x: number): string {
     return `${(x * 100).toFixed(0)}%`;
@@ -61,7 +67,16 @@ if (require.main === module) {
     const runs = Number(flag('runs') ?? '300');
     const seed = Number(flag('seed') ?? '1');
     const sampleDraws = Number(flag('draws') ?? '16');
-    const report = measuredTruthCells({ runs, seed, sampleDraws });
-    if (process.argv.includes('--json')) process.stdout.write(`${JSON.stringify(report)}\n`);
-    else printTable(report);
+    const [place, count] = (flag('shard') ?? '1/1').split('/').map(Number);
+    const out = flag('out');
+    const merge = flag('merge');
+    const parts = merge
+        ? merge.split(',').map(f => JSON.parse(readFileSync(f, 'utf8')) as MeasuredTruthPart)
+        : [measuredTruthPart({ runs, seed, sampleDraws }, { index: place! - 1, count: count! })];
+    if (out) writeFileSync(out, JSON.stringify(parts[0]));
+    else {
+        const report = merge ? mergeMeasuredTruth(parts) : parts[0]!.report;
+        if (process.argv.includes('--json')) process.stdout.write(`${JSON.stringify(report)}\n`);
+        else printTable(report);
+    }
 }

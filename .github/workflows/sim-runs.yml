@@ -26,8 +26,8 @@ name: sim-runs
 # scheduled run and a dispatch at `main` only) runs `npm run sim:report` at the
 # batch's sha, which reads the sim's rows back from the Worker and commits
 # `docs/reports/sim/latest.md` and one line of `history.jsonl` to main by
-# `measured-truth`'s push path (the `nexus-loop` group, `claude[bot]`, four tries
-# of pull --rebase and push). It runs after a failed batch too, so a night with
+# `measured-truth`'s push path (`claude[bot]`, four tries of pull --rebase and
+# push), in the `nexus-loop` group. It runs after a failed batch too, so a night with
 # breaks still reports.
 #
 # A measurement, not a gate (D57): the batch step fails only when the driver

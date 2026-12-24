@@ -151,6 +151,22 @@ export interface MeasuredTruthReport {
     rewardLanes: RewardLanesReport;
 }
 
+/** Which part of the ledger a run measures: every fight whose place in it is `index` modulo `count`. */
+export interface MeasuredShard {
+    index: number;
+    count: number;
+}
+
+/** One shard's report, with the per-play dead-card rates the merge averages. */
+export interface MeasuredTruthPart {
+    shard: MeasuredShard;
+    /** The ledger place of each measured fight, in cell order. */
+    fightIndexes: number[];
+    /** Each deck's dead-card rates, one list per measured fight. */
+    deadRates: Record<string, number[][]>;
+    report: MeasuredTruthReport;
+}
+
 export interface MeasuredTruthOptions {
     /** Seeded runs per cell (default 300). */
     runs?: number;
@@ -302,6 +318,56 @@ export function measuredDecks(options: MeasuredTruthOptions = {}): MeasuredDeckL
  * @example measuredTruthCells({ runs: 5 }).cells.length // ledger × 3 × 6
  */
 export function measuredTruthCells(options: MeasuredTruthOptions = {}): MeasuredTruthReport {
+    return measuredTruthPart(options, { index: 0, count: 1 }).report;
+}
+
+/** The mean dead-card rate of a deck, 0 when it played nothing. */
+function meanDeadRate(rates: readonly number[]): number {
+    return r4(rates.length ? rates.reduce((a, b) => a + b, 0) / rates.length : 0);
+}
+
+/**
+ * Joins every shard of one run into the report a single run would print.
+ *
+ * @param parts - the shards, in any order, each made with the same options.
+ * @returns The whole report, cells in ledger order.
+ * @throws When a shard is missing, repeated or from another split, run count or seed.
+ * @example mergeMeasuredTruth([0, 1].map(index => measuredTruthPart({ runs: 5 }, { index, count: 2 })))
+ */
+export function mergeMeasuredTruth(parts: readonly MeasuredTruthPart[]): MeasuredTruthReport {
+    const first = parts[0];
+    if (!first) throw new Error('mergeMeasuredTruth: no shards');
+    const { count } = first.shard;
+    const same = parts.every(p => p.shard.count === count
+        && p.report.runs === first.report.runs && p.report.seed === first.report.seed);
+    if (!same || parts.length !== count || new Set(parts.map(p => p.shard.index)).size !== count) {
+        throw new Error(`mergeMeasuredTruth: want each of ${count} shards of one run once, got ${
+            parts.map(p => `${p.shard.index}/${p.shard.count}`).join(', ')}`);
+    }
+    const fights = parts.flatMap(p => {
+        const perFight = p.report.cells.length / Math.max(1, p.fightIndexes.length);
+        return p.fightIndexes.map((at, k) => ({
+            at, cells: p.report.cells.slice(k * perFight, (k + 1) * perFight), rates: (id: string) => p.deadRates[id]![k]!,
+        }));
+    }).sort((a, b) => a.at - b.at);
+    const decks = Object.fromEntries(Object.entries(first.report.decks).map(([id, deck]) => (
+        [id, { ...deck, deadCardRate: meanDeadRate(fights.flatMap(f => f.rates(id))) }])));
+    return { ...first.report, cells: fights.flatMap(f => f.cells), decks };
+}
+
+/**
+ * Measures one shard of the ledger; shards run as separate processes.
+ *
+ * @param options - as {@link measuredTruthCells}.
+ * @param shard - which fights to play. Levels and fight keys still come from the whole ledger.
+ * @returns The shard's cells and what {@link mergeMeasuredTruth} needs to join them.
+ * @throws When a lane id names no registered lane, or the shard is out of range.
+ * @example measuredTruthPart({ runs: 5 }, { index: 0, count: 4 }).fightIndexes // [0, 4, 8, ...]
+ */
+export function measuredTruthPart(options: MeasuredTruthOptions, shard: MeasuredShard): MeasuredTruthPart {
+    if (!Number.isInteger(shard.index) || !Number.isInteger(shard.count) || shard.index < 0 || shard.index >= shard.count) {
+        throw new Error(`measuredTruthPart: no shard ${shard.index} of ${shard.count}`);
+    }
     const runs = options.runs ?? 300;
     const seed = options.seed ?? 1;
     const fights = options.fights ?? act1FightLedger();
@@ -314,7 +380,8 @@ export function measuredTruthCells(options: MeasuredTruthOptions = {}): Measured
     const { fightLevels } = walkAct1(fights);
     const seen = new Map<string, number>();
     const cells: MeasuredTruthCell[] = [];
-    const deadRates: Record<string, number[]> = Object.fromEntries(
+    const fightIndexes: number[] = [];
+    const deadRates: Record<string, number[][]> = Object.fromEntries(
         [...decks.map(d => d.id), ...families.map(f => f.family.id)].map(id => [id, []]),
     );
 
@@ -322,6 +389,10 @@ export function measuredTruthCells(options: MeasuredTruthOptions = {}): Measured
         const base = `${fight.nodeId}/${fight.enemySlug}`;
         const n = (seen.get(base) ?? 0) + 1;
         seen.set(base, n);
+        if (i % shard.count !== shard.index) return;
+        fightIndexes.push(i);
+        for (const rates of Object.values(deadRates)) rates.push([]);
+        const played = (id: string) => deadRates[id]![fightIndexes.length - 1]!;
         const key = n === 1 ? base : `${base}#${n}`;
         const playerLevel = fightLevels[i]!;
         const enemyLevel = fightEnemyLevel(fight, playerLevel);
@@ -345,7 +416,7 @@ export function measuredTruthCells(options: MeasuredTruthOptions = {}): Measured
         for (const spread of MEASURED_SPREADS) {
             for (const deck of decks) {
                 const stats = play(deck.cards, spread, deck.worn);
-                deadRates[deck.id]!.push(1 - stats.deckUtilization);
+                played(deck.id).push(1 - stats.deckUtilization);
                 cells.push({
                     ...at(spread, deck.id),
                     winRate: r4(stats.winRate),
@@ -359,7 +430,7 @@ export function measuredTruthCells(options: MeasuredTruthOptions = {}): Measured
             }
             for (const { family, draws } of families) {
                 const all = draws.map(cards => play(cards, spread, worn));
-                for (const stats of all) deadRates[family.id]!.push(1 - stats.deckUtilization);
+                for (const stats of all) played(family.id).push(1 - stats.deckUtilization);
                 const med = (pick: (s: (typeof all)[number]) => number) => r4(median(all.map(pick)));
                 const wins = all.map(s => r4(s.winRate));
                 const p10s = all.map(s => r4(s.lowestVitaeFractionP10));
@@ -379,10 +450,7 @@ export function measuredTruthCells(options: MeasuredTruthOptions = {}): Measured
         }
     });
 
-    const meanRate = (id: string) => {
-        const rates = deadRates[id]!;
-        return r4(rates.length ? rates.reduce((a, b) => a + b, 0) / rates.length : 0);
-    };
+    const meanRate = (id: string) => meanDeadRate(deadRates[id]!.flat());
     const deckReport: Record<string, MeasuredTruthDeck | MeasuredTruthFamily> = {};
     for (const deck of decks) deckReport[deck.id] = { worn: deck.worn, deckCards: deck.cards, deadCardRate: meanRate(deck.id) };
     for (const { family, pool, draws } of families) {
@@ -391,8 +459,9 @@ export function measuredTruthCells(options: MeasuredTruthOptions = {}): Measured
             drawSize: family.drawSize, draws, deadCardRate: meanRate(family.id),
         };
     }
-    return {
+    const report: MeasuredTruthReport = {
         runs, seed, policy: 'greedy', spreads: [...MEASURED_SPREADS], cells, decks: deckReport,
         rewardLanes: rewardLanesByCharacter({ seed, ...options.rewardLanes }),
     };
+    return { shard, fightIndexes, deadRates, report };
 }

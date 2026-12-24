@@ -12,9 +12,10 @@ name: measured-truth
 # workflow; only a measurer crash does.
 #
 # Runs on every merge to main that touches the engine's source, on Sundays at
-# 07:37 UTC (after perf-audit at 07:07), and by hand. It joins the nexus-loop
-# group so its commit queues behind a loop tick instead of racing that tick's
-# push. Its output is generated data plus AUDIT rows, plan-only under D84, so
+# 07:37 UTC (after perf-audit at 07:07), and by hand. Four machines measure a
+# quarter of the ledger each, four shards at once, and the report job joins
+# them. It has its own group, so a long run never holds the loop up; the commit
+# step rebases and retries when another push lands first. Its output is generated data plus AUDIT rows, plan-only under D84, so
 # it commits to main directly.
 
 on:
@@ -40,13 +41,48 @@ permissions:
   issues: write
 
 concurrency:
-  group: nexus-loop
+  group: measured-truth
   cancel-in-progress: false
 
 jobs:
   measure:
     runs-on: ubuntu-latest
-    timeout-minutes: 40
+    timeout-minutes: 30
+    permissions:
+      contents: read
+    strategy:
+      matrix:
+        part: [1, 2, 3, 4]
+    steps:
+      - uses: actions/checkout@v4
+
+      - name: Setup Node
+        uses: actions/setup-node@v4
+        with:
+          node-version: '22'
+          cache: 'npm'
+
+      - name: Install workspace dependencies
+        run: npm ci
+
+      - name: Measure this quarter
+        env:
+          RUNS: ${{ inputs.runs || '300' }}
+          DRAWS: ${{ inputs.draws || '16' }}
+          PART: ${{ matrix.part }}
+        run: npm run measured:truth -- "--part=${PART}/4" --shards=4 --out-dir=measured-shards "--runs=${RUNS}" --seed=1 "--draws=${DRAWS}"
+
+      - uses: actions/upload-artifact@v4
+        with:
+          name: measured-shards-${{ matrix.part }}
+          path: measured-shards/
+          if-no-files-found: error
+          retention-days: 7
+
+  report:
+    needs: measure
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
     env:
       GH_TOKEN: ${{ secrets.GH_PAT || github.token }}
       GH_REPO: ${{ github.repository }}
@@ -64,12 +100,18 @@ jobs:
       - name: Install workspace dependencies
         run: npm ci
 
-      - name: Measure
+      - uses: actions/download-artifact@v4
+        with:
+          pattern: measured-shards-*
+          path: measured-shards
+          merge-multiple: true
+
+      - name: Join the quarters and report
         id: measure
         env:
           RUNS: ${{ inputs.runs || '300' }}
           DRAWS: ${{ inputs.draws || '16' }}
-        run: npm run measured:truth -- "--runs=${RUNS}" --seed=1 "--draws=${DRAWS}"
+        run: npm run measured:truth -- --from=measured-shards "--runs=${RUNS}" --seed=1 "--draws=${DRAWS}"
 
       - name: Commit the report
         shell: bash
