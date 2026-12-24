@@ -184,8 +184,9 @@ jobs:
   # The other way out of loop:pr-stuck: a green run on the PR's current head.
   # Decided by scripts/pr-unstick.mjs from the default branch; on `unstick` the
   # label comes off, a marker comment names the head, and pr-review is
-  # dispatched (a label change starts no run) so the merge job decides again
-  # and reuses the head's pass by digest. The workflow's own token throughout.
+  # dispatched (a label change starts no run): a dispatch always runs a full
+  # review, and the merge job decides on its verdict. The workflow's own token
+  # throughout.
   unstick:
     if: |
       github.event_name == 'workflow_run' &&
@@ -199,6 +200,7 @@ jobs:
       pull-requests: write
       issues: write
       contents: read
+      checks: read
     env:
       GH_TOKEN: ${{ github.token }}
       GH_REPO: ${{ github.repository }}

@@ -181,6 +181,15 @@ test('a Rejected or Considered item with no readable date is a finding', () => {
   assert.match(future[0], /names no date the prune can read/)
 })
 
+test('a finished row whose heading date is in the future or not a real day is a finding', () => {
+  const lint = (date) => lintQueue(candidates(`### [rejected ${date}] A row`, '- why: no'), 'candidates', { today: '2026-12-17' }).findings
+  assert.deepEqual(lint('2026-12-01'), [])
+  for (const date of ['2027-01-01', '2026-02-30']) {
+    assert.equal(lint(date).length, 1, date)
+    assert.match(lint(date)[0], /line 10: a finished row's heading names no real date/)
+  }
+})
+
 test('an undated item under Considered is a finding; Pending, Promoted and Parked are not read', () => {
   const text = ['# Phase candidates', '', '## Pending', '', '### [ ] [score 5.0] A row', '- proposed: x', '', '## Promoted', '', '- An undated promoted bullet.', '',
     '## Parked until RC', '', '- An undated parked bullet.', '', '## Considered (below threshold)', '', '- (pass 22) an undated item.', ''].join('\n')
