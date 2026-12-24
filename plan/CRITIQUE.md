@@ -67,6 +67,15 @@
 
 ## Pending
 
+### [LOW] combat / web — the APPLY button's text is cut off
+- pass: playtest screenshots, 2026-12-23 (session 004320ff)
+- viewport: mobile, web export
+- category: visual
+- observation: with a die on the card the button's label ends in "…", so it reads "APPLY · BODY …" and the word DIE is lost.
+- evidence: `applyLabel` in `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx`. Not checked on a phone.
+- suggested fix: a shorter label or a smaller step, so the whole text fits.
+- source: session 004320ff
+
 ### [LOW] combat — one attack frame of the Night-Seller and of the Creditor has a mark on the frame edge
 - pass: PR #2200 check, 2026-12-24
 - viewport: n/a (read from the cells)
@@ -530,7 +539,6 @@
 ### [x] [LOW] satchel / mobile — at 375 wide the filter tabs clip their own labels: PHIALS reads "HIALS" and SEALED reads "EALED" under the frame's corner filigree
 - pass: 119 (commit 4ab7d18d)
 - viewport: mobile (375x812)
-- category: visual
 - observation: the five filter tabs (ALL, GEAR, PHIALS, STUFF, SEALED) are each about 70px wide; the label plus its count overruns the plate, the first letters of PHIALS and SEALED sit under the left corner ornament and the counts touch the right edge. Desktop is fine.
 - evidence: `.critique-artifacts/mobile/13-satchel.png` (tab row at y ~510); tab labels from `state/presenters/inventory.engine.ts`, plate from `components/experience/looks.ts`.
 - suggested fix: at phone width drop the letter spacing and the plate's side ornaments (or let the row scroll), so each label clears the frame; pin the fit in the inventory screen test.
