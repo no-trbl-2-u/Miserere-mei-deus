@@ -1,6 +1,7 @@
 /**
  * SettingsBody under the brass kit: every section heading but the first sits
- * under a brass divider (MOTION, SOUND, THE RUN, RULES, THIS DEVICE).
+ * under a brass divider (MOTION, SOUND, THE RUN, RULES, ABOUT,
+ * THIS DEVICE).
  */
 
 import React from 'react';
@@ -80,16 +81,16 @@ describe('SettingsBody dev tools row', () => {
 });
 
 describe('SettingsBody dividers', () => {
-    it('puts a brass divider above THE RUN, RULES and THIS DEVICE as well as the first two', () => {
+    it('puts a brass divider above THE RUN, RULES, ABOUT and THIS DEVICE as well as the first two', () => {
         const slots = createMemorySlotStore({ activeSlot: 1 });
         const store = createAppStore({ adapter: slots });
         const settings = createSettingsStore({ storage: NO_STORAGE });
         render(withAllProviders(<SettingsScreen />, { store, slots, settings }).tree);
-        // MOTION and SOUND, THE RUN (in a run), RULES, THIS DEVICE: five dividers.
-        expect(screen.getAllByTestId(/^divider-divider-/)).toHaveLength(5);
+        // MOTION and SOUND, THE RUN (in a run), RULES, ABOUT, THIS DEVICE: six dividers.
+        expect(screen.getAllByTestId(/^divider-divider-/)).toHaveLength(6);
         expect(screen.getAllByTestId('divider-divider-short-brass')).toHaveLength(2);
         expect(screen.getAllByTestId('divider-divider-ornate-brass')).toHaveLength(2);
-        expect(screen.getAllByTestId('divider-divider-plain-brass')).toHaveLength(1);
+        expect(screen.getAllByTestId('divider-divider-plain-brass')).toHaveLength(2);
     });
 });
 
