@@ -574,26 +574,29 @@
 - detail: MED from the `pass` verdict on #2249 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2249#issuecomment-8024619995). `axiomancer-mobile/app/(tabs)/exploration/index.tsx:281`: [control] The description line is a full-width absolute Pressable with no height cap, over the top of the map. Map nodes under it cannot be tapped until it is dismissed, and a long description may overlap the foot on a short screen. No test renders the layout.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `character-select.test.ts:75`: The stated decision that "Every square is locked." stays after a tap in the all-locked state is not… (PR #2248 review, 2026-12-24)
+### [x] [tests] `character-select.test.ts:75`: The stated decision that "Every square is locked." stays after a tap in the all-locked state is not… (PR #2248 review, 2026-12-24)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2248 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2248#issuecomment-8024448356). `axiomancer-mobile/state/presenters/__tests__/character-select.test.ts:75`: [tests] The stated decision that "Every square is locked." stays after a tap in the all-locked state is not pinned: the test checks only the initial all-locked VM, and no case passes a `locked-N` pickedId with an empty roster or forceLocked.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a tapped locked square keeps the all-locked line, for an empty roster and the forced state.
 
-### [ ] [tests] `elementalist.engine.test.ts:299`: The P-05 PAID case passes on the base commit (10 damage, STORM left at 5, EXILE). (PR #2240 review, 2026-12-24)
+### [x] [tests] `elementalist.engine.test.ts:299`: The P-05 PAID case passes on the base commit (10 damage, STORM left at 5, EXILE). (PR #2240 review, 2026-12-24)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2240 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2240#issuecomment-8018523657). `axiomancer-mechanics/src/Cards/e2e/elementalist.engine.test.ts:299`: [tests] The P-05 PAID case passes on the base commit (10 damage, STORM left at 5, EXILE). No test sets WARD or VULNERABLE on the foe, so the stated change (WARD soaks it, VULNERABLE raises it) is unasserted.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: P-05 PAID is played into WARD and into VULNERABLE.
 
-### [ ] [tests] `elementalist.engine.test.ts:280`: The new FREE lines for P-05, P-08, P-09 and M-04 are checked only as printed text; no test plays… (PR #2240 review, 2026-12-24)
+### [x] [tests] `elementalist.engine.test.ts:280`: The new FREE lines for P-05, P-08, P-09 and M-04 are checked only as printed text; no test plays… (PR #2240 review, 2026-12-24)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2240 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2240#issuecomment-8018523657). `axiomancer-mechanics/src/Cards/e2e/elementalist.engine.test.ts:280`: [tests] The new FREE lines for P-05, P-08, P-09 and M-04 are checked only as printed text; no test plays them and checks the resulting weather, so a FREE line whose text and program disagree would pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the four FREE lines are played and their weather checked.
 
 ### [x] [tests] `PR body:A1`: The A1 line says "from at least 200 runs, proven by" the two test files. (PR #2245 review, 2026-12-24)
 - category: tests
@@ -1035,12 +1038,13 @@
 - detail: MED from the `pass` verdict on #2178 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2178#issuecomment-7986675218). `axiomancer-mechanics/src/Combat/e2e/iron-report.engine.test.ts:62`: [tests] The sim's `biggestPlay` has no assertion against a real run; `bigPlayRuns` is never asserted, and the Hammer's "over" verdict rests on it.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `iron-report.engine.test.ts:72`: The markdown test never checks the inside/over mark on a heading, the firings columns or the limits… (PR #2178 review, 2026-12-23)
+### [x] [tests] `iron-report.engine.test.ts:72`: The markdown test never checks the inside/over mark on a heading, the firings columns or the limits… (PR #2178 review, 2026-12-23)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2178 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2178#issuecomment-7986675218). `axiomancer-mechanics/src/Combat/e2e/iron-report.engine.test.ts:72`: [tests] The markdown test never checks the inside/over mark on a heading, the firings columns or the limits section that A16 names.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a heading's inside and over, a marked figure, the firings and the limits are asserted.
 
 ### [x] [tests] `CombatBoard.iron-rules.test.tsx:68`: The Surge popup's any-order text (`MOMENTUM_ANY_ORDER_GLOSS`, the `momentumGloss` swap, the… (PR #2175 review, 2026-12-23) — closed 2026-12-23: fixed by #2179, the popup tests compare to MOMENTUM_ANY_ORDER_GLOSS and MOMENTUM_GLOSS
 - category: tests
@@ -1340,12 +1344,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: already fixed on main: `act-boss.engine.test.ts` plays the Pledge under TANGLE and the curfew and pins GUARD 6 and DEAL 6.
 
-### [ ] [tests] `cutscene-view.CU1a.engine.test.ts:17`: The 10 new scene ids live in three hand-typed lists (AUTHORED here, SCENES in cutscenes.test.ts… (PR #2094 review, 2026-12-21)
+### [x] [tests] `cutscene-view.CU1a.engine.test.ts:17`: The 10 new scene ids live in three hand-typed lists (AUTHORED here, SCENES in cutscenes.test.ts… (PR #2094 review, 2026-12-21)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2094 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2094#issuecomment-7923147398). `axiomancer-mobile/state/e2e/cutscene-view.CU1a.engine.test.ts:17`: [tests] The 10 new scene ids live in three hand-typed lists (AUTHORED here, SCENES in cutscenes.test.ts, PICTURES in narrator-verdicts.test.mjs). No test checks that every `scene:` id in content.ts is a key of CUTSCENE_SCENES, and the mechanics test still pins only the original four. An id in content.ts and PICTURES but missing from the registry would show the fallback picture and pass every test.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: every `scene:` id in content.ts must be in the bundled list `cutscenes.test.ts` checks against the registry.
 
 ### [ ] [tests] `item-sprites.test.ts:1`: The two relic sprites moved from the ring placeholder to new PNGs and their labels changed, but no… (PR #2094 review, 2026-12-21)
 - category: tests
@@ -1375,12 +1380,13 @@
 - detail: MED from the `pass` verdict on #2101 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2101#issuecomment-7921424329). `scripts/combat-playtest.test.mjs:1`: [tests] `main()` (sheet and record modes, the CLI spawn, the report write, `--dry-run`) has no test; only pure helpers are covered.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `state-fixture.engine.test.ts:122`: No test that an inline JSON fixture returns null with dev tools off; the only off-case uses a… (PR #2101 review, 2026-12-21)
+### [x] [tests] `state-fixture.engine.test.ts:122`: No test that an inline JSON fixture returns null with dev tools off; the only off-case uses a… (PR #2101 review, 2026-12-21)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2101 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2101#issuecomment-7921424329). `axiomancer-mobile/state/e2e/state-fixture.engine.test.ts:122`: [tests] No test that an inline JSON fixture returns null with dev tools off; the only off-case uses a registry id.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the inline fixture resolves to null with dev tools off.
 
 ### [x] [tests] `DeckScreen.test.tsx:158`: Test is titled "draws the selected one in ivory" but only asserts the selected border differs from… (PR #2099 review, 2026-12-21)
 - category: tests
@@ -1590,19 +1596,21 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: fixed: both stakes selectors read `selectCurrentNodePlace`.
 
-### [ ] [tests] `RouteSelect.tsx:217`: The route select subtitle has no test; dropping it would pass every test (PR #2063 review, 2026-12-20)
+### [x] [tests] `RouteSelect.tsx:217`: The route select subtitle has no test; dropping it would pass every test (PR #2063 review, 2026-12-20)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2063 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2063#issuecomment-7873104308). `axiomancer-mobile/components/hazard/RouteSelect.tsx:217`: [tests] The route select subtitle has no test; dropping it would pass every test
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the subtitle is asserted, and its absence.
 
-### [ ] [tests] `tooltip.engine.test.ts:38`: Acceptance A5 (no tooltip says hp) asserts only 3 of the changed strings and has no sweep of… (PR #2063 review, 2026-12-20)
+### [x] [tests] `tooltip.engine.test.ts:38`: Acceptance A5 (no tooltip says hp) asserts only 3 of the changed strings and has no sweep of… (PR #2063 review, 2026-12-20)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2063 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2063#issuecomment-7873104308). `axiomancer-mobile/state/presenters/__tests__/tooltip.engine.test.ts:38`: [tests] Acceptance A5 (no tooltip says hp) asserts only 3 of the changed strings and has no sweep of tooltip content
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a sweep over every static, effect, card and hazard-keyword tooltip finds no hp.
 
 ### [ ] [tests] `hazard-stakes.engine.test.ts:43`: The call-site wiring that passes the place in (`app/hazard/index.tsx`, `HazardPuzzleNodeBoard.tsx`)… (PR #2063 review, 2026-12-20)
 - category: tests
@@ -1689,33 +1697,37 @@
 - detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `scripts/check-gate-latch.mjs:32`: [a2:seams] The guard reads `axiomancer-mobile/components` but runs only in root `npm test`, whose `verify-root` lane excludes `axiomancer-mobile/**`. A mobile-only PR adding an unlatched `*Gate.tsx` skips it. `check-walk-testids.mjs` gets its own step in `verify-mobile.yml:134` for this reason.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `CacheGate.test.tsx:35`: CacheGate's router mock is stable, so the fresh-router case the latch fixes is never exercised and… (PR #2010 review, 2026-12-18)
+### [x] [tests] `CacheGate.test.tsx:35`: CacheGate's router mock is stable, so the fresh-router case the latch fixes is never exercised and… (PR #2010 review, 2026-12-18)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `axiomancer-mobile/components/__tests__/CacheGate.test.tsx:35`: [tests] CacheGate's router mock is stable, so the fresh-router case the latch fixes is never exercised and this suite passes without the change.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: `gate-latch.test.tsx` drives the cache gate with a fresh router each render, and its re-arm.
 
-### [ ] [tests] `BlacksmithGate.tsx:1`: The new latch has no gate test in the diff or the tree. (PR #2010 review, 2026-12-18)
+### [x] [tests] `BlacksmithGate.tsx:1`: The new latch has no gate test in the diff or the tree. (PR #2010 review, 2026-12-18)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `axiomancer-mobile/components/BlacksmithGate.tsx:1`: [tests] The new latch has no gate test in the diff or the tree.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: `gate-latch.test.tsx` covers the blacksmith gate.
 
-### [ ] [tests] `ItemRewardGate.tsx:1`: The new latch has no gate test in the diff or the tree. (PR #2010 review, 2026-12-18)
+### [x] [tests] `ItemRewardGate.tsx:1`: The new latch has no gate test in the diff or the tree. (PR #2010 review, 2026-12-18)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `axiomancer-mobile/components/item-reward/ItemRewardGate.tsx:1`: [tests] The new latch has no gate test in the diff or the tree.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: `gate-latch.test.tsx` covers the item-reward gate.
 
-### [ ] [tests] `RestGate.test.tsx:119`: The fresh-router test covers one of four gates, and no test covers the re-arm path (slice empties… (PR #2010 review, 2026-12-18)
+### [x] [tests] `RestGate.test.tsx:119`: The fresh-router test covers one of four gates, and no test covers the re-arm path (slice empties… (PR #2010 review, 2026-12-18)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `axiomancer-mobile/components/__tests__/RestGate.test.tsx:119`: [tests][control] The fresh-router test covers one of four gates, and no test covers the re-arm path (slice empties, refills, pushes again).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: `gate-latch.test.tsx` covers all four session gates and the re-arm path.
 
 ### [x] [finding] `review-fix.md:76`: The text says the retro report reads the `NEEDS_T:` line from the PR's commits. (PR #2033 review, 2026-12-18)
 - category: finding
@@ -1985,12 +1997,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: already fixed on main: `fetchPrs` is tested on a stubbed `gh`, and `verify-root` owns `scripts/**`.
 
-### [ ] [tests] `foes.entry.screen.test.tsx:106`: `swipeEntryStep` has no direct test and the screen test never drags vertically or diagonally… (PR #1911 review, 2026-12-09)
+### [x] [tests] `foes.entry.screen.test.tsx:106`: `swipeEntryStep` has no direct test and the screen test never drags vertically or diagonally… (PR #1911 review, 2026-12-09)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1911 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1911#issuecomment-7559684468). `axiomancer-mobile/app/__tests__/foes.entry.screen.test.tsx:106`: [tests] `swipeEntryStep` has no direct test and the screen test never drags vertically or diagonally; removing the `dx < dy*SWIPE_DOMINANCE` guard passes every test, though that guard keeps a vertical scroll from stepping the entry.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: `swipeEntryStep` has direct cases for short, vertical and diagonal drags.
 
 ### [x] [process] `ballot-kit.js:190`: likedAndReasons reads every `Word: ...` line including the sheet's `general: <text>` line; only… (PR #1916 review, 2026-12-09)
 - category: process
@@ -2015,19 +2028,21 @@
 - detail: MED from the `pass` verdict on #1914 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1914#issuecomment-7557336837). `scripts/ballot-kit.test.mjs:432`: [tests] The shell's exclusivity `change` handler, the `slotLine` glue and the `mount()` collect and restore of liked ticks and reasons have no behavioural test; only `cardVerdictLine` and the draft round trip are covered.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `bestiary.test.ts:24`: `locked`, region `story`/`mercyStory` and cross-region `Bestiary` totals (the API 204.4 and 204.5… (PR #1907 review, 2026-12-09)
+### [x] [tests] `bestiary.test.ts:24`: `locked`, region `story`/`mercyStory` and cross-region `Bestiary` totals (the API 204.4 and 204.5… (PR #1907 review, 2026-12-09)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1907 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1907#issuecomment-7552561059). `axiomancer-mechanics/src/Game/bestiary.test.ts:24`: [tests] `locked`, region `story`/`mercyStory` and cross-region `Bestiary` totals (the API 204.4 and 204.5 read) are not asserted beyond region 0 with `locked: false`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: `locked`, both stories and the totals across regions are asserted.
 
-### [ ] [tests] `foes-ledger.engine.test.ts:60`: No test starts a new run or round-trips a save to show `codex.foes` survives; only `seedFoesLedger`… (PR #1907 review, 2026-12-09)
+### [x] [tests] `foes-ledger.engine.test.ts:60`: No test starts a new run or round-trips a save to show `codex.foes` survives; only `seedFoesLedger`… (PR #1907 review, 2026-12-09)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1907 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1907#issuecomment-7552561059). `axiomancer-mechanics/src/Game/e2e/foes-ledger.engine.test.ts:60`: [tests] No test starts a new run or round-trips a save to show `codex.foes` survives; only `seedFoesLedger` is tested, not the three load paths that call it.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the counts survive a new run with and without the character, and a save round trip.
 
 ### [ ] [process] `card-round.mjs:146`: keptWins judges a 2-card order with no worked examples, not the judge the 50% floor certified; also… (PR #1890 review, 2026-12-07)
 - category: process

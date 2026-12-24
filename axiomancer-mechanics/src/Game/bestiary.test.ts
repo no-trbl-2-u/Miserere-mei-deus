@@ -91,6 +91,17 @@ describe('selectBestiary', () => {
         for (const e of bw.entries) expect(e.places.length).toBeGreaterThan(0);
     });
 
+    it('sums the regions, a foe placed in several counted in each, and carries both stories', () => {
+        const b = selectBestiary(withCodex({ foes: { 'float-eye': { met: 1, spared: 0, felled: 1 }, 'quay-crab': { met: 1, spared: 0, felled: 0 } } }));
+        const holds = BESTIARY_REGIONS.filter(r => r.foes.some(f => f.slug === 'float-eye')).length;
+        expect(holds).toBeGreaterThan(1);
+        expect(b).toMatchObject({ seen: holds + 1, beaten: holds, total: BESTIARY_REGIONS.reduce((n, r) => n + r.foes.length, 0) });
+        expect(b.regions.map(r => r.locked)).toEqual(BESTIARY_REGIONS.map(r => r.foes.length === 0));
+        const crab = b.regions[0]!.entries[0]!;
+        expect([crab.story, crab.mercyStory]).toEqual([ENEMY_REGISTRY['quay-crab'].journalEntry, ENEMY_REGISTRY['quay-crab'].mercyEntry]);
+        expect(crab.story).toBeTruthy();
+    });
+
     it('a placeholder region names itself as the place', () => {
         const cw = selectBestiary(createNewGameState()).regions[1]!;
         expect(cw.entries[0]!.places).toEqual(['Charcoal Wood']);
