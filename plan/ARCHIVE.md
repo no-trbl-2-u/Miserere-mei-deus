@@ -1034,3 +1034,4 @@
 - 2026-12-23 · 326 · spec complete: A card's FREE play reads at a glance: glyph, two-tone tile, or a hex that points at the PAID line · axiomancer-mobile/state/presenters/__tests__/free-face.engine.test.ts · deleted in (this commit)
 - 2026-12-24 · 331.3 (alias: SE1c) · The Worker stores feedback; only the owner reads it · 8080be78..8080be78 (#2244)
 - 2026-12-24 · 335.1 (alias: DB1a) · Sim reports Chapter 1 XP by source and Saint wins · ce005b94..ee146a75 (#2245)
+- 2026-12-23 · 323.13 (alias: LS1m) · the Elementalist's six voted cards ship · 7fe7ddfc..eee858a3 (#2240)

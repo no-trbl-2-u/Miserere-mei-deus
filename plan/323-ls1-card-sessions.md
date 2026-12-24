@@ -154,7 +154,6 @@ Authored foe VITAE, 300 runs a cell, the mean of seeds 1 and 1001; a scratch run
 
 - **A8** The first pair-bridge ballot, the Defender and Blood Price: Session 0, ten slot pitches, the ballot, T's verdicts in its ledger, and the trial set plotted (attended).
 - **A9** The fifth family's Session 0 is in a new ledger `plan/ballots/rehearsal-<family>.md` (attended). Held until Chapter 1 is complete; T then pitches a fresh fantasy.
-- **A14** The six Elementalist cards print and do the lines T voted at every upgrade level, every other line of theirs is unchanged, and each wears the mark in the table.
 
 ## Open questions
 
@@ -166,7 +165,7 @@ Authored foe VITAE, 300 runs a cell, the mean of seeds 1 and 1001; a scratch run
 
 ## Chunks
 
-Measure: 3 open · 11 closed · next A15
+Measure: 2 open · 12 closed · next A15
 
 - [ ] **323.8** The first pair bridge: the Defender and Blood Price (attended) · M · closes A8 · needs — · alias: LS1h
   - `/lane-creator` step 11: Session 0 for the pair (which keywords meet), ten slot pitches, thirty candidates, the vote, the verdicts, sims, revisions, and T's `/plot` of the trial set listed in both lanes.
@@ -176,6 +175,3 @@ Measure: 3 open · 11 closed · next A15
   - Measure: the new ledger's Session 0 section is written with T's rulings.
 
 **Gate note:** tests run capped (vitest `--maxWorkers=2`, jest `--maxWorkers=1`), never a bare `npm run verify`. 323.1 to 323.3 touch `src/Combat/**` or `src/Cards/**`, so each also runs the mobile gate (AGENTS.md, cross-package checklist).
-- [ ] **323.13** The Elementalist's voted lines · S · closes A14 · needs — · alias: LS1m
-  - Owns `Cards/library/elementalist.cards.ts` and its test, the count in `card-upgrade-law.engine.test.ts`, and in mobile `free-face.engine.ts` with its test and the `card-text-parsers` snapshot.
-  - No foe, relic or engine number changes.
