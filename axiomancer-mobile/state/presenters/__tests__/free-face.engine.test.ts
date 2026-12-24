@@ -33,6 +33,9 @@ const HEXES: Record<string, string> = {
     'Call Back a Kindness': 'one 1 -> 2',
     'Repaid in Kind': 'one 1× -> 2×',
     'Kindled Prayer': 'one 1× -> 2×',
+    'Weave the Three': 'one 1 -> 5 5 5',
+    'Spit Fire': 'one ½ -> = 1×',
+    'Douse the Flames': 'HEAL 1× -> 2×',
     Cornered: 'either 3 6 -> 6 14',
     'Brace in Rime': 'either 4 8 -> 9 18',
     'What Grace Owes': 'either 3 6 -> 6 12',
@@ -54,26 +57,22 @@ const HEXES: Record<string, string> = {
     'Purifying Light': 'both 1 2 -> all 5',
 };
 
-const WAITING = [
-    'Weave the Three', 'Raised Stakes',
-    'Call Lightning Twice', 'Stir the Thundersnow', 'Hurl Your Fire', 'Douse the Flames',
-    'Spit Fire',
-];
+const WAITING = ['Raised Stakes'];
 
 describe('freeFace over every lane card', () => {
     const faces = LANE_CARDS.map((card) => ({ name: card.name, face: freeFace(card) }));
     const named = (...marks: FreeFace['mark'][]): string[] =>
         faces.filter((f) => marks.includes(f.face.mark)).map((f) => f.name);
 
-    it('splits the 103 into 26 glyph, 45 tile, 25 hex and multiplier, 7 waiting', () => {
+    it('splits the 103 into 27 glyph, 47 tile, 28 hex and multiplier, 1 waiting', () => {
         expect(LANE_CARDS).toHaveLength(103);
-        expect(named('glyph')).toHaveLength(26);
-        expect(named('tile')).toHaveLength(45);
-        expect(named('hex', 'multiplier')).toHaveLength(25);
+        expect(named('glyph')).toHaveLength(27);
+        expect(named('tile')).toHaveLength(47);
+        expect(named('hex', 'multiplier')).toHaveLength(28);
         expect(named('waiting').sort()).toEqual([...WAITING].sort());
     });
 
-    it('names the 25 hex and multiplier cards with their amounts and PAID pills', () => {
+    it('names the 28 hex and multiplier cards with their amounts and PAID pills', () => {
         const rows = faces.flatMap((f) => {
             const row = hexRow(f.face);
             return row ? [[f.name, row]] : [];

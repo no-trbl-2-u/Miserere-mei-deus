@@ -275,10 +275,60 @@ describe('printed equals applied', () => {
     });
 });
 
+describe('the lines T voted on 2026-12-23', () => {
+    const lines = (slot: string, ups = 0) => {
+        const p = getCardById(idOf(slot) + '+'.repeat(ups))!.program!;
+        return [p.free!.text, p.paid!.text];
+    };
+
+    it('print as voted, and an upgrade grows the element counts only', () => {
+        expect(lines('P-05')).toEqual(['STORM 2', "DEAL 2× foe's STORM. EXILE"]);
+        expect(lines('P-05', 1)).toEqual(['STORM 3', "DEAL 2× foe's STORM. EXILE"]);
+        expect(lines('P-08')).toEqual(['BLIZZARD 2, STORM 1', "2× foe's BLIZZARD, 2× foe's STORM. EXILE"]);
+        expect(lines('P-08', 2)).toEqual(['BLIZZARD 4, STORM 3', "2× foe's BLIZZARD, 2× foe's STORM. EXILE"]);
+        expect(lines('P-09')[0]).toBe('INFERNO 2, STORM 1');
+        expect(lines('P-09', 2)[0]).toBe('INFERNO 4, STORM 3');
+        for (const ups of [0, 1, 2]) {
+            expect(lines('M-01', ups)).toEqual(['HEAL 1× your INFERNO, remove your INFERNO', 'HEAL 2× your INFERNO, remove your INFERNO']);
+            expect(lines('M-09', ups)).toEqual([
+                'HEAL = half your INFERNO, move half your INFERNO to the foe', 'HEAL = your INFERNO, move 1× your INFERNO to the foe',
+            ]);
+        }
+        expect(lines('M-04')[0]).toBe('INFERNO 1, BLIZZARD 1, STORM 1');
+    });
+
+    it('P-05 PAID is a DEAL of twice the STORM, leaves the STORM up, and EXILEs', () => {
+        const s = withWeather(fight([idOf('P-05')]), { storm: 5 });
+        const after = play(s, 't0', true);
+        expect(s.enemy.health - after.enemy.health).toBe(10);
+        expect(weather(after).storm).toBe(5);
+        expect(after.program!.exiled).toContain(idOf('P-05'));
+    });
+
+    it('P-08 PAID doubles both and EXILEs', () => {
+        const after = play(withWeather(fight([idOf('P-08')]), { blizzard: 3, storm: 2 }), 't0', true);
+        expect([weather(after).blizzard, weather(after).storm]).toEqual([6, 4]);
+        expect(after.program!.exiled).toContain(idOf('P-08'));
+    });
+
+    it('M-01 FREE and M-09 FREE heal off your INFERNO, then take it away; half rounds down', () => {
+        const burning = (slot: string) => {
+            const s = withWeather(fight([idOf(slot)]), { infSelf: 5 });
+            return { ...s, player: { ...s.player, health: 60 } };
+        };
+        const doused = play(burning('M-01'), 't0');
+        expect([doused.player.health, weather(doused)['foe-inferno']]).toEqual([65, 0]);
+        const half = play(burning('M-09'), 't0');
+        expect([half.player.health, weather(half)['foe-inferno']]).toEqual([62, 2]);
+        const all = play(burning('M-09'), 't0', true);
+        expect([all.player.health, weather(all)['foe-inferno']]).toEqual([65, 5]);
+    });
+});
+
 describe('no caps (Phase NC1)', () => {
-    it('P-06b and P-09a read the whole stack (T, 2026-10-26)', () => {
+    it('P-06b and P-09a PAID read the whole stack (T, 2026-10-26)', () => {
         expect(getCardById('el-p-06b')?.program?.paid?.text).toBe("GUARD {guard:5} + the foe's STORM, DRAW 1");
-        expect(getCardById('el-p-09a')?.program?.free?.text).toBe('DEAL {deal:2} + your INFERNO');
+        expect(getCardById('el-p-09a')?.program?.paid?.text).toBe("DEAL {deal:4} + your INFERNO + the foe's STORM");
     });
 
     it("P-06b PAID adds the whole STORM to its GUARD, past the old 12", () => {
@@ -288,13 +338,13 @@ describe('no caps (Phase NC1)', () => {
 });
 
 describe('the upgrade', () => {
-    it('leaves alone only the six cards whose numbers are formulas or read off the fight', () => {
+    it('leaves alone only the five cards whose numbers are formulas or read off the fight', () => {
         const same = CARDS.filter(card => {
             const up = upgradeCard(card)!;
             const text = (c: typeof card) => JSON.stringify([c.program?.free?.text, c.program?.paid?.text, c.program?.global?.text]);
             return text(up) === text(card);
         }).map(c => c.name);
-        expect(same.sort()).toEqual(['Bring the Hail', 'Douse the Flames', 'Raise the Drift', 'Scatter the Pages', 'Spit Fire', 'Stir the Thundersnow']);
+        expect(same.sort()).toEqual(['Bring the Hail', 'Douse the Flames', 'Raise the Drift', 'Scatter the Pages', 'Spit Fire']);
     });
 
     it('grows a hit by MAGNITUDE and an element by 1', () => {
