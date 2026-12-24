@@ -6,6 +6,8 @@
  * re-arms.
  */
 
+// guard-test: each gate already latches its push on the base (a `pushed` ref), so this pins behaviour that holds before the change.
+
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 import { act, render } from '@testing-library/react-native';
 import React from 'react';
