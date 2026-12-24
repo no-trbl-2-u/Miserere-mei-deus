@@ -1,0 +1,74 @@
+Make ONE animation sprite sheet for an enemy in my dark fantasy game: The Rimed Climber. The sheet has 24 frames: 8 idle, 8 getting struck, 8 attacking. A script cuts it up automatically, so the layout must be exact.
+
+ATTACHED IMAGES. If one is missing, stop and ask me for it. Do not work from memory.
+1. rimed-climber.webp (https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/main/axiomancer-mobile/assets/images/enemies/rimed-climber.webp) This is the enemy. It is the reference for every frame: same person, same drawing style, same colours.
+2. wreckmaster.sheet.png (https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/main/art-department/masters/enemies/wreckmaster.sheet.png) This is a finished sheet for a different enemy. Use it ONLY for the grid, the small figure size and the empty space round each frame. Do not copy its character, colours or weapons.
+
+THE ONE HARD RULE: DO NOT CHANGE THE ART
+Every frame must look as if the artist of image 1 drew it by hand. Keep the heavy dark ink outline, the dry-brush streaks, the flat planes of colour, the palette, the light direction, the proportions and the level of detail. Do not restyle, smooth, clean up, add detail or make it more modern. Not 3D, not anime, not pixel art, not airbrushed.
+
+WHO THIS IS (it decides how the body moves)
+A climber who froze to death on the old mountain road, still roped to a partner who is gone. He moves like something half frozen: stiff, in jerks, with ice cracking at the joints.
+
+MUST BE THE SAME IN ALL 24 FRAMES
+- Hood rimmed with frost, blank white eyes, grey-blue skin, beard and moustache frozen solid.
+- Pale blue ragged winter coat with white fur cuffs, icicles hanging from every hem, frosted boots.
+- Thick knotted rope round the waist.
+- On the LEFT of the picture: a raised ice axe with a wooden handle. On the RIGHT: his other hand holds the cut end of a hanging rope.
+- Nothing swaps hands or sides. Nothing is added, lost or recoloured. "Left" and "right" always mean left and right of the picture.
+
+SHEET LAYOUT (exact)
+- One PNG, 2048 x 768 pixels, landscape.
+- 8 columns x 3 rows. Every cell is 256 x 256 pixels. No gutters, grid lines, borders, labels, numbers or text.
+- Background fully transparent: real alpha, 0 in every empty pixel. No checkerboard, black, white, paper, haze, glow or vignette behind the figures.
+- One complete figure in each cell. Rows read left to right.
+- Row 1 is IDLE. Row 2 is STRUCK. Row 3 is ATTACK.
+
+SIZE AND POSITION IN EVERY CELL
+- Draw small full figures. The figure is at most 168 px tall and 165 px wide, ice axe and rope included. Use one scale for all 24 frames: work out the widest attack frame first, then draw everything at that scale.
+- The soles of both feet sit on the same ground line in every frame, 218 px down from the top of the cell. The body is centred at 128 px across.
+- Everything, including weapons, cloth, sparks and light, stays between 30 px and 226 px in both directions. Nothing touches or crosses a cell edge. If an effect would not fit, make the effect smaller.
+- The figure faces the same way as in image 1. The body leans and twists, but never walks, slides or turns round.
+- No ground, cast shadow, scenery or second character.
+
+ROW 1: IDLE (8 frames, loops forever at about 10 frames a second). Very small, slow movement.
+- Frames 1 and 2: neutral pose exactly as the attached still in frame 1, barely starting to move in frame 2.
+- Frames 3 and 4: a stiff shiver: shoulders lift 2 px; one tiny puff of pale breath at the mouth.
+- Frames 5 and 6: the breath puff spreads and thins; the hanging rope swings 3 px to the right.
+- Frames 7 and 8: the breath is gone; the rope swings back; shoulders drop.
+- Frame 8 must flow back into frame 1 with no jump. In each pair, the second frame moves half a step further than the first.
+
+ROW 2: STRUCK (8 frames, plays once at about 16 frames a second)
+- Frame 1: the blow lands: his torso snaps back stiffly, like a plank; a burst of small ice chips flies off the chest; a thin bone-white rim flash on one edge only.
+- Frame 2: furthest recoil: axe arm thrown wide, rope end whipped to the right, chips in the air.
+- Frames 3 and 4: chips fall and fade out; he hangs off balance for a beat.
+- Frames 5 and 6: he jerks forward in one hard stiff movement.
+- Frame 7: a small shudder; the icicles rattle.
+- Frame 8: neutral pose, identical to idle frame 1, every icicle back in place.
+
+ROW 3: ATTACK (8 frames, plays once at about 12 frames a second). Frame 4 is the most dramatic drawing on the sheet.
+- Frame 1: the axe arm creaks further back; frost cracks at the elbow.
+- Frame 2: full wind-up: axe behind his head, chest turned, the rope hand pulled in.
+- Frame 3: he lurches forward, front boot sliding slightly but still on the ground line.
+- Frame 4: STRIKE: the axe chops down and forward in front of him, with a short white arc of ice splinters; still inside the cell.
+- Frame 5: the axe bites at its lowest point; splinters hang in the air.
+- Frame 6: he wrenches the axe free with a jerk; splinters fade.
+- Frame 7: the axe goes up again in two stiff moves.
+- Frame 8: neutral pose, identical to idle frame 1.
+
+NEVER
+- He is a frozen man, not an ice monster: no ice armour, no crystals growing from him, no blue magic. The rope stays cut and nobody is on the other end. The axe never leaves his hand.
+- No motion ghosts, double limbs, cropped heads or feet, or half figures. Show speed by the pose and a few dry-brush streaks.
+- No text, letters, readable numbers, watermark or signature.
+
+CHECK BEFORE YOU SHOW ME. Redraw until every answer is yes.
+1. Is the image exactly 2048 x 768, with 8 columns and 3 rows, 24 whole figures?
+2. Is every empty pixel fully transparent?
+3. Are the head size and ground line the same in all 24 frames?
+4. Are idle frame 1, struck frame 8 and attack frame 8 the same drawing?
+5. Is there clear empty space between every figure and its cell edges, even in attack frame 4?
+6. Is every item in the "same in all 24 frames" list there, on the correct side, in every frame?
+
+If you cannot make 2048 x 768 or the 8 x 3 grid in one image, tell me. Do not change the layout quietly. Give me the PNG as a file to download, named rimed-climber.sheet.png.
+
+Additional execution note: use the attached exact character still as the visual reference, and the 8-by-3 example ONLY as grid geometry. The canvas MUST be very wide (8:3), eight unmistakably separated complete poses across each of exactly three rows. Give generous transparent separation at cell boundaries; do not add a grid overlay. Do not use a 4x6, 6x4, or 3x8 grid.

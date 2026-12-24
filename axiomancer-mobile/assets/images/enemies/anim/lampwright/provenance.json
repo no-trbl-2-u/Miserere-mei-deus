@@ -1,0 +1,56 @@
+[
+  {
+    "generated_by": "derived",
+    "date": "2026-12-23",
+    "tool": "ChatGPT image generation, clean-ai-sheet.py, split-spritesheet.py, ingest-art.mjs --no-grade",
+    "model": "ChatGPT built-in image generator",
+    "source": "art-department/masters/enemies/lampwright.sheet.webp and lampwright.prompt.txt",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "portrait": "lampwright.webp",
+    "portrait_sha256": "edab2f3276c7fafd44eff48cc5b40d0ab4a69e81baa091c9a2eaaae01d890311",
+    "master_sha256": "0eedc341074f547b569bbbc04cb5e9619d55c1517d9a6c7f45046467f74cae66",
+    "graded": false,
+    "graded_in_this_run": false,
+    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 176px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting.",
+    "measured": "173694 B total, 7237 B mean, 9358 B max against 57022 B static.",
+    "used_by": [
+      "assets/images/enemies/frames.ts (registry for lampwright)"
+    ],
+    "covers": [
+      "lampwright-00.webp",
+      "lampwright-01.webp",
+      "lampwright-02.webp",
+      "lampwright-03.webp",
+      "lampwright-04.webp",
+      "lampwright-05.webp",
+      "lampwright-06.webp",
+      "lampwright-07.webp",
+      "lampwright-08.webp",
+      "lampwright-09.webp",
+      "lampwright-10.webp",
+      "lampwright-11.webp",
+      "lampwright-12.webp",
+      "lampwright-13.webp",
+      "lampwright-14.webp",
+      "lampwright-15.webp",
+      "lampwright-16.webp",
+      "lampwright-17.webp",
+      "lampwright-18.webp",
+      "lampwright-19.webp",
+      "lampwright-20.webp",
+      "lampwright-21.webp",
+      "lampwright-22.webp",
+      "lampwright-23.webp"
+    ],
+    "cleanup_report": "art-department/masters/enemies/lampwright.cleanup-report.json",
+    "sheet_manifest": "art-department/masters/enemies/lampwright.sheet.json",
+    "backing_qa": {
+      "key": "lampwright",
+      "minCoverage": 0.9933947984037429,
+      "maxOvershoot": 0.03361344537815126,
+      "meanOvershoot": 0.0034755780424787354,
+      "beyond": 0,
+      "backingBytes": 18116
+    }
+  }
+]

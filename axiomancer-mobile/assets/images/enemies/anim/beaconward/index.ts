@@ -1,0 +1,28 @@
+import type { ImageSourcePropType } from 'react-native';
+
+export const BEACONWARD_CELLS: readonly ImageSourcePropType[] = [
+    require('./beaconward-00.webp'),
+    require('./beaconward-01.webp'),
+    require('./beaconward-02.webp'),
+    require('./beaconward-03.webp'),
+    require('./beaconward-04.webp'),
+    require('./beaconward-05.webp'),
+    require('./beaconward-06.webp'),
+    require('./beaconward-07.webp'),
+    require('./beaconward-08.webp'),
+    require('./beaconward-09.webp'),
+    require('./beaconward-10.webp'),
+    require('./beaconward-11.webp'),
+    require('./beaconward-12.webp'),
+    require('./beaconward-13.webp'),
+    require('./beaconward-14.webp'),
+    require('./beaconward-15.webp'),
+    require('./beaconward-16.webp'),
+    require('./beaconward-17.webp'),
+    require('./beaconward-18.webp'),
+    require('./beaconward-19.webp'),
+    require('./beaconward-20.webp'),
+    require('./beaconward-21.webp'),
+    require('./beaconward-22.webp'),
+    require('./beaconward-23.webp'),
+];

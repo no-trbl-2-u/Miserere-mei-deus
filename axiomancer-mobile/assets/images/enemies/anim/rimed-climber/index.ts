@@ -1,0 +1,28 @@
+import type { ImageSourcePropType } from 'react-native';
+
+export const RIMED_CLIMBER_CELLS: readonly ImageSourcePropType[] = [
+    require('./rimed-climber-00.webp'),
+    require('./rimed-climber-01.webp'),
+    require('./rimed-climber-02.webp'),
+    require('./rimed-climber-03.webp'),
+    require('./rimed-climber-04.webp'),
+    require('./rimed-climber-05.webp'),
+    require('./rimed-climber-06.webp'),
+    require('./rimed-climber-07.webp'),
+    require('./rimed-climber-08.webp'),
+    require('./rimed-climber-09.webp'),
+    require('./rimed-climber-10.webp'),
+    require('./rimed-climber-11.webp'),
+    require('./rimed-climber-12.webp'),
+    require('./rimed-climber-13.webp'),
+    require('./rimed-climber-14.webp'),
+    require('./rimed-climber-15.webp'),
+    require('./rimed-climber-16.webp'),
+    require('./rimed-climber-17.webp'),
+    require('./rimed-climber-18.webp'),
+    require('./rimed-climber-19.webp'),
+    require('./rimed-climber-20.webp'),
+    require('./rimed-climber-21.webp'),
+    require('./rimed-climber-22.webp'),
+    require('./rimed-climber-23.webp'),
+];

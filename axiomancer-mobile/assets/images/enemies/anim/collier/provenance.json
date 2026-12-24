@@ -1,0 +1,56 @@
+[
+  {
+    "generated_by": "derived",
+    "date": "2026-12-23",
+    "tool": "ChatGPT image generation, clean-ai-sheet.py, split-spritesheet.py, ingest-art.mjs --no-grade",
+    "model": "ChatGPT built-in image generator",
+    "source": "art-department/masters/enemies/collier.sheet.webp and collier.prompt.txt",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "portrait": "collier.webp",
+    "portrait_sha256": "f8019d11e0c47947a04b3a3f3477aa5333e9f88dcc179ce920e74f0025a4d7a2",
+    "master_sha256": "3e29f458e64b67a327ff2a35682ba158f3ad17f2a899497c527958b3bb3fcd22",
+    "graded": false,
+    "graded_in_this_run": false,
+    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 176px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting.",
+    "measured": "186716 B total, 7780 B mean, 9532 B max against 65588 B static.",
+    "used_by": [
+      "assets/images/enemies/frames.ts (registry for collier)"
+    ],
+    "covers": [
+      "collier-00.webp",
+      "collier-01.webp",
+      "collier-02.webp",
+      "collier-03.webp",
+      "collier-04.webp",
+      "collier-05.webp",
+      "collier-06.webp",
+      "collier-07.webp",
+      "collier-08.webp",
+      "collier-09.webp",
+      "collier-10.webp",
+      "collier-11.webp",
+      "collier-12.webp",
+      "collier-13.webp",
+      "collier-14.webp",
+      "collier-15.webp",
+      "collier-16.webp",
+      "collier-17.webp",
+      "collier-18.webp",
+      "collier-19.webp",
+      "collier-20.webp",
+      "collier-21.webp",
+      "collier-22.webp",
+      "collier-23.webp"
+    ],
+    "cleanup_report": "art-department/masters/enemies/collier.cleanup-report.json",
+    "sheet_manifest": "art-department/masters/enemies/collier.sheet.json",
+    "backing_qa": {
+      "key": "collier",
+      "minCoverage": 0.9993404315462169,
+      "maxOvershoot": 0.000942240648261566,
+      "meanOvershoot": 6.552059621451744e-05,
+      "beyond": 0,
+      "backingBytes": 21018
+    }
+  }
+]

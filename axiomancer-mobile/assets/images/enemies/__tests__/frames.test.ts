@@ -53,16 +53,44 @@ describe('installing a frame set took nothing away from the static registry', ()
     // line has to be edited for.
     it('the framed and the static enemies are exact lists', () => {
         expect(keys.filter((k) => hasEnemyFrames(k)).sort()).toEqual([
-            'bilge-stalker', 'brine-widow', 'cave-choir', 'coralback', 'crane-hook', 'curfew-ringer',
-            'death-beholder', 'float-eye', 'gallows-crow', 'green-jelly', 'lamplighter', 'lamprey-knot',
-            'net-mender', 'quay-crab', 'saint-beneath', 'saltwick-swarm', 'smokehouse-gutter', 'tide-gate',
-            'tithe-collector', 'toll-keeper', 'wreck-picker', 'wrecker', 'wreckmaster',
+            'beaconward',
+            'bilge-stalker',
+            'brine-widow',
+            'cave-choir',
+            'collier',
+            'coralback',
+            'crane-hook',
+            'creditor',
+            'curfew-ringer',
+            'death-beholder',
+            'float-eye',
+            'gallows-crow',
+            'green-jelly',
+            'lamplighter',
+            'lamprey-knot',
+            'lampwright',
+            'lightless-brother',
+            'net-mender',
+            'night-seller',
+            'quay-crab',
+            'rimed-climber',
+            'root-wife',
+            'saint-beneath',
+            'saltwick-swarm',
+            'smokehouse-gutter',
+            'tallyman',
+            'tide-gate',
+            'tithe-collector',
+            'toll-keeper',
+            'wreck-picker',
+            'wrecker',
+            'wreckmaster',
         ]);
         // Chapter 1's stand-in portraits animated one AN5 phase at a time; the
         // Gallows Crow went first (AN5a), five normals followed (AN5b), then
         // the Wreck-Picker and the Tithe-Collector (AN5c), the four elites
-        // (AN5d), and the Smokehouse Gutter and the Tide-Gate last (AN5e). The new Act 1 stills await sheets.
-        expect(keys.filter((k) => !hasEnemyFrames(k)).sort()).toEqual(["beaconward","collier","creditor","lampwright","lightless-brother","night-seller","rimed-climber","root-wife","tallyman"]);
+        // (AN5d), and the Smokehouse Gutter and the Tide-Gate last (AN5e). The new Act 1 sheets are installed when they pass art QA.
+        expect(keys.filter((k) => !hasEnemyFrames(k)).sort()).toEqual([]);
     });
 
     it('an unknown key still falls back to the hash pick, as it always did', () => {
@@ -320,4 +348,3 @@ describe('every installed frame set validates', () => {
         expect(validateFrameSet(key, ENEMY_FRAME_SETS[key])).toEqual([]);
     });
 });
-
