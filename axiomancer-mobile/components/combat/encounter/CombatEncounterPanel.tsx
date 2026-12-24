@@ -78,7 +78,10 @@ import { isDevToolsEnabled } from '@/lib/buildProfile';
 import { recordFightSettled } from '@/state/run-log';
 import { fightPaidFrom, NOTHING_PAID, victoryChapterName, type FightPaid } from '@/state/presenters/fight-end.engine';
 import { PlayerPortraitImage } from '@/components/art/PlayerPortraitImage';
-import { PLAY_HINT_COPY, PLAY_HINT_SEEN_FLAG, playHintDue } from '@/state/combat/play-hint';
+import { RESTART_NOTICE_COPY } from '@/components/combat/encounter/restart-notice.copy';
+import { PLAY_HINT_FLAGS, playHintUnlearned, type PlayHintId } from '@/state/combat/play-hint';
+import { PLAY_HINT_COPY } from './play-hint.copy';
+import { useCombatSounds } from '@/state/combat/useCombatSounds';
 import { useGameState, useGameStore } from '@/state/GameStoreProvider';
 import {
     claimCombatRewardAction, claimCombatUpgradeAction, resetCombatRewardAction, rollCombatRewardAction,
@@ -170,6 +173,16 @@ export interface CombatEncounterPanelProps {
 }
 
 type StoreLike = ReturnType<typeof useGameStore>;
+
+/** The `GameState.flags` entry held while a fight is under way: a fight that
+ *  begins with it already set was cut short. */
+export const fightOpenFlag = (place: string): string => `ui:fight-open:${place}`;
+
+function setFightOpen(store: StoreLike, flag: string, open: boolean): void {
+    const flags = (store.getState() as unknown as GameState).flags ?? [];
+    if (flags.includes(flag) === open) return;
+    store.setState({ flags: open ? [...flags, flag] : flags.filter((f) => f !== flag) } as never);
+}
 
 /**
  * Translate the hazard-pattern engine's `CombatOutcome` into the
@@ -370,7 +383,7 @@ export function CombatEncounterPanel({
     const player = useGameState((s) => s.player);
     const dying = useGameState((s) => s.dying === true);
     const store = useGameStore();
-    const playHintShown = useGameState((s) => playHintDue((s as unknown as GameState).flags));
+    const hintFlags = useGameState((s) => (s as unknown as GameState).flags);
     // The live reward draft (store-owned so it survives a panel remount).
     const rewardOffers = useGameState((s) => s.combatReward?.offers ?? EMPTY_OFFERS);
     const rewardsClaimed = useGameState((s) => s.combatReward?.claimed ?? false);
@@ -587,19 +600,42 @@ export function CombatEncounterPanel({
     }, []);
 
     const unstageUid = useCallback((uid: string) => setStagedUids((prev) => prev.filter((u) => u !== uid)), []);
-    const onEnter = useCallback(() => apply((s) => rollEncounterDice(s).state), [apply]);
+    // Only a live fight marks itself open. The labyrinth has no map node, so
+    // its fights are told apart by the foe.
+    const openFlag = fightOpenFlag(nodeId ?? enemy.id);
+    const [restarted, setRestarted] = useState(false);
+    const onEnter = useCallback(() => {
+        if (persistOutcome) {
+            const flags = (store.getState() as unknown as GameState).flags ?? [];
+            if (flags.includes(openFlag)) {
+                setRestarted(true);
+            } else {
+                // Saved now, so closing the app at any later moment is remembered.
+                setFightOpen(store, openFlag, true);
+                try { store.getState().save(); } catch { /* persistence must not block the fight */ }
+            }
+        }
+        apply((s) => rollEncounterDice(s).state);
+    }, [apply, persistOutcome, store, openFlag]);
+    // Retreat ends the fight too.
+    const handleWithdraw = useCallback(() => {
+        if (persistOutcome) setFightOpen(store, openFlag, false);
+        onWithdraw?.();
+    }, [onWithdraw, persistOutcome, store, openFlag]);
+    // Doing what a hint teaches retires it for the run: a run flag, saved now
+    // so a reload of the same run keeps it gone.
+    const learn = useCallback((id: PlayHintId) => {
+        if (!playHintUnlearned((store.getState() as unknown as GameState).flags, id)) return;
+        store.setState((s) => ({ flags: [...((s as unknown as GameState).flags ?? []), PLAY_HINT_FLAGS[id]] }) as never);
+        try { store.getState().save(); } catch { /* persistence must not block the fight */ }
+    }, [store]);
     const onStage = useCallback((uid: string) => {
         if (resolvingRef.current) return; // no staging mid-resolution
         if (mercyCheckOpen(screenRef.current.live)) return; // the prompt is the only input
         if (!screenRef.current.stagedUids.includes(uid)) recordScreen('ui-staged', uid);
         setStagedUids((prev) => (prev.includes(uid) ? prev : [...prev, uid]));
-        // The first stage of the run retires the how-to-play hint for good: a
-        // run flag, saved now so a reload of the same run keeps it gone.
-        if (playHintDue((store.getState() as unknown as GameState).flags)) {
-            store.setState((s) => ({ flags: [...((s as unknown as GameState).flags ?? []), PLAY_HINT_SEEN_FLAG] }) as never);
-            store.getState().save();
-        }
-    }, [recordScreen, store]);
+        learn('stage');
+    }, [recordScreen, learn]);
     // Only the player's own unstage is a screen event: a card leaving staging
     // because it was played or discarded, or at the turn's end, is not.
     const onUnstage = useCallback((uid: string) => {
@@ -625,13 +661,20 @@ export function CombatEncounterPanel({
         });
         setFxSeq((n) => n + 1);
         unstageUid(uid);
-    }, [apply, unstageUid]);
+        // A card no die can power is played straight from the hand, unstaged.
+        learn('stage');
+        if (power && dieId) learn('pay');
+    }, [apply, unstageUid, learn]);
     // Asked of the live fight, and only while a worn piece takes a second die.
     const secondDie = useMemo(() => (vm.takesSecondDie
         ? (uid: string, secondDieId: string, firstDieId: string, x?: number) =>
             secondDieOffer(live, uid, secondDieId, firstDieId, x)
         : undefined), [vm.takesSecondDie, live]);
-    const onDiscard = useCallback((uid: string) => { apply((s) => discardCombatCard(s, uid).state); unstageUid(uid); }, [apply, unstageUid]);
+    const onDiscard = useCallback((uid: string) => {
+        apply((s) => discardCombatCard(s, uid).state);
+        unstageUid(uid);
+        if (!mercyCheckOpen(screenRef.current.live)) learn('scrap');
+    }, [apply, unstageUid, learn]);
     // A tap on a rune that cannot fire opens its info and is a refused tap in the
     // play log (LR1g); a long-press opens the same info and is not.
     const onSignatureInfo = useCallback((s: CombatSignatureVM, tapped?: boolean) => {
@@ -656,6 +699,7 @@ export function CombatEncounterPanel({
         if (mercyCheckOpen(screenRef.current.live)) return; // the prompt is the only input
         resolvingRef.current = true;
         setResolving(true);
+        learn('endTurn');
         apply((s) => {
             // Close the turn BEFORE the phase resolves: ONE unspent
             // mana/special tray die BANKS to the Reserve when a slot is free
@@ -693,7 +737,7 @@ export function CombatEncounterPanel({
         // Release the lock once the resolution + its fx timeline have played out.
         if (resolveTimer.current) clearTimeout(resolveTimer.current);
         resolveTimer.current = setTimeout(endResolving, RESOLVE_LOCK_MS);
-    }, [apply, endResolving]);
+    }, [apply, endResolving, learn]);
     // The prompt's answer: the engine asked at the lethal blow (the foe at 1
     // VITAE, nothing ended); spare or finish ends the fight, and only then does
     // anything pay (`mercyCheckSettled`).
@@ -728,8 +772,13 @@ export function CombatEncounterPanel({
     useEffect(() => {
         if (!live.finalOutcome || wroteBackRef.current || !mercyCheckSettled(live)) return;
         wroteBackRef.current = true;
+        // Cleared before the settle, so any save that holds the result holds this too.
+        if (persistOutcome) setFightOpen(store, openFlag, false);
         setFightPaid(persistOutcome ? applyHazardOutcome(store, live.finalOutcome, live, enemy) : NOTHING_PAID);
-    }, [live.finalOutcome, live, persistOutcome, store, enemy]);
+    }, [live.finalOutcome, live, persistOutcome, store, enemy, openFlag]);
+
+    // The reward screen: a settled win's victory screen, or a spared foe's ending.
+    useCombatSounds(live, live.finalOutcome === 'victory' && mercyCheckSettled(live) && fightPaid !== null && !exited);
 
     // The play log (phase BE2c): every live state goes to the fight recorder,
     // which stamps the log entries it has not seen and posts once on the final
@@ -810,6 +859,7 @@ export function CombatEncounterPanel({
         return <View style={styles.root} testID="combat-encounter-empty" />;
     }
 
+    const restartNotice = restarted && live.turn <= 1 ? RESTART_NOTICE_COPY : undefined;
     const summary = live.finalOutcome ? buildCombatSummary(live) : null;
     const mercyPromptOpen = mercyCheckOpen(live);
     const spareLines = spare ? spareSummaryLines(spare.reward, spare.journalTitle) : undefined;
@@ -835,7 +885,8 @@ export function CombatEncounterPanel({
                     vm={vm}
                     drag={drag}
                     stagedUids={stagedUids}
-                    showPlayHint={playHintShown}
+                    hintFlags={hintFlags}
+                    restartNotice={restartNotice}
                     onApply={onApply}
                     onStage={onStage}
                     onUnstage={onUnstage}
@@ -919,7 +970,7 @@ export function CombatEncounterPanel({
                             sits beside the commit. Absent when retreat is sealed. */}
                         {onWithdraw && (
                             <Pressable
-                                onPress={onWithdraw}
+                                onPress={handleWithdraw}
                                 testID="combat-withdraw"
                                 accessibilityRole="button"
                                 accessibilityLabel="Withdraw from this encounter"
@@ -1044,7 +1095,7 @@ export function CombatEncounterPanel({
                                 The VM still carries both for the DECK screen, which is
                                 read out of combat and can afford full sentences. */}
                             {detailCard.detail.stacksText ? <Text style={styles.detailStacks}>{detailCard.detail.stacksText}</Text> : null}
-                            {playHintShown ? <Text style={styles.detailStacks} testID="combat-card-detail-play-hint">{PLAY_HINT_COPY}</Text> : null}
+                            {playHintUnlearned(hintFlags, 'stage') && !restartNotice ? <Text style={styles.detailStacks} testID="combat-card-detail-play-hint">{PLAY_HINT_COPY.stage}</Text> : null}
 
                             {/* No flavor text here: mid-fight the player is deciding which
                                 die to spend. `card.flavor` still rides the VM; the DECK

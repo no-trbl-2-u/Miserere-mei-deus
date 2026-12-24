@@ -9,7 +9,7 @@
 
 import { beforeAll, describe, expect, it } from '@jest/globals';
 
-import { BREAKWATER_CHAPTER_QUESTLINE, defeatedEnemies, enemySlugOf } from '@mechanics';
+import { BREAKWATER_CHAPTER_QUESTLINE, enemySlugOf } from '@mechanics';
 import { playBreakwaterRun, type BreakwaterRun } from '@mechanics/test-utils/breakwater-run';
 
 import { selectChapterCompleteSummary } from '@/state/presenters/chapter-complete.engine';
@@ -32,12 +32,11 @@ describe('the chapter summary from a played run', () => {
         expect(rows().quests).toMatchObject({ count: 4, of: 4, value: '4 / 4' });
     });
 
-    it('reports the fights won: every foe the run beat, once, the boss among them', () => {
-        const beaten = new Set(run.fights.map((f) => enemySlugOf(f.foe)));
-        expect(beaten.size).toBeGreaterThan(5);
-        expect(rows().fights!.count).toBe(beaten.size);
-        expect(rows().fights!.count).toBe(defeatedEnemies(run.final).length);
-        expect(defeatedEnemies(run.final)).toContain(enemySlugOf(run.boss.foe));
+    it('reports the fights won: every fight of the run, a kind of foe met twice counted twice', () => {
+        const kinds = new Set(run.fights.map((f) => enemySlugOf(f.foe)));
+        expect(run.fights.length).toBeGreaterThan(5);
+        expect(run.fights.length).toBeGreaterThanOrEqual(kinds.size);
+        expect(rows().fights!.count).toBe(run.fights.length);
     });
 
     it('reports the VITAE, shillings and deck the run ended with', () => {

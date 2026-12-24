@@ -139,13 +139,10 @@ export interface CharacterViewModel {
     base: readonly BaseStatRow[];
     effects: readonly CharacterEffectRow[];
     /**
-     * Visible placeholder rendered when `effects` is empty. Lowercase
-     * ritual register; the screen renders verbatim (uppercased via
-     * `textTransform`) so the view layer carries no ritual literal
-     * (Hard Rule #8). Sibling to `a11y.effects` which is the
-     * full-sentence screen-reader analogue.
+     * Whether the Afflictions and Blessings section, heading included, is
+     * drawn. False while the character carries no effect.
      */
-    emptyEffectsMessage: string;
+    showEffects: boolean;
     equipment: readonly EquipmentSlotRow[];
     cards: readonly CharacterCardRow[];
     /** Accessibility labels for character screen elements. */
@@ -255,7 +252,7 @@ export function selectCharacterViewModel(state: GameStore): CharacterViewModel {
         levelUpSummary: levelUpSummary(levelsGained, pendingPoints),
         base: buildBase(player),
         effects,
-        emptyEffectsMessage: 'none at hand.',
+        showEffects: effects.length > 0,
         equipment: buildEquipment(player),
         cards: [],
         a11y: {
@@ -264,9 +261,7 @@ export function selectCharacterViewModel(state: GameStore): CharacterViewModel {
             experience: `Experience: ${player.experience} of ${player.experienceToNextLevel}`,
             baseStats: 'Base statistics: Heart, Body, Mind',
             equipment: 'Equipment slots and equipped items',
-            effects: effects.length > 0
-                ? `${effects.length} active effects`
-                : 'No active effects',
+            effects: `${effects.length} active effects`,
             crucibleOpen: 'Open Token Crucible.',
         },
     });

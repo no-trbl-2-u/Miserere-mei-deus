@@ -53,6 +53,7 @@ import { getRng } from '../Utils/rng';
 import { generateRunId } from './run-loop';
 import { enemySlugOf } from './defeat-ledger';
 import { bumpFoe, seedFoes } from './foes-ledger';
+import { appendRunLog } from './run-log';
 import { advanceStoryBeats } from '../Story/story-so-far';
 import { resolveDeath, freshRunKeepingCharacter, runOverState, createShellPlayer } from './death';
 
@@ -239,6 +240,7 @@ export function createNewGameState(opts: NewGameOptions = {}): GameState {
         flags,
         rngState: getRng().getState(),
         codex: opts.codex ?? { unlockedEntries: [] },
+        runLog: [],
     };
 }
 
@@ -441,7 +443,16 @@ function reduceGame(state: GameState, action: GameAction): GameState {
             // and can be tried again.
             // A flee also sends the player back to the node they came from
             // (`retreatFromArrival`); a defeat is the death rule's to move.
-            if (outcome === 'victory') return settleArrival(over);
+            // A win goes on the run log, under the node it was fought on.
+            if (outcome === 'victory') {
+                return settleArrival(appendRunLog(over, {
+                    kind: 'fight',
+                    foe: foe.id,
+                    foeName: foe.name,
+                    node: state.world.currentMap.currentNode,
+                    spared,
+                }));
+            }
             return outcome === 'flee' ? retreatFromArrival(over) : answerUnsettledArrival(over);
         }
 

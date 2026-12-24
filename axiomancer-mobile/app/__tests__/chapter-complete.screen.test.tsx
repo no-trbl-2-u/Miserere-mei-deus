@@ -8,6 +8,8 @@ import { describe, expect, it, jest } from '@jest/globals';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import React from 'react';
 
+import type { RunLogEntry } from '@mechanics';
+
 import ChapterCompleteScreen from '@/app/chapter-complete/index';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import {
@@ -26,7 +28,7 @@ jest.mock('@/lib/platform/router', () => ({
 }));
 
 /** The far bank with the crossing said YES to: the screen's slice is open. */
-function atTheFarBank() {
+function atTheFarBank(...log: [(RunLogEntry[] | undefined)?]) {
     const adapter = createMemoryAdapter();
     const handle = createFixtureStore(
         { id: 'ce1b-screen', seed: 'ce1b-screen', world: { continent: 'coastal-continent', map: 'breakwater', node: 'bw-b2' } },
@@ -34,6 +36,7 @@ function atTheFarBank() {
     );
     resolvePastScene(handle.store, handle.actions, 'travel');
     handle.actions.takeTravel();
+    if (log.length > 0) handle.store.setState({ runLog: log[0] });
     render(
         <GameStoreProvider store={handle.store}>
             <ChapterCompleteScreen />
@@ -55,6 +58,17 @@ describe('/chapter-complete', () => {
             expect(screen.getByTestId(`chapter-complete-value-${r.id}`).props.children).toBe(r.value);
         }
         expect(screen.getByText(CHAPTER_COMPLETE_CONTINUE_LABEL)).toBeTruthy();
+    });
+
+    it('shows the fights won from the run log, the same kind of foe counted twice', () => {
+        const won = { kind: 'fight' as const, foe: 'green-jelly', foeName: 'Green Jelly', node: 'bw-h1', spared: false };
+        atTheFarBank([won, won]);
+        expect(screen.getByTestId('chapter-complete-value-fights').props.children).toBe('2');
+    });
+
+    it('shows no fights won row for a save with no run log', () => {
+        atTheFarBank(undefined);
+        expect(screen.queryByTestId('chapter-complete-row-fights')).toBeNull();
     });
 
     it('is up with no toast', () => {

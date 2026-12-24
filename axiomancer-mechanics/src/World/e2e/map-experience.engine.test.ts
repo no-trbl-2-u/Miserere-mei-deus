@@ -14,7 +14,7 @@ import type { GameState } from '../../Game/types';
 import { generateEncounter } from '../encounter';
 import { hazardPuzzleOutcome } from '../Hazard/puzzle/hazard-puzzle.outcome';
 import { HAZARD_PUZZLE_REWARDS } from '../Hazard/puzzle/hazard-puzzle.tuning';
-import { MAP_EXPERIENCE_SHARES } from '../map-experience';
+import { MAP_EXPERIENCE_SHARES, paidAtMapShare } from '../map-experience';
 import { getMapDefinition } from '../map.registry';
 import type { ContinentName, MapName } from '../map.library';
 import { resolveEncounter } from '../MapEvents/handlers';
@@ -73,6 +73,13 @@ describe('a map pays its own share of the experience tables', () => {
         const node = getMapDefinition('coastal-continent', 'breakwater').nodes.find(n => n.id === 'bw-w2')!;
         const foe = generateEncounter(node, 6, { difficulty: 'normal', rng: () => 0 }).enemies[0]!;
         expect(foe.xpReward).toBe(Math.round(foe.level * DEFAULT_XP_BY_DIFFICULTY.normal * 0.45));
+    });
+
+    it('reads a foe with no difficulty as a normal, and leaves one with no experience alone', () => {
+        const foe = stagedFoes('coastal-continent', 'charcoal-wood')[0]!.encounter.enemies[0]!;
+        expect(paidAtMapShare({ ...foe, difficulty: undefined, xpReward: 100 }, 'breakwater').xpReward).toBe(45);
+        const unpaid = { ...foe, xpReward: undefined };
+        expect(paidAtMapShare(unpaid, 'breakwater')).toBe(unpaid);
     });
 });
 

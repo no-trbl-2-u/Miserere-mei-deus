@@ -74,6 +74,9 @@ function freshVM(): { store: ReturnType<typeof withAllProviders>['store']; vm: C
     return { store, vm: buildCombatViewModel(s) };
 }
 
+/** A run that has done nothing yet, so every hint is still due. */
+const NEW_RUN: readonly string[] = [];
+
 type Rendered = { vm: CombatViewModel; cbs: ReturnType<typeof boardCallbacks> };
 
 /** Render the board with whatever `stagedUids` the caller derives from the hand. */
@@ -81,7 +84,7 @@ function renderBoardWith(stage: (vm: CombatViewModel) => string[], cbs = boardCa
     const { store, vm } = freshVM();
     const { tree } = withAllProviders(
         <SafeAreaInsetsContext.Provider value={INSETS}>
-            <CombatBoard vm={vm} drag={noopDrag()} stagedUids={stage(vm)} {...cbs} />
+            <CombatBoard vm={vm} drag={noopDrag()} stagedUids={stage(vm)} hintFlags={NEW_RUN} {...cbs} />
         </SafeAreaInsetsContext.Provider>,
         { store },
     );

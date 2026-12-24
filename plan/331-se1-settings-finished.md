@@ -65,8 +65,6 @@
 
 ## Acceptance
 
-- **A2** Settings has a CREDITS row that opens a sheet with the four groups; the game-icons attribution text matches its licence file.
-- **A3** A test fails when an asset's provenance names a licence that asks for credit and the sheet's data has no line for it.
 - **A7** With the flag on, a submitted draft is posted once, the form says thanks and clears; a failed post keeps the draft and says it was not sent.
 
 ## Open questions
@@ -80,11 +78,8 @@ None. T answered every call on 2026-12-24.
 
 ## Chunks
 
-Measure: 3 open · 4 closed · next A8
+Measure: 1 open · 6 closed · next A8
 
-- [ ] **331.2** A credits sheet, built from the provenance files · M · closes A2, A3 · needs — · alias: SE1b
-  - Owns: new mobile `components/settings/CreditsSheet.tsx`, a new generator under `axiomancer-mobile/scripts/` with its test and its generated data module, `SettingsBody.tsx` (one row), `settings.engine.ts` (the words), `state/e2e/settings.screen.test.tsx`.
-  - The generator joins `assets:check`, so `verify` catches a stale data module.
-- [ ] **331.4** The app sends feedback and the box returns · M · closes A7 · needs 331.2, 163.2 · alias: SE1d
+- [ ] **331.4** The app sends feedback and the box returns · M · closes A7 · needs 163.2 · alias: SE1d
   - Owns: new mobile `lib/feedback.ts` and its test, `SettingsBody.tsx` (the submit handler), `settings.engine.ts` (the flag and the words), `state/e2e/settings.screen.test.tsx`.
   - Waits on 163.2: until T rotates the tokens the build carries the old one.

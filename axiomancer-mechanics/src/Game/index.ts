@@ -13,7 +13,8 @@ export { createNewGameState, GAME_STATE_VERSION } from './game.reducer';
 export { resolveDeath, clearDying, runOverState } from './death';
 export type { DeathCause, DeathResult } from './death';
 export type { NewGameOptions } from './game.reducer';
-export type { GameState, CodexEntry } from './types';
+export type { GameState, CodexEntry, RunLogEntry } from './types';
+export { runLogEntries, runLogFightsWon, runLogFalls } from './run-log';
 
 export { migrate, dropUnknownCardIds, dropRetiredFlags, dropCutNodes, dropRetiredMapFields, refreshRelicText, seedFoesLedger } from './game.migrate';
 export { foeTallies, foeTally, seedFoes } from './foes-ledger';

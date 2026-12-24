@@ -77,7 +77,7 @@ Calls T left open, each with the default this spec builds. Merging the plot PR a
 
 Measure: 5 open · 1 closed · next A7
 
-- [ ] **335.2** Cut Chapter 1's experience until a run arrives at level 8 to 10 · M · closes A2, A3 · needs 332.1 · alias: DB1b
+- [ ] **335.2** Cut Chapter 1's experience until a run arrives at level 8 to 10 · M · closes A2, A3 · needs — · alias: DB1b
   - Owns: `World/breakwater-chapter.questline.ts` (`STEP_XP`), `World/MapEvents/content.ts` (event payouts), `Enemy/index.ts`, `World/encounter-tier.ts`, `World/encounter.ts`, `Game/combat-grants.ts`, `Game/act1-progression.test.ts`, `docs/reports/sim/`, `docs/game-model.md`.
   - Rules change: label `review:rules-change`; T merges. Run the mobile gate (cross-package checklist).
   - Needs 332.1 only because both edit `World/MapEvents/content.ts`.
