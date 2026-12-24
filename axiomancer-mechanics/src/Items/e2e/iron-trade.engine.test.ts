@@ -250,7 +250,7 @@ describe('the armors on the equipment counter', () => {
             const shop = villageEquipmentShopFor(state(player()), node);
             expect(shop.pieceIds).toHaveLength(3);
             expect(shop.pieceIds[2]).toBe(id);
-            expect(shop.price).toBe(40);
+            expect(shop.price).toBe(IRON_PRICE);
         }
         for (const node of ['bw-m5', 'cw-18', 'ld-14', 'toString']) {
             const ids = villageEquipmentShopFor(state(player()), node).pieceIds;
@@ -264,7 +264,7 @@ describe('the armors on the equipment counter', () => {
         const shop = villageEquipmentShopFor(start, 'bw-t4');
         const bought = buyVillageEquipment({ ...start, flags: [] }, FRESH_VILLAGE_VISIT, shop, sold[0]!);
         if (!bought.ok) throw new Error(bought.refusal);
-        expect(bought.spent).toBe(40);
+        expect(bought.spent).toBe(IRON_PRICE);
         expect(bought.state.player.equipment.armor?.id).toBe(GREY_ARMOR_ID);
         expect(bought.state.player.inventory.some(i => i.id === sold[0])).toBe(true);
         expect(villageEquipmentShopFor(state(bought.state.player), 'bw-t4').pieceIds).not.toContain(sold[0]);

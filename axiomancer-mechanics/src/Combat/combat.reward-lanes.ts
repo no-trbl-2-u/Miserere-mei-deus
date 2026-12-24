@@ -96,7 +96,7 @@ function seededRng(seed: number): () => number {
 }
 
 /**
- * The lanes a card is counted under: every registered non-grey lane that lists
+ * The lanes a card is counted under: every non-grey lane of the pool that lists
  * it, else grey, else unlaned. A card listed in two lanes is credited to both.
  */
 function lanesOfCard(cardId: string, lanes: readonly CardLane[]): string[] {
@@ -151,12 +151,14 @@ function measureState(
     rolls: number,
     seed: number,
 ): RewardLaneState {
+    const pool = unlockedLaneIds(player, lanes, relics);
+    const poolLanes = lanes.filter(l => pool.includes(l.id));
     const counts = new Map<string, number>();
     let offered = 0;
     for (let i = 0; i < rolls; i++) {
         const cards = rollCombatCardRewards(player, seededRng(seed + i), OFFERS_PER_ROLL, lanes, relics);
         for (const id of cards) {
-            for (const lane of lanesOfCard(id, lanes)) counts.set(lane, (counts.get(lane) ?? 0) + 1);
+            for (const lane of lanesOfCard(id, poolLanes)) counts.set(lane, (counts.get(lane) ?? 0) + 1);
             offered += 1;
         }
     }
@@ -166,7 +168,7 @@ function measureState(
     }
     return {
         worn: player.equipment.relics.flatMap(r => (r ? [r.id] : [])),
-        lanes: unlockedLaneIds(player, lanes, relics),
+        lanes: pool,
         offered,
         shares,
     };

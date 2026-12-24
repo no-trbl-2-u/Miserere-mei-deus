@@ -467,6 +467,10 @@ test('a row from the Worker carries its liked ids and reasons, so applying it le
   const bare = plain(kit.rowToDraft({ ...row, verdictText: 'P-01: KEEP P-01a | cut: P-01b, P-01c' }));
   assert.deepEqual(bare.liked, []);
   assert.deepEqual(bare.reasons, {});
+  // the general note is free text, on as many lines as it likes: nothing in it is a tick or a reason
+  const noted = plain(kit.rowToDraft({ ...row, verdictText: 'P-01: KEEP P-01a | cut: P-01b, P-01c\ngeneral: see | liked: P-01b | reason: x\nP-02: | liked: P-02b' }));
+  assert.deepEqual(noted.liked, []);
+  assert.deepEqual(noted.reasons, {});
   // a row with no text says nothing about the box, so the page leaves it be
   const none = plain(kit.rowToDraft({ ...row, verdictText: undefined }));
   assert.ok(!('liked' in none) && !('reasons' in none));
