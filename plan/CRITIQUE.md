@@ -75,6 +75,7 @@
 - evidence: `applyLabel` in `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx`. Not checked on a phone.
 - suggested fix: a shorter label or a smaller step, so the whole text fits.
 - source: session 004320ff
+
 ### [LOW] combat — one attack frame of the Night-Seller and of the Creditor has a mark on the frame edge
 - pass: PR #2200 check, 2026-12-24
 - viewport: n/a (read from the cells)
