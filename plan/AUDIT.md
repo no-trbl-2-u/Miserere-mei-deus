@@ -99,7 +99,7 @@
 
 ## Pending
 
-### [ ] [tests] `card-art.test.ts:77`: the facing sweep passes if `artMirrored` always returns the same answer (spec 328 residue, 2026-12-24)
+### [x] [tests] `card-art.test.ts:77`: the facing sweep passes if `artMirrored` always returns the same answer (spec 328 residue, 2026-12-24)
 - category: tests
 - impact: 3
 - ease: 9
