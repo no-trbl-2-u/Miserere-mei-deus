@@ -1655,4 +1655,11 @@
 - detail: `tickMercy`, `healsPlus` and `nextHealRadiance` lost their last card in #2202, and `triggerStorm` loses its last with the Elementalist's voted lines (323). They keep their engine code and tests.
 - next: after 321.13 settles the families' lines, delete the ones still unused, with their tests.
 
+### [ ] [debt] `plan/README.md` points at `plan/deadlines.md`, which does not exist (session ccfe163b, 2026-12-24)
+- category: debt
+- impact: 2
+- ease: 8
+- detail: the lanes section says a deadline's date is kept in `plan/deadlines.md`, and the Layout tree lists the file, but there is no such file on main. Found while plotting specs 329 to 335; not a blocker for them.
+- next: either add the file with its header, or take the two mentions out of `plan/README.md` (through a pending file).
+
 ## Done
