@@ -118,7 +118,7 @@ const ENTRIES: Entry[] = [
         }) }) },
     { slot: 'P-08', option: 'b', name: 'Stir the Thundersnow', type: 'skill', color: PURPLE, rank: 3, program: u => ({
         free: L(`BLIZZARD ${u.i(2)}, STORM ${u.i(1)}`, c => { c.blizzard(u.i(2)); c.storm(u.i(1)); }),
-        paid: L("2× foe's BLIZZARD, 2× foe's STORM. EXILE", c => { c.doubleBlizzardAndStorm(); }, EX) }) },
+        paid: L("2× foe's BLIZZARD, 2× foe's STORM", c => { c.doubleBlizzardAndStorm(); }) }) },
     { slot: 'P-09', option: 'a', name: 'Hurl Your Fire', type: 'attack', color: RED, rank: 3, program: u => ({
         free: L(`INFERNO ${u.i(2)}, STORM ${u.i(1)}`, c => { c.inferno(u.i(2), 'both'); c.storm(u.i(1)); }),
         paid: L(`DEAL {deal:${u.m(4)}} + your INFERNO + the foe's STORM`, c => {

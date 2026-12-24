@@ -284,8 +284,8 @@ describe('the lines T voted on 2026-12-23', () => {
     it('print as voted, and an upgrade grows the element counts only', () => {
         expect(lines('P-05')).toEqual(['STORM 2', "DEAL 2× foe's STORM. EXILE"]);
         expect(lines('P-05', 1)).toEqual(['STORM 3', "DEAL 2× foe's STORM. EXILE"]);
-        expect(lines('P-08')).toEqual(['BLIZZARD 2, STORM 1', "2× foe's BLIZZARD, 2× foe's STORM. EXILE"]);
-        expect(lines('P-08', 2)).toEqual(['BLIZZARD 4, STORM 3', "2× foe's BLIZZARD, 2× foe's STORM. EXILE"]);
+        expect(lines('P-08')).toEqual(['BLIZZARD 2, STORM 1', "2× foe's BLIZZARD, 2× foe's STORM"]);
+        expect(lines('P-08', 2)).toEqual(['BLIZZARD 4, STORM 3', "2× foe's BLIZZARD, 2× foe's STORM"]);
         expect(lines('P-09')[0]).toBe('INFERNO 2, STORM 1');
         expect(lines('P-09', 2)[0]).toBe('INFERNO 4, STORM 3');
         for (const ups of [0, 1, 2]) {
@@ -305,10 +305,10 @@ describe('the lines T voted on 2026-12-23', () => {
         expect(after.program!.exiled).toContain(idOf('P-05'));
     });
 
-    it('P-08 PAID doubles both and EXILEs', () => {
+    it('P-08 PAID doubles both and is not EXILEd', () => {
         const after = play(withWeather(fight([idOf('P-08')]), { blizzard: 3, storm: 2 }), 't0', true);
         expect([weather(after).blizzard, weather(after).storm]).toEqual([6, 4]);
-        expect(after.program!.exiled).toContain(idOf('P-08'));
+        expect(after.program!.exiled ?? []).not.toContain(idOf('P-08'));
     });
 
     it('M-01 FREE and M-09 FREE heal off your INFERNO, then take it away; half rounds down', () => {
