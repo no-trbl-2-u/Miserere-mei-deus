@@ -197,7 +197,7 @@
 - detail: MED from the `pass` verdict on #2245 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2245#issuecomment-8023700172). `PR body:A1`: [tests] The A1 line says "from at least 200 runs, proven by" the two test files. They cover a 5-line fixture ledger and one real run; the 200-run count comes only from the dated report file, which no test reads.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [debt] `ADR-0001-api-routes-auth-cors.md:21`: The route table has no `/v1/feedback` rows, and the Auth section (line 44) still lists "the six"… (PR #2244 review, 2026-12-24)
+### [x] [debt] `ADR-0001-api-routes-auth-cors.md:21`: The route table has no `/v1/feedback` rows, and the Auth section (line 44) still lists "the six"… (PR #2244 review, 2026-12-24)
 - category: debt
 - impact: 5
 - ease: 5
