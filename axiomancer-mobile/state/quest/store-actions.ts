@@ -126,6 +126,7 @@ export function turnInQuestStepAction(store: AppStore): boolean {
         player: result.state.player,
         quests: result.state.quests,
         world: result.state.world,
+        runLog: result.state.runLog,
     } as never);
     const cardOffers = result.paid.flatMap(p => p.cardOffers ?? []);
     store.setState({
