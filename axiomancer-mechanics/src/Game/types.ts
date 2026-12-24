@@ -1,4 +1,4 @@
-import { WorldState, QuestLog, Encounter } from '../World/types';
+import { WorldState, QuestLog, Encounter, NodeId } from '../World/types';
 import { LabyrinthProgress } from '../World/Labyrinth/types';
 import { Character } from '../Character/types';
 import type { EnemySlug } from '../Enemy/enemy.library';
@@ -101,6 +101,22 @@ export interface FoeTally {
     felled: number;
 }
 
+/**
+ * One entry of {@link GameState.runLog}.
+ *
+ * - `fight`: a won fight (a spare is a win), written by END_COMBAT. `foe` is
+ *   the lead foe's `Enemy.id`, `foeName` its display name, `node` where it was fought.
+ * - `fall`: a death the player came back from (`resolveDeath`). `node` is
+ *   where they died, not where they came back to. A death that ends the run
+ *   writes nothing.
+ * - `errand`: a questline whose last step was turned in (`turnInQuestStep`).
+ *   `quest` is that step's quest name, the key `QuestLog.completed` holds.
+ */
+export type RunLogEntry =
+    | { kind: 'fight'; foe: string; foeName: string; node: NodeId; spared: boolean }
+    | { kind: 'fall'; cause: 'fight' | 'hazard'; node: NodeId }
+    | { kind: 'errand'; quest: string };
+
 export interface GameState {
     version: number;
     /**
@@ -143,4 +159,10 @@ export interface GameState {
      * (`createNewGameState`) never carries it.
      */
     runOver?: true;
+    /**
+     * What happened in this run, oldest first and uncapped (`run-log.ts`).
+     * Every run start and run end empties it. Optional: a save written before
+     * it has none, and the first logged event creates it.
+     */
+    runLog?: RunLogEntry[];
 }

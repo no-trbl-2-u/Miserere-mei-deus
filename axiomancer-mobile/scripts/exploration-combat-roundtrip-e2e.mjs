@@ -205,7 +205,7 @@ async function runRoundTrip(page, baseUrl) {
         fail('tab bar (Character tab) reachable while the fight is on screen')
     }
     log('fight on /combat-encounter; tab bar covered')
-    await expectMusic(page, 'combat', false, 'the fight reveal')
+    await expectMusic(page, 'combat', true, 'the fight reveal')
 
     log('pressing WITHDRAW ...')
     const flee = page.getByTestId('combat-withdraw')

@@ -78,6 +78,7 @@ import { isDevToolsEnabled } from '@/lib/buildProfile';
 import { recordFightSettled } from '@/state/run-log';
 import { fightPaidFrom, NOTHING_PAID, victoryChapterName, type FightPaid } from '@/state/presenters/fight-end.engine';
 import { PlayerPortraitImage } from '@/components/art/PlayerPortraitImage';
+import { RESTART_NOTICE_COPY } from '@/components/combat/encounter/restart-notice.copy';
 import { PLAY_HINT_COPY, PLAY_HINT_SEEN_FLAG, playHintDue } from '@/state/combat/play-hint';
 import { useGameState, useGameStore } from '@/state/GameStoreProvider';
 import {
@@ -170,6 +171,16 @@ export interface CombatEncounterPanelProps {
 }
 
 type StoreLike = ReturnType<typeof useGameStore>;
+
+/** The `GameState.flags` entry held while a fight is under way: a fight that
+ *  begins with it already set was cut short. */
+export const fightOpenFlag = (place: string): string => `ui:fight-open:${place}`;
+
+function setFightOpen(store: StoreLike, flag: string, open: boolean): void {
+    const flags = (store.getState() as unknown as GameState).flags ?? [];
+    if (flags.includes(flag) === open) return;
+    store.setState({ flags: open ? [...flags, flag] : flags.filter((f) => f !== flag) } as never);
+}
 
 /**
  * Translate the hazard-pattern engine's `CombatOutcome` into the
@@ -587,7 +598,28 @@ export function CombatEncounterPanel({
     }, []);
 
     const unstageUid = useCallback((uid: string) => setStagedUids((prev) => prev.filter((u) => u !== uid)), []);
-    const onEnter = useCallback(() => apply((s) => rollEncounterDice(s).state), [apply]);
+    // Only a live fight marks itself open. The labyrinth has no map node, so
+    // its fights are told apart by the foe.
+    const openFlag = fightOpenFlag(nodeId ?? enemy.id);
+    const [restarted, setRestarted] = useState(false);
+    const onEnter = useCallback(() => {
+        if (persistOutcome) {
+            const flags = (store.getState() as unknown as GameState).flags ?? [];
+            if (flags.includes(openFlag)) {
+                setRestarted(true);
+            } else {
+                // Saved now, so closing the app at any later moment is remembered.
+                setFightOpen(store, openFlag, true);
+                try { store.getState().save(); } catch { /* persistence must not block the fight */ }
+            }
+        }
+        apply((s) => rollEncounterDice(s).state);
+    }, [apply, persistOutcome, store, openFlag]);
+    // Retreat ends the fight too.
+    const handleWithdraw = useCallback(() => {
+        if (persistOutcome) setFightOpen(store, openFlag, false);
+        onWithdraw?.();
+    }, [onWithdraw, persistOutcome, store, openFlag]);
     const onStage = useCallback((uid: string) => {
         if (resolvingRef.current) return; // no staging mid-resolution
         if (mercyCheckOpen(screenRef.current.live)) return; // the prompt is the only input
@@ -728,8 +760,10 @@ export function CombatEncounterPanel({
     useEffect(() => {
         if (!live.finalOutcome || wroteBackRef.current || !mercyCheckSettled(live)) return;
         wroteBackRef.current = true;
+        // Cleared before the settle, so any save that holds the result holds this too.
+        if (persistOutcome) setFightOpen(store, openFlag, false);
         setFightPaid(persistOutcome ? applyHazardOutcome(store, live.finalOutcome, live, enemy) : NOTHING_PAID);
-    }, [live.finalOutcome, live, persistOutcome, store, enemy]);
+    }, [live.finalOutcome, live, persistOutcome, store, enemy, openFlag]);
 
     // The play log (phase BE2c): every live state goes to the fight recorder,
     // which stamps the log entries it has not seen and posts once on the final
@@ -836,6 +870,7 @@ export function CombatEncounterPanel({
                     drag={drag}
                     stagedUids={stagedUids}
                     showPlayHint={playHintShown}
+                    restartNotice={restarted && live.turn <= 1 ? RESTART_NOTICE_COPY : undefined}
                     onApply={onApply}
                     onStage={onStage}
                     onUnstage={onUnstage}
@@ -919,7 +954,7 @@ export function CombatEncounterPanel({
                             sits beside the commit. Absent when retreat is sealed. */}
                         {onWithdraw && (
                             <Pressable
-                                onPress={onWithdraw}
+                                onPress={handleWithdraw}
                                 testID="combat-withdraw"
                                 accessibilityRole="button"
                                 accessibilityLabel="Withdraw from this encounter"

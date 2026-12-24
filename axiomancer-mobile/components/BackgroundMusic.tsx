@@ -21,10 +21,8 @@ import { selectIsInCombat } from '@mechanics';
 /** Track id to bundled file; `MUSIC_TRACKS` (music.engine) says which context plays which. */
 const TRACK_ASSETS: Readonly<Record<MusicTrackId, number>> = {
     theme: require('@/assets/audio/miserere-theme.mp3') as number,
+    combat: require('@/assets/audio/combat-track.mp3') as number,
 };
-
-/** A function, not an inline `!==`, so the check survives a table with one track (TS narrows it to `never`). */
-const isOtherTrack = (a: MusicTrackId, b: MusicTrackId): boolean => a !== b;
 
 /**
  * `active` is true while the OS has not sent the app to the background; `wake`
@@ -72,15 +70,17 @@ function useAudioUnlocked(): boolean {
 }
 
 /**
- * T's theme, looping under the whole game (phase MU1). Side-effect-only,
+ * The background music, looping under the whole game. Side-effect-only,
  * mounted once in the root layout beside the gates.
  *
  * One long-lived player per track, so a route change or re-render can never
  * start a second copy or seek it. The context comes from game state and the
- * fight screen's flag (`decideMusic`), not routes: a fight (through its
- * summary, until the player leaves the screen) or a hazard fades the music
- * out over half a second and pauses in place; when it ends the same player
- * resumes from where it stopped and fades in over two seconds. If the OS
+ * fight screen's flag (`decideMusic`), not routes. A track that is no longer
+ * wanted fades out over half a second and pauses in place before the next one
+ * starts, so two never sound at once; a track that is wanted again resumes
+ * from where it stopped and fades in over two seconds. A fight (through its
+ * summary, until the player leaves the screen) and a hazard both play the
+ * combat track, so passing from one to the other leaves it running. If the OS
  * stops the player behind our back, the next foreground or context change
  * starts it again.
  */
@@ -145,25 +145,24 @@ export function BackgroundMusic() {
     const wantPlaying = directive.state === 'playing' && unlocked;
     const wantTrack = wantPlaying ? directive.track : null;
     useEffect(() => {
-        const current = activeRef.current;
-        if (wantTrack) {
-            if (current && isOtherTrack(current, wantTrack)) {
-                stopFade();
-                playersRef.current[current]?.pause();
-                activeRef.current = null;
-            }
-            const player = getPlayer(wantTrack);
-            if (activeRef.current !== wantTrack) {
-                activeRef.current = wantTrack;
+        const start = (track: MusicTrackId): void => {
+            const player = getPlayer(track);
+            if (activeRef.current !== track) {
+                activeRef.current = track;
                 setVolume(0);
             }
             player.play();
             fadeTo(() => targetRef.current, FADE_IN_MS);
-        } else if (current) {
+        };
+        const current = activeRef.current;
+        if (current && current !== wantTrack) {
             fadeTo(() => 0, FADE_OUT_MS, () => {
                 playersRef.current[current]?.pause();
                 activeRef.current = null;
+                if (wantTrack) start(wantTrack);
             });
+        } else if (wantTrack) {
+            start(wantTrack);
         }
         // eslint-disable-next-line react-hooks/exhaustive-deps -- the helpers only touch refs
     }, [wantTrack]);
@@ -175,7 +174,7 @@ export function BackgroundMusic() {
     }, [directive.targetVolume]);
 
     // The player may have been stopped behind our back (an Android focus loss,
-    // an OS pause): when the theme is wanted and steady but the native player
+    // an OS pause): when a track is wanted and steady but the native player
     // says it is not playing, start it again on a foreground or context change.
     useEffect(() => {
         if (!wantTrack || activeRef.current !== wantTrack || fadeRef.current !== null) return;

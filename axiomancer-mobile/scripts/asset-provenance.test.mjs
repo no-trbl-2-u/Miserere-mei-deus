@@ -399,3 +399,46 @@ test('arena-desolation records its legible frieze', () => {
   assert.ok(desolation, 'arena-desolation must be in the catalogue')
   assert.ok(desolation.coherenceFlag, 'arena-desolation carries COMMERCIAL WHAR[F] and must say so')
 })
+
+// SOUND EFFECTS. Each file the effect table registers is a placeholder taken
+// from a public-domain pack: it must say where it came from, and stay small.
+
+const AUDIO = path.join(MOBILE, 'assets', 'audio')
+const effectTable = fs.readFileSync(path.join(MOBILE, 'state', 'presenters', 'sound.engine.ts'), 'utf-8')
+const effects = [...effectTable.matchAll(/^\s+(\w+): require\('@\/assets\/audio\/([\w-]+\.mp3)'\)/gm)]
+
+/** The channel-mode bits of the first MPEG frame after any ID3 tag; 3 is mono. */
+function mp3ChannelMode(buf) {
+  let i = 0
+  if (buf.toString('latin1', 0, 3) === 'ID3') {
+    i = 10 + ((buf[6] << 21) | (buf[7] << 14) | (buf[8] << 7) | buf[9])
+  }
+  assert.ok(buf[i] === 0xff && (buf[i + 1] & 0xe6) === 0xe2, 'not an MPEG layer III frame')
+  return buf[i + 3] >> 6
+}
+
+test('every effect id has a mono MP3 under 100 KB', () => {
+  assert.deepEqual(
+    effects.map((m) => m[1]),
+    ['card', 'die', 'hit', 'block', 'fall', 'win', 'reward'],
+  )
+  for (const [, , file] of effects) {
+    const buf = fs.readFileSync(path.join(AUDIO, file))
+    assert.ok(buf.length < 100 * 1024, `${file} is ${buf.length} bytes`)
+    assert.equal(mp3ChannelMode(buf), 3, `${file} is not mono`)
+  }
+})
+
+test('every effect file has a CC0 placeholder record, and the licence text is in the tree', () => {
+  const records = JSON.parse(fs.readFileSync(path.join(AUDIO, 'provenance.json'), 'utf-8'))
+  for (const [, , file] of effects) {
+    const record = records.find((r) => r.covers.includes(file))
+    assert.ok(record, `${file}: no provenance entry`)
+    for (const key of ['date', 'source', 'pack', 'author']) assert.ok(record[key], `${file}: missing ${key}`)
+    assert.match(record.license, /^CC0/, file)
+    assert.equal(record.placeholder, 'Act 1', file)
+  }
+  const licence = path.resolve(MOBILE, '..', 'docs', 'licences', 'cc0-act1-sounds.md')
+  assert.match(fs.readFileSync(licence, 'utf-8'), /CC0 1\.0 Universal/)
+})
+

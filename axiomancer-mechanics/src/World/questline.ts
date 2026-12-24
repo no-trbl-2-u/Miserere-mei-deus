@@ -34,6 +34,7 @@ import {
 } from './quest.engine';
 import { markNodeConsumed, revealAdjacent, syncMoveLists, unblockMapRoute } from './world.reducer';
 import { getRng } from '../Utils/rng';
+import { appendRunLog } from '../Game/run-log';
 
 /** A questline's id (the Breakwater's is `BREAKWATER_CHAPTER_QUESTLINE_ID`). */
 export type QuestlineId = string;
@@ -398,7 +399,8 @@ export function turnInNodeOf(questline: Questline, step: QuestlineStep): NodeId 
  * completes its held quest and pays it through the settle seam
  * (`settleQuestLog`), so its XP, shillings and items land once and its gates
  * open. A node that offers a next step stays unspent and now offers it; a
- * side quest's turn-in node, offering nothing more, is spent. Needs the
+ * side quest's turn-in node, offering nothing more, is spent. Turning in a
+ * questline's last step logs the finished errand (`GameState.runLog`). Needs the
  * player on the turn-in node and the step ready; any other call returns the
  * same state and pays nothing. `paid` carries what the door paid (items,
  * card offers).
@@ -421,5 +423,6 @@ export function turnInQuestStep(
     if (questlineStep(questline, step + 1)) return settled;
     const map = settled.state.world.currentMap;
     const spent = syncMoveLists(markNodeConsumed(revealAdjacent(map, at), at));
-    return { state: { ...settled.state, world: { ...settled.state.world, currentMap: spent } }, paid: settled.paid };
+    const done: GameState = { ...settled.state, world: { ...settled.state.world, currentMap: spent } };
+    return { state: appendRunLog(done, { kind: 'errand', quest: target.quest.name }), paid: settled.paid };
 }
