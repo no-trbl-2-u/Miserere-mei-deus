@@ -6,7 +6,7 @@
  */
 
 import { describe, expect, it } from '@jest/globals';
-import { cardLibrary, createGameStore, lookupEffect } from '@mechanics';
+import { cardLibrary, createGameStore, effectsLibrary, HAZARD_KEYWORDS, lookupEffect } from '@mechanics';
 
 import {
     accentForStat,
@@ -21,6 +21,28 @@ import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 const EMPTY_STATE = {} as AppStoreState;
 
 describe('selectTooltipContentFor', () => {
+    it('no tooltip says hp: the bar is VITAE', () => {
+        const ids: [TooltipKind, string[]][] = [
+            ['stat', ['HEART', 'BODY', 'MIND']],
+            ['slot', ['weapon', 'armor', 'relic']],
+            ['map-node', ['encounter', 'elite', 'start', 'boss', 'treasure', 'quest', 'story', 'rest', 'waypoint', 'hazard', 'village', 'door', 'current']],
+            ['chronicle-entry', ['fight', 'fall', 'errand']],
+            ['quest-objective', ['active', 'completed', 'failed']],
+            ['disabled-action', ['item']],
+            ['effect', [...effectsLibrary.registry.keys()]],
+            ['card', cardLibrary.map((c) => c.id)],
+            ['hazard-keyword', Object.keys(HAZARD_KEYWORDS)],
+        ];
+        for (const [kind, all] of ids) {
+            expect(all.length).toBeGreaterThan(0);
+            for (const id of all) {
+                const content = selectTooltipContentFor(kind, id, EMPTY_STATE);
+                expect(content).not.toBeNull();
+                expect(`${kind} ${id}: ${Object.values(content!).join(' ')}`).not.toMatch(/\bhp\b|\bhit points?\b/i);
+            }
+        }
+    });
+
     describe('kind: stat (Tick A authored)', () => {
         it('returns HEART content with title and body, no grace (D39)', () => {
             const content = selectTooltipContentFor('stat', 'HEART', EMPTY_STATE);

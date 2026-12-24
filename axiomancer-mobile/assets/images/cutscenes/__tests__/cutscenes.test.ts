@@ -22,6 +22,13 @@ describe('cutscenes asset module', () => {
         expect(covered()).toContain('narrator.webp');
     });
 
+    it('lists exactly the scenes the maps author, so none falls back to the default picture', () => {
+        const content = fs.readFileSync(path.join(DIR, '../../../../axiomancer-mechanics/src/World/MapEvents/content.ts'), 'utf-8');
+        const authored = new Set([...content.matchAll(/\bscene: '([\w-]+)'/g)].map((m) => m[1]));
+        expect([...authored].filter((id) => !SCENES.includes(id!))).toEqual([]);
+        expect(authored.size).toBeGreaterThan(10);
+    });
+
     it.each(SCENES)('bundles the %s picture with a provenance entry, its own file', (id) => {
         expect(fs.existsSync(path.join(DIR, `scene-${id}.webp`))).toBe(true);
         expect(covered()).toContain(`scene-${id}.webp`);

@@ -115,6 +115,13 @@ describe('RouteSelect', () => {
         expect(getByText('Bandits block your path')).toBeTruthy();
     });
 
+    it('prints the hazard\'s own name under the place, and no empty line without one', () => {
+        const view = render(<RouteSelect {...mockProps} vm={{ ...mockViewModel, subtitle: 'THE FAILING LEDGE' }} />);
+        expect(view.getByTestId('hazard-route-subtitle').props.children).toBe('THE FAILING LEDGE');
+        view.rerender(<RouteSelect {...mockProps} />);
+        expect(view.queryByTestId('hazard-route-subtitle')).toBeNull();
+    });
+
     it('handles empty hand gracefully', () => {
         const vmEmptyHand = { ...mockViewModel, hand: [] };
         const { getByText } = render(<RouteSelect {...mockProps} vm={vmEmptyHand} />);

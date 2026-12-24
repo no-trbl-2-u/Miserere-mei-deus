@@ -128,6 +128,8 @@ describe('store boot through the fixture adapter', () => {
         const search = `?${FIXTURE_QUERY_PARAM}=${encodeURIComponent(JSON.stringify(inline))}`;
         const request = readFixtureRequest(search);
         expect(request).toEqual({ source: 'url', ref: JSON.stringify(inline) });
+        expect(resolveBootFixture({ request, devToolsEnabled: false })).toBeNull();
+        resetBootFixtureForTests();
         const boot = resolveBootFixture({ request, devToolsEnabled: true })!;
         expect(boot.fixture.id).toBe('playtest-bw-k2');
         expect(boot.state.player.level).toBe(8);
