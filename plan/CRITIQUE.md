@@ -121,15 +121,6 @@
 - suggested fix: describe the picture, for example "Iron hook with a wrapped grip".
 - source: review
 
-### [MED] docs / loop — four files still say the loop is off until NX1i, which T closed
-- pass: `/oversight`, 2026-12-23
-- viewport: n/a
-- category: docs
-- observation: `march` and `night` are enabled on GitHub, but the text still says they are disabled and that nobody runs `/next` unattended.
-- evidence: AGENTS.md ("From the cut-over until NX1i"), `.github/workflows/README.md` (the `march.yml` and `night.yml` rows), and the NX1i comments in those two workflows.
-- suggested fix: say the loop is on, and drop the NX1i wording.
-- source: T, via `/oversight`
-
 ### [MED] combat / mobile — Transfusion's PAID line is cut off on the hand card
 - pass: 326.3 blind read (web export, 2026-12-23); not caused by PR #2164
 - viewport: mobile
@@ -515,6 +506,15 @@
 - source: loop
 
 ## Done
+
+### [x] [MED] docs / loop — four files still say the loop is off until NX1i, which T closed — RESOLVED 2026-12-24 (branch loop/iterate-nx1i-wording)
+- pass: `/oversight`, 2026-12-23
+- viewport: n/a
+- category: docs
+- observation: `march` and `night` are enabled on GitHub, but the text still says they are disabled and that nobody runs `/next` unattended.
+- evidence: AGENTS.md ("From the cut-over until NX1i"), `.github/workflows/README.md` (the `march.yml` and `night.yml` rows), and the NX1i comments in those two workflows.
+- suggested fix: say the loop is on, and drop the NX1i wording.
+- source: T, via `/oversight`
 
 ### [x] [LOW] /quest — THE PAY prints "+40 XP" over "+10 shillings", so two lines of one ledger use two cases, where the cache, village and forge spell the unit "SHILLINGS" — RESOLVED 2026-11-30 (branch loop/iterate-copy-case-footer: questShillingsLine returns "+N SHILLINGS"; pinned in quest.engine.test.ts and quest.screen.test.tsx)
 - pass: 111 (commit 3a8c0821)
