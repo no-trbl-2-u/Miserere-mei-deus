@@ -1753,53 +1753,22 @@
 - detail: the lanes section says a deadline's date is kept in `plan/deadlines.md`, and the Layout tree lists the file, but there is no such file on main. Found while plotting specs 329 to 335; not a blocker for them.
 - next: either add the file with its header, or take the two mentions out of `plan/README.md` (through a pending file).
 
-### [ ] [contract] The merge job fails when a PR's checks have already finished (session ccfe163b, 2026-12-24)
-- category: contract
-- impact: 5
-- ease: 6
-- detail: on PR #2262 (telemetry only) the `merge` job passed its tree check, then `gh pr merge --auto` failed with "Pull request is in unstable status (enablePullRequestAutoMerge)" and the job went red. One re-run of the same job on the same head merged it. Reading: GitHub refuses to schedule an auto-merge on a PR that has nothing left to wait for, so a PR whose checks finish before the merge job runs loses the race. Code PRs rarely hit it because their slow checks are still pending.
-- next: T call, the review pipeline is T's to change. A likely fix is one retry in the merge step, or a plain merge when the auto-merge is refused for this reason. ([loop-call] for T: a pipeline change.)
-
-### [ ] [contract] A stacked PR gets no checks or review after its base merges (session ccfe163b, 2026-12-24)
+### [ ] [contract] Two review-pipeline gaps: a merge-job race, and no checks on a stacked PR (session ccfe163b, 2026-12-24)
 - category: contract
 - impact: 5
 - ease: 5
-- detail: `skills/next/land.md` §4 allows a PR on a branch still in review (`--base next/<need>`). The verify workflows and `pr-review` run only on PRs into `main`, on `opened`, `synchronize` and `reopened`. GitHub's retarget to `main` fires `edited` only, so such a PR sits "clean" with no verify check and no review until someone pushes to it. Seen on #2260, #2261, #2263, #2264, #2265, #2266 and #2268; each builder had to merge `main` and push once.
-- next: either say in `skills/march.lanes.md` that a stacked PR needs one push after its base merges, or let the workflows run on a base change. The second is a pipeline change and T's.
+- next: T call, the pipeline is T's. (1) On #2262 `gh pr merge --auto` failed "Pull request is in unstable status" because the PR's checks had already finished; one re-run merged it; a retry or a plain merge on that refusal would close it. (2) A PR stacked on a branch in review (`skills/next/land.md` §4) gets no verify check and no review when GitHub retargets it to `main` (that fires `edited` only); #2260, #2261, #2263 to #2266 and #2268 each needed a merge of `main` and a push. ([loop-call] for T: a pipeline change.)
 
-### [ ] [content] The Act Boss falls under the boss band once the Chapter 1 XP cut merges (session ccfe163b, 2026-12-24)
+### [ ] [content] Four calls for T from the Chapter 1 pilot (session ccfe163b, 2026-12-24)
 - category: content
 - impact: 6
-- ease: 5
-- detail: holds only if PR #2260 (335.2) merges. Measured by 335.4 (PR #2264, `docs/reports/sim/`): a fights-only clear then meets the Creditor at level 30, not 31; the half-upgraded Blood Price deck wins 30% (was 55%), the plain deck 6% (was 27%). The Collier and the Beaconward stay at 94% to 98%. The sim stops at Chapter 1, so the arrival level is arithmetic, not a simulated run.
-- next: T call: accept it until Chapter 4 ships, or plot a fix (the Creditor's level, or the XP the later chapters pay). ([loop-call] for T: a rules number.)
-
-### [ ] [gap] The Saint's door has no player-level check (session ccfe163b, 2026-12-24)
-- category: gap
-- impact: 4
-- ease: 5
-- detail: found by 335.2. `BW_DOOR_LEVEL` is only the Saint's own level; a player with the keep key enters at any level. After the XP cut 13 of 200 bot runs entered under level 8 (and still won before the Saint was tuned).
-- next: T call: leave the door open to a low-level player, or add a warning or a gate. ([loop-call] for T: a design call.)
-
-### [ ] [gap] A Breakwater hazard's scenario and intro lines are never shown (session ccfe163b, 2026-12-24)
-- category: gap
-- impact: 4
-- ease: 5
-- detail: holds once PR #2256 (332.1) merges. Each of the five hazards carries nine written lines, but the puzzle board skips the route pick, so only the title, the headline and one board note reach the player.
-- next: T call: show the two lines somewhere (the stakes card is the nearest place) or cut them from the table. ([loop-call] for T: a design call.)
-
-### [ ] [content] Asset records that name no licence (session ccfe163b, 2026-12-24)
-- category: content
-- impact: 5
 - ease: 4
-- detail: the credits sheet (331.2, PR #2257) prints each provenance record's licence as written. Many records for machine-made and owner-supplied art say "Open source", which names no licence; the exploration theme's record says the licence is not recorded; the combat track's says "Suno free plan: non-commercial use only".
-- next: T supplies the real terms per source (which Suno plan made the theme); then correct the records and run `node scripts/build-credits.mjs` in `axiomancer-mobile`.
+- next: T call on each. (1) If #2260 merges, a fights-only clear meets the Creditor at level 30, not 31, and half-upgraded Blood Price wins 30% (was 55%), under the boss band (335.4, #2264): accept until Chapter 4, or plot a fix. (2) The Saint's door has no player-level check (`BW_DOOR_LEVEL` is his level only): leave, warn or gate. (3) A Breakwater hazard's scenario and intro lines are written (#2256) but never shown, since the puzzle board skips the route pick: show them or cut them. (4) Many provenance records give "Open source" as the licence and the theme's gives none; the credits sheet prints them as written: T supplies the real terms, then `node scripts/build-credits.mjs`. ([loop-call] for T.)
 
-### [ ] [docs] Three texts that tonight's merges made stale (session ccfe163b, 2026-12-24)
+### [ ] [docs] Three texts that the Chapter 1 pilot's merges made stale (session ccfe163b, 2026-12-24)
 - category: docs
 - impact: 2
 - ease: 9
-- detail: (1) `axiomancer-mobile/docs/save-slots-and-settings.md` still lists the STORY MODE row that 331.1 removed. (2) `plan/333-sn1-fights-make-sound.md` says "No new music" twice and the `plan/CANDIDATES.md` row "Sound: combat and hazards have no music" says the same, but PR #2254 gave fights and hazards a music track at T's word. (3) `docs/reports/hazard-puzzle-curve.md` calls the clifftop chapel's puzzle "a placeholder until T picks its puzzle"; T ruled to keep the stand-in.
-- next: correct the three texts; the candidate row closes or is reworded to "a track per chapter" at T's word; the curve report's sentence comes from its generator in `breakwater-puzzles.ts`.
+- next: correct them. (1) `axiomancer-mobile/docs/save-slots-and-settings.md` still lists the STORY MODE row that 331.1 removed. (2) `plan/333-sn1-fights-make-sound.md` and the `plan/CANDIDATES.md` row "Sound: combat and hazards have no music" say there is no new music, but #2254 gave fights and hazards a track at T's word. (3) `docs/reports/hazard-puzzle-curve.md` calls the chapel's puzzle "a placeholder until T picks its puzzle"; T ruled to keep the stand-in (the sentence comes from the generator in `breakwater-puzzles.ts`).
 
 ## Done
