@@ -175,7 +175,7 @@ describe('selectInventoryViewModel: shape contract', () => {
     });
 
     it('exposes the five canonical tab keys in display order', () => {
-        const store = createGameStore(createMemoryAdapter());
+        const store = makeStore([ash()]);
 
         const vm = selectInventoryViewModel(store.getState());
 
@@ -250,6 +250,31 @@ describe('selectInventoryViewModel: empty state', () => {
         const vm = selectInventoryViewModel(store.getState());
 
         for (const tab of vm.tabs) expect(tab.count).toBe(0);
+    });
+});
+
+describe('selectInventoryViewModel: the Stuff tab hides while empty', () => {
+    const keys = (vm: InventoryViewModel) => vm.tabs.map((t) => t.key);
+
+    it('shows no Stuff tab with no material held, and keeps the other empty tabs', () => {
+        const vm = selectInventoryViewModel(makeStore([sword()]).getState());
+
+        expect(keys(vm)).toEqual(['all', 'equipment', 'consumable', 'quest']);
+    });
+
+    it('shows it with one held, and drops it again when the last is dropped', () => {
+        const store = makeStore([sword(), ash()]);
+        const actions = createAppActions(store);
+        const held = selectInventoryViewModel(store.getState(), { activeTab: 'material' });
+        expect(keys(held)).toContain('material');
+        expect(held.activeTab).toBe('material');
+
+        actions.dropItem('ash');
+
+        const after = selectInventoryViewModel(store.getState(), { activeTab: 'material' });
+        expect(keys(after)).not.toContain('material');
+        expect(after.activeTab).toBe(after.tabs[0].key);
+        expect(after.items.map((i) => i.id)).toEqual(['long-blade']);
     });
 });
 
