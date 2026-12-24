@@ -41,6 +41,7 @@ needs are done):
 
 
 - **163.3** · TK1c: preview builds refuse the owner token, and a release can carry its APK (T, `/plot asap`, 2026-11-09)
+- **99.37** · automate footgun `measured-drift-by-design` (seen 2×), spec 99's ladder chunk.
 
 
 
@@ -106,6 +107,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 1 left |
 | 322 | The labyrinth becomes the vault: the maze behind the sealed door, re-themed | [322-lb1-labyrinth-vault.md](322-lb1-labyrinth-vault.md) | planned (held: T's 2026-12-09 hold until Act 2) | 5 left |
 | 331 | Settings, finished: no dead rows, a credits sheet, and feedback that arrives | [331-se1-settings-finished.md](331-se1-settings-finished.md) | planned (T, 2026-12-24; 331.4 waits on T's token rotation, 163.2) | 1 left |
+| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 1 left |
 
 ## How the loop reads this folder
 
