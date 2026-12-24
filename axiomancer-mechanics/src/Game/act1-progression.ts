@@ -1,9 +1,9 @@
 /**
  * The Act 1 XP ledger: every fight the four Act 1 maps can stage, read from
  * the registered map-event pools, and a walk of it through the XP curve. Its
- * test pins the outcome (a full clear meets each door one level above it and
- * ends at level 5); `npm run act1-progression` prints it. A measurement, not a
- * gated baseline.
+ * test pins the outcome (the level a full clear meets each door at and ends
+ * at); `npm run act1-progression` prints it. A measurement, not a gated
+ * baseline.
  */
 
 import '../World/MapEvents/content';
@@ -12,6 +12,7 @@ import { experienceForLevel } from '../Character/experience';
 import { ENEMY_REGISTRY, type EnemySlug } from '../Enemy/enemy.library';
 import { scaleEnemyToLevel } from '../World/encounter';
 import { sourceAtTier } from '../World/encounter-tier';
+import { paidAtMapShare } from '../World/map-experience';
 import type { EnemyDifficulty } from '../Enemy/types';
 import { getNodeEventPool } from '../World/MapEvents/resolve-map-event';
 import { getMapDefinition } from '../World/map.registry';
@@ -40,7 +41,8 @@ export interface Act1Fight {
 
 /**
  * Every Act 1 fight, in crossing order: map by map, column by column, and the
- * door last in its column (a full clear fights the rest of the ring first).
+ * door last in its map (a full clear fights the rest of it first; the
+ * Breakwater's door stands mid-map, behind a gate the lighthouse opens).
  */
 export function act1FightLedger(): Act1Fight[] {
     const out: Act1Fight[] = [];
@@ -60,17 +62,17 @@ export function act1FightLedger(): Act1Fight[] {
                 });
             }
         }
-        fights.sort((a, b) => a.column - b.column || Number(a.isBoss) - Number(b.isBoss));
+        fights.sort((a, b) => Number(a.isBoss) - Number(b.isBoss) || a.column - b.column);
         out.push(...fights);
     }
     return out;
 }
 
-/** XP a fight pays a player at `playerLevel` (the encounter handler's scaling). */
+/** XP a fight pays a player at `playerLevel` (the encounter handler's scaling, at the map's share). */
 export function act1FightXp(fight: Act1Fight, playerLevel: number): number {
     const source = ENEMY_REGISTRY[fight.enemySlug];
     const level = fight.level ?? Math.max(source.level, playerLevel);
-    return scaleEnemyToLevel(sourceAtTier(source, fight.difficulty), level).xpReward ?? 0;
+    return paidAtMapShare(scaleEnemyToLevel(sourceAtTier(source, fight.difficulty), level), fight.map).xpReward ?? 0;
 }
 
 /** The player's level and XP as they step up to a door fight. */

@@ -96,7 +96,7 @@ describe('measuredTruthCells (R12a A1, A2; EM1 A1)', () => {
 
     it('meets each door at the full-clear level, against its pinned level', () => {
         const doors = report.cells.filter(c => c.isBoss && c.deck === 'grey' && c.spread === 'even');
-        expect(doors.map(d => d.playerLevel)).toEqual([8, 21, 27, 31]);
+        expect(doors.map(d => d.playerLevel)).toEqual([8, 19, 26, 30]);
         expect(doors.map(d => d.enemyLevel)).toEqual([8, 21, 27, 31]);
         expect(doors.map(d => d.actBoss)).toEqual([undefined, undefined, undefined, true]);
     });

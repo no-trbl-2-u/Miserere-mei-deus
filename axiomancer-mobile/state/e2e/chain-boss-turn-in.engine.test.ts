@@ -97,7 +97,7 @@ describe('the chapter boss fills step 4; the bridge turns it in', () => {
         const before = gs(store).player;
         expect(actions.turnInQuestStep()).toBe(true);
         expect(gs(store).quests.completed).toContain(LAST.quest.name);
-        expect(gs(store).player.experience).toBe(before.experience + 40);
+        expect(gs(store).player.experience).toBe(before.experience + 20);
 
         const queue = store.getState().itemReward.queue;
         expect(queue.map((e) => e.item.id)).toEqual([ARMOR]);

@@ -409,9 +409,16 @@ rules.
   3,582 total; level 40 at 47,440. A level gives `STAT_POINTS_PER_LEVEL`
   = 1 stat point and does not refill VITAE (healing comes from rest and
   items). A kill gives level × `DEFAULT_XP_BY_DIFFICULTY` (simple 8, normal 16,
-  elite 40, boss 160, unique 400; a fifth below the old table, T 2026-11-01). A full Act 1 clear
-  ends at level 21, meeting the four doors at levels 8, 15, 18 and 20 (`npm run act1-progression`). Level 50
-  costs 229,326 XP in total, about 63 times Act 1's income: a projection
+  elite 40, boss 160, unique 400; a fifth below the old table, T 2026-11-01).
+  The Breakwater alone pays a share of the shared tables (`MAP_EXPERIENCE_SHARES`,
+  `World/map-experience.ts`): normals and elites 0.45 and hazards 0.25 (a hazard gives
+  `HAZARD_PUZZLE_REWARDS.xpPerLevel` = 10 x player level, half again on a full
+  completion). The Saint Beneath's win pays in full, and every other map pays in full. So a
+  full sim run meets the Saint at level 8 to 10
+  (`docs/reports/sim/2026-12-24-chapter1-xp-cut.md`). A full Act 1 clear, counting fights
+  only, ends at level 33, meeting the four doors at levels 8, 19, 26 and 30
+  (`npm run act1-progression`). Level 50
+  costs 229,326 XP in total, about 12 times what a full Act 1 clear's fights pay: a projection
   for Acts 2 and 3, which do not exist yet.
   How each door and fight measures at the level a full clear brings:
   `docs/reports/measured/latest.md` (a measurement, stamped with its commit).
@@ -429,7 +436,8 @@ reads a foe's words back). The wandering pool draws the Chapter 1 normals;
 elites and bosses are pinned per node. Past the Breakwater the pins are:
 Charcoal Wood normals 10 and 11, elite 11, the Collier 21; Beacon Crags normals
 12, elite 13, the Beaconward 27; Lantern Deep normals 13 and 14, elite 14, the
-Creditor 31. Each lord sits at the level a full clear brings to his door
+Creditor 31. A full clear (fights only) meets them at 19, 26 and 30, one or two
+levels under each lord; their numbers were set against a player at the lord's level
 (`World/MapEvents/content.ts`; measured in
 `docs/reports/chapter2-4-enemies.md`). Some of them in detail:
 
@@ -569,7 +577,7 @@ Creditor 31. Each lord sits at the level a full clear brings to his door
   the labyrinth's acts still name it. Its deck opens tier 2 on round 4 and tier 3 on round 7 (the
   default gates are 3 and 6) and its card weights sit at 0.8-1.15, so its
   damage steps up at rounds 7-8 and the fight runs about seven turns.
-- **The Saint Beneath:** the Breakwater's door boss (`bw-k2`, pinned at level 8),
+- **The Saint Beneath:** the Breakwater's door boss (`bw-k2`, pinned at level 8, `BW_DOOR_LEVEL`; the door asks for the keep key, never a player level),
   320 VITAE at level 8, no deck and no stages: four HP phases with the boss
   lines (75%, 50%, 25%), and the escalation clock still runs, as for every
   boss. Attack, defend and status are Communion (2 damage per Curse you
@@ -640,7 +648,7 @@ Creditor 31. Each lord sits at the level a full clear brings to his door
   play from node slots (`BW_NODE_SCENES`, `World/MapEvents/content.ts`). Act 1 has no
   NPCs; that plumbing is kept and tested with fixtures.
 - **The Breakwater questline** (`World/breakwater-chapter.questline.ts`, phases
-  BW1a, BW1e): one questline of four steps, each paying 40 XP and one reward.
+  BW1a, BW1e): one questline of four steps, each paying 20 XP (`STEP_XP`) and one reward.
   Step 1 (given by the windmill's cutscene) is to find the fishermen, turned in
   at their camp, and pays the Ruby Signet. Step 2 is to reach the lighthouse,
   paid on arrival: the keep key and a Blood Price weapon. Step 3 is to carry

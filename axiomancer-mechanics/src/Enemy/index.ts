@@ -91,7 +91,8 @@ export function enemyVitae(
 
 /**
  * Default XP grant on kill by difficulty band. Strategy authors can override
- * per-enemy with `xpReward`.
+ * per-enemy with `xpReward`, and a map may pay a share of it
+ * (`World/map-experience.ts`).
  */
 export const DEFAULT_XP_BY_DIFFICULTY: Record<EnemyDifficulty, number> = {
     simple: 8,

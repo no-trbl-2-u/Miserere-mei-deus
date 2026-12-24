@@ -7,7 +7,7 @@
  * parameters. Applying the outcome to a game state is
  * `claimHazardPuzzleOutcome` (`Game/hazard-puzzle.claim.ts`).
  *
- *  - Always: XP (per player level) and one modest consumable roll.
+ *  - Always: XP (per player level, at the map's share) and one modest consumable roll.
  *  - Full completion (p = 1): the route's shillings purse and an XP bonus.
  *  - Short of the goal (p < 1): VITAE lost in proportion to the shortfall;
  *    under half the goal, the max-VITAE scar as well.
@@ -15,6 +15,7 @@
 
 import { rollCacheReward } from '../../../Items/cache-reward';
 import type { Item } from '../../../Items/types';
+import { hazardExperienceShare } from '../../map-experience';
 import type { MapName } from '../../map.library';
 import type { HazardRouteKey } from '../hazard.types';
 import { HAZARD_PUZZLE_FAILURE, HAZARD_PUZZLE_REWARDS } from './hazard-puzzle.tuning';
@@ -28,10 +29,16 @@ export interface HazardPuzzleOutcomeContext {
     /** The player's level (XP scales with it). */
     playerLevel: number;
     /**
-     * The region the puzzle was played in. No reward reads it since the
+     * The region the puzzle was authored for. No reward reads it since the
      * gathering kind (and its region material) was cut.
      */
     region?: MapName;
+    /**
+     * The map the hazard was crossed on, which sets the share of its XP it pays
+     * (`World/map-experience.ts`). Not the region: a node may draw a puzzle
+     * authored for another map. Absent pays in full.
+     */
+    map?: MapName;
     /** Drives the consumable roll. Same seed, same loot. */
     seed: number;
 }
@@ -62,7 +69,7 @@ export function hazardPuzzleOutcome(ctx: HazardPuzzleOutcomeContext): HazardPuzz
     const completed = p >= 1;
     const level = Math.max(1, Math.floor(ctx.playerLevel));
 
-    const baseXp = HAZARD_PUZZLE_REWARDS.xpPerLevel * level;
+    const baseXp = HAZARD_PUZZLE_REWARDS.xpPerLevel * level * hazardExperienceShare(ctx.map);
     const xp = Math.round(completed ? baseXp * (1 + HAZARD_PUZZLE_REWARDS.completionXpBonus) : baseXp);
 
     const items: Item[] = rollCacheReward({

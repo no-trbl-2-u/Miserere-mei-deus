@@ -1,7 +1,8 @@
 import { describe, expect, it } from 'vitest';
-import { act1FightLedger, stageStats, walkAct1 } from './act1-progression';
+import { act1FightLedger, act1FightXp, stageStats, walkAct1 } from './act1-progression';
 import { scaleEnemyVitae, LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER } from '../Combat/combat.pacing.sim';
 import { createCharacter } from '../Character';
+import { DEFAULT_XP_BY_DIFFICULTY } from '../Enemy';
 import { ENEMY_REGISTRY } from '../Enemy/enemy.library';
 import { scaleEnemyToLevel } from '../World/encounter';
 import { simulateHazardPatternCombat, simulateHazardPatternCombatDetailed } from '../Combat/combat.encounter.sim';
@@ -25,18 +26,36 @@ describe('the Act 1 XP ledger (LV1)', () => {
     // XP than its old level-2 Float-Eyes and level-3 elites did. Cutting the
     // mountain path's fight (2026-11-01) took the third door from 18 to 17.
     // The Saint Beneath's door fights at level 8 (MV1f), so its win pays level-8 XP. The
-    // Chapter 2 to 4 foes fight at levels 10 to 14 and pay far more XP than the
-    // old level-2 to 4 pins, so the later doors are met at 21, 27 and 31.
-    it('a full clear meets the doors at levels 8, 21, 27 and 31 and ends at level 33', () => {
+    // Breakwater pays a share of its normal and elite XP (`World/map-experience.ts`), so
+    // its door is met at 8. The Chapter 2 to 4 foes fight at levels 10 to 14 and pay in
+    // full, so the later doors are met at 19, 26 and 30.
+    it('a full clear meets the doors at levels 8, 19, 26 and 30 and ends at level 33', () => {
         const walk = walkAct1(ledger);
-        expect(walk.doors.map(d => d.playerLevel)).toEqual([8, 21, 27, 31]);
+        expect(walk.doors.map(d => d.playerLevel)).toEqual([8, 19, 26, 30]);
         expect(walk.finalLevel).toBe(33);
     });
 
-    it('pins each lord at the level a full clear brings to his door', () => {
-        const lords = walkAct1(ledger).doors.filter(d => d.nodeId !== 'bw-k2');
-        expect(lords.map(d => d.nodeId)).toEqual(['cw-17', 'bc-15', 'ld-16']);
-        for (const door of lords) expect(door.doorLevel, door.nodeId).toBe(door.playerLevel);
+    it('fights each map\'s door after every other fight on it', () => {
+        for (const map of new Set(ledger.map(f => f.map))) {
+            expect(ledger.filter(f => f.map === map).map(f => f.isBoss).indexOf(true), map)
+                .toBe(ledger.filter(f => f.map === map).length - 1);
+        }
+    });
+
+    it('pins how far each door stands above the level a full clear brings to it', () => {
+        const { doors } = walkAct1(ledger);
+        expect(doors.map(d => [d.nodeId, d.doorLevel! - d.playerLevel]))
+            .toEqual([['bw-k2', 0], ['cw-17', 2], ['bc-15', 1], ['ld-16', 1]]);
+    });
+
+    it('only the Breakwater pays less than level x the difficulty table', () => {
+        for (const fight of ledger) {
+            const difficulty = fight.difficulty ?? ENEMY_REGISTRY[fight.enemySlug].difficulty ?? 'normal';
+            const full = fight.level! * DEFAULT_XP_BY_DIFFICULTY[difficulty];
+            const paid = act1FightXp(fight, 1);
+            if (fight.map === 'breakwater' && !fight.isBoss) expect(paid, fight.nodeId).toBe(Math.round(full * 0.45));
+            else expect(paid, fight.nodeId).toBe(full);
+        }
     });
 
     it('counts an elite node\'s pair as one fight, at the pair\'s shared level (EN1k)', () => {
@@ -62,7 +81,7 @@ describe('the Act 1 XP ledger (LV1)', () => {
     // The Breakwater door is still near free for a full clear wearing the grey
     // pair a new run opens with, so it is held to "winnable" only until a retune
     // (plan/CRITIQUE.md). The Charcoal Wood and Beacon Crags doors are real
-    // fights with their lords at the player's level, read at the app's VITAE:
+    // fights with their lords one or two levels over the player, read at the app's VITAE:
     // their numbers are set there for the starting deck. The Act Boss is not fought
     // with the starting cards at all: his numbers are set against the Blood
     // Price decks, and the starting deck does not beat him.

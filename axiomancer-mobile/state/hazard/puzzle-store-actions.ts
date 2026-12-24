@@ -43,6 +43,7 @@ export function claimHazardPuzzleAction(
         result: { p },
         playerLevel: state.player.level,
         region: layout.region,
+        map: state.world.currentMap.name,
         seed: resolveMinigameSeed('hazard', seed, globalThis.__AXM_HAZARD_SEED__),
     });
     const claim = claimHazardPuzzleOutcome(state, outcome);

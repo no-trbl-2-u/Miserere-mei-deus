@@ -36,7 +36,7 @@ describe('quest pay and beads on the live chain', () => {
         const vm = selectQuestVM({ quest: slice(4), quests: turnedIn(log, 3) });
         expect(vm.stage).toBe('offer');
         expect(vm.card?.step).toBe(4);
-        expect(vm.pay?.experience).toBe(40);
+        expect(vm.pay?.experience).toBe(20);
         expect(vm.pay?.items).toHaveLength(1);
         expect(vm.pay?.items[0]).toMatchObject({ category: 'equipment', sub: 'Armor' });
         expect(vm.beads).toHaveLength(4);
@@ -48,7 +48,7 @@ describe('quest pay and beads on the live chain', () => {
         const vm = selectQuestVM({ quest: slice(2), quests: turnedIn(emptyQuestLog(), 1) });
         const two = selectQuestVM({ quest: slice(3), quests: turnedIn(turnedIn(emptyQuestLog(), 1), 2) });
         expect(vm.card?.step).toBe(2);
-        expect(vm.pay?.experience).toBe(40);
+        expect(vm.pay?.experience).toBe(20);
         expect(vm.pay?.items.length).toBe(2);
         expect(vm.stage).toBe('offer');
         expect(vm.pay?.items.map(i => i.name).every(n => n.length > 0)).toBe(true);
@@ -69,7 +69,7 @@ describe('quest pay and beads on the live chain', () => {
         const turnIn = selectQuestVM({ quest: slice(2), quests: ready(emptyQuestLog(), 1) });
         expect(turnIn.stage).toBe('turn-in');
         expect(turnIn.card?.step).toBe(1);
-        expect(turnIn.pay?.experience).toBe(40);
+        expect(turnIn.pay?.experience).toBe(20);
         expect(states(turnIn)).toEqual(['current', 'ahead', 'ahead', 'ahead']);
 
         const after = selectQuestVM({ quest: slice(2), quests: turnedIn(emptyQuestLog(), 1) });
@@ -97,7 +97,7 @@ describe('quest pay and beads on the live chain', () => {
         expect(end.stage).toBe('offer');
         expect(end.ahead).toBeNull();
         expect(end.card?.step).toBe(4);
-        expect(end.pay?.experience).toBe(40);
+        expect(end.pay?.experience).toBe(20);
         expect(states(end)).toEqual(['done', 'done', 'done', 'current']);
         expect(end.beads.every(b => b.done)).toBe(true);
         expect(end.canAccept).toBe(false);

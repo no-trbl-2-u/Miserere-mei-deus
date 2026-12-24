@@ -1232,8 +1232,8 @@ const BEACON_CRAGS_POOLS: ReadonlyArray<{ nodeId: string; pool: MapEventPool }> 
 // doors (the vault door and the deep stair). The door fight is the Act Boss;
 // the deep stair opens only once he is beaten. Every fight is pinned to an
 // absolute level: normals at 13 above the aqueducts and 14 below them, the
-// elite at 14. The Act Boss, like each region's lord, is pinned at the level a
-// full clear brings to his door; his numbers, not his level, set the check
+// elite at 14. The Act Boss, like each region's lord, is pinned one or two
+// levels over a full clear's arrival; his numbers, not his level, set the check
 // (`docs/reports/chapter2-4-enemies.md`).
 
 const LD_FIGHT_LEVEL_EARLY = 13;

@@ -77,7 +77,8 @@ export const BREAKWATER_CHAPTER_PIECES = {
     4: lanePieceId(3, 'armor'),
 } as const;
 
-const STEP_XP = 40;
+/** What each step pays, held low with the map's other payouts (`map-experience.ts`). */
+const STEP_XP = 20;
 
 function relicReward(step: keyof typeof BREAKWATER_CHAPTER_RELICS): Reward {
     const id = BREAKWATER_CHAPTER_RELICS[step];
