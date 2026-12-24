@@ -126,6 +126,7 @@ export function HazardPuzzleNodeBoard({ play, clockPaused, line }: HazardPuzzleN
                     resolveHint={HAZARD_PUZZLE_RESOLVE_HINT}
                     rulesLine={HAZARD_RULES_BOARD}
                     dieRolls={dieRolls}
+                    solved={outcome?.cleared ?? null}
                 />
                 {outcome ? <HazardPuzzleOutcomePanel vm={outcome} onDone={() => actions.leaveHazardPuzzleNode()} /> : null}
             </View>

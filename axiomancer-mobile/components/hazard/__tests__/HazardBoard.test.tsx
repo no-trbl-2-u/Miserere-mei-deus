@@ -4,6 +4,7 @@ import { render } from '@testing-library/react-native';
 import { HazardBoard } from '../HazardBoard';
 import type { HazardViewModel } from '@/state/presenters/hazard.engine';
 import type { DragController } from '../HazardBoard';
+import { playEffect } from '@/lib/platform/audio';
 
 // Mock react-native-reanimated
 jest.mock('react-native-reanimated', () => {
@@ -214,5 +215,34 @@ describe('HazardBoard', () => {
             />
         );
         expect(root).toBeTruthy();
+    });
+});
+describe('HazardBoard — the round hazard\'s verdict sound', () => {
+    const drag = { begin: jest.fn(), move: jest.fn(), end: jest.fn(), active: null } as unknown as DragController;
+    const noop = () => undefined;
+    const board = (vm: HazardViewModel) => (
+        <HazardBoard vm={vm} drag={drag} onStage={noop} onUnstage={noop} onPower={noop} onApply={noop} onResolve={noop} onInspect={noop} />
+    );
+    const ended = (tier: 'perfect' | 'complete' | 'failure'): HazardViewModel => ({
+        ...mockHazardViewModel,
+        phase: 'outcome',
+        outcome: { tier, word: '', sub: '', line: '', ctaLabel: '', marks: [] },
+    });
+
+    beforeEach(() => jest.mocked(playEffect).mockClear());
+
+    it.each([['perfect', 'win'], ['complete', 'win'], ['failure', 'fall']] as const)(
+        'a %s hazard asks for %s, once',
+        (tier, id) => {
+            const view = render(board(mockHazardViewModel));
+            view.rerender(board(ended(tier)));
+            view.rerender(board(ended(tier)));
+            expect(jest.mocked(playEffect).mock.calls).toEqual([[id]]);
+        },
+    );
+
+    it('a board mounted on an ended hazard says nothing', () => {
+        render(board(ended('failure')));
+        expect(playEffect).not.toHaveBeenCalled();
     });
 });

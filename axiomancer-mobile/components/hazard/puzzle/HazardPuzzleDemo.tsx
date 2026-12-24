@@ -299,6 +299,7 @@ export function HazardPuzzleDemo({
                         resolveLabel={vm.resolveLabel}
                         resolveHint={HAZARD_PUZZLE_RESOLVE_HINT}
                         dieRolls={dieRolls}
+                        solved={outcome?.cleared ?? null}
                     />
                     {outcome ? (
                         <HazardPuzzleOutcomePanel

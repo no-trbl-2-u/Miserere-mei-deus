@@ -80,6 +80,7 @@ import { fightPaidFrom, NOTHING_PAID, victoryChapterName, type FightPaid } from 
 import { PlayerPortraitImage } from '@/components/art/PlayerPortraitImage';
 import { RESTART_NOTICE_COPY } from '@/components/combat/encounter/restart-notice.copy';
 import { PLAY_HINT_COPY, PLAY_HINT_SEEN_FLAG, playHintDue } from '@/state/combat/play-hint';
+import { useCombatSounds } from '@/state/combat/useCombatSounds';
 import { useGameState, useGameStore } from '@/state/GameStoreProvider';
 import {
     claimCombatRewardAction, claimCombatUpgradeAction, resetCombatRewardAction, rollCombatRewardAction,
@@ -764,6 +765,9 @@ export function CombatEncounterPanel({
         if (persistOutcome) setFightOpen(store, openFlag, false);
         setFightPaid(persistOutcome ? applyHazardOutcome(store, live.finalOutcome, live, enemy) : NOTHING_PAID);
     }, [live.finalOutcome, live, persistOutcome, store, enemy, openFlag]);
+
+    // The reward screen: a settled win's victory screen, or a spared foe's ending.
+    useCombatSounds(live, live.finalOutcome === 'victory' && mercyCheckSettled(live) && fightPaid !== null && !exited);
 
     // The play log (phase BE2c): every live state goes to the fight recorder,
     // which stamps the log entries it has not seen and posts once on the final
