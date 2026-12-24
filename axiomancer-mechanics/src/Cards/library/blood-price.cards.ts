@@ -113,9 +113,9 @@ const ENTRIES: Entry[] = [
     { slot: 'p-08d', name: 'Binding Vow', type: 'skill', color: PURPLE, rank: 3, program: u => ({
         free: L(`SACRIFICE 2, CONVICTION ${u.i(2)}`, c => { c.sacrifice(2); c.conviction(u.i(2)); }),
         paid: L('TETHER 3, SACRIFICE 4', c => { c.tether(3); c.sacrifice(4); }) }) },
-    { slot: 'p-09b', name: 'Uneven Trade', type: 'spell', color: RED, rank: 3, spellLaw: { foeLoses: 12, vulnerable: 25 }, program: u => ({
-        free: L(`SACRIFICE 4, the foe loses ${u.m(6)} VITAE`, c => { c.sacrifice(4); c.foeLoses(u.m(6)); }),
-        paid: L(`SACRIFICE 8, the foe loses ${S(u).m(12)} VITAE, VULNERABLE {vuln:${S(u).m(25)}}% for 1 turn. EXILE`, c => { c.sacrifice(8); c.foeLoses(S(u).m(12)); c.vulnerable(S(u).m(25), 1); }, EX) }) },
+    { slot: 'p-09b', name: 'Uneven Trade', type: 'spell', color: RED, rank: 3, spellLaw: { deal: 12, vulnerable: 25 }, program: u => ({
+        free: L(`SACRIFICE 4, DEAL {deal:${u.m(6)}}`, c => { c.sacrifice(4); c.deal(u.m(6)); }),
+        paid: L(`SACRIFICE 8, DEAL {deal:${S(u).m(12)}}, VULNERABLE {vuln:${S(u).m(25)}}% for 1 turn. EXILE`, c => { c.sacrifice(8); c.deal(S(u).m(12)); c.vulnerable(S(u).m(25), 1); }, EX) }) },
     { slot: 'p-10c', name: 'Callus', type: 'global', color: RED, rank: 3, program: u => ({
         global: { trigger: 'sac', text: `DEAL ${xPlus(u)}`, run: (c, n) => { c.deal(n + u.plus); } } }) },
 
@@ -126,7 +126,7 @@ const ENTRIES: Entry[] = [
     // No payoff number: SACRIFICE and TETHER are costs, so an upgrade
     // changes nothing here (Phase UP1b leaves this card to T).
     { slot: 'e-02d', name: 'Pinpricks', type: 'skill', color: PURPLE, rank: 3, program: () => ({
-        free: L('SACRIFICE 1, twice', c => { c.sacrifice(1); c.sacrifice(1); }),
+        free: L('SACRIFICE 1, SACRIFICE 1', c => { c.sacrifice(1); c.sacrifice(1); }),
         paid: L('TETHER 2, SACRIFICE 1, SACRIFICE 1, SACRIFICE 1', c => { c.tether(2); for (let i = 0; i < 3; i++) c.sacrifice(1); }) }) },
     { slot: 'e-03d', name: 'Slow Drip', type: 'global', color: PURPLE, rank: 4, program: u => ({
         global: { trigger: 'turn', text: `SACRIFICE 2, LEECH {leech:${u.i(1)}}`,
@@ -171,8 +171,8 @@ const ENTRIES: Entry[] = [
         free: L(`HEAL {heal:${u.m(3)}}`, c => { c.heal(u.m(3)); }),
         paid: L(`LEECH {leech:${u.i(4)}}`, c => { c.leech(u.i(4)); }) }) },
     { slot: 'm-02b', name: 'Reclaim', type: 'attack', color: RED, rank: 2, program: u => ({
-        free: L(`DEAL {deal:${u.m(2)}}`, c => { c.deal(u.m(2)); }),
-        paid: L(`DEAL {deal:${u.m(6)}}, HEAL = the damage dealt`, c => { const d = c.deal(u.m(6)); c.heal(d, { exact: true }); }) }) },
+        free: L(`DEAL {deal:${u.m(2)}}, HEAL damage dealt`, c => { const d = c.deal(u.m(2)); c.heal(d, { exact: true }); }),
+        paid: L(`DEAL {deal:${u.m(6)}}, HEAL damage dealt`, c => { const d = c.deal(u.m(6)); c.heal(d, { exact: true }); }) }) },
     { slot: 'm-03d', name: 'Gorge', type: 'skill', color: PURPLE, rank: 3, program: u => ({
         free: L(`GUARD {guard:${u.m(3)}}`, c => { c.guard(u.m(3)); }),
         paid: L(`LEECH {leech:${u.i(3)}} or {leech:${u.i(6)}} at half your VITAE`, c => { c.leech(c.q.atHalf ? u.i(6) : u.i(3)); }) }) },
@@ -180,13 +180,13 @@ const ENTRIES: Entry[] = [
         free: L(`SACRIFICE 3, HEAL {heal:${u.m(6)}} at the start of your next turn`, c => { c.sacrifice(3); c.healNextTurn(u.m(6)); }),
         paid: L(`SACRIFICE 5, HEAL {heal:${u.m(12)}} at the start of your next turn`, c => { c.sacrifice(5); c.healNextTurn(u.m(12)); }) }) },
     { slot: 'm-05b', name: 'Grim Resolve', type: 'skill', color: BLUE, rank: 3, program: u => ({
-        free: L(`GUARD {guard:${u.m(2)}}`, c => { c.guard(u.m(2)); }),
+        free: L(`GUARD {guard:${u.m(3)}}, CONVICTION ${u.i(1)}`, c => { c.guard(u.m(3)); c.conviction(u.i(1)); }),
         paid: L(`CONVICTION ${u.i(2)} or ${u.i(4)} at half your VITAE`, c => { c.conviction(c.q.atHalf ? u.i(4) : u.i(2)); }) }) },
     { slot: 'm-06c', name: 'Not Yet', type: 'skill', color: BLUE, rank: 2, program: u => ({
         free: L(`HEAL {heal:${u.m(2)}}`, c => { c.heal(u.m(2)); }),
         paid: L(`VITAE cannot go below 1 this turn, HEAL {heal:${u.m(5)}} next turn. EXILE`, c => { c.deathWard(); c.healNextTurn(u.m(5)); }, { exile: true }) }) },
     { slot: 'm-07a', name: 'Feeding Mark', type: 'spell', color: PURPLE, rank: 4, spellLaw: { vulnerable: 25, drain: 2 }, program: u => ({
-        free: L(`VULNERABLE {vuln:${u.m(10)}}% for 1 turn`, c => { c.vulnerable(u.m(10), 1); }),
+        free: L(`VULNERABLE {vuln:${u.m(10)}}% for 1 turn, DEAL {deal:${u.m(3)}}`, c => { c.vulnerable(u.m(10), 1); c.deal(u.m(3)); }),
         paid: L(`VULNERABLE {vuln:${S(u).m(25)}}% for 2 turns, HEAL {heal:${S(u).m(2)}} each time the foe loses VITAE for 2 turns. EXILE`, c => { c.vulnerable(S(u).m(25), 2); c.drain(S(u).m(2), 2); }, EX) }) },
     { slot: 'm-08d', name: 'Nothing Wasted', type: 'global', color: PURPLE, rank: 4, program: u => ({
         global: { trigger: 'sac', text: `LEECH {leech:${u.i(1)}}`,

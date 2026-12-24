@@ -1393,6 +1393,41 @@ it.
 
 - A later phase gives full sets stat bonuses (T's direction, 2026-12-21; not built here, no chunk yet).
 
+### [ ] [owner] Follow-ups carried from spec 131 when it retired: Set bonuses: T's design session
+- proposed: 2026-12-23, settle retired spec 131 (its last close's `absorb:`); kept verbatim, some may already be done, T triages
+- source signals: the Follow-ups section of `plan/131-sb1-set-bonuses.md`, deleted in the settle commit that added this row.
+- proposed scope: none yet; each is plotted on its own.
+
+#### Follow-ups (out of scope)
+
+- Building the set rule, its screen work and any set content: A5's candidates, each through a later `/plot`.
+- Weapon and armor content: none exists; B1 or a later plot authors it, with the set rule in hand once SB1 lands.
+- Whether LR1's three-relic lanes are themselves sets (a set of three relics plus a weapon or armor would give the
+  four or five pieces D100's top row wanted) is A1's question; nothing in LR1 changes until it is answered.
+
+### [ ] [owner] Follow-ups carried from spec 133 when it retired: Miserere on nexus v2, and kept current with it
+- proposed: 2026-12-23, settle retired spec 133 (its last close's `absorb:`); kept verbatim, some may already be done, T triages
+- source signals: the Follow-ups section of `plan/133-nx1-nexus-v2.md`, deleted in the settle commit that added this row.
+- proposed scope: none yet; each is plotted on its own.
+
+#### Follow-ups (not in this phase)
+
+- The held loop-doctrine candidates (R11 watch, Nov 11) may be answered by v2 (the decisions log with a
+  lifecycle is v2's `identity/decisions/`); T's Nov 11 review reads them against the cut-over.
+- `CRITIQUE.md` (320 KB) and `AUDIT.md` over v2's state-diet caps: compacted by `/consolidate` after the
+  cut-over.
+- Offering our proven pieces upstream (acceptance proofs and the judge, first-parent gate counts, the PR
+  pipeline) is nexus work, out of scope: T is not touching nexus.
+
+### [ ] [owner] Follow-ups carried from spec 325 when it retired: The grey cards get their own paintings, and the splash is set in the title's font
+- proposed: 2026-12-23, settle retired spec 325 (its last close's `absorb:`); kept verbatim, some may already be done, T triages
+- source signals: the Follow-ups section of `plan/325-gw1-grey-art-and-splash.md`, deleted in the settle commit that added this row.
+- proposed scope: none yet; each is plotted on its own.
+
+#### Follow-ups
+
+- **A painted wordmark, only if T wants one.** Brief: "Miserere Mei, Deus" lettered by hand as an uncial, like the display capitals of an early gospel book; parchment ivory with one rubricated initial M in the oxblood of the combat intent; no gold, no blackletter, no frame. It must read at 180 points wide on a phone splash. Prompt: "Hand-lettered title 'Miserere Mei, Deus' in an insular uncial script like the display capitals of an early medieval gospel book. Ivory parchment-coloured ink strokes with a slightly rough quill edge, the first capital M rubricated in deep oxblood red with a thin ink outline. Transparent background (or pure black #000000 if transparency is not possible). One line, centred, no extra ornament, no frame, no gold, no gothic blackletter, no drop shadow. Wide landscape, 2400 x 400."
+
 ## Promoted
 
 Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_CANDIDATES_2026.md`.

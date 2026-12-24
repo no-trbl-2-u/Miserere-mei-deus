@@ -162,9 +162,7 @@ const ENTRIES: Entry[] = [
         free: L(`REFLECT ${u.m(50)}%`, c => { c.reflect(u.m(50)); }),
         paid: L(`REFLECT ${u.m(100)}%`, c => { c.reflect(u.m(100)); }) }) },
     { slot: 'E-04', option: 'a', name: 'Hedge Strike', type: 'attack', color: RED, rank: 2, program: u => ({
-        free: L(`DEAL {deal:${u.m(2)}}, GUARD {guard:${u.m(2)}}, THORNS {thorns:${u.i(1)}}`, c => {
-            c.deal(u.m(2)); c.guard(u.m(2)); c.thorns(u.i(1));
-        }),
+        free: L(`GUARD {guard:${u.m(2)}}, THORNS {thorns:${u.i(2)}}`, c => { c.guard(u.m(2)); c.thorns(u.i(2)); }),
         paid: L(`DEAL {deal:${u.m(3)}}, GUARD {guard:${u.m(4)}}, THORNS {thorns:${u.i(2)}}`, c => {
             c.deal(u.m(3)); c.guard(u.m(4)); c.thorns(u.i(2));
         }) }) },
@@ -195,8 +193,8 @@ const ENTRIES: Entry[] = [
     { slot: 'M-01', option: 'b', name: 'Hunker Down', type: 'skill', color: BLUE, rank: 2, program: u => ({
         free: L(`DRAW 1, GUARD {guard:${u.m(4)}}`, c => { c.draw(1); c.guard(u.m(4)); }),
         paid: L(`DRAW 2, GUARD {guard:${u.m(8)}}`, c => { c.draw(2); c.guard(u.m(8)); }) }) },
-    { slot: 'M-02', option: 'b', name: 'Mend the Shell', type: 'skill', color: BLUE, rank: 3, program: () => ({
-        free: L('HEAL = your GUARD', c => { c.heal(0, { plus: c.q.guard }); }),
+    { slot: 'M-02', option: 'b', name: 'Mend the Shell', type: 'skill', color: BLUE, rank: 3, program: u => ({
+        free: L(`THORNS {thorns:${u.i(2)}}, HEAL {heal:${u.m(2)}}`, c => { c.thorns(u.i(2)); c.heal(u.m(2)); }),
         paid: L('HEAL = your GUARD + your THORNS', c => { c.heal(0, { plus: c.q.guard + c.q.thorns }); }) }) },
     { slot: 'M-03', option: 'b', name: 'Crack the Armour', type: 'skill', color: RED, rank: 2, program: u => ({
         free: L(`GUARD {guard:${u.m(3)}}, VULNERABLE {vuln:${u.m(50)}}% for 1 turn`, c => {

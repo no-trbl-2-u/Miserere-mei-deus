@@ -96,15 +96,35 @@ Both PAID lines, names, costs, colours and pictures stay. Tried in a scratch cop
 - **Hedge Strike stays an Attack** whose FREE line no longer hits. PAID still does.
 - **The marks need no screen code:** both FREE lines are two keywords, so both wear a split tile.
 
+### The Merciful's voted lines (T, 2026-12-23)
+
+T's verdict on the ballot `health-merciful-2026-12-22`, pasted and marked complete: picks P-09a, E-06a and M-05b, T's own lines for P-05, E-03 and M-07, and no card for the empty slots E-05 and M-03. The pasted text is in `plan/ballots/rehearsal-merciful.md`. Numbers are base values.
+
+| Card | Line | Today | After | Mark |
+|---|---|---|---|---|
+| Hastened Reckoning `mc-p-05a` | FREE | The foe's MERCY bursts 1 turn sooner | MERCY 3 | glyph |
+| Scarred Resolve `mc-p-09c` | FREE | GUARD 2 +1 for each 5 VITAE missing | GUARD = half your missing VITAE | hexagon ½ on the GUARD glyph |
+| Swelling Grace `mc-e-03b` | FREE | +3 to each HEAL this turn | HEAL 3, DRAW 1 | split tile |
+| Kindled Prayer `mc-e-06a` | FREE | Your next HEAL this turn is RADIANCE | Each HEAL this turn is RADIANCE | hexagon 1× |
+| Deep Well `mc-m-05c` | FREE | +4 max VITAE this combat, DRAW 1 | RADIANCE 4 | glyph |
+| Kind Cut `mc-m-07c` | FREE | DEAL 1, MERCY 1, DRAW 1 | MERCY 3, DRAW 1 | split tile |
+| Kind Cut | PAID | DEAL 2, MERCY 2, DRAW 1 | MERCY 3, DEAL 3, DRAW 1 | |
+
+Every other PAID line, and every name, cost, colour and picture, stays. Tried in a scratch copy on 2026-12-23.
+
+- **Swelling Grace turns uncommon** (rank 2 to 3): two keywords on a FREE line is over the common budget. It then takes two upgrades instead of one.
+- **An upgrade no longer helps Scarred Resolve:** both its lines read missing VITAE and print no number. Hastened Reckoning now has one to grow, so the count of cards an upgrade cannot help stays 18.
+- **Half rounds down,** as Shared Mending's does.
+- **Kindled Prayer needs one engine verb:** each HEAL this turn is RADIANCE, at its own DEAL.
+- **The marks need a small screen change.** `freeFace` learns to read `= half your X` against `= your X`, and a PAID `with 2× DEAL` that FREE leaves out as 1×.
+- **Not measured.** The win-rate run measures the Merciful after the merge.
+
 ## Acceptance
 
-- **A6** The Merciful's health pass, as A4, with T's word on its empty slots E-05 and M-03 (attended).
 - **A7** The Elementalist's health pass, as A4 (attended).
 - **A8** The first pair-bridge ballot, the Defender and Blood Price: Session 0, ten slot pitches, the ballot, T's verdicts in its ledger, and the trial set plotted (attended).
 - **A9** The fifth family's Session 0 is in a new ledger `plan/ballots/rehearsal-<family>.md` (attended). Held until Chapter 1 is complete; T then pitches a fresh fantasy.
-- **A10** The five Blood Price cards print and do the lines T voted, FREE and PAID, at every upgrade level, and Raised Stakes is unchanged.
-- **A11** Uneven Trade, Pinpricks, Feeding Mark and Grim Resolve wear a split tile and Reclaim a hexagon with its PAID amount boxed, read from the lines.
-- **A12** Mend the Shell and Hedge Strike print and do the FREE lines T voted at every upgrade level, their PAID lines are unchanged, and both wear a split tile.
+- **A13** The six Merciful cards print and do the lines T voted at every upgrade level, every other line of theirs is unchanged, and each wears the mark in the table.
 
 ## Open questions
 
@@ -116,29 +136,19 @@ Both PAID lines, names, costs, colours and pictures stay. Tried in a scratch cop
 
 ## Chunks
 
-Measure: 7 open · 5 closed · next A13
+Measure: 4 open · 9 closed · next A14
 
-- [ ] **323.6** The Merciful's health pass and its two empty slots (attended) · M · closes A6 · needs — · alias: LS1f
-  - As 323.4, on the Merciful. T also rules whether E-05 and M-03 get cards (their own three candidates each on the same ballot) or the family stays at 29.
-  - Measure: as 323.4, plus T's word on E-05 and M-03 in the ledger.
 - [ ] **323.7** The Elementalist's health pass (attended) · M · closes A7 · needs — · alias: LS1g
   - As 323.4, on the Elementalist. If 191.11's A/B ballot is open, this one waits for its verdict so T never votes the same slots twice at once.
   - Measure: as 323.4.
 - [ ] **323.8** The first pair bridge: the Defender and Blood Price (attended) · M · closes A8 · needs — · alias: LS1h
   - `/lane-creator` step 11: Session 0 for the pair (which keywords meet), ten slot pitches, thirty candidates, the vote, the verdicts, sims, revisions, and T's `/plot` of the trial set listed in both lanes.
   - Measure: the bridge ledger holds every step's section; the trial set is a roadmap row.
-- [ ] **323.9** The fifth family's Session 0 (attended, held until Chapter 1 is complete) · S · closes A9 · needs 323.6, 323.7 · alias: LS1i
+- [ ] **323.9** The fifth family's Session 0 (attended, held until Chapter 1 is complete) · S · closes A9 · needs 323.7 · alias: LS1i
   - `/lane-creator` step 1, opened on T's fresh fantasy, pitched once Chapter 1 is complete (T, 2026-12-21: "I want to do something fresh once we get Chapter 1 completed").
   - Measure: the new ledger's Session 0 section is written with T's rulings.
 
 **Gate note:** tests run capped (vitest `--maxWorkers=2`, jest `--maxWorkers=1`), never a bare `npm run verify`. 323.1 to 323.3 touch `src/Combat/**` or `src/Cards/**`, so each also runs the mobile gate (AGENTS.md, cross-package checklist).
-- [ ] **323.10** Blood Price's voted lines · M · closes A10, A11 · needs — · alias: LS1j
-  - Owns `Cards/library/blood-price.cards.ts` and its tests; in mobile, tests only: `free-face.engine.test.ts` (counts, names, Feeding Mark's mark), `paid-line.fit.engine.test.ts` (Uneven Trade now fits, so it leaves the parked list) and the `card-text-parsers` snapshot.
-  - Uneven Trade's `spellLaw` baseline moves from `foeLoses` to `deal`, still 12.
-  - Tests play each new line and pin what it does: Uneven Trade above Body 5 and into a WARD, Reclaim's FREE heal against a nearly dead foe, Feeding Mark's DEAL under its own VULNERABLE.
-  - Docs: `docs/card-voice.md` (Reclaim's wording; its `lose` example no longer prints), the FREE-line report re-run (`npm run free-lines -w axiomancer-mechanics`).
-  - No foe, relic or engine number changes. The PR body gives the Creditor's before and after.
-- [ ] **323.11** The Defender's voted lines · S · closes A12 · needs — · alias: LS1k
-  - Owns `Cards/library/defender.cards.ts` and its test, the count in `card-upgrade-law.engine.test.ts`, and in mobile, tests only: `free-face.engine.test.ts` and the `card-text-parsers` snapshot.
-  - Shares those mobile tests and the FREE-line report with 323.10, so the two may ship in one PR.
-  - No foe, relic or engine number changes.
+- [ ] **323.12** The Merciful's voted lines · S · closes A13 · needs — · alias: LS1l
+  - Owns `Cards/library/merciful.cards.ts`, the HEAL-is-RADIANCE verb in `src/Combat`, their tests, the counts in `card-upgrade-law.engine.test.ts`, and in mobile `free-face.engine.ts` with its test and the `card-text-parsers` snapshot.
+  - No foe, relic or other engine number changes.

@@ -321,13 +321,27 @@ describe('the cards that read the fight', () => {
         expect(thorns(play(fight([idOf('P-06')]), 't0', true))).toBe(0);
     });
 
-    it('M-02 heals the GUARD you hold, and PAID adds your THORNS', () => {
-        const free = primed([idOf('M-02')], { guard: 7, thorns: 3, hp: 40 });
-        expect(play(free, 't0', false).player.health - 40).toBe(7);
+    it('M-02 FREE grows THORNS and heals with no GUARD up, and PAID heals your GUARD and THORNS', () => {
+        const free = play(primed([idOf('M-02')], { hp: 40 }), 't0', false);
+        expect([free.program!.spikes?.thorns, free.player.health - 40]).toEqual([2, 2]);
         const paid = primed([idOf('M-02')], { guard: 7, thorns: 3, hp: 40 });
         expect(play(paid, 't0', true).player.health - 40).toBe(10);
-        const none = primed([idOf('M-02')], { hp: 40 });
-        expect(play(none, 't0', false).player.health).toBe(40);
+    });
+
+    it('E-04 FREE raises GUARD and THORNS and does not hit; PAID still does', () => {
+        const start = primed([idOf('E-04')], { guard: 0, thorns: 0, hp: 40 });
+        const free = play(start, 't0', false);
+        expect([free.guard, free.program!.spikes?.thorns, free.enemy.health]).toEqual([2, 2, start.enemy.health]);
+        const paid = play(start, 't0', true);
+        expect([paid.guard, paid.program!.spikes?.thorns, start.enemy.health - paid.enemy.health]).toEqual([4, 2, 3]);
+    });
+
+    it.each([
+        ['M-02', ['THORNS {thorns:2}, HEAL {heal:2}', 'THORNS {thorns:3}, HEAL {heal:4}', 'THORNS {thorns:4}, HEAL {heal:6}']],
+        ['E-04', ['GUARD {guard:2}, THORNS {thorns:2}', 'GUARD {guard:4}, THORNS {thorns:3}']],
+    ])('%s prints its FREE line at every upgrade', (slot, lines) => {
+        expect(lines.map((_, n) => getCardById(`${idOf(slot)}${'+'.repeat(n)}`)?.program?.free?.text)).toEqual(lines);
+        expect(getCardById(`${idOf(slot)}${'+'.repeat(lines.length)}`)).toBeUndefined();
     });
 
     it('P-08 and P-09 arm their riders, and P-09 FREE puts REFLECT up at once', () => {

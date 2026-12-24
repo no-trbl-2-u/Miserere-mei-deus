@@ -666,7 +666,8 @@ I), `UI:` (the browser walk).
   v2's contributor path on `loop/next-<id>` (`scripts/loop-land.mjs`),
   plan changes ride in the PR as `plan/pending/` files, and the merge job
   settles them on main (`scripts/pr-settle.mjs`; `skills/next/land.md`'s
-  local block). The loop stays off until NX1i turns `march` and `night` on.
+  local block). The loop is on: `march` and `night` are enabled on GitHub
+  (T closed NX1i on 2026-12-23).
 
 **UI:** `none`
 
