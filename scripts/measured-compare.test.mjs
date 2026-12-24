@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
 import {
-  auditRowPrefix, auditRowTitle, compare, familyCellText, fileDrifts, historyLine, openDriftIssue, renderAuditRow, renderDigestSection,
+  auditRowPrefix, auditRowTitle, compare, expectedEntryProblem, familyCellText, fileDrifts, historyLine, openDriftIssue, renderAuditRow, renderDigestSection, splitExpected,
   renderLatest, rewardLaneRows, selfBurnRows,
 } from './measured-compare.mjs'
 import { lintFile } from './check-plan-queues.mjs'
@@ -333,4 +333,27 @@ test('openDriftIssue: finds the drift\'s open issue whatever its numbers and dat
   assert.equal(openDriftIssue([{ number: 7, title }], drift), 7)
   assert.equal(openDriftIssue([{ number: 8, title: title.replace(' winRate ', ' meanRounds ') }], drift), null)
   assert.equal(openDriftIssue([], drift), null)
+})
+
+test('splitExpected: a drift a brief named is kept out of the AUDIT rows, the rest are filed', () => {
+  const before = line([cell(), cell({ fight: 'bw-k2/saint-beneath' })], { date: '2026-10-06', commit: 'aaaaaaa' })
+  const drifts = compare({ current: line([cell({ winRate: 0.9 }), cell({ fight: 'bw-k2/saint-beneath', winRate: 0.9 })]), previous: before })
+  assert.equal(drifts.length, 2)
+  const { filed, expected } = splitExpected(drifts, [{ fight: 'bw-17/death-beholder', metric: 'winRate', brief: 'LV1', reason: 'easing' }])
+  assert.deepEqual(expected.map((d) => d.fight), ['bw-17/death-beholder'])
+  assert.deepEqual(filed.map((d) => d.fight), ['bw-k2/saint-beneath'])
+  assert.equal(fileDrifts('## Pending\n', filed, '2026-12-24').added.length, 1)
+})
+
+test('splitExpected: no entries files everything', () => {
+  const drifts = compare({ current: line([cell({ winRate: 0.9 })]), previous })
+  assert.deepEqual(splitExpected(drifts, []).filed, drifts)
+})
+
+test('expected-drift.json: every committed entry names a brief, a reason and something to match', () => {
+  const entries = JSON.parse(readFileSync(new URL('../docs/reports/measured/expected-drift.json', import.meta.url), 'utf8'))
+  assert.ok(Array.isArray(entries))
+  for (const e of entries) assert.equal(expectedEntryProblem(e), null, JSON.stringify(e))
+  assert.equal(expectedEntryProblem({ brief: 'LV1', reason: 'x' }), 'names no fight, deck, metric or spread')
+  assert.equal(expectedEntryProblem({ fight: 'a', reason: 'x' }), 'no brief')
 })

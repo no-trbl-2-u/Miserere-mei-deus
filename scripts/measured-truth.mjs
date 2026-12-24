@@ -6,7 +6,8 @@
 // `docs/reports/measured/history.jsonl`, rewrites
 // `docs/reports/measured/latest.md`, and files a `[content]` row in
 // plan/AUDIT.md (plus its issue) for every drift past
-// `docs/reports/measured/thresholds.json` against the previous line. A
+// `docs/reports/measured/thresholds.json` against the previous line, except
+// the drifts a brief named in `expected-drift.json`. A
 // measurement, not a gate (D57): it exits 0 whenever it measured, whatever
 // the numbers say, and non-zero only when the measurer crashed.
 //
@@ -29,13 +30,14 @@ import { availableParallelism, tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { compare, fileDrifts, historyLine, openDriftIssue, renderLatest } from './measured-compare.mjs'
+import { compare, expectedEntryProblem, fileDrifts, splitExpected, historyLine, openDriftIssue, renderLatest } from './measured-compare.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const REPORT_DIR = join(ROOT, 'docs/reports/measured')
 const HISTORY = join(REPORT_DIR, 'history.jsonl')
 const LATEST = join(REPORT_DIR, 'latest.md')
 const THRESHOLDS = join(REPORT_DIR, 'thresholds.json')
+const EXPECTED = join(REPORT_DIR, 'expected-drift.json')
 const AUDIT = join(ROOT, 'plan/AUDIT.md')
 
 const argv = process.argv.slice(2)
@@ -163,7 +165,13 @@ async function main() {
   const current = historyLine(report, { date, commit })
   const previous = lastHistoryLine()
   const thresholds = JSON.parse(readOr(THRESHOLDS, '{}'))
-  const drifts = compare({ current, previous, thresholds })
+  const expectedEntries = JSON.parse(readOr(EXPECTED, '[]'))
+  for (const entry of expectedEntries) {
+    const problem = expectedEntryProblem(entry)
+    if (problem) throw new Error(`expected-drift.json: ${problem}: ${JSON.stringify(entry)}`)
+  }
+  const { filed: drifts, expected: expectedDrifts } = splitExpected(compare({ current, previous, thresholds }), expectedEntries)
+  if (expectedDrifts.length) log(`${expectedDrifts.length} drift(s) a brief named in expected-drift.json; no AUDIT row filed`)
   let { text: audit, added, evidenced } = fileDrifts(readOr(AUDIT, ''), drifts, date)
   const latest = renderLatest(current)
 

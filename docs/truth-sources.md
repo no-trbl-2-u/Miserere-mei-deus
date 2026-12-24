@@ -242,8 +242,9 @@ Rules for citing a measurement:
 2. **A measurement, not a gate (D57).** Nothing fails on a number. A
    run-to-run move past `docs/reports/measured/thresholds.json` lands in
    the `/digest` DevLog entry and as a `[content]` row in
-   `plan/AUDIT.md`. Whether it ever becomes a gated reference is R12's
-   call, made with T.
+   `plan/AUDIT.md`, except a drift a brief predicted: that phase lists it in
+   `docs/reports/measured/expected-drift.json` and the run files no row.
+   Whether it ever becomes a gated reference is R12's call, made with T.
 3. **Measuring is not tuning (D88, D99).** A measurement is briefing:
    card and deck changes ship only from a brief T approved, and
    enemies or engine constants move only inside a phase T briefed. A

@@ -76,6 +76,35 @@ export function compare({ current, previous, thresholds = DEFAULT_THRESHOLDS }) 
 }
 
 /**
+ * Splits drifts into the ones to file and the ones a brief named in advance. An entry of
+ * `docs/reports/measured/expected-drift.json` (`{ fight?, deck?, metric?, spread?, brief, reason }`) matches a
+ * drift on every field it names, so a phase whose brief predicts a drift lists it there and the run keeps the
+ * report and history line but files no AUDIT row.
+ *
+ * @param {object[]} drifts from `compare`.
+ * @param {object[]} expected the entries of `expected-drift.json`.
+ * @returns {{ filed: object[], expected: object[] }}
+ */
+export function splitExpected(drifts, expected = []) {
+  const named = (d) => expected.some((e) => ['fight', 'deck', 'metric', 'spread'].every((k) => e[k] === undefined || e[k] === d[k]))
+  return { filed: drifts.filter((d) => !named(d)), expected: drifts.filter(named) }
+}
+
+/**
+ * Why an `expected-drift.json` entry is unusable, or null: it must name a brief and a reason, and at least one
+ * of fight, deck, metric or spread, so it can never silence every drift.
+ *
+ * @param {object} entry one entry.
+ */
+export function expectedEntryProblem(entry) {
+  if (!entry || typeof entry !== 'object') return 'not an object'
+  if (typeof entry.brief !== 'string' || !entry.brief.trim()) return 'no brief'
+  if (typeof entry.reason !== 'string' || !entry.reason.trim()) return 'no reason'
+  if (!['fight', 'deck', 'metric', 'spread'].some((k) => typeof entry[k] === 'string')) return 'names no fight, deck, metric or spread'
+  return null
+}
+
+/**
  * The dedupe prefix of a drift's AUDIT row: one open row per (fight, deck, metric).
  *
  * @param {{ fight: string, deck: string, metric: string }} drift from `compare`.
