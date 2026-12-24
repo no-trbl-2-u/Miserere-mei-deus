@@ -51,17 +51,17 @@
 - ease: 7
 - next: `axiomancer-mobile/state/presenters/__tests__/lane-set.engine.test.tsx:155` gives `laneLine` straight to `CombatRewardsOverlay`, and the store test checks `combatReward.laneLine` on its own. Nothing tests the step between them: `CombatEncounterPanel` reads `combatReward.laneLine` and passes it to `VictoryScreen`, which forwards it to the overlay. Add a render test that runs that whole path.
 
-### [ ] [MED] The Act 1 door tests and the door report still use the Death Beholder at cw-17 (review of #2125, 321.4)
+### [x] [MED] The Act 1 door tests and the door report still use the Death Beholder at cw-17 (review of #2125, 321.4)
 - category: review-finding
 - impact: 5
 - ease: 8
-- next: `doorBossSlug` in `axiomancer-mechanics/src/Game/act1-progression.test.ts:11` and `doorBoss()` in `src/CLI/act1-progression.cli.ts:28` return `death-beholder` for every door not on `bw-`. The Collier now holds cw-17, and the Beaconward and the Creditor take bc-15 and ld-16. Map each door to the foe the fight ledger pins there.
+- next: `doorBossSlug` in `axiomancer-mechanics/src/Game/act1-progression.test.ts:11` and `doorBoss()` in `src/CLI/act1-progression.cli.ts:28` return `death-beholder` for every door not on `bw-`. The Collier now holds cw-17, and the Beaconward and the Creditor take bc-15 and ld-16. Map each door to the foe the fight ledger pins there. Closed 2026-12-24: not reproduced, `doorBoss()` already reads the ledger and the test names no Death Beholder.
 
-### [ ] [MED] The Pledge's PAID face reads "utility" at non-neutral stats (review of #2115, 321.1)
+### [x] [MED] The Pledge's PAID face reads "utility" at non-neutral stats (review of #2115, 321.1)
 - category: review-finding
 - impact: 6
 - ease: 7
-- next: the Pledge's PAID line lives only in `paidSummary`, and `scaleCardForStats` (`Combat/stat-scaling.ts`) deletes it at non-neutral stats, so `paidText` falls back to 'utility' (`combat.cards.ts:264`). Keep the summary through scaling, or give the Pledge a paid effect. Add a test that prints the Pledge at non-neutral stats. File: `axiomancer-mechanics/src/Cards/library/enemy-curses.cards.ts:41`.
+- next: the Pledge's PAID line lives only in `paidSummary`, and `scaleCardForStats` (`Combat/stat-scaling.ts`) deletes it at non-neutral stats, so `paidText` falls back to 'utility' (`combat.cards.ts:264`). Keep the summary through scaling, or give the Pledge a paid effect. Add a test that prints the Pledge at non-neutral stats. File: `axiomancer-mechanics/src/Cards/library/enemy-curses.cards.ts:41`. Closed 2026-12-24: `scaleCardForStats` keeps `paidSummary` when the card has no mechanics or effects to scale; pinned in `stat-scaling.engine.test.ts`.
 
 ### [x] [MED] No test plays the Pledge under TANGLE or the curfew; the FREE test does not pin GUARD 6 / DEAL 6 (review of #2115, 321.1)
 - category: review-finding
