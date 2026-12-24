@@ -40,10 +40,6 @@
 ## Acceptance
 
 - **A1** With no material held the Satchel shows no Stuff tab; with one held it shows it; emptying it while selected moves selection to the first tab.
-- **A2** With no effects the Self tab shows no Afflictions and Blessings section; with an effect it shows the section as today.
-- **A3** A new run's first arrival on the Breakwater shows the map's description once; a reload of the same run does not show it again unprompted.
-- **A4** Tapping the map's name shows the description, and a second tap or a move hides it.
-- **A5** Tapping a locked square shows "No one answers yet", disables CONFIRM, and tapping a real character restores her and enables CONFIRM.
 
 ## Open questions
 
@@ -51,14 +47,7 @@ None. T answered all four on 2026-12-24.
 
 ## Chunks
 
-Measure: 5 open · 0 closed · next A6
+Measure: 1 open · 4 closed · next A6
 
 - [ ] **330.1** The Stuff tab hides while empty · S · closes A1 · needs — · alias: ES1a
   - Owns: mobile `state/presenters/inventory.engine.ts`, `state/e2e/inventory.engine.test.ts`, `state/e2e/inventory.screen.test.tsx`, `app/(tabs)/inventory/index.tsx` if selection needs it.
-- [ ] **330.2** Afflictions and Blessings hides while empty · S · closes A2 · needs — · alias: ES1b
-  - Owns: mobile `state/presenters/character.engine.ts`, `app/(tabs)/character/index.tsx`, `state/e2e/character.engine.test.ts`.
-- [ ] **330.3** The map shows its description on arrival and on a tap of its name · S · closes A3, A4 · needs — · alias: ES1c
-  - Owns: mobile `state/presenters/exploration.engine.ts`, the map screen's header component under `app/(tabs)/exploration/`, `state/e2e/exploration.engine.test.ts`.
-  - Read footgun `owed-arrival-eats-deferred-resolve` before touching the screen's mount effect.
-- [ ] **330.4** A locked square answers a tap · S · closes A5 · needs — · alias: ES1d
-  - Owns: mobile `state/presenters/character-select.engine.ts`, `app/character-select/index.tsx`, `state/presenters/__tests__/character-select.test.ts`.

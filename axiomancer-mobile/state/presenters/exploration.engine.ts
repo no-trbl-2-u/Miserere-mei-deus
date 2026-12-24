@@ -9,7 +9,8 @@
  * (Q5=B) — the screen renders locked nodes desaturated to convey state.
  */
 
-import type { GameStore, MapEventKind } from '@mechanics';
+import type { GameState, GameStore, MapEventKind } from '@mechanics';
+import type { AppStore } from '../store';
 import { getMapDefinition, isRoadHeld, getNodePrimaryEventKind, getNodeEventPool, getNodeScene, legalMovesFrom, forwardEdges, actsOnRevisit, ANVIL_VERB_PRICING, isEliteNode } from '@mechanics';
 
 import { readCurrentNodeId } from '../actions';
@@ -869,4 +870,36 @@ function computeExplorationViewModel(state: GameStore): ExplorationViewModel {
             right: `${nodes.length} nodes · ${nodes.filter((n) => n.kind === 'locked').length} sealed`,
         },
     });
+}
+
+/**
+ * The map's own description: shown unprompted on the first arrival at a map in
+ * a run, then only when the player taps the map's name. "Seen" is a per-run
+ * `GameState.flags` entry, one for each map.
+ */
+export const mapDescribedFlag = (mapName: string): string => `ui:map-described:${mapName}`;
+
+/** The current map's description as written, or null when it has none. */
+export function selectMapDescription(state: GameStore): string | null {
+    const map = state.world?.currentMap;
+    if (!map) return null;
+    try {
+        return getMapDefinition(map.continent, map.name).description || null;
+    } catch {
+        return null;
+    }
+}
+
+/** True while the current map's description has not been shown in this run. */
+export function selectMapDescriptionDue(state: GameStore): boolean {
+    if (selectMapDescription(state) === null) return false;
+    return !(state.flags ?? []).includes(mapDescribedFlag(state.world.currentMap.name));
+}
+
+/** Records the current map's description as shown, and saves so a reload keeps it. */
+export function markMapDescribed(store: AppStore): void {
+    if (!selectMapDescriptionDue(store.getState())) return;
+    const flag = mapDescribedFlag(store.getState().world.currentMap.name);
+    store.setState((s) => ({ flags: [...((s as unknown as GameState).flags ?? []), flag] }) as never);
+    try { store.getState().save(); } catch { /* persistence must not block the map */ }
 }

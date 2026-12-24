@@ -61,7 +61,6 @@
 
 ## Acceptance
 
-- **A1** `playEffect` plays a sound once at `sfxVolume` without stopping the music; at volume 0 it plays nothing; an unknown or assetless id is silent.
 - **A2** Seven files are in `assets/audio/`, each with a provenance line naming a CC0 source and marked an Act 1 placeholder, and the licence text is in the tree.
 - **A3** In a played fight each of the seven effects is asked for at its moment in the table, and a multi-hit step asks for `hit` once.
 - **A4** A solved and a failed hazard ask for `win` and `fall`.
@@ -77,12 +76,9 @@ None. T answered every call on 2026-12-24.
 
 ## Chunks
 
-Measure: 4 open · 0 closed · next A5
+Measure: 3 open · 1 closed · next A5
 
-- [ ] **333.1** A one-shot player and an effect table, at the level the slider sets · M · closes A1 · needs — · alias: SN1a
-  - Owns: mobile `lib/platform/audio.ts`, new `state/presenters/sound.engine.ts` and its test, `jest.setup.ts`. Not `SettingsBody.tsx` (spec 331's).
-  - Look up `expo-audio`'s current API (Context7) before writing the player.
-- [ ] **333.2** Seven public-domain placeholder sounds, each with its record · S · closes A2 · needs 333.1 · alias: SN1b
+- [ ] **333.2** Seven public-domain placeholder sounds, each with its record · S · closes A2 · needs — · alias: SN1b
   - Owns: `axiomancer-mobile/assets/audio/` (seven files, `provenance.json`), `docs/licences/`, `sound.engine.ts` (the asset column).
   - If 331.2 has landed, regenerate its credits data in this PR so the seven files are credited.
 - [ ] **333.3** Fights and hazards play them · M · closes A3, A4 · needs 333.2, 334.1 · alias: SN1c
