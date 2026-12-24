@@ -14,6 +14,8 @@
   rows, then its `play_runs` row last, so a run is never part-deleted.
 - Run-less and orphan rows (no `play_runs` row for their `run_id`) go by
   `received_at`, table by table, after the whole runs.
+- `feedback` rows belong to no run: `sim` and `harness` ones go by
+  `created_at`, last, under the same row and batch caps.
 - The cutoff is an ISO string in `toISOString()` shape, never SQL `datetime()`,
   so the comparison is text against text.
 - Work is capped: runs per batch, rows per batch (a run's children plus itself),

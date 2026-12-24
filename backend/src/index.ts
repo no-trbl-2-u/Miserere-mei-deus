@@ -4,6 +4,8 @@ import { BALLOT_LIMITS, BALLOT_VERDICTS_PATH, isBallotVerdictStatus, validateBal
 import type { BallotVerdictList } from './ballot';
 import { insertBallotVerdict, listBallotVerdicts } from './ballot-verdicts';
 import {
+    FEEDBACK_LIMITS,
+    FEEDBACK_PATH,
     PLAY_LOG_DECK_EVENTS_PATH,
     PLAY_LOG_FIGHTS_PATH,
     PLAY_LOG_LIMITS,
@@ -12,6 +14,7 @@ import {
     PUZZLE_ATTEMPTS_PATH,
     RUN_EVENTS_PATH,
     validateDeckEventPost,
+    validateFeedbackPost,
     validateFightPost,
     validatePlayRunEndPost,
     validatePlayRunPost,
@@ -20,6 +23,7 @@ import {
 } from './contract';
 import type {
     DeckEventList,
+    FeedbackList,
     FightList,
     PlayLogCreated,
     PlayLogSourceFilter,
@@ -32,6 +36,7 @@ import type {
 import { allowedOrigin, preflight, withCors } from './cors';
 import { insertDeckEvent, listDeckEvents } from './deck-events';
 import type { Env } from './env';
+import { insertFeedback, listFeedback } from './feedback';
 import { insertFight, listFights } from './fights';
 import { error, json, readJsonBody } from './http';
 import { closePlayRun, listPlayRuns, openPlayRun } from './play-runs';
@@ -150,6 +155,22 @@ export const ROUTES: Record<string, Route> = {
             const filter = listSource(url);
             if ('response' in filter) return filter.response;
             const list: RunEventList = { runEvents: await listRunEvents(env.DB, url.searchParams.get('run') || undefined, filter.source) };
+            return json(list);
+        },
+    },
+    [FEEDBACK_PATH]: {
+        maxBytes: FEEDBACK_LIMITS.requestBytes,
+        invalid: 'invalid feedback',
+        tester: true,
+        async post(body, env) {
+            const checked = validateFeedbackPost(body);
+            if (!checked.ok) return error(400, this.invalid, checked.reasons);
+            return created(await insertFeedback(env.DB, checked.feedback, new Date().toISOString()));
+        },
+        async get(url, env) {
+            const filter = listSource(url);
+            if ('response' in filter) return filter.response;
+            const list: FeedbackList = { feedback: await listFeedback(env.DB, filter.source) };
             return json(list);
         },
     },

@@ -34,7 +34,8 @@ import {
 import { canAskMercy } from '../../Combat/combat.mercy-check';
 import { isCurseCard } from '../../Combat/combat.card-program';
 import { scaleMoveNumber } from '../../Combat/combat.threat';
-import { carriesDebt, debtOf, pledgesInHand } from '../../Combat/combat.enemy-riders';
+import { CURFEW_REFUSAL, carriesDebt, debtOf, pledgesInHand } from '../../Combat/combat.enemy-riders';
+import { TANGLE_FREE_REFUSAL } from '../../Combat/combat.enemy-words';
 import type { CombatEncounterState, CombatManaDie } from '../../Combat/combat.encounter.types';
 import { getMapDefinition, createMapState } from '../../World/map.registry';
 import { legalMovesFrom } from '../../World/world.reducer';
@@ -165,6 +166,36 @@ describe('A1 — the Pledge', () => {
         expect(res.state.enemy.health).toBeLessThan(s.enemy.health);
         expect(pledgesInHand(res.state)).toBe(0);
         expect(res.state.discard).toContain(PLEDGE_ID);
+    });
+
+    it('FREE lends exactly the printed GUARD 6 and DEAL 6', () => {
+        const s = { ...at('Audit'), hand: [pledge('p1')] };
+        const res = playCombatCard(s, { uid: 'p1' }, false, undefined, rng);
+        expect(res.state.guard).toBe(6);
+        expect(s.enemy.health - res.state.enemy.health).toBe(6);
+    });
+
+    it('under TANGLE the FREE line is refused, the Pledge stays and DEBT does not move; PAID still works', () => {
+        const base = at('Audit');
+        const s = { ...base, hand: [pledge('p1')], dice: [die('d1', 'mind')], enemyWords: { ...base.enemyWords!, tangle: 1 } };
+        const refused = playCombatCard(s, { uid: 'p1' }, false, undefined, rng);
+        expect(refused.events.some(e => e.kind === 'effect-fizzled' && e.message === TANGLE_FREE_REFUSAL)).toBe(true);
+        expect(pledgesInHand(refused.state)).toBe(1);
+        expect(debtOf(refused.state)).toBe(0);
+        const paid = playCombatCard(withDebt(s, 2), { uid: 'p1' }, true, 'd1', rng);
+        expect(debtOf(paid.state)).toBe(1);
+        expect(pledgesInHand(paid.state)).toBe(0);
+    });
+
+    it('under the curfew both lines are refused once its limit is played, and DEBT does not move', () => {
+        const base = withDebt({ ...at('Audit'), hand: [pledge('p1')], dice: [die('d1', 'mind')] }, 2);
+        const s = { ...base, enemyRiders: { ...base.enemyRiders, curfew: 1, played: 1 } };
+        for (const [useBottom, dieId] of [[false, undefined], [true, 'd1']] as const) {
+            const res = playCombatCard(s, { uid: 'p1' }, useBottom, dieId, rng);
+            expect(res.events.some(e => e.kind === 'effect-fizzled' && e.message === CURFEW_REFUSAL), String(useBottom)).toBe(true);
+            expect(pledgesInHand(res.state), String(useBottom)).toBe(1);
+            expect(debtOf(res.state), String(useBottom)).toBe(2);
+        }
     });
 
     it('PAID with any die: DEBT -1, the die spent, no damage dealt', () => {
