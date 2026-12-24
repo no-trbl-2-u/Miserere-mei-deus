@@ -169,6 +169,8 @@ describe('OutcomeOverlay', () => {
         );
         expect(getByText('Victory')).toBeTruthy();
         expect(getByText('Continue')).toBeTruthy();
+        // The Narrator's line prints bare, with no quote marks around it.
+        expect(getByText(mockOutcome.line)).toBeTruthy();
     });
 
     it('renders failure outcome', () => {
