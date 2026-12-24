@@ -67,6 +67,15 @@
 
 ## Pending
 
+### [LOW] combat / web — the APPLY button's text is cut off
+- pass: playtest screenshots, 2026-12-23 (session 004320ff)
+- viewport: mobile, web export
+- category: visual
+- observation: with a die on the card the button's label ends in "…", so it reads "APPLY · BODY …" and the word DIE is lost.
+- evidence: `applyLabel` in `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx`. Not checked on a phone.
+- suggested fix: a shorter label or a smaller step, so the whole text fits.
+- source: session 004320ff
+
 ### [MED] docs / loop — four files still say the loop is off until NX1i, which T closed
 - pass: `/oversight`, 2026-12-23
 - viewport: n/a
