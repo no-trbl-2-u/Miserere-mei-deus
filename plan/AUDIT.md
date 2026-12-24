@@ -101,6 +101,20 @@
 
 ## Pending
 
+### [ ] [tests] `stat-scaling.engine.test.ts:247`: New Pledge case is `could-not-fail`: it passes at the merge base, and the case at line 233 already… (PR #2320 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2320 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2320#issuecomment-8044488630). `axiomancer-mechanics/src/Combat/e2e/stat-scaling.engine.test.ts:247`: [tests][control] New Pledge case is `could-not-fail`: it passes at the merge base, and the case at line 233 already pins the same `paidSummary`; only the `paidFaceLine` assertion is new.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `stat-scaling.ts:183`: The diff changes only a comment, but the PR body and AUDIT note say `scaleCardForStats` "now keeps"… (PR #2320 review, 2026-12-24)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2320 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2320#issuecomment-8044488630). `axiomancer-mechanics/src/Combat/stat-scaling.ts:183`: [control] The diff changes only a comment, but the PR body and AUDIT note say `scaleCardForStats` "now keeps" the sentence; the guard was already on main.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [content] measured drift: bw-k2/saint-beneath grey winRate 100% -> 7% (even, 2026-12-24)
 - issue: #2289
 - category: content
