@@ -1,7 +1,7 @@
 /**
  * Hermetic E2E — the Saint Beneath plays moves of its own: four HP phases at
  * the boss lines, Communion's Curse count, and the DANGERs that count your
- * hand after their own two BARNACLE land.
+ * hand after their own BARNACLE land.
  *
  * Numbers are the spec's at the boss's authored level 2, then pinned at the
  * level 1 (a scaling check; the chapter door now fights it at level 8, at its
@@ -90,11 +90,11 @@ describe('the Saint Beneath has no deck, no stages and no copied page (A4)', () 
         const saint = SaintBeneath.phases!;
         const opening = Object.fromEntries(saint[0]!.moves.map(m => [m.name, m.text]));
         expect(opening).toEqual({
-            Communion: '2 damage per Curse in your hand, deck and discard. With none, a BARNACLE Curse goes into your hand instead.',
+            Communion: '5 damage per Curse in your hand, deck and discard. With none, 3 BARNACLE Curses go into your hand instead.',
             'The Faithful Gather': 'MEND 10 and it SCOURs one status off itself.',
             'Hear Me': 'SEIZED: your heart and mind dice sit out your next roll.',
         });
-        expect(saint[1]!.danger!.text).toBe('2 BARNACLE, then TANGLE 1 per card in your hand.');
+        expect(saint[1]!.danger!.text).toBe('3 BARNACLE, then TANGLE 1 per card in your hand.');
         expect(saint[2]!.danger!.text).toBe('2 BARNACLE, then 3 damage per card in your hand.');
         expect(saint[3]!.danger!.text).toBe('16 damage. If you are under half VITAE: 24 damage, and it MENDs 12.');
     });
@@ -168,24 +168,31 @@ describe('the phase lines are spoken (A20)', () => {
 });
 
 describe('Communion counts the Curses you carry', () => {
-    it('2 damage per Curse in your hand, draw pile and discard', () => {
+    it('5 damage per Curse in your hand, draw pile and discard', () => {
         const s = at('Communion');
         const carrying = {
             ...s, hand: [{ uid: 'b1', cardId: BARNACLE_ID }], drawPile: [BARNACLE_ID], discard: [BARNACLE_ID, BARNACLE_ID],
         };
-        expect(threatHits(carrying)).toEqual([8]);
+        expect(threatHits(carrying)).toEqual([20]);
         const fired = foeTurn(carrying);
-        expect(fired.lost).toBe(8);
+        expect(fired.lost).toBe(20);
         expect(fired.events.some(e => e.kind === 'enemy-word' && e.word === 'barnacle' && e.op === 'gained')).toBe(false);
     });
 
-    it('with no Curse it deals nothing and a BARNACLE goes into your hand', () => {
+    it('with no Curse it deals nothing and 3 BARNACLE go into your hand', () => {
         const s = at('Communion');
         expect(threatHits(s)).toEqual([]);
         const fired = foeTurn(s);
         expect(fired.lost).toBe(0);
-        expect(barnacles(fired.next)).toBe(1);
-        expect(fired.events).toContainEqual({ kind: 'enemy-word', word: 'barnacle', op: 'gained', amount: 1 });
+        expect(barnacles(fired.next)).toBe(3);
+        expect(fired.events).toContainEqual({ kind: 'enemy-word', word: 'barnacle', op: 'gained', amount: 3 });
+    });
+
+    it('the Curses one Communion leaves are what the next one hits for, and shedding them empties it', () => {
+        const planted = foeTurn(at('Communion')).next;
+        const next = at('Communion');
+        expect(threatHits({ ...next, hand: planted.hand })).toEqual([15]);
+        expect(threatHits({ ...next, hand: planted.hand.filter(h => h.cardId !== BARNACLE_ID) })).toEqual([]);
     });
 });
 
@@ -210,17 +217,17 @@ describe('The Faithful Gather and Hear Me', () => {
     });
 });
 
-describe('Swell and the Tithe count the hand after their own two BARNACLE', () => {
-    it('Swell: an existing hand of 5 means TANGLE 7, no damage, and 2 BARNACLE land', () => {
+describe('Swell and the Tithe count the hand after their own BARNACLE', () => {
+    it('Swell: an existing hand of 5 means TANGLE 8, no damage, and 3 BARNACLE land', () => {
         const fired = foeTurn({ ...at('Swell', 1), hand: hand(5) });
-        expect(fired.next.enemyWords?.tangle).toBe(7);
+        expect(fired.next.enemyWords?.tangle).toBe(8);
         expect(fired.lost).toBe(0);
-        expect(fired.next.hand).toHaveLength(7);
-        expect(barnacles(fired.next)).toBe(2);
+        expect(fired.next.hand).toHaveLength(8);
+        expect(barnacles(fired.next)).toBe(3);
     });
 
-    it('Swell with an empty hand still counts its own two', () => {
-        expect(foeTurn(at('Swell', 1)).next.enemyWords?.tangle).toBe(2);
+    it('Swell with an empty hand still counts its own three', () => {
+        expect(foeTurn(at('Swell', 1)).next.enemyWords?.tangle).toBe(3);
     });
 
     it('the Tithe: an existing hand of 5 means 21 damage, one hit, and 2 BARNACLE land', () => {
@@ -254,7 +261,7 @@ describe('Pull Under, the renamed Drowning Mercy', () => {
     });
 });
 
-describe('scaled to level 1 (a scaling check; the chapter door fights at level 8)', () => {
+describe('scaled with his level (level 1 is a scaling check; the chapter door fights at level 8)', () => {
     it('scales each number as the fight applies it, measured', () => {
         const doorHits = (name: string, phase: number): number[] => {
             const s = { ...at(name, phase, DOOR), hand: hand(5) };
@@ -267,7 +274,15 @@ describe('scaled to level 1 (a scaling check; the chapter door fights at level 8
         expect(fired.lost).toBe(21);
         expect(fired.next.enemy.health).toBe(61);
         const c = { ...at('Communion', 0, DOOR), discard: [BARNACLE_ID, BARNACLE_ID] };
-        expect(threatHits(c)).toEqual([4]);
+        expect(threatHits(c)).toEqual([8]);
+    });
+
+    it('at the sea keep, level 8: Communion hits 8 per Curse, and the counts do not scale', () => {
+        const keep = saintAt(8);
+        const s = { ...at('Communion', 0, keep), discard: [BARNACLE_ID, BARNACLE_ID, BARNACLE_ID] };
+        expect(threatHits(s)).toEqual([24]);
+        expect(barnacles(foeTurn(at('Communion', 0, keep)).next)).toBe(3);
+        expect(barnacles(foeTurn(at('Swell', 1, keep)).next)).toBe(3);
     });
 });
 
