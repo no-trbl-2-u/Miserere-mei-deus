@@ -99,6 +99,13 @@
 
 ## Pending
 
+### [ ] [debt] `ADR-0001-api-routes-auth-cors.md:21`: The route table has no `/v1/feedback` rows, and the Auth section (line 44) still lists "the six"… (PR #2244 review, 2026-12-24)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2244 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2244#issuecomment-8023636196). `backend/docs/adr/ADR-0001-api-routes-auth-cors.md:21`: [a1:seams] The route table has no `/v1/feedback` rows, and the Auth section (line 44) still lists "the six" tester-token POST paths without feedback. The PR adds the route with `tester: true` but leaves this ADR stale (the file is outside the diff, so no inline comment).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [x] [tests] `card-art.test.ts:77`: the facing sweep passes if `artMirrored` always returns the same answer (spec 328 residue, 2026-12-24)
 - category: tests
 - impact: 3
