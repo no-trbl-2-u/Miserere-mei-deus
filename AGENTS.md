@@ -390,10 +390,9 @@ gate** on the PR (`gh pr checks --watch`; `npm run deploy:check` for
 `main`). **Every change lands by PR** (D119): code as a `loop:pr` PR the
 review merges; `plot`, `review:rules-change` and `nexus-sync` PRs wait
 for T. Plan changes ride in the PR as `plan/pending/` files and settle on
-`main` once it merges (phase NX1e; `skills/next/land.md`'s local block). From the cut-over until
-NX1i, `march` and `night` stay disabled and nobody runs `/next`,
-`/heads-down` or `/pilot` unattended, so v2's land step never meets a
-landing it does not know yet. From 2026-12-16 every same-repo PR that
+`main` once it merges (phase NX1e; `skills/next/land.md`'s local block).
+`march` and `night` are enabled on GitHub (T closed NX1i on 2026-12-23).
+From 2026-12-16 every same-repo PR that
 closes no chunk ends its body with a `Retro:` line, an attended session's
 included (`scripts/pr-retro.mjs`; telemetry-only and `nexus-sync` PRs are
 exempt). Every closing verb ends with a **Retro**

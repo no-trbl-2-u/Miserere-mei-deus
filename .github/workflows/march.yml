@@ -19,9 +19,9 @@ name: march
 # the model in `_claude-skill.yml` (`loop_gates: march`). Every step
 # fails open: a gate that cannot decide lets the tick run.
 #
-# PAUSED 2026-10-12 for Phase R11: disabled on GitHub (`gh workflow
-# disable march`), not by editing this file. T turns it back on in
-# NX1i (plan/NEEDS_T.md); editing this file never re-arms it.
+# Paused 2026-10-12 for Phase R11 and turned back on by T on 2026-12-23
+# (NX1i). Enabled or disabled on GitHub (`gh workflow enable|disable
+# march`), never by editing this file.
 
 on:
   schedule:

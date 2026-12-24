@@ -18,9 +18,9 @@ name: night
 # pause run after the model in `_claude-skill.yml` (`loop_gates: night`).
 # Fails open.
 #
-# PAUSED 2026-10-12 for Phase R11: disabled on GitHub (`gh workflow
-# disable night`), not by editing this file. T turns it back on in
-# NX1i (plan/NEEDS_T.md); editing this file never re-arms it.
+# Paused 2026-10-12 for Phase R11 and turned back on by T on 2026-12-23
+# (NX1i). Enabled or disabled on GitHub (`gh workflow enable|disable
+# night`), never by editing this file.
 
 on:
   schedule:
