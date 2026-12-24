@@ -32,6 +32,7 @@ const HEXES: Record<string, string> = {
     'Shared Mending': 'one 3 -> 6',
     'Call Back a Kindness': 'one 1 -> 2',
     'Repaid in Kind': 'one 1× -> 2×',
+    'Kindled Prayer': 'one 1× -> 2×',
     Cornered: 'either 3 6 -> 6 14',
     'Brace in Rime': 'either 4 8 -> 9 18',
     'What Grace Owes': 'either 3 6 -> 6 12',
@@ -41,6 +42,7 @@ const HEXES: Record<string, string> = {
     'Full Tally': 'DEAL ½ -> =',
     'Raise the Drift': 'GUARD 1× -> 2×',
     'Spite Growth': 'THORNS ½ -> =',
+    'Scarred Resolve': 'GUARD ½ -> =',
     'Weight of Grace': 'DEAL 1× -> 2×',
     'Spread the Mantle': 'GUARD 1× -> 2×',
     Transfusion: 'both 3 6 -> 5 12',
@@ -53,10 +55,9 @@ const HEXES: Record<string, string> = {
 };
 
 const WAITING = [
-    'Weave the Three', 'Kind Cut', 'Raised Stakes',
+    'Weave the Three', 'Raised Stakes',
     'Call Lightning Twice', 'Stir the Thundersnow', 'Hurl Your Fire', 'Douse the Flames',
-    'Spit Fire', 'Hastened Reckoning', 'Scarred Resolve', 'Swelling Grace',
-    'Kindled Prayer', 'Deep Well',
+    'Spit Fire',
 ];
 
 describe('freeFace over every lane card', () => {
@@ -64,15 +65,15 @@ describe('freeFace over every lane card', () => {
     const named = (...marks: FreeFace['mark'][]): string[] =>
         faces.filter((f) => marks.includes(f.face.mark)).map((f) => f.name);
 
-    it('splits the 103 into 24 glyph, 43 tile, 23 hex and multiplier, 13 waiting', () => {
+    it('splits the 103 into 26 glyph, 45 tile, 25 hex and multiplier, 7 waiting', () => {
         expect(LANE_CARDS).toHaveLength(103);
-        expect(named('glyph')).toHaveLength(24);
-        expect(named('tile')).toHaveLength(43);
-        expect(named('hex', 'multiplier')).toHaveLength(23);
+        expect(named('glyph')).toHaveLength(26);
+        expect(named('tile')).toHaveLength(45);
+        expect(named('hex', 'multiplier')).toHaveLength(25);
         expect(named('waiting').sort()).toEqual([...WAITING].sort());
     });
 
-    it('names the 23 hex and multiplier cards with their amounts and PAID pills', () => {
+    it('names the 25 hex and multiplier cards with their amounts and PAID pills', () => {
         const rows = faces.flatMap((f) => {
             const row = hexRow(f.face);
             return row ? [[f.name, row]] : [];

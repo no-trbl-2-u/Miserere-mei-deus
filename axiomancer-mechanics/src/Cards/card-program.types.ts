@@ -225,6 +225,8 @@ export interface ProgramCtx {
     nextHealRadiance(): void;
     /** Your HEALs this turn are RADIANCE instead, and each RADIANCE deals double. */
     allHealsRadianceDouble(): void;
+    /** Every HEAL this turn becomes RADIANCE, at its own DEAL. */
+    allHealsRadiance(): void;
     /** +n max VITAE for the rest of this combat (current VITAE is unchanged). */
     maxVitae(n: number): void;
     /** HEAL the VITAE you are missing. Returns the VITAE restored. */

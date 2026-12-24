@@ -145,6 +145,14 @@ describe('the Merciful set', () => {
         expect(paid('mc-p-08b')).toBe('HEAL {heal:6}, MERCY half all you healed this turn');
         expect(paid('mc-e-01b')).toBe('HEAL {heal:5}, DRAW 2');
         expect(paid('mc-e-03b')).toBe('2× each HEAL this turn. EXILE');
+        // T's votes of 2026-12-23.
+        expect(free('mc-p-05a')).toBe('MERCY {mercy:3}');
+        expect(free('mc-p-09c')).toBe('GUARD = half your missing VITAE');
+        expect(free('mc-e-03b')).toBe('HEAL {heal:3}, DRAW 1');
+        expect(free('mc-e-06a')).toBe('Each HEAL this turn is RADIANCE');
+        expect(free('mc-m-05c')).toBe('RADIANCE {radiance:4}');
+        expect(free('mc-m-07c')).toBe('MERCY {mercy:3}, DRAW 1');
+        expect(paid('mc-m-07c')).toBe('MERCY {mercy:3}, DEAL {deal:3}, DRAW 1');
         expect(paid('mc-m-05c')).toBe('+6 max VITAE this combat, HEAL = your missing VITAE. EXILE');
         // T: "bursts", never "triggers"; a number a face prints stays out of the printed word list.
         for (const card of CARDS) {
@@ -285,12 +293,29 @@ describe('the cards play RADIANCE and MERCY', () => {
         expect(card.color).toBe('heart');
     });
 
-    it('M-05 PAID: +6 max VITAE then HEAL to full; FREE +4 and a card', () => {
-        const free = play(fight(['mc-m-05c'], { vitae: 60 }), 't0');
-        expect(free.player.maxHealth).toBe(104);
+    it('M-05 PAID: +6 max VITAE then HEAL to full; FREE RADIANCE 4', () => {
+        const free = play(fight(['mc-m-05c'], { vitae: 60, foeVitae: 300 }), 't0');
+        expect(free.player.maxHealth).toBe(100);
+        expect(free.player.health).toBe(64);
+        expect(free.enemy.health).toBe(296);
         const paid = play(fight(['mc-m-05c'], { vitae: 60 }), 't0', true);
         expect(paid.player.maxHealth).toBe(106);
         expect(paid.player.health).toBe(106);
+    });
+
+    it('the lines T voted on 2026-12-23 at every upgrade: the numbers grow, the reads and DRAW 1 hold', () => {
+        const lines = (id: string) => {
+            const card = getCardById(id)!;
+            return Array.from({ length: upgradeLimit(card) }, (_, k) => getCardById(id + '+'.repeat(k + 1))!.program!)
+                .map(p => [p.free!.text, p.paid!.text]);
+        };
+        const every = (id: string) => expect(lines(id));
+        every('mc-p-05a').toEqual([['MERCY {mercy:4}', "The foe's MERCY bursts. EXILE"]]);
+        every('mc-p-09c').toEqual([['GUARD = half your missing VITAE', 'GUARD = your missing VITAE']]);
+        every('mc-e-03b').toEqual([['HEAL {heal:5}, DRAW 1', '2× each HEAL this turn. EXILE'], ['HEAL {heal:7}, DRAW 1', '2× each HEAL this turn. EXILE']]);
+        every('mc-e-06a').toEqual([['Each HEAL this turn is RADIANCE', 'Each HEAL this turn is RADIANCE with 2× DEAL. EXILE'], ['Each HEAL this turn is RADIANCE', 'Each HEAL this turn is RADIANCE with 2× DEAL. EXILE']]);
+        every('mc-m-05c').toEqual([['RADIANCE {radiance:5}', '+8 max VITAE this combat, HEAL = your missing VITAE. EXILE'], ['RADIANCE {radiance:6}', '+11 max VITAE this combat, HEAL = your missing VITAE. EXILE']]);
+        every('mc-m-07c').toEqual([['MERCY {mercy:4}, DRAW 1', 'MERCY {mercy:4}, DEAL {deal:5}, DRAW 1'], ['MERCY {mercy:5}, DRAW 1', 'MERCY {mercy:5}, DEAL {deal:7}, DRAW 1']]);
     });
 
     it('the Globals fire at the start of the turn: MERCY and a heal, a heal by half, RADIANCE once the foe has MERCY', () => {

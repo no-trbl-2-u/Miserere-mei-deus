@@ -124,7 +124,7 @@ const VERB_KEYWORD: Readonly<Record<string, string>> = Object.freeze({
     draw: 'DRAW', thorns: 'THORNS', doubleThorns: 'THORNS', thornsDoubleWhileGuardHolds: 'THORNS',
     reflect: 'REFLECT', reflectOnAttack: 'REFLECT', holdGuard: 'GUARD holds',
     retrieve: 'RETRIEVE', unexileRandom: 'unEXILE', loseVitae: 'lose VITAE',
-    radiance: 'RADIANCE', nextHealRadiance: 'RADIANCE', allHealsRadianceDouble: 'RADIANCE',
+    radiance: 'RADIANCE', nextHealRadiance: 'RADIANCE', allHealsRadiance: 'RADIANCE', allHealsRadianceDouble: 'RADIANCE',
     mercy: 'MERCY', burstMercy: 'MERCY', tickMercy: 'MERCY', returnMercyCards: 'MERCY card back',
     maxVitae: 'max VITAE', clearDebuffs: 'clear debuffs', weakenNextAttack: 'weaken next attack',
 });
@@ -311,7 +311,7 @@ function snapshot(s: CombatEncounterState): Record<string, number> {
         healsPlus: l.heals?.plus ?? 0,
         healsTimes: (l.heals?.times ?? 1) - 1,
         nextRadiance: l.heals?.nextRadiance ?? 0,
-        allRadiance: l.heals?.allRadianceDouble ? 1 : 0,
+        allRadiance: l.heals?.allRadianceDouble || l.heals?.allRadiance ? 1 : 0,
         curses: s.hand.filter(h => h.cardId === CURSE).length,
         yourDebuffs: s.player.effects.length,
     };

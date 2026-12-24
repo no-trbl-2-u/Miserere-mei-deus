@@ -105,9 +105,9 @@ const ENTRIES: Entry[] = [
         paid: L(`DEAL {deal:${u.m(6)}} or {deal:${u.m(12)}} if the foe has MERCY`, c => {
             c.deal(c.q.foeHasMercy ? u.m(12) : u.m(6));
         }) }) },
-    // The tick and the burst carry no number for a Spell-law step to raise; held for T.
-    { slot: 'P-05', option: 'a', name: 'Hastened Reckoning', type: 'spell', color: PURPLE, rank: 2, program: () => ({
-        free: L("The foe's MERCY bursts 1 turn sooner", c => { c.tickMercy(1); }),
+    // The PAID burst carries no number for a Spell-law step to raise; held for T.
+    { slot: 'P-05', option: 'a', name: 'Hastened Reckoning', type: 'spell', color: PURPLE, rank: 2, program: u => ({
+        free: L(`MERCY {mercy:${u.i(3)}}`, c => { c.mercy(u.i(3)); }),
         paid: L("The foe's MERCY bursts. EXILE", c => { c.burstMercy(MERCY_BURST_MULT); }, EX) }) },
     { slot: 'P-06', option: 'a', name: 'Weight of Grace', type: 'attack', color: RED, rank: 2, program: () => ({
         free: L("DEAL = foe's MERCY", c => { c.deal(c.q.foeMercy, { exact: true }); }),
@@ -131,10 +131,8 @@ const ENTRIES: Entry[] = [
             c.heal(u.m(6)); c.mercy(Math.floor(c.q.healedThisTurn / 2), { exact: true });
         }) }) },
     // T: PAID only is "GUARD X, where X is the VITAE you are missing".
-    { slot: 'P-09', option: 'c', name: 'Scarred Resolve', type: 'skill', color: BLUE, program: u => ({
-        free: L(`GUARD {guard:${u.m(2)}} +1 for each 5 VITAE missing`, c => {
-            c.guard(u.m(2), { plus: Math.floor(c.q.missing / 5) });
-        }),
+    { slot: 'P-09', option: 'c', name: 'Scarred Resolve', type: 'skill', color: BLUE, program: () => ({
+        free: L('GUARD = half your missing VITAE', c => { c.guard(Math.floor(c.q.missing / 2), { exact: true }); }),
         paid: L('GUARD = your missing VITAE', c => { c.guard(c.q.missing, { exact: true }); }) }) },
     { slot: 'P-10', option: 'c', name: 'Absolve at Dawn', type: 'global', color: PURPLE, rank: 5, program: u => turnGlobal(
         `RADIANCE {radiance:${u.i(5)}} if the foe has MERCY`, c => { if (c.q.foeHasMercy) c.radiance(u.i(5)); }) },
@@ -147,14 +145,14 @@ const ENTRIES: Entry[] = [
         free: L(`MERCY {mercy:${u.i(2)}}, DRAW 1`, c => { c.mercy(u.i(2)); c.draw(1); }),
         paid: L(`MERCY {mercy:${u.i(4)}}, DRAW 1`, c => { c.mercy(u.i(4)); c.draw(1); }) }) },
     // Sims: PAID "three times as much" became twice. A multiplier has no number for a step; held for T.
-    { slot: 'E-03', option: 'b', name: 'Swelling Grace', type: 'spell', color: BLUE, rank: 2, program: u => ({
-        free: L(`+${u.m(3)} to each HEAL this turn`, c => { c.healsPlus(u.m(3)); }),
+    { slot: 'E-03', option: 'b', name: 'Swelling Grace', type: 'spell', color: BLUE, rank: 3, program: u => ({
+        free: L(`HEAL {heal:${u.m(3)}}, DRAW 1`, c => { c.heal(u.m(3)); c.draw(1); }),
         paid: L('2× each HEAL this turn. EXILE', c => { c.healsTimes(2); }, EX) }) },
     { slot: 'E-04', option: 'b', name: 'Open the Wound', type: 'skill', color: RED, rank: 3, program: () => ({
         free: L('SACRIFICE 3, DRAW 2', c => { c.sacrifice(3); c.draw(2); }),
         paid: L('SACRIFICE 4, DRAW 3', c => { c.sacrifice(4); c.draw(3); }) }) },
     { slot: 'E-06', option: 'a', name: 'Kindled Prayer', type: 'spell', color: PURPLE, rank: 3, program: () => ({
-        free: L('Your next HEAL this turn is RADIANCE', c => { c.nextHealRadiance(); }),
+        free: L('Each HEAL this turn is RADIANCE', c => { c.allHealsRadiance(); }),
         paid: L('Each HEAL this turn is RADIANCE with 2× DEAL. EXILE', c => {
             c.allHealsRadianceDouble();
         }, EX) }) },
@@ -192,7 +190,7 @@ const ENTRIES: Entry[] = [
         }) }) },
     // Sims: PAID +12 max VITAE became +6.
     { slot: 'M-05', option: 'c', name: 'Deep Well', type: 'spell', color: PURPLE, rank: 3, spellLaw: { maxVitae: 4 }, program: u => ({
-        free: L(`+${u.m(4)} max VITAE this combat, DRAW 1`, c => { c.maxVitae(u.m(4)); c.draw(1); }),
+        free: L(`RADIANCE {radiance:${u.i(4)}}`, c => { c.radiance(u.i(4)); }),
         paid: L(`+${u.m(6)} max VITAE this combat, HEAL = your missing VITAE. EXILE`, c => {
             c.maxVitae(u.m(6)); c.healToFull();
         }, EX) }) },
@@ -201,8 +199,8 @@ const ENTRIES: Entry[] = [
             c.heal(c.q.belowHalf ? u.m(5) : u.m(2));
         }) },
     { slot: 'M-07', option: 'c', name: 'Kind Cut', type: 'attack', color: RED, rank: 3, program: u => ({
-        free: L(`DEAL {deal:${u.m(1)}}, MERCY {mercy:${u.i(1)}}, DRAW 1`, c => { c.deal(u.m(1)); c.mercy(u.i(1)); c.draw(1); }),
-        paid: L(`DEAL {deal:${u.m(2)}}, MERCY {mercy:${u.i(2)}}, DRAW 1`, c => { c.deal(u.m(2)); c.mercy(u.i(2)); c.draw(1); }) }) },
+        free: L(`MERCY {mercy:${u.i(3)}}, DRAW 1`, c => { c.mercy(u.i(3)); c.draw(1); }),
+        paid: L(`MERCY {mercy:${u.i(3)}}, DEAL {deal:${u.m(3)}}, DRAW 1`, c => { c.mercy(u.i(3)); c.deal(u.m(3)); c.draw(1); }) }) },
     // T: "Otherwise, mercy 3/5."
     { slot: 'M-08', option: 'a', name: 'Stay the Hand', type: 'skill', color: PURPLE, rank: 3, program: u => ({
         free: L(`If the foe has MERCY, its next attack deals ${u.m(2)} less; if not, MERCY {mercy:${u.i(3)}}`, c => {

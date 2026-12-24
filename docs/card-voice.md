@@ -88,7 +88,7 @@ returned from EXILE). T approved them on 2026-11-01 ("For now, approve them all"
 | `element`, `elements`, `swap` | the foe's elemental stacks | `DRAW 1, CONVICTION 2 for each element the foe has`, `Swap 2 of the foe's elements, DRAW 2` |
 | `attack`, `attacks`, `hit` | the foe's attack and what hits | `REFLECT 50% if the foe attacks`, `your THORNS hit 2× while GUARD HOLDS` |
 | `move`, `keep` | relocating or retaining a stack | `Move half your INFERNO to the foe`, `keep your GUARD after the foe's turn` |
-| `bursts`, `sooner`, `grows` | a MERCY or STORM timer | `The foe's MERCY bursts 1 turn sooner`, `the foe's STORM grows +1 more` |
+| `bursts`, `sooner`, `grows` | a MERCY or STORM timer (no line prints `sooner` now) | `The foe's MERCY bursts`, `the foe's STORM grows +1 more` |
 | `take`, `cannot` | a floor on damage | `VITAE cannot go below 1 this turn` (`cannot`; no line prints `take` now) |
 
 A word outside every list here is still a lint failure, and a new word is T's call: it is added to this file first.

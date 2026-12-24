@@ -1368,9 +1368,10 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   "mc-e-03b": {
     "free": {
       "keyword": "HEAL",
-      "value": "X",
+      "value": "3",
     },
     "keywords": [
+      "DRAW",
       "EXILE",
       "HEAL",
     ],
@@ -1508,13 +1509,13 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   },
   "mc-m-05c": {
     "free": {
-      "keyword": "DRAW",
-      "value": "1",
+      "keyword": "RADIANCE",
+      "value": "4",
     },
     "keywords": [
-      "DRAW",
       "EXILE",
       "HEAL",
+      "RADIANCE",
     ],
     "paid": {
       "keyword": "HEAL",
@@ -1538,7 +1539,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   "mc-m-07c": {
     "free": {
       "keyword": "MERCY",
-      "value": "1",
+      "value": "3",
     },
     "keywords": [
       "DEAL",
@@ -1547,7 +1548,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
     ],
     "paid": {
       "keyword": null,
-      "value": "Deal 2",
+      "value": "Deal 3",
     },
   },
   "mc-m-08a": {
@@ -1648,7 +1649,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   "mc-p-05a": {
     "free": {
       "keyword": "MERCY",
-      "value": "X",
+      "value": "3",
     },
     "keywords": [
       "EXILE",
@@ -1718,7 +1719,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   "mc-p-09c": {
     "free": {
       "keyword": "GUARD",
-      "value": "2",
+      "value": "X",
     },
     "keywords": [
       "GUARD",
