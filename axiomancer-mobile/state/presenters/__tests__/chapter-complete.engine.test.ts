@@ -8,7 +8,7 @@
 import { describe, expect, it } from '@jest/globals';
 
 import { BREAKWATER_CHAPTER_QUESTLINE, chapter1Content, createCharacter, getRelicById, relicLibrary } from '@mechanics';
-import type { Character, GameState } from '@mechanics';
+import type { Character, RunLogEntry } from '@mechanics';
 
 import { chapterRelicIds, selectChapterCompleteSummary, type ChapterCompleteState } from '@/state/presenters/chapter-complete.engine';
 import { CHAPTER_COMPLETE_STAT_LABELS } from '@/state/presenters/chapter-complete.copy';
@@ -36,11 +36,19 @@ function world(): ChapterCompleteState['world'] {
     } as unknown as ChapterCompleteState['world'];
 }
 
+const won = (foe: string, spared = false): RunLogEntry => ({ kind: 'fight', foe, foeName: foe, node: 'n1', spared });
+
 function fixture(): ChapterCompleteState {
     return {
         player: player(),
         world: world(),
-        codex: { unlockedEntries: [], defeatedEnemies: ['green-jelly', 'larch-stalker', 'crane-hook'] },
+        runLog: [
+            won('green-jelly'),
+            { kind: 'fall', cause: 'fight', node: 'n2' },
+            won('green-jelly'),
+            { kind: 'errand', quest: 'A Side Errand' },
+            won('crane-hook', true),
+        ],
         quests: { available: [], active: [], completed: [stepNames[0]!, stepNames[1]!, stepNames[2]!, 'A Side Errand'] },
         flags: [],
     } as unknown as ChapterCompleteState;
@@ -87,6 +95,18 @@ describe('selectChapterCompleteSummary', () => {
         expect(relics.value).toBe(`2 / ${total}`);
     });
 
+    it('counts every fight of the run won, the same kind of foe again and spares included', () => {
+        expect(byId(fixture()).fights).toMatchObject({ label: CHAPTER_COMPLETE_STAT_LABELS.fights, count: 3, value: '3' });
+    });
+
+    it('reads 0 fights won for a run with an empty log, and no row for a save with no log', () => {
+        const s = fixture();
+        s.runLog = [];
+        expect(byId(s).fights!.value).toBe('0');
+        delete s.runLog;
+        expect(byId(s).fights).toBeUndefined();
+    });
+
     it('counts only the Breakwater questline steps, not side quests', () => {
         const s = fixture();
         s.quests = { available: [], active: [], completed: ['A Side Errand'] };
@@ -97,7 +117,7 @@ describe('selectChapterCompleteSummary', () => {
         const s = fixture();
         delete (s as Partial<ChapterCompleteState>).world;
         delete (s as Partial<ChapterCompleteState>).quests;
-        s.codex = { unlockedEntries: [] } as unknown as GameState['codex'];
+        delete s.runLog;
         const ids = selectChapterCompleteSummary(s).map((r) => r.id);
         expect(ids).toEqual(['level', 'vitae', 'shillings', 'deck', 'relics']);
     });
