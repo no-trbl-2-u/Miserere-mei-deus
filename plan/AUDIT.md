@@ -99,6 +99,13 @@
 
 ## Pending
 
+### [ ] [process] `335.3.md:2`: `close: 335.3` closes the chunk, which closes A4 and A5 in spec 335; the PR body leaves A5 (T's… (PR #2266 review, 2026-12-24)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2266 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2266#issuecomment-8033035367). `plan/pending/335.3.md:2`: [control] `close: 335.3` closes the chunk, which closes A4 and A5 in spec 335; the PR body leaves A5 (T's played Saint verdict) open, so settle archives it with A5 unmet.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [content] measured drift: bw-t1/coralback grey+bare meanRounds 5.0 -> 7.1 (body-mind, 2026-12-24)
 - issue: #2274
 - category: content
