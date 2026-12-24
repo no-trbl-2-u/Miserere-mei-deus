@@ -18,50 +18,29 @@ import type {
     Quest,
     QuestLog,
     QuestObjective,
-    TypedGameEvent,
+    RunLogEntry,
 } from '@mechanics';
 import {
     foeTallies,
     selectBestiary,
-    isCombatEndedEvent,
-    isDialogueAppliedEvent,
-    isLevelUpEvent,
-    isWorldMovedEvent,
     listQuestlines,
+    runLogEntries,
+    runLogFalls,
 } from '@mechanics';
-import { hazardDeathCount } from '../hazard/store-actions';
 import { REST_KEEPSAKE_FLAG_PREFIX } from '../rest/store-actions';
 import { CACHE_KEEPSAKE_FLAG_PREFIX } from '../cache/store-actions';
 import { questTitle } from './engine-id-copy';
 import { buildStoryRow, STORY_ROW_EMPTY_LINE, STORY_ROW_HINT, STORY_TITLE, STORY_UNREAD_LABEL, type StoryRowViewModel } from './story.engine';
 import { buildFoesRow, FOES_ROW_EMPTY_LINE, FOES_TITLE, type FoesRowViewModel } from './foes.engine';
 
-/**
- * Honest signature for `selectMemoirViewModel`: takes engine
- * `GameStore` (the canonical game state) and optionally the
- * mobile-private `_recentEvents` ring buffer from
- * `AppStoreState`. The optional `_recentEvents`
- * field keeps the presenter usable from hermetic test fixtures
- * that build a `GameStore` via `createGameStore` (no mobile
- * slices) — they pass undefined and chronicle stays empty.
- */
-type MemoirStateInput = GameStore & {
-    readonly _recentEvents?: readonly TypedGameEvent[];
-};
 import { freezeViewModel } from './freeze';
 
-/** Visible chronicle entry cap. The screen scrolls if more exist. */
-const CHRONICLE_VISIBLE_CAP = 12;
-
-/**
- * One typed-event-derived chronicle row, built from the mobile
- * `_recentEvents` ring buffer by `buildChronicle`.
- */
+/** One Chronicle row, built from an entry of the run's log. */
 export interface ChronicleEntry {
-    /** Stable id for keying — composed from event type + ordinal. */
+    /** Stable id for keying: the entry's kind plus its place in the log. */
     id: string;
-    /** One of the engine event types the chronicle mapper recognizes. */
-    kind: 'combat:ended' | 'character:levelup' | 'world:moved' | 'dialogue:applied';
+    /** The run-log kind; keys the row's tooltip copy. */
+    kind: RunLogEntry['kind'];
     /** Short ALL-CAPS label rendered as the lead of the row. */
     label: string;
     /** Body line in the gothic body register, rendered beneath the label. */
@@ -96,8 +75,8 @@ export interface MemoirQuestRow {
 }
 
 /**
- * REMAINS section — read-back of durable records: out-of-combat death
- * tombstones (`hazardDeathCount`) and Rest/LootCache keepsake labels
+ * REMAINS section — read-back of durable records: the run's falls
+ * (`runLogFalls`) and Rest/LootCache keepsake labels
  * (banked as flags). See `extractKeepsakes` / `buildDeathLine` below.
  *
  * Also reads `player.bankedSouls`, the Harvest theme's persistent Soul
@@ -106,7 +85,7 @@ export interface MemoirQuestRow {
  * once the bank crosses a recognition tier. See `buildSoulsLine` below.
  */
 export interface MemoirRemainsViewModel {
-    /** Raw tally from `hazardDeathCount(state.flags)`. */
+    /** Deaths come back from in this run, in fights and hazards. */
     deathCount: number;
     /** Narrative line — singular/plural/zero handled here so the
      *  screen carries no literal (Hard Rule #8). */
@@ -138,7 +117,7 @@ export interface MemoirViewModel {
     /** REMAINS section eyebrows. */
     remainsEyebrow: string;
     remainsKeepsakesEyebrow: string;
-    /** Chronicle section, built from `_recentEvents`. */
+    /** Chronicle section, built from the run's log. */
     chronicle: ReadonlyArray<ChronicleEntry>;
     /** Quest sections, built from `state.quests`. */
     quests: {
@@ -157,147 +136,32 @@ export interface MemoirViewModel {
     emptyQuests: string;
 }
 
-/**
- * Chronicle mapper. Reads `state._recentEvents` (ring buffer, capacity
- * 20), which the store keeps newest-first (`state/store.ts` prepends
- * each event). Walks it oldest-first so the continent tracking below
- * runs forward in time, then emits the newest
- * `CHRONICLE_VISIBLE_CAP` entries, newest first.
- *
- * - `combat:ended` → "FELLED" for 'victory', "SPARED" for a 'victory' spared at
- *   the mercy check, "ROUTED BY" for 'defeat', "FLED" for 'flee'.
- *   Enemy name is lost from the event payload after END_COMBAT (the
- *   reducer clears `state.combat`), so the body line carries the
- *   outcome flavour + xp grant rather than naming the foe.
- * - `character:levelup` → "ROSE TO <level>" with the new level read
- *   off `event.payload.state.player.level`.
- * - `world:moved` → "CROSSED INTO <continent>" only when the moved-to
- *   continent differs from the most-recently-seen continent (cross-
- *   event tracking inside the pure mapper — the input array is the
- *   source of truth, no external state needed).
- * - `dialogue:applied` → "SPOKE WITH <npc>" when the tree carries an
- *   identifiable NPC name; defensively skipped when not extractable.
- * - Every other event type (inventory:changed etc.) → skipped as too
- *   noisy for a chronicle.
- */
-function buildChronicle(rawEvents: unknown): ReadonlyArray<ChronicleEntry> {
-    if (!Array.isArray(rawEvents) || rawEvents.length === 0) {
-        return Object.freeze([]) as readonly ChronicleEntry[];
-    }
-    // The buffer is newest-first; walk a reversed copy (oldest-first).
-    const events = [...(rawEvents as ReadonlyArray<TypedGameEvent>)].reverse();
-    const entries: ChronicleEntry[] = [];
-    let lastSeenContinent: string | null = null;
-    let ordinal = 0;
-    for (const e of events) {
-        ordinal += 1;
-        if (isCombatEndedEvent(e)) {
-            // Engine `EnginePayload.report?: CombatEndReport` with
-            // `{outcome: 'victory'|'defeat'|'flee', spared?: boolean,
-            // xpGained: number, loot: Item[]}`.
-            const report = e.payload.report;
-            const outcome = report?.outcome;
-            if (!outcome) continue;
-            const xp: number = typeof report?.xpGained === 'number' ? report.xpGained : 0;
-            const spared = outcome === 'victory' && report?.spared === true;
-            const label = spared
-                ? 'SPARED'
-                : outcome === 'victory'
-                  ? 'FELLED'
-                  : outcome === 'defeat'
-                    ? 'ROUTED BY'
-                    : 'FLED';
-            const body = spared
-                ? 'mercy, and it was owed.'
-                : outcome === 'victory'
-                  ? xp > 0
-                      ? `a foe falls. +${xp} xp.`
-                      : 'a foe falls.'
-                  : outcome === 'defeat'
-                    ? 'the path turns dark.'
-                    : 'the path bends away.';
-            entries.push(
-                Object.freeze({
-                    id: `combat-${ordinal}`,
-                    kind: 'combat:ended' as const,
-                    label,
-                    body,
-                }),
-            );
-            continue;
-        }
-        if (isLevelUpEvent(e)) {
-            // Engine `EnginePayload.state: GameState`;
-            // `Character.level: number` — typed directly.
-            const level = e.payload.state?.player?.level;
-            if (typeof level !== 'number') continue;
-            entries.push(
-                Object.freeze({
-                    id: `levelup-${ordinal}`,
-                    kind: 'character:levelup' as const,
-                    label: `ROSE TO ${level}`,
-                    body: 'a measure deepens.',
-                }),
-            );
-            continue;
-        }
-        if (isWorldMovedEvent(e)) {
-            // Engine `WorldState.currentContinent: Continent` (an
-            // object with `.name`), NOT a string. Optional chaining
-            // on each step; a missing name skips the event.
-            const world = e.payload.state?.world;
-            const continent: string | undefined =
-                typeof world?.currentContinent?.name === 'string'
-                    ? world.currentContinent.name
-                    : undefined;
-            if (!continent) continue;
-            if (lastSeenContinent !== null && continent === lastSeenContinent) continue;
-            lastSeenContinent = continent;
-            entries.push(
-                Object.freeze({
-                    id: `world-${ordinal}`,
-                    kind: 'world:moved' as const,
-                    label: `CROSSED INTO ${continent.toUpperCase()}`,
-                    body: 'new ground underfoot.',
-                }),
-            );
-            continue;
-        }
-        if (isDialogueAppliedEvent(e)) {
-            // Engine `EnginePayload.action: GameAction` is a
-            // discriminated union; narrow to APPLY_DIALOGUE to
-            // access the tree payload. DialogueTree itself has no
-            // `npcName` field — that's a mobile-side convention
-            // (some fixtures inject one). Cast only at the deepest
-            // boundary so the rest of the chain stays typed.
-            if (e.payload.action.type !== 'APPLY_DIALOGUE') continue;
-            const tree = e.payload.action.payload.tree as DialogueTree & {
-                npcName?: string;
-                name?: string;
+function chronicleRow(entry: RunLogEntry): Pick<ChronicleEntry, 'label' | 'body'> {
+    switch (entry.kind) {
+        case 'fight':
+            return {
+                label: `${entry.spared ? 'SPARED' : 'FELLED'} ${entry.foeName.toUpperCase()}`,
+                body: entry.spared ? 'mercy, and it was owed.' : 'a foe falls.',
             };
-            const npcName: string | undefined =
-                typeof tree.npcName === 'string' && tree.npcName.length > 0
-                    ? tree.npcName
-                    : typeof tree.name === 'string' && tree.name.length > 0
-                      ? tree.name
-                      : undefined;
-            if (!npcName) continue;
-            entries.push(
-                Object.freeze({
-                    id: `dialogue-${ordinal}`,
-                    kind: 'dialogue:applied' as const,
-                    label: `SPOKE WITH ${npcName.toUpperCase()}`,
-                    body: 'words exchanged.',
-                }),
-            );
-            continue;
-        }
-        // every other event type → skip (inventory:changed, combat:round, …)
+        case 'fall':
+            return {
+                label: entry.cause === 'fight' ? 'FELL IN A FIGHT' : 'FELL TO A HAZARD',
+                body: 'the path turns dark.',
+            };
+        case 'errand':
+            return {
+                label: `FINISHED ${questTitle(entry.quest).toUpperCase()}`,
+                body: 'an errand is done.',
+            };
     }
-    // Reverse-chronological + cap at the visible cutoff.
-    const reversed = entries.reverse();
-    const capped = reversed.slice(0, CHRONICLE_VISIBLE_CAP);
-    return Object.freeze(capped) as readonly ChronicleEntry[];
+}
+
+/** Every entry of the run's log, newest first. */
+function buildChronicle(log: readonly RunLogEntry[]): ReadonlyArray<ChronicleEntry> {
+    const rows = log.map((entry, index) =>
+        Object.freeze({ id: `${entry.kind}-${index}`, kind: entry.kind, ...chronicleRow(entry) }),
+    );
+    return Object.freeze(rows.reverse()) as readonly ChronicleEntry[];
 }
 
 const DEFAULT_REMAINS: MemoirRemainsViewModel = Object.freeze({
@@ -534,17 +398,14 @@ function extractKeepsakes(flags: unknown): ReadonlyArray<string> {
 }
 
 /**
- * Composes the REMAINS section VM from raw `state.flags` and
- * `player.bankedSouls`.
+ * Composes the REMAINS section VM from the run's fall count, raw
+ * `state.flags` and `player.bankedSouls`.
  */
 function buildRemains(
+    deathCount: number,
     flags: unknown,
     rawBankedSouls: unknown,
 ): MemoirRemainsViewModel {
-    const safeFlags: readonly string[] = Array.isArray(flags)
-        ? (flags.filter((f): f is string => typeof f === 'string') as readonly string[])
-        : [];
-    const deathCount = hazardDeathCount(safeFlags);
     const bankedSouls = typeof rawBankedSouls === 'number' && Number.isFinite(rawBankedSouls)
         ? Math.max(0, rawBankedSouls)
         : 0;
@@ -576,18 +437,11 @@ function buildRemains(
  *   `forgotten` stays empty — the engine has no
  *   failed-quest concept today; the field is reserved for future
  *   expansion without forcing a schema change.
- * - **Chronicle** — reads `state._recentEvents` (ring buffer,
- *   capacity 20) and folds typed events into `ChronicleEntry` rows via
- *   `buildChronicle` (see its doc for ordering). Combat
- *   outcomes → FELLED / ROUTED BY / FLED; levelups → ROSE
- *   TO N; world:moved (continent transition only) → CROSSED INTO X;
- *   dialogue:applied with extractable npcName → SPOKE WITH X. Other
- *   event kinds are skipped. Capped at
- *   `CHRONICLE_VISIBLE_CAP` (12) rows; the screen scrolls if more
- *   exist.
+ * - **Chronicle** — reads `state.runLog`, every entry of the run, newest
+ *   first: won fights (with the foe's name), falls and finished errands.
  * - **Remains** — reads `state.flags` (engine
- *   `GameState.flags`). Death tally via
- *   `hazardDeathCount`; keepsakes merge Rest's `night-keepsake:` and
+ *   `GameState.flags`) for the keepsakes and `state.runLog` for the fall
+ *   count (`runLogFalls`); keepsakes merge Rest's `night-keepsake:` and
  *   LootCache's `cache-keepsake:` flags into one reverse-chronological,
  *   de-duplicated list via `extractKeepsakes`. `bankedSouls` reads
  *   `state.player.bankedSouls` (Harvest's persistent Soul jar, written
@@ -596,12 +450,7 @@ function buildRemains(
  * The view-model shape is pinned by `state/e2e/memoir.engine.test.ts`;
  * extensions to any section must keep the contract stable.
  */
-export function selectMemoirViewModel(state: MemoirStateInput): MemoirViewModel {
-    // `state` is `MemoirStateInput` (GameStore + optional
-    // `_recentEvents`). The `_recentEvents` ring buffer is
-    // mobile-private, hence the optional field. Tests that pass an
-    // engine `GameStore` (no mobile slices) still work — the
-    // optional field is undefined and chronicle stays empty.
+export function selectMemoirViewModel(state: GameStore): MemoirViewModel {
     const player = state.player;
     const subline =
         player && typeof player.name === 'string' && player.name.length > 0
@@ -610,8 +459,8 @@ export function selectMemoirViewModel(state: MemoirStateInput): MemoirViewModel 
     const log: QuestLog | undefined = state.quests;
     const active = buildActiveRows(log?.active);
     const completed = buildCompletedRows(log?.completed);
-    const chronicle = buildChronicle(state._recentEvents);
-    const remains = buildRemains(state.flags, player?.bankedSouls);
+    const chronicle = buildChronicle(runLogEntries(state));
+    const remains = buildRemains(runLogFalls(state), state.flags, player?.bankedSouls);
     const foes = state.codex
         ? buildFoesRow(selectBestiary(state), Object.keys(foeTallies(state)))
         : FALLBACK_VM.foes;

@@ -1047,3 +1047,6 @@
 - 2026-12-24 · 332.1 (alias: HN1a) · Five Breakwater hazards wear their own names and lines · 54d3fd0b..d61bad83 (#2256)
 - 2026-12-24 · 334.1 (alias: FH1a) · A restarted fight now says it restarted · d2b344d2..d2b344d2 (#2252)
 - 2026-12-24 · 332 · spec complete: The Breakwater's hazards are named for their places · axiomancer-mechanics/src/World/e2e/hazard-node-text.engine.test.ts · deleted in (this commit)
+- 2026-12-24 · 329.3 (alias: LD1c) · Chronicle and fall count read the run log · eb1198a4..eb1198a4 (#2263)
+- 2026-12-24 · 330.1 (alias: ES1a) · The Stuff tab shows only while something is in it · 539ed9d8..543ce548 (#2255)
+- 2026-12-24 · 330 · spec complete: No empty rooms: empty tabs hide, a map says what it is, a locked square answers · axiomancer-mobile/state/e2e/inventory.engine.test.ts · deleted in (this commit)
