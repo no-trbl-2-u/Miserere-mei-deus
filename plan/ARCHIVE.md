@@ -1040,3 +1040,5 @@
 - 2026-12-24 · 330.4 (alias: ES1d) · A tapped locked square answers No one answers yet · c6e91662..c6e91662 (#2248)
 - 2026-12-24 · 330.3 (alias: ES1c) · A map shows its description on arrival and name tap · 5dd4a10c..5dd4a10c (#2249)
 - 2026-12-24 · 333.1 (alias: SN1a) · A sound effect can play once at the slider's level · 7645863f..7645863f (#2250)
+- 2026-12-24 · 329.1 (alias: LD1a) · The save logs won fights, survived falls and finished errands · bae82150..bae82150 (#2258)
+- 2026-12-24 · 330.2 (alias: ES1b) · Afflictions and Blessings shows only with an effect. · 3dfdad03..94005f0b (#2253)
