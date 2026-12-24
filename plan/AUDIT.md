@@ -101,6 +101,20 @@
 
 ## Pending
 
+### [ ] [debt] `digest.md:79`: The /digest recipe calls `compare()` without `splitExpected` or `expected-drift.json`, so… (PR #2327 review, 2026-12-24)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2327 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2327#issuecomment-8045776346). `skills/digest.md:79`: [a1:seams][control] The /digest recipe calls `compare()` without `splitExpected` or `expected-drift.json`, so `renderDigestSection` (`scripts/measured-compare.mjs:459`) still lists a brief-named drift as "each filed as a `[content]` AUDIT row" when the run filed none. The DevLog is published. Latent while the file is `[]`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `measured-compare.test.mjs:337`: The wiring in `scripts/measured-truth.mjs` (read of `expected-drift.json`, the… (PR #2327 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2327 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2327#issuecomment-8045776346). `scripts/measured-compare.test.mjs:337`: [tests] The wiring in `scripts/measured-truth.mjs` (read of `expected-drift.json`, the `expectedEntryProblem` throw, the `splitExpected` call) is untested; `measured-land.test.mjs` fails in this sandbox before and after.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `telemetry.mjs:240`: The temp-file-plus-rename change to `writeState` has no test, and `.claude/hooks/` is covered by no… (PR #2321 review, 2026-12-24)
 - category: tests
 - impact: 5
