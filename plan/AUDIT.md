@@ -506,19 +506,21 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: no change needed: the row says it, the behaviour is covered by the two hint suites.
 
-### [ ] [debt] `chapter2-4-enemies.cli.ts:606`: The report text still says each lord sits at "the level a full clear brings to his door" (also… (PR #2260 review, 2026-12-24)
+### [x] [debt] `chapter2-4-enemies.cli.ts:606`: The report text still says each lord sits at "the level a full clear brings to his door" (also… (PR #2260 review, 2026-12-24)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2260 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2260#issuecomment-8028851192). `axiomancer-mechanics/src/CLI/chapter2-4-enemies.cli.ts:606`: [a5:seams][control] The report text still says each lord sits at "the level a full clear brings to his door" (also lines 574 and 17-19), but the search sections now set the player at `foe.level` (21/27/31) while `chapterRows` and this line's data use 19/26/30. One report prints two player levels under one caption, and the committed generated report was not regenerated.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the caption says which level the doors use and which the searches use, in the generator and the committed report.
 
-### [ ] [debt] `build-credits.mjs:114`: `docs/licences/*.md` feeds the generator and `assets:check`, but `verify-mobile.yml` does not… (PR #2257 review, 2026-12-24)
+### [x] [debt] `build-credits.mjs:114`: `docs/licences/*.md` feeds the generator and `assets:check`, but `verify-mobile.yml` does not… (PR #2257 review, 2026-12-24)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2257 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2257#issuecomment-8027491946). `axiomancer-mobile/scripts/build-credits.mjs:114`: [a1:seams] `docs/licences/*.md` feeds the generator and `assets:check`, but `verify-mobile.yml` does not trigger on that path, so a licences-only change leaves `credits.generated.ts` stale with no red check.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: `docs/licences/**` triggers `verify-mobile.yml`.
 
 ### [ ] [tests] `build-credits.test.mjs:46`: The "no line is caught" test only exercises its own `uncredited` helper; acceptance A3 rests on a… (PR #2257 review, 2026-12-24)
 - category: tests
@@ -542,26 +544,29 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: fixed: the notice leaves once a card is staged, and its text is centred when it wraps; `play-hints.engine.test.tsx` pins it.
 
-### [ ] [finding] `check-sync-test-yield.mjs:48`: Two issues. (PR #2267 review, 2026-12-24)
+### [x] [finding] `check-sync-test-yield.mjs:48`: Two issues. (PR #2267 review, 2026-12-24)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2267 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2267#issuecomment-8026969500). `scripts/check-sync-test-yield.mjs:48`: [a1:logic][a1:seams] Two issues. (1) Line 49: `slice(root.length + 1)` yields backslash paths on Windows, so the forward-slash EXEMPT list never matches and the three exempt files fail there. (2) The guard runs only in root `npm test`, and `verify-root.yml` has no `axiomancer-mechanics/src/**` path filter, so a PR that adds only a mechanics test never runs it in CI.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: paths compare with forward slashes on every platform, and `verify-mechanics.yml` runs the guard.
 
-### [ ] [tests] `check-sync-test-yield.test.mjs:28`: The failure path of `run()` is untested; the only `run()` test asserts `[]` on the real tree. (PR #2267 review, 2026-12-24)
+### [x] [tests] `check-sync-test-yield.test.mjs:28`: The failure path of `run()` is untested; the only `run()` test asserts `[]` on the real tree. (PR #2267 review, 2026-12-24)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2267 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2267#issuecomment-8026969500). `scripts/check-sync-test-yield.test.mjs:28`: [tests] The failure path of `run()` is untested; the only `run()` test asserts `[]` on the real tree.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a scratch tree with a starving test drives `run()`'s failure path.
 
-### [ ] [tests] `check-sync-test-yield.test.mjs:24`: The EXEMPT ratchet is only checked for file existence: no test pins the list size, shows an exempt… (PR #2267 review, 2026-12-24)
+### [x] [tests] `check-sync-test-yield.test.mjs:24`: The EXEMPT ratchet is only checked for file existence: no test pins the list size, shows an exempt… (PR #2267 review, 2026-12-24)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2267 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2267#issuecomment-8026969500). `scripts/check-sync-test-yield.test.mjs:24`: [tests] The EXEMPT ratchet is only checked for file existence: no test pins the list size, shows an exempt file is skipped, or catches a stale entry.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the test caps the list at three, shows an exempt file skipped and fails on a stale entry.
 
 ### [x] [tests] `audio.play-effect.test.ts:91`: The rewritten "silent for an id with no file" case is could-not-fail: it forces `card` to null and… (PR #2259 review, 2026-12-24)
 - category: tests
@@ -905,12 +910,13 @@
 - next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
 - evidence 2026-12-24: body 33% -> 22% at a45f47c9f
 
-### [ ] [debt] `measured-truth.mjs:135`: `gh issue list --search` uses the lagging text-search index (loop-issue.mjs lists by `--label` for… (PR #2236 review, 2026-12-24)
+### [x] [debt] `measured-truth.mjs:135`: `gh issue list --search` uses the lagging text-search index (loop-issue.mjs lists by `--label` for… (PR #2236 review, 2026-12-24)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2236 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2236#issuecomment-8015895611). `scripts/measured-truth.mjs:135`: [a1:seams] `gh issue list --search` uses the lagging text-search index (loop-issue.mjs lists by `--label` for that reason), so a retry 2 to 16 s later can miss the issue opened on attempt 1 and file a duplicate
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the lookup lists by the `loop:opened` label.
 
 ### [ ] [tests] `measured-land.test.mjs:52`: stub `npm` ignores its arguments, so the `--commit=${GITHUB_SHA}` / `--from` flags the workflow… (PR #2236 review, 2026-12-24)
 - category: tests
@@ -1473,12 +1479,13 @@
 - detail: LOW from the `pass` verdict on #2088. `axiomancer-mobile/components/combat/encounter/__tests__/CombatCombatantPane.lamplighter.test.tsx:31`: the test passes on the merge base too. The Glass-Boy name is pinned by the Enemy engine tests, so this pane test should pin something of its own: the lamp tooltip in `combat-encounter.engine.ts:2238`, read through the pane, or nothing.
 - next: `/iterate`: make it fail on the merge base, or delete it.
 
-### [ ] [process] Content swaps must run the root `npm test`: #2088 merged green, then turned `main` red on the narrator-verdicts ledger (spec 317, 2026-12-21)
+### [x] [process] Content swaps must run the root `npm test`: #2088 merged green, then turned `main` red on the narrator-verdicts ledger (spec 317, 2026-12-21)
 - category: process
 - impact: 6
 - ease: 7
 - detail: `scripts/narrator-verdicts.test.mjs` pins `BW_NODE_SCENES` in content.ts to `plan/ballots/narrator-chapter1.md`, character for character. PR #2088 changed six Breakwater panels. Its checks passed and it merged, then the root lane on `main` failed. #2089 fixed it by carrying CH1-01 to 06 into the ledger. Either the PR lanes do not run that test when only content.ts changes, or they ran before the ledger mismatch existed. Find out which. Then make a content.ts change trigger the root test on the PR, and add the ledger step to the content-swap close-out.
 - next: `/iterate`: check the verify-root path filter for content.ts; fix it, or add the ledger step to `skills/next/build.md`.
+- closed 2026-12-24: fixed: `verify-mechanics.yml` runs `narrator-verdicts.test.mjs`, so a `content.ts` change meets the ledger on its own PR.
 
 ### [ ] [finding] Eight story-consistency rows are still open: seven in chapters 2 to 4 (SC-34, 40, 45, 46, 47, 49, 50) and SC-15, held for Act 2 (spec 317 residue, 2026-12-21)
 - category: content
@@ -1681,12 +1688,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: no longer applies: spec 131 has retired with its verify gate.
 
-### [ ] [process] `119-bv1-ballot-verdicts.md:96`: Chunk 119.3's verify gate still lists the deleted `node scripts/check-deadlines.mjs`. (PR #2056 review, 2026-12-19)
+### [x] [process] `119-bv1-ballot-verdicts.md:96`: Chunk 119.3's verify gate still lists the deleted `node scripts/check-deadlines.mjs`. (PR #2056 review, 2026-12-19)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2056 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2056#issuecomment-7870990578). `plan/119-bv1-ballot-verdicts.md:96`: [control] Chunk 119.3's verify gate still lists the deleted `node scripts/check-deadlines.mjs`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: `plan/pending/audit-stale-paths.md` takes the deleted script out of the gate at settle.
 
 ### [ ] [tests] `pr-resolve.test.mjs:466`: new case passes at the merge base (`could-not-fail`): it pins settle's existing hold behaviour but… (PR #2042 review, 2026-12-18)
 - category: tests
@@ -1695,19 +1703,21 @@
 - detail: MED from the `pass` verdict on #2042 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2042#issuecomment-7846803073). `scripts/pr-resolve.test.mjs:466`: [tests] new case passes at the merge base (`could-not-fail`): it pins settle's existing hold behaviour but cannot fail if a worker omits `absorb:`, so "guarded by" overstates it
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `check-gate-latch.mjs:15`: LATCH is any `useRef` in the file and NAV matches only the literal `router.push(` or… (PR #2010 review, 2026-12-18)
+### [x] [finding] `check-gate-latch.mjs:15`: LATCH is any `useRef` in the file and NAV matches only the literal `router.push(` or… (PR #2010 review, 2026-12-18)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `scripts/check-gate-latch.mjs:15`: [a2:logic][control] LATCH is any `useRef` in the file and NAV matches only the literal `router.push(` or `router.replace(`. A gate with an unrelated ref still pushing from a `[x, router]` effect passes, and `routerRef.current.push(`, a destructured `push` or `router?.push(` drop a gate out of the lint. The footgun line claims more than the lint checks.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a latch is a ref read in an `if` and set, and `routerRef.current.push`, `router?.push` and a destructured `push` count as pushes.
 
-### [ ] [debt] `check-gate-latch.mjs:32`: The guard reads `axiomancer-mobile/components` but runs only in root `npm test`, whose… (PR #2010 review, 2026-12-18)
+### [x] [debt] `check-gate-latch.mjs:32`: The guard reads `axiomancer-mobile/components` but runs only in root `npm test`, whose… (PR #2010 review, 2026-12-18)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2010 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2010#issuecomment-7845430858). `scripts/check-gate-latch.mjs:32`: [a2:seams] The guard reads `axiomancer-mobile/components` but runs only in root `npm test`, whose `verify-root` lane excludes `axiomancer-mobile/**`. A mobile-only PR adding an unlatched `*Gate.tsx` skips it. `check-walk-testids.mjs` gets its own step in `verify-mobile.yml:134` for this reason.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: `verify-mobile.yml` runs the guard beside the walk-testid one.
 
 ### [x] [tests] `CacheGate.test.tsx:35`: CacheGate's router mock is stable, so the fresh-router case the latch fixes is never exercised and… (PR #2010 review, 2026-12-18)
 - category: tests
@@ -1815,47 +1825,53 @@
 - detail: MED from the `pass` verdict on #2021 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2021#issuecomment-7822770337). `scripts/plan-prune.test.mjs:350`: [tests] The A6 test calls `compactText` with `file` directly; no test covers `main`'s `file: rel` argument, so dropping it would leave every test green.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [debt] `telemetry.mjs:238`: `writeState` is a non-atomic `writeFileSync` on one file now shared by every session, and… (PR #2023 review, 2026-12-17)
+### [x] [debt] `telemetry.mjs:238`: `writeState` is a non-atomic `writeFileSync` on one file now shared by every session, and… (PR #2023 review, 2026-12-17)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2023 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2023#issuecomment-7822773155). `.claude/hooks/telemetry.mjs:238`: [a1:seams][a1:logic] `writeState` is a non-atomic `writeFileSync` on one file now shared by every session, and `saveSession` writes back a whole-file read taken earlier; a concurrent hook that reads a truncated file gets an empty state and its next save wipes the other sessions' entries. Write a temp file and rename it.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the state is written to a temp file and renamed.
 
-### [ ] [finding] `consolidate.md:45`: The text says the prune moves `## Done` rows of CRITIQUE.md and that a ticked row moves "under… (PR #2024 review, 2026-12-17)
+### [x] [finding] `consolidate.md:45`: The text says the prune moves `## Done` rows of CRITIQUE.md and that a ticked row moves "under… (PR #2024 review, 2026-12-17)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2024 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2024#issuecomment-7822756174). `skills/consolidate.md:45`: The text says the prune moves `## Done` rows of CRITIQUE.md and that a ticked row moves "under whatever heading it sits"; `scripts/plan-prune.mjs` moves only CRITIQUE pass banners (`pickCritique`) and ticked rows of AUDIT.md only (`pickAudit`). The 9 ticked CRITIQUE Done rows never move (dry run: 0 rows), and the old delete-by-hand step is gone.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the text says what the prune moves and what `state.mjs compact` drops.
 
-### [ ] [finding] `loop-land.mjs:162`: `^\s*Co-Authored-By:` no longer flags a trailer behind a list or quote marker (`- `, `> `), which… (PR #2018 review, 2026-12-17)
+### [x] [finding] `loop-land.mjs:162`: `^\s*Co-Authored-By:` no longer flags a trailer behind a list or quote marker (`- `, `> `), which… (PR #2018 review, 2026-12-17)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2018 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2018#issuecomment-7822622040). `scripts/loop-land.mjs:162`: [a1:logic][a1:seams] `^\s*Co-Authored-By:` no longer flags a trailer behind a list or quote marker (`- `, `> `), which the old unanchored test caught; the "Generated with" pattern allows such prefixes, so the two are inconsistent.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a trailer behind a list or quote marker is flagged.
 
-### [ ] [tests] `loop-pr.test.mjs:1732`: No assertion pins the emoji-led harness footer returning "Generated with" footer; dropping the… (PR #2018 review, 2026-12-17)
+### [x] [tests] `loop-pr.test.mjs:1732`: No assertion pins the emoji-led harness footer returning "Generated with" footer; dropping the… (PR #2018 review, 2026-12-17)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2018 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2018#issuecomment-7822622040). `scripts/loop-pr.test.mjs:1732`: [tests] No assertion pins the emoji-led harness footer returning "Generated with" footer; dropping the `^[^\w\n]*` prefix would still pass (the emoji check returns `emoji`).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the emoji-led footer has its own assertion.
 
-### [ ] [finding] `loop-land.mjs:187`: The REST fallback runs on any `gh pr create` failure, not only a GraphQL 403, so a non-GraphQL… (PR #1989 review, 2026-12-17)
+### [x] [finding] `loop-land.mjs:187`: The REST fallback runs on any `gh pr create` failure, not only a GraphQL 403, so a non-GraphQL… (PR #1989 review, 2026-12-17)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1989 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1989#issuecomment-7822366869). `scripts/loop-land.mjs:187`: [a1:logic][a1:seams][control] The REST fallback runs on any `gh pr create` failure, not only a GraphQL 403, so a non-GraphQL failure can open a duplicate or 422. If the second labels call throws, the PR exists unlabelled and a rerun never labels or claims it.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the fallback first looks for a PR the porcelain already opened, and refused labels are reported while the PR keeps its number.
 
-### [ ] [finding] `loop-land.mjs:175`: The REST PR lookup reads only the first 100 open PRs; with more open, the branch's PR is missed and… (PR #1989 review, 2026-12-17)
+### [x] [finding] `loop-land.mjs:175`: The REST PR lookup reads only the first 100 open PRs; with more open, the branch's PR is missed and… (PR #1989 review, 2026-12-17)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1989 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1989#issuecomment-7822366869). `scripts/loop-land.mjs:175`: [a1:logic][control] The REST PR lookup reads only the first 100 open PRs; with more open, the branch's PR is missed and a second one is attempted.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the REST lookup asks for the branch's own head, so the page size no longer matters.
 
 ### [ ] [tests] `loop-pr.test.mjs:1732`: The test is titled `land:` but never calls `land`; the call-site wiring and the `!number` guard are… (PR #1989 review, 2026-12-17)
 - category: tests
@@ -1864,12 +1880,13 @@
 - detail: MED from the `pass` verdict on #1989 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1989#issuecomment-7822366869). `scripts/loop-pr.test.mjs:1732`: [tests][control] The test is titled `land:` but never calls `land`; the call-site wiring and the `!number` guard are untested.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `loop-pr.test.mjs:1742`: The "printed no PR URL" rethrow and the porcelain-success path through `createPr` are not asserted… (PR #1989 review, 2026-12-17)
+### [x] [tests] `loop-pr.test.mjs:1742`: The "printed no PR URL" rethrow and the porcelain-success path through `createPr` are not asserted… (PR #1989 review, 2026-12-17)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1989 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1989#issuecomment-7822366869). `scripts/loop-pr.test.mjs:1742`: [tests] The "printed no PR URL" rethrow and the porcelain-success path through `createPr` are not asserted, nor is the REST POST payload.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the missing-URL throw, the porcelain answer and the POST payload are asserted.
 
 ### [ ] [tests] `plan-check.test.mjs:316`: Only one pending file edits the list; the carried-forward `list`, the held-file filter and the… (PR #2013 review, 2026-12-17)
 - category: tests
@@ -1878,19 +1895,21 @@
 - detail: MED from the `pass` verdict on #2013 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2013#issuecomment-7822388112). `scripts/__tests__/plan-check.test.mjs:316`: [tests] Only one pending file edits the list; the carried-forward `list`, the held-file filter and the `catch { continue }` path (missing or doubled old text) are not exercised, so a mutation of any of them stays green.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `check-e2e-script-paths.test.mjs:13`: The pass case uses `plan-check.mjs` and `nope.mjs`, neither of which matches the `-e2e.mjs` regex… (PR #2000 review, 2026-12-17)
+### [x] [tests] `check-e2e-script-paths.test.mjs:13`: The pass case uses `plan-check.mjs` and `nope.mjs`, neither of which matches the `-e2e.mjs` regex… (PR #2000 review, 2026-12-17)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2000 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2000#issuecomment-7813229483). `scripts/check-e2e-script-paths.test.mjs:13`: [tests] The pass case uses `plan-check.mjs` and `nope.mjs`, neither of which matches the `-e2e.mjs` regex, so `!rootHas` and `appHas` are never exercised; dropping either would still pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: both cases now name `-e2e.mjs` files.
 
-### [ ] [tests] `check-e2e-script-paths.test.mjs:22`: `run()` and `markdown()` are only tested on the clean real tree; an empty walk or an over-wide SKIP… (PR #2000 review, 2026-12-17)
+### [x] [tests] `check-e2e-script-paths.test.mjs:22`: `run()` and `markdown()` are only tested on the clean real tree; an empty walk or an over-wide SKIP… (PR #2000 review, 2026-12-17)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2000 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2000#issuecomment-7813229483). `scripts/check-e2e-script-paths.test.mjs:22`: [tests] `run()` and `markdown()` are only tested on the clean real tree; an empty walk or an over-wide SKIP would still return `[]` and pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a scratch tree covers the walk, the line number and the skipped folders.
 
 ### [ ] [process] `CRITIQUE.md:495`: 495 of 500 lines, with every remaining banner under MIN_AGE; the next pass goes over budget. (PR #1997 review, 2026-12-17)
 - category: process
@@ -1899,26 +1918,29 @@
 - detail: MED from the `pass` verdict on #1997 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1997#issuecomment-7812791196). `plan/CRITIQUE.md:495`: [control] 495 of 500 lines, with every remaining banner under MIN_AGE; the next pass goes over budget. The spec budget for CANDIDATES (900) disagrees with `BUDGETS` (1900).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `check-msys-rev-path.mjs:10`: `REV_PATH` misses `HEAD~1:`, `HEAD^:`, `HEAD@{1}:`, quoted refs and `git -C dir show ref:path`… (PR #1987 review, 2026-12-17)
+### [x] [finding] `check-msys-rev-path.mjs:10`: `REV_PATH` misses `HEAD~1:`, `HEAD^:`, `HEAD@{1}:`, quoted refs and `git -C dir show ref:path`… (PR #1987 review, 2026-12-17)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1987 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1987#issuecomment-7800190469). `scripts/check-msys-rev-path.mjs:10`: [a1:logic][a1:seams] `REV_PATH` misses `HEAD~1:`, `HEAD^:`, `HEAD@{1}:`, quoted refs and `git -C dir show ref:path`; green today, misses future writes.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the pattern reads `~1`, `^`, `@{1}`, quoted refs and `git -C`.
 
-### [ ] [tests] `check-msys-rev-path.test.mjs:8`: No test pins the `git -C`, `--stat`, `~`/`^` or quoted-ref forms, which the guard misses or only… (PR #1987 review, 2026-12-17)
+### [x] [tests] `check-msys-rev-path.test.mjs:8`: No test pins the `git -C`, `--stat`, `~`/`^` or quoted-ref forms, which the guard misses or only… (PR #1987 review, 2026-12-17)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1987 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1987#issuecomment-7800190469). `scripts/check-msys-rev-path.test.mjs:8`: [tests] No test pins the `git -C`, `--stat`, `~`/`^` or quoted-ref forms, which the guard misses or only passes by accident.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: each form has a case.
 
-### [ ] [tests] `check-msys-rev-path.test.mjs:21`: Fence-state toggling is not pinned (no `~~~` or nested-fence case). (PR #1987 review, 2026-12-17)
+### [x] [tests] `check-msys-rev-path.test.mjs:21`: Fence-state toggling is not pinned (no `~~~` or nested-fence case). (PR #1987 review, 2026-12-17)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1987 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1987#issuecomment-7800190469). `scripts/check-msys-rev-path.test.mjs:21`: [tests] Fence-state toggling is not pinned (no `~~~` or nested-fence case).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a fence closes only on its own marker, with `~~~` and nested cases.
 
 ### [ ] [debt] `loop-land.mjs:179`: The guard is only in `land()`; skills/plot.md, iterate.lanes.md and march.lanes.md open PRs with a… (PR #1986 review, 2026-12-17)
 - category: debt
@@ -1927,12 +1949,13 @@
 - detail: MED from the `pass` verdict on #1986 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1986#issuecomment-7797620793). `scripts/loop-land.mjs:179`: [a1:seams][control] The guard is only in `land()`; skills/plot.md, iterate.lanes.md and march.lanes.md open PRs with a raw `gh pr create`, so the footgun is marked guarded while those paths are not.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `check-checks-registered.mjs:16`: `MARK` matches any `verify-gate` text within 8 lines, so the `# exits 1 on a body the verify-gate… (PR #1985 review, 2026-12-17)
+### [x] [finding] `check-checks-registered.mjs:16`: `MARK` matches any `verify-gate` text within 8 lines, so the `# exits 1 on a body the verify-gate… (PR #1985 review, 2026-12-17)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1985 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1985#issuecomment-7795254600). `scripts/check-checks-registered.mjs:16`: [a1:logic] `MARK` matches any `verify-gate` text within 8 lines, so the `# exits 1 on a body the verify-gate would fail` comment near `skills/iterate.lanes.md:528` and `skills/march.lanes.md:254` satisfies it. The two unguarded `--required --watch` lines pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: only the wait itself or the lesson name counts, and the three snippets it had passed now wait for `verify-gate`.
 
 ### [x] [process] `review-fix.md:64`: A fix round may rewrite the body's `Retro:` token but touches no `plan/` file; from 2026-12-17… (PR #1962 review, 2026-12-16)
 - category: process
@@ -2207,12 +2230,13 @@
 - detail: the report at e1cca02 has the plain deck beat him 83% to 99% of the time, and the half-upgraded one 93% to 99%. He was set at the app's doubled VITAE, where the plain deck wins 27% on even stats (`docs/reports/chapter2-4-enemies.md`).
 - next: T's call, at 321.13. Read the two reports side by side; they use different foe VITAE.
 
-### [ ] [docs] The win-rate report does not say its foes have half the VITAE they have in play (session 004320ff, 2026-12-24)
+### [x] [docs] The win-rate report does not say its foes have half the VITAE they have in play (session 004320ff, 2026-12-24)
 - category: docs
 - impact: 4
 - ease: 7
 - detail: `combat.measured-truth.ts` fights at the authored VITAE, while the app multiplies it by `LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER` (2), or 1.5 up to level 3. `docs/reports/measured/latest.md` says neither, so its win rates read as what a player meets.
 - next: one line in `renderLatest` (`scripts/measured-compare.mjs`) that says so. Measuring at the app's VITAE as well is T's call.
+- closed 2026-12-24: fixed: `renderLatest` says it, and a test pins the line; the next measured run prints it.
 
 ### [ ] [content] An upgrade changes nothing on Scarred Resolve (session 004320ff, 2026-12-24)
 - category: content
@@ -2235,12 +2259,13 @@
 - detail: `tickMercy`, `healsPlus` and `nextHealRadiance` lost their last card in #2202, and `triggerStorm` loses its last with the Elementalist's voted lines (323). They keep their engine code and tests.
 - next: after 321.13 settles the families' lines, delete the ones still unused, with their tests.
 
-### [ ] [debt] `plan/README.md` points at `plan/deadlines.md`, which does not exist (session ccfe163b, 2026-12-24)
+### [x] [debt] `plan/README.md` points at `plan/deadlines.md`, which does not exist (session ccfe163b, 2026-12-24)
 - category: debt
 - impact: 2
 - ease: 8
 - detail: the lanes section says a deadline's date is kept in `plan/deadlines.md`, and the Layout tree lists the file, but there is no such file on main. Found while plotting specs 329 to 335; not a blocker for them.
 - next: either add the file with its header, or take the two mentions out of `plan/README.md` (through a pending file).
+- closed 2026-12-24: fixed: `plan/pending/audit-stale-paths.md` takes both mentions out at settle.
 
 ### [ ] [contract] Two review-pipeline gaps: a merge-job race, and no checks on a stacked PR (session ccfe163b, 2026-12-24)
 - category: contract
@@ -2260,10 +2285,11 @@
 - ease: 6
 - next: fix or rule out each. (1) The run log writes a finished errand inside `turnInQuestStep`, so a questline whose last step pays on victory or on arrival would log none (none shipped does; reported by #2258's builder, not checked again). (2) The `/combat-playtest` sheet's link for bw-k2 deals the ten opening cards, which win about 1% against the Saint since #2266, so a verdict from that row misleads: give the row a drafted deck at level 9, as the "Fight the Saint Beneath at level 9" link in #2266's body does. (3) In a cloud session `verify:visual` cannot start (the image lacks `chromium_headless_shell-1228`: the `playtest-chrome-mismatch` trap at a second entry point), and the mobile verify runs past the 600 second foreground limit, so the builders ran its legs one at a time, jest in three shards, and left the pictures to CI.
 
-### [ ] [docs] Three texts that the Chapter 1 pilot's merges made stale (session ccfe163b, 2026-12-24)
+### [x] [docs] Three texts that the Chapter 1 pilot's merges made stale (session ccfe163b, 2026-12-24)
 - category: docs
 - impact: 2
 - ease: 9
-- next: correct them. (1) `axiomancer-mobile/docs/save-slots-and-settings.md` still lists the STORY MODE row that 331.1 removed, and describes the feedback form that 331.1 hid until 331.4 brings it back. (2) `plan/333-sn1-fights-make-sound.md` and the `plan/CANDIDATES.md` row "Sound: combat and hazards have no music" say there is no new music, but #2254 gave fights and hazards a track at T's word. (3) `docs/reports/hazard-puzzle-curve.md` calls the chapel's puzzle "a placeholder until T picks its puzzle"; T ruled to keep the stand-in (the sentence comes from the generator in `breakwater-puzzles.ts`).
+- next: correct them. (1) `axiomancer-mobile/docs/save-slots-and-settings.md` still lists the STORY MODE row that 331.1 removed. (2) `plan/333-sn1-fights-make-sound.md` and the `plan/CANDIDATES.md` row "Sound: combat and hazards have no music" say there is no new music, but #2254 gave fights and hazards a track at T's word. (3) `docs/reports/hazard-puzzle-curve.md` calls the chapel's puzzle "a placeholder until T picks its puzzle"; T ruled to keep the stand-in (the sentence comes from the generator in `breakwater-puzzles.ts`).
+- closed 2026-12-24: fixed: the settings page, the sound candidate and the chapel sentence are current; spec 333 has since retired.
 
 ## Done

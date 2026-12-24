@@ -379,6 +379,9 @@ export function renderLatest(line) {
       + 'least this close to death, as a fraction of max VITAE). A measurement, not a gate (D57), and not a '
       + 'licence to tune (D88). Cite it with its commit.',
     '',
+    'Every foe fights at its authored VITAE. The app multiplies it (`LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER`, a smaller '
+      + 'factor in the first levels), so a player meets tougher foes than these win rates show.',
+    '',
     ...(wearsPair
       ? [
           'The fighter wears the grey weapon and armor a new run opens with, so the `grey even` column is the '

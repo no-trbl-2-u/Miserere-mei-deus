@@ -10,7 +10,7 @@
 //   node scripts/check-sync-test-yield.mjs
 
 import { readFileSync, readdirSync } from 'node:fs'
-import { join, dirname } from 'node:path'
+import { join, dirname, relative, sep } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 const LONG_MS = 100_000
@@ -44,10 +44,11 @@ function tests(dir, out = []) {
     return out
 }
 
-export function run(root) {
+/** The test files under `root` that starve vitest; `exempt` paths use forward slashes on every platform. */
+export function run(root, exempt = EXEMPT) {
     return tests(join(root, 'axiomancer-mechanics', 'src'))
-        .map(p => p.slice(root.length + 1))
-        .filter(rel => !EXEMPT.includes(rel) && starves(readFileSync(join(root, rel), 'utf8')))
+        .map(p => relative(root, p).split(sep).join('/'))
+        .filter(rel => !exempt.includes(rel) && starves(readFileSync(join(root, rel), 'utf8')))
         .map(rel => `${rel} sets a test timeout of 100s or more with no setImmediate yield (a long synchronous run starves vitest's onTaskUpdate; await new Promise(resolve => setImmediate(resolve)) between chunks)`)
 }
 

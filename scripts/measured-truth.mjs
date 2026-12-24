@@ -129,10 +129,10 @@ function openIssue(title, body) {
   return number
 }
 
-/** The open drift issues, so a run whose report never landed does not file them twice. */
+/** The loop's open issues, drift ones among them, so a run whose report never landed does not file them twice. Read by label: the search index lags a new issue by seconds. */
 function openDriftIssues() {
   const r = spawnSync('gh', [
-    'issue', 'list', '--state', 'open', '--limit', '500', '--search', '"measured drift" in:title', '--json', 'number,title',
+    'issue', 'list', '--state', 'open', '--limit', '1000', '--label', 'loop:opened', '--json', 'number,title',
   ], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] })
   try {
     return JSON.parse(r.stdout)

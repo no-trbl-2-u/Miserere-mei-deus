@@ -13,9 +13,14 @@ test('a --watch next to the verify-gate wait passes', () => {
     assert.deepEqual(findUnguarded(t), [])
 })
 
+test('a comment that only names the gate is no wait', () => {
+    const t = '```\nnode scripts/pr-retro.mjs   # exits 1 on a body the verify-gate would fail\ngh pr checks 5 --required --watch\n```\n'
+    assert.deepEqual(findUnguarded(t), [3])
+})
+
 test('naming the lesson nearby passes; a far-away mention does not', () => {
     assert.deepEqual(findUnguarded('```\ngh pr checks 5 --watch\n# lesson checks-not-yet-registered\n```\n'), [])
-    const far = '```\nverify-gate\n' + '\n'.repeat(12) + 'gh pr checks 5 --watch\n```\n'
+    const far = '```\ngrep -q verify-gate\n' + '\n'.repeat(12) + 'gh pr checks 5 --watch\n```\n'
     assert.deepEqual(findUnguarded(far), [15])
 })
 

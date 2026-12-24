@@ -380,6 +380,7 @@ for a fix with no brief); the title names the claim (`AUDIT <id>` or
 ### Step 7 — Watch the PR's checks
 
 ```bash
+until gh pr checks loop/iterate-<slug> --repo "$GH_REPO" 2>/dev/null | grep -q verify-gate; do sleep 10; done
 gh pr checks loop/iterate-<slug> --repo "$GH_REPO" --required --watch --fail-fast
 ```
 
@@ -525,6 +526,7 @@ git commit -m "<category>: <subject>"
 git push -u origin loop/iterate-<slug>
 node scripts/pr-retro.mjs --body-file "$body"   # exits 1 on a body the verify-gate would fail: fix the body first
 gh pr create --label loop:pr --label "size:<S|M|L>" --label "area:<area>" --base main --body-file "$body" ...
+until gh pr checks loop/iterate-<slug> 2>/dev/null | grep -q verify-gate; do sleep 10; done
 gh pr checks loop/iterate-<slug> --required --watch --fail-fast
 
 # Issue mirror

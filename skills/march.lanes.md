@@ -251,6 +251,7 @@ node scripts/pr-retro.mjs --body-file "$body"   # exits 1 on a body the verify-g
 gh pr create --repo "$GH_REPO" --base main --head "loop/<verb>-<slug>" \
   --label loop:pr --label "size:<S|M|L>" --label "area:<area>" \
   --title "<subject naming the claim>" --body-file "$body"
+until gh pr checks "loop/<verb>-<slug>" --repo "$GH_REPO" 2>/dev/null | grep -q verify-gate; do sleep 10; done
 gh pr checks "loop/<verb>-<slug>" --repo "$GH_REPO" --required --watch --fail-fast
 ```
 

@@ -41,10 +41,10 @@ own loop shape with its own cadence.
    wc -l plan/bearings.md plan/CRITIQUE.md identity/footguns.md plan/reflexes.md
    ```
 
-2. **CRITIQUE.md — prune the closed.** The closed rows (pass
-   banners and `## Done` rows) are moved, never deleted, by the
-   scripted prune below: a ticked row moves once old enough, and
-   an open row and a row with no readable date never move.
+2. **CRITIQUE.md — prune the closed.** The old pass banners are
+   moved by the scripted prune below. It leaves `## Done` rows
+   alone: `node scripts/plan/state.mjs compact --write` drops
+   those closed more than 30 days ago (git keeps them).
    Nothing is deleted by hand. The
    `## Pending` section's open rows are never pruned. Recurring findings (same defect observed
    across ≥3 passes, e.g. a spacing nit that re-fires every
@@ -60,7 +60,7 @@ own loop shape with its own cadence.
    finished and old rows (ticked `plan/AUDIT.md` rows, `plan/CANDIDATES.md` items under
    Rejected and Considered, `plan/CRITIQUE.md` pass banners, the oldest lines of
    `plan/notes.md` past 150) to `plan/ARCHIVE-queues.md`. Never move one by hand: an open
-   row and a row with no readable date never move; a ticked row moves once old enough,
+   row and a row with no readable date never move; a ticked AUDIT row moves once old enough,
    under whatever heading it sits. This is the one
    exception to rule 4 (git is the archive): `plan/ARCHIVE-queues.md` is append-only and
    exempt from every size budget. The budgets and ages are exported constants of the

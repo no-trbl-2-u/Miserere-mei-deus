@@ -146,6 +146,7 @@ test('historyLine: stamps the report and slims each cell', () => {
 
 test('renderLatest: stamped header, generated note and a row per fight', () => {
   const md = renderLatest(line([cell(), cell({ fight: 'bw-2/float-eye', isBoss: false, winRate: 1 })]))
+  assert.match(md, /Every foe fights at its authored VITAE\. The app multiplies it/)
   assert.match(md, /measured at bbbbbbb, 2026-10-13, 300 runs, seed 1/)
   assert.match(md, /do not edit/)
   assert.match(md, /\| bw-17\/death-beholder \(door\) \| L2 v L1 \| 50% \/ 0\.10 \|/)

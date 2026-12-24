@@ -90,8 +90,7 @@ change and a corrupt save leave it alone.
 | HAPTICS | on · off | `lib/platform/haptics.ts` — `hapticsAllowed()` reads the store synchronously |
 | MUSIC (switch) | on · off | `musicOn` (default on, an old save reads as on); off pauses the music through `decideMusic`, the volume below is kept; RESET SETTINGS turns it on |
 | MUSIC VOLUME | 0–100 | `components/BackgroundMusic.tsx` — T's theme loops under exploration and the combat track under a fight (staged through its summary, until the player leaves the fight screen) and under a live hazard; a track resumes from where it stopped (`state/presenters/music.engine.ts`, which also holds the track table) |
-| SOUND EFFECTS | 0–100 | persisted only — **no sound effects play yet**; the screen says so |
-| STORY MODE | — | listed as COMING SOON, disabled; nothing persisted |
+| SOUND EFFECTS | 0–100 | `lib/platform/audio.ts` — `playEffect` reads it for each short fight sound; 0 plays nothing |
 | SAVE & RETURN TO TITLE *(in a run)* | — | `returnToTitleAction` (save + flush) then `/?menu=1` |
 | RESET SETTINGS | — | confirmation, then `settingsStore.reset()` |
 

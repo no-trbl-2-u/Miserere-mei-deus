@@ -23,6 +23,19 @@ test('prose outside a fence and a plain git show are not flagged', () => {
     assert.deepEqual(findUnguarded('```\ngit show HEAD~1 --stat\n```\n'), [])
 })
 
+test('relative, quoted and `-C` forms are flagged', () => {
+    for (const cmd of ['git show HEAD~1:a.md', 'git show HEAD^:a.md', 'git show HEAD@{1}:a.md', 'git show "origin/main:a.md"', "git show 'origin/main:a.md'", 'git -C ../x show origin/main:a.md', 'git show --stat HEAD:a.md']) {
+        assert.deepEqual(findUnguarded(`\`\`\`\n${cmd}\n\`\`\`\n`), [2], cmd)
+    }
+})
+
+test('a fence closes only on its own marker, and prose after it is not flagged', () => {
+    const bad = 'git show HEAD:a.md'
+    assert.deepEqual(findUnguarded(`~~~\n${bad}\n~~~\n${bad}\n`), [2])
+    assert.deepEqual(findUnguarded(`\`\`\`\`md\n\`\`\`bash\n${bad}\n\`\`\`\n${bad}\n\`\`\`\`\n${bad}\n`), [3, 5])
+    assert.deepEqual(findUnguarded(`~~~\n\`\`\`\n${bad}\n~~~\n${bad}\n`), [3])
+})
+
 test('the repo is clean', () => {
     assert.deepEqual(run(join(dirname(fileURLToPath(import.meta.url)), '..')), [])
 })

@@ -111,7 +111,7 @@ Before → after, every deck, even spread, live VITAE.
 
 ## The lords against the player's level
 
-Each lord sits at the level a full clear brings to his door: collier L21 v L21; beaconward L27 v L27; creditor L31 v L31.
+The level a full clear brings to each lord's door, against the lord's own (the searches above set the player at the lord's level): collier L21 v L21; beaconward L27 v L27; creditor L31 v L31.
 
 ## At measured VITAE
 

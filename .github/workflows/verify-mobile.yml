@@ -24,6 +24,8 @@ on:
       # The reachability drive reads the feature map, so a regenerated map
       # re-runs it (phase FM1d).
       - 'docs/feature-map/features.json'
+      # `assets:check` compares the credits module with these records.
+      - 'docs/licences/**'
   pull_request:
     branches: [main]
     paths:
@@ -33,6 +35,7 @@ on:
       - 'scripts/check-worklets.test.mjs'
       - 'docs/art-catalog.json'
       - 'docs/feature-map/features.json'
+      - 'docs/licences/**'
   schedule:
     - cron: '13 7 * * 0'
   workflow_dispatch:
@@ -132,6 +135,15 @@ jobs:
       # reach main before it fired. Run it here beside the worklet guard.
       - name: Check walk testids exist in app source
         run: node scripts/check-walk-testids.mjs
+
+      # Same reason: the feature map lists the app's test files, so a mobile-only
+      # PR that adds one would turn main's root lane red.
+      - name: Check the feature map is current
+        run: node scripts/feature-map.mjs --check && node scripts/feature-map-render.mjs --check
+
+      # Same reason: the latch guard reads the app's `*Gate.tsx` files.
+      - name: Check route gates hold a latch
+        run: node scripts/check-gate-latch.mjs
 
       - name: Test E2E scope classifier
         run: node --test scripts/ci-e2e-scope.test.mjs

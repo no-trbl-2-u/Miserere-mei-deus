@@ -9,7 +9,17 @@ test('a gate that pushes with no latch fails', () => {
 })
 
 test('a latched gate passes', () => {
-    assert.equal(unlatched("const pushed = useRef(false); useEffect(() => { router.push('/a') })"), false)
+    assert.equal(unlatched("const pushed = useRef(false)\nuseEffect(() => {\nif (pushed.current) return\npushed.current = true\nrouter.push('/a') })"), false)
+})
+
+test('a ref that is no latch does not pass for one', () => {
+    assert.equal(unlatched("const routerRef = useRef(router)\nrouterRef.current = router\nuseEffect(() => { if (x) router.push('/a') }, [x, router])"), true)
+})
+
+test('every way of reaching the router counts as a push', () => {
+    for (const nav of ["routerRef.current.push('/a')", "router?.push('/a')", "router.replace('/a')", "const { push } = useRouter(); push('/a')"]) {
+        assert.equal(unlatched(`useEffect(() => { if (x) ${nav} })`), true, nav)
+    }
 })
 
 test('a file that never navigates passes', () => {

@@ -12,7 +12,8 @@ import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
 export const WINDOW = 8
-const MARK = /verify-gate|checks-not-yet-registered/
+// The wait itself (`... | grep -q verify-gate`), or prose that says to wait; a comment that only names the gate is no wait.
+const MARK = /grep\b.*verify-gate|once verify-gate is listed|checks-not-yet-registered/
 
 export function findUnguarded(text) {
     const lines = text.split(/\r?\n/)
