@@ -102,11 +102,9 @@ const ENTRIES: Entry[] = [
         }) }) },
     // The trigger does not grow the STORM (the sims' reading).
     // The Spell law (T, 2026-10-24): the STORM is triggered twice, not once.
-    { slot: 'P-05', option: 'b', name: 'Call Lightning Twice', type: 'spell', color: RED, rank: 2, spellLaw: { stormTick: 4 }, program: u => ({
-        free: L(`STORM ${u.i(1)}, DEAL = foe's STORM`, c => {
-            const s0 = c.q.storm; c.storm(u.i(1)); c.deal(0, { plus: s0 + u.i(1) });
-        }),
-        paid: L("The foe loses VITAE = foe's STORM, twice. EXILE", c => { c.triggerStorm(); c.triggerStorm(); }, EX) }) },
+    { slot: 'P-05', option: 'b', name: 'Call Lightning Twice', type: 'spell', color: RED, rank: 2, spellLaw: { deal: 4 }, program: u => ({
+        free: L(`STORM ${u.i(2)}`, c => { c.storm(u.i(2)); }),
+        paid: L("DEAL 2× foe's STORM. EXILE", c => { c.deal(2 * c.q.storm, { exact: true }); }, EX) }) },
     { slot: 'P-06', option: 'b', name: 'Ride the Gale', type: 'skill', color: BLUE, rank: 3, program: u => ({
         free: L(`GUARD {guard:${u.m(3)}}, DRAW 1`, c => { c.guard(u.m(3)); c.draw(1); }),
         paid: L(`GUARD {guard:${u.m(5)}} + the foe's STORM, DRAW 1`, c => {
@@ -118,13 +116,11 @@ const ENTRIES: Entry[] = [
             const frozen = c.q.frozen;
             c.deal(u.m(5)); c.inferno(u.i(2) * (frozen ? 2 : 1), 'both');
         }) }) },
-    { slot: 'P-08', option: 'b', name: 'Stir the Thundersnow', type: 'skill', color: PURPLE, rank: 3, program: () => ({
-        free: L("GUARD = foe's BLIZZARD + STORM", c => { c.guard(0, { plus: c.q.blizzard + c.q.storm }); }),
+    { slot: 'P-08', option: 'b', name: 'Stir the Thundersnow', type: 'skill', color: PURPLE, rank: 3, program: u => ({
+        free: L(`BLIZZARD ${u.i(2)}, STORM ${u.i(1)}`, c => { c.blizzard(u.i(2)); c.storm(u.i(1)); }),
         paid: L("2× foe's BLIZZARD, 2× foe's STORM", c => { c.doubleBlizzardAndStorm(); }) }) },
     { slot: 'P-09', option: 'a', name: 'Hurl Your Fire', type: 'attack', color: RED, rank: 3, program: u => ({
-        free: L(`DEAL {deal:${u.m(2)}} + your INFERNO`, c => {
-            c.deal(u.m(2), { plus: c.q.yourInferno });
-        }),
+        free: L(`INFERNO ${u.i(2)}, STORM ${u.i(1)}`, c => { c.inferno(u.i(2), 'both'); c.storm(u.i(1)); }),
         paid: L(`DEAL {deal:${u.m(4)}} + your INFERNO + the foe's STORM`, c => {
             c.deal(u.m(4), { plus: c.q.yourInferno + c.q.storm });
         }) }) },
@@ -179,7 +175,9 @@ const ENTRIES: Entry[] = [
 
     // ── MISC: related utility ────────────────────────────────────────────────
     { slot: 'M-01', option: 'a', name: 'Douse the Flames', type: 'skill', color: BLUE, rank: 3, program: () => ({
-        free: L('Remove your INFERNO', c => { c.removeYourInferno(); }),
+        free: L('HEAL 1× your INFERNO, remove your INFERNO', c => {
+            c.heal(0, { plus: c.q.yourInferno }); c.removeYourInferno();
+        }),
         paid: L('HEAL 2× your INFERNO, remove your INFERNO', c => {
             c.heal(0, { plus: 2 * c.q.yourInferno }); c.removeYourInferno();
         }) }) },
@@ -215,8 +213,10 @@ const ENTRIES: Entry[] = [
         `STORM ${u.i(1)}, DRAW 1`,
         c => { c.storm(u.i(1)); c.draw(1); }) },
     { slot: 'M-09', option: 'c', name: 'Spit Fire', type: 'skill', color: BLUE, rank: 3, program: () => ({
-        free: L('Move half your INFERNO to the foe', c => { c.moveYourInferno('half'); }),
-        paid: L('HEAL = your INFERNO, move all your INFERNO to the foe', c => {
+        free: L('HEAL = half your INFERNO, move half your INFERNO to the foe', c => {
+            c.heal(0, { plus: Math.floor(c.q.yourInferno / 2) }); c.moveYourInferno('half');
+        }),
+        paid: L('HEAL = your INFERNO, move 1× your INFERNO to the foe', c => {
             c.heal(0, { plus: c.q.yourInferno }); c.moveYourInferno('all');
         }) }) },
     // T's own card, written in sitting 3's general note.
