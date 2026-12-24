@@ -99,6 +99,20 @@
 
 ## Pending
 
+### [ ] [tests] `elementalist.engine.test.ts:299`: The P-05 PAID case passes on the base commit (10 damage, STORM left at 5, EXILE). (PR #2240 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2240 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2240#issuecomment-8018523657). `axiomancer-mechanics/src/Cards/e2e/elementalist.engine.test.ts:299`: [tests] The P-05 PAID case passes on the base commit (10 damage, STORM left at 5, EXILE). No test sets WARD or VULNERABLE on the foe, so the stated change (WARD soaks it, VULNERABLE raises it) is unasserted.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `elementalist.engine.test.ts:280`: The new FREE lines for P-05, P-08, P-09 and M-04 are checked only as printed text; no test plays… (PR #2240 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2240 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2240#issuecomment-8018523657). `axiomancer-mechanics/src/Cards/e2e/elementalist.engine.test.ts:280`: [tests] The new FREE lines for P-05, P-08, P-09 and M-04 are checked only as printed text; no test plays them and checks the resulting weather, so a FREE line whose text and program disagree would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `PR body:A1`: The A1 line says "from at least 200 runs, proven by" the two test files. (PR #2245 review, 2026-12-24)
 - category: tests
 - impact: 5
