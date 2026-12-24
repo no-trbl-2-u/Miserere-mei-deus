@@ -1392,6 +1392,16 @@ it.
 
 - **A painted wordmark, only if T wants one.** Brief: "Miserere Mei, Deus" lettered by hand as an uncial, like the display capitals of an early gospel book; parchment ivory with one rubricated initial M in the oxblood of the combat intent; no gold, no blackletter, no frame. It must read at 180 points wide on a phone splash. Prompt: "Hand-lettered title 'Miserere Mei, Deus' in an insular uncial script like the display capitals of an early medieval gospel book. Ivory parchment-coloured ink strokes with a slightly rough quill edge, the first capital M rubricated in deep oxblood red with a thin ink outline. Transparent background (or pure black #000000 if transparency is not possible). One line, centred, no extra ornament, no frame, no gold, no gothic blackletter, no drop shadow. Wide landscape, 2400 x 400."
 
+### [ ] [owner] Follow-ups carried from spec 333 when it retired: Fights make sound: seven placeholder effects and a slider that works
+- proposed: 2026-12-24, settle retired spec 333 (its last close's `absorb:`); kept verbatim, some may already be done, T triages
+- source signals: the Follow-ups section of `plan/333-sn1-fights-make-sound.md`, deleted in the settle commit that added this row.
+- proposed scope: none yet; each is plotted on its own.
+
+#### Follow-ups (out of scope)
+
+- Fight and hazard music (the rest of the "Sound past one track" candidate), and T's own fight track if T makes one.
+- Final effects to replace the seven placeholders.
+
 ## Promoted
 
 Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_CANDIDATES_2026.md`.
