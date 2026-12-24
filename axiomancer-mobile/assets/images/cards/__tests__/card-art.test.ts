@@ -82,4 +82,15 @@ describe('card art registry', () => {
         // The sweep reached one, two and three upgrades.
         expect(new Set(deepest.values())).toEqual(new Set([1, 2, 3]));
     });
+
+    it('draws some paintings mirrored and some not, and holds a known id of each', () => {
+        const bases = [...new Set([...STARTING_CARD_IDS, ...CARD_LANES.flatMap((lane) => lane.cardIds)])];
+        const mirrored = bases.filter((id) => artMirrored(id));
+        expect(mirrored.length).toBeGreaterThan(0);
+        expect(mirrored.length).toBeLessThan(bases.length);
+        expect(artMirrored('pledge')).toBe(true);
+        expect(artMirrored('grey-strike')).toBe(false);
+        expect(artMirrored('pledge+')).toBe(true);
+        expect(artMirrored('grey-strike+')).toBe(false);
+    });
 });
