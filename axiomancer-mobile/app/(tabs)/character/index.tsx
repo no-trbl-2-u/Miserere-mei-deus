@@ -270,13 +270,11 @@ export default function CharacterScreen() {
       </View>
 
       {/* Afflictions & Blessings */}
-      <View style={styles.section} accessible accessibilityLabel={vm.a11y.effects}>
-        <SelfHeading variant="quatrefoil">✠ AFFLICTIONS &amp; BLESSINGS</SelfHeading>
-        <View style={styles.effectsList}>
-          {vm.effects.length === 0 ? (
-            <Text style={styles.emptyLabel}>{vm.emptyEffectsMessage}</Text>
-          ) : (
-            vm.effects.map((e) => (
+      {vm.showEffects && (
+        <View style={styles.section} accessible accessibilityLabel={vm.a11y.effects}>
+          <SelfHeading variant="quatrefoil">✠ AFFLICTIONS &amp; BLESSINGS</SelfHeading>
+          <View style={styles.effectsList}>
+            {vm.effects.map((e) => (
               // Wrap the affliction/blessing row in a TooltipTarget so a
               // tap fires the kind:'effect' content (reads engine
               // `Effect.payload` for the stat-effect line + accent). id is the engine
@@ -310,10 +308,10 @@ export default function CharacterScreen() {
                   </View>
                 </View>
               </TooltipTarget>
-            ))
-          )}
+            ))}
+          </View>
         </View>
-      </View>
+      )}
 
       {/* Equipment lives in the SATCHEL tab; the SELF sheet keeps to
           identity + stats so it fits one screen. */}
@@ -379,7 +377,6 @@ const useStyles = makeStyles((AXM) => ({
   baseStatLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, letterSpacing: 0, color: AXM.bone, marginTop: 3 },
   baseStatValue: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: 32, color: AXM.sulfur, lineHeight: 34, marginTop: 2 },
   effectsList: { marginTop: 4, gap: 4 },
-  emptyLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 12, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing, textTransform: 'uppercase' },
   effectRow: { flexDirection: 'row', gap: 8, alignItems: 'center', borderWidth: 1, padding: 5, paddingHorizontal: 7 },
   effectTopRow: { flexDirection: 'row', justifyContent: 'space-between' },
   effectName: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 13, color: AXM.parchment, letterSpacing: TYPE_ROLES.title.letterSpacing},
