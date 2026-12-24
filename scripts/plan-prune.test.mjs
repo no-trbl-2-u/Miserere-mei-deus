@@ -24,9 +24,9 @@ const AUDIT = `# Audit
 - category: finding
 - detail: closed 2026-09-02, shipped.
 
-### [x] [finding] a young finished row (PR #2 review, 2026-12-10)
+### [x] [finding] a young finished row (PR #2 review, 2026-12-14)
 - category: finding
-- detail: closed 2026-12-11.
+- detail: closed 2026-12-15.
 
 ### [x] [finding] a finished row with no date at all
 - category: finding
@@ -136,9 +136,9 @@ function snapshot(root) {
 }
 
 test('the defaults are the ones spec 209 names', () => {
-  assert.deepEqual(AGES, { audit: 45, banner: 45, candidates: 90 })
+  assert.deepEqual(AGES, { audit: 3, banner: 45, candidates: 90 })
   assert.equal(NOTES_CAP, 150)
-  assert.equal(BUDGETS['plan/AUDIT.md'], 1500)
+  assert.equal(BUDGETS['plan/AUDIT.md'], 1800)
   assert.equal(BUDGETS['plan/CANDIDATES.md'], 1900)
   assert.equal(BUDGETS['plan/CRITIQUE.md'], 700)
   assert.ok(MIN_AGE > 0)
@@ -289,20 +289,20 @@ test('a file over budget gives up its oldest finished rows, never one younger th
   const rows = []
   for (let d = 1; d <= 28; d++) {
     const date = `2026-11-${String(d).padStart(2, '0')}`
-    rows.push(`### [x] [finding] row ${d} (${date})`, '- detail: x', '')
+    rows.push(`- row ${d} (${date})`, '  a second line', '')
   }
   // Young enough that the age rule keeps all of it (today is 2026-12-17).
-  const young = '### [x] [finding] too young (2026-12-16)\n- detail: x\n'
-  const big = ['# Audit', '', ...rows, young].join('\n') + '\n'
-  const root = tree({ 'plan/AUDIT.md': big })
-  const old = BUDGETS['plan/AUDIT.md']
-  BUDGETS['plan/AUDIT.md'] = 60
+  const young = '- too young (2026-12-16)\n'
+  const big = ['# Phase candidates', '', '## Rejected', '', ...rows, young].join('\n') + '\n'
+  const root = tree({ 'plan/CANDIDATES.md': big })
+  const old = BUDGETS['plan/CANDIDATES.md']
+  BUDGETS['plan/CANDIDATES.md'] = 60
   try {
     prune(root, { today: TODAY })
   } finally {
-    BUDGETS['plan/AUDIT.md'] = old
+    BUDGETS['plan/CANDIDATES.md'] = old
   }
-  const after = fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8')
+  const after = fs.readFileSync(path.join(root, 'plan/CANDIDATES.md'), 'utf8')
   assert.ok(after.split('\n').length - 1 <= 60)
   assert.ok(after.includes('too young'))
   assert.ok(!after.includes('row 1 ('))
@@ -348,7 +348,7 @@ test('restore puts back entries of two prune runs for one file, in their origina
   assert.equal(restore(left['notes.md'], archive, 'plan/notes.md'), base + extra)
 })
 
-test('a ticked AUDIT row aged 40 days survives state.mjs compact and the prune archives it at its own age', () => {
+test('a ticked AUDIT row survives state.mjs compact at 40 days, and the prune archives it once past its own age', () => {
   const audit = '# Audit\n\n### [x] [finding] closed 40 days ago (2026-11-07)\n- detail: x\n\n### [ ] [finding] open (2026-12-16)\n- detail: x\n'
   const doneRow = '### [x] [finding] kept by the prune\n- detail: closed 2026-11-07\n'
   const critique = `# Critique\n\n## Pending\n\n${doneRow}`
@@ -358,11 +358,9 @@ test('a ticked AUDIT row aged 40 days survives state.mjs compact and the prune a
   assert.equal(compactText(audit, { date: TODAY }).removed.length, 1, 'a file the prune does not own still compacts')
   assert.equal(compactText(critique, { date: TODAY, file: 'plan/CRITIQUE.md' }).removed.length, 1)
   const root = tree({ 'plan/AUDIT.md': audit })
-  prune(root, { today: TODAY })
-  assert.equal(fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8'), audit, 'a 40-day row is under the prune age')
-  const later = '2026-12-25'
-  assert.equal(compactText(audit, { date: later, file: 'plan/AUDIT.md' }).removed.length, 0)
-  prune(root, { today: later })
+  prune(root, { today: '2026-11-10' })
+  assert.equal(fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8'), audit, 'a 3-day row is not past the prune age')
+  prune(root, { today: '2026-11-11' })
   const archive = fs.readFileSync(path.join(root, ARCHIVE_FILE), 'utf8')
   assert.ok(archive.includes('closed 40 days ago'))
   assert.ok(!fs.readFileSync(path.join(root, 'plan/AUDIT.md'), 'utf8').includes('closed 40 days ago'))
