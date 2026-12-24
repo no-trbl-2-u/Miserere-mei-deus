@@ -1036,3 +1036,4 @@
 - 2026-12-24 · 335.1 (alias: DB1a) · Sim reports Chapter 1 XP by source and Saint wins · ce005b94..ee146a75 (#2245)
 - 2026-12-23 · 323.13 (alias: LS1m) · the Elementalist's six voted cards ship · 7fe7ddfc..eee858a3 (#2240)
 - 2026-12-24 · 329.2 (alias: LD1b) · Finished errands keep their words; empty keepsakes block gone · 64388136..64388136 (#2246)
+- 2026-12-24 · 331.1 (alias: SE1a) · Settings shows no Story Mode or feedback row · de75eecf..de75eecf (#2247)

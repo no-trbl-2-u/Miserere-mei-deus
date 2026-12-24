@@ -65,7 +65,6 @@
 
 ## Acceptance
 
-- **A1** Settings shows no Story Mode row and no feedback row; the settings tests pin both absences while `FEEDBACK_ENABLED` is false.
 - **A2** Settings has a CREDITS row that opens a sheet with the four groups; the game-icons attribution text matches its licence file.
 - **A3** A test fails when an asset's provenance names a licence that asks for credit and the sheet's data has no line for it.
 - **A7** With the flag on, a submitted draft is posted once, the form says thanks and clears; a failed post keeps the draft and says it was not sent.
@@ -81,11 +80,9 @@ None. T answered every call on 2026-12-24.
 
 ## Chunks
 
-Measure: 4 open · 3 closed · next A8
+Measure: 3 open · 4 closed · next A8
 
-- [ ] **331.1** The Story Mode row and the dead feedback box leave Settings · S · closes A1 · needs — · alias: SE1a
-  - Owns: mobile `components/settings/SettingsBody.tsx`, `state/presenters/settings.engine.ts`, `state/settings.ts` (a comment), `state/e2e/settings.screen.test.tsx`, the two settings engine tests.
-- [ ] **331.2** A credits sheet, built from the provenance files · M · closes A2, A3 · needs 331.1 · alias: SE1b
+- [ ] **331.2** A credits sheet, built from the provenance files · M · closes A2, A3 · needs — · alias: SE1b
   - Owns: new mobile `components/settings/CreditsSheet.tsx`, a new generator under `axiomancer-mobile/scripts/` with its test and its generated data module, `SettingsBody.tsx` (one row), `settings.engine.ts` (the words), `state/e2e/settings.screen.test.tsx`.
   - The generator joins `assets:check`, so `verify` catches a stale data module.
 - [ ] **331.4** The app sends feedback and the box returns · M · closes A7 · needs 331.2, 163.2 · alias: SE1d
