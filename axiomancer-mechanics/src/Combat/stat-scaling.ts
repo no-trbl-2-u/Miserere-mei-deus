@@ -180,7 +180,9 @@ export function scaleCardForStats(card: Card, stats: BaseStats | undefined): Car
     // the stats, so the scaled copy drops it: the face falls back to the text
     // generated from the scaled mechanics (P0-truth: the printed number is the
     // applied number). A card with no mechanics or effects has nothing to
-    // generate from, so its authored sentence stays.
+    // generate from, so its authored sentence stays. The Pledge's PAID line is
+    // a debt rider with no paid numbers to scale, so it keeps its sentence too,
+    // or the face would read "utility".
     if (card.specialMechanics?.length || card.combatEffects?.length) delete out.paidSummary;
     if (card.specialMechanics) out.specialMechanics = card.specialMechanics.map(mechanic);
     if (card.combatEffects) {

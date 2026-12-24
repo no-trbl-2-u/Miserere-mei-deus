@@ -19,6 +19,8 @@ import { playCombatCard, handCards } from '../combat.engine';
 import { cardLibrary } from '../../Cards/cards.library';
 import { CARD_SPECIAL_MECHANIC_KINDS } from '../../Cards/types';
 import { lookupEffect, applyEffect } from '../../Effects';
+import { PLEDGE_CARD } from '../../Cards/library/enemy-curses.cards';
+import { paidFaceLine } from '../combat.cards';
 import { getDamageTakenMultiplier } from '../effects';
 import {
     scaleAmount, MECHANIC_SCALING, RIDER_SCALING, PAYLOAD_SCALING,
@@ -240,5 +242,11 @@ describe('S3 — the hand prints final numbers (display only)', () => {
     it('play still executes the library card: a scaled face never double-scales', () => {
         // 47 body: the face prints 47 and the hit lands 47, not 47 × 9.4.
         expect(hitOf(paid('grey-strike', [47, 5, 5]))).toBe(47);
+    });
+
+    it('the Pledge keeps its authored PAID line at non-neutral stats', () => {
+        const scaled = scaleCardForStats(PLEDGE_CARD, { body: 20, mind: 5, heart: 5 });
+        expect(scaled.paidSummary).toBe('Repay: his debt falls 1');
+        expect(paidFaceLine(scaled, lookupEffect)).toBe('Repay: his debt falls 1');
     });
 });

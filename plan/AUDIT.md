@@ -56,15 +56,13 @@
 - category: review-finding
 - impact: 5
 - ease: 8
-- next: `doorBossSlug` in `axiomancer-mechanics/src/Game/act1-progression.test.ts:11` and `doorBoss()` in `src/CLI/act1-progression.cli.ts:28` return `death-beholder` for every door not on `bw-`. The Collier now holds cw-17, and the Beaconward and the Creditor take bc-15 and ld-16. Map each door to the foe the fight ledger pins there.
-- closed 2026-12-24: already fixed on main: the door tests and `doorBoss()` both read the foe from `act1FightLedger`.
+- next: `doorBossSlug` in `axiomancer-mechanics/src/Game/act1-progression.test.ts:11` and `doorBoss()` in `src/CLI/act1-progression.cli.ts:28` return `death-beholder` for every door not on `bw-`. The Collier now holds cw-17, and the Beaconward and the Creditor take bc-15 and ld-16. Map each door to the foe the fight ledger pins there. Closed 2026-12-24: not reproduced, `doorBoss()` already reads the ledger and the test names no Death Beholder.
 
 ### [x] [MED] The Pledge's PAID face reads "utility" at non-neutral stats (review of #2115, 321.1)
 - category: review-finding
 - impact: 6
 - ease: 7
-- next: the Pledge's PAID line lives only in `paidSummary`, and `scaleCardForStats` (`Combat/stat-scaling.ts`) deletes it at non-neutral stats, so `paidText` falls back to 'utility' (`combat.cards.ts:264`). Keep the summary through scaling, or give the Pledge a paid effect. Add a test that prints the Pledge at non-neutral stats. File: `axiomancer-mechanics/src/Cards/library/enemy-curses.cards.ts:41`.
-- closed 2026-12-24: fixed: a card with nothing to generate a PAID line from keeps its authored one at any stats; `stat-scaling.engine.test.ts` prints the Pledge at non-neutral stats.
+- next: the Pledge's PAID line lives only in `paidSummary`, and `scaleCardForStats` (`Combat/stat-scaling.ts`) deletes it at non-neutral stats, so `paidText` falls back to 'utility' (`combat.cards.ts:264`). Keep the summary through scaling, or give the Pledge a paid effect. Add a test that prints the Pledge at non-neutral stats. File: `axiomancer-mechanics/src/Cards/library/enemy-curses.cards.ts:41`. Closed 2026-12-24: `scaleCardForStats` keeps `paidSummary` when the card has no mechanics or effects to scale; pinned in `stat-scaling.engine.test.ts`.
 
 ### [x] [MED] No test plays the Pledge under TANGLE or the curfew; the FREE test does not pin GUARD 6 / DEAL 6 (review of #2115, 321.1)
 - category: review-finding
