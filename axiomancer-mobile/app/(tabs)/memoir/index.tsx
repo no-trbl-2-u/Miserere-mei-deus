@@ -273,16 +273,12 @@ export default function MemoirScreen() {
                     <Text style={styles.remainsLine} testID="memoir-souls-line">
                         {vm.remains.soulsLine}
                     </Text>
-                    <View style={styles.questGroup}>
-                        <SectionLabel size={9} color={AXM.bone}>
-                            {vm.remainsKeepsakesEyebrow}
-                        </SectionLabel>
-                        {vm.remains.keepsakes.length === 0 ? (
-                            <Text style={styles.emptyLine} testID="memoir-keepsakes-empty">
-                                {vm.emptyKeepsakes}
-                            </Text>
-                        ) : (
-                            vm.remains.keepsakes.map((label, index) => (
+                    {vm.remains.showKeepsakes && (
+                        <View style={styles.questGroup} testID="memoir-keepsakes">
+                            <SectionLabel size={9} color={AXM.bone}>
+                                {vm.remainsKeepsakesEyebrow}
+                            </SectionLabel>
+                            {vm.remains.keepsakes.map((label, index) => (
                                 <Text
                                     key={`${index}-${label}`}
                                     style={styles.keepsakeLine}
@@ -290,9 +286,9 @@ export default function MemoirScreen() {
                                 >
                                     {label}
                                 </Text>
-                            ))
-                        )}
-                    </View>
+                            ))}
+                        </View>
+                    )}
                 </View>
             </ScrollView>
         </ScreenBg>
