@@ -1039,3 +1039,4 @@
 - 2026-12-24 · 331.1 (alias: SE1a) · Settings shows no Story Mode or feedback row · de75eecf..de75eecf (#2247)
 - 2026-12-24 · 330.4 (alias: ES1d) · A tapped locked square answers No one answers yet · c6e91662..c6e91662 (#2248)
 - 2026-12-24 · 330.3 (alias: ES1c) · A map shows its description on arrival and name tap · 5dd4a10c..5dd4a10c (#2249)
+- 2026-12-24 · 333.1 (alias: SN1a) · A sound effect can play once at the slider's level · 7645863f..7645863f (#2250)
