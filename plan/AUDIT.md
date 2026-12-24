@@ -1574,12 +1574,13 @@
 - detail: MED from the `pass` verdict on #2063 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2063#issuecomment-7873104308). `axiomancer-mobile/state/presenters/__tests__/hazard-stakes.engine.test.ts:43`: [tests] The call-site wiring that passes the place in (`app/hazard/index.tsx`, `HazardPuzzleNodeBoard.tsx`) is not covered; reverting either leaves tests green
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `pr-unstick.mjs:81`: `check-runs?filter=all` keeps old failed attempts; `checksGreen` forgives only a replaced… (PR #2048 review, 2026-12-19)
+### [x] [finding] `pr-unstick.mjs:81`: `check-runs?filter=all` keeps old failed attempts; `checksGreen` forgives only a replaced… (PR #2048 review, 2026-12-19)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2048 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2048#issuecomment-7872235141). `scripts/pr-unstick.mjs:81`: [a1:logic][a1:seams][control] `check-runs?filter=all` keeps old failed attempts; `checksGreen` forgives only a replaced `cancelled` run, so a failure re-run green on the same head never unsticks (use `filter=latest`)
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a red run is forgiven once a newer run of its name succeeded.
 
 ### [x] [user-issue #2060] [MED] pr-resolve: pending file `plan/pending/212.1.md` will not settle on main — not reproduced on main 2026-12-21 (212.1 settled in 2785f4a5a; the Held-line stall that still strands other pending files is #2081, PR #2086)
 - category: external-issue
@@ -1588,33 +1589,37 @@
 - detail: settle holds `plan/pending/212.1.md` back: closing it would leave `plan/212-ps1-stuck-label-clears.md` with no chunk. Fix: give the close an `absorb:` key (where the spec's lasting rules went: `D?<slug>` decisions in the file, a file named, or `none`) so settle retires spec 212, or absorb the spec by hand. See `plan/pending/README.md`. Same shape as #2006 (209.4), which closed once settle retired the spec; verify on `main` first.
 - next: /iterate will pick up; reference #2060 in commit body.
 
-### [ ] [finding] `pr-unstick.mjs:81`: check-runs is read with `filter=all`, but `checksGreen` forgives only a `cancelled` run replaced by… (PR #2048 review, 2026-12-19)
+### [x] [finding] `pr-unstick.mjs:81`: check-runs is read with `filter=all`, but `checksGreen` forgives only a `cancelled` run replaced by… (PR #2048 review, 2026-12-19)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2048 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2048#issuecomment-7860948403). `scripts/pr-unstick.mjs:81`: [a1:logic][a1:seams] check-runs is read with `filter=all`, but `checksGreen` forgives only a `cancelled` run replaced by a later success. A `failure` or `timed_out` run re-run green on the same head (pr-autofix's own `rerun` job does this after a Retro fix) stays in the list, so the result is `keep` and the label never clears. Use `filter=latest` (as `pr-merge.mjs:438` does) or extend the replaced-by-later-success rule to every red conclusion.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed with the row above it: the replaced-by-later-success rule covers every red conclusion.
 
-### [ ] [finding] `pr-autofix.yml:225`: The comment at line 188 says the dispatched pr-review "reuses the head's pass by digest", but… (PR #2048 review, 2026-12-19)
+### [x] [finding] `pr-autofix.yml:225`: The comment at line 188 says the dispatched pr-review "reuses the head's pass by digest", but… (PR #2048 review, 2026-12-19)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2048 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2048#issuecomment-7860948403). `.github/workflows/pr-autofix.yml:225`: [a1:logic] The comment at line 188 says the dispatched pr-review "reuses the head's pass by digest", but `reviewWanted` returns `go: true` for a dispatch before the head and digest reuse checks and before the pass cap, so every unstick starts a fresh full review and the merge job needs a new verdict on that head. Behaviour runs as written; the stated contract and the cost differ.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the comment says a dispatch runs a full review.
 
-### [ ] [tests] `loop-pr.test.mjs:107`: The unstick job is pinned only by regex over the job text. (PR #2048 review, 2026-12-19)
+### [x] [tests] `loop-pr.test.mjs:107`: The unstick job is pinned only by regex over the job text. (PR #2048 review, 2026-12-19)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2048 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2048#issuecomment-7860948403). `scripts/loop-pr.test.mjs:107`: [tests] The unstick job is pinned only by regex over the job text. Nothing checks the `case`/`read -r _ pr sha` handoff or the order remove-label, comment, dispatch, so a reordered or broken step still passes.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the test pins the early exit, the handoff and the order label, comment, dispatch.
 
-### [ ] [debt] `pr-autofix.yml:197`: The `unstick` job's permissions omit `checks: read`, which the check-runs read needs… (PR #2048 review, 2026-12-19)
+### [x] [debt] `pr-autofix.yml:197`: The `unstick` job's permissions omit `checks: read`, which the check-runs read needs… (PR #2048 review, 2026-12-19)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2048 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2048#issuecomment-7860948403). `.github/workflows/pr-autofix.yml:197`: [a1:seams] The `unstick` job's permissions omit `checks: read`, which the check-runs read needs; `pr-review.yml:323` declares it for the same call. It may work on a public repo, but nothing pins it.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the job declares `checks: read`, and a test pins it.
 
 ### [ ] [process] `131-sb1-set-bonuses.md:90`: Open chunk's verify gate still runs `node scripts/check-deadlines.mjs`, which this PR deletes… (PR #2056 review, 2026-12-19)
 - category: process
@@ -1693,12 +1698,13 @@
 - detail: MED from the `pass` verdict on #2033 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2033#issuecomment-7830544951). `scripts/retro-text.test.mjs:117`: The assertion was loosened and now passes on the merge base (`could-not-fail`). It does not add the "commit body" check the PR body claims. `loop-pr.test.mjs` does pin the real wording.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `check-plan-queues.mjs:197`: A finished-row heading dated after today or not a real calendar date passes `FINISHED_HEAD` and is… (PR #2035 review, 2026-12-18)
+### [x] [finding] `check-plan-queues.mjs:197`: A finished-row heading dated after today or not a real calendar date passes `FINISHED_HEAD` and is… (PR #2035 review, 2026-12-18)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2035 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2035#issuecomment-7832749607). `scripts/check-plan-queues.mjs:197`: [a1:logic][a1:seams][control] A finished-row heading dated after today or not a real calendar date passes `FINISHED_HEAD` and is skipped by `undatedFinished`, but `blockDate` returns null for it, so the prune never moves it and nothing reports it. Hand-edited headings only.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a finished heading with a future or impossible date is a finding.
 
 ### [ ] [tests] `plan-marked-scripts.test.mjs:28`: `parent-tests` reports could-not-fail: all three cases pass on the merge base. (PR #2036 review, 2026-12-18)
 - category: tests
@@ -2111,12 +2117,13 @@
 - 2026-12-06 baseline (`node scripts/plan/retro-report.mjs --since 2026-11-06`, `origin/main`): 192 settled close lines added to `plan/ARCHIVE.md`, 2 `lessons: retro` commits, 136 pending closes added, 0 carrying a `retro:` line. Box left open: a later `/iterate` ticks it once the report over a fortnight after `retroFrom` shows no close without a `retro:`.
 - 2026-12-15 baseline restated from the fixed report (`node scripts/plan/retro-report.mjs --since 2026-12-06 --ref origin/main --no-prs`, full clone, `--full-history` on both walks, so a close a merge resolved away is counted): 36 settled close lines added to `plan/ARCHIVE.md`, 34 pending closes added (18 clean, 3 footgun, 0 lesson, 0 needs-t, 13 with no `retro:` line). The 2026-12-06 line counted from 2026-11-06 and the old report used default history simplification and read `lessons: retro` commits, a number the report no longer prints.
 
-### [ ] [finding] `pr-unstick.mjs`: an orphaned `in_progress` check blocks clearing `loop:pr-stuck` for good (PR #2114, 2026-12-23)
+### [x] [finding] `pr-unstick.mjs`: an orphaned `in_progress` check blocks clearing `loop:pr-stuck` for good (PR #2114, 2026-12-23)
 - category: finding
 - impact: 5
 - ease: 6
 - detail: `scripts/pr-unstick.mjs` `checksGreen` reads check runs with `filter=all` and keeps the label while any run is not `completed`, though a newer run of the same name succeeded. On #2114 head `dc027523b`, Cloudflare Pages check run 158155499558 stayed `in_progress` while 158155722979 (same name) concluded `success`. Related to the two open `pr-unstick.mjs:81` rows from the #2048 review (red re-runs); this one is an unfinished run.
 - next: treat an unfinished run as replaced when a newer run of the same name succeeded, as `checksGreen` already does for cancelled ones. A review-pipeline change: T's to merge.
+- closed 2026-12-24: fixed: an unfinished run is replaced by a newer success of its name.
 
 ### [ ] [content] The Merciful is far behind the other three families against the Creditor (session 004320ff, 2026-12-24)
 - category: content
