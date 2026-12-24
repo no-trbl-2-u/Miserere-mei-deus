@@ -15,7 +15,7 @@ name: measured-truth
 # 07:37 UTC (after perf-audit at 07:07), and by hand. Four machines measure a
 # quarter of the ledger each, four shards at once, and the report job joins
 # them. It has its own group, so a long run never holds the loop up; the commit
-# step rebases and retries when another push lands first. Its output is generated data plus AUDIT rows, plan-only under D84, so
+# step makes the report again when another push lands first. Its output is generated data plus AUDIT rows, plan-only under D84, so
 # it commits to main directly.
 
 on:
@@ -106,52 +106,30 @@ jobs:
           path: measured-shards
           merge-multiple: true
 
-      - name: Join the quarters and report
-        id: measure
+      - name: Join the quarters, report and commit
+        shell: bash
         env:
           RUNS: ${{ inputs.runs || '300' }}
           DRAWS: ${{ inputs.draws || '16' }}
-        run: npm run measured:truth -- --from=measured-shards "--runs=${RUNS}" --seed=1 "--draws=${DRAWS}"
-
-      - name: Commit the report
-        shell: bash
-        env:
           GIT_AUTHOR_NAME: claude[bot]
           GIT_AUTHOR_EMAIL: 41898282+claude[bot]@users.noreply.github.com
           GIT_COMMITTER_NAME: claude[bot]
           GIT_COMMITTER_EMAIL: 41898282+claude[bot]@users.noreply.github.com
-          DRIFTS: ${{ steps.measure.outputs.drifts }}
         run: |
-          git add -- docs/reports/measured/ plan/AUDIT.md
-          if git diff --cached --quiet; then
-            echo "Nothing to commit."
-            exit 0
-          fi
-          git commit -m "measured: truth run $(date -u +%F) — ${DRIFTS:-0} drift(s)"
           branch="${GITHUB_REF_NAME}"
-          # A run queued behind another truth run measured an older commit, so
-          # its report collides with the one that landed meanwhile: both append
-          # a line to history.jsonl and rewrite latest.md. Keep main's lines
-          # plus this run's new one, and this run's latest.md. Any other
-          # conflict (plan/AUDIT.md) still fails the rebase.
-          resolve_report() {
-            local f
-            for f in $(git diff --name-only --diff-filter=U); do
-              case "$f" in
-                docs/reports/measured/history.jsonl)
-                  { git show ":2:$f"; git show ":3:$f" | tail -n 1; } > "$f" ;;
-                docs/reports/measured/latest.md)
-                  git show ":3:$f" > "$f" ;;
-                *) return 1 ;;
-              esac
-              git add -- "$f"
-            done
-            GIT_EDITOR=true git rebase --continue
-          }
+          files=(docs/reports/measured plan/AUDIT.md)
+          # The quarters took minutes, and main moved on: the report compares
+          # with, and files into, main's newest lists. When another push still
+          # lands first (the review bot files its rows in the same place), the
+          # report is made again on top of it; its open issues are reused.
           for delay in 2 4 8 16; do
-            { git pull --rebase origin "$branch" || resolve_report; } \
-              && git push origin "HEAD:$branch" && exit 0
-            git rebase --abort 2>/dev/null || true
+            git fetch origin "$branch"
+            git checkout -q --detach FETCH_HEAD
+            npm run measured:truth -- --from=measured-shards "--runs=${RUNS}" --seed=1 "--draws=${DRAWS}" "--commit=${GITHUB_SHA}"
+            drifts="$(grep '^drifts=' "$GITHUB_OUTPUT" | tail -n 1 | cut -d= -f2)"
+            git add -- "${files[@]}"
+            git commit -m "measured: truth run $(date -u +%F) — ${drifts:-0} drift(s)"
+            git push origin "HEAD:$branch" && exit 0
             sleep "$delay"
           done
           echo "::error::Could not push the measured-truth report after 4 attempts."

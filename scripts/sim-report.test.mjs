@@ -448,8 +448,8 @@ test('the pure helpers agree with the rendered numbers', () => {
 })
 
 // The report job's shape in sim-runs.yml: it follows the batch whatever its result, only on the
-// scheduled run and a dispatch at main, and commits through measured-truth's push path.
-test('sim-runs.yml has a report job on measured-truth\'s push path', () => {
+// scheduled run and a dispatch at main, and commits with four tries of pull --rebase and push.
+test('sim-runs.yml has a report job that commits to main', () => {
   const text = fs.readFileSync(new URL('../.github/workflows/sim-runs.yml', import.meta.url), 'utf-8')
   const job = text.slice(text.indexOf('\n  report:'))
   assert.ok(job.length > 0, 'a report job')

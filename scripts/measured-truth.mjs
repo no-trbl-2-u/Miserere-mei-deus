@@ -18,6 +18,7 @@
 //   npm run measured:truth -- --shards=2     # processes at once (default: one per core)
 //   npm run measured:truth -- --part=1/4 --shards=4 --out-dir=<dir>  # one machine's quarter, files only
 //   npm run measured:truth -- --from=<dir>   # join every part's files, then report as usual
+//   npm run measured:truth -- --from=<dir> --commit=<sha>  # the commit the parts measured (default HEAD)
 //
 // `.github/workflows/measured-truth.yml` runs it on mechanics merges to main
 // and on Sundays, and commits what it wrote.
@@ -28,7 +29,7 @@ import { availableParallelism, tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { compare, fileDrifts, historyLine, renderLatest } from './measured-compare.mjs'
+import { compare, fileDrifts, historyLine, openDriftIssue, renderLatest } from './measured-compare.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const REPORT_DIR = join(ROOT, 'docs/reports/measured')
@@ -49,6 +50,7 @@ const SHARDS = Math.max(1, Number(flag('shards', availableParallelism())))
 const [PART, PARTS] = flag('part', '1/1').split('/').map(Number)
 const OUT_DIR = flag('out-dir', null)
 const FROM = flag('from', null)
+const COMMIT = flag('commit', 'HEAD')
 
 function log(msg) { process.stderr.write(`measured-truth: ${msg}\n`) }
 
@@ -127,6 +129,19 @@ function openIssue(title, body) {
   return number
 }
 
+/** The open drift issues, so a run whose report never landed does not file them twice. */
+function openDriftIssues() {
+  const r = spawnSync('gh', [
+    'issue', 'list', '--state', 'open', '--limit', '500', '--search', '"measured drift" in:title', '--json', 'number,title',
+  ], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] })
+  try {
+    return JSON.parse(r.stdout)
+  } catch {
+    log('warning: could not list the open drift issues')
+    return []
+  }
+}
+
 /** Records an issue number directly under a filed row's heading. */
 function addIssueLine(text, title, issue) {
   const lines = text.split('\n')
@@ -144,7 +159,7 @@ async function main() {
   }
   const report = joinShards(resolve(dir))
   const date = new Date().toISOString().slice(0, 10)
-  const commit = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim()
+  const commit = spawnSync('git', ['rev-parse', '--short', COMMIT], { cwd: ROOT, encoding: 'utf8' }).stdout.trim()
   const current = historyLine(report, { date, commit })
   const previous = lastHistoryLine()
   const thresholds = JSON.parse(readOr(THRESHOLDS, '{}'))
@@ -160,10 +175,11 @@ async function main() {
     return
   }
 
-  if (!NO_ISSUES) {
-    for (const { title } of added) {
+  if (!NO_ISSUES && added.length) {
+    const open = openDriftIssues()
+    for (const { drift, title } of added) {
       const block = audit.slice(audit.indexOf(title)).split('\n\n')[0]
-      const issue = openIssue(title.replace(/^### \[ \] /, ''), `${block}\n\n_Filed by the measured-truth run (\`scripts/measured-truth.mjs\`)._\n`)
+      const issue = openDriftIssue(open, drift) ?? openIssue(title.replace(/^### \[ \] /, ''), `${block}\n\n_Filed by the measured-truth run (\`scripts/measured-truth.mjs\`)._\n`)
       if (issue) audit = addIssueLine(audit, title, issue)
     }
   }
