@@ -260,7 +260,7 @@
     "used_by": [
       "axiomancer-mobile/assets/images/enemies/anim/rimed-climber/ — split, ingested --no-grade; masters do not ship."
     ],
-    "build_size_note": "179484 B total, 7478 B mean, 8646 B max against 66766 B static.",
+    "build_size_note": "179484 B total, 7479 B mean, 8646 B max against 66766 B static.",
     "clips": "idle 8f @10fps, struck 8f @16fps, attacking 8f @12fps; both one-shots end on idle rest."
   },
   {
@@ -275,13 +275,13 @@
     ],
     "source": "../../../axiomancer-mobile/assets/images/enemies/lightless-brother.webp",
     "portrait_sha256": "a6501b179b2c4b38be626b3af7480aa6d2194451a9d9202ca8d0f65ee0877935",
-    "master_sha256": "428c4c7bfd75b989bb332e491ce09453edb12ff73a329e5a11113994f1fd8179",
-    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 176px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting.",
+    "master_sha256": "6d53d8e3b812cd40fce24d09026ec785c0334dc263586700e19ebbde87d1ccdb",
+    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 176px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting. Before saving master, removed generator alpha noise <=10/255 without changing any higher-alpha pixels.",
     "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
     "used_by": [
       "axiomancer-mobile/assets/images/enemies/anim/lightless-brother/ — split, ingested --no-grade; masters do not ship."
     ],
-    "build_size_note": "185442 B total, 7727 B mean, 11266 B max against 37946 B static.",
+    "build_size_note": "139904 B total, 5829 B mean, 9350 B max against 37946 B static.",
     "clips": "idle 8f @10fps, struck 8f @16fps, attacking 8f @12fps; both one-shots end on idle rest."
   },
   {
@@ -323,7 +323,7 @@
     "used_by": [
       "axiomancer-mobile/assets/images/enemies/anim/tallyman/ — split, ingested --no-grade; masters do not ship."
     ],
-    "build_size_note": "147900 B total, 6162 B mean, 7838 B max against 44250 B static.",
+    "build_size_note": "147900 B total, 6163 B mean, 7838 B max against 44250 B static.",
     "clips": "idle 8f @10fps, struck 8f @16fps, attacking 8f @12fps; both one-shots end on idle rest."
   },
   {

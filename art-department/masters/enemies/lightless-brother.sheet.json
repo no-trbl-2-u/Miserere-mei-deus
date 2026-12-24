@@ -9,7 +9,7 @@
     "kind": "foot-line",
     "x": 102.2,
     "y": 162.2,
-    "why": "stands: the idle foot line moves 1px (0.4% of the 256px cell, within 6%); anchored at the median foot line y 236.0 and the body's median centre x 148.6; after the fit (scale 1.0, shift 0,0) and the cut at 176px it sits at (102.2, 162.2)"
+    "why": "stands: the idle foot line moves 1px (0.4% of the 256px cell, within 6%); anchored at the median foot line y 236.0 and the body's median centre x 148.7; after the fit (scale 1.0, shift 0,0) and the cut at 176px it sits at (102.2, 162.2)"
   },
   "clips": {
     "idle": {

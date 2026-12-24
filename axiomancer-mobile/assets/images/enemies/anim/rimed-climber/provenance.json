@@ -12,7 +12,7 @@
     "graded": false,
     "graded_in_this_run": false,
     "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 176px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting. Before saving master, removed generator alpha noise <=10/255 without changing any higher-alpha pixels.",
-    "measured": "179484 B total, 7478 B mean, 8646 B max against 66766 B static.",
+    "measured": "179484 B total, 7479 B mean, 8646 B max against 66766 B static.",
     "used_by": [
       "assets/images/enemies/frames.ts (registry for rimed-climber)"
     ],

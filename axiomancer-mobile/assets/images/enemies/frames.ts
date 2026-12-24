@@ -62,7 +62,7 @@
  * drawing is busier than a rig's pose) and was cut at 176px like the
  * beholder: 24 cells, 177768 B, max 9548 B, against 45124 B static.
  * THE WHOLE ROSTER: 32 sets, 768 cells,
- * 5578128 B (5447.4 KB) in total, against 1469214 B for the static
+ * 5532590 B (5402.9 KB) in total, against 1469214 B for the static
  * portraits. The heaviest cell is 11822 B (`root-wife-19.webp`).
  * Each set's own numbers are in its `anim/<key>/provenance.json`, and
  * `scripts/frame-cells.test.mjs` checks the roster total here against disk.
@@ -964,7 +964,7 @@ const LIGHTLESS_BROTHER_FRAME_SET: EnemyFrameSet = {
             kind: 'foot-line',
             x: 102.2,
             y: 162.2,
-            why: "stands: the idle foot line moves 1px (0.4% of the 256px cell, within 6%); anchored at the median foot line y 236.0 and the body's median centre x 148.6; after the fit (scale 1.0, shift 0,0) and the cut at 176px it sits at (102.2, 162.2)",
+            why: "stands: the idle foot line moves 1px (0.4% of the 256px cell, within 6%); anchored at the median foot line y 236.0 and the body's median centre x 148.7; after the fit (scale 1.0, shift 0,0) and the cut at 176px it sits at (102.2, 162.2)",
         },
         clips: {
             idle: { row: 0, frames: 8, fps: 10, loop: true, rest: 0 },
