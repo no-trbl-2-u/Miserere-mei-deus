@@ -99,6 +99,13 @@
 
 ## Pending
 
+### [ ] [tests] `audio.play-effect.test.ts:91`: The rewritten "silent for an id with no file" case is could-not-fail: it forces `card` to null and… (PR #2259 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2259 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2259#issuecomment-8026390755). `axiomancer-mobile/lib/platform/__tests__/audio.play-effect.test.ts:91`: [tests] The rewritten "silent for an id with no file" case is could-not-fail: it forces `card` to null and passes on the parent too. The A2 acceptance line is carried by `asset-provenance.test.mjs`, which fails on the parent.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `store-actions.ts:126`: The app's turn-in copies only player, quests and world out of `turnInQuestStep`'s result, so the… (PR #2258 review, 2026-12-24)
 - category: process
 - impact: 5
