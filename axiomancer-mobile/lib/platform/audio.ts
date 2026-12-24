@@ -1,4 +1,8 @@
 import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-audio';
+import { Platform } from 'react-native';
+
+import { effectAsset, effectVolume, type EffectId } from '@/state/presenters/sound.engine';
+import { settingsStore } from '@/state/settings';
 
 /**
  * The audio seam. Backed by `expo-audio` (the SDK 54 module; `expo-av`'s
@@ -6,10 +10,11 @@ import { createAudioPlayer, setAudioModeAsync, type AudioPlayer } from 'expo-aud
  * see one stable surface, and `jest.setup.ts` mocks the package so no suite
  * loads the native module.
  *
- * The surface is the one thing the background music needs: a single looping
- * track that can be started, paused in place (the position is kept, so a
- * later `play()` resumes where it stopped), and set to a volume. There is no
- * seek and no reload on purpose.
+ * Two surfaces. The background music gets a single looping track that can be
+ * started, paused in place (the position is kept, so a later `play()` resumes
+ * where it stopped), and set to a volume, with no seek and no reload on
+ * purpose. A sound effect is one call, `playEffect`, that plays a short sound
+ * once over whatever else is sounding.
  */
 export interface LoopingPlayer {
     /** Start or resume from the current position. */
@@ -62,4 +67,54 @@ export function createLoopingPlayer(source: AudioAsset): LoopingPlayer {
         isPlaying: () => player.playing,
         release: () => player.remove(),
     };
+}
+
+/** The events a browser counts as the player touching the page. */
+const GESTURE_EVENTS = ['pointerup', 'touchend', 'click', 'keydown'] as const;
+
+let pageTouched = false;
+
+// Listened for from load, so a browser with no `userActivation` has seen the
+// tap by the time the first effect is asked for.
+if (Platform.OS === 'web' && typeof document !== 'undefined') {
+    const touched = (): void => {
+        pageTouched = true;
+    };
+    for (const evt of GESTURE_EVENTS) document.addEventListener(evt, touched, { capture: true, once: true });
+}
+
+/** Native can always play; a browser blocks sound until the first tap or key press. */
+function soundUnlocked(): boolean {
+    if (Platform.OS !== 'web' || pageTouched) return true;
+    const activation = (globalThis.navigator as { userActivation?: { hasBeenActive?: boolean } } | undefined)
+        ?.userActivation;
+    return activation?.hasBeenActive === true;
+}
+
+/** One player per effect, made on its first use and kept for the life of the app. */
+const effectPlayers = new Map<EffectId, AudioPlayer>();
+
+/**
+ * Play one short sound once, at the Settings effects volume, leaving the music
+ * alone. A call while the same sound is still playing restarts it. Silent, and
+ * never throws, when the volume is 0, the id has no asset, a browser has not
+ * been tapped yet (the sound is dropped, not queued) or the player fails.
+ */
+export function playEffect(id: EffectId): void {
+    try {
+        const volume = effectVolume(settingsStore.get().sfxVolume);
+        const source = effectAsset(id);
+        if (volume === 0 || source === null || !soundUnlocked()) return;
+        let player = effectPlayers.get(id);
+        if (player) {
+            void Promise.resolve(player.seekTo(0)).catch(() => undefined);
+        } else {
+            player = createAudioPlayer(source);
+            effectPlayers.set(id, player);
+        }
+        player.volume = volume;
+        player.play();
+    } catch {
+        // a sound that will not load or play is silence
+    }
 }

@@ -99,6 +99,13 @@
 
 ## Pending
 
+### [ ] [process] `store-actions.ts:126`: The app's turn-in copies only player, quests and world out of `turnInQuestStep`'s result, so the… (PR #2258 review, 2026-12-24)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2258 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2258#issuecomment-8025882158). `axiomancer-mobile/state/quest/store-actions.ts:126`: [control] The app's turn-in copies only player, quests and world out of `turnInQuestStep`'s result, so the errand entry appended in `questline.ts` is dropped in the app and no errand is logged there. The PR body and its plan edit state this and defer it to 329.3; the file is not in this diff.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `index.tsx:281`: The description line is a full-width absolute Pressable with no height cap, over the top of the map. (PR #2249 review, 2026-12-24)
 - category: process
 - impact: 5

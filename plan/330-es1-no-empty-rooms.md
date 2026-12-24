@@ -40,7 +40,6 @@
 ## Acceptance
 
 - **A1** With no material held the Satchel shows no Stuff tab; with one held it shows it; emptying it while selected moves selection to the first tab.
-- **A2** With no effects the Self tab shows no Afflictions and Blessings section; with an effect it shows the section as today.
 
 ## Open questions
 
@@ -48,9 +47,7 @@ None. T answered all four on 2026-12-24.
 
 ## Chunks
 
-Measure: 2 open · 3 closed · next A6
+Measure: 1 open · 4 closed · next A6
 
 - [ ] **330.1** The Stuff tab hides while empty · S · closes A1 · needs — · alias: ES1a
   - Owns: mobile `state/presenters/inventory.engine.ts`, `state/e2e/inventory.engine.test.ts`, `state/e2e/inventory.screen.test.tsx`, `app/(tabs)/inventory/index.tsx` if selection needs it.
-- [ ] **330.2** Afflictions and Blessings hides while empty · S · closes A2 · needs — · alias: ES1b
-  - Owns: mobile `state/presenters/character.engine.ts`, `app/(tabs)/character/index.tsx`, `state/e2e/character.engine.test.ts`.
