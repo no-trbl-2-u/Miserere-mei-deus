@@ -99,6 +99,13 @@
 
 ## Pending
 
+### [ ] [tests] `character-select.test.ts:75`: The stated decision that "Every square is locked." stays after a tap in the all-locked state is not… (PR #2248 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2248 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2248#issuecomment-8024448356). `axiomancer-mobile/state/presenters/__tests__/character-select.test.ts:75`: [tests] The stated decision that "Every square is locked." stays after a tap in the all-locked state is not pinned: the test checks only the initial all-locked VM, and no case passes a `locked-N` pickedId with an empty roster or forceLocked.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `elementalist.engine.test.ts:299`: The P-05 PAID case passes on the base commit (10 damage, STORM left at 5, EXILE). (PR #2240 review, 2026-12-24)
 - category: tests
 - impact: 5
