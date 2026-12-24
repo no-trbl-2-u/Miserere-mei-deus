@@ -1,5 +1,5 @@
 import React, { useEffect, useMemo, useRef, useState } from 'react';
-import { StyleSheet, View, useWindowDimensions } from 'react-native';
+import { Pressable, StyleSheet, View, useWindowDimensions } from 'react-native';
 import { ScreenBg } from '@/components/ScreenBg';
 import { StatusCard } from '@/components/StatusCard';
 import { MapCanvas, type MapTokenLocator } from '@/components/exploration/MapCanvas';
@@ -12,7 +12,10 @@ import { MapOverlays } from '@/components/exploration/MapOverlays';
 import { useCombatMode } from '@/state/combat-mode';
 import { useGameActions, useGameState, useGameStore } from '@/state/GameStoreProvider';
 import {
+    markMapDescribed,
     selectExplorationViewModel,
+    selectMapDescription,
+    selectMapDescriptionDue,
     type ExplorationNode,
     type ExplorationOption,
 } from '@/state/presenters/exploration.engine';
@@ -122,6 +125,25 @@ export default function ExplorationScreen() {
         }, 0);
         return () => clearTimeout(settle);
     }, [vm.mapId, vm.currentNodeId, arrivalOwed, anySession, inCombat, store, actions]);
+    // The map's description: opens by itself once the first arrival at a map
+    // has played out, later only from the map's name. It is pinned to the node
+    // it was opened on, so any move closes it.
+    const description = useGameState(selectMapDescription);
+    const descriptionDue = useGameState(selectMapDescriptionDue);
+    const here = `${vm.mapId}|${vm.currentNodeId}`;
+    const [describedAt, setDescribedAt] = useState<string | null>(null);
+    if (describedAt !== null && describedAt !== here) setDescribedAt(null);
+    useEffect(() => {
+        if (!descriptionDue || arrivalOwed || anySession || inCombat) return;
+        const settle = setTimeout(() => {
+            const now = store.getState();
+            if (selectHasAnyActiveSession(now) || selectIsInCombat(now) || now.runOver === true) return;
+            markMapDescribed(store);
+            setDescribedAt(here);
+        }, 0);
+        return () => clearTimeout(settle);
+    }, [here, descriptionDue, arrivalOwed, anySession, inCombat, store]);
+
     // The node the player has tapped but not yet confirmed; resolved against
     // the current options so a stale selection (after a move) falls away.
     const selectedOption = useMemo(
@@ -243,7 +265,27 @@ export default function ExplorationScreen() {
             />
         </MapCanvas>
     );
-    const status = <StatusCard mapName={vm.region} />;
+    const status = (
+        <StatusCard
+            mapName={vm.region}
+            onMapNamePress={description === null
+                ? undefined
+                : () => setDescribedAt((at) => (at === null ? here : null))}
+        />
+    );
+    // The same quiet line the foot wears, hung under the status card so it
+    // neither moves the map nor covers the foot.
+    const descriptionLine = describedAt !== null && description !== null && (
+        <Pressable
+            onPress={() => setDescribedAt(null)}
+            style={[styles.description, { top: vellumTop ? cardHeight : 0 }]}
+            accessibilityRole="button"
+            accessibilityLabel={description}
+            testID="map-description"
+        >
+            <NodeConfirmPanel selected={null} emptyMessage={description} />
+        </Pressable>
+    );
 
     // The foot of the screen: a selected node's panel, else the ACTIVE QUEST
     // (T, 2026-11-02; the map's flavour line is only the fallback for an empty
@@ -291,11 +333,15 @@ export default function ExplorationScreen() {
                                 )}
                                 {status}
                             </View>
+                            {descriptionLine}
                         </>
                     ) : (
                         <>
                             {status}
-                            <View style={styles.fill}>{canvas}</View>
+                            <View style={styles.fill}>
+                                {canvas}
+                                {descriptionLine}
+                            </View>
                         </>
                     )}
                     <View
@@ -329,6 +375,7 @@ const styles = StyleSheet.create({
     // the card's middle (its height is set from the measured card).
     top: { position: 'absolute', top: 0, left: 0, right: 0, zIndex: 2 },
     band: { position: 'absolute', top: 0, left: 0, right: 0, backgroundColor: BAND_BLACK },
+    description: { position: 'absolute', left: 0, right: 0, zIndex: 2 },
     // The foot floats over the map's foot: no fill of its own.
     foot: { position: 'absolute', bottom: 0, left: 0, right: 0, zIndex: 2 },
 });
