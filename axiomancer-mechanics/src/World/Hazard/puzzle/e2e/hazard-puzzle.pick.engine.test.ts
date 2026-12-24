@@ -101,6 +101,11 @@ describe('BREAKWATER_HAZARD_PUZZLES (A5)', () => {
         for (const p of six) expect(BREAKWATER_HAZARD_PUZZLES[p.nodeId]).toBe(p.candidateId);
     }, 60_000);
 
+    it('keeps the clifftop chapel at rank 19, on its own puzzle', () => {
+        expect(BREAKWATER_PINNED_HAZARD_RANKS).toEqual({ 'bw-l2': 19 });
+        expect(BREAKWATER_HAZARD_PUZZLES['bw-l2']).toBe('cand-cost-hard-06');
+    });
+
     it('pins each extra hazard to a rank the six do not use, inside the middle third', () => {
         const { lo, hi } = hazardPuzzleMiddleThird(HAZARD_PUZZLE_CANDIDATES.length);
         const sixRanks = hazardPuzzlePickRanks(BREAKWATER_CURVE_HAZARD_NODES.length, lo, hi);

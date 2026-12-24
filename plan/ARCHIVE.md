@@ -1043,3 +1043,7 @@
 - 2026-12-24 · 329.1 (alias: LD1a) · The save logs won fights, survived falls and finished errands · bae82150..bae82150 (#2258)
 - 2026-12-24 · 330.2 (alias: ES1b) · Afflictions and Blessings shows only with an effect. · 3dfdad03..94005f0b (#2253)
 - 2026-12-24 · 333.2 (alias: SN1b) · Seven placeholder sounds are in the tree and registered · 4f194ca0..159ac7b1 (#2259)
+- 2026-12-24 · 99.36 · A long synchronous mechanics test with no yield fails the gate · 935fcfa7..20d3e4dc (#2267)
+- 2026-12-24 · 332.1 (alias: HN1a) · Five Breakwater hazards wear their own names and lines · 54d3fd0b..d61bad83 (#2256)
+- 2026-12-24 · 334.1 (alias: FH1a) · A restarted fight now says it restarted · d2b344d2..d2b344d2 (#2252)
+- 2026-12-24 · 332 · spec complete: The Breakwater's hazards are named for their places · axiomancer-mechanics/src/World/e2e/hazard-node-text.engine.test.ts · deleted in (this commit)
