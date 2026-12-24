@@ -1055,3 +1055,6 @@
 - 2026-12-24 · 333 · spec complete: Fights make sound: seven placeholder effects and a slider that works · axiomancer-mobile/state/e2e/fight-sounds.screen.test.tsx · deleted in (this commit)
 - 2026-12-24 · 329.4 (alias: LD1d) · Fights won counts every fight won this run · 95713cae..95713cae (#2261)
 - 2026-12-24 · 329 · spec complete: The Ledger tells the truth: a run log in the save, read by the Chronicle, the fall count and Fights won · axiomancer-mobile/state/presenters/__tests__/chapter-complete.engine.test.ts · deleted in (this commit)
+- 2026-12-24 · 334.2 (alias: FH1b) · The fight teaches four things, one short line at a time · f6cfa8e9..c89189cd (#2268)
+- 2026-12-24 · 335.2 (alias: DB1b) · Full runs meet the Saint at level 8 to 10 · d2125b8d..a5364002 (#2260)
+- 2026-12-24 · 334 · spec complete: The fight explains itself: one hint at a time, and a restarted fight says so · axiomancer-mobile/state/e2e/play-hints.engine.test.tsx · deleted in (this commit)
