@@ -1535,13 +1535,16 @@ export const CombatBoard = React.memo(function CombatBoard({
     const stagedUnarmed = stagedCards.length > 0 && !stagedCards.some((c) => assignedDieFor(c.uid));
     const dieCanPay = (card: CombatCardVM): boolean =>
         !card.play?.paidBlock && vm.dice.some((d) => !d.spent && dieCanPowerCardVM(d, card.stance));
+    // The restart notice belongs to the bare board: once a card is staged the
+    // die lines need the room.
+    const restartLine = stagedCards.length === 0 ? restartNotice : undefined;
     // At most one how-to-play hint, and none beside another line that says
     // what to do next.
     const hint = hintFlags && !restartNotice && secondCue === null && !(deadTray && stagedUnarmed)
         ? playHintDue(hintFlags, {
             canStage: stagedCards.length === 0 && fan.some((c) => resolveCardDrop(c, vm.dice) !== 'refuse'),
             priceUnpaid: stagedUnarmed && stagedCards.some(dieCanPay),
-            intentShown: !!vm.enemy.intent,
+            intentShown: vm.enemy.intent.type !== 'unknown',
             cannotAfford: vm.diceRolled && fan.some((c) => !c.play?.unscrappable && !dieCanPay(c)),
         })
         : null;
@@ -1709,9 +1712,9 @@ export const CombatBoard = React.memo(function CombatBoard({
                                 ✕ {dropReject.reason}
                             </Animated.Text>
                         ) : null}
-                        {restartNotice && !cardDragLive && !dropReject.reason ? (
+                        {restartLine && !cardDragLive && !dropReject.reason ? (
                             <Text style={styles.stageHint} numberOfLines={2} testID="combat-restart-notice">
-                                {restartNotice}
+                                {restartLine}
                             </Text>
                         ) : null}
                         {secondCue !== null && !cardDragLive && !dropReject.reason ? (
@@ -2551,7 +2554,7 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     stagedRow: { flexDirection: 'row', flexWrap: 'wrap', gap: 10, justifyContent: 'center', alignItems: 'flex-end' },
     stageHint: {
         alignSelf: 'center', marginTop: 4, fontFamily: TYPE_ROLES.narration.fontFamily, fontStyle: 'italic', fontSize: 12,
-        color: AXM.bone, textShadowColor: 'rgba(0,0,0,0.9)', textShadowRadius: 3,
+        color: AXM.bone, textAlign: 'center', textShadowColor: 'rgba(0,0,0,0.9)', textShadowRadius: 3,
     },
     // Loud-rejection reason line — the refusal,
     // said out loud where the drop just failed.
