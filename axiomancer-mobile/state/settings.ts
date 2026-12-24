@@ -11,8 +11,6 @@
  *   (`theme/runtime.tsx`) that every stylesheet subscribes to; the SETTINGS
  *   screen simply renders that store's switcher. Two stores for one
  *   setting would drift.
- * - NOT here: STORY MODE. It is listed on the screen as "coming soon" and
- *   has no value to persist yet.
  *
  * ## Shape
  *

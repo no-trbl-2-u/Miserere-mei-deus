@@ -219,8 +219,8 @@ describe('A3 — every upgrade makes the numbers bigger, never a cost', () => {
     const upgradable = cardLibrary.filter(canUpgrade);
     const noPayoff = new Set(cardsWithNoPayoff(cardLibrary));
 
-    it('only the pinned cards have nothing to grow: two Blood Price, six Elementalist, four Defender, six Merciful', () => {
-        expect(noPayoff.size).toBe(18);
+    it('only the pinned cards have nothing to grow: two Blood Price, five Elementalist, four Defender, six Merciful', () => {
+        expect(noPayoff.size).toBe(17);
         // The Defender's four: formulas and holds (THORNS read off the fight, a Global GUARD
         // equal to THORNS, DRAW 1, RETRIEVE and the exile return).
         const defender = cardLibrary.filter(c => noPayoff.has(c.id) && c.tags?.includes('defender'));

@@ -9,7 +9,11 @@
  */
 
 import { afterEach, describe, it, expect, jest } from '@jest/globals';
-import { createGameStore } from '@mechanics';
+import { render, screen } from '@testing-library/react-native';
+import React from 'react';
+import { createGameStore, listQuestlines } from '@mechanics';
+
+import MemoirScreen from '@/app/(tabs)/memoir/index';
 
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 import {
@@ -17,6 +21,18 @@ import {
     type MemoirViewModel,
 } from '@/state/presenters/memoir.engine';
 import { createAppStore, getEmitterForStore, type AppStoreState } from '@/state/store';
+import { withAllProviders } from '@/test-utils/withAllProviders';
+
+jest.mock('@/lib/platform/router', () => ({
+    useRouter: () => ({ push: jest.fn(), replace: jest.fn(), back: jest.fn(), canGoBack: () => true }),
+}));
+
+/** Renders the Ledger screen over a fresh app store carrying `patch`. */
+function mountLedger(patch: Record<string, unknown>): void {
+    const store = createAppStore({ adapter: createMemoryAdapter() });
+    store.setState(patch as unknown as Partial<AppStoreState>);
+    render(withAllProviders(React.createElement(MemoirScreen), { store }).tree);
+}
 
 afterEach(() => {
     jest.restoreAllMocks();
@@ -192,7 +208,33 @@ describe('selectMemoirViewModel: quests section', () => {
         expect(quest.objectives[1].bullet).toBe('○');
     });
 
-    it('mirrors completed quest names as rows with no objectives (engine drops the Quest object on completion)', () => {
+    it('gives a finished errand its authored description and every step ticked', () => {
+        const steps = listQuestlines().flatMap((line) => line.steps);
+        expect(steps.length).toBeGreaterThan(0);
+        const store = createGameStore(createMemoryAdapter());
+        setQuests(store, { active: [], completed: steps.map((s) => s.quest.name) });
+
+        const rows = selectMemoirViewModel(store.getState()).quests.completed;
+
+        rows.forEach((row, i) => {
+            const quest = steps[i].quest;
+            expect(row.description).toBe(quest.description);
+            expect(row.description.length).toBeGreaterThan(0);
+            expect(row.objectives.map((o) => o.text)).toEqual(quest.objectives.map((o) => o.description));
+            expect(row.objectives.length).toBeGreaterThan(0);
+            expect(row.objectives.every((o) => o.done && o.bullet === '✓')).toBe(true);
+        });
+    });
+
+    it('draws a finished errand with its description and ticked steps', () => {
+        const { quest } = listQuestlines()[0].steps[0];
+        mountLedger({ quests: { available: [], active: [], completed: [quest.name] } });
+
+        expect(screen.getByText(quest.description)).toBeTruthy();
+        for (const o of quest.objectives) expect(screen.getByText(`✓ ${o.description}`)).toBeTruthy();
+    });
+
+    it('keeps only the title of a finished errand no questline carries', () => {
         const store = createGameStore(createMemoryAdapter());
         setQuests(store, {
             available: [],
@@ -482,7 +524,20 @@ describe('selectMemoirViewModel: remains (Phase 6)', () => {
         expect(vm.remains.deathCount).toBe(0);
         expect(vm.remains.deathLine).toBe('you have not yet fallen.');
         expect(vm.remains.keepsakes).toEqual([]);
-        expect(vm.emptyKeepsakes).toBe('nothing kept.');
+        expect(vm.remains.showKeepsakes).toBe(false);
+    });
+
+    it('draws no keepsakes block while none is held, and keeps the souls line', () => {
+        mountLedger({ flags: [] });
+        expect(screen.queryByTestId('memoir-keepsakes')).toBeNull();
+        expect(screen.queryByText('✠ KEEPSAKES')).toBeNull();
+        expect(screen.getByTestId('memoir-souls-line')).toBeTruthy();
+    });
+
+    it('draws the keepsakes block once one is held', () => {
+        mountLedger({ flags: ['night-keepsake:kept'] });
+        expect(screen.getByText('✠ KEEPSAKES')).toBeTruthy();
+        expect(screen.getByTestId('memoir-keepsake-0').props.children).toBe('kept');
     });
 
     it('counts hazard-death: flags via hazardDeathCount and pluralizes the line', () => {

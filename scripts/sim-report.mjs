@@ -7,8 +7,9 @@
 // listed against, and the regions the pacing groups by), then:
 //
 //   - writes `docs/reports/sim/latest.md`: a generated-file comment, a stamp, and
-//     seven sections in order (run health, pacing, how hard is Chapter 1, arrival
-//     at the boss, a run's money, coverage, since the last report). No cards:
+//     nine sections in order (run health, pacing, how hard is Chapter 1, arrival
+//     at the boss, experience by source, the Saint Beneath, a run's money,
+//     coverage, since the last report). No cards:
 //     `card-vs-bot` stays on demand in `npm run api`.
 //   - appends ONE line to `docs/reports/sim/history.jsonl`, so the numbers outlive
 //     the Worker's 14-day window.
@@ -20,8 +21,8 @@
 // or token, and then writes nothing (everything is computed before the first
 // write). The breaks file (`sim:run --breaks`) is optional; with a repo the
 // report links each break to its issue (a failed issue lookup only drops the links).
-// The ledger file (`sim:run --ledger`) is optional too: it feeds the arrival and
-// money sections (the boss and the villages are read from the content, never
+// The ledger file (`sim:run --ledger`) is optional too: it feeds the arrival,
+// experience, boss and money sections (the boss and the villages are read from the content, never
 // named here), which say so when there is none.
 //
 // The Worker URL and token are the solve-time API's: `PUZZLE_API_URL` and
@@ -39,7 +40,7 @@ import { indexIssues, runGh } from './sim-breaks.mjs'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 
-export const USAGE = 'usage: npm run sim:report -- --build <sha> [--breaks <file>] [--ledger <file>] [--repo owner/name] [--seed <n>] [--out <dir>] [--date YYYY-MM-DD] [--content <chapter1.json>]'
+export const USAGE = 'usage: npm run sim:report -- --build <sha> [--breaks <file>] [--ledger <file>] [--repo owner/name] [--seed <n>] [--out <dir>] [--date YYYY-MM-DD] [--content <chapter1.json>]\n       npm run sim:report -- --ledger-only <name.md> --ledger <file>   (no Worker: the arrival, experience and boss tables of a local ledger)'
 
 export const OUT_DIR = 'docs/reports/sim'
 export const LATEST = 'latest.md'
@@ -58,11 +59,11 @@ export const KINDS = [
 ]
 
 export function parseArgs(argv) {
-  const opts = { build: null, breaks: null, repo: null, seed: 1, out: OUT_DIR, date: null, content: null, help: false }
+  const opts = { build: null, ledgerOnly: null, breaks: null, repo: null, seed: 1, out: OUT_DIR, date: null, content: null, help: false }
   for (let i = 0; i < argv.length; i++) {
     const arg = argv[i]
     if (arg === '-h' || arg === '--help') { opts.help = true; continue }
-    const m = /^--(build|breaks|ledger|repo|seed|out|date|content)(?:=(.*))?$/.exec(arg)
+    const m = /^--(build|breaks|ledger-only|ledger|repo|seed|out|date|content)(?:=(.*))?$/.exec(arg)
     if (!m) throw new Error(`unknown argument '${arg}'`)
     const value = m[2] ?? argv[++i]
     if (value === undefined || value === '' || value.startsWith('--')) throw new Error(`--${m[1]} needs a value`)
@@ -70,10 +71,11 @@ export function parseArgs(argv) {
       const n = Number(value)
       if (!Number.isInteger(n) || n < 0) throw new Error(`--seed must be a non-negative integer, not '${value}'`)
       opts.seed = n
-    } else opts[m[1]] = value
+    } else opts[m[1] === 'ledger-only' ? 'ledgerOnly' : m[1]] = value
   }
   if (opts.help) return opts
-  if (!opts.build) throw new Error('--build <sha> is required')
+  if (opts.ledgerOnly !== null && !opts.ledger) throw new Error('--ledger-only needs --ledger <file>')
+  if (opts.ledgerOnly === null && !opts.build) throw new Error('--build <sha> is required')
   if (opts.date !== null && !/^\d{4}-\d{2}-\d{2}$/.test(opts.date)) throw new Error(`--date must be YYYY-MM-DD, not '${opts.date}'`)
   return opts
 }
@@ -362,6 +364,111 @@ function arrivalSection(f) {
   return out
 }
 
+/** Where experience comes from, in table order; a source not listed follows by name. */
+export const XP_SOURCES = [
+  { key: 'fight:simple', label: 'fights: simple' },
+  { key: 'fight:normal', label: 'fights: normal' },
+  { key: 'fight:elite', label: 'fights: elite' },
+  { key: 'fight:boss', label: 'fights: boss' },
+  { key: 'fight:unique', label: 'fights: unique' },
+  { key: 'questline', label: 'chapter questline steps' },
+  { key: 'side-quest', label: 'side quest steps' },
+  { key: 'event:hazard', label: 'map events: hazard' },
+]
+
+/** The finished runs that carry an experience record. */
+const xpRuns = (ledger) => ledger.filter((l) => l.stuck !== true && l.xp)
+
+/**
+ * Experience by source: per persona and over all runs, the mean per run and its
+ * share of the mean total, and how often a run is paid from it. `span` is
+ * `all` (the whole chapter) or `before` (up to the first fight with the boss).
+ */
+export function xpTable(ledger, span) {
+  const runs = xpRuns(ledger)
+  const present = new Set(runs.flatMap((l) => Object.keys(l.xp[span] ?? {})))
+  const keys = [
+    ...XP_SOURCES.map((s) => s.key).filter((k) => present.has(k)),
+    ...[...present].filter((k) => !XP_SOURCES.some((s) => s.key === k)).sort(),
+  ]
+  const column = (persona) => {
+    const group = persona === null ? runs : runs.filter((l) => l.persona === persona)
+    const totalOf = (l) => Object.values(l.xp[span] ?? {}).reduce((a, b) => a + b, 0)
+    const total = group.reduce((n, l) => n + totalOf(l), 0)
+    const cell = (key) => {
+      const got = group.reduce((n, l) => n + (l.xp[span]?.[key] ?? 0), 0)
+      return { mean: mean1(group.map((l) => l.xp[span]?.[key] ?? 0)), share: total > 0 ? got / total : 0 }
+    }
+    return { persona, runs: group.length, total: mean1(group.map(totalOf)), sources: Object.fromEntries(keys.map((k) => [k, cell(k)])) }
+  }
+  const personas = ledgerPersonas(runs)
+  const grants = Object.fromEntries(keys.map((k) => [k, mean1(runs.map((l) => l.xp.grants?.[k] ?? 0))]))
+  return { keys, columns: [...personas.map(column), column(null)], grants }
+}
+
+function xpMarkdown(table, withGrants) {
+  const label = (key) => XP_SOURCES.find((s) => s.key === key)?.label ?? key.replace(/^event:/, 'map events: ')
+  const cell = (c) => `${c.mean} (${Math.round(c.share * 100)}%)`
+  const head = ['source', ...table.columns.map((c) => c.persona ?? 'all runs'), ...(withGrants ? ['paid per run'] : [])]
+  const rows = table.keys.map((k) => [label(k), ...table.columns.map((c) => cell(c.sources[k])), ...(withGrants ? [table.grants[k]] : [])])
+  rows.push(['total', ...table.columns.map((c) => c.total), ...(withGrants ? ['-'] : [])])
+  return mdTable(head, rows)
+}
+
+const NO_XP = 'No run of this ledger carries an experience record.'
+
+function experienceSection(f) {
+  const out = ['## Experience by source', '']
+  if (f.ledger === null) return [...out, NO_LEDGER]
+  if (xpRuns(f.ledger).length === 0) return [...out, NO_XP]
+  out.push('Chapter 1\'s experience as a mean per finished run, with each source\'s share of the total. A fight row is the whole of what winning it pays, by the lead foe\'s difficulty; a questline row is the step rewards, whether a fight, an arrival or a turn-in completed the step.', '')
+  out.push(...ledgerBuildNote(f))
+  out.push('Up to the first fight with the boss (what sets the arrival level):', '')
+  out.push(xpMarkdown(xpTable(f.ledger, 'before'), false), '')
+  out.push('The whole run, the boss\'s own fight and what follows it included:', '')
+  out.push(xpMarkdown(xpTable(f.ledger, 'all'), true))
+  return out
+}
+
+/** `level=runs` pairs, lowest level first. */
+function levelCounts(levels) {
+  const counts = new Map()
+  for (const l of levels) counts.set(l, (counts.get(l) ?? 0) + 1)
+  return [...counts].sort((a, b) => a[0] - b[0]).map(([l, n]) => `${l}=${n}`).join(' ') || '-'
+}
+
+/**
+ * The boss fight, per persona then over all runs: runs that reached it (fought
+ * it), runs that won it, wins at the first try, fights had, and the level those
+ * runs arrived at.
+ */
+export function saintRows(ledger, nodeId) {
+  const row = (persona) => {
+    const lines = ledger.filter((l) => persona === null || l.persona === persona)
+    const reached = xpRuns(lines).filter((l) => l.xp.saint.fights > 0)
+    const levels = reached.map((l) => l.arrivals?.[nodeId]?.level).filter((x) => x !== undefined)
+    return {
+      persona, runs: lines.length, reached: reached.length,
+      wins: reached.filter((l) => l.xp.saint.wins > 0).length,
+      firstWins: reached.filter((l) => l.xp.saint.firstWon === true).length,
+      fights: reached.reduce((n, l) => n + l.xp.saint.fights, 0),
+      level: spread(levels), levels: levelCounts(levels),
+    }
+  }
+  return [...ledgerPersonas(ledger).map(row), row(null)]
+}
+
+function saintSection(f) {
+  const out = ['## The Saint Beneath', '']
+  if (f.ledger === null) return [...out, NO_LEDGER]
+  if (xpRuns(f.ledger).length === 0) return [...out, NO_XP]
+  const boss = bossNodeOf(f.content)
+  out.push('A run reaches the Saint when it fights him, and wins when it beats him in any of its fights with him. The level is the player\'s on first standing on his node.', '')
+  out.push(mdTable(['persona', 'runs', 'reached', 'won', 'win rate', 'won the first fight', 'fights', 'arrival level', 'arrivals by level'],
+    saintRows(f.ledger, boss?.id).map((r) => [r.persona ?? 'all runs', r.runs, r.reached, r.wins, pct(r.wins, r.reached), pct(r.firstWins, r.reached), r.fights, spreadCell(r.level), r.levels])))
+  return out
+}
+
 function moneySection(f) {
   const out = ['## A run\'s money', '']
   if (f.ledger === null) return [...out, NO_LEDGER]
@@ -445,10 +552,54 @@ export function renderReport(f, history, issues = null) {
     ...pacing(f), '',
     ...difficulty(f), '',
     ...arrivalSection(f), '',
+    ...experienceSection(f), '',
+    ...saintSection(f), '',
     ...moneySection(f), '',
     ...coverageSection(f, history), '',
     ...sinceLast(f, history), '',
   ].join('\n')
+}
+
+/**
+ * The report of a ledger alone, with no Worker: the arrival, experience and
+ * boss tables for runs played on this machine. The stamp names the builds and
+ * each persona's seeds as the ledger holds them.
+ */
+export function renderLedgerReport({ date, content, ledger }) {
+  const builds = [...new Set(ledger.map((l) => l.build).filter((b) => b))]
+  const f = { build: builds[0] ?? '', content, ledger }
+  const seeds = mdTable(['persona', 'runs', 'seeds'], ledgerPersonas(ledger).map((persona) => {
+    const s = ledger.filter((l) => l.persona === persona).map((l) => l.seed)
+    return [persona, s.length, `${Math.min(...s)}-${Math.max(...s)}`]
+  }))
+  return [
+    '<!-- Generated by scripts/sim-report.mjs (npm run sim:report -- --ledger-only) from a local run ledger; do not edit by hand. -->',
+    '# Sim report: experience and the Saint Beneath',
+    '',
+    `> measured at ${builds.map(short).join(', ') || 'an unknown build'}, ${date}, ${ledger.length} runs. A measurement, not a gate.`,
+    '',
+    seeds, '',
+    ...arrivalSection(f), '',
+    ...experienceSection(f), '',
+    ...saintSection(f), '',
+  ].join('\n')
+}
+
+/** `--ledger-only <name>`: write that report to `<out>/<name>`. Returns the exit code. */
+function writeLedgerReport(opts, { stdout, stderr, content, now, cwd }) {
+  try {
+    const ledger = readLedgerLines(opts.ledger)
+    if (ledger === null) throw new Error(`no ledger at ${opts.ledger}`)
+    const text = renderLedgerReport({ date: opts.date ?? now().toISOString().slice(0, 10), content: content(opts.content), ledger })
+    const outDir = path.resolve(cwd, opts.out)
+    fs.mkdirSync(outDir, { recursive: true })
+    fs.writeFileSync(path.join(outDir, opts.ledgerOnly), text)
+    stdout.write(`sim-report: wrote ${path.join(opts.out, opts.ledgerOnly)} from ${ledger.length} ledger lines\n`)
+    return 0
+  } catch (err) {
+    stderr.write(`sim-report: ${err.message}\n`)
+    return 1
+  }
 }
 
 /** Issue lookup for the break keys; null when there is no repo or no break, and a thrown lookup only costs the links. */
@@ -475,6 +626,7 @@ export async function main(argv, {
     return 2
   }
   if (opts.help) { stdout.write(`${USAGE}\n`); return 0 }
+  if (opts.ledgerOnly !== null) return writeLedgerReport(opts, { stdout, stderr, content, now, cwd })
 
   const resolved = resolveConfig(env, envFile)
   if (resolved.missing) {
