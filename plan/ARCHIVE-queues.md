@@ -5848,6 +5848,88 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 
 <!-- plan-prune end -->
 
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-09 line=1257 -->
+### [x] [process] `foes-ledger.ts:26`: `seedFoes` reads only `journalEntry.id`, so an old save with `codex-green-jelly` in… (PR #1919 review, 2026-12-09)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1919 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1919#issuecomment-7564197912). `axiomancer-mechanics/src/Game/foes-ledger.ts:26`: [control] `seedFoes` reads only `journalEntry.id`, so an old save with `codex-green-jelly` in `unlockedEntries` now seeds the Jelly as felled, not spared, and nothing migrates it. The PR body states this as intended (177.31), so it is a known cost, not a defect.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-09 line=1264 -->
+### [x] [tests] `combat-log-history.engine.test.ts:118`: The presenter's new no-line banner branch (`e.text ?` in `combat-encounter.engine.ts`) has no test. (PR #1919 review, 2026-12-09)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1919 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1919#issuecomment-7564197912). `axiomancer-mobile/state/presenters/__tests__/combat-log-history.engine.test.ts:118`: [tests] The presenter's new no-line banner branch (`e.text ?` in `combat-encounter.engine.ts`) has no test. The only `stage-entered` log test still passes non-empty text.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-09 line=1278 -->
+### [x] [tests] `foes-ledger.engine.test.ts:49`: No test pins the claim that an old save's `codex-green-jelly` seeds no spared tally. (PR #1919 review, 2026-12-09)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1919 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1919#issuecomment-7564197912). `axiomancer-mechanics/src/Game/e2e/foes-ledger.engine.test.ts:49`: [tests] No test pins the claim that an old save's `codex-green-jelly` seeds no spared tally. The Jelly-to-Quay-Crab fixture swaps in this file and six others check nothing new.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-09 line=1300 -->
+### [x] [process] `index.tsx:95`: `beatTitleRow` holds the beat title and the NEW mark, but `beatTitle` has no `flexShrink: 1` and… (PR #1917 review, 2026-12-09)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #1917 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1917#issuecomment-7561335476). `axiomancer-mobile/app/story/index.tsx:95`: [control] `beatTitleRow` holds the beat title and the NEW mark, but `beatTitle` has no `flexShrink: 1` and `unread` has no `flexShrink: 0` (styles at lines 125 and 131). The memoir row sets both for the same pair. A long beat title at 375 wide can push the NEW mark off the edge. The only screenshot is the empty page, so nothing exercises it.
+- next: shipped on `loop/iterate-story-title-shrink` (`flexShrink` on the beat title and the NEW mark)
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-06 line=1447 -->
+### [x] [content] 30 of 73 roster enemies (41%) carry no aftermath prose (`finalBlowLines`/`causeLines`) (2026-09-05)
+- category: content (found during `/adjust-enemies` pass 1's structural
+  audit — Step 1's "aftermath prose missing" signal)
+- detail: Phase 71 (GH#65 ask 1) added `finalBlowLines`/`causeLines`/
+  `pactLines` to the `Enemy` schema and authored them for most of the
+  roster, but 30 of the original 2026-07-06 52-painting batch never got a
+  pass (GraveLarva, ChatteringSkull, FootStealer, CursedHead, Ghast,
+  DoomEgg, TheButcher, Wichtlein, BullBegger, WeepingHead, GoblinShaman,
+  Sugata, PaleBrood, Mabadi, FrayedOne, BoneTotem, BoneWizard, CursedPaladin,
+  VampireThrall, JeweledTree, OgreNaga, Sidelle, AshenBoneDrake, Zoma,
+  MabadiUndrowned, TriEyesHollowed, BlackDeath, TheUnnameable, FireGiant,
+  GreaterDevil — grep `finalBlowLines:`/`causeLines:` absence in
+  `enemy.library.ts` to reproduce). Not a crash or a broken invariant —
+  `types.ts` documents the field as optional with a consumer-side fallback
+  (mobile presenter's `derive*Phrase` helpers render a generic line) — so
+  verify stays green and nothing is silently wrong in play. It is a real
+  flavor-completeness gap spanning nearly half the roster, including
+  several elites/mid-roster names (Sugata, CursedPaladin, VampireThrall,
+  FireGiant, GreaterDevil) that deserve a unique kill/death line as much as
+  their siblings that already have one. Sized at ~30 enemies x 6 lines
+  (brutal/quiet/ironic x2) in house voice (spec 34 §2.5) — a `content-curator`
+  job, not a routine single-enemy edit, and too large to fold into this
+  pass alongside its other two findings (the caverns CREATE and the Aporia
+  portrait backfill) without diluting quality. No owner decision needed —
+  purely executional — so filed here as `[content]`, not `[loop-call]`.
+- score: impact 4 x ease 5 / 10 = 2.0
+- plotted: NV1y, NV2a, NV2b, NV2c in spec 177 (2026-12-06, T triage). Re-counted on main: 20 of 23 roster foes carry no aftermath prose, 13 of them on the Breakwater map; the seven cut foes wait for 134.5; no screen shows either field today, so NV1y wires one first.
+- closed: 177.26 (#1874) shows the lines and 316.7 (#2078) wrote them for the whole roster; `aftermath-lines.engine.test.ts` holds every foe to them.
+
+<!-- plan-prune end -->
+<!-- plan-prune begin file=plan/notes.md section=- date=- line=1 -->
+- Built inline by the pilot worker.
+- Default taken: the four instruction files are listed one by one in both `push` and `pull_request` paths, never `axiomancer-*/**`, so a package source change still owns only its own lane.
+- Default taken: the `check-walk-testids.mjs` step sits beside the worklet guard in `verify-mobile.yml`; its path filter is unchanged, since the guard's own edits already run under `verify-root`.
+- Ticked the AUDIT row `check-walk-testids.mjs:1` in `plan/AUDIT.md`.
+- The verify-mobile fix rides here: the prune (209.3) moved three ticked [content] rows from plan/AUDIT.md to plan/ARCHIVE-queues.md, so node-blurb-event.test.ts now also reads the archive for ticked rows.
+
+- Built inline (an S chunk, docs plus one test file). The new row sits beside the `state.mjs` row of `docs/nexus-deviations.md`; its test column names `scripts/__tests__/plan-check.test.mjs` (210.8's pin) and the new guard.
+- `scripts/plan-marked-scripts.test.mjs` scans `scripts/plan/`, `scripts/cloud/`, `scripts/claims.mjs` and `scripts/plan-check.mjs` for a `// Miserere:` line and requires the list to name the path or the file name. A third test removes every `claims.mjs` mention from a scratch copy of the list and sees the guard fail.
+- Verified with the plan legs and the two test files; `npm ci` was not run in the worktree, so `check-utf8` and `check-comments` ran only in CI.
+
+- Defaults taken (no T in the loop): `skills/pilot.md` Step 4 item 1 now tells the prompt to say when the chunk is its spec's last and what `absorb:` holds; `scripts/pilot-waves.test.mjs` pins that clause and `land.md`'s "held" warning. Shown failing with the clause removed.
+
+<!-- plan-prune end -->
+
 <!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-19 line=760 -->
 ### [x] [tests] `check-node-modules.test.mjs:50`: The changed `MESSAGE` names `node --test scripts/check-utf8.test.mjs`, but no test asserts on… (PR #2049 review, 2026-12-19) — closed 2026-12-19, not reproduced: `check-node-modules.test.mjs:33-34` already asserts the command and that its file exists (b997bfe86)
 - category: tests
@@ -6091,25 +6173,7 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - closed 2026-12-15: verified on `main`; the case is a regression pin for the `text ?? ''` change already on `main` (the review says it fails if `?? ''` is dropped). Not a defect, no code change.
 
 <!-- plan-prune end -->
-<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-09 line=1257 -->
-### [x] [process] `foes-ledger.ts:26`: `seedFoes` reads only `journalEntry.id`, so an old save with `codex-green-jelly` in… (PR #1919 review, 2026-12-09)
-- category: process
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1919 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1919#issuecomment-7564197912). `axiomancer-mechanics/src/Game/foes-ledger.ts:26`: [control] `seedFoes` reads only `journalEntry.id`, so an old save with `codex-green-jelly` in `unlockedEntries` now seeds the Jelly as felled, not spared, and nothing migrates it. The PR body states this as intended (177.31), so it is a known cost, not a defect.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-<!-- plan-prune end -->
-<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-09 line=1264 -->
-### [x] [tests] `combat-log-history.engine.test.ts:118`: The presenter's new no-line banner branch (`e.text ?` in `combat-encounter.engine.ts`) has no test. (PR #1919 review, 2026-12-09)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1919 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1919#issuecomment-7564197912). `axiomancer-mobile/state/presenters/__tests__/combat-log-history.engine.test.ts:118`: [tests] The presenter's new no-line banner branch (`e.text ?` in `combat-encounter.engine.ts`) has no test. The only `stage-entered` log test still passes non-empty text.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-<!-- plan-prune end -->
-<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-13 line=1271 -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-13 line=1257 -->
 ### [x] [tests] `aftermath-lines.engine.test.ts:34`: Nothing runs `processBetweenPhases` on a stage with no text, so the `text ?? (PR #1919 review, 2026-12-09)
 - category: tests
 - impact: 5
@@ -6118,16 +6182,7 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced. (shipped: `aftermath-lines.engine.test.ts` now drives `processBetweenPhases` on a text-less stage and pins `text: ''`, 2026-12-13)
 
 <!-- plan-prune end -->
-<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-09 line=1278 -->
-### [x] [tests] `foes-ledger.engine.test.ts:49`: No test pins the claim that an old save's `codex-green-jelly` seeds no spared tally. (PR #1919 review, 2026-12-09)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1919 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1919#issuecomment-7564197912). `axiomancer-mechanics/src/Game/e2e/foes-ledger.engine.test.ts:49`: [tests] No test pins the claim that an old save's `codex-green-jelly` seeds no spared tally. The Jelly-to-Quay-Crab fixture swaps in this file and six others check nothing new.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-<!-- plan-prune end -->
-<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-15 line=1285 -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-15 line=1264 -->
 ### [x] [debt] `verify-prose.yml:14`: The push and pull_request path filters (lines 14 and 27 region) do not list… (PR #1918 review, 2026-12-09) — closed 2026-12-15, `story-beats.ts` and `Cards/library/*.cards.ts` added to both path filters; `check-prose.test.mjs` pins every surface
 - category: debt
 - impact: 5
@@ -6136,7 +6191,7 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 <!-- plan-prune end -->
-<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-15 line=1292 -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-15 line=1271 -->
 ### [x] [tests] `story-so-far.test.ts:157`: The new ordering cases pass at the merge base; they pin existing ordering code, not the new beats. (PR #1918 review, 2026-12-09)
 - category: tests
 - impact: 5
@@ -6146,16 +6201,7 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - closed 2026-12-15: verified on `main`; the ordering cases (`story-so-far.test.ts:150-170`) pin the act, chapter, order sort that already shipped, as regression pins. Passing at the merge base is what a pin does, so this is not a defect and no code changes.
 
 <!-- plan-prune end -->
-<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-09 line=1300 -->
-### [x] [process] `index.tsx:95`: `beatTitleRow` holds the beat title and the NEW mark, but `beatTitle` has no `flexShrink: 1` and… (PR #1917 review, 2026-12-09)
-- category: process
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1917 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1917#issuecomment-7561335476). `axiomancer-mobile/app/story/index.tsx:95`: [control] `beatTitleRow` holds the beat title and the NEW mark, but `beatTitle` has no `flexShrink: 1` and `unread` has no `flexShrink: 0` (styles at lines 125 and 131). The memoir row sets both for the same pair. A long beat title at 375 wide can push the NEW mark off the edge. The only screenshot is the empty page, so nothing exercises it.
-- next: shipped on `loop/iterate-story-title-shrink` (`flexShrink` on the beat title and the NEW mark)
-
-<!-- plan-prune end -->
-<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-13 line=1335 -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-13 line=1307 -->
 ### [x] [finding] `index.tsx:134`: `onTouchEnd` runs `setPicked(swipeRegionIndex(...))` on every touch; a tap (dx=0) writes the stale… (PR #1909 review, 2026-12-09) — closed 2026-12-13, already fixed on main: `index.tsx:136` calls `setPicked` only when `next !== index`; tap test in `foes.screen.test.tsx`
 - category: finding
 - impact: 5
@@ -6164,26 +6210,12 @@ Defaults taken: the beats live in `axiomancer-mechanics/src/Story/story-beats.ts
 - next: closed 2026-12-13, not reproduced: `app/foes/index.tsx:136` already guards `if (next !== index) setPicked(next)`.
 
 <!-- plan-prune end -->
-<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-13 line=1342 -->
+<!-- plan-prune begin file=plan/AUDIT.md section=Pending date=2026-12-13 line=1314 -->
 ### [x] [tests] `foes.screen.test.tsx:98`: No screen test renders the finished-region star (`foes-tab-<id>-finished`); only the view-model… (PR #1909 review, 2026-12-09) — closed 2026-12-13, already pinned on main: `foes.screen.test.tsx:156` asserts the `-finished` star
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1909 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1909#issuecomment-7555617202). `axiomancer-mobile/app/__tests__/foes.screen.test.tsx:98`: [tests] No screen test renders the finished-region star (`foes-tab-<id>-finished`); only the view-model flag is asserted, so dropping the star from `RegionTab` fails nothing.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-<!-- plan-prune end -->
-<!-- plan-prune begin file=plan/notes.md section=- date=- line=1 -->
-- Built inline by the pilot worker.
-- Default taken: the four instruction files are listed one by one in both `push` and `pull_request` paths, never `axiomancer-*/**`, so a package source change still owns only its own lane.
-- Default taken: the `check-walk-testids.mjs` step sits beside the worklet guard in `verify-mobile.yml`; its path filter is unchanged, since the guard's own edits already run under `verify-root`.
-- Ticked the AUDIT row `check-walk-testids.mjs:1` in `plan/AUDIT.md`.
-- The verify-mobile fix rides here: the prune (209.3) moved three ticked [content] rows from plan/AUDIT.md to plan/ARCHIVE-queues.md, so node-blurb-event.test.ts now also reads the archive for ticked rows.
-
-- Built inline (an S chunk, docs plus one test file). The new row sits beside the `state.mjs` row of `docs/nexus-deviations.md`; its test column names `scripts/__tests__/plan-check.test.mjs` (210.8's pin) and the new guard.
-- `scripts/plan-marked-scripts.test.mjs` scans `scripts/plan/`, `scripts/cloud/`, `scripts/claims.mjs` and `scripts/plan-check.mjs` for a `// Miserere:` line and requires the list to name the path or the file name. A third test removes every `claims.mjs` mention from a scratch copy of the list and sees the guard fail.
-- Verified with the plan legs and the two test files; `npm ci` was not run in the worktree, so `check-utf8` and `check-comments` ran only in CI.
-
-- Defaults taken (no T in the loop): `skills/pilot.md` Step 4 item 1 now tells the prompt to say when the chunk is its spec's last and what `absorb:` holds; `scripts/pilot-waves.test.mjs` pins that clause and `land.md`'s "held" warning. Shown failing with the clause removed.
 
 <!-- plan-prune end -->
