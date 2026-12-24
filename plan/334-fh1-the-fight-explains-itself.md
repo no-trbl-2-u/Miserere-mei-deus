@@ -63,7 +63,7 @@
 Calls T left open, each with the default this spec builds. Merging the PR that carries the lines accepts them.
 
 1. `[T to confirm #1]` The restart line's wording. **Default:** the draft above.
-2. `[T to confirm #2]` Which hints, and their wording. **Default:** the four in the table.
+2. Accepted at merge (default): the four hints in the table, their wording checked against the fight and kept in `play-hint.copy.ts`.
 
 ## Chunks
 

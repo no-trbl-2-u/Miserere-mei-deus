@@ -31,7 +31,7 @@ import { withAllProviders } from '@/test-utils/withAllProviders';
 import CombatEncounterScreen from '@/app/combat-encounter';
 import type { CombatBoardProps } from '@/components/combat/encounter/CombatBoard';
 import { RESTART_NOTICE_COPY } from '@/components/combat/encounter/restart-notice.copy';
-import { PLAY_HINT_COPY } from '@/state/combat/play-hint';
+import { PLAY_HINT_COPY } from '@/components/combat/encounter/play-hint.copy';
 import ExplorationScreen from '@/app/(tabs)/exploration';
 import { CombatGate } from '@/components/CombatGate';
 
@@ -145,7 +145,7 @@ describe('a restarted fight says it restarted', () => {
         enterFight();
 
         expect(screen.queryByText(RESTART_NOTICE_COPY)).toBeNull();
-        expect(screen.getByTestId('combat-stage-hint')).toHaveTextContent(PLAY_HINT_COPY);
+        expect(screen.getByTestId('combat-stage-hint')).toHaveTextContent(PLAY_HINT_COPY.stage);
         expect(adapter.load()?.flags).toContain(OPEN_FLAG);
     });
 
@@ -170,14 +170,14 @@ describe('a restarted fight says it restarted', () => {
         enterFight();
 
         expect(screen.getByTestId('combat-restart-notice')).toHaveTextContent(RESTART_NOTICE_COPY);
-        expect(screen.queryByText(PLAY_HINT_COPY)).toBeNull();
+        expect(screen.queryByText(PLAY_HINT_COPY.stage)).toBeNull();
 
         act(() => { board().onEndPhase(); });
         act(() => { jest.advanceTimersByTime(5000); });
 
         expect(board().vm).toBeDefined();
         expect(screen.queryByText(RESTART_NOTICE_COPY)).toBeNull();
-        expect(screen.getByTestId('combat-stage-hint')).toHaveTextContent(PLAY_HINT_COPY);
+        expect(screen.getByTestId('combat-stage-hint')).toHaveTextContent(PLAY_HINT_COPY.stage);
 
         act(() => { board().onEndPhase(); });
         act(() => { jest.advanceTimersByTime(5000); });
