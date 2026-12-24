@@ -67,6 +67,33 @@
 
 ## Pending
 
+### [LOW] combat — one attack frame of the Night-Seller and of the Creditor has a mark on the frame edge
+- pass: PR #2200 check, 2026-12-24
+- viewport: n/a (read from the cells)
+- category: visual
+- observation: in cell 19 (the strike) a spark of the Night-Seller's coals and an ink drop of the Creditor's quill touch the edge of the 176 px cell, so they can look cut. Not visible in a played fight.
+- evidence: `axiomancer-mobile/assets/images/enemies/anim/night-seller/night-seller-19.webp` and `anim/creditor/creditor-19.webp`: alpha above 60 on the outer pixel row or column.
+- suggested fix: only if the sheets are cut again: a slightly smaller fit in `clean-ai-sheet.py`. No new art.
+- source: attended session
+
+### [LOW] rewards — a card upgraded three times may put its top right gold corner under the picked badge
+- pass: PR #2198 review, 2026-12-24 (LOW, so the merge job did not file it)
+- viewport: mobile
+- category: visual
+- observation: the corner overhangs the card by about 6 pt, and the Spoils tick badge sits at top -9, right -9. Nobody has looked at them together, and no committed screenshot shows two or three corners, or foil.
+- evidence: `UpgradeSign.tsx:322` and `CombatRewardsOverlay.tsx:389` (`pickedBadge`), both under `axiomancer-mobile/components/combat/encounter/`.
+- suggested fix: render a picked Spoils tile with a three-times upgraded card. If they clash, move the badge or drop that corner's overhang. Keep the shot as a baseline, so foil is covered too.
+- source: review
+
+### [LOW] a11y — six gear pictures are labelled with the item's name, so a screen reader says it twice
+- pass: PR #2196 review, 2026-12-23 (LOW, so the merge job did not file it)
+- viewport: n/a
+- category: a11y
+- observation: `ITEM_SPRITE_LABELS` says what each picture shows ("Heart flask"), but the six smith's pieces repeat the item name.
+- evidence: the last six rows of `ITEM_SPRITE_LABELS` in `axiomancer-mobile/components/icons/item-sprites.ts`. PR #2203 (open on 2026-12-24) edits one of these rows: land after it.
+- suggested fix: describe the picture, for example "Iron hook with a wrapped grip".
+- source: review
+
 ### [MED] docs / loop — four files still say the loop is off until NX1i, which T closed
 - pass: `/oversight`, 2026-12-23
 - viewport: n/a
