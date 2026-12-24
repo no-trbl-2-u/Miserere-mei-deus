@@ -108,11 +108,27 @@ describe('/character-select', () => {
         }
     });
 
-    it('a locked square does nothing when tapped', () => {
-        mount({ slot: '2' });
-        act(() => { fireEvent.press(screen.getByTestId('character-select-locked-5')); });
-        expect(screen.getByTestId('character-select-name').props.children).toBe('Fixture Knight');
+    it('a tapped locked square answers with no one, and a character square restores', () => {
+        const { slots } = mount({ slot: '2' });
+        const confirm = () => screen.getByTestId('character-select-confirm');
+        const locked = () => screen.getByTestId('character-select-locked-5');
+        act(() => { fireEvent.press(locked()); });
+
+        expect(screen.getByText('No one answers yet')).toBeTruthy();
+        expect(screen.queryByText('Every square is locked.')).toBeNull();
+        expect(screen.queryByTestId('character-select-name')).toBeNull();
+        expect(screen.queryByTestId('character-select-stats')).toBeNull();
+        expect(locked().props.accessibilityState.selected).toBe(true);
+        expect(confirm().props.accessibilityState.disabled).toBe(true);
+        act(() => { fireEvent.press(confirm()); });
         expect(mockReplace).not.toHaveBeenCalled();
+        expect(slots.getActiveSlot()).toBeNull();
+
+        act(() => { fireEvent.press(screen.getByTestId('character-select-square-fixture-knight')); });
+        expect(screen.getByTestId('character-select-name').props.children).toBe('Fixture Knight');
+        expect(screen.queryByText('No one answers yet')).toBeNull();
+        expect(locked().props.accessibilityState.selected).toBe(false);
+        expect(confirm().props.accessibilityState.disabled).toBe(false);
     });
 
     it('tapping a character square shows that character', () => {

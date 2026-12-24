@@ -4,7 +4,8 @@
  * A fighting-game select. Top to bottom: the portrait and the starting relic
  * (the two focal elements), the stats, the one-line playstyle, CONFIRM, and a
  * two-row carousel of squares at the very bottom (a character square shows a
- * small portrait, a locked square a question mark). No lane, lane colour or
+ * small portrait, a locked square a question mark). A tapped locked square
+ * answers with the locked headline and cannot be confirmed. No lane, lane colour or
  * card appears anywhere: the pool a character opens is learned by playing.
  *
  * Flow: `/saves?mode=new` opens this screen after the slot pick once the
@@ -94,16 +95,17 @@ export default function CharacterSelectScreen() {
     const renderSquare = (sq: CharacterSquareVM) => {
         if (sq.kind === 'locked') {
             return (
-                <View
+                <Pressable
                     key={sq.key}
-                    style={[styles.square, styles.squareLocked]}
-                    accessible
-                    accessibilityRole="image"
-                    accessibilityLabel={COPY.locked}
+                    style={[styles.square, styles.squareLocked, sq.selected && styles.squareSelected]}
+                    onPress={() => setPickedId(sq.key)}
+                    accessibilityRole="button"
+                    accessibilityLabel={sq.label}
+                    accessibilityState={{ selected: sq.selected }}
                     testID={`character-select-${sq.key}`}
                 >
                     <Text style={styles.questionMark} testID={`character-select-${sq.key}-icon`}>?</Text>
-                </View>
+                </Pressable>
             );
         }
         return (
@@ -219,7 +221,7 @@ export default function CharacterSelectScreen() {
                 ) : (
                     <View testID="character-select-empty">
                         <Text style={styles.name}>{COPY.lockedHeadline}</Text>
-                        <Text style={styles.playstyle}>{COPY.lockedLine}</Text>
+                        {vm.lockedLine !== null && <Text style={styles.playstyle}>{vm.lockedLine}</Text>}
                     </View>
                 )}
 

@@ -43,6 +43,14 @@ describe('buildCharacterSelectVM', () => {
         expect(resolveSelectedId([], 'a')).toBeNull();
     });
 
+    it('selects a picked locked square and shows no character', () => {
+        const vm = buildCharacterSelectVM([def('a')], 'locked-5');
+        expect(vm.selected).toBeNull();
+        expect(vm.lockedLine).toBeNull();
+        expect(flat(vm.rows)).toHaveLength(8);
+        expect(vm.rows.flat().filter(s => s.selected).map(s => s.key)).toEqual(['locked-5']);
+    });
+
     it('builds the selected view model: portrait, relic, stats, playstyle', () => {
         const { selected } = buildCharacterSelectVM([def('a')]);
         expect(selected).toEqual({
@@ -64,6 +72,7 @@ describe('buildCharacterSelectVM', () => {
     it('is all locked for an empty roster and for the forced-locked dev state', () => {
         for (const vm of [buildCharacterSelectVM([]), buildCharacterSelectVM([def('a')], 'a', true)]) {
             expect(vm.selected).toBeNull();
+            expect(vm.lockedLine).toBe('Every square is locked.');
             expect(flat(vm.rows)).toHaveLength(8);
             expect(vm.rows.flat().every(s => s.kind === 'locked')).toBe(true);
         }
