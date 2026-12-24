@@ -151,7 +151,7 @@ describe('the hints on the fight', () => {
         expect(onScreen()).toEqual([]);
     });
 
-    it('a restarted fight shows its notice and no hint, a staged card included', () => {
+    it('a restarted fight shows no hint, a staged card included, and its notice leaves once a card is staged', () => {
         const fight = liveFight();
         openFight(fight.store).unmount();
 
@@ -165,5 +165,6 @@ describe('the hints on the fight', () => {
         expect(onScreen()).toEqual([]);
         stageFirst();
         expect(onScreen()).toEqual([]);
+        expect(screen.queryByTestId('combat-restart-notice')).toBeNull();
     });
 });

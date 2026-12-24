@@ -36,6 +36,8 @@ import {
     HAND_CARD_H, HAND_CARD_W, HAND_FAN_PAD_BOTTOM, HAND_PILL_OVERHANG,
     type DragController,
 } from '@/components/combat/encounter/CombatBoard';
+import { PLAY_HINT_COPY } from '@/components/combat/encounter/play-hint.copy';
+import { PLAY_HINT_FLAGS } from '@/state/combat/play-hint';
 import { buildCombatViewModel, type CombatViewModel } from '@/state/presenters/combat-encounter.engine';
 import { REAL_FIGHT_FIXTURE, startRealFight } from '@/test-utils/realFight';
 import { withAllProviders } from '@/test-utils/withAllProviders';
@@ -260,5 +262,29 @@ describe('tap-to-read — the fan carries no hint, and a tap still reads the car
         const first = vm.hand[0]!;
         const node = screen.getByTestId(`combat-hand-${first.uid}`);
         expect(String(node.props.accessibilityHint)).toMatch(/tap to read/i);
+    });
+});
+
+// ── the end-turn hint reads the foe's intent ────────────────────────────────
+
+describe('the end-turn hint', () => {
+    const renderIntent = (type: CombatViewModel['enemy']['intent']['type']) => {
+        const { store, vm } = freshVM();
+        const shown = { ...vm, enemy: { ...vm.enemy, intent: { ...vm.enemy.intent, type } } };
+        render(withAllProviders(
+            <SafeAreaInsetsContext.Provider value={INSETS}>
+                <CombatBoard vm={shown} drag={noopDrag()} stagedUids={[]} hintFlags={[PLAY_HINT_FLAGS.stage, PLAY_HINT_FLAGS.pay]} {...boardCallbacks()} />
+            </SafeAreaInsetsContext.Provider>,
+            { store },
+        ).tree);
+        return screen.queryByText(PLAY_HINT_COPY.endTurn);
+    };
+
+    it('shows while the foe shows its next move', () => {
+        expect(renderIntent('attack')).not.toBeNull();
+    });
+
+    it('stays off while the next move is hidden', () => {
+        expect(renderIntent('unknown')).toBeNull();
     });
 });
