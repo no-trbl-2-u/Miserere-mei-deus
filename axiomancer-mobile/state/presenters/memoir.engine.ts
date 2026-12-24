@@ -27,6 +27,7 @@ import {
     isDialogueAppliedEvent,
     isLevelUpEvent,
     isWorldMovedEvent,
+    listQuestlines,
 } from '@mechanics';
 import { hazardDeathCount } from '../hazard/store-actions';
 import { REST_KEEPSAKE_FLAG_PREFIX } from '../rest/store-actions';
@@ -114,6 +115,8 @@ export interface MemoirRemainsViewModel {
      *  `cache-keepsake:`), reverse-chronological — most recently
      *  banked first, matching the chronicle section's ordering. */
     keepsakes: readonly string[];
+    /** False while none is held: the screen then draws no keepsakes block. */
+    showKeepsakes: boolean;
     /** Raw tally from `player.bankedSouls`. */
     bankedSouls: number;
     /** Narrative line — singular/plural/zero handled here, same
@@ -152,8 +155,6 @@ export interface MemoirViewModel {
     /** Empty-state copy lines. */
     emptyChronicle: string;
     emptyQuests: string;
-    /** Shown when `remains.keepsakes` is empty. */
-    emptyKeepsakes: string;
 }
 
 /**
@@ -303,6 +304,7 @@ const DEFAULT_REMAINS: MemoirRemainsViewModel = Object.freeze({
     deathCount: 0,
     deathLine: 'you have not yet fallen.',
     keepsakes: Object.freeze([]) as readonly string[],
+    showKeepsakes: false,
     bankedSouls: 0,
     soulsLine: 'the jar is empty.',
 }) as MemoirRemainsViewModel;
@@ -340,7 +342,6 @@ const FALLBACK_VM: MemoirViewModel = Object.freeze({
     }) as FoesRowViewModel,
     emptyChronicle: 'the page is bare.',
     emptyQuests: 'no errands written here.',
-    emptyKeepsakes: 'nothing kept.',
 }) as MemoirViewModel;
 
 /**
@@ -429,25 +430,36 @@ function buildActiveRows(activeQuests: readonly Quest[] | undefined): ReadonlyAr
     ) as readonly MemoirQuestRow[];
 }
 
+/**
+ * Completed rows. The log keeps only the quest name, so the description and
+ * steps are read back from the authored questline, every step ticked. A name
+ * no questline carries keeps its title alone.
+ */
 function buildCompletedRows(
     completedNames: unknown,
 ): ReadonlyArray<MemoirQuestRow> {
     if (!Array.isArray(completedNames)) return Object.freeze([]) as readonly MemoirQuestRow[];
+    const authored = listQuestlines().flatMap((line) => line.steps);
     return Object.freeze(
         completedNames.map((name) => {
             const safeName = typeof name === 'string' ? name : 'unnamed';
+            const quest = authored.find((s) => s.quest.name === safeName)?.quest;
             // Same slug-to-title resolution as the active rows.
             return Object.freeze({
                 id: safeName,
                 name: questTitle(safeName) || 'unnamed',
-                description: '',
+                description: quest?.description ?? '',
                 status: 'completed' as const,
-                objectives: Object.freeze([]) as readonly {
-                    id: string;
-                    text: string;
-                    done: boolean;
-                    bullet: '✓' | '○';
-                }[],
+                objectives: Object.freeze(
+                    (quest?.objectives ?? []).map((o) =>
+                        Object.freeze({
+                            id: o.id,
+                            text: synthesizeObjectiveText(o),
+                            done: true,
+                            bullet: QUEST_OBJECTIVE_BULLET.done,
+                        }),
+                    ),
+                ),
             });
         }),
     ) as readonly MemoirQuestRow[];
@@ -536,10 +548,12 @@ function buildRemains(
     const bankedSouls = typeof rawBankedSouls === 'number' && Number.isFinite(rawBankedSouls)
         ? Math.max(0, rawBankedSouls)
         : 0;
+    const keepsakes = extractKeepsakes(flags);
     return Object.freeze({
         deathCount,
         deathLine: buildDeathLine(deathCount),
-        keepsakes: extractKeepsakes(flags),
+        keepsakes,
+        showKeepsakes: keepsakes.length > 0,
         bankedSouls,
         soulsLine: buildSoulsLine(bankedSouls),
     }) as MemoirRemainsViewModel;
@@ -557,9 +571,9 @@ function buildRemains(
  *   back to the FALLBACK header otherwise.
  * - **Quests** — reads `state.quests` (engine `QuestLog`). Active
  *   rows mirror the engine's `Quest` objects with their objectives;
- *   completed rows mirror the engine's `completed: QuestName[]` (the
- *   engine drops the full Quest on completion, so the row carries
- *   just the name). `forgotten` stays empty — the engine has no
+ *   completed rows mirror the engine's `completed: QuestName[]`, with
+ *   the description and ticked steps read from the authored questline.
+ *   `forgotten` stays empty — the engine has no
  *   failed-quest concept today; the field is reserved for future
  *   expansion without forcing a schema change.
  * - **Chronicle** — reads `state._recentEvents` (ring buffer,
