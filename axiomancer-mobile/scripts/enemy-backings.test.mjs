@@ -89,8 +89,7 @@ const foes = await Promise.all(
 
 test('the sweep found the roster and its cells', () => {
   assert.ok(keys.length >= 17, `only ${keys.length} foes`)
-  const stills = new Set([])
-  for (const foe of foes) assert.equal(foe.planes.length, stills.has(foe.key) ? 1 : 24, `${foe.key}: wrong drawn cell count`)
+  for (const foe of foes) assert.equal(foe.planes.length, 24, `${foe.key}: wrong drawn cell count`)
 })
 
 test('every cell of a foe that draws transparent art has a backing on disk', async () => {

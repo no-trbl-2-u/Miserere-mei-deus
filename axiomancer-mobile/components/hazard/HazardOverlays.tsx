@@ -252,7 +252,7 @@ export function OutcomeOverlay({
                 {outcome.sub}
             </Animated.Text>
             <Animated.Text entering={FadeIn.delay(950)} style={styles.outcomeLine}>
-                “{outcome.line}”
+                {outcome.line}
             </Animated.Text>
             <Animated.View entering={FadeIn.delay(1100)}>
                 <Pressable

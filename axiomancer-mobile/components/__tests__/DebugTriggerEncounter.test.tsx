@@ -34,6 +34,7 @@ import {
 import { selectHasActiveHazard } from '@/state/presenters/hazard.engine';
 import { selectHasActiveRest } from '@/state/presenters/rest.engine';
 import { selectHasActiveCache } from '@/state/presenters/cache.engine';
+import { selectVillageVM } from '@/state/presenters/village.engine';
 import { createAppStore, type AppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 
@@ -170,6 +171,13 @@ describe('DebugTriggerEncounter: paced dedicated-route triggers', () => {
     // pushes from wherever the dev triggered it, so jumping would make the
     // event's dismiss tap dead-end on the exploration map instead of
     // returning to the dev menu. EventGate fires from any tab.
+    it('the seeded village has a host line to print', () => {
+        const store = makeStore();
+        const tree = render(withProvider(store, <DebugTriggerEncounter />));
+        fireEvent.press(tree.getByTestId('debug-trigger-encounter-village'));
+        expect(selectVillageVM(store.getState()).hostLine).toEqual(expect.any(String));
+    });
+
     it.each([
         ['village', 'village', '/village'],
         ['cutscene', 'cutscene', '/cutscene'],

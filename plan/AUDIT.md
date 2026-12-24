@@ -59,11 +59,12 @@
 - next: `doorBossSlug` in `axiomancer-mechanics/src/Game/act1-progression.test.ts:11` and `doorBoss()` in `src/CLI/act1-progression.cli.ts:28` return `death-beholder` for every door not on `bw-`. The Collier now holds cw-17, and the Beaconward and the Creditor take bc-15 and ld-16. Map each door to the foe the fight ledger pins there.
 - closed 2026-12-24: already fixed on main: the door tests and `doorBoss()` both read the foe from `act1FightLedger`.
 
-### [ ] [MED] The Pledge's PAID face reads "utility" at non-neutral stats (review of #2115, 321.1)
+### [x] [MED] The Pledge's PAID face reads "utility" at non-neutral stats (review of #2115, 321.1)
 - category: review-finding
 - impact: 6
 - ease: 7
 - next: the Pledge's PAID line lives only in `paidSummary`, and `scaleCardForStats` (`Combat/stat-scaling.ts`) deletes it at non-neutral stats, so `paidText` falls back to 'utility' (`combat.cards.ts:264`). Keep the summary through scaling, or give the Pledge a paid effect. Add a test that prints the Pledge at non-neutral stats. File: `axiomancer-mechanics/src/Cards/library/enemy-curses.cards.ts:41`.
+- closed 2026-12-24: fixed: a card with nothing to generate a PAID line from keeps its authored one at any stats; `stat-scaling.engine.test.ts` prints the Pledge at non-neutral stats.
 
 ### [x] [MED] No test plays the Pledge under TANGLE or the curfew; the FREE test does not pin GUARD 6 / DEAL 6 (review of #2115, 321.1)
 - category: review-finding
@@ -71,11 +72,12 @@
 - ease: 8
 - next: in `axiomancer-mechanics/src/Enemy/e2e/act-boss.engine.test.ts` (around line 177), play a Pledge under TANGLE and under the curfew and assert it is refused, and assert the FREE line's exact GUARD 6 and DEAL 6.
 
-### [ ] [MED] act1-elites' table-row case cannot fail (review of #2118, 321.2)
+### [x] [MED] act1-elites' table-row case cannot fail (review of #2118, 321.2)
 - category: review-finding
 - impact: 3
 - ease: 7
 - next: in `axiomancer-mechanics/src/World/e2e/act1-elites.engine.test.ts:84`, the CW/BC/LD row maps fall back to Float-Eye when empty, so the case passes at the merge base. `benched-foes-home.engine.test.ts` pins the mapping, so this is redundancy. Make the rows fail on the parent, or drop them.
+- closed 2026-12-24: fixed: every ordinary fight on every map must have its own table row; the Float-Eye fallback is gone from the test.
 
 ### [x] [user-issue #2081] [HIGH] pr-resolve red 3 runs: settle of 14 pending files fails plan-check (Held lane names closed chunk 177.3)
 - category: external-issue
@@ -476,12 +478,13 @@
 - detail: the measured-truth run moved lowestVitaeFractionP10 for cw-17/collier with the blood-price deck (body spread) from 0.49 at af22bf232 to 0.33 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
 - next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
 
-### [ ] [debt] `CombatBoard.tsx:1544`: `intentShown: !!vm.enemy.intent` is always true: `CombatEncounterVM.intent` is non-optional and… (PR #2268 review, 2026-12-24)
+### [x] [debt] `CombatBoard.tsx:1544`: `intentShown: !!vm.enemy.intent` is always true: `CombatEncounterVM.intent` is non-optional and… (PR #2268 review, 2026-12-24)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2268 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2268#issuecomment-8029074154). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:1544`: [a2:seams][control] `intentShown: !!vm.enemy.intent` is always true: `CombatEncounterVM.intent` is non-optional and `intentVM` always returns an object. Hint 3 ("the foe shows its next move") therefore never gates on an intent and still shows when the Lamplighter's Dark makes every intent read UNKNOWN. It needs a check such as `intent.type !== 'unknown'`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the hint reads `intent.type !== 'unknown'`; `CombatBoard.handfan.test.tsx` covers both sides.
 
 ### [x] [tests] `CombatBoard.handfan.test.tsx:77`: parent-tests reports could-not-fail: the only change is passing the new `hintFlags` prop through… (PR #2268 review, 2026-12-24)
 - category: tests
@@ -519,12 +522,13 @@
 - detail: MED from the `pass` verdict on #2256 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2256#issuecomment-8025862825). `axiomancer-mechanics/src/World/Hazard/puzzle/e2e/hazard-puzzle.pick.engine.test.ts:104`: [tests] The new rank-19 pin case passes on the merge base (could-not-fail) and is the only test acceptance line A5 names. That is expected for a pin meant to stay unchanged, but the other half of A5, that the chapel's comment no longer says placeholder, has no test. The Tests lens rated this HIGH under the sole-test rule. I rated it MED because the pin is meant to be unchanged.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `CombatBoard.tsx:1696`: The restart notice has no `stagedCards.length === 0` guard, unlike the play hint it replaces. (PR #2252 review, 2026-12-24)
+### [x] [finding] `CombatBoard.tsx:1696`: The restart notice has no `stagedCards.length === 0` guard, unlike the play hint it replaces. (PR #2252 review, 2026-12-24)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2252 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2252#issuecomment-8024666196). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:1696`: [a2:logic][a2:seams][control] The restart notice has no `stagedCards.length === 0` guard, unlike the play hint it replaces. On turn 1 it can stack (up to 2 lines) with the "drag a die onto your card" and second-die hints in the bottom-anchored play region, which the board clips at 375 wide. The reused `stageHint` style has no centred text or padding for a wrapped second line. The spec's "Owns" list for 334.1 also omits `CombatBoard.tsx` and says "above the board".
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the notice leaves once a card is staged, and its text is centred when it wraps; `play-hints.engine.test.tsx` pins it.
 
 ### [ ] [finding] `check-sync-test-yield.mjs:48`: Two issues. (PR #2267 review, 2026-12-24)
 - category: finding
@@ -979,13 +983,14 @@
 - detail: MED from the `pass` verdict on #2204 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2204#issuecomment-8015113416). `axiomancer-mechanics/src/CLI/measured-truth.cli.ts:67`: [tests] The new `--shard=i/n`, `--out` and `--merge` parsing (the `place - 1` conversion) has no test; the engine test calls `measuredTruthPart` and `mergeMeasuredTruth` directly, so an off-by-one would pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `enemy-backings.test.mjs:93`: File is `could-not-fail`: the changed cell-count assertion keys off a hardcoded `stills` set that… (PR #2196 review, 2026-12-23)
+### [x] [tests] `enemy-backings.test.mjs:93`: File is `could-not-fail`: the changed cell-count assertion keys off a hardcoded `stills` set that… (PR #2196 review, 2026-12-23)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2196 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2196#issuecomment-8011742415). `axiomancer-mobile/scripts/enemy-backings.test.mjs:93`: [tests] File is `could-not-fail`: the changed cell-count assertion keys off a hardcoded `stills` set that matches no foe on the parent, so it passes without the change.
 - since: PR #2200 left `stills` as an empty Set, so its `? 1 : 24` branch is dead. Remove the Set and assert 24 for every foe.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the empty `stills` Set is gone and every foe must draw 24 cells.
 
 ### [ ] [tests] `enemy-backings.test.mjs:278`: No direct test for the new `provenanceEntry` covers-lookup and "Missing provenance" throw, or for… (PR #2196 review, 2026-12-23)
 - category: tests
@@ -1044,12 +1049,13 @@
 - detail: MED from the `pass` verdict on #2175 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2175#issuecomment-7985078694). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.iron-rules.test.tsx:68`: [tests] The Surge popup's any-order text (`MOMENTUM_ANY_ORDER_GLOSS`, the `momentumGloss` swap, the any-order broken a11y branch) has no test; reverting the swap leaves every test green
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `iron-trade.engine.test.ts:253`: The armor-counter tests assert a bare `toBe(40)` for `shop.price` (and for `bought.spent` at line… (PR #2174 review, 2026-12-23)
+### [x] [tests] `iron-trade.engine.test.ts:253`: The armor-counter tests assert a bare `toBe(40)` for `shop.price` (and for `bought.spent` at line… (PR #2174 review, 2026-12-23)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2174 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2174#issuecomment-7983846695). `axiomancer-mechanics/src/Items/e2e/iron-trade.engine.test.ts:253`: [tests] The armor-counter tests assert a bare `toBe(40)` for `shop.price` (and for `bought.spent` at line 267) instead of `IRON_PRICE`, so the shillings price is a unit-less magic number.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: both assertions read `IRON_PRICE`.
 
 ### [ ] [tests] `PR body:Acceptance A13`: A13 (grey wins 25% to 35% against each lord, seeds 1 and 1001) is ticked with no test or command… (PR #2169 review, 2026-12-23)
 - category: tests
@@ -1248,12 +1254,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: already fixed on main, with the #2137 row above: the Quay-Crab case is the other side.
 
-### [ ] [tests] `act1-progression.test.ts:73`: File is `could-not-fail` (passes on the merge base); the ledger-lookup edit does not assert that… (PR #2129 review, 2026-12-22)
+### [x] [tests] `act1-progression.test.ts:73`: File is `could-not-fail` (passes on the merge base); the ledger-lookup edit does not assert that… (PR #2129 review, 2026-12-22)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2129 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2129#issuecomment-7943877391). `axiomancer-mechanics/src/Game/act1-progression.test.ts:73`: [tests] File is `could-not-fail` (passes on the merge base); the ledger-lookup edit does not assert that bc-15 resolves to beaconward. Not the test A6 names.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the ledger test pins the four door foes, the Beaconward at bc-15 included.
 
 ### [ ] [process] `lantern-deep.layout.ts:82`: The ld-8 blurb still says a Breakwater man "hangs in the jelly", but the node now draws the Green… (PR #2130 review, 2026-12-22)
 - category: process
@@ -1293,19 +1300,21 @@
 - detail: MED from the `pass` verdict on #2122 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2122#issuecomment-7927958494). `axiomancer-mobile/state/presenters/__tests__/lane-set.engine.test.tsx:155`: [tests] The draft-line test hands `laneLine` to `CombatRewardsOverlay` directly, and the store test checks the slice separately. The `CombatEncounterPanel` to `VictoryScreen` to overlay hop is untested, so dropping either leaves every test green.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `act1-elites.engine.test.ts:84`: could-not-fail: the reworked "every other fight is its table row" case passes at the merge base… (PR #2118 review, 2026-12-21)
+### [x] [tests] `act1-elites.engine.test.ts:84`: could-not-fail: the reworked "every other fight is its table row" case passes at the merge base… (PR #2118 review, 2026-12-21)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2118 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2118#issuecomment-7927030301). `axiomancer-mechanics/src/World/e2e/act1-elites.engine.test.ts:84`: [tests] could-not-fail: the reworked "every other fight is its table row" case passes at the merge base, because the CW/BC/LD row maps fall back to Float-Eye when empty. `benched-foes-home.engine.test.ts` does pin the node-to-foe mapping and fails on the parent.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed with the other act1-elites row (review of #2118).
 
-### [ ] [finding] `combat.reward-lanes.ts:159`: `lanesOfCard` credits every registered lane that lists the card, including lanes outside the… (PR #2120 review, 2026-12-21)
+### [x] [finding] `combat.reward-lanes.ts:159`: `lanesOfCard` credits every registered lane that lists the card, including lanes outside the… (PR #2120 review, 2026-12-21)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2120 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2120#issuecomment-7926910515). `axiomancer-mechanics/src/Combat/combat.reward-lanes.ts:159`: [a1:logic] `lanesOfCard` credits every registered lane that lists the card, including lanes outside the state's pool (`unlockedLaneIds`), so `shares` can hold a lane that `lanes` omits.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: a card is credited only to lanes of the state's pool, with a test for a locked lane.
 
 ### [x] [tests] `character-roster.engine.test.ts:161`: The two-lane deck-check case passes on the parent (could-not-fail). (PR #2120 review, 2026-12-21)
 - category: tests
@@ -1315,12 +1324,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: no change needed: it pins existing behaviour, and the share-crediting test fails on the parent.
 
-### [ ] [process] `enemy-curses.cards.ts:41`: The Pledge's PAID line is only a `paidSummary`, and `scaleCardForStats` deletes it at non-neutral… (PR #2115 review, 2026-12-21)
+### [x] [process] `enemy-curses.cards.ts:41`: The Pledge's PAID line is only a `paidSummary`, and `scaleCardForStats` deletes it at non-neutral… (PR #2115 review, 2026-12-21)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2115 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2115#issuecomment-7925097343). `axiomancer-mechanics/src/Cards/library/enemy-curses.cards.ts:41`: [control] The Pledge's PAID line is only a `paidSummary`, and `scaleCardForStats` deletes it at non-neutral stats, so the PAID face falls back to "utility" instead of "Repay: his debt falls 1".
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed with the other Pledge row (review of #2115): `scaleCardForStats` keeps the authored line.
 
 ### [x] [tests] `act-boss.engine.test.ts:177`: No test plays a Pledge under TANGLE or the curfew, and the FREE test does not check GUARD 6 and… (PR #2115 review, 2026-12-21)
 - category: tests
@@ -1520,12 +1530,13 @@
 - detail: MED from the `pass` verdict on #2074 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2074#issuecomment-7882626018). `axiomancer-mechanics/src/World/e2e/charcoal-wood.engine.test.ts:149`: [tests] The PR says T's cw-6 cave lines are kept word for word and that T's locked passage is the cw-19 fight line, but the other fights get only a truthy check, so rewording either would pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [process] `HazardOverlays.tsx:255`: The outcome line is still wrapped in typographic quotes, though the PR rewrote it as Narrator… (PR #2079 review, 2026-12-20)
+### [x] [process] `HazardOverlays.tsx:255`: The outcome line is still wrapped in typographic quotes, though the PR rewrote it as Narrator… (PR #2079 review, 2026-12-20)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2079 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2079#issuecomment-7881752099). `axiomancer-mobile/components/hazard/HazardOverlays.tsx:255`: [control] The outcome line is still wrapped in typographic quotes, though the PR rewrote it as Narrator narration (hazard.engine.ts) and dropped the quotes from the village keeper and host lines. The outcome screen now quotes narration.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the quotes are gone; `HazardOverlays.test.tsx` pins the bare line.
 
 ### [ ] [tests] `village-keepers.test.ts:62`: Per-village lookup is tested only at the selector. (PR #2079 review, 2026-12-20)
 - category: tests
@@ -1548,19 +1559,21 @@
 - detail: MED from the `pass` verdict on #2078 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2078#issuecomment-7881591644). `axiomancer-mechanics/src/Enemy/e2e/aftermath-lines.engine.test.ts:52`: [tests] The full-roster guard checks only that each A7 field is non-empty; spec A7's clause that no foe's lore names another creature has no test.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [debt] `keyword-atlas.md:67`: The SACRIFICE row still says "Crimson Return" (now Debt Forgiven); the PR updated combat.md and… (PR #2072 review, 2026-12-20)
+### [x] [debt] `keyword-atlas.md:67`: The SACRIFICE row still says "Crimson Return" (now Debt Forgiven); the PR updated combat.md and… (PR #2072 review, 2026-12-20)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2072 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2072#issuecomment-7881230559). `axiomancer-mechanics/docs/keyword-atlas.md:67`: [a1:seams][control] The SACRIFICE row still says "Crimson Return" (now Debt Forgiven); the PR updated combat.md and game-model.md but not this file.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the row names Debt Forgiven and Owed in Blood.
 
-### [ ] [debt] `keyword-atlas.md:48`: The LEECH row still says "the Ruby Tithe and Open Vein signatures"; they are now Owed in Blood and… (PR #2072 review, 2026-12-20)
+### [x] [debt] `keyword-atlas.md:48`: The LEECH row still says "the Ruby Tithe and Open Vein signatures"; they are now Owed in Blood and… (PR #2072 review, 2026-12-20)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2072 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2072#issuecomment-7881230559). `axiomancer-mechanics/docs/keyword-atlas.md:48`: [a1:seams][control] The LEECH row still says "the Ruby Tithe and Open Vein signatures"; they are now Owed in Blood and Settle Up, and "Open Vein" is also a live Blood Price card, so it reads as the card.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the row names Owed in Blood and Settle Up.
 
 ### [ ] [tests] `combat.signature.test.ts:283`: Nothing pins the six new descriptions or the Lee Shore, Borrowed Light and Stand the Tide names… (PR #2072 review, 2026-12-20)
 - category: tests
@@ -1569,12 +1582,13 @@
 - detail: MED from the `pass` verdict on #2072 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2072#issuecomment-7881230559). `axiomancer-mechanics/src/Combat/combat.signature.test.ts:283`: [tests] Nothing pins the six new descriptions or the Lee Shore, Borrowed Light and Stand the Tide names; blood-price.engine.test.ts and CombatEncounterPanel.screen-events.test.tsx pass on the parent (could-not-fail).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `hazard-stakes.engine.ts:19`: `selectCurrentNodePlace` is imported but never used; the place is still computed inline at lines… (PR #2063 review, 2026-12-20)
+### [x] [finding] `hazard-stakes.engine.ts:19`: `selectCurrentNodePlace` is imported but never used; the place is still computed inline at lines… (PR #2063 review, 2026-12-20)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2063 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2063#issuecomment-7873104308). `axiomancer-mobile/state/presenters/hazard-stakes.engine.ts:19`: [a1:logic][a1:seams][control] `selectCurrentNodePlace` is imported but never used; the place is still computed inline at lines 100 and 139, so the stakes card and board header are not tied to one function
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: both stakes selectors read `selectCurrentNodePlace`.
 
 ### [ ] [tests] `RouteSelect.tsx:217`: The route select subtitle has no test; dropping it would pass every test (PR #2063 review, 2026-12-20)
 - category: tests
@@ -1912,12 +1926,13 @@
 - detail: MED from the `pass` verdict on #1957 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1957#issuecomment-7752188913). `scripts/pr-retro.test.mjs:191`: [tests] `dryRun` changed (label filter dropped, `created: RETRO_ALL_FROM`) and no test covers it; restoring the filter would pass the suite.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [debt] `DebugTriggerEncounter.tsx:81`: The seeded debug village event (typed `unknown`, unchanged by this PR so no inline comment) has no… (PR #1925 review, 2026-12-16)
+### [x] [debt] `DebugTriggerEncounter.tsx:81`: The seeded debug village event (typed `unknown`, unchanged by this PR so no inline comment) has no… (PR #1925 review, 2026-12-16)
 - category: debt
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1925 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1925#issuecomment-7705571567). `axiomancer-mobile/components/DebugTriggerEncounter.tsx:81`: [a3:seams][control] The seeded debug village event (typed `unknown`, unchanged by this PR so no inline comment) has no `description`; `selectVillageVM` now sets `hostLine`/`body` straight from `event.description`, so the DEBUG VILLAGE button shows an undefined host line at `app/village/index.tsx:112`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-24: fixed: the seeded village has a description; `DebugTriggerEncounter.test.tsx` pins its host line.
 
 ### [ ] [tests] `quest.engine.test.ts:58`: The giver-line case asserts the description the fixture already carries, so it passes on the… (PR #1925 review, 2026-12-16)
 - category: tests
