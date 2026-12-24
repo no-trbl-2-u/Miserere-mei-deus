@@ -297,12 +297,13 @@ function logGameEventSanitized(event: GameEvent): void {
  * or the store's verbs. One list for the autosave and the explicit `save()`.
  * `labyrinth` is the Aporia's durable progress, and with it an open
  * visit's way back; it is absent until the player first
- * enters, so saves from before then are unchanged.
+ * enters, so saves from before then are unchanged. `runLog` is left out the
+ * same way while the state has none.
  */
 function durableSlice(next: GameState): GameState {
     const {
         version, runId, player, world, quests, flags,
-        rngState, codex, labyrinth, dying, runOver,
+        rngState, codex, labyrinth, dying, runOver, runLog,
     } = next;
     return {
         version, runId, player, world, quests, flags,
@@ -310,6 +311,7 @@ function durableSlice(next: GameState): GameState {
         ...(labyrinth ? { labyrinth } : {}),
         ...(dying ? { dying } : {}),
         ...(runOver ? { runOver } : {}),
+        ...(runLog ? { runLog } : {}),
     };
 }
 
