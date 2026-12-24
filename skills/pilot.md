@@ -429,6 +429,7 @@ is not a push, so it keeps the push-once rule.
      `gh release upload pr-shots /tmp/pr-shots/<branch>/pr<N>-<screen>.after.png --clobber`.
      Its URL is
      `https://github.com/no-trbl-2-u/Miserere-mei-deus/releases/download/pr-shots/pr<N>-<screen>.after.png`.
+     **In a cloud session the upload fails with HTTP 415** (the GitHub proxy takes only JSON bodies): do not retry it; write "Screenshots not attached: <why>" in the PR body and send the shots to T in the chat.
    - Neither works: write `SHOTS: none: <why>` in the report and a
      "Screenshots not attached: <why>" line in the PR body. Never
      commit the shots to get round it, and never push them to any
