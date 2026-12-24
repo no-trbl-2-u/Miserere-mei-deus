@@ -99,6 +99,20 @@
 
 ## Pending
 
+### [ ] [finding] `UpgradeSign.tsx:240`: FoilBand gradient ids ("axmFoilArt", "axmFoilTop", "axmFoilBottom", "axmFoilLeft", "axmFoilRight")… (PR #2198 review, 2026-12-24)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2198 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2198#issuecomment-8015239579). `axiomancer-mobile/components/combat/encounter/UpgradeSign.tsx:240`: [a1:logic][a1:seams][a3:logic][control] FoilBand gradient ids ("axmFoilArt", "axmFoilTop", "axmFoilBottom", "axmFoilLeft", "axmFoilRight") are fixed strings, but each gradient geometry depends on that card width, height and top. On web, SVG ids are document-global, so a second foil card of a different size on screen (hand card beside the large face or a Spoils tile) resolves url(#id) to the first card's gradient and its band is mis-sized or mis-leaned. Suffix the id per instance (useId, as AxmIcon does).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatCardFace.upgrade-sign.test.tsx:68`: A3 "a screen reader says how many" is asserted only on the rarity a11y node; the card button label… (PR #2198 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2198 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2198#issuecomment-8015239579). `axiomancer-mobile/components/combat/encounter/__tests__/CombatCardFace.upgrade-sign.test.tsx:68`: [tests] A3 "a screen reader says how many" is asserted only on the rarity a11y node; the card button label, staged-card labels, Spoils tile, deck row label and `spokenCardName` in the picker have no test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `measured-truth.yml:145`: The commit step still fails the rebase on any `plan/AUDIT.md` conflict (`*) return 1`). (PR #2204 review, 2026-12-24)
 - category: process
 - impact: 5
