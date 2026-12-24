@@ -8,8 +8,10 @@
  * (`resolveMapEvent`), takes each quest step through `ACCEPT_QUEST_STEP` and
  * `TURN_IN_QUEST_STEP`, takes the passages through `takeTravel`, and plays every
  * fight, the chapter boss's included, card by card on the combat engine
- * (`runHazardCombatAutoEncounter`, a seeded autoplayer), then settles it
- * through the reducer's `END_COMBAT` and `LEVEL_UP` as the fight screen does.
+ * (`upgradeablePlayPhase`, the run sim's seeded phase player), then settles it
+ * through the reducer's `END_COMBAT` and `LEVEL_UP` as the fight screen does,
+ * and takes the first card of the reward draft the win offers: the chapter boss
+ * is tuned against a deck built on the way, not the ten cards a run opens with.
  * No `/dev` jump, no skip hook, no `grantedXp` handed in: the XP and the wage
  * are the engine's own.
  *
@@ -20,8 +22,12 @@
 
 import { CHARACTER_ROSTER } from '../Character/roster';
 import type { Character } from '../Character/types';
-import { buildCombatSummary } from '../Combat/combat.engine';
+import { buildCombatSummary, initializeCombatEncounter, resolveThreatPhase, rollEncounterDice } from '../Combat/combat.engine';
+import { upgradeablePlayPhase } from '../Combat/combat.encounter.sim';
 import type { CombatEncounterState } from '../Combat/combat.encounter.types';
+import { chooseMercyCheck } from '../Combat/combat.mercy-check';
+import { addRewardCard, rollCombatCardRewards } from '../Combat/combat.rewards';
+import { COMBAT_SIM_POLICIES } from '../Combat/combat.sim-policies';
 import { liveEncounterHpMultiplier } from '../Combat/live-encounter';
 import type { Enemy } from '../Enemy/types';
 import { createNewGameState, gameReducer } from '../Game/game.reducer';
@@ -31,7 +37,6 @@ import { resolveMapEvent } from '../World/MapEvents/resolve-map-event';
 import type { ResolvedEvent } from '../World/MapEvents/types';
 import { BREAKWATER_CHAPTER_QUESTLINE_ID as LINE } from '../World/breakwater-chapter.questline';
 import { walkRoadTo } from '../World/world.reducer';
-import { runHazardCombatAutoEncounter } from './combat-autoplay';
 import { resolvePastScene } from './past-scene';
 import '../World/index';
 
@@ -110,6 +115,23 @@ function levelUpWhileReady(state: GameState): GameState {
 const MAX_PHASES = 40;
 const MAX_TRIES = 12;
 
+/** Cards a win's draft offers, as the victory screen shows them. */
+const REWARD_OFFERS = 3;
+
+/** Plays one seeded fight to its end, as the run sim does; a mercy check is answered with the kill. */
+function playFight(player: Character, foe: Enemy, seed: number): { state: CombatEncounterState; phaseCount: number } {
+    const rng = seededRng(seed);
+    const kill = (s: CombatEncounterState) => chooseMercyCheck(s, 'finish');
+    let live = rollEncounterDice(initializeCombatEncounter(player, foe, undefined, seed), rng).state;
+    let phaseCount = 0;
+    while (!live.finalOutcome && phaseCount < MAX_PHASES) {
+        phaseCount++;
+        live = kill(upgradeablePlayPhase(live, COMBAT_SIM_POLICIES.greedy, rng, {}, {}).state);
+        if (!live.finalOutcome) live = kill(resolveThreatPhase(live, rng).state);
+    }
+    return { state: live, phaseCount };
+}
+
 export function playBreakwaterRun(): BreakwaterRun {
     const fights: PlayedFight[] = [];
     let fightSeed = 1000;
@@ -130,10 +152,10 @@ export function playBreakwaterRun(): BreakwaterRun {
         // The autoplayer is a bot, and a bot can lose a hand a player would
         // have won: a lost try changes nothing in the game (no action is
         // dispatched for it) and the next seed plays the same fight again.
-        let played = runHazardCombatAutoEncounter(owed.player, foe, { seed: fightSeed++, policy: 'status', maxTurns: MAX_PHASES });
+        let played = playFight(owed.player, foe, fightSeed++);
         let tries = 1;
         while (played.state.finalOutcome !== 'victory' && tries < MAX_TRIES) {
-            played = runHazardCombatAutoEncounter(owed.player, foe, { seed: fightSeed++, policy: 'status', maxTurns: MAX_PHASES });
+            played = playFight(owed.player, foe, fightSeed++);
             tries++;
         }
         const finished: CombatEncounterState = played.state;
@@ -147,7 +169,9 @@ export function playBreakwaterRun(): BreakwaterRun {
             ...staged,
             player: { ...staged.player, health: Math.max(0, Math.min(finished.player.health, staged.player.maxHealth)) },
         };
-        const settled = levelUpWhileReady(gameReducer(hurt, { type: 'END_COMBAT', payload: { outcome: 'victory' } }));
+        const won = levelUpWhileReady(gameReducer(hurt, { type: 'END_COMBAT', payload: { outcome: 'victory' } }));
+        const [picked] = rollCombatCardRewards(won.player, seededRng(fights.length + 1), REWARD_OFFERS);
+        const settled = picked === undefined ? won : { ...won, player: addRewardCard(won.player, picked) };
         fights.push({
             node: nodeId, isBoss: event.isBoss, foe, outcome: 'victory', tries, foeMaxHealth: foe.maxHealth, phases: played.phaseCount,
             headline: buildCombatSummary(finished).headline,
