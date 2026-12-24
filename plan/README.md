@@ -40,7 +40,6 @@ needs are done):
 
 
 
-- **323.12** · LS1l: the Merciful's voted lines, six cards (T's ballot, 2026-12-23)
 - **163.3** · TK1c: preview builds refuse the owner token, and a release can carry its APK (T, `/plot asap`, 2026-11-09)
 
 
@@ -74,7 +73,6 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 - **146.7** · owner-led: art is owner-only (D88) (AP1g) · since: 2026-11-04 · until: T's word · max_age: 88d
 - **134.4** · owner-led: T's session 2026-09-28 (B6) · since: 2026-11-01 · until: T's word · max_age: 91d
 - **134.9** · owner-led: T's session 2026-09-28 (B9) · since: 2026-11-01 · until: T's word · max_age: 91d
-- **321.9** · owner-led: art is owner-only (D88) (EN4i) · since: 2026-12-21 · until: T's word · max_age: 30d
 - **321.13** · held: T tunes the Creditor once, after all four card families' voted lines are in (EN4m) · since: 2026-12-23 · until: the Merciful's and the Elementalist's voted lines ship (323.6, 323.7 and their builds) · max_age: 60d
 - **322.1** · owner-led: T holds the labyrinth until Act 2 is written (LB1a) · since: 2026-12-21 · until: T's word · max_age: 60d
 
@@ -106,10 +104,9 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 191 | Card drafting learns from T's ballot picks | [191-dt1-card-draft-tuning.md](191-dt1-card-draft-tuning.md) | planned | 1 left |
 | 146 | Arena plates: twelve engravings behind the foe, a default per region, a plate per node | [146-ap1-arena-plates.md](146-ap1-arena-plates.md) | planned | 1 left |
 | 190 | /narrate learns from T's ballot verdicts | [190-nt1-narrate-tuning.md](190-nt1-narrate-tuning.md) | planned (held: T, 2026-12-07) | 2 left |
-| 328 | An upgraded card keeps its own painting, and wears gold corners that say it was upgraded | [328-ua1-upgraded-card-art.md](328-ua1-upgraded-card-art.md) | planned (T, 2026-12-23; T picked gold corners and foil) | 3 left |
 | 326 | A card's FREE play reads at a glance: glyph, two-tone tile, or a hex that points at the PAID line | [326-ff1-free-line-faces.md](326-ff1-free-line-faces.md) | planned (T's pitch, 2026-12-22; T merges) | 1 left |
-| 323 | Card sessions: the four live families made whole, then the first pair bridge, then a fifth family | [323-ls1-card-sessions.md](323-ls1-card-sessions.md) | planned (T's stand-in, 2026-12-21; T merges) | 4 left |
-| 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 2 left |
+| 323 | Card sessions: the four live families made whole, then the first pair bridge, then a fifth family | [323-ls1-card-sessions.md](323-ls1-card-sessions.md) | planned (T's stand-in, 2026-12-21; T merges) | 3 left |
+| 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 1 left |
 | 322 | The labyrinth becomes the vault: the maze behind the sealed door, re-themed | [322-lb1-labyrinth-vault.md](322-lb1-labyrinth-vault.md) | planned (held: T's 2026-12-09 hold until Act 2) | 5 left |
 
 ## How the loop reads this folder

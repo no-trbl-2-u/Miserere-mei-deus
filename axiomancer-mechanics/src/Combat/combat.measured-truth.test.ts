@@ -16,7 +16,7 @@ import { wearGreyPair } from '../Items/equipment.library';
 import {
     BARE_DECK_SUFFIX, HALF_UPGRADED_DECK_SUFFIX, MEASURED_BARE_LANES, MEASURED_DECK_LANES,
     MEASURED_HALF_UPGRADED_LANES, MEASURED_SAMPLED_FAMILIES,
-    MEASURED_SPREADS, halfUpgradedDeck, measuredTruthCells, sampledFamilyDraws,
+    MEASURED_SPREADS, halfUpgradedDeck, measuredTruthCells, measuredTruthPart, mergeMeasuredTruth, sampledFamilyDraws,
     type MeasuredTruthDeck, type MeasuredTruthFamily,
 } from './combat.measured-truth';
 import { STARTING_CARD_IDS } from './combat.rewards';
@@ -143,6 +143,26 @@ describe('measuredTruthCells (R12a A1, A2; EM1 A1)', () => {
             .toThrow(/no card lane/);
         expect(() => measuredTruthCells({ runs: 1, halfUpgradedLanes: ['no-such-lane'], fights: ledger.slice(0, 1) }))
             .toThrow(/no card lane/);
+    });
+});
+
+describe('a run split into shards', () => {
+    const options = { runs: 2, seed: 1, sampleDraws: 1 };
+    const parts = [0, 1, 2].map(index => measuredTruthPart(options, { index, count: 3 }));
+    const whole = measuredTruthCells(options);
+
+    it('joins, in any order, into exactly the report one run prints', () => {
+        const written = JSON.parse(JSON.stringify([parts[2], parts[0], parts[1]])) as typeof parts;
+        expect(mergeMeasuredTruth(written)).toEqual(whole);
+    });
+
+    it('refuses a missing or repeated shard, and one from another run', () => {
+        expect(() => mergeMeasuredTruth([])).toThrow(/no shards/);
+        expect(() => mergeMeasuredTruth(parts.slice(1))).toThrow(/3 shards/);
+        expect(() => mergeMeasuredTruth([parts[0]!, parts[1]!, parts[1]!])).toThrow(/3 shards/);
+        const other = { ...parts[2]!, report: { ...parts[2]!.report, seed: 2 } };
+        expect(() => mergeMeasuredTruth([parts[0]!, parts[1]!, other])).toThrow(/3 shards/);
+        expect(() => measuredTruthPart(options, { index: 3, count: 3 })).toThrow(/no shard/);
     });
 });
 

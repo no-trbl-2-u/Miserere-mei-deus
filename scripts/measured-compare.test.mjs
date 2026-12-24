@@ -5,7 +5,7 @@ import assert from 'node:assert/strict'
 import { readFileSync } from 'node:fs'
 
 import {
-  auditRowPrefix, compare, familyCellText, fileDrifts, historyLine, renderAuditRow, renderDigestSection,
+  auditRowPrefix, auditRowTitle, compare, familyCellText, fileDrifts, historyLine, openDriftIssue, renderAuditRow, renderDigestSection,
   renderLatest, rewardLaneRows, selfBurnRows,
 } from './measured-compare.mjs'
 import { lintFile } from './check-plan-queues.mjs'
@@ -324,4 +324,12 @@ test('the committed measured report carries the Creditor as the Act 1 boss, plai
     assert.ok(header.includes(column), `the fight table has no "${column}" column`)
     assert.match(bosses[0][header.indexOf(column)], /^\d+% \/ \d\.\d\d$/, column)
   }
+})
+
+test('openDriftIssue: finds the drift\'s open issue whatever its numbers and date, and no other metric\'s', () => {
+  const [drift] = compare({ current: line([cell({ winRate: 0.9 })]), previous, thresholds: { winRatePoints: 5 } })
+  const title = auditRowTitle({ ...drift, current: 0.8 }, '2026-10-01').replace(/^### \[ \] /, '')
+  assert.equal(openDriftIssue([{ number: 7, title }], drift), 7)
+  assert.equal(openDriftIssue([{ number: 8, title: title.replace(' winRate ', ' meanRounds ') }], drift), null)
+  assert.equal(openDriftIssue([], drift), null)
 })

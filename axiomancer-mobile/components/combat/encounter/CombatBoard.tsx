@@ -50,7 +50,7 @@ import type {
     CombatSignatureVM, CombatEffectChipVM,
     CombatMomentumV2VM,
 } from '@/state/presenters/combat-encounter.engine';
-import type { SecondDieOffer } from '@mechanics';
+import { upgradeLevel, type SecondDieOffer } from '@mechanics';
 import { dieCanPowerCardVM, DEAD_TRAY_COPY, SECOND_DIE_COPY, selectDeadTray, STANCE_COLORS, PROGRAM_COPY } from '@/state/presenters/combat-encounter.engine';
 import { compactFree } from './free-value';
 export { compactFree };
@@ -87,6 +87,10 @@ import { juiceHaptics, useJuicePulse, useJuiceShake } from '@/lib/juice';
 // Per-card art registry (temp art pass) — keyed by cardId, falls back to the
 // circe placeholder for unmapped ids. Stance tint + glyph still ride on top.
 import { cardArtFor } from '@/assets/images/cards';
+import { artMirrored } from './card-art-facing';
+import { FoilArt, FoilFrame, GoldCorners } from './UpgradeSign';
+import { FOIL_LEVEL } from './upgrade-sign.engine';
+import { spokenCardName, upgradePhrase } from '@/state/presenters/card-upgrade.copy';
 
 // ── Layout-animation builders (hoisted, identity-stable) ─────────────────────
 // Reanimated compares an Animated component's `layout` / `exiting` prop by
@@ -760,11 +764,11 @@ export const StagedCard = React.memo(function StagedCard({
                     accessibilityState={{ disabled: dropIneligible }}
                     accessibilityLabel={dropIneligible
                         ? card.play?.paidBlock
-                            ? `${card.name} staged — ${PROGRAM_COPY.blocked(card.name, card.play.paidBlock)}.`
-                            : `${card.name} staged — only a ${card.stance.toUpperCase()} or WILD die can power this card.`
+                            ? `${spokenCardName(card.name, card.cardId)} staged — ${PROGRAM_COPY.blocked(card.name, card.play.paidBlock)}.`
+                            : `${spokenCardName(card.name, card.cardId)} staged — only a ${card.stance.toUpperCase()} or WILD die can power this card.`
                         : assignedDie
-                            ? `${card.name} staged — ${f.verbLine}. ${combatDieA11yLabel(assignedDie, { assigned: true })}.${secondA11y} Tap to unstage.`
-                            : `${card.name} staged — ${f.verbLine}. Tap to unstage.`}
+                            ? `${spokenCardName(card.name, card.cardId)} staged — ${f.verbLine}. ${combatDieA11yLabel(assignedDie, { assigned: true })}.${secondA11y} Tap to unstage.`
+                            : `${spokenCardName(card.name, card.cardId)} staged — ${f.verbLine}. Tap to unstage.`}
                 >
                   {/* inner wrappers carry the drop-pop scale + reject shake so
                       neither fights the outer entering animation's transform —
@@ -1872,14 +1876,6 @@ export const CombatBoard = React.memo(function CombatBoard({
 
 // ── A small fanned hand card ─────────────────────────────────────────────────
 
-// Deterministic per-card art variation (the temp art pool is smaller than the
-// card pool, so paintings are shared): mirror for ~half the cards, keyed off id.
-function artMirrored(cardId: string): boolean {
-    let h = 0;
-    for (let i = 0; i < cardId.length; i++) h = (h * 31 + cardId.charCodeAt(i)) | 0;
-    return (h & 1) === 1;
-}
-
 // Darken a #rrggbb by a factor (0..1) — the stance cube's shaded faces.
 function darkenHex(hex: string, f: number): string {
     const m = /^#?([0-9a-f]{6})$/i.exec(hex);
@@ -1922,7 +1918,9 @@ function StanceCube({ color, size }: { color: string; size: number }) {
  *     words or all glyphs for its keywords, never both. The SMALL face holds it
  *     to at most three rows at 10pt; the LARGE face prints it bigger and lets it
  *     wrap as far as it needs;
- *   · a Global has no FREE line: the word GLOBAL sits where the pill does.
+ *   · a Global has no FREE line: the word GLOBAL sits where the pill does;
+ *   · an UPGRADED card wears one gold corner per upgrade, and foil over its
+ *     painting and frame at three (`UpgradeSign.tsx`).
  *
  * Rarity is not drawn on the face. The large face prints the WORD, and every
  * face says it to a screen reader through a 5pt spacer at the band's head
@@ -2282,6 +2280,8 @@ export const CombatCardFace = React.memo(function CombatCardFace({
     const rarBand = rarityFor(card);
     const rarColor = RARITY_COLOR[rarBand];
     const rarLabel = RARITY_LABEL[rarBand];
+    const level = upgradeLevel(card.cardId);
+    const foil = level >= FOIL_LEVEL;
     // The name draws on one line; a name too long for its column steps its font down to fit.
     const nameSize = plateNameSize(card.name, width, large, narrow, large ? rarLabel : '');
     return (
@@ -2312,7 +2312,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                         style={[styles.plateRaritySpacer, narrow && styles.plateRaritySpacerNarrow]}
                         accessible
                         accessibilityRole="text"
-                        accessibilityLabel={rarLabel}
+                        accessibilityLabel={[rarLabel, upgradePhrase(card.cardId)].filter(Boolean).join(', ')}
                         testID="combat-card-face-rarity-a11y"
                     />
                     <Text
@@ -2350,6 +2350,7 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                             contentFit="cover"
                             transition={0}
                         />
+                        {foil ? <FoilArt width={width} height={height} top={bandH} /> : null}
                         {f.inert ? <View style={styles.plateInertWash} /> : null}
                         <ArtEdgeFade edge="top" />
                         <ArtEdgeFade edge="bottom" />
@@ -2397,6 +2398,8 @@ export const CombatCardFace = React.memo(function CombatCardFace({
                 )}
                 {children}
             </View>
+            {foil ? <FoilFrame width={width} height={height} /> : null}
+            {level > 0 ? <GoldCorners level={level} width={width} large={large} /> : null}
             {/* The free corner pill — a sibling of the frame, so the frame's
                 `overflow: hidden` cannot clip the half that straddles it. A
                 Global wears the GLOBAL plate in its place. */}
@@ -2471,7 +2474,7 @@ export const FanCard = React.memo(function FanCard({
                 // screen-reader player gets it. This pressable is
                 // `accessible`, which collapses the face's own
                 // track label, so the word has to be said here.
-                accessibilityLabel={`${card.name}, ${RARITY_LABEL[rarityFor(card)]}, ${card.stance} card. ${card.face.verbLine}.${card.face.freeFace && !card.face.isGlobal ? ` Free: ${card.face.freeHeroText}.` : ''}`}
+                accessibilityLabel={`${[card.name, RARITY_LABEL[rarityFor(card)], upgradePhrase(card.cardId), `${card.stance} card`].filter(Boolean).join(', ')}. ${card.face.verbLine}.${card.face.freeFace && !card.face.isGlobal ? ` Free: ${card.face.freeHeroText}.` : ''}`}
                 accessibilityHint="Drag up to stage, or tap to read"
             >
                 <Animated.View style={liftDimStyle}>
@@ -2771,7 +2774,8 @@ export const useCombatBoardStyles = makeStyles((AXM) => ({
     plateRaritySpacerNarrow: { width: 0 },
     // ② The art plate — seamless: no mat, no frame.
     plateArtWrap: { flex: 1 },
-    plateArtFrame: { flex: 1, overflow: 'hidden' },
+    // Isolated, so the foil blends with the painting and nothing behind the card.
+    plateArtFrame: { flex: 1, overflow: 'hidden', isolation: 'isolate' },
     plateInertWash: { ...StyleSheet.absoluteFillObject, backgroundColor: AXM.backdrop },
     // ③ The PAID line — die cube then one line of text, solid ground, no rule.
     plateLedger: {

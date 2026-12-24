@@ -1,0 +1,56 @@
+[
+  {
+    "generated_by": "derived",
+    "date": "2026-12-23",
+    "tool": "ChatGPT image generation, clean-ai-sheet.py, split-spritesheet.py, ingest-art.mjs --no-grade",
+    "model": "ChatGPT built-in image generator",
+    "source": "art-department/masters/enemies/tallyman.sheet.webp and tallyman.prompt.txt",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "portrait": "tallyman.webp",
+    "portrait_sha256": "be7b1dc258292d86e90b8211f83d5b62ab838131c71a5e9d33dc286f7340680b",
+    "master_sha256": "32925f2bd1dc01a738cd67f4172f1b37bf55ba4e63d4cfe02ed8b0c7e2e03219",
+    "graded": false,
+    "graded_in_this_run": false,
+    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 176px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting.",
+    "measured": "147900 B total, 6163 B mean, 7838 B max against 44250 B static.",
+    "used_by": [
+      "assets/images/enemies/frames.ts (registry for tallyman)"
+    ],
+    "covers": [
+      "tallyman-00.webp",
+      "tallyman-01.webp",
+      "tallyman-02.webp",
+      "tallyman-03.webp",
+      "tallyman-04.webp",
+      "tallyman-05.webp",
+      "tallyman-06.webp",
+      "tallyman-07.webp",
+      "tallyman-08.webp",
+      "tallyman-09.webp",
+      "tallyman-10.webp",
+      "tallyman-11.webp",
+      "tallyman-12.webp",
+      "tallyman-13.webp",
+      "tallyman-14.webp",
+      "tallyman-15.webp",
+      "tallyman-16.webp",
+      "tallyman-17.webp",
+      "tallyman-18.webp",
+      "tallyman-19.webp",
+      "tallyman-20.webp",
+      "tallyman-21.webp",
+      "tallyman-22.webp",
+      "tallyman-23.webp"
+    ],
+    "cleanup_report": "art-department/masters/enemies/tallyman.cleanup-report.json",
+    "sheet_manifest": "art-department/masters/enemies/tallyman.sheet.json",
+    "backing_qa": {
+      "key": "tallyman",
+      "minCoverage": 0.9997346424306753,
+      "maxOvershoot": 0,
+      "meanOvershoot": 0,
+      "beyond": 0,
+      "backingBytes": 19768
+    }
+  }
+]

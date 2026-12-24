@@ -99,6 +99,352 @@
 
 ## Pending
 
+### [ ] [content] measured drift: cw-17/collier grey winRate 55% -> 87% (even, 2026-12-24)
+- issue: #2208
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for cw-17/collier with the grey deck (even spread) from 55% at 00b81fc to 87% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
+### [ ] [content] measured drift: cw-17/collier grey meanRounds 12.8 -> 9.2 (even, 2026-12-24)
+- issue: #2209
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for cw-17/collier with the grey deck (even spread) from 12.8 at 00b81fc to 9.2 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 12.5 -> 8.3 at e1cca02
+- evidence 2026-12-24: body 9.9 -> 6.7 at e1cca02
+
+### [ ] [content] measured drift: cw-17/collier blood-price+half lowestVitaeFractionP10 0.40 -> 0.25 (even, 2026-12-24)
+- issue: #2210
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for cw-17/collier with the blood-price+half deck (even spread) from 0.40 at 00b81fc to 0.25 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body 0.37 -> 0.62 at e1cca02
+
+### [ ] [content] measured drift: cw-17/collier grey+bare winRate 29% -> 66% (even, 2026-12-24)
+- issue: #2211
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for cw-17/collier with the grey+bare deck (even spread) from 29% at 00b81fc to 66% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 69% -> 96% at e1cca02
+
+### [ ] [content] measured drift: cw-17/collier grey+bare meanRounds 13.7 -> 10.3 (even, 2026-12-24)
+- issue: #2212
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for cw-17/collier with the grey+bare deck (even spread) from 13.7 at 00b81fc to 10.3 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 13.7 -> 9.5 at e1cca02
+- evidence 2026-12-24: body 10.8 -> 7.2 at e1cca02
+
+### [ ] [content] measured drift: cw-17/collier mixed~20of60 meanRounds 10.0 -> 7.5 (even, 2026-12-24)
+- issue: #2213
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for cw-17/collier with the mixed~20of60 deck (even spread) from 10.0 at 00b81fc to 7.5 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 9.0 -> 6.7 at e1cca02
+- evidence 2026-12-24: body 8.0 -> 5.8 at e1cca02
+
+### [ ] [content] measured drift: cw-17/collier grey lowestVitaeFractionP10 0.00 -> 0.19 (body-mind, 2026-12-24)
+- issue: #2214
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for cw-17/collier with the grey deck (body-mind spread) from 0.00 at 00b81fc to 0.19 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body 0.20 -> 0.42 at e1cca02
+
+### [ ] [content] measured drift: cw-17/collier grey+bare lowestVitaeFractionP10 0.13 -> 0.30 (body, 2026-12-24)
+- issue: #2215
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for cw-17/collier with the grey+bare deck (body spread) from 0.13 at 00b81fc to 0.30 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
+### [ ] [content] measured drift: bc-15/beaconward grey+bare lowestVitaeFractionP10 0.19 -> 0.04 (even, 2026-12-24)
+- issue: #2216
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bc-15/beaconward with the grey+bare deck (even spread) from 0.19 at 00b81fc to 0.04 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
+### [ ] [content] measured drift: bc-15/beaconward grey+bare meanRounds 7.9 -> 5.7 (even, 2026-12-24)
+- issue: #2217
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bc-15/beaconward with the grey+bare deck (even spread) from 7.9 at 00b81fc to 5.7 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 7.4 -> 5.4 at e1cca02
+
+### [ ] [content] measured drift: bc-15/beaconward elementalist~20of30 lowestVitaeFractionP10 0.62 -> 0.39 (even, 2026-12-24)
+- issue: #2218
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bc-15/beaconward with the elementalist~20of30 deck (even spread) from 0.62 at 00b81fc to 0.39 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
+### [ ] [content] measured drift: bc-15/beaconward mixed~20of60 lowestVitaeFractionP10 0.35 -> 0.15 (even, 2026-12-24)
+- issue: #2219
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bc-15/beaconward with the mixed~20of60 deck (even spread) from 0.35 at 00b81fc to 0.15 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
+### [ ] [content] measured drift: ld-16/creditor grey meanRounds 8.2 -> 5.7 (even, 2026-12-24)
+- issue: #2220
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for ld-16/creditor with the grey deck (even spread) from 8.2 at 00b81fc to 5.7 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 8.5 -> 6.2 at e1cca02
+
+### [ ] [content] measured drift: ld-16/creditor blood-price winRate 29% -> 83% (even, 2026-12-24)
+- issue: #2221
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for ld-16/creditor with the blood-price deck (even spread) from 29% at 00b81fc to 83% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 44% -> 93% at e1cca02
+- evidence 2026-12-24: body 55% -> 99% at e1cca02
+
+### [ ] [content] measured drift: ld-16/creditor blood-price meanRounds 18.6 -> 7.5 (even, 2026-12-24)
+- issue: #2222
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for ld-16/creditor with the blood-price deck (even spread) from 18.6 at 00b81fc to 7.5 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 15.9 -> 6.7 at e1cca02
+- evidence 2026-12-24: body 13.5 -> 5.5 at e1cca02
+
+### [ ] [content] measured drift: ld-16/creditor elementalist winRate 86% -> 47% (even, 2026-12-24)
+- issue: #2223
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for ld-16/creditor with the elementalist deck (even spread) from 86% at 00b81fc to 47% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 89% -> 73% at e1cca02
+
+### [ ] [content] measured drift: ld-16/creditor elementalist meanRounds 18.2 -> 9.1 (even, 2026-12-24)
+- issue: #2224
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for ld-16/creditor with the elementalist deck (even spread) from 18.2 at 00b81fc to 9.1 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 16.9 -> 8.9 at e1cca02
+- evidence 2026-12-24: body 15.6 -> 8.2 at e1cca02
+
+### [ ] [content] measured drift: ld-16/creditor blood-price+half winRate 54% -> 93% (even, 2026-12-24)
+- issue: #2225
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for ld-16/creditor with the blood-price+half deck (even spread) from 54% at 00b81fc to 93% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 64% -> 97% at e1cca02
+- evidence 2026-12-24: body 70% -> 99% at e1cca02
+
+### [ ] [content] measured drift: ld-16/creditor blood-price+half meanRounds 16.0 -> 6.5 (even, 2026-12-24)
+- issue: #2226
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for ld-16/creditor with the blood-price+half deck (even spread) from 16.0 at 00b81fc to 6.5 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 14.0 -> 5.9 at e1cca02
+- evidence 2026-12-24: body 11.8 -> 4.9 at e1cca02
+
+### [ ] [content] measured drift: ld-16/creditor grey+bare meanRounds 8.1 -> 5.3 (even, 2026-12-24)
+- issue: #2227
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for ld-16/creditor with the grey+bare deck (even spread) from 8.1 at 00b81fc to 5.3 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 8.4 -> 5.9 at e1cca02
+
+### [ ] [content] measured drift: ld-16/creditor elementalist~20of30 winRate 81% -> 50% (even, 2026-12-24)
+- issue: #2228
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for ld-16/creditor with the elementalist~20of30 deck (even spread) from 81% at 00b81fc to 50% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 85% -> 62% at e1cca02
+
+### [ ] [content] measured drift: ld-16/creditor elementalist~20of30 meanRounds 17.1 -> 8.6 (even, 2026-12-24)
+- issue: #2229
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for ld-16/creditor with the elementalist~20of30 deck (even spread) from 17.1 at 00b81fc to 8.6 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 16.8 -> 8.9 at e1cca02
+- evidence 2026-12-24: body 15.5 -> 8.1 at e1cca02
+
+### [ ] [content] measured drift: ld-16/creditor mixed~20of60 winRate 23% -> 37% (even, 2026-12-24)
+- issue: #2230
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for ld-16/creditor with the mixed~20of60 deck (even spread) from 23% at 00b81fc to 37% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 20% -> 46% at e1cca02
+- evidence 2026-12-24: body 20% -> 66% at e1cca02
+
+### [ ] [content] measured drift: ld-16/creditor mixed~20of60 meanRounds 17.7 -> 8.5 (even, 2026-12-24)
+- issue: #2231
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for ld-16/creditor with the mixed~20of60 deck (even spread) from 17.7 at 00b81fc to 8.5 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 17.8 -> 8.9 at e1cca02
+- evidence 2026-12-24: body 16.5 -> 8.1 at e1cca02
+
+### [ ] [content] measured drift: ld-16/creditor blood-price+half lowestVitaeFractionP10 0.00 -> 0.34 (body-mind, 2026-12-24)
+- issue: #2232
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for ld-16/creditor with the blood-price+half deck (body-mind spread) from 0.00 at 00b81fc to 0.34 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body 0.00 -> 0.56 at e1cca02
+
+### [ ] [content] measured drift: ld-16/creditor grey winRate 0% -> 41% (body, 2026-12-24)
+- issue: #2233
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for ld-16/creditor with the grey deck (body spread) from 0% at 00b81fc to 41% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
+### [ ] [content] measured drift: ld-16/creditor blood-price lowestVitaeFractionP10 0.00 -> 0.41 (body, 2026-12-24)
+- issue: #2234
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for ld-16/creditor with the blood-price deck (body spread) from 0.00 at 00b81fc to 0.41 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
+### [ ] [content] measured drift: ld-16/creditor grey+bare winRate 0% -> 33% (body, 2026-12-24)
+- issue: #2235
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for ld-16/creditor with the grey+bare deck (body spread) from 0% at 00b81fc to 33% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
+### [ ] [debt] `measured-truth.mjs:135`: `gh issue list --search` uses the lagging text-search index (loop-issue.mjs lists by `--label` for… (PR #2236 review, 2026-12-24)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2236 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2236#issuecomment-8015895611). `scripts/measured-truth.mjs:135`: [a1:seams] `gh issue list --search` uses the lagging text-search index (loop-issue.mjs lists by `--label` for that reason), so a retry 2 to 16 s later can miss the issue opened on attempt 1 and file a duplicate
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `measured-land.test.mjs:52`: stub `npm` ignores its arguments, so the `--commit=${GITHUB_SHA}` / `--from` flags the workflow… (PR #2236 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2236 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2236#issuecomment-8015895611). `scripts/measured-land.test.mjs:52`: [tests] stub `npm` ignores its arguments, so the `--commit=${GITHUB_SHA}` / `--from` flags the workflow passes are untested
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `measured-compare.test.mjs:329`: only the pure matcher is tested; `openDriftIssues()` and the reuse wiring in `main()` run in no test (PR #2236 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2236 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2236#issuecomment-8015895611). `scripts/measured-compare.test.mjs:329`: [tests] only the pure matcher is tested; `openDriftIssues()` and the reuse wiring in `main()` run in no test
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `provenance.json:53`: Stale backing_qa after the 2026-12-24 rebuild: backingBytes is 18964 but the 24 backings on disk… (PR #2200 review, 2026-12-24)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2200 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2200#issuecomment-8015775458). `axiomancer-mobile/assets/images/enemies/anim/lightless-brother/provenance.json:53`: [control] Stale backing_qa after the 2026-12-24 rebuild: backingBytes is 18964 but the 24 backings on disk total 19128 B (the other eight foes match disk); minCoverage and the overshoot figures on lines 49-52 likely come from the old bake. No test checks them.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `frame-cells.test.mjs:77`: The new sets are only checked for presence, count, naming and the byte ceiling. (PR #2200 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2200 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2200#issuecomment-8015775458). `axiomancer-mobile/scripts/frame-cells.test.mjs:77`: [tests] The new sets are only checked for presence, count, naming and the byte ceiling. The claim that cells 00, 15 and 23 are identical (one-shots return to the first idle cell) and the Lightless Brother noise removal are covered by no test in the diff.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:Validation "Real fights at phone size (390 x 844)"`: Ticked line names no test or command and has no screenshots, so nothing re-runnable backs the… (PR #2200 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2200 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2200#issuecomment-8015775458). `PR body:Validation "Real fights at phone size (390 x 844)"`: [tests] Ticked line names no test or command and has no screenshots, so nothing re-runnable backs the per-frame observation.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:Validation "Visual check of all nine full 8x3 generated sheets"`: Ticked line names no test or command; it is a manual judgement nothing in the diff encodes. (PR #2200 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2200 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2200#issuecomment-8015775458). `PR body:Validation "Visual check of all nine full 8x3 generated sheets"`: [tests] Ticked line names no test or command; it is a manual judgement nothing in the diff encodes.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `UpgradeSign.tsx:240`: FoilBand gradient ids ("axmFoilArt", "axmFoilTop", "axmFoilBottom", "axmFoilLeft", "axmFoilRight")… (PR #2198 review, 2026-12-24)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2198 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2198#issuecomment-8015239579). `axiomancer-mobile/components/combat/encounter/UpgradeSign.tsx:240`: [a1:logic][a1:seams][a3:logic][control] FoilBand gradient ids ("axmFoilArt", "axmFoilTop", "axmFoilBottom", "axmFoilLeft", "axmFoilRight") are fixed strings, but each gradient geometry depends on that card width, height and top. On web, SVG ids are document-global, so a second foil card of a different size on screen (hand card beside the large face or a Spoils tile) resolves url(#id) to the first card's gradient and its band is mis-sized or mis-leaned. Suffix the id per instance (useId, as AxmIcon does).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatCardFace.upgrade-sign.test.tsx:68`: A3 "a screen reader says how many" is asserted only on the rarity a11y node; the card button label… (PR #2198 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2198 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2198#issuecomment-8015239579). `axiomancer-mobile/components/combat/encounter/__tests__/CombatCardFace.upgrade-sign.test.tsx:68`: [tests] A3 "a screen reader says how many" is asserted only on the rarity a11y node; the card button label, staged-card labels, Spoils tile, deck row label and `spokenCardName` in the picker have no test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `measured-truth.yml:145`: The commit step still fails the rebase on any `plan/AUDIT.md` conflict (`*) return 1`). (PR #2204 review, 2026-12-24)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2204 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2204#issuecomment-8015113416). `.github/workflows/measured-truth.yml:145`: [control] The commit step still fails the rebase on any `plan/AUDIT.md` conflict (`*) return 1`). The job left the `nexus-loop` group, so a loop push to `main` can land during the run, and the same AUDIT-append conflict can repeat on all four retries and lose the whole matrix run.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `measured-truth.yml:1`: The four-job matrix, the `report` join, the new concurrency group, the artifact handoff and the… (PR #2204 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2204 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2204#issuecomment-8015113416). `.github/workflows/measured-truth.yml:1`: [tests] The four-job matrix, the `report` join, the new concurrency group, the artifact handoff and the `sim-runs.yml` edit have no test or lint beside them; the shard arithmetic is only checked by the join refusing on `main`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `measured-truth.mjs:1`: The sharding driver changed (`--shards`, `--part`, `--out-dir`, `--from`, spawn and join) with no… (PR #2204 review, 2026-12-24)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2204 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2204#issuecomment-8015113416). `scripts/measured-truth.mjs:1`: [a2:logic][tests] The sharding driver changed (`--shards`, `--part`, `--out-dir`, `--from`, spawn and join) with no test beside it, and `scripts/` is on no `verify-*` path.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `measured-truth.cli.ts:67`: The new `--shard=i/n`, `--out` and `--merge` parsing (the `place - 1` conversion) has no test; the… (PR #2204 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2204 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2204#issuecomment-8015113416). `axiomancer-mechanics/src/CLI/measured-truth.cli.ts:67`: [tests] The new `--shard=i/n`, `--out` and `--merge` parsing (the `place - 1` conversion) has no test; the engine test calls `measuredTruthPart` and `mergeMeasuredTruth` directly, so an off-by-one would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `enemy-backings.test.mjs:93`: File is `could-not-fail`: the changed cell-count assertion keys off a hardcoded `stills` set that… (PR #2196 review, 2026-12-23)
 - category: tests
 - impact: 5
@@ -757,34 +1103,6 @@
 - detail: MED from the `pass` verdict on #2056 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2056#issuecomment-7870990578). `plan/119-bv1-ballot-verdicts.md:96`: [control] Chunk 119.3's verify gate still lists the deleted `node scripts/check-deadlines.mjs`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [x] [tests] `check-node-modules.test.mjs:50`: The changed `MESSAGE` names `node --test scripts/check-utf8.test.mjs`, but no test asserts on… (PR #2049 review, 2026-12-19) — closed 2026-12-19, not reproduced: `check-node-modules.test.mjs:33-34` already asserts the command and that its file exists (b997bfe86)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2049 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2049#issuecomment-7862541226). `scripts/check-node-modules.test.mjs:50`: [tests] The changed `MESSAGE` names `node --test scripts/check-utf8.test.mjs`, but no test asserts on `check-utf8`, so reverting that wording leaves every test green.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `retro-report.test.mjs:348`: The new test calls `slugIsFiled(root, slug, ref)` directly; nothing runs `needsTLines(..., ref)` or… (PR #2045 review, 2026-12-18) — closed 2026-12-19, a scratch-history test runs `needsTLines` and `retroReport` with a ref behind the checkout
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2045 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2045#issuecomment-7855261507). `scripts/plan/retro-report.test.mjs:348`: [tests] The new test calls `slugIsFiled(root, slug, ref)` directly; nothing runs `needsTLines(..., ref)` or `retroReport` with a ref, so dropping the `ref` argument at `retro-report.mjs:280` or in `needsTLines` would leave every test green.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [finding] `retro-report.mjs:128`: The pending-file check `^footguns:.*\b<slug>\b` treats `-` as a word boundary, so slug `fix` reads… (PR #2037 review, 2026-12-18)
-- category: finding
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2037 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2037#issuecomment-7848847059). `scripts/plan/retro-report.mjs:128`: [a1:logic][a1:seams] The pending-file check `^footguns:.*\b<slug>\b` treats `-` as a word boundary, so slug `fix` reads as filed by `footguns: fix-ci-foo` and drops out of the `unfiled` count.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [finding] `retro-report.mjs:112`: `slugIsFiled` reads the working tree while the PR window comes from `ref`; a checkout behind… (PR #2037 review, 2026-12-18)
-- category: finding
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2037 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2037#issuecomment-7848847059). `scripts/plan/retro-report.mjs:112`: [a1:logic][a1:seams][control] `slugIsFiled` reads the working tree while the PR window comes from `ref`; a checkout behind `origin/main`, or a deleted `NEEDS_T.md` row, makes an answered line read `unfiled` again.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
 ### [ ] [tests] `pr-resolve.test.mjs:466`: new case passes at the merge base (`could-not-fail`): it pins settle's existing hold behaviour but… (PR #2042 review, 2026-12-18)
 - category: tests
 - impact: 5
@@ -876,13 +1194,6 @@
 - detail: MED from the `pass` verdict on #2028 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2028#issuecomment-7823108052). `scripts/probe/glue.mjs:41`: [a1:logic][tests] `claudeStarts` pin is weaker than claimed: `([^\n]*)` swallows a second same-line `claude` start into the first start's args (confirmed by running it), `args` is only checked with `startsWith('probeArgs(')` so `probeArgs(...).concat([...])` passes, non-literal `claude` forms are not found, and a `claude` string in a block comment counts as a start.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [x] [debt] `check-plan-queues.mjs:190`: The dated-item rule treats every column-0 bullet under Rejected as an item, but `rejectCandidate`… (PR #2027 review, 2026-12-17) — closed 2026-12-18, a cut or vetoed row is one item dated by its heading in the lint and the prune; `/expand` dates its Considered note
-- category: debt
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2027 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2027#issuecomment-7823104965). `scripts/check-plan-queues.mjs:190`: [a1:seams][control] The dated-item rule treats every column-0 bullet under Rejected as an item, but `rejectCandidate` and `cutStale` (`scripts/plan/promote.mjs`) file `### [vetoed or rejected <date>]` rows whose original bullets carry no date; the next veto or stale cut turns root `npm test` red, and those bullets never move under the prune. Also `skills/expand.md:174` tells `/expand` to add an undated Considered note, which the lint now rejects. A future-dated mention also reads as "names no date" (message only).
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
 ### [ ] [tests] `PR body:A5`: The ticked "CANDIDATES.md under 1700 lines" line names `scripts/check-plan-queues.test.mjs`, but no… (PR #2027 review, 2026-12-17)
 - category: tests
 - impact: 5
@@ -939,13 +1250,6 @@
 - detail: MED from the `pass` verdict on #2018 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2018#issuecomment-7822622040). `scripts/loop-pr.test.mjs:1732`: [tests] No assertion pins the emoji-led harness footer returning "Generated with" footer; dropping the `^[^\w\n]*` prefix would still pass (the emoji check returns `emoji`).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [x] [finding] `loop-land.mjs:219`: `land`'s `!number` guard still interpolates `url`, which now lives inside `createPr`; a REST reply… (PR #1989 review, 2026-12-17) — closed 2026-12-19, the guard no longer names `url`; a test drives `land` through a REST reply with no number
-- category: finding
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1989 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1989#issuecomment-7822366869). `scripts/loop-land.mjs:219`: [a1:logic][a1:seams][control] `land`'s `!number` guard still interpolates `url`, which now lives inside `createPr`; a REST reply with no `number` throws ReferenceError instead of the intended error.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
 ### [ ] [finding] `loop-land.mjs:187`: The REST fallback runs on any `gh pr create` failure, not only a GraphQL 403, so a non-GraphQL… (PR #1989 review, 2026-12-17)
 - category: finding
 - impact: 5
@@ -981,55 +1285,6 @@
 - detail: MED from the `pass` verdict on #2013 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2013#issuecomment-7822388112). `scripts/__tests__/plan-check.test.mjs:316`: [tests] Only one pending file edits the list; the carried-forward `list`, the held-file filter and the `catch { continue }` path (missing or doubled old text) are not exercised, so a mutation of any of them stays green.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [x] [finding] `check-node-modules.mjs:19`: The entry guard compares an unresolved `process.argv[1]` with the realpath-based `import.meta.url`… (PR #1990 review, 2026-12-17) — closed 2026-12-19, realpath entry guard, real check-utf8 command, CLI test
-- category: finding
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1990 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1990#issuecomment-7822353888). `scripts/check-node-modules.mjs:19`: [a1:logic] The entry guard compares an unresolved `process.argv[1]` with the realpath-based `import.meta.url`, so it fails open: run through a symlink, the script exits 0 and checks nothing.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [debt] `check-node-modules.mjs:15`: `MESSAGE` names `check-utf8` as a plan-only leg, but no `scripts/check-utf8.mjs` exists, so… (PR #1990 review, 2026-12-17) — closed 2026-12-19, realpath entry guard, real check-utf8 command, CLI test
-- category: debt
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1990 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1990#issuecomment-7822353888). `scripts/check-node-modules.mjs:15`: [a1:seams] `MESSAGE` names `check-utf8` as a plan-only leg, but no `scripts/check-utf8.mjs` exists, so following it gives "Cannot find module".
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `check-node-modules.test.mjs:8`: The CLI entry branch (guard, stderr, exit 1) is never run, so a guard that never matched would… (PR #1990 review, 2026-12-17) — closed 2026-12-19, realpath entry guard, real check-utf8 command, CLI test
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1990 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1990#issuecomment-7822353888). `scripts/check-node-modules.test.mjs:8`: [tests] The CLI entry branch (guard, stderr, exit 1) is never run, so a guard that never matched would still pass every test.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [user-issue #2006] [MED] pr-resolve: pending file `plan/pending/209.4.md` will not settle on main — closed 2026-12-19, not reproduced: e0bcb788f settled 209.4 and spec 209 is retired
-- category: external-issue
-- impact: 6
-- ease: 8
-- detail: settle holds `plan/pending/209.4.md` back: closing it would leave `plan/209-ha1-harness-audit-fixes.md` with no chunk. Fix: give the close an `absorb:` key (where the spec's lasting rules went: `D?<slug>` decisions in the file, a file named, or `none`) so settle retires spec 209, or absorb the spec by hand. See `plan/pending/README.md`.
-- next: /iterate will pick up; reference #2006 in commit body.
-
-### [x] [debt] `guard.mjs:639`: The retargeted message still says "Re-measure via npm run baseline:regen"; no package.json defines… (PR #1995 review, 2026-12-17) — closed 2026-12-17, the message names `npm run measured:truth` and `guard.test.mjs` fails a guard `npm run` no package.json defines
-- category: debt
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1995 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1995#issuecomment-7814130428). `.claude/hooks/guard.mjs:639`: [a2:seams] The retargeted message still says "Re-measure via npm run baseline:regen"; no package.json defines that script (the real one is `npm run measured-truth -w axiomancer-mechanics`), and the new lint only checks that the heading exists.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `check-instruction-chain.test.mjs:105`: Only `CLAUDE.md` and `AGENTS.md` are pinned to name the report path; `plan/bearings.md`… (PR #1995 review, 2026-12-17) — closed 2026-12-17, `MUST_NAME_REPORT` covers all five files with a table-driven test (chunk 210.12)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1995 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1995#issuecomment-7814130428). `scripts/check-instruction-chain.test.mjs:105`: [tests] Only `CLAUDE.md` and `AGENTS.md` are pinned to name the report path; `plan/bearings.md`, `docs/game-model.md` and `docs/card-spec.md` can drop it or the stamp and still pass, though acceptance A1 says each names them.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `grade.test.mjs:1`: `scripts/probe/run.mjs` (`eventsOf`, `shardOf`) has no test and no verify workflow covers it; a… (PR #2002 review, 2026-12-17) — closed 2026-12-17, `glue.mjs` holds both with `glue.test.mjs`, and a pin fails a `claude` start not built by `probeArgs` (210.16)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #2002 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2002#issuecomment-7813654187). `scripts/probe/grade.test.mjs:1`: [tests] `scripts/probe/run.mjs` (`eventsOf`, `shardOf`) has no test and no verify workflow covers it; a wrong stream-json shape or shard filename would keep the suite green.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
 ### [ ] [tests] `check-e2e-script-paths.test.mjs:13`: The pass case uses `plan-check.mjs` and `nope.mjs`, neither of which matches the `-e2e.mjs` regex… (PR #2000 review, 2026-12-17)
 - category: tests
 - impact: 5
@@ -1044,74 +1299,11 @@
 - detail: MED from the `pass` verdict on #2000 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2000#issuecomment-7813229483). `scripts/check-e2e-script-paths.test.mjs:22`: [tests] `run()` and `markdown()` are only tested on the clean real tree; an empty walk or an over-wide SKIP would still return `[]` and pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [x] [tests] `telemetry.test.mjs:411`: "a memory read starts no tick" uses a plain prompt, which never opens a tick, so it passes without… (PR #1998 review, 2026-12-17) — closed 2026-12-17, the test opens a tick, checks the state file is untouched and a logged call earns a tick-end (210.18)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1998 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1998#issuecomment-7812886055). `.claude/hooks/telemetry.test.mjs:411`: [tests] "a memory read starts no tick" uses a plain prompt, which never opens a tick, so it passes without the change.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `telemetry.test.mjs:395`: The negative-path memory-read test passes on the parent and has no positive control in the same… (PR #1998 review, 2026-12-17) — closed 2026-12-17, the negative-path test now ends with a positive control (210.18)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1998 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1998#issuecomment-7812886055). `.claude/hooks/telemetry.test.mjs:395`: [tests] The negative-path memory-read test passes on the parent and has no positive control in the same test.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [debt] `plan-prune.mjs:66`: AUDIT age is 45 days, but `iterate` runs `state.mjs compact --write` every tick, which deletes Done… (PR #1997 review, 2026-12-17) — closed 2026-12-17, `compactText` leaves a ticked AUDIT row to the prune
-- category: debt
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1997 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1997#issuecomment-7812791196). `scripts/plan-prune.mjs:66`: [a1:seams] AUDIT age is 45 days, but `iterate` runs `state.mjs compact --write` every tick, which deletes Done rows past 30 days (`DONE_DAYS`); ticked rows are gone before the prune can archive them.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [process] `plan-prune.mjs:249`: `restore` sorts by per-run `line=`; with two runs already archived, `plan/notes.md` (both `line=1`)… (PR #1997 review, 2026-12-17) — closed 2026-12-17, `restore` undoes archive runs newest first
-- category: process
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1997 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1997#issuecomment-7812791196). `scripts/plan-prune.mjs:249`: [control] `restore` sorts by per-run `line=`; with two runs already archived, `plan/notes.md` (both `line=1`) restores in the wrong order. The test covers one run only.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [process] `consolidate.md:59`: Doc says a `## Pending` row never moves, but the script moves ticked AUDIT rows under Pending. (PR #1997 review, 2026-12-17) — closed 2026-12-17, the curator's text says a ticked row moves once old enough and an open row never does (210.6)
-- category: process
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1997 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1997#issuecomment-7812791196). `skills/consolidate.md:59`: [control] Doc says a `## Pending` row never moves, but the script moves ticked AUDIT rows under Pending.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `plan-prune.test.mjs:157`: Asserts a ticked Pending row moves, the opposite of the PR body and spec 209 A5. (PR #1997 review, 2026-12-17) — closed 2026-12-17, T ruled a ticked row moves, so the test stands and the wording was wrong (210.6)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1997 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1997#issuecomment-7812791196). `scripts/plan-prune.test.mjs:157`: [tests] Asserts a ticked Pending row moves, the opposite of the PR body and spec 209 A5.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
 ### [ ] [process] `CRITIQUE.md:495`: 495 of 500 lines, with every remaining banner under MIN_AGE; the next pass goes over budget. (PR #1997 review, 2026-12-17)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1997 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1997#issuecomment-7812791196). `plan/CRITIQUE.md:495`: [control] 495 of 500 lines, with every remaining banner under MIN_AGE; the next pass goes over budget. The spec budget for CANDIDATES (900) disagrees with `BUDGETS` (1900).
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [debt] `telemetry.mjs:471`: The gate needs a slash prompt, but the CI review and review-fix ticks (`pr-review.yml:293`, `:440`)… (PR #1993 review, 2026-12-17) — closed 2026-12-17, T ruled on 2026-12-17 that verb-read stays as built
-- category: debt
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1993 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1993#issuecomment-7812560011). `.claude/hooks/telemetry.mjs:471`: [a1:seams][control] The gate needs a slash prompt, but the CI review and review-fix ticks (`pr-review.yml:293`, `:440`) open with a plain "Read .review-tooling/skills/review.md ..." prompt, so their reads now log `skill-file-read` instead of `verb-read`. A verb started through the Skill tool is demoted the same way.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [finding] `check-walk-testids.mjs:1`: The guard runs only in root `npm test` (verify-root), whose path filters omit… (PR #1991 review, 2026-12-17) — closed 2026-12-17, verify-mobile runs the guard and verify-root lists the four package instruction files
-- category: finding
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1991 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1991#issuecomment-7809358275). `scripts/check-walk-testids.mjs:1`: [a1:logic] The guard runs only in root `npm test` (verify-root), whose path filters omit `axiomancer-mobile/**`; a PR that cuts a testid from app source runs verify-mobile only, so the guard fires late (next scripts/docs PR or main push). Copy the `check-worklets.mjs` step in verify-mobile.yml.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [process] `99.25.md:23`: The new Guarded msys-rev-path line is about 650 bytes, over the 500-byte `footgunBytes` cap… (PR #1987 review, 2026-12-17) — closed 2026-12-17, the settled view runs settle's footgun lint on a pending `## Edit` of the list (210.8)
-- category: process
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1987 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1987#issuecomment-7800190469). `plan/pending/99.25.md:23`: [control] The new Guarded msys-rev-path line is about 650 bytes, over the 500-byte `footgunBytes` cap; `settle` may refuse the pending file so the footgun never moves to Guarded.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [ ] [finding] `check-msys-rev-path.mjs:10`: `REV_PATH` misses `HEAD~1:`, `HEAD^:`, `HEAD@{1}:`, quoted refs and `git -C dir show ref:path`… (PR #1987 review, 2026-12-17)
@@ -1135,13 +1327,6 @@
 - detail: MED from the `pass` verdict on #1987 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1987#issuecomment-7800190469). `scripts/check-msys-rev-path.test.mjs:21`: [tests] Fence-state toggling is not pinned (no `~~~` or nested-fence case).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [x] [finding] `loop-land.mjs:160`: `/Generated with/i` and `/Co-Authored-By/i` are unanchored, so prose like "Regenerated with ..."… (PR #1986 review, 2026-12-17) — closed 2026-12-17, both patterns anchor to a line start; the harness footer and "Regenerated with" pass
-- category: finding
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1986 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1986#issuecomment-7797620793). `scripts/loop-land.mjs:160`: [a1:logic][control] `/Generated with/i` and `/Co-Authored-By/i` are unanchored, so prose like "Regenerated with ..." makes `land()` throw; the emoji class also misses U+26A0, U+2714 and U+274C.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
 ### [ ] [debt] `loop-land.mjs:179`: The guard is only in `land()`; skills/plot.md, iterate.lanes.md and march.lanes.md open PRs with a… (PR #1986 review, 2026-12-17)
 - category: debt
 - impact: 5
@@ -1149,25 +1334,11 @@
 - detail: MED from the `pass` verdict on #1986 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1986#issuecomment-7797620793). `scripts/loop-land.mjs:179`: [a1:seams][control] The guard is only in `land()`; skills/plot.md, iterate.lanes.md and march.lanes.md open PRs with a raw `gh pr create`, so the footgun is marked guarded while those paths are not.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [x] [process] `99.24.md:22`: The new Guarded footgun line is over the 500-byte `footgunBytes` cap, so settle may refuse the… (PR #1986 review, 2026-12-17) — closed 2026-12-17, the settled view runs settle's footgun lint on a pending `## Edit` of the list (210.8)
-- category: process
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1986 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1986#issuecomment-7797620793). `plan/pending/99.24.md:22`: [control] The new Guarded footgun line is over the 500-byte `footgunBytes` cap, so settle may refuse the pending file.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
 ### [ ] [finding] `check-checks-registered.mjs:16`: `MARK` matches any `verify-gate` text within 8 lines, so the `# exits 1 on a body the verify-gate… (PR #1985 review, 2026-12-17)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1985 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1985#issuecomment-7795254600). `scripts/check-checks-registered.mjs:16`: [a1:logic] `MARK` matches any `verify-gate` text within 8 lines, so the `# exits 1 on a body the verify-gate would fail` comment near `skills/iterate.lanes.md:528` and `skills/march.lanes.md:254` satisfies it. The two unguarded `--required --watch` lines pass.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [process] `99.23.md:23`: The replacement footgun line is over 1,000 bytes against `limits.footgunBytes` 500, so… (PR #1985 review, 2026-12-17) — closed 2026-12-17, the settled view runs settle's footgun lint on a pending `## Edit` of the list (210.8)
-- category: process
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1985 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1985#issuecomment-7795254600). `plan/pending/99.23.md:23`: [control] The replacement footgun line is over 1,000 bytes against `limits.footgunBytes` 500, so `footgunsRefusal` skips the pending file and the footgun never moves to Guarded.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [ ] [process] `review-fix.md:64`: A fix round may rewrite the body's `Retro:` token but touches no `plan/` file; from 2026-12-17… (PR #1962 review, 2026-12-16)
@@ -1240,42 +1411,6 @@
 - detail: MED from the `pass` verdict on #1954 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1954#issuecomment-7745934722). `scripts/plan/retro-report.mjs:88`: [tests] fetchPrs (gh call, parse, null fallback) is untested and no verify-* workflow covers scripts/
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [x] [tests] `loop-pr.test.mjs:1488`: The `rowsGh` fake ignores `page` and returns fewer than 100 items, so the `getPages` paging loop is… (PR #1943 review, 2026-12-14) — closed 2026-12-15, a paging test with 150 PRs and 101 files lists the page-2 row
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1943 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1943#issuecomment-7718043007). `scripts/loop-pr.test.mjs:1488`: [tests] The `rowsGh` fake ignores `page` and returns fewer than 100 items, so the `getPages` paging loop is never exercised past page 1.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [finding] `aftermath-lines.engine.test.ts:53`: The new case passes on the merge base (`parent-tests`: could-not-fail), because the `text ?? (PR #1928 review, 2026-12-14)
-- category: finding
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1928 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1928#issuecomment-7704611786). `axiomancer-mechanics/src/Enemy/e2e/aftermath-lines.engine.test.ts:53`: The new case passes on the merge base (`parent-tests`: could-not-fail), because the `text ?? ''` change in `combat.engine.ts:1886` is already on `main`. This is a regression pin, not a test of a change. I checked that it reaches the `stages` path (`phases: undefined`), passes at the head, and would fail if the `?? ''` were dropped, since `text: ''` does not equal `undefined`. No `[x]` acceptance line depends on it.
-- closed 2026-12-15: verified on `main`; the case is a regression pin for the `text ?? ''` change already on `main` (the review says it fails if `?? ''` is dropped). Not a defect, no code change.
-
-### [x] [tests] `aftermath-lines.engine.test.ts:34`: Nothing runs `processBetweenPhases` on a stage with no text, so the `text ?? (PR #1919 review, 2026-12-09)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1919 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1919#issuecomment-7564197912). `axiomancer-mechanics/src/Enemy/e2e/aftermath-lines.engine.test.ts:34`: [tests] Nothing runs `processBetweenPhases` on a stage with no text, so the `text ?? ''` change in `combat.engine.ts` is unpinned. The new test only asserts `stage.text` is undefined on the data.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced. (shipped: `aftermath-lines.engine.test.ts` now drives `processBetweenPhases` on a text-less stage and pins `text: ''`, 2026-12-13)
-
-### [x] [debt] `verify-prose.yml:14`: The push and pull_request path filters (lines 14 and 27 region) do not list… (PR #1918 review, 2026-12-09) — closed 2026-12-15, `story-beats.ts` and `Cards/library/*.cards.ts` added to both path filters; `check-prose.test.mjs` pins every surface
-- category: debt
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1918 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1918#issuecomment-7559409664). `.github/workflows/verify-prose.yml:14`: [a2:seams] The push and pull_request path filters (lines 14 and 27 region) do not list `axiomancer-mechanics/src/Story/story-beats.ts`, which this PR makes a check-prose content surface; a later PR editing only that file never runs verify-prose. File is outside the diff, so no inline comment.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `story-so-far.test.ts:157`: The new ordering cases pass at the merge base; they pin existing ordering code, not the new beats. (PR #1918 review, 2026-12-09)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1918 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1918#issuecomment-7559409664). `axiomancer-mechanics/src/Story/story-so-far.test.ts:157`: [tests] The new ordering cases pass at the merge base; they pin existing ordering code, not the new beats.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-- closed 2026-12-15: verified on `main`; the ordering cases (`story-so-far.test.ts:150-170`) pin the act, chapter, order sort that already shipped, as regression pins. Passing at the merge base is what a pin does, so this is not a defect and no code changes.
-
 ### [ ] [tests] `foes.entry.screen.test.tsx:106`: `swipeEntryStep` has no direct test and the screen test never drags vertically or diagonally… (PR #1911 review, 2026-12-09)
 - category: tests
 - impact: 5
@@ -1302,20 +1437,6 @@
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1914 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1914#issuecomment-7557336837). `scripts/ballot-kit.test.mjs:432`: [tests] The shell's exclusivity `change` handler, the `slotLine` glue and the `mount()` collect and restore of liked ticks and reasons have no behavioural test; only `cardVerdictLine` and the draft round trip are covered.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [finding] `index.tsx:134`: `onTouchEnd` runs `setPicked(swipeRegionIndex(...))` on every touch; a tap (dx=0) writes the stale… (PR #1909 review, 2026-12-09) — closed 2026-12-13, already fixed on main: `index.tsx:136` calls `setPicked` only when `next !== index`; tap test in `foes.screen.test.tsx`
-- category: finding
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1909 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1909#issuecomment-7555617202). `axiomancer-mobile/app/foes/index.tsx:134`: [a1:logic] `onTouchEnd` runs `setPicked(swipeRegionIndex(...))` on every touch; a tap (dx=0) writes the stale render-time `index` and can overwrite a region tab's `onPress` `setPicked(i)`, snapping the tab back. Only call `setPicked` when the result differs from `index`.
-- next: closed 2026-12-13, not reproduced: `app/foes/index.tsx:136` already guards `if (next !== index) setPicked(next)`.
-
-### [x] [tests] `foes.screen.test.tsx:98`: No screen test renders the finished-region star (`foes-tab-<id>-finished`); only the view-model… (PR #1909 review, 2026-12-09) — closed 2026-12-13, already pinned on main: `foes.screen.test.tsx:156` asserts the `-finished` star
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1909 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1909#issuecomment-7555617202). `axiomancer-mobile/app/__tests__/foes.screen.test.tsx:98`: [tests] No screen test renders the finished-region star (`foes-tab-<id>-finished`); only the view-model flag is asserted, so dropping the star from `RegionTab` fails nothing.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [ ] [tests] `bestiary.test.ts:24`: `locked`, region `story`/`mercyStory` and cross-region `Bestiary` totals (the API 204.4 and 204.5… (PR #1907 review, 2026-12-09)

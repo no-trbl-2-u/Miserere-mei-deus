@@ -48,10 +48,11 @@ export const ARCHIVE_FILE = 'plan/ARCHIVE-queues.md'
  * (2026-12-17): AUDIT 1500, CANDIDATES 1900, CRITIQUE 700. CANDIDATES held
  * 2100 until its finished and doubled rows were pruned (its Pending section
  * alone is about 1350 lines of open rows, which never move); the one pass
- * (`--one-pass`) did that and returned it to 1900.
+ * (`--one-pass`) did that and returned it to 1900. AUDIT went to 1800 on
+ * 2026-12-23 (owner): its open rows had grown to about 1000 lines.
  */
 export const BUDGETS = {
-  'plan/AUDIT.md': 1500,
+  'plan/AUDIT.md': 1800,
   'plan/CANDIDATES.md': 1900,
   'plan/CRITIQUE.md': 700,
 }
@@ -62,9 +63,9 @@ export const BUDGETS = {
  */
 export const TARGET_SHARE = 0.9
 
-/** Age in days past which a finished block may move (spec 209 call #1). */
+/** Age in days past which a finished block may move (spec 209 call #1; AUDIT 3 since 2026-12-23, owner). */
 export const AGES = {
-  audit: 45,
+  audit: 3,
   banner: 45,
   candidates: 90,
 }
@@ -72,6 +73,7 @@ export const AGES = {
 /**
  * A finished block newer than this many days never moves, even to meet a
  * budget: a row closed this fortnight may still be read by the next tick.
+ * AUDIT's own age is shorter, so its rows move before this counts.
  */
 export const MIN_AGE = 14
 

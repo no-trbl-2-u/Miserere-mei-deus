@@ -4,15 +4,35 @@
     "date": "2026-12-23",
     "tool": "scripts/bake-backings.mjs (sharp)",
     "model": "none - no image model was called and nothing was spent",
-    "post_process": "one backing per cell, from that cell alone: threshold 64, close 0.012 of the cell edge, fill holes, drop islands under 0.0005 of the cell, no grow, feather 0.6px, black, lossless WebP; full-size stills skip morphological close to preserve fine transparent gaps",
+    "post_process": "one backing per cell, from that cell alone: threshold 64, close 0.012 of the cell edge, fill holes, drop islands under 0.0005 of the cell, no grow, feather 0.6px, black, lossless WebP",
     "graded": false,
-    "license": "Generated specifically for this project; project art intended as open source per T's standing art policy",
-    "source": "creditor.webp, static portrait. Holds only the silhouette: no pixel of colour survives.",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "source": "anim/creditor/, each cell backed by the file of the same index. Holds only the silhouette: no pixel of colour survives.",
     "covers": [
-      "creditor.backing.webp"
-    ],
-    "used_by": [
-      "assets/images/enemies/backing/index.ts"
+      "creditor-00.backing.webp",
+      "creditor-01.backing.webp",
+      "creditor-02.backing.webp",
+      "creditor-03.backing.webp",
+      "creditor-04.backing.webp",
+      "creditor-05.backing.webp",
+      "creditor-06.backing.webp",
+      "creditor-07.backing.webp",
+      "creditor-08.backing.webp",
+      "creditor-09.backing.webp",
+      "creditor-10.backing.webp",
+      "creditor-11.backing.webp",
+      "creditor-12.backing.webp",
+      "creditor-13.backing.webp",
+      "creditor-14.backing.webp",
+      "creditor-15.backing.webp",
+      "creditor-16.backing.webp",
+      "creditor-17.backing.webp",
+      "creditor-18.backing.webp",
+      "creditor-19.backing.webp",
+      "creditor-20.backing.webp",
+      "creditor-21.backing.webp",
+      "creditor-22.backing.webp",
+      "creditor-23.backing.webp"
     ]
   }
 ]

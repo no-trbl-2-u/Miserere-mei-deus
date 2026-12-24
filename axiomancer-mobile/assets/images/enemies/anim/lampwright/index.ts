@@ -1,0 +1,28 @@
+import type { ImageSourcePropType } from 'react-native';
+
+export const LAMPWRIGHT_CELLS: readonly ImageSourcePropType[] = [
+    require('./lampwright-00.webp'),
+    require('./lampwright-01.webp'),
+    require('./lampwright-02.webp'),
+    require('./lampwright-03.webp'),
+    require('./lampwright-04.webp'),
+    require('./lampwright-05.webp'),
+    require('./lampwright-06.webp'),
+    require('./lampwright-07.webp'),
+    require('./lampwright-08.webp'),
+    require('./lampwright-09.webp'),
+    require('./lampwright-10.webp'),
+    require('./lampwright-11.webp'),
+    require('./lampwright-12.webp'),
+    require('./lampwright-13.webp'),
+    require('./lampwright-14.webp'),
+    require('./lampwright-15.webp'),
+    require('./lampwright-16.webp'),
+    require('./lampwright-17.webp'),
+    require('./lampwright-18.webp'),
+    require('./lampwright-19.webp'),
+    require('./lampwright-20.webp'),
+    require('./lampwright-21.webp'),
+    require('./lampwright-22.webp'),
+    require('./lampwright-23.webp'),
+];

@@ -240,7 +240,6 @@ T, asked whether to widen the Act Boss's band or rework him: "Rework his debt, c
 
 ## Acceptance
 
-- **A9** Each of the nine new foes has a portrait T picked, with its provenance record (owner-led).
 - **A14** `docs/reports/chapter2-4-enemies.md` shows the search by group, with each candidate's rates on the two search seeds and the two fresh ones, and the suite holds the shipped pick to the committed search record.
 - **A15** The Creditor (and the Pledge, if Group 3 was needed) ships the picked numbers and his move texts print them; or, if no setting beats today's, no number changes and the report says so.
 
@@ -257,10 +256,8 @@ T, asked whether to widen the Act Boss's band or rework him: "Rework his debt, c
 
 ## Chunks
 
-Measure: 3 open · 12 closed · next A16
+Measure: 2 open · 13 closed · next A16
 
-- [ ] **321.9** Portraits for the nine new foes (owner-led) · M · closes A9 · needs — · alias: EN4i
-  - The art department makes candidates; T picks; the pick ships with its provenance (D?art-licensed). Held for T.
 
 **Gate note:** tests run capped (vitest `--maxWorkers=2`, jest `--maxWorkers=1`), never a bare `npm run verify`. Every build chunk runs the mechanics and mobile gates and root `npm test`.
 - [ ] **321.13** Search the Creditor's DEBT numbers and ship the best · M · closes A14, A15 · needs — · alias: EN4m

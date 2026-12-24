@@ -178,5 +178,194 @@
     "used_by": [
       "axiomancer-mobile/assets/images/enemies/anim/<key>/ - phase AN5e split each cleaned sheet into 24 cells with tools/split-spritesheet.py and ingested them --no-grade. Neither the masters nor the cleaned sheets ship."
     ]
+  },
+  {
+    "generated_by": "image model (ChatGPT built-in image generator)",
+    "date": "2026-12-23",
+    "tool": "ChatGPT image generation, clean-ai-sheet.py, split-spritesheet.py, ingest-art.mjs --no-grade",
+    "covers": [
+      "night-seller.sheet.webp",
+      "night-seller.prompt.txt",
+      "night-seller.sheet.json",
+      "night-seller.cleanup-report.json"
+    ],
+    "source": "../../../axiomancer-mobile/assets/images/enemies/night-seller.webp",
+    "portrait_sha256": "dd327a7ffb1d29d83846dd15b159ba7bb06b15f32974091a83e5e2bbc5c898c9",
+    "master_sha256": "c45478f8fe10e20540f89130904631471e198dde38554fb6451e689e8fb4e73f",
+    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 176px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting.",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "axiomancer-mobile/assets/images/enemies/anim/night-seller/ — split, ingested --no-grade; masters do not ship."
+    ],
+    "build_size_note": "174068 B total, 7253 B mean, 9418 B max against 56036 B static.",
+    "clips": "idle 8f @10fps, struck 8f @16fps, attacking 8f @12fps; both one-shots end on idle rest."
+  },
+  {
+    "generated_by": "image model (ChatGPT built-in image generator)",
+    "date": "2026-12-23",
+    "tool": "ChatGPT image generation, clean-ai-sheet.py, split-spritesheet.py, ingest-art.mjs --no-grade",
+    "covers": [
+      "root-wife.sheet.webp",
+      "root-wife.prompt.txt",
+      "root-wife.sheet.json",
+      "root-wife.cleanup-report.json"
+    ],
+    "source": "../../../axiomancer-mobile/assets/images/enemies/root-wife.webp",
+    "portrait_sha256": "be88dcad343571f412427d70ec124cf895178f0bf449519ea71bb290e351de5e",
+    "master_sha256": "bbee23b1eb9db78b6b40cf809f03587376f4645741b23ddfa496ed6b471fa433",
+    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 160px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting.",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "axiomancer-mobile/assets/images/enemies/anim/root-wife/ — split, ingested --no-grade; masters do not ship."
+    ],
+    "build_size_note": "196014 B total, 8167 B mean, 11822 B max against 91980 B static.",
+    "clips": "idle 8f @10fps, struck 8f @16fps, attacking 8f @12fps; both one-shots end on idle rest."
+  },
+  {
+    "generated_by": "image model (ChatGPT built-in image generator)",
+    "date": "2026-12-23",
+    "tool": "ChatGPT image generation, clean-ai-sheet.py, split-spritesheet.py, ingest-art.mjs --no-grade",
+    "covers": [
+      "collier.sheet.webp",
+      "collier.prompt.txt",
+      "collier.sheet.json",
+      "collier.cleanup-report.json"
+    ],
+    "source": "../../../axiomancer-mobile/assets/images/enemies/collier.webp",
+    "portrait_sha256": "f8019d11e0c47947a04b3a3f3477aa5333e9f88dcc179ce920e74f0025a4d7a2",
+    "master_sha256": "3e29f458e64b67a327ff2a35682ba158f3ad17f2a899497c527958b3bb3fcd22",
+    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 176px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting.",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "axiomancer-mobile/assets/images/enemies/anim/collier/ — split, ingested --no-grade; masters do not ship."
+    ],
+    "build_size_note": "186716 B total, 7780 B mean, 9532 B max against 65588 B static.",
+    "clips": "idle 8f @10fps, struck 8f @16fps, attacking 8f @12fps; both one-shots end on idle rest."
+  },
+  {
+    "generated_by": "image model (ChatGPT built-in image generator)",
+    "date": "2026-12-23",
+    "tool": "ChatGPT image generation, clean-ai-sheet.py, split-spritesheet.py, ingest-art.mjs --no-grade",
+    "covers": [
+      "rimed-climber.sheet.webp",
+      "rimed-climber.prompt.txt",
+      "rimed-climber.sheet.json",
+      "rimed-climber.cleanup-report.json"
+    ],
+    "source": "../../../axiomancer-mobile/assets/images/enemies/rimed-climber.webp",
+    "portrait_sha256": "80fc3667f6e5c70dd8ab43d3976e65c15661fd7bb26a22c967f11c9bb1ffc33c",
+    "master_sha256": "74a34463f6339d81e17a90c32bc458320e3e74f167a16cfee6a5bfd6891e651a",
+    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 176px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting. Before saving master, removed generator alpha noise <=10/255 without changing any higher-alpha pixels.",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "axiomancer-mobile/assets/images/enemies/anim/rimed-climber/ — split, ingested --no-grade; masters do not ship."
+    ],
+    "build_size_note": "179484 B total, 7479 B mean, 8646 B max against 66766 B static.",
+    "clips": "idle 8f @10fps, struck 8f @16fps, attacking 8f @12fps; both one-shots end on idle rest."
+  },
+  {
+    "generated_by": "image model (ChatGPT built-in image generator)",
+    "date": "2026-12-23",
+    "tool": "ChatGPT image generation, clean-ai-sheet.py, split-spritesheet.py, ingest-art.mjs --no-grade",
+    "covers": [
+      "lightless-brother.sheet.webp",
+      "lightless-brother.prompt.txt",
+      "lightless-brother.sheet.json",
+      "lightless-brother.cleanup-report.json"
+    ],
+    "source": "../../../axiomancer-mobile/assets/images/enemies/lightless-brother.webp",
+    "portrait_sha256": "a6501b179b2c4b38be626b3af7480aa6d2194451a9d9202ca8d0f65ee0877935",
+    "master_sha256": "6d53d8e3b812cd40fce24d09026ec785c0334dc263586700e19ebbde87d1ccdb",
+    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 176px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting. Before saving master, removed generator alpha noise <=10/255 without changing any higher-alpha pixels.",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "axiomancer-mobile/assets/images/enemies/anim/lightless-brother/ — split, ingested --no-grade; masters do not ship."
+    ],
+    "build_size_note": "139904 B total, 5829 B mean, 9350 B max against 37946 B static.",
+    "clips": "idle 8f @10fps, struck 8f @16fps, attacking 8f @12fps; both one-shots end on idle rest."
+  },
+  {
+    "generated_by": "image model (ChatGPT built-in image generator)",
+    "date": "2026-12-23",
+    "tool": "ChatGPT image generation, clean-ai-sheet.py, split-spritesheet.py, ingest-art.mjs --no-grade",
+    "covers": [
+      "beaconward.sheet.webp",
+      "beaconward.prompt.txt",
+      "beaconward.sheet.json",
+      "beaconward.cleanup-report.json"
+    ],
+    "source": "../../../axiomancer-mobile/assets/images/enemies/beaconward.webp",
+    "portrait_sha256": "0ee0e398ada48bf95568d87f06ec18a15b8d4bada6bee63a221e25d5555d089d",
+    "master_sha256": "050e4c1ab8b51693086858e65ea173cf8e8063a110b9d3da4a56746706132ef2",
+    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 176px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting.",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "axiomancer-mobile/assets/images/enemies/anim/beaconward/ — split, ingested --no-grade; masters do not ship."
+    ],
+    "build_size_note": "164904 B total, 6871 B mean, 9162 B max against 66840 B static.",
+    "clips": "idle 8f @10fps, struck 8f @16fps, attacking 8f @12fps; both one-shots end on idle rest."
+  },
+  {
+    "generated_by": "image model (ChatGPT built-in image generator)",
+    "date": "2026-12-23",
+    "tool": "ChatGPT image generation, clean-ai-sheet.py, split-spritesheet.py, ingest-art.mjs --no-grade",
+    "covers": [
+      "tallyman.sheet.webp",
+      "tallyman.prompt.txt",
+      "tallyman.sheet.json",
+      "tallyman.cleanup-report.json"
+    ],
+    "source": "../../../axiomancer-mobile/assets/images/enemies/tallyman.webp",
+    "portrait_sha256": "be7b1dc258292d86e90b8211f83d5b62ab838131c71a5e9d33dc286f7340680b",
+    "master_sha256": "32925f2bd1dc01a738cd67f4172f1b37bf55ba4e63d4cfe02ed8b0c7e2e03219",
+    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 176px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting.",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "axiomancer-mobile/assets/images/enemies/anim/tallyman/ — split, ingested --no-grade; masters do not ship."
+    ],
+    "build_size_note": "147900 B total, 6163 B mean, 7838 B max against 44250 B static.",
+    "clips": "idle 8f @10fps, struck 8f @16fps, attacking 8f @12fps; both one-shots end on idle rest."
+  },
+  {
+    "generated_by": "image model (ChatGPT built-in image generator)",
+    "date": "2026-12-23",
+    "tool": "ChatGPT image generation, clean-ai-sheet.py, split-spritesheet.py, ingest-art.mjs --no-grade",
+    "covers": [
+      "lampwright.sheet.webp",
+      "lampwright.prompt.txt",
+      "lampwright.sheet.json",
+      "lampwright.cleanup-report.json"
+    ],
+    "source": "../../../axiomancer-mobile/assets/images/enemies/lampwright.webp",
+    "portrait_sha256": "edab2f3276c7fafd44eff48cc5b40d0ab4a69e81baa091c9a2eaaae01d890311",
+    "master_sha256": "0eedc341074f547b569bbbc04cb5e9619d55c1517d9a6c7f45046467f74cae66",
+    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 176px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting.",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "axiomancer-mobile/assets/images/enemies/anim/lampwright/ — split, ingested --no-grade; masters do not ship."
+    ],
+    "build_size_note": "173694 B total, 7237 B mean, 9358 B max against 57022 B static.",
+    "clips": "idle 8f @10fps, struck 8f @16fps, attacking 8f @12fps; both one-shots end on idle rest."
+  },
+  {
+    "generated_by": "image model (ChatGPT built-in image generator)",
+    "date": "2026-12-23",
+    "tool": "ChatGPT image generation, clean-ai-sheet.py, split-spritesheet.py, ingest-art.mjs --no-grade",
+    "covers": [
+      "creditor.sheet.webp",
+      "creditor.prompt.txt",
+      "creditor.sheet.json",
+      "creditor.cleanup-report.json"
+    ],
+    "source": "../../../axiomancer-mobile/assets/images/enemies/creditor.webp",
+    "portrait_sha256": "44899c0d7cf15d6a6573464749ff5a9a62b164e7abc4e5bf2778dd5a55306a22",
+    "master_sha256": "700df50ce7f7e09975c2fe26484ab3d58adff72ef5e3b16db6f621cfae184cc2",
+    "method": "Image generator returned 2048x768 RGBA, 24 poses in 8x3; lossless WebP master. Ran clean-ai-sheet.py (A9 pass), split-spritesheet.py at 176px, copied first cleaned idle PNG into struck and attacking recovery cells 15 and 23 to guarantee exact rest; ingest --no-grade. No repainting.",
+    "license": "AI-generated project artwork; open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "axiomancer-mobile/assets/images/enemies/anim/creditor/ — split, ingested --no-grade; masters do not ship."
+    ],
+    "build_size_note": "143394 B total, 5975 B mean, 8576 B max against 41666 B static.",
+    "clips": "idle 8f @10fps, struck 8f @16fps, attacking 8f @12fps; both one-shots end on idle rest."
   }
 ]

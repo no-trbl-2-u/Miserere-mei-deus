@@ -22,17 +22,8 @@ describe('every portrait has a valid frame set', () => {
         expect(portraitsWithoutAValidSet(ENEMY_ART_KEYS)).toEqual([]);
     });
 
-    it('exempts exactly the nine still portraits; all other keys animate', () => {
+    it('exempts exactly the 0 remaining still portraits; all other keys animate', () => {
         expect(FRAME_SET_EXEMPTIONS).toEqual({
-            'night-seller': 'still portrait; awaiting its sheet',
-            'root-wife': 'still portrait; awaiting its sheet',
-            'collier': 'still portrait; awaiting its sheet',
-            'rimed-climber': 'still portrait; awaiting its sheet',
-            'lightless-brother': 'still portrait; awaiting its sheet',
-            'beaconward': 'still portrait; awaiting its sheet',
-            'tallyman': 'still portrait; awaiting its sheet',
-            'lampwright': 'still portrait; awaiting its sheet',
-            'creditor': 'still portrait; awaiting its sheet',
         });
         for (const key of ENEMY_ART_KEYS) {
             expect(Object.prototype.hasOwnProperty.call(ENEMY_FRAME_SETS, key)).toBe(!Object.prototype.hasOwnProperty.call(FRAME_SET_EXEMPTIONS, key));

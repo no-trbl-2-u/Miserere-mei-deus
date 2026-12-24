@@ -15,17 +15,21 @@
 //   npm run measured:truth -- --dry-run      # print the table, write nothing
 //   npm run measured:truth -- --no-issues    # file AUDIT rows but open no issues
 //   npm run measured:truth -- --runs=300 --seed=1 --draws=16
+//   npm run measured:truth -- --shards=2     # processes at once (default: one per core)
+//   npm run measured:truth -- --part=1/4 --shards=4 --out-dir=<dir>  # one machine's quarter, files only
+//   npm run measured:truth -- --from=<dir>   # join every part's files, then report as usual
+//   npm run measured:truth -- --from=<dir> --commit=<sha>  # the commit the parts measured (default HEAD)
 //
 // `.github/workflows/measured-truth.yml` runs it on mechanics merges to main
 // and on Sundays, and commits what it wrote.
 
-import { spawnSync } from 'node:child_process'
-import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
-import { tmpdir } from 'node:os'
+import { spawn, spawnSync } from 'node:child_process'
+import { appendFileSync, existsSync, mkdirSync, mkdtempSync, readFileSync, readdirSync, writeFileSync } from 'node:fs'
+import { availableParallelism, tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { compare, fileDrifts, historyLine, renderLatest } from './measured-compare.mjs'
+import { compare, fileDrifts, historyLine, openDriftIssue, renderLatest } from './measured-compare.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '..')
 const REPORT_DIR = join(ROOT, 'docs/reports/measured')
@@ -42,6 +46,11 @@ const flag = (k, fallback) => argv.find((a) => a.startsWith(`--${k}=`))?.slice(k
 const RUNS = flag('runs', '300')
 const SEED = flag('seed', '1')
 const DRAWS = flag('draws', '16')
+const SHARDS = Math.max(1, Number(flag('shards', availableParallelism())))
+const [PART, PARTS] = flag('part', '1/1').split('/').map(Number)
+const OUT_DIR = flag('out-dir', null)
+const FROM = flag('from', null)
+const COMMIT = flag('commit', 'HEAD')
 
 function log(msg) { process.stderr.write(`measured-truth: ${msg}\n`) }
 
@@ -56,12 +65,36 @@ function lastHistoryLine() {
   return lines.length ? JSON.parse(lines[lines.length - 1]) : null
 }
 
-/** Runs the engine CLI and parses its JSON report; a crash or no JSON exits 1. */
-function measure() {
-  const r = spawnSync('npm', [
-    'run', '-s', 'measured-truth', '--workspace', 'axiomancer-mechanics', '--',
-    '--json', `--runs=${RUNS}`, `--seed=${SEED}`, `--draws=${DRAWS}`,
-  ], {
+const CLI = ['run', '-s', 'measured-truth', '--workspace', 'axiomancer-mechanics', '--']
+
+/** Measures shard `place` of `count` into `out`; resolves to its exit code or signal. */
+function measureShard(place, count, out) {
+  return new Promise((done) => {
+    const child = spawn('npm', [
+      ...CLI, `--shard=${place}/${count}`, `--out=${out}`, `--runs=${RUNS}`, `--seed=${SEED}`, `--draws=${DRAWS}`,
+    ], { cwd: ROOT, stdio: ['ignore', 'inherit', 'inherit'], shell: process.platform === 'win32' })
+    child.on('error', (e) => done(e.message))
+    child.on('close', (code, signal) => done(code ?? signal))
+  })
+}
+
+/** Runs this part's shards at once, one file each in `dir`; a crash exits 1. */
+async function measureInto(dir) {
+  const count = SHARDS * PARTS
+  const places = Array.from({ length: SHARDS }, (_, i) => (PART - 1) * SHARDS + i + 1)
+  mkdirSync(dir, { recursive: true })
+  const codes = await Promise.all(places.map((p) => measureShard(p, count, join(dir, `shard-${p}.json`))))
+  const bad = codes.findIndex((c) => c !== 0)
+  if (bad !== -1) {
+    log(`shard ${places[bad]} of ${count} exited ${codes[bad]}`)
+    process.exit(1)
+  }
+}
+
+/** Joins the shard files in `dir` and parses the JSON report; a missing shard or no JSON exits 1. */
+function joinShards(dir) {
+  const files = readdirSync(dir).filter((f) => f.endsWith('.json')).map((f) => join(dir, f))
+  const r = spawnSync('npm', [...CLI, '--json', `--merge=${files.join(',')}`], {
     cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'],
     shell: process.platform === 'win32', maxBuffer: 64 * 1024 * 1024,
   })
@@ -96,6 +129,19 @@ function openIssue(title, body) {
   return number
 }
 
+/** The open drift issues, so a run whose report never landed does not file them twice. */
+function openDriftIssues() {
+  const r = spawnSync('gh', [
+    'issue', 'list', '--state', 'open', '--limit', '500', '--search', '"measured drift" in:title', '--json', 'number,title',
+  ], { cwd: ROOT, encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] })
+  try {
+    return JSON.parse(r.stdout)
+  } catch {
+    log('warning: could not list the open drift issues')
+    return []
+  }
+}
+
 /** Records an issue number directly under a filed row's heading. */
 function addIssueLine(text, title, issue) {
   const lines = text.split('\n')
@@ -104,11 +150,16 @@ function addIssueLine(text, title, issue) {
   return [...lines.slice(0, at + 1), `- issue: #${issue}`, ...lines.slice(at + 1)].join('\n')
 }
 
-function main() {
-  log(`measuring (${RUNS} runs per cell, seed ${SEED}, ${DRAWS} draws per family)`)
-  const report = measure()
+async function main() {
+  const dir = FROM ?? OUT_DIR ?? mkdtempSync(join(tmpdir(), 'measured-shards-'))
+  if (!FROM) {
+    log(`measuring part ${PART} of ${PARTS} (${RUNS} runs per cell, seed ${SEED}, ${DRAWS} draws per family, ${SHARDS} shards at once)`)
+    await measureInto(resolve(dir))
+    if (OUT_DIR) return
+  }
+  const report = joinShards(resolve(dir))
   const date = new Date().toISOString().slice(0, 10)
-  const commit = spawnSync('git', ['rev-parse', '--short', 'HEAD'], { cwd: ROOT, encoding: 'utf8' }).stdout.trim()
+  const commit = spawnSync('git', ['rev-parse', '--short', COMMIT], { cwd: ROOT, encoding: 'utf8' }).stdout.trim()
   const current = historyLine(report, { date, commit })
   const previous = lastHistoryLine()
   const thresholds = JSON.parse(readOr(THRESHOLDS, '{}'))
@@ -124,10 +175,11 @@ function main() {
     return
   }
 
-  if (!NO_ISSUES) {
-    for (const { title } of added) {
+  if (!NO_ISSUES && added.length) {
+    const open = openDriftIssues()
+    for (const { drift, title } of added) {
       const block = audit.slice(audit.indexOf(title)).split('\n\n')[0]
-      const issue = openIssue(title.replace(/^### \[ \] /, ''), `${block}\n\n_Filed by the measured-truth run (\`scripts/measured-truth.mjs\`)._\n`)
+      const issue = openDriftIssue(open, drift) ?? openIssue(title.replace(/^### \[ \] /, ''), `${block}\n\n_Filed by the measured-truth run (\`scripts/measured-truth.mjs\`)._\n`)
       if (issue) audit = addIssueLine(audit, title, issue)
     }
   }
@@ -140,4 +192,4 @@ function main() {
   log(`${current.cells.length} cells, ${drifts.length} drift(s); history appended, latest.md rewritten`)
 }
 
-main()
+await main()

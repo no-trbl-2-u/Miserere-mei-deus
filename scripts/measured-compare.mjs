@@ -88,6 +88,16 @@ export function auditRowPrefix(drift) {
 }
 
 /**
+ * The open issue already filed for a drift, whatever numbers and date its title carries, or null.
+ *
+ * @param {{ number: number, title: string }[]} open - the open issues.
+ */
+export function openDriftIssue(open, drift) {
+  const prefix = auditRowPrefix(drift).replace(/^### \[ \] /, '')
+  return open.find((i) => i.title.startsWith(prefix))?.number ?? null
+}
+
+/**
  * The heading line of a drift's AUDIT row.
  *
  * @param {object} drift from `compare`.

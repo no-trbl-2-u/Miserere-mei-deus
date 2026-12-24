@@ -1,0 +1,28 @@
+import type { ImageSourcePropType } from 'react-native';
+
+export const CREDITOR_CELLS: readonly ImageSourcePropType[] = [
+    require('./creditor-00.webp'),
+    require('./creditor-01.webp'),
+    require('./creditor-02.webp'),
+    require('./creditor-03.webp'),
+    require('./creditor-04.webp'),
+    require('./creditor-05.webp'),
+    require('./creditor-06.webp'),
+    require('./creditor-07.webp'),
+    require('./creditor-08.webp'),
+    require('./creditor-09.webp'),
+    require('./creditor-10.webp'),
+    require('./creditor-11.webp'),
+    require('./creditor-12.webp'),
+    require('./creditor-13.webp'),
+    require('./creditor-14.webp'),
+    require('./creditor-15.webp'),
+    require('./creditor-16.webp'),
+    require('./creditor-17.webp'),
+    require('./creditor-18.webp'),
+    require('./creditor-19.webp'),
+    require('./creditor-20.webp'),
+    require('./creditor-21.webp'),
+    require('./creditor-22.webp'),
+    require('./creditor-23.webp'),
+];

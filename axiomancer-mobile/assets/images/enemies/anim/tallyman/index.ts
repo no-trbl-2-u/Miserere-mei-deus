@@ -1,0 +1,28 @@
+import type { ImageSourcePropType } from 'react-native';
+
+export const TALLYMAN_CELLS: readonly ImageSourcePropType[] = [
+    require('./tallyman-00.webp'),
+    require('./tallyman-01.webp'),
+    require('./tallyman-02.webp'),
+    require('./tallyman-03.webp'),
+    require('./tallyman-04.webp'),
+    require('./tallyman-05.webp'),
+    require('./tallyman-06.webp'),
+    require('./tallyman-07.webp'),
+    require('./tallyman-08.webp'),
+    require('./tallyman-09.webp'),
+    require('./tallyman-10.webp'),
+    require('./tallyman-11.webp'),
+    require('./tallyman-12.webp'),
+    require('./tallyman-13.webp'),
+    require('./tallyman-14.webp'),
+    require('./tallyman-15.webp'),
+    require('./tallyman-16.webp'),
+    require('./tallyman-17.webp'),
+    require('./tallyman-18.webp'),
+    require('./tallyman-19.webp'),
+    require('./tallyman-20.webp'),
+    require('./tallyman-21.webp'),
+    require('./tallyman-22.webp'),
+    require('./tallyman-23.webp'),
+];
