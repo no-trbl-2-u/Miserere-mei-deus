@@ -21,6 +21,7 @@ export interface RetentionCounts {
     fights: number;
     deck_events: number;
     puzzle_attempts: number;
+    feedback: number;
 }
 
 export interface RetentionResult {
@@ -42,7 +43,7 @@ interface RunCandidate {
     rows: number;
 }
 
-const emptyCounts = (): RetentionCounts => ({ runs: 0, run_events: 0, fights: 0, deck_events: 0, puzzle_attempts: 0 });
+const emptyCounts = (): RetentionCounts => ({ runs: 0, run_events: 0, fights: 0, deck_events: 0, puzzle_attempts: 0, feedback: 0 });
 
 async function oldRuns(db: D1Database, cutoff: string, limit: number): Promise<RunCandidate[]> {
     const childCounts = RUN_CHILD_TABLES.map(
@@ -106,6 +107,21 @@ async function deleteLooseBatch(db: D1Database, table: RunChildTable, cutoff: st
     return result.meta.changes;
 }
 
+async function deleteFeedbackBatch(db: D1Database, cutoff: string, maxRows: number): Promise<number> {
+    const result = await db
+        .prepare(
+            `DELETE FROM feedback WHERE id IN (
+                 SELECT id FROM feedback
+                 WHERE source IN (${SOURCES_SQL}) AND created_at < ?
+                 ORDER BY created_at, id
+                 LIMIT ?
+             )`,
+        )
+        .bind(cutoff, maxRows)
+        .run();
+    return result.meta.changes;
+}
+
 export async function runRetention(
     db: D1Database,
     now: Date,
@@ -141,6 +157,18 @@ export async function runRetention(
             if (count < limits.maxRows) break;
         }
     }
+
+    while (!capped) {
+        if (batches >= limits.maxBatches) {
+            capped = true;
+            break;
+        }
+        const count = await deleteFeedbackBatch(db, cutoff, limits.maxRows);
+        if (count === 0) break;
+        batches += 1;
+        deleted.feedback += count;
+        if (count < limits.maxRows) break;
+    }
     return { cutoff, deleted, batches, capped };
 }
 
@@ -148,6 +176,6 @@ export function retentionLogLine(result: RetentionResult): string {
     const { deleted } = result;
     return (
         `retention: cutoff=${result.cutoff} runs=${deleted.runs} run_events=${deleted.run_events} fights=${deleted.fights} ` +
-        `deck_events=${deleted.deck_events} puzzle_attempts=${deleted.puzzle_attempts} batches=${result.batches} capped=${result.capped}`
+        `deck_events=${deleted.deck_events} puzzle_attempts=${deleted.puzzle_attempts} feedback=${deleted.feedback} batches=${result.batches} capped=${result.capped}`
     );
 }
