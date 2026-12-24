@@ -316,9 +316,9 @@ describe('the lines T voted on 2026-12-23', () => {
             const s = withWeather(fight([idOf(slot)]), { infSelf: 5 });
             return { ...s, player: { ...s.player, health: 60 } };
         };
-        const doused = play(burning('M-01'), 't0');
+        const doused = play(burning('M-01'), 't0', false);
         expect([doused.player.health, weather(doused)['foe-inferno']]).toEqual([65, 0]);
-        const half = play(burning('M-09'), 't0');
+        const half = play(burning('M-09'), 't0', false);
         expect([half.player.health, weather(half)['foe-inferno']]).toEqual([62, 2]);
         const all = play(burning('M-09'), 't0', true);
         expect([all.player.health, weather(all)['foe-inferno']]).toEqual([65, 5]);
