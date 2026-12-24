@@ -1053,3 +1053,5 @@
 - 2026-12-24 · 331.2 (alias: SE1b) · Settings has a generated credits sheet · 61b53c41..ef20f8bd (#2257)
 - 2026-12-24 · 333.3 (alias: SN1c) · Fights and hazards now play their seven sound effects. · cf0f55b0..cf0f55b0 (#2265)
 - 2026-12-24 · 333 · spec complete: Fights make sound: seven placeholder effects and a slider that works · axiomancer-mobile/state/e2e/fight-sounds.screen.test.tsx · deleted in (this commit)
+- 2026-12-24 · 329.4 (alias: LD1d) · Fights won counts every fight won this run · 95713cae..95713cae (#2261)
+- 2026-12-24 · 329 · spec complete: The Ledger tells the truth: a run log in the save, read by the Chronicle, the fall count and Fights won · axiomancer-mobile/state/presenters/__tests__/chapter-complete.engine.test.ts · deleted in (this commit)
