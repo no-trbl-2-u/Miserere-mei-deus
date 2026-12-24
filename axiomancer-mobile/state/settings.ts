@@ -56,7 +56,7 @@ export interface PlayerSettings {
     readonly textScale: TextScale;
     /** Words (default) or glyphs for the keywords on every card face. Older saves without it read `words`. */
     readonly cardText: CardTextMode;
-    /** The music switch. Off silences the theme; the volume below is kept for when it is switched back on. */
+    /** The music switch. Off silences the music; the volume below is kept for when it is switched back on. */
     readonly musicOn: boolean;
     /** 0–100. The background music's volume (`components/BackgroundMusic.tsx`). */
     readonly musicVolume: number;
