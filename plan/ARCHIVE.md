@@ -1032,3 +1032,4 @@
 - 2026-12-23 · 323.7 (alias: LS1g) · the Elementalist's health pass is voted and its build plotted · d1ad047c..cf510c9f (#2239)
 - 2026-12-23 · 326.4 (alias: FF1d) · T has ruled on all 18 waiting FREE lines, on the four families' health ballots · d1ad047c..cf510c9f (#2239)
 - 2026-12-23 · 326 · spec complete: A card's FREE play reads at a glance: glyph, two-tone tile, or a hex that points at the PAID line · axiomancer-mobile/state/presenters/__tests__/free-face.engine.test.ts · deleted in (this commit)
+- 2026-12-24 · 331.3 (alias: SE1c) · The Worker stores feedback; only the owner reads it · 8080be78..8080be78 (#2244)
