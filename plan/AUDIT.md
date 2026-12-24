@@ -99,6 +99,27 @@
 
 ## Pending
 
+### [ ] [finding] `check-sync-test-yield.mjs:48`: Two issues. (PR #2267 review, 2026-12-24)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2267 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2267#issuecomment-8026969500). `scripts/check-sync-test-yield.mjs:48`: [a1:logic][a1:seams] Two issues. (1) Line 49: `slice(root.length + 1)` yields backslash paths on Windows, so the forward-slash EXEMPT list never matches and the three exempt files fail there. (2) The guard runs only in root `npm test`, and `verify-root.yml` has no `axiomancer-mechanics/src/**` path filter, so a PR that adds only a mechanics test never runs it in CI.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `check-sync-test-yield.test.mjs:28`: The failure path of `run()` is untested; the only `run()` test asserts `[]` on the real tree. (PR #2267 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2267 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2267#issuecomment-8026969500). `scripts/check-sync-test-yield.test.mjs:28`: [tests] The failure path of `run()` is untested; the only `run()` test asserts `[]` on the real tree.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `check-sync-test-yield.test.mjs:24`: The EXEMPT ratchet is only checked for file existence: no test pins the list size, shows an exempt… (PR #2267 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2267 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2267#issuecomment-8026969500). `scripts/check-sync-test-yield.test.mjs:24`: [tests] The EXEMPT ratchet is only checked for file existence: no test pins the list size, shows an exempt file is skipped, or catches a stale entry.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `audio.play-effect.test.ts:91`: The rewritten "silent for an id with no file" case is could-not-fail: it forces `card` to null and… (PR #2259 review, 2026-12-24)
 - category: tests
 - impact: 5
