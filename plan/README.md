@@ -41,7 +41,6 @@ needs are done):
 
 
 - **163.3** · TK1c: preview builds refuse the owner token, and a release can carry its APK (T, `/plot asap`, 2026-11-09)
-- **99.36** · automate footgun `sync-test-starves-vitest` (seen 2×), spec 99's ladder chunk.
 
 
 
@@ -113,7 +112,6 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 333 | Fights make sound: seven placeholder effects and a slider that works | [333-sn1-fights-make-sound.md](333-sn1-fights-make-sound.md) | planned (T, 2026-12-24) | 1 left |
 | 334 | The fight explains itself: one hint at a time, and a restarted fight says so | [334-fh1-the-fight-explains-itself.md](334-fh1-the-fight-explains-itself.md) | planned (T, 2026-12-24; game writing, T merges) | 2 left |
 | 335 | The danger band: arrive at the Saint at level 8 to 10, and win about seven times in ten | [335-db1-the-danger-band.md](335-db1-the-danger-band.md) | planned (T, 2026-12-24; rules change, T merges) | 3 left |
-| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 1 left |
 
 ## How the loop reads this folder
 
