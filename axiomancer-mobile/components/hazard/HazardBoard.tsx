@@ -14,8 +14,9 @@
  * up through the `drag` controller.
  */
 
-import React, { useCallback, useRef } from 'react';
+import React, { useCallback, useEffect, useRef } from 'react';
 import { StyleSheet, Text, View } from 'react-native';
+import { playEffect } from '@/lib/platform/audio';
 import { Haptics } from '@/lib/platform/haptics';
 import { Gesture, GestureDetector } from 'react-native-gesture-handler';
 import Animated, {
@@ -69,6 +70,8 @@ export interface HazardBoardProps {
     rulesLine?: { id: string; text: string };
     /** Dice to replay the cast tumble on, by die id (the puzzle board's rerolls). The live board passes none. */
     dieRolls?: Readonly<Record<string, HazardDieRoll>>;
+    /** The puzzle boards' verdict once resolved; the live board reads its own from `vm.outcome`. */
+    solved?: boolean | null;
 }
 
 /** The live board's resolve button face. */
@@ -90,12 +93,23 @@ export const HazardBoard = React.memo(function HazardBoard({
     resolveHint = HAZARD_RESOLVE_HINT,
     rulesLine,
     dieRolls,
+    solved,
 }: HazardBoardProps) {
     const AXM = usePalette();
     const styles = useStyles();
     const playAreaRef = useRef<View | null>(null);
     const trashRef = useRef<View | null>(null);
     const stagedRefs = useRef(new Map<string, View | null>());
+
+    // Win or fall as the hazard ends. A board mounted on a hazard already
+    // ended (a restored one) says nothing.
+    const verdict = solved ?? (vm.outcome ? vm.outcome.tier !== 'failure' : null);
+    const verdictSeen = useRef(verdict);
+    useEffect(() => {
+        if (verdictSeen.current === verdict) return;
+        verdictSeen.current = verdict;
+        if (verdict !== null) playEffect(verdict ? 'win' : 'fall');
+    }, [verdict]);
 
     // Drop resolution: called by the screen-level drag controller when a
     // gesture ends. Coordinates are window-absolute.
@@ -154,6 +168,7 @@ export const HazardBoard = React.memo(function HazardBoard({
                     const ok = target && !target.applied && dieFits(payload.die.kind, target);
                     if (ok) {
                         Haptics.impactAsync(Haptics.ImpactFeedbackStyle.Medium).catch(() => undefined);
+                        playEffect('die');
                         onPower(onCard, payload.dieId);
                     } else {
                         Haptics.notificationAsync(Haptics.NotificationFeedbackType.Warning).catch(() => undefined);

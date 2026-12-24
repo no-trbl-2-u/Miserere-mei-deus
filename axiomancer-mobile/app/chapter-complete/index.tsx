@@ -34,12 +34,12 @@ export default function ChapterCompleteScreen() {
     const shown = useGameState((s) => s.travel?.chapterComplete === true);
     const player = useGameState((s) => s.player);
     const world = useGameState((s) => s.world);
-    const codex = useGameState((s) => s.codex);
     const quests = useGameState((s) => s.quests);
     const flags = useGameState((s) => s.flags);
+    const runLog = useGameState((s) => s.runLog);
     const rows = useMemo(
-        () => selectChapterCompleteSummary({ player, world, codex, quests, flags } as never),
-        [player, world, codex, quests, flags],
+        () => selectChapterCompleteSummary({ player, world, quests, flags, runLog } as never),
+        [player, world, quests, flags, runLog],
     );
 
     // The slice empties on CONTINUE (or a stale open): leave once.

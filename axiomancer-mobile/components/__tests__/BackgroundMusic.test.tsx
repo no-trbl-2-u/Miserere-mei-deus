@@ -1,6 +1,6 @@
 /**
- * BackgroundMusic: T's theme loops under the whole game, paused while a fight
- * or hazard is staged. The audio seam is mocked; the player records its calls.
+ * BackgroundMusic: the theme loops under exploration, the combat track under a
+ * fight or a hazard. The audio seam is mocked; each player records its calls.
  *
  * The web first-gesture start lives in `BackgroundMusic.web.test.tsx` (jsdom).
  */
@@ -10,12 +10,15 @@ import { act, render } from '@testing-library/react-native';
 import React from 'react';
 import { AppState, type AppStateStatus } from 'react-native';
 
-interface MockPlayer { play: jest.Mock; pause: jest.Mock; setVolume: jest.Mock; release: jest.Mock; isPlaying: jest.Mock }
+interface MockPlayer { source: unknown; play: jest.Mock; pause: jest.Mock; setVolume: jest.Mock; release: jest.Mock; isPlaying: jest.Mock }
 const mockPlayers: MockPlayer[] = [];
+// Jest stubs every asset with the same value; name the two tracks apart.
+jest.mock('@/assets/audio/miserere-theme.mp3', () => 101);
+jest.mock('@/assets/audio/combat-track.mp3', () => 202);
 jest.mock('@/lib/platform/audio', () => ({
     configureGameAudio: jest.fn(),
-    createLoopingPlayer: jest.fn(() => {
-        const player = { play: jest.fn(), pause: jest.fn(), setVolume: jest.fn(), release: jest.fn(), isPlaying: jest.fn(() => true) };
+    createLoopingPlayer: jest.fn((source: unknown) => {
+        const player = { source, play: jest.fn(), pause: jest.fn(), setVolume: jest.fn(), release: jest.fn(), isPlaying: jest.fn(() => true) };
         mockPlayers.push(player);
         return player;
     }),
@@ -42,8 +45,14 @@ function mount(initialVolume = 70) {
     return { store, settings, rendered, tree };
 }
 
+/** The first player created is the theme's in every test that mounts outside a fight. */
 const player = () => mockPlayers[0]!;
-const lastVolume = () => player().setVolume.mock.calls.at(-1)?.[0] as number;
+const combat = () => mockPlayers[1]!;
+const volumeOf = (p: MockPlayer) => p.setVolume.mock.calls.at(-1)?.[0] as number;
+const lastVolume = () => volumeOf(player());
+/** Whether a player was last told to play, not to pause. */
+const sounding = (p: MockPlayer) =>
+    Math.max(0, ...p.play.mock.invocationCallOrder) > Math.max(0, ...p.pause.mock.invocationCallOrder);
 const advance = (ms: number) => act(() => { jest.advanceTimersByTime(ms); });
 
 beforeEach(() => {
@@ -76,36 +85,87 @@ describe('BackgroundMusic', () => {
         expect(mockPlayers.every((p) => p.play.mock.calls.length === 0)).toBe(true);
     });
 
-    it('fades out and pauses when a fight is staged, then resumes and fades in when it ends', () => {
+    it('swaps to the combat track for a fight and back to the theme after it, never both at once', () => {
         const { store } = mount(70);
         advance(2000);
+        expect(player().source).toBe(101);
 
         act(() => { store.setState({ currentEncounter: FOE }); });
         advance(250);
         expect(lastVolume()).toBeLessThan(0.7);
         expect(player().pause).not.toHaveBeenCalled();
+        expect(mockPlayers).toHaveLength(1);
         advance(300);
         expect(lastVolume()).toBe(0);
         expect(player().pause).toHaveBeenCalledTimes(1);
+        expect(mockPlayers).toHaveLength(2);
+        expect(combat().source).toBe(202);
+        expect(sounding(combat())).toBe(true);
+        expect(sounding(player())).toBe(false);
+        advance(2000);
+        expect(volumeOf(combat())).toBeCloseTo(0.7, 5);
 
         player().play.mockClear();
         act(() => { store.setState({ currentEncounter: undefined } as never); });
+        expect(player().play).not.toHaveBeenCalled();
+        advance(600);
+        expect(combat().pause).toHaveBeenCalledTimes(1);
         expect(player().play).toHaveBeenCalledTimes(1);
-        advance(1000);
-        expect(lastVolume()).toBeGreaterThan(0);
-        expect(lastVolume()).toBeLessThan(0.7);
-        advance(1000);
+        expect(sounding(combat())).toBe(false);
+        advance(2000);
         expect(lastVolume()).toBeCloseTo(0.7, 5);
-        // One player for the whole session: resuming never reloads the track.
+
+        // A second fight reuses both players: resuming never reloads a track.
+        act(() => { store.setState({ currentEncounter: FOE }); });
+        advance(600);
+        expect(sounding(combat())).toBe(true);
+        expect(createLoopingPlayer).toHaveBeenCalledTimes(2);
+    });
+
+    it('keeps the theme when a fight ends before it has finished fading out', () => {
+        const { store } = mount(70);
+        advance(2000);
+        act(() => { store.setState({ currentEncounter: FOE }); });
+        advance(200);
+        act(() => { store.setState({ currentEncounter: undefined } as never); });
+        advance(2100);
+        expect(lastVolume()).toBeCloseTo(0.7, 5);
+        expect(player().pause).not.toHaveBeenCalled();
         expect(createLoopingPlayer).toHaveBeenCalledTimes(1);
     });
 
-    it('pauses for a live hazard too', () => {
+    it('plays the combat track for a hazard and returns to the theme after it', () => {
         const { store } = mount(70);
         advance(2000);
         act(() => { store.setState({ hazard: { session: {} } } as never); });
+        advance(2600);
+        expect(combat().source).toBe(202);
+        expect(sounding(combat())).toBe(true);
+        expect(sounding(player())).toBe(false);
+
+        act(() => { store.setState({ hazard: undefined } as never); });
+        advance(2600);
+        expect(sounding(player())).toBe(true);
+        expect(sounding(combat())).toBe(false);
+    });
+
+    it('leaves the combat track running between a hazard and a fight, without a restart', () => {
+        const { store } = mount(70);
+        advance(2000);
+        act(() => { store.setState({ hazard: { session: {} } } as never); });
+        advance(2600);
+
+        act(() => { store.setState({ currentEncounter: FOE }); });
         advance(600);
-        expect(player().pause).toHaveBeenCalledTimes(1);
+        act(() => { store.setState({ hazard: undefined } as never); });
+        advance(600);
+        act(() => { store.setState({ hazard: { session: {} }, currentEncounter: undefined } as never); });
+        advance(600);
+
+        expect(createLoopingPlayer).toHaveBeenCalledTimes(2);
+        expect(combat().play).toHaveBeenCalledTimes(1);
+        expect(combat().pause).not.toHaveBeenCalled();
+        expect(volumeOf(combat())).toBeCloseTo(0.7, 5);
     });
 
     it('applies a volume change at once, without a restart', () => {
@@ -161,7 +221,7 @@ describe('BackgroundMusic', () => {
         expect(player().play).toHaveBeenCalledTimes(2);
     });
 
-    it('stays paused through the summary and resumes only when the fight screen flag drops, without a reload', () => {
+    it('keeps the combat track through the summary and returns to the theme when the fight screen flag drops, without a reload', () => {
         let mode: CombatModeApi | null = null;
         const Probe = () => {
             mode = useCombatMode();
@@ -181,7 +241,7 @@ describe('BackgroundMusic', () => {
         // The fight is staged and the fight screen opens.
         act(() => { store.setState({ currentEncounter: FOE }); });
         act(() => { mode!.enterCombat(); });
-        advance(600);
+        advance(2600);
         expect(player().pause).toHaveBeenCalledTimes(1);
 
         // The outcome is written: the engine clears the staged fight, the screen is still up.
@@ -189,16 +249,18 @@ describe('BackgroundMusic', () => {
         act(() => { store.setState({ currentEncounter: undefined } as never); });
         advance(3000);
         expect(player().play).not.toHaveBeenCalled();
-        expect(player().pause).toHaveBeenCalledTimes(1);
-        expect((globalThis as { __AXM_MUSIC__?: unknown }).__AXM_MUSIC__).toEqual({ context: 'combat', playing: false });
+        expect(sounding(combat())).toBe(true);
+        expect((globalThis as { __AXM_MUSIC__?: unknown }).__AXM_MUSIC__).toEqual({ context: 'combat', playing: true });
 
-        // The player leaves the screen: the same player plays on, no seek, no reload.
+        // The player leaves the screen: the theme's own player plays on, no seek, no reload.
         act(() => { mode!.exitCombat(); });
+        advance(600);
+        expect(combat().pause).toHaveBeenCalledTimes(1);
         expect(player().play).toHaveBeenCalledTimes(1);
         expect(player()).not.toHaveProperty('seekTo');
         advance(2100);
         expect(lastVolume()).toBeCloseTo(0.7, 5);
-        expect(createLoopingPlayer).toHaveBeenCalledTimes(1);
+        expect(createLoopingPlayer).toHaveBeenCalledTimes(2);
         expect((globalThis as { __AXM_MUSIC__?: unknown }).__AXM_MUSIC__).toEqual({
             context: 'exploration',
             playing: true,
@@ -232,10 +294,13 @@ describe('BackgroundMusic', () => {
         expect(configureGameAudio).toHaveBeenCalledTimes(1);
     });
 
-    it('releases the player on unmount', () => {
-        const { rendered } = mount(70);
+    it('releases every player on unmount', () => {
+        const { store, rendered } = mount(70);
         advance(100);
+        act(() => { store.setState({ currentEncounter: FOE }); });
+        advance(600);
         rendered.unmount();
         expect(player().release).toHaveBeenCalledTimes(1);
+        expect(combat().release).toHaveBeenCalledTimes(1);
     });
 });

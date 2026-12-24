@@ -3,12 +3,12 @@
  * state stands on the far bank. Pure: no store, no rolls, no rule decisions.
  *
  * Every stat is read from the state. A stat the state cannot give is left out
- * of the list, never estimated. The state keeps no count of deaths and none of
- * foes spared (the defeat ledger holds slugs, spared or finished alike), so
- * neither has a row.
+ * of the list, never estimated. There is no row for deaths and none for foes
+ * spared.
  *
- * "Fights won" is the defeat ledger's length: each foe beaten once, by slug.
- * It is absent for a save with no ledger.
+ * "Fights won" is the run log's count of fights won in this run, so two wins
+ * against the same kind of foe count two and a spare counts as a win. A save
+ * with no run log has no such row; an empty log reads 0.
  *
  * "Relics acquired" counts the chapter's relics the player owns (carried or
  * worn, each once) out of every relic the chapter grants (`chapter1Content`'s
@@ -16,13 +16,13 @@
  * does not count (T, 2026-11-22).
  */
 
-import { BREAKWATER_CHAPTER_QUESTLINE, buildCombatDeck, chapter1Content, defeatedEnemies, questStepState, relicLibrary } from '@mechanics';
+import { BREAKWATER_CHAPTER_QUESTLINE, buildCombatDeck, chapter1Content, questStepState, relicLibrary, runLogFightsWon } from '@mechanics';
 import type { GameState } from '@mechanics';
 import { countResolvedNodes } from '@/state/run-log';
 import { CHAPTER_COMPLETE_STAT_LABELS, chapterStatOf, type ChapterStatId } from './chapter-complete.copy';
 
 /** The slice of the game state the summary reads. */
-export type ChapterCompleteState = Pick<GameState, 'player' | 'world' | 'codex' | 'quests' | 'flags'>;
+export type ChapterCompleteState = Pick<GameState, 'player' | 'world' | 'quests' | 'flags' | 'runLog'>;
 
 export interface ChapterStatRow {
     id: ChapterStatId;
@@ -72,7 +72,7 @@ export function selectChapterCompleteSummary(state: Partial<ChapterCompleteState
     rows.push(row('level', player.level));
     rows.push(row('vitae', player.health, player.maxHealth));
     if (state.world) rows.push(row('nodes', countResolvedNodes(state.world)));
-    if (state.codex?.defeatedEnemies !== undefined) rows.push(row('fights', defeatedEnemies({ codex: state.codex }).length));
+    if (state.runLog !== undefined) rows.push(row('fights', runLogFightsWon(state)));
     if (state.quests) {
         const steps = BREAKWATER_CHAPTER_QUESTLINE.steps;
         const done = steps.filter((s) => questStepState(state.quests!, s) === 'completed').length;

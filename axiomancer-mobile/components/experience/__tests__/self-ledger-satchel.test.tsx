@@ -7,6 +7,7 @@
 import React from 'react';
 import { render } from '@testing-library/react-native';
 import { StyleSheet } from 'react-native';
+import { applyEffect, effectsLibrary } from '@mechanics';
 
 jest.mock('@/lib/platform/router', () => ({
     useRouter: () => ({ replace: jest.fn(), push: jest.fn(), back: jest.fn(), canGoBack: () => false }),
@@ -40,11 +41,20 @@ function piecesDrawn(root: { findAll: (p: (n: Node) => boolean) => Node[] }): Se
     return drawn;
 }
 
-const screen = (node: React.ReactElement) => (
+const screen = (node: React.ReactElement, store = createAppStore({ adapter: createMemoryAdapter() })) => (
     <CombatModeProvider>
-        <GameStoreProvider store={createAppStore({ adapter: createMemoryAdapter() })}>{node}</GameStoreProvider>
+        <GameStoreProvider store={store}>{node}</GameStoreProvider>
     </CombatModeProvider>
 );
+
+/** Self with one effect, so the Afflictions and Blessings heading is drawn too. */
+function afflictedSelf() {
+    const store = createAppStore({ adapter: createMemoryAdapter() });
+    const effect = [...effectsLibrary.registry.values()][0];
+    const player = store.getState().player;
+    store.setState({ player: { ...player, effects: applyEffect([], effect, 0).activeEffects } });
+    return screen(<CharacterScreen />, store);
+}
 
 describe('the picks this chunk wires', () => {
     it('are the ones T made', () => {
@@ -55,7 +65,7 @@ describe('the picks this chunk wires', () => {
 });
 
 describe('Self (A6)', () => {
-    const drawn = piecesDrawn(render(screen(<CharacterScreen />)).UNSAFE_root);
+    const drawn = piecesDrawn(render(afflictedSelf()).UNSAFE_root);
 
     it('wears the portrait frame, level badge, stat tiles, headings, divider and VITAE bar in brass', () => {
         for (const piece of [
