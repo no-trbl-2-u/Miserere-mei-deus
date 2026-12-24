@@ -231,12 +231,13 @@ describe('selectCharacterViewModel: boundary conditions', () => {
         expect(vm.xp).toBeLessThanOrEqual(vm.xpMax);
     });
 
-    it('character with no effects: effects array is empty', () => {
+    it('character with no effects: effects array is empty and the section is hidden', () => {
         const store = createGameStore(createMemoryAdapter());
 
         const vm = selectCharacterViewModel(store.getState());
 
         expect(vm.effects).toHaveLength(0);
+        expect(vm.showEffects).toBe(false);
     });
 
     it('character with no inventory: all equipment slots are null', () => {
@@ -266,6 +267,7 @@ describe('selectCharacterViewModel: effects', () => {
 
         const vm = selectCharacterViewModel(store.getState());
 
+        expect(vm.showEffects).toBe(true);
         expect(vm.effects).toHaveLength(1);
         expect(vm.effects[0].kind).toBe('buff');
         expect(vm.effects[0].tint).toBe('buff');
@@ -438,16 +440,6 @@ describe('selectCharacterViewModel: a11y block', () => {
         // wiring the a11y block onto the screen) so the screen has no
         // inline a11y literal for it either.
         expect(vm.a11y.crucibleOpen).toBe('Open Token Crucible.');
-    });
-
-    it('exposes a lowercase-ritual emptyEffectsMessage so the screen renders no literal', () => {
-        const store = createGameStore(createMemoryAdapter());
-
-        const vm = selectCharacterViewModel(store.getState());
-
-        // Lowercase ritual register — view renders via
-        // `textTransform: 'uppercase'`. No banned pronouns.
-        expect(vm.emptyEffectsMessage).toBe('none at hand.');
     });
 });
 
