@@ -206,6 +206,8 @@ export const NARRATOR_FIELDS = [
   { file: 'axiomancer-mechanics/src/World/MapEvents/content.ts', fields: {
     description: 'line', prompt: 'line', lockedLine: 'line', turnInLine: 'line', BREAKWATER_REST_DREAMS: 'line',
     card: 'cache-action', item: 'cache-action', lines: 'story',
+    // The Breakwater hazard nodes' own sets (`BREAKWATER_HAZARD_TEXTS`), as in hazard.content.ts.
+    scenario: 'line', intro: 'line',
     BREAKWATER_HAZARD_LINES: 'line', BREAKWATER_REST_LINES: 'line', BREAKWATER_HOST_LINES: 'line',
     CW_CAMP_NODES: 'line', CW_HAZARD_NODES: 'line', CW_WELL_LINE: 'line',
     LD_CAMP_NODES: 'line', LD_FORGE_LINE: 'line',

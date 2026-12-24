@@ -36,6 +36,7 @@ import type { EnemyDifficulty } from '../Enemy/types';
 import { relicLibrary } from '../Items/relic.library';
 import type { Item } from '../Items/types';
 import { HAZARD_LIBRARY } from './Hazard/hazard.content';
+import { hazardTextAtNode } from './hazard-node-text';
 import { getHazardPuzzleCandidate } from './Hazard/puzzle/hazard-puzzle.candidates';
 import { BREAKWATER_HAZARD_PUZZLES } from './Continents/Coastal-Village/breakwater-puzzles';
 import { breakwaterChapter } from './Continents/Coastal-Village/breakwater-chapter';
@@ -322,7 +323,7 @@ function chapterHazards(def: MapDefinition): ChapterHazard[] {
         return nodeIds.map(nodeId => {
             const candidateId = BREAKWATER_HAZARD_PUZZLES[nodeId];
             if (!candidateId) throw new Error(`chapter1-content: hazard node ${nodeId} has no puzzle in BREAKWATER_HAZARD_PUZZLES`);
-            return { id: candidateId, title: getHazardPuzzleCandidate(candidateId).title, nodeIds: [nodeId] };
+            return { id: candidateId, title: hazardTextAtNode(nodeId, getHazardPuzzleCandidate(candidateId).hazardId).title, nodeIds: [nodeId] };
         });
     }
     // A chapter whose hazard nodes still run the three-round board draws any library hazard at any of them.

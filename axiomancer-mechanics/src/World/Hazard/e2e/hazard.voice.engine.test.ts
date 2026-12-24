@@ -10,6 +10,7 @@
 
 import { describe, expect, it } from 'vitest';
 
+import { BREAKWATER_HAZARD_TEXTS } from '../../MapEvents/content';
 import { HAZARD_LIBRARY } from '../hazard.content';
 
 const GENDERED_THIRD_PERSON = /\b(he|him|his|she|her|hers|himself|herself)\b/i;
@@ -22,7 +23,10 @@ function stringFields(value: unknown, path: string): Array<readonly [string, str
 }
 
 describe('hazard voice', () => {
-    const lines = HAZARD_LIBRARY.flatMap(def => stringFields(def, def.id));
+    const lines = [
+        ...HAZARD_LIBRARY.flatMap(def => stringFields(def, def.id)),
+        ...Object.entries(BREAKWATER_HAZARD_TEXTS).flatMap(([nodeId, text]) => stringFields(text, nodeId)),
+    ];
 
     it('covers every authored scenario and intro', () => {
         for (const def of HAZARD_LIBRARY) {
