@@ -580,10 +580,10 @@ levels under each lord; their numbers were set against a player at the lord's le
 - **The Saint Beneath:** the Breakwater's door boss (`bw-k2`, pinned at level 8, `BW_DOOR_LEVEL`; the door asks for the keep key, never a player level),
   320 VITAE at level 8, no deck and no stages: four HP phases with the boss
   lines (75%, 50%, 25%), and the escalation clock still runs, as for every
-  boss. Attack, defend and status are Communion (2 damage per Curse you
-  carry, or a BARNACLE with none), The Faithful Gather (MEND 10, SCOUR 1) and
+  boss. Attack, defend and status are Communion (`COMMUNION`: 5 damage
+  per Curse you carry, 8 at his level 8, or 3 BARNACLE with none), The Faithful Gather (MEND 10, SCOUR 1) and
   Hear Me (SEIZED on the Heart and Mind dice). Its DANGERs, in order: Swell
-  (2 BARNACLE, then TANGLE 1 per card in hand), Tithe of the Drowned (2
+  (3 BARNACLE, then TANGLE 1 per card in hand), Tithe of the Drowned (2
   BARNACLE, then 3 damage per card in hand; both count the hand after their
   own BARNACLE) and Pull Under (16 damage, or 24 and MEND 12 under half VITAE).
 

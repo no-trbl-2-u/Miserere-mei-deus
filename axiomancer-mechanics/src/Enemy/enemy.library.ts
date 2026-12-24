@@ -1829,11 +1829,11 @@ export const Wrecker = createEnemy({
 /** Provenance stamp for the EN3 recast's six new faces. */
 const RECAST_ADDED = '2026-11-07';
 
-/** Communion: 2 damage per Curse you carry, or a BARNACLE Curse if you carry none. */
+/** Communion: 5 damage per Curse you carry, or 3 BARNACLE Curses if you carry none, so shedding them is the answer to the next one. */
 const COMMUNION: EnemyMove = {
     name: 'Communion', kind: 'attack',
-    text: '2 damage per Curse in your hand, deck and discard. With none, a BARNACLE Curse goes into your hand instead.',
-    rider: { kind: 'curse-count-hit', damage: 2, barnacleIfNone: 1 },
+    text: '5 damage per Curse in your hand, deck and discard. With none, 3 BARNACLE Curses go into your hand instead.',
+    rider: { kind: 'curse-count-hit', damage: 5, barnacleIfNone: 3 },
 };
 
 /** The Faithful Gather: it heals and strips one status off itself. */
@@ -1874,8 +1874,8 @@ export const SaintBeneath = createEnemy({
             entry: { name: 'THE SEA REMEMBERS HIM', text: 'The tide comes up through the floor at his call, as it came for everything he was given.' },
             danger: {
                 name: 'Swell', kind: 'danger',
-                text: '2 BARNACLE, then TANGLE 1 per card in your hand.',
-                barnacle: 2, rider: { kind: 'hand-size-tangle', per: 1 },
+                text: '3 BARNACLE, then TANGLE 1 per card in your hand.',
+                barnacle: 3, rider: { kind: 'hand-size-tangle', per: 1 },
             },
             moves: [COMMUNION, THE_FAITHFUL_GATHER, HEAR_ME],
         },
