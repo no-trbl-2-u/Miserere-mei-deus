@@ -58,7 +58,7 @@ export interface PlayerSettings {
     readonly musicOn: boolean;
     /** 0–100. The background music's volume (`components/BackgroundMusic.tsx`). */
     readonly musicVolume: number;
-    /** 0–100. Persisted for the sound-effects build; no sound effect plays yet. */
+    /** 0–100. The sound effects' volume (`lib/platform/audio.ts`); 0 plays none. */
     readonly sfxVolume: number;
 }
 
