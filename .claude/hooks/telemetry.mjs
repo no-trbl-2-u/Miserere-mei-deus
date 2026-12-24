@@ -236,10 +236,14 @@ const saveSession = (all, input, s) => {
 }
 
 const writeState = (next) => {
+  // Every session shares this file: write beside it and rename, so no hook reads half of it.
+  const temp = `${STATE}.${process.pid}.tmp`
   try {
     fs.mkdirSync(path.dirname(STATE), { recursive: true })
-    fs.writeFileSync(STATE, JSON.stringify(next))
+    fs.writeFileSync(temp, JSON.stringify(next))
+    fs.renameSync(temp, STATE)
   } catch {
+    fs.rmSync(temp, { force: true })
     /* best-effort: losing state costs a duration, not a tick */
   }
 }
