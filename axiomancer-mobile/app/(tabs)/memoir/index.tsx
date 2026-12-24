@@ -103,22 +103,20 @@ export default function MemoirScreen() {
             notifications: { ...prev, questAcknowledged: true },
         });
     }, [store]);
-    // Subscribing to `_recentEvents` means the screen rebuilds the
-    // chronicle automatically when the ring buffer ticks.
-    const recentEvents = useGameState((s) => s._recentEvents);
-    // The REMAINS section reads death tombstones + keepsake
-    // labels off the durable flags array.
+    // The chronicle and the fall count read the run's log.
+    const runLog = useGameState((s) => s.runLog);
+    // Keepsake labels come off the durable flags array.
     const flags = useGameState((s) => s.flags);
     const vm = useMemo<MemoirViewModel>(
         () =>
             selectMemoirViewModel({
                 player,
                 quests,
-                _recentEvents: recentEvents,
+                runLog,
                 flags,
                 codex,
             } as never),
-        [player, quests, recentEvents, flags, codex],
+        [player, quests, runLog, flags, codex],
     );
 
     return (

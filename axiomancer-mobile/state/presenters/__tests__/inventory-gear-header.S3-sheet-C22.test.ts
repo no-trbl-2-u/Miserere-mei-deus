@@ -96,7 +96,9 @@ describe('selectInventoryViewModel: the equipment section heading (S3-sheet-C22)
     });
 
     it('echoes each tab label in the heading that tab opens', () => {
-        const vm = selectInventoryViewModel(makeStore(EIGHT_PIECES).getState());
+        // One material, so the Stuff tab is shown.
+        const ash: Item = { id: 'ash', name: 'Ash', description: '', category: 'material', quantity: 1 };
+        const vm = selectInventoryViewModel(makeStore([...EIGHT_PIECES, ash]).getState());
 
         for (const category of CATEGORIES) {
             const tab = vm.tabs.find((t) => t.key === category)!;

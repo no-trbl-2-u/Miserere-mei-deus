@@ -12,6 +12,7 @@ import {
     getMapDefinition,
     HAZARD_PUZZLE_FAILURE,
     HAZARD_PUZZLE_REWARDS,
+    hazardTextAtNode,
     heldRoadPlaces,
     nodePlace,
 } from '@mechanics';
@@ -97,7 +98,7 @@ export function selectHazardPuzzleStakes(
     const layout = getHazardPuzzleCandidate(play.candidateId);
     const route = play.session.route;
     const { nodeId, opens } = nodeAndOpens(state);
-    const place = (nodeId ? nodePlace(nodeId) : null) ?? layout.title;
+    const place = (nodeId ? nodePlace(nodeId) : null) ?? hazardTextAtNode(nodeId, layout.hazardId).title;
     const goal = route === 'risk' ? layout.goals.risk : layout.goals.safe;
     const lines: HazardStakesLine[] = [
         {

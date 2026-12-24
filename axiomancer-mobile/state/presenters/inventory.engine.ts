@@ -216,9 +216,9 @@ export interface EquipmentDockViewModel {
 }
 
 export interface InventoryViewModel {
-    /** Tabs in display order. */
+    /** Tabs shown, in display order. Stuff is absent while none is held. */
     tabs: readonly InventoryTabRow[];
-    /** Currently active tab (defaults to `'all'`). */
+    /** Currently active tab, always one of `tabs` (defaults to `'all'`). */
     activeTab: InventoryTab;
     /** Items filtered by the active tab, in display order. */
     items: readonly InventoryItemRow[];
@@ -542,11 +542,14 @@ function countByCategory(rows: readonly InventoryItemRow[]): Record<InventoryCat
 function buildTabs(rows: readonly InventoryItemRow[]): InventoryTabRow[] {
     const counts = countByCategory(rows);
     const totalAll = counts.equipment + counts.consumable + counts.material + counts.quest;
-    return TAB_ORDER.map((key) => ({
-        key,
-        label: TAB_LABELS[key],
-        count: key === 'all' ? totalAll : counts[key],
-    }));
+    return TAB_ORDER
+        // The Stuff tab is left out while nothing of its kind is held.
+        .filter((key) => key !== 'material' || counts.material > 0)
+        .map((key) => ({
+            key,
+            label: TAB_LABELS[key],
+            count: key === 'all' ? totalAll : counts[key],
+        }));
 }
 
 function filterRowsByTab(
@@ -615,7 +618,9 @@ export function selectInventoryViewModel(
     const inventory = state.player?.inventory ?? [];
     const selectedRow = localUi.selectedRow ?? null;
     const rows = buildRows(state, selectedRow);
-    const activeTab = localUi.activeTab ?? 'all';
+    const tabs = buildTabs(rows);
+    // A picked tab that is no longer shown falls back to the first tab.
+    const activeTab = tabs.find((t) => t.key === localUi.activeTab)?.key ?? tabs[0].key;
     // Row filter overrides tab filter — the screen sets activeTab='all'
     // when picking a row, but we guard here too so a stale tab pick
     // can't leak through when the consumer is e.g. a hermetic test.
@@ -624,7 +629,7 @@ export function selectInventoryViewModel(
         : filterRowsBySlot(rows, rowSlotKind(selectedRow));
 
     return freezeViewModel({
-        tabs: buildTabs(rows),
+        tabs,
         activeTab,
         items,
         shilling: readShilling(state),

@@ -207,6 +207,13 @@ export interface HazardDef {
     risk: HazardRiskRouteDef;
 }
 
+/** A hazard's words alone: its title and nine lines, no numbers. */
+export type HazardText = Pick<HazardDef,
+    | 'title' | 'scenario' | 'intro' | 'boardHeadline'
+    | 'safeBoardNote' | 'riskBoardNote'
+    | 'safeRouteName' | 'riskRouteName'
+    | 'safeRouteDesc' | 'riskRouteDesc'>;
+
 // ---------------------------------------------------------------------------
 // Rounds, outcome, rewards
 // ---------------------------------------------------------------------------

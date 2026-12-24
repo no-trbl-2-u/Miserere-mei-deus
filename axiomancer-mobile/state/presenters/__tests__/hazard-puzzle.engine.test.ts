@@ -16,6 +16,7 @@ import {
     HAZARD_PUZZLE_CANDIDATES,
     HAZARD_PUZZLE_CLOCK_SECONDS,
     hazardPuzzleOutcome,
+    hazardTextAtNode,
     stageHazardPuzzleCard,
     type HazardPuzzleUnlock,
 } from '@mechanics';
@@ -120,6 +121,18 @@ describe('the route pick on the live RouteSelect (A19)', () => {
             ['XP and a find; clear it for +32 shillings', 'up to −12♥'],
         ]);
         expect(vm.routeChoices[1].ctaLabel).toBe('TAKE THE DROWNED DOOR ›');
+    });
+
+    it('at a node with its own set, titles and describes both routes in that set', () => {
+        const session = createHazardPuzzleSession(HARD, 'safe');
+        const vm = selectHazardPuzzleViewModel(HARD, session, 'route-select', 'River meadow', 'bw-m2');
+        const text = hazardTextAtNode('bw-m2', HARD.hazardId);
+        expect([vm.title, vm.subtitle]).toEqual(['River meadow', 'THE SOFT GROUND']);
+        expect(vm.routeChoices.map((r) => [r.name, r.description])).toEqual([
+            [text.safeRouteName, text.safeRouteDesc],
+            [text.riskRouteName, text.riskRouteDesc],
+        ]);
+        expect(vm.routeChoices[0].name).toBe('THE SLOW WADE');
     });
 
     it('previews the opening hand with the stat unlocks granted', () => {

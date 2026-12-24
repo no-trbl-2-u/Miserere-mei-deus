@@ -10,13 +10,14 @@
  */
 
 import { afterEach, describe, it, expect, jest } from '@jest/globals';
-import { fireEvent, render } from '@testing-library/react-native';
+import { act, fireEvent, render } from '@testing-library/react-native';
 import React from 'react';
 import {
     createCharacter,
     type Consumable,
     type Equipment,
     type Item,
+    type Material,
 } from '@mechanics';
 
 jest.mock('@/lib/platform/router', () => ({
@@ -48,7 +49,7 @@ function withProviders(store: AppStore) {
     );
 }
 
-function makeStore(inventory: readonly (Consumable | Equipment)[] = []): AppStore {
+function makeStore(inventory: readonly (Consumable | Equipment | Material)[] = []): AppStore {
     const base = createCharacter({
         name: 'Pilgrim',
         level: 1,
@@ -93,6 +94,41 @@ describe('inventory screen: rendering', () => {
 
         expect(tree.getByTestId('item-long-blade')).toBeTruthy();
         expect(tree.getByTestId('item-phial')).toBeTruthy();
+    });
+});
+
+describe('inventory screen: the Stuff tab', () => {
+    const ash: Material = {
+        id: 'ash',
+        name: 'Ash',
+        description: 'For warding lines.',
+        category: 'material',
+        quantity: 1,
+    };
+
+    function hold(store: AppStore, inventory: Item[]) {
+        act(() => {
+            store.setState({ player: { ...store.getState().player, inventory } });
+        });
+    }
+
+    it('comes and goes with what is held, and leaves ALL selected once it has gone', () => {
+        const store = makeStore([sword]);
+        const tree = render(withProviders(store));
+        expect(tree.queryByTestId('tab-material')).toBeNull();
+
+        hold(store, [sword, ash]);
+        fireEvent.press(tree.getByTestId('tab-material'));
+        expect(tree.queryByTestId('item-long-blade')).toBeNull();
+
+        hold(store, [sword]);
+        expect(tree.queryByTestId('tab-material')).toBeNull();
+        expect(tree.getByTestId('tab-all').props.accessibilityState).toEqual({ selected: true });
+        expect(tree.getByTestId('item-long-blade')).toBeTruthy();
+
+        hold(store, [sword, ash]);
+        expect(tree.getByTestId('tab-all').props.accessibilityState).toEqual({ selected: true });
+        expect(tree.getByTestId('tab-material').props.accessibilityState).toEqual({ selected: false });
     });
 });
 

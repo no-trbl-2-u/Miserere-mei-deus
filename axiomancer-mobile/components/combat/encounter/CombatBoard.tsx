@@ -1038,10 +1038,12 @@ export interface CombatBoardProps {
     /** True until the run's first staged card: the empty play region then
      *  rests on the drag hint (phase CA1a). */
     showPlayHint?: boolean;
+    /** A line said in the play hint's place, instead of it. */
+    restartNotice?: string;
 }
 
 export const CombatBoard = React.memo(function CombatBoard({
-    vm, drag, stagedUids, showPlayHint = false, onApply, onStage, onUnstage, onDiscard, onSignature, onEndPhase, resolving = false, onInspect, onChip, onGloss, onSignatureInfo, onPlayerInspect, onMomentumInfo, fx,
+    vm, drag, stagedUids, showPlayHint = false, restartNotice, onApply, onStage, onUnstage, onDiscard, onSignature, onEndPhase, resolving = false, onInspect, onChip, onGloss, onSignatureInfo, onPlayerInspect, onMomentumInfo, fx,
     onHudLayout, region, nodeId, onPayToll, secondDie,
 }: CombatBoardProps) {
     const AXM = usePalette();
@@ -1691,7 +1693,12 @@ export const CombatBoard = React.memo(function CombatBoard({
                                 ✕ {dropReject.reason}
                             </Animated.Text>
                         ) : null}
-                        {showPlayHint && stagedCards.length === 0 && !cardDragLive && !dropReject.reason ? (
+                        {restartNotice && !cardDragLive && !dropReject.reason ? (
+                            <Text style={styles.stageHint} numberOfLines={2} testID="combat-restart-notice">
+                                {restartNotice}
+                            </Text>
+                        ) : null}
+                        {showPlayHint && !restartNotice && stagedCards.length === 0 && !cardDragLive && !dropReject.reason ? (
                             <Text style={styles.stageHint} numberOfLines={1} testID="combat-stage-hint">
                                 {PLAY_HINT_COPY}
                             </Text>

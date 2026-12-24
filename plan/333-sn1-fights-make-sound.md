@@ -61,7 +61,6 @@
 
 ## Acceptance
 
-- **A2** Seven files are in `assets/audio/`, each with a provenance line naming a CC0 source and marked an Act 1 placeholder, and the licence text is in the tree.
 - **A3** In a played fight each of the seven effects is asked for at its moment in the table, and a multi-hit step asks for `hit` once.
 - **A4** A solved and a failed hazard ask for `win` and `fall`.
 
@@ -76,11 +75,8 @@ None. T answered every call on 2026-12-24.
 
 ## Chunks
 
-Measure: 3 open · 1 closed · next A5
+Measure: 2 open · 2 closed · next A5
 
-- [ ] **333.2** Seven public-domain placeholder sounds, each with its record · S · closes A2 · needs — · alias: SN1b
-  - Owns: `axiomancer-mobile/assets/audio/` (seven files, `provenance.json`), `docs/licences/`, `sound.engine.ts` (the asset column).
-  - If 331.2 has landed, regenerate its credits data in this PR so the seven files are credited.
-- [ ] **333.3** Fights and hazards play them · M · closes A3, A4 · needs 333.2, 334.1 · alias: SN1c
+- [ ] **333.3** Fights and hazards play them · M · closes A3, A4 · needs — · alias: SN1c
   - Owns: new mobile `state/combat/useCombatSounds.ts` and its test, `components/combat/encounter/CombatEncounterPanel.tsx`, `components/combat/encounter/CombatBoard.tsx`, `components/hazard/HazardBoard.tsx`, one e2e test.
   - Needs 334.1 only because both edit `CombatEncounterPanel.tsx`.
