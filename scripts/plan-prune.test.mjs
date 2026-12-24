@@ -138,7 +138,7 @@ function snapshot(root) {
 test('the defaults are the ones spec 209 names', () => {
   assert.deepEqual(AGES, { audit: 3, banner: 45, candidates: 90 })
   assert.equal(NOTES_CAP, 150)
-  assert.equal(BUDGETS['plan/AUDIT.md'], 2000)
+  assert.equal(BUDGETS['plan/AUDIT.md'], 2400)
   assert.equal(BUDGETS['plan/CANDIDATES.md'], 1900)
   assert.equal(BUDGETS['plan/CRITIQUE.md'], 700)
   assert.ok(MIN_AGE > 0)

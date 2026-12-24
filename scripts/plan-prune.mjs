@@ -52,10 +52,13 @@ export const ARCHIVE_FILE = 'plan/ARCHIVE-queues.md'
  * 2026-12-23 (owner): its open rows had grown to about 1000 lines. Proposed
  * 2000 on 2026-12-24, for the owner to accept by merging: one night of
  * parallel builds filed enough review rows to pass 1800 twice, and no
- * ticked row was old enough to move.
+ * ticked row was old enough to move. Proposed 2400 the same day, again for
+ * the owner to accept by merging: two rules changes merged that morning and
+ * the measurement run after each filed 38 open drift rows (about 350 lines),
+ * which are the owner's to settle and never move while open.
  */
 export const BUDGETS = {
-  'plan/AUDIT.md': 2000,
+  'plan/AUDIT.md': 2400,
   'plan/CANDIDATES.md': 1900,
   'plan/CRITIQUE.md': 700,
 }
