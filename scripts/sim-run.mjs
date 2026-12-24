@@ -18,7 +18,9 @@
 // to file; only the first three fail the exit code. `--ledger <file>` appends one
 // JSON line per run (see `ledgerLines`): the player on first reaching each node,
 // the shillings gained and spent by kind, and the game's prices, for `sim:report`'s
-// arrival and money tables. A measurement, not a gate: nothing here judges a number.
+// arrival, money, experience and Saint tables. Each run also carries `xp`, where
+// its experience came from and how its Saint fights went, read off its store by
+// `scripts/sim-xp/`. A measurement, not a gate: nothing here judges a number.
 //
 // `--post` (phase SM1g) also sends each finished run to the Worker, stamped
 // `sim`: the driver plays it through the app's own posters, which collect the
@@ -34,7 +36,7 @@
 //   npm run sim:run -- --policy blood-price --runs 5 --post
 
 import { spawnSync } from 'node:child_process'
-import { appendFileSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
+import { appendFileSync, existsSync, mkdtempSync, readFileSync, rmSync } from 'node:fs'
 import { createRequire } from 'node:module'
 import { tmpdir } from 'node:os'
 import path from 'node:path'
@@ -42,6 +44,9 @@ import { fileURLToPath, pathToFileURL } from 'node:url'
 
 const ROOT = path.resolve(path.dirname(fileURLToPath(import.meta.url)), '..')
 const MOBILE = path.join(ROOT, 'axiomancer-mobile')
+
+/** The sim's jest config with the experience recorder added (`scripts/sim-xp/`). */
+export const JEST_CONFIG = path.join(ROOT, 'scripts', 'sim-xp', 'jest.config.cjs')
 
 export const USAGE = 'usage: npm run sim:run -- --policy <id|a,b|lanes> [--runs <n>] [--seed <s>] [--json] [--post] [--breaks <file>] [--ledger <file>]\n       tuning (never with --post): [--shillings <n>] [--boss-level <n>] [--start-relic <id>]... [--no-relic-stats] [--fight <policy>] [--no-anvil] [--no-guard]\n       npm run sim:run -- --compare [--runs <n>] [--seed <s>]   (spare-all against finish-all)'
 
@@ -176,7 +181,7 @@ export function ledgerLines(body, build) {
   return (body.runs ?? []).map((run) => {
     const head = { persona: run.policy, seed: run.seed, build: build ?? null }
     if (run.stuck) return { ...head, stuck: true, node: run.node }
-    return { ...head, outcome: run.outcome, arrivals: run.arrivals ?? {}, money: run.money ?? null, prices: body.prices ?? null }
+    return { ...head, outcome: run.outcome, arrivals: run.arrivals ?? {}, money: run.money ?? null, prices: body.prices ?? null, ...(run.xp ? { xp: run.xp } : {}) }
   })
 }
 
@@ -255,20 +260,45 @@ export function formatComparison(spare, finish, { seed, runs }) {
   return lines.join('\n')
 }
 
+/**
+ * Each run with the experience record of its store (`xp`), matched by order.
+ * Records that do not line up with the runs (a count or a run id that differs)
+ * are dropped whole, with a warning: a run never carries another's numbers.
+ */
+export function withXpRecords(body, records, warn = (m) => process.stderr.write(m)) {
+  const runs = body.runs ?? []
+  if (records === null) return body
+  const lined = records.length === runs.length && runs.every((r, i) => r.stuck || r.runId === records[i].runId)
+  if (!lined) {
+    warn(`sim-run: ${records.length} experience records do not match ${runs.length} runs; none kept\n`)
+    return body
+  }
+  return {
+    ...body,
+    runs: runs.map((r, i) => {
+      if (r.stuck) return r
+      const { runId: _runId, ...xp } = records[i]
+      return { ...r, xp }
+    }),
+  }
+}
+
 /** Run the driver under jest; returns `{ runs }` or throws with jest's output. */
 export function playRuns(opts, { spawn = spawnSync } = {}) {
   const dir = mkdtempSync(path.join(tmpdir(), 'sim-run-'))
   const out = path.join(dir, 'runs.json')
+  const xpOut = path.join(dir, 'xp.json')
   try {
     const jest = createRequire(path.join(MOBILE, 'package.json')).resolve('jest/bin/jest')
-    const res = spawn(process.execPath, [jest, '-c', 'sim/jest.config.js', '--silent', '--runInBand'], {
+    const res = spawn(process.execPath, [jest, '-c', JEST_CONFIG, '--silent', '--runInBand'], {
       cwd: MOBILE,
-      env: { ...process.env, SIM_RUN_ARGS: JSON.stringify({ policy: opts.policy, runs: opts.runs, seed: opts.seed, ...(tuningOf(opts) ? { tuning: tuningOf(opts) } : {}), ...(opts.post ? { post: opts.post } : {}), ...(opts.build !== undefined ? { build: opts.build } : {}) }), SIM_RUN_OUT: out },
+      env: { ...process.env, SIM_RUN_ARGS: JSON.stringify({ policy: opts.policy, runs: opts.runs, seed: opts.seed, ...(tuningOf(opts) ? { tuning: tuningOf(opts) } : {}), ...(opts.post ? { post: opts.post } : {}), ...(opts.build !== undefined ? { build: opts.build } : {}) }), SIM_RUN_OUT: out, SIM_XP_OUT: xpOut },
       encoding: 'utf-8',
       maxBuffer: 64 * 1024 * 1024,
     })
     if (res.status !== 0) throw new Error(`the run driver failed (exit ${res.status}):\n${res.stdout ?? ''}${res.stderr ?? ''}`)
-    return JSON.parse(readFileSync(out, 'utf-8'))
+    const body = JSON.parse(readFileSync(out, 'utf-8'))
+    return withXpRecords(body, existsSync(xpOut) ? JSON.parse(readFileSync(xpOut, 'utf-8')) : null)
   } finally {
     rmSync(dir, { recursive: true, force: true })
   }

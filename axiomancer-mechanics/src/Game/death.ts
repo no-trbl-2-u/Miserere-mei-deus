@@ -21,6 +21,7 @@ import { getMapDefinition } from '../World/map.registry';
 import { revealAdjacent, syncMoveLists, unspendNode } from '../World/world.reducer';
 import { getRng } from '../Utils/rng';
 import { generateRunId } from './run-loop';
+import { appendRunLog } from './run-log';
 import type { Character } from '../Character/types';
 import { createCharacter } from '../Character';
 import { DEV_PRESET_LANE_IDS } from '../Character/presets';
@@ -49,8 +50,8 @@ export function createShellPlayer(): Character {
  * The state a run end leaves: the pre-run shell (what `createNewGameState()`
  * builds with no character) with the old `codex` and `rngState` carried and `runOver` set, so
  * a caller can tell "a run ended, pick a character" from "a save made before
- * characters". A fresh `runId` and world; the player, quests, flags, labyrinth
- * and encounter are dropped (spelled out so a store merging this over the old
+ * characters". A fresh `runId` and world; the player, quests, flags, labyrinth,
+ * run log and encounter are dropped (spelled out so a store merging this over the old
  * state drops them). `version` is carried from `state`; the reducer stamps its
  * own. The next run starts through `createNewGameState({ characterId, codex })`,
  * which carries no marker.
@@ -72,12 +73,13 @@ export function runOverState(
         currentEncounter: undefined,
         labyrinth: undefined,
         dying: undefined,
+        runLog: [],
     };
 }
 
 /**
  * The state `RESET_RUN` with `keepCharacter: true` gives (the dev control only): a fresh `runId` and
- * world, full VITAE, empty quests and flags; the character, codex and rng
+ * world, full VITAE, empty quests, flags and run log; the character, codex and rng
  * kept. `runOver` is cleared (spelled out, as `dying` is, so a store merging
  * this over a run-over state doesn't leave it stranded `true`). `version` is
  * carried from `state`; the reducer stamps its own.
@@ -102,6 +104,7 @@ export function freshRunKeepingCharacter(
         // Spelled out so a store merging this over the old state drops them.
         dying: undefined,
         runOver: undefined,
+        runLog: [],
     };
 }
 
@@ -115,9 +118,10 @@ function returnNode(map: MapState): NodeId {
 
 /**
  * Resolves a death. `cause` names where it happened; the rule is the same
- * for both, so it only travels with the call for callers that report it.
+ * for both. A revive logs the fall, with its cause and the node died on; a
+ * run end logs nothing, since the run and its log are gone.
  */
-export function resolveDeath(state: GameState, _cause: DeathCause): DeathResult {
+export function resolveDeath(state: GameState, cause: DeathCause): DeathResult {
     if (state.dying) {
         return { state: runOverState(state), outcome: 'run-over' };
     }
@@ -142,13 +146,13 @@ export function resolveDeath(state: GameState, _cause: DeathCause): DeathResult 
     revived = syncMoveLists(revived);
 
     return {
-        state: {
+        state: appendRunLog({
             ...state,
             player: { ...state.player, health: 1, effects: [] },
             world: { ...state.world, currentMap: revived },
             currentEncounter: undefined,
             dying: true,
-        },
+        }, { kind: 'fall', cause, node: deathNode }),
         outcome: 'revived',
     };
 }

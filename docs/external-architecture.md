@@ -58,6 +58,13 @@ flowchart LR
 - **Availability:** card-design tooling only. No build, test, or gameplay path depends on it; a ballot opened from disk still Generates and Copies its verdict.
 - **Secrets:** none in-repo. The page asks for the API URL and `PUZZLE_API_TOKEN` on the first Save or Submit and keeps them in the browser's `localStorage` on that device; the token is never in a committed file, a URL or a query string. The repo is public, so the ballots are too (Cloudflare Access in front of the site is a follow-up if T wants it private).
 
+### Cloudflare Worker and D1 — player feedback
+
+- **Owner / location:** the `miserere-api` Worker in `backend/` and its D1 database `miserere`, table `feedback` (migration `0009_feedback.sql`), deployed with the rest of the Worker.
+- **Data flow:** `POST /v1/feedback` takes a bug report or a proposal of 1 to 1,000 characters, with the tester token or the owner token; `GET /v1/feedback` answers the owner token only. The nightly retention cron deletes `sim` and `harness` rows after 14 days and keeps `human` rows.
+- **Trust:** the text is untrusted input, stored as given and never logged. Nothing reads it as instructions, and no agent reads it today.
+- **Secrets:** the Worker's two token secrets, `PUZZLE_API_TOKEN` and `PUZZLE_TESTER_TOKEN`; neither is in the repo.
+
 ### MCP servers and tool boundaries
 
 - **`kb-query`:** remote HTTP server owned and deployed by the **external** KB repo. It is the sole route from this repo to the corpus — there is no local file fallback. Its unavailability removes prior-art grounding for that run; it never removes an Axiomancer capability, because the corpus is not rules authority.

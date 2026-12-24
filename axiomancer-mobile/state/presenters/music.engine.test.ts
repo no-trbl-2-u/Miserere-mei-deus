@@ -14,26 +14,29 @@ describe('decideMusic', () => {
         });
     });
 
-    it('is the combat context, paused, while a fight is staged', () => {
-        const d = decideMusic({ ...base, inCombat: true });
-        expect(d.context).toBe('combat');
-        expect(d.state).toBe('paused');
+    it('plays the combat track while a fight is staged', () => {
+        expect(decideMusic({ ...base, inCombat: true })).toEqual({
+            context: 'combat',
+            track: 'combat',
+            state: 'playing',
+            targetVolume: 0.7,
+        });
     });
 
     it('stays combat through the summary: the engine cleared the fight but the screen flag is up', () => {
         const d = decideMusic({ ...base, inCombat: false, onCombatScreen: true });
-        expect(d.context).toBe('combat');
-        expect(d.state).toBe('paused');
+        expect(d).toMatchObject({ context: 'combat', track: 'combat', state: 'playing' });
     });
 
-    it('returns to exploration once the screen flag drops', () => {
-        expect(decideMusic({ ...base, onCombatScreen: false }).context).toBe('exploration');
+    it('returns to the theme once the fight and its screen are gone', () => {
+        expect(decideMusic({ ...base, inCombat: true }).track).toBe('combat');
+        expect(decideMusic(base)).toMatchObject({ context: 'exploration', track: 'theme', state: 'playing' });
     });
 
-    it('is the hazard context, paused, while a hazard is live', () => {
+    it('plays the combat track while a hazard is live, and the theme once it is gone', () => {
         const d = decideMusic({ ...base, hasHazard: true });
-        expect(d.context).toBe('hazard');
-        expect(d.state).toBe('paused');
+        expect(d).toMatchObject({ context: 'hazard', track: 'combat', state: 'playing' });
+        expect(decideMusic(base).track).toBe('theme');
     });
 
     it('ranks combat over hazard when both hold', () => {
@@ -78,8 +81,8 @@ describe('decideMusic', () => {
 });
 
 describe('track table', () => {
-    it('has the theme for exploration and nothing for combat or hazard (no combat audio yet)', () => {
-        expect(MUSIC_TRACKS).toEqual({ exploration: 'theme', combat: null, hazard: null });
+    it('has the theme for exploration and the combat track for fights and hazards', () => {
+        expect(MUSIC_TRACKS).toEqual({ exploration: 'theme', combat: 'combat', hazard: 'combat' });
     });
 });
 

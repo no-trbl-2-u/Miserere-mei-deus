@@ -65,12 +65,8 @@
 
 ## Acceptance
 
-- **A1** Settings shows no Story Mode row and no feedback row; the settings tests pin both absences while `FEEDBACK_ENABLED` is false.
 - **A2** Settings has a CREDITS row that opens a sheet with the four groups; the game-icons attribution text matches its licence file.
 - **A3** A test fails when an asset's provenance names a licence that asks for credit and the sheet's data has no line for it.
-- **A4** `POST /v1/feedback` stores a valid body with the tester token and with the owner token; an empty, over-long or wrongly shaped body gets 400; no token gets 401.
-- **A5** `GET /v1/feedback` answers the owner token and refuses the tester token with 401.
-- **A6** The retention run deletes `sim` and `harness` feedback older than 14 days and keeps `human` rows.
 - **A7** With the flag on, a submitted draft is posted once, the form says thanks and clears; a failed post keeps the draft and says it was not sent.
 
 ## Open questions
@@ -84,16 +80,11 @@ None. T answered every call on 2026-12-24.
 
 ## Chunks
 
-Measure: 7 open · 0 closed · next A8
+Measure: 3 open · 4 closed · next A8
 
-- [ ] **331.1** The Story Mode row and the dead feedback box leave Settings · S · closes A1 · needs — · alias: SE1a
-  - Owns: mobile `components/settings/SettingsBody.tsx`, `state/presenters/settings.engine.ts`, `state/settings.ts` (a comment), `state/e2e/settings.screen.test.tsx`, the two settings engine tests.
-- [ ] **331.2** A credits sheet, built from the provenance files · M · closes A2, A3 · needs 331.1 · alias: SE1b
+- [ ] **331.2** A credits sheet, built from the provenance files · M · closes A2, A3 · needs — · alias: SE1b
   - Owns: new mobile `components/settings/CreditsSheet.tsx`, a new generator under `axiomancer-mobile/scripts/` with its test and its generated data module, `SettingsBody.tsx` (one row), `settings.engine.ts` (the words), `state/e2e/settings.screen.test.tsx`.
   - The generator joins `assets:check`, so `verify` catches a stale data module.
-- [ ] **331.3** The Worker stores feedback · M · closes A4, A5, A6 · needs — · alias: SE1c
-  - Owns: `backend/migrations/0009_feedback.sql`, new `backend/src/feedback.ts`, `backend/src/contract.ts`, `backend/src/index.ts` (one `ROUTES` entry), `backend/src/retention.ts`, new `backend/test/feedback.test.ts`, `backend/test/retention.test.ts`. Backend only; gate `npm test -w backend`.
-  - Update `docs/external-architecture.md` and the route list in `AGENTS.md`'s package table.
-- [ ] **331.4** The app sends feedback and the box returns · M · closes A7 · needs 331.2, 331.3, 163.2 · alias: SE1d
+- [ ] **331.4** The app sends feedback and the box returns · M · closes A7 · needs 331.2, 163.2 · alias: SE1d
   - Owns: new mobile `lib/feedback.ts` and its test, `SettingsBody.tsx` (the submit handler), `settings.engine.ts` (the flag and the words), `state/e2e/settings.screen.test.tsx`.
   - Waits on 163.2: until T rotates the tokens the build carries the old one.

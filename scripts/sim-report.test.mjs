@@ -12,7 +12,7 @@ import os from 'node:os'
 import path from 'node:path'
 import { test } from 'node:test'
 
-import { arrivalRows, bossNodeOf, buildFacts, historyLine, main, moneyRows, parseArgs, priceRows, readBreakLines, readLedgerLines, regionPacing, renderReport, spread, universeOf, villageNodesOf } from './sim-report.mjs'
+import { arrivalRows, bossNodeOf, buildFacts, historyLine, main, moneyRows, parseArgs, priceRows, readBreakLines, saintRows, xpTable, readLedgerLines, regionPacing, renderReport, spread, universeOf, villageNodesOf } from './sim-report.mjs'
 
 const sink = () => {
   const s = { text: '', write: (chunk) => { s.text += chunk } }
@@ -92,7 +92,7 @@ const run = async (argv, extra = {}) => {
   return { code, stdout: stdout.text, stderr: stderr.text }
 }
 
-const SECTIONS = ['## Run health', '## Pacing', '## How hard is Chapter 1', '## Arrival at the boss', '## A run\'s money', '## Coverage', '## Since the last report']
+const SECTIONS = ['## Run health', '## Pacing', '## How hard is Chapter 1', '## Arrival at the boss', '## Experience by source', '## The Saint Beneath', '## A run\'s money', '## Coverage', '## Since the last report']
 
 test('parseArgs needs a build and refuses unknown flags', () => {
   assert.equal(parseArgs(['--build', 'abc']).build, 'abc')
@@ -103,7 +103,7 @@ test('parseArgs needs a build and refuses unknown flags', () => {
   assert.throws(() => parseArgs(['--build']), /needs a value/)
 })
 
-test('the first night writes the stamp, the seven sections in order and one history line', async () => {
+test('the first night writes the stamp, the nine sections in order and one history line', async () => {
   const t = setup()
   try {
     const calls = []
@@ -122,10 +122,10 @@ test('the first night writes the stamp, the seven sections in order and one hist
     const at = SECTIONS.map((s) => md.indexOf(s))
     assert.ok(at.every((i) => i >= 0), 'every section is present')
     assert.deepEqual([...at].sort((a, b) => a - b), at, 'sections in the Design order')
-    assert.equal(md.split('\n').filter((l) => l.startsWith('## ')).length, 7, 'seven sections, no cards')
+    assert.equal(md.split('\n').filter((l) => l.startsWith('## ')).length, 9, 'nine sections, no cards')
     assert.doesNotMatch(md, /card/i)
-    // No ledger file: the arrival and money sections say so rather than print an empty table.
-    assert.equal(md.split('No run ledger this night').length - 1, 2)
+    // No ledger file: the ledger's four sections say so rather than print an empty table.
+    assert.equal(md.split('No run ledger this night').length - 1, 4)
     assert.match(md, /First report/)
     const lines = fs.readFileSync(path.join(t.out, 'history.jsonl'), 'utf-8').trim().split('\n')
     assert.equal(lines.length, 1)
@@ -538,5 +538,54 @@ test('puzzle hazards the Breakwater plays count as reached, out of seven', async
     assert.match(cov, /- hazards: `cand-cost-hard-06`, `cand-cost-medium-01`/)
     const h = JSON.parse(fs.readFileSync(path.join(t.out, 'history.jsonl'), 'utf-8').trim())
     assert.deepEqual(h.reached.hazard, ids.slice(0, 5))
+  } finally { t.cleanup() }
+})
+
+const xpRun = (persona, seed, level, before, after, saint) => ({
+  persona, seed, build: BUILD, outcome: 'chapter-clear', arrivals: saint.fights > 0 ? { n4: at(level, 50, 0) } : {},
+  xp: { before, all: { ...before, ...after }, grants: Object.fromEntries(Object.keys({ ...before, ...after }).map((k) => [k, 1])), saint },
+})
+const XP_LEDGER = [
+  xpRun('cautious', 1, 9, { 'fight:normal': 300, questline: 100 }, { 'fight:boss': 400 }, { fights: 1, wins: 1, firstWon: true }),
+  xpRun('cautious', 2, 11, { 'fight:normal': 500, questline: 100 }, { 'fight:boss': 0 }, { fights: 3, wins: 1, firstWon: false }),
+  { persona: 'cautious', seed: 3, build: BUILD, stuck: true, node: 'n3' },
+  xpRun('rusher', 1001, 9, { questline: 200 }, {}, { fights: 2, wins: 0, firstWon: false }),
+  xpRun('rusher', 1002, 0, { 'event:hazard': 100 }, {}, { fights: 0, wins: 0, firstWon: null }),
+]
+
+test('experience by source: the mean per finished run and its share, before the boss and in all', () => {
+  const before = xpTable(XP_LEDGER, 'before')
+  assert.deepEqual(before.keys, ['fight:normal', 'questline', 'event:hazard'])
+  const [cautious, rusher, all] = before.columns
+  assert.deepEqual([cautious.persona, rusher.persona, all.persona, all.runs], ['cautious', 'rusher', null, 4])
+  assert.deepEqual(cautious.sources['fight:normal'], { mean: 400, share: 0.8 })
+  assert.equal(rusher.total, 150)
+  assert.equal(all.total, 325)
+  assert.deepEqual(xpTable(XP_LEDGER, 'all').keys, ['fight:normal', 'fight:boss', 'questline', 'event:hazard'])
+})
+
+test('the Saint table counts the runs that reached him, the runs that won and the level they arrived at', () => {
+  const [cautious, rusher, all] = saintRows(XP_LEDGER, 'n4')
+  assert.deepEqual([cautious.runs, cautious.reached, cautious.wins, cautious.firstWins, cautious.fights, cautious.levels], [3, 2, 2, 1, 4, '9=1 11=1'])
+  assert.deepEqual([rusher.runs, rusher.reached, rusher.wins], [2, 1, 0])
+  assert.deepEqual([all.persona, all.runs, all.reached, all.wins, all.level], [null, 5, 3, 2, { mean: 9.7, low: 9, high: 11 }])
+})
+
+test('--ledger-only writes the arrival, experience and Saint tables with no Worker, and no history line', async () => {
+  const t = setup()
+  try {
+    const file = path.join(t.dir, 'ledger.jsonl')
+    fs.writeFileSync(file, XP_LEDGER.map((l) => JSON.stringify(l)).join('\n') + '\n')
+    const r = await run(['--ledger-only', 'xp.md', '--ledger', file, '--out', t.out], { env: {}, content: () => BOSS_CONTENT, fetchImpl: () => assert.fail('no read is made') })
+    assert.equal(r.code, 0, r.stderr)
+    const md = fs.readFileSync(path.join(t.out, 'xp.md'), 'utf-8')
+    assert.match(md, /^> measured at 01234567, 2026-11-10, 5 runs\. A measurement, not a gate\.$/m)
+    assert.match(md, /\| rusher \| 2 \| 1001-1002 \|/)
+    assert.match(md, /\| source \| cautious \| rusher \| all runs \|/)
+    assert.match(md, /\| fights: normal \| 400 \(80%\) \| 0 \(0%\) \| 200 \(62%\) \|/)
+    assert.match(md, /\| all runs \| 5 \| 3 \| 2 \| 67% \| 33% \| 6 \| 9\.7 \(9-11\) \| 9=2 11=1 \|/)
+    assert.equal(fs.existsSync(path.join(t.out, 'history.jsonl')), false)
+    assert.equal(fs.existsSync(path.join(t.out, 'latest.md')), false)
+    assert.throws(() => parseArgs(['--ledger-only', 'x.md']), /needs --ledger/)
   } finally { t.cleanup() }
 })

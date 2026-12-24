@@ -49,7 +49,11 @@ import { jumpToNode } from '@/state/dev/world-travel';
 // Side-effect: registers exploration map event pools so resolveMapEvent
 // produces real events in the travel-to-event path tests below.
 import {
+    markMapDescribed,
+    mapDescribedFlag,
     selectExplorationViewModel,
+    selectMapDescription,
+    selectMapDescriptionDue,
     type ExplorationViewModel,
 } from '@/state/presenters/exploration.engine';
 
@@ -1010,5 +1014,41 @@ describe('walking the roads: the map offers the open roads out of the node under
         expect(actions.moveTo('bw-w2').moved).toBe(true);
         expect(store.getState().world.currentMap.currentNode).toBe('bw-w2');
         expect([...store.getState().world.currentMap.availableNodes].sort()).toEqual(['bw-m1', 'bw-w1', 'bw-w3', 'bw-w4']);
+    });
+});
+
+describe('map description', () => {
+    const fresh = () => createAppStore({ adapter: createMemoryAdapter(), overrides: { world: createStartingWorld('breakwater') } });
+
+    it('is the map definition text as written, due until marked', () => {
+        const store = fresh();
+        expect(selectMapDescription(store.getState()))
+            .toBe(getMapDefinition('coastal-continent', 'breakwater').description);
+        expect(selectMapDescriptionDue(store.getState())).toBe(true);
+    });
+
+    it('marking writes one per-map flag, once, and the line stays readable', () => {
+        const store = fresh();
+        markMapDescribed(store);
+        markMapDescribed(store);
+        const flags = (store.getState().flags ?? []).filter((f) => f === mapDescribedFlag('breakwater'));
+        expect(flags).toEqual(['ui:map-described:breakwater']);
+        expect(selectMapDescriptionDue(store.getState())).toBe(false);
+        expect(selectMapDescription(store.getState())).not.toBeNull();
+    });
+
+    it('a reload of the same run keeps it marked', () => {
+        const adapter = createMemoryAdapter();
+        const store = createAppStore({ adapter, overrides: { world: createStartingWorld('breakwater') } });
+        markMapDescribed(store);
+        const reloaded = createAppStore({ adapter });
+        expect(selectMapDescriptionDue(reloaded.getState())).toBe(false);
+    });
+
+    it('another map is still due', () => {
+        const store = fresh();
+        markMapDescribed(store);
+        store.setState({ world: createStartingWorld('charcoal-wood') });
+        expect(selectMapDescriptionDue(store.getState())).toBe(true);
     });
 });

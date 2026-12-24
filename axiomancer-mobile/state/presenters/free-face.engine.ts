@@ -138,17 +138,21 @@ function hexFace(freeLine: string, paidLine: string): FreeFace | null {
     }
     if (free.length !== paid.length || free.some((t, i) => t.shape !== paid[i].shape)) return null;
     const changed = free.flatMap((t, i) => (t.amount !== undefined && t.amount !== paid[i].amount ? [i] : []));
-    if (changed.length === 0 || changed.length > 2) return null;
-    const amounts = changed.map((i) => free[i].amount!);
+    if (changed.length === 0) return null;
+    const branches = /\bor\b|\bif not\b/.test(freeLine);
+    // The same amount in every place reads as one, "INFERNO 1, BLIZZARD 1, STORM 1" a 1; an "or" keeps both.
+    const each = changed.map((i) => free[i].amount!);
+    const amounts = !branches && new Set(each).size === 1 ? each.slice(0, 1) : each;
+    if (amounts.length > 2) return null;
     const pills = changed.flatMap((i) => {
         const at = paid[i].at;
         return at ? [{ start: at.start, end: at.end, text: at.text }] : [];
     });
-    if (changed.length === 2) {
-        const form: HexForm = /\bor\b|\bif not\b/.test(freeLine) ? 'either' : 'both';
+    if (amounts.length === 2) {
+        const form: HexForm = branches ? 'either' : 'both';
         return { mark: 'hex', freeLine, form, amounts, pills };
     }
-    const keyword = /×|½/.test(amounts[0]) ? glyphKeywordFor(free[changed[0] - 1]?.shape) : null;
+    const keyword = changed.length === 1 && /×|½/.test(amounts[0]) ? glyphKeywordFor(free[changed[0] - 1]?.shape) : null;
     return keyword
         ? { mark: 'multiplier', freeLine, keyword, amount: amounts[0], pills }
         : { mark: 'hex', freeLine, form: 'one', amounts, pills };
@@ -167,7 +171,5 @@ export function freeFace(card: Card): FreeFace {
     const parts = keywordItems(freeLine);
     if (parts?.length === 1) return { mark: 'glyph', freeLine, part: parts[0] };
     if (parts?.length === 2) return { mark: 'tile', freeLine, parts: [parts[0], parts[1]] };
-    // Three keywords wait for new words, however alike the two lines are.
-    if (parts) return { mark: 'waiting', freeLine };
     return hexFace(freeLine, paidLine) ?? { mark: 'waiting', freeLine };
 }

@@ -26,6 +26,7 @@ The `GameState` type is the root object that aggregates all game data:
 | `currentEncounter` | `Encounter \| null` | Full encounter context (transient, not saved) |
 | `quests` | `QuestLog` | Player's quest progress and objectives |
 | `codex` | `CodexState` | Unlocked journal entries and lore |
+| `runLog` | `RunLogEntry[]` (optional) | This run's won fights, falls and finished errands, oldest first; emptied at every run start and end |
 | `runId` | `string` | Unique identifier for this playthrough |
 | `rngState` | `number` | Deterministic RNG seed state |
 

@@ -331,6 +331,8 @@ export {
     reslotRelicPiece, reslotRelicSave,
     // The death rule: a first death revives, a death while dying ends the run.
     resolveDeath, clearDying, runOverState,
+    // The run log: this run's won fights, falls and finished errands.
+    runLogEntries, runLogFightsWon, runLogFalls,
     // The story so far: the told beats, and what the Story page shows.
     selectStorySoFar, advanceStoryBeats, STORY_BEATS,
 } from './Game';
@@ -339,7 +341,7 @@ export type {
     GameState, GameStore, PersistenceAdapter, StoreApi,
     DeathCause, DeathResult,
     GameEvent, GameEventEmitter, GameEventHandler,
-    CodexEntry,
+    CodexEntry, RunLogEntry,
     StorySoFar, StoryPageChapter, StoryPageBeat, StoryBeat, StoryTrigger,
 } from './Game';
 
