@@ -435,6 +435,9 @@ export {
     BREAKWATER_CURVE_HAZARD_NODES, BREAKWATER_HAZARD_NODES, BREAKWATER_HAZARD_PUZZLES, BREAKWATER_PINNED_HAZARD_RANKS,
     formatBreakwaterHazardPuzzles, pickBreakwaterHazardPuzzles,
 } from './World/Continents/Coastal-Village/breakwater-puzzles';
+// The words of the hazard at a node: its own set, else the pooled hazard's.
+export { hazardTextAtNode } from './World/hazard-node-text';
+export type { HazardText } from './World/Hazard/hazard.types';
 // Hazard puzzle card report, the solve's difficulty features and its decision pressure.
 export {
     hazardPuzzleCardReport, formatHazardPuzzleCardReport, formatHazardPuzzleFeatures,

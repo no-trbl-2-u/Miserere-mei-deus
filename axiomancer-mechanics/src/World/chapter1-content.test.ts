@@ -14,6 +14,7 @@ import { BREAKWATER_HAZARD_PUZZLES } from './Continents/Coastal-Village/breakwat
 import { BW_ELITE_DRAWS, BW_ENCOUNTER_FOES } from './MapEvents/content';
 import { BREAKWATER_CHAPTER_QUESTLINE, BREAKWATER_CHAPTER_RELICS, BREAKWATER_CHAPTER_PIECES, BREAKWATER_KEEP_KEY } from './breakwater-chapter.questline';
 import { chapter1Content } from './chapter1-content';
+import { hazardTextAtNode } from './hazard-node-text';
 import { BREAKWATER_CHAPTER_GATES, breakwaterChapter } from './Continents/Coastal-Village/breakwater-chapter';
 
 const unique = (ids: readonly string[]): boolean => new Set(ids).size === ids.length;
@@ -95,7 +96,19 @@ describe('chapter1Content', () => {
         // The run log's hazard-ended id is the puzzle candidate's id (claimHazardPuzzleAction logs layout.id).
         expect(c.hazards.map((h) => h.id).sort()).toEqual(Object.values(BREAKWATER_HAZARD_PUZZLES).sort());
         expect(unique(c.hazards.map((h) => h.id))).toBe(true);
-        for (const h of c.hazards) expect(getHazardPuzzleCandidate(h.id).title).toBe(h.title);
+        for (const h of c.hazards) {
+            expect(h.title).toBe(hazardTextAtNode(h.nodeIds[0]!, getHazardPuzzleCandidate(h.id).hazardId).title);
+        }
+        // The five renamed nodes, and the two that keep the pooled title.
+        expect(Object.fromEntries(c.hazards.map((h) => [h.nodeIds[0], h.title]))).toEqual({
+            'bw-h4': 'THE RISING WATER',
+            'bw-m2': 'THE SOFT GROUND',
+            'bw-p1': 'THE PULLED CAIRNS',
+            'bw-m4': 'THE BLACK RUTS',
+            'bw-t5': 'THE UNLIT LANES',
+            'bw-l2': 'THE OPEN SEAM',
+            'bw-d4': 'THE FAILING LEDGE',
+        });
         // No hazard node without an entry, and no entry off a hazard node.
         for (const node of hazardNodes) {
             expect(c.hazards.filter((h) => h.nodeIds.includes(node)).map((h) => h.id), node).toEqual([BREAKWATER_HAZARD_PUZZLES[node]]);

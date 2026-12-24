@@ -22,6 +22,7 @@ import {
 import type { CutscenePayload, LootCacheActionLines, MapEventPayload, MapEventPool, NodeScene, QuestGiver } from './types';
 import type { EnemySlug } from '../../Enemy/enemy.library';
 import type { EnemyDifficulty } from '../../Enemy/types';
+import type { HazardText } from '../Hazard/hazard.types';
 import { BLACKSMITH_WITNESS_VARIANTS } from '../Blacksmith/blacksmith.content';
 import { breakwaterChapter } from '../Continents/Coastal-Village/breakwater-chapter';
 import { BREAKWATER_CHAPTER_QUESTLINE_ID } from '../breakwater-chapter.questline';
@@ -458,6 +459,75 @@ export const BREAKWATER_HAZARD_LINES: Readonly<Record<string, string>> = Object.
     'bw-t5': 'The back lanes run steep and unlit, and no lamp hangs at any corner, for a lamp is owed for. The cobbles are greased with fish oil. The shutters stay closed whatever you call out.',
     'bw-l2': 'The chapel sits crooked on its old footings where the town rolled it round, and the floor has opened along the seam. Under the cracks the cliff drops straight to the sea. You cross it on your knees, as the town does.',
     'bw-d4': 'The path doubles back up the face of the head, and rain has taken its edge in bites. Where it is gone you go on hands and knees, with the sea working at the rock below.',
+});
+
+/**
+ * A Breakwater hazard node's own title and nine lines, keyed by node id. The
+ * wreck and the tower switchbacks have no entry: the hazards their puzzles
+ * were cut from already speak of that ground. Read it through
+ * `hazardTextAtNode`, never directly, so a node it misses gets the pooled text.
+ */
+export const BREAKWATER_HAZARD_TEXTS: Readonly<Record<string, HazardText>> = Object.freeze({
+    'bw-m2': {
+        title: 'THE SOFT GROUND',
+        scenario: 'The river has gone back to its bed, and what it left behind looks like ground. It will bear a crow. It will bear a dog. It waits for something heavier.',
+        intro: 'The silt lets go of each leg slowly, with a sound like breath, and every step out is paid for with a deeper one. The hard ground comes no nearer.',
+        boardHeadline: 'THE SILT HOLDS',
+        safeBoardNote: 'test each step and keep moving',
+        riskBoardNote: 'run the open silt, both meters',
+        safeRouteName: 'THE SLOW WADE',
+        riskRouteName: 'THE OPEN SILT',
+        safeRouteDesc: 'One combined meter. Feel for the firm places, lean, and drag each leg out after you. Slow and cold, and the silt takes its share.',
+        riskRouteDesc: 'Straight over, before the silt can close on your feet. Both meters, and no standing still.',
+    },
+    'bw-p1': {
+        title: 'THE PULLED CAIRNS',
+        scenario: 'Each cairn on this path marked a place where the slope would hold. The toll men pulled them down in the hungry years, and charged for the knowing.',
+        intro: 'The scree moves when you move. Stones go by you down the hill and you hear them for a long while after. Some at the bottom would not pay, and some could not.',
+        boardHeadline: 'THE SCREE RUNS',
+        safeBoardNote: 'feel out the old cairn stones',
+        riskBoardNote: 'run the loose slope, both meters',
+        safeRouteName: 'THE CAIRN STONES',
+        riskRouteName: 'THE LOOSE SLOPE',
+        safeRouteDesc: 'One combined meter. Hands and knees from one scattered cairn to the next, and trust no stone you have not leaned on.',
+        riskRouteDesc: 'Up the scree faster than it can carry you down. Both meters, and the slope does not wait.',
+    },
+    'bw-m4': {
+        title: 'THE BLACK RUTS',
+        scenario: 'The carts have gone up to the manor by this road since the wall was raised, heavy going up and empty coming down. The ruts they wore have never dried.',
+        intro: 'You go in to the thigh where the road looked level. The water is black and has a skin on it. Ahead the windows are lit, and no one has come to them.',
+        boardHeadline: 'THE RUTS DEEPEN',
+        safeBoardNote: 'keep to the strip between the ruts',
+        riskBoardNote: 'wade the ruts straight on, both meters',
+        safeRouteName: 'BETWEEN THE RUTS',
+        riskRouteName: 'THE BLACK WATER',
+        safeRouteDesc: 'One combined meter. One foot before the other along the strip the wheels left, in the dark. It is long, and it is slick.',
+        riskRouteDesc: 'Down into the black water, and shoulder through it to the gate. Both meters, and the bottom is not where you think.',
+    },
+    'bw-t5': {
+        title: 'THE UNLIT LANES',
+        scenario: 'The lanes run steep between shut houses. When someone falls here in the night the whole street hears it, and in the morning the stones are washed.',
+        intro: 'Your feet go from under you on the oil. You call out, and behind the nearest shutter the talk stops until you have done. Then it goes on.',
+        boardHeadline: 'NO SHUTTER OPENS',
+        safeBoardNote: 'feel along the walls from door to door',
+        riskBoardNote: 'run the steep lane blind, both meters',
+        safeRouteName: 'DOOR TO DOOR',
+        riskRouteName: 'THE STEEP LANE',
+        safeRouteDesc: 'One combined meter. Keep a hand to the wall and count the doors as you pass. None will open, but they are something to hold.',
+        riskRouteDesc: 'Take the lane at a run, before the oil can have your feet. Both meters, in the dark, with no one coming.',
+    },
+    'bw-l2': {
+        title: 'THE OPEN SEAM',
+        scenario: 'The town rolled its chapel round to look upon the keep, and no one looked to the footings. The floor has parted since. They kneel on either side of the seam and do not speak of it.',
+        intro: 'Cold air comes up through the cracks and it smells of the sea. Far down something white goes back and forth on the rock. The floor leans a little toward the opening.',
+        boardHeadline: 'THE FLOOR PARTS',
+        safeBoardNote: 'cross on your knees, a hand at a time',
+        riskBoardNote: 'jump the open seam, both meters',
+        safeRouteName: 'ON YOUR KNEES',
+        riskRouteName: 'OVER THE SEAM',
+        safeRouteDesc: 'One combined meter. Go down as the town goes down, spread your weight, and keep your eyes on the far wall. It is slow.',
+        riskRouteDesc: 'Stand up on the leaning floor and jump. Both meters, and the sea is a long way under.',
+    },
 });
 
 /** Each Breakwater rest's line, keyed by node id: where you sleep. */
