@@ -99,6 +99,13 @@
 
 ## Pending
 
+### [ ] [process] `index.tsx:281`: The description line is a full-width absolute Pressable with no height cap, over the top of the map. (PR #2249 review, 2026-12-24)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2249 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2249#issuecomment-8024619995). `axiomancer-mobile/app/(tabs)/exploration/index.tsx:281`: [control] The description line is a full-width absolute Pressable with no height cap, over the top of the map. Map nodes under it cannot be tapped until it is dismissed, and a long description may overlap the foot on a short screen. No test renders the layout.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] `character-select.test.ts:75`: The stated decision that "Every square is locked." stays after a tap in the all-locked state is not… (PR #2248 review, 2026-12-24)
 - category: tests
 - impact: 5

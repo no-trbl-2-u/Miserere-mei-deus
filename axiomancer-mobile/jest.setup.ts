@@ -13,10 +13,19 @@ jest.mock('expo-audio', () => ({
         playing: false,
         play: () => undefined,
         pause: () => undefined,
+        seekTo: () => Promise.resolve(),
         remove: () => undefined,
     }),
     setAudioModeAsync: () => Promise.resolve(),
 }));
+
+// The audio seam stays real, with `playEffect` watched so any suite can assert
+// which sound was asked for: `expect(playEffect).toHaveBeenCalledWith('card')`.
+// A suite that does so clears it first (`jest.mocked(playEffect).mockClear()`).
+jest.mock('@/lib/platform/audio', () => {
+    const actual = jest.requireActual('@/lib/platform/audio');
+    return { ...actual, playEffect: jest.fn(actual.playEffect) };
+});
 
 jest.mock('expo-splash-screen', () => ({
     preventAutoHideAsync: () => Promise.resolve(),

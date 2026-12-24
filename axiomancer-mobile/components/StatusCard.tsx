@@ -1,5 +1,5 @@
 import React from 'react';
-import { View, Text } from 'react-native';
+import { View, Text, Pressable } from 'react-native';
 import type { DimensionValue } from 'react-native';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
@@ -25,6 +25,8 @@ interface StatusCardProps {
    * are does not (T, 2026-11-02). Omitted off the map.
    */
   mapName?: string;
+  /** Given, the map's name is a button that calls this. */
+  onMapNamePress?: () => void;
 }
 
 export function StatusCard(props: StatusCardProps = {}) {
@@ -48,7 +50,7 @@ export function StatusCard(props: StatusCardProps = {}) {
   // W-01: T's pick is vellum and ink. `normal` or `brass` keeps
   // today's card below, byte for byte.
   if (lookOf('W-01') === 'vellum') {
-    return <VellumStatusCard name={name} level={level} hp={hp} hpMax={hpMax} mapName={props.mapName} />;
+    return <VellumStatusCard name={name} level={level} hp={hp} hpMax={hpMax} mapName={props.mapName} onMapNamePress={props.onMapNamePress} />;
   }
 
   return (
@@ -60,15 +62,17 @@ export function StatusCard(props: StatusCardProps = {}) {
         <View style={styles.nameCol}>
           <Text style={styles.name} numberOfLines={1}>{name}</Text>
           {props.mapName !== undefined && props.mapName.length > 0 && (
-            <Text
-              style={styles.mapName}
-              numberOfLines={1}
-              adjustsFontSizeToFit
-              minimumFontScale={0.6}
-              testID="status-card-map-name"
-            >
-              {props.mapName}
-            </Text>
+            <MapName name={props.mapName} onPress={props.onMapNamePress}>
+              <Text
+                style={styles.mapName}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.6}
+                testID="status-card-map-name"
+              >
+                {props.mapName}
+              </Text>
+            </MapName>
           )}
         </View>
       </View>
@@ -79,6 +83,16 @@ export function StatusCard(props: StatusCardProps = {}) {
         <StatBar value={hp} max={hpMax} color={AXM.blood} label="VITAE" height={8} alarmAt={0.25} />
       </View>
     </View>
+  );
+}
+
+/** The map's name, a button when there is something to show for it. */
+function MapName({ name, onPress, children }: { name?: string; onPress?: () => void; children: React.ReactNode }) {
+  if (!onPress) return <>{children}</>;
+  return (
+    <Pressable onPress={onPress} accessibilityRole="button" accessibilityLabel={name} hitSlop={8} testID="status-card-map-name-button">
+      {children}
+    </Pressable>
   );
 }
 
@@ -93,12 +107,13 @@ export function StatusCard(props: StatusCardProps = {}) {
  * `StatBar`, whose parchment-on-dark text would vanish on paper. The bar keeps
  * `StatBar`'s accessibility contract and its alarm at a quarter or less.
  */
-function VellumStatusCard({ name, level, hp, hpMax, mapName }: {
+function VellumStatusCard({ name, level, hp, hpMax, mapName, onMapNamePress }: {
   name: string;
   level: number;
   hp: number;
   hpMax: number;
   mapName?: string;
+  onMapNamePress?: () => void;
 }) {
   const styles = useVellumStyles();
   const pct = hpMax > 0 ? Math.max(0, Math.min(1, hp / hpMax)) : 0;
@@ -115,15 +130,17 @@ function VellumStatusCard({ name, level, hp, hpMax, mapName }: {
         <View style={styles.nameCol}>
           <Text style={styles.name} numberOfLines={1}>{name}</Text>
           {mapName !== undefined && mapName.length > 0 && (
-            <Text
-              style={styles.mapName}
-              numberOfLines={1}
-              adjustsFontSizeToFit
-              minimumFontScale={0.6}
-              testID="status-card-map-name"
-            >
-              {mapName}
-            </Text>
+            <MapName name={mapName} onPress={onMapNamePress}>
+              <Text
+                style={styles.mapName}
+                numberOfLines={1}
+                adjustsFontSizeToFit
+                minimumFontScale={0.6}
+                testID="status-card-map-name"
+              >
+                {mapName}
+              </Text>
+            </MapName>
           )}
         </View>
       </View>
