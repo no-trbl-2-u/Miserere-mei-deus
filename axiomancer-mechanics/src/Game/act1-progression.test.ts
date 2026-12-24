@@ -10,6 +10,8 @@ import { halfUpgradedDeck } from '../Combat/combat.measured-truth';
 import { getCardLane } from '../Cards/card.lanes';
 import { STARTING_CARD_IDS } from '../Combat/combat.rewards';
 import { wearGreyPair } from '../Items/equipment.library';
+import { buildCombatDeck } from '../Combat/combat.deck';
+import { playBreakwaterRun } from '../test-utils/breakwater-run';
 
 describe('the Act 1 XP ledger (LV1)', () => {
     const ledger = act1FightLedger();
@@ -78,42 +80,36 @@ describe('the Act 1 XP ledger (LV1)', () => {
         expect(walk.finalLevel).toBeLessThan(33);
     });
 
-    // The Breakwater door is still near free for a full clear wearing the grey
-    // pair a new run opens with, so it is held to "winnable" only until a retune
-    // (plan/CRITIQUE.md). The Charcoal Wood and Beacon Crags doors are real
-    // fights with their lords one or two levels over the player, read at the app's VITAE:
-    // their numbers are set there for the starting deck. The Act Boss is not fought
-    // with the starting cards at all: his numbers are set against the Blood
-    // Price decks, and the starting deck does not beat him.
-    const FREE_UNTIL_RETUNED: ReadonlySet<string> = new Set(['bw-k2']);
+    // The Charcoal Wood and Beacon Crags doors are real fights with their lords one or two
+    // levels over the player, read at the app's VITAE: their numbers are set there for the
+    // starting deck. Two lords are not set against the starting cards, which do not beat
+    // them: the Saint Beneath against the deck a run has drafted by his door, the Act Boss
+    // against the Blood Price decks.
+    const NOT_SET_FOR_STARTING_DECK: ReadonlySet<string> = new Set(['bw-k2', 'ld-16']);
 
-    it('still finds each excused door free (drop it from the set once the retune lands)', () => {
-        for (const door of walkAct1(ledger).doors.filter(d => FREE_UNTIL_RETUNED.has(d.nodeId))) {
+    it('each other lord\'s door is winnable, not free, at its expected stage (even spread, greedy witness)', () => {
+        for (const door of walkAct1(ledger).doors.filter(d => !NOT_SET_FOR_STARTING_DECK.has(d.nodeId))) {
             const player = wearGreyPair(createCharacter({
                 name: 'Stage', level: door.playerLevel,
                 baseStats: stageStats(door.playerLevel, 'even'), knownCards: [...STARTING_CARD_IDS],
             }));
             const slug = ledger.find(f => f.nodeId === door.nodeId)!.enemySlug;
-            const foe = scaleEnemyToLevel(ENEMY_REGISTRY[slug], door.doorLevel!);
-            expect(simulateHazardPatternCombat(player, foe, 100, 1).winRate, door.nodeId).toBeGreaterThanOrEqual(0.9);
+            const foe = scaleEnemyVitae(scaleEnemyToLevel(ENEMY_REGISTRY[slug], door.doorLevel!), LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER);
+            const { winRate } = simulateHazardPatternCombat(player, foe, 100, 1);
+            expect(winRate, door.nodeId).toBeGreaterThan(0.1);
+            expect(winRate, door.nodeId).toBeLessThan(0.9);
         }
     });
 
-    it('each lord\'s door is winnable, not free, at its expected stage (even spread, greedy witness)', () => {
-        for (const door of walkAct1(ledger).doors.filter(d => d.nodeId !== 'ld-16')) {
-            const player = wearGreyPair(createCharacter({
-                name: 'Stage', level: door.playerLevel,
-                baseStats: stageStats(door.playerLevel, 'even'), knownCards: [...STARTING_CARD_IDS],
-            }));
-            const slug = ledger.find(f => f.nodeId === door.nodeId)!.enemySlug;
-            const staged = scaleEnemyToLevel(ENEMY_REGISTRY[slug], door.doorLevel!);
-            const foe = FREE_UNTIL_RETUNED.has(door.nodeId)
-                ? staged
-                : scaleEnemyVitae(staged, LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER);
-            const { winRate } = simulateHazardPatternCombat(player, foe, 100, 1);
-            expect(winRate, door.nodeId).toBeGreaterThan(0.1);
-            if (!FREE_UNTIL_RETUNED.has(door.nodeId)) expect(winRate, door.nodeId).toBeLessThan(0.9);
-        }
+    it('the Saint Beneath is winnable and not free, at the app\'s VITAE, for the player and deck a played chapter brings him', () => {
+        const { boss } = playBreakwaterRun();
+        expect(boss.playerBefore.level).toBe(8);
+        const { winRate } = simulateHazardPatternCombatDetailed({
+            player: boss.playerBefore, enemy: boss.foe, runs: 100, startSeed: 1, policy: 'greedy',
+            deck: buildCombatDeck(boss.playerBefore),
+        }).stats;
+        expect(winRate).toBeGreaterThan(0.1);
+        expect(winRate).toBeLessThan(0.9);
     });
 
     it('the Act Boss is winnable and not free, at the app\'s VITAE, for the half-upgraded Blood Price deck he is set against', () => {

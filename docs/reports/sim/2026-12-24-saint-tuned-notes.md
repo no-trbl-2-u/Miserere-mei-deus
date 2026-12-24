@@ -65,9 +65,10 @@ The 9 / 3 row had the better total, but its rusher stayed under the floor on fre
 
 - **A hand can fill with Barnacles.** A run carried five or more Curses in 164 of the 296 fights and won 28 of those
   (before: 3 of 201 fights). A hand of five Barnacles has no card to spend a body die on, so it cannot be shed.
-- **The opening deck is close to hopeless.** The ten grey cards at level 9, against his app VITAE and with nothing worn,
-  went from 13% to 0% of 60 fights. Every version dangerous enough for the band did the same. No sim run meets him with
-  that deck: each arrives with about 13 reward cards.
+- **The opening deck no longer beats him.** The ten grey cards with the grey pair worn, at level 8 against his app
+  VITAE, went from 99% to 1% of 100 fights. That deck needs far more turns than a drafted one, so it falls first: 5 per
+  Curse with 2 BARNACLE and a 6 per card Tithe, gentler than the 8 / 2 row above, already takes it to 2%. No sim run
+  meets him with it: each arrives with about 13 reward cards. The link in the `/combat-playtest` sheet deals it.
 
 ## The measured report's row
 
