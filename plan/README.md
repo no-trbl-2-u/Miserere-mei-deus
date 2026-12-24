@@ -112,7 +112,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 332 | The Breakwater's hazards are named for their places | [332-hn1-hazards-fit-their-places.md](332-hn1-hazards-fit-their-places.md) | planned (T, 2026-12-24; game writing, T merges) | 1 left |
 | 333 | Fights make sound: seven placeholder effects and a slider that works | [333-sn1-fights-make-sound.md](333-sn1-fights-make-sound.md) | planned (T, 2026-12-24) | 3 left |
 | 334 | The fight explains itself: one hint at a time, and a restarted fight says so | [334-fh1-the-fight-explains-itself.md](334-fh1-the-fight-explains-itself.md) | planned (T, 2026-12-24; game writing, T merges) | 2 left |
-| 335 | The danger band: arrive at the Saint at level 8 to 10, and win about seven times in ten | [335-db1-the-danger-band.md](335-db1-the-danger-band.md) | planned (T, 2026-12-24; rules change, T merges) | 4 left |
+| 335 | The danger band: arrive at the Saint at level 8 to 10, and win about seven times in ten | [335-db1-the-danger-band.md](335-db1-the-danger-band.md) | planned (T, 2026-12-24; rules change, T merges) | 3 left |
 
 ## How the loop reads this folder
 
