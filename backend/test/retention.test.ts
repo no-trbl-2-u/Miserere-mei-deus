@@ -65,7 +65,7 @@ async function total(where: string): Promise<number> {
 const OLD_BOT = `source IN ('sim', 'harness')`;
 
 beforeEach(async () => {
-    for (const table of [...ALL_TABLES, 'ballot_verdicts']) await env.DB.prepare(`DELETE FROM ${table}`).run();
+    for (const table of [...ALL_TABLES, 'ballot_verdicts', 'feedback']) await env.DB.prepare(`DELETE FROM ${table}`).run();
 });
 
 /** Old and young rows of all three sources: whole runs, run-less rows and orphans. */
@@ -135,7 +135,7 @@ describe('runRetention', () => {
         await seedMixed();
         await runRetention(env.DB, NOW);
         const again = await runRetention(env.DB, NOW);
-        expect(again.deleted).toEqual({ runs: 0, run_events: 0, fights: 0, deck_events: 0, puzzle_attempts: 0 });
+        expect(again.deleted).toEqual({ runs: 0, run_events: 0, fights: 0, deck_events: 0, puzzle_attempts: 0, feedback: 0 });
         expect(again.batches).toBe(0);
     });
 
@@ -187,6 +187,47 @@ describe('runRetention', () => {
     });
 });
 
+describe('feedback retention', () => {
+    async function insertFeedbackRow(source: Source, createdAt: string): Promise<void> {
+        await env.DB.prepare(`INSERT INTO feedback (created_at, source, app_version, kind, body) VALUES (?, ?, 'b', 'bug', 'x')`)
+            .bind(createdAt, source)
+            .run();
+    }
+
+    async function seedFeedback(): Promise<void> {
+        for (const source of SOURCES) {
+            await insertFeedbackRow(source, OLD);
+            await insertFeedbackRow(source, YOUNG);
+        }
+    }
+
+    async function kept(): Promise<string[]> {
+        const rows = await env.DB.prepare('SELECT source, created_at FROM feedback').all<{ source: string; created_at: string }>();
+        return rows.results.map((r) => `${r.source} ${r.created_at}`).sort();
+    }
+
+    const SURVIVORS = [`harness ${YOUNG}`, `human ${OLD}`, `human ${YOUNG}`, `sim ${YOUNG}`];
+
+    it('deletes old sim and harness rows and keeps human and young rows', async () => {
+        await seedFeedback();
+        const result = await runRetention(env.DB, NOW);
+        expect(result.deleted.feedback).toBe(2);
+        expect(await kept()).toEqual(SURVIVORS);
+        expect((await runRetention(env.DB, NOW)).deleted.feedback).toBe(0);
+    });
+
+    it('goes in batches under the batch cap', async () => {
+        await seedFeedback();
+        for (let i = 0; i < 5; i += 1) await insertFeedbackRow('sim', OLD);
+        const first = await runRetention(env.DB, NOW, { maxRuns: 1, maxRows: 2, maxBatches: 2 });
+        expect(first.capped).toBe(true);
+        expect(first.deleted.feedback).toBe(4);
+        const second = await runRetention(env.DB, NOW, { maxRuns: 1, maxRows: 2, maxBatches: 10 });
+        expect(second.capped).toBe(false);
+        expect(await kept()).toEqual(SURVIVORS);
+    });
+});
+
 describe('scheduled', () => {
     it('runs the sweep at the cron time and logs one line of counts', async () => {
         await seedMixed();
@@ -208,9 +249,9 @@ describe('scheduled', () => {
     it('logs the counts in one line', () => {
         const line = retentionLogLine({
             cutoff: 'c', batches: 2, capped: false,
-            deleted: { runs: 1, run_events: 2, fights: 3, deck_events: 4, puzzle_attempts: 5 },
+            deleted: { runs: 1, run_events: 2, fights: 3, deck_events: 4, puzzle_attempts: 5, feedback: 6 },
         });
-        expect(line).toBe('retention: cutoff=c runs=1 run_events=2 fights=3 deck_events=4 puzzle_attempts=5 batches=2 capped=false');
+        expect(line).toBe('retention: cutoff=c runs=1 run_events=2 fights=3 deck_events=4 puzzle_attempts=5 feedback=6 batches=2 capped=false');
         expect(line).not.toContain('\n');
     });
 });
