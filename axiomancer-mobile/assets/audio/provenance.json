@@ -131,5 +131,16 @@
     "used_by": [
       "state/presenters/sound.engine.ts"
     ]
+  },
+  {
+    "generated_by": "owner",
+    "date": "2026-12-24",
+    "tool": "Suno (free plan), made by T from a text prompt",
+    "source": "T's upload \"8-bit_Dark_Combat_Loop.m4a\"",
+    "license": "Suno free plan: non-commercial use only",
+    "license_note": "This track must be replaced or regenerated on a paid plan before the game earns money in any way.",
+    "post_process": "transcoded from Opus in an MP4 container to MP3 (libmp3lame, ABR 184 kb/s); otherwise unchanged",
+    "covers": ["combat-track.mp3"],
+    "used_by": ["components/BackgroundMusic.tsx (the fight and hazard track)"]
   }
 ]
