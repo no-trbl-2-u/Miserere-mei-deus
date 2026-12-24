@@ -48,7 +48,7 @@
 
 ### The app sends it (331.4)
 
-- A client `axiomancer-mobile/lib/feedback.ts`, modelled on `runLog.ts`: one POST, the play log's `source` stamp, the app version.
+- A new client `axiomancer-mobile/lib/feedback.ts`, modelled on `runLog.ts`: one POST, the play log's `source` stamp, the app version.
 - On submit: the form shows a sending state, then "Thanks." on a 2xx and clears the draft; on any failure it says the feedback was not sent and keeps the draft so the player can try again.
 - `FEEDBACK_ENABLED` turns on. The "doesn't send feedback yet" string is removed.
 - No retry queue and nothing saved to the game state.
