@@ -99,6 +99,13 @@
 
 ## Pending
 
+### [ ] [debt] `chapter2-4-enemies.cli.ts:606`: The report text still says each lord sits at "the level a full clear brings to his door" (also… (PR #2260 review, 2026-12-24)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2260 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2260#issuecomment-8028851192). `axiomancer-mechanics/src/CLI/chapter2-4-enemies.cli.ts:606`: [a5:seams][control] The report text still says each lord sits at "the level a full clear brings to his door" (also lines 574 and 17-19), but the search sections now set the player at `foe.level` (21/27/31) while `chapterRows` and this line's data use 19/26/30. One report prints two player levels under one caption, and the committed generated report was not regenerated.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [debt] `build-credits.mjs:114`: `docs/licences/*.md` feeds the generator and `assets:check`, but `verify-mobile.yml` does not… (PR #2257 review, 2026-12-24)
 - category: debt
 - impact: 5
