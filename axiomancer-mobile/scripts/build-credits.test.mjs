@@ -67,6 +67,17 @@ test('a new record is picked up by itself and makes the data module stale', () =
   }
 })
 
+test('a pack is not a second creator beside its author', () => {
+  const { repo, root, put } = scratchTree()
+  try {
+    put('assets/audio/provenance.json', JSON.stringify([{ license: 'CC0 1.0', author: 'A Player', pack: 'A Pack', covers: ['die.mp3'] }]))
+    const music = buildCredits(root).filter((line) => line.group === 'music')
+    assert.deepEqual(music.map((l) => [l.creator, l.licence]), [['A Player', 'CC0']])
+  } finally {
+    fs.rmSync(repo, { recursive: true, force: true })
+  }
+})
+
 test('machine-made work is listed with the tool its record names', () => {
   const { repo, root, put } = scratchTree()
   try {

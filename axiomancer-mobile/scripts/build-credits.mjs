@@ -126,7 +126,9 @@ const cleanName = (name) =>
 
 function creators(entry, licences) {
   const out = new Set()
-  const named = ['artist', 'author', 'pack'].flatMap((key) => valuesOf(entry, key))
+  // A pack is named only when the record names no person.
+  const people = ['artist', 'author'].flatMap((key) => valuesOf(entry, key))
+  const named = people.length > 0 ? people : valuesOf(entry, 'pack')
   for (const raw of named) {
     if (/machine-generated|^T\b|^as the source/i.test(raw)) continue
     out.add(cleanName(raw))
