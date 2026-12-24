@@ -1,0 +1,82 @@
+// scripts/measured-land.test.mjs — the commit step of measured-truth.yml, run against a main that moved on.
+
+import { test } from 'node:test'
+import assert from 'node:assert/strict'
+import { execFileSync } from 'node:child_process'
+import { chmodSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
+import { join } from 'node:path'
+
+const WORKFLOW = readFileSync(new URL('../.github/workflows/measured-truth.yml', import.meta.url), 'utf8')
+const STEP = WORKFLOW.slice(WORKFLOW.indexOf('- name: Join the quarters, report and commit'))
+const SCRIPT = STEP.slice(STEP.indexOf('run: |\n') + 7).replace(/^ {10}/gm, '')
+const AUDIT = 'plan/AUDIT.md'
+const HISTORY = 'docs/reports/measured/history.jsonl'
+const LATEST = 'docs/reports/measured/latest.md'
+const ENV = {
+  ...process.env, GITHUB_REF_NAME: 'main', RUNS: '1', DRAWS: '1',
+  GIT_AUTHOR_NAME: 't', GIT_AUTHOR_EMAIL: 't@t', GIT_COMMITTER_NAME: 't', GIT_COMMITTER_EMAIL: 't@t',
+}
+
+test('the report lands beside rows and a report that reached main during the run', { skip: process.platform === 'win32' }, () => {
+  const dir = mkdtempSync(join(tmpdir(), 'measured-land-'))
+  const git = (cwd, ...args) => execFileSync('git', args, { cwd, env: ENV, encoding: 'utf8', stdio: ['ignore', 'pipe', 'pipe'] })
+  const write = (repo, file, text) => {
+    mkdirSync(join(repo, file, '..'), { recursive: true })
+    writeFileSync(join(repo, file), text)
+  }
+  const audit = (rows) => `# Audit\n\n## Pending\n\n${rows.map((r) => `### [ ] ${r}\n- detail: ${r}\n`).join('\n')}`
+  git(dir, 'init', '-q', '--bare', '-b', 'main', 'origin.git')
+  const other = join(dir, 'other')
+  git(dir, 'clone', '-q', join(dir, 'origin.git'), other)
+  git(other, 'checkout', '-q', '-B', 'main')
+  write(other, AUDIT, audit(['old']))
+  write(other, HISTORY, '1\n')
+  write(other, LATEST, 'one\n')
+  git(other, 'add', '-A')
+  git(other, 'commit', '-qm', 'base')
+  git(other, 'push', '-q', 'origin', 'main')
+
+  const run = join(dir, 'run')
+  git(dir, 'clone', '-q', join(dir, 'origin.git'), run)
+  const sha = git(run, 'rev-parse', 'HEAD').trim()
+
+  // main moves on while the quarters run, and once more while the report is first made.
+  const moveMain = (rows, history) => {
+    write(other, AUDIT, audit(rows))
+    write(other, HISTORY, history)
+    write(other, LATEST, 'two\n')
+    git(other, 'commit', '-qam', 'main moved on')
+  }
+  moveMain(['review 1', 'old'], '1\n2\n')
+  git(other, 'push', '-q', 'origin', 'main')
+  moveMain(['review 2', 'review 1', 'old'], '1\n2\n')
+
+  // Stands in for `npm run measured:truth`: files a row under Pending and appends a history line.
+  const bin = join(dir, 'bin')
+  mkdirSync(bin)
+  writeFileSync(join(bin, 'npm'), `#!/usr/bin/env node
+const fs = require('node:fs')
+fs.writeFileSync('${AUDIT}', fs.readFileSync('${AUDIT}', 'utf8').replace('## Pending\\n', '## Pending\\n\\n### [ ] drift\\n- detail: drift\\n'))
+fs.appendFileSync('${HISTORY}', '3\\n')
+fs.writeFileSync('${LATEST}', 'three\\n')
+fs.appendFileSync(process.env.GITHUB_OUTPUT, 'drifts=1\\n')
+require('node:child_process').execFileSync('git', ['push', '-q', 'origin', 'main'], { cwd: ${JSON.stringify(other)} })
+`)
+  chmodSync(join(bin, 'npm'), 0o755)
+  const output = join(dir, 'output')
+  writeFileSync(output, '')
+
+  execFileSync('bash', ['-e', '-o', 'pipefail', '-c', SCRIPT], {
+    cwd: run, stdio: ['ignore', 'pipe', 'pipe'],
+    env: { ...ENV, GITHUB_SHA: sha, GITHUB_OUTPUT: output, PATH: `${bin}:${process.env.PATH}` },
+  })
+
+  const landed = (file) => git(join(dir, 'origin.git'), 'show', `main:${file}`)
+  assert.equal(landed(AUDIT), audit(['drift', 'review 2', 'review 1', 'old']))
+  assert.equal(landed(HISTORY), '1\n2\n3\n')
+  assert.equal(landed(LATEST), 'three\n')
+  assert.equal(readFileSync(output, 'utf8'), 'drifts=1\ndrifts=1\n', 'the report was made twice, once on each main')
+  assert.match(git(join(dir, 'origin.git'), 'log', '-1', '--format=%s', 'main'), /^measured: truth run .* 1 drift\(s\)$/m)
+  assert.equal(git(join(dir, 'origin.git'), 'rev-list', '--merges', '--count', 'main').trim(), '0')
+})
