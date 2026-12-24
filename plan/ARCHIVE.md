@@ -1061,3 +1061,4 @@
 - 2026-12-24 · 335.4 (alias: DB1d) · Later lords are reported before and after the cut · b3bc186f..b3bc186f (#2264)
 - 2026-12-24 · 335.3 (alias: DB1c) · Bots that reach the Saint win about seven in ten · 4beae3bb..90a59b40 (#2266)
 - 2026-12-24 · 335 · spec complete: The danger band: arrive at the Saint at level 8 to 10, and win about seven times in ten · axiomancer-mechanics/src/Enemy/e2e/saint-beneath.engine.test.ts · deleted in (this commit)
+- 2026-12-24 · 99.37 · expected-drift.json keeps brief-named drift out of AUDIT · 14891d07..14891d07 (#2327)
