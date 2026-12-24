@@ -5,7 +5,7 @@
 
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
-import { afterEach, describe, expect, it, jest } from '@jest/globals';
+import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 import SettingsTabScreen from '@/app/(tabs)/settings/index';
 import SettingsScreen from '@/app/settings/index';
@@ -16,6 +16,15 @@ import { withAllProviders } from '@/test-utils/withAllProviders';
 import { DEFAULT_THEME_ID } from '@/theme/palette';
 import { getActiveThemeId, setActiveTheme } from '@/theme/runtime';
 
+// The feedback row is behind a flag; the form's tests force it on. `null` leaves the shipped value.
+let mockFeedbackEnabled: boolean | null = null;
+jest.mock('@/state/presenters/settings.engine', () => {
+    const actual = jest.requireActual<Record<string, unknown>>('@/state/presenters/settings.engine');
+    return Object.defineProperty({ ...actual }, 'FEEDBACK_ENABLED', {
+        get: () => mockFeedbackEnabled ?? actual.FEEDBACK_ENABLED,
+    });
+});
+
 const mockReplace = jest.fn();
 const mockBack = jest.fn();
 jest.mock('@/lib/platform/router', () => ({
@@ -25,6 +34,7 @@ jest.mock('@/lib/platform/router', () => ({
 
 afterEach(() => {
     jest.clearAllMocks();
+    mockFeedbackEnabled = null;
     setActiveTheme(DEFAULT_THEME_ID);
 });
 
@@ -44,11 +54,9 @@ describe('/settings', () => {
         mount(false);
         expect(screen.getByTestId('theme-switcher')).toBeTruthy();
         expect(screen.getByTestId('theme-ashen-gold')).toBeTruthy();
-        for (const id of ['settings-text-scale', 'settings-card-text', 'settings-reduced-motion', 'settings-haptics', 'settings-music-on', 'settings-music', 'settings-feedback', 'settings-sfx', 'settings-story-mode', 'settings-reset']) {
+        for (const id of ['settings-text-scale', 'settings-card-text', 'settings-reduced-motion', 'settings-haptics', 'settings-music-on', 'settings-music', 'settings-sfx', 'settings-reset']) {
             expect(screen.getByTestId(id)).toBeTruthy();
         }
-        // Story mode is listed but not yet a choice.
-        expect(screen.getByTestId('settings-story-mode').props.accessibilityState?.disabled).toBe(true);
         // The run-only row is absent outside a run.
         expect(screen.queryByTestId('settings-return-to-title')).toBeNull();
     });
@@ -112,6 +120,19 @@ describe('/settings', () => {
     });
 });
 
+describe('rows that do nothing yet', () => {
+    it.each([
+        ['the route host', SettingsScreen],
+        ['the tab host', SettingsTabScreen],
+    ])('%s shows no Story Mode row and no feedback row', (_name, Screen) => {
+        mount(true, Screen);
+        expect(screen.queryByTestId('settings-story-mode')).toBeNull();
+        expect(screen.queryByText(/STORY/)).toBeNull();
+        expect(screen.queryByTestId('settings-feedback')).toBeNull();
+        expect(screen.queryByText(/FEEDBACK/)).toBeNull();
+    });
+});
+
 describe('the music switch', () => {
     it('writes musicOn, keeps the volume, and RESET turns it back on', () => {
         const { settings } = mount(false);
@@ -135,12 +156,12 @@ describe('the two hosts', () => {
     it('the tab host renders the same body without the close control', () => {
         mount(false, SettingsTabScreen);
         expect(screen.getByTestId('settings-screen')).toBeTruthy();
-        expect(screen.getByTestId('settings-feedback')).toBeTruthy();
         expect(screen.queryByTestId('settings-back')).toBeNull();
     });
 });
 
 describe('SEND FEEDBACK', () => {
+    beforeEach(() => { mockFeedbackEnabled = true; });
     const open = () => { act(() => { fireEvent.press(screen.getByTestId('settings-feedback')); }); };
 
     it('SUBMIT is disabled until a kind is picked and text is typed, then closes with the thanks line', () => {
