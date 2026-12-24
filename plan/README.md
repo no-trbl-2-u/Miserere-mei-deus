@@ -106,7 +106,6 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 1 left |
 | 322 | The labyrinth becomes the vault: the maze behind the sealed door, re-themed | [322-lb1-labyrinth-vault.md](322-lb1-labyrinth-vault.md) | planned (held: T's 2026-12-09 hold until Act 2) | 5 left |
 | 331 | Settings, finished: no dead rows, a credits sheet, and feedback that arrives | [331-se1-settings-finished.md](331-se1-settings-finished.md) | planned (T, 2026-12-24; 331.4 waits on T's token rotation, 163.2) | 1 left |
-| 335 | The danger band: arrive at the Saint at level 8 to 10, and win about seven times in ten | [335-db1-the-danger-band.md](335-db1-the-danger-band.md) | planned (T, 2026-12-24; rules change, T merges) | 1 left |
 
 ## How the loop reads this folder
 

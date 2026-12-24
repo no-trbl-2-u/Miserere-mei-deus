@@ -1059,3 +1059,5 @@
 - 2026-12-24 · 335.2 (alias: DB1b) · Full runs meet the Saint at level 8 to 10 · d2125b8d..a5364002 (#2260)
 - 2026-12-24 · 334 · spec complete: The fight explains itself: one hint at a time, and a restarted fight says so · axiomancer-mobile/state/e2e/play-hints.engine.test.tsx · deleted in (this commit)
 - 2026-12-24 · 335.4 (alias: DB1d) · Later lords are reported before and after the cut · b3bc186f..b3bc186f (#2264)
+- 2026-12-24 · 335.3 (alias: DB1c) · Bots that reach the Saint win about seven in ten · 4beae3bb..90a59b40 (#2266)
+- 2026-12-24 · 335 · spec complete: The danger band: arrive at the Saint at level 8 to 10, and win about seven times in ten · axiomancer-mechanics/src/Enemy/e2e/saint-beneath.engine.test.ts · deleted in (this commit)
