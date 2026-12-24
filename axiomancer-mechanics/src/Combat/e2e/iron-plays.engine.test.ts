@@ -160,6 +160,13 @@ describe('the Cradle Hammer: the second landing and its cap', () => {
         expect(of(played.events, 'iron-fired')[0].amount).toBe(12);
     });
 
+    it('lets VULNERABLE\'s part of a capped landing past WARD, as it passes the first', () => {
+        const state = fight({ hand: ['test-forfeit'], hammer: true, ward: 100 });
+        const vulnerable = { ...state, enemy: { ...state.enemy, effects: [{ effectId: 'debuff_vulnerable', currentDuration: 2, intensity: 50 }] } } as CombatEncounterState;
+        // DEAL 16 lands as 24, 8 of it VULNERABLE's. Held to 16, the second landing keeps the same third.
+        expect(deals(paid(vulnerable).events)).toEqual([8, 6]);
+    });
+
     it('works on the grey Strike, once through WARD', () => {
         const played = paid(fight({ hand: ['grey-strike'], hammer: true }));
         expect(deals(played.events)).toEqual([5, 5]);
