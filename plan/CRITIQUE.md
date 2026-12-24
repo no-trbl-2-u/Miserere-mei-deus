@@ -1,7 +1,7 @@
 # Critique log
 
-> Last pass: 2026-12-23 at commit 67b8f4edc
-> Pass count: 136
+> Last pass: 2026-12-24 at commit 4c37afb9d
+> Pass count: 137
 
 > External-observer feedback for Axiomancer. Populated by
 > `/critique` (which drives the local expo-web build with the
@@ -66,6 +66,24 @@
 > village fixture (placeholder content, D88).
 
 ## Pending
+
+### [LOW] /exploration — the region blurb's first line runs to the parchment border
+- pass: 137 (commit 4c37afb9d)
+- viewport: mobile
+- category: visual
+- observation: on The Breakwater the blurb panel's first line ("A harbour walled against a reef, a tower") starts at the very left ink border, so the drop "A" touches the frame while the lines below sit inset
+- evidence: mobile/05-exploration-hub.png, blurb panel under the title card
+- suggested fix: give the blurb panel the same horizontal padding as its inner ornament so the first line clears the border
+- source: critique:drive
+
+### [LOW] /exploration — the active quest strip cuts its objective with an ellipsis mid-name
+- pass: 137 (commit 4c37afb9d)
+- viewport: mobile
+- category: comprehension
+- observation: the quest strip reads "Find the men of the boat that did not come in. Ann Greave's ..." and stops before saying what is wanted
+- evidence: mobile/05-exploration-hub.png, bottom strip above the dock
+- suggested fix: allow the strip's objective a second line, or take the short objective text
+- source: critique:drive
 
 ### [LOW] combat / web — the APPLY button's text is cut off
 - pass: playtest screenshots, 2026-12-23 (session 004320ff)
