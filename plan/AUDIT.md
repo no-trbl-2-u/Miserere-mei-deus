@@ -99,6 +99,27 @@
 
 ## Pending
 
+### [ ] [tests] `card-art.test.ts:77`: the facing sweep passes if `artMirrored` always returns the same answer (spec 328 residue, 2026-12-24)
+- category: tests
+- impact: 3
+- ease: 9
+- detail: the sweep compares `artMirrored(id)` with `artMirrored(base)` only, so a version that never flips a painting passes. A Stryker run on `components/combat/encounter/card-art-facing.ts` alone left 9 of 10 mutants alive. The shipped function is right; nothing holds it there.
+- next: `/iterate`: in the same test, assert that some base cards are mirrored and some are not, and pin one id of each.
+
+### [ ] [process] `mutation-pr.mjs`: the mutation report gives no score on a PR that touches `CombatBoard.tsx` (PR #2198, 2026-12-24)
+- category: process
+- impact: 4
+- ease: 5
+- detail: all three CI runs on #2198 ended with no score: two said "One or more tests failed in the initial test run" with no test named, the third and a local run said "Initial test run timed out!" at 5 minutes. The four small files alone (`upgrade-sign.engine.ts`, `useUpgradeClock.ts`, `card-art-facing.ts`, `card-upgrade.copy.ts`) scored in 227 s, so the likely cause is the board's related suites being too slow once instrumented; which test failed in CI is not known. Report only, so nothing is blocked.
+- next: `/iterate`: print the failing test's name in the report, then narrow the related set for the board or mutate file by file, so one heavy file does not cost the others their score.
+
+### [ ] [tests] `smoke-screens.mjs`: no baseline shot shows a card upgraded two or three times, or the foil (spec 328 residue, 2026-12-24)
+- category: tests
+- impact: 4
+- ease: 6
+- detail: `rest-upgrade` shows one corner on one card. The second and third corners and the foil were looked at by hand on #2198 and no shot holds them, so a change could lose the foil with every visual check green.
+- next: `/iterate`: add one route on a fixture whose deck holds a rare at two and at three upgrades, shot with motion stilled.
+
 ### [ ] [content] measured drift: cw-17/collier grey winRate 55% -> 87% (even, 2026-12-24)
 - issue: #2208
 - category: content
@@ -394,7 +415,7 @@
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2200 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2200#issuecomment-8015775458). `PR body:Validation "Real fights at phone size (390 x 844)"`: [tests] Ticked line names no test or command and has no screenshots, so nothing re-runnable backs the per-frame observation.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- next: write the check as a script, since the PR body can no longer change. How it was done by hand: boot a fixture with `arrive: true` on the foe's node, enter the fight, and on every animation frame record the `<foe>-NN` image whose opacity, multiplied up through its ancestors, is above 0.5 (all 24 cells stay mounted, so "is in the DOM" proves nothing). Idle must show only 00 to 07, a played Blow must add 08 to 15, and END must add 16 to 23. Sibling scripts: `scripts/fixture-e2e.mjs`, `scripts/combat-round-e2e.mjs`.
 
 ### [ ] [tests] `PR body:Validation "Visual check of all nine full 8x3 generated sheets"`: Ticked line names no test or command; it is a manual judgement nothing in the diff encodes. (PR #2200 review, 2026-12-24)
 - category: tests
@@ -450,6 +471,7 @@
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2196 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2196#issuecomment-8011742415). `axiomancer-mobile/scripts/enemy-backings.test.mjs:93`: [tests] File is `could-not-fail`: the changed cell-count assertion keys off a hardcoded `stills` set that matches no foe on the parent, so it passes without the change.
+- since: PR #2200 left `stills` as an empty Set, so its `? 1 : 24` branch is dead. Remove the Set and assert 24 for every foe.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [ ] [tests] `enemy-backings.test.mjs:278`: No direct test for the new `provenanceEntry` covers-lookup and "Missing provenance" throw, or for… (PR #2196 review, 2026-12-23)
@@ -1346,6 +1368,7 @@
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1962 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1962#issuecomment-7760420229). `skills/review-fix.md:64`: [control] A fix round may rewrite the body's `Retro:` token but touches no `plan/` file; from 2026-12-17 `pr-retro.mjs` fails a `footgun` body with no pending file in the PR, so a review-fix cannot file a trap and the skill does not say which token to write.
+- evidence (`/oversight`, 2026-12-23): 7 PRs since 2026-12-17 said `Retro: clean` and then had a fix round: #1989, #1990, #2032, #2077, #2080, #2129, #2130.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [ ] [tests] `pr-retro.test.mjs:191`: `dryRun` changed (label filter dropped, `created: RETRO_ALL_FROM`) and no test covers it; restoring… (PR #1957 review, 2026-12-16)
@@ -1589,5 +1612,47 @@
 - ease: 6
 - detail: `scripts/pr-unstick.mjs` `checksGreen` reads check runs with `filter=all` and keeps the label while any run is not `completed`, though a newer run of the same name succeeded. On #2114 head `dc027523b`, Cloudflare Pages check run 158155499558 stayed `in_progress` while 158155722979 (same name) concluded `success`. Related to the two open `pr-unstick.mjs:81` rows from the #2048 review (red re-runs); this one is an unfinished run.
 - next: treat an unfinished run as replaced when a newer run of the same name succeeded, as `checksGreen` already does for cancelled ones. A review-pipeline change: T's to merge.
+
+### [ ] [content] The Merciful is far behind the other three families against the Creditor (session 004320ff, 2026-12-24)
+- category: content
+- impact: 5
+- ease: 3
+- detail: the report at e1cca02 (`docs/reports/measured/latest.md`) has its test deck beat him 19% of the time on even stats, and random 20-card draws 2% (0% to 12%). Blood Price is at 83%, the Defender 71%, the Elementalist 47%. Six of its FREE lines changed in #2202, and the family was in no report before that.
+- next: T's call, at the Creditor's one look (321.13): retune the family, or accept it. No card, deck or foe changes without a brief T approves.
+
+### [ ] [content] The Creditor is easy for Blood Price at his authored VITAE (session 004320ff, 2026-12-24)
+- category: content
+- impact: 4
+- ease: 3
+- detail: the report at e1cca02 has the plain deck beat him 83% to 99% of the time, and the half-upgraded one 93% to 99%. He was set at the app's doubled VITAE, where the plain deck wins 27% on even stats (`docs/reports/chapter2-4-enemies.md`).
+- next: T's call, at 321.13. Read the two reports side by side; they use different foe VITAE.
+
+### [ ] [docs] The win-rate report does not say its foes have half the VITAE they have in play (session 004320ff, 2026-12-24)
+- category: docs
+- impact: 4
+- ease: 7
+- detail: `combat.measured-truth.ts` fights at the authored VITAE, while the app multiplies it by `LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER` (2), or 1.5 up to level 3. `docs/reports/measured/latest.md` says neither, so its win rates read as what a player meets.
+- next: one line in `renderLatest` (`scripts/measured-compare.mjs`) that says so. Measuring at the app's VITAE as well is T's call.
+
+### [ ] [content] An upgrade changes nothing on Scarred Resolve (session 004320ff, 2026-12-24)
+- category: content
+- impact: 3
+- ease: 4
+- detail: both its lines read missing VITAE and print no number, since T's vote of 2026-12-23 (#2202). `card-upgrade-law.engine.test.ts` pins it with the other cards an upgrade cannot help, so a player can still spend an upgrade on one.
+- next: T's call: give such cards something to grow, or stop offering them an upgrade.
+
+### [ ] [finding] `landExtraDeal`: WARD can soak VULNERABLE's extra on the Cradle Hammer's second landing (session 004320ff, 2026-12-24)
+- category: finding
+- impact: 3
+- ease: 6
+- detail: `ironSecondLanding` (`Combat/iron/play-rules.ts`) passes the capped `sent` with the uncapped `own.preVuln`, and WARD soaks up to the smaller. With a 20 DEAL, VULNERABLE 50% and a cap of 20, WARD may take all 20, though VULNERABLE's part of a hit is meant to pass it. Found by reading, not reproduced in a fight.
+- next: write the failing test, then scale `preVuln` by what the cap left of the hit.
+
+### [ ] [debt] Four card verbs that no card uses now (session 004320ff, 2026-12-24)
+- category: debt
+- impact: 1
+- ease: 7
+- detail: `tickMercy`, `healsPlus` and `nextHealRadiance` lost their last card in #2202, and `triggerStorm` loses its last with the Elementalist's voted lines (323). They keep their engine code and tests.
+- next: after 321.13 settles the families' lines, delete the ones still unused, with their tests.
 
 ## Done

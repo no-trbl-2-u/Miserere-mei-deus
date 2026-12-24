@@ -114,12 +114,12 @@
            background: var(--btn); color: var(--btn-ink); cursor: pointer; margin: 8px 8px 0 0; }
   .count { color: var(--muted); margin-left: 6px; }
 </style>
-<script src="ballot-kit.js"></script>
 </head>
 <body>
 <header>
   <button class="theme" id="themeBtn" type="button" aria-label="Toggle colour theme">◐</button>
   <p class="banner" role="note">FREE lines only. PAID stays. Balance is <b>not measured</b>. Nothing changes in the game until you plot the verdict.</p>
+  <p class="sub" role="note"><b>CLOSED</b>: T voted on 2026-12-23 (P-05b, P-08b, M-01a, M-04k, M-09a, and T's own line for P-09). The verdict is in rehearsal-elementalist.md.</p>
   <h1>Elementalist: FREE lines</h1>
   <p class="legend">Tick one per card. "Mark" is how the hand card would show it. &quot;No mark&quot; = the new FREE-line marks cannot show this line at a glance. Grey cards: DEAL 2, GUARD 2.</p>
 </header>
@@ -226,27 +226,6 @@ document.getElementById('slots').addEventListener('change', (e) => {
   refresh();
 });
 refresh();
-
-/* An untouched card is NO PICK: today's line stays, and nothing is cut. */
-const slotLine = (slot, keptIds) => {
-  const ids = [...document.querySelectorAll(`[data-slot="${slot}"] .pick`)].map((i) => i.value);
-  const note = document.querySelector(`[data-note="${slot}"]`).value.trim();
-  const id = ids.find((i) => keptIds.includes(i));
-  if (!id) return `${slot}: NO PICK${note ? ` | note: ${note}` : ''}`;
-  return BallotKit.cardVerdictLine(slot, ids, [id], [], '', note);
-};
-const sheet = () => {
-  const k = kept();
-  const general = document.getElementById('general').value.trim();
-  return [
-    `BALLOT: ${BALLOT_ID} (the Elementalist, health pass, FREE lines only)`,
-    `picked ${new Set(k.map((id) => id.slice(0, 4))).size} of ${SLOT_IDS.length}`,
-    ...SLOT_IDS.map((slot) => slotLine(slot, k)),
-    general ? `general: ${general}` : null,
-  ].filter(Boolean).join('\n');
-};
-
-BallotKit.mount({ ballotId: BALLOT_ID, sheet, onChange: refresh });
 
 /* Theme toggle: flips data-theme on <html>; no storage. */
 document.getElementById('themeBtn').addEventListener('click', () => {

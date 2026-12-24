@@ -660,4 +660,21 @@ Draw the Lightning (E-06) is left off: its report flag is a probe artefact, and 
 No mark under spec 326 (read through `freeFace`): P-05a, P-05k, P-08a, P-08c, P-08k, P-09b, P-09k, M-01b, M-01k,
 M-04c, M-04k, M-09a, M-09c, M-09k.
 
-When T's verdict arrives, paste it under this heading, not under `## Verdicts` (which holds the family's card picks).
+### Verdict, 2026-12-23 (pasted by T, marked complete)
+
+The pasted text is the verdict in force; it needs no `final` row in D1.
+
+```
+BALLOT: health-elementalist-2026-12-22 (the Elementalist, health pass, FREE lines only)
+picked 5 of 6
+P-05: KEEP P-05b | cut: P-05a, P-05c, P-05k | note: Also, change paid to: DEAL 2x foe's STORM
+P-08: KEEP P-08b | cut: P-08a, P-08c, P-08k | note: Also, this Paid is really strong. If Elementalist scores too high, Make paid "Exile"
+P-09: NO PICK | note: INFERNO 2 | STORM 1
+M-01: KEEP M-01a | cut: M-01b, M-01c, M-01k
+M-04: KEEP M-04k | cut: M-04a, M-04b, M-04c | note: Use Hexagon with "1" inside then highlight the value for each in the paid line
+M-09: KEEP M-09a | cut: M-09b, M-09c, M-09k | note: Mark: Hexagon "1/2". In paid, instead of "all" do "1x" and then highlight it with the pill
+```
+
+T marked the paste complete, so the note on P-09 is the verdict on that card, and the notes on P-05 and M-09 also change
+their PAID lines. P-08's PAID gets no EXILE: T, 2026-12-23, "Yes, leave it off", on the win-rate report of 2026-12-24
+(the plain deck beats the Creditor 47% of the time on even stats; Blood Price 83%). Plotted as LS1m (spec 323).
