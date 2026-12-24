@@ -1254,33 +1254,12 @@
 - detail: MED from the `pass` verdict on #1928 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1928#issuecomment-7704611786). `axiomancer-mechanics/src/Enemy/e2e/aftermath-lines.engine.test.ts:53`: The new case passes on the merge base (`parent-tests`: could-not-fail), because the `text ?? ''` change in `combat.engine.ts:1886` is already on `main`. This is a regression pin, not a test of a change. I checked that it reaches the `stages` path (`phases: undefined`), passes at the head, and would fail if the `?? ''` were dropped, since `text: ''` does not equal `undefined`. No `[x]` acceptance line depends on it.
 - closed 2026-12-15: verified on `main`; the case is a regression pin for the `text ?? ''` change already on `main` (the review says it fails if `?? ''` is dropped). Not a defect, no code change.
 
-### [x] [process] `foes-ledger.ts:26`: `seedFoes` reads only `journalEntry.id`, so an old save with `codex-green-jelly` in… (PR #1919 review, 2026-12-09)
-- category: process
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1919 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1919#issuecomment-7564197912). `axiomancer-mechanics/src/Game/foes-ledger.ts:26`: [control] `seedFoes` reads only `journalEntry.id`, so an old save with `codex-green-jelly` in `unlockedEntries` now seeds the Jelly as felled, not spared, and nothing migrates it. The PR body states this as intended (177.31), so it is a known cost, not a defect.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
-### [x] [tests] `combat-log-history.engine.test.ts:118`: The presenter's new no-line banner branch (`e.text ?` in `combat-encounter.engine.ts`) has no test. (PR #1919 review, 2026-12-09)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1919 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1919#issuecomment-7564197912). `axiomancer-mobile/state/presenters/__tests__/combat-log-history.engine.test.ts:118`: [tests] The presenter's new no-line banner branch (`e.text ?` in `combat-encounter.engine.ts`) has no test. The only `stage-entered` log test still passes non-empty text.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
-
 ### [x] [tests] `aftermath-lines.engine.test.ts:34`: Nothing runs `processBetweenPhases` on a stage with no text, so the `text ?? (PR #1919 review, 2026-12-09)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1919 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1919#issuecomment-7564197912). `axiomancer-mechanics/src/Enemy/e2e/aftermath-lines.engine.test.ts:34`: [tests] Nothing runs `processBetweenPhases` on a stage with no text, so the `text ?? ''` change in `combat.engine.ts` is unpinned. The new test only asserts `stage.text` is undefined on the data.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced. (shipped: `aftermath-lines.engine.test.ts` now drives `processBetweenPhases` on a text-less stage and pins `text: ''`, 2026-12-13)
-
-### [x] [tests] `foes-ledger.engine.test.ts:49`: No test pins the claim that an old save's `codex-green-jelly` seeds no spared tally. (PR #1919 review, 2026-12-09)
-- category: tests
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1919 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1919#issuecomment-7564197912). `axiomancer-mechanics/src/Game/e2e/foes-ledger.engine.test.ts:49`: [tests] No test pins the claim that an old save's `codex-green-jelly` seeds no spared tally. The Jelly-to-Quay-Crab fixture swaps in this file and six others check nothing new.
-- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
 ### [x] [debt] `verify-prose.yml:14`: The push and pull_request path filters (lines 14 and 27 region) do not list… (PR #1918 review, 2026-12-09) — closed 2026-12-15, `story-beats.ts` and `Cards/library/*.cards.ts` added to both path filters; `check-prose.test.mjs` pins every surface
 - category: debt
@@ -1296,13 +1275,6 @@
 - detail: MED from the `pass` verdict on #1918 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1918#issuecomment-7559409664). `axiomancer-mechanics/src/Story/story-so-far.test.ts:157`: [tests] The new ordering cases pass at the merge base; they pin existing ordering code, not the new beats.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-15: verified on `main`; the ordering cases (`story-so-far.test.ts:150-170`) pin the act, chapter, order sort that already shipped, as regression pins. Passing at the merge base is what a pin does, so this is not a defect and no code changes.
-
-### [x] [process] `index.tsx:95`: `beatTitleRow` holds the beat title and the NEW mark, but `beatTitle` has no `flexShrink: 1` and… (PR #1917 review, 2026-12-09)
-- category: process
-- impact: 5
-- ease: 5
-- detail: MED from the `pass` verdict on #1917 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1917#issuecomment-7561335476). `axiomancer-mobile/app/story/index.tsx:95`: [control] `beatTitleRow` holds the beat title and the NEW mark, but `beatTitle` has no `flexShrink: 1` and `unread` has no `flexShrink: 0` (styles at lines 125 and 131). The memoir row sets both for the same pair. A long beat title at 375 wide can push the NEW mark off the edge. The only screenshot is the empty page, so nothing exercises it.
-- next: shipped on `loop/iterate-story-title-shrink` (`flexShrink` on the beat title and the NEW mark)
 
 ### [ ] [tests] `foes.entry.screen.test.tsx:106`: `swipeEntryStep` has no direct test and the screen test never drags vertically or diagonally… (PR #1911 review, 2026-12-09)
 - category: tests
@@ -1443,34 +1415,6 @@
   What each memory *says* waits on the prologue's delivery plan. Route to
   `/expand` as phase candidates. The Covenant roster waits on the Drowned
   Parish session deciding who pressures X.
-
-### [content] 30 of 73 roster enemies (41%) carry no aftermath prose (`finalBlowLines`/`causeLines`) (2026-09-05)
-- category: content (found during `/adjust-enemies` pass 1's structural
-  audit — Step 1's "aftermath prose missing" signal)
-- detail: Phase 71 (GH#65 ask 1) added `finalBlowLines`/`causeLines`/
-  `pactLines` to the `Enemy` schema and authored them for most of the
-  roster, but 30 of the original 2026-07-06 52-painting batch never got a
-  pass (GraveLarva, ChatteringSkull, FootStealer, CursedHead, Ghast,
-  DoomEgg, TheButcher, Wichtlein, BullBegger, WeepingHead, GoblinShaman,
-  Sugata, PaleBrood, Mabadi, FrayedOne, BoneTotem, BoneWizard, CursedPaladin,
-  VampireThrall, JeweledTree, OgreNaga, Sidelle, AshenBoneDrake, Zoma,
-  MabadiUndrowned, TriEyesHollowed, BlackDeath, TheUnnameable, FireGiant,
-  GreaterDevil — grep `finalBlowLines:`/`causeLines:` absence in
-  `enemy.library.ts` to reproduce). Not a crash or a broken invariant —
-  `types.ts` documents the field as optional with a consumer-side fallback
-  (mobile presenter's `derive*Phrase` helpers render a generic line) — so
-  verify stays green and nothing is silently wrong in play. It is a real
-  flavor-completeness gap spanning nearly half the roster, including
-  several elites/mid-roster names (Sugata, CursedPaladin, VampireThrall,
-  FireGiant, GreaterDevil) that deserve a unique kill/death line as much as
-  their siblings that already have one. Sized at ~30 enemies x 6 lines
-  (brutal/quiet/ironic x2) in house voice (spec 34 §2.5) — a `content-curator`
-  job, not a routine single-enemy edit, and too large to fold into this
-  pass alongside its other two findings (the caverns CREATE and the Aporia
-  portrait backfill) without diluting quality. No owner decision needed —
-  purely executional — so filed here as `[content]`, not `[loop-call]`.
-- score: impact 4 x ease 5 / 10 = 2.0
-- plotted: NV1y, NV2a, NV2b, NV2c in spec 177 (2026-12-06, T triage). Re-counted on main: 20 of 23 roster foes carry no aftermath prose, 13 of them on the Breakwater map; the seven cut foes wait for 134.5; no screen shows either field today, so NV1y wires one first.
 
 ### kb-query MCP could surface kb/ sync age
 - category: gap
