@@ -99,6 +99,20 @@
 
 ## Pending
 
+### [ ] [debt] `CombatBoard.tsx:1544`: `intentShown: !!vm.enemy.intent` is always true: `CombatEncounterVM.intent` is non-optional and… (PR #2268 review, 2026-12-24)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2268 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2268#issuecomment-8029074154). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:1544`: [a2:seams][control] `intentShown: !!vm.enemy.intent` is always true: `CombatEncounterVM.intent` is non-optional and `intentVM` always returns an object. Hint 3 ("the foe shows its next move") therefore never gates on an intent and still shows when the Lamplighter's Dark makes every intent read UNKNOWN. It needs a check such as `intent.type !== 'unknown'`.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `CombatBoard.handfan.test.tsx:77`: parent-tests reports could-not-fail: the only change is passing the new `hintFlags` prop through… (PR #2268 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2268 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2268#issuecomment-8029074154). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.handfan.test.tsx:77`: [tests] parent-tests reports could-not-fail: the only change is passing the new `hintFlags` prop through the fixture. The new behaviour is covered by `play-hints.engine.test.tsx` and `CombatEncounterPanel.play-hint.test.tsx`, and no `[x]` acceptance line names this file.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [debt] `chapter2-4-enemies.cli.ts:606`: The report text still says each lord sits at "the level a full clear brings to his door" (also… (PR #2260 review, 2026-12-24)
 - category: debt
 - impact: 5
