@@ -8,7 +8,7 @@
  * keep (`bw-k2`), a dead end behind the keep gate, and it stages three
  * elite nodes, each holding the road past it. Every other Breakwater fight binds the foe and level its
  * `BW_ENCOUNTER_FOES` row names (T's Breakwater table); every other fight
- * elsewhere is Float-Eye.
+ * elsewhere binds its own map's row.
  *
  * Every Act 1 fight is pinned low, and the elite is too: an
  * unpinned elite would scale to its own roster level (7 and up).
@@ -93,14 +93,14 @@ describe.each(ACT1_MAPS)('Act 1 fights on %s / %s (D30, D61)', (continent, mapNa
         expect(elites[0]!.node.location[0]).toBeLessThan(lastColumn);
     });
 
-    it('every other fight is its table row (a later map\'s unlisted fight is Float-Eye)', () => {
+    it('every other fight is its own table row', () => {
         const rest = fights.filter(f => !f.payload.isBoss && f.difficulty !== 'elite');
         expect(rest.length).toBeGreaterThan(0);
         for (const f of rest) {
             const row = (mapName === 'breakwater' ? BW_ENCOUNTER_FOES : ROWS_BY_MAP[mapName])?.[f.node.id];
-            if (mapName === 'breakwater') expect(row, f.node.id).toBeDefined();
-            expect(f.payload.enemySlug, f.node.id).toBe(row?.slug ?? 'float-eye');
-            if (row) expect(f.payload.level, f.node.id).toBe(row.level);
+            expect(row, f.node.id).toBeDefined();
+            expect(f.payload.enemySlug, f.node.id).toBe(row!.slug);
+            expect(f.payload.level, f.node.id).toBe(row!.level);
         }
         if (mapName === 'breakwater') {
             expect(rest.length).toBe(Object.values(BW_ENCOUNTER_FOES).filter(f => f.difficulty !== 'elite').length);

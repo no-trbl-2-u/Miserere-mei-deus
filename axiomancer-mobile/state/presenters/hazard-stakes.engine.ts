@@ -14,7 +14,6 @@ import {
     HAZARD_PUZZLE_REWARDS,
     hazardTextAtNode,
     heldRoadPlaces,
-    nodePlace,
 } from '@mechanics';
 import type { AppStoreState } from '@/state/store';
 import { selectCurrentNodePlace } from './hazard.engine';
@@ -98,7 +97,7 @@ export function selectHazardPuzzleStakes(
     const layout = getHazardPuzzleCandidate(play.candidateId);
     const route = play.session.route;
     const { nodeId, opens } = nodeAndOpens(state);
-    const place = (nodeId ? nodePlace(nodeId) : null) ?? hazardTextAtNode(nodeId, layout.hazardId).title;
+    const place = selectCurrentNodePlace(state) ?? hazardTextAtNode(nodeId, layout.hazardId).title;
     const goal = route === 'risk' ? layout.goals.risk : layout.goals.safe;
     const lines: HazardStakesLine[] = [
         {
@@ -136,8 +135,8 @@ export function selectHazardStakes(
     if (!session) return null;
     const def = getHazardDef(session.hazardId);
 
-    const { nodeId, opens } = nodeAndOpens(state);
-    const place = (nodeId ? nodePlace(nodeId) : null) ?? def.title;
+    const { opens } = nodeAndOpens(state);
+    const place = selectCurrentNodePlace(state) ?? def.title;
 
     const routes = [
         { name: def.safeRouteName, route: def.safe },

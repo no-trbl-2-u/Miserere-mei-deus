@@ -164,4 +164,14 @@ describe('a card listed in two lanes (LS1 A3)', () => {
         expect(shares['fx-p']).toBeCloseTo(2 / 3, 3);
         expect(shares['fx-q']).toBeCloseTo(2 / 3, 3);
     });
+
+    it('credits no lane outside the pool, though it lists an offered card', () => {
+        const locked = laneOf('fx-locked', [c2]);
+        const report = rewardLanesByCharacter({
+            roster: [owner], lanes: [...shared, locked], relics: [sharedRelic], rolls: 60, seed: 3,
+        });
+        const { shares, lanes } = report.rows[0]!.start;
+        expect(lanes).not.toContain('fx-locked');
+        expect(Object.keys(shares).sort()).toEqual(['fx-p', 'fx-q']);
+    });
 });

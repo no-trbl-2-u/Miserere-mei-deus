@@ -19,6 +19,7 @@ describe('the Act 1 XP ledger (LV1)', () => {
     it('stages 38 fights, one door per map, every one pinned', () => {
         expect(ledger).toHaveLength(38);
         expect(ledger.filter(f => f.isBoss).map(f => f.nodeId)).toEqual(['bw-k2', 'cw-17', 'bc-15', 'ld-16']);
+        expect(ledger.filter(f => f.isBoss).map(f => f.enemySlug)).toEqual(['saint-beneath', 'collier', 'beaconward', 'creditor']);
         expect(ledger.every(f => f.level !== undefined)).toBe(true);
     });
 

@@ -229,6 +229,14 @@ describe('S3 — the hand prints final numbers (display only)', () => {
         expect(blow.specialMechanics).toEqual([{ kind: 'deal', amount: 5 }]);
     });
 
+    it('a card whose PAID line is only authored text keeps it at any stats (the Pledge)', () => {
+        const pledge = getCardById('pledge')!;
+        const big = scaleCardForStats(pledge, { body: 20, mind: 10, heart: 5 });
+        expect(big.paidSummary).toBe('Repay: his debt falls 1');
+        expect(big.free).toMatchObject({ guard: 12, damage: 24 });
+        expect(scaleCardForStats(getCardById('grey-strike')!, { body: 20, mind: 5, heart: 5 }).paidSummary).toBeUndefined();
+    });
+
     it('play still executes the library card: a scaled face never double-scales', () => {
         // 47 body: the face prints 47 and the hit lands 47, not 47 × 9.4.
         expect(hitOf(paid('grey-strike', [47, 5, 5]))).toBe(47);

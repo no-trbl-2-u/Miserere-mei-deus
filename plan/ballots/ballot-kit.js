@@ -175,13 +175,14 @@
    * The liked ids and keep reasons a verdict text carries, read from its slot
    * lines (`P-01: KEEP P-01a | cut: ... | liked: P-01b | reason: x | note: y`).
    * Only the segments ahead of a line's `note:` count, so a note that quotes
-   * ` | liked: ` is not read as one. The Worker stores the text whole but keeps
+   * ` | liked: ` is not read as one, and the sheet's `general:` note, always the
+   * last part of the text, is not read at all. The Worker stores the text whole but keeps
    * no column for these two, so a row's text is where they live.
    */
   function likedAndReasons(text) {
     var liked = [];
     var reasons = {};
-    String(text || '').split('\n').forEach(function (line) {
+    String(text || '').split(/^general: /m)[0].split('\n').forEach(function (line) {
       var m = /^([^:|]+): /.exec(line);
       if (!m) return;
       var head = line.slice(m[0].length).split(' | note: ')[0].split(' | ');
