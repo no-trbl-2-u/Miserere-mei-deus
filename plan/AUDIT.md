@@ -2280,12 +2280,13 @@
 - detail: both its lines read missing VITAE and print no number, since T's vote of 2026-12-23 (#2202). `card-upgrade-law.engine.test.ts` pins it with the other cards an upgrade cannot help, so a player can still spend an upgrade on one.
 - next: T's call: give such cards something to grow, or stop offering them an upgrade.
 
-### [ ] [finding] `landExtraDeal`: WARD can soak VULNERABLE's extra on the Cradle Hammer's second landing (session 004320ff, 2026-12-24)
+### [x] [finding] `landExtraDeal`: WARD can soak VULNERABLE's extra on the Cradle Hammer's second landing (session 004320ff, 2026-12-24)
 - category: finding
 - impact: 3
 - ease: 6
 - detail: `ironSecondLanding` (`Combat/iron/play-rules.ts`) passes the capped `sent` with the uncapped `own.preVuln`, and WARD soaks up to the smaller. With a 20 DEAL, VULNERABLE 50% and a cap of 20, WARD may take all 20, though VULNERABLE's part of a hit is meant to pass it. Found by reading, not reproduced in a fight.
 - next: write the failing test, then scale `preVuln` by what the cap left of the hit.
+- closed 2026-12-24: fixed: the part WARD can soak shrinks with the cap; `iron-plays.engine.test.ts` failed on the old code (the second landing was soaked whole).
 
 ### [ ] [debt] Four card verbs that no card uses now (session 004320ff, 2026-12-24)
 - category: debt

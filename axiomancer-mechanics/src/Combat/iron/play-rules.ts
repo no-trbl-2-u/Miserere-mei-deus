@@ -92,7 +92,9 @@ export function ironSecondLanding(
     if (!hammer || !die || sent <= 0 || state.enemy.health <= 0 || state.player.health <= 0) {
         return { state, events: [] };
     }
-    const hit = landExtraDeal(state, cardId, sent, own.preVuln, isProgramCard(cardId));
+    // The cap cuts the whole hit, so WARD's share shrinks with it and VULNERABLE's part still passes.
+    const preVuln = Math.floor((own.preVuln * sent) / own.sent);
+    const hit = landExtraDeal(state, cardId, sent, preVuln, isProgramCard(cardId));
     const events: CombatEvent[] = [ironFired(hammer, hit.dealt), ...hit.events];
     const next = spendSecondDie(hit.state, die, events);
     return { state: markTurn(next, { hammerUsed: true }), events };
