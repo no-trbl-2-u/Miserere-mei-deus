@@ -7,8 +7,10 @@ its last chunk closes. Write nothing else here.
 ## Acceptance
 
 - **A37** `measured-drift-by-design` is guarded: a test, hook or lint fails on the trap, and its footgun line says `guarded by` it.
+- **A38** `pr-shots-upload-refused` is guarded: a test, hook or lint fails on the trap, and its footgun line says `guarded by` it.
 
 ## Chunks
-Measure: 1 open · 36 closed · next A38
+Measure: 2 open · 36 closed · next A39
 
+- [ ] **99.38** Automate footgun `pr-shots-upload-refused` (seen 2×): a test, hook or lint, then mark it guarded · S · closes A38 · needs —
 - [ ] **99.37** Automate footgun `measured-drift-by-design` (seen 2×): a test, hook or lint, then mark it guarded · S · closes A37 · needs —
