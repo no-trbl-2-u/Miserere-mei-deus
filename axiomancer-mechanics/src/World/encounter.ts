@@ -18,6 +18,7 @@ import { deepClone } from '../Utils';
 import { EnemiesByMap } from '../Enemy/enemy.library';
 import { DEFAULT_XP_BY_DIFFICULTY, enemyVitae } from '../Enemy';
 import { MapName } from './map.library';
+import { paidAtMapShare } from './map-experience';
 import { MapNode, Encounter } from './types';
 import type { BaseStats } from '../Character/types';
 
@@ -172,7 +173,8 @@ export interface GenerateEncounterOptions {
  *      generator throws — the world layer guarantees populated maps.
  *   3. Optionally filter by `options.difficulty`.
  *   4. Pick one enemy uniformly from the filtered pool.
- *   5. Scale its level to the Q6 band relative to `playerLevel`.
+ *   5. Scale its level to the Q6 band relative to `playerLevel`, its XP at
+ *      the map's share.
  *   6. Return a fresh `Encounter` carrying the deep-cloned, scaled enemy.
  *
  * The returned encounter's `origin` is `<mapName>:<nodeId>` so the world
@@ -211,7 +213,7 @@ export function generateEncounter(
 
     const picked = pickRandom(filtered, rng)!;
     const targetLevel = scaledEncounterLevel(picked, playerLevel, rng);
-    const scaled = scaleEnemyToLevel(picked, targetLevel);
+    const scaled = paidAtMapShare(scaleEnemyToLevel(picked, targetLevel), resolvedMap);
 
     return {
         enemies: [scaled],

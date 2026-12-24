@@ -22,6 +22,7 @@ import {
 import { isBeforeScene, resolveMapEvent } from '../MapEvents/resolve-map-event';
 import { takeTravel } from '../MapEvents/travel';
 import { BREAKWATER_ARRIVAL_LINES } from '../MapEvents/arrival-lines';
+import { BW_DOOR_LEVEL } from '../MapEvents/content';
 import { respawnElites } from '../elite-respawn';
 import { acceptQuestStep, resolveQuestNodeEvent, stepQuest, turnInQuestStep } from '../questline';
 import { carriedCount } from '../quest.engine';
@@ -219,6 +220,8 @@ describe('the chapter, windmill to far bank', () => {
         expect(s.quests.completed).toContain(STEPS.keep);
         expect(s.codex.storyBeats).toEqual(['bw-lamp', 'bw-sold-light', 'bw-wreck', 'bw-master', 'bw-log', 'bw-gate']);
         expect(relicsCarried(s)).toEqual([RELIC[1], RELIC[2], RELIC[3]]);
+        // The gate asks for the key alone: a player far under the Saint's level walks in.
+        expect(s.player.level).toBeLessThan(BW_DOOR_LEVEL);
         expect(legal(s)).toContain('bw-k2');
         s = gameReducer(s, { type: 'ACCEPT_QUEST_STEP', payload: { questline: LINE, step: 4 } });
 
@@ -243,7 +246,7 @@ describe('the chapter, windmill to far bank', () => {
         expect(s.quests.completed).toEqual([STEPS.fishermen, STEPS.lighthouse, STEPS.keep, STEPS.boss]);
         expect(relicsCarried(s)).toEqual([RELIC[1], RELIC[2], RELIC[3], RELIC[4]]);
         expect(relicLibrary.find(r => r.id === RELIC[1])?.relicSource).toBe('quest');
-        expect(s.player.experience).toBeGreaterThanOrEqual(xp0 + 4 * 40);
+        expect(s.player.experience).toBe(xp0 + 4 * 20);
 
         // ── The far bank: on to the Charcoal Wood ───────────────────────
         s = travelFrom(s, 'bw-b2');

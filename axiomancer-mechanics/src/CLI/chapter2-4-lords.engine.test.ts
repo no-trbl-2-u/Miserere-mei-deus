@@ -1,7 +1,7 @@
 /**
  * Hermetic checks on the region lords' search: the shipped library numbers are
- * the search's picks, each move's text says its numbers, the levels stay at the
- * arrival level, and the choice rule reads the band. No long simulation.
+ * the search's picks, each move's text says its numbers, the levels and the
+ * level a full clear arrives at are pinned, and the choice rule reads the band. No long simulation.
  */
 
 import { describe, expect, it } from 'vitest';
@@ -41,10 +41,10 @@ describe('the region lords\' shipped numbers', () => {
         });
     }
 
-    it('the levels stay at the arrival level', () => {
+    it('the levels stay put, and a full clear arrives one or two levels under them', () => {
         const lords = chapterFights().filter(f => f.foe.isBoss);
         expect(lords.map(f => [f.foe.slug, f.foe.level, f.playerLevel])).toEqual([
-            ['collier', 21, 21], ['beaconward', 27, 27], ['creditor', 31, 31],
+            ['collier', 21, 19], ['beaconward', 27, 26], ['creditor', 31, 30],
         ]);
     });
 });

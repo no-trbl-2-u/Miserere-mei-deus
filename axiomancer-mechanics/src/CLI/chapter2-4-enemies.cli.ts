@@ -257,14 +257,14 @@ function bloodPriceRates(enemy: Enemy, playerLevel: number, runs: number, seed: 
     return { plain: rate(plain!), half: rate(half!) };
 }
 
-/** Measures settings at the node's level, the foe's VITAE times `multiplier`. */
+/** Measures settings with player and foe both at the node's level, the foe's VITAE times `multiplier`. */
 export function bossSearch(
     runs: number, seeds: readonly number[], multiplier: number, settings: readonly BossSetting[] = BOSS_GRID,
 ): SearchRow[] {
     const boss = bossFight();
     return settings.map(setting => {
         const enemy = scaleEnemyVitae(scaleEnemyToLevel(retunedBoss(setting), boss.foe.level), multiplier);
-        return { ...setting, seeds: seeds.map(seed => bloodPriceRates(enemy, boss.playerLevel, runs, seed)) };
+        return { ...setting, seeds: seeds.map(seed => bloodPriceRates(enemy, boss.foe.level, runs, seed)) };
     });
 }
 
@@ -370,7 +370,7 @@ function bossSpreadTable(runs: number, seed: number, multiplier: number): string
     return [
         `| spread | ${decks.map(d => d.id).join(' | ')} |`,
         `|---|${decks.map(() => '---').join('|')}|`,
-        ...MEASURED_SPREADS.map(spread => `| ${spread} | ${decks.map(d => pct(harness(fighter(boss.playerLevel, spread, d), enemy, d, runs, seed).winRate)).join(' | ')} |`),
+        ...MEASURED_SPREADS.map(spread => `| ${spread} | ${decks.map(d => pct(harness(fighter(boss.foe.level, spread, d), enemy, d, runs, seed).winRate)).join(' | ')} |`),
     ];
 }
 
@@ -455,17 +455,17 @@ export function greyShortfall(grey: readonly number[]): number {
     return Math.max(0, ...grey.map(g => Math.max(GREY_BAND.atLeast - g, g - GREY_BAND.atMost)));
 }
 
-/** Measures a lord's settings at live VITAE and the even spread. */
+/** Measures a lord's settings against a player at his level, at live VITAE and the even spread. */
 export function lordSearch(
     slug: LordSlug, runs: number, seeds: readonly number[], settings: readonly BossSetting[] = LORD_GRIDS[slug],
 ): LordRow[] {
-    const { playerLevel } = lordFight(slug);
+    const { level } = lordFight(slug).foe;
     const grey = measuredDecks().find(d => d.id === 'grey')!;
     const mean = (xs: readonly number[]) => xs.reduce((a, b) => a + b, 0) / xs.length;
     return settings.map(setting => {
         const enemy = stagedLord(slug, setting, LIVE_ENCOUNTER_ENEMY_HP_MULTIPLIER);
         const rate = (deck: MeasuredDeckList, seed: number) =>
-            harness(fighter(playerLevel, 'even', deck), enemy, deck, runs, seed).winRate;
+            harness(fighter(level, 'even', deck), enemy, deck, runs, seed).winRate;
         const rates = seeds.map(seed => rate(grey, seed));
         const lanes = greyShortfall(rates) > 0
             ? {}
@@ -495,7 +495,7 @@ function lordBeforeAfter(slug: LordSlug, runs: number, seeds: readonly number[])
     const measure = (setting: BossSetting, seed: number) => {
         const staged = scaleEnemyToLevel(retunedLord(slug, setting), fight.foe.level);
         return new Map(measuredDecks().map(deck => {
-            const player = fighter(fight.playerLevel, 'even', deck);
+            const player = fighter(fight.foe.level, 'even', deck);
             const stats = harness(player, scaleEnemyVitae(staged, live), deck, runs, seed);
             const pacing = simulatePacing({
                 player, enemy: staged, deck: deck.cards, policy: 'witness', runs, startSeed: seed, enemyHpMultiplier: live,
@@ -579,7 +579,7 @@ export function renderReport(o: { runs: number; seed: number; commit: string; da
         '## The Act Boss\'s numbers',
         '',
         `The band: \`${HALF_DECK}\` wins more than ${pct(BOSS_BAND.halfAbove)} and \`${PLAIN_DECK}\` wins ${pct(BOSS_BAND.plainAtMost)} or less, at the even spread and live VITAE.`,
-        `The node is pinned at L${boss.foe.level}, the player's level there. Searched ${BOSS_GRID.length} settings, factors on his first VITAE (${BOSS_BASE.vitae} at library level) and on every damage and WARD digit, each on seeds ${seeds.join(' and ')}. A setting's shortfall is read on its worst seed.`,
+        `The node is pinned at L${boss.foe.level}; the player is set at that level. Searched ${BOSS_GRID.length} settings, factors on his first VITAE (${BOSS_BASE.vitae} at library level) and on every damage and WARD digit, each on seeds ${seeds.join(' and ')}. A setting's shortfall is read on its worst seed.`,
         '',
         worstShortfall(best) === 0
             ? `**A setting gives the band on every searched seed:** VITAE x${best.vitae}, digits x${best.digits} (${rates(best)}).`
