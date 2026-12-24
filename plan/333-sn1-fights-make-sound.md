@@ -84,6 +84,7 @@ Measure: 4 open · 0 closed · next A5
   - Look up `expo-audio`'s current API (Context7) before writing the player.
 - [ ] **333.2** Seven public-domain placeholder sounds, each with its record · S · closes A2 · needs 333.1 · alias: SN1b
   - Owns: `axiomancer-mobile/assets/audio/` (seven files, `provenance.json`), `docs/licences/`, `sound.engine.ts` (the asset column).
+  - If 331.2 has landed, regenerate its credits data in this PR so the seven files are credited.
 - [ ] **333.3** Fights and hazards play them · M · closes A3, A4 · needs 333.2, 334.1 · alias: SN1c
   - Owns: new mobile `state/combat/useCombatSounds.ts` and its test, `components/combat/encounter/CombatEncounterPanel.tsx`, `components/combat/encounter/CombatBoard.tsx`, `components/hazard/HazardBoard.tsx`, one e2e test.
   - Needs 334.1 only because both edit `CombatEncounterPanel.tsx`.
