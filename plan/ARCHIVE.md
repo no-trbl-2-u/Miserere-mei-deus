@@ -1058,3 +1058,4 @@
 - 2026-12-24 · 334.2 (alias: FH1b) · The fight teaches four things, one short line at a time · f6cfa8e9..c89189cd (#2268)
 - 2026-12-24 · 335.2 (alias: DB1b) · Full runs meet the Saint at level 8 to 10 · d2125b8d..a5364002 (#2260)
 - 2026-12-24 · 334 · spec complete: The fight explains itself: one hint at a time, and a restarted fight says so · axiomancer-mobile/state/e2e/play-hints.engine.test.tsx · deleted in (this commit)
+- 2026-12-24 · 335.4 (alias: DB1d) · Later lords are reported before and after the cut · b3bc186f..b3bc186f (#2264)

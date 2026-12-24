@@ -63,7 +63,6 @@
 
 - **A4** After 335.3, full-run bots that reach the Saint win 65% to 75% overall, each persona between 50% and 90%, over at least 200 runs; the report is committed.
 - **A5** T's played verdict on the Saint is recorded in the combat-playtest report before the merge.
-- **A6** A report shows each later chapter lord's arrival level and win rate before and after the cut.
 
 ## Open questions
 
@@ -73,10 +72,8 @@ Calls T left open, each with the default this spec builds. Merging the plot PR a
 
 ## Chunks
 
-Measure: 3 open · 3 closed · next A7
+Measure: 2 open · 4 closed · next A7
 
 - [ ] **335.3** Tune the Saint Beneath to about 70% for bots that reach it · M · closes A4, A5 · needs — · alias: DB1c
   - Owns: `Enemy/enemy.library.ts` (the Saint's entry and moves), its tests, `docs/reports/sim/`, `docs/reports/measured/`, `docs/game-model.md`.
   - Rules change: label `review:rules-change`; T merges after playing it (`/combat-playtest`).
-- [ ] **335.4** Report the later chapters' lords after the cut · S · closes A6 · needs — · alias: DB1d
-  - Owns: `docs/reports/sim/` (one dated report). No source change.
