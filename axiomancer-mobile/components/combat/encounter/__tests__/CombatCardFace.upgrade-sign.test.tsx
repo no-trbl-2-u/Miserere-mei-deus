@@ -53,6 +53,26 @@ describe.each(FACES)('the upgrade sign on $name', (face) => {
 });
 
 describe('the upgrade sign', () => {
+    it('gives every foil gradient its own id, so two foil cards of different sizes never share one', () => {
+        const [card] = rewardCardVMs([RARE[3]]);
+        const settings = createSettingsStore({ storage: NO_STORAGE, initial: { reducedMotion: 'off' } });
+        const { tree } = withAllProviders(
+            <>
+                <CombatCardFace card={card} width={120} height={176} large={false} />
+                <CombatCardFace card={card} width={264} height={378} large />
+            </>,
+            { settings },
+        );
+        const { UNSAFE_root } = render(tree);
+        const gradientId = (n: { type: unknown; props: Record<string, unknown> }) => {
+            const id = n.props.id;
+            return typeof id === 'string' && 'gradientUnits' in n.props && typeof n.type !== 'string' && /^axmFoil(?!Rays)/.test(id) ? id : undefined;
+        };
+        const ids = UNSAFE_root.findAll((n: never) => gradientId(n) !== undefined).map((n: never) => gradientId(n)!);
+        expect(ids.length).toBeGreaterThan(0);
+        expect(new Set(ids).size).toBe(ids.length);
+    });
+
     it('keeps the foil on the painting: none in the name band or the PAID line', () => {
         draw(RARE[3]);
         expect(within(screen.getByTestId('combat-card-face-art-frame')).getByTestId('combat-card-face-foil-art')).toBeTruthy();
