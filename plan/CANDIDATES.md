@@ -180,7 +180,7 @@
 - conflicts: grey starter card art is 134.8's.
 
 ### [ ] [owner] [score 4.0] Sound: combat and hazards have no music
-- **Note (2026-12-24):** the effects half was plotted as SN1a to SN1c (spec 333; `/plot`, T in the session). T ruled no new music for now, so this row keeps only the music half.
+- **Note (2026-12-24):** the effects half was plotted as SN1a to SN1c (spec 333; `/plot`, T in the session). T ruled no new music for now, then gave fights and hazards a track (#2254), so only more or better music is left here.
 - proposed: 2026-11-14, T's `/messy` of the Chapter 1 gap audit; part plan `plan/chapter1-gaps.md` theme 8
 - trigger: T rules sound into Chapter 1's scope and names a source for the files.
 - source signals: `state/settings.ts` (the SFX volume setting, "no sound effect plays yet"); `music.engine.ts` (combat and hazard tracks null).

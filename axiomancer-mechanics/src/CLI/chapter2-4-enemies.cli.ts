@@ -603,7 +603,7 @@ export function renderReport(o: { runs: number; seed: number; commit: string; da
         ...LORD_SLUGS.flatMap(slug => lordSection(slug, record.runs, seeds)),
         '## The lords against the player\'s level',
         '',
-        `Each lord sits at the level a full clear brings to his door: ${lords.join('; ')}.`,
+        `The level a full clear brings to each lord's door, against the lord's own (the searches above set the player at the lord's level): ${lords.join('; ')}.`,
         '',
         '## At measured VITAE',
         '',

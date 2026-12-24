@@ -53,7 +53,7 @@ measurement (D57), not a gated baseline, and not calibrated against human solve 
 Phase HP6b. `pickChapterHazardPuzzles` takes the middle third of the ranking (ranks 11-20 of 30), picks six
 evenly spaced ranks and gives them to the six curve hazard nodes in story order, so each is harder than the one
 before. The clifftop chapel (`bw-l2`) is pinned to a free rank of the same third (`BREAKWATER_PINNED_HAZARD_RANKS`),
-a placeholder until T picks its puzzle. `BREAKWATER_HAZARD_PUZZLES` holds this table; a test fails if the two drift.
+the stand-in T kept there. `BREAKWATER_HAZARD_PUZZLES` holds this table; a test fails if the two drift.
 
 | order | node | place | candidate | label | rank | score | curve |
 |---|---|---|---|---|---|---|---|
