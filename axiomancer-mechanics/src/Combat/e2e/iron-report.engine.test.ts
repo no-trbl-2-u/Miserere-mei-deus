@@ -75,6 +75,20 @@ describe('the grid', () => {
         const reshared = [2, 0, 1].flatMap(k => ironCells({ ...options, shard: [k, 3] }));
         expect(ironReportMarkdown(reshared, meta)).toBe(report);
     });
+
+    it('marks each piece inside or over, and prints the limits, the figure past one and the firings', () => {
+        const meta = { commit: 'abc1234', date: '2026-01-01', seed: 1 };
+        const report = ironReportMarkdown([
+            cell(IRON_CONTROL), cell(HAMMER, { wins: 75 }), cell(HABIT, { firings: 250 }),
+        ], meta);
+        expect(report).toContain('## Cradle Hammer: over');
+        expect(report).toContain('## The Dark-Rule Habit: inside');
+        expect(report).toContain('**+25.0 over**');
+        expect(report).toMatch(/^\| The Dark-Rule Habit \| inside \|.*\| 2\.50 \| 60\.0% \|$/m);
+        expect(report).toContain('## Limits');
+        expect(report).toContain('rises by more than 10 points');
+        expect(report).toContain('fall by more than 25%');
+    });
 });
 
 describe('the limits', () => {

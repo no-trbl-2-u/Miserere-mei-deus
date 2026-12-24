@@ -78,6 +78,14 @@ describe('buildCharacterSelectVM', () => {
         }
     });
 
+    it('keeps the all-locked line after a square is tapped', () => {
+        for (const vm of [buildCharacterSelectVM([], 'locked-2'), buildCharacterSelectVM([def('a')], 'locked-2', true)]) {
+            expect(vm.selected).toBeNull();
+            expect(vm.lockedLine).toBe('Every square is locked.');
+            expect(flat(vm.rows)).toHaveLength(8);
+        }
+    });
+
     it('grows a third row past eight characters', () => {
         const roster = Array.from({ length: 9 }, (_, i) => def(`c${i}`));
         expect(buildCharacterSelectVM(roster).rows).toHaveLength(3);

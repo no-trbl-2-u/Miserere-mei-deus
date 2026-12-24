@@ -14,7 +14,7 @@ import { selectBestiary } from '@mechanics';
 import type { Bestiary } from '@mechanics';
 
 import FoeEntryScreen from '@/app/foes/[slug]';
-import { buildFoeEntry } from '@/state/presenters/foes.engine';
+import { buildFoeEntry, swipeEntryStep } from '@/state/presenters/foes.engine';
 import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 import { withAllProviders } from '@/test-utils/withAllProviders';
@@ -221,5 +221,16 @@ describe('/foes/<slug>: an unmet entry', () => {
     it('an unknown slug shows only a way back', () => {
         mount({}, { slug: 'nobody' });
         expect(screen.getByTestId('foe-entry-missing')).toBeTruthy();
+    });
+});
+
+describe('swipeEntryStep', () => {
+    it('steps on a long sideways drag and never on a short, vertical or diagonal one', () => {
+        expect(swipeEntryStep(-120, 5)).toBe(1);
+        expect(swipeEntryStep(120, -5)).toBe(-1);
+        expect(swipeEntryStep(-5, 0)).toBe(0);
+        expect(swipeEntryStep(0, 300)).toBe(0);
+        expect(swipeEntryStep(-120, 120)).toBe(0);
+        expect(swipeEntryStep(120, 400)).toBe(0);
     });
 });

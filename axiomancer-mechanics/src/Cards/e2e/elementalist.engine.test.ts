@@ -305,6 +305,27 @@ describe('the lines T voted on 2026-12-23', () => {
         expect(after.program!.exiled).toContain(idOf('P-05'));
     });
 
+    it('P-05 PAID is soaked by WARD and raised by VULNERABLE, as any DEAL', () => {
+        const dealt = (patch: (s: CombatEncounterState) => CombatEncounterState) => {
+            const s = patch(withWeather(fight([idOf('P-05')]), { storm: 5 }));
+            return s.enemy.health - play(s, 't0', true).enemy.health;
+        };
+        expect(dealt(s => ({ ...s, enemyWords: { ...s.enemyWords!, ward: 4 } }))).toBe(6);
+        const vulnerable = { effectId: 'debuff_vulnerable', remainingDuration: 2, intensity: 50, appliedAt: 1, tier: 1 as const };
+        expect(dealt(s => ({ ...s, enemy: { ...s.enemy, effects: [vulnerable] } }))).toBe(15);
+    });
+
+    it('the FREE lines lay on the foe the weather they print', () => {
+        const laid = (slot: string) => {
+            const w = weather(play(fight([idOf(slot)]), 't0', false));
+            return { inferno: w['foe-inferno'], blizzard: w.blizzard, storm: w.storm };
+        };
+        expect(laid('P-05')).toEqual({ inferno: 0, blizzard: 0, storm: 2 });
+        expect(laid('P-08')).toEqual({ inferno: 0, blizzard: 2, storm: 1 });
+        expect(laid('P-09')).toEqual({ inferno: 2, blizzard: 0, storm: 1 });
+        expect(laid('M-04')).toEqual({ inferno: 1, blizzard: 1, storm: 1 });
+    });
+
     it('P-08 PAID doubles both and is not EXILEd', () => {
         const after = play(withWeather(fight([idOf('P-08')]), { blizzard: 3, storm: 2 }), 't0', true);
         expect([weather(after).blizzard, weather(after).storm]).toEqual([6, 4]);
