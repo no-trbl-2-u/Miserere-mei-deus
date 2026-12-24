@@ -65,8 +65,8 @@ line goes; each line is a lock that times out:
 `- **<NN.k>** · <reason> · since: <date> · until: <date or
 condition> · max_age: 14d`, an optional `· fallback: release`).
 Every chunk only T can do is here: the attended ones and the
-owner-led sessions (D88). An `until:` date is the deadline Item
-that names the chunk (`plan/deadlines.md`); past it, or past
+owner-led sessions (D88). An `until:` date is the chunk's
+deadline; past it, or past
 `max_age`, the loop asks T once (an issue), never releases it:
 
 
@@ -151,7 +151,6 @@ plan/
 ├── ARCHIVE.md       # one line per finished chunk; append-only
 ├── nexus.lock       # the nexus kit version this plan follows
 ├── bearings.md      # standing context; its ## Loop knobs block is v2's
-├── deadlines.md     # the deadline plan (Items name chunk aliases)
 ├── AUDIT.md · CRITIQUE.md · CANDIDATES.md   # the queues
 ├── NEEDS_T.md       # fixes only T can make (D94)
 ├── reflexes.md      # the short always-read list (the Retro's memory is identity/footguns.md)

@@ -93,7 +93,7 @@ presses Submit; the verdict lands in D1, and a session reads it back with no cop
 
 ### Verify gate
 
-`npm run verify -w backend`, the root `npm test`, `node scripts/check-deadlines.mjs`. The deploy workflow applies
+`npm run verify -w backend`, the root `npm test`. The deploy workflow applies
 `0003` on merge.
 
 ### Commit body template
