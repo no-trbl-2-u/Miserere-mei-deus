@@ -99,6 +99,136 @@
 
 ## Pending
 
+### [ ] [content] measured drift: bw-t1/coralback grey+bare meanRounds 5.0 -> 7.1 (body-mind, 2026-12-24)
+- issue: #2274
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-t1/coralback with the grey+bare deck (body-mind spread) from 5.0 at af22bf232 to 7.1 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body 4.5 -> 7.1 at a45f47c9f
+
+### [ ] [content] measured drift: bw-t3/brine-widow grey+bare meanRounds 3.2 -> 5.9 (even, 2026-12-24)
+- issue: #2275
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-t3/brine-widow with the grey+bare deck (even spread) from 3.2 at af22bf232 to 5.9 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 2.8 -> 5.6 at a45f47c9f
+- evidence 2026-12-24: body 2.4 -> 4.7 at a45f47c9f
+
+### [ ] [content] measured drift: bw-t3/brine-widow grey meanRounds 2.5 -> 4.6 (body-mind, 2026-12-24)
+- issue: #2276
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-t3/brine-widow with the grey deck (body-mind spread) from 2.5 at af22bf232 to 4.6 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
+### [ ] [content] measured drift: bw-h7/brine-widow grey+bare meanRounds 3.0 -> 5.0 (even, 2026-12-24)
+- issue: #2277
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-h7/brine-widow with the grey+bare deck (even spread) from 3.0 at af22bf232 to 5.0 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
+### [ ] [content] measured drift: bw-t6/coralback grey meanRounds 3.2 -> 5.6 (even, 2026-12-24)
+- issue: #2278
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-t6/coralback with the grey deck (even spread) from 3.2 at af22bf232 to 5.6 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 2.7 -> 5.0 at a45f47c9f
+- evidence 2026-12-24: body 2.3 -> 4.7 at a45f47c9f
+
+### [ ] [content] measured drift: bw-t6/coralback grey+bare meanRounds 3.8 -> 8.2 (even, 2026-12-24)
+- issue: #2279
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-t6/coralback with the grey+bare deck (even spread) from 3.8 at af22bf232 to 8.2 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 3.2 -> 6.7 at a45f47c9f
+- evidence 2026-12-24: body 2.6 -> 6.0 at a45f47c9f
+
+### [ ] [content] measured drift: bw-l1/bilge-stalker grey+bare meanRounds 3.7 -> 6.3 (even, 2026-12-24)
+- issue: #2280
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-l1/bilge-stalker with the grey+bare deck (even spread) from 3.7 at af22bf232 to 6.3 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 3.2 -> 5.4 at a45f47c9f
+- evidence 2026-12-24: body 2.6 -> 5.0 at a45f47c9f
+
+### [ ] [content] measured drift: bw-c1/cave-choir grey meanRounds 3.9 -> 6.5 (even, 2026-12-24)
+- issue: #2281
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-c1/cave-choir with the grey deck (even spread) from 3.9 at af22bf232 to 6.5 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 3.4 -> 5.4 at a45f47c9f
+- evidence 2026-12-24: body 2.7 -> 4.8 at a45f47c9f
+
+### [ ] [content] measured drift: bw-c1/cave-choir grey+bare meanRounds 4.5 -> 8.4 (even, 2026-12-24)
+- issue: #2282
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-c1/cave-choir with the grey+bare deck (even spread) from 4.5 at af22bf232 to 8.4 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 3.8 -> 6.4 at a45f47c9f
+- evidence 2026-12-24: body 3.0 -> 5.6 at a45f47c9f
+
+### [ ] [content] measured drift: bw-d1/net-mender grey meanRounds 3.1 -> 5.3 (even, 2026-12-24)
+- issue: #2283
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-d1/net-mender with the grey deck (even spread) from 3.1 at af22bf232 to 5.3 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
+### [ ] [content] measured drift: bw-d1/net-mender grey+bare meanRounds 3.6 -> 6.9 (even, 2026-12-24)
+- issue: #2284
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-d1/net-mender with the grey+bare deck (even spread) from 3.6 at af22bf232 to 6.9 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 3.1 -> 5.5 at a45f47c9f
+
+### [ ] [content] measured drift: bw-l4/lamplighter grey meanRounds 4.6 -> 7.4 (even, 2026-12-24)
+- issue: #2285
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-l4/lamplighter with the grey deck (even spread) from 4.6 at af22bf232 to 7.4 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 4.3 -> 6.6 at a45f47c9f
+- evidence 2026-12-24: body 3.3 -> 5.7 at a45f47c9f
+
+### [ ] [content] measured drift: bw-l4/lamplighter grey+bare meanRounds 5.2 -> 9.3 (even, 2026-12-24)
+- issue: #2286
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-l4/lamplighter with the grey+bare deck (even spread) from 5.2 at af22bf232 to 9.3 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 4.9 -> 7.8 at a45f47c9f
+- evidence 2026-12-24: body 3.7 -> 6.6 at a45f47c9f
+
+### [ ] [content] measured drift: cw-17/collier blood-price lowestVitaeFractionP10 0.49 -> 0.33 (body, 2026-12-24)
+- issue: #2287
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for cw-17/collier with the blood-price deck (body spread) from 0.49 at af22bf232 to 0.33 at a45f47c9f (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+
 ### [ ] [debt] `CombatBoard.tsx:1544`: `intentShown: !!vm.enemy.intent` is always true: `CombatEncounterVM.intent` is non-optional and… (PR #2268 review, 2026-12-24)
 - category: debt
 - impact: 5
@@ -281,6 +411,7 @@
 - detail: the measured-truth run moved winRate for cw-17/collier with the grey+bare deck (even spread) from 29% at 00b81fc to 66% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
 - next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
 - evidence 2026-12-24: body-mind 69% -> 96% at e1cca02
+- evidence 2026-12-24: body-mind 96% -> 75% at a45f47c9f
 
 ### [ ] [content] measured drift: cw-17/collier grey+bare meanRounds 13.7 -> 10.3 (even, 2026-12-24)
 - issue: #2212
@@ -310,6 +441,7 @@
 - detail: the measured-truth run moved lowestVitaeFractionP10 for cw-17/collier with the grey deck (body-mind spread) from 0.00 at 00b81fc to 0.19 at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
 - next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
 - evidence 2026-12-24: body 0.20 -> 0.42 at e1cca02
+- evidence 2026-12-24: body-mind 0.19 -> 0.00 at a45f47c9f
 
 ### [ ] [content] measured drift: cw-17/collier grey+bare lowestVitaeFractionP10 0.13 -> 0.30 (body, 2026-12-24)
 - issue: #2215
@@ -370,6 +502,7 @@
 - next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
 - evidence 2026-12-24: body-mind 44% -> 93% at e1cca02
 - evidence 2026-12-24: body 55% -> 99% at e1cca02
+- evidence 2026-12-24: even 83% -> 68% at a45f47c9f
 
 ### [ ] [content] measured drift: ld-16/creditor blood-price meanRounds 18.6 -> 7.5 (even, 2026-12-24)
 - issue: #2222
@@ -500,6 +633,7 @@
 - ease: 3
 - detail: the measured-truth run moved winRate for ld-16/creditor with the grey+bare deck (body spread) from 0% at 00b81fc to 33% at e1cca02 (`docs/reports/measured/history.jsonl`, `latest.md`).
 - next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body 33% -> 22% at a45f47c9f
 
 ### [ ] [debt] `measured-truth.mjs:135`: `gh issue list --search` uses the lagging text-search index (loop-issue.mjs lists by `--label` for… (PR #2236 review, 2026-12-24)
 - category: debt
