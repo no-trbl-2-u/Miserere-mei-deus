@@ -99,6 +99,244 @@
 
 ## Pending
 
+### [ ] [content] measured drift: bw-k2/saint-beneath grey winRate 100% -> 7% (even, 2026-12-24)
+- issue: #2289
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the grey deck (even spread) from 100% at a45f47c9f to 7% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 100% -> 18% at bd100a8
+- evidence 2026-12-24: body 99% -> 30% at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath grey lowestVitaeFractionP10 0.54 -> 0.00 (even, 2026-12-24)
+- issue: #2290
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the grey deck (even spread) from 0.54 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.55 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.55 -> 0.00 at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath blood-price winRate 93% -> 19% (even, 2026-12-24)
+- issue: #2291
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the blood-price deck (even spread) from 93% at a45f47c9f to 19% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 94% -> 18% at bd100a8
+- evidence 2026-12-24: body 93% -> 20% at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath blood-price lowestVitaeFractionP10 0.21 -> 0.00 (even, 2026-12-24)
+- issue: #2292
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the blood-price deck (even spread) from 0.21 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.30 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.27 -> 0.00 at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath elementalist lowestVitaeFractionP10 0.80 -> 0.36 (even, 2026-12-24)
+- issue: #2293
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the elementalist deck (even spread) from 0.80 at a45f47c9f to 0.36 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.83 -> 0.33 at bd100a8
+- evidence 2026-12-24: body 0.84 -> 0.42 at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath defender winRate 100% -> 83% (even, 2026-12-24)
+- issue: #2294
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the defender deck (even spread) from 100% at a45f47c9f to 83% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 100% -> 83% at bd100a8
+- evidence 2026-12-24: body 100% -> 81% at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath defender lowestVitaeFractionP10 0.79 -> 0.00 (even, 2026-12-24)
+- issue: #2295
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the defender deck (even spread) from 0.79 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.76 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.74 -> 0.00 at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath merciful winRate 95% -> 48% (even, 2026-12-24)
+- issue: #2296
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the merciful deck (even spread) from 95% at a45f47c9f to 48% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 96% -> 46% at bd100a8
+- evidence 2026-12-24: body 95% -> 46% at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath merciful lowestVitaeFractionP10 0.58 -> 0.00 (even, 2026-12-24)
+- issue: #2297
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the merciful deck (even spread) from 0.58 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.61 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.56 -> 0.00 at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath blood-price+half winRate 94% -> 20% (even, 2026-12-24)
+- issue: #2298
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the blood-price+half deck (even spread) from 94% at a45f47c9f to 20% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 93% -> 24% at bd100a8
+- evidence 2026-12-24: body 92% -> 25% at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath blood-price+half lowestVitaeFractionP10 0.33 -> 0.00 (even, 2026-12-24)
+- issue: #2299
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the blood-price+half deck (even spread) from 0.33 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.36 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.32 -> 0.00 at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath grey+bare winRate 100% -> 0% (even, 2026-12-24)
+- issue: #2300
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the grey+bare deck (even spread) from 100% at a45f47c9f to 0% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 100% -> 5% at bd100a8
+- evidence 2026-12-24: body 100% -> 14% at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath grey+bare lowestVitaeFractionP10 0.49 -> 0.00 (even, 2026-12-24)
+- issue: #2301
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the grey+bare deck (even spread) from 0.49 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.51 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.54 -> 0.00 at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath grey+bare meanRounds 32.6 -> 26.3 (even, 2026-12-24)
+- issue: #2302
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-k2/saint-beneath with the grey+bare deck (even spread) from 32.6 at a45f47c9f to 26.3 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 25.8 -> 22.7 at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath elementalist~20of30 winRate 100% -> 86% (even, 2026-12-24)
+- issue: #2303
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the elementalist~20of30 deck (even spread) from 100% at a45f47c9f to 86% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 100% -> 85% at bd100a8
+- evidence 2026-12-24: body 100% -> 85% at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath elementalist~20of30 lowestVitaeFractionP10 0.82 -> 0.00 (even, 2026-12-24)
+- issue: #2304
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the elementalist~20of30 deck (even spread) from 0.82 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.81 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.81 -> 0.00 at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath elementalist~20of30 meanRounds 7.9 -> 10.2 (even, 2026-12-24)
+- issue: #2305
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-k2/saint-beneath with the elementalist~20of30 deck (even spread) from 7.9 at a45f47c9f to 10.2 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 7.6 -> 9.8 at bd100a8
+- evidence 2026-12-24: body 7.4 -> 9.8 at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath defender~20of30 winRate 100% -> 83% (even, 2026-12-24)
+- issue: #2306
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the defender~20of30 deck (even spread) from 100% at a45f47c9f to 83% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 100% -> 82% at bd100a8
+- evidence 2026-12-24: body 100% -> 81% at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath defender~20of30 lowestVitaeFractionP10 0.77 -> 0.00 (even, 2026-12-24)
+- issue: #2307
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the defender~20of30 deck (even spread) from 0.77 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.77 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.74 -> 0.00 at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath merciful~20of30 winRate 100% -> 48% (even, 2026-12-24)
+- issue: #2308
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the merciful~20of30 deck (even spread) from 100% at a45f47c9f to 48% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 99% -> 51% at bd100a8
+- evidence 2026-12-24: body 99% -> 50% at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath merciful~20of30 lowestVitaeFractionP10 0.78 -> 0.00 (even, 2026-12-24)
+- issue: #2309
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the merciful~20of30 deck (even spread) from 0.78 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.79 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.77 -> 0.00 at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath mixed~20of60 winRate 96% -> 35% (even, 2026-12-24)
+- issue: #2310
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved winRate for bw-k2/saint-beneath with the mixed~20of60 deck (even spread) from 96% at a45f47c9f to 35% at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 95% -> 34% at bd100a8
+- evidence 2026-12-24: body 96% -> 35% at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath mixed~20of60 lowestVitaeFractionP10 0.50 -> 0.00 (even, 2026-12-24)
+- issue: #2311
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved lowestVitaeFractionP10 for bw-k2/saint-beneath with the mixed~20of60 deck (even spread) from 0.50 at a45f47c9f to 0.00 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body-mind 0.51 -> 0.00 at bd100a8
+- evidence 2026-12-24: body 0.51 -> 0.00 at bd100a8
+
+### [ ] [content] measured drift: bw-k2/saint-beneath mixed~20of60 meanRounds 10.3 -> 12.4 (body-mind, 2026-12-24)
+- issue: #2312
+- category: content
+- impact: 4
+- ease: 3
+- detail: the measured-truth run moved meanRounds for bw-k2/saint-beneath with the mixed~20of60 deck (body-mind spread) from 10.3 at a45f47c9f to 12.4 at bd100a8 (`docs/reports/measured/history.jsonl`, `latest.md`).
+- next: T's call. A balance drift is fixed by retuning a card, deck or enemy, which `/iterate` may not do (D88, D99); this row waits for a brief T approves. `/iterate` may bisect the commits between the two history lines and add what it finds here, nothing more.
+- evidence 2026-12-24: body 10.0 -> 12.1 at bd100a8
+
 ### [ ] [process] `335.3.md:2`: `close: 335.3` closes the chunk, which closes A4 and A5 in spec 335; the PR body leaves A5 (T's… (PR #2266 review, 2026-12-24)
 - category: process
 - impact: 5
