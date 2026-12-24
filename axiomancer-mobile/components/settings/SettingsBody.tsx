@@ -7,6 +7,7 @@
  * `<ThemeSwitcher>` component.
  *
  * RULES GLOSSARY opens a sheet of the rules a card's short lines lean on.
+ * CREDITS opens a sheet of whose icons, art, music and fonts are in the game.
  *
  * One row exists only inside a run (the store has an active slot):
  * SAVE & RETURN TO TITLE (writes the chronicle, then lands on the menu).
@@ -25,6 +26,7 @@ import { OptionRow } from '@/components/menu/OptionRow';
 import { StepperRow } from '@/components/menu/StepperRow';
 import { KitDivider, KitHeader } from '@/components/experience/KitBackdrop';
 import { LOOKS } from '@/components/experience/looks';
+import { CreditsSheet } from '@/components/settings/CreditsSheet';
 import { RulesGlossarySheet } from '@/components/settings/RulesGlossarySheet';
 import { ScreenBg } from '@/components/ScreenBg';
 import { SectionLabel } from '@/components/SectionLabel';
@@ -80,6 +82,7 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
 
     const [confirmReset, setConfirmReset] = useState(false);
     const [rulesOpen, setRulesOpen] = useState(false);
+    const [creditsOpen, setCreditsOpen] = useState(false);
     const [feedbackOpen, setFeedbackOpen] = useState(false);
     const [thanks, setThanks] = useState(false);
 
@@ -202,6 +205,15 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
                     place="O-07"
                 />
 
+                {heading(SETTINGS_COPY.sections.about, 'quatrefoil', 'divider-plain-brass')}
+                <MenuButton
+                    label={SETTINGS_COPY.credits}
+                    hint={SETTINGS_COPY.creditsHint}
+                    onPress={() => setCreditsOpen(true)}
+                    testID="settings-credits"
+                    place="O-07"
+                />
+
                 {FEEDBACK_ENABLED ? (
                     <>
                         {heading(SETTINGS_COPY.sections.feedback, 'quatrefoil', 'divider-plain-brass')}
@@ -231,6 +243,8 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
             <DevToolsLink />
 
             <RulesGlossarySheet visible={rulesOpen} onClose={() => setRulesOpen(false)} />
+
+            <CreditsSheet visible={creditsOpen} onClose={() => setCreditsOpen(false)} />
 
             <FeedbackSheet
                 visible={feedbackOpen}

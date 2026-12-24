@@ -4,7 +4,7 @@
  */
 
 import React from 'react';
-import { act, fireEvent, render, screen } from '@testing-library/react-native';
+import { act, fireEvent, render, screen, within } from '@testing-library/react-native';
 import { afterEach, beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 import SettingsTabScreen from '@/app/(tabs)/settings/index';
@@ -130,6 +130,35 @@ describe('rows that do nothing yet', () => {
         expect(screen.queryByText(/STORY/)).toBeNull();
         expect(screen.queryByTestId('settings-feedback')).toBeNull();
         expect(screen.queryByText(/FEEDBACK/)).toBeNull();
+    });
+});
+
+describe('CREDITS', () => {
+    it.each([
+        ['the route host', SettingsScreen],
+        ['the tab host', SettingsTabScreen],
+    ])('%s opens a sheet with the four groups in order and closes it', (_name, Screen) => {
+        mount(false, Screen);
+        expect(screen.queryByTestId('credits-sheet-list')).toBeNull();
+        act(() => { fireEvent.press(screen.getByTestId('settings-credits')); });
+        const groups = screen.getAllByTestId(/^credits-sheet-group-/);
+        expect([...new Set(groups.map((g) => g.props.testID))]).toEqual(
+            ['icons', 'art', 'music', 'fonts'].map((id) => `credits-sheet-group-${id}`),
+        );
+        for (const id of ['icons', 'art', 'music', 'fonts']) {
+            const group = screen.getByTestId(`credits-sheet-group-${id}`);
+            expect(within(group).getAllByTestId('credits-sheet-line').length).toBeGreaterThan(0);
+        }
+        act(() => { fireEvent.press(screen.getByTestId('credits-sheet-close')); });
+        expect(screen.queryByTestId('credits-sheet-list')).toBeNull();
+    });
+
+    it('prints the game-icons attribution and its licence', () => {
+        mount(false);
+        act(() => { fireEvent.press(screen.getByTestId('settings-credits')); });
+        const icons = screen.getByTestId('credits-sheet-group-icons');
+        expect(within(icons).getByText('Icons made by Delapouite, Lorc, Sbed, Skoll')).toBeTruthy();
+        expect(within(icons).getByText('CC BY 3.0')).toBeTruthy();
     });
 });
 

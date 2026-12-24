@@ -1,0 +1,14 @@
+{
+  "generated_by": "ai-generated",
+  "date": "2026-10-30",
+  "tool": "Suno",
+  "license": "UNRESOLVED",
+  "license_note": "Read from the mp3's own tags: \"made with suno\", created 2026-10-30. The tags name no licence, and the Suno plan the track was made under is not recorded.",
+  "source": "https://suno.com/song/653915e0-9038-4ecb-b469-430e396eeb1f",
+  "covers": [
+    "miserere-theme.mp3"
+  ],
+  "used_by": [
+    "components/BackgroundMusic.tsx"
+  ]
+}
