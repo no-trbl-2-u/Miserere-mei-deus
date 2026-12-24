@@ -179,26 +179,13 @@
 - proposed scope: 1 phase once T picks the art; each is a file swap and a provenance line.
 - conflicts: grey starter card art is 134.8's.
 
-### [ ] [owner] [score 4.0] Sound: no effect plays, and combat and hazards have no music
+### [ ] [owner] [score 4.0] Sound: combat and hazards have no music
+- **Note (2026-12-24):** the effects half was plotted as SN1a to SN1c (spec 333; `/plot`, T in the session). T ruled no new music for now, so this row keeps only the music half.
 - proposed: 2026-11-14, T's `/messy` of the Chapter 1 gap audit; part plan `plan/chapter1-gaps.md` theme 8
 - trigger: T rules sound into Chapter 1's scope and names a source for the files.
 - source signals: `state/settings.ts` (the SFX volume setting, "no sound effect plays yet"); `music.engine.ts` (combat and hazard tracks null).
 - proposed scope: 2 phases. An effect player on the existing audio module with a short list of moments (card played, die rolled, hit, VITAE lost, reward); tracks for combat and hazards.
 - conflicts: none. Open question 3 of the part plan.
-
-### [ ] [owner] [score 5.0] Chapter 1 is too easy: the sim reaches the Saint Beneath at level 14 to 18
-- proposed: 2026-11-14, T's `/messy` of the Chapter 1 gap audit; part plan `plan/chapter1-gaps.md` theme 9
-- trigger: before the Chapter 1 release check.
-- source signals: `docs/reports/sim/latest.md` (2026-11-14, 20 of 20 clears); `docs/reports/measured/latest.md` (stamp c45ddb8, 92 to 100% wins); the level 5 Coralback at `bw-t6`.
-- proposed scope: 1 measuring phase the loop can build (where each level comes from, and the XP curve that reaches the boss at a level T names), then T's tuning pass (D88).
-- conflicts: no balance baseline is gated (D57); this stays a measurement.
-
-### [ ] [owner] [score 4.5] Nothing teaches a first fight, dice or a hazard
-- proposed: 2026-11-14, T's `/messy` of the Chapter 1 gap audit; part plan `plan/chapter1-gaps.md` theme 10
-- trigger: a first-time player on the preview build.
-- source signals: R10d removed every tutorial window; open readability rows in `plan/CRITIQUE.md` and this file (PHASE labels, hand names at 375 px, printed numbers against landed ones).
-- proposed scope: T pitches the manner first (a guided first fight, or hints as needed), then 1 to 2 phases.
-- conflicts: none. Open question 5 of the part plan.
 
 ### [ ] [owner] [score 3.5] The spare-or-finish choice: how often, for whom, and where the finish line shows
 - proposed: 2026-11-14, T's `/messy` of the Chapter 1 gap audit; part plan `plan/chapter1-gaps.md` theme 11
@@ -206,20 +193,6 @@
 - source signals: story ruling 4 ("each time"); the engine's 15% roll on normal foes (phase MR1c); the finish line has no screen.
 - proposed scope: 1 phase after T rules the frequency. The lines are text and stay with T's text work.
 - conflicts: the game model's "no alternate wins" stands; a spare is still a win.
-
-### [ ] [owner] [score 3.0] A restart mid-fight starts the fight over
-- proposed: 2026-11-14, T's `/messy` of the Chapter 1 gap audit; part plan `plan/chapter1-gaps.md` theme 12
-- trigger: a tester loses a fight's progress to an app close.
-- source signals: `axiomancer-mobile/state/e2e/mid-fight-resume.engine.test.tsx` asserts the restart.
-- proposed scope: 1 phase: check resume in a hazard puzzle and on each event screen, then either restore the fight or say on screen that it restarted.
-- conflicts: save compatibility (AGENTS.md § Building a phase).
-
-### [ ] [owner] [score 3.0] Release marks: the version reads 1.0.0 and 1.9.0, and the Clifftop chapel's hazard is a placeholder pick
-- proposed: 2026-11-14, T's `/messy` of the Chapter 1 gap audit; part plan `plan/chapter1-gaps.md` theme 13
-- trigger: Chapter 1 complete (the plan names v0.9.0 for it).
-- source signals: `axiomancer-mobile/app.json`, `axiomancer-mobile/package.json`; `World/Hazard/puzzle/breakwater-puzzles.ts` ("a placeholder pick until T chooses").
-- proposed scope: 1 small phase for the version, with a test that the two files agree; the hazard pick is T's.
-- conflicts: none.
 
 > **Four `[owner]` loop-doctrine candidates (T, 2026-10-11; a fifth, claims, was plotted as HW1b on 2026-10-30), held until the
 > R11 watch ends (on or after 2026-11-11, `skills/oversight.md` §3 item 10).**
@@ -527,17 +500,6 @@
 - estimated phases: 1
 - conflicts: none. It changes no numbers and creates no content. B7 (deck
   tab) and B8 (card art) are separate surfaces.
-
-### [ ] [score 6.0] The Chronicle is an in-memory event buffer: a reload empties it and noisy events push fights out
-- **Pass 25 note (2026-10-07):** the order bug (the memoir read the buffer
-  oldest-first) was fixed by `/iterate` in `09161ae7`. The real problem is
-  still open: the buffer is not saved and has no engine owner. The row stands.
-- proposed: 2026-10-02, RC walk (legs 1, 2 and 4); accepted for the RC tag by T (2026-10-02), ships after it
-- source signals:
-  - The Ledger's "A CHRONICLE" is built from `_recentEvents` (`axiomancer-mobile/state/store.ts:286`), a 20-slot ring of every app event that is never saved. A page reload empties it ("THE PAGE IS BARE"), and inventory events crowd fights and levels out within a region.
-  - The memoir presenter's own header says the engine's events are the source; the run's history has no engine owner.
-- proposed scope: 1 phase. An engine-owned run log in `GameState` (fights settled with outcome and XP, levels, regions crossed), appended by the reducer, capped, saved with the run (a `GAME_STATE_VERSION` hop seeds it empty); the memoir presenter reads it instead of `_recentEvents`. Tests: the log survives save/load; a burst of inventory events does not evict a fight.
-- conflicts: none; creates no content.
 
 ### [ ] [score 5.0] Victory and mercy panels do not say what the player gained
 - **Swarm note (2026-10-24, T's `/messy`):** seen again on the Elementalist: `CombatVictoryPanel` is imported by nothing but its test (the live route exits from the summary), a level-up L15→16 applied with no screen, and SPARE / EXPLOIT are still bare words (`CombatEncounterPanel.tsx:825-826`). `plan/revamp/mobile.md` "The board says what it does".
@@ -1068,6 +1030,8 @@
     is not steered by it; `/march` triage and `@claude` must skip `Unresolved` issues;
   - storage is likely a new owner-read-only route on `miserere-api` (D1), written by the app with a
     tester-scoped token, never the current all-routes token.
+  - **Note (2026-12-24):** the storage and the app's send were plotted as SE1c and SE1d (spec 331; `/plot`, T
+    in the session). The reading agent and the `Unresolved` issue flow are not plotted.
 - **Tester-scoped API token** (same review): the preview APK bakes in the one `PUZZLE_API_TOKEN`, which
   reads every route, ballot verdicts included. Split it into a POST-only tester token and an owner token,
   and rotate the current one, before the APK goes to testers. Its own plot.
@@ -1432,6 +1396,11 @@ it.
 
 Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_CANDIDATES_2026.md`.
 
+- **[owner] [score 5.0] Chapter 1 is too easy: the sim reaches the Saint Beneath at level 14 to 18** (proposed 2026-11-14, T's `/messy` of the Chapter 1 gap audit) — plotted as **DB1a** to **DB1d** (chunks 335.1 to 335.4) on 2026-12-24 (`/plot`, T in the session). T's calls: cut Chapter 1's experience until bots arrive at level 8 to 10, then tune the Saint to about 70% wins.
+- **[owner] [score 4.5] Nothing teaches a first fight, dice or a hazard** (proposed 2026-11-14, T's `/messy` of the Chapter 1 gap audit) — plotted as **FH1b** (chunk 334.2) on 2026-12-24 (`/plot`, T in the session). T's call: hints, one at a time, each when first needed; fights only.
+- **[owner] [score 3.0] A restart mid-fight starts the fight over** (proposed 2026-11-14, T's `/messy` of the Chapter 1 gap audit) — plotted as **FH1a** (chunk 334.1) on 2026-12-24 (`/plot`, T in the session). T's call: the restart stays and the screen says so.
+- **[owner] [score 3.0] Release marks: the version reads 1.0.0 and 1.9.0, and the Clifftop chapel's hazard is a placeholder pick** (proposed 2026-11-14, T's `/messy` of the Chapter 1 gap audit) — the chapel half plotted as **HN1a** (chunk 332.1) on 2026-12-24 (`/plot`, T in the session); T kept the stand-in puzzle. The version half is stale: both files read 1.9.8.
+- **[score 6.0] The Chronicle is an in-memory event buffer: a reload empties it and noisy events push fights out** (proposed 2026-10-02, RC walk) — plotted as **LD1a** and **LD1c** (chunks 329.1, 329.3) on 2026-12-24 (`/plot`, T in the session). T's call: saved per run; fights, falls and finished errands.
 - **[owner] [score 5.5] One answer on measured truth across the instruction files, held by a lint** (proposed 2026-12-16, T's `/messy` of the harness audit; part plan `plan/harness-audit.md` § Theme A) — plotted as **HA1a** (chunk 209.1) on 2026-12-16 (`/plot`, T in the session: "plot fixes for all"). Spec `plan/209-ha1-harness-audit-fixes.md`.
 - **[owner] [score 5.5] `CLAUDE.md` imports `AGENTS.md`, so every session loads the standing rules** (proposed 2026-12-16, T's `/messy` of the harness audit; part plan `plan/harness-audit.md` § Theme A) — plotted as **HA1b** (chunk 209.2) on 2026-12-16 (`/plot`, T in the session: "plot fixes for all"). Spec `plan/209-ha1-harness-audit-fixes.md`.
 - **[owner] [score 5.0] A scripted prune for the plan queue files, run by `/consolidate`** (proposed 2026-12-16, T's `/messy` of the harness audit; part plan `plan/harness-audit.md` § Theme B) — plotted as **HA1c** (chunk 209.3) on 2026-12-16 (`/plot`, T in the session: "plot fixes for all"). Spec `plan/209-ha1-harness-audit-fixes.md`.
