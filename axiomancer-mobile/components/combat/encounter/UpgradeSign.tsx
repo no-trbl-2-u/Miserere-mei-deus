@@ -13,7 +13,7 @@
  * held at one angle. A screen reader is told by `upgradePhrase`, not here.
  */
 
-import React from 'react';
+import React, { useId } from 'react';
 import { Platform, StyleSheet, View, type ViewStyle } from 'react-native';
 import Animated, { useAnimatedStyle } from 'react-native-reanimated';
 import Svg, { Circle, Defs, G, LinearGradient, Path, Rect, Stop } from 'react-native-svg';
@@ -156,7 +156,7 @@ const FRAME_STOPS: readonly (readonly [number, string])[] = [
  * out on the whole card, centred on its middle row, so every window shows its
  * part of the same one.
  */
-function FoilBand({ id, stops, ends, cardWidth: width, cardHeight, height, left = 0, top = 0 }: {
+function FoilBand({ id: name, stops, ends, cardWidth: width, cardHeight, height, left = 0, top = 0 }: {
     id: string;
     stops: readonly (readonly [number, string])[];
     /** Where the band fades to nothing on either side. */
@@ -169,6 +169,8 @@ function FoilBand({ id, stops, ends, cardWidth: width, cardHeight, height, left 
     top?: number;
 }) {
     const { clock, moving } = useUpgradeClock();
+    // SVG ids are document-global on web, and each band's gradient depends on its card's size.
+    const id = `${name}${useId().replace(/[^A-Za-z0-9_-]/g, '')}`;
     const travel = width * (FOIL_SPAN - 1);
     const slide = useAnimatedStyle(() => ({
         transform: [{ translateX: -travel * (moving ? foilAt(clock.value) : FOIL_STILL) }], // worklet-safe: foilAt is a worklet
