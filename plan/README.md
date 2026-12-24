@@ -105,7 +105,7 @@ that names the chunk (`plan/deadlines.md`); past it, or past
 | 323 | Card sessions: the four live families made whole, then the first pair bridge, then a fifth family | [323-ls1-card-sessions.md](323-ls1-card-sessions.md) | planned (T's stand-in, 2026-12-21; T merges) | 2 left |
 | 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 1 left |
 | 322 | The labyrinth becomes the vault: the maze behind the sealed door, re-themed | [322-lb1-labyrinth-vault.md](322-lb1-labyrinth-vault.md) | planned (held: T's 2026-12-09 hold until Act 2) | 5 left |
-| 329 | The Ledger tells the truth: a run log in the save, read by the Chronicle, the fall count and Fights won | [329-ld1-ledger-run-log.md](329-ld1-ledger-run-log.md) | planned (T, 2026-12-24) | 4 left |
+| 329 | The Ledger tells the truth: a run log in the save, read by the Chronicle, the fall count and Fights won | [329-ld1-ledger-run-log.md](329-ld1-ledger-run-log.md) | planned (T, 2026-12-24) | 3 left |
 | 330 | No empty rooms: empty tabs hide, a map says what it is, a locked square answers | [330-es1-no-empty-rooms.md](330-es1-no-empty-rooms.md) | planned (T, 2026-12-24) | 4 left |
 | 331 | Settings, finished: no dead rows, a credits sheet, and feedback that arrives | [331-se1-settings-finished.md](331-se1-settings-finished.md) | planned (T, 2026-12-24; 331.4 waits on T's token rotation, 163.2) | 3 left |
 | 332 | The Breakwater's hazards are named for their places | [332-hn1-hazards-fit-their-places.md](332-hn1-hazards-fit-their-places.md) | planned (T, 2026-12-24; game writing, T merges) | 1 left |
