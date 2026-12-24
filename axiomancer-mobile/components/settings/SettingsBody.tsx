@@ -34,6 +34,7 @@ import { useSaveSlots, useSaveSlotSummaries } from '@/state/SaveSlotsProvider';
 import {
     CARD_TEXT_OPTIONS,
     FEEDBACK_COPY,
+    FEEDBACK_ENABLED,
     REDUCED_MOTION_OPTIONS,
     SETTINGS_COPY,
     TEXT_SCALE_OPTIONS,
@@ -179,16 +180,6 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
                 />
                 <Text style={styles.note}>{SETTINGS_COPY.soundNote}</Text>
 
-                {heading(SETTINGS_COPY.sections.story, 'quatrefoil', 'divider-short-brass')}
-                <MenuButton
-                    label={`${SETTINGS_COPY.storyMode} · ${SETTINGS_COPY.comingSoon}`}
-                    hint={SETTINGS_COPY.storyModeHint}
-                    onPress={() => undefined}
-                    disabled
-                    testID="settings-story-mode"
-                    place="O-07"
-                />
-
                 {vm.inRun ? (
                     <>
                         {heading(SETTINGS_COPY.sections.run, 'star', 'divider-short-brass')}
@@ -211,15 +202,19 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
                     place="O-07"
                 />
 
-                {heading(SETTINGS_COPY.sections.feedback, 'quatrefoil', 'divider-plain-brass')}
-                <MenuButton
-                    label={FEEDBACK_COPY.open}
-                    hint={SETTINGS_COPY.feedbackHint}
-                    onPress={() => { setThanks(false); setFeedbackOpen(true); }}
-                    testID="settings-feedback"
-                    place="O-07"
-                />
-                {thanks ? <Text style={styles.note} testID="settings-feedback-thanks">{FEEDBACK_COPY.thanks}</Text> : null}
+                {FEEDBACK_ENABLED ? (
+                    <>
+                        {heading(SETTINGS_COPY.sections.feedback, 'quatrefoil', 'divider-plain-brass')}
+                        <MenuButton
+                            label={FEEDBACK_COPY.open}
+                            hint={SETTINGS_COPY.feedbackHint}
+                            onPress={() => { setThanks(false); setFeedbackOpen(true); }}
+                            testID="settings-feedback"
+                            place="O-07"
+                        />
+                        {thanks ? <Text style={styles.note} testID="settings-feedback-thanks">{FEEDBACK_COPY.thanks}</Text> : null}
+                    </>
+                ) : null}
 
                 {heading(SETTINGS_COPY.sections.device, 'star', 'divider-ornate-brass')}
                 <MenuButton

@@ -68,8 +68,6 @@
 
 - **A1** A won fight, a survived fall (fight and hazard) and a finished errand each append one entry of the shape above; a run over and a fresh run start with an empty log.
 - **A2** A save written before this spec, at the same `GAME_STATE_VERSION`, loads unchanged; a state with a log survives save and load byte for byte.
-- **A3** A finished errand in the Ledger shows its description and every step ticked; an errand in progress is unchanged.
-- **A4** With no keepsake held the Ledger shows no keepsakes line; with one it shows the line.
 - **A5** After a reload the Chronicle lists the run's fights (with the foe's name), falls and finished errands, newest first, and a burst of other events removes nothing from it.
 - **A6** The fall count rises by one after a survived death in a fight and after one in a hazard.
 - **A7** "Fights won" equals the number of fights won in this run (two wins against the same kind of foe count two); a save with no log shows no row.
@@ -80,14 +78,12 @@ None. T answered every call on 2026-12-24.
 
 ## Chunks
 
-Measure: 7 open · 0 closed · next A8
+Measure: 5 open · 2 closed · next A8
 
 - [ ] **329.1** The run log in the save · M · closes A1, A2 · needs — · alias: LD1a
   - Owns: `Game/types.ts`, `Game/game.reducer.ts` (the three seams), `Game/death.ts`, `Game/store.ts` (the saved slice), `index.ts` (additive), their tests. Engine only.
   - Changes mechanics' public surface: run the mobile gate too.
-- [ ] **329.2** A finished errand keeps its words; the empty keepsakes line goes · S · closes A3, A4 · needs — · alias: LD1b
-  - Owns: mobile `state/presenters/memoir.engine.ts`, `state/e2e/memoir.engine.test.ts`, `app/(tabs)/memoir/index.tsx` if the completed card needs a layout change.
-- [ ] **329.3** The Chronicle and the fall count read the run log · M · closes A5, A6 · needs 329.1, 329.2 · alias: LD1c
+- [ ] **329.3** The Chronicle and the fall count read the run log · M · closes A5, A6 · needs 329.1 · alias: LD1c
   - Owns: the same mobile files as 329.2, after it, and `state/hazard/store-actions.ts` only where the Ledger read the flag.
 - [ ] **329.4** Fights won counts the run's fights · S · closes A7 · needs 329.1 · alias: LD1d
   - Owns: mobile `state/presenters/chapter-complete.engine.ts` and its tests (`state/presenters/__tests__/chapter-complete.*`, `state/e2e/chapter-complete-crossing.engine.test.ts`, `app/__tests__/chapter-complete.screen.test.tsx`). Not `chapter-complete.copy.ts`: the label stands.

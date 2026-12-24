@@ -13,7 +13,7 @@ import path from 'node:path'
 import { test } from 'node:test'
 import { fileURLToPath } from 'node:url'
 
-import { POST_BATCH_CAP_BYTES, batchIdOf, checkedOutSha, batchTable, formatBatchTable, formatLanes, formatComparison, formatRunLine, ledgerLines, main, parseArgs, playRuns, rowsOf, sendRuns, summarizeArm, tally, tuningOf } from './sim-run.mjs'
+import { JEST_CONFIG, POST_BATCH_CAP_BYTES, batchIdOf, checkedOutSha, batchTable, formatBatchTable, formatLanes, formatComparison, formatRunLine, ledgerLines, main, parseArgs, playRuns, rowsOf, sendRuns, summarizeArm, tally, tuningOf, withXpRecords } from './sim-run.mjs'
 
 const HERE = path.dirname(fileURLToPath(import.meta.url))
 const FIXTURE = JSON.parse(fs.readFileSync(path.join(HERE, 'fixtures', 'sim-runs.json'), 'utf-8'))
@@ -117,7 +117,7 @@ test('playRuns spawns jest on the sim config with the request and an output file
   assert.deepEqual(playRuns({ policy: 'defender', runs: 4, seed: 9, post }, { spawn }), { policy: 'wanderer', runs: [] })
   assert.equal(calls.length, 1)
   assert.equal(calls[0].cmd, process.execPath)
-  assert.deepEqual(calls[0].args.slice(1), ['-c', 'sim/jest.config.js', '--silent', '--runInBand'])
+  assert.deepEqual(calls[0].args.slice(1), ['-c', JEST_CONFIG, '--silent', '--runInBand'])
   assert.match(calls[0].args[0], /jest/)
   assert.match(calls[0].opts.cwd, /axiomancer-mobile$/)
   assert.deepEqual(JSON.parse(calls[0].opts.env.SIM_RUN_ARGS), { policy: 'defender', runs: 4, seed: 9, post })
@@ -367,4 +367,17 @@ test('playRuns carries the tuning in the request', () => {
   assert.equal(args.policy, 'a,b')
   playRuns(parseArgs([]), { spawn })
   assert.equal('tuning' in args, false)
+})
+
+test('each run takes the experience record of its own store; records that do not line up are all dropped', () => {
+  const body = { runs: [{ runId: 'a' }, { stuck: true, node: 'n' }, { runId: 'c' }] }
+  const records = [{ runId: 'a', all: { questline: 40 } }, { runId: 'b', all: {} }, { runId: 'c', all: { questline: 80 } }]
+  assert.deepEqual(withXpRecords(body, records).runs, [{ runId: 'a', xp: { all: { questline: 40 } } }, { stuck: true, node: 'n' }, { runId: 'c', xp: { all: { questline: 80 } } }])
+  const warned = []
+  assert.equal(withXpRecords(body, records.slice(1), (m) => warned.push(m)), body)
+  assert.equal(withXpRecords(body, [records[2], records[1], records[0]], (m) => warned.push(m)), body)
+  assert.equal(warned.length, 2)
+  assert.equal(withXpRecords(body, null), body)
+  const [line] = ledgerLines({ runs: [{ policy: 'rusher', seed: 1, outcome: 'run-over', xp: { all: {} } }] }, null)
+  assert.deepEqual(line.xp, { all: {} })
 })

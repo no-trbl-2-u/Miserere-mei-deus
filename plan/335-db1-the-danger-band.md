@@ -61,7 +61,6 @@
 
 ## Acceptance
 
-- **A1** The sim report shows Chapter 1's experience by source and the Saint Beneath's reached and won counts, from at least 200 runs.
 - **A2** After 335.2, mean arrival level per persona is 8 to 10 and at least 80% of arrivals are level 8, 9 or 10, over at least 200 runs; the report is committed.
 - **A3** No run is locked out by the door: every run that finishes the chapter's other work can enter.
 - **A4** After 335.3, full-run bots that reach the Saint win 65% to 75% overall, each persona between 50% and 90%, over at least 200 runs; the report is committed.
@@ -76,12 +75,9 @@ Calls T left open, each with the default this spec builds. Merging the plot PR a
 
 ## Chunks
 
-Measure: 6 open · 0 closed · next A7
+Measure: 5 open · 1 closed · next A7
 
-- [ ] **335.1** Report where Chapter 1's experience comes from and how often bots beat the Saint · S · closes A1 · needs — · alias: DB1a
-  - Owns: `scripts/sim-report.mjs`, `scripts/sim-run.mjs` (what a run records), their tests, `docs/reports/sim/`.
-  - Read footguns `sim-seed-overlap`, `two-run-end-state` and `sync-test-starves-vitest` first.
-- [ ] **335.2** Cut Chapter 1's experience until a run arrives at level 8 to 10 · M · closes A2, A3 · needs 335.1, 332.1 · alias: DB1b
+- [ ] **335.2** Cut Chapter 1's experience until a run arrives at level 8 to 10 · M · closes A2, A3 · needs 332.1 · alias: DB1b
   - Owns: `World/breakwater-chapter.questline.ts` (`STEP_XP`), `World/MapEvents/content.ts` (event payouts), `Enemy/index.ts`, `World/encounter-tier.ts`, `World/encounter.ts`, `Game/combat-grants.ts`, `Game/act1-progression.test.ts`, `docs/reports/sim/`, `docs/game-model.md`.
   - Rules change: label `review:rules-change`; T merges. Run the mobile gate (cross-package checklist).
   - Needs 332.1 only because both edit `World/MapEvents/content.ts`.

@@ -13,7 +13,7 @@
  *   - HAPTICS        the pulses on drags and dice;
  *   - MUSIC / SOUND  the theme's volume (MU1); sound effects are still to come;
  *   - RULES GLOSSARY the rules a card's short lines lean on, read from the shared glossary;
- *   - STORY MODE     coming soon — listed so its absence is not a mystery.
+ *   - FEEDBACK       hidden while `FEEDBACK_ENABLED` is false: nothing sends the text yet.
  *
  * Functions (lowest → highest abstraction):
  *   volumeStep(value, delta)         clamp a 0–100 step
@@ -33,7 +33,6 @@ export const SETTINGS_COPY = Object.freeze({
         appearance: 'APPEARANCE',
         motion: 'MOTION & FEEL',
         sound: 'SOUND',
-        story: 'STORY',
         run: 'THE RUN',
         rules: 'RULES',
         feedback: 'FEEDBACK',
@@ -52,9 +51,6 @@ export const SETTINGS_COPY = Object.freeze({
     music: 'MUSIC VOLUME',
     sfx: 'SOUND EFFECTS',
     soundNote: 'sound effects are still to come — the slider is kept for the build that brings them',
-    storyMode: 'STORY MODE',
-    storyModeHint: 'a gentler road through the same chronicle — coming soon',
-    comingSoon: 'COMING SOON',
     returnToTitle: 'SAVE & RETURN TO TITLE',
     returnToTitleHint: 'the chronicle is written before you leave',
     resetSettings: 'RESET SETTINGS',
@@ -82,6 +78,9 @@ export const FEEDBACK_COPY = Object.freeze({
     cancel: 'CANCEL',
     thanks: 'Thanks. This build doesn\u2019t send feedback yet.',
 });
+
+/** Whether SETTINGS offers the feedback row. Off until a submit is actually sent somewhere. */
+export const FEEDBACK_ENABLED: boolean = false;
 
 /** The longest feedback text the form takes. */
 export const FEEDBACK_MAX_CHARS = 1000;

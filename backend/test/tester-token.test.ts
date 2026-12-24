@@ -10,13 +10,14 @@ import { describe, expect, it } from 'vitest';
 
 import { BALLOT_VERDICTS_PATH } from '../src/ballot';
 import {
+    FEEDBACK_PATH,
     PLAY_LOG_DECK_EVENTS_PATH,
     PLAY_LOG_FIGHTS_PATH,
     PLAY_RUNS_PATH,
     PUZZLE_ATTEMPTS_PATH,
     RUN_EVENTS_PATH,
 } from '../src/contract';
-import type { DeckEventPost, FightPost, PlayRunEndPost, PlayRunPost, PuzzleAttemptPost, RunEventsPost } from '../src/contract';
+import type { DeckEventPost, FeedbackPost, FightPost, PlayRunEndPost, PlayRunPost, PuzzleAttemptPost, RunEventsPost } from '../src/contract';
 import type { Env } from '../src/env';
 import worker, { PLAY_RUN_END_ROUTE, REPORTS_ROUTE, ROUTES } from '../src/index';
 import { REPORTS_PATH_PREFIX, REPORT_NAMES } from '../src/reports';
@@ -27,10 +28,10 @@ const TESTER = { Authorization: 'Bearer tester-token' };
 const RUN_END = '/v1/play-runs/<runId>/end';
 
 /**
- * The app's POSTs (axiomancer-mobile/lib: puzzleAttempts, fightRecorder, deckEvents, playLog, runLog),
+ * The app's POSTs (axiomancer-mobile/lib: puzzleAttempts, fightRecorder, deckEvents, playLog, runLog) and the feedback box,
  * written out by hand: putting `tester: true` on any other route turns this file red.
  */
-const APP_POSTS = [PUZZLE_ATTEMPTS_PATH, PLAY_LOG_FIGHTS_PATH, PLAY_LOG_DECK_EVENTS_PATH, PLAY_RUNS_PATH, RUN_EVENTS_PATH, RUN_END];
+const APP_POSTS = [PUZZLE_ATTEMPTS_PATH, PLAY_LOG_FIGHTS_PATH, PLAY_LOG_DECK_EVENTS_PATH, PLAY_RUNS_PATH, RUN_EVENTS_PATH, RUN_END, FEEDBACK_PATH];
 
 const attempt: PuzzleAttemptPost = {
     solver: 'T', layoutId: 'cand-easy-01', route: 'risk', intendedBand: 'easy', moves: [], endKind: 'confirm',
@@ -46,6 +47,7 @@ const deckEvent: DeckEventPost = {
     solver: 'T', sessionId: 's-1', buildCommit: 'tk1a000', appBuild: '1.4.0 preview', kind: 'reward',
     cardId: 'strike', offered: ['strike', 'guard'], deck: ['strike'], where: { nodeId: 'n-1', screen: 'combat-reward' },
 };
+const feedback: FeedbackPost = { kind: 'bug', body: 'the map is dark', appVersion: '1.4.0 preview' };
 const playRun = (runId: string): PlayRunPost => ({
     solver: 'T', sessionId: 's-1', buildCommit: 'tk1a000', appBuild: '1.4.0 preview', runId,
     characterId: 'the-chosen', policyId: null, startDeck: ['strike'],
@@ -67,7 +69,7 @@ function postInit(body: unknown, headers: Record<string, string>): RequestInit {
     return { method: 'POST', headers: { 'Content-Type': 'application/json', ...headers }, body: JSON.stringify(body) };
 }
 
-/** Each of the app's six POSTs in order (open, events, end share one run), with the statuses they answer. */
+/** Each of the app's POSTs in order (open, events, end share one run), with the statuses they answer. */
 async function postAll(send: Send, headers: Record<string, string>, runId: string): Promise<Record<string, number>> {
     const out: Record<string, number> = {};
     out[PUZZLE_ATTEMPTS_PATH] = (await send(PUZZLE_ATTEMPTS_PATH, postInit(attempt, headers))).status;
@@ -76,17 +78,18 @@ async function postAll(send: Send, headers: Record<string, string>, runId: strin
     out[PLAY_RUNS_PATH] = (await send(PLAY_RUNS_PATH, postInit(playRun(runId), headers))).status;
     out[RUN_EVENTS_PATH] = (await send(RUN_EVENTS_PATH, postInit(runEvents(runId), headers))).status;
     out[RUN_END] = (await send(`/v1/play-runs/${runId}/end`, postInit(runEnd, headers))).status;
+    out[FEEDBACK_PATH] = (await send(FEEDBACK_PATH, postInit(feedback, headers))).status;
     return out;
 }
 
 const CREATED = {
     [PUZZLE_ATTEMPTS_PATH]: 201, [PLAY_LOG_FIGHTS_PATH]: 201, [PLAY_LOG_DECK_EVENTS_PATH]: 201,
-    [PLAY_RUNS_PATH]: 201, [RUN_EVENTS_PATH]: 201, [RUN_END]: 200,
+    [PLAY_RUNS_PATH]: 201, [RUN_EVENTS_PATH]: 201, [RUN_END]: 200, [FEEDBACK_PATH]: 201,
 };
 const REFUSED = Object.fromEntries(APP_POSTS.map((path) => [path, 401]));
 
 describe('A1: the tester token posts on each of the app paths', () => {
-    it('succeeds on all six', async () => {
+    it('succeeds on all of them', async () => {
         expect(await postAll(viaSelf, TESTER, 'tk1a-tester')).toEqual(CREATED);
     });
 
@@ -149,7 +152,7 @@ describe('A2: the tester token opens nothing else (walks the route table)', () =
 });
 
 describe('A3: with PUZZLE_TESTER_TOKEN unset the Worker behaves as before', () => {
-    it('refuses the tester token on all six app paths', async () => {
+    it('refuses the tester token on every app path', async () => {
         expect(await postAll(viaEnv({ PUZZLE_TESTER_TOKEN: undefined }), TESTER, 'tk1a-unset')).toEqual(REFUSED);
     });
 

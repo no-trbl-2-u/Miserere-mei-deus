@@ -1033,7 +1033,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   },
   "el-m-01a": {
     "free": {
-      "keyword": "INFERNO",
+      "keyword": "HEAL",
       "value": "X",
     },
     "keywords": [
@@ -1150,7 +1150,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   },
   "el-m-09c": {
     "free": {
-      "keyword": "INFERNO",
+      "keyword": "HEAL",
       "value": "X",
     },
     "keywords": [
@@ -1236,7 +1236,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   "el-p-05b": {
     "free": {
       "keyword": "STORM",
-      "value": "1",
+      "value": "2",
     },
     "keywords": [
       "DEAL",
@@ -1245,7 +1245,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
     ],
     "paid": {
       "keyword": null,
-      "value": "Foe − varies",
+      "value": "Deal varies",
     },
   },
   "el-p-06b": {
@@ -1280,12 +1280,11 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   },
   "el-p-08b": {
     "free": {
-      "keyword": "GUARD",
-      "value": "X",
+      "keyword": "BLIZZARD",
+      "value": "2",
     },
     "keywords": [
       "BLIZZARD",
-      "GUARD",
       "STORM",
     ],
     "paid": {
@@ -1295,7 +1294,7 @@ exports[`face-text parsers guard every library card parses to the keywords, head
   },
   "el-p-09a": {
     "free": {
-      "keyword": "DEAL",
+      "keyword": "INFERNO",
       "value": "2",
     },
     "keywords": [
