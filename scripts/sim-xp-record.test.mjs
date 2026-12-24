@@ -51,6 +51,20 @@ test('a rise in experience is booked to the quest, the fight or the event that w
   assert.deepEqual(record.saint, { fights: 2, wins: 1, firstWon: false })
 })
 
+test('a run that ends in death keeps its own id and numbers through the reset', () => {
+  const { record, observe } = createXpRecorder({ newlyCompletedQuests: () => [], slugOf: (foe) => foe.id })
+  const base = state(50, { dying: true })
+  const met = { ...base, currentEncounter: fight(SAINT_ID, 'boss') }
+  const shell = { ...state(0), runId: 'reset', runOver: true }
+  observe(met, base)
+  observe(base, met)
+  observe(shell, base)
+  observe({ ...shell, runId: 'next', runOver: undefined, player: { experience: 30 } }, shell)
+  assert.equal(record.runId, 'r')
+  assert.deepEqual(record.all, {})
+  assert.deepEqual(record.saint, { fights: 1, wins: 0, firstWon: false })
+})
+
 const jestHere = existsSync(fileURLToPath(new URL('../node_modules/jest/bin/jest.js', import.meta.url)))
 
 test('a real run accounts for every point of experience it ends with', { skip: !jestHere && 'jest is not installed' }, () => {

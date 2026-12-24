@@ -34,6 +34,7 @@ function emptyRecord() {
 function createXpRecorder({ newlyCompletedQuests, slugOf }) {
   const record = emptyRecord()
   let metSaint = false
+  let over = false
 
   const book = (source, amount) => {
     record.all[source] = (record.all[source] ?? 0) + amount
@@ -42,6 +43,9 @@ function createXpRecorder({ newlyCompletedQuests, slugOf }) {
   }
 
   const observe = (state, prev) => {
+    // A run over is reset under a new run id; the record stays the finished run's.
+    over = over || state.runOver === true
+    if (over) return
     record.runId = state.runId
     // A new game swaps the run id; the player it brings in was granted nothing.
     if (state.runId !== prev.runId || !state.player || !prev.player) return
