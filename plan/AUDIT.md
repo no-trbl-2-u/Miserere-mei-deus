@@ -99,6 +99,34 @@
 
 ## Pending
 
+### [ ] [process] `provenance.json:53`: Stale backing_qa after the 2026-12-24 rebuild: backingBytes is 18964 but the 24 backings on disk… (PR #2200 review, 2026-12-24)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2200 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2200#issuecomment-8015775458). `axiomancer-mobile/assets/images/enemies/anim/lightless-brother/provenance.json:53`: [control] Stale backing_qa after the 2026-12-24 rebuild: backingBytes is 18964 but the 24 backings on disk total 19128 B (the other eight foes match disk); minCoverage and the overshoot figures on lines 49-52 likely come from the old bake. No test checks them.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `frame-cells.test.mjs:77`: The new sets are only checked for presence, count, naming and the byte ceiling. (PR #2200 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2200 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2200#issuecomment-8015775458). `axiomancer-mobile/scripts/frame-cells.test.mjs:77`: [tests] The new sets are only checked for presence, count, naming and the byte ceiling. The claim that cells 00, 15 and 23 are identical (one-shots return to the first idle cell) and the Lightless Brother noise removal are covered by no test in the diff.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:Validation "Real fights at phone size (390 x 844)"`: Ticked line names no test or command and has no screenshots, so nothing re-runnable backs the… (PR #2200 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2200 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2200#issuecomment-8015775458). `PR body:Validation "Real fights at phone size (390 x 844)"`: [tests] Ticked line names no test or command and has no screenshots, so nothing re-runnable backs the per-frame observation.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:Validation "Visual check of all nine full 8x3 generated sheets"`: Ticked line names no test or command; it is a manual judgement nothing in the diff encodes. (PR #2200 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2200 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2200#issuecomment-8015775458). `PR body:Validation "Visual check of all nine full 8x3 generated sheets"`: [tests] Ticked line names no test or command; it is a manual judgement nothing in the diff encodes.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `UpgradeSign.tsx:240`: FoilBand gradient ids ("axmFoilArt", "axmFoilTop", "axmFoilBottom", "axmFoilLeft", "axmFoilRight")… (PR #2198 review, 2026-12-24)
 - category: finding
 - impact: 5
