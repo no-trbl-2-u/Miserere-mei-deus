@@ -1027,3 +1027,4 @@
 - 2026-12-23 · 328.2 (alias: UA1b) · Gold corners count a card's upgrades · 2615c996..550be23e (#2198)
 - 2026-12-23 · 328.3 (alias: UA1c) · A card upgraded three times is foil · 2615c996..550be23e (#2198)
 - 2026-12-23 · 328 · spec complete: An upgraded card keeps its own painting, and wears gold corners that say it was upgraded · CombatCardFace.upgrade-sign.test.tsx · deleted in (this commit)
+- 2026-12-23 · 323.12 (alias: LS1l) · the Merciful's six voted cards ship · 3396b670..51d75462 (#2202)

@@ -124,7 +124,6 @@ Every other PAID line, and every name, cost, colour and picture, stays. Tried in
 - **A7** The Elementalist's health pass, as A4 (attended).
 - **A8** The first pair-bridge ballot, the Defender and Blood Price: Session 0, ten slot pitches, the ballot, T's verdicts in its ledger, and the trial set plotted (attended).
 - **A9** The fifth family's Session 0 is in a new ledger `plan/ballots/rehearsal-<family>.md` (attended). Held until Chapter 1 is complete; T then pitches a fresh fantasy.
-- **A13** The six Merciful cards print and do the lines T voted at every upgrade level, every other line of theirs is unchanged, and each wears the mark in the table.
 
 ## Open questions
 
@@ -136,7 +135,7 @@ Every other PAID line, and every name, cost, colour and picture, stays. Tried in
 
 ## Chunks
 
-Measure: 4 open · 9 closed · next A14
+Measure: 3 open · 10 closed · next A14
 
 - [ ] **323.7** The Elementalist's health pass (attended) · M · closes A7 · needs — · alias: LS1g
   - As 323.4, on the Elementalist. If 191.11's A/B ballot is open, this one waits for its verdict so T never votes the same slots twice at once.
@@ -149,6 +148,3 @@ Measure: 4 open · 9 closed · next A14
   - Measure: the new ledger's Session 0 section is written with T's rulings.
 
 **Gate note:** tests run capped (vitest `--maxWorkers=2`, jest `--maxWorkers=1`), never a bare `npm run verify`. 323.1 to 323.3 touch `src/Combat/**` or `src/Cards/**`, so each also runs the mobile gate (AGENTS.md, cross-package checklist).
-- [ ] **323.12** The Merciful's voted lines · S · closes A13 · needs — · alias: LS1l
-  - Owns `Cards/library/merciful.cards.ts`, the HEAL-is-RADIANCE verb in `src/Combat`, their tests, the counts in `card-upgrade-law.engine.test.ts`, and in mobile `free-face.engine.ts` with its test and the `card-text-parsers` snapshot.
-  - No foe, relic or other engine number changes.
