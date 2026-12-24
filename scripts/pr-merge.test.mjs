@@ -501,7 +501,8 @@ test('settle on merge: a pending file with a footgun settles into the list this 
   assert.ok(fs.existsSync(path.join(root, list)), `settle's footgun list, ${list}, is on main: without it every pending file with a footgun is skipped`)
   const { dir, work, g } = scratchOrigin()
   try {
-    const line = '- **new-trap** · a trap → a rule · seen 1× · last 2026-11-01 · open'
+    // dated past every real line, so the open budget never sheds it to Watch while the real list sits full
+    const line = '- **new-trap** · a trap → a rule · seen 1× · last 2099-12-31 · open'
     landOnMain(work, g, {
       [list]: fs.readFileSync(path.join(root, list), 'utf8'),
       'plan/pending/07.1.md': `${PENDING}## Footguns\n${line}\n`,
