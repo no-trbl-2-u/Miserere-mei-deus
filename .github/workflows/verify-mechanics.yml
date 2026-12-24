@@ -101,6 +101,14 @@ jobs:
         run: node automation/check-skip-comments.mjs
         working-directory: axiomancer-mechanics
 
+      # Both read mechanics files but live in the root `npm test`, whose lane
+      # leaves this package out, so a mechanics-only PR would skip them.
+      - name: Check long mechanics tests yield
+        run: node scripts/check-sync-test-yield.mjs
+
+      - name: Check chapter scenes match the Narrator's ledger
+        run: node --test scripts/narrator-verdicts.test.mjs
+
       - name: Verify mechanics (type-check + tests + build)
         run: npm run verify --workspace axiomancer-mechanics
 

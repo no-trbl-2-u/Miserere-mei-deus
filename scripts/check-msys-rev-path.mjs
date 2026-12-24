@@ -10,15 +10,24 @@ import { readFileSync, readdirSync } from 'node:fs'
 import { join, dirname } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-const REV_PATH = /\bgit\s+(?:show|cat-file(?:\s+-p)?)\s+(?:\S+\s+)*?[\w./<>{}$-]+:[\w./<>{}$-]+/
+// The ref may carry `~1`, `^` or `@{1}` and may be quoted; `git` may take `-C <dir>`.
+const REV_PATH = /\bgit\s+(?:-C\s+\S+\s+)?(?:show|cat-file)\s+(?:\S+\s+)*?["']?[\w./<>{}$@^~-]+:[\w./<>{}$-]+/
 const MARK = /MSYS_NO_PATHCONV=1|msys-rev-path/
 
 export function findUnguarded(text) {
     const bad = []
-    let fenced = false
+    let fence = null
     text.split(/\r?\n/).forEach((line, i) => {
-        if (/^\s*(```|~~~)/.test(line)) fenced = !fenced
-        if (!fenced) return
+        // A fence closes on its own marker, at least as long, with nothing after it.
+        const mark = /^\s*(`{3,}|~{3,})(.*)$/.exec(line)
+        if (!fence) {
+            if (mark) fence = mark[1]
+            return
+        }
+        if (mark && mark[1][0] === fence[0] && mark[1].length >= fence.length && !mark[2].trim()) {
+            fence = null
+            return
+        }
         if (REV_PATH.test(line) && !MARK.test(line)) bad.push(i + 1)
     })
     return bad
