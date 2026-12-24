@@ -34,6 +34,27 @@ export const HUE = {
     markUpgradeOnIvory: '#6e5200',
     paidPill: '#574a7d',
 
+    // An upgraded card's gold corners, and the light that crosses them
+    signGold1: '#b8944a',
+    signGold2: '#86622a',
+    signGold3: '#b39048',
+    signGold4: '#77551f',
+    signGoldLight: '#f3dfa6',
+
+    // The foil on a card upgraded three times: over the painting, along the frame, the rays
+    foilRose: '#8a2a3a',
+    foilAmber: '#a8762a',
+    foilGreen: '#3f8a4a',
+    foilBlue: '#2a7f9a',
+    foilViolet: '#5a3fa0',
+    foilPaleRose: '#e9b8c0',
+    foilPaleGold: '#f6e3a8',
+    foilPaleGreen: '#b8ecd0',
+    foilPaleBlue: '#b9c8ff',
+    foilRayViolet: '#d8c9ff',
+    foilRayGold: '#fff3c4',
+    foilRayTeal: '#bff0ea',
+
     // Combat feedback (floaters, intents, status glyphs, outcomes)
     damageRed: '#e2543b',
     tickPurple: '#a86bdc',

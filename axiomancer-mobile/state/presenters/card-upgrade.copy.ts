@@ -6,6 +6,8 @@
  * what a screen reader says.
  */
 
+import { upgradeLevel } from '@mechanics';
+
 /** The one printed control: held, it upgrades the card on the centre bead. */
 export const CARD_UPGRADE_HOLD_LABEL = 'HOLD';
 
@@ -38,6 +40,16 @@ export function cardUpgradeHoldA11yLabel(name: string): string {
     return `Hold to upgrade ${name}`;
 }
 export const CARD_UPGRADE_HOLD_A11Y_HINT = 'Keep holding until the ring closes. Letting go early upgrades nothing.';
+
+/** How often a card was upgraded, for a screen reader; empty for a card never upgraded. */
+export function upgradePhrase(cardId: string): string {
+    return ['', 'upgraded once', 'upgraded twice', 'upgraded three times'][upgradeLevel(cardId)] ?? '';
+}
+
+/** A card's name as a screen reader hears it: 'Siphon+, upgraded once'. */
+export function spokenCardName(name: string, cardId: string): string {
+    return [name, upgradePhrase(cardId)].filter(Boolean).join(', ');
+}
 
 /** The pair, read aloud: which card and which side of the upgrade. The
  *  face's own lines are read from the face, so this names the card only. */

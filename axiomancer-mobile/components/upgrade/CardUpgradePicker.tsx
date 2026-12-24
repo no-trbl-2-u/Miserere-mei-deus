@@ -49,6 +49,7 @@ import {
     cardUpgradeCountMark,
     cardUpgradeHoldA11yLabel,
     cardUpgradePairA11yLabel,
+    spokenCardName,
 } from '@/state/presenters/card-upgrade.copy';
 import { cardUpgradePreviewVM, type CardUpgradeRowVM } from '@/state/presenters/card-upgrade.engine';
 import { TYPE_ROLES } from '@/theme/axm';
@@ -366,7 +367,7 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
                     <View
                         style={styles.oldCard}
                         accessible
-                        accessibilityLabel={cardUpgradePairA11yLabel(preview.before.name, 'before')}
+                        accessibilityLabel={cardUpgradePairA11yLabel(spokenCardName(preview.before.name, preview.beforeCard.cardId), 'before')}
                         testID="card-upgrade-now"
                     >
                         <CombatCardFace card={preview.beforeCard} width={OLD_W} height={OLD_H} />
@@ -375,7 +376,7 @@ export function CardUpgradePicker({ rows, onConfirm, priceLine, figure = UPGRADE
                     <View
                         style={[styles.newCard, { borderColor: gold, shadowColor: gold }]}
                         accessible
-                        accessibilityLabel={cardUpgradePairA11yLabel(preview.after.name, 'after')}
+                        accessibilityLabel={cardUpgradePairA11yLabel(spokenCardName(preview.after.name, preview.afterCard.cardId), 'after')}
                         testID="card-upgrade-after"
                     >
                         <CombatCardFace
