@@ -3,22 +3,21 @@
  *
  * `<BackgroundMusic>` feeds it the app state and applies the answer. The
  * answer is a CONTEXT (exploration, combat, hazard) and the track table says
- * which bundled track, if any, that context plays. Today only exploration has
- * one (T's theme); a context with no track pauses the exploration track in
- * place, so it resumes from the same spot. A combat track T supplies later is
- * one entry in `MUSIC_TRACKS`.
+ * which bundled track, if any, that context plays: T's theme under
+ * exploration, the combat track under a fight or a hazard. A track that is not
+ * wanted is paused in place, so it resumes from the same spot.
  */
 
 export type MusicContext = 'exploration' | 'combat' | 'hazard';
 
 /** A bundled track, by id; `<BackgroundMusic>` maps ids to assets. */
-export type MusicTrackId = 'theme';
+export type MusicTrackId = 'theme' | 'combat';
 
 /** The one place a context is wired to a track. `null` means silence. */
 export const MUSIC_TRACKS: Readonly<Record<MusicContext, MusicTrackId | null>> = {
     exploration: 'theme',
-    combat: null,
-    hazard: null,
+    combat: 'combat',
+    hazard: 'combat',
 };
 
 export interface MusicInputs {

@@ -49,10 +49,13 @@ export const ARCHIVE_FILE = 'plan/ARCHIVE-queues.md'
  * 2100 until its finished and doubled rows were pruned (its Pending section
  * alone is about 1350 lines of open rows, which never move); the one pass
  * (`--one-pass`) did that and returned it to 1900. AUDIT went to 1800 on
- * 2026-12-23 (owner): its open rows had grown to about 1000 lines.
+ * 2026-12-23 (owner): its open rows had grown to about 1000 lines. Proposed
+ * 2000 on 2026-12-24, for the owner to accept by merging: one night of
+ * parallel builds filed enough review rows to pass 1800 twice, and no
+ * ticked row was old enough to move.
  */
 export const BUDGETS = {
-  'plan/AUDIT.md': 1800,
+  'plan/AUDIT.md': 2000,
   'plan/CANDIDATES.md': 1900,
   'plan/CRITIQUE.md': 700,
 }

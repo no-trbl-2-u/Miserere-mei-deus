@@ -99,6 +99,69 @@
 
 ## Pending
 
+### [ ] [debt] `build-credits.mjs:114`: `docs/licences/*.md` feeds the generator and `assets:check`, but `verify-mobile.yml` does not… (PR #2257 review, 2026-12-24)
+- category: debt
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2257 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2257#issuecomment-8027491946). `axiomancer-mobile/scripts/build-credits.mjs:114`: [a1:seams] `docs/licences/*.md` feeds the generator and `assets:check`, but `verify-mobile.yml` does not trigger on that path, so a licences-only change leaves `credits.generated.ts` stale with no red check.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `build-credits.test.mjs:46`: The "no line is caught" test only exercises its own `uncredited` helper; acceptance A3 rests on a… (PR #2257 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2257 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2257#issuecomment-8027491946). `axiomancer-mobile/scripts/build-credits.test.mjs:46`: [tests] The "no line is caught" test only exercises its own `uncredited` helper; acceptance A3 rests on a self-referential test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `hazard-puzzle.pick.engine.test.ts:104`: The new rank-19 pin case passes on the merge base (could-not-fail) and is the only test acceptance… (PR #2256 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2256 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2256#issuecomment-8025862825). `axiomancer-mechanics/src/World/Hazard/puzzle/e2e/hazard-puzzle.pick.engine.test.ts:104`: [tests] The new rank-19 pin case passes on the merge base (could-not-fail) and is the only test acceptance line A5 names. That is expected for a pin meant to stay unchanged, but the other half of A5, that the chapel's comment no longer says placeholder, has no test. The Tests lens rated this HIGH under the sole-test rule. I rated it MED because the pin is meant to be unchanged.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `CombatBoard.tsx:1696`: The restart notice has no `stagedCards.length === 0` guard, unlike the play hint it replaces. (PR #2252 review, 2026-12-24)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2252 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2252#issuecomment-8024666196). `axiomancer-mobile/components/combat/encounter/CombatBoard.tsx:1696`: [a2:logic][a2:seams][control] The restart notice has no `stagedCards.length === 0` guard, unlike the play hint it replaces. On turn 1 it can stack (up to 2 lines) with the "drag a die onto your card" and second-die hints in the bottom-anchored play region, which the board clips at 375 wide. The reused `stageHint` style has no centred text or padding for a wrapped second line. The spec's "Owns" list for 334.1 also omits `CombatBoard.tsx` and says "above the board".
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [finding] `check-sync-test-yield.mjs:48`: Two issues. (PR #2267 review, 2026-12-24)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2267 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2267#issuecomment-8026969500). `scripts/check-sync-test-yield.mjs:48`: [a1:logic][a1:seams] Two issues. (1) Line 49: `slice(root.length + 1)` yields backslash paths on Windows, so the forward-slash EXEMPT list never matches and the three exempt files fail there. (2) The guard runs only in root `npm test`, and `verify-root.yml` has no `axiomancer-mechanics/src/**` path filter, so a PR that adds only a mechanics test never runs it in CI.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `check-sync-test-yield.test.mjs:28`: The failure path of `run()` is untested; the only `run()` test asserts `[]` on the real tree. (PR #2267 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2267 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2267#issuecomment-8026969500). `scripts/check-sync-test-yield.test.mjs:28`: [tests] The failure path of `run()` is untested; the only `run()` test asserts `[]` on the real tree.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `check-sync-test-yield.test.mjs:24`: The EXEMPT ratchet is only checked for file existence: no test pins the list size, shows an exempt… (PR #2267 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2267 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2267#issuecomment-8026969500). `scripts/check-sync-test-yield.test.mjs:24`: [tests] The EXEMPT ratchet is only checked for file existence: no test pins the list size, shows an exempt file is skipped, or catches a stale entry.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `audio.play-effect.test.ts:91`: The rewritten "silent for an id with no file" case is could-not-fail: it forces `card` to null and… (PR #2259 review, 2026-12-24)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2259 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2259#issuecomment-8026390755). `axiomancer-mobile/lib/platform/__tests__/audio.play-effect.test.ts:91`: [tests] The rewritten "silent for an id with no file" case is could-not-fail: it forces `card` to null and passes on the parent too. The A2 acceptance line is carried by `asset-provenance.test.mjs`, which fails on the parent.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `store-actions.ts:126`: The app's turn-in copies only player, quests and world out of `turnInQuestStep`'s result, so the… (PR #2258 review, 2026-12-24)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2258 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2258#issuecomment-8025882158). `axiomancer-mobile/state/quest/store-actions.ts:126`: [control] The app's turn-in copies only player, quests and world out of `turnInQuestStep`'s result, so the errand entry appended in `questline.ts` is dropped in the app and no errand is logged there. The PR body and its plan edit state this and defer it to 329.3; the file is not in this diff.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `index.tsx:281`: The description line is a full-width absolute Pressable with no height cap, over the top of the map. (PR #2249 review, 2026-12-24)
 - category: process
 - impact: 5
@@ -134,7 +197,7 @@
 - detail: MED from the `pass` verdict on #2245 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2245#issuecomment-8023700172). `PR body:A1`: [tests] The A1 line says "from at least 200 runs, proven by" the two test files. They cover a 5-line fixture ledger and one real run; the 200-run count comes only from the dated report file, which no test reads.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [debt] `ADR-0001-api-routes-auth-cors.md:21`: The route table has no `/v1/feedback` rows, and the Auth section (line 44) still lists "the six"… (PR #2244 review, 2026-12-24)
+### [x] [debt] `ADR-0001-api-routes-auth-cors.md:21`: The route table has no `/v1/feedback` rows, and the Auth section (line 44) still lists "the six"… (PR #2244 review, 2026-12-24)
 - category: debt
 - impact: 5
 - ease: 5
@@ -1703,5 +1766,23 @@
 - ease: 8
 - detail: the lanes section says a deadline's date is kept in `plan/deadlines.md`, and the Layout tree lists the file, but there is no such file on main. Found while plotting specs 329 to 335; not a blocker for them.
 - next: either add the file with its header, or take the two mentions out of `plan/README.md` (through a pending file).
+
+### [ ] [contract] Two review-pipeline gaps: a merge-job race, and no checks on a stacked PR (session ccfe163b, 2026-12-24)
+- category: contract
+- impact: 5
+- ease: 5
+- next: T call, the pipeline is T's. (1) On #2262 `gh pr merge --auto` failed "Pull request is in unstable status" because the PR's checks had already finished; one re-run merged it; a retry or a plain merge on that refusal would close it. (2) A PR stacked on a branch in review (`skills/next/land.md` §4) gets no verify check and no review when GitHub retargets it to `main` (that fires `edited` only); #2260, #2261, #2263 to #2266 and #2268 each needed a merge of `main` and a push. ([loop-call] for T: a pipeline change.)
+
+### [ ] [content] Four calls for T from the Chapter 1 pilot (session ccfe163b, 2026-12-24)
+- category: content
+- impact: 6
+- ease: 4
+- next: T call on each. (1) If #2260 merges, a fights-only clear meets the Creditor at level 30, not 31, and half-upgraded Blood Price wins 30% (was 55%), under the boss band (335.4, #2264): accept until Chapter 4, or plot a fix. (2) The Saint's door has no player-level check (`BW_DOOR_LEVEL` is his level only): leave, warn or gate. (3) A Breakwater hazard's scenario and intro lines are written (#2256) but never shown, since the puzzle board skips the route pick: show them or cut them. (4) Many provenance records give "Open source" as the licence and the theme's gives none; the credits sheet prints them as written: T supplies the real terms, then `node scripts/build-credits.mjs`. ([loop-call] for T.)
+
+### [ ] [docs] Three texts that the Chapter 1 pilot's merges made stale (session ccfe163b, 2026-12-24)
+- category: docs
+- impact: 2
+- ease: 9
+- next: correct them. (1) `axiomancer-mobile/docs/save-slots-and-settings.md` still lists the STORY MODE row that 331.1 removed. (2) `plan/333-sn1-fights-make-sound.md` and the `plan/CANDIDATES.md` row "Sound: combat and hazards have no music" say there is no new music, but #2254 gave fights and hazards a track at T's word. (3) `docs/reports/hazard-puzzle-curve.md` calls the chapel's puzzle "a placeholder until T picks its puzzle"; T ruled to keep the stand-in (the sentence comes from the generator in `breakwater-puzzles.ts`).
 
 ## Done

@@ -80,7 +80,7 @@ import {
     planDiceRoll, rollSignatureMap, resolveRollMode, shouldInstantSettleDice,
     type DieRollPlan,
 } from '@/state/combat/dice-roll-ritual';
-import { PLAY_HINT_COPY } from '@/state/combat/play-hint';
+import { playHintDue } from '@/state/combat/play-hint';
 import { DICE_ROLL_TIMING } from '@/state/combat/dice-roll-ritual.timing';
 import { juiceHaptics, useJuicePulse, useJuiceShake } from '@/lib/juice';
 
@@ -1035,13 +1035,16 @@ export interface CombatBoardProps {
     nodeId?: string;
     /** Pays the Toll-Keeper's toll (phase EN1l). */
     onPayToll?: () => void;
-    /** True until the run's first staged card: the empty play region then
-     *  rests on the drag hint (phase CA1a). */
-    showPlayHint?: boolean;
+    /** The run's flags, which say what the player has already done: the play
+     *  region rests on at most one how-to-play hint for the rest. Omitted, no
+     *  hint shows. */
+    hintFlags?: readonly string[];
+    /** A line said in the play hint's place, instead of it. */
+    restartNotice?: string;
 }
 
 export const CombatBoard = React.memo(function CombatBoard({
-    vm, drag, stagedUids, showPlayHint = false, onApply, onStage, onUnstage, onDiscard, onSignature, onEndPhase, resolving = false, onInspect, onChip, onGloss, onSignatureInfo, onPlayerInspect, onMomentumInfo, fx,
+    vm, drag, stagedUids, hintFlags, restartNotice, onApply, onStage, onUnstage, onDiscard, onSignature, onEndPhase, resolving = false, onInspect, onChip, onGloss, onSignatureInfo, onPlayerInspect, onMomentumInfo, fx,
     onHudLayout, region, nodeId, onPayToll, secondDie,
 }: CombatBoardProps) {
     const AXM = usePalette();
@@ -1528,6 +1531,21 @@ export const CombatBoard = React.memo(function CombatBoard({
     const deadTray = selectDeadTray(vm);
     const endConsequence = deadTray ? DEAD_TRAY_COPY.endConsequence : null;
 
+    // The staged cards' own line, when no die on any of them says more.
+    const stagedUnarmed = stagedCards.length > 0 && !stagedCards.some((c) => assignedDieFor(c.uid));
+    const dieCanPay = (card: CombatCardVM): boolean =>
+        !card.play?.paidBlock && vm.dice.some((d) => !d.spent && dieCanPowerCardVM(d, card.stance));
+    // At most one how-to-play hint, and none beside another line that says
+    // what to do next.
+    const hint = hintFlags && !restartNotice && secondCue === null && !(deadTray && stagedUnarmed)
+        ? playHintDue(hintFlags, {
+            canStage: stagedCards.length === 0 && fan.some((c) => resolveCardDrop(c, vm.dice) !== 'refuse'),
+            priceUnpaid: stagedUnarmed && stagedCards.some(dieCanPay),
+            intentShown: !!vm.enemy.intent,
+            cannotAfford: vm.diceRolled && fan.some((c) => !c.play?.unscrappable && !dieCanPay(c)),
+        })
+        : null;
+
     // Commit ONE staged card: powered by the die the player dropped on it
     // (when still usable and colour-legal), else FREE (no die). Commit
     // mirrors display.
@@ -1691,9 +1709,9 @@ export const CombatBoard = React.memo(function CombatBoard({
                                 ✕ {dropReject.reason}
                             </Animated.Text>
                         ) : null}
-                        {showPlayHint && stagedCards.length === 0 && !cardDragLive && !dropReject.reason ? (
-                            <Text style={styles.stageHint} numberOfLines={1} testID="combat-stage-hint">
-                                {PLAY_HINT_COPY}
+                        {restartNotice && !cardDragLive && !dropReject.reason ? (
+                            <Text style={styles.stageHint} numberOfLines={2} testID="combat-restart-notice">
+                                {restartNotice}
                             </Text>
                         ) : null}
                         {secondCue !== null && !cardDragLive && !dropReject.reason ? (
@@ -1701,10 +1719,15 @@ export const CombatBoard = React.memo(function CombatBoard({
                                 {SECOND_DIE_COPY.hint(secondCue)}
                             </Text>
                         ) : null}
-                        {stagedCards.length > 0 && !stagedCards.some((c) => assignedDieFor(c.uid)) && !cardDragLive && !dropReject.reason ? (
+                        {deadTray && stagedUnarmed && !cardDragLive && !dropReject.reason ? (
                             <Text style={styles.stageHint} numberOfLines={1} testID="combat-stage-hint">
                                 {/* This line is for the card already lifted out of the fan. */}
-                                {deadTray ? DEAD_TRAY_COPY.stageHint : 'drag a die onto your card · APPLY to commit'}
+                                {DEAD_TRAY_COPY.stageHint}
+                            </Text>
+                        ) : null}
+                        {hint && !cardDragLive && !dropReject.reason ? (
+                            <Text style={styles.stageHint} numberOfLines={1} testID="combat-stage-hint">
+                                {hint.line}
                             </Text>
                         ) : null}
                     </View>

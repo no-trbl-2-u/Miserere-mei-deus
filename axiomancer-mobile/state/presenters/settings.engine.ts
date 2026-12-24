@@ -22,6 +22,7 @@
  */
 
 import { allRegistryKeywords, keywordGloss, SYSTEM_GLOSSARY } from '../combat/keywords';
+import { CREDIT_LINES, type CreditLine } from './credits.generated';
 import { CARD_TEXT_MODES, TEXT_SCALES, type CardTextMode, type PlayerSettings, type ReducedMotionPreference, type TextScale } from '../settings';
 
 export const SETTINGS_COPY = Object.freeze({
@@ -35,6 +36,7 @@ export const SETTINGS_COPY = Object.freeze({
         sound: 'SOUND',
         run: 'THE RUN',
         rules: 'RULES',
+        about: 'ABOUT',
         feedback: 'FEEDBACK',
         device: 'THIS DEVICE',
     }),
@@ -62,6 +64,10 @@ export const SETTINGS_COPY = Object.freeze({
     rulesGlossary: 'RULES GLOSSARY',
     rulesGlossaryHint: 'how a line reads, and what the words on a card mean',
     rulesGlossaryClose: 'CLOSE',
+    credits: 'CREDITS',
+    creditsHint: 'whose icons, art, music and fonts are in the game',
+    creditsClose: 'CLOSE',
+    creditsGroups: Object.freeze({ icons: 'ICONS', art: 'ART', music: 'MUSIC', fonts: 'FONTS' }),
     feedbackHint: 'tell us about a bug, or propose a change',
     on: 'ON',
     off: 'OFF',
@@ -212,4 +218,19 @@ export function selectSettingsViewModel(settings: PlayerSettings, inRun: boolean
         sfxLabel: `${settings.sfxVolume}%`,
         inRun,
     };
+}
+
+export interface CreditGroup {
+    id: CreditLine['group'];
+    title: string;
+    lines: readonly CreditLine[];
+}
+
+/** The credits sheet's four groups, in the order it shows them. */
+export function selectCredits(): readonly CreditGroup[] {
+    return (['icons', 'art', 'music', 'fonts'] as const).map((id) => ({
+        id,
+        title: SETTINGS_COPY.creditsGroups[id],
+        lines: CREDIT_LINES.filter((line) => line.group === id),
+    }));
 }

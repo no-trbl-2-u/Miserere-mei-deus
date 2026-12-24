@@ -28,6 +28,8 @@ T reads it back. Production builds never post the puzzle or play-log routes.
 | `POST /v1/run-events` | store one batch of a run's events | 201 `{ count, receivedAt }` |
 | `GET /v1/run-events[?run=][&source=]` | stored events, run then `seq` | 200 `{ runEvents }` |
 | `GET /v1/reports/<name>[?build=][&source=][&card=]` | a fixed report ([ADR-0004](ADR-0004-play-log-reports.md)) | 200 `{ report, ... }` |
+| `POST /v1/feedback` | store one piece of player feedback | 201 `{ id, receivedAt }` |
+| `GET /v1/feedback[?source=]` | stored feedback, newest first | 200 `{ feedback }` |
 | `POST /v1/ballot-verdicts` | store one ballot save or verdict | 201 `{ id, receivedAt }` |
 | `GET /v1/ballot-verdicts[?ballot=][&status=]` | stored rows, newest first | 200 `{ ballotVerdicts }` |
 
@@ -40,8 +42,8 @@ on a report is a 405; an unknown report name is a 404.
 - Every route needs `Authorization: Bearer <PUZZLE_API_TOKEN>`, the owner
   token: every route, every method. Missing or wrong is a 401.
 - `PUZZLE_TESTER_TOKEN` is the token a published APK carries. It opens only the
-  POST of a route marked `tester: true`: the six the app posts to (puzzle
-  attempts, fights, deck events, play runs, run events, a run's end). It is a
+  POST of a route marked `tester: true`: the seven the app posts to (puzzle
+  attempts, fights, deck events, play runs, run events, feedback, a run's end). It is a
   401 on every GET, every report and the ballot routes.
 - A route is owner-only unless it opts in with `tester`.
 - **Fail closed:** a Worker with no token configured refuses every request
