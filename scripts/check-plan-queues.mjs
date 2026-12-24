@@ -194,7 +194,10 @@ function undatedFinished(lines, today) {
     if (/^\s*(```|~~~)/.test(line)) fence = !fence
     if (fence) continue
     if (/^## /.test(line)) section = line
-    if (/^#{1,3} /.test(line)) finishedRow = /^## Rejected\b/.test(section) && FINISHED_HEAD.test(line)
+    if (/^#{1,3} /.test(line)) {
+      finishedRow = /^## Rejected\b/.test(section) && FINISHED_HEAD.test(line)
+      if (finishedRow && blockDate(line, today) === null) findings.push(`line ${i + 1}: a finished row's heading names no real date up to today, so the prune would never move it`)
+    }
     if (finishedRow || !/^## (Rejected|Considered)\b/.test(section) || !/^- /.test(line)) continue
     let j = i + 1
     while (j < lines.length && /^[ \t]+\S/.test(lines[j])) j++

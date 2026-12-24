@@ -23,7 +23,9 @@ export const PR_LABEL = 'loop:pr'
 export const GREEN = Object.freeze(['success', 'neutral', 'skipped'])
 
 /**
- * Whether the checks on one head let the label come off.
+ * Whether the checks on one head let the label come off. A run that is red,
+ * cancelled or never finished is forgiven once a newer run of its name
+ * succeeded; one newer than that success still counts.
  * @param {{ name: string, id?: number, status: string, conclusion: string|null }[]} checks the head's check runs.
  * @returns {{ ok: boolean, why: string }}
  */
@@ -31,13 +33,11 @@ export function checksGreen(checks) {
   const list = checks ?? []
   if (list.length === 0) return { ok: false, why: 'no check runs on the head' }
   for (const c of list) {
+    if (c.status === 'completed' && GREEN.includes(c.conclusion)) continue
+    if (list.some((o) => o.name === c.name && (o.id ?? 0) > (c.id ?? 0) && o.status === 'completed' && o.conclusion === 'success')) continue
     if (c.status !== 'completed') return { ok: false, why: `${c.name} is ${c.status}` }
-    if (c.conclusion === 'cancelled') {
-      const replaced = list.some((o) => o.name === c.name && (o.id ?? 0) > (c.id ?? 0) && o.status === 'completed' && o.conclusion === 'success')
-      if (!replaced) return { ok: false, why: `${c.name} was cancelled and nothing replaced it` }
-    } else if (!GREEN.includes(c.conclusion)) {
-      return { ok: false, why: `${c.name} concluded ${c.conclusion}` }
-    }
+    if (c.conclusion === 'cancelled') return { ok: false, why: `${c.name} was cancelled and nothing replaced it` }
+    return { ok: false, why: `${c.name} concluded ${c.conclusion}` }
   }
   return { ok: true, why: 'every check on the head is green' }
 }

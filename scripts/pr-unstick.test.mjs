@@ -63,6 +63,15 @@ test('A2: a cancelled check replaced by a later same-name success does not block
   assert.equal(decide(input({ checks: [cancelled] })).unstick, false)
 })
 
+test('a red or orphaned run replaced by a later same-name success does not block; a newer one does', () => {
+  for (const [status, conclusion] of [['completed', 'failure'], ['completed', 'timed_out'], ['in_progress', null], ['queued', null]]) {
+    const old = { name: 'verify-mobile', id: 50, status, conclusion }
+    assert.equal(checksGreen([old, ok('verify-mobile', 60)]).ok, true, `${status}/${conclusion}`)
+    assert.equal(checksGreen([old, ok('verify-mobile', 40)]).ok, false, `${status}/${conclusion} is the newest`)
+    assert.equal(checksGreen([old, ok('verify-prose', 60)]).ok, false, `${status}/${conclusion}, another name`)
+  }
+})
+
 test('no check runs at all keeps', () => {
   assert.equal(checksGreen([]).ok, false)
 })
