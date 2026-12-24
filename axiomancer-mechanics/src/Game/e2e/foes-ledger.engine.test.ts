@@ -6,7 +6,7 @@
 import { describe, it, expect } from 'vitest';
 import { createGameStore } from '../store';
 import { nullAdapter } from '../persistence/null.adapter';
-import { createNewGameState, GAME_STATE_VERSION } from '../game.reducer';
+import { createNewGameState, gameReducer, GAME_STATE_VERSION } from '../game.reducer';
 import { migrate, seedFoesLedger } from '../game.migrate';
 import { foeTally, foeTallies } from '../foes-ledger';
 import { FloatEye, QuayCrab } from '../../Enemy/enemy.library';
@@ -37,6 +37,21 @@ describe('FL1a: the foes ledger', () => {
         store.getState().startCombat(QuayCrab);
         store.getState().endCombat('flee');
         expect(foeTally(store.getState(), 'quay-crab')).toEqual({ met: 4, spared: 1, felled: 1 });
+    });
+});
+
+describe('the ledger outlives a run and a save', () => {
+    it('a new run, with or without the character, and a reloaded save keep the counts', () => {
+        const store = createGameStore(nullAdapter);
+        store.getState().startCombat(QuayCrab);
+        store.getState().endCombat('victory');
+        const counts = { met: 1, spared: 0, felled: 1 };
+        for (const keepCharacter of [true, false]) {
+            const next = gameReducer(store.getState(), { type: 'RESET_RUN', payload: { keepCharacter } });
+            expect(foeTally(next, 'quay-crab')).toEqual(counts);
+        }
+        const saved = JSON.parse(JSON.stringify(store.getState()));
+        expect(foeTally(seedFoesLedger(migrate(saved, GAME_STATE_VERSION)), 'quay-crab')).toEqual(counts);
     });
 });
 
