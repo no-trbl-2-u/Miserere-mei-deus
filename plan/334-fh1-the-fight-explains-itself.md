@@ -52,8 +52,6 @@
 
 ## Acceptance
 
-- **A1** A fight entered again after a reload mid-fight shows the restart line on its first turn; a fight entered fresh, or after it ended, does not.
-- **A2** The restart line is gone after the first turn and does not return in that fight.
 - **A3** At most one hint line shows at a time, and they appear in the table's order.
 - **A4** Each hint disappears for the run when its action is done, and returns in a new run.
 - **A5** A player who has done all four actions sees no hint in any later fight of the run.
@@ -62,16 +60,13 @@
 
 Calls T left open, each with the default this spec builds. Merging the PR that carries the lines accepts them.
 
-1. `[T to confirm #1]` The restart line's wording. **Default:** the draft above.
-2. Accepted at merge (default): the four hints in the table, their wording checked against the fight and kept in `play-hint.copy.ts`.
+1. Accepted at merge (default): the restart line's wording is the draft above.
+2. `[T to confirm #2]` Which hints, and their wording. **Default:** the four in the table.
 
 ## Chunks
 
-Measure: 5 open · 0 closed · next A6
+Measure: 3 open · 2 closed · next A6
 
-- [ ] **334.1** A restarted fight says it restarted · S · closes A1, A2 · needs — · alias: FH1a
-  - Owns: new mobile `components/combat/encounter/restart-notice.copy.ts`, `components/combat/encounter/CombatEncounterPanel.tsx`, `state/e2e/mid-fight-resume.engine.test.tsx`.
-  - Game writing: label the PR `content`; T merges.
-- [ ] **334.2** Hints one at a time, each when first needed · M · closes A3, A4, A5 · needs 334.1, 333.3 · alias: FH1b
+- [ ] **334.2** Hints one at a time, each when first needed · M · closes A3, A4, A5 · needs 333.3 · alias: FH1b
   - Owns: mobile `state/combat/play-hint.ts` and its test, a new `components/combat/encounter/play-hint.copy.ts`, `CombatEncounterPanel.tsx`, `CombatBoard.tsx`, one e2e test.
   - Game writing: label the PR `content`; T merges.

@@ -10,7 +10,6 @@
 import {
     createHazardPuzzleSession,
     getHazardCardDef,
-    getHazardDef,
     HAZARD_PUZZLE_CANDIDATES,
     HAZARD_PUZZLE_CLOCK_SECONDS,
     HAZARD_PUZZLE_FAILURE,
@@ -18,6 +17,7 @@ import {
     HAZARD_PUZZLE_REWARDS,
     HAZARD_PUZZLE_UNLOCK_DIE,
     hazardProjectedProgress,
+    hazardTextAtNode,
     type HazardPuzzleBand,
     type HazardPuzzleCandidate,
     type HazardPuzzleLayout,
@@ -26,6 +26,7 @@ import {
     type HazardPuzzleSession,
     type HazardPuzzleUnlock,
     type HazardRouteKey,
+    type HazardText,
 } from '@mechanics';
 import {
     HAZARD_PUZZLE_BAND_LABEL,
@@ -219,16 +220,15 @@ function routeGoal(layout: HazardPuzzleLayout, route: HazardRouteKey): number | 
 }
 
 /** The route panels: each route's one-round goal, its band and clock, and what it pays and costs. */
-function puzzleRouteChoices(layout: HazardPuzzleLayout): HazardRouteChoiceVM[] {
-    const def = getHazardDef(layout.hazardId);
+function puzzleRouteChoices(layout: HazardPuzzleLayout, text: HazardText): HazardRouteChoiceVM[] {
     return (['safe', 'risk'] as const).map((key) => {
-        const name = key === 'risk' ? def.riskRouteName : def.safeRouteName;
+        const name = key === 'risk' ? text.riskRouteName : text.safeRouteName;
         return {
             key,
             name,
             badge: hazardPuzzleRouteBadge(HAZARD_PUZZLE_BAND_LABEL[layout.bands[key]], hazardPuzzleClockFor(layout, key)),
             badgeTone: key === 'risk' ? 'sulfur' : 'bone',
-            description: key === 'risk' ? def.riskRouteDesc : def.safeRouteDesc,
+            description: key === 'risk' ? text.riskRouteDesc : text.safeRouteDesc,
             ladder: hazardThresholdLadder(key, [routeGoal(layout, key)]),
             rewardLabel: hazardPuzzleRouteReward(HAZARD_PUZZLE_REWARDS.purse[key]),
             penaltyLabel: hazardPuzzleRoutePenalty(HAZARD_PUZZLE_FAILURE.maxVitaeLoss[key]),
@@ -248,7 +248,9 @@ function puzzleRouteChoices(layout: HazardPuzzleLayout): HazardRouteChoiceVM[] {
  * the route is picked); `phase`, `route-select` for the route pick, else
  * `playing` while the round runs (a resolved session reads `outcome`);
  * `place`, the node's place, which becomes the header's title with the
- * puzzle's own title as the subtitle (the same name the stakes card shows).
+ * hazard's title as the subtitle (the same name the stakes card shows);
+ * `nodeId`, the node played, whose own title and lines (`hazardTextAtNode`)
+ * the board wears; null off the map, where the pooled hazard's text shows.
  * Outputs: a `HazardViewModel` with no resolve flash, outcome or rewards;
  * the puzzle's own outcome panel shows the result.
  */
@@ -257,9 +259,10 @@ export function selectHazardPuzzleViewModel(
     session: HazardPuzzleSession,
     phase: 'route-select' | 'playing' = 'playing',
     place: string | null = null,
+    nodeId: string | null = null,
 ): HazardViewModel {
     const board = session.board;
-    const def = getHazardDef(layout.hazardId);
+    const text = hazardTextAtNode(nodeId, layout.hazardId);
     const routeSelect = phase === 'route-select';
     const route = session.route;
     const isRisk = route === 'risk';
@@ -270,18 +273,18 @@ export function selectHazardPuzzleViewModel(
     return {
         active: true,
         phase: routeSelect ? 'route-select' : playing ? 'playing' : 'outcome',
-        title: place ?? layout.title,
-        subtitle: place ? layout.title : null,
-        scenario: def.scenario,
-        boardHeadline: def.boardHeadline,
-        boardNote: isRisk ? def.riskBoardNote : def.safeBoardNote,
+        title: place ?? text.title,
+        subtitle: place ? text.title : null,
+        scenario: text.scenario,
+        boardHeadline: text.boardHeadline,
+        boardNote: isRisk ? text.riskBoardNote : text.safeBoardNote,
         roundLabel: HAZARD_PUZZLE_ROUND_LABEL,
         roundRoman: 'I',
         totalRounds: 1,
         marks: board.marks,
         routeKey: routeSelect ? null : route,
         routeLabel: routeSelect ? '' : isRisk ? 'RISK ROUTE' : 'SAFE ROUTE',
-        routeChoices: routeSelect ? puzzleRouteChoices(layout) : [],
+        routeChoices: routeSelect ? puzzleRouteChoices(layout, text) : [],
         dice,
         diceReady: dice.filter((d) => d.usable).length,
         hexCount: dice.filter((d) => d.isHex).length,

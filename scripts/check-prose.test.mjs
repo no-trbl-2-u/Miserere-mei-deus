@@ -212,6 +212,7 @@ test('the content.ts Narrator fields cover the quest turn-in line', () => {
 test('the Charcoal Wood lines are Narrator fields at their caps', () => {
   const content = NARRATOR_FIELDS.find((r) => r.file.endsWith('MapEvents/content.ts')).fields
   assert.equal(content.CW_CAMP_NODES, 'line')
+  assert.deepEqual([content.scenario, content.intro], ['line', 'line'])
   assert.equal(content.CW_HAZARD_NODES, 'line')
   assert.equal(content.CW_WELL_LINE, 'line')
   const map = NARRATOR_FIELDS.find((r) => r.file.endsWith('Coastal-Village/charcoal-wood.ts'))

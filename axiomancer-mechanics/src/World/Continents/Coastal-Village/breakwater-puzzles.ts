@@ -26,8 +26,8 @@ export const BREAKWATER_CURVE_HAZARD_NODES = ['bw-h4', 'bw-m2', 'bw-p1', 'bw-m4'
  * Hazard nodes pinned to one 1-based rank of the curve instead of the rule,
  * so adding them does not move the six. The clifftop chapel takes rank 19, the
  * middle third's free rank between the back lanes (18) and the tower
- * switchbacks (20), the two it sits between by depth. A placeholder pick
- * until T chooses the chapel's puzzle.
+ * switchbacks (20), the two it sits between by depth. T kept this
+ * pick on 2026-12-24.
  */
 export const BREAKWATER_PINNED_HAZARD_RANKS: Readonly<Record<string, number>> = Object.freeze({
     'bw-l2': 19,

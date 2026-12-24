@@ -16,6 +16,7 @@ import {
     createStartingWorld,
     getHazardPuzzleCandidate,
     getNodeEventPool,
+    hazardTextAtNode,
     syncMoveLists,
     type WorldState,
 } from '@mechanics';
@@ -183,6 +184,26 @@ describe("hazard screen — the node's own line (NV1t, A21)", () => {
             expect(text.props.numberOfLines).toBeUndefined();
             screen.unmount();
         }
+    });
+
+    it.each([
+        ['bw-h4', 'THE RISING WATER'],
+        ['bw-m2', 'THE SOFT GROUND'],
+        ['bw-p1', 'THE PULLED CAIRNS'],
+        ['bw-m4', 'THE BLACK RUTS'],
+        ['bw-t5', 'THE UNLIT LANES'],
+        ['bw-l2', 'THE OPEN SEAM'],
+        ['bw-d4', 'THE FAILING LEDGE'],
+    ])('%s wears %s under its place, with that hazard\'s headline and note', (id, title) => {
+        arriveAt(id);
+        fireEvent.press(screen.getByTestId('hazard-stakes-face'));
+        const candidate = getHazardPuzzleCandidate(BREAKWATER_HAZARD_PUZZLES[id]!);
+        const text = hazardTextAtNode(id, candidate.hazardId);
+        expect(screen.getByTestId('hazard-header-subtitle').props.children).toBe(title);
+        expect(screen.getByText(text.boardHeadline)).toBeTruthy();
+        expect(boardProps().vm.boardNote).toBe(candidate.route === 'risk' ? text.riskBoardNote : text.safeBoardNote);
+        expect(boardProps().vm.scenario).toBe(text.scenario);
+        screen.unmount();
     });
 
     it('holds the line back over the stakes card, then pins the longest on the puzzle board after Face it', () => {
