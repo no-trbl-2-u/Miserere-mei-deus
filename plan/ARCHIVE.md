@@ -1050,3 +1050,6 @@
 - 2026-12-24 · 329.3 (alias: LD1c) · Chronicle and fall count read the run log · eb1198a4..eb1198a4 (#2263)
 - 2026-12-24 · 330.1 (alias: ES1a) · The Stuff tab shows only while something is in it · 539ed9d8..543ce548 (#2255)
 - 2026-12-24 · 330 · spec complete: No empty rooms: empty tabs hide, a map says what it is, a locked square answers · axiomancer-mobile/state/e2e/inventory.engine.test.ts · deleted in (this commit)
+- 2026-12-24 · 331.2 (alias: SE1b) · Settings has a generated credits sheet · 61b53c41..ef20f8bd (#2257)
+- 2026-12-24 · 333.3 (alias: SN1c) · Fights and hazards now play their seven sound effects. · cf0f55b0..cf0f55b0 (#2265)
+- 2026-12-24 · 333 · spec complete: Fights make sound: seven placeholder effects and a slider that works · axiomancer-mobile/state/e2e/fight-sounds.screen.test.tsx · deleted in (this commit)

@@ -67,6 +67,6 @@ Calls T left open, each with the default this spec builds. Merging the PR that c
 
 Measure: 3 open · 2 closed · next A6
 
-- [ ] **334.2** Hints one at a time, each when first needed · M · closes A3, A4, A5 · needs 333.3 · alias: FH1b
+- [ ] **334.2** Hints one at a time, each when first needed · M · closes A3, A4, A5 · needs — · alias: FH1b
   - Owns: mobile `state/combat/play-hint.ts` and its test, a new `components/combat/encounter/play-hint.copy.ts`, `CombatEncounterPanel.tsx`, `CombatBoard.tsx`, one e2e test.
   - Game writing: label the PR `content`; T merges.
