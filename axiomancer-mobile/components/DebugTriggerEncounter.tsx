@@ -81,6 +81,7 @@ const PACED_EXTRAS: readonly { id: string; label: string; event: unknown }[] = [
         event: {
             kind: 'village',
             villageName: 'Saltmarsh Wend',
+            description: 'Nets dry on every rail, and nobody looks up from them.',
             merchants: [
                 {
                     name: 'Maren the Netwright',
