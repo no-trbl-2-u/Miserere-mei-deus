@@ -544,7 +544,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/state/e2e/blacksmith-forge.VL1e.test.tsx, axiomancer-mobile/state/e2e/blacksmith-upgrade.UP1e.test.tsx, axiomancer-mobile/state/e2e/forge-vocabulary.S5-talk-C12.test.tsx, ..."
+        "source": "axiomancer-mobile/components/__tests__/gate-latch.test.tsx, axiomancer-mobile/state/e2e/blacksmith-forge.VL1e.test.tsx, axiomancer-mobile/state/e2e/blacksmith-upgrade.UP1e.test.tsx, ..."
       },
       "needsPitch": {
         "value": false,
@@ -573,7 +573,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/__tests__/CacheGate.test.tsx, axiomancer-mobile/scripts/critique-drive.test.mjs, axiomancer-mobile/state/e2e/cache-action-lines.screen.test.tsx, ..."
+        "source": "axiomancer-mobile/components/__tests__/CacheGate.test.tsx, axiomancer-mobile/components/__tests__/gate-latch.test.tsx, axiomancer-mobile/scripts/critique-drive.test.mjs, ..."
       },
       "needsPitch": {
         "value": false,
@@ -1124,7 +1124,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/state/e2e/item-reward.screen.test.tsx"
+        "source": "axiomancer-mobile/components/__tests__/gate-latch.test.tsx, axiomancer-mobile/state/e2e/item-reward.screen.test.tsx"
       },
       "needsPitch": {
         "value": false,
@@ -1211,7 +1211,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/__tests__/RestGate.test.tsx, axiomancer-mobile/components/__tests__/image-names.test.tsx, axiomancer-mobile/scripts/smoke-screens.test.mjs, ..."
+        "source": "axiomancer-mobile/components/__tests__/RestGate.test.tsx, axiomancer-mobile/components/__tests__/gate-latch.test.tsx, axiomancer-mobile/components/__tests__/image-names.test.tsx, ..."
       },
       "needsPitch": {
         "value": false,

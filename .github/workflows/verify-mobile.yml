@@ -136,6 +136,11 @@ jobs:
       - name: Check walk testids exist in app source
         run: node scripts/check-walk-testids.mjs
 
+      # Same reason: the feature map lists the app's test files, so a mobile-only
+      # PR that adds one would turn main's root lane red.
+      - name: Check the feature map is current
+        run: node scripts/feature-map.mjs --check && node scripts/feature-map-render.mjs --check
+
       # Same reason: the latch guard reads the app's `*Gate.tsx` files.
       - name: Check route gates hold a latch
         run: node scripts/check-gate-latch.mjs
