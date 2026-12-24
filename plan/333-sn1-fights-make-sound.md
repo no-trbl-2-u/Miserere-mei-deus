@@ -77,6 +77,6 @@ None. T answered every call on 2026-12-24.
 
 Measure: 2 open · 2 closed · next A5
 
-- [ ] **333.3** Fights and hazards play them · M · closes A3, A4 · needs 334.1 · alias: SN1c
+- [ ] **333.3** Fights and hazards play them · M · closes A3, A4 · needs — · alias: SN1c
   - Owns: new mobile `state/combat/useCombatSounds.ts` and its test, `components/combat/encounter/CombatEncounterPanel.tsx`, `components/combat/encounter/CombatBoard.tsx`, `components/hazard/HazardBoard.tsx`, one e2e test.
   - Needs 334.1 only because both edit `CombatEncounterPanel.tsx`.

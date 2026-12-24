@@ -4032,12 +4032,6 @@
       "kind": "coupling",
       "from": "route:(tabs)/memoir",
       "to": "area:Combat",
-      "file": "axiomancer-mobile/state/hazard/store-actions.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:(tabs)/memoir",
-      "to": "area:Combat",
       "file": "axiomancer-mobile/state/rest/store-actions.ts"
     },
     {
@@ -4057,12 +4051,6 @@
       "from": "route:(tabs)/memoir",
       "to": "area:Game",
       "file": "axiomancer-mobile/state/cache/store-actions.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:(tabs)/memoir",
-      "to": "area:Game",
-      "file": "axiomancer-mobile/state/hazard/store-actions.ts"
     },
     {
       "kind": "coupling",
@@ -4111,12 +4099,6 @@
       "from": "route:(tabs)/memoir",
       "to": "area:World",
       "file": "axiomancer-mobile/state/cache/store-actions.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:(tabs)/memoir",
-      "to": "area:World",
-      "file": "axiomancer-mobile/state/hazard/store-actions.ts"
     },
     {
       "kind": "coupling",

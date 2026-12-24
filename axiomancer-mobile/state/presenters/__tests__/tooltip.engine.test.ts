@@ -78,34 +78,22 @@ describe('selectTooltipContentFor', () => {
     });
 
     describe('kind: chronicle-entry (Phase 74 walkthrough — memoir Tick 2)', () => {
-        const ids = ['combat:ended', 'character:levelup', 'world:moved', 'dialogue:applied'] as const;
+        const ids = ['fight', 'fall', 'errand'] as const;
         it.each(ids)('returns content for chronicle id %s', (id) => {
             const content = selectTooltipContentFor('chronicle-entry', id, EMPTY_STATE);
             expect(content).not.toBeNull();
             expect(typeof content?.title).toBe('string');
             expect(typeof content?.body).toBe('string');
-            expect(content?.footnote).toMatch(/^engine: /);
         });
 
-        it.each([
-            ['victory', false],
-            ['victory', true],
-            ['defeat', false],
-            ['flee', false],
-        ] as Array<[string, boolean]>)('names the label a real combat:ended entry carries (%s, spared %s)', (outcome, spared) => {
+        it.each([false, true])('names the label a logged fight carries (spared %s)', (spared) => {
             const store = createGameStore(createMemoryAdapter());
             store.setState({
-                _recentEvents: [{ type: 'combat:ended', payload: { report: { outcome, spared, xpGained: 0, loot: [] } } }],
+                runLog: [{ kind: 'fight', foe: 'enemy-a', foeName: 'Old Marrow', node: 'bw-w1', spared }],
             } as unknown as Partial<AppStoreState>);
             const entry = selectMemoirViewModel(store.getState()).chronicle[0];
-            expect(entry?.kind).toBe('combat:ended');
             const body = selectTooltipContentFor('chronicle-entry', entry?.kind ?? '', EMPTY_STATE)?.body ?? '';
-            expect(body).toContain(entry?.label.toLowerCase());
-        });
-
-        it('claims nothing the entry lacks: no foe name, no retreat', () => {
-            const body = selectTooltipContentFor('chronicle-entry', 'combat:ended', EMPTY_STATE)?.body ?? '';
-            expect(body).not.toMatch(/foe who|retreat/);
+            expect(body).toContain(entry?.label.split(' ')[0]?.toLowerCase());
         });
 
         it('returns null for an unknown chronicle id', () => {

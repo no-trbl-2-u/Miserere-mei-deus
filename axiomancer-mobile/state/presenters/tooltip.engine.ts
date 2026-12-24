@@ -95,28 +95,23 @@ const DISABLED_ACTION_CONTENT: Record<string, TooltipContent> = {
 
 // Chronicle + quest-status content, both surfaced on the memoir screen.
 //
-// Chronicle ids are the 4 engine event types the mapper recognises
-// (per `state/presenters/memoir.engine.ts::ChronicleEntry`).
+// Chronicle ids are the run-log kinds
+// (`state/presenters/memoir.engine.ts::ChronicleEntry`).
 const CHRONICLE_CONTENT: Record<string, TooltipContent> = {
-    'combat:ended': {
+    fight: {
         title: 'COMBAT · ENDED',
-        body: 'a fight resolved one way or another. the entry reads felled, spared, routed by or fled, with a line on how it ended.',
-        footnote: 'engine: combat:ended',
+        body: 'a fight you won. the entry reads felled or spared, with the name of the foe.',
+        footnote: 'kept for this run',
     },
-    'character:levelup': {
-        title: 'ASCENT',
-        body: 'enough experience accumulated to cross a level threshold; you levelled up and gained stat-allocation points.',
-        footnote: 'engine: character:levelup',
+    fall: {
+        title: 'A FALL',
+        body: 'a death you came back from. the entry says whether a fight or a hazard took you.',
+        footnote: 'kept for this run',
     },
-    'world:moved': {
-        title: 'STEP TAKEN',
-        body: 'you walked from one node to another on the map. the chronicle keeps the latest passage so the route is not forgotten.',
-        footnote: 'engine: world:moved',
-    },
-    'dialogue:applied': {
-        title: 'WORDS EXCHANGED',
-        body: 'a dialogue choice landed and its consequence applied — flag set, item given, threshold crossed.',
-        footnote: 'engine: dialogue:applied',
+    errand: {
+        title: 'ERRAND DONE',
+        body: 'an errand turned in to its last step.',
+        footnote: 'kept for this run',
     },
 };
 
