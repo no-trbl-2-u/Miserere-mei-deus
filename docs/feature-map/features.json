@@ -3048,6 +3048,12 @@
       "kind": "coupling",
       "from": "area:World",
       "to": "area:Enemy",
+      "file": "axiomancer-mechanics/src/World/map-experience.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "area:World",
+      "to": "area:Enemy",
       "file": "axiomancer-mechanics/src/World/quest.engine.ts"
     },
     {
