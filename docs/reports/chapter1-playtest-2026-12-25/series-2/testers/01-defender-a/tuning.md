@@ -4,3 +4,4 @@
 - Rose Wrap+ PAID: THORNS only climbs and ends fights by itself at L1 while VITAE barely moves (L1 fights lose 3-6 VITAE). SEEN fights.csv rows 1-3. Reward pool: from fight 3 no Defender card was offered; one Defender offer in three rewards. SEEN shots/047.
 - Spiked Shell + Rose Wrap+ deals about 32 per enemy attack at level 2 with no further effort. SEEN log ~11:58.
 - Elite L5 at player L2 was not dangerous: VITAE ended higher than it started (Deep Well). SEEN fights.csv row 7.
+- With Heart 14 the THORNS engine is 7 per turn; fights 6-8 end in one Spiked Shell turn. Balance outlier. SEEN fights.csv rows 6-8.

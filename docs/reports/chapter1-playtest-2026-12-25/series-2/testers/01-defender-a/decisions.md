@@ -71,3 +71,9 @@ Three rares (Blood for Blood, Open Vein, Absolve at Dawn), none Defender. Picked
 
 ## 24. Quest 1 payment
 Ruby Signet: wore it at once (+5 Heart, scales THORNS/LEECH).
+
+## 25. Brine-Widow (L3 player, 93 VITAE)
+Word at 70% VULNERABLE (Heart 9 + Signet), Rose Wrap+ THORNS 7 per turn, Spiked Shell+ to finish. 7 rounds.
+
+## 26. Level 4
+Heart 10.
