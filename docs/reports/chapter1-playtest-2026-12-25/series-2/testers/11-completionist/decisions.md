@@ -45,3 +45,6 @@
 
 ## Level 3 stat point
 - HEART (LEECH scales with it). Body was level 2.
+
+## Stop 17: West Cliff Road (rest)
+- VITAE full. Upgrade: Blow+, Word+, Blood for Blood+ (X 12->15), Siphon+ (LEECH 4->5). Picked Siphon+. Again: yes.
