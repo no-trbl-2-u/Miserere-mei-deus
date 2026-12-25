@@ -708,3 +708,67 @@
 {"t":"2026-12-25T06:56:33.415Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T06:56:33.685Z","screen":"/exploration","action":"shot","args":["map","after-riverbank"],"file":"shots/046-map-after-riverbank.webp"}
 {"t":"2026-12-25T06:56:33.770Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T06:56:38.951Z","screen":"/exploration","action":"tap","args":["190","340"]}
+{"t":"2026-12-25T06:56:41.330Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T06:56:41.603Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T06:56:45.588Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T06:56:47.986Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T06:56:48.279Z","screen":"/exploration","action":"tap","args":["124","310"]}
+{"t":"2026-12-25T06:56:50.668Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T06:56:50.950Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T06:56:54.638Z","screen":"/exploration","action":"note","text":"Manor Road: road onward to the keep"}
+{"t":"2026-12-25T06:56:54.888Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T06:56:55.387Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T06:56:55.388Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T06:56:59.612Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T06:56:59.671Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T06:57:01.396Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T06:57:03.129Z","screen":"/hazard","action":"wait","args":["1000"]}
+{"t":"2026-12-25T06:57:03.203Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T06:57:06.471Z","screen":"/hazard","action":"note","text":"hazard: stage all cards (combined goal 13)"}
+{"t":"2026-12-25T06:57:06.929Z","screen":"/hazard","action":"drag","args":["90","780","195","560","200"]}
+{"t":"2026-12-25T06:57:08.129Z","screen":"/hazard","action":"drag","args":["150","780","195","560","200"]}
+{"t":"2026-12-25T06:57:09.350Z","screen":"/hazard","action":"drag","args":["195","780","195","560","200"]}
+{"t":"2026-12-25T06:57:10.551Z","screen":"/hazard","action":"drag","args":["240","780","195","560","200"]}
+{"t":"2026-12-25T06:57:11.646Z","screen":"/hazard","action":"drag","args":["300","780","195","560","200"]}
+{"t":"2026-12-25T06:57:12.675Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T06:57:12.753Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T06:57:23.816Z","screen":"/hazard","action":"note","text":"blue die to Dive (sum 4), yellow any die to Turn (-2 becomes +2)"}
+{"t":"2026-12-25T06:57:24.282Z","screen":"/hazard","action":"drag","args":["195","440","234","566","200"]}
+{"t":"2026-12-25T06:57:25.479Z","screen":"/hazard","action":"drag","args":["265","440","80","566","200"]}
+{"t":"2026-12-25T06:57:26.239Z","screen":"/hazard","action":"tap","args":["234","638"]}
+{"t":"2026-12-25T06:57:27.172Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T06:57:27.213Z","screen":"/hazard","action":"tap","args":["80","638"]}
+{"t":"2026-12-25T06:57:28.146Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T06:57:28.198Z","screen":"/hazard","action":"tap","args":["157","638"]}
+{"t":"2026-12-25T06:57:29.126Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T06:57:29.173Z","screen":"/hazard","action":"tap","args":["310","638"]}
+{"t":"2026-12-25T06:57:30.206Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T06:57:30.286Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T06:57:33.756Z","screen":"/hazard","action":"tap","args":["80","652"]}
+{"t":"2026-12-25T06:57:34.788Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T06:57:34.835Z","screen":"/hazard","action":"tap","args":["160","652"]}
+{"t":"2026-12-25T06:57:35.865Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T06:57:35.929Z","screen":"/hazard","action":"tap","args":["310","652"]}
+{"t":"2026-12-25T06:57:36.973Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T06:57:37.023Z","screen":"/hazard","action":"tap","args":["195","830"]}
+{"t":"2026-12-25T06:57:38.254Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T06:57:38.336Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T06:57:42.729Z","screen":"/hazard","action":"drag","args":["318","438","194","760","250"]}
+{"t":"2026-12-25T06:57:43.762Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T06:57:43.809Z","screen":"/hazard","action":"tap","args":["195","830"]}
+{"t":"2026-12-25T06:57:45.340Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T06:57:45.419Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T06:57:47.402Z","screen":"/hazard","action":"driver-error","error":"no visible text \"APPLY\"","line":"tap \"APPLY\"; wait 1000; look"}
+{"t":"2026-12-25T06:57:50.968Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T06:57:54.203Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T06:57:54.302Z","screen":"/hazard","action":"shot","args":["hazard","manor-road-result"],"file":"shots/047-hazard-manor-road-result.webp"}
+{"t":"2026-12-25T06:57:54.335Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T06:57:59.973Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE ›"]}
+{"t":"2026-12-25T06:58:00.456Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T06:58:00.457Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T06:58:03.862Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T06:58:04.090Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T06:58:06.196Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T06:58:06.473Z","screen":"/exploration","action":"shot","args":["map","after-manor"],"file":"shots/048-map-after-manor.webp"}
+{"t":"2026-12-25T06:58:06.545Z","screen":"/exploration","action":"look","args":[]}

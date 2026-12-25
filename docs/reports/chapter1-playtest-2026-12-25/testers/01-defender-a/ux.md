@@ -16,3 +16,4 @@
 9. [sev 3] Hazard. 60 s clock starts at FACE IT with a new screen of rules never shown before (cards, APPLY, die drop, two meters). Expected the clock to start on first move, or a first-time untimed round. SEEN shots/041.
 10. [sev 2] Hazard. APPLY buttons under staged cards are 24 px tall (below a thumb target) and crowd the hand. SEEN 041/042, log.
 11. [sev 2] Cache. "Take a card" / "Take the goods" hide what you get; the card shows only after the choice. SEEN shots/044.
+12. [sev 3] Hazard. Cards with negative free values can be locked with one APPLY and not taken back; the running "FORCE -1" is easy to miss. Fix: warn or allow unlock before CONFIRM. SEEN shots/047, log.

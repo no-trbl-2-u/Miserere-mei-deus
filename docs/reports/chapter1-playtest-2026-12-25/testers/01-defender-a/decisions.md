@@ -27,3 +27,6 @@ Staged cards for FORCE 18 / ESCAPE 10 in 60 s; put dice on the big-value cards; 
 
 ## 8. Riverbank cache (shots/044)
 Options: Take a card / Take the goods (contents not shown). Took the card: Offer of Peace (MERCY 8), fixed, shown only after choosing. Would repeat, but I would like to see the card before choosing.
+
+## 9. Manor Road hazard (shots/047)
+Staged every card, APPLY locked them, including two with negative FREE values (Pawned Breath -2/-2, Turn the Stones without die -2). Result 46% of goal. Lesson: in a hazard, do not play a card whose free line is negative unless a die turns it positive. Would not repeat.
