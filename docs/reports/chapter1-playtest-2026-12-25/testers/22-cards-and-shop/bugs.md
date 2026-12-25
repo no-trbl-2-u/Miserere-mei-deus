@@ -17,3 +17,12 @@ Deck: Word +25%, Blow "Deal 5 VITAE", Draw the Fever DEAL 4. Combat card: Word 3
 
 ## B6 (sev 2) Single tap on a visited map node travels at once
 Steps: after fight 1 tap an adjacent already-visited node. Expected: preview with "Travel here" like unvisited nodes. Actual: hero moves immediately. 1/1 (again on return). shots/046.
+
+## B7 (sev 3) After "Momentum Surge" hand cards would not drag up
+Steps: fight 4 round ~8; a Momentum Surge fired after playing Hedge Strike; then drag any card (Draw the Fever, Ward) up to the stage. Expected: card stages, ghost die can be dropped. Actual: nothing moved (8 tries, various start points); tapping a card still opened its detail; END still worked. How often: 1/1 (the only surge seen). shots/077, 078. No page error seen. Possibly a driver drag-timing artefact: GUESS.
+
+## B8 (sev 2) Junk Barnacle cards pile up in hand
+Coralback/Quay clauses add Barnacle (placeholder text, see B1); 2 in one hand in fight 4. shots/barnacles-piling.
+
+## B9 (sev 2) Map node flavour does not match the foe
+Field Road ("the old who walked out to glean") and Harbour Steps ("the way the old go down") both fought Coralback, a crab. SEEN shots/049, fight4 intro.

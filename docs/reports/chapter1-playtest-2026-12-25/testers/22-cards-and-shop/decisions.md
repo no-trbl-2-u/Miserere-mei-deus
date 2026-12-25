@@ -20,3 +20,9 @@
 
 ## Reward 3
 - Options: Dawn Bulwark (Radiance 10, Guard 5), Raised Stakes (double next SACRIFICE), Open the Wound (SACRIFICE 4, DRAW 3). Picked Dawn Bulwark: heal + damage + guard. Note: radiance does nothing at full VITAE, so it is weak early. Unsure.
+
+## Fight 4 (Coralback L4)
+- Word free first, Rose Wrap on wild gold (rest of combat). Dawn Bulwark needs Mind: played free for heal. Shield Bash keeps one card back as the DISCARD. Again: yes.
+
+## Reward 4
+- Options: Grace Called Due (MERCY 9, burst), Dawn Bulwark (second copy), Draw In (GUARD 4, keep GUARD). Picked Draw In: makes Guard build up for Shield Bash. Again: yes.

@@ -31,3 +31,6 @@
 17. [sev 3] Momentum: HEART die then BODY die lit only one node, no surge; player cannot tell whether the die colour or card colour counts. SEEN shots/061 area.
 18. [sev 2] A foe healing (27 to 33 between turns) has no on-screen message. SEEN log.
 19. [sev 2] "+1 BANKED" die appears without explanation. SEEN shots/banked-die.
+
+## More (fight 4)
+20. [sev 3] No card detail on reward screen says "why this set"; three-family offers each tagged "trial card" (developer text). SEEN shots/082.
