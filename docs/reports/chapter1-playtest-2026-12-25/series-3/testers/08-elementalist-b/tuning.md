@@ -1,0 +1,1 @@
+- Blood for Blood + VULNERABLE: one card took 50 of 93 VITAE for 12 VITAE paid (fight 6). Very strong at this VITAE level.
