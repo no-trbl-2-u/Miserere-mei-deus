@@ -1,15 +1,13 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { View, Text } from 'react-native';
 import { TYPE_ROLES } from '@/theme/axm';
-import { makeStyles, usePalette } from '@/theme/runtime';
+import { makeStyles } from '@/theme/runtime';
 import { ScreenBg } from '@/components/ScreenBg';
-import { SectionLabel } from '@/components/SectionLabel';
-import { EquipmentDock } from '@/components/inventory/EquipmentDock';
 import { InventoryTabs } from '@/components/inventory/InventoryTabs';
 import { ItemGrid } from '@/components/inventory/ItemGrid';
 import { EquipmentDetailModal } from '@/components/inventory/EquipmentDetailModal';
 import { ItemModal } from '@/components/inventory/ItemModal';
-import { SlotBanner } from '@/components/inventory/SlotBanner';
+import { SatchelWindow } from '@/components/inventory/SatchelWindow';
 import { useDockDrag } from '@/components/inventory/useDockDrag';
 import {
     applyDockDrop,
@@ -29,22 +27,22 @@ import {
     selectItemModalViewModel,
     type ItemModalViewModel,
 } from '@/state/presenters/inventory.modal.engine';
+import { selectSatchelWindow } from '@/state/presenters/satchel-window.engine';
 import {
     selectEquipmentDetailViewModel,
     type EquipmentDetailViewModel,
 } from '@/state/presenters/equipment-detail.engine';
 
 export default function InventoryScreen() {
-    const AXM = usePalette();
     const styles = useStyles();
     const [activeTab, setActiveTab] = useState<InventoryTab>('all');
     const [expandedItemId, setExpandedItemId] = useState<string | null>(null);
     const [modalItemId, setModalItemId] = useState<string | null>(null);
-    // Long-pressing a filled dock slot opens the equipment detail card, whose
+    // Long-pressing a filled window pane opens the equipment detail card, whose
     // one button equips or takes off the piece. Separate from `modalItemId`,
     // which drives the ACTION modal (use / equip / unequip).
     const [detailItemId, setDetailItemId] = useState<string | null>(null);
-    // Tap a dock row (weapon, armor or one relic position) to filter the sack
+    // Tap a window pane (weapon, armor or one relic position) to filter the sack
     // to pieces that fit it. selectedRow === null when no row is picked;
     // picking a row clears the tab pick (mirrors design — row filter
     // and tab filter are mutually exclusive). Re-tapping the same row
@@ -72,6 +70,8 @@ export default function InventoryScreen() {
     // The presenter moves off a tab that has gone; keep that choice, so the
     // tab coming back does not take the selection with it.
     if (vm.activeTab !== activeTab) setActiveTab(vm.activeTab);
+
+    const windowVm = useMemo(() => selectSatchelWindow(player), [player]);
 
     const modalVm = useMemo<ItemModalViewModel | null>(() => {
         if (modalItemId === null) return null;
@@ -120,7 +120,7 @@ export default function InventoryScreen() {
     // actions as the tap paths (a drop on a row wears into that row; a drag
     // between relic rows moves, swapping when full; a drop on the satchel list
     // takes the piece off). A refusal stays inside the controller, which
-    // flashes the row and shows the reason on the dock.
+    // outlines the pane and shows the reason under the window.
     const onDrop = useCallback((outcome: DockLoadoutDrop) => applyDockDrop(actions, outcome), [actions]);
     const { drag, ghost } = useDockDrag({ onDrop });
     const { register, gestureFor } = drag;
@@ -158,39 +158,30 @@ export default function InventoryScreen() {
         }
     }, [vm.items, expandedItemId]);
 
+    // "75 SHILLINGS": the count large, the unit in the face's small capitals.
+    const [purseCount, purseUnit = ''] = vm.purseLine.split(' ');
+
     return (
-        // Non-scrolling page — the header / dock / tabs stay fixed and only
-        // the item list scrolls, inside its own bordered panel (below).
+        // Non-scrolling page — the header / window / tabs stay fixed and only
+        // the item list scrolls, inside its own panel (below).
         <ScreenBg scrollable={false}>
             <View style={styles.frame} ref={registerOrigin} collapsable={false}>
             <View style={styles.header}>
-                <SectionLabel size={9} color={AXM.bone}>{vm.sectionHeader}</SectionLabel>
-                <View style={styles.headerRow}>
-                    <Text style={styles.title}>INVENTORY</Text>
-                    <View style={styles.shillingBox}>
-                        <Text style={styles.shillingLabel}>{vm.purseLabel}</Text>
-                        <Text style={styles.shillingVal} numberOfLines={1} adjustsFontSizeToFit>{vm.purseLine}</Text>
-                    </View>
-                </View>
+                <Text style={styles.title}>Satchel</Text>
+                <Text style={styles.purse} numberOfLines={1} adjustsFontSizeToFit testID="satchel-purse">
+                    <Text style={styles.purseCount}>{purseCount}</Text>
+                    {` ${purseUnit.toLowerCase()}`}
+                </Text>
             </View>
 
-            <EquipmentDock
-                vm={vm.equipmentDock}
+            <SatchelWindow
+                vm={windowVm}
                 selectedRow={selectedRow}
                 onSelectRow={onSelectRow}
                 onShowItemDetail={setDetailItemId}
                 drag={drag}
                 getRowPayload={getRowPayload}
             />
-
-            {vm.equipmentDock.selectedRow !== null && (
-                <SlotBanner
-                    bannerEyebrow={vm.equipmentDock.bannerEyebrow}
-                    bannerSlotLabel={vm.equipmentDock.bannerSlotLabel}
-                    bannerClearLabel={vm.equipmentDock.bannerClearLabel}
-                    onClear={() => setSelectedRow(null)}
-                />
-            )}
 
             <InventoryTabs
                 tabs={vm.tabs}
@@ -249,10 +240,15 @@ const useStyles = makeStyles((AXM) => ({
         borderWidth: 2,
         borderColor: AXM.sulfur,
     },
-    header: { padding: 14, paddingBottom: 0 },
-    headerRow: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 12, alignItems: 'flex-end', justifyContent: 'space-between' },
-    title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 28, lineHeight: 30, color: AXM.parchment, marginTop: 2 },
-    shillingBox: { alignItems: 'flex-end', flexShrink: 1, marginLeft: 'auto' },
-    shillingLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
-    shillingVal: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 22, color: AXM.sulfur, lineHeight: 24 },
+    header: {
+        flexDirection: 'row',
+        alignItems: 'baseline',
+        justifyContent: 'space-between',
+        columnGap: 12,
+        paddingHorizontal: 14,
+        paddingTop: 8,
+    },
+    title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 28, lineHeight: 34, color: AXM.parchment },
+    purse: { flexShrink: 1, fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, color: AXM.bone },
+    purseCount: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 20, color: AXM.parchment },
 }));
