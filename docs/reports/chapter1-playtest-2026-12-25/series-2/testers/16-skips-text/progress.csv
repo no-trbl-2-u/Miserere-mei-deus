@@ -15,3 +15,4 @@ stop,level,health,money,deck,relics_and_gear
 "bw Bridge Approach (battle)",5,"?/188",125,"17 cards","Suppliant Ring, Ruby Signet"
 "bw Town Gate (battle)",5,"?/188",140,"17 cards","Suppliant Ring, Ruby Signet"
 "bw Harbour Town (village)",5,"188/188",93,"15 cards (-2 Blow, Draw the Fever+); dice 1 miss each","Suppliant Ring, Ruby Signet"
+"bw Back Lanes (hazard, failed)",5,"?/188",93,"15 cards; +Healing Potion","Suppliant Ring, Ruby Signet"

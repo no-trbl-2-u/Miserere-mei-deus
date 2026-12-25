@@ -7,3 +7,4 @@
 5. (sev 2) Map header showed VITAE 158/158 right after a fight that ended at 145 (Quay-Crab, Crane Quay); combat bar had shown 145. Either full heal after fights (undocumented) or stale bar. SEEN shots/016. Fix: state the heal if intended.
 6. (sev 3) Hazard puzzle: 60s clock, rules card first. Cards in the fanned hand overlap, so a drag often stages the neighbour (Turn the Stones instead of Iron Grip); unstaging takes a tap on the staged card. SEEN log ~11:57. Fix: less overlap or bigger drag target.
 7. (sev 1) Upgrade screen: button reads HOLD; a tap does nothing and no hint appears. SEEN log ~12:00. Fix: show a fill ring or "press and hold".
+8. (sev 3) Hazard: die must be dropped on a staged card; APPLY button also sits there, and the die tray label area (y437) is not the draggable die. Staging, die attach and APPLY take three actions inside a 60s clock. SEEN shots/hazard-backlanes. Fix: auto-apply on die drop, or pause clock while dragging.
