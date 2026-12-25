@@ -11,7 +11,7 @@ import { execFileSync } from 'node:child_process'
 import { dirname, join } from 'node:path'
 import { fileURLToPath, pathToFileURL } from 'node:url'
 
-import { NARROW_OVER, PR_MARKER, mutatedFiles, narrowRelated, ownTests, parseChangedLines, prOutcome, rangeConfigSource, renderPrReport, scopeChangedLines, sourceReadingTests } from './mutation-lib.mjs'
+import { NARROW_OVER, PR_MARKER, failedTestNames, failureOutcome, mutatedFiles, narrowRelated, ownTests, parseChangedLines, prOutcome, rangeConfigSource, renderPrReport, scopeChangedLines, sourceReadingTests } from './mutation-lib.mjs'
 
 test('rangeConfigSource hands the changed files to the base config through EVAL_STRYKER_MUTATE, then replaces mutate', async () => {
   const dir = mkdtempSync(join(tmpdir(), 'range-config-'))
@@ -212,4 +212,27 @@ test('prOutcome and the score cell: colour codes stripped, no related test said 
   assert.equal(prOutcome('ok'), 'ok')
   const md = renderPrReport({ base: 'a', head: 'b', budgetSeconds: 900, targets: [{ name: 'mechanics', lines: 11, files: [{ path: 'x', tally: { total: 75, killed: 0, timeout: 0, survived: 0, noCoverage: 0, invalid: 75, score: null } }], seconds: 35, outcome: 'ok', partial: null, survivors: [] }] })
   assert.match(md, /\| 75 \| 0 \| 0 \| 0 \| 0 \| n\/a \(all static or ignored\) \| ok, 35s \|/)
+})
+
+// Stryker's console shape for a failed dry run: each name after one tab, its message after two.
+const DRY_RUN_FAILED = [
+  '07:03:56 (10177) INFO DryRunExecutor Starting initial test run.',
+  '\x1b[91m07:04:40 (10177) ERROR DryRunExecutor\x1b[39m One or more tests failed in the initial test run:',
+  '\tCombatBoard draws the hand',
+  '\t\tError: expect(received).toBe(expected)',
+  '    at Object.toBe (CombatBoard.test.tsx:4:2)',
+  '\tCombatBoard | ends the turn',
+  '\t\ttimeout',
+  '07:04:41 (10177) ERROR Stryker There were failed tests in the initial test run.',
+  '\tnot a test name',
+].join('\n')
+
+test('a run that fails its initial test run names the failing tests in its outcome', () => {
+  assert.deepEqual(failedTestNames(DRY_RUN_FAILED), ['CombatBoard draws the hand', 'CombatBoard | ends the turn'])
+  const outcome = failureOutcome(1, DRY_RUN_FAILED)
+  assert.match(outcome, /^failed \(exit 1\): /)
+  assert.match(outcome, /; failing: CombatBoard draws the hand, CombatBoard \| ends the turn$/)
+  const many = 'One or more tests failed in the initial test run:\n\ta\n\tb\n\tc\n\td\n\te'
+  assert.match(failureOutcome(1, many), /; failing: a, b, c and 2 more$/)
+  assert.equal(failureOutcome(1, 'ERROR boom'), 'failed (exit 1): ERROR boom')
 })

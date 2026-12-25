@@ -14,6 +14,7 @@ import fs from 'node:fs'
 import os from 'node:os'
 import path from 'node:path'
 import { test, before, after } from 'node:test'
+import { pathToFileURL } from 'node:url'
 
 const HOOK = path.resolve('.claude/hooks/telemetry.mjs')
 
@@ -474,6 +475,39 @@ test('stale session state is pruned on the next write', () => {
   const sessions = JSON.parse(fs.readFileSync(stateFile, 'utf-8')).sessions
   assert.equal(sessions['a29-old'], undefined)
   assert.ok(sessions['a29-new'])
+})
+
+test('a state write that dies half way leaves the old state whole and no temp file', () => {
+  clearTick()
+  const dir = path.join(root, '.claude', 'hooks')
+  const stateFile = path.join(dir, '.telemetry-state.json')
+  fire('prompt', { session_id: 'w-old', transcript_path: transcript, prompt: 'hi' })
+  const before = fs.readFileSync(stateFile, 'utf-8')
+  assert.deepEqual(fs.readdirSync(dir), ['.telemetry-state.json'], 'a finished write leaves no temp file')
+  const preload = path.join(root, 'half-write.mjs')
+  fs.writeFileSync(
+    preload,
+    [
+      "import fs from 'node:fs'",
+      'const write = fs.writeFileSync',
+      'fs.writeFileSync = (file, data, ...rest) => {',
+      "  if (!String(file).includes('.telemetry-state.json')) return write(file, data, ...rest)",
+      '  write(file, String(data).slice(0, 5))',
+      "  write(file + '.died', '')",
+      "  throw new Error('disk full')",
+      '}',
+    ].join('\n'),
+  )
+  execFileSync('node', ['--import', pathToFileURL(preload).href, HOOK, 'prompt'], {
+    input: JSON.stringify({ session_id: 'w-new', transcript_path: transcript, prompt: 'hi' }),
+    cwd: root,
+    env: { ...process.env, CLAUDE_PROJECT_DIR: root },
+  })
+  assert.equal(fs.readFileSync(stateFile, 'utf-8'), before)
+  const left = fs.readdirSync(dir)
+  assert.ok(left.some((f) => f.endsWith('.died')), 'the failing write ran')
+  assert.deepEqual(left.filter((f) => f.endsWith('.tmp')), [])
+  for (const f of left) if (f.endsWith('.died')) fs.rmSync(path.join(dir, f))
 })
 
 // The visual/e2e suite's run record (VE1b): a Bash call running one of its
