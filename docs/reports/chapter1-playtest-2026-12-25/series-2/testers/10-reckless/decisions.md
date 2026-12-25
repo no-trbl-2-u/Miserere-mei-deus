@@ -6,3 +6,5 @@
 - Level 2 point: HEART / BODY / MIND. Picked BODY (attack scaling; also +12 VITAE). Would repeat.
 - Fight5 reward: Spread the Mantle / Swelling Grace / Remission (no attack). Took nothing.
 - Fight6 mercy: Finish. Reward: Steady Pulse / Weight of Grace / Sanctuary (no attack). Took nothing. Level 3 point: BODY.
+- Harbour Town (village): rest offered, not taken (persona). Shop: bought Siphoning Blade 40 (each DEAL heal 3) replacing Opening Blade: attacking now heals. Removed 2 Wards (15). Anvil: upgraded Double-Edged (DEAL 9x2 -> 13x2, 5). Would do all again.
+- Anvil HONE on BODY die (3): miss -> mana. Would repeat.
