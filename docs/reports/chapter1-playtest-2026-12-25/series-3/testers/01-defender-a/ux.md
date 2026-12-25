@@ -16,3 +16,5 @@
 - [2] Map: a travel-node "Move to X?" prompt appears on the current node; the cove/cave pair was confusing (tapping the same spot moved me, two differently named places, no label on the current node). Unreachable nodes give no feedback when tapped (no "sealed" message seen).
 - [2] Combat: in Town Gate fight a drag meant for Blow picked Shed the Shell in the fan and the FREE line went off (GUARD only), losing the key card for the fight. Fan overlap + no confirm.
 - [3] Hazard timer: expected to read the cards and place dice in 60s; each card needs drag, die drag, then a 70x24 APPLY tap; unclear when APPLY is required. Fell short at 0:08. shot 082. Fix: auto-apply on die drop, or pause the clock while a card is staged.
+- [1] Delight: Spare/Finish prompt and the spare text read well. shots 085, 086.
+- [2] Spare/Finish: expected to see what each gives; neither button says. shot 085.

@@ -57,3 +57,6 @@
 ## D27 Back Lanes hazard
 - Options: take the risk route under the 60s timer. Pick: stage all cards, Read the Wind paid with the heart die, then the rest.
 - Outcome: FELL SHORT (66%), +13 XP, Healing + Greater Healing potion, -4 VITAE. Lost the time to drag/APPLY steps and a die that would not go on a red card. Would repeat: yes, payout positive even on a fail.
+## D28 Coralback (Upper Town), Spare or Finish
+- Held Shed the Shell+ one turn for an attack intent: THORNS 39 (32 from 4 discards). Foe 74 to 19 in one foe turn.
+- Spare/Finish at 1 VITAE: Spare (Defender persona). Paid +23 shillings, Minor Healing Potion. What Finish pays: not shown. Would repeat: yes.

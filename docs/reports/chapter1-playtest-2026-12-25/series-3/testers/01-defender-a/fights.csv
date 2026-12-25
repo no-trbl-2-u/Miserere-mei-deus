@@ -9,3 +9,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "The Cave Choir (elite, sea cave)",3,15,170,170,17,win,0,medium,hand
 "Bilge-Stalker (Bridge Approach)",4,16,176,164,8,win,0,low,hand
 "Brine-Widow (Town Gate)",4,16,170,163,12,win,0,low,hand
+"Coralback (Upper Town)",5,13,178,182,5,win (spared),0,low,hand
