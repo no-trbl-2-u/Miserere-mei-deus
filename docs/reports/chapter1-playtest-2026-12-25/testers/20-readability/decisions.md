@@ -4,3 +4,5 @@
 3. Reward 1: Shared Mending / Shield Bash / Searing Mend. Picked Shield Bash (guard + damage). Again: yes.
 4. Field Road, Coralback: Word stacks Vulnerable, then Shield Bash with Ward already up (damage = GUARD). Skipped Rose Wrap. Won, VITAE 158. Again: yes.
 5. Reward 2: Shared Mending / Grim Resolve / Not Yet. Took nothing: lean deck, MERCY can heal the foe. Again: yes.
+6. Quay End, Net-Mender (81): Wards first, Shield Bash last; learned Bash needs the Mind (blue) die. Ignored the dove (heals foe). Rose Wrap held all fight. Won in 8 rounds. Again: yes.
+7. Reward 3: Grace Called Due / Raised Stakes / Scarred Resolve. Took nothing (mercy, sacrifice, needs missing VITAE).

@@ -24,3 +24,6 @@
 - S3 Combat: the middle strip (momentum button, APPLY, IN PLAY) moves up and down between states (y 397-460). A tap aimed at APPLY opened the MOMENTUM help instead (twice). shots/056. Fix: keep fixed rows.
 - S3 Combat: dice are Heart / Body / Mind but only colour says which (diamond glyph identical); names show only in help popup and the APPLY button.
 - Delight: MOMENTUM and status popups are large, high-contrast, plain words.
+- S2 Encounter preview: "LEVEL 3 81 VITAE" line is tiny grey; WITHDRAW looks disabled (dim brown on brown). shots/063.
+- S3 Combat: the only way to take back a staged card is a ~14px hexagon at its corner (not in the tap list); dragging it back down did not work twice. shots/070. Fix: 44px "Cancel" next to APPLY.
+- S4 Combat: which die a card needs is shown only by the colour of a ~8px square before its text (Shield Bash = blue = Mind). I twice aimed a Body die at it. With no matching die, dragging the card up plays the weak free line at once, no confirm. shots/053,064,072. Fix: die letter/name on the card, confirm or warn.
