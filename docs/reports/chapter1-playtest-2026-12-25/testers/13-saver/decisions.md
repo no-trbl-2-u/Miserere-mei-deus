@@ -14,3 +14,5 @@
 ## Fight 4: Net-Mender (81)
 - Vulnerable + blows, leech restarted by Siphon with wild die; held Conviction 10 and did not use the signature (it heals the foe). Win.
 - Reward: Open the Wound / Briar Surge / Loose the Barbs / nothing. Nothing.
+## Fight 5: Quay-Crab (81) - Spare or Finish
+- Options: Spare / Finish. Picked Spare. Happened: +14 shillings and a free upgrade (Blow to Blow+), no card added. A saver's dream: more money, deck same size. Again: yes, always.
