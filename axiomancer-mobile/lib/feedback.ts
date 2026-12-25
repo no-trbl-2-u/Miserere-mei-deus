@@ -26,7 +26,6 @@ export interface FeedbackPostBody {
 }
 
 function warnNotSent(reason: string): void {
-    // eslint-disable-next-line no-console
     console.warn(`[feedback] not sent: ${reason}`);
 }
 
