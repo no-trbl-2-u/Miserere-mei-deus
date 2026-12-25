@@ -41,3 +41,5 @@
 - Anvil: 9 hones + 3 tempers + 1 upgrade (Draw the Fever+) for 47. Every die now 2 BOON, 3 MANA, 1 MISS. Best purchase of the run; would repeat first.
 - Shop: removed 2 Blows (5 + 10); the third removal was refused (deck floor 10). Skipped gear (Bulwark Mace opens no lane, Siphoning Blade comes from the quest).
 - Inn: rest 6 shillings.
+## Hazard: Back lanes (FORCE 18, ESCAPE 4)
+- Dice were blue and purple, no red or wild. APPLY did not draw or convert in time; finished 12/18: fell short, -4 VITAE, +10 XP, greater potion.
