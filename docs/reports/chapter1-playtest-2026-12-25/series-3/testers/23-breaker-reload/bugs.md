@@ -58,3 +58,6 @@ Any event route (/cutscene, /hazard, /rest, /item-reward, /quest, /cache) reload
 - Actual: /blacksmith shows "The forge is cold. Nothing keeps you here." plus banner "previous session crashed: unhandled-rejection, The play() request was interrupted by a call to pause()". Second reload: /village shows "No settlement here. Only the road." No button on either. Browser Back returns to the map (SEEN).
 - Frequency: 1 of 1. Shots 124-127.
 - Note: the crash banner is player-facing text and a COPY log for an audio autoplay rejection.
+
+## B4 addendum: reload on the hazard RESULT screen
+- Reload on "TIME RAN OUT / CLAIM AND LEAVE" (Back Lanes): black empty /hazard screen, Back returns to map. VITAE loss applied (193 > 189) (SEEN, shot 130).
