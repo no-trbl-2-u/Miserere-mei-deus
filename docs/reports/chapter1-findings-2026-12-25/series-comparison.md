@@ -37,26 +37,45 @@ Two comparisons, kept apart:
 
 | # | Adjustment | Measure | S1 | S2 unchanged | S2 changed | Verdict | Confidence |
 |---|---|---|---|---|---|---|---|
-| A1 | Barnacles capped at 3 in hand | locks; largest pile; Saint outcome | 5 locks; 15; Saint 0 of 2 | no lock; largest 2; no Saint fight yet | no lock; largest 3; Saint 1 of 1 (08, first try, 194 to 93) | better, on one fight; the unchanged half has not met the Saint | 55 |
-| A2 | Fight shows the Barnacle's real text | what the detail says | "minor for now" | "minor for now" (19) | the real rule (20, 22) | works as text; the card still offers a dead APPLY in both halves | 85 |
-| A3 | Quest lines name the cave, camp and Lighthouse | testers past step 1; with the key or further | 6 of 24; 3 | 6 of 12; 3 | 7 of 12; 5 | small gain; early lead (2 against 5 at 50 minutes) closed | 45 |
-| A4 | Elites two levels higher | fights that cost over 12% of VITAE | 6 of about 42 | 0 of 16 | 3 of 20 (02, 10, 20; two on the Wrecker) | slight; elites still no threat | 55 that it is not enough |
+| A1 | Barnacles capped at 3 in hand | largest pile at the Saint; Saint result | 15 on the Coralback; Saint 0 of 2 | 7, 7, 5 to 6, 3 to 4, 3, 3; Saint 5 of 6 (17 lost with 5 in hand; 19 won at 20 VITAE with 7) | never above 3; Saint 8 of 8 | better: removes the dead hand; makes an easy boss easier | 80 |
+| A2 | Fight shows the Barnacle's real text | what the detail says | "minor for now" | "minor for now" | the real rule | works as text; the card face still says ": utility" and still offers a dead APPLY | 85 |
+| A3 | Quest lines name the cave, camp and Lighthouse | chapter finished; key or further; ended stuck | 0; 4 of 24; 9 | 5 of 12; 8 of 12; 1 (15) | 7 of 12; 12 of 12; 0 | better, modest; muddied by the lead's help to both halves after 13:00 | 60 |
+| A4 | Elites two levels higher | fights costing over 15% of VITAE | 5 of about 42 | 0 of 34 | 2 of 41 (both the Wrecker) | no clear change: elites are no threat at either level | 80 |
 | A5 | COMMIT fixed on screen | testers hunting for COMMIT | 23 of 24 | 10 of 12 | 0 of 12 | better; side effect: footer clips the last stat row | 90 |
 
-Read at evidence `2965330`, 1 h 45 min into series 2. Nothing here is final.
+Read at evidence `5e17721`, 2 h 40 min into series 2. Not final: 17 is preparing a retry; eight testers have no verdict.
+
+## The Saint in series 2
+
+| Half | Fights | Won first try | VITAE left, median | Rounds, median | Largest Barnacle pile |
+|---|---|---|---|---|---|
+| Unchanged | 6 | 5 | 105 of about 200 (winners: 159, 124, 142, 85, 20) | 10 | 7 |
+| Changed | 8 | 8 | 104 of about 210 (174, 138, 125, 110, 98, 97, 93, 84) | 10 | 3 |
+
+Against the provisional yardstick (about 70% wins counting one retry), told players win 13 of 14 on the first try. The Saint has 640 VITAE and no way to stop thorns, leech and stacked VULNERABLE, which did most of the damage in 9 of 14 fights. Fourteen single plays by AI testers: a pattern, not a rate.
+
+## Verdicts in series 2 so far
+
+| Half | Verdicts | Fun | Clarity | Difficulty | Most-named change |
+|---|---|---|---|---|---|
+| Unchanged | 8 | 6 | 4 | 3 | map and quest direction, 7 of 8 |
+| Changed | 8 | 6 | 4.5 | 3 | map and quest direction, 7 of 8; balance 5 of 8 |
+| S1, all | 24 | 6 | 4 | 3 | say where to go, 19 of 24 |
+
+The adjustments did not move the scores. In the changed half nobody names Barnacles or COMMIT; balance moves up.
 
 ## Knowing how to play (S1 against the S2 unchanged half)
 
-Same game, different briefing.
-
-| Measure | S1 (24, about 2 hours) | S2 unchanged (12, 1 h 45 min) |
+| Measure | S1 (24, about 2 hours) | S2 unchanged (12, 2 h 40 min) |
 |---|---|---|
-| Past quest step 1 | 6 of 24 (25%) | 6 of 12 (50%) |
-| Holding the key or further | 4 of 24 | 3 of 12 |
-| Defeats | 3 | 0 |
-| Elite fights costing over 12% | 6 of about 42 | 0 of 16 |
+| Finished the chapter | 0 | 5 of 12 |
+| Key or further | 4 of 24 | 8 of 12 |
+| Defeats | 3 | 1 |
+| Saint fights won | 0 of 2 | 5 of 6 |
+| Elite fights costing over 15% | 5 of about 42 | 0 of 34 |
 | Hunting for COMMIT | 23 of 24 | 10 of 12 |
+| Fun, clarity, difficulty (median) | 6, 4, 3 | 6, 4, 3 |
 
-Knowing the rules doubles progress through the quest and makes fights even safer. It does not fix COMMIT, hazards, or the map (one unchanged run already ended stuck at step 1).
+Knowing the rules turns a chapter nobody finished into one most can finish, and removes what little danger there was. It does not make it more fun or clearer by the testers' own scores.
 
-Caution: the lead edited the how-to-play sheet twice during series 2 (12:59 and 13:01 UTC), adding that sealed nodes exist and that testers can walk back. Both halves read the same sheet, so the comparison between halves holds; progress after 13:00 is partly the sheet.
+Caution: the lead edited the how-to-play sheet during series 2 (11:26, 12:59, 13:01 UTC), adding the road to the camp and map rules, and sent some stuck testers back. Both halves got it, so the comparison between halves holds; the S1 comparison is partly the sheet.

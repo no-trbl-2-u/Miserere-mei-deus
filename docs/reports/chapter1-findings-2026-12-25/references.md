@@ -423,6 +423,18 @@ Second read of series 2 (S2), 1 h 45 min in. Read through a Sonnet digest (15 pi
 | [08 shots/064-boss-reward.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2965330/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/08-elementalist-b/shots/064-boss-reward.webp) | F44 |
 | [08 shots/065-after-boss.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2965330/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/08-elementalist-b/shots/065-after-boss.webp) | F44 |
 
+## Evidence (S1), commit 5e17721
+
+Third read of series 2 (S2), 2 h 40 min in. Read through a Sonnet digest (16 pictures opened by it); the watcher opened U01/150 and U17/148.
+
+| Source | Used by |
+|---|---|
+| [01 shots/150-combat-turn-boss-20-vitae-95.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/5e17721/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/01-defender-a/shots/150-combat-turn-boss-20-vitae-95.webp) | F34, F37 |
+| [08 shots/076-chapter-complete.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/5e17721/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/08-elementalist-b/shots/076-chapter-complete.webp) | F45 |
+| [12 shots/128-chapter-after-leave.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/5e17721/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/12-rusher/shots/128-chapter-after-leave.webp) | F45 |
+| [17 shots/148-boss-turn-dire-33vitae.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/5e17721/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/17-genre-expert/shots/148-boss-turn-dire-33vitae.webp) | F37, P15 |
+| [19 shots/157-boss-allbarnacle.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/5e17721/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/19-small-phone/shots/157-boss-allbarnacle.webp) | F37 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |
