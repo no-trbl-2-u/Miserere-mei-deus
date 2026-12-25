@@ -61,3 +61,5 @@ Left it in the satchel: Opening Blade's +2 Conviction special fuels The Open Han
 22. Reward at Hamlet Rise: Hunker Down (draw 2, guard 16) over Scar Tissue / Thorn Lash. Again: yes.
 23. Boat Sheds cache: card over goods. Got Scar Tissue (sacrifice 4, guard 16). The pick did not say which card before choosing. Again: yes.
 24. River Meadow hazard (on the only road to the keep). Force 18 / Escape 10, 60 s. Played by hand: 6 cards, 2 dice. Fell short (55%), -5 VITAE, got 18 XP and a Greater Healing Potion. Again: no choice about taking it; would stage Unbroken Oath first.
+25. Manor Road hazard (on the road to the keep). Goal F+E 13, 75 s. Fell short at 92%, nothing lost, +18 XP and a Minor Healing Potion. Again: yes.
+26. Riverbank cache: goods (Greater Healing Potion + 6 sh) over a card; deck at 16. Again: yes.

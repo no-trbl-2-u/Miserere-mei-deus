@@ -34,3 +34,4 @@
 27. Elite reward: after the upgrade hold I landed on the Book of Deeds screen rather than the map; no confirmation of the upgrade shown. Sev 2.
 28. /hazard | APPLY buttons under staged cards | unclear whether free values count without tapping APPLY; ran out of the 60 s clock working it out | 3 | (look only) | say "staged = counted" or drop the buttons.
 29. /exploration | quest "Ready to turn in at The Keep Gate" should point to the node | tapping the quest card opens the memoir; no marker on the map, about 40 taps of searching the road on a 360 px screen | 3 | (look only) | tap the quest to centre the map on the target.
+30. /hazard | the two black (blank) dice and APPLY buttons | a CONVERT free effect showed no result and APPLY did nothing visible; stopped at 12/13 | 3 | (look only) | show what APPLY did; say why a die cannot drop.

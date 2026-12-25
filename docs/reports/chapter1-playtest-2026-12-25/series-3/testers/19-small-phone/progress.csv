@@ -26,4 +26,5 @@ stop,level,health,money,deck,relics_and_gear
 "after Net-Mender at Fishing Hamlet, L7",7,194/194,195,14,"Opening Blade; Bracing Coat; Suppliants Ring; Bleeding Signet; Ruby Signet"
 "after The Hamlet Rise",7,194/194,213,15,"Opening Blade; Bracing Coat; Suppliants Ring; Bleeding Signet; Ruby Signet"
 "after Boat Sheds cache",7,194/194,213,16,"Opening Blade; Bracing Coat; Suppliants Ring; Bleeding Signet; Ruby Signet"
-"after River Meadow hazard",7,?,213,16,"Opening Blade; Bracing Coat; Suppliants Ring; Bleeding Signet; Ruby Signet"
+"after River Meadow hazard",7,189/194,213,16,"Opening Blade; Bracing Coat; Suppliants Ring; Bleeding Signet; Ruby Signet"
+"after Manor Road, Walled Manor, Riverbank cache",7,189/194,219,16,"Opening Blade; Bracing Coat; Suppliants Ring; Bleeding Signet; Ruby Signet"
