@@ -52,3 +52,6 @@
 
 ## Anvil: Walled Manor, second smith visit
 - Options: hone a die face 3, temper 5, upgrade a card 5. Pick: 1 heart hone, 2 body hones, Blow to Blow+. Why: fewer dead dice, stronger simple attack. Outcome: kept after PAY AND POCKET THEM. Would repeat: yes.
+
+## Hazard: The Foothills (Force + Escape 19, 60 s), 78%
+- Options: free-stage attack cards, which card gets each die. Pick: Iron Grip, two Breakneck Hauls, Sure Footing (die, drew 1), Turn the Stones. Outcome: 15/19; -1 VITAE, +15 XP, 2 Greater Healing Potions. Would repeat: yes, but put the die on Iron Grip first.
