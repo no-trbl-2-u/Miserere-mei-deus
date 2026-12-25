@@ -9,3 +9,4 @@ stop,level,health,money,deck,relics_and_gear
 "The Bridge Approach",2,92/170,74,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Shield Bash, Blood for Blood x2, Gather Thistles, Steady Pulse","Opening Blade, Bracing Coat, Suppliant's Ring; 1 minor potion"
 "The Town Gate",3,85/182,104,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Shield Bash, Blood for Blood x2, Gather Thistles, Steady Pulse","Opening Blade, Bracing Coat, Suppliant's Ring; 1 minor potion"
 "Harbour Town (village)",3,143/182,76,"Blow x2, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Shield Bash, Blood for Blood+ x1, Blood for Blood, Gather Thistles, Steady Pulse","Opening Blade, Bracing Coat, Suppliant's Ring; 1 minor potion"
+"Back Lanes (hazard, 66%)",3,139/182,76,"same","same; 3 potions (minor, healing, greater)"

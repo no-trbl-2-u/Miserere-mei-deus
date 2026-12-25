@@ -29,3 +29,5 @@
 | 2 | combat END | END after a card | ignored 3 times so far if tapped within about 2.5s | end-tap-ignored | queue the tap |
 | 1 | shop gear | clear rule | "1 VITAE per card held, never last" reads cut off | village-gear3 | "never your last point" |
 | 2 | anvil upgrade | picker labelled | five unlabeled round medallions; must tap each to learn which card | village-upgrade | show names |
+| 2 | hazard | a card is applied in one obvious step | a die on a card still needs its small APPLY; the CONVERT card's effect was not visible on the X die | hazard-backlanes-stuck | auto-apply; animate the conversion |
+| 1 | hazard | fail hurts | both fails paid potions and XP for -2/-4 VITAE: failing is profitable | hazard-backlanes-result | pay less on a fail |
