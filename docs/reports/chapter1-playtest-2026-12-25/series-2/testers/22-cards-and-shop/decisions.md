@@ -21,3 +21,4 @@
 | 35 | hazard 5 (13 passage) | stage one by one, die, APPLY | drew well but 3 short; convert card made a die | 76% | yes, APPLY order matters |
 | 36 | Walled Manor 67 sh | Siphoning Blade 40, remove Blow 10, upgrade Siphon 5, HONE heart 3 | heal per DEAL sustains | 9 sh left | yes |
 | 38 | hazard 6 (19 passage) | five cards staged and locked; red die on Turn the Stones for 19 | dice would not drop on the sixth card below the play area | 15/19, 78% | - |
+| 40 | cache 2 | goods | gear | Stormcaller Staff is useless without weather cards | no, card |

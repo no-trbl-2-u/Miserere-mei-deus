@@ -3482,3 +3482,20 @@
 {"t":"2026-12-25T12:56:24.818Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:56:24.818Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:56:28.240Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:56:43.996Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:56:46.094Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:56:46.767Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:56:48.704Z","screen":"/exploration","action":"tap","args":["92","425"]}
+{"t":"2026-12-25T12:56:51.585Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:56:51.844Z","screen":"/exploration","action":"shot","args":["map","toll"],"file":"shots/399-map-toll.webp"}
+{"t":"2026-12-25T12:56:54.167Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:56:58.389Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:56:58.452Z","screen":"/cache","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T12:57:02.177Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:57:02.231Z","screen":"/cache","action":"shot","args":["cache2","arrive"],"file":"shots/400-cache2-arrive.webp"}
+{"t":"2026-12-25T12:57:02.308Z","screen":"/cache","action":"note","text":"take goods"}
+{"t":"2026-12-25T12:57:02.334Z","screen":"/cache","action":"tap","args":["316","502"]}
+{"t":"2026-12-25T12:57:05.555Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:57:05.616Z","screen":"/cache","action":"shot","args":["cache2","goods"],"file":"shots/401-cache2-goods.webp"}
+{"t":"2026-12-25T12:57:08.253Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T12:57:12.122Z","screen":"/exploration","action":"wait","args":["3000"]}
