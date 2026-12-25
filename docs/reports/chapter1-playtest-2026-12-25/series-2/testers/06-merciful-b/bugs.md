@@ -9,3 +9,8 @@
 ## B2 "previous session crashed" banner after back+reload
 - Steps: on the map, browser back (went to character select), then reload.
 - Expected: clean load. Actual: yellow banner "previous session crashed"; report: unhandled-rejection "The play() request was interrupted by a call to pause()". Save intact (Continue worked). Once. shots/078, 079.
+
+## B3 save rolled back after the browser process was killed
+- Steps: win a fight, travel to a rest node; session worker restarts (browser killed, not closed); start again, Continue.
+- Actual: save is from before the last fight (Cliff Crossroads prelude shown again). One fight and one move lost. Once, 13:23 UTC. SEEN log.jsonl.
+- GUESS: harness kill before web storage flushed; not necessarily a game bug.
