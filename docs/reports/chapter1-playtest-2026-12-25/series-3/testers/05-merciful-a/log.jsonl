@@ -3504,3 +3504,6 @@
 {"t":"2026-12-25T18:33:24.560Z","screen":"/exploration","action":"drag","args":["100","300","300","500","500"]}
 {"t":"2026-12-25T18:33:27.012Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T18:33:27.433Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:33:37.109Z","screen":"/exploration","action":"drag","args":["100","640","250","450","600"]}
+{"t":"2026-12-25T18:33:39.556Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:33:39.917Z","screen":"/exploration","action":"look","args":[]}
