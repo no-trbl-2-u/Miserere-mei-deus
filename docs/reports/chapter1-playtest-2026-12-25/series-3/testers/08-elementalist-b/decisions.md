@@ -15,3 +15,7 @@
 - Stacked Word (VULNERABLE to 84%) under MERCY total 14: burst ended the fight. Would repeat.
 ## Reward 3
 - Options: Dawn Bulwark, Don the Brambles, Uneven Trade, nothing. Took nothing (still waiting for weather cards).
+## Fight 4: Quay-Crab (Crane Quay)
+- Danger turn with UNBROKEN WARD: Word to get VULNERABLE, then Forfeit Strike broke the WARD. LEECH 10 + MERCY finished. Would repeat.
+## Reward 4 and level 2
+- Deep Well, What Grace Owes, Bloodletting: took nothing. Level point: BODY 3 to 4 (max VITAE 158 to 170). Would repeat.
