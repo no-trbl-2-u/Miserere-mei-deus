@@ -5780,3 +5780,22 @@
 {"t":"2026-12-25T13:59:51.014Z","screen":"/exploration","action":"note","text":"reward: took nothing, keeping deck lean"}
 {"t":"2026-12-25T13:59:51.102Z","screen":"/exploration","action":"shot","args":["map","after-pier"],"file":"shots/464-map-after-pier.webp"}
 {"t":"2026-12-25T13:59:51.390Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:59:58.162Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T14:00:00.225Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T14:00:00.489Z","screen":"/exploration","action":"shot","args":["walk","p1"],"file":"shots/465-walk-p1.webp"}
+{"t":"2026-12-25T14:00:00.874Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:00:02.947Z","screen":"/exploration","action":"tap","args":["262","427"]}
+{"t":"2026-12-25T14:00:04.694Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T14:00:04.922Z","screen":"/exploration","action":"shot","args":["walk","p2"],"file":"shots/466-walk-p2.webp"}
+{"t":"2026-12-25T14:00:05.180Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:00:06.872Z","screen":"/cache","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T14:00:10.591Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:00:10.637Z","screen":"/cache","action":"driver-error","error":"no visible text \"SKIP\"","line":"tap 270 702; wait 3000; tap \"SKIP\"; wait 2500; shot treasure pierend; see"}
+{"t":"2026-12-25T14:00:10.697Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T14:00:12.804Z","screen":"/cache","action":"tap","args":["316","411"]}
+{"t":"2026-12-25T14:00:16.523Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:00:16.584Z","screen":"/cache","action":"shot","args":["treasure","pierend-card"],"file":"shots/467-treasure-pierend-card.webp"}
+{"t":"2026-12-25T14:00:16.665Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T14:00:16.760Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T14:00:20.114Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T14:00:20.346Z","screen":"/exploration","action":"shot","args":["map","after-pierend"],"file":"shots/468-map-after-pierend.webp"}
