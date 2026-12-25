@@ -3354,3 +3354,10 @@
 {"t":"2026-12-25T18:23:10.640Z","screen":"/combat-encounter","action":"tap","args":["101","835"]}
 {"t":"2026-12-25T18:23:15.367Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T18:23:15.502Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:23:22.618Z","screen":"/exploration","action":"tap","args":["100","250"]}
+{"t":"2026-12-25T18:23:25.846Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:23:25.953Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:23:28.202Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:23:32.913Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:23:32.975Z","screen":"/cutscene","action":"shot","args":["quest","keep-gate"],"file":"shots/144-quest-keep-gate.webp"}
+{"t":"2026-12-25T18:23:33.037Z","screen":"/cutscene","action":"look","args":[]}
