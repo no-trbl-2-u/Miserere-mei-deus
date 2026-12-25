@@ -11,3 +11,4 @@
 10. Reward: Steady Pulse (heal Global, rare) / Raised Stakes / Draw the Fever. Took Steady Pulse to offset Rose Wrap drain.
 11. Level 2 stat: HEART (THORNS and LEECH scale with heart) over MIND (GUARD).
 12. Quay-Crab (L3): spare dice on GUARD/THORNS before a DANGER turn; foe died to THORNS on its own strike. Deck kept at 14 cards: took nothing (Absolve at Dawn / Shed the Shell / Callus).
+13. Net-Mender (pier): with all four dice turn 1, Rose Wrap paid + Draw + Word built the surge chain; LEECH and THORNS closed it. Took nothing.
