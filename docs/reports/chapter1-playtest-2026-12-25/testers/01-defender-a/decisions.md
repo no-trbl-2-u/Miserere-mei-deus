@@ -98,3 +98,6 @@ Three rares (Blood for Blood, Open Vein, Steady Pulse): none Defender. Used UPGR
 
 ## 30. Healing after the elite
 VITAE 41/206. Drank one Greater Healing Potion (+75 when badly wounded; the dialog shows before/after, good). Kept the other three.
+
+## 31. Clifftop Chapel hazard (shots/211)
+Gold die on Wayfarer (draw 2), red dice on Iron Grip and Breakneck Haul, Dive free for escape. 57%: -5 VITAE, +13 XP, 2 potions. Negative-value cards only with a die. Best hazard result so far.
