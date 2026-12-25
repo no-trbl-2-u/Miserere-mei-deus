@@ -1992,3 +1992,6 @@
 {"t":"2026-12-25T09:45:13.776Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T09:45:17.267Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T09:45:17.842Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:45:26.325Z","screen":"/memoir","action":"tap","args":["175","811"]}
+{"t":"2026-12-25T09:45:28.751Z","screen":"/memoir","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:45:29.032Z","screen":"/memoir","action":"shot","args":["book","errands-after-wreck"],"file":"shots/090-book-errands-after-wreck.webp"}
