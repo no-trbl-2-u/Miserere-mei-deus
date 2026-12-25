@@ -671,3 +671,40 @@
 {"t":"2026-12-25T06:55:36.075Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T06:55:36.342Z","screen":"/exploration","action":"shot","args":["map","after-river"],"file":"shots/043-map-after-river.webp"}
 {"t":"2026-12-25T06:55:36.425Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T06:55:41.230Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T06:55:43.326Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T06:55:47.874Z","screen":"/exploration","action":"tap","args":["124","310"]}
+{"t":"2026-12-25T06:55:50.278Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T06:55:51.041Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T06:55:52.555Z","screen":"/exploration","action":"wait","args":["600"]}
+{"t":"2026-12-25T06:55:52.840Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T06:55:54.730Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T06:55:54.981Z","screen":"/exploration","action":"tap","args":["199","456"]}
+{"t":"2026-12-25T06:55:57.378Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T06:55:58.098Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T06:55:59.571Z","screen":"/exploration","action":"wait","args":["600"]}
+{"t":"2026-12-25T06:55:59.842Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T06:56:01.720Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T06:56:01.989Z","screen":"/exploration","action":"tap","args":["90","242"]}
+{"t":"2026-12-25T06:56:04.357Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T06:56:04.971Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 600"}
+{"t":"2026-12-25T06:56:05.055Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T06:56:06.941Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T06:56:09.217Z","screen":"/exploration","action":"note","text":"Riverbank treasure before Manor Road hazard: a relic or gear chance"}
+{"t":"2026-12-25T06:56:09.266Z","screen":"/exploration","action":"tap","args":["199","456"]}
+{"t":"2026-12-25T06:56:11.677Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T06:56:12.113Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T06:56:16.835Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T06:56:16.888Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T06:56:19.378Z","screen":"/cache","action":"shot","args":["cache","riverbank-choice"],"file":"shots/044-cache-riverbank-choice.webp"}
+{"t":"2026-12-25T06:56:19.378Z","screen":"/cache","action":"note","text":"take a card: build the Defender deck"}
+{"t":"2026-12-25T06:56:19.400Z","screen":"/cache","action":"tap","args":["316","413"]}
+{"t":"2026-12-25T06:56:23.128Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T06:56:23.189Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T06:56:27.144Z","screen":"/cache","action":"shot","args":["cache","offer-of-peace"],"file":"shots/045-cache-offer-of-peace.webp"}
+{"t":"2026-12-25T06:56:27.226Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T06:56:31.127Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T06:56:31.339Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T06:56:33.415Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T06:56:33.685Z","screen":"/exploration","action":"shot","args":["map","after-riverbank"],"file":"shots/046-map-after-riverbank.webp"}
+{"t":"2026-12-25T06:56:33.770Z","screen":"/exploration","action":"look","args":[]}

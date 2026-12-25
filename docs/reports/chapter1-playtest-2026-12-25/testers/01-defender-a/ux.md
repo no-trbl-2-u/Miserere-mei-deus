@@ -15,3 +15,4 @@
 8. [sev 2] Card reward. Tapping or holding an offer shows no keyword help (MERCY, SACRIFICE, EXILE unexplained there). SEEN shots/036-038.
 9. [sev 3] Hazard. 60 s clock starts at FACE IT with a new screen of rules never shown before (cards, APPLY, die drop, two meters). Expected the clock to start on first move, or a first-time untimed round. SEEN shots/041.
 10. [sev 2] Hazard. APPLY buttons under staged cards are 24 px tall (below a thumb target) and crowd the hand. SEEN 041/042, log.
+11. [sev 2] Cache. "Take a card" / "Take the goods" hide what you get; the card shows only after the choice. SEEN shots/044.

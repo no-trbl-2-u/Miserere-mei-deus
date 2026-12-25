@@ -24,3 +24,6 @@ Options: Stay the Hand (if foe has MERCY its next attack deals 5 less, else MERC
 
 ## 7. River Meadow hazard (shots/041-042)
 Staged cards for FORCE 18 / ESCAPE 10 in 60 s; put dice on the big-value cards; reached 10 / 7. Result: fell short, -5 VITAE, +3 XP, a Greater Healing Potion. Next time: stage first, APPLY the draw cards at once, read later. My tool latency ate much of the clock; a human has more of it (GUESS).
+
+## 8. Riverbank cache (shots/044)
+Options: Take a card / Take the goods (contents not shown). Took the card: Offer of Peace (MERCY 8), fixed, shown only after choosing. Would repeat, but I would like to see the card before choosing.
