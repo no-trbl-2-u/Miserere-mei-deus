@@ -4125,3 +4125,42 @@
 {"t":"2026-12-25T18:57:37.476Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T18:57:37.478Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:57:40.803Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:57:46.656Z","screen":"/character","action":"tap","args":["126","707"]}
+{"t":"2026-12-25T18:57:48.960Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:57:51.437Z","screen":"/character","action":"tap","args":["180","385"]}
+{"t":"2026-12-25T18:57:53.886Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:57:54.101Z","screen":"/character","action":"tap","args":["324","265"]}
+{"t":"2026-12-25T18:57:55.649Z","screen":"/character","action":"wait","args":["600"]}
+{"t":"2026-12-25T18:57:56.145Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T18:57:59.519Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:57:59.819Z","screen":"/character","action":"tap","args":["90","707"]}
+{"t":"2026-12-25T18:58:02.197Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:58:02.550Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:58:05.521Z","screen":"/exploration","action":"tap","args":["94","206"]}
+{"t":"2026-12-25T18:58:08.421Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:58:08.801Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:58:10.651Z","screen":"/cutscene","action":"tap","args":["240","598"]}
+{"t":"2026-12-25T18:58:15.381Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:58:15.503Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:58:19.056Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T18:58:20.672Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:58:20.703Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T18:58:22.328Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:58:22.363Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T18:58:23.991Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:58:24.025Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T18:58:27.742Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:58:27.876Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:58:29.675Z","screen":"/quest","action":"note","text":"Turn in The Paid Key"}
+{"t":"2026-12-25T18:58:29.724Z","screen":"/item-reward","action":"tap","args":["266","624"]}
+{"t":"2026-12-25T18:58:33.951Z","screen":"/item-reward","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:58:34.088Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T18:58:36.584Z","screen":"/item-reward","action":"note","text":"Keep Ruby Signet (heart + Owed in Blood); brooch to satchel"}
+{"t":"2026-12-25T18:58:36.627Z","screen":"/item-reward","action":"tap","args":["180","661"]}
+{"t":"2026-12-25T18:58:41.354Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:58:43.882Z","screen":"/quest","action":"drag","args":["180","600","180","250","600"]}
+{"t":"2026-12-25T18:58:45.408Z","screen":"/quest","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:58:45.538Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:58:48.543Z","screen":"/quest","action":"note","text":"Accept The Saint Beneath"}
+{"t":"2026-12-25T18:58:48.585Z","screen":"/quest","action":"tap","args":["266","694"]}
+{"t":"2026-12-25T18:58:52.807Z","screen":"/quest","action":"wait","args":["3500"]}
