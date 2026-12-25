@@ -15,3 +15,4 @@
 - Delight: village (rest, shop, smith) is clear and quick; upgrade preview shows number change.
 - Hazard timer (60s): little time to learn which die fits which card; unused die gave no hint why. SEEN shots/102-103. Severity 3. Fix: show allowed colour on the card slot; pause or lengthen first time.
 - Fight: the signature button has no confirm and no label of its effect; tapping it healed the foe (MERCY 13). Severity 3. SEEN shots/114. Fix: tooltip before spending.
+- Rest screen offers REST at full VITAE with no warning, though it restores nothing. SEEN log ~18:2x. Severity 2. Fix: grey out REST or say "restores 0".
