@@ -36,3 +36,11 @@
 | 32 | The Wreck hazard (Force + Escape 27, 60 s) | stage positives, APPLY to draw | - | failed: 22%, -5 Vitae, scarred -7 max | learn the hazard cards on an untimed screen first |
 | 33 | The Half-Taken (elite 264): plan | Rose Wrap + Thornwall thorns + Leech, then END | zero-risk engine | won, ended above where I started | yes |
 | 34 | keep gate: serjeant wants a key | go find it | gate blocks the errand | - | - |
+
+## How to play Chapter 1 my way
+1. Take the free camp upgrade (Ward) if at full Vitae.
+2. Rewards: Thorn Lash, Thornwall, Brimming; otherwise TAKE NOTHING.
+3. Smith: hone all four dice, then TAKE THEM AND GO.
+4. Fights: Rose Wrap, then Thornwall, then Leech (Siphon, Draw the Fever) with Vulnerable (Word); then END.
+5. Wrecker: no Guard on "End your turn with GUARD up" turns.
+6. Hazards: read the card signs; leave negative cards unstaged; APPLY draws.

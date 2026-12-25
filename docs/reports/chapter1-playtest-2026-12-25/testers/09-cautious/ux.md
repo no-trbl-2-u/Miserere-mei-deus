@@ -27,3 +27,4 @@
 - [2] Hazard: the same APPLY/lock mechanic is not explained; negative cards look like normal cards. Once learned the second hazard was fair and fun (cleared with 26 s left). SEEN shots 129, 130.
 - [2] Inventory: tapping a potion once does nothing visible until you scroll to find USE under its card. SEEN shots 152, 153. Fix: USE button on the tile.
 - [4] Hazard "The Wreck" (the main errand): 60 s, goal 27, a hand with negative cards, max a few cards staged, drags that silently do nothing. A slow, careful player cannot pass it. SEEN shot 155. Fix: no timer, or pause while dragging; show each card's total before staging.
+- [3] Map: going back means one tap per node plus re-centring; no route to a far known place; lines and dim nodes are hard to read on 390 px. SEEN shots 144, 163. Fix: tap any visited node to walk there.
