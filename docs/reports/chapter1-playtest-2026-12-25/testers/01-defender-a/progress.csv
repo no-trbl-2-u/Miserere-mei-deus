@@ -1,3 +1,4 @@
 stop,level,health,money,deck,relics_and_gear
 "Start (windmill)",1,158/158,0,"Draw the Fever, Blow x3, Siphon, Ward x2, Word x2, Rose Wrap","Opening Blade, Bracing Coat, Suppliant's Ring"
 "Gallows Crossroads (Quay-Crab)",1,158/158,9,"10 cards, unchanged","unchanged + Minor Healing Potion"
+"South Fork (Quay-Crab)",1,158/158,15,"11 cards: start deck + Stay the Hand","unchanged + Minor Healing Potion"

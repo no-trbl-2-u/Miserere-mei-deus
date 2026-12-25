@@ -11,3 +11,5 @@
 - WARD help popup is short and tells what gets past it (shots/022).
 - Spare/Finish moment and the line after it (shots/025, 026).
 - Cutscene art and prose (shots/004, 011).
+7. [sev 3] Combat hand. Six cards overlap; a drag from a card's middle often picks its neighbour (Ward for Word, Barnacle for Fever). Tap-to-unstage works but is not told. SEEN fight 2, log.
+8. [sev 2] Card reward. Tapping or holding an offer shows no keyword help (MERCY, SACRIFICE, EXILE unexplained there). SEEN shots/036-038.

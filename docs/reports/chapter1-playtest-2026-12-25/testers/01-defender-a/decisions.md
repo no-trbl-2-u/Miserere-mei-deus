@@ -10,3 +10,14 @@ Options: only the gold-marked node east (Gallows Crossroads) opened a travel pan
 
 ## 3. Spare or Finish (shots/025)
 Options: Spare / Finish. Picked Spare: fits a Defender and the start relic (The Open Hand, MERCY). Got +9 shillings and a Minor Healing Potion. Would repeat.
+
+## 4. Second road
+Options: The South Fork (battle), The Field Road (battle). Picked South Fork (a fork should open more roads).
+
+## 5. First card reward (shots/035-038)
+Options: Stay the Hand (if foe has MERCY its next attack deals 5 less, else MERCY 6), Uneven Trade (SACRIFICE 8, DEAL 10, VULNERABLE), Spite Growth (THORNS from damage dealt), or nothing. Picked Stay the Hand: it cuts incoming damage; the screen names no "Defender" set, the offers are labelled "Merciful set, 1 of 5". GUESS that this counts as Defender.
+
+## 6. Combat habits learned
+- LEECH ignores the foe's WARD. Siphon on a die whenever WARD is up.
+- Momentum wheel wants HEART, BODY, MIND by card; in this deck I never saw a third step light, and playing the wrong card shows MOMENTUM BROKEN (shots/034 area).
+- Tap a staged card to take it back.
