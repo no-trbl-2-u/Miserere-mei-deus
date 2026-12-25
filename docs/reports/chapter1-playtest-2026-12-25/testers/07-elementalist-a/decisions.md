@@ -62,3 +62,6 @@ Full HP, so upgraded Draw the Fever (deal 4->6, leech 2->3). Again: yes.
 
 ## 21. Elite (The Glass-Boy, level 7, 180) at full HP
 Entered without using the potion. Status effects seen: hidden intents, YOUR INFERNO on me, "tangled" (must pay with a die). Win. Reward: Open Vein / Steady Pulse / Absolve: none Elementalist, took nothing.
+
+## 22. Tower Switchbacks hazard (75 s, Force+Escape 17)
+Played Sure Footing with a die first for the extra draw, then free cards, then dice on the highest powered values. 17/17 with 25 s left. +23 XP, two potions, +12 shillings. Again: yes, this order.
