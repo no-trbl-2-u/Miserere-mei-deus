@@ -7,6 +7,8 @@ import { chmodSync, mkdirSync, mkdtempSync, readFileSync, writeFileSync } from '
 import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 
+import { shardPlan } from './measured-truth.mjs'
+
 const WORKFLOW = readFileSync(new URL('../.github/workflows/measured-truth.yml', import.meta.url), 'utf8')
 const STEP = WORKFLOW.slice(WORKFLOW.indexOf('- name: Join the quarters, report and commit'))
 const SCRIPT = STEP.slice(STEP.indexOf('run: |\n') + 7).replace(/^ {10}/gm, '')
@@ -55,8 +57,10 @@ test('the report lands beside rows and a report that reached main during the run
   // Stands in for `npm run measured:truth`: files a row under Pending and appends a history line.
   const bin = join(dir, 'bin')
   mkdirSync(bin)
+  const argvLog = join(dir, 'npm-argv.jsonl')
   writeFileSync(join(bin, 'npm'), `#!/usr/bin/env node
 const fs = require('node:fs')
+fs.appendFileSync(${JSON.stringify(argvLog)}, JSON.stringify(process.argv.slice(2)) + '\\n')
 fs.writeFileSync('${AUDIT}', fs.readFileSync('${AUDIT}', 'utf8').replace('## Pending\\n', '## Pending\\n\\n### [ ] drift\\n- detail: drift\\n'))
 fs.appendFileSync('${HISTORY}', '3\\n')
 fs.writeFileSync('${LATEST}', 'three\\n')
@@ -72,6 +76,13 @@ require('node:child_process').execFileSync('git', ['push', '-q', 'origin', 'main
     env: { ...ENV, GITHUB_SHA: sha, GITHUB_OUTPUT: output, PATH: `${bin}:${process.env.PATH}` },
   })
 
+  const calls = readFileSync(argvLog, 'utf8').trim().split('\n').map((l) => JSON.parse(l))
+  for (const argv of calls) {
+    assert.deepEqual(argv.slice(0, 3), ['run', 'measured:truth', '--'])
+    assert.ok(argv.includes('--from=measured-shards'), argv.join(' '))
+    assert.ok(argv.includes(`--commit=${sha}`), argv.join(' '))
+  }
+
   const landed = (file) => git(join(dir, 'origin.git'), 'show', `main:${file}`)
   assert.equal(landed(AUDIT), audit(['drift', 'review 2', 'review 1', 'old']))
   assert.equal(landed(HISTORY), '1\n2\n3\n')
@@ -79,4 +90,20 @@ require('node:child_process').execFileSync('git', ['push', '-q', 'origin', 'main
   assert.equal(readFileSync(output, 'utf8'), 'drifts=1\ndrifts=1\n', 'the report was made twice, once on each main')
   assert.match(git(join(dir, 'origin.git'), 'log', '-1', '--format=%s', 'main'), /^measured: truth run .* 1 drift\(s\)$/m)
   assert.equal(git(join(dir, 'origin.git'), 'rev-list', '--merges', '--count', 'main').trim(), '0')
+})
+
+test('the workflow measures the ledger in four quarters and joins every one of them', () => {
+  const measure = WORKFLOW.slice(WORKFLOW.indexOf('\n  measure:'), WORKFLOW.indexOf('\n  report:'))
+  const report = WORKFLOW.slice(WORKFLOW.indexOf('\n  report:'))
+  assert.match(WORKFLOW, /^concurrency:\n {2}group: measured-truth\n {2}cancel-in-progress: false$/m)
+
+  const parts = measure.match(/part: \[([\d, ]+)\]/)[1].split(',').map(Number)
+  const [, of, shards] = measure.match(/"--part=\$\{PART\}\/(\d+)" --shards=(\d+) --out-dir=measured-shards /).map(Number)
+  assert.deepEqual(parts, Array.from({ length: of }, (_, i) => i + 1))
+  assert.deepEqual(parts.flatMap((part) => shardPlan({ shards, part, parts: of }).places), Array.from({ length: of * shards }, (_, i) => i + 1))
+  assert.match(measure, /PART: \$\{\{ matrix\.part \}\}/)
+
+  assert.match(measure, /upload-artifact@v4\n\s+with:\n\s+name: measured-shards-\$\{\{ matrix\.part \}\}\n\s+path: measured-shards\/\n\s+if-no-files-found: error\n/)
+  assert.match(report, /^ {4}needs: measure$/m)
+  assert.match(report, /download-artifact@v4\n\s+with:\n\s+pattern: measured-shards-\*\n\s+path: measured-shards\n\s+merge-multiple: true\n/)
 })
