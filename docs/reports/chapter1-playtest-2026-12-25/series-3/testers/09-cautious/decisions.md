@@ -77,3 +77,7 @@
 
 ## D24 Pier End cache
 - Options: take a card or take the goods. Picked: card (random: Hastened Reckoning). Level 3 point: BODY.
+
+## D25 Harbour Town with 105 shillings
+- Options: paid rest (full already), cards, gear (Siphoning Blade, Mending Vestments, Harness at 40), card removal, anvil.
+- Picked: HONE 9 miss faces (3 each, down to 1 miss per die), TEMPER 3, upgrade Sanctuary, buy Siphoning Blade. Again: yes, honing first; it is the best buy in the game so far.
