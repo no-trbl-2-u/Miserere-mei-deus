@@ -23,3 +23,7 @@
 - THORNS (Briar + Rose Wrap) plus LEECH finished it. Took nothing (SACRIFICE cards cost VITAE; deck already has its engine). Again: yes.
 ## Hazard: The Wreck (goal 27)
 - Oath+gold, Iron Grip+red, Sure Footing free, Headlong Dive free = 27. Cleared with no VITAE lost on the claim. Again: yes.
+## Fight 6: Coralback, mercy offered
+- Spare (not Finish): the screen shows no rewards for either; I chose from the rules doc. Got 18 shillings and Elementalist's Signet. Again: yes.
+## Relic: Elementalist's Signet
+- Wear it now: +5 HEART, +20 max VITAE. Its signature needs INFERNO/STORM, which my deck lacks. Again: yes for stats.

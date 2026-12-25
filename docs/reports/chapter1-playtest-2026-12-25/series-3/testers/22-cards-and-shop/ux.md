@@ -53,3 +53,12 @@
 29. **Potion name truncated** "Greater Healing ..." on the grid card. Sev 2. shots/089.
 30. **Satchel keeps a stale slot filter** (RELIC I) from the last visit. Sev 1. shots/088.
 31. **Hazard 60 s clock:** reading six cards with two-sided numbers is tight; the route says "either type counts" clearly. Sev 2 (GUESS on human speed). shots/086.
+
+## Mercy and relic
+32. **Spare/Finish shows no consequences** (no card vs more shillings + loot). Sev 3. shots/099.
+33. **Relic offers a signature my deck cannot use** (Eye of the Storm needs STORM) without saying so. Sev 2. shots/101.
+
+## Delights (more)
+- Relic screen is excellent: grants, signature cost, "If you wear it" before/after, "Nothing is given up". shots/101.
+- Spare summary lists damage by card and best card. shots/100.
+- Hazard cards and "PASSAGE" meter with PASS 27 read clearly; Apply locks visibly.
