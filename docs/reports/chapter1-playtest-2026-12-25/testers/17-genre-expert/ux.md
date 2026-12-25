@@ -16,3 +16,5 @@
 | 6 | map / combat end | sparing says what it costs | "Spare / Finish" shows no consequences; I got no card after sparing (SEEN) | 2 | 031 | state the reward of each |
 | 7 | hazard | take a staged card back before CONFIRM | a staged card that lowered FORCE/ESCAPE (17 to 15) could not be dragged or tapped back (SEEN, shot 037 and log 09:1x) | 3 | 037 | allow un-staging; preview the change before drop |
 | 8 | hazard | time to read | 60 s timer for a first-time system with 5 unexplained cards, no tutorial (SEEN, shots 035-036) | 3 | 036 | no timer on the first hazard |
+| 9 | level up | say what HEART, BODY, MIND do | three numbers and "+6 max VITAE"; no text on what a point changes (SEEN) | 3 | 060 | one line per stat |
+| 10 | combat | know which cards are which die colour | a card's colour is only a tiny cube; dragging a card with no matching die fires it free at once, with no undo (SEEN several times) | 3 | 054 | colour the card frame; ask before a free fire |

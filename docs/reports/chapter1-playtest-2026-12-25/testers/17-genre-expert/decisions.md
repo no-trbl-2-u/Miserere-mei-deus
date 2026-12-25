@@ -49,3 +49,8 @@
 
 ## 14. Reward 4
 - Call Back a Kindness (returns last 2 MERCY cards), over Overgrowth (double THORNS, exile) and Searing Mend (RADIANCE 8, nothing at full VITAE).
+
+## 15. Crane Quay: the MERCY loop
+- Dove on turn 1 to start the clock, then stack MERCY, then Twin Mending + Call Back a Kindness to replay it. MERCY 20 burst: 60 to 14 VITAE in one foe turn (SEEN, shots 055-056). This is the strongest combination found so far.
+
+## 16. Reward 5: second Offer of Peace (MERCY 8) over Studded Guard and Double-Edged.

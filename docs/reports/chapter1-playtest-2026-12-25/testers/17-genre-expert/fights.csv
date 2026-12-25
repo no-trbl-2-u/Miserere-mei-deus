@@ -3,3 +3,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Quay-Crab",1,11,158,158,4,"win (spared)",0,low,hand
 "Coralback",1,12,157,155,4,win,0,low,hand
 "Net-Mender",1,13,152,154,4,"win (finished)",0,low,hand
+"Quay-Crab (level 3)",1,14,145,155,4,win,0,low,hand
