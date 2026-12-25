@@ -22,4 +22,5 @@
 - Update (f153c51): about 300 fights, 1 defeat. Long fights are the cost, not danger: Quay-Crab 19 rounds at level 6 (09).
 - Update (2b15864): about 330 fights, 1 defeat. Final tallies in verdicts: 14 of 14 (07, 12), 12 of 12 (18), "lowest end-of-fight VITAE about 90%" (07).
 - Update (4dd810e): final: about 330 card fights, 2 defeats, both to a hand of Barnacles (13 on the Coralback, 04 on the Saint). No tester lost a damage race. Difficulty in the verdicts: 2 to 5 of 10 for fights (median 3); hazards rated 6 to 9 by the seven who scored them apart. Eight verdicts ask for fights that bite or vary (02, 07, 09, 11, 12, 14, 17, 24).
+- Update (e446b9f): final count: 3 defeats (13 Coralback; 04 and 22 the Saint), all three with a hand of Barnacles.
 - Against it: one tester, one foe, played by hand; an opening fight is a tutorial. Too few plays to judge. Whether VITAE refills after a fight or THORNS upkeep was simply healed is not yet known.

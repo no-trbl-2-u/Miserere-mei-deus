@@ -8,21 +8,21 @@ Everything below is series 1 (S1) unless marked.
 
 ## State of Chapter 1 today
 
-Series 1 (S1) is complete: 24 AI testers, about 2 hours each, about 330 card fights, about 110 hazard tries. The owner closed it at 10:31 UTC, which stopped most runs. Series 2 has not started; its adjustments are in `adjustments/series-2.md`.
+Series 1 (S1) is complete: 24 AI testers, about 2 hours each, about 330 card fights, about 110 hazard tries. The owner closed it at 10:31 UTC, which stopped most runs. Series 2 started at 11:23 UTC: odd-numbered testers play today's game, even-numbered play it with adjustments A1 to A5 (`adjustments/series-2.md`), all told how to play.
 
-Nobody finished the chapter. Three reached the boss quest (04, 10, 22); one played the Saint out and lost (04); eighteen never left quest step 1. Verdicts: fun 5 to 7, clarity 2 to 5, difficulty 2 to 5 (median 6, 4, 3).
+Nobody finished the chapter. Three reached the boss quest (04, 10, 22); two played the Saint out and both lost with a hand of Barnacles (04, 22); eighteen never left quest step 1. Verdicts: fun 5 to 7, clarity 2 to 5, difficulty 2 to 5 (median 6, 4, 3).
 
 What works: art, writing and voices (nearly every verdict); the town; Spare/Finish; the MERCY burst and the momentum surge; hazards once learned.
 
 What is broken:
 - The questline does not say where to go (F16, F39): 19 of 24 put it in their top three changes.
-- Barnacles fill the hand without limit (F37): both defeats of the series, the boss included.
+- Barnacles fill the hand without limit (F37): all three defeats of the series, both boss fights included.
 - COMMIT at level up is off screen (F09): 23 of 24.
 - The fight is hard to read (F01, F02, F20, F32): 15 verdicts.
 - Hazards are untaught: 21 of 110 tries cleared (F05).
 - Placeholder text, a false crash screen that can trap, and Back or reload losing progress (F23, F08, F28).
 
-Difficulty: no tester lost a damage race. Elites cost 12% of VITAE or less in most of 42 fights, all won first try (F14). Leech, thorns, mercy and Blood for Blood each win alone (F34). Against the provisional yardsticks fights are far too safe; the Saint is one attempt and cannot be judged.
+Difficulty: no tester lost a damage race. Elites cost 12% of VITAE or less in most of 42 fights, all won first try (F14). Leech, thorns, mercy and Blood for Blood each win alone (F34). Against the provisional yardsticks fights are far too safe; the Saint is two attempts, both ended by the lock, and cannot be judged as a fight.
 
 Not ready for outside players: they would be lost on the map and, if they got there, locked out at the boss.
 
@@ -32,7 +32,7 @@ Not ready for outside players: they would be lost on the map and, if they got th
 |---|---|---|---|---|---|
 | 3 | [P02](pitches/P02-level-up-commit-in-view.md) Keep the finishing button on screen (level up and four more screens) | UX | small | 95 | 22 |
 | 4 | [P06](pitches/P06-remove-placeholder-and-developer-text.md) Replace placeholder and developer text | bug | small | 95 | 12 + 8 + 5 |
-| 2 | [P15](pitches/P15-barnacles-cannot-lock-the-hand.md) Barnacles must not be able to fill the whole hand | bug | small | 95 | 4 locked: both defeats, boss included |
+| 2 | [P15](pitches/P15-barnacles-cannot-lock-the-hand.md) Barnacles must not be able to fill the whole hand | bug | small | 95 | 5 locked: all 3 defeats, both boss fights |
 | 5 | [P16](pitches/P16-smith-exit-says-what-it-keeps.md) Make the smith exits say what each keeps | UX | small | 85 | 4 |
 | 1 | [P03](pitches/P03-map-shows-where-to-go.md) Make the quest and the map say where to go next | UX | medium | 95 | 19 of 24 name it; 18 never left step 1 |
 | 6 | [P09](pitches/P09-pick-the-card-you-touch.md) Lift the touched card; always confirm a play | UX | medium | 85 | 19 |
@@ -56,7 +56,7 @@ P05, P07, P08, P09, P11, P12 touch the fight screen, which is out of bounds for 
 |---|---|---|---|---|
 | F01 | Dice unnamed; a miss looks usable | 3 | 90 | 17 |
 | F02 | Hand overlap hides text, mis-grabs, plays the wrong card | 3 | 90 | 19 |
-| F03 | Normal fights carry no danger | 3 | 85 | 24; about 330 fights, 2 defeats (both F37) |
+| F03 | Normal fights carry no danger | 3 | 85 | 24; about 330 fights, 3 defeats (all F37) |
 | F04 | Reward cards: tiny text, hidden reader, confusing set header | 2 | 80 | 11 |
 | F05 | Hazards mostly fall short (21 of 110 cleared); Chapel 0 of 15, Back Lanes 1 of 21 | 2-3 | 85 | 24 |
 | F06 | Cache choice is blind | 2 | 80 | 11 |
@@ -90,7 +90,7 @@ P05, P07, P08, P09, P11, P12 touch the fight screen, which is out of bounds for 
 | F34 | Leech, thorns, mercy and Blood for Blood each win alone; turns are END | 3 | 85 | 21 |
 | F35 | VITAE on the map or in town differs from fight end, unexplained | 2 | 50 | 4 |
 | F36 | Input oddities: END ignored once, double taps fall through | 2 | 40 | 4 |
-| F37 | Barnacles fill the hand without limit; both defeats, the boss included | 4 | 95 | 4 (+11 floods) |
+| F37 | Barnacles fill the hand without limit; all three defeats, both boss fights | 4 | 97 | 5 (+10 floods) |
 | F38 | Smith: "LET THE COALS DIE" undoes all work, reads as leave | 3 | 90 | 5 |
 | F39 | Later-step quest cards (bridge, lighthouse, keep gate) offer only LEAVE, no lead | 3 | 90 | 20 |
 | F40 | A cleared neighbour travels on one tap | 2-3 | 85 | 11 |
@@ -127,7 +127,7 @@ All 24, every file, to the last commit. Format: fights won-lost, level, quest st
 | Screen | 19 small-phone | 12-0 | 5 | 1 | stuck | 5 / 3 / 3 |
 | Screen | 20 readability | 14-0 | 7 | 3 | closed | 6 / 4 / 2 |
 | Screen | 21 navigation | 15-0 | 7 | 1 | closed | 5 / 3 / 2 |
-| Screen | 22 cards-and-shop | 14-0 | 6 | 4 | closed at the boss quest | 7 / 5 / 3 |
+| Screen | 22 cards-and-shop | 15-1 | 6 | 4 | lost the boss once | 7 / 5 / 3 |
 | Breaker | 23 reload/back | 14-0 | 4 | 1 | closed | 6 / 5 / 2 |
 | Breaker | 24 input | 13-0 | 7 | 2 | closed | 6 / 4 / 2 |
 
@@ -139,11 +139,11 @@ Screenshots opened: 29 by the watcher, 128 more by a Sonnet reader that digested
 
 ## Evidence commit last read
 
-`4dd810e` (2026-12-25 11:08 UTC), first line `STATUS: SERIES 1 COMPLETE`.
+`e446b9f` (2026-12-25 11:24 UTC), first line `STATUS: SERIES 1 COMPLETE`. Series 2 has started (24 sessions listed, no tester folder yet).
 
 ## Still unknown
 
-The Saint: one finished attempt, lost to the Barnacle lock; no win, no retry, no move numbers recorded. So the Saint yardstick (about 70% counting one retry) cannot be judged. Defeat and retry at elites: none happened. Whether Elementalist is meant to stay closed until its relic is found (F31). Whether Clifftop Chapel can be cleared at all (F05). Whether Back, reload, the audio error and the below-the-fold buttons exist on a phone build. Touch feel, sound and phone speed cannot be judged here at all.
+The Saint: two finished attempts, both lost to the Barnacle lock; no win, no retry. So the Saint yardstick (about 70% counting one retry) cannot be judged. Defeat and retry at elites: none happened. Whether Elementalist is meant to stay closed until its relic is found (F31). Whether Clifftop Chapel can be cleared at all (F05). Whether Back, reload, the audio error and the below-the-fold buttons exist on a phone build. Touch feel, sound and phone speed cannot be judged here at all.
 
 ## How this is kept
 
@@ -170,5 +170,5 @@ The owner asked the playtest session for two more series after the first, each r
 - Out of bounds for adjustments (relayed): fight screen and hazard screen designs, secrets, backend, save format.
 - Every finding, pitch and count is labelled by series (S1, S2, S3). `series-comparison.md` compares the series; `walkthrough.md` is the morning walk-through, most valuable first.
 - Update (owner, 10:45 UTC, relayed): series 1 is being closed with most testers cut off partway. Series 2 is split: 12 testers on today's game, 12 on the game with `adjustments/series-2.md`, all 24 told how to play. Compare the two halves to judge the adjustments, and S1 with the unchanged half to judge what knowing the game does. Series 3 (the playtest session's suggestion, the owner left its design to that session): all 24 play with only the adjustments that beat the unchanged half; if fewer than 6 testers met the Saint in series 2, reaching and fighting him comes first; this watcher may write a better design into `adjustments/series-3.md` with its reason.
-- `adjustments/series-2.md` is `STATUS: READY` (11:20 UTC, after the last full read of series 1). `series-comparison.md` and `walkthrough.md` are started.
+- `adjustments/series-2.md` is `STATUS: READY` (11:20 UTC, after the last full read of series 1). `series-comparison.md` and `walkthrough.md` are started. The lead applied A1 to A5 as five commits on `playtest/chapter-1-s2-2026-12-25` (`6a96eb5`; 7 files, the ones named in the adjustments file). Series 2 folders: `series-2/testers/`; odd numbers unchanged, even numbers changed; testers are not told which.
 - Stop clock: 3 hours without a commit inside a series; 8 hours between a `SERIES N COMPLETE` and the next series' first commit (watcher default).

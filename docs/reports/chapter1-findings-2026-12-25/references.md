@@ -391,6 +391,15 @@ Last read of series 1. Read through a Sonnet digest of all 24 final verdicts and
 | [22 shots/212-hazard-chapel.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/4dd810e/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/shots/212-hazard-chapel.webp) | F05 |
 | [22 shots/226-gate-choice.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/4dd810e/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/shots/226-gate-choice.webp) | F16 |
 
+## Evidence (S1), commit e446b9f
+
+After the close of series 1: tester 22 played the Saint. Read directly by the watcher (fights.csv row, log notes, picture 250 opened).
+
+| Source | Used by |
+|---|---|
+| [22 shots/250-boss-six-barnacles-54hp.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e446b9f/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/shots/250-boss-six-barnacles-54hp.webp) | F37, P15 |
+| [22 shots/251-boss-thorns-x70-panel.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e446b9f/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/shots/251-boss-thorns-x70-panel.webp) | F34 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |

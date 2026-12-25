@@ -8,7 +8,7 @@ Status: series 1 read in full. Series 2 and 3 results will be added under each i
 
 | # | Change | Seen in S1 | Recommendation today | Confidence |
 |---|---|---|---|---|
-| A1 | Barnacles capped at 3 in hand | both defeats, the boss included | keep (pending S2) | 90 |
+| A1 | Barnacles capped at 3 in hand | all three defeats, both boss fights | keep (pending S2) | 90 |
 | A3 | Quest lines say where to go | 18 of 24 never left step 1 | your call: the wording is yours | 60 that text alone is enough |
 | A5 | COMMIT fixed on screen at level up | 23 of 24 could not find it | keep (pending S2) | 70 |
 | A2 | Fight shows the Barnacle's real text | placeholder line in the boss fight | keep (pending S2) | 75 |
@@ -16,7 +16,7 @@ Status: series 1 read in full. Series 2 and 3 results will be added under each i
 
 ## A1. Barnacles capped at 3 in hand
 
-- Seen: [04 at the Saint, four Barnacles and nothing else](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/4dd810e/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/shots/167-fight-boss-barnacle-lock.webp); [13 dying to the Coralback with about fifteen](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/4dd810e/docs/reports/chapter1-playtest-2026-12-25/testers/13-saver/shots/162-fight10-defeat.webp); [05 with fourteen](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/4dd810e/docs/reports/chapter1-playtest-2026-12-25/testers/05-merciful-a/shots/077-fight8-barnacle-wall.webp).
+- Seen: [22 at the Saint, seven Barnacles and nothing else, six dice unusable](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e446b9f/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/shots/250-boss-six-barnacles-54hp.webp); [04 at the Saint, four Barnacles and nothing else](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/4dd810e/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/shots/167-fight-boss-barnacle-lock.webp); [13 dying to the Coralback with about fifteen](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/4dd810e/docs/reports/chapter1-playtest-2026-12-25/testers/13-saver/shots/162-fight10-defeat.webp); [05 with fourteen](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/4dd810e/docs/reports/chapter1-playtest-2026-12-25/testers/05-merciful-a/shots/077-fight8-barnacle-wall.webp).
 - Why it happens: the hand is 5; a Barnacle holds a slot and only falls off when a body die pays for a card; Barnacles are added with no limit. Five Barnacles means no card to pay for.
 - Change: at most 3 Barnacles in hand (one constant, two call sites in the engine).
 - What it costs: the crabs and the Saint get easier. The Saint adds 2 or 3 Barnacles a move, so the cap bites every turn.
