@@ -10,3 +10,4 @@ Delight: the hazard puzzle is tight and readable; drawing a card mid-puzzle solv
 8. (sev 1) Shop gear carousel: items reachable only by tapping the side card; horizontal drag sometimes does nothing, once left the shop (SEEN log ~18:0x).
 9. (sev 3) Hazard: a staged card does nothing until its own small APPLY button is tapped; with 60s clock I had several pending and lost (shots/048). Clock runs "as it stands" without them. Fix: apply on stage/die drop, or count staged cards at timeout.
 10. (sev 3) Hazard: tapping a card APPLY with no die locks the card at its FREE value for good; dice stay unused with no undo (switchbacks, shots/switchbacks-result). Fix: allow dropping a die on a locked card before CONFIRM, or confirm "apply without die?".
+11. (sev 3) Spare reward: "Mercy pays: Crack the Armour+ becomes Don the Brambles" — the card is replaced without asking (shots/spare-transforms-crack). My main card gone. Fix: offer accept/decline.
