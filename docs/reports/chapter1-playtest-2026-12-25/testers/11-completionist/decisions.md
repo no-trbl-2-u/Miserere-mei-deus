@@ -4,7 +4,7 @@ Options: REST node west, ENCOUNTER east. Picked: tried REST (tap did nothing, no
 ## Fight: Quay-Crab
 Options per turn: which die on which card. Picked: Word first (Vulnerable), dice on Draw/Blow/Siphon, rest free; Rose Wrap free for thorns. Won in 5 rounds, lost 7 VITAE. Would repeat: yes.
 ## Reward: Quay-Crab
-Options: Call Back a Kindness, Rummage, Absolve at Dawn (rare global), take nothing. Picked: Absolve at Dawn (rare; Merciful set; pairs with The Open Hand's MERCY). Outcome: pending.
+Options: Call Back a Kindness, Rummage, Absolve at Dawn (rare global), take nothing. Picked: Absolve at Dawn (rare; Merciful set; pairs with The Open Hand's MERCY). Outcome: rarely mattered until paired with MERCY cards; would take again.
 ## South Fork (Quay-Crab again)
 All 4 dice showed MISS on turn 1: played everything free, then dice on Siphon/Word/Draw. Won in 6 rounds, 151 to 152. Reward: Quiet Breath (draw 2, heal) over Remission and Thornwall.
 ## The Foothills (hazard, 60 s)
@@ -55,3 +55,12 @@ Rest or upgrade, both free. Full health, so upgraded Draw the Fever.
 Steady Pulse, Absolve, Word, Draw/Twin, Open Hand: the MERCY burst took it from 196 to 69. No damage taken net. Won. Kept the Flame Guard in the satchel; no card. Equipped Mending Vestments after.
 ## Clifftop Chapel (hazard, Force 19 + Escape 1, both required)
 Staged Breakneck, Iron Grip and a Tithe by mistake; Escape went to -3. Scored 0% although Force was 5+. Lost 12 VITAE, -5 max until rest; still got potions and 15 XP. Would do again: check the Escape number on every card first.
+
+## How to play Chapter 1 my way
+1. Hold a node before going: it names its type. Only the neighbour of your node reacts to a tap.
+2. Clear side stops first: rest, treasure, village, hazard.
+3. Smith: hone MISS faces first, then upgrade your best damage card.
+4. Combat: play FREE cards every turn. Vulnerable card first, then dice on damage. Spend dice on damage before a card that says DISCARD.
+5. Keep globals (Steady Pulse, Absolve at Dawn) in play. Use The Open Hand whenever 4 Conviction is up.
+6. Take few cards. Buy the armour that gives GUARD on HEAL.
+7. Hazards: draw cards first, check both meters, apply each die.

@@ -3997,3 +3997,6 @@
 {"t":"2026-12-25T10:56:09.404Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:56:12.645Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T10:56:12.797Z","screen":"/exploration","action":"shot","args":["map","walk7"],"file":"shots/171-map-walk7.webp"}
+{"t":"2026-12-25T10:56:18.447Z","screen":"/exploration","action":"tap","args":["80","397"]}
+{"t":"2026-12-25T10:56:22.747Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:56:33.126Z","screen":"/exploration","action":"stop"}
