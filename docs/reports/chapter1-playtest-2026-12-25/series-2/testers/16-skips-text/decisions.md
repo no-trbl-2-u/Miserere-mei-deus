@@ -40,3 +40,4 @@
 - Siphoning Blade: left unworn (Opening Blade conviction powers Owed in Blood).
 - West Cliff Road rest: upgraded second choice (see log), full VITAE.
 - Level 9 (from 7, 2 points): Heart +1, Body +1. Half-Taken reward: nothing.
+- Mirror Brooch worn (+5 Mind, Borrowed Light).
