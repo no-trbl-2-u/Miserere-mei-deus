@@ -3843,3 +3843,57 @@
 {"t":"2026-12-25T10:31:00.778Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:31:02.900Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T10:31:03.269Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:31:18.222Z","screen":"/exploration","action":"tap","args":["124","310"]}
+{"t":"2026-12-25T10:31:20.677Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:31:25.084Z","screen":"/exploration","action":"note","text":"Manor Road hazard: road toward manor"}
+{"t":"2026-12-25T10:31:25.482Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:31:25.981Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T10:31:25.982Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T10:31:30.209Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:31:31.988Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T10:31:36.220Z","screen":"/hazard","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:31:38.310Z","screen":"/hazard","action":"note","text":"stage Read, Breakneck, Headlong"}
+{"t":"2026-12-25T10:31:38.781Z","screen":"/hazard","action":"drag","args":["195","768","195","580","200"]}
+{"t":"2026-12-25T10:31:39.971Z","screen":"/hazard","action":"drag","args":["147","777","195","580","200"]}
+{"t":"2026-12-25T10:31:41.186Z","screen":"/hazard","action":"drag","args":["261","777","195","580","200"]}
+{"t":"2026-12-25T10:31:42.073Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:31:44.134Z","screen":"/hazard","action":"note","text":"take back Pawned and Turn; dice on Breakneck(+6) with yellow, Read on blue"}
+{"t":"2026-12-25T10:31:44.747Z","screen":"/hazard","action":"drag","args":["272","568","195","780","250"]}
+{"t":"2026-12-25T10:31:45.794Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:31:47.896Z","screen":"/hazard","action":"note","text":"add Headlong (+2)"}
+{"t":"2026-12-25T10:31:48.514Z","screen":"/hazard","action":"drag","args":["195","768","195","580","250"]}
+{"t":"2026-12-25T10:31:49.546Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:31:49.711Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:31:55.893Z","screen":"/hazard","action":"note","text":"blue die on Headlong"}
+{"t":"2026-12-25T10:31:56.364Z","screen":"/hazard","action":"drag","args":["196","466","272","575","200"]}
+{"t":"2026-12-25T10:31:57.122Z","screen":"/hazard","action":"tap","args":["272","639"]}
+{"t":"2026-12-25T10:31:58.665Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:31:58.837Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:32:01.768Z","screen":"/hazard","action":"note","text":"conjured red die on Breakneck"}
+{"t":"2026-12-25T10:32:02.147Z","screen":"/hazard","action":"drag","args":["342","466","195","575","200"]}
+{"t":"2026-12-25T10:32:02.897Z","screen":"/hazard","action":"tap","args":["195","653"]}
+{"t":"2026-12-25T10:32:04.430Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:32:07.061Z","screen":"/hazard","action":"note","text":"add Turn the Stones and power with yellow"}
+{"t":"2026-12-25T10:32:07.663Z","screen":"/hazard","action":"drag","args":["162","773","195","575","250"]}
+{"t":"2026-12-25T10:32:08.893Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:32:09.019Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:32:10.949Z","screen":"/hazard","action":"note","text":"yellow die on Turn the Stones"}
+{"t":"2026-12-25T10:32:11.413Z","screen":"/hazard","action":"drag","args":["279","466","311","582","200"]}
+{"t":"2026-12-25T10:32:12.160Z","screen":"/hazard","action":"tap","args":["311","653"]}
+{"t":"2026-12-25T10:32:13.692Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:32:13.823Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:32:17.380Z","screen":"/hazard","action":"drag","args":["156","466","80","575","200"]}
+{"t":"2026-12-25T10:32:18.125Z","screen":"/hazard","action":"tap","args":["80","653"]}
+{"t":"2026-12-25T10:32:19.662Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:32:19.822Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:32:21.968Z","screen":"/hazard","action":"note","text":"12/13, out of options; confirm"}
+{"t":"2026-12-25T10:32:22.005Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T10:32:25.251Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:32:25.343Z","screen":"/hazard","action":"shot","args":["hazard5","result"],"file":"shots/139-hazard5-result.webp"}
+{"t":"2026-12-25T10:32:25.472Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T10:32:25.949Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T10:32:25.949Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T10:32:29.916Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:32:30.124Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:32:32.213Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:32:32.544Z","screen":"/exploration","action":"look","args":[]}

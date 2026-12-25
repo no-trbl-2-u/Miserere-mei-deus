@@ -41,3 +41,5 @@ Glass-Boy's hidden intents and "tangled" made the only fight that needed real pl
 The Saint Beneath and The Paid Key were given (quest screens, +20 XP, rewards shown) but the Book of Deeds lists only The Boat on the Rocks, and the map banner never changes. SEEN shots/063, 111, memoir shot. Fix: list every open quest and mark its map node.
 ## Delight: hazard is solvable once understood
 Second hazard cleared exactly. SEEN shots/121.
+## Hazard card totals are hard to predict (sev 3)
+Manor Road: adding a die to Breakneck Haul showed LOCKED but the total did not rise (10 -> 10); ended 12/13. SEEN log ~10:35. GUESS on cause (two-axis values net out). Fix: show each card's contribution.
