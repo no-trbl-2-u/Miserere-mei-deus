@@ -112,3 +112,7 @@
 ## Hazard: Tower Switchbacks (SAFE ROUTE, Force + Escape 17, 75 s)
 - Pick: Sure Footing powered (drew Scramble), then Read the Wind, Scramble and Breakneck Haul, dice on Scramble and Breakneck.
 - Outcome: cleared with exactly 17. +23 XP, a Greater Healing Potion, 12 shillings, nothing lost. Again? Yes.
+
+## Cache: Old Watchtower
+- Options: TAKE A CARD or TAKE THE GOODS (pay).
+- Pick: card. Got Shared Mending (HEAL 6, MERCY half what I healed); no choice of which. Again? Unsure: the deck is now 22 and the shillings might have bought something.

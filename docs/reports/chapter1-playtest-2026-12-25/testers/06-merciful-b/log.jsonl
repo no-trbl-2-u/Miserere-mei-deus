@@ -3857,3 +3857,27 @@
 {"t":"2026-12-25T10:52:28.179Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:52:31.820Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T10:52:32.514Z","screen":"/exploration","action":"shot","args":["map","after_switchbacks"],"file":"shots/301-map-after-switchbacks.webp"}
+{"t":"2026-12-25T10:52:36.870Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:52:39.554Z","screen":"/exploration","action":"tap","args":["206","336"]}
+{"t":"2026-12-25T10:52:43.752Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:52:44.855Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:52:50.592Z","screen":"/exploration","action":"note","text":"travel to the Old Watchtower (treasure): look for Merciful gear or relic"}
+{"t":"2026-12-25T10:52:51.322Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:52:58.049Z","screen":"/cutscene","action":"wait","args":["6000"]}
+{"t":"2026-12-25T10:52:58.156Z","screen":"/cutscene","action":"shot","args":["event","watchtower"],"file":"shots/302-event-watchtower.webp"}
+{"t":"2026-12-25T10:52:58.420Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T10:53:01.663Z","screen":"/cutscene","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:53:01.882Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T10:53:05.122Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:53:05.378Z","screen":"/cache","action":"shot","args":["reward","watchtower"],"file":"shots/303-reward-watchtower.webp"}
+{"t":"2026-12-25T10:53:05.553Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:53:08.103Z","screen":"/cache","action":"note","text":"cache: take a card (deck plan) over the shillings, 149 already unspent"}
+{"t":"2026-12-25T10:53:08.128Z","screen":"/cache","action":"tap","args":["316","413"]}
+{"t":"2026-12-25T10:53:12.859Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:53:12.934Z","screen":"/cache","action":"shot","args":["reward","watchtower_cards"],"file":"shots/304-reward-watchtower-cards.webp"}
+{"t":"2026-12-25T10:53:13.106Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:53:17.361Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T10:53:23.690Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T10:53:24.410Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:53:28.255Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:53:28.735Z","screen":"/exploration","action":"shot","args":["map","after_watchtower"],"file":"shots/305-map-after-watchtower.webp"}
