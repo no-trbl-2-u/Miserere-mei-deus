@@ -78,3 +78,6 @@
 - Took the third Blood for Blood. Again: yes for this deck.
 ## The Lighthouse (quest, SEEN shots/149-151)
 - Got The Paid Key and a second Siphoning Blade (duplicate reward). Accepted the follow-on.
+## The Keep Causeway again: The Wreckmaster (264, SEEN shots/152-154)
+- The same node held a second elite on the way back to turn in the key. Fought it: 8 rounds, barnacle cards clog the hand late.
+- Two Blood for Blood+ did ~200 of 264. Reward: Open Vein. Again: yes.

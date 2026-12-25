@@ -14,3 +14,4 @@
 - Coralback (L5, 140): trivial; two upgraded Blood for Blood = 90 damage in turn 1-2. 3 rounds.
 - Bilge-Stalker L6 (156): easy damage-wise (198 to 199), long (8 rounds) due to curfew.
 - Wrecker elite (L7, 240): medium on paper, short in practice: 90+ damage from two Blood for Blood in one turn; VITAE 212 to 203.
+- Wreckmaster (L8, 264): medium; 213 to 227 VITAE; barnacles stretched the last 16 VITAE over 3 dead turns (boring).
