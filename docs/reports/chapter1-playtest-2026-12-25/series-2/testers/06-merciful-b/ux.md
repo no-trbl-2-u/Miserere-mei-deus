@@ -18,3 +18,9 @@
 - [sev 3] hazard (Back Lanes): 60 s; a die dropped on a card whose colour it cannot pay gives no refusal message (red Iron Grip took neither die, silently). After Read the Wind was powered, the blank die never became wild. Needed: "cannot power: needs red" text, and pause while reading. shots/114-116.
 - [sev 3] combat: the APPLY button floats at different heights and the MOMENTUM indicator sits where APPLY was; mistaps open the MOMENTUM help repeatedly (5+ times in one fight). Fix: APPLY in a fixed place, help behind a clear ⓘ only.
 - Open Hand rules (heal 15, MERCY +15, burst = 2x total) SEEN only when tapped while short of Conviction (shot openhand-help-only-on-short). Severity 2. Fix: hold-to-read any time, and show MERCY clock on the foe.
+- [sev 3] map: quests 3 and 4 give no marker or route off screen; finding the Keep Gate and walking back took many one-hop taps. SEEN (log 13:38-13:50, 14:15-14:18). Fix: arrow to the quest node and tap-to-travel over walked roads.
+- [sev 3] map: tapping a walked node that is not a neighbour says "walked already", which does not say "not next to you". SEEN. The road under the windmill looks joined to it.
+- [sev 3] chapter end: after the last turn-in there is no "chapter complete"; the ending plays only after walking to a fogged node across the bridge. SEEN shots/132-135. Fix: play it at turn-in or mark the node.
+- [sev 2] combat: signature buttons change height between fights/turns (dove at y=170, then 204); I opened the wrong signature and the Conviction help. SEEN. Fix: fixed slots.
+- [sev 2] combat: with two dice rows the card must be dropped much higher to stage (y~220, not y~350); at y 300-350 it snapped back with no message. SEEN boss fight.
+- Delight: boss intro, TANGLE banner that states its rule, and the far-bank ending.

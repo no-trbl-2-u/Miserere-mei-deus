@@ -8,3 +8,7 @@
 - The Half-Taken (L9 elite) at player L4: never threatened (lowest VITAE 168/176). One MERCY burst of about 200 ends it. SEEN fights.csv. Too easy for an "elite" five levels up.
 - Hazard puzzles: 0 wins of 2 while every fight is won. The only part of the game that hurt. Back Lanes: 66% of goal at 60 s.
 - Coralback L5 (Upper Town): three Barnacles in hand stalled the deck for four turns; only real friction of any fight. SEEN.
+- Wreckmaster (elite, L9 286) at player L8: took 3 VITAE net. Good pacing (WARD, UNBROKEN, opening all-MISS roll) but no danger. SEEN fights.csv.
+- Saint Beneath (640) at player L10: ~18 turns, VITAE never seen below 178 until the last turn (157 after). Long, low threat. Barnacles (up to 3 of the hand) were the only real pressure. SEEN.
+- Saint Beneath pays 1280 XP: level 10 to 16, six points at once. Feels broken as a reward with nothing left to use it on in the chapter. SEEN shots/131.
+- Retries 0, defeats 0 across 18 fights: for this build Chapter 1 is too easy from level 3 (GUESS for other builds).

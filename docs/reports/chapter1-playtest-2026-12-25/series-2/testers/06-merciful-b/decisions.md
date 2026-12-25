@@ -79,5 +79,19 @@ Correction: the card actually added at Harbour Steps is Rummage, not Shared Mend
 
 ## The Saint Beneath (boss, won first try)
 - Pick: go straight from the Keep Gate at full VITAE (no rest or shop first). Would repeat: yes.
-- Plan used: MERCY stacks + VULNERABLE + LEECH/RADIANCE; spend BODY dice to shed Barnacles; Open Hand whenever 4 Conviction. Won with VITAE left 189 (before reward screen), ~18 turns (GUESS on the count).
+- Plan used: MERCY stacks + VULNERABLE + LEECH/RADIANCE; spend BODY dice to shed Barnacles; Open Hand whenever 4 Conviction. Won with VITAE 157/212 left (map after the fight), ~18 turns (GUESS on the count).
 - Boss card: Spread the Mantle (Merciful).
+
+## River bridge turn-in and after
+- Scavenger's Coat: to satchel (keep Mending Vestments for the heal engine).
+- "Move to The Charcoal Wood?": Stay. Chapter 1 is over.
+
+## How to play Chapter 1 my way (Merciful)
+1. Heart every level. Take Cup, Gentle Debt, Sanctuary, Siphon+, Grace Called Due. Buy Grace in Harbour Town; remove Blows.
+2. Wear Mending Vestments and the Ruby Signet. Keep the Opening Blade (GUESS it feeds Conviction best; I did not compare).
+3. Fight: stack MERCY (cards, then Open Hand at 4 Conviction), add Word, then burst. LEECH through WARD.
+4. Keep spare cards free-played; scrap one for the fourth Conviction.
+5. Spare when you want an upgrade, Finish when you want a card.
+6. Boss: spend every BODY die on a card to shed Barnacles. Full VITAE is enough; no rest needed.
+7. Hazards: put the die on the card before APPLY.
+8. Keep Gate is the castle west of the windmill. The river bridge is east of the town. The chapter ends at the node across the bridge.
