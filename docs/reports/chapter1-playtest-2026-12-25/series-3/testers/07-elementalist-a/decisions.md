@@ -18,5 +18,12 @@
 
 12. The Wreck hazard (goal 27, one round, 60 s): Oath+gold first (draws 2), Iron Grip+red, Sure Footing FREE, Headlong Dive FREE: 27 exactly. Cleared, 0 VITAE lost, 2 potions, 12 shillings. Again: yes.
 
+13. Route: Harbour Light Pier, the Wreck (hazard), the Moored Ship (rest), Sea Cave Mouth, Cave Face, Sea Cave (elite).
+14. Rest: upgrade Forfeit Strike (DEAL 16 to 22) over healing (113/170 is enough). Again: yes.
+15. Elite (Cave Choir): VULNERABLE twice, then Forfeit Strike+ through WARD. Again: yes.
+16. Repaid in Kind played with 0 damage taken last turn did nothing and was exiled: check the number first.
+17. Elite reward: Steady Pulse, second Open Vein, Absolve at Dawn, or upgrade. Upgraded Open Vein (LEECH 2 to 3). No relic dropped, so no Elementalist lane.
+18. Level 3: BODY again.
+
 ## How to play Chapter 1 my way
 (filled at end)

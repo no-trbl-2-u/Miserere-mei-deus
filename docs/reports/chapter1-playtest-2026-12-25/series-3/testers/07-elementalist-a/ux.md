@@ -10,3 +10,4 @@
 5. (sev 2, SEEN log, fight 2) Releasing a card when no die fits plays its FREE line at once, so an overlapped drag can play the wrong card by accident (Draw the Fever played FREE). Fix: confirm step for FREE on release.
 6. (sev 1, SEEN shots/046) TANGLE pop-up reads "intensity 1 · 0 turns left" and a "CONTROL" tag: unclear. Fix: print the plain count.
 7. (sev 2, SEEN fights 2-3) "MOMENTUM BROKEN" shows after a die use with no earlier warning of which colour was expected. Fix: highlight the next colour.
+8. (sev 2, SEEN shots/095) Repaid in Kind shows "2x damage you took last turn" but no number on the card; it did nothing and was exiled. Fix: print the current value and block or warn at 0.
