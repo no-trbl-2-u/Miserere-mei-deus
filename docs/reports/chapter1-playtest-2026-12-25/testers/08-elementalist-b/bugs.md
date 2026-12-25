@@ -8,3 +8,6 @@
 
 ## Upgrade picker reports a different card
 - Steps: rest node, UPGRADE A CARD, tap the rightmost icon (Blow, DEAL 5->7 shown), hold HOLD. Expected: "Blow upgraded". Actual: "Wood upgraded". How often: once. GUESS: tapping an off-centre icon then holding selects the carousel centre card. Screenshot: shots/144, 146.
+
+## Drag on a FREE card plays it at once
+- Steps: with no matching die, drag a card upward. Expected: stage with APPLY FREE, as when a die matches. Actual: card plays immediately (GLOBAL card Rose Wrap went into play by accident). How often: every time. Screenshot: shots/151.

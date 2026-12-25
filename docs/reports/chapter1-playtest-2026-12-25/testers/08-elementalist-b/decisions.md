@@ -39,3 +39,9 @@
 
 ## West Cliff Road (rest)
 - Sleep (free) or upgrade a card (free). Health full -> upgrade. Intended: Blow (DEAL 5->7). Screen reported "Wood upgraded" (not the card I believed selected). Would again: yes to upgrading, verify card name first.
+
+## Half-Taken (elite, Keep Causeway) reward
+- Offered: Absolve at Dawn, Blood for Blood, Open Vein (rare, Blood Price). Pick: nothing. Why: no Elementalist. Would again: yes for this persona.
+
+## Half-Taken fight
+- Word/Word+ (VULNERABLE) first each turn, Siphon for leech, Offer of Peace (mercy clock burst dropped foe 240->148). Finished with Blow. 8 rounds, health 167->160. Would again: yes.
