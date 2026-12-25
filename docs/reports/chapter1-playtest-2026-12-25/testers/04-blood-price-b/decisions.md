@@ -41,3 +41,5 @@
 - Blood for Blood: dragged with a die opens a -/+ X picker; raised to 12: killed from 42. Again: yes, this is the finisher.
 ## Reward: "Blood Price set, 2 of 5"
 - Options: Repaid in Kind, Draw In, Scar Tissue. Took Scar Tissue. Again: yes. First Blood Price set offer came only after the Ruby Signet (GUESS on the cause).
+## Pier End (treasure)
+- Card or goods. Goods taken by my tap error (greater healing potion, 8 shillings). Would take the card next time.
