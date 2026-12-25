@@ -85,7 +85,7 @@ dev tools are on, so the production tester APK has none to post.
 | Needs | Where it comes from |
 |---|---|
 | `EXPO_PUBLIC_PUZZLE_API_URL` | the Worker's origin, no path (a trailing slash is dropped) |
-| `EXPO_PUBLIC_PUZZLE_API_TOKEN` | the bearer token the build carries: the Worker's `PUZZLE_API_TOKEN` (the owner token, every route) until T's rotation, then its POST-only `PUZZLE_TESTER_TOKEN` (the one a published APK should hold) |
+| `EXPO_PUBLIC_PUZZLE_API_TOKEN` | the bearer token the build carries: the Worker's POST-only `PUZZLE_TESTER_TOKEN` since the rotation of 2026-12-25, never the owner's `PUZZLE_API_TOKEN`; an APK built before that posts nothing |
 
 A failed post (network, or any non-2xx) is dropped with one
 `[puzzleAttempts] attempt not posted` console warning: no retry, no queue,
@@ -110,7 +110,7 @@ puzzle times; rotating it means a new secret and a rebuild. Tests:
 Worker and sets its `PUZZLE_API_TOKEN` secret (and `PUZZLE_TESTER_TOKEN`, only when that repo secret exists) on every push to `main` touching
 `backend/**`, or from the Actions tab (`workflow_dispatch`). The repo secrets
 `EXPO_PUBLIC_PUZZLE_API_URL` and `EXPO_PUBLIC_PUZZLE_API_TOKEN` hold that URL
-and the same token. To read the stored attempts by hand:
+and the tester token. To read the stored attempts by hand:
 
 ```bash
 curl -H "Authorization: Bearer $PUZZLE_API_TOKEN"   "https://miserere-api.no-trbl-2-u.workers.dev/v1/puzzle-attempts?layout=<id>"
