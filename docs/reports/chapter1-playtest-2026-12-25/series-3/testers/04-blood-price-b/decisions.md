@@ -16,3 +16,4 @@
 14. **Elite reward.** Open Vein over Blood for Blood#2, Steady Pulse, or upgrading BfB+ again. TETHER turns sacrifices into damage.
 15. **Level 3.** Heart again.
 16. **Ruby Signet (quest).** Wear now vs satchel: wore it. Opens Blood Price rewards, +5 Heart.
+17. **Brine-Widow.** Word VULN then Blood for Blood X=15 (80 dmg); Owed in Blood before Open Vein. Would repeat. Level 4 Heart. Took Double-Edged.
