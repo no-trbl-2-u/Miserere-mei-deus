@@ -61,3 +61,6 @@
 
 ## Fight 12: Bridge Approach Bilge-Stalker (win, 4 rounds)
 - VULNERABLE 130 percent (two paid Words) then Offer of Peace and Weight of Grace+. Reward: nothing. Level 5: BODY.
+
+## Fight 13: Town Gate Brine-Widow (win, 4 rounds)
+- Held MERCY builders, played them free or paid, then Open Hand in the last turn of the clock. Again: yes.
