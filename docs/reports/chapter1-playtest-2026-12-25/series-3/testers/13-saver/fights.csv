@@ -1,2 +1,3 @@
 foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
 Quay-Crab (Gallows Crossroads),1,10,158,158,6,win,0,"attacks small; one danger move",hand
+Coralback (Field Road),1,10,158,158,6,win,0,"minor; VULNERABLE and WARD 15 DANGER, never below 152",hand

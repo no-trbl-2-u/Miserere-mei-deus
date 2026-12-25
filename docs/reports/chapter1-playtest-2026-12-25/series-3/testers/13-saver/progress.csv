@@ -1,2 +1,3 @@
 stop,level,health,money,deck,relics_and_gear
 after Gallows Crossroads,1,158/158,6,"Blow x?/Ward x?/Word x?/Siphon/Draw the Fever/Rose Wrap (10 cards, start deck)","Suppliant ring; grey weapon and armor (not checked)"
+after Field Road,1,158/158,12,"start deck, 10 cards","Suppliant ring; grey weapon and armor (not checked)"
