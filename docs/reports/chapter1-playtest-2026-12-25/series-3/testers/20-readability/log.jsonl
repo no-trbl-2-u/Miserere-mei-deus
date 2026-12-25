@@ -3143,3 +3143,4 @@
 {"t":"2026-12-25T18:19:19.901Z","screen":"/item-reward","action":"note","text":"Coat to satchel: deck rarely discards"}
 {"t":"2026-12-25T18:19:19.955Z","screen":"/item-reward","action":"tap","args":["195","563"]}
 {"t":"2026-12-25T18:19:25.785Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:19:28.453Z","screen":"/combat-encounter","action":"look","args":[]}
