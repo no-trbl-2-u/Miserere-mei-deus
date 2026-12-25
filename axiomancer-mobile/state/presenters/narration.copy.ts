@@ -36,4 +36,4 @@ export const STORY_ROW_EMPTY_LINE = 'Nothing told yet.';
 export const STORY_PAGE_EMPTY_LINE = 'Nothing is told yet. The telling starts at the sea, and it keeps the count of every step you take from there.';
 
 /** The tip a tap on a sealed map node shows. */
-export const SEALED_NODE_TIP = 'This path is sealed. I will not say for how long.';
+export const SEALED_NODE_TIP = 'No road reaches this from where you stand. Walk nearer, a road at a time.';

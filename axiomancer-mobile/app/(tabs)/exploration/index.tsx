@@ -190,7 +190,7 @@ export default function ExplorationScreen() {
                 actions.moveTo(node.id);
                 return;
             }
-            setNodeTip('walked already');
+            setNodeTip('Walked already. Not next to you: walk back a road at a time.');
             return;
         }
         if (node.kind === 'current') {
