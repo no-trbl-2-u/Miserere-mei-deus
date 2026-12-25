@@ -21,3 +21,6 @@
 - Stack LEECH (Siphon, Open Vein, Fever), Crack Vuln before Blows. LEECH potency reached 14: it did most of the kill. Again: yes.
 - Reward: Steady Pulse (heal global). Level 3: BODY again.
 - F8: Finished (not Spare) for the 5 XP that gave level 4. Level point BODY.
+## Harbour Town (village): 131 -> 4 shillings
+- Bought Mending Vestments 40, Wreck-Salvor's Harness 40 (worn: hand 6). Removed a Word (5). Smith: upgrade Blow (5), 9 HONE (miss->mana), 2 TEMPER (mana->boon).
+- Rest skipped (VITAE full). Again: yes to dice honing; Vestments was a wasted 40 (only one armour slot).
