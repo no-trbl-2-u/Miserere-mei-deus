@@ -7,3 +7,4 @@
 - Momentum: grey Blow/Ward/Word move the chain by card, not die colour; all-miss turns are common with 4 dice (2 in a row in fight 3).
 - Fight 4 reward: Offer of Peace / Don the Brambles / Returned Twofold. Took none: none fits LEECH+DEAL plan. Would do again: yes.
 - Level 2: BODY +1 (Blow/Double-Edged scale with body; +12 VITAE). Would do again: yes. Double-tap COMMIT spent the point once.
+- Elite item: Flame Guard kept in satchel; Bracing Coat stays (no INFERNO cards). Would do again: yes.

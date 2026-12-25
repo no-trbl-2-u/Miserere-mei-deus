@@ -32,3 +32,9 @@
 - Steps: arrive at a rest node (The Moored Ship), on REST / UPGRADE A CARD reload.
 - Actual: "No fire here. The night moved on." with no controls. Back goes to the map; no heal, no upgrade, node spent.
 - How often: 1 of 1. Shots 080-082. Same family as B1 and B4: a reload on an event route drops the event's state.
+
+## B6. Reload on the elite item screen loses the elite's card reward (severity 4) SEEN
+- Steps: beat the Tithe-Collector, on "TAKEN FROM..." (Flame Guard) reload.
+- Actual: "Nothing is waiting to change hands.", no controls; Back goes to the map. Flame Guard is in the satchel (as the screen promised). No card or upgrade offer ever appears; deck stays 11.
+- Expected: the elite card reward (best 3 cards or an upgrade) follows. GUESS that it would have followed: game model says an elite pays both.
+- How often: 1 of 1. Shots 091-094.
