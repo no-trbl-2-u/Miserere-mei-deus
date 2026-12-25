@@ -9,3 +9,4 @@ stop,level,health,money,deck,relics_and_gear
 "after Harbour Light Pier",2,151/164,51,14,"same"
 "after Wreck hazard (fell short, 85%)",2,154/164,51,14,"same + Minor Potion"
 "after Moored Ship rest (upgrade)",2,154/164,51,14,"Rose Wrap upgraded"
+"after Sea Cave elite",2,147/169,66,14,"+ Bleeding Signet (worn); Rose Wrap+"

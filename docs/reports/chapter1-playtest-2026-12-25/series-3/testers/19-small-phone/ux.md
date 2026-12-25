@@ -25,3 +25,4 @@
 18. Free-play drags sometimes fire and sometimes stage (two "APPLY - FREE" cards at once); overlapped cards make it unclear which was grabbed. Sev 2.
 19. Level-up screen: MIND row clipped behind the COMMIT bar; no text says what a stat scales. Sev 2. shot 112.
 20. Upgrade picker: cards are an icon carousel with no names on the icons; finding a card took ~12 drags/taps; "NOT THIS ONE" sits on the screen edge. Sev 2. shot 126.
+21. Relic screen: title "Bleeding Signet" runs into the frame at 360 wide ("Signec"). Sev 1. shot 132.

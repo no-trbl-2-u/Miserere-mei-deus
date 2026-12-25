@@ -32,3 +32,6 @@ Unbroken Oath + gold die, Iron Grip + red die, Headlong Dive free; stopped at 23
 
 ## 11. Rest at the Moored Ship: sleep (+10 VITAE) / upgrade a card
 Upgraded Rose Wrap (THORNS 3→4): VITAE 154/164, rest worth little. Would repeat.
+
+## 12. Sea Cave elite, relic Bleeding Signet
+Fought at 154/169. Rose Wrap+ THORNS with Crack/Word VULNERABLE (up to 200%) won it in ~7 turns. Wore the Signet (empty slot, +5 Mind). Would repeat.
