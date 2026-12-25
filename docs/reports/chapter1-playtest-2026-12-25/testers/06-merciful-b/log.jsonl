@@ -3622,3 +3622,8 @@
 {"t":"2026-12-25T10:42:37.960Z","screen":"/character","action":"hold","args":["120","499","2500"]}
 {"t":"2026-12-25T10:42:41.891Z","screen":"/character","action":"wait","args":["3000"]}
 {"t":"2026-12-25T10:42:42.231Z","screen":"/character","action":"shot","args":["character","lvl6_committed"],"file":"shots/283-character-lvl6-committed.webp"}
+{"t":"2026-12-25T10:43:03.457Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T10:43:06.946Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:43:07.552Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:43:11.097Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:43:11.599Z","screen":"/exploration","action":"shot","args":["map","lvl6"],"file":"shots/284-map-lvl6.webp"}
