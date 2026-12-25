@@ -17,3 +17,5 @@
 - Fight: the signature button has no confirm and no label of its effect; tapping it healed the foe (MERCY 13). Severity 3. SEEN shots/114. Fix: tooltip before spending.
 - Rest screen offers REST at full VITAE with no warning, though it restores nothing. SEEN log ~18:0x. Severity 2. Fix: grey out REST or say "restores 0".
 - Delight: relic reward card shows "Lane: Defender (while worn)" and what the slot gives up. Clear.
+- Return trip after the boss: about 12 single-node taps back to the River Bridge with nothing on the way. SEEN shots/137-140. Severity 2. Fix: auto-walk or fast travel on cleared road.
+- Delight: the far-bank closing text and the "Move to The Charcoal Wood?" prompt make a clear chapter end. SEEN shots/144-145.
