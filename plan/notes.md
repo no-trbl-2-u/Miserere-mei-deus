@@ -152,3 +152,14 @@ Defaults taken: the HazardCard `GOTHIC_CAP_EM` constant is kept (measured, not f
 - The old token gets 401 on the four GETs and five POSTs probed; the tester token gets 401 on the GETs and the ballot POST, and passes auth on the five app POSTs. The feedback and run-end POSTs were not probed live (`backend/test/tester-token.test.ts` covers them).
 
 Defaults taken: the guard step sits right after Checkout (it needs the script), before the verify gate and the build; the build's commit is matched on EAS's `gitCommitHash`, full hash only. `release:apk` was not run on v0.7.0: no EAS credentials in the cloud tick.
+
+- On a shared home colour, a set's place is its leftmost worn relic.
+- `wornSets`, `ownedSets` and `pieceSet` take optional registry arguments so tests can pass invented sets.
+
+- The sign table moved here from 336.3 (T, 2026-12-25): `components/icons/set-signs.ts`, `setSign(laneId)`; 336.3 reuses it.
+- The window's data is `selectSatchelWindow(player, previewRow)`; 336.5 previews by passing a copied player and the row to outline.
+- `no-inline-svg.IT2b` exempts `SatchelWindow.tsx`: its glass, arches and lead lines are a surface drawn in code, not an icon.
+- Pane names use the card-name face, stepping from 12 down to a floor of 8 on up to three lines.
+- The slot rows' "grants" and effect lines left the screen; a long press shows them.
+- The draft words ship (Satchel, Empty), and the header's eyebrow and PURSE label are gone.
+- The old dock, its slots and the slot banner are unmounted and stay until 336.6, which also edits `scripts/experience-kit.test.mjs`.
