@@ -22,3 +22,6 @@
 
 ## End
 - 2026-12-25 14:27 UTC, about 3 h of play. Chapter complete (shots/146). Level 16, VITAE 233/266, 20 fights won, 1 defeat (Saint Beneath), 4/4 quest steps, 12 cards, 3 relics.
+
+## Late guide updates
+- The lead sent HOWTOPLAY.md corrections (Barnacle rule, map walking rules) at 11:26, 12:59 and 13:01 UTC. I read those messages only after finishing. My map findings were made without the two map rules sent mid-run.
