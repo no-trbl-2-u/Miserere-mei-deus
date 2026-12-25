@@ -59,3 +59,7 @@
 
 ## Rest: West Cliff Road
 - Options: sleep (1 VITAE, health nearly full) / upgrade a card free. Pick: upgrade, Steady Pulse (heal 2 to 4). Why: heals every turn. Would repeat: yes.
+
+## Fight: The Half-Taken (elite, Keep Causeway), win in 8 rounds, no potion
+- Plan: stack LEECH (Siphon, Draw the Fever), Steady Pulse+ and Rose Wrap early, guard on warning turns. LEECH reached 21 a turn and finished it.
+- Armor reward Bloodward Mail: wear / satchel. Pick: satchel (needs SACRIFICE cards). Card reward: second Steady Pulse (heal stacks). Would repeat: yes.
