@@ -3441,3 +3441,20 @@
 {"t":"2026-12-25T13:10:11.707Z","screen":"/rest","action":"note","text":"Uneven Trade+ to ++: DEAL 24 to 34, biggest hit gets bigger"}
 {"t":"2026-12-25T13:10:13.270Z","screen":"/rest","action":"hold","args":["195","666","1500"]}
 {"t":"2026-12-25T13:10:15.797Z","screen":"/rest","action":"wait","args":["1800"]}
+{"t":"2026-12-25T13:10:24.096Z","screen":"/rest","action":"tap","args":["195","305"]}
+{"t":"2026-12-25T13:10:27.466Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:10:27.741Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:10:29.799Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:10:30.042Z","screen":"/exploration","action":"shot","args":["map","at-ship"],"file":"shots/121-map-at-ship.webp"}
+{"t":"2026-12-25T13:10:33.583Z","screen":"/exploration","action":"tap","args":["250","320"]}
+{"t":"2026-12-25T13:10:35.337Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:10:37.641Z","screen":"/exploration","action":"note","text":"Sea Cave Mouth found, adjacent to Moored Ship"}
+{"t":"2026-12-25T13:10:37.731Z","screen":"/travel","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T13:10:40.957Z","screen":"/travel","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:10:41.083Z","screen":"/travel","action":"shot","args":["cave","mouth"],"file":"shots/122-cave-mouth.webp"}
+{"t":"2026-12-25T13:10:42.545Z","screen":"/travel","action":"tap","args":["195","522"]}
+{"t":"2026-12-25T13:10:46.388Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:10:46.663Z","screen":"/exploration","action":"shot","args":["cave","face"],"file":"shots/123-cave-face.webp"}
+{"t":"2026-12-25T13:10:48.387Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:10:50.440Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:10:50.714Z","screen":"/exploration","action":"shot","args":["map","cave-face"],"file":"shots/124-map-cave-face.webp"}
