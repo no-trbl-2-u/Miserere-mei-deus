@@ -1,16 +1,18 @@
 /**
- * The lane sets on screen: the item detail's set lines, the dock's leading set
+ * The lane sets on screen: the item detail's set lines, each set the dock names
  * and the draft's lane line, each string pinned.
  */
 
 import React from 'react';
 import { render, screen } from '@testing-library/react-native';
 import {
+    GREY_LANE,
     GREY_WEAPON_ID,
     createCharacter,
     getEquipmentPieceById,
     getRelicById,
     laneRewardPool,
+    type CardLane,
     type Character,
     type Equipment,
 } from '@mechanics';
@@ -21,9 +23,16 @@ import { EquipmentDock } from '@/components/inventory/EquipmentDock';
 import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
 import { selectEquipmentDetailViewModel } from '@/state/presenters/equipment-detail.engine';
 import { selectInventoryViewModel } from '@/state/presenters/inventory.engine';
-import { dockSet, itemSetLines, rewardLaneLine } from '@/state/presenters/lane-set.engine';
+import {
+    itemSetLines,
+    ownedSets,
+    pieceSet,
+    rewardLaneLine,
+    wornSets,
+} from '@/state/presenters/lane-set.engine';
 import { rollCombatRewardAction } from '@/state/combat/store-actions';
 import { createAppStore } from '@/state/store';
+import { HUE } from '@/theme/axm';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 
 jest.mock('@/components/art/PlayerPortraitImage', () => ({ PlayerPortraitImage: () => null }));
@@ -88,31 +97,126 @@ describe('item detail set lines', () => {
     });
 });
 
-describe('the dock set', () => {
-    it('nothing counts without a relic of the lane', () => {
-        expect(dockSet(playerWith([BLADE, MAIL]))).toBeNull();
+describe('every worn set', () => {
+    it('lists each counted set, most pieces first, with its count and glass', () => {
+        expect(wornSets(playerWith([RING, CIRCLET, BLADE, MAIL]))).toEqual([
+            { laneId: 'blood-price', name: 'Blood Price', worn: 3, total: 5, glass: HUE.glassRed },
+            { laneId: 'merciful', name: 'Merciful', worn: 1, total: 5, glass: HUE.glassUltramarine },
+        ]);
     });
 
-    it('the lane with the most pieces leads', () => {
-        expect(dockSet(playerWith([RING, CIRCLET, BLADE, MAIL]))).toEqual({
-            laneName: 'Blood Price',
-            filled: 3,
-            total: 5,
-            a11yLabel: 'Set: Blood Price, 3 of 5 worn',
-        });
+    it('a tie goes in registry order, not the order worn', () => {
+        expect(wornSets(playerWith([RING, CIRCLET])).map(set => set.laneId)).toEqual(['blood-price', 'merciful']);
     });
 
-    it('the dock draws the name and five pips', () => {
-        const vm = selectInventoryViewModel(storeWith([CIRCLET, BLADE, MAIL]).getState()).equipmentDock;
+    it('a set with no relic worn is not named', () => {
+        expect(wornSets(playerWith([RING, BLADE, MAIL])).map(set => set.laneId)).toEqual(['merciful']);
+        expect(wornSets(playerWith([BLADE, MAIL]))).toEqual([]);
+    });
+});
+
+/** Twelve invented sets of three relics, one weapon and one armor, after the grey office. */
+const INVENTED: CardLane[] = Array.from({ length: 12 }, (_, i) => ({
+    id: `set-${i}`, name: `Set ${i}`, cardIds: [], testDeck: [],
+}));
+const INVENTED_LANES: CardLane[] = [GREY_LANE, ...INVENTED];
+const INVENTED_RELICS: Equipment[] = INVENTED.flatMap(lane =>
+    [0, 1, 2].map(n => ({ ...CIRCLET, id: `${lane.id}-relic-${n}`, laneId: lane.id })));
+
+function wearing(relicIds: readonly (string | null)[]): Character {
+    const base = playerWith([]);
+    const relics = relicIds.map(id => INVENTED_RELICS.find(relic => relic.id === id) ?? null);
+    return { ...base, inventory: [], equipment: { ...base.equipment, relics } };
+}
+
+const invented = (relicIds: readonly (string | null)[]) =>
+    wornSets(wearing(relicIds), INVENTED_LANES, INVENTED_RELICS, {});
+
+describe('glass colours', () => {
+    it('no two counted sets share a colour, however three relics are worn from twelve sets', () => {
+        const shared: string[] = [];
+        for (let a = 0; a < 12; a++) {
+            for (let b = 0; b < 12; b++) {
+                for (let c = 0; c < 12; c++) {
+                    const sets = invented([`set-${a}-relic-0`, `set-${b}-relic-1`, `set-${c}-relic-2`]);
+                    const colours = new Set(sets.map(set => set.glass));
+                    if (colours.size !== sets.length || sets.length !== new Set([a, b, c]).size) {
+                        shared.push(`${a},${b},${c}`);
+                    }
+                }
+            }
+        }
+        expect(shared).toEqual([]);
+    });
+
+    it('home colours go by place in the registry, then round again', () => {
+        const homes = INVENTED.map(lane => invented([`${lane.id}-relic-0`])[0].glass);
+        const six = [HUE.glassRed, HUE.glassOchre, HUE.glassJade, HUE.glassUltramarine, HUE.glassViolet, HUE.glassRose];
+        expect(homes).toEqual([...six, ...six]);
+    });
+
+    it.each([
+        ['set-0 left of set-6', ['set-0-relic-0', 'set-6-relic-0'], HUE.glassRed, HUE.glassOchre],
+        ['set-6 left of set-0', ['set-6-relic-0', 'set-0-relic-0'], HUE.glassOchre, HUE.glassRed],
+    ])('on a shared home, the relic further right moves on: %s', (_name, ids, zero, six) => {
+        const glass = new Map(invented(ids).map(set => [set.laneId, set.glass]));
+        expect(glass.get('set-0')).toBe(zero);
+        expect(glass.get('set-6')).toBe(six);
+    });
+
+    it('a set that moves on steps over a colour another set holds at home', () => {
+        const glass = new Map(invented(['set-1-relic-0', 'set-0-relic-0', 'set-6-relic-0']).map(set => [set.laneId, set.glass]));
+        expect([...glass.entries()].sort()).toEqual([
+            ['set-0', HUE.glassRed], ['set-1', HUE.glassOchre], ['set-6', HUE.glassJade],
+        ]);
+    });
+
+    it('ivory text reads at 5.8:1 or better on all nine', () => {
+        const luminance = (hex: string) => [1, 3, 5]
+            .map(at => parseInt(hex.slice(at, at + 2), 16) / 255)
+            .map(c => (c <= 0.04045 ? c / 12.92 : ((c + 0.055) / 1.055) ** 2.4))
+            .reduce((sum, c, i) => sum + c * [0.2126, 0.7152, 0.0722][i], 0);
+        const glasses = Object.entries(HUE).filter(([key]) => key.startsWith('glass'));
+        expect(glasses).toHaveLength(9);
+        for (const [, hex] of glasses) {
+            expect((luminance(HUE.markIvory) + 0.05) / (luminance(hex) + 0.05)).toBeGreaterThanOrEqual(5.8);
+        }
+    });
+});
+
+describe('the set a piece is in', () => {
+    it('names a relic, weapon or armor by its set and the rest by null', () => {
+        expect([CIRCLET, BLADE, MAIL, GREY_BLADE].map(piece => pieceSet(piece)))
+            .toEqual(['blood-price', 'blood-price', 'blood-price', null]);
+    });
+
+    it('owned sets cover worn and carried pieces, in registry order', () => {
+        expect(ownedSets(playerWith([RING], [BLADE, GREY_BLADE]))).toEqual([
+            { laneId: 'blood-price', name: 'Blood Price' },
+            { laneId: 'merciful', name: 'Merciful' },
+        ]);
+        expect(ownedSets(playerWith([GREY_BLADE]))).toEqual([]);
+    });
+});
+
+describe('the dock set lines', () => {
+    const draw = (worn: readonly Equipment[]) => {
+        const vm = selectInventoryViewModel(storeWith(worn).getState()).equipmentDock;
         render(<EquipmentDock vm={vm} selectedRow={null} onSelectRow={() => {}} />);
-        expect(screen.getByTestId('equipment-dock-set-name')).toHaveTextContent('Blood Price');
+    };
+
+    it('names each counted set with five pips', () => {
+        draw([CIRCLET, RING, BLADE]);
+        expect(screen.getAllByTestId('equipment-dock-set-name').map(node => node.props.children))
+            .toEqual(['Blood Price', 'Merciful']);
+        expect(screen.getByLabelText('Set: Blood Price, 2 of 5 worn')).toBeTruthy();
+        expect(screen.getByLabelText('Set: Merciful, 1 of 5 worn')).toBeTruthy();
         expect(screen.getAllByTestId('equipment-dock-pip-filled')).toHaveLength(3);
-        expect(screen.getAllByTestId('equipment-dock-pip-empty')).toHaveLength(2);
+        expect(screen.getAllByTestId('equipment-dock-pip-empty')).toHaveLength(7);
     });
 
-    it('the dock draws no set line when nothing counts', () => {
-        const vm = selectInventoryViewModel(storeWith([BLADE]).getState()).equipmentDock;
-        render(<EquipmentDock vm={vm} selectedRow={null} onSelectRow={() => {}} />);
+    it('draws no set line when nothing counts', () => {
+        draw([BLADE]);
         expect(screen.queryByTestId('equipment-dock-set')).toBeNull();
     });
 });

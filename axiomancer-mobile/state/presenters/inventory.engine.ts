@@ -21,7 +21,7 @@ import {
     type GameStore,
     type Item,
 } from '@mechanics';
-import { dockSet, type DockSet } from './lane-set.engine';
+import { wornSets, type WornSet } from './lane-set.engine';
 
 import { freezeViewModel } from './freeze';
 import { computeEquipDelta, type EquipDelta } from '@mechanics';
@@ -192,7 +192,7 @@ export interface EquipmentDockViewModel {
     /** All 5 worn positions in display order: weapon, armor, relic ×3. */
     slots: readonly EquipmentDockSlot[];
     /** The set with the most pieces worn; absent or null when none counts. */
-    set?: DockSet | null;
+    sets?: readonly WornSet[];
     /** Section eyebrow on the dock outer panel (ritual lowercase chrome). */
     headerLabel: string;
     /** One-line hint under the eyebrow ("TAP A SLOT TO SEE WHAT ELSE FITS"). */
@@ -588,7 +588,7 @@ function buildEquipmentDock(
     }));
     return {
         slots,
-        set: dockSet(player),
+        sets: wornSets(player),
         headerLabel: DOCK_HEADER_LABEL,
         hintLabel: DOCK_HINT_LABEL,
         bareLabel: DOCK_BARE_LABEL,
