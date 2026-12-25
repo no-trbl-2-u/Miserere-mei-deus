@@ -16,3 +16,4 @@
 | 2 | map | hold a node shows its type (good) | only found by accident; nothing says it | - | show icons/labels on unvisited nodes |
 | 3 | hazard (River meadow) | a die on a matching card applies | four drag/tap attempts left READY 2 unchanged; APPLY under a card stayed pressed-looking with no effect (web driver drag; may differ on touch, GUESS) | shots/110 | clear feedback when a die is refused |
 | 3 | hazard | score reflects cards played | Manor Road ended "0% of the goal" with four cards locked in; penalty faces cancel; no way to see which staged card subtracts, locked cards cannot be removed | shots/112 | show per-card signed contribution, allow unlock |
+| 2 | treasure cache "Take a card" | see the card, then accept or leave | card is granted on tap, one fixed Merciful card, no skip | shots/138 | offer Take / Leave |

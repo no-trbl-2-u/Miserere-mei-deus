@@ -3281,3 +3281,32 @@
 {"t":"2026-12-25T10:34:23.775Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:34:26.592Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T10:34:26.884Z","screen":"/exploration","action":"shot","args":["map","after-foothills"],"file":"shots/135-map-after-foothills.webp"}
+{"t":"2026-12-25T10:34:30.500Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:34:32.481Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:34:34.312Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:34:35.554Z","screen":"/exploration","action":"drag","args":["80","380","300","380","500"]}
+{"t":"2026-12-25T10:34:37.350Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:34:37.503Z","screen":"/exploration","action":"shot","args":["map","sw"],"file":"shots/136-map-sw.webp"}
+{"t":"2026-12-25T10:34:40.437Z","screen":"/exploration","action":"tap","args":["283","425"]}
+{"t":"2026-12-25T10:34:42.743Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:34:42.976Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:34:44.983Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:34:48.197Z","screen":"/cutscene","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:34:48.282Z","screen":"/cutscene","action":"shot","args":["treasure","high-pass"],"file":"shots/137-treasure-high-pass.webp"}
+{"t":"2026-12-25T10:34:48.356Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T10:34:50.976Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:34:52.497Z","screen":"/cutscene","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:34:52.543Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:34:54.059Z","screen":"/cache","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:34:54.107Z","screen":"/cache","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:34:55.831Z","screen":"/cache","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:34:57.969Z","screen":"/cache","action":"note","text":"cache: take card, hunting Elementalist"}
+{"t":"2026-12-25T10:34:57.997Z","screen":"/cache","action":"tap","args":["376","440"]}
+{"t":"2026-12-25T10:35:01.222Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:35:01.294Z","screen":"/cache","action":"shot","args":["treasure","card-offer"],"file":"shots/138-treasure-card-offer.webp"}
+{"t":"2026-12-25T10:35:01.329Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:35:03.439Z","screen":"/cache","action":"tap","args":["130","440"]}
+{"t":"2026-12-25T10:35:05.354Z","screen":"/cache","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:35:09.497Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:35:12.827Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:35:12.992Z","screen":"/exploration","action":"shot","args":["map","after-cache"],"file":"shots/139-map-after-cache.webp"}

@@ -33,3 +33,6 @@
 
 ## Foothills hazard
 - Stage Iron Grip (die), 2x Breakneck Haul, Sure Footing. 18/19. Nothing lost, +13 XP, 2 potions. Would again: yes; put dice on biggest printed die line first.
+
+## High Pass (treasure)
+- Card or goods. Picked card (hoping Elementalist). Got Offer of Peace (Merciful), added with no accept/skip. Would again: no, goods.
