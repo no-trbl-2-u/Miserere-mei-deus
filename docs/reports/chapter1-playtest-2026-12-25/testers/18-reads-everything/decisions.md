@@ -23,3 +23,12 @@ Tangle blocks the next free play: free-play Barnacle first to absorb it. Ward wi
 
 ## Card reward 3
 Options: Deep Well, Nothing Wasted, Bloodletting (all spend own VITAE or max). Picked nothing: no fit with a guard-and-drain plan. Again: yes.
+
+## Fight 4, Coralback level 4
+Word first for vulnerable, leech from Siphon, Ward on skull turn, Rose Wrap early. Barnacles clogged the last hand; leech finished it. 6 turns. Again: yes.
+
+## Card reward 4
+Salve (heal 5, draw 2), Blood for Blood (sacrifice), Studded Guard (guard 10, thorns 3). Picked Studded Guard.
+
+## Level 2
++1 BODY (+12 max VITAE). No text explains stats. Picked the lowest. Would reconsider with information.
