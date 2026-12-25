@@ -1225,3 +1225,14 @@
 {"t":"2026-12-25T17:16:20.260Z","screen":"/rest","action":"tap","args":["HOLD"]}
 {"t":"2026-12-25T17:16:24.985Z","screen":"/rest","action":"wait","args":["4000"]}
 {"t":"2026-12-25T17:16:25.062Z","screen":"/rest","action":"shot","args":["map","after-rest"],"file":"shots/112-map-after-rest.webp"}
+{"t":"2026-12-25T17:16:30.403Z","screen":"/rest","action":"tap","args":["HOLD"]}
+{"t":"2026-12-25T17:16:36.129Z","screen":"/rest","action":"wait","args":["5000"]}
+{"t":"2026-12-25T17:16:36.228Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:16:38.116Z","screen":"/rest","action":"note","text":"HOLD button needs a long press, tap did nothing"}
+{"t":"2026-12-25T17:16:38.158Z","screen":"/rest","action":"shot","args":["upgrade","hold-needed"],"file":"shots/113-upgrade-hold-needed.webp"}
+{"t":"2026-12-25T17:16:40.189Z","screen":"/rest","action":"hold","args":["195","666","2000"]}
+{"t":"2026-12-25T17:16:43.908Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:16:46.330Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:16:50.594Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:16:50.757Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:16:52.517Z","screen":"/exploration","action":"wait","args":["1000"]}

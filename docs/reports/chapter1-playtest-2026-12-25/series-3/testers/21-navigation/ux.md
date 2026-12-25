@@ -17,3 +17,4 @@
 15. Delight: the hazard total updates live toward the goal; exact 27 possible. SEEN shots/101.
 16. Delight: quest landmarks (wreck, moored ship) are real nodes on the map; the lighthouse is visible as art. SEEN shots/107-110.
 17. Sev 2. Map: no legend for node ring colours/icons (gold, green, blue, skull, sword). A rest node shows a green icon only until tapped, and only adjacent nodes can be tapped. SEEN shots/107.
+18. Sev 2. Rest upgrade: the HOLD button does nothing on tap; needs a long press (name hints only). SEEN shots/113.
