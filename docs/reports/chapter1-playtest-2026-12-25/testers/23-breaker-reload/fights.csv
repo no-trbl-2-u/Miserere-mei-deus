@@ -2,3 +2,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 Quay-Crab (South Fork),1,10,158,158,7,win,"2 (voluntary reload restarts)",low,hand
 Quay-Crab (Gallows),1,11,158,139,8,win,0,low,hand
 Coralback (Field Road),1,11,139,131,7,win,"3 (reload restarts)",low,hand
+Net-Mender (Quay End),1,12,131,129,7,win,"1 (voluntary Back)",low,hand

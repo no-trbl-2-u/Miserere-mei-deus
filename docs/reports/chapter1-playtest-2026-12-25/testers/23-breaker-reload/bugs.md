@@ -59,3 +59,7 @@ B4 addendum (Coralback): reload right after END restarted the fight with a DIFFE
 
 ## B11. Back during a fight leaves the fight to the map, no confirm (severity 3). SEEN
 - Net-Mender: ENTER COMBAT, press Back: map, standing on the node (shot 106). Forward returns to ENTER COMBAT with a full-health foe (107). Same family as B2 and B4: a free exit/retry at any moment.
+
+## B12. Close and reopen on the victory screen rolls the whole win back (severity 4). SEEN
+- Net-Mender won (XP +22, shillings +9 shown, shot 109). Close browser, reopen, Continue: ENTER COMBAT again, foe at 81. Sheet: XP 46/70, 19 shillings, 131 VITAE, as before the fight (shots 111 to 113). 1/1.
+- Differs from B5: a page reload there kept XP and money and lost only the card. Nothing was doubled.
