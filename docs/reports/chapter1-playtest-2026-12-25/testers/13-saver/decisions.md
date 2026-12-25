@@ -11,3 +11,6 @@
 - Options: Foothills (hazard, toll pass) / back to Field Road. Picked back: a saver avoids tolls. Again: yes.
 ## Fight 3: Coralback (69)
 - Stacked LEECH with wild dice, ignored its guard, warded when attacked. Win at full VITAE, 8 rounds. Took no card.
+## Fight 4: Net-Mender (81)
+- Vulnerable + blows, leech restarted by Siphon with wild die; held Conviction 10 and did not use the signature (it heals the foe). Win.
+- Reward: Open the Wound / Briar Surge / Loose the Barbs / nothing. Nothing.
