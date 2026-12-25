@@ -29,3 +29,5 @@
 27. Harbour Steps (Coralback): Callus free, Owed in Blood (signet), Open Vein, Siphon, Steady Pulse: LEECH 26. Best turn of the run.
 28. Reward: Cornered / Collect the Debt / Offer of Peace. Skipped to keep the deck lean.
 29. Route north: Bridge Approach (Bilge-Stalker). Took Open the Wound (SACRIFICE 4, DRAW 3) for Callus.
+30. Town Gate (Brine-Widow): Callus + Owed in Blood + Open the Wound + Open Vein; LEECH 19 finished it. Would repeat.
+31. Reward: Grim Resolve / Crimson Pact / Steady Pulse: none (deck at 17). Level 5: +1 Heart.
