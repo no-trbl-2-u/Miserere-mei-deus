@@ -45,3 +45,5 @@ Delights: cutscene narration is large, high-contrast on parchment (shots/008-010
 - 2 | Quest offer at River Bridge shows "+20 XP  Scavenger's Coat" with no label. I read it as received; Satchel GEAR 3 has no such coat, so it seems to be the promised reward (GUESS). Screen /quest, log 18:00Z. Fix: label "REWARD ON COMPLETION".
 - 3 | Back Lanes hazard: die-only lines ("◆ CONVERT 1 ✕→◆", "◆ DRAW 1") print at about 7 px on 70x112 staged cards; a dropped die changes no number until APPLY, under a 60 s timer. I ended at FORCE 12/18. SEEN log 18:10Z. My input lag (driver) also cost time, so difficulty for a finger is not judged. Fix: larger staged cards; live preview of the die bonus.
 - delight | Failed hazard still pays (+8 XP, 2 Greater Healing Potions, -4 VITAE) and says "66% of the goal". SEEN /hazard result.
+- 3 | Die colors do not say their type: red die = BODY, blue = MIND, purple = HEART. I learned it only from the "APPLY · X DIE" button. No legend on the combat screen. SEEN log 18:00-18:20Z. Fix: print the stat letter or icon large on each die.
+- delight | Rejected second die says "Blow+ already holds a die — tap it to unstage first". Clear.
