@@ -1219,3 +1219,12 @@
 {"t":"2026-12-25T09:29:11.947Z","screen":"/character","action":"wait","args":["3000"]}
 {"t":"2026-12-25T09:29:12.058Z","screen":"/character","action":"shot","args":["char","level3"],"file":"shots/106-char-level3.webp"}
 {"t":"2026-12-25T09:29:12.098Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T09:29:18.095Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T09:29:20.848Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:29:20.937Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:29:23.174Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:29:23.896Z","screen":"/exploration","action":"pinch","args":["195","400","0.5"]}
+{"t":"2026-12-25T09:29:25.841Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:29:25.986Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:29:28.280Z","screen":"/exploration","action":"tap","args":["144","372"]}
+{"t":"2026-12-25T09:29:30.530Z","screen":"/exploration","action":"wait","args":["1500"]}
