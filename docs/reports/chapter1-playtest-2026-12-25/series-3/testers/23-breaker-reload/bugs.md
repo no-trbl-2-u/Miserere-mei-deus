@@ -51,3 +51,10 @@
 
 ## Pattern (B1, B4, B5, B6, B7, B8)
 Any event route (/cutscene, /hazard, /rest, /item-reward, /quest, /cache) reloaded shows an empty-state line with no button; the event's state is not saved. Fix: persist the pending event like the encounter prelude does (it survives reload), or give every empty state a RETURN TO MAP button that re-queues the event.
+
+## B9. Reload inside the village blacksmith: dead screens and a crash banner (sev 3)
+- Steps: Harbour Town > blacksmith > hone dice > reload.
+- Expected: smith or village reopens.
+- Actual: /blacksmith shows "The forge is cold. Nothing keeps you here." plus banner "previous session crashed: unhandled-rejection, The play() request was interrupted by a call to pause()". Second reload: /village shows "No settlement here. Only the road." No button on either. Browser Back returns to the map (SEEN).
+- Frequency: 1 of 1. Shots 124-127.
+- Note: the crash banner is player-facing text and a COPY log for an audio autoplay rejection.

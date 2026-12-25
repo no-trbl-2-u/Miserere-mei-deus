@@ -11,3 +11,6 @@
 - Quest 1 turn-in: double-tap TURN IN paid once. Ruby Signet auto-worn (Owed in Blood).
 - Fight (Brine-Widow) reward: Purifying Light / Forfeit Strike / Rose Wrap. Forfeit Strike: burst damage; LEECH heals SACRIFICE. Would do again: yes.
 - Bilge-Stalker reward: Offer of Peace / Reclaim / Spite Growth. Reclaim: damage + heal, no drawback. Would do again: yes.
+
+## Harbour Town (village)
+- Options: rest, shop (buy/remove), smith (hone 3, temper 5, upgrade 5). Picked: rest; buy Blood for Blood 6; remove one Ward 5; upgrade Forfeit Strike 5; hone HEART/BODY/MIND/WILD misses 3 each. Why: cheap permanent dice gains. Result: HEART 1 BOON 4 MANA 1 MISS. Again: yes, hone first.

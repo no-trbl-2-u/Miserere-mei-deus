@@ -8,3 +8,4 @@
 - [3] Mid-fight close or reload restarts the fight at full pre-fight VITAE with the same dice (shot 063). No penalty: a bad turn can be replayed with other choices until it goes well. Fix: resume the saved turn, or count the restart.
 - Delight: closing the app mid-travel and pressing CONTINUE restored the arrival scene and the fight (shots 058-060).
 - [3] Combat: releasing a card sometimes plays its FREE line at once instead of staging it (seen with Siphon, Draw the Fever, Rose Wrap, Word), even with a matching die on the table. No undo. Overlapping fanned cards make it easy to grab the wrong one. Fix: always stage on release.
+- [2] Village: "previous session crashed" banner with a raw audio error (play() interrupted by pause()) after a reload. Expected: silent. Shot 124/125. Fix: swallow play() rejections.
