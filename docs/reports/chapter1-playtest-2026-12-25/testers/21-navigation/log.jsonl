@@ -2537,3 +2537,39 @@
 {"t":"2026-12-25T10:04:54.445Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:04:57.197Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T10:04:58.082Z","screen":"/exploration","action":"shot","args":["map","back-at-meadow"],"file":"shots/238-map-back-at-meadow.webp"}
+{"t":"2026-12-25T10:05:04.473Z","screen":"/exploration","action":"tap","args":["123","310"]}
+{"t":"2026-12-25T10:05:07.157Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:05:07.752Z","screen":"/exploration","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T10:05:08.251Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T10:05:08.252Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T10:05:13.489Z","screen":"/hazard","action":"wait","args":["5000"]}
+{"t":"2026-12-25T10:05:15.442Z","screen":"/hazard","action":"tap","args":["195","604"]}
+{"t":"2026-12-25T10:05:18.176Z","screen":"/hazard","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:05:18.380Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:05:24.608Z","screen":"/hazard","action":"note","text":"plan: Read free converts blank die, then Dive+blue, Haul+new, Turn+gold = 13"}
+{"t":"2026-12-25T10:05:25.077Z","screen":"/hazard","action":"drag","args":["195","750","195","620","200"]}
+{"t":"2026-12-25T10:05:28.073Z","screen":"/hazard","action":"tap","args":["195","639"]}
+{"t":"2026-12-25T10:05:29.635Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:05:30.293Z","screen":"/hazard","action":"drag","args":["231","750","195","620","200"]}
+{"t":"2026-12-25T10:05:31.526Z","screen":"/hazard","action":"drag","args":["159","750","195","620","200"]}
+{"t":"2026-12-25T10:05:32.671Z","screen":"/hazard","action":"drag","args":["92","750","195","620","200"]}
+{"t":"2026-12-25T10:05:33.563Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:05:38.004Z","screen":"/hazard","action":"drag","args":["190","435","195","570","250"]}
+{"t":"2026-12-25T10:05:39.387Z","screen":"/hazard","action":"drag","args":["126","435","272","570","250"]}
+{"t":"2026-12-25T10:05:40.596Z","screen":"/hazard","action":"drag","args":["161","745","195","620","200"]}
+{"t":"2026-12-25T10:05:41.478Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:05:47.570Z","screen":"/hazard","action":"drag","args":["126","415","310","570","250"]}
+{"t":"2026-12-25T10:05:48.412Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:05:51.887Z","screen":"/hazard","action":"drag","args":["260","435","310","570","250"]}
+{"t":"2026-12-25T10:05:53.303Z","screen":"/hazard","action":"drag","args":["194","420","310","570","250"]}
+{"t":"2026-12-25T10:05:56.059Z","screen":"/hazard","action":"shot","args":["fight","manorroad-solved"],"file":"shots/239-fight-manorroad-solved.webp"}
+{"t":"2026-12-25T10:05:56.132Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T10:05:59.373Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:06:03.072Z","screen":"/hazard","action":"shot","args":["reward","manorroad"],"file":"shots/240-reward-manorroad.webp"}
+{"t":"2026-12-25T10:06:03.133Z","screen":"/hazard","action":"tap","args":["195","656"]}
+{"t":"2026-12-25T10:06:03.600Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T10:06:03.601Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T10:06:07.348Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:06:07.856Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:06:10.575Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:06:11.172Z","screen":"/exploration","action":"shot","args":["map","at-manorroad"],"file":"shots/241-map-at-manorroad.webp"}

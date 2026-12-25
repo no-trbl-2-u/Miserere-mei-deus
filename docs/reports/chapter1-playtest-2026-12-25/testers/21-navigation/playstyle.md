@@ -28,3 +28,5 @@
 | 15 Windmill (walk back, 9 single taps) | keep west of the mill | rest story clue plus map art |
 | 16 South Fork | manor = keep? go south-east from fork | preview text "road forks for river and manor" |
 | 17 River Meadow (hazard) | continue east to manor | map lines only |
+| 18 Riverbank | manor | preview |
+| 19 Manor Road | enter the manor | map art and road |
