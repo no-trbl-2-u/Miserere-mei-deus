@@ -1,0 +1,17 @@
+# UX
+
+| # | screen | expected | happened | sev | shot | fix |
+|---|---|---|---|---|---|---|
+| 1 | map bottom bar | icons labelled | six unlabelled icons; I opened them one by one to learn | 2 | 007 | add captions |
+| 2 | map, zoomed out | tap node shows info | tap on a node did nothing when zoomed out; worked at normal zoom (SEEN log 11:2x) | 2 | 011 | open panel at any zoom |
+| 3 | deck screen | keywords explained | LEECH, THORNS listed with no explanation | 3 | 009 | tap keyword for gloss |
+| 4 | combat first turn | long-press a card shows a gloss | hold on a card showed nothing I could see | 2 | 014 | gloss on long press |
+| 5 | combat | die colours obvious | card colour needed is not readable on the card; learned it from "only a BODY or WILD die can power" | 3 | 015 | print colour name/pip on card |
+| 6 | combat | free DEAL 3 takes 3 | free Blows took 1 VITAE each early in fight (GUESS: WARD/gear), no explanation | 3 | 016 | show damage number and why it was reduced |
+| 7 | combat wheel | wheel tells why it reset | MOMENTUM BROKEN appeared; the order HEART>BODY>MIND was not obvious until I opened the info | 2 | 015 | label nodes |
+| 8 | combat | dragging only stages | some drags played the card FREE at once when no die matched (GUESS) | 2 | - | always confirm |
+| 9 | combat skull intent | know what it means | skull/warning icon with no text; did not know it was a big attack | 3 | 018 | name it |
+
+## Delighted
+- Art and crab death line are lovely.
+- "no die matches your hand" line is very helpful.
