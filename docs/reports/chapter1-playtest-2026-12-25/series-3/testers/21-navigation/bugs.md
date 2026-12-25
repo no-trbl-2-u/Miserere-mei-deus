@@ -10,3 +10,7 @@ None confirmed yet.
 ## B3 Quest pays a weapon already owned and worn (duplicate Siphoning Blade)
 - Steps: beat the Wrecker (elite drops Siphoning Blade, wear it), then arrive at the Lighthouse (quest step 2).
 - Expected: a different weapon. Actual: "PAYMENT FOR THE BREAKWATER: Siphoning Blade", screen says wearing it takes off Siphoning Blade. SEEN shots/149.
+## B4 "previous session crashed" banner after a plain reload
+- Steps: play, then reload. Expected: no banner. Actual: banner "previous session crashed"; report says unhandled-rejection "The play() request was interrupted by a call to pause()" (audio). Page errors recurred about 4 times during play (log.jsonl). Sound not judged. SEEN log.
+## B5 Browser back from the crash report lands on character select; its X does nothing
+- Steps: open the crash banner report, press browser back. Expected: back to map. Actual: /character-select; tapping X stays there. Fix found: close and reopen the browser, CONTINUE. Frequency: once. SEEN log. Web-only (GUESS: not reachable on phone app).

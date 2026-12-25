@@ -12,3 +12,4 @@
 - No autoplay; one turn per command.
 
 ## Changes to plan
+- Deviation: in walk-back commands (and some probe commands) I chained more than one map tap in one `do` line, against "one map tap per command". All taps were chosen by hand, no loop. From 18:05 UTC: one map tap per command.
