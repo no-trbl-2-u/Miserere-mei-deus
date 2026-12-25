@@ -28,3 +28,4 @@ stop,level,health,money,deck,relics_and_gear
 27-South-Fork,7,221/230,235,18 cards,unchanged
 28-River-Meadow,7,~213/230,235,18 cards,"+potions"
 29-Manor-Road,7,?,235,18 cards,"+2 greater potions; Scarred"
+30-Walled-Manor,7,225/225,241,18 cards,"rested 6s"
