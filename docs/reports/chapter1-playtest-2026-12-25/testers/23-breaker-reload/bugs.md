@@ -70,3 +70,6 @@ Card removal at the shop survives reopen (13 cards). No bug.
 
 ## B14. Back then Forward mid-hazard restarts it with a full timer (severity 2). SEEN
 - Back Lanes: FACE IT, Back, Forward: the rules card again, then the same hand and dice with 60 s again (shots 149 to 152). Free time and a free look.
+
+## B15. Reload on the Spare / Finish choice throws the won fight away (severity 3). SEEN
+- Coralback L5 downed, "Spare / Finish" shown, reload: ENTER COMBAT again, foe at 105 (shots 155, 156). 5 turns of play lost. 1/1.
