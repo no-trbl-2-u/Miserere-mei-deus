@@ -1,19 +1,26 @@
 /**
  * The satchel's panel: one open piece, in the grid's place under the window.
  *
- * Top to bottom: the five places of its set, its name and stats, what it does,
- * the worn piece it takes the place of and what that costs, then its button and
- * Discard. The words and the choice of relic come from `selectSatchelPanel`;
+ * Top to bottom: the five places of its set, its name and stats and what it does,
+ * all of which scroll; then, always in view, the worn piece it takes the place
+ * of and what that costs, its button and Discard. The words and the choice of relic come from `selectSatchelPanel`;
  * the change itself is shown by the window above. Presentation only.
  */
 
-import React from 'react';
-import { ScrollView, Text, TouchableOpacity, View, useWindowDimensions } from 'react-native';
+import React, { useEffect } from 'react';
+import { AccessibilityInfo, ScrollView, Text, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 
 import { BrassButton } from '@/components/experience/BrassButton';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
 import type { DockRowId } from '@/state/presenters/loadout';
-import { DISCARD_LABEL, IN_PLACE_OF, PLACE_WORDS, takesOffA11y } from '@/state/presenters/satchel-panel.copy';
+import {
+    DISCARD_ASK_LABEL,
+    DISCARD_LABEL,
+    IN_PLACE_OF,
+    PLACE_WORDS,
+    discardA11y,
+    takesOffA11y,
+} from '@/state/presenters/satchel-panel.copy';
 import type { DisplacedChoice, SatchelPanelViewModel, SetPlace } from '@/state/presenters/satchel-panel.engine';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
@@ -31,6 +38,8 @@ export interface SatchelPanelProps {
     /** The button: wear, take off or drink, by `vm.action`. */
     onAction: () => void;
     onDiscard: () => void;
+    /** True after one tap on Discard: the button asks before it destroys. */
+    discardAsking?: boolean;
     /** The worn relic the player gives up. */
     onGiveUp: (row: DockRowId) => void;
     /** The screen reader's own way out (a two-finger scrub). */
@@ -88,11 +97,16 @@ function Choice({ choice, canChoose, onGiveUp }: {
     );
 }
 
-export function SatchelPanel({ vm, onAction, onDiscard, onGiveUp, onClose }: SatchelPanelProps) {
+export function SatchelPanel({ vm, onAction, onDiscard, discardAsking = false, onGiveUp, onClose }: SatchelPanelProps) {
     const styles = useStyles();
     const { signature, inPlaceOf } = vm;
     const short = useWindowDimensions().height < SHORT_WINDOW;
     const body = [styles.body, short && styles.bodyShort];
+    const discardSays = discardA11y(vm.name, discardAsking);
+    // A button's changed label is not read out by itself.
+    useEffect(() => {
+        if (discardAsking) AccessibilityInfo.announceForAccessibility(discardSays);
+    }, [discardAsking, discardSays]);
     const losses = vm.losses.length === 0 ? null : (
         <View style={inPlaceOf !== null && styles.lossesBeside} testID="panel-losses">
             {vm.losses.map((line) => <Text key={line} style={styles.loss}>{line}</Text>)}
@@ -125,20 +139,21 @@ export function SatchelPanel({ vm, onAction, onDiscard, onGiveUp, onClose }: Sat
                 )}
                 {vm.lines.map((line) => <Text key={line} style={body}>{line}</Text>)}
 
-                {inPlaceOf !== null ? (
-                    <View style={styles.swap} testID="panel-in-place-of">
-                        <Text style={styles.swapWord}>{IN_PLACE_OF}</Text>
-                        {inPlaceOf.map((choice) => (
-                            <Choice key={choice.row} choice={choice} canChoose={vm.canChoose} onGiveUp={onGiveUp} />
-                        ))}
-                        {losses}
-                    </View>
-                ) : losses}
-
                 {vm.noKeyLines.map((line) => (
                     <Text key={line} style={body} testID="panel-no-key">{line}</Text>
                 ))}
             </ScrollView>
+
+            {/* The cost stands outside the scroll, so it is never behind the buttons. */}
+            {inPlaceOf !== null ? (
+                <View style={[styles.swap, short && styles.swapShort]} testID="panel-in-place-of">
+                    <Text style={styles.swapWord}>{IN_PLACE_OF}</Text>
+                    {inPlaceOf.map((choice) => (
+                        <Choice key={choice.row} choice={choice} canChoose={vm.canChoose} onGiveUp={onGiveUp} />
+                    ))}
+                    {losses}
+                </View>
+            ) : losses}
 
             {(vm.action !== null || vm.canDiscard) && (
                 <View style={[styles.buttons, short && styles.buttonsShort]}>
@@ -157,10 +172,10 @@ export function SatchelPanel({ vm, onAction, onDiscard, onGiveUp, onClose }: Sat
                             style={styles.discard}
                             onPress={onDiscard}
                             accessibilityRole="button"
-                            accessibilityLabel={`${DISCARD_LABEL} ${vm.name}`}
+                            accessibilityLabel={discardSays}
                             testID="panel-discard"
                         >
-                            <Text style={styles.discardText}>{DISCARD_LABEL}</Text>
+                            <Text style={[styles.discardText, discardAsking && styles.discardAsk]}>{discardAsking ? DISCARD_ASK_LABEL : DISCARD_LABEL}</Text>
                         </TouchableOpacity>
                     )}
                 </View>
@@ -190,7 +205,8 @@ const useStyles = makeStyles((AXM) => ({
     body: { ...TYPE_ROLES.rules, fontSize: 14, lineHeight: 19, color: AXM.bone },
     bodyShort: { fontSize: 13, lineHeight: 17 },
     signature: { color: AXM.parchment },
-    swap: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6, rowGap: 4 },
+    swap: { flexDirection: 'row', flexWrap: 'wrap', alignItems: 'center', columnGap: 6, rowGap: 4, paddingVertical: 4 },
+    swapShort: { paddingVertical: 1 },
     swapWord: { ...TYPE_ROLES.eyebrow, width: 52, color: AXM.bone },
     choice: {
         width: TOUCH,
@@ -209,4 +225,6 @@ const useStyles = makeStyles((AXM) => ({
     actionShort: { minHeight: TOUCH },
     discard: { flex: 1, minWidth: 88, minHeight: TOUCH, alignItems: 'center', justifyContent: 'center' },
     discardText: { ...TYPE_ROLES.button, color: AXM.blood },
+    // Smaller, so the longer words take two lines inside the same box and Wear does not move.
+    discardAsk: { ...TYPE_ROLES.chip, textAlign: 'center' },
 }));

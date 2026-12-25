@@ -378,3 +378,15 @@ describe('ItemGrid: a drag gesture beside the tap', () => {
         expect(onItemTap.mock.calls.map((c) => c[0])).toEqual(['health-potion', 'sword-basic']);
     });
 });
+describe('ItemGrid: a hidden tab', () => {
+    it('draws no lines for a width of 0', () => {
+        const { tree } = withAllProviders(
+            <ItemGrid items={[mockEquipmentWeapon]} emptyMessage="" isEmpty={false} onItemTap={jest.fn()} />,
+        );
+        const rendered = render(tree);
+        fireEvent(rendered.getByTestId('inventory-grid-box'), 'layout', {
+            nativeEvent: { layout: { width: 0, height: 0 } },
+        });
+        expect(rendered.queryByTestId('inventory-grid-lines')).toBeNull();
+    });
+});

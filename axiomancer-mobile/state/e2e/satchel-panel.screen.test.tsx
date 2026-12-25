@@ -8,7 +8,8 @@
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, within } from '@testing-library/react-native';
 import React from 'react';
-import { BackHandler, Modal, Platform, StyleSheet, View, type ViewStyle } from 'react-native';
+import { AccessibilityInfo, BackHandler, Modal, Platform, ScrollView, StyleSheet, View, type ViewStyle } from 'react-native';
+import { NavigationContext } from '@react-navigation/native';
 import { getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 import {
     createCharacter,
@@ -48,7 +49,7 @@ afterEach(() => {
     delete (globalThis as { __AXM_JUICE_INSTANT__?: unknown }).__AXM_JUICE_INSTANT__;
 });
 
-function open(worn: Equipment[], carried: Item[] = []) {
+function open(worn: Equipment[], carried: Item[] = [], navigation?: object) {
     // The cross-fade has its own test; here a pane changes at once.
     (globalThis as { __AXM_JUICE_INSTANT__?: unknown }).__AXM_JUICE_INSTANT__ = true;
     const player = createCharacter({
@@ -58,7 +59,9 @@ function open(worn: Equipment[], carried: Item[] = []) {
     const store = createAppStore({ adapter: createMemoryAdapter(), overrides: { player } });
     const tree = render(
         <CombatModeProvider>
-            <GameStoreProvider store={store}><InventoryScreen /></GameStoreProvider>
+            <GameStoreProvider store={store}>
+                <NavigationContext.Provider value={navigation as never}><InventoryScreen /></NavigationContext.Provider>
+            </GameStoreProvider>
         </CombatModeProvider>,
     );
     const press = (id: string) => fireEvent.press(tree.getByTestId(id));
@@ -158,6 +161,7 @@ describe('every action from the one panel (A13)', () => {
         const s = open([], [CIRCLET, WRIT]);
         s.press(`item-${CIRCLET.id}`);
         s.press('panel-discard');
+        s.press('panel-discard');
         expect(s.store.getState().player.inventory.map((i) => i.id)).toEqual(['writ']);
         s.press('tab-quest');
         s.press('item-writ');
@@ -240,5 +244,186 @@ describe('closing the panel', () => {
         act(() => { expect([...handlers][0]()).toBe(true); });
         expect(s.panel()).toBeNull();
         expect(handlers.size).toBe(0);
+    });
+});
+
+describe('Discard asks once (A16)', () => {
+    const held = (s: ReturnType<typeof open>) => s.store.getState().player.inventory.map((i) => i.id);
+    const discard = (s: ReturnType<typeof open>) => s.tree.getByTestId('panel-discard');
+    const asked = () => {
+        const s = open([RING, ELEMENTAL, RUBY], [CIRCLET, BLADE]);
+        s.press(`item-${CIRCLET.id}`);
+        s.press('panel-discard');
+        expect(discard(s)).toHaveTextContent('Discard for good?');
+        return s;
+    };
+    const stillHeld = (s: ReturnType<typeof open>) => expect(held(s)).toContain(CIRCLET.id);
+
+    it('destroys nothing on the first tap and says so aloud; the second destroys the piece', () => {
+        const spoken = jest.spyOn(AccessibilityInfo, 'announceForAccessibility').mockImplementation(() => undefined);
+        spoken.mockClear();
+        const s = asked();
+        stillHeld(s);
+        expect(discard(s).props.accessibilityLabel).toBe('Discard Crimson Circlet for good?');
+        expect(spoken.mock.calls).toEqual([['Discard Crimson Circlet for good?']]);
+        s.press('panel-discard');
+        expect(held(s)).not.toContain(CIRCLET.id);
+        expect(s.panel()).toBeNull();
+    });
+
+    it.each([
+        ['a relic choice', (s: ReturnType<typeof open>) => s.press('panel-choice-relic-0')],
+        ['a hold on the previewed pane', (s: ReturnType<typeof open>) => fireEvent(s.tree.getByTestId('dock-slot-relic-2'), 'longPress')],
+        ['a tap no control takes', (s: ReturnType<typeof open>) => {
+            const frame = s.tree.getByTestId('satchel-frame');
+            expect(frame.props.onStartShouldSetResponder()).toBe(true);
+            fireEvent(frame, 'responderRelease');
+            expect(s.tree.getByTestId('satchel-frame').props.onStartShouldSetResponder()).toBe(false);
+        }],
+        ['a drag from a pane', (s: ReturnType<typeof open>) => act(() => {
+            (getByGestureTestId('dock-drag-relic-0') as unknown as { handlers: { onStart: (e: unknown) => void } })
+                .handlers.onStart({ absoluteX: 1, absoluteY: 1 });
+        })],
+    ])('%s puts the question away and keeps the panel', (_what, tap) => {
+        const s = asked();
+        tap(s);
+        expect(discard(s)).toHaveTextContent(/^Discard$/);
+        s.press('panel-discard');
+        stillHeld(s);
+    });
+
+    it.each([
+        ['the open piece\'s own pane', 'dock-slot-relic-2'],
+        ['another pane', 'dock-slot-weapon'],
+        ['a set button', 'set-all'],
+    ])('closing by %s puts it away, so the same piece reopens unasked', (_what, control) => {
+        const s = asked();
+        s.press(control);
+        expect(s.panel()).toBeNull();
+        s.press('set-all');
+        if (control === 'dock-slot-weapon') s.press('dock-slot-weapon');
+        s.press(`item-${CIRCLET.id}`);
+        expect(discard(s)).toHaveTextContent(/^Discard$/);
+        stillHeld(s);
+    });
+
+    it('the back button and Wear put it away', () => {
+        Platform.OS = 'android';
+        const handlers: (() => unknown)[] = [];
+        jest.spyOn(BackHandler, 'addEventListener').mockImplementation((_event, handler) => {
+            handlers.push(handler);
+            return { remove: () => undefined };
+        });
+        const s = asked();
+        act(() => { handlers[handlers.length - 1](); });
+        s.press(`item-${CIRCLET.id}`);
+        expect(discard(s)).toHaveTextContent(/^Discard$/);
+
+        s.press('panel-discard');
+        s.press('panel-action');
+        fireEvent(s.tree.getByTestId('dock-slot-relic-2'), 'longPress');
+        s.press('panel-action');
+        s.press(`item-${CIRCLET.id}`);
+        expect(discard(s)).toHaveTextContent(/^Discard$/);
+        stillHeld(s);
+    });
+
+    it('opening another piece does not carry the question to it', () => {
+        const s = open([MAIL], [BLADE, CIRCLET]);
+        s.press(`item-${CIRCLET.id}`);
+        s.press('panel-discard');
+        fireEvent(s.tree.getByTestId('dock-slot-armor'), 'longPress');
+        fireEvent(s.tree.getByTestId('dock-slot-armor'), 'longPress');
+        s.press('dock-slot-armor');
+        s.press(`item-${BLADE.id}`);
+        expect(discard(s)).toHaveTextContent(/^Discard$/);
+        s.press('panel-discard');
+        expect(held(s)).toContain(BLADE.id);
+    });
+
+    it('leaving the screen puts it away', () => {
+        const blurred = new Set<() => void>();
+        const navigation = {
+            isFocused: () => true,
+            addListener: (event: string, listener: () => void) => {
+                if (event === 'blur') blurred.add(listener);
+                return () => { blurred.delete(listener); };
+            },
+        };
+        const s = open([], [CIRCLET], navigation);
+        s.press(`item-${CIRCLET.id}`);
+        s.press('panel-discard');
+        act(() => { blurred.forEach((leave) => leave()); });
+        expect(discard(s)).toHaveTextContent(/^Discard$/);
+    });
+
+    it('asks about gear and not about a phial', () => {
+        const s = open([], [PHIAL, CIRCLET]);
+        s.press(`item-${CIRCLET.id}`);
+        s.press('panel-discard');
+        expect(discard(s)).toHaveTextContent('Discard for good?');
+        s.press('set-all');
+        s.press('tab-consumable');
+        s.press('item-phial');
+        s.press('panel-discard');
+        expect(held(s)).toEqual([CIRCLET.id]);
+    });
+});
+
+describe('a filter that leaves nothing says why (A17)', () => {
+    const COAT = getEquipmentPieceById('armor-bracing-coat')!;
+    const said = (s: ReturnType<typeof open>) => s.tree.getByTestId('inventory-empty');
+    const WHOLE = 'every piece of this set is worn.';
+    const NOTHING = 'nothing here fits.';
+
+    it('a set worn whole, with or without a picked pane', () => {
+        const s = open([RUBY, MAIL], [PHIAL, COAT]);
+        s.press('set-blood-price');
+        expect(said(s)).toHaveTextContent(WHOLE);
+        s.press('dock-slot-weapon');
+        expect(said(s)).toHaveTextContent(WHOLE);
+    });
+
+    it('a set with a carried piece that the picked pane does not take', () => {
+        const s = open([MAIL], [CIRCLET]);
+        s.press('set-blood-price');
+        s.press('dock-slot-weapon');
+        expect(said(s)).toHaveTextContent(NOTHING);
+    });
+
+    it('a picked pane alone, and No set', () => {
+        const s = open([], [CIRCLET]);
+        s.press('dock-slot-armor');
+        expect(said(s)).toHaveTextContent(NOTHING);
+        s.press('dock-slot-armor');
+        s.press('set-none');
+        expect(said(s)).toHaveTextContent(NOTHING);
+    });
+
+    it('gear all worn is not a blank grid while phials are held, and an empty satchel keeps its line', () => {
+        const s = open([RUBY], [PHIAL]);
+        s.press('tab-equipment');
+        expect(said(s)).toHaveTextContent(NOTHING);
+        act(() => { s.store.setState({ player: { ...s.store.getState().player, inventory: [RUBY] } }); });
+        expect(said(s)).toHaveTextContent('nothing in the satchel.');
+        s.press('set-blood-price');
+        expect(said(s)).toHaveTextContent('nothing in the satchel.');
+    });
+});
+
+describe('the cost of a swap stands outside the scroll (A18)', () => {
+    it.each([
+        ['with a piece to give up', [RING, ELEMENTAL, RUBY], `item-${CIRCLET.id}`, ['panel-in-place-of', 'panel-losses']],
+        ['with a worn piece coming off', [RUBY, MAIL], null, ['panel-losses']],
+    ])('%s', (_what, worn, item, ids) => {
+        const s = open(worn, item === null ? [] : [CIRCLET]);
+        if (item === null) fireEvent(s.tree.getByTestId('dock-slot-relic-0'), 'longPress');
+        else s.press(item);
+        const scrolled = within(within(s.tree.getByTestId('satchel-panel')).UNSAFE_getByType(ScrollView));
+        expect(scrolled.getByTestId('panel-name')).toBeTruthy();
+        for (const id of ids) {
+            expect(s.tree.getByTestId(id)).toBeTruthy();
+            expect(scrolled.queryByTestId(id)).toBeNull();
+        }
     });
 });
