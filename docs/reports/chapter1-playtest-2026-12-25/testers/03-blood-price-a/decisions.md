@@ -56,3 +56,6 @@
 
 ## 18. Back Lanes hazard (Force 18, Escape 4, 60 seconds)
 - Played all five cards free, got Force 12/18 and Escape 4/4, confirmed with 7 s left. "Fell short, 66%": +XP, a Greater Healing Potion, -4 VITAE. I could not attach dice to the red cards in time. Again: I would spend the die first on the 9-force card.
+
+## 19. Fight 7, Upper Town Coralback (L5, 105)
+- Blood for Blood: first use I did not see the X stepper and it went out as X=1. Second use X=12 with a die: VITAE 164 to 152, foe 58 to 43 (its Guard 20 ate part). Win in 8 turns; Thorns reached 34. Took nothing from a no-VITAE reward.

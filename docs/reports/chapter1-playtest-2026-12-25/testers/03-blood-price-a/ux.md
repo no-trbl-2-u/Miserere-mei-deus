@@ -30,3 +30,7 @@
 17. [sev 3] Hazard: 60 s timer starts on FACE IT, a new rule set (mana dice, ◆, blank, per-card APPLY) appears with no practice. Which die powers which card is not labelled; I ran out of time. SEEN shots/102, 103, log 09:35.
 18. [sev 2] Hazard: "Your stats unlock nothing here" and "A matching die powers a card" do not say what matching means (colour? symbol?). SEEN shots/102.
 19. [sev 1] Exploration screen: a "Rose Wrap" card text sits under the bottom bar area (off-screen or behind it) on the map. SEEN log see output y822; not visible in screenshot.
+
+20. [sev 3] Blood for Blood: the SACRIFICE X stepper starts at 1 and sits inside the small staged card; APPLY is right below. I paid 1 and dealt about 4 where 36 was possible. SEEN fight 7 turn 1 (shots/106-108), corrected turn 6 (shots with 12). Fix: default X to the max affordable, or a bigger stepper with the damage preview.
+21. [sev 2] Blood for Blood's no-die line reads "SACRIFICE 3, DEAL 5" while the card face shows "-3 / 5" corners; the split corner is unreadable without the inspect screen. SEEN shots/107.
+22. [sev 2] Barnacle junk cards pile up (up to 3 in one hand) with no on-screen way to clear them. SEEN shots around fight 7 turn 8.
