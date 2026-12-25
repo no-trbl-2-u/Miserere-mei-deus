@@ -22,3 +22,4 @@ stop,level,health,money,deck,relics_and_gear
 "after The Lighthouse (step 2: Siphoning Blade dup, +20 XP, Paid Key)",6,212,95,"16 cards","Siphoning Blade x2, Bracing Coat, Suppliant's Ring, Ruby Signet; 2 Minor Healing potions, 1 Healing potion; Opening Blade carried; The Paid Key"
 "after South Fork, level 7",7,?,101,"16 cards","Siphoning Blade x2, Bracing Coat, Suppliant's Ring, Ruby Signet; 2 Minor Healing potions, 1 Healing potion; Opening Blade carried; The Paid Key"
 "after River Meadow hazard (55%, -5 VITAE)",7,219,101,"16 cards","Siphoning Blade x2, Bracing Coat, Suppliant's Ring, Ruby Signet; 3 Minor Healing potions, 1 Healing potion; Opening Blade carried; The Paid Key"
+"after Manor Road hazard (46%, -3 VITAE, scarred -5 max)",7,216,101,"16 cards","Siphoning Blade x2, Bracing Coat, Suppliant's Ring, Ruby Signet; 4 Minor Healing potions, 1 Healing potion; Opening Blade carried; The Paid Key"

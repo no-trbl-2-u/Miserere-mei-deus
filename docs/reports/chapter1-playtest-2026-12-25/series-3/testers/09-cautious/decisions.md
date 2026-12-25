@@ -107,3 +107,6 @@
 
 ## D34 River Meadow hazard (Force 18, Escape 10)
 - Outcome: failed (55%), -5 VITAE, +18 XP, a potion. I could not attach the purple die to Unbroken Oath in time. Again: yes; failure is cheap.
+
+## D35 Manor Road hazard (13 of Force+Escape)
+- Outcome: 46%, -3 VITAE and -5 max until rest. Cost cards only; no way found to reach 13. Again: no choice about entering it (only road I found).
