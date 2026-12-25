@@ -555,3 +555,74 @@
 {"t":"2026-12-25T17:00:02.217Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:00:02.217Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:00:05.833Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:00:12.147Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:00:16.005Z","screen":"/exploration","action":"drag","args":["280","450","150","450","300"]}
+{"t":"2026-12-25T17:00:17.993Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:00:18.334Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:00:20.091Z","screen":"/exploration","action":"shot","args":["map","river-meadow-east"],"file":"shots/021-map-river-meadow-east.webp"}
+{"t":"2026-12-25T17:00:22.674Z","screen":"/exploration","action":"tap","args":["194","402"]}
+{"t":"2026-12-25T17:00:24.864Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:00:25.836Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T17:00:27.525Z","screen":"/exploration","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:00:27.886Z","screen":"/exploration","action":"tap","args":["232","478"]}
+{"t":"2026-12-25T17:00:30.052Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:00:32.440Z","screen":"/exploration","action":"note","text":"Riverbank treasure first, then Manor Road"}
+{"t":"2026-12-25T17:00:32.782Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:00:37.520Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:00:37.600Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T17:00:39.470Z","screen":"/cache","action":"shot","args":["cache","riverbank"],"file":"shots/022-cache-riverbank.webp"}
+{"t":"2026-12-25T17:00:39.470Z","screen":"/cache","action":"note","text":"take goods: already growing deck fine, goods may be gear"}
+{"t":"2026-12-25T17:00:39.518Z","screen":"/cache","action":"tap","args":["TAKE","2"]}
+{"t":"2026-12-25T17:00:43.241Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:00:43.321Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T17:00:45.770Z","screen":"/cache","action":"shot","args":["cache-result","hastened-reckoning"],"file":"shots/023-cache-result-hastened-reckoning.webp"}
+{"t":"2026-12-25T17:00:45.770Z","screen":"/cache","action":"note","text":"driver tap index took the card side, not goods: my error"}
+{"t":"2026-12-25T17:00:45.841Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:00:49.775Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:00:52.321Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:00:52.715Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:00:55.242Z","screen":"/exploration","action":"note","text":"dead end: walk back to River Meadow"}
+{"t":"2026-12-25T17:00:55.323Z","screen":"/exploration","action":"tap","args":["230","445"]}
+{"t":"2026-12-25T17:00:58.854Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:00:59.486Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:01:01.732Z","screen":"/exploration","action":"tap","args":["192","402"]}
+{"t":"2026-12-25T17:01:03.851Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:01:06.316Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:01:06.815Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:01:06.816Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:01:11.552Z","screen":"/hazard","action":"wait","args":["4500"]}
+{"t":"2026-12-25T17:01:11.633Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:01:13.834Z","screen":"/hazard","action":"shot","args":["hazard-rules","manor-road"],"file":"shots/024-hazard-rules-manor-road.webp"}
+{"t":"2026-12-25T17:01:13.918Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T17:01:15.675Z","screen":"/hazard","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:01:15.786Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:01:27.945Z","screen":"/hazard","action":"note","text":"Dive+blue (4), then Stones+gold (rerolls), then Haul + new die = 13"}
+{"t":"2026-12-25T17:01:28.556Z","screen":"/hazard","action":"drag","args":["243","770","195","560","250"]}
+{"t":"2026-12-25T17:01:29.616Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:01:30.289Z","screen":"/hazard","action":"drag","args":["194","416","195","570","250"]}
+{"t":"2026-12-25T17:01:31.332Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:01:31.450Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:01:32.704Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:01:38.101Z","screen":"/hazard","action":"note","text":"drag grabbed Pawned Breath (locked, -4). Cannot reach 13; stage positives"}
+{"t":"2026-12-25T17:01:38.560Z","screen":"/hazard","action":"drag","args":["228","780","195","560","200"]}
+{"t":"2026-12-25T17:01:39.605Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:01:40.055Z","screen":"/hazard","action":"drag","args":["294","780","195","560","200"]}
+{"t":"2026-12-25T17:01:41.098Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:01:41.610Z","screen":"/hazard","action":"drag","args":["162","780","195","560","200"]}
+{"t":"2026-12-25T17:01:42.669Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:01:45.010Z","screen":"/hazard","action":"drag","args":["231","780","195","560","200"]}
+{"t":"2026-12-25T17:01:46.060Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:01:46.189Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:01:50.905Z","screen":"/hazard","action":"drag","args":["264","416","311","582","200"]}
+{"t":"2026-12-25T17:01:51.869Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T17:01:52.004Z","screen":"/hazard","action":"tap","args":["APPLY","3"]}
+{"t":"2026-12-25T17:01:52.950Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T17:01:53.654Z","screen":"/hazard","action":"drag","args":["325","416","234","582","200"]}
+{"t":"2026-12-25T17:01:54.611Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T17:01:54.751Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T17:01:57.999Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:02:02.985Z","screen":"/hazard","action":"shot","args":["hazard-result","manor-road"],"file":"shots/025-hazard-result-manor-road.webp"}
+{"t":"2026-12-25T17:02:03.100Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T17:02:03.581Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:02:03.581Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:02:07.027Z","screen":"/exploration","action":"wait","args":["3000"]}

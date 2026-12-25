@@ -20,3 +20,9 @@
 ## D6 River Meadow hazard (timed)
 - Goal F18/E10 on 60s, risk route. Staged 4-5 cards, powered Dead-Man Haul with the red die. Fell short at 44%: -7 VITAE, -5 max until rest, +3 XP and 2 potions.
 - Again: read all cards before dragging; the Unbroken Oath / purple die pairing was wrong and cost time.
+
+## D7 Riverbank cache (card vs goods)
+- Took a card (Hastened Reckoning) by a driver-index slip; meant goods. Again: goods.
+
+## D8 Manor Road hazard
+- F+E 13, safe route. Fell short at 38%: -4 VITAE, -5 max. Die-dependent; a drag grabbed Pawned Breath (a cost card) and it LOCKED with -4.

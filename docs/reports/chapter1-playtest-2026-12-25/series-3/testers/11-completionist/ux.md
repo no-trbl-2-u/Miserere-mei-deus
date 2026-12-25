@@ -25,3 +25,9 @@
 
 ## U7 (sev 2) Each staged hazard card has its own APPLY button
 - Not stated on the rules card; unclear whether unapplied cards count.
+
+## U8 (sev 4) A wrong drag in a timed hazard cannot be undone
+- Screen: /hazard. Expected: take a staged card back. Happened: once powered it shows LOCKED (Pawned Breath, -2/-2) with no undo while the clock runs. Fix: allow unstage until CONFIRM.
+
+## U9 (sev 2) Hazards with no winnable line feel like a tax
+- Manor Road: 0 reserve cards, one missed die, cost cards in hand; I could not see a path to 13. GUESS: a solver line exists (the reroll card), not discoverable in 75 s.
