@@ -9,3 +9,4 @@
 - Fourth enemy type repeat: Net-Mender again (156 Vitae) as a road fight; long (about 12 turns) and never dangerous. Vulnerable stacked to 140 percent. Road fights repeat four foes; boring by the ninth fight.
 - Momentum "surge" plus honed dice gave six dice on screen: resource glut late in Chapter 1.
 - The Wrecker (elite, 240 Vitae): the only fight with a real rule (Bait), still never close: lowest about 147/194. Once Leech stacked (~30 a turn) the last 140 Vitae fell while I only pressed END (about 7 turns): boring finish.
+- Late Quay-Crab (108 Vitae) at level 6: about 19 turns. Its Barnacle junk filled the hand (3 of 6 cards) while I did not break Ward. No danger, very slow: the most boring fight of the run.
