@@ -26,3 +26,5 @@
 19. Level-up screen: MIND row clipped behind the COMMIT bar; no text says what a stat scales. Sev 2. shot 112.
 20. Upgrade picker: cards are an icon carousel with no names on the icons; finding a card took ~12 drags/taps; "NOT THIS ONE" sits on the screen edge. Sev 2. shot 126.
 21. Relic screen: title "Bleeding Signet" runs into the frame at 360 wide ("Signec"). Sev 1. shot 132.
+22. Quest turn-in: after wearing the relic the page is long; ACCEPT sits below the fold with no scroll hint (needed a drag). Sev 2. shot 134.
+23. Relic names clipped by the frame at 360 ("Ruby Signet" reads "Signec"). Sev 1.
