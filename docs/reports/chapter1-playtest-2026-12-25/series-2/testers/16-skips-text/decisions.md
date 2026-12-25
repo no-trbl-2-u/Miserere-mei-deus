@@ -36,3 +36,4 @@
 - Hazard Back Lanes (F18 and E4): failed at 66% (lost 4 VITAE, got 13 XP + potion). 60s timer; die-drag on small cards cost time. Would not attempt FORCE without a red die.
 - Level 6: Heart +1.
 - Cliff Road rest: upgraded Open Vein (LEECH 2->3).
+- Wrecker: no GUARD while Bait; Owed in Blood (3◆) before Double-Edged; took third Open Vein.
