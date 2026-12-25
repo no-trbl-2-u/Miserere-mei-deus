@@ -46,11 +46,12 @@
 - next: `axiomancer-mobile/state/presenters/__tests__/telegraph-kind.engine.test.ts:119` holds on the old code: the Death Beholder had no phases before too. Pair it with a case on a phased foe at the same node (the Creditor at ld-16) that lists its dangers once seen, so the readout is tested on both sides.
 - closed 2026-12-24: already fixed on main: the next case lists the live Quay-Crab's DANGER, unnamed and then named, so the readout is tested on both sides.
 
-### [ ] [MED] The draft screen's lane line has no test from the store to the screen (review of #2122, 320.2)
+### [x] [MED] The draft screen's lane line has no test from the store to the screen (review of #2122, 320.2)
 - category: review-finding
 - impact: 4
 - ease: 7
 - next: `axiomancer-mobile/state/presenters/__tests__/lane-set.engine.test.tsx:155` gives `laneLine` straight to `CombatRewardsOverlay`, and the store test checks `combatReward.laneLine` on its own. Nothing tests the step between them: `CombatEncounterPanel` reads `combatReward.laneLine` and passes it to `VictoryScreen`, which forwards it to the overlay. Add a render test that runs that whole path.
+- closed 2026-12-25: fixed: Render test from the store combatReward.laneLine through the panel to the victory screen offer.
 
 ### [x] [MED] The Act 1 door tests and the door report still use the Death Beholder at cw-17 (review of #2125, 321.4)
 - category: review-finding
@@ -135,6 +136,7 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2356 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2356#issuecomment-8072120484). `axiomancer-mobile/app/cache/index.tsx:151`: [control][tests] The shadow guard `picture !== null && !wholePicture` also draws it under the goods moment's gold hoard, and `cache-goods.png` was not re-stamped; the `cache-shadow` view and its condition also have no test. Gate on `vm.moment === 'choice'` or re-stamp, and pin it.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-25: left open. The cache screen was redrawn on main after this row was filed (the chest and the hoard now stand in the place the cache was found), and the goods screenshot was re-stamped with the shadow under the hoard. Tests now pin the shadow present on the choice moment and absent on the card moment. Whether the hoard keeps the shadow is T's call on the look.
 
 ### [ ] [finding] `inventory.engine.ts:665`: The set row still offers sets whose pieces are all worn (`ownedSets` counts worn), but… (PR #2352 review, 2026-12-25)
 - category: finding
@@ -149,13 +151,15 @@
 - ease: 5
 - detail: MEDs from five `pass` verdicts, word for word: `scripts/pr-file-meds.mjs` files a finding again unless its `file:line` and text both stand here, so do not reword them while those merges are recent. From #2344 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2344#issuecomment-8065916590): (1) `axiomancer-mobile/components/inventory/__tests__/SatchelWindow.test.tsx:94`: [tests] A5 (no piece name cut off) is only checked by pane-width arithmetic and a constant `numberOfLines`; nothing measures a name against the pane or the 12pt to 8pt step-down. The browser e2e that does is run by no `verify-*` workflow. (2) `axiomancer-mobile/components/inventory/__tests__/SatchelWindow.test.tsx:63`: [tests] The pane accessibility label and the set-line `a11yLabel` are rendered but never asserted; a wording change or duplicated labels would pass. From #2345 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2345#issuecomment-8067442937): (3) `axiomancer-mobile/state/presenters/inventory.engine.ts:667`: [control] `isEmpty` is still `rows.length === 0` over all tabs, but the satchel now opens on Gear. A player holding only phials, sealed things or stuff, or a set filter that matches nothing, gets empty `items` with `isEmpty` false, so `ItemGrid.tsx:60` draws a blank panel with no empty-sack message. No test or baseline covers it. (4) `axiomancer-mobile/scripts/act1-walk-e2e.mjs:357`: [tests] The new `tab-consumable` tap has no test beside it, and the PR body says the walk never drank, so the added lines never ran. Two readers confirmed the testID matches `InventoryTabs` on reading. From #2349 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2349#issuecomment-8068328991): (5) `axiomancer-mobile/components/inventory/ItemGrid.tsx:100`: [a1:logic][control] The open ItemCard renders above the scroll box as an unconstrained non-scrolling sibling; a tall card at 360/375 can squeeze the grid or push USE/DISCARD under the dock. Untested at small viewports. (6) `axiomancer-mobile/components/inventory/ItemGrid.tsx:90`: [control] The empty line is driven only by the presenter `isEmpty` (all tabs); a tab or set filter with no carried pieces (all gear worn, only phials carried; a set chip whose pieces are all worn) renders a blank panel with no message. (7) `axiomancer-mobile/components/inventory/__tests__/ItemGrid.test.tsx:170`: [tests] A10 "three full rows at 360 by 740" is not derived (panel height hand-set to 3*57), and "36 pieces scroll" is not asserted (RN renders every child). (8) `axiomancer-mobile/components/inventory/__tests__/ItemGrid.test.tsx:140`: [tests] A9 "six across" is checked only via container and cell width; no test shows a seventh cell wrapping to a second row. From #2352 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2352#issuecomment-8068997660): (9) `axiomancer-mobile/components/inventory/__tests__/ItemGrid.test.tsx:1`: [tests] `parent-tests` reports `could-not-fail`: the diff only drops removed props, so the test passes on the old code and pins nothing new. From #2353 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2353#issuecomment-8072939095): (10) `PR body:Acceptance A14`: [tests] The named test (`state-fixture.engine.test.ts`) checks only the two fixtures' contents in the registry. It does not check that `fixture-gallery.mjs`, `smoke-screens.mjs` or `smoke-routes-for.mjs` list them, so dropping either from the gallery or the visual set would still pass. "No file imports a deleted component" is proven only by the typecheck, not by that test.
 - next: `/iterate`: verify each finding on `main` (336.5 removed the card in 5; #2352's review found 6 again for a set worn whole), then fix it or close it as not reproduced.
+- note 2026-12-25: partly fixed: (1) both verify workflows now run `e2e:dock-drag`; (2) the pane and set-line labels are asserted; (8) the seventh-cell wrap is asserted; (10) both satchel fixtures are pinned in the visual set, the gallery and the route picker; (7) the pieces are asserted to sit in a scroll view with scrolling on. Still open: (3) and (6) wait on the planned panel work and its wording; (4) `mendIfLow` sits in a walk script that runs on import, so a test needs that script split or a browser walk; (7) three full rows at 360 by 740 needs real layout; (5) was already fixed and (9) is not actionable.
 
-### [ ] [tests] `CombatEncounterPanel.boss-card.test.tsx:69`: Expected level and VITAE are read from the card's own accessibilityLabel, so the test never checks… (PR #2347 review, 2026-12-25)
+### [x] [tests] `CombatEncounterPanel.boss-card.test.tsx:69`: Expected level and VITAE are read from the card's own accessibilityLabel, so the test never checks… (PR #2347 review, 2026-12-25)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2347 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2347#issuecomment-8068052386). `axiomancer-mobile/components/combat/encounter/__tests__/CombatEncounterPanel.boss-card.test.tsx:69`: [tests] Expected level and VITAE are read from the card's own accessibilityLabel, so the test never checks them against the enemy's real values; `toContain` on single digits is loose.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Level and VITAE are now asserted against the staged enemy's own level and health, exactly, in both label and body.
 
 ### [ ] [tests] `CombatEncounterPanel.boss-card.test.tsx:79`: A2 is pinned only by style and child-order props; nothing renders or measures at 360x740 or 390x844. (PR #2347 review, 2026-12-25)
 - category: tests
@@ -187,12 +191,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - note 2026-12-25: partly fixed: `main()` in `scripts/release-apk.mjs` runs under test now (refusal, upload, failed download, usage). Still open: The merged PR body cannot be edited into truth (not actionable), and the real v0.7.0 run needs EXPO_TOKEN and the network: not run; nothing records that it ever was.
 
-### [ ] [finding] `FeedbackSheet.tsx:57`: An in-flight send is not cancelled when the sheet closes: it resolves after the close reset and… (PR #2332 review, 2026-12-25)
+### [x] [finding] `FeedbackSheet.tsx:57`: An in-flight send is not cancelled when the sheet closes: it resolves after the close reset and… (PR #2332 review, 2026-12-25)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2332 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2332#issuecomment-8054913903). `axiomancer-mobile/components/menu/FeedbackSheet.tsx:57`: [a1:logic][control] An in-flight send is not cancelled when the sheet closes: it resolves after the close reset and sets `failed` on the closed sheet (a reopened empty form shows "Not sent"), and a late `true` closes and thanks a reopened sheet.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: A send that resolves after the sheet was closed is ignored: no status on the reopened sheet, no close or thanks. Consequence: a cancelled send that does succeed shows no thanks.
 
 ### [ ] [process] `SettingsBody.tsx:218`: `FEEDBACK_ENABLED` is always true but `sendFeedback` returns false with no request when… (PR #2332 review, 2026-12-25)
 - category: process
@@ -200,20 +205,23 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2332 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2332#issuecomment-8054913903). `axiomancer-mobile/components/settings/SettingsBody.tsx:218`: [control] `FEEDBACK_ENABLED` is always true but `sendFeedback` returns false with no request when `puzzleApiConfig()` is null (dev, web, builds before 163.2's token), so the row shows and every submit says "Not sent".
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-25: looked at and left open: a product choice for T. Hiding the row where no API is configured removes feedback from the TestFlight beta, which by design never gets the token; the other way is to give beta the token.
 
-### [ ] [tests] `settings.screen.test.tsx:200`: The sending line and the disabled-while-sending double-post guard are never asserted; the mock… (PR #2332 review, 2026-12-25)
+### [x] [tests] `settings.screen.test.tsx:200`: The sending line and the disabled-while-sending double-post guard are never asserted; the mock… (PR #2332 review, 2026-12-25)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2332 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2332#issuecomment-8054913903). `axiomancer-mobile/state/e2e/settings.screen.test.tsx:200`: [tests] The sending line and the disabled-while-sending double-post guard are never asserted; the mock resolves at once.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Deferred-promise test: sending line shown, SUBMIT disabled, one post after a second press.
 
-### [ ] [tests] `settings.screen.test.tsx:209`: The rejected-promise path of `FeedbackSheet.submit` has no test, and there is no FeedbackSheet unit… (PR #2332 review, 2026-12-25)
+### [x] [tests] `settings.screen.test.tsx:209`: The rejected-promise path of `FeedbackSheet.submit` has no test, and there is no FeedbackSheet unit… (PR #2332 review, 2026-12-25)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2332 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2332#issuecomment-8054913903). `axiomancer-mobile/state/e2e/settings.screen.test.tsx:209`: [tests] The rejected-promise path of `FeedbackSheet.submit` has no test, and there is no FeedbackSheet unit test.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Rejecting-post test: failed line, draft kept, SUBMIT re-armed.
 
 ### [x] [tests] `pressable-names.test.tsx:119`: `parent-tests` reports could-not-fail; the edit is a type-only adaptation that asserts nothing… (PR #2332 review, 2026-12-25)
 - category: tests
@@ -794,6 +802,7 @@
 - ease: 5
 - detail: MED from the `pass` verdict on #2249 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2249#issuecomment-8024619995). `axiomancer-mobile/app/(tabs)/exploration/index.tsx:281`: [control] The description line is a full-width absolute Pressable with no height cap, over the top of the map. Map nodes under it cannot be tapped until it is dismissed, and a long description may overlap the foot on a short screen. No test renders the layout.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- note 2026-12-25: looked at and left open: the line is tap-to-dismiss by design, so it covers nodes while it is open. The longest shipped map description is 194 characters, so reaching the foot is unlikely (judged from length, not rendered). A height cap means clipping or scrolling, which is a layout choice for T.
 
 ### [x] [tests] `character-select.test.ts:75`: The stated decision that "Every square is locked." stays after a tap in the all-locked state is not… (PR #2248 review, 2026-12-24)
 - category: tests
@@ -1167,19 +1176,21 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-25: fixed: measured-truth.mjs is now importable (main guard, main() takes argv/root/spawn/spawnSync/env); tests run main() on a temp repo and check an open drift issue is reused, not reopened.
 
-### [ ] [process] `provenance.json:53`: Stale backing_qa after the 2026-12-24 rebuild: backingBytes is 18964 but the 24 backings on disk… (PR #2200 review, 2026-12-24)
+### [x] [process] `provenance.json:53`: Stale backing_qa after the 2026-12-24 rebuild: backingBytes is 18964 but the 24 backings on disk… (PR #2200 review, 2026-12-24)
 - category: process
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2200 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2200#issuecomment-8015775458). `axiomancer-mobile/assets/images/enemies/anim/lightless-brother/provenance.json:53`: [control] Stale backing_qa after the 2026-12-24 rebuild: backingBytes is 18964 but the 24 backings on disk total 19128 B (the other eight foes match disk); minCoverage and the overshoot figures on lines 49-52 likely come from the old bake. No test checks them.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Updated backingBytes to 19128, minCoverage to 0.9980527261833433 and meanOvershoot to 0.0002992678256359695 (maxOvershoot and beyond were already right); added a test that backingBytes matches disk. The QA tool is not in the repo; the formulas were reconstructed and reproduce collier, tallyman, beaconward and creditor minCoverage, and collier's overshoot, before being applied here.
 
-### [ ] [tests] `frame-cells.test.mjs:77`: The new sets are only checked for presence, count, naming and the byte ceiling. (PR #2200 review, 2026-12-24)
+### [x] [tests] `frame-cells.test.mjs:77`: The new sets are only checked for presence, count, naming and the byte ceiling. (PR #2200 review, 2026-12-24)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2200 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2200#issuecomment-8015775458). `axiomancer-mobile/scripts/frame-cells.test.mjs:77`: [tests] The new sets are only checked for presence, count, naming and the byte ceiling. The claim that cells 00, 15 and 23 are identical (one-shots return to the first idle cell) and the Lightless Brother noise removal are covered by no test in the diff.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added byte equality of cells 00/15/23 for the nine newer sets, and a haze check on lightless-brother (share of alpha 1-10 pixels under 5% per cell; about 2% now, about half before the cleanup).
 
 ### [ ] [tests] `PR body:Validation "Real fights at phone size (390 x 844)"`: Ticked line names no test or command and has no screenshots, so nothing re-runnable backs the… (PR #2200 review, 2026-12-24)
 - category: tests
@@ -1203,12 +1214,13 @@
 - detail: MED from the `pass` verdict on #2198 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2198#issuecomment-8015239579). `axiomancer-mobile/components/combat/encounter/UpgradeSign.tsx:240`: [a1:logic][a1:seams][a3:logic][control] FoilBand gradient ids ("axmFoilArt", "axmFoilTop", "axmFoilBottom", "axmFoilLeft", "axmFoilRight") are fixed strings, but each gradient geometry depends on that card width, height and top. On web, SVG ids are document-global, so a second foil card of a different size on screen (hand card beside the large face or a Spoils tile) resolves url(#id) to the first card's gradient and its band is mis-sized or mis-leaned. Suffix the id per instance (useId, as AxmIcon does).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `CombatCardFace.upgrade-sign.test.tsx:68`: A3 "a screen reader says how many" is asserted only on the rarity a11y node; the card button label… (PR #2198 review, 2026-12-24)
+### [x] [tests] `CombatCardFace.upgrade-sign.test.tsx:68`: A3 "a screen reader says how many" is asserted only on the rarity a11y node; the card button label… (PR #2198 review, 2026-12-24)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2198 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2198#issuecomment-8015239579). `axiomancer-mobile/components/combat/encounter/__tests__/CombatCardFace.upgrade-sign.test.tsx:68`: [tests] A3 "a screen reader says how many" is asserted only on the rarity a11y node; the card button label, staged-card labels, Spoils tile, deck row label and `spokenCardName` in the picker have no test.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added upgraded-card assertions for the hand card label, staged label (unarmed and with a die), Spoils tile, deck row label and picker pair labels. The two die-ineligible staged label branches are still not asserted (the upgraded grey card takes any die).
 
 ### [x] [process] `measured-truth.yml:145`: The commit step still fails the rebase on any `plan/AUDIT.md` conflict (`*) return 1`). (PR #2204 review, 2026-12-24)
 - category: process
@@ -1251,12 +1263,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: fixed: the empty `stills` Set is gone and every foe must draw 24 cells.
 
-### [ ] [tests] `enemy-backings.test.mjs:278`: No direct test for the new `provenanceEntry` covers-lookup and "Missing provenance" throw, or for… (PR #2196 review, 2026-12-23)
+### [x] [tests] `enemy-backings.test.mjs:278`: No direct test for the new `provenanceEntry` covers-lookup and "Missing provenance" throw, or for… (PR #2196 review, 2026-12-23)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2196 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2196#issuecomment-8011742415). `axiomancer-mobile/scripts/enemy-backings.test.mjs:278`: [tests] No direct test for the new `provenanceEntry` covers-lookup and "Missing provenance" throw, or for `bakeAlpha` skipping the close step on planes over 256px.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added tests for provenanceEntry (covers lookup and throw) and for bakeAlpha skipping the close over 256px.
 
 ### [x] [tests] `PR body:35`: The ticked "Phone captures" acceptance line names no test or command, and the body says screenshots… (PR #2196 review, 2026-12-23)
 - category: tests
@@ -1374,19 +1387,21 @@
 - detail: MED from the `pass` verdict on #2160 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2160#issuecomment-7976404700). `axiomancer-mobile/components/combat/encounter/FreeFaceMark.tsx:160`: [a1:logic][a1:seams][control] `freeMarkEntry` returns the TWO HEXAGONS legend for a hex with form `both`, which `drawnFreeFace` does not draw (the face keeps the plain pill); the opened card and reward preview print a legend for hexagons that are not there.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `PR body:A7`: Ticked, but the one test renders the legend only for Salve (tile) and Siphon (none); the hexagon… (PR #2160 review, 2026-12-23)
+### [x] [tests] `PR body:A7`: Ticked, but the one test renders the legend only for Salve (tile) and Siphon (none); the hexagon… (PR #2160 review, 2026-12-23)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2160 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2160#issuecomment-7976404700). `PR body:A7`: [tests] Ticked, but the one test renders the legend only for Salve (tile) and Siphon (none); the hexagon, `n\|m`, two-hexagon and boxed-number entries, and the legend mounts in the opened card and reward preview, are never asserted.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Plain HEXAGON legend cases (Brimming, Full Tally); legend mount asserted in the opened card and reward preview (two-hexagon, n|m were already covered).
 
-### [ ] [tests] `PR body:A4`: Names `free-face.engine.test.ts`, which classifies faces but never renders a card; the component… (PR #2160 review, 2026-12-23)
+### [x] [tests] `PR body:A4`: Names `free-face.engine.test.ts`, which classifies faces but never renders a card; the component… (PR #2160 review, 2026-12-23)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2160 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2160#issuecomment-7976404700). `PR body:A4`: [tests] Names `free-face.engine.test.ts`, which classifies faces but never renders a card; the component test draws only three cards by name and its all-cards loop checks boxed text and the label, not that the right mark is present.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: All-lane-cards loop now checks the drawn mark (tile halves, hexagon count, multiplier glyph) against face.mark.
 
 ### [x] [tests] `run-driver.test.ts:228`: parent-tests reports the rewritten anvil test `could-not-fail` (it passes on the merge base); it… (PR #2114 review, 2026-12-23)
 - category: tests
@@ -1457,19 +1472,21 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-25: not actionable: the finding faults the proof named on merged #2136's acceptance line, which cannot change; the overview links the canon and carries T's confirmation.
 
-### [ ] [tests] `build-title-assets.test.mjs:15`: The test asserts only the exported `WORDMARK_FONT` constant and that a TTF exists; a wrong… (PR #2145 review, 2026-12-22)
+### [x] [tests] `build-title-assets.test.mjs:15`: The test asserts only the exported `WORDMARK_FONT` constant and that a TTF exists; a wrong… (PR #2145 review, 2026-12-22)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2145 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2145#issuecomment-7952188717). `axiomancer-mobile/scripts/build-title-assets.test.mjs:15`: [tests] The test asserts only the exported `WORDMARK_FONT` constant and that a TTF exists; a wrong `fontfile` or font family in `renderWordmark` would still pass, and nothing renders or inspects `splash-icon.png`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Extracted wordmarkTextOptions() (same values) and asserted font family/size and fontfile. splash-icon.png's pixels are still not inspected (a byte comparison would depend on the libvips build).
 
-### [ ] [tests] `PR body:Acceptance A1`: A1 is ticked as "the splash wordmark is Uncial Antiqua", but the named test never renders the… (PR #2145 review, 2026-12-22)
+### [x] [tests] `PR body:Acceptance A1`: A1 is ticked as "the splash wordmark is Uncial Antiqua", but the named test never renders the… (PR #2145 review, 2026-12-22)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2145 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2145#issuecomment-7952188717). `PR body:Acceptance A1`: [tests] A1 is ticked as "the splash wordmark is Uncial Antiqua", but the named test never renders the wordmark or checks the shipped PNG.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Exported renderWordmark; new test compares a fresh render with the shipped splash-icon.png; added to assets:check.
 
 ### [x] [tests] `charcoal-wood-foes.engine.test.ts:92`: `LEVEL` is read from `CW_ENCOUNTER_FOES['cw-16'].level`, so the scaled-number assertions follow… (PR #2141 review, 2026-12-22)
 - category: tests
@@ -1562,12 +1579,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: already fixed on main: `doorBoss()` reads the foe from the ledger.
 
-### [ ] [tests] `lane-set.engine.test.tsx:155`: The draft-line test hands `laneLine` to `CombatRewardsOverlay` directly, and the store test checks… (PR #2122 review, 2026-12-22)
+### [x] [tests] `lane-set.engine.test.tsx:155`: The draft-line test hands `laneLine` to `CombatRewardsOverlay` directly, and the store test checks… (PR #2122 review, 2026-12-22)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2122 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2122#issuecomment-7927958494). `axiomancer-mobile/state/presenters/__tests__/lane-set.engine.test.tsx:155`: [tests] The draft-line test hands `laneLine` to `CombatRewardsOverlay` directly, and the store test checks the slice separately. The `CombatEncounterPanel` to `VictoryScreen` to overlay hop is untested, so dropping either leaves every test green.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: the same render test, from the store's combatReward.laneLine through the panel to the victory screen offer, covers it.
 
 ### [x] [tests] `act1-elites.engine.test.ts:84`: could-not-fail: the reworked "every other fight is its table row" case passes at the merge base… (PR #2118 review, 2026-12-21)
 - category: tests
@@ -1617,12 +1635,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: fixed: every `scene:` id in content.ts must be in the bundled list `cutscenes.test.ts` checks against the registry.
 
-### [ ] [tests] `item-sprites.test.ts:1`: The two relic sprites moved from the ring placeholder to new PNGs and their labels changed, but no… (PR #2094 review, 2026-12-21)
+### [x] [tests] `item-sprites.test.ts:1`: The two relic sprites moved from the ring placeholder to new PNGs and their labels changed, but no… (PR #2094 review, 2026-12-21)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2094 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2094#issuecomment-7923147398). `axiomancer-mobile/components/icons/__tests__/item-sprites.test.ts:1`: [tests] The two relic sprites moved from the ring placeholder to new PNGs and their labels changed, but no test changed. The existing tests check only that a sprite and a label exist, so they pass with the old relic-disarming-plea.png still wired in.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Pins the two relic labels and that each sprite is its own file.
 
 ### [x] [finding] `act1-playtest.ts:60`: The fight key, foe and level name only the first foe of an elite node (`bw-c1`, `bw-l4`, `bw-w5`… (PR #2101 review, 2026-12-21)
 - category: finding
@@ -1798,12 +1817,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-25: already fixed on main: `smiths-iron-trade.SI1f.test.tsx` renders the Shop and Blacksmith screens and asserts each node's own keeper line.
 
-### [ ] [tests] `village-keepers.test.ts:100`: `chapterCompleteChapterName` is asserted as a bare function. (PR #2079 review, 2026-12-20)
+### [x] [tests] `village-keepers.test.ts:100`: `chapterCompleteChapterName` is asserted as a bare function. (PR #2079 review, 2026-12-20)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2079 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2079#issuecomment-7881752099). `axiomancer-mobile/state/presenters/__tests__/village-keepers.test.ts:100`: [tests] `chapterCompleteChapterName` is asserted as a bare function. No test covers the chapter-complete screen calling it with the map being left, so reverting to the fixed constant would pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Screen case with the current map charcoal-wood asserts THE CHARCOAL WOOD.
 
 ### [x] [tests] `aftermath-lines.engine.test.ts:52`: The full-roster guard checks only that each A7 field is non-empty; spec A7's clause that no foe's… (PR #2078 review, 2026-12-20)
 - category: tests
@@ -1861,12 +1881,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: fixed: a sweep over every static, effect, card and hazard-keyword tooltip finds no hp.
 
-### [ ] [tests] `hazard-stakes.engine.test.ts:43`: The call-site wiring that passes the place in (`app/hazard/index.tsx`, `HazardPuzzleNodeBoard.tsx`)… (PR #2063 review, 2026-12-20)
+### [x] [tests] `hazard-stakes.engine.test.ts:43`: The call-site wiring that passes the place in (`app/hazard/index.tsx`, `HazardPuzzleNodeBoard.tsx`)… (PR #2063 review, 2026-12-20)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2063 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2063#issuecomment-7873104308). `axiomancer-mobile/state/presenters/__tests__/hazard-stakes.engine.test.ts:43`: [tests] The call-site wiring that passes the place in (`app/hazard/index.tsx`, `HazardPuzzleNodeBoard.tsx`) is not covered; reverting either leaves tests green
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Three-round board on bw-h4 asserts the place title and hazard subtitle (puzzle half was already covered).
 
 ### [x] [finding] `pr-unstick.mjs:81`: `check-runs?filter=all` keeps old failed attempts; `checksGreen` forgives only a replaced… (PR #2048 review, 2026-12-19)
 - category: finding
@@ -2536,6 +2557,7 @@
 - impact: 3
 - ease: 6
 - next: fix or rule out each. (1) The run log writes a finished errand inside `turnInQuestStep`, so a questline whose last step pays on victory or on arrival would log none (none shipped does; reported by #2258's builder, not checked again). (2) The `/combat-playtest` sheet's link for bw-k2 deals the ten opening cards, which win about 1% against the Saint since #2266, so a verdict from that row misleads: give the row a drafted deck at level 9, as the "Fight the Saint Beneath at level 9" link in #2266's body does. (3) In a cloud session `verify:visual` cannot start (the image lacks `chromium_headless_shell-1228`: the `playtest-chrome-mismatch` trap at a second entry point), and the mobile verify runs past the 600 second foreground limit, so the builders ran its legs one at a time, jest in three shards, and left the pictures to CI.
+- note 2026-12-25: partly fixed: (1) ruled out, with a test that every authored questline ends on a turn-in; (3) `smoke-screens` retries once on the image's chromium, with a warning, when the pinned build is missing (the 600 second limit is the session's, untouched). Still open: (2) is T's call: the #2266 link fights the Saint at level 9 but the ledger now meets bw-k2 at level 8, and it would write a deck snapshot into the playtest sheet.
 
 ### [x] [docs] Three texts that the Chapter 1 pilot's merges made stale (session ccfe163b, 2026-12-24)
 - category: docs

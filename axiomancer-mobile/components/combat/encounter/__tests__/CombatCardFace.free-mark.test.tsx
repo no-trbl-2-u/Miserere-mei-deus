@@ -102,6 +102,16 @@ describe('the mark over every lane card', () => {
             render(<CombatCardFace card={card} width={HAND_CARD_W} height={HAND_CARD_H} />);
             expect({ id, boxed: boxed() }).toEqual({ id, boxed: 'pills' in face ? face.pills.map((p) => p.text) : [] });
             expect({ id, said: corner().props.accessibilityLabel }).toEqual({ id, said: `Free: ${face.freeLine}` });
+            expect({
+                id,
+                halves: screen.queryAllByTestId(/^free-mark-half-/).length,
+                hexagons: screen.queryAllByTestId('free-mark-hexagon').length,
+            }).toEqual({
+                id,
+                halves: face.mark === 'tile' ? 2 : 0,
+                hexagons: face.mark === 'multiplier' ? 1 : face.mark !== 'hex' ? 0 : face.form === 'both' ? face.amounts.length : 1,
+            });
+            if (face.mark === 'multiplier') expect(screen.getByTestId(`free-mark-glyph-${face.keyword}`)).toBeTruthy();
             screen.unmount();
         }
     });
@@ -123,6 +133,11 @@ describe('the mark over every lane card', () => {
         screen.unmount();
         render(<FreeMarkLegend face={vmOf(idOf('Bristling Blow')).face.freeFace} />);
         expect(screen.getByTestId('combat-free-mark-legend')).toHaveTextContent(/½ for "half"/);
+    });
+
+    it.each(['Brimming', 'Full Tally'])('prints the plain hexagon legend for %s', (name) => {
+        render(<FreeMarkLegend face={vmOf(idOf(name)).face.freeFace} />);
+        expect(screen.getByTestId('combat-free-mark-legend')).toHaveTextContent(/^HEXAGON: /);
     });
 
     it('colours a changed amount on the mark', () => {
