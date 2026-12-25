@@ -65,3 +65,5 @@
 ## D30 Glass-Boy elite (240)
 - Word x2 on a guard turn (VULNERABLE 160%), Rose Wrap+ then Shed+, REFLECT from Polished. THORNS 41 ended it; 9 VITAE lost. Would repeat: yes.
 - Reward: Scavenger's Coat to satchel (keep Harness: hand 6 feeds Shed). Card offer (Steady Pulse, Blood for Blood, Open Vein): take nothing (deck size finds Shed).
+## D31 Lighthouse (quest 2 turn-in, quest 3)
+- Options: wear Siphoning Blade (HEAL 3 per card DEAL) or keep Opening Blade (special +2 Conviction). Pick: wear. Why: rarely spent Conviction. Accepted "The Paid Key" (Mirror Brooch, +20 XP). Would repeat: yes.

@@ -3142,3 +3142,30 @@
 {"t":"2026-12-25T18:26:00.022Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:26:05.387Z","screen":"/exploration","action":"wait","args":["5000"]}
 {"t":"2026-12-25T18:26:05.829Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:26:15.232Z","screen":"/exploration","action":"tap","args":["20","265"]}
+{"t":"2026-12-25T18:26:19.079Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:26:19.599Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:26:21.456Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:26:27.185Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:26:27.300Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:26:29.800Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T18:26:32.020Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:26:32.130Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T18:26:34.349Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:26:34.429Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T18:26:36.648Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:26:36.729Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T18:26:41.459Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:26:47.483Z","screen":"/item-reward","action":"shot","args":["quest","lighthouse-siphoning-blade"],"file":"shots/096-quest-lighthouse-siphoning-blade.webp"}
+{"t":"2026-12-25T18:26:47.483Z","screen":"/item-reward","action":"note","text":"WEAR Siphoning Blade (heal on deal); Opening Blade special was Conviction I rarely spent"}
+{"t":"2026-12-25T18:26:47.523Z","screen":"/item-reward","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T18:26:53.254Z","screen":"/quest","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:26:53.366Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:26:55.534Z","screen":"/quest","action":"shot","args":["quest","paid-key-offer"],"file":"shots/097-quest-paid-key-offer.webp"}
+{"t":"2026-12-25T18:26:55.534Z","screen":"/quest","action":"note","text":"accept quest 3 The Paid Key (Mirror Brooch)"}
+{"t":"2026-12-25T18:26:55.570Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T18:27:01.297Z","screen":"/quest","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:27:01.398Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:27:03.152Z","screen":"/quest","action":"tap","args":["195","703"]}
+{"t":"2026-12-25T18:27:09.056Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:27:09.509Z","screen":"/exploration","action":"look","args":[]}
