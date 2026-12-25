@@ -8,3 +8,5 @@
 - Too easy: with Don the Brambles + Rose Wrap++ a level 5 Coralback dies while pressing END (8 rounds, VITAE 178 to 171). SEEN shots/105-106.
 - Too easy: The Wrecker elite (240 HP, level 7) lost in 7 rounds with VITAE ending full 188/188. BAIT never punished (THORNS build keeps GUARD). SEEN shots/113-115.
 - Too easy: Wreckmaster elite (264 HP, L8) in 6 rounds, VITAE 194 to 188. Shed the Shell+ did ~108 in one foe turn. SEEN shots/129-130.
+- Too easy: the chapter boss (640 HP) never threatened; VITAE 197/200 at the end. THORNS 60+ and GUARD = THORNS make attacks self-kill; Barnacle junk was its only pressure. SEEN shots/133-135.
+- XP: boss gave +1280 XP, level 8 to 15 at once. SEEN shots/135. Looks like an end-of-chapter dump with nothing to spend it on. GUESS on intent.

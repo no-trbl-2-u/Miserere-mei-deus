@@ -13,3 +13,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Bilge-Stalker (Cliff Crossroads, L6)",5,13,159,182,7,"win",0,"low","hand"
 "The Wrecker (elite, Lighthouse Path, L7)",6,13,180,188,7,"win",0,"low","hand"
 "The Wreckmaster (elite, Keep Causeway, L8)",7,13,194,188,6,"win",0,"low","hand"
+"The Saint Beneath (boss, Sea Keep)",8,13,196,197,18,"win",0,"low","hand"
