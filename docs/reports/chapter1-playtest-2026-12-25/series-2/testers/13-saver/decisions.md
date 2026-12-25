@@ -20,3 +20,4 @@
 | 16 | Step 1 reward Ruby Signet: wear / satchel | wear | free +5 Heart | worn | Yes |
 | 17 | Level 9 point | Body | damage | | Yes |
 | 18 | Cache: card / goods | goods | saver | potions, Stormcaller Staff, 8 shillings | Yes |
+| 19 | Wrecker reward | take nothing | saver, thin deck | | Yes |
