@@ -18,3 +18,10 @@
 ## 6. Card reward 2
 - Options: Stay the Hand, Mended Wrath, Thornwall (all "Merciful"), or nothing.
 - Picked: Thornwall. Why: no VITAE-cost card offered; it scales the Thorns that Rose Wrap gives. Again: maybe.
+
+## 7. Fight 3, Net-Mender (L3)
+- Thornwall free on turn 1 (Thorns/Guard), Rose Wrap with the purple die, then leech (Siphon with the gold die), Vulnerable before hits. Win in 7 turns. Again: yes.
+
+## 8. Card reward 3
+- Options: Call Back a Kindness, Collect the Debt (LEECH 1 per 10 VITAE missing), Feeding Mark.
+- Picked: Collect the Debt. Why: first card that pays off lost VITAE. Again: yes, though I rarely lose VITAE so far.

@@ -14,3 +14,6 @@
 6. [sev 3] Card rewards after both fights were "Merciful set" only; a player wanting another family cannot tell how to get it. SEEN shots/032, 040. (Feel note, not a bug.)
 7. [sev 2] A staged card can be undone by tapping it, but no on-screen text says so. SEEN turn 2 of fight 2 (log).
 8. [sev 2] Hand cards overlap; dragging the middle of a visible card picked its neighbour several times (driver drag; GUESS for a finger). SEEN log, shots/030.
+
+9. [sev 3] Momentum: I could not tell what colour a card counts as. Rose Wrap (heart die), Draw the Fever (body die), Word (mind die) lit only two nodes, no surge. The popup says HEART, BODY, MIND but cards show no stance colour. SEEN shots/046-fight3-surge.webp, log fight 3 turn 3. GUESS: momentum reads card colour, not die colour.
+10. [sev 1] Delight: the Thornwall inspect screen explains the corner hexagon numbers ("TWO HEXAGONS"); ux #2 is only true of cards without that note. SEEN shots/044-fight3-thornwall-inspect.webp.
