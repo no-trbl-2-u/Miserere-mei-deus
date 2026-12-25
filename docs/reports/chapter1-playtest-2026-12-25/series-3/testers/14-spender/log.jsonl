@@ -3409,3 +3409,6 @@
 {"t":"2026-12-25T18:41:37.093Z","screen":"/hazard","action":"shot","args":["hazard","river meadow time ran out"],"file":"shots/058-hazard-river-meadow-time-ran-out.webp"}
 {"t":"2026-12-25T18:41:37.191Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
 {"t":"2026-12-25T18:41:38.492Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:41:43.487Z","screen":"/exploration","action":"tap","args":["91","131"]}
+{"t":"2026-12-25T18:41:44.753Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:41:48.098Z","screen":"/exploration","action":"wait","args":["1500"]}
