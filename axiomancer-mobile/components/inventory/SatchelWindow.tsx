@@ -136,12 +136,11 @@ function PaneFace({ pane, emptyLabel, width, height, leaving = false }: FaceProp
     const dim = pane.light === 'dark';
     const spring = width * 0.72;
     const middle = (spring + height - FOOT_HEIGHT) / 2;
-    const testID = (part: string) => (leaving ? undefined : `pane-${part}-${pane.id}`);
     return (
         <>
             <PaneGlass pane={pane} width={width} height={height} />
             {pane.sign !== null && (
-                <View style={[styles.sign, { left: width / 2 - 11, top: spring * 0.66 - 11 }]} testID={testID('sign')}>
+                <View style={[styles.sign, { left: width / 2 - 11, top: spring * 0.66 - 11 }]} testID={leaving ? undefined : `pane-sign-${pane.id}`}>
                     <AxmIcon name={pane.sign} size={SIGN_SIZE} color={AXM.parchment} />
                 </View>
             )}
@@ -163,10 +162,10 @@ function PaneFace({ pane, emptyLabel, width, height, leaving = false }: FaceProp
                             nominal={NAME_SIZE}
                             floor={NAME_FLOOR}
                             numberOfLines={3}
-                            testID={testID('name')}
+                            testID={leaving ? undefined : `pane-name-${pane.id}`}
                         />
                     ) : (
-                        <Text style={[styles.name, styles.emptyName]} testID={testID('name')}>{emptyLabel}</Text>
+                        <Text style={[styles.name, styles.emptyName]} testID={leaving ? undefined : `pane-name-${pane.id}`}>{emptyLabel}</Text>
                     )}
                 </View>
                 <Text style={styles.kind} numberOfLines={1}>{pane.kindLabel}</Text>
@@ -311,7 +310,10 @@ export function SatchelWindow({ vm, selectedRow, onSelectRow, ...rest }: Satchel
                     {vm.sets.map((set) => (
                         <View key={set.laneId} style={styles.set} accessible accessibilityLabel={set.a11yLabel} testID={`satchel-set-${set.laneId}`}>
                             {set.sign !== null && <AxmIcon name={set.sign} size={14} color={AXM.parchment} />}
-                            <Text style={styles.setText}>{`${set.name} ${set.count}`}</Text>
+                            <Text style={styles.setText}>
+                                {`${set.name} `}
+                                <Text style={styles.setCount}>{set.count}</Text>
+                            </Text>
                         </View>
                     ))}
                 </View>
@@ -353,6 +355,8 @@ const useStyles = makeStyles((AXM) => ({
     sets: { flexDirection: 'row', flexWrap: 'wrap', justifyContent: 'center', columnGap: 16, rowGap: 2, marginTop: 6 },
     set: { flexDirection: 'row', alignItems: 'center', gap: 5 },
     setText: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: TYPE_ROLES.eyebrow.fontSize, color: AXM.parchment },
+    // The eyebrow face draws a zero as the letter O, so the count has its own.
+    setCount: { fontFamily: TYPE_ROLES.count.fontFamily, fontSize: TYPE_ROLES.count.fontSize },
     refusal: {
         fontFamily: TYPE_ROLES.rules.fontFamily,
         fontSize: 13,

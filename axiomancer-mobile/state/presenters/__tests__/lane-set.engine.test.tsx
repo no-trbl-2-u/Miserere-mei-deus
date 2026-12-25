@@ -93,6 +93,14 @@ describe('every worn set', () => {
         ]);
     });
 
+    it('a set later in the registry leads when more of it is worn, and the tied rest keep registry order', () => {
+        const thornback = getRelicById('relic-thornback-signet')!;
+        const rod = getEquipmentPieceById('weapon-humbling-rod')!;
+        const vestments = getEquipmentPieceById('armor-mending-vestments')!;
+        const sets = wornSets(playerWith([thornback, RING, CIRCLET, rod, vestments]));
+        expect(sets.map(set => [set.laneId, set.worn])).toEqual([['merciful', 3], ['blood-price', 1], ['defender', 1]]);
+    });
+
     it('a tie goes in registry order, not the order worn', () => {
         expect(wornSets(playerWith([RING, CIRCLET])).map(set => set.laneId)).toEqual(['blood-price', 'merciful']);
     });
