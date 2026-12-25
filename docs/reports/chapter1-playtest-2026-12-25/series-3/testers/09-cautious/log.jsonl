@@ -4034,3 +4034,30 @@
 {"t":"2026-12-25T18:33:51.307Z","screen":"/character","action":"wait","args":["2000"]}
 {"t":"2026-12-25T18:33:51.556Z","screen":"/deck","action":"tap","args":["257","811"]}
 {"t":"2026-12-25T18:33:53.817Z","screen":"/deck","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:33:57.459Z","screen":"/deck","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T18:33:59.748Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:34:02.598Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T18:34:08.624Z","screen":"/exploration","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:34:08.732Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:34:10.515Z","screen":"/exploration","action":"tap","args":["108","358"]}
+{"t":"2026-12-25T18:34:13.240Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:34:14.938Z","screen":"/exploration","action":"note","text":"the Lighthouse (quest step 2)"}
+{"t":"2026-12-25T18:34:15.041Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:34:19.255Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:34:19.321Z","screen":"/cutscene","action":"shot","args":["quest","lighthouse"],"file":"shots/097-quest-lighthouse.webp"}
+{"t":"2026-12-25T18:34:21.426Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:34:23.037Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:34:23.077Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:34:24.698Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:34:24.746Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:34:26.363Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:34:26.415Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:34:30.132Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:34:32.084Z","screen":"/item-reward","action":"shot","args":["quest","lighthouse-reward"],"file":"shots/098-quest-lighthouse-reward.webp"}
+{"t":"2026-12-25T18:34:35.524Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T18:34:39.249Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:34:39.318Z","screen":"/quest","action":"shot","args":["quest","lighthouse-after"],"file":"shots/099-quest-lighthouse-after.webp"}
+{"t":"2026-12-25T18:34:42.984Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T18:34:46.701Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:34:46.804Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:34:51.531Z","screen":"/exploration","action":"wait","args":["4000"]}

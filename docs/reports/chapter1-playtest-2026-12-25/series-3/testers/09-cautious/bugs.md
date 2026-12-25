@@ -13,3 +13,8 @@
 
 ## B3 Map does not redraw after some moves
 - Steps: zoom out the map, then travel to a cleared neighbour (or tap one). Actual: the view and avatar stayed; after reload the avatar was on the new node. Also the banner "previous session crashed" on reload. 3+ times, about 18:05-18:15 (log). SEEN shots 081; the redraw claim is GUESS about the cause (pinch).
+
+## B4 Quest pays a weapon the player already owns
+- Steps: buy Siphoning Blade at Harbour Town; later arrive at the Lighthouse (step 2 reward).
+- Expected: a weapon I do not have, or shillings.
+- Actual: a second Siphoning Blade; the page says wearing it "takes off Siphoning Blade, which returns to the satchel". 1 of 1. SEEN shots 070, 098.
