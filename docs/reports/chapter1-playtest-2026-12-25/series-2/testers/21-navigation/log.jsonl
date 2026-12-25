@@ -3551,3 +3551,107 @@
 {"t":"2026-12-25T13:22:08.365Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T13:22:11.108Z","screen":"/exploration","action":"wait","args":["2000"]}
 {"t":"2026-12-25T13:22:11.255Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:22:16.555Z","screen":"/exploration","action":"note","text":"road continues west from Boat Sheds"}
+{"t":"2026-12-25T13:22:16.598Z","screen":"/exploration","action":"tap","args":["88","378"]}
+{"t":"2026-12-25T13:22:19.840Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:22:19.989Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:22:21.622Z","screen":"/exploration","action":"note","text":"pan to see west of the boat sheds"}
+{"t":"2026-12-25T13:22:22.785Z","screen":"/exploration","action":"drag","args":["60","420","330","420","700"]}
+{"t":"2026-12-25T13:22:25.054Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:22:25.172Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:22:27.930Z","screen":"/exploration","action":"note","text":"zoom out over the western side"}
+{"t":"2026-12-25T13:22:28.685Z","screen":"/exploration","action":"pinch","args":["195","420","0.55"]}
+{"t":"2026-12-25T13:22:31.430Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:22:31.579Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:22:35.434Z","screen":"/exploration","action":"note","text":"look for a quest log among the bottom tabs"}
+{"t":"2026-12-25T13:22:35.509Z","screen":"/memoir","action":"tap","args":["175","811"]}
+{"t":"2026-12-25T13:22:38.343Z","screen":"/memoir","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:22:38.809Z","screen":"/memoir","action":"look","args":[]}
+{"t":"2026-12-25T13:22:40.795Z","screen":"/story","action":"tap","args":["The boat on the rocks"]}
+{"t":"2026-12-25T13:22:43.514Z","screen":"/story","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:22:43.611Z","screen":"/story","action":"shot","args":["journal","book-of-deeds-story"],"file":"shots/170-journal-book-of-deeds-story.webp"}
+{"t":"2026-12-25T13:22:43.643Z","screen":"/story","action":"look","args":[]}
+{"t":"2026-12-25T13:22:47.838Z","screen":"/story","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T13:22:50.561Z","screen":"/story","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:22:50.586Z","screen":"/story","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:22:53.311Z","screen":"/story","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:22:53.363Z","screen":"/story","action":"look","args":[]}
+{"t":"2026-12-25T13:22:55.005Z","screen":"/story","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T13:22:57.835Z","screen":"/memoir","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:22:58.026Z","screen":"/memoir","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T13:23:00.876Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:23:01.013Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:23:03.870Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:23:04.055Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:23:07.088Z","screen":"/exploration","action":"note","text":"check south road from Boat Sheds"}
+{"t":"2026-12-25T13:23:07.134Z","screen":"/exploration","action":"tap","args":["126","476"]}
+{"t":"2026-12-25T13:23:10.465Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:23:10.671Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:23:13.491Z","screen":"/exploration","action":"tap","args":["178","444"]}
+{"t":"2026-12-25T13:23:16.818Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:23:17.005Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:23:22.524Z","screen":"/exploration","action":"note","text":"west neighbour of Boat Sheds, exact target"}
+{"t":"2026-12-25T13:23:22.574Z","screen":"/exploration","action":"tap","args":["100","382"]}
+{"t":"2026-12-25T13:23:25.864Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:23:26.137Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:23:28.865Z","screen":"/exploration","action":"note","text":"test tap on Fishing Hamlet, east"}
+{"t":"2026-12-25T13:23:28.931Z","screen":"/exploration","action":"tap","args":["274","386"]}
+{"t":"2026-12-25T13:23:32.738Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:23:33.093Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:23:35.291Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:23:38.075Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:23:38.353Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:23:42.109Z","screen":"/exploration","action":"tap","args":["117","406"]}
+{"t":"2026-12-25T13:23:45.472Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:23:45.617Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:23:48.476Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:23:48.610Z","screen":"/exploration","action":"tap","args":["257","489"]}
+{"t":"2026-12-25T13:23:51.904Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:23:52.170Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:23:54.843Z","screen":"/exploration","action":"tap","args":["127","477"]}
+{"t":"2026-12-25T13:23:58.132Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:23:58.391Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:24:02.192Z","screen":"/exploration","action":"tap","args":["274","386"]}
+{"t":"2026-12-25T13:24:05.476Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:24:05.601Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:24:08.464Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:24:08.752Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:24:13.677Z","screen":"/exploration","action":"note","text":"south-west road from Fishing Hamlet"}
+{"t":"2026-12-25T13:24:13.726Z","screen":"/exploration","action":"tap","args":["100","458"]}
+{"t":"2026-12-25T13:24:17.508Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:24:17.820Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:24:20.058Z","screen":"/exploration","action":"note","text":"far west road from Fishing Hamlet"}
+{"t":"2026-12-25T13:24:20.107Z","screen":"/exploration","action":"tap","args":["22","393"]}
+{"t":"2026-12-25T13:24:23.894Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:24:24.289Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:24:26.207Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:24:29.497Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:24:29.795Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:24:32.759Z","screen":"/exploration","action":"note","text":"west of the chapel on the cliff"}
+{"t":"2026-12-25T13:24:32.829Z","screen":"/exploration","action":"tap","args":["76","371"]}
+{"t":"2026-12-25T13:24:36.617Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:24:36.873Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:24:38.808Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:24:42.153Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:24:42.474Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:24:44.525Z","screen":"/exploration","action":"note","text":"continue west"}
+{"t":"2026-12-25T13:24:44.572Z","screen":"/exploration","action":"tap","args":["105","351"]}
+{"t":"2026-12-25T13:24:48.359Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:24:48.703Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:24:50.472Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:24:53.812Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:24:54.204Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:24:56.404Z","screen":"/exploration","action":"note","text":"gold quest node on the western headland"}
+{"t":"2026-12-25T13:24:56.454Z","screen":"/exploration","action":"tap","args":["111","361"]}
+{"t":"2026-12-25T13:25:00.298Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:25:00.538Z","screen":"/exploration","action":"shot","args":["map","west-quest-node"],"file":"shots/171-map-west-quest-node.webp"}
+{"t":"2026-12-25T13:25:00.755Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:25:03.575Z","screen":"/quest","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:25:08.291Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:25:08.372Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T13:25:12.920Z","screen":"/quest","action":"note","text":"lighthouse still asks for The Paid Key; leave"}
+{"t":"2026-12-25T13:25:12.973Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T13:25:17.257Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:25:17.446Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:25:20.270Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:25:20.536Z","screen":"/exploration","action":"look","args":[]}
