@@ -12,3 +12,4 @@
 11. Level 2 stat: HEART (THORNS and LEECH scale with heart) over MIND (GUARD).
 12. Quay-Crab (L3): spare dice on GUARD/THORNS before a DANGER turn; foe died to THORNS on its own strike. Deck kept at 14 cards: took nothing (Absolve at Dawn / Shed the Shell / Callus).
 13. Net-Mender (pier): with all four dice turn 1, Rose Wrap paid + Draw + Word built the surge chain; LEECH and THORNS closed it. Took nothing.
+14. Hazard (The Wreck): Unbroken Oath paid first, then Iron Grip with red die; my die drop missed and APPLY locked the card with no die. Fell short (77%), lost 1 VITAE, gained XP and 2 potions. Would check the die is on the card before APPLY.

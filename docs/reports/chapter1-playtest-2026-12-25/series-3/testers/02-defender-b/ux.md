@@ -8,3 +8,4 @@
 - Fight: TANGLE message appears only after a card is staged ("tangled, the next cards cannot use their FREE line"). Good wording, but the status icon alone did not warn me. Severity 1.
 - A die the card cannot take: "no staged card can take this die" is clear. The card face does not show which colour die it needs at a glance. Severity 2.
 - Level up: sheet shows "MAX VITAE +0" before a point is placed, then +6; fine, but the COMMIT button sits mid-screen next to "keep deliberating"; clear. No problem.
+- Hazard: APPLY on a staged card with no die locks it for good, no warning. Expected a confirm or an unstage. Severity 3. shots/041. Fix: let APPLY without a die be undone before CONFIRM.

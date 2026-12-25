@@ -1140,3 +1140,54 @@
 {"t":"2026-12-25T17:13:05.751Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:13:05.751Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:13:08.755Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:13:17.751Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:13:19.806Z","screen":"/exploration","action":"tap","args":["132","165"]}
+{"t":"2026-12-25T17:13:21.606Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:13:26.859Z","screen":"/exploration","action":"drag","args":["80","420","260","420","500"]}
+{"t":"2026-12-25T17:13:29.084Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:13:29.434Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:13:31.745Z","screen":"/exploration","action":"tap","args":["71","142"]}
+{"t":"2026-12-25T17:13:33.474Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:13:36.232Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:13:39.458Z","screen":"/cutscene","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:13:39.562Z","screen":"/cutscene","action":"shot","args":["hazard","wreck"],"file":"shots/039-hazard-wreck.webp"}
+{"t":"2026-12-25T17:13:41.117Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:13:42.341Z","screen":"/cutscene","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:13:42.382Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:13:43.613Z","screen":"/cutscene","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:13:43.646Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:13:44.502Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:13:44.503Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:13:46.369Z","screen":"/hazard","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:13:48.116Z","screen":"/hazard","action":"tap","args":["195","604"]}
+{"t":"2026-12-25T17:13:50.350Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:13:50.461Z","screen":"/hazard","action":"shot","args":["hazard","wreck-board"],"file":"shots/040-hazard-wreck-board.webp"}
+{"t":"2026-12-25T17:13:50.534Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:13:57.301Z","screen":"/hazard","action":"note","text":"hazard: Oath powered first for 6/6 + draw"}
+{"t":"2026-12-25T17:13:57.909Z","screen":"/hazard","action":"drag","args":["195","740","195","560","300"]}
+{"t":"2026-12-25T17:13:59.172Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:14:00.826Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:14:03.659Z","screen":"/hazard","action":"drag","args":["161","440","195","570","300"]}
+{"t":"2026-12-25T17:14:04.696Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:14:04.799Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:14:06.053Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:14:09.180Z","screen":"/hazard","action":"note","text":"Grip+red 9, SureFooting free 4, Headlong free 2 = 27"}
+{"t":"2026-12-25T17:14:09.792Z","screen":"/hazard","action":"drag","args":["195","740","195","560","300"]}
+{"t":"2026-12-25T17:14:10.831Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:14:11.475Z","screen":"/hazard","action":"drag","args":["230","440","195","570","300"]}
+{"t":"2026-12-25T17:14:12.526Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:14:15.374Z","screen":"/hazard","action":"drag","args":["195","440","234","560","300"]}
+{"t":"2026-12-25T17:14:16.413Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:14:16.511Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:14:17.549Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:14:24.048Z","screen":"/hazard","action":"note","text":"Grip locked without die (UX): cannot reach 27; add SureFooting and confirm"}
+{"t":"2026-12-25T17:14:24.088Z","screen":"/hazard","action":"shot","args":["hazard","locked-grip"],"file":"shots/041-hazard-locked-grip.webp"}
+{"t":"2026-12-25T17:14:24.691Z","screen":"/hazard","action":"drag","args":["294","750","195","560","300"]}
+{"t":"2026-12-25T17:14:25.728Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:14:25.795Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T17:14:29.034Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:14:29.117Z","screen":"/hazard","action":"shot","args":["hazard","result"],"file":"shots/042-hazard-result.webp"}
+{"t":"2026-12-25T17:14:33.439Z","screen":"/hazard","action":"tap","args":["195","656"]}
+{"t":"2026-12-25T17:14:33.922Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:14:33.927Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:14:36.892Z","screen":"/exploration","action":"wait","args":["2500"]}
