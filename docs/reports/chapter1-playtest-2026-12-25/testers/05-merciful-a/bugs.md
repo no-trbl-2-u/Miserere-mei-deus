@@ -9,3 +9,7 @@
 ## B2 Fight cannot be won: hand fills with Barnacle cards (sev 4) SEEN
 Steps: fight Coralback (Upper Town, level 3), play normally, play out or keep cards until foe adds Barnacles. Expected: a way to clear them or draw. Actual: Barnacles return to hand after APPLY (free or die), hand grows 5, 6, 7, no new cards drawn (draw pile stays 14), no SCRAP target on screen although the hint says "drag a card onto SCRAP", no flee. Only END remains.
 How often: once so far. Screenshots: shots/*fight8-five-barnacles, *fight8-six-barnacles. No page error seen.
+Follow-up: reload left the save intact; the same foe returned at its intro (full VITAE) with ENTER COMBAT / WITHDRAW. The softlocked fight ended at 90/170 VITAE, foe 26.
+
+## B3 "previous session crashed" banner after a reload (sev 2) SEEN
+The report is only an audio error: "The play() request was interrupted by a call to pause()". This page error also fires often during normal play (see log.jsonl). Screenshot shots/078-reload-crash-banner.webp.
