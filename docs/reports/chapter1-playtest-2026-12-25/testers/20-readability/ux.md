@@ -20,3 +20,7 @@
 - S4 Combat: the dove button (44x44, icon only, "4" badge) fired on one tap: spent 4 Conviction and healed the foe 7 (MERCY). No label, no confirm, no undo. I tapped it only to find out what it was. shots/040-042. Fix: caption "MERCY", show effect before spending.
 - S4 Combat: hand cards overlap (125px wide, 58-78px apart); a drag from a card's centre takes the card on top of it. It made me play Rose Wrap by accident (costs VITAE each turn). shots/033. Fix: lift the touched card / less overlap / confirm Globals.
 - S3 Reward: card faces are 110px wide with rules text a few px tall; unreadable until long-press. shots/044. A tap only ticks; long-press opens the reader and nothing says so.
+- S2 Map preview: BACK 106x36 and TRAVEL HERE 164x36, under 44 high. shots/049.
+- S3 Combat: the middle strip (momentum button, APPLY, IN PLAY) moves up and down between states (y 397-460). A tap aimed at APPLY opened the MOMENTUM help instead (twice). shots/056. Fix: keep fixed rows.
+- S3 Combat: dice are Heart / Body / Mind but only colour says which (diamond glyph identical); names show only in help popup and the APPLY button.
+- Delight: MOMENTUM and status popups are large, high-contrast, plain words.
