@@ -85,3 +85,9 @@ Fell short: -12 VITAE, -5 max until rest, +10 XP, minor potion. Again: no; avoid
 
 ## D28 Cliff-top rest: rest (+7) vs upgrade a card (free)
 Picked: upgrade Grace Called Due (MERCY 8 to 9). Why: VITAE 166/173, burst card. Again: yes.
+
+## D29 Fight 10 (The Wrecker, elite 240, "Bait" punishes guard)
+MERCY bursts did most of the damage (summary: mercy 225 of 347). Skipped guard while Bait showed; Vigil+, Offer of Peace, Grace+ (62 burst). Ended 113/182. Again: yes.
+
+## D30 Spare or Finish the Wrecker
+Picked: Spare. Why: Merciful persona. Result: +52 shillings, "Vigil+ becomes Pin with Lightning" (my upgraded Merciful engine card replaced, unasked). Again: no, unless the trade is shown first.

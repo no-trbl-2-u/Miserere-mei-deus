@@ -51,3 +51,5 @@ Back lanes, 12/18 force. Screenshots shots/069-hazard-backlanes-result.webp.
 
 ## U17 Hazard result "0% of the goal" after filling about half the Force meter; the escape requirement zeroing the score is not explained (sev 3). shots/085-hazard-chapel-result.webp
 ## U18 Three timed hazards: all failed. Drag + tiny overlapping cards cost most of the 60 s (sev 4 for this tester)
+
+## U19 Spare reward replaces an upgraded card (Vigil+ to "Pin with Lightning") without saying so before the choice (sev 3, shots fight10-mercy-summary)
