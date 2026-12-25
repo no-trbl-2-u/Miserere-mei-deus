@@ -18,3 +18,5 @@ Liked: miss die refused on a card; staged card swaps cleanly; "no die matches yo
 | 11 | fight | a die the card refuses does nothing | the button still reads APPLY FREE; pressing it (by habit) plays the card free | 3 | 064 | after a refused die, keep APPLY disabled or label the refusal |
 | 12 | fight | dragging a card shows an APPLY step | a card with no matching die plays FREE at once on drag (Rose Wrap lost its PAID this way) | 3 | 090 | always stage; confirm |
 | 13 | fight | RADIANCE says it may do nothing | Dawn Bulwark PAID at full VITAE: foe barely moved (heal 0 so hit 0), no warning | 3 | 090 | show "0: you are at full VITAE" on the card |
+| 14 | hazard | time to learn the puzzle | 60 s clock, first ever hazard: card roles (colour, costs, dice) not explained; wrong card staged via overlapping hit areas | 3 | 131-134 | no clock on first hazard; wider fan |
+| 15 | hazard | fell short has a real price | -1 VITAE, +5 XP, a potion: failing costs nothing | 1 | 134 | - |
