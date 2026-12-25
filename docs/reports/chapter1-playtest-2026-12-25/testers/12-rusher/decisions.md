@@ -47,3 +47,9 @@
 
 ## Reward 8
 - Scarred Resolve / Overgrowth / Stay the Hand. Took nothing: no damage.
+
+## Harbour Town
+- Rest 6s (+46 VITAE): yes, cheap.
+- Forge: upgraded Forfeit Strike (16 to 22 deal, 5s) and honed the body die twice (3s each, now 1 boon, 4 mana, 1 miss). Best money spent. Again: yes.
+- Shop: did not buy Siphoning Blade (40s; kept Opening Blade, damage over healing). Removed Rose Wrap (5s): 3 VITAE a turn. Again: yes.
+- Declined Boat-Breaker's Hook (40s + my weapon).

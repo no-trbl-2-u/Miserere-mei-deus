@@ -16,3 +16,6 @@
 6. A free play on a card stages (APPLY - FREE) while a die is live, and a drag meant as free consumed the only red die on Word. Severity 2. SEEN log, fight 3 turn 1.
 7. Level-up screen: COMMIT hidden below the fold (bugs.md 1). Severity 3. SEEN shots/070, 071. Fix: pin COMMIT above the tab bar.
 8. "Tangled" cards sit in a staging area that blocks further play; the way back is a small hex icon with no label. Severity 3. SEEN shots/056, log fight 5. Fix: refuse the drag with a message, or label the button "Return".
+9. Shop carousels did not move on a horizontal drag; only tapping the side item worked. Severity 2. SEEN shots/117-119. Fix: accept swipe.
+10. Blacksmith "BOON / MANA / MISS" die grid is small and the die tabs do not say which cards use them. Severity 1. SEEN shots/120.
+Delight: the forge showed the exact before and after number of an upgrade (DEAL 16 to 22). SEEN shots/122.
