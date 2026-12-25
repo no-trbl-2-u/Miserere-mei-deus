@@ -5,3 +5,4 @@
 - [sev 3] Hazard (Back lanes, shots 047-048): first hazard runs a 60 s timer with new controls (Apply per card, Convert, reserve) and no practice. My blue die attached to nothing and no line said why. Fell short at 66% (SEEN in log 0:58 to 0:11). Fix: untimed first hazard, or say why a die will not attach.
 - [sev 4] Shop: bought the Siphoning Blade (40 shillings); the shop said "Bought", nothing asked to wear it, and the satchel kept the Opening Blade worn. I fought fights 7-9, incl. the elite, without it (SEEN shots 039, 064, 065). Fix: "Wear it now?" on purchase, or a badge on the satchel.
 - [sev 1] Satchel potion: USE then a second DRINK confirm; a preview line "32 -> 47" is clear.
+- [sev 2] Hazard: a red die will not attach to a card with a yellow/wild frame and nothing says why (second time, River meadow).
