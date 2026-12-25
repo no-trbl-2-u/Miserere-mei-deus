@@ -11,3 +11,5 @@
 - Character select: "Fumbling Squire trying to hold the line". Missing full stop; comic tone clashes with the psalm and the intro. The same hero is called "The Chosen".
 - Leech tooltip: "...the other side heals it, so race a LEECH on you." Unclear.
 - Tone: Draw the Fever art is bright anime; every other card and scene is dark engraving. shots/026.
+- Victory 2 text: "A small blow is enough. It spent its life climbing toward a fire, and carried one on its back the whole way, and that one never warmed it either." Very good.
+- Field cutscene: "Between the grey fields lie the old who walked out..." "Between the fields lie the old" is hard to parse (the old people, dead?).

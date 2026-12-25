@@ -16,3 +16,8 @@
 - SEEN shots/017: tap a node, read its name and story, then BACK or TRAVEL HERE. No accidental moves.
 - SEEN shots/028: staged card with "APPLY · BODY DIE" is clear.
 - SEEN cutscene: the gallows text ("walking in file toward a fire that is not there") is very good.
+
+## Added after fight 2
+12. SEEN shots/043-044. Cutscene: "...the old who walked out to glean one hungry winter and sat down. Something is moving among them" then the foe is a Coralback (a reef crab) in a grey field. GUESS: fight does not match the place. Sev 2.
+13. SEEN log ~09:2x. Cards overlap in hand; dragging picks the neighbour (Barnacle, Ward, Blow staged by mistake several times). Sev 2. Fix: lift the touched card before drag.
+14. SEEN. "the jar holds 2 souls." / "5 souls" shown under the map, never explained. Sev 2.
