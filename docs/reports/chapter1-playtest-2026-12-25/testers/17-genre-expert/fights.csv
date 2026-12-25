@@ -9,3 +9,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Brine-Widow (level 5)",2,16,158,158,6,win,0,low,hand
 "Coralback (level 5)",3,15,160,148,3,win,0,low,hand
 "Bilge-Stalker (level 6)",3,16,152,155,4,win,0,low,hand
+The Glass-Boy (elite),4,17,170,168,3,win,0,low,hand

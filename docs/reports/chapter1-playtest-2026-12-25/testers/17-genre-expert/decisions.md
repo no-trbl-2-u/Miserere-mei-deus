@@ -81,3 +81,5 @@
 
 ## 26. Cliff Road: rest (6 VITAE) or upgrade a card
 - Upgraded Blood for Blood (max 12 to 15) at full health. Would do again.
+27. Elite Glass-Boy (L7, 240): stack MERCY (Offer x2, Twin Mending, dove), Call Back a Kindness to replay, Vulnerable 200% (Word + Crack the Armour). Burst took it from 234 to 0 in one foe turn. Strongest combo seen.
+28. Glass-Boy reward: Dumbling Rod worn (Vulnerable special). Card: Absolve at Dawn over Steady Pulse and a 2nd Blood for Blood (repeat RADIANCE 7 while foe has MERCY).

@@ -22,3 +22,4 @@
 | 12 | combat | die faces explained before the first fight | "1 BOON, 2 MANA, 3 MISS" is only shown at the blacksmith, mid-chapter (SEEN) | 3 | 093 | show it in the first fight |
 | 13 | shop | browse all cards for sale | a 5-card carousel shows one and a half cards; gear and cards share one unlabeled toggle (SEEN) | 2 | 087 | list them |
 | 14 | hazard | drop a die on a chosen staged card | die drags and APPLY taps at 390x844 moved or un-staged other cards; I lost both hazards on fumbling, not choice (SEEN, shots 102-103) | 3 | 102 | bigger targets; tap die then tap card; pause the clock while dragging |
+| combat, X picker (Blood for Blood) | tapping + raises X | the - and + buttons are 18x18 px; my taps 9 px off centre did nothing and the card fired at X=1 | 2 | 121 | bigger +/- targets (44 px) |
