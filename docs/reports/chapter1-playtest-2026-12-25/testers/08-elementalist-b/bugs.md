@@ -6,8 +6,8 @@
 5. Shop remove card shows an internal id: "Refused: Cannot remove 'df-e-09c': the deck is at its floor of 10 cards". Steps: Harbour Town shop, REMOVE A CARD, tap Rose Wrap with a 10-card deck. Expected: card name, and the option disabled up front. SEEN once. shots/061-bug-shop-raw-id.webp. No page error.
 6. False "previous session crashed" banner. Page error "AbortError: The play() request was interrupted by a call to pause()" fires about once per fight (log.jsonl 09:04:07 onward) and after a reload the map shows "previous session crashed - view / copy report". Expected: audio interrupt ignored. shots/070-bug-crash-banner.webp. Web build only seen.
 
-## Upgrade picker reports a different card
-- Steps: rest node, UPGRADE A CARD, tap the rightmost icon (Blow, DEAL 5->7 shown), hold HOLD. Expected: "Blow upgraded". Actual: "Wood upgraded". How often: once. GUESS: tapping an off-centre icon then holding selects the carousel centre card. Screenshot: shots/144, 146.
+## Upgrade picker reports a different card (WITHDRAWN)
+- Cause was the tester: each tap on an off-centre icon rotates the carousel, and "Word" was misread as "Wood".
 
 ## Drag on a FREE card plays it at once
 - Steps: with no matching die, drag a card upward. Expected: stage with APPLY FREE, as when a die matches. Actual: card plays immediately (GLOBAL card Rose Wrap went into play by accident). How often: every time. Screenshot: shots/151.
