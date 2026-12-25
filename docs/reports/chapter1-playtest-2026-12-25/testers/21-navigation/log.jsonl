@@ -2515,3 +2515,25 @@
 {"t":"2026-12-25T10:04:03.866Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:04:07.460Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T10:04:07.923Z","screen":"/exploration","action":"shot","args":["map","at-meadow"],"file":"shots/235-map-at-meadow.webp"}
+{"t":"2026-12-25T10:04:14.962Z","screen":"/exploration","action":"tap","args":["270","215"]}
+{"t":"2026-12-25T10:04:17.586Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:04:18.447Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T10:04:20.181Z","screen":"/exploration","action":"wait","args":["600"]}
+{"t":"2026-12-25T10:04:20.579Z","screen":"/exploration","action":"tap","args":["346","363"]}
+{"t":"2026-12-25T10:04:23.225Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:04:26.000Z","screen":"/cache","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T10:04:31.727Z","screen":"/cache","action":"wait","args":["5000"]}
+{"t":"2026-12-25T10:04:34.619Z","screen":"/cache","action":"shot","args":["reward","riverbank"],"file":"shots/236-reward-riverbank.webp"}
+{"t":"2026-12-25T10:04:34.619Z","screen":"/cache","action":"note","text":"goods"}
+{"t":"2026-12-25T10:04:34.637Z","screen":"/cache","action":"tap","args":["316","502"]}
+{"t":"2026-12-25T10:04:37.865Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:04:38.027Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T10:04:42.081Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:04:42.439Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:04:45.250Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:04:45.824Z","screen":"/exploration","action":"shot","args":["map","at-riverbank"],"file":"shots/237-map-at-riverbank.webp"}
+{"t":"2026-12-25T10:04:50.391Z","screen":"/exploration","action":"tap","args":["191","338"]}
+{"t":"2026-12-25T10:04:54.082Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:04:54.445Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:04:57.197Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:04:58.082Z","screen":"/exploration","action":"shot","args":["map","back-at-meadow"],"file":"shots/238-map-back-at-meadow.webp"}
