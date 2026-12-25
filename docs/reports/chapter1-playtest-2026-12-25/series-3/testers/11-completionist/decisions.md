@@ -9,3 +9,10 @@
 
 ## D3 First reward (Weight of Grace / Hedge Strike / Gentle Debt)
 - Picked Hedge Strike: DEAL+GUARD+THORNS on one common card. Others push MERCY, which heals the foe; unknown payoff for me yet.
+
+## D4 South Fork (map)
+- Options: Field Road, South Fork (both BATTLE). Picked South Fork: side branch first. Got a second Quay-Crab. Again: yes for the reward, the fight repeats.
+
+## D5 Reward 2 (Stay the Hand / Absolve at Dawn / Thorn Lash)
+- Thorn Lash (common, thorns 6 vs attack crabs). MERCY cards still unproven for me.
+- The Open Hand: held 4 to 10 conviction, never cast; it heals the foe (MERCY), payoff only after 3 turns.
