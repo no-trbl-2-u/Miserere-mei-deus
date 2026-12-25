@@ -2316,3 +2316,44 @@
 {"t":"2026-12-25T09:50:36.652Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T09:50:41.042Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T09:50:41.529Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:50:54.263Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T09:50:56.327Z","screen":"/character","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:50:56.706Z","screen":"/character","action":"tap","args":["ASCEND"]}
+{"t":"2026-12-25T09:50:59.128Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:50:59.605Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T09:51:01.007Z","screen":"/character","action":"wait","args":["500"]}
+{"t":"2026-12-25T09:51:01.236Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T09:51:03.004Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:51:04.584Z","screen":"/character","action":"drag","args":["195","520","195","150","800"]}
+{"t":"2026-12-25T09:51:06.717Z","screen":"/character","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:51:09.308Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T09:51:12.652Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:51:12.846Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T09:51:15.200Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:51:15.391Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:51:17.442Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:51:17.678Z","screen":"/exploration","action":"shot","args":["map","level5"],"file":"shots/110-map-level5.webp"}
+{"t":"2026-12-25T09:51:17.980Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:51:20.081Z","screen":"/exploration","action":"tap","args":["104","360"]}
+{"t":"2026-12-25T09:51:22.144Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:51:22.611Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:51:25.103Z","screen":"/exploration","action":"note","text":"Lighthouse quest"}
+{"t":"2026-12-25T09:51:25.348Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:51:30.068Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:51:30.168Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T09:51:32.388Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:51:32.480Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T09:51:34.705Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:51:34.838Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T09:51:37.060Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:51:37.148Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T09:51:40.368Z","screen":"/quest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:51:42.481Z","screen":"/quest","action":"shot","args":["quest","lighthouse"],"file":"shots/111-quest-lighthouse.webp"}
+{"t":"2026-12-25T09:51:42.541Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T09:51:46.464Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:51:46.650Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:51:48.716Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:51:49.198Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:51:52.415Z","screen":"/memoir","action":"tap","args":["175","811"]}
+{"t":"2026-12-25T09:51:54.758Z","screen":"/memoir","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:51:55.031Z","screen":"/memoir","action":"shot","args":["memoir","quests"],"file":"shots/112-memoir-quests.webp"}
