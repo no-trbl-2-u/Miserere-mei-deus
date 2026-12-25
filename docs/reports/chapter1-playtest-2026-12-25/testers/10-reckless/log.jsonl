@@ -3580,3 +3580,43 @@
 {"t":"2026-12-25T10:39:53.915Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:39:59.146Z","screen":"/exploration","action":"wait","args":["5000"]}
 {"t":"2026-12-25T10:39:59.251Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:40:06.222Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T10:40:08.465Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:40:08.624Z","screen":"/character","action":"tap","args":["ASCEND"]}
+{"t":"2026-12-25T10:40:10.902Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:40:11.051Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T10:40:12.608Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:40:14.073Z","screen":"/character","action":"drag","args":["195","700","195","300","600"]}
+{"t":"2026-12-25T10:40:16.331Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:40:16.516Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T10:40:20.274Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:40:20.400Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T10:40:24.184Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:40:24.374Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:40:27.639Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:40:27.755Z","screen":"/exploration","action":"shot","args":["map","lvl5-crossroads"],"file":"shots/146-map-lvl5-crossroads.webp"}
+{"t":"2026-12-25T10:40:27.806Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:40:30.589Z","screen":"/exploration","action":"tap","args":["75","371"]}
+{"t":"2026-12-25T10:40:34.356Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:40:34.520Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:40:36.626Z","screen":"/exploration","action":"note","text":"Cliff Road camp before the tower; never rest: upgrade"}
+{"t":"2026-12-25T10:40:36.821Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:40:41.536Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:40:41.597Z","screen":"/rest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T10:40:46.310Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:40:46.371Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:40:48.375Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T10:40:52.089Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:40:52.192Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:40:54.249Z","screen":"/rest","action":"tap","args":["118","564"]}
+{"t":"2026-12-25T10:40:56.468Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:40:56.558Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:40:59.747Z","screen":"/rest","action":"note","text":"upgrade Strike the Burning"}
+{"t":"2026-12-25T10:41:02.286Z","screen":"/rest","action":"hold","args":["195","662","2500"]}
+{"t":"2026-12-25T10:41:05.497Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:41:05.560Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:41:10.354Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:41:10.455Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:41:13.712Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:41:13.914Z","screen":"/exploration","action":"shot","args":["map","past-cliffroad"],"file":"shots/147-map-past-cliffroad.webp"}
+{"t":"2026-12-25T10:41:14.003Z","screen":"/exploration","action":"look","args":[]}

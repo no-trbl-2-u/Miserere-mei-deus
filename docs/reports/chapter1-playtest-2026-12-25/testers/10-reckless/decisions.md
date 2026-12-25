@@ -28,3 +28,4 @@ Notes: MERCY (Offer of Peace, The Open Hand) heals the foe, then bursts for twic
 | 22 | Back Lanes hazard | risk route | 4 cards, 2 dice | force 18 | 12/18, -3 VITAE, +2 potions | no, read die colours first |
 | 23 | Reward 9 | Bloodletting / Strike the Burning / Hedge Strike | Strike the Burning | attack | taken | yes |
 | 24 | Reward 10 | Feeding Mark / Crimson Pact / Weave the Three / nothing | nothing | no attack card | done | yes |
+| 25 | Cliff Road camp | rest / upgrade | upgrade Strike the Burning | never rest | done | yes |
