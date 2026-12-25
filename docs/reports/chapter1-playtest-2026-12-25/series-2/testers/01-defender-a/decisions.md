@@ -38,3 +38,12 @@ LEECH + Rose Wrap+ (drawn turn 3) + Barbed Wall. Attacks into THORNS ended it. A
 
 ## 13. Reward 4
 Options: Offer of Peace, Absolve at Dawn (rare), Scarred Resolve (all Merciful). Picked: nothing. Note: "1 of 5" lane slot forces Merciful because of the Suppliant's Ring.
+
+## 14. Quay-Crab (Crane Quay, L1 foe 81)
+Gold die on Rose Wrap+ turn 1. THORNS 25 by turn 8. Long (about 9 rounds) but safe. Again: yes, but would push damage earlier.
+
+## 15. Reward 5
+Options: Steady Pulse (rare), Spiked Shell, Briar Surge. Picked: Spiked Shell (GUARD 9, THORNS hit 2x while GUARD holds). Again: yes.
+
+## 16. Level 2 stat point
+Heart (THORNS, LEECH, VULNERABLE scale with it) over Body/Mind.
