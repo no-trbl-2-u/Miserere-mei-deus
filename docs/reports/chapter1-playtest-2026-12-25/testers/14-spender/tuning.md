@@ -1,2 +1,4 @@
 - Fights 1 and 2 (Quay-Crab, Coralback): no danger (158 VITAE kept 151 or more). Coralback ran long only because of no-die turns and Barnacle junk (fights.csv rows 1-2).
 - Fights 3 and 4: still no danger (lowest VITAE about 144 of 158). Leech plus Rose Wrap thorns wins without much choice; no-die turns and Barnacle hands are the only drag (fights.csv rows 3-4).
+- Coralback level 5: seven Barnacle junk cards in one hand (shots/098). It never threatened (147/158) but the fight became END presses. Junk floods are the only slow, boring stretch (fights.csv last row).
+- Harvested healing: Siphoning Blade plus Searing Mend keeps VITAE full; after town no foe could threaten.
