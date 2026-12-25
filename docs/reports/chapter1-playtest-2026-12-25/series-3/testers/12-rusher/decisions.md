@@ -25,3 +25,4 @@
 25. River Meadow hazard: placed UNBROKEN OATH before its die registered, so it locked unpowered. Drag die first and check.
 26. Walled Manor: rest (6), upgrade Blood for Blood, hone MIND x2, temper 3 dice, remove a Blow and a Ward. Goal: burst + thorns for the boss. Again: yes.
 27. West cliff rest at full VITAE: upgraded Blood for Blood. Again: yes.
+28. Boss: Rose Wrap++ early, both Blood for Blood at max X under VULNERABLE, keep Barnacles falling with red-die plays. Won first try. Again: yes.
