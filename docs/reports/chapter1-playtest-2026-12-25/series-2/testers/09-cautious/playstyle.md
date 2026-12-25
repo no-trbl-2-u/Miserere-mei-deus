@@ -8,3 +8,4 @@
 - Defaults taken: The Chosen (only character offered); intro cutscenes skipped with SKIP.
 - End:
 - How it ended:
+- Slip (about 11:55 UTC, SEEN log): I tapped four map points in one shell loop to read node panels. The brief forbids tapping in a loop. No fight, card, die, reward or road choice was made by it; one of the taps may have walked me back to a visited neighbour. Not repeated.

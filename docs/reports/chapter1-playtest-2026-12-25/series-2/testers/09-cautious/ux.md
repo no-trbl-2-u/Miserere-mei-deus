@@ -6,3 +6,4 @@
 - (2) combat: with 6 dice the tray wraps into two rows that overlap the foe art; die positions jump mid-turn. SEEN shots/022.
 - (2) combat: TANGLE blocks the free line; the reason appears only after staging a card (chip reads "# 1"). SEEN shots/029. Fix: mark cards that cannot FREE-play.
 - Delight: Open Hand long-press explains the clock and burst plainly.
+- (3) level up: COMMIT is below the fold with no hint; the draft stays on screen and looks spent (0/1) but nothing is saved until COMMIT. HOWTOPLAY warned; without it I would have left. SEEN shots/039. Fix: pin COMMIT.

@@ -17,3 +17,8 @@
 ## Fight 4, Coralback (Harbour Steps, level 4)
 - LEECH + Steady Pulse + Open Hand. 9 rounds, no VITAE lost. Barnacles jam the hand; drop them with a red (body) die on any card. Again: yes, but it is slow.
 - Reward: took nothing.
+- Level 2: +1 Mind (guard/heal scaling, +6 VITAE) over Heart/Body. Again: yes.
+
+## Fight 5, Bilge-Stalker (Bridge Approach, level 5, 105 VITAE)
+- LEECH + MERCY clock + FREE guards. 9 rounds, VITAE low point 154, ended 164.
+- Mercy check: Spare vs Finish. Spared (cautious; +23 shillings, no XP, no card). Again: no, XP matters more for level safety.
