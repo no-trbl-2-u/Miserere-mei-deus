@@ -76,3 +76,5 @@
 - 75s, combined meter 13. Staged cards; two had NEGATIVE free values (dragged back). Locked three at 8/13. Fell short 61%: +15 XP, potion, -2 VITAE.
 ## D35 Walled Manor
 - Rest (6): full 177/177; the -5 max scar did NOT lift (inn). Shop: Bulwark Mace and Mending Vestments skipped (Harness better). Removed one Ward (20). Anvil: Polished Shell+ (GUARD 8, REFLECT 70%), body die honed. 96 shillings left.
+## D36 Finding the Keep Gate, West Cliff Road rest
+- The keep road starts at the crossroads by the windmill; took many taps to find (see ux.md). Rest node at full VITAE: upgraded Rose Wrap again (++: THORNS 5).
