@@ -1118,3 +1118,52 @@
 {"t":"2026-12-25T09:20:42.132Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T09:20:42.366Z","screen":"/exploration","action":"shot","args":["map","level2"],"file":"shots/023-map-level2.webp"}
 {"t":"2026-12-25T09:20:42.479Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:20:59.968Z","screen":"/exploration","action":"tap","args":["261","186"]}
+{"t":"2026-12-25T09:21:02.725Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:21:02.950Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:21:06.622Z","screen":"/exploration","action":"drag","args":["100","330","280","360","500"]}
+{"t":"2026-12-25T09:21:08.179Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:21:08.322Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:21:10.510Z","screen":"/exploration","action":"tap","args":["162","186"]}
+{"t":"2026-12-25T09:21:13.276Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:21:13.503Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:21:15.529Z","screen":"/exploration","action":"shot","args":["map","wreck-preview"],"file":"shots/024-map-wreck-preview.webp"}
+{"t":"2026-12-25T09:21:15.743Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:21:18.965Z","screen":"/cutscene","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:21:19.050Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T09:21:22.277Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:21:22.353Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:21:24.882Z","screen":"/hazard","action":"shot","args":["hazard-wreck","intro"],"file":"shots/025-hazard-wreck-intro.webp"}
+{"t":"2026-12-25T09:21:24.980Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T09:21:26.916Z","screen":"/hazard","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:21:27.050Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:21:33.070Z","screen":"/hazard","action":"note","text":"hazard: stage Oath (draw 2), Iron Grip, Dive; then dice to Oath and Grip"}
+{"t":"2026-12-25T09:21:33.678Z","screen":"/hazard","action":"drag","args":["195","750","195","570","250"]}
+{"t":"2026-12-25T09:21:35.025Z","screen":"/hazard","action":"drag","args":["243","760","195","570","250"]}
+{"t":"2026-12-25T09:21:36.092Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T09:21:36.253Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:21:39.224Z","screen":"/hazard","action":"drag","args":["231","415","235","560","300"]}
+{"t":"2026-12-25T09:21:40.274Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T09:21:40.923Z","screen":"/hazard","action":"drag","args":["158","415","158","560","300"]}
+{"t":"2026-12-25T09:21:42.071Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T09:21:42.206Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:21:45.256Z","screen":"/hazard","action":"tap","args":["155","636"]}
+{"t":"2026-12-25T09:21:46.039Z","screen":"/hazard","action":"tap","args":["233","636"]}
+{"t":"2026-12-25T09:21:47.290Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T09:21:47.499Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:21:53.808Z","screen":"/hazard","action":"note","text":"Sure Footing free +4, Headlong Dive free +2 = 27"}
+{"t":"2026-12-25T09:21:54.423Z","screen":"/hazard","action":"drag","args":["294","760","195","570","250"]}
+{"t":"2026-12-25T09:21:55.690Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T09:21:56.357Z","screen":"/hazard","action":"drag","args":["96","760","195","570","250"]}
+{"t":"2026-12-25T09:21:57.602Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T09:21:57.800Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:21:59.762Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T09:22:03.499Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:22:03.608Z","screen":"/hazard","action":"shot","args":["hazard-wreck","result"],"file":"shots/026-hazard-wreck-result.webp"}
+{"t":"2026-12-25T09:22:03.717Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:22:08.466Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T09:22:08.949Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T09:22:08.950Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T09:22:11.727Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:22:11.956Z","screen":"/exploration","action":"shot","args":["map","after-wreck"],"file":"shots/027-map-after-wreck.webp"}
+{"t":"2026-12-25T09:22:12.069Z","screen":"/exploration","action":"look","args":[]}

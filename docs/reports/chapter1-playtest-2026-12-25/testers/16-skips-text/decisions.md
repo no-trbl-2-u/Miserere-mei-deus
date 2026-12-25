@@ -11,3 +11,5 @@ Options: Overflowing Cup, Kindled Prayer, Raised Stakes. Picked: Overflowing Cup
 Picked: Spare. Why: green button, my reward cards are the Merciful set. Result: +14 shillings, +9 mercy bonus, no card reward shown. Again: yes.
 ## 6. Reward at level 2
 Options: Scarred Resolve, Hedge Strike, Absolve at Dawn (rare). Picked: Absolve at Dawn. Why: rare, pairs with mercy from Overflowing Cup.
+## 7. Hazard: The Wreck
+Staged Unbroken Oath + Iron Grip with the two dice (21), then Sure Footing and Headlong Dive free (27), confirm. Result: cleared, +XP, Greater Healing Potion, +12 shillings. Again: yes.
