@@ -42,3 +42,6 @@
 - Options: fight at level 2 now, or look for more XP first (no other open battle found). Fought. LEECH from two Draw the Fever+ and Siphon did most of it; DANGER never landed hard. Win, 167/170.
 - Drop: Humbling Rod (DEAL +2 above half foe VITAE, special VULNERABLE). Wore it over Opening Blade.
 - Reward: Open Vein / Steady Pulse / Blood for Blood. Picked Blood for Blood for burst.
+
+## Level 3 stat point
+- HEART (LEECH scales with it). Body was level 2.
