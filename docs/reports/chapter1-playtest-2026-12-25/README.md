@@ -11,6 +11,7 @@ For study only. Do not merge.
 - A first launch of tester 01 ran inside the lead's container by mistake; it was stopped before playing and its empty folder removed.
 
 - 09:49 UTC: tester 16 stopped early for "session length"; sent back once.
+- 09:56 UTC: tester 23 stopped by its own choice; sent back once.
 
 ## Defaults the lead chose
 
