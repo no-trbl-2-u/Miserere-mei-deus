@@ -51,3 +51,4 @@
 - Meant the goods; my tap hit the card button. The card (Gentle Debt, MERCY 4, DRAW 1) was added with no preview or decline. Would pick goods.
 - Fight 16 (Saltwick Swarm): LEECH stacks plus THORNS. 161/196 to 0 with almost no damage taken. Reward three rares: took nothing (deck stays 13).
 - Quest step 1 reward: Ruby Signet, worn (HEART +5). No SACRIFICE cards, so its signature is unused.
+- Map note: taps at screenshot coordinates miss (the look image is half size). Several "map taps ignored" notes in log.jsonl were my error, not the game.

@@ -95,3 +95,4 @@
 - Reward rares use undefined terms (SEEN shots/140): "Bind the Three: if the foe has 2 or more elements" does not say what an element on a foe is; "Blood for Blood: SACRIFICE X (max 12)" does not say from what. Severity 2. Fix: tappable keyword help on the reward screen.
 - Quest relic card (Ruby Signet, SEEN shots/*reward-ruby-signet) says "Lane: Blood Price (while worn)"; "Lane" is never explained. Severity 2. Fix: say what the lane adds to rewards or shops.
 - Delight: the camp scene (boy called the rocks, the master coils the bow line) is short, clear and gives a reason for the quest. SEEN shots/*camp-arrival.
+- Reward header "Merciful set, 2 of 3: one card from Merciful." (SEEN log): the word "set" is not explained on the reward screen. Severity 2.
