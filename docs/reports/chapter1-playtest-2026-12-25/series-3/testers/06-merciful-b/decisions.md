@@ -29,3 +29,4 @@
 27. Wrecker elite: ended turns without GUARD on the Bait; stacked LEECH + MERCY + Absolve. 240 VITAE, lowest health about 159/176.
 28. Wrecker drop Siphoning Blade: satchel, kept Opening Blade (+2 Conviction special feeds Open Hand).
 29. Reward: second Steady Pulse over Open Vein / Blood for Blood.
+30. Lighthouse: accepted The Paid Key; duplicate Siphoning Blade to satchel.

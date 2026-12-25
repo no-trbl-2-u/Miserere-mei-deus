@@ -13,3 +13,9 @@
 - Expected: the blank die becomes a usable die (card says CONVERT blank to mana, ALL when powered).
 - Actual: die row still shows 1 blank, 1 ready, 1 spent. Seen once. GUESS: may convert only at a later step; screen gives no feedback.
 - Screenshot: see log 17:5x.
+
+## Quest step 2 pays a weapon already held
+- Steps: take the Siphoning Blade from the Wrecker elite (to satchel), then reach the Lighthouse.
+- Expected: a different reward, or no duplicate.
+- Actual: "Payment for the Breakwater: Siphoning Blade" again. Seen once.
+- Screenshot: shots (duplicate-blade), and shots/140.

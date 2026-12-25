@@ -2687,3 +2687,34 @@
 {"t":"2026-12-25T18:03:39.357Z","screen":"/character","action":"wait","args":["2000"]}
 {"t":"2026-12-25T18:03:39.516Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T18:03:42.262Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:03:48.861Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T18:03:52.883Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:03:52.989Z","screen":"/exploration","action":"shot","args":["map","after-wrecker"],"file":"shots/142-map-after-wrecker.webp"}
+{"t":"2026-12-25T18:03:59.461Z","screen":"/exploration","action":"tap","args":["110","360"]}
+{"t":"2026-12-25T18:04:01.687Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:04:06.734Z","screen":"/exploration","action":"note","text":"Lighthouse: step 2"}
+{"t":"2026-12-25T18:04:06.843Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:04:10.552Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:04:10.715Z","screen":"/cutscene","action":"tap","args":["195","420"]}
+{"t":"2026-12-25T18:04:12.124Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:04:12.151Z","screen":"/cutscene","action":"tap","args":["195","420"]}
+{"t":"2026-12-25T18:04:13.559Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:04:13.584Z","screen":"/cutscene","action":"tap","args":["195","420"]}
+{"t":"2026-12-25T18:04:14.993Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:04:15.017Z","screen":"/cutscene","action":"tap","args":["195","420"]}
+{"t":"2026-12-25T18:04:16.426Z","screen":"/item-reward","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:04:16.448Z","screen":"/item-reward","action":"tap","args":["195","420"]}
+{"t":"2026-12-25T18:04:17.858Z","screen":"/item-reward","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:04:17.881Z","screen":"/item-reward","action":"tap","args":["195","420"]}
+{"t":"2026-12-25T18:04:19.291Z","screen":"/item-reward","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:04:19.318Z","screen":"/item-reward","action":"tap","args":["195","420"]}
+{"t":"2026-12-25T18:04:20.727Z","screen":"/item-reward","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:04:20.750Z","screen":"/item-reward","action":"tap","args":["195","420"]}
+{"t":"2026-12-25T18:04:23.961Z","screen":"/item-reward","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:04:27.359Z","screen":"/item-reward","action":"shot","args":["bug","duplicate-blade"],"file":"shots/130-bug-duplicate-blade.webp"}
+{"t":"2026-12-25T18:04:27.388Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T18:04:32.098Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:04:35.631Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T18:04:39.338Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:04:39.374Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:04:43.095Z","screen":"/exploration","action":"wait","args":["3000"]}
