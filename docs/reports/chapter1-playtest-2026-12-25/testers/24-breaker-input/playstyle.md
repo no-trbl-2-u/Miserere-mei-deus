@@ -9,3 +9,4 @@
 - Ended: stopped on the parent session instruction, mid-fight 14. 0 defeats. Chapter not finished.
 - Plan change: found thorns (Rose Wrap) in fight 1 and kept that line for every fight.
 - One driver restart mid-run (session worker restarted); save held, fight 5 restarted.
+- stopped: series 1 closed by owner
