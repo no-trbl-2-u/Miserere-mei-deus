@@ -4280,3 +4280,8 @@
 {"t":"2026-12-25T18:55:40.706Z","screen":"/hazard","action":"wait","args":["3000"]}
 {"t":"2026-12-25T18:55:44.499Z","screen":"/hazard","action":"tap","args":["195","667"]}
 {"t":"2026-12-25T18:55:49.224Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:55:55.084Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T18:56:00.111Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:56:00.296Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:56:02.663Z","screen":"/exploration","action":"tap","args":["207","340"]}
+{"t":"2026-12-25T18:56:04.896Z","screen":"/exploration","action":"wait","args":["1500"]}
