@@ -7,3 +7,11 @@
 6. Inventory: gear grid starts at bottom edge; only icon tops visible above nav bar, no scroll cue. Sev 3. shots/011.
 7. Deck: tapping the last card (Rose Wrap) opens detail below the fold, behind the nav bar; needs manual scroll. Sev 2. shots/013. Fix: auto-scroll to the detail.
 8. Deck: list text truncated ("THORNS..." in Rose Wrap). Sev 1. shots/012.
+9. Fight: hand of 5-6 cards fans so tightly that names and rules text are unreadable (~40px slivers). Sev 4. shots/019, 023, 027. Fix: two rows, or raise/magnify on press.
+10. Fight: tapping a card's visible area can open/stage its neighbour (wanted Siphon got Rose Wrap; wanted Word got Ward). Sev 3. shots/029. Fix: larger exposed strips.
+11. Fight: detail-view close (X) sits on top of END; a second tap ends the turn (I did this by accident: lost the turn, took 7). Sev 3. shots/021 (X position) vs 019 (END). Fix: move X or block input briefly.
+12. Fight: enemy status line ("BARNACLE 1 if WARD holds") runs under the intent icon. Sev 2. shots/032.
+13. Fight: hint lines ("no die matches", "unusable dice discarded") overlap art and cards. Sev 2. shots/019.
+14. Card detail: die label "+DIE · ANY/WILD" wraps into an orphan "D". Sev 1. shots/021.
+15. Reward: card choices are below the fold, no scroll cue; card text tiny. Sev 2. shots/033, 034.
+16. Fight: die assignment (drag card up, then drag die onto it, then APPLY) is not explained by the "drag a card up to play it" hint; my first die drags failed. Sev 2.
