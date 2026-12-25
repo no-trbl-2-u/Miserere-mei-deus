@@ -69,3 +69,5 @@ Correction: the card actually added at Harbour Steps is Rummage, not Shared Mend
 - Shop: bought Grace Called Due (6): MERCY bursts on demand. Removed Blow x3 (5+10+15). Would repeat: yes.
 - Anvil: upgraded Grace Called Due; HONE wild x3 (1 boon,4 mana,1 miss), heart/body/mind x2 each. Money has few other uses. Would repeat: yes.
 - Rest: not used (full VITAE).
+## Cliff Road rest (full VITAE)
+- Pick: Overflowing Cup+ -> ++ (DEAL 18, MERCY 7). Other: Sanctuary+ (guard not needed). Would repeat: yes.
