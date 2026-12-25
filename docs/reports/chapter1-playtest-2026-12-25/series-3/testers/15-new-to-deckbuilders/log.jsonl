@@ -4573,3 +4573,35 @@
 {"t":"2026-12-25T18:57:26.231Z","screen":"/character","action":"wait","args":["500"]}
 {"t":"2026-12-25T18:57:26.417Z","screen":"/character","action":"tap","args":["119","537"]}
 {"t":"2026-12-25T18:57:29.706Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:57:37.070Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T18:57:39.379Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:57:39.488Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:57:42.283Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:57:42.563Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:57:44.336Z","screen":"/exploration","action":"tap","args":["72","353"]}
+{"t":"2026-12-25T18:57:46.919Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T18:57:48.584Z","screen":"/exploration","action":"note","text":"Keep Gate: turn in Paid Key"}
+{"t":"2026-12-25T18:57:48.668Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:57:53.387Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:57:56.085Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:57:57.701Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:57:57.732Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:57:59.347Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:57:59.381Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:58:00.997Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:58:01.030Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:58:04.753Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:58:06.322Z","screen":"/quest","action":"note","text":"Turn in the key"}
+{"t":"2026-12-25T18:58:06.374Z","screen":"/item-reward","action":"tap","args":["288","633"]}
+{"t":"2026-12-25T18:58:11.097Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:58:12.773Z","screen":"/item-reward","action":"note","text":"Wear Mirror Brooch: relic slot empty, +5 MIND"}
+{"t":"2026-12-25T18:58:12.801Z","screen":"/item-reward","action":"tap","args":["195","647"]}
+{"t":"2026-12-25T18:58:17.515Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:58:20.692Z","screen":"/quest","action":"note","text":"Accept the boss quest"}
+{"t":"2026-12-25T18:58:20.738Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T18:58:24.452Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:58:24.550Z","screen":"/quest","action":"tap","args":["195","703"]}
+{"t":"2026-12-25T18:58:28.338Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:58:28.452Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:58:31.226Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:58:31.560Z","screen":"/exploration","action":"look","args":[]}

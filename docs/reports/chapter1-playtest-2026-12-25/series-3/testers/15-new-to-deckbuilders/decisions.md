@@ -68,3 +68,4 @@
 - West Cliff Road (rest, VITAE 186/194): upgraded Rose Wrap (preview THORNS 3->4) over sleeping for 8. The preview names one number and does not say if it is the paid or free line.
 - Level 8: HEART 11->13 (both points).
 - Keep Causeway elite (The Half-Taken, 264): Rose Wrap+ (thorns 8) and two Steady Pulses up, Word before the big hit, Searing Mend once something is missing. 7 rounds, ended full.
+- Wore Mirror Brooch (+5 MIND, REFLECT signature): slot was empty.
