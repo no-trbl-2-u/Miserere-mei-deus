@@ -80,3 +80,7 @@
 
 ## 22. Keep Causeway: The Half-Taken (elite, 264)
 - Fight or walk around: fought at full VITAE. Five Globals permanent by turn 4; 264 to 0 in about 5 turns. Again: yes.
+
+## 23. Boss: The Saint Beneath (640 VITAE)
+- Options: hold dice for burst, or set all Globals first. Picked Globals first (Slow Drip++, Rose Wrap, Callus, Nothing Wasted++), Owed in Blood, then Open Vein; Wards to empty the hand before the Swell danger.
+- Result: 640 to 0 in about 10 turns, first try, VITAE 200 to 150. Again: yes.
