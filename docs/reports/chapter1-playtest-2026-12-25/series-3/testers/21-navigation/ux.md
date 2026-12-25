@@ -9,3 +9,5 @@
 7. Sev 3. Map: tapping a visited neighbour moves you instantly (no panel). While a node panel is open the map pans, so the same screen point names another node after BACK. SEEN shots/040, log.
 8. Sev 2. Combat: dice row re-spaces when a banked die appears (5th die), x positions move. SEEN shots/045.
 9. Delight: TANGLE refusal names the reason and the fix ("pay with a die"). SEEN shots/050.
+10. Sev 3. Combat: X stepper for SACRIFICE X sits under the card text, defaults to 1, easy to miss; played at X=1 by accident. SEEN shots/061, 065. Suggest default = max affordable or a visible prompt.
+11. Delight: Book of Deeds quest text names landmarks and the route (wreck, moored ship, sea cave). SEEN shots/071. But the map tracker truncates it.

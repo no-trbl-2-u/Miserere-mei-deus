@@ -23,3 +23,13 @@
 ## Fight 3 Net-Mender (win)
 - Blows + VULNERABLE, LEECH finisher. TANGLE blocks FREE lines; paid with banked die.
 - Reward: Blood for Blood (rare, SACRIFICE X, DEAL 3X): high VITAE makes it big. Would repeat.
+
+## Level 2
+- BODY +1 (3 to 4): most attack cards scale with body; +12 max VITAE. Would repeat.
+
+## Fight 4 Coralback 93 (win)
+- Blood for Blood X stepper defaults to 1. First use did 4 damage. Set X to 12 later: broke WARD 18. Would always set X first.
+- LEECH finisher again.
+
+## Navigation
+- Quest text in the Book of Deeds gives landmarks ("Past the wreck and the moored ship, through the sea cave"): next move west.
