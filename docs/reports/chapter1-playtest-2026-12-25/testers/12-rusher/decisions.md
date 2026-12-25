@@ -17,3 +17,9 @@
 
 ## Fight 2
 - Heart card (Siphon, purple die) first for the momentum wheel, then Double-Edged. Big turn (61 to 45). Free plays for 1 damage and 2 guard when dice run out.
+
+## Net-Mender: Spare or Finish
+- Picked Spare (offered cards are the Merciful set). Paid +9 extra shillings and a journal line; no card reward. Again: yes for money; unsure for deck.
+
+## The Open Hand in fight 3
+- Used once at 4 conviction: foe healed 7, the mercy burst later dealt 24 (damage summary). Worth it on long fights. Again: yes.

@@ -10,3 +10,7 @@
 3. "BARNACLE 1 if WARD holds" does not say what Ward is or who gets the Barnacle. Severity 2. SEEN shots/015.
 4. Hand cards overlap heavily at 390 wide; a drag picked Rose Wrap instead of Siphon, and Barnacle instead of Siphon. No obvious way to unstage a card (tapping the small circle on it did nothing). Severity 3. SEEN shots/011, log. Fix: a clear Cancel button on the staged card.
 5. When no die matches, a free play commits without APPLY, unlike other plays. Severity 1. SEEN log.
+
+## More delight
+- Post-mercy damage-by-card table is very clear. SEEN shots/040.
+6. A free play on a card stages (APPLY - FREE) while a die is live, and a drag meant as free consumed the only red die on Word. Severity 2. SEEN log, fight 3 turn 1.
