@@ -50,3 +50,6 @@
 
 ## Quest step 1: Fishermen's Camp (SEEN 095-096)
 - Ruby Signet: +5 Heart and Owed in Blood (3 conviction: next SACRIFICE also gives LEECH equal to VITAE paid). With Blood for Blood (SACRIFICE X max 12) that is LEECH 12 plus DEAL 36 in one card: the strongest combo the run has offered. Worn at once.
+
+## F9 Coralback, Harbour Steps (SEEN steps-*)
+- Ruby Signet: LEECH 4 (Fever) / 8 (Siphon). Potency 16 after two cards; fight over by round 4 of dealing. Took Open Vein (more LEECH + SACRIFICE).

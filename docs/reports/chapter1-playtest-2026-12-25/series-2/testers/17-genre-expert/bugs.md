@@ -11,3 +11,4 @@
 - Steps: Character > ASCEND > press + for each point.
 - Expected: COMMIT visible. Actual: nothing visible below MIND; the bottom third is black; the button appears only after dragging up (test tool lists it at y629 although the picture shows none). SEEN shots 083-085. At level 2 my first COMMIT did not apply (GUESS: same cause); the points stayed banked.
 - How often: both level-ups.
+- Recurred again on a reload at the Fishermen's camp (~12:35, third banner). Same text.
