@@ -7,3 +7,4 @@
 - [sev 1] Satchel potion: USE then a second DRINK confirm; a preview line "32 -> 47" is clear.
 - [sev 2] Hazard: a red die will not attach to a card with a yellow/wild frame and nothing says why (second time, River meadow).
 - [sev 3] Hazard: once a cost card is staged (Pawned Breath, Turn the Stones), there is no obvious way to take it back; drag-back left the meter unchanged. 60 s clock. Fell short (SEEN shot 087). Fix: tap staged card to unstage; show per-card delta.
+- [sev 4] Map (shot 099-map-cave-tap-500ms): the quest says "through the sea cave" but that road answers only "This path is sealed. I will not say for how long." The toast is gone in under 2.5 s, gives no reason or what unseals it, and other map taps give no feedback. I spent ~40 minutes of play looking for the road (SEEN; time from log). Fix: state the unlock condition, keep the line on screen, mark the sealed edge.
