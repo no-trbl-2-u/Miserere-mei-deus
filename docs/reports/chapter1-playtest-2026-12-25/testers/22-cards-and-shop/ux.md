@@ -9,3 +9,15 @@
 ## Delighted
 - Deck groups by type with counts; one tap expands both die versions side by side. SEEN shots/014, 016.
 - Art and title are strong. SEEN shots/001, 005.
+
+## More (fight 1, reward)
+7. [sev 3] Foe intent circles (sword, shield, skull, warning) show no number and no tooltip on tap or hold. Expected: damage or effect preview. SEEN shots/022, 036, 039, log. Fix: show value, long-press explains.
+8. [sev 3] "Momentum broken" without saying why; wheel is HEART/BODY/MIND but dice carry no words. SEEN shots/035.
+9. [sev 3] Die refusal text is good ("only a HEART or WILD die can power Rose Wrap") but dice are unlabelled: player cannot tell which die is Heart. SEEN shots/032. Fix: word under each die.
+10. [sev 3] Reward cards: detail only by long-press or second tap; popup keyword boxes cover the card top and are cut off. SEEN shots/043, 044.
+11. [sev 2] Fanned hand: the exposed strip is narrow; a drag staged Ward instead of Blow. SEEN log ~09:00.
+12. [sev 2] Tap on a staged-card APPLY button moves with layout; when nothing is staged the same spot opens the Momentum help. SEEN log.
+13. [sev 2] "HEART/WILD" wraps to "HEART/W ILD" in card popup. SEEN shots/026.
+## Delighted
+- "drag a die onto your card · APPLY to commit" + APPLY label naming the die; drag-down cancels. SEEN shots/030.
+- Status icons explain themselves well on tap (WARD, UNBROKEN). SEEN log.

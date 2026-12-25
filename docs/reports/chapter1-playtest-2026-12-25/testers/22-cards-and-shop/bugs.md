@@ -1,1 +1,16 @@
 # Bugs
+
+## B1 (sev 4) Barnacle card shows placeholder text
+Steps: fight Quay-Crab to round 4 (Barnacle added to hand), tap the card. Expected: rules text. Actual: face "utility", "No die: no effect", "+Die: This effect — minor for now." How often: 1/1. shots/038. No page error seen.
+
+## B2 (sev 3) Developer text on reward card popups
+Steps: win fight 1, open any reward card detail. Actual: "Merciful trial card, Misc sub-lane.", "Blood Price trial card, Misc sub-lane.", "Defender trial card, Engine sub-lane." How often: 3/3. shots/041, 043, 044.
+
+## B3 (sev 3) Reward header does not match the offers
+"Merciful set, 1 of 5: one card from Merciful" but offers include Defender and Blood Price cards. Expected: header explains why 3 families. shots/040. GUESS that only one slot is Merciful.
+
+## B4 (sev 3) Die colour on card face does not match the die required
+Siphon face shows a purple cube, detail says Heart/Wild; Draw the Fever face shows a red cube, detail says Body/Wild; Rose Wrap purple cube vs Heart/Wild. shots/026, 031, 032, 033. Needed die: red = BODY, blue = MIND, purple = HEART (from "APPLY · x" button).
+
+## B5 (sev 2) Deck list numbers differ from combat numbers
+Deck: Word +25%, Blow "Deal 5 VITAE", Draw the Fever DEAL 4. Combat card: Word 35%, Blow DEAL 3, Fever DEAL 2. shots/013 vs 024/025/028.
