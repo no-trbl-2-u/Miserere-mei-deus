@@ -3340,3 +3340,4 @@
 {"t":"2026-12-25T13:09:00.420Z","screen":"/combat-encounter","action":"shot","args":["combat","wreckmaster-victory"],"file":"shots/097-combat-wreckmaster-victory.webp"}
 {"t":"2026-12-25T13:09:00.467Z","screen":"/combat-encounter","action":"tap","args":["101","835"]}
 {"t":"2026-12-25T13:09:05.203Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:09:13.479Z","screen":"/exploration","action":"look","args":[]}
