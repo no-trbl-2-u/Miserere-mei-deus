@@ -15,3 +15,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Bilge-Stalker",6,12,209,210,5,"victory",0,"low","hand"
 "The Tithe-Collector (elite, Sea Cave)",7,13,223,235,7,"victory",0,"low","hand"
 "The Glass-Boy (elite, Lighthouse Path)",8,12,235,242,8,"victory",0,"low","hand"
+"The Wreckmaster (elite, keep causeway)",9,12,254,254,7,"victory",0,"low","hand"
