@@ -65,3 +65,9 @@
 
 ## 21. Card reward 8
 - Hastened Reckoning, Raised Stakes (2x next SACRIFICE), Repaid in Kind. Picked Raised Stakes for the Blood for Blood combo.
+
+## 22. Fight 9, Net-Mender (L6, 156)
+- Word, Blood for Blood X=12, Collect the Debt, Scarred Resolve (guard 36 from missing VITAE). Turn 2 a "tangled" debuff blocked free lines and Rose Wrap+ had no heart die. Thorns reached 44 and finished it. 7 turns, 152 to 131. Scarred Resolve again: yes.
+
+## 23. Card reward 9
+- Hastened Reckoning, Deep Well, Searing Mend: took nothing.

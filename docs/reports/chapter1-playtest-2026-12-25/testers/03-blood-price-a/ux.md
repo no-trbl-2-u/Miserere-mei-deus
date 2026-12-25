@@ -34,3 +34,5 @@
 20. [sev 3] Blood for Blood: the SACRIFICE X stepper starts at 1 and sits inside the small staged card; APPLY is right below. I paid 1 and dealt about 4 where 36 was possible. SEEN fight 7 turn 1 (shots/106-108), corrected turn 6 (shots with 12). Fix: default X to the max affordable, or a bigger stepper with the damage preview.
 21. [sev 2] Blood for Blood's no-die line reads "SACRIFICE 3, DEAL 5" while the card face shows "-3 / 5" corners; the split corner is unreadable without the inspect screen. SEEN shots/107.
 22. [sev 2] Barnacle junk cards pile up (up to 3 in one hand) with no on-screen way to clear them. SEEN shots around fight 7 turn 8.
+
+23. [sev 2] "tangled, the next cards cannot use their FREE line, pay with a die" appears as a small line only after staging; the debuff icon was not explained before. SEEN shots/124.

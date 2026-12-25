@@ -7,3 +7,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Brine-Widow (L5, 105)",2,13,145,151,5,win,0,low,hand
 "Back-lane Coralback (Upper Town, L5, 105)",3,16,166,166,8,win,0,low,hand
 "Bilge-Stalker (Cliff Crossroads, L6, 117)",3,16,166,146,6,win,0,low,hand
+"Net-Mender (Fishing Hamlet, L6, 156)",4,17,152,131,7,win,0,low,hand
