@@ -1,4 +1,4 @@
-STATUS: SERIES 1 COMPLETE
+STATUS: SERIES 2 COMPLETE
 
 # Chapter 1 playtest, 2026-12-25, series 1
 
@@ -85,3 +85,15 @@ Hours are wall time from the driver log, rounded. Scores are each tester's own, 
 - 13:55 UTC, checked because series 2 tester 07 reported a softlocked final turn-in: not a softlock (confidence 92). The River Bridge lies on the town side; tapping a walked node that is not adjacent only says "walked already" (`app/(tabs)/exploration/index.tsx`), and the tracker says "Ready to turn in" without naming the place. A temporary store-level test turned the quest in both with the bridge visited before and not. The web UI was not replayed.
 - 14:07 UTC, correction to the two map-rule entries above: series 2 testers 02, 17 and 19 report that the lead's mid-run messages reached them only after their runs had ended, so they played with the sheet as it was at launch. Do not assume any series 2 tester played with the sheet's later lines; each tester's own notes are the only evidence. Series 3 testers get the full sheet from the start.
 - 14:30 UTC, checked because series 2 testers 21, 23 and 24 reported the keep road sealed from the windmill: expected behaviour, not a defect (confidence 95). The windmill (`bw-w1`) joins only Gallows Crossroads (`bw-w2`); West Cliff Road (`bw-w4`, the rest node) is reached from the crossroads, so from the windmill it answers "This path is sealed". The drawn road passing under the windmill makes it look joined (testers 06 and 12).
+
+# Series 2 results
+
+All 24 ran and are archived. Full comparison: [series-2/findings.md](series-2/findings.md). Data: [all-fights.csv](series-2/all-fights.csv), [all-progress.csv](series-2/all-progress.csv), folders under `series-2/testers/`.
+
+| | Today's game (odd) | Changed game (even) |
+|---|---|---|
+| Finished | 9 of 12 | 11 of 12 |
+| Not finished | 09, 15, 23 | 24 |
+| Defeats at the boss | 3 | 0 |
+
+Verdict per change (confidence): A1 Barnacle cap better (80), A2 Barnacle rule text better (80), A3 quest text unclear (70), A4 elite levels unclear (65), A5 COMMIT button better (97). 12 against 12 AI testers: friction and patterns, not win rates. Many testers broke the no-scripted-map-walking rule (see each `playstyle.md`).
