@@ -75,3 +75,12 @@
 - D26 Lighthouse: Siphoning Blade (heal 3 per DEAL) left in satchel; kept Opening Blade (+2 Conviction). Accepted the Paid Key quest. Would again: yes.
 - D27 Keep Gate turn-in: Mirror Brooch (Defender relic, +5 MIND, REFLECT signature) into RELIC III: wore it. Would again: yes.
 - D28 Before the boss (182/218): drank a Healing Potion (had 6). Would again: yes.
+- D29 River Bridge turn-in: Scavenger's Coat (armor, discard draw) vs keeping Bracing Coat (GUARD). Sent to satchel. Chapter ended.
+
+## How to play Chapter 1 my way
+1. HEART every level.
+2. Take only THORNS/GUARD/REFLECT cards; otherwise take nothing. Get Rose Wrap upgraded and Overgrowth (buy a second at the Walled Manor).
+3. Turn 1: Rose Wrap (PAID). Build THORNS with Barbed Wall, Gather Thistles, Hedge Strike. Then Overgrowth with a purple or gold die. Double again.
+4. When foe VITAE is under your THORNS and it attacks: hold GUARD, press END.
+5. Heal with Mend the Shell at high THORNS. Drink a potion before the boss.
+6. Walk back to the River Bridge after the boss.

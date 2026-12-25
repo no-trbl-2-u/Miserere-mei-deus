@@ -36,3 +36,4 @@ stop,level,health,money,deck,relics_and_gear
 "35 Keep Gate turn-in",11,176/212,207,"same +Mirror Brooch","Opening Blade, Bracing Coat, Suppliant Ring, Ruby Signet, Mirror Brooch"
 "36 Sea Keep boss",16,36/218,231,"same","Opening Blade, Bracing Coat, Suppliant Ring, Ruby Signet, Mirror Brooch"
 "37 Walk to River Bridge",16,36/218,231,"same","Opening Blade, Bracing Coat, Suppliant Ring, Ruby Signet, Mirror Brooch"
+"38 River Bridge turn-in (chapter end)",16,36/218,231,"same +Scavenger Coat (satchel)","Opening Blade, Bracing Coat, Suppliant Ring, Ruby Signet, Mirror Brooch"

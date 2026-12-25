@@ -17,3 +17,5 @@
 - Delight: momentum wheel surge gave a wild ghost die exactly when Overgrowth needed it; in-fight help card explains it. shots/ (momentum-help).
 - Delight: Glass-Boy "intents read UNKNOWN" phase raised tension without being unfair.
 - Wreckmaster stands again at the Keep Causeway after "you cut him down" (no notice this time; Glass-Boy respawn was announced at a fire). Feels like lost progress. Severity 2. shots/110.
+- [3] /exploration: "The Saint Beneath: Ready to turn in" gives no place; the turn-in is at the River Bridge, about 10 single-node moves from the boss. Expected: place named, or travel to visited nodes. SEEN shots 115-125.
+- Delight: each story entry in the Book of Deeds retells the quest step plainly; the ending lands.
