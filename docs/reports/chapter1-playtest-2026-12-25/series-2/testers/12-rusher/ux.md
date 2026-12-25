@@ -8,3 +8,7 @@
 - Map, severity 4: the road to the West Cliff Road (toward the keep) leaves Gallows Crossroads but is drawn straight through the windmill node. It reads as a windmill road; from the windmill every node west answers "This path is sealed". Lost about 15 minutes (13:05-13:20 UTC) with the quest "The Paid Key: Ready to turn in" and no hint of where. Screenshots shots/103-map-sealed-west.webp, shots/106-map-windmill-again.webp. Fix: bend the edge around the windmill; show the turn-in node on the map when the tracker is tapped.
 - Map, severity 2: "This path is sealed. I will not say for how long." is shown for any node that is simply not adjacent; it reads as a quest lock.
 - Delight: zoom and the recentre button make backtracking possible; skull icons show cleared fights.
+- Chapter end, severity 3: after the fourth turn-in there is no ending screen or "Chapter 1 complete"; you are left on the map. Expected: an end beat. shots/128-chapter-after-leave.webp. Fix: a chapter-end card.
+- Combat, severity 2: after a die row wraps to two lines (5+ dice) dice and cards move; my taps aimed at the old spots. Banked dice piled up to 6. shots/116.
+- Combat, severity 1: VULNERABLE percentage shows values such as 508 with no % sign on the foe chip and no cap. shots/119-fight16-boss-t7.webp.
+- Delight: Siphon/LEECH card faces print the scaled number, so upgrades and Heart are felt at once. Smith and rest upgrade screen shows before and after. Saint's death line. Map art.

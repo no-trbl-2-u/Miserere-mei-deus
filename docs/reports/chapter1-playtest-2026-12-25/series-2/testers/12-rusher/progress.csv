@@ -1,13 +1,13 @@
 stop,level,health,money,deck,relics_and_gear
-Gallows Crossroads (Quay-Crab),1,151/158,6,"Chosen opening deck, 10 cards","Suppliant's Ring, Opening Blade, Bracing Coat (assumed from game model, not yet checked on screen)"
-Field Road (Coralback),1,155/158,12,"10 cards","unchanged"
-Quay End (Net-Mender),1,?,21,"10 cards",unchanged
-Crane Quay (Quay-Crab),2,160/164,30,"11 cards (+Draw the Fever); Heart 8",unchanged
-Harbour Light Pier (Net-Mender),2,155/164,39,"11 cards",unchanged
+Gallows Crossroads (Quay-Crab),1,151/158,6,"Chosen opening deck, 10 cards","Suppliant's Ring, Opening Blade, Bracing Coat (confirmed on the satchel screen later)"
+Field Road (Coralback),1,158/158,?,"10 cards","unchanged"
+Quay End (Net-Mender),1,?,?,"10 cards",unchanged
+Crane Quay (Quay-Crab),2,160/164,?,"11 cards (+Draw the Fever); Heart 8",unchanged
+Harbour Light Pier (Net-Mender),2,?,?,"11 cards",unchanged
 The Wreck (hazard puzzle: fell short 62%),2,?,39,"11 cards; +Minor Healing Potion",unchanged
 Moored Ship (rest: upgraded Draw the Fever),2,154/164,39,"11 cards (Draw the Fever+)",unchanged
-Sea Cave (elite Saltwick Swarm),3,170/170,60,"11 cards; Draw the Fever+; Siphon upgrade attempted (to verify in next fight); Heart 9","Opening Blade, Bracing Coat, Suppliant's Ring; Healing potion"
-Fishermen's Camp (step 1 turned in),3,170/170,60,"11 cards","+Ruby Signet (worn)"
+Sea Cave (elite Saltwick Swarm),3,170/170,?,"11 cards; Draw the Fever+; Siphon upgrade attempted (to verify in next fight); Heart 9","Opening Blade, Bracing Coat, Suppliant's Ring; Healing potion"
+Fishermen's Camp (step 1 turned in),3,170/170,?,"11 cards","+Ruby Signet (worn)"
 Long Pier (Brine-Widow),4,?,72,"11 cards","unchanged + Ruby Signet; Heart +1"
 Pier End (cache: potion +8 shillings),4,?,80,"11 cards",unchanged
 Harbour Steps (Coralback),4,173/176,92,"11 cards",unchanged
@@ -27,4 +27,5 @@ Walled Manor (village: Rose Wrap++, tempered 3 dice, rest),8,189/189,125,"10 car
 West Cliff Road (rest: Blow+),8,195/200,125,"10 cards",unchanged
 Keep Causeway (elite Wreckmaster),9,202/205,152,"10 cards",unchanged
 Keep Gate (step 3),9,202/205,152,"10 cards","+Mirror Brooch worn"
-Sea Keep (boss The Saint Beneath),15,?,176,"10 cards",unchanged
+Sea Keep (boss The Saint Beneath),15,174/206,176,"10 cards",unchanged
+River Bridge (step 4 turned in: chapter end),15,?,176,"10 cards","+Scavenger's Coat (in satchel, not worn)"

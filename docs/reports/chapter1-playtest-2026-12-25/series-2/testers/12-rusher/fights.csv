@@ -1,17 +1,17 @@
 foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
 Quay-Crab,1,10,158,151,7,win,0,low,hand
-Coralback,1,10,151,155,7,win,0,low,hand
-Net-Mender,1,10,158,147,8,win,0,low,hand
-Quay-Crab,1,10,147,157,8,win,0,low,hand
-Net-Mender,2,11,160,155,9,win,0,low,hand
+Coralback,1,10,151,158,6,win,0,low,hand
+Net-Mender,1,10,158,147,7,win,0,low,hand
+Quay-Crab,1,10,147,?,6,win,0,low,hand
+Net-Mender,2,11,160,?,6,win,0,low,hand
 Saltwick Swarm (elite),2,11,154,164,7,win,0,medium,hand
-Brine-Widow,3,11,170,167,4,win,0,low,hand
-Coralback,4,11,176,173,6,win,0,low,hand
-Bilge-Stalker,4,11,169,173,6,win,0,low,hand
-Brine-Widow,5,11,174,179,5,win,0,low,hand
-Coralback,5,10,176,179,5,win,0,low,hand
-Bilge-Stalker,5,10,182,182,6,win,0,low,hand
-The Wrecker (elite),6,10,188,166,6,win,0,medium,hand
-Quay-Crab,7,10,194,187,6,win,0,low,hand
-The Wreckmaster (elite),8,10,195,202,7,win,0,medium,hand
-The Saint Beneath (boss),9,10,206,171,8,win,0,low,hand
+Brine-Widow,3,11,170,170,5,win,0,low,hand
+Coralback,4,11,176,169,4,win,0,low,hand
+Bilge-Stalker,4,11,169,?,4,win,0,low,hand
+Brine-Widow,5,11,174,?,5,win,0,low,hand
+Coralback,5,10,176,182,5,win,0,low,hand
+Bilge-Stalker,5,10,182,182,5,win,0,low,hand
+The Wrecker (elite),6,10,188,188,4,win,0,medium,hand
+Quay-Crab,7,10,194,190,6,win,0,low,hand
+The Wreckmaster (elite),8,10,195,?,7,win,0,medium,hand
+The Saint Beneath (boss),9,10,206,174,7,win,0,low,hand

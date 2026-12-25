@@ -1,6 +1,11 @@
 # Tester 12: rusher
 - Persona: shortest road to the boss.
-- Plan: skip cutscenes; take no card that dilutes the deck; PAID the LEECH cards; fight only what blocks the road.
-- Model: claude-sonnet-5-6 (session_context.model and last_served_model).
-- Start: 2026-12-25 11:25 UTC.
+- Plan: skip cutscenes; lean deck; LEECH engine; fight only what blocks the road.
+- How it changed: fog and sealed roads forced trial and error, so I also cleared dead ends, rests and two villages. Dice upgrades and Rose Wrap THORNS became part of the engine.
+- Defaults taken: Chosen (only character offered); mercy always Finish; cutscenes skipped, so I did not judge the story.
+- Method: every move chosen by hand, one driver call per card group. Several `do` lines chain plays of one turn. Some notes in the log are shorter than one per card.
+- Model: session_context.model claude-sonnet-5-6; external_metadata.last_served_model claude-sonnet-5-6 (read at start).
+- Start: 2026-12-25 11:25 UTC. End: 13:26 UTC. About 2 hours.
+- Ended: finished. All 4 quest steps, boss dead on first attempt, 0 defeats.
 - Build: 6a96eb5a35dec950db2d647bb55dece2514af32a. Screen 390x844.
+- Data note: health values not read from a screen are `?`. rounds = END presses in log.jsonl, plus one where a card ended the fight (from the log, +/-1).

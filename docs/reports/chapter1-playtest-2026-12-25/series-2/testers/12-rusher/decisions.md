@@ -22,3 +22,21 @@
 | Lighthouse elite (Wrecker, 286) | fight (required) | fight, no GUARD into Bait | LEECH | win, 188 to 166 | yes |
 | Mace drop | Wear / satchel | wear | GUARD special beats unused Conviction | - | yes |
 | Elite reward | rares / upgrade Siphon | upgrade Siphon++ | engine | LEECH 6 base | yes |
+| Step 1 relic | wear / satchel | wear Ruby Signet | +5 Heart scales LEECH | LEECH 6 to 9+ | yes |
+| Pier End cache | card / goods | goods | no dilution | potion, shillings | yes |
+| Harbour Town route | Back Lanes hazard etc. | go north | toward tower | hazard 56% | yes |
+| Mercy check | Spare / Finish | Finish | XP for the boss (GUESS it matters) | - | yes |
+| Siphoning Blade | wear / satchel | wear | heal on DEAL | boss cost 32 VITAE | yes |
+| Way back to keep gate | windmill / south fork / manor | tried all | road drawn through windmill | 15 min lost; two hazards and Wreckmaster extra XP | - |
+| Manor village | upgrade / temper / rest | Rose Wrap++, temper 3, rest | THORNS vs boss | THORNS 12 | yes |
+| Keep Causeway | only road to gate | fight Wreckmaster | required | win 7 rounds | yes |
+| Boss | potions / none | none | full VITAE | win first try | yes |
+
+## How to play Chapter 1 my way (rusher)
+1. Take almost no cards. Keep 10 to 11.
+2. Add one Draw the Fever early; upgrade it, Siphon and Rose Wrap.
+3. Put every stat point into Heart. Wear the Ruby Signet.
+4. Each turn: PAID a LEECH card first, Rose Wrap once, Word for VULNERABLE, everything else FREE, END.
+5. Hone all dice at the first smith (3 shillings a face).
+6. Keep gate road: leave Gallows Crossroads heading west (it looks like it goes into the windmill).
+7. Knowing the rules changed: skipping dilution, Heart only, never using The Open Hand (it heals the foe).
