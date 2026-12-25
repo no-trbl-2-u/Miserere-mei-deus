@@ -2925,3 +2925,40 @@
 {"t":"2026-12-25T18:21:38.343Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T18:21:38.343Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:21:42.817Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:21:48.344Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:21:50.803Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:21:51.449Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:21:53.667Z","screen":"/exploration","action":"tap","args":["76","371"]}
+{"t":"2026-12-25T18:21:56.662Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:21:58.779Z","screen":"/exploration","action":"note","text":"Cliff Road toward the dark tower"}
+{"t":"2026-12-25T18:21:58.874Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:22:04.605Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:22:06.521Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:22:08.747Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:22:09.002Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:22:13.726Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:22:15.956Z","screen":"/rest","action":"note","text":"VITAE 177/182: upgrade instead of rest"}
+{"t":"2026-12-25T18:22:15.989Z","screen":"/rest","action":"tap","args":["114","753"]}
+{"t":"2026-12-25T18:22:19.225Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:22:21.299Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T18:22:22.831Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:22:22.974Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T18:22:24.510Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:22:27.516Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T18:22:29.048Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:22:29.203Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T18:22:30.733Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:22:30.913Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T18:22:32.444Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:22:35.322Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T18:22:36.851Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:22:36.966Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T18:22:38.496Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:22:38.647Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T18:22:40.178Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:22:43.340Z","screen":"/rest","action":"shot","args":["rest","upgrade-crack"],"file":"shots/109-rest-upgrade-crack.webp"}
+{"t":"2026-12-25T18:22:43.340Z","screen":"/rest","action":"note","text":"Upgrade Crack the Armour: biggest jump"}
+{"t":"2026-12-25T18:22:44.885Z","screen":"/rest","action":"hold","args":["195","666","1500"]}
+{"t":"2026-12-25T18:22:48.607Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:22:53.333Z","screen":"/rest","action":"tap","args":["195","287"]}
+{"t":"2026-12-25T18:22:57.328Z","screen":"/exploration","action":"wait","args":["3000"]}

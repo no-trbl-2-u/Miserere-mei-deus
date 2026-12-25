@@ -35,3 +35,4 @@
 19. **Treasure buttons** | Two buttons both labelled TAKE; the section headings (TAKE A CARD / TAKE THE GOODS) are what differ. I tapped the second-listed one and got the card, not the goods. Sev 2. SEEN. Fix: "TAKE CARD" / "TAKE SHILLINGS".
 20. **Hazard dice** | Die dropped on Read the Wind dimmed, tapping APPLY changed no meter; die dropped on Iron Grip did nothing and gave no message (colour mismatch: GUESS). The 60s clock ran while I worked it out. Sev 3. shots/104, log 18:10. Fix: say why a die is refused; pause the clock on first use.
 - Delight: dropping a wrong die on Rose Wrap printed "only a HEART ... can pay for Rose Wrap". Do the same in the hazard screen (item 20).
+21. **Upgrade preview numbers** | Preview says Crack the Armour VULNERABLE 75% -> 105%, the card in combat read 240%. Base vs scaled is not labelled. Sev 2. SEEN shots/109.

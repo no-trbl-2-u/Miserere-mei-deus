@@ -76,3 +76,7 @@
 ## 21. Back Lanes hazard
 - Pick: staged all four cards, meant to power two with dice.
 - Happened: ran out of the 60s clock at Force 12/18, Escape 4/4. 66% result, -4 VITAE. Again: power dice before staging the free cards.
+
+## 22. Cliff Road rest
+- Options: rest +5 VITAE, or upgrade a card. Pick: upgrade Crack the Armour (preview GUARD 6->8, VULNERABLE 75%->105%).
+- Why: VITAE 177/182; biggest preview jump. Again: yes.
