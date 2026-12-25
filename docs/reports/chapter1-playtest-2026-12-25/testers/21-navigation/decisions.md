@@ -9,4 +9,4 @@
 | Second road | Field Road (NE) / South Fork (SE), both BATTLE | Field Road | north = harbour side, guess | fight, quest unmoved | only with a hint |
 | Coralback reward | Offer of Peace / Stay the Hand / Double-Edged / nothing | nothing | no mercy plan; lean deck | taken | yes |
 | Harbour Steps vs Crane Quay | both BATTLE | Harbour Steps | "what the sea has brought" = wreck lead | fight, quest unmoved | yes, but hint misled |
-| Level 2 point | HEART / BODY / MIND | BODY | only visible effect: +12 max VITAE | taken | yes |
+| Level 2 point | HEART / BODY / MIND | BODY | only visible effect: +12 max VITAE | COMMIT was below the fold; committed only after the Bridge fight | yes |

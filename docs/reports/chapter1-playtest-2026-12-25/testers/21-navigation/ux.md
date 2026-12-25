@@ -25,3 +25,4 @@
 | 16 | fight | "Tangled" shown before I play | free plays fail; reason only after staging, small red text | 2 | 069 | show status on cards |
 | 17 | map | level up announced | only the small number at top changes; point must be found under the character tab | 3 | 085 | popup or badge on the tab |
 | 18 | ascend | what HEART/BODY/MIND do | only "from 7" and max VITAE change; no description | 2 | 088 | one line per stat |
+| 19 | ascend | COMMIT visible | below the fold, no scroll hint; I left thinking the point was spent and fought a level without it (shots 089, 107) | 3 | 107 | pin COMMIT to the bottom |
