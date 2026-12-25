@@ -294,3 +294,6 @@
 {"t":"2026-12-25T16:50:25.310Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T16:50:25.551Z","screen":"/exploration","action":"shot","args":["fight1","after-take"],"file":"shots/034-fight1-after-take.webp"}
 {"t":"2026-12-25T16:50:25.810Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T16:50:42.725Z","screen":"/exploration","action":"pinch","args":["195","400","0.5"]}
+{"t":"2026-12-25T16:50:44.612Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T16:50:44.910Z","screen":"/exploration","action":"look","args":[]}
