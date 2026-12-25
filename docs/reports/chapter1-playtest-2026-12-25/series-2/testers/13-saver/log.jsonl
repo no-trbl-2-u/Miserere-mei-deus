@@ -2428,3 +2428,25 @@
 {"t":"2026-12-25T12:25:26.308Z","screen":"/hazard","action":"wait","args":["2500"]}
 {"t":"2026-12-25T12:25:30.271Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
 {"t":"2026-12-25T12:25:34.004Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:25:37.684Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:25:39.604Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:25:39.732Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:25:41.582Z","screen":"/exploration","action":"tap","args":["92","424"]}
+{"t":"2026-12-25T12:25:43.305Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:25:44.802Z","screen":"/exploration","action":"tap","args":["TRAVEL"]}
+{"t":"2026-12-25T12:25:49.014Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:25:50.594Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:25:52.207Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:25:52.242Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:25:56.958Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:25:57.065Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:25:59.070Z","screen":"/cache","action":"shot","args":["cache","pass"],"file":"shots/033-cache-pass.webp"}
+{"t":"2026-12-25T12:25:59.099Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T12:25:59.810Z","screen":"/cache","action":"note","text":"take goods: saver"}
+{"t":"2026-12-25T12:26:02.811Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:26:02.916Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:26:05.713Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:26:09.437Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:26:09.514Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:26:11.439Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:26:11.552Z","screen":"/exploration","action":"look","args":[]}
