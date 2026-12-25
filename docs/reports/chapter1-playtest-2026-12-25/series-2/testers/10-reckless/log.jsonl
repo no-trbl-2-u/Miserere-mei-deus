@@ -3458,3 +3458,81 @@
 {"t":"2026-12-25T13:10:48.387Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T13:10:50.440Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T13:10:50.714Z","screen":"/exploration","action":"shot","args":["map","cave-face"],"file":"shots/124-map-cave-face.webp"}
+{"t":"2026-12-25T13:10:57.250Z","screen":"/exploration","action":"tap","args":["166","439"]}
+{"t":"2026-12-25T13:10:59.099Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:11:01.575Z","screen":"/exploration","action":"note","text":"Elite: The Sea Cave, fight it"}
+{"t":"2026-12-25T13:11:01.647Z","screen":"/exploration","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T13:11:05.377Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:11:05.473Z","screen":"/cutscene","action":"shot","args":["fight","seacave-start"],"file":"shots/125-fight-seacave-start.webp"}
+{"t":"2026-12-25T13:11:07.058Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:11:10.783Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:11:10.861Z","screen":"/combat-encounter","action":"shot","args":["fight","seacave-enemy"],"file":"shots/126-fight-seacave-enemy.webp"}
+{"t":"2026-12-25T13:11:10.975Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:11:13.298Z","screen":"/combat-encounter","action":"tap","args":["195","730"]}
+{"t":"2026-12-25T13:11:18.093Z","screen":"/combat-encounter","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:11:18.336Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:11:22.562Z","screen":"/combat-encounter","action":"shot","args":["fight","seacave-hand"],"file":"shots/127-fight-seacave-hand.webp"}
+{"t":"2026-12-25T13:11:27.484Z","screen":"/combat-encounter","action":"note","text":"T1: Word on blue die first for vulnerable, then Uneven Trade++ on red die"}
+{"t":"2026-12-25T13:11:28.346Z","screen":"/combat-encounter","action":"drag","args":["45","620","195","300","350"]}
+{"t":"2026-12-25T13:11:29.817Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T13:11:31.045Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","285","350"]}
+{"t":"2026-12-25T13:11:32.702Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:11:32.971Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:11:35.004Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T13:11:37.560Z","screen":"/combat-encounter","action":"wait","args":["1800"]}
+{"t":"2026-12-25T13:11:38.778Z","screen":"/combat-encounter","action":"drag","args":["155","620","195","300","350"]}
+{"t":"2026-12-25T13:11:40.239Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T13:11:41.461Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","285","350"]}
+{"t":"2026-12-25T13:11:43.126Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:11:43.367Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:11:45.227Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T13:11:48.489Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:11:48.689Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:11:51.305Z","screen":"/combat-encounter","action":"note","text":"T1 free: both Double-Edged and Draw, all attacks"}
+{"t":"2026-12-25T13:11:52.161Z","screen":"/combat-encounter","action":"drag","args":["80","620","195","300","350"]}
+{"t":"2026-12-25T13:11:54.707Z","screen":"/combat-encounter","action":"wait","args":["1800"]}
+{"t":"2026-12-25T13:11:54.907Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:11:58.094Z","screen":"/combat-encounter","action":"drag","args":["255","640","195","300","350"]}
+{"t":"2026-12-25T13:12:00.641Z","screen":"/combat-encounter","action":"wait","args":["1800"]}
+{"t":"2026-12-25T13:12:01.864Z","screen":"/combat-encounter","action":"drag","args":["195","640","195","300","350"]}
+{"t":"2026-12-25T13:12:04.421Z","screen":"/combat-encounter","action":"wait","args":["1800"]}
+{"t":"2026-12-25T13:12:04.649Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:12:06.934Z","screen":"/combat-encounter","action":"shot","args":["fight","seacave-t1"],"file":"shots/128-fight-seacave-t1.webp"}
+{"t":"2026-12-25T13:12:07.034Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T13:12:12.795Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T13:12:13.031Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:12:16.610Z","screen":"/combat-encounter","action":"shot","args":["fight","seacave-t2"],"file":"shots/129-fight-seacave-t2.webp"}
+{"t":"2026-12-25T13:12:20.657Z","screen":"/combat-encounter","action":"note","text":"T2: Word for vulnerable, then Blood for Blood red die"}
+{"t":"2026-12-25T13:12:21.543Z","screen":"/combat-encounter","action":"drag","args":["235","640","195","300","350"]}
+{"t":"2026-12-25T13:12:23.210Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:12:23.465Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:12:25.632Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T13:12:28.190Z","screen":"/combat-encounter","action":"wait","args":["1800"]}
+{"t":"2026-12-25T13:12:29.126Z","screen":"/combat-encounter","action":"drag","args":["310","640","195","300","350"]}
+{"t":"2026-12-25T13:12:30.789Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:12:31.726Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","285","350"]}
+{"t":"2026-12-25T13:12:33.386Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:12:33.631Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:12:37.701Z","screen":"/combat-encounter","action":"note","text":"sacrifice 12 max: reckless, deals 36 before vulnerable"}
+{"t":"2026-12-25T13:12:37.750Z","screen":"/combat-encounter","action":"tap","args":["234","405"]}
+{"t":"2026-12-25T13:12:38.597Z","screen":"/combat-encounter","action":"tap","args":["234","405"]}
+{"t":"2026-12-25T13:12:39.409Z","screen":"/combat-encounter","action":"tap","args":["234","405"]}
+{"t":"2026-12-25T13:12:40.212Z","screen":"/combat-encounter","action":"tap","args":["234","405"]}
+{"t":"2026-12-25T13:12:41.003Z","screen":"/combat-encounter","action":"tap","args":["234","405"]}
+{"t":"2026-12-25T13:12:41.809Z","screen":"/combat-encounter","action":"tap","args":["234","405"]}
+{"t":"2026-12-25T13:12:42.605Z","screen":"/combat-encounter","action":"tap","args":["234","405"]}
+{"t":"2026-12-25T13:12:43.406Z","screen":"/combat-encounter","action":"tap","args":["234","405"]}
+{"t":"2026-12-25T13:12:44.207Z","screen":"/combat-encounter","action":"tap","args":["234","405"]}
+{"t":"2026-12-25T13:12:45.026Z","screen":"/combat-encounter","action":"tap","args":["234","405"]}
+{"t":"2026-12-25T13:12:45.839Z","screen":"/combat-encounter","action":"tap","args":["234","405"]}
+{"t":"2026-12-25T13:12:47.340Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T13:12:49.293Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T13:12:52.582Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:12:52.860Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T13:12:55.441Z","screen":"/combat-encounter","action":"note","text":"reward: Blood for Blood, only attack offered"}
+{"t":"2026-12-25T13:12:55.483Z","screen":"/combat-encounter","action":"tap","args":["307","645"]}
+{"t":"2026-12-25T13:12:57.060Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:12:57.222Z","screen":"/combat-encounter","action":"tap","args":["286","807"]}
+{"t":"2026-12-25T13:12:57.705Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T13:12:57.706Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T13:13:00.578Z","screen":"/exploration","action":"wait","args":["2500"]}
