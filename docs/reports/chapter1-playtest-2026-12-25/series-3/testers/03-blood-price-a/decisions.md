@@ -14,3 +14,6 @@
 12. Quay-Crab: saved a full tray (3+ dice) for one turn: VULNERABLE, Blow, Siphon, Draw the Fever PAID; LEECH 10-14 closed it. Would repeat.
 13. Level 2: +1 Heart (LEECH scales with Heart; game-model). Would repeat.
 14. Reward 4: no Blood Price card. Skip.
+15. Road: Crane Quay -> Harbour Light Pier. Net-Mender again.
+16. Net-Mender: foe SCOURs statuses, so stopped relying on LEECH; VULNERABLE + PAID Blows + Draw the Fever. 14 rounds.
+17. Reward 5: Offer of Peace / Callus / Weight of Grace. Took Callus (Blood Price), though no SACRIFICE card owned yet. Risk: dead draw.
