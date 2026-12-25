@@ -100,3 +100,5 @@
 - Shop gear (Harbour Town, SEEN log): "Bulwark Mace: DEAL +2 while GUARD holds · Special: GUARD 6" does not say what a Special is or when it fires. No comparison with the worn weapon. Severity 2.
 - Weapon reward (Siphoning Blade, SEEN log, Lighthouse): says it "takes off Opening Blade" but does not show what Opening Blade does; "Your special heals 4" does not say what the special is. Severity 3. Fix: old and new side by side.
 - Delight: the warden of the lighthouse (log of thirty years, "Remark the hand") is strong writing.
+- Hazard cards (Tower Switchbacks, SEEN log 19:1x): card faces are about 100px wide with four overlapping lines of numbers; negative and positive values are not readable at 390x844. Staging two more cards moved the tally from 6/17 to 1/17 with no explanation. Severity 4. Fix: one large number per card for "powered" and one for "free", and a preview of the total.
+- Hazard entry says "Your stats unlock nothing here" with no hint of what would. Severity 1.
