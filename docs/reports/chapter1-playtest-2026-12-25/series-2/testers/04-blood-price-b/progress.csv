@@ -15,3 +15,4 @@ stop,level,health,money,deck,relics_and_gear
 "Cliff Road (rest: upgrade Slow Drip)",4,171,102,"about 21 cards, Slow Drip+","Opening Blade,Bracing Coat,Suppliant Ring"
 "Lighthouse Path (elite)",6,?,129,"+ Blood for Blood (about 22 cards)","Siphoning Blade,Bracing Coat,Suppliant Ring"
 "Lighthouse (quest node)",6,188,129,"unchanged","Siphoning Blade,Bracing Coat,Suppliant Ring"
+"Clifftop Chapel (hazard, failed)",6,?,129,"unchanged","unchanged"

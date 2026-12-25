@@ -13,3 +13,4 @@
 - Coralback (L5 vs player 3): 156 to 151, 10 rounds. TETHER plus free SACRIFICE lines did 30 damage in one turn. Deck of 19 makes LEECH slower to find.
 - Bilge-Stalker (L6 vs player 4): 156 VITAE, 8 rounds, 170 to 151. Never in danger. VULNERABLE from two Words plus Uneven Trade stacked to +120%.
 - Elite The Wrecker (L9, 286 VITAE, player 4): 171 to 173 (ended higher than started, LEECH heals). About 10 turns. Elite is no threat to a LEECH deck; rewards are large (XP 162, two levels).
+- Hazards are the only thing that has beaten this build (Wreck 33%, Back Lanes 66%, Chapel 0%): 60 s on a new board. Fights carry no risk; hazards carry all of it.

@@ -39,3 +39,6 @@
 ## The Wrecker (elite, level 9 vs player 4)
 - Permanent globals (two Rose Wrap, upgraded Slow Drip) plus Siphon. GUARD up on his Bait turns so he took WARD instead of hitting; LEECH ignores WARD. About 10 turns, health never below 140. Again: yes, take this elite early.
 - Reward: Siphoning Blade over Opening Blade (heal on DEAL). Card: Blood for Blood (rare) over Open Vein.
+
+## Clifftop Chapel (hazard)
+- Force 19, Escape 1. Staged, applied red dice to Iron Grip and Breakneck Haul; Haul cost Escape. 0%, -12 VITAE, scar. Again: check the negative numbers on the second meter first.
