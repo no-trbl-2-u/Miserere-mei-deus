@@ -2,3 +2,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 Quay-Crab (L2),1,10,158,158,5,won (spared),0,"very low: lowest VITAE seen 148; map shows 158 after",hand
 Quay-Crab (L2),1,10,158,158,5,won (killed),0,"very low: last combat read 153; map shows 158 after",hand
 Coralback (L2),1,14,150/153,148/153,5,won (killed),0,"very low: lowest VITAE seen 144",hand
+Net-Mender (L3),1,14,148/153,149/153,6,won (killed),0,"very low: lowest VITAE seen 148; TANGLE turn stopped free plays",hand

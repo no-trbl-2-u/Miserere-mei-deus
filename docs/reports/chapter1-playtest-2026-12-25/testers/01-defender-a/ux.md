@@ -21,3 +21,4 @@
 14. [sev 2] Village. Rest price (6 sh) is visible only inside Rest; I spent to 0 first. Fix: show prices on the village buttons. SEEN shots/051, 065.
 15. [sev 3] Combat. APPLY moves with the screen state (y 396-405 or 365) and can sit exactly where the momentum wheel is; a tap there opened the MOMENTUM help instead. SEEN shots/073, log.
 16. [sev 2] Combat. Two cards can end up staged side by side; then tapping a die does nothing and it must be dragged. SEEN log fight 3.
+17. [sev 2] Combat. The momentum wheel's lit nodes do not say which card gives which colour; the surge felt random. SEEN shots/082, 085.

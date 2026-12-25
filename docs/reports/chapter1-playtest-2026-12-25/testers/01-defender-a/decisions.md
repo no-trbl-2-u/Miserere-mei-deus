@@ -40,3 +40,10 @@ Shop options: cards Stay the Hand, Draw In, Shared Mending, Brimming, Riposte (6
 - The Open Hand (4 Conviction) added MERCY 7.
 ## 12. Reward
 Options: Quiet Breath, Transfusion, Call Back a Kindness, nothing. Picked nothing: no guard or thorns card. Would repeat.
+
+## 13. Net-Mender (shots/078-087)
+- MERCY from Stay the Hand on turn 1 (full VITAE) plus The Open Hand on turn 3: burst took about half its VITAE. Would repeat.
+- TANGLE (turn 2): free lines blocked; only die plays counted. Put Draw In first.
+- Momentum surge gave a GHOST die for the first time (shots/085).
+## 14. Reward
+Options: Absolve at Dawn, Scarred Resolve (GUARD = half missing VITAE), Open the Wound. Picked Scarred Resolve as the only guard card. Weak at near-full VITAE: GUESS I would skip it next time.
