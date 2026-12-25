@@ -32,3 +32,6 @@ How often: 1/1. Shots: 123, 124. (That the drag triggered CONFIRM is GUESS; the 
 
 ## B7. Removal list and buttons crowd at 360px (SEEN)
 Village shop "Remove a card": only 3.5 rows of the list fit above LEAVE THE SHOP, no scroll cue. Shot: 112.
+
+## B8. Scene text does not match the foe (SEEN)
+Upper Town: cutscene says a grandmother "has come back up the hill changed"; the fight is a Coralback (coral crab). Shot: prelude-uppertown-mismatch.
