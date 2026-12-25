@@ -13,3 +13,7 @@
 - Siphon first (LEECH), then paid cards. LEECH and Steady Pulse carried it; a full all-miss tangled turn cost nothing. Again: yes.
 ## Reward 3: Spread the Mantle / Hastened Reckoning / Briar Surge
 - Took Briar Surge (discard 2 for THORNS 9) to pair with Rose Wrap. Mercy cards need MERCY, I have only the dove. Again: probably not; a larger deck dilutes Siphon.
+## Fight 4: Quay-Crab
+- Briar Surge was right: random discard plus THORNS 9 and LEECH did most of the work. Again: yes.
+## Reward 4: Weight of Grace / Lacquer the Plate / Steady Pulse
+- Took nothing. Would do again: yes.

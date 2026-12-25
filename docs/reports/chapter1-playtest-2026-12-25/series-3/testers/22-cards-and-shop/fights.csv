@@ -1,4 +1,5 @@
 foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
 "Quay-Crab (L2)",1,11,158,158,6,win,0,"low",hand
 "Coralback (L2)",1,11,158,157,5,win,0,"low",hand
-"Net-Mender (L3)",1,11,157,155,7,win,0,"low",hand
+"Net-Mender (L3)",1,12,157,143,7,win,0,"low",hand
+"Quay-Crab (L3)",1,12,143,154,6,win,0,"low",hand

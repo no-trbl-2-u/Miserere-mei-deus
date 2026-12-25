@@ -42,3 +42,5 @@
 ## Delights (more)
 - TANGLE refusal text ("tangled, the next cards cannot use their FREE line, pay with a die") is excellent. shots/049.
 - "no die matches your hand — FREE plays still work" is a good hint.
+23. **Barnacle (unplayable) stages with a die and offers APPLY**, then silently does nothing. Sev 2. shots/065.
+24. **"Merciful set, 1 of 5" line** sits over offers that include Defender and Blood Price cards; I could not tell what it counts. Sev 2. shots/056, 070.
