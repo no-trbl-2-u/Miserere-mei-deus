@@ -31,3 +31,6 @@
 - Wreck scene: "She lies on the outer reef with her back broken across it. At the ebb you can see the sockets, each wider than a well, and the boat lies in the gap where a tooth is gone, and the swell goes in and out of her like breath." / "Her nets are aboard and her oars are shipped and there is no one in her." / "Whatever owned this jaw was dead before the sea was salt. The town calls it the Gape and fishes in its lee."
 - Hazard: "Time: 60 secs", "CONFIRM ends the round. There is only the one." / "When time runs out, the board is confirmed as it stands."
 - Hazard result: "TIME RAN OUT / 70% OF THE GOAL / GAINED +5 XP, + MINOR HEALING POTION, + HEALING POTION / LOST -2 VITAE"
+- Harbour Steps scene: "The harbour steps are worn hollow. Something is on them with you, slow, the way the old go down to see what the sea has brought."
+- Coralback (2nd) death: "The crown breaks from its back and rolls down and lies on the bottom step, still the colour of the last fire it ever saw. The steps are older than the town and take no notice."
+- Note: node line "Steps worn hollow by the town going down to see what the sea has brought." and scene "...the way the old go down to see what the sea has brought." repeat one image.

@@ -5,3 +5,4 @@ stop,level,health,money,deck,relics_and_gear
 "The Crane Quay",2,125/170,30,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Shield Bash, Blood for Blood, Gather Thistles","Opening Blade, Bracing Coat, Suppliant's Ring"
 "The Harbour Light Pier",2,123/170,39,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Shield Bash, Blood for Blood x2, Gather Thistles","Opening Blade, Bracing Coat, Suppliant's Ring"
 "The Wreck (hazard, timed out 70%)",2,121/170,39,"same + 0 cards","Opening Blade, Bracing Coat, Suppliant's Ring; Minor Healing Potion, Healing Potion"
+"The Harbour Steps",2,87/170,51,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Shield Bash, Blood for Blood x2, Gather Thistles, Steady Pulse","Opening Blade, Bracing Coat, Suppliant's Ring; 2 potions"
