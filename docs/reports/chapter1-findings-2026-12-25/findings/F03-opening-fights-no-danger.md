@@ -1,4 +1,4 @@
-# F03: The first two fights cannot hurt: 158 VITAE, lowest seen 148, full again on the map
+# F03: The first three fights cannot hurt: 158 VITAE, never under 144
 
 - Series: S1
 - Where: Gallows Crossroads and South Fork, Quay-Crab (L2), level 1, start deck of 10.
@@ -7,4 +7,5 @@
 - Severity: 1 (a gentle opening may be intended)
 - Confidence: 40
 - Proof: [fights.csv rows 1-2](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/084836e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv); [tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/084836e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/tuning.md).
+- Update (b46eaf1): third fight, Coralback (L2) at Field Road, 150 to 148 of 153, lowest 144, 5 rounds; its WARD 15 never mattered because MERCY and LEECH pass it ([fights.csv row 3](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b46eaf1/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv), [tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b46eaf1/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/tuning.md)). Hazards have cost more VITAE (8) than fights (2).
 - Against it: one tester, one foe, played by hand; an opening fight is a tutorial. Too few plays to judge. Whether VITAE refills after a fight or THORNS upkeep was simply healed is not yet known.

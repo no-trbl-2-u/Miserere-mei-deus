@@ -27,6 +27,13 @@ Every evidence file, log line, fight row and screenshot relied on, linked at its
 | [01 progress.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/8b39208/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/progress.csv) row "Walled Manor" | F07 |
 | [01 log.jsonl](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/8b39208/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/log.jsonl) page-error at 06:54:21, 06:55:32, 06:56:55, 06:58:00 | F08 |
 
+## Evidence (S1), commit b46eaf1
+
+| Source | Used by |
+|---|---|
+| [01 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b46eaf1/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv) row 3 | F03 |
+| [01 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b46eaf1/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/tuning.md) Coralback line | F03 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |
