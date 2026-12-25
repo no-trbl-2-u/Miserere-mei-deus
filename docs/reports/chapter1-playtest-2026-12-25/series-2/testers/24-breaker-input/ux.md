@@ -24,3 +24,4 @@ Liked: miss die refused on a card; staged card swaps cleanly; "no die matches yo
 | 17 | map | REST panel | unreachable Moored Ship panel stayed up with TRAVEL HERE and tapping other nodes did not change it | 2 | - | close on other tap |
 | 18 | map | quest points to reachable nodes | the lighthouse road has no hint; found only by tapping nodes until one opened (several minutes) | 4 | 105 | mark reachable nodes; quest marker |
 | 19 | map | tapping a visited neighbour asks first | moved at once; reading a far node does nothing | 2 | - | - |
+| 20 | hazard | rules of dice on cards shown | after a card is LOCKED it takes no die; APPLY is a second step that is easy to miss; 3 hazards, 3 failures from interface, not choices | 3 | log | allow die-after-apply or say LOCKED means no die; no timer until learned |
