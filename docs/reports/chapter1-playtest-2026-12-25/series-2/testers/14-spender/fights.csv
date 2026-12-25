@@ -2,3 +2,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 Quay-Crab,1,10,158,155,7,win,0,"low: took little, foe slow to kill",hand
 Quay-Crab,1,11,155,155,6,win,0,"none: thorns and leech did the work",hand
 Coralback,1,12,153,155,4,win,0,"low: WARD 15 was the only obstacle",hand
+Net-Mender,1,13,158,158,3,win,0,"none: Weight of Grace hit 54",hand

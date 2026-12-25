@@ -30,3 +30,8 @@
 - Heart, body, mind dice in order gave a GHOST gold die; Open Hand then Weight of Grace ate MERCY. Again: yes.
 - WARD 15: a paid Weight of Grace and LEECH went through it. Again: yes.
 - Reward: Steady Pulse (rare) / Call Back / Offer of Peace. Took Offer of Peace (MERCY feeds Weight of Grace). Again: unsure; rare was tempting.
+
+## Fight 4: Net-Mender (win, 3 rounds)
+- Raised MERCY (Open Hand, Offer of Peace PAID) before Weight of Grace PAID: hit 54. Again: yes, this is the deck.
+- TANGLE: paid the next card with a die. Again: yes.
+- Level 2: put the point in HEART (scales LEECH and MERCY). Took Grace Called Due (instant burst).
