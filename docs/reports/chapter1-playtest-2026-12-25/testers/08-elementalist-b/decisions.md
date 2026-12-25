@@ -21,3 +21,5 @@
 | shop | Rose Wrap, Brimming, Scar Tissue, Gentle Debt, Barbed Wall (cards); Siphoning Blade, Stormcaller Staff, Wreck-Salvor's Harness (40 each) | Stormcaller Staff | only item with weather / INFERNO: first Elementalist piece seen | bought | yes |
 | remove card (5) | Rose Wrap | refused: deck floor 10 | - | - | - |
 | smith | hone, temper, upgrade, hook (40) | hone all 4 dice, temper HEART, upgrade Draw the Fever | staff special fires on BOON; fewer blank faces | 22 shillings spent | yes |
+| Spare or Finish (Coralback) | Spare, Finish | Spare | try the other side | got Bulwark Mace, no card pick | unsure: lost a card pick |
+| Bulwark Mace | wear now, satchel | satchel | keep Stormcaller Staff (Elementalist) | - | yes |
