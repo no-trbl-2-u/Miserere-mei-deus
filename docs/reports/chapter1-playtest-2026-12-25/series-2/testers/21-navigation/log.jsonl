@@ -5000,3 +5000,27 @@
 {"t":"2026-12-25T14:17:40.268Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T14:17:43.014Z","screen":"/exploration","action":"wait","args":["2000"]}
 {"t":"2026-12-25T14:17:43.238Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:17:48.942Z","screen":"/exploration","action":"tap","args":["72","353"]}
+{"t":"2026-12-25T14:17:52.688Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:17:52.888Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:17:54.892Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T14:18:00.608Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T14:18:00.676Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T14:18:02.561Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T14:18:08.283Z","screen":"/quest","action":"wait","args":["5000"]}
+{"t":"2026-12-25T14:18:08.380Z","screen":"/quest","action":"shot","args":["quest","keep-gate"],"file":"shots/190-quest-keep-gate.webp"}
+{"t":"2026-12-25T14:18:08.412Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T14:18:10.221Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T14:18:15.945Z","screen":"/item-reward","action":"wait","args":["5000"]}
+{"t":"2026-12-25T14:18:16.013Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T14:18:17.839Z","screen":"/item-reward","action":"note","text":"empty slot: wear"}
+{"t":"2026-12-25T14:18:17.887Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T14:18:22.606Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T14:18:22.679Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T14:18:26.375Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T14:18:31.093Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T14:18:31.175Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T14:18:35.920Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T14:18:36.046Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T14:18:38.787Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T14:18:39.055Z","screen":"/exploration","action":"look","args":[]}

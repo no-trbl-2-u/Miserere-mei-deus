@@ -53,6 +53,8 @@
 
 | windmill with key (step 3) | keep gate | tracker "Ready to turn in"; no place; only road to the keep refuses me |
 
+| Keep Gate | go down under the keep (boss) | Serjeant Dunmore, quest card |
+
 ## Problems
 
 ## Delights
