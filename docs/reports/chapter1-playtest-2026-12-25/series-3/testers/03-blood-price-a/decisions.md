@@ -7,3 +7,6 @@
 5. Road: Gallows Crossroads -> Field Road (north, guess toward the coast). Battle. Would repeat.
 6. Coralback: dice missed for 2 turns; played FREE lines, spent red die on Blow to drop Barnacle, banked gold, spent banked+pips on LEECH. Worked, but 9 rounds. Would repeat.
 7. Reward 2: Dawn Bulwark / Draw the Fever / Shield Bash. Took Draw the Fever (LEECH). Would repeat.
+8. Road: Field Road -> Quay End (only new neighbour). Battle: Net-Mender.
+9. Net-Mender: stacked VULNERABLE (70) then LEECH; foe scoured the LEECH (13 stacks lost). Finished with PAID Blows + THORNS. 14 rounds. Would use burst sooner next time.
+10. Reward 3: no Blood Price card. Took nothing.
