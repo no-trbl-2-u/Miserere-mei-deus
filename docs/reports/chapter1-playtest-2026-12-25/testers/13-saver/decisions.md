@@ -32,3 +32,7 @@
 - Options: walk on at 1 VITAE / rest (6 sh, +40, once per visit; leave and re-enter for another). Rested 3 times (18 sh) to 121, not 4: saver. The repeat-by-stepping-out trick works (SEEN).
 ## Fight 11: Coralback rematch
 - Ward only against the ⚔ strike (Coral Spur), skipped against the ☠ move; knocked Barnacles off with body (red) dice; used The Open Hand once. Win, VITAE 139. Again: yes.
+## Fights 12-13 (Cliff Crossroads, Fishing Hamlet)
+- Same method. Used The Open Hand (heals foe, bursts double) as free damage once Conviction piled up. Wins at 146 and 140.
+## Boat Sheds treasure
+- Options: take a card / take the goods (Healing Potion, +12 shillings). Picked goods: saver. Again: yes.

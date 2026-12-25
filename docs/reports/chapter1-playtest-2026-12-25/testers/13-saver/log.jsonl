@@ -2865,3 +2865,27 @@
 {"t":"2026-12-25T10:11:34.784Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:11:38.687Z","screen":"/exploration","action":"wait","args":["3500"]}
 {"t":"2026-12-25T10:11:38.925Z","screen":"/exploration","action":"shot","args":["map","after-fight13"],"file":"shots/206-map-after-fight13.webp"}
+{"t":"2026-12-25T10:11:42.662Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:11:45.893Z","screen":"/exploration","action":"tap","args":["313","213"]}
+{"t":"2026-12-25T10:11:47.987Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:11:48.436Z","screen":"/exploration","action":"tap","args":["276","155"]}
+{"t":"2026-12-25T10:11:50.509Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:11:50.960Z","screen":"/exploration","action":"tap","args":["142","259"]}
+{"t":"2026-12-25T10:11:53.035Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:11:55.757Z","screen":"/exploration","action":"note","text":"Treasure at the Boat Sheds: a saver goes there first"}
+{"t":"2026-12-25T10:11:55.991Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T10:11:57.462Z","screen":"/exploration","action":"wait","args":["600"]}
+{"t":"2026-12-25T10:11:57.688Z","screen":"/exploration","action":"tap","args":["142","259"]}
+{"t":"2026-12-25T10:11:59.759Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:12:00.218Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:12:04.941Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:12:05.012Z","screen":"/cache","action":"shot","args":["treasure","arrival"],"file":"shots/207-treasure-arrival.webp"}
+{"t":"2026-12-25T10:12:07.327Z","screen":"/cache","action":"shot","args":["treasure","choice"],"file":"shots/208-treasure-choice.webp"}
+{"t":"2026-12-25T10:12:07.454Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:12:09.524Z","screen":"/cache","action":"note","text":"saver: the goods over a card"}
+{"t":"2026-12-25T10:12:09.539Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T10:12:14.271Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:12:14.327Z","screen":"/cache","action":"shot","args":["treasure","goods"],"file":"shots/209-treasure-goods.webp"}
+{"t":"2026-12-25T10:12:17.843Z","screen":"/cache","action":"shot","args":["treasure","goods-result"],"file":"shots/210-treasure-goods-result.webp"}
+{"t":"2026-12-25T10:12:17.961Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:12:22.335Z","screen":"/exploration","action":"wait","args":["3500"]}
