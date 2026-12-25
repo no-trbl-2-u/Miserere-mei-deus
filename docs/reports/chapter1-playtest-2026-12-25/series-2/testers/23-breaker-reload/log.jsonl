@@ -4251,3 +4251,4 @@
 {"t":"2026-12-25T13:20:34.278Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T13:20:34.412Z","screen":"/exploration","action":"tap","args":["42","485"]}
 {"t":"2026-12-25T13:20:36.645Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:20:59.235Z","screen":"/exploration","action":"stop"}
