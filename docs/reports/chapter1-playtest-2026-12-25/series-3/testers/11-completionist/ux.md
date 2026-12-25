@@ -45,3 +45,6 @@
 - Anvil limits are explained on screen ("a die must keep at least 1 miss face"). The reckoning lists everything before paying.
 ## U13 (sev 2) Gear counter shows one item with arrows hidden
 - Screen: village shop GEAR. Swiping did not move the carousel; only tapping the side slivers did. Fix: swipe + dots.
+
+## U14 (sev 2) Bought weapon is not worn and nothing says so
+- Screen: shop, satchel. Expected: an equip prompt on purchase. Happened: the old weapon stayed; the new one sits below the fold.

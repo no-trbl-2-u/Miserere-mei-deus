@@ -66,3 +66,7 @@
 ## D20 Harbour Town (82 shillings)
 - Options: Scavenger's Coat / Siphoning Blade / Wreck-Salvor's Harness (40 each), card removal 5, anvil.
 - Picked: Siphoning Blade (heal 3 per DEAL, special heal 4), removed Hastened Reckoning, honed 7 faces, tempered 2, upgraded Siphon. Ended with 1 shilling. Again: yes, all of it.
+
+## D21 Equip and Back Lanes
+- Equipped Siphoning Blade (buying does not equip; grid tap then EQUIP).
+- Back Lanes hazard Force 18: reached 12, -4 VITAE, +8 XP, potions.
