@@ -13,9 +13,12 @@ Series: S1. Findings: F17, F18.
 - [23 shot 024](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b715c81/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/shots/024-map-gallows-revisit-no-fight.webp) and [bugs.md B2](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b715c81/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/bugs.md): Back from "ENTER COMBAT / WITHDRAW" lands on the map on the battle node; the fight never comes back; XP 0/70.
 - One tester (the breaker persona), clear pictures and steps.
 
+- Update (097f0a8): tester 23 added four more: reload on the victory screen loses the card pick; on a hazard intro leaves a black screen and spends the hazard; on a treasure choice destroys it; mid-fight restarts the fight with the same deal, a free retry (F28). Tester 24: a sideways swipe acts as Back and drops a cutscene.
+
 ## The change
 
 1. Encounter screen: intercept Back. Either ignore it or treat it as WITHDRAW with its normal cost. A battle node left this way stays unspent.
+3. Reward, hazard intro and treasure screens: save "pending" state on entry and return to the same screen after a reload; never spend the node before the choice is made. Mid-fight reload: resume the turn, or reseed.
 2. Cutscene route with no scene to show (after reload): resume the scene from saved page, or go straight to the map. Never render the empty line without a way out; at least a "Go on" button.
 
 ## Risk

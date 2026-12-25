@@ -127,6 +127,72 @@ Every evidence file, log line, fight row and screenshot relied on, linked at its
 | [19 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b715c81/docs/reports/chapter1-playtest-2026-12-25/testers/19-small-phone/ux.md) items 1, 3-8 | F10, F19, P03 |
 | [22 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b715c81/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/ux.md) items 1, 4, 5, 6 | F19 |
 
+## Evidence (S1), commit 097f0a8
+
+| Source | Used by |
+|---|---|
+| [01 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md) | F20, F25, F26, P07 |
+| [02 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/02-defender-b/fights.csv) | F03 |
+| [03 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/03-blood-price-a/fights.csv) | F03 |
+| [03 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/03-blood-price-a/ux.md) | F02, F04, F20, F24, P07, P09, P10 |
+| [04 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/fights.csv) | F03 |
+| [04 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/ux.md) | F20, F21, F26, P05, P07 |
+| [05 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/05-merciful-a/fights.csv) | F03 |
+| [05 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/05-merciful-a/ux.md) | F01, F10, F25, P03, P08 |
+| [06 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/06-merciful-b/bugs.md) | F23, P06 |
+| [06 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/06-merciful-b/fights.csv) | F03 |
+| [06 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/06-merciful-b/ux.md) | F02, F04, F20, F22, F25, P07, P09, P11 |
+| [07 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/07-elementalist-a/bugs.md) | F29 |
+| [07 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/07-elementalist-a/fights.csv) | F03 |
+| [07 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/07-elementalist-a/ux.md) | F01, F22, P08, P11 |
+| [08 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/08-elementalist-b/fights.csv) | F03 |
+| [09 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/09-cautious/bugs.md) | F23, P06 |
+| [09 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/09-cautious/fights.csv) | F03 |
+| [09 shots/025-bug-barnacle-placeholder-text.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/09-cautious/shots/025-bug-barnacle-placeholder-text.webp) | F15, F23, P06 |
+| [09 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/09-cautious/ux.md) | F02, F10, F20, F24, F25, P03, P07, P09, P10 |
+| [10 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/10-reckless/fights.csv) | F03 |
+| [10 log.jsonl](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/10-reckless/log.jsonl) | 8 of 8), F28 (SKIP reaches the fight |
+| [10 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/10-reckless/ux.md) | F21, P05 |
+| [11 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/11-completionist/bugs.md) | F23, F24, P06, P10 |
+| [11 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/11-completionist/fights.csv) | F03 |
+| [11 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/11-completionist/ux.md) | F01, F10, F20, F25, F27, P03, P07, P08 |
+| [12 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/12-rusher/fights.csv) | F03 |
+| [12 log.jsonl](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/12-rusher/log.jsonl) | 8 of 8), F28 (SKIP reaches the fight |
+| [12 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/12-rusher/ux.md) | F02, F20, F21, P05, P07, P09 |
+| [13 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/13-saver/fights.csv) | F03 |
+| [13 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/13-saver/ux.md) | F02, F20, F21, F22, P05, P07, P09, P11 |
+| [14 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/14-spender/bugs.md) | F23, F24, P06, P10 |
+| [14 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/14-spender/fights.csv) | F03 |
+| [14 log.jsonl](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/14-spender/log.jsonl) | 8 of 8), F28 (SKIP reaches the fight |
+| [14 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/14-spender/ux.md) | F01, F10, F21, P03, P05, P08 |
+| [15 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/15-new-to-deckbuilders/bugs.md) | F23, F24, P06, P10 |
+| [15 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/15-new-to-deckbuilders/fights.csv) | F03 |
+| [15 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/15-new-to-deckbuilders/ux.md) | F01, F10, F21, F25, F27, P03, P05, P08 |
+| [16 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/16-skips-text/fights.csv) | F03 |
+| [16 log.jsonl](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/16-skips-text/log.jsonl) | 8 of 8), F28 (SKIP reaches the fight |
+| [16 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/16-skips-text/ux.md) | F01, F02, P08, P09 |
+| [17 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/17-genre-expert/fights.csv) | F03 |
+| [17 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/17-genre-expert/ux.md) | F01, F02, F20, F21, F22, P05, P07, P08, P09, P11 |
+| [18 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/18-reads-everything/bugs.md) | F23, F24, P06, P10 |
+| [18 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/18-reads-everything/fights.csv) | F03 |
+| [18 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/18-reads-everything/ux.md) | F01, F04, F10, F20, F21, F27, P03, P05, P07, P08 |
+| [19 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/19-small-phone/fights.csv) | F03 |
+| [19 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/19-small-phone/ux.md) | F02, F04, P09 |
+| [20 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/20-readability/bugs.md) | F23, P06 |
+| [20 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/20-readability/fights.csv) | F03 |
+| [20 shots/041-fight1-bird-button.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/20-readability/shots/041-fight1-bird-button.webp) | F20, F21, P05, P07 |
+| [20 shots/046-reward1-reader-shieldbash.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/20-readability/shots/046-reward1-reader-shieldbash.webp) | F04 |
+| [20 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/20-readability/ux.md) | F01, F02, F04, F10, F20, F21, F22, F26, F27, P03, P05, P07, P08, P09, P11 |
+| [21 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/21-navigation/fights.csv) | F03 |
+| [21 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/21-navigation/ux.md) | F10, F20, F27, P03, P07 |
+| [22 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/bugs.md) | F23, F24, P06, P10 |
+| [22 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/fights.csv) | F03 |
+| [22 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/ux.md) | F01, F02, F04, F20, F25, F26, P07, P08, P09 |
+| [23 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/bugs.md) | F17, F18, F28, P04 |
+| [23 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/fights.csv) | F03 |
+| [24 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/24-breaker-input/bugs.md) | F18 |
+| [24 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/24-breaker-input/ux.md) | F18, F19 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |

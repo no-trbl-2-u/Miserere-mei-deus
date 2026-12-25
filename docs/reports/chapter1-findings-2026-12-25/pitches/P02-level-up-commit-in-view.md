@@ -5,7 +5,7 @@ Effort: small
 Confidence: 60
 Best picture: docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/103-character-points-spent-no-commit.webp
 
-Series: S1. Finding: F09.
+Series: S1. Finding: F09. Still one tester (others have not levelled yet).
 
 ## Evidence
 
