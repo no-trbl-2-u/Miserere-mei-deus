@@ -49,3 +49,6 @@ Upgraded Weight of Grace (the MERCY finisher).
 Reward: rares, none Elementalist, no relic. Upgrade instead (Siphon++ LEECH 6).
 ## D25 Mirror Brooch
 Wore it (empty relic slot): +5 Mind, Borrowed Light (REFLECT 50%). Opens Defender lane. No Elementalist relic.
+## D26 The Saint Beneath
+640 VITAE. Kept Rose Wrap (thorns) in play, Word for VULNERABLE, LEECH and paid Blow+ for damage. Won, 93/212 left.
+Reward: took Weight of Grace (only MERCY finisher offered). No Elementalist card (set was Merciful).
