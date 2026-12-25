@@ -52,3 +52,4 @@ Correction to B2 (09:2x): a later TRAVEL HERE to the Gallows Crossroads offered 
 
 ## B9. Back on the victory screen loses the card reward (severity 4). SEEN
 - Back, then Forward: map, no reward screen (shots 087 to 089). 1/1. Same loss as B5 by the phone's own back button.
+B4 addendum (Coralback): reload right after END restarted the fight with a DIFFERENT hand and dice (shot 094: Blow x3, Cracking Swing, Word; shot 096: Ward x2, Rose Wrap, Word, Blow). A further reload without playing repeated the new hand (097). Quay-Crab restarts kept the same hand. So reload can re-roll an opening. Severity 3. SEEN.
