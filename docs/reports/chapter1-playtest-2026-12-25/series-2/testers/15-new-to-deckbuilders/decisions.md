@@ -56,3 +56,6 @@
 ## Hazard: The Foothills (Force + Escape 19, 60 s), 78%
 - Options: free-stage attack cards, which card gets each die. Pick: Iron Grip, two Breakneck Hauls, Sure Footing (die, drew 1), Turn the Stones. Outcome: 15/19; -1 VITAE, +15 XP, 2 Greater Healing Potions. Would repeat: yes, but put the die on Iron Grip first.
 - High Pass treasure: card or goods; took goods (same reason). 
+
+## Rest: West Cliff Road
+- Options: sleep (1 VITAE, health nearly full) / upgrade a card free. Pick: upgrade, Steady Pulse (heal 2 to 4). Why: heals every turn. Would repeat: yes.
