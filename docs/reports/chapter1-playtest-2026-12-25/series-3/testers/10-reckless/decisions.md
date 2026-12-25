@@ -34,3 +34,6 @@
 ## Fight 7 Brine-Widow (Long Pier)
 - Blood for Blood X=12 turn 1 (93 to 55). Turn 2 all four dice missed: free lines carried it. Would repeat.
 - Reward skipped (only defensive cards).
+
+## Fight 8 Coralback (Harbour Steps)
+- Entered at 82/194, no potion. Blood X=12, Grace burst, then 4 blank rolls; free lines + LEECH. Finish over Spare (XP).

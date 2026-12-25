@@ -9,3 +9,5 @@
 - [2] Hazard: cards fan over each other, so a drag aimed at Iron Grip picked up Sure Footing. With a 60 s clock this matters. SEEN hazard1. Fix: more spacing or raise the card under the finger before drag.
 - [1] Delight: The Wreck clear screen lists exactly what was gained and lost.
 - [2] Upgrade screen: card picker is unlabeled round icons; you must tap each to learn which card it is. SEEN shot upgrade-bfb. Fix: card names under icons.
+- [3] Four turns in a row every die rolled blank: nothing to decide, only drag free lines. SEEN shots fight8 all-miss-again, all-miss-4th. Fix: guarantee at least one usable die or offer a reroll.
+- [2] A card with no usable die plays its FREE line the moment it is dragged up, without confirm; with a usable die it stages. SEEN fight 6 and 8. Fix: same stage step always.
