@@ -63,3 +63,8 @@
 ## Rest: West Cliff Road
 - Options: REST (+11 VITAE) / upgrade a card. Pick: upgrade Siphon (LEECH 4 to 5). Why: 183/194, LEECH stacks every turn. Also offered: Binding Vow, Full Tally (+2), Blow, Word (25% to 26%). Again: yes.
 - Seen on the settle screen: "The Glass-Boy is back at The Lighthouse Path" (shot 121).
+
+## Fight: Half-Taken (elite, level 8, 264)
+- Slow Drip++ turn 1 on gold, Word + Draw the Fever; turn 2 Word (VULNERABLE 205%), Siphon+, two Blood for Blood X=12; finish Shared Wound + Full Tally. Win in 4 rounds, never in danger. Again: yes.
+## Reward
+- Open Vein / Steady Pulse / Blood for Blood. Pick: Blood for Blood (third copy). Persona: Blood Price; it did the most damage this fight.
