@@ -52,3 +52,6 @@
 
 ## Harbour Town (shop, smith, inn)
 - Options: 5 cards at 6 shillings, 3 gear at 40, remove a card 5 (then 10); smith: hone/temper die, upgrade a card, Boat-Breaker's Hook 40. Picked: Siphoning Blade (heal per DEAL), removed a Blow, second Hastened Reckoning, hone and temper the heart die, upgrade Overflowing Cup, rest 6. Why: heal and MERCY. Inventory's Merciful count not yet checked. Again: yes except maybe the second Reckoning (GUESS).
+
+## Back Lanes (hazard)
+- Picked: all four cards, purple die on Sure Footing, tried to add the blue die. Outcome: FELL SHORT (66%), +8 XP and 2 Greater Healing Potions, -4 VITAE. Why it went wrong: tapping APPLY took cards back out of the play area and I had to re-lay them with 20 seconds left. Again: no; lay cards, add dice, CONFIRM, never tap APPLY.
