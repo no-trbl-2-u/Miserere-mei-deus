@@ -5,3 +5,4 @@
 - Same three foes (Quay-Crab x2, Net-Mender x2) along one road: repetitive. SEEN shots/044, 053.
 - After the forge (Forfeit Strike+ 22 deal, body die 4 mana), fights 8-9 were fast; Coralback 105 in 5 rounds with VITAE net +5. Danger gone. SEEN fights.csv, shots/135.
 - The Wrecker (240, elite) died in 7 rounds losing 19 net: with two upgraded Forfeit Strikes the elite is comfortable, not scary. SEEN fights.csv, shots/162-164.
+- Net-Mender at level 6 (156 VITAE) fell in 4 rounds. Post-forge, BODY-stacked attacks outrun enemy VITAE growth. SEEN fights.csv.

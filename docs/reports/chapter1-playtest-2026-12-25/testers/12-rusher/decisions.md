@@ -66,3 +66,7 @@
 ## The Wrecker (elite, 240)
 - Two Forfeit Strike+ did most of the work (240 to 88 by turn 4). Held a Ward for the anchor (End your turn with GUARD up). Killed turn 7.
 - Level 5 point: BODY. Reward: Blood for Blood over Steady Pulse and Open Vein (biggest single hit). Again: yes.
+
+## Levels 5-6
+- BODY each time (7, then 8). Forfeit Strike+ rose to 30, Double-Edged to 12x2.
+- Blood for Blood has an X selector (starts at 4, tap + to 12): raise it before APPLY.
