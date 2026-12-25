@@ -86,3 +86,5 @@
 29. Lighthouse opened "The Paid Key" (bring the Paid Key; reward Mirror Brooch). Not pursued yet.
 30. Net-Mender L6 (156): Vulnerable + MERCY + Blood for Blood at max; took Absolve at Dawn into play when drawn. Card reward: Hastened Reckoning (burst on demand) over Spiked Shell and Open Vein.
 31. Hand drags with a 600 ms drag sometimes did nothing late in the fight; 900-1200 ms worked.
+32. Strongest combo seen: Word + Crack the Armour = Vulnerable 360%, MERCY 16, Hastened Reckoning: foe 156 to 11 with one card. Finisher: Blow (3 x 4.6).
+33. Card reward: second Grace Called Due over Salve and Mended Wrath.
