@@ -15,5 +15,5 @@
 - Deck settled on thorns (Rose Wrap+) and leech; guard cards mattered less.
 
 ## Second pass (sent back once by the lead)
-- 14:26 to 14:35 UTC, total 3.1 h. Continued the save; walked to the windmill; zoomed fully out. Keep road still sealed. Ended: stuck.
+- 14:26 to 14:32 UTC, total 3.1 h. Continued the save; walked to the windmill; zoomed fully out. Keep road still sealed. Ended: stuck.
 - Screenshots: 151, one over the 150 cap.
