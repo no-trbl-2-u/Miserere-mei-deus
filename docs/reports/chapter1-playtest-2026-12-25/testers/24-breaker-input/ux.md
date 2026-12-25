@@ -27,3 +27,4 @@
 15. Hand fan: cards overlap; a drag at the listed centre of a card picks up its right neighbour. Sev 2. SEEN fight 2 (meant Rose Wrap, got Blow). Fix: wider gaps or lift the card under the finger before drag.
 16. Several dragged cards can sit staged at once; they cover the foe HP bar and status icons. Sev 2. SEEN shots/*four-staged-cover-hp*.
 17. Turn-limit text "2 of 2 plays left" and crescent icon appear with no explanation. Sev 2. SEEN shots/*plays-limit*.
+18. Crash report overlay has one "close" at the very bottom of a long log; browser back changes the page under it but keeps it open. Sev 2. SEEN shots/*crash-report*.

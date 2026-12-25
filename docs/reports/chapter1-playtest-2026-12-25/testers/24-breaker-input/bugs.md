@@ -19,3 +19,11 @@
 - Steps: stage a card, drag a die (600-800 ms) onto it.
 - Expected: APPLY shows the die. Actual: APPLY stays "FREE". Failed 3 of about 15 drags; a slower retry works. GUESS: may be drive timing.
 - SEEN log 09:0x-09:1x (APPLY · FREE after die drag).
+## 6. Ascend screen: COMMIT hidden below a short scroll area
+- Steps: level 2, Pilgrim tab, ASCEND.
+- Expected: COMMIT visible. Actual: content is clipped at about y 575, about 200 px of black below it, COMMIT only appears after scrolling inside the upper area. No scroll cue.
+- How often: 2/2. SEEN shots/*commit-invisible*. Page errors: none.
+## 7. False "previous session crashed" banner; page error on every fight start
+- Steps: fight anything, later reload.
+- Expected: no banner. Actual: "previous session crashed — view / copy report"; the report is an unhandled rejection "The play() request was interrupted by a call to pause()".
+- Page error: AbortError same text, at each fight start seen (log 08:58:14, 08:59:25, 09:10:31). SEEN shots/*crash-banner*, *crash-report*.
