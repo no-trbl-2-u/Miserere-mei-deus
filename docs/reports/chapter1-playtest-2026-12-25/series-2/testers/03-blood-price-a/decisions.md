@@ -30,3 +30,5 @@
 ## Sea Cave elite (Cave Choir, 147)
 - Took the elite on the quest road at VITAE 161/164. Name Your Price X=21 (VULNERABLE) 30, Full Tally 44, Slow Drip+ did the rest. 9 rounds, never below 132. Again: yes.
 - Mending Vestments over Bracing Coat (HEAL gives GUARD). Card: Open Vein over Absolve at Dawn and Steady Pulse (Blood Price). Level 3: +1 Heart.
+## Fishermen's Camp
+- Turned in step 1, wore Ruby Signet (Blood Price relic: +5 Heart, Owed in Blood). Again: yes.

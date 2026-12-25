@@ -1502,3 +1502,39 @@
 {"t":"2026-12-25T12:09:30.206Z","screen":"/character","action":"shot","args":["levelup","3-committed"],"file":"shots/045-levelup-3-committed.webp"}
 {"t":"2026-12-25T12:09:30.271Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T12:09:32.722Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:09:42.726Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:09:45.494Z","screen":"/exploration","action":"note","text":"Fishermens camp: turn in step 1"}
+{"t":"2026-12-25T12:09:45.538Z","screen":"/exploration","action":"tap","args":["228","410"]}
+{"t":"2026-12-25T12:09:48.002Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:09:49.385Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:09:55.111Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:09:55.189Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T12:09:58.972Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:10:00.494Z","screen":"/cutscene","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:00.587Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:10:02.112Z","screen":"/cutscene","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:02.252Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:10:03.774Z","screen":"/cutscene","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:03.869Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:10:05.390Z","screen":"/cutscene","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:05.486Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:10:07.011Z","screen":"/cutscene","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:07.103Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:10:11.830Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:10:11.912Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T12:10:14.192Z","screen":"/quest","action":"shot","args":["quest","step1-turnin"],"file":"shots/046-quest-step1-turnin.webp"}
+{"t":"2026-12-25T12:10:14.270Z","screen":"/quest","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T12:10:19.001Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:10:19.095Z","screen":"/item-reward","action":"shot","args":["quest","step1-after"],"file":"shots/047-quest-step1-after.webp"}
+{"t":"2026-12-25T12:10:19.127Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T12:10:21.769Z","screen":"/item-reward","action":"shot","args":["reward","ruby-signet"],"file":"shots/048-reward-ruby-signet.webp"}
+{"t":"2026-12-25T12:10:21.769Z","screen":"/item-reward","action":"note","text":"Ruby Signet: Blood Price relic, wear"}
+{"t":"2026-12-25T12:10:21.875Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T12:10:26.610Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:10:26.704Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T12:10:28.960Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T12:10:34.689Z","screen":"/quest","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:10:34.755Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T12:10:38.572Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T12:10:43.570Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:10:43.954Z","screen":"/exploration","action":"look","args":[]}
