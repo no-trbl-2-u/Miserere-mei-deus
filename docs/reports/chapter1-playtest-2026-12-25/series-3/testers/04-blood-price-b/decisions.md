@@ -29,3 +29,5 @@
 27. **Glass-Boy reward.** Upgrade (Open Vein) instead of a rare card: keeps the deck small. Level 7 Heart.
 28. **Lighthouse reward.** Siphoning Blade vs Opening Blade: kept Opening Blade (conviction for signatures). Probably would repeat.
 29. **Fishing Hamlet.** Full Tally (DEAL = VITAE lost this combat) added to chase the Saint.
+30. **Half-Taken round 3.** Input stopped responding; reloaded; fight restarted. Replaying it.
+31. **Half-Taken reward.** Steady Pulse (global heal) / Absolve at Dawn / Open Vein. Took Open Vein: persona core. Replay won in 3 rounds. Level jumped 7 to 9 in the header.
