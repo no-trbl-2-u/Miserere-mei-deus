@@ -61,3 +61,10 @@
 
 ## D19 Rest at the Moored Ship (169/170)
 - Options: REST (restores 1 VITAE), UPGRADE A CARD. Picked: upgrade Ward (GUARD 5 to 7). Again: yes.
+
+## D20 Elite at The Sea Cave at level 2
+- Options: fight it now (169/170, one Minor potion) or go back through the cave and fight the harbour nodes first.
+- Picked: go back and level first. To return I had to tap the node I stood on; nothing says so.
+
+## D21 Reward after Brine-Widow
+- Options: Searing Mend, Prickly Resolve, Hedge Strike, nothing. Picked: nothing (deck already 13). Again: yes.
