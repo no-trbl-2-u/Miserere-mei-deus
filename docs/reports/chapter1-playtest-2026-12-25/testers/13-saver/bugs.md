@@ -1,2 +1,3 @@
 # Bugs
 1. Rose Wrap enters play when dragging a neighbouring card or the empty area near it. Steps: combat hand with Rose Wrap fanned, drag from x~190 upward. Expected: the card under the finger (or nothing). Actual: Rose Wrap played, "IN PLAY". Seen in fights 1, 2, 4, 6, 9 (log.jsonl). No page error. GUESS: hit box larger than the visible card.
+2. Hand fills with 6-7 Barnacle cards (Coralback fight, Upper Town) and they stay in hand: free-play (drag, APPLY FREE) does not remove them, so no attack card can be drawn. Steps: long Coralback fight with WARD used. Expected: junk can be discarded. Actual: hand locked; only the signature still works. Shot: shots (barnacle-six, barnacle-flood). Frequency: once. GUESS: intended junk effect, but then nothing says how to clear it.
