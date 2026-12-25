@@ -32,3 +32,5 @@ Liked: miss die refused on a card; staged card swaps cleanly; "no die matches yo
 25. Mercy summary "Damage by card" | lists thorns from Rose Wrap, my main damage | lists Fever, Blow, Bulwark, Word only; "Direct damage 139" with no thorns line | 2 | - | add a thorns/global row
 26. Hazard with four cards | the two pink-arrow cards say what die they want | Iron Grip and Dead-Man Haul refuse the blue die with no message; the APPLY button stays | 3 | - | name the die on the card, or say why it refused
 27. Hazard failure | cost is readable | +13 XP and a potion for failing, -4 VITAE; failing is the better deal than the time it takes | 2 | - | raise the cost or drop the potion
+28. Momentum rule | the wheel rule is shown when the wheel first matters | I learned HEART>BODY>MIND only at fight 16, by mis-tapping the momentum chip | 3 | - | show the help once at the first lit node
+29. Staging a card | dragging picks the card under the finger | 3 times a drag staged the neighbour card (overlap), then needs an unstage tap | 3 | - | lift the card under the finger before the drag commits

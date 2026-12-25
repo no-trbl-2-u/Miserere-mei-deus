@@ -45,3 +45,8 @@
 - Pick: Spare. Why: finished the last one; breaker tries the other button.
 - Result: +15 mercy shillings, no card reward screen.
 - Again: yes, when the deck needs no more cards.
+
+## D13 Upper Town reward
+- Options: Weight of Grace / Hunker Down / Deep Well / nothing.
+- Pick: Hunker Down (draw 2, guard 8). Why: draw finds the thorns global sooner.
+- Again: yes.

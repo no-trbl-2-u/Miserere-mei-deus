@@ -13,3 +13,6 @@
 
 ## Fight 14: Brine-Widow at L5 (140 VITAE)
 - 6 rounds, 182 -> 164 (self-cost of Rose Wrap+). Thorns reached 37 and leech 28 per turn; foe never threatened. Danger 1/5. (SEEN, log)
+
+## Fight 16: Coralback L5 (140 VITAE)
+- 7 rounds, 160 -> 179. Thorns 34 and leech 26 per turn by the end; foe blocks did not matter. Danger 1/5. (SEEN, log)

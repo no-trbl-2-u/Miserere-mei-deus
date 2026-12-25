@@ -19,3 +19,4 @@ stop,level,health,money,deck,relics_and_gear
 "Bridge Approach",5,"179/182",106,"14 cards","gear unchanged"
 "Town Gate",5,"164/182",129,"14 cards","gear unchanged"
 "Back Lanes",5,"160/182",129,"14 cards","+1 healing potion, +13 xp"
+"Upper Town",5,"179/182",159,"15 cards (+Hunker Down)","gear unchanged"
