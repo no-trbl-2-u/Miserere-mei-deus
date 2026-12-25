@@ -34,3 +34,4 @@
 22. With banked dice the tray wraps to a second row and the hand shifts; dice move under the thumb from turn to turn. Sev 2. SEEN shots/*banked-dice-wrap*.
 23. Five banked dice wrap into two rows that cover the foe art and momentum wheel. Sev 2. SEEN shots/*dice-cover-foe*.
 24. Open Hand button did nothing on tap, double tap and hold for one turn with 8 Conviction (needs 4), with no message; it worked the next turn. Sev 2. SEEN shots/*open-hand-dead*. GUESS why.
+25. Journal: the chronicle of felled foes grows above ERRANDS and pushes the current errand below the fold; no hint where the Paid Key is. Sev 2. SEEN shots/*memoir-keep*.
