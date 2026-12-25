@@ -7,3 +7,5 @@ Steps: Crane Quay Quay-Crab fight, drag a Barnacle card up, tap APPLY - FREE. Ex
 Same as above. SEEN log, Net-Mender fight 5 (chip "Rose Wrap" appears after a drag meant for another card). 3 times in all.
 ## Short card drags ignored in one Bilge-Stalker turn
 Steps: banked-dice turn, drag a fan card up with a 600 ms drag. Expected: card raises. Actual: nothing, several tries; a 900 ms drag from the card centre to higher up worked. Could be the driver. GUESS on cause. SEEN shots/033, log 09:37.
+## "previous session crashed" banner after a normal reload
+Steps: play fights, move on the map, reload the page. Expected: map. Actual: banner "previous session crashed - view / copy report"; the report is "unhandled-rejection: The play() request was interrupted by a call to pause()". The game had not crashed. SEEN shots/038, 039. Page errors: that AbortError 7 times in the log (first 09:02:21).

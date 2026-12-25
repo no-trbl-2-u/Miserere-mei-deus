@@ -11,3 +11,5 @@
 - [2] Same foes repeat (Quay-Crab x2, Net-Mender x2 in five fights). SEEN fights.csv.
 - [2] Hazard "Wreck": the whole tutorial is 4 lines on an intro card; a 60 s timer starts right away. Card numbers (free pair, powered pair) have no labels; a skipper guesses. Cleared 27/27 with 27 s left. SEEN shots/025, 026.
 - [1] Delight: the hazard is tense and clear once the progress bar moves. SEEN.
+- [3] A player who skips text is told the last session "crashed" when nothing did. SEEN shots/038. Fix: do not report a rejected audio play() as a crash.
+- [3] Map: no legend or route to the objective. After "go down under the keep" nothing marks the keep; distant nodes do nothing when tapped, visited ones move you at once with no confirm. SEEN shots/037.
