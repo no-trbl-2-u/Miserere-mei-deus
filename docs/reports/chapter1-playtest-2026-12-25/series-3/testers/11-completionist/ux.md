@@ -59,3 +59,4 @@
 | Map travel | walking back from the far sea cave to the Lighthouse | dozens of single hops; only some nodes (villages, uncleared) show a name or TRAVEL HERE; no way to name a cleared node or see which are neighbours; took ~10 minutes | 3 | shots/146-149 | name label on tap for any node; fast travel to any cleared node |
 | Card reward | pick a rare card | card text is unreadably small at 390 wide and a long press selects the card without enlarging it | 3 | log line "take Steady Pulse" | tap/hold to zoom |
 | Keep road | walk the black road to the Keep Gate | tap does nothing, no panel, no reason | 4 | shots/149 (road), bugs.md B4 | say why a road is shut, or open it |
+| Boss fight | play a Barnacle card ("utility") with a die and press APPLY | the card stays in hand; nothing says what it does or that it cannot be removed; three of them fill the hand | 3 | log 19:4x | say what Barnacle does on the card |

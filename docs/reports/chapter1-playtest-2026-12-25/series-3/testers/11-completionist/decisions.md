@@ -110,3 +110,4 @@ D33. Black road to the keep refused every tap. Reloaded once (driver command, sa
 D34. Sent back by the lead. From the node east of the windmill, after panning right, the black road node was lit: The West Cliff Road. My B4 was wrong. Took upgrade (Blow+) over sleep.
 D35. Level 10: HEART 10.
 D36. Keep Gate: turned in The Paid Key, wore Mirror Brooch, accepted The Saint Beneath.
+D37. Beat The Saint Beneath. Reward card skipped. Next: turn in at River Bridge.
