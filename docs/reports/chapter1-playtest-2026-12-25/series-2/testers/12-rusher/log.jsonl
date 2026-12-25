@@ -1086,3 +1086,58 @@
 {"t":"2026-12-25T11:57:39.920Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
 {"t":"2026-12-25T11:57:44.682Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T11:57:44.908Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:57:47.993Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:57:51.217Z","screen":"/exploration","action":"tap","args":["208","278"]}
+{"t":"2026-12-25T11:57:52.982Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T11:57:53.277Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T11:57:54.434Z","screen":"/exploration","action":"wait","args":["400"]}
+{"t":"2026-12-25T11:57:54.635Z","screen":"/exploration","action":"tap","args":["237","309"]}
+{"t":"2026-12-25T11:57:56.400Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T11:57:56.702Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T11:57:57.860Z","screen":"/exploration","action":"wait","args":["400"]}
+{"t":"2026-12-25T11:57:59.678Z","screen":"/exploration","action":"note","text":"Sea Cave Mouth: camp lies through the sea cave"}
+{"t":"2026-12-25T11:57:59.740Z","screen":"/exploration","action":"tap","args":["208","278"]}
+{"t":"2026-12-25T11:58:01.505Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T11:58:01.760Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T11:58:06.478Z","screen":"/travel","action":"wait","args":["4000"]}
+{"t":"2026-12-25T11:58:06.579Z","screen":"/travel","action":"look","args":[]}
+{"t":"2026-12-25T11:58:08.343Z","screen":"/travel","action":"shot","args":["seacave","move-prompt"],"file":"shots/040-seacave-move-prompt.webp"}
+{"t":"2026-12-25T11:58:08.398Z","screen":"/travel","action":"tap","args":["MOVE"]}
+{"t":"2026-12-25T11:58:14.159Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T11:58:14.374Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:58:16.989Z","screen":"/cutscene","action":"tap","args":["175","471"]}
+{"t":"2026-12-25T11:58:18.708Z","screen":"/cutscene","action":"wait","args":["1000"]}
+{"t":"2026-12-25T11:58:18.793Z","screen":"/cutscene","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 400"}
+{"t":"2026-12-25T11:58:18.841Z","screen":"/cutscene","action":"tap","args":["152","414"]}
+{"t":"2026-12-25T11:58:20.558Z","screen":"/cutscene","action":"wait","args":["1000"]}
+{"t":"2026-12-25T11:58:20.648Z","screen":"/cutscene","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 400"}
+{"t":"2026-12-25T11:58:20.703Z","screen":"/cutscene","action":"tap","args":["164","392"]}
+{"t":"2026-12-25T11:58:22.420Z","screen":"/travel","action":"wait","args":["1000"]}
+{"t":"2026-12-25T11:58:22.520Z","screen":"/travel","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T11:58:23.636Z","screen":"/travel","action":"wait","args":["400"]}
+{"t":"2026-12-25T11:58:23.703Z","screen":"/travel","action":"tap","args":["151","463"]}
+{"t":"2026-12-25T11:58:25.421Z","screen":"/travel","action":"wait","args":["1000"]}
+{"t":"2026-12-25T11:58:25.520Z","screen":"/travel","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T11:58:26.634Z","screen":"/travel","action":"wait","args":["400"]}
+{"t":"2026-12-25T11:58:26.711Z","screen":"/travel","action":"tap","args":["206","510"]}
+{"t":"2026-12-25T11:58:28.471Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T11:58:28.703Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 400"}
+{"t":"2026-12-25T11:58:32.550Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T11:58:32.805Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:58:37.809Z","screen":"/exploration","action":"note","text":"back to the Cave Face; probing moved me"}
+{"t":"2026-12-25T11:58:37.844Z","screen":"/exploration","action":"tap","args":["162","446"]}
+{"t":"2026-12-25T11:58:42.604Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T11:58:42.839Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:58:44.923Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T11:58:47.174Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:58:47.406Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:58:50.183Z","screen":"/travel","action":"tap","args":["195","397"]}
+{"t":"2026-12-25T11:58:52.403Z","screen":"/travel","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:58:54.086Z","screen":"/travel","action":"tap","args":["MOVE"]}
+{"t":"2026-12-25T11:58:59.839Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T11:59:00.100Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:59:01.942Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T11:59:04.187Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:59:04.336Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:59:06.533Z","screen":"/exploration","action":"tap","args":["166","439"]}
+{"t":"2026-12-25T11:59:08.489Z","screen":"/exploration","action":"wait","args":["1200"]}
