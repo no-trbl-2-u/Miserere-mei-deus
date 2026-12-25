@@ -68,3 +68,6 @@ Goal Force+Escape 27, one round, 60s. Yellow die on Unbroken Oath, red on Iron G
 
 ## River Meadow hazard
 Goal Force 18 and Escape 10. Unbroken Oath rejected the purple die; APPLY taps did nothing I could see. 10/18 when time ran. -5 VITAE. Would not face it again without a tutorial.
+
+## Walled Manor
+Rest (6) to full, bought Bulwark Mace (40; DEAL +2 while guarding), tempered BODY and HEART, upgraded Loose the Barbs. Again: yes; money had no other use.

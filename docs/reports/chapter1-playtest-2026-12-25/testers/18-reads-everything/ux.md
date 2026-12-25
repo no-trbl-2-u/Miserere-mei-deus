@@ -58,3 +58,5 @@
 47. SEEN shots/130-132. After clearing The Wreck the errand "The Boat on the Rocks / Find the men of the boat" is unchanged and unticked. The reward screen has no story line about the men; the next step is not stated. Sev 3.
 48. SEEN story "The boat on the rocks": "No one from the town had gone out to look for her men... showed no lantern." Good; consistent with the opening.
 49. SEEN. Hazard: a die dropped on a non-matching card silently returns; no colour mark on the dice vs card explains which fits. Failed 2 of 3 hazards on this. Sev 3.
+50. SEEN. Delights: manor writing: the innkeeper's candle "notes how far it burns each night and sends the sum to the keep. The guest is not told." / smith "names no price, and keeps his eyes on his hands."
+51. SEEN shots/151. Bought gear is not equipped and the shop does not say so. Sev 2.
