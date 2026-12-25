@@ -40,8 +40,23 @@ Every evidence file, log line, fight row and screenshot relied on, linked at its
 |---|---|
 | [01 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/018398a/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv) row 4 | F03 |
 
+## Evidence (S1), commit 0f07d0c
+
+| Source | Used by |
+|---|---|
+| [01 shots/105-character-crash-banner.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/105-character-crash-banner.webp) | F08, P01 |
+| [01 shots/106-crash-report.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/106-crash-report.webp) | F08, P01 |
+| [01 shots/103-character-points-spent-no-commit.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/103-character-points-spent-no-commit.webp) | F09, P02 |
+| [01 bugs.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/bugs.md) B1 | F08, P01 |
+| [01 log.jsonl](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/log.jsonl) page-error lines 06:54:21 to 07:21:19; /exploration taps 06:45:47 to 06:46:28 | F08, P01, F10 |
+| [01 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md) items 18, 19, 20 | F09, F10, P02 |
+| [01 decisions.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/decisions.md) 15, 17 | F09, F11 |
+| [01 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv) rows 3-5 | F11 |
+| [01 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/tuning.md) | F11 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |
 |---|---|
 | docs/game-model.md, "Dice" (faces, Color Law) at main 571a047 | F01 |
+| axiomancer-mobile/state/logging.ts, `installWebErrorHandlers` at main 571a047 | F08, P01 |

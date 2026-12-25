@@ -7,7 +7,7 @@ Watcher output for the Chapter 1 playtest evidence branch `playtest/chapter-1-20
 
 ## State of Chapter 1 today
 
-Series 1 is running. One tester (01-defender-a) is seven stops in. The opening works: cutscenes and the Spare/Finish moment are praised, and both Quay-Crab fights were won with no danger. Friction so far is all on reading the fight: missed dice are not explained (F01), the hand hides its own card text and mis-grabs (F02), and reward cards show keywords with no help (F04). Both first hazards were failed, but an AI driver against a 60 s clock proves little (F05). The cache and the village hide what a choice costs or gives (F06, F07). Too early for any tuning view.
+Series 1 is running. One tester (01-defender-a) is ten stops in, level 2, five fights won with VITAE never under 141 of 153. The opening works: cutscenes and the Spare/Finish moment are praised, and both Quay-Crab fights were won with no danger. Friction so far is all on reading the fight: missed dice are not explained (F01), the hand hides its own card text and mis-grabs (F02), and reward cards show keywords with no help (F04). Both first hazards were failed, but an AI driver against a 60 s clock proves little (F05). The cache and the village hide what a choice costs or gives (F06, F07). A harmless web audio error is shown as a crash on reload (F08), and level up hides COMMIT (F09). Fights against WARD foes run long and safe (F11). Too early for any tuning view: one deck, one playstyle.
 
 ## Findings so far
 
@@ -20,19 +20,27 @@ Series 1 is running. One tester (01-defender-a) is seven stops in. The opening w
 | F05 | First hazards failed under the clock | 2 | 30 | S1: 01 |
 | F06 | Cache choice is blind | 2 | 65 | S1: 01 |
 | F07 | Village buttons show no prices | 2 | 65 | S1: 01 |
-| F08 | Audio AbortError page error | 1 | 80 | S1: 01 |
+| F08 | Audio error shown as "previous session crashed" | 3 | 85 | S1: 01 |
+| F09 | Level up: COMMIT below the fold, stats unexplained | 3 | 70 | S1: 01 |
+| F10 | Map does not mark reachable nodes | 2 | 35 | S1: 01 |
+| F11 | WARD turns make long, safe fights | 2 | 40 | S1: 01 |
 
 ## Pitches, ranked
 
-None yet. F01 has one clear picture; a pitch follows once a second tester or a later fight shows the same.
+| Rank | Pitch | Kind | Effort | Conf | Series |
+|---|---|---|---|---|---|
+| 1 | [P01](pitches/P01-audio-rejection-not-a-crash.md) Stop calling an interrupted sound a crash | bug | small | 80 | S1 |
+| 2 | [P02](pitches/P02-level-up-commit-in-view.md) Keep COMMIT on screen when spending a level point | UX | small | 60 | S1 |
+
+Both rest on one tester and one clear picture each. F01, F02, F04, F06, F07 wait for a second tester.
 
 ## Testers read so far
 
-S1: 01-defender-a (2 fights, 2 hazards, cache, village; 66 shots, 8 opened).
+S1: 01-defender-a (5 fights, 2 hazards, cache, village, level 2; 107 shots, 11 opened).
 
 ## Evidence commit last read
 
-`018398a` (2026-12-25 07:14 UTC).
+`0f07d0c` (2026-12-25 07:24 UTC).
 
 ## Still unknown
 

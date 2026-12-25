@@ -1,0 +1,42 @@
+Title: Keep COMMIT on screen when spending a level point
+Summary: After the point is spent the level-up screen shows empty space and no way to finish; COMMIT sits below a scroll nothing hints at, and no stat says what it does beyond max VITAE. Pin COMMIT above the nav bar and add one line per stat.
+Kind: UX
+Effort: small
+Confidence: 60
+Best picture: docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/103-character-points-spent-no-commit.webp
+
+Series: S1. Finding: F09.
+
+## Evidence
+
+- [shot 103](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/103-character-points-spent-no-commit.webp): points 0/1, RESET visible, no COMMIT, about 250 px empty above the nav bar.
+- [ux.md 18, 20](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md): tester reported a dead button, then found the scroll.
+- One tester so far; pitched on the strength of the picture.
+
+## The change
+
+```
++--------------------------------+
+| POINTS REMAINING          0/1  |
+| HEART 7   more MERCY, +6 VITAE |   <- one line per stat (owner writes the true effects)
+| BODY  4   harder blows, +12    |
+| MIND  5   stronger wards, +6   |
+| MAX VITAE              +12     |
+|                                |
+| [ keep deliberating ] [COMMIT] |   <- pinned above the nav bar
++--------------------------------+
+```
+
+The stat lines above are placeholders: the real effect of each stat is the owner's to state.
+
+## Risk
+
+Small. A pinned bar takes about 56 px from a screen that has room.
+
+## Measure
+
+Before and after: time from last point spent to COMMIT tap in log.jsonl, and whether any tester reports a dead or missing button. Tester 01: several minutes, a reload and a wait.
+
+## What would prove it wrong
+
+Other testers commit within seconds and none mention it.
