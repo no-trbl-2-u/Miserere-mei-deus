@@ -9,3 +9,4 @@ Delight: the hazard puzzle is tight and readable; drawing a card mid-puzzle solv
 7. (sev 2) Smith: every single HONE/TEMPER opens a full-screen "THE EDGE TAKES" modal; 11 upgrades = 11 extra taps (shots/044). Fix: inline toast, no modal.
 8. (sev 1) Shop gear carousel: items reachable only by tapping the side card; horizontal drag sometimes does nothing, once left the shop (SEEN log ~18:0x).
 9. (sev 3) Hazard: a staged card does nothing until its own small APPLY button is tapped; with 60s clock I had several pending and lost (shots/048). Clock runs "as it stands" without them. Fix: apply on stage/die drop, or count staged cards at timeout.
+10. (sev 3) Hazard: tapping a card APPLY with no die locks the card at its FREE value for good; dice stay unused with no undo (switchbacks, shots/switchbacks-result). Fix: allow dropping a die on a locked card before CONFIRM, or confirm "apply without die?".

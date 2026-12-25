@@ -2871,3 +2871,51 @@
 {"t":"2026-12-25T18:20:23.794Z","screen":"/combat-encounter","action":"wait","args":["800"]}
 {"t":"2026-12-25T18:20:24.022Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
 {"t":"2026-12-25T18:20:28.952Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:20:32.174Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:20:34.587Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:20:35.045Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:20:38.072Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T18:20:40.985Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:20:41.253Z","screen":"/character","action":"tap","args":["195","380"]}
+{"t":"2026-12-25T18:20:44.233Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:20:44.488Z","screen":"/character","action":"note","text":"level 8 point into BODY"}
+{"t":"2026-12-25T18:20:44.537Z","screen":"/character","action":"tap","args":["354","364"]}
+{"t":"2026-12-25T18:20:46.210Z","screen":"/character","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:20:46.819Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T18:20:50.851Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:20:51.519Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T18:20:54.527Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:20:54.803Z","screen":"/exploration","action":"tap","args":["158","340"]}
+{"t":"2026-12-25T18:20:57.863Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:21:01.324Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:21:06.063Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:21:06.112Z","screen":"/hazard","action":"driver-error","error":"no visible text \"SKIP\"","line":"tap \"TRAVEL HERE\"; wait 4000; tap \"SKIP\"; wait 5000; see"}
+{"t":"2026-12-25T18:21:09.807Z","screen":"/hazard","action":"tap","args":["FACE IT ›"]}
+{"t":"2026-12-25T18:21:13.045Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:21:13.241Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:21:17.977Z","screen":"/hazard","action":"note","text":"Sure Footing first: draw the reserve card"}
+{"t":"2026-12-25T18:21:18.337Z","screen":"/hazard","action":"drag","args":["291","750","195","575","100"]}
+{"t":"2026-12-25T18:21:21.500Z","screen":"/hazard","action":"drag","args":["190","475","195","610","100"]}
+{"t":"2026-12-25T18:21:22.300Z","screen":"/hazard","action":"tap","args":["195","639"]}
+{"t":"2026-12-25T18:21:23.858Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:21:24.025Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:21:27.620Z","screen":"/hazard","action":"note","text":"4 + Scramble blue 6 + Haul gold 3 + Wind 4 = 17"}
+{"t":"2026-12-25T18:21:28.000Z","screen":"/hazard","action":"drag","args":["291","750","195","575","100"]}
+{"t":"2026-12-25T18:21:30.950Z","screen":"/hazard","action":"drag","args":["256","475","234","570","100"]}
+{"t":"2026-12-25T18:21:31.706Z","screen":"/hazard","action":"tap","args":["234","639"]}
+{"t":"2026-12-25T18:21:32.803Z","screen":"/hazard","action":"drag","args":["99","750","195","575","100"]}
+{"t":"2026-12-25T18:21:38.166Z","screen":"/hazard","action":"drag","args":["128","475","272","570","100"]}
+{"t":"2026-12-25T18:21:38.933Z","screen":"/hazard","action":"tap","args":["272","639"]}
+{"t":"2026-12-25T18:21:40.036Z","screen":"/hazard","action":"drag","args":["261","750","195","575","100"]}
+{"t":"2026-12-25T18:21:40.923Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:21:44.936Z","screen":"/hazard","action":"note","text":"Read the Wind free = +4 = 17"}
+{"t":"2026-12-25T18:21:45.013Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:21:46.553Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:21:49.032Z","screen":"/hazard","action":"drag","args":["190","475","118","570","100"]}
+{"t":"2026-12-25T18:21:49.906Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:21:54.007Z","screen":"/hazard","action":"note","text":"cards locked unpowered; dice unused, confirm 13/17"}
+{"t":"2026-12-25T18:21:54.105Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T18:21:57.871Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:21:58.101Z","screen":"/hazard","action":"shot","args":["hazard","switchbacks-result"],"file":"shots/054-hazard-switchbacks-result.webp"}
+{"t":"2026-12-25T18:21:58.205Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE ›"]}
+{"t":"2026-12-25T18:22:03.123Z","screen":"/exploration","action":"wait","args":["4000"]}
