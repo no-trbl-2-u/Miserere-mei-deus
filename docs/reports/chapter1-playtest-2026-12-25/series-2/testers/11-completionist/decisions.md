@@ -28,3 +28,9 @@
 
 ## Stop 10: Manor Road (hazard, FORCE+ESCAPE 13, 75 s)
 - Read the Wind turned the blank die into a die (free). 13 was reachable: Wind 4 + Dive+blue 4 + Haul+gold 3 + Turn+gold 2. I lost it by pressing APPLY on Headlong Dive before the die landed, which LOCKED its free line. Result 11/13, 84%, +5 XP, potions, -1 VITAE. Again: die first, APPLY after.
+
+## Stop 11: Walled Manor (village), 45 shillings
+- Shop cards: all Merciful (Returned Twofold, Overflowing Cup, Riposte, Deep Well, Rose Wrap). Bought none.
+- Gear: Mending Vestments / Scavenger's Coat, 40 each. Bought none: it would have eaten the whole purse.
+- Anvil: 8 HONE (24) over all four dice, upgraded second Draw the Fever (5). Again: yes, miss faces were the worst thing in every fight.
+- Removed Rose Wrap (5), deck back to 10. Paid rest (6). Ended 5 shillings.
