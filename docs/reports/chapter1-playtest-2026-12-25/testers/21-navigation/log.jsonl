@@ -2075,3 +2075,11 @@
 {"t":"2026-12-25T09:49:54.514Z","screen":"/rest","action":"shot","args":["smith","siphon-up"],"file":"shots/190-smith-siphon-up.webp"}
 {"t":"2026-12-25T09:49:58.834Z","screen":"/rest","action":"tap","args":["195","261"]}
 {"t":"2026-12-25T09:50:02.892Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:50:05.767Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:50:08.293Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:50:09.590Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T09:50:11.858Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:50:13.624Z","screen":"/exploration","action":"drag","args":["300","350","120","350","500"]}
+{"t":"2026-12-25T09:50:15.876Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:50:16.299Z","screen":"/exploration","action":"shot","args":["map","zoom-find-keep"],"file":"shots/191-map-zoom-find-keep.webp"}
+{"t":"2026-12-25T09:50:16.789Z","screen":"/exploration","action":"look","args":[]}
