@@ -37,3 +37,7 @@
 
 ## D11 High Pass cache and Bulwark Mace
 - Took goods (+potion, mace, 6 shillings) over a card. Equipped mace over Opening Blade: GUARD 6 on a boon beats Conviction I never spend. Again: yes.
+
+## D12 Coralback
+- LEECH stacked with banked pip dice (Siphon, Draw the Fever+) killed it; Hedge Strike/Thorn Lash thorns on attack turns. HP went 142 to 145 (leech heals).
+- Reward: took Forfeit Strike (SACRIFICE 4, DEAL 9) for burst.
