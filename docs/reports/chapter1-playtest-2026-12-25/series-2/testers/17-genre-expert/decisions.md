@@ -17,3 +17,8 @@
 - 60s timer, goal 19. Put red die on Iron Grip (9) and gold on Sure Footing, APPLIED, then found it could not reach 19 (15/19, 78%). Would do differently: count all totals BEFORE pressing APPLY (locked cards cannot be moved); power Breakneck Haul or Iron Grip with the dice, not Sure Footing.
 - Failing cost only 1 VITAE and still gave 3 XP and a Minor potion. Risk is trivial: hazards are free value.
 - High Pass cache: took goods (Healing Potion + 6 sh) over a card: deck stays thin.
+
+## F3 Coralback, Field Road (SEEN shots 046-051)
+- Surge order (heart, body, mind) gave a ghost/star die. Siphon first with the heart die, Dawn with gold.
+- LEECH 10 ran the foe down while I only blocked: 158 VITAE at the end. LEECH is the strongest thing I have seen; once it is at 10 the fight is over.
+- Reward (Deep Well, Rummage, Remission) skipped for deck thinness.
