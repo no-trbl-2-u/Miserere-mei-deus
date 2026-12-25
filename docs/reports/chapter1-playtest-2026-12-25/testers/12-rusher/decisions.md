@@ -38,3 +38,6 @@
 
 ## Reward 6
 - Sanctuary / Thornwall / Forfeit Strike. Took Forfeit Strike (deal 12 for 4 VITAE). Again: yes.
+
+## Reward 7
+- Absolve at Dawn / Sanctuary / Not Yet. Took nothing: no damage.
