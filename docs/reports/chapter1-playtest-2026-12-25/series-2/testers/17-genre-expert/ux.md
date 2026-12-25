@@ -16,3 +16,8 @@
 - [2] Far nodes say "This path is sealed. I will not say for how long." even when simply not adjacent; it reads as locked, not "too far". The toast also fades fast. (SEEN)
 - [2] The village map icon looks like a skull/enemy marker; I passed it several times looking for the village. Expected: a house/lamp icon or a name label. (SEEN /exploration)
 - [3] In battle there is no way to use a potion; potions only work from the satchel. With 10 potions unused I lost the boss. Expected: a potion slot in combat, or a pre-fight "drink" prompt. (SEEN combat, /inventory)
+- [3] Boss curses (Barnacle) fill the hand and print only ": utility" / "This effect - minor for now". Nothing says whether paying removes them, or that they feed Communion damage. Expected: card text that says what paying does. (SEEN combat, card zoom ~13:45)
+- [1] delight: the defeat screen lists damage by card and names the best one; it told me what to lean on for the retry. (SEEN shot 149)
+- [1] delight: death is forgiving once and says so plainly ("Sleep before you go on"). (SEEN /death-return)
+- [2] After the last turn-in there is no "chapter complete" moment; the map just says "walk the roads from where you stand". (SEEN /exploration ~14:05)
+- Correction: a staged card can be unstaged by tapping it; my earlier entry about not being able to drag it off is only about dragging. (SEEN)

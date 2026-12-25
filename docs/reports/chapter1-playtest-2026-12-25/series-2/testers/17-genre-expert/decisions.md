@@ -131,3 +131,17 @@
 - T1 Word (VULN), Blood for Blood X12, Rose Wrap, Dawn, Fever. T2 Fever+, Open Vein. T3 Word+, Blood for Blood++ X18, Siphon+. T4 Word+, Blood for Blood X12, Open Vein, Fever. T5 Siphon+, Blood for Blood++ X18, END.
 - Thinning 14 to 11 cards is what did it: Blood for Blood came back about every other turn.
 - XP +1280, level 9 to 15 from one kill.
+
+## End: River Bridge turn-in (~14:04 UTC) - Chapter 1 quest line complete
+- Tolliver Pease paid Scavenger's Coat and 20 XP. Put the coat in the satchel.
+
+# How to play Chapter 1 my way
+1. Spend every level on Heart. Take the Ruby Signet and keep it on (Owed in Blood).
+2. Damage is Blood for Blood at max X. Take every copy. Upgrade it (12, 15, 18).
+3. Before it: Word or Word+ for VULNERABLE. With 3 conviction, arm Owed in Blood first.
+4. Fill the rest of the turn with LEECH (Siphon, Draw the Fever, Open Vein). It heals and kills.
+5. Keep the deck near 11. Remove Blow, Ward, gift cards. Say "take nothing" to most rewards.
+6. Village: visit the Anvil early (hone and temper the dice), then removals.
+7. Drink potions before a boss; they cannot be used in the fight.
+8. Saint Beneath: VULN, then Blood for Blood; end it by turn 6 before Barnacles clog the hand. Rose Wrap's THORNS helps. Sleep at once after a first defeat.
+9. Map: the keep road leaves from the node east of the windmill; gold-ringed nodes are new ones.

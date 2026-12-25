@@ -12,3 +12,9 @@
 - Expected: COMMIT visible. Actual: nothing visible below MIND; the bottom third is black; the button appears only after dragging up (test tool lists it at y629 although the picture shows none). SEEN shots 083-085. At level 2 my first COMMIT did not apply (GUESS: same cause); the points stayed banked.
 - How often: both level-ups.
 - Recurred again on a reload at the Fishermen's camp (~12:35, third banner). Same text.
+
+## B3 Barnacle curse: paying a die on it sometimes does nothing
+- Steps: Saint Beneath fight, hand full of Barnacles; drag one up, put a die on it, tap "APPLY - BODY DIE".
+- Expected: the curse is used up (it was earlier in the same fight, paid with gold dice).
+- Actual: the card went back to the hand, the die stayed lit, hand still held 5 Barnacles. SEEN screen reads ~13:46, shot 148 (the turn after).
+- How often: twice in one turn. Cause unknown; GUESS: the tap missed, or a die colour that cannot pay it.
