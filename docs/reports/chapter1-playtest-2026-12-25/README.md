@@ -71,3 +71,7 @@ Hours are wall time from the driver log, rounded. Scores are each tester's own, 
 - Screenshots: WebP at 2x, at most 150 KB.
 - Each tester stops at 6 hours of play.
 - The repository's hook adds `telemetry/` shards to commits; left as is.
+
+# Series 2 (started)
+- Owner: testers are told how to play (`HOWTOPLAY.md`, `docs/game-model.md`). Brief: `BRIEF-series-2.md`. Folders: `series-2/testers/`.
+- Split, as relayed by the findings session from the owner: odd-numbered testers play today's game (`aeb0cd53`), even-numbered play it with the five adjustments of its `adjustments/series-2.md` (branch `playtest/chapter-1-s2-2026-12-25`, `6a96eb5a`, never merged). Testers are not told which half they are in.
