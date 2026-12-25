@@ -9,3 +9,4 @@
 - Ended: finished. All 4 quest steps, boss dead on first attempt, 0 defeats.
 - Build: 6a96eb5a35dec950db2d647bb55dece2514af32a. Screen 390x844.
 - Data note: health values not read from a screen are `?`. rounds = END presses in log.jsonl, plus one where a card ended the fight (from the log, +/-1).
+- Caveat: the lead sent HOWTOPLAY.md corrections during the run (11:26, 12:59, 13:01 UTC: Barnacle, dice, momentum, hazards, road to the camp, map rules). I read them only after finishing, so I played on the first version. The map notes in ux.md ("sealed" on non-adjacent nodes) match a rule the lead later documented; the confusion was real without it.
