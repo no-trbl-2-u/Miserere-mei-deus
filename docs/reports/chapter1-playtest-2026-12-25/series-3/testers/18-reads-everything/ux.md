@@ -40,3 +40,6 @@
 23. **Spare summary has no XP line** | 1 XP short of level 6, spared the Glass-Boy, level still 5 and no XP shown. Whether mercy pays no XP is GUESS. Sev 2. SEEN screen after shots/112.
 - Delight: the spare text ("late to a dark tower whose glass still wants sweeping"). Best line so far.
 24. **Hazard 0% at 15/19 Force** | Escape needed only 1; Haul's powered line (-3) left it negative and the whole result read "0% OF THE GOAL". Rules screen does not say a negative second meter zeroes everything. Sev 3. SEEN shots/117.
+25. **Hazard staged cards** | Dragging a staged card back down does nothing; only a tap returns it. No hint. Sev 2. SEEN log 18:39.
+26. **Unusable die, no reason** | Hazard dice dropped on a non-matching card just stay; no line says which colour the card takes. Sev 3. SEEN shots/104, 121, 123.
+- Delight: Read the Wind turning a blank die into a CONJURED wild die, visible as a new die.
