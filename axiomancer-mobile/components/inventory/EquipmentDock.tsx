@@ -6,6 +6,7 @@ import { SectionLabel } from '@/components/SectionLabel';
 import { PlayerPortraitImage } from '@/components/art/PlayerPortraitImage';
 import { GestureDetector } from 'react-native-gesture-handler';
 import { EquipmentSlot } from './EquipmentSlot';
+import { setWornLine } from '@/state/presenters/lane-set.copy';
 import type { DockDragController } from './useDockDrag';
 import type { DockRowId, EquipmentDockViewModel, EquipmentDockSlot } from '@/state/presenters/inventory.engine';
 import type { DockDragPayload } from '@/state/presenters/inventory.drag';
@@ -210,23 +211,24 @@ export function EquipmentDock({
                     ))}
                 </View>
             </View>
-            {vm.set ? (
+            {vm.sets?.map((set) => (
                 <View
+                    key={set.laneId}
                     style={styles.dockSetRow}
                     testID="equipment-dock-set"
                     accessible
-                    accessibilityLabel={vm.set.a11yLabel}
+                    accessibilityLabel={setWornLine(set.name, set.worn, set.total)}
                 >
-                    <Text style={styles.dockSetName} testID="equipment-dock-set-name">{vm.set.laneName}</Text>
-                    {Array.from({ length: vm.set.total }, (_, i) => (
+                    <Text style={styles.dockSetName} testID="equipment-dock-set-name">{set.name}</Text>
+                    {Array.from({ length: set.total }, (_, i) => (
                         <View
                             key={i}
-                            style={[styles.pip, i < (vm.set?.filled ?? 0) && styles.pipFilled]}
-                            testID={`equipment-dock-pip-${i < (vm.set?.filled ?? 0) ? 'filled' : 'empty'}`}
+                            style={[styles.pip, i < set.worn && styles.pipFilled]}
+                            testID={`equipment-dock-pip-${i < set.worn ? 'filled' : 'empty'}`}
                         />
                     ))}
                 </View>
-            ) : null}
+            ))}
             {drag?.refusal ? (
                 <Text
                     key={drag.refusal.n}
@@ -285,7 +287,7 @@ const useStyles = makeStyles((AXM) => ({
         flex: 1,
         flexShrink: 1,
     },
-    // The leading set, under the five slots.
+    // One line per counted set, under the five slots.
     dockSetRow: {
         flexDirection: 'row',
         justifyContent: 'flex-end',

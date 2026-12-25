@@ -457,7 +457,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/__tests__/pressable-names.test.tsx, axiomancer-mobile/components/experience/__tests__/self-ledger-satchel.test.tsx, axiomancer-mobile/components/inventory/SlotBanner.test.tsx, ..."
+        "source": "axiomancer-mobile/components/__tests__/pressable-names.test.tsx, axiomancer-mobile/components/inventory/__tests__/EquipmentDetailModal.test.tsx, axiomancer-mobile/components/inventory/__tests__/EquipmentDock.drag.test.tsx, ..."
       },
       "needsPitch": {
         "value": true,
@@ -3371,6 +3371,12 @@
     {
       "kind": "coupling",
       "from": "route:(tabs)/deck",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/deck",
       "to": "area:Character",
       "file": "axiomancer-mobile/components/inventory/EquipDeltaPanel.tsx"
     },
@@ -3809,6 +3815,24 @@
     {
       "kind": "coupling",
       "from": "route:(tabs)/inventory",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/inventory",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/lane-set.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/inventory",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/satchel-window.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/inventory",
       "to": "area:Character",
       "file": "axiomancer-mobile/components/inventory/EquipDeltaPanel.tsx"
     },
@@ -3817,12 +3841,6 @@
       "from": "route:(tabs)/inventory",
       "to": "area:Character",
       "file": "axiomancer-mobile/state/actions.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:(tabs)/inventory",
-      "to": "area:Character",
-      "file": "axiomancer-mobile/state/presenters/character-select.engine.ts"
     },
     {
       "kind": "coupling",
@@ -3852,7 +3870,19 @@
       "kind": "coupling",
       "from": "route:(tabs)/inventory",
       "to": "area:Character",
+      "file": "axiomancer-mobile/state/presenters/lane-set.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/inventory",
+      "to": "area:Character",
       "file": "axiomancer-mobile/state/presenters/loadout.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/inventory",
+      "to": "area:Character",
+      "file": "axiomancer-mobile/state/presenters/satchel-window.engine.ts"
     },
     {
       "kind": "coupling",
@@ -3883,6 +3913,12 @@
       "from": "route:(tabs)/inventory",
       "to": "area:Combat",
       "file": "axiomancer-mobile/state/presenters/inventory.modal.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/inventory",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/state/presenters/lane-set.engine.ts"
     },
     {
       "kind": "coupling",
@@ -3942,12 +3978,6 @@
       "kind": "coupling",
       "from": "route:(tabs)/inventory",
       "to": "area:Items",
-      "file": "axiomancer-mobile/state/presenters/character-select.engine.ts"
-    },
-    {
-      "kind": "coupling",
-      "from": "route:(tabs)/inventory",
-      "to": "area:Items",
       "file": "axiomancer-mobile/state/presenters/equipment-detail.engine.ts"
     },
     {
@@ -3972,7 +4002,19 @@
       "kind": "coupling",
       "from": "route:(tabs)/inventory",
       "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/lane-set.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/inventory",
+      "to": "area:Items",
       "file": "axiomancer-mobile/state/presenters/loadout.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/inventory",
+      "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/satchel-window.engine.ts"
     },
     {
       "kind": "coupling",
@@ -4235,6 +4277,12 @@
     {
       "kind": "coupling",
       "from": "route:blacksmith",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
       "to": "area:Character",
       "file": "axiomancer-mobile/components/inventory/EquipDeltaPanel.tsx"
     },
@@ -4429,6 +4477,12 @@
       "from": "route:cache",
       "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/free-face.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:cache",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
     },
     {
       "kind": "coupling",
@@ -4639,6 +4693,12 @@
       "from": "route:character-select",
       "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/cache.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:character-select",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
     },
     {
       "kind": "coupling",
@@ -4951,6 +5011,12 @@
       "from": "route:combat-encounter",
       "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/free-face.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
     },
     {
       "kind": "coupling",
@@ -6275,6 +6341,12 @@
     {
       "kind": "coupling",
       "from": "route:devvictory",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devvictory",
       "to": "area:Character",
       "file": "axiomancer-mobile/components/inventory/EquipDeltaPanel.tsx"
     },
@@ -6893,6 +6965,12 @@
     {
       "kind": "coupling",
       "from": "route:item-reward",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:item-reward",
       "to": "area:Character",
       "file": "axiomancer-mobile/components/inventory/EquipDeltaPanel.tsx"
     },
@@ -7104,6 +7182,12 @@
       "kind": "coupling",
       "from": "route:quest",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:quest",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/quest.engine.ts"
     },
     {
@@ -7291,6 +7375,12 @@
       "from": "route:rest",
       "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/free-face.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
     },
     {
       "kind": "coupling",
@@ -7981,6 +8071,12 @@
       "from": "route:village/shop",
       "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/free-face.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village/shop",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
     },
     {
       "kind": "coupling",
