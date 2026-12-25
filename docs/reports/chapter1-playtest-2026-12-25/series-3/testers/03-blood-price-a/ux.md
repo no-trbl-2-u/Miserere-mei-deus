@@ -15,3 +15,5 @@
 | 2 | cache | TAKE A CARD lets me choose or decline | one card (Searing Mend, Merciful) added at once; deck thinning goal hurt | 080 | show the card first, allow leaving it |
 | 3 | combat | a die that will not stage says why | staged card with a die could only be removed by tapping the die on it; dragging the card back failed; with banked dice on a second row, drops failed silently or "no staged card can take this die" | 096 | drag back should always unstage |
 | 2 | combat | long press opens card help only on purpose | slow drags opened the full card popup mid-turn | 076 | require a still press |
+| 3 | village remove | a list tap asks to confirm | one tap removes the card for money, no undo | 116 | confirm step |
+| 1 | shop | carousel shows it scrolls | swipe did nothing; only tapping the peeking card moved it | 113 | support swipe |
