@@ -1,1 +1,15 @@
 # UX
+
+## U1 Drag-up plays a card FREE at once (severity 3)
+- Screen: combat. Expected: card stages for a die. Got: a drag released above the card row but high played Siphon free and it was gone. Releasing lower (y about 380-420) stages it; no visible line marks the boundary. SEEN log 16:44 (Siphon drag to y300), shot 014 area.
+- Fix: always stage; play only on APPLY.
+
+## U2 Scrap drag played a Global instead (severity 3)
+- Screen: combat. Dragged Rose Wrap left toward the edge to scrap ("drag a card onto SCRAP"); it played FREE (Global, costs 3 VITAE a turn). No SCRAP target was visible before the drag. SEEN log about 16:45, VITAE later fell 3 per turn.
+- Fix: show the SCRAP zone at all times during combat; never play on a drag to the side.
+
+## U3 Cards overlap heavily (severity 2)
+- A 5-card hand overlaps so a tap/drag on one card often takes its neighbour. SEEN shot 013.
+
+## Delights
+- Crab art and the defeat line are good. The momentum dots and dice colours read well once learned.
