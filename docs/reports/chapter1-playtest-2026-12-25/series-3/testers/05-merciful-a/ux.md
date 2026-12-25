@@ -12,3 +12,5 @@
 - [UX] No visible SCRAP drop zone although the board says "drag a card onto SCRAP". Dragging to the conviction chip, pile or centre played the card FREE instead. Severity 3. Fix: show a labelled SCRAP target.
 - [UX] Hazard: APPLY button looks the same with or without a die; an unpowered card locks and cannot take a die afterwards. Severity 3. shots/*wreck*. Fix: label APPLY (FREE) vs APPLY (DIE).
 - Delight: fell-short screen gives partial reward and states percentage.
+- [UX] The two signature buttons (dove: Open Hand, gem: Owed in Blood) are small, unlabeled and adjacent; one tap between them cast the wrong one. Severity 2. shots/*fight7*. Fix: bigger spacing, show name.
+- [UX] Map gives no name or direction for the quest target (the Lighthouse); unreachable nodes only say "No road reaches this from where you stand", so finding the road is trial and error. Severity 3.

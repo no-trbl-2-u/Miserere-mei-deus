@@ -54,3 +54,5 @@
 ## D13 Level 3: HEART again (9).
 
 ## D14 Ruby Signet (quest pay): wear now or satchel. Worn: +5 HEART (MERCY/LEECH scale), Owed in Blood unused. Again: yes.
+
+## D15 Brine-Widow: MERCY from Cup, then Grace Called Due to burst. Killed in 4 turns. D16 Reward (Cornered / Forfeit Strike / Turn the Blow): took nothing (no Merciful card, deck already 15).
