@@ -3629,3 +3629,19 @@
 {"t":"2026-12-25T10:43:31.509Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T10:43:31.725Z","screen":"/exploration","action":"shot","args":["map","after-causeway"],"file":"shots/159-map-after-causeway.webp"}
 {"t":"2026-12-25T10:43:31.928Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:43:41.701Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T10:43:44.039Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:43:44.256Z","screen":"/character","action":"shot","args":["character","level7"],"file":"shots/160-character-level7.webp"}
+{"t":"2026-12-25T10:43:44.496Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T10:43:52.990Z","screen":"/character","action":"tap","args":["ASCEND"]}
+{"t":"2026-12-25T10:43:55.385Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:43:55.649Z","screen":"/character","action":"shot","args":["character","ascend"],"file":"shots/161-character-ascend.webp"}
+{"t":"2026-12-25T10:43:59.276Z","screen":"/character","action":"note","text":"2 stat points to MIND (7->9) for elemental look"}
+{"t":"2026-12-25T10:43:59.322Z","screen":"/character","action":"tap","args":["354","463"]}
+{"t":"2026-12-25T10:44:00.619Z","screen":"/character","action":"wait","args":["400"]}
+{"t":"2026-12-25T10:44:00.904Z","screen":"/character","action":"tap","args":["354","463"]}
+{"t":"2026-12-25T10:44:02.634Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:44:02.889Z","screen":"/character","action":"shot","args":["character","mind9"],"file":"shots/162-character-mind9.webp"}
+{"t":"2026-12-25T10:44:03.125Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T10:44:06.016Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:44:06.636Z","screen":"/character","action":"shot","args":["character","committed"],"file":"shots/163-character-committed.webp"}
