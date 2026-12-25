@@ -73,3 +73,10 @@
 
 ## Delights (shop)
 - Price on every button, purse and VITAE always at top, toast "Bought X for 40 shillings", "5 shillings, the next 10" removal price is clear.
+40. **Anvil "HONE" reads as "DONE"** in the uncial font: I would tap it to leave and pay 3 shillings. Sev 4. shots/135, 141. Fix: non-uncial font on buttons.
+41. **Two exit buttons "TAKE THEM AND GO" / "LET THE COALS DIE"** with no word on which keeps the purchases. Sev 3. shots/141.
+42. **Upgrade picker shows one card face plus unlabeled icon dots;** finding Siphon meant tapping icons until it appeared. Sev 2. shots/136-138.
+
+## Delights (anvil)
+- Dice faces drawn on a grid with a one-line rule (MANA/BOON/MISS): best dice teaching in the game. shots/135.
+- Upgrade preview "LEECH 4 -> 5", HOLD to confirm, "Worked sharper: -5 shillings, upgraded Siphon -> Siphon+". shots/138-139.

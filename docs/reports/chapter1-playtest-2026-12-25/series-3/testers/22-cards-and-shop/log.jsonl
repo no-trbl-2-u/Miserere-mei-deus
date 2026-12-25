@@ -1774,3 +1774,85 @@
 {"t":"2026-12-25T17:30:43.084Z","screen":"/village/shop","action":"tap","args":["Blow"]}
 {"t":"2026-12-25T17:30:45.820Z","screen":"/village/shop","action":"wait","args":["2000"]}
 {"t":"2026-12-25T17:30:45.877Z","screen":"/village/shop","action":"shot","args":["village","removed-blow"],"file":"shots/134-village-removed-blow.webp"}
+{"t":"2026-12-25T17:30:54.534Z","screen":"/village/shop","action":"tap","args":["LEAVE THE SHOP"]}
+{"t":"2026-12-25T17:30:56.756Z","screen":"/village","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:30:56.845Z","screen":"/blacksmith","action":"tap","args":["BLACKSMITH"]}
+{"t":"2026-12-25T17:30:59.593Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:30:59.691Z","screen":"/blacksmith","action":"shot","args":["village","anvil"],"file":"shots/135-village-anvil.webp"}
+{"t":"2026-12-25T17:30:59.767Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T17:31:01.894Z","screen":"/blacksmith","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T17:31:04.627Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:31:04.694Z","screen":"/blacksmith","action":"shot","args":["village","upgrade-pick"],"file":"shots/136-village-upgrade-pick.webp"}
+{"t":"2026-12-25T17:31:04.782Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T17:31:07.099Z","screen":"/blacksmith","action":"tap","args":["130","577"]}
+{"t":"2026-12-25T17:31:09.331Z","screen":"/blacksmith","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:31:09.412Z","screen":"/blacksmith","action":"shot","args":["village","upgrade-other"],"file":"shots/137-village-upgrade-other.webp"}
+{"t":"2026-12-25T17:31:09.500Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T17:31:12.415Z","screen":"/blacksmith","action":"tap","args":["40","577"]}
+{"t":"2026-12-25T17:31:14.660Z","screen":"/blacksmith","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:31:15.312Z","screen":"/blacksmith","action":"drag","args":["80","577","330","577","300"]}
+{"t":"2026-12-25T17:31:17.542Z","screen":"/blacksmith","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:31:17.666Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T17:31:19.966Z","screen":"/blacksmith","action":"tap","args":["345","577"]}
+{"t":"2026-12-25T17:31:22.200Z","screen":"/blacksmith","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:31:22.283Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T17:31:24.148Z","screen":"/blacksmith","action":"tap","args":["250","577"]}
+{"t":"2026-12-25T17:31:26.379Z","screen":"/blacksmith","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:31:26.444Z","screen":"/blacksmith","action":"shot","args":["village","upgrade-siphon"],"file":"shots/138-village-upgrade-siphon.webp"}
+{"t":"2026-12-25T17:31:26.532Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T17:31:28.707Z","screen":"/blacksmith","action":"note","text":"upgrade one Siphon: LEECH 4 to 5 for 5 shillings"}
+{"t":"2026-12-25T17:31:30.748Z","screen":"/blacksmith","action":"hold","args":["195","690","2000"]}
+{"t":"2026-12-25T17:31:33.968Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:31:34.027Z","screen":"/blacksmith","action":"shot","args":["village","upgraded"],"file":"shots/139-village-upgraded.webp"}
+{"t":"2026-12-25T17:31:34.098Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T17:31:36.626Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T17:31:39.354Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:31:39.380Z","screen":"/blacksmith","action":"note","text":"hone Heart die: a miss becomes mana"}
+{"t":"2026-12-25T17:31:39.413Z","screen":"/blacksmith","action":"tap","args":["HONE"]}
+{"t":"2026-12-25T17:31:42.131Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:31:42.189Z","screen":"/blacksmith","action":"shot","args":["village","honed"],"file":"shots/140-village-honed.webp"}
+{"t":"2026-12-25T17:31:42.248Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T17:31:44.446Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T17:31:47.172Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:31:47.777Z","screen":"/blacksmith","action":"drag","args":["195","650","195","200","400"]}
+{"t":"2026-12-25T17:31:49.303Z","screen":"/blacksmith","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:31:49.363Z","screen":"/blacksmith","action":"shot","args":["village","anvil-bottom"],"file":"shots/141-village-anvil-bottom.webp"}
+{"t":"2026-12-25T17:31:49.426Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T17:31:54.430Z","screen":"/blacksmith","action":"note","text":"keep choices: Take them and go"}
+{"t":"2026-12-25T17:31:54.466Z","screen":"/blacksmith","action":"tap","args":["TAKE THEM AND GO"]}
+{"t":"2026-12-25T17:31:57.686Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:31:57.759Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T17:32:00.036Z","screen":"/blacksmith","action":"shot","args":["village","reckoning"],"file":"shots/142-village-reckoning.webp"}
+{"t":"2026-12-25T17:32:00.090Z","screen":"/blacksmith","action":"tap","args":["PAY AND POCKET THEM"]}
+{"t":"2026-12-25T17:32:03.308Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:32:03.379Z","screen":"/village","action":"look","args":[]}
+{"t":"2026-12-25T17:32:05.459Z","screen":"/village/rest","action":"tap","args":["REST"]}
+{"t":"2026-12-25T17:32:08.179Z","screen":"/village/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:32:08.237Z","screen":"/village/rest","action":"shot","args":["village","rest"],"file":"shots/143-village-rest.webp"}
+{"t":"2026-12-25T17:32:08.296Z","screen":"/village/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:32:11.186Z","screen":"/village/rest","action":"note","text":"rest: 18 VITAE for 6"}
+{"t":"2026-12-25T17:32:11.249Z","screen":"/village/rest","action":"tap","args":["REST"]}
+{"t":"2026-12-25T17:32:14.480Z","screen":"/village/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:32:14.555Z","screen":"/village/rest","action":"tap","args":["BACK TO THE VILLAGE"]}
+{"t":"2026-12-25T17:32:16.777Z","screen":"/village","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:32:16.852Z","screen":"/village","action":"tap","args":["TAKE THE ROAD"]}
+{"t":"2026-12-25T17:32:20.273Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:32:20.826Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T17:32:23.202Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:32:23.616Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T17:32:26.080Z","screen":"/inventory","action":"tap","args":["CLEAR ✕"]}
+{"t":"2026-12-25T17:32:27.754Z","screen":"/inventory","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:32:27.959Z","screen":"/inventory","action":"tap","args":["273","206"]}
+{"t":"2026-12-25T17:32:30.014Z","screen":"/inventory","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:32:30.243Z","screen":"/inventory","action":"shot","args":["satchel","armor-slot"],"file":"shots/144-satchel-armor-slot.webp"}
+{"t":"2026-12-25T17:32:30.516Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T17:32:32.251Z","screen":"/inventory","action":"tap","args":["195","680"]}
+{"t":"2026-12-25T17:32:34.323Z","screen":"/inventory","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:32:34.644Z","screen":"/inventory","action":"shot","args":["satchel","vestments-popup"],"file":"shots/145-satchel-vestments-popup.webp"}
+{"t":"2026-12-25T17:32:34.935Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T17:32:37.799Z","screen":"/inventory","action":"note","text":"equip Mending Vestments: heals (Steady Pulse) give GUARD"}
+{"t":"2026-12-25T17:32:38.018Z","screen":"/inventory","action":"tap","args":["EQUIP · REPLACE BRACING COAT"]}
+{"t":"2026-12-25T17:32:40.479Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:32:40.754Z","screen":"/inventory","action":"shot","args":["satchel","vestments-worn"],"file":"shots/146-satchel-vestments-worn.webp"}
+{"t":"2026-12-25T17:32:41.043Z","screen":"/deck","action":"tap","args":["257","811"]}
+{"t":"2026-12-25T17:32:43.418Z","screen":"/deck","action":"wait","args":["1500"]}

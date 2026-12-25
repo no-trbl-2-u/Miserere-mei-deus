@@ -32,3 +32,8 @@
 
 ## Fight 8: Brine-Widow, spared again
 - Shillings +23 and +15: saving for the town shop. 122 shillings.
+## Harbour Town shop (122 shillings)
+- Bought Mending Vestments (40): heals give GUARD, pairs with Steady Pulse. Probably not again: first GUARD +2 was about as good.
+- Bought Siphon (6) and removed a Blow (5): LEECH wins fights. Yes, again.
+- Anvil: Siphon+ (5), HONE Heart (3). Yes.
+- Rest: 18 VITAE for 6. Yes.
