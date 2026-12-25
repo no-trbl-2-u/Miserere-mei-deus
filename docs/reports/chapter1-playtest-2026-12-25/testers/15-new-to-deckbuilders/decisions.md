@@ -25,3 +25,4 @@ Put Siphon on a die early. Play Word before attacks. Red then blue then purple d
 - Lighthouse Path elite (The Wrecker 240): won in about 13 rounds, never in danger; long. Took nothing.
 - Harbour Town again: upgraded Shield Bash (meant Siphon; picker is small), rested 10 VITAE for 6.
 - Spare pays: a card upgrade (Steady Pulse+). Learned only after sparing.
+- The Wreck hazard (quest boat): fell short 77%, -5 VITAE. 60 s is too short to read and undo.

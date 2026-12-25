@@ -5,3 +5,4 @@
 - Hazards: much harder than fights for a new player; 0 of 2 passed (94%, 66%).
 - Boring: repeat foes (Quay-Crab x3, Coralback x3, Bilge-Stalker x2).
 - Too long: elite "The Wrecker" 240 vitae, about 13 rounds, never threatened (lowest about 164/182).
+- Hazard 3 (The Wreck, 108): 77%, fail. 0 of 3 hazards passed.
