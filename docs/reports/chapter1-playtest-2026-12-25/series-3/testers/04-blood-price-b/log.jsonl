@@ -787,3 +787,9 @@
 {"t":"2026-12-25T17:05:39.150Z","screen":"/character","action":"note","text":"Heart +1: LEECH scales with heart (Blood Price); VITAE too"}
 {"t":"2026-12-25T17:05:39.587Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
 {"t":"2026-12-25T17:05:42.505Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:05:52.556Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:05:55.020Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:05:55.365Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:05:57.422Z","screen":"/exploration","action":"tap","args":["130","184"]}
+{"t":"2026-12-25T17:05:59.574Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:05:59.932Z","screen":"/exploration","action":"look","args":[]}
