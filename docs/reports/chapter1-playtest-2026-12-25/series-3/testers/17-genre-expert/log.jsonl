@@ -2981,3 +2981,51 @@
 {"t":"2026-12-25T18:10:51.435Z","screen":"/combat-encounter","action":"note","text":"skip: deck complete"}
 {"t":"2026-12-25T18:10:51.675Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
 {"t":"2026-12-25T18:10:56.452Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:11:08.857Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T18:11:11.113Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:11:11.262Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T18:11:13.572Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:11:16.285Z","screen":"/character","action":"note","text":"HEART +2: LEECH engine"}
+{"t":"2026-12-25T18:11:16.338Z","screen":"/character","action":"tap","args":["354","247"]}
+{"t":"2026-12-25T18:11:17.515Z","screen":"/character","action":"wait","args":["400"]}
+{"t":"2026-12-25T18:11:17.696Z","screen":"/character","action":"tap","args":["354","247"]}
+{"t":"2026-12-25T18:11:18.873Z","screen":"/character","action":"wait","args":["400"]}
+{"t":"2026-12-25T18:11:19.213Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
+{"t":"2026-12-25T18:11:21.968Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:11:22.223Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T18:11:24.493Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:11:24.581Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:11:26.531Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:11:27.578Z","screen":"/exploration","action":"pinch","args":["195","300","0.6"]}
+{"t":"2026-12-25T18:11:30.852Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:11:31.067Z","screen":"/exploration","action":"shot","args":["map","causeway"],"file":"shots/104-map-causeway.webp"}
+{"t":"2026-12-25T18:11:34.397Z","screen":"/exploration","action":"tap","args":["103","340"]}
+{"t":"2026-12-25T18:11:35.960Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:11:36.147Z","screen":"/exploration","action":"note","text":"Keep Gate: turn in the key"}
+{"t":"2026-12-25T18:11:36.306Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:11:41.029Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:11:43.070Z","screen":"/cutscene","action":"shot","args":["cutscene","keep-gate"],"file":"shots/105-cutscene-keep-gate.webp"}
+{"t":"2026-12-25T18:11:43.083Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T18:11:44.502Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:11:44.531Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T18:11:45.950Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:11:45.982Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T18:11:47.399Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:11:47.448Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T18:11:51.168Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:11:52.918Z","screen":"/quest","action":"shot","args":["quest","keep-gate-turnin"],"file":"shots/106-quest-keep-gate-turnin.webp"}
+{"t":"2026-12-25T18:11:52.992Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T18:11:57.719Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:11:59.666Z","screen":"/item-reward","action":"shot","args":["reward","mirror-brooch"],"file":"shots/107-reward-mirror-brooch.webp"}
+{"t":"2026-12-25T18:11:59.666Z","screen":"/item-reward","action":"note","text":"free slot: wear (+5 Mind, VITAE)"}
+{"t":"2026-12-25T18:11:59.713Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T18:12:04.435Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:12:07.535Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T18:12:12.256Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:12:12.324Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:12:16.084Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:12:16.220Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:12:18.185Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:12:19.176Z","screen":"/exploration","action":"pinch","args":["195","300","0.6"]}
+{"t":"2026-12-25T18:12:22.442Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:12:22.611Z","screen":"/exploration","action":"shot","args":["map","keep-gate"],"file":"shots/108-map-keep-gate.webp"}
