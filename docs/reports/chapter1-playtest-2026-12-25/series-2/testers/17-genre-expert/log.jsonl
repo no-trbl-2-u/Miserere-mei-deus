@@ -3161,3 +3161,39 @@
 {"t":"2026-12-25T12:50:44.853Z","screen":"/character","action":"wait","args":["600"]}
 {"t":"2026-12-25T12:50:45.076Z","screen":"/character","action":"tap","args":["119","500"]}
 {"t":"2026-12-25T12:50:47.905Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:50:56.666Z","screen":"/character","action":"tap","args":["93","831"]}
+{"t":"2026-12-25T12:50:59.052Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:50:59.228Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:51:01.248Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:51:02.265Z","screen":"/exploration","action":"pinch","args":["195","450","0.5"]}
+{"t":"2026-12-25T12:51:04.004Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:51:04.270Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:51:06.664Z","screen":"/exploration","action":"tap","args":["120","400"]}
+{"t":"2026-12-25T12:51:09.591Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:51:11.977Z","screen":"/exploration","action":"note","text":"Cliff Road rest before the dark tower: upgrade Siphon"}
+{"t":"2026-12-25T12:51:12.211Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:51:16.930Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:51:16.988Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:51:20.204Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:51:20.260Z","screen":"/rest","action":"shot","args":["node","rest2"],"file":"shots/134-node-rest2.webp"}
+{"t":"2026-12-25T12:51:22.502Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T12:51:25.721Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:51:27.529Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T12:51:29.153Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:51:31.382Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T12:51:33.006Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:51:33.210Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T12:51:34.832Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:51:37.381Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T12:51:39.018Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:51:41.112Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T12:51:42.739Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:51:42.927Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T12:51:44.555Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:51:46.448Z","screen":"/rest","action":"tap","args":["271","549"]}
+{"t":"2026-12-25T12:51:48.075Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:51:51.569Z","screen":"/rest","action":"note","text":"HOLD Siphon+ LEECH 5"}
+{"t":"2026-12-25T12:51:53.119Z","screen":"/rest","action":"hold","args":["195","666","1500"]}
+{"t":"2026-12-25T12:51:56.335Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:51:56.451Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:52:00.295Z","screen":"/exploration","action":"wait","args":["3000"]}

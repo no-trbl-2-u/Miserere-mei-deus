@@ -73,3 +73,4 @@
 
 ## F13 Bilge-Stalker, Cliff Crossroads
 - Siphon + Open Vein + Draw the Fever+ + Blood for Blood: LEECH 18 on turn 2. Level 6: heart.
+- Cliff Road rest: upgraded Siphon (LEECH 4 to 5); VITAE already full.
