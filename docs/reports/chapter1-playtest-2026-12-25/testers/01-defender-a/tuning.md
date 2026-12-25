@@ -5,3 +5,4 @@
 - Net-Mender (row 4) and Coralback L4 (row 5): long but never dangerous (lowest VITAE 141-148 of 153). Level 4 foe against a level 1 pilgrim took 9 rounds, mostly waiting out WARD. Boring more than hard.
 - Brine-Widow (row 7): no threat; 8 rounds. Defender play (guard, THORNS) barely matters since foes rarely dent the VITAE bar; kills come from MERCY and LEECH.
 - Coralback L5 (row 8): 9 rounds, never below 171/182. WARD turns are dead turns for a guard deck.
+- Bilge-Stalker L6 (row 9): with the Bulwark Mace the Defender kills in 6 turns instead of 8-9; still never in danger.

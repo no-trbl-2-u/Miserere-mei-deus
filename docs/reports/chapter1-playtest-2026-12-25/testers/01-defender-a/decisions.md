@@ -79,3 +79,9 @@ Put the purple die on Read the Wind first, then staged all four: ESCAPE 4/4 met,
 ## 24. Coralback L5 (shots/158-167)
 - Rose Wrap (now "infinite") plus Thorn Lash built THORNS to 18; THORNS and LEECH killed it through WARD 20.
 - Reward: Draw the Fever, Hunker Down (GUARD + draw), Absolve at Dawn. Took Hunker Down.
+
+## 25. Bilge-Stalker L6 (shots/169-176)
+- Best fight so far for Defender: Rose Wrap turn 2, then Bulwark Mace (+2 per DEAL under GUARD), Hunker Down, Riposte+ (REFLECT 70%). Would repeat.
+- Late turns: "2 plays left" silence; plan the two.
+## 26. Reward and level 4
+Took Spite Growth (THORNS) over Offer of Peace and Shared Wound. Level point: BODY again.
