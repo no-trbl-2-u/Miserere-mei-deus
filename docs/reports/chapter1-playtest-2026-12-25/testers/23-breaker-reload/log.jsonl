@@ -540,3 +540,52 @@
 {"t":"2026-12-25T09:05:24.541Z","screen":"/exploration","action":"back","args":[]}
 {"t":"2026-12-25T09:05:26.564Z","screen":"/exploration","action":"wait","args":["2000"]}
 {"t":"2026-12-25T09:05:26.662Z","screen":"/exploration","action":"shot","args":["map","after-hazard2-back"],"file":"shots/056-map-after-hazard2-back.webp"}
+{"t":"2026-12-25T09:05:33.163Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:05:35.382Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:05:35.472Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:05:37.429Z","screen":"/exploration","action":"tap","args":["124","310"]}
+{"t":"2026-12-25T09:05:40.147Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:05:40.238Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:05:41.812Z","screen":"/exploration","action":"tap","args":["198","454"]}
+{"t":"2026-12-25T09:05:44.532Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:05:44.656Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:05:46.385Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T09:05:48.107Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T09:05:48.170Z","screen":"/exploration","action":"tap","args":["198","454"]}
+{"t":"2026-12-25T09:05:50.900Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:05:51.023Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:05:53.204Z","screen":"/exploration","action":"note","text":"Riverbank: quest may be here; play through"}
+{"t":"2026-12-25T09:05:53.294Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:05:58.007Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:05:58.044Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T09:06:00.013Z","screen":"/cache","action":"shot","args":["treasure","riverbank-choice"],"file":"shots/057-treasure-riverbank-choice.webp"}
+{"t":"2026-12-25T09:06:00.013Z","screen":"/cache","action":"note","text":"breaker: Back on treasure choice, then Forward"}
+{"t":"2026-12-25T09:06:00.819Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T09:06:02.839Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:06:02.939Z","screen":"/exploration","action":"shot","args":["treasure","back"],"file":"shots/058-treasure-back.webp"}
+{"t":"2026-12-25T09:06:03.747Z","screen":"/cache","action":"forward","args":[]}
+{"t":"2026-12-25T09:06:06.261Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:06:06.312Z","screen":"/cache","action":"shot","args":["treasure","forward"],"file":"shots/059-treasure-forward.webp"}
+{"t":"2026-12-25T09:06:06.344Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T09:06:08.555Z","screen":"/cache","action":"note","text":"Take a card: deck is basic, want better cards"}
+{"t":"2026-12-25T09:06:08.596Z","screen":"/cache","action":"tap","args":["316","413"]}
+{"t":"2026-12-25T09:06:12.309Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:06:12.359Z","screen":"/cache","action":"shot","args":["treasure","card-pick"],"file":"shots/060-treasure-card-pick.webp"}
+{"t":"2026-12-25T09:06:12.404Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T09:06:14.801Z","screen":"/cache","action":"note","text":"breaker: Back then Forward after taking card, try to double it"}
+{"t":"2026-12-25T09:06:15.607Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T09:06:17.625Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:06:18.451Z","screen":"/cache","action":"forward","args":[]}
+{"t":"2026-12-25T09:06:20.963Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:06:21.009Z","screen":"/cache","action":"shot","args":["treasure","taken-back-forward"],"file":"shots/061-treasure-taken-back-forward.webp"}
+{"t":"2026-12-25T09:06:21.047Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T09:06:22.814Z","screen":"/cache","action":"note","text":"breaker: reload on the settled card screen"}
+{"t":"2026-12-25T09:06:25.469Z","screen":"/cache","action":"reload","args":[]}
+{"t":"2026-12-25T09:06:28.476Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:06:28.512Z","screen":"/cache","action":"shot","args":["treasure","settled-reload"],"file":"shots/062-treasure-settled-reload.webp"}
+{"t":"2026-12-25T09:06:28.539Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T09:06:30.736Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T09:06:32.755Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:06:32.847Z","screen":"/deck","action":"tap","args":["257","811"]}
+{"t":"2026-12-25T09:06:35.585Z","screen":"/deck","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:06:35.666Z","screen":"/deck","action":"shot","args":["deck","after-riverbank"],"file":"shots/063-deck-after-riverbank.webp"}
