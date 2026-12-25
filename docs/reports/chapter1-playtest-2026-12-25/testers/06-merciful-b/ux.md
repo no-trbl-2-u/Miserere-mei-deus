@@ -31,3 +31,5 @@
 - Screen: combat vs The Wrecker. Expected: to know what 'End your turn with GUARD up' does. Happened: a one-line banner; tapping the anchor gave no more text. I never learned the effect. Severity 2.
 
 - Screen: combat, later turns. Expected: a hand I cannot use is replaced next turn. Happened: unplayed cards stayed in hand, so five cards with no effect (two Hastened Reckoning, Spread the Mantle, Absolve at Dawn, Barnacle) sat for rounds while I only pressed END. The SCRAP target the hint names is not on screen. Severity 3. Fix: show SCRAP, or discard the hand at end of turn.
+
+- Delight: the Switchbacks hazard: the meter counts live, and reaching exactly 17 with the last die was tense and clear.

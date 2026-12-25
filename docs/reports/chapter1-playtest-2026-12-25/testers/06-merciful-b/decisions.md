@@ -108,3 +108,7 @@
 ## Card reward 13
 - Options: Weight of Grace, Grace Called Due (second), Dawn Bulwark, or nothing.
 - Pick: Weight of Grace (DEAL 2x the foe's MERCY). Why: the deck lacked damage. Again? Yes.
+
+## Hazard: Tower Switchbacks (SAFE ROUTE, Force + Escape 17, 75 s)
+- Pick: Sure Footing powered (drew Scramble), then Read the Wind, Scramble and Breakneck Haul, dice on Scramble and Breakneck.
+- Outcome: cleared with exactly 17. +23 XP, a Greater Healing Potion, 12 shillings, nothing lost. Again? Yes.
