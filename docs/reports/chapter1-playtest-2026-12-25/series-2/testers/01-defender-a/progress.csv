@@ -8,3 +8,4 @@ stop,level,health,money,deck,relics_and_gear
 "The Quay End (fight)",1,158/158,27,13 cards,"same"
 "Crane Quay (fight)",2,150/158,36,"13 + Spiked Shell (14)","same"
 "Harbour Light Pier (fight)",2,150/158,45,14 cards,"same"
+"The Wreck (hazard, fell short)",2,157/158,45,14 cards,"same; +2 potions"

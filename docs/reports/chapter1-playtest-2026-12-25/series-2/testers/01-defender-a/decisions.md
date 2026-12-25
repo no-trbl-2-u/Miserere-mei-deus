@@ -53,3 +53,6 @@ Spiked Shell under Rose Wrap+: THORNS hit twice, 59 -> 27 in one enemy attack. A
 
 ## 18. Reward 6
 Blood Price / Merciful cards only. Picked: nothing.
+
+## 19. The Wreck hazard (goal 27)
+25/27 (92%). Powered Unbroken Oath (gold) and Turn the Stones (red); Iron Grip went in after dice were spent. Would do: red die on Iron Grip, not Turn the Stones.
