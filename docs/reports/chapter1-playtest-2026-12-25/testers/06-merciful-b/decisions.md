@@ -49,3 +49,6 @@
 
 ## Card reward 7 (level 3)
 - Options: Spread the Mantle (GUARD = foe's MERCY), Scar Tissue (SACRIFICE for GUARD), Riposte (reflect). Picked: Spread the Mantle. Why: MERCY. Again: yes.
+
+## Harbour Town (shop, smith, inn)
+- Options: 5 cards at 6 shillings, 3 gear at 40, remove a card 5 (then 10); smith: hone/temper die, upgrade a card, Boat-Breaker's Hook 40. Picked: Siphoning Blade (heal per DEAL), removed a Blow, second Hastened Reckoning, hone and temper the heart die, upgrade Overflowing Cup, rest 6. Why: heal and MERCY. Inventory's Merciful count not yet checked. Again: yes except maybe the second Reckoning (GUESS).
