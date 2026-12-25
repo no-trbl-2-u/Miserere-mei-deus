@@ -2853,3 +2853,101 @@
 {"t":"2026-12-25T18:15:33.760Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:15:39.100Z","screen":"/exploration","action":"wait","args":["5000"]}
 {"t":"2026-12-25T18:15:39.519Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:15:57.683Z","screen":"/exploration","action":"tap","args":["77","166"]}
+{"t":"2026-12-25T18:16:02.052Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:16:02.519Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:16:05.112Z","screen":"/exploration","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:16:10.845Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:16:10.960Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:16:12.524Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T18:16:13.375Z","screen":"/combat-encounter","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T18:16:13.375Z","screen":"/combat-encounter","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T18:16:18.244Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:16:18.374Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:16:21.035Z","screen":"/combat-encounter","action":"note","text":"fight: Bilge-Stalker L6 156 (Cliff Crossroads)"}
+{"t":"2026-12-25T18:16:21.105Z","screen":"/combat-encounter","action":"tap","args":["195","730"]}
+{"t":"2026-12-25T18:16:26.850Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:16:27.028Z","screen":"/combat-encounter","action":"shot","args":["fight","bilge-cliff-t1"],"file":"shots/087-fight-bilge-cliff-t1.webp"}
+{"t":"2026-12-25T18:16:32.601Z","screen":"/combat-encounter","action":"note","text":"Word(blue), Fever(red), Rose(purple); hold Shed+Studded for attack"}
+{"t":"2026-12-25T18:16:33.750Z","screen":"/combat-encounter","action":"drag","args":["45","660","195","300","400"]}
+{"t":"2026-12-25T18:16:35.299Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:16:36.532Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","336","400"]}
+{"t":"2026-12-25T18:16:38.009Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:16:38.178Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:16:40.919Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:16:41.816Z","screen":"/combat-encounter","action":"drag","args":["156","660","195","300","400"]}
+{"t":"2026-12-25T18:16:43.381Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:16:44.332Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","336","400"]}
+{"t":"2026-12-25T18:16:45.779Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:16:45.935Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:16:48.679Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:16:48.880Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:16:53.067Z","screen":"/combat-encounter","action":"note","text":"Rose Wrap PAID purple; Studded FREE (no discard); keep Shed"}
+{"t":"2026-12-25T18:16:53.932Z","screen":"/combat-encounter","action":"drag","args":["195","660","195","300","400"]}
+{"t":"2026-12-25T18:16:55.478Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:16:56.699Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","336","400"]}
+{"t":"2026-12-25T18:16:58.146Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:16:58.288Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:17:01.027Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:17:01.932Z","screen":"/combat-encounter","action":"drag","args":["312","660","195","300","400"]}
+{"t":"2026-12-25T18:17:03.474Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:17:03.597Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:17:06.339Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:17:06.544Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:17:08.169Z","screen":"/combat-encounter","action":"note","text":"END; keep Shed for refill"}
+{"t":"2026-12-25T18:17:08.221Z","screen":"/combat-encounter","action":"tap","args":["345","805"]}
+{"t":"2026-12-25T18:17:22.979Z","screen":"/combat-encounter","action":"wait","args":["14000"]}
+{"t":"2026-12-25T18:17:23.169Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:17:26.568Z","screen":"/combat-encounter","action":"note","text":"Siphon(gold), Steady Pulse(gold2); hold Shed for attack"}
+{"t":"2026-12-25T18:17:27.422Z","screen":"/combat-encounter","action":"drag","args":["136","660","195","300","400"]}
+{"t":"2026-12-25T18:17:28.975Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:17:30.214Z","screen":"/combat-encounter","action":"drag","args":["267","499","195","336","400"]}
+{"t":"2026-12-25T18:17:31.666Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:17:31.852Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:17:34.604Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:17:35.797Z","screen":"/combat-encounter","action":"drag","args":["312","660","195","300","400"]}
+{"t":"2026-12-25T18:17:37.354Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:17:38.297Z","screen":"/combat-encounter","action":"drag","args":["343","499","195","336","400"]}
+{"t":"2026-12-25T18:17:39.747Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:17:39.899Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:17:42.642Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:17:42.730Z","screen":"/combat-encounter","action":"tap","args":["345","805"]}
+{"t":"2026-12-25T18:17:57.488Z","screen":"/combat-encounter","action":"wait","args":["14000"]}
+{"t":"2026-12-25T18:17:57.649Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:18:01.055Z","screen":"/combat-encounter","action":"note","text":"Siphon(purple) only; hold rest as Shed fuel for attack turn"}
+{"t":"2026-12-25T18:18:01.902Z","screen":"/combat-encounter","action":"drag","args":["110","660","195","300","400"]}
+{"t":"2026-12-25T18:18:03.451Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:18:04.680Z","screen":"/combat-encounter","action":"drag","args":["191","499","195","336","400"]}
+{"t":"2026-12-25T18:18:06.174Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:18:06.338Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:18:09.088Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:18:09.209Z","screen":"/combat-encounter","action":"tap","args":["345","805"]}
+{"t":"2026-12-25T18:18:23.975Z","screen":"/combat-encounter","action":"wait","args":["14000"]}
+{"t":"2026-12-25T18:18:24.213Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:18:28.391Z","screen":"/combat-encounter","action":"note","text":"attack turn: Word(red) then Shed PAID(purple) 3 discards"}
+{"t":"2026-12-25T18:18:29.238Z","screen":"/combat-encounter","action":"drag","args":["345","660","195","250","400"]}
+{"t":"2026-12-25T18:18:30.792Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:18:32.011Z","screen":"/combat-encounter","action":"drag","args":["38","400","195","290","400"]}
+{"t":"2026-12-25T18:18:33.470Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:18:33.639Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:18:36.398Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:18:37.596Z","screen":"/combat-encounter","action":"drag","args":["45","660","195","250","400"]}
+{"t":"2026-12-25T18:18:39.155Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:18:40.411Z","screen":"/combat-encounter","action":"drag","args":["190","400","195","290","400"]}
+{"t":"2026-12-25T18:18:41.869Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:18:42.035Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:18:45.276Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:18:45.456Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:18:47.457Z","screen":"/combat-encounter","action":"note","text":"THORNS 39 x VULNERABLE; END"}
+{"t":"2026-12-25T18:18:47.501Z","screen":"/combat-encounter","action":"tap","args":["345","805"]}
+{"t":"2026-12-25T18:19:03.271Z","screen":"/combat-encounter","action":"wait","args":["15000"]}
+{"t":"2026-12-25T18:19:03.405Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:19:05.434Z","screen":"/combat-encounter","action":"note","text":"SPARE"}
+{"t":"2026-12-25T18:19:05.483Z","screen":"/combat-encounter","action":"tap","args":["138","467"]}
+{"t":"2026-12-25T18:19:11.225Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:19:11.403Z","screen":"/combat-encounter","action":"shot","args":["fight","bilge-cliff-summary"],"file":"shots/088-fight-bilge-cliff-summary.webp"}
+{"t":"2026-12-25T18:19:11.460Z","screen":"/combat-encounter","action":"tap","args":["195","796"]}
+{"t":"2026-12-25T18:19:11.948Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T18:19:11.948Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T18:19:17.302Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:19:17.692Z","screen":"/exploration","action":"look","args":[]}
