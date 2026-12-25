@@ -34,3 +34,4 @@
 32. Walled Manor: shop had no Merciful gear/cards (Stormcaller, Bloodward Mail 40s; Returned Twofold, Rose Wrap, Remission, Gather Thistles, Forfeit Strike). Removed a Blow (10s). Rest 6s: 192->195, scar gone. Anvil: Quiet Breath -> Quiet Breath+ (heal 4->6, 5s), TEMPER heart once (5s). Repeat: yes.
 33. Keep road: the black road from the windmill area was invisible as walkable until standing on the node EAST of the windmill (I tapped its bends for ~15 min thinking it was the windmill node). West Cliff Road rest: free upgrade Offer of Peace+ (mercy 8).
 34. Wreckmaster: all FREE lines when dice were blank; die to Twin Mending/Searing/Dawn Bulwark/Draw the Fever. Leech + thorns (Rose Wrap) did most damage; never below 185. Reward: Absolve at Dawn (Merciful) over Open Vein/Steady Pulse/nothing.
+35. Keep Gate: turned in Paid Key, wore Mirror Brooch (empty slot, +5 mind, Borrowed Light). Gate open. Repeat: yes.

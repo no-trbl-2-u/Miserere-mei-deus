@@ -4978,3 +4978,22 @@
 {"t":"2026-12-25T14:04:08.996Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T14:04:09.004Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T14:04:11.476Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T14:04:21.883Z","screen":"/exploration","action":"tap","args":["354","644"]}
+{"t":"2026-12-25T14:04:23.625Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T14:04:24.146Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:04:26.135Z","screen":"/exploration","action":"tap","args":["70","353"]}
+{"t":"2026-12-25T14:04:28.620Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:04:30.616Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T14:04:33.849Z","screen":"/cutscene","action":"wait","args":["2500"]}
+{"t":"2026-12-25T14:04:37.652Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T14:04:39.083Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T14:04:39.139Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T14:04:40.582Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T14:04:40.642Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T14:04:42.072Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T14:04:42.121Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T14:04:45.366Z","screen":"/quest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T14:04:46.968Z","screen":"/item-reward","action":"tap","args":["288","633"]}
+{"t":"2026-12-25T14:04:50.715Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:04:54.482Z","screen":"/item-reward","action":"tap","args":["195","647"]}
+{"t":"2026-12-25T14:04:57.721Z","screen":"/quest","action":"wait","args":["2500"]}
