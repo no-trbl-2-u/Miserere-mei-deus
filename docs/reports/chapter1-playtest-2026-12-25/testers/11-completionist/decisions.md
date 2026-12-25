@@ -45,3 +45,5 @@ Cracking Swing+ (168% VULNERABLE) after dice on Draw and Twin, momentum surge tw
 Heart again (max VITAE up). Bilge-Stalker at level 6, 117 VITAE: hardest so far, ~8 rounds, no damage taken, took no card.
 ## The Boat Sheds (treasure)
 Card or goods: goods (collection rule: goods hold money and potions).
+## Tower Switchbacks (hazard, total 17)
+Sure Footing + die (draw), Breakneck + wild, Read the Wind + die, Scramble + die: 17/17. Cleared; big reward. Order: draw first, apply each die.
