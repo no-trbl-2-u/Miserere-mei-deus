@@ -34,3 +34,5 @@ Delights: cutscene narration is large, high-contrast on parchment (shots/008-010
 28. **Bottom nav is six unlabeled icons** (41x41); I found the character page by guessing. Severity 3. shots/101.
 29. **Hazard card faces are unreadable**: faded pale cards, numbers about 9 px, meaning of "+" and hexagon unexplained. 60 s clock makes it worse; lost on readability, not on choice (77%). Severity 4. shots/123-125.
 30. **Cards overlap in the hazard hand**, so a drag picked the wrong card (Turn the Stones for Iron Grip), and staged cards cannot be taken back. Severity 3.
+31. **Quest says "reach the camp" but the map never names it or marks it**; node icons have no legend; names show only after tapping a node. Severity 3. shots/128.
+32. **Tapping a far or blocked node can be silent** (no message at all, mill to west cluster, ~17:28Z). Severity 3. shots/130.
