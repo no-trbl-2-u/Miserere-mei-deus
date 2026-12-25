@@ -68,3 +68,11 @@
 {"t":"2026-12-25T16:44:12.996Z","screen":"/exploration","action":"tap","args":["277","418"]}
 {"t":"2026-12-25T16:44:15.352Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T16:44:15.605Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T16:44:29.195Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T16:44:32.921Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T16:44:32.976Z","screen":"/cutscene","action":"shot","args":["fight1","prelude"],"file":"shots/013-fight1-prelude.webp"}
+{"t":"2026-12-25T16:44:33.043Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T16:44:34.835Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T16:44:38.563Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T16:44:38.614Z","screen":"/combat-encounter","action":"shot","args":["fight1","open"],"file":"shots/014-fight1-open.webp"}
+{"t":"2026-12-25T16:44:38.666Z","screen":"/combat-encounter","action":"look","args":[]}
