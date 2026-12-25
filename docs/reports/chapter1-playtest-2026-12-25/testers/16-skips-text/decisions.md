@@ -5,3 +5,5 @@ Options: neighbour nodes. Picked: nearest to the east (Gallows Crossroads, BATTL
 Options: Offer of Peace (Mercy 8), Steady Shell (GLOBAL, draw 1 per turn), Scar Tissue (Sacrifice 4, Guard 16). Picked: Steady Shell. Why: more cards each turn, no HP cost. Again: yes (GUESS until seen in play).
 ## 3. Reward after Coralback
 Options: Deep Well, Mended Wrath, Dawn Bulwark. Picked: Dawn Bulwark (Radiance 10 + Guard 5). Why: attack and defence in one. Again: yes (GUESS until seen in play).
+## 4. Reward after Net-Mender
+Options: Overflowing Cup, Kindled Prayer, Raised Stakes. Picked: Overflowing Cup (deal 5 at full VITAE, else heal). Why: I am nearly always full. Kindled Prayer/Raised Stakes need combos I do not have. Again: yes.

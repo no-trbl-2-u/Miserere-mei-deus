@@ -4,3 +4,4 @@
 - [1] Delight: free plays mean a bad roll is never a dead turn. SEEN fight 1.
 - [3] Fight: instant play on drag when no die is usable, hand re-fans under the finger, a fast tapper plays the wrong card (Rose Wrap, self-damage). SEEN shots/010. Fix: always raise and confirm.
 - [2] Fight 2: four blank dice on several turns in a row; the turn becomes "drag everything up". SEEN shots/011.
+- [2] "Tangled" blocks FREE lines; the red text is cut off on the raised card ("tangled, the next cards..."). SEEN shots/015.
