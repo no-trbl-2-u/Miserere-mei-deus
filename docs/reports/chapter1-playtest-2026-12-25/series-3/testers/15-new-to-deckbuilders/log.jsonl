@@ -1112,3 +1112,45 @@
 {"t":"2026-12-25T17:13:45.841Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:13:45.842Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:13:49.185Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:13:54.669Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:13:57.485Z","screen":"/exploration","action":"tap","args":["70","352"]}
+{"t":"2026-12-25T17:13:59.233Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:13:59.588Z","screen":"/character","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T17:14:01.070Z","screen":"/character","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:14:01.231Z","screen":"/character","action":"tap","args":["108","208"]}
+{"t":"2026-12-25T17:14:02.913Z","screen":"/character","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:14:07.114Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:14:09.417Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:14:09.571Z","screen":"/exploration","action":"tap","args":["108","208"]}
+{"t":"2026-12-25T17:14:11.263Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:14:14.036Z","screen":"/exploration","action":"tap","args":["142","222"]}
+{"t":"2026-12-25T17:14:15.748Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:14:16.126Z","screen":"/exploration","action":"tap","args":["159","311"]}
+{"t":"2026-12-25T17:14:17.840Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:14:19.885Z","screen":"/exploration","action":"shot","args":["map","moored-ship"],"file":"shots/065-map-moored-ship.webp"}
+{"t":"2026-12-25T17:14:20.082Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:14:23.803Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:14:25.832Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:14:27.753Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:14:27.794Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:14:29.712Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:14:29.767Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:14:31.703Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:14:31.767Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:14:34.983Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:14:36.938Z","screen":"/rest","action":"shot","args":["rest","choice"],"file":"shots/066-rest-choice.webp"}
+{"t":"2026-12-25T17:14:36.938Z","screen":"/rest","action":"note","text":"VITAE 162/164: upgrade a card, not heal 2"}
+{"t":"2026-12-25T17:14:36.972Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T17:14:39.709Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:14:39.791Z","screen":"/rest","action":"shot","args":["rest","upgrade-list"],"file":"shots/067-rest-upgrade-list.webp"}
+{"t":"2026-12-25T17:14:41.487Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:14:43.662Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T17:14:45.385Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:14:45.528Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T17:14:47.255Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:14:50.364Z","screen":"/rest","action":"shot","args":["upgrade","steady-pulse"],"file":"shots/068-upgrade-steady-pulse.webp"}
+{"t":"2026-12-25T17:14:50.364Z","screen":"/rest","action":"note","text":"Upgrade Steady Pulse (heal 2->4, 5->7): sustain for longer fights"}
+{"t":"2026-12-25T17:14:51.914Z","screen":"/rest","action":"hold","args":["195","666","1500"]}
+{"t":"2026-12-25T17:14:55.139Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:14:58.607Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:15:02.407Z","screen":"/exploration","action":"wait","args":["3000"]}

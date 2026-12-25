@@ -34,3 +34,6 @@
 
 ## Hazard 1, The Wreck (timed 60s)
 - Options: gold+red die on the big cards; draw cards. Used Unbroken Oath (+12, draws), Iron Grip (+9), Headlong Dive free. 27/27 at 0:18. Would repeat.
+
+## Rest at the Moored Ship
+- Options: heal 2 VITAE (162/164) or upgrade. Upgraded Steady Pulse (heal 2->4, 5->7) over Blow (5->7) and Searing Mend (7->8). Would repeat.
