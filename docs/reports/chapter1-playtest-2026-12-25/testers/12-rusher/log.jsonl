@@ -443,3 +443,9 @@
 {"t":"2026-12-25T09:01:08.734Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T09:01:12.109Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T09:01:12.539Z","screen":"/exploration","action":"shot","args":["map","after-fight2"],"file":"shots/029-map-after-fight2.webp"}
+{"t":"2026-12-25T09:01:19.982Z","screen":"/exploration","action":"tap","args":["247","370"]}
+{"t":"2026-12-25T09:01:22.349Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:01:24.735Z","screen":"/exploration","action":"note","text":"Quay End: onward north toward the keep"}
+{"t":"2026-12-25T09:01:25.022Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:01:28.746Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:01:28.812Z","screen":"/cutscene","action":"look","args":[]}
