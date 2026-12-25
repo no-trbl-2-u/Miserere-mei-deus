@@ -41,3 +41,6 @@ Wore it (+5 Heart): boosts LEECH/THORNS/MERCY. Would repeat.
 
 ## 14. Brine-Widow and rewards
 Mended Wrath FREE under VULNERABLE 195% dealt ~35 in one card (93->58). Took no card (14 is enough; extra cards dilute Crack/Rose Wrap).
+
+## 15. Level 3 point
+HEART again (8->9).

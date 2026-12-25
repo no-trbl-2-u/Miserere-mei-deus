@@ -1693,3 +1693,14 @@
 {"t":"2026-12-25T17:38:16.149Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:38:16.149Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:38:20.624Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:38:27.733Z","screen":"/character","action":"tap","args":["126","707"]}
+{"t":"2026-12-25T17:38:30.136Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:38:33.734Z","screen":"/character","action":"note","text":"Level 3: HEART again"}
+{"t":"2026-12-25T17:38:34.017Z","screen":"/character","action":"tap","args":["ASCEND"]}
+{"t":"2026-12-25T17:38:36.396Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:38:36.812Z","screen":"/character","action":"tap","args":["324","247"]}
+{"t":"2026-12-25T17:38:38.560Z","screen":"/character","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:38:39.297Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T17:38:42.209Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:38:42.615Z","screen":"/character","action":"tap","args":["90","707"]}
+{"t":"2026-12-25T17:38:45.055Z","screen":"/exploration","action":"wait","args":["1500"]}
