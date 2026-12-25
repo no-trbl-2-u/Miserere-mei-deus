@@ -2611,3 +2611,33 @@
 {"t":"2026-12-25T12:37:03.578Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:37:03.578Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:37:07.865Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:37:11.006Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:37:13.283Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:37:13.555Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:37:16.894Z","screen":"/exploration","action":"tap","args":["75","371"]}
+{"t":"2026-12-25T12:37:18.881Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:37:19.116Z","screen":"/exploration","action":"note","text":"Green node west: rest toward the lighthouse"}
+{"t":"2026-12-25T12:37:19.291Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:37:24.008Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:37:24.078Z","screen":"/rest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:37:27.795Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:37:30.230Z","screen":"/rest","action":"note","text":"Full health: upgrade a card"}
+{"t":"2026-12-25T12:37:30.282Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T12:37:33.504Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:37:33.603Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:37:37.372Z","screen":"/rest","action":"note","text":"Upgrade a third Blow"}
+{"t":"2026-12-25T12:37:39.915Z","screen":"/rest","action":"hold","args":["195","665","2500"]}
+{"t":"2026-12-25T12:37:43.630Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:37:43.759Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:37:48.037Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:37:48.197Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T12:37:51.468Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:37:51.645Z","screen":"/character","action":"tap","args":["✠ ASCEND"]}
+{"t":"2026-12-25T12:37:54.449Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:37:57.764Z","screen":"/character","action":"note","text":"Level 6: +1 heart"}
+{"t":"2026-12-25T12:37:57.819Z","screen":"/character","action":"tap","args":["354","265"]}
+{"t":"2026-12-25T12:37:59.124Z","screen":"/character","action":"wait","args":["500"]}
+{"t":"2026-12-25T12:37:59.441Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
+{"t":"2026-12-25T12:38:02.208Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:38:02.331Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T12:38:05.649Z","screen":"/exploration","action":"wait","args":["2500"]}
