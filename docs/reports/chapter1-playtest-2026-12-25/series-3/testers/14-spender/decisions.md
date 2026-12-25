@@ -6,3 +6,6 @@
 ## F2 Coralback
 - Ward free line first so GUARD holds for Mace +2; Siphon LEECH past WARD; LEECH ticks finished it. Again: yes.
 - Card reward: Crack the Armour (vs Hastened Reckoning, Rummage). Spender takes every card. Again: yes.
+## F3 Net-Mender
+- Card reward: took nothing (all mercy cards heal the foe). Again: yes.
+- Crack the Armour before Blows: Vuln stacked to 105%. Again: yes.
