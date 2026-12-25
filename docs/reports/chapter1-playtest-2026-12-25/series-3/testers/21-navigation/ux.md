@@ -15,3 +15,5 @@
 13. Sev 2. Combat: a turn with all dice missing happened (fight 6 T1). Only FREE lines possible. SEEN shots/088.
 14. Sev 2. Hazard: staging a card adds its free value at once, including negative ones; easy to lose 2 by accident. SEEN log.
 15. Delight: the hazard total updates live toward the goal; exact 27 possible. SEEN shots/101.
+16. Delight: quest landmarks (wreck, moored ship) are real nodes on the map; the lighthouse is visible as art. SEEN shots/107-110.
+17. Sev 2. Map: no legend for node ring colours/icons (gold, green, blue, skull, sword). A rest node shows a green icon only until tapped, and only adjacent nodes can be tapped. SEEN shots/107.

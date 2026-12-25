@@ -46,3 +46,9 @@
 
 ## Hazard: The Wreck (27 goal, 60 s)
 - Options: 5 cards, gold and red dice, 1 reserve card. Unbroken Oath+gold (12, draws), Sure Footing (4), Iron Grip+red (9), Headlong free (+2) = 27. Turn the Stones left out (negative). Cleared with 0:24 left. Would repeat: powered big cards first, then count the free lines.
+
+## Rest: The Moored Ship
+- Options: heal 18 or upgrade a card. VITAE 152/170, picked upgrade. Among cards: Rose Wrap+, Draw the Fever+ (DEAL 4 to 6), Blood for Blood+ (cap 12 to 15). Picked Blood for Blood+. Would repeat.
+
+## Navigation: finding the route
+- Far nodes show nothing when tapped; only linked neighbours. Zoomed overview let me trace Wreck to Moored Ship.

@@ -1142,3 +1142,86 @@
 {"t":"2026-12-25T17:14:05.247Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:14:09.022Z","screen":"/exploration","action":"wait","args":["3500"]}
 {"t":"2026-12-25T17:14:09.210Z","screen":"/exploration","action":"shot","args":["map","after-wreck"],"file":"shots/102-map-after-wreck.webp"}
+{"t":"2026-12-25T17:14:14.397Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:14:16.660Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:14:16.925Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:14:20.488Z","screen":"/exploration","action":"note","text":"pan further west to find sea cave"}
+{"t":"2026-12-25T17:14:21.657Z","screen":"/exploration","action":"drag","args":["100","300","320","300","500"]}
+{"t":"2026-12-25T17:14:23.950Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:14:24.974Z","screen":"/exploration","action":"pinch","args":["195","400","0.6"]}
+{"t":"2026-12-25T17:14:27.231Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:14:27.386Z","screen":"/exploration","action":"shot","args":["map","pan-west-zoom"],"file":"shots/103-map-pan-west-zoom.webp"}
+{"t":"2026-12-25T17:14:27.561Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:14:30.949Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:14:32.941Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:14:33.940Z","screen":"/exploration","action":"pinch","args":["195","400","0.5"]}
+{"t":"2026-12-25T17:14:36.243Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:14:37.740Z","screen":"/exploration","action":"drag","args":["260","300","60","300","500"]}
+{"t":"2026-12-25T17:14:40.010Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:14:40.152Z","screen":"/exploration","action":"shot","args":["map","zoomed-overview"],"file":"shots/104-map-zoomed-overview.webp"}
+{"t":"2026-12-25T17:14:40.378Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:14:43.363Z","screen":"/exploration","action":"note","text":"zoomed overview: probe blue-ringed far node"}
+{"t":"2026-12-25T17:14:43.402Z","screen":"/exploration","action":"tap","args":["218","366"]}
+{"t":"2026-12-25T17:14:45.670Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:14:45.856Z","screen":"/exploration","action":"shot","args":["map","far-blue-probe"],"file":"shots/105-map-far-blue-probe.webp"}
+{"t":"2026-12-25T17:14:46.092Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:14:51.187Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:14:53.445Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:14:53.498Z","screen":"/exploration","action":"note","text":"walk back one hop to Harbour Light Pier"}
+{"t":"2026-12-25T17:14:53.549Z","screen":"/exploration","action":"tap","args":["352","474"]}
+{"t":"2026-12-25T17:14:56.304Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:14:56.556Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:14:58.853Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:14:59.106Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:15:04.143Z","screen":"/exploration","action":"note","text":"back to Wreck to read green-ring node linked to it"}
+{"t":"2026-12-25T17:15:04.198Z","screen":"/exploration","action":"tap","args":["38","320"]}
+{"t":"2026-12-25T17:15:06.963Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:15:07.139Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:15:09.429Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:15:09.690Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:15:14.312Z","screen":"/exploration","action":"note","text":"probe the gold ring north-east of the Wreck"}
+{"t":"2026-12-25T17:15:14.351Z","screen":"/exploration","action":"tap","args":["325","168"]}
+{"t":"2026-12-25T17:15:16.603Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:15:16.774Z","screen":"/exploration","action":"shot","args":["map","wreck-probe-ne"],"file":"shots/106-map-wreck-probe-ne.webp"}
+{"t":"2026-12-25T17:15:16.977Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:15:23.586Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:15:25.386Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:15:26.121Z","screen":"/exploration","action":"pinch","args":["195","400","0.5"]}
+{"t":"2026-12-25T17:15:28.085Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:15:29.554Z","screen":"/exploration","action":"drag","args":["300","350","100","350","500"]}
+{"t":"2026-12-25T17:15:31.827Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:15:31.958Z","screen":"/exploration","action":"shot","args":["map","overview2"],"file":"shots/107-map-overview2.webp"}
+{"t":"2026-12-25T17:15:36.571Z","screen":"/exploration","action":"note","text":"green node linked to Wreck in overview: read it"}
+{"t":"2026-12-25T17:15:36.633Z","screen":"/exploration","action":"tap","args":["185","415"]}
+{"t":"2026-12-25T17:15:38.918Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:15:39.130Z","screen":"/exploration","action":"shot","args":["map","green-probe"],"file":"shots/108-map-green-probe.webp"}
+{"t":"2026-12-25T17:15:41.539Z","screen":"/exploration","action":"note","text":"Moored Ship REST: quest landmark"}
+{"t":"2026-12-25T17:15:41.764Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:15:45.979Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:15:46.061Z","screen":"/cutscene","action":"shot","args":["village","moored"],"file":"shots/109-village-moored.webp"}
+{"t":"2026-12-25T17:15:47.709Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:15:49.627Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:15:49.657Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:15:51.572Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:15:51.612Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:15:53.535Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:15:53.561Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:15:57.775Z","screen":"/rest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:15:57.835Z","screen":"/rest","action":"shot","args":["moored","arrive"],"file":"shots/110-moored-arrive.webp"}
+{"t":"2026-12-25T17:15:59.799Z","screen":"/rest","action":"note","text":"VITAE 152/170, take upgrade over 18 heal"}
+{"t":"2026-12-25T17:15:59.839Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T17:16:03.061Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:16:03.134Z","screen":"/rest","action":"shot","args":["upgrade","list"],"file":"shots/111-upgrade-list.webp"}
+{"t":"2026-12-25T17:16:06.317Z","screen":"/rest","action":"tap","args":["271","549"]}
+{"t":"2026-12-25T17:16:07.845Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:16:07.934Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T17:16:09.477Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:16:09.595Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:16:12.269Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T17:16:13.793Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:16:13.884Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T17:16:15.406Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:16:20.229Z","screen":"/rest","action":"note","text":"Blood for Blood+ (cap 15): VITAE is surplus"}
+{"t":"2026-12-25T17:16:20.260Z","screen":"/rest","action":"tap","args":["HOLD"]}
+{"t":"2026-12-25T17:16:24.985Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:16:25.062Z","screen":"/rest","action":"shot","args":["map","after-rest"],"file":"shots/112-map-after-rest.webp"}
