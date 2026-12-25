@@ -991,3 +991,9 @@
 {"t":"2026-12-25T17:14:29.840Z","screen":"/exploration","action":"shot","args":["back","rest"],"file":"shots/082-back-rest.webp"}
 {"t":"2026-12-25T17:14:32.641Z","screen":"/exploration","action":"reload","args":[]}
 {"t":"2026-12-25T17:14:36.172Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:14:45.056Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:14:46.790Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:14:47.976Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T17:14:49.535Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:14:49.687Z","screen":"/exploration","action":"shot","args":["map","at-moored-ship"],"file":"shots/083-map-at-moored-ship.webp"}
+{"t":"2026-12-25T17:14:49.808Z","screen":"/exploration","action":"look","args":[]}
