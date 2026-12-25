@@ -1109,3 +1109,7 @@
 {"t":"2026-12-25T11:59:13.279Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T11:59:16.628Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T11:59:16.851Z","screen":"/exploration","action":"shot","args":["map","after-wreck"],"file":"shots/058-map-after-wreck.webp"}
+{"t":"2026-12-25T11:59:24.777Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T11:59:27.044Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:59:27.231Z","screen":"/exploration","action":"shot","args":["map","at-wreck"],"file":"shots/059-map-at-wreck.webp"}
+{"t":"2026-12-25T11:59:27.341Z","screen":"/exploration","action":"look","args":[]}
