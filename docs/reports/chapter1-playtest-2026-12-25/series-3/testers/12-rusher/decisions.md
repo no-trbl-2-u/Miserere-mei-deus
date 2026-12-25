@@ -15,3 +15,4 @@
 14. Level 3: HEART. Why: THORNS/LEECH decide fights. Again: yes.
 15. Ruby Signet: worn at once (+5 HEART). Again: yes.
 16. Brine-Widow reward: took nothing. Level 4: HEART.
+17. Pier cache: took goods over a card. 18. Coralback: B4B at X=12 early (36 DEAL). Again: yes.
