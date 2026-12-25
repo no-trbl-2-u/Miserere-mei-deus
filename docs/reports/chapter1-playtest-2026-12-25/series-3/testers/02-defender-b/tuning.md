@@ -5,3 +5,4 @@
 - Saltwick Swarm L5 (row "Saltwick Swarm"): five-hit stings plus THORNS makes it trivial once Shed the Shell is available; VITAE went 155 to 144. Too easy for an elite against a Defender deck.
 - From level 3 on, with Steady Pulse+ and Rose Wrap+ VITAE goes UP during normal fights (150 to 167). No danger at all. Rows 'Swarm', 'Brine-Widow'.
 - Brine-Widow (Town Gate L5): THORNS did 65 in one foe turn (94 to 29). SEEN log ~17:5x. Defender ends fights by passing the turn.
+- Too easy: with Don the Brambles + Rose Wrap++ a level 5 Coralback dies while pressing END (8 rounds, VITAE 178 to 171). SEEN shots/105-106.

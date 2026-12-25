@@ -9,3 +9,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Brine-Widow (Long Pier)",3,14,150,167,9,"win",0,"low","hand"
 "Bilge-Stalker (Bridge Approach)",4,14,173,160,6,"win",0,"low","hand"
 "Brine-Widow (Town Gate, L5)",4,14,158,157,7,"win",0,"low","hand"
+"Coralback (Upper Town, L5)",5,13,178,171,8,"win",0,"low","hand"
