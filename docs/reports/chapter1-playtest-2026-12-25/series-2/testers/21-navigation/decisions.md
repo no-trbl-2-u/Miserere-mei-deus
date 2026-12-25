@@ -16,3 +16,4 @@
 13. Level 4: BODY (5->6). Yes.
 14. Level 5: BODY. Yes.
 15. Cliff Road rest (full HP): upgrade, Draw the Fever (4/2 -> 6/3). Yes.
+16. Elite reward: Steady Pulse (passive heal). Level 6: BODY. Yes.

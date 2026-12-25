@@ -46,3 +46,4 @@
 - [2] map: at default zoom no quest marker is on screen; the three gold nodes are visible only after pinching fully out. Fix: edge arrows toward the active quest node.
 + delight/useful: holding a map node names its type (QUEST, REST, hazard, "PATH ONWARD"). Nothing on screen says you can hold.
 - [3] windmill west REST node: hold shows the legend, tap does nothing (also SEEN at start). If the road is one-way, say so.
+- [3] Wrecker BAIT chip reads "End your turn with GUARD up" (reads as advice); held gloss says GUARD up gives the foe WARD, no GUARD means it hits. Fix: "GUARD up: foe gains WARD. No GUARD: you are hit." SEEN fight12, log.
