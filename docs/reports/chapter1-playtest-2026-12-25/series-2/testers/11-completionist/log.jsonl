@@ -3853,3 +3853,14 @@
 {"t":"2026-12-25T13:14:25.779Z","screen":"/inventory","action":"look","args":[]}
 {"t":"2026-12-25T13:14:30.433Z","screen":"/inventory","action":"tap","args":["280","508"]}
 {"t":"2026-12-25T13:14:32.882Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:14:49.703Z","screen":"/inventory","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T13:14:52.181Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:14:52.485Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:14:54.670Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:14:55.042Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:14:59.039Z","screen":"/exploration","action":"tap","args":["287","487"]}
+{"t":"2026-12-25T13:15:02.014Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:15:02.336Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:15:04.485Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:15:04.836Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:15:05.285Z","screen":"/exploration","action":"look","args":[]}
