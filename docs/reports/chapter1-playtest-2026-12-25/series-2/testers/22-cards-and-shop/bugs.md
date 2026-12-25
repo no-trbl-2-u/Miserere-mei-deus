@@ -32,3 +32,6 @@ docs/game-model.md says three cards per village; screen shows "1 of 5" (SEEN 172
 ## B6 RETRACTED (13:10 UTC)
 - Not a bug. Unresponsive nodes are simply not adjacent (rule added to HOWTOPLAY.md). The real road: Harbour Light Pier / Wreck to The Moored Ship, off-screen east. The west windmill node is the far end of the sea cave road, not adjacent to the start.
 - What stands as UX: a non-adjacent tap does nothing at all (no "This path is sealed" seen in about 15 tries), and lines near the edge hide the next node.
+
+## B7 Cards would not stage late in the Tithe-Collector fight
+- Fight 12, rounds 7-8, foe 39 then 7 VITAE, second row of dice (6+ dice). Dragging any card up did nothing for two turns; tap still opened the card. (SEEN fight12 shots, log about 13:2x). No page error noted. No clear message on screen (GUESS: a foe card limit; a red line flashed over the momentum strip and could not be read). Severity 3.

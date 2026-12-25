@@ -54,3 +54,5 @@ Sev 1-4 (4 worst). SEEN = screenshot or log.
 | 34 | satchel armor | Mail text "Red die: 1 hit becomes special" understandable | unclear wording (SEEN 354) | 2 | 354 | "Red die: a miss face becomes BOON" or what it does |
 | 37 | satchel | "choose a slot" filter closes by itself or is obvious | after opening the satchel a FITTING SLOT filter (RELIC II) was already active and hid the new weapon (SEEN 381, 382) | 2 | 382 | open with ALL |
 | 39 | /hazard | sixth staged card stays inside the play area | it wraps below the area, over the hand; cannot receive a die or be APPLIed (SEEN hazard6) | 3 | - | shrink cards |
+| 42 | elite reward | UPGRADE INSTEAD visible | below the fold, under TAKE CARD; easy to miss (SEEN) | 3 | - | put it beside the cards |
+| 43 | combat | a readable reason when a card will not go up | red text flashes behind the wheel and dice (SEEN) | 3 | - | fixed message line |
