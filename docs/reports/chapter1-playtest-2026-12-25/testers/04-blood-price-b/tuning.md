@@ -11,3 +11,4 @@
 - Half-Taken elite (L8, 264): medium; the only fight so far with real VITAE movement; 5 rounds, 185 to 172. Blood for Blood+ removes about half the bar in one play.
 - Bilge-Stalker (L5, 140): easy; ended above starting VITAE (187 to 201).
 - Brine-Widow 2 (L5, 140): easy; 218 to 214.
+- Coralback (L5, 140): trivial; two upgraded Blood for Blood = 90 damage in turn 1-2. 3 rounds.
