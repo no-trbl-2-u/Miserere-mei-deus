@@ -1015,3 +1015,10 @@
 {"t":"2026-12-25T09:18:08.994Z","screen":"/inventory","action":"shot","args":["bag","after-gallows"],"file":"shots/091-bag-after-gallows.webp"}
 {"t":"2026-12-25T09:18:09.159Z","screen":"/inventory","action":"tap","args":["257","811"]}
 {"t":"2026-12-25T09:18:11.448Z","screen":"/deck","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:18:17.989Z","screen":"/deck","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T09:18:19.791Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T09:18:19.966Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:18:21.963Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:18:22.957Z","screen":"/exploration","action":"pinch","args":["195","420","0.6"]}
+{"t":"2026-12-25T09:18:25.266Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:18:25.441Z","screen":"/exploration","action":"look","args":[]}
