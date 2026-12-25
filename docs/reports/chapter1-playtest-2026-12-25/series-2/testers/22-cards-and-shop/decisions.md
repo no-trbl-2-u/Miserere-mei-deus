@@ -8,3 +8,5 @@
 | 5 | reward 2: Gentle Debt (MERCY 4, DRAW 1) / Cracking Swing / Call Back a Kindness (retrieve MERCY) | Cracking Swing | damage + VULNERABLE; no MERCY deck | ? | ? |
 | 6 | reward 3: Kind Cut (MERCY 3, DEAL 1, DRAW 1) / Purifying Light (remove debuffs, RADIANCE 6) / Open the Wound (SACRIFICE 4, DRAW 3) | Purifying Light | heal + damage + cleanse | ? | ? |
 | 7 | reward 4: Scarred Resolve / Spread the Mantle / Spite Growth / nothing | nothing | situational payoffs, keep deck at 13 | - | yes |
+| 8 | level 2 point: HEART / BODY / MIND | BODY | knew from rules: body scales my DEAL; screen says nothing | +12 max VITAE shown only after tapping + | yes |
+| 9 | reward 5: Absolve at Dawn / Shared Mending / Open Vein (rare) | Open Vein | rare; LEECH synergy | ? | ? |
