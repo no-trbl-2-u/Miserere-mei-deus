@@ -21,3 +21,4 @@
 21. Cliff rest: upgraded Rose Wrap to ++ instead of sleeping, then drank a Greater Healing Potion below half (+75 vs +49 sleep). Again: yes.
 22. Wrecker: no GUARD on the Bait turn (THORNS reflects). Elite relic: wore the Brooch. Again: yes.
 23. Lighthouse weapon: wore the Siphoning Blade over the Opening Blade (HEAL 3 per DEAL). Again: yes.
+24. South Fork reward: second Blood for Blood (burst for the boss). Again: yes.
