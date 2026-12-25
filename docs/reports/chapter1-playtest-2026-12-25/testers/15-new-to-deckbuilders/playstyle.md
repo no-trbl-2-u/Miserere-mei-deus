@@ -23,3 +23,5 @@
 - Stuck on: the Keep Gate wants a key; the Lighthouse wants "The Paid Key"; I found no source. Journal lists only the boat errand.
 - Tried: the Keep Gate; the Lighthouse keeper; tapping sealed paths (3 places, "This path is sealed"); panning the map north, south, east, west; both "Spare" outcomes; all villages found; walking back toward the West Cliff cave node (stopped by "walked already" / no movement).
 - Not tried: rematch with the Glass-Boy returned at the Lighthouse Path; entering the cave node from its neighbour; fighting across the chained bridge (it did not open).
+
+stopped: series 1 closed by owner
