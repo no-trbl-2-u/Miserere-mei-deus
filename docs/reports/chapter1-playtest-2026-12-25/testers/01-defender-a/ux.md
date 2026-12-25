@@ -17,3 +17,5 @@
 10. [sev 2] Hazard. APPLY buttons under staged cards are 24 px tall (below a thumb target) and crowd the hand. SEEN 041/042, log.
 11. [sev 2] Cache. "Take a card" / "Take the goods" hide what you get; the card shows only after the choice. SEEN shots/044.
 12. [sev 3] Hazard. Cards with negative free values can be locked with one APPLY and not taken back; the running "FORCE -1" is easy to miss. Fix: warn or allow unlock before CONFIRM. SEEN shots/047, log.
+13. [sev 2] Shop carousel. Fast swipes often do nothing; only a slow 600 ms drag moves it (web). SEEN shots/052-059, log.
+14. [sev 2] Village. Rest price (6 sh) is visible only inside Rest; I spent to 0 first. Fix: show prices on the village buttons. SEEN shots/051, 065.

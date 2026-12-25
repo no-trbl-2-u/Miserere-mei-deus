@@ -30,3 +30,6 @@ Options: Take a card / Take the goods (contents not shown). Took the card: Offer
 
 ## 9. Manor Road hazard (shots/047)
 Staged every card, APPLY locked them, including two with negative FREE values (Pawned Breath -2/-2, Turn the Stones without die -2). Result 46% of goal. Lesson: in a hazard, do not play a card whose free line is negative unless a die turns it positive. Would not repeat.
+
+## 10. Walled Manor village (shots/051-064)
+Shop options: cards Stay the Hand, Draw In, Shared Mending, Brimming, Riposte (6 each); gear Flame Guard armor (40, unaffordable) and one more; remove a card (5). Picked Riposte (GUARD 6, REFLECT) and Draw In (GUARD 4 that stays): the two plainest Defender cards. Smith: honed the MIND die (3 sh) because the new guard cards are blue (GUESS that blue = MIND). Rest (6 sh, restores 3) then unaffordable: scar stays. Lesson: check the rest price before spending. I would repeat the cards, and skip the hone to afford rest.
