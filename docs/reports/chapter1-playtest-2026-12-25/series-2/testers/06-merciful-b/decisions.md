@@ -41,3 +41,9 @@
 - Pick: stage Oath (FREE) first to see the drawn card. Wrong: APPLY locked it. Would repeat: no. Power the card with its die when staging it.
 ## Moored Ship rest
 - Options: sleep (+17 VITAE) or upgrade a card. Pick: upgrade Overflowing Cup (DEAL 9>13, MERCY 5>6) over Gentle Debt (+1). HP 142/159 was enough. Would repeat: yes.
+## Elite: Tithe-Collector (L7, 180)
+- Plan: MERCY stack (Cup+, Gentle Debt, Open Hand) and LEECH; Rose Wrap for THORNS; RADIANCE when hurt. Never scrapped (LEDGER).
+- Happened: MERCY burst plus LEECH took him from 93 to 1 in two turns. HP stayed 130-160. Would repeat: yes.
+## Elite drop and reward
+- Mending Vestments: worn (GUARD 2 per HEAL; RADIANCE and LEECH heal).
+- Cards: none Merciful, so "Upgrade instead" (random: Siphon LEECH 4>5) over adding a Blood Price card. Would repeat: yes.
