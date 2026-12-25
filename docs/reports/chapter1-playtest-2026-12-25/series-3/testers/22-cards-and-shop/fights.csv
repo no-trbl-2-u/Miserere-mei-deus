@@ -11,3 +11,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Bilge-Stalker (L6, Cliff Crossroads)",3,12,193,190,5,win,0,"low",hand
 "The Wrecker (elite, L7)",3,12,190,193,7,win,0,"medium",hand
 "Net-Mender (L6, Fishing Hamlet)",5,12,199,206,7,win,0,"low",hand
+"Bilge-Stalker (L6, Hamlet Rise)",5,13,206,"?",6,win,0,"low",hand

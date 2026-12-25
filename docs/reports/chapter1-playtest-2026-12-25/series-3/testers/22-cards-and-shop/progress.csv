@@ -18,3 +18,4 @@ stop,level,health,money,deck,relics_and_gear
 "after hazard Clifftop Chapel (failed)",5,199,111,"unchanged","unchanged; potions +1"
 "after fight 12 Fishing Hamlet",5,206,129,"unchanged (12)","unchanged"
 "after cache Boat Sheds",5,206,129,"+Gentle Debt (13)","unchanged"
+"after fight 13 Hamlet Rise",6,227,147,"unchanged (13)","unchanged"
