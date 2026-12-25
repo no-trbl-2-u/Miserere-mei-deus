@@ -3542,3 +3542,34 @@
 {"t":"2026-12-25T18:31:10.086Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T18:31:12.721Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T18:31:13.591Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:31:18.487Z","screen":"/exploration","action":"tap","args":["122","310"]}
+{"t":"2026-12-25T18:31:21.596Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:31:22.494Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:31:25.151Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:31:25.650Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T18:31:25.650Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T18:31:29.892Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:31:30.049Z","screen":"/hazard","action":"tap","args":["FACE IT ›"]}
+{"t":"2026-12-25T18:31:33.295Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:31:33.443Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:31:40.749Z","screen":"/hazard","action":"note","text":"Manor Road: Read the Wind converts miss; Breakneck+yellow, Headlong+blue, Stones+converted = 13"}
+{"t":"2026-12-25T18:31:41.222Z","screen":"/hazard","action":"drag","args":["210","775","195","570","200"]}
+{"t":"2026-12-25T18:31:42.173Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T18:31:42.312Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:31:43.561Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:31:43.674Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:31:47.973Z","screen":"/hazard","action":"note","text":"fan picked Headlong instead of Read and APPLY locked it at free; hazard no longer winnable"}
+{"t":"2026-12-25T18:31:48.471Z","screen":"/hazard","action":"drag","args":["210","775","195","570","200"]}
+{"t":"2026-12-25T18:31:49.415Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T18:31:49.982Z","screen":"/hazard","action":"drag","args":["130","775","195","570","200"]}
+{"t":"2026-12-25T18:31:50.940Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T18:31:51.057Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T18:31:54.315Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:31:54.428Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:31:57.260Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE ›"]}
+{"t":"2026-12-25T18:31:57.724Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T18:31:57.725Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T18:32:01.382Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:32:01.861Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:32:04.440Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:32:05.637Z","screen":"/exploration","action":"look","args":[]}

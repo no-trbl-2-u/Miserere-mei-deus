@@ -27,3 +27,4 @@ stop,level,health,money,deck,relics_and_gear
 26-Old-Watchtower,7,207/230,229,18 cards,"+Healing + Greater potion"
 27-South-Fork,7,221/230,235,18 cards,unchanged
 28-River-Meadow,7,~213/230,235,18 cards,"+potions"
+29-Manor-Road,7,?,235,18 cards,"+2 greater potions; Scarred"
