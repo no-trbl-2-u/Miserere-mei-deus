@@ -27,3 +27,4 @@ stop,level,health,money,deck,relics_and_gear
 "River Meadow hazard (fell short)",9,187,189,,
 "Manor Road hazard (cleared)",9,196/201,201,,
 "Walled Manor village",9,201/201,66,"-Blow x3, -Word x2, +Full Tally+, +Raised Stakes","unchanged; dice honed"
+"Riverbank cache",9,201/201,66,"+Not Yet","unchanged"

@@ -70,3 +70,6 @@
 - Removed Blow x3, Word x2 (5/10/15/20/25). Why: thin to Blood Price + LEECH engine. Again: yes.
 - Smith: 9 hones, 2 tempers (body, heart), Full Tally+ (42 shillings). Every die now 1 MISS. Again: yes, best spend in the game.
 - Rest 6 shillings: 196 to 201. Again: no.
+
+## The Riverbank (cache)
+- Card over goods. Got Not Yet (cannot die this turn, HEAL 5; Blood Price). Again: yes.

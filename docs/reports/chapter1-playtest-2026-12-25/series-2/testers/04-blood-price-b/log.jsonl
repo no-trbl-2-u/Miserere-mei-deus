@@ -4758,3 +4758,41 @@
 {"t":"2026-12-25T13:44:49.605Z","screen":"/village","action":"tap","args":["TAKE THE ROAD"]}
 {"t":"2026-12-25T13:44:53.168Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T13:44:53.506Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:45:00.676Z","screen":"/memoir","action":"tap","args":["The Paid Key"]}
+{"t":"2026-12-25T13:45:03.114Z","screen":"/memoir","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:45:03.389Z","screen":"/memoir","action":"shot","args":["quest","paid-key"],"file":"shots/123-quest-paid-key.webp"}
+{"t":"2026-12-25T13:45:06.840Z","screen":"/memoir","action":"tap","args":["134","810"]}
+{"t":"2026-12-25T13:45:09.276Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:45:09.616Z","screen":"/character","action":"shot","args":["quest","crown-screen"],"file":"shots/124-quest-crown-screen.webp"}
+{"t":"2026-12-25T13:45:15.441Z","screen":"/character","action":"tap","args":["92","810"]}
+{"t":"2026-12-25T13:45:17.884Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:45:19.272Z","screen":"/exploration","action":"drag","args":["60","350","330","350","400"]}
+{"t":"2026-12-25T13:45:21.092Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:45:21.469Z","screen":"/exploration","action":"shot","args":["exploration","map-west"],"file":"shots/125-exploration-map-west.webp"}
+{"t":"2026-12-25T13:45:27.543Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:45:29.675Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:45:29.995Z","screen":"/exploration","action":"shot","args":["exploration","map-at-manor"],"file":"shots/126-exploration-map-at-manor.webp"}
+{"t":"2026-12-25T13:45:34.073Z","screen":"/exploration","action":"tap","args":["229","465"]}
+{"t":"2026-12-25T13:45:36.997Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:45:37.263Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:45:39.104Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:45:39.432Z","screen":"/exploration","action":"shot","args":["exploration","walk-1"],"file":"shots/127-exploration-walk-1.webp"}
+{"t":"2026-12-25T13:45:42.925Z","screen":"/exploration","action":"tap","args":["264","486"]}
+{"t":"2026-12-25T13:45:45.853Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:45:46.124Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:45:47.947Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:45:48.227Z","screen":"/exploration","action":"shot","args":["exploration","walk-2"],"file":"shots/128-exploration-walk-2.webp"}
+{"t":"2026-12-25T13:45:51.336Z","screen":"/exploration","action":"tap","args":["198","456"]}
+{"t":"2026-12-25T13:45:54.265Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:45:54.562Z","screen":"/exploration","action":"shot","args":["exploration","south-node"],"file":"shots/129-exploration-south-node.webp"}
+{"t":"2026-12-25T13:45:57.693Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:46:01.416Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:46:01.493Z","screen":"/cache","action":"shot","args":["treasure","riverbank"],"file":"shots/130-treasure-riverbank.webp"}
+{"t":"2026-12-25T13:46:04.105Z","screen":"/cache","action":"tap","args":["315","412"]}
+{"t":"2026-12-25T13:46:07.332Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:46:07.407Z","screen":"/cache","action":"shot","args":["treasure","riverbank-cards"],"file":"shots/131-treasure-riverbank-cards.webp"}
+{"t":"2026-12-25T13:46:11.774Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T13:46:15.195Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:46:15.459Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:46:17.347Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:46:17.649Z","screen":"/exploration","action":"shot","args":["exploration","walk-3"],"file":"shots/132-exploration-walk-3.webp"}
