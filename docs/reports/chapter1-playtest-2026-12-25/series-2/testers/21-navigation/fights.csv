@@ -12,3 +12,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Bilge-Stalker",4,10,179,191,8,"victory",0,"low","hand"
 "The Wrecker (elite)",5,11,206,206,8,"victory",0,"medium","hand"
 "Net-Mender",6,12,202,212,5,"victory",0,"low","hand"
+"Bilge-Stalker",6,12,209,210,5,"victory",0,"low","hand"
