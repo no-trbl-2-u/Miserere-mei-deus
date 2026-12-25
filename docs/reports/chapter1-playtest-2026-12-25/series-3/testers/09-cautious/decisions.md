@@ -34,3 +34,15 @@
 ## D10 Reward after Net-Mender
 - Options: Absolve at Dawn, Studded Guard, Double-Edged.
 - Picked: Studded Guard (GUARD 10, THORNS 3). Double-Edged costs VITAE. Again: yes.
+
+## D11 Road after Quay End: Harbour Steps or Crane Quay
+- Picked: Crane Quay (wrecks side, the quest mentions a wreck). Outcome: a level-up.
+
+## D12 Studded Guard discard cost
+- Picked: play every other card first so the random discard can only take Rose Wrap. Outcome: worked. Again: yes.
+
+## D13 Reward after Crane Quay
+- Options: Spread the Mantle, Crimson Pact, Callus, nothing. Picked: nothing (no SACRIFICE in deck).
+
+## D14 Level 2 point
+- Options: HEART, BODY, MIND. Picked: BODY (+12 max VITAE, Blow hits harder). Again: yes.
