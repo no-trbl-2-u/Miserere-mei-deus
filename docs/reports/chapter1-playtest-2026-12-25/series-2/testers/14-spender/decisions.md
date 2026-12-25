@@ -41,3 +41,7 @@
 
 ## Fight 6: Crane Quay Quay-Crab (spared)
 - MERCY stacked then clock burst. Mercy check: Spare vs Finish. Picked Spare for shillings (+14). It also turned Draw the Fever+ into Spread the Mantle. Again: unsure until I see the new card; losing the upgrade surprised me.
+
+## Fights 7 and 8: Harbour Steps done; Light Pier Net-Mender (win, 6 rounds)
+- Grace Called Due PAID as direct damage (net about 16), VULNERABLE stacked by Word, final MERCY clock burst did the kill. Again: yes.
+- Reward: took Steady Pulse (rare global heal) over Spread the Mantle. Again: unsure; deck now 16.
