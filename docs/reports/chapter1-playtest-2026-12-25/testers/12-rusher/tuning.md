@@ -3,3 +3,4 @@
 - Fight 3 Net-Mender (81, level 3): lost 7 VITAE net over 6 rounds. Still no danger. Turns with no live die are dull (free plays only). SEEN fights.csv, shots/033.
 - Fight 5 (Net-Mender again): 8 rounds, 43 VITAE lost, much of it from my own Rose Wrap (3 per turn) and Double-Edged. The second copy of a foe is longer, not harder: boring. SEEN fights.csv.
 - Same three foes (Quay-Crab x2, Net-Mender x2) along one road: repetitive. SEEN shots/044, 053.
+- After the forge (Forfeit Strike+ 22 deal, body die 4 mana), fights 8-9 were fast; Coralback 105 in 5 rounds with VITAE net +5. Danger gone. SEEN fights.csv, shots/135.
