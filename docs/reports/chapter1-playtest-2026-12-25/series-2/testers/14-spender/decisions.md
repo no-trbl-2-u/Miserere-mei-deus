@@ -58,3 +58,6 @@
 ## Elite: Sea Cave, The Cave Choir (win, 5 rounds)
 - Order that worked: MERCY standing (Open Hand, Grace FREE), then Weight of Grace+ PAID, then Grace Called Due PAID to burst. Again: yes, the core loop.
 - Elite reward: rares Absolve / Open Vein / Blood for Blood, or upgrade Steady Pulse. Took Blood for Blood.
+
+## Fight 12: Bridge Approach Bilge-Stalker (win, 4 rounds)
+- VULNERABLE 130 percent (two paid Words) then Offer of Peace and Weight of Grace+. Reward: nothing. Level 5: BODY.
