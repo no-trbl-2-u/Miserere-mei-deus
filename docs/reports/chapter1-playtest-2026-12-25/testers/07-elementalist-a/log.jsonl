@@ -4150,3 +4150,4 @@
 {"t":"2026-12-25T10:39:51.167Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:39:53.288Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T10:39:53.580Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:40:17.077Z","screen":"/exploration","action":"stop"}
