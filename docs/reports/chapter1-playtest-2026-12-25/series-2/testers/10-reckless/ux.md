@@ -6,3 +6,4 @@
 - [sev 4] Shop: bought the Siphoning Blade (40 shillings); the shop said "Bought", nothing asked to wear it, and the satchel kept the Opening Blade worn. I fought fights 7-9, incl. the elite, without it (SEEN shots 039, 064, 065). Fix: "Wear it now?" on purchase, or a badge on the satchel.
 - [sev 1] Satchel potion: USE then a second DRINK confirm; a preview line "32 -> 47" is clear.
 - [sev 2] Hazard: a red die will not attach to a card with a yellow/wild frame and nothing says why (second time, River meadow).
+- [sev 3] Hazard: once a cost card is staged (Pawned Breath, Turn the Stones), there is no obvious way to take it back; drag-back left the meter unchanged. 60 s clock. Fell short (SEEN shot 087). Fix: tap staged card to unstage; show per-card delta.
