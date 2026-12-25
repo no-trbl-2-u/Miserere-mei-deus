@@ -14,3 +14,9 @@
 - Expected: BODY 9, VITAE 247/256.
 - Actual: BODY 8, VITAE 235/244, "1 point unspent" again (SEEN shots/*levelup-lost-after-reload).
 - How often: 1 of 1. Page error: none seen. Severity 3 (the point can be spent again).
+
+## Beaten elite on a quest road is offered again (GUESS: bug or design)
+- Steps: beat The Wrecker at Lighthouse Path (fights.csv row 11), leave, later walk back to the node for quest step 2.
+- Expected: the road is clear.
+- Actual: node reads "ELITE · BATTLE", The Wrecker, level 7, 240 VITAE, fresh (SEEN log 18:5x, screen /encounter).
+- How often: 1 of 1. Page error: none seen. Severity 3 if unintended.

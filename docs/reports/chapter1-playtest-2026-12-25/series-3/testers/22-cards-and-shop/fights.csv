@@ -16,3 +16,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Quay-Crab (L2, South Fork)",7,13,244,240,6,win,0,"low",hand
 "Saltwick Swarm (elite, Sea Cave)",7,13,240,235,8,win,0,"low",hand
 "Brine-Widow (Long Pier)",8,13,256,253,5,win,0,"low",hand
+"The Wrecker (elite, Lighthouse Path, second time)",8,13,241,243,6,win,0,"low",hand
