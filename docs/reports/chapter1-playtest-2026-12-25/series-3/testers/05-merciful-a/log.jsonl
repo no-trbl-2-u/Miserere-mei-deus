@@ -2960,3 +2960,10 @@
 {"t":"2026-12-25T18:16:03.134Z","screen":"/character","action":"wait","args":["600"]}
 {"t":"2026-12-25T18:16:03.685Z","screen":"/character","action":"tap","args":["119","537"]}
 {"t":"2026-12-25T18:16:06.852Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:16:09.754Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T18:16:12.211Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:16:12.538Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:16:14.956Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:16:16.151Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T18:16:18.637Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:16:19.225Z","screen":"/exploration","action":"look","args":[]}
