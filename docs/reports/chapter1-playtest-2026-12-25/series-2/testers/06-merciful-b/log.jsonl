@@ -1700,3 +1700,34 @@
 {"t":"2026-12-25T12:19:31.594Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:19:37.021Z","screen":"/exploration","action":"wait","args":["5000"]}
 {"t":"2026-12-25T12:19:37.601Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:19:46.443Z","screen":"/character","action":"tap","args":["134","810"]}
+{"t":"2026-12-25T12:19:48.925Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:19:49.356Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T12:19:51.965Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:19:54.974Z","screen":"/character","action":"note","text":"+1 Heart"}
+{"t":"2026-12-25T12:19:55.032Z","screen":"/character","action":"tap","args":["354","265"]}
+{"t":"2026-12-25T12:19:56.699Z","screen":"/character","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:19:57.033Z","screen":"/character","action":"tap","args":["119","537"]}
+{"t":"2026-12-25T12:20:00.413Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:20:00.781Z","screen":"/character","action":"tap","args":["90","810"]}
+{"t":"2026-12-25T12:20:03.165Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:20:03.671Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:20:06.138Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:20:06.489Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:20:13.337Z","screen":"/exploration","action":"tap","args":["262","427"]}
+{"t":"2026-12-25T12:20:15.737Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:20:16.355Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:20:18.264Z","screen":"/exploration","action":"note","text":"Pier End treasure"}
+{"t":"2026-12-25T12:20:18.339Z","screen":"/cache","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:20:24.066Z","screen":"/cache","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:20:24.257Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:20:27.214Z","screen":"/cache","action":"shot","args":["cache","pier-end"],"file":"shots/072-cache-pier-end.webp"}
+{"t":"2026-12-25T12:20:27.214Z","screen":"/cache","action":"note","text":"Goods: money plus gear chance; deck already 15"}
+{"t":"2026-12-25T12:20:27.250Z","screen":"/cache","action":"tap","args":["316","486"]}
+{"t":"2026-12-25T12:20:30.983Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:20:31.055Z","screen":"/cache","action":"shot","args":["cache","goods-result"],"file":"shots/073-cache-goods-result.webp"}
+{"t":"2026-12-25T12:20:31.192Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:20:34.768Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T12:20:39.671Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:20:40.074Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:20:42.495Z","screen":"/exploration","action":"wait","args":["1500"]}

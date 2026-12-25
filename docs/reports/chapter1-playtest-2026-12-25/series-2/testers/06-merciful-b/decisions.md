@@ -54,3 +54,5 @@
 ## Reward: Dawn Bulwark (over Draw the Fever, Polished Shell)
 - Merciful RADIANCE 17 + GUARD 5. Would repeat: yes.
 ## Level 4 stat: Heart.
+## Pier End cache
+- Options: take a card, or goods (shillings + gear chance). Pick: goods (deck 16 already). Got a potion and 8 shillings. Would repeat: unsure.
