@@ -2869,3 +2869,4 @@
 {"t":"2026-12-25T12:44:54.227Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:44:54.228Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:44:58.706Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:45:04.083Z","screen":"/exploration","action":"shot","args":["map","upper-town"],"file":"shots/100-map-upper-town.webp"}
