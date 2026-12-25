@@ -23,3 +23,5 @@
 21. Elite reward: Steady Pulse / Open Vein / Absolve at Dawn. Took Open Vein (first SACRIFICE card; feeds Callus).
 22. Level 3: +1 Heart again (LEECH).
 23. Camp: turned in step 1; wore Ruby Signet (Blood Price relic, +5 Heart, Owed in Blood). Would repeat: core BP piece.
+24. Route back north via Moored Ship; Long Pier battle (Brine-Widow). Open Vein + Callus + VULNERABLE 70 + LEECH 15. Finished (not Spare) for XP and card. Would repeat.
+25. Card: Steady Pulse (HEAL global) over Quiet Breath / Collect the Debt. Level 4: +1 Heart.

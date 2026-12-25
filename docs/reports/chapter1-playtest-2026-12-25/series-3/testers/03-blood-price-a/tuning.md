@@ -3,3 +3,4 @@
 - Fight 3 Net-Mender (row 3): 14 rounds, health 155->152. Long, not dangerous; SCOUR wiped LEECH 13 for 8 turns. Grindy.
 - Fights 3 to 5 (rows 3-5): 14 rounds each, health never below 136/164. Length, not danger. LEECH (main Blood Price damage) is wiped by the Net-Mender SCOUR.
 - Elite Saltwick Swarm (row 6): 12 rounds, 162->156. THORNS 3 + LEECH 14 did the work; after LEECH 14 the fight is a wait (5 turns of END). Danger low for an elite.
+- Brine-Widow (row 7): 9 rounds, VITAE 154 -> 165 (LEECH heal). With Heart 14+ one turn of Open Vein + Draw the Fever+ decides the fight; the rest is END.
