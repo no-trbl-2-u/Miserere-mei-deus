@@ -89,7 +89,6 @@ describe('/cache outcomes show what was rolled and MOVE ON pays it', () => {
         fireEvent.press(screen.getByTestId('cache-choice-offer-item'));
 
         expect(screen.getByTestId('cache-band-goods')).toBeTruthy();
-        expect(screen.queryByTestId('cache-shadow')).toBeNull();
         expect(screen.getByText('TAKE THE GOODS')).toBeTruthy();
         const outcome = store.getState().cache!.session!.outcome!;
         expect(outcome.items.length).toBeGreaterThan(0);

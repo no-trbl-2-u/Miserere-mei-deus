@@ -10,7 +10,10 @@
 import { describe, expect, it } from 'vitest';
 
 import { createCharacter } from '../../Character';
+import { Player } from '../../Character/characters.mock';
+import { FloatEye } from '../../Enemy/enemy.library';
 import { act1FightLedger } from '../../Game/act1-progression';
+import { runOneEncounter } from '../combat.encounter.sim';
 import {
     IRON_CONTROL, IRON_PIECES, ironCells, ironComparisons, ironReportMarkdown, ironVerdict, wearLoadout,
     type IronCell,
@@ -65,6 +68,16 @@ describe('the grid', () => {
         expect(cells.filter(c => c.loadout === HABIT).every(c => c.firings > 0)).toBe(true);
     });
 
+    it('counts as big only the runs where one play took over half the foe\'s VITAE', () => {
+        const fights = [{ ...act1FightLedger()[0]!, level: 1 }];
+        const bigRuns = (deck: string) => ironCells({
+            runs: 20, loadouts: [IRON_CONTROL], decks: [deck], spreads: ['even'], fights,
+        })[0]!.bigPlayRuns;
+        expect(bigRuns('grey')).toBe(0);
+        expect(bigRuns('blood-price')).toBeGreaterThan(0);
+        expect(bigRuns('blood-price')).toBeLessThan(20);
+    });
+
     it('writes a section per piece measured, whatever order the cells come in', () => {
         const cells = ironCells(options);
         const meta = { commit: 'abc1234', date: '2026-01-01', seed: 1 };
@@ -88,6 +101,17 @@ describe('the grid', () => {
         expect(report).toContain('## Limits');
         expect(report).toContain('rises by more than 10 points');
         expect(report).toContain('fall by more than 25%');
+    });
+});
+
+describe('the sim\'s biggest play', () => {
+    it('is the most VITAE one card took: a deck of Strikes reports its DEAL', () => {
+        const foe = { ...FloatEye, health: 500, maxHealth: 500 };
+        for (const body of [5, 10]) {
+            const player = { ...Player, knownCards: ['grey-strike'], baseStats: { body, mind: 5, heart: 5 } };
+            const run = runOneEncounter(player, foe, 1, 'greedy', { deck: Array<string>(10).fill('grey-strike') });
+            expect(run.biggestPlay).toBe(body);
+        }
     });
 });
 

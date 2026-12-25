@@ -573,7 +573,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/__tests__/CacheGate.test.tsx, axiomancer-mobile/components/__tests__/gate-latch.test.tsx, axiomancer-mobile/scripts/critique-drive.test.mjs, ..."
+        "source": "axiomancer-mobile/assets/images/treasure/__tests__/cache-scenes.test.ts, axiomancer-mobile/components/__tests__/CacheGate.test.tsx, axiomancer-mobile/components/__tests__/gate-latch.test.tsx, ..."
       },
       "needsPitch": {
         "value": false,

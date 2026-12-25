@@ -149,6 +149,11 @@ export const ROUTES = [
     { name: 'cache', path: '/exploration', fixture: 'apprentice-cw-cache', waitForPath: '/cache', expectTestIds: ['cache-choice-offer-card', 'cache-choice-offer-item'] },
     { name: 'cache-goods', path: '/exploration', fixture: 'apprentice-cw-cache', waitForPath: '/cache', tapTestId: 'cache-choice-offer-item', expectTestIds: ['cache-outcome', 'cache-claim'] },
     { name: 'cache-card', path: '/exploration', fixture: 'apprentice-cw-cache', waitForPath: '/cache', tapTestId: 'cache-choice-offer-card', expectTestIds: ['cache-outcome-card', 'cache-claim'] },
+    // The boat sheds cache (bw-d2): the longest Chapter 1 cache text on the harbour quay scene,
+    // the chest standing in front (337.3); the hoard, then the card moment with the scene alone.
+    { name: 'cache-sheds', path: '/exploration', fixture: 'apprentice-bw-sheds-cache', waitForPath: '/cache', expectTestIds: ['cache-scene', 'cache-choice-offer-card', 'cache-choice-offer-item'] },
+    { name: 'cache-sheds-goods', path: '/exploration', fixture: 'apprentice-bw-sheds-cache', waitForPath: '/cache', tapTestId: 'cache-choice-offer-item', expectTestIds: ['cache-scene', 'cache-outcome', 'cache-claim'] },
+    { name: 'cache-sheds-card', path: '/exploration', fixture: 'apprentice-bw-sheds-cache', waitForPath: '/cache', tapTestId: 'cache-choice-offer-card', expectTestIds: ['cache-scene', 'cache-outcome-card', 'cache-claim'] },
     // The full-screen moment after a first death; `preview=1` shows it on a
     // dev build (a real revive arms it in memory), hence the forced context.
     { name: 'death-return', path: '/death-return?preview=1', fixture: 'fresh-start' },

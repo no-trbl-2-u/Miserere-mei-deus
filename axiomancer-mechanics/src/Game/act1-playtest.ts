@@ -13,6 +13,7 @@
 
 import { ENEMY_REGISTRY } from '../Enemy/enemy.library';
 import type { ContinentName, MapName } from '../World/map.library';
+import { getNodeEventPool } from '../World/MapEvents/resolve-map-event';
 import { ACT1_MAPS, act1FightLedger, stageStats, walkAct1, type Act1Fight } from './act1-progression';
 import type { StateFixture } from './fixtures/state-fixture.types';
 
@@ -38,15 +39,23 @@ function continentOf(map: MapName): ContinentName {
 
 /**
  * The fixture for one fight: the node, the level, the even spread, `arrive`
- * so the node's fight opens on boot. Kept small, since it rides in a URL.
+ * so the node's fight opens on boot. A node that draws one of several foes
+ * stages the ledger's, so the fight that opens is the one the sheet names.
+ * Kept small, since it rides in a URL.
  */
 export function act1PlaytestFixture(fight: Act1Fight, playerLevel: number): StateFixture {
+    const continent = continentOf(fight.map);
+    const draws = getNodeEventPool(continent, fight.map, fight.nodeId)?.entries ?? [];
+    const staged = draws.length > 1
+        ? draws.find(e => e.payload.kind === 'encounter' && e.payload.enemySlug === fight.enemySlug)?.payload
+        : undefined;
     return {
         id: `playtest-${fight.nodeId}`,
         seed: `playtest-${fight.nodeId}`,
         player: { level: playerLevel, baseStats: stageStats(playerLevel, 'even') },
-        world: { continent: continentOf(fight.map), map: fight.map, node: fight.nodeId },
+        world: { continent, map: fight.map, node: fight.nodeId },
         arrive: true,
+        ...(staged ? { stagedEvent: staged } : {}),
     };
 }
 
