@@ -16,8 +16,8 @@ Screen: combat, hand with only Barnacles. Expected: a SCRAP zone to drop on, sin
 ## Signature skill icons have no names until used (severity 2)
 Screen: combat, left column (dove, diamond, mirror). Expected: tap or hold shows what a skill does before spending. Happened: hold showed nothing; dove spent 4 Conviction at once and foe VITAE read 569 then 583 (SEEN log boss turn 6; why it rose is a GUESS). Fix: hold-to-read with name and effect.
 
-## "walked already" explains nothing (severity 3)
-Screen: map. Expected: say why the road is closed and whether another way exists. Happened: two words, gone in about 2 s; nodes look the same open or closed (SEEN shot 136). Fix: mark closed nodes/edges on the map and name the route to the active turn-in.
+## "walked already" reads as "closed for good" (severity 3)
+Screen: map. Expected: say "not next to you, walk one hop at a time", or walk the path for me. I took it for a softlock and ended the run; the next hop was off screen. Happened: two words, gone in about 2 s; nodes look the same open or closed (SEEN shot 136). Fix: auto-walk over walked nodes, or highlight neighbours (on screen edge too) and point to the active turn-in.
 
 ## Delights
 - LEECH engine: watching the boss drop 550 to 410 in one tick was the best moment (SEEN log boss turn 9).

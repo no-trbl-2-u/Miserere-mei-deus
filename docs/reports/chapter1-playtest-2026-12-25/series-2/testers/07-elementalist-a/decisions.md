@@ -49,4 +49,7 @@ Three Defender commons or nothing. Took nothing.
 3. At Harbour Town: cut Blows, hone dice.
 4. Heart die and wild die go to LEECH first; then BODY card; MIND die on Word (VULNERABLE).
 5. Spend BODY dice early when Barnacles arrive.
-6. Rest before the sea keep. Finish every side stop BEFORE moving past it: roads close ("walked already").
+6. Rest before the sea keep. To walk back, tap only the next node; drag the map if it is off screen ("walked already" means not next to you).
+
+## D20 Scavenger's Coat
+Wear (replaces Flame Guard) or satchel. Satchel: fire gear fits the persona. No effect on the run (last reward).
