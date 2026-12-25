@@ -30,3 +30,6 @@
 ## Walled Manor (village, eastern road)
 - Options: rest 6, shop (Flame Guard armor 40, Humbling Rod), blacksmith. Pick: rest, Flame Guard, hone MIND/BODY/WILD, Blow -> Blow+ (reckoning -14). Why: Flame Guard = only Elementalist armor seen (INFERNO -> Conviction, blue die +1 hit). Result: full health, 33 shillings, armor equipped. Would again: yes.
 - Note: bought armor went to the satchel, not worn; equip is a separate step (slot filter helps find it).
+
+## Foothills hazard
+- Stage Iron Grip (die), 2x Breakneck Haul, Sure Footing. 18/19. Nothing lost, +13 XP, 2 potions. Would again: yes; put dice on biggest printed die line first.
