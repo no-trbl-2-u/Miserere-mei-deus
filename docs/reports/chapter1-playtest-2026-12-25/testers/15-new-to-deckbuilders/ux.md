@@ -23,3 +23,6 @@
 19. Momentum surge (057) gave a wild "ghost" die: easy to spot once it appears. Delight.
 20. Ascend (060): HEART/BODY/MIND effects not stated; only MAX VITAE preview changes. Sev 3. Fix: list what each stat does.
 21. Ascend (060): COMMIT sits below the fold inside a scroll area that looks like the end of the page. Sev 2.
+22. Shop (082-083): carousel shows one item; arrows are cut off at the edge. Gear text uses SACRIFICE / HIT BECOMES SPECIAL undefined. Sev 2.
+23. The meaning of die faces (BOON/MANA/MISS) first appears at the blacksmith (084), after many fights. Sev 4. Fix: show it on first combat die long-press.
+24. Delight: blacksmith shows each die face changing, and tells why a die cannot be honed further (086).
