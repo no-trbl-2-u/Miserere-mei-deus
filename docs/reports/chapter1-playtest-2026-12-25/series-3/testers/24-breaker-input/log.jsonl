@@ -1683,3 +1683,25 @@
 {"t":"2026-12-25T17:31:50.228Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T17:31:50.610Z","screen":"/exploration","action":"shot","args":["map","after-brine"],"file":"shots/113-map-after-brine.webp"}
 {"t":"2026-12-25T17:31:50.712Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:31:55.881Z","screen":"/exploration","action":"tap","args":["260","424"]}
+{"t":"2026-12-25T17:31:58.461Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:32:00.587Z","screen":"/cache","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T17:32:04.326Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:32:06.339Z","screen":"/cache","action":"shot","args":["cache","pierend"],"file":"shots/114-cache-pierend.webp"}
+{"t":"2026-12-25T17:32:06.360Z","screen":"/cache","action":"tap","args":["316","486"]}
+{"t":"2026-12-25T17:32:10.098Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:32:10.237Z","screen":"/cache","action":"shot","args":["cache","goods"],"file":"shots/115-cache-goods.webp"}
+{"t":"2026-12-25T17:32:13.114Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T17:32:17.222Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:32:17.729Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T17:32:20.264Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:32:23.677Z","screen":"/inventory","action":"tap","args":["273","206"]}
+{"t":"2026-12-25T17:32:26.180Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:32:26.899Z","screen":"/inventory","action":"shot","args":["satchel","armor-choice"],"file":"shots/116-satchel-armor-choice.webp"}
+{"t":"2026-12-25T17:32:30.131Z","screen":"/inventory","action":"tap","args":["Bloodward Mail"]}
+{"t":"2026-12-25T17:32:32.776Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:32:33.802Z","screen":"/inventory","action":"shot","args":["satchel","bloodward-tap"],"file":"shots/117-satchel-bloodward-tap.webp"}
+{"t":"2026-12-25T17:32:36.086Z","screen":"/inventory","action":"note","text":"equip Bloodward Mail for Blood Price GUARD"}
+{"t":"2026-12-25T17:32:36.304Z","screen":"/inventory","action":"doubletap","args":["277","507"]}
+{"t":"2026-12-25T17:32:39.255Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:32:39.912Z","screen":"/inventory","action":"shot","args":["satchel","equipped"],"file":"shots/118-satchel-equipped.webp"}

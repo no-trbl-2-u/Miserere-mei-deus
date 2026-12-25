@@ -9,3 +9,4 @@ stop,level,health,money,deck,relics_and_gear
 8-The-Sea-Cave,3,170/170,66,"15 cards: +Open Vein","unchanged"
 9-Fishermens-Camp,3,182/182,66,"15 cards","+Ruby Signet (quest); healing potion"
 10-Long-Pier,4,182/182,78,"16 cards: +Blood for Blood","unchanged"
+11-Pier-End-cache,4,188/194,86,"16 cards","+Bloodward Mail (worn); potions: minor, healing, greater"
