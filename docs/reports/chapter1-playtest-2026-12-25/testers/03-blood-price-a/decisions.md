@@ -119,3 +119,12 @@
 
 ## 39. Manor Road hazard (Force+Escape 13, 75 s)
 - 8/13, "fell short 61%": XP, a Minor Potion, -2 VITAE. Negative cards in the fan cost me time (staged two by mistake). Again: stage positives only, die first.
+
+## 40. Manor Road hazard, again (after resume)
+- Offered: the same hazard I had already claimed at 10:37 (app closed about a minute later).
+- Picked: play two cards, confirm. Fell short 7%. +15 XP, Minor Healing Potion, -6 VITAE, -5 max VITAE scar.
+
+## 41. Walled Manor village
+- Shop: bought Cornered (6; deals more at half VITAE, the only low-VITAE payoff on the table). Removed Ward (10) and Blow (15).
+- Anvil: honed and tempered BODY die (3+5) for red cards; upgraded Cornered to 8/20 (5).
+- Rest: 6 shillings, full VITAE, scar gone. Again: yes, all of it. Cheap.

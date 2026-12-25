@@ -48,3 +48,6 @@
 29. [sev 4] After the elite and both quest givers, nothing says where to go next: no marker for the keep or the quest target, and fogged map beyond known nodes. I walked back and forth over visited nodes. SEEN shots/154-165.
 30. [sev 3] Walking back is one tap per node, with no "travel to" for a visited place. SEEN log 10:21-10:26.
 31. [sev 2] Visited nodes move you on a single tap (no preview), unlike new ones; one tap moved me by surprise. SEEN log fight 9/10 walk.
+
+32. [sev3] Anvil after upgrades: TAKE THEM AND GO is pushed below the 844px screen by the extra cap and "one card a visit" lines; only reachable by scrolling, nothing says it scrolls. shots: smith exit-offscreen. Fix: pin the exit button.
+33. [sev2] Shop REMOVE A CARD list opens under the fixed LEAVE button and removes on one tap with no confirm. Fix: confirm step, list above the button.
