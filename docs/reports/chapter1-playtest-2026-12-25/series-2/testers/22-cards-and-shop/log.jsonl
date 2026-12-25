@@ -3169,3 +3169,33 @@
 {"t":"2026-12-25T12:48:30.861Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T12:48:31.162Z","screen":"/exploration","action":"shot","args":["map","after-meadow"],"file":"shots/350-map-after-meadow.webp"}
 {"t":"2026-12-25T12:48:31.514Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:48:37.629Z","screen":"/exploration","action":"tap","args":["199","456"]}
+{"t":"2026-12-25T12:48:40.523Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:48:40.782Z","screen":"/exploration","action":"shot","args":["map","gold-below"],"file":"shots/351-map-gold-below.webp"}
+{"t":"2026-12-25T12:48:43.002Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:48:47.225Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:48:47.278Z","screen":"/cache","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T12:48:51.000Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:48:51.051Z","screen":"/cache","action":"shot","args":["cache1","arrive"],"file":"shots/352-cache1-arrive.webp"}
+{"t":"2026-12-25T12:48:51.167Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:48:53.203Z","screen":"/cache","action":"note","text":"take goods: items unknown, chance of equipment"}
+{"t":"2026-12-25T12:48:53.217Z","screen":"/cache","action":"tap","args":["316","502"]}
+{"t":"2026-12-25T12:48:56.438Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:48:56.505Z","screen":"/cache","action":"shot","args":["cache1","goods"],"file":"shots/353-cache1-goods.webp"}
+{"t":"2026-12-25T12:48:56.617Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:48:58.867Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T12:49:02.784Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:49:03.014Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T12:49:05.892Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:49:06.169Z","screen":"/inventory","action":"shot","args":["satchel","after-cache"],"file":"shots/354-satchel-after-cache.webp"}
+{"t":"2026-12-25T12:49:06.438Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T12:49:09.915Z","screen":"/inventory","action":"drag","args":["195","750","195","450","400"]}
+{"t":"2026-12-25T12:49:11.591Z","screen":"/inventory","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:49:11.805Z","screen":"/inventory","action":"tap","args":["76","530"]}
+{"t":"2026-12-25T12:49:12.780Z","screen":"/inventory","action":"wait","args":["100"]}
+{"t":"2026-12-25T12:49:13.029Z","screen":"/inventory","action":"shot","args":["satchel","potions"],"file":"shots/355-satchel-potions.webp"}
+{"t":"2026-12-25T12:49:13.350Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T12:49:17.319Z","screen":"/inventory","action":"tap","args":["76","683"]}
+{"t":"2026-12-25T12:49:19.691Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:49:19.918Z","screen":"/inventory","action":"shot","args":["satchel","potion-detail"],"file":"shots/356-satchel-potion-detail.webp"}
+{"t":"2026-12-25T12:49:20.315Z","screen":"/inventory","action":"driver-error","error":"no visible text \"CANCEL\"","line":"tap \"CANCEL\"; wait 500; tap 93 811; wait 1500"}

@@ -50,3 +50,5 @@ Sev 1-4 (4 worst). SEEN = screenshot or log.
 | 29 | combat, Barnacle | no APPLY on a curse | APPLY with HEART DIE offered again (SEEN) | 2 | - | hide |
 | 30 | map | tap on a far or blocked node says why | nothing happens at all; finding the sea cave took about 15 minutes of blind tapping (SEEN log 12:37-12:52, shots 303-339) | 4 | 339 | tap any node: name + "no road from here"; mark quest node or route on the map |
 | 31 | map | pan and recentre behave predictably | at max zoom-out the map is mostly fog; node taps open nothing (SEEN 338) | 2 | 338 | - |
+| 33 | cache | what "the goods" may hold before choosing | only flavour "Empty the jar" (SEEN 352) | 2 | 352 | "potions, shillings, maybe gear" |
+| 34 | satchel armor | Mail text "Red die: 1 hit becomes special" understandable | unclear wording (SEEN 354) | 2 | 354 | "Red die: a miss face becomes BOON" or what it does |
