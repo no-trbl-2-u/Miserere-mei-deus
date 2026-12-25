@@ -79,3 +79,6 @@
 
 ## Second town visit
 - Rest (+55, 6s). Forge: Blood for Blood+ (max 45), honed HEART, tempered HEART and BODY. Removed a Ward (10s). Could not reach Call Back a Kindness in the remove list (hidden under Leave button).
+
+## The Wreck (timed hazard, 27)
+- Staged Unbroken Oath, Iron Grip, Headlong Dive; red die on Grip, yellow on Oath; topped with drawn Sure Footing. 27/27: +23 XP, 2 potions, 12 shillings.
