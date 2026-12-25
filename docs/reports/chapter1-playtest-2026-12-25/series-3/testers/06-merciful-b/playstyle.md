@@ -14,3 +14,5 @@ Take Merciful rewards when offered. Spare when the game asks. Rest before risky 
 
 ## How it changed
 (see below)
+- Rule slip, 17:47 UTC: one shell `for` loop ran four map taps to find an adjacent node. All four answered "No road reaches this"; I did not move. No card, die or reward was chosen by a script. One tap per command from then on.
+- Screenshots: deleted unused mid-turn and duplicate shots to stay under the 150 cap.

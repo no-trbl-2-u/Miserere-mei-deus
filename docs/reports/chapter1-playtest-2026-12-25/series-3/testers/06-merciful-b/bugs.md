@@ -7,3 +7,9 @@
 - How often: seen once as a banner; page error repeats.
 - Screenshot: shots/128.
 - Follow-on: Back from that report screen (history back) lands on /character-select, whose X does not close; closing and reopening the browser then Continue restores the run. SEEN log 17:1x.
+
+## Hazard: Read the Wind powered CONVERT leaves the blank die blank
+- Steps: Back Lanes hazard, stage Read the Wind, drop purple die, APPLY.
+- Expected: the blank die becomes a usable die (card says CONVERT blank to mana, ALL when powered).
+- Actual: die row still shows 1 blank, 1 ready, 1 spent. Seen once. GUESS: may convert only at a later step; screen gives no feedback.
+- Screenshot: see log 17:5x.

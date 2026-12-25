@@ -23,3 +23,4 @@
 21. Fight 10 reward: second Dawn Bulwark over Call Back a Kindness / Blood for Blood.
 22. Harbour Town: bought Wreck-Salvor's Harness (hand 6, turn-end VITAE cost feeds RADIANCE) over Bulwark Mace / Siphoning Blade; removed one Blow (5); no rest at 168/170.
 23. Anvil: Dawn Bulwark+ (RADIANCE 9>10, GUARD 5>7); 6 hones (MISS to MANA). Would do again: yes, cheap.
+24. Back Lanes hazard: dice were blue and purple only; both Force cards were red. Read the Wind's powered CONVERT did not change the blank die. Fell short at 66% (-4 VITAE). Could not have reached 18.
