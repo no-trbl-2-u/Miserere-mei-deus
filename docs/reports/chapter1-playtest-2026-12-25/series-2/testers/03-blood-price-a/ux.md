@@ -18,3 +18,5 @@
 - Screen: /hazard (The Wreck). Expected: red die lands on the red card, or a reason shown. Happened: die ignored on 3 drags while "1 READY" shown; goal missed. SEEN shot 033, log. Cause unknown (blank face possible). Fix: print why a die is refused.
 ## 5. Hazard 60 s clock with unseen rules (sev 2)
 - First hazard starts a timed puzzle with new card text ("−2 −2 FREE DRAW 2"). SEEN shot 032. Fix: first hazard untimed, or pause while reading.
+## 6. Overlapped hand: drag picks a neighbour card (sev 3)
+- Screen: combat, 5+ cards. Expected: the card under the finger shows before commit. Happened: several drags took the card drawn on top of the one aimed at (Ward for Fever, Name Your Price for Slow Drip+ at X=1, Full Tally FREE which EXILEd it). Free plays and EXILE are not undoable. SEEN log. Fix: tap to lift and confirm; no instant play on drop.

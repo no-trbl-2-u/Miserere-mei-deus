@@ -24,3 +24,6 @@
 - Unbroken Oath+gold (12, DRAW reserve), Iron Grip and Sure Footing and Headlong free: 23/27, fell short (85%). Cost 1 VITAE; still gained XP and two potions. Would take Wayfarer/Turn the Stones differently; unsure.
 ## Moored Ship (rest)
 - Rest +32 vs upgrade. Upgraded Slow Drip (LEECH 1 to 2 per turn) over Full Tally +2 and Draw the Fever +2/+1. VITAE 132/164 and fights were easy, so upgrade. Again: yes.
+## Long Pier (Brine-Widow, 93)
+- Slow Drip+ down turn 3; LEECH grew 10, 12, 14, 16 per turn and ended the fight with no attacks. 7 rounds. Again: yes.
+- Reward: three non-Blood-Price cards. Took nothing (lean deck).
