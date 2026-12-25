@@ -17,3 +17,9 @@ Word (vulnerable) before attacks, then damage; kept Rose Wrap for late thorns. W
 
 ## Card reward 2
 Options: Steady Pulse (heal each turn), Reclaim (DEAL 3, heal), Quiet Breath (draw 2, heal 4). Picked Reclaim: adds damage; health is already high. Again: yes.
+
+## Fight 3, Net-Mender
+Tangle blocks the next free play: free-play Barnacle first to absorb it. Ward with dice on the skull turn (guard 13, took nothing). Finished with leech + thorns. Won in 7 turns, 155 to 158. Again: yes.
+
+## Card reward 3
+Options: Deep Well, Nothing Wasted, Bloodletting (all spend own VITAE or max). Picked nothing: no fit with a guard-and-drain plan. Again: yes.

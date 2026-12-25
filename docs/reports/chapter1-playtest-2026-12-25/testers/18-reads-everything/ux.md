@@ -21,3 +21,8 @@
 12. SEEN shots/043-044. Cutscene: "...the old who walked out to glean one hungry winter and sat down. Something is moving among them" then the foe is a Coralback (a reef crab) in a grey field. GUESS: fight does not match the place. Sev 2.
 13. SEEN log ~09:2x. Cards overlap in hand; dragging picks the neighbour (Barnacle, Ward, Blow staged by mistake several times). Sev 2. Fix: lift the touched card before drag.
 14. SEEN. "the jar holds 2 souls." / "5 souls" shown under the map, never explained. Sev 2.
+
+## Added after fight 3
+15. SEEN shots/054. Tangle popup says "intensity 1 · 0 turns left" while active. Contradictory; "intensity" is engine talk. Sev 2.
+16. SEEN. Delight: Barnacle can be free-played to soak the Tangle. A real choice.
+17. SEEN shots/055. Reward header "Merciful set, 1 of 5: one card from Merciful." offers only self-harm cards (SACRIFICE, "-3"). Naming does not match. Sev 2.
