@@ -40,3 +40,6 @@ Steps: close the browser mid-run, open again. Actual: title shows "previous sess
 
 ## B13 (sev 3) Read the Wind: CONVERT never visibly applied
 Steps: Back Lanes hazard, stage Read the Wind, drop the purple die on it, press APPLY twice. Expected: blank die becomes usable. Actual: blank die stayed, FORCE unchanged, no message. 1/1. shots/192. GUESS: it may apply only at CONFIRM.
+
+## B7 update (cause found, sev 3)
+The "cards will not drag up" state is not a freeze. When banked dice add a second dice row under the tray, the stage area moves higher (APPLY button at y278 instead of y430). A card dropped at the usual height snaps back with no message. Dragging to about y150-200 works. SEEN shots/196 and log (fight12). My earlier "lock" was this, or my drag target.
