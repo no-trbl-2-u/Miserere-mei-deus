@@ -13,3 +13,5 @@
 ## Delight
 - Card zoom with keyword glossary; momentum explainer (shot 025) is clear.
 - Engraved art, narrator lines, mercy prompt.
+9. Reward screen header "Merciful set, 1 of 5: one card from Merciful" reads like a puzzle; shots 041, 059. Sev 2.
+10. Two cards can be staged at once, each with its own APPLY; on a narrow screen the second staging looked like a mistake (shot 055). Sev 1.
