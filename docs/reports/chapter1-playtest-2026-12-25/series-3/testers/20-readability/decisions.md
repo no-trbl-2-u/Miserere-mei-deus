@@ -16,3 +16,8 @@
 
 ## Fight 4: Net-Mender
 - Three turns with all four dice MISS: only FREE plays; TANGLE blocked those once. LEECH and THORNS won. Reward: nothing (deck lean).
+
+## Fight 5: Quay-Crab (third one)
+- Same foe family as fights 1-2 (boredom). Won. Reward: nothing.
+## Level 2
+- Options Heart / Body / Mind. Picked Body (+12 max VITAE, more DEAL). Screen did not describe the stats.

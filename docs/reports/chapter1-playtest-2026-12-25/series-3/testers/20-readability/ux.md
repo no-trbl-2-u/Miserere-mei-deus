@@ -30,3 +30,5 @@ Delights: cutscene narration is large, high-contrast on parchment (shots/008-010
 24. **"drag a card onto SCRAP" but no element labelled SCRAP on screen** (idle board). Two drag guesses (CONVICTION chip, discard count) did nothing. Severity 3. shots/078.
 25. **Status "#" icon** means TANGLE; unreadable without tapping. Severity 2. shots/076.
 26. **Momentum chain carries across turns** so a heart die can break it at the start of a turn; nothing says the chain is still live. Severity 2.
+27. **Level-up gives no description of Heart / Body / Mind** (ascend screen); only numbers and "from 3". Severity 3. shots/103.
+28. **Bottom nav is six unlabeled icons** (41x41); I found the character page by guessing. Severity 3. shots/101.
