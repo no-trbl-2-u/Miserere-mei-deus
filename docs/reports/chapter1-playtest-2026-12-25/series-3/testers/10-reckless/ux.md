@@ -15,3 +15,5 @@
 - [1] Delight: drink confirm shows exact math (VITAE 52 -> 127, +75).
 - [3] Map: a new node tap did not replace the open node panel; TRAVEL HERE then went to the old node (meant Harbour Town, went to Back Lanes). SEEN log. Fix: tapping another node swaps the panel.
 - [2] Shop remove list: the LEAVE THE SHOP button overlaps the card rows (Mended Wrath, Blood for Blood+), risk of a wrong tap. SEEN shot village-remove-card. Fix: scroll area above the button.
+- [3] Rest screen: one stray tap (advancing the arrival cutscene) took REST at once, no confirm. I meant to upgrade. SEEN at the Cliff Road, shot rest cliff-road. Fix: confirm the rest, or ignore taps for a moment after a cutscene.
+- [2] Delight/surprise: rest says an elite came back ("The Cave Choir is back at The Sea Cave").

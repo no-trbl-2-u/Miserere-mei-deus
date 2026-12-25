@@ -49,3 +49,6 @@
 
 ## Harbour Town
 - Options: rest (6), shop, Anvil. No rest (persona). HONE x8 (MIND 4 mana 1 miss), upgraded second Blood for Blood, removed one Ward. Would repeat: blank dice were the only thing that stalled me.
+
+## Cliff Road rest (accident)
+- Meant: upgrade. Got: rest (+55) by a stray tap. Persona rule (skip rest) broken by accident, not by choice.
