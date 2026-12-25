@@ -15,6 +15,8 @@ Series: S1. Finding: F05.
 - "APPLY on a staged card with no die locks it at once (no undo), while all three dice sit unused" (12).
 - Three testers ask for an untimed first hazard (02, 14, 22); 15 puts it in its top three.
 
+- Update (39c81b0): a half-filled route reads "0% OF THE GOAL"; later tries clear more often than first ones (13 of about 58 overall), which fits teaching, not difficulty.
+
 ## The change
 
 ```

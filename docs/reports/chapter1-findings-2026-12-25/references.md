@@ -325,6 +325,23 @@ Read through a Sonnet digest of all new notes (16 pictures opened by it).
 | [14 shots/098-fight10-barnacle-flood.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e3080e8/docs/reports/chapter1-playtest-2026-12-25/testers/14-spender/shots/098-fight10-barnacle-flood.webp) | F37 |
 | [14 shots/100-shop-second-visit-vitae.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e3080e8/docs/reports/chapter1-playtest-2026-12-25/testers/14-spender/shots/100-shop-second-visit-vitae.webp) | F35 |
 
+## Evidence (S1), commit 39c81b0
+
+Read through a Sonnet digest of all new notes (16 pictures opened by it).
+
+| Source | Used by |
+|---|---|
+| [05 shots/085-hazard-chapel-result.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/39c81b0/docs/reports/chapter1-playtest-2026-12-25/testers/05-merciful-a/shots/085-hazard-chapel-result.webp) | F05 |
+| [10 shots/133-quest-keep-gate.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/39c81b0/docs/reports/chapter1-playtest-2026-12-25/testers/10-reckless/shots/133-quest-keep-gate.webp) | F16, F39 |
+| [12 shots/218-town2-remove.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/39c81b0/docs/reports/chapter1-playtest-2026-12-25/testers/12-rusher/shots/218-town2-remove.webp) | F19, F41 |
+| [15 shots/096-quest-paid-key.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/39c81b0/docs/reports/chapter1-playtest-2026-12-25/testers/15-new-to-deckbuilders/shots/096-quest-paid-key.webp) | F39 |
+| [15 shots/099-map-sealed-path.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/39c81b0/docs/reports/chapter1-playtest-2026-12-25/testers/15-new-to-deckbuilders/shots/099-map-sealed-path.webp) | F10, F16 |
+| [18 shots/131-quest-after-wreck.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/39c81b0/docs/reports/chapter1-playtest-2026-12-25/testers/18-reads-everything/shots/131-quest-after-wreck.webp) | F16, P03 |
+| [18 shots/139-bug-close-goes-to-newgame.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/39c81b0/docs/reports/chapter1-playtest-2026-12-25/testers/18-reads-everything/shots/139-bug-close-goes-to-newgame.webp) | F08, P01 |
+| [22 shots/168-camp-light-he-saw.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/39c81b0/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/shots/168-camp-light-he-saw.webp) | F16 |
+| [22 shots/169-map-quest-tracker.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/39c81b0/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/shots/169-map-quest-tracker.webp) | F16, P03 |
+| [23 shots/172-reward-relic-after-reload.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/39c81b0/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/shots/172-reward-relic-after-reload.webp) | F17, P04 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |
@@ -338,3 +355,4 @@ Read through a Sonnet digest of all new notes (16 pictures opened by it).
 | docs/game-model.md, BARNACLE and `COMBAT_HAND_SIZE` at main 571a047 | F37, P15 |
 | axiomancer-mechanics/src/Combat/combat.enemy-riders.ts `addBarnacles` at main 571a047 | F37, P15 |
 | axiomancer-mechanics/src/World/Continents/Coastal-Village/breakwater-puzzles.ts (`BREAKWATER_HAZARD_PUZZLES`: Back Lanes plays a fixed hard-band puzzle) at main 571a047 | F05, P17 |
+| axiomancer-mechanics/src/World/breakwater-chapter.questline.ts (the four steps and where the key is paid) at main 571a047 | F16, F39, P03 |

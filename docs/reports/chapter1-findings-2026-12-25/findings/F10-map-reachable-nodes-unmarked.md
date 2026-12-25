@@ -3,7 +3,7 @@
 - Series: S1
 - Where: exploration map.
 - What happens: the tester tapped node after node to find a road (20+ dead taps by their count); tapping a visited neighbour moves at once with no panel.
-- Testers: 14 of 24 (S1: + 04, 08).
+- Testers: 16 of 24 (S1).
 - Severity: 2
 - Confidence: 80 (pictures 235, 239 judged; the log shows repeated failed `tap "BACK"` and node taps on /exploration)
 - Proof: [ux.md 19](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md); [log.jsonl](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/log.jsonl) 06:45:47 to 06:46:28 UTC.
@@ -12,4 +12,5 @@
 - Update (097f0a8): a tap on a node that is not a neighbour does nothing and says nothing (05, 09, 11, 14); there is no legend for node icons (11, 15, 18, 20, 21). ux.md of [05](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/05-merciful-a/ux.md), [09](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/09-cautious/ux.md), [11](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/11-completionist/ux.md), [14](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/14-spender/ux.md), [15](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/15-new-to-deckbuilders/ux.md), [18](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/18-reads-everything/ux.md), [20](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/20-readability/ux.md), [21](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/097f0a8/docs/reports/chapter1-playtest-2026-12-25/testers/21-navigation/ux.md).
 - Update (3100a6d): two more (02, 22); a visited neighbour travels on one tap with no preview (22, 23).
 - Update (e3080e8): 04, 08, 21: no quest marker; keep road nodes silent; long walks are one tap per node.
+- Update (39c81b0): 15, 16, 19, 22 again; 08 found hold-for-node-type only by accident.
 - Against it: a driver taps by text and coordinates; a person sees road lines. The first stop did show one gold-marked node (decisions.md 1). Needs a second tester and a map picture.

@@ -2,7 +2,7 @@ Title: Make the map say where the quest is and which roads are open
 Summary: The first tester ended the run lost: the quest line is cut off, nothing marks where it leads, and open and shut nodes look alike. Mark the quest's next node on the map, mark the nodes one step away, and give every shut node a reason like the Far Bank already has.
 Kind: UX
 Effort: medium
-Confidence: 85
+Confidence: 90
 Best picture: docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/239-map-stuck-keep-road.webp
 
 Series: S1. Findings: F16, F10.
@@ -24,6 +24,8 @@ Series: S1. Findings: F16, F10.
 - Update (7d625a3): the refusal cards ("The Saint Beneath", "The Paid Key") offer only LEAVE in story voice; four testers could not tell their state. One plain line would do: "You need the keep key. The lighthouse keeper has it."
 
 - Update (e3080e8): six testers were turned away at the lighthouse or the keep gate for a key and none knows where to get what the keeper wants. The quest card needs one plain line naming the next place.
+
+- Update (39c81b0): now the most important pitch for finishing the chapter: nobody has the key after 4.5 hours. Three concrete fixes from the leaks in F16: (1) when the Wreck is cleared, change the errand line to point at the sea cave ("Her men went in by the sea door"); (2) call the place by one name: the quest says "dark tower", the node says "The Lighthouse"; (3) a card for a later step says where the earlier one is ("The fishermen at the camp know who was paid it").
 
 ## The change
 
