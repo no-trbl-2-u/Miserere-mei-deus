@@ -36,3 +36,8 @@ Options: Sanctuary, Mended Wrath, Scar Tissue, nothing. Nothing.
 
 ## 12. Bilge-Stalker plan
 Played Rose Wrap FREE (lasts 3 turns, no die), heart dice on Siphon. LEECH potency 10 finished it. Again: yes. Reward: nothing.
+
+## 13. Level 3 stat
+Heart +1 (LEECH, MERCY scale with heart). Again: yes.
+## 14. Brine-Widow reward
+Nothing (deck stays 11).

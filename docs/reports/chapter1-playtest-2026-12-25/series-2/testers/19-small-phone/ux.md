@@ -22,3 +22,6 @@
 | 13 | Victory then map | level-up point offered | LEVEL 2 banner not tappable to a stat screen; the point hides under the pilgrim tab (ASCEND) with no map badge | 3 | 073, 076 | open the ledger after the win, or badge the tab |
 | 14 | Ledger (level up) | COMMIT visible | below the fold at 360x740 | 2 | 077, 078 | tighten stat rows or pin COMMIT |
 | 15 | Fight, mercy | keep context | (delight) Spare / Finish prompt is clear and fits |  | 070 | |
+| 16 | Fight | SCRAP target visible when the hint says "drag a card onto SCRAP" | no SCRAP zone or label on screen at 360x740; dragging just played the card | 4 | 097, 098 | show a fixed SCRAP slot |
+| 17 | Fight turn 1 | some die to use | 4 of 4 dice missed (seen once in 6 fights) | 2 | 097 | guarantee one live die on turn 1 |
+| 18 | Map | current zoom shows neighbours | after tabs/fights the map re-frames; the recenter button zooms in, which helps a lot; default zoom is too far for 360px | 2 | 009, 093 | open the map at the recenter zoom |
