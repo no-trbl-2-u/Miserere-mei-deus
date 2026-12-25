@@ -839,3 +839,6 @@
 {"t":"2026-12-25T17:07:56.069Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
 {"t":"2026-12-25T17:07:59.390Z","screen":"/character","action":"wait","args":["2500"]}
 {"t":"2026-12-25T17:07:59.910Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T17:08:06.938Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:08:09.777Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:08:10.195Z","screen":"/exploration","action":"look","args":[]}
