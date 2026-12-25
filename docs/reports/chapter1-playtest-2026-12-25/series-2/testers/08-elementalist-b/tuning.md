@@ -3,3 +3,4 @@
 - Quay-Crab 2 and Coralback: no damage taken worth noting (health within 8). Early fights are safe but long (7 to 9 rounds) because a turn often has 1 to 2 usable dice. Barnacles clogged the hand (3 at once) in Coralback.
 - Net-Mender (81 VITAE): Open Hand then Weight of Grace dealt 57 of 101 damage; one starter signature + one cache card ended the fight in 6 rounds.
 - Open Hand + Weight of Grace is the whole fight: DEAL 2x MERCY 14 = 19 with VULNERABLE, and the MERCY burst adds 28 (Quay-Crab, 81 VITAE).
+- Saltwick Swarm (elite, 180 VITAE): ended in 5 rounds with 148/170 health. THORNS (Gather Thistles, Rose Wrap) against a 5-hit attack took 142 to 36 in one turn. Multi-hit elites are trivial with thorns.
