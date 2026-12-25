@@ -22,3 +22,7 @@
 - At the default zoom most of the map is off screen; the tracker's ◎ recentres but gives no bearing to the quest. SEEN shots/035, 078, 093.
 ## U11. Delight
 - Victory text written per foe and per place; the mercy screen's damage-by-card table (shots/092); art for foes and scenes.
+
+## U9 correction (after re-test with the updated HOWTOPLAY)
+- Taps on far nodes DO answer: "This path is sealed..." or "walked already" in the quest card, but the message is gone within about 1 to 2 seconds, so my earlier "no response" was mostly that. Severity 2: it also says "sealed" for "not next to you", which reads as locked.
+- The quest card and dock cover map nodes underneath; a tap there opens the card or Book instead (node at 365,683).
