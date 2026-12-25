@@ -3917,3 +3917,31 @@
 {"t":"2026-12-25T18:45:19.662Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T18:45:22.342Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T18:45:22.974Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:45:29.169Z","screen":"/exploration","action":"tap","args":["72","354"]}
+{"t":"2026-12-25T18:45:32.364Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:45:33.583Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:45:36.007Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:45:40.757Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:45:43.008Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:45:44.960Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:45:45.071Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:45:47.038Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:45:47.182Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:45:49.124Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:45:49.236Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:45:52.991Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:45:53.112Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:45:55.625Z","screen":"/quest","action":"doubletap","args":["286","708"]}
+{"t":"2026-12-25T18:46:00.366Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:46:00.459Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:46:02.396Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T18:46:07.139Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:46:09.760Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T18:46:13.505Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:46:13.702Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:46:16.603Z","screen":"/quest","action":"note","text":"Keep Gate reached; turned in Paid Key; wore Mirror Brooch"}
+{"t":"2026-12-25T18:46:16.681Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T18:46:21.425Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:46:21.597Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:46:26.790Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:46:27.869Z","screen":"/exploration","action":"look","args":[]}
