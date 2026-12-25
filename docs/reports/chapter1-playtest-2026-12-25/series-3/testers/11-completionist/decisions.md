@@ -76,3 +76,6 @@
 
 ## D23 Clifftop Chapel hazard
 - Force 19 with E 1: fell short (screen says 0% though I had Force): -12 VITAE, -5 max until rest, +10 XP, greater potion.
+
+## D24 Cliff Road rest
+- VITAE 175/183: upgraded Siphon (LEECH 5 to 6) instead of resting for 8. The -5 max scar stays until a rest.

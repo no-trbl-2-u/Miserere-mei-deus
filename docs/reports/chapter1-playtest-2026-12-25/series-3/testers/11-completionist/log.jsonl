@@ -2763,3 +2763,40 @@
 {"t":"2026-12-25T18:06:39.623Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T18:06:41.822Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T18:06:42.273Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:06:50.158Z","screen":"/exploration","action":"tap","args":["220","436"]}
+{"t":"2026-12-25T18:06:53.603Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:06:53.951Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:06:56.155Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:06:56.556Z","screen":"/exploration","action":"tap","args":["76","370"]}
+{"t":"2026-12-25T18:06:58.797Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:06:59.973Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:07:02.025Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:07:07.260Z","screen":"/cutscene","action":"wait","args":["4500"]}
+{"t":"2026-12-25T18:07:09.239Z","screen":"/cutscene","action":"shot","args":["cutscene","cliff-road"],"file":"shots/090-cutscene-cliff-road.webp"}
+{"t":"2026-12-25T18:07:09.257Z","screen":"/cutscene","action":"tap","args":["195","640"]}
+{"t":"2026-12-25T18:07:11.182Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:07:11.287Z","screen":"/cutscene","action":"tap","args":["195","640"]}
+{"t":"2026-12-25T18:07:14.511Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:07:14.593Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:07:17.132Z","screen":"/rest","action":"shot","args":["rest","cliff-road"],"file":"shots/091-rest-cliff-road.webp"}
+{"t":"2026-12-25T18:07:17.132Z","screen":"/rest","action":"note","text":"VITAE 175/183: upgrade beats 8 VITAE"}
+{"t":"2026-12-25T18:07:17.199Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T18:07:19.944Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:07:20.045Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:07:22.284Z","screen":"/rest","action":"tap","args":["40","550"]}
+{"t":"2026-12-25T18:07:24.031Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:07:24.110Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:07:25.900Z","screen":"/rest","action":"tap","args":["40","550"]}
+{"t":"2026-12-25T18:07:27.450Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:07:27.522Z","screen":"/rest","action":"tap","args":["40","550"]}
+{"t":"2026-12-25T18:07:29.253Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:07:29.325Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:07:31.920Z","screen":"/rest","action":"shot","args":["rest-upgrade","siphon2"],"file":"shots/092-rest-upgrade-siphon2.webp"}
+{"t":"2026-12-25T18:07:31.920Z","screen":"/rest","action":"note","text":"Siphon++ LEECH 6"}
+{"t":"2026-12-25T18:07:33.489Z","screen":"/rest","action":"hold","args":["195","660","1500"]}
+{"t":"2026-12-25T18:07:36.212Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:07:39.503Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T18:07:43.474Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:07:43.787Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:07:45.915Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:07:46.305Z","screen":"/exploration","action":"look","args":[]}
