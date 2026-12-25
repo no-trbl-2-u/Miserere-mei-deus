@@ -28,3 +28,5 @@
 | 19 | ascend | COMMIT visible | below the fold, no scroll hint; I left thinking the point was spent and fought a level without it (shots 089, 107) | 3 | 107 | pin COMMIT to the bottom |
 | 20 | quest | ACCEPT button, or a reason why not | "The Saint Beneath" shows reward and goal but only LEAVE; it is not added to Errands | 4 | 112, 115 | ACCEPT or "locked until ..." |
 | 21 | map | moving back over old ground confirmed like a first move | one tap on a cleared neighbour moved me instantly | 3 | 118 | same BACK / TRAVEL HERE sheet |
+| 22 | map | walking back to a far place in one tap | only adjacent cleared nodes move; five single steps, each needing recentre; taps on farther nodes do nothing and say nothing | 3 | 153 | tap any cleared node to path there, or say "too far" |
+| 23 | map | BACK spot safe after sheet closes | where BACK was, the quest card sits; a stray tap opens the journal | 1 | 092 | - |

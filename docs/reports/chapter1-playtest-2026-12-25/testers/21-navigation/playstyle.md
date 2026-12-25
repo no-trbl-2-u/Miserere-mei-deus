@@ -19,3 +19,4 @@
 | 6 River Bridge | find boat men first; then The Saint Beneath under the keep | Tolliver Pease card; Errands list still only the Boat quest |
 | 7 The Town Gate | find boat men in town | quest card unchanged; no pointer |
 | 8 Harbour Town | find boat men | quest card unchanged; village (shop, inn, smith) gave no lead toward them |
+| 9 Crane Quay | reach the wrecked ship drawn on the west coast | the map art itself (zoomed out), not any text |
