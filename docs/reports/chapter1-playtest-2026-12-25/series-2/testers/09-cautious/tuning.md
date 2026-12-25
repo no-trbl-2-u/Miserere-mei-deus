@@ -8,3 +8,5 @@
 
 ## Hazards (unfair for me): fell short 5 of 5 played (Back Lanes 12/18, Wreck 77%, River Meadow 55%, Manor Road 38%, Foothills 73%)
 - SEEN shots/078, 107, 126, 128. 60-75 s clock; starter-style hands had mostly negative unpowered values.
+
+- (3) Saint Beneath (boss, 640 VITAE): heals between turns; with a healing-heavy deck there was no danger and very slow damage (about 89 in 11 turns). SEEN log fight18.
