@@ -1,3 +1,4 @@
 # Decisions
 
 - Fight1 reward: Spread the Mantle / Grace Called Due / Double-Edged. Picked Double-Edged (DEAL 5 twice; SACRIFICE 2): most damage. Would repeat.
+- Fight2 mercy: Finish (reckless). Reward: Spread the Mantle / Uneven Trade / Swelling Grace. Picked Uneven Trade (DEAL 10 + VULN 49%, SACRIFICE 8). Would repeat.

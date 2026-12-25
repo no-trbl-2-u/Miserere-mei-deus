@@ -7,3 +7,4 @@
 - Start: 2026-12-25 11:25 UTC.
 - End: (pending)
 - How it ended: (pending)
+- Deviation: at ~11:40 UTC I probed map nodes with a shell for-loop of taps (read node names only). The brief forbids tap loops. No movement happened (check log). Not repeated.
