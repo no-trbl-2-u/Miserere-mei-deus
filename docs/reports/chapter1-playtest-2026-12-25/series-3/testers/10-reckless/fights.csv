@@ -7,3 +7,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Saltwick Swarm",2,15,101,84,5,"win",0,"medium","hand"
 "Brine-Widow",3,16,96,66,6,"win",0,"medium","hand"
 "Coralback",4,16,82,48,8,"win",0,"high","hand"
+"Bilge-Stalker",4,16,127,108,3,"win",0,"low","hand"

@@ -40,3 +40,6 @@
 
 ## Potion
 - At 52/194 drank Greater Healing (+75, badly wounded). Reckless means no rest, but potions are for this.
+
+## Fight 9 Bilge-Stalker (Bridge Approach)
+- Word (VULNERABLE 60) first, then Blood for Blood+ X=15: 90 damage in one card (140 to 50). Repeat.
