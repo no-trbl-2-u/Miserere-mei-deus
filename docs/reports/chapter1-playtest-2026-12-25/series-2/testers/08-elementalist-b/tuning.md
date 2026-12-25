@@ -6,3 +6,4 @@
 - Saltwick Swarm (elite, 180 VITAE): ended in 5 rounds with 148/170 health. THORNS (Gather Thistles, Rose Wrap) against a 5-hit attack took 142 to 36 in one turn. Multi-hit elites are trivial with thorns.
 - With Ruby Signet (+5 Heart) the grey cards scale: Word 65% VULNERABLE, Grace 2x MERCY. Brine-Widow (124 VITAE) died in 7 rounds, player lost 1 VITAE net.
 - Bilge-Stalker (140 VITAE): 10 rounds, ended at 188/188 health. No danger; long. LEECH 10 did most of the work.
+- After honing and two Blow+ the Coralback (140 VITAE) died in 6 rounds with no health lost. Upper town fights feel like a formality.
