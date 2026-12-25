@@ -18,3 +18,10 @@
 
 ## U5 (sev 2) The Open Hand's price is not obvious
 - Long-press says it heals the foe; the only payoff is a burst "when the clock runs out". As a signature on turn 1 it reads like a trap.
+
+## U6 (sev 3) Hazard timer is brutal for a first try
+- Screen: /hazard. 60 s to read an unfamiliar 5-card board with no example; the card text is tiny (shots/019). Card die colour is shown only by a small icon; a die that does not fit simply stays put with no message.
+- Fix: longer first hazard or pause on the first one; highlight valid cards when a die is picked up.
+
+## U7 (sev 2) Each staged hazard card has its own APPLY button
+- Not stated on the rules card; unclear whether unapplied cards count.

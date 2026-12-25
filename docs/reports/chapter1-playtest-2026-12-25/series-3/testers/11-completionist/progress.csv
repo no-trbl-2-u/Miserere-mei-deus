@@ -2,3 +2,4 @@ stop,level,health,money,deck,relics_and_gear
 start (windmill),1,158/158,0,"Draw the Fever, Siphon, Rose Wrap, Blow x3, Ward x2, Word x2","Opening Blade, Bracing Coat, Suppliant's Ring"
 Gallows Crossroads,1,148/158,6,"Draw the Fever, Siphon, Rose Wrap, Blow x3, Ward x2, Word x2, Hedge Strike","Opening Blade, Bracing Coat, Suppliant's Ring"
 The South Fork,1,148/158,12,"Draw the Fever, Siphon, Rose Wrap, Blow x3, Ward x2, Word x2, Hedge Strike, Thorn Lash","Opening Blade, Bracing Coat, Suppliant's Ring"
+River Meadow (hazard),1,147/153,12,"same as South Fork + Thorn Lash","same; 2 Healing Potions gained"

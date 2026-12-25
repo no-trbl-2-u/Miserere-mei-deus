@@ -16,3 +16,7 @@
 ## D5 Reward 2 (Stay the Hand / Absolve at Dawn / Thorn Lash)
 - Thorn Lash (common, thorns 6 vs attack crabs). MERCY cards still unproven for me.
 - The Open Hand: held 4 to 10 conviction, never cast; it heals the foe (MERCY), payoff only after 3 turns.
+
+## D6 River Meadow hazard (timed)
+- Goal F18/E10 on 60s, risk route. Staged 4-5 cards, powered Dead-Man Haul with the red die. Fell short at 44%: -7 VITAE, -5 max until rest, +3 XP and 2 potions.
+- Again: read all cards before dragging; the Unbroken Oath / purple die pairing was wrong and cost time.
