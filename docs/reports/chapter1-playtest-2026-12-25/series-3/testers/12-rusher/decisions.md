@@ -6,3 +6,5 @@
 5. Reward 1: Merciful cards (heal-based) or nothing. Took nothing. Again: yes (no damage card offered that works without healing).
 6. Coralback mercy check: Finish (XP) over Spare. Why: boss needs levels. Again: yes.
 7. Reward 3: Thorn Lash (DEAL 3 + THORNS 6) over GUARD/DRAW cards. Why: only damage in the offer. Again: yes.
+8. Level 2: BODY over HEART/MIND. Why: most of the deck is Blows; +12 VITAE. Again: unsure (HEART scales LEECH).
+9. Reward 4: Deep Well / Cornered / Salve: took nothing (no unconditional damage). Again: yes.
