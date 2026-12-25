@@ -8,3 +8,5 @@
 6. West road from windmill never gave a node panel (tried twice); went north via Field Road instead.
 7. Fight 4: Rose Wrap PAID permanent first (thorns), surge twice, MERCY 22 burst. Would repeat.
 8. Reward 4: Searing Mend (RADIANCE 8), Merciful.
+9. Reward 5: Mended Wrath (HEAL then DEAL healed) over Brimming / Steady Shell. Merciful offence.
+10. Level 2: +1 Heart (MERCY, LEECH scale). Would repeat.

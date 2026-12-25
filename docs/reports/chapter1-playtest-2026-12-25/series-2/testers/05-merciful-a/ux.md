@@ -10,6 +10,8 @@
 | 2 | combat | momentum chain HEART>BODY>MIND gives a GHOST die | chain showed two nodes lit, mind-die play did not surge and no reason was shown (SEEN fight 3 T2, shot 026) | 026 | say which colour broke it |
 | 2 | combat | staging one card at a time | a second drag stages a second card with its own APPLY; easy to assign the die to the wrong card (SEEN fight 4 T3, shot 031) | 031 | allow one staged card, or label targets |
 | 2 | combat | drag lands on the card I grab | cards overlap heavily; the visible left strip is 40px and a drag at y=600 grabbed the neighbour (SEEN fight 4 T2) | 030 | fan cards wider |
+| 2 | level up | COMMIT visible | COMMIT sits below the fold, no scroll hint; accessibility dump reports it at a position where nothing is drawn (SEEN) | 039 | pin COMMIT to bottom |
 ## Delights
+- Card preview with NO DIE vs +DIE lines and keyword gloss (shot mended-wrath).
 - Momentum SURGE granting a GHOST die (fight 4) turned a hand into 3 paid plays; strong payoff.
 - Open Hand MERCY burst took Quay-Crab 59 to 5 in one foe turn (SEEN fight 1 T4). Clear payoff.
