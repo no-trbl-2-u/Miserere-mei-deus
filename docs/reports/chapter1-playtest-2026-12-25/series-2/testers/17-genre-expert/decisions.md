@@ -78,3 +78,13 @@
 ## F14 Elite: The Glass-Boy, Lighthouse Path (SEEN lighthouse-*)
 - 240 VITAE elite. VULN to 173% with two Words, then one Blood for Blood X12 did ~96; LEECH 22; dead on turn 5. Reward: second Blood for Blood; Bloodward Mail left in satchel.
 - Quest step 2 (Lighthouse): keep Opening Blade over Siphoning Blade (conviction feeds Owed in Blood). Accepted The Paid Key.
+
+## H3 Clifftop chapel (hazard, ~13:00 UTC) - FAILED by timer
+- Board: Force 19 | Escape 1, 60s. My pauses between actions ran past the timer. Result: 0%, -12 VITAE, -5 max VITAE until rest, +18 XP, Minor potion (SEEN hazard-chapel-timeout shot).
+- Note: a 60s hazard timer punishes slow/deliberate players; a tool-driven tester is slower than a person (GUESS on how much a person would feel it).
+
+## F15 Net-Mender, Fishing Hamlet (causeway) - WIN 3 turns
+- T1: Blood for Blood X12 (wild die, 36+), Siphon+ (heart, LEECH 11), BfB free, Blow free.
+- T2: Word (body, VULN 90%), Open Vein (heart), Dawn Bulwark (wild, RADIANCE 20 - landed ~42 with VULN). T3: Draw the Fever x2, Owed in Blood + Open Vein.
+- Reward: Nothing Wasted / Thornwall / Open the Wound - took nothing.
+- Keep gate road: the causeway starts east of the Town Gate area; far nodes answer "This path is sealed" with no hint which direction opens it (GUESS: walking node by node).
