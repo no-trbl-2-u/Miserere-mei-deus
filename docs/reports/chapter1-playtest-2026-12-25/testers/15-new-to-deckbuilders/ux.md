@@ -21,3 +21,5 @@
 17. Victory after sparing lists damage per card, clear and satisfying (053). Delight.
 18. Reward cards use MERCY/TETHER/WAIVE/EXILE with no definition on the reward screen (long press gives text only for some). Sev 3.
 19. Momentum surge (057) gave a wild "ghost" die: easy to spot once it appears. Delight.
+20. Ascend (060): HEART/BODY/MIND effects not stated; only MAX VITAE preview changes. Sev 3. Fix: list what each stat does.
+21. Ascend (060): COMMIT sits below the fold inside a scroll area that looks like the end of the page. Sev 2.

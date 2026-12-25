@@ -10,3 +10,4 @@
 - Coralback at 1 VITAE: Spare over Finish. No reward card after sparing, shillings +9 +6 mercy. Consequences unstated. Again: yes.
 - Reward after Net-Mender (Grace Called Due, Open Vein, Remission): TAKE NOTHING. MERCY, TETHER, WAIVE meant nothing to me. Again: yes.
 - Level 2 reward: Shield Bash (GUARD 8, DEAL = Guard) over Deep Well and Barbed Wall. Again: yes.
+- Level 2 point: BODY (+12 max VITAE shown). HEART/MIND showed no effect text, so chose the visible one. Again: yes.
