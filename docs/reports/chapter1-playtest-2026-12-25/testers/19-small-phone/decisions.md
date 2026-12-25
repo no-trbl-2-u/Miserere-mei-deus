@@ -52,3 +52,4 @@
 - Thorns and heal globals first, Word before hits. Took no reward (lean deck). Would repeat.
 ## Hazard: The Wreck
 - Staged all cards, two dice; fell short (33%), lost VITAE and max VITAE until rest. Would read card values first; could not at 360px.
+## Fight 12 Quay-Crab at South Fork (win), no reward taken
