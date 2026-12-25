@@ -45,3 +45,6 @@
 - Reflect + thorns: 120 to 82 in one foe turn. 7 foe turns. Won at 170/194 (healed by Siphon/leech).
 ## D24 Cliff Road rest: REST (+24 VITAE) or UPGRADE A CARD
 - Upgraded Hunker Down (Guard 8 to 11); VITAE 170/194 did not need rest. Options seen: Spiked Shell, Briar 8 to 9, Riposte 6 to 8, Bristling 4 to 6, Blow 5 to 7. SEEN shots/107, 108. Again: maybe Bristling.
+
+D25 The Wrecker: "End your turn with GUARD up and it takes WARD instead" vs take the hit. Picked no-guard turns while it showed the line, guard only on attack turns. Why: Thorns (up to 12) answered every hit. Happened: one Guard turn gave it 30 WARD; killed in 10 rounds, HP low point 122/194. Would do again: yes.
+D26 Wrecker reward: Blood for Blood / Steady Pulse / Absolve at Dawn / nothing. Picked nothing. Why: no Guard or Thorns card; did not want a second GLOBAL beside Rose Wrap (GUESS that they compete). Would do again: yes.
