@@ -15,12 +15,12 @@ const drawsIn = (node: React.ReactElement, piece: KitPiece): boolean => {
 };
 
 describe('the experience kit', () => {
-    it('holds the 36 brass and 12 vellum pieces T\'s picks name', () => {
+    it('holds the 34 brass and 12 vellum pieces T\'s picks name', () => {
         const pieces = Object.keys(KIT);
-        expect(pieces).toHaveLength(48);
+        expect(pieces).toHaveLength(46);
         const vellum = pieces.filter((p) => p.includes('vellum') || p.includes('-ink'));
         expect(vellum).toHaveLength(12);
-        expect(pieces.length - vellum.length).toBe(36);
+        expect(pieces.length - vellum.length).toBe(34);
     });
 
     it('draws a growing piece from more images than a fixed one', () => {
@@ -28,7 +28,7 @@ describe('the experience kit', () => {
     });
 
     it('nine-slices every piece that backs a box whose size varies (a stretched tile smears its ornament)', () => {
-        for (const piece of ['stat-tile', 'equipment-slot-dark', 'equipment-slot-selected', 'combat-vitae-track', 'character-portrait-frame', 'level-badge-dark'] as KitPiece[]) {
+        for (const piece of ['stat-tile', 'combat-vitae-track', 'character-portrait-frame', 'level-badge-dark'] as KitPiece[]) {
             expect(imagesIn(piece)).toBe(9);
         }
     });

@@ -17,6 +17,8 @@ import { nullAdapter } from '../persistence/null.adapter';
 import { GAME_STATE_VERSION, createNewGameState } from '../game.reducer';
 import { migrate } from '../game.migrate';
 import { setSeed } from '../../Utils/rng';
+import { armorLibrary, weaponLibrary } from '../../Items/equipment.library';
+import { relicLibrary } from '../../Items/relic.library';
 import { getMapDefinition } from '../../World/map.registry';
 import { resolveMapEvent, registerArrivalCardSource } from '../../World/MapEvents/resolve-map-event';
 import { arrivalCardPanel, BREAKWATER_ENCOUNTER_NODES } from '../../World/MapEvents/arrival-lines';
@@ -369,5 +371,36 @@ describe('the staged node scene is marked seen, node by node (builder line: scen
         } finally {
             registerArrivalCardSource(arrivalCardPanel);
         }
+    });
+});
+
+describe('the satchel\'s two fixtures', () => {
+    const build = (id: string) => buildStateFromFixture(getStateFixtureById(id)!);
+    const wornIds = (p: ReturnType<typeof build>['player']) =>
+        [p.equipment.weapon, p.equipment.armor, ...p.equipment.relics].map(piece => piece?.id ?? null);
+
+    it('opens the run-start fixture exactly as the character\'s new run does', () => {
+        const state = build('satchel-run-start');
+        setSeed('fixture-satchel-run-start');
+        const newRun = createNewGameState({ characterId: 'the-chosen' });
+        expect(state.player).toEqual(newRun.player);
+        expect(wornIds(state.player)).toEqual(['weapon-opening-blade', 'armor-bracing-coat', 'relic-disarming-plea', null, null]);
+    });
+
+    it('holds every weapon, armor and relic the libraries have, each once', () => {
+        const state = build('satchel-full');
+        const held = state.player.inventory.filter(item => item.category === 'equipment').map(item => item.id);
+        const all = [...weaponLibrary, ...armorLibrary, ...relicLibrary].map(piece => piece.id);
+        expect([...held].sort()).toEqual([...all].sort());
+        expect(wornIds(state.player)).toEqual([
+            'weapon-cradle-hammer', 'armor-bloodward-mail',
+            'relic-thornback-signet', 'relic-mirror-brooch', 'relic-ruby-signet',
+        ]);
+        expect(state.player.inventory.some(item => item.category === 'consumable')).toBe(true);
+    });
+
+    it('names each unknown gear id and character', () => {
+        const problems = problemsFor({ id: 'x', character: 'nobody', player: { gear: ['no-such'], worn: 'weapon-cradle-hammer' } });
+        expect(problems.map(p => p.split(':')[0])).toEqual(['character', 'player.gear', 'player.worn']);
     });
 });

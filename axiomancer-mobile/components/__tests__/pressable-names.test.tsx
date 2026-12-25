@@ -1,5 +1,5 @@
 /**
- * The hazard overlays, the item and equipment modals, the tooltip scrim, the
+ * The hazard overlays, the tooltip scrim, the
  * two sheets and the kit's pressable name themselves to a screen reader: each
  * is found by the testID it already had and read for a role and a label. A
  * scrim whose card holds its own buttons steps out of the reader's order; a
@@ -10,25 +10,17 @@ import { describe, expect, it, jest } from '@jest/globals';
 import { render, screen } from '@testing-library/react-native';
 import React from 'react';
 import { Text } from 'react-native';
-import { armorLibrary, createCharacter, GREY_ARMOR_ID, type Equipment } from '@mechanics';
 
 import { KitPressable } from '@/components/experience/KitSurface';
 import { CardDetailOverlay, OutcomeOverlay, ResolveFlashOverlay } from '@/components/hazard/HazardOverlays';
 import { HazardPuzzleOutcomePanel } from '@/components/hazard/puzzle/HazardPuzzleOutcomePanel';
 import { HazardPuzzleStrip } from '@/components/hazard/puzzle/HazardPuzzleStrip';
-import { EquipmentDetailModal } from '@/components/inventory/EquipmentDetailModal';
-import { ItemModal } from '@/components/inventory/ItemModal';
 import { FeedbackSheet } from '@/components/menu/FeedbackSheet';
 import { RulesGlossarySheet } from '@/components/settings/RulesGlossarySheet';
 import { DISMISS_A11Y, dismissA11y } from '@/state/presenters/a11y-labels';
-import { selectEquipmentDetailViewModel } from '@/state/presenters/equipment-detail.engine';
 import type { HazardCardVM, HazardOutcomeVM, HazardResolveFlashVM } from '@/state/presenters/hazard.engine';
 import { HAZARD_PUZZLE_BACK_LABEL, HAZARD_PUZZLE_CLAIM_LABEL } from '@/state/presenters/hazard-puzzle.copy';
-import type { ItemModalViewModel } from '@/state/presenters/inventory.modal.engine';
 import { FEEDBACK_COPY, SETTINGS_COPY } from '@/state/presenters/settings.engine';
-import { createAppStore } from '@/state/store';
-import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
-import { withAllProviders } from '@/test-utils/withAllProviders';
 
 function expectNamed(testID: string, role: string, label: string | undefined, hidden = false) {
     const node = screen.getByTestId(testID);
@@ -84,31 +76,6 @@ describe('hazard overlays', () => {
         );
         expectNamed('hazard-puzzle-done', 'button', HAZARD_PUZZLE_CLAIM_LABEL);
         expectNamed('hazard-puzzle-back', 'button', HAZARD_PUZZLE_BACK_LABEL);
-    });
-});
-
-describe('item and equipment modals', () => {
-    const itemVm: ItemModalViewModel = {
-        itemId: 'p', name: 'Test Potion', description: 'Heals', mode: 'use', confirmPrompt: 'Drink?', confirmLabel: 'DRINK',
-        previewLines: [], statDeltas: [], effectDeltas: [], itemModifiers: [], replacingName: null, notWornLine: null,
-    };
-
-    it('the item modal scrim reads its name then dismiss; its card is not a stop', () => {
-        const { tree } = withAllProviders(<ItemModal modalVm={itemVm} onConfirm={jest.fn()} onCancel={jest.fn()} />);
-        render(tree);
-        expectNamed('item-modal-backdrop', 'button', dismissA11y('Test Potion'), true);
-        expectNamed('item-modal-card', 'none', 'Test Potion', true);
-    });
-
-    it('the equipment detail scrim reads its name then dismiss; its card is not a stop', () => {
-        const armor = armorLibrary.find((a) => a.id === GREY_ARMOR_ID) as Equipment;
-        const store = createAppStore({ adapter: createMemoryAdapter() });
-        const base = store.getState().player;
-        store.setState({ player: { ...base, ...createCharacter({ id: base.id, name: base.name, level: base.level, baseStats: base.baseStats, inventory: [armor], equipment: [] }) } });
-        const vm = selectEquipmentDetailViewModel(store.getState(), armor.id)!;
-        render(<EquipmentDetailModal vm={vm} onClose={jest.fn()} onEquip={jest.fn()} onUnequip={jest.fn()} />);
-        expectNamed('equip-detail-backdrop', 'button', dismissA11y(vm.name), true);
-        expectNamed('equipment-detail-modal', 'none', vm.name, true);
     });
 });
 

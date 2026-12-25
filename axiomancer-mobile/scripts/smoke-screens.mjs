@@ -73,6 +73,10 @@ export const ROUTES = [
     { name: 'root', path: '/' },
     { name: 'character', path: '/character' },
     { name: 'inventory', path: '/inventory' },
+    // The satchel at both ends: a run's first moment as a character, and a bag
+    // holding every weapon, armor and relic, its sets' panes coloured.
+    { name: 'satchel-run-start', path: '/inventory', fixture: 'satchel-run-start', expectTestIds: ['satchel-window'] },
+    { name: 'satchel-full', path: '/inventory', fixture: 'satchel-full', expectTestIds: ['satchel-window', 'satchel-set-defender', 'satchel-set-blood-price'] },
     { name: 'deck', path: '/deck' },
     { name: 'settings', path: '/settings' },
     { name: 'exploration', path: '/exploration' },

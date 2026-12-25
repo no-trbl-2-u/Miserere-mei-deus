@@ -8,8 +8,9 @@ import { describe, it, expect } from '@jest/globals';
 import { createGameStore, FIXTURE_TRINKETS } from '@mechanics';
 
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
+import { wornRows } from '@/test-utils/wornRows';
+import { selectSatchelWindow } from '@/state/presenters/satchel-window.engine';
 import { selectCharacterViewModel } from '@/state/presenters/character.engine';
-import { selectInventoryViewModel } from '@/state/presenters/inventory.engine';
 import { LOADOUT_ROWS, wornAtRow } from '@/state/presenters/loadout';
 
 function stateWith(relics: typeof FIXTURE_TRINKETS) {
@@ -35,21 +36,22 @@ describe('LOADOUT_ROWS', () => {
         ]);
     });
 
-    it('the dock and the SELF sheet list the same rows in the same order', () => {
+    it('the satchel window and the SELF sheet name the same rows', () => {
         for (const relics of [[], FIXTURE_TRINKETS.slice(0, 1), FIXTURE_TRINKETS.slice(0, 3)]) {
             const state = stateWith(relics);
-            const dock = selectInventoryViewModel(state).equipmentDock.slots;
+            const { panes } = selectSatchelWindow(state.player);
             const self = selectCharacterViewModel(state).equipment;
-            expect(dock.map((s) => [s.key, s.relicIndex])).toEqual(LOADOUT_ROWS.map((r) => [r.key, r.relicIndex]));
+            const inRowOrder = LOADOUT_ROWS.map((r) => panes.find((pane) => pane.id === r.id)!);
+            expect(inRowOrder.map((s) => s.key)).toEqual(LOADOUT_ROWS.map((r) => r.key));
             expect(self.map((s) => [s.slotKey, s.relicIndex])).toEqual(LOADOUT_ROWS.map((r) => [r.key, r.relicIndex]));
-            expect(dock.map((s) => s.label)).toEqual(LOADOUT_ROWS.map((r) => r.dockLabel));
+            expect(inRowOrder.map((s) => s.label)).toEqual(LOADOUT_ROWS.map((r) => r.dockLabel));
             expect(self.map((s) => s.name)).toEqual(LOADOUT_ROWS.map((r) => r.selfLabel));
         }
     });
 
     it('keeps an empty weapon and armor as bare rows above the relics', () => {
         const state = stateWith(FIXTURE_TRINKETS.slice(0, 1));
-        const dock = selectInventoryViewModel(state).equipmentDock.slots;
+        const dock = wornRows(state.player);
         const self = selectCharacterViewModel(state).equipment;
         expect(dock[0].item).toBeNull();
         expect(dock[1].item).toBeNull();

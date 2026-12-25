@@ -1,6 +1,5 @@
 /**
- * UK1e: Self in brass, the Ledger on vellum and ink, and the Satchel's
- * gear rows in brass (its vellum filter tabs went with the set row). Each place reads its look
+ * UK1e: Self in brass, the Ledger on vellum and ink. Each place reads its look
  * from `LOOKS`; the places T kept Normal keep today's code.
  */
 
@@ -14,14 +13,12 @@ jest.mock('@/lib/platform/router', () => ({
 
 import { KIT, type KitPiece } from '@/assets/images/experience/kit';
 import { StatBar } from '@/components/StatBar';
-import { EquipmentSlot } from '@/components/inventory/EquipmentSlot';
 import { VELLUM_INK, VELLUM_OXBLOOD } from '@/components/experience/KitBackdrop';
 import { LOOKS } from '@/components/experience/looks';
 import { CombatModeProvider } from '@/state/combat-mode';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
-import { withAllProviders } from '@/test-utils/withAllProviders';
 
 import CharacterScreen from '@/app/(tabs)/character';
 import MemoirScreen from '@/app/(tabs)/memoir';
@@ -56,9 +53,9 @@ function afflictedSelf() {
 
 describe('the picks this chunk wires', () => {
     it('are the ones T made', () => {
-        for (const id of ['F-01', 'F-02', 'F-03', 'F-05', 'F-06', 'B-04'] as const) expect(LOOKS[id]).toBe('brass');
+        for (const id of ['F-01', 'F-02', 'F-03', 'F-05', 'F-06'] as const) expect(LOOKS[id]).toBe('brass');
         for (const id of ['L-01', 'B-05'] as const) expect(LOOKS[id]).toBe('vellum');
-        for (const id of ['F-04', 'B-01', 'B-02', 'B-03', 'B-06'] as const) expect(LOOKS[id]).toBe('normal');
+        for (const id of ['F-04', 'B-01', 'B-02', 'B-03', 'B-04', 'B-06'] as const) expect(LOOKS[id]).toBe('normal');
     });
 });
 
@@ -104,17 +101,6 @@ describe('The Ledger (A7)', () => {
         expect(drawn.has('divider-ornate-ink')).toBe(true);
         expect(drawn.has('divider-plain-ink')).toBe(true);
         expect(drawn.has('section-header-dark-star')).toBe(false);
-    });
-});
-
-describe('The Satchel (A7)', () => {
-    const slot = { id: 'weapon' as const, key: 'weapon' as const, label: 'Weapon', item: null };
-
-    it('wears the gear rows in brass, the selected row in its selected piece', () => {
-        const idle = piecesDrawn(render(<EquipmentSlot slot={slot} bareLabel="bare" selected={false} onPress={jest.fn()} />).UNSAFE_root);
-        expect(idle.has('equipment-slot-dark')).toBe(true);
-        const picked = piecesDrawn(render(<EquipmentSlot slot={slot} bareLabel="bare" selected onPress={jest.fn()} />).UNSAFE_root);
-        expect(picked.has('equipment-slot-selected')).toBe(true);
     });
 });
 

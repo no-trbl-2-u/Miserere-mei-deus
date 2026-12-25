@@ -6,7 +6,7 @@
     "source": "T's experience kit (../provenance.json), the non-vellum set",
     "artist": "T (owner)",
     "license": "Open source (T, 2026-10-29; D115)",
-    "post_process": "Narrowed to the 36 pieces T's picks name (T, 2026-11-06): the mixer's look table (components/experience/looks.ts) draws only these, and a piece no place uses stays an unbundled PNG one level up. Longer than the 640px guide on the docks and rails: they span a phone at 3x, and 800 is the smallest that stays crisp there.",
+    "post_process": "Narrowed to the pieces T's picks name (T, 2026-11-06; the two gear-row plates went with the satchel window): the mixer's look table (components/experience/looks.ts) draws only these, and a piece no place uses stays an unbundled PNG one level up. Longer than the 640px guide on the docks and rails: they span a phone at 3x, and 800 is the smallest that stays crisp there.",
     "covers": [
       "action-button-disabled.webp",
       "action-button-idle.webp",
@@ -23,8 +23,6 @@
       "divider-ornate-brass.webp",
       "divider-plain-brass.webp",
       "divider-short-brass.webp",
-      "equipment-slot-dark.webp",
-      "equipment-slot-selected.webp",
       "icon-button-square.webp",
       "level-badge-dark.webp",
       "modal-panel-dark.webp",

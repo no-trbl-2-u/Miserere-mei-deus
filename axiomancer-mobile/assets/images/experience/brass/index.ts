@@ -23,8 +23,6 @@ export const BRASS = {
     'divider-ornate-brass': { source: require('./divider-ornate-brass.webp'), w: 707, h: 59 },
     'divider-plain-brass': { source: require('./divider-plain-brass.webp'), w: 699, h: 21 },
     'divider-short-brass': { source: require('./divider-short-brass.webp'), w: 415, h: 38 },
-    'equipment-slot-dark': { source: require('./equipment-slot-dark.webp'), w: 481, h: 184 },
-    'equipment-slot-selected': { source: require('./equipment-slot-selected.webp'), w: 483, h: 184 },
     'icon-button-square': { source: require('./icon-button-square.webp'), w: 106, h: 105 },
     'level-badge-dark': { source: require('./level-badge-dark.webp'), w: 153, h: 137 },
     'modal-panel-dark': { source: require('./modal-panel-dark.webp'), w: 719, h: 480 },

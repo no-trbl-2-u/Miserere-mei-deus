@@ -61,8 +61,6 @@ const SLICED: Partial<Record<KitPiece, { slice: Slice; scale: number }>> = {
     // Self and Satchel pieces. Each ornament sits mid-edge, so the middle
     // band is held to a sliver at the ornament's centre and the corners keep the rest.
     'stat-tile': { slice: [0.16, 0.45, 0.14, 0.45], scale: 0.6 },
-    'equipment-slot-dark': { slice: [0.3, 0.46, 0.3, 0.46], scale: 0.35 },
-    'equipment-slot-selected': { slice: [0.3, 0.46, 0.3, 0.46], scale: 0.35 },
     'combat-vitae-track': { slice: [0.35, 0.03, 0.35, 0.03], scale: 0.5 },
     'character-portrait-frame': { slice: [0.25, 0.3, 0.2, 0.3], scale: 0.48 },
     'level-badge-dark': { slice: [0.3, 0.3, 0.3, 0.3], scale: 0.4 },

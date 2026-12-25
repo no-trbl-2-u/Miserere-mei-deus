@@ -107,7 +107,7 @@ test('a changed baseline PNG selects its route; an unknown one selects all', () 
 test('tests, prose and plans render nothing, and a diff of only those selects all', () => {
     const quiet = [
         'axiomancer-mobile/app/(tabs)/memoir/__tests__/memoir.test.tsx',
-        'axiomancer-mobile/components/inventory/SlotBanner.test.tsx',
+        'axiomancer-mobile/components/inventory/__tests__/ItemGrid.test.tsx',
         'plan/steps/01_build_plan.md',
         '.github/workflows/verify-mobile.yml',
         'scripts/ci-e2e-scope.mjs',

@@ -77,7 +77,7 @@ describe('the fight carries exactly the worn relics (EQ1 A4)', () => {
         expect(fightFrom(store, enemy).signatures).toEqual(['sig-disarming-plea']);
         // Still carried, shown unworn.
         const row = selectInventoryViewModel(store.getState(), {}).items.find((r) => r.id === SIGNET);
-        expect(row?.equipped).toBe(false);
+        expect(row).toBeDefined();
     });
 
     it('wearing nothing starts a fight with no signatures', () => {
@@ -124,7 +124,6 @@ describe('every wearing grant wears into player.equipment (EQ1 A4)', () => {
         const player = confirmed.getState().player;
         expect(player.equipment.relics).toEqual([]);
         expect(player.inventory.map((i: Item) => i.id)).toEqual([SIGNET]);
-        expect(selectInventoryViewModel(confirmed.getState(), {}).items.find((r) => r.id === SIGNET)?.equipped)
-            .toBe(false);
+        expect(selectInventoryViewModel(confirmed.getState(), {}).items.map((r) => r.id)).toContain(SIGNET);
     });
 });

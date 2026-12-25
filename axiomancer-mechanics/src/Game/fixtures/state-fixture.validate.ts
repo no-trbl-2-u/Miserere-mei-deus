@@ -14,6 +14,8 @@
  */
 
 import { getPresetById } from '../../Character/presets';
+import { getCharacterDefinition } from '../../Character/roster';
+import { getEquipmentPieceById } from '../../Items/equipment.library';
 import { getRelicById } from '../../Items/relic.library';
 import { getMapDefinition, MapNotFoundError } from '../../World/map.registry';
 import type { ContinentName, MapName } from '../../World/map.library';
@@ -37,6 +39,9 @@ const isRecord = (x: unknown): x is Record<string, unknown> =>
 
 const isStringArray = (x: unknown): x is string[] =>
     Array.isArray(x) && x.every(s => typeof s === 'string');
+
+const isGearIds = (x: unknown): boolean =>
+    isStringArray(x) && x.every(id => getRelicById(id) !== undefined || getEquipmentPieceById(id) !== undefined);
 
 const isFiniteNumber = (x: unknown): x is number =>
     typeof x === 'number' && Number.isFinite(x);
@@ -66,6 +71,8 @@ function playerProblems(player: unknown): string[] {
             'player.relics',
             'an array of up to three live relic ids',
         ),
+        ...optional(player.gear, isGearIds, 'player.gear', 'an array of live weapon, armor or relic ids'),
+        ...optional(player.worn, isGearIds, 'player.worn', 'an array of live weapon, armor or relic ids'),
         ...(stats === undefined
             ? []
             : !isRecord(stats)
@@ -121,6 +128,7 @@ export function problemsFor(raw: unknown): string[] {
         ...optional(raw.description, v => typeof v === 'string', 'description', 'a string'),
         ...optional(raw.seed, v => typeof v === 'string' || isFiniteNumber(v), 'seed', 'a string or number'),
         ...optional(raw.preset, v => typeof v === 'string' && getPresetById(v) !== undefined, 'preset', 'a known CharacterPreset id'),
+        ...optional(raw.character, v => typeof v === 'string' && getCharacterDefinition(v) !== undefined, 'character', 'a roster character id'),
         ...playerProblems(raw.player),
         ...worldProblems(raw.world),
         ...optional(raw.flags, isStringArray, 'flags', 'an array of strings'),

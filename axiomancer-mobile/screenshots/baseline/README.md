@@ -13,6 +13,8 @@ One PNG per route, named after the route's stable `name` in
 | `root.png` | `/` | redirects to the active tab |
 | `character.png` | `/character` | `app/(tabs)/character/index.tsx` |
 | `inventory.png` | `/inventory` | `app/(tabs)/inventory/index.tsx` |
+| `satchel-run-start.png` | `/inventory` + fixture `satchel-run-start`: a run's first moment as The Chosen | `app/(tabs)/inventory/index.tsx`, `components/inventory/SatchelWindow.tsx` |
+| `satchel-full.png` | `/inventory` + fixture `satchel-full`: every weapon, armor and relic held, two sets counted | `app/(tabs)/inventory/index.tsx`, `components/inventory/SatchelWindow.tsx`, `SetRow.tsx`, `ItemGrid.tsx` |
 | `deck.png` | `/deck` | `app/(tabs)/deck/index.tsx` |
 | `settings.png` | `/settings` | `app/(tabs)/settings/index.tsx` |
 | `exploration.png` | `/exploration` | `app/(tabs)/exploration/index.tsx` |
