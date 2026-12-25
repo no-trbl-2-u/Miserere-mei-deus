@@ -25,3 +25,4 @@
 23. Village: bought Mending Vestments (40s, HEAL gives GUARD), Twin Mending and Dawn Bulwark (6s each), removed a Blow (5s). Would repeat. Anvil not visited: tapped the wrong spot and could not get back in.
 24. Anvil: HONE 3s per face until each die had 4 mana/1 miss (27s total), upgraded Dawn Bulwark (5s). Strongest buy of the run: always do this.
 25. Back Lanes hazard: APPLY taps on staged cards did not lock; totalled 10/18 and confirmed near time-out.
+26. Reward 12: Kind Cut (MERCY 6, DEAL 2, DRAW 1), cheap MERCY for Absolve.
