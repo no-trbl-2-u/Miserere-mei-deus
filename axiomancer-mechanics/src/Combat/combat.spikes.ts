@@ -106,12 +106,12 @@ export function spikeReturns(
 }
 
 /**
- * The round boundary: THORNS that was up when the round began drops by 1,
- * then "up" is re-read for the next round; REFLECT loses a turn and is gone
- * at 0.
+ * The round boundary: THORNS that was up when the round began drops by a
+ * quarter (at least 1), then "up" is re-read for the next round; REFLECT
+ * loses a turn and is gone at 0.
  */
 export function driftSpikes(sp: SpikeState): SpikeState {
-    const thorns = sp.upThorns ? Math.max(0, sp.thorns - 1) : sp.thorns;
+    const thorns = sp.upThorns ? Math.max(0, sp.thorns - Math.max(1, Math.ceil(sp.thorns / 4))) : sp.thorns;
     const reflectTurns = Math.max(0, sp.reflectTurns - 1);
     return {
         ...sp,
