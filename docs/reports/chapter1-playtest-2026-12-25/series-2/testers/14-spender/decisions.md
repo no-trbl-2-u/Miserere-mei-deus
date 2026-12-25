@@ -25,3 +25,8 @@
 - Options: rest 6, card upgrade 5, HONE 3, TEMPER 5, cards 6, removal 5, gear 40 (short).
 - Picked: upgrade Draw the Fever (5), HONE x4 (12), Bristling Blow (6), remove a Blow (5). Skipped rest (153/158). Again: yes; dice HONE is the best buy.
 - Gear (Siphoning Blade, 40) was out of reach: save 40 before the next village if wanted.
+
+## Fight 3: Coralback (win, 4 rounds)
+- Heart, body, mind dice in order gave a GHOST gold die; Open Hand then Weight of Grace ate MERCY. Again: yes.
+- WARD 15: a paid Weight of Grace and LEECH went through it. Again: yes.
+- Reward: Steady Pulse (rare) / Call Back / Offer of Peace. Took Offer of Peace (MERCY feeds Weight of Grace). Again: unsure; rare was tempting.
