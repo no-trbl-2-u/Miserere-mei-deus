@@ -1508,3 +1508,28 @@
 {"t":"2026-12-25T17:31:29.078Z","screen":"/combat-encounter","action":"wait","args":["800"]}
 {"t":"2026-12-25T17:31:29.287Z","screen":"/combat-encounter","action":"tap","args":["TAKE CARD"]}
 {"t":"2026-12-25T17:31:32.518Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:31:47.665Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T17:31:49.202Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:31:50.442Z","screen":"/exploration","action":"drag","args":["250","300","250","500"]}
+{"t":"2026-12-25T17:31:52.180Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:31:52.331Z","screen":"/exploration","action":"shot","args":["map","from-longpier"],"file":"shots/112-map-from-longpier.webp"}
+{"t":"2026-12-25T17:31:52.435Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:31:55.215Z","screen":"/exploration","action":"tap","args":["216","486"]}
+{"t":"2026-12-25T17:31:57.469Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:32:03.178Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T17:32:06.709Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:32:07.879Z","screen":"/exploration","action":"pinch","args":["195","420","0.7"]}
+{"t":"2026-12-25T17:32:09.614Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:32:09.863Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:32:12.229Z","screen":"/exploration","action":"tap","args":["253","426"]}
+{"t":"2026-12-25T17:32:14.463Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:32:16.506Z","screen":"/exploration","action":"note","text":"treasure at pier end; breaker: reload on the cache screen"}
+{"t":"2026-12-25T17:32:16.651Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:32:20.866Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:32:22.744Z","screen":"/cache","action":"shot","args":["cache","choice"],"file":"shots/113-cache-choice.webp"}
+{"t":"2026-12-25T17:32:25.459Z","screen":"/cache","action":"reload","args":[]}
+{"t":"2026-12-25T17:32:28.966Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:32:29.036Z","screen":"/cache","action":"shot","args":["reload","cache"],"file":"shots/114-reload-cache.webp"}
+{"t":"2026-12-25T17:32:33.513Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T17:32:37.049Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:32:37.200Z","screen":"/exploration","action":"shot","args":["back","cache"],"file":"shots/115-back-cache.webp"}

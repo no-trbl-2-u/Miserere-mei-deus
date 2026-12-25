@@ -43,3 +43,11 @@
 - Steps: at the Fishermen's Camp, reload during the cutscene, or on the turn-in screen.
 - Actual: "Nothing here. The road went on." / "No one is waiting here.", no controls. Browser Back restores the turn-in screen, so the quest is not lost. On a phone app with no Back this may strand the player (GUESS).
 - Shots 099-104.
+
+## B8. Reload on a treasure cache loses the loot (severity 4) SEEN
+- Steps: enter The Pier End, on TAKE ONE, LEAVE THE OTHER reload.
+- Actual: "The hollow is empty. Whatever lay here is gone.", no controls. Back: map, 60 shillings unchanged, no card, node spent.
+- How often: 1 of 1. Shots 113-115.
+
+## Pattern (B1, B4, B5, B6, B7, B8)
+Any event route (/cutscene, /hazard, /rest, /item-reward, /quest, /cache) reloaded shows an empty-state line with no button; the event's state is not saved. Fix: persist the pending event like the encounter prelude does (it survives reload), or give every empty state a RETURN TO MAP button that re-queues the event.
