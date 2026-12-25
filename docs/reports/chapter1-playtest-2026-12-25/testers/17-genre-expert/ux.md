@@ -18,3 +18,4 @@
 | 8 | hazard | time to read | 60 s timer for a first-time system with 5 unexplained cards, no tutorial (SEEN, shots 035-036) | 3 | 036 | no timer on the first hazard |
 | 9 | level up | say what HEART, BODY, MIND do | three numbers and "+6 max VITAE"; no text on what a point changes (SEEN) | 3 | 060 | one line per stat |
 | 10 | combat | know which cards are which die colour | a card's colour is only a tiny cube; dragging a card with no matching die fires it free at once, with no undo (SEEN several times) | 3 | 054 | colour the card frame; ask before a free fire |
+| 11 | combat | X cost card asks for X | Blood for Blood stages with X = 1 and small - / + buttons; getting to 12 takes 11 taps (SEEN) | 2 | 072 | default to max affordable, or a slider |

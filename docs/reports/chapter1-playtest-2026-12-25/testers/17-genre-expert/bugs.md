@@ -13,3 +13,7 @@ None confirmed yet. No page errors in log.jsonl so far.
 ## 3. Level-up COMMIT is below the fold with no hint
 - Steps: level up at 390x844, open Self, tap ASCEND, add a point.
 - Expected: COMMIT visible. Actual: the panel ends at "reset"; COMMIT and "keep deliberating" are only reached by scrolling an unmarked panel (shots 060 vs 062). I left the screen once thinking the point was applied. Severity 3. Every time.
+
+## 4. Blood for Blood did less than its text (to check)
+- Steps: Bilge-Stalker turn 1, free Word (Vulnerable 16%), then Blood for Blood with the gold die, X set to 12, then free Draw the Fever.
+- Expected: at least DEAL 36 (3 x 12). Actual: VITAE 105 to 77, 28 in total; 12 VITAE paid (shots 072, log). GUESS: a cap, a reduction not shown, or X not applied. Once.
