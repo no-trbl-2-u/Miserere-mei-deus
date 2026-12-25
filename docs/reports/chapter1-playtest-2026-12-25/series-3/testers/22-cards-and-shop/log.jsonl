@@ -4868,3 +4868,47 @@
 {"t":"2026-12-25T19:12:52.516Z","screen":"/hazard","action":"wait","args":["3000"]}
 {"t":"2026-12-25T19:12:56.322Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE ›"]}
 {"t":"2026-12-25T19:13:00.042Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:13:03.406Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T19:13:05.333Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T19:13:05.439Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T19:13:07.422Z","screen":"/exploration","action":"tap","args":["124","310"]}
+{"t":"2026-12-25T19:13:11.153Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:13:15.438Z","screen":"/exploration","action":"note","text":"hazard: Manor Road"}
+{"t":"2026-12-25T19:13:15.525Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T19:13:16.025Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T19:13:16.025Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T19:13:19.735Z","screen":"/hazard","action":"wait","args":["3500"]}
+{"t":"2026-12-25T19:13:19.806Z","screen":"/hazard","action":"tap","args":["FACE IT ›"]}
+{"t":"2026-12-25T19:13:21.734Z","screen":"/hazard","action":"wait","args":["1200"]}
+{"t":"2026-12-25T19:13:22.117Z","screen":"/hazard","action":"drag","args":["320","770","195","570","200"]}
+{"t":"2026-12-25T19:13:23.038Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T19:13:23.521Z","screen":"/hazard","action":"drag","args":["243","770","195","570","200"]}
+{"t":"2026-12-25T19:13:24.444Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T19:13:24.922Z","screen":"/hazard","action":"drag","args":["90","780","195","570","200"]}
+{"t":"2026-12-25T19:13:25.848Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T19:13:26.338Z","screen":"/hazard","action":"drag","args":["195","770","195","570","200"]}
+{"t":"2026-12-25T19:13:27.260Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T19:13:27.754Z","screen":"/hazard","action":"drag","args":["270","780","195","570","200"]}
+{"t":"2026-12-25T19:13:28.683Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T19:13:28.789Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T19:13:32.917Z","screen":"/hazard","action":"drag","args":["195","720","195","570","200"]}
+{"t":"2026-12-25T19:13:33.840Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T19:13:34.319Z","screen":"/hazard","action":"drag","args":["260","434","156","570","200"]}
+{"t":"2026-12-25T19:13:35.249Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T19:13:35.290Z","screen":"/hazard","action":"tap","args":["156","682"]}
+{"t":"2026-12-25T19:13:36.211Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T19:13:36.700Z","screen":"/hazard","action":"drag","args":["192","434","306","570","200"]}
+{"t":"2026-12-25T19:13:37.621Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T19:13:37.657Z","screen":"/hazard","action":"tap","args":["306","682"]}
+{"t":"2026-12-25T19:13:38.684Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T19:13:38.789Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T19:13:41.668Z","screen":"/hazard","action":"tap","args":["195","784"]}
+{"t":"2026-12-25T19:13:42.795Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T19:13:42.901Z","screen":"/hazard","action":"tap","args":["234","682"]}
+{"t":"2026-12-25T19:13:44.021Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T19:13:46.401Z","screen":"/hazard","action":"tap","args":["80","682"]}
+{"t":"2026-12-25T19:13:47.529Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T19:13:47.662Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T19:13:51.381Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:13:54.600Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE ›"]}
+{"t":"2026-12-25T19:13:58.319Z","screen":"/exploration","action":"wait","args":["3000"]}
