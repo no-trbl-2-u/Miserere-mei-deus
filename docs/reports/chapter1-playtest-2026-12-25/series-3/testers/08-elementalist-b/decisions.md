@@ -6,3 +6,7 @@
 - LEECH via Siphon + free Draw the Fever won (foe killed by the drain). Would repeat.
 ## Reward 1
 - Options: Hastened Reckoning (burst MERCY), Mend the Shell, Forfeit Strike, nothing. Picked Forfeit Strike (only real damage). No Elementalist cards offered: need an Elementalist relic (elite drop) to open the lane.
+## Fight 2: Coralback (Field Road)
+- Turn 1 had 4 live dice: Word, Rose Wrap, Draw the Fever, Ward paid. Turn 3 had zero live dice: played every FREE line. Finished with THORNS + LEECH + MERCY burst. Would repeat.
+## Reward 2
+- Options: What Grace Owes, Turn the Blow (REFLECT 100%), Returned Twofold, nothing. Took nothing: deck stays 11 for later Elementalist cards. Would repeat unless the run turns defensive.
