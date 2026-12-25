@@ -15,3 +15,4 @@ Liked: miss die refused on a card; staged card swaps cleanly; "no die matches yo
 | 8 | fight | face shows both FREE and PAID | face prints only PAID; FREE value only in the popup; my free Blow did 1, face said 3 | 2 | 058 | show both lines |
 | 9 | fight | dragging a die that cannot fit says why | hand cards overlap; a drag near the edge grabs the neighbour card (played Fever FREE by mistake) | 3 | 064 | wider spacing, confirm FREE when a matching die is free |
 | 10 | prelude | WITHDRAW explained | returns to the previous node with no notice | 1 | 054 | one line |
+| 11 | fight | a die the card refuses does nothing | the button still reads APPLY FREE; pressing it (by habit) plays the card free | 3 | 064 | after a refused die, keep APPLY disabled or label the refusal |

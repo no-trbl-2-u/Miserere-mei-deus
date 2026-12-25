@@ -9,3 +9,9 @@
 
 ## D3 Reward (Salve / Barbed Wall / Grace Called Due)
 - Picked Barbed Wall: GUARD + THORNS for survival. Again: yes (GUESS).
+
+## D4 Momentum
+- Turn 5 vs Net-Mender: body die, then mind die after a heart last turn: SURGE, GHOST die. Worth planning; the wheel carries over turns, which the HOWTOPLAY does not say.
+
+## D5 Reward after Net-Mender
+- Salve / Polished Shell / Callus. Picked Polished Shell (guard + reflect).
