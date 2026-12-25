@@ -37,3 +37,4 @@
 - Level 6: Heart +1.
 - Cliff Road rest: upgraded Open Vein (LEECH 2->3).
 - Wrecker: no GUARD while Bait; Owed in Blood (3◆) before Double-Edged; took third Open Vein.
+- Siphoning Blade: left unworn (Opening Blade conviction powers Owed in Blood).

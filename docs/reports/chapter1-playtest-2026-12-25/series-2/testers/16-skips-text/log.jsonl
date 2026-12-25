@@ -3102,3 +3102,23 @@
 {"t":"2026-12-25T12:46:30.101Z","screen":"/character","action":"wait","args":["2000"]}
 {"t":"2026-12-25T12:46:30.191Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T12:46:32.438Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:46:35.796Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:46:37.436Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:46:37.587Z","screen":"/exploration","action":"shot","args":["map","at-lighthouse-path"],"file":"shots/052-map-at-lighthouse-path.webp"}
+{"t":"2026-12-25T12:46:41.292Z","screen":"/exploration","action":"tap","args":["110","362"]}
+{"t":"2026-12-25T12:46:42.940Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:46:43.141Z","screen":"/exploration","action":"note","text":"dark tower: quest 2"}
+{"t":"2026-12-25T12:46:43.289Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:46:47.009Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:46:49.378Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:46:53.095Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:46:53.170Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T12:46:55.819Z","screen":"/item-reward","action":"shot","args":["weapon","siphoning-blade"],"file":"shots/053-weapon-siphoning-blade.webp"}
+{"t":"2026-12-25T12:46:55.819Z","screen":"/item-reward","action":"note","text":"keep Opening Blade: conviction feeds Owed in Blood"}
+{"t":"2026-12-25T12:46:55.866Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T12:46:59.587Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:46:59.670Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T12:47:02.843Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T12:47:06.570Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:47:06.647Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T12:47:09.910Z","screen":"/exploration","action":"wait","args":["2500"]}
