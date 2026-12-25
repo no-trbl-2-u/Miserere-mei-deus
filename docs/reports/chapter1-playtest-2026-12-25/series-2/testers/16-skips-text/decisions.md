@@ -5,3 +5,8 @@
 - Rose Wrap (global, costs 3 VITAE per turn): held, never played. Low value vs one-strike foe.
 - Mercy check: Finish, not Spare (needed XP and a card).
 - Reward: Open Vein (LEECH 6) over Spread the Mantle / Sanctuary.
+
+## Fight 2, Coralback (L2, 69)
+- Word (VULN) then Blow then LEECH cards. Guard with Ward on attack turns. Would repeat.
+- Rose Wrap played by mis-drag (not a choice). THORNS 3 did little.
+- Reward: Draw the Fever over Steady Pulse (rare global) and Offer of Peace (heals foe).

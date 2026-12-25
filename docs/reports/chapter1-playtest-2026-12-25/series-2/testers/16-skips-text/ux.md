@@ -3,3 +3,4 @@
 1. (sev 2) Combat: card detail popup close X sits on top of END button (bottom right). A second tap on the same spot ends the turn. SEEN log 11:26:07-11:26:17. Fix: move X or block taps for a moment.
 2. (sev 2) Combat: overlapping hand cards: a drag picks up a neighbouring card (staged Draw the Fever / Barnacle instead of Siphon). SEEN shots none, log 11:26-11:30. Fix: wider hit separation or raise touched card.
 3. (sev 2) Combat: X-like circle on staged card does not unstage; dragging the card down does. SEEN log ~11:29. Fix: make it unstage.
+4. (sev 1) Reward screen: TAKE CARD / TAKE NOTHING below the fold (64px scroll) after a card is tapped. SEEN log 11:35:43. Fix: keep buttons pinned.
