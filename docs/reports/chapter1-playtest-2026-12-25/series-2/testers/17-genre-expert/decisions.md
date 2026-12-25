@@ -67,3 +67,6 @@
 - Anvil: Draw the Fever+ (5 sh), then HONE every die down to 1 miss (3 sh a face) and TEMPER 2 mana faces on heart/body/mind to BOON (boon fires the Opening Blade special, +2 Conviction, which feeds Owed in Blood). About 50 shillings; a huge consistency jump. Would repeat first chance in any run.
 - Correction: the first anvil visit was undone by 'LET THE COALS DIE' (my misread). Redone and confirmed with TAKE THEM AND GO: 9 hones, 3 tempers (2 per die was refused for some), Draw the Fever+; 47 shillings; purse 55.
 - Back Lanes hazard: 66%, +13 XP, Healing Potion, -4 VITAE. Card-dice colour matching in hazards is hard to read under 60s (APPLY looked pressed but did not lock).
+
+## F12 Coralback, Upper Town (SEEN upper-start)
+- Word (VULN) > Open Vein (TETHER) > Blood for Blood X12 in one turn: 63 damage. With honed dice this is repeatable. Skipped reward.
