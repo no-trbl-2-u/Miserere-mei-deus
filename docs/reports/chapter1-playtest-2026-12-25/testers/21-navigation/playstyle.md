@@ -25,3 +25,4 @@
 | 12 The Moored Ship | go to the keep (castle, gold node) | rest story: drowned rowed to sea door of the keep; not written in Errands |
 | 13 Long Pier | keep via windmill west; Sea Cave says PATH ONWARD (exit, not yet) | node preview labels |
 | 14 Pier End | go to keep via windmill west | gold icon = treasure here, not quest (icon colour ambiguous) |
+| 15 Windmill (walk back, 9 single taps) | keep west of the mill | rest story clue plus map art |

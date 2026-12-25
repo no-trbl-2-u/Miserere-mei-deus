@@ -13,3 +13,4 @@ stop,level,health,money,deck,relics_and_gear
 12 The Moored Ship (rest),3,174/182,70,"12: start 10 + Salve + Siphon+; Draw the Fever+","Opening Blade, Bracing Coat, Suppliant's Ring; 2 potions"
 13 Long Pier,4,194/194,82,"12: start 10 + Salve + Siphon+; Draw the Fever+","Opening Blade, Bracing Coat, Suppliant's Ring; 2 potions; BODY 3 level-ups"
 14 The Pier End (cache),4,194/194,90,"12: start 10 + Salve + Siphon+; Draw the Fever+","Opening Blade, Bracing Coat, Suppliant's Ring; potions"
+15 Walk back to the Windmill,4,194/194,90,"same as stop 14","same"
