@@ -4217,3 +4217,5 @@
 {"t":"2026-12-25T10:55:50.547Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:55:52.781Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T10:55:52.876Z","screen":"/exploration","action":"shot","args":["map","after-chapel"],"file":"shots/227-map-after-chapel.webp"}
+{"t":"2026-12-25T10:55:57.098Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:56:10.492Z","screen":"/exploration","action":"stop"}

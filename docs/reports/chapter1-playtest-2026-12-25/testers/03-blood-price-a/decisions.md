@@ -132,3 +132,14 @@
 ## 42. High Pass cache
 - Offered: take a card, or take the goods (neither shown before choosing).
 - Picked: card. Got Salve (blue heal/draw), one card, no choice, no decline. Off-family. Again: no, take goods.
+
+## 43. Route to the keep
+- Offered: River Bridge (Pease: not while he sits in that house, no accept), dark paths west to the keep and a cave (not tappable), Lighthouse (wants a Paid Key I never found), Clifftop Chapel.
+- Picked: tried bridge, lighthouse, chapel, west paths. Chapel: fell short (+15 XP, Greater Healing Potion, -12 VITAE, -5 max). Stopped as stuck.
+
+## How to play Chapter 1 my way
+1. Every fight: Rose Wrap early for THORNS, guard, let the foe kill itself. Then Blood for Blood with the stepper tapped to max (it starts at 1).
+2. Take red cards that cost or reward low VITAE; Cornered doubles under half.
+3. Remove Ward and Blow at shops; hone the BODY die at anvils; rest is cheap, buy it.
+4. Do not expect to pass hazards; take their rewards and the scar.
+5. Read every quest giver and remember what they ask: the Deeds screen will not.

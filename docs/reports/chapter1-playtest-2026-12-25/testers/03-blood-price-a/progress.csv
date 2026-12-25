@@ -23,3 +23,4 @@ stop,level,health,money,deck,relics_and_gear
 "Walled Manor (village)",6,183,93,"+Cornered+, -Ward, -Blow; BODY die honed+tempered","as above, +1 Minor Healing Potion (replayed hazard)"
 "Foothills (hazard)",6,181,?,"as above","+2 Minor Healing Potion"
 "Clifftop Chapel (hazard)",6,166,?,"as above","+1 Greater Healing Potion; scar -5 max"
+"Clifftop Chapel end of run",6,166,?,"about 24","Opening Blade, Bracing Coat, Suppliant's Ring"
