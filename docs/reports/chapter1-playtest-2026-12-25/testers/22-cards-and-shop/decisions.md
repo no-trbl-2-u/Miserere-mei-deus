@@ -65,3 +65,12 @@
 
 ## Fishermen's Camp (quest turn-in)
 - Turned in "The Boat on the Rocks". Ruby Signet (+5 Heart, signature Owed in Blood). Empty relic slot: wore it. Again: yes.
+
+## How to play Chapter 1 my way
+1. Read the die under each card face: it only takes that colour or gold.
+2. Turn 1: Rose Wrap on a Heart or gold die (stays all fight). Word on a die early.
+3. Build Guard (Draw In keeps it), then one Shield Bash with a die: biggest hit in the deck (up to about 50).
+4. Momentum: Heart, Body, Mind dice in order gives a free wild die.
+5. Take few cards; take nothing if it does not serve the plan.
+6. In town: buy the weapon, then equip it in the Satchel (not automatic). Hone dice. Skip the inn when nearly full.
+7. Remove-a-card removes on one tap: check the row before tapping.

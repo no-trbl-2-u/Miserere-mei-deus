@@ -61,7 +61,7 @@
 32. [sev 3] A bought weapon is not equipped and nothing says so; the shop toast only says "Bought". I would have fought without it. SEEN Satchel after shop (shots/equip-mace). Fix: offer equip on buy.
 
 ## Hazard (The Wreck)
-33. [sev 4] 60 s timer on a screen never seen before: new cards, new numbers (FORCE/ESCAPE), no card names readable in the fan, no tutorial. Very likely fail on first try. SEEN shots/150-152. Fix: untimed first hazard, or timer starts after first play.
+33. [sev 4] 60 s timer on a screen never seen before: new cards, new numbers (FORCE/ESCAPE), no card names readable in the fan, no tutorial. I cleared it with about 2 s left; GUESS that many fail on the first try. SEEN shots/150-152. Fix: untimed first hazard, or timer starts after first play.
 34. [sev 3] Card names truncated and overlapping in the fan ("HEADLONG ONG", "UNBR KEN"). SEEN shots/152.
 35. [sev 3] No obvious way to unstage a card: tap does nothing; only a slow drag to the hand worked. SEEN log.
 36. [sev 2] The number pairs on cards have no labels (which is FORCE, which ESCAPE). SEEN shots/152.
@@ -71,3 +71,8 @@
 ## Delighted
 - Loot screen says what wearing replaces and where the old item goes, with two clear buttons (shots/161). This is the clearest item screen; the shop should use it (see 32).
 37. [sev 2] Ruby Signet: "Lane: Blood Price while worn" is unexplained jargon. SEEN shots/167.
+
+## Map and quests
+38. [sev 3] "The Light He Saw" says "climb to the dark tower" but the map has no marker, label or route for it. Tapping the quest banner opens the journal, not the map. SEEN shots/169, 170. Fix: mark the target node.
+39. [sev 2] Tapping a far node does nothing and says nothing; only adjacent nodes preview. SEEN log, end of run.
+40. [sev 2] Map zoomed out is mostly fog and node icons are unreadable. SEEN shots/170, 171.

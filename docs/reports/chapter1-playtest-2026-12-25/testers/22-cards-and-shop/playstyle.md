@@ -5,3 +5,8 @@
 - Start: 2026-12-25T08:49Z
 - Plan: play Chapter 1 by hand; at every stop judge cards, deck, satchel, rewards, shop for clarity. Read every detail popup before choosing.
 - Defaults taken: save slot I; cutscene pages partly skimmed (driver prints only the last `see` in a chain, so pages 3-8 were advanced unread).
+- End: 2026-12-25T10:14Z
+- How it ended: partial. Stopped by choice before the chapter boss; 0 defeats; 10 card fights won, 1 hazard cleared, level 4.
+- Plan changes: after reward 2 built around Guard plus Shield Bash, later Bulwark Mace.
+- All cards, dice, targets, rewards and roads were chosen by hand. Several drags staged the wrong card and were corrected.
+- Screenshots: more than the 60 to 120 asked.

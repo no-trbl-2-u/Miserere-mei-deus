@@ -9,8 +9,8 @@ Steps: win fight 1, open any reward card detail. Actual: "Merciful trial card, M
 ## B3 (sev 3) Reward header does not match the offers
 "Merciful set, 1 of 5: one card from Merciful" but offers include Defender and Blood Price cards. Expected: header explains why 3 families. shots/040. GUESS that only one slot is Merciful.
 
-## B4 (sev 3) Die colour on card face does not match the die required
-Siphon face shows a purple cube, detail says Heart/Wild; Draw the Fever face shows a red cube, detail says Body/Wild; Rose Wrap purple cube vs Heart/Wild. shots/026, 031, 032, 033. Needed die: red = BODY, blue = MIND, purple = HEART (from "APPLY · x" button).
+## B4 (withdrawn)
+First read as a mismatch; on review the cube colours are consistent (red = Body, blue = Mind, purple = Heart). The remaining problem is that the colours are not labelled (see ux.md 9).
 
 ## B5 (sev 2) Deck list numbers differ from combat numbers
 Deck: Word +25%, Blow "Deal 5 VITAE", Draw the Fever DEAL 4. Combat card: Word 35%, Blow DEAL 3, Fever DEAL 2. shots/013 vs 024/025/028.
@@ -19,7 +19,7 @@ Deck: Word +25%, Blow "Deal 5 VITAE", Draw the Fever DEAL 4. Combat card: Word 3
 Steps: after fight 1 tap an adjacent already-visited node. Expected: preview with "Travel here" like unvisited nodes. Actual: hero moves immediately. 1/1 (again on return). shots/046.
 
 ## B7 (sev 3) After "Momentum Surge" hand cards would not drag up
-Steps: fight 4 round ~8; a Momentum Surge fired after playing Hedge Strike; then drag any card (Draw the Fever, Ward) up to the stage. Expected: card stages, ghost die can be dropped. Actual: nothing moved (8 tries, various start points); tapping a card still opened its detail; END still worked. How often: 1/1 (the only surge seen). shots/077, 078. No page error seen. Possibly a driver drag-timing artefact: GUESS.
+Steps: fight 4 round ~8; a Momentum Surge fired after playing Hedge Strike; then drag any card (Draw the Fever, Ward) up to the stage. Expected: card stages, ghost die can be dropped. Actual: nothing moved (about 8 tries, various start points); tapping a card still opened its detail; END still worked. How often: 1/1 (the only surge seen). shots/077, 078. No page error seen. Possibly a driver drag-timing artefact: GUESS.
 
 ## B8 (sev 2) Junk Barnacle cards pile up in hand
 Coralback/Quay clauses add Barnacle (placeholder text, see B1); 2 in one hand in fight 4. shots/barnacles-piling.
@@ -32,3 +32,5 @@ Steps: shop, REMOVE A CARD, scroll, tap a row. Expected: confirm step with card 
 
 ## B11 (sev 3) River Bridge quest "The Saint Beneath" not in Errands
 Steps: talk to Tolliver Pease; the quest card shows "The Saint Beneath ... +20 XP, Scavenger's Coat"; only button LEAVE; open Journal > Errands. Expected: quest listed. Actual: only "The Boat on the Rocks". 1/1. SEEN shots/135, journal. GUESS: it may be an offer with no accept button, or listed later.
+
+Note on B7: two later surges (fights 5 and 7) dragged normally, so it happened 1 of 3 times. Cause unknown.
