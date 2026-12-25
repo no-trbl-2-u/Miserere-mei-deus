@@ -1446,3 +1446,6 @@
 {"t":"2026-12-25T09:30:09.908Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T09:30:12.304Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T09:30:12.605Z","screen":"/exploration","action":"shot","args":["map","after-fight6"],"file":"shots/133-map-after-fight6.webp"}
+{"t":"2026-12-25T09:30:20.092Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:30:22.197Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:30:22.471Z","screen":"/exploration","action":"look","args":[]}
