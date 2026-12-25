@@ -48,3 +48,7 @@ Steps: play Chapter 1; fail The Wreck hazard (51%); stand on The Wreck; tap the 
 Expected (corrected HOWTOPLAY): the road past the Wreck leads to the cave mouth and camp. Actual: "This path is sealed. I will not say for how long." The windmill's west road answers the same. Quest step 1 cannot be finished.
 How often: every try in one run. Shots: 137, 138. Page error: none seen.
 Cause: GUESS (confidence 30/100) that the failed hazard keeps the onward road shut. Not proven: the tapped marker may not be the Wreck's direct neighbour (no road line is drawn to it; no other marker near the Wreck opened a panel).
+
+## B12. Lighthouse Path offers a new elite after its elite was beaten (SEEN)
+Steps: beat The Wrecker on Lighthouse Path, reach the lighthouse, leave, return later via the Cliff Road.
+Expected: cleared node. Actual: node shows ELITE BATTLE again and stages The Glass-Boy (level 7). How often: 1/1. Shot: 148.
