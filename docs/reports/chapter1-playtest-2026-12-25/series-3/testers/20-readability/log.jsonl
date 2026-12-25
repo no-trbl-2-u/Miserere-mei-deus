@@ -4332,3 +4332,13 @@
 {"t":"2026-12-25T18:57:36.033Z","screen":"/cache","action":"wait","args":["3000"]}
 {"t":"2026-12-25T18:57:39.030Z","screen":"/cache","action":"tap","args":["195","798"]}
 {"t":"2026-12-25T18:57:44.764Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:57:50.304Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T18:57:55.331Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:57:55.495Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:57:59.513Z","screen":"/memoir","action":"tap","args":["195","707"]}
+{"t":"2026-12-25T18:58:03.276Z","screen":"/memoir","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:58:04.364Z","screen":"/memoir","action":"drag","args":["195","700","195","150"]}
+{"t":"2026-12-25T18:58:06.149Z","screen":"/memoir","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:58:07.115Z","screen":"/memoir","action":"drag","args":["195","700","195","150"]}
+{"t":"2026-12-25T18:58:08.887Z","screen":"/memoir","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:58:09.070Z","screen":"/memoir","action":"look","args":[]}
