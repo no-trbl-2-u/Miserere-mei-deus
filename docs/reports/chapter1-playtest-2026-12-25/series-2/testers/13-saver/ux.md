@@ -10,3 +10,5 @@
 - Delight: falling short cost nothing and still paid XP and a potion.
 - [2] Level up (character screen): COMMIT sits below the fold with no scroll cue; the screen looks finished with 0/1 points and the change is lost if left (SEEN). Fix: pin COMMIT.
 - [3] Hazard puzzle: with 60 s I could not work out what APPLY does (no-die apply did nothing visible), how convert/draw resolve, or why the die on Read the Wind did not turn the blank die (SEEN shots, log). 66%. Fix: pause the clock on first visit; a one-line tutorial.
+- [3] Map: the quest names no place or direction (find the men of the boat); with ~40 nodes I wander (SEEN, 13 fights in). Fix: mark the quest node or region.
+- Fight UI: after the reserve die appears, staging allows two cards at once and the dice row moves (y 400 vs 499); drags that worked before do nothing (SEEN, fight at south fork).
