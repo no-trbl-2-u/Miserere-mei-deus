@@ -1583,3 +1583,26 @@
 {"t":"2026-12-25T12:10:36.813Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:10:36.814Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:10:40.183Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:10:46.451Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T12:10:48.927Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:10:49.185Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T12:10:51.690Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:10:51.956Z","screen":"/character","action":"tap","args":["354","247"]}
+{"t":"2026-12-25T12:10:53.555Z","screen":"/character","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:10:53.832Z","screen":"/character","action":"tap","args":["119","537"]}
+{"t":"2026-12-25T12:10:56.698Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:10:59.528Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T12:11:01.880Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:11:02.359Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:11:04.257Z","screen":"/exploration","action":"tap","args":["148","456"]}
+{"t":"2026-12-25T12:11:06.042Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:11:08.138Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:11:12.373Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:11:14.004Z","screen":"/quest","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T12:11:18.729Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:11:18.787Z","screen":"/quest","action":"shot","args":["quest","camp"],"file":"shots/135-quest-camp.webp"}
+{"t":"2026-12-25T12:11:20.437Z","screen":"/item-reward","action":"tap","args":["288","633"]}
+{"t":"2026-12-25T12:11:25.164Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:11:27.829Z","screen":"/item-reward","action":"note","text":"Ruby Signet: +5 Heart, scales LEECH"}
+{"t":"2026-12-25T12:11:27.869Z","screen":"/item-reward","action":"tap","args":["195","647"]}
+{"t":"2026-12-25T12:11:32.594Z","screen":"/quest","action":"wait","args":["4000"]}
