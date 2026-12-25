@@ -34,3 +34,6 @@
 32. Village: bought Transfusion (6); removed Blow x3 and a Ward (5/10/15/20); smith: Open Vein+ (5), HONE heart die x2 (6). No Blood Price gear on sale (Stormcaller, Vestments, Harness). Would repeat.
 33. Back Lanes hazard: Wind free (blank die to wild), Grip powered, Scramble powered, Footing, Haul free: 16/18 force. Fail cost 1 VITAE.
 34. Upper Town (Coralback): all four dice turn 1; LEECH 24 by turn 2, won in 6. Trimmed deck (14) made the draws good. Took a second Siphon.
+
+35. Level 6 point: Heart / Body / Mind -> Heart. LEECH scales with it. Result: max VITAE 182>188. Would repeat: yes.
+36. Cliff Road rest: sleep / upgrade -> upgrade (VITAE full). Upgraded Draw the Fever (DEAL 4>6, LEECH 2>3). Would repeat: yes.

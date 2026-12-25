@@ -17,3 +17,4 @@ stop,level,health,money,deck,relics_and_gear
 "Back Lanes (hazard)",5,181,44,14,"16/18 fell short: +13 XP, minor potion, -1 VITAE"
 "Upper Town (fight)",5,173,56,15,"Suppliant Ring, Ruby Signet; heart 16; +Siphon"
 "Cliff Crossroads (fight)",6,182,74,16,"Suppliant Ring, Ruby Signet; heart 16; +Not Yet; level up pending"
+"Cliff Road (rest)",6,188,74,16,"heart 12+5; upgraded Draw the Fever; level point into Heart"
