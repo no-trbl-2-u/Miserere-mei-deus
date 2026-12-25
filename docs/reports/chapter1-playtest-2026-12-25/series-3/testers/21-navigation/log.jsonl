@@ -3134,3 +3134,128 @@
 {"t":"2026-12-25T18:13:07.246Z","screen":"/character","action":"driver-error","error":"no visible text \"◎\"","line":"tap \"TAKE NOTHING\"; wait 3500; tap 134 811; wait 2000; tap 195 387; wait 2000; tap 354 346; wait 800; tap \"COMMIT\"; wait 2000; tap \"◎\"; wait 500; see"}
 {"t":"2026-12-25T18:13:08.101Z","screen":"/exploration","action":"back","args":[]}
 {"t":"2026-12-25T18:13:10.144Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:13:16.198Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T18:13:18.454Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:13:18.684Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:13:21.542Z","screen":"/exploration","action":"tap","args":["114","493"]}
+{"t":"2026-12-25T18:13:23.784Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:13:27.859Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T18:13:29.407Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:13:30.448Z","screen":"/exploration","action":"pinch","args":["195","400","0.5"]}
+{"t":"2026-12-25T18:13:32.411Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:13:33.881Z","screen":"/exploration","action":"drag","args":["100","300","300","300","500"]}
+{"t":"2026-12-25T18:13:36.147Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:13:36.384Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:13:46.044Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T18:13:48.000Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:13:48.042Z","screen":"/exploration","action":"note","text":"back to Gallows"}
+{"t":"2026-12-25T18:13:48.104Z","screen":"/exploration","action":"tap","args":["137","295"]}
+{"t":"2026-12-25T18:13:51.363Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:13:51.688Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T18:13:53.646Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:13:53.693Z","screen":"/exploration","action":"note","text":"to windmill"}
+{"t":"2026-12-25T18:13:53.768Z","screen":"/exploration","action":"tap","args":["113","376"]}
+{"t":"2026-12-25T18:13:57.027Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:13:57.153Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T18:13:59.391Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:13:59.651Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:14:05.347Z","screen":"/exploration","action":"drag","args":["100","560","300","560","700"]}
+{"t":"2026-12-25T18:14:07.601Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:14:07.833Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:14:12.122Z","screen":"/exploration","action":"note","text":"node directly west on the drawn road"}
+{"t":"2026-12-25T18:14:12.158Z","screen":"/exploration","action":"tap","args":["191","404"]}
+{"t":"2026-12-25T18:14:13.894Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:14:21.474Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T18:14:23.415Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:14:24.219Z","screen":"/exploration","action":"pinch","args":["195","400","0.5"]}
+{"t":"2026-12-25T18:14:26.472Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:14:26.685Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:14:30.369Z","screen":"/exploration","action":"note","text":"zoom 0.5: node west of windmill at (83,403)"}
+{"t":"2026-12-25T18:14:30.411Z","screen":"/exploration","action":"tap","args":["83","403"]}
+{"t":"2026-12-25T18:14:32.656Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:14:32.917Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:14:35.609Z","screen":"/exploration","action":"tap","args":["102","369"]}
+{"t":"2026-12-25T18:14:37.851Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:14:45.212Z","screen":"/exploration","action":"drag","args":["80","350","300","350","600"]}
+{"t":"2026-12-25T18:14:47.473Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:14:47.667Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:14:51.706Z","screen":"/exploration","action":"tap","args":["293","369"]}
+{"t":"2026-12-25T18:14:53.943Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:14:56.509Z","screen":"/exploration","action":"tap","args":["273","403"]}
+{"t":"2026-12-25T18:14:58.759Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:15:02.674Z","screen":"/exploration","action":"note","text":"tap the gold quest node at the castle"}
+{"t":"2026-12-25T18:15:02.724Z","screen":"/exploration","action":"tap","args":["214","340"]}
+{"t":"2026-12-25T18:15:04.472Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:15:04.729Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:15:09.897Z","screen":"/exploration","action":"tap","args":["273","403"]}
+{"t":"2026-12-25T18:15:14.635Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:15:14.813Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T18:15:17.569Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:15:17.827Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:15:29.681Z","screen":"/exploration","action":"note","text":"west road refuses; explore south: Gallows"}
+{"t":"2026-12-25T18:15:29.739Z","screen":"/exploration","action":"tap","args":["277","418"]}
+{"t":"2026-12-25T18:15:33.000Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:15:33.345Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T18:15:35.295Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:15:35.345Z","screen":"/exploration","action":"note","text":"South Fork"}
+{"t":"2026-12-25T18:15:35.416Z","screen":"/exploration","action":"tap","args":["253","499"]}
+{"t":"2026-12-25T18:15:38.665Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:15:38.796Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T18:15:41.048Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:15:43.168Z","screen":"/exploration","action":"note","text":"Foothills hazard: unexplored branch"}
+{"t":"2026-12-25T18:15:43.229Z","screen":"/exploration","action":"tap","args":["114","493"]}
+{"t":"2026-12-25T18:15:45.169Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:15:47.147Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:15:47.647Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T18:15:47.648Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T18:15:51.361Z","screen":"/hazard","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:15:53.302Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T18:15:54.835Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:15:54.969Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:16:30.050Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:16:35.185Z","screen":"/hazard","action":"note","text":"hazard Foothills: Sure Footing paid first for DRAW 2"}
+{"t":"2026-12-25T18:16:35.774Z","screen":"/hazard","action":"drag","args":["300","775","195","570","300"]}
+{"t":"2026-12-25T18:16:36.905Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T18:16:37.049Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:16:40.275Z","screen":"/hazard","action":"drag","args":["340","750","195","540","500"]}
+{"t":"2026-12-25T18:16:41.313Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:16:41.432Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:16:44.724Z","screen":"/hazard","action":"drag","args":["236","436","222","540","350"]}
+{"t":"2026-12-25T18:16:45.666Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T18:16:45.733Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:16:46.661Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T18:16:47.307Z","screen":"/hazard","action":"drag","args":["210","750","195","540","400"]}
+{"t":"2026-12-25T18:16:48.239Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T18:16:48.366Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:16:51.391Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:16:52.147Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T18:16:55.384Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:16:55.499Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:16:58.594Z","screen":"/hazard","action":"note","text":"Foothills hazard failed: slow input, 6 of 19"}
+{"t":"2026-12-25T18:16:58.650Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T18:17:00.883Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:17:01.003Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T18:17:02.581Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:17:02.829Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:17:06.609Z","screen":"/exploration","action":"note","text":"probe west neighbour of Foothills"}
+{"t":"2026-12-25T18:17:06.678Z","screen":"/exploration","action":"tap","args":["90","424"]}
+{"t":"2026-12-25T18:17:08.214Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:17:08.464Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:17:10.547Z","screen":"/exploration","action":"note","text":"travel to High Pass treasure, westward toward keep"}
+{"t":"2026-12-25T18:17:10.656Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:17:13.370Z","screen":"/cutscene","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:17:13.461Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:17:17.160Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:17:18.575Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:17:18.642Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:17:20.254Z","screen":"/cache","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:17:20.347Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T18:17:22.843Z","screen":"/cache","action":"note","text":"take goods: deck already 16"}
+{"t":"2026-12-25T18:17:22.866Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T18:17:25.079Z","screen":"/cache","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:17:25.164Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T18:17:29.481Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T18:17:31.717Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:17:31.815Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T18:17:33.348Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:17:33.564Z","screen":"/exploration","action":"look","args":[]}
