@@ -2655,3 +2655,21 @@
 {"t":"2026-12-25T12:44:44.940Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:44:44.941Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:44:48.303Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:44:52.005Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:44:54.058Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:44:54.317Z","screen":"/exploration","action":"shot","args":["map","foothills"],"file":"shots/088-map-foothills.webp"}
+{"t":"2026-12-25T12:44:54.635Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:44:56.747Z","screen":"/exploration","action":"tap","args":["92","425"]}
+{"t":"2026-12-25T12:44:59.101Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:45:01.120Z","screen":"/exploration","action":"note","text":"High Pass treasure"}
+{"t":"2026-12-25T12:45:01.205Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:45:05.934Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:45:06.026Z","screen":"/cutscene","action":"shot","args":["treasure","highpass"],"file":"shots/089-treasure-highpass.webp"}
+{"t":"2026-12-25T12:45:07.643Z","screen":"/cache","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:45:11.870Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:45:14.368Z","screen":"/cache","action":"note","text":"cache: take the goods"}
+{"t":"2026-12-25T12:45:14.394Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T12:45:18.119Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:45:18.207Z","screen":"/cache","action":"shot","args":["treasure","goods"],"file":"shots/090-treasure-goods.webp"}
+{"t":"2026-12-25T12:45:21.826Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:45:25.654Z","screen":"/exploration","action":"wait","args":["3000"]}

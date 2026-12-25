@@ -20,3 +20,4 @@
 - Potions: drank Greater Healing (61->136) before South Fork.
 - River meadow hazard: fell short at 55% (red die could not attach to wild Unbroken Oath; no message). +15 XP, 2 potions, -5 VITAE.
 - Foothills hazard: fell short 68% (unstaging cost-cards under a 60 s clock is slow and unclear). -2 VITAE.
+- High Pass cache: goods (2 potions + 6 shillings) over a card.
