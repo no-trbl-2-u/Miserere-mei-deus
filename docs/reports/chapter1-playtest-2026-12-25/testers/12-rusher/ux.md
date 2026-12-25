@@ -1,0 +1,12 @@
+# UX
+
+## Delight
+- Engraved art, the intro and victory text, and card art are strong. SEEN shots/001, 003, 018.
+- Map zoom-out shows the whole road network. SEEN shots/008.
+
+## Problems
+1. Signature button (dove) fires on one tap, no confirm, no description first. Expected a description or confirm. It spent 4 conviction. Severity 3. Screen: combat. SEEN log 08:5x, shots/014. Fix: tap shows the card, second tap or drag spends.
+2. Enemy intent is one small icon; no number for the coming hit. Severity 2. SEEN shots/010, 012 (tap on icon showed nothing). Fix: print the damage and allow tap for text.
+3. "BARNACLE 1 if WARD holds" does not say what Ward is or who gets the Barnacle. Severity 2. SEEN shots/015.
+4. Hand cards overlap heavily at 390 wide; a drag picked Rose Wrap instead of Siphon, and Barnacle instead of Siphon. No obvious way to unstage a card (tapping the small circle on it did nothing). Severity 3. SEEN shots/011, log. Fix: a clear Cancel button on the staged card.
+5. When no die matches, a free play commits without APPLY, unlike other plays. Severity 1. SEEN log.
