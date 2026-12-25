@@ -6601,3 +6601,59 @@
 {"t":"2026-12-25T14:21:49.447Z","screen":"/combat-encounter","action":"note","text":"Boss T12 end"}
 {"t":"2026-12-25T14:21:49.510Z","screen":"/combat-encounter","action":"shot","args":["fight","boss-t13"],"file":"shots/587-fight-boss-t13.webp"}
 {"t":"2026-12-25T14:21:49.682Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:21:57.187Z","screen":"/combat-encounter","action":"drag","args":["205","690","195","140","700"]}
+{"t":"2026-12-25T14:21:59.171Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T14:22:00.620Z","screen":"/combat-encounter","action":"drag","args":["266","499","195","170","800"]}
+{"t":"2026-12-25T14:22:02.595Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T14:22:02.708Z","screen":"/combat-encounter","action":"shot","args":["fight","boss-t13a"],"file":"shots/588-fight-boss-t13a.webp"}
+{"t":"2026-12-25T14:22:02.886Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:22:05.320Z","screen":"/combat-encounter","action":"tap","args":["195","260"]}
+{"t":"2026-12-25T14:22:07.572Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:22:08.753Z","screen":"/combat-encounter","action":"drag","args":["175","690","195","140","700"]}
+{"t":"2026-12-25T14:22:10.704Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T14:22:10.821Z","screen":"/combat-encounter","action":"shot","args":["fight","boss-t13b"],"file":"shots/589-fight-boss-t13b.webp"}
+{"t":"2026-12-25T14:22:10.962Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:22:14.111Z","screen":"/combat-encounter","action":"drag","args":["266","499","195","160","800"]}
+{"t":"2026-12-25T14:22:16.066Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T14:22:16.164Z","screen":"/combat-encounter","action":"shot","args":["fight","boss-t13c"],"file":"shots/590-fight-boss-t13c.webp"}
+{"t":"2026-12-25T14:22:16.389Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T14:22:20.652Z","screen":"/combat-encounter","action":"wait","args":["3500"]}
+{"t":"2026-12-25T14:22:20.753Z","screen":"/combat-encounter","action":"shot","args":["fight","boss-t13d"],"file":"shots/591-fight-boss-t13d.webp"}
+{"t":"2026-12-25T14:22:20.900Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:22:23.912Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T14:22:31.690Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
+{"t":"2026-12-25T14:22:31.770Z","screen":"/combat-encounter","action":"note","text":"Boss T13 powered Cracking Swing"}
+{"t":"2026-12-25T14:22:31.833Z","screen":"/combat-encounter","action":"shot","args":["fight","boss-t14"],"file":"shots/592-fight-boss-t14.webp"}
+{"t":"2026-12-25T14:22:32.004Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:22:35.699Z","screen":"/combat-encounter","action":"drag","args":["345","690","195","140","700"]}
+{"t":"2026-12-25T14:22:37.653Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T14:22:39.402Z","screen":"/combat-encounter","action":"drag","args":["38","400","195","170","800"]}
+{"t":"2026-12-25T14:22:41.354Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T14:22:41.514Z","screen":"/combat-encounter","action":"shot","args":["fight","boss-t14a"],"file":"shots/593-fight-boss-t14a.webp"}
+{"t":"2026-12-25T14:22:41.645Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:22:43.933Z","screen":"/combat-encounter","action":"tap","args":["195","277"]}
+{"t":"2026-12-25T14:22:48.201Z","screen":"/combat-encounter","action":"wait","args":["3500"]}
+{"t":"2026-12-25T14:22:49.419Z","screen":"/combat-encounter","action":"drag","args":["340","690","195","140","700"]}
+{"t":"2026-12-25T14:22:51.392Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T14:22:52.852Z","screen":"/combat-encounter","action":"drag","args":["266","400","195","170","800"]}
+{"t":"2026-12-25T14:22:54.798Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T14:22:54.937Z","screen":"/combat-encounter","action":"shot","args":["fight","boss-t14b"],"file":"shots/594-fight-boss-t14b.webp"}
+{"t":"2026-12-25T14:22:55.111Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:22:57.188Z","screen":"/combat-encounter","action":"tap","args":["195","281"]}
+{"t":"2026-12-25T14:23:01.459Z","screen":"/combat-encounter","action":"wait","args":["3500"]}
+{"t":"2026-12-25T14:23:01.575Z","screen":"/combat-encounter","action":"shot","args":["fight","boss-t14c"],"file":"shots/595-fight-boss-t14c.webp"}
+{"t":"2026-12-25T14:23:01.749Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:23:04.374Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T14:23:12.139Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
+{"t":"2026-12-25T14:23:12.198Z","screen":"/combat-encounter","action":"note","text":"Boss T14: Double-Edged + Thorn Lash powered, -190"}
+{"t":"2026-12-25T14:23:12.270Z","screen":"/combat-encounter","action":"shot","args":["fight","boss-t15"],"file":"shots/596-fight-boss-t15.webp"}
+{"t":"2026-12-25T14:23:12.461Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T14:23:18.789Z","screen":"/combat-encounter","action":"drag","args":["195","700","195","300","400"]}
+{"t":"2026-12-25T14:23:20.384Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T14:23:20.676Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
+{"t":"2026-12-25T14:23:21.155Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T14:23:21.155Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T14:23:25.581Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T14:23:25.747Z","screen":"/exploration","action":"note","text":"Boss dead. Took nothing."}
+{"t":"2026-12-25T14:23:25.830Z","screen":"/exploration","action":"shot","args":["map","after-boss"],"file":"shots/597-map-after-boss.webp"}
+{"t":"2026-12-25T14:23:26.236Z","screen":"/exploration","action":"look","args":[]}
