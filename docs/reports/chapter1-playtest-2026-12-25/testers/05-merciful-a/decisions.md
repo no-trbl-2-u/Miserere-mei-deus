@@ -33,3 +33,9 @@ Grace with MERCY 7 already on foe: burst 32, 69 to 44, and lit the momentum surg
 
 ## D11 Reward 4: Shared Mending / Gentle Debt / Mend the Shell
 Picked: Gentle Debt (MERCY 4, draw). Why: Merciful.
+
+## D12 Fight 5 (Coralback 93)
+Grace for 18 early, Open Hand twice more; one big burst took 62 to 19. Junk Barnacle cards slowed the end. Again: yes.
+
+## D13 Reward 5: Call Back a Kindness / Hastened Reckoning / Collect the Debt
+Picked: Hastened Reckoning (burst now, EXILE). Why: Merciful payoff. Level 2 reached.
