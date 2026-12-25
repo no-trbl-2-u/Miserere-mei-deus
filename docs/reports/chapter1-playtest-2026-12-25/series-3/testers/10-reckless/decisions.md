@@ -14,3 +14,7 @@
 ## Fight 3 Net-Mender (The Quay End)
 - Blood for Blood: a +/- selector sets X (default 1). Set 12: paid 12 VITAE, dealt 39. Would repeat.
 - Reward: Slow Drip over Steady Pulse, Lacquer the Plate.
+
+## Level 2
+- BODY +1 (7/4/5): damage and max VITAE 158 to 170. Would repeat.
+- Fight 4 reward: Forfeit Strike over Dawn Bulwark, Grim Resolve.
