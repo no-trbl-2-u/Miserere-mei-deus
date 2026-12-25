@@ -5302,3 +5302,51 @@
 {"t":"2026-12-25T11:28:39.013Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
 {"t":"2026-12-25T11:28:46.818Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
 {"t":"2026-12-25T11:28:47.065Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:28:52.612Z","screen":"/combat-encounter","action":"shot","args":["fight17","guard34-bash-ready"],"file":"shots/261-fight17-guard34-bash-ready.webp"}
+{"t":"2026-12-25T11:28:52.612Z","screen":"/combat-encounter","action":"note","text":"Guard 34. Shield Bash+ with the only gold die; Dawn needs Mind and there is none"}
+{"t":"2026-12-25T11:28:53.761Z","screen":"/combat-encounter","action":"drag","args":["250","656","195","250","600"]}
+{"t":"2026-12-25T11:28:55.429Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:28:55.656Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:28:59.412Z","screen":"/combat-encounter","action":"drag","args":["267","397","195","250","600"]}
+{"t":"2026-12-25T11:29:01.076Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:29:01.193Z","screen":"/combat-encounter","action":"tap","args":["195","250"]}
+{"t":"2026-12-25T11:29:04.443Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:29:04.612Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:29:07.825Z","screen":"/combat-encounter","action":"note","text":"Try: drag junk Barnacle onto Conviction/SCRAP"}
+{"t":"2026-12-25T11:29:09.195Z","screen":"/combat-encounter","action":"drag","args":["60","656","44","157","800"]}
+{"t":"2026-12-25T11:29:11.483Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:29:11.693Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:29:15.277Z","screen":"/combat-encounter","action":"drag","args":["195","200","195","640","1000"]}
+{"t":"2026-12-25T11:29:16.824Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:29:16.874Z","screen":"/combat-encounter","action":"note","text":"Scrap drop zone not found by dragging to Conviction chip. End turn"}
+{"t":"2026-12-25T11:29:16.925Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
+{"t":"2026-12-25T11:29:24.680Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
+{"t":"2026-12-25T11:29:24.946Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:29:27.777Z","screen":"/combat-encounter","action":"note","text":"Turn 8: Hedge Strike+ (red), Dawn Bulwark+ (gold)"}
+{"t":"2026-12-25T11:29:29.194Z","screen":"/combat-encounter","action":"drag","args":["340","656","195","250","600"]}
+{"t":"2026-12-25T11:29:30.851Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:29:31.068Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:29:33.782Z","screen":"/combat-encounter","action":"drag","args":["71","397","195","250","600"]}
+{"t":"2026-12-25T11:29:35.456Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:29:35.649Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:29:39.200Z","screen":"/combat-encounter","action":"drag","args":["71","493","195","250","600"]}
+{"t":"2026-12-25T11:29:40.854Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:29:40.949Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:29:44.196Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:29:45.376Z","screen":"/combat-encounter","action":"drag","args":["250","656","195","250","600"]}
+{"t":"2026-12-25T11:29:47.034Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:29:48.526Z","screen":"/combat-encounter","action":"drag","args":["147","493","195","250","600"]}
+{"t":"2026-12-25T11:29:50.181Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:29:50.270Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:29:53.534Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:29:53.725Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:29:56.606Z","screen":"/combat-encounter","action":"note","text":"440, guard 28. Word with a red die, end turn"}
+{"t":"2026-12-25T11:29:57.742Z","screen":"/combat-encounter","action":"drag","args":["255","656","195","250","600"]}
+{"t":"2026-12-25T11:29:59.392Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:30:00.575Z","screen":"/combat-encounter","action":"drag","args":["223","493","195","250","600"]}
+{"t":"2026-12-25T11:30:02.254Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:30:02.387Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:30:05.648Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:30:05.756Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
+{"t":"2026-12-25T11:30:13.511Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
+{"t":"2026-12-25T11:30:13.741Z","screen":"/combat-encounter","action":"look","args":[]}
