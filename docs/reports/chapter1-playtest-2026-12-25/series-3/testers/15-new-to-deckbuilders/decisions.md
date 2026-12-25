@@ -70,3 +70,13 @@
 - Keep Causeway elite (The Half-Taken, 264): Rose Wrap+ (thorns 8) and two Steady Pulses up, Word before the big hit, Searing Mend once something is missing. 7 rounds, ended full.
 - Wore Mirror Brooch (+5 MIND, REFLECT signature): slot was empty.
 - Boss (The Saint Beneath, 640): opening turn = Rose Wrap+, both Steady Pulses, Ward. After that the engine did the work: thorns 90+ per boss hit, VULNERABLE Word on top, heals kept me above 160/206. Barnacles clog the hand and I found no way to remove them. About 14 rounds, first attempt.
+
+## How to play Chapter 1 my way
+1. Take few cards. "Take nothing" is fine.
+2. Put stat points into HEART: more VITAE, bigger heals.
+3. In long fights play the Globals first (Rose Wrap, Steady Pulse), then Word, then damage.
+4. Match the die to the card. If the button says APPLY · FREE and you have a die for it, the die did not land.
+5. Keep VITAE above half for Humbling Rod's +2.
+6. Follow the quest text; the lighthouse is north, along the cliff; the keep is west.
+7. Upgrade at rests when nearly full.
+8. Against the Saint Beneath: engine first, then survive. Thorns do the killing.
