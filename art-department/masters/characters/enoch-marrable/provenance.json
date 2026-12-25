@@ -184,5 +184,147 @@
     "used_by": [
       "Art review only. No in-game variant selected."
     ]
+  },
+  {
+    "generated_by": "AI (ChatGPT built-in image generator) and compositing",
+    "date": "2026-12-24",
+    "tool": "ChatGPT image generation and ImageMagick 7",
+    "covers": [
+      "enoch-marrable-maritime.sheet.webp",
+      "enoch-marrable-maritime-01.webp",
+      "enoch-marrable-maritime-02.webp",
+      "enoch-marrable-maritime-03.webp",
+      "enoch-marrable-maritime-04.webp",
+      "enoch-marrable-maritime-05.webp",
+      "enoch-marrable-maritime-06.webp"
+    ],
+    "source": [
+      "enoch-marrable-05.webp",
+      "enoch-marrable-chain-03.webp",
+      "enoch-marrable-chain.sheet.webp"
+    ],
+    "prompt": "Six distinct closed maritime logbooks on the same Enoch portrait. A single chain passes through the book from top to bottom and ends in a toggle in 01–04. The first two are landscape, the next two portrait. The last two hang on a single bolted ring.",
+    "motifs_in_reading_order": [
+      "Anchor",
+      "Waves",
+      "Compass",
+      "Scallop shell",
+      "Porthole",
+      "Crossed straps"
+    ],
+    "method": "Generated the bindings as isolated parts. Aligned the chain tops to the belt and the book faces behind the original hand. Angled the vertical threaded volumes at their spine with the exposed links hanging vertically. Assembled the 1344 × 1344 sheet and cut it into 448 × 672 lossless WebPs. Decoded tiles exactly reconstruct the sheet.",
+    "source_rectangles_xywh": [
+      [
+        0,
+        0,
+        448,
+        672
+      ],
+      [
+        448,
+        0,
+        448,
+        672
+      ],
+      [
+        896,
+        0,
+        448,
+        672
+      ],
+      [
+        0,
+        672,
+        448,
+        672
+      ],
+      [
+        448,
+        672,
+        448,
+        672
+      ],
+      [
+        896,
+        672,
+        448,
+        672
+      ]
+    ],
+    "license": "AI-generated project artwork, open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "Art review only. No in-game variant selected."
+    ]
+  },
+  {
+    "generated_by": "AI (ChatGPT built-in image generator) and compositing",
+    "date": "2026-12-24",
+    "tool": "ChatGPT image generation and ImageMagick 7",
+    "covers": [
+      "enoch-marrable-gothic.sheet.webp",
+      "enoch-marrable-gothic-01.webp",
+      "enoch-marrable-gothic-02.webp",
+      "enoch-marrable-gothic-03.webp",
+      "enoch-marrable-gothic-04.webp",
+      "enoch-marrable-gothic-05.webp",
+      "enoch-marrable-gothic-06.webp"
+    ],
+    "source": [
+      "enoch-marrable-05.webp",
+      "enoch-marrable-chain-03.webp",
+      "enoch-marrable-chain.sheet.webp"
+    ],
+    "prompt": "Six distinct closed gothic logbooks on the same Enoch portrait. A single chain passes through the book from top to bottom and ends in a toggle in 01–04. The first two are landscape, the next two portrait. The last two hang on a single bolted ring.",
+    "motifs_in_reading_order": [
+      "Chapel arches",
+      "Sun",
+      "Lantern cage",
+      "Skull",
+      "Hourglass",
+      "Verdigris scales"
+    ],
+    "method": "Generated the bindings as isolated parts. Aligned the chain tops to the belt and the book faces behind the original hand. Angled the vertical threaded volumes at their spine with the exposed links hanging vertically. Assembled the 1344 × 1344 sheet and cut it into 448 × 672 lossless WebPs. Decoded tiles exactly reconstruct the sheet.",
+    "source_rectangles_xywh": [
+      [
+        0,
+        0,
+        448,
+        672
+      ],
+      [
+        448,
+        0,
+        448,
+        672
+      ],
+      [
+        896,
+        0,
+        448,
+        672
+      ],
+      [
+        0,
+        672,
+        448,
+        672
+      ],
+      [
+        448,
+        672,
+        448,
+        672
+      ],
+      [
+        896,
+        672,
+        448,
+        672
+      ]
+    ],
+    "license": "AI-generated project artwork, open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "Art review only. No in-game variant selected."
+    ]
   }
 ]
