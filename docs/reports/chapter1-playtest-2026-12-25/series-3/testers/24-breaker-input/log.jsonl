@@ -2535,3 +2535,12 @@
 {"t":"2026-12-25T17:58:39.216Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T17:58:41.852Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T17:58:42.420Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:58:49.022Z","screen":"/exploration","action":"tap","args":["92","290"]}
+{"t":"2026-12-25T17:58:51.865Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T17:58:52.614Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:58:54.437Z","screen":"/exploration","action":"tap","args":["114","330"]}
+{"t":"2026-12-25T17:58:57.279Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T17:58:58.167Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:59:01.515Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:59:06.267Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:59:06.400Z","screen":"/cutscene","action":"look","args":[]}
