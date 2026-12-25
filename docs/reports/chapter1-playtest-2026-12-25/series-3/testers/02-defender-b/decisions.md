@@ -14,3 +14,6 @@
 13. Net-Mender (pier): with all four dice turn 1, Rose Wrap paid + Draw + Word built the surge chain; LEECH and THORNS closed it. Took nothing.
 14. Hazard (The Wreck): Unbroken Oath paid first, then Iron Grip with red die; my die drop missed and APPLY locked the card with no die. Fell short (77%), lost 1 VITAE, gained XP and 2 potions. Would check the die is on the card before APPLY.
 15. Rest (Moored Ship), VITAE 155/164: upgraded Rose Wrap (THORNS 3 to 4) instead of healing 9. Would repeat.
+16. Swarm (multi-hit elite): Rose Wrap+ with a banked die, then Word (VULNERABLE) and Shed the Shell for THORNS 20 on a stings turn. Foe 128 to 1 in one of its own attacks. Best play of the run; would repeat.
+17. Swarm mercy check: Finish (XP + reward) over Spare (shillings + loot roll).
+18. Elite reward: three rares (Blood for Blood / Steady Pulse / Open Vein) or upgrade; took UPGRADE INSTEAD on Steady Pulse (HEAL 2 to 4). Would repeat.
