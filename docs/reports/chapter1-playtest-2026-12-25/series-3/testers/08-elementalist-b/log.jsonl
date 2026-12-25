@@ -883,3 +883,18 @@
 {"t":"2026-12-25T17:12:08.492Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
 {"t":"2026-12-25T17:12:12.431Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T17:12:12.734Z","screen":"/exploration","action":"shot","args":["map","after-rest"],"file":"shots/062-map-after-rest.webp"}
+{"t":"2026-12-25T17:12:19.127Z","screen":"/exploration","action":"tap","args":["366","215"]}
+{"t":"2026-12-25T17:12:20.924Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:12:23.018Z","screen":"/exploration","action":"note","text":"sea cave mouth, next toward fishermen camp"}
+{"t":"2026-12-25T17:12:23.299Z","screen":"/travel","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:12:27.522Z","screen":"/travel","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:12:27.578Z","screen":"/travel","action":"driver-error","error":"no visible text \"SKIP\"","line":"note \"sea cave mouth, next toward fishermen camp\"; tap \"TRAVEL HERE\"; wait 3500; tap \"SKIP\"; wait 3000; shot map seacave-mouth"}
+{"t":"2026-12-25T17:12:29.780Z","screen":"/travel","action":"shot","args":["travel","seacave"],"file":"shots/063-travel-seacave.webp"}
+{"t":"2026-12-25T17:12:29.845Z","screen":"/travel","action":"tap","args":["MOVE"]}
+{"t":"2026-12-25T17:12:34.755Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:12:35.045Z","screen":"/exploration","action":"shot","args":["map","cave"],"file":"shots/064-map-cave.webp"}
+{"t":"2026-12-25T17:12:39.991Z","screen":"/exploration","action":"drag","args":["195","620","195","320","800"]}
+{"t":"2026-12-25T17:12:41.879Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:12:42.140Z","screen":"/exploration","action":"shot","args":["map","cave-pan"],"file":"shots/065-map-cave-pan.webp"}
+{"t":"2026-12-25T17:12:44.832Z","screen":"/exploration","action":"tap","args":["197","392"]}
+{"t":"2026-12-25T17:12:46.715Z","screen":"/exploration","action":"wait","args":["900"]}
