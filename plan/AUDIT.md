@@ -101,6 +101,34 @@
 
 ## Pending
 
+### [ ] [finding] `ItemGrid.tsx:100`: The open ItemCard renders above the scroll box as an unconstrained non-scrolling sibling; a tall… (PR #2349 review, 2026-12-25)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2349 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2349#issuecomment-8068328991). `axiomancer-mobile/components/inventory/ItemGrid.tsx:100`: [a1:logic][control] The open ItemCard renders above the scroll box as an unconstrained non-scrolling sibling; a tall card at 360/375 can squeeze the grid or push USE/DISCARD under the dock. Untested at small viewports.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `ItemGrid.tsx:90`: The empty line is driven only by the presenter `isEmpty` (all tabs); a tab or set filter with no… (PR #2349 review, 2026-12-25)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2349 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2349#issuecomment-8068328991). `axiomancer-mobile/components/inventory/ItemGrid.tsx:90`: [control] The empty line is driven only by the presenter `isEmpty` (all tabs); a tab or set filter with no carried pieces (all gear worn, only phials carried; a set chip whose pieces are all worn) renders a blank panel with no message.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `ItemGrid.test.tsx:170`: A10 "three full rows at 360 by 740" is not derived (panel height hand-set to 3*57), and "36 pieces… (PR #2349 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2349 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2349#issuecomment-8068328991). `axiomancer-mobile/components/inventory/__tests__/ItemGrid.test.tsx:170`: [tests] A10 "three full rows at 360 by 740" is not derived (panel height hand-set to 3*57), and "36 pieces scroll" is not asserted (RN renders every child).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `ItemGrid.test.tsx:140`: A9 "six across" is checked only via container and cell width; no test shows a seventh cell wrapping… (PR #2349 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2349 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2349#issuecomment-8068328991). `axiomancer-mobile/components/inventory/__tests__/ItemGrid.test.tsx:140`: [tests] A9 "six across" is checked only via container and cell width; no test shows a seventh cell wrapping to a second row.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [tests] The satchel grid's review: small phones, empty filters and two layout proofs (PR #2349 review, 2026-12-25)
 - category: tests
 - impact: 5
