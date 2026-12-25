@@ -49,3 +49,6 @@
 ## U12 Hazard APPLY buttons look the same before and after applying (severity 3)
 - Back Lanes: four cards each kept a green APPLY; I could not tell which was applied; the clock ran out. SEEN shot 083.
 - Fix: show LOCKED clearly.
+
+## Delight 3
+- Spare screen: per-card damage table and the Coralback line are excellent.

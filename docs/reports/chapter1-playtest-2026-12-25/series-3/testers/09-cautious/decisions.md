@@ -93,3 +93,6 @@
 
 ## D29 Back Lanes hazard (Force 18, Escape 4, 60 s)
 - Outcome: 12/18, failed; lost 4 VITAE, still got XP and two potions. I spent too long finding which APPLY and which die. Again: yes, the penalty is small.
+
+## D30 Upper Town Coralback: Spare or Finish
+- Picked: Spare, once. Got 23 shillings, Siphon upgraded to Siphon+, a journal entry, no XP. Again: yes when XP is not close.
