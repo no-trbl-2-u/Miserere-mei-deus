@@ -1710,3 +1710,18 @@
 {"t":"2026-12-25T12:11:03.917Z","screen":"/cache","action":"shot","args":["treasure","high-pass-goods"],"file":"shots/055-treasure-high-pass-goods.webp"}
 {"t":"2026-12-25T12:11:06.968Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
 {"t":"2026-12-25T12:11:10.903Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:11:14.420Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:11:16.329Z","screen":"/exploration","action":"tap","args":["148","495"]}
+{"t":"2026-12-25T12:11:18.045Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:11:18.612Z","screen":"/exploration","action":"tap","args":["122","487"]}
+{"t":"2026-12-25T12:11:20.339Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:11:20.895Z","screen":"/exploration","action":"tap","args":["134","470"]}
+{"t":"2026-12-25T12:11:22.598Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:11:23.111Z","screen":"/exploration","action":"tap","args":["251","485"]}
+{"t":"2026-12-25T12:11:24.835Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:11:25.413Z","screen":"/exploration","action":"tap","args":["124","438"]}
+{"t":"2026-12-25T12:11:27.137Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:11:27.661Z","screen":"/exploration","action":"tap","args":["195","435"]}
+{"t":"2026-12-25T12:11:29.349Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:11:29.794Z","screen":"/exploration","action":"tap","args":["136","417"]}
+{"t":"2026-12-25T12:11:31.492Z","screen":"/exploration","action":"wait","args":["800"]}
