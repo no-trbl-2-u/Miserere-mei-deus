@@ -9,3 +9,7 @@
 - Options: Field Road (north) or South Fork; took Field Road toward the town. Again: yes.
 - LEECH (Siphon, Draw the Fever) + FREE guards; VULNERABLE before Blows. Result 158 -> 152. Again: yes.
 - Reward: What Grace Owes / Steady Pulse / Mended Wrath. Took Steady Pulse (HEAL every turn). Again: yes.
+
+## Fight 3, Net-Mender (Quay End)
+- Steady Pulse (PAID) + LEECH; Open Hand (MERCY) cast twice: heals the foe 7 each, bursts for 2x total. Result 2 VITAE left, LEECH finished. Again: yes, when the clock will run out before the foe would die anyway.
+- Reward: took Brimming (HEAL 10 / GUARD overheal) over DEAL cards. Again: yes.

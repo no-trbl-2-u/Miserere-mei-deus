@@ -4,3 +4,5 @@
 - (2) combat: drag from a card's visible name can pick a neighbouring overlapped card. SEEN log 11:26. Fix: wider spacing or lift-on-touch preview.
 - Delight: LEECH/heal loop reads clearly; flavour text on victory.
 - (2) combat: with 6 dice the tray wraps into two rows that overlap the foe art; die positions jump mid-turn. SEEN shots/022.
+- (2) combat: TANGLE blocks the free line; the reason appears only after staging a card (chip reads "# 1"). SEEN shots/029. Fix: mark cards that cannot FREE-play.
+- Delight: Open Hand long-press explains the clock and burst plainly.
