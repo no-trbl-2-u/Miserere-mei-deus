@@ -3600,3 +3600,30 @@
 {"t":"2026-12-25T18:42:12.516Z","screen":"/character","action":"tap","args":["93","831"]}
 {"t":"2026-12-25T18:42:15.938Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T18:42:16.338Z","screen":"/exploration","action":"note","text":"Wreckmaster elite 264 VITAE: 4 rounds. VULNERABLE stacked to 240%, leech ignores ward. No relic again; took upgrade (BfB). Level 8."}
+{"t":"2026-12-25T18:42:19.635Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:42:22.996Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:42:23.282Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:42:26.317Z","screen":"/exploration","action":"tap","args":["70","350"]}
+{"t":"2026-12-25T18:42:28.667Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:42:31.267Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:42:37.992Z","screen":"/cutscene","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:42:38.181Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:42:41.685Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:42:43.909Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:42:43.973Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:42:46.192Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:42:46.230Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:42:48.452Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:42:48.483Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:42:55.206Z","screen":"/quest","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:42:55.383Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:42:57.584Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T18:43:03.318Z","screen":"/item-reward","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:43:03.502Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T18:43:05.775Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T18:43:11.500Z","screen":"/quest","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:43:11.649Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:43:15.385Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T18:43:20.111Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:43:20.194Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:43:26.132Z","screen":"/exploration","action":"wait","args":["5000"]}
