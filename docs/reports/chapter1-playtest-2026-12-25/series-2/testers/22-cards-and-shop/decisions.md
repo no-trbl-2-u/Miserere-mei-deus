@@ -19,3 +19,4 @@
 | 16 | hazard 3 (F+E 27) | stage, die on card, APPLY one at a time | first die drags missed; Iron+gold and a red die locked | 33%, potions + XP | yes, but slower hands lose |
 | 32 | cache: TAKE A CARD / TAKE THE GOODS | goods | unknown contents; could be gear | Bloodward Mail + 2 potions + 6 sh | yes |
 | 35 | hazard 5 (13 passage) | stage one by one, die, APPLY | drew well but 3 short; convert card made a die | 76% | yes, APPLY order matters |
+| 36 | Walled Manor 67 sh | Siphoning Blade 40, remove Blow 10, upgrade Siphon 5, HONE heart 3 | heal per DEAL sustains | 9 sh left | yes |

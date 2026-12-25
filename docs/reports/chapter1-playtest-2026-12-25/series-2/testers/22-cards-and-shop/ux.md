@@ -52,3 +52,4 @@ Sev 1-4 (4 worst). SEEN = screenshot or log.
 | 31 | map | pan and recentre behave predictably | at max zoom-out the map is mostly fog; node taps open nothing (SEEN 338) | 2 | 338 | - |
 | 33 | cache | what "the goods" may hold before choosing | only flavour "Empty the jar" (SEEN 352) | 2 | 352 | "potions, shillings, maybe gear" |
 | 34 | satchel armor | Mail text "Red die: 1 hit becomes special" understandable | unclear wording (SEEN 354) | 2 | 354 | "Red die: a miss face becomes BOON" or what it does |
+| 37 | satchel | "choose a slot" filter closes by itself or is obvious | after opening the satchel a FITTING SLOT filter (RELIC II) was already active and hid the new weapon (SEEN 381, 382) | 2 | 382 | open with ALL |
