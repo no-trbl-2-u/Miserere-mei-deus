@@ -47,3 +47,9 @@ Options: Quiet Breath, Transfusion, Call Back a Kindness, nothing. Picked nothin
 - Momentum surge gave a GHOST die for the first time (shots/085).
 ## 14. Reward
 Options: Absolve at Dawn, Scarred Resolve (GUARD = half missing VITAE), Open the Wound. Picked Scarred Resolve as the only guard card. Weak at near-full VITAE: GUESS I would skip it next time.
+
+## 15. Coralback L4 (shots/089-098)
+- WARD 18 turns: nothing in a guard deck gets through; wait, chip, or stack MERCY. The Open Hand twice plus Offer of Peace/Stay the Hand did most of the damage.
+- Guard cards do nothing when the foe is not attacking, except Draw In (it keeps GUARD).
+## 16. Reward
+Options: Draw the Fever, Call Back a Kindness, Vigil, nothing. Picked nothing (no guard/thorns).

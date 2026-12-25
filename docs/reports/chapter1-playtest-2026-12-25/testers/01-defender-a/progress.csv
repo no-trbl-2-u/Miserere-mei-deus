@@ -7,3 +7,4 @@ stop,level,health,money,deck,relics_and_gear
 "Walled Manor (village)",1,150/153,0,"14 cards: +Riposte, +Draw In","unchanged + 2 potions; MIND die honed (1 miss face to mana)"
 "Field Road (Coralback)",1,148/153,6,"14 cards (+2 Barnacle junk seen in combat)","unchanged + 2 potions"
 "Quay End (Net-Mender)",1,149/153,15,"15 cards: +Scarred Resolve","unchanged + 2 potions"
+"Harbour Steps (Coralback L4)",2,148/158,27,"15 cards, unchanged","unchanged + 2 potions"
