@@ -36,3 +36,5 @@
 22. [sev 2] Barnacle junk cards pile up (up to 3 in one hand) with no on-screen way to clear them. SEEN shots around fight 7 turn 8.
 
 23. [sev 2] "tangled, the next cards cannot use their FREE line, pay with a die" appears as a small line only after staging; the debuff icon was not explained before. SEEN shots/124.
+
+24. [sev 3] Hazard, second time: after a card is staged the die slot moves with the row, and a staged card locks without a die; my die drags failed with no message. The fan hides which card a drag will pick (I staged the negative "Pawned Breath" twice). SEEN shots/133-134, log 10:01-10:02. Driver drags; GUESS how a finger fares.

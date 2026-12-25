@@ -80,3 +80,6 @@
 
 ## 26. Card reward 10
 - Picked a second Blood for Blood.
+
+## 27. Tower Switchbacks hazard (Force+Escape 17, 75 s)
+- Reached 13/17: Sure Footing, Scramble, Breakneck Haul, Read the Wind free; dice never attached reliably; two drags picked Pawned Breath (negative). "Fell short, 76%": XP, a Healing Potion, -5 VITAE.
