@@ -5,3 +5,5 @@ Steps: fight Quay-Crab, let its WARD hold, tap the added Barnacle card. Expected
 Steps: hold a reward card. Actual: footer "Merciful trial card, Payoff sub-lane." / "Defender trial card, Payoff sub-lane." Expected: flavour or nothing. 2 of 2 details opened.
 ## B3 Card numbers differ between deck screen and combat (SEEN shots/009, 016, 018)
 Deck list: Blow "Deal 5", Draw the Fever "DEAL 4", Word "+25%". Combat: Blow 3 (no die 1), Draw 2, Word 35% (no die 14%). Deck list appears to bake in the blade's "First DEAL +2" on every attack (GUESS).
+## B4 Screen text kept off-screen on map (GUESS: harmless)
+The map screen's text dump includes "you have not yet fallen", Rose Wrap deck lines and foe names from other tabs. Not visible in shots/041. Recorded only.

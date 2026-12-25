@@ -17,3 +17,7 @@
 - Used twice with idle Conviction; MERCY healed the foe then burst for more. 58 to 33 in one round. Again: yes when the foe will live 3 more turns.
 ## D8 Reward after Net-Mender: Draw the Fever / Turn the Blow / Hunker Down
 - Hunker Down (Draw 2, Guard 8). Turn the Blow gives reflect with no Guard. SEEN shots/051, 052.
+## D9 Map: Crane Quay (wreck cargo, fits the boat quest), over Harbour Steps
+## D10 Reward after Crane Quay: Steady Pulse / Pinpricks / Hunker Down
+- Second Hunker Down (Defender). Steady Pulse is a heal global, not defence. SEEN shots/057, 058.
+## D11 Ascend level 2: +1 Body (preview showed MAX VITAE +12; Heart/Mind effects not explained). SEEN shots/062.
