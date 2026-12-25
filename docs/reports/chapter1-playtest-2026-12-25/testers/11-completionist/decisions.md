@@ -43,3 +43,5 @@ Picked Heart (+6 max VITAE). MERCY and RADIANCE cards scale with it. Level 3 cam
 Cracking Swing+ (168% VULNERABLE) after dice on Draw and Twin, momentum surge twice. Won, 176/176. Took no card (deck large enough).
 ## Level 4 ascend
 Heart again (max VITAE up). Bilge-Stalker at level 6, 117 VITAE: hardest so far, ~8 rounds, no damage taken, took no card.
+## The Boat Sheds (treasure)
+Card or goods: goods (collection rule: goods hold money and potions).

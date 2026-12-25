@@ -2888,3 +2888,29 @@
 {"t":"2026-12-25T10:19:14.418Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T10:19:14.950Z","screen":"/exploration","action":"shot","args":["map","fishing-hamlet"],"file":"shots/126-map-fishing-hamlet.webp"}
 {"t":"2026-12-25T10:19:15.022Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:19:22.804Z","screen":"/exploration","action":"shot","args":["map","hamlet"],"file":"shots/127-map-hamlet.webp"}
+{"t":"2026-12-25T10:19:23.919Z","screen":"/exploration","action":"hold","args":["116","406","700"]}
+{"t":"2026-12-25T10:19:26.191Z","screen":"/exploration","action":"hold","args":["286","362","700"]}
+{"t":"2026-12-25T10:19:28.371Z","screen":"/exploration","action":"hold","args":["250","302","700"]}
+{"t":"2026-12-25T10:19:33.188Z","screen":"/exploration","action":"tap","args":["116","406"]}
+{"t":"2026-12-25T10:19:37.212Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:19:38.335Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:19:45.061Z","screen":"/cache","action":"wait","args":["6000"]}
+{"t":"2026-12-25T10:19:45.095Z","screen":"/cache","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:19:47.018Z","screen":"/cache","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:19:47.055Z","screen":"/cache","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:19:48.985Z","screen":"/cache","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:19:49.022Z","screen":"/cache","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:19:50.945Z","screen":"/cache","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:19:50.981Z","screen":"/cache","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:19:54.206Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:19:54.324Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:19:57.512Z","screen":"/cache","action":"tap","args":["318","505"]}
+{"t":"2026-12-25T10:20:02.239Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:20:02.361Z","screen":"/cache","action":"shot","args":["treasure","boat-sheds"],"file":"shots/128-treasure-boat-sheds.webp"}
+{"t":"2026-12-25T10:20:02.449Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:20:07.523Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:20:08.118Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:20:11.688Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:20:12.218Z","screen":"/exploration","action":"shot","args":["map","boat-sheds"],"file":"shots/129-map-boat-sheds.webp"}
+{"t":"2026-12-25T10:20:12.281Z","screen":"/exploration","action":"look","args":[]}
