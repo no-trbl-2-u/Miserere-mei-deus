@@ -110,3 +110,12 @@ Contradiction check: intro says the boat's master saw "a light on the head, whit
 Chronicle entries: "SPARED THE WRECKER / mercy, and it was owed." although the prompt said "It lies still and does not ask." Every spare says 'owed'.
 ## Foothills hazard (13:40)
 "In the hungry years the toll men pulled down the cairns on the foothill path, so that none found the way up but by their guiding. The scree goes out from under you where the cairns stood." / "THE SCREE RUNS - feel out the old cairn stones"
+## The High Pass (treasure)
+"The toll men keep a tally of the boots they took, read aloud at feasts."
+"The pass is the one road inland and there is a hut of stones at the top of it. In the hungry years families walked up from the coast with what they could carry."
+"Men waited at the hut and asked a toll in coin of people who had only ever been paid in fish. Those who could not pay were relieved of their cooking pot. They turned back."
+"A purse jammed deep in a cleft below the toll hut. A mother hid it there from the toll men and then could not trust them with it, and took her children back down the mountain. It held the whole toll."
+## The West Cliff Road (rest)
+"A ledge out of the wind. Below it the drowned are rowed to the keep by night." / "A ledge below the cliff road, out of the wind. Across the water the keep stands black and not one of its windows is lit, though something in it is burning. You sleep with your back to it."
+"Lie down where you stand and sleep. It costs nothing. Restores 57 VITAE." / "Sit up by the fire and work one card sharper. You go without the sleep."
+Rest result screen: "The Glass-Boy is back at The Lighthouse Path." (resting respawns elites; explains the foe swap seen earlier only partly)

@@ -19,3 +19,5 @@ stop,level,health,money,deck,relics_and_gear
 "Sea Cave (Cave Choir)",4,"166/214",165,"Crimson Circlet worn","+5 BODY +20 max VITAE, Debt Forgiven"
 "Lighthouse Path (Wrecker)",4,"150/214",206,"same","same"
 "The Foothills (hazard, failed)",5,"159/226",?,"+ Minor potion","same"
+"The High Pass (treasure)",5,"159/226",212,"+ Greater potion, potion, Mending Vestments","same"
+"West Cliff Road (rest: upgrade)",5,"159/226",212,"+ Steady Pulse+","same"
