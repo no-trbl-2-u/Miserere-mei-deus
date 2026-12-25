@@ -10,3 +10,4 @@
 | Coralback reward | Offer of Peace / Stay the Hand / Double-Edged / nothing | nothing | no mercy plan; lean deck | taken | yes |
 | Harbour Steps vs Crane Quay | both BATTLE | Harbour Steps | "what the sea has brought" = wreck lead | fight, quest unmoved | yes, but hint misled |
 | Level 2 point | HEART / BODY / MIND | BODY | only visible effect: +12 max VITAE | COMMIT was below the fold; committed only after the Bridge fight | yes |
+| Village spend (63) | cards, gear, remove, Hone, Temper, upgrade, weapon 40, rest | Hone heart, Hone body, upgrade Draw the Fever | cheap permanent gains; HP full | 52 left | yes |
