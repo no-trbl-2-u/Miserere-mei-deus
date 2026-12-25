@@ -17,7 +17,7 @@
 9. **Deck screen shows unscaled numbers** (Blow "Deal 5", Word 25%); the hand in the same run shows Blow DEAL 3, Word 35%. Sev 3. shots/009, 015. Fix: scale the deck screen too.
 10. **VULNERABLE gloss says 25% while the card says 35%.** Sev 2. shots/017.
 11. **Signature (dove) fires on one tap**, no text, no confirm; I tapped to read it and spent 4 Conviction and healed the foe. Sev 3. shots/026. Fix: tap shows the text and a CAST button.
-12. **Fanned hand overlaps:** with 5-6 cards a drag grabbed the neighbour twice (staged a second Word instead of Blow). Sev 3. shots/019, 024.
+12. **Fanned hand overlaps:** with 5-6 cards a drag grabbed the neighbour twice (staged a second Word instead of Blow). Sev 3. shots/019.
 13. **A card with no usable die plays its FREE line on release**, no APPLY step, unlike the staged state when a die exists. Sev 2.
 14. **Barnacle face says ": utility"**; its detail has "NO DIE: no effect" and a "+DIE ANY/WILD" row for a card that cannot be played. Sev 2. shots/025. Fix: "Dead card. Spend a BODY die to shed."
 15. **Reward long-press is inconsistent:** first hold on an unselected card sometimes only selects. Sev 1. shots/032.
@@ -105,3 +105,4 @@
 - Hazard meters "BOTH REQUIRED" (River Meadow) are clear; the card numbers are still unreadable (SEEN log 19:13). The APPLY row stays tappable after dice are spent, with no hint what it then does. Severity 2.
 - Walled Manor, remove a card (SEEN log 19:16): works in one tap with a confirm line "Removed Gentle Debt for 10 shillings"; but the list extends under LEAVE THE SHOP (the two hit boxes overlap at y 788) and needs a scroll nothing signals. Severity 3.
 - Blacksmith die faces use MANA, BOON, MISS and "fires your weapon's special" (SEEN log): four new terms on one screen. Severity 3.
+- Map (SEEN log 18:40-19:22): finding the next quest node took about 40 minutes of this run. No quest marker off screen, no list of places, no route. Zooming out leaves nodes a few pixels wide. Tapping a node that is not a neighbour gives no feedback. Severity 4. Fix: tap the quest banner to centre the target and draw the route.

@@ -26,3 +26,9 @@
 - Expected: move, or a message that the node cannot be reached.
 - Actual: nothing at all happens (SEEN log about 18:52 and 19:1x). After reload and LOAD GAME some of the same area moved again.
 - How often: several. Page error: none seen. Severity 3. Non-neighbour taps give no feedback, so a player cannot tell a dead tap from a broken one.
+
+## A drawn road does not move on tap (GUESS: bug, or a node that only looks joined)
+- Steps: stand on the windmill-side node with the road running west toward the second castle, tap the node at the far end of the drawn line. Repeated after reload and LOAD GAME.
+- Expected: move, or a panel.
+- Actual: nothing. Taps to the east from the same area worked (SEEN log about 19:19-19:22).
+- How often: several. Page error: none seen. Severity 3. It is the reason this run stopped.

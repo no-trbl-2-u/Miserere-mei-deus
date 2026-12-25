@@ -53,3 +53,14 @@
 - Quest step 1 reward: Ruby Signet, worn (HEART +5). No SACRIFICE cards, so its signature is unused.
 - Map note: taps at screenshot coordinates miss (the look image is half size). Several "map taps ignored" notes in log.jsonl were my error, not the game.
 - Walled Manor: rest (6), smith Blow to Blow+ (5 + work), removed Gentle Debt (10). Deck 12.
+
+## How to play Chapter 1 my way
+1. Take Nothing on almost every card reward. A 12-13 card deck brings the engine cards back sooner.
+2. Engine: Siphon+ (LEECH) on every purple or gold die, then Rose Wrap+ and Briar Surge (THORNS), then Steady Pulse++.
+3. Keep Ward for attack turns, and always for a foe that punishes an unguarded turn end (The Wrecker).
+4. Free plays of Blow and Draw the Fever when no die fits.
+5. Skip MERCY cards unless you want to spare: they heal the foe.
+6. Elite reward: UPGRADE INSTEAD.
+7. At a smith or rest, upgrade Siphon or Ward. At a shop, remove the dead card first.
+8. Spend the level point in BODY, then walk somewhere before reloading.
+9. Note where the Keep Gate and the bridge are when first seen.
