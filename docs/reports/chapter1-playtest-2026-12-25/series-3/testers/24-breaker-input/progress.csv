@@ -4,3 +4,4 @@ stop,level,health,money,deck,relics_and_gear
 3-Quay-End,1,157/158,21,"13 cards: +Quiet Breath","unchanged"
 4-Crane-Quay,2,158/158,30,"14 cards: +Scar Tissue","unchanged"
 5-Harbour-Light-Pier,2,166/170,39,"14 cards (took nothing)","unchanged"
+6-The-Wreck-hazard,2,?,51,"14 cards","+healing potion"
