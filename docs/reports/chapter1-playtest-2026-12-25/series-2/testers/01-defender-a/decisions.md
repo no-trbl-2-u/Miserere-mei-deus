@@ -110,3 +110,6 @@ Briar/Overgrowth to THORNS 39, Spiked Shell+: 132 -> 46 in one attack.
 
 ## 37. Cliff Crossroads (Bilge-Stalker 156)
 Same THORNS line; 146 -> 58 in one attack. Level 6: Heart.
+
+## 38. Cliff Road rest
+Upgraded Barbed Wall (GUARD 7, THORNS 4). Full health almost.
