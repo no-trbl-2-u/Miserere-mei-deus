@@ -5275,3 +5275,30 @@
 {"t":"2026-12-25T11:27:53.057Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
 {"t":"2026-12-25T11:28:00.811Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
 {"t":"2026-12-25T11:28:00.981Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:28:06.115Z","screen":"/combat-encounter","action":"shot","args":["fight17","turn-509"],"file":"shots/260-fight17-turn-509.webp"}
+{"t":"2026-12-25T11:28:06.115Z","screen":"/combat-encounter","action":"note","text":"Turn 6: Draw In+ first"}
+{"t":"2026-12-25T11:28:07.533Z","screen":"/combat-encounter","action":"drag","args":["200","656","195","250","600"]}
+{"t":"2026-12-25T11:28:09.207Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:28:09.413Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:28:11.592Z","screen":"/combat-encounter","action":"note","text":"Siphon staged; purple die. Then Draw In+ blue, Ward gold"}
+{"t":"2026-12-25T11:28:12.730Z","screen":"/combat-encounter","action":"drag","args":["191","497","195","250","600"]}
+{"t":"2026-12-25T11:28:14.383Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:28:14.534Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:28:17.790Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:28:18.979Z","screen":"/combat-encounter","action":"drag","args":["225","656","195","250","600"]}
+{"t":"2026-12-25T11:28:20.632Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:28:22.113Z","screen":"/combat-encounter","action":"drag","args":["115","497","195","250","600"]}
+{"t":"2026-12-25T11:28:23.797Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:28:23.949Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:28:27.196Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:28:28.362Z","screen":"/combat-encounter","action":"drag","args":["260","656","195","250","600"]}
+{"t":"2026-12-25T11:28:30.047Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:28:30.249Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:28:33.878Z","screen":"/combat-encounter","action":"drag","args":["267","497","195","250","600"]}
+{"t":"2026-12-25T11:28:35.530Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:28:35.652Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:28:38.898Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:28:38.941Z","screen":"/combat-encounter","action":"note","text":"Siphon, Draw In+, Ward applied. End turn"}
+{"t":"2026-12-25T11:28:39.013Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
+{"t":"2026-12-25T11:28:46.818Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
+{"t":"2026-12-25T11:28:47.065Z","screen":"/combat-encounter","action":"look","args":[]}
