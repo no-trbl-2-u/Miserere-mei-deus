@@ -41,6 +41,8 @@
 
 | Lighthouse revisit | main line wants The Paid Key | quest card "Bring: The Paid Key"; no hint where it is |
 
+| south-east sweep | where is the fishermen camp? | dim nodes looked unvisited but were empty; no tracker help |
+
 ## Problems
 
 ## Delights
@@ -59,3 +61,4 @@
 - [3] Wrecker BAIT chip reads "End your turn with GUARD up" (reads as advice); held gloss says GUARD up gives the foe WARD, no GUARD means it hits. Fix: "GUARD up: foe gains WARD. No GUARD: you are hit." SEEN fight12, log.
 - [2] hazard with two meters: Force met or near, Escape negative: result reads "0% OF THE GOAL". Expected a partial figure. SEEN hazard6 shot (Clifftop Chapel).
 - [sev 3] Quest journal (bag-side tab, Story) tells the story but no place or direction for the current step. Screen: Book of Deeds. Expected: a place name or map marker. Happened: none. Shot shots/170. Fix: name the node or pin it on the map.
+- [sev 2] Dim map nodes read as "not yet visited"; walking to the two dim nodes at the south-east end gave nothing. No legend for node states. Shot shots/174.
