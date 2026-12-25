@@ -15,7 +15,7 @@ Series 1 is running. One tester (01-defender-a) is seven stops in. The opening w
 |---|---|---|---|---|
 | F01 | Missed dice are not explained | 3 | 70 | S1: 01 |
 | F02 | Hand overlap hides text, mis-grabs | 3 | 60 | S1: 01 |
-| F03 | First three fights carry no danger | 1 | 40 | S1: 01 |
+| F03 | First four fights carry no danger | 2 | 45 | S1: 01 |
 | F04 | Reward keywords have no help | 2 | 55 | S1: 01 |
 | F05 | First hazards failed under the clock | 2 | 30 | S1: 01 |
 | F06 | Cache choice is blind | 2 | 65 | S1: 01 |
@@ -32,7 +32,7 @@ S1: 01-defender-a (2 fights, 2 hazards, cache, village; 66 shots, 8 opened).
 
 ## Evidence commit last read
 
-`b46eaf1` (2026-12-25 07:09 UTC).
+`018398a` (2026-12-25 07:14 UTC).
 
 ## Still unknown
 
