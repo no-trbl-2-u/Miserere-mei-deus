@@ -44,3 +44,7 @@
 
 ## Rest, Cliff Road
 - REST (10 VITAE, only the missing) vs UPGRADE. Upgraded Draw the Fever. Again: yes; Steady Pulse heals the 10 anyway.
+
+## Fight 9, The Glass-Boy (elite, level 7, 180 VITAE)
+- Steady Pulse, LEECH, FREE guards; Deep Well on a missing-VITAE turn. 19 rounds, VITAE never under 160. Long because LEECH cards come around rarely in a 15-card deck.
+- Elite reward: Open Vein / Blood for Blood (both SACRIFICE) / Steady Pulse. Took Steady Pulse. Again: yes for safety, no for speed.

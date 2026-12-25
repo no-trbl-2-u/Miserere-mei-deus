@@ -10,3 +10,4 @@
 - (2) combat: many turns have only one usable die; a full round is often "one card, END". Feels like waiting.
 - (2) combat: after a banked die, the drag sometimes refuses with "the staged card cannot take this die" or does nothing when the card sits low; needed 2 to 3 attempts.
 - (3) hazard puzzle: 60 s clock starts at once on first sight of a new minigame; no tutorial, dice colour vs card colour is not labelled; a powered card's extra APPLY rows did nothing visible. SEEN shots/078. Fix: untimed first hazard.
+- (3) long fights: once LEECH is up there is nothing to decide, yet every turn costs an END tap and its animation. A level 7 elite took 19 rounds.
