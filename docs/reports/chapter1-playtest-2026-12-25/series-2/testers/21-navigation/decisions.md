@@ -21,3 +21,16 @@
 
 ## Old Watchtower
 - Options: card (read the log) or pay. Picked card; money unspent. Result: Call Back a Kindness (returns last MERCY card). Again: yes.
+
+## Boat Sheds
+- Options: card or goods. Picked goods (to see both kinds). Result: greater healing potion, +12 shillings. Again: card.
+
+## Where to go after the Watchtower
+- Options: keep sweeping or stop. Picked sweep of east, south-east, south-west, west ridge, windmill. Result: no camp; gold nodes not yet reached sit on dark roads. Again: yes, but stop sooner with a marker-less quest.
+
+## How to play Chapter 1 my way
+1. Put BODY on every level.
+2. Fight anything; normal foes are safe with Wards up early and a paid attack each turn.
+3. Read a hazard before pressing FACE IT: the 60s clock is short.
+4. Hold a node to learn its type. A yellow ring meant not yet used (seen twice; GUESS as a rule).
+5. Write down where every quest was offered. The game does not mark where to take it.
