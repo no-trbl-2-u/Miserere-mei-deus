@@ -77,3 +77,11 @@ Dice on the two biggest powered values, then free positive cards. 27/27 with 28 
 
 ## 26. Walled Manor
 Shop: no Elementalist cards or gear (Blood Price / Hand armor). Smith: Siphon+ and one HEART hone; left with "TAKE THEM AND GO" (kept both). Inn: rest 6 shillings before the keep. Again: yes.
+
+## How to play Chapter 1 my way
+1. Keep the deck small; take nothing unless it feeds the engine.
+2. Engine: Siphon x2 + Draw the Fever (LEECH ignores guard/ward and ticks every turn).
+3. Play the two GLOBAL cards (Rose Wrap, Steady Pulse) with a matching die early: permanent.
+4. Word with a die first, then attacks.
+5. When a die will not match, play free; keep Siphon in hand for a HEART/gold die.
+6. Hazards: stage the draw card first, put dice on the biggest powered values, then free positive cards.

@@ -43,3 +43,7 @@ The Saint Beneath and The Paid Key were given (quest screens, +20 XP, rewards sh
 Second hazard cleared exactly. SEEN shots/121.
 ## Hazard card totals are hard to predict (sev 3)
 Manor Road: adding a die to Breakneck Haul showed LOCKED but the total did not rise (10 -> 10); ended 12/13. SEEN log ~10:35. GUESS on cause (two-axis values net out). Fix: show each card's contribution.
+## Finding the way on the map (sev 4)
+No quest marker, no legend for black vs white roads, no "you cannot go there, because" message; a locked or far node gives no response to a tap. I spent much of the run tapping for roads and never reached a boss. SEEN shots/089, 132, 133. Fix: mark the quest goal, explain locked roads on tap.
+## Map tap moves or ignores with no rule shown (sev 3)
+Tapping some nodes moves you at once, others open a panel, others do nothing. SEEN log 09:55-10:40.
