@@ -43,3 +43,7 @@
 ## F7 Brine-Widow, Long Pier (SEEN shots 080-082)
 - Two LEECH cards turn 1, surge for a ghost die. LEECH reached 13 (potency) and the fight ended itself while I blocked. Rose Wrap ended up played in PAID form (stays all combat).
 - Level 3 (2 points banked, 1 unspent from level 2 commit?): both heart.
+
+## F8 Elite: Tithe-Collector, Sea Cave (SEEN shots elite-*)
+- LEECH 7>9>14>18 over five turns. Kept 170/170 VITAE to the end. Spent no Conviction and scrapped nothing (LEDGER counts both).
+- Reward: Blood for Blood (rare) over Open Vein and Steady Pulse: burst SCOUR cannot touch; LEECH heals the SACRIFICE.

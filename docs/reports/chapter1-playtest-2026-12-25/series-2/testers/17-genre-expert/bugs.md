@@ -6,3 +6,8 @@
 - Actual: top banner "previous session crashed - view / copy report"; report says unhandled-rejection "The play() request was interrupted by a call to pause()".
 - How often: errors twice in 15 minutes; banner on the next reload. SEEN shots/043, 044, log.jsonl 11:36:28.
 - Note: headless Chromium may trigger it more than a phone; GUESS.
+
+## B2 COMMIT button hidden below the fold on the Ascend screen
+- Steps: Character > ASCEND > press + for each point.
+- Expected: COMMIT visible. Actual: nothing visible below MIND; the bottom third is black; the button appears only after dragging up (test tool lists it at y629 although the picture shows none). SEEN shots 083-085. At level 2 my first COMMIT did not apply (GUESS: same cause); the points stayed banked.
+- How often: both level-ups.
