@@ -27,3 +27,5 @@
 ## H2 Back Lanes (Force 18 / Escape 4, 60s): FAILED 50%
 - Read the Wind powered to convert the blank die, then Grip. Ran out of clock; several staged cards each needed their own APPLY. -6 VITAE (+13 XP, a potion). Again: place die first, apply at once.
 - Lighthouse: Siphoning Blade sent to satchel; kept Bulwark Mace.
+## H3 Clifftop Chapel (Force 19 / Escape 1): FAILED (0%)
+- Tithe with gold, Grip + red, Breakneck + red, Dive free. 14 force, escape 0. -12 VITAE, -5 max. Die drags missed once (dice positions differ per hand).
