@@ -12,3 +12,11 @@
 - Picked: Steady Pulse.
 - Why: persona wants healing; screen says "one card from Merciful" but does not mark which.
 - Again: undecided.
+
+## D3 Reward after Coralback
+- Options: Salve (HEAL 5, DRAW 2), Bloodletting (SACRIFICE), Not Yet (survive), nothing.
+- Picked: Salve (cheap healing, card draw).
+- Again: likely.
+## D4 Road out of Gallows
+- Options: Field Road, South Fork (both battles).
+- Picked: Field Road (heads up toward water).
