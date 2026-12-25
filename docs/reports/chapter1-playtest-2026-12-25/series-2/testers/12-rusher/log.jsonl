@@ -768,3 +768,6 @@
 {"t":"2026-12-25T11:48:47.304Z","screen":"/character","action":"tap","args":["COMMIT"]}
 {"t":"2026-12-25T11:48:50.567Z","screen":"/character","action":"wait","args":["2500"]}
 {"t":"2026-12-25T11:48:50.783Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T11:48:58.317Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T11:49:01.575Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:49:01.827Z","screen":"/exploration","action":"look","args":[]}
