@@ -775,3 +775,4 @@
 {"t":"2026-12-25T09:10:33.258Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T09:10:36.622Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T09:10:36.853Z","screen":"/exploration","action":"shot","args":["map","after-fight4"],"file":"shots/067-map-after-fight4.webp"}
+{"t":"2026-12-25T09:10:40.763Z","screen":"/exploration","action":"look","args":[]}
