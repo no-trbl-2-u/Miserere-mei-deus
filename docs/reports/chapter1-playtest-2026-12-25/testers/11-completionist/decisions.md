@@ -37,3 +37,5 @@ Vuln and globals (Steady Pulse, Absolve), Open Hand. Order dice on Blows before 
 Bought Mending Vestments (40, heals give guard) over Stormcaller Staff and Wreck-Salvor's Harness (unclear text). Removed a Blow, upgraded Cracking Swing (VULNERABLE 75 to 105, DEAL 8 to 11), honed Mind and Wild, tempered Heart. 10 shillings left. Would do again: yes.
 ## The Back Lanes (hazard)
 Read the Wind + die first (converts the blank face), then Iron Grip + die, Dead-Man Haul + die, Sure Footing. Cleared 100%: +8 XP, potion, shillings.
+## Level 3 ascend
+Picked Heart (+6 max VITAE). MERCY and RADIANCE cards scale with it. Level 3 came from the hazard XP.
