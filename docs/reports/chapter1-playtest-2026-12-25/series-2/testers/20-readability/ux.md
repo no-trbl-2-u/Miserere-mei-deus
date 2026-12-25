@@ -67,3 +67,6 @@ Screen: combat with a staged card. APPLY sits where "no momentum (i)" sits after
 
 ## 18. Hazard: die drag silently refused when colour does not match (sev 3) SEEN
 Back Lanes (60 s): dragging a die onto a card of another colour snaps back with no message; card colour is frame colour only. Dice on this board carry symbols (eye, moon, X) but cards do not show the matching symbol clearly. Fell short at 66% with the clock at 9 s. Fix: same symbol on card and die; "needs RED die" toast.
+
+## 19. Saint quest card art does not look like the Saint fought (sev 1) GUESS
+Screen: final turn-in. Card art reads as an old swordsman in a kimono; the text is about a drowned lord. No screenshot (cap reached); log 13:44. Fix: check the art key.

@@ -35,3 +35,27 @@ Options: burst DEAL vs LEECH engine. Siphon++ and Slow Drip early, THORNS from R
 
 ## D12. Elite drop: Siphoning Blade vs Opening Blade
 Took Siphoning (HEAL 3 per DEAL; Conviction unused). Card: Open Vein. Again: yes.
+
+## D13. Village shop
+Options: buy, remove cards, leave. Removed one Word (5s) and Ward (10s): thinner deck, engine cards drawn more often. Again: yes.
+
+## D14. Elites before the Saint
+Options: skip or fight. Fought for XP and level. All won. Again: yes.
+
+## D15. Mirror Brooch (quest 3 reward)
+Options: wear or satchel. Wore it (REFLECT, +5 Mind, LEECH heals). Again: yes.
+
+## D16. Unspent stat points (8 to 15 from the boss)
+Not assigned: nothing left to fight.
+
+## D17. Scavenger's Coat (quest 4 reward)
+Options: wear or satchel. Satchel: chapter over. Again: yes.
+
+## How to play Chapter 1 my way
+1. Take Heart on level up.
+2. Upgrade Siphon first. Check the card title before HOLD.
+3. Play LEECH and THORNS; they ignore WARD.
+4. Take few card rewards. Remove basics at the village.
+5. Upgrade at rests; healing was not needed.
+6. Open a card's detail before playing it: the face omits FREE.
+7. Do not tap the dove icon to learn what it does: it casts.

@@ -7,3 +7,10 @@
 - Not judged: touch feel, sound, phone speed.
 
 ## How the plan changed
+- LEECH/THORNS engine from the first fight; stayed with it. Stopped taking most card rewards, then removed basics at the village.
+- Screenshot cap: 159 files in shots/, 9 over the 150 limit. My error. No shots after the boss victory.
+
+## End
+- End: 2026-12-25 13:46 UTC (about 2.3 hours).
+- How it ended: Chapter 1 finished. Boss beaten, quest turned in, far-bank cutscene seen, "Move to The Charcoal Wood?" shown. Not entered.
+- Defeats: 0.
