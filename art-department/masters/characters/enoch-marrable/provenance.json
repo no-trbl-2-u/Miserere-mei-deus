@@ -1,0 +1,66 @@
+[
+  {
+    "generated_by": "AI (ChatGPT built-in image generator)",
+    "date": "2026-12-24",
+    "tool": "ChatGPT image generation and ImageMagick 7",
+    "covers": [
+      "enoch-marrable.sheet.webp",
+      "enoch-marrable-01.webp",
+      "enoch-marrable-02.webp",
+      "enoch-marrable-03.webp",
+      "enoch-marrable-04.webp",
+      "enoch-marrable-05.webp",
+      "enoch-marrable-06.webp"
+    ],
+    "source": [
+      "../../../../axiomancer-mobile/assets/images/enemies/tallyman.webp",
+      "../../../../axiomancer-mobile/assets/images/enemies/beaconward.webp",
+      "../../../../axiomancer-mobile/assets/images/enemies/creditor.webp",
+      "../../../../axiomancer-mobile/assets/images/enemies/tithe-collector.webp"
+    ],
+    "prompt": "Six full-length variations of Enoch Marrable, keeper of the dark lighthouse. Proud and precise, with an empty lantern cage, smoked spectacles, ink-stained fingers, an upright quill and an open log hanging from waist chains. Prussian blue greatcoat, bone white and tarnished brass in rough brush ink and woodcut hatching on black.",
+    "method": "Generated together on a 1254 × 1254 sheet. Set pixels with all RGB channels at or below 10/255 to black. Cropped in reading order using the source rectangles below, centered horizontally and padded with black to 448 × 672 with 28 pixels below the boots. All WebPs are lossless. No rescaling.",
+    "source_rectangles_xywh": [
+      [
+        134,
+        4,
+        183,
+        599
+      ],
+      [
+        444,
+        17,
+        293,
+        588
+      ],
+      [
+        891,
+        4,
+        233,
+        597
+      ],
+      [
+        108,
+        618,
+        254,
+        619
+      ],
+      [
+        514,
+        611,
+        212,
+        627
+      ],
+      [
+        835,
+        618,
+        340,
+        618
+      ]
+    ],
+    "license": "AI-generated project artwork, open source per T, D115 (2026-10-29)",
+    "used_by": [
+      "Art review only. No in-game variant selected."
+    ]
+  }
+]
