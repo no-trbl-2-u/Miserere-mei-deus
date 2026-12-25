@@ -4280,3 +4280,29 @@
 {"t":"2026-12-25T18:48:05.449Z","screen":"/character","action":"wait","args":["800"]}
 {"t":"2026-12-25T18:48:05.733Z","screen":"/character","action":"tap","args":["119","537"]}
 {"t":"2026-12-25T18:48:09.003Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:48:19.032Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T18:48:21.306Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:48:21.508Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:48:24.276Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:48:24.507Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:48:26.122Z","screen":"/exploration","action":"tap","args":["111","361"]}
+{"t":"2026-12-25T18:48:28.403Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:48:30.164Z","screen":"/exploration","action":"note","text":"Lighthouse, quest step 2"}
+{"t":"2026-12-25T18:48:30.233Z","screen":"/exploration","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:48:34.948Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:48:35.050Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:48:37.406Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:48:39.020Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:48:39.053Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:48:40.666Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:48:40.690Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:48:42.305Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:48:42.335Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:48:46.046Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:48:46.148Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T18:48:50.707Z","screen":"/item-reward","action":"note","text":"Keep Humbling Rod (+2 deal above half); healing on deal is wasted at full VITAE"}
+{"t":"2026-12-25T18:48:50.734Z","screen":"/item-reward","action":"tap","args":["195","554"]}
+{"t":"2026-12-25T18:48:54.448Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:48:57.007Z","screen":"/quest","action":"note","text":"Accept The Paid Key: next main quest"}
+{"t":"2026-12-25T18:48:57.037Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T18:49:00.754Z","screen":"/quest","action":"wait","args":["3000"]}

@@ -63,3 +63,5 @@
 - Level 6: HEART 10->11 (healing and LEECH carry the long fights).
 - Fight, Lighthouse Path elite (The Glass-Boy, 240): globals first (Steady Pulse x2, Rose Wrap), Word before big hits, never heal at full. 8 rounds, took 8 VITAE net. Heal cards were dead draws at full VITAE; scrapped one for Conviction (the counter stayed 0 - unsure why).
 - Learned The Open Hand: tap the dove/gem buttons on the left to read a Signature. Never used one.
+
+- Lighthouse payment: Siphoning Blade to satchel, kept Humbling Rod. I am almost always above half VITAE, so +2 damage beats healing.
