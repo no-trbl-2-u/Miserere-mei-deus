@@ -5497,3 +5497,8 @@
 {"t":"2026-12-25T14:24:51.372Z","screen":"/exploration","action":"wait","args":["3500"]}
 {"t":"2026-12-25T14:24:51.487Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T14:24:54.034Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T14:24:57.807Z","screen":"/exploration","action":"pinch","args":["195","400","0.5"]}
+{"t":"2026-12-25T14:25:00.055Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:25:00.265Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:25:08.761Z","screen":"/exploration","action":"note","text":"STOP: truly stuck, Paid Key cannot be turned in, keep sealed"}
+{"t":"2026-12-25T14:25:08.761Z","screen":"/exploration","action":"stop"}

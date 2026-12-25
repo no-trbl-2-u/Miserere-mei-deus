@@ -20,3 +20,7 @@
 ## Fight 19: The Glass-Boy elite (286 VITAE)
 - About 9 rounds, 188 -> 186. Rose Wrap+ reached 57 thorns per turn; one Vulnerable turn did 102. Elite never threatened. Danger 1/5. (SEEN, log)
 - Thorns growth has no cap or counter: the same opening wins every fight since level 2.
+
+## Late run (L7-L8)
+- Sea Cave Tithe-Collector (240): about 8 turns, never under 164. Thorns 42 at peak in later fights. Danger 1/5.
+- Hazards: 7 faced, 7 fell short (0-78%). Costs are so small (1-12 VITAE) that failing has no weight; gains arrive anyway.

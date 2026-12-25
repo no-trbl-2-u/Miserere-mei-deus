@@ -65,3 +65,13 @@
 D19. Paid Key turn-in | walk to Abel Corse at the fishermen's camp (GUESS 70: step 1 was turned in there) vs the keep gate | camp | keep road node said "This path is sealed"; no destination named on the quest card | pending | yes
 D20. Sea Cave Tithe-Collector reward | Blood for Blood, Open Vein, Steady Pulse, nothing | nothing | thorns deck already kills; thinner deck | - | yes
 D21. Fishing Hamlet reward | Forfeit Strike, Thornwall, Raised Stakes, nothing | Thornwall | Guard from doubled thorns fits the engine | - | yes
+D22. Where to turn in the Paid Key | camp, Lighthouse, River Bridge, keep, satchel, reload | tried all | none took it | stuck | no
+D23. Stop | keep walking to Harbour Town to try REST vs stop | stop | every map node I found was tried; REST is not a node (untested) | run ended | yes
+
+## How to play Chapter 1 my way
+1. Take the free plays every turn; blank dice still let cards work.
+2. Get Rose Wrap, upgrade it at the first rest, power it with a gold or heart die.
+3. Put level points in Heart. Add leech (Siphon, Draw the Fever). Word first: Vulnerable raises thorns damage.
+4. Take few cards. Wear the Siphoning Blade.
+5. Once thorns pass about 25, press END and let the foe kill itself.
+6. Write down where each quest giver stands. The quest card will not tell you.

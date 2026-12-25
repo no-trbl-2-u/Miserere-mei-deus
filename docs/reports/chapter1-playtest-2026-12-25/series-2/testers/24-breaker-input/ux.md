@@ -42,3 +42,5 @@ Liked: miss die refused on a card; staged card swaps cleanly; "no die matches yo
 35. Camp revisit with quest "Ready to turn in" | the NPC who takes it says so, or nothing wrong to walk to | walked from the keep road to the camp (about 8 minutes and an elite fight) and nothing opened; the card names no person or place | 4 | log.jsonl 13:45-13:50 | name who and where on the card
 36. Crash report view | a close/back button | none; the tappable list is COPY only; reload needed to leave | 3 | log.jsonl 14:08 | add close
 37. Victory screen | a late END tap does nothing | a tap at the END button position (344,804) after the last blow selected the reward card Draw In | 2 | log.jsonl 14:21 | ignore taps for a moment after the screen changes
+38. Map walking | backtracking is cheap | every hop is one tap at most one node away, non-neighbours ignore taps silently; over an hour of the run was walking | 4 | - | tap any visited node to travel there
+39. Delight: the Story page | reads as a plain log | it retold the quest so well that it pointed me to the next step better than the quest card did | - | log.jsonl 13:33 | link it from the quest card
