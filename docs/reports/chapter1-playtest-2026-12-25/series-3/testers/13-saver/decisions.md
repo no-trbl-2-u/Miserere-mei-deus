@@ -55,3 +55,7 @@
 - Options: drink phials; walk to Harbour Town inn (6 shillings per 47 VITAE, once per visit).
 - Picked: drank 1 Minor (+15) before finding the inn, then inn 4 times (step out, step back). 24 shillings, potions kept.
 - Again: inn yes. Skip the Minor.
+
+## 19. After two boss losses (round 60 both times): spend
+- Options: retry unchanged; spend shillings on deck and dice.
+- Picked: swap Ward, Ward+ for Cornered, Loose the Barbs (the 10-card floor blocks a plain cut); Hone 9 MISS faces (27 sh); upgrade one Blow (5 sh); inn (24 sh). Saver broke habit: a third loss ends the run.

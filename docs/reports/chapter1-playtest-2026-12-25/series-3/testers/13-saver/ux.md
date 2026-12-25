@@ -32,3 +32,6 @@
 
 ## Map: no way to jump back to a known inn or boss (SEEN, map screens)
 - Severity 2. Zoomed map icons are too small to read; no legend. Fix: village and boss markers readable at all zooms; tap a walked node to travel there.
+
+## Card removal refusal shows an internal id (SEEN, log 2026-12-25 shop)
+- Text: "Refused: Cannot remove 'grey-ward': the deck is at its floor of 10 cards". Severity 2. Fix: use the card name; grey out REMOVE at the floor before payment is attempted.
