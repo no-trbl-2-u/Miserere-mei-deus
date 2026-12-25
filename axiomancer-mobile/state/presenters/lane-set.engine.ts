@@ -1,23 +1,29 @@
 /**
  * The lane sets as the screens say them. Every count comes from the engine
  * (`wornSetCounts`, `setProgress`, `laneSlotCount`); this file only picks the
- * lane to name and the words to use. Pure: state in, strings out.
+ * sets to name, their glass colours and the words to use. Pure: state in,
+ * view data out.
  */
 
 import {
     CARD_LANES,
+    EQUIPMENT_LANE,
+    GREY_LANE,
     SET_SIZE,
     equipmentLaneId,
     getCardLane,
     laneRewardPool,
     laneSlotCount,
     relicLaneId,
+    relicLibrary,
     setProgress,
     wornSetCounts,
     type CardLane,
     type Character,
     type Equipment,
 } from '@mechanics';
+
+import { HUE } from '@/theme/axm';
 
 import {
     SET_COMPLETE_LINE,
@@ -32,6 +38,123 @@ import {
 export interface ItemSetLines {
     line: string;
     next: string | null;
+}
+
+/** A set that counts: what it is called, how much of it is worn, its glass. */
+export interface WornSet {
+    laneId: string;
+    name: string;
+    worn: number;
+    total: number;
+    glass: string;
+}
+
+/** The six home colours, dealt to the sets by their place in the registry. */
+const GLASS_HOMES: readonly string[] = [
+    HUE.glassRed,
+    HUE.glassOchre,
+    HUE.glassJade,
+    HUE.glassUltramarine,
+    HUE.glassViolet,
+    HUE.glassRose,
+];
+
+/** Weapon and armor ids to their set's lane id. */
+type EquipmentLanes = Readonly<Record<string, string>>;
+
+/** A piece as far as its set goes: a weapon, armor or relic. */
+type SetPiece = Pick<Equipment, 'id'> & Partial<Pick<Equipment, 'slot' | 'laneId'>>;
+
+/** The registry without the grey office, which is not a set. */
+function setLanes(lanes: readonly CardLane[]): CardLane[] {
+    return lanes.filter(lane => lane.id !== GREY_LANE.id);
+}
+
+/**
+ * The set a piece belongs to, or null for a piece in none. The registry, relic
+ * and equipment arguments let tests pass invented sets.
+ */
+export function pieceSet(
+    item: SetPiece,
+    lanes: readonly CardLane[] = CARD_LANES,
+    relics: readonly Equipment[] = relicLibrary,
+    equipment: EquipmentLanes = EQUIPMENT_LANE,
+): string | null {
+    const id = item.slot === 'relic' ? relicLaneId(item, lanes, relics) : equipment[item.id];
+    return setLanes(lanes).find(lane => lane.id === id)?.id ?? null;
+}
+
+/**
+ * The glass of each counted set, by lane id. Each takes its home colour; where
+ * two share one, the set whose first relic sits further right takes the next
+ * colour that no counted set holds.
+ */
+function glassColours(
+    player: Character,
+    counted: readonly CardLane[],
+    lanes: readonly CardLane[],
+    relics: readonly Equipment[],
+    equipment: EquipmentLanes,
+): Map<string, string> {
+    const registry = setLanes(lanes);
+    const home = (lane: CardLane) => registry.indexOf(lane) % GLASS_HOMES.length;
+    const places = (player.equipment?.relics ?? []).map(relic =>
+        relic ? pieceSet(relic, lanes, relics, equipment) : null);
+    const leftToRight = [...counted].sort((a, b) => places.indexOf(a.id) - places.indexOf(b.id));
+
+    const taken = new Map<number, string>();
+    const displaced: CardLane[] = [];
+    for (const lane of leftToRight) {
+        if (taken.has(home(lane))) displaced.push(lane);
+        else taken.set(home(lane), lane.id);
+    }
+    for (const lane of displaced) {
+        let colour = home(lane);
+        while (taken.has(colour) && taken.size < GLASS_HOMES.length) colour = (colour + 1) % GLASS_HOMES.length;
+        taken.set(colour, lane.id);
+    }
+    return new Map([...taken].map(([colour, laneId]) => [laneId, GLASS_HOMES[colour]]));
+}
+
+/** Every set that counts, most pieces first, a tie in registry order. */
+export function wornSets(
+    player: Character,
+    lanes: readonly CardLane[] = CARD_LANES,
+    relics: readonly Equipment[] = relicLibrary,
+    equipment: EquipmentLanes = EQUIPMENT_LANE,
+): WornSet[] {
+    const counts = wornSetCounts(player, lanes, relics, equipment);
+    const counted = setLanes(lanes).filter(lane => (counts.get(lane.id) ?? 0) > 0);
+    const glass = glassColours(player, counted, lanes, relics, equipment);
+    return counted
+        .map(lane => ({
+            laneId: lane.id,
+            name: lane.name,
+            worn: Math.min(counts.get(lane.id)!, SET_SIZE),
+            total: SET_SIZE,
+            glass: glass.get(lane.id)!,
+        }))
+        .sort((a, b) => b.worn - a.worn);
+}
+
+/** Every set the player holds a piece of, worn or carried, in registry order. */
+export function ownedSets(
+    player: Character,
+    lanes: readonly CardLane[] = CARD_LANES,
+    relics: readonly Equipment[] = relicLibrary,
+    equipment: EquipmentLanes = EQUIPMENT_LANE,
+): { laneId: string; name: string }[] {
+    const { weapon, armor, relics: wornRelics } = player.equipment ?? {};
+    const held: readonly (SetPiece | null | undefined)[] = [
+        weapon,
+        armor,
+        ...(wornRelics ?? []),
+        ...(player.inventory ?? []).filter((item): item is Equipment => item.category === 'equipment'),
+    ];
+    const owned = new Set(held.map(piece => (piece ? pieceSet(piece, lanes, relics, equipment) : null)));
+    return setLanes(lanes)
+        .filter(lane => owned.has(lane.id))
+        .map(lane => ({ laneId: lane.id, name: lane.name }));
 }
 
 /** The dock's one set: the lane's name and its counted pieces. */
