@@ -101,6 +101,20 @@
 
 ## Pending
 
+### [ ] [tests] `SatchelWindow.test.tsx:94`: A5 (no piece name cut off) is only checked by pane-width arithmetic and a constant `numberOfLines`… (PR #2344 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2344 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2344#issuecomment-8065916590). `axiomancer-mobile/components/inventory/__tests__/SatchelWindow.test.tsx:94`: [tests] A5 (no piece name cut off) is only checked by pane-width arithmetic and a constant `numberOfLines`; nothing measures a name against the pane or the 12pt to 8pt step-down. The browser e2e that does is run by no `verify-*` workflow.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `SatchelWindow.test.tsx:63`: The pane accessibility label and the set-line `a11yLabel` are rendered but never asserted; a… (PR #2344 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2344 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2344#issuecomment-8065916590). `axiomancer-mobile/components/inventory/__tests__/SatchelWindow.test.tsx:63`: [tests] The pane accessibility label and the set-line `a11yLabel` are rendered but never asserted; a wording change or duplicated labels would pass.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [process] `inventory.engine.ts:667`: `isEmpty` is still `rows.length === 0` over all tabs, but the satchel now opens on Gear. (PR #2345 review, 2026-12-25)
 - category: process
 - impact: 5
