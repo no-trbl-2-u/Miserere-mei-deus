@@ -13,3 +13,7 @@
 - LEECH (Siphon) x2 past WARD 15; Ward with a red (body) die to drop the Barnacle. 8 turns. Would repeat: LEECH decides these fights; Blows are filler.
 ## D7 Reward 2
 - Kind Cut (MERCY), Shed the Shell (discard hand, THORNS 3 per card), Searing Mend (RADIANCE 8). Took Shed the Shell: only THORNS offer (persona). Risk: heavy discard. SEEN 025.
+## D8 Net-Mender line
+- Siphon + Rose Wrap free early, then Shed the Shell paid with 3 cards left (THORNS 9 more, total 15). THORNS + VULNERABLE (Word) did most of the damage; 8 turns, 0 VITAE lost net. Would repeat.
+## D9 Reward 3
+- Absolve at Dawn (MERCY), Uneven Trade (SACRIFICE), Polished Shell (GUARD 6 + REFLECT 50%). Took Polished Shell (Defender core). Finish, not Spare.

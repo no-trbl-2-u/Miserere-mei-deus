@@ -7,3 +7,5 @@
 - [2] Combat: the card fan overlaps heavily; a drag on one card often picks its neighbour (Rose Wrap, Draw the Fever went out instead of the aimed card). Suggested: larger exposed hit strips or tap-to-raise first. (I drive with coordinates, so partly my method.)
 - [2] Reward screen: TAKE CARD sits below the fold with no scroll cue (needs a 64px scroll). shots/025.
 - [2] Combat: END tapped right after a card applies is sometimes ignored (animation lock) with no feedback. SEEN log.
+- [3] Combat: where you release a dragged card decides stage vs immediate FREE play; releasing high (y<250 of 844) plays it at once (Rose Wrap, Sanctuary went out with no APPLY). No visible boundary. Suggested: always stage, or draw the play line. SEEN log, shot 028 area.
+- Delight: THORNS total as a single badge with a number (✷ 15) reads clearly; Shed the Shell turning a dead hand into 15 THORNS was the best moment so far.
