@@ -69,6 +69,30 @@ jobs:
           echo "::error::profile production is the Android tester APK: run platform android, not all (the puzzle API token is baked for Android only)"
           exit 1
 
+      # The baked token must be the tester token (spec 163): an EXPO_PUBLIC_ value
+      # is readable by anyone holding the APK, and the owner token reads every
+      # route. Compare the two repo secrets by hash and never print either. Fails
+      # when they match, or when the owner secret is unset (nothing to prove
+      # against); skipped where nothing is baked.
+      - name: Refuse the owner token
+        if: env.PREVIEW_PROFILE != 'beta' && (env.PREVIEW_PROFILE != 'production' || env.PREVIEW_PLATFORM == 'android')
+        env:
+          BAKED_TOKEN: ${{ secrets.EXPO_PUBLIC_PUZZLE_API_TOKEN }}
+          OWNER_TOKEN: ${{ secrets.PUZZLE_API_TOKEN }}
+        run: |
+          [ -n "$BAKED_TOKEN" ] || { echo "no token baked: this build will not post"; exit 0; }
+          if [ -z "$OWNER_TOKEN" ]; then
+            echo "::error::the repo secret PUZZLE_API_TOKEN is not set, so the baked token cannot be checked against the owner token"
+            exit 1
+          fi
+          baked_hash=$(printf '%s' "$BAKED_TOKEN" | sha256sum | cut -d' ' -f1)
+          owner_hash=$(printf '%s' "$OWNER_TOKEN" | sha256sum | cut -d' ' -f1)
+          if [ "$baked_hash" = "$owner_hash" ]; then
+            echo "::error::EXPO_PUBLIC_PUZZLE_API_TOKEN equals PUZZLE_API_TOKEN: a build must bake the tester token, never the owner token (spec 163)"
+            exit 1
+          fi
+          echo "baked token differs from the owner token"
+
       - name: Checkout
         uses: actions/checkout@v4
 
