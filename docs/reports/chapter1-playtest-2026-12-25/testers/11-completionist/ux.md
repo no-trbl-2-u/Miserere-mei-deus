@@ -22,3 +22,4 @@
 | 12 | combat | a card with no matching die plays on drag | after a momentum SURGE a short drag did nothing (3 tries); only a long slow drag staged it | 3 | shots/096 | accept any upward drag |
 | 13 | shop | know whether Wreck-Salvor's Harness costs or gives VITAE | "Turn end: 1 VITAE per card held, never last" does not say lose or gain | 3 | shots/109 | say "lose" or "gain" |
 | 14 | smith | a tap on HOLD upgrades | must long-press; no hint besides the word | 2 | shots/111 | label "press and hold" |
+| 15 | combat | know a foe can cap card plays | hand greys out with "CAN'T PLAY"; only a small "0 of 2 plays left" chip appears, no notice of which foe move did it | 3 | shots/130 | announce the move |
