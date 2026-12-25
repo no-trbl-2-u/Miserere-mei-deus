@@ -8,3 +8,4 @@
 6. Map nav icon (93,811) ignored two taps on Memoir; (93,818) worked. SEEN once, shot 119. Cause unknown.
 7. Shop: purchase notice pushes BUY down ~23px (mis-tap risk). SEEN once.
 8. Shield Bash "DISCARD 1" discarded Blood for Blood with no choice. SEEN once (may be design: GUESS).
+9. Scavenger's Coat is paid twice: dropped by the Half-Taken (Keep Causeway), then paid again as The Saint Beneath quest reward. Expected: two different items or one payment. SEEN once. Duplicate count in satchel not checked.

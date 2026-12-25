@@ -20,3 +20,11 @@
 3. Hone, temper, upgrade Blood for Blood at Harbour Town.
 4. Stack VULNERABLE, then Blood for Blood at max X.
 5. Let LEECH finish; do not bother with GUARD against the Wrecker.
+
+## Late choices
+| Choice | Pick | Why | Outcome | Repeat? |
+|---|---|---|---|---|
+|Elite drop Scavenger's Coat|keep Bloodward Mail|synergy|fine|yes|
+|Keep Gate relic|wear Mirror Brooch|empty slot|never used its signature|maybe|
+|West Cliff rest|upgrade Blow|VITAE full|fine|yes|
+|Boss plan|Rose Wrap, BfB X15, LEECH|biggest damage|won first try|yes|

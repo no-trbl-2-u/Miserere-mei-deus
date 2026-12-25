@@ -21,3 +21,10 @@ Severity 1 (worst) to 4.
 
 ## Delighted
 Art and cutscenes; die and card hold-glossary; TANGLE refusal message; "only a BODY or WILD die can power X"; double tap on buy, rest, hone, +BODY charged once; hazard timer fair.
+
+## Added late
+| # | Screen | Expected | Happened | Sev | Shot | Fix |
+|---|---|---|---|---|---|---|
+|16|After final turn-in|A chapter-complete screen|Back on the map with a generic hint; only a Memoir story entry. SEEN|2|147|Add a chapter-end screen|
+|17|Boss fight|Deck pollution is manageable|Barnacles filled whole hands; turns with nothing to do. SEEN|3|145|Let Barnacles be scrapped for something|
+|18|Combat|Reason shown for a blocked card|Shield Bash showed "CAN'T PLAY" with no reason. SEEN|3|145|Say why|
