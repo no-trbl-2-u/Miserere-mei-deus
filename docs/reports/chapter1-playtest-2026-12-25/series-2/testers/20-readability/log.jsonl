@@ -1346,3 +1346,6 @@
 {"t":"2026-12-25T12:03:13.255Z","screen":"/rest","action":"shot","args":["upgraded2"],"file":"shots/127-upgraded2.webp"}
 {"t":"2026-12-25T12:03:13.373Z","screen":"/rest","action":"tap","args":["195","261"]}
 {"t":"2026-12-25T12:03:16.829Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:03:23.823Z","screen":"/exploration","action":"pinch","args":["195","420","0.6"]}
+{"t":"2026-12-25T12:03:25.676Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:03:26.133Z","screen":"/exploration","action":"shot","args":["map","after-ship"],"file":"shots/128-map-after-ship.webp"}
