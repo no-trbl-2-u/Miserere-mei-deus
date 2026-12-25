@@ -7,3 +7,4 @@
 6. Crash notice after reload: "previous session crashed - unhandled-rejection: The play() request was interrupted by a call to pause()" (also page-errors at 17:51:11 and 17:54:23 in log.jsonl). Save intact. GUESS: audio play/pause race; web build only. shot 145.
 7. After a long session (~75 min, village visit), map taps on any node gave no panel and no "No road" message; a reload/reopen + CONTINUE restored (see below). SEEN log 17:56-17:58.
 8. Browser back from the crash report went to /character-select, where the close (X) does nothing; a New Game CONFIRM there would start a new run. SEEN log ~17:58. Exit needed reopen.
+9. Mid-fight (Bilge-Stalker, Cliff Crossroads, ~18:09): card drags stopped staging anything (5 attempts, different cards/targets), screen looked unchanged; END still worked and the next turn resolved. SEEN log. GUESS: the layout had shifted up ~27px (IN PLAY row), causing drop-target mismatch.
