@@ -12,3 +12,8 @@
 - Actual: deck shows Rose Wrap THORNS 3 (shot 058), purse not charged.
 - Note: I left the forge with browser Back, not an in-game button; that may be the cause (GUESS). Once seen. No page error seen.
 - Follow-up: the rest-site upgrade of the same card persisted (Rose Wrap+, shot rest-upgraded). Supports the Back-button cause for B2 (GUESS).
+
+## B3 Lighthouse arrival: no weapon seen
+- Steps: reach The Lighthouse with step 2 active (shot lighthouse-payout, satchel-tab).
+- Expected (docs/game-model.md, HOWTOPLAY): keep key and a weapon paid on arrival.
+- Actual: payout screen lists +20 XP and Mirror Brooch (reads as the next step's reward); satchel holds 3 gear (grey pair and ring), no new weapon, SEALED 0. Once seen. Cause unknown.

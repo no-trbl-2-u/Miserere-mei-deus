@@ -2390,3 +2390,20 @@
 {"t":"2026-12-25T12:37:17.434Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T12:37:19.925Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T12:37:20.777Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:37:28.831Z","screen":"/exploration","action":"tap","args":["111","361"]}
+{"t":"2026-12-25T12:37:31.079Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:37:33.472Z","screen":"/exploration","action":"note","text":"Lighthouse: quest step 2 (keep key + weapon)"}
+{"t":"2026-12-25T12:37:33.578Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:37:39.312Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:37:39.416Z","screen":"/cutscene","action":"shot","args":["lighthouse","arrive"],"file":"shots/073-lighthouse-arrive.webp"}
+{"t":"2026-12-25T12:37:41.037Z","screen":"/quest","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T12:37:45.270Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:37:45.335Z","screen":"/quest","action":"shot","args":["lighthouse","payout"],"file":"shots/074-lighthouse-payout.webp"}
+{"t":"2026-12-25T12:37:47.892Z","screen":"/quest","action":"tap","args":["195","614"]}
+{"t":"2026-12-25T12:37:52.059Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:37:52.848Z","screen":"/memoir","action":"tap","args":["175","811"]}
+{"t":"2026-12-25T12:37:55.394Z","screen":"/memoir","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:37:55.776Z","screen":"/memoir","action":"shot","args":["satchel","after-lighthouse"],"file":"shots/075-satchel-after-lighthouse.webp"}
+{"t":"2026-12-25T12:37:58.540Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T12:38:01.093Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:38:01.486Z","screen":"/inventory","action":"shot","args":["satchel","tab"],"file":"shots/076-satchel-tab.webp"}
