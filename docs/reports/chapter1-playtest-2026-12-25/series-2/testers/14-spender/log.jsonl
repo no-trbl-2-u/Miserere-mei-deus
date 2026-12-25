@@ -3729,3 +3729,78 @@
 {"t":"2026-12-25T13:13:16.247Z","screen":"/blacksmith","action":"wait","args":["800"]}
 {"t":"2026-12-25T13:13:19.200Z","screen":"/blacksmith","action":"tap","args":["195","734"]}
 {"t":"2026-12-25T13:13:21.929Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:13:37.878Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T13:13:39.729Z","screen":"/blacksmith","action":"tap","args":["PAY AND POCKET"]}
+{"t":"2026-12-25T13:13:42.461Z","screen":"/village","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:13:42.540Z","screen":"/village","action":"tap","args":["TAKE THE ROAD"]}
+{"t":"2026-12-25T13:13:45.921Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:13:46.414Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:13:52.083Z","screen":"/exploration","action":"tap","args":["261","375"]}
+{"t":"2026-12-25T13:13:54.974Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:13:55.593Z","screen":"/exploration","action":"tap","args":["314","440"]}
+{"t":"2026-12-25T13:13:58.552Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:13:59.213Z","screen":"/exploration","action":"tap","args":["172","475"]}
+{"t":"2026-12-25T13:14:02.102Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:14:02.763Z","screen":"/exploration","action":"tap","args":["128","399"]}
+{"t":"2026-12-25T13:14:05.679Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:14:06.278Z","screen":"/exploration","action":"tap","args":["67","383"]}
+{"t":"2026-12-25T13:14:09.178Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:14:09.675Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:14:12.839Z","screen":"/exploration","action":"drag","args":["80","400","320","400","500"]}
+{"t":"2026-12-25T13:14:14.913Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:14:15.682Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:14:18.663Z","screen":"/exploration","action":"note","text":"first dim node on the west path to the keep"}
+{"t":"2026-12-25T13:14:18.698Z","screen":"/exploration","action":"tap","args":["157","388"]}
+{"t":"2026-12-25T13:14:21.184Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:14:21.679Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:14:23.966Z","screen":"/exploration","action":"tap","args":["180","348"]}
+{"t":"2026-12-25T13:14:26.343Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:14:27.062Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:14:30.560Z","screen":"/exploration","action":"shot","args":["map","west-path"],"file":"shots/116-map-west-path.webp"}
+{"t":"2026-12-25T13:14:34.946Z","screen":"/exploration","action":"tap","args":["156","388"]}
+{"t":"2026-12-25T13:14:52.262Z","screen":"/exploration","action":"note","text":"the dim road starts at the junction beside the windmill"}
+{"t":"2026-12-25T13:14:52.330Z","screen":"/exploration","action":"tap","args":["352","399"]}
+{"t":"2026-12-25T13:14:55.233Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:14:55.572Z","screen":"/exploration","action":"shot","args":["map","at-junction"],"file":"shots/117-map-at-junction.webp"}
+{"t":"2026-12-25T13:14:55.926Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:14:58.375Z","screen":"/exploration","action":"tap","args":["150","388"]}
+{"t":"2026-12-25T13:15:00.792Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:15:01.306Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:15:03.062Z","screen":"/exploration","action":"note","text":"rest node on the keep road"}
+{"t":"2026-12-25T13:15:03.379Z","screen":"/rest","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:15:07.102Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:15:07.211Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T13:15:09.610Z","screen":"/rest","action":"note","text":"free card upgrade over 19 VITAE; potions cover the gap"}
+{"t":"2026-12-25T13:15:09.662Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T13:15:12.401Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:15:12.565Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T13:15:16.239Z","screen":"/rest","action":"tap","args":["347","540"]}
+{"t":"2026-12-25T13:15:17.766Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:15:17.831Z","screen":"/rest","action":"tap","args":["347","540"]}
+{"t":"2026-12-25T13:15:19.371Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:15:19.448Z","screen":"/rest","action":"tap","args":["347","540"]}
+{"t":"2026-12-25T13:15:20.978Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:15:21.117Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T13:15:22.886Z","screen":"/rest","action":"tap","args":["347","540"]}
+{"t":"2026-12-25T13:15:24.427Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:15:24.571Z","screen":"/rest","action":"tap","args":["347","540"]}
+{"t":"2026-12-25T13:15:26.111Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:15:27.961Z","screen":"/rest","action":"tap","args":["119","540"]}
+{"t":"2026-12-25T13:15:29.590Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:15:31.387Z","screen":"/rest","action":"tap","args":["347","540"]}
+{"t":"2026-12-25T13:15:33.021Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:15:33.167Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T13:15:37.189Z","screen":"/rest","action":"tap","args":["347","540"]}
+{"t":"2026-12-25T13:15:38.724Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:15:38.777Z","screen":"/rest","action":"tap","args":["347","540"]}
+{"t":"2026-12-25T13:15:40.315Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:15:40.378Z","screen":"/rest","action":"tap","args":["347","540"]}
+{"t":"2026-12-25T13:15:41.905Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:15:41.969Z","screen":"/rest","action":"tap","args":["347","540"]}
+{"t":"2026-12-25T13:15:43.608Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:15:45.685Z","screen":"/rest","action":"note","text":"Steady Pulse+: sustained heal for a long boss"}
+{"t":"2026-12-25T13:15:47.558Z","screen":"/rest","action":"hold","args":["195","666","1800"]}
+{"t":"2026-12-25T13:15:51.275Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:15:51.373Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T13:15:54.003Z","screen":"/rest","action":"tap","args":["195","287"]}
+{"t":"2026-12-25T13:15:57.506Z","screen":"/exploration","action":"wait","args":["2500"]}
