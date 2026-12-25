@@ -1,0 +1,719 @@
+tester,group,stop,level,health,money,deck,relics_and_gear
+01-defender-a,K+D,start,1,158/158,0,"Blow x3, Ward x2, Word x2 + 3 lane cards (Rose Wrap, Siphon, Draw the Fever) = 10","Opening Blade, Bracing Coat, Suppliant ring"
+01-defender-a,K+D,gallows crossroads,1,153/158,6,11 (+Sanctuary),"Opening Blade, Bracing Coat, Suppliant ring"
+01-defender-a,K+D,field road,1,155/158,12,12 (+Shed the Shell),"Opening Blade, Bracing Coat, Suppliant ring"
+01-defender-a,K+D,quay end,1,143/158,21,13 (+Polished Shell),"Opening Blade, Bracing Coat, Suppliant ring"
+01-defender-a,K+D,harbour steps,2,164/164,33,14 (+Dawn Bulwark),"Opening Blade, Bracing Coat, Suppliant ring; HEART 8 BODY 3 MIND 5"
+01-defender-a,K+D,crane quay,2,149/164,42,15 (+Studded Guard),"Opening Blade, Bracing Coat, Suppliant ring"
+01-defender-a,K+D,harbour light pier,2,157/164,51,15 (took nothing),"Opening Blade, Bracing Coat, Suppliant ring"
+01-defender-a,K+D,the wreck (hazard),2,164/164,63,15,"potion +1; Opening Blade, Bracing Coat, Suppliant ring"
+01-defender-a,K+D,moored ship (rest),2,164/164,63,15 (Studded Guard+),"potion; Opening Blade, Bracing Coat, Suppliant ring"
+01-defender-a,K+D,"sea cave mouth -> cove (travel), back",2,164/164,63,15,"potion; Opening Blade, Bracing Coat, Suppliant ring"
+01-defender-a,K+D,long pier,3,170/170,75,15,"potion; Opening Blade, Bracing Coat, Suppliant ring; HEART 9 BODY 3 MIND 5"
+01-defender-a,K+D,pier end (cache),3,170/170,83,15,"potions: Greater, 2x Healing; grey gear + ring"
+01-defender-a,K+D,cove (before sea cave),3,170/170,83,15,potions Greater+2x Healing; grey gear + ring
+01-defender-a,K+D,sea cave (elite won),4,170/176,98,16 (+Steady Pulse),potions Greater+2x Healing; grey gear + ring; HEART up
+01-defender-a,K+D,fishermen camp (quest 1 done),4,170/176,98,16,"Ruby Signet worn (+5 heart, Owed in Blood), Suppliant ring, grey weapon+armor; 3 potions"
+01-defender-a,K+D,bridge approach,4,164/176,113,16,"Ruby Signet, Suppliant ring, grey weapon+armor; 3 potions"
+01-defender-a,K+D,town gate,5,?/182,128,16,"Ruby Signet, Suppliant ring, grey; 3 potions; HEART up"
+01-defender-a,K+D,harbour town (village),5,182/182,32,13,"Ruby Signet, Suppliant ring, grey weapon, Wreck-Salvor Harness; 3 potions; 7 dice faces honed; Shed the Shell+"
+01-defender-a,K+D,"back lanes (hazard, short)",5,178/182,32,13,"Ruby Signet, Suppliant ring, grey weapon, Wreck-Salvor Harness; 5 potions; Shed the Shell+"
+01-defender-a,K+D,upper town,5,182/182,55,13,"Ruby Signet, Suppliant ring, grey weapon, Wreck-Salvor Harness; 6 potions; Shed the Shell+"
+01-defender-a,K+D,cliff crossroads,5,170/182,100,13,"Ruby Signet, Suppliant ring, grey weapon, Wreck-Salvor Harness; 6 potions; Shed the Shell+"
+01-defender-a,K+D,cliff road (rest),5,170/182,100,13,same; Rose Wrap+
+01-defender-a,K+D,lighthouse path (elite),6,182/182,121,13,"same + Scavengers Coat in satchel; Rose Wrap+, Shed+"
+01-defender-a,K+D,lighthouse (quest 2 done),6,182/182,121,13,"Siphoning Blade, Harness, Ruby Signet, Suppliant ring; quest 3 key"
+01-defender-a,K+D,"clifftop chapel (hazard, short)",6,?/177,121,13,scarred -5 max VITAE; 8 potions
+01-defender-a,K+D,south fork,6,165/177,127,13,same; scarred max 177
+01-defender-a,K+D,"river meadow (hazard, short 55%)",6,160/177,127,13,9 potions
+01-defender-a,K+D,riverbank (cache),6,160/177,133,13,10 potions
+01-defender-a,K+D,"manor road (hazard, short 61%)",6,158/177,133,13,11 potions
+01-defender-a,K+D,walled manor (village),6,177/177,96,12,"Siphoning Blade, Harness, Ruby Signet, ring; 11 potions; Polished+, Shed+, Rose+"
+01-defender-a,K+D,west cliff road (rest),6,177/177,96,12,Rose Wrap++
+01-defender-a,K+D,keep causeway (elite),8,162/182,120,12,same; 11 potions
+01-defender-a,K+D,keep gate (quest 3 done),8,162/182,120,12,"Mirror Brooch worn (+5 MIND, Borrowed Light); quest 4 The Saint Beneath"
+01-defender-a,K+D,sea keep (boss),15,101/182,144,12,same; 11 potions; quest turn-in at River Bridge
+01-defender-a,K+D,"river bridge (quest 4 done, chapter end)",15,101/182,144,12,"Siphoning Blade, Wreck-Salvor Harness, Ruby Signet, Mirror Brooch, Suppliant ring; second Scavengers Coat in satchel"
+02-defender-b,K,start,1,158,0,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap (10)","Opening Blade, Bracing Coat, Suppliant's Ring"
+02-defender-b,K,after Quay-Crab (Gallows Crossroads),1,158,6,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap, Riposte (11)","Opening Blade, Bracing Coat, Suppliant's Ring"
+02-defender-b,K,after Coralback (Field Road),1,158,12,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap, Riposte, Shed the Shell (12)","Opening Blade, Bracing Coat, Suppliant's Ring"
+02-defender-b,K,after Net-Mender (Quay End),1,158,21,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap, Riposte, Shed the Shell, Studded Guard (13)","Opening Blade, Bracing Coat, Suppliant's Ring"
+02-defender-b,K,"after Harbour Steps, level 2",2,164,33,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap, Riposte, Shed the Shell, Studded Guard, Steady Pulse (14)","Opening Blade, Bracing Coat, Suppliant's Ring"
+02-defender-b,K,after Crane Quay,2,164,42,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap, Riposte, Shed the Shell, Studded Guard, Steady Pulse (14)","Opening Blade, Bracing Coat, Suppliant's Ring"
+02-defender-b,K,after Harbour Light Pier,2,154,51,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap, Riposte, Shed the Shell, Studded Guard, Steady Pulse (14)","Opening Blade, Bracing Coat, Suppliant's Ring"
+02-defender-b,K,after Moored Ship rest,2,155,51,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap+, Riposte, Shed the Shell, Studded Guard, Steady Pulse (14)","Opening Blade, Bracing Coat, Suppliant's Ring"
+02-defender-b,K,"after Sea Cave elite, level 3",3,144,66,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap+, Riposte, Shed the Shell, Studded Guard, Steady Pulse+ (14)","Opening Blade, Bracing Coat, Suppliant's Ring"
+02-defender-b,K,after step 1 turn-in,3,150,66,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap+, Riposte, Shed the Shell, Studded Guard, Steady Pulse+ (14)","Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet (worn)"
+02-defender-b,K,"after Long Pier, level 4",4,167,78,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap+, Riposte, Shed the Shell, Studded Guard, Steady Pulse+ (14)","Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet"
+02-defender-b,K,"after Pier End cache (took goods: Healing Potion, shillings)",4,173,86,same 14,same gear
+02-defender-b,K,after Bridge Approach win,4,160,101,same 14,same gear
+02-defender-b,K,"after Town Gate win, level 5",5,157,116,"15: Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap+, Riposte, Shed the Shell, Studded Guard, Steady Pulse+, Don the Brambles",same gear
+02-defender-b,K,"after Harbour Town: removed 2 Blows, Rose Wrap++, 2x Heart die hone, rest",5,182,95,"13: Blow x1, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap++, Riposte, Shed the Shell, Studded Guard, Steady Pulse+, Don the Brambles",same gear
+02-defender-b,K,after Back Lanes hazard (fell short),5,178,95,same 13,same gear
+02-defender-b,K,after Upper Town win,5,171,110,same 13,same gear
+02-defender-b,K,"after Cliff Crossroads, level 6",6,182,128,same 13,same gear
+02-defender-b,K,after Cliff Road: upgraded Shed the Shell,6,180,128,same 13 (Shed the Shell+),same gear
+02-defender-b,K,"after Lighthouse Path elite, level 7",7,188,149,same 13 (Steady Pulse++),same gear
+02-defender-b,K,"Lighthouse: step 2 done, Siphoning Blade to satchel, Paid Key",7,194,149,same 13,"gear + Siphoning Blade (satchel), Paid Key"
+02-defender-b,K,after West Cliff Road,7,194,149,same 13,"gear + Siphoning Blade (satchel), Paid Key"
+02-defender-b,K,"after Keep Causeway elite, level 8",8,188,173,same 13 (Steady Pulse+++),same
+02-defender-b,K,Keep Gate: step 3 done,8,196,173,same 13,+ Mirror Brooch (worn)
+02-defender-b,K,"after The Saint Beneath, level 15",15,197,197,same 13,same + Mirror Brooch
+03-blood-price-a,K+D,Gallows Crossroads (fight),1,158,6,"Blow x5, Ward x3, Word x2 + Rose Wrap, Siphon, Draw the Fever = 10 total (screen)",none seen beyond Suppliant Ring
+03-blood-price-a,K+D,Field Road (fight),1,155?,12,10 grey+starters + Draw the Fever = 11,Suppliant Ring; grey weapon/armor (not yet checked)
+03-blood-price-a,K+D,Quay End (fight),1,152,21,11,Suppliant Ring
+03-blood-price-a,K+D,Crane Quay (fight),2,155,30,11,Suppliant Ring; heart 8
+03-blood-price-a,K+D,Harbour Light Pier (fight),2,160,39,12,Suppliant Ring; heart 8
+03-blood-price-a,K+D,The Wreck (hazard),2,162,39,12,"+Healing Potion; 25/27 fell short, nothing lost"
+03-blood-price-a,K+D,Moored Ship (rest),2,162,39,12,upgraded Draw the Fever+
+03-blood-price-a,K+D,Sea Cave (elite),3,156,54,13,"Suppliant Ring; heart 8; +Open Vein, Draw the Fever+"
+03-blood-price-a,K+D,Fishermen Camp (quest 1),3,154,54,13,Suppliant Ring; Ruby Signet worn (heart +5 = 14)
+03-blood-price-a,K+D,Long Pier (fight),4,165,66,15,"Suppliant Ring, Ruby Signet; heart 15; +Steady Pulse"
+03-blood-price-a,K+D,Pier End (cache),4,176,66,16,"+Searing Mend (given, no choice)"
+03-blood-price-a,K+D,Harbour Steps (fight),4,171,78,16,"Suppliant Ring, Ruby Signet; heart 15"
+03-blood-price-a,K+D,Bridge Approach (fight),4,170,93,17,"Suppliant Ring, Ruby Signet; heart 15"
+03-blood-price-a,K+D,Town Gate (fight),5,176,108,17,"Suppliant Ring, Ruby Signet; heart 16"
+03-blood-price-a,K+D,Harbour Town (village),5,182,44,14,"Suppliant Ring, Ruby Signet; heart 16; +Transfusion, -3 Blow -1 Ward, Open Vein+, heart die honed x2"
+03-blood-price-a,K+D,Back Lanes (hazard),5,181,44,14,"16/18 fell short: +13 XP, minor potion, -1 VITAE"
+03-blood-price-a,K+D,Upper Town (fight),5,173,56,15,"Suppliant Ring, Ruby Signet; heart 16; +Siphon"
+03-blood-price-a,K+D,Cliff Crossroads (fight),6,182,74,16,"Suppliant Ring, Ruby Signet; heart 16; +Not Yet; level up pending"
+03-blood-price-a,K+D,Cliff Road (rest),6,188,74,16,heart 12+5; upgraded Draw the Fever; level point into Heart
+03-blood-price-a,K+D,Lighthouse Path (elite),7,194,95,17,heart 13+5; +Open Vein
+03-blood-price-a,K+D,Lighthouse (quest),7,194,95,17,+Siphoning Blade worn (off Opening Blade); Paid Key; +20 XP
+03-blood-price-a,K+D,South Fork (fight),7,194,101,17,took no card
+03-blood-price-a,K+D,River Meadow (hazard),7,188,101,17,"55% fell short: +19 XP, healing + minor potion, -VITAE"
+03-blood-price-a,K+D,Manor Road (hazard),7,183,101,17,"15% fell short: +8 XP, 2 healing potions, max VITAE scar -5"
+03-blood-price-a,K+D,Walled Manor (village),7,189,65,16,rest (6); Siphon+ (smith 5); removed Ward (25)
+03-blood-price-a,K+D,West Cliff Road (rest),7,189,65,15,upgraded Open Vein to +
+03-blood-price-a,K+D,Keep Causeway (elite),8,?,89,15,heart 14+5; took no card
+03-blood-price-a,K+D,Keep Gate (quest),8,188,89,15,"+Mirror Brooch worn (mind+5, Borrowed Light); quest 4 accepted: Saint Beneath"
+03-blood-price-a,K+D,Sea Keep (boss),14,?,113,15,Saint Beneath dead; +24 shillings +1280 XP; took no card
+03-blood-price-a,K+D,River Bridge (quest turn-in),15,134,?,15,"chapter ended; Scavenger's Coat to satchel; worn: Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, Mirror Brooch"
+04-blood-price-b,K,1 Gallows Crossroads,1,158/158,6,"Blow x3, Ward x2, Word x2, Siphon, Draw the Fever, Rose Wrap","Opening Blade, Bracing Coat, Suppliant's Ring"
+04-blood-price-b,K,2 Field Road,1,157/158,12,"Blow x3, Ward x2, Word x2, Siphon, Draw the Fever, Rose Wrap, Bloodletting","Opening Blade, Bracing Coat, Suppliants Ring"
+04-blood-price-b,K,3 Quay End,1,154/158,21,"Blow x3, Ward x2, Word x2, Siphon, Draw the Fever, Rose Wrap, Bloodletting","Opening Blade, Bracing Coat, Suppliants Ring"
+04-blood-price-b,K,4 Crane Quay,2,158/164,30,"Blow x3, Ward x2, Word x2, Siphon, Draw the Fever, Rose Wrap, Bloodletting","Opening Blade, Bracing Coat, Suppliants Ring"
+04-blood-price-b,K,5 Harbour Light Pier,2,161/164,39,"Blow x3, Ward x2, Word x2, Siphon, Draw the Fever, Rose Wrap, Bloodletting, Blood for Blood","Opening Blade, Bracing Coat, Suppliants Ring"
+04-blood-price-b,K,6 The Wreck (hazard),2,159/159,39,as stop 5 plus Minor Healing potion,"Opening Blade, Bracing Coat, Suppliants Ring"
+04-blood-price-b,K,7 Moored Ship (rest),2,159/159,39,"Blow x3, Ward x2, Word x2, Siphon, Draw the Fever, Rose Wrap, Bloodletting, Blood for Blood+","Opening Blade, Bracing Coat, Suppliants Ring"
+04-blood-price-b,K,8 Fishermens Camp,3,166/170,54,+Open Vein,"Opening Blade, Bracing Coat, Suppliants Ring, Ruby Signet"
+04-blood-price-b,K,9 Long Pier,4,151/170+,66,+Double-Edged (13 cards),"Opening Blade, Bracing Coat, Suppliants Ring, Ruby Signet"
+04-blood-price-b,K,10 Pier End (treasure),4,166/176,74,13 cards,"Opening Blade, Bracing Coat, Suppliants Ring, Ruby Signet; carried: Bulwark Mace; potions x2"
+04-blood-price-b,K,11 Harbour Steps,4,167/176,86,+Draw the Fever#2 (14),"Opening Blade, Bracing Coat, Suppliants Ring, Ruby Signet"
+04-blood-price-b,K,12 Bridge Approach,4,165/176,101,15 cards incl Blood for Blood x2,"Opening Blade, Bracing Coat, Suppliants Ring, Ruby Signet"
+04-blood-price-b,K,13 Town Gate,5,162/~188,116,15 cards,"Opening Blade, Bracing Coat, Suppliants Ring, Ruby Signet; Bulwark Mace carried; 2 potions"
+04-blood-price-b,K,14 Harbour Town,5,182/182,59,"13 cards: Blow x1, Ward x2, Word x2, Siphon, Draw the Fever x2, Rose Wrap, Bloodletting, Blood for Blood++, Blood for Blood, Open Vein, Double-Edged","Opening Blade, Bracing Coat, Suppliants Ring, Ruby Signet; Bulwark Mace carried; dice honed"
+04-blood-price-b,K,15 Back Lanes (hazard),5,178/182,59,13 cards,same + 3 potions
+04-blood-price-b,K,16 Upper Town,5,160/182,74,13 cards,same
+04-blood-price-b,K,17 Cliff Crossroads,6,154/~194,92,13 cards,same
+04-blood-price-b,K,18 Cliff Road (rest),6,188/188,92,13 cards,same
+04-blood-price-b,K,19 Lighthouse Path,7,188/188,113,13 cards,same
+04-blood-price-b,K,20 Lighthouse (quest 2 done),7,188/188,113,13 cards,"Opening Blade, Bracing Coat, Suppliants Ring, Ruby Signet; Siphoning Blade carried; keep key"
+04-blood-price-b,K,21 Fishing Hamlet,7,~181/194,134,14 cards incl Full Tally,same
+04-blood-price-b,K,22 Hamlet Rise,7,157/194,161,14 cards,same + potions
+04-blood-price-b,K,23 Keep Causeway (Half-Taken),9,191/194,185,15 cards (+Open Vein),same
+04-blood-price-b,K,24 Keep Gate (Paid Key turned in),9,191/194,185,15 cards,"+Mirror Brooch (+5 Mind, Borrowed Light) worn"
+04-blood-price-b,K,25 Sea Keep (Saint Beneath dead),15,94/206,209,15 cards,"Opening Blade, Bracing Coat, Suppliants Ring, Ruby Signet, Mirror Brooch"
+04-blood-price-b,K,26 River Bridge (chapter end),15,94/206,209,15 cards,Scavengers Coat to satchel; Bracing Coat still worn
+05-merciful-a,K+D,"Gallows Crossroads (bw, after Quay-Crab)",1,155,6,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap, Steady Pulse","Suppliant's Ring, Opening Blade, Bracing Coat"
+05-merciful-a,K+D,"Field Road (bw, after Coralback)",1,155,12,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap, Steady Pulse, Salve","Suppliant's Ring, Opening Blade, Bracing Coat"
+05-merciful-a,K+D,"Quay End (bw, after Net-Mender spared)",1,158,26,"Blow x3, Ward x2, Word, Word+, Draw the Fever, Siphon, Rose Wrap, Steady Pulse, Salve","Suppliant's Ring, Opening Blade, Bracing Coat"
+05-merciful-a,K+D,"Crane Quay (bw, after Quay-Crab)",1,158,35,"Blow x3, Ward x2, Word, Word+, Draw the Fever, Siphon, Rose Wrap, Steady Pulse, Salve, Overflowing Cup","Suppliant's Ring, Opening Blade, Bracing Coat"
+05-merciful-a,K+D,"Harbour Light Pier (bw, after Net-Mender, levelled HEART+1)",2,137,44,"Blow x3, Ward x2, Word, Word+, Draw the Fever, Siphon, Rose Wrap, Steady Pulse, Salve, Overflowing Cup, Grace Called Due","Suppliant's Ring, Opening Blade, Bracing Coat"
+05-merciful-a,K+D,The Wreck (hazard fell short 23/27),2,136,44,"Blow x3, Ward x2, Word, Word+, Draw the Fever, Siphon, Rose Wrap, Steady Pulse, Salve, Overflowing Cup, Grace Called Due","Suppliant's Ring, Opening Blade, Bracing Coat, 2 potions"
+05-merciful-a,K+D,"The Moored Ship (rest, upgraded Overflowing Cup)",2,136,44,"Blow x3, Ward x2, Word, Word+, Draw the Fever, Siphon, Rose Wrap, Steady Pulse, Salve, Overflowing Cup+, Grace Called Due","Suppliant's Ring, Opening Blade, Bracing Coat, 2 potions"
+05-merciful-a,K+D,"Sea Cave (bw, after Saltwick Swarm, HEART to 9)",3,168,59,"Blow x3, Ward x2, Word, Word+, Draw the Fever, Siphon, Rose Wrap, Steady Pulse, Salve, Overflowing Cup+, Grace Called Due, Absolve at Dawn","Suppliant's Ring, Opening Blade, Bracing Coat, 2 potions"
+05-merciful-a,K+D,"Fishermen Camp (quest 1 turned in, quest 2 accepted, Ruby Signet worn)",3,168,59,"Blow x3, Ward x2, Word, Word+, Draw the Fever, Siphon, Rose Wrap, Steady Pulse, Salve, Overflowing Cup+, Grace Called Due, Absolve at Dawn","Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat, 2 potions"
+05-merciful-a,K+D,"Long Pier (bw, after Brine-Widow)",3,164,71,"Blow x3, Ward x2, Word, Word+, Draw the Fever, Siphon, Rose Wrap, Steady Pulse, Salve, Overflowing Cup+, Grace Called Due, Absolve at Dawn","Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat, 2 potions"
+05-merciful-a,K+D,Pier End (cache: goods),3,164,79,same as before,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat, potions: Greater, Healing, Minor x2"
+05-merciful-a,K+D,"Harbour Steps (bw, after Coralback, HEART 10)",4,176,91,16 cards: + Sanctuary,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat, potions: Greater, Healing, Minor x2"
+05-merciful-a,K+D,"Bridge Approach (bw, after Bilge-Stalker)",4,175,106,"17 cards: + Sanctuary, Offer of Peace","Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat, potions: Greater, Healing, Minor x2"
+05-merciful-a,K+D,"Town Gate (bw, after Brine-Widow)",4,176,121,17 cards,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat, potions: Greater, Healing, Minor x2"
+05-merciful-a,K+D,"Harbour Town village (removed Blow x3, honed dice, upgraded Steady Pulse)",4,176,54,"14 cards: Ward x2, Word, Word+, Draw the Fever, Siphon, Rose Wrap, Steady Pulse+, Salve, Overflowing Cup+, Grace Called Due, Absolve at Dawn, Sanctuary, Offer of Peace","Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat, potions: Greater, Healing, Minor x2"
+05-merciful-a,K+D,Back Lanes (hazard passed 100%),4,176,86,14 cards,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat, potions: Greater x3, Healing, Minor x2"
+05-merciful-a,K+D,"Upper Town (bw, after Coralback, HEART 11)",5,182,101,15 cards: + Twin Mending,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat, potions: Greater x3, Healing, Minor x2"
+05-merciful-a,K+D,"Cliff Crossroads (bw, after Bilge-Stalker)",5,182,119,15 cards,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat, potions: Greater x3, Healing, Minor x2"
+05-merciful-a,K+D,"Cliff Road (rest, upgraded Cup to ++)",5,182,119,15 cards,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat, potions: Greater x3, Healing, Minor x2"
+05-merciful-a,K+D,"Lighthouse Path (bw, after The Wrecker, HEART 12)",6,170,140,16 cards: + Absolve at Dawn (2nd),"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat, potions: Greater x3, Healing, Minor x2"
+05-merciful-a,K+D,"The Lighthouse (quest 2 done: Paid Key, Siphoning Blade to satchel; quest 3 accepted)",6,170,140,16 cards,"worn: Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat; satchel: Siphoning Blade, Paid Key; potions x6"
+05-merciful-a,K+D,"Clifftop Chapel (hazard, fell short)",6,158,140,16 cards,"max VITAE 183 (scar -5 till rest); +Greater Healing, +Healing potions; +15 XP"
+05-merciful-a,K+D,Fishing Hamlet; Level 7,7,188,158,17 cards: + Vigil,HEART 13; potions x8 (GUESS: +2 from chapel)
+05-merciful-a,K+D,Hamlet Rise (spared Bilge-Stalker),7,194,185,17 cards: one Absolve at Dawn -> Shed the Shell,shillings 158+27=185 (GUESS)
+05-merciful-a,K+D,Tower Switchbacks (hazard cleared),7,194,197,17 cards,+Healing potion; +26 XP
+05-merciful-a,K+D,Old Watchtower (chest: card Stay the Hand),7,194,197,18 cards,-
+05-merciful-a,K+D,Boat Sheds (chest: forced Bloodletting),7,194,197,19 cards,-
+05-merciful-a,K+D,West Cliff Road (rest: upgraded Vigil),7,194,197,19 cards: Vigil+,-
+05-merciful-a,K+D,Keep Causeway (elite Wreckmaster); Level 8,8,194,221,20 cards: + Absolve at Dawn,Humbling Rod to satchel; HEART 14 (GUESS from point)
+05-merciful-a,K+D,The Keep Gate (quest 3 done: Mirror Brooch worn; quest 4 accepted),8,194,221,20 cards,"worn: Suppliants Ring, Ruby Signet, Mirror Brooch, Opening Blade, Bracing Coat"
+05-merciful-a,K+D,Level 9 (two banked points to HEART 15),9,206,221,20 cards,before Sea Keep; VITAE 199/206; keeping Opening Blade over Siphoning Blade/Humbling Rod
+05-merciful-a,K+D,Sea Keep (boss Saint Beneath won),14,206,245,20 cards,level 14 after +1280 XP
+06-merciful-b,K,start,1,158/158,0,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap","Opening Blade, Bracing Coat, Suppliant's Ring"
+06-merciful-b,K,1 Gallows Crossroads,1,158/158,6,+Offer of Peace (11),"Opening Blade, Bracing Coat, Suppliant's Ring"
+06-merciful-b,K,2 West Cliff Road rest,1,158/158,6,Draw the Fever upgraded (11 cards),"Opening Blade, Bracing Coat, Suppliant's Ring"
+06-merciful-b,K,3 Field Road,1,158/158,12,+Weight of Grace (12),"Opening Blade, Bracing Coat, Suppliant's Ring"
+06-merciful-b,K,4 Quay End,1,?,21,+Steady Pulse (13),"Opening Blade, Bracing Coat, Suppliant's Ring"
+06-merciful-b,K,5 Crane Quay,2,136/158,30,+Dawn Bulwark (14),"Opening Blade, Bracing Coat, Suppliant's Ring"
+06-merciful-b,K,6 Harbour Light Pier,2,161/164,39,+Absolve at Dawn (15),"Opening Blade, Bracing Coat, Suppliant's Ring"
+06-merciful-b,K,7 The Wreck hazard,2,159/164,39,"deck 15, +1 healing potion","Opening Blade, Bracing Coat, Suppliant's Ring"
+06-merciful-b,K,8 Moored Ship rest,2,159/164,39,Steady Pulse upgraded (15),"Opening Blade, Bracing Coat, Suppliant's Ring"
+06-merciful-b,K,9 Sea Cave elite,2,164/164,54,15 cards,"Opening Blade, Bracing Coat, Suppliant's Ring, Carapace Belt"
+06-merciful-b,K,10 Fishermen's Camp turn-in,2,?,54,"15 cards, step 1 done","Opening Blade, Bracing Coat, Suppliant's Ring, Carapace Belt, Ruby Signet"
+06-merciful-b,K,11 Long Pier,3,164/?,66,+Salve (16),"Opening Blade, Bracing Coat, Suppliant's Ring, Carapace Belt, Ruby Signet"
+06-merciful-b,K,12 Pier End cache + Harbour Steps,3,170/170,84,"17 cards (+Repaid in Kind, one Blow became Brace in Rime)","Opening Blade, Bracing Coat, Suppliant's Ring, Carapace Belt, Ruby Signet"
+06-merciful-b,K,"13 Bridge approach, Town Gate",3,167/170,114,19 cards,"Opening Blade, Bracing Coat, Suppliant's Ring, Carapace Belt, Ruby Signet"
+06-merciful-b,K,14 Harbour Town village,3,168/170,46,"18 cards (-1 Blow, Dawn Bulwark+, 6 die hones)","Opening Blade, Wreck-Salvor's Harness (worn), Suppliant's Ring, Carapace Belt, Ruby Signet"
+06-merciful-b,K,15 Upper Town,4,167/170,76,19 cards,"Opening Blade, Wreck-Salvor's Harness, Suppliant's Ring, Carapace Belt, Ruby Signet"
+06-merciful-b,K,16 Cliff Crossroads,4,170/176,79,19 cards,"Opening Blade, Wreck-Salvor's Harness, Suppliant's Ring, Carapace Belt, Ruby Signet"
+06-merciful-b,K,17 Lighthouse Path elite,6,159/?,100,20 cards (+Steady Pulse),"Opening Blade, Wreck-Salvor's Harness, Suppliant's Ring, Carapace Belt, Ruby Signet; Siphoning Blade in satchel"
+06-merciful-b,K,18 Lighthouse (step 2),6,171/188,100,"20 cards, keep key","same, second Siphoning Blade"
+06-merciful-b,K,19 Harbour Town (before Keep),6,188/188,65,"20 cards, Steady Pulse++","same; dice 3 tempered, gold die honed x3"
+06-merciful-b,K,20 Keep Causeway,7,188/188,89,20 cards,same
+06-merciful-b,K,"21 Keep Gate (step 3 turned in, step 4 accepted)",7,188/188,89,20 cards,Mirror Brooch to satchel; Ruby Signet kept
+06-merciful-b,K,22 Sea Keep (boss killed),14,165/188,113,21 cards (+Sanctuary),same
+07-elementalist-a,K+D,start,1,158,0,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap","Opening Blade, Bracing Coat, Suppliant's Ring"
+07-elementalist-a,K+D,Gallows Crossroads (fight 1),1,148,6,start + Repaid in Kind (11),"Opening Blade, Bracing Coat, Suppliant's Ring"
+07-elementalist-a,K+D,The Field Road (fight 2),1,158,12,"start + Repaid in Kind, Forfeit Strike (12)","Opening Blade, Bracing Coat, Suppliant's Ring"
+07-elementalist-a,K+D,The Quay End (fight 3),1,137,21,"start + Repaid in Kind, Forfeit Strike, Open Vein (13)","Opening Blade, Bracing Coat, Suppliant's Ring"
+07-elementalist-a,K+D,The Crane Quay (fight 4),2,129,30,"start + Repaid in Kind, Forfeit Strike, Open Vein (13)","Opening Blade, Bracing Coat, Suppliant's Ring"
+07-elementalist-a,K+D,Harbour Light Pier (fight 5),2,107,39,"start + Repaid in Kind, Forfeit Strike, Open Vein (13)","Opening Blade, Bracing Coat, Suppliant's Ring"
+07-elementalist-a,K+D,The Wreck (hazard),2,113,51,"start + Repaid in Kind, Forfeit Strike, Open Vein (13)","Opening Blade, Bracing Coat, Suppliant's Ring, 2 Minor Healing Potion"
+07-elementalist-a,K+D,The Moored Ship (rest: upgraded Forfeit Strike+),2,113,51,"13 cards, Forfeit Strike+","Opening Blade, Bracing Coat, Suppliant's Ring, 2 Minor Healing Potion"
+07-elementalist-a,K+D,The Sea Cave (elite),3,101,66,"13 cards, Forfeit Strike+, Open Vein+","Opening Blade, Bracing Coat, Suppliant's Ring, 2 Minor Healing Potion"
+07-elementalist-a,K+D,Fishermen's Camp (quest step 1 turned in),3,101,66,"13 cards, Forfeit Strike+, Open Vein+","Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, 2 Minor Healing Potion"
+07-elementalist-a,K+D,"Long Pier (fight 6, spared)",3,100,84,12 cards after Repaid exiled in fight; Ward replaced by Strike the Burning (13),"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, 2 Minor Healing Potion"
+07-elementalist-a,K+D,The Pier End (cache),3,100,92,13 cards,plus 1 Minor Healing Potion (3 total)
+07-elementalist-a,K+D,South Fork (fight 7),3,99,98,13 cards,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, 3 Minor Healing Potion"
+07-elementalist-a,K+D,Harbour Steps (fight 8),4,116,110,14 cards (+Open Vein),"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, 3 Minor Healing Potion"
+07-elementalist-a,K+D,"The Foothills (hazard, fell short 68%)",4,114,110,14 cards,plus 1 Greater Healing Potion
+07-elementalist-a,K+D,"The High Pass (cache, took card)",4,114,110,15 cards (+Scarred Resolve),plus 1 Greater Healing Potion
+07-elementalist-a,K+D,"The River Meadow (hazard, fell short 55%)",4,109,110,15 cards,+1 Minor Healing Potion
+07-elementalist-a,K+D,"The Riverbank (cache, took card)",4,109,110,16 cards (+Transfusion),plus 1 Greater Healing + Minor potions
+07-elementalist-a,K+D,"The Manor Road (hazard, fell short 69%)",4,107,110,16 cards,"+Healing Potion, +Greater Healing Potion"
+07-elementalist-a,K+D,"Walled Manor (village: rest, Bloodward Mail, remove Blow, upgrade Strike the Burning, hone Heart)",4,156,51,15 cards,Bloodward Mail replaces Bracing Coat
+07-elementalist-a,K+D,"Bridge Approach, River Bridge (quest), Town Gate (Brine-Widow)",5,130,81,16 cards (+Callus),"level 5, point into Body"
+07-elementalist-a,K+D,"Harbour Town (rest, Forfeit Strike, Stormcaller Staff, Strike the Burning++, temper Heart)",5,194,19,17 cards,"Stormcaller Staff (replaces Opening Blade), Bloodward Mail"
+07-elementalist-a,K+D,"Back Lanes (hazard, fell short 66%)",5,190,19,17 cards,+2 healing potions
+07-elementalist-a,K+D,"Upper Town (Coralback, spared)",5,185,42,"17 cards (Open Vein+ -> Absolve at Dawn, forced by Spare)",same gear
+07-elementalist-a,K+D,Cliff Crossroads (Bilge-Stalker),5,191,60,17 cards,14 XP to level 6
+07-elementalist-a,K+D,"Cliff Road (rest hut, upgraded Forfeit Strike)",5,191,60,17 cards,free upgrade
+07-elementalist-a,K+D,Lighthouse Path (elite The Wrecker beaten),6,164,81,17 cards,level 6 (point into Body)
+07-elementalist-a,K+D,"Lighthouse (quest: The Paid Key), equipped Stormcaller Staff + Bloodward Mail",6,176,81,17 cards,"Stormcaller Staff, Bloodward Mail, Siphoning Blade in satchel"
+07-elementalist-a,K+D,"Clifftop Chapel (hazard, 0%, scarred -5 max)",6,?,81,17 cards,+Minor Healing Potion
+07-elementalist-a,K+D,"Fishing Hamlet (Net-Mender, finished)",6,152,?,17 cards,toward Keep Gate
+07-elementalist-a,K+D,"Old Watchtower (cache, took card)",7,147,117,18 cards (+Bloodletting),toward Keep Gate
+07-elementalist-a,K+D,West Cliff Road (rest),7,?,117,18 cards,route to Keep Gate found
+07-elementalist-a,K+D,"Keep Gate (turn in key, Mirror Brooch worn)",9,136,141,19 cards (+Blood for Blood),"Mirror Brooch relic III, level 9"
+07-elementalist-a,K+D,Sea Keep (boss The Saint Beneath beaten),15,4,165,19 cards,turn in at River Bridge
+08-elementalist-b,K,Gallows Crossroads,1,158/158,6,11,"Opening Blade, Bracing Coat, Suppliant's Ring"
+08-elementalist-b,K,The Field Road,1,155/158,12,11,"Opening Blade, Bracing Coat, Suppliant's Ring"
+08-elementalist-b,K,The Quay End,1,143/158,21,11,"Opening Blade, Bracing Coat, Suppliant's Ring"
+08-elementalist-b,K,The Crane Quay,2,163/170,30,11,"Opening Blade, Bracing Coat, Suppliant's Ring"
+08-elementalist-b,K,The Harbour Light Pier,2,155/170,44,11,"Opening Blade, Bracing Coat, Suppliant's Ring"
+08-elementalist-b,K,The Wreck,2,155/170,56,11,"Opening Blade, Bracing Coat, Suppliant's Ring; 1 healing potion"
+08-elementalist-b,K,The Moored Ship,2,155/170,56,11,"Opening Blade, Bracing Coat, Suppliant's Ring; 1 healing potion"
+08-elementalist-b,K,The Sea Cave,3,154/170+,71,12,"Opening Blade, Bracing Coat, Suppliant's Ring; 1 healing potion"
+08-elementalist-b,K,Fishermen Camp,3,170/176,71,12,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 1 healing potion"
+08-elementalist-b,K,Town pier (Brine-Widow),3,153/176?,83,13,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 1 healing potion"
+08-elementalist-b,K,Pier End,3,149/176,91,13,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 3 healing potions"
+08-elementalist-b,K,Bridge Approach,4,139+/182?,136,13,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 3 healing potions"
+08-elementalist-b,K,Harbour Town,4,182/182,83,10,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 3 healing potions; dice honed"
+08-elementalist-b,K,Upper Town battle,5,158/182,98,10 cards,Opening Blade; Bracing Coat; Suppliant's Ring; Ruby Signet
+08-elementalist-b,K,Cliff Crossroads,5,177/188,125,10 cards,Opening Blade; Bracing Coat; Suppliant's Ring; Ruby Signet
+08-elementalist-b,K,Clifftop Chapel hazard,5,165/183,125,10 cards,Greater Healing Potion gained; -12 VITAE; scar -5 max until rest
+08-elementalist-b,K,Cliff Road rest (upgraded Blow),5,165/183,125,10 cards; Blow+,healing potions incl Greater
+08-elementalist-b,K,Lighthouse Path elite,6,155/188,146,10 cards; BfB upgraded (max 15),Opening Blade; Bracing Coat; Suppliant's Ring; Ruby Signet; no Elementalist relic offered
+08-elementalist-b,K,Lighthouse (quest step 2),6,163/194,146,10 cards,Siphoning Blade (worn); Opening Blade to satchel; Bracing Coat; Suppliant's Ring; Ruby Signet
+08-elementalist-b,K,Fishing Hamlet battle,6,165/194,164,10 cards,Siphoning Blade; Bracing Coat; Suppliant's Ring; Ruby Signet
+08-elementalist-b,K,Hamlet Rise battle,7,?,182,10 cards,level 7 (+1 Heart)
+08-elementalist-b,K,Tower Switchbacks hazard (fell short 94%),7,194/194,182,10 cards,+1 Greater Healing Potion
+08-elementalist-b,K,Old Watchtower cache,7,194/194,182,11 cards (+Raised Stakes),unchanged
+08-elementalist-b,K,West Cliff Road rest (upgraded Ward),7,194/194,182,11 cards; Ward+,unchanged
+08-elementalist-b,K,Keep Causeway elite,8,?,206,11 cards; BfB++,no relic offered
+08-elementalist-b,K,Keep Gate (quest step 3),8,?,206,11 cards,Mirror Brooch worn (+5 Mind; REFLECT signature); Scavenger's Coat pending
+08-elementalist-b,K,Sea Keep boss,15,89/194,230,11 cards,unchanged; boss dead
+09-cautious,K+D,start,1,158,0,"Draw the Fever, Blow x3, Siphon, Ward x2, Word x2, Rose Wrap","Opening Blade, Bracing Coat, Suppliant's Ring"
+09-cautious,K+D,after Quay-Crab (Gallows Crossroads),1,144,6,"Draw the Fever, Blow x3, Siphon, Ward x2, Word x2, Rose Wrap","Opening Blade, Bracing Coat, Suppliant's Ring"
+09-cautious,K+D,after Coralback (Field Road),1,156,12,"Draw the Fever, Blow x3, Siphon, Ward x2, Word x2, Rose Wrap, Sanctuary","Opening Blade, Bracing Coat, Suppliant's Ring"
+09-cautious,K+D,after Net-Mender (Quay End),1,156,21,"Draw the Fever, Blow x3, Siphon, Ward x2, Word x2, Rose Wrap, Sanctuary, Studded Guard","Opening Blade, Bracing Coat, Suppliant's Ring"
+09-cautious,K+D,"after Crane Quay, level 2 (BODY 4)",2,159,30,"Draw the Fever, Blow x3, Siphon, Ward x2, Word x2, Rose Wrap, Sanctuary, Studded Guard","Opening Blade, Bracing Coat, Suppliant's Ring"
+09-cautious,K+D,after Harbour Light Pier,2,163,39,"Draw the Fever, Blow x3, Siphon, Ward x2, Word x2, Rose Wrap, Sanctuary, Studded Guard, Crack the Armour","Opening Blade, Bracing Coat, Suppliant's Ring"
+09-cautious,K+D,"after The Wreck hazard (cleared, +minor potion)",2,169,51,"Draw the Fever, Blow x3, Siphon, Ward x2, Word x2, Rose Wrap, Sanctuary, Studded Guard, Crack the Armour","Opening Blade, Bracing Coat, Suppliant's Ring; 1 Minor Healing potion"
+09-cautious,K+D,after Moored Ship rest (Ward upgraded),2,169,51,"Draw the Fever, Blow x3, Siphon, Ward+, Ward, Word x2, Rose Wrap, Sanctuary, Studded Guard, Crack the Armour","Opening Blade, Bracing Coat, Suppliant's Ring; 1 Minor Healing potion"
+09-cautious,K+D,after Long Pier,2,166,63,"Draw the Fever, Blow x3, Siphon, Ward+, Ward, Word x2, Rose Wrap, Sanctuary, Studded Guard, Crack the Armour","Opening Blade, Bracing Coat, Suppliant's Ring; 1 Minor Healing potion"
+09-cautious,K+D,"after Pier End cache + Harbour Steps, level 3 (BODY 5)",3,165,75,"Draw the Fever, Blow x3, Siphon, Ward+, Ward, Word x2, Rose Wrap, Sanctuary, Studded Guard, Crack the Armour, Hastened Reckoning","Opening Blade, Bracing Coat, Suppliant's Ring; 1 Minor Healing potion"
+09-cautious,K+D,after Bridge Approach,3,180,90,"Draw the Fever, Blow x3, Siphon, Ward+, Ward, Word x2, Rose Wrap, Sanctuary, Studded Guard, Crack the Armour, Hastened Reckoning","Opening Blade, Bracing Coat, Suppliant's Ring; 1 Minor Healing potion"
+09-cautious,K+D,"after Town Gate, level 4 (BODY 6)",4,194,105,"Draw the Fever, Blow x3, Siphon, Ward+, Ward, Word x2, Rose Wrap, Sanctuary, Studded Guard, Crack the Armour, Hastened Reckoning","Opening Blade, Bracing Coat, Suppliant's Ring; 1 Minor Healing potion"
+09-cautious,K+D,"after Harbour Town (9 honed, 3 tempered, Sanctuary+, Siphoning Blade bought and worn)",4,194,18,"Draw the Fever, Blow x3, Siphon, Ward+, Ward, Word x2, Rose Wrap, Sanctuary+, Studded Guard, Crack the Armour, Hastened Reckoning","Siphoning Blade, Bracing Coat, Suppliant's Ring; 1 Minor Healing potion; Opening Blade carried"
+09-cautious,K+D,after The Sea Cave elite,4,194,33,"Draw the Fever, Blow x3, Siphon, Ward+, Ward, Word x2, Rose Wrap, Sanctuary+, Studded Guard, Crack the Armour, Hastened Reckoning, Steady Pulse","Siphoning Blade, Bracing Coat, Suppliant's Ring; 1 Minor Healing potion; Opening Blade carried"
+09-cautious,K+D,"after Fishermen camp turn-in (step 1), Ruby Signet worn, level 5 (MIND 6)",5,200,33,same as previous + Steady Pulse,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 1 Minor Healing potion; Opening Blade carried"
+09-cautious,K+D,"after Back Lanes hazard (fell short 66%, -4 VITAE, +2 potions)",5,196,33,same as previous + Steady Pulse,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 2 Minor Healing potions, 1 Healing potion; Opening Blade carried"
+09-cautious,K+D,"after Upper Town (spared: +23 shillings, Siphon+)",5,197,56,"Draw the Fever, Blow x3, Siphon+, Ward+, Ward, Word x2, Rose Wrap, Sanctuary+, Studded Guard, Crack the Armour, Hastened Reckoning, Steady Pulse","Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 2 Minor Healing potions, 1 Healing potion; Opening Blade carried"
+09-cautious,K+D,after Cliff Crossroads,5,187,74,same as previous,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 2 Minor Healing potions, 1 Healing potion; Opening Blade carried"
+09-cautious,K+D,after Cliff Road rest (Steady Pulse+),5,190,74,"Draw the Fever, Blow x3, Siphon+, Ward+, Ward, Word x2, Rose Wrap, Sanctuary+, Studded Guard, Crack the Armour, Hastened Reckoning, Steady Pulse+","Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 2 Minor Healing potions, 1 Healing potion; Opening Blade carried"
+09-cautious,K+D,"after Lighthouse Path elite, level 6 (BODY +1)",6,197,95,"Draw the Fever, Blow x3, Siphon+, Ward+, Ward, Word x2, Rose Wrap, Sanctuary+, Studded Guard, Crack the Armour, Hastened Reckoning, Steady Pulse+, Steady Pulse","Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 2 Minor Healing potions, 1 Healing potion; Opening Blade carried"
+09-cautious,K+D,"after The Lighthouse (step 2: Siphoning Blade dup, +20 XP, Paid Key)",6,212,95,16 cards,"Siphoning Blade x2, Bracing Coat, Suppliant's Ring, Ruby Signet; 2 Minor Healing potions, 1 Healing potion; Opening Blade carried; The Paid Key"
+09-cautious,K+D,"after South Fork, level 7",7,?,101,16 cards,"Siphoning Blade x2, Bracing Coat, Suppliant's Ring, Ruby Signet; 2 Minor Healing potions, 1 Healing potion; Opening Blade carried; The Paid Key"
+09-cautious,K+D,"after River Meadow hazard (55%, -5 VITAE)",7,219,101,16 cards,"Siphoning Blade x2, Bracing Coat, Suppliant's Ring, Ruby Signet; 3 Minor Healing potions, 1 Healing potion; Opening Blade carried; The Paid Key"
+09-cautious,K+D,"after Manor Road hazard (46%, -3 VITAE, scarred -5 max)",7,216,101,16 cards,"Siphoning Blade x2, Bracing Coat, Suppliant's Ring, Ruby Signet; 4 Minor Healing potions, 1 Healing potion; Opening Blade carried; The Paid Key"
+09-cautious,K+D,"after Walled Manor (rest, Sanctuary++, Mending Vestments, removed 1 Blow)",7,219,45,"Draw the Fever, Blow x2, Siphon+, Ward+, Ward, Word x2, Rose Wrap, Sanctuary++, Studded Guard, Crack the Armour, Hastened Reckoning, Steady Pulse+, Steady Pulse","Siphoning Blade, Mending Vestments, Suppliant's Ring, Ruby Signet; 4 Minor Healing potions, 1 Healing potion; Opening Blade + Bracing Coat carried; The Paid Key"
+09-cautious,K+D,after West Cliff Road rest (Crack the Armour+),7,219,45,same,same
+09-cautious,K+D,"after Keep Causeway elite, level 8",8,224,69,"Draw the Fever, Blow x2, Siphon+, Ward+, Ward, Word x2, Rose Wrap, Sanctuary++, Studded Guard, Crack the Armour+, Hastened Reckoning, Steady Pulse+, Steady Pulse","Siphoning Blade, Mending Vestments, Suppliant's Ring, Ruby Signet; 4 Minor Healing potions, 1 Healing potion; The Paid Key"
+09-cautious,K+D,"after Keep Gate turn-in (step 3): Mirror Brooch worn, +20 XP",8,?,69,same,"Siphoning Blade, Mending Vestments, Suppliant's Ring, Ruby Signet, Mirror Brooch; 4 Minor Healing potions, 1 Healing potion"
+09-cautious,K+D,after the Saint Beneath,15,189,93,"Draw the Fever, Blow x2, Siphon+, Ward+, Ward, Word x2, Rose Wrap, Sanctuary++, Studded Guard, Crack the Armour+, Hastened Reckoning, Steady Pulse+, Steady Pulse","Siphoning Blade x2, Mending Vestments, Suppliant's Ring, Ruby Signet, Mirror Brooch; 4 Minor Healing potions, 1 Healing potion"
+09-cautious,K+D,after River Bridge turn-in (chapter end),15,192,93,same,same + Scavenger's Coat in the satchel
+10-reckless,K,after Gallows Crossroads fight,1,152,6,11: 10 starting + Mended Wrath,"Opening Blade, Bracing Coat (assumed, not verified)"
+10-reckless,K,after Field Road fight,1,158,12,"12: +Mended Wrath, +Blood for Blood","Opening Blade, Bracing Coat (assumed)"
+10-reckless,K,after Quay End fight,1,135,21,13: +Slow Drip,"Opening Blade, Bracing Coat (assumed)"
+10-reckless,K,after Crane Quay fight + level-up,2,136,30,14: +Forfeit Strike,"Opening Blade, Bracing Coat (assumed)"
+10-reckless,K,after Harbour Light Pier fight,2,105,39,15: +Grace Called Due,"Opening Blade, Bracing Coat (assumed)"
+10-reckless,K,after Wreck hazard (cleared),2,?,?,15,Greater Healing Potion x2
+10-reckless,K,after Moored Ship upgrade,2,101,51,15: Blood for Blood+,Greater Healing Potion x2
+10-reckless,K,"after Sea Cave elite, level 3",3,96,66,16: +Blood for Blood,"Opening Blade, Bracing Coat, Suppliant's Ring; Greater Healing x2"
+10-reckless,K,after Fishermen Camp turn-in,3,96,66,16,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; Greater Healing x2"
+10-reckless,K,"after Long Pier, level 4",4,82,78,16,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; Greater Healing x2"
+10-reckless,K,after Pier End cache,4,82,86,16,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; Flame Guard (unworn); Greater Healing x3, Minor x1"
+10-reckless,K,after Harbour Steps,4,48,98,16,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; Flame Guard (unworn); Greater Healing x3, Minor x1"
+10-reckless,K,after potion,4,127,98,16,"Greater Healing x2, Minor x1"
+10-reckless,K,after Bridge Approach,4,108,113,16,"Greater Healing x2, Minor x1"
+10-reckless,K,"after Town Gate, level 5",5,89,128,16,"Greater Healing x2, Minor x1"
+10-reckless,K,after Back Lanes hazard (fell short),5,85,128,16,"Healing Potion x2, Greater x2, Minor x1"
+10-reckless,K,after Harbour Town village,5,85,94,15: Ward removed; Blood for Blood+ x2; dice honed x8,"Healing x2, Greater x2, Minor x1"
+10-reckless,K,after Upper Town,5,77,109,15,"Healing x2, Greater x2, Minor x1"
+10-reckless,K,"after Cliff Crossroads, level 6, potion",6,137,127,15,"Greater x1, Healing x2, Minor x1"
+10-reckless,K,after Cliff Road (accidental rest),6,192,127,15,"Greater x1, Healing x2, Minor x1"
+10-reckless,K,after Lighthouse (step 2),7,168,148,15,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, keep key"
+10-reckless,K,after Clifftop Chapel hazard (fell short),7,156,148,15,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, keep key"
+10-reckless,K,after River Meadow hazard (fell short),7,137,154,15,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, keep key"
+10-reckless,K,after Manor Road hazard,7,137,166,15,"Greater x2, Healing x2, Minor x3"
+10-reckless,K,after Walled Manor village,7,137,148,15: Forfeit Strike+ upgraded; dice tempered,"Greater x2, Healing x2, Minor x3"
+10-reckless,K,after West Cliff Road upgrade,7,137,148,15: Blood for Blood++,"Greater x2, Healing x2, Minor x3"
+10-reckless,K,"after Keep Causeway elite, level 9",9,172,172,15,"Greater x2, Healing x2, Minor x3"
+10-reckless,K,after Keep Gate (step 3),9,172,172,15,+ Mirror Brooch worn; 3 relics
+10-reckless,K,before boss,9,232,172,15,"Greater x1, Healing x2, Minor x2; Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, Mirror Brooch"
+11-completionist,K+D,start (windmill),1,158/158,0,"Draw the Fever, Siphon, Rose Wrap, Blow x3, Ward x2, Word x2","Opening Blade, Bracing Coat, Suppliant's Ring"
+11-completionist,K+D,Gallows Crossroads,1,148/158,6,"Draw the Fever, Siphon, Rose Wrap, Blow x3, Ward x2, Word x2, Hedge Strike","Opening Blade, Bracing Coat, Suppliant's Ring"
+11-completionist,K+D,The South Fork,1,148/158,12,"Draw the Fever, Siphon, Rose Wrap, Blow x3, Ward x2, Word x2, Hedge Strike, Thorn Lash","Opening Blade, Bracing Coat, Suppliant's Ring"
+11-completionist,K+D,River Meadow (hazard),1,147/153,12,same as South Fork + Thorn Lash,same; 2 Healing Potions gained
+11-completionist,K+D,Riverbank (cache),1,147/153,12,+ Hastened Reckoning (card side taken),same; 2 Healing Potions
+11-completionist,K+D,Manor Road (hazard),1,143/148,12,same,same; 3 Healing Potions
+11-completionist,K+D,Walled Manor (village),1,143/148,1,"Draw the Fever+, Siphon, Rose Wrap, Blow x3, Ward x2, Word x2, Hedge Strike, Thorn Lash, Hastened Reckoning",same; wild die honed twice (1 BOON 3 MANA 2 MISS)
+11-completionist,K+D,Foothills (hazard),1,142/148,1,same,same; 4 Healing Potions
+11-completionist,K+D,High Pass (cache),1,142/148,7,same,"Bulwark Mace (equipped), Bracing Coat, Suppliant's Ring; 5 Healing Potions"
+11-completionist,K+D,Field Road,1,145/148,13,+ Forfeit Strike,same; 5 Healing Potions
+11-completionist,K+D,Quay End,2,160/170,22,+ Polished Shell (17 cards),"Bulwark Mace, Bracing Coat, Suppliant's Ring; 5 Healing Potions"
+11-completionist,K+D,Crane Quay,2,160/170,31,17 cards,same
+11-completionist,K+D,Harbour Light Pier,2,152/170,40,17 cards,same
+11-completionist,K+D,The Wreck (hazard),2,143/170,40,17 cards,same; potions + 2 minor
+11-completionist,K+D,Harbour Steps,3,160/176,52,17 cards,"Bulwark Mace, Bracing Coat, Suppliant's Ring; 7 potions"
+11-completionist,K+D,Bridge Approach,3,173/176,67,18 cards: +Draw the Fever,same
+11-completionist,K+D,Town Gate,3,176/176,82,18 cards,same
+11-completionist,K+D,Harbour Town (village),3,176/176,1,"17 cards: Siphon+, removed Hastened Reckoning","bought Siphoning Blade (to equip), Bracing Coat, Suppliant's Ring; dice honed 7, tempered 2"
+11-completionist,K+D,Back Lanes (hazard),3,172/176,1,17 cards,"Siphoning Blade, Bracing Coat, Suppliant's Ring; potions 8+4 minor"
+11-completionist,K+D,Upper Town,4,188/188,16,17 cards,"Siphoning Blade, Bracing Coat, Suppliant's Ring"
+11-completionist,K+D,Cliff Crossroads,4,188/188,34,17 cards,same
+11-completionist,K+D,Clifftop Chapel (hazard),4,171/183,34,17 cards,same; + greater healing potion
+11-completionist,K+D,Cliff Road (rest),4,175/183,34,17 cards: Siphon++,same
+11-completionist,K+D,Lighthouse Path,6,200/206,55,17 cards,"Siphoning Blade, Bracing Coat, Suppliant's Ring; Flame Guard (satchel)"
+11-completionist,K+D,Lighthouse (early visit),6,200/206,55,17 cards,same
+11-completionist,K+D,Fishing Hamlet,6,206/206,73,17 cards,same
+11-completionist,K+D,Boat Sheds (cache),6,206/206,85,17 cards,"same; + healing + minor potion, +12 shillings"
+11-completionist,K+D,Hamlet Rise,6,202/206,103,17 cards,same
+11-completionist,K+D,Tower Switchbacks (hazard),6,201/206,103,17 cards,same; + greater potion
+11-completionist,K+D,Old Watchtower (cache),6,201/206,115,17 cards,same; + 2 greater potions
+11-completionist,K+D,The Moored Ship (rest),6,200/206,115,17 cards: Thorn Lash+,same
+11-completionist,K+D,Long Pier,7,218/218,127,17 cards,same
+11-completionist,K+D,Sea Cave,8,218/218,150,17 cards,same; + Stormcaller Staff (satchel)
+11-completionist,K+D,Fishermen's Camp (quest 1 done),8,217/218,150,17 cards,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; Stormcaller Staff, Flame Guard (satchel)"
+11-completionist,K+D,Lighthouse Path (elite rematch),9,226/236,171,18 cards: + Steady Pulse,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; satchel + Humbling Rod"
+11-completionist,K+D,The Lighthouse (quest step 2 paid),9,226/236,171,18 cards,"same; satchel + second Siphoning Blade, The Paid Key"
+11-completionist,K+D,"Windmill node, black road refused (end)",9,226/236,171,18 cards,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; satchel: The Paid Key"
+11-completionist,K+D,West Cliff Road (rest),9,226/236,171,18 cards: Blow+,same
+11-completionist,K+D,The Keep Gate (quest 3 done),10,242/242,195,18 cards,same + Mirror Brooch (relic III)
+11-completionist,K+D,The Sea Keep (boss beaten),16,197/242,219,18 cards,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, Mirror Brooch"
+11-completionist,K+D,Far Bank (chapter 1 end),16,197/242,219,18 cards,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, Mirror Brooch; satchel + Scavenger's Coat"
+12-rusher,K,Gallows Crossroads,1,155/158,6,10,starting gear (not yet read)
+12-rusher,K,Field Road,1,158/158,12,10,starting gear
+12-rusher,K,Quay End,1,155/158,21,11,starting gear
+12-rusher,K,Crane Quay,2,144/158,30,11,starting gear
+12-rusher,K,Harbour Light Pier,2,151/170,39,11,starting gear
+12-rusher,K,Wreck (hazard),2,151/170,51,11,+healing potion
+12-rusher,K,Moored Ship (rest),2,147/170,51,11,"Thorn Lash+, healing potion"
+12-rusher,K,The Sea Cave (elite),3,153/170,66,12,"Thorn Lash+, Blood for Blood, healing potion"
+12-rusher,K,Fishermen Camp (quest 1 done),3,153/170,66,12,"Ruby Signet (worn), Thorn Lash+, Blood for Blood, healing potion"
+12-rusher,K,Harbour pier east (fight),4,131/?,78,12,"Ruby Signet, Thorn Lash+, Blood for Blood, healing potion"
+12-rusher,K,The Pier End (cache),4,140/182,86,12,+minor healing potion
+12-rusher,K,Harbour steps (fight),4,115/182,110,12,"Ruby Signet, Thorn Lash+, Blood for Blood"
+12-rusher,K,Bridge Approach (fight),4,118/182,125,12,"Ruby Signet, Thorn Lash+, Blood for Blood"
+12-rusher,K,Town Gate (fight),5,88/?,128,12,"Ruby Signet, Thorn Lash+, Blood for Blood"
+12-rusher,K,Harbour Town (village),5,141/188,91,11,"Ruby Signet, Rose Wrap+, Thorn Lash+, Blood for Blood, 7 die faces honed, 1 Blow removed"
+12-rusher,K,Back Lanes (hazard fail),5,140/188,86,11,+2 greater healing potions
+12-rusher,K,Upper town (fight),5,109/188,106,11,"Ruby Signet, Rose Wrap+, Thorn Lash+, Blood for Blood, 2 greater potions"
+12-rusher,K,Cliff Crossroads (fight),6,88/?,124,11,"Ruby Signet, Rose Wrap+, Thorn Lash+, Blood for Blood, 2 greater potions"
+12-rusher,K,Cliff-top rest (upgrade + potion),6,167/194,124,11,"Ruby Signet, Rose Wrap++, Thorn Lash+, Blood for Blood, 1 greater + 2 small potions"
+12-rusher,K,Lighthouse Path (elite),6,129/?,145,11,"Ruby Signet, Elementalist Brooch, Rose Wrap++, Thorn Lash+, Blood for Blood"
+12-rusher,K,Lighthouse (quest 2 done),6,129/194,145,11,"Siphoning Blade, Ruby Signet, Elementalist Brooch"
+12-rusher,K,South Fork (fight),6,147/194,151,12,+Blood for Blood (2nd copy)
+12-rusher,K,River Meadow (hazard fail),6,152/194,151,12,+1 minor +1 greater potion
+12-rusher,K,Manor Road (hazard 92%),6,152/194,151,12,"potions: greater x3?, healing, minor"
+12-rusher,K,Walled Manor (village),6,194/194,?,11,"Siphoning Blade, Ruby Signet, Elementalist Brooch, Rose Wrap++, Thorn Lash+, Blood for Blood+ and 1 more, dice honed/tempered"
+12-rusher,K,West Cliff Road (rest: upgrade),6,194/194,94,11,"Blood for Blood++ (+ second copy), Rose Wrap++, Thorn Lash+"
+12-rusher,K,Keep Causeway (elite),7,173/?,118,11,"Siphoning Blade, Ruby Signet, Elementalist Brooch"
+12-rusher,K,Keep Gate (quest 3 done),7,200?/200,118,11,"Mirror Brooch (satchel, unreachable), Elementalist Brooch"
+13-saver,K+D,after Gallows Crossroads,1,158/158,6,"Blow x?/Ward x?/Word x?/Siphon/Draw the Fever/Rose Wrap (10 cards, start deck)",Suppliant ring; grey weapon and armor (not checked)
+13-saver,K+D,after Field Road,1,158/158,12,"start deck, 10 cards",Suppliant ring; grey weapon and armor (not checked)
+13-saver,K+D,after Quay End,1,154/158,21,start deck + Steady Pulse (11),Suppliant ring; grey weapon and armor (not checked)
+13-saver,K+D,after Harbour Steps,2,164/164,33,start deck + Steady Pulse (11),Suppliant ring; grey weapon and armor (not checked)
+13-saver,K+D,after Bridge Approach,2,161/164,48,start deck + Steady Pulse (11),Suppliant ring; grey weapon and armor (not checked)
+13-saver,K+D,after Town Gate,2,164/164,71,"start deck + Steady Pulse, Siphon+ (11)",Suppliant ring; grey weapon and armor (not checked)
+13-saver,K+D,Harbour Town village,2,164/164,61,"start deck - Rose Wrap, + Steady Pulse, Siphon+, Draw the Fever+ (10)",Suppliant ring; grey weapon and armor
+13-saver,K+D,after Crane Quay,2,164/164,70,10 cards,Suppliant ring; grey weapon and armor
+13-saver,K+D,after Harbour Light Pier,3,170/170,79,10 cards,Suppliant ring; grey weapon and armor
+13-saver,K+D,Moored Ship rest,3,170/170,79,10 cards (Siphon++),Suppliant ring; grey weapon and armor
+13-saver,K+D,after Long Pier,3,170/170,91,10 cards,Suppliant ring; grey weapon and armor
+13-saver,K+D,Pier End cache,3,170/170,99,10 cards,"Suppliant ring; grey weapon and armor; potions Minor x2, Greater x1"
+13-saver,K+D,Sea Cave,3,170/170,122,"10 cards (Siphon++, Ward+)","Suppliant ring; grey weapon and armor; potions Minor x2, Greater x1"
+13-saver,K+D,Fishermen's Camp (quest 1 done),3,170/170,122,"10 cards (Siphon++, Ward+)","Suppliant ring, Ruby Signet (worn); grey weapon and armor; potions Minor x2, Greater x1"
+13-saver,K+D,after Upper Town,4,176/176,137,10 cards,"Suppliant ring, Ruby Signet; grey pair; potions Minor x4, Greater x1"
+13-saver,K+D,after Cliff Crossroads,4,176/176,155,10 cards,"Suppliant ring, Ruby Signet; grey pair; potions Minor x4, Greater x1"
+13-saver,K+D,Cliff Road rest,4,176/176,155,10 cards (Pulse+),"Suppliant ring, Ruby Signet; grey pair; potions Minor x4, Greater x1"
+13-saver,K+D,after Lighthouse Path,4,176/176,187,10 cards,"Suppliant ring, Ruby, Bleeding Signet; grey pair; potions Minor x4, Greater x1"
+13-saver,K+D,Lighthouse (quest 2 done),4,176/176,187,10 cards,"Siphoning Blade, Bracing Coat, Suppliant ring, Ruby Signet, Bleeding Signet; potions Minor x4, Greater x1; Paid Key"
+13-saver,K+D,West Cliff Road rest,4,176/176,187,10 cards (Pulse++),"Siphoning Blade, Bracing Coat, 3 relics; potions Minor x4, Greater x1"
+13-saver,K+D,after Keep Causeway,6,188/188,211,10 cards,"Siphoning Blade, Bracing Coat, 3 relics; potions Minor x4, Greater x1"
+13-saver,K+D,Keep Gate (quest 3 done),6,188/188,211,10 cards,"Siphoning Blade, Bracing Coat, 3 relics; Mirror Brooch in satchel; potions Minor x4, Greater x1"
+13-saver,K+D,after Saint defeat 1,6,1/188,211,10 cards,"Siphoning Blade, Bracing Coat, 3 relics; Mirror Brooch in satchel; potions Minor x4, Greater x1"
+13-saver,K+D,"Harbour Town inn after defeat (4 visits, 24 sh)",6,188/188,187,10 cards,"Siphoning Blade, Bracing Coat, 3 relics; Mirror Brooch in satchel; potions Minor x5, Greater x1"
+13-saver,K+D,"before Saint attempt 3 (shop, smith, inn)",6,188/188,94,"10 cards: Ward and Ward+ out, Cornered and Loose the Barbs in, Blow upgraded; dice honed 9 faces","Siphoning Blade, Bracing Coat, 3 relics; Mirror Brooch in satchel; potions Minor x5, Greater x1"
+13-saver,K+D,after Saint defeat 3 (run over),6,1/188,94,10 cards,"Siphoning Blade, Bracing Coat, 3 relics; Mirror Brooch in satchel; potions Minor x5, Greater x1"
+14-spender,K,"Gallows Crossroads (bw, fight 1)",1,146/158,?,10,"Bulwark Mace, Bracing Coat, Suppliants Ring"
+14-spender,K,Field Road (fight 2),1,158/158,15,11,"Bulwark Mace, Bracing Coat, Suppliants Ring"
+14-spender,K,Quay End (fight 3),1,153/158,24,11,"Bulwark Mace, Bracing Coat, Suppliants Ring"
+14-spender,K,Crane Quay (fight 4),1,157/158,33,12,"Bulwark Mace, Bracing Coat, Suppliants Ring"
+14-spender,K,Harbour Light Pier (fight 5),2,170/170,42,14,"Bulwark Mace, Bracing Coat, Suppliants Ring"
+14-spender,K,The Wreck (hazard),2,170/170,54,14,"Bulwark Mace, Bracing Coat, Suppliants Ring; +2 potions"
+14-spender,K,Moored Ship (rest: upgrade),2,170/170,54,14,"Bulwark Mace, Bracing Coat, Suppliants Ring; Crack the Armour+"
+14-spender,K,"Sea Cave (elite, fight 6)",3,182/182,69,15,"Bulwark Mace, Bracing Coat, Suppliants Ring; 2 potions"
+14-spender,K,Fishermens Camp (quest 1 done),3,182/182,69,15,"Bulwark Mace, Bracing Coat, Suppliants Ring, Ruby Signet; 2 potions"
+14-spender,K,Long Pier (fight 7),3,180/182,81,16,"Bulwark Mace, Bracing Coat, Suppliants Ring, Ruby Signet; 2 potions"
+14-spender,K,Harbour Steps (fight 8),4,194/194,101,18,"Bulwark Mace, Bracing Coat, Suppliants Ring, Ruby Signet; 4 potions"
+14-spender,K,Bridge Approach (fight 9),4,191/194,116,19,"Bulwark Mace, Bracing Coat, Suppliants Ring, Ruby Signet; 4 potions"
+14-spender,K,Town Gate (fight 10),5,206/206,131,19,"Bulwark Mace, Bracing Coat, Suppliants Ring, Ruby Signet; 4 potions"
+14-spender,K,Harbour Town (village),5,206/206,4,19,"Bulwark Mace, Wreck-Salvors Harness (worn), Suppliants Ring, Ruby Signet; Mending Vestments, Bracing Coat spare; 4 potions; 9 die faces honed, 2 tempered, Blow+"
+14-spender,K,Back Lanes (hazard failed),5,200/206,4,19,"Bulwark Mace, Wreck-Salvors Harness, Suppliants Ring, Ruby Signet; 5 potions"
+14-spender,K,Upper Town (fight 11),5,203/206,19,19,"Bulwark Mace, Wreck-Salvors Harness, Suppliants Ring, Ruby Signet; 5 potions"
+14-spender,K,Cliff Crossroads (fight 12),5,206/206,37,19,"Bulwark Mace, Wreck-Salvors Harness, Suppliants Ring, Ruby Signet; 5 potions"
+14-spender,K,Cliff Road (rest: upgrade Blow),5,204/206,37,19,"Bulwark Mace, Wreck-Salvors Harness, Suppliants Ring, Ruby Signet; 5 potions; Blow+ x2"
+14-spender,K,"Lighthouse Path (elite, fight 13)",7,220/224,58,19,"Bulwark Mace, Wreck-Salvors Harness, Suppliants Ring, Ruby Signet; 5 potions"
+14-spender,K,Lighthouse (quest 2 done),7,220/224,58,19,"Bulwark Mace, Siphoning Blade spare, Wreck-Salvors Harness, Suppliants Ring, Ruby Signet, Paid Key"
+14-spender,K,Clifftop Chapel (hazard failed),7,203/219,58,19,same gear; max VITAE scarred -5; 6 potions
+14-spender,K,Fishing Hamlet (fight 14),7,218/219,76,19,"Bulwark Mace, Wreck-Salvors Harness, Suppliants Ring, Ruby Signet, Paid Key; 6 potions"
+14-spender,K,Hamlet Rise (fight 15),7,216/219,94,19,"Bulwark Mace, Wreck-Salvors Harness, Suppliants Ring, Ruby Signet, Paid Key; 6 potions"
+14-spender,K,"Tower Switchbacks (hazard, 76%)",8,227/236,94,19,same gear; 8 potions
+14-spender,K,Old Watchtower (treasure),8,227/236,120,19,same gear
+14-spender,K,Harbour Town second visit,8,227/236,71,17,"same gear; removed 2x Ward, 1 Word; Open the Wound+; 1 die tempered"
+14-spender,K,South Fork (fight 16),8,227/236,80,17,Crack the Armour+ -> Don the Brambles
+14-spender,K,River Meadow (hazard failed),8,~217/229,80,17,"+Healing Potion, +Greater Healing Potion"
+14-spender,K,Manor Road hazard (92%),8,~217/231,80,17,"+Healing Potion, +20 XP, nothing lost"
+14-spender,K,Walled Manor settlement,8,217/231,0,20,"+5 cards, -Blow -Ward, Siphon+"
+14-spender,K,The Riverbank (treasure),8,217/231,11,20,+Healing Potion
+14-spender,K,West Cliff Road rest,8,231/231,11,20,+14 VITAE
+14-spender,K,Keep Causeway (elite down),9,240/248,~35,21,BODY 10
+14-spender,K,Keep Gate (Paid Key turned in),9,240/248,~35,21,"+Mirror Brooch worn (+5 MIND, Borrowed Light)"
+14-spender,K,Chapter 1 complete (River Bridge),15,273/308,~35,21,Mirror Brooch worn; Scavengers Coat in satchel
+15-new-to-deckbuilders,K+D,1 Gallows Crossroads,1,158,6,11 cards (starter 10 + Collect the Debt),"grey weapon, grey armor (starting)"
+15-new-to-deckbuilders,K+D,2 Field Road,1,157,12,12 cards (+Steady Pulse),"grey weapon, grey armor"
+15-new-to-deckbuilders,K+D,3 Quay End,1,155,21,13 cards (+Searing Mend),"grey weapon, grey armor"
+15-new-to-deckbuilders,K+D,4 Crane Quay,2,158,30,14 cards (+Hunker Down),"grey weapon, grey armor"
+15-new-to-deckbuilders,K+D,5 Harbour Light Pier,2,164,39,14 cards (took no card),"grey weapon, grey armor"
+15-new-to-deckbuilders,K+D,"6 The Wreck (hazard cleared, 27/27)",2,162,51,"14 cards; +1 Healing Potion, +1 Minor Healing Potion","grey weapon, grey armor"
+15-new-to-deckbuilders,K+D,7 Moored Ship (rest: upgraded Steady Pulse),2,162,51,14 cards (Steady Pulse+),"grey weapon, grey armor; 2 potions"
+15-new-to-deckbuilders,K+D,8 Cave Face (finding the camp: Sea Cave elite in the way),2,162,51,14 cards,"grey weapon, grey armor; 2 potions"
+15-new-to-deckbuilders,K+D,9 Sea Cave (elite beaten),3,150,66,15 cards (+Steady Pulse),"Humbling Rod (worn), grey armor; Opening Blade in satchel; 2 potions"
+15-new-to-deckbuilders,K+D,10 Fishermen Camp (quest 1 done),3,162,66,15 cards,"Humbling Rod, grey armor, Ruby Signet (worn); 2 potions"
+15-new-to-deckbuilders,K+D,11 Long Pier,4,168,78,15 cards,"Humbling Rod, grey armor, Ruby Signet; 2 potions"
+15-new-to-deckbuilders,K+D,12 Pier End (cache),4,174,86,15 cards,"Humbling Rod, grey armor, Ruby Signet; 2 Healing Potion?, 1 Greater, 1 Minor, Stormcaller Staff in satchel"
+15-new-to-deckbuilders,K+D,13 Harbour Steps,4,178,98,15 cards,"Humbling Rod, grey armor, Ruby Signet"
+15-new-to-deckbuilders,K+D,14 Bridge Approach (spared Bilge-Stalker),4,181,121,15 cards,"Humbling Rod, grey armor, Ruby Signet; +Minor Potion"
+15-new-to-deckbuilders,K+D,15 Town Gate,4,182,136,15 cards,"Humbling Rod, grey armor, Ruby Signet"
+15-new-to-deckbuilders,K+D,"16 Harbour Town (village: dice honed, Siphon+, removed Blow and Ward)",4,182,89,13 cards,"Humbling Rod, grey armor, Ruby Signet; potions"
+15-new-to-deckbuilders,K+D,"17 Back Lanes (hazard fell short 66%, -4 VITAE)",4,178,89,13 cards,"Humbling Rod, grey armor, Ruby Signet; potions"
+15-new-to-deckbuilders,K+D,18 South Fork,5,182,95,13 cards,"Humbling Rod, grey armor, Ruby Signet"
+15-new-to-deckbuilders,K+D,19 Upper Town,5,188,110,13 cards,"Humbling Rod, grey armor, Ruby Signet"
+15-new-to-deckbuilders,K+D,20 Cliff Crossroads,5,188,128,14 cards,"Humbling Rod, grey armor, Ruby Signet"
+15-new-to-deckbuilders,K+D,21 Cliff Road rest,5,188,128,14 cards (Draw the Fever+),"Humbling Rod, grey armor, Ruby Signet"
+15-new-to-deckbuilders,K+D,22 Lighthouse Path,6,180,149,14 cards,"Humbling Rod, grey armor, Ruby Signet"
+15-new-to-deckbuilders,K+D,23 Lighthouse,6,186,149,14 cards,"Humbling Rod, grey armor, Ruby Signet; Siphoning Blade in satchel; Paid Key"
+15-new-to-deckbuilders,K+D,24 West Cliff Road rest,6,186,149,"14 cards (Rose Wrap+, Draw the Fever+)","Humbling Rod, grey armor, Ruby Signet; Paid Key"
+15-new-to-deckbuilders,K+D,25 Keep Causeway,8,194,173,"14 cards (Rose Wrap+, Draw the Fever+)","Humbling Rod, grey armor, Ruby Signet; Paid Key"
+15-new-to-deckbuilders,K+D,26 Keep Gate,8,195,173,14 cards,"Humbling Rod, grey armor, Ruby Signet, Mirror Brooch"
+15-new-to-deckbuilders,K+D,27 The Sea Keep (boss),14,161,197,14 cards,"Humbling Rod, grey armor, Ruby Signet, Mirror Brooch, Suppliant Ring"
+15-new-to-deckbuilders,K+D,28 The Far Bank (chapter complete),15,145,197,14 cards,relics 3 of 10 on the chapter screen
+16-skips-text,K,start,1,158/158,0,10 starting cards,"Suppliant's Ring, ?"
+16-skips-text,K,Gallows Crossroads (Quay-Crab),1,158/158,6,11: +Barbed Wall,"Suppliant's Ring, ?"
+16-skips-text,K,South Fork (Quay-Crab),1,148/158,12,11,"Suppliant's Ring, ?"
+16-skips-text,K,Foothills (hazard cleared),1,?,24,11,"Suppliant's Ring, 2x Minor Healing Potion"
+16-skips-text,K,High Pass (cache),1,148/158,30,11,"Suppliant's Ring, 3x Minor Healing Potion, 1x Healing Potion"
+16-skips-text,K,Field Road (Coralback),1,155/158,36,12: +Forfeit Strike,"Suppliant's Ring, 3x Minor Healing Potion, 1x Healing Potion"
+16-skips-text,K,Quay End (Net-Mender),1,152/158,45,13: +Quiet Breath,"Suppliant's Ring, 3x Minor Healing Potion, 1x Healing Potion"
+16-skips-text,K,Crane Quay (Quay-Crab),2,127/158,54,13,"Suppliant's Ring, 3x Minor Healing Potion, 1x Healing Potion"
+16-skips-text,K,Harbour Light Pier (Net-Mender),2,132/170,63,13,"Suppliant's Ring, 3x Minor Healing Potion, 1x Healing Potion"
+16-skips-text,K,"The Wreck (hazard 62%, -2)",2,130/170,63,13,"Suppliant's Ring, 3x Minor, 1x Healing, 1x Greater Healing potion"
+16-skips-text,K,Harbour Steps (Coralback),2,125/170,75,13,"Suppliant's Ring, potions"
+16-skips-text,K,"Bridge Approach (Bilge-Stalker), level 3 +BODY",3,142/182,90,13,"Suppliant's Ring, potions"
+16-skips-text,K,Town Gate (Brine-Widow),3,165/182,105,13,"Suppliant's Ring, potions"
+16-skips-text,K,"Harbour Town (smith: hone heart+body, Blow+)",3,170/182,94,13: Blow -> Blow+,"Suppliant's Ring, potions"
+16-skips-text,K,"Back Lanes (hazard 66%, -4)",3,166/182,94,13,"Suppliant's Ring, potions"
+16-skips-text,K,"Upper Town (Coralback), level 4 +BODY",4,194/194,109,13,"Suppliant's Ring, potions"
+16-skips-text,K,Sea Cave (cave face),5,183/194,124,14,Steady Pulse added; levels and gear as before
+16-skips-text,K,Fishermens Camp (quest 1 turned in),5,195/206,124,14,"Suppliants Ring, Ruby Signet worn, potions"
+16-skips-text,K,The Pier End (cache),5,202/206,142,15,Dawn Bulwark added
+16-skips-text,K,Lighthouse (quest 2 turned in),7,206/206,181,15,"Suppliants Ring, Ruby Signet, Siphoning Blade, potions"
+16-skips-text,K,Keep Gate (quest 3 turned in),8,230/230,205,15,"Ruby Signet and Mirror Brooch relics, Siphoning Blade"
+16-skips-text,K,Chapter complete (crossed the River Bridge),15,280/326,229,15,"3 of 10 relics incl. Suppliants Ring, Ruby Signet, Mirror Brooch; Siphoning Blade; Scavengers Coat"
+17-genre-expert,K+D,Gallows Crossroads,1,158,6,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip (11)",Suppliant Ring; Opening Blade; Bracing Coat
+17-genre-expert,K+D,Field Road,1,156,12,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip (11)",Suppliant Ring; Opening Blade; Bracing Coat
+17-genre-expert,K+D,Quay End,1,156,21,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip, Nothing Wasted (12)",Suppliant Ring; Opening Blade; Bracing Coat
+17-genre-expert,K+D,Crane Quay,2,153,30,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip, Nothing Wasted (12)",Suppliant Ring; Opening Blade; Bracing Coat
+17-genre-expert,K+D,Harbour Light Pier,2,149,39,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip, Nothing Wasted (12)",Suppliant Ring; Opening Blade; Bracing Coat
+17-genre-expert,K+D,The Wreck (hazard fell short 25/27),2,159,39,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip, Nothing Wasted (12)",Suppliant Ring; Opening Blade; Bracing Coat; 2 Greater Healing Potions
+17-genre-expert,K+D,The Moored Ship (rest),2,159,39,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip+, Nothing Wasted (12)",Suppliant Ring; Opening Blade; Bracing Coat; 2 Greater Healing Potions
+17-genre-expert,K+D,The Sea Cave (elite),3,164,54,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip+, Nothing Wasted, Open Vein (13)",Suppliant Ring; Opening Blade; Bracing Coat; Flame Guard (satchel); 2 Greater Healing Potions
+17-genre-expert,K+D,Fishermen's Camp (quest 1 turned in),3,170,54,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip+, Nothing Wasted, Open Vein (13)",Suppliant Ring; Ruby Signet (worn); Opening Blade; Bracing Coat; Flame Guard (satchel); 2 Greater Healing Potions
+17-genre-expert,K+D,Long Pier,4,176,66,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip+, Nothing Wasted, Open Vein, Callus (14)",Suppliant Ring; Ruby Signet; Opening Blade; Bracing Coat; Flame Guard (satchel); 2 Greater Healing Potions
+17-genre-expert,K+D,Pier End (cache),4,176,66,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip+, Nothing Wasted, Open Vein, Callus, Name Your Price (15)",Suppliant Ring; Ruby Signet; Opening Blade; Bracing Coat; Flame Guard (satchel); 2 Greater Healing Potions
+17-genre-expert,K+D,Harbour Steps,4,176,78,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip+, Nothing Wasted, Open Vein, Callus, Name Your Price (15)",Suppliant Ring; Ruby Signet; Opening Blade; Bracing Coat; Flame Guard (satchel); 2 Greater Healing Potions
+17-genre-expert,K+D,The Bridge Approach,4,176,93,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip+, Nothing Wasted, Open Vein, Callus, Name Your Price (15)",Suppliant Ring; Ruby Signet; Opening Blade; Bracing Coat; Flame Guard (satchel); 2 Greater Healing Potions
+17-genre-expert,K+D,Town Gate,5,182,108,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip+, Nothing Wasted, Open Vein, Callus, Name Your Price (15)",Suppliant Ring; Ruby Signet; Opening Blade; Bracing Coat; Flame Guard (satchel); 2 Greater Healing Potions
+17-genre-expert,K+D,Harbour Town (village),5,182,76,"Blow x1, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip+, Nothing Wasted+, Open Vein, Callus, Name Your Price (13)",Suppliant Ring; Ruby Signet; Opening Blade; Bracing Coat; Flame Guard (satchel); 2 Greater Healing Potions; dice honed x4
+17-genre-expert,K+D,Upper Town,5,177,91,"Blow x1, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip+, Nothing Wasted+, Open Vein, Callus, Name Your Price (13)",Suppliant Ring; Ruby Signet; Opening Blade; Bracing Coat; Flame Guard (satchel); 2 Greater + 2 Healing Potions?; dice honed x4
+17-genre-expert,K+D,Cliff Crossroads,5,177,136,"Blow x1, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip+, Nothing Wasted+, Open Vein, Callus, Name Your Price (13)",Suppliant Ring; Ruby Signet; Opening Blade; Bracing Coat; Flame Guard (satchel); potions
+17-genre-expert,K+D,Cliff Road (rest),5,177,136,"Blow x1, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip++, Nothing Wasted+, Open Vein, Callus, Name Your Price (13)",Suppliant Ring; Ruby Signet; Opening Blade; Bracing Coat
+17-genre-expert,K+D,Lighthouse Path,6,182,157,"Blow x1, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip++, Nothing Wasted+, Open Vein, Callus, Name Your Price (13)",Suppliant Ring; Ruby Signet; Opening Blade; Bracing Coat
+17-genre-expert,K+D,Lighthouse (quest 2 done),6,188,157,"Blow x1, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip++, Nothing Wasted+, Open Vein, Callus, Name Your Price (13)",Suppliant Ring; Ruby Signet; Opening Blade; Bracing Coat; Flame Guard and Siphoning Blade (satchel); The Paid Key
+17-genre-expert,K+D,West Cliff Road (rest),6,188,157,"Blow x1, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip++, Nothing Wasted++, Open Vein, Callus, Name Your Price (13)","Suppliant Ring; Ruby Signet; Opening Blade; Bracing Coat; satchel: Flame Guard, Siphoning Blade; The Paid Key"
+17-genre-expert,K+D,Keep Gate (quest 3 done),8,200,181,"Blow x1, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip++, Nothing Wasted++, Open Vein, Callus, Name Your Price (13)","Suppliant Ring; Ruby Signet; Mirror Brooch; Opening Blade; Bracing Coat; satchel: Flame Guard, Siphoning Blade"
+17-genre-expert,K+D,The Sea Keep (boss dead),15,150,205,"Blow x1, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip++, Nothing Wasted++, Open Vein, Callus, Name Your Price (13)",Suppliant Ring; Ruby Signet; Mirror Brooch; Opening Blade; Bracing Coat
+17-genre-expert,K+D,River Bridge (chapter done),15,150,205,"Blow x1, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Slow Drip++, Nothing Wasted++, Open Vein, Callus, Name Your Price (13)","Suppliant Ring; Ruby Signet; Mirror Brooch; Opening Blade; Bracing Coat; satchel: Flame Guard, Siphoning Blade, Scavengers Coat"
+18-reads-everything,K,Gallows Crossroads (Quay-Crab),1,152/158,6,"11: Blow x3, Draw the Fever, Siphon, Ward x2, Word x2, Rose Wrap, Brimming","Opening Blade, Bracing Coat, Suppliant's Ring"
+18-reads-everything,K,Field Road (Coralback),1,158/158,12,"12: Blow x3, Draw the Fever, Siphon, Ward x2, Word x2, Rose Wrap, Brimming, Steady Pulse","Opening Blade, Bracing Coat, Suppliant's Ring"
+18-reads-everything,K,"Quay End (Net-Mender, spared)",1,152/158,35,"12: Blow x3, Draw the Fever, Siphon, Ward x2, Word x2, Rose Wrap, Brimming, Steady Pulse","Opening Blade, Bracing Coat, Suppliant's Ring"
+18-reads-everything,K,Crane Quay (Quay-Crab),1,151/158,44,12: unchanged,"Opening Blade, Bracing Coat, Suppliant's Ring"
+18-reads-everything,K,"Harbour Light Pier (Net-Mender), level 2 HEART+1",2,163/164,53,13: +Crack the Armour,"Opening Blade, Bracing Coat, Suppliant's Ring"
+18-reads-everything,K,The Wreck (hazard cleared 27/27),2,163/164,65,13: unchanged,"Opening Blade, Bracing Coat, Suppliant's Ring; Healing Potion, Minor Healing Potion"
+18-reads-everything,K,Harbour Steps (Coralback),2,164/164,77,13: unchanged,"Opening Blade, Bracing Coat, Suppliant's Ring; Healing Potion, Minor Healing Potion"
+18-reads-everything,K,South Fork (Quay-Crab),2,164/164,83,13: unchanged,"Opening Blade, Bracing Coat, Suppliant's Ring; 2 potions"
+18-reads-everything,K,The Moored Ship (rest: upgrade),2,164/164,83,13: Draw the Fever+,"Opening Blade, Bracing Coat, Suppliant's Ring; 2 potions"
+18-reads-everything,K,"The Sea Cave (Cave Choir elite), level 3 pending",3,162/164,98,"13: Steady Pulse+, Draw the Fever+","Opening Blade, Bracing Coat, Suppliant's Ring; 2 potions"
+18-reads-everything,K,"Fishermen's Camp (quest 1 turned in, +20 XP)",3,170/170,98,13,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet (worn); 2 potions"
+18-reads-everything,K,"Long Pier (Brine-Widow), level 4 HEART+1",4,?,110,13,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 2 potions"
+18-reads-everything,K,The Pier End (treasure: took card),4,176/176,110,14: +Hastened Reckoning,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 2 potions"
+18-reads-everything,K,Bridge Approach (Bilge-Stalker),4,176/176,125,14,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 2 potions"
+18-reads-everything,K,"Town Gate (Brine-Widow), level 5 HEART+1",5,?,140,14,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 2 potions"
+18-reads-everything,K,"Harbour Town (village): removed Blow and Ward, upgraded Siphon, honed dice",5,178/182,99,13: Siphon+,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 2 potions"
+18-reads-everything,K,"Back Lanes (hazard, 66%, +13 XP, Greater Healing Potion, -4 VITAE)",5,174/182,99,13,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 3 potions"
+18-reads-everything,K,"Upper Town (Coralback), 44 XP to level 6",5,182/182,114,14: +Crack the Armour,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 3 potions"
+18-reads-everything,K,"Cliff Crossroads (Bilge-Stalker), 1 XP to level 6",5,182/182,132,14,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 3 potions"
+18-reads-everything,K,Cliff Road (rest: upgraded Crack the Armour),5,177/182,132,14,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 3 potions"
+18-reads-everything,K,"Lighthouse Path (Glass-Boy spared, +32 shillings, Minor Healing Potion)",5,182/182,164,14,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 4 potions"
+18-reads-everything,K,"The Lighthouse (quest step: Siphoning Blade worn, Mirror Brooch, The Paid Key; level 6 HEART+1)",6,182/182+,164,14,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 4 potions; Mirror Brooch"
+18-reads-everything,K,"Clifftop Chapel (hazard failed 0%: -12 VITAE, -5 max VITAE until rest; +15 XP, Greater Healing Potion)",6,?,164,14,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 5 potions; Mirror Brooch"
+18-reads-everything,K,"River Meadow (hazard 55%, -5 VITAE, two potions, +15 XP)",6,?/183,164,14,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 7 potions; Mirror Brooch"
+18-reads-everything,K,Riverbank (treasure: Cornered card),6,171/183,164,15: +Cornered,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 7 potions"
+18-reads-everything,K,"Manor Road (hazard 76%, -1 VITAE, +15 XP, potion)",6,170/183,164,15,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 8 potions"
+18-reads-everything,K,"Walled Manor (village: rest 6, honed WILD/MIND, Steady Pulse++, removed Ward)",6,183/183,132,14,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 8 potions"
+18-reads-everything,K,West Cliff Road (rest: upgraded second Crack the Armour),6,183/183,132,14,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 8 potions"
+18-reads-everything,K,"Keep Causeway (Half-Taken elite, Elementalist's Belt)",6,?/188,156,14,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, Elementalist's Belt; 8 potions"
+18-reads-everything,K,"Keep Gate (Paid Key turned in, Mirror Brooch to satchel; quest: The Saint Beneath)",6,171/188,156,14,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, Elementalist's Belt; 8 potions; Mirror Brooch (satchel)"
+18-reads-everything,K,"River Bridge (final turn-in, Scavenger's Coat to satchel; chapter quests done)",14,148/188,180,14,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, Elementalist's Belt; 8 potions; Mirror Brooch, Scavenger's Coat (satchel)"
+19-small-phone,K+D,after Quay-Crab (Gallows Crossroads),1,158/158,6,11: grey+lane + Crack the Armour,Suppliant's Ring; Opening Blade; Bracing Coat
+19-small-phone,K+D,after Quay-Crab 2 (South Fork),1,158/158,12,11,Suppliant's Ring; Opening Blade; Bracing Coat
+19-small-phone,K+D,after Foothills hazard,1,154/153,12,11,same; SCARRED -5 max; Minor Healing Potion; Healing Potion
+19-small-phone,K+D,after High Pass cache,1,153/153,18,11,Opening Blade; Bracing Coat; Ring; carried Scavenger's Coat; 3 potions
+19-small-phone,K+D,after Coralback (Field Road),1,153/153,24,12,"same + Absolve at Dawn (Global, rare)"
+19-small-phone,K+D,after Net-Mender (Quay End),1,148/153,33,13,same + Kind Cut
+19-small-phone,K+D,after Crane Quay,2,150/158,42,14,same + Mended Wrath
+19-small-phone,K+D,after Harbour Light Pier,2,151/164,51,14,same
+19-small-phone,K+D,"after Wreck hazard (fell short, 85%)",2,154/164,51,14,same + Minor Potion
+19-small-phone,K+D,after Moored Ship rest (upgrade),2,154/164,51,14,Rose Wrap upgraded
+19-small-phone,K+D,after Sea Cave elite,2,147/169,66,14,+ Bleeding Signet (worn); Rose Wrap+
+19-small-phone,K+D,after Fishermen Camp (quest 1 done),2,147/169,66,14,"Blade, Coat; Ring, Bleeding Signet, Ruby Signet"
+19-small-phone,K+D,after Long Pier,3,169/169,78,14,"Blade, Coat; Ring, Bleeding Signet, Ruby Signet"
+19-small-phone,K+D,after Pier End cache,3,170/170,86,14,+ 2 Healing Potions
+19-small-phone,K+D,after Harbour Steps,3,169/170,98,14,same
+19-small-phone,K+D,after Bridge Approach,3,167/170,113,14,same
+19-small-phone,K+D,after Town Gate,4,?,128,14,same; level 4 point HEART
+19-small-phone,K+D,"after Harbour Town village (removed a Blow, 5 sh)",4,173/176,123,13,same
+19-small-phone,K+D,"after Back Lanes hazard (time out, 0%)",4,?,123,13,SCARRED -5 max; + Minor Potion
+19-small-phone,K+D,after Upper Town,4,?,123+,13,same
+19-small-phone,K+D,after Cliff Crossroads,5,?,156,13,same; level 5 point HEART
+19-small-phone,K+D,after Cliff Road rest (upgrade),5,177/182,156,13,Rose Wrap++
+19-small-phone,K+D,after Lighthouse Path,6,?,177,13,same; Absolve upgrade attempted
+19-small-phone,K+D,after Lighthouse (quest 2 done),6,188/188,177,13,"Opening Blade; Coat; Ring, Bleeding, Ruby; keep key; Siphoning Blade in satchel"
+19-small-phone,K+D,"after Net-Mender at Fishing Hamlet, L7",7,194/194,195,14,Opening Blade; Bracing Coat; Suppliants Ring; Bleeding Signet; Ruby Signet
+19-small-phone,K+D,after The Hamlet Rise,7,194/194,213,15,Opening Blade; Bracing Coat; Suppliants Ring; Bleeding Signet; Ruby Signet
+19-small-phone,K+D,after Boat Sheds cache,7,194/194,213,16,Opening Blade; Bracing Coat; Suppliants Ring; Bleeding Signet; Ruby Signet
+19-small-phone,K+D,after River Meadow hazard,7,189/194,213,16,Opening Blade; Bracing Coat; Suppliants Ring; Bleeding Signet; Ruby Signet
+19-small-phone,K+D,"after Manor Road, Walled Manor, Riverbank cache",7,189/194,219,16,Opening Blade; Bracing Coat; Suppliants Ring; Bleeding Signet; Ruby Signet
+19-small-phone,K+D,after West Cliff Road camp,7,189/194,219,16,Opening Blade; Bracing Coat; Suppliants Ring; Bleeding Signet; Ruby Signet
+19-small-phone,K+D,after The Half-Taken,8,191/194,243,17,Opening Blade; Bracing Coat; Suppliants Ring; Bleeding Signet; Ruby Signet
+19-small-phone,K+D,after The Paid Key turn-in (quest 3),8,197/200,243,17,Opening Blade; Bracing Coat; Suppliants Ring; Bleeding Signet; Ruby Signet
+19-small-phone,K+D,chapter end: Saint Beneath turned in at River Bridge,15,166/200,267,17,Opening Blade; Bracing Coat; Suppliants Ring; Bleeding Signet; Ruby Signet
+20-readability,K,1,1,158/158,6,10 cards + Collect the Debt (11),"Suppliant's Ring, Opening Blade, Bracing Coat (assumed per docs)"
+20-readability,K,2,1,145/158,12,11 cards + Shield Bash (12),Suppliant's Ring
+20-readability,K,3,1,155/158,18,12 cards,Suppliant's Ring
+20-readability,K,4,1,158/158,27,12 cards,Suppliant's Ring
+20-readability,K,5,2,163/170,45,12 cards,Suppliant's Ring
+20-readability,K,6,2,162/170,57,12 cards,Suppliant's Ring
+20-readability,K,7,3,?,?,12 cards,Suppliant's Ring
+20-readability,K,8,3,174/182,87,12 cards,Suppliant's Ring
+20-readability,K,9,3,182/182,58,12 cards (Blow+),Suppliant's Ring; all dice 4 mana 1 boon 1 miss
+20-readability,K,10,3,181/182,58,12 cards (Blow+),Suppliant's Ring; 2 healing potions
+20-readability,K,River Bridge,3,182/182,58,13,Suppliant's Ring
+20-readability,K,Back Lanes hazard,3,178/182,58,13,Suppliant's Ring; +2 greater healing potions
+20-readability,K,Upper Town,4,182/182,73,13,Suppliant's Ring
+20-readability,K,Cliff Crossroads,4,185/188,91,13,Suppliant's Ring
+20-readability,K,Cliff Road (rest),4,188/188,91,13 (Fever+),Suppliant's Ring
+20-readability,K,Lighthouse Path,4,184/188,?,13,Suppliant's Ring; Scavenger's Coat in satchel
+20-readability,K,Lighthouse Path (level up),6,206/206,112,13,Suppliant's Ring
+20-readability,K,Clifftop Chapel hazard,6,?,112,13,Suppliant's Ring; +2 potions; -12 VITAE -5 max
+20-readability,K,West Cliff Road (rest),6,201/201?,112,13,Suppliant's Ring
+20-readability,K,Keep Causeway,6,193/206,?,13,Suppliant's Ring; Bloodward Mail in satchel
+20-readability,K,Fishing Hamlet,7,212/212,154,13,Suppliant's Ring
+20-readability,K,Hamlet Rise,8,201/218?,172,13,Suppliant's Ring
+20-readability,K,Tower Switchbacks hazard,8,207/218,184,13,Suppliant's Ring; +2 minor potions
+20-readability,K,Old Watchtower cache,8,207/218,196,13,Suppliant's Ring; +2 greater healing potions
+20-readability,K,Boat Sheds cache,8,207/218,208,13,Suppliant's Ring; +2 healing potions
+20-readability,K,"Moored Ship (rest, upgrade)",8,207/218,208,13 (2x Fever+),Suppliant's Ring
+20-readability,K,Fishermen's Camp (quest 1 turned in),9,208/218,223,13,Suppliant's Ring; Ruby Signet
+20-readability,K,Lighthouse Path,9,?/218,?,13,Suppliant's Ring; Ruby Signet
+20-readability,K,Lighthouse (quest 2 done),9,?,?,13,Suppliant's Ring; Ruby Signet; Siphoning Blade; Paid Key
+21-navigation,K+D,The Gallows Crossroads (BATTLE),1,158,6,11 cards (start 10 + Scar Tissue),"Suppliant's Ring, starting weapon and armor"
+21-navigation,K+D,The Field Road (BATTLE),1,155,12,12 cards (+Steady Pulse),"Suppliant's Ring, starting weapon and armor"
+21-navigation,K+D,The Quay End (BATTLE),1,158,21,13 cards (+Blood for Blood),"Suppliants Ring, starting weapon and armor"
+21-navigation,K+D,The Harbour Steps (BATTLE),2,151,33,15 cards (+Salve),"Suppliants Ring, starting weapon and armor"
+21-navigation,K+D,The Crane Quay (BATTLE),2,169,47,15 cards,"Suppliants Ring, starting weapon and armor"
+21-navigation,K+D,The Harbour Light Pier (BATTLE),2,162,56,15 cards,"Suppliants Ring, starting weapon and armor"
+21-navigation,K+D,The Wreck (HAZARD),2,162,68,15 cards,"Suppliants Ring, starting weapon and armor"
+21-navigation,K+D,The Moored Ship (REST),2,152,68,15 cards (Blood for Blood+),"Suppliants Ring, starting weapon and armor"
+21-navigation,K+D,The Sea Cave (ELITE),3,141,83,16 cards (+Blood for Blood),"Suppliants Ring, starting weapon and armor"
+21-navigation,K+D,The Fishermen's Camp (QUEST step 1),3,153,?,16 cards,"Suppliants Ring, Ruby Signet"
+21-navigation,K+D,The Long Pier (BATTLE),4,?,95,17 cards (+Uneven Trade),"Suppliants Ring, Ruby Signet"
+21-navigation,K+D,The Pier End (TREASURE),4,165,103,17 cards,"Suppliants Ring, Ruby Signet"
+21-navigation,K+D,The Bridge Approach (BATTLE),4,?,118,17 cards,"Suppliants Ring, Ruby Signet"
+21-navigation,K+D,The Town Gate (BATTLE),4,116,133,17 cards,"Suppliants Ring, Ruby Signet"
+21-navigation,K+D,The Back Lanes (HAZARD failed: -11 VITAE -5 max),4,103,133,17 cards,"Suppliants Ring, Ruby Signet"
+21-navigation,K+D,Harbour Town (VILLAGE),4,150,87,16 cards,"Suppliants Ring, Ruby Signet, Wreck-Salvor's Harness"
+21-navigation,K+D,The Upper Town (BATTLE),5,101,97,16 cards,"Suppliants Ring, Ruby Signet, Wreck-Salvor's Harness"
+21-navigation,K+D,The Cliff Crossroads (BATTLE),5,86,115,16 cards,"Suppliants Ring, Ruby Signet, Wreck-Salvor's Harness"
+21-navigation,K+D,The Cliff Road (REST),5,134,115,16 cards,"Suppliants Ring, Ruby Signet, Wreck-Salvor's Harness"
+21-navigation,K+D,The Lighthouse Path (ELITE),6,88,136,16 cards,"Suppliants Ring, Ruby Signet, Wreck-Salvor's Harness, Siphoning Blade"
+21-navigation,K+D,The Lighthouse (QUEST step 2),6,97,136,16 cards,"Suppliants Ring, Ruby Signet, Wreck-Salvor's Harness, Siphoning Blade"
+21-navigation,K+D,The South Fork (BATTLE),7,117,142,16 cards,"Suppliants Ring, Ruby Signet, Wreck-Salvor's Harness, Siphoning Blade"
+21-navigation,K+D,The Foothills (HAZARD failed),7,123,142,16 cards,unchanged
+21-navigation,K+D,The High Pass (CACHE),7,128,148,16 cards,+2 minor healing potions
+21-navigation,K+D,The River Meadow (HAZARD failed 55%),7,123,148,16 cards,"+healing potion, +minor healing potion"
+21-navigation,K+D,The Manor Road (HAZARD failed 61%),7,121,148,16 cards,"+greater healing potion, +healing potion"
+21-navigation,K+D,"The Walled Manor (VILLAGE: rest, remove Blow, upgrade Blood for Blood, hone BODY)",7,177,124,15 cards,same gear
+21-navigation,K+D,"Harbour Town (VILLAGE: rest, upgrade Blood for Blood++, hone+temper BODY)",7,225,105,15 cards,same gear
+21-navigation,K+D,The Clifftop Chapel (HAZARD failed 0%),7,?,105,15 cards,"+potions, -5 max VITAE"
+21-navigation,K+D,The Riverbank (CACHE),7,?,?,15 cards,goods taken
+21-navigation,K+D,The West Cliff Road (REST upgrade),7,213,111,15 cards,Steady Pulse upgraded
+21-navigation,K+D,The Keep Gate (QUEST step 3),8,214,135,15 cards,+Mirror Brooch
+22-cards-and-shop,K,start,1,158,0,"Blow x3, Draw the Fever, Ward x2, Siphon, Word x2, Rose Wrap (10)","Opening Blade, Bracing Coat, Suppliant's Ring"
+22-cards-and-shop,K,after fight 1 Gallows Crossroads,1,158,6,"Blow x3, Draw the Fever, Ward x2, Siphon, Word x2, Rose Wrap, Steady Pulse (11)","Opening Blade, Bracing Coat, Suppliant's Ring"
+22-cards-and-shop,K,after fight 2 Field Road,1,157,12,unchanged (11),unchanged
+22-cards-and-shop,K,after fight 3 Quay End,1,143,21,"Blow x3, Draw the Fever, Ward x2, Siphon, Word x2, Rose Wrap, Steady Pulse, Briar Surge (12)",unchanged
+22-cards-and-shop,K,after fight 4 Crane Quay,2,154,30,unchanged (12),unchanged
+22-cards-and-shop,K,after fight 5 Harbour Light Pier,2,167,39,unchanged (12),unchanged
+22-cards-and-shop,K,after hazard The Wreck,2,163,51,unchanged (12),"unchanged; Healing Potion, Greater Healing Potion"
+22-cards-and-shop,K,after fight 6 Harbour Steps,2,190,69,unchanged (12),"Opening Blade, Bracing Coat, Suppliant's Ring, Elementalist's Signet (Relic II); 2 potions"
+22-cards-and-shop,K,after fight 7 Bridge Approach,2,183,84,unchanged (12),unchanged
+22-cards-and-shop,K,after fight 8 Town Gate,2,172,122,unchanged (12),unchanged
+22-cards-and-shop,K,after village Harbour Town,2,190,57,"Blow x2, Draw the Fever, Siphon, Siphon+, Ward x2, Word x2, Rose Wrap, Steady Pulse, Briar Surge (12)","Opening Blade, Mending Vestments, Suppliant's Ring, Elementalist's Signet; Bracing Coat spare; 2 potions"
+22-cards-and-shop,K,after hazard Back Lanes (failed),2,183,57,unchanged,unchanged; 1 minor + 2 healing + 1 greater potion
+22-cards-and-shop,K,after fight 9 Upper Town,3,185,72,unchanged (12),unchanged
+22-cards-and-shop,K,after fight 10 Cliff Crossroads,3,190,90,unchanged (12),unchanged
+22-cards-and-shop,K,after rest Cliff Road,3,190,90,"Blow x2, Draw the Fever, Siphon+ x2, Ward x2, Word x2, Rose Wrap, Steady Pulse, Briar Surge (12)",unchanged
+22-cards-and-shop,K,after fight 11 Lighthouse Path,5,193,111,"Blow x2, Draw the Fever, Siphon+ x2, Ward x2, Word x2, Rose Wrap, Steady Pulse+, Briar Surge (12)",unchanged
+22-cards-and-shop,K,after hazard Clifftop Chapel (failed),5,199,111,unchanged,unchanged; potions +1
+22-cards-and-shop,K,after fight 12 Fishing Hamlet,5,206,129,unchanged (12),unchanged
+22-cards-and-shop,K,after cache Boat Sheds,5,206,129,+Gentle Debt (13),unchanged
+22-cards-and-shop,K,after fight 13 Hamlet Rise,6,227,147,unchanged (13),unchanged
+22-cards-and-shop,K,after rest West Cliff Road,6,227,147,Ward+ replaces one Ward (13),unchanged
+22-cards-and-shop,K,after fight 14 Keep Causeway,7,244,171,"unchanged (13), one more upgrade",unchanged
+22-cards-and-shop,K,after fight 15 South Fork,7,240,177,unchanged (13),unchanged
+22-cards-and-shop,K,after fight 16 Sea Cave,8,235,192,unchanged (13),unchanged
+22-cards-and-shop,K,after quest step 1 (Fishermen Camp),8,?,192,unchanged (13),+Ruby Signet (worn)
+22-cards-and-shop,K,after fight 17 Long Pier,8,253,204,unchanged (13),+Ruby Signet (worn)
+22-cards-and-shop,K,after treasure Pier End,8,?,212,unchanged (13),+healing potion
+22-cards-and-shop,K,after fight 18 Lighthouse Path,9,?,233,unchanged (13),unchanged
+22-cards-and-shop,K,after quest step 2 (Lighthouse),9,248,233,unchanged (13),"+Siphoning Blade (worn), keep key"
+22-cards-and-shop,K,after hazard Tower Switchbacks (fell short 47%),9,?,?,unchanged (13),"+2 minor healing potions, scar -5 max"
+22-cards-and-shop,K,after hazard River Meadow (fell short 55%),9,?,245,unchanged (13),+greater healing potion
+22-cards-and-shop,K,after hazard Manor Road (fell short 61%),9,?,245,unchanged (13),+greater healing potion
+22-cards-and-shop,K,"after Walled Manor (rest, smith, shop)",9,263,224,Blow+ ; Gentle Debt removed (12),unchanged
+22-cards-and-shop,K,after fight 19 Keep Causeway,10,?,248,unchanged (12),unchanged
+22-cards-and-shop,K,after quest step 3 (Keep Gate),10,238,248,unchanged (12),+Mirror Brooch (worn)
+22-cards-and-shop,K,after boss,15,?,272,unchanged (12),unchanged
+22-cards-and-shop,K,"chapter 1 ended (River Bridge turn-in, far bank)",16,148,272,unchanged (12),"Siphoning Blade, Mirror Brooch, Mending Vestments worn; Scavenger's Coat in satchel"
+23-breaker-reload,K+D,Gallows Crossroads,1,158,6,10,"Suppliant's Ring, Opening Blade, Bracing Coat"
+23-breaker-reload,K+D,Quay End,1,151,15,11,"Suppliant's Ring, Opening Blade, Bracing Coat"
+23-breaker-reload,K+D,Crane Quay,1,151,24,11,"Suppliant's Ring, Opening Blade, Bracing Coat"
+23-breaker-reload,K+D,Harbour Light Pier,2,163,33,11,"Suppliant's Ring, Opening Blade, Bracing Coat"
+23-breaker-reload,K+D,The Wreck (hazard skipped by reload),2,163,33,11,"Suppliant's Ring, Opening Blade, Bracing Coat"
+23-breaker-reload,K+D,The Moored Ship (rest lost to reload),2,163,33,11,"Suppliant's Ring, Opening Blade, Bracing Coat"
+23-breaker-reload,K+D,The Sea Cave (elite),3,157,48,11,"Suppliant's Ring, Opening Blade, Bracing Coat (Flame Guard carried)"
+23-breaker-reload,K+D,Fishermens Camp (step 1 turned in),3,169,48,11,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat (Flame Guard carried)"
+23-breaker-reload,K+D,Long Pier,3,164,60,12,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat (Flame Guard carried)"
+23-breaker-reload,K+D,Harbour Steps,4,175,72,12,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat (Flame Guard carried)"
+23-breaker-reload,K+D,Bridge Approach,4,147,87,13,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat (Flame Guard carried)"
+23-breaker-reload,K+D,Town Gate,4,141,102,13,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat (Flame Guard carried)"
+23-breaker-reload,K+D,Harbour Town,4,193,59,13,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat (Flame Guard carried)"
+23-breaker-reload,K+D,Back Lanes,4,189,59,13,same
+23-breaker-reload,K+D,Level 5 on map,5,201,85,13,same; smithy upgrade lost to reload
+23-breaker-reload,K+D,Cliff Crossroads,5,164,118,13,same
+23-breaker-reload,K+D,"Cliff Road (rest, upgrade)",5,162,118,13,Double-Edged+
+23-breaker-reload,K+D,Lighthouse Path (elite),5,100,139,13,+ Elementalist's Brooch worn
+23-breaker-reload,K+D,Lighthouse (quest step 2),5,100,139,13,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, Elementalist's Brooch"
+23-breaker-reload,K+D,Clifftop Chapel (hazard),6,100,139,13,same; scarred -5 max
+23-breaker-reload,K+D,Walled Manor (village),6,169,127,12,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, Elementalist's Brooch"
+23-breaker-reload,K+D,Fishing Hamlet,7,186,145,12,same
+23-breaker-reload,K+D,Watchtower + Boat Sheds,7,196,199,12,"same; Bulwark Mace, Bloodward Mail in satchel"
+23-breaker-reload,K+D,"West Cliff Road (rest, upgrade Reclaim)",7,199,199,12,same
+23-breaker-reload,K+D,Keep Causeway (elite spared),7,222,235,12,same
+23-breaker-reload,K+D,Keep Gate (quest step 3),7,222,235,12,+ Mirror Brooch
+24-breaker-input,K,1-Gallows-Crossroads,1,158/158,6,11 cards: starting 10 + Shield Bash,"Suppliant Ring?, grey weapon and armor?"
+24-breaker-input,K,2-Field-Road,1,158/158,12,"12 cards: +Shield Bash, +Draw In",unchanged
+24-breaker-input,K,3-Quay-End,1,157/158,21,13 cards: +Quiet Breath,unchanged
+24-breaker-input,K,4-Crane-Quay,2,158/158,30,14 cards: +Scar Tissue,unchanged
+24-breaker-input,K,5-Harbour-Light-Pier,2,166/170,39,14 cards (took nothing),unchanged
+24-breaker-input,K,6-The-Wreck-hazard,2,152/170,51,14 cards,+healing potion
+24-breaker-input,K,7-Moored-Ship-rest,2,152/170,51,14 cards: Rose Wrap+,+healing potion
+24-breaker-input,K,8-The-Sea-Cave,3,170/170,66,15 cards: +Open Vein,unchanged
+24-breaker-input,K,9-Fishermens-Camp,3,182/182,66,15 cards,+Ruby Signet (quest); healing potion
+24-breaker-input,K,10-Long-Pier,4,182/182,78,16 cards: +Blood for Blood,unchanged
+24-breaker-input,K,11-Pier-End-cache,4,188/194,86,16 cards,"+Bloodward Mail (worn); potions: minor, healing, greater"
+24-breaker-input,K,12-Harbour-Steps,4,191/194,98,17 cards: +Forfeit Strike,unchanged
+24-breaker-input,K,13-Bridge-Approach,4,189/194,113,17 cards,unchanged
+24-breaker-input,K,14-Town-Gate,5,?,128,17 cards,unchanged
+24-breaker-input,K,15-Harbour-Town,5,186/206,109,18 cards (bought Don the Brambles),"honed+tempered BODY die, Blood for Blood+"
+24-breaker-input,K,16-Back-Lanes,5,?,109,18 cards,minor healing potion
+24-breaker-input,K,17-Upper-Town,5,160/206,124,18 cards,unchanged
+24-breaker-input,K,18-Cliff-Crossroads,5,134/206,151,18 cards,Word -> Name Your Price (mercy)
+24-breaker-input,K,19-Clifftop-Chapel,5,?,151,18 cards,+2 minor potions; Scarred
+24-breaker-input,K,20-Cliff-Road-rest,5,172/201,151,18 cards,2 minor potions; Scarred (-5 max) still
+24-breaker-input,K,21-Lighthouse-Path-Wrecker,6,193/?,172,18 cards,unchanged
+24-breaker-input,K,22-Lighthouse,6,?,172,18 cards,Siphoning Blade + Paid Key
+24-breaker-input,K,23-Fishing-Hamlet,7,211/230,?,18 cards,unchanged
+24-breaker-input,K,24-Hamlet-Rise,7,207/230,217,18 cards,unchanged
+24-breaker-input,K,25-Tower-Switchbacks,7,207/230,217,18 cards,+Greater + Minor potion
+24-breaker-input,K,26-Old-Watchtower,7,207/230,229,18 cards,+Healing + Greater potion
+24-breaker-input,K,27-South-Fork,7,221/230,235,18 cards,unchanged
+24-breaker-input,K,28-River-Meadow,7,~213/230,235,18 cards,+potions
+24-breaker-input,K,29-Manor-Road,7,?,235,18 cards,+2 greater potions; Scarred
+24-breaker-input,K,30-Walled-Manor,7,225/225,241,18 cards,rested 6s
+24-breaker-input,K,31-River-jar,7,225/225,?,18 cards,took the goods
+24-breaker-input,K,32-West-Cliff-Road,7,225/225,247,18 cards,Blow upgraded
+24-breaker-input,K,33-Keep-Causeway,9,230/?,271,18 cards,Scavenger Coat in satchel; 2 BODY points
+24-breaker-input,K,34-Keep-Gate,9,?,271,18 cards,Mirror Brooch worn; quest Saint Beneath
+24-breaker-input,K,35-Sea-Keep,15,49/254,295,18 cards,boss down
