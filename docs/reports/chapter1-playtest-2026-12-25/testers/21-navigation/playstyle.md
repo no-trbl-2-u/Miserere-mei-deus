@@ -20,3 +20,4 @@
 | 7 The Town Gate | find boat men in town | quest card unchanged; no pointer |
 | 8 Harbour Town | find boat men | quest card unchanged; village (shop, inn, smith) gave no lead toward them |
 | 9 Crane Quay | reach the wrecked ship drawn on the west coast | the map art itself (zoomed out), not any text |
+| 10 Harbour Light Pier | west to the wreck | map art; Pier story tells of the lamp sale, still no line naming the boat |
