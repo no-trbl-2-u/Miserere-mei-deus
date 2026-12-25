@@ -24,3 +24,4 @@
 - Sealed cave: took the Keep Causeway elite (reckless) after one healing potion (140->160).
 - Elite reward: Bloodward Mail (GUARD 2 per SACRIFICE) worn; card: Blood for Blood (X SACRIFICE, DEAL 3X). Would do again.
 - Levels 7-8 points: BODY, BODY.
+- Manor Road hazard (SEEN): 75s clock; fell short 84%. Die would not attach to a chosen card more than once; unstaging Turn the Stones needed to recover total. +XP, Greater Healing Potion, -VITAE.
