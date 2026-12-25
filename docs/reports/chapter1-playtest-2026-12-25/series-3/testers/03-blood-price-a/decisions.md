@@ -41,3 +41,5 @@
 37. Glass-Boy reward: Steady Pulse / Open Vein / Absolve -> Open Vein (second LEECH source for the boss). Level 7 point -> Heart. Would repeat: yes.
 
 38. Walled Manor: rest 6 (clear scar), smith upgrade Siphon (5), shop remove Ward (25). Kept 65 shillings. Would repeat: yes.
+
+39. Saint Beneath: Callus, Rose Wrap, Steady Pulse up early; Word (VULN) before LEECH; wild/banked dice on Siphon+, Open Vein+, Draw the Fever+. Stacked LEECH took 304 to 0 in about 5 turns. Barnacles were junk that filled the hand. Would repeat: yes.

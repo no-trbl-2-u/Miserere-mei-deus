@@ -14,3 +14,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "The Glass-Boy",6,16,188,184,9,win,0,low,hand
 "Quay-Crab",7,17,194,187,6,win,0,low,hand
 "The Half-Taken",7,15,194,169,9,win,0,low,hand
+"The Saint Beneath",8,15,188,?,30,win,0,med,hand
