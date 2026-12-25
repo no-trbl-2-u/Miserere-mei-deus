@@ -10,4 +10,3 @@
 ## Delights
 - Node cutscenes (the sold lamp at Harbour Light Pier, the drowned mender) give each fight a reason. SEEN log.
 - [Hazard] "1 CARD IN RESERVE / DRAW 2" did not draw when staged; unclear when draws happen with a 60 s clock. Severity 2. SEEN shots/030. Fix: say when DRAW resolves.
-- [Map] Purse dropped 59 to 39 between nodes without a payment screen I saw. Severity 2 (GUESS cause: the hulk tally). SEEN log 11:53-11:57.
