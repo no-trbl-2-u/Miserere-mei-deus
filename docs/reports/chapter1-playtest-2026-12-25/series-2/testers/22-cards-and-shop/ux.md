@@ -12,3 +12,16 @@ Sev 1-4 (4 worst). SEEN = screenshot or log.
 ## Delighted
 - Satchel relic popup: signature, cost, MERCY explained, set progress "1 of 5 worn", what 3 pieces give (SEEN 015).
 - Keyword gloss on tap inside an open card (LEECH, THORNS) (SEEN 018, 022).
+
+## From fight 1
+| # | screen | expected | happened | sev | shot | fix |
+|---|---|---|---|---|---|---|
+| 7 | /deck vs combat | same numbers | deck shows Blow DEAL 5 (free 2), combat shows DEAL 3 (free 1); Draw the Fever DEAL 4 vs 2; Word 25% vs 35% (stat scaled only in combat) (SEEN) | 3 | 019, 036 | deck and reward screens print scaled numbers |
+| 8 | combat | dragging a card with no usable die asks before playing FREE | drag up plays FREE at once; lost Siphon's paid line (SEEN log: Siphon played, VITAE 156->158) | 3 | 050 | always show APPLY FREE, or an undo |
+| 9 | reward | read a card before taking it | no enlarge, no FREE line, no keyword gloss (MERCY, DISCARD, THORNS); tap only selects, hold does nothing (SEEN) | 3 | 070, 071 | tap-to-inspect like the combat card view |
+| 10 | mercy check | know what Spare and Finish pay | only "Spare" / "Finish" (SEEN) | 2 | 068 | one line under each |
+| 11 | combat, enemy intent icon | tap says what it means | nothing (crossed swords, skull, warning) (SEEN) | 2 | 033, 051 | tooltip |
+| 12 | combat, WARD chip | plain words | "intensity 10 · 0 turns left", "BLESSING" (SEEN) | 2 | 049 | hide engine fields |
+| 13 | combat, hand | pick the card I aim at | overlapping fan: drags grabbed the neighbour several times (SEEN) | 2 | 045 | more spread / lift on touch |
+
+- Delighted: "BARNACLE 1 if WARD holds" chip says the enemy's threat in words (SEEN 048). Card view in combat shows both lines and ANY/WILD (SEEN 036).
