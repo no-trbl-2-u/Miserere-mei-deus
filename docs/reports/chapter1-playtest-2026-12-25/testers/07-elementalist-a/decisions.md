@@ -35,3 +35,6 @@ Steady Pulse (blue die, permanent) on turn 2, Siphon each time it showed, saved 
 
 ## 12. Reward 5: Salve / Barbed Wall / Siphon
 Took second Siphon (leech engine). No Elementalist. Again: yes.
+
+## 13. Level 2 point: HEART / BODY / MIND
+Screen shows only MAX VITAE preview (+6 / +12 / +6). Took BODY (+12). Again: GUESS yes; stat effects unexplained.

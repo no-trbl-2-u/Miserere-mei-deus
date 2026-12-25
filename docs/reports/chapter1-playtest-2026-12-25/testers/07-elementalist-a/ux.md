@@ -19,3 +19,7 @@ SEEN log 09:0x. Fix: add an info button.
 Dragging Studded Guard up (release at y 250) twice played it free at once, leaving a usable blue die. Expected: staged like other cards. SEEN log ~09:35. GUESS on cause. Fix: always stage, require APPLY.
 ## Leech/poison victory is slow and silent (sev 1)
 Fight 4 ends on a tick at turn start; no notice of what killed. SEEN shots/050.
+## Level-up stats have no explanation (sev 3)
+Screen: Ascend. Expected: what HEART/BODY/MIND do. Happened: only a MAX VITAE number. SEEN shots/059. Fix: one line per stat.
+## COMMIT on level-up is off-screen (sev 3)
+Screen: Ascend 390x844. Expected: confirm button visible. Happened: hidden below a clipped scroll area with empty space beneath; no scroll hint. SEEN shots/059 vs 061. Fix: size the list to the screen or pin COMMIT.
