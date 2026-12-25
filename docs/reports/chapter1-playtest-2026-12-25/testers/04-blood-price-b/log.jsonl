@@ -3789,3 +3789,10 @@
 {"t":"2026-12-25T10:31:01.485Z","screen":"/character","action":"note","text":"Level 8: +1 BODY"}
 {"t":"2026-12-25T10:31:01.554Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T10:31:03.951Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:31:07.073Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:31:09.459Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:31:09.739Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:31:12.586Z","screen":"/exploration","action":"shot","args":["map","tower-visible"],"file":"shots/148-map-tower-visible.webp"}
+{"t":"2026-12-25T10:31:12.632Z","screen":"/exploration","action":"tap","args":["100","360"]}
+{"t":"2026-12-25T10:31:15.596Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:31:16.135Z","screen":"/exploration","action":"look","args":[]}
