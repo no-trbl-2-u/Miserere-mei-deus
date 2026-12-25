@@ -16,3 +16,10 @@
 
 ## 4. Coralback reward
 - Options: Mended Wrath, Purifying Light, Polished Shell, nothing. Picked nothing: none feeds LEECH; keep 11 cards. Again: yes.
+
+## 5. Net-Mender
+- Options: Siphon/Draw/Slow Drip die order; Open Hand (MERCY) or save Conviction.
+- Picked: Slow Drip on gold early; Open Hand twice to raise the MERCY total. Result: burst took it 48->12, LEECH finished. 156/158. Again: yes; Open Hand is strong damage despite healing the foe first.
+
+## 6. Net-Mender reward
+- Options: Dawn Bulwark, Offer of Peace, Nothing Wasted, nothing. Picked Nothing Wasted: Slow Drip SACRIFICE each turn feeds it extra LEECH. Again: yes.

@@ -16,3 +16,7 @@
 
 ## Delights
 - Card faces print stat-scaled numbers. Victory page has a short piece of foe writing.
+
+## 4. Momentum rule not learnable (severity 2)
+- Screen: combat. Played heart die, body die, mind die with any-colour cards: meter showed MOMENTUM BROKEN / stayed at one pip. It appears to count card colour, not die colour. The screen does not say.
+- Fix: say "card colour" (or die colour) on the meter.
