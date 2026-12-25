@@ -3594,3 +3594,40 @@
 {"t":"2026-12-25T10:30:30.887Z","screen":"/exploration","action":"wait","args":["2000"]}
 {"t":"2026-12-25T10:30:31.144Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:30:33.257Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:30:37.652Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:30:40.348Z","screen":"/exploration","action":"tap","args":["222","356"]}
+{"t":"2026-12-25T10:30:42.765Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:30:43.438Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T10:30:45.153Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:30:45.420Z","screen":"/exploration","action":"tap","args":["256","418"]}
+{"t":"2026-12-25T10:30:47.955Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:30:50.518Z","screen":"/exploration","action":"note","text":"Fishermen camp: the lost boat crew"}
+{"t":"2026-12-25T10:30:50.599Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T10:30:54.830Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:30:54.933Z","screen":"/cutscene","action":"tap","args":["195","750"]}
+{"t":"2026-12-25T10:30:56.468Z","screen":"/cutscene","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:30:56.579Z","screen":"/cutscene","action":"tap","args":["195","750"]}
+{"t":"2026-12-25T10:30:58.107Z","screen":"/cutscene","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:31:00.679Z","screen":"/cutscene","action":"tap","args":["195","750"]}
+{"t":"2026-12-25T10:31:02.206Z","screen":"/cutscene","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:31:02.313Z","screen":"/cutscene","action":"tap","args":["195","750"]}
+{"t":"2026-12-25T10:31:03.848Z","screen":"/cutscene","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:31:03.944Z","screen":"/cutscene","action":"tap","args":["195","750"]}
+{"t":"2026-12-25T10:31:05.482Z","screen":"/cutscene","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:31:05.595Z","screen":"/cutscene","action":"tap","args":["195","750"]}
+{"t":"2026-12-25T10:31:07.823Z","screen":"/quest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:31:07.932Z","screen":"/quest","action":"shot","args":["quest","camp"],"file":"shots/244-quest-camp.webp"}
+{"t":"2026-12-25T10:31:07.966Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T10:31:09.963Z","screen":"/quest","action":"note","text":"turn in the quest"}
+{"t":"2026-12-25T10:31:10.044Z","screen":"/quest","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T10:31:13.778Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:31:13.868Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T10:31:16.265Z","screen":"/item-reward","action":"shot","args":["quest","ruby-signet"],"file":"shots/245-quest-ruby-signet.webp"}
+{"t":"2026-12-25T10:31:16.265Z","screen":"/item-reward","action":"note","text":"wear: slot empty, +5 Heart"}
+{"t":"2026-12-25T10:31:16.325Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T10:31:20.056Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:31:20.130Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T10:31:22.115Z","screen":"/quest","action":"shot","args":["quest","light-he-saw"],"file":"shots/246-quest-light-he-saw.webp"}
+{"t":"2026-12-25T10:31:22.116Z","screen":"/quest","action":"note","text":"accept The Light He Saw (leads to the Paid Key)"}
+{"t":"2026-12-25T10:31:22.196Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T10:31:25.929Z","screen":"/quest","action":"wait","args":["3000"]}

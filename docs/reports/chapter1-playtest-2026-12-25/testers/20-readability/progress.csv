@@ -16,3 +16,4 @@ stop,level,health,money,deck,relics_and_gear
 "15 The Wreck (hazard)",5,?,92,"+ healing potion, minor healing potion","Opening Blade, Bracing Coat, Suppliant Ring"
 "16 The Moored Ship (camp)",5,206/206?,92,"Blow upgraded","Opening Blade, Bracing Coat, Suppliant Ring"
 "17 The Sea Cave (elite)",6,?,107,"unchanged","Opening Blade, Bracing Coat, Suppliant Ring"
+"18 Fishermens Camp (quest turn-in)",6,218/218,107,"unchanged","Opening Blade, Bracing Coat, Suppliant Ring, Ruby Signet"
