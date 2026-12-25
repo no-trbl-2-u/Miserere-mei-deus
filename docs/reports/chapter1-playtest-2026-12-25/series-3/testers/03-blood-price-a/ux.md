@@ -13,3 +13,5 @@
 | 2 | map | TRAVEL targets obvious | camp is not next to Cave Face; road hangs off Sea Cave; gold marker looked adjacent; tapping it silently did nothing | 067 | show "no road from here" for every non-adjacent node |
 | 3 | map | ◎ centres on me | after combat the map is often stale/centred elsewhere; nodes listed while player is off screen | 057 | recentre after every event |
 | 2 | cache | TAKE A CARD lets me choose or decline | one card (Searing Mend, Merciful) added at once; deck thinning goal hurt | 080 | show the card first, allow leaving it |
+| 3 | combat | a die that will not stage says why | staged card with a die could only be removed by tapping the die on it; dragging the card back failed; with banked dice on a second row, drops failed silently or "no staged card can take this die" | 096 | drag back should always unstage |
+| 2 | combat | long press opens card help only on purpose | slow drags opened the full card popup mid-turn | 076 | require a still press |

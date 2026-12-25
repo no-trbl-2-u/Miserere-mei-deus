@@ -28,3 +28,4 @@
 26. Route to lighthouse: map taps only move to linked nodes; walked back via the Wreck and pier to the Harbour Steps.
 27. Harbour Steps (Coralback): Callus free, Owed in Blood (signet), Open Vein, Siphon, Steady Pulse: LEECH 26. Best turn of the run.
 28. Reward: Cornered / Collect the Debt / Offer of Peace. Skipped to keep the deck lean.
+29. Route north: Bridge Approach (Bilge-Stalker). Took Open the Wound (SACRIFICE 4, DRAW 3) for Callus.
