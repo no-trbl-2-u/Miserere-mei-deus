@@ -13,3 +13,4 @@
 - [3] /hazard result: "FELL SHORT 0% OF THE GOAL" although FORCE was 5/19; negative ESCAPE (-1) zeroed it and it scarred max VITAE -5. Expected: a number that matches what I built. SEEN log, shot hazard3-result.
 - Delight: Read the Wind converting a blank die into a third die, landing exactly 13/13. shots/084
 - Village screen: character art overlaps REST/SHOP/BLACKSMITH buttons and labels. Severity 2. shots/086. Fix: keep art clear of buttons.
+- Character screen shows HEART 15 while wearing Ruby Signet (+5 HEART per reward card); no sign of the bonus on the stat tile. Severity 2. shots/104. Fix: show base+relic.
