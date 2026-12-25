@@ -20,3 +20,6 @@
 - Banked die, free plays on a blank roll, finished with Draw the Fever. Win, level 2. Took no card.
 ## Roads after Harbour pier
 - Pier was a dead end; walked back Crane Quay -> Quay End -> Harbour Steps -> Bridge Approach -> Town Gate (only forward road each time). Fights 7-9: all won by LEECH stacking; took no cards, 92 shillings.
+## Harbour Town
+- Options: rest (6, greyed at full VITAE), shop cards (6 each), gear (Flame Guard 40), remove a card (5), dice hone (3), temper (5), upgrade card (5), Boat-Breaker's Hook (40 + weapon).
+- Picked nothing. Why: saver; no fight had brought VITAE below 140. Again: yes, though removing Rose Wrap (5) was tempting: it kept entering play by accident.

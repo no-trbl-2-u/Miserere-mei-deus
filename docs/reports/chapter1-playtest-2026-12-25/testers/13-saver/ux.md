@@ -11,3 +11,5 @@
 9. Delight: "Mercy pays: Blow becomes Blow+" and the Spare/Finish choice (shots/075, 076); the damage-by-card table is very clear.
 10. Screen: Spare/Finish. Expected: some hint of what each pays. Happened: no hint. Severity 1. GUESS that Finish pays a card reward.
 11. Screen: combat vs Net-Mender. LEECH status disappeared between turns with no visible message (leech 10t/10 gone, shots/083; again turn after leech 6t/6). Expected: a line saying the foe cleansed it. Severity 2. GUESS: the foe's mend move.
+12. Delight: the town shop, anvil dice faces (boon/mana/miss) and greyed Rest "your VITAE is already full" are clear (shots town-*).
+13. Screen: blacksmith. Expected: what HONE/TEMPER change on which die. Happened: "MISS face -> MANA" needs HEART/BODY/MIND/WILD tab to be noticed. Severity 1.
