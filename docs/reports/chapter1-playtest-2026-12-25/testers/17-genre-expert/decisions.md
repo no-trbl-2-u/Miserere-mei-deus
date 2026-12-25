@@ -1,0 +1,25 @@
+# Decision manual
+
+## 1. Fight 1 turn 1: where to put the only live die
+- Options: Blow (damage), Ward (guard), Word (Vulnerable +35%, 2 turns).
+- Picked Word: full VITAE, and Vulnerable multiplies every later hit and passes through enemy WARD.
+- Happened: Vulnerable stacked to 70% by turn 2. Would do again.
+
+## 2. Rose Wrap (global: lose 3 VITAE per turn, THORNS 3)
+- Options: play it early or hold it.
+- Held it, then it went into play through a mis-drag on turn 3 (overlapping cards). It cost little; THORNS grew to 10. Would play it on purpose next time against slow foes.
+
+## 3. LEECH as the win condition
+- Draw the Fever and Siphon add LEECH: it ignores WARD, heals me, stacks. Reached intensity 13 and finished the Crab (69 VITAE). Would do again.
+
+## 4. Momentum wheel (Heart, Body, Mind dice in order)
+- Lit it once; gained Conviction. No clear "ghost die" appeared in the tray that I could use.
+
+## 5. Dove button (Mercy, 4 Conviction)
+- Pressed it to learn what it was: it healed the foe 7 and set a delayed burst. No confirm. Would read it first.
+
+## 6. Card reward: Twin Mending / Vigil / Prickly Resolve / take nothing
+- Picked Twin Mending: MERCY burst plus RADIANCE (heal that also damages), which uses the VITAE that Rose Wrap drains. Result: ? (not yet played).
+
+## How to play Chapter 1 my way
+- Word first, then stack LEECH; chain dice colours; keep the deck small.

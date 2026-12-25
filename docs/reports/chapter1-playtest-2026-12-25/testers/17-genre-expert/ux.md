@@ -1,0 +1,15 @@
+# UX problems
+
+| # | screen | expected | happened | sev | shot | fix |
+|---|---|---|---|---|---|---|
+| 1 | combat | the attack intent shows how much damage is coming | crossed swords, no number; tap and hold do nothing (SEEN) | 3 | 014 | print the amount; tap explains |
+| 2 | combat | a SCRAP target to drop a card on | text "drag a card onto SCRAP for Conviction" but I saw no SCRAP target at rest or after a drag (SEEN; whether it shows mid-drag: ?) | 3 | 019 | always draw the target |
+| 3 | combat | a confirm or a label on the dove button | one tap spent 4 Conviction and healed the foe 29 to 36; the button reads only a dove and a number (SEEN) | 3 | 021 | name it "Mercy", say what it does, confirm |
+| 4 | combat | pick the card I touch | hand cards overlap so much that drags grabbed a neighbour (3 times) (SEEN) | 2 | 015 | wider spacing or lift the card on touch |
+| 5 | combat | die faces explain themselves | dim cubes with faint symbols; I had to learn by trial which are usable and that colour = Heart/Body/Mind (SEEN) | 2 | 014 | label the dice |
+
+## What delighted me
+- Keyword popups are short and exact (LEECH, WARD, MERCY, RADIANCE). The glossary text answers the question.
+- Free play without a die means no dead hand.
+- WARD that is bypassed by Vulnerable and LEECH, with a clause that punishes leaving it up: a real decision each turn (shot 017).
+- Engraving-style art and the writing.
