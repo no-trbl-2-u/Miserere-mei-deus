@@ -4,3 +4,6 @@
 3. Hazard: popup/detail opens from a drag (press-move) on a hand card (Sure Footing, Iron Grip) and the clock keeps running behind it. GUESS: drag threshold; observed with automated touch drag, not confirmed on a finger.
 4. Max VITAE read 169 before the Brine-Widow fight and 164 right after it (map and character screen; no scar or rest in between). SEEN log ~17:36, map line "164/164". Cause unknown (GUESS: Ruby Signet +5 Heart not counted in max after victory or level-up).
 5. A hand-card drag release played Rose Wrap+ on its FREE line with no APPLY (Brine-Widow 2nd fight), same as bug seen in fight 1 with Rose Wrap. Twice in ~15 fights. SEEN log, shot 016 (first time).
+6. Crash notice after reload: "previous session crashed - unhandled-rejection: The play() request was interrupted by a call to pause()" (also page-errors at 17:51:11 and 17:54:23 in log.jsonl). Save intact. GUESS: audio play/pause race; web build only. shot 145.
+7. After a long session (~75 min, village visit), map taps on any node gave no panel and no "No road" message; a reload/reopen + CONTINUE restored (see below). SEEN log 17:56-17:58.
+8. Browser back from the crash report went to /character-select, where the close (X) does nothing; a New Game CONFIRM there would start a new run. SEEN log ~17:58. Exit needed reopen.
