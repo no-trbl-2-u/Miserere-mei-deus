@@ -113,3 +113,6 @@ Same THORNS line; 146 -> 58 in one attack. Level 6: Heart.
 
 ## 38. Cliff Road rest
 Upgraded Barbed Wall (GUARD 7, THORNS 4). Full health almost.
+
+## 39. Glass-Boy (elite L7, 240 VITAE) at L6
+Rose Wrap+ and Barbed Wall+ turn 2, Briar Surge, Overgrowth to THORNS 80, Word, Spiked Shell+: 232 VITAE died in one enemy turn. Loot Bloodward Mail: satchel (not Defender).

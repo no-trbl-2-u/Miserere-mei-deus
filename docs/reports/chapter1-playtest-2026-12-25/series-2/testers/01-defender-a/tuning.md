@@ -8,3 +8,4 @@
 - Bilge-Stalker L5 (140 VITAE): 117 VITAE died to one enemy turn against Spiked Shell+ at THORNS 33. THORNS needs a cap, decay or WARD interaction. SEEN fights.csv row 10.
 - Overgrowth doubles an uncapped THORNS total: 27 -> 54 at L5; foe died without any card after it except one Fever. SEEN fights.csv row 11.
 - Hazards: 2 of 5 fell short mainly on my input speed under the 60 s clock (scripted pointer, not a human hand): not evidence on difficulty.
+- **Worst balance finding**: the level 7 elite Glass-Boy (240 VITAE) went 232 -> 0 on one enemy attack at THORNS 80 (Overgrowth x Spiked Shell x VULNERABLE 85%). Elite lasted 6 turns and dealt no meaningful damage. SEEN fights.csv row 14, shots of fight15.
