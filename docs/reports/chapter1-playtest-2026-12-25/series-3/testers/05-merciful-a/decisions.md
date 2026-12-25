@@ -26,3 +26,8 @@
 - Picked: Spare (persona).
 - Happened: 14 shillings, Word upgraded to Word+, no XP, no card.
 - Again: yes; an upgrade is worth more than one card to a small deck.
+
+## D6 Reward after Quay-Crab
+- Options: Overflowing Cup (MERCY 6), Gorge (LEECH), Shared Wound (SACRIFICE/VULN).
+- Picked: Overflowing Cup, the first offer that prints MERCY.
+- Again: yes.
