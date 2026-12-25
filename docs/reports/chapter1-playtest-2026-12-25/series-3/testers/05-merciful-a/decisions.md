@@ -137,3 +137,15 @@
 - Result: won first try, ~11 rounds, lowest VITAE ~158. Bursts: 640->534, 527->435->302 (VULNERABLE), ->48, finished by radiance.
 - Again? Yes. VULNERABLE 100% + globals is the key.
 ## D52 Boss card reward: TAKE NOTHING (chapter over).
+
+## How to play Chapter 1 my way
+1. Wear the Suppliant's Ring. Level points into HEART.
+2. Take Merciful rewards: Vigil, Absolve at Dawn, Grace Called Due, Offer of Peace, Twin Mending.
+3. Turn 1: globals first (Absolve, Vigil). They run on their own.
+4. Stack MERCY, then Grace Called Due for the burst. The clock bursts it anyway on turn 3.
+5. Put VULNERABLE (Word) up before a burst.
+6. Cast The Open Hand when conviction reaches 4.
+7. Barnacles: hold them, dump the hand with Shed the Shell.
+8. Sharpen dice and Vigil at villages and rests.
+9. Skip optional hazards with a hand that cannot reach the number.
+10. Boss: same plan. Patience wins.
