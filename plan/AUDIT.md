@@ -101,6 +101,27 @@
 
 ## Pending
 
+### [x] [finding] `release-apk.mjs:64`: `eas build:list` has no `--limit`, so only about 10 builds are listed; a tag whose production build… (PR #2334 review, 2026-12-25) (shipped: `--limit 100`, pinned by `buildListArgs`)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2334 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2334#issuecomment-8056140939). `scripts/release-apk.mjs:64`: [a1:logic][a1:seams][control] `eas build:list` has no `--limit`, so only about 10 builds are listed; a tag whose production build is older is refused with "no finished Android production build" (fails closed, but refuses older releases).
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `release-apk.test.mjs:20`: Only the pure helpers are tested; `main()`'s refuse-and-exit-1 path and the upload path are… (PR #2334 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2334 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2334#issuecomment-8056140939). `scripts/release-apk.test.mjs:20`: [tests] Only the pure helpers are tested; `main()`'s refuse-and-exit-1 path and the upload path are unpinned.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `PR body:15`: A7 is ticked `[x]` as "attaches its APK" but the named test never runs `main()`, and the PR body… (PR #2334 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2334 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2334#issuecomment-8056140939). `PR body:15`: [tests] A7 is ticked `[x]` as "attaches its APK" but the named test never runs `main()`, and the PR body says the v0.7.0 run did not happen.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `FeedbackSheet.tsx:57`: An in-flight send is not cancelled when the sheet closes: it resolves after the close reset and… (PR #2332 review, 2026-12-25)
 - category: finding
 - impact: 5
