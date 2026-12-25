@@ -17,3 +17,5 @@
 13. Hazard: cards print pairs like "3 -1" with no label of which is FORCE and which ESCAPE. I staged Turn the Stones thinking it added; it lowered the total (FORCE 20 to 18). Sev 3. Fix: icons/labels per number.
 14. Hazard: the flavor text sits above the title and pushes the timer under it (044). Sev 2.
 15. Hazard popup on a long press or card tap covers the board while the timer keeps running. Sev 3.
+16. Spare/Finish prompt (052): no statement of what each does. Sev 3. Fix: one line of effect per button.
+17. Victory after sparing lists damage per card, clear and satisfying (053). Delight.

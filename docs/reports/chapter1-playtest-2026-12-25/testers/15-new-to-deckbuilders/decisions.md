@@ -6,3 +6,5 @@
 - Reward: Dawn Bulwark over Rummage and Spite Growth. Heal + guard was the only one I understood.
 - Reward 2: Brimming (HEAL 10, GUARD = over-max) over Mended Wrath and Blood for Blood. Blood for Blood (spend VITAE) scared me.
 - Hazard Foothills: staged die cards for Force (Iron Grip + wild die, Breakneck + red die), free cards after. Fell short at 16/19 (94%). Cost: nothing lost, got 2 potions. Again: would leave negative cards in hand and read costs before timer.
+- High Pass treasure (card vs goods): took goods (+potion, +6 shillings). Again: yes.
+- Coralback at 1 VITAE: Spare over Finish. No reward card after sparing, shillings +9 +6 mercy. Consequences unstated. Again: yes.
