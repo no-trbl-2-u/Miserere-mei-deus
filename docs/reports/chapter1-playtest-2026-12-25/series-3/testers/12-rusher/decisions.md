@@ -22,3 +22,4 @@
 22. Wrecker: no GUARD on the Bait turn (THORNS reflects). Elite relic: wore the Brooch. Again: yes.
 23. Lighthouse weapon: wore the Siphoning Blade over the Opening Blade (HEAL 3 per DEAL). Again: yes.
 24. South Fork reward: second Blood for Blood (burst for the boss). Again: yes.
+25. River Meadow hazard: placed UNBROKEN OATH before its die registered, so it locked unpowered. Drag die first and check.

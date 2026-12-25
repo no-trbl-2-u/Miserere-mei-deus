@@ -9,3 +9,4 @@
 4. [sev 2] Combat, Blood for Blood: the SACRIFICE stepper defaults to 1 and sits small under the card; APPLY spent the card at X=1 (DEAL 3). Expected: default to max, or a clear prompt. SEEN shots/125-fight7-b4b.webp. Fix: default to max affordable or highlight the stepper.
 5. [sev 3] Blacksmith (web): the browser Back button silently discards every upgrade and hone and refunds; the keep button "TAKE THEM AND GO" is below the fold under the fold and "LET THE COALS DIE" sits next to it. SEEN shots/144, log 17:35-17:38 (shillings 91 then 117). Fix: keep button pinned; confirm on leave.
 6. [delight] The potion confirm shows VITAE before and after.
+7. [sev 2] Hazard: APPLY locks a card even if the die drag missed (no die on it). Expected: warn or allow undo. SEEN log 18:06 (River meadow), Unbroken Oath locked at 0/0. Fix: undo until CONFIRM.
