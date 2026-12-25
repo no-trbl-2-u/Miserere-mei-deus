@@ -2314,3 +2314,15 @@
 {"t":"2026-12-25T12:34:06.884Z","screen":"/blacksmith","action":"wait","args":["1500"]}
 {"t":"2026-12-25T12:34:06.971Z","screen":"/blacksmith","action":"driver-error","error":"no visible text \"GOOD\"","line":"tap \"GOOD\"; wait 1200; shot village dice-honed; see"}
 {"t":"2026-12-25T12:34:12.052Z","screen":"/blacksmith","action":"driver-error","error":"no visible text \"TAKE THEM AND GO\"","line":"tap \"TAKE THEM AND GO\"; wait 2500; tap \"TAKE THE ROAD\"; wait 3000; see"}
+{"t":"2026-12-25T12:34:20.312Z","screen":"/blacksmith","action":"reload","args":[]}
+{"t":"2026-12-25T12:34:24.818Z","screen":"/blacksmith","action":"wait","args":["4500"]}
+{"t":"2026-12-25T12:34:25.363Z","screen":"/blacksmith","action":"pinch","args":["195","420","0.7"]}
+{"t":"2026-12-25T12:34:27.267Z","screen":"/blacksmith","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:34:27.351Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T12:34:34.850Z","screen":"/blacksmith","action":"shot","args":["bug","forge-cold"],"file":"shots/115-bug-forge-cold.webp"}
+{"t":"2026-12-25T12:34:34.864Z","screen":"/blacksmith","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:34:37.070Z","screen":"/blacksmith","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:34:39.750Z","screen":"/village","action":"back","args":[]}
+{"t":"2026-12-25T12:34:42.755Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:34:45.052Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T12:34:48.072Z","screen":"/exploration","action":"wait","args":["3000"]}
