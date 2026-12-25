@@ -27,3 +27,4 @@
 - Quest 1 turn-in: wear Ruby Signet at once (+5 Heart, Owed in Blood). Would repeat.
 - Brine-Widow reward: TAKE NOTHING (deck 17, keep LEECH density).
 - Pier End cache: goods (Greater Healing Potion, Bulwark Mace, 8s) over a card. Mace not equipped: Opening Blade conviction feeds signatures.
+- Level 5: Heart +1.
