@@ -67,3 +67,4 @@
 
 ## Fight: The Glass-Boy (elite, Lighthouse Path), win in 11 rounds
 - Plan: Word for VULNERABLE, LEECH stacking, Steady Pulse. VITAE stayed full. Reward: third Steady Pulse (Open Vein needs SACRIFICE, Absolve needs MERCY).
+- Level 8 point: +1 HEART.

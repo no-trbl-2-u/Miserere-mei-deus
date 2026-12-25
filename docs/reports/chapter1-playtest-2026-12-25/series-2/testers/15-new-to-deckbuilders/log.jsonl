@@ -4366,3 +4366,41 @@
 {"t":"2026-12-25T13:35:42.729Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T13:35:47.043Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T13:35:47.277Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:35:55.632Z","screen":"/exploration","action":"tap","args":["105","304"]}
+{"t":"2026-12-25T13:35:58.401Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:35:58.677Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:36:06.572Z","screen":"/character","action":"tap","args":["136","831"]}
+{"t":"2026-12-25T13:36:08.842Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:36:08.937Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T13:36:11.269Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:36:11.470Z","screen":"/character","action":"tap","args":["354","247"]}
+{"t":"2026-12-25T13:36:12.860Z","screen":"/character","action":"wait","args":["600"]}
+{"t":"2026-12-25T13:36:13.829Z","screen":"/character","action":"drag","args":["195","560","195","300","400"]}
+{"t":"2026-12-25T13:36:15.270Z","screen":"/character","action":"wait","args":["600"]}
+{"t":"2026-12-25T13:36:15.527Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T13:36:17.784Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:36:18.757Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T13:36:19.925Z","screen":"/inventory","action":"tap","args":["216","831"]}
+{"t":"2026-12-25T13:36:22.756Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:36:23.199Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T13:36:27.576Z","screen":"/inventory","action":"shot","args":["satchel","blade not worn"],"file":"shots/077-satchel-blade-not-worn.webp"}
+{"t":"2026-12-25T13:36:27.662Z","screen":"/inventory","action":"tap","args":["65","815"]}
+{"t":"2026-12-25T13:36:30.491Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:36:30.889Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:36:34.531Z","screen":"/inventory","action":"tap","args":["216","831"]}
+{"t":"2026-12-25T13:36:37.348Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:36:37.514Z","screen":"/inventory","action":"tap","args":["76","800"]}
+{"t":"2026-12-25T13:36:40.351Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:36:40.740Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:36:44.477Z","screen":"/inventory","action":"tap","args":["216","831"]}
+{"t":"2026-12-25T13:36:48.647Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T13:36:50.739Z","screen":"/inventory","action":"tap","args":["273","136"]}
+{"t":"2026-12-25T13:36:53.062Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:36:53.597Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T13:36:55.727Z","screen":"/inventory","action":"note","text":"Equip Siphoning Blade (heal 3 per deal)"}
+{"t":"2026-12-25T13:36:55.803Z","screen":"/inventory","action":"tap","args":["191","709"]}
+{"t":"2026-12-25T13:36:58.127Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:36:58.532Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T13:37:00.665Z","screen":"/inventory","action":"tap","args":["277","507"]}
+{"t":"2026-12-25T13:37:02.994Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:37:03.528Z","screen":"/inventory","action":"tap","args":["93","831"]}
