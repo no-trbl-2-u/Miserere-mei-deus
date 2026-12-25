@@ -1,0 +1,3 @@
+# Tuning
+- HONE at 3 shillings x 9 = 27 turns every die from 3/6 (gold 2/6) to 5/6 live in one visit, paid by 3 wins' wages. Likely too cheap (SEEN at Harbour Town, shots 116-117).
+- Fights 1-6 (levels 1-2): no foe cost more than 10 VITAE; LEECH alone outpaces them (fights.csv rows 1-6). Too easy, and 5-7 rounds of free-line plays drags.

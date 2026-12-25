@@ -41,3 +41,8 @@ Played Rose Wrap FREE (lasts 3 turns, no die), heart dice on Siphon. LEECH poten
 Heart +1 (LEECH, MERCY scale with heart). Again: yes.
 ## 14. Brine-Widow reward
 Nothing (deck stays 11).
+
+## 15. Harbour Town (58+5 shillings)
+Options: lane-less gear (Bulwark Mace, Flame Guard), shop cards, remove a card (5), anvil HONE (3 each) / TEMPER (5) / upgrade (5), rest.
+Picked: remove a Ward (5); HONE every die to 1 miss face (9 hones, 27); upgrade Draw the Fever (5). 26 kept.
+Result: all four dice 5/6 live. Again: yes, the best buy in the chapter so far.
