@@ -3917,3 +3917,30 @@
 {"t":"2026-12-25T13:18:52.567Z","screen":"/character","action":"wait","args":["1500"]}
 {"t":"2026-12-25T13:18:52.946Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T13:18:55.368Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:19:05.665Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:19:07.818Z","screen":"/exploration","action":"tap","args":["78","314"]}
+{"t":"2026-12-25T13:19:10.262Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:19:10.864Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:19:12.706Z","screen":"/exploration","action":"note","text":"turn in the Paid Key"}
+{"t":"2026-12-25T13:19:12.995Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:19:16.726Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:19:16.888Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T13:19:19.922Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:19:21.849Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:19:21.964Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:19:23.895Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:19:24.015Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:19:25.938Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:19:26.065Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:19:29.300Z","screen":"/quest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:19:29.435Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T13:19:31.358Z","screen":"/quest","action":"shot","args":["quest","paid-key-turnin"],"file":"shots/120-quest-paid-key-turnin.webp"}
+{"t":"2026-12-25T13:19:31.435Z","screen":"/item-reward","action":"tap","args":["288","633"]}
+{"t":"2026-12-25T13:19:35.171Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:19:35.303Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T13:19:37.281Z","screen":"/item-reward","action":"note","text":"wear Mirror Brooch: empty slot, free"}
+{"t":"2026-12-25T13:19:37.334Z","screen":"/item-reward","action":"tap","args":["195","647"]}
+{"t":"2026-12-25T13:19:41.065Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:19:41.203Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T13:19:44.380Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T13:19:49.120Z","screen":"/quest","action":"wait","args":["4000"]}
