@@ -19,3 +19,4 @@
 4. Do not press Back on a reward screen.
 5. Scroll down on reward and level-up screens for the confirm button.
 6. Shop: card removal (5 shillings). Blacksmith: upgrade Cracking Swing.
+- Wore Crimson Circlet (+5 Body, +20 max VITAE); its skill needs SACRIFICE cards I do not have.
