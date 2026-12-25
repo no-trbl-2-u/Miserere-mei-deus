@@ -11,3 +11,4 @@ stop,level,health,money,deck,relics_and_gear
 "Harbour Town (village)",3,160,69,"10 start + Open the Wound, Slow Drip, Rose Wrap, Open Vein, Scar Tissue, Uneven Trade, Binding Vow","Opening Blade,Bracing Coat,Suppliant Ring"
 "Back Lanes (hazard, short)",3,?,69,"unchanged","unchanged"
 "Upper Town (fight)",4,?,84,"+ second Binding Vow","Opening Blade,Bracing Coat,Suppliant Ring"
+"Cliff Crossroads (fight)",4,176,102,"+ second Siphon (about 21 cards)","Opening Blade,Bracing Coat,Suppliant Ring"
