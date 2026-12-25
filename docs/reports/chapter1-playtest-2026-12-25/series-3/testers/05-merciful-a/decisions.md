@@ -34,3 +34,8 @@
 
 ## D7 Reward after Net-Mender 2: Grace Called Due (MERCY 9 + burst), Hedge Strike, Bristling Blow. Picked Grace Called Due (burst on demand). Again: yes.
 ## D8 Level 2 stat point: HEART/BODY/MIND. Picked HEART (8) to scale MERCY and LEECH. Again: yes.
+
+## D9 The Wreck hazard (goal 27, 60s)
+- Picked: Unbroken Oath+gold (12), then tried Iron Grip+red, Sure Footing free, Headlong free. Ran to 23; 85%, +5 XP, 2 potions, -1 VITAE.
+- Why: draw from reserve first. My error: the red die missed Iron Grip and APPLY locked it unpowered.
+- Again: no; check the die is on the card before APPLY.

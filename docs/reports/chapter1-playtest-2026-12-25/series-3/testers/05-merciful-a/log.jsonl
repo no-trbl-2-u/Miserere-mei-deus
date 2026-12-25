@@ -1001,3 +1001,64 @@
 {"t":"2026-12-25T17:13:33.267Z","screen":"/character","action":"wait","args":["600"]}
 {"t":"2026-12-25T17:13:33.627Z","screen":"/character","action":"tap","args":["119","537"]}
 {"t":"2026-12-25T17:13:36.536Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:13:49.170Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:13:51.582Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:13:51.864Z","screen":"/exploration","action":"shot","args":["map","level2"],"file":"shots/024-map-level2.webp"}
+{"t":"2026-12-25T17:13:51.936Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:13:54.409Z","screen":"/exploration","action":"tap","args":["138","247"]}
+{"t":"2026-12-25T17:13:56.508Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:14:00.467Z","screen":"/exploration","action":"drag","args":["120","350","250","420","600"]}
+{"t":"2026-12-25T17:14:02.404Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:14:02.935Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:14:05.184Z","screen":"/exploration","action":"tap","args":["88","290"]}
+{"t":"2026-12-25T17:14:07.290Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:14:09.745Z","screen":"/exploration","action":"note","text":"The Wreck: quest route hazard"}
+{"t":"2026-12-25T17:14:10.029Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:14:13.751Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:14:15.611Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:14:16.094Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:14:16.095Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:14:19.329Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:14:19.425Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:14:22.092Z","screen":"/hazard","action":"shot","args":["hazard","wreck-rules"],"file":"shots/025-hazard-wreck-rules.webp"}
+{"t":"2026-12-25T17:14:22.148Z","screen":"/hazard","action":"tap","args":["195","604"]}
+{"t":"2026-12-25T17:14:24.381Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:14:24.473Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:14:31.899Z","screen":"/hazard","action":"drag","args":["195","770","195","560","300"]}
+{"t":"2026-12-25T17:14:33.033Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T17:14:33.682Z","screen":"/hazard","action":"drag","args":["160","440","195","560","300"]}
+{"t":"2026-12-25T17:14:34.916Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:14:37.194Z","screen":"/hazard","action":"tap","args":["195","639"]}
+{"t":"2026-12-25T17:14:38.628Z","screen":"/hazard","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:14:42.226Z","screen":"/hazard","action":"note","text":"Iron Grip+red (9) + Sure Footing free (4) + Headlong free (2) = 27"}
+{"t":"2026-12-25T17:14:42.832Z","screen":"/hazard","action":"drag","args":["195","770","195","560","300"]}
+{"t":"2026-12-25T17:14:43.866Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:14:44.515Z","screen":"/hazard","action":"drag","args":["230","440","195","560","300"]}
+{"t":"2026-12-25T17:14:45.750Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:14:47.444Z","screen":"/hazard","action":"tap","args":["234","639"]}
+{"t":"2026-12-25T17:14:48.578Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T17:14:49.215Z","screen":"/hazard","action":"drag","args":["294","790","195","560","300"]}
+{"t":"2026-12-25T17:14:50.249Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:14:52.514Z","screen":"/hazard","action":"drag","args":["320","790","195","560","300"]}
+{"t":"2026-12-25T17:14:53.549Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:14:57.198Z","screen":"/hazard","action":"drag","args":["294","760","330","540","400"]}
+{"t":"2026-12-25T17:14:58.333Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T17:14:58.472Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:15:03.392Z","screen":"/hazard","action":"tap","args":["272","639"]}
+{"t":"2026-12-25T17:15:04.427Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:15:05.065Z","screen":"/hazard","action":"drag","args":["228","440","195","560","300"]}
+{"t":"2026-12-25T17:15:06.200Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T17:15:10.343Z","screen":"/hazard","action":"note","text":"cannot reach 27: locked Iron Grip cannot take the red die; confirm"}
+{"t":"2026-12-25T17:15:10.931Z","screen":"/hazard","action":"drag","args":["129","760","330","540","300"]}
+{"t":"2026-12-25T17:15:11.961Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:15:12.597Z","screen":"/hazard","action":"drag","args":["228","440","330","540","300"]}
+{"t":"2026-12-25T17:15:13.634Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:15:13.735Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T17:15:17.469Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:15:17.588Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:15:21.617Z","screen":"/hazard","action":"shot","args":["hazard","wreck-fail"],"file":"shots/026-hazard-wreck-fail.webp"}
+{"t":"2026-12-25T17:15:21.656Z","screen":"/hazard","action":"tap","args":["195","656"]}
+{"t":"2026-12-25T17:15:22.141Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:15:22.141Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:15:25.552Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:15:26.099Z","screen":"/exploration","action":"look","args":[]}
