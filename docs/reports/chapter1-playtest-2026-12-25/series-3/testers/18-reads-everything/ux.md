@@ -24,3 +24,4 @@
 ## Delight
 - Hazard: rules card before the clock; 27/27 with 16 s to spare felt great. Meter and FORCE/ESCAPE split are clear.
 10. **VULNERABLE uncapped** | Reached 280% in one fight; the badge shows a bare "280" with no unit. Sev 2. Fix: show +280% and say what it applies to. SEEN.
+11. **Reward below fold** | On the card reward screen TAKE NOTHING / TAKE CARD can sit below the fold after a card is tapped, with no scroll cue. Sev 2. SEEN (log).

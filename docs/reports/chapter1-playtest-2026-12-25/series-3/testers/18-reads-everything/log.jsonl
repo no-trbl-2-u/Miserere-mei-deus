@@ -1471,3 +1471,13 @@
 {"t":"2026-12-25T17:31:18.082Z","screen":"/combat-encounter","action":"shot","args":["reward","southfork"],"file":"shots/058-reward-southfork.webp"}
 {"t":"2026-12-25T17:31:18.083Z","screen":"/combat-encounter","action":"note","text":"Take nothing"}
 {"t":"2026-12-25T17:31:18.142Z","screen":"/combat-encounter","action":"driver-error","error":"no visible text \"TAKE NOTHING\"","line":"shot reward southfork; note \"Take nothing\"; tap \"TAKE NOTHING\"; wait 4000; see"}
+{"t":"2026-12-25T17:31:21.161Z","screen":"/combat-encounter","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:31:23.422Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:31:23.547Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T17:31:25.723Z","screen":"/combat-encounter","action":"driver-error","error":"no visible text \"TAKE NOTHING\"","line":"tap \"TAKE NOTHING\"; wait 4000; see"}
+{"t":"2026-12-25T17:31:29.573Z","screen":"/combat-encounter","action":"drag","args":["195","800","195","500","300"]}
+{"t":"2026-12-25T17:31:30.936Z","screen":"/combat-encounter","action":"wait","args":["600"]}
+{"t":"2026-12-25T17:31:34.367Z","screen":"/combat-encounter","action":"tap","args":["101","792"]}
+{"t":"2026-12-25T17:31:34.850Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:31:34.850Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:31:39.282Z","screen":"/exploration","action":"wait","args":["4000"]}
