@@ -6,5 +6,5 @@
 - After 8 honed faces and Siphon+, a level 5 Coralback is pure waiting: LEECH 13 per turn, END 5 times, VITAE full (fights.csv row 7). The village (41 shillings of forge) removes all dice scarcity.
 - Elite Glass-Boy: 19 rounds, lost 2 VITAE (fights.csv). Not dangerous for a heal/guard deck, very long. Dark-lamp phase hides intents but with permanent heal it made no difference.
 
-## Hazards (unfair for me): fell short 3 of 4 played (Back Lanes 12/18, Wreck 21/27 = 77%, River Meadow 55%, Manor Road 38%)
+## Hazards (unfair for me): fell short 5 of 5 played (Back Lanes 12/18, Wreck 77%, River Meadow 55%, Manor Road 38%, Foothills 73%)
 - SEEN shots/078, 107, 126, 128. 60-75 s clock; starter-style hands had mostly negative unpowered values.
