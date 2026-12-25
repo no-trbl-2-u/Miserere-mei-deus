@@ -1284,3 +1284,43 @@
 {"t":"2026-12-25T17:19:44.937Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:19:44.937Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:19:49.268Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:20:00.879Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T17:20:03.187Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:20:03.363Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T17:20:05.706Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:20:08.177Z","screen":"/character","action":"note","text":"HEART +1 again"}
+{"t":"2026-12-25T17:20:08.224Z","screen":"/character","action":"tap","args":["354","265"]}
+{"t":"2026-12-25T17:20:09.673Z","screen":"/character","action":"wait","args":["600"]}
+{"t":"2026-12-25T17:20:10.014Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
+{"t":"2026-12-25T17:20:12.837Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:20:13.129Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:20:15.439Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:20:17.063Z","screen":"/exploration","action":"tap","args":["229","412"]}
+{"t":"2026-12-25T17:20:18.684Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:20:20.441Z","screen":"/exploration","action":"note","text":"turn in step 1 at camp"}
+{"t":"2026-12-25T17:20:20.621Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:20:25.341Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:20:27.275Z","screen":"/cutscene","action":"shot","args":["cutscene","camp"],"file":"shots/043-cutscene-camp.webp"}
+{"t":"2026-12-25T17:20:27.285Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T17:20:28.702Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:20:28.731Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T17:20:30.149Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:20:30.182Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T17:20:31.601Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:20:31.631Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T17:20:33.048Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:20:33.081Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T17:20:34.497Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:20:34.532Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T17:20:38.257Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:20:39.857Z","screen":"/quest","action":"shot","args":["quest","boat-turnin"],"file":"shots/044-quest-boat-turnin.webp"}
+{"t":"2026-12-25T17:20:39.917Z","screen":"/quest","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T17:20:44.653Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:20:46.652Z","screen":"/item-reward","action":"shot","args":["reward","ruby-signet"],"file":"shots/045-reward-ruby-signet.webp"}
+{"t":"2026-12-25T17:20:46.652Z","screen":"/item-reward","action":"note","text":"wear: SACRIFICE becomes LEECH, opens Blood Price lane"}
+{"t":"2026-12-25T17:20:46.728Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T17:20:51.459Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:20:52.916Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T17:20:57.642Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:21:00.787Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T17:21:04.604Z","screen":"/exploration","action":"wait","args":["3000"]}

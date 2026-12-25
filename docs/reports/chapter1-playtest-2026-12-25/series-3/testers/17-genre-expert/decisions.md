@@ -47,3 +47,6 @@
 
 ## 12. Elite rewards
 - Armor Flame Guard (INFERNO): to satchel, no INFERNO in deck. Card: Open Vein over Blood for Blood and Absolve at Dawn (feeds SACRIFICE triggers). Again: yes.
+
+## 13. Level 3 and Ruby Signet
+- HEART again (LEECH scales), VITAE 164->170. Ruby Signet (Owed in Blood) worn: next SACRIFICE adds LEECH. Again: yes.
