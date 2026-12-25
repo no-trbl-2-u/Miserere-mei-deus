@@ -35,3 +35,7 @@
 ## Hazard (The Wreck)
 | 20 | hazard intro | a chance to learn | 60s clock, a new deck of cards, no tutorial beyond 4 lines; reading the board ate 30s | 4 | 038 | pause the clock until first move, or show a practice |
 | 21 | hazard board | unstage a card | tapping the staged card unstaged it, but dragging near the hand staged a neighbour (Turn the Stones) | 2 | - | larger separation |
+
+## Fights 6-7
+| 22 | combat | know what a new icon means | "☾ 2 of 2 plays left" then CAN'T PLAY on cards; no explanation on screen | 3 | - | caption the cap when it lands |
+| 23 | combat | card stages before commit | cards with no matching die play FREE the moment they are dragged up; several cards were spent by accident (Hunker Down, Not Yet, Dawn Bulwark) | 3 | - | always show APPLY/cancel |
