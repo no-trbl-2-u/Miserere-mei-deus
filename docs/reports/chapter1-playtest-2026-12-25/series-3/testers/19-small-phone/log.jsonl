@@ -1527,3 +1527,7 @@
 {"t":"2026-12-25T17:32:28.759Z","screen":"/quest","action":"note","text":"Accept quest 2"}
 {"t":"2026-12-25T17:32:28.829Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
 {"t":"2026-12-25T17:32:33.562Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:32:36.715Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T17:32:39.986Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T17:32:44.812Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:32:45.395Z","screen":"/exploration","action":"look","args":[]}
