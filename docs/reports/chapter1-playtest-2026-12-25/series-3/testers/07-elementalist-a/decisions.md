@@ -31,5 +31,9 @@
 21. Harbour Steps: Owed in Blood before Forfeit Strike+ (LEECH). Took a second Open Vein. Level 4: BODY (5 to 6).
 22. Stuck on finding the Lighthouse: the road west of the windmill ignores taps; tried South Fork and Harbour Steps.
 
+23. Walled Manor: rest (cheap), Bloodward Mail (Sacrifice gives Guard), remove a Blow, upgrade the one Elementalist card, hone Heart die.
+24. Vulnerable (Word) before the big hit; Scarred Resolve when the foe shows attack; Leech/Thorns (Rose Wrap) win long fights. SEEN fight 10.
+25. Skip rewards that are not Elementalist; a lean deck draws Forfeit Strike+ more often (GUESS).
+
 ## How to play Chapter 1 my way
 (filled at end)
