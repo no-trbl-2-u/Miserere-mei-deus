@@ -1,7 +1,7 @@
 #!/usr/bin/env node
 // scripts/equipment-dock-drag-e2e.mjs
 //
-// The satchel dock's drag and drop, walked in a real browser on the web
+// The satchel window's drag and drop, walked in a real browser on the web
 // export, with the app store reading each result:
 //
 //   1. Two relics worn (Suppliant's Ring in RELIC I, Elementalist's Brooch in
@@ -13,7 +13,10 @@
 //      shows and nothing changes.
 //   6. Drag the Belt from RELIC III onto the satchel list: taken off, only
 //      RELIC III empties.
-//   7. A tap on RELIC I still picks the row (the banner names it).
+//   7. A tap on RELIC I still picks the pane (it is outlined), and a second
+//      tap clears it.
+//   8. At 360 and at 390 wide, with the longest names worn, no name in a pane
+//      is clipped or broken inside a word.
 //
 // The store is read from the React context value `{ store, actions }` by
 // walking the fiber tree; staging writes `player` straight into it.
@@ -82,6 +85,21 @@ const BELT = {
     grantsSignature: 'sig-elementalist-belt', laneId: 'elementalist', relicSource: 'elite',
 }
 
+// Names with the longest words the libraries carry, worn for the A5 check.
+const piece = (id, name, slot) => ({ id, name, slot, category: 'equipment', description: '', statModifiers: [] })
+const LONG_NAMES = [
+    {
+        weapon: piece('n-w1', "Boat-Breaker's Hook", 'weapon'),
+        armor: piece('n-a1', "Wreck-Salvor's Harness", 'armor'),
+        relics: [piece('n-r1', "Elementalist's Signet", 'relic'), piece('n-r2', "Penitent's Brooch", 'relic'), piece('n-r3', "Suppliant's Ring", 'relic')],
+    },
+    {
+        weapon: piece('n-w2', 'Stormcaller Staff', 'weapon'),
+        armor: piece('n-a2', 'The Dark-Rule Habit', 'armor'),
+        relics: [piece('n-r4', 'Thornback Signet', 'relic'), piece('n-r5', 'Mending Vestments', 'relic'), piece('n-r6', 'Brimming Locket', 'relic')],
+    },
+]
+
 async function fileCandidate(p) {
     try { const s = await stat(p); return { p, file: !s.isDirectory() } } catch { return { p, file: false } }
 }
@@ -133,9 +151,9 @@ async function grabStore(page) {
     if (!found) throw new WalkFailure('the store context was not found on the React tree')
 }
 
-/** Puts `relics` (three positions, null for empty) on the player and carries `carried`. */
-async function stage(page, relics, carried) {
-    await page.evaluate(({ relics: r, carried: c }) => {
+/** Puts `relics` (three positions, null for empty) and any `gear` on the player and carries `carried`. */
+async function stage(page, relics, carried, gear = {}) {
+    await page.evaluate(({ relics: r, carried: c, gear: g }) => {
         const { store } = globalThis.__DOCK_WALK__
         const player = store.getState().player
         const others = player.inventory.filter((i) => !c.some((x) => x.id === i.id))
@@ -143,10 +161,10 @@ async function stage(page, relics, carried) {
             player: {
                 ...player,
                 inventory: [...others, ...c],
-                equipment: { ...player.equipment, weapon: null, armor: null, relics: r },
+                equipment: { ...player.equipment, weapon: g.weapon ?? null, armor: g.armor ?? null, relics: r },
             },
         })
-    }, { relics, carried })
+    }, { relics, carried, gear })
     await page.waitForTimeout(250)
 }
 
@@ -186,6 +204,39 @@ async function shoot(page, name) {
     log(`shot ${file}`)
 }
 
+/** The panes' names that are clipped, or have a word split over two lines. */
+async function cutNames(page) {
+    return page.evaluate(() => [...document.querySelectorAll('[data-testid^="pane-name-"]')]
+        .filter((el) => !el.dataset.testid.endsWith('-probe'))
+        .filter((el) => {
+            if (el.scrollWidth > el.clientWidth + 1 || el.scrollHeight > el.clientHeight + 4) return true
+            const node = el.firstChild
+            if (!node) return false
+            // A line may break at a space or after a hyphen, nowhere else.
+            return [...node.textContent.matchAll(/[^\s-]+-?/g)].some((m) => {
+                const range = document.createRange()
+                range.setStart(node, m.index)
+                range.setEnd(node, m.index + m[0].length)
+                return new Set([...range.getClientRects()].map((r) => Math.round(r.top))).size > 1
+            })
+        })
+        .map((el) => `${el.textContent} at ${getComputedStyle(el).fontSize} (${el.scrollWidth}x${el.scrollHeight} in ${el.clientWidth}x${el.clientHeight})`))
+}
+
+/** A5: the longest names in the panes, at both phone widths. */
+async function checkNames(page) {
+    for (const width of [360, 390]) {
+        await page.setViewportSize({ width, height: VIEWPORT.height })
+        for (const [i, set] of LONG_NAMES.entries()) {
+            await stage(page, set.relics, [...set.relics, set.weapon, set.armor], set)
+            await page.waitForTimeout(500)
+            await shoot(page, `names-${width}-${i}`)
+            const cut = await cutNames(page)
+            check(cut.length === 0, `${width} wide, set ${i + 1}: no pane name is cut${cut.length ? `: ${cut.join(' | ')}` : ''}`)
+        }
+    }
+}
+
 async function dismissCrashBanner(page) {
     const dismiss = page.getByText(/dismiss/i).first()
     if (await dismiss.isVisible().catch(() => false)) await dismiss.click().catch(() => undefined)
@@ -220,13 +271,19 @@ async function walk(page) {
     await drag(page, 'dock-slot-relic-2', 'inventory-scroll')
     check(JSON.stringify(await relicIds(page)) === JSON.stringify([RING.id, BROOCH.id, null]), 'Belt dragged onto the satchel is taken off; only RELIC III empties')
 
-    check(await page.getByTestId('slot-filter-banner').count() === 0, 'no drag fired a tap: no row is picked')
+    // A refused pane stays outlined for a moment; wait it out before counting.
+    await page.waitForTimeout(2600)
+    const outlines = page.locator('[data-testid^="pane-outline-"]')
+    check(await outlines.count() === 0, 'no drag fired a tap: no pane is picked')
 
-    await page.waitForTimeout(500)
     await page.getByTestId('dock-slot-relic-0').first().click()
     await page.waitForTimeout(300)
-    const banner = await page.getByTestId('slot-filter-banner').first().textContent().catch(() => null)
-    check(typeof banner === 'string' && banner.includes('RELIC I'), `a tap on RELIC I still picks the row (banner: "${banner}")`)
+    check(await page.getByTestId('pane-outline-relic-0').count() === 1 && await outlines.count() === 1, 'a tap on RELIC I picks that pane')
+    await page.getByTestId('dock-slot-relic-0').first().click()
+    await page.waitForTimeout(300)
+    check(await outlines.count() === 0, 'a second tap clears the pick')
+
+    await checkNames(page)
 }
 
 async function main() {
@@ -247,7 +304,7 @@ async function main() {
         page.on('pageerror', (e) => errors.push(String(e)))
         await page.goto(`http://127.0.0.1:${port}/inventory`, { waitUntil: 'load' })
         await waitForReady(page, { timeout: 60_000 }).catch(() => undefined)
-        await page.getByTestId('equipment-dock').first().waitFor({ timeout: 60_000 })
+        await page.getByTestId('satchel-window').first().waitFor({ timeout: 60_000 })
         await dismissCrashBanner(page)
         await walk(page)
         check(errors.length === 0, `no page errors${errors.length ? `: ${errors.join(' | ')}` : ''}`)
