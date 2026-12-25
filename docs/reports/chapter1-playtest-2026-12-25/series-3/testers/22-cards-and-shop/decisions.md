@@ -29,3 +29,6 @@
 - Wear it now: +5 HEART, +20 max VITAE. Its signature needs INFERNO/STORM, which my deck lacks. Again: yes for stats.
 ## Fight 7: Bilge-Stalker
 - With the Signet's +5 HEART, VULNERABLE 60% and THORNS 13 made it easy. Took no card. Again: yes.
+
+## Fight 8: Brine-Widow, spared again
+- Shillings +23 and +15: saving for the town shop. 122 shillings.

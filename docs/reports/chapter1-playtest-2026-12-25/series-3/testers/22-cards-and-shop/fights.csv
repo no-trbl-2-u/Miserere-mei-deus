@@ -6,3 +6,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Net-Mender (L3)",2,12,170,167,6,win,0,"low",hand
 "Coralback (L4)",2,12,163,190,6,"win-spared",0,"low",hand
 "Bilge-Stalker (L5)",2,12,190,183,5,win,0,"low",hand
+"Brine-Widow (L5)",2,12,183,172,5,"win-spared",0,"low",hand
