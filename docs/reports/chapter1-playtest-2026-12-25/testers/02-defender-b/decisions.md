@@ -26,3 +26,7 @@
 - Took nothing: no Defender piece. Keeps the deck at 14. SEEN shots/067, 068. Again: yes.
 ## Turn pattern that works vs a level 3 foe
 - Spiked Shell + Ward when the sword shows, Hunker Down for cards when it does not; VITAE never fell below 152 in 5 fights.
+## D14 Fight Coralback L4: thorns plan
+- Rose Wrap with a die on a turn the foe defends, then Spiked Shell on sword turns: one foe turn took 23 VITAE off it (62 to 39). Again: yes.
+## D15 Reward after Harbour Steps: Swelling Grace / Bristling Blow / Scar Tissue
+- Bristling Blow (DEAL 3 + your THORNS; "Defender trial card"). SEEN shots/073.
