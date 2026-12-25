@@ -1797,3 +1797,8 @@
 {"t":"2026-12-25T17:35:30.878Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:35:30.879Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:35:35.232Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:35:38.516Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:35:40.543Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:35:41.658Z","screen":"/exploration","action":"pinch","args":["195","300","0.6"]}
+{"t":"2026-12-25T17:35:43.989Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:35:44.202Z","screen":"/exploration","action":"shot","args":["map","bridge"],"file":"shots/067-map-bridge.webp"}
