@@ -90,3 +90,5 @@
 47. **Hazard APPLY under the hand fan** (see bugs 4). Sev 4. shots/184.
 48. **Cache "take a card" adds a random card with no preview or decline**, and "ledger" text does not say what each branch gives. Sev 3. shots/199-200.
 49. **"Previous session crashed" banner after a normal reload** (audio rejection). Sev 3. shots/129.
+50. **The quest road is nearly impossible to find.** Objective says "past the wreck and the moored ship"; no road is drawn visibly from the Wreck until the map is dragged, and the moored ship is off-screen. About 45 minutes of blind walking. Sev 4. shots/134. Fix: a marker or arrow to the active objective, or keep its road on screen.
+51. **Visited map nodes and roads are hard to read; the map recentres on every move.** Sev 3.
