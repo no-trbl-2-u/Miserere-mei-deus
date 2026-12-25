@@ -15,3 +15,5 @@
 13. Sea cave elite: Absolve at Dawn + Steady Pulse Globals early, then LEECH and MERCY. Won in 7 turns, lowest VITAE about 155. Would do again: yes.
 14. Carapace Belt (Defender relic, +5 BODY, Stand the Tide): WEAR over satchel. Stats beat keeping the reward pool pure. It adds the Defender lane to drafts.
 15. Ruby Signet (+5 HEART, Owed in Blood, Blood Price lane): wore it; heart scaling feeds MERCY/LEECH. Cost: a third lane in drafts.
+16. Fight 7 reward: Salve (HEAL 5, DRAW 2, Merciful) over Don the Brambles / Turn the Blow (Defender). Draft after wearing Belt shows "Defender set" line, not "Merciful set".
+17. Level 3: HEART again (MERCY/LEECH).
