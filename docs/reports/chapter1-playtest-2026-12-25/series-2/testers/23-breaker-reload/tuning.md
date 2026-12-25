@@ -6,3 +6,6 @@
 - Every fight fought to the end was won with VITAE barely moving (fights.csv: 0 to 10 lost), including Quay-Crab, Bilge-Stalker up to 156 VITAE and the elite Glass-Boy (240, reached the mercy prompt). Too easy from level 1; long at 9 to 14 rounds.
 - LEECH never decays while refreshed and outpaces everything; Ward is a dead card.
 - River Meadow hazard (60 s, Force 18 and Escape 10): 38% cost 7 VITAE and 5 max VITAE, so a split-goal hazard does carry risk (corrects the earlier note).
+
+## Elites
+- Saltwick Swarm (196) and The Wrecker (240): long (about 9-11 turns), never dangerous (lowest seen about 138/158). Siphoning Blade, Salve and LEECH refill VITAE to full.

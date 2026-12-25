@@ -17,3 +17,9 @@
 ## How to play Chapter 1 my way
 - Put LEECH on first (Siphon, Draw the Fever) and Rose Wrap; then press END and survive. Blows are filler.
 - Never reload or press Back: it costs rewards, chests, rests and won fights.
+
+## Third session
+- Wore Ruby Signet and Siphoning Blade (heal on deal suits LEECH).
+- Spared Saltwick Swarm and The Wrecker.
+- Took no card after the Brine-Widow (small deck). Pier End: took goods, not a card.
+- Level 6: Heart +3, Body +2.

@@ -76,3 +76,10 @@
 
 ## B11 addition
 - The "previous session crashed" banner came back on later plain reloads of the map (about 13:01 and 13:19 UTC, SEEN shots/100), with no new crash visible.
+
+## B14 (severity 4, blocks the chapter) Keep road sealed while holding The Paid Key
+- Steps: finish the Lighthouse (key is in Satchel, Sealed tab; tracker says "The Paid Key: Ready to turn in"). Stand on the windmill node. Tap the first node on the black road west.
+- Seen: toast "This path is sealed. I will not say for how long." The gate has no other drawn road. Same after reload, close/reopen, Harbour Town visit.
+- Expected: walk to the Keep Gate.
+- SEEN. Cause unknown (GUESS: road lock not released). Confidence that it is a game bug, not my error: 55.
+- B1 also repeated at the River Bridge (reload mid-scene, black "Nothing here"; reopen recovers). B10 repeated: tapping + on Blood for Blood played it at X=1.

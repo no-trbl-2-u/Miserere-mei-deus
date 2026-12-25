@@ -26,3 +26,11 @@
 ## U9 correction (after re-test with the updated HOWTOPLAY)
 - Taps on far nodes DO answer: "This path is sealed..." or "walked already" in the quest card, but the message is gone within about 1 to 2 seconds, so my earlier "no response" was mostly that. Severity 2: it also says "sealed" for "not next to you", which reads as locked.
 - The quest card and dock cover map nodes underneath; a tap there opens the card or Book instead (node at 365,683).
+
+## U12 Map: unvisited and walked nodes are hard to tell apart, and lit state changes with position
+Road bends look like corners but are nodes; I stood one node short of the windmill for several attempts.
+
+## U13 Five stat points sat unspent with no prompt on the map
+Found only by opening the hero screen at level 6. SEEN.
+
+## U14 (delight) Elite demands (end the turn with GUARD up) are readable and change the turn.
