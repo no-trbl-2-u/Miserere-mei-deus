@@ -72,3 +72,5 @@
 ## D33 South Fork and River Meadow
 - Road to the keep found south-east of town by zooming the map. South Fork (Quay-Crab) won in 5 rounds; reward taken: nothing.
 - River Meadow hazard: fell short 55% (F10/18, E7/10) after staging 5 cards, red and purple dice. +15 XP, potion, -5 VITAE.
+## D34 Manor Road hazard
+- 75s, combined meter 13. Staged cards; two had NEGATIVE free values (dragged back). Locked three at 8/13. Fell short 61%: +15 XP, potion, -2 VITAE.
