@@ -2166,3 +2166,22 @@
 {"t":"2026-12-25T17:49:39.225Z","screen":"/rest","action":"wait","args":["2500"]}
 {"t":"2026-12-25T17:49:39.369Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
 {"t":"2026-12-25T17:49:42.678Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:49:49.010Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:49:52.302Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:49:52.463Z","screen":"/exploration","action":"shot","args":["after-moored-ship","map"],"file":"shots/051-after-moored-ship-map.webp"}
+{"t":"2026-12-25T17:49:52.592Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:49:54.606Z","screen":"/exploration","action":"tap","args":["248","320"]}
+{"t":"2026-12-25T17:49:57.405Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:49:57.678Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:49:59.001Z","screen":"/exploration","action":"note","text":"Sea Cave Mouth, as the quest said"}
+{"t":"2026-12-25T17:49:59.171Z","screen":"/travel","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:50:03.388Z","screen":"/travel","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:50:04.582Z","screen":"/travel","action":"tap","args":["MOVE"]}
+{"t":"2026-12-25T17:50:09.353Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:50:11.110Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:50:14.871Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:50:15.010Z","screen":"/exploration","action":"shot","args":["cave-face","map"],"file":"shots/052-cave-face-map.webp"}
+{"t":"2026-12-25T17:50:15.122Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:50:17.187Z","screen":"/exploration","action":"tap","args":["166","438"]}
+{"t":"2026-12-25T17:50:19.968Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:50:20.254Z","screen":"/exploration","action":"look","args":[]}
