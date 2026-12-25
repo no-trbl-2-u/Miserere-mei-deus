@@ -48,3 +48,6 @@
 
 ## Moored Ship (rest)
 - Rest (+22 VITAE) or upgrade (free). Picked upgrade, meant Blow, got Word (VULNERABLE 25 -> 26%). Would again: no; rest, or check the centre card. "The Wreckmaster is back at The Keep Causeway".
+
+## Brine-Widow (dock) reward
+- Spread the Mantle / Absolve at Dawn / Brimming (Merciful set). Pick: nothing. Would again: yes for Elementalist persona.
