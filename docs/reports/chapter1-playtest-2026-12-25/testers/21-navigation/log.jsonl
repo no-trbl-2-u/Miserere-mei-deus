@@ -1487,3 +1487,4 @@
 {"t":"2026-12-25T09:32:11.748Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T09:32:14.268Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T09:32:14.679Z","screen":"/exploration","action":"shot","args":["map","level3"],"file":"shots/133-map-level3.webp"}
+{"t":"2026-12-25T09:32:23.137Z","screen":"/exploration","action":"look","args":[]}
