@@ -22,6 +22,8 @@ fd21d04ab:plan/steps/01_build_plan.md`.
 **Asap** (built before the table, in this order, once their
 needs are done):
 
+- **99.39** · automate footgun `frame-set-per-painting` (seen 2×), spec 99's ladder chunk.
+
 
 
 
@@ -104,7 +106,8 @@ deadline; past it, or past
 | 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 1 left |
 | 322 | The labyrinth becomes the vault: the maze behind the sealed door, re-themed | [322-lb1-labyrinth-vault.md](322-lb1-labyrinth-vault.md) | planned (held: T's 2026-12-09 hold until Act 2) | 5 left |
 | 336 | The satchel window: five panes of worn gear over a lightly ruled grid | [336-sw1-satchel-window.md](336-sw1-satchel-window.md) | planned (T, 2026-12-24; T's merge approves) | 5 left |
-| 337 | Three screens: the last turns, the Saint's numbers, the chest where it lies | [337-ts1-three-screens.md](337-ts1-three-screens.md) | planned (T, 2026-12-25; T's merge approves) | 5 left |
+| 337 | Three screens: the last turns, the Saint's numbers, the chest where it lies | [337-ts1-three-screens.md](337-ts1-three-screens.md) | planned (T, 2026-12-25; T's merge approves) | 4 left |
+| 99 | Guard the traps: an open footgun seen twice becomes a test, a hook or a lint | [99-guard-the-traps.md](99-guard-the-traps.md) | planned (**Asap**: each chunk) | 1 left |
 
 ## How the loop reads this folder
 

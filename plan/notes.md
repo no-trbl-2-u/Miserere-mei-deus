@@ -144,3 +144,9 @@ Defaults taken: the guard step sits right after Checkout (it needs the script), 
 - The slot rows' "grants" and effect lines left the screen; a long press shows them.
 - The draft words ship (Satchel, Empty), and the header's eyebrow and PURSE label are gone.
 - The old dock, its slots and the slot banner are unmounted and stay until 336.6, which also edits `scripts/experience-kit.test.mjs`.
+
+Defaults taken under the loop:
+
+- The stray white mark on `saint-beneath.webp` is NOT cleared here. Any byte change to the portrait trips `frame-set-portraits.test.mjs` (the Saint's frame set was drawn from it) and moves the byte totals in `frames.ts` and the anim provenance. Clearing it means retiring or redrawing that set, which is T's art call. Left for a follow-up.
+- The `combat-boss` baseline screenshot is not regenerated: no browser in this run. It needs `baseline:approve` where a browser exists.
+- A2 is pinned by a layout-props test (hint in flow, after the stage, 44 pt tall); the 360x740 and 390x844 pixels are not measured.

@@ -1070,3 +1070,4 @@
 - 2026-12-25 · 163 · spec complete: The published APK carries a tester token that can only post · pinned by scripts/check-baked-token.test.mjs and scripts/release-apk.test.mjs · deleted in (this commit)
 - 2026-12-25 · 336.1 (alias: SW1a) · The satchel counts and names every worn set · 9a393a72..484f4578 (#2343)
 - 2026-12-25 · 336.2 (alias: SW1b) · The satchel opens on a window of five worn panes · 348564ff..aacf4f77 (#2344)
+- 2026-12-25 · 337.1 (alias: TS1a) · Boss title card shows level and VITAE, hint below figure · 0f72e5b1..e5566874 (#2347)
