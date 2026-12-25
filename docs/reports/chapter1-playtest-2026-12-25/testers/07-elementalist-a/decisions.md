@@ -53,3 +53,6 @@ Die faces finally explained here (MANA / BOON / MISS). Upgraded Draw the Fever a
 
 ## 18. Back Lanes hazard (60 s, Force 18 and Escape 4)
 Staged all four cards: Force 12/18, Escape 4/4. Could not power any card further (dice colours did not match, APPLY did nothing). Confirmed at 16 s: fell short (66%), +5 XP, healing potion, -4 VITAE. Again: no, would power dice on the Force cards first.
+
+## 19. Fight 7 (Coralback, level 5, 105)
+Both globals on matching dice (Steady Pulse, Rose Wrap permanent), Siphon stacking. Win, level 3. Reward (Absolve at Dawn / Barbed Wall / Double-Edged): no Elementalist, took nothing.
