@@ -32,3 +32,5 @@ Delights: cutscene narration is large, high-contrast on parchment (shots/008-010
 26. **Momentum chain carries across turns** so a heart die can break it at the start of a turn; nothing says the chain is still live. Severity 2.
 27. **Level-up gives no description of Heart / Body / Mind** (ascend screen); only numbers and "from 3". Severity 3. shots/103.
 28. **Bottom nav is six unlabeled icons** (41x41); I found the character page by guessing. Severity 3. shots/101.
+29. **Hazard card faces are unreadable**: faded pale cards, numbers about 9 px, meaning of "+" and hexagon unexplained. 60 s clock makes it worse; lost on readability, not on choice (77%). Severity 4. shots/123-125.
+30. **Cards overlap in the hazard hand**, so a drag picked the wrong card (Turn the Stones for Iron Grip), and staged cards cannot be taken back. Severity 3.

@@ -21,3 +21,5 @@
 - Same foe family as fights 1-2 (boredom). Won. Reward: nothing.
 ## Level 2
 - Options Heart / Body / Mind. Picked Body (+12 max VITAE, more DEAL). Screen did not describe the stats.
+## Hazard: The Wreck (goal 27, 60 s, one round)
+- Staged Unbroken Oath + die, a wrong card (Turn the Stones, by overlap), Iron Grip, Sure Footing. Fell short (21/27): +5 XP, +Minor Healing Potion, -1 VITAE. Again: read the card rules on a slower clock; stage powered cards first.

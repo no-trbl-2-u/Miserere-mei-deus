@@ -10,3 +10,6 @@
 8. **Shield Bash resolves FREE on release** (no staging), unlike other cards, although a usable die is on the table; then "no staged card can take this die". 2 of 2 tries. log 16:59:46Z and next turn. shots/061.
 9. **Tangled notice truncated and contradicted** (Net-Mender). Red "Tangled: the next cards ..." cut off with "..." under the staged card, while the hint says "no die matches your hand - APPLY FREE still works". Once. shots/078. Severity 4.
 10. **TANGLE popup says "intensity 1 · 0 turns left"** while it is active. shots/077.
+11. **Hazard hand is cut off at the bottom of the screen** (The Wreck, 390x844): cards run past y=844, CONFIRM sits on top of the right-hand card, card names break as "UNBRO/KEN ...", "HEADL/ONG ...", "WAYF/RER'S". shots/123, 124. Severity 4.
+12. **Hazard play area: overflow cards float over the board** (Headlong Dive, Wayfarer's Tithe drawn on top of the play area and of the footer text). shots/126 log ~17:26Z.
+13. **Shield Bash resolves FREE on release** confirmed 4 of 4.
