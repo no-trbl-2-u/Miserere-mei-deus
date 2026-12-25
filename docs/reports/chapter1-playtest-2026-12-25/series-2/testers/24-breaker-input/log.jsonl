@@ -5421,3 +5421,45 @@
 {"t":"2026-12-25T14:22:17.462Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T14:22:17.581Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T14:22:20.136Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T14:22:27.197Z","screen":"/exploration","action":"pinch","args":["195","400","0.5"]}
+{"t":"2026-12-25T14:22:29.446Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:22:29.773Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:22:32.158Z","screen":"/exploration","action":"tap","args":["172","362"]}
+{"t":"2026-12-25T14:22:34.913Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T14:22:35.124Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:22:37.304Z","screen":"/exploration","action":"note","text":"Tower Switchbacks"}
+{"t":"2026-12-25T14:22:37.370Z","screen":"/exploration","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T14:22:42.089Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T14:22:44.304Z","screen":"/hazard","action":"tap","args":["195","622"]}
+{"t":"2026-12-25T14:22:47.038Z","screen":"/hazard","action":"wait","args":["2000"]}
+{"t":"2026-12-25T14:22:47.221Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T14:22:51.065Z","screen":"/hazard","action":"note","text":"switchbacks: Sure Footing, Read the Wind, Haul"}
+{"t":"2026-12-25T14:22:51.663Z","screen":"/hazard","action":"drag","args":["291","786","195","560","300"]}
+{"t":"2026-12-25T14:22:52.718Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T14:22:53.363Z","screen":"/hazard","action":"drag","args":["243","777","195","560","300"]}
+{"t":"2026-12-25T14:22:54.392Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T14:22:55.016Z","screen":"/hazard","action":"drag","args":["99","786","195","560","300"]}
+{"t":"2026-12-25T14:22:56.243Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T14:22:56.327Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T14:23:01.059Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T14:23:03.718Z","screen":"/hazard","action":"tap","args":["195","656"]}
+{"t":"2026-12-25T14:23:07.964Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T14:23:08.100Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T14:23:10.643Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T14:23:10.977Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:23:13.666Z","screen":"/exploration","action":"tap","args":["208","341"]}
+{"t":"2026-12-25T14:23:16.423Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T14:23:16.654Z","screen":"/exploration","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T14:23:22.373Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T14:23:22.573Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T14:23:24.741Z","screen":"/cutscene","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T14:23:29.461Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T14:23:29.620Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T14:23:31.701Z","screen":"/cache","action":"note","text":"read the log (lore)"}
+{"t":"2026-12-25T14:23:31.733Z","screen":"/cache","action":"tap","args":["316","413"]}
+{"t":"2026-12-25T14:23:35.953Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T14:23:36.106Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T14:23:39.232Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T14:23:43.483Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T14:23:43.571Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T14:23:46.117Z","screen":"/exploration","action":"wait","args":["1800"]}
