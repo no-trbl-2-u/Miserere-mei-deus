@@ -32,3 +32,4 @@
 20. Closing the app mid-fight restarts it (screen says "What was done before is undone") with a new hand and full foe VITAE: a bad opening can be re-rolled. Sev 2. SEEN shots/*fight5-restart*.
 21. A die drag that misses leaves APPLY reading FREE; a global like Rose Wrap+ then plays as the 3-turn version with no warning. Sev 2. SEEN fight 6 (hourglass 2 by the card name).
 22. With banked dice the tray wraps to a second row and the hand shifts; dice move under the thumb from turn to turn. Sev 2. SEEN shots/*banked-dice-wrap*.
+23. Five banked dice wrap into two rows that cover the foe art and momentum wheel. Sev 2. SEEN shots/*dice-cover-foe*.
