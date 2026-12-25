@@ -31,3 +31,12 @@ Six 41x41 icons (eye, crown, scroll, satchel, hand, gear), no text, no selected-
 
 ## 9. Grey low-contrast secondary text (sev 2) SEEN
 "NOT THIS ONE" on the upgrade screen and "WITHDRAW" on the fight intro are dim grey on near-black (shots 012, 041). Gear descriptions in satchel about 8-9px and clipped (shot 049). Fix: raise contrast, min 12px.
+
+## 10. New intent glyph (gold warning triangle) with no label (sev 2) SEEN
+Net-Mender turn 7 (shot 088): intent shows a gold "!" triangle; no word, no tap text. Same fix as #6.
+
+## 11. TANGLE state says it only in small red text mid-screen (sev 2) SEEN
+When tangled, FREE plays are refused; drag snaps back and the reason is ~9px red text over the art (shot 086). The "#" chip has no label. Fix: toast, and grey the cards' FREE badges.
+
+## Delighted
+- TANGLE gloss is plain and clear (shot 087).

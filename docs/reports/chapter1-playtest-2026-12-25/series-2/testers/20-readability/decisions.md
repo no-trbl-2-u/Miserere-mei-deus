@@ -11,3 +11,9 @@ Options: Call Back a Kindness, Reclaim, Forfeit Strike, take nothing. Picked Rec
 
 ## D4. West Cliff Road rest
 Options: rest (full VITAE, nothing to heal) or upgrade. Upgrade. Meant Draw the Fever; carousel moved and Siphon was upgraded (LEECH 4 to 5). Again: upgrade yes, check the title above HOLD first.
+
+## D5. Coralback and Net-Mender
+Options each turn: burst DEAL vs LEECH. LEECH every time (ignores WARD, never decays). Slow Drip on turn 1 of Net-Mender (LEECH grows every turn). Both won, VITAE barely moved. Again: yes.
+
+## D6. Card reward after Net-Mender
+Options: Scarred Resolve, Overflowing Cup, Deep Well. Took nothing (none help at full VITAE; lean deck). Again: yes.
