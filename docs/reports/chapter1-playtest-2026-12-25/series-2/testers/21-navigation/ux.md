@@ -25,6 +25,8 @@
 
 | High Pass, South Fork again | gold = QUEST (learned by holding a node) | hold-to-read is undiscoverable; River Meadow east leads to a gold quest node |
 
+| Windmill again | REST node on the west branch unresponsive | camp blocked from this side; checking the town side for another road |
+
 ## Problems
 
 ## Delights

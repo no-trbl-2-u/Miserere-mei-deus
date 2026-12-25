@@ -2071,3 +2071,62 @@
 {"t":"2026-12-25T12:31:15.602Z","screen":"/blacksmith","action":"tap","args":["TAKE THEM AND GO"]}
 {"t":"2026-12-25T12:31:18.814Z","screen":"/blacksmith","action":"wait","args":["2500"]}
 {"t":"2026-12-25T12:31:18.840Z","screen":"/blacksmith","action":"driver-error","error":"no visible text \"TAKE THE ROAD\"","line":"tap \"GOOD\"; wait 2000; tap \"TAKE THEM AND GO\"; wait 2500; tap \"TAKE THE ROAD\"; wait 2500; see"}
+{"t":"2026-12-25T12:31:32.962Z","screen":"/blacksmith","action":"wait","args":["500"]}
+{"t":"2026-12-25T12:31:32.994Z","screen":"/blacksmith","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:31:35.207Z","screen":"/blacksmith","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:31:35.272Z","screen":"/blacksmith","action":"shot","args":["map","after-village"],"file":"shots/120-map-after-village.webp"}
+{"t":"2026-12-25T12:31:35.334Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T12:31:37.110Z","screen":"/blacksmith","action":"tap","args":["PAY AND POCKET THEM"]}
+{"t":"2026-12-25T12:31:40.335Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:31:42.197Z","screen":"/village","action":"tap","args":["TAKE THE ROAD"]}
+{"t":"2026-12-25T12:31:45.422Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:31:45.526Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:31:47.766Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:31:47.890Z","screen":"/exploration","action":"shot","args":["map","after-village2"],"file":"shots/121-map-after-village2.webp"}
+{"t":"2026-12-25T12:31:47.955Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:31:55.785Z","screen":"/exploration","action":"note","text":"back to windmill: camp only reachable via the west REST node"}
+{"t":"2026-12-25T12:31:55.858Z","screen":"/exploration","action":"tap","args":["228","464"]}
+{"t":"2026-12-25T12:31:59.584Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:31:59.658Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:32:01.884Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:32:02.012Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:32:04.678Z","screen":"/exploration","action":"tap","args":["268","484"]}
+{"t":"2026-12-25T12:32:08.405Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:32:08.489Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:32:10.724Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:32:10.829Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:32:15.039Z","screen":"/exploration","action":"pinch","args":["195","420","0.6"]}
+{"t":"2026-12-25T12:32:16.776Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:32:16.847Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:32:19.073Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:32:19.217Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:32:22.306Z","screen":"/exploration","action":"drag","args":["120","420","280","420","600"]}
+{"t":"2026-12-25T12:32:24.032Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:32:24.244Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:32:26.564Z","screen":"/exploration","action":"tap","args":["144","444"]}
+{"t":"2026-12-25T12:32:30.288Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:32:30.372Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:32:32.613Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:32:32.848Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:32:36.053Z","screen":"/exploration","action":"tap","args":["137","295"]}
+{"t":"2026-12-25T12:32:39.783Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:32:39.851Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:32:42.095Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:32:42.183Z","screen":"/exploration","action":"tap","args":["112","374"]}
+{"t":"2026-12-25T12:32:45.923Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:32:46.006Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:32:48.238Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:32:48.480Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:32:51.904Z","screen":"/exploration","action":"drag","args":["120","420","250","420","600"]}
+{"t":"2026-12-25T12:32:53.630Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:32:55.481Z","screen":"/exploration","action":"tap","args":["130","404"]}
+{"t":"2026-12-25T12:32:58.704Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:32:58.835Z","screen":"/exploration","action":"shot","args":["node","rest-tap2"],"file":"shots/122-node-rest-tap2.webp"}
+{"t":"2026-12-25T12:33:05.105Z","screen":"/exploration","action":"pinch","args":["130","404","2"]}
+{"t":"2026-12-25T12:33:07.341Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:33:07.542Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:33:11.234Z","screen":"/exploration","action":"tap","args":["130","405"]}
+{"t":"2026-12-25T12:33:14.467Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:33:14.586Z","screen":"/exploration","action":"shot","args":["node","rest-zoomed-tap"],"file":"shots/123-node-rest-zoomed-tap.webp"}
+{"t":"2026-12-25T12:33:14.699Z","screen":"/exploration","action":"tap","args":["163","512"]}
+{"t":"2026-12-25T12:33:17.423Z","screen":"/exploration","action":"wait","args":["2000"]}
