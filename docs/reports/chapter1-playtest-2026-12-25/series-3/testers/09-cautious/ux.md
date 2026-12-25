@@ -23,3 +23,10 @@
 
 ## U6 TANGLE gives no feedback on a normal drag (severity 4)
 - See bugs.md B1. I believed the game had frozen and reloaded. Fix: always stage under TANGLE and print the refusal on the card.
+
+## U7 A die will not attach to a staged card and nothing says why (severity 3)
+- Studded Guard staged, gold and blue dice dragged onto it, no attach, no message (discard cost likely unpayable, GUESS). SEEN about 17:25.
+- Fix: print the refusal reason on the card.
+
+## U8 Dice positions move when the ghost or banked die leaves (severity 2)
+- Banked dice jump rows, so a drag aimed at a die takes another. SEEN Net-Mender at the pier.

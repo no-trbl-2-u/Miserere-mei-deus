@@ -46,3 +46,12 @@
 
 ## D14 Level 2 point
 - Options: HEART, BODY, MIND. Picked: BODY (+12 max VITAE, Blow hits harder). Again: yes.
+
+## D15 Road after Crane Quay
+- Picked: west to the Harbour Light Pier (only new road). Outcome: fight, won.
+
+## D16 Surge and banked dice vs a DANGER
+- Picked: every die into guard and Blow, then Open Hand. Outcome: DANGER did no damage. Again: yes.
+
+## D17 Reward after Harbour Light Pier
+- Options: Open the Wound, Shared Mending, Crack the Armour. Picked: Crack the Armour (GUARD 6 and VULNERABLE). Again: yes.
