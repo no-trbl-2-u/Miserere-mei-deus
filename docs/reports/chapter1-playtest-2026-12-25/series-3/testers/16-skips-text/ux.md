@@ -14,3 +14,5 @@ Delights: SKIP on every cutscene, one tap (shots/005). Combat opens with "drag a
 10. SEEN (log ~17:2x): tapping a map node that is not next to you does nothing: no panel, no message (HOWTOPLAY says "This path is sealed"). Skipper assumes a broken tap. Severity 2. Fix: toast "walk one hop at a time".
 11. SEEN (map): character sheet opens from unlabeled bottom icons; level-up point is not announced on the map. A skipper may never spend it. Severity 2. Fix: badge on the icon.
 12. SEEN: quest banner truncates its text ("Ann Greave's brother ...") and gives no direction or marker to the Fishermen's Camp. A skipper wanders. Severity 3. Fix: map pin on the current quest node.
+13. SEEN (shots/025, hazard 2, ~17:3x): hazard die drags silently miss when the die row shifts as cards are staged; Unbroken Oath was APPLYed without its die (locked at 0/0), no warning, no undo. That cost the clear (17/27). Severity 3. Fix: warn on APPLY without die when a die is ready; allow un-apply before CONFIRM.
+14. SEEN (shots/025): goal 27 with 2 dice and 5-card board was not obviously reachable; no hint of odds. Severity 2.
