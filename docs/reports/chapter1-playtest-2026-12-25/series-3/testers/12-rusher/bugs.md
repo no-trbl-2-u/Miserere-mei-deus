@@ -1,2 +1,4 @@
 # Bugs
 1. Momentum: the third (mind) node never lit after a blue die was spent. Steps: spend purple, then red, then blue die in fight 1. Expected: surge, GHOST die. Actual: third node stays empty. Happened 3 times (turns 1, 3, 5). SEEN shots/022-fight1-t3.webp, 026-fight1-momentum-blue.webp. No page error seen. Possibly a rule the screen does not teach.
+2. Banner "previous session crashed" after reload. Error: unhandled-rejection "The play() request was interrupted by a call to pause()". Also console page-error at 17:29:18, 17:29:56, 17:33:42 (log.jsonl). Happens often after victories. SEEN shots/144-bug-crash-banner.webp. No visible loss of progress.
+3. Village: after browser Back out of the smith, the village's BLACKSMITH button did nothing until the village was left (web only; 1 time). SEEN log 17:36-17:37.
