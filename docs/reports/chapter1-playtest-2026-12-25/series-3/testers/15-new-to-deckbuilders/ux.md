@@ -6,3 +6,6 @@
 4. [sev 2] With no usable die, releasing a dragged card plays its FREE line at once, but with dice it stages and needs APPLY. Inconsistent; the APPLY area then sits on the momentum strip and opened its help. Fix: always stage.
 5. [sev 2] Card face shows only the paid line (cut off); FREE values not visible in hand. shots/011.
 6. [sev 1] Delight: the victory text and the art; Barnacle arriving was clearly announced on the board ("BARNACLE 1 if WARD holds").
+7. [sev 2] Spare/Finish prompt gives no hint of the rewards of each. shots/030. Fix: show "XP + card" vs "more shillings + loot".
+8. [sev 2] Momentum chain carries across turns with no reminder; "MOMENTUM BROKEN" on the first card of a new turn surprised me. shots/025/026.
+9. [sev 1] Delight: Barnacles visibly crowd the hand, clear threat; the drain/THORNS plan reads well once learned.

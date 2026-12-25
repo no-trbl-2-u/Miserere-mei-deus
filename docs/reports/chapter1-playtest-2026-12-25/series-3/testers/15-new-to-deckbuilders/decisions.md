@@ -8,3 +8,9 @@
 
 ## Rewards
 - R1: Stay the Hand / Not Yet / Collect the Debt. Picked Collect the Debt (LEECH had just won). Not Yet was the safe option.
+
+## Fight 2, Coralback
+- Learned: the momentum chain carries across turns; repeating a colour breaks it. The screen does not say so.
+- Barnacles pile up; spending a red (body) die on a card drops one. Would plan a red die each turn.
+- Spare/Finish: picked Finish (wanted XP + card); the screen did not say what Spare gives. 
+- R2: picked Steady Pulse (heal each turn) over Spread the Mantle / Briar Surge. Would repeat.
