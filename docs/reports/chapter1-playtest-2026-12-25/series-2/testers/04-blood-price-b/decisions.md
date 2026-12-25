@@ -42,3 +42,6 @@
 
 ## Clifftop Chapel (hazard)
 - Force 19, Escape 1. Staged, applied red dice to Iron Grip and Breakneck Haul; Haul cost Escape. 0%, -12 VITAE, scar. Again: check the negative numbers on the second meter first.
+
+## Foothills (hazard)
+- Force+Escape 19. Both dice used on Iron Grip and Sure Footing, ran out of positive cards at 17 (89%). Lost 1 VITAE. Again: stage negative cards never, save the gold die for the biggest gap.

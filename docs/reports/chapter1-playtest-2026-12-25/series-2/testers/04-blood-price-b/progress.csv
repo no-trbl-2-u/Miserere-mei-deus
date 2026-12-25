@@ -17,3 +17,4 @@ stop,level,health,money,deck,relics_and_gear
 "Lighthouse (quest node)",6,188,129,"unchanged","Siphoning Blade,Bracing Coat,Suppliant Ring"
 "Clifftop Chapel (hazard, failed)",6,?,129,"unchanged","unchanged"
 "South Fork (fight)",6,188,135,"+ Pinpricks","Siphoning Blade,Bracing Coat,Suppliant Ring"
+"Foothills (hazard, short 89%)",6,?,135,"unchanged","unchanged"
