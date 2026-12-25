@@ -141,7 +141,7 @@ Screenshots opened: 29 by the watcher, 128 more by a Sonnet reader that digested
 
 ## Evidence commit last read
 
-`87a6d8f` (2026-12-25 15:10 UTC), first line `STATUS: SERIES 2 COMPLETE`. Series 2 read in full. `adjustments/series-3.md` is `STATUS: READY`. Series 3 started at 16:40 UTC (24 testers; odd numbers carry the danger changes).
+`1f3c880` (2026-12-25 19:02 UTC). Series 3 is running: 12 Saint fights, 11 won first try; one loss in 61 rounds in the danger half. Interim numbers are at the end of `series-comparison.md`; findings are updated at the series end.
 
 ## Still unknown
 

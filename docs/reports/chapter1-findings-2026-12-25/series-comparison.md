@@ -87,3 +87,21 @@ Caution: S2 ran an hour longer than S1. The how-to-play sheet included the road 
 ## Series 3 (started 16:40 UTC)
 
 Set-up, from the evidence README: one how-to-play sheet for both halves, not edited once testers start. It keeps the map rules and says where the key and the last step are turned in, and leaves out the road to the camp. So K3 (quest lines) can be measured against series 2; K5 (far-node wording) cannot; K6 (turn-in place) is blurred. The danger comparison, odd against even, is clean.
+
+### Series 3, interim read at evidence `1f3c880` (2 h 20 min in; not final)
+
+Read through a Sonnet digest (17 pictures opened by it). D = odd numbers, danger changes; E = even numbers, fixes only.
+
+| Measure | D (odd, 12) | E (even, 12) | Read |
+|---|---|---|---|
+| Saint, first try | 3 of 4 (05, 17, 21; 13 lost in 61 rounds) | 8 of 8 | no gain in danger; one very long loss |
+| Largest THORNS seen | 44 | 99 | D1 does cap thorns |
+| Elite VITAE lost, median | 3.6% | 1.1% | no real change |
+| Defeats in about 380 fights | 1 | 0 | |
+| Testers who say thorns or leech felt weak | 0 | 0 | D testers still call both too strong |
+| Ended stuck | 0 | 0 | |
+
+- D13 (10 cards, leech and healing, no burst, no thorns) fought the Saint for 61 rounds, relighting LEECH each time it ran out, and died with the Saint at 45. This is the stall F46 describes, made longer by D2. One fight.
+- Finding the way: nobody stuck so far. The sea cave is found from the quest line by most ("past the wreck and the moored ship, through the sea cave"). The keep road still costs 15 to 40 minutes (03, 07, 12, 14, 16, 19, 21, 23): "Ready to turn in at The Keep Gate" names a place testers cannot find (F47). The new far-node tip is understood but shows for about a second and covers the quest line.
+- Level up: COMMIT is in view; the MIND row is still cut and no scroll bar shows in the web build (K4's second part did not take effect there).
+- One tester (16) shows a CHAPTER COMPLETE screen, which counts against F45.
