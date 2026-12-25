@@ -19,3 +19,4 @@
 - [1] Delight: Spare/Finish prompt and the spare text read well. shots 085, 086.
 - [2] Spare/Finish: expected to see what each gives; neither button says. shot 085.
 - [3] Hazard result: 16/19 FORCE and 0/1 ESCAPE shows "0% OF THE GOAL" (Back Lanes showed 66%). Expected partial credit or an explanation. Card values are too small to read at 390px; negative ESCAPE on body cards ("DEBT") is not explained before staging. shot 098.
+- [3] Map: the current objective says "Ready to turn in at The Keep Gate" but nothing points to where the gate is. No marker, arrow or label; found it only by zooming out and guessing which black road to follow (about 5 minutes of tapping). Fix: mark the target node or add a "show on map" tap.

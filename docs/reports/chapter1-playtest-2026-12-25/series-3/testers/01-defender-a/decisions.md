@@ -69,3 +69,6 @@
 - Options: wear Siphoning Blade (HEAL 3 per card DEAL) or keep Opening Blade (special +2 Conviction). Pick: wear. Why: rarely spent Conviction. Accepted "The Paid Key" (Mirror Brooch, +20 XP). Would repeat: yes.
 ## D32 Clifftop Chapel hazard
 - Only unexplored road from the crossroads. F16/19, E0/1 at confirm: FELL SHORT "0% of the goal", +15 XP, 2 potions, -12 VITAE, SCARRED -5 max VITAE until rest. Would repeat: no, unless needed for the road.
+## D33 South Fork and River Meadow
+- Road to the keep found south-east of town by zooming the map. South Fork (Quay-Crab) won in 5 rounds; reward taken: nothing.
+- River Meadow hazard: fell short 55% (F10/18, E7/10) after staging 5 cards, red and purple dice. +15 XP, potion, -5 VITAE.
