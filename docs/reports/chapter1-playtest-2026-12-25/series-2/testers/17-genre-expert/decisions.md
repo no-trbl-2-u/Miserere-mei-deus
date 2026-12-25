@@ -102,3 +102,8 @@
 ## Cache: The Boat Sheds
 - Took the goods (2 potions, +12 sh) over a forced card. Finding: unvisited adjacent nodes show a gold ring; visited ones do not.
 - Road note: the causeway (Fishing Hamlet, Hamlet Rise, Switchbacks, Watchtower) ends at the watchtower; the way on was not through it. (SEEN /exploration ~13:30)
+
+## Map: finding the keep road (~13:20-13:35 UTC, cost about 15 min)
+- The road from the junction by the watchtower to the western town is one very long edge across the screen; I mistook it for scenery and thought I was boxed in.
+- Keep road starts from the node just EAST of the windmill, not the windmill; from the windmill itself the taps answer "This path is sealed".
+- Rest "The West Cliff Road": upgraded Blood for Blood (max X 12 to 15) over 5 VITAE. Result line: "The Glass-Boy is back at The Lighthouse Path."

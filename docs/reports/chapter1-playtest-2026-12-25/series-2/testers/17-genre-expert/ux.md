@@ -12,3 +12,5 @@
 - [2] Hazard cards are too small to read at 390x844 (Pawned Breath shows "-2 -2 ... +" with no text; I never learned what it does mid-run). Expected: hold-to-read without spending the 60-75s timer, or a short label. Screenshot: hazard-chapel-timeout. (SEEN on screen reads)
 - [1] "Fell short" at 94% still pays XP and potions and loses nothing on the safe route: friendly (delight).
 - [2] Cache "Take a card" gives one fixed card with no preview or refuse; I cannot thin around it. Expected: show the card before choosing, or a skip. (SEEN /cache ~13:11)
+- [3] No marker or hint for where the active quest step is. "The Paid Key / Ready to turn in" names no place; tapping it opens the memoir, which names no place either. I spent ~15 minutes searching the map. Expected: a pin or a "go to" on the tracker. (SEEN /exploration, /memoir)
+- [2] Far nodes say "This path is sealed. I will not say for how long." even when simply not adjacent; it reads as locked, not "too far". The toast also fades fast. (SEEN)
