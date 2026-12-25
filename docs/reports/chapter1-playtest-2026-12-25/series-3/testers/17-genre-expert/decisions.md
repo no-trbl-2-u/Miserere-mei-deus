@@ -39,3 +39,11 @@
 ## 10. Moored Ship rest
 - Options: Rest (only 5 VITAE at 159/164) or upgrade. Upgrade choices: Blow 5->7, Word +1, Draw, Siphon 4->5, Rose Wrap THORNS 3->4, Slow Drip LEECH 1->2 (chosen). Why: doubles the engine. Again: yes.
 - UX: the carousel shows icons only; finding a card takes several taps.
+
+## 11. Saltwick Swarm (elite, 147 VITAE)
+- Options: Flee/Withdraw or fight at 159/164; hold Globals for a matching die.
+- Picked: fight; Slow Drip+ and Nothing Wasted as permanent PAID; Open Hand once or twice; emptied the hand before the Drown in Light danger.
+- Result: 147->0 in 10 turns, VITAE 162. LEECH reached ~20 per tick. Again: yes.
+
+## 12. Elite rewards
+- Armor Flame Guard (INFERNO): to satchel, no INFERNO in deck. Card: Open Vein over Blood for Blood and Absolve at Dawn (feeds SACRIFICE triggers). Again: yes.
