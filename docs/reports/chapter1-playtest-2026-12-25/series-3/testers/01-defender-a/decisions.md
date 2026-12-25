@@ -74,3 +74,5 @@
 - River Meadow hazard: fell short 55% (F10/18, E7/10) after staging 5 cards, red and purple dice. +15 XP, potion, -5 VITAE.
 ## D34 Manor Road hazard
 - 75s, combined meter 13. Staged cards; two had NEGATIVE free values (dragged back). Locked three at 8/13. Fell short 61%: +15 XP, potion, -2 VITAE.
+## D35 Walled Manor
+- Rest (6): full 177/177; the -5 max scar did NOT lift (inn). Shop: Bulwark Mace and Mending Vestments skipped (Harness better). Removed one Ward (20). Anvil: Polished Shell+ (GUARD 8, REFLECT 70%), body die honed. 96 shillings left.
