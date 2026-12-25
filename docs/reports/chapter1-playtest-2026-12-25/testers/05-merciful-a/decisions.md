@@ -15,3 +15,9 @@ Mistake: a drag meant for SCRAP played Rose Wrap (-3 per turn).
 
 ## D5 Reward 2: Salve (HEAL 5, DRAW 2) / Lacquer the Plate / Scar Tissue
 Picked: Salve. Why: heal card; guessed it was the Merciful offer (screen does not mark it; GUESS).
+
+## D6 Node marked QUEST on the map: was a timed hazard (Foothills, Force+Escape 19, 60 s)
+Staged Iron Grip(die), Sure Footing(die), two Breakneck Haul free: 17/19. Fell short: +3 XP, minor healing potion, -5 VITAE. Again: spend the dice first, then count.
+
+## D7 Treasure (toll purse): take a card / take the goods
+Picked: card. Why: chance of a Merciful card; goods unnamed. Got Searing Mend (RADIANCE 8), no choice of card. Again: no, goods might carry gear. (GUESS)

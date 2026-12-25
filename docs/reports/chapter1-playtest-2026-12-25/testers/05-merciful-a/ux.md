@@ -21,3 +21,9 @@ Happened: Grace Called Due played free by a longer drag, losing its die effect. 
 
 ## U6 Reward screen says "one card from Merciful" but does not mark which (sev 3)
 Screenshot: shots/027-fight2-victory-reward.webp. Fix: tag each reward card with its family.
+
+## U7 Hazard: 60 s timer with small overlapping fanned cards; a tap/drag on a card opens a full-screen detail that eats time (sev 3)
+Rules card also says "quest" node led to a hazard. Result: 17/19, "Fell short". Screenshots: shots/029-hazard-rules.webp, shots/030-hazard-result.webp. Fix: pause the timer in detail view; bigger cards or no timer.
+
+## U8 Treasure "take a card" gives one fixed card, no choice and no preview before picking (sev 2)
+Screenshot: shots/031-treasure-choice.webp
