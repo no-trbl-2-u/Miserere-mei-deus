@@ -31,3 +31,5 @@
 29. **Fishing Hamlet.** Full Tally (DEAL = VITAE lost this combat) added to chase the Saint.
 30. **Half-Taken round 3.** Input stopped responding; reloaded; fight restarted. Replaying it.
 31. **Half-Taken reward.** Steady Pulse (global heal) / Absolve at Dawn / Open Vein. Took Open Vein: persona core. Replay won in 3 rounds. Level jumped 7 to 9 in the header.
+32. **Boss "lock".** Believed the hand was locked and reloaded (restart, 640). Later found a higher drop point works. My error in part; see bugs.md correction.
+33. **Saint Beneath.** Plan: Word for VULN first, LEECH every turn, Owed in Blood before a SACRIFICE, Full Tally late, ignore Barnacles. Won. Reward: took nothing (game over next stop).

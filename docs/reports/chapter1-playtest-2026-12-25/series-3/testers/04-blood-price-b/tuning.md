@@ -3,3 +3,4 @@
 - Back Lanes hazard: Force 18 / Escape 4; reached 12/18 (Escape met), fell short twice in two hazards. shots/073. Both hazards felt harder to read than to solve.
 - From level 4 on, fights against normals/elites are one-sided for this build: honed dice (1 miss) + Blood for Blood x12-18 under VULNERABLE 80% deals ~100 per card; LEECH stacks to 38/turn. Glass-Boy (240) fell in 4 turns, ~4 VITAE lost (fights.csv rows 10-19). Elite VITAE 188 never threatened. Too easy.
 - Mercy/LEECH make DANGER moves irrelevant: most foes die on the turn the DANGER is telegraphed.
+- Saint Beneath: 640 VITAE, won in ~11 rounds, lowest VITAE seen 94/206; never in danger (danger 0). XP +1280 jumped level 9 to 15 in one fight (SEEN shots/108). Suggested: check boss XP.

@@ -17,3 +17,4 @@
 11. (sev 2) Rest/village: tapping through the story pages with a fixed spot landed on the REST (or smith) button the moment the scene ended, spending the rest with no confirm (Cliff Road; also the village anvil earlier). Fix: brief input lock after a cutscene.
 12. (sev 4) Map: the only road to the Keep Gate looked like a dead unrevealed dot and ignored taps (see bugs.md 2). I nearly reported the run stuck. Fix: every adjacent node opens its panel; reveal neighbours.
 13. (sev 2) Map: a far node can be travelled to with TRAVEL HERE although the how-to says walk one hop; fine, but inconsistent with taps that do nothing.
+- [sev 3] Blood for Blood X chooser: tapping APPLY without noticing the tiny stepper spends it at the default X=3 (boss fight, SEEN ~18:48). Suggested: default to the last or max safe X, or make the stepper large.
