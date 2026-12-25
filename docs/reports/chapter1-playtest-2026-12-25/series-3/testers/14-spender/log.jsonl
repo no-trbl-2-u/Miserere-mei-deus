@@ -1387,3 +1387,9 @@
 {"t":"2026-12-25T17:29:22.793Z","screen":"/combat-encounter","action":"tap","args":["TAKE CARD"]}
 {"t":"2026-12-25T17:29:27.677Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T17:29:28.193Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:29:34.178Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:29:37.071Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:29:37.356Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:29:40.508Z","screen":"/exploration","action":"tap","args":["258","422"]}
+{"t":"2026-12-25T17:29:43.409Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:29:43.974Z","screen":"/exploration","action":"look","args":[]}
