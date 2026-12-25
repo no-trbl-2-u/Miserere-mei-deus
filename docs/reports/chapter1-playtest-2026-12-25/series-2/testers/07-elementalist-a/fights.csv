@@ -3,3 +3,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Coralback",1,11,152,149,6,win,0,1,hand
 "Net-Mender",1,11,157,157,6,win,0,1,hand
 "Coralback",1,11,157,155,8,win,0,1,hand
+"Bilge-Stalker",2,11,161,149,5,win,0,1,hand
