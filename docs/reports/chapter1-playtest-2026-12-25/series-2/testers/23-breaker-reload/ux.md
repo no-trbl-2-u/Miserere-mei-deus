@@ -14,3 +14,5 @@
 - 16/17, "FELL SHORT", then "GAINED +10 XP, Minor and Greater Healing Potion", "LOST Nothing lost". Reads as a win. SEEN shots/065. Say what falling short cost.
 ## U7. Hazard puzzle timer (severity 2)
 - 75 seconds with cards that need long-press to read. Text on the cards is unreadable at 390x844 (SEEN shots/064).
+## U8. Reload on the Spare/Finish prompt discards a won fight (severity 3)
+- Screen: mercy prompt after about 14 rounds against the Glass-Boy (240 VITAE). Reload restarts the fight from the Enter Combat prompt; the win is gone (SEEN shots/076, 077). Expected: the prompt returns. Every mid-fight reload costs the whole fight; long fights make this expensive.
