@@ -30,3 +30,8 @@ Note on B1: Journal > Story "The one lamp" holds a one-paragraph summary, so the
 - Steps: win a fight, on "Add a card to your deck" reload.
 - Expected: reward screen returns.
 - Actual: map. XP (+14) and 6 shillings kept, card pick gone, deck still 10 (shots 035 to 039). 1/1 so far.
+
+## B6. Reload on the hazard intro: black screen forever (severity 4). SEEN
+- Steps: travel to The Foothills (hazard), on "FACE IT" reload.
+- Actual: empty black /hazard, nothing to tap after 10 s+. Back gives the map; Forward is black again; Reopen + Continue gives the map with no hazard (shots 042, 043). 1/1. No page error.
+Follow-up on B6: walking off and back to The Foothills gives no hazard; it is consumed. SEEN (shot 045).
