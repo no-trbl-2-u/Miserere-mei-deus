@@ -19,3 +19,5 @@
 12. INVENTORY, sev 4 on 360x740: the item list viewport is about 70px tall (below the worn panel and above the nav); slot-filtered list is a 15px sliver; scrolling stops at 73px; a found armor is hard to reach to wear/compare. shots 068-075. Fix: collapse the worn panel on short screens, or let the page scroll.
 13. Item card text truncated ("Special: +2 ...", "grants The Open H..."). Sev 2. shot 068.
 14. Card faces show base numbers, not weapon bonuses (Blow "DEAL 3" hit 5 first time: Opening Blade "First DEAL +2"). Sev 2.
+15. Momentum: a die on an "any" card does not advance the wheel, gold dice neither; nothing on screen says so (I expected them to). Sev 2. shot 082.
+16. A staged card sits on top of the foe VITAE number. Sev 2. shot 084.

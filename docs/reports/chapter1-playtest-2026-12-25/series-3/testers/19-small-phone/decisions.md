@@ -14,3 +14,9 @@ Picked Foothills (closer to a yellow marker). Failed the hazard (UI time loss). 
 
 ## 5. Cache: take a card / take the goods
 Took goods: Scavenger's Coat, +6 shillings, Healing Potion. Kept Bracing Coat (reliable GUARD); new coat rewards discards, my deck does not discard. Would repeat.
+
+## 6. Reward 3: Absolve at Dawn / Spite Growth / Steady Pulse
+Took Absolve at Dawn: RADIANCE each turn while the foe has MERCY, which The Open Hand supplies. Would repeat.
+
+## 7. Open Hand timing
+Cast it whenever Conviction reaches 4: MERCY total stacks (7, 14) and bursts for twice the total. It was the biggest damage source in fight 3.
