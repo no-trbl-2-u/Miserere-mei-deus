@@ -1815,3 +1815,37 @@
 {"t":"2026-12-25T12:15:22.504Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:15:22.504Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:15:25.893Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:15:38.083Z","screen":"/character","action":"tap","args":["114","831"]}
+{"t":"2026-12-25T12:15:40.417Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:15:40.641Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T12:15:43.011Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:15:44.056Z","screen":"/character","action":"drag","args":["195","500","195","150","300"]}
+{"t":"2026-12-25T12:15:45.533Z","screen":"/character","action":"wait","args":["600"]}
+{"t":"2026-12-25T12:15:47.429Z","screen":"/character","action":"note","text":"level 4: heart"}
+{"t":"2026-12-25T12:15:47.475Z","screen":"/character","action":"tap","args":["354","139"]}
+{"t":"2026-12-25T12:15:48.945Z","screen":"/character","action":"wait","args":["600"]}
+{"t":"2026-12-25T12:15:49.193Z","screen":"/character","action":"tap","args":["119","500"]}
+{"t":"2026-12-25T12:15:52.023Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:15:54.718Z","screen":"/character","action":"tap","args":["93","831"]}
+{"t":"2026-12-25T12:15:57.054Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:15:57.435Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:15:59.372Z","screen":"/exploration","action":"tap","args":["229","412"]}
+{"t":"2026-12-25T12:16:01.730Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:16:03.725Z","screen":"/exploration","action":"note","text":"quest step 1 turn-in"}
+{"t":"2026-12-25T12:16:03.926Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:16:08.655Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:16:10.126Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:16:13.844Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:16:13.890Z","screen":"/quest","action":"shot","args":["screen","camp"],"file":"shots/096-screen-camp.webp"}
+{"t":"2026-12-25T12:16:15.318Z","screen":"/quest","action":"note","text":"turn in"}
+{"t":"2026-12-25T12:16:15.391Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T12:16:19.113Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:16:19.186Z","screen":"/item-reward","action":"shot","args":["reward","step1"],"file":"shots/097-reward-step1.webp"}
+{"t":"2026-12-25T12:16:21.593Z","screen":"/item-reward","action":"note","text":"Ruby Signet: +5 Heart and Owed in Blood = LEECH equal to VITAE paid. Blood for Blood X12 becomes LEECH 12. Core combo found."}
+{"t":"2026-12-25T12:16:21.644Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T12:16:25.361Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:16:28.717Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T12:16:32.434Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:16:32.467Z","screen":"/quest","action":"tap","args":["196","831"]}
+{"t":"2026-12-25T12:16:34.688Z","screen":"/quest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:16:34.742Z","screen":"/quest","action":"shot","args":["screen","satchel-ruby"],"file":"shots/098-screen-satchel-ruby.webp"}
