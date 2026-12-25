@@ -54,3 +54,6 @@
 - Pick: Wreck-Salvor's Harness (40, hand 6); removed 3 Blows (5+10+15); upgraded Shed the Shell (THORNS 3 to 4); honed 7 faces (26 incl. upgrade ledger).
 - Why: 13-card deck + hand 6 finds Shed often; Shed is the kill card. Skipped Hook: quest 2 pays a weapon.
 - Outcome: 32 shillings left. Would repeat: yes.
+## D27 Back Lanes hazard
+- Options: take the risk route under the 60s timer. Pick: stage all cards, Read the Wind paid with the heart die, then the rest.
+- Outcome: FELL SHORT (66%), +13 XP, Healing + Greater Healing potion, -4 VITAE. Lost the time to drag/APPLY steps and a die that would not go on a red card. Would repeat: yes, payout positive even on a fail.
