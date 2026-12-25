@@ -72,7 +72,7 @@ No rule, number, reward or save field changes. Each chunk leaves a whole, playab
 - **The small line** says, in this order, whichever hold: the Curses the move counted ("4 Barnacles, 16 each"; "Curses" when they are of more than one kind; no "each" when the hit does not divide evenly), what was blocked ("7 blocked"), the Barnacles it added, and what else took VITAE that turn, by name ("3 from" and the card).
 - On the last blow the counted Curses are also drawn, each with its card's own picture: five at most, then "+2".
 - **When the last loss was not the foe's hit,** the wide row names what it was: the player's own card, or the status that ticked. When the turns ran out, it says so and shows the VITAE left.
-- The player's damage by card and "Best card" leave this screen, as in the picture. [T to confirm #3]
+- The player's damage by card and "Best card" leave this screen, as in the picture.
 - CONTINUE stays pinned where it is today, and the rest scrolls above it on a short phone. A screen reader hears each row as one sentence.
 
 ### Decisions made upfront (do not ask)
@@ -123,8 +123,8 @@ Each has a default. T's merge accepts the default.
 
 1. Accepted at merge (default): the boat sheds chest has no picture of its own and borrows the harbour quay.
 2. Accepted at merge (default): after the take, the same place stays behind the gold or the card.
-3. [T to confirm #3] The defeat screen drops the player's damage by card and the best card. Default: yes, as in the picture.
-4. [T to confirm #4] The new words on the defeat screen: "Your last turns", "Your VITAE", "blocked", "each", "left" and "The turns ran out". Default: ship them as drafts T can edit on the build's own PR.
+3. Accepted at merge (default): the defeat screen drops the player's damage by card and the best card, as in the picture.
+4. Accepted at merge (default): the new words on the defeat screen ("Your last turns", "Your VITAE", "blocked", "each", "left" and "The turns ran out") ship as drafts T can edit on the build's own PR.
 
 ## Chunks
 
