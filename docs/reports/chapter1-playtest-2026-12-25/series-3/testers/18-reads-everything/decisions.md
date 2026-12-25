@@ -52,3 +52,9 @@
 
 ## 14. Moored Ship (rest): sleep or upgrade
 - Upgrade at full VITAE. Card choice: Draw the Fever+ (DEAL 4->6, LEECH 2->3) over Siphon+ (4->5), Blow+, Crack+, Word+ (25->26%, trivial).
+
+## 15. Cave Choir (elite, 147 VITAE)
+- LEECH (Siphon x2 to potency 13-15) plus Open Hand x2 (MERCY burst 28) plus VULNERABLE. TANGLE, Crescendo verses never mattered. Lost 2 VITAE. Again: yes.
+
+## 16. Elite reward: 3 rares or upgrade
+- Picked upgrade (Steady Pulse+). Rares were SACRIFICE cards with no synergy.

@@ -29,3 +29,6 @@
 13. **Map: taps do nothing** | Tapping a node that is not adjacent gives no message in this build (brief mentions "This path is sealed"; I never saw it). Sev 2. SEEN.
 14. **Upgrade needs a hold** | Button says HOLD; a tap does nothing and no progress hint. Sev 1. shots/063.
 15. **Word upgrade** | VULNERABLE 25% -> 26% for an upgrade is nearly nothing; reading it felt like a trap. Sev 2.
+16. **Momentum panel opens by accident** | The APPLY button's position moves as the board grows; a tap just below the staged card hits the momentum ⓘ and opens its full-screen panel. Sev 2. SEEN (log).
+17. **Conviction gloss** | Says it is banked "from unspent dice and overflow"; the how-to and hints say scrap and special faces. Sev 2. SEEN.
+18. **After upgrade it drops me on the Memoir** | Elite upgrade flow ends on the Book of Deeds instead of the map. Sev 1. SEEN.
