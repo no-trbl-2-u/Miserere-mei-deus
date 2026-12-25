@@ -49,3 +49,4 @@ Delights: cutscene narration is large, high-contrast on parchment (shots/008-010
 - delight | Rejected second die says "Blow+ already holds a die — tap it to unstage first". Clear.
 - 2 | Level-up: MIND row clipped by a fixed panel edge at 390x844 (y 450-500), and no line says what HEART/BODY/MIND do; only MAX VITAE +6 appears after picking. SEEN log 18:22Z. Fix: one-line effect per stat; let the list scroll visibly.
 - 2 | TANGLE state reads "0 q 2 plays left" style small text at ~8 px over the enemy art; cards then stamp CAN'T PLAY (that stamp is clear). SEEN log ~18:30Z. Fix: larger counter near the hand.
+- delight | Rest upgrade carousel prints the change as "DEAL 4 → 6 · LEECH 2 → 3" in large gold type.

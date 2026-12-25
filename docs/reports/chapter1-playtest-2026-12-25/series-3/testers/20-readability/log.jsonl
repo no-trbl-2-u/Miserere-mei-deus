@@ -2842,3 +2842,41 @@
 {"t":"2026-12-25T18:10:36.936Z","screen":"/combat-encounter","action":"note","text":"Stalker won; take nothing"}
 {"t":"2026-12-25T18:10:36.972Z","screen":"/combat-encounter","action":"tap","args":["101","835"]}
 {"t":"2026-12-25T18:10:41.716Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:10:45.446Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:10:48.182Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:10:50.924Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:10:51.075Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:10:54.123Z","screen":"/exploration","action":"tap","args":["168","352"]}
+{"t":"2026-12-25T18:10:56.375Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:10:56.508Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T18:10:58.061Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:10:58.164Z","screen":"/exploration","action":"tap","args":["76","368"]}
+{"t":"2026-12-25T18:11:00.408Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:11:02.951Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:11:08.668Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:11:08.778Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:11:10.561Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:11:12.172Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:11:12.207Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:11:16.923Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:11:17.012Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:11:19.040Z","screen":"/rest","action":"note","text":"full health: upgrade a card"}
+{"t":"2026-12-25T18:11:19.090Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T18:11:22.811Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:11:22.917Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:11:24.827Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T18:11:26.748Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:11:28.387Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T18:11:30.307Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:11:30.405Z","screen":"/rest","action":"tap","args":["271","549"]}
+{"t":"2026-12-25T18:11:32.335Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:11:34.509Z","screen":"/rest","action":"note","text":"upgrade Draw the Fever -> + (DEAL 6 LEECH 3): my most used damage card"}
+{"t":"2026-12-25T18:11:34.536Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T18:11:36.061Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:11:36.099Z","screen":"/rest","action":"tap","args":["195","666"]}
+{"t":"2026-12-25T18:11:39.818Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:11:39.898Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:11:44.290Z","screen":"/rest","action":"hold","args":["195","666","2500"]}
+{"t":"2026-12-25T18:11:48.006Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:11:51.073Z","screen":"/rest","action":"tap","args":["195","261"]}
+{"t":"2026-12-25T18:11:54.835Z","screen":"/exploration","action":"wait","args":["3000"]}
