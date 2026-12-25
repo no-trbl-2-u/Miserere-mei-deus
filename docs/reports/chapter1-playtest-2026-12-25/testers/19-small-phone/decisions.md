@@ -30,3 +30,7 @@
 - Bought Siphoning Blade (40), removed a Blow (5), rested (6, +41). Would repeat rest and removal; the Blade only if it can be equipped on this screen.
 ## Hazard: Back Lanes
 - Staged all 4 cards (12/18 force, 4/4 escape). Ran short (66%); lost 2 VITAE, got 2 potions. Would try to read die colours first.
+## Fight 7 Coralback lv5 (win)
+- Leech + Siphoning Blade heal; late game clogged by Barnacles. Would repeat.
+## Reward: Draw the Fever / Rummage / Open Vein
+- Picked Open Vein (rare). 

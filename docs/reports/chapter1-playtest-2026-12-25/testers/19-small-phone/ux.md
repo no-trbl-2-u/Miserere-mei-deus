@@ -28,3 +28,5 @@
 27. Hazard (timed 60s): 4 cards' text is unreadable (tiny, fanned); APPLY buttons under staged cards, one hidden under CONFIRM; die dropped on wrong-colour card does nothing, no feedback. Sev 3. shots/112 and log.
 28. Hazard: flavour text overlaps the timer/header band at the top (long paragraph pushes into it). Sev 2.
 29. Hazard: rules card before start is clear and fits (delight).
+30. Fight: "drag a card onto SCRAP" hint, but no SCRAP zone is visible on screen; drag up just plays the card. Sev 3. shots/118, 116 run.
+31. Fight: three staged cards at once cover the foe, conviction box and each other. Sev 2. shots/117.
