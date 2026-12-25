@@ -18,3 +18,5 @@
 - Options: Spare / Finish. Picked Spare. Happened: +14 shillings and a free upgrade (Blow to Blow+), no card added. A saver's dream: more money, deck same size. Again: yes, always.
 ## Fight 6: Net-Mender (81)
 - Banked die, free plays on a blank roll, finished with Draw the Fever. Win, level 2. Took no card.
+## Roads after Harbour pier
+- Pier was a dead end; walked back Crane Quay -> Quay End -> Harbour Steps -> Bridge Approach -> Town Gate (only forward road each time). Fights 7-9: all won by LEECH stacking; took no cards, 92 shillings.
