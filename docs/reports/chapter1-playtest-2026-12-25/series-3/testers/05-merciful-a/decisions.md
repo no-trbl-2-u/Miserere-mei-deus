@@ -128,3 +128,6 @@
 ## D46 Loot Humbling Rod -> satchel (not compared yet). D47 Level 8: card Absolve at Dawn, point HEART.
 
 ## D48 Mirror Brooch (quest 3 pay): WEAR IT NOW (empty slot; +5 MIND, Borrowed Light reflect).
+
+## D49 Weapon: keep Opening Blade (conviction feeds Open Hand). D50 Levels 8 and 9 points -> HEART 15.
+

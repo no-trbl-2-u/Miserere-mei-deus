@@ -3894,3 +3894,31 @@
 {"t":"2026-12-25T18:46:07.408Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
 {"t":"2026-12-25T18:46:12.134Z","screen":"/quest","action":"wait","args":["4000"]}
 {"t":"2026-12-25T18:46:12.271Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:46:19.116Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:46:24.315Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:46:24.713Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:46:27.444Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:46:27.863Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:46:29.766Z","screen":"/exploration","action":"tap","args":["152","341"]}
+{"t":"2026-12-25T18:46:32.824Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:46:37.039Z","screen":"/exploration","action":"note","text":"pre-boss check of weapons in satchel"}
+{"t":"2026-12-25T18:46:37.103Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T18:46:40.660Z","screen":"/inventory","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:46:41.488Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T18:46:44.499Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T18:46:47.499Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:46:48.252Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T18:46:50.762Z","screen":"/character","action":"note","text":"level 8 point to HEART"}
+{"t":"2026-12-25T18:46:50.805Z","screen":"/character","action":"tap","args":["354","247"]}
+{"t":"2026-12-25T18:46:52.830Z","screen":"/character","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:46:53.361Z","screen":"/character","action":"tap","args":["119","533"]}
+{"t":"2026-12-25T18:46:56.842Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:46:57.522Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T18:46:59.795Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T18:47:02.816Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:47:03.145Z","screen":"/character","action":"note","text":"level 9 point to HEART"}
+{"t":"2026-12-25T18:47:03.205Z","screen":"/character","action":"tap","args":["354","247"]}
+{"t":"2026-12-25T18:47:05.222Z","screen":"/character","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:47:05.662Z","screen":"/character","action":"tap","args":["119","533"]}
+{"t":"2026-12-25T18:47:09.316Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:47:10.202Z","screen":"/character","action":"look","args":[]}
