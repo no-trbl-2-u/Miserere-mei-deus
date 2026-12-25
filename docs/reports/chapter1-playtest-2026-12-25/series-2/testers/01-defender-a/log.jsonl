@@ -740,3 +740,5 @@
 {"t":"2026-12-25T11:47:08.254Z","screen":"/combat-encounter","action":"note","text":"no Defender card offered: take nothing"}
 {"t":"2026-12-25T11:47:08.302Z","screen":"/combat-encounter","action":"tap","args":["101","835"]}
 {"t":"2026-12-25T11:47:12.538Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T11:47:21.577Z","screen":"/exploration","action":"shot","args":["map","after-fight3"],"file":"shots/049-map-after-fight3.webp"}
+{"t":"2026-12-25T11:47:21.663Z","screen":"/exploration","action":"look","args":[]}
