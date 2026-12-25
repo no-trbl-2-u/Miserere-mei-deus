@@ -4146,3 +4146,13 @@
 {"t":"2026-12-25T10:42:00.814Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
 {"t":"2026-12-25T10:42:04.550Z","screen":"/quest","action":"wait","args":["3000"]}
 {"t":"2026-12-25T10:42:04.679Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T10:42:09.610Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T10:42:13.575Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:42:14.171Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:42:16.214Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:42:18.615Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:42:18.913Z","screen":"/exploration","action":"shot","args":["map","at-keep-gate"],"file":"shots/159-map-at-keep-gate.webp"}
+{"t":"2026-12-25T10:42:19.223Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:42:21.288Z","screen":"/exploration","action":"tap","args":["153","341"]}
+{"t":"2026-12-25T10:42:24.714Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:42:25.322Z","screen":"/exploration","action":"look","args":[]}
