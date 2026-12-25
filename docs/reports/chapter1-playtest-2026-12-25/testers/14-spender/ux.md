@@ -16,3 +16,4 @@
 - [1] Forge: confirmation steps repeat (hone, then "Good", then "Take them and go", then "Pay and pocket them"), payment only happens at the last one.
 - [3] Hazard: a 60 s timer starts on "FACE IT" for a system never explained before (cards with two numbers each, APPLY, LOCKED, die colours), and the intro card is small. A slow reader would lose it. SEEN shots/088. Fix: untimed first hazard, or start the timer on first drag.
 - Delight: the Wreck text and art; the CLEARED screen listing gains and "Nothing lost".
+- [3] Hazard: Read the Wind "CONVERT 1 ✕→◆" did nothing after APPLY; the X die stayed READY. Player cannot tell if apply or confirm triggers it. SEEN shots/096 run, log ~10:00Z. Fix: show when the effect fires.

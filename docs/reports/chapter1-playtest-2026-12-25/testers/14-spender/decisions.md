@@ -41,3 +41,5 @@
 ## 14. The Wreck (timed card puzzle, 60 s, goal 27 Force+Escape)
 - Staged Unbroken Oath (gold die, draws 2), Iron Grip (red die), Headlong Dive, then Sure Footing; took Turn the Stones out because its free line was negative. Hit exactly 27 with about 25 s left.
 - Result: 2 Greater Healing Potions, XP, shillings. Again: yes.
+## 15. Back Lanes (timed hazard, Force 18 and Escape 4)
+- Staged four cards, converted nothing in time: Read the Wind's conversion never happened on my APPLY taps, and there was only one wild option. Ended at Force 12/18, Escape 4/4. Lost 4 VITAE, got potions anyway. Again: I would power Iron Grip first.
