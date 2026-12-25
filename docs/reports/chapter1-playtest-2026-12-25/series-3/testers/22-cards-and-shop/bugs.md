@@ -31,4 +31,5 @@
 - Steps: stand on the windmill-side node with the road running west toward the second castle, tap the node at the far end of the drawn line. Repeated after reload and LOAD GAME.
 - Expected: move, or a panel.
 - Actual: nothing. Taps to the east from the same area worked (SEEN log about 19:19-19:22).
-- How often: several. Page error: none seen. Severity 3. It is the reason this run stopped.
+- How often: several. Page error: none seen. Severity 3. A longer way round reached the same place. The same edge did not move from either end.
+- Confidence this is a game bug: low to medium; a seal I did not see is possible.

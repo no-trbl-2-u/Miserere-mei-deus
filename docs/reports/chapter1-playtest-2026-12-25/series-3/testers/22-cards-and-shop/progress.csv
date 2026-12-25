@@ -35,3 +35,4 @@ stop,level,health,money,deck,relics_and_gear
 "after fight 19 Keep Causeway",10,?,248,"unchanged (12)","unchanged"
 "after quest step 3 (Keep Gate)",10,238,248,"unchanged (12)","+Mirror Brooch (worn)"
 "after boss",15,?,272,"unchanged (12)","unchanged"
+"chapter 1 ended (River Bridge turn-in, far bank)",16,148,272,"unchanged (12)","Siphoning Blade, Mirror Brooch, Mending Vestments worn; Scavenger's Coat in satchel"

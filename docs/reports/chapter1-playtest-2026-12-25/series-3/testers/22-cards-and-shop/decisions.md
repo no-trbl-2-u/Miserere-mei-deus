@@ -64,3 +64,5 @@
 7. At a smith or rest, upgrade Siphon or Ward. At a shop, remove the dead card first.
 8. Spend the level point in BODY, then walk somewhere before reloading.
 9. Note where the Keep Gate and the bridge are when first seen.
+10. Boss: keep THORNS engines up, spend Briar Surge free to clear Barnacles, Ward+ on the warning turns. Patience wins.
+11. If a drawn road does not move, go round: zoom out and take another line of nodes.

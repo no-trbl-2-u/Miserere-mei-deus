@@ -7,3 +7,5 @@
 - Later elites did not threaten the deck: Half-Taken 227->220, Saltwick Swarm 240->235, The Wrecker again at level 9 241->243 (fights.csv). Briar Surge THORNS 17 with Rose Wrap+ took the Wrecker from 198 to 26 in one turn end.
 - Hazards were the only loss in the late run: 4 of 5 fell short (47%, 55%, 61% logged), 1 cleared (the Wreck). Fights are far easier than hazards with the same deck.
 - Money had little to buy: 224 shillings held at the end; card 6, rest 6, upgrade 5, removal 10.
+- Boss The Saint Beneath (640 VITAE): won first try, lowest seen 194 of 280 before the last turn. LEECH was cleansed; THORNS from Rose Wrap+ and Briar Surge grew to 88 and did most of the damage. The boss never put me in danger.
+- Boss gave +1280 XP (level 10 to 15, 16 after the quest) with nothing left to use it on.
