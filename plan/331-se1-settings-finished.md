@@ -80,7 +80,6 @@ None. T answered every call on 2026-12-24.
 
 Measure: 1 open · 6 closed · next A8
 
-- [ ] **331.4** The app sends feedback and the box returns · M · closes A7 · needs 163.2 · alias: SE1d
+- [ ] **331.4** The app sends feedback and the box returns · M · closes A7 · needs — · alias: SE1d
   - Owns: new mobile `lib/feedback.ts` and its test, `SettingsBody.tsx` (the submit handler), `settings.engine.ts` (the flag and the words), `state/e2e/settings.screen.test.tsx`.
-  - Waits on 163.2: until T rotates the tokens the build carries the old one.
   - From the builders of 331.1 and 331.3: post `{kind, body, appVersion, source}` to `/v1/feedback`; `FEEDBACK_PATH` and the types are in `backend/src/contract.ts`, not the engine contract the app's other clients import. Turning the flag on brings one divider back (the counts in `components/settings/__tests__/SettingsBody.test.tsx`) and flips the absence tests. `axiomancer-mobile/docs/save-slots-and-settings.md` still describes the form as it was.

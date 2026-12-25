@@ -83,7 +83,6 @@ deadline; past it, or past
 - **166.6** · attended: T does this one (CK1f) · since: 2026-11-09 · until: T's word · max_age: 60d
 - **191.12** · attended: T votes the two card A/B ballots and rules on the guidance (DT1k) · since: 2026-12-08 · until: T's word · max_age: 45d
 
-- **163.2** · attended: T does this one (TK1b) · since: 2026-12-16 · until: T's word · max_age: 30d
 - **190.8** · held: T holds the /narrate tuning to focus on card drafting (T via `/oversight`) · since: 2026-12-07 · until: T's word · max_age: 30d
 - **190.7** · attended: T rules on the first /narrate tuning proposal (NT1g) · since: 2026-11-30 · until: T's word · max_age: 30d
 
@@ -94,7 +93,7 @@ deadline; past it, or past
 
 | # | Initiative | Spec | Status | Progress |
 |---|---|---|---|---|
-| 163 | The published APK carries a tester token that can only post | [163-tk1-tester-api-token.md](163-tk1-tester-api-token.md) | planned (**Asap**: 163.3) | 2 left |
+| 163 | The published APK carries a tester token that can only post | [163-tk1-tester-api-token.md](163-tk1-tester-api-token.md) | planned (**Asap**: 163.3) | 1 left |
 | 166 | T's checks, in one place | [166-ck1-ts-checks.md](166-ck1-ts-checks.md) | planned | 5 left |
 | 119 | Ballots on the phone, verdicts in D1 | [119-bv1-ballot-verdicts.md](119-bv1-ballot-verdicts.md) | planned | 1 left |
 | 123 | Combat SVG rasterisation | [123-pf2-combat-svg-raster.md](123-pf2-combat-svg-raster.md) | planned | 1 left |
@@ -105,7 +104,7 @@ deadline; past it, or past
 | 323 | Card sessions: the four live families made whole, then the first pair bridge, then a fifth family | [323-ls1-card-sessions.md](323-ls1-card-sessions.md) | planned (T's stand-in, 2026-12-21; T merges) | 2 left |
 | 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 1 left |
 | 322 | The labyrinth becomes the vault: the maze behind the sealed door, re-themed | [322-lb1-labyrinth-vault.md](322-lb1-labyrinth-vault.md) | planned (held: T's 2026-12-09 hold until Act 2) | 5 left |
-| 331 | Settings, finished: no dead rows, a credits sheet, and feedback that arrives | [331-se1-settings-finished.md](331-se1-settings-finished.md) | planned (T, 2026-12-24; 331.4 waits on T's token rotation, 163.2) | 1 left |
+| 331 | Settings, finished: no dead rows, a credits sheet, and feedback that arrives | [331-se1-settings-finished.md](331-se1-settings-finished.md) | planned (T, 2026-12-24) | 1 left |
 
 ## How the loop reads this folder
 

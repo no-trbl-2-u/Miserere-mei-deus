@@ -1063,3 +1063,4 @@
 - 2026-12-24 · 335 · spec complete: The danger band: arrive at the Saint at level 8 to 10, and win about seven times in ten · axiomancer-mechanics/src/Enemy/e2e/saint-beneath.engine.test.ts · deleted in (this commit)
 - 2026-12-24 · 99.37 · expected-drift.json keeps brief-named drift out of AUDIT · 14891d07..14891d07 (#2327)
 - 2026-12-24 · 99.38 · A lint fails a skill that uploads pr-shots with no 415 fallback · 165ec4a1..165ec4a1 (#2328)
+- 2026-12-25 · 163.2 (alias: TK1b) · The app's token only posts; the old token opens nothing · 29572b0d..29572b0d (#2330)
