@@ -17,3 +17,6 @@
 - Rose Wrap + Slow Drip down early (permanent), then stack LEECH; it passes WARD. LEECH grew to 14 turns, potency 9. Again: yes, this is the engine.
 - Reward: Searing Mend / Name Your Price / Shield Bash. Took Name Your Price (TETHER + SACRIFICE X).
 - Level 2: +1 Heart over Body (LEECH scales on Heart). Again: yes.
+## Harbour Light Pier (Net-Mender, 81)
+- Word first, then Name Your Price with X=21 (29 damage, VULNERABLE), then Full Tally to finish. 3 rounds. Skipped Open Hand (it heals the foe). Again: yes.
+- Reward: Draw the Fever / Brimming / Crack the Armour. Took Draw the Fever (only Blood Price option).
