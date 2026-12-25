@@ -15,6 +15,8 @@ comment ("flapping: <route>, see docs/reports/ci-screens.md"); CI still re-stamp
 
 | date | PR | run | route or file | symptom | cause | fix PR |
 | --- | --- | --- | --- | --- | --- | --- |
+| 2026-12-25 | #2345 | head 1b1a48b8 | mobile | mutation over budget | over budget (898s): 149 of 157 tested, 59 survived | - |
+| 2026-12-25 | #2344 | head 7a0c2e94 | mobile | mutation over budget | over budget (899s): 168 of 267 tested, 90 survived | - |
 | 2026-12-20 | #2080 | 50586873619 | verify-mobile | cancelled by re-stamp | a visual: re-stamp commit landed mid-run | - |
 | 2026-12-07 | #1874 | head 99e19ae1 | mobile | mutation over budget | over budget (753s): 48 of 246 tested, 17 survived | - |
 | 2026-12-04 | #1813 | head 9549a597 | mobile | mutation over budget | over budget (899s): 22 of 24 tested, 5 survived | - |
