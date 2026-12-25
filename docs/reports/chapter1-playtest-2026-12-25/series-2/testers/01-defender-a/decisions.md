@@ -59,3 +59,12 @@ Blood Price / Merciful cards only. Picked: nothing.
 
 ## 20. Moored Ship rest
 Heal 1 VITAE vs upgrade: upgraded Spiked Shell (GUARD 9 -> 13).
+
+## 21. Cave Choir (elite, L5, 147 VITAE) at L2
+Only road to the fishermen camp. Rose Wrap+ turn 2, Spiked Shell+ on an attack turn (131 -> 74). About 10 rounds, lost almost no VITAE. Again: yes.
+
+## 22. Elite reward
+Three rares (Blood for Blood, Open Vein, Absolve at Dawn), none Defender. Picked UPGRADE INSTEAD (chance: Deep Well+).
+
+## 23. Levels 2-3
+2 points to Heart (7 -> 9).

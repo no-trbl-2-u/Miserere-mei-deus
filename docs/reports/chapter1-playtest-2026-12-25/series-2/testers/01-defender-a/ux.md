@@ -6,3 +6,4 @@
 - U3 (sev 3) hazard puzzle: first one met has a 60 s clock that runs while you learn it; drawn cards and conjured dice only appear after APPLY under a staged card, which the how-to card (shots/033) does not say. SEEN shots/033, 034. Fix: state "APPLY fires the card's draw/die", or start the clock on first touch.
 - U4 (sev 2) combat: the fanned hand makes it easy to stage the neighbour card; dragging the staged card back down returns it (good, but not said on screen). SEEN log ~11:45.
 - U5 (sev 1) reward screen says "Merciful set, 1 of 5: one card from Merciful" for a player who did not choose a lane; I did not understand what sets it. SEEN shots/023.
+- U6 (sev 3) level-up: COMMIT sits below the fold with no scroll hint; the text list says it is there but the screen ends at "reset". My first level-up (L2) did not apply for the same reason and I did not notice until L3 said "2 levels gained". Expected: pinned COMMIT. SEEN shots/085.

@@ -10,3 +10,4 @@ stop,level,health,money,deck,relics_and_gear
 "Harbour Light Pier (fight)",2,150/158,45,14 cards,"same"
 "The Wreck (hazard, fell short)",2,157/158,45,14 cards,"same; +2 potions"
 "The Moored Ship (rest)",2,157/158,45,"14 cards; Spiked Shell+","same"
+"The Sea Cave (elite fight)",3,161/164,60,"14 cards; Deep Well+","same"

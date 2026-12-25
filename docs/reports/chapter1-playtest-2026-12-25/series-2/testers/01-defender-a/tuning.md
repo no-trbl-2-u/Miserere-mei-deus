@@ -3,3 +3,4 @@
 - Fight 2 (Quay-Crab, L1): easy and long (7 rounds); THORNS made defence automatic. SEEN fights.csv row 2.
 - Rose Wrap+ PAID: THORNS only climbs and ends fights by itself at L1 while VITAE barely moves (L1 fights lose 3-6 VITAE). SEEN fights.csv rows 1-3. Reward pool: from fight 3 no Defender card was offered; one Defender offer in three rewards. SEEN shots/047.
 - Spiked Shell + Rose Wrap+ deals about 32 per enemy attack at level 2 with no further effort. SEEN log ~11:58.
+- Elite L5 at player L2 was not dangerous: VITAE ended higher than it started (Deep Well). SEEN fights.csv row 7.
