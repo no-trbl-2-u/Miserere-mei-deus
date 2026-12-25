@@ -25,3 +25,6 @@
 24. Inventory gear list unusable at 360x740 (bug 2). Sev 4. shots/101. Fix: make the whole page scroll, or open the list as a full sheet.
 25. Shop: card removal list shows about 3 rows; long deck needs scroll inside a small box. Sev 2. shots/096 run (095).
 26. Shop (delight): money and VITAE in the header; card carousel reads well at this size.
+27. Hazard (timed 60s): 4 cards' text is unreadable (tiny, fanned); APPLY buttons under staged cards, one hidden under CONFIRM; die dropped on wrong-colour card does nothing, no feedback. Sev 3. shots/112 and log.
+28. Hazard: flavour text overlaps the timer/header band at the top (long paragraph pushes into it). Sev 2.
+29. Hazard: rules card before start is clear and fits (delight).
