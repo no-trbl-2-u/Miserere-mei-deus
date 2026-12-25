@@ -48,3 +48,6 @@
 37. SEEN. "2 of 2 plays left" status appears with no introduction. Sev 2.
 38. SEEN. Upgrade picker: unlabeled circles that re-centre on tap; "hold" commits with no confirm, no undo. I upgraded the wrong card. Sev 2.
 39. SEEN. The strip of circle icons has no names until centred. Sev 1.
+40. SEEN shots/108. Cutscene ends "...between the dark tower and the sea. Holds the road to Lighthouse" - truncated or missing article and full stop. Sev 2.
+41. SEEN fight9 start. "The Glass-Boy" (victory text says "He") is drawn as an old woman in a red hood. Art and name contradict. Sev 2.
+42. SEEN. Level 7 elite was not dangerous: VITAE 178 to about 180. See tuning.md.

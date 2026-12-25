@@ -56,3 +56,6 @@ Options: sleep (+4 VITAE) or upgrade a card, both free. Picked upgrade. I meant 
 
 ## Fight 8 reward
 All three cards spend own VITAE. Took nothing.
+
+## Elite, The Glass-Boy
+Took it at full VITAE. Held ghost and banked dice for big turns; leech stacked to 18. 9 turns. Card: Steady Pulse (passive heal). Would fight it again.

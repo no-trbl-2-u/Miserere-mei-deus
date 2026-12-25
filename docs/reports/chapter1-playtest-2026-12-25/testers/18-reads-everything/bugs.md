@@ -18,3 +18,5 @@
 - Bridge dialogue has no quotation marks: "Sit, sit. You want across." ... "He says, While he sits in that house the chain stays drawn, and I would not cross if I were you, and I am not, thank God." Hard to tell where speech ends.
 - Delight: "I cannot be bought. I have been bought already and the man was prompt."
 - Hazard back lanes text: "no lamp hangs at any corner, for a lamp is owed for." and "The shutters stay closed whatever you call out." Good. "Your stats unlock nothing here." reads as a debug message.
+- Lighthouse Path cutscene: "Holds the road to Lighthouse" (broken sentence). shots/108.
+- Good: "The charts inland still show a light on this head, and strange ships steer for it onto the reef." / "It is no darker tonight than any night since the lamp came down the stair."
