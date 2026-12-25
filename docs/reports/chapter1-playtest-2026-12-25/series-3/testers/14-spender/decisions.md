@@ -30,3 +30,4 @@
 ## H3 Clifftop Chapel (Force 19 / Escape 1): FAILED (0%)
 - Tithe with gold, Grip + red, Breakneck + red, Dive free. 14 force, escape 0. -12 VITAE, -5 max. Die drags missed once (dice positions differ per hand).
 - Harbour Town again: removed Ward, Ward, Word (10/15/20), upgraded Open the Wound, tempered MIND. 106 -> 71.
+- River Meadow: timer expired while placing dice, 22%. Cost -10 VITAE and -7 max; got XP and 2 potions. Would take a slower road next time: no, rewards still beat the cost.
