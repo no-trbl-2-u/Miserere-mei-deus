@@ -7,3 +7,5 @@
 
 Delight: MERCY/LEECH/THORNS stacking felt readable; the victory text.
 5. (sev 3) Map taps on a neighbouring node sometimes did nothing with no message (West Cliff Road to the windmill node, shots/054, 055); only a tap on the Gallows node two hops along moved me. SEEN log 16:55. Fix: always answer a node tap.
+6. (sev 3) Hazard: a die dropped on the play area after the first card did not power the newly staged card (cards applied on the FREE line, die stayed READY). Under a 60s clock this lost the hazard (55%). SEEN shots/100 and log 17:5x. Fix: drop a die anywhere onto the last staged card, or show "drop die ON card".
+7. (sev 2) Hazard clock of 60s leaves no time to read five cards with two-line numbers; the rules card does not show the hand before FACE IT.
