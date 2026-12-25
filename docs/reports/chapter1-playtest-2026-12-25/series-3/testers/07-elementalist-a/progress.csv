@@ -18,3 +18,4 @@ stop,level,health,money,deck,relics_and_gear
 "The River Meadow (hazard, fell short 55%)",4,109,110,"15 cards","+1 Minor Healing Potion"
 "The Riverbank (cache, took card)",4,109,110,"16 cards (+Transfusion)","plus 1 Greater Healing + Minor potions"
 "The Manor Road (hazard, fell short 69%)",4,107,110,"16 cards","+Healing Potion, +Greater Healing Potion"
+"Walled Manor (village: rest, Bloodward Mail, remove Blow, upgrade Strike the Burning, hone Heart)",4,156,51,"15 cards","Bloodward Mail replaces Bracing Coat"
