@@ -22,3 +22,13 @@
 | 36 | Walled Manor 67 sh | Siphoning Blade 40, remove Blow 10, upgrade Siphon 5, HONE heart 3 | heal per DEAL sustains | 9 sh left | yes |
 | 38 | hazard 6 (19 passage) | five cards staged and locked; red die on Turn the Stones for 19 | dice would not drop on the sixth card below the play area | 15/19, 78% | - |
 | 40 | cache 2 | goods | gear | Stormcaller Staff is useless without weather cards | no, card |
+
+## How to play Chapter 1 my way
+1. VULNERABLE first (Word, Cracking Swing), then damage.
+2. Rose Wrap PAID early in any fight longer than 4 rounds.
+3. LEECH past WARD; hold hits while the foe defends.
+4. Bank an unused die.
+5. Keep the deck at 14 or fewer; "Take nothing" is fine.
+6. Village: gear that heals or guards, remove a Blow, upgrade a LEECH card.
+7. Hazards: APPLY each card as you stage it.
+Knowing the rules changed: Finish over Spare, BODY over other stats, never trusting the /deck numbers.
