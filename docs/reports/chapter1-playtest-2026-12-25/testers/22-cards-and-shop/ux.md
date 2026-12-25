@@ -34,3 +34,12 @@
 
 ## More (fight 4)
 20. [sev 3] No card detail on reward screen says "why this set"; three-family offers each tagged "trial card" (developer text). SEEN shots/082.
+21. [sev 3] Level-up (ASCEND) screen does not say what HEART, BODY or MIND affect. SEEN shots/084. Fix: one line under each.
+22. [sev 2] COMMIT sits below the fold under the nav bar; needs a scroll. SEEN shots/084.
+
+## More (fight 5, satchel)
+23. [sev 3] Spare/Finish popup states no consequence (reward, Mercy, card offer). SEEN shots/091.
+24. [sev 2] Potion name is truncated "Minor Healing ..." in the tile; "Restores a little VITAE" gives no number. SEEN shots/094, 095.
+25. [sev 2] In Satchel, USE/DISCARD open below the fold under the nav bar. SEEN shots/095.
+## Delighted (fight 5)
+- After a fight: damage-by-card list with plays and "Best card". SEEN shots/092.

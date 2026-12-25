@@ -26,3 +26,10 @@
 
 ## Reward 4
 - Options: Grace Called Due (MERCY 9, burst), Dawn Bulwark (second copy), Draw In (GUARD 4, keep GUARD). Picked Draw In: makes Guard build up for Shield Bash. Again: yes.
+
+## Level 2
+- +1 HEART (7 to 8, max VITAE 158 to 164). The screen says nothing about what each stat does; guessed Heart. Again: unsure.
+
+## Fight 5 (Bilge-Stalker 105)
+- Ordered dice Heart, Body, Mind to fire Momentum Surge: it worked (ghost die). Shield Bash after Draw In and Guard cards: biggest hits (31 damage over 2 plays per summary).
+- Spare or Finish: Spared. Screen gives no consequence; outcome: Minor Healing Potion, +23 shillings, no card offer. Again: yes for the potion; unsure what Finish gives.
