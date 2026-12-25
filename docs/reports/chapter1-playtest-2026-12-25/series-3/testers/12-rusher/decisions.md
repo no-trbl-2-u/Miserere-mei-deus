@@ -9,3 +9,4 @@
 8. Level 2: BODY over HEART/MIND. Why: most of the deck is Blows; +12 VITAE. Again: unsure (HEART scales LEECH).
 9. Reward 4: Deep Well / Cornered / Salve: took nothing (no unconditional damage). Again: yes.
 10. Net-Mender mercy: Finish. Reward 5 (MERCY/THORNS/LEECH cards): took nothing.
+11. Wreck hazard (goal 27): Oath powered first (draws the reserve card), Grip on red, Sure Footing + Headlong Dive free. Exactly 27. Again: yes.
