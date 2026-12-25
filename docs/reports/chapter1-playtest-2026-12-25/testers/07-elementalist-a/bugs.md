@@ -1,3 +1,5 @@
 # Bugs
 ## Fight summary play counts do not match plays
 Steps: win fight 1, read DAMAGE BY CARD. Expected: plays = times played (Draw the Fever 2, Siphon 2). Actual: "Draw the Fever 36 dmg · 7 plays", "Blow 24 dmg · 6 plays", no Siphon row. 1/1. SEEN shots/030. GUESS: LEECH ticks counted as plays and Siphon's leech credited to Draw.
+## APPLY HEART DIE may spend the die without playing the card (GUESS)
+Steps: fight 3 turn 1: stage Siphon, drag purple die on it, two buttons "APPLY · HEART DIE" and "APPLY · FREE" show; tap the left one. Expected: Siphon applies LEECH. Actual: no leech, Siphon stayed staged with only APPLY · FREE, purple die dim; Siphon then applied with the gold die. 1/1. SEEN shots/043, log ~09:20.

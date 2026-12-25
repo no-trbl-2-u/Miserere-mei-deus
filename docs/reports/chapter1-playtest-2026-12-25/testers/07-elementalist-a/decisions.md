@@ -17,3 +17,9 @@ No Elementalist card offered (footers say "Defender trial card", "Blood Price tr
 
 ## 6. The Open Hand (12 Conviction in fight 2)
 Heals the foe 7 and builds MERCY; I had no card that used MERCY. Did not use it.
+
+## 7. Quay End: only new adjacent road
+Fight 3 (Net-Mender, level 3, 81). Won in 7 rounds. Rose Wrap early for permanent thorns: yes again.
+
+## 8. Reward 3: Searing Mend / Steady Pulse / Hedge Strike
+None Elementalist ("Merciful/Defender trial card" footers). Took Steady Pulse (rare, heal each turn) to offset Rose Wrap self-damage. Again: yes.
