@@ -7,8 +7,9 @@
  * shut road.
  */
 
-import { listQuestlines } from '@mechanics';
+import { listQuestlines, turnInNodeOf } from '@mechanics';
 import type { GameState, Quest, QuestObjective, Reward } from '@mechanics';
+import { getMapLayout } from '../exploration-maps';
 import {
     TRACKER_READY_LINE,
     questBringLine,
@@ -87,9 +88,21 @@ export function questHoldingRoad(mapName: string, a: string, b: string): string 
     return null;
 }
 
+/** The ready line, naming the turn-in node when the map labels it. */
+function readyText(questName: string): string {
+    for (const line of listQuestlines()) {
+        const step = line.steps.find(s => s.quest.name === questName);
+        if (!step) continue;
+        const at = turnInNodeOf(line, step);
+        const label = getMapLayout(line.mapName)?.nodes.find(n => n.id === at)?.label;
+        if (label) return `${TRACKER_READY_LINE} at ${label}`;
+    }
+    return TRACKER_READY_LINE;
+}
+
 function rowOf(quest: Quest): QuestTrackerRow {
     const next = quest.objectives.find(o => o.currentCount < o.requiredCount);
-    if (!next) return { id: quest.name, name: quest.name, objective: TRACKER_READY_LINE, progress: '' };
+    if (!next) return { id: quest.name, name: quest.name, objective: readyText(quest.name), progress: '' };
     return {
         id: quest.name,
         name: quest.name,
