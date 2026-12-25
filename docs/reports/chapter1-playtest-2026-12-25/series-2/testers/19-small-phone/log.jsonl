@@ -4223,3 +4223,24 @@
 {"t":"2026-12-25T13:27:10.952Z","screen":"/exploration","action":"tap","args":["324","543"]}
 {"t":"2026-12-25T13:27:13.240Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T13:27:13.485Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:27:18.532Z","screen":"/exploration","action":"tap","args":["67","304"]}
+{"t":"2026-12-25T13:27:21.102Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T13:27:21.385Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:27:23.775Z","screen":"/exploration","action":"note","text":"Keep Gate: turn in step 3"}
+{"t":"2026-12-25T13:27:23.938Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:27:28.657Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:27:28.779Z","screen":"/cutscene","action":"tap","args":["303","32"]}
+{"t":"2026-12-25T13:27:33.001Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:27:35.226Z","screen":"/quest","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T13:27:38.949Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:27:39.093Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T13:27:42.815Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:27:46.404Z","screen":"/quest","action":"drag","args":["180","650","180","80"]}
+{"t":"2026-12-25T13:27:48.021Z","screen":"/quest","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:27:48.084Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T13:27:51.301Z","screen":"/quest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:27:51.361Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T13:27:55.152Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:27:55.304Z","screen":"/exploration","action":"tap","args":["324","543"]}
+{"t":"2026-12-25T13:27:57.598Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:27:57.918Z","screen":"/exploration","action":"look","args":[]}
