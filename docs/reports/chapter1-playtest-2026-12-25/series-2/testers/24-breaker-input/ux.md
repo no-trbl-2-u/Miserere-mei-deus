@@ -22,3 +22,5 @@ Liked: miss die refused on a card; staged card swaps cleanly; "no die matches yo
 | 15 | hazard | fell short has a real price | -1 VITAE, +5 XP, a potion: failing costs nothing | 1 | 134 | - |
 | 16 | map | non-adjacent node says why | tapping a node that is not a neighbour does nothing, no panel; hard to tell which nodes are reachable | 3 | 105,136 | highlight reachable nodes |
 | 17 | map | REST panel | unreachable Moored Ship panel stayed up with TRAVEL HERE and tapping other nodes did not change it | 2 | - | close on other tap |
+| 18 | map | quest points to reachable nodes | the lighthouse road has no hint; found only by tapping nodes until one opened (several minutes) | 4 | 105 | mark reachable nodes; quest marker |
+| 19 | map | tapping a visited neighbour asks first | moved at once; reading a far node does nothing | 2 | - | - |
