@@ -81,3 +81,6 @@
 - Slow Drip+ T1, Siphon+, Rose Wrap, Uneven Trade (VULNERABLE), Full Tally+, Blood for Blood X=12 twice. LEECH passed 40. 6 rounds, never below 180. Misdrag once played Binding Vow. Again: yes.
 - Gear: Flame Guard to satchel (not my family).
 - Reward: second Open Vein over Steady Pulse, second Blood for Blood. Again: yes.
+
+## Quest 3 turn-in (Keep Gate)
+- Mirror Brooch (MIND +5, Borrowed Light). Empty slot, wore it. Again: yes.

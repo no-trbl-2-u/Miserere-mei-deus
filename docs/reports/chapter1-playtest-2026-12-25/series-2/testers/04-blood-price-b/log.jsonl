@@ -5302,3 +5302,22 @@
 {"t":"2026-12-25T14:02:52.943Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T14:02:57.381Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T14:02:57.998Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:03:07.019Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T14:03:09.151Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T14:03:09.437Z","screen":"/exploration","action":"tap","args":["102","254"]}
+{"t":"2026-12-25T14:03:11.976Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:03:12.299Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:03:14.425Z","screen":"/exploration","action":"tap","args":["72","352"]}
+{"t":"2026-12-25T14:03:16.877Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:03:17.195Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:03:19.900Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T14:03:24.125Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T14:03:24.226Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T14:03:27.954Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:03:28.066Z","screen":"/quest","action":"shot","args":["quest","keep-gate"],"file":"shots/142-quest-keep-gate.webp"}
+{"t":"2026-12-25T14:03:30.135Z","screen":"/quest","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T14:03:33.878Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:03:33.957Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T14:03:37.159Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T14:03:40.886Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:03:40.936Z","screen":"/quest","action":"look","args":[]}
