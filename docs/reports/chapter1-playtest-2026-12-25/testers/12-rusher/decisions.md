@@ -59,3 +59,6 @@
 
 ## Level 4 and reward 10
 - BODY again. Took a second Forfeit Strike: it is the deck's finisher. Again: yes.
+
+## Cliff Road campfire
+- Rest (+31) or free card upgrade. Upgraded the second Forfeit Strike (16 to 22): VITAE was 163/194. Again: yes.

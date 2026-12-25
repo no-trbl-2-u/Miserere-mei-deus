@@ -2087,3 +2087,43 @@
 {"t":"2026-12-25T09:48:17.592Z","screen":"/character","action":"wait","args":["2500"]}
 {"t":"2026-12-25T09:48:18.225Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T09:48:20.614Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:48:28.351Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:48:31.933Z","screen":"/exploration","action":"tap","args":["90","171"]}
+{"t":"2026-12-25T09:48:34.114Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:48:34.830Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T09:48:36.539Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:48:36.819Z","screen":"/exploration","action":"tap","args":["162","159"]}
+{"t":"2026-12-25T09:48:39.042Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:48:39.863Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T09:48:41.675Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:48:41.973Z","screen":"/exploration","action":"tap","args":["255","203"]}
+{"t":"2026-12-25T09:48:44.103Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:48:44.765Z","screen":"/exploration","action":"tap","args":["96","247"]}
+{"t":"2026-12-25T09:48:46.857Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:48:50.431Z","screen":"/exploration","action":"note","text":"Cliff Road toward the dark tower"}
+{"t":"2026-12-25T09:48:50.507Z","screen":"/exploration","action":"tap","args":["90","171"]}
+{"t":"2026-12-25T09:48:52.717Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:48:53.253Z","screen":"/exploration","action":"shot","args":["map","preview-cliffroad"],"file":"shots/148-map-preview-cliffroad.webp"}
+{"t":"2026-12-25T09:48:53.550Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:48:58.272Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:48:58.371Z","screen":"/cutscene","action":"shot","args":["cliffroad","arrive"],"file":"shots/149-cliffroad-arrive.webp"}
+{"t":"2026-12-25T09:48:58.466Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T09:49:00.368Z","screen":"/rest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T09:49:05.089Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:49:05.157Z","screen":"/rest","action":"shot","args":["cliffroad","screen"],"file":"shots/150-cliffroad-screen.webp"}
+{"t":"2026-12-25T09:49:05.253Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:49:08.275Z","screen":"/rest","action":"note","text":"Upgrade over rest: VITAE is already 163 of 194"}
+{"t":"2026-12-25T09:49:08.319Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T09:49:11.551Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:49:11.629Z","screen":"/rest","action":"shot","args":["cliffroad","upgrade"],"file":"shots/151-cliffroad-upgrade.webp"}
+{"t":"2026-12-25T09:49:11.738Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:49:13.638Z","screen":"/rest","action":"tap","args":["112","558"]}
+{"t":"2026-12-25T09:49:15.564Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:49:15.724Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:49:20.198Z","screen":"/rest","action":"hold","args":["195","666","2500"]}
+{"t":"2026-12-25T09:49:22.917Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:49:22.978Z","screen":"/rest","action":"shot","args":["cliffroad","upgraded"],"file":"shots/152-cliffroad-upgraded.webp"}
+{"t":"2026-12-25T09:49:23.049Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:49:26.666Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T09:49:30.618Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:49:30.891Z","screen":"/exploration","action":"shot","args":["map","after-cliffroad"],"file":"shots/153-map-after-cliffroad.webp"}
