@@ -63,3 +63,7 @@
 
 ## 17. Bridge Approach (Bilge-Stalker) and Town Gate (Brine-Widow)
 - Same plan: Slow Drip+ with any heart/gold die first turn, then Nothing Wasted/Callus, Siphon, then pass dice. Both wins, never below 159. Rewards skipped. Level 5: HEART.
+
+## 18. Harbour Town
+- Options: card (Uneven Trade etc), gear (Scavenger's Coat, Stormcaller Staff, Salvor Harness 40 each), removal 5/10, anvil hone/temper/upgrade/trade.
+- Picked: remove 2 Blows (15), HONE heart and wild x2 each (12, heart now 1 miss), upgrade Nothing Wasted (5). No gear. Why: thinner deck cycles Globals; fewer miss faces powers them. Again: yes, the anvil hone is the best buy.

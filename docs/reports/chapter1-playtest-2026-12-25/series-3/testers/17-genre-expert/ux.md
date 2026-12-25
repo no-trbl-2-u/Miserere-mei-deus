@@ -31,3 +31,6 @@
 
 ## 7. FELL SHORT pays potions and costs nothing (severity 2)
 - Screen: hazard result, shot 030. 92% of goal: +XP, +2 Greater Healing Potions, "Nothing lost". Reads like a success.
+
+## Delights
+- Anvil: die faces shown as tiles, clear HONE/TEMPER wording and a receipt page before paying.
