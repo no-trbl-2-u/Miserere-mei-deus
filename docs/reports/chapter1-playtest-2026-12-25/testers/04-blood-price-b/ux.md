@@ -8,3 +8,4 @@
 - Card zoom shows both no-die and +die values.
 5. [2] Combat: a card dragged up sometimes plays free at once (no die can be added), sometimes stages with APPLY. Expected one behaviour, or an undo. SEEN: Siphon and Rose Wrap, log about 09:10-09:15.
 6. [2] Combat: die tray positions shift with the number of dice; a die drag that misses gives no feedback.
+7. [2] Reward: offers labelled "Merciful set" gave no Blood Price card in 2 offers; the screen never says how to get other sets. SEEN shots/038, 042.

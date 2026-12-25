@@ -10,3 +10,7 @@
 - Word before attacks, leech over shields. Again: yes.
 ## Reward 1
 - Options: Draw the Fever (DEAL 4, LEECH 2), Gentle Debt (MERCY 4, DRAW 1), Absolve at Dawn (Global). Picked Fever: only one that feeds the VITAE spend. Again: yes. No Blood Price card offered (offer came from the Merciful set).
+## Fight 3, Net-Mender (SEEN)
+- Rose Wrap with die turn 1, then LEECH + Word stacking; LEECH tick finished it. Again: yes.
+## Reward 2
+- Options: What Grace Owes, Dawn Bulwark, Searing Mend (Mercy/Radiance). Took nothing: no VITAE-spend card. Again: yes.
