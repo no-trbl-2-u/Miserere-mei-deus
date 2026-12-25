@@ -3535,3 +3535,4 @@
 {"t":"2026-12-25T13:04:36.222Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T13:04:36.222Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T13:04:40.202Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:04:48.014Z","screen":"/exploration","action":"shot","args":["map","switch"],"file":"shots/121-map-switch.webp"}
