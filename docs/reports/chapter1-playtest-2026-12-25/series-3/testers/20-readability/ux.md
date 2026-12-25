@@ -41,3 +41,4 @@ Delights: cutscene narration is large, high-contrast on parchment (shots/008-010
 35. **Card upgrade picker shows unlabeled circle thumbnails**; "HOLD" means press and hold, not stated. Severity 2. shots/149.
 36. **Shop gear text "Purple die: +1 hit" unclear**; prices small on dark. Severity 1.
 37. **"No road reaches this" toast vanishes in under 1.5 s** and overwrites the quest line; I read it as silent taps for several minutes. Severity 3. log ~17:56Z. Fix: keep 4 s, separate chip.
+- 2 | Map zoomed out: the 52x52 current-position marker covers neighbor nodes; tapping the neighbor answers "you stand here" and nothing moves. SEEN (log 17:54Z). Fix: shrink the own-marker hit area at low zoom.
