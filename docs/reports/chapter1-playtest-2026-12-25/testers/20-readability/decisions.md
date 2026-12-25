@@ -25,3 +25,4 @@
 24. Sea Cave elite (Tithe-Collector 196): won in 8. Level 6: +1 Body. No card taken.
 25. Fishermen Camp: turned in The Boat on the Rocks (Ruby Signet, +5 Heart, worn). Accepted The Light He Saw: ask the Lighthouse warden.
 26. Wrecker again: at 1 VITAE asked Spare or Finish. No text says what either does. Spared (the run so far grants "Merciful" sets). Won in 7.
+27. Lighthouse: warden gave the Paid Key and Siphoning Blade (heal 3 per DEAL); wore it over Opening Blade. New quest: take the key to the keep gate.

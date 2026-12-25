@@ -43,3 +43,4 @@
 - S3 Hazard (wreck): dragged dice often did not attach until the card was "APPLY"-locked; nothing says die first or APPLY first. 70% of goal at the buzzer. shots/226-227.
 - S3 Map: The elite beaten on the Lighthouse Path (shots/198) is back on the way up again (shots/257), with no map sign that it returned; the quest sends you through it twice.
 - Delight: Spare / Finish dialog is large, worded, high contrast (not colour alone). shots/266.
+- S2 Deeds: the "At hand" quest objective is drawn struck through with a tick while still active. shots/270.

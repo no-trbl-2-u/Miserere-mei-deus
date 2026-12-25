@@ -4003,3 +4003,48 @@
 {"t":"2026-12-25T10:43:03.861Z","screen":"/item-reward","action":"note","text":"wear Siphoning Blade: sustain"}
 {"t":"2026-12-25T10:43:03.936Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
 {"t":"2026-12-25T10:43:08.167Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:43:15.204Z","screen":"/quest","action":"shot","args":["quest","paid-key"],"file":"shots/269-quest-paid-key.webp"}
+{"t":"2026-12-25T10:43:15.204Z","screen":"/quest","action":"note","text":"accept next quest"}
+{"t":"2026-12-25T10:43:15.275Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T10:43:19.508Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:43:22.878Z","screen":"/quest","action":"tap","args":["195","703"]}
+{"t":"2026-12-25T10:43:26.853Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:43:27.146Z","screen":"/memoir","action":"tap","args":["175","811"]}
+{"t":"2026-12-25T10:43:29.628Z","screen":"/memoir","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:43:34.286Z","screen":"/memoir","action":"shot","args":["deeds","paid-key"],"file":"shots/270-deeds-paid-key.webp"}
+{"t":"2026-12-25T10:43:34.352Z","screen":"/memoir","action":"look","args":[]}
+{"t":"2026-12-25T10:43:43.130Z","screen":"/memoir","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T10:43:46.046Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:43:46.330Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:43:48.457Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:43:48.748Z","screen":"/exploration","action":"note","text":"walk back: path, cliff road, crossroads"}
+{"t":"2026-12-25T10:43:48.824Z","screen":"/exploration","action":"tap","args":["280","434"]}
+{"t":"2026-12-25T10:43:51.541Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T10:43:51.845Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:43:54.008Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:43:54.353Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:43:57.288Z","screen":"/exploration","action":"note","text":"Paid Key says ready to turn in: back to warden"}
+{"t":"2026-12-25T10:43:57.333Z","screen":"/exploration","action":"tap","args":["110","360"]}
+{"t":"2026-12-25T10:44:01.778Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:44:04.264Z","screen":"/memoir","action":"tap","args":["195","707"]}
+{"t":"2026-12-25T10:44:08.185Z","screen":"/memoir","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:44:08.733Z","screen":"/memoir","action":"look","args":[]}
+{"t":"2026-12-25T10:44:12.096Z","screen":"/memoir","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T10:44:15.027Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:44:15.306Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:44:17.439Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:44:17.703Z","screen":"/exploration","action":"tap","args":["195","397"]}
+{"t":"2026-12-25T10:44:21.117Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:44:21.685Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:44:25.555Z","screen":"/exploration","action":"note","text":"step off and back to the Lighthouse to turn in"}
+{"t":"2026-12-25T10:44:25.595Z","screen":"/exploration","action":"tap","args":["280","434"]}
+{"t":"2026-12-25T10:44:28.512Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:44:28.767Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:44:30.911Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:44:31.197Z","screen":"/exploration","action":"tap","args":["110","360"]}
+{"t":"2026-12-25T10:44:34.111Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:44:37.980Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:44:40.401Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:44:40.701Z","screen":"/exploration","action":"tap","args":["195","397"]}
+{"t":"2026-12-25T10:44:43.611Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:44:43.957Z","screen":"/exploration","action":"look","args":[]}
