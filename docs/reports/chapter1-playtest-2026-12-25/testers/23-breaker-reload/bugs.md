@@ -39,3 +39,4 @@ Follow-up on B6: walking off and back to The Foothills gives no hazard; it is co
 ## B7. Reload on the treasure choice destroys the treasure (severity 4). SEEN
 - Steps: The High Pass, reach "Take one, leave the other", reload.
 - Actual: "The hollow is empty. Whatever lay here is gone." No buttons; Back gives the map. Neither card nor goods received (shots 047 to 049). 1/1.
+B6 again mid-round (River Meadow, card staged): reload gives black screen (shot 055). 2/2.
