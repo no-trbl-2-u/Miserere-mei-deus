@@ -1402,6 +1402,16 @@ it.
 - Fight and hazard music (the rest of the "Sound past one track" candidate), and T's own fight track if T makes one.
 - Final effects to replace the seven placeholders.
 
+### [ ] [owner] Follow-ups carried from spec 331 when it retired: Settings, finished: no dead rows, a credits sheet, and feedback that arrives
+- proposed: 2026-12-25, settle retired spec 331 (its last close's `absorb:`); kept verbatim, some may already be done, T triages
+- source signals: the Follow-ups section of `plan/331-se1-settings-finished.md`, deleted in the settle commit that added this row.
+- proposed scope: none yet; each is plotted on its own.
+
+#### Follow-ups (out of scope)
+
+- The agent that reads feedback in batches and files `Unresolved` issues, with the constraints of the 2026-10-31 security review. Its own `/plot`.
+- Story Mode itself, once T defines the difficulty setting.
+
 ## Promoted
 
 Earlier entries are archived verbatim in `archive-pre-revamp:plan/archive/PHASE_CANDIDATES_2026.md`.
