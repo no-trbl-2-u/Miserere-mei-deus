@@ -14,3 +14,4 @@
 | 11 | reward 6: Absolve at Dawn / Briar Surge / Draw the Fever / nothing | nothing | keep deck at 14 | - | yes |
 | 12 | Harbour Town 63 sh: Mace 40 / Staff 40 / Harness 40; 5 cards at 6; remove 5; anvil | Mace, remove 1 Blow, Searing Mend, upgrade Draw the Fever, HONE body die | Mace special GUARD 6 vs unused Conviction; thin deck; heal+damage card | 4 sh left, could not afford rest (6) | yes, but rest first if hurt |
 | 13 | hazard puzzle (60 s): goal F18/E4; Iron Grip 5/9, Dead-Man 3/6, two 2/2 utility cards | staged all, powered convert | tried to power blank die | FELL SHORT 22% (cards staged but not applied do not count) | no: APPLY each card first, one at a time |
+| 14 | rest: heal 11 / upgrade | upgrade Cracking Swing (VULNERABLE 75->105, DEAL 8->11 base) | VITAE 183/194 | - | yes |
