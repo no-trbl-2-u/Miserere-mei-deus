@@ -3,3 +3,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Coralback",1,11,158,158,9,"win",0,"low","hand"
 "Net-Mender",1,12,158,152,11,"win",0,"low","hand"
 "Coralback (foe level 4)",1,13,152,158,12,"win",0,"low","hand"
+"Quay-Crab (Crane Quay)",2,14,164,164,10,"win",0,"low","hand"

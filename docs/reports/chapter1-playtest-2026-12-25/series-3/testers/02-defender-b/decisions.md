@@ -10,3 +10,4 @@
 9. Coralback L4: paid Rose Wrap for the whole fight early; with THORNS growing each turn and LEECH, won without real risk. Would repeat (THORNS engine first).
 10. Reward: Steady Pulse (heal Global, rare) / Raised Stakes / Draw the Fever. Took Steady Pulse to offset Rose Wrap drain.
 11. Level 2 stat: HEART (THORNS and LEECH scale with heart) over MIND (GUARD).
+12. Quay-Crab (L3): spare dice on GUARD/THORNS before a DANGER turn; foe died to THORNS on its own strike. Deck kept at 14 cards: took nothing (Absolve at Dawn / Shed the Shell / Callus).
