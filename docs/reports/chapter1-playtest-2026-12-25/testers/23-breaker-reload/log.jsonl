@@ -1239,3 +1239,35 @@
 {"t":"2026-12-25T09:24:30.218Z","screen":"/deck","action":"tap","args":["257","811"]}
 {"t":"2026-12-25T09:24:32.947Z","screen":"/deck","action":"wait","args":["2000"]}
 {"t":"2026-12-25T09:24:33.035Z","screen":"/deck","action":"shot","args":["deck","after-coralback"],"file":"shots/103-deck-after-coralback.webp"}
+{"t":"2026-12-25T09:24:45.158Z","screen":"/deck","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T09:24:46.897Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T09:24:46.951Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:24:48.883Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:24:48.991Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:24:50.967Z","screen":"/exploration","action":"tap","args":["198","310"]}
+{"t":"2026-12-25T09:24:53.701Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:24:53.807Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:24:55.871Z","screen":"/exploration","action":"note","text":"Quay End battle: north toward the harbour, where the boat quest should lead"}
+{"t":"2026-12-25T09:24:55.969Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:25:00.680Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:25:00.697Z","screen":"/cutscene","action":"tap","args":["195","650"]}
+{"t":"2026-12-25T09:25:02.906Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:25:02.930Z","screen":"/cutscene","action":"tap","args":["195","650"]}
+{"t":"2026-12-25T09:25:06.641Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:25:06.693Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T09:25:08.409Z","screen":"/cutscene","action":"tap","args":["195","650"]}
+{"t":"2026-12-25T09:25:12.119Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:25:12.166Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T09:25:14.530Z","screen":"/combat-encounter","action":"shot","args":["encounter","net-mender"],"file":"shots/104-encounter-net-mender.webp"}
+{"t":"2026-12-25T09:25:14.586Z","screen":"/combat-encounter","action":"tap","args":["ENTER COMBAT"]}
+{"t":"2026-12-25T09:25:19.316Z","screen":"/combat-encounter","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:25:19.401Z","screen":"/combat-encounter","action":"shot","args":["fight-start","net-mender"],"file":"shots/105-fight-start-net-mender.webp"}
+{"t":"2026-12-25T09:25:19.401Z","screen":"/combat-encounter","action":"note","text":"breaker: press Back mid-fight"}
+{"t":"2026-12-25T09:25:20.207Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T09:25:22.749Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:25:22.844Z","screen":"/exploration","action":"shot","args":["fight","back-mid-fight"],"file":"shots/106-fight-back-mid-fight.webp"}
+{"t":"2026-12-25T09:25:22.922Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:25:25.741Z","screen":"/combat-encounter","action":"forward","args":[]}
+{"t":"2026-12-25T09:25:28.751Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:25:28.797Z","screen":"/combat-encounter","action":"shot","args":["fight","forward-after-back"],"file":"shots/107-fight-forward-after-back.webp"}
+{"t":"2026-12-25T09:25:28.833Z","screen":"/combat-encounter","action":"look","args":[]}

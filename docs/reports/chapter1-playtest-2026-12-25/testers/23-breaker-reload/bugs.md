@@ -56,3 +56,6 @@ B4 addendum (Coralback): reload right after END restarted the fight with a DIFFE
 
 ## B10. Double tap on "Choose this" taps through to the card behind (severity 2). SEEN
 - Card reward, open Steady Pulse, double tap CHOOSE THIS: the dialog closes and the second tap selects Returned Twofold (check mark on the wrong card, shots 100, 101). 1/1.
+
+## B11. Back during a fight leaves the fight to the map, no confirm (severity 3). SEEN
+- Net-Mender: ENTER COMBAT, press Back: map, standing on the node (shot 106). Forward returns to ENTER COMBAT with a full-health foe (107). Same family as B2 and B4: a free exit/retry at any moment.
