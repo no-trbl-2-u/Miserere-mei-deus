@@ -35,3 +35,5 @@
 - Weapon: Siphoning Blade (HEAL 3 on each card DEAL) over Opening Blade. Took it. Again: yes for sustain.
 ## Reward: elite card (rare)
 - Options: Steady Pulse, Open Vein, Blood for Blood (SACRIFICE X, DEAL 3x X max 12). Took Blood for Blood. Again: yes.
+## Fishermen's Camp (quest)
+- Turned in "The Boat on the Rocks": Ruby Signet (+5 Heart, Owed in Blood: next SACRIFICE also LEECHes the foe for VITAE paid). Wore it (slot empty). Accepted "The Light He Saw" (climb to the tower).
