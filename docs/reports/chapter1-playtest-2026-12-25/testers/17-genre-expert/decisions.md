@@ -90,3 +90,5 @@
 33. Card reward: second Grace Called Due over Salve and Mended Wrath.
 34. Walled Manor before the boss: rest (6s), temper Heart, hone Body and Mind, upgrade Hunker Down. Money is plentiful here; spend it all on dice before the keep.
 35. Elite Half-Taken (L8, 264): turn 1 Stay the Hand + Crack the Armour + Word (Vulnerable 325%); turn 2 Offer of Peace, Call Back, Hunker Down draw, Grace Called Due: 237 VITAE removed by one card. No damage taken. Reward: took nothing (deck lean).
+36. Quest chain found by walking: Keep Gate needs the Paid Key; the Sea Cave crew (Boat quest) gives "The Light He Saw", which leads to the tower warden and the key. The journal did not show this.
+37. Cave Choir (196) dead turn 2 (Word + Crack, then Grace Called Due). Wore Elementalist Belt and Ruby Signet. Level 8 point into Heart.
