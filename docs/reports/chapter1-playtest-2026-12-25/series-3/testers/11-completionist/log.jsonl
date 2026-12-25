@@ -5270,3 +5270,34 @@
 {"t":"2026-12-25T19:33:28.855Z","screen":"/exploration","action":"wait","args":["2000"]}
 {"t":"2026-12-25T19:33:29.005Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T19:33:31.292Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T19:33:35.427Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T19:33:37.523Z","screen":"/exploration","action":"tap","args":["72","353"]}
+{"t":"2026-12-25T19:33:40.812Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T19:33:42.841Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T19:33:47.053Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T19:33:47.154Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T19:33:49.197Z","screen":"/cutscene","action":"tap","args":["195","320"]}
+{"t":"2026-12-25T19:33:51.411Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T19:33:51.475Z","screen":"/cutscene","action":"tap","args":["195","320"]}
+{"t":"2026-12-25T19:33:53.691Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T19:33:53.830Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T19:33:55.761Z","screen":"/cutscene","action":"tap","args":["195","320"]}
+{"t":"2026-12-25T19:33:58.480Z","screen":"/cutscene","action":"wait","args":["2000"]}
+{"t":"2026-12-25T19:33:58.561Z","screen":"/cutscene","action":"tap","args":["195","320"]}
+{"t":"2026-12-25T19:34:02.282Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:34:04.182Z","screen":"/quest","action":"note","text":"turn in The Paid Key"}
+{"t":"2026-12-25T19:34:04.236Z","screen":"/quest","action":"tap","args":["288","633"]}
+{"t":"2026-12-25T19:34:08.965Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T19:34:09.033Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T19:34:11.079Z","screen":"/item-reward","action":"note","text":"wear Mirror Brooch in empty relic III"}
+{"t":"2026-12-25T19:34:11.123Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T19:34:15.847Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T19:34:15.914Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T19:34:18.503Z","screen":"/quest","action":"note","text":"accept The Saint Beneath"}
+{"t":"2026-12-25T19:34:18.585Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T19:34:22.807Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T19:34:24.595Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T19:34:28.373Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:34:28.508Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T19:34:30.778Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T19:34:30.995Z","screen":"/exploration","action":"look","args":[]}
