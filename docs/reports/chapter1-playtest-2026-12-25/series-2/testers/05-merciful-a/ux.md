@@ -24,3 +24,4 @@
 - Card preview with NO DIE vs +DIE lines and keyword gloss (shot mended-wrath).
 - Momentum SURGE granting a GHOST die (fight 4) turned a hand into 3 paid plays; strong payoff.
 - Open Hand MERCY burst took Quay-Crab 59 to 5 in one foe turn (SEEN fight 1 T4). Clear payoff.
+| Map: black road to the keep starts at a node whose line runs under the windmill node; reads as starting at the windmill. No route to quest target (keep gate). Cost ~20 min | exploration | quest points the way | hunted by tapping | 3 | shots/142-map-windmill.webp | marker/highlight the next leg of the active quest |

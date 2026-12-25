@@ -32,3 +32,4 @@
 30. River Meadow hazard fell short (7/18, 7/10): the Oath was applied free; dice did not attach by drag. -7 VITAE, -5 max.
 31. Manor Road hazard (13:43): played Read the Wind and Dive over Turn the Stones/Pawned Breath (those lose progress). Fell short 76%: +18 XP, +1 healing potion, -1 VITAE. SEEN log 13:43. Die drags to cards failed repeatedly here.
 32. Walled Manor: shop had no Merciful gear/cards (Stormcaller, Bloodward Mail 40s; Returned Twofold, Rose Wrap, Remission, Gather Thistles, Forfeit Strike). Removed a Blow (10s). Rest 6s: 192->195, scar gone. Anvil: Quiet Breath -> Quiet Breath+ (heal 4->6, 5s), TEMPER heart once (5s). Repeat: yes.
+33. Keep road: the black road from the windmill area was invisible as walkable until standing on the node EAST of the windmill (I tapped its bends for ~15 min thinking it was the windmill node). West Cliff Road rest: free upgrade Offer of Peace+ (mercy 8).

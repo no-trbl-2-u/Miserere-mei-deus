@@ -26,3 +26,4 @@ stop,level,health,money,deck,relics_and_gear
 "River Meadow (hazard fell short 38%: -7, -5 max)",7,188/195,119,"21","Suppliant's Ring, Ruby Signet, Siphoning Blade, Mending Vestments"
 Manor Road (The Black Ruts) hazard,7,192/195,119,~22,"healing potion added; -1 VITAE"
 Walled Manor village,7,195/195,93,~21,"-Blow, Quiet Breath+, heart die tempered"
+West Cliff Road rest,7,195/195,93,~21,"Offer of Peace+"
