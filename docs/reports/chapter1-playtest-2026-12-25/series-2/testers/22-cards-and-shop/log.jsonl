@@ -5136,3 +5136,67 @@
 {"t":"2026-12-25T13:44:48.070Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T13:44:48.382Z","screen":"/exploration","action":"shot","args":["map","after-rise"],"file":"shots/340-map-after-rise.webp"}
 {"t":"2026-12-25T13:44:48.715Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:44:54.361Z","screen":"/exploration","action":"tap","args":["254","243"]}
+{"t":"2026-12-25T13:44:56.224Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T13:44:56.565Z","screen":"/exploration","action":"shot","args":["map","n12"],"file":"shots/341-map-n12.webp"}
+{"t":"2026-12-25T13:44:56.860Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:44:58.495Z","screen":"/exploration","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T13:44:58.994Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T13:44:58.995Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T13:45:02.217Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:45:02.266Z","screen":"/hazard","action":"shot","args":["hazard","switchbacks"],"file":"shots/342-hazard-switchbacks.webp"}
+{"t":"2026-12-25T13:45:02.353Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:45:05.057Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T13:45:07.295Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:45:07.370Z","screen":"/hazard","action":"shot","args":["hazard","switch-hand"],"file":"shots/343-hazard-switch-hand.webp"}
+{"t":"2026-12-25T13:45:07.482Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:45:12.642Z","screen":"/hazard","action":"drag","args":["75","780","195","520","250"]}
+{"t":"2026-12-25T13:45:13.683Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T13:45:14.308Z","screen":"/hazard","action":"drag","args":["291","770","195","520","250"]}
+{"t":"2026-12-25T13:45:15.345Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T13:45:15.975Z","screen":"/hazard","action":"drag","args":["243","760","195","520","250"]}
+{"t":"2026-12-25T13:45:17.113Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T13:45:17.185Z","screen":"/hazard","action":"shot","args":["hazard","switch-staged"],"file":"shots/344-hazard-switch-staged.webp"}
+{"t":"2026-12-25T13:45:17.315Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:45:21.492Z","screen":"/hazard","action":"drag","args":["126","436","118","568","250"]}
+{"t":"2026-12-25T13:45:22.528Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T13:45:23.175Z","screen":"/hazard","action":"drag","args":["194","436","195","568","250"]}
+{"t":"2026-12-25T13:45:24.208Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T13:45:24.875Z","screen":"/hazard","action":"drag","args":["262","436","272","568","250"]}
+{"t":"2026-12-25T13:45:25.907Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T13:45:25.968Z","screen":"/hazard","action":"tap","args":["118","639"]}
+{"t":"2026-12-25T13:45:27.013Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T13:45:27.059Z","screen":"/hazard","action":"tap","args":["195","639"]}
+{"t":"2026-12-25T13:45:28.100Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T13:45:28.135Z","screen":"/hazard","action":"tap","args":["272","639"]}
+{"t":"2026-12-25T13:45:29.373Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:45:29.459Z","screen":"/hazard","action":"shot","args":["hazard","switch-applied"],"file":"shots/345-hazard-switch-applied.webp"}
+{"t":"2026-12-25T13:45:29.565Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:45:31.146Z","screen":"/hazard","action":"tap","args":["195","653"]}
+{"t":"2026-12-25T13:45:32.386Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:45:32.440Z","screen":"/hazard","action":"tap","args":["272","653"]}
+{"t":"2026-12-25T13:45:33.885Z","screen":"/hazard","action":"wait","args":["700"]}
+{"t":"2026-12-25T13:45:33.971Z","screen":"/hazard","action":"shot","args":["hazard","switch-applied2"],"file":"shots/346-hazard-switch-applied2.webp"}
+{"t":"2026-12-25T13:45:34.064Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:45:37.158Z","screen":"/hazard","action":"drag","args":["300","770","195","520","250"]}
+{"t":"2026-12-25T13:45:38.187Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T13:45:38.574Z","screen":"/hazard","action":"drag","args":["262","436","230","660","200"]}
+{"t":"2026-12-25T13:45:39.604Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T13:45:39.691Z","screen":"/hazard","action":"shot","args":["hazard","switch-scramble"],"file":"shots/347-hazard-switch-scramble.webp"}
+{"t":"2026-12-25T13:45:39.797Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:45:42.625Z","screen":"/hazard","action":"drag","args":["262","436","311","582","250"]}
+{"t":"2026-12-25T13:45:43.664Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T13:45:43.703Z","screen":"/hazard","action":"tap","args":["311","653"]}
+{"t":"2026-12-25T13:45:44.931Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:45:45.007Z","screen":"/hazard","action":"shot","args":["hazard","switch-final"],"file":"shots/348-hazard-switch-final.webp"}
+{"t":"2026-12-25T13:45:45.098Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:45:47.649Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T13:45:51.891Z","screen":"/hazard","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:45:51.918Z","screen":"/hazard","action":"note","text":"hazard switchbacks: confirmed at 14/17, cards lock as soon as die missing"}
+{"t":"2026-12-25T13:45:51.970Z","screen":"/hazard","action":"shot","args":["hazard","switch-result"],"file":"shots/349-hazard-switch-result.webp"}
+{"t":"2026-12-25T13:45:52.081Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:45:55.702Z","screen":"/hazard","action":"tap","args":["195","656"]}
+{"t":"2026-12-25T13:45:56.182Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T13:45:56.183Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T13:45:59.142Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:45:59.500Z","screen":"/exploration","action":"shot","args":["map","after-switchbacks"],"file":"shots/350-map-after-switchbacks.webp"}
