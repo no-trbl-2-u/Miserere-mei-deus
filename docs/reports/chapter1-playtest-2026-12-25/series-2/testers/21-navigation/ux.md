@@ -13,6 +13,8 @@
 
 | Harbour Light Pier | The Wreck (sheet: "town's own boat") | node description matched quest text; first real pointer |
 
+| The Wreck | same "find the men" (nothing found at the boat) | no new text in tracker; dead end, backtrack 2 moves to Harbour Steps |
+
 ## Problems
 
 ## Delights
@@ -21,3 +23,4 @@
 - [2] combat momentum meter: heart die paid earlier, then body then mind paid; meter still "♥ · · → ⚡", no surge die, no explanation. Unsure of the rule (needs long-press). SEEN fight3 t4, log. Fix: highlight the next colour wanted.
 - [2] level-up screen (390x844): COMMIT is below the fold, no scroll hint; driver "see" listed it while invisible. Tap did nothing until scrolled. SEEN shots ascend-*. Fix: pin COMMIT.
 - [2] hazard: 60s timer starts at FACE IT before the board is read; card applies lock with no undo. SEEN hazard shots. Fix: start timer on first drag, or allow unstage.
+- [3] quest tracker: "Find the men of the boat" never says where; after clearing The Wreck (the boat itself) tracker unchanged, no log line, no marker. Camp is not named on screen. SEEN map shots. Fix: add a heading ("north, past the harbour") or a marker.
