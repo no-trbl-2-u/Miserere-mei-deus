@@ -27,3 +27,6 @@
 ## Fight 6 Saltwick Swarm (elite, Sea Cave)
 - Entered at 101/170, no heal. Rose Wrap (THORNS) paid early: the Many Stings turn dealt 48 to the foe. Would repeat: THORNS vs multi-hit is the counter.
 - Blood for Blood+ at X=14 finished. Reward: second Blood for Blood.
+
+## Fishermen's Camp
+- Turn in, WEAR Ruby Signet at once (Heart +5, Owed in Blood). Accept "The Light He Saw". Would repeat.
