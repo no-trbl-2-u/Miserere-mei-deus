@@ -24,3 +24,4 @@
 | Spare or Finish (Coralback) | Spare, Finish | Spare | try the other side | got Bulwark Mace, no card pick | unsure: lost a card pick |
 | Bulwark Mace | wear now, satchel | satchel | keep Stormcaller Staff (Elementalist) | - | yes |
 | Cliff Road rest | rest, upgrade a card | upgrade Siphon (LEECH 4->5) | full VITAE | done | yes |
+| R9 (Glass-Boy elite) | Absolve at Dawn, Open Vein, Steady Pulse, nothing | nothing | no Elementalist; deck wins as is | level 5 | yes |
