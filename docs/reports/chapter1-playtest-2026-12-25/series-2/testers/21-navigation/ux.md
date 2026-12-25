@@ -43,6 +43,10 @@
 
 | south-east sweep | where is the fishermen camp? | dim nodes looked unvisited but were empty; no tracker help |
 
+| quest tracker tapped | where do I go? | opens journal only: no marker, no place |
+
+| south-west sweep | reach quest node B | on a dark (sealed) road; no road from any light node; the game never says what unseals it |
+
 ## Problems
 
 ## Delights
