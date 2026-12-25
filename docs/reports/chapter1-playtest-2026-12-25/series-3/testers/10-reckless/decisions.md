@@ -30,3 +30,7 @@
 
 ## Fishermen's Camp
 - Turn in, WEAR Ruby Signet at once (Heart +5, Owed in Blood). Accept "The Light He Saw". Would repeat.
+
+## Fight 7 Brine-Widow (Long Pier)
+- Blood for Blood X=12 turn 1 (93 to 55). Turn 2 all four dice missed: free lines carried it. Would repeat.
+- Reward skipped (only defensive cards).
