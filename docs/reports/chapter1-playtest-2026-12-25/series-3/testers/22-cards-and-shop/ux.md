@@ -107,3 +107,4 @@
 - Blacksmith die faces use MANA, BOON, MISS and "fires your weapon's special" (SEEN log): four new terms on one screen. Severity 3.
 - Map (SEEN log 18:40-19:22): finding the next quest node took about 40 minutes of this run. No quest marker off screen, no list of places, no route. Zooming out leaves nodes a few pixels wide. Tapping a node that is not a neighbour gives no feedback. Severity 4. Fix: tap the quest banner to centre the target and draw the route.
 - Delight: the Mirror Brooch relic card shows the swap clearly (stats and signature gained and lost, SEEN log 19:32). The weapon and Ruby Signet cards should match it. "Lane: Defender" and REFLECT are still unexplained (severity 2).
+- Boss (SEEN log 19:36): the deck fills with "Barnacle : utility" cards. The card says only "utility": no text on what it does or how to remove it. Severity 3. Fix: one line on the card.

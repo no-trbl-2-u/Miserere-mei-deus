@@ -18,3 +18,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Brine-Widow (Long Pier)",8,13,256,253,5,win,0,"low",hand
 "The Wrecker (elite, Lighthouse Path, second time)",8,13,241,243,6,win,0,"low",hand
 "The Half-Taken (elite, Keep Causeway, second time)",9,12,263,256,7,win,0,"low",hand
+"The Saint Beneath (boss, Sea Keep)",10,12,250,194,20,win,0,"medium",hand

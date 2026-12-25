@@ -34,3 +34,4 @@ stop,level,health,money,deck,relics_and_gear
 "after Walled Manor (rest, smith, shop)",9,263,224,"Blow+ ; Gentle Debt removed (12)","unchanged"
 "after fight 19 Keep Causeway",10,?,248,"unchanged (12)","unchanged"
 "after quest step 3 (Keep Gate)",10,238,248,"unchanged (12)","+Mirror Brooch (worn)"
+"after boss",15,?,272,"unchanged (12)","unchanged"
