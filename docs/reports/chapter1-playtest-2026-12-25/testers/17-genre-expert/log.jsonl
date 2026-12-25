@@ -721,3 +721,27 @@
 {"t":"2026-12-25T09:07:35.997Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T09:07:36.237Z","screen":"/exploration","action":"shot","args":["map","after-hazard"],"file":"shots/038-map-after-hazard.webp"}
 {"t":"2026-12-25T09:07:36.319Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:07:41.601Z","screen":"/exploration","action":"tap","args":["168","543"]}
+{"t":"2026-12-25T09:07:43.974Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:07:44.217Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:07:46.250Z","screen":"/exploration","action":"note","text":"treasure node"}
+{"t":"2026-12-25T09:07:46.486Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:07:50.706Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T09:07:50.771Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T09:07:52.774Z","screen":"/cutscene","action":"tap","args":["195","750"]}
+{"t":"2026-12-25T09:07:54.691Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:07:54.722Z","screen":"/cutscene","action":"tap","args":["195","750"]}
+{"t":"2026-12-25T09:07:57.941Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:07:57.993Z","screen":"/cache","action":"shot","args":["treasure","event"],"file":"shots/039-treasure-event.webp"}
+{"t":"2026-12-25T09:07:58.025Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T09:08:01.025Z","screen":"/cache","action":"note","text":"take card over unnamed goods: the engine needs pieces"}
+{"t":"2026-12-25T09:08:01.048Z","screen":"/cache","action":"tap","args":["316","413"]}
+{"t":"2026-12-25T09:08:04.267Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:08:04.310Z","screen":"/cache","action":"shot","args":["reward","card-choice-treasure"],"file":"shots/040-reward-card-choice-treasure.webp"}
+{"t":"2026-12-25T09:08:04.344Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T09:08:06.883Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T09:08:10.759Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:08:11.002Z","screen":"/deck","action":"tap","args":["257","811"]}
+{"t":"2026-12-25T09:08:13.378Z","screen":"/deck","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:08:13.592Z","screen":"/deck","action":"shot","args":["deck","after-treasure"],"file":"shots/041-deck-after-treasure.webp"}
+{"t":"2026-12-25T09:08:13.658Z","screen":"/deck","action":"look","args":[]}
