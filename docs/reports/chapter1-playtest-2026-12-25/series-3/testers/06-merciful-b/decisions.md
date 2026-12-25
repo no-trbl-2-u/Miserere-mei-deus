@@ -26,3 +26,6 @@
 24. Back Lanes hazard: dice were blue and purple only; both Force cards were red. Read the Wind's powered CONVERT did not change the blank die. Fell short at 66% (-4 VITAE). Could not have reached 18.
 25. Fight 11 reward: Weight of Grace #2 over Uneven Trade / Forfeit Strike. Level 4: HEART again.
 26. Cliff Road rest at 170/176: upgraded the second Dawn Bulwark (RADIANCE 9>10, GUARD 5>7) instead of healing 6.
+27. Wrecker elite: ended turns without GUARD on the Bait; stacked LEECH + MERCY + Absolve. 240 VITAE, lowest health about 159/176.
+28. Wrecker drop Siphoning Blade: satchel, kept Opening Blade (+2 Conviction special feeds Open Hand).
+29. Reward: second Steady Pulse over Open Vein / Blood for Blood.
