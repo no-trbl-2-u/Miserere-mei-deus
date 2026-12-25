@@ -157,15 +157,6 @@ export function ownedSets(
         .map(lane => ({ laneId: lane.id, name: lane.name }));
 }
 
-/** The dock's one set: the lane's name and its counted pieces. */
-export interface DockSet {
-    laneName: string;
-    filled: number;
-    total: number;
-    /** Read by a screen reader in place of the pips. */
-    a11yLabel: string;
-}
-
 function laneOf(item: Equipment): CardLane | undefined {
     const id = item.slot === 'relic' ? relicLaneId(item) : equipmentLaneId(item.id);
     return id === undefined ? undefined : getCardLane(id);
@@ -188,15 +179,6 @@ function leadingLanes(player: Character): { lanes: CardLane[]; worn: number } {
     const counts = wornSetCounts(player);
     const worn = Math.max(0, ...counts.values());
     return { lanes: CARD_LANES.filter(lane => worn > 0 && counts.get(lane.id) === worn), worn };
-}
-
-/** The set the dock shows: the most pieces worn, a tie going to registry order. */
-export function dockSet(player: Character): DockSet | null {
-    const { lanes, worn } = leadingLanes(player);
-    const lane = lanes[0];
-    if (lane === undefined) return null;
-    const filled = Math.min(worn, SET_SIZE);
-    return { laneName: lane.name, filled, total: SET_SIZE, a11yLabel: setWornLine(lane.name, filled, SET_SIZE) };
 }
 
 /**
