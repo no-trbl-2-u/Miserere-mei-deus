@@ -9,3 +9,7 @@
 - After honing and two Blow+ the Coralback (140 VITAE) died in 6 rounds with no health lost. Upper town fights feel like a formality.
 - Glass-Boy elite (286 VITAE): 6 rounds, health 197 to 188. Heart 10 + Word 75% VULNERABLE + 2x MERCY (Grace) makes elites trivial; the lamp gimmick (UNKNOWN intents) never mattered.
 - The Half-Taken (286 VITAE, causeway elite): 5 rounds, ended 203/206. Never threatened.
+
+- The Saint Beneath: 640 VITAE, 11 turns, ended 93/212. Longest fight and the only one with real damage taken. Rose Wrap, LEECH and VULNERABLE Blows carried it. (log 12:52-13:00)
+- Boss XP +1280 took level 8 to 15. (shots/063, 064)
+- Elementalist: zero cards, relics or gear offered in one full chapter for The Chosen. A family player cannot build it.

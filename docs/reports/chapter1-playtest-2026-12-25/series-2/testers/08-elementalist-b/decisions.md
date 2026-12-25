@@ -52,3 +52,16 @@ Wore it (empty relic slot): +5 Mind, Borrowed Light (REFLECT 50%). Opens Defende
 ## D26 The Saint Beneath
 640 VITAE. Kept Rose Wrap (thorns) in play, Word for VULNERABLE, LEECH and paid Blow+ for damage. Won, 93/212 left.
 Reward: took Weight of Grace (only MERCY finisher offered). No Elementalist card (set was Merciful).
+## D27 Scavenger's Coat
+To satchel; kept Bracing Coat. Chapter was ending; no fight left to use it in.
+## D28 After the turn-in
+Crossed to The Far Bank (chapter end). At "Move to The Charcoal Wood?" chose STAY. Stop rule: chapter ended.
+
+## How to play Chapter 1 my way
+1. Take the windmill quest line: camp, lighthouse, keep gate, boss, River Bridge (yellow node north-east of town).
+2. Early fights: Open Hand for MERCY, then Weight of Grace.
+3. Put Rose Wrap in play early in long fights.
+4. Upgrade over taking when the rares add no plan.
+5. Wear Ruby Signet and Mirror Brooch.
+6. Village: remove a Ward, hone die faces, upgrade Blow.
+7. Boss: Word for VULNERABLE, then paid Blows and LEECH; keep HP with Salve.
