@@ -28,3 +28,8 @@
 - Brine-Widow reward: TAKE NOTHING (deck 17, keep LEECH density).
 - Pier End cache: goods (Greater Healing Potion, Bulwark Mace, 8s) over a card. Mace not equipped: Opening Blade conviction feeds signatures.
 - Level 5: Heart +1.
+
+## Harbour Town village (140s)
+- Removed 2 Blows (5s, 10s). Deck 15: LEECH denser.
+- Anvil: HONE miss->mana 3s each, 8 hones (all four dice down to 1 miss). Best buy in the game; would always do first.
+- Upgraded Draw the Fever 5s.
