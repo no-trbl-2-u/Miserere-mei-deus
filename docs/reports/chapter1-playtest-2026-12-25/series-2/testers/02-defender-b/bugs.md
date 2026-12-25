@@ -22,3 +22,6 @@
 - Steps: second visit to Harbour Town (walk back in), rest, shop (remove a card), tap BLACKSMITH three times.
 - Expected: the Anvil opens.
 - Actual: hub stays; no page error logged (shot village-forge-dead). Once seen.
+
+## B5 BLACKSMITH button does nothing (Walled Manor, first visit)
+Steps: Walled Manor village > tap BLACKSMITH (also after using the shop and rest). Expected: smith screen. Actual: nothing happens, no message. How often: 3 taps, 3 failures (also B4, Harbour Town second visit). shots/088. No page error seen.
