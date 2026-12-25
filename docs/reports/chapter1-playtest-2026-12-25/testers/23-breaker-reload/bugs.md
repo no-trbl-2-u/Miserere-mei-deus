@@ -41,3 +41,8 @@ Follow-up on B6: walking off and back to The Foothills gives no hazard; it is co
 - Actual: "The hollow is empty. Whatever lay here is gone." No buttons; Back gives the map. Neither card nor goods received (shots 047 to 049). 1/1.
 B6 again mid-round (River Meadow, card staged): reload gives black screen (shot 055). 2/2.
 B7 again (Riverbank): TAKE A CARD showed "What Grace Owes" (SETTLED, shot 060), reload before MOVE ON: "hollow is empty", deck still 10 (shots 062, 063). 2/2. Back then Forward on this screen kept it and did not double it (shot 061).
+SKIP works on a village intro (Walled Manor, shot 068), so B3 is about fight nodes.
+
+## B8. Reload in a village: dead screen (severity 3). SEEN
+- Steps: Walled Manor menu (Rest/Shop/Blacksmith), reload.
+- Actual: "No settlement here. Only the road." no buttons; Back gives the map. Village re-enterable by walking off and back (shots 069 to 072), so nothing lost but it looks broken. 1/1.

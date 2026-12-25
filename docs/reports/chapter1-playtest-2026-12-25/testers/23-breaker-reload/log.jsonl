@@ -655,3 +655,51 @@
 {"t":"2026-12-25T09:08:42.194Z","screen":"/inventory","action":"wait","args":["2000"]}
 {"t":"2026-12-25T09:08:42.314Z","screen":"/inventory","action":"shot","args":["bag","after-manor-reload"],"file":"shots/066-bag-after-manor-reload.webp"}
 {"t":"2026-12-25T09:08:42.404Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T09:08:50.840Z","screen":"/inventory","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T09:08:53.093Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:08:53.211Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:08:55.466Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:08:55.580Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:08:57.961Z","screen":"/exploration","action":"tap","args":["234","190"]}
+{"t":"2026-12-25T09:09:00.721Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:09:00.914Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:09:03.663Z","screen":"/exploration","action":"drag","args":["200","300","200","500","600"]}
+{"t":"2026-12-25T09:09:05.614Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:09:05.762Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:09:07.785Z","screen":"/exploration","action":"tap","args":["160","500"]}
+{"t":"2026-12-25T09:09:10.559Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:09:10.678Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:09:12.740Z","screen":"/exploration","action":"note","text":"Walled Manor village: interrupt mid-event"}
+{"t":"2026-12-25T09:09:12.875Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:09:17.590Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:09:17.643Z","screen":"/cutscene","action":"shot","args":["village","walled-manor"],"file":"shots/067-village-walled-manor.webp"}
+{"t":"2026-12-25T09:09:17.680Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T09:09:20.088Z","screen":"/cutscene","action":"note","text":"SKIP the village intro: does the village still open?"}
+{"t":"2026-12-25T09:09:20.144Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T09:09:24.857Z","screen":"/village","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:09:24.918Z","screen":"/village","action":"look","args":[]}
+{"t":"2026-12-25T09:09:27.488Z","screen":"/village","action":"shot","args":["village","menu"],"file":"shots/068-village-menu.webp"}
+{"t":"2026-12-25T09:09:27.488Z","screen":"/village","action":"note","text":"breaker: reload in village menu"}
+{"t":"2026-12-25T09:09:30.150Z","screen":"/village","action":"reload","args":[]}
+{"t":"2026-12-25T09:09:33.156Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:09:33.185Z","screen":"/village","action":"shot","args":["village","after-reload"],"file":"shots/069-village-after-reload.webp"}
+{"t":"2026-12-25T09:09:33.219Z","screen":"/village","action":"look","args":[]}
+{"t":"2026-12-25T09:09:36.322Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T09:09:38.343Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:09:38.417Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:09:40.648Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:09:40.745Z","screen":"/exploration","action":"shot","args":["map","after-village-reload"],"file":"shots/070-map-after-village-reload.webp"}
+{"t":"2026-12-25T09:09:40.802Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:09:43.484Z","screen":"/exploration","action":"tap","args":["228","466"]}
+{"t":"2026-12-25T09:09:45.704Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:09:45.751Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:09:47.970Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:09:48.061Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:09:49.734Z","screen":"/exploration","action":"tap","args":["162","328"]}
+{"t":"2026-12-25T09:09:53.455Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:09:53.536Z","screen":"/exploration","action":"shot","args":["village","revisit"],"file":"shots/071-village-revisit.webp"}
+{"t":"2026-12-25T09:09:53.582Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:09:55.472Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:10:00.181Z","screen":"/village","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:10:00.230Z","screen":"/village","action":"shot","args":["village","re-enter"],"file":"shots/072-village-re-enter.webp"}
+{"t":"2026-12-25T09:10:00.285Z","screen":"/village","action":"look","args":[]}
