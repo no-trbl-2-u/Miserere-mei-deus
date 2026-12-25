@@ -64,3 +64,9 @@
 ## D21 Bridge Approach Bilge-Stalker: MERCY (Cup) + permanent Absolve + LEECH; 140 HP in ~5 turns, VITAE 175/176. D22 Reward: Offer of Peace (MERCY 14).
 
 ## D23 Town Gate Brine-Widow: Open Hand x1 + Absolve permanent + Cup + Grace burst. D24 reward: took nothing.
+
+## D25 Harbour Town village
+- Options: rest (not needed), shop (cards, gear, removal), anvil (hone/temper/upgrade).
+- Picked: remove all 3 Blow (5/10/15 sh); hone 9 faces + temper heart once; upgrade Steady Pulse (heal 2->4). No gear (Siphoning Blade, Bloodward Mail).
+- Why: thinner deck draws MERCY cards sooner; dice were the weakest thing.
+- Again: yes. The best single decision so far (GUESS).

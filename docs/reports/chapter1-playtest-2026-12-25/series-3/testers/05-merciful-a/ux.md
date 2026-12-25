@@ -18,3 +18,7 @@
 ## Route note
 - Finding the Lighthouse took much walking with no direction on the map (all roads look alike; a tap on a far node says only "No road reaches this").
 - [UX] Signature buttons move when conviction changes (dove at y170 or y204, gem 220 or 254), so a muscle-memory tap casts the wrong one or opens a popup. Severity 2.
+
+- [UX] Shop GEAR tab says "2 of 3" but the carousel would not move to the third item. Severity 2.
+- [UX] Anvil: after each hone a full-screen "GOOD" modal must be dismissed; with several hones it is many taps. Severity 1.
+- Delight: die faces shown as a grid with a plain count line (1 BOON, 2 MANA, 3 MISS); HONE says exactly MISS face to MANA.
