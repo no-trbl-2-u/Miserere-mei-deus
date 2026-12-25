@@ -44,3 +44,6 @@
 - "no die matches your hand — FREE plays still work" is a good hint.
 23. **Barnacle (unplayable) stages with a die and offers APPLY**, then silently does nothing. Sev 2. shots/065.
 24. **"Merciful set, 1 of 5" line** sits over offers that include Defender and Blood Price cards; I could not tell what it counts. Sev 2. shots/056, 070.
+25. **Level up does not say what HEART, BODY, MIND do.** Three numbers and +/-. Sev 3. shots/074. Fix: one line per stat ("BODY: your DEAL amounts").
+26. **Deck screen numbers disagree with the hand:** Briar Surge THORNS 8 in deck, THORNS 9 in hand; Blow "Deal 5" at body 4. Sev 3. shots/076 vs 062.
+27. **Deck screen keeps scroll position and the open card from last visit.** Sev 1. shots/076.

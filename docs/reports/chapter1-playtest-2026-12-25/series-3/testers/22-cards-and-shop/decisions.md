@@ -17,3 +17,7 @@
 - Briar Surge was right: random discard plus THORNS 9 and LEECH did most of the work. Again: yes.
 ## Reward 4: Weight of Grace / Lacquer the Plate / Steady Pulse
 - Took nothing. Would do again: yes.
+## Level 2: +1 BODY
+- Options HEART/BODY/MIND with no description. Picked BODY so DEAL cards hit harder (from the rules doc, not the screen). Again: yes.
+## Fight 5 and reward 5: Open the Wound / Slow Drip / Turn the Flow
+- THORNS (Briar + Rose Wrap) plus LEECH finished it. Took nothing (SACRIFICE cards cost VITAE; deck already has its engine). Again: yes.
