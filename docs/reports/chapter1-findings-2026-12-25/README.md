@@ -37,3 +37,4 @@ Everything.
 - The PR body fills only the template's summary and change type; it is a report-only draft.
 - Waiting: a background poll fetches the evidence branch every 10 minutes. An hourly scheduled task ("Chapter 1 findings watch fallback") also wakes the watching session in case the poll dies.
 - The 3-hour stop clock starts at the evidence branch's latest commit; while the branch does not exist the watch keeps waiting.
+- Tuning evidence rule (owner, 2026-12-25 06:04 UTC, relayed from the playtest session): bots build and upgrade decks only through play; no preset decks, no dev tools. Tuning findings and pitches here rest only on such runs. Any fight that used a preset or injected deck, a dev screen or a script is excluded from tuning and listed as excluded.
