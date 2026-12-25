@@ -27,3 +27,5 @@ stop,level,health,money,deck,relics_and_gear
 "after West Cliff Road rest (Crack the Armour+)",7,219,45,"same","same"
 "after Keep Causeway elite, level 8",8,224,69,"Draw the Fever, Blow x2, Siphon+, Ward+, Ward, Word x2, Rose Wrap, Sanctuary++, Studded Guard, Crack the Armour+, Hastened Reckoning, Steady Pulse+, Steady Pulse","Siphoning Blade, Mending Vestments, Suppliant's Ring, Ruby Signet; 4 Minor Healing potions, 1 Healing potion; The Paid Key"
 "after Keep Gate turn-in (step 3): Mirror Brooch worn, +20 XP",8,?,69,"same","Siphoning Blade, Mending Vestments, Suppliant's Ring, Ruby Signet, Mirror Brooch; 4 Minor Healing potions, 1 Healing potion"
+"after the Saint Beneath",15,189,93,"Draw the Fever, Blow x2, Siphon+, Ward+, Ward, Word x2, Rose Wrap, Sanctuary++, Studded Guard, Crack the Armour+, Hastened Reckoning, Steady Pulse+, Steady Pulse","Siphoning Blade x2, Mending Vestments, Suppliant's Ring, Ruby Signet, Mirror Brooch; 4 Minor Healing potions, 1 Healing potion"
+"after River Bridge turn-in (chapter end)",15,192,93,"same","same + Scavenger's Coat in the satchel"

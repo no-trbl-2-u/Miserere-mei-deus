@@ -8,3 +8,5 @@
 - The Glass-Boy 240 VITAE: 7 rounds, VITAE 190 to 197 (ended higher than it began). Too easy: heal-per-turn, DEAL heal and THORNS outran it. VULNERABLE reached 340%.
 - Manor Road safe route 13: the dealt hand was 5 cost cards (tolls, debt); best I found was 11. Unfair if no line exists (GUESS).
 - Wreckmaster (264 VITAE, level 8 elite at player 7): VITAE never fell below 215/224. Heal-per-turn + Mending Vestments + THORNS make the player unkillable. Far too easy.
+- Boss Saint Beneath (640 VITAE, player 8): about 22 turns, VITAE 228 to 189, lowest seen 175, no potion used. Too easy for a last boss and long: two heal Globals plus Mending Vestments outpace its damage (fight row "Sea Keep").
+- Level jumped 8 to 15 on the boss win (+1280 XP, SEEN shot 147), too late to use.

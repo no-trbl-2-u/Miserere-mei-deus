@@ -116,3 +116,27 @@
 
 ## D37 Elite Wreckmaster (Keep Causeway, 264 VITAE)
 - Picked: two Steady Pulses + Rose Wrap (all Globals) early, then VULNERABLE and THORNS. Healing turns into GUARD through the Vestments. Outcome: won at 224/224. Finish (XP) over Spare. Again: yes.
+
+## D38 Keep Gate turn-in: Mirror Brooch
+- Picked: WEAR IT NOW (+5 MIND, REFLECT). Again: yes.
+
+## D39 The Saint Beneath (boss, 640 VITAE)
+- Options: burst with VULNERABLE, or set up Globals and outlast.
+- Picked: both Steady Pulses and Rose Wrap early (dice paid), guard on attack and DANGER turns, Word and Crack for VULNERABLE, Blow and Siphon when safe. No potion.
+- Outcome: won in about 22 turns, VITAE 228 to 189, lowest seen 175. SEEN shots 130-147.
+- Again: yes.
+
+## D40 Boss card reward
+- Picked: nothing (deck stays 15). Again: yes; chapter was about to end.
+
+## D41 Scavenger's Coat
+- Picked: TO THE SATCHEL; kept Mending Vestments (heals give GUARD). Again: yes.
+
+## How to play Chapter 1 my way
+1. Guard first; hit only when the foe is not about to.
+2. Rest or upgrade at every rest. Upgrade Sanctuary, Ward, Steady Pulse.
+3. Buy the Siphoning Blade and Mending Vestments. Hone all dice at the first village.
+4. Take few cards. Keep THORNS and heal-per-turn; skip cards that cost VITAE, except Rose Wrap once healing outpaces it.
+5. Long fights: pay the Globals first, then stack VULNERABLE, then let THORNS work.
+6. Spare only when XP is not close.
+7. Keep a BODY die for shedding Barnacles.

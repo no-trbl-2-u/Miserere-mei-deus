@@ -69,3 +69,18 @@
 
 ## U17 Keep Gate could not be found (severity 4)
 - Quest says "Ready to turn in at The Keep Gate". The only road is via a cliff-road node whose icon is only visible from one neighbouring node. About 25 minutes spent searching. SEEN log 18:45-19:15.
+
+## U18 Barnacle says "utility" but cannot be played (severity 3)
+- Screen: combat, boss. The card stages and shows "APPLY · FREE"; dice mostly do not take; nothing says it cannot be played. The manual says a BODY die spent on a card sheds one; the card does not. SEEN shots 135-144.
+- Fix: print "Cannot be played. Falls off when you spend a BODY die."
+
+## U19 "CAN'T PAY" on Studded Guard with a matching die on the table (severity 2)
+- SEEN shot 138, log about 19:35. Cause unknown to me.
+- Fix: name what is missing (die colour or discard).
+
+## U20 Boss intent is an icon only (severity 2)
+- Swords, heart, skull, warning triangle. Tapping or holding the icon showed no text. SEEN shots 130, 136. I could not tell how big the DANGER hit was.
+- Fix: tap the icon to read the move.
+
+## Delight 4
+- Boss prelude and the Tolliver Pease ending lines. The boss fight had a readable arc.

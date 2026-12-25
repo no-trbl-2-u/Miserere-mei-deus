@@ -4,8 +4,8 @@
 - Screen: 390x844. Build: c7e3b65b.
 - Model: session_context.model `claude-sonnet-5-6`; external_metadata.last_served_model `claude-sonnet-5-6`.
 - Started (play): 2026-12-25T16:42Z
-- Ended:
-- How it ended:
+- Ended: 2026-12-25T19:45Z (about 3 hours)
+- How it ended: finished. Chapter 1 complete (Saint Beneath beaten, turned in at The River Bridge). 0 defeats.
 
 ## Plan
 - Block incoming hits, then damage. Bank a die when nothing better.
