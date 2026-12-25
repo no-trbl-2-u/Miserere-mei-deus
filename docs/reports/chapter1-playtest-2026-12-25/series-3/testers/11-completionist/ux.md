@@ -37,3 +37,6 @@
 
 ## Delight
 - Anvil: dice honing shows the faces before and after; the reckoning screen is clear.
+
+## U12 (sev 2) Level up is not prompted on the map
+- After the victory screen says LEVEL 2, nothing on the map points to the character tab's ASCEND row. Found it by checking the tabs.

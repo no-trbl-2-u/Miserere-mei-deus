@@ -41,3 +41,6 @@
 ## D12 Coralback
 - LEECH stacked with banked pip dice (Siphon, Draw the Fever+) killed it; Hedge Strike/Thorn Lash thorns on attack turns. HP went 142 to 145 (leech heals).
 - Reward: took Forfeit Strike (SACRIFICE 4, DEAL 9) for burst.
+
+## D13 Level 2 point
+- HEART 7 / BODY 3 / MIND 5. Took BODY (weakest): max VITAE 148 to 170, VITAE 148 to 160. Again: yes.
