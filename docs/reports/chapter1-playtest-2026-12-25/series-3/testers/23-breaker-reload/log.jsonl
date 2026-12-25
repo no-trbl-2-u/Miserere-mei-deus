@@ -4088,3 +4088,28 @@
 {"t":"2026-12-25T19:03:31.379Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
 {"t":"2026-12-25T19:03:33.782Z","screen":"/combat-encounter","action":"tap","args":["CONTINUE"]}
 {"t":"2026-12-25T19:03:40.509Z","screen":"/exploration","action":"wait","args":["6000"]}
+{"t":"2026-12-25T19:03:49.033Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T19:03:55.063Z","screen":"/exploration","action":"wait","args":["6000"]}
+{"t":"2026-12-25T19:03:55.207Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T19:03:57.320Z","screen":"/exploration","action":"tap","args":["70","352"]}
+{"t":"2026-12-25T19:04:00.562Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T19:04:02.426Z","screen":"/exploration","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T19:04:10.135Z","screen":"/cutscene","action":"wait","args":["7000"]}
+{"t":"2026-12-25T19:04:13.990Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T19:04:16.200Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T19:04:16.224Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T19:04:18.434Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T19:04:18.459Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T19:04:20.670Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T19:04:20.696Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T19:04:25.410Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T19:04:27.175Z","screen":"/quest","action":"note","text":"breaker: doubletap TURN IN"}
+{"t":"2026-12-25T19:04:27.330Z","screen":"/item-reward","action":"doubletap","args":["TURN IN"]}
+{"t":"2026-12-25T19:04:32.042Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T19:04:34.715Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T19:04:38.425Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:04:38.470Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T19:04:43.200Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T19:04:45.979Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T19:04:52.004Z","screen":"/exploration","action":"wait","args":["6000"]}
+{"t":"2026-12-25T19:04:52.105Z","screen":"/exploration","action":"look","args":[]}
