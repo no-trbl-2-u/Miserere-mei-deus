@@ -20,3 +20,8 @@
 | 10 | mercy check | know what each choice pays | "Spare / Finish" with no reward or consequence text | 3 | 024 | state what each gives |
 | 11 | combat | tap elsewhere cancels staging | drag-down did not unstage a card, tap did (SEEN log fight 2) | 2 | - | allow drag back |
 | 12 | combat hand | card picked is the one I drag | overlapping fan cards: drag picks a neighbour (SEEN several times) | 3 | - | spread cards or raise pressed one |
+
+## Fight 3 (Net-Mender)
+| 13 | combat icons | know what "#1" means | an unlabelled purple # box was TANGLE; only a tap told me; panel also says "0 turns left" while active | 3 | - | label it; fix duration text |
+| 14 | combat free play | same gesture as paid | dragging with no matching die plays the card at once, no APPLY; my next tap hit the momentum icon | 2 | - | always require APPLY |
+| 15 | combat | momentum rules | MOMENTUM BROKEN with no visible reason (GUESS: wrong colour order) | 2 | - | say which colour was expected |

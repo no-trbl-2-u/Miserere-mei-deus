@@ -10,3 +10,6 @@
 - Siphon early with heart die, Words free for vulnerable, Ward vs attacks. LEECH killed; never below 148. Again: yes.
 - Mercy: Finish (XP + card) over Spare (unexplained).
 - Reward: Hunker Down over Kind Cut (MERCY) and Not Yet. Again: yes.
+## F3 (Net-Mender)
+- Rose Wrap paid (all combat): THORNS each foe strike at cost of 3 VITAE per turn. Hp stayed high; again yes.
+- Reward: Dawn Bulwark (guard + RADIANCE) over Twin Mending/Mended Wrath. Unsure.
