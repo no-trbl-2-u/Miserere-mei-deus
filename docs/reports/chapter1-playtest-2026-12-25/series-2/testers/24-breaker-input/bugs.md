@@ -1,0 +1,11 @@
+# Bugs
+
+## B1 Double tap on ENTER COMBAT leaks into the fight board (SEEN shots/021)
+- Steps: double-tap ENTER COMBAT on the prelude.
+- Expected: fight board. Actual: fight board with a card detail popup (Ward) already open.
+- Seen 1/1.
+
+## B2 Double tap on TAKE CARD leaks to the bottom nav (SEEN shots/050)
+- Steps: scroll victory screen, double-tap TAKE CARD.
+- Expected: map. Actual: SETTINGS tab (icon sits under the button).
+- Seen 1/1.
