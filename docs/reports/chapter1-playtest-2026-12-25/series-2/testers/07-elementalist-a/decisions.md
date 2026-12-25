@@ -15,3 +15,6 @@ Options: Quiet Breath (2nd), What Grace Owes, Studded Guard, nothing. Pick: Quie
 Heart again (LEECH).
 ## D7 Moored Ship (rest)
 Options: rest (+6 VITAE), upgrade one card. Pick: upgrade Siphon (LEECH 4 -> 5). Why: VITAE 164/170, rest nearly worthless; LEECH wins fights.
+## D8 Elite reward (Sea Cave, Tithe-Collector)
+Options: Blood for Blood, Steady Pulse, Absolve at Dawn (all rare), nothing. No relic dropped that I saw. Pick: Steady Pulse (free heal every turn, offsets Rose Wrap).
+## D9 Level 4 stat point: Heart.

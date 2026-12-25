@@ -6,3 +6,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Bilge-Stalker",2,11,161,149,5,win,0,1,hand
 "Quay-Crab",2,11,160,161,7,win,0,1,hand
 "Net-Mender",2,11,164,159,6,win,0,1,hand
+"The Tithe-Collector (elite)",3,12,164,167,10,win,0,2,hand
