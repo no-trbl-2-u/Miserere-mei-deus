@@ -2388,3 +2388,71 @@
 {"t":"2026-12-25T09:53:24.887Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T09:53:28.305Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T09:53:28.730Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:53:35.979Z","screen":"/exploration","action":"tap","args":["170","548"]}
+{"t":"2026-12-25T09:53:39.014Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:53:39.538Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:53:48.192Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T09:53:49.789Z","screen":"/exploration","action":"wait","args":["700"]}
+{"t":"2026-12-25T09:53:50.887Z","screen":"/exploration","action":"pinch","args":["195","400","0.55"]}
+{"t":"2026-12-25T09:53:53.418Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:53:53.743Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:53:58.100Z","screen":"/exploration","action":"shot","args":["map","south-branches"],"file":"shots/097-map-south-branches.webp"}
+{"t":"2026-12-25T09:53:58.138Z","screen":"/exploration","action":"tap","args":["367","403"]}
+{"t":"2026-12-25T09:54:01.090Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:54:01.655Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:54:05.371Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T09:54:06.963Z","screen":"/exploration","action":"wait","args":["700"]}
+{"t":"2026-12-25T09:54:07.156Z","screen":"/exploration","action":"note","text":"Head back to windmill junction and try west road to the keep"}
+{"t":"2026-12-25T09:54:07.224Z","screen":"/exploration","action":"tap","args":["197","365"]}
+{"t":"2026-12-25T09:54:10.126Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:54:10.365Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:54:12.452Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:54:12.754Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:54:15.736Z","screen":"/exploration","action":"drag","args":["80","400","280","420","700"]}
+{"t":"2026-12-25T09:54:17.825Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:54:18.087Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:54:20.484Z","screen":"/exploration","action":"shot","args":["map","west-road"],"file":"shots/098-map-west-road.webp"}
+{"t":"2026-12-25T09:54:20.523Z","screen":"/exploration","action":"tap","args":["108","400"]}
+{"t":"2026-12-25T09:54:23.424Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:54:23.992Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:54:25.839Z","screen":"/exploration","action":"note","text":"West Cliff Road aid: keep approach"}
+{"t":"2026-12-25T09:54:26.126Z","screen":"/rest","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:54:29.847Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:54:29.887Z","screen":"/rest","action":"driver-error","error":"no visible text \"SKIP\"","line":"note \"West Cliff Road aid: keep approach\"; tap \"TRAVEL HERE\"; wait 3000; tap \"SKIP\"; wait 2500; look"}
+{"t":"2026-12-25T09:54:34.246Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:54:34.315Z","screen":"/rest","action":"shot","args":["aid","west-cliff"],"file":"shots/099-aid-west-cliff.webp"}
+{"t":"2026-12-25T09:54:34.360Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:54:36.197Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T09:54:38.938Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:54:39.012Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:54:40.969Z","screen":"/rest","action":"tap","args":["116","554"]}
+{"t":"2026-12-25T09:54:42.598Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T09:54:42.679Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:54:44.417Z","screen":"/rest","action":"tap","args":["44","554"]}
+{"t":"2026-12-25T09:54:46.049Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T09:54:46.135Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:54:47.833Z","screen":"/rest","action":"tap","args":["44","554"]}
+{"t":"2026-12-25T09:54:49.461Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T09:54:49.528Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:54:51.636Z","screen":"/rest","action":"tap","args":["270","554"]}
+{"t":"2026-12-25T09:54:53.265Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T09:54:53.317Z","screen":"/rest","action":"tap","args":["270","554"]}
+{"t":"2026-12-25T09:54:54.953Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T09:54:55.001Z","screen":"/rest","action":"tap","args":["270","554"]}
+{"t":"2026-12-25T09:54:56.630Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T09:54:56.677Z","screen":"/rest","action":"tap","args":["270","554"]}
+{"t":"2026-12-25T09:54:58.310Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T09:54:58.394Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:55:00.053Z","screen":"/rest","action":"tap","args":["270","554"]}
+{"t":"2026-12-25T09:55:01.681Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T09:55:01.761Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:55:03.467Z","screen":"/rest","action":"tap","args":["44","554"]}
+{"t":"2026-12-25T09:55:05.097Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T09:55:05.177Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:55:07.245Z","screen":"/rest","action":"shot","args":["aid","upgrade-blood-for-blood"],"file":"shots/100-aid-upgrade-blood-for-blood.webp"}
+{"t":"2026-12-25T09:55:07.245Z","screen":"/rest","action":"note","text":"Upgrade Blood for Blood: max X 12 to 15"}
+{"t":"2026-12-25T09:55:09.287Z","screen":"/rest","action":"hold","args":["195","660","2000"]}
+{"t":"2026-12-25T09:55:12.011Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:55:12.107Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T09:55:16.008Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:55:16.450Z","screen":"/exploration","action":"look","args":[]}

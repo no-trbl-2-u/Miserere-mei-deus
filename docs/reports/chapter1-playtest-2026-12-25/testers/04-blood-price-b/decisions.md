@@ -47,3 +47,5 @@
 - Blood for Blood +wild die X=12: 73 to 20 in one card. Again: yes. Scar Tissue unplayed: never needed guard.
 ## Reward
 - "Blood Price set" offered Repaid in Kind, Grace Called Due (Mercy), Call Back a Kindness (Mercy). Took nothing. Would still.
+## West Cliff Road (aid)
+- Upgraded Blood for Blood (max X 12 to 15). Again: yes. West road to the keep opens from the windmill junction; no screen marks it as the way to the quest.

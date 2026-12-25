@@ -15,3 +15,5 @@
 11. [3] Hazard: new ruleset (negative values, APPLY vs die, LOCKED, reserve) under a 60 s clock on first sight; rules card is 5 lines. Expected an untimed first hazard. SEEN shots/055-057. (The clock is harsher for me than for a touch player; tooling latency.)
 12. [3] Combat: the close (X) button of the card zoom sits over END; a second tap or a mis-timed close ends the turn. Happened once. SEEN shots/085, log 09:44. Fix: move X or ignore taps briefly.
 13. [2] Reward labelled "Blood Price set" showed two Mercy cards (Grace Called Due, Call Back a Kindness). Expected Blood Price cards. SEEN shots/096.
+14. [2] Quest "climb to the dark tower": no marker or hint on the map for where it is; unexplored roads are black dots that cannot be tapped. Cost me many probe taps. SEEN shots/082, 091-093.
+15. [3] Map: tapping an adjacent visited node travels at once, no preview or confirm; nodes are 28 px. I moved by accident more than once. SEEN log about 09:28.
