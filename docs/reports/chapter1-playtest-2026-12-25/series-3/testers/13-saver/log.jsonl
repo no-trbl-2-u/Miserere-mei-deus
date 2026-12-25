@@ -2213,3 +2213,8 @@
 {"t":"2026-12-25T17:39:22.461Z","screen":"/item-reward","action":"note","text":"wear Ruby Signet: +5 heart, leech scales"}
 {"t":"2026-12-25T17:39:22.513Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
 {"t":"2026-12-25T17:39:25.740Z","screen":"/quest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:39:33.551Z","screen":"/quest","action":"shot","args":["quest","light-offer"],"file":"shots/079-quest-light-offer.webp"}
+{"t":"2026-12-25T17:39:33.619Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T17:39:36.846Z","screen":"/quest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:39:39.485Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T17:39:42.729Z","screen":"/exploration","action":"wait","args":["2500"]}
