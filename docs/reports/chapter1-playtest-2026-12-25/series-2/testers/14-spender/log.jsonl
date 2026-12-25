@@ -998,3 +998,8 @@
 {"t":"2026-12-25T11:54:48.804Z","screen":"/character","action":"wait","args":["500"]}
 {"t":"2026-12-25T11:54:49.240Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
 {"t":"2026-12-25T11:54:52.594Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:55:00.916Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T11:55:03.254Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:55:03.451Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T11:55:05.801Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:55:06.231Z","screen":"/exploration","action":"look","args":[]}
