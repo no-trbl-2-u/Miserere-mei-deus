@@ -18,10 +18,10 @@ How the series ran:
 | A3 | Quest lines say where to go | 9 of 12 finished | 11 of 12 finished | your call: the wording is yours | 60 |
 | A2 | Fight shows the Barnacle's real text | "minor for now" | the rule | keep; the card needs more than text | 80 |
 | A4 | Elites two levels higher | elites cost 0% of VITAE | 2.5% | drop | 85 |
-| K5 | A far node says "no road from here", not "sealed" | new in S3 | | pending | |
-| K6 | "Ready to turn in" names the place | new in S3 | | pending | |
-| D1 | THORNS fades by a quarter a round | new in S3, odd half | | pending | |
-| D2 | LEECH lasts 2 turns, not 3 | new in S3, odd half | | pending | |
+| K5 | A far node says "no road from here", not "sealed" | new in S3 | understood; shows about a second; covers the quest line | keep, make it stay | 70 |
+| K6 | "Ready to turn in" names the place | new in S3 | quoted by 6 who still could not find the place | keep; not enough alone | 85 |
+| D1 | THORNS fades by a quarter a round | new in S3, odd half | largest thorns 44 against 99; no change in danger | your call, lean drop | 55 |
+| D2 | LEECH lasts 2 turns, not 3 | new in S3, odd half | longer fights; one deck hit the 60-round limit three times | drop | 70 |
 
 ## A1. Barnacles capped at 3 in hand
 
@@ -31,7 +31,7 @@ How the series ran:
 - Series 2: every defeat in both series (6) came with five or more Barnacles in hand. With the cap: no defeat, never more than 3, Saint won 11 of 11 on the first try. [With the cap a dead turn passes](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/87a6d8f/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/08-elementalist-b/shots/062-fight-saint-danger.webp).
 - What it costs: the Saint loses the only thing that beat anyone. Without the cap he sits near your 70% yardstick, by a cause testers called unfair. With it he is too easy.
 - Recommendation: keep the cap. Then decide where the Saint's danger should come from instead; D1 and D2 in series 3 are one try at that. Finding F37, pitch P15.
-- S3 result: pending.
+- S3 result (all 24): never above 3 in hand; Saint 22 of 23 on the first try. Keep. The Saint is now too safe (yardstick about 70%).
 
 ## A5. COMMIT fixed on screen at level up
 
@@ -40,7 +40,7 @@ How the series ran:
 - Change: the COMMIT row moves out of the scroll area to a fixed footer.
 - Series 2: 10 of 12 hunted for it without the change, 0 of 12 with it. Side effect in the picture above: the footer cuts the last stat row, and MAX VITAE and RESET are below it with no sign the list scrolls. No tester noticed.
 - Recommendation: keep, and show the scroll bar (K4 in series 3) or let the list end above the footer. Finding F09, pitch P02.
-- S3 result: pending.
+- S3 result (all 24): nobody hunts for COMMIT. The scroll bar did not show in the web build and the MIND row is still cut ([19 shot 112](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/19-small-phone/shots/112-levelup-ascend.webp)). Keep; finish the row.
 
 ## A3. Quest lines say where to go
 
@@ -48,7 +48,7 @@ How the series ran:
 - Change: two objective lines get one plain clause each. Test wording, not canon.
 - Series 2: finished 11 of 12 against 9 of 12. Testers who found the cave quote the new line. Two who quote it still lost 40 minutes: the cave is reached from The Moored Ship, which the line does not name. Finding the way is still the top complaint of 11 of 12 in each half.
 - Recommendation: your call. The text helps and is not enough; the map needs to point (pitch P03). If you keep a text fix, write the line yourself and name the ship. Finding F16.
-- S3 result (with the ship named): pending.
+- S3 result (with the ship named): nobody ended at step 1 (S1: 18; S2: 2). 11 cite the line. Keep, confidence 80. The wording is yours to write.
 
 ## A2. Fight shows the Barnacle's real text
 
@@ -68,7 +68,7 @@ How the series ran:
 - Seen: ["This path is sealed. I will not say for how long." on a node that is only far away](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/87a6d8f/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/10-reckless/shots/110-map-wreck-south.webp); [The Paid Key, "Ready to turn in", no place named](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/87a6d8f/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/14-spender/shots/094-map-pan-east.webp).
 - Series 2: four runs ended stuck on these words; seven testers went to the wrong place to turn in; 2 to 13 minutes from the Saint's death to the chapter end.
 - Change: the far-node tip says there is no road from here; "Ready to turn in" adds "at The Keep Gate" or "at The River Bridge".
-- S3 result: pending.
+- S3 result: the "no road" tip is read and understood, but it shows for about a second and covers the quest line. "Ready to turn in at The Keep Gate" is quoted by 6 testers who then lost 15 to 40 minutes looking for the gate. Keep both; they do not replace a mark on the map (P03) or the windmill road fix (F47).
 
 ## D1 and D2. Danger (new in series 3, odd-numbered testers only)
 
@@ -76,7 +76,7 @@ How the series ran:
 - Series 2: thorns reached 134 to 180 and won fights the player could not act in; leech ended elite fights above where they began. Fight balance is in the top three of 15 of 24 verdicts.
 - Change: THORNS fades by a quarter each round instead of by 1; each LEECH lasts 2 foe turns instead of 3.
 - Recommendation: none yet. This is the open question, and the sizes are guesses (confidence 45 and 40).
-- S3 result: pending.
+- S3 result: Saint 11 of 12 (changed) against 11 of 11; winners lose about 19% of VITAE in both; 20 fights of 12 rounds or more against 11. No tester noticed the new card text. Tester 13 lost three times at the hidden 60-round limit ([13 shot 130](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/13-saver/shots/130-saint-defeat-screen.webp); F48). Drop D2. D1 is your call: it works as built and nobody felt it.
 
 ## Not adjusted, still worth your attention
 
@@ -87,3 +87,11 @@ Ranked in the README's pitch table. New from series 2:
 - Hazards: about 9 of 111 tries cleared by testers who had the rules (F05, pitch P17).
 
 Out of bounds for the series, yours to call: pick the card you touch (P09), show TANGLE (P12), name the dice (P08), name the dove button (P05), number the foe's intent (P07). Bugs to fix whatever the series say: placeholder and developer text (P06), the false crash screen (P01), Back and reload (P04), the smith exit that undoes work (P16).
+
+## New from series 3
+
+- F48, P18: a fight ends in Defeat at round 60, at full VITAE, with no word why ([13 shot 130](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/13-saver/shots/130-saint-defeat-screen.webp)). Small fix: show the count late, name the cause.
+- F45: the CHAPTER COMPLETE screen exists ([16 shot 081](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/16-skips-text/shots/081-chapter-end-next-map-end.webp)) but shows only after MOVE; 2 of 22 finishers saw it.
+- F49: a card plays on release with no APPLY (22 of 24).
+- F50: a hazard near miss reads "0% OF THE GOAL" (12).
+- Your call, the largest one: with Barnacles capped, 22 of 23 beat the Saint on the first try with four fifths of their VITAE. Weakening the player's engines (D1, D2) only made fights longer. The danger has to come from the Saint's side.

@@ -1,32 +1,32 @@
-STATUS: WATCHING
+STATUS: COMPLETE
 
 # Chapter 1 findings and pitches (2026-12-25)
 
 Watcher output for the Chapter 1 playtest evidence branch `playtest/chapter-1-2026-12-25`
 (`docs/reports/chapter1-playtest-2026-12-25/`). Read-only on that branch; this folder is the only place written.
-Everything below is series 1 (S1) unless marked.
+Counts are labelled by series: S1, S2, S3.
 
-## State of Chapter 1 today
+## 1. State of Chapter 1 today
 
-Two series are read in full; series 3 is next. Series 1 (S1): 24 AI testers, not told how to play, about 2 hours. Series 2 (S2): 24 told how to play, 12 on today's game and 12 with five adjustments, about 3 hours.
+Three series are read in full (evidence `75b64d9`). S1: 24 AI testers, untold, today's game. S2: 24 told how to play, half with five adjustments. S3: 24 with six fixes, half also with two danger changes. Single runs on a web build: patterns, not win rates.
 
-S1: nobody finished; 18 of 24 never left quest step 1. S2: 20 of 24 finished. Scores did not move: fun 6, clarity 4, difficulty 3 in S1 and in both halves of S2.
+Finished the chapter: S1 0 of 24; S2 20; S3 22. Scores barely moved: fun 6 to 7, clarity 4 to 5, difficulty 3.
 
-What works: art, writing and voices; the town; Spare/Finish; the MERCY burst; the Saint as a set piece.
+What works: art, writing and voices; the town; Spare and Finish; building a thorns, leech or MERCY deck; the Saint as a set piece.
 
 What is broken, in order:
-- Finding the way (F16, F39, F45, F47): top complaint of 19 of 24 in S1 and 22 of 24 in S2. Told players still lose 15 to 40 minutes at the sea cave, the keep road and the last turn-in; 4 ended stuck.
-- Barnacles fill the hand (F37): every defeat in both series (6) came with five or more in hand. Capped at 3: no defeat, Saint 11 of 11.
-- No danger (F03, F14, F34): about 760 fights, 6 defeats. 84 elite fights in S2, median VITAE lost 0%. Thorns, leech and stacked VULNERABLE win alone.
-- COMMIT off screen (F09): 23 of 24, then 10 of 12; with a fixed footer, 0 of 12.
-- Hazards untaught (F05): about 9 of 111 cleared in S2 even with the rules.
-- Fight hard to read; placeholder text; false crash screen; Back, reload and the smith exit lose progress (F01, F02, F23, F08, F28, F38).
+- Finding the way (F16, F39, F47, F45). Top-three complaint of 19, 22 and 23 testers. With the route written into the quest, players still lose 15 to 40 minutes at the keep road.
+- No danger (F03, F14, F34). About 1,160 fights, 9 defeats: 6 by a hand of Barnacles, 3 by a hidden 60-round limit (F48). With Barnacles capped, 33 of 34 beat the Saint first try. Elites cost 1 to 2% of VITAE.
+- Fight input (F02, F49): a card plays on release; 22 of 24 in S3.
+- Hazards (F05, F50): about 1 try in 6 cleared, even with the rules.
+- Fixed in test, not in the game: Barnacle lock (F37), COMMIT off screen (F09), dead end at step 1.
+- Placeholder text, false crash screen, Back, reload and smith exit losing progress (F23, F08, F28, F38).
 
-Not ready for outside players: an untold player does not get out of the first quest step.
+Ready for outside players? No. An untold player does not leave the first quest step (S1), and a told one finds no danger. After the first five changes in section 2: yes for a friendly test of finding and feel; not for a test of difficulty.
 
 ## Pitches, ranked (effect against effort)
 
-| Rank | Pitch | Kind | Effort | Conf | Testers (S1) |
+| Rank | Pitch | Kind | Effort | Conf | Testers (S1 unless marked) |
 |---|---|---|---|---|---|
 | 3 | [P02](pitches/P02-level-up-commit-in-view.md) Keep the finishing button on screen (level up and four more screens) | UX | small | 95 | 22 |
 | 4 | [P06](pitches/P06-remove-placeholder-and-developer-text.md) Replace placeholder and developer text | bug | small | 95 | 12 + 8 + 5 |
@@ -45,8 +45,63 @@ Not ready for outside players: an untold player does not get out of the first qu
 | 15 | [P11](pitches/P11-show-the-scrap-target.md) Draw the SCRAP target | UI | small | 65 | 9 |
 | 16 | [P17](pitches/P17-teach-the-hazard-before-the-clock.md) Untimed first hazard; say why a die does not fit | UX | medium | 75 | 23; Back Lanes 1 of 17 |
 | 17 | [P13](pitches/P13-say-what-spare-and-finish-give.md) Say, after the first time, what Spare and Finish gave | clarity | small | 60 | 9 |
+| 18 | [P18](pitches/P18-show-the-round-limit.md) Say when a long fight is about to end, and why it ended | UX | small | 80 | S3: 1, three tries |
 
 P05, P07, P08, P09, P11, P12 touch the fight screen, which is out of bounds for the series adjustments; they are for the owner. No tuning pitch yet: F03, F14 and F34 say fights are too safe, but no tester has met the Saint, so the size of a change cannot be judged; the series-2 adjustment file will carry the tuning proposal once series 1 is complete.
+
+## 2. The ten best UI and UX changes (effect against effort)
+
+| # | Change | Effort | Proof | Conf |
+|---|---|---|---|---|
+| 1 | Mark the quest target on the map; light the nodes one road away; tap a walked node to walk there (P03) | medium | top three of 19, 22, 23 testers | 95 |
+| 2 | Redraw the keep road so it does not pass under the windmill (F47) | small | S3: 12 testers, 15 to 40 minutes each | 85 |
+| 3 | Cap Barnacles at 3 in hand and print their rule on the card face (P15) | small | 6 defeats before, none after | 95 |
+| 4 | COMMIT in a fixed footer at level up; stop the last stat row being cut (P02) | small | hunting: 23, 10, then 0 | 95 |
+| 5 | Never play a card on release; lift the touched card (P09, F49) | medium | S3: 22 of 24 | 85 |
+| 6 | Show the chapter-complete screen at the last turn-in, not after MOVE (F45) | small | 2 of 22 finishers saw it | 85 |
+| 7 | Show the round count late in a long fight; name the cause on Defeat (P18) | small | 3 defeats at full VITAE | 80 |
+| 8 | Hazards: first one untimed, a staged card can be taken back, the result says which meter fell short (P17, F50) | medium | about 1 in 6 cleared | 75 |
+| 9 | Replace placeholder and developer text; stop the false crash screen (P06, P01) | small | S1: 12 and 6 testers | 90 |
+| 10 | Smith exits say what they keep; Back and reload never lose a win (P16, P04) | small to medium | S1 and S2: 4 and 2 | 75 |
+
+Next in line: keep the "no road from here" tip on screen and off the quest line (K5); name the dice and mark a miss (P08); number the foe's next move (P07). Changes 5, 7 and 8 touch the fight and hazard screens, which are the owner's designs.
+
+## 3. Tuning: strategy and order
+
+Yardsticks, as relayed and unconfirmed here: Saint about 70% counting one retry; play-built decks win 50 to 85%; an elite costs about a third of VITAE.
+
+| Step | Do | Measure | Seen so far |
+|---|---|---|---|
+| 0 | Ship the Barnacle cap and the round-limit notice first | nothing yet | they change every number below |
+| 1 | Give the Saint danger from his own side: his hits, his clock, what his Barnacles do at 3 | first-try wins; VITAE left; rounds; by deck family | 33 of 34 first try with the cap; winners keep about 80% of VITAE |
+| 2 | Then the three engines, one at a time: stacked VULNERABLE (803% seen), THORNS with it, LEECH with no cap | largest stack; share of damage done with no input; rounds | fading THORNS and shorter LEECH added length, no danger (S3) |
+| 3 | Elites: a lever larger than +2 levels | % of VITAE lost per elite; defeats and retries | 1 to 2.5% median in every arm; +2 levels did nothing (S2) |
+| 4 | Slow decks: a healing deck must be able to win or lose inside the limit | rounds; stalls | 2 testers stalled the Saint (F46) |
+| 5 | The boss reward: 1,280 XP, level 8 to 15 | level at the start of chapter 2 | every winner (F44) |
+| 6 | Hazards, apart from fights, after change 8 above | cleared of tried, by route | about 1 in 6 |
+
+By deck (S3, one or two runs each, too few to trust): Blood Price bursts end the Saint in 6 to 11 rounds; Defender thorns win slowly at full VITAE; Merciful wins by MERCY bursts; Elementalist was the only family pushed near death (07: 230 to 4). By playstyle: the saver (10 cards, no burst) is the only one who lost; the rusher and the reckless won at level 7 to 9.
+
+Missing data: human hands on a phone; more than two runs per deck family; any defeat or retry at an elite; the Saint with the cap and real danger; touch, sound and phone speed; whether D1 alone matters.
+
+## 4. Where testers disagree, and questions for the owner
+
+Disagree:
+- Difficulty: 13 rates the Saint 9; 07 calls him "tense and fair" at 4 VITAE left; 20 others say he never threatened.
+- Barnacles: "boring" dead turns (03, 07, 08) against "his only pressure" (02).
+- Engines: "satisfying to build" (11) against "cap or decay" (02, 09, 12, 14, 17, 19).
+- Length: the danger half calls fights long; the other half does not.
+- "HONE reads as DONE" (22, severity 4): the picture reads HONE to the digest.
+
+Only the owner can answer:
+1. Where should the Saint's danger come from, now that the cap removes the only thing that beat anyone?
+2. Is defeat at round 60 meant, or a safety net that players should never see?
+3. Should the chapter end at the bridge turn-in, or after MOVE?
+4. Is the keep road meant to start at the Gallows Crossroads?
+5. Are the yardsticks right (70%, 50 to 85%, a third)?
+6. Is 1,280 XP for the Saint meant?
+7. Is Elementalist meant to stay closed until its relic is found (F31)?
+8. The quest lines used in the tests are test wording. Keep, or rewrite?
 
 ## Findings
 
@@ -96,9 +151,12 @@ P05, P07, P08, P09, P11, P12 touch the fight screen, which is out of bounds for 
 | F42 | At 360x740 a bought weapon cannot be equipped | 4 | 90 | 1 of 1 |
 | F43 | Small items: one-tap removal, X picker, upgrade picker, shop detail, duplicate quest weapon, wrong victory text | 1-3 | 20-95 | 19 |
 | F44 | Beating the Saint pays 1,280 XP, level 8 to 15 in one step (S2) | 2 | 85 | 12 |
-| F45 | No chapter-end screen; "Ready to turn in" names no place (S2) | 3 | 90 | 20 finished; 7 misled |
-| F46 | A healing deck can neither win nor lose the Saint (S2) | 3 | 70 | 2 |
-| F47 | The keep road is drawn through the windmill but does not join it (S2) | 3 | 80 | 7 to 9 |
+| F45 | The chapter-end screen hides behind MOVE; a named turn-in place is still not findable (S2, S3) | 3 | 90 | 42 finished; in S3 2 of 22 saw the screen |
+| F46 | A healing deck can neither win nor lose the Saint (S2, S3) | 3 | 80 | 2 |
+| F47 | The keep road is drawn through the windmill but does not join it (S2, S3) | 3 | 90 | S2: 7 to 9; S3: 12 |
+| F48 | A fight that reaches round 60 ends in Defeat, no count and no cause shown (S3) | 3 | 95 | 1, three tries |
+| F49 | Letting go of a card plays it at once, with no APPLY (S3) | 3 | 85 | 22 |
+| F50 | A hazard nearly met reports "0% OF THE GOAL" (S3) | 3 | 80 | 12 |
 
 Files: `findings/FNN-*.md`.
 
@@ -141,11 +199,11 @@ Screenshots opened: 29 by the watcher, 128 more by a Sonnet reader that digested
 
 ## Evidence commit last read
 
-`1f3c880` (2026-12-25 19:02 UTC). Series 3 is running: 12 Saint fights, 11 won first try; one loss in 61 rounds in the danger half. Interim numbers are at the end of `series-comparison.md`; findings are updated at the series end.
+`75b64d9` (2026-12-25 20:17 UTC), evidence README first line `STATUS: ALL SERIES COMPLETE`. All 72 tester folders read (S1 24, S2 24, S3 24). The S1 table above is S1 only; S2 and S3 per-tester results are in `series-comparison.md` and the findings.
 
 ## Still unknown
 
-The Saint: two finished attempts, both lost to the Barnacle lock; no win, no retry. So the Saint yardstick (about 70% counting one retry) cannot be judged. Defeat and retry at elites: none happened. Whether Elementalist is meant to stay closed until its relic is found (F31). Whether Clifftop Chapel can be cleared at all (F05). Whether Back, reload, the audio error and the below-the-fold buttons exist on a phone build. Touch feel, sound and phone speed cannot be judged here at all.
+How a human plays any of this on a phone. Win rates: every number here is one or two runs per deck. Defeat and retry at an elite: none happened in 72 runs. The Saint with the cap and real danger. Whether fading THORNS alone (D1) matters. Whether the round limit is meant. Whether Elementalist is meant to stay closed (F31). Sound, touch feel, phone speed.
 
 ## How this is kept
 
@@ -174,3 +232,4 @@ The owner asked the playtest session for two more series after the first, each r
 - Update (owner, 10:45 UTC, relayed): series 1 is being closed with most testers cut off partway. Series 2 is split: 12 testers on today's game, 12 on the game with `adjustments/series-2.md`, all 24 told how to play. Compare the two halves to judge the adjustments, and S1 with the unchanged half to judge what knowing the game does. Series 3 (the playtest session's suggestion, the owner left its design to that session): all 24 play with only the adjustments that beat the unchanged half; if fewer than 6 testers met the Saint in series 2, reaching and fighting him comes first; this watcher may write a better design into `adjustments/series-3.md` with its reason.
 - `adjustments/series-2.md` is `STATUS: READY` (11:20 UTC, after the last full read of series 1). `adjustments/series-3.md` is `STATUS: READY` (15:35 UTC). It asks for a split again: all 24 get the kept fixes (K1 to K6); odd-numbered testers also get two danger changes (D1, D2). A4 is dropped. `series-comparison.md` and `walkthrough.md` hold the series 2 results. The lead applied A1 to A5 as five commits on `playtest/chapter-1-s2-2026-12-25` (`6a96eb5`; 7 files, the ones named in the adjustments file). Series 2 folders: `series-2/testers/`; odd numbers unchanged, even numbers changed; testers are not told which.
 - Stop clock: 3 hours without a commit inside a series; 8 hours between a `SERIES N COMPLETE` and the next series' first commit (watcher default).
+- 20:17 UTC: evidence reads `STATUS: ALL SERIES COMPLETE`. Last full read of series 3 done at `75b64d9`; this README closed. The hourly fallback task is switched off.

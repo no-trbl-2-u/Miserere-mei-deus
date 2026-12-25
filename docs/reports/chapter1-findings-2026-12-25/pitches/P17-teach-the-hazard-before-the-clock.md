@@ -21,6 +21,8 @@ Series: S1. Finding: F05.
 
 - Update (4dd810e): final S1: 21 of about 110 tries cleared; Clifftop Chapel 0 of 15; 14 verdicts name hazards in their top three.
 
+- Update (75b64d9): S3: 12 testers report "0% OF THE GOAL" on a near miss (F50); about 18 of 93 tries cleared.
+
 ## The change
 
 ```

@@ -105,3 +105,42 @@ Read through a Sonnet digest (17 pictures opened by it). D = odd numbers, danger
 - Finding the way: nobody stuck so far. The sea cave is found from the quest line by most ("past the wreck and the moored ship, through the sea cave"). The keep road still costs 15 to 40 minutes (03, 07, 12, 14, 16, 19, 21, 23): "Ready to turn in at The Keep Gate" names a place testers cannot find (F47). The new far-node tip is understood but shows for about a second and covers the quest line.
 - Level up: COMMIT is in view; the MIND row is still cut and no scroll bar shows in the web build (K4's second part did not take effect there).
 - One tester (16) shows a CHAPTER COMPLETE screen, which counts against F45.
+
+## Series 3, final (evidence `75b64d9`, complete 20:17 UTC)
+
+All 24 played K1 to K6. D = odd numbers, also D1 (THORNS fades by a quarter a round) and D2 (LEECH lasts 2 turns). E = even numbers.
+
+| Measure | D (12) | E (12) | Read |
+|---|---|---|---|
+| Finished the chapter | 11 | 11 | 13 lost to the Saint; 20 lost on the keep road |
+| Saint, first try | 11 of 12 | 11 of 11 | yardstick is about 70% with one retry: far too safe |
+| Saint, VITAE lost by winners (median) | about 19% | about 19% | no change |
+| Saint, rounds (median, wins) | 14 | 12 | slightly longer |
+| Defeats | 3 (all 13, round limit) | 0 | F48 |
+| Largest THORNS seen | 44 | 99 | D1 works as built |
+| Elite fights; median VITAE lost | 37; 2.1% | 39; 1.0% | yardstick is about a third |
+| Elites over 15% of VITAE | 5 | 2 | 3 of the 5 are one tester (07) |
+| Fights of 12 rounds or more | 20 of 199 | 11 of 201 | longer, not harder |
+| "Too long" in the top three | 3 | 0 | |
+| "Too easy" in the top three | 7 | 7 | |
+| Noticed the changed card text | 0 | - | |
+| Fun, clarity, difficulty (median) | 7, 4, 3 | 6.5, 5, 3 | |
+| Hazards cleared of tried (hand count) | about 8 of 46 | about 10 of 47 | |
+
+Verdict on the danger changes: D1 and D2 made fights longer and added no danger. One slow deck was pushed past the hidden 60-round limit. Do not keep D2. D1 alone is unproven: it halves the largest thorns and nobody felt it.
+
+## The three series side by side
+
+| Measure | S1 (24, untold, today's game) | S2 unchanged (12) | S2 changed (12) | S3 (24, K1 to K6) |
+|---|---|---|---|---|
+| Finished | 0 | 9 | 11 | 22 |
+| Ended lost on the map | 9 | 2 | 1 | 1 |
+| Saint first try | 0 of 2 | 6 of 10 | 11 of 11 | 22 of 23 |
+| Defeats | 3 | 3 | 0 | 3 (one tester, round limit) |
+| Hunting for COMMIT | 23 | 10 | 0 | 0 |
+| Finding the way in top three | 19 | 11 | 11 | 23 |
+| Fun, clarity, difficulty | 6, 4, 3 | 6, 4, 3 | 6, 4.5, 3 | 7, 4.5, 3 |
+
+Read: each fix removed the thing it aimed at (Barnacle lock, COMMIT hunt, dead end at step 1). None moved clarity or difficulty. With the blockers gone, every tester reaches the keep road and the map becomes everyone's complaint.
+
+Caution: 2 single runs per deck family per half. These are patterns, not win rates.

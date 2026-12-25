@@ -37,6 +37,8 @@ Series: S1. Findings: F16, F10.
 
 - Update (2965330): S2, 1 h 45 min: the gap between halves closed (6 of 12 against 7 of 12 past step 1). The two text lines help early; the sealed-road message and the missing marker still lose testers in both halves.
 
+- Update (75b64d9): S3: with the route in the quest line and the turn-in place named, 22 of 24 finish, yet 23 of 24 still put finding the way in their top three. Words are not enough; the map has to show the target and the roads.
+
 ## The change
 
 1. Quest node glows or carries a pennant; if off screen, an arrow at the screen edge points to it.

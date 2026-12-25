@@ -9,4 +9,5 @@
 - Proof: the three pictures above (read by a Sonnet reader; not opened by the watcher).
 - Update (5e17721): S2: all 12 who beat the Saint got XP +1280 and jumped to level 13 to 16. 18 asks for "XP spread not 1280 lump".
 - Update (87a6d8f): S2 final: all 20 who beat the Saint.
+- Update (75b64d9): S3: every Saint winner again gained 1,280 XP ([01 shot 151](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/01-defender-a/shots/151-fight-boss-end.webp): level 15).
 - Against it: one tester; the chapter end may show at the turn-in, which 08 had not reached at this commit. The level jump may be intended as the chapter's payout.

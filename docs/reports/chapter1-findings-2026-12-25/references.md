@@ -447,6 +447,40 @@ Last read of series 2 (S2). Read through a Sonnet digest of all 24 final verdict
 | [13 shots/145-barnacle-softlock.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/87a6d8f/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/13-saver/shots/145-barnacle-softlock.webp) | F37, P15 |
 | [21 shots/079-map-zoom-windmill.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/87a6d8f/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/21-navigation/shots/079-map-zoom-windmill.webp) | F47 |
 
+## Evidence (S3), commit 75b64d9
+
+Series 3, complete (24 testers; odd numbers danger half, even numbers fixes only). Read through two Sonnet digests; pictures 13/130 and 16/081 opened by the watcher, the others by the digest.
+
+| Source | Used by |
+|---|---|
+| [01 shots/151-fight-boss-end.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/01-defender-a/shots/151-fight-boss-end.webp) | F44 |
+| [01 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/01-defender-a/ux.md) | F50 |
+| [01 verdict.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/01-defender-a/verdict.md) | F49, P09 |
+| [03 shots/143-saint-204-saint-204-after-leech-stack.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/03-blood-price-a/shots/143-saint-204-saint-204-after-leech-stack.webp) | F03, F37 |
+| [05 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/05-merciful-a/ux.md) | F50 |
+| [07 shots/151-combat-boss-repaid-lethal.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/07-elementalist-a/shots/151-combat-boss-repaid-lethal.webp) | F37 |
+| [09 shots/143-combat-saint-t19.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/09-cautious/shots/143-combat-saint-t19.webp) | F37 |
+| [10 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/10-reckless/ux.md) | F49 |
+| [13 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/13-saver/fights.csv) | F46, F48 |
+| [13 shots/130-saint-defeat-screen.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/13-saver/shots/130-saint-defeat-screen.webp) | F48, P18 |
+| [13 shots/133-saint-warn-intent.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/13-saver/shots/133-saint-warn-intent.webp) | F37, F48 |
+| [13 shots/134-saint-defeat2.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/13-saver/shots/134-saint-defeat2.webp) | F48 |
+| [13 shots/137-saint-defeat3.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/13-saver/shots/137-saint-defeat3.webp) | F48 |
+| [13 verdict.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/13-saver/verdict.md) | F48 |
+| [14 shots/120-story-chapter-end.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/14-spender/shots/120-story-chapter-end.webp) | F45 |
+| [16 shots/081-chapter-end-next-map-end.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/16-skips-text/shots/081-chapter-end-next-map-end.webp) | F45 |
+| [17 verdict.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/17-genre-expert/verdict.md) | F49, P09 |
+| [19 shots/112-levelup-ascend.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/19-small-phone/shots/112-levelup-ascend.webp) | F09, P02 |
+| [19 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/19-small-phone/ux.md) | F49 |
+| [20 shots/104-levelup-body-added.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/20-readability/shots/104-levelup-body-added.webp) | F09, P02 |
+| [21 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/21-navigation/ux.md) | F50 |
+| [23 shots/149-hazard-chapel-result.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/23-breaker-reload/shots/149-hazard-chapel-result.webp) | F50, P17 |
+| [24 verdict.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/75b64d9/docs/reports/chapter1-playtest-2026-12-25/series-3/testers/24-breaker-input/verdict.md) | F49, P09 |
+
+## Game code read for F48
+
+- `axiomancer-mechanics/src/Combat/combat.engine.ts` lines 118 and 2131 (round limit). Used by F48, P18.
+
 ## Game docs and code (cause only)
 
 | Source | Used by |

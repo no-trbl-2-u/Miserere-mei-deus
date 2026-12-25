@@ -2,7 +2,7 @@ Title: Barnacles must not be able to fill the whole hand
 Summary: A tester ended with seven Barnacles, no other card and no way to finish or leave the fight, because Barnacles hold hand slots and only fall off when a body die pays for a card. Keep at least one draw each turn (or cap Barnacles in hand at three), and say the counter on the card.
 Kind: bug
 Effort: small
-Confidence: 97
+Confidence: 95
 Best picture: docs/reports/chapter1-playtest-2026-12-25/testers/15-new-to-deckbuilders/shots/068-combat-softlock-seven-barnacles.webp
 
 Series: S1. Findings: F37, F23.
@@ -24,6 +24,8 @@ Series: S1. Findings: F37, F23.
 - Update (e446b9f): both finished Saint fights of series 1 were lost to this lock (04, 22).
 
 - Update (2965330): S2: with the cap, the first tester to fight the Saint won first try (08), after one turn with a hand of one Barnacle.
+
+- Update (75b64d9): S3: cap of 3 for all 24, Saint 22 of 23 on the first try; the three losses are the round limit, not Barnacles. The cap is proven; the Saint now needs another source of danger.
 
 ## The change (pick one)
 

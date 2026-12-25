@@ -2,7 +2,7 @@ Title: Lift the card under the finger, and always confirm a play
 Summary: Eleven testers grabbed the wrong card from the overlapping hand, and four put the self-harming Rose Wrap into play by accident because a no-die drag plays at once. Lift the touched card clear of its neighbours, and give free plays the same APPLY step as die plays.
 Kind: UX
 Effort: medium
-Confidence: 85
+Confidence: 90
 Best picture: docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/013-fight1-quay-crab-start.webp
 
 Series: S1. Findings: F02, F26.
@@ -16,6 +16,8 @@ Series: S1. Findings: F02, F26.
 - Update (3100a6d): 19 of 24 testers now; Rose Wrap by accident for 6. A drag-up also plays free at once with a matching die live ([20 shot 085](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/3100a6d/docs/reports/chapter1-playtest-2026-12-25/testers/20-readability/shots/085-fight4-bash-autoplayed.webp)). Several staged cards cover the foe (F33).
 
 - Update (d5502c6): the last card in hand plays free the moment it is dragged up, even with a live die (20 three times, 15, 23).
+
+- Update (75b64d9): S3: 22 of 24 report a card played on release with no APPLY (F49).
 
 ## The change
 
