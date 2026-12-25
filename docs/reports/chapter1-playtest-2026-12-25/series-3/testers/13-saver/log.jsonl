@@ -4445,3 +4445,6 @@
 {"t":"2026-12-25T18:40:13.990Z","screen":"/death-return","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:40:17.209Z","screen":"/death-return","action":"wait","args":["3000"]}
 {"t":"2026-12-25T18:40:17.270Z","screen":"/death-return","action":"look","args":[]}
+{"t":"2026-12-25T18:40:31.904Z","screen":"/death-return","action":"tap","args":["CONTINUE"]}
+{"t":"2026-12-25T18:40:35.677Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:40:35.807Z","screen":"/exploration","action":"look","args":[]}
