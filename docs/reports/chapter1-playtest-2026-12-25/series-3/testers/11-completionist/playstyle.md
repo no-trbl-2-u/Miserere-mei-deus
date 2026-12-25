@@ -12,4 +12,5 @@
 - How changed: from "see every node" to mostly re-walking the map once all nodes were seen. Rest was rarely needed.
 - Reload: once (19:27 UTC), to test the refused road. Save kept.
 - Screenshot cap of 150 reached; later evidence is from log.jsonl.
-- End: 2026-12-25 about 19:30 UTC (about 2.8 hours). Ended: truly stuck, Chapter 1 NOT finished (quest step 3, Keep Gate). Defeats: 0.
+- First stop (19:25 UTC): declared stuck at the Keep Gate road. Wrong. Sent back once by the lead.
+- End: 2026-12-25 about 19:55 UTC (about 3.2 hours). Ended: Chapter 1 FINISHED, boss beaten. Defeats: 0.

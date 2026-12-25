@@ -23,3 +23,6 @@
 
 ## T8 The elite rematch was the only close fight
 - Glass-Boy rematch, 240 VITAE, level 8: I kept 205+ VITAE, but a large attack was signalled with the foe at 3 VITAE. Row "rematch on Lighthouse Path".
+
+## T9 Boss was long, not dangerous
+- The Saint Beneath, 640 VITAE, player level 10: 19 rounds, 242 to 197. Leech, thorns and Steady Pulse outran it. Barnacle cards clogged the hand but never threatened the run. Gave about 6 levels at once (10 to 16), with nothing left in the chapter to use them on.

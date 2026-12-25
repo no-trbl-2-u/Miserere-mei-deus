@@ -106,8 +106,11 @@ D33. Black road to the keep refused every tap. Reloaded once (driver command, sa
 5. Spend level points mostly on HEART.
 6. To find the fishermen: The Wreck, then east to the Moored Ship, then up to the Sea Cave Mouth.
 7. Elites come back; they are worth the XP.
-8. Keep Gate: I did not get in. No route to advise.
+8. Keep Gate: from the node EAST of the windmill, pan west and take the black road (West Cliff Road, rest; Keep Causeway, elite; Keep Gate).
+9. Boss (640 VITAE): Rose Wrap early, thorns and LEECH do most of the work; Word before every big DEAL; guard on the skull turns.
+10. After the boss: River Bridge, turn in, then the Far Bank.
 D34. Sent back by the lead. From the node east of the windmill, after panning right, the black road node was lit: The West Cliff Road. My B4 was wrong. Took upgrade (Blow+) over sleep.
 D35. Level 10: HEART 10.
 D36. Keep Gate: turned in The Paid Key, wore Mirror Brooch, accepted The Saint Beneath.
 D37. Beat The Saint Beneath. Reward card skipped. Next: turn in at River Bridge.
+D38. Turned in at River Bridge, took Scavenger's Coat to the satchel, crossed to the Far Bank. Chapter 1 ended. STAY at the Charcoal Wood prompt. (D33 was wrong: the road was not stuck.)
