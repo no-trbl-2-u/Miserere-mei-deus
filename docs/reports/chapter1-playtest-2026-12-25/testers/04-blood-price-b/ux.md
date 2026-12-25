@@ -1,0 +1,8 @@
+# UX
+1. [3] Combat: the dove button under Conviction has no label; one tap spends 4 Conviction, no confirm, hold shows nothing. Expected a description. shots/025. Fix: label + hold text.
+2. [3] Combat, staging a card with a die: the APPLY button is drawn behind the hint line ("the foe shows its next move...") and sometimes unreadable; its height moves between turns (y343 to y400); a tap near it opened the MOMENTUM help. shots/022, 026. Fix: hide hint while staged, fixed APPLY position.
+3. [2] Combat: intent icon (sword/skull) gives nothing on tap or hold. Fix: show the number and effect.
+4. [2] Deck screen: long-press opens nothing until release; tap expands. Map nodes have no hold info.
+## Delights
+- Painted foe art, readable status popups (LEECH, WARD, MERCY, VULNERABLE) in plain words.
+- Card zoom shows both no-die and +die values.
