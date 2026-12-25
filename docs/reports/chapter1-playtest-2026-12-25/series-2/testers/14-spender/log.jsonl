@@ -692,3 +692,7 @@
 {"t":"2026-12-25T11:45:55.360Z","screen":"/blacksmith","action":"wait","args":["2000"]}
 {"t":"2026-12-25T11:46:01.126Z","screen":"/blacksmith","action":"tap","args":["PAY AND POCKET THEM"]}
 {"t":"2026-12-25T11:46:04.357Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:46:07.877Z","screen":"/village","action":"shot","args":["village","leave"],"file":"shots/033-village-leave.webp"}
+{"t":"2026-12-25T11:46:07.925Z","screen":"/village","action":"tap","args":["TAKE THE ROAD"]}
+{"t":"2026-12-25T11:46:11.764Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:46:12.177Z","screen":"/exploration","action":"look","args":[]}
