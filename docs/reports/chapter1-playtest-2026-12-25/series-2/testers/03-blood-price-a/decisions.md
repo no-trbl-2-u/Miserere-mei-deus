@@ -9,3 +9,7 @@
 ## Field Road (Coralback, 69)
 - Held Full Tally for bigger VITAE loss; never needed it. Stacked LEECH (passes WARD 15); LEECH 11 finished it. Again: yes.
 - Reward: Salve / Open the Wound (SACRIFICE 4, DRAW 3) / Draw the Fever. Took Open the Wound (Blood Price persona). 
+## Quay End (Net-Mender, 81)
+- Rose Wrap early, LEECH stacking, Word before Full Tally: Full Tally hit 30 (lost VITAE 8 to 11, VULNERABLE). Again: yes, this is the line.
+- Spare or Finish: Finish (XP + card for the deck over a bigger wage). Unsure; not tried Spare.
+- Reward: Scarred Resolve / Cornered / Slow Drip. Took Slow Drip (Blood Price global).

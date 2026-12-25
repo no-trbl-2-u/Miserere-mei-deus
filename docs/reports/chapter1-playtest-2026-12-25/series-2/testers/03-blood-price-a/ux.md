@@ -11,3 +11,6 @@
 ## Delights
 - "BARNACLE 1 if WARD holds" on the foe pane: clear stake (shot 015 area, turn 3).
 - Victory flavor text and engraved art.
+## Delights
+- TANGLE explains itself: "tangled, the next cards cannot use their FREE line, pay with a die" (shot 020).
+- Full Tally payoff (30 dmg from VITAE lost) felt great.
