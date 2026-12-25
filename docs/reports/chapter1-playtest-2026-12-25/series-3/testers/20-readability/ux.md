@@ -47,3 +47,5 @@ Delights: cutscene narration is large, high-contrast on parchment (shots/008-010
 - delight | Failed hazard still pays (+8 XP, 2 Greater Healing Potions, -4 VITAE) and says "66% of the goal". SEEN /hazard result.
 - 3 | Die colors do not say their type: red die = BODY, blue = MIND, purple = HEART. I learned it only from the "APPLY · X DIE" button. No legend on the combat screen. SEEN log 18:00-18:20Z. Fix: print the stat letter or icon large on each die.
 - delight | Rejected second die says "Blow+ already holds a die — tap it to unstage first". Clear.
+- 2 | Level-up: MIND row clipped by a fixed panel edge at 390x844 (y 450-500), and no line says what HEART/BODY/MIND do; only MAX VITAE +6 appears after picking. SEEN log 18:22Z. Fix: one-line effect per stat; let the list scroll visibly.
+- 2 | TANGLE state reads "0 q 2 plays left" style small text at ~8 px over the enemy art; cards then stamp CAN'T PLAY (that stamp is clear). SEEN log ~18:30Z. Fix: larger counter near the hand.
