@@ -13,3 +13,10 @@
 
 ## Reward 2
 - Options: Scarred Resolve (GUARD = missing VITAE), Cracking Swing (DISCARD 2, VULNERABLE 105%, DEAL 4), Shield Bash (DISCARD 1, GUARD 8, DEAL = your GUARD). Picked Shield Bash: attack and defence in one card. Again: yes.
+
+## Fight 3 (Net-Mender, 81)
+- Word on the Heart die early (35% vulnerable), then free cards to raise Guard, then Shield Bash with the gold die: one play took 55 to 27. Again: yes, this was the best play of the run so far.
+- Banked die ("+1 BANKED") appeared unexplained; used on Draw the Fever.
+
+## Reward 3
+- Options: Dawn Bulwark (Radiance 10, Guard 5), Raised Stakes (double next SACRIFICE), Open the Wound (SACRIFICE 4, DRAW 3). Picked Dawn Bulwark: heal + damage + guard. Note: radiance does nothing at full VITAE, so it is weak early. Unsure.

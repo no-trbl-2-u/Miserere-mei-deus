@@ -26,3 +26,8 @@
 14. [sev 3] Blank dice (hollow ring) are only dimmed; nothing says "blank". In fight 2 turn 1 three of four dice were unusable with no explanation. SEEN shots/050.
 15. [sev 2] Status "intensity 10 · 0 turns left" on the foe's WARD reads as contradictory. SEEN log.
 16. [sev 2] Two staged cards are possible; a die drops on one of them without choice, and dragging the die between them does nothing. SEEN shots/052 area, log.
+
+## More (fight 3)
+17. [sev 3] Momentum: HEART die then BODY die lit only one node, no surge; player cannot tell whether the die colour or card colour counts. SEEN shots/061 area.
+18. [sev 2] A foe healing (27 to 33 between turns) has no on-screen message. SEEN log.
+19. [sev 2] "+1 BANKED" die appears without explanation. SEEN shots/banked-die.
