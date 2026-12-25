@@ -87,6 +87,7 @@ deadline; past it, or past
 
 - **323.8** · attended: T's first pair-bridge ballot, the Defender and Blood Price (LS1h) · since: 2026-12-21 · until: T's word · max_age: 60d
 - **323.9** · held: T pitches a fresh fifth family once Chapter 1 is complete (T, 2026-12-21) · since: 2026-12-21 · until: T's word · max_age: 60d
+- **336.7** · attended: T tries the new satchel on a phone (SW1g) · since: 2026-12-24 · until: T's word · max_age: 60d
 
 ## Specs
 
@@ -102,6 +103,7 @@ deadline; past it, or past
 | 323 | Card sessions: the four live families made whole, then the first pair bridge, then a fifth family | [323-ls1-card-sessions.md](323-ls1-card-sessions.md) | planned (T's stand-in, 2026-12-21; T merges) | 2 left |
 | 321 | Enemies for Chapters 2 to 4, three lords, and the Act Boss | [321-en4-enemies-ch2-4-act-boss.md](321-en4-enemies-ch2-4-act-boss.md) | planned (T answered 2026-12-21; T's merge approves) | 1 left |
 | 322 | The labyrinth becomes the vault: the maze behind the sealed door, re-themed | [322-lb1-labyrinth-vault.md](322-lb1-labyrinth-vault.md) | planned (held: T's 2026-12-09 hold until Act 2) | 5 left |
+| 336 | The satchel window: five panes of worn gear over a lightly ruled grid | [336-sw1-satchel-window.md](336-sw1-satchel-window.md) | planned (T, 2026-12-24; T's merge approves) | 7 left |
 
 ## How the loop reads this folder
 
