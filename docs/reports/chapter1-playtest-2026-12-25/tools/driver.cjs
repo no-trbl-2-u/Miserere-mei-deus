@@ -196,6 +196,14 @@ async function serve() {
         }
         await touch('touchEnd');
     }
+    // Two fingers around x,y; scale below 1 zooms out, above 1 zooms in.
+    async function pinch(x, y, scale) {
+        const from = scale < 1 ? 120 : 50;
+        const send = (type, d) => cdp.send('Input.dispatchTouchEvent', { type, touchPoints: type === 'touchEnd' ? [] : [{ x: x - d, y, id: 1 }, { x: x + d, y, id: 2 }] });
+        await send('touchStart', from);
+        for (let i = 1; i <= 12; i++) { await send('touchMove', from * (1 + ((scale - 1) * i) / 12)); await sleep(30); }
+        await send('touchEnd');
+    }
     async function point(args) {
         if (args.length >= 2 && !isNaN(args[0]) && !isNaN(args[1])) return [Number(args[0]), Number(args[1])];
         const want = String(args[0]).toLowerCase();
@@ -219,6 +227,7 @@ async function serve() {
         else if (c === 'doubletap') { const [x, y] = await point(a); await page.touchscreen.tap(x, y); await sleep(80); await page.touchscreen.tap(x, y); }
         else if (c === 'hold') { const [x, y] = await point(a); const ms = Number((isNaN(a[0]) ? a[1] : a[2]) || 800); await touch('touchStart', x, y); await sleep(ms); note = await see(); await touch('touchEnd'); note = `while held:\n${note}\nafter release:`; }
         else if (c === 'drag') { await drag(...a.map(Number)); }
+        else if (c === 'pinch') { await pinch(Number(a[0]), Number(a[1]), Number(a[2])); }
         else if (c === 'type') { await page.keyboard.type(a.join(' ')); }
         else if (c === 'key') { await page.keyboard.press(a[0]); }
         else if (c === 'wait') { await sleep(Number(a[0] || 1000)); }
@@ -246,7 +255,7 @@ async function serve() {
         else throw new Error(`unknown command ${c}`);
         if (c !== 'see') log({ action: c, args: a, ...(c === 'shot' ? { file: note.split(' ')[0] } : {}) });
         if (quiet) return note;
-        if (['tap', 'doubletap', 'drag', 'hold', 'type', 'key'].includes(c)) await sleep(700);
+        if (['tap', 'doubletap', 'drag', 'pinch', 'hold', 'type', 'key'].includes(c)) await sleep(700);
         return note ? `${note}\n${await see()}` : await see();
     }
 

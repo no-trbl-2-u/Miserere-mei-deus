@@ -28,6 +28,7 @@ One command per call, or several after `do`, split by `;`. Quote the whole `do` 
 | `tap "text" [nth]` / `tap x y` | touch tap |
 | `doubletap`, `hold x y [ms]` | double tap; long press (prints the screen while held) |
 | `drag x1 y1 x2 y2 [ms]` | touch drag; also how to scroll |
+| `pinch x y scale` | two-finger zoom; 0.5 zooms out, 2 zooms in |
 | `type text`, `key Enter` | keyboard |
 | `wait ms`, `reload`, `back`, `forward`, `reopen` | reopen closes the browser and opens it again, save kept |
 | `note "text"` | writes your reason into `log.jsonl` |
