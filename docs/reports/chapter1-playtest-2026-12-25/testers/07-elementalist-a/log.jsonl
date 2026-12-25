@@ -3989,3 +3989,36 @@
 {"t":"2026-12-25T10:35:25.006Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T10:35:25.219Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:35:27.304Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:35:30.888Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:35:38.633Z","screen":"/exploration","action":"tap","args":["94","416"]}
+{"t":"2026-12-25T10:35:41.537Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:35:41.764Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:35:43.844Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:35:44.158Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:35:47.576Z","screen":"/exploration","action":"tap","args":["232","466"]}
+{"t":"2026-12-25T10:35:50.453Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:35:50.748Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:35:52.926Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:35:53.203Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:35:55.623Z","screen":"/exploration","action":"tap","args":["266","486"]}
+{"t":"2026-12-25T10:35:58.516Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:35:58.738Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:36:00.806Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:36:01.324Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:36:03.355Z","screen":"/exploration","action":"tap","args":["199","456"]}
+{"t":"2026-12-25T10:36:05.738Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:36:07.860Z","screen":"/exploration","action":"note","text":"Riverbank treasure"}
+{"t":"2026-12-25T10:36:08.132Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:36:12.854Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:36:12.891Z","screen":"/cache","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:36:15.111Z","screen":"/cache","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:36:15.139Z","screen":"/cache","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:36:17.858Z","screen":"/cache","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:36:20.670Z","screen":"/cache","action":"note","text":"Riverbank: take goods"}
+{"t":"2026-12-25T10:36:20.696Z","screen":"/cache","action":"tap","args":["316","502"]}
+{"t":"2026-12-25T10:36:23.915Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:36:23.982Z","screen":"/cache","action":"shot","args":["treasure","riverbank"],"file":"shots/144-treasure-riverbank.webp"}
+{"t":"2026-12-25T10:36:24.101Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:36:28.021Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:36:28.267Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:36:30.343Z","screen":"/exploration","action":"wait","args":["1200"]}
