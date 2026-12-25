@@ -116,3 +116,7 @@
 ## D43 Boat Sheds chest
 - Pick: card -> got Bloodletting (off-plan for Merciful). No decline offered. Again? No; take shillings.
 
+
+## D44 West Cliff Road rest
+- Options: sleep (VITAE already full) / upgrade. Pick: upgrade Vigil -> Vigil+ (MERCY 1->2, HEAL 1->3). Again? Yes.
+
