@@ -53,3 +53,4 @@
 - Would do again: removals yes. Skipped gear: none Defender.
 ## H2 Back Lanes hazard (FORCE 18, ESCAPE 4)
 - Picked: blue die on Sure Footing, purple on Read the Wind; APPLY taps did not register; confirmed with free cards. Fell short 66%, -4 VITAE.
+## D12 Reward (Coralback 3): Spread the Mantle / Steady Pulse / Draw the Fever. Picked nothing (no Defender). Level 4: HEART.
