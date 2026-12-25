@@ -40,3 +40,9 @@
 
 ## 13. Card reward 5
 - Purifying Light, Riposte, Brimming: no VITAE cost. Took nothing.
+
+## 14. Fight 6, Brine-Widow (L5, 105)
+- Rose Wrap x2 permanent, Thorns about 15, Thornwall guard. Win in 5 turns. Again: yes.
+
+## 15. Card reward 6
+- Salve, Thorn Lash, Scarred Resolve (GUARD = missing VITAE). Picked Scarred Resolve: scales with VITAE paid.

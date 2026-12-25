@@ -20,3 +20,5 @@
 
 11. [sev 2] Level-up: the COMMIT button sits below the fold with nothing showing the page scrolls; I believed there was no confirm and tried to leave. SEEN shots/065 and 066 (no COMMIT), 067 (after scrolling).
 12. [sev 1] Staging a card and then a die works, but a card keeps no die if it was not staged first: "no staged card can take this die". Clear message. SEEN log, fight 4.
+
+13. [sev 2] After a level-up victory, the card-reward TAKE CARD button falls below the fold with no scroll hint. SEEN shots/085-style screen at fight 6; log (tap "TAKE CARD" failed: no visible text).
