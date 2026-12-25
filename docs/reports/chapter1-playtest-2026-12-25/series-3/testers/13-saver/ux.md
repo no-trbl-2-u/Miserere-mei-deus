@@ -14,3 +14,5 @@
 - [sev 3] Hazard: APPLY on a staged card locks it even when the die drag failed, with no undo. Cost me the pass (25/27). Fix: warn "no die on this card" or allow unlock before CONFIRM.
 - [sev 3] Hazard: 60s clock with drag+drag+APPLY per card is tight; the card effects (reroll, draw) are explained nowhere on screen. 
 - [delight] Fell-short still paid potions and lost nothing.
+- [sev 3] Hazard: dropping a die on a staged card often does not register and nothing says why (wrong colour?). APPLY stays lit but does nothing (Back Lanes, shots backlanes-board). Die icons on cards and dice are hard to match at a glance.
+- [sev 2] Hazard rules card can be tapped past by an ordinary screen tap, so the 60 s clock starts before reading.

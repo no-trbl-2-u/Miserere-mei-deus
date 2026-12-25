@@ -36,3 +36,7 @@
 ## 11. Ruby Signet: wear or satchel
 - Options: WEAR IT NOW / TO THE SATCHEL.
 - Picked: wear. +5 HEART scales LEECH. (Signature needs SACRIFICE; useless for me.) Again: yes.
+## 12. Hazard: Back Lanes (risk route F18/E4, 60 s)
+- Options: stage free/powered cards with 2 dice + 1 X; convert-X card.
+- Picked: Sure Footing + Read the Wind free (got ESCAPE 4), then Iron Grip + Dead-Man free. APPLY with a die never registered for me. Fell short 66%.
+- Result: -4 VITAE, +8 XP, 2 Minor Healing Potions. Again: no, but net positive for a saver.
