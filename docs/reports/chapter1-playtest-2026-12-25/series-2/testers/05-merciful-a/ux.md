@@ -18,6 +18,7 @@
 | 3 | map | know how to reach a quest goal | no marker or route to the dark tower; nodes not adjacent give no response, so finding it is trial taps (SEEN, many minutes after quest 1) | 073 | quest marker on map; panel for any seen node |
 | 3 | reward | wearing a quest relic keeps my family offered | after Ruby Signet the reward read "Blood Price set, 1 of 5" and had no Merciful card (SEEN, shot reward9) | 075 | say on WEAR IT NOW that it changes the draft |
 | 2 | combat | Shared Mending / heal-scaled cards at full HP | HEAL-scaled cards and RADIANCE do nearly nothing at full VITAE; no warning (SEEN fight 9) | - | show the live number on the card |
+| 2 | village | back to village after leaving via bottom nav | tapping memoir/map from the village leaves it; no way back in without walking away and returning (SEEN) | - | tap own node to re-enter |
 ## Delights
 - Quest reward screen previews the stat delta and signature before WEAR.
 - Card preview with NO DIE vs +DIE lines and keyword gloss (shot mended-wrath).
