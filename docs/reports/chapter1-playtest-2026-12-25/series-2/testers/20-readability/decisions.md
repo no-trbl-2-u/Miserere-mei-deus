@@ -26,3 +26,6 @@ Options: Mended Wrath, Searing Mend, Thorn Lash. Took Thorn Lash (THORNS fits Ro
 
 ## D9. The Wreck hazard (Force+Escape 27, 60 s)
 Options: any order of five cards, two dice (gold, red). Unbroken Oath with gold (12, draws), Iron Grip with red (9), Sure Footing free (4), Headlong Dive free (2) = 27 exactly, 27 s left. Cleared. Again: yes.
+
+## D10. Moored Ship rest
+Options: heal 4 or upgrade. Upgrade Siphon to ++ (LEECH 5 to 6). Again: yes.
