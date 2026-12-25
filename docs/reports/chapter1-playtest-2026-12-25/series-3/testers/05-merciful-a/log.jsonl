@@ -2765,3 +2765,36 @@
 {"t":"2026-12-25T18:09:32.784Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T18:09:33.397Z","screen":"/exploration","action":"shot","args":["map","cliff"],"file":"shots/054-map-cliff.webp"}
 {"t":"2026-12-25T18:09:33.505Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:09:44.308Z","screen":"/exploration","action":"tap","args":["179","379"]}
+{"t":"2026-12-25T18:09:46.200Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:09:46.985Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 200; tap 120 389; wait 900; see"}
+{"t":"2026-12-25T18:09:47.122Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:09:50.218Z","screen":"/exploration","action":"tap","args":["120","389"]}
+{"t":"2026-12-25T18:09:52.175Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:09:52.854Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:09:55.068Z","screen":"/exploration","action":"note","text":"Cliff Road rest, toward the dark tower"}
+{"t":"2026-12-25T18:09:55.448Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:09:59.169Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:10:01.049Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:10:04.769Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:10:04.871Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:10:07.878Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T18:10:10.611Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:10:10.725Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:10:13.570Z","screen":"/rest","action":"tap","args":["118","565"]}
+{"t":"2026-12-25T18:10:14.993Z","screen":"/rest","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:10:15.114Z","screen":"/rest","action":"tap","args":["118","565"]}
+{"t":"2026-12-25T18:10:16.545Z","screen":"/rest","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:10:16.682Z","screen":"/rest","action":"tap","args":["118","565"]}
+{"t":"2026-12-25T18:10:18.110Z","screen":"/rest","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:10:20.415Z","screen":"/rest","action":"tap","args":["118","565"]}
+{"t":"2026-12-25T18:10:21.843Z","screen":"/rest","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:10:21.947Z","screen":"/rest","action":"tap","args":["118","565"]}
+{"t":"2026-12-25T18:10:23.374Z","screen":"/rest","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:10:23.499Z","screen":"/rest","action":"tap","args":["118","565"]}
+{"t":"2026-12-25T18:10:24.928Z","screen":"/rest","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:10:28.444Z","screen":"/rest","action":"note","text":"upgrade Overflowing Cup to ++ (boss prep)"}
+{"t":"2026-12-25T18:10:30.484Z","screen":"/rest","action":"hold","args":["195","666","2000"]}
+{"t":"2026-12-25T18:10:34.203Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:10:34.327Z","screen":"/rest","action":"tap","args":["195","261"]}
+{"t":"2026-12-25T18:10:38.322Z","screen":"/exploration","action":"wait","args":["3000"]}
