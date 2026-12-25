@@ -23,3 +23,5 @@
 ## 8. HONE is silent about value: it took a full-screen confirm per face (sev 2)
 - 9 hones = 9 "GOOD" dialogs. Fix: hone without a modal, or show the face change in place.
 - Map: the road west leaves from the junction node but runs right behind the windmill node, so it reads as joined to the windmill. Severity 2. shot 112. Fix: route edges around other nodes.
+- Delight: potion confirm shows the exact result (175 -> 195) and the below-half bonus. shot 144.
+- Barnacles fill the hand: unplayed cards are not discarded, so dead cards block draws; how to SCRAP them was not findable (dragged to 6 places, no SCRAP target seen). Severity 3. shot 146. Fix: visible SCRAP target; show it on the Barnacle.

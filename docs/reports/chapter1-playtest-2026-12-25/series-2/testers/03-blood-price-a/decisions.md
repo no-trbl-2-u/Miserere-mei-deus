@@ -72,3 +72,9 @@
 ## Keep Gate (quest 3)
 - TURN IN: +20 XP, Mirror Brooch (relic, +5 Mind, Borrowed Light: REFLECT 50%). Wear now (free slot). ACCEPT step 4 "The Saint Beneath" (reward Scavenger's Coat).
 - Delight: the serjeant's bread-through-the-grate story lands well (shot 136).
+
+## Boss: The Saint Beneath (640)
+- Turn 1: Word, Binding Vow, Open Vein, Blood for Blood X=12 (64 damage). Then 4 turns nearly dead: 3 Barnacles clogged the hand, no die fit. Slow Drip++ arrived turn 4; LEECH 7 to 25. Finish: Open Vein, Shared Wound (VULNERABLE 361%), Full Tally. Win, lowest VITAE 121, about 8 turns (count from my end-turn log).
+- Again: yes. Slow Drip first, hold Full Tally for a stacked VULNERABLE.
+## Reward
+- Sanctuary / Not Yet / Absolve at Dawn (all Merciful). Pick: take nothing. Persona: Blood Price only.
