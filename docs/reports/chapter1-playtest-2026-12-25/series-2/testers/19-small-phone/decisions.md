@@ -46,3 +46,8 @@ Nothing (deck stays 11).
 Options: lane-less gear (Bulwark Mace, Flame Guard), shop cards, remove a card (5), anvil HONE (3 each) / TEMPER (5) / upgrade (5), rest.
 Picked: remove a Ward (5); HONE every die to 1 miss face (9 hones, 27); upgrade Draw the Fever (5). 26 kept.
 Result: all four dice 5/6 live. Again: yes, the best buy in the chapter so far.
+
+## 16. Cliff Road rest
+Heal 13 or free upgrade. Upgrade Siphon (+1 LEECH). Again: yes.
+## 17. Elite reward (Wrecker)
+3 rares or "upgrade instead". Upgraded Siphon again (++). LEECH stacks to 31 per turn. Again: yes.

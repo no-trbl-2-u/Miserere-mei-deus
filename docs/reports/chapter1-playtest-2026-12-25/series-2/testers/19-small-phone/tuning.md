@@ -3,3 +3,4 @@
 - Fights 1-6 (levels 1-2): no foe cost more than 10 VITAE; LEECH alone outpaces them (fights.csv rows 1-6). Too easy, and 5-7 rounds of free-line plays drags.
 - Coralback met three times in seven fights (levels 2, 4, 5): samey.
 - After honing, turns with all four dice live are common; fights end with VITAE near full (fights.csv rows 6-7). No danger.
+- Wrecker (elite, level 7, 240 VITAE) fell to a level 4 in 7 rounds, losing 2 VITAE net: LEECH reached 31 a turn and never decays. LEECH potency is the run's balance problem (fights.csv row "The Wrecker").
