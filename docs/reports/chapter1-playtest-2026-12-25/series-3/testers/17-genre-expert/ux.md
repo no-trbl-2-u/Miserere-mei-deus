@@ -41,3 +41,7 @@
 
 ## Delights
 - Spare/Finish screen and the damage-by-card summary (shot 081) are excellent: it showed Draw the Fever as best card.
+
+## 9. Rest respawn is a surprise (severity 2)
+- Screen: rest result: "The Cave Choir is back at The Sea Cave." No rule on screen or in the how-to says resting respawns foes.
+- Fix: say it on the rest choice before sleeping.

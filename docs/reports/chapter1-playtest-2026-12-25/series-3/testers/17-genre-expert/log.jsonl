@@ -2392,3 +2392,39 @@
 {"t":"2026-12-25T17:52:42.881Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:52:42.882Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:52:47.212Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:52:54.821Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:52:56.836Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:52:57.616Z","screen":"/exploration","action":"pinch","args":["195","300","0.6"]}
+{"t":"2026-12-25T17:52:59.942Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:53:00.141Z","screen":"/exploration","action":"shot","args":["map","cliff"],"file":"shots/082-map-cliff.webp"}
+{"t":"2026-12-25T17:53:04.562Z","screen":"/exploration","action":"tap","args":["105","353"]}
+{"t":"2026-12-25T17:53:06.188Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:53:08.358Z","screen":"/exploration","action":"note","text":"Cliff Road rest: card upgrade at full VITAE"}
+{"t":"2026-12-25T17:53:08.547Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:53:13.264Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:53:14.887Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T17:53:16.302Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:53:16.335Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T17:53:20.051Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:53:22.131Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T17:53:24.848Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:53:24.925Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T17:53:26.544Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:53:26.625Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T17:53:28.240Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:53:28.312Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T17:53:29.929Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:53:31.752Z","screen":"/rest","action":"shot","args":["rest","cliffroad-upgrade"],"file":"shots/083-rest-cliffroad-upgrade.webp"}
+{"t":"2026-12-25T17:53:31.752Z","screen":"/rest","action":"note","text":"Slow Drip++"}
+{"t":"2026-12-25T17:53:31.785Z","screen":"/rest","action":"tap","args":["HOLD"]}
+{"t":"2026-12-25T17:53:33.004Z","screen":"/rest","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:53:34.854Z","screen":"/rest","action":"hold","args":["195","666","1800"]}
+{"t":"2026-12-25T17:53:38.567Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:53:42.532Z","screen":"/rest","action":"shot","args":["rest","choir-back"],"file":"shots/084-rest-choir-back.webp"}
+{"t":"2026-12-25T17:53:42.582Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:53:46.401Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:53:46.553Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:53:48.567Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:53:49.564Z","screen":"/exploration","action":"pinch","args":["195","300","0.6"]}
+{"t":"2026-12-25T17:53:51.878Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:53:52.047Z","screen":"/exploration","action":"shot","args":["map","cliffroad"],"file":"shots/085-map-cliffroad.webp"}
