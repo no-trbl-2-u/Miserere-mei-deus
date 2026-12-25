@@ -19,3 +19,5 @@
 11. (sev 2, SEEN shots 114, 129, 135) Three different fights opened with the same hand (Repaid, Ward, Open Vein+, Siphon, Rose Wrap) and only the purple die. Fix: check the shuffle and die seed per fight.
 12. Hazard screen (Manor Road): APPLY button under a card does nothing until a die is on it, with no message; "Locked" + "CONJURED" dice appearing is unexplained. Sev 2. SEEN (log). Suggest: one line saying what APPLY does and why a die appeared.
 13. Walled Manor shop: a sideways drag on the gear carousel left the shop for the village (swipe-back?). Sev 2. SEEN (log). DELIGHT: rest price 6 shillings and the innkeeper line; blacksmith shows the die faces before you pay.
+14. Hazard (Back Lanes): tapping APPLY on the powered Read the Wind did nothing several times and nothing said why; 60s ran down. Sev 2. SEEN (log).
+15. "Back" from the character sheet drops to the title screen (Embark), needs Embark then Continue. Sev 2. SEEN (log).
