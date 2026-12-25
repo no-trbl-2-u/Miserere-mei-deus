@@ -17,3 +17,4 @@
 15. **Level 3.** Heart again.
 16. **Ruby Signet (quest).** Wear now vs satchel: wore it. Opens Blood Price rewards, +5 Heart.
 17. **Brine-Widow.** Word VULN then Blood for Blood X=15 (80 dmg); Owed in Blood before Open Vein. Would repeat. Level 4 Heart. Took Double-Edged.
+18. **Pier End.** Card vs goods: took goods (healing potion, Bulwark Mace, 8s; driver tap index, I meant card). Kept the Opening Blade.

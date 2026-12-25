@@ -1575,3 +1575,26 @@
 {"t":"2026-12-25T17:29:22.931Z","screen":"/exploration","action":"tap","args":["◎"]}
 {"t":"2026-12-25T17:29:24.848Z","screen":"/exploration","action":"wait","args":["1000"]}
 {"t":"2026-12-25T17:29:25.239Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:29:31.175Z","screen":"/exploration","action":"tap","args":["260","426"]}
+{"t":"2026-12-25T17:29:33.338Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:29:33.704Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:29:36.177Z","screen":"/exploration","action":"note","text":"Pier End treasure"}
+{"t":"2026-12-25T17:29:36.580Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:29:40.808Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:29:40.845Z","screen":"/cache","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T17:29:43.066Z","screen":"/cache","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:29:43.105Z","screen":"/cache","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T17:29:45.331Z","screen":"/cache","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:29:45.360Z","screen":"/cache","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T17:29:47.585Z","screen":"/cache","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:29:47.619Z","screen":"/cache","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T17:29:50.841Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:29:50.908Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T17:29:52.798Z","screen":"/cache","action":"shot","args":["treasure","pier-end"],"file":"shots/056-treasure-pier-end.webp"}
+{"t":"2026-12-25T17:29:52.829Z","screen":"/cache","action":"tap","args":["TAKE","1"]}
+{"t":"2026-12-25T17:29:57.055Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:29:57.129Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T17:30:00.581Z","screen":"/cache","action":"shot","args":["treasure","pier-end-loot"],"file":"shots/057-treasure-pier-end-loot.webp"}
+{"t":"2026-12-25T17:30:00.648Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:30:05.596Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:30:05.957Z","screen":"/exploration","action":"look","args":[]}
