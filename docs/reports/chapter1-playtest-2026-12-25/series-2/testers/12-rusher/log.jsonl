@@ -1520,3 +1520,108 @@
 {"t":"2026-12-25T12:10:48.909Z","screen":"/exploration","action":"tap","args":["◎"]}
 {"t":"2026-12-25T12:10:51.281Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T12:10:51.592Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:10:58.518Z","screen":"/exploration","action":"tap","args":["262","427"]}
+{"t":"2026-12-25T12:11:00.416Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:11:01.190Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T12:11:02.474Z","screen":"/exploration","action":"wait","args":["400"]}
+{"t":"2026-12-25T12:11:02.763Z","screen":"/exploration","action":"tap","args":["264","346"]}
+{"t":"2026-12-25T12:11:04.636Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:11:05.271Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 400"}
+{"t":"2026-12-25T12:11:05.378Z","screen":"/exploration","action":"tap","args":["316","316"]}
+{"t":"2026-12-25T12:11:07.261Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:11:07.838Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 400"}
+{"t":"2026-12-25T12:11:11.723Z","screen":"/exploration","action":"note","text":"Pier End cache: on the only new road"}
+{"t":"2026-12-25T12:11:11.816Z","screen":"/exploration","action":"tap","args":["262","427"]}
+{"t":"2026-12-25T12:11:13.693Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:11:14.200Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:11:18.925Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:11:18.972Z","screen":"/cache","action":"driver-error","error":"no visible text \"SKIP\"","line":"note \"Pier End cache: on the only new road\"; tap 262 427; wait 1000; tap \"TRAVEL HERE\"; wait 4000; tap \"SKIP\"; wait 4500; see; look"}
+{"t":"2026-12-25T12:11:22.484Z","screen":"/cache","action":"shot","args":["cache","choice"],"file":"shots/053-cache-choice.webp"}
+{"t":"2026-12-25T12:11:22.484Z","screen":"/cache","action":"note","text":"goods over a card: shillings/potion rather than dilute"}
+{"t":"2026-12-25T12:11:22.516Z","screen":"/cache","action":"tap","args":["316","486"]}
+{"t":"2026-12-25T12:11:26.241Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:11:26.307Z","screen":"/cache","action":"shot","args":["cache","goods"],"file":"shots/054-cache-goods.webp"}
+{"t":"2026-12-25T12:11:26.372Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:11:29.849Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:11:34.821Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:11:35.588Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T12:11:38.038Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:11:38.415Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:11:42.434Z","screen":"/exploration","action":"tap","args":["289","396"]}
+{"t":"2026-12-25T12:11:44.330Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:11:45.102Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 400"}
+{"t":"2026-12-25T12:11:45.197Z","screen":"/exploration","action":"tap","args":["250","286"]}
+{"t":"2026-12-25T12:11:47.151Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:11:47.718Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 400"}
+{"t":"2026-12-25T12:11:47.800Z","screen":"/exploration","action":"tap","args":["198","317"]}
+{"t":"2026-12-25T12:11:49.688Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:11:50.322Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 400"}
+{"t":"2026-12-25T12:11:50.432Z","screen":"/exploration","action":"tap","args":["226","475"]}
+{"t":"2026-12-25T12:11:52.294Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:11:52.890Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 400"}
+{"t":"2026-12-25T12:11:53.004Z","screen":"/exploration","action":"tap","args":["340","423"]}
+{"t":"2026-12-25T12:11:54.874Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:11:55.444Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 400"}
+{"t":"2026-12-25T12:11:55.540Z","screen":"/exploration","action":"tap","args":["328","328"]}
+{"t":"2026-12-25T12:11:57.407Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:11:58.064Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 400"}
+{"t":"2026-12-25T12:12:00.340Z","screen":"/exploration","action":"note","text":"Pier End is a dead end; back to Long Pier"}
+{"t":"2026-12-25T12:12:00.407Z","screen":"/exploration","action":"tap","args":["128","367"]}
+{"t":"2026-12-25T12:12:04.293Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:12:04.724Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T12:12:07.089Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:12:07.377Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:12:12.286Z","screen":"/exploration","action":"note","text":"back toward Quay End / Harbour Steps"}
+{"t":"2026-12-25T12:12:12.361Z","screen":"/exploration","action":"tap","args":["72","400"]}
+{"t":"2026-12-25T12:12:16.233Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:12:16.646Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T12:12:19.002Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:12:19.286Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:12:21.737Z","screen":"/exploration","action":"tap","args":["94","446"]}
+{"t":"2026-12-25T12:12:25.640Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:12:26.036Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T12:12:28.396Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:12:28.672Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:12:31.882Z","screen":"/exploration","action":"tap","args":["90","444"]}
+{"t":"2026-12-25T12:12:34.755Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:12:35.234Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:12:40.849Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T12:12:43.229Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:12:43.502Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:12:46.776Z","screen":"/exploration","action":"tap","args":["32","386"]}
+{"t":"2026-12-25T12:12:50.661Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:12:51.103Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T12:12:53.454Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:12:53.719Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:12:57.841Z","screen":"/exploration","action":"tap","args":["274","586"]}
+{"t":"2026-12-25T12:12:59.697Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:13:00.221Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 400"}
+{"t":"2026-12-25T12:13:00.314Z","screen":"/exploration","action":"tap","args":["325","165"]}
+{"t":"2026-12-25T12:13:02.190Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:13:02.682Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 400"}
+{"t":"2026-12-25T12:13:04.610Z","screen":"/exploration","action":"tap","args":["350","474"]}
+{"t":"2026-12-25T12:13:08.463Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:13:08.850Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T12:13:11.290Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:13:11.567Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:13:16.016Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T12:13:18.386Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:13:18.667Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:13:21.532Z","screen":"/exploration","action":"tap","args":["326","441"]}
+{"t":"2026-12-25T12:13:25.416Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:13:25.844Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T12:13:28.206Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:13:29.397Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T12:13:31.779Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:13:32.132Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:13:35.005Z","screen":"/exploration","action":"tap","args":["266","406"]}
+{"t":"2026-12-25T12:13:38.896Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:13:39.365Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T12:13:41.733Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:13:42.941Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T12:13:45.315Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:13:45.617Z","screen":"/exploration","action":"shot","args":["map","quay-end"],"file":"shots/055-map-quay-end.webp"}
+{"t":"2026-12-25T12:13:45.715Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:13:48.448Z","screen":"/exploration","action":"tap","args":["234","388"]}
+{"t":"2026-12-25T12:13:50.839Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:13:51.331Z","screen":"/exploration","action":"look","args":[]}
