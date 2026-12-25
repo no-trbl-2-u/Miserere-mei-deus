@@ -21,3 +21,4 @@ Notes: MERCY (Offer of Peace, The Open Hand) heals the foe, then bursts for twic
 | 15 | Reward 5 | Nothing Wasted / Encase in Ice / Double-Edged | Double-Edged | damage | taken | yes |
 | 16 | Reward 6 | Draw the Fever / Searing Mend / Deep Well | Searing Mend | damage | taken | yes |
 | 17 | Reward 7 | Draw the Flames / Hedge Strike / Quiet Breath | Quiet Breath | damage + draw | taken | yes |
+| 18 | Harbour Town | rest / shop / blacksmith | remove 2 Wards, upgrade Full Tally; no rest | never rest, attack | done | yes |
