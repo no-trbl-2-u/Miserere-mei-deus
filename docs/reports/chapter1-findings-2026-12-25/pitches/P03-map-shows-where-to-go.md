@@ -21,6 +21,8 @@ Series: S1. Findings: F16, F10.
 
 - Update (d5502c6): F16 corrected: the road past the Wreck is open (04 and 10 reached the camp), so tester 01 missed it. That makes the case for marking the quest node stronger, not weaker. Add two small things: a visited neighbour should not travel on one tap without at least an undo (F40, 9 testers), and the "The Saint Beneath" card should say why it offers only LEAVE (F39).
 
+- Update (7d625a3): the refusal cards ("The Saint Beneath", "The Paid Key") offer only LEAVE in story voice; four testers could not tell their state. One plain line would do: "You need the keep key. The lighthouse keeper has it."
+
 ## The change
 
 1. Quest node glows or carries a pennant; if off screen, an arrow at the screen edge points to it.

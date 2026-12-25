@@ -8,15 +8,15 @@ Everything below is series 1 (S1) unless marked.
 
 ## State of Chapter 1 today
 
-Series 1 is running: 24 testers, 146 hand-played fights, 0 defeats, one run finished (01, lost on the map). Most testers are level 2 to 3, 5 to 9 fights in, ten have used the town. Two reached the Fishermen's Camp and turned the first quest in (04, 10); one reached the Lighthouse (24). Nobody has entered the keep or met the Saint.
+Series 1 is running: 24 testers, about 190 hand-played fights, 1 defeat, two runs ended (01 lost on the map; 16 stopped on session length: fun 6, clarity 4, difficulty 2). Most testers are level 3 to 5, 7 to 10 fights in. Two turned the first quest in at the camp (04, 10); two reached the Lighthouse (07, 24). Nobody has entered the keep or met the Saint.
 
 What works: art, writing and voices; the town hub (inn, shop, forge on one screen, before and after numbers); Spare/Finish; the node preview; free plays on a bad roll; the momentum surge; the dove button once learned.
 
-What is broken or blocks: Barnacles can fill the hand so the fight cannot be finished (F37, one tester). At level up, 22 of 24 could not find COMMIT (F09). The smith's second exit undoes all work (F38). Back, reload and reopen walk past fights, roll back wins and lose rewards (F18, F28, web build). At 360x740 a weapon cannot be equipped (F42). Placeholder and developer text shows in every run (F23).
+What is broken or blocks: Barnacles fill the hand without limit: one tester locked out, one killed with fifteen in hand (F37); it is the only defeat of the series. At level up, 22 of 24 could not find COMMIT (F09). The smith's second exit undoes all work (F38). Back, reload and reopen walk past fights, roll back wins and lose rewards (F18, F28, web build). At 360x740 a weapon cannot be equipped (F42). Placeholder and developer text shows in every run (F23).
 
 The fight is hard to read in every group: hand mis-grabs (19), foe intent without a number (15), unnamed dice (15), TANGLE invisible (10), momentum (11).
 
-Difficulty: no danger in normal fights; most cost under 10% of VITAE (F03). Thorns, leech and mercy each win alone (F34). Three of four elite fights cost 0 to 7%, one cost 80% (F14). Hazards are the reverse: 21 of 24 tries fell short (F05). Against the provisional targets (deck types win 50 to 85%; an elite costs a third), fights sit far on the easy side; the Saint is untested.
+Difficulty: no danger in normal fights; most cost under 10% of VITAE (F03). Thorns, leech and mercy each win alone (F34). Five of six elite fights cost 0 to 7%, one cost 80% (F14). Hazards are the reverse: Back Lanes stopped all fourteen who tried at 12 of 18 (F05). Against the provisional targets (deck types win 50 to 85%; an elite costs a third), fights sit far on the easy side; the Saint is untested.
 
 Not ready for outside players today, on clarity and bugs, not on difficulty.
 
@@ -24,9 +24,9 @@ Not ready for outside players today, on clarity and bugs, not on difficulty.
 
 | Rank | Pitch | Kind | Effort | Conf | Testers (S1) |
 |---|---|---|---|---|---|
-| 1 | [P02](pitches/P02-level-up-commit-in-view.md) Keep the finishing button on screen (level up and four more screens) | UX | small | 95 | 22 |
-| 2 | [P06](pitches/P06-remove-placeholder-and-developer-text.md) Replace placeholder and developer text | bug | small | 95 | 12 + 8 + 5 |
-| 3 | [P15](pitches/P15-barnacles-cannot-lock-the-hand.md) Barnacles must not be able to fill the whole hand | bug | small | 70 | 1 locked, 4 piled |
+| 2 | [P02](pitches/P02-level-up-commit-in-view.md) Keep the finishing button on screen (level up and four more screens) | UX | small | 95 | 22 |
+| 3 | [P06](pitches/P06-remove-placeholder-and-developer-text.md) Replace placeholder and developer text | bug | small | 95 | 12 + 8 + 5 |
+| 1 | [P15](pitches/P15-barnacles-cannot-lock-the-hand.md) Barnacles must not be able to fill the whole hand | bug | small | 90 | 2 locked (1 died), 6 piled |
 | 4 | [P16](pitches/P16-smith-exit-says-what-it-keeps.md) Make the smith exits say what each keeps | UX | small | 85 | 4 |
 | 5 | [P03](pitches/P03-map-shows-where-to-go.md) Make the map say where the quest is and which roads are open | UX | medium | 80 | 12; ended 1 run |
 | 6 | [P09](pitches/P09-pick-the-card-you-touch.md) Lift the touched card; always confirm a play | UX | medium | 85 | 19 |
@@ -47,11 +47,11 @@ P05, P07, P08, P09, P11, P12 touch the fight screen, which is out of bounds for 
 
 | # | Finding | Sev | Conf | Testers (S1) |
 |---|---|---|---|---|
-| F01 | Dice unnamed; a miss looks usable | 3 | 90 | 15 |
+| F01 | Dice unnamed; a miss looks usable | 3 | 90 | 17 |
 | F02 | Hand overlap hides text, mis-grabs, plays the wrong card | 3 | 90 | 19 |
-| F03 | Normal fights carry no danger | 3 | 85 | 24, 146 fights; 2 bleed (12, 19) |
+| F03 | Normal fights carry no danger | 3 | 85 | 24, about 190 fights, 1 defeat (F37) |
 | F04 | Reward cards: tiny text, hidden reader, confusing set header | 2 | 80 | 11 |
-| F05 | First hazards fall short; Back Lanes stops six at 12 of 18 | 2 | 75 | 18 (21 of 24 tries short) |
+| F05 | First hazards fall short; Back Lanes stops fourteen of fourteen at 12 of 18 | 2-3 | 85 | 22 |
 | F06 | Cache choice is blind | 2 | 70 | 3 |
 | F07 | Village buttons show no prices | 2 | 70 | 2 |
 | F08 | Audio error shown as "previous session crashed" | 3 | 90 | 6 |
@@ -59,9 +59,9 @@ P05, P07, P08, P09, P11, P12 touch the fight screen, which is out of bounds for 
 | F10 | Map: far nodes silent, no legend, reachable ring faint | 2 | 80 | 12 |
 | F11 | WARD turns make long, safe fights | 2 | 60 | 4 |
 | F12 | Bought weapon is not equipped, unsaid | 2 | 50 | 1 |
-| F13 | Same few foes repeat | 2 | 60 | 5 |
-| F14 | Elite danger swings: one took 80% of VITAE, three took 0 to 7% | 3 | 60 | 4 |
-| F15 | Detail close button sits where END is; turns lost | 3 | 75 | 2 |
+| F13 | Same few foes repeat | 2 | 70 | 8 |
+| F14 | Elite danger swings: one took 80% of VITAE, five took 0 to 7% | 3 | 70 | 6 |
+| F15 | Detail close button sits where END is; turns lost | 3 | 75 | 3 |
 | F16 | One run ended lost on the map; the road was open and unmarked | 3 | 75 | 1 (+3 on guidance; 2 found the road) |
 | F17 | Reload in a cutscene, village or quest card leaves a dead screen | 3 | 85 | 1 |
 | F18 | Back on the encounter screen walks past the fight | 3 | 70 | 1 (+1) |
@@ -74,22 +74,22 @@ P05, P07, P08, P09, P11, P12 touch the fight screen, which is out of bounds for 
 | F25 | MOMENTUM BROKEN with no reason | 2 | 80 | 11 |
 | F26 | APPLY and the dice strip move; drag target shifts | 2 | 65 | 10 |
 | F27 | Icons without words; controls under thumb size | 2-3 | 80 | 6 |
-| F28 | Reload, Back or reopen rolls back wins, rewards, hazards; mid-fight is a free retry | 4 | 75 | 1 |
+| F28 | Reload, Back or reopen rolls back wins, rewards, hazards; mid-fight is a free retry | 4 | 75 | 2 |
 | F29 | Fight summary play counts wrong | 1 | 50 | 1 |
 | F30 | Spare or Finish does not say what either gives | 2 | 85 | 9 |
 | F31 | Rewards never offer Elementalist; no family mark on cards | 3 | 85 | 6 |
 | F32 | TANGLE blocks free plays, nearly invisible | 3 | 90 | 10 |
 | F33 | Staged cards pile over the foe's VITAE and statuses | 2-3 | 90 | 6 |
-| F34 | Thorns, leech and mercy each win alone; turns are END | 3 | 75 | 12 |
+| F34 | Leech, thorns, mercy and Blood for Blood each win alone; turns are END | 3 | 80 | 13 |
 | F35 | VITAE on the map differs from fight end, unexplained | 2 | 50 | 3 |
 | F36 | Input oddities: END ignored once, double taps fall through | 2 | 40 | 4 |
-| F37 | Barnacles fill the hand; the fight cannot be finished | 4 | 75 | 1 (+4 pile-ups) |
-| F38 | Smith: "LET THE COALS DIE" undoes all work, reads as leave | 3 | 90 | 4 |
-| F39 | "The Saint Beneath" card offers only LEAVE | 3 | 80 | 2 (+4) |
+| F37 | Barnacles fill the hand without limit; one locked out, one killed | 4 | 90 | 2 (+6 pile-ups) |
+| F38 | Smith: "LET THE COALS DIE" undoes all work, reads as leave | 3 | 90 | 5 |
+| F39 | Refusal quest cards ("The Saint Beneath", "The Paid Key") offer only LEAVE | 3 | 85 | 4 (+6) |
 | F40 | A cleared neighbour travels on one tap | 2-3 | 85 | 9 |
 | F41 | Finishing button below the fold on four more screens | 2-3 | 75 | 5 |
 | F42 | At 360x740 a bought weapon cannot be equipped | 4 | 90 | 1 of 1 |
-| F43 | Small items seen once or twice | 1-2 | 20-60 | 6 |
+| F43 | Small items: one-tap removal, X picker starts at 1, upgrade picker, shop detail, repeat rest | 1-3 | 20-70 | 10 |
 
 Files: `findings/FNN-*.md`.
 
@@ -98,23 +98,23 @@ Files: `findings/FNN-*.md`.
 | Group | Testers | State at last read |
 |---|---|---|
 | Deck family | 01 defender-a | finished: stuck on the map, 0 defeats, level 6, 12 fights, 2.3 h; fun 7, clarity 4, difficulty 4 |
-| Deck family | 02, 03, 04, 05, 06, 07, 08 | level 2 to 3, 5 to 7 fights, all won; 04 beat a sea cave elite and turned in the first quest at the camp; 03, 07, 08 used the town |
-| Playstyle | 09 cautious, 10 reckless, 11 completionist, 12 rusher, 13 saver, 14 spender | level 2 to 3, 5 to 9 fights, all won; 10 beat an elite and reached the camp; 12 bled to 91 of 170 and rested |
-| Player type | 15 new-to-deckbuilders, 16 skips-text, 17 genre-expert, 18 reads-everything | level 2 to 3, 6 to 8 fights, all won; 15 was locked by Barnacles and reopened |
-| Screen | 19 small-phone (360x740), 20 readability, 21 navigation, 22 cards-and-shop | level 2 to 3, 5 to 6 fights, all won; 19 fell to 99 of 164 and could not equip a weapon |
+| Deck family | 02, 03, 04, 05, 06, 07, 08 | level 3 to 5, 7 to 9 fights, all won; 04 at the camp step; 07 at the Lighthouse; 07, 08 beat the Glass-Boy elite; 07, 08 still have no Elementalist card |
+| Playstyle | 09 cautious, 10 reckless, 11 completionist, 12 rusher, 13 saver, 14 spender | level 2 to 4, 7 to 10 fights; 13 died once (Coralback, Barnacle lock); 14 cleared The Wreck |
+| Player type | 15 new-to-deckbuilders, 16 skips-text, 17 genre-expert, 18 reads-everything | level 3, 8 to 9 fights, all won; 16 ended (session length): fun 6, clarity 4, difficulty 2 |
+| Screen | 19 small-phone (360x740), 20 readability, 21 navigation, 22 cards-and-shop | level 2 to 4, 7 to 8 fights, all won; 21 still on quest step 1 |
 | Breaker | 23 reload/back, 24 input | bug hunting; 24 beat an L7 elite at level 2 and reached the Lighthouse; their fight rows are not tuning evidence |
 
-Read in full each check: every tester's ux.md, bugs.md, tuning.md, fights.csv. Screenshots opened so far: 27 by the watcher, 31 more by a Sonnet reader that digests new notes each check (from 09:23 UTC). Tester 01 disclosed a shell loop that only opened map panels to read node names; it chose nothing.
+Read in full each check: every tester's ux.md, bugs.md, tuning.md, fights.csv. Screenshots opened so far: 28 by the watcher, 48 more by a Sonnet reader that digests new notes each check (from 09:23 UTC). Tester 01 disclosed a shell loop that only opened map panels to read node names; it chose nothing.
 
 Tuning evidence excluded: tester 23 (voluntary reload restarts, Back) and 24 (input breaking); the lead's scripted warm-up fights (not in any folder). No `scripted` or `tainted` rows so far.
 
 ## Evidence commit last read
 
-`d5502c6` (2026-12-25 09:39 UTC).
+`7d625a3` (2026-12-25 09:54 UTC).
 
 ## Still unknown
 
-The keep and the Saint for everyone: the Saint target (about 70% counting one retry) cannot be judged. Defeat and retry: nobody has lost. Whether seven Barnacles is a true lock in the rules (F37). Whether Elementalist is meant to be closed until its relic is found (F31). Whether "The Saint Beneath" is meant to refuse until the keep key (F39). How the thorns, leech and mercy lines fare against the Saint (F34). Whether Back, reload, the audio error and the below-the-fold buttons exist on a phone build. Touch feel, sound and phone speed cannot be judged here at all.
+The keep and the Saint for everyone: the Saint target (about 70% counting one retry) cannot be judged. Retry after a defeat: one defeat, not yet retried. Why Back Lanes stops everyone at 12 of 18 (F05). Whether Elementalist is meant to be closed until its relic is found (F31). Whether "The Saint Beneath" is meant to refuse until the keep key (F39). How the thorns, leech and mercy lines fare against the Saint (F34). Whether Back, reload, the audio error and the below-the-fold buttons exist on a phone build. Touch feel, sound and phone speed cannot be judged here at all.
 
 ## How this is kept
 

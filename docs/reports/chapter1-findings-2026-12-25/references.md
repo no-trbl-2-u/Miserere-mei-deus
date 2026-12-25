@@ -292,6 +292,23 @@ Read through a Sonnet digest of all new notes (16 pictures opened by it); the wa
 | [23 shots/111-reward-after-reopen.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/shots/111-reward-after-reopen.webp) | F28, P04 |
 | [23 shots/118-bridge-after-reload.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/d5502c6/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/shots/118-bridge-after-reload.webp) | F17, P04 |
 
+## Evidence (S1), commit 7d625a3
+
+Read through a Sonnet digest of all new notes (17 pictures opened by it); the watcher opened 13/162 itself.
+
+| Source | Used by |
+|---|---|
+| [04 shots/088-reward-offer-blood-price-set.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/7d625a3/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/shots/088-reward-offer-blood-price-set.webp) | F31, P14 |
+| [06 shots/173-hazard-lanes-result.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/7d625a3/docs/reports/chapter1-playtest-2026-12-25/testers/06-merciful-b/shots/173-hazard-lanes-result.webp) | F05 |
+| [07 shots/111-quest-lighthouse.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/7d625a3/docs/reports/chapter1-playtest-2026-12-25/testers/07-elementalist-a/shots/111-quest-lighthouse.webp) | F16, F39 |
+| [13 shots/151-fight10-barnacle-six.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/7d625a3/docs/reports/chapter1-playtest-2026-12-25/testers/13-saver/shots/151-fight10-barnacle-six.webp) | F37, P15 |
+| [13 shots/162-fight10-defeat.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/7d625a3/docs/reports/chapter1-playtest-2026-12-25/testers/13-saver/shots/162-fight10-defeat.webp) | F37, P15 |
+| [19 shots/118-fight-briar-not-enough.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/7d625a3/docs/reports/chapter1-playtest-2026-12-25/testers/19-small-phone/shots/118-fight-briar-not-enough.webp) | F37 |
+| [21 shots/183-map-after-wreck.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/7d625a3/docs/reports/chapter1-playtest-2026-12-25/testers/21-navigation/shots/183-map-after-wreck.webp) | F16, P03 |
+| [22 shots/118-shop-remove-list.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/7d625a3/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/shots/118-shop-remove-list.webp) | F43 |
+| [22 shots/135-bridge-pease-quest.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/7d625a3/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/shots/135-bridge-pease-quest.webp) | F39, P03 |
+| [23 shots/156-fight-after-reload-on-spare.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/7d625a3/docs/reports/chapter1-playtest-2026-12-25/testers/23-breaker-reload/shots/156-fight-after-reload-on-spare.webp) | F28, P04 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |
@@ -303,3 +320,4 @@ Read through a Sonnet digest of all new notes (16 pictures opened by it); the wa
 | axiomancer-mechanics/src/World/Continents/Coastal-Village/breakwater-chapter.ts (roads, holds, gates) at main 571a047 | F16 |
 | docs/game-model.md, "Rewards" (`rewardPoolFor`, `rewardLaneSlots`) at main 571a047 | F31, P14 |
 | docs/game-model.md, BARNACLE and `COMBAT_HAND_SIZE` at main 571a047 | F37, P15 |
+| axiomancer-mechanics/src/Combat/combat.enemy-riders.ts `addBarnacles` at main 571a047 | F37, P15 |

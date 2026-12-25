@@ -19,6 +19,8 @@ Series: S1. Findings: F17, F18.
 
 - Update (d5502c6): closing and reopening on the victory screen rolls back the whole win; reload on a quest card gives a dead screen; Back mid-fight is a free retry.
 
+- Update (7d625a3): reload on Spare/Finish loses the won fight; Back then Forward resets a hazard clock.
+
 ## The change
 
 1. Encounter screen: intercept Back. Either ignore it or treat it as WITHDRAW with its normal cost. A battle node left this way stays unspent.
