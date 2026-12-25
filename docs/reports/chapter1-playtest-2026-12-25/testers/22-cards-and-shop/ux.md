@@ -77,3 +77,4 @@
 39. [sev 2] Tapping a far node does nothing and says nothing; only adjacent nodes preview. SEEN log, end of run.
 40. [sev 2] Map zoomed out is mostly fog and node icons are unreadable. SEEN shots/170, 171.
 41. [sev 2] Cache choice "Take the goods" does not say what the goods are before taking. SEEN shots/180.
+42. [sev 2] Shop card stock identical on the second visit (same 5 cards, gear changed). SEEN shop second. GUESS intended.

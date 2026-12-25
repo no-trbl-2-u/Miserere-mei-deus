@@ -80,3 +80,6 @@
 
 ## Pier End cache
 - Take a card or take the goods (2 potions + 8 shillings). Took goods. Screen did not list the goods before choosing. Again: yes.
+
+## Harbour Town visit 2
+- Removed a Blow (10), upgraded Hedge Strike (5), honed all four dice (12). Boat-Breaker Hook: declined; its weapon-choice screen is clear. Again: yes.
