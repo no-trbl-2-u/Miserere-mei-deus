@@ -8,5 +8,7 @@
 5. Fight 2 reward: Offer of Peace (MERCY 8), Dawn Bulwark (RADIANCE, GUARD), Forfeit Strike (SACRIFICE 4, DEAL 9). Picked Forfeit Strike: the deck's damage is very low. Would I again: yes.
 6. Fight habit: VULNERABLE (Word) first, then damage; spend LEECH when the foe shows WARD.
 
+7. Fight 3 reward: Absolve at Dawn (needs MERCY), Open Vein (TETHER 3, SACRIFICE 4, LEECH 2), Dawn Bulwark. Picked Open Vein: pairs with Forfeit Strike's SACRIFICE. Would I again: yes.
+
 ## How to play Chapter 1 my way
 (filled at end)
