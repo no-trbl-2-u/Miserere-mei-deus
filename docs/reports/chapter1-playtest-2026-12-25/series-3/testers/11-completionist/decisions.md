@@ -87,4 +87,4 @@
 - Tracker says "past the wreck and the moored ship, through the sea cave". The Wreck's second road is off screen to the right; I re-walked the whole east side first. Upgraded Thorn Lash at the Moored Ship.
 
 ## D27 Level 7
-- HEART +1 (LEECH engine). Again: yes.
+- BODY +1 (the button I tapped is BODY; HEART 8, BODY 7, MIND 6). Again: yes.
