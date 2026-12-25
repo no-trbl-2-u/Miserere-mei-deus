@@ -3473,3 +3473,39 @@
 {"t":"2026-12-25T13:11:45.286Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
 {"t":"2026-12-25T13:11:47.960Z","screen":"/memoir","action":"hold","args":["195","705","2500"]}
 {"t":"2026-12-25T13:11:52.205Z","screen":"/memoir","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:11:59.522Z","screen":"/memoir","action":"reload","args":[]}
+{"t":"2026-12-25T13:12:04.049Z","screen":"/memoir","action":"wait","args":["4500"]}
+{"t":"2026-12-25T13:12:06.780Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T13:12:09.360Z","screen":"/character","action":"wait","args":["1800"]}
+{"t":"2026-12-25T13:12:09.471Z","screen":"/character","action":"tap","args":["✠ ASCEND"]}
+{"t":"2026-12-25T13:12:11.762Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:12:11.855Z","screen":"/character","action":"tap","args":["354","265"]}
+{"t":"2026-12-25T13:12:13.133Z","screen":"/character","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:12:14.030Z","screen":"/character","action":"drag","args":["200","500","200","150","600"]}
+{"t":"2026-12-25T13:12:15.806Z","screen":"/character","action":"wait","args":["1000"]}
+{"t":"2026-12-25T13:12:15.948Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T13:12:19.683Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:12:19.885Z","screen":"/exploration","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T13:12:22.166Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:12:24.971Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T13:12:29.496Z","screen":"/exploration","action":"wait","args":["4500"]}
+{"t":"2026-12-25T13:12:30.213Z","screen":"/exploration","action":"pinch","args":["195","420","0.7"]}
+{"t":"2026-12-25T13:12:32.437Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:12:32.565Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:12:34.608Z","screen":"/exploration","action":"tap","args":["120","364"]}
+{"t":"2026-12-25T13:12:37.134Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T13:12:37.250Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:12:42.461Z","screen":"/cutscene","action":"wait","args":["4500"]}
+{"t":"2026-12-25T13:12:44.666Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:12:46.276Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:12:46.392Z","screen":"/item-reward","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T13:12:50.601Z","screen":"/item-reward","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:12:50.656Z","screen":"/item-reward","action":"shot","args":["quest2","lighthouse"],"file":"shots/137-quest2-lighthouse.webp"}
+{"t":"2026-12-25T13:12:52.603Z","screen":"/item-reward","action":"note","text":"keep Bulwark Mace (Defender)"}
+{"t":"2026-12-25T13:12:52.622Z","screen":"/item-reward","action":"tap","args":["195","554"]}
+{"t":"2026-12-25T13:12:56.835Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:12:58.750Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T13:13:02.960Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:13:03.008Z","screen":"/quest","action":"shot","args":["quest3","accept"],"file":"shots/138-quest3-accept.webp"}
+{"t":"2026-12-25T13:13:03.075Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T13:13:06.800Z","screen":"/exploration","action":"wait","args":["3000"]}
