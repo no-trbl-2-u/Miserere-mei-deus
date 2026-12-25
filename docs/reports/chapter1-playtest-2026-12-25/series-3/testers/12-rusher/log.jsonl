@@ -2143,3 +2143,51 @@
 {"t":"2026-12-25T17:50:34.547Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T17:50:36.789Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T17:50:36.922Z","screen":"/exploration","action":"shot","args":["map","crossroads"],"file":"shots/146-map-crossroads.webp"}
+{"t":"2026-12-25T17:50:44.873Z","screen":"/exploration","action":"tap","args":["75","372"]}
+{"t":"2026-12-25T17:50:47.119Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:50:47.286Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:50:51.999Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:50:53.750Z","screen":"/rest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:50:57.971Z","screen":"/rest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:51:00.657Z","screen":"/rest","action":"note","text":"upgrade a card; potion will heal 75 below half"}
+{"t":"2026-12-25T17:51:00.706Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T17:51:03.925Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:51:04.783Z","screen":"/rest","action":"drag","args":["340","570","60","570","500"]}
+{"t":"2026-12-25T17:51:07.008Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:51:07.094Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:51:09.453Z","screen":"/rest","action":"note","text":"Rose Wrap++"}
+{"t":"2026-12-25T17:51:11.489Z","screen":"/rest","action":"hold","args":["195","690","2000"]}
+{"t":"2026-12-25T17:51:15.201Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:51:15.266Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:51:20.017Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:51:20.198Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T17:51:23.011Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:51:23.290Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T17:51:26.369Z","screen":"/inventory","action":"drag","args":["195","700","195","250","400"]}
+{"t":"2026-12-25T17:51:28.154Z","screen":"/inventory","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:51:30.181Z","screen":"/inventory","action":"tap","args":["241","536"]}
+{"t":"2026-12-25T17:51:31.982Z","screen":"/inventory","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:51:34.363Z","screen":"/inventory","action":"tap","args":["307","632"]}
+{"t":"2026-12-25T17:51:36.657Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:51:39.904Z","screen":"/inventory","action":"drag","args":["195","700","195","350","400"]}
+{"t":"2026-12-25T17:51:41.481Z","screen":"/inventory","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:51:41.807Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T17:51:43.956Z","screen":"/inventory","action":"note","text":"drink greater potion below half"}
+{"t":"2026-12-25T17:51:44.124Z","screen":"/inventory","action":"tap","args":["USE"]}
+{"t":"2026-12-25T17:51:46.932Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:51:47.080Z","screen":"/inventory","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:51:50.375Z","screen":"/inventory","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:51:50.542Z","screen":"/inventory","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:51:52.837Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:51:53.139Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T17:51:55.535Z","screen":"/inventory","action":"tap","args":["55","830"]}
+{"t":"2026-12-25T17:51:58.846Z","screen":"/inventory","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:52:01.176Z","screen":"/inventory","action":"tap","args":["111","712"]}
+{"t":"2026-12-25T17:52:03.991Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:52:04.406Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T17:52:08.778Z","screen":"/inventory","action":"tap","args":["DRINK"]}
+{"t":"2026-12-25T17:52:11.583Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:52:11.729Z","screen":"/inventory","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:52:15.048Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:52:15.192Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:52:17.478Z","screen":"/exploration","action":"wait","args":["1500"]}
