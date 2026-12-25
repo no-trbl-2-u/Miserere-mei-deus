@@ -32,3 +32,9 @@ Rose Wrap+ PAID turn 2 (gold die). THORNS grew to 15; LEECH finished. Again: yes
 
 ## 11. Reward 3
 Options: Draw the Fever, Kind Cut (Merciful), Open the Wound (Blood Price). Picked: nothing (no Defender card). Again: yes.
+
+## 12. Net-Mender (Quay End)
+LEECH + Rose Wrap+ (drawn turn 3) + Barbed Wall. Attacks into THORNS ended it. Again: yes.
+
+## 13. Reward 4
+Options: Offer of Peace, Absolve at Dawn (rare), Scarred Resolve (all Merciful). Picked: nothing. Note: "1 of 5" lane slot forces Merciful because of the Suppliant's Ring.
