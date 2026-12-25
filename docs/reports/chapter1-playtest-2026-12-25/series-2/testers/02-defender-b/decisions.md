@@ -33,3 +33,7 @@
 
 ## D6 Level 2 stat
 - Options: HEART/BODY/MIND. Picked HEART (7->8): LEECH/VULN/THORNS scale on it; VITAE +6. Again: yes.
+
+## D7 Reward (Net-Mender 2)
+- Options: Spread the Mantle, Barbed Wall (GUARD 5, THORNS 3), Brimming
+- Picked: Barbed Wall. Defender. Again: yes.
