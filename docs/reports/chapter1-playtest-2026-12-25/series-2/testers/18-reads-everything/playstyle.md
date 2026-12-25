@@ -5,3 +5,7 @@
 - Screen: 390x844. Build 6a96eb5a35dec950db2d647bb55dece2514af32a
 - Start (UTC): 2026-12-25 11:25
 - Default taken: series-2 branch chapter-1-s2 fetched but not used; playing on playtest/chapter-1-2026-12-25 as brief step 1.
+- How the plan changed: from safe lines to Blood for Blood bursts behind Steady Pulse; level 9 elites became beatable after relics; labels were read by tap, not long-press, once the glosses were known.
+- End (UTC): 2026-12-25 13:57 (about 2.5 hours).
+- How it ended: Chapter 1 finished. Saint Beneath beaten first try; final turn-in done. Defeats 0, withdrawals 2.
+- Screenshots: went over the 150 cap (156 taken); 8 duplicate or unreferenced files deleted, 148 in the folder. No screenshots after 13:00, so late findings rest on the log (log.jsonl) and quoted text.

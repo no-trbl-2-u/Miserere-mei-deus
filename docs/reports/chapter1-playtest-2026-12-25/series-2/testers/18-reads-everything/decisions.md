@@ -19,3 +19,25 @@
 18. Level 4: BODY 6.
 19. Cliff Road rest: upgraded the second Blood for Blood instead of healing; three potions (10/20/50) cover health. Would again.
 20. Moored Ship: upgraded Steady Pulse (heal 4, or 7 below half) over healing 49. Aimed at the long boss fights.
+21. Cave Choir: kept a free Blow for the last VITAE. Relic Crimson Circlet worn (+5 BODY, free SACRIFICE). Would again.
+22. Fishermen's camp, turn-in 1; Ruby Signet worn.
+23. Glass-Boy (level 9) at my level 4: withdrew. Came back stronger (relics) and fought The Wrecker: Vulnerable, then Blood for Blood+ X=12. Spared. Spare paid no XP: next time finish.
+24. Lighthouse: wore Siphoning Blade over Opening Blade (heal on DEAL).
+25. Level 5: BODY 7.
+26. Foothills hazard: one 60 s round; fell short 57%. High Pass: took goods over a card.
+27. West Cliff Road: upgraded Steady Pulse over 57 heal. Would again.
+28. Drank Greater potion before the causeway; withdrew once and got a different elite.
+29. Causeway: two Words, Blood for Blood, Shield Bash. Won at 193.
+30. Keep Gate: kept Ruby Signet, Mirror Brooch to satchel.
+31. Boss: Steady Pulse first, Vulnerable, Blood for Blood at X=15 with a red die (108-160 damage), plays without dice for free damage. Won first try.
+32. After the boss: took no card; turned in at River Bridge.
+
+## How to play Chapter 1 my way
+1. Read every node panel; travel to each glowing node.
+2. BODY every level. Blood Price lane. Take Blood for Blood (two).
+3. Upgrade: Blood for Blood, then both Steady Pulse. Rest heal only under half.
+4. Fight: Steady Pulse first. Word before Blood for Blood. X as high as VITAE allows; heal back with Pulse and LEECH.
+5. LEECH against WARD. GUARD when the intent is attack, always against a Bait foe.
+6. No matching die: play the card free anyway (Blood for Blood still hits).
+7. Drink potions outside the fight before elites and the boss.
+8. Never buy gear (40 each); buy HONE, one removal, one upgrade.

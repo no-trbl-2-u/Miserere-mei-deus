@@ -144,3 +144,6 @@ Quest 4 "The Saint Beneath": "Serjeant Dunmore says, The stair goes down. Keep t
 Note: "Do not look into the light" (Dunmore) then the boss is in the light: coherent.
 ## Saint Beneath victory
 "He comes down across the rows of his drowned and lies among them as one of them. The lamp burns on at his side, and nothing in its light has a shadow, not the rows and not him."
+## Final turn-in (River Bridge)
+"Tolliver Pease says, Well. He is done, then. I heard it in the chain, it has gone slack as a widow's purse. Cross. No charge. There is no one left to charge it to."
+Quest card art for "The Saint Beneath" is a samurai with a katana (SEEN) - the boss is a scaled, long, old-faced thing in the sea.
