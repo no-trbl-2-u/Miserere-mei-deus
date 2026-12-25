@@ -25,3 +25,4 @@
 - Options: Rest (nothing to heal) vs Upgrade. Upgrade Forfeit Strike 16 -> 22 (over Blow+, Dawn Bulwark+). Would repeat.
 - Level 4 (2 points): Heart 8->9, Body 3->4. LEECH scales with Heart, DEAL with Body.
 - Quest 1 turn-in: wear Ruby Signet at once (+5 Heart, Owed in Blood). Would repeat.
+- Brine-Widow reward: TAKE NOTHING (deck 17, keep LEECH density).
