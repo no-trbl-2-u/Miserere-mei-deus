@@ -63,3 +63,6 @@
 
 ## Relic: Ruby Signet
 - +5 Heart, Owed in Blood (next SACRIFICE adds LEECH). Wore it at once: pairs with Blood for Blood. Accepted step 2: climb to the Lighthouse past the lighthouse path.
+
+## Fight 8 Brine-Widow (win)
+- Two Blood for Bloods drawn (Salve draw). X stepper; VULNERABLE + THORNS finished. Guard before DANGER. Reward Uneven Trade. Level 4: BODY +1.
