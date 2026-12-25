@@ -10,3 +10,4 @@
 - [sev 3] hazard (The Wreck): APPLY under a staged card locks it at FREE ("LOCKED"); no die can be added after. I staged Unbroken Oath to draw first, meaning to power it after; lost 12 points and the puzzle. Expected: die can still be dropped, or button says "PLAY FREE". shots/043, 044.
 - [sev 2] hazard: 60 s clock with 6 cards, +, -, two-value lines, and no practice. First-time reading alone eats much of it. SEEN.
 - [sev 2] rest upgrade: button says HOLD with no hint that it is a press-and-hold; a tap does nothing. SEEN.
+- [sev 2] combat: a Barnacle curse can be dragged up and given a die, APPLY appears, then nothing happens (card stays). Expected refusal with reason. shots/barnacle-die-staged.

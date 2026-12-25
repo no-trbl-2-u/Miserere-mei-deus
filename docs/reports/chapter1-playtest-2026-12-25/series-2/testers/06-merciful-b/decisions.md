@@ -58,3 +58,4 @@
 - Options: take a card, or goods (shillings + gear chance). Pick: goods (deck 16 already). Got a potion and 8 shillings. Would repeat: unsure.
 ## Harbour Steps reward
 - Shared Mending (HEAL 6, MERCY) over Steady Shell, Rummage. Deck 17; getting large.
+Correction: the card actually added at Harbour Steps is Rummage, not Shared Mending (my second tap hit the Rummage tile; it showed as picked). Would repeat: no. Check the check-mark before TAKE CARD.
