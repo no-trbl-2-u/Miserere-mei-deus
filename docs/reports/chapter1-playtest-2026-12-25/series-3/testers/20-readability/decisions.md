@@ -10,3 +10,6 @@
 ## Fight 2: Quay-Crab
 - Rose Wrap paid (THORNS vs claws), Word first for VULNERABLE, gold on Siphon. Result: won round 7, 13 VITAE lost. Again: yes.
 - Reward: Scarred Resolve / Shield Bash / Slow Drip. Picked Shield Bash (any die, guard+damage).
+
+## Fight 3: Coralback
+- Rose Wrap paid, VULNERABLE stacking, Shield Bash. Result: win round 7, healed by LEECH. Mercy check: Spare / Finish with no consequence text; picked Finish (XP and card). Reward: took nothing.

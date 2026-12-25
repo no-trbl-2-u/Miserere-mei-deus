@@ -22,3 +22,8 @@ Delights: cutscene narration is large, high-contrast on parchment (shots/008-010
 16. **Reward card face text is ~9 px** and unreadable without long-press. Severity 3. shots/032.
 17. **Reward preview shows dev note "Blood Price trial card, Payoff sub-lane."** Severity 2. shots/035.
 18. **Low contrast (sampled estimate):** title psalm 2.6:1, WITHDRAW 3.6:1, map hint 3.6:1. Severity 2. shots/001, 014, 011.
+19. **Spare/Finish dialog gives no consequence** (Spare pays no XP and no card per docs). Expected one line each. Severity 3. shots/070.
+20. **Momentum chain carries over between turns visually** and a mind die did not fill the third pip; "MOMENTUM BROKEN" gives no reason. Severity 3. shots/060, 063.
+21. **Hints and the APPLY plate sit on top of the foe art**, low contrast ("drag a card onto SCRAP..."). Severity 2. shots/050, 069.
+22. **Barnacle card and dice seizure never explained on the board** (only via card preview). Severity 2.
+23. **Same victory flavour text twice in a row** for the Quay-Crab. Severity 1. shots/032, 052.
