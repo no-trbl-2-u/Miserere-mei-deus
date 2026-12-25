@@ -50,3 +50,7 @@
 
 ## 13. Level 3 and Ruby Signet
 - HEART again (LEECH scales), VITAE 164->170. Ruby Signet (Owed in Blood) worn: next SACRIFICE adds LEECH. Again: yes.
+
+## 14. Brine-Widow and level 4
+- Engine pieces in order: Slow Drip+, Siphon, Rose Wrap, Nothing Wasted. Win in 7 rounds, 165 VITAE.
+- Reward: Callus (SACRIFICE also deals damage). Level 4: HEART again (10), VITAE 176. Again: yes.
