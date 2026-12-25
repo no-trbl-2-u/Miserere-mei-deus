@@ -30,3 +30,4 @@ stop,level,health,money,deck,relics_and_gear
 "Clifftop Chapel (hazard, 0%, scarred -5 max)",6,?,81,"17 cards","+Minor Healing Potion"
 "Fishing Hamlet (Net-Mender, finished)",6,152,?,"17 cards","toward Keep Gate"
 "Old Watchtower (cache, took card)",7,147,117,"18 cards (+Bloodletting)","toward Keep Gate"
+"West Cliff Road (rest)",7,?,117,"18 cards","route to Keep Gate found"
