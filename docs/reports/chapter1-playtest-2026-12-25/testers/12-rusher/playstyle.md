@@ -13,3 +13,4 @@
 - Deck: damage cards only (Double-Edged, 2x Forfeit Strike+, Blood for Blood+), BODY every level, few card rewards.
 - Not explored: the cave hamlet south-west of the keep, and two quest markers seen only by long-press. The key may be there (GUESS, confidence 35/100).
 - Shots: over the brief's 60-120; redundant map-walk shots removed at the end (still in git history).
+- stopped: series 1 closed by owner (order received after I had already ended as stuck).
