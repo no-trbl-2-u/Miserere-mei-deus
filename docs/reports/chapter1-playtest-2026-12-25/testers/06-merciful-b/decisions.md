@@ -22,3 +22,9 @@
 
 ## Card reward 3
 - Options: Hastened Reckoning (common, MERCY bursts), Callus (uncommon global, SACRIFICE), Transfusion (uncommon, SACRIFICE). Picked: Hastened Reckoning. Why: MERCY. Again: yes.
+
+## Fight 5: Bilge-Stalker (level 5, 105 VITAE)
+- Options: hold MERCY cards for a die, or play free. Picked: build with Cup and Open Hand, burst with Grace and Hastened Reckoning while VULNERABLE. Outcome: 6 turns, health 147 at the end. Again: yes.
+
+## Card reward 4 (level up)
+- Options: Sanctuary (GUARD 7, 11 if the foe has MERCY), Rose Wrap (second copy), Steady Pulse (rare global heal). Picked: Sanctuary. Why: it reads MERCY. Again: probably Steady Pulse would have been stronger (GUESS).
