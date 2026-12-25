@@ -28,3 +28,7 @@ docs/game-model.md says three cards per village; screen shows "1 of 5" (SEEN 172
 - Why it matters: the only drawn line to the cave node (The Boat on the Rocks) runs through it (SEEN from the High Pass view, shot 394+). GUESS: the second west node (48,351) is equally dead.
 - How often: every try (about 15). Page error: none besides B4. Severity 4.
 - Caveat: a driver or tap-target cause is possible (GUESS). Please check by hand.
+
+## B6 RETRACTED (13:10 UTC)
+- Not a bug. Unresponsive nodes are simply not adjacent (rule added to HOWTOPLAY.md). The real road: Harbour Light Pier / Wreck to The Moored Ship, off-screen east. The west windmill node is the far end of the sea cave road, not adjacent to the start.
+- What stands as UX: a non-adjacent tap does nothing at all (no "This path is sealed" seen in about 15 tries), and lines near the edge hide the next node.
