@@ -15,3 +15,6 @@
 ## 5. Level 2 stat point
 - Options: HEART (+6 VITAE), BODY (+12 VITAE, DEAL), MIND (+6 VITAE, heals).
 - Picked: HEART. LEECH is my damage engine and scales with heart. Again: yes.
+## 6. Mercy check (Brine-Widow)
+- Options: Spare (1.5x shillings, loot roll, no XP/card) or Finish.
+- Picked: Spare. Got +23 shillings and Siphon+. Again: yes, always for a saver.

@@ -7,3 +7,4 @@
 - [sev 2] Momentum chain reads the CARD colour, not the die: paying a Word ("any") with a mind die did nothing (row stayed heart+body). Screen only shows three coloured pips; I expected the die colour. (log: Net-Mender turn 5, shots/018). Fix: say "card colour" in the momentum tooltip.
 - [sev 3] Fanned hand: a drag from the left edge of the hand grabbed Rose Wrap instead of Word and played it (release plays at once), costing VITAE each turn. No undo. Fix: require APPLY for any card with a VITAE cost.
 - [sev 3] Rose Wrap (VITAE cost) played by misgrab three times over five fights; release-to-play with no confirm. Screenshot shots/024 area. Fix: confirm for VITAE-cost cards.
+- [delight] Spare screen shows damage-by-card and best card; nice.
