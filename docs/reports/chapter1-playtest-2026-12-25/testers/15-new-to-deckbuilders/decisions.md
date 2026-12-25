@@ -17,3 +17,4 @@
 - Harbour Town shop: bought nothing (Bloodward Mail "EACH SACRIFICE: GUARD 2 · RED DIE: 1 HIT BECOMES SPECIAL" meant nothing to me).
 - Blacksmith: upgraded Draw the Fever+ (5); honed Heart x2, Body, Mind x2, Wild x2 (3 each). Dice faces were finally explained here. Again: yes, and early.
 - Back Lanes hazard: fell short (66%), cost -4 VITAE, gained 3 potion items. Again: I would still not understand hazards.
+- Upper Town Coralback L5: won; Shield Bash discards a Barnacle. Took no card.
