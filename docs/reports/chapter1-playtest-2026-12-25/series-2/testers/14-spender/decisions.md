@@ -14,3 +14,6 @@
 
 ## Hazard: River Meadow (fell short)
 - Chose it: unvisited, hazards pay. Result: -5 VITAE, +3 XP, 2 healing potions. Again: yes, but plan cards before touching anything.
+
+## Riverbank cache
+- Card vs goods: took goods (2 greater potions, 6 shillings). Deck already 12; potions are insurance. Again: yes.

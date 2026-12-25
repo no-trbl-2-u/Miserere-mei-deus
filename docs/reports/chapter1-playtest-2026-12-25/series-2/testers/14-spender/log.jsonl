@@ -486,3 +486,26 @@
 {"t":"2026-12-25T11:40:02.412Z","screen":"/hazard","action":"shot","args":["hazard","rivermeadow-result"],"file":"shots/018-hazard-rivermeadow-result.webp"}
 {"t":"2026-12-25T11:40:02.521Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE ›"]}
 {"t":"2026-12-25T11:40:07.375Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T11:40:14.306Z","screen":"/exploration","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T11:40:16.752Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:40:16.978Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T11:40:19.368Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:40:19.860Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:40:22.737Z","screen":"/exploration","action":"tap","args":["124","310"]}
+{"t":"2026-12-25T11:40:24.784Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T11:40:25.524Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T11:40:27.941Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:40:28.125Z","screen":"/exploration","action":"tap","args":["198","456"]}
+{"t":"2026-12-25T11:40:30.189Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T11:40:32.568Z","screen":"/exploration","action":"note","text":"Riverbank treasure: free loot"}
+{"t":"2026-12-25T11:40:32.794Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T11:40:38.526Z","screen":"/cache","action":"wait","args":["5000"]}
+{"t":"2026-12-25T11:40:38.639Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T11:40:41.086Z","screen":"/cache","action":"shot","args":["cache","riverbank"],"file":"shots/019-cache-riverbank.webp"}
+{"t":"2026-12-25T11:40:41.086Z","screen":"/cache","action":"note","text":"take goods: money and maybe gear, deck already 12"}
+{"t":"2026-12-25T11:40:41.113Z","screen":"/cache","action":"tap","args":["316","502"]}
+{"t":"2026-12-25T11:40:44.843Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:40:44.974Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T11:40:48.464Z","screen":"/cache","action":"shot","args":["cache","riverbank-goods"],"file":"shots/020-cache-riverbank-goods.webp"}
+{"t":"2026-12-25T11:40:48.528Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T11:40:52.372Z","screen":"/exploration","action":"wait","args":["3000"]}
