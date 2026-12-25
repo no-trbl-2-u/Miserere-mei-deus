@@ -3348,3 +3348,22 @@
 {"t":"2026-12-25T12:59:01.312Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:59:01.315Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:59:05.806Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:59:12.672Z","screen":"/exploration","action":"shot","args":["map","hamlet"],"file":"shots/113-map-hamlet.webp"}
+{"t":"2026-12-25T12:59:16.969Z","screen":"/exploration","action":"tap","args":["300","232"]}
+{"t":"2026-12-25T12:59:19.156Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:59:20.165Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T12:59:21.751Z","screen":"/exploration","action":"wait","args":["500"]}
+{"t":"2026-12-25T12:59:22.145Z","screen":"/exploration","action":"tap","args":["371","177"]}
+{"t":"2026-12-25T12:59:24.332Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:59:27.263Z","screen":"/exploration","action":"note","text":"Stop 28: Boat Sheds cache"}
+{"t":"2026-12-25T12:59:27.326Z","screen":"/exploration","action":"tap","args":["300","232"]}
+{"t":"2026-12-25T12:59:29.193Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:59:29.875Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:59:34.597Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:59:34.635Z","screen":"/cache","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T12:59:38.363Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:59:40.265Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T12:59:43.492Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:59:43.548Z","screen":"/cache","action":"shot","args":["treasure","boat-sheds"],"file":"shots/114-treasure-boat-sheds.webp"}
+{"t":"2026-12-25T12:59:45.653Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:59:50.644Z","screen":"/exploration","action":"wait","args":["4000"]}
