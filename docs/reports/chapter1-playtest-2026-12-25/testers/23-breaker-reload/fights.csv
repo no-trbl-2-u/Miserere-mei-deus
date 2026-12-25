@@ -12,3 +12,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Net-Mender (Quay End, again)",3,13,190,190,4,win,0,low,hand
 "Quay-Crab L3 (Crane Quay)",4,13,196,185,8,win,0,low,hand
 "Net-Mender L3 (Harbour Light Pier)",4,13,187,184,9,win,0,low,hand
+"The Half-Taken (elite L8, Keep Causeway)",4,13,196,147,11,win,0,medium,hand
