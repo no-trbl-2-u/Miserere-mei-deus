@@ -3395,3 +3395,13 @@
 {"t":"2026-12-25T10:23:31.317Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:23:33.671Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T10:23:33.877Z","screen":"/exploration","action":"shot","args":["map","after-meadow"],"file":"shots/162-map-after-meadow.webp"}
+{"t":"2026-12-25T10:23:41.750Z","screen":"/exploration","action":"tap","args":["198","456"]}
+{"t":"2026-12-25T10:23:45.101Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:24:17.847Z","screen":"/exploration","action":"note","text":"Riverbank treasure (boat quest?)"}
+{"t":"2026-12-25T10:24:17.919Z","screen":"/cache","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T10:24:23.642Z","screen":"/cache","action":"wait","args":["5000"]}
+{"t":"2026-12-25T10:24:23.725Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:24:29.028Z","screen":"/cache","action":"note","text":"Cache: take goods this time, deck already diluted"}
+{"t":"2026-12-25T10:24:29.046Z","screen":"/cache","action":"tap","args":["316","502"]}
+{"t":"2026-12-25T10:24:33.766Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:24:33.812Z","screen":"/cache","action":"shot","args":["reward","riverbank"],"file":"shots/163-reward-riverbank.webp"}
