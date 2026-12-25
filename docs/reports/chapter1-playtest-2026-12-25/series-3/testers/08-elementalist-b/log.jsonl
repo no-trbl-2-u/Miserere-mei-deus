@@ -3414,3 +3414,10 @@
 {"t":"2026-12-25T18:35:57.301Z","screen":"/exploration","action":"look","args":[]}
 {"t":"2026-12-25T18:35:59.650Z","screen":"/rest","action":"tap","args":["TRAVEL HERE"]}
 {"t":"2026-12-25T18:36:06.360Z","screen":"/rest","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:36:13.728Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T18:36:17.443Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:36:17.600Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:36:22.625Z","screen":"/rest","action":"drag","args":["195","666","196","667","2500"]}
+{"t":"2026-12-25T18:36:26.338Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:36:26.471Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T18:36:32.194Z","screen":"/exploration","action":"wait","args":["5000"]}
