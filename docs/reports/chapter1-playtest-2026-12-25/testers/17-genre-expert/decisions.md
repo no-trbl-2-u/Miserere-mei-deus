@@ -78,3 +78,6 @@
 ## 24. Upper Town, Coralback 105: the full engine
 - T1: Vulnerable, Offer x2, Call Back to replay both, Blood for Blood 12. T2: Crack the Armour (Vulnerable 180%), Twin Mending 23 damage, momentum surge. Dead on T3 (SEEN, shots 107-108).
 ## 25. Reward 9: Grace Called Due (MERCY 11, then burst now) over Turn the Blow and Gorge. It removes the 3-turn wait.
+
+## 26. Cliff Road: rest (6 VITAE) or upgrade a card
+- Upgraded Blood for Blood (max 12 to 15) at full health. Would do again.
