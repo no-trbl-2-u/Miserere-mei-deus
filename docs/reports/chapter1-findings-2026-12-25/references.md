@@ -76,6 +76,13 @@ Every evidence file, log line, fight row and screenshot relied on, linked at its
 | [01 progress.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b2722fc/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/progress.csv) rows "Harbour Town", "Back Lanes" | F05 |
 | [01 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b2722fc/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md) item 22 | F12 |
 
+## Evidence (S1), commit fcfbe55
+
+| Source | Used by |
+|---|---|
+| [01 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/fcfbe55/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv) rows 1-9 | F03, F13 |
+| [01 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/fcfbe55/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/tuning.md) | F13 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |
