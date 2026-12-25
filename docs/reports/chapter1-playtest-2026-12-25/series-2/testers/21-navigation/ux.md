@@ -21,6 +21,8 @@
 
 | River Bridge | gold quest nodes seen on zoomed-out map (NW, W, S) | zoom out; guessed camp = gold node on the west branch off the windmill |
 
+| South Fork | same "find the men" | windmill west branch dead; following the south road toward the bottom gold node |
+
 ## Problems
 
 ## Delights
