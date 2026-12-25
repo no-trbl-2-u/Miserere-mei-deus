@@ -9,3 +9,4 @@
 - Level 2: BODY +1 (Blow/Double-Edged scale with body; +12 VITAE). Would do again: yes. Double-tap COMMIT spent the point once.
 - Elite item: Flame Guard kept in satchel; Bracing Coat stays (no INFERNO cards). Would do again: yes.
 - Quest 1 turn-in: double-tap TURN IN paid once. Ruby Signet auto-worn (Owed in Blood).
+- Fight (Brine-Widow) reward: Purifying Light / Forfeit Strike / Rose Wrap. Forfeit Strike: burst damage; LEECH heals SACRIFICE. Would do again: yes.
