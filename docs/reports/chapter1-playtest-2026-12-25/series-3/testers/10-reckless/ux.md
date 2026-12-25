@@ -19,3 +19,5 @@
 - [2] Delight/surprise: rest says an elite came back ("The Cave Choir is back at The Sea Cave").
 - [3] Hazard "0% of the goal" though FORCE was 13/19 and ESCAPE met. SEEN hazard3 fell-short. Expected partial percent (the earlier hazard said 66%). Fix: show the real percentage.
 - [2] Satchel phial grid reorders after drinking, so the same tap spot drinks a different potion (Minor instead of Greater). SEEN. Fix: stable order.
+- [3] Boss: whole hands of Barnacle (3 to 5 dead cards, several turns with nothing to do but END). SEEN shots boss-all-barnacle-hand, boss-t6-barnacles. Fix: cap Barnacles or let one be scrapped per turn.
+- [2] Coloured cards need their colour die (BODY/HEART) but the card face shows only a small gem; a wrong die just leaves APPLY saying FREE. SEEN boss Blood for Blood++. Fix: highlight legal dice while dragging.

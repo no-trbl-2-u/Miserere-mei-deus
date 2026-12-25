@@ -14,3 +14,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "The Wrecker",6,15,192,168,4,"win",0,"low","hand"
 "Quay-Crab",7,15,156,153,1,"win",0,"low","hand"
 "The Half-Taken",7,15,137,163,3,"win",0,"low","hand"
+"The Saint Beneath",9,15,232,193,11,"win",0,"medium","hand"

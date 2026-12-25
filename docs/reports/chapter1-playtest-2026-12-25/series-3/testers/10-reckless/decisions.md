@@ -61,3 +61,6 @@
 - Upgraded Forfeit Strike, tempered/honed dice, no paid rest, bought nothing.
 - West Cliff Road: upgraded Blood for Blood+ to ++ (X max 18) instead of +55 VITAE. Repeat.
 - Before the Saint: drank Minor (by mistake, tab order moved) then Greater. Potions yes, rest no.
+
+## The Saint Beneath
+- 640 VITAE (x2 live). Rose Wrap (THORNS) + Forfeit Strike+ + Blow turn 1, Word + Blood for Blood++ X=18 did 189 in one card. Barnacles shed with body dice. LEECH/THORNS finished while hand clogged. First try. Repeat.

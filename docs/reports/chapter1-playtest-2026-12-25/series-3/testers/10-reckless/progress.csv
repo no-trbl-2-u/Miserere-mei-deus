@@ -27,3 +27,4 @@ stop,level,health,money,deck,relics_and_gear
 "after West Cliff Road upgrade",7,137,148,"15: Blood for Blood++","Greater x2, Healing x2, Minor x3"
 "after Keep Causeway elite, level 9",9,172,172,"15","Greater x2, Healing x2, Minor x3"
 "after Keep Gate (step 3)",9,172,172,"15","+ Mirror Brooch worn; 3 relics"
+"before boss",9,232,172,"15","Greater x1, Healing x2, Minor x2; Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, Mirror Brooch"
