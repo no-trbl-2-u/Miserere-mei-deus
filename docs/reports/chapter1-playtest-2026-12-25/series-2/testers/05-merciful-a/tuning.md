@@ -1,3 +1,4 @@
 # Tuning
 - Fights 1-4 (Quay-Crab x2, Coralback, Net-Mender): never below 146/158. Open Hand + MERCY burst does most of the damage; early Breakwater normals pose no risk (fights.csv rows 1-4).
 - Elite Cave Choir (147 VITAE, level 5 vs my 2): 7 rounds, never below 156. Rose Wrap THORNS + LEECH + MERCY burst outran it; elite threat low for this build.
+- Anvil HONE at 3 shillings is far too cheap: 27s turned all four dice from 3 miss (4 on gold) to 1 miss (SEEN shot 100 and log). Recommend price ramp or cap.
