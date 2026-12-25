@@ -15,6 +15,9 @@
 | 2 | hazard | time to read 6 cards | 60 s clock runs while cards are small and overlapped; values need reading under pressure (SEEN, shots 047-049) | 047 | pause or longer first-time timer |
 | 2 | hazard | result explains what counted | FELL SHORT shows 85% but not which card failed to apply | 049 | list applied cards |
 | 2 | rest upgrade | upgrade picker lists all cards at once | 6 icons visible, a carousel of 12; steps skip cards if you tap the far icons | 054 | list view |
+| 3 | map | know how to reach a quest goal | no marker or route to the dark tower; nodes not adjacent give no response, so finding it is trial taps (SEEN, many minutes after quest 1) | 073 | quest marker on map; panel for any seen node |
+| 3 | reward | wearing a quest relic keeps my family offered | after Ruby Signet the reward read "Blood Price set, 1 of 5" and had no Merciful card (SEEN, shot reward9) | 075 | say on WEAR IT NOW that it changes the draft |
+| 2 | combat | Shared Mending / heal-scaled cards at full HP | HEAL-scaled cards and RADIANCE do nearly nothing at full VITAE; no warning (SEEN fight 9) | - | show the live number on the card |
 ## Delights
 - Quest reward screen previews the stat delta and signature before WEAR.
 - Card preview with NO DIE vs +DIE lines and keyword gloss (shot mended-wrath).
