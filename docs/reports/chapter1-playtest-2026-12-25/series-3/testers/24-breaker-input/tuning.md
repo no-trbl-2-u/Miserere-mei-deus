@@ -1,5 +1,5 @@
 # Tuning (SEEN unless marked)
-- Combat: 18 fights (3 elites, 1 boss) won, 0 defeats. Lowest VITAE 49 of 254, after the boss turn-in screen (boss fight ended at 122).
+- Combat: 18 fights (3 elites, 1 boss) won, 0 defeats. Lowest VITAE 49 of 254, at the end of the boss fight (GUESS: the boss struck as THORNS killed it).
 - LEECH stacks (Siphon, Draw the Fever, Open Vein, Owed in Blood) reach 25/turn and ignore WARD.
 - Blood for Blood+ X15 with VULNERABLE: ~72-93 damage from one card (GUESS on exact figures).
 - Elite Wrecker (240) died in 7 turns, never dangerous.
