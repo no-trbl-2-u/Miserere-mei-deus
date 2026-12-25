@@ -1,5 +1,5 @@
 /**
- * The lane sets on screen: the item detail's set lines, the dock's leading set
+ * The lane sets on screen: the item detail's set lines, each set the dock names
  * and the draft's lane line, each string pinned.
  */
 
@@ -24,7 +24,6 @@ import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
 import { selectEquipmentDetailViewModel } from '@/state/presenters/equipment-detail.engine';
 import { selectInventoryViewModel } from '@/state/presenters/inventory.engine';
 import {
-    dockSet,
     itemSetLines,
     ownedSets,
     pieceSet,
@@ -200,31 +199,24 @@ describe('the set a piece is in', () => {
     });
 });
 
-describe('the dock set', () => {
-    it('nothing counts without a relic of the lane', () => {
-        expect(dockSet(playerWith([BLADE, MAIL]))).toBeNull();
-    });
-
-    it('the lane with the most pieces leads', () => {
-        expect(dockSet(playerWith([RING, CIRCLET, BLADE, MAIL]))).toEqual({
-            laneName: 'Blood Price',
-            filled: 3,
-            total: 5,
-            a11yLabel: 'Set: Blood Price, 3 of 5 worn',
-        });
-    });
-
-    it('the dock draws the name and five pips', () => {
-        const vm = selectInventoryViewModel(storeWith([CIRCLET, BLADE, MAIL]).getState()).equipmentDock;
+describe('the dock set lines', () => {
+    const draw = (worn: readonly Equipment[]) => {
+        const vm = selectInventoryViewModel(storeWith(worn).getState()).equipmentDock;
         render(<EquipmentDock vm={vm} selectedRow={null} onSelectRow={() => {}} />);
-        expect(screen.getByTestId('equipment-dock-set-name')).toHaveTextContent('Blood Price');
+    };
+
+    it('names each counted set with five pips', () => {
+        draw([CIRCLET, RING, BLADE]);
+        expect(screen.getAllByTestId('equipment-dock-set-name').map(node => node.props.children))
+            .toEqual(['Blood Price', 'Merciful']);
+        expect(screen.getByLabelText('Set: Blood Price, 2 of 5 worn')).toBeTruthy();
+        expect(screen.getByLabelText('Set: Merciful, 1 of 5 worn')).toBeTruthy();
         expect(screen.getAllByTestId('equipment-dock-pip-filled')).toHaveLength(3);
-        expect(screen.getAllByTestId('equipment-dock-pip-empty')).toHaveLength(2);
+        expect(screen.getAllByTestId('equipment-dock-pip-empty')).toHaveLength(7);
     });
 
-    it('the dock draws no set line when nothing counts', () => {
-        const vm = selectInventoryViewModel(storeWith([BLADE]).getState()).equipmentDock;
-        render(<EquipmentDock vm={vm} selectedRow={null} onSelectRow={() => {}} />);
+    it('draws no set line when nothing counts', () => {
+        draw([BLADE]);
         expect(screen.queryByTestId('equipment-dock-set')).toBeNull();
     });
 });
