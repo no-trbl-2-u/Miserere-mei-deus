@@ -70,3 +70,6 @@
 ## D21 Equip and Back Lanes
 - Equipped Siphoning Blade (buying does not equip; grid tap then EQUIP).
 - Back Lanes hazard Force 18: reached 12, -4 VITAE, +8 XP, potions.
+
+## D22 Level 4
+- BODY to 5 (max VITAE 188, DEAL up). Again: yes.

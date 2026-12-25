@@ -11,3 +11,6 @@
 
 ## T4 Level 5 foes are no harder for a LEECH + thorns deck
 - Bilge-Stalker 105 VITAE and Brine-Widow 105 VITAE at player level 3: both ended with VITAE higher than at the start (rows Bilge-Stalker, Brine-Widow).
+
+## T5 A level 6 156-VITAE foe fell to a level 4 player with no VITAE lost
+- Siphoning Blade heal + LEECH + thorns; row Cliff Crossroads Bilge-Stalker. Same pattern in the last 5 fights.
