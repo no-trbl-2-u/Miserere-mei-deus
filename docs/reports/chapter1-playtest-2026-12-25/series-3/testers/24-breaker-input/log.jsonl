@@ -680,3 +680,6 @@
 {"t":"2026-12-25T17:01:09.296Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:01:12.648Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T17:01:12.992Z","screen":"/exploration","action":"shot","args":["map","after-fight3"],"file":"shots/065-map-after-fight3.webp"}
+{"t":"2026-12-25T17:01:18.982Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:01:21.842Z","screen":"/exploration","action":"tap","args":["87","265"]}
+{"t":"2026-12-25T17:01:23.926Z","screen":"/exploration","action":"wait","args":["1200"]}
