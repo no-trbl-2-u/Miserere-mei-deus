@@ -4,3 +4,4 @@
 - Fight 2 (Coralback, 6 rounds): easy. WARD 15 ignored by LEECH; Rose Wrap dead draw for a VITAE-miser.
 - Fight 3 (Net-Mender, L3, 81 HP): LEECH and VULNERABLE stacking still enough; 4 VITAE lost. Too easy for a saver.
 - Fight 4 (Coralback L4, 93 HP, 10 rounds): slow but no danger; VITAE never below 150/158. Steady Pulse plus Ward covers everything it deals.
+- Fight 5 (Bilge-Stalker L5, 105 HP): still safe; 161/164 at the end. LEECH 20 finishes through WARD. Elite-level challenge not seen on story road.
