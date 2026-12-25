@@ -5519,3 +5519,46 @@
 {"t":"2026-12-25T11:35:32.295Z","screen":"/exploration","action":"look","args":[]}
 {"t":"2026-12-25T11:35:36.338Z","screen":"/exploration","action":"shot","args":["map","after-boss-level14"],"file":"shots/268-map-after-boss-level14.webp"}
 {"t":"2026-12-25T11:35:36.338Z","screen":"/exploration","action":"note","text":"Boss beaten on retry. Turn in quest"}
+{"t":"2026-12-25T11:35:39.469Z","screen":"/memoir","action":"tap","args":["195","707"]}
+{"t":"2026-12-25T11:35:42.871Z","screen":"/memoir","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:35:43.403Z","screen":"/memoir","action":"look","args":[]}
+{"t":"2026-12-25T11:35:45.787Z","screen":"/memoir","action":"shot","args":["journal","saint-ready"],"file":"shots/269-journal-saint-ready.webp"}
+{"t":"2026-12-25T11:35:45.850Z","screen":"/memoir","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T11:35:49.371Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:35:49.722Z","screen":"/exploration","action":"tap","args":["194","350"]}
+{"t":"2026-12-25T11:35:53.180Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:35:53.964Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:35:58.309Z","screen":"/memoir","action":"tap","args":["195","707"]}
+{"t":"2026-12-25T11:36:01.839Z","screen":"/memoir","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:36:02.468Z","screen":"/memoir","action":"look","args":[]}
+{"t":"2026-12-25T11:36:05.299Z","screen":"/memoir","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T11:36:08.758Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:36:09.055Z","screen":"/exploration","action":"tap","args":["195","350"]}
+{"t":"2026-12-25T11:36:12.983Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:36:13.552Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:36:16.688Z","screen":"/exploration","action":"note","text":"Step off Keep Gate and back to reopen the quest giver"}
+{"t":"2026-12-25T11:36:16.734Z","screen":"/exploration","action":"tap","args":["152","294"]}
+{"t":"2026-12-25T11:36:20.682Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:36:21.195Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:36:23.033Z","screen":"/exploration","action":"tap","args":["194","350"]}
+{"t":"2026-12-25T11:36:26.964Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:36:27.495Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:36:38.780Z","screen":"/exploration","action":"note","text":"Walk out to the causeway and back into the gate"}
+{"t":"2026-12-25T11:36:38.857Z","screen":"/exploration","action":"tap","args":["314","394"]}
+{"t":"2026-12-25T11:36:43.758Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T11:36:44.295Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:36:46.485Z","screen":"/exploration","action":"tap","args":["194","350"]}
+{"t":"2026-12-25T11:36:51.408Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T11:36:52.018Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:37:03.883Z","screen":"/memoir","action":"tap","args":["175","811"]}
+{"t":"2026-12-25T11:37:07.364Z","screen":"/memoir","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:37:07.709Z","screen":"/memoir","action":"tap","args":["195","440"]}
+{"t":"2026-12-25T11:37:11.122Z","screen":"/memoir","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:37:11.649Z","screen":"/memoir","action":"look","args":[]}
+{"t":"2026-12-25T11:37:18.601Z","screen":"/memoir","action":"shot","args":["journal","tooltip-devtext"],"file":"shots/270-journal-tooltip-devtext.webp"}
+{"t":"2026-12-25T11:37:18.601Z","screen":"/memoir","action":"note","text":"BUG: journal ACTIVE QUEST tooltip shows developer text progress lives in player.quests"}
+{"t":"2026-12-25T11:37:18.633Z","screen":"/memoir","action":"tap","args":["195","80"]}
+{"t":"2026-12-25T11:37:21.151Z","screen":"/memoir","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:37:22.829Z","screen":"/memoir","action":"drag","args":["195","200","195","700","500"]}
+{"t":"2026-12-25T11:37:25.248Z","screen":"/memoir","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:37:25.800Z","screen":"/memoir","action":"look","args":[]}

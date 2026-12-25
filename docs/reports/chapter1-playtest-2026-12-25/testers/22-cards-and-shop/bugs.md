@@ -43,3 +43,6 @@ Steps: Back Lanes hazard, stage Read the Wind, drop the purple die on it, press 
 
 ## B7 update (cause found, sev 3)
 The "cards will not drag up" state is not a freeze. When banked dice add a second dice row under the tray, the stage area moves higher (APPLY button at y278 instead of y430). A card dropped at the usual height snaps back with no message. Dragging to about y150-200 works. SEEN shots/196 and log (fight12). My earlier "lock" was this, or my drag target.
+
+- B14 Journal: tapping the active errand shows a tooltip with developer text "progress lives in player.quests". Steps: Journal, tap The Saint Beneath. Expected: player wording. Seen 1/1. shots: journal-tooltip-devtext. SEEN.
+- B15 After killing the chapter boss the quest reads "Ready to turn in" but walking back onto Keep Gate (from either side) opens nothing. GUESS: turn-in is elsewhere; screen does not say where. SEEN (map shots).
