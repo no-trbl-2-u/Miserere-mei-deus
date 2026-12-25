@@ -720,3 +720,7 @@
 {"t":"2026-12-25T09:08:51.503Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T09:08:51.714Z","screen":"/exploration","action":"shot","args":["after-fight3","map"],"file":"shots/046-after-fight3-map.webp"}
 {"t":"2026-12-25T09:08:51.996Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:09:01.423Z","screen":"/exploration","action":"tap","args":["100","376"]}
+{"t":"2026-12-25T09:09:03.476Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:09:04.020Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 600; tap 320 296; wait 1200; see"}
+{"t":"2026-12-25T09:09:04.129Z","screen":"/exploration","action":"look","args":[]}
