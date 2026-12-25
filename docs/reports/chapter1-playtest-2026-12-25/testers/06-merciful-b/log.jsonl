@@ -3933,3 +3933,27 @@
 {"t":"2026-12-25T10:55:35.019Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:55:38.581Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T10:55:38.967Z","screen":"/exploration","action":"shot","args":["map","after_boatsheds"],"file":"shots/316-map-after-boatsheds.webp"}
+{"t":"2026-12-25T10:55:45.580Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:55:50.757Z","screen":"/exploration","action":"pinch","args":["195","400","0.4"]}
+{"t":"2026-12-25T10:55:53.820Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:55:56.026Z","screen":"/exploration","action":"drag","args":["150","560","195","300","700"]}
+{"t":"2026-12-25T10:55:59.076Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:55:59.655Z","screen":"/exploration","action":"shot","args":["map","z1"],"file":"shots/317-map-z1.webp"}
+{"t":"2026-12-25T10:56:04.836Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:56:07.921Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:56:08.506Z","screen":"/exploration","action":"shot","args":["map","z2"],"file":"shots/318-map-z2.webp"}
+{"t":"2026-12-25T10:56:14.566Z","screen":"/exploration","action":"note","text":"walking cleared nodes south: each tap is one adjacent step"}
+{"t":"2026-12-25T10:56:14.646Z","screen":"/exploration","action":"tap","args":["99","382"]}
+{"t":"2026-12-25T10:56:18.449Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:56:19.085Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:56:22.469Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:56:23.097Z","screen":"/exploration","action":"tap","args":["274","462"]}
+{"t":"2026-12-25T10:56:26.689Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:56:27.454Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:56:30.475Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:56:31.141Z","screen":"/exploration","action":"tap","args":["275","438"]}
+{"t":"2026-12-25T10:56:34.631Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:56:35.085Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:56:38.306Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:56:38.755Z","screen":"/exploration","action":"shot","args":["map","walk_s1"],"file":"shots/319-map-walk-s1.webp"}
+{"t":"2026-12-25T10:56:42.428Z","screen":"/exploration","action":"stop"}

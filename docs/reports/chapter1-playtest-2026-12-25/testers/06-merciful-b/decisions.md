@@ -120,3 +120,12 @@
 ## Cache: The Boat Sheds
 - Options: TAKE A CARD or TAKE THE GOODS.
 - Pick: goods: Healing and Greater Healing potions, Stormcaller Staff, 12 shillings. Kept the Siphoning Blade (the staff works on weather, not Mercy). Again? Yes.
+
+## How to play Chapter 1 my way (Merciful)
+1. Take cards that name MERCY. Get Vigil early if offered: MERCY and heal every turn.
+2. Take damage that uses MERCY (What Grace Owes, Weight of Grace) or the deck stalls.
+3. Put level points in HEART: the heart die powers the burst cards, and Word got stronger.
+4. In a fight: MERCY first, Word (VULNERABLE), then burst. Hold Grace Called Due for that turn.
+5. Ward / Sanctuary / Spread the Mantle only when the foe hits or an anchor asks for GUARD.
+6. On long fights put Rose Wrap or Absolve at Dawn in play early.
+Not tested: a chapter boss.
