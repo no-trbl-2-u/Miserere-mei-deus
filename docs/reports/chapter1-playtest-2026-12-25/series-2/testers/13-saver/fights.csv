@@ -2,3 +2,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Quay-Crab",1,10,158,154,5,spared,0,low,hand
 "Coralback",1,10,154,158,7,spared,0,low,hand
 "Net-Mender",1,10,158,156,8,won,0,low,hand
+"Quay-Crab (crane quay)",1,11,156,156,8,won,0,low,hand
