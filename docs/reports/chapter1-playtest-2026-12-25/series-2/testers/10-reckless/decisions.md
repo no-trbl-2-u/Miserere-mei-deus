@@ -11,3 +11,4 @@
 - Back lanes hazard: played all four hand cards free plus one powered (purple, Sure Footing). Force 12/18, Escape 4/4: fell short, +8 XP, potion, -4 VITAE. Next time: stage IRON GRIP first and keep red die for it.
 - Fight7 reward: Grace Called Due / Spread the Mantle / Steady Shell. Took nothing (no attack). Note: the reward pool has offered no attack card in 5 rewards.
 - Fight8 mercy: Finish. Reward: took second Double-Edged (only attack in 7 rewards). Level 4 point: BODY. Would repeat.
+- Cliff Road rest: REST (heal 49 free) vs UPGRADE. Picked upgrade (persona never rests): Uneven Trade 17->24 DEAL. Would repeat only if VITAE > 50%.
