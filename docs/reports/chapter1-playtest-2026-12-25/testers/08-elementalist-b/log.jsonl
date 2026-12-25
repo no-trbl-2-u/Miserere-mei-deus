@@ -1367,3 +1367,19 @@
 {"t":"2026-12-25T09:31:33.465Z","screen":"/blacksmith","action":"tap","args":["PAY AND POCKET THEM"]}
 {"t":"2026-12-25T09:31:37.186Z","screen":"/village","action":"wait","args":["3000"]}
 {"t":"2026-12-25T09:31:37.290Z","screen":"/village","action":"look","args":[]}
+{"t":"2026-12-25T09:31:42.253Z","screen":"/village","action":"tap","args":["TAKE THE ROAD"]}
+{"t":"2026-12-25T09:31:46.156Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:31:46.470Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T09:31:49.357Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:31:50.003Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T09:31:52.212Z","screen":"/inventory","action":"tap","args":["273","136"]}
+{"t":"2026-12-25T09:31:54.712Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:31:55.314Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T09:31:57.440Z","screen":"/inventory","action":"note","text":"equip Stormcaller Staff"}
+{"t":"2026-12-25T09:31:57.506Z","screen":"/inventory","action":"tap","args":["191","714"]}
+{"t":"2026-12-25T09:32:00.425Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:32:00.945Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T09:32:03.452Z","screen":"/inventory","action":"shot","args":["equip","staff-confirm"],"file":"shots/067-equip-staff-confirm.webp"}
+{"t":"2026-12-25T09:32:03.808Z","screen":"/inventory","action":"tap","args":["EQUIP","1"]}
+{"t":"2026-12-25T09:32:06.697Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:32:07.146Z","screen":"/inventory","action":"look","args":[]}
