@@ -1,0 +1,8 @@
+# Decisions
+
+| # | Choice | Options | Pick | Why | Result | Again? |
+|---|---|---|---|---|---|---|
+| 1 | First road | marked node right / others | marked battle node | attack first | Quay-Crab, won, 155/158 | yes |
+| 2 | Rose Wrap in play (turn 2) | hold / play | play with purple die | blood for thorns | thorns chipped the crab | yes |
+| 3 | Bird button (44,204) | ignore / tap | tapped | expected info or attack | The Open Hand fired at once: foe healed 7 | no |
+| 4 | Reward 1 | Grace Called Due / Kindled Prayer / Dawn Bulwark | Dawn Bulwark | RADIANCE 10 | taken | tbd |
