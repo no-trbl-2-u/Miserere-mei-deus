@@ -56,3 +56,5 @@
 ## D12 Reward (Coralback 3): Spread the Mantle / Steady Pulse / Draw the Fever. Picked nothing (no Defender). Level 4: HEART.
 ## D13 Reward (Bilge-Stalker 2): Draw the Fever / Mended Wrath / Polished Shell. Picked Polished Shell (Defender).
 ## D14 Cliff Road rest: restore 8 VITAE vs upgrade a card (free). Picked upgrade Rose Wrap (VITAE 168/176). Again: yes.
+## D15 Elite reward (The Wrecker): Blood for Blood / Absolve at Dawn / Open Vein, or UPGRADE INSTEAD (Mend the Shell). Took upgrade. Levels 5-6: +2 HEART.
+## Fight 11 (elite): Bait is beaten by not taking GUARD while THORNS are high; Overgrowth + Rose Wrap+ took THORNS to 77. Would repeat.
