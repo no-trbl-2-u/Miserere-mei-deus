@@ -2456,3 +2456,26 @@
 {"t":"2026-12-25T18:02:18.576Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
 {"t":"2026-12-25T18:02:25.288Z","screen":"/cutscene","action":"wait","args":["6000"]}
 {"t":"2026-12-25T18:02:25.397Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:02:30.325Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:02:32.538Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:02:32.562Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:02:39.276Z","screen":"/rest","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:02:39.412Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:02:42.655Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T18:02:46.374Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:02:46.482Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:02:49.419Z","screen":"/rest","action":"tap","args":["271","549"]}
+{"t":"2026-12-25T18:02:51.635Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:02:51.772Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T18:02:53.997Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:02:56.505Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T18:02:58.725Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:02:58.852Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T18:03:01.070Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:03:01.216Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:03:07.588Z","screen":"/rest","action":"drag","args":["195","666","196","667","2500"]}
+{"t":"2026-12-25T18:03:11.302Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:03:11.374Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:03:15.003Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T18:03:20.730Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:03:20.787Z","screen":"/exploration","action":"note","text":"Rest node: chose upgrade (Blow+ 5->7) over 18 heal; VITAE 165 adequate. Cave Choir respawned."}
