@@ -15,3 +15,4 @@ stop,level,health,money,deck,relics_and_gear
 "after Bridge Approach",4,108,113,"16","Greater Healing x2, Minor x1"
 "after Town Gate, level 5",5,89,128,"16","Greater Healing x2, Minor x1"
 "after Back Lanes hazard (fell short)",5,85,128,"16","Healing Potion x2, Greater x2, Minor x1"
+"after Harbour Town village",5,85,94,"15: Ward removed; Blood for Blood+ x2; dice honed x8","Healing x2, Greater x2, Minor x1"

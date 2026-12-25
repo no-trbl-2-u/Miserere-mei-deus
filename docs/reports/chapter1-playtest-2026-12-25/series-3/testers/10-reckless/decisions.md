@@ -46,3 +46,6 @@
 
 ## Back Lanes hazard (entered by a stale panel)
 - FORCE 18 / ESCAPE 4. Staged Read the Wind + Sure Footing (purple). Fell short 66%: -4 VITAE, got 2 Healing Potions + XP. Cheap failure.
+
+## Harbour Town
+- Options: rest (6), shop, Anvil. No rest (persona). HONE x8 (MIND 4 mana 1 miss), upgraded second Blood for Blood, removed one Ward. Would repeat: blank dice were the only thing that stalled me.

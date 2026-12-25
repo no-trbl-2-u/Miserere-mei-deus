@@ -14,3 +14,4 @@
 - [2] Satchel phial: USE sits partly behind the footer bar at 390x844; my first tap on it did nothing visible. SEEN shot potion. Fix: scroll padding above footer.
 - [1] Delight: drink confirm shows exact math (VITAE 52 -> 127, +75).
 - [3] Map: a new node tap did not replace the open node panel; TRAVEL HERE then went to the old node (meant Harbour Town, went to Back Lanes). SEEN log. Fix: tapping another node swaps the panel.
+- [2] Shop remove list: the LEAVE THE SHOP button overlaps the card rows (Mended Wrath, Blood for Blood+), risk of a wrong tap. SEEN shot village-remove-card. Fix: scroll area above the button.
