@@ -53,3 +53,5 @@
 - Slow Drip++ early; Shared Wound put VULNERABLE at 304% (stacked on Word); Blood for Blood X=12 did 82, free Full Tally finished. Again: yes, strongest line found.
 ## Clifftop Chapel (hazard)
 - Goal Force 19, Escape 1. Reached Force 7 (36%): -8 VITAE, -5 max VITAE. Note: my Wreck/Back Lanes/Chapel drags started above the dice for part of the clock; the near misses partly reflect my input error, not only the hazard design.
+## Cliff Road (rest)
+- Rest over upgrade: clear the scar and heal before the elite-marked tower road. Again: unsure.

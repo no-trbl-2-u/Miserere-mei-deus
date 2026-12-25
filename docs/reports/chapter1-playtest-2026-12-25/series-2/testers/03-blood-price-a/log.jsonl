@@ -2682,3 +2682,30 @@
 {"t":"2026-12-25T12:45:36.571Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:45:36.571Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:45:42.126Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:45:45.764Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:45:48.488Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:45:51.247Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T12:45:52.512Z","screen":"/exploration","action":"pinch","args":["195","420","0.7"]}
+{"t":"2026-12-25T12:45:54.280Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:45:55.679Z","screen":"/exploration","action":"drag","args":["100","320","220","450","500"]}
+{"t":"2026-12-25T12:45:57.447Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:45:57.751Z","screen":"/exploration","action":"shot","args":["map","chapel-view"],"file":"shots/093-map-chapel-view.webp"}
+{"t":"2026-12-25T12:46:03.172Z","screen":"/exploration","action":"tap","args":["320","548"]}
+{"t":"2026-12-25T12:46:06.670Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:46:06.978Z","screen":"/exploration","action":"shot","args":["map","walk-crossroads"],"file":"shots/094-map-walk-crossroads.webp"}
+{"t":"2026-12-25T12:46:09.510Z","screen":"/exploration","action":"tap","args":["217","528"]}
+{"t":"2026-12-25T12:46:11.969Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:46:12.734Z","screen":"/exploration","action":"note","text":"node toward lighthouse"}
+{"t":"2026-12-25T12:46:13.058Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:46:18.784Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:46:21.119Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:46:22.752Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:46:22.796Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:46:27.017Z","screen":"/rest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:46:27.123Z","screen":"/rest","action":"shot","args":["rest","cliffroad"],"file":"shots/095-rest-cliffroad.webp"}
+{"t":"2026-12-25T12:46:27.150Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:46:32.033Z","screen":"/rest","action":"note","text":"Rest (heal 46, clears scar): elite likely on tower road, SACRIFICE needs VITAE"}
+{"t":"2026-12-25T12:46:32.083Z","screen":"/rest","action":"tap","args":["REST"]}
+{"t":"2026-12-25T12:46:35.303Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:46:35.466Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:46:40.430Z","screen":"/exploration","action":"wait","args":["4000"]}
