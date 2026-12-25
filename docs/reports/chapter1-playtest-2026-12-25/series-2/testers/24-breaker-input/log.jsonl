@@ -1599,3 +1599,10 @@
 {"t":"2026-12-25T12:11:17.243Z","screen":"/rest","action":"wait","args":["2500"]}
 {"t":"2026-12-25T12:11:22.559Z","screen":"/rest","action":"tap","args":["195","261"]}
 {"t":"2026-12-25T12:11:26.195Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:11:48.154Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:11:50.759Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:11:51.282Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:13:07.295Z","screen":"/exploration","action":"tap","args":["250","320"]}
+{"t":"2026-12-25T12:13:09.299Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:13:10.748Z","screen":"/exploration","action":"tap","args":["318","394"]}
+{"t":"2026-12-25T12:13:12.718Z","screen":"/exploration","action":"wait","args":["900"]}
