@@ -37,3 +37,6 @@
 - Bought Siphon (6) and removed a Blow (5): LEECH wins fights. Yes, again.
 - Anvil: Siphon+ (5), HONE Heart (3). Yes.
 - Rest: 18 VITAE for 6. Yes.
+
+## LEECH engine
+- Two Siphons (one upgraded) reach LEECH 15-18 per foe turn: fights end by themselves. Too strong for this chapter (see tuning).

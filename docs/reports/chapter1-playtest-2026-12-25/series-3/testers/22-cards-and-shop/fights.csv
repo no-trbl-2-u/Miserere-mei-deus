@@ -8,3 +8,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Bilge-Stalker (L5)",2,12,190,183,5,win,0,"low",hand
 "Brine-Widow (L5)",2,12,183,172,5,"win-spared",0,"low",hand
 "Coralback (L5, Upper Town)",2,12,183,185,5,win,0,"low",hand
+"Bilge-Stalker (L6, Cliff Crossroads)",3,12,193,"199",5,win,0,"low",hand
