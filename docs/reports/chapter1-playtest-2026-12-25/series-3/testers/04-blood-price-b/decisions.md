@@ -9,4 +9,5 @@
 7. **Reward 2.** Weight of Grace, Rummage, Bloodletting. Took Bloodletting: first Blood Price card. Would repeat.
 8. **Level 2.** Options: Heart, Body, Mind. Heart (LEECH scales with it). Would repeat.
 9. **Open Hand usage.** Cast it twice per long fight once Conviction reached 4: the mercy total stacks and bursts for a big finisher. Would repeat.
-10. **Card use.** Bloodletting is a body card: a purple die cannot pay it and releasing it plays the FREE line at once.
+10. **Card use.** Bloodletting is a mind (blue) card: other dice cannot pay it and releasing it plays the FREE line at once.
+11. **Reward 5.** Blood for Blood (rare), Call Back a Kindness, Draw In. Took Blood for Blood.

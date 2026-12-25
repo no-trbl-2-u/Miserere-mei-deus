@@ -8,5 +8,5 @@
 - LEECH passing WARD and finishing the crab before its DANGER.
 - Scene art and the narration before the fight.
 4. (sev 3) Combat: hand cards overlap and re-lay out after every play; a drag from a card's centre often takes the neighbour (twice played the wrong card, once spent the gold die on Ward). log.jsonl, Coralback round 1 (SEEN). Fix: drag preview naming the card, or less overlap.
-5. (sev 2) Combat: dragging a card whose colour no die can pay plays its FREE line immediately on release (Bloodletting with a purple die: cost VITAE with no confirm). Fix: stage and ask.
+5. (sev 2) Combat: dragging a card whose colour no die can pay plays its FREE line immediately on release (Bloodletting, a blue card, with no blue die: cost VITAE with no confirm). Fix: stage and ask.
 6. (sev 1) Combat: tapping the CONVICTION/dove area sometimes opens the glossary, not the signature (button moves between y170 and y204 as the board re-lays). Fix: keep it fixed.
