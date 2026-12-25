@@ -88,3 +88,7 @@
 - T2: Word (body, VULN 90%), Open Vein (heart), Dawn Bulwark (wild, RADIANCE 20 - landed ~42 with VULN). T3: Draw the Fever x2, Owed in Blood + Open Vein.
 - Reward: Nothing Wasted / Thornwall / Open the Wound - took nothing.
 - Keep gate road: the causeway starts east of the Town Gate area; far nodes answer "This path is sealed" with no hint which direction opens it (GUESS: walking node by node).
+
+## F16 Bilge-Stalker, Hamlet Rise - WIN 3 turns, finished at full VITAE
+- T1: BfB X12 twice (body die, wild die), Draw the Fever+ and Fever free, Blow free. T2: Word+ (VULN), Open Vein, Dawn Bulwark (Radiance ~40). T3: Siphon+, Fever, Owed in Blood + Open Vein.
+- Reward: Returned Twofold / Gather Thistles / Swelling Grace - took nothing.
