@@ -1,0 +1,13 @@
+# Bugs
+
+1. Placeholder text on Barnacle card ("utility", "This effect — minor for now."). Steps: fight Quay-Crab, turn 4, tap Barnacle. Seen once. shots/036. No page error.
+2. Card numbers differ between Deck screen (Blow "Deal 5 VITAE.") and combat card ("DEAL 3"). Steps: new game, open Deck; then open the card in first fight. shots/012, 024. No page error.
+
+# Text notes (quoted)
+- Title: "Your road begins on the coast, at a windmill above the breakwater, where a woman waits in the door."
+- Intro page 8: "Ann Greave says, You are going down. Am I wrong. I am not." No quote marks, no question mark; took two reads to see who is speaking.
+- Intro page 9: "No one. So it is you." Good.
+- Gallows page 3: "thirty one" should be "thirty-one". "those yet upon the heath" reads oddly after "Their shadows did not lie down with them."
+- Character select: "Fumbling Squire trying to hold the line". Missing full stop; comic tone clashes with the psalm and the intro. The same hero is called "The Chosen".
+- Leech tooltip: "...the other side heals it, so race a LEECH on you." Unclear.
+- Tone: Draw the Fever art is bright anime; every other card and scene is dark engraving. shots/026.

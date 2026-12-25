@@ -1,0 +1,18 @@
+# UX problems (severity 1-4)
+
+1. SEEN shots/020. Combat: enemy intent is an unlabeled icon (sword, shield, skull, warning) with no number; tap and hold show nothing. Expected damage amount or a tooltip. Sev 3. Fix: number + tap-to-explain.
+2. SEEN shots/036. Barnacle card reads ": utility", "no effect", "This effect — minor for now." Looks like placeholder text. Sev 3. Fix: write the rule, or "Does nothing. Clogs your hand."
+3. SEEN shots/033. "BARNACLE 1 if WARD holds" is never explained; tap/hold do nothing. What is WARD? Sev 3.
+4. SEEN shots/012 vs 024/026. Deck screen says Blow "Deal 5 VITAE." and Draw the Fever "DEAL 4, LEECH 2."; in combat the cards read "DEAL 3" and "DEAL 2, LEECH 2". GUESS: deck adds the weapon's "First DEAL +2" to every card. Sev 3.
+5. SEEN shots/024. "+DIE · ANY/WILD" wraps as "ANY/WIL / D"; "BODY/WI / LD". Sev 2.
+6. SEEN shots/024. Same card mixes "Deal 1" and "DEAL 3". Sev 1.
+7. SEEN shots/027. Open Hand: "MERCY 7 on the foe: it heals 7, and its MERCY grows by 7. When the clock runs out, MERCY bursts for twice its total." On whom? What clock? Reads as a move that helps the foe. "consumes ◆ 4 conviction — Need 4 ◆ Conviction" repeats itself. Sev 3.
+8. SEEN shots/013. Inventory "Merciful ◆◇◇◇◇" and victory "Merciful set, 1 of 5: one card from Merciful." Unexplained; the sentence is circular. Sev 2.
+9. SEEN shots/016. Quest banner cuts off "Ann Greave's brot..." on the map. Sev 1.
+10. SEEN shots/016. Map icons have no legend; nothing says what a node is until it is tapped. Sev 2.
+11. SEEN log 09:0x. No die colour names on screen: red=BODY, blue=MIND, purple=HEART, gold=WILD were learned only from the APPLY button. Sev 2.
+
+## Delights
+- SEEN shots/017: tap a node, read its name and story, then BACK or TRAVEL HERE. No accidental moves.
+- SEEN shots/028: staged card with "APPLY · BODY DIE" is clear.
+- SEEN cutscene: the gallows text ("walking in file toward a fire that is not there") is very good.
