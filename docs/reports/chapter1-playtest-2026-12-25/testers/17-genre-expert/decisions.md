@@ -61,3 +61,9 @@
 ## 18. Bilge-Stalker (level 5, 105 VITAE)
 - Gold die on Blood for Blood (X=12), then the MERCY/LEECH engine. Won in 5 rounds, lowest VITAE 143. Note the X picker starts at 1; raise it before APPLY.
 ## 19. Reward 7: took nothing over Draw the Fever / Brimming / Sanctuary, to keep the engine cards coming up.
+
+## 20. Brine-Widow (level 5, 105 VITAE): how strong it got
+- MERCY 36-40 built in two turns (dove twice, Call Back with a die, Offer of Peace twice): one foe turn took VITAE from 89 to 11 (SEEN, shot 081 and log). Would do again.
+
+## 21. Reward 8: Crack the Armour over Kind Cut and Reclaim
+- VULNERABLE 120% to multiply Blood for Blood. Result: ?
