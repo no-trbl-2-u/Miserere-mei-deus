@@ -3154,3 +3154,21 @@
 {"t":"2026-12-25T18:26:41.817Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T18:26:41.817Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:26:47.048Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:26:50.300Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:26:53.526Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:26:53.728Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:26:56.006Z","screen":"/exploration","action":"tap","args":["208","341"]}
+{"t":"2026-12-25T18:26:59.232Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:27:01.341Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:27:08.053Z","screen":"/cutscene","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:27:08.241Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:27:10.187Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:27:12.402Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:27:12.432Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:27:19.144Z","screen":"/cache","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:27:19.286Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T18:27:21.945Z","screen":"/cache","action":"tap","args":["316","413"]}
+{"t":"2026-12-25T18:27:27.666Z","screen":"/cache","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:27:27.821Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T18:27:31.514Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T18:27:37.247Z","screen":"/exploration","action":"wait","args":["5000"]}

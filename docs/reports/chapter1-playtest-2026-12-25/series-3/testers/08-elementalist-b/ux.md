@@ -19,3 +19,4 @@
 - Hazard 60s timer while reading unfamiliar card faces (tiny numbers, icons unlabeled) is severity 3 for a first read. Fix: pause until first drag, or label FREE vs die values.
 - Tower Switchbacks hazard: goal line 'Force + Escape 17' needed a re-read of the pass rule ('either type counts'). Severity 2.
 - Delight: a die conversion (Read the Wind powered) conjured a gold die: good surprise. Severity 1 (keep). Placing it on an already-applied card failed with no message. Severity 3.
+- Old Watchtower cache: 'TAKE A CARD' adds a card unseen (Raised Stakes); deck thinning player cannot preview or decline. Severity 2.
