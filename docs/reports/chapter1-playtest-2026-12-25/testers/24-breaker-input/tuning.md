@@ -1,0 +1,2 @@
+# Tuning
+- Too easy: Coralback (L5, 105) and Bilge-Stalker (L6, 117) at level 1, ending 154 and 155 of 158. Rose Wrap thorns (+2 a round, to 16) wins alone; its 3 VITAE per turn cost is covered by leech. See fights.csv rows 1-2.

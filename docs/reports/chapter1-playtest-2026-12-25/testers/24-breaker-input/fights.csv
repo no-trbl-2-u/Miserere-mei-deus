@@ -1,2 +1,3 @@
 foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
 Coralback,1,10,154,154,8,won,0,low,hand
+Bilge-Stalker,1,11,154,155,6,won,0,low,hand

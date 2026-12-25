@@ -12,3 +12,7 @@
 - Result: won in about 8 turns, ended 154/158. Thorns did most of the damage (16 stacks at end). Again: yes, strongest play.
 - Open Hand used once at 4 Conviction: healed foe 7, then MERCY burst 14. Net +7 damage. Would use again.
 - Card reward: Kind Cut / Bristling Blow / Grim Resolve. Took Bristling Blow (scales with thorns).
+
+## Bilge-Stalker (L6, 117)
+- Same line: Rose Wrap first with a die, Words for Vulnerable, Bristling Blow once thorns are high.
+- Result: won in about 6 rounds, 155/158. Again: yes. Reward Gorge (leech) over Call Back a Kindness / Grace Called Due.
