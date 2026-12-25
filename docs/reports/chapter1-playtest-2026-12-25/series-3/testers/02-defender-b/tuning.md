@@ -6,3 +6,4 @@
 - From level 3 on, with Steady Pulse+ and Rose Wrap+ VITAE goes UP during normal fights (150 to 167). No danger at all. Rows 'Swarm', 'Brine-Widow'.
 - Brine-Widow (Town Gate L5): THORNS did 65 in one foe turn (94 to 29). SEEN log ~17:5x. Defender ends fights by passing the turn.
 - Too easy: with Don the Brambles + Rose Wrap++ a level 5 Coralback dies while pressing END (8 rounds, VITAE 178 to 171). SEEN shots/105-106.
+- Too easy: The Wrecker elite (240 HP, level 7) lost in 7 rounds with VITAE ending full 188/188. BAIT never punished (THORNS build keeps GUARD). SEEN shots/113-115.

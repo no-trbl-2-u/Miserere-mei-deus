@@ -28,3 +28,4 @@
 27. Coralback L5: Don the Brambles + Rose Wrap++ turn 1, Shed the Shell, then END repeatedly; foe 140 to 0 with no risk. Took nothing (Blood Price cards). Would repeat.
 28. Bilge-Stalker L6: Steady Pulse+, Don, Rose Wrap++, then END; no damage kept (VITAE 159 to 182). Took nothing. Level 6 into HEART.
 29. Cliff Road: upgrade over rest (VITAE 180/188): Shed the Shell+. Would repeat.
+30. The Wrecker (elite, 240 HP): globals turn 1-2, then GUARD up for BAIT; Shed+THORNS took 196 to 116 in one turn. Signature added MERCY (healed foe 13): would not repeat that click. Upgrade over rare cards: Steady Pulse++. Level 7 HEART.

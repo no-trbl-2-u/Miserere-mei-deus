@@ -11,3 +11,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Brine-Widow (Town Gate, L5)",4,14,158,157,7,"win",0,"low","hand"
 "Coralback (Upper Town, L5)",5,13,178,171,8,"win",0,"low","hand"
 "Bilge-Stalker (Cliff Crossroads, L6)",5,13,159,182,7,"win",0,"low","hand"
+"The Wrecker (elite, Lighthouse Path, L7)",6,13,180,188,7,"win",0,"low","hand"

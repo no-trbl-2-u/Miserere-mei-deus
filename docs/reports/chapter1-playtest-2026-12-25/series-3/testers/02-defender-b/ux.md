@@ -14,3 +14,4 @@
 - Smith/shop: price label (e.g. "3 SHILLINGS") under a button title read as part of the button; HONE button showed as "DONE" at phone size (font). SEEN shots/098. Severity 2.
 - Delight: village (rest, shop, smith) is clear and quick; upgrade preview shows number change.
 - Hazard timer (60s): little time to learn which die fits which card; unused die gave no hint why. SEEN shots/102-103. Severity 3. Fix: show allowed colour on the card slot; pause or lengthen first time.
+- Fight: the signature button has no confirm and no label of its effect; tapping it healed the foe (MERCY 13). Severity 3. SEEN shots/114. Fix: tooltip before spending.
