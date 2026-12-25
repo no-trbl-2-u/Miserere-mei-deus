@@ -11,3 +11,4 @@
 9. **Open Hand usage.** Cast it twice per long fight once Conviction reached 4: the mercy total stacks and bursts for a big finisher. Would repeat.
 10. **Card use.** Bloodletting is a mind (blue) card: other dice cannot pay it and releasing it plays the FREE line at once.
 11. **Reward 5.** Blood for Blood (rare), Call Back a Kindness, Draw In. Took Blood for Blood.
+12. **The Wreck hazard.** Powered Iron Grip with red, ran out of usable dice for 27; confirmed early. Lost 4 VITAE. Would plan the draw cards first next time.

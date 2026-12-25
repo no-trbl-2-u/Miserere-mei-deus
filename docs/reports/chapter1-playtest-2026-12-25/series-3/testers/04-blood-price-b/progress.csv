@@ -4,3 +4,4 @@ stop,level,health,money,deck,relics_and_gear
 "3 Quay End",1,"154/158",21,"Blow x3, Ward x2, Word x2, Siphon, Draw the Fever, Rose Wrap, Bloodletting","Opening Blade, Bracing Coat, Suppliants Ring"
 "4 Crane Quay",2,"158/164",30,"Blow x3, Ward x2, Word x2, Siphon, Draw the Fever, Rose Wrap, Bloodletting","Opening Blade, Bracing Coat, Suppliants Ring"
 "5 Harbour Light Pier",2,"161/164",39,"Blow x3, Ward x2, Word x2, Siphon, Draw the Fever, Rose Wrap, Bloodletting, Blood for Blood","Opening Blade, Bracing Coat, Suppliants Ring"
+"6 The Wreck (hazard)",2,"159/159",39,"as stop 5 plus Minor Healing potion","Opening Blade, Bracing Coat, Suppliants Ring"
