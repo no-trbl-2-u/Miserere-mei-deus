@@ -90,3 +90,11 @@
 - Pick: take. Why: adjacent, XP before boss.
 - Result: fell short (12/19, escape -2). -12 VITAE, -5 max till rest; +15 XP, 2 potions.
 - Again? No. Hand had no path to 19; optional hazard is net negative near a boss.
+
+## D37 Fishing Hamlet, Net-Mender (not offered spare)
+- Plan: Twin Mending -> Absolve -> Grace burst -> Open Hand/Cup/Offer of Peace.
+- Result: won, ~6 rounds, no danger. Mercy bursts and RADIANCE finished; no spare prompt.
+- Again? Yes.
+## D38 Card: Vigil (of Absolve at Dawn / Vigil / Mended Wrath)
+- Why: MERCY every turn with no die.
+## D39 Level 7 point -> HEART (13).

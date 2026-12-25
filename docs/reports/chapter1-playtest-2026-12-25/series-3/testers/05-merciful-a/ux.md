@@ -26,3 +26,5 @@
 
 ## hazard: fell-short screen says 0% (SEEN ~18:21Z)
 Clifftop Chapel, Force 19 + Escape 1. Confirmed at Force 12/19, Escape -2. Screen: "0% OF THE GOAL". Expected: partial percent, or a line saying Escape failed voids all. Severity 2. Shot: shots/*fell-short-zero-percent*. Also: 60 s timer runs while cards need drag + die + APPLY each (severity 2).
+
+- The mercy check: I wanted to spare the second Net-Mender; no prompt appeared (15% roll per game-model; not visible on the screen). A player playing Merciful cannot choose to spare a foe they are mercy-flooding (severity 2).
