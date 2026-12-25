@@ -21,3 +21,8 @@
 ## D10 Reward after Crane Quay: Steady Pulse / Pinpricks / Hunker Down
 - Second Hunker Down (Defender). Steady Pulse is a heal global, not defence. SEEN shots/057, 058.
 ## D11 Ascend level 2: +1 Body (preview showed MAX VITAE +12; Heart/Mind effects not explained). SEEN shots/062.
+## D12 Map: Harbour Light Pier (only unvisited road)
+## D13 Reward after Pier: Deep Well / Remission / Repaid in Kind
+- Took nothing: no Defender piece. Keeps the deck at 14. SEEN shots/067, 068. Again: yes.
+## Turn pattern that works vs a level 3 foe
+- Spiked Shell + Ward when the sword shows, Hunker Down for cards when it does not; VITAE never fell below 152 in 5 fights.
