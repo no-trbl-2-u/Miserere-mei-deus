@@ -2804,3 +2804,28 @@
 {"t":"2026-12-25T12:48:16.794Z","screen":"/character","action":"tap","args":["COMMIT"]}
 {"t":"2026-12-25T12:48:19.711Z","screen":"/character","action":"wait","args":["2000"]}
 {"t":"2026-12-25T12:48:20.214Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T12:48:29.656Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T12:48:32.550Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:48:33.086Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T12:48:35.670Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:48:36.012Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:48:38.638Z","screen":"/exploration","action":"tap","args":["108","352"]}
+{"t":"2026-12-25T12:48:41.575Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:48:41.904Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:48:44.107Z","screen":"/exploration","action":"note","text":"The Lighthouse: quest 2"}
+{"t":"2026-12-25T12:48:44.431Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:48:49.155Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:48:49.281Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:48:54.007Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:48:54.069Z","screen":"/item-reward","action":"shot","args":["lighthouse","arrive"],"file":"shots/092-lighthouse-arrive.webp"}
+{"t":"2026-12-25T12:48:54.132Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T12:48:57.454Z","screen":"/item-reward","action":"note","text":"Siphoning Blade: healing for the boss"}
+{"t":"2026-12-25T12:48:57.511Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T12:49:02.236Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:49:02.314Z","screen":"/quest","action":"shot","args":["lighthouse","after"],"file":"shots/093-lighthouse-after.webp"}
+{"t":"2026-12-25T12:49:02.372Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T12:49:05.347Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T12:49:09.073Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:49:09.168Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T12:49:13.227Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:49:13.866Z","screen":"/exploration","action":"look","args":[]}
