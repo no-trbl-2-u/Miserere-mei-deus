@@ -15,3 +15,7 @@
 | 7 | hazard | hand cards all reachable | CONFIRM button covers the rightmost hand card | 2 | shots/040 | move CONFIRM |
 
 | 8 | hazard | drop a card anywhere above the hand | only drops inside the lower play box stage; a short drag opens card detail; no feedback, clock keeps running | 3 | shots/051, 052 | accept any upward drag; pause timer on detail |
+
+| 9 | ascend | what each stat buys | only the number and max VITAE; nothing else on this screen | 3 | shots/084 | one line per stat plus preview of card changes |
+| 10 | combat | card numbers stable | card values differ by screen (shop vs hand vs deck), e.g. Cracking Swing 75%/8 vs 105%/4 | 3 | shots/065, 078 | show base and modified, say why |
+| 11 | ascend | COMMIT visible after spending the point | COMMIT sits below the panel's scroll fold; blank space under it, no scroll hint | 3 | shots/087 | pin COMMIT |

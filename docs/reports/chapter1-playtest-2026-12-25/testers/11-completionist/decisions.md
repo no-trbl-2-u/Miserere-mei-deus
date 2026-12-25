@@ -23,3 +23,5 @@ Options: Rest (6 sh, +5 VITAE), card shop (6 sh each), gear (40 sh), remove card
 Cracking Swing + red die (discards junk), leech Siphon through its guard. 148 to 153 in 5 rounds. Reward: Steady Pulse (rare global) over Draw the Fever / Hedge Strike.
 ## Net-Mender
 Word/vuln, leech, then tried The Open Hand (healed foe 7, later burst). Finished in 6 rounds, no damage taken. Reward: Twin Mending over Weight of Grace / Open Vein. Level 2 reached.
+## Level 2 ascend
+Options Heart 7 / Body 3 / Mind 5, one point. Picked Body (+12 max VITAE shown; Blow scales). The screen does not say what each stat does at this screen. Would do again: yes.
