@@ -7,3 +7,6 @@
 6. Reward: Dawn Bulwark / Shed the Shell / Steady Pulse (rare heal). Took Shed the Shell (THORNS from discards) for the persona; Steady Pulse was the safer pick.
 7. Net-Mender: Riposte/Ward + Shed the Shell (THORNS 14) on the attack turn; foe went 41 to 21 by its own strikes. THORNS stacked via discard is the Defender engine. Would repeat.
 8. Reward: Hastened Reckoning / Studded Guard / Mended Wrath. Took Studded Guard (GUARD 10 + THORNS 3).
+9. Coralback L4: paid Rose Wrap for the whole fight early; with THORNS growing each turn and LEECH, won without real risk. Would repeat (THORNS engine first).
+10. Reward: Steady Pulse (heal Global, rare) / Raised Stakes / Draw the Fever. Took Steady Pulse to offset Rose Wrap drain.
+11. Level 2 stat: HEART (THORNS and LEECH scale with heart) over MIND (GUARD).
