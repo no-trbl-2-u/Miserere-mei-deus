@@ -10,3 +10,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "The Wrecker (elite L7)",3,15,170,157,9,win,0,low,hand
 "Coralback L4 (Harbour Steps)",3,13,189,190,4,win,0,low,hand
 "Net-Mender (Quay End, again)",3,13,190,190,4,win,0,low,hand
+"Quay-Crab L3 (Crane Quay)",4,13,196,185,8,win,0,low,hand
