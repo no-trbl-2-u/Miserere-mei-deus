@@ -56,3 +56,5 @@
 ## D14 Ruby Signet (quest pay): wear now or satchel. Worn: +5 HEART (MERCY/LEECH scale), Owed in Blood unused. Again: yes.
 
 ## D15 Brine-Widow: MERCY from Cup, then Grace Called Due to burst. Killed in 4 turns. D16 Reward (Cornered / Forfeit Strike / Turn the Blow): took nothing (no Merciful card, deck already 15).
+
+## D17 Pier End cache: a card or goods. Took goods (Greater + Minor potion, 8 sh) since the deck is already big.
