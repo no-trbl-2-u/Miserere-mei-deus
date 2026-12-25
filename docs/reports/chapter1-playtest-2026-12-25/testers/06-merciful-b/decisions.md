@@ -79,3 +79,7 @@
 - Options: which cards to play free or power with 3 dice; APPLY/CONFIRM.
 - Pick: Tithe (powered, hoping to draw), Iron Grip and Breakneck Haul powered, Headlong Dive free, CONFIRM. Why: largest Force I could read.
 - Outcome: fell short. Lost 12 VITAE, -5 max VITAE until rest; gained 10 XP and a Minor Healing Potion. I never saw a line that reached 19. Again? No; I would not walk onto a RISK ROUTE with this hand.
+
+## Rest: The Cliff Road
+- Options: REST (free, 19 VITAE, clears the -5 max scar) or UPGRADE A CARD (free, no sleep).
+- Pick: upgrade Overflowing Cup to DEAL 13 / MERCY 6. Why: VITAE 146/165 was enough and the card is a Mercy card. Again? Yes.

@@ -24,3 +24,5 @@
 
 - Screen: hazard result. Expected: the share of the goal reached (Force showed 14-15 of 19). Happened: "0% OF THE GOAL". Severity 3. Fix: show each meter's result, or say that both are required so one short meter scores zero.
 - Screen: hazard. Expected: powering Wayfarer's Tithe (DRAW 2) draws cards. Happened: no cards arrived, with 1 card shown in DECK; the die was spent. Severity 2.
+
+- Screen: rest, upgrade picker. Expected: HOLD is a button I tap. Happened: a tap does nothing; it needs a long press (the word alone says it). Severity 1. Fix: show a fill ring on press.

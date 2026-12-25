@@ -2967,3 +2967,72 @@
 {"t":"2026-12-25T10:17:48.242Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:17:54.036Z","screen":"/exploration","action":"wait","args":["5000"]}
 {"t":"2026-12-25T10:17:54.795Z","screen":"/exploration","action":"shot","args":["map","after_chapel"],"file":"shots/225-map-after-chapel.webp"}
+{"t":"2026-12-25T10:18:03.055Z","screen":"/exploration","action":"tap","args":["302","389"]}
+{"t":"2026-12-25T10:18:06.832Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:18:08.134Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 1000; tap 315 332; wait 2500"}
+{"t":"2026-12-25T10:18:08.752Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:18:11.984Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:18:16.064Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:18:16.551Z","screen":"/exploration","action":"shot","args":["map","chapel_centre"],"file":"shots/226-map-chapel-centre.webp"}
+{"t":"2026-12-25T10:18:17.173Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:18:20.206Z","screen":"/exploration","action":"tap","args":["102","414"]}
+{"t":"2026-12-25T10:18:23.746Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:18:24.599Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:18:30.223Z","screen":"/exploration","action":"tap","args":["12","367"]}
+{"t":"2026-12-25T10:18:33.750Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:18:35.031Z","screen":"/exploration","action":"tap","args":["221","440"]}
+{"t":"2026-12-25T10:18:38.639Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:18:39.863Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:18:43.250Z","screen":"/exploration","action":"tap","args":["102","414"]}
+{"t":"2026-12-25T10:18:46.803Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:18:47.784Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:18:50.076Z","screen":"/exploration","action":"note","text":"travel to Cliff Road rest node"}
+{"t":"2026-12-25T10:18:50.618Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:18:57.344Z","screen":"/cutscene","action":"wait","args":["6000"]}
+{"t":"2026-12-25T10:18:57.434Z","screen":"/cutscene","action":"shot","args":["event","cliff_road_rest"],"file":"shots/227-event-cliff-road-rest.webp"}
+{"t":"2026-12-25T10:18:57.639Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T10:18:59.666Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T10:19:02.397Z","screen":"/cutscene","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:19:02.562Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T10:19:07.292Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:19:07.364Z","screen":"/rest","action":"shot","args":["rest","cliff_road"],"file":"shots/228-rest-cliff-road.webp"}
+{"t":"2026-12-25T10:19:07.522Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:19:10.541Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T10:19:15.279Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:19:15.389Z","screen":"/rest","action":"shot","args":["rest","upgrade_list"],"file":"shots/229-rest-upgrade-list.webp"}
+{"t":"2026-12-25T10:19:15.551Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:19:20.113Z","screen":"/rest","action":"tap","args":["119","555"]}
+{"t":"2026-12-25T10:19:22.348Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:19:22.547Z","screen":"/rest","action":"tap","args":["43","555"]}
+{"t":"2026-12-25T10:19:24.792Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:19:28.996Z","screen":"/rest","action":"tap","args":["43","555"]}
+{"t":"2026-12-25T10:19:31.235Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:19:31.430Z","screen":"/rest","action":"tap","args":["43","555"]}
+{"t":"2026-12-25T10:19:33.670Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:19:33.909Z","screen":"/rest","action":"tap","args":["43","555"]}
+{"t":"2026-12-25T10:19:36.147Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:19:36.329Z","screen":"/rest","action":"tap","args":["43","555"]}
+{"t":"2026-12-25T10:19:38.586Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:19:38.808Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:19:44.463Z","screen":"/rest","action":"tap","args":["43","555"]}
+{"t":"2026-12-25T10:19:46.703Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:19:46.899Z","screen":"/rest","action":"tap","args":["43","555"]}
+{"t":"2026-12-25T10:19:49.152Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:19:49.370Z","screen":"/rest","action":"tap","args":["43","555"]}
+{"t":"2026-12-25T10:19:51.619Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:19:51.810Z","screen":"/rest","action":"tap","args":["43","555"]}
+{"t":"2026-12-25T10:19:54.052Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:19:58.548Z","screen":"/rest","action":"tap","args":["43","555"]}
+{"t":"2026-12-25T10:20:00.808Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:20:01.039Z","screen":"/rest","action":"shot","args":["rest","upgrade_cup"],"file":"shots/230-rest-upgrade-cup.webp"}
+{"t":"2026-12-25T10:20:01.039Z","screen":"/rest","action":"note","text":"upgrade instead of sleep: Overflowing Cup+ (DEAL 13 / MERCY 6), VITAE 146/165 is enough"}
+{"t":"2026-12-25T10:20:01.121Z","screen":"/rest","action":"tap","args":["HOLD"]}
+{"t":"2026-12-25T10:20:06.879Z","screen":"/rest","action":"wait","args":["5000"]}
+{"t":"2026-12-25T10:20:06.991Z","screen":"/rest","action":"shot","args":["map","after_rest"],"file":"shots/231-map-after-rest.webp"}
+{"t":"2026-12-25T10:20:07.184Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:20:11.231Z","screen":"/rest","action":"hold","args":["195","666","2000"]}
+{"t":"2026-12-25T10:20:15.957Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:20:16.112Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:20:20.629Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:20:26.911Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T10:20:27.395Z","screen":"/exploration","action":"shot","args":["map","after_rest"],"file":"shots/232-map-after-rest.webp"}
