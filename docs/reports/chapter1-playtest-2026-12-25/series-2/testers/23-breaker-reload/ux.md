@@ -16,3 +16,9 @@
 - 75 seconds with cards that need long-press to read. Text on the cards is unreadable at 390x844 (SEEN shots/064).
 ## U8. Reload on the Spare/Finish prompt discards a won fight (severity 3)
 - Screen: mercy prompt after about 14 rounds against the Glass-Boy (240 VITAE). Reload restarts the fight from the Enter Combat prompt; the win is gone (SEEN shots/076, 077). Expected: the prompt returns. Every mid-fight reload costs the whole fight; long fights make this expensive.
+## U9. Map taps that do nothing (severity 3)
+- Screen: map at the windmill and at the wreck. Expected: a panel, or "This path is sealed". Actual: tapping several drawn nodes west and north gave no response at all, and I could not find the road to the quest goal. GUESS whether they are not adjacent or locked. Fix: any tapped node names itself and says why it cannot be walked to; the quest tracker points a direction.
+## U10. Map nodes and pan (severity 2)
+- At the default zoom most of the map is off screen; the tracker's ◎ recentres but gives no bearing to the quest. SEEN shots/035, 078, 093.
+## U11. Delight
+- Victory text written per foe and per place; the mercy screen's damage-by-card table (shots/092); art for foes and scenes.

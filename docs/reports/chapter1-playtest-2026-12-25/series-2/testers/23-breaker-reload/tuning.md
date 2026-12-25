@@ -3,3 +3,5 @@
 - Boring: fights run 6-8 turns at 80-105 VITAE with many dead Ward cards in hand.
 - Cliff Crossroads Bilge-Stalker (117 VITAE, level 3 player): 13 rounds, only 10 VITAE lost. Long and never in doubt. Ward and Barnacle cards clog the hand.
 - Wreck hazard goal 27 with 2 dice and 60 s: 77% with a sensible hand. Tower (16/17) and Foothills (17/19) also fell short, yet each "fail" paid a potion and XP and cost 0-1 VITAE, so the hazards carry no risk.
+- Every fight fought to the end was won with VITAE barely moving (fights.csv: 0 to 10 lost), including Quay-Crab, Bilge-Stalker up to 156 VITAE and the elite Glass-Boy (240, reached the mercy prompt). Too easy from level 1; long at 9 to 14 rounds.
+- LEECH never decays while refreshed and outpaces everything; Ward is a dead card.

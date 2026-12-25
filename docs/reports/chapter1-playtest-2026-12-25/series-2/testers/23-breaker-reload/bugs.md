@@ -73,3 +73,6 @@
 - Steps: travel to The Cliff Road (REST), open UPGRADE A CARD, reload.
 - Expected: the rest screen returns.
 - Actual: "No fire here. The night moved on." with no button; neither the heal nor the upgrade is given (SEEN shots/072-074). Back returns to the map. 1/1.
+
+## B11 addition
+- The "previous session crashed" banner came back on later plain reloads of the map (about 13:01 and 13:19 UTC, SEEN shots/100), with no new crash visible.
