@@ -12,3 +12,6 @@
 
 ## B3 Audio AbortError on re-entering a fight (SEEN log)
 - Steps: WITHDRAW from a prelude, travel to the node again. Page error: "AbortError: The play() request was interrupted by a call to pause()". 1/1. No visible effect.
+
+## B4 Die dropped on a hazard card can silently not apply (GUESS: my coordinates; SEEN values unchanged, log 12:4x)
+- Steps: hazard, drag a die onto a staged card; card stayed unpowered with no message. Seen 2 times. May be a near-miss drop; no refusal text either way.
