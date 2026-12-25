@@ -1200,3 +1200,54 @@
 {"t":"2026-12-25T11:55:45.562Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T11:55:47.223Z","screen":"/exploration","action":"wait","args":["900"]}
 {"t":"2026-12-25T11:55:47.387Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:55:53.439Z","screen":"/exploration","action":"tap","args":["326","166"]}
+{"t":"2026-12-25T11:55:55.103Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:55:55.288Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 400; tap 270 580; wait 900; see"}
+{"t":"2026-12-25T11:55:57.667Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:56:01.642Z","screen":"/exploration","action":"drag","args":["300","450","100","450","500"]}
+{"t":"2026-12-25T11:56:03.315Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:56:03.482Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:56:05.700Z","screen":"/exploration","action":"tap","args":["279","424"]}
+{"t":"2026-12-25T11:56:07.374Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:56:11.397Z","screen":"/exploration","action":"note","text":"Moored Ship (village?)"}
+{"t":"2026-12-25T11:56:11.546Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T11:56:14.774Z","screen":"/cutscene","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:56:14.888Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T11:56:16.586Z","screen":"/rest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T11:56:19.807Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:56:19.886Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T11:56:22.153Z","screen":"/rest","action":"shot","args":["rest","moored-ship"],"file":"shots/023-rest-moored-ship.webp"}
+{"t":"2026-12-25T11:56:22.220Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T11:56:24.954Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T11:56:25.038Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T11:56:28.331Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T11:56:29.766Z","screen":"/rest","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:56:29.891Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T11:56:31.324Z","screen":"/rest","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:56:34.493Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T11:56:35.917Z","screen":"/rest","action":"wait","args":["700"]}
+{"t":"2026-12-25T11:56:35.951Z","screen":"/rest","action":"note","text":"upgrade Forfeit Strike 16->22"}
+{"t":"2026-12-25T11:56:35.999Z","screen":"/rest","action":"tap","args":["HOLD"]}
+{"t":"2026-12-25T11:56:39.235Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:56:39.353Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T11:56:41.966Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T11:56:43.501Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:56:43.586Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T11:56:46.002Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T11:56:47.527Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:56:49.211Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T11:56:50.736Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:56:50.839Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T11:56:52.374Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:56:54.710Z","screen":"/rest","action":"tap","args":["271","549"]}
+{"t":"2026-12-25T11:56:56.231Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:56:56.370Z","screen":"/rest","action":"tap","args":["271","549"]}
+{"t":"2026-12-25T11:56:57.896Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:57:01.195Z","screen":"/rest","action":"hold","args":["195","666","1500"]}
+{"t":"2026-12-25T11:57:03.913Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T11:57:03.961Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T11:57:07.583Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T11:57:10.830Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:57:10.924Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T11:57:12.597Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:57:12.796Z","screen":"/exploration","action":"look","args":[]}
