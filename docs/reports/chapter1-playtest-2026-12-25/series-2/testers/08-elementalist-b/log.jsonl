@@ -2254,3 +2254,4 @@
 {"t":"2026-12-25T12:27:23.591Z","screen":"/village","action":"wait","args":["3000"]}
 {"t":"2026-12-25T12:27:23.647Z","screen":"/village","action":"tap","args":["TAKE THE ROAD"]}
 {"t":"2026-12-25T12:27:27.917Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:27:30.236Z","screen":"/exploration","action":"look","args":[]}
