@@ -36,3 +36,6 @@
 
 ## High Pass (treasure)
 - Card or goods. Picked card (hoping Elementalist). Got Offer of Peace (Merciful), added with no accept/skip. Would again: no, goods.
+
+## West Cliff Road (rest)
+- Sleep (free) or upgrade a card (free). Health full -> upgrade. Intended: Blow (DEAL 5->7). Screen reported "Wood upgraded" (not the card I believed selected). Would again: yes to upgrading, verify card name first.
