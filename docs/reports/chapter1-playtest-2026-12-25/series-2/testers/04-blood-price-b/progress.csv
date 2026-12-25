@@ -5,3 +5,4 @@ stop,level,health,money,deck,relics_and_gear
 "Crane Quay (fight)",2,164,30,"10 start + Open the Wound, Slow Drip, Rose Wrap","Opening Blade,Bracing Coat,Suppliant Ring"
 "Harbour Light Pier (fight)",2,164,39,"10 start + Open the Wound, Slow Drip, Rose Wrap","Opening Blade,Bracing Coat,Suppliant Ring"
 "The Wreck (hazard, failed)",2,?,39,"unchanged","unchanged"
+"Harbour Steps (fight)",2,159,51,"10 start + Open the Wound, Slow Drip, Rose Wrap, Open Vein","Opening Blade,Bracing Coat,Suppliant Ring"

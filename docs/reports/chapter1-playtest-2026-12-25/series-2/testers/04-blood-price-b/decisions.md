@@ -22,3 +22,7 @@
 
 ## The Wreck (hazard)
 - Goal FORCE+ESCAPE 27 in 60 s. Played Iron Grip (red die) and Unbroken Oath; ran out at 9. Lost VITAE and took a max-VITAE scar, gained 5 XP and a Greater Healing potion. Again: would read card faces on the intro first (the game shows none).
+
+## Fight 6: Coralback (level 4)
+- Slow Drip turn 1, Siphon every time seen. LEECH 18 by turn 4; 93 VITAE foe died in about 7 turns. Again: yes. LEECH is the win condition.
+- Reward: Open Vein (rare, Blood Price) over Gorge, Spread the Mantle. Again: yes.
