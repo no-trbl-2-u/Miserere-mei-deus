@@ -23,6 +23,8 @@
 
 | South Fork | same "find the men" | windmill west branch dead; following the south road toward the bottom gold node |
 
+| High Pass, South Fork again | gold = QUEST (learned by holding a node) | hold-to-read is undiscoverable; River Meadow east leads to a gold quest node |
+
 ## Problems
 
 ## Delights
@@ -36,3 +38,5 @@
 - [3] node sheet says only "BATTLE"; level (Bilge-Stalker level 5 vs me 2) shows only after travelling and watching 4 story panels. Fix: show foe level on the sheet.
 - [3] River Bridge offers quest "The Saint Beneath" (step 4) with no lock text while step 1 is open; tracker order unclear. SEEN shots bridge-*.
 - [2] map: at default zoom no quest marker is on screen; the three gold nodes are visible only after pinching fully out. Fix: edge arrows toward the active quest node.
++ delight/useful: holding a map node names its type (QUEST, REST, hazard, "PATH ONWARD"). Nothing on screen says you can hold.
+- [3] windmill west REST node: hold shows the legend, tap does nothing (also SEEN at start). If the road is one-way, say so.

@@ -9,3 +9,5 @@
 7. The Wreck hazard (60s): used gold on Unbroken Oath, red on Turn the Stones; fell 2 short (25/27). Staged cards lock with no undo; dice must be applied after staging. Next time: keep the die for Iron Grip.
 7. Level 3: BODY again (4->5). Damage is the constraint. Yes.
 8. Foothills hazard: cleared 19/19 (Iron Grip + red, then Turn the Stones powered). Lesson: stage one card per command; die drags must hit the card exactly.
+9. High Pass cache: goods (mace, 2 potions) over a card. Wore Bulwark Mace (DEAL +2 while GUARD holds) over Opening Blade. Yes so far.
+10. River Meadow (Force 18 + Escape 10): no gold die, so Unbroken Oath was dead; 55%, -5 VITAE. No better option with that roll.
