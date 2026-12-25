@@ -76,3 +76,5 @@
 - Happened: 19/4, 100%. Again: yes.
 
 ## D27 Upper Town Coralback: Word+ then Cup DEAL at max, permanent Steady Pulse+, Offer MERCY, Grace burst. 3 turns. D28 Twin Mending. D29 Level 5 HEART (11).
+
+## D30 Cliff Crossroads Bilge-Stalker: LEECH + permanent Rose/Absolve; Cup+Offer+Grace stack burst. Reward taken: nothing.
