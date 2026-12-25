@@ -22,3 +22,4 @@
 | 9 Crane Quay | reach the wrecked ship drawn on the west coast | the map art itself (zoomed out), not any text |
 | 10 Harbour Light Pier | west to the wreck | map art; Pier story tells of the lamp sale, still no line naming the boat |
 | 11 The Wreck | unknown: men not aboard; maybe report to Ann Greave at the mill | wreck story "no one in her"; quest card unchanged |
+| 12 The Moored Ship | go to the keep (castle, gold node) | rest story: drowned rowed to sea door of the keep; not written in Errands |

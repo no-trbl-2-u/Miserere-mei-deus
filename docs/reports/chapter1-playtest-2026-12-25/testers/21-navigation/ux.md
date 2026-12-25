@@ -34,3 +34,4 @@
 | 25 | hazard | time to learn a new mode | first-time rules then a 60 s clock at once; no practice; card values unlabeled (force/escape, free/powered) | 3 | 180 | untimed first hazard or labelled columns |
 | 26 | hazard | unstage a card | dragging down did not return it; 3-slot cap not stated | 2 | 181 | tap to return; say "3 max" |
 | 27 | map | errand text updates after finding the boat | unchanged "Find the men", no next step | 4 | 183 | new line: "her men are not here; try ..." |
+| 28 | rest story | key lead saved to journal | "drowned rowed to the sea door of the keep" appears once in a skippable cutscene, not in Errands | 3 | 188 | add to errand log |
