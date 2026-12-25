@@ -1,0 +1,8 @@
+# UX (running)
+
+1. [sev 3] Combat hand: cards overlap heavily; a drag at a card's centre picks up the neighbour on top (staged the wrong card three times in fight 1). Expected: the card under the finger, or less overlap. shots/014, 016. Fix: fan with larger visible strips, or lift the touched card first.
+2. [sev 3] Dice faces unlabeled (a diamond or an empty circle); I could not tell MANA / BOON / MISS without outside docs; long-press on a die showed nothing. shots/011. Fix: word under each die on first fight.
+3. [sev 3] Momentum meter: three tiny circles with one icon; I could not tell the next colour; after body-mind-heart attempts it showed MOMENTUM BROKEN with no reason. shots/015. Fix: show the next colour as text.
+4. [sev 2] With no usable die, releasing a dragged card plays its FREE line at once, but with dice it stages and needs APPLY. Inconsistent; the APPLY area then sits on the momentum strip and opened its help. Fix: always stage.
+5. [sev 2] Card face shows only the paid line (cut off); FREE values not visible in hand. shots/011.
+6. [sev 1] Delight: the victory text and the art; Barnacle arriving was clearly announced on the board ("BARNACLE 1 if WARD holds").

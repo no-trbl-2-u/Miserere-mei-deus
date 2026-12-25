@@ -1,0 +1,10 @@
+# Decision manual (tester 15, new to deckbuilders)
+
+## Fight 1, Quay-Crab
+- Cards overlap in hand; drag from the visible left strip. Choice: play everything each turn. Would repeat.
+- Turn 1: Rose Wrap (gold die). Options: hold gold for a hit. Picked the lasting card. It drains 3 VITAE a turn but THORNS grew to 8. Would repeat against a crab that hits.
+- Turn 3: WARD 10 threatened a Barnacle if it held. Broke most with VULNERABLE + Blows; 3 left, Barnacle arrived. Would hold a bigger hit for ward turns.
+- Turn 5: crab 13. Red die on Draw the Fever (LEECH), then END and let the drain kill. Worked.
+
+## Rewards
+- R1: Stay the Hand / Not Yet / Collect the Debt. Picked Collect the Debt (LEECH had just won). Not Yet was the safe option.
