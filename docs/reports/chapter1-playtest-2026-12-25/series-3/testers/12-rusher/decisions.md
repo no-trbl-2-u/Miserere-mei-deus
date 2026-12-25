@@ -23,3 +23,4 @@
 23. Lighthouse weapon: wore the Siphoning Blade over the Opening Blade (HEAL 3 per DEAL). Again: yes.
 24. South Fork reward: second Blood for Blood (burst for the boss). Again: yes.
 25. River Meadow hazard: placed UNBROKEN OATH before its die registered, so it locked unpowered. Drag die first and check.
+26. Walled Manor: rest (6), upgrade Blood for Blood, hone MIND x2, temper 3 dice, remove a Blow and a Ward. Goal: burst + thorns for the boss. Again: yes.
