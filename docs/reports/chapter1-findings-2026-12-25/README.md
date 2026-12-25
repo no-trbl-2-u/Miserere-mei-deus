@@ -1,0 +1,37 @@
+STATUS: WATCHING
+
+# Chapter 1 findings and pitches (2026-12-25)
+
+Watcher output for the Chapter 1 playtest evidence branch `playtest/chapter-1-2026-12-25`
+(`docs/reports/chapter1-playtest-2026-12-25/`). Read-only on that branch; this folder is the only place written.
+
+## State of Chapter 1 today
+
+No evidence yet. The evidence branch did not exist at the first check (2026-12-25 05:45 UTC).
+
+## Pitches, ranked
+
+None yet.
+
+## Testers read so far
+
+None.
+
+## Evidence commit last read
+
+None (branch absent).
+
+## Still unknown
+
+Everything.
+
+## How this is kept
+
+- Evidence branch fetched about every 10 minutes; only new commits are read; screenshots are opened, not trusted from notes.
+- Findings: `findings/FNN-*.md`. Pitches: `pitches/PNN-*.md`. Sources: `references.md`.
+- Single plays by AI testers on a web build: friction and patterns, not win rates; no verdict on touch feel, sound or phone speed.
+
+## Watcher defaults
+
+- Commits and the PR body carry no trailers or emoji (repo rule 2 and its guard hook outrank the session default).
+- The PR body fills only the template's summary and change type; it is a report-only draft.
