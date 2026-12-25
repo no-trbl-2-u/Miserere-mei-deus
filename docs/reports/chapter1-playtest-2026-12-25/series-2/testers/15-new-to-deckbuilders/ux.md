@@ -15,3 +15,8 @@
 ## Delighted
 - Art and crab death line are lovely.
 - "no die matches your hand" line is very helpful.
+
+## Fight 2
+| 10 | mercy check | know what each choice pays | "Spare / Finish" with no reward or consequence text | 3 | 024 | state what each gives |
+| 11 | combat | tap elsewhere cancels staging | drag-down did not unstage a card, tap did (SEEN log fight 2) | 2 | - | allow drag back |
+| 12 | combat hand | card picked is the one I drag | overlapping fan cards: drag picks a neighbour (SEEN several times) | 3 | - | spread cards or raise pressed one |

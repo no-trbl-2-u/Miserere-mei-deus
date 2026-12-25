@@ -6,3 +6,7 @@
 - Did not use the Open Hand (it heals the foe). Again: yes.
 ## F1 reward
 - Weight of Grace / Not Yet / Spite Growth. Picked Not Yet (safety). Unsure.
+## F2 (Coralback)
+- Siphon early with heart die, Words free for vulnerable, Ward vs attacks. LEECH killed; never below 148. Again: yes.
+- Mercy: Finish (XP + card) over Spare (unexplained).
+- Reward: Hunker Down over Kind Cut (MERCY) and Not Yet. Again: yes.
