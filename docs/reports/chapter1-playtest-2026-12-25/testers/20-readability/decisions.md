@@ -9,3 +9,5 @@
 8. Harbour Steps Coralback (93): stacked Vulnerable to 105 percent, then Shield Bash and Leech. Won in 6. Reward: took Barbed Wall (guard plus thorns). Again: yes.
 9. Level 2: +1 Heart/Body/Mind. No text says what stats do; Body preview showed +12 max VITAE, picked it. Again: yes.
 10. Bridge Approach, Bilge-Stalker (105): Word, two walls, Shield Bash last = 27 damage in one card. Won in 6. Took nothing from Salve / Blood for Blood / Open Vein (all cost VITAE or cycle).
+11. River Bridge quest: Tolliver Pease keeps the chain; quest "The Saint Beneath" given. Only option LEAVE.
+12. Town Gate, Brine-Widow (105): Words, guard, leech. Won in 7. Level 3: +1 Body again (+12 max VITAE). Took no card.

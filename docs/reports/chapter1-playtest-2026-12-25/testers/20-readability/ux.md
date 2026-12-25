@@ -31,3 +31,5 @@
 - S2 Ascend: "from 7" captions and "reset" are tiny (reset tap 52x16); +/- 36x36.
 - S2 Reward cards of GLOBAL kind: label colour only carries type.
 - S3 Ascend: COMMIT sits below the fold with no scroll cue. shots/102.
+- S2 Map: tapping a cleared node walks there at once (no preview); an uncleared node shows a preview. shots/119.
+- S3 Combat: (again) a tap at the APPLY spot opened MOMENTUM help because the strip had moved. shots/121.
