@@ -19,3 +19,4 @@
 15. Hazard popup on a long press or card tap covers the board while the timer keeps running. Sev 3.
 16. Spare/Finish prompt (052): no statement of what each does. Sev 3. Fix: one line of effect per button.
 17. Victory after sparing lists damage per card, clear and satisfying (053). Delight.
+18. Reward cards use MERCY/TETHER/WAIVE/EXILE with no definition on the reward screen (long press gives text only for some). Sev 3.

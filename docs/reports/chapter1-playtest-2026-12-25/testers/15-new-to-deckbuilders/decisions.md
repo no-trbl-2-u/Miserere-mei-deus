@@ -8,3 +8,4 @@
 - Hazard Foothills: staged die cards for Force (Iron Grip + wild die, Breakneck + red die), free cards after. Fell short at 16/19 (94%). Cost: nothing lost, got 2 potions. Again: would leave negative cards in hand and read costs before timer.
 - High Pass treasure (card vs goods): took goods (+potion, +6 shillings). Again: yes.
 - Coralback at 1 VITAE: Spare over Finish. No reward card after sparing, shillings +9 +6 mercy. Consequences unstated. Again: yes.
+- Reward after Net-Mender (Grace Called Due, Open Vein, Remission): TAKE NOTHING. MERCY, TETHER, WAIVE meant nothing to me. Again: yes.
