@@ -2983,3 +2983,84 @@
 {"t":"2026-12-25T18:17:01.839Z","screen":"/quest","action":"wait","args":["3000"]}
 {"t":"2026-12-25T18:17:01.997Z","screen":"/quest","action":"tap","args":["195","703"]}
 {"t":"2026-12-25T18:17:05.466Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:17:12.689Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:17:15.166Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:17:16.315Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T18:17:18.752Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:17:19.339Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:17:22.452Z","screen":"/exploration","action":"tap","args":["248","428"]}
+{"t":"2026-12-25T18:17:24.872Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:17:25.156Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:17:27.585Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:17:27.826Z","screen":"/exploration","action":"tap","args":["364","447"]}
+{"t":"2026-12-25T18:17:28.867Z","screen":"/exploration","action":"wait","args":["100"]}
+{"t":"2026-12-25T18:17:29.439Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:17:31.892Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:17:32.453Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:17:35.005Z","screen":"/exploration","action":"tap","args":["285","443"]}
+{"t":"2026-12-25T18:17:37.437Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:17:37.721Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:17:40.150Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:17:40.736Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:18:19.012Z","screen":"/exploration","action":"pinch","args":["195","420","0.6"]}
+{"t":"2026-12-25T18:18:21.616Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:18:22.018Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:18:28.624Z","screen":"/exploration","action":"tap","args":["285","418"]}
+{"t":"2026-12-25T18:18:31.666Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:18:34.402Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:18:37.289Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:18:40.252Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:18:40.645Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:18:44.138Z","screen":"/exploration","action":"tap","args":["289","411"]}
+{"t":"2026-12-25T18:18:47.123Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:18:49.237Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:18:51.866Z","screen":"/exploration","action":"tap","args":["169","354"]}
+{"t":"2026-12-25T18:18:54.816Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:18:55.213Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:18:57.927Z","screen":"/exploration","action":"note","text":"Clifftop Chapel hazard adjacent: take it for XP and reward before the keep"}
+{"t":"2026-12-25T18:18:58.293Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:19:02.015Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:19:03.352Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:19:03.836Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T18:19:03.837Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T18:19:07.074Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:19:09.338Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T18:19:13.075Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:19:13.169Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:19:22.884Z","screen":"/hazard","action":"note","text":"Breakneck Haul first: draws a card and force 3/6"}
+{"t":"2026-12-25T18:19:23.494Z","screen":"/hazard","action":"drag","args":["195","780","195","600","350"]}
+{"t":"2026-12-25T18:19:24.303Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:19:27.093Z","screen":"/hazard","action":"drag","args":["128","475","195","600","350"]}
+{"t":"2026-12-25T18:19:27.934Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:19:29.749Z","screen":"/hazard","action":"tap","args":["195","682"]}
+{"t":"2026-12-25T18:19:31.100Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T18:19:31.202Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:19:33.819Z","screen":"/hazard","action":"hold","args":["195","682","150"]}
+{"t":"2026-12-25T18:19:35.279Z","screen":"/hazard","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:19:35.404Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:19:38.544Z","screen":"/hazard","action":"drag","args":["222","760","250","610","300"]}
+{"t":"2026-12-25T18:19:39.579Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:19:39.684Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:19:44.526Z","screen":"/hazard","action":"drag","args":["266","478","290","610","300"]}
+{"t":"2026-12-25T18:19:45.569Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:19:45.644Z","screen":"/hazard","action":"tap","args":["290","682"]}
+{"t":"2026-12-25T18:19:46.793Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T18:19:47.460Z","screen":"/hazard","action":"drag","args":["140","770","195","610","300"]}
+{"t":"2026-12-25T18:19:48.693Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:19:48.818Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:19:52.642Z","screen":"/hazard","action":"drag","args":["266","478","232","610","300"]}
+{"t":"2026-12-25T18:19:53.691Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:19:53.731Z","screen":"/hazard","action":"tap","args":["232","682"]}
+{"t":"2026-12-25T18:19:54.787Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:19:55.442Z","screen":"/hazard","action":"drag","args":["165","780","195","610","300"]}
+{"t":"2026-12-25T18:19:56.680Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:19:56.782Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:19:59.952Z","screen":"/hazard","action":"note","text":"Force 12/19 Escape -2: goal not reachable with this hand; confirm"}
+{"t":"2026-12-25T18:20:00.012Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T18:20:03.749Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:20:03.866Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:20:07.837Z","screen":"/hazard","action":"shot","args":["hazard","fell-short-zero-percent"],"file":"shots/060-hazard-fell-short-zero-percent.webp"}
+{"t":"2026-12-25T18:20:07.941Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T18:20:08.422Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T18:20:08.423Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T18:20:11.902Z","screen":"/exploration","action":"wait","args":["3000"]}

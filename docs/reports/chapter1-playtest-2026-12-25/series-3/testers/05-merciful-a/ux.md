@@ -23,3 +23,6 @@
 - [UX] Anvil: after each hone a full-screen "GOOD" modal must be dismissed; with several hones it is many taps. Severity 1.
 - Delight: die faces shown as a grid with a plain count line (1 BOON, 2 MANA, 3 MISS); HONE says exactly MISS face to MANA.
 - [UX] Hazard APPLY button did not respond to the first taps (needed 2-3 taps), costing clock time. Severity 2. shots/*backlanes*.
+
+## hazard: fell-short screen says 0% (SEEN ~18:21Z)
+Clifftop Chapel, Force 19 + Escape 1. Confirmed at Force 12/19, Escape -2. Screen: "0% OF THE GOAL". Expected: partial percent, or a line saying Escape failed voids all. Severity 2. Shot: shots/*fell-short-zero-percent*. Also: 60 s timer runs while cards need drag + die + APPLY each (severity 2).
