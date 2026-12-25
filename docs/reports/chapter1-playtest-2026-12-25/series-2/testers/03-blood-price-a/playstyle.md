@@ -9,3 +9,4 @@
 - How it ended: finished. Chapter 1 boss beaten, last quest turned in, crossed to the "Move to The Charcoal Wood?" prompt (chose STAY). Defeats: 0.
 - How the plan changed: started as "pay VITAE for damage". It became "Slow Drip first, LEECH does the killing, pay VITAE for one Full Tally finisher". Took Blood Price cards whenever offered; took nothing when only other lanes were offered.
 - Slip 11:54 UTC: one shell loop tapped six map points to read node names (brief forbids tapping in loops). The taps landed on the character tab; no move happened. No play choice was scripted. Not repeated.
+- Late notes: three lead messages (HOWTOPLAY corrections: Barnacle rule, map walking) were queued from 11:26 to 13:01 UTC and read only after the run ended. I played without them. Barnacle-related notes are corrected for this.

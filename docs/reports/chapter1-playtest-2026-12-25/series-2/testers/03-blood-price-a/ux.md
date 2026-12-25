@@ -12,7 +12,7 @@ Severity 1-4 (4 worst).
 | 6 | Gear reward | Lane named | Mending Vestments reward names no lane | 2 | 043 | Print the lane |
 | 7 | Anvil HONE | Quick change | One full-screen confirm per face, 9 in a row | 2 | log | Change the face in place |
 | 8 | Map | Clear roads | West road passes behind the windmill node and reads as joined to it | 2 | 112 | Route edges around nodes |
-| 9 | Boss fight | Dead cards leave the hand | Barnacles stayed in hand for turns and blocked draws; no way found to remove them | 3 | 146 | Visible SCRAP on the Barnacle |
+| 9 | Boss fight | Card says how to get rid of it | Barnacles held hand slots for turns; the screen did not say a BODY die sheds one (learned after the run from HOWTOPLAY) | 3 | 146 | Print "spend a BODY die to shed" on the card |
 | 10 | Map, after boss | Quick return | Turn-in at the bridge needed about ten single-node taps with recentring | 2 | 148 | Tap the quest banner to walk there |
 
 ## Delights

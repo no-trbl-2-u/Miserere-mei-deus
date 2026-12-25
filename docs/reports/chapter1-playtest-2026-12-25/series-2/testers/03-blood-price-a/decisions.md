@@ -89,4 +89,4 @@
 3. Stack VULNERABLE (Word, then Shared Wound) before Blood for Blood or Full Tally.
 4. Hold Full Tally until the foe is inside its range.
 5. Wear the heal-on-DEAL weapon. Hone dice misses at the village.
-6. Against the Saint: expect Barnacles to clog the hand; play anything payable to free slots.
+6. Against the Saint: spend BODY (red) dice to shed Barnacles.

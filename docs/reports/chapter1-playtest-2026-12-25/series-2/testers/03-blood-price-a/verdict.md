@@ -16,6 +16,6 @@ Finished Chapter 1. 0 defeats. About 1 h 52 min. One web play: no claim on touch
 - Dead dice and dead cards give turns with no decision.
 
 ## Top three changes
-1. Make dead cards removable: a visible SCRAP target, and no APPLY on cards that do nothing.
+1. Explain Barnacles on the card (BODY die sheds one), and no APPLY on cards that cannot be played.
 2. Make Blood Price cost something: cap or decay LEECH, or raise foe damage, so VITAE spent can kill me.
 3. Confirm before a card plays: no instant FREE or EXILE from an overlapped drag.

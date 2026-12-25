@@ -5,7 +5,7 @@
 - Expected: card resolves, or a line saying it cannot be played.
 - Actual: card returns to hand, die unspent, no message.
 - How often: 2 of 2. Page error: none seen.
-- GUESS: Barnacle may be unplayable by design; the fault would then be offering APPLY.
+- Correction (13:16 UTC, after the run): HOWTOPLAY now says BARNACLE cannot be played or scrapped, and one falls off per BODY die spent. So the fault is only that APPLY is offered and fails silently.
 
 ## 2. Reward screen level does not match the character
 - Steps: win the boss fight, read the reward panel, then open the map and character tab.
