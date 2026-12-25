@@ -12,3 +12,4 @@ Net-Mender,1,12,158,153,8,win,0,low,hand
 "Bilge-Stalker (L6, Cliff Crossroads)",4,16,153,170,7,win,0,low,hand
 "The Wrecker (L7 elite, Lighthouse Path)",4,16,170,134,10,win,0,low,hand
 "Clifftop Chapel hazard (timed)",5,16,146,134,1,loss,0,low,hand
+"The Wreck hazard (timed)",5,16,134,134,1,win,0,low,hand
