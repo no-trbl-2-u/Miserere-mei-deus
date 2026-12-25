@@ -49,3 +49,8 @@
 - Word (VULNERABLE 75%) then Shed PAID with 4 cards: THORNS 32. THORNS x VULNERABLE took 82 -> 6 in one foe turn. This is the Defender engine once HEART is high (level 4 + Ruby Signet). Would repeat.
 ## D25 Town Gate (Brine-Widow) and level 5
 - Accidentally played Shed FREE; still won with THORNS from Rose Wrap, Studded Guard+, Polished REFLECT, VULNERABLE x1.75, and Dawn Bulwark while hurt. Took nothing. Level point HEART.
+## D26 Harbour Town: shop and anvil
+- Options: armor, weapon (Boat-Breaker's Hook 40), Blow removal, upgrade, honing, potions.
+- Pick: Wreck-Salvor's Harness (40, hand 6); removed 3 Blows (5+10+15); upgraded Shed the Shell (THORNS 3 to 4); honed 7 faces (26 incl. upgrade ledger).
+- Why: 13-card deck + hand 6 finds Shed often; Shed is the kill card. Skipped Hook: quest 2 pays a weapon.
+- Outcome: 32 shillings left. Would repeat: yes.
