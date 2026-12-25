@@ -86,3 +86,9 @@
 
 ## 28. Healing Potion before the tower
 - Drank the Healing Potion (+20) at 138/176; kept the Greater one. Again: yes.
+
+## 29. Old Watchtower treasure
+- Took the card: got "Weight of Grace" (deals by the foe's Mercy), no choice, no VITAE cost. Would take the goods (pay) next time. No refusal offered.
+
+## 30. Cliff Road fire (free)
+- Rest (+18 VITAE) or upgrade a card. Picked upgrade: Blood for Blood max 12 to 15, because I had 158/176 and a potion. Again: yes.
