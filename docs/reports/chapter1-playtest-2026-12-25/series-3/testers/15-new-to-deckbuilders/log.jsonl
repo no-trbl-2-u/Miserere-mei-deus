@@ -2030,3 +2030,72 @@
 {"t":"2026-12-25T17:41:52.635Z","screen":"/combat-encounter","action":"wait","args":["800"]}
 {"t":"2026-12-25T17:41:52.819Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
 {"t":"2026-12-25T17:41:56.605Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:42:02.668Z","screen":"/exploration","action":"note","text":"Level 4: HEART (LEECH/VULNERABLE)"}
+{"t":"2026-12-25T17:42:02.716Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T17:42:05.026Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:42:05.353Z","screen":"/character","action":"tap","args":["ASCEND"]}
+{"t":"2026-12-25T17:42:07.743Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:42:10.689Z","screen":"/character","action":"tap","args":["354","265"]}
+{"t":"2026-12-25T17:42:12.147Z","screen":"/character","action":"wait","args":["600"]}
+{"t":"2026-12-25T17:42:12.479Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T17:42:14.810Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:42:15.083Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:42:17.895Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:42:18.247Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:42:20.539Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:42:21.642Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T17:42:23.678Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:42:24.127Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:42:29.371Z","screen":"/exploration","action":"tap","args":["152","359"]}
+{"t":"2026-12-25T17:42:31.386Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:42:33.668Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:42:36.566Z","screen":"/exploration","action":"tap","args":["237","424"]}
+{"t":"2026-12-25T17:42:38.621Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:42:39.032Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T17:42:40.662Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:42:40.836Z","screen":"/exploration","action":"tap","args":["222","313"]}
+{"t":"2026-12-25T17:42:42.826Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:42:45.682Z","screen":"/exploration","action":"tap","args":["147","297"]}
+{"t":"2026-12-25T17:42:47.678Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:42:48.018Z","screen":"/memoir","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T17:42:49.595Z","screen":"/memoir","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:42:49.774Z","screen":"/memoir","action":"tap","args":["282","323"]}
+{"t":"2026-12-25T17:42:51.758Z","screen":"/memoir","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:42:52.083Z","screen":"/memoir","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T17:42:53.682Z","screen":"/memoir","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:42:53.850Z","screen":"/memoir","action":"tap","args":["206","286"]}
+{"t":"2026-12-25T17:42:55.872Z","screen":"/memoir","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:42:59.864Z","screen":"/memoir","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T17:43:02.150Z","screen":"/memoir","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:43:02.297Z","screen":"/memoir","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:43:04.571Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:43:04.699Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:43:06.963Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:43:07.774Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T17:43:09.762Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:43:13.301Z","screen":"/exploration","action":"tap","args":["117","407"]}
+{"t":"2026-12-25T17:43:15.583Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:43:16.060Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:43:19.048Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:43:21.327Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:43:22.406Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T17:43:24.401Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:43:24.858Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:43:28.615Z","screen":"/exploration","action":"tap","args":["273","404"]}
+{"t":"2026-12-25T17:43:30.890Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:43:31.164Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:43:33.448Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:43:34.489Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T17:43:36.487Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:43:36.752Z","screen":"/exploration","action":"tap","args":["237","424"]}
+{"t":"2026-12-25T17:43:38.746Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:43:39.115Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:43:40.912Z","screen":"/exploration","action":"note","text":"Pier End treasure, on the way east"}
+{"t":"2026-12-25T17:43:41.068Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:43:44.787Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:43:46.503Z","screen":"/cache","action":"shot","args":["cache","choice"],"file":"shots/109-cache-choice.webp"}
+{"t":"2026-12-25T17:43:46.503Z","screen":"/cache","action":"note","text":"Cache: take goods (money/potions) over a card - deck already large"}
+{"t":"2026-12-25T17:43:46.532Z","screen":"/cache","action":"tap","args":["316","486"]}
+{"t":"2026-12-25T17:43:50.243Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:43:53.807Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:43:57.651Z","screen":"/exploration","action":"wait","args":["3000"]}
