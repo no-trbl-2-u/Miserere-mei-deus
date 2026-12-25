@@ -4,6 +4,7 @@
  * mark legend under an opened card. Real fights, through the board's own
  * handlers.
  */
+// guard-test: pins mounts that already hold (the lane line reaching the victory screen, the FREE mark legend), which three review rows asked for; each case was shown to fail by removing the mount it pins.
 
 import React from 'react';
 import { act, fireEvent, render, screen } from '@testing-library/react-native';
