@@ -13,3 +13,10 @@
 
 ## Delights
 - Crab art and the defeat line are good. The momentum dots and dice colours read well once learned.
+
+## U4 "MOMENTUM BROKEN" with no clear rule on screen (severity 2)
+- Momentum row shows icons (heart, bolt, dot, arrow, star) and no words. I played a blue then purple die expecting a surge; got "MOMENTUM BROKEN". I could not learn the order from the screen. SEEN log about 16:56.
+- Fix: print the order (HEART, BODY, MIND) on the row and mark the next colour.
+
+## U5 Card ids by position shift after every play (severity 2)
+- Cards re-centre after each play, so the next drag often takes another card. SEEN 3 times in Coralback.

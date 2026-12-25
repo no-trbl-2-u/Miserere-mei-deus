@@ -1,3 +1,4 @@
 stop,level,health,money,deck,relics_and_gear
 "start",1,158,0,"Draw the Fever, Blow x3, Siphon, Ward x2, Word x2, Rose Wrap","Opening Blade, Bracing Coat, Suppliant's Ring"
 "after Quay-Crab (Gallows Crossroads)",1,144,6,"Draw the Fever, Blow x3, Siphon, Ward x2, Word x2, Rose Wrap","Opening Blade, Bracing Coat, Suppliant's Ring"
+"after Coralback (Field Road)",1,156,12,"Draw the Fever, Blow x3, Siphon, Ward x2, Word x2, Rose Wrap, Sanctuary","Opening Blade, Bracing Coat, Suppliant's Ring"
