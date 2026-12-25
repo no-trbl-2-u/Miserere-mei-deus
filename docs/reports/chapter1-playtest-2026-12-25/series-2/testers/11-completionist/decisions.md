@@ -55,3 +55,7 @@
 
 ## Stop 21: Back Lanes (hazard, FORCE 18 ESCAPE 4)
 - Read the Wind + purple die, Iron Grip and Dead-Man Haul free: 12/18. Fell short 66%: +10 XP, Healing Potion, -4 VITAE. Still cannot tell how to work APPLY under time pressure.
+
+## Stops 23-24: Cliff Crossroads fight, Cliff Road rest
+- Fights now: Word (VULNERABLE 70%) then Blood for Blood X=12 does about 60, half a normal foe's bar; LEECH finishes the rest.
+- Rest: upgraded Blood for Blood (X cap 15). Again: yes.

@@ -3026,3 +3026,36 @@
 {"t":"2026-12-25T12:49:31.621Z","screen":"/character","action":"wait","args":["900"]}
 {"t":"2026-12-25T12:49:33.098Z","screen":"/character","action":"tap","args":["COMMIT"]}
 {"t":"2026-12-25T12:49:36.055Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:49:43.356Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T12:49:45.808Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:49:46.267Z","screen":"/exploration","action":"shot","args":["map","crossroads"],"file":"shots/102-map-crossroads.webp"}
+{"t":"2026-12-25T12:49:50.843Z","screen":"/exploration","action":"tap","args":["238","184"]}
+{"t":"2026-12-25T12:49:53.064Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:49:54.044Z","screen":"/exploration","action":"tap","args":["189","197"]}
+{"t":"2026-12-25T12:49:56.227Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:49:57.189Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T12:49:58.622Z","screen":"/exploration","action":"wait","args":["500"]}
+{"t":"2026-12-25T12:49:58.942Z","screen":"/exploration","action":"tap","args":["304","219"]}
+{"t":"2026-12-25T12:50:01.086Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:50:04.023Z","screen":"/exploration","action":"note","text":"Stop 24: Cliff Road rest, upgrade"}
+{"t":"2026-12-25T12:50:04.078Z","screen":"/exploration","action":"tap","args":["189","197"]}
+{"t":"2026-12-25T12:50:05.954Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:50:06.604Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:50:11.846Z","screen":"/cutscene","action":"wait","args":["4500"]}
+{"t":"2026-12-25T12:50:13.989Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T12:50:18.212Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:50:20.165Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T12:50:24.386Z","screen":"/rest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:50:26.737Z","screen":"/rest","action":"shot","args":["rest","cliff-road"],"file":"shots/103-rest-cliff-road.webp"}
+{"t":"2026-12-25T12:50:26.765Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T12:50:29.001Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:50:29.090Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:50:29.171Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:50:31.348Z","screen":"/rest","action":"tap","args":["120","542"]}
+{"t":"2026-12-25T12:50:32.982Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:50:33.074Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:50:37.167Z","screen":"/rest","action":"note","text":"upgrade Blood for Blood: X cap 12 -> 15"}
+{"t":"2026-12-25T12:50:39.214Z","screen":"/rest","action":"hold","args":["195","660","2000"]}
+{"t":"2026-12-25T12:50:42.437Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:50:42.514Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:50:46.540Z","screen":"/exploration","action":"wait","args":["3000"]}
