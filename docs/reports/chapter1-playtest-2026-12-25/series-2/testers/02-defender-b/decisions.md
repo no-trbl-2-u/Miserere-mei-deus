@@ -67,3 +67,4 @@
 - H6 Manor Road hazard (13 Force+Escape): converted the blank die with Read the Wind, powered Haul/Dive/Turn the Stones. CLEARED 13/13. Would again: yes.
 - D19 Walled Manor: bought second Overgrowth (6 sh) for THORNS doubling; skipped weapons (Humbling Rod/Stormcaller, 40 sh, not Defender); rested (6 sh, 130->176). Would again: yes.
 - D20 West Cliff Road fire (176/183): upgrade over sleep. Picked Rose Wrap+ -> ++ (THORNS 4->5) over Ward/Word/Siphon. Would again: yes.
+- D21 Wreckmaster (elite L9, 286, Level 6, 176 VITAE): Rose Wrap++ then Barbed Wall/Gather Thistles, Overgrowth x2 (THORNS 24->48, 58->116), Mend the Shell+ full heal. Win in 6 rounds, ended 185/188. Took no card (none Defender). Would again: yes.
