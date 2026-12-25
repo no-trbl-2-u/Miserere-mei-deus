@@ -19,3 +19,5 @@
 17. Level 3: HEART again (MERCY/LEECH).
 18. Coralback mercy check: Spare (persona) over Finish. Cost XP and card; got +18 shillings and "Blow becomes Brace in Rime". Would do again: yes, though I did not know a card would be swapped before choosing.
 19. Fight 9 draft was all Blood Price (Ruby Signet): took nothing to keep the deck Merciful.
+20. Fight 10: VULNERABLE stacked to 140% (two Words), then Dawn Bulwark RADIANCE did about 40. Would do again: yes.
+21. Fight 10 reward: second Dawn Bulwark over Call Back a Kindness / Blood for Blood.
