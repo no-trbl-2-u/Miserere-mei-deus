@@ -4886,3 +4886,34 @@
 {"t":"2026-12-25T13:32:14.290Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T13:32:16.344Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T13:32:16.613Z","screen":"/exploration","action":"shot","args":["map","tithe-beaten"],"file":"shots/127-map-tithe-beaten.webp"}
+{"t":"2026-12-25T13:32:24.513Z","screen":"/exploration","action":"tap","args":["258","418"]}
+{"t":"2026-12-25T13:32:26.588Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:32:27.086Z","screen":"/exploration","action":"tap","args":["TRAVEL"]}
+{"t":"2026-12-25T13:32:31.312Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:32:31.354Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:32:32.974Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:32:33.013Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:32:34.639Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:32:34.678Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:32:36.304Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:32:36.342Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:32:37.962Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T13:32:38.000Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:32:42.221Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:32:42.375Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T13:32:44.367Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:32:48.593Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:32:48.720Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T13:32:50.999Z","screen":"/quest","action":"shot","args":["quest","step1"],"file":"shots/128-quest-step1.webp"}
+{"t":"2026-12-25T13:32:51.068Z","screen":"/item-reward","action":"tap","args":["288","633"]}
+{"t":"2026-12-25T13:32:51.794Z","screen":"/item-reward","action":"note","text":"turn in step 1"}
+{"t":"2026-12-25T13:32:55.298Z","screen":"/item-reward","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:32:55.441Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T13:32:57.874Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T13:32:58.602Z","screen":"/quest","action":"note","text":"free stats: wear"}
+{"t":"2026-12-25T13:33:02.102Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:33:02.237Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T13:33:04.552Z","screen":"/quest","action":"tap","args":["288","779"]}
+{"t":"2026-12-25T13:33:05.274Z","screen":"/quest","action":"note","text":"accept step 2"}
+{"t":"2026-12-25T13:33:08.775Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:33:08.920Z","screen":"/quest","action":"look","args":[]}
