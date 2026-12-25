@@ -9,16 +9,19 @@
  * in the view model of a copied player.
  */
 
-import React, { useRef } from 'react';
+import React, { useCallback, useEffect, useRef, useState } from 'react';
 import { Text, TouchableOpacity, View, useWindowDimensions } from 'react-native';
 import { GestureDetector } from 'react-native-gesture-handler';
+import Animated, { ReduceMotion, useAnimatedStyle, useSharedValue, withTiming } from 'react-native-reanimated';
 import Svg, { Circle, Path } from 'react-native-svg';
 
 import { FitText } from '@/components/FitText';
 import { AxmIcon } from '@/components/icons/AxmIcon';
 import { ItemGlyph } from '@/components/inventory/ItemCard';
 import type { DockDragController } from '@/components/inventory/useDockDrag';
+import { useReducedMotion } from '@/hooks/useReducedMotion';
 import { useTooltip } from '@/hooks/useTooltip';
+import { resolveJuiceMode } from '@/lib/juice/instant';
 import type { DockDragPayload } from '@/state/presenters/inventory.drag';
 import type { DockRowId } from '@/state/presenters/loadout';
 import type { SatchelPane, SatchelWindowViewModel } from '@/state/presenters/satchel-window.engine';
@@ -39,6 +42,8 @@ const SIGN_SIZE = 15;
 const NAME_SIZE = 12;
 const NAME_FLOOR = 8;
 const NAME_INSET = 2;
+/** How long a pane takes to change from one piece to the next (ms). */
+const FADE_MS = 180;
 
 /** One pane's width (pt) for a viewport width. */
 export function satchelPaneWidth(viewportWidth: number): number {
@@ -84,8 +89,8 @@ function archPath(w: number, h: number, inset: number): string {
     return `M${l} ${spring} Q${l} ${spring * 0.34} ${w / 2} ${t} Q${r} ${spring * 0.34} ${r} ${spring} V${b} H${l} Z`;
 }
 
-/** The glass, its lead lines, the lit roundel behind the art and any outline. */
-function PaneGlass({ pane, width, height, outline }: { pane: SatchelPane; width: number; height: number; outline: string | null }) {
+/** The glass, its lead lines and the lit roundel behind the art. */
+function PaneGlass({ pane, width, height }: { pane: SatchelPane; width: number; height: number }) {
     const spring = width * 0.72;
     const foot = height - FOOT_HEIGHT;
     const middle = (spring + foot) / 2;
@@ -110,51 +115,33 @@ function PaneGlass({ pane, width, height, outline }: { pane: SatchelPane; width:
                     strokeWidth={2}
                 />
             )}
-            {outline !== null && (
-                <Path d={archPath(width, height, 1.25)} stroke={outline} strokeWidth={2.5} fill="none" testID={`pane-outline-${pane.id}`} />
-            )}
         </Svg>
     );
 }
 
 const fixedStyle = { position: 'absolute', left: 0, top: 0 } as const;
 
-function Pane({
-    pane, emptyLabel, width, height, selected, previewed, onSelectRow, onShowItemDetail, drag, getRowPayload,
-}: PaneProps) {
+interface FaceProps {
+    pane: SatchelPane;
+    emptyLabel: string;
+    width: number;
+    height: number;
+}
+
+/** What stands in a pane: its glass, sign, piece, name and kind. A `leaving` face is the old one on its way out. */
+function PaneFace({ pane, emptyLabel, width, height, leaving = false }: FaceProps & { leaving?: boolean }) {
     const styles = useStyles();
     const AXM = usePalette();
-    const tooltip = useTooltip();
-    const paneRef = useRef<View | null>(null);
-    const lit = drag?.litRows.has(pane.id) ?? false;
-    const refused = drag?.refusal?.row === pane.id;
-    const outline = refused ? AXM.blood : lit ? AXM.sulfur : selected || previewed ? AXM.parchment : null;
     const { item } = pane;
     const dim = pane.light === 'dark';
     const spring = width * 0.72;
     const middle = (spring + height - FOOT_HEIGHT) / 2;
-
-    // A press that is a drag's own release is not a tap.
-    const released = () => drag?.suppressTap() ?? false;
-    const touchable = (
-        <TouchableOpacity
-            ref={paneRef}
-            accessibilityRole="button"
-            accessibilityLabel={`${pane.label} slot, ${item ? item.name : 'empty'}${pane.setName ? `, ${pane.setName} set` : ''}`}
-            accessibilityHint={item ? 'hold to inspect this item' : 'hold to read slot description'}
-            accessibilityState={{ selected }}
-            onPress={() => { if (!released()) onSelectRow(selected ? null : pane.id); }}
-            onLongPress={() => {
-                if (released()) return;
-                if (item !== null && onShowItemDetail !== undefined) onShowItemDetail(item.id);
-                else tooltip.show({ kind: 'slot', id: pane.key, anchorRef: paneRef });
-            }}
-            style={{ width, height }}
-            testID={`dock-slot-${pane.id}`}
-        >
-            <PaneGlass pane={pane} width={width} height={height} outline={outline} />
+    const testID = (part: string) => (leaving ? undefined : `pane-${part}-${pane.id}`);
+    return (
+        <>
+            <PaneGlass pane={pane} width={width} height={height} />
             {pane.sign !== null && (
-                <View style={[styles.sign, { left: width / 2 - 11, top: spring * 0.66 - 11 }]} testID={`pane-sign-${pane.id}`}>
+                <View style={[styles.sign, { left: width / 2 - 11, top: spring * 0.66 - 11 }]} testID={testID('sign')}>
                     <AxmIcon name={pane.sign} size={SIGN_SIZE} color={AXM.parchment} />
                 </View>
             )}
@@ -176,14 +163,104 @@ function Pane({
                             nominal={NAME_SIZE}
                             floor={NAME_FLOOR}
                             numberOfLines={3}
-                            testID={`pane-name-${pane.id}`}
+                            testID={testID('name')}
                         />
                     ) : (
-                        <Text style={[styles.name, styles.emptyName]} testID={`pane-name-${pane.id}`}>{emptyLabel}</Text>
+                        <Text style={[styles.name, styles.emptyName]} testID={testID('name')}>{emptyLabel}</Text>
                     )}
                 </View>
                 <Text style={styles.kind} numberOfLines={1}>{pane.kindLabel}</Text>
             </View>
+        </>
+    );
+}
+
+/** Two faces that look the same share a key, so only a change of piece or glass fades. */
+function faceKey(pane: SatchelPane): string {
+    return `${pane.item?.id ?? ''}|${pane.glass}`;
+}
+
+/** The old face laid over the new one, fading out, then gone. */
+function LeavingFace({ onGone, ...face }: FaceProps & { onGone: () => void }) {
+    const opacity = useSharedValue(1);
+    useEffect(() => {
+        // The caller has already asked about reduced motion, the player's own setting included.
+        opacity.value = withTiming(0, { duration: FADE_MS, reduceMotion: ReduceMotion.Never });
+        const timer = setTimeout(onGone, FADE_MS);
+        return () => clearTimeout(timer);
+    }, [opacity, onGone]);
+    const fade = useAnimatedStyle(() => ({ opacity: opacity.value }));
+    return (
+        <Animated.View
+            style={[fixedStyle, { width: face.width, height: face.height }, fade]}
+            pointerEvents="none"
+            aria-hidden
+            importantForAccessibility="no-hide-descendants"
+            testID={`pane-leaving-${face.pane.id}`}
+        >
+            <PaneFace {...face} leaving />
+        </Animated.View>
+    );
+}
+
+/** The face the pane showed before this one while it fades, or null. */
+function useLeavingFace(pane: SatchelPane): [SatchelPane | null, () => void] {
+    const instant = resolveJuiceMode({ reducedMotion: useReducedMotion() }) === 'instant';
+    const [shown, setShown] = useState(pane);
+    const [leaving, setLeaving] = useState<SatchelPane | null>(null);
+    if (faceKey(shown) !== faceKey(pane)) {
+        setShown(pane);
+        setLeaving(instant ? null : shown);
+    }
+    return [leaving, useCallback(() => setLeaving(null), [])];
+}
+
+function Pane({
+    pane, emptyLabel, width, height, selected, previewed, onSelectRow, onShowItemDetail, drag, getRowPayload,
+}: PaneProps) {
+    const AXM = usePalette();
+    const tooltip = useTooltip();
+    const paneRef = useRef<View | null>(null);
+    const lit = drag?.litRows.has(pane.id) ?? false;
+    const refused = drag?.refusal?.row === pane.id;
+    const outline = refused ? AXM.blood : lit ? AXM.sulfur : selected || previewed ? AXM.parchment : null;
+    const { item } = pane;
+    const [leaving, clearLeaving] = useLeavingFace(pane);
+
+    // A press that is a drag's own release is not a tap.
+    const released = () => drag?.suppressTap() ?? false;
+    const touchable = (
+        <TouchableOpacity
+            ref={paneRef}
+            accessibilityRole="button"
+            accessibilityLabel={`${pane.label} slot, ${item ? item.name : 'empty'}${pane.setName ? `, ${pane.setName} set` : ''}`}
+            accessibilityHint={item ? 'hold to inspect this item' : 'hold to read slot description'}
+            accessibilityState={{ selected }}
+            onPress={() => { if (!released()) onSelectRow(selected ? null : pane.id); }}
+            onLongPress={() => {
+                if (released()) return;
+                if (item !== null && onShowItemDetail !== undefined) onShowItemDetail(item.id);
+                else tooltip.show({ kind: 'slot', id: pane.key, anchorRef: paneRef });
+            }}
+            style={{ width, height }}
+            testID={`dock-slot-${pane.id}`}
+        >
+            <PaneFace pane={pane} emptyLabel={emptyLabel} width={width} height={height} />
+            {leaving !== null && (
+                <LeavingFace
+                    key={faceKey(leaving)}
+                    pane={leaving}
+                    emptyLabel={emptyLabel}
+                    width={width}
+                    height={height}
+                    onGone={clearLeaving}
+                />
+            )}
+            {outline !== null && (
+                <Svg width={width} height={height} style={fixedStyle}>
+                    <Path d={archPath(width, height, 1.25)} stroke={outline} strokeWidth={2.5} fill="none" testID={`pane-outline-${pane.id}`} />
+                </Svg>
+            )}
         </TouchableOpacity>
     );
 
