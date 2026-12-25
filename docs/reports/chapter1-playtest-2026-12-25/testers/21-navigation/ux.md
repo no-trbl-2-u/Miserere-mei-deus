@@ -27,3 +27,4 @@
 | 18 | ascend | what HEART/BODY/MIND do | only "from 7" and max VITAE change; no description | 2 | 088 | one line per stat |
 | 19 | ascend | COMMIT visible | below the fold, no scroll hint; I left thinking the point was spent and fought a level without it (shots 089, 107) | 3 | 107 | pin COMMIT to the bottom |
 | 20 | quest | ACCEPT button, or a reason why not | "The Saint Beneath" shows reward and goal but only LEAVE; it is not added to Errands | 4 | 112, 115 | ACCEPT or "locked until ..." |
+| 21 | map | moving back over old ground confirmed like a first move | one tap on a cleared neighbour moved me instantly | 3 | 118 | same BACK / TRAVEL HERE sheet |

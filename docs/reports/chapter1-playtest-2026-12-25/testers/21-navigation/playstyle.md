@@ -17,3 +17,4 @@
 | 4 Harbour Steps | same; go to the gold-marked node | quest card unchanged; gold marker means quest giver (from long-press text) |
 | 5 Bridge Approach | take the gold errand node | gold icon plus long-press QUEST text; quest card still says boat men |
 | 6 River Bridge | find boat men first; then The Saint Beneath under the keep | Tolliver Pease card; Errands list still only the Boat quest |
+| 7 The Town Gate | find boat men in town | quest card unchanged; no pointer |
