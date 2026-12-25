@@ -15,3 +15,7 @@ Open Hand (MERCY 6+) then Weight of Grace FREE (DEAL = MERCY). Worked. Would rep
 Scarred Resolve, Crack the Armour, Shed the Shell: none Elementalist. Picked nothing.
 ## D8 Net-Mender mercy: Spare or Finish
 Spare pays +14 and +9 shillings, no XP, no card. Picked Spare: the spare table is the only non-elite chance of a relic. Got no relic.
+## D9 Level 2 stat point
+Options heart/body/mind. Picked body (DEAL and max VITAE). Heart would scale the MERCY/LEECH combo.
+## D10 Coralback 2 reward
+Shared Mending, Gather Thistles (DRAW 2, THORNS 2), Open the Wound. Picked Gather Thistles: draw.
