@@ -1304,3 +1304,17 @@
 {"t":"2026-12-25T17:25:49.704Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T17:25:51.924Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T17:25:52.244Z","screen":"/exploration","action":"shot","args":["map","walk9"],"file":"shots/109-map-walk9.webp"}
+{"t":"2026-12-25T17:25:58.724Z","screen":"/exploration","action":"note","text":"east from quay end toward village and lighthouse road"}
+{"t":"2026-12-25T17:25:58.803Z","screen":"/exploration","action":"tap","args":["256","372"]}
+{"t":"2026-12-25T17:26:00.623Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:26:01.259Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:26:05.484Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:26:05.599Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:26:06.073Z","screen":"/combat-encounter","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:26:06.074Z","screen":"/combat-encounter","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:26:09.325Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:26:09.396Z","screen":"/combat-encounter","action":"shot","args":["fight","f7-prelude"],"file":"shots/110-fight-f7-prelude.webp"}
+{"t":"2026-12-25T17:26:12.570Z","screen":"/combat-encounter","action":"tap","args":["ENTER COMBAT"]}
+{"t":"2026-12-25T17:26:16.820Z","screen":"/combat-encounter","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:26:16.962Z","screen":"/combat-encounter","action":"shot","args":["fight","f7-start"],"file":"shots/111-fight-f7-start.webp"}
+{"t":"2026-12-25T17:26:17.157Z","screen":"/combat-encounter","action":"look","args":[]}
