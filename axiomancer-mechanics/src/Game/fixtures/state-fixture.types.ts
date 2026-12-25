@@ -40,6 +40,13 @@ export interface StateFixturePlayer {
      * starts with none"), so this is how a fixture shows a worn relic.
      */
     relics?: string[];
+    /** Weapon, armor and relic ids put in the satchel, unworn unless `worn` or `relics` wears them. */
+    gear?: string[];
+    /**
+     * Weapon, armor and relic ids worn after the rebuild, each also carried as
+     * every worn piece is. A relic takes the first free position.
+     */
+    worn?: string[];
 }
 
 /** Where the player stands. `map` must belong to `continent`. */
@@ -72,6 +79,11 @@ export interface StateFixture {
     seed?: string | number;
     /** `CharacterPreset` id: apprentice | wanderer | sage | kid-l1 | kid-l15 | kid-l30 | kid-l50. */
     preset?: string;
+    /**
+     * Roster character id: the state opens as that character's new run (its
+     * worn pieces, satchel and deck), before `preset` and `player` apply.
+     */
+    character?: string;
     player?: StateFixturePlayer;
     world?: StateFixtureWorld;
     /** Flags appended to the new-game flag set (deduped). */
