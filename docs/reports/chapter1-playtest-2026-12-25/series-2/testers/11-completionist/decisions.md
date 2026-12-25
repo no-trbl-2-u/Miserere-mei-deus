@@ -59,3 +59,8 @@
 ## Stops 23-24: Cliff Crossroads fight, Cliff Road rest
 - Fights now: Word (VULNERABLE 70%) then Blood for Blood X=12 does about 60, half a normal foe's bar; LEECH finishes the rest.
 - Rest: upgraded Blood for Blood (X cap 15). Again: yes.
+
+## Stop 25: Glass-Boy (elite L7, 240 VITAE), level 5
+- Turn 1: Word (VULNERABLE 75%), Blood for Blood+ X=15: 67 damage for 15 VITAE. Draw the Fever+ x2 did 154 of 250 over the fight. Win in 5 turns, full VITAE back.
+- Mercy: Spare. +32 shillings; a Word became Forfeit Strike.
+- Lantern LIT/DARK state never changed my choices (GUESS: LEECH ignores it).
