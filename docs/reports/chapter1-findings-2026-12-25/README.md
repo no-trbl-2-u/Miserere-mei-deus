@@ -7,7 +7,7 @@ Watcher output for the Chapter 1 playtest evidence branch `playtest/chapter-1-20
 
 ## State of Chapter 1 today
 
-Series 1 is running. One tester (01-defender-a) is twelve stops in, level 2, at the River Bridge quest; six fights won, VITAE never under 91%. The opening works: cutscenes and the Spare/Finish moment are praised, and both Quay-Crab fights were won with no danger. Friction so far is all on reading the fight: missed dice are not explained (F01), the hand hides its own card text and mis-grabs (F02), and reward cards show keywords with no help (F04). Both first hazards were failed, but an AI driver against a 60 s clock proves little (F05). The cache and the village hide what a choice costs or gives (F06, F07). A harmless web audio error is shown as a crash on reload (F08), and level up hides COMMIT (F09). Fights against WARD foes run long and safe (F11). Too early for any tuning view: one deck, one playstyle.
+Series 1 is running. One tester (01-defender-a) is thirteen stops in, level 3, past the Town Gate; seven fights won, VITAE never under 91%. The opening works: cutscenes and the Spare/Finish moment are praised, and both Quay-Crab fights were won with no danger. Friction so far is all on reading the fight: missed dice are not explained (F01), the hand hides its own card text and mis-grabs (F02), and reward cards show keywords with no help (F04). Both first hazards were failed, but an AI driver against a 60 s clock proves little (F05). The cache and the village hide what a choice costs or gives (F06, F07). A harmless web audio error is shown as a crash on reload (F08), and level up hides COMMIT (F09). Fights against WARD foes run long and safe (F11). Too early for any tuning view: one deck, one playstyle.
 
 ## Findings so far
 
@@ -15,7 +15,7 @@ Series 1 is running. One tester (01-defender-a) is twelve stops in, level 2, at 
 |---|---|---|---|---|
 | F01 | Missed dice are not explained | 3 | 70 | S1: 01 |
 | F02 | Hand overlap hides text, mis-grabs | 3 | 60 | S1: 01 |
-| F03 | First six fights carry no danger | 2 | 50 | S1: 01 |
+| F03 | First seven fights carry no danger | 2 | 50 | S1: 01 |
 | F04 | Reward keywords have no help | 2 | 55 | S1: 01 |
 | F05 | First hazards failed under the clock | 2 | 30 | S1: 01 |
 | F06 | Cache choice is blind | 2 | 65 | S1: 01 |
@@ -40,7 +40,7 @@ S1: 01-defender-a (5 fights, 2 hazards, cache, village, level 2; 107 shots, 11 o
 
 ## Evidence commit last read
 
-`6ccaffd` (2026-12-25 07:32 UTC).
+`03d0657` (2026-12-25 07:39 UTC).
 
 ## Still unknown
 

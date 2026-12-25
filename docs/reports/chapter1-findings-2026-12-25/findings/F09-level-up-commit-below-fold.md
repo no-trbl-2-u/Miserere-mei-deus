@@ -7,4 +7,5 @@
 - Severity: 3
 - Confidence: 70
 - Proof: [shot 103](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/103-character-points-spent-no-commit.webp) (points 0/1 spent, no commit control on screen, about 250 px of empty space above the nav bar); [ux.md 18, 20](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md); [decisions.md 17](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/decisions.md).
+- Update (03d0657): the same fold hides TAKE CARD on the reward screen when a level up is shown above it ([ux.md 21](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/03d0657/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md), shot 133, not yet opened).
 - Against it: the tester found COMMIT after a wait (shot 107), so it is not a blocker. A person scrolls by habit more readily than a driver does.

@@ -60,6 +60,14 @@ Every evidence file, log line, fight row and screenshot relied on, linked at its
 |---|---|
 | [01 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/6ccaffd/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv) row 6 | F03 |
 
+## Evidence (S1), commit 03d0657
+
+| Source | Used by |
+|---|---|
+| [01 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/03d0657/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv) row 7 | F03 |
+| [01 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/03d0657/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/tuning.md) Brine-Widow line | F03 |
+| [01 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/03d0657/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md) item 21 | F09 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |

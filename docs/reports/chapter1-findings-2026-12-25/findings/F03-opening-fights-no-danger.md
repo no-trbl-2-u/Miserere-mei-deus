@@ -1,4 +1,4 @@
-# F03: The first six fights cannot hurt: 158 VITAE, never under 144
+# F03: The first seven fights cannot hurt: 158 VITAE, never under 144
 
 - Series: S1
 - Where: Gallows Crossroads and South Fork, Quay-Crab (L2), level 1, start deck of 10.
@@ -10,4 +10,5 @@
 - Update (b46eaf1): third fight, Coralback (L2) at Field Road, 150 to 148 of 153, lowest 144, 5 rounds; its WARD 15 never mattered because MERCY and LEECH pass it ([fights.csv row 3](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b46eaf1/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv), [tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b46eaf1/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/tuning.md)). Hazards have cost more VITAE (8) than fights (2).
 - Update (018398a): fourth fight, Net-Mender (L3) at Quay End, 148 to 149 of 153, 6 rounds ([fights.csv row 4](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/018398a/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv)). Four fights, net VITAE change in fights: -1. MERCY burst from Stay the Hand plus The Open Hand took about half the foe.
 - Update (6ccaffd): sixth fight, Bilge-Stalker (L5, 105 VITAE) at Bridge Approach, pilgrim level 2: 160 to 163 of 170, lowest 155, 7 rounds ([fights.csv row 6](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/6ccaffd/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv)). Six fights, none under 91% VITAE. The tester repeats one line: MERCY at full VITAE, The Open Hand mid-fight, LEECH through WARD.
+- Update (03d0657): seventh fight, Brine-Widow (L5) at Town Gate: 161 to 170 of 170 (ends higher than it began, LEECH heals), lowest 158, 8 rounds ([fights.csv row 7](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/03d0657/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv)). Tester: "Defender play (guard, THORNS) barely matters since foes rarely dent the VITAE bar" ([tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/03d0657/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/tuning.md)).
 - Against it: one tester, one foe, played by hand; an opening fight is a tutorial. Too few plays to judge. Whether VITAE refills after a fight or THORNS upkeep was simply healed is not yet known.
