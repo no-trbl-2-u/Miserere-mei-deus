@@ -1,0 +1,13 @@
+# UX (screen 390x844, web)
+
+1. [sev 3] Combat. Dice with a blank circle face cannot power any card; nothing says so. I read "no die matches your hand" with ANY-colour cards (Blow) in hand. Expected a "blank face" hint or long-press. Fix: tap die shows its colour and face. SEEN shots/023.
+2. [sev 3] Combat. Die colours are never named (red=BODY, blue=MIND, purple=HEART, gold=WILD learned by tapping). Fix: stat glyph or label on die. SEEN shots/013.
+3. [sev 2] Combat. Dragging a die onto a card does nothing, yet the hint says "drag a die onto your card"; only tapping attached it (web mouse/touch emulation; GUESS that a real finger differs). SEEN shots/013, log 06:3x.
+4. [sev 2] Combat. With no usable die a card drag plays it at once, weak effect, no confirm. SEEN log (Word on turn 4).
+5. [sev 2] Combat. Foe intent icon shows no number; tapping it opens nothing. SEEN shots/013.
+6. [sev 2] Combat. "BARNACLE 1 if WARD holds" is hard to parse: WARD is the foe's guard, and the card deck also has a "Ward" card. SEEN shots/021.
+
+## Delights
+- WARD help popup is short and tells what gets past it (shots/022).
+- Spare/Finish moment and the line after it (shots/025, 026).
+- Cutscene art and prose (shots/004, 011).
