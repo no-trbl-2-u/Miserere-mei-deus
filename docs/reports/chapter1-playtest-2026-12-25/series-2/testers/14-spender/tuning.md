@@ -8,3 +8,4 @@
 - BALANCE (SEEN fights.csv rows 9 to 16): VULNERABLE adds up without limit. Two Words plus Crack the Armour+ reached 403 percent (Upper Town Coralback). MERCY burst then does 200+ damage. Nothing on this map survives it.
 - Since Harbour Town dice are almost always all live; Harness hand of 6 costs nothing felt.
 - **Wreckmaster** (elite, 286): 2 turns, VITAE 211 to about 200. Elite never acted twice. TOO EASY (fights.csv row).
+- Potions: 21 phials piled up (9 minor, 8 healing, 4 greater) and I never needed one; loot gives far more healing than a careful player uses (SEEN satchel, ~13:20). Spender note: nothing to spend them on.
