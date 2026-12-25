@@ -12,3 +12,5 @@
 Notes: MERCY (Offer of Peace, The Open Hand) heals the foe, then bursts for twice the total on the third foe turn. Stacking it killed Net-Mender (72 VITAE to 0). Tangled (Net-Mender) blocks FREE plays.
 | 7 | Level 2 stat | HEART / BODY / MIND | BODY (+12 max VITAE) | attack cards are body | committed | yes |
 | 8 | Hazard The Wreck | safe route | 4 cards, 2 dice | biggest numbers | 21/27, -5 VITAE, +2 Greater Healing Potion | yes |
+| 9 | The Moored Ship camp | Rest / Upgrade | Upgrade Blow (5 to 7) | never rest | done | yes |
+| 10 | Elite relic Elementalist's Brooch | wear / satchel | wear | free slot, nothing given up | worn | tbd |
