@@ -3,6 +3,6 @@
 - Plan: tap the obvious button; next map node; take the reward card that looks strongest.
 - Model: session_context.model=claude-sonnet-5-6; last_served_model=claude-sonnet-5-6
 - Start: 2026-12-25 08:49 UTC
-- End: 2026-12-25 09:48 UTC (about 1 h of play)
-- How it ended: stopped early by the tester (session length). NOT finished, not stuck, not the 6 h limit. 0 defeats. 8 fights won or spared, 1 hazard cleared, level 3, "The Saint Beneath" step taken (go under the keep), boss not reached.
-- Plan change: started reading nothing; learned by doing (yellow die wild, blank faces useless, tangled needs a die). No help screen opened.
+- End: 2026-12-25 10:40 UTC (about 1 h 50 min of play; the run was paused once and resumed after a send-back)
+- How it ended: STUCK. The Keep Gate needs a key ("None to pass without the key"). No marker, no errand line and no node text I found says where the key is. Boss not reached. 0 defeats. 11 fights won or spared (1 elite), 5 hazards (1 cleared, 4 fell short), level 5. Not every map node was visited.
+- Plan change: learned by doing; upgraded cards, honed dice at the forge, removed Rose Wrap, finally read one help popup (Conviction) in the elite fight.

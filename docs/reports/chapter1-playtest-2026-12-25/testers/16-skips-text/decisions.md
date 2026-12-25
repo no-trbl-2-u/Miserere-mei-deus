@@ -36,3 +36,9 @@ Options: Rest (+8) / Upgrade a card. Picked: upgrade Blow (5 -> 7). Why: VITAE 1
 No marker. Found by reading the West Cliff Road node text ("the drowned are rowed to the keep by night") after about 10 minutes of tapping nodes.
 ## 15. Elite reward (level 5)
 Options: Absolve at Dawn, Blood for Blood, Steady Pulse. Picked: a second Absolve. Why: damage each turn without dice. Again: yes.
+## 16. High Pass treasure
+Options: card / goods. Picked: goods, hoping for the key. Got: potion, Stormcaller Staff, 6 shillings. No key.
+## Addendum to "my way"
+- Visit the forge early and hone blank faces; press "Take them and go" then "Pay and pocket them".
+- Two Absolve at Dawn give damage every turn without dice.
+- Read map node text: it is the only route hint.

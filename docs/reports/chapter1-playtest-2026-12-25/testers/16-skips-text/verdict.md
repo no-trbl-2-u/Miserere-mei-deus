@@ -1,12 +1,14 @@
-# Verdict (partial run: ~1 h, chapter not finished)
-- Fun: 6/10
-- Clarity: 4/10
-- Difficulty: 2/10
-- Where I would have quit: around fight 6 (GUESS): same foes, long fights, no danger. Or at the Rose Wrap misplays.
+# Verdict (ended stuck, about 1 h 50 min)
+- Fun: 5/10
+- Clarity: 3/10
+- Difficulty: 3/10 (fights 2, hazards 7)
+- Where I would have quit: at the Keep Gate with no lead on the key. Before that, during the 198-health elite (every turn the same drag).
 
 Top three changes
-1. Never resolve a card on a drag alone. Raise it, then confirm (shots/010).
-2. Make fights shorter or more dangerous: health never fell below 144/158 in any fight-end value I read; Brine-Widow and Coralback took many turns.
-3. Teach by label, not text: name the blank die face, the die each card needs, and mark the objective on the map.
+1. Show the current quest step and where to go: errand entry plus map marker.
+2. Never resolve a card on a drag alone; raise, then confirm.
+3. Explain dice and hazards on screen: blank face, which die a card needs, APPLY, what a tap or drag does.
 
-Also fix: false "previous session crashed" banner after reload (shots/038).
+Also: false "previous session crashed" banner; forge cart lost on Back with no warning.
+
+Delights: Spare/Finish, the reward damage summary, upgrade previews, node flavour text.
