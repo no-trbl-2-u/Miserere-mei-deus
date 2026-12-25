@@ -101,3 +101,9 @@
 
 ## 33. Lighthouse (Enoch Marrable)
 - Errand "Bring: The Paid Key" for +20 XP and the Mirror Brooch relic. I have no Paid Key. Only choice: Leave.
+
+## 34. River Bridge (Tolliver Pease)
+- Errand "The Saint Beneath": go down under the keep to the lord and take what he bought. +20 XP, Scavenger's Coat. Only choice: Leave.
+
+## 35. Finding the way on
+- The quests point to the keep but the map shows no marker; I walked back across visited nodes to look for the harbour roads.
