@@ -37,3 +37,5 @@ Screen: /hazard. Expected: time to learn. Happened: 60 s clock, new meters (FORC
 With banked dice the tray wraps to two rows and positions change mid-fight. SEEN shots around fight 9.
 ## Delight
 Glass-Boy's hidden intents and "tangled" made the only fight that needed real planning. SEEN shots/108.
+## Accepted quests missing from Errands (sev 3)
+The Saint Beneath and The Paid Key were given (quest screens, +20 XP, rewards shown) but the Book of Deeds lists only The Boat on the Rocks, and the map banner never changes. SEEN shots/063, 111, memoir shot. Fix: list every open quest and mark its map node.
