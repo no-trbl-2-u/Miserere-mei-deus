@@ -32,7 +32,7 @@ S1: 01-defender-a (2 fights, 2 hazards, cache, village; 66 shots, 8 opened).
 
 ## Evidence commit last read
 
-`084836e` (2026-12-25 07:00 UTC).
+`8b39208` (2026-12-25 07:00 UTC).
 
 ## Still unknown
 
