@@ -48,3 +48,5 @@
 ## End
 End time 2026-12-25T10:56Z (about 2h07m). Stopped on parent session order, mid-fight (Saltwick Swarm, foe 1 VITAE). Chapter not finished. Defeats 0.
 Route change: the errand only continued at the Sea Cave, found after exploring nearly the whole map.
+
+stopped: series 1 closed by owner
