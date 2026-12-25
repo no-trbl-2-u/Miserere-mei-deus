@@ -10,3 +10,4 @@
 | 6 | Reward 3 | Absolve at Dawn / Full Tally / Studded Guard / nothing | Full Tally | attack card | taken | tbd |
 
 Notes: MERCY (Offer of Peace, The Open Hand) heals the foe, then bursts for twice the total on the third foe turn. Stacking it killed Net-Mender (72 VITAE to 0). Tangled (Net-Mender) blocks FREE plays.
+| 7 | Level 2 stat | HEART / BODY / MIND | BODY (+12 max VITAE) | attack cards are body | committed | yes |
