@@ -17,3 +17,4 @@
 - Level-up screen: the list scrolls only in the top half; COMMIT is hidden below the fold while the lower half is empty. No scroll hint. shots/061, shots of bug ascend-clipped. Sev 3 (I could not see how to confirm).
 - Bridge dialogue has no quotation marks: "Sit, sit. You want across." ... "He says, While he sits in that house the chain stays drawn, and I would not cross if I were you, and I am not, thank God." Hard to tell where speech ends.
 - Delight: "I cannot be bought. I have been bought already and the man was prompt."
+- Hazard back lanes text: "no lamp hangs at any corner, for a lamp is owed for." and "The shutters stay closed whatever you call out." Good. "Your stats unlock nothing here." reads as a debug message.

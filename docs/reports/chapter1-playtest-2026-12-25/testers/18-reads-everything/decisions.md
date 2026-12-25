@@ -44,3 +44,6 @@ Big guard plays, thorns, Siphon leech. 7 turns, no health lost net. At the end: 
 
 ## Harbour Town
 Shop: cards mostly spend own VITAE; bought nothing. Gear 40 each; kept money. Smith: honed BODY, HEART, MIND (miss to mana, 3 each), upgraded one Blow 5 to 7 (5). Inn: VITAE full, skipped. Again: yes, honing was the best buy.
+
+## Back Lanes hazard
+Plan: Read the Wind (make blank die yellow), powered cards to reach Force 18, Escape 4. Escape met; Force 12/18 when time ran low. -4 VITAE, +5 XP, 2 potions. Would do again with the rules known.
