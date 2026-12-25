@@ -6,3 +6,4 @@
 - [sev 3] combat: hint "drag a card onto SCRAP for Conviction" but no SCRAP target visible at rest; drops on Conviction chip, discard count, screen edge and pile did nothing. Expected a labelled zone always on screen. shots/022. Fix: show SCRAP pad next to the dice. (Could not capture mid-drag: GUESS that a zone appears only during the drag.)
 - [sev 2] combat: APPLY button moves between y=350 and y=430 depending on staged card. Muscle memory fails. Fix: fixed position above the dice.
 - [sev 2] combat: MERCY chip shows only a number and turns ("2t 26"); that the burst is 2x the total is not on the chip. Fix: show "bursts for 52".
+- Delight: Spare end screen lists damage by card and names what mercy paid ("Searing Mend becomes Searing Mend+"). SEEN shots spare-netmender.

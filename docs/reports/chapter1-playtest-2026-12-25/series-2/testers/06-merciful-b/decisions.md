@@ -29,3 +29,11 @@
 - Cup + VULNERABLE timed with burst: MERCY 10 -> burst about 27. Would repeat: yes, time Word before the burst turn.
 ## Reward: Sanctuary (over Forfeit Strike, Salve)
 - Guard 7, or 11 while the foe has MERCY. Would repeat: unsure; deck is at 14.
+
+## Level 2 stat
+- Options: Heart, Body, Mind. Pick: Heart (scales MERCY and LEECH). Would repeat: yes.
+## Net-Mender #2: Spare
+- Options: Spare (14 shillings, Spare table) or Finish (XP, card).
+- Happened: Searing Mend upgraded free to Searing Mend+. Deck did not grow. Would repeat: yes, often; better than a 15th card.
+## Rose Wrap
+- Paid with a heart die: THORNS all fight; its 3 VITAE/turn keeps RADIANCE useful. Would repeat: yes in long fights.
