@@ -3056,3 +3056,6 @@
 {"t":"2026-12-25T18:19:09.946Z","screen":"/character","action":"wait","args":["2500"]}
 {"t":"2026-12-25T18:19:12.890Z","screen":"/character","action":"reload","args":[]}
 {"t":"2026-12-25T18:19:16.917Z","screen":"/character","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:19:24.489Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T18:19:34.304Z","screen":"/exploration","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T18:19:38.044Z","screen":"/exploration","action":"wait","args":["3000"]}
