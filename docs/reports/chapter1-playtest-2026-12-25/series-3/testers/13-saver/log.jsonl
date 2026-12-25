@@ -3180,3 +3180,28 @@
 {"t":"2026-12-25T18:06:12.086Z","screen":"/character","action":"wait","args":["1500"]}
 {"t":"2026-12-25T18:06:12.244Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T18:06:14.486Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:06:20.715Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:06:22.983Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:06:23.120Z","screen":"/exploration","action":"shot","args":["map","causeway"],"file":"shots/124-map-causeway.webp"}
+{"t":"2026-12-25T18:06:26.660Z","screen":"/exploration","action":"tap","args":["71","352"]}
+{"t":"2026-12-25T18:06:28.309Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:06:28.499Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:06:31.718Z","screen":"/cutscene","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:06:31.755Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:06:32.975Z","screen":"/cutscene","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:06:33.011Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:06:34.228Z","screen":"/cutscene","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:06:34.262Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:06:35.482Z","screen":"/cutscene","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:06:35.512Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:06:37.738Z","screen":"/quest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:06:39.571Z","screen":"/quest","action":"shot","args":["quest","keepgate"],"file":"shots/125-quest-keepgate.webp"}
+{"t":"2026-12-25T18:06:39.631Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T18:06:42.857Z","screen":"/item-reward","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:06:45.203Z","screen":"/item-reward","action":"note","text":"keep Bleeding Signet, Mirror Brooch to satchel"}
+{"t":"2026-12-25T18:06:45.247Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T18:06:48.468Z","screen":"/quest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:06:51.896Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T18:06:55.114Z","screen":"/quest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:06:55.176Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:06:58.420Z","screen":"/exploration","action":"wait","args":["2500"]}
