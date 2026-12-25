@@ -29,3 +29,5 @@
 | 20 | Map | tap reads a node | tapping a visited neighbour moves at once, with no panel | 3 | log 2026-12-25 | confirm like new nodes |
 | 21 | Hazard result | percent reflects progress | Force 17 of 19 but Escape below 0 reads "0% OF THE GOAL"; 12 VITAE lost and 5 max VITAE scarred | 3 | chapel-zero-percent | show each meter's share |
 | 22 | Hazard | understand debt | cards with negative numbers (Turn the Stones, Wayfarer's Tithe) and "DEBT" appear with no explanation, on a 60s clock | 3 | 124, chapel | explain before the timer |
+| 23 | Quest screen at lighthouse | shows the current step | shows next step "The Paid Key" with a reward, but the log still says "The Boat on the Rocks" and nothing was paid | 3 | 133 | only show a step that can be done; say "find the fishermen first" |
+| 24 | Map | find the quest goal | no marker or direction for "the fishermen's camp"; I walked the wrong way for about 15 minutes | 4 | 134 | mark the objective node or name a direction |
