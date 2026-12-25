@@ -3955,3 +3955,24 @@
 {"t":"2026-12-25T13:17:57.134Z","screen":"/character","action":"wait","args":["1800"]}
 {"t":"2026-12-25T13:17:57.392Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T13:17:59.767Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:18:04.804Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T13:18:05.019Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:18:07.395Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:18:07.729Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:18:11.231Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T13:18:11.459Z","screen":"/exploration","action":"tap","args":["110","360"]}
+{"t":"2026-12-25T13:18:13.864Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:18:14.279Z","screen":"/exploration","action":"note","text":"Lighthouse: quest 2"}
+{"t":"2026-12-25T13:18:14.349Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T13:18:19.071Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:18:20.943Z","screen":"/cutscene","action":"shot","args":["lighthouse","scene"],"file":"shots/116-lighthouse-scene.webp"}
+{"t":"2026-12-25T13:18:21.019Z","screen":"/item-reward","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T13:18:25.743Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:18:25.801Z","screen":"/item-reward","action":"shot","args":["lighthouse","after"],"file":"shots/117-lighthouse-after.webp"}
+{"t":"2026-12-25T13:18:29.448Z","screen":"/item-reward","action":"tap","args":["195","554"]}
+{"t":"2026-12-25T13:18:34.169Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:18:37.070Z","screen":"/quest","action":"shot","args":["quest3","offer"],"file":"shots/118-quest3-offer.webp"}
+{"t":"2026-12-25T13:18:37.097Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T13:18:41.818Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:18:41.916Z","screen":"/quest","action":"tap","args":["195","703"]}
+{"t":"2026-12-25T13:18:46.793Z","screen":"/exploration","action":"wait","args":["4000"]}
