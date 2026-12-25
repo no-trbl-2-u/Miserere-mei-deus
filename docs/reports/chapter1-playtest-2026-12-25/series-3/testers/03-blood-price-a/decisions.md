@@ -18,3 +18,4 @@
 16. Net-Mender: foe SCOURs statuses, so stopped relying on LEECH; VULNERABLE + PAID Blows + Draw the Fever. 14 rounds.
 17. Reward 5: Offer of Peace / Callus / Weight of Grace. Took Callus (Blood Price), though no SACRIFICE card owned yet. Risk: dead draw.
 18. Road: Harbour Light Pier -> The Wreck (hazard, quest route). Played Oath+gold, Grip+red, Footing, Stones, Dive: 25/27. A mis-drag lost 2 points. Would read cards before dragging next time.
+19. Moored Ship rest: VITAE 162/164, so upgraded Draw the Fever (4/2 -> DEAL 6 LEECH 3). Would repeat.

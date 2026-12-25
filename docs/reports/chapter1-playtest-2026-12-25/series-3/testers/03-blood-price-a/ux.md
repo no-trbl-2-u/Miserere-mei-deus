@@ -8,3 +8,5 @@
 | 2 | combat | FREE refusal (TANGLE) says why where the card is | message overlaps the monster art, only "#" icon explains | 046 | tint the APPLY button and name TANGLE |
 | 3 | hazard | 60 s puzzle readable in time | card fan overlaps; a drag from the visible part picked the neighbour (Turn the Stones, -2) and it locked with no undo | 053 | allow unstaging; wider card spacing |
 | 2 | hazard | "Fell short" says what it cost | "92% of goal", gained XP and potion, "Nothing lost": fail has no visible cost | 056 | say "no penalty" or what a full win adds |
+| 3 | rest upgrade | HOLD button says press and hold | a tap on "HOLD" silently redrew the picker | 059 | label "hold to confirm" / add fill ring |
+| 1 | rest upgrade | carousel icons identify cards | small unlabeled circles; card name only after selecting | 059 | name under each |

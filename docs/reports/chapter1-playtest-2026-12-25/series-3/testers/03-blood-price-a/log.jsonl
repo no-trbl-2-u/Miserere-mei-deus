@@ -1108,3 +1108,58 @@
 {"t":"2026-12-25T17:18:45.111Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:18:45.111Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:18:48.400Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:18:56.833Z","screen":"/exploration","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:18:56.983Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:18:59.252Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:18:59.431Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:19:03.115Z","screen":"/exploration","action":"tap","args":["325","168"]}
+{"t":"2026-12-25T17:19:05.382Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:19:07.046Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:19:10.269Z","screen":"/exploration","action":"tap","args":["352","474"]}
+{"t":"2026-12-25T17:19:12.543Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:19:16.346Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:19:18.617Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:19:18.846Z","screen":"/exploration","action":"tap","args":["352","474"]}
+{"t":"2026-12-25T17:19:21.129Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:19:25.111Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:19:27.888Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:19:28.069Z","screen":"/exploration","action":"shot","args":["map","after-wreck"],"file":"shots/057-map-after-wreck.webp"}
+{"t":"2026-12-25T17:19:28.142Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:19:32.031Z","screen":"/exploration","action":"tap","args":["38","320"]}
+{"t":"2026-12-25T17:19:35.310Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:19:35.596Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:19:38.145Z","screen":"/exploration","action":"tap","args":["306","348"]}
+{"t":"2026-12-25T17:19:40.928Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:19:43.048Z","screen":"/exploration","action":"note","text":"Moored Ship rest: upgrade a card (VITAE full)"}
+{"t":"2026-12-25T17:19:43.216Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:19:47.943Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:19:49.456Z","screen":"/rest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:19:53.176Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:19:53.249Z","screen":"/rest","action":"shot","args":["rest","moored"],"file":"shots/058-rest-moored.webp"}
+{"t":"2026-12-25T17:19:54.832Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T17:19:57.556Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:19:57.639Z","screen":"/rest","action":"shot","args":["rest","upgrade-list"],"file":"shots/059-rest-upgrade-list.webp"}
+{"t":"2026-12-25T17:19:59.496Z","screen":"/rest","action":"tap","args":["NOT THIS ONE"]}
+{"t":"2026-12-25T17:20:01.721Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:20:04.144Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T17:20:06.869Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:20:06.984Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:20:09.423Z","screen":"/rest","action":"tap","args":["40","545"]}
+{"t":"2026-12-25T17:20:11.149Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:20:11.244Z","screen":"/rest","action":"tap","args":["108","545"]}
+{"t":"2026-12-25T17:20:12.969Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:20:14.477Z","screen":"/rest","action":"tap","args":["40","545"]}
+{"t":"2026-12-25T17:20:16.219Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:20:18.352Z","screen":"/rest","action":"tap","args":["270","545"]}
+{"t":"2026-12-25T17:20:20.087Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:20:20.163Z","screen":"/rest","action":"tap","args":["340","545"]}
+{"t":"2026-12-25T17:20:21.899Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:20:24.286Z","screen":"/rest","action":"shot","args":["rest","upgrade-draw"],"file":"shots/060-rest-upgrade-draw.webp"}
+{"t":"2026-12-25T17:20:24.333Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:20:25.913Z","screen":"/rest","action":"note","text":"upgrade Draw the Fever (LEECH 3)"}
+{"t":"2026-12-25T17:20:25.984Z","screen":"/rest","action":"tap","args":["HOLD"]}
+{"t":"2026-12-25T17:20:30.721Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:20:34.506Z","screen":"/rest","action":"hold","args":["195","666","2000"]}
+{"t":"2026-12-25T17:20:38.234Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:20:41.604Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:20:45.428Z","screen":"/exploration","action":"wait","args":["3000"]}
