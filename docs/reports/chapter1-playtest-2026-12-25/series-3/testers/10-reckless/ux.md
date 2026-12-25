@@ -6,3 +6,5 @@
 - [2] A banked die adds a 5th die and re-spaces the dice row; a drag from the old die spot silently does nothing, and APPLY then reads APPLY FREE. SEEN fight 2 turn 3. Fix: keep die slots fixed.
 - [3] Blood for Blood: X defaults to 1, needs 11 taps on a small + button to reach the max of 12. SEEN shot blood-for-blood-x12. Fix: default to max, or hold-to-repeat.
 - [1] Delight: Blood for Blood X=12 took 39 VITAE in one hit; the stepper shows the price before APPLY.
+- [2] Hazard: cards fan over each other, so a drag aimed at Iron Grip picked up Sure Footing. With a 60 s clock this matters. SEEN hazard1. Fix: more spacing or raise the card under the finger before drag.
+- [1] Delight: The Wreck clear screen lists exactly what was gained and lost.

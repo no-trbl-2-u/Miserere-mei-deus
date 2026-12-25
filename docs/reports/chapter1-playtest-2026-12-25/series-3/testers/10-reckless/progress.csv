@@ -4,3 +4,4 @@ stop,level,health,money,deck,relics_and_gear
 "after Quay End fight",1,135,21,"13: +Slow Drip","Opening Blade, Bracing Coat (assumed)"
 "after Crane Quay fight + level-up",2,136,30,"14: +Forfeit Strike","Opening Blade, Bracing Coat (assumed)"
 "after Harbour Light Pier fight",2,105,39,"15: +Grace Called Due","Opening Blade, Bracing Coat (assumed)"
+"after Wreck hazard (cleared)",2,?,?,"15","Greater Healing Potion x2"
