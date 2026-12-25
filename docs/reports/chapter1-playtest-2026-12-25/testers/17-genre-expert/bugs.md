@@ -17,3 +17,9 @@ None confirmed yet. No page errors in log.jsonl so far.
 ## 4. Blood for Blood did less than its text (to check)
 - Steps: Bilge-Stalker turn 1, free Word (Vulnerable 16%), then Blood for Blood with the gold die, X set to 12, then free Draw the Fever.
 - Expected: at least DEAL 36 (3 x 12). Actual: VITAE 105 to 77, 28 in total; 12 VITAE paid (shots 072, log). GUESS: a cap, a reduction not shown, or X not applied. Once.
+
+## 5. Wreck-Salvor's Harness says "Hand 6" but the next fight dealt 5 cards
+- Steps: buy the harness in Harbour Town, start the Upper Town fight.
+- Expected: 6 cards. Actual: 5 (discard 11, draw pile 0 shown; shot 106). GUESS: draw pile ran short or the effect starts later. Once.
+## 6. Blood for Blood short again (see 4)
+- Coralback 105: Vulnerable 45%, X=12: VITAE 105 to 72 (33) where about 52 was expected (shot 107). Twice now.

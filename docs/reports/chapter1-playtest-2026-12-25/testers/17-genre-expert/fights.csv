@@ -7,3 +7,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Coralback (level 4)",2,15,164,163,3,win,0,low,hand
 "Bilge-Stalker (level 5)",2,16,164,155,5,"win (finished)",0,low,hand
 "Brine-Widow (level 5)",2,16,158,158,6,win,0,low,hand
+"Coralback (level 5)",3,15,160,148,3,win,0,low,hand
