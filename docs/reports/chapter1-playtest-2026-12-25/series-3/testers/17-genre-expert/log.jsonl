@@ -1665,3 +1665,8 @@
 {"t":"2026-12-25T17:31:31.668Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:31:31.669Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:31:36.019Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:31:39.910Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:31:41.934Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:31:43.001Z","screen":"/exploration","action":"pinch","args":["195","300","0.6"]}
+{"t":"2026-12-25T17:31:45.415Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:31:45.656Z","screen":"/exploration","action":"shot","args":["map","harbour-steps"],"file":"shots/064-map-harbour-steps.webp"}
