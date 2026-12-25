@@ -77,3 +77,6 @@
 ## 21. Cliff Road rest and Lighthouse Path elite
 - Rest at full VITAE: upgraded Slow Drip to ++ (LEECH 3). Again: yes.
 - The Wrecker (240): Rose Wrap, Slow Drip++, Callus, Nothing Wasted+ all permanent, GUARD up each turn against the Bait. 240 to 0 in about 7 turns. Level 6, HEART.
+
+## 22. Keep Causeway: The Half-Taken (elite, 264)
+- Fight or walk around: fought at full VITAE. Five Globals permanent by turn 4; 264 to 0 in about 5 turns. Again: yes.
