@@ -3455,3 +3455,29 @@
 {"t":"2026-12-25T13:18:45.015Z","screen":"/exploration","action":"wait","args":["3500"]}
 {"t":"2026-12-25T13:18:45.107Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T13:18:47.344Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:18:58.784Z","screen":"/exploration","action":"shot","args":["map","switchbacks"],"file":"shots/166-map-switchbacks.webp"}
+{"t":"2026-12-25T13:18:58.869Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:19:35.467Z","screen":"/exploration","action":"note","text":"gold node at top of NE chain: quest colour, likely fishermen camp"}
+{"t":"2026-12-25T13:19:35.511Z","screen":"/exploration","action":"tap","args":["207","340"]}
+{"t":"2026-12-25T13:19:38.790Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:19:38.955Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:19:40.950Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:19:45.164Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:19:45.249Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T13:19:46.934Z","screen":"/cutscene","action":"note","text":"reading watchtower story"}
+{"t":"2026-12-25T13:19:46.949Z","screen":"/cutscene","action":"tap","args":["97","700"]}
+{"t":"2026-12-25T13:19:50.166Z","screen":"/cutscene","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:19:50.254Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T13:19:51.672Z","screen":"/cutscene","action":"note","text":"finish story"}
+{"t":"2026-12-25T13:19:51.679Z","screen":"/cutscene","action":"tap","args":["97","700"]}
+{"t":"2026-12-25T13:19:55.401Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:19:55.468Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T13:19:57.825Z","screen":"/cache","action":"note","text":"take card: 209 shillings already unspent, card is the scarcer reward"}
+{"t":"2026-12-25T13:19:57.860Z","screen":"/cache","action":"tap","args":["325","412"]}
+{"t":"2026-12-25T13:20:01.579Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:20:01.640Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T13:20:04.328Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T13:20:08.565Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:20:08.647Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:20:10.881Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:20:11.034Z","screen":"/exploration","action":"look","args":[]}

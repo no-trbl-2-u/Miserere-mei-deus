@@ -18,3 +18,6 @@
 15. Cliff Road rest (full HP): upgrade, Draw the Fever (4/2 -> 6/3). Yes.
 16. Elite reward: Steady Pulse (passive heal). Level 6: BODY. Yes.
 17. Level 7: BODY. Yes.
+
+## Old Watchtower
+- Options: card (read the log) or pay. Picked card; money unspent. Result: Call Back a Kindness (returns last MERCY card). Again: yes.
