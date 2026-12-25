@@ -16,3 +16,7 @@
 
 ## Fight 16: Coralback L5 (140 VITAE)
 - 7 rounds, 160 -> 179. Thorns 34 and leech 26 per turn by the end; foe blocks did not matter. Danger 1/5. (SEEN, log)
+
+## Fight 19: The Glass-Boy elite (286 VITAE)
+- About 9 rounds, 188 -> 186. Rose Wrap+ reached 57 thorns per turn; one Vulnerable turn did 102. Elite never threatened. Danger 1/5. (SEEN, log)
+- Thorns growth has no cap or counter: the same opening wins every fight since level 2.
