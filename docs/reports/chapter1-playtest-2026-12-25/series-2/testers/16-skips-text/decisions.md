@@ -10,3 +10,8 @@
 - Word (VULN) then Blow then LEECH cards. Guard with Ward on attack turns. Would repeat.
 - Rose Wrap played by mis-drag (not a choice). THORNS 3 did little.
 - Reward: Draw the Fever over Steady Pulse (rare global) and Offer of Peace (heals foe).
+
+## Fight 3, Net-Mender (L3, 81)
+- LEECH engine plus Ward on attack turns. Long (10 rounds) because Blows hit for 1-3.
+- Momentum chain did not advance on any-colour cards; did not chase it further.
+- Reward: Dawn Bulwark (RADIANCE 10, GUARD 5).
