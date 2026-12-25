@@ -1844,6 +1844,35 @@ test('attributionIn flags a Generated-with footer, a Co-Authored-By trailer and 
   assert.equal(attributionIn('Fixes a row.\n\nCo-Authored-By: a <b@c>'), 'Co-Authored-By trailer')
 })
 
+test('loop-land.mjs check exits 1 on a body or title with attribution, and every raw gh pr create in the skills runs it first', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'loop-land-check-'))
+  try {
+    const body = path.join(dir, 'body.md')
+    const check = (text, ...extra) => {
+      fs.writeFileSync(body, text)
+      return spawnSync(process.execPath, [path.join(ROOT, 'scripts/loop-land.mjs'), 'check', '--body-file', body, ...extra], { encoding: 'utf8' })
+    }
+    assert.equal(check('Fixes a row.\n\nRetro: clean\n', '--title', 'fix: a row').status, 0)
+    const footer = check('Fixes a row.\n\nGenerated with a tool\n')
+    assert.equal(footer.status, 1)
+    assert.match(footer.stderr, /"Generated with" footer/)
+    assert.equal(check('Fixes a row.\n', '--title', 'fix \u{1F680}').status, 1)
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+  for (const file of ['skills/plot.md', 'skills/iterate.lanes.md', 'skills/march.lanes.md']) {
+    const blocks = read(file).split(/^```/m).filter((_, i) => i % 2 === 1).filter((b) => /^gh pr create /m.test(b))
+    assert.ok(blocks.length, `${file} opens a PR`)
+    for (const block of blocks) {
+      let checked = 0
+      for (const line of block.split('\n')) {
+        if (/^node scripts\/loop-land\.mjs check .*\|\| exit 1/.test(line)) checked++
+        if (line.startsWith('gh pr create ')) assert.ok(checked-- > 0, `${file}: no attribution check before "${line}"`)
+      }
+    }
+  }
+})
+
 test('land: when GraphQL is refused (footgun ccr-graphql-403) the PR lookup and open fall back to REST', () => {
   const calls = []
   const gh = (args) => {

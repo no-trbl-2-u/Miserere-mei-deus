@@ -157,6 +157,24 @@ test('--pr reads identity/footguns.md at the head: an old body lesson slug the h
   assert.match(r.out, /lesson:made-up is not in identity\/footguns\.md/)
 })
 
+test('--dry-run judges every merged PR as if opened on RETRO_ALL_FROM, labelled or not', () => {
+  const dir = fs.mkdtempSync(path.join(os.tmpdir(), 'pr-retro-dry-'))
+  try {
+    fs.writeFileSync(path.join(dir, 'gh'), '#!/bin/sh\nif [ "$2" = --paginate ]; then printf %s \'["scripts/a.mjs"]\'; else printf %s "$STUB_PULLS"; fi\n', { mode: 0o755 })
+    const row = (n, body) => ({ n, title: 'fix: by hand', body, labels: [], head: 'fix/by-hand', created: '2026-12-01' })
+    const r = spawnSync('node', [path.join(ROOT, 'scripts/pr-retro.mjs'), '--dry-run'], {
+      encoding: 'utf8',
+      env: { ...process.env, PATH: `${dir}:${process.env.PATH}`, GH_REPO: 'o/r', STUB_PULLS: JSON.stringify([row(1, 'no line'), row(2, 'Retro: clean')]), GITHUB_STEP_SUMMARY: '' },
+    })
+    assert.equal(r.status, 0, r.stderr)
+    assert.match(r.stdout, /last 2 merged PRs.*: 1 would fail/)
+    assert.match(r.stdout, /^#1 fail: /m)
+    assert.match(r.stdout, /^#2 pass: /m)
+  } finally {
+    fs.rmSync(dir, { recursive: true, force: true })
+  }
+})
+
 test('--body-file exits by the line, and no arguments is a usage error', () => {
   const f = path.join(os.tmpdir(), `pr-retro-body-${process.pid}.md`)
   try {

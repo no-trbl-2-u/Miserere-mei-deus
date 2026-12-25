@@ -290,12 +290,14 @@ function entryText(m) {
 }
 
 /**
- * True when the prune archives a ticked row of this queue file, so
- * `state.mjs compact` must leave it for the prune.
+ * True when the prune archives this ticked row of this queue file, so
+ * `state.mjs compact` must leave it for the prune. A row with no date in its
+ * text is not one: the prune never moves it. A date still ahead counts, since
+ * the prune reads it once the day has passed.
  */
-export function prunesTickedRows(file, headingLine) {
+export function prunesTickedRows(file, rowText) {
   const src = SOURCES.find((s) => s.file === file)
-  return src !== undefined && src.pick === pickAudit && /^### \[x\]/.test(headingLine)
+  return src !== undefined && src.pick === pickAudit && /^### \[x\]/.test(rowText) && blockDate(rowText, '9999-12-31') !== null
 }
 
 /**

@@ -21,7 +21,7 @@ import { tmpdir } from 'node:os'
 import { dirname, join, resolve } from 'node:path'
 import { fileURLToPath } from 'node:url'
 
-import { SECTION_END, SECTION_START, parseProgress, renderMutationSection, spliceMarked, summarizeReport } from './mutation-lib.mjs'
+import { SECTION_END, SECTION_START, failureOutcome, parseProgress, renderMutationSection, spliceMarked, summarizeReport } from './mutation-lib.mjs'
 
 const ROOT = resolve(dirname(fileURLToPath(import.meta.url)), '../..')
 const OUT_DIR = join(ROOT, 'docs/reports/eval')
@@ -93,7 +93,7 @@ export function runTarget(dir, target, budgetSeconds) {
       const progress = parseProgress(output)
       const outcome = timedOut
         ? `over budget (${budgetSeconds}s)${progress ? `: ${progress.tested} of ${progress.total} tested, ${progress.survived} survived` : ''}`
-        : report ? 'ok' : `failed (exit ${code}): ${output.split('\n').filter((l) => /ERROR/.test(l)).slice(0, 2).join(' ').slice(0, 200)}`
+        : report ? 'ok' : failureOutcome(code, output)
       const { files, survivors } = report ? summarizeReport(report, `${target.cwd}/`) : { files: [], survivors: [] }
       done({ name: target.name, cwd: target.cwd, mutate, seconds, outcome, partial: report ? null : progress, files, survivors })
     })
