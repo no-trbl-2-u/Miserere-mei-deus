@@ -6,3 +6,5 @@
 | 2 | combat | dragging from a card picks that card | heavily overlapped hand; drags often picked a neighbour | shots/029-reward-fight2.webp (GUESS: web driver may differ from touch) | wider fan or tap-to-lift |
 | 3 | combat | a turn with usable dice | several turns with all dice blank or no match; nothing to decide but END | shots/037-problem-no-usable-dice.webp | reroll or fewer blank faces |
 | 2 | reward | something for my family | 4 rewards in a row offered only "Merciful" | shots/041-reward-fight4-levelup.webp | show the other families or say when they appear |
+| 2 | level-up (390x844) | COMMIT visible | COMMIT is below the fold, no scroll cue; only +/- and reset visible | shots/044-bug-ascend-commit-invisible.webp | pin COMMIT |
+| 3 | level-up | what HEART / BODY / MIND do is stated | no description, tap on a stat shows nothing | shots/043-ascend-open.webp | one line per stat |
