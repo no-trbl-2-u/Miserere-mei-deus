@@ -43,3 +43,8 @@
 | 30 Old Watchtower | back to the Moored Ship; take the Sea Cave (sea door of the keep?) | Moored Ship story: drowned rowed to the sea door; my GUESS |
 | 31 Boat Sheds | Sea Cave | - |
 | 32 Clifftop Chapel | town kneels to the Saint Beneath under the keep; go to sea door | chapel story |
+| 33 The Sea Cave | men of the lost boat: walk up the sea cave | Cave Face move prompt text (after ~2h) |
+
+## End
+End time 2026-12-25T10:56Z (about 2h07m). Stopped on parent session order, mid-fight (Saltwick Swarm, foe 1 VITAE). Chapter not finished. Defeats 0.
+Route change: the errand only continued at the Sea Cave, found after exploring nearly the whole map.
