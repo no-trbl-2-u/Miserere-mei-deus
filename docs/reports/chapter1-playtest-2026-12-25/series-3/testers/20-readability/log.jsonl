@@ -5135,3 +5135,6 @@
 {"t":"2026-12-25T19:24:14.443Z","screen":"/quest","action":"wait","args":["4000"]}
 {"t":"2026-12-25T19:24:16.932Z","screen":"/item-reward","action":"tap","args":["288","633"]}
 {"t":"2026-12-25T19:24:21.645Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T19:24:24.420Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T19:24:28.507Z","screen":"/item-reward","action":"tap","args":["195","647"]}
+{"t":"2026-12-25T19:24:34.224Z","screen":"/quest","action":"wait","args":["5000"]}

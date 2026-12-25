@@ -17,3 +17,4 @@
 15. (Withdrawn: the taps were "No road" toasts; the toast fades before 1.5 s.)
 16. **Cache: tapping the second TAKE (goods) granted the card instead** (High Pass, "TAKE A CARD: Draw the Fever"). Driver `tap "TAKE" 2`; could be my index (GUESS). log ~17:53Z.
 (Update to 16: at the Old Watchtower cache, tapping the second TAKE by position gave the goods correctly, so 16 was most likely my index error. SEEN log 18:57Z.)
+(Note on my earlier "stuck" report: the roads to the Moored Ship and Long Pier left from the Wreck node. I had not seen them on screen before and did not go back to look. My miss, not a game bug.)
