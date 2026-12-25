@@ -8,3 +8,6 @@
 
 ## T3 Hazards: fail is cheap and likely
 - 5 hazards, 5 fails (44%, 38%, 89%, 62%, and Manor Road 38%). Costs 1 to 7 VITAE and pays XP and potions anyway. Winning feels out of reach in 60s; failing feels free. Potions are piling up (7).
+
+## T4 Level 5 foes are no harder for a LEECH + thorns deck
+- Bilge-Stalker 105 VITAE and Brine-Widow 105 VITAE at player level 3: both ended with VITAE higher than at the start (rows Bilge-Stalker, Brine-Widow).

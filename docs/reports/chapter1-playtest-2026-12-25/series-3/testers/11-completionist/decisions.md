@@ -59,3 +59,6 @@
 
 ## D18 Bilge-Stalker
 - Momentum surge fired once (ghost die). Won without losing VITAE net (leech heals). Took a second Draw the Fever.
+
+## D19 River Bridge and Town Gate
+- River Bridge visited early: shows step 4 card with only LEAVE (correct per rules). Town Gate fight: took no damage overall; reward skipped.
