@@ -57,7 +57,7 @@ If the push is refused for permission (not for being behind), say so in your fin
 - `bugs.md`: steps, expected, actual, how often, screenshot, page error
 - `tuning.md`: where it was too easy, too hard, boring or unfair, with the fight rows that show it
 - `verdict.md`: under 300 words: fun 1 to 10, clarity 1 to 10, difficulty 1 to 10, where I would have quit, top three changes
-- `shots/`: made by the driver's `shot` (WebP under 150 KB). Take each new screen once, every fight's start and end, every reward and choice, every problem. About 60 to 120
+- `shots/`: made by the driver's `shot` (WebP under 150 KB). Take each new screen once, every fight's start and end, every reward and choice, every problem. About 60 to 120: no repeats of a screen already shot, no mid-turn shots unless they show a problem
 
 Quote every CSV field that holds a comma. Commas in `deck` and `relics_and_gear` are fine inside quotes. A value you could not read is `?`, never a guess.
 
