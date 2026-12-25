@@ -2419,3 +2419,66 @@
 {"t":"2026-12-25T12:38:34.432Z","screen":"/exploration","action":"drag","args":["100","420","300","420","400"]}
 {"t":"2026-12-25T12:38:36.277Z","screen":"/exploration","action":"wait","args":["800"]}
 {"t":"2026-12-25T12:38:36.731Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:38:42.856Z","screen":"/exploration","action":"drag","args":["300","420","60","420","400"]}
+{"t":"2026-12-25T12:38:44.701Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:38:46.148Z","screen":"/exploration","action":"drag","args":["300","420","60","420","400"]}
+{"t":"2026-12-25T12:38:48.006Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:38:48.464Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:38:53.274Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:38:55.814Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:38:56.276Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:38:58.770Z","screen":"/exploration","action":"note","text":"Backtrack to South Fork (unvisited): Cliff Road"}
+{"t":"2026-12-25T12:38:58.827Z","screen":"/exploration","action":"tap","args":["280","430"]}
+{"t":"2026-12-25T12:39:02.342Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:39:02.720Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:39:05.256Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:39:05.725Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:39:08.001Z","screen":"/exploration","action":"tap","args":["284","444"]}
+{"t":"2026-12-25T12:39:11.517Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:39:11.874Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:39:14.423Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:39:15.357Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:39:18.209Z","screen":"/exploration","action":"tap","args":["314","423"]}
+{"t":"2026-12-25T12:39:21.675Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:39:22.107Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:39:24.636Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:39:25.469Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:39:28.410Z","screen":"/exploration","action":"tap","args":["290","412"]}
+{"t":"2026-12-25T12:39:30.671Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:39:31.438Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:39:34.468Z","screen":"/exploration","action":"tap","args":["169","354"]}
+{"t":"2026-12-25T12:39:36.654Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:39:37.333Z","screen":"/exploration","action":"note","text":"Clifftop Chapel hazard: maybe road to keep"}
+{"t":"2026-12-25T12:39:37.436Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:39:43.161Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:39:44.660Z","screen":"/cutscene","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T12:39:45.138Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T12:39:45.138Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T12:39:48.892Z","screen":"/hazard","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:39:51.731Z","screen":"/hazard","action":"tap","args":["195","604"]}
+{"t":"2026-12-25T12:39:54.492Z","screen":"/hazard","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:39:56.504Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:40:01.486Z","screen":"/hazard","action":"drag","args":["291","760","195","600","200"]}
+{"t":"2026-12-25T12:40:02.542Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T12:40:03.212Z","screen":"/hazard","action":"drag","args":["160","470","195","600","250"]}
+{"t":"2026-12-25T12:40:04.366Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T12:40:04.571Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:40:08.229Z","screen":"/hazard","action":"drag","args":["126","476","195","610","250"]}
+{"t":"2026-12-25T12:40:09.278Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T12:40:09.348Z","screen":"/hazard","action":"tap","args":["195","682"]}
+{"t":"2026-12-25T12:40:10.800Z","screen":"/hazard","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:40:10.988Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:40:14.171Z","screen":"/hazard","action":"hold","args":["195","682","600"]}
+{"t":"2026-12-25T12:40:15.620Z","screen":"/hazard","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:40:21.183Z","screen":"/hazard","action":"drag","args":["243","770","195","610","200"]}
+{"t":"2026-12-25T12:40:22.138Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T12:40:22.678Z","screen":"/hazard","action":"drag","args":["262","476","195","610","200"]}
+{"t":"2026-12-25T12:40:23.631Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T12:40:26.846Z","screen":"/hazard","action":"note","text":"Chapel hazard: cannot reach 19 with dice rolled; confirm"}
+{"t":"2026-12-25T12:40:26.921Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T12:40:30.188Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:40:30.362Z","screen":"/hazard","action":"shot","args":["hazard3","result"],"file":"shots/077-hazard3-result.webp"}
+{"t":"2026-12-25T12:40:30.415Z","screen":"/hazard","action":"tap","args":["195","656"]}
+{"t":"2026-12-25T12:40:30.892Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T12:40:30.892Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T12:40:35.398Z","screen":"/exploration","action":"wait","args":["4000"]}
