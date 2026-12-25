@@ -96,3 +96,5 @@
 
 ## D30 Upper Town Coralback: Spare or Finish
 - Picked: Spare, once. Got 23 shillings, Siphon upgraded to Siphon+, a journal entry, no XP. Again: yes when XP is not close.
+
+## D31 Reward after Cliff Crossroads: nothing (deck 15)

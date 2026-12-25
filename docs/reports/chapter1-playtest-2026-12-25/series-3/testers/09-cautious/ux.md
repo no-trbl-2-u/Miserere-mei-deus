@@ -52,3 +52,10 @@
 
 ## Delight 3
 - Spare screen: per-card damage table and the Coralback line are excellent.
+
+## U13 Banked dice add a second row and move the whole tray (severity 3)
+- Cliff Crossroads: dice moved from y~500 to y~394 mid-fight and a third row appeared; cards then sometimes played free when released, not staged. SEEN shot 089 area.
+- Fix: keep the tray fixed; put banked dice beside it.
+
+## U14 A foe move limiting plays ("2 of 2 plays left") has only a tiny label (severity 2)
+- SEEN shot 089.
