@@ -5350,3 +5350,54 @@
 {"t":"2026-12-25T11:30:05.756Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
 {"t":"2026-12-25T11:30:13.511Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
 {"t":"2026-12-25T11:30:13.741Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:30:19.243Z","screen":"/combat-encounter","action":"note","text":"Turn 9: two Blows, THORNS 48, boss attacking"}
+{"t":"2026-12-25T11:30:20.391Z","screen":"/combat-encounter","action":"drag","args":["340","656","195","250","600"]}
+{"t":"2026-12-25T11:30:22.073Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:30:23.525Z","screen":"/combat-encounter","action":"drag","args":["39","493","195","250","600"]}
+{"t":"2026-12-25T11:30:25.199Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:30:25.293Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:30:28.544Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:30:29.724Z","screen":"/combat-encounter","action":"drag","args":["310","656","195","250","600"]}
+{"t":"2026-12-25T11:30:31.373Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:30:32.824Z","screen":"/combat-encounter","action":"drag","args":["343","493","195","250","600"]}
+{"t":"2026-12-25T11:30:34.473Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:30:34.576Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:30:37.819Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:30:37.957Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:30:39.865Z","screen":"/combat-encounter","action":"shot","args":["fight17","turn9-428"],"file":"shots/262-fight17-turn9-428.webp"}
+{"t":"2026-12-25T11:30:39.865Z","screen":"/combat-encounter","action":"note","text":"428. Let the boss strike into THORNS"}
+{"t":"2026-12-25T11:30:39.935Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
+{"t":"2026-12-25T11:30:49.696Z","screen":"/combat-encounter","action":"wait","args":["9000"]}
+{"t":"2026-12-25T11:30:49.930Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:30:53.117Z","screen":"/combat-encounter","action":"note","text":"Turn 10: Dawn (blue), Ward (gold), Blow (red)"}
+{"t":"2026-12-25T11:30:54.540Z","screen":"/combat-encounter","action":"drag","args":["250","656","195","250","600"]}
+{"t":"2026-12-25T11:30:56.230Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:30:56.479Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:30:59.607Z","screen":"/combat-encounter","action":"drag","args":["115","493","195","250","600"]}
+{"t":"2026-12-25T11:31:01.284Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:31:01.390Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:31:04.640Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:31:05.822Z","screen":"/combat-encounter","action":"drag","args":["180","656","195","250","600"]}
+{"t":"2026-12-25T11:31:07.469Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:31:08.673Z","screen":"/combat-encounter","action":"drag","args":["267","493","195","250","600"]}
+{"t":"2026-12-25T11:31:10.375Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:31:10.510Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:31:13.761Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:31:14.939Z","screen":"/combat-encounter","action":"drag","args":["310","656","195","250","600"]}
+{"t":"2026-12-25T11:31:16.595Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:31:16.790Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:31:20.205Z","screen":"/combat-encounter","action":"drag","args":["39","493","195","250","600"]}
+{"t":"2026-12-25T11:31:21.881Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:31:21.973Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:31:25.227Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:31:26.705Z","screen":"/combat-encounter","action":"drag","args":["250","656","195","250","600"]}
+{"t":"2026-12-25T11:31:28.355Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:31:29.556Z","screen":"/combat-encounter","action":"drag","args":["343","493","195","250","600"]}
+{"t":"2026-12-25T11:31:31.203Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:31:31.348Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:31:34.594Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:31:34.738Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:31:37.005Z","screen":"/combat-encounter","action":"note","text":"306, guard 32, hero 186. End turn"}
+{"t":"2026-12-25T11:31:37.085Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
+{"t":"2026-12-25T11:31:46.870Z","screen":"/combat-encounter","action":"wait","args":["9000"]}
+{"t":"2026-12-25T11:31:47.058Z","screen":"/combat-encounter","action":"look","args":[]}
