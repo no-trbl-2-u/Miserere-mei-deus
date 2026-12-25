@@ -71,3 +71,8 @@
 - Blood for Blood+ X=15: 132 to 24. Fight dragged: "curfew, 2 plays" late. Offer (Open Vein, Rose Wrap, Bristling Blow) skipped.
 ## Cliff Road (aid)
 - Upgraded Rose Wrap again (THORNS 4 to 5). Again: yes.
+## Elite: The Wrecker (240 VITAE, SEEN shots/143-147)
+- Bait: GUARD at turn end gives it WARD, no GUARD it hits. Chose no guard; healing covered it.
+- Two Blood for Blood+ X=15 in one turn: 175 to 30. Again: yes.
+## Reward
+- Took the third Blood for Blood. Again: yes for this deck.
