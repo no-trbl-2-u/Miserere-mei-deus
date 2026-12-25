@@ -12,3 +12,8 @@
 
 ## B3. Page errors on the map
 - AbortError: "The play() request was interrupted by a call to pause()" as an unhandled rejection when leaving a fight (log 16:52, 16:57, 17:02). No visible effect.
+
+## B4. Reload mid-fight rerolls the elite (save-scum)
+- Steps: enter the Lighthouse Path elite (The Glass-Boy, 240 VITAE), play turns, close the app/browser, reopen, CONTINUE.
+- Expected: same foe, fight resumed or restarted. Actual: the node shows The Wrecker (the other elite), fight not started.
+- How often: 1 of 1 (forced by a test-machine restart, not chosen). SEEN shots 086 and 088. Title also showed "previous session crashed - view / copy report" (shot 087), expected after a killed browser.
