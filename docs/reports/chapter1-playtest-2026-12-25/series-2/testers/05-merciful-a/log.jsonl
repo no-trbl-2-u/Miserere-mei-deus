@@ -1625,3 +1625,29 @@
 {"t":"2026-12-25T12:15:47.395Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:15:47.397Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:15:51.004Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:15:58.398Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:16:01.880Z","screen":"/exploration","action":"tap","args":["174","386"]}
+{"t":"2026-12-25T12:16:03.725Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:16:04.899Z","screen":"/exploration","action":"tap","args":["84","702"]}
+{"t":"2026-12-25T12:16:06.555Z","screen":"/exploration","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:16:06.860Z","screen":"/exploration","action":"tap","args":["186","418"]}
+{"t":"2026-12-25T12:16:08.679Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:16:09.521Z","screen":"/exploration","action":"tap","args":["146","352"]}
+{"t":"2026-12-25T12:16:11.349Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:16:12.147Z","screen":"/exploration","action":"tap","args":["118","346"]}
+{"t":"2026-12-25T12:16:14.049Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:16:15.211Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:16:17.143Z","screen":"/exploration","action":"tap","args":["174","386"]}
+{"t":"2026-12-25T12:16:19.264Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:16:19.499Z","screen":"/exploration","action":"note","text":"go Pier End (treasure)"}
+{"t":"2026-12-25T12:16:19.601Z","screen":"/cache","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:16:24.337Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:16:26.019Z","screen":"/cache","action":"shot","args":["treasure","pier-end"],"file":"shots/060-treasure-pier-end.webp"}
+{"t":"2026-12-25T12:16:26.079Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:16:28.957Z","screen":"/cache","action":"note","text":"treasure: goods (chance at gear; deck already 17)"}
+{"t":"2026-12-25T12:16:28.985Z","screen":"/cache","action":"tap","args":["327","486"]}
+{"t":"2026-12-25T12:16:32.210Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:16:32.280Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:16:35.253Z","screen":"/cache","action":"shot","args":["treasure","goods"],"file":"shots/061-treasure-goods.webp"}
+{"t":"2026-12-25T12:16:35.316Z","screen":"/cache","action":"tap","args":["195","802"]}
+{"t":"2026-12-25T12:16:38.741Z","screen":"/exploration","action":"wait","args":["2500"]}
