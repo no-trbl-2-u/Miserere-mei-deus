@@ -39,3 +39,6 @@ Grace for 18 early, Open Hand twice more; one big burst took 62 to 19. Junk Barn
 
 ## D13 Reward 5: Call Back a Kindness / Hastened Reckoning / Collect the Debt
 Picked: Hastened Reckoning (burst now, EXILE). Why: Merciful payoff. Level 2 reached.
+
+## D14 Level 2 point: HEART / BODY / MIND
+Picked: HEART (8). Why: Merciful cards use the heart die (seen on the APPLY label). Max VITAE +6. Again: yes. (Effect of the stat itself not explained: GUESS.)

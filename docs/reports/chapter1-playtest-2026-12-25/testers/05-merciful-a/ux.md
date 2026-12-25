@@ -32,3 +32,7 @@ Screenshot: shots/031-treasure-choice.webp
 Screen: combat. Expected: what it does. Screenshot: shots/035-fight3-barnacle-card.webp.
 ## U10 Overlapping fanned hand: a drag stages the wrong card repeatedly (sev 3)
 SEEN: log fights 1 and 3 (Siphon staged instead of Grace, Ward instead of Fever).
+
+## U11 Level-up sheet: COMMIT is below the fold with no scroll cue (sev 3)
+Saw only points and stats; the confirm button needed a drag. Screenshot: shots/041-character-ascend-heart.webp
+## U12 Stats HEART/BODY/MIND give no explanation of effect on the level-up sheet (sev 2)
