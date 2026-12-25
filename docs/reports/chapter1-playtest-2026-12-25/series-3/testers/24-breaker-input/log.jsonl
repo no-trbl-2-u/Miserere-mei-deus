@@ -1023,3 +1023,13 @@
 {"t":"2026-12-25T17:11:25.267Z","screen":"/exploration","action":"look","args":[]}
 {"t":"2026-12-25T17:11:27.829Z","screen":"/exploration","action":"tap","args":["211","320"]}
 {"t":"2026-12-25T17:11:30.228Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:11:34.638Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T17:11:38.374Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:11:40.902Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:11:42.538Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:11:42.587Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:11:44.226Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:11:44.271Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:11:45.123Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:11:45.123Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:11:46.805Z","screen":"/hazard","action":"wait","args":["1800"]}
