@@ -42,3 +42,10 @@ Picked: Hastened Reckoning (burst now, EXILE). Why: Merciful payoff. Level 2 rea
 
 ## D14 Level 2 point: HEART / BODY / MIND
 Picked: HEART (8). Why: Merciful cards use the heart die (seen on the APPLY label). Max VITAE +6. Again: yes. (Effect of the stat itself not explained: GUESS.)
+
+## D15 Fight 6 (Bilge-Stalker L5, 105)
+MERCY kept stacked: Grace burst 44 (mercy 12+10), Reckoning finished (burst ~34+). Guard from Spread the Mantle (2x MERCY). Won with 3 damage net. Again: yes, the burst plan beats a much higher-level foe.
+Mistake: Reckoning once applied free by overlap.
+
+## D16 Reward 6: Open the Wound / Crack the Armour / Quiet Breath
+Picked: Open the Wound (tagged "Merciful trial card, Engine sub-lane"). Why: family. Doubt: it is SACRIFICE + DRAW, no MERCY. 
