@@ -66,3 +66,6 @@ Options: HEART (+6 max VITAE), BODY (+12), MIND (+6). Picked BODY. The screen sh
 - MERCY 22 burst finished it without risk. Would repeat.
 ## 20. Reward
 Options: Hastened Reckoning, Prickly Resolve, Overgrowth. Picked Prickly Resolve (THORNS).
+
+## 21. Level 3 point
+BODY again (+12 max VITAE, now 182). Would repeat for a tank.

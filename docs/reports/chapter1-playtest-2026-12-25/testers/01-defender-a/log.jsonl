@@ -2193,3 +2193,22 @@
 {"t":"2026-12-25T07:38:59.047Z","screen":"/combat-encounter","action":"wait","args":["800"]}
 {"t":"2026-12-25T07:38:59.183Z","screen":"/combat-encounter","action":"shot","args":["fight7","reward-picked"],"file":"shots/134-fight7-reward-picked.webp"}
 {"t":"2026-12-25T07:38:59.315Z","screen":"/combat-encounter","action":"driver-error","error":"no visible text \"TAKE CARD\"","line":"shot fight7 reward; note \"Prickly Resolve: THORNS, fits Defender\"; tap 195 700; wait 800; shot fight7 reward-picked; tap \"TAKE CARD\"; wait 5000; look"}
+{"t":"2026-12-25T07:39:05.818Z","screen":"/combat-encounter","action":"drag","args":["195","700","195","400","500"]}
+{"t":"2026-12-25T07:39:07.612Z","screen":"/combat-encounter","action":"wait","args":["1000"]}
+{"t":"2026-12-25T07:39:07.775Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T07:39:10.414Z","screen":"/combat-encounter","action":"tap","args":["TAKE CARD"]}
+{"t":"2026-12-25T07:39:10.904Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T07:39:10.905Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T07:39:16.242Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T07:39:16.411Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T07:39:19.738Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T07:39:19.923Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T07:39:22.346Z","screen":"/character","action":"note","text":"level 3: BODY again, +max VITAE"}
+{"t":"2026-12-25T07:39:22.418Z","screen":"/character","action":"tap","args":["362","387"]}
+{"t":"2026-12-25T07:39:25.776Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T07:39:26.079Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T07:39:27.909Z","screen":"/character","action":"wait","args":["1000"]}
+{"t":"2026-12-25T07:39:29.233Z","screen":"/character","action":"drag","args":["195","500","195","200","500"]}
+{"t":"2026-12-25T07:39:31.569Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T07:39:32.017Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
+{"t":"2026-12-25T07:39:35.321Z","screen":"/character","action":"wait","args":["2500"]}
