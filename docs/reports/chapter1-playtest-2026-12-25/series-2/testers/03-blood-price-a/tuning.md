@@ -6,3 +6,4 @@
 - Slow Drip+ (one upgrade, one PAID play) wins alone: LEECH potency climbs 2 per turn with no decay while turns are refreshed; 93 VITAE normal dead by END presses (row Brine-Widow, VITAE 132 to 161, healed while winning). Too strong / boring once down.
 - Act 1 elite Cave Choir (147 VITAE, level 5) with a level 2 Blood Price deck: low danger; VITAE 161 to 161 (min 132). Slow Drip+ LEECH reached 18 per turn.
 - SACRIFICE costs are cheap next to 176 VITAE: Name Your Price X=21 and Blood for Blood X=12 in one fight left 123 VITAE (row Bilge-Stalker). Full Tally then doubles the payoff.
+- VULNERABLE stacks to 304% (Word 80% + Shared Wound 224%) and multiplies Blood for Blood/Full Tally; a level 5 normal of 156 VITAE died in one turn from 109 (row Bilge-Stalker 158/138).

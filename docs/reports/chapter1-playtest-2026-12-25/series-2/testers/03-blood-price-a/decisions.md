@@ -49,3 +49,5 @@
 ## Upper Town (Coralback, 140)
 - Open Vein (TETHER) then Blood for Blood X=12 under VULNERABLE did 63 in one turn; LEECH closed at 22 per turn past WARD 20. Again: yes.
 - Reward: Grace Called Due / Collect the Debt / Shared Wound. Took Shared Wound.
+## Cliff Crossroads (Bilge-Stalker, 156)
+- Slow Drip++ early; Shared Wound put VULNERABLE at 304% (stacked on Word); Blood for Blood X=12 did 82, free Full Tally finished. Again: yes, strongest line found.
