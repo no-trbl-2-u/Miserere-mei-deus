@@ -3,3 +3,4 @@
 - MERCY burst is very large: Coralback (level 4) 90 to 30 in one card (MERCY 29, VULNERABLE 35%) (log 09:1x, shot 083); Net-Mender 78 to 35 (shot 069).
 - Level 5 foe fell to a level 2 character (fights.csv row 8, 129/164 health left). No fight so far came close to losing.
 - Fights run 5 to 7 turns and repeat: build MERCY, hold the burst, burst. After fight 5 there was little to decide beyond die colours.
+- Bilge-Stalker, level 6 (fights.csv: Cliff Crossroads): too long (about 15 rounds) and never dangerous, VITAE 166 -> 158. My deck had guard to spare and little damage.

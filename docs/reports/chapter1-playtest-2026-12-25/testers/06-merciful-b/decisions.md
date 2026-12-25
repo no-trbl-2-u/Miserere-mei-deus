@@ -59,9 +59,18 @@
 ## Fight 9: Coralback (Upper Town, level 5, 105 VITAE)
 - Options: burst MERCY early (Hastened Reckoning) or let the clock burst it under VULNERABLE (Word).
 - Pick: Word + one early Reckoning at 100, then guard cards and Leech while MERCY ticked. Why: foe did not threaten VITAE.
-- Outcome: won, about 8 rounds, VITAE 166 -> 166. The Open Hand did not cast although Conviction showed 4: tapping the dove only opened its info panel.
+- Outcome: won, about 8 rounds, VITAE 166 -> 166. The Open Hand did not cast: I read its cost (4) as my Conviction, which was 0.
 - Again? Yes, but Leech stacking did as much as MERCY.
 
 ## Card reward 9 (Merciful set, 1 of 5)
 - Options: Purifying Light, Riposte, What Grace Owes, or nothing.
 - Pick: What Grace Owes. Why: the only one of the three whose text names MERCY. Again? Yes.
+
+## Fight 10: Bilge-Stalker (Cliff Crossroads, level 6, 117 VITAE)
+- Options per turn: burst MERCY early, or keep leech and VULNERABLE ticking.
+- Pick: leech (Draw the Fever, Siphon) + Word, one Rose Wrap for thorns. Few hands had a die and a damage card together.
+- Outcome: won in about 15 rounds, VITAE 166 -> 158, level 4. Long and low risk. Again? I would draft more damage.
+
+## Card reward 10
+- Options: Gentle Debt, Polished Shell, Spread the Mantle (second copy), or nothing.
+- Pick: Gentle Debt (MERCY 5, draw 1). Why: MERCY and it cycles. Again? Yes.
