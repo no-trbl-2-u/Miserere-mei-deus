@@ -9,3 +9,4 @@
 - Cave Choir elite (L5, 147): easy; 170 to 170. Verse mechanic never threatened.
 - Quay-Crab 4th (92 VITAE): easy; VITAE ended above start.
 - Half-Taken elite (L8, 264): medium; the only fight so far with real VITAE movement; 5 rounds, 185 to 172. Blood for Blood+ removes about half the bar in one play.
+- Bilge-Stalker (L5, 140): easy; ended above starting VITAE (187 to 201).

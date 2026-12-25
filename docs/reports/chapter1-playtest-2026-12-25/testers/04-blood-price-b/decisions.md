@@ -55,3 +55,6 @@
 - Drop: Bulwark Mace (Guard). Put in satchel, kept Siphoning Blade. Again: yes.
 ## Reward
 - Steady Pulse, Absolve at Dawn, Blood for Blood. Took second Blood for Blood. Again: yes.
+## Bilge-Stalker and reward
+- Blood for Blood+ X=15: 111 to 21. Again: yes.
+- Options: Raised Stakes, Shared Wound, Binding Vow. Took Binding Vow. Again: probably.
