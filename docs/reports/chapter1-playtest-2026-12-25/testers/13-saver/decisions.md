@@ -36,3 +36,5 @@
 - Same method. Used The Open Hand (heals foe, bursts double) as free damage once Conviction piled up. Wins at 146 and 140.
 ## Boat Sheds treasure
 - Options: take a card / take the goods (Healing Potion, +12 shillings). Picked goods: saver. Again: yes.
+## Tower Switchbacks hazard
+- Goal Force+Escape 17. Staged cards, powered two with dice; 58%. Lost 2 VITAE, gained a second Greater Healing Potion and 13 XP. Hoarded it.
