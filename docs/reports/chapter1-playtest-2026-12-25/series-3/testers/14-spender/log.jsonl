@@ -2919,3 +2919,18 @@
 {"t":"2026-12-25T18:21:58.101Z","screen":"/hazard","action":"shot","args":["hazard","switchbacks-result"],"file":"shots/054-hazard-switchbacks-result.webp"}
 {"t":"2026-12-25T18:21:58.205Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE ›"]}
 {"t":"2026-12-25T18:22:03.123Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:22:10.320Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:22:12.730Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:22:13.069Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:22:15.128Z","screen":"/exploration","action":"tap","args":["208","341"]}
+{"t":"2026-12-25T18:22:18.070Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:22:20.602Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:22:25.325Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:22:25.402Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:22:31.139Z","screen":"/cache","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:22:33.910Z","screen":"/cache","action":"shot","args":["loot","watchtower"],"file":"shots/055-loot-watchtower.webp"}
+{"t":"2026-12-25T18:22:33.910Z","screen":"/cache","action":"note","text":"spender takes the money"}
+{"t":"2026-12-25T18:22:33.926Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T18:22:37.650Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:22:37.800Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T18:22:42.839Z","screen":"/exploration","action":"wait","args":["4000"]}
