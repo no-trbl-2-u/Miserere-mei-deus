@@ -34,3 +34,9 @@
 
 ## Fight 6: Quay-Crab (level 3)
 - Options: burst now or wait for the automatic burst. Picked: Grace Called Due with a heart die while the foe was 80% VULNERABLE; then Spare. Outcome: 75 damage from one card, +9 shillings "Mercy pays", no card offer afterwards. Again: ? (see the card offer question).
+
+## Fight 7: Net-Mender (level 3)
+- Options: burst early or hoard MERCY. Picked: let Overflowing Cup add MERCY, Open Hand at 4 Conviction, Hastened Reckoning on a heart die. Outcome: foe 33 to dead in one burst. Again: yes.
+
+## Card reward 6
+- Options: Swelling Grace (double heals), Double-Edged (damage and SACRIFICE), Brimming (HEAL 10, GUARD from overheal). Picked: Brimming. Why: no option named MERCY; a heal card reads closest to Merciful (GUESS). Again: ?
