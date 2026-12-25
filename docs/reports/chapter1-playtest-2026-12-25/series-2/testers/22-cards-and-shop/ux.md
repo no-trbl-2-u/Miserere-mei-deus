@@ -66,3 +66,8 @@ Sev 1-4 (4 worst). SEEN = screenshot or log.
 - #51 (sev 3, SEEN) Conviction powers (dove, gem) are unlabeled; one tap spends Conviction at once; hold shows nothing. Fix: tap opens description with USE button. shots/*conviction*
 - #52 (sev 2, SEEN) Staging: overlapping fanned cards mean a drag grabs the neighbour (Gorge, Remission, Rose Wrap, Ward grabbed by mistake); a staged card cannot be dragged back reliably.
 - delight: gear reward screen states what comes off and where it goes (SEEN, shots/*wreck*).
+| # | screen | expected | happened | sev | shot | fix |
+|---|---|---|---|---|---|---|
+| 53 | after the last turn-in | a "Chapter 1 complete" moment | back on the map with a walk hint; the ending only starts after walking to The Far Bank (SEEN) | 3 | - | play the ending from the turn-in |
+| 54 | boss fight | junk cards stay a nuisance | hand filled with Barnacles; several turns had no real choice (SEEN) | 3 | - | cap Barnacles in hand |
+- Delighted: chapter-end cutscene pays off the lamp story (SEEN).

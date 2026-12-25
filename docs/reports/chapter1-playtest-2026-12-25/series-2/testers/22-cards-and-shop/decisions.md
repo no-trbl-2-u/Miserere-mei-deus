@@ -23,18 +23,20 @@
 | 38 | hazard 6 (19 passage) | five cards staged and locked; red die on Turn the Stones for 19 | dice would not drop on the sixth card below the play area | 15/19, 78% | - |
 | 40 | cache 2 | goods | gear | Stormcaller Staff is useless without weather cards | no, card |
 
-## How to play Chapter 1 my way
-1. VULNERABLE first (Word, Cracking Swing), then damage.
-2. Rose Wrap PAID early in any fight longer than 4 rounds.
-3. LEECH past WARD; hold hits while the foe defends.
-4. Bank an unused die.
-5. Keep the deck at 14 or fewer; "Take nothing" is fine.
-6. Village: gear that heals or guards, remove a Blow, upgrade a LEECH card.
-7. Hazards: APPLY each card as you stage it.
-Knowing the rules changed: Finish over Spare, BODY over other stats, never trusting the /deck numbers.
 | 41 | elite reward: Blood for Blood / Absolve / Steady Pulse / UPGRADE INSTEAD (Open Vein) | upgrade | deck stays 13; LEECH wins | Open Vein+ | yes |
 - Net-Mender rematch L8: opened heart->body->mind, then Cracking Swing+ first for vulnerable, finisher with gold die. Took Reclaim (deal 12 + heal).
 - Bilge-Stalker L8: Cracking Swing+ first again (129->52), mend, finish with Reclaim. Took Double-Edged.
 - Long Pier (Brine-Widow): Word for vulnerable, Searing Mend/Cracking Swing finish. Took no card (lean deck; offers were situational).
 - West Cliff Road rest: VITAE full, upgraded Reclaim (6->8 base). Rest says Cave Choir and Glass-Boy are back (elite respawn).
 - Wreckmaster: Double-Edged, Cracking Swing+ (vuln) then Reclaim+/Mend. Wore Scavenger Coat (draw on discard). Took Steady Pulse.
+
+- Boss: powered Cracking Swing+, then Double-Edged and Thorn Lash with dice; free plays to dump cards. Took no card after.
+
+## How to play Chapter 1 my way
+1. VULNERABLE first (Word, Cracking Swing with a die), then the biggest hit.
+2. Rose Wrap or Steady Pulse early in long fights.
+3. LEECH past WARD. Bank an unused die.
+4. Village: gear that heals, remove a Blow, upgrade LEECH or damage.
+5. Against Barnacles: spend spare dice to clear them; keep real cards moving.
+6. Hazards: die first, then APPLY, one card at a time.
+7. Map: one hop at a time from where you stand. The Keep road starts from West Cliff Road, reached from the windmill hub.

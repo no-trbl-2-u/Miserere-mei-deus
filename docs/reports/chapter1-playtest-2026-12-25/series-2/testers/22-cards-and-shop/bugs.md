@@ -43,3 +43,9 @@ docs/game-model.md says three cards per village; screen shows "1 of 5" (SEEN 172
 - Steps: buy Siphoning Blade at the Walled Manor (40 sh), then reach the Lighthouse.
 - Expected: a weapon I do not have (or shillings).
 - Actual: reward is "Siphoning Blade"; "Wearing this takes off Siphoning Blade, which returns to the satchel". (SEEN shot bug-duplicate-blade) 1/1. Severity 3: quest reward worthless, shop money wasted.
+
+## B8 second case
+- Quest 4 pays Scavenger's Coat, already taken from the Wreckmaster and worn: "Wearing this takes off Scavenger's Coat, which returns to the satchel". (SEEN) Severity 3.
+
+## B9 (UX bug) Drawn road passes under a node it does not connect
+- West Cliff Road connects to the windmill hub; the line runs under the node just west of the hub. From that node every road node reads "This path is sealed". (SEEN) Severity 3.
