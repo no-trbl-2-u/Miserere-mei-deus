@@ -35,3 +35,8 @@
 | 3 | map | new roads are visible when you stand there | the Moored Ship only showed after returning to the Wreck (fogged until then); quest says "Past the wreck, through the sea cave" with no marker | wreck-new-nodes | mark the objective on the map |
 | Camp/turn-in | know who is speaking | 'Abel Corse' is master yet speaks of 'the master' in third person | 2 | - | name the speaking sailor |
 | Elite mercy | text matches the mercy | 'It turns back to the sea and keeps its watch' reads as if it goes on wrecking; reward of sparing unclear | 2 | - | say what sparing changes |
+| Elite spared | XP, or a line saying none | XP stayed 314/325 before and after sparing The Wrecker; screen lists shillings and a potion only, never says XP is forfeited | 3 | - | show '0 XP' or the trade at the prompt |
+| Story page | open at top with back visible | opens scrolled to the newest entry; BACK is off screen above, no nav bar; I thought I was stuck | 3 | - | sticky back button |
+| Chronicle | mercy line matches foe | 'mercy, and it was owed' for a foe that 'did not ask' | 2 | - | vary line |
+| Hazard (Foothills) | staged cards keep counting up | Turn the Stones and Iron Grip re-counted on apply; total fell 17->11 after staging/applying negative and drawn cards, with no explanation; Force 'FORCE 13 ESCAPE -2' | 3 | - | show per-card delta before commit |
+| Hazard | failing costs something | 57%: +13 XP, a Minor Healing Potion, -3 VITAE. Failing is profitable (3rd hazard) | 2 | - | - |

@@ -92,3 +92,21 @@ After withdrawing from 'The Glass-Boy' (12:33, shot 133), re-entering the same n
 Wrecker mercy prompt: "It lies still and does not ask." / "It is yours to end, or to leave, and no lamp is lit to see which."
 Wrecker spared (13:10): "It turns back to the sea and keeps its watch. Tomorrow the town will divide whatever comes in by household, as it always has, and thank no one."
 Bait rule (tap anchor): "The Wrecker's Bait reads your turn end. End your turn with GUARD up and it takes WARD instead. End it without GUARD and it hits you."
+
+## Lighthouse (13:13)
+Node: "The lamp room is dark. Mind the stair. The seventh from the top is loose."
+1 "The warden of the tower is Enoch Marrable and he climbs it at dusk every night of the year. He trims no wick, for there is none. He stands his watch beside the empty mount and at dawn he comes down and writes in the log."
+2 "He turns the book that you may see it. Enoch Marrable says, Fourteenth of the month. Wind south west, fresh. Lit at the sixth hour, burned clear, doused at dawn. Thirty years and no entry missed. Remark the hand."
+3 "The town pays him four shillings a week to write it."
+4 "Each quarter the log goes inland to the men who draw the charts, and the charts yet show a light on this head, and the masters of strange ships yet steer for it with their crews asleep below. He is proud of the hand."
+Turn-in: "Enoch Marrable says, Entered as lit. It was not lit. Your man saw the sea door under the keep, standing open, and the light of it laid along the head. They paid me a key when they took the lamp. I have not used it. Enoch Marrable says, Take it. I will enter it as lost overboard."
+Reader: strongest writing; the logbook lie is excellent. "masters of strange ships yet steer" / "yet show" - "yet" twice in one sentence, archaic but consistent. "Your man" (= Abel Corse / Hallam?) is unclear.
+Contradiction check: intro says the boat's master saw "a light on the head, white"; here the light is the sea door under the keep. Consistent (payoff).
+
+## Chronicle / Story (13:18)
+"There was one Lamp over all this country, hung above a mountain inland on a chain of four hundred links. It burned without oil, and nothing beneath it cast a shadow. Then it was let down and broken and the pieces were sold to those who could pay. You came to the coast long after, on foot, and at the windmill a woman asked you to find her brother, and no one else would go."
+"Enoch Marrable climbed the tower each dusk and entered a light that was not there. ... It was the sea door under the keep, standing open."
+"You found the boat's men under an overhang where the sea could not see their fire, seven at it and the master apart. ... The master lived. The boy did not." (clear: resolves who 'the master' is)
+Chronicle entries: "SPARED THE WRECKER / mercy, and it was owed." although the prompt said "It lies still and does not ask." Every spare says 'owed'.
+## Foothills hazard (13:40)
+"In the hungry years the toll men pulled down the cairns on the foothill path, so that none found the way up but by their guiding. The scree goes out from under you where the cairns stood." / "THE SCREE RUNS - feel out the old cairn stones"
