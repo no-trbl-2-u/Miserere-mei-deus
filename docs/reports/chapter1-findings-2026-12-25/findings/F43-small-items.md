@@ -16,4 +16,5 @@
 - Update (39c81b0): Blood for Blood under its text, third sighting (17: X=15, foe 104 to 75 where 45 is implied; confidence 35). Dove dead at 8 Conviction (24, a still; confidence 30).
 - Update (f153c51): the lighthouse step pays a Siphoning Blade to a player already wearing one (04; the reward is fixed, confidence 95). Wrong victory text: a Quay-Crab at the South Fork shows the Gallows Crossroads lines (18, 2 of 2). A beaten elite node offers ELITE BATTLE again on the way back (20, confidence 40). Weight of Grace+ shows no changed number (17).
 - Update (2b15864): a map drag went browser-back to New Game (11, once, web); a rest may not clear a scar (18; 03 and 19 say it does); Word to Word+ is VULNERABLE 25% to 26% (08).
+- Update (4dd810e): two more say a rest left a scar in place (14, 18).
 - Against it: single sightings.

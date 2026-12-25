@@ -8,17 +8,23 @@ Everything below is series 1 (S1) unless marked.
 
 ## State of Chapter 1 today
 
-Series 1 is closing (the owner cut it at about 5.5 hours): 24 testers, about 330 hand-played fights, 1 defeat (retried and won). Ten verdicts so far: fun 5 to 7, clarity 3 to 5, difficulty 2 to 4. Most testers ended at level 5 to 7 after 12 to 16 fights. One accepted the Saint's quest at the keep gate (04, level 9); two more hold the key; eighteen never left quest step 1 and five runs ended stuck there. Nobody fought the Saint.
+Series 1 (S1) is complete: 24 AI testers, about 2 hours each, about 330 card fights, about 110 hazard tries. The owner closed it at 10:31 UTC, which stopped most runs. Series 2 has not started; its adjustments are in `adjustments/series-2.md`.
 
-What works: art, writing and voices; the town hub (inn, shop, forge on one screen, before and after numbers); Spare/Finish; the node preview; free plays on a bad roll; the momentum surge; the dove button once learned.
+Nobody finished the chapter. Three reached the boss quest (04, 10, 22); one played the Saint out and lost (04); eighteen never left quest step 1. Verdicts: fun 5 to 7, clarity 2 to 5, difficulty 2 to 5 (median 6, 4, 3).
 
-What is broken or blocks: Barnacles fill the hand without limit: three testers locked (one died, two had to reload), all on the Coralback (F37); it is the only defeat of the series. The questline stops players before the keep: one tester reached the boss door and eighteen never left step 1 (F16, F39). The false crash screen can trap a session (F08). At level up, 22 of 24 could not find COMMIT (F09). The smith's second exit undoes all work (F38). Back, reload and reopen walk past fights, roll back wins and lose rewards (F18, F28, web build). At 360x740 a weapon cannot be equipped (F42). Placeholder and developer text shows in every run (F23).
+What works: art, writing and voices (nearly every verdict); the town; Spare/Finish; the MERCY burst and the momentum surge; hazards once learned.
 
-The fight is hard to read in every group: hand mis-grabs (19), foe intent without a number (15), unnamed dice (15), TANGLE invisible (10), momentum (11).
+What is broken:
+- The questline does not say where to go (F16, F39): 19 of 24 put it in their top three changes.
+- Barnacles fill the hand without limit (F37): both defeats of the series, the boss included.
+- COMMIT at level up is off screen (F09): 23 of 24.
+- The fight is hard to read (F01, F02, F20, F32): 15 verdicts.
+- Hazards are untaught: 21 of 110 tries cleared (F05).
+- Placeholder text, a false crash screen that can trap, and Back or reload losing progress (F23, F08, F28).
 
-Difficulty: no danger in normal fights; most cost under 10% of VITAE (F03). Thorns, leech and mercy each win alone (F34). Thirty-two of thirty-seven elite fights cost 12% or less; only the Wrecker and Wreckmaster ever cost (F14). Hazards are the reverse: about 19 of 100 tries cleared; Back Lanes 1 of 21, Clifftop Chapel 0 of 9 (F05). Against the provisional targets (deck types win 50 to 85%; an elite costs a third), fights sit far on the easy side; the Saint is untested.
+Difficulty: no tester lost a damage race. Elites cost 12% of VITAE or less in most of 42 fights, all won first try (F14). Leech, thorns, mercy and Blood for Blood each win alone (F34). Against the provisional yardsticks fights are far too safe; the Saint is one attempt and cannot be judged.
 
-Not ready for outside players today, on clarity and bugs, not on difficulty.
+Not ready for outside players: they would be lost on the map and, if they got there, locked out at the boss.
 
 ## Pitches, ranked (effect against effort)
 
@@ -26,9 +32,9 @@ Not ready for outside players today, on clarity and bugs, not on difficulty.
 |---|---|---|---|---|---|
 | 3 | [P02](pitches/P02-level-up-commit-in-view.md) Keep the finishing button on screen (level up and four more screens) | UX | small | 95 | 22 |
 | 4 | [P06](pitches/P06-remove-placeholder-and-developer-text.md) Replace placeholder and developer text | bug | small | 95 | 12 + 8 + 5 |
-| 2 | [P15](pitches/P15-barnacles-cannot-lock-the-hand.md) Barnacles must not be able to fill the whole hand | bug | small | 90 | 3 locked (1 died), 7 piled |
+| 2 | [P15](pitches/P15-barnacles-cannot-lock-the-hand.md) Barnacles must not be able to fill the whole hand | bug | small | 95 | 4 locked: both defeats, boss included |
 | 5 | [P16](pitches/P16-smith-exit-says-what-it-keeps.md) Make the smith exits say what each keeps | UX | small | 85 | 4 |
-| 1 | [P03](pitches/P03-map-shows-where-to-go.md) Make the quest and the map say where to go next | UX | medium | 95 | 18 of 24 never left step 1; 5 runs ended stuck |
+| 1 | [P03](pitches/P03-map-shows-where-to-go.md) Make the quest and the map say where to go next | UX | medium | 95 | 19 of 24 name it; 18 never left step 1 |
 | 6 | [P09](pitches/P09-pick-the-card-you-touch.md) Lift the touched card; always confirm a play | UX | medium | 85 | 19 |
 | 7 | [P12](pitches/P12-show-tangle-on-the-board.md) Show TANGLE on the board before a card is staged | UI | small | 80 | 10 |
 | 8 | [P08](pitches/P08-name-the-dice-and-mark-a-miss.md) Name each die and mark a miss; say what momentum follows | UI | small | 80 | 15 + 11 |
@@ -50,9 +56,9 @@ P05, P07, P08, P09, P11, P12 touch the fight screen, which is out of bounds for 
 |---|---|---|---|---|
 | F01 | Dice unnamed; a miss looks usable | 3 | 90 | 17 |
 | F02 | Hand overlap hides text, mis-grabs, plays the wrong card | 3 | 90 | 19 |
-| F03 | Normal fights carry no danger | 3 | 85 | 24, about 330 fights, 1 defeat (F37) |
+| F03 | Normal fights carry no danger | 3 | 85 | 24; about 330 fights, 2 defeats (both F37) |
 | F04 | Reward cards: tiny text, hidden reader, confusing set header | 2 | 80 | 11 |
-| F05 | Hazards mostly fall short (19 of 100 cleared); Back Lanes 1 of 21 | 2-3 | 85 | 24 |
+| F05 | Hazards mostly fall short (21 of 110 cleared); Chapel 0 of 15, Back Lanes 1 of 21 | 2-3 | 85 | 24 |
 | F06 | Cache choice is blind | 2 | 80 | 11 |
 | F07 | Village buttons show no prices | 2 | 70 | 2 |
 | F08 | Audio error shown as "previous session crashed"; its report screen traps | 3-4 | 95 | 15; 3 trapped |
@@ -61,9 +67,9 @@ P05, P07, P08, P09, P11, P12 touch the fight screen, which is out of bounds for 
 | F11 | WARD turns make long, safe fights | 2 | 60 | 4 |
 | F12 | Bought gear is not equipped, unsaid | 2 | 65 | 4 |
 | F13 | Same few foes repeat | 2 | 75 | 10 |
-| F14 | Elites cost 12% of VITAE or less in 32 of 37 fights; all won first try | 3 | 90 | 22 |
+| F14 | Elites cost 12% of VITAE or less in most of 42 fights; all won first try | 3 | 90 | 23 |
 | F15 | Detail close button sits where END is; turns lost | 3 | 75 | 3 |
-| F16 | Questline stops players before the keep: 18 of 24 never left step 1 | 4 | 95 | 18 of 24; 5 ended stuck |
+| F16 | Questline stops players before the keep: 18 of 24 never left step 1 | 4 | 95 | 18 of 24; 19 name it |
 | F17 | Reload in a cutscene, village, quest card or relic drop leaves a dead screen | 3 | 85 | 1 |
 | F18 | Back on the encounter screen walks past the fight | 3 | 70 | 1 (+1) |
 | F19 | Inventory, deck, shop and labels cut off their text | 3 | 80 | 7 |
@@ -71,7 +77,7 @@ P05, P07, P08, P09, P11, P12 touch the fight screen, which is out of bounds for 
 | F21 | Dove button spends 4 Conviction on one blind tap | 3 | 85 | 11 (5 like it once learned) |
 | F22 | SCRAP target cannot be found | 3 | 75 | 9 |
 | F23 | Placeholder and developer text shown to players | 3 | 95 | 12 + 8 + 5 |
-| F24 | Deck, reward and fight print different card numbers | 2 | 85 | 12 |
+| F24 | Deck, reward, smith and fight print different card numbers | 2 | 85 | 13 |
 | F25 | MOMENTUM BROKEN with no reason | 2 | 80 | 11 |
 | F26 | APPLY and the dice strip move; drag target shifts | 2 | 65 | 12 |
 | F27 | Icons without words; controls under thumb size | 2-3 | 80 | 6 |
@@ -84,7 +90,7 @@ P05, P07, P08, P09, P11, P12 touch the fight screen, which is out of bounds for 
 | F34 | Leech, thorns, mercy and Blood for Blood each win alone; turns are END | 3 | 85 | 21 |
 | F35 | VITAE on the map or in town differs from fight end, unexplained | 2 | 50 | 4 |
 | F36 | Input oddities: END ignored once, double taps fall through | 2 | 40 | 4 |
-| F37 | Barnacles fill the hand without limit; three locked, one died | 4 | 95 | 3 (+7 floods) |
+| F37 | Barnacles fill the hand without limit; both defeats, the boss included | 4 | 95 | 4 (+11 floods) |
 | F38 | Smith: "LET THE COALS DIE" undoes all work, reads as leave | 3 | 90 | 5 |
 | F39 | Later-step quest cards (bridge, lighthouse, keep gate) offer only LEAVE, no lead | 3 | 90 | 20 |
 | F40 | A cleared neighbour travels on one tap | 2-3 | 85 | 11 |
@@ -94,28 +100,50 @@ P05, P07, P08, P09, P11, P12 touch the fight screen, which is out of bounds for 
 
 Files: `findings/FNN-*.md`.
 
-## Testers read so far (S1)
+## Testers read so far (S1, final)
 
-| Group | Testers | State at last read |
-|---|---|---|
-| Deck family | 01 defender-a | finished: stuck on the map, 0 defeats, level 6, 12 fights, 2.3 h; fun 7, clarity 4, difficulty 4 |
-| Deck family | 02, 03, 04, 05, 06, 07, 08 | level 4 to 9, 10 to 16 fights; 04 at the boss door (step 4); 07 ended stuck (5, 3, 2); the rest on step 1 |
-| Playstyle | 09 cautious, 10 reckless, 11 completionist, 12 rusher, 13 saver, 14 spender | level 6 to 7, 12 to 16 fights; 10 holds the key; 12 ended stuck (6, 4, 3); 13 one defeat, rematch won |
-| Player type | 15 new-to-deckbuilders, 16 skips-text, 17 genre-expert, 18 reads-everything | level 5 to 7, 10 to 15 fights, all won, all step 1; 15 (6, 3, 3); 16 ended stuck (5, 3, 3); 18 ended stuck (6, 4, 3) |
-| Screen | 19 small-phone (360x740), 20 readability, 21 navigation, 22 cards-and-shop | level 5 to 7, 12 to 15 fights, all won; 20 holds the key; 22 on step 2 (7, 5, 3); 19 (6, 4, 3) |
-| Breaker | 23 reload/back, 24 input | 23 (6, 5, 2); 24 on step 2; their fight rows are not tuning evidence |
+All 24, every file, to the last commit. Format: fights won-lost, level, quest step, how it ended, fun / clarity / difficulty.
 
-Read in full each check: every tester's ux.md, bugs.md, tuning.md, fights.csv. Screenshots opened so far: 28 by the watcher, 112 more by a Sonnet reader that digests new notes each check (from 09:23 UTC). Tester 01 disclosed a shell loop that only opened map panels to read node names; it chose nothing.
+| Group | Tester | Fights | Level | Step | Ended | Scores |
+|---|---|---|---|---|---|---|
+| Deck family | 01 defender-a | 12-0 | 6 | 1 | stuck | 7 / 4 / 4 |
+| Deck family | 02 defender-b | 12-0 | 6 | 1 | closed | 7 / 5 / 3 |
+| Deck family | 03 blood-price-a | 13-0 | 6 | 1 | stuck | 6 / 4 / 3 |
+| Deck family | 04 blood-price-b | 16-1 | 9 | 4 | lost the boss once | 6 / 4 / 4 |
+| Deck family | 05 merciful-a | 10-0 | 4 | 1 | closed | 7 / 4 / 5 |
+| Deck family | 06 merciful-b | 13-0 | 6 | 1 | closed | 6 / 4 / 3 |
+| Deck family | 07 elementalist-a | 14-0 | 6 | 1 | stuck | 5 / 3 / 2 |
+| Deck family | 08 elementalist-b | 14-0 | 7 | 1 | closed | 5 / 4 / 3 |
+| Playstyle | 09 cautious | 14-0 | 8 | 1 | closed, seeking the key | 6 / 4 / 3 |
+| Playstyle | 10 reckless | 15-0 | 6 | 4 | closed in boss turn 1 | 6 / 4 / 3 |
+| Playstyle | 11 completionist | 12-0 | 6 | 1 | closed | 6 / 4 / 3 |
+| Playstyle | 12 rusher | 14-0 | 7 | 1 | stuck | 6 / 4 / 3 |
+| Playstyle | 13 saver | 14-1 | 7 | 1 | closed | 6 / 4 / 4 |
+| Playstyle | 14 spender | 13-0 | 7 | 1 | closed at the keep gate | 6 / 4 / 3 |
+| Player type | 15 new-to-deckbuilders | 13-0 | 5 | 1 | stuck | 5 / 2 / 2 |
+| Player type | 16 skips-text | 10-0 | 5 | 1 | stuck | 5 / 3 / 3 |
+| Player type | 17 genre-expert | 16-0 | 8 | 2 | closed | 7 / 4 / 3 |
+| Player type | 18 reads-everything | 12-0 | 5 | 1 | stuck | 6 / 4 / 3 |
+| Screen | 19 small-phone | 12-0 | 5 | 1 | stuck | 5 / 3 / 3 |
+| Screen | 20 readability | 14-0 | 7 | 3 | closed | 6 / 4 / 2 |
+| Screen | 21 navigation | 15-0 | 7 | 1 | closed | 5 / 3 / 2 |
+| Screen | 22 cards-and-shop | 14-0 | 6 | 4 | closed at the boss quest | 7 / 5 / 3 |
+| Breaker | 23 reload/back | 14-0 | 4 | 1 | closed | 6 / 5 / 2 |
+| Breaker | 24 input | 13-0 | 7 | 2 | closed | 6 / 4 / 2 |
 
-Tuning evidence excluded: tester 23 (voluntary reload restarts, Back) and 24 (input breaking); the lead's scripted warm-up fights (not in any folder). No `scripted` or `tainted` rows so far.
+By group, too few plays to trust any difference: every deck family won every normal fight; the two Elementalist testers never got an Elementalist card and scored fun lowest (5, 5); the new-to-deckbuilders tester scored clarity lowest (2); the small phone could not equip gear.
+
+Top-three changes named across the 24 verdicts: say where to go 19; explain or fix dice, cards and input in a fight 15; teach hazards 14; map usability 13; harder or more varied fights 8; COMMIT at level up 5; card family marked or offered 5; Barnacles and SCRAP 4.
+
+Screenshots opened: 29 by the watcher, 128 more by a Sonnet reader that digested new notes each check from 09:23 UTC (each listed with what it shows; where a picture did not support a note, the finding says so). Tuning evidence excluded: 23 and 24 (breakers), one row marked `scripted` (19), the lead's warm-up fights. Not used: the lead's own summary files in the evidence folder.
 
 ## Evidence commit last read
 
-`2b15864` (2026-12-25 10:50 UTC).
+`4dd810e` (2026-12-25 11:08 UTC), first line `STATUS: SERIES 1 COMPLETE`.
 
 ## Still unknown
 
-The keep and the Saint for everyone: the Saint target (about 70% counting one retry) cannot be judged. Everything past the lighthouse: the gate, the keep, the Saint. Whether Read the Wind fails to respond in Back Lanes or is only misread (F05). Whether a forge action costs VITAE (F35). Whether Elementalist is meant to be closed until its relic is found (F31). Whether "The Saint Beneath" is meant to refuse until the keep key (F39). How the thorns, leech and mercy lines fare against the Saint (F34). Whether Back, reload, the audio error and the below-the-fold buttons exist on a phone build. Touch feel, sound and phone speed cannot be judged here at all.
+The Saint: one finished attempt, lost to the Barnacle lock; no win, no retry, no move numbers recorded. So the Saint yardstick (about 70% counting one retry) cannot be judged. Defeat and retry at elites: none happened. Whether Elementalist is meant to stay closed until its relic is found (F31). Whether Clifftop Chapel can be cleared at all (F05). Whether Back, reload, the audio error and the below-the-fold buttons exist on a phone build. Touch feel, sound and phone speed cannot be judged here at all.
 
 ## How this is kept
 
@@ -142,5 +170,5 @@ The owner asked the playtest session for two more series after the first, each r
 - Out of bounds for adjustments (relayed): fight screen and hazard screen designs, secrets, backend, save format.
 - Every finding, pitch and count is labelled by series (S1, S2, S3). `series-comparison.md` compares the series; `walkthrough.md` is the morning walk-through, most valuable first.
 - Update (owner, 10:45 UTC, relayed): series 1 is being closed with most testers cut off partway. Series 2 is split: 12 testers on today's game, 12 on the game with `adjustments/series-2.md`, all 24 told how to play. Compare the two halves to judge the adjustments, and S1 with the unchanged half to judge what knowing the game does. Series 3 (the playtest session's suggestion, the owner left its design to that session): all 24 play with only the adjustments that beat the unchanged half; if fewer than 6 testers met the Saint in series 2, reaching and fighting him comes first; this watcher may write a better design into `adjustments/series-3.md` with its reason.
-- `adjustments/series-2.md` is drafted (first line `STATUS: DRAFT`) and turns `STATUS: READY` after the last full read of series 1.
+- `adjustments/series-2.md` is `STATUS: READY` (11:20 UTC, after the last full read of series 1). `series-comparison.md` and `walkthrough.md` are started.
 - Stop clock: 3 hours without a commit inside a series; 8 hours between a `SERIES N COMPLETE` and the next series' first commit (watcher default).

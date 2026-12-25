@@ -2,7 +2,7 @@ Title: Teach the hazard before the clock: an untimed first one, and a word when 
 Summary: Hazards are failed about four times in five, and Back Lanes sixteen times in seventeen, because one step (convert the blank die first) is never explained and a refused die says nothing. Make the first hazard untimed with labelled numbers, and print why a die bounced.
 Kind: UX
 Effort: medium
-Confidence: 75
+Confidence: 80
 Best picture: docs/reports/chapter1-playtest-2026-12-25/testers/11-completionist/shots/115-hazard-back-lanes.webp
 
 Series: S1. Finding: F05.
@@ -18,6 +18,8 @@ Series: S1. Finding: F05.
 - Update (39c81b0): a half-filled route reads "0% OF THE GOAL"; later tries clear more often than first ones (13 of about 58 overall), which fits teaching, not difficulty.
 
 - Update (f153c51): by hazard: Back Lanes 1 of 20, Clifftop Chapel 0 of 5, River Meadow 0 of 6; the Wreck, Tower Switchbacks and Manor Road clear about half the time. A part-filled route prints "0% OF THE GOAL".
+
+- Update (4dd810e): final S1: 21 of about 110 tries cleared; Clifftop Chapel 0 of 15; 14 verdicts name hazards in their top three.
 
 ## The change
 

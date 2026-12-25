@@ -378,6 +378,19 @@ Read through a Sonnet digest of all new notes (16 pictures opened by it).
 | [19 shots/208-town-manor-hall.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2b15864/docs/reports/chapter1-playtest-2026-12-25/testers/19-small-phone/shots/208-town-manor-hall.webp) | F19, F42 |
 | [20 shots/270-deeds-paid-key.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2b15864/docs/reports/chapter1-playtest-2026-12-25/testers/20-readability/shots/270-deeds-paid-key.webp) | F16, F43 |
 
+## Evidence (S1), commit 4dd810e
+
+Last read of series 1. Read through a Sonnet digest of all 24 final verdicts and all new notes (16 pictures opened by it); the watcher opened 04/167 itself.
+
+| Source | Used by |
+|---|---|
+| [04 shots/163-fight-boss-barnacle.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/4dd810e/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/shots/163-fight-boss-barnacle.webp) | F23, F37 |
+| [04 shots/164-fight-boss-barnacle-clog.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/4dd810e/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/shots/164-fight-boss-barnacle-clog.webp) | F37 |
+| [04 shots/167-fight-boss-barnacle-lock.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/4dd810e/docs/reports/chapter1-playtest-2026-12-25/testers/04-blood-price-b/shots/167-fight-boss-barnacle-lock.webp) | F37, P15 |
+| [13 shots/287-ascend-commit-button-invisible.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/4dd810e/docs/reports/chapter1-playtest-2026-12-25/testers/13-saver/shots/287-ascend-commit-button-invisible.webp) | F09 |
+| [22 shots/212-hazard-chapel.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/4dd810e/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/shots/212-hazard-chapel.webp) | F05 |
+| [22 shots/226-gate-choice.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/4dd810e/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/shots/226-gate-choice.webp) | F16 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |
@@ -393,3 +406,4 @@ Read through a Sonnet digest of all new notes (16 pictures opened by it).
 | axiomancer-mechanics/src/World/Continents/Coastal-Village/breakwater-puzzles.ts (`BREAKWATER_HAZARD_PUZZLES`: Back Lanes plays a fixed hard-band puzzle) at main 571a047 | F05, P17 |
 | axiomancer-mechanics/src/World/breakwater-chapter.questline.ts (the four steps and where the key is paid) at main 571a047 | F16, F39, P03 |
 | axiomancer-mobile/state/presenters/combat-encounter.engine.ts (default "minor for now" line) and axiomancer-mechanics/src/Cards/library/enemy-curses.cards.ts (`BARNACLE_CARD.description`) at main 571a047 | F23, F37, P06, P15 |
+| docs/game-model.md, "The Saint Beneath" (moves that add Barnacles) at main 571a047 | F37 |

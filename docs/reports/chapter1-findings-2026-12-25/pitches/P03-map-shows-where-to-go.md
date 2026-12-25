@@ -31,6 +31,8 @@ Series: S1. Findings: F16, F10.
 
 - Update (2b15864): five runs ended stuck on step 1 and four verdicts put "show where to go" first (07, 12, 16, 18). The chain itself works: 04 reached the boss door.
 
+- Update (4dd810e): final S1: 19 of 24 verdicts name this in their top three; 18 of 24 never left step 1. Adjustment A3 for series 2 tests the cheapest part (two quest lines).
+
 ## The change
 
 1. Quest node glows or carries a pennant; if off screen, an arrow at the screen edge points to it.

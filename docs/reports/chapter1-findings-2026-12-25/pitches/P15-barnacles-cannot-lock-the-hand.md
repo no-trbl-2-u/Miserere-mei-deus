@@ -19,6 +19,8 @@ Series: S1. Findings: F37, F23.
 
 - Update (f153c51): the engine card already says how a Barnacle falls off; the fight shows a default line instead. Showing the real text is the cheapest part of this pitch.
 
+- Update (4dd810e): the only finished boss attempt of series 1 was lost to this lock (04). It is adjustment A1 for series 2.
+
 ## The change (pick one)
 
 ```

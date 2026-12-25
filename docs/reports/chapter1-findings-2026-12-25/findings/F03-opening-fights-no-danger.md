@@ -3,7 +3,7 @@
 - Series: S1
 - Where: Gallows Crossroads and South Fork, Quay-Crab (L2), level 1, start deck of 10.
 - What happens: both fights won in 5 rounds; VITAE never under 148 of 158 and reads 158 on the map after each.
-- Testers: 24 of 24 (S1), 146 fights.
+- Testers: 24 of 24 (S1).
 - Severity: 3 (nine fights is most of a chapter, not an opening)
 - Confidence: 85 that normal fights on the first roads carry no danger; 55 beyond the first six stops
 - Proof: [fights.csv rows 1-2](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/084836e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv); [tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/084836e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/tuning.md).
@@ -21,4 +21,5 @@
 - Update (39c81b0): about 270 fights, 1 defeat. "Fights are no longer dangerous" (20). 19 (verdict difficulty 3) and 22 (3) the same.
 - Update (f153c51): about 300 fights, 1 defeat. Long fights are the cost, not danger: Quay-Crab 19 rounds at level 6 (09).
 - Update (2b15864): about 330 fights, 1 defeat. Final tallies in verdicts: 14 of 14 (07, 12), 12 of 12 (18), "lowest end-of-fight VITAE about 90%" (07).
+- Update (4dd810e): final: about 330 card fights, 2 defeats, both to a hand of Barnacles (13 on the Coralback, 04 on the Saint). No tester lost a damage race. Difficulty in the verdicts: 2 to 5 of 10 for fights (median 3); hazards rated 6 to 9 by the seven who scored them apart. Eight verdicts ask for fights that bite or vary (02, 07, 09, 11, 12, 14, 17, 24).
 - Against it: one tester, one foe, played by hand; an opening fight is a tutorial. Too few plays to judge. Whether VITAE refills after a fight or THORNS upkeep was simply healed is not yet known.

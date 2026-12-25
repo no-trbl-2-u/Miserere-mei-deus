@@ -19,6 +19,8 @@ Series: S1. Finding: F09.
 
 - Update (2b15864): 23 of 24; one tester carried four unspent points through five levels.
 
+- Update (4dd810e): adjustment A5 for series 2.
+
 ## The change
 
 ```
