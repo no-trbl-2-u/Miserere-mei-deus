@@ -19,3 +19,6 @@
 17. Reward 5: Offer of Peace / Callus / Weight of Grace. Took Callus (Blood Price), though no SACRIFICE card owned yet. Risk: dead draw.
 18. Road: Harbour Light Pier -> The Wreck (hazard, quest route). Played Oath+gold, Grip+red, Footing, Stones, Dive: 25/27. A mis-drag lost 2 points. Would read cards before dragging next time.
 19. Moored Ship rest: VITAE 162/164, so upgraded Draw the Fever (4/2 -> DEAL 6 LEECH 3). Would repeat.
+20. Sea Cave elite (Saltwick Swarm, on the only road to the camp). Rose Wrap PAID (THORNS), triple LEECH turn (12-14) and waited it out. Won at 156 VITAE. Would repeat.
+21. Elite reward: Steady Pulse / Open Vein / Absolve at Dawn. Took Open Vein (first SACRIFICE card; feeds Callus).
+22. Level 3: +1 Heart again (LEECH).
