@@ -48,3 +48,5 @@
 - Word before big hits. Spend a die on the best card, play the rest free.
 - Rest or upgrade at road rests; remove a Blow in town.
 - On a 360px screen: drag from the exposed left edge of a card and check what staged before APPLY.
+## Fight 11 Net-Mender, Harbour Light Pier (win)
+- Thorns and heal globals first, Word before hits. Took no reward (lean deck). Would repeat.

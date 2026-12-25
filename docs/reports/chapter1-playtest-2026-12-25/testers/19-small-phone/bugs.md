@@ -5,3 +5,4 @@
 4. Shop gear carousel does not respond to swipe (card carousel does); only tapping the neighbour card works. shots/092, 093.
 5. Briar Surge (die) refused "not enough other cards in hand to discard" while 2 Barnacle cards were in hand. Once. shots/118. May be by design (Barnacle undiscardable) but nothing says so.
 (5 update) Briar Surge needs 2 other non-Barnacle cards to discard; playing it first works. No on-card hint.
+6. After closing and reopening the browser, title shows "previous session crashed": unhandled-rejection "The play() request was interrupted by a call to pause()" (audio). Once. shots/151, 152. May be caused by the driver stopping the browser (GUESS).
