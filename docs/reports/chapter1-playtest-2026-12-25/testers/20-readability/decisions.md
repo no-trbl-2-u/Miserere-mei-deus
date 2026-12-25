@@ -20,3 +20,4 @@
 19. Lighthouse quest wants "The Paid Key"; nothing to do, left.
 20. Walked back to the Crane Quay because the wreck is drawn off the harbour. Fight 10 won in 5, VITAE full. No card taken.
 21. Light Pier Net-Mender: won in 5 at full VITAE. No card taken. Fights are no longer dangerous.
+22. The Wreck (the quest node): hazard Force+Escape 27 in 60s; reached about 70%. Gained 13 XP and two potions, lost 2 VITAE.
