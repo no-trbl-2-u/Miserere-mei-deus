@@ -14,3 +14,5 @@ stop,level,health,money,deck,relics_and_gear
 "South Fork",4,"172/176",98,"15 cards","Opening Blade, Bracing Coat, Suppliants Ring, Ruby Signet; 3 potions"
 "River Meadow",4,"171/176",98,"15 cards","Opening Blade, Bracing Coat, Suppliants Ring, Ruby Signet; 5 potions"
 "Manor Road",5,"174/182",98,"15 cards","Opening Blade, Bracing Coat, Suppliants Ring, Ruby Signet; 6 potions; Heart 11"
+"Walled Manor",5,"174/182",85,"14 cards (removed Blow; Ward+)","heart die honed; gear unchanged"
+"Riverbank cache",5,"174/182",91,"14 cards","+1 healing potion, +6 shillings"

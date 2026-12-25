@@ -2639,3 +2639,112 @@
 {"t":"2026-12-25T12:46:06.728Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:46:06.728Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:46:10.346Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:46:18.368Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:46:21.014Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:46:21.499Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:46:24.289Z","screen":"/exploration","action":"tap","args":["161","329"]}
+{"t":"2026-12-25T12:46:26.610Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:46:29.184Z","screen":"/exploration","action":"note","text":"Walled Manor village"}
+{"t":"2026-12-25T12:46:29.287Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:46:33.521Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:46:33.632Z","screen":"/village","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:46:37.358Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:46:40.357Z","screen":"/village/shop","action":"tap","args":["224","541"]}
+{"t":"2026-12-25T12:46:43.098Z","screen":"/village/shop","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:46:45.409Z","screen":"/village/shop","action":"tap","args":["350","85"]}
+{"t":"2026-12-25T12:46:47.641Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:46:49.841Z","screen":"/village/shop","action":"note","text":"remove a Blow to thin the deck"}
+{"t":"2026-12-25T12:46:49.874Z","screen":"/village/shop","action":"tap","args":["260","702"]}
+{"t":"2026-12-25T12:46:52.611Z","screen":"/village/shop","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:47:25.237Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T12:47:27.353Z","screen":"/village/shop","action":"note","text":"shop: remove one Blow (5 shillings) to draw defence/leech more often"}
+{"t":"2026-12-25T12:47:27.403Z","screen":"/village/shop","action":"tap","args":["195","549"]}
+{"t":"2026-12-25T12:47:29.644Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:47:29.756Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T12:47:31.610Z","screen":"/village/shop","action":"tap","args":["195","788"]}
+{"t":"2026-12-25T12:47:34.848Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:47:34.916Z","screen":"/village","action":"note","text":"blacksmith: upgrade a card"}
+{"t":"2026-12-25T12:47:34.956Z","screen":"/blacksmith","action":"tap","args":["224","659"]}
+{"t":"2026-12-25T12:47:38.216Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:47:38.346Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T12:47:40.748Z","screen":"/blacksmith","action":"note","text":"anvil: hone heart die (miss to mana) 3 shillings; heart is my main colour"}
+{"t":"2026-12-25T12:47:40.775Z","screen":"/blacksmith","action":"tap","args":["103","635"]}
+{"t":"2026-12-25T12:47:43.504Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:47:43.611Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T12:47:45.997Z","screen":"/blacksmith","action":"tap","args":["195","166"]}
+{"t":"2026-12-25T12:47:48.733Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:47:48.854Z","screen":"/blacksmith","action":"tap","args":["195","733"]}
+{"t":"2026-12-25T12:47:51.585Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:47:51.710Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T12:47:54.571Z","screen":"/blacksmith","action":"note","text":"browse upgrade choices"}
+{"t":"2026-12-25T12:47:54.612Z","screen":"/blacksmith","action":"tap","args":["271","586"]}
+{"t":"2026-12-25T12:47:56.546Z","screen":"/blacksmith","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:47:56.864Z","screen":"/blacksmith","action":"tap","args":["347","586"]}
+{"t":"2026-12-25T12:47:58.798Z","screen":"/blacksmith","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:48:01.461Z","screen":"/blacksmith","action":"tap","args":["43","586"]}
+{"t":"2026-12-25T12:48:03.394Z","screen":"/blacksmith","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:48:03.614Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T12:48:05.666Z","screen":"/blacksmith","action":"note","text":"upgrade Ward to guard 7"}
+{"t":"2026-12-25T12:48:07.210Z","screen":"/blacksmith","action":"hold","args":["195","687","1500"]}
+{"t":"2026-12-25T12:48:10.451Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:48:10.628Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T12:48:12.506Z","screen":"/blacksmith","action":"tap","args":["195","166"]}
+{"t":"2026-12-25T12:48:15.252Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:48:15.349Z","screen":"/blacksmith","action":"tap","args":["195","821"]}
+{"t":"2026-12-25T12:48:18.573Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:48:18.628Z","screen":"/blacksmith","action":"note","text":"rest before the tower: 6 shillings"}
+{"t":"2026-12-25T12:48:18.642Z","screen":"/blacksmith","action":"tap","args":["224","423"]}
+{"t":"2026-12-25T12:48:21.867Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:48:23.349Z","screen":"/blacksmith","action":"tap","args":["195","165"]}
+{"t":"2026-12-25T12:48:26.575Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:48:29.127Z","screen":"/village","action":"note","text":"skip rest: only 8 VITAE missing"}
+{"t":"2026-12-25T12:48:29.180Z","screen":"/village","action":"tap","args":["195","788"]}
+{"t":"2026-12-25T12:48:32.774Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:48:33.259Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:48:37.003Z","screen":"/exploration","action":"note","text":"reading the node north-west of the manor"}
+{"t":"2026-12-25T12:48:37.049Z","screen":"/exploration","action":"tap","args":["128","180"]}
+{"t":"2026-12-25T12:48:39.634Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:48:40.542Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:48:44.851Z","screen":"/exploration","action":"note","text":"reading the node west of the manor"}
+{"t":"2026-12-25T12:48:44.882Z","screen":"/exploration","action":"tap","args":["67","206"]}
+{"t":"2026-12-25T12:48:47.505Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:48:48.459Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:48:51.450Z","screen":"/exploration","action":"note","text":"zoom out to see the roads around the manor"}
+{"t":"2026-12-25T12:48:52.222Z","screen":"/exploration","action":"pinch","args":["195","400","0.5"]}
+{"t":"2026-12-25T12:48:54.775Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:48:55.329Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:48:59.536Z","screen":"/exploration","action":"note","text":"reading node north of manor"}
+{"t":"2026-12-25T12:48:59.583Z","screen":"/exploration","action":"tap","args":["153","261"]}
+{"t":"2026-12-25T12:49:02.190Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:49:03.044Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:49:06.364Z","screen":"/exploration","action":"note","text":"reading node west of manor"}
+{"t":"2026-12-25T12:49:06.399Z","screen":"/exploration","action":"tap","args":["111","332"]}
+{"t":"2026-12-25T12:49:08.994Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:49:09.978Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:49:13.744Z","screen":"/exploration","action":"note","text":"reading the gold node north-east of the manor"}
+{"t":"2026-12-25T12:49:13.780Z","screen":"/exploration","action":"tap","args":["220","232"]}
+{"t":"2026-12-25T12:49:16.383Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:49:17.309Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:49:24.667Z","screen":"/exploration","action":"note","text":"manor is a dead end as far as I can see: walking back to Manor Road"}
+{"t":"2026-12-25T12:49:24.729Z","screen":"/exploration","action":"tap","args":["195","363"]}
+{"t":"2026-12-25T12:49:28.297Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:49:29.327Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:49:32.836Z","screen":"/exploration","action":"note","text":"walking back: Manor Road to River Meadow"}
+{"t":"2026-12-25T12:49:32.897Z","screen":"/exploration","action":"tap","args":["240","418"]}
+{"t":"2026-12-25T12:49:36.493Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:49:37.109Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:49:39.656Z","screen":"/exploration","action":"note","text":"reading the lit node below River Meadow"}
+{"t":"2026-12-25T12:49:39.706Z","screen":"/exploration","action":"tap","args":["242","455"]}
+{"t":"2026-12-25T12:49:42.360Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:49:43.355Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:49:45.399Z","screen":"/exploration","action":"note","text":"treasure stop: taking the Riverbank"}
+{"t":"2026-12-25T12:49:45.463Z","screen":"/cache","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:49:49.218Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:49:49.378Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:49:51.299Z","screen":"/cache","action":"note","text":"goods over a card: deck is thin enough, potions/money help the boss"}
+{"t":"2026-12-25T12:49:51.318Z","screen":"/cache","action":"tap","args":["316","502"]}
+{"t":"2026-12-25T12:49:54.544Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:49:54.712Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:49:59.965Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T12:50:04.111Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:50:04.675Z","screen":"/exploration","action":"look","args":[]}

@@ -25,3 +25,5 @@ Liked: miss die refused on a card; staged card swaps cleanly; "no die matches yo
 | 18 | map | quest points to reachable nodes | the lighthouse road has no hint; found only by tapping nodes until one opened (several minutes) | 4 | 105 | mark reachable nodes; quest marker |
 | 19 | map | tapping a visited neighbour asks first | moved at once; reading a far node does nothing | 2 | - | - |
 | 20 | hazard | rules of dice on cards shown | after a card is LOCKED it takes no die; APPLY is a second step that is easy to miss; 3 hazards, 3 failures from interface, not choices | 3 | log | allow die-after-apply or say LOCKED means no die; no timer until learned |
+21. Map after the Walled Manor | a dead-end branch says so or the quest points the way | nothing marks which way is new; I read nodes one tap at a time and non-adjacent taps give no feedback | 3 | - | highlight adjacent nodes
+22. Delight: pinch zoom-out shows the whole travelled map at once.

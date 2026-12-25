@@ -27,3 +27,15 @@
 
 ## D9 Rest at the Moored Ship
 - Rest restores only the missing 3 VITAE, upgrade free. Upgraded Rose Wrap (THORNS 3 to 4). Again: yes. HOLD to confirm was not obvious (double tap does nothing).
+
+## D10 Walled Manor shop, anvil
+- Options: buy Stormcaller Staff (40), remove a card (5), hone/temper die (3/5), upgrade card (5), rest (6).
+- Pick: remove Blow, hone Heart die, Ward -> Ward+. No staff, no rest.
+- Why: staff needs weather; deck has none. 8 VITAE missing.
+- Result: 85 shillings, Heart die 3 mana faces.
+- Again: yes.
+
+## D11 Riverbank cache
+- Options: take a card / take the goods.
+- Pick: goods (potion +6 shillings). Deck already does its job.
+- Again: yes.
