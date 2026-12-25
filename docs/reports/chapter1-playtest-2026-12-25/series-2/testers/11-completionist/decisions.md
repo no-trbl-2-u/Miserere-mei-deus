@@ -48,3 +48,7 @@
 
 ## Stop 17: West Cliff Road (rest)
 - VITAE full. Upgrade: Blow+, Word+, Blood for Blood+ (X 12->15), Siphon+ (LEECH 4->5). Picked Siphon+. Again: yes.
+
+## Stop 19: Bridge Approach (Bilge-Stalker L5, 140 VITAE)
+- Turn 1: Word (VULNERABLE 70%) then Blood for Blood at X=12: 51 damage for 12 VITAE, healed back by LEECH. Win in 5 rounds, ended 182/182. Again: yes.
+- Mercy check: Spare. Paid 23 shillings, Bloodward Mail (SACRIFICE gives GUARD), journal entry. Kept Bracing Coat (only one SACRIFICE card).
