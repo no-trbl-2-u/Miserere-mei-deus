@@ -1152,3 +1152,36 @@
 {"t":"2026-12-25T09:18:33.766Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T09:18:37.805Z","screen":"/exploration","action":"wait","args":["3500"]}
 {"t":"2026-12-25T09:18:38.362Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:18:46.182Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T09:18:48.762Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:18:49.284Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T09:18:51.446Z","screen":"/character","action":"shot","args":["character","level2"],"file":"shots/049-character-level2.webp"}
+{"t":"2026-12-25T09:18:51.779Z","screen":"/character","action":"tap","args":["✠ ASCEND"]}
+{"t":"2026-12-25T09:18:54.380Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:18:55.228Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T09:18:57.593Z","screen":"/character","action":"shot","args":["levelup","ledger"],"file":"shots/050-levelup-ledger.webp"}
+{"t":"2026-12-25T09:18:57.626Z","screen":"/character","action":"tap","args":["350","280"]}
+{"t":"2026-12-25T09:18:59.382Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:19:00.111Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T09:19:04.119Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T09:19:06.074Z","screen":"/character","action":"wait","args":["900"]}
+{"t":"2026-12-25T09:19:09.198Z","screen":"/character","action":"shot","args":["levelup","body-plus12"],"file":"shots/051-levelup-body-plus12.webp"}
+{"t":"2026-12-25T09:19:09.198Z","screen":"/character","action":"note","text":"Level 2: +1 BODY (+12 max VITAE): more VITAE to spend"}
+{"t":"2026-12-25T09:19:09.538Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
+{"t":"2026-12-25T09:19:12.510Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:19:13.494Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T09:19:15.932Z","screen":"/character","action":"tap","args":["119","608"]}
+{"t":"2026-12-25T09:19:18.892Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:19:19.393Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T09:19:25.170Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:19:25.776Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T09:19:30.776Z","screen":"/character","action":"drag","args":["195","600","195","450","300"]}
+{"t":"2026-12-25T09:19:32.703Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:19:33.328Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T09:19:35.666Z","screen":"/character","action":"shot","args":["levelup","commit-invisible"],"file":"shots/052-levelup-commit-invisible.webp"}
+{"t":"2026-12-25T09:19:36.527Z","screen":"/character","action":"drag","args":["195","500","195","200","400"]}
+{"t":"2026-12-25T09:19:38.287Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:19:38.894Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T09:19:42.685Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
+{"t":"2026-12-25T09:19:46.108Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:19:46.478Z","screen":"/character","action":"look","args":[]}

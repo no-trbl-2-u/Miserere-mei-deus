@@ -21,3 +21,5 @@
 - Collect the Debt did nothing below 10 missing VITAE. Again: play it only as guard, or after paying VITAE.
 - Spare vs Finish: finished this one. XP +22 same as spares.
 - Options: Twin Mending, Purifying Light, Thorn Lash (DISCARD 1, DEAL 3, THORNS 6). Took Thorn Lash. Again: yes.
+## Level 2
+- +1 to Heart, Body or Mind; screen shows only that Body +1 = +12 max VITAE, nothing about Heart/Mind. Took Body. Again: yes (bigger pool to pay from).

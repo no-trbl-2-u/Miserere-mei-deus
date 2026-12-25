@@ -10,3 +10,5 @@
 6. [2] Combat: die tray positions shift with the number of dice; a die drag that misses gives no feedback.
 7. [2] Reward: offers labelled "Merciful set" gave no Blood Price card in 2 offers; the screen never says how to get other sets. SEEN shots/038, 042.
 8. [3] Combat: with two rows of banked dice, the APPLY button moves up behind the foe art and is invisible; the card can't be applied by eye. SEEN shots/046, button at y255. Fix: keep APPLY above art with solid backing.
+9. [3] Level-up ledger: COMMIT is below the fold with no scroll cue; the screen looks finished with 0/1 points. SEEN shots/051-052. Fix: pin COMMIT.
+10. [2] Level-up: no text says what Heart, Body, Mind do (only Max VITAE delta shows).
