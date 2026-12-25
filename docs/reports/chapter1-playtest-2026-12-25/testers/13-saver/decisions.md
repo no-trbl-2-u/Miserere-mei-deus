@@ -44,3 +44,5 @@
 - Risk route, Force 19 + Escape 1. Fell short (0%): -12 VITAE, scarred -5 max until rest; still got a Healing and a Minor Healing Potion. Would avoid risk routes next time.
 ## Cliff Road rest
 - Options: rest (free, +21) / upgrade a card (free). Picked upgrade Siphon (LEECH 4 to 5): permanent, and VITAE 132/153 was enough. Again: yes.
+## Elite: The Wrecker (240)
+- Its Bait punishes ending with GUARD (it gains WARD). I mostly did not guard and stacked LEECH (upgraded Siphon+): LEECH reached 16 per turn and healed me. Staff went to the satchel, rare card refused. Level 6. Again: yes; upgrading Siphon won this.
