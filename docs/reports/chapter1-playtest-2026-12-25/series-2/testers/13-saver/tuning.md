@@ -4,3 +4,4 @@
 - Hazard fight row 'the wreck': 25/27 (92%) fell short with 'Nothing lost' while still paying +3 XP and a potion: failure has no teeth.
 - Elite Glass-Boy (L7, 240 VITAE): 12 rounds, VITAE never below 173/199. LEECH stacking to 21 per turn made the last 7 turns a pure wait (row in fights.csv). Too easy, boring. Elite paid no relic or gear, only shillings and a card.
 - Bilge-Stalker rows: L6 normals take 7-9 rounds with VITAE never under 205 of 218; Steady Pulse + LEECH make normal fights free of risk. 30+ rounds of the run are pure waiting.
+- Wreckmaster (L8, 264 VITAE) vs me L6: 19 rounds, VITAE never under 190 of 218. LEECH + Steady Pulse + GUARD: no risk. Long, repetitive (fights.csv).

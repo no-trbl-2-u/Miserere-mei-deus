@@ -15,3 +15,5 @@
 | 11 | Elite reward: Absolve / Blood for Blood / Steady Pulse / none | Steady Pulse | passive heal saves potions | taken | Yes |
 | 12 | Level 6 stat | Body | damage | | Yes |
 | 13 | West cliff road: rest (7) / upgrade | Draw the Fever+ | LEECH damage | upgraded | Yes |
+| 14 | Elite drop Bulwark Mace: wear / satchel | satchel | saver; Blade Conviction fuels nothing much either | kept | No: mace (+2 DEAL, GUARD 6) is better |
+| 15 | Level 7 and 8 points | Body, Body | damage | | Yes |
