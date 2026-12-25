@@ -14,3 +14,4 @@
 | 1 Gallows Crossroads | same; still no direction | quest card unchanged; the crab's buckle text hints at the road, not recorded in Errands |
 | 2 The Field Road | same; walking north toward harbour on my own guess | quest card unchanged; nothing else |
 | 3 The Quay End | same; search the harbour | quest card unchanged; Quay prose about drowned men is the only hint |
+| 4 Harbour Steps | same; go to the gold-marked node | quest card unchanged; gold marker means quest giver (from long-press text) |

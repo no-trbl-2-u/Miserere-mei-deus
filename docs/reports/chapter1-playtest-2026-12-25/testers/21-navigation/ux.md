@@ -23,3 +23,5 @@
 | 14 | map | errand reminder says where next | after 2 fights still no direction; travel is guesswork | 3 | 058 | marker or "toward the harbour" |
 | 15 | map | health after a fight carries over visibly | fight ended at 147, map shows 134 with no explanation | 2 | 071 | show post-fight cost line |
 | 16 | fight | "Tangled" shown before I play | free plays fail; reason only after staging, small red text | 2 | 069 | show status on cards |
+| 17 | map | level up announced | only the small number at top changes; point must be found under the character tab | 3 | 085 | popup or badge on the tab |
+| 18 | ascend | what HEART/BODY/MIND do | only "from 7" and max VITAE change; no description | 2 | 088 | one line per stat |
