@@ -1662,3 +1662,6 @@
 {"t":"2026-12-25T09:35:41.704Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T09:35:41.705Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T09:35:45.591Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T09:35:50.921Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T09:35:51.177Z","screen":"/exploration","action":"shot","args":["map","after-fight9"],"file":"shots/124-map-after-fight9.webp"}
+{"t":"2026-12-25T09:35:51.303Z","screen":"/exploration","action":"look","args":[]}
