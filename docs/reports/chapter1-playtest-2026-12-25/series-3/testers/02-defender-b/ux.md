@@ -11,3 +11,5 @@
 - Hazard: APPLY on a staged card with no die locks it for good, no warning. Expected a confirm or an unstage. Severity 3. shots/041. Fix: let APPLY without a die be undone before CONFIRM.
 - Delight: rest upgrade carousel shows before/after numbers clearly. Upgrade button is hold-to-confirm but only says HOLD; a single tap does nothing and gives no hint. Severity 1. shots/048.
 - Map: nothing shows which nodes one tap can reach, and the quest tracker gives no direction. Far taps say 'No road' or 'Walked already', sometimes nothing. Took many taps to route back toward the Lighthouse. SEEN shots 072-085, log 17:28-17:39. Severity 3. Fix: highlight adjacent nodes; arrow toward quest target; auto-walk cleared roads.
+- Smith/shop: price label (e.g. "3 SHILLINGS") under a button title read as part of the button; HONE button showed as "DONE" at phone size (font). SEEN shots/098. Severity 2.
+- Delight: village (rest, shop, smith) is clear and quick; upgrade preview shows number change.
