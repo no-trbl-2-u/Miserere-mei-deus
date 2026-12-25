@@ -13,3 +13,4 @@
 12. Moored Ship rest: upgraded Thorn Lash (not heal; 147/170). Again: yes.
 13. Cave Choir reward: Blood for Blood (burst) over two Globals and a Siphon upgrade. Again: yes.
 14. Level 3: HEART. Why: THORNS/LEECH decide fights. Again: yes.
+15. Ruby Signet: worn at once (+5 HEART). Again: yes.

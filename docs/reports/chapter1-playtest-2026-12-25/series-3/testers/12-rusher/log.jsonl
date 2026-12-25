@@ -1060,3 +1060,18 @@
 {"t":"2026-12-25T17:16:25.648Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T17:16:27.913Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T17:16:28.121Z","screen":"/exploration","action":"shot","args":["map","after-choir"],"file":"shots/113-map-after-choir.webp"}
+{"t":"2026-12-25T17:16:34.977Z","screen":"/exploration","action":"tap","args":["257","417"]}
+{"t":"2026-12-25T17:16:37.241Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:16:37.446Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:16:42.170Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:16:43.861Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:16:48.089Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:16:48.139Z","screen":"/quest","action":"shot","args":["camp","turnin"],"file":"shots/114-camp-turnin.webp"}
+{"t":"2026-12-25T17:16:49.714Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T17:16:54.441Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:16:54.491Z","screen":"/item-reward","action":"shot","args":["camp","after"],"file":"shots/115-camp-after.webp"}
+{"t":"2026-12-25T17:16:56.615Z","screen":"/item-reward","action":"note","text":"wear Ruby Signet: +5 HEART"}
+{"t":"2026-12-25T17:16:56.669Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T17:17:01.386Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:17:04.630Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T17:17:09.346Z","screen":"/quest","action":"wait","args":["4000"]}
