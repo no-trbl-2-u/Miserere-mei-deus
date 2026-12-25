@@ -1673,3 +1673,53 @@
 {"t":"2026-12-25T12:10:17.754Z","screen":"/character","action":"wait","args":["800"]}
 {"t":"2026-12-25T12:10:18.079Z","screen":"/character","action":"tap","args":["COMMIT"]}
 {"t":"2026-12-25T12:10:20.875Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:10:26.473Z","screen":"/memoir","action":"tap","args":["162","707"]}
+{"t":"2026-12-25T12:10:27.743Z","screen":"/memoir","action":"wait","args":["500"]}
+{"t":"2026-12-25T12:10:27.865Z","screen":"/memoir","action":"tap","args":["90","707"]}
+{"t":"2026-12-25T12:10:30.126Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:10:30.266Z","screen":"/exploration","action":"tap","args":["324","543"]}
+{"t":"2026-12-25T12:10:32.566Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:10:32.785Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:10:32.857Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:10:35.508Z","screen":"/exploration","action":"tap","args":["68","318"]}
+{"t":"2026-12-25T12:10:37.815Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:10:38.124Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T12:10:39.585Z","screen":"/exploration","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:10:39.697Z","screen":"/exploration","action":"tap","args":["156","306"]}
+{"t":"2026-12-25T12:10:41.999Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:10:42.300Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:10:44.733Z","screen":"/exploration","action":"note","text":"Road: Clifftop Chapel hazard"}
+{"t":"2026-12-25T12:10:44.883Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:10:49.604Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:10:51.294Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T12:10:52.080Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T12:10:52.862Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T12:10:53.710Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T12:10:53.711Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T12:10:55.576Z","screen":"/hazard","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:10:58.733Z","screen":"/hazard","action":"tap","args":["180","570"]}
+{"t":"2026-12-25T12:11:00.970Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:11:01.113Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:11:11.020Z","screen":"/hazard","action":"note","text":"Chapel hazard: Iron Grip + Breakneck powered by red dice"}
+{"t":"2026-12-25T12:11:11.654Z","screen":"/hazard","action":"drag","args":["228","660","180","555"]}
+{"t":"2026-12-25T12:11:12.786Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T12:11:13.440Z","screen":"/hazard","action":"drag","args":["180","650","180","555"]}
+{"t":"2026-12-25T12:11:14.578Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T12:11:15.220Z","screen":"/hazard","action":"drag","args":["114","485","142","611"]}
+{"t":"2026-12-25T12:11:16.249Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T12:11:16.887Z","screen":"/hazard","action":"drag","args":["248","485","219","611"]}
+{"t":"2026-12-25T12:11:18.117Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T12:11:22.854Z","screen":"/hazard","action":"drag","args":["246","673","180","555"]}
+{"t":"2026-12-25T12:11:23.981Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T12:11:27.020Z","screen":"/hazard","action":"drag","args":["180","485","257","611"]}
+{"t":"2026-12-25T12:11:28.146Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T12:11:28.246Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T12:11:31.972Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:11:36.572Z","screen":"/hazard","action":"shot","args":["hazard","chapel-zero-percent"],"file":"shots/126-hazard-chapel-zero-percent.webp"}
+{"t":"2026-12-25T12:11:36.624Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T12:11:37.112Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T12:11:37.113Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T12:11:40.418Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:11:40.520Z","screen":"/exploration","action":"tap","args":["324","543"]}
+{"t":"2026-12-25T12:11:42.798Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:11:42.966Z","screen":"/exploration","action":"look","args":[]}
