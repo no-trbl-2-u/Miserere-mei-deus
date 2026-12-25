@@ -16,14 +16,10 @@ import { withAllProviders } from '@/test-utils/withAllProviders';
 import { DEFAULT_THEME_ID } from '@/theme/palette';
 import { getActiveThemeId, setActiveTheme } from '@/theme/runtime';
 
-// The feedback row is behind a flag; the form's tests force it on. `null` leaves the shipped value.
-let mockFeedbackEnabled: boolean | null = null;
-jest.mock('@/state/presenters/settings.engine', () => {
-    const actual = jest.requireActual<Record<string, unknown>>('@/state/presenters/settings.engine');
-    return Object.defineProperty({ ...actual }, 'FEEDBACK_ENABLED', {
-        get: () => mockFeedbackEnabled ?? actual.FEEDBACK_ENABLED,
-    });
-});
+const mockSendFeedback = jest.fn<(draft: { kind: string; text: string }) => Promise<boolean>>();
+jest.mock('@/lib/feedback', () => ({
+    sendFeedback: (draft: { kind: string; text: string }) => mockSendFeedback(draft),
+}));
 
 const mockReplace = jest.fn();
 const mockBack = jest.fn();
@@ -34,7 +30,6 @@ jest.mock('@/lib/platform/router', () => ({
 
 afterEach(() => {
     jest.clearAllMocks();
-    mockFeedbackEnabled = null;
     setActiveTheme(DEFAULT_THEME_ID);
 });
 
@@ -124,12 +119,11 @@ describe('rows that do nothing yet', () => {
     it.each([
         ['the route host', SettingsScreen],
         ['the tab host', SettingsTabScreen],
-    ])('%s shows no Story Mode row and no feedback row', (_name, Screen) => {
+    ])('%s shows no Story Mode row but does show the feedback row', (_name, Screen) => {
         mount(true, Screen);
         expect(screen.queryByTestId('settings-story-mode')).toBeNull();
         expect(screen.queryByText(/STORY/)).toBeNull();
-        expect(screen.queryByTestId('settings-feedback')).toBeNull();
-        expect(screen.queryByText(/FEEDBACK/)).toBeNull();
+        expect(screen.getByTestId('settings-feedback')).toBeTruthy();
     });
 });
 
@@ -190,10 +184,10 @@ describe('the two hosts', () => {
 });
 
 describe('SEND FEEDBACK', () => {
-    beforeEach(() => { mockFeedbackEnabled = true; });
+    beforeEach(() => { mockSendFeedback.mockResolvedValue(true); });
     const open = () => { act(() => { fireEvent.press(screen.getByTestId('settings-feedback')); }); };
 
-    it('SUBMIT is disabled until a kind is picked and text is typed, then closes with the thanks line', () => {
+    it('SUBMIT is disabled until a kind is picked and text is typed, then posts once and closes with the thanks line', async () => {
         mount(false);
         open();
         const submit = () => screen.getByTestId('feedback-sheet-submit');
@@ -203,7 +197,27 @@ describe('SEND FEEDBACK', () => {
         act(() => { fireEvent.press(screen.getByTestId('feedback-sheet-kind-bug')); });
         expect(submit().props.accessibilityState?.disabled).toBe(false);
         expect(screen.getByTestId('feedback-sheet-count').props.children).toBe('13 / 1000');
-        act(() => { fireEvent.press(submit()); });
+        await act(async () => { fireEvent.press(submit()); });
+        expect(mockSendFeedback).toHaveBeenCalledTimes(1);
+        expect(mockSendFeedback).toHaveBeenCalledWith({ kind: 'bug', text: 'the map jumps' });
+        expect(screen.queryByTestId('feedback-sheet-text')).toBeNull();
+        expect(screen.getByTestId('settings-feedback-thanks').props.children).toBe('Thanks.');
+        open();
+        expect(screen.getByTestId('feedback-sheet-text').props.value).toBe('');
+    });
+
+    it('a failed post keeps the draft, says it was not sent, and a retry can succeed', async () => {
+        mockSendFeedback.mockResolvedValueOnce(false);
+        mount(false);
+        open();
+        act(() => { fireEvent.changeText(screen.getByTestId('feedback-sheet-text'), 'the map jumps'); });
+        act(() => { fireEvent.press(screen.getByTestId('feedback-sheet-kind-bug')); });
+        await act(async () => { fireEvent.press(screen.getByTestId('feedback-sheet-submit')); });
+        expect(screen.getByTestId('feedback-sheet-text').props.value).toBe('the map jumps');
+        expect(screen.getByTestId('feedback-sheet-status').props.children).toMatch(/Not sent/);
+        expect(screen.queryByTestId('settings-feedback-thanks')).toBeNull();
+        await act(async () => { fireEvent.press(screen.getByTestId('feedback-sheet-submit')); });
+        expect(mockSendFeedback).toHaveBeenCalledTimes(2);
         expect(screen.queryByTestId('feedback-sheet-text')).toBeNull();
         expect(screen.getByTestId('settings-feedback-thanks')).toBeTruthy();
     });
