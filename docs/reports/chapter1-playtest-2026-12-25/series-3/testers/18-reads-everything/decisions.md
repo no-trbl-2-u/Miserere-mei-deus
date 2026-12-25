@@ -39,3 +39,7 @@
 
 ## 10. Reward: Kind Cut / Barbed Wall / Crack the Armour
 - Picked Crack the Armour (GUARD + VULNERABLE 105% boosts THORNS and Blows).
+
+## 11. The Wreck hazard (safe route, goal F+E 27, 60 s)
+- Picked: Unbroken Oath (yellow die, 6+6, draw 2), Sure Footing free, Iron Grip (red die), Headlong Dive free = 27/27. Cleared with 16 s left.
+- Again: yes. The rules card before FACE IT is essential.

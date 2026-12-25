@@ -19,3 +19,7 @@
 ## Delight
 - TANGLE message ("tangled, the next cards cannot use their FREE line, pay with a die") told me exactly what to do.
 - Spare summary shows damage by card: great for a reader.
+9. **Hazard, die drop** | A die dragged to the card's staged position did not attach twice when other cards shifted; no feedback, the die stays in tray. Time lost under a 60 s clock. Sev 2. shots/048. SEEN (driver drag, touch may differ).
+
+## Delight
+- Hazard: rules card before the clock; 27/27 with 16 s to spare felt great. Meter and FORCE/ESCAPE split are clear.
