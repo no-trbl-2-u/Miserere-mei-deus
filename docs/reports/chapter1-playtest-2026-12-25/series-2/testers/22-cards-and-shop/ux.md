@@ -56,3 +56,4 @@ Sev 1-4 (4 worst). SEEN = screenshot or log.
 | 39 | /hazard | sixth staged card stays inside the play area | it wraps below the area, over the hand; cannot receive a die or be APPLIed (SEEN hazard6) | 3 | - | shrink cards |
 | 42 | elite reward | UPGRADE INSTEAD visible | below the fold, under TAKE CARD; easy to miss (SEEN) | 3 | - | put it beside the cards |
 | 43 | combat | a readable reason when a card will not go up | red text flashes behind the wheel and dice (SEEN) | 3 | - | fixed message line |
+- #44 (sev 2, SEEN) Victory reward: TAKE CARD / TAKE NOTHING sit below the fold at 390x844; needs a scroll. Holding a reward card selects it instead of showing detail. Fix: pin buttons, add hold-to-inspect. shots/*reward*

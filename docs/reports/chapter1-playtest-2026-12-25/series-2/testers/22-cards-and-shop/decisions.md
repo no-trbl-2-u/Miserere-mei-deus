@@ -33,3 +33,4 @@
 7. Hazards: APPLY each card as you stage it.
 Knowing the rules changed: Finish over Spare, BODY over other stats, never trusting the /deck numbers.
 | 41 | elite reward: Blood for Blood / Absolve / Steady Pulse / UPGRADE INSTEAD (Open Vein) | upgrade | deck stays 13; LEECH wins | Open Vein+ | yes |
+- Net-Mender rematch L8: opened heart->body->mind, then Cracking Swing+ first for vulnerable, finisher with gold die. Took Reclaim (deal 12 + heal).
