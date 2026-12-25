@@ -1,0 +1,7 @@
+# Decision manual (tester 10, reckless)
+
+## Fight 1 Quay-Crab (node Gallows Crossroads)
+- Options: travel / back. Picked travel (reckless). Would repeat.
+- T1: Rose Wrap drag played it FREE at once (meant to stage). Paid Word (VULNERABLE) with blue die.
+- LEECH cards first against WARD: Siphon paid. Would repeat: LEECH ignores WARD and healed me to full.
+- Reward: Mended Wrath over Steady Pulse, Grim Resolve (attack scales with leech heal). 
