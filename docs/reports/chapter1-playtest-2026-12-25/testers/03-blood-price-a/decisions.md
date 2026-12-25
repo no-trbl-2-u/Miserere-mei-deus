@@ -107,3 +107,6 @@
 
 ## 35. Finding the way on
 - The quests point to the keep but the map shows no marker; I walked back across visited nodes to look for the harbour roads.
+
+## 36. Greater Healing Potion
+- Waited until below half VITAE (85/188) to get the bigger heal: +75 to 160. Again: yes.
