@@ -59,3 +59,7 @@
 - Slow Drip++, Binding Vow, Word, Open Vein, Blood for Blood X=12, Siphon, Shared Wound (VULNERABLE 408%), Full Tally. About 5 rounds; VITAE 182 to 177. Again: yes. It was not dangerous at all.
 ## Lighthouse
 - Siphoning Blade (HEAL 3 per DEAL) worn over Opening Blade; accepted step 3 (carry the key to the keep gate).
+
+## Rest: West Cliff Road
+- Options: REST (+11 VITAE) / upgrade a card. Pick: upgrade Siphon (LEECH 4 to 5). Why: 183/194, LEECH stacks every turn. Also offered: Binding Vow, Full Tally (+2), Blow, Word (25% to 26%). Again: yes.
+- Seen on the settle screen: "The Glass-Boy is back at The Lighthouse Path" (shot 121).

@@ -22,3 +22,4 @@
 - Mending Vestments screen (shot 043) names no lane; the set bar later says "Merciful set". Expected lane line as on Ruby Signet (shot 048). Fix: print lane on equipment rewards.
 ## 8. HONE is silent about value: it took a full-screen confirm per face (sev 2)
 - 9 hones = 9 "GOOD" dialogs. Fix: hone without a modal, or show the face change in place.
+- Map: the road west leaves from the junction node but runs right behind the windmill node, so it reads as joined to the windmill. Severity 2. shot 112. Fix: route edges around other nodes.
