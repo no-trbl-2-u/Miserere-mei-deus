@@ -52,3 +52,10 @@
 
 ## Navigation: finding the route
 - Far nodes show nothing when tapped; only linked neighbours. Zoomed overview let me trace Wreck to Moored Ship.
+
+## Route: Moored Ship -> Sea Cave Mouth -> Cave Face -> Sea Cave (ELITE)
+- Followed quest text "wreck, moored ship, sea cave". Cave Mouth is a Move/Stay transit; then elite Tithe-Collector holds the camp road. Would repeat: the quest text was correct.
+
+## Fight 7 Tithe-Collector (win)
+- Blood for Blood+ X=15 took 65 of 147 in one card while foe defended. Then surge gave a ghost die. Scar Tissue+ guard 24 vs DANGER. Would repeat.
+- Reward: a second Blood for Blood.
