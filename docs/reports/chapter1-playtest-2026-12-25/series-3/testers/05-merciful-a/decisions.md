@@ -60,3 +60,5 @@
 ## D17 Pier End cache: a card or goods. Took goods (Greater + Minor potion, 8 sh) since the deck is already big.
 
 ## D18 Coralback 2: Absolve paid (permanent), Cup MERCY, Grace burst. 4 turns, full VITAE. D19 Reward: Sanctuary (MERCY synergy). D20 Level 4: HEART (10).
+
+## D21 Bridge Approach Bilge-Stalker: MERCY (Cup) + permanent Absolve + LEECH; 140 HP in ~5 turns, VITAE 175/176. D22 Reward: Offer of Peace (MERCY 14).
