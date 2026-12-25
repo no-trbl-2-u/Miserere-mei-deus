@@ -40,3 +40,8 @@
 
 ## U12 (sev 2) Level up is not prompted on the map
 - After the victory screen says LEVEL 2, nothing on the map points to the character tab's ASCEND row. Found it by checking the tabs.
+
+## Delight
+- Anvil limits are explained on screen ("a die must keep at least 1 miss face"). The reckoning lists everything before paying.
+## U13 (sev 2) Gear counter shows one item with arrows hidden
+- Screen: village shop GEAR. Swiping did not move the carousel; only tapping the side slivers did. Fix: swipe + dots.

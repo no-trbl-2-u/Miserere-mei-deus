@@ -62,3 +62,7 @@
 
 ## D19 River Bridge and Town Gate
 - River Bridge visited early: shows step 4 card with only LEAVE (correct per rules). Town Gate fight: took no damage overall; reward skipped.
+
+## D20 Harbour Town (82 shillings)
+- Options: Scavenger's Coat / Siphoning Blade / Wreck-Salvor's Harness (40 each), card removal 5, anvil.
+- Picked: Siphoning Blade (heal 3 per DEAL, special heal 4), removed Hastened Reckoning, honed 7 faces, tempered 2, upgraded Siphon. Ended with 1 shilling. Again: yes, all of it.
