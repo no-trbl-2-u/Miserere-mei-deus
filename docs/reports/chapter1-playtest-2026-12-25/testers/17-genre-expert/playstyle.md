@@ -5,7 +5,7 @@
 - Model: session_context.model = claude-sonnet-5-6; external_metadata.last_served_model = claude-sonnet-5-6 (read at start)
 - Start: 2026-12-25T08:47:55Z
 - End: 2026-12-25T10:56:43Z (about 2 h 9 min)
-- How it ended: stopped on the parent session's order, mid-fight (The Wrecker, turn 1). Chapter 1 NOT finished; last boss not reached. 0 defeats.
+- How it ended: stopped: series 1 closed by owner. Stopped on the parent session's order, mid-fight (The Wrecker, turn 1). Chapter 1 NOT finished; last boss not reached. 0 defeats.
 
 ## Defaults taken without asking
 - Slot I used for the new game; character "The Chosen" (only one unlocked).
