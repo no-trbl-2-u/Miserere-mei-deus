@@ -53,3 +53,5 @@
 ## Hazard: The Wreck
 - Staged all cards, two dice; fell short (33%), lost VITAE and max VITAE until rest. Would read card values first; could not at 360px.
 ## Fight 12 Quay-Crab at South Fork (win), no reward taken
+## Hazard: River Meadow
+- Staged all six; dice never attached to the small cards; fell short (38%), lost VITAE and max VITAE, got 2 potions.

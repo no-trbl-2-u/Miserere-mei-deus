@@ -16,3 +16,4 @@ stop,level,health,money,deck,relics_and_gear
 "Harbour Light Pier",5,"182/182",92,"16 cards","unchanged"
 "The Wreck (hazard)",5,"?",92,"16 cards","minor healing potion; max VITAE reduced until rest"
 "South Fork",5,"177/177",98,"16 cards","unchanged"
+"River Meadow (hazard)",5,"?",98,"16 cards","2 healing potions; max VITAE reduced until rest"
