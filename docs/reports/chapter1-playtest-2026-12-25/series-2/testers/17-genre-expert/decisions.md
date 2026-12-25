@@ -114,3 +114,9 @@
 
 ## The Keep Gate: The Paid Key turned in (quest step 3)
 - Serjeant Dunmore, paid Mirror Brooch and 20 XP. Keep gate sits past the causeway elite.
+
+## F18 The Saint Beneath, first try - LOSS (~13:39-13:48 UTC)
+- Boss shows 640 VITAE (docs/game-model.md says 320 at level 8).
+- Worked: stack Word+/Word (VULN 204%), Blood for Blood+ X15, Siphon+ LEECH, Mirror Brooch reflect, Rose Wrap thorns (the Saint lost ~48 in one turn to it).
+- Failed: Barnacle curses piled up (hand 5-6 curses, deck nearly gone), no damage left in hand; they could not be cleared (APPLY with a die returned them). Communion hit ~96.
+- Retry plan: full heal first, open with VULN and Blood for Blood, save Borrowed Light for Communion, avoid letting the fight run past ~6 turns.
