@@ -40,3 +40,6 @@ When tangled, FREE plays are refused; drag snaps back and the reason is ~9px red
 
 ## Delighted
 - TANGLE gloss is plain and clear (shot 087).
+
+## 12. With a die available, several cards stack up staged; labels overlap (sev 2) SEEN
+Screen: combat. Dragging more cards while one die is left stages all of them; three 20px-high "APPLY - FREE" buttons side by side (shot 096), target 92x20 (below 44). Fix: 44px buttons, one staged at a time.

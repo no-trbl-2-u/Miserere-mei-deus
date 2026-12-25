@@ -17,3 +17,9 @@ Options each turn: burst DEAL vs LEECH. LEECH every time (ignores WARD, never de
 
 ## D6. Card reward after Net-Mender
 Options: Scarred Resolve, Overflowing Cup, Deep Well. Took nothing (none help at full VITAE; lean deck). Again: yes.
+
+## D7. Level 2 point
+Options: Heart, Body, Mind. Heart (LEECH and THORNS scale on it; my engine). Again: yes.
+
+## D8. Fight 4 reward
+Options: Mended Wrath, Searing Mend, Thorn Lash. Took Thorn Lash (THORNS fits Rose Wrap). Again: yes.
