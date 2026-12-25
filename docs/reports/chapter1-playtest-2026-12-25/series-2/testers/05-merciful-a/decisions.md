@@ -21,3 +21,4 @@
 19. Route: sea cave -> Cave Face; the fishermen camp is behind the elite.
 20. Quest 1 turn-in: wore Ruby Signet (+5 Heart, scales MERCY/LEECH; adds Owed in Blood). Level-4 stats: +1 Heart, +1 Body.
 21. Reward 9 was all Blood Price (Ruby Signet worn shifted the guaranteed slot): took nothing. Keeping Signet for +5 Heart.
+22. Level 5: +1 Heart. Take nothing on a no-Merciful reward (rewards 9-11).
