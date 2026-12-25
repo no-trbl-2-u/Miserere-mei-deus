@@ -11,3 +11,4 @@
 6. [delight] The potion confirm shows VITAE before and after.
 7. [sev 2] Hazard: APPLY locks a card even if the die drag missed (no die on it). Expected: warn or allow undo. SEEN log 18:06 (River meadow), Unbroken Oath locked at 0/0. Fix: undo until CONFIRM.
 8. [sev 3] Hazard: dragging a die onto a staged card often fails silently (driver), and APPLY then locks the card unpowered. SEEN River meadow and Manor road, log 18:06-18:14. Touch behaviour not judged.
+9. [sev 4] Map: the western road (to the keep) is drawn starting at the windmill but is reachable only from the Gallows Crossroads. From the windmill every west node answers "No road reaches this". Cost this run about 25 minutes and a long detour through town. SEEN shots 014, 015, 038, 148; log 18:05-18:20. Fix: draw the road from the Gallows, clear of the windmill.
