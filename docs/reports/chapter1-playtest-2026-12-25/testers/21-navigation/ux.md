@@ -21,3 +21,5 @@
 | 12 | fight | overlapping hand: drag the visible strip of a card | a neighbouring card staged instead (Ward for Rose Wrap, Barnacle for Word) | 2 | 025 | wider exposed edge; hit-test to visible part |
 | 13 | fight | SCRAP zone visible | "drag a card onto SCRAP" appears, no SCRAP target seen | 2 | 050 | draw the target |
 | 14 | map | errand reminder says where next | after 2 fights still no direction; travel is guesswork | 3 | 058 | marker or "toward the harbour" |
+| 15 | map | health after a fight carries over visibly | fight ended at 147, map shows 134 with no explanation | 2 | 071 | show post-fight cost line |
+| 16 | fight | "Tangled" shown before I play | free plays fail; reason only after staging, small red text | 2 | 069 | show status on cards |
