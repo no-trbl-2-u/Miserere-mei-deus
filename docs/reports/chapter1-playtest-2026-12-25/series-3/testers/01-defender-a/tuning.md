@@ -1,0 +1,1 @@
+- [early] Six fights to level 2 (Quay-Crab, Coralback x2, Net-Mender): all won, 0-15 VITAE lost per fight, 7-10 turns each. Low danger, long. See fights.csv rows 1-6. Fight length drags once LEECH/THORNS are up.

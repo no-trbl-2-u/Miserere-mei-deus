@@ -23,3 +23,7 @@
 - Dawn Bulwark (RADIANCE 10 + GUARD 5), Purifying Light, Nothing Wasted (SACRIFICE global, wrong family). Took Dawn Bulwark (guard + heal).
 ## D12 Level 2 point
 - HEART (scales LEECH/THORNS/VULNERABLE) over BODY (+12 VITAE) and MIND (guard). Would repeat.
+## D13 Route
+- Walked back one hop (Harbour Steps -> Quay End) and went west to Crane Quay: the east road looked like the quest-4 bridge; quest 1 points past wrecks and ships.
+## D14 Reward 5
+- Scarred Resolve (GUARD = missing VITAE), Open Vein (SACRIFICE), Studded Guard (discard 1, GUARD 10, THORNS 3). Took Studded Guard. Would repeat.
