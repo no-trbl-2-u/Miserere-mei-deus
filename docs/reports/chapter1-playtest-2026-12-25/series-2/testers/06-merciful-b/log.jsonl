@@ -2296,3 +2296,13 @@
 {"t":"2026-12-25T12:41:07.265Z","screen":"/rest","action":"wait","args":["3000"]}
 {"t":"2026-12-25T12:41:07.320Z","screen":"/rest","action":"tap","args":["195","261"]}
 {"t":"2026-12-25T12:41:12.056Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:41:19.222Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:41:21.461Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:41:21.585Z","screen":"/exploration","action":"shot","args":["map","from-cliff"],"file":"shots/087-map-from-cliff.webp"}
+{"t":"2026-12-25T12:41:23.837Z","screen":"/exploration","action":"tap","args":["226","344"]}
+{"t":"2026-12-25T12:41:27.063Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:41:29.873Z","screen":"/exploration","action":"note","text":"Keep causeway elite: only road to the dark tower"}
+{"t":"2026-12-25T12:41:29.941Z","screen":"/exploration","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:41:35.156Z","screen":"/cutscene","action":"wait","args":["4500"]}
+{"t":"2026-12-25T12:41:35.222Z","screen":"/cutscene","action":"tap","args":["345","32"]}
+{"t":"2026-12-25T12:41:38.939Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
