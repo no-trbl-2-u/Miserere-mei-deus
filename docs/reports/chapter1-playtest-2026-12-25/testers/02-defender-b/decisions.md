@@ -50,3 +50,13 @@ D25 The Wrecker: "End your turn with GUARD up and it takes WARD instead" vs take
 D26 Wrecker reward: Blood for Blood / Steady Pulse / Absolve at Dawn / nothing. Picked nothing. Why: no Guard or Thorns card; did not want a second GLOBAL beside Rose Wrap (GUESS that they compete). Would do again: yes.
 
 D27 South Fork reward: Hastened Reckoning / Thorn Lash / Gather Thistles. Picked Thorn Lash (8 damage + 6 Thorns). Why: biggest Thorns source offered. Would do again: yes.
+
+D28 Walled Manor: rest 6 shillings (+53 VITAE). D29 Shop: Bulwark Mace (40, only Guard weapon), Hedge Strike (6, only Defender card), removed one Blow (5). D30 Smith: upgraded Hedge Strike (3/4/2 to 5/6/3). None tested in a fight.
+
+## How to play Chapter 1 my way
+1. Take every Thorns card; Rose Wrap first turn you can, then Briar Surge.
+2. Play Spiked Shell when Thorns is high; its doubling holds while Guard holds.
+3. No die? Play free anyway.
+4. Wrecker: if the screen says Guard gives him Ward, end the turn without Guard.
+5. Timed hazards: power the draw card first, check the die matches, never drag a negative card up.
+6. Manor: rest, buy the Bulwark Mace.
