@@ -71,3 +71,8 @@ Correction: the card actually added at Harbour Steps is Rummage, not Shared Mend
 - Rest: not used (full VITAE).
 ## Cliff Road rest (full VITAE)
 - Pick: Overflowing Cup+ -> ++ (DEAL 18, MERCY 7). Other: Sanctuary+ (guard not needed). Would repeat: yes.
+
+## Wreckmaster (Keep Causeway, elite)
+- Options: fight or turn back. Pick: fight at full VITAE; it is the only road to the Keep Gate (SEEN shot 126).
+- Turn 1: all four dice MISS; only FREE plays (SEEN). Later: MERCY stack, LEECH through WARD, Sanctuary vs UNBROKEN, Rummage to recover Grace Called Due, finisher. Won, VITAE 197/200. Would repeat: yes.
+- Reward: Stormcaller Staff to satchel (keep Opening Blade); card reward skipped (no Merciful card). Level 10: 2 points into Heart.
