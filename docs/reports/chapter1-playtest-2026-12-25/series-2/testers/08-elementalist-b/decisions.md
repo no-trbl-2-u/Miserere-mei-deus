@@ -45,3 +45,5 @@ Mercy: Finish (XP, elite relic roll). No relic. Reward: Steady Pulse, Blood for 
 Wear or satchel. Kept Opening Blade (2 Conviction per special feeds Open Hand). Satchel.
 ## D23 West Cliff Road rest
 Upgraded Weight of Grace (the MERCY finisher).
+## D24 The Half-Taken (Tide-Gate elite)
+Reward: rares, none Elementalist, no relic. Upgrade instead (Siphon++ LEECH 6).
