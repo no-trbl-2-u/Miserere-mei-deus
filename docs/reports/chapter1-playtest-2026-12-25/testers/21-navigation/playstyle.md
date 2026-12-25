@@ -31,3 +31,4 @@
 | 18 Riverbank | manor | preview |
 | 19 Manor Road | enter the manor | map art and road |
 | 20 Walled Manor | keep (bread passed through the keep gate) | smith line "serjeant passes bread through the keep gate to his son"; candle tally sent to keep |
+| 21 Back Lanes | unexplored north (church, lighthouse gold marker) | map only |

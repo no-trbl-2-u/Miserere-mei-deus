@@ -2642,3 +2642,83 @@
 {"t":"2026-12-25T10:08:02.053Z","screen":"/blacksmith","action":"wait","args":["2500"]}
 {"t":"2026-12-25T10:08:02.082Z","screen":"/blacksmith","action":"tap","args":["195","788"]}
 {"t":"2026-12-25T10:08:05.809Z","screen":"/blacksmith","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:08:12.205Z","screen":"/blacksmith","action":"tap","args":["195","165"]}
+{"t":"2026-12-25T10:08:15.438Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:08:17.265Z","screen":"/village","action":"tap","args":["195","788"]}
+{"t":"2026-12-25T10:08:21.464Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:08:22.107Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:08:24.656Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:08:25.144Z","screen":"/exploration","action":"shot","args":["map","after-manor"],"file":"shots/248-map-after-manor.webp"}
+{"t":"2026-12-25T10:08:29.768Z","screen":"/memoir","action":"tap","args":["175","811"]}
+{"t":"2026-12-25T10:08:32.359Z","screen":"/memoir","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:08:33.902Z","screen":"/memoir","action":"drag","args":["195","600","195","150","500"]}
+{"t":"2026-12-25T10:08:35.985Z","screen":"/memoir","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:08:36.921Z","screen":"/memoir","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T10:08:39.486Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:08:40.812Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T10:08:43.065Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:08:43.551Z","screen":"/exploration","action":"shot","args":["map","zoom-mid2"],"file":"shots/249-map-zoom-mid2.webp"}
+{"t":"2026-12-25T10:08:51.034Z","screen":"/exploration","action":"note","text":"walking north to unexplored town branch, step by step"}
+{"t":"2026-12-25T10:08:51.103Z","screen":"/exploration","action":"tap","args":["217","449"]}
+{"t":"2026-12-25T10:08:54.662Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:08:55.117Z","screen":"/exploration","action":"shot","args":["map","z-walk1"],"file":"shots/250-map-z-walk1.webp"}
+{"t":"2026-12-25T10:09:00.667Z","screen":"/exploration","action":"tap","args":["262","503"]}
+{"t":"2026-12-25T10:09:04.250Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:09:04.673Z","screen":"/exploration","action":"shot","args":["map","z-walk2"],"file":"shots/251-map-z-walk2.webp"}
+{"t":"2026-12-25T10:09:05.281Z","screen":"/exploration","action":"tap","args":["143","533"]}
+{"t":"2026-12-25T10:09:08.866Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:09:09.366Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:09:12.140Z","screen":"/exploration","action":"tap","args":["104","468"]}
+{"t":"2026-12-25T10:09:15.719Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:09:16.233Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:09:19.584Z","screen":"/exploration","action":"tap","args":["132","414"]}
+{"t":"2026-12-25T10:09:23.200Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:09:23.701Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:09:25.821Z","screen":"/exploration","action":"tap","args":["136","362"]}
+{"t":"2026-12-25T10:09:29.403Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:09:29.916Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:09:32.471Z","screen":"/exploration","action":"tap","args":["174","350"]}
+{"t":"2026-12-25T10:09:36.044Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:09:36.613Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:09:39.445Z","screen":"/exploration","action":"tap","args":["208","329"]}
+{"t":"2026-12-25T10:09:42.991Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:09:43.581Z","screen":"/exploration","action":"tap","args":["176","313"]}
+{"t":"2026-12-25T10:09:47.206Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:09:47.703Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:09:49.736Z","screen":"/exploration","action":"tap","args":["199","270"]}
+{"t":"2026-12-25T10:09:52.461Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:09:54.981Z","screen":"/exploration","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T10:09:55.481Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T10:09:55.481Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T10:10:00.711Z","screen":"/hazard","action":"wait","args":["5000"]}
+{"t":"2026-12-25T10:10:02.683Z","screen":"/hazard","action":"tap","args":["195","604"]}
+{"t":"2026-12-25T10:10:05.424Z","screen":"/hazard","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:10:05.620Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:10:09.906Z","screen":"/hazard","action":"note","text":"stage all force cards"}
+{"t":"2026-12-25T10:10:10.382Z","screen":"/hazard","action":"drag","args":["228","745","195","620","200"]}
+{"t":"2026-12-25T10:10:11.267Z","screen":"/hazard","action":"tap","args":["195","639"]}
+{"t":"2026-12-25T10:10:12.609Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T10:10:13.209Z","screen":"/hazard","action":"drag","args":["96","750","195","620","200"]}
+{"t":"2026-12-25T10:10:14.429Z","screen":"/hazard","action":"drag","args":["294","750","195","620","200"]}
+{"t":"2026-12-25T10:10:15.646Z","screen":"/hazard","action":"drag","args":["162","750","195","620","200"]}
+{"t":"2026-12-25T10:10:16.499Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:10:19.912Z","screen":"/hazard","action":"tap","args":["195","682"]}
+{"t":"2026-12-25T10:10:21.378Z","screen":"/hazard","action":"wait","args":["700"]}
+{"t":"2026-12-25T10:10:21.437Z","screen":"/hazard","action":"tap","args":["272","682"]}
+{"t":"2026-12-25T10:10:22.873Z","screen":"/hazard","action":"wait","args":["700"]}
+{"t":"2026-12-25T10:10:23.050Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:10:26.159Z","screen":"/hazard","action":"drag","args":["194","440","195","570","250"]}
+{"t":"2026-12-25T10:10:27.575Z","screen":"/hazard","action":"drag","args":["126","440","272","570","250"]}
+{"t":"2026-12-25T10:10:28.417Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:10:31.157Z","screen":"/hazard","action":"note","text":"no red die for Force cards; 18 unreachable; confirm"}
+{"t":"2026-12-25T10:10:31.199Z","screen":"/hazard","action":"shot","args":["fight","backlanes-stuck"],"file":"shots/252-fight-backlanes-stuck.webp"}
+{"t":"2026-12-25T10:10:31.241Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T10:10:34.481Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:10:38.673Z","screen":"/hazard","action":"shot","args":["reward","backlanes"],"file":"shots/253-reward-backlanes.webp"}
+{"t":"2026-12-25T10:10:38.739Z","screen":"/hazard","action":"tap","args":["195","656"]}
+{"t":"2026-12-25T10:10:39.200Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T10:10:39.201Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T10:10:42.830Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:10:43.389Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:10:45.928Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:10:46.361Z","screen":"/exploration","action":"shot","args":["map","at-backlanes"],"file":"shots/254-map-at-backlanes.webp"}
