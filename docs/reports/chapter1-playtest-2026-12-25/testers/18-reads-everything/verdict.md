@@ -1,5 +1,5 @@
 # Verdict (tester 18)
-Ending: stuck. Chapter 1 boss never reached. 12 fights, 12 wins, 0 defeats, about 2 h.
+Ending: stopped: series 1 closed by owner (already stuck). Chapter 1 boss never reached. 12 fights, 12 wins, 0 defeats, about 2 h.
 - Fun: 6/10
 - Clarity: 4/10
 - Difficulty: 3/10
