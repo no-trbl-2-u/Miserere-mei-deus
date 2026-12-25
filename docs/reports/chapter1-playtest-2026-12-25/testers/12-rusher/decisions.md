@@ -53,3 +53,6 @@
 - Forge: upgraded Forfeit Strike (16 to 22 deal, 5s) and honed the body die twice (3s each, now 1 boon, 4 mana, 1 miss). Best money spent. Again: yes.
 - Shop: did not buy Siphoning Blade (40s; kept Opening Blade, damage over healing). Removed Rose Wrap (5s): 3 VITAE a turn. Again: yes.
 - Declined Boat-Breaker's Hook (40s + my weapon).
+
+## Back Lanes hazard (timed)
+- Staged 4 cards, lost time on dice and APPLY. Fell short (66%): -4 VITAE, +8 XP, healing potion. Again: stage and Confirm quickly; learn APPLY first.
