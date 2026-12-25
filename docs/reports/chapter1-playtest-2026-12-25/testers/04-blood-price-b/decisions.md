@@ -43,3 +43,7 @@
 - Options: Repaid in Kind, Draw In, Scar Tissue. Took Scar Tissue. Again: yes. First Blood Price set offer came only after the Ruby Signet (GUESS on the cause).
 ## Pier End (treasure)
 - Card or goods. Goods taken by my tap error (greater healing potion, 8 shillings). Would take the card next time.
+## South Fork (Quay-Crab)
+- Blood for Blood +wild die X=12: 73 to 20 in one card. Again: yes. Scar Tissue unplayed: never needed guard.
+## Reward
+- "Blood Price set" offered Repaid in Kind, Grace Called Due (Mercy), Call Back a Kindness (Mercy). Took nothing. Would still.
