@@ -25,3 +25,5 @@
 - Momentum SURGE granting a GHOST die (fight 4) turned a hand into 3 paid plays; strong payoff.
 - Open Hand MERCY burst took Quay-Crab 59 to 5 in one foe turn (SEEN fight 1 T4). Clear payoff.
 | Map: black road to the keep starts at a node whose line runs under the windmill node; reads as starting at the windmill. No route to quest target (keep gate). Cost ~20 min | exploration | quest points the way | hunted by tapping | 3 | shots/142-map-windmill.webp | marker/highlight the next leg of the active quest |
+| Wreckmaster: MERCY cards heal the foe (178->186), which reads as a mistake while racing | combat | mercy feels like progress | HP bar goes back up | 2 | (log 14:0x) | show the mercy threshold on the foe bar |
+| Staging a card often grabs the neighbour when the hand fans 5+ cards | combat | drag the card touched | adjacent card staged/played FREE | 3 | shots/143 era, log | bigger separation / lift on touch before commit |
