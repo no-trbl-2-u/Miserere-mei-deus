@@ -5,3 +5,4 @@
 | 1 | Spare / Finish (Quay-Crab) | Spare | 1.5x shillings, saver | +9 shillings, Blow became Blow+, journal entry | Yes |
 | 2 | Siphon PAID vs Rose Wrap PAID (turn 1) | Siphon | LEECH bypasses WARD, no VITAE cost | LEECH did most of the damage | Yes |
 | 3 | Spare / Finish (Coralback) | Spare | shillings | +15 total | Yes |
+| 4 | Card reward: Scarred Resolve / Reclaim / Spite Growth / none | Reclaim | DEAL 3 and heal what landed; saver wants VITAE kept | taken | ? |

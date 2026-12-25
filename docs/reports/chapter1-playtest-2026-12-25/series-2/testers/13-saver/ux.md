@@ -3,3 +3,5 @@
 - [2] Fight hand: cards overlap, so a drag near a card edge grabs the neighbour. I meant to stage Word and played Rose Wrap FREE (SEEN log note "slip:", shots/013-014). Expected: an undo or a larger exposed strip per card. Fix: undo APPLY, or widen the grab area.
 - Delight: Spare paid a free card upgrade and a line about the crab (shots/016).
 - [3] Signature icon (bird, top left): a single tap cast The Open Hand at once, spending 4 Conviction and healing the foe 7. I tapped it to read it. Expected: read panel or confirm. Fix: confirm step or tap=read, drag=cast. (log: tap 44 170 in fight 2)
+- [2] Fight: with no die left, dragging a card up plays its FREE line at once; with dice left it only stages. Two behaviours for one gesture. Expected: one. (log, fight 3 turn 4)
+- [1] Fight: END did not register on the first tap twice right after a FREE play (fight 3, turns 5 and 7). Cause not known (GUESS: tap during card animation).
