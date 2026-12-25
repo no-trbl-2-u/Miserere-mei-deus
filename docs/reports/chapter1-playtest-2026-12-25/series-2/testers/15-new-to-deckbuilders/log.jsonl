@@ -1445,3 +1445,16 @@
 {"t":"2026-12-25T12:06:17.596Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:06:17.985Z","screen":"/exploration","action":"note","text":"nothing obviously better"}
 {"t":"2026-12-25T12:06:20.985Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:06:29.601Z","screen":"/character","action":"tap","args":["136","831"]}
+{"t":"2026-12-25T12:06:31.993Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:06:35.140Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T12:06:37.638Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:06:37.915Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T12:06:39.411Z","screen":"/character","action":"wait","args":["500"]}
+{"t":"2026-12-25T12:06:40.661Z","screen":"/character","action":"drag","args":["195","560","195","300","400"]}
+{"t":"2026-12-25T12:06:42.389Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:06:42.641Z","screen":"/character","action":"note","text":"L3: +1 BODY again for damage and VITAE"}
+{"t":"2026-12-25T12:06:42.976Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
+{"t":"2026-12-25T12:06:45.897Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:06:47.147Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T12:06:48.359Z","screen":"/exploration","action":"wait","args":["1000"]}
