@@ -2859,3 +2859,29 @@
 {"t":"2026-12-25T12:51:01.385Z","screen":"/character","action":"wait","args":["2000"]}
 {"t":"2026-12-25T12:51:02.150Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T12:51:04.605Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:51:08.840Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:51:11.582Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T12:51:11.952Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:51:17.137Z","screen":"/exploration","action":"tap","args":["106","358"]}
+{"t":"2026-12-25T12:51:19.602Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:51:22.274Z","screen":"/exploration","action":"note","text":"Lighthouse: quest 2 arrival"}
+{"t":"2026-12-25T12:51:22.732Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:51:28.464Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:51:31.207Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:51:32.838Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:51:32.943Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:51:34.568Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:51:34.671Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:51:36.294Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:51:36.405Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:51:41.137Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:51:43.642Z","screen":"/item-reward","action":"shot","args":["reward","siphoning-blade"],"file":"shots/099-reward-siphoning-blade.webp"}
+{"t":"2026-12-25T12:51:43.642Z","screen":"/item-reward","action":"note","text":"Siphoning Blade: Blood Price weapon (paid by quest 2)"}
+{"t":"2026-12-25T12:51:43.720Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T12:51:48.442Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:51:48.561Z","screen":"/quest","action":"shot","args":["quest","step2"],"file":"shots/100-quest-step2.webp"}
+{"t":"2026-12-25T12:51:48.590Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T12:51:52.682Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T12:51:56.407Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:51:56.508Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T12:52:01.459Z","screen":"/exploration","action":"wait","args":["4000"]}

@@ -57,3 +57,5 @@
 - Rest over upgrade: clear the scar and heal before the elite-marked tower road. Again: unsure.
 ## Lighthouse Path elite (Glass-Boy, 240)
 - Slow Drip++, Binding Vow, Word, Open Vein, Blood for Blood X=12, Siphon, Shared Wound (VULNERABLE 408%), Full Tally. About 5 rounds; VITAE 182 to 177. Again: yes. It was not dangerous at all.
+## Lighthouse
+- Siphoning Blade (HEAL 3 per DEAL) worn over Opening Blade; accepted step 3 (carry the key to the keep gate).
