@@ -3146,3 +3146,13 @@
 {"t":"2026-12-25T13:01:49.666Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T13:01:53.290Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T13:01:54.246Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:02:05.357Z","screen":"/exploration","action":"note","text":"reading red node"}
+{"t":"2026-12-25T13:02:05.431Z","screen":"/exploration","action":"tap","args":["183","255"]}
+{"t":"2026-12-25T13:02:08.505Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T13:02:09.527Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:02:39.841Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T13:02:41.911Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T13:02:42.302Z","screen":"/exploration","action":"note","text":"reading purple node west"}
+{"t":"2026-12-25T13:02:42.364Z","screen":"/exploration","action":"tap","args":["50","325"]}
+{"t":"2026-12-25T13:02:45.264Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T13:02:46.144Z","screen":"/exploration","action":"look","args":[]}
