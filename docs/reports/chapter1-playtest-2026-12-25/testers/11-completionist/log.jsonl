@@ -706,3 +706,13 @@
 {"t":"2026-12-25T09:10:04.929Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T09:10:09.575Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T09:10:10.019Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:10:20.077Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T09:10:20.543Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:10:24.079Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:10:24.504Z","screen":"/exploration","action":"shot","args":["map","foothills"],"file":"shots/042-map-foothills.webp"}
+{"t":"2026-12-25T09:10:26.570Z","screen":"/exploration","action":"tap","args":["92","424"]}
+{"t":"2026-12-25T09:10:30.142Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:10:34.120Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:10:39.848Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T09:10:39.934Z","screen":"/cutscene","action":"shot","args":["treasure","high-pass"],"file":"shots/043-treasure-high-pass.webp"}
+{"t":"2026-12-25T09:10:39.994Z","screen":"/cutscene","action":"look","args":[]}
