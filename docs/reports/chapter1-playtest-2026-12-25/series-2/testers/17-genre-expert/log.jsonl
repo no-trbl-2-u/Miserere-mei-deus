@@ -410,3 +410,58 @@
 {"t":"2026-12-25T11:36:28.010Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T11:36:28.012Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T11:36:31.401Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:36:37.614Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:36:39.861Z","screen":"/exploration","action":"tap","args":["232","555"]}
+{"t":"2026-12-25T11:36:41.581Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:36:44.057Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T11:36:45.524Z","screen":"/exploration","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:36:45.729Z","screen":"/exploration","action":"tap","args":["168","573"]}
+{"t":"2026-12-25T11:36:47.406Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:36:49.611Z","screen":"/exploration","action":"tap","args":["232","555"]}
+{"t":"2026-12-25T11:36:51.295Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:36:51.511Z","screen":"/exploration","action":"note","text":"Foothills hazard: XP and material, on way to coast"}
+{"t":"2026-12-25T11:36:51.799Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T11:36:56.521Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T11:36:58.256Z","screen":"/hazard","action":"shot","args":["node","hazard-intro"],"file":"shots/035-node-hazard-intro.webp"}
+{"t":"2026-12-25T11:36:58.342Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T11:37:01.095Z","screen":"/hazard","action":"wait","args":["2000"]}
+{"t":"2026-12-25T11:37:01.178Z","screen":"/hazard","action":"shot","args":["hazard","board"],"file":"shots/036-hazard-board.webp"}
+{"t":"2026-12-25T11:37:01.301Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T11:37:06.721Z","screen":"/hazard","action":"note","text":"timed: Iron Grip + Sure Footing draws the reserve"}
+{"t":"2026-12-25T11:37:07.576Z","screen":"/hazard","action":"drag","args":["195","750","195","530","500"]}
+{"t":"2026-12-25T11:37:08.712Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T11:37:09.593Z","screen":"/hazard","action":"drag","args":["291","760","195","530","500"]}
+{"t":"2026-12-25T11:37:10.931Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:37:13.925Z","screen":"/hazard","action":"note","text":"red die Iron Grip, gold die Sure Footing"}
+{"t":"2026-12-25T11:37:14.543Z","screen":"/hazard","action":"drag","args":["150","460","157","580","400"]}
+{"t":"2026-12-25T11:37:15.685Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T11:37:16.326Z","screen":"/hazard","action":"drag","args":["210","460","234","580","400"]}
+{"t":"2026-12-25T11:37:17.657Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:37:19.537Z","screen":"/hazard","action":"tap","args":["157","639"]}
+{"t":"2026-12-25T11:37:20.783Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T11:37:20.845Z","screen":"/hazard","action":"tap","args":["234","639"]}
+{"t":"2026-12-25T11:37:22.404Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:37:27.576Z","screen":"/hazard","action":"note","text":"short of 19 after locks; add both Hauls free (+2 each) then confirm"}
+{"t":"2026-12-25T11:37:28.175Z","screen":"/hazard","action":"drag","args":["96","760","195","530","300"]}
+{"t":"2026-12-25T11:37:29.213Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T11:37:29.842Z","screen":"/hazard","action":"drag","args":["228","760","195","530","300"]}
+{"t":"2026-12-25T11:37:31.178Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:37:31.263Z","screen":"/hazard","action":"shot","args":["hazard","before-confirm"],"file":"shots/037-hazard-before-confirm.webp"}
+{"t":"2026-12-25T11:37:32.982Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T11:37:35.904Z","screen":"/hazard","action":"note","text":"apply Haul; do not apply Turn the Stones"}
+{"t":"2026-12-25T11:37:35.919Z","screen":"/hazard","action":"tap","args":["234","639"]}
+{"t":"2026-12-25T11:37:37.156Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T11:37:37.792Z","screen":"/hazard","action":"drag","args":["228","760","195","530","300"]}
+{"t":"2026-12-25T11:37:39.027Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T11:37:40.814Z","screen":"/hazard","action":"note","text":"apply second Haul free"}
+{"t":"2026-12-25T11:37:40.842Z","screen":"/hazard","action":"tap","args":["195","785"]}
+{"t":"2026-12-25T11:37:42.380Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:37:42.456Z","screen":"/hazard","action":"shot","args":["hazard","locked-final"],"file":"shots/038-hazard-locked-final.webp"}
+{"t":"2026-12-25T11:37:44.157Z","screen":"/hazard","action":"note","text":"15/19, only a negative card left: confirm"}
+{"t":"2026-12-25T11:37:44.205Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T11:37:47.944Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:37:48.019Z","screen":"/hazard","action":"shot","args":["hazard","result"],"file":"shots/039-hazard-result.webp"}
+{"t":"2026-12-25T11:37:52.331Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T11:37:52.813Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T11:37:52.814Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T11:37:56.333Z","screen":"/exploration","action":"wait","args":["3000"]}

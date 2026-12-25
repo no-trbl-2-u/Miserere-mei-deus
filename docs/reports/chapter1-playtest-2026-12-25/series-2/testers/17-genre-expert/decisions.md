@@ -12,3 +12,7 @@
 - WARD 10 + Barnacle clause: I broke it with paid DEALs only when cheap; LEECH and VULN ignore the problem.
 - Dawn Bulwark paid with gold: heal plus damage. Momentum surge gave a ghost gold die which I put on Siphon. Surge (heart-body-mind) is worth ordering dice for.
 - Mercy check: Finish for XP and card pick. Offer (Salve, Briar Surge, Not Yet) was weak: took nothing to keep the deck thin.
+
+## H1 Foothills hazard (SEEN shots 035-039, log about 11:42)
+- 60s timer, goal 19. Put red die on Iron Grip (9) and gold on Sure Footing, APPLIED, then found it could not reach 19 (15/19, 78%). Would do differently: count all totals BEFORE pressing APPLY (locked cards cannot be moved); power Breakneck Haul or Iron Grip with the dice, not Sure Footing.
+- Failing cost only 1 VITAE and still gave 3 XP and a Minor potion. Risk is trivial: hazards are free value.

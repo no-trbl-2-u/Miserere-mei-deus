@@ -4,3 +4,5 @@
 - [2] A staged card cannot be dragged back off easily; dragging it down left it staged (SEEN southfork r4). Fix: visible X/cancel on the staged card.
 - [1] "Keeping" a die that can't be used ("unusable dice are discarded") is clear and good.
 - Delight: momentum surge and "MOMENTUM BROKEN" callouts teach the chain without a manual.
+- [2] Hazard: APPLY locks a card with no undo, under a 60s clock. Expected: undo until CONFIRM. SEEN 036-039.
+- [1] Hazard failure text "FELL SHORT / 78% OF THE GOAL / LOST -1 VITAE" is clear.
