@@ -4167,3 +4167,47 @@
 {"t":"2026-12-25T13:24:19.241Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T13:24:19.242Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T13:24:23.706Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:24:35.313Z","screen":"/exploration","action":"tap","args":["102","252"]}
+{"t":"2026-12-25T13:24:38.336Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:24:38.898Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:24:41.290Z","screen":"/exploration","action":"note","text":"Keep gate: turn in the Paid Key"}
+{"t":"2026-12-25T13:24:41.371Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T13:24:46.093Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:24:48.089Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T13:24:50.315Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:24:50.370Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T13:24:52.592Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:24:52.652Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T13:24:54.876Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:24:54.955Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T13:24:58.681Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:25:00.476Z","screen":"/quest","action":"tap","args":["288","633"]}
+{"t":"2026-12-25T13:25:04.204Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:25:04.322Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T13:25:06.060Z","screen":"/item-reward","action":"note","text":"Mirror Brooch fills the empty third relic slot: wear"}
+{"t":"2026-12-25T13:25:06.103Z","screen":"/item-reward","action":"tap","args":["195","647"]}
+{"t":"2026-12-25T13:25:10.329Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:25:12.240Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T13:25:15.967Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:25:16.064Z","screen":"/quest","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T13:25:19.295Z","screen":"/quest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:25:20.705Z","screen":"/quest","action":"tap","args":["195","722"]}
+{"t":"2026-12-25T13:25:24.719Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:25:25.431Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T13:25:28.982Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:25:31.743Z","screen":"/character","action":"note","text":"Two points into Heart for more VITAE before the boss"}
+{"t":"2026-12-25T13:25:31.812Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T13:25:34.890Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:25:35.238Z","screen":"/character","action":"tap","args":["354","247"]}
+{"t":"2026-12-25T13:25:36.852Z","screen":"/character","action":"wait","args":["600"]}
+{"t":"2026-12-25T13:25:37.204Z","screen":"/character","action":"tap","args":["354","247"]}
+{"t":"2026-12-25T13:25:38.820Z","screen":"/character","action":"wait","args":["600"]}
+{"t":"2026-12-25T13:25:40.101Z","screen":"/character","action":"drag","args":["195","420","195","120"]}
+{"t":"2026-12-25T13:25:42.602Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:25:43.324Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T13:25:47.300Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:25:51.710Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T13:25:55.164Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:25:55.474Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:25:57.990Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:25:58.511Z","screen":"/exploration","action":"look","args":[]}
