@@ -17,3 +17,12 @@ Staged Unbroken Oath + Iron Grip with the two dice (21), then Sure Footing and H
 Options: wear now / satchel. Picked: wear now (DEAL +2 while GUARD holds). Why: my deck has Wards. Takes off Opening Blade. Again: yes (GUESS).
 ## 9. Reward after Bilge-Stalker
 Options: Weight of Grace, Rummage, Barbed Wall. Picked: Barbed Wall (Guard 5, Thorns 3). Why: guard feeds the mace. Again: yes (GUESS).
+## 10. Reward at level 3
+Options: Grace Called Due, Spread the Mantle, Brimming. Picked: Grace Called Due (Mercy 9, bursts). Why: pairs with Overflowing Cup. Again: untested.
+
+## How to play Chapter 1 my way
+- Yellow die is wild; put it on the best card.
+- Blank dice: drag every card up for its free line.
+- Do not drag near Rose Wrap when no die fits.
+- Play Overflowing Cup while the foe is hurt for Mercy; Absolve at Dawn then deals damage each turn.
+- Keep Wards: Bulwark Mace adds damage while guard holds.
