@@ -60,7 +60,7 @@
 - Turned in, wore Ruby Signet (Blood Price, +5 Heart, Owed in Blood). Again: yes.
 
 ## River Meadow (hazard)
-- Force 18, Escape 10, 60 s. On the only road to the keep. Staged Unbroken (gold), Dead Man (red), a purple card; die drags did not attach, clock ran to 0:12. 20%, lost VITAE, max-VITAE scar, +27 XP, 2 potions. Again: stage every card first, ignore dice if they do not take on the first try.
+- Force 18, Escape 10, 60 s. On the road toward the manor. Staged Unbroken (gold), Dead Man (red), a purple card; die drags did not attach, clock ran to 0:12. 20%, lost VITAE, max-VITAE scar, +27 XP, 2 potions. Again: stage every card first, ignore dice if they do not take on the first try.
 
 ## Manor Road (hazard)
 - Force+Escape 13, 75 s. Staged one card at a time, yellow die on Breakneck Haul, blue on Headlong Dive, Read the ... CONVERT gave a new yellow die, spent on Turn The ... (free -2, powered +2). 13/13 with 0:31 left: +34 XP, potion, 12 shillings, no cost. Again: yes. Best hazard so far.
@@ -78,7 +78,7 @@
 - Upgrade over sleep (VITAE full). Siphon LEECH 4 to 5. Again: yes.
 
 ## Fight: The Half-Taken (elite, 286 VITAE, Keep Causeway)
-- Slow Drip+ T1, Siphon+, Rose Wrap, Uneven Trade (VULNERABLE), Full Tally+, Blood for Blood X=12 twice. LEECH passed 40. 6 rounds, never below 180. Misdrag once played Binding Vow. Again: yes.
+- Slow Drip+ T1, Siphon+, Rose Wrap, Uneven Trade (VULNERABLE), Full Tally+, Blood for Blood X=12 twice. LEECH passed 40. 5 rounds, never below 180. Misdrag once played Binding Vow. Again: yes.
 - Gear: Flame Guard to satchel (not my family).
 - Reward: second Open Vein over Steady Pulse, second Blood for Blood. Again: yes.
 
@@ -86,5 +86,13 @@
 - Mirror Brooch (MIND +5, Borrowed Light). Empty slot, wore it. Again: yes.
 
 ## Fight: The Saint Beneath (boss, 640 VITAE)
-- T1 Siphon+, Rose Wrap, guard. Then second Rose Wrap, Open Vein, Slow Drip+. LEECH: 13, 28, 33, 56. Blood for Blood X=12 and Full Tally+ as extras. About 9 rounds, never under 154 of 212. Barnacle junk only clogged the hand. Again: yes; the globals plus LEECH decide it, the rest is waiting.
+- T1 Siphon+, Rose Wrap, guard. Then second Rose Wrap, Open Vein, Slow Drip+. LEECH: 13, 28, 33, 56. Blood for Blood X=12 and Full Tally+ as extras. 10 rounds, never under 154 of 212. Barnacle junk only clogged the hand. Again: yes; the globals plus LEECH decide it, the rest is waiting.
 - Reward: Returned Twofold (Blood Price) over Reclaim and Overgrowth.
+
+## How to play Chapter 1 my way
+1. Keep Suppliant's Ring. Upgrade Siphon; play Slow Drip and Rose Wrap: LEECH and globals win long fights.
+2. At the Walled Manor smith, hone every die to one MISS, then temper. About 40 shillings.
+3. Remove Blow and Word.
+4. In each fight: globals, LEECH, then SACRIFICE finishers.
+5. Fight elites early for gear and XP. Read hazard card faces before spending dice.
+6. Quest 3: turn in at the Keep Gate. The road leaves from the node east of the windmill, not the windmill.

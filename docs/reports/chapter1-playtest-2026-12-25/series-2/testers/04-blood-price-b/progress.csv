@@ -31,3 +31,5 @@ stop,level,health,money,deck,relics_and_gear
 "West Cliff Road rest",9,201/201,66,"Siphon upgraded","unchanged"
 "Keep Causeway elite",10,206/206,93,"+Open Vein","+Flame Guard (satchel)"
 "Keep Gate (quest 3 done)",10,206/206,93,"unchanged","+Mirror Brooch (worn)"
+"Sea Keep (Saint Beneath beaten)",16,154/212,117,"+Returned Twofold","unchanged"
+"River Bridge (quest 4 turned in, end)",16,?,117,"unchanged","+Scavenger's Coat (satchel)"
