@@ -10,3 +10,6 @@
 | Fourth road | Harbour Steps / Crane Quay | Crane Quay | GUESS: "crane swings the wrecks' cargo", quest says past the wreck | Quay-Crab win | ? |
 | Fight 4 reward | Kind Cut / Searing Mend / Draw the Fever / nothing | Draw the Fever | second LEECH source | - | yes |
 | Level 2 point | Heart / Body / Mind | Heart | scales LEECH and VULNERABLE | 164 VITAE | yes |
+| The Wreck hazard | play it | staged by hand | only road | fell short 62%, -2 VITAE, +potion | - |
+| Moored Ship | Rest (+10) / Upgrade | Upgrade | at 154/164 | Draw the Fever+ | yes |
+| Upgrade | Siphon+ (LEECH 4 to 5) / Draw the Fever+ (DEAL +2, LEECH +1) / Blow+ | Draw the Fever+ | more total | - | yes |
