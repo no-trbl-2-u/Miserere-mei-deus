@@ -33,3 +33,5 @@ Clifftop Chapel, Force 19 + Escape 1. Confirmed at Force 12/19, Escape -2. Scree
 - Delight: mercy check dialog "It lies still and does not ask." and the spare screen. Spare silently swaps a deck card (Absolve at Dawn -> Shed the Shell); a player may lose a card they wanted (severity 2).
 
 - Chest "TAKE A CARD": the card is granted with no preview and no decline; got off-lane Bloodletting on a Merciful run (severity 2). Fix: show card before commit, or offer skip.
+
+- Momentum tutorial pops up whenever a tap lands on the wheel strip, which sits right where the APPLY button was a turn earlier; it reappeared 4 times (severity 2, SEEN Net-Mender and Wreckmaster). Fix: show once; move APPLY away from the wheel.

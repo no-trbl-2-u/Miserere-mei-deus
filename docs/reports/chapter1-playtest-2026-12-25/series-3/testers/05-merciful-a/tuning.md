@@ -10,3 +10,4 @@
 - Row 11 (Coralback, 140 VITAE, level 4): dead in 3 turns with no VITAE lost after honed dice; combat is trivial at this point (GUESS: dice honing + thin deck + MERCY burst).
 
 - Row 13 (Wrecker, elite, 240 VITAE): dead in 4 turns, VITAE 182 to 164. Its bait/GUARD mechanic never mattered. Easy (GUESS: MERCY burst outscales).
+- Saltwick pattern holds: with Vigil+ and Absolve up, an elite (264) never took VITAE below ~180 of 199 (SEEN). Elite danger low.

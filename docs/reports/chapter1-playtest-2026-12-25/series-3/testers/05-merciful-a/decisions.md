@@ -120,3 +120,9 @@
 ## D44 West Cliff Road rest
 - Options: sleep (VITAE already full) / upgrade. Pick: upgrade Vigil -> Vigil+ (MERCY 1->2, HEAL 1->3). Again? Yes.
 
+
+## D45 Keep Causeway, The Wreckmaster (elite, 264)
+- Plan: Vigil+ / Absolve / Steady Pulse globals, stack MERCY (Offer, Twin, Open Hand), Word+ VULNERABLE, Grace burst.
+- Result: won ~10 rounds. One burst 231 -> 113. Lowest VITAE ~183.
+- Again? Yes.
+## D46 Loot Humbling Rod -> satchel (not compared yet). D47 Level 8: card Absolve at Dawn, point HEART.
