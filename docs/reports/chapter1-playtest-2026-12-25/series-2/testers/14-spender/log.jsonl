@@ -3493,3 +3493,52 @@
 {"t":"2026-12-25T13:06:22.201Z","screen":"/cache","action":"look","args":[]}
 {"t":"2026-12-25T13:06:24.394Z","screen":"/cache","action":"tap","args":["195","798"]}
 {"t":"2026-12-25T13:06:27.364Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:06:48.193Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:06:50.387Z","screen":"/exploration","action":"note","text":"quest card: where do I turn in"}
+{"t":"2026-12-25T13:06:50.454Z","screen":"/memoir","action":"tap","args":["195","707"]}
+{"t":"2026-12-25T13:06:52.827Z","screen":"/memoir","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:06:53.249Z","screen":"/memoir","action":"look","args":[]}
+{"t":"2026-12-25T13:06:54.917Z","screen":"/story","action":"tap","args":["195","128"]}
+{"t":"2026-12-25T13:06:57.151Z","screen":"/story","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:06:57.282Z","screen":"/story","action":"look","args":[]}
+{"t":"2026-12-25T13:07:02.878Z","screen":"/story","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T13:07:05.099Z","screen":"/story","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:07:05.126Z","screen":"/story","action":"note","text":"walk back down toward the hamlet, then try the unvisited western node for the keep gate"}
+{"t":"2026-12-25T13:07:05.131Z","screen":"/story","action":"tap","args":["195","397"]}
+{"t":"2026-12-25T13:07:06.659Z","screen":"/story","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:07:06.781Z","screen":"/story","action":"look","args":[]}
+{"t":"2026-12-25T13:07:09.808Z","screen":"/story","action":"drag","args":["195","200","195","800","200"]}
+{"t":"2026-12-25T13:07:11.035Z","screen":"/story","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:07:11.406Z","screen":"/story","action":"drag","args":["195","200","195","800","200"]}
+{"t":"2026-12-25T13:07:12.935Z","screen":"/story","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:07:13.064Z","screen":"/story","action":"look","args":[]}
+{"t":"2026-12-25T13:07:14.778Z","screen":"/story","action":"tap","args":["42","19"]}
+{"t":"2026-12-25T13:07:16.639Z","screen":"/memoir","action":"wait","args":["1000"]}
+{"t":"2026-12-25T13:07:17.013Z","screen":"/memoir","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T13:07:19.439Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:07:20.154Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:07:23.149Z","screen":"/exploration","action":"note","text":"step 1 back: switchbacks"}
+{"t":"2026-12-25T13:07:23.193Z","screen":"/exploration","action":"tap","args":["198","351"]}
+{"t":"2026-12-25T13:07:26.051Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:07:26.647Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:07:28.676Z","screen":"/exploration","action":"note","text":"step 2 back: hamlet rise"}
+{"t":"2026-12-25T13:07:28.729Z","screen":"/exploration","action":"tap","args":["235","408"]}
+{"t":"2026-12-25T13:07:31.697Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:07:32.169Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:07:34.874Z","screen":"/exploration","action":"note","text":"step 3 back: hamlet"}
+{"t":"2026-12-25T13:07:34.922Z","screen":"/exploration","action":"tap","args":["143","443"]}
+{"t":"2026-12-25T13:07:37.806Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:07:38.275Z","screen":"/exploration","action":"note","text":"peek the unvisited western node"}
+{"t":"2026-12-25T13:07:38.338Z","screen":"/exploration","action":"tap","args":["64","454"]}
+{"t":"2026-12-25T13:07:40.730Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:07:41.218Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:07:43.320Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:07:47.045Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:07:47.182Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T13:07:48.874Z","screen":"/cache","action":"shot","args":["cache","boat-sheds"],"file":"shots/098-cache-boat-sheds.webp"}
+{"t":"2026-12-25T13:07:48.874Z","screen":"/cache","action":"note","text":"spender takes the goods"}
+{"t":"2026-12-25T13:07:48.899Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T13:07:52.127Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:07:52.265Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T13:07:54.491Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T13:07:57.910Z","screen":"/exploration","action":"wait","args":["2500"]}

@@ -30,3 +30,4 @@ stop,level,health,money,deck,relics_and_gear
 "Hamlet Rise (battle on keep road)",8,168/230,125,"as before","as before"
 "Tower Switchbacks (hazard: 13/17 fell short, -1, +1 potion)",8,153/230,125,"as before","as before"
 "Old Watchtower (treasure: +12, 2 healing potions)",8,153/230,137,"as before","as before + 2 healing potions"
+"Boat Sheds (treasure: +12, 1 healing potion)",8,153/230,149,"as before","as before + healing potion"
