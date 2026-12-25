@@ -62,3 +62,15 @@
 - Why: screen says nothing about what a stat does. Only visible effect: max VITAE (BODY +12 per point, HEART +6). Saver wants the biggest cushion.
 - Happened: VITAE 146/158 -> 218/230, level 7.
 - Again: yes, and at level 2, not level 6. SEEN shots 285-290.
+
+## River Bridge (main road east)
+- Options: travel / back. Pick: travel (quest marker).
+- Happened: cutscene with Tolliver Pease; bridge stays chained; new quest "The Saint Beneath": go under the keep. +20 XP, Scavenger's Coat listed. SEEN shot quest-saint-beneath.
+
+## How to play Chapter 1 my way
+1. Keep the deck small. Refuse reward cards.
+2. Upgrade Blow and Siphon at the rest stop. Let LEECH stack; it wins long fights.
+3. Spend stat points at every level up, all BODY. The badge is small; check the character screen. COMMIT is below the fold.
+4. Against Coralback: spend BODY dice on cards to knock Barnacles off early; ward only against attacks.
+5. Open the combat LOG (bottom-left) when a curse card makes no sense.
+6. Preview a new road before travelling. Keep money and potions.

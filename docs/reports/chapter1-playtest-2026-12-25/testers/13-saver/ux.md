@@ -47,3 +47,10 @@
 - Happened: banner; report shows only "play() request was interrupted by a call to pause()" (audio). Headless build, so GUESS that real devices may differ.
 - Shot: shots/288-crash-banner-after-reload.webp
 - Fix: do not count a rejected audio play() as a crash.
+
+## 25. Black roads west of the windmill did not respond (severity 2)
+- Screen: /exploration.
+- Expected: a preview, or a reason.
+- Happened: taps on the dark nodes toward the ruined castle did nothing. GUESS: locked or not adjacent; I may also have mis-aimed. Not verified as a bug.
+- Shot: shots/299-map-castle-roads.webp
+- Fix: show a locked message.
