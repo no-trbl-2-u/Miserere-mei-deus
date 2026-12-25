@@ -2729,3 +2729,69 @@
 {"t":"2026-12-25T10:15:32.262Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T10:15:32.263Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:15:35.977Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:15:47.184Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:15:49.882Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:15:50.485Z","screen":"/exploration","action":"shot","args":["map","cliff"],"file":"shots/105-map-cliff.webp"}
+{"t":"2026-12-25T10:15:50.650Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:15:53.857Z","screen":"/exploration","action":"tap","args":["76","370"]}
+{"t":"2026-12-25T10:15:56.520Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:15:57.997Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T10:15:59.753Z","screen":"/exploration","action":"wait","args":["700"]}
+{"t":"2026-12-25T10:16:00.199Z","screen":"/exploration","action":"tap","args":["168","354"]}
+{"t":"2026-12-25T10:16:02.837Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:16:06.734Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T10:16:08.455Z","screen":"/exploration","action":"wait","args":["700"]}
+{"t":"2026-12-25T10:16:08.915Z","screen":"/exploration","action":"tap","args":["76","370"]}
+{"t":"2026-12-25T10:16:11.556Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:16:12.562Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:16:15.314Z","screen":"/exploration","action":"shot","args":["map","cliffroad-inn"],"file":"shots/106-map-cliffroad-inn.webp"}
+{"t":"2026-12-25T10:16:15.314Z","screen":"/exploration","action":"note","text":"Rest stop at the Cliff Road (shillings available)"}
+{"t":"2026-12-25T10:16:15.999Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:16:20.239Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:16:20.468Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T10:16:22.790Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:16:24.458Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:16:24.636Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:16:28.881Z","screen":"/rest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:16:29.085Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:16:31.790Z","screen":"/rest","action":"shot","args":["rest","sleep-or-work"],"file":"shots/107-rest-sleep-or-work.webp"}
+{"t":"2026-12-25T10:16:31.790Z","screen":"/rest","action":"note","text":"VITAE 170/194: upgrade instead of resting (24)"}
+{"t":"2026-12-25T10:16:31.948Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T10:16:34.735Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:16:34.891Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:16:39.202Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T10:16:40.848Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:16:41.029Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T10:16:42.674Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:16:47.549Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T10:16:49.198Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:16:49.383Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T10:16:51.028Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:16:51.235Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T10:16:52.889Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:16:53.119Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T10:16:54.766Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:16:54.965Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T10:16:56.643Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:16:59.939Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T10:17:01.615Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:17:01.802Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T10:17:03.451Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:17:03.647Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T10:17:05.289Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:17:07.332Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T10:17:08.981Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:17:12.534Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T10:17:14.187Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:17:14.401Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T10:17:16.047Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:17:18.025Z","screen":"/rest","action":"shot","args":["rest","upgrade-hunker"],"file":"shots/108-rest-upgrade-hunker.webp"}
+{"t":"2026-12-25T10:17:18.025Z","screen":"/rest","action":"note","text":"Upgrade Hunker Down: Guard 8 -> 11"}
+{"t":"2026-12-25T10:17:18.102Z","screen":"/rest","action":"tap","args":["HOLD"]}
+{"t":"2026-12-25T10:17:21.351Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:17:25.778Z","screen":"/rest","action":"hold","args":["195","666","2000"]}
+{"t":"2026-12-25T10:17:29.015Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:17:29.114Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:17:34.168Z","screen":"/rest","action":"shot","args":["rest","upgraded"],"file":"shots/109-rest-upgraded.webp"}
+{"t":"2026-12-25T10:17:34.260Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:17:37.882Z","screen":"/exploration","action":"wait","args":["2500"]}

@@ -43,3 +43,5 @@
 ## D22 Reward: Purifying Light / Sanctuary / Overflowing Cup -> nothing (Merciful, not Defender). Ascend: Body 6.
 ## D23 Fight Bilge-Stalker L6 (156): same plan
 - Reflect + thorns: 120 to 82 in one foe turn. 7 foe turns. Won at 170/194 (healed by Siphon/leech).
+## D24 Cliff Road rest: REST (+24 VITAE) or UPGRADE A CARD
+- Upgraded Hunker Down (Guard 8 to 11); VITAE 170/194 did not need rest. Options seen: Spiked Shell, Briar 8 to 9, Riposte 6 to 8, Bristling 4 to 6, Blow 5 to 7. SEEN shots/107, 108. Again: maybe Bristling.

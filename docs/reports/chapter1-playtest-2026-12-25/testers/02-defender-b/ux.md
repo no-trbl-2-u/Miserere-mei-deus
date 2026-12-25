@@ -21,3 +21,4 @@
 15. [2] Combat: a drag sometimes opens the MOMENTUM help instead (the APPLY button and the momentum row share the same strip). Fix: move the help behind its (i) only.
 16. [3] Hazard: 60-second timer starts on the first sight of a new screen with new rules (two meters, dice colour matching, "convert", cards dragged up). No way to read the cards at leisure; card text about 8 px. shots/093. Fix: start the timer on the first card drag, or no timer the first time.
 17. [2] Hazard: no visible cue which die colour fits which card; a die dropped on a wrong card just returns. shots/093.
+18. [2] Upgrade picker: a row of 54px round icons with no names; you must tap each to learn which card it is, and it wraps around with no count. shots/108.
