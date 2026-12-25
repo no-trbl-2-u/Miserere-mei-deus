@@ -599,3 +599,59 @@
 {"t":"2026-12-25T09:07:14.456Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T09:07:16.685Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T09:07:16.820Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:07:21.972Z","screen":"/exploration","action":"tap","args":["124","310"]}
+{"t":"2026-12-25T09:07:24.204Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:07:24.317Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:07:26.790Z","screen":"/exploration","action":"note","text":"Manor Road: play a hazard normally"}
+{"t":"2026-12-25T09:07:26.867Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:07:31.579Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:07:31.624Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:07:33.519Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T09:07:35.038Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:07:35.103Z","screen":"/hazard","action":"shot","args":["hazard","manor-road-round"],"file":"shots/064-hazard-manor-road-round.webp"}
+{"t":"2026-12-25T09:07:35.141Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:07:38.884Z","screen":"/hazard","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:07:38.941Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:07:44.828Z","screen":"/hazard","action":"note","text":"Read the Wind + gold die: converts blank die to wild"}
+{"t":"2026-12-25T09:07:45.466Z","screen":"/hazard","action":"drag","args":["195","768","195","590"]}
+{"t":"2026-12-25T09:07:46.789Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T09:07:46.844Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:07:50.432Z","screen":"/hazard","action":"drag","args":["302","434","194","545"]}
+{"t":"2026-12-25T09:07:51.755Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T09:07:51.827Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T09:07:53.347Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:07:53.409Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:07:56.533Z","screen":"/hazard","action":"note","text":"blue on Headlong (+4), converted gold on Breakneck (+3)"}
+{"t":"2026-12-25T09:07:57.183Z","screen":"/hazard","action":"drag","args":["224","760","150","590"]}
+{"t":"2026-12-25T09:07:58.203Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T09:07:58.832Z","screen":"/hazard","action":"drag","args":["146","760","260","590"]}
+{"t":"2026-12-25T09:08:00.052Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T09:08:00.105Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:08:05.548Z","screen":"/hazard","action":"note","text":"4+4+3+2 = 13 exactly: stage Breakneck, power all three"}
+{"t":"2026-12-25T09:08:06.199Z","screen":"/hazard","action":"drag","args":["140","750","330","590"]}
+{"t":"2026-12-25T09:08:07.317Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T09:08:07.983Z","screen":"/hazard","action":"drag","args":["196","436","192","545"]}
+{"t":"2026-12-25T09:08:09.007Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T09:08:09.631Z","screen":"/hazard","action":"drag","args":["124","432","268","545"]}
+{"t":"2026-12-25T09:08:10.850Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T09:08:10.906Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:08:14.348Z","screen":"/hazard","action":"drag","args":["264","432","364","545"]}
+{"t":"2026-12-25T09:08:15.567Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T09:08:15.621Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:08:19.682Z","screen":"/hazard","action":"drag","args":["264","432","310","545"]}
+{"t":"2026-12-25T09:08:20.901Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T09:08:20.954Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:08:22.595Z","screen":"/hazard","action":"note","text":"13/13, confirm"}
+{"t":"2026-12-25T09:08:22.651Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T09:08:28.380Z","screen":"/hazard","action":"wait","args":["5000"]}
+{"t":"2026-12-25T09:08:28.436Z","screen":"/hazard","action":"shot","args":["hazard","manor-road-result"],"file":"shots/065-hazard-manor-road-result.webp"}
+{"t":"2026-12-25T09:08:28.470Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T09:08:30.828Z","screen":"/hazard","action":"note","text":"breaker: reload on hazard reward before CLAIM"}
+{"t":"2026-12-25T09:08:33.497Z","screen":"/hazard","action":"reload","args":[]}
+{"t":"2026-12-25T09:08:36.505Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:08:37.313Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T09:08:39.340Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:08:39.450Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T09:08:42.194Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:08:42.314Z","screen":"/inventory","action":"shot","args":["bag","after-manor-reload"],"file":"shots/066-bag-after-manor-reload.webp"}
+{"t":"2026-12-25T09:08:42.404Z","screen":"/inventory","action":"look","args":[]}

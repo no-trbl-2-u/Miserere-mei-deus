@@ -2,3 +2,5 @@
 | screen | expected | happened | sev | shot | fix |
 |---|---|---|---|---|---|
 | map | tapping any node previews it | a visited adjacent node moves at once, no TRAVEL HERE | 2 | 045 | same confirm for every node, or a visible mark |
+| hazard | 75 s timer generous enough to read | cards show only numbers, no card text or which die fits; needed image reading; APPLY per card unclear | 2 | 064, 065 | label colour and die fit on each card |
+Delight: the converted-die combo to hit 13 exactly; story prose per place.
