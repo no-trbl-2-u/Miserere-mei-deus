@@ -41,3 +41,5 @@ Read the Wind + die first (converts the blank face), then Iron Grip + die, Dead-
 Picked Heart (+6 max VITAE). MERCY and RADIANCE cards scale with it. Level 3 came from the hazard XP.
 ## Coralback (Upper Town)
 Cracking Swing+ (168% VULNERABLE) after dice on Draw and Twin, momentum surge twice. Won, 176/176. Took no card (deck large enough).
+## Level 4 ascend
+Heart again (max VITAE up). Bilge-Stalker at level 6, 117 VITAE: hardest so far, ~8 rounds, no damage taken, took no card.
