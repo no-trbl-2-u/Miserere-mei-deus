@@ -16,3 +16,4 @@
 ## H1 Foothills hazard (SEEN shots 035-039, log about 11:42)
 - 60s timer, goal 19. Put red die on Iron Grip (9) and gold on Sure Footing, APPLIED, then found it could not reach 19 (15/19, 78%). Would do differently: count all totals BEFORE pressing APPLY (locked cards cannot be moved); power Breakneck Haul or Iron Grip with the dice, not Sure Footing.
 - Failing cost only 1 VITAE and still gave 3 XP and a Minor potion. Risk is trivial: hazards are free value.
+- High Pass cache: took goods (Healing Potion + 6 sh) over a card: deck stays thin.

@@ -465,3 +465,19 @@
 {"t":"2026-12-25T11:37:52.813Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T11:37:52.814Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T11:37:56.333Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:38:01.089Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:38:03.959Z","screen":"/exploration","action":"tap","args":["166","550"]}
+{"t":"2026-12-25T11:38:05.667Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:38:07.673Z","screen":"/exploration","action":"note","text":"treasure cache: free value"}
+{"t":"2026-12-25T11:38:07.976Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T11:38:12.710Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T11:38:14.186Z","screen":"/cache","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T11:38:17.911Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:38:17.982Z","screen":"/cache","action":"shot","args":["node","treasure"],"file":"shots/040-node-treasure.webp"}
+{"t":"2026-12-25T11:38:20.070Z","screen":"/cache","action":"note","text":"goods over card: chance of lane weapon/armor, keeps deck thin"}
+{"t":"2026-12-25T11:38:20.086Z","screen":"/cache","action":"tap","args":["376","535"]}
+{"t":"2026-12-25T11:38:22.815Z","screen":"/cache","action":"wait","args":["2000"]}
+{"t":"2026-12-25T11:38:22.880Z","screen":"/cache","action":"shot","args":["reward","goods"],"file":"shots/041-reward-goods.webp"}
+{"t":"2026-12-25T11:38:25.229Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T11:38:28.673Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:38:29.214Z","screen":"/exploration","action":"look","args":[]}
