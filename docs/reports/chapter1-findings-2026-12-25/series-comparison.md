@@ -33,49 +33,52 @@ Two comparisons, kept apart:
 | Verdict medians: fun, clarity, difficulty | 6, 4, 3 | README |
 | Verdicts naming "say where to go" in their top three | 19 of 24 | README |
 
-## Adjustments
+## Adjustments (series 2, final)
 
-| # | Adjustment | Measure | S1 | S2 unchanged | S2 changed | Verdict | Confidence |
+| # | Adjustment | Measure | S1 | S2 unchanged (12) | S2 changed (12) | Verdict | Confidence |
 |---|---|---|---|---|---|---|---|
-| A1 | Barnacles capped at 3 in hand | largest pile at the Saint; Saint result | 15 on the Coralback; Saint 0 of 2 | 7, 7, 5 to 6, 3 to 4, 3, 3; Saint 5 of 6 (17 lost with 5 in hand; 19 won at 20 VITAE with 7) | never above 3; Saint 8 of 8 | better: removes the dead hand; makes an easy boss easier | 80 |
-| A2 | Fight shows the Barnacle's real text | what the detail says | "minor for now" | "minor for now" | the real rule | works as text; the card face still says ": utility" and still offers a dead APPLY | 85 |
-| A3 | Quest lines name the cave, camp and Lighthouse | chapter finished; key or further; ended stuck | 0; 4 of 24; 9 | 5 of 12; 8 of 12; 1 (15) | 7 of 12; 12 of 12; 0 | better, modest; muddied by the lead's help to both halves after 13:00 | 60 |
-| A4 | Elites two levels higher | fights costing over 15% of VITAE | 5 of about 42 | 0 of 34 | 2 of 41 (both the Wrecker) | no clear change: elites are no threat at either level | 80 |
-| A5 | COMMIT fixed on screen | testers hunting for COMMIT | 23 of 24 | 10 of 12 | 0 of 12 | better; side effect: footer clips the last stat row | 90 |
+| A1 | Barnacles capped at 3 in hand | Saint first try; defeats; largest pile | 0 of 2; 3; 15 | 6 of 10; 3 (all with 5 or more Barnacles); 7 | 11 of 11; 0; 3 | better | 90 |
+| A2 | Fight shows the Barnacle's real text | what the detail says; testers who still try to play it | "minor for now" | "minor for now"; 5 | the rule; 4 | better as text, not enough: the card still offers APPLY | 80 |
+| A3 | Quest lines name the cave, camp and Lighthouse | finished; ended stuck on the map; verdicts naming "finding the way" | 0; 9; 19 of 24 | 9; 2 (15, 23); 11 of 12 | 11; 1 (24); 11 of 12 | better, modest: testers quote it, and still lose time where it names nothing | 60 |
+| A4 | Elites two levels higher | VITAE lost per elite, median; fights over 15%; rounds | about 3%; 5 of 42; 2 to 22 | 0%; 0 of 42; 8 | 2.5%; 3 of 42; 8 | no clear change | 85 |
+| A5 | COMMIT fixed on screen | testers hunting for COMMIT | 23 of 24 | 10 of 12 | 0 of 12 | better; clips the last stat row | 95 |
 
-Read at evidence `5e17721`, 2 h 40 min into series 2. Not final: 17 is preparing a retry; eight testers have no verdict.
+Read at evidence `87a6d8f`, series 2 complete. Twelve single plays a side by AI testers: patterns, not rates.
+
+Series 3 keeps A1, A2, A3 (extended) and A5 (corrected), drops A4, adds two signposting changes for all 24 and two danger changes for the odd-numbered half. See `adjustments/series-3.md`.
 
 ## The Saint in series 2
 
-| Half | Fights | Won first try | VITAE left, median | Rounds, median | Largest Barnacle pile |
-|---|---|---|---|---|---|
-| Unchanged | 6 | 5 | 105 of about 200 (winners: 159, 124, 142, 85, 20) | 10 | 7 |
-| Changed | 8 | 8 | 104 of about 210 (174, 138, 125, 110, 98, 97, 93, 84) | 10 | 3 |
+| Half | Reached | Won first try | Defeats | Stalled | VITAE left when won first try, median | Largest Barnacle pile |
+|---|---|---|---|---|---|---|
+| Unchanged | 10 | 6 | 3 (05, 13, 17) | 1 (09) | 133 of about 200 | 7 |
+| Changed | 11 | 11 | 0 | 0 | 125 of about 210 | 3 |
 
-Against the provisional yardstick (about 70% wins counting one retry), told players win 13 of 14 on the first try. The Saint has 640 VITAE and no way to stop thorns, leech and stacked VULNERABLE, which did most of the damage in 9 of 14 fights. Fourteen single plays by AI testers: a pattern, not a rate.
+Against the provisional yardstick (about 70% counting one retry): unchanged 8 of 10 within two tries; changed 11 of 11 on the first. The cap removes the only thing that beat anyone. Without it the Saint is near the yardstick, by a cause players called unfair ("unfair", 13; "unfair stretch", 03).
 
-## Verdicts in series 2 so far
+## Verdicts in series 2
 
-| Half | Verdicts | Fun | Clarity | Difficulty | Most-named change |
-|---|---|---|---|---|---|
-| Unchanged | 8 | 6 | 4 | 3 | map and quest direction, 7 of 8 |
-| Changed | 8 | 6 | 4.5 | 3 | map and quest direction, 7 of 8; balance 5 of 8 |
-| S1, all | 24 | 6 | 4 | 3 | say where to go, 19 of 24 |
+| Half | Fun | Clarity | Difficulty | Finding the way | Fight balance | Barnacles |
+|---|---|---|---|---|---|---|
+| Unchanged (12) | 6 | 4 | 3 | 11 | 6 | 4 |
+| Changed (12) | 6 | 4.5 | 3 | 11 | 9 | 0 |
+| S1 (24) | 6 | 4 | 3 | 19 | 8 | 4 |
 
-The adjustments did not move the scores. In the changed half nobody names Barnacles or COMMIT; balance moves up.
+Medians, then the number of verdicts naming each theme in their top three. The adjustments took Barnacles and COMMIT off the list; they did not move the scores.
 
 ## Knowing how to play (S1 against the S2 unchanged half)
 
-| Measure | S1 (24, about 2 hours) | S2 unchanged (12, 2 h 40 min) |
+| Measure | S1 (24, about 2 hours) | S2 unchanged (12, about 3 hours) |
 |---|---|---|
-| Finished the chapter | 0 | 5 of 12 |
-| Key or further | 4 of 24 | 8 of 12 |
-| Defeats | 3 | 1 |
-| Saint fights won | 0 of 2 | 5 of 6 |
-| Elite fights costing over 15% | 5 of about 42 | 0 of 34 |
+| Finished the chapter | 0 | 9 of 12 |
+| Ended stuck on the map | 9 | 2 |
+| Defeats | 3 | 3 |
+| Saint first try | 0 of 2 | 6 of 10 |
+| Elite fights over 15% of VITAE | 5 of about 42 | 0 of 42 |
+| Hazard tries cleared | 21 of about 110 | about 3 of 58 |
 | Hunting for COMMIT | 23 of 24 | 10 of 12 |
 | Fun, clarity, difficulty (median) | 6, 4, 3 | 6, 4, 3 |
 
-Knowing the rules turns a chapter nobody finished into one most can finish, and removes what little danger there was. It does not make it more fun or clearer by the testers' own scores.
+Knowing the rules turns a chapter nobody finished into one most finish, and makes fights safer still. It does not teach hazards, find COMMIT, or raise the scores.
 
-Caution: the lead edited the how-to-play sheet during series 2 (11:26, 12:59, 13:01 UTC), adding the road to the camp and map rules, and sent some stuck testers back. Both halves got it, so the comparison between halves holds; the S1 comparison is partly the sheet.
+Caution: S2 ran an hour longer than S1. The how-to-play sheet included the road to the camp from 11:25 UTC and gained map rules at 13:00; the lead reports that several testers saw the later lines only after their runs ended. Both halves had the same sheet.

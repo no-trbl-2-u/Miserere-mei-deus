@@ -25,4 +25,5 @@
 - Update (e446b9f): final count: 3 defeats (13 Coralback; 04 and 22 the Saint), all three with a hand of Barnacles.
 - Update (2965330): S2, 1 h 45 min: about 310 fights in both halves, no defeat.
 - Update (5e17721): S2, 2 h 40 min: about 390 fights, one defeat (17, the Saint, unchanged half).
+- Update (87a6d8f): S2 final: about 430 card fights, 3 defeats, all at the Saint in the unchanged half. Difficulty median 3 in both halves; fight balance is in the top three of 6 unchanged-half and 9 changed-half verdicts.
 - Against it: one tester, one foe, played by hand; an opening fight is a tutorial. Too few plays to judge. Whether VITAE refills after a fight or THORNS upkeep was simply healed is not yet known.

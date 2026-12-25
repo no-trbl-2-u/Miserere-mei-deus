@@ -3,7 +3,7 @@
 - Series: S1
 - Where: character screen, "The ledger opens" (level 2).
 - What happens: after spending the point the screen shows HEART, BODY, MIND, "MAX VITAE +12" and RESET, then empty space down to the nav bar. COMMIT and "keep deliberating" are further down a scroll nothing hints at; the tester first took it for a dead button. The only stated effect of any stat is max VITAE (HEART +6, BODY +12, MIND +6).
-- Testers: 23 of 24 (S1).
+- Testers: S1: 23 of 24. S2 unchanged: 10 of 12. S2 changed (footer): 0 of 12.
 - Severity: 3
 - Confidence: 95
 - Proof: [shot 103](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/103-character-points-spent-no-commit.webp) (points 0/1 spent, no commit control on screen, about 250 px of empty space above the nav bar); [ux.md 18, 20](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md); [decisions.md 17](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/decisions.md).
@@ -15,4 +15,5 @@
 - Update (4dd810e): 13 reloaded, thinking the screen was broken ([13 shot 287](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/4dd810e/docs/reports/chapter1-playtest-2026-12-25/testers/13-saver/shots/287-ascend-commit-button-invisible.webp)). Five verdicts name it.
 - Update (8bb90a7): S2: 10 of 12 in the unchanged half again report COMMIT below the fold (01 and 17 lost a level-2 commit; 13 "the screen looks finished"). No tester in the changed half reports it. [06 shot 034](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/8bb90a7/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/06-merciful-b/shots/034-levelup-ascend.webp) (changed half, opened by the watcher): COMMIT is on screen; the fixed footer now cuts the lower edge of the MIND row and hides MAX VITAE and RESET until scrolled. No tester noticed.
 - Update (5e17721): S2: 09 (unchanged) "below the fold with no hint ... HOWTOPLAY warned; without it I would have left". Still no complaint in the changed half.
+- Update (87a6d8f): S2 final: unchanged half 10 of 12 report COMMIT below the fold ("nothing visible below MIND", 17); changed half 0 of 12. [02 shot 033](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/87a6d8f/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/02-defender-b/shots/033-levelup-first.webp) shows the footer on screen with the MIND row's lower edge cut.
 - Against it: the tester found COMMIT after a wait (shot 107), so it is not a blocker. A person scrolls by habit more readily than a driver does.

@@ -435,6 +435,18 @@ Third read of series 2 (S2), 2 h 40 min in. Read through a Sonnet digest (16 pic
 | [17 shots/148-boss-turn-dire-33vitae.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/5e17721/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/17-genre-expert/shots/148-boss-turn-dire-33vitae.webp) | F37, P15 |
 | [19 shots/157-boss-allbarnacle.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/5e17721/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/19-small-phone/shots/157-boss-allbarnacle.webp) | F37 |
 
+## Evidence (S1), commit 87a6d8f
+
+Last read of series 2 (S2). Read through a Sonnet digest of all 24 final verdicts and every Saint fight (about 40 pictures opened by it); the watcher opened U13/145 and U21/079.
+
+| Source | Used by |
+|---|---|
+| [02 shots/033-levelup-first.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/87a6d8f/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/02-defender-b/shots/033-levelup-first.webp) | F09, P02 |
+| [05 shots/146-bug-five-barnacles.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/87a6d8f/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/05-merciful-a/shots/146-bug-five-barnacles.webp) | F37 |
+| [09 shots/149-fight18-start-saint.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/87a6d8f/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/09-cautious/shots/149-fight18-start-saint.webp) | F46 |
+| [13 shots/145-barnacle-softlock.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/87a6d8f/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/13-saver/shots/145-barnacle-softlock.webp) | F37, P15 |
+| [21 shots/079-map-zoom-windmill.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/87a6d8f/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/21-navigation/shots/079-map-zoom-windmill.webp) | F47 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |

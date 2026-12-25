@@ -8,23 +8,21 @@ Everything below is series 1 (S1) unless marked.
 
 ## State of Chapter 1 today
 
-Series 1 (S1) is complete: 24 AI testers, about 2 hours each, about 330 card fights, about 110 hazard tries. The owner closed it at 10:31 UTC, which stopped most runs. Series 2 started at 11:23 UTC: odd-numbered testers play today's game, even-numbered play it with adjustments A1 to A5 (`adjustments/series-2.md`), all told how to play.
+Two series are read in full; series 3 is next. Series 1 (S1): 24 AI testers, not told how to play, about 2 hours. Series 2 (S2): 24 told how to play, 12 on today's game and 12 with five adjustments, about 3 hours.
 
-Nobody finished the chapter. Three reached the boss quest (04, 10, 22); two played the Saint out and both lost with a hand of Barnacles (04, 22); eighteen never left quest step 1. Verdicts: fun 5 to 7, clarity 2 to 5, difficulty 2 to 5 (median 6, 4, 3).
+S1: nobody finished; 18 of 24 never left quest step 1. S2: 20 of 24 finished. Scores did not move: fun 6, clarity 4, difficulty 3 in S1 and in both halves of S2.
 
-What works: art, writing and voices (nearly every verdict); the town; Spare/Finish; the MERCY burst and the momentum surge; hazards once learned.
+What works: art, writing and voices; the town; Spare/Finish; the MERCY burst; the Saint as a set piece.
 
-What is broken:
-- The questline does not say where to go (F16, F39): 19 of 24 put it in their top three changes.
-- Barnacles fill the hand without limit (F37): all three defeats of the series, both boss fights included.
-- COMMIT at level up is off screen (F09): 23 of 24.
-- The fight is hard to read (F01, F02, F20, F32): 15 verdicts.
-- Hazards are untaught: 21 of 110 tries cleared (F05).
-- Placeholder text, a false crash screen that can trap, and Back or reload losing progress (F23, F08, F28).
+What is broken, in order:
+- Finding the way (F16, F39, F45, F47): top complaint of 19 of 24 in S1 and 22 of 24 in S2. Told players still lose 15 to 40 minutes at the sea cave, the keep road and the last turn-in; 4 ended stuck.
+- Barnacles fill the hand (F37): every defeat in both series (6) came with five or more in hand. Capped at 3: no defeat, Saint 11 of 11.
+- No danger (F03, F14, F34): about 760 fights, 6 defeats. 84 elite fights in S2, median VITAE lost 0%. Thorns, leech and stacked VULNERABLE win alone.
+- COMMIT off screen (F09): 23 of 24, then 10 of 12; with a fixed footer, 0 of 12.
+- Hazards untaught (F05): about 9 of 111 cleared in S2 even with the rules.
+- Fight hard to read; placeholder text; false crash screen; Back, reload and the smith exit lose progress (F01, F02, F23, F08, F28, F38).
 
-Difficulty: no tester lost a damage race. Elites cost 12% of VITAE or less in most of 42 fights, all won first try (F14). Leech, thorns, mercy and Blood for Blood each win alone (F34). Against the provisional yardsticks fights are far too safe; the Saint is two attempts, both ended by the lock, and cannot be judged as a fight.
-
-Not ready for outside players: they would be lost on the map and, if they got there, locked out at the boss.
+Not ready for outside players: an untold player does not get out of the first quest step.
 
 ## Pitches, ranked (effect against effort)
 
@@ -98,7 +96,9 @@ P05, P07, P08, P09, P11, P12 touch the fight screen, which is out of bounds for 
 | F42 | At 360x740 a bought weapon cannot be equipped | 4 | 90 | 1 of 1 |
 | F43 | Small items: one-tap removal, X picker, upgrade picker, shop detail, duplicate quest weapon, wrong victory text | 1-3 | 20-95 | 19 |
 | F44 | Beating the Saint pays 1,280 XP, level 8 to 15 in one step (S2) | 2 | 85 | 12 |
-| F45 | No chapter-end screen; the turn-in place is not named (S2) | 3 | 85 | 12 |
+| F45 | No chapter-end screen; "Ready to turn in" names no place (S2) | 3 | 90 | 20 finished; 7 misled |
+| F46 | A healing deck can neither win nor lose the Saint (S2) | 3 | 70 | 2 |
+| F47 | The keep road is drawn through the windmill but does not join it (S2) | 3 | 80 | 7 to 9 |
 
 Files: `findings/FNN-*.md`.
 
@@ -141,7 +141,7 @@ Screenshots opened: 29 by the watcher, 128 more by a Sonnet reader that digested
 
 ## Evidence commit last read
 
-`5e17721` (2026-12-25 13:58 UTC). Series 2 is running: 14 Saint fights (13 won first try; the one loss is in the unchanged half, with five Barnacles in hand); 12 testers finished the chapter; 16 verdicts. Series 2 numbers are in `series-comparison.md`.
+`87a6d8f` (2026-12-25 15:10 UTC), first line `STATUS: SERIES 2 COMPLETE`. Series 2 read in full. `adjustments/series-3.md` is `STATUS: READY`.
 
 ## Still unknown
 
@@ -172,5 +172,5 @@ The owner asked the playtest session for two more series after the first, each r
 - Out of bounds for adjustments (relayed): fight screen and hazard screen designs, secrets, backend, save format.
 - Every finding, pitch and count is labelled by series (S1, S2, S3). `series-comparison.md` compares the series; `walkthrough.md` is the morning walk-through, most valuable first.
 - Update (owner, 10:45 UTC, relayed): series 1 is being closed with most testers cut off partway. Series 2 is split: 12 testers on today's game, 12 on the game with `adjustments/series-2.md`, all 24 told how to play. Compare the two halves to judge the adjustments, and S1 with the unchanged half to judge what knowing the game does. Series 3 (the playtest session's suggestion, the owner left its design to that session): all 24 play with only the adjustments that beat the unchanged half; if fewer than 6 testers met the Saint in series 2, reaching and fighting him comes first; this watcher may write a better design into `adjustments/series-3.md` with its reason.
-- `adjustments/series-2.md` is `STATUS: READY` (11:20 UTC, after the last full read of series 1). `series-comparison.md` and `walkthrough.md` are started. The lead applied A1 to A5 as five commits on `playtest/chapter-1-s2-2026-12-25` (`6a96eb5`; 7 files, the ones named in the adjustments file). Series 2 folders: `series-2/testers/`; odd numbers unchanged, even numbers changed; testers are not told which.
+- `adjustments/series-2.md` is `STATUS: READY` (11:20 UTC, after the last full read of series 1). `adjustments/series-3.md` is `STATUS: READY` (15:35 UTC). It asks for a split again: all 24 get the kept fixes (K1 to K6); odd-numbered testers also get two danger changes (D1, D2). A4 is dropped. `series-comparison.md` and `walkthrough.md` hold the series 2 results. The lead applied A1 to A5 as five commits on `playtest/chapter-1-s2-2026-12-25` (`6a96eb5`; 7 files, the ones named in the adjustments file). Series 2 folders: `series-2/testers/`; odd numbers unchanged, even numbers changed; testers are not told which.
 - Stop clock: 3 hours without a commit inside a series; 8 hours between a `SERIES N COMPLETE` and the next series' first commit (watcher default).
