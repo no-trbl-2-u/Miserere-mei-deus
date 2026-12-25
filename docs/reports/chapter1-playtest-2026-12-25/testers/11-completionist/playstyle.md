@@ -7,3 +7,4 @@ Defaults taken: only one character offered (The Chosen); new game on page I.
 How the plan changed: hold-to-inspect before travel; Merciful MERCY/RADIANCE cards plus globals; took fewer cards late.
 Unfinished: chapter boss, harbour quests and several west nodes (last seen: Crane Quay, not entered). Main errand (the boat's men) still open.
 fights.csv rounds: counted from END taps in log.jsonl.
+stopped: series 1 closed by owner
