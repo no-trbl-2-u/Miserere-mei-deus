@@ -63,3 +63,4 @@ Left it in the satchel: Opening Blade's +2 Conviction special fuels The Open Han
 24. River Meadow hazard (on the only road to the keep). Force 18 / Escape 10, 60 s. Played by hand: 6 cards, 2 dice. Fell short (55%), -5 VITAE, got 18 XP and a Greater Healing Potion. Again: no choice about taking it; would stage Unbroken Oath first.
 25. Manor Road hazard (on the road to the keep). Goal F+E 13, 75 s. Fell short at 92%, nothing lost, +18 XP and a Minor Healing Potion. Again: yes.
 26. Riverbank cache: goods (Greater Healing Potion + 6 sh) over a card; deck at 16. Again: yes.
+27. West Cliff Road camp: upgrade a card over +5 VITAE. Pick Crack the Armour (VULNERABLE 75 -> 105%). The card carousel on a 360 px screen needed about 10 taps to find it. Again: yes.
