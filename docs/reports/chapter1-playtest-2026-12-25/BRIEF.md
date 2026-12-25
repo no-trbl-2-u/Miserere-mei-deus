@@ -35,7 +35,7 @@ If the push is refused for permission (not for being behind), say so in your fin
 
 ## Your folder `docs/reports/chapter1-playtest-2026-12-25/testers/NN-name/`
 
-- `playstyle.md`: who I am, my plan, how it changed; model you run as; start and end time; how it ended (finished / three defeats by X / stuck / time)
+- `playstyle.md`: who I am, my plan, how it changed; model you run as (call the `get_session` tool with no id if you have it; write `session_context.model` and `external_metadata.last_served_model`, else your configured model); start and end time; how it ended (finished / three defeats by X / stuck / time)
 - `log.jsonl`: written by the driver (every action, with time and screen)
 - `decisions.md`: a decision manual. For each real choice: the options, what I picked, why, what happened, whether I would do it again. End with "how to play Chapter 1 my way"
 - `fights.csv`: `foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger`
