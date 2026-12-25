@@ -5589,3 +5589,20 @@
 {"t":"2026-12-25T14:24:10.825Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T14:24:14.066Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T14:24:14.184Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:24:20.205Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T14:24:23.959Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:24:24.110Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:24:26.305Z","screen":"/exploration","action":"tap","args":["108","362"]}
+{"t":"2026-12-25T14:24:31.574Z","screen":"/exploration","action":"wait","args":["4500"]}
+{"t":"2026-12-25T14:24:31.790Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:24:33.791Z","screen":"/item-reward","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T14:24:39.510Z","screen":"/item-reward","action":"wait","args":["5000"]}
+{"t":"2026-12-25T14:24:43.643Z","screen":"/item-reward","action":"shot","args":["lighthouse","reward-blade-bought-was-not-worn"],"file":"shots/146-lighthouse-reward-blade-bought-was-not-worn.webp"}
+{"t":"2026-12-25T14:24:43.673Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T14:24:48.388Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T14:24:50.093Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T14:24:54.809Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T14:24:57.431Z","screen":"/exploration","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T14:25:02.166Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T14:25:02.299Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T14:25:06.084Z","screen":"/inventory","action":"wait","args":["3000"]}

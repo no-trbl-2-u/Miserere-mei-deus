@@ -21,3 +21,5 @@
 ## Routing
 - (3) Quest banner says "Find the men of the boat" but the map gives no way to tell which node or which road leads to them; path lines appear only near visited nodes. About 40 minutes of walking. SEEN shots/110, 115, 140. Fix: a quest hint naming a direction or road.
 - (3) Map stops taking taps after leaving a village until page reload (third time, Walled Manor). SEEN log.
+
+- (3) The Siphoning Blade I bought at Walled Manor (40 shillings) was never worn: the shop gave no equip prompt, and I found out only when the lighthouse reward offered a second copy saying it would take off Bulwark Mace. Fights 13-16 were fought without it. SEEN shots (lighthouse reward). Fix: offer "wear now" on purchase.
