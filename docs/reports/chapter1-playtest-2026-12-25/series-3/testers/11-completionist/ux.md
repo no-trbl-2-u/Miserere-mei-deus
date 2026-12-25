@@ -58,3 +58,4 @@
 | Story reader | close it after scrolling down | BACK sits only at the top of the scroll and scrolls away; no tab bar, so at the bottom there is no visible way out | 2 | see output at 19:00 | pin BACK |
 | Map travel | walking back from the far sea cave to the Lighthouse | dozens of single hops; only some nodes (villages, uncleared) show a name or TRAVEL HERE; no way to name a cleared node or see which are neighbours; took ~10 minutes | 3 | shots/146-149 | name label on tap for any node; fast travel to any cleared node |
 | Card reward | pick a rare card | card text is unreadably small at 390 wide and a long press selects the card without enlarging it | 3 | log line "take Steady Pulse" | tap/hold to zoom |
+| Keep road | walk the black road to the Keep Gate | tap does nothing, no panel, no reason | 4 | shots/149 (road), bugs.md B4 | say why a road is shut, or open it |

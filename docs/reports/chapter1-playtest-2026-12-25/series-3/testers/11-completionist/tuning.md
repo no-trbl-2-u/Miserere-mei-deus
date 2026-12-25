@@ -20,3 +20,6 @@
 
 ## T7 Potions never needed
 - By the Watchtower: 9+ healing, 5+ minor, 4 greater potions, none used in 3 hours; VITAE stayed above 70%. Treasure potions feel like filler.
+
+## T8 The elite rematch was the only close fight
+- Glass-Boy rematch, 240 VITAE, level 8: I kept 205+ VITAE, but a large attack was signalled with the foe at 3 VITAE. Row "rematch on Lighthouse Path".

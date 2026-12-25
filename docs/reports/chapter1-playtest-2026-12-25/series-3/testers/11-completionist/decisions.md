@@ -95,3 +95,15 @@ D29. Glass-Boy elite came back on the Lighthouse Path: fought it (XP, completion
 D30. Level 9 reward: took Steady Pulse (safety net for the boss). Card text on reward screen is too small to read at 390 wide.
 D31. Level 9 points: HEART +1 (9), BODY +1 (8). VITAE max 236.
 D32. Accepted "The Paid Key" (step 3): carry it to the keep gate. 150-screenshot cap reached; rest of run logged from look images and see output.
+
+D33. Black road to the keep refused every tap. Reloaded once (driver command, save kept), tried again, refused. Every other node on the map was already visited, so this is the "truly stuck" stop.
+
+## How to play Chapter 1 my way (completionist)
+1. Walk each branch to its end before taking the quest step. Read the story entries in the Book of Deeds.
+2. Build on LEECH (Siphon, Draw the Fever), Word for VULNERABLE, thorns (Hedge Strike, Thorn Lash, Rose Wrap). Forfeit Strike finishes.
+3. Buy or keep the Siphoning Blade. It removed almost all danger from then on.
+4. Keep the deck near 17; skip weak rewards.
+5. Spend level points mostly on HEART.
+6. To find the fishermen: The Wreck, then east to the Moored Ship, then up to the Sea Cave Mouth.
+7. Elites come back; they are worth the XP.
+8. Keep Gate: I did not get in. No route to advise.
