@@ -2,3 +2,4 @@ stop,level,health,money,deck,relics_and_gear
 Gallows Crossroads (Quay-Crab),1,151/158,6,"Chosen opening deck, 10 cards","Suppliant's Ring, Opening Blade, Bracing Coat (assumed from game model, not yet checked on screen)"
 Field Road (Coralback),1,155/158,12,"10 cards","unchanged"
 Quay End (Net-Mender),1,?,21,"10 cards",unchanged
+Crane Quay (Quay-Crab),2,160/164,30,"11 cards (+Draw the Fever); Heart 8",unchanged
