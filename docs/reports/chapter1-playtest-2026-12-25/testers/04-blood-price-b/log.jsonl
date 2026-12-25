@@ -4104,3 +4104,45 @@
 {"t":"2026-12-25T10:40:41.600Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:40:46.025Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T10:40:46.364Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:40:53.145Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T10:40:55.658Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:40:56.466Z","screen":"/character","action":"tap","args":["✠ ASCEND"]}
+{"t":"2026-12-25T10:40:58.907Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:40:59.201Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T10:41:01.066Z","screen":"/character","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:41:02.196Z","screen":"/character","action":"drag","args":["195","500","195","200","400"]}
+{"t":"2026-12-25T10:41:04.039Z","screen":"/character","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:41:04.595Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
+{"t":"2026-12-25T10:41:08.100Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:41:08.281Z","screen":"/character","action":"note","text":"Level 9: +1 BODY"}
+{"t":"2026-12-25T10:41:08.326Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T10:41:10.873Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:41:11.116Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:41:13.591Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:41:13.992Z","screen":"/exploration","action":"tap","args":["101","252"]}
+{"t":"2026-12-25T10:41:16.919Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:41:17.409Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:41:19.031Z","screen":"/exploration","action":"tap","args":["72","352"]}
+{"t":"2026-12-25T10:41:22.447Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:41:24.921Z","screen":"/exploration","action":"note","text":"Keep Gate with the Paid Key"}
+{"t":"2026-12-25T10:41:25.238Z","screen":"/quest","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:41:28.975Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:41:29.020Z","screen":"/quest","action":"driver-error","error":"no visible text \"SKIP\"","line":"note \"Keep Gate with the Paid Key\"; tap \"TRAVEL HERE\"; wait 3000; tap \"SKIP\"; wait 3000; shot quest keep-gate-key; see; look"}
+{"t":"2026-12-25T10:41:30.842Z","screen":"/quest","action":"tap","args":["72","352"]}
+{"t":"2026-12-25T10:41:34.079Z","screen":"/quest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:41:34.127Z","screen":"/quest","action":"driver-error","error":"no visible text \"TRAVEL HERE\"","line":"tap 72 352; wait 2500; tap \"TRAVEL HERE\"; wait 4000; see; look"}
+{"t":"2026-12-25T10:41:38.842Z","screen":"/quest","action":"tap","args":["72","352"]}
+{"t":"2026-12-25T10:41:42.082Z","screen":"/quest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:41:44.158Z","screen":"/quest","action":"shot","args":["quest","keep-gate-key"],"file":"shots/156-quest-keep-gate-key.webp"}
+{"t":"2026-12-25T10:41:44.251Z","screen":"/quest","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T10:41:48.980Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:41:49.052Z","screen":"/item-reward","action":"shot","args":["quest","keep-gate-after"],"file":"shots/157-quest-keep-gate-after.webp"}
+{"t":"2026-12-25T10:41:49.165Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T10:41:52.224Z","screen":"/item-reward","action":"note","text":"Mirror Brooch into empty slot (Defender, but free stats)"}
+{"t":"2026-12-25T10:41:52.295Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T10:41:57.024Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:41:57.094Z","screen":"/quest","action":"shot","args":["quest","after-brooch"],"file":"shots/158-quest-after-brooch.webp"}
+{"t":"2026-12-25T10:41:57.198Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T10:42:00.814Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T10:42:04.550Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:42:04.679Z","screen":"/quest","action":"look","args":[]}

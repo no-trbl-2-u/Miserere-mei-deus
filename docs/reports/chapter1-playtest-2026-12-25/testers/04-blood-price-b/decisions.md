@@ -81,3 +81,5 @@
 ## The Keep Causeway again: The Wreckmaster (264, SEEN shots/152-154)
 - The same node held a second elite on the way back to turn in the key. Fought it: 8 rounds, barnacle cards clog the hand late.
 - Two Blood for Blood+ did ~200 of 264. Reward: Open Vein. Again: yes.
+## Keep Gate
+- Turned in the Paid Key: Mirror Brooch (Defender relic, +5 Mind). Wore it (second slot empty; nothing given up). Accepted "The Saint Beneath".
