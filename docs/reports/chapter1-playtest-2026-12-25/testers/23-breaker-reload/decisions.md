@@ -4,3 +4,4 @@
 - Damage-over-time from Siphon (LEECH) finished the fight while dice were dead. Would repeat.
 - Manor Road hazard (13 needed): Read the Wind + gold die first (turns the blank die wild), then power all three others. Exactly 13, cleared: +5 XP, 2 potions, 12 shillings. Would repeat.
 - Treasure: took "a card" at Riverbank; lost it to a test reload. Normally: card, deck is all basics.
+- Walled Manor: bought Cracking Swing (6), upgraded it (5): biggest hit in the deck. Would repeat.
