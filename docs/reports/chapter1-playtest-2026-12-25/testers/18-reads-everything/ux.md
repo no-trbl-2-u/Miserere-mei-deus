@@ -54,3 +54,4 @@
 43. SEEN shots/114. Quest card art crops the figure's head (also "The Saint Beneath" frame). Sev 1.
 44. SEEN shots/114. "Bring: The Paid Key" with no hint where it is; not added to Errands (GUESS, checked later). Sev 2.
 45. SEEN. Delight: the lighthouse log cutscene ("Remark the hand." / "The town pays him four shillings a week to write it.") is the best writing in the chapter.
+46. SEEN. Net-Mender victory text repeats word for word ("It takes very little...") on the second Net-Mender, although the pier cutscene describes a different drowned man. Sev 2.
