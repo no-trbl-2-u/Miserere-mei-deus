@@ -37,3 +37,6 @@
 
 33. Rest, upgrade picker. Preview shows one change (e.g. "THORNS 3 → 4") while the card face shows THORNS 6. I cannot tell which line is upgraded. Severity 2. Fix: show the whole card before and after.
 34. Walking back. After the quest step, returning to the Keep Gate took about 14 single-road taps through cleared nodes, each needing a recentre to see where I was. Severity 2. Fix: tap any cleared node to walk there.
+
+35. Combat. Siphon+ (LEECH 10, heart die, APPLY) left the hand against The Half-Taken and neither the foe's 104 VITAE nor mine (185/194) changed. No message said why. Severity 3. Fix: show a floating number or "blocked".
+36. Combat. Keywords and banners ("low tide: VULNERABLE 25%", "UNSEIZABLE", counter "3 of 5") appear as tiny text/icons with no explanation on screen. Severity 2. Fix: tap-to-explain chip.
