@@ -2933,3 +2933,22 @@
 {"t":"2026-12-25T18:11:10.395Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T18:11:12.635Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T18:11:13.175Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:11:19.105Z","screen":"/exploration","action":"tap","args":["108","356"]}
+{"t":"2026-12-25T18:11:21.997Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T18:11:23.004Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:11:25.177Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:11:29.921Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:11:30.107Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:11:34.852Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:11:34.950Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T18:11:37.251Z","screen":"/item-reward","action":"shot","args":["quest","siphoning-blade-reward"],"file":"shots/139-quest-siphoning-blade-reward.webp"}
+{"t":"2026-12-25T18:11:37.404Z","screen":"/quest","action":"doubletap","args":["195","499"]}
+{"t":"2026-12-25T18:11:41.130Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:11:41.207Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:11:44.783Z","screen":"/quest","action":"doubletap","args":["288","798"]}
+{"t":"2026-12-25T18:11:49.508Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:11:49.607Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:11:52.105Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:11:56.242Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:11:57.153Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T18:11:59.720Z","screen":"/character","action":"wait","args":["1500"]}
