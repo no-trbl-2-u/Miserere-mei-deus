@@ -48,3 +48,5 @@
 
 D25 The Wrecker: "End your turn with GUARD up and it takes WARD instead" vs take the hit. Picked no-guard turns while it showed the line, guard only on attack turns. Why: Thorns (up to 12) answered every hit. Happened: one Guard turn gave it 30 WARD; killed in 10 rounds, HP low point 122/194. Would do again: yes.
 D26 Wrecker reward: Blood for Blood / Steady Pulse / Absolve at Dawn / nothing. Picked nothing. Why: no Guard or Thorns card; did not want a second GLOBAL beside Rose Wrap (GUESS that they compete). Would do again: yes.
+
+D27 South Fork reward: Hastened Reckoning / Thorn Lash / Gather Thistles. Picked Thorn Lash (8 damage + 6 Thorns). Why: biggest Thorns source offered. Would do again: yes.
