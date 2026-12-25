@@ -2100,3 +2100,80 @@
 {"t":"2026-12-25T17:52:46.501Z","screen":"/inventory","action":"tap","args":["EQUIP · REPLACE BRACING COAT"]}
 {"t":"2026-12-25T17:52:49.402Z","screen":"/inventory","action":"wait","args":["2000"]}
 {"t":"2026-12-25T17:52:50.011Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T17:53:04.491Z","screen":"/inventory","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:53:07.431Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:53:07.696Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:53:10.111Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:53:10.587Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:53:13.595Z","screen":"/exploration","action":"tap","args":["244","370"]}
+{"t":"2026-12-25T17:53:16.500Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:53:20.167Z","screen":"/exploration","action":"pinch","args":["195","420","0.4"]}
+{"t":"2026-12-25T17:53:23.095Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:53:23.437Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:53:29.209Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:53:31.622Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:53:33.416Z","screen":"/exploration","action":"drag","args":["195","250","195","500","600"]}
+{"t":"2026-12-25T17:53:35.838Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:53:36.289Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:53:40.225Z","screen":"/exploration","action":"tap","args":["247","600"]}
+{"t":"2026-12-25T17:53:43.125Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:53:43.705Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:53:46.744Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:53:49.155Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:53:49.470Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:53:53.143Z","screen":"/exploration","action":"tap","args":["247","366"]}
+{"t":"2026-12-25T17:53:57.085Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:53:57.416Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:54:02.337Z","screen":"/exploration","action":"note","text":"harbour town is a dead end; back to the town gate"}
+{"t":"2026-12-25T17:54:02.408Z","screen":"/exploration","action":"tap","args":["287","477"]}
+{"t":"2026-12-25T17:54:06.343Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:54:06.616Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:54:09.112Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:54:09.418Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:54:12.159Z","screen":"/exploration","action":"tap","args":["234","329"]}
+{"t":"2026-12-25T17:54:15.163Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:54:17.674Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:54:22.408Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:54:22.450Z","screen":"/hazard","action":"driver-error","error":"no visible text \"SKIP\"","line":"tap \"TRAVEL HERE\"; wait 4000; tap \"SKIP\"; wait 4000; see"}
+{"t":"2026-12-25T17:54:26.258Z","screen":"/hazard","action":"shot","args":["hazard","backlanes-rules"],"file":"shots/047-hazard-backlanes-rules.webp"}
+{"t":"2026-12-25T17:54:26.325Z","screen":"/hazard","action":"tap","args":["FACE IT ›"]}
+{"t":"2026-12-25T17:54:27.874Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:54:28.019Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:54:31.355Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:54:31.489Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:54:39.430Z","screen":"/hazard","action":"note","text":"Read the Wind free: blank die becomes mana"}
+{"t":"2026-12-25T17:54:39.885Z","screen":"/hazard","action":"drag","args":["228","750","195","575","150"]}
+{"t":"2026-12-25T17:54:40.661Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:54:42.010Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T17:54:42.139Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:54:43.998Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:54:45.230Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:54:45.632Z","screen":"/hazard","action":"drag","args":["228","750","195","575","150"]}
+{"t":"2026-12-25T17:54:46.732Z","screen":"/hazard","action":"drag","args":["130","480","260","575","150"]}
+{"t":"2026-12-25T17:54:47.538Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:54:50.598Z","screen":"/hazard","action":"tap","args":["160","683"]}
+{"t":"2026-12-25T17:54:52.051Z","screen":"/hazard","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:54:52.120Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:54:54.753Z","screen":"/hazard","action":"tap","args":["APPLY","1"]}
+{"t":"2026-12-25T17:54:56.287Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:54:59.869Z","screen":"/hazard","action":"hold","args":["157","682","900"]}
+{"t":"2026-12-25T17:55:01.103Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:55:01.236Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:55:04.025Z","screen":"/hazard","action":"note","text":"power Read the Wind with purple"}
+{"t":"2026-12-25T17:55:04.381Z","screen":"/hazard","action":"drag","args":["190","480","157","610","150"]}
+{"t":"2026-12-25T17:55:05.514Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T17:55:05.564Z","screen":"/hazard","action":"tap","args":["157","682"]}
+{"t":"2026-12-25T17:55:06.809Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:55:06.936Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:55:11.063Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:55:12.129Z","screen":"/hazard","action":"drag","args":["328","480","234","610","100"]}
+{"t":"2026-12-25T17:55:13.212Z","screen":"/hazard","action":"drag","args":["96","750","195","575","100"]}
+{"t":"2026-12-25T17:55:14.314Z","screen":"/hazard","action":"drag","args":["180","750","195","575","100"]}
+{"t":"2026-12-25T17:55:17.930Z","screen":"/hazard","action":"tap","args":["118","682"]}
+{"t":"2026-12-25T17:55:18.665Z","screen":"/hazard","action":"tap","args":["195","682"]}
+{"t":"2026-12-25T17:55:19.400Z","screen":"/hazard","action":"tap","args":["272","682"]}
+{"t":"2026-12-25T17:55:20.199Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T17:55:23.939Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:55:29.155Z","screen":"/hazard","action":"shot","args":["hazard","backlanes-failed"],"file":"shots/048-hazard-backlanes-failed.webp"}
+{"t":"2026-12-25T17:55:29.216Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE ›"]}
+{"t":"2026-12-25T17:55:34.159Z","screen":"/exploration","action":"wait","args":["4000"]}
