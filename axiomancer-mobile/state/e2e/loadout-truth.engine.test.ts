@@ -109,8 +109,7 @@ describe('every wearing grant wears into player.equipment (EQ1 A4)', () => {
         const store = bareStore();
         createAppActions(store).addItemById(SIGNET);
         expect(store.getState().player.equipment.relics.flatMap((a) => (a ? [a.id] : []))).toEqual([SIGNET]);
-        expect(selectInventoryViewModel(store.getState(), {}).items.find((r) => r.id === SIGNET)?.equipped)
-            .toBe(true);
+        expect(selectInventoryViewModel(store.getState(), {}).items.map((r) => r.id)).not.toContain(SIGNET);
     });
 
     it('an item-reward EQUIP arrives worn, and a CONFIRM arrives carried and unworn', () => {

@@ -285,9 +285,7 @@ describe('committing the reward', () => {
 
         const after = player(store);
         const satchel = selectInventoryViewModel(store.getState(), {});
-        const wornRows = satchel.items
-            .filter((r) => r.category === 'equipment' && r.equipped)
-            .map((r) => r.id);
+        const wornRows = satchel.equipmentDock.slots.flatMap((d) => (d.item ? [d.item.id] : []));
         const loadoutIds = [
             after.equipment.weapon?.id,
             after.equipment.armor?.id,
@@ -295,7 +293,8 @@ describe('committing the reward', () => {
         ].filter((id): id is string => typeof id === 'string');
         expect([...wornRows].sort()).toEqual([...loadoutIds].sort());
         expect(wornRows).toContain(BENCHED_ACCESSORY);
-        // The SATCHEL must not draw the displaced piece as still worn.
+        // A worn piece leaves the list; the displaced one comes back to it.
+        expect(satchel.items.map((r) => r.id)).not.toContain(BENCHED_ACCESSORY);
         expect(satchel.items.find((r) => r.id === displaced.id)?.equipped).toBe(false);
     });
 

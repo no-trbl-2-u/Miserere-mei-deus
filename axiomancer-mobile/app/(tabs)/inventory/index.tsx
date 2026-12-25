@@ -220,7 +220,6 @@ export default function InventoryScreen() {
             <View style={styles.satchel} ref={registerSatchel} collapsable={false} testID="satchel-drop-zone">
                 <ItemGrid
                     items={vm.items}
-                    categoryHeaders={vm.categoryHeaders}
                     emptyMessage={vm.emptyMessage}
                     isEmpty={vm.isEmpty}
                     expandedItemId={expandedItemId}

@@ -1,23 +1,20 @@
 /**
- * Hermetic component tests — ItemGrid.
+ * Hermetic component tests — the satchel's grid of carried pieces.
  *
- * Pins the render contract for the inventory grid container:
- * empty state handling, category grouping and rendering,
- * item delegation to ItemCard, scroll behavior, and proper
- * handler propagation for tap/use/discard actions.
- *
- * The component is pure presentation over grouped items —
- * no store reads, no engine calls. Props drive all rendering
- * branches including empty state vs populated grid.
+ * Six cells across with a hairline between them and none round the outside,
+ * the set's sign or the stack's count in a cell's corner, a screen reader's
+ * label, the card a tapped non-gear piece opens, and the drag beside the tap.
+ * Props drive every branch: no store reads, no engine calls.
  */
 
 import { describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render } from '@testing-library/react-native';
 import React from 'react';
+import { StyleSheet, type ViewStyle } from 'react-native';
 import { State } from 'react-native-gesture-handler';
 import { fireGestureHandler, getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 
-import { ItemGrid } from '@/components/inventory/ItemGrid';
+import { GRID_MARGIN, GRID_MAX_CELL, gridCellSize, ItemGrid } from '@/components/inventory/ItemGrid';
 import { useDockDrag, type DockDragController } from '@/components/inventory/useDockDrag';
 import type { DockDragPayload } from '@/state/presenters/inventory.drag';
 import { withAllProviders } from '@/test-utils/withAllProviders';
@@ -29,6 +26,7 @@ const mockEquipmentWeapon: InventoryItemRow = {
     name: 'Iron Sword',
     category: 'equipment',
     sub: 'Weapon',
+    set: { laneId: 'blood-price', name: 'Blood Price' },
     quantity: 1,
     rarity: 'common',
     equipped: false,
@@ -92,13 +90,6 @@ const mockQuestItem: InventoryItemRow = {
     equipDelta: null,
 };
 
-const mockCategoryHeaders = {
-    equipment: 'EQUIPMENT',
-    consumable: 'CONSUMABLES',
-    material: 'MATERIALS',
-    quest: 'QUEST ITEMS',
-};
-
 describe('ItemGrid: empty state', () => {
     const mockHandlers = {
         onItemTap: jest.fn(),
@@ -114,7 +105,6 @@ describe('ItemGrid: empty state', () => {
         const { tree } = withAllProviders(
             <ItemGrid
                 items={[]}
-                categoryHeaders={mockCategoryHeaders}
                 emptyMessage="Carry nothing here yet — gather provisions."
                 isEmpty={true}
                 expandedItemId={null}
@@ -134,7 +124,6 @@ describe('ItemGrid: empty state', () => {
         const { tree } = withAllProviders(
             <ItemGrid
                 items={[]}
-                categoryHeaders={mockCategoryHeaders}
                 emptyMessage="The satchel lies vacant."
                 isEmpty={true}
                 expandedItemId={null}
@@ -169,7 +158,6 @@ describe('ItemGrid: populated state', () => {
         const { tree } = withAllProviders(
             <ItemGrid
                 items={mixedItems}
-                categoryHeaders={mockCategoryHeaders}
                 emptyMessage="Empty message"
                 isEmpty={false}
                 expandedItemId={null}
@@ -182,11 +170,10 @@ describe('ItemGrid: populated state', () => {
         expect(rendered.queryByTestId('inventory-empty')).toBeNull();
     });
 
-    it('renders category sections with headers in proper order', () => {
+    it('draws one cell per piece and no category headers', () => {
         const { tree } = withAllProviders(
             <ItemGrid
                 items={mixedItems}
-                categoryHeaders={mockCategoryHeaders}
                 emptyMessage="Empty message"
                 isEmpty={false}
                 expandedItemId={null}
@@ -195,52 +182,89 @@ describe('ItemGrid: populated state', () => {
         );
         const rendered = render(tree);
 
-        // Should show category headers for categories that have items
-        expect(rendered.getByText('EQUIPMENT')).toBeTruthy();
-        expect(rendered.getByText('CONSUMABLES')).toBeTruthy();
-        expect(rendered.getByText('MATERIALS')).toBeTruthy();
-        expect(rendered.getByText('QUEST ITEMS')).toBeTruthy();
+        for (const id of ['sword-basic', 'health-potion', 'iron-ore', 'ancient-key']) {
+            expect(rendered.getByTestId(`item-${id}`)).toBeTruthy();
+        }
+        expect(rendered.queryByText(/✠/)).toBeNull();
+        expect(rendered.queryByText('Iron Sword')).toBeNull();
+    });
+});
+
+describe('ItemGrid: six across on a light grid', () => {
+    const noop = { onItemTap: jest.fn(), onUseOrEquip: jest.fn(), onDiscard: jest.fn() };
+
+    function layout(rendered: ReturnType<typeof render>, width: number, height: number) {
+        fireEvent(rendered.getByTestId('inventory-grid-box'), 'layout', {
+            nativeEvent: { layout: { width, height, x: 0, y: 0 } },
+        });
+    }
+
+    function grid(count: number) {
+        const items = Array.from({ length: count }, (_, i) => ({ ...mockEquipmentWeapon, id: `piece-${i}` }));
+        const { tree } = withAllProviders(
+            <ItemGrid items={items} emptyMessage="" isEmpty={false} expandedItemId={null} {...noop} />
+        );
+        return render(tree);
+    }
+
+    const styleOf = (node: { props: { style?: unknown } }) =>
+        StyleSheet.flatten(node.props.style as ViewStyle);
+
+    it('sizes six cells to the width: 62 at 390, 57 at 360, and no wider than 72', () => {
+        expect(gridCellSize(390 - 2 * GRID_MARGIN)).toBe(62);
+        expect(gridCellSize(360 - 2 * GRID_MARGIN)).toBe(57);
+        expect(gridCellSize(1200)).toBe(GRID_MAX_CELL);
+        const rendered = grid(8);
+        layout(rendered, 342, 300);
+        expect(styleOf(rendered.getByTestId('inventory-grid')).width).toBe(57 * 6);
+        expect(styleOf(rendered.getByTestId('item-card-piece-0'))).toMatchObject({ width: 57, height: 57 });
     });
 
-    it('renders ItemCard components for all items', () => {
-        const { tree } = withAllProviders(
-            <ItemGrid
-                items={mixedItems}
-                categoryHeaders={mockCategoryHeaders}
-                emptyMessage="Empty message"
-                isEmpty={false}
-                expandedItemId={null}
-                {...mockHandlers}
-            />
-        );
-        const rendered = render(tree);
-
-        // Should render all item cards with proper testIDs
-        expect(rendered.getByTestId('item-sword-basic')).toBeTruthy();
-        expect(rendered.getByTestId('item-health-potion')).toBeTruthy();
-        expect(rendered.getByTestId('item-iron-ore')).toBeTruthy();
-        expect(rendered.getByTestId('item-ancient-key')).toBeTruthy();
+    it('draws five lines down and the lines across to the foot of the panel, none round the outside', () => {
+        const rendered = grid(2);
+        layout(rendered, 372, 300);
+        const down = rendered.getAllByTestId('grid-line-down').map((n) => styleOf(n).left);
+        expect(down).toEqual([62, 124, 186, 248, 310]);
+        const across = rendered.getAllByTestId('grid-line-across').map((n) => styleOf(n).top);
+        expect(across).toEqual([62, 124, 186, 248]);
+        for (const line of rendered.getAllByTestId('grid-line-across')) {
+            expect(styleOf(line).opacity).toBe(0.16);
+        }
+        expect(styleOf(rendered.getByTestId('item-card-piece-0')).borderWidth).toBeUndefined();
     });
 
-    it('does not render category sections for empty categories', () => {
-        const equipmentOnlyItems = [mockEquipmentWeapon];
-        
+    it('36 pieces make six rows that scroll, taller than three rows of panel', () => {
+        const rendered = grid(36);
+        layout(rendered, 342, 3 * 57);
+        expect(styleOf(rendered.getByTestId('inventory-grid')).height).toBe(6 * 57);
+        expect(rendered.getAllByTestId('grid-line-across')).toHaveLength(5);
+        expect(rendered.getByTestId('item-piece-35')).toBeTruthy();
+    });
+
+    it("puts the set's sign in a set piece's corner, a stack's count in a stack's, and nothing on a piece in no set", () => {
         const { tree } = withAllProviders(
             <ItemGrid
-                items={equipmentOnlyItems}
-                categoryHeaders={mockCategoryHeaders}
-                emptyMessage="Empty message"
-                isEmpty={false}
-                expandedItemId={null}
-                {...mockHandlers}
+                items={[mockEquipmentWeapon, { ...mockEquipmentWeapon, id: 'plain', set: null }, mockConsumable]}
+                emptyMessage="" isEmpty={false} expandedItemId={null} {...noop}
             />
         );
         const rendered = render(tree);
+        expect(rendered.getByTestId('item-sign-sword-basic')).toBeTruthy();
+        expect(rendered.queryByTestId('item-sign-plain')).toBeNull();
+        expect(rendered.queryByTestId('item-sign-health-potion')).toBeNull();
+        expect(rendered.getByText('3')).toBeTruthy();
+    });
 
-        expect(rendered.getByText('EQUIPMENT')).toBeTruthy();
-        expect(rendered.queryByText('CONSUMABLES')).toBeNull();
-        expect(rendered.queryByText('MATERIALS')).toBeNull();
-        expect(rendered.queryByText('QUEST ITEMS')).toBeNull();
+    it("names each cell for a screen reader with its kind and its set, or its stack's count", () => {
+        const { tree } = withAllProviders(
+            <ItemGrid
+                items={[mockEquipmentWeapon, mockConsumable]}
+                emptyMessage="" isEmpty={false} expandedItemId={null} {...noop}
+            />
+        );
+        const rendered = render(tree);
+        expect(rendered.getByLabelText('Iron Sword, Weapon, Blood Price set')).toBeTruthy();
+        expect(rendered.getByLabelText('Health Potion, 3')).toBeTruthy();
     });
 });
 
@@ -261,7 +285,6 @@ describe('ItemGrid: expansion state handling', () => {
         const { tree } = withAllProviders(
             <ItemGrid
                 items={items}
-                categoryHeaders={mockCategoryHeaders}
                 emptyMessage="Empty message"
                 isEmpty={false}
                 expandedItemId="sword-basic"
@@ -272,13 +295,15 @@ describe('ItemGrid: expansion state handling', () => {
 
         const expandedCard = rendered.getByTestId('item-sword-basic');
         expect(expandedCard.props.accessibilityState.expanded).toBe(true);
+        // The card above the grid owns the piece's ids while it is open.
+        expect(rendered.getByTestId('item-cell-open-sword-basic')).toBeTruthy();
+        expect(rendered.getByTestId('use-sword-basic')).toBeTruthy();
     });
 
     it('does not expand items when expandedItemId is null', () => {
         const { tree } = withAllProviders(
             <ItemGrid
                 items={items}
-                categoryHeaders={mockCategoryHeaders}
                 emptyMessage="Empty message"
                 isEmpty={false}
                 expandedItemId={null}
@@ -307,11 +332,10 @@ describe('ItemGrid: handler delegation', () => {
         jest.clearAllMocks();
     });
 
-    it('delegates onItemTap to ItemCard tap handler', () => {
+    it("delegates a cell's tap to onItemTap", () => {
         const { tree } = withAllProviders(
             <ItemGrid
                 items={items}
-                categoryHeaders={mockCategoryHeaders}
                 emptyMessage="Empty message"
                 isEmpty={false}
                 expandedItemId={null}
@@ -329,7 +353,6 @@ describe('ItemGrid: handler delegation', () => {
         const { tree } = withAllProviders(
             <ItemGrid
                 items={items}
-                categoryHeaders={mockCategoryHeaders}
                 emptyMessage="Empty message"
                 isEmpty={false}
                 expandedItemId="sword-basic"
@@ -347,7 +370,6 @@ describe('ItemGrid: handler delegation', () => {
         const { tree } = withAllProviders(
             <ItemGrid
                 items={items}
-                categoryHeaders={mockCategoryHeaders}
                 emptyMessage="Empty message"
                 isEmpty={false}
                 expandedItemId="sword-basic"
@@ -375,7 +397,6 @@ describe('ItemGrid: accessibility and testIDs', () => {
         const { tree } = withAllProviders(
             <ItemGrid
                 items={items}
-                categoryHeaders={mockCategoryHeaders}
                 emptyMessage="Empty message"
                 isEmpty={false}
                 expandedItemId={null}
@@ -391,7 +412,6 @@ describe('ItemGrid: accessibility and testIDs', () => {
         const { tree } = withAllProviders(
             <ItemGrid
                 items={items}
-                categoryHeaders={mockCategoryHeaders}
                 emptyMessage="Empty message"
                 isEmpty={false}
                 expandedItemId={null}
@@ -419,7 +439,6 @@ describe('ItemGrid: a drag gesture beside the tap', () => {
         return (
             <ItemGrid
                 items={[mockEquipmentWeapon, mockConsumable]}
-                categoryHeaders={mockCategoryHeaders}
                 emptyMessage=""
                 isEmpty={false}
                 expandedItemId={null}
