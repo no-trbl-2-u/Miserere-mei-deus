@@ -7,3 +7,4 @@
 | 3 | Spare / Finish (Coralback) | Spare | shillings | +15 total | Yes |
 | 4 | Card reward: Scarred Resolve / Reclaim / Spite Growth / none | Reclaim | DEAL 3 and heal what landed; saver wants VITAE kept | taken | ? |
 | 5 | Card reward: Steady Pulse / Mirror Barb / Absolve / none | none | keep deck small, VITAE near full | 11 cards | Yes |
+| 6 | Level 2 stat: Heart / Body / Mind | Body | Blow and Reclaim scale with it, +12 max VITAE | 158/170 | Yes |

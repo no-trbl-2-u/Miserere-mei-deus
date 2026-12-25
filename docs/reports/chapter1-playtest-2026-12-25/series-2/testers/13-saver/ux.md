@@ -8,3 +8,4 @@
 - [2] Harness/card hand: a drag near an overlapped card repeatedly played Rose Wrap (a global that costs VITAE) instead of the card meant (fights 3,5,7).
 - [3] Hazard puzzle (the Wreck): 60 s clock, unfamiliar card faces, no explanation of what the reroll/draw effects will do before committing. 25/27 and fell short (SEEN shots/022, log). Expected: read the board before the clock starts. Fix: start the clock on the first drag; show a die-reroll preview.
 - Delight: falling short cost nothing and still paid XP and a potion.
+- [2] Level up (character screen): COMMIT sits below the fold with no scroll cue; the screen looks finished with 0/1 points and the change is lost if left (SEEN). Fix: pin COMMIT.
