@@ -45,3 +45,10 @@
 - Picked: upgrade Overflowing Cup (DEAL 9->13, MERCY 5->6).
 - Why: VITAE 136/164 already.
 - Again: yes.
+
+## D11 Saltwick Swarm (elite)
+- Rose Wrap paid (permanent THORNS) against its 5-hit stings; Siphon LEECH past WARD; Grace and Cup for MERCY bursts; emptied hand before the danger.
+- Happened: 147 to dead in 6 turns; VITAE 162/164 at the end.
+- Again: yes, THORNS first vs multi-hit.
+## D12 Elite reward: Blood for Blood, Absolve at Dawn (RADIANCE Global), Open Vein. Picked Absolve at Dawn (Merciful heal + damage while foe has MERCY).
+## D13 Level 3: HEART again (9).
