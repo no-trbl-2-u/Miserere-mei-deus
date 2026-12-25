@@ -256,9 +256,11 @@ export const SCREENS = [
         name: 'satchel',
         path: '/inventory',
         // No preset wears a relic, so this fixture seats one (player.relics):
-        // the satchel shows the worn relic's icon beside the consumables.
+        // the worn relic stands in its pane. The satchel opens on Gear, where
+        // this fixture carries nothing, so the capture opens its phials.
         fixture: 'wanderer-relic-satchel',
-        why: 'The satchel tab — item icons, the worn relic and what a carried item does.',
+        prepare: (page) => page.getByTestId('tab-consumable').click({ timeout: 8000 }),
+        why: 'The satchel tab — the worn relic in the window and the carried phials in the grid.',
     },
     {
         name: 'combat-dying',
