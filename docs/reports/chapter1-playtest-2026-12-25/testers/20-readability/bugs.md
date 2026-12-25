@@ -10,3 +10,4 @@
 - B9 SEEN shots/157. Book of Deeds "ACTIVE QUEST" tooltip ends "progress lives in player.quests" (code variable name). The FELLED tooltip reads "the entry reads felled or spared, with the name of the foe" (developer description).
 - B10 SEEN shots/168. With ghost and banked dice the tray wraps to two rows; the right die is cut at the screen edge and its "GHOST" label hugs the edge; banked labels crowd the cards.
 - B11 SEEN shots/174. The staged card APPLY button is overlapped by the momentum icon strip; only the top of the label shows. Repeated tap misses (opened MOMENTUM help) trace to this.
+- B7 update: reproduced on purpose in fight 10 (shots/207): Shield Bash+ last card, Mind die live, drag up -> Guard 5 to 11 (free line), die unused, no damage. Dropping the die on the card while still in hand does nothing.
