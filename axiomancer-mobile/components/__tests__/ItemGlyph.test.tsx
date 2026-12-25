@@ -1,5 +1,6 @@
 /**
  * `ItemGlyph` by kind: the mark an item with no picture of its own draws.
+ * guard-test: pins the glyph each category draws, which the satchel rework keeps unchanged, so it passes on the base by design.
  */
 
 import { describe, expect, it } from '@jest/globals';
