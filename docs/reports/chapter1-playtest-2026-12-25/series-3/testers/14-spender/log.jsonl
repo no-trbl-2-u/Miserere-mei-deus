@@ -967,3 +967,41 @@
 {"t":"2026-12-25T17:14:34.399Z","screen":"/character","action":"tap","args":["COMMIT"]}
 {"t":"2026-12-25T17:14:38.252Z","screen":"/character","action":"wait","args":["3000"]}
 {"t":"2026-12-25T17:14:38.684Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T17:14:46.742Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:14:49.625Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:14:49.892Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:14:51.898Z","screen":"/exploration","action":"tap","args":["312","310"]}
+{"t":"2026-12-25T17:14:54.260Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:14:54.526Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:14:57.389Z","screen":"/exploration","action":"tap","args":["54","282"]}
+{"t":"2026-12-25T17:15:00.279Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:15:00.540Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:15:02.718Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:15:07.438Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:15:09.091Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:15:14.810Z","screen":"/hazard","action":"wait","args":["5000"]}
+{"t":"2026-12-25T17:15:14.882Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:15:17.167Z","screen":"/hazard","action":"shot","args":["hazard","wreck-rules"],"file":"shots/024-hazard-wreck-rules.webp"}
+{"t":"2026-12-25T17:15:17.243Z","screen":"/hazard","action":"tap","args":["FACE IT ›"]}
+{"t":"2026-12-25T17:15:19.476Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:15:19.614Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:15:27.791Z","screen":"/hazard","action":"note","text":"Oath with gold: +12 and DRAW 2"}
+{"t":"2026-12-25T17:15:28.274Z","screen":"/hazard","action":"drag","args":["195","750","195","575","200"]}
+{"t":"2026-12-25T17:15:29.474Z","screen":"/hazard","action":"drag","args":["160","444","195","575","200"]}
+{"t":"2026-12-25T17:15:30.314Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:15:32.672Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:15:34.206Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:15:37.758Z","screen":"/hazard","action":"note","text":"Grip + red die, then Sure Footing and Dive free = 27"}
+{"t":"2026-12-25T17:15:38.160Z","screen":"/hazard","action":"drag","args":["195","750","195","575","150"]}
+{"t":"2026-12-25T17:15:40.945Z","screen":"/hazard","action":"drag","args":["226","444","234","575","150"]}
+{"t":"2026-12-25T17:15:41.731Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:15:42.907Z","screen":"/hazard","action":"drag","args":["294","750","195","575","150"]}
+{"t":"2026-12-25T17:15:44.043Z","screen":"/hazard","action":"drag","args":["96","750","195","575","150"]}
+{"t":"2026-12-25T17:15:46.470Z","screen":"/hazard","action":"shot","args":["hazard","wreck-27"],"file":"shots/025-hazard-wreck-27.webp"}
+{"t":"2026-12-25T17:15:46.540Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T17:15:52.278Z","screen":"/hazard","action":"wait","args":["5000"]}
+{"t":"2026-12-25T17:15:52.380Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:15:54.580Z","screen":"/hazard","action":"shot","args":["hazard","wreck-cleared"],"file":"shots/026-hazard-wreck-cleared.webp"}
+{"t":"2026-12-25T17:15:54.642Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE ›"]}
+{"t":"2026-12-25T17:16:00.523Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T17:16:00.938Z","screen":"/exploration","action":"look","args":[]}

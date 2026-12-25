@@ -4,3 +4,4 @@
 4. (sev 2) Combat: drag of a free line near an overlapping card can take the neighbour; twice the card I meant stayed in hand (SEEN log).
 3. (sev 2) Map: tapping a node two hops away says only "No road reaches this from where you stand" (delight: says why).
 5. (sev 2) Level-up screen: HEART/BODY/MIND show no effect text; the pick is blind (shots/023). Fix: one line per stat saying what it changes.
+Delight: the hazard puzzle is tight and readable; drawing a card mid-puzzle solved it exactly.

@@ -13,3 +13,5 @@
 ## F5 Net-Mender (repeat foe)
 - LEECH stacking (Siphon, Fever, Open Vein) plus 105% Vuln: strong. Again: yes.
 - Level 2: point into BODY at once (vs Heart/Mind). VITAE max 158 -> 170. Screen does not say what a stat does. Again: unsure.
+## H1 The Wreck (puzzle hazard, goal 27, 60s)
+- Unbroken Oath + gold (12, draws Sure Footing), Iron Grip + red (9), Sure Footing free (4), Headlong Dive free (2) = 27. Cleared with 33s. Again: yes.
