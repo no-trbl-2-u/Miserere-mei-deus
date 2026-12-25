@@ -2480,3 +2480,7 @@
 {"t":"2026-12-25T09:55:10.531Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T09:55:12.891Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T09:55:13.122Z","screen":"/exploration","action":"shot","args":["map","level4"],"file":"shots/114-map-level4.webp"}
+{"t":"2026-12-25T09:55:16.239Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:55:24.010Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:55:26.062Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:55:26.289Z","screen":"/exploration","action":"look","args":[]}
