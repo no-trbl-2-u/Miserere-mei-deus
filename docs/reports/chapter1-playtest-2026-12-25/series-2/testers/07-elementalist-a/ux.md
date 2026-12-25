@@ -9,3 +9,6 @@
 
 ## Kill has no feedback (severity 2)
 Screen: combat. Expected: see what dealt the last damage. Happened: foe showed 218/264, I pressed END, next screen I saw was Victory; no damage shown for the last ~200 (SEEN shot 121, log 13:31:31-13:31:42; LEECH as cause is a GUESS). Fix: hold on the foe bar draining with a number before the reward screen.
+
+## SCRAP target not visible (severity 2)
+Screen: combat, hand with only Barnacles. Expected: a SCRAP zone to drop on, since the text says "drag a card onto SCRAP for Conviction". Happened: no element labelled SCRAP on screen (SEEN, log ~13:40, boss turn 2); dragging onto CONVICTION did nothing. Fix: draw the SCRAP target whenever the hint is shown.
