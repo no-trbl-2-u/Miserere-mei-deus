@@ -7,3 +7,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Net-Mender (Harbour Light Pier)",2,14,156,154,10,"win",0,"low","hand"
 "Saltwick Swarm (elite, L5)",2,14,155,144,9,"win",0,"medium","hand"
 "Brine-Widow (Long Pier)",3,14,150,167,9,"win",0,"low","hand"
+"Bilge-Stalker (Bridge Approach)",4,14,173,160,6,"win",0,"low","hand"

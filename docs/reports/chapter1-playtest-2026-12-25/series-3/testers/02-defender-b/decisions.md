@@ -19,3 +19,5 @@
 18. Elite reward: three rares (Blood for Blood / Steady Pulse / Open Vein) or upgrade; took UPGRADE INSTEAD on Steady Pulse (HEAL 2 to 4). Would repeat.
 19. Quest step 1 paid Ruby Signet: wore it (+5 Heart, raises THORNS; signature Owed in Blood unused).
 20. Brine-Widow: LEECH + Vulnerable + THORNS; VITAE rose 150 to 167 during the fight (Steady Pulse+). Took no Blood Price card. Level 4 point into HEART.
+21. Pier End cache: took the goods (Healing Potion, +8 shillings).
+22. Bilge-Stalker: Word then free Ward, END into THORNS 25; foe wore itself down. Took no reward (Merciful set, no Defender fit). Would repeat.

@@ -10,3 +10,5 @@ stop,level,health,money,deck,relics_and_gear
 "after Sea Cave elite, level 3",3,144,66,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap+, Riposte, Shed the Shell, Studded Guard, Steady Pulse+ (14)","Opening Blade, Bracing Coat, Suppliant's Ring"
 "after step 1 turn-in",3,150,66,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap+, Riposte, Shed the Shell, Studded Guard, Steady Pulse+ (14)","Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet (worn)"
 "after Long Pier, level 4",4,167,78,"Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap+, Riposte, Shed the Shell, Studded Guard, Steady Pulse+ (14)","Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet"
+"after Pier End cache (took goods: Healing Potion, shillings)",4,173,86,"same 14","same gear"
+"after Bridge Approach win",4,160,101,"same 14","same gear"
