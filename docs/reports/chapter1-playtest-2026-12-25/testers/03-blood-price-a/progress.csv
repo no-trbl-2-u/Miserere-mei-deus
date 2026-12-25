@@ -21,3 +21,4 @@ stop,level,health,money,deck,relics_and_gear
 "River Meadow (hazard)",6,155,157,"as above","Greater Healing Potion, Minor Healing Potion"
 "Manor Road (hazard)",6,153,163,"as above","Greater Healing Potion, Minor Healing Potion x3"
 "Walled Manor (village)",6,183,93,"+Cornered+, -Ward, -Blow; BODY die honed+tempered","as above, +1 Minor Healing Potion (replayed hazard)"
+"Foothills (hazard)",6,181,?,"as above","+2 Minor Healing Potion"
