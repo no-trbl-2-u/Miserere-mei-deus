@@ -16,3 +16,6 @@
 | 3 | combat | APPLY and (i) separate | momentum popup opened by APPLY taps 4 times in 2 fights | momentum-misclick-4th | move (i) away |
 | 2 | reward | header says which card is which | "one card from Merciful" gives no mark on the card | reward-coralback | badge the card |
 | 2 | reward cards | plain numbers | corner badges like "½", "1x", "3|5", "-2" unexplained on the face | reward-coralback | gloss or words |
+| 3 | TANGLE popup | correct duration | "intensity 1 · 0 turns left" while active | tangle-0-turns | hide duration for count effects |
+| 2 | combat END | tap ends turn | END tap ignored once right after a card resolved | end-tap-ignored | queue input |
+| 2 | combat drag | touched card is the one staged | overlapped hand: the wrong card was picked up 6+ times | tangle-0-turns | widen visible strip / tap to lift |

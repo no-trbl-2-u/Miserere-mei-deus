@@ -1,3 +1,4 @@
 foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
 Quay-Crab,1,11,158,152,5,win,0,"low, never under 151",hand
 Coralback,1,11,158,153,6,win,0,"low",hand
+Net-Mender,1,11,158,147,8,win,0,"low",hand

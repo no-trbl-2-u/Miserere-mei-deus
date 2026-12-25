@@ -15,3 +15,7 @@
 - South Fork: "The road forks for river and manor. The sign went for firewood one winter."
 - Story book, The one lamp: "There was one Lamp over all this country, hung above a mountain inland on a chain of four hundred links. It burned without oil, and nothing beneath it cast a shadow. Then it was let down and broken and the pieces were sold to those who could pay. You came to the coast long after, on foot, and at the windmill a woman asked you to find her brother, and no one else would go."
 - Reward header: "Merciful set, 1 of 5: one card from Merciful." shown over Scarred Resolve / Repaid in Kind / Double-Edged (two read as Blood Price); unclear which is the Merciful one.
+- Quay End: "Men coil line in the dark by feel. Two of them lost fingers to the winter."
+- Quay End scene: "After dusk the harbour goes on working. Men coil line by the feel of it and step from gunwale to gunwale with no lantern among them." / "You go down among the tarred hulls and the stacked creels and the nets hung like the cerements of some drowned order, and no one calls out. Beyond the mole the sea heaves under the stars and gives none of them back." / "One man on the quay goes on mending as you pass, and the rest will not look at him. They split his share the week he drowned. He has not noticed."
+- Net-Mender death: "He lays the net across his knees and his hands go still on the cord. The tide comes up the harbour steps to the first stair tonight, and no farther." (lovely)
+- TANGLE popup: "intensity 1 · 0 turns left" while it is active (shot fight-netmender-hashchip).
