@@ -80,3 +80,4 @@
 ## Fight: The Wrecker (elite, 240)
 - Read the BAIT line ("End your turn with GUARD up") and played no GUARD cards. Uneven Trade (VULNERABLE 144) then Blood for Blood X=12 did 122. Would repeat. Wore Siphoning Blade. Took no card.
 Map: pinch-zoom out then drag showed the whole road net. The road to the eastern castle and its red nodes appeared only after standing on South Fork.
+Keep search: tried windmill, chapel, crossroads and both castles. What worked: walk the start of the chapter again (Gallows Crossroads). Would repeat earlier: check every junction after a quest step for new nodes.
