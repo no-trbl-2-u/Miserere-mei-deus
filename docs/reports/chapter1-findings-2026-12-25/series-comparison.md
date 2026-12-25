@@ -9,7 +9,8 @@ What each adjustment did, series by series: better, worse or no clear change, wi
 | S1 | today's game (build `aeb0cd5`) | 24, about 2 hours each | no | complete, evidence `4dd810e` |
 | S2 unchanged half | today's game | 12, odd numbers | yes | started 11:23 UTC |
 | S2 changed half | today's game + A1 to A5 (`adjustments/series-2.md`) | 12, even numbers | yes | started 11:23 UTC |
-| S3 | to be written in `adjustments/series-3.md` after S2 | 24 | yes | not started |
+| S3 fixes-only half | today's game + K1 to K6 (`adjustments/series-3.md`), build `2c68260` | 12, even numbers | yes | started 16:40 UTC |
+| S3 danger half | the same + D1, D2, build `c7e3b65` | 12, odd numbers | yes | started 16:40 UTC |
 
 Two comparisons, kept apart:
 
@@ -82,3 +83,7 @@ Medians, then the number of verdicts naming each theme in their top three. The a
 Knowing the rules turns a chapter nobody finished into one most finish, and makes fights safer still. It does not teach hazards, find COMMIT, or raise the scores.
 
 Caution: S2 ran an hour longer than S1. The how-to-play sheet included the road to the camp from 11:25 UTC and gained map rules at 13:00; the lead reports that several testers saw the later lines only after their runs ended. Both halves had the same sheet.
+
+## Series 3 (started 16:40 UTC)
+
+Set-up, from the evidence README: one how-to-play sheet for both halves, not edited once testers start. It keeps the map rules and says where the key and the last step are turned in, and leaves out the road to the camp. So K3 (quest lines) can be measured against series 2; K5 (far-node wording) cannot; K6 (turn-in place) is blurred. The danger comparison, odd against even, is clean.
