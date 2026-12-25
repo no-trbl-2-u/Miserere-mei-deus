@@ -27,3 +27,5 @@ Liked: miss die refused on a card; staged card swaps cleanly; "no die matches yo
 | 20 | hazard | rules of dice on cards shown | after a card is LOCKED it takes no die; APPLY is a second step that is easy to miss; 3 hazards, 3 failures from interface, not choices | 3 | log | allow die-after-apply or say LOCKED means no die; no timer until learned |
 21. Map after the Walled Manor | a dead-end branch says so or the quest points the way | nothing marks which way is new; I read nodes one tap at a time and non-adjacent taps give no feedback | 3 | - | highlight adjacent nodes
 22. Delight: pinch zoom-out shows the whole travelled map at once.
+23. Combat, staging | staging a second card replaces or clearly queues the first | two cards sit staged side by side with two APPLY buttons; the die went to neither on the first try | 2 | shots none | allow one staged card, or label which die goes where
+24. Delight: a wrong die says why ("only a MIND or WILD die can power Dawn Bulwark").

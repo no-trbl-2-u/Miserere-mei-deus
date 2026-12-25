@@ -2748,3 +2748,243 @@
 {"t":"2026-12-25T12:49:59.965Z","screen":"/cache","action":"tap","args":["195","798"]}
 {"t":"2026-12-25T12:50:04.111Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T12:50:04.675Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:50:11.208Z","screen":"/exploration","action":"note","text":"walk back: River Meadow"}
+{"t":"2026-12-25T12:50:11.257Z","screen":"/exploration","action":"tap","args":["240","418"]}
+{"t":"2026-12-25T12:50:14.841Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:50:15.774Z","screen":"/exploration","action":"note","text":"walk back: South Fork"}
+{"t":"2026-12-25T12:50:15.842Z","screen":"/exploration","action":"tap","args":["120","447"]}
+{"t":"2026-12-25T12:50:19.453Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:50:20.076Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:50:22.919Z","screen":"/exploration","action":"note","text":"walk back toward the crossroads"}
+{"t":"2026-12-25T12:50:22.979Z","screen":"/exploration","action":"tap","args":["83","383"]}
+{"t":"2026-12-25T12:50:26.555Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:50:27.513Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:50:30.191Z","screen":"/exploration","action":"note","text":"heading north toward the unexplored upper path"}
+{"t":"2026-12-25T12:50:30.244Z","screen":"/exploration","action":"tap","args":["111","332"]}
+{"t":"2026-12-25T12:50:33.805Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:50:34.769Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:50:37.260Z","screen":"/exploration","action":"note","text":"next node north"}
+{"t":"2026-12-25T12:50:37.310Z","screen":"/exploration","action":"tap","args":["114","277"]}
+{"t":"2026-12-25T12:50:40.856Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:50:41.787Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:50:44.459Z","screen":"/exploration","action":"note","text":"north-west node"}
+{"t":"2026-12-25T12:50:44.495Z","screen":"/exploration","action":"tap","args":["95","228"]}
+{"t":"2026-12-25T12:50:48.038Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:50:49.052Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:50:51.098Z","screen":"/exploration","action":"note","text":"node north-east of here"}
+{"t":"2026-12-25T12:50:51.164Z","screen":"/exploration","action":"tap","args":["153","261"]}
+{"t":"2026-12-25T12:50:54.756Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:50:55.766Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:50:58.211Z","screen":"/exploration","action":"note","text":"reading the lit node east"}
+{"t":"2026-12-25T12:50:58.255Z","screen":"/exploration","action":"tap","args":["186","245"]}
+{"t":"2026-12-25T12:51:01.145Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T12:51:02.171Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:51:05.701Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T12:51:07.859Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:51:08.305Z","screen":"/exploration","action":"tap","args":["154","228"]}
+{"t":"2026-12-25T12:51:11.215Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T12:51:12.189Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:51:15.108Z","screen":"/exploration","action":"note","text":"reading the gold node"}
+{"t":"2026-12-25T12:51:15.141Z","screen":"/exploration","action":"tap","args":["220","232"]}
+{"t":"2026-12-25T12:51:18.057Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T12:51:19.005Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:51:22.257Z","screen":"/exploration","action":"note","text":"back west one node"}
+{"t":"2026-12-25T12:51:22.307Z","screen":"/exploration","action":"tap","args":["114","277"]}
+{"t":"2026-12-25T12:51:25.879Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:51:26.327Z","screen":"/exploration","action":"note","text":"node further west"}
+{"t":"2026-12-25T12:51:26.384Z","screen":"/exploration","action":"tap","args":["43","278"]}
+{"t":"2026-12-25T12:51:29.472Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:51:30.483Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:51:32.920Z","screen":"/exploration","action":"note","text":"recentre"}
+{"t":"2026-12-25T12:51:32.959Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:51:35.512Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:51:35.997Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:51:40.472Z","screen":"/exploration","action":"note","text":"pan the map to see north-west"}
+{"t":"2026-12-25T12:51:41.614Z","screen":"/exploration","action":"drag","args":["100","250","350","520","600"]}
+{"t":"2026-12-25T12:51:44.200Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:51:45.035Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:51:50.503Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:51:53.109Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:51:53.482Z","screen":"/exploration","action":"note","text":"pan to connect the lighthouse road"}
+{"t":"2026-12-25T12:51:54.914Z","screen":"/exploration","action":"drag","args":["150","300","270","550","600"]}
+{"t":"2026-12-25T12:51:57.482Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:51:58.000Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:52:01.299Z","screen":"/exploration","action":"note","text":"pan east to follow the lighthouse road"}
+{"t":"2026-12-25T12:52:02.453Z","screen":"/exploration","action":"drag","args":["320","420","80","420","600"]}
+{"t":"2026-12-25T12:52:05.075Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:52:05.567Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:52:09.875Z","screen":"/exploration","action":"note","text":"step east toward the lighthouse road"}
+{"t":"2026-12-25T12:52:09.922Z","screen":"/exploration","action":"tap","args":["197","629"]}
+{"t":"2026-12-25T12:52:13.480Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:52:14.413Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:52:17.615Z","screen":"/exploration","action":"note","text":"step east again"}
+{"t":"2026-12-25T12:52:17.673Z","screen":"/exploration","action":"tap","args":["258","592"]}
+{"t":"2026-12-25T12:52:21.255Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:52:22.234Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:52:24.383Z","screen":"/exploration","action":"note","text":"onto the upper road"}
+{"t":"2026-12-25T12:52:24.423Z","screen":"/exploration","action":"tap","args":["260","539"]}
+{"t":"2026-12-25T12:52:27.989Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:52:28.998Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:52:31.161Z","screen":"/exploration","action":"note","text":"reading the lit node to the east"}
+{"t":"2026-12-25T12:52:31.215Z","screen":"/exploration","action":"tap","args":["311","566"]}
+{"t":"2026-12-25T12:52:34.107Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T12:52:35.135Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:52:40.260Z","screen":"/exploration","action":"note","text":"Bridge Approach battle: VITAE 174/182, fine to fight"}
+{"t":"2026-12-25T12:52:40.329Z","screen":"/exploration","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:52:44.569Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:52:44.754Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T12:52:49.321Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:52:51.252Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:52:51.417Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:52:53.345Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:52:53.483Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:52:55.412Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:52:55.567Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T12:52:56.433Z","screen":"/combat-encounter","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T12:52:56.433Z","screen":"/combat-encounter","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T12:52:58.799Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:53:01.174Z","screen":"/combat-encounter","action":"note","text":"Bilge-Stalker L5 140 VITAE: enter combat"}
+{"t":"2026-12-25T12:53:01.259Z","screen":"/combat-encounter","action":"tap","args":["195","730"]}
+{"t":"2026-12-25T12:53:05.018Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:53:05.235Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:53:10.105Z","screen":"/combat-encounter","action":"note","text":"T1: Word for Vulnerable first, check its die colour"}
+{"t":"2026-12-25T12:53:11.210Z","screen":"/combat-encounter","action":"drag","args":["254","640","195","300","500"]}
+{"t":"2026-12-25T12:53:13.165Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:53:13.327Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:53:17.519Z","screen":"/combat-encounter","action":"note","text":"Draw the Fever went out FREE on a drag (no matching die). Now Word + mind die for Vulnerable"}
+{"t":"2026-12-25T12:53:18.627Z","screen":"/combat-encounter","action":"drag","args":["312","640","195","300","500"]}
+{"t":"2026-12-25T12:53:20.384Z","screen":"/combat-encounter","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:53:21.861Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","290","500"]}
+{"t":"2026-12-25T12:53:23.822Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:53:23.951Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:53:25.924Z","screen":"/combat-encounter","action":"tap","args":["195","429"]}
+{"t":"2026-12-25T12:53:28.183Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:53:28.421Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:53:31.241Z","screen":"/combat-encounter","action":"note","text":"free plays: Blow while vulnerable, then Ward+ and Polished Shell for guard"}
+{"t":"2026-12-25T12:53:32.376Z","screen":"/combat-encounter","action":"drag","args":["195","640","195","300","500"]}
+{"t":"2026-12-25T12:53:34.640Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:53:36.110Z","screen":"/combat-encounter","action":"drag","args":["260","640","195","300","500"]}
+{"t":"2026-12-25T12:53:38.365Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:53:38.515Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:53:40.770Z","screen":"/combat-encounter","action":"note","text":"Polished Shell free, end turn"}
+{"t":"2026-12-25T12:53:41.877Z","screen":"/combat-encounter","action":"drag","args":["195","640","195","300","500"]}
+{"t":"2026-12-25T12:53:44.125Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:53:44.245Z","screen":"/combat-encounter","action":"tap","args":["344","804"]}
+{"t":"2026-12-25T12:53:49.508Z","screen":"/combat-encounter","action":"wait","args":["4500"]}
+{"t":"2026-12-25T12:53:49.679Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:53:53.742Z","screen":"/combat-encounter","action":"note","text":"T2: Rose Wrap+ GLOBAL thorns with the heart die, foe is guarding"}
+{"t":"2026-12-25T12:53:54.859Z","screen":"/combat-encounter","action":"drag","args":["340","660","195","300","500"]}
+{"t":"2026-12-25T12:53:56.619Z","screen":"/combat-encounter","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:53:57.809Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","290","500"]}
+{"t":"2026-12-25T12:53:59.774Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:54:00.109Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:54:01.844Z","screen":"/combat-encounter","action":"tap","args":["195","367"]}
+{"t":"2026-12-25T12:54:04.100Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:54:04.375Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:54:07.186Z","screen":"/combat-encounter","action":"note","text":"Steady Pulse GLOBAL heal with mind die"}
+{"t":"2026-12-25T12:54:08.325Z","screen":"/combat-encounter","action":"drag","args":["150","660","195","300","500"]}
+{"t":"2026-12-25T12:54:10.097Z","screen":"/combat-encounter","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:54:11.559Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","290","500"]}
+{"t":"2026-12-25T12:54:13.521Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:54:13.808Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:54:16.041Z","screen":"/combat-encounter","action":"tap","args":["195","342"]}
+{"t":"2026-12-25T12:54:18.298Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:54:18.592Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:54:22.896Z","screen":"/combat-encounter","action":"note","text":"free Siphon and Blow and Fever, end turn"}
+{"t":"2026-12-25T12:54:23.767Z","screen":"/combat-encounter","action":"drag","args":["312","660","195","300","500"]}
+{"t":"2026-12-25T12:54:25.922Z","screen":"/combat-encounter","action":"wait","args":["1400"]}
+{"t":"2026-12-25T12:54:27.391Z","screen":"/combat-encounter","action":"drag","args":["240","660","195","300","500"]}
+{"t":"2026-12-25T12:54:29.543Z","screen":"/combat-encounter","action":"wait","args":["1400"]}
+{"t":"2026-12-25T12:54:31.008Z","screen":"/combat-encounter","action":"drag","args":["195","660","195","300","500"]}
+{"t":"2026-12-25T12:54:33.157Z","screen":"/combat-encounter","action":"wait","args":["1400"]}
+{"t":"2026-12-25T12:54:33.288Z","screen":"/combat-encounter","action":"tap","args":["344","804"]}
+{"t":"2026-12-25T12:54:39.061Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:54:39.302Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:54:44.581Z","screen":"/combat-encounter","action":"note","text":"T3: thorns first: Barbed Wall with heart die"}
+{"t":"2026-12-25T12:54:45.449Z","screen":"/combat-encounter","action":"drag","args":["45","660","195","300","500"]}
+{"t":"2026-12-25T12:54:47.212Z","screen":"/combat-encounter","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:54:48.441Z","screen":"/combat-encounter","action":"drag","args":["233","505","195","290","500"]}
+{"t":"2026-12-25T12:54:50.413Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:54:50.725Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:54:53.687Z","screen":"/combat-encounter","action":"tap","args":["195","367"]}
+{"t":"2026-12-25T12:54:55.951Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:54:56.007Z","screen":"/combat-encounter","action":"note","text":"heart done, now a body card for the wheel: try Dawn Bulwark with red die"}
+{"t":"2026-12-25T12:54:57.423Z","screen":"/combat-encounter","action":"drag","args":["320","660","195","300","500"]}
+{"t":"2026-12-25T12:54:59.187Z","screen":"/combat-encounter","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:55:00.690Z","screen":"/combat-encounter","action":"drag","args":["81","505","195","290","500"]}
+{"t":"2026-12-25T12:55:02.646Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:55:02.925Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:55:07.219Z","screen":"/combat-encounter","action":"note","text":"Bulwark needs mind; try Ward with body die for the wheel"}
+{"t":"2026-12-25T12:55:08.339Z","screen":"/combat-encounter","action":"drag","args":["195","640","195","300","500"]}
+{"t":"2026-12-25T12:55:10.100Z","screen":"/combat-encounter","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:55:11.589Z","screen":"/combat-encounter","action":"drag","args":["81","505","195","290","500"]}
+{"t":"2026-12-25T12:55:13.560Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:55:13.813Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:55:18.154Z","screen":"/combat-encounter","action":"note","text":"red die does nothing here: all left are mind cards. Ward gets the mind die"}
+{"t":"2026-12-25T12:55:19.036Z","screen":"/combat-encounter","action":"drag","args":["157","505","256","260","500"]}
+{"t":"2026-12-25T12:55:21.002Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:55:21.267Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:55:23.585Z","screen":"/combat-encounter","action":"tap","args":["256","365"]}
+{"t":"2026-12-25T12:55:25.549Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:55:25.602Z","screen":"/combat-encounter","action":"note","text":"Word with gold wild die for Vulnerable"}
+{"t":"2026-12-25T12:55:27.022Z","screen":"/combat-encounter","action":"drag","args":["131","640","256","260","500"]}
+{"t":"2026-12-25T12:55:28.586Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:55:29.772Z","screen":"/combat-encounter","action":"drag","args":["309","505","256","260","500"]}
+{"t":"2026-12-25T12:55:31.736Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:55:32.048Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:55:34.435Z","screen":"/combat-encounter","action":"tap","args":["256","365"]}
+{"t":"2026-12-25T12:55:36.434Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:55:36.483Z","screen":"/combat-encounter","action":"note","text":"Dawn Bulwark free for guard, then end"}
+{"t":"2026-12-25T12:55:36.514Z","screen":"/combat-encounter","action":"tap","args":["134","365"]}
+{"t":"2026-12-25T12:55:38.771Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:55:38.897Z","screen":"/combat-encounter","action":"tap","args":["344","804"]}
+{"t":"2026-12-25T12:55:45.158Z","screen":"/combat-encounter","action":"wait","args":["5500"]}
+{"t":"2026-12-25T12:55:45.397Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:55:48.847Z","screen":"/combat-encounter","action":"note","text":"wheel: Siphon heart die first"}
+{"t":"2026-12-25T12:55:49.712Z","screen":"/combat-encounter","action":"drag","args":["240","660","195","300","500"]}
+{"t":"2026-12-25T12:55:51.473Z","screen":"/combat-encounter","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:55:52.937Z","screen":"/combat-encounter","action":"drag","args":["191","499","195","290","500"]}
+{"t":"2026-12-25T12:55:54.894Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:55:55.155Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:55:57.377Z","screen":"/combat-encounter","action":"tap","args":["195","352"]}
+{"t":"2026-12-25T12:55:59.328Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:55:59.387Z","screen":"/combat-encounter","action":"note","text":"body: Draw the Fever red die"}
+{"t":"2026-12-25T12:56:00.804Z","screen":"/combat-encounter","action":"drag","args":["156","660","195","300","500"]}
+{"t":"2026-12-25T12:56:02.557Z","screen":"/combat-encounter","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:56:03.738Z","screen":"/combat-encounter","action":"drag","args":["39","499","195","290","500"]}
+{"t":"2026-12-25T12:56:05.695Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:56:05.945Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:56:08.726Z","screen":"/combat-encounter","action":"tap","args":["195","356"]}
+{"t":"2026-12-25T12:56:10.687Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:56:10.746Z","screen":"/combat-encounter","action":"note","text":"Ward+ with mind die"}
+{"t":"2026-12-25T12:56:11.870Z","screen":"/combat-encounter","action":"drag","args":["195","660","195","300","500"]}
+{"t":"2026-12-25T12:56:13.527Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:56:15.004Z","screen":"/combat-encounter","action":"drag","args":["115","499","195","290","500"]}
+{"t":"2026-12-25T12:56:16.669Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:56:16.910Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:56:19.674Z","screen":"/combat-encounter","action":"tap","args":["195","352"]}
+{"t":"2026-12-25T12:56:21.626Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:56:21.676Z","screen":"/combat-encounter","action":"note","text":"Ward with gold, Steady Shell free, end"}
+{"t":"2026-12-25T12:56:23.070Z","screen":"/combat-encounter","action":"drag","args":["259","660","195","300","500"]}
+{"t":"2026-12-25T12:56:24.723Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:56:25.920Z","screen":"/combat-encounter","action":"drag","args":["267","499","195","290","500"]}
+{"t":"2026-12-25T12:56:27.573Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:56:27.669Z","screen":"/combat-encounter","action":"tap","args":["195","352"]}
+{"t":"2026-12-25T12:56:29.654Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:56:31.119Z","screen":"/combat-encounter","action":"drag","args":["195","660","195","300","500"]}
+{"t":"2026-12-25T12:56:33.069Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:56:33.293Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:56:35.712Z","screen":"/combat-encounter","action":"tap","args":["344","804"]}
+{"t":"2026-12-25T12:56:42.483Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T12:56:42.751Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:56:45.967Z","screen":"/combat-encounter","action":"note","text":"finish: Blow free, end turn; leech 16 covers the rest"}
+{"t":"2026-12-25T12:56:46.843Z","screen":"/combat-encounter","action":"drag","args":["300","660","195","300","500"]}
+{"t":"2026-12-25T12:56:49.111Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:56:49.266Z","screen":"/combat-encounter","action":"tap","args":["344","804"]}
+{"t":"2026-12-25T12:56:56.048Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T12:56:56.320Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:57:01.317Z","screen":"/combat-encounter","action":"note","text":"take nothing: Blood Price cards cost VITAE and need setups my deck lacks"}
+{"t":"2026-12-25T12:57:01.379Z","screen":"/combat-encounter","action":"tap","args":["101","835"]}
+{"t":"2026-12-25T12:57:01.857Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T12:57:01.861Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T12:57:05.442Z","screen":"/exploration","action":"wait","args":["3000"]}

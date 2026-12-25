@@ -7,3 +7,6 @@
 - Fight 6 Net-Mender II: 6 rounds. SURGE turn 1 (all four dice live). Never below 148.
 - Fight 7 Tithe-Collector (elite, L7, 180 VITAE): 12 turns, never below 155. Rose Wrap+ PAID by turn 3 carried it; ended with 25 thorns. No danger at all for an elite.
 - Fight 8 Brine-Widow (L4, 124): 7 turns, ended at full. 109 to 56 in one turn (thorns 22 + reflect). Late build trivializes foes.
+
+## Fight 13: Bilge-Stalker L5 (140 VITAE)
+- 4 rounds, 174 -> 179 (ended higher than started). Rose Wrap+ thorns plus Siphon leech stacked to 22+ and 16; foe dropped 105 -> 9 in one foe turn. Danger 1/5. (SEEN, log)
