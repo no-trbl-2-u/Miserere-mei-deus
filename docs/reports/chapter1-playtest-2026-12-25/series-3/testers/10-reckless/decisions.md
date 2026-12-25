@@ -23,3 +23,7 @@
 - Options: rest (+43 VITAE) or upgrade. Upgraded (reckless). Blood for Blood+ (X max 15) over Forfeit Strike+ (16 to 22).
 ## The Wreck hazard
 - Took it (only road west). Oath+gold die, Sure Footing free, Iron Grip+red die, Headlong free = 27/27.
+
+## Fight 6 Saltwick Swarm (elite, Sea Cave)
+- Entered at 101/170, no heal. Rose Wrap (THORNS) paid early: the Many Stings turn dealt 48 to the foe. Would repeat: THORNS vs multi-hit is the counter.
+- Blood for Blood+ at X=14 finished. Reward: second Blood for Blood.

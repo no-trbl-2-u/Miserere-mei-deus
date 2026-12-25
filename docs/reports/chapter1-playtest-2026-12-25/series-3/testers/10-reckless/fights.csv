@@ -4,3 +4,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Net-Mender",1,12,158,135,4,"win",0,"low","hand"
 "Quay-Crab",1,13,135,117,6,"win",0,"low","hand"
 "Net-Mender",2,14,136,105,5,"win",0,"low","hand"
+"Saltwick Swarm",2,15,101,84,5,"win",0,"medium","hand"

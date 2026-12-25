@@ -6,3 +6,4 @@ stop,level,health,money,deck,relics_and_gear
 "after Harbour Light Pier fight",2,105,39,"15: +Grace Called Due","Opening Blade, Bracing Coat (assumed)"
 "after Wreck hazard (cleared)",2,?,?,"15","Greater Healing Potion x2"
 "after Moored Ship upgrade",2,101,51,"15: Blood for Blood+","Greater Healing Potion x2"
+"after Sea Cave elite, level 3",3,96,66,"16: +Blood for Blood","Opening Blade, Bracing Coat, Suppliant's Ring; Greater Healing x2"
