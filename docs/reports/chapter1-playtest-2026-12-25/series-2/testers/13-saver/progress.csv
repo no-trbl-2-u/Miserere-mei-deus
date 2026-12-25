@@ -10,3 +10,4 @@ stop,level,health,money,deck,relics_and_gear
 "town gate",3,"173/182",93,"Blow+, Blow x2, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Reclaim","Opening Blade, Bracing Coat, Suppliant's Ring; Healing Potion"
 "back lanes (hazard)",3,"169/182",93,"Blow+, Blow x2, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Reclaim","Opening Blade, Bracing Coat, Suppliant's Ring; Healing Potion, Minor Healing Potion x2"
 "south fork",3,"182/182",99,"Blow+, Blow x2, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Reclaim","Opening Blade, Bracing Coat, Suppliant's Ring; Healing Potion, Minor Healing Potion x2"
+"foothills (hazard)",3,"182/182",99,"Blow+, Blow x2, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever, Reclaim","Opening Blade, Bracing Coat, Suppliant's Ring; Healing Potion, Greater Healing Potion, Minor Healing Potion x2"
