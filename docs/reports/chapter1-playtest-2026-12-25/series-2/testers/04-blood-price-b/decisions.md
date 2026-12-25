@@ -58,3 +58,6 @@
 
 ## Camp (quest 1)
 - Turned in, wore Ruby Signet (Blood Price, +5 Heart, Owed in Blood). Again: yes.
+
+## River Meadow (hazard)
+- Force 18, Escape 10, 60 s. On the only road to the keep. Staged Unbroken (gold), Dead Man (red), a purple card; die drags did not attach, clock ran to 0:12. 20%, lost VITAE, max-VITAE scar, +27 XP, 2 potions. Again: stage every card first, ignore dice if they do not take on the first try.
