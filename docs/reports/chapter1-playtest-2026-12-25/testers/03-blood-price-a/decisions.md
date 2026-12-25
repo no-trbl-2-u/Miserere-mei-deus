@@ -59,3 +59,9 @@
 
 ## 19. Fight 7, Upper Town Coralback (L5, 105)
 - Blood for Blood: first use I did not see the X stepper and it went out as X=1. Second use X=12 with a die: VITAE 164 to 152, foe 58 to 43 (its Guard 20 ate part). Win in 8 turns; Thorns reached 34. Took nothing from a no-VITAE reward.
+
+## 20. Fight 8, Bilge-Stalker (L6, 117)
+- Blood for Blood X=12 first turn (117 to 94), both Rose Wraps permanent turn 2, Thornwall on top. Win in 6 turns, VITAE 166 to 146.
+
+## 21. Card reward 8
+- Hastened Reckoning, Raised Stakes (2x next SACRIFICE), Repaid in Kind. Picked Raised Stakes for the Blood for Blood combo.
