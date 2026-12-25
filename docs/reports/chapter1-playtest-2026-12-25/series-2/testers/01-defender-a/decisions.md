@@ -104,3 +104,6 @@ Overgrowth at THORNS 27 -> 54. Ended at THORNS 68. Again: yes. Reward skipped (n
 
 ## 35. Harbour Town
 Removed one Blow (5), rested (6). Back Lanes hazard 66%, -4 VITAE.
+
+## 36. Upper Town (Coralback, 140)
+Briar/Overgrowth to THORNS 39, Spiked Shell+: 132 -> 46 in one attack.

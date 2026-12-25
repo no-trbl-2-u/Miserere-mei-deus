@@ -13,3 +13,4 @@
 - U9 (sev 1) village REMOVE/BUY flow: "1 of 5" carousel shows 3 cards at a time; SOLD state is clear.
 - U10 (sev 1) a browser restart mid-fight replays the fight from the start; the game says so ("The fight begins again. What was done before is undone."). SEEN log 12:40.
 - U11 (sev 2) six dice wrap to a second row that pushes the hand down and covers the foe; cards sit lower than usual. SEEN shots/118.
+- U12 (sev 3) combat: dragging Briar Surge up with no die it accepts (PAID-only card) does not stage it; the card leaves the hand (scrapped or lost), no confirm. Happened twice (Town Gate, Upper Town). GUESS that it is the scrap zone. SEEN log 12:53 and 13:00.
