@@ -2479,3 +2479,9 @@
 {"t":"2026-12-25T18:03:15.003Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
 {"t":"2026-12-25T18:03:20.730Z","screen":"/exploration","action":"wait","args":["5000"]}
 {"t":"2026-12-25T18:03:20.787Z","screen":"/exploration","action":"note","text":"Rest node: chose upgrade (Blow+ 5->7) over 18 heal; VITAE 165 adequate. Cave Choir respawned."}
+{"t":"2026-12-25T18:03:22.577Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:03:25.559Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:03:28.288Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:03:29.502Z","screen":"/exploration","action":"drag","args":["100","300","280","400","300"]}
+{"t":"2026-12-25T18:03:31.736Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:03:31.915Z","screen":"/exploration","action":"look","args":[]}
