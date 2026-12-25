@@ -68,3 +68,8 @@
 - Steps: travel to The Old Watchtower (TREASURE), on "Take one, leave the other" reload.
 - Expected: the choice returns.
 - Actual: "The hollow is empty. Whatever lay here is gone." with no button; card and pay both lost (SEEN shots/069, 070). Back returns to the map. 1/1.
+
+## B13. Reload on a rest node destroys the rest (severity 3)
+- Steps: travel to The Cliff Road (REST), open UPGRADE A CARD, reload.
+- Expected: the rest screen returns.
+- Actual: "No fire here. The night moved on." with no button; neither the heal nor the upgrade is given (SEEN shots/072-074). Back returns to the map. 1/1.
