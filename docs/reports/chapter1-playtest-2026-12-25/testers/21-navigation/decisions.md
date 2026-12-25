@@ -6,3 +6,5 @@
 | Crab turn order | free plays / die plays | Word (vulnerable) before Blows | damage multiplier | win in 6 rounds | yes |
 | Rose Wrap T2 | die on Rose Wrap / Word | Rose Wrap | foe guarding; thorns lasts whole fight | most of the damage came after | yes |
 | Crab reward | Weight of Grace / Not Yet / Salve / nothing | Salve | no mercy source for Grace | taken | yes |
+| Second road | Field Road (NE) / South Fork (SE), both BATTLE | Field Road | north = harbour side, guess | fight, quest unmoved | only with a hint |
+| Coralback reward | Offer of Peace / Stay the Hand / Double-Edged / nothing | nothing | no mercy plan; lean deck | taken | yes |

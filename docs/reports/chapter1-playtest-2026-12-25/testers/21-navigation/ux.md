@@ -17,3 +17,7 @@
 - Tapping a neighbour gives name, type (BATTLE), a line of prose, TRAVEL HERE / BACK. Safe to look before moving (shot 017).
 - Memoir: errand, story, felled log in one place (shot 010).
 - Zoomed-out map art is strong and readable as terrain (shot 014).
+| 11 | fight | signature (dove) button asks before spending | one tap spent 4 Conviction and healed the foe 7 (MERCY); no name, no preview, no confirm | 3 | 054 | tap shows text, second action spends |
+| 12 | fight | overlapping hand: drag the visible strip of a card | a neighbouring card staged instead (Ward for Rose Wrap, Barnacle for Word) | 2 | 025 | wider exposed edge; hit-test to visible part |
+| 13 | fight | SCRAP zone visible | "drag a card onto SCRAP" appears, no SCRAP target seen | 2 | 050 | draw the target |
+| 14 | map | errand reminder says where next | after 2 fights still no direction; travel is guesswork | 3 | 058 | marker or "toward the harbour" |

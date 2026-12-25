@@ -12,3 +12,4 @@
 |---|---|---|
 | 0 start (mill) | find the missing boat's men; no direction known | quest card bottom of map; intro cutscene |
 | 1 Gallows Crossroads | same; still no direction | quest card unchanged; the crab's buckle text hints at the road, not recorded in Errands |
+| 2 The Field Road | same; walking north toward harbour on my own guess | quest card unchanged; nothing else |
