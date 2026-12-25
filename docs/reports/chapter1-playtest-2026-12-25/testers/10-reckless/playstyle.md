@@ -10,3 +10,4 @@
 - Changes of plan: MERCY cards used as damage (they burst); never rested; upgraded attacks; removed 2 Ward.
 - Defaults taken: skipped story scenes. No script chose moves.
 - Data limits: fights.csv deck_size, rounds and most health values are "?" (not reliably read). progress.csv health/deck entries are partly approximate.
+- stopped: series 1 closed by owner
