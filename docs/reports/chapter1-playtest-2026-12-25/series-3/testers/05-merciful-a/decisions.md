@@ -31,3 +31,6 @@
 - Options: Overflowing Cup (MERCY 6), Gorge (LEECH), Shared Wound (SACRIFICE/VULN).
 - Picked: Overflowing Cup, the first offer that prints MERCY.
 - Again: yes.
+
+## D7 Reward after Net-Mender 2: Grace Called Due (MERCY 9 + burst), Hedge Strike, Bristling Blow. Picked Grace Called Due (burst on demand). Again: yes.
+## D8 Level 2 stat point: HEART/BODY/MIND. Picked HEART (8) to scale MERCY and LEECH. Again: yes.

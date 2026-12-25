@@ -8,3 +8,5 @@
 - Delight: dragging a die onto a card whose colour does not match prints "only a MIND or WILD die can power Salve".
 - Drag from the middle of an overlapped hand card often picks the card above/beside it (cards overlap; only a thin strip of each is free). Severity 2. shots/018-fight4-start.webp. Fix: more spread or lift on touch.
 - On fights with many free plays, FREE plays trigger on release, so a mis-drag plays a card (Rose Wrap played by accident). Severity 2.
+- [BUG] Fight vs Net-Mender, TANGLE: staged cards read "tangled, the next cards cannot use their FREE line, pay with a die" while the line below says "no die matches your hand - APPLY FREE still works". Contradiction. Severity 2. shots/*tangle-refusal*.
+- [UX] No visible SCRAP drop zone although the board says "drag a card onto SCRAP". Dragging to the conviction chip, pile or centre played the card FREE instead. Severity 3. Fix: show a labelled SCRAP target.
