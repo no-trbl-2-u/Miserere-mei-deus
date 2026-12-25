@@ -14,3 +14,4 @@
 13. Cave Choir reward: Blood for Blood (burst) over two Globals and a Siphon upgrade. Again: yes.
 14. Level 3: HEART. Why: THORNS/LEECH decide fights. Again: yes.
 15. Ruby Signet: worn at once (+5 HEART). Again: yes.
+16. Brine-Widow reward: took nothing. Level 4: HEART.

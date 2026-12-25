@@ -6,3 +6,4 @@
 ## Delights
 - Victory line with its own story text (shots/030).
 - "No die matches your hand" prompt is clear (shots/022).
+4. [sev 2] Combat, Blood for Blood: the SACRIFICE stepper defaults to 1 and sits small under the card; APPLY spent the card at X=1 (DEAL 3). Expected: default to max, or a clear prompt. SEEN shots/125-fight7-b4b.webp. Fix: default to max affordable or highlight the stepper.
