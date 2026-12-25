@@ -25,3 +25,7 @@
 - Hazard: rules card before the clock; 27/27 with 16 s to spare felt great. Meter and FORCE/ESCAPE split are clear.
 10. **VULNERABLE uncapped** | Reached 280% in one fight; the badge shows a bare "280" with no unit. Sev 2. Fix: show +280% and say what it applies to. SEEN.
 11. **Reward below fold** | On the card reward screen TAKE NOTHING / TAKE CARD can sit below the fold after a card is tapped, with no scroll cue. Sev 2. SEEN (log).
+12. **Map: quest has no marker** | No pin, arrow or path to the quest place; the quest card tap opens the memoir, not the map. I explored several dead ends before finding the Moored Ship. Sev 3. shots/054, 055. Fix: mark the next quest node or direction on the map. SEEN.
+13. **Map: taps do nothing** | Tapping a node that is not adjacent gives no message in this build (brief mentions "This path is sealed"; I never saw it). Sev 2. SEEN.
+14. **Upgrade needs a hold** | Button says HOLD; a tap does nothing and no progress hint. Sev 1. shots/063.
+15. **Word upgrade** | VULNERABLE 25% -> 26% for an upgrade is nearly nothing; reading it felt like a trap. Sev 2.

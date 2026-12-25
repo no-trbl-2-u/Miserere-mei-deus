@@ -46,3 +46,9 @@
 
 ## 12. Harbour Steps Coralback
 - Stacked VULNERABLE (Crack the Armour + Words) to 280%; Blows then hit hard. Ward 16 barely mattered. Took no card.
+
+## 13. Route finding
+- Windmill -> South Fork -> (no way to the camp there). Memoir story line says the boat is "NW"; the wreck's second road heads north-east to the Moored Ship. About 10 minutes lost walking back and forth.
+
+## 14. Moored Ship (rest): sleep or upgrade
+- Upgrade at full VITAE. Card choice: Draw the Fever+ (DEAL 4->6, LEECH 2->3) over Siphon+ (4->5), Blow+, Crack+, Word+ (25->26%, trivial).
