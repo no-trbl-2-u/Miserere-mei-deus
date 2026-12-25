@@ -23,3 +23,4 @@
 | smith | hone, temper, upgrade, hook (40) | hone all 4 dice, temper HEART, upgrade Draw the Fever | staff special fires on BOON; fewer blank faces | 22 shillings spent | yes |
 | Spare or Finish (Coralback) | Spare, Finish | Spare | try the other side | got Bulwark Mace, no card pick | unsure: lost a card pick |
 | Bulwark Mace | wear now, satchel | satchel | keep Stormcaller Staff (Elementalist) | - | yes |
+| Cliff Road rest | rest, upgrade a card | upgrade Siphon (LEECH 4->5) | full VITAE | done | yes |

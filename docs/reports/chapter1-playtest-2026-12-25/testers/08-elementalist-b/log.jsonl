@@ -1792,3 +1792,40 @@
 {"t":"2026-12-25T09:45:55.932Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
 {"t":"2026-12-25T09:46:00.664Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T09:46:00.786Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:46:06.948Z","screen":"/exploration","action":"shot","args":["map","cliff-crossroads"],"file":"shots/080-map-cliff-crossroads.webp"}
+{"t":"2026-12-25T09:46:06.992Z","screen":"/exploration","action":"tap","args":["142","256"]}
+{"t":"2026-12-25T09:46:09.228Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:46:09.355Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:46:11.523Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T09:46:13.048Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:46:13.132Z","screen":"/exploration","action":"tap","args":["48","274"]}
+{"t":"2026-12-25T09:46:15.360Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:46:15.487Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:46:17.881Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T09:46:19.403Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:46:19.471Z","screen":"/exploration","action":"tap","args":["260","314"]}
+{"t":"2026-12-25T09:46:21.696Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:46:21.820Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:46:25.727Z","screen":"/exploration","action":"note","text":"Cliff Road rest toward the dark tower"}
+{"t":"2026-12-25T09:46:25.778Z","screen":"/exploration","action":"tap","args":["48","274"]}
+{"t":"2026-12-25T09:46:28.006Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:46:28.183Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:46:33.397Z","screen":"/cutscene","action":"wait","args":["4500"]}
+{"t":"2026-12-25T09:46:33.621Z","screen":"/rest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T09:46:38.334Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:46:38.391Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:46:40.724Z","screen":"/rest","action":"shot","args":["rest","cliff-road"],"file":"shots/081-rest-cliff-road.webp"}
+{"t":"2026-12-25T09:46:40.724Z","screen":"/rest","action":"note","text":"full health: upgrade instead of sleep"}
+{"t":"2026-12-25T09:46:40.759Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T09:46:44.478Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:46:44.528Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:46:46.400Z","screen":"/rest","action":"tap","args":["119","541"]}
+{"t":"2026-12-25T09:46:48.614Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:46:48.729Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:46:50.674Z","screen":"/rest","action":"note","text":"upgrade Siphon to LEECH 5"}
+{"t":"2026-12-25T09:46:53.205Z","screen":"/rest","action":"hold","args":["195","666","2500"]}
+{"t":"2026-12-25T09:46:56.914Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:46:56.956Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:47:00.033Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T09:47:04.757Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:47:04.871Z","screen":"/exploration","action":"look","args":[]}
