@@ -1016,3 +1016,10 @@
 {"t":"2026-12-25T17:11:08.529Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:11:12.451Z","screen":"/exploration","action":"wait","args":["3500"]}
 {"t":"2026-12-25T17:11:13.071Z","screen":"/exploration","action":"shot","args":["map","after-fight5"],"file":"shots/080-map-after-fight5.webp"}
+{"t":"2026-12-25T17:11:19.003Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:11:21.094Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:11:22.825Z","screen":"/exploration","action":"drag","args":["60","450","260","450","700"]}
+{"t":"2026-12-25T17:11:24.941Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:11:25.267Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:11:27.829Z","screen":"/exploration","action":"tap","args":["211","320"]}
+{"t":"2026-12-25T17:11:30.228Z","screen":"/exploration","action":"wait","args":["1500"]}
