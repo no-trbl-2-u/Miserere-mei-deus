@@ -3481,3 +3481,73 @@
 {"t":"2026-12-25T13:20:08.647Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T13:20:10.881Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T13:20:11.034Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:20:17.096Z","screen":"/exploration","action":"note","text":"zoom out to survey unvisited nodes"}
+{"t":"2026-12-25T13:20:17.809Z","screen":"/exploration","action":"pinch","args":["195","420","0.4"]}
+{"t":"2026-12-25T13:20:20.558Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:20:20.685Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:20:22.640Z","screen":"/exploration","action":"note","text":"pan to see the west and south"}
+{"t":"2026-12-25T13:20:23.807Z","screen":"/exploration","action":"drag","args":["80","350","340","250","700"]}
+{"t":"2026-12-25T13:20:26.074Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:20:26.185Z","screen":"/exploration","action":"shot","args":["map","overview-west"],"file":"shots/167-map-overview-west.webp"}
+{"t":"2026-12-25T13:20:26.237Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:20:29.586Z","screen":"/exploration","action":"note","text":"hold gold node north-west to read its name"}
+{"t":"2026-12-25T13:20:30.903Z","screen":"/exploration","action":"hold","args":["164","334","1200"]}
+{"t":"2026-12-25T13:20:32.485Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:20:32.610Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:20:33.955Z","screen":"/exploration","action":"hold","args":["136","548","1200"]}
+{"t":"2026-12-25T13:20:35.502Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:20:35.646Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:20:41.177Z","screen":"/exploration","action":"note","text":"zoom into north-west quest node to see its roads"}
+{"t":"2026-12-25T13:20:41.909Z","screen":"/exploration","action":"pinch","args":["164","334","2.2"]}
+{"t":"2026-12-25T13:20:44.648Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:20:44.750Z","screen":"/exploration","action":"shot","args":["map","nw-quest"],"file":"shots/168-map-nw-quest.webp"}
+{"t":"2026-12-25T13:20:44.802Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:20:49.129Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:20:51.366Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:20:52.123Z","screen":"/exploration","action":"pinch","args":["195","420","0.45"]}
+{"t":"2026-12-25T13:20:54.375Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:20:57.423Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:21:00.682Z","screen":"/exploration","action":"note","text":"hold the solid black node at the east end of the bridge"}
+{"t":"2026-12-25T13:21:02.002Z","screen":"/exploration","action":"hold","args":["261","593","1200"]}
+{"t":"2026-12-25T13:21:03.545Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:21:03.721Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:21:09.344Z","screen":"/exploration","action":"hold","args":["89","500","1200"]}
+{"t":"2026-12-25T13:21:10.892Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:21:11.016Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:21:13.781Z","screen":"/exploration","action":"note","text":"walk back down the chain to search side roads"}
+{"t":"2026-12-25T13:21:13.813Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:21:16.550Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:21:16.697Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:21:19.028Z","screen":"/exploration","action":"tap","args":["184","446"]}
+{"t":"2026-12-25T13:21:22.268Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:21:22.347Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:21:25.101Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:21:25.229Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:21:28.082Z","screen":"/exploration","action":"tap","args":["232","454"]}
+{"t":"2026-12-25T13:21:31.320Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:21:31.410Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:21:34.149Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:21:34.331Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:21:36.638Z","screen":"/exploration","action":"tap","args":["102","430"]}
+{"t":"2026-12-25T13:21:39.904Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:21:40.005Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:21:42.779Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:21:42.961Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:21:45.932Z","screen":"/exploration","action":"note","text":"node west of Fishing Hamlet: check what it is"}
+{"t":"2026-12-25T13:21:45.981Z","screen":"/exploration","action":"tap","args":["114","406"]}
+{"t":"2026-12-25T13:21:48.731Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:21:48.875Z","screen":"/exploration","action":"shot","args":["map","west-of-fishing-hamlet"],"file":"shots/169-map-west-of-fishing-hamlet.webp"}
+{"t":"2026-12-25T13:21:48.961Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:21:50.910Z","screen":"/exploration","action":"note","text":"Boat Sheds mentions boats and lost men, matches quest: travel"}
+{"t":"2026-12-25T13:21:51.077Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:21:55.298Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:21:55.345Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T13:21:56.979Z","screen":"/cache","action":"note","text":"take goods this time: compare reward types"}
+{"t":"2026-12-25T13:21:56.997Z","screen":"/cache","action":"tap","args":["325","505"]}
+{"t":"2026-12-25T13:22:00.715Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:22:00.780Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T13:22:04.001Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T13:22:08.259Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:22:08.365Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:22:11.108Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:22:11.255Z","screen":"/exploration","action":"look","args":[]}

@@ -35,6 +35,8 @@
 
 | Cliff Crossroads (2nd visit) | The Fishing Hamlet (sheet, by sweeping unvisited nodes) | not from any quest text; found only by exhaustive sweep |
 
+| Boat Sheds | find the boat men | node sheet text "men the sea has kept" read as a lead; it was only treasure |
+
 ## Problems
 
 ## Delights
