@@ -10,3 +10,8 @@
 - Expected: card locks (LOCKED) as in the Wreck hazard.
 - Actual: both APPLY buttons stayed; no LOCKED; Read the Wind never converted. Clock ran; fell short at 66%.
 - How often: 1 of 2 hazards. Shots: hazard2-rules; log lines ~17:5x. GUESS: taps may have landed on a layout that shifted.
+
+## 3. Hazard: dice would not attach to staged cards (River Meadow)
+- Steps: stage Unbroken Oath, Scramble, Sure Footing; drag the red and purple dice onto the cards (several positions).
+- Expected: die socketed, powered values (as in the Wreck hazard).
+- Actual: meters stayed 2/5; fell short 38%, -7 VITAE and a max-VITAE scar. GUESS: the dice row sits where my drag start missed it; a player with a finger may not have this.
