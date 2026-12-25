@@ -61,3 +61,6 @@ Options: Lacquer the Plate, Vigil, Cracking Swing, Collect the Debt, Don the Bra
 
 ## D20 Blacksmith
 Upgraded Vigil (MERCY 1 to 2, HEAL 1 to 3), honed HEART die 3 times (4 MISS to 1), tempered once (2 BOON). Skipped Boat-Breaker's Hook (40 sh, weapon, not Merciful). Why: Merciful cards use the heart die. Again: yes.
+
+## D21 Hazard Back Lanes (Force 18, Escape 4)
+Staged all four cards, one die on Read the Wind. 12/18 force, 4/4 escape: fell short (+XP, two healing potions, lost vitae). Again: I would learn the dice drag first.

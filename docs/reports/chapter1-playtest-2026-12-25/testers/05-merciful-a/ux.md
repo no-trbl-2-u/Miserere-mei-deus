@@ -43,3 +43,6 @@ Saw only points and stats; the confirm button needed a drag. Screenshot: shots/0
 ## Delights
 - Blacksmith die faces drawn as a net; hone and temper read at a glance; one-card upgrade shows before and after numbers.
 - Level-3 boss-like MERCY bursts feel great.
+
+## U15 Hazard: dragging a die onto a card often does nothing, with no message; CONVERT effect unclear (sev 3)
+Back lanes, 12/18 force. Screenshots shots/069-hazard-backlanes-result.webp.
