@@ -40,3 +40,11 @@
 - Kept turns Guard-free so Bait gave it no Ward; Word then attacks; Leech + Siphoning Blade heals. Would repeat.
 ## Reward
 - Steady Pulse (heal each turn) over random upgrade. Would repeat.
+## Fight 10 Quay-Crab at Crane Quay (win)
+- Free plays and banked dice; long, no danger. Reward: took nothing (lean deck). Would repeat.
+
+## How to play Chapter 1 my way
+- Take damage first, then sustain. Thorns/heal globals early.
+- Word before big hits. Spend a die on the best card, play the rest free.
+- Rest or upgrade at road rests; remove a Blow in town.
+- On a 360px screen: drag from the exposed left edge of a card and check what staged before APPLY.
