@@ -14,3 +14,4 @@ stop,level,health,money,deck,relics_and_gear
 "Bridge Approach (fight)",4,170,93,17,"Suppliant Ring, Ruby Signet; heart 15"
 "Town Gate (fight)",5,176,108,17,"Suppliant Ring, Ruby Signet; heart 16"
 "Harbour Town (village)",5,182,44,14,"Suppliant Ring, Ruby Signet; heart 16; +Transfusion, -3 Blow -1 Ward, Open Vein+, heart die honed x2"
+"Back Lanes (hazard)",5,181,44,14,"16/18 fell short: +13 XP, minor potion, -1 VITAE"

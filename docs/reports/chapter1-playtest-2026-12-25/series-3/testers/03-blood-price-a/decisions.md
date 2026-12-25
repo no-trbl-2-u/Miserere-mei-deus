@@ -32,3 +32,4 @@
 30. Town Gate (Brine-Widow): Callus + Owed in Blood + Open the Wound + Open Vein; LEECH 19 finished it. Would repeat.
 31. Reward: Grim Resolve / Crimson Pact / Steady Pulse: none (deck at 17). Level 5: +1 Heart.
 32. Village: bought Transfusion (6); removed Blow x3 and a Ward (5/10/15/20); smith: Open Vein+ (5), HONE heart die x2 (6). No Blood Price gear on sale (Stormcaller, Vestments, Harness). Would repeat.
+33. Back Lanes hazard: Wind free (blank die to wild), Grip powered, Scramble powered, Footing, Haul free: 16/18 force. Fail cost 1 VITAE.
