@@ -1808,3 +1808,15 @@
 {"t":"2026-12-25T12:14:52.394Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:14:52.395Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:14:56.672Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:15:00.174Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:15:02.612Z","screen":"/exploration","action":"tap","args":["259","459"]}
+{"t":"2026-12-25T12:15:04.294Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:15:04.633Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:15:09.347Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:15:11.272Z","screen":"/cache","action":"shot","args":["cache","pier-end"],"file":"shots/040-cache-pier-end.webp"}
+{"t":"2026-12-25T12:15:11.272Z","screen":"/cache","action":"note","text":"Take goods: possible lane gear"}
+{"t":"2026-12-25T12:15:11.288Z","screen":"/cache","action":"tap","args":["316","486"]}
+{"t":"2026-12-25T12:15:15.007Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:15:15.055Z","screen":"/cache","action":"shot","args":["cache","pier-end-reward"],"file":"shots/041-cache-pier-end-reward.webp"}
+{"t":"2026-12-25T12:15:18.360Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:15:22.133Z","screen":"/exploration","action":"wait","args":["3000"]}

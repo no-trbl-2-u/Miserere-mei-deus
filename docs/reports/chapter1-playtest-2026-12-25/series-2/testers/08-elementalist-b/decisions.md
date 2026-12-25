@@ -31,3 +31,5 @@ Steady Pulse, Open Vein, Absolve at Dawn, or upgrade. None Elementalist, no reli
 +1 heart, +1 body.
 ## D16 Ruby Signet
 Wear or satchel. Wore it: +5 Heart for LEECH and MERCY. It opens Blood Price, not Elementalist; no Elementalist relic offered yet.
+## D17 Pier End cache
+Card or goods. Goods: Greater Healing Potion and 8 shillings.
