@@ -1417,3 +1417,38 @@
 {"t":"2026-12-25T09:30:52.834Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T09:30:58.352Z","screen":"/exploration","action":"wait","args":["5000"]}
 {"t":"2026-12-25T09:30:58.833Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:31:05.139Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T09:31:07.588Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:31:08.254Z","screen":"/character","action":"tap","args":["ASCEND"]}
+{"t":"2026-12-25T09:31:10.729Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:31:11.057Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T09:31:12.792Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:31:14.555Z","screen":"/character","action":"drag","args":["195","700","195","400","500"]}
+{"t":"2026-12-25T09:31:16.410Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:31:17.152Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T09:31:21.171Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:31:21.500Z","screen":"/character","action":"shot","args":["character","level3"],"file":"shots/065-character-level3.webp"}
+{"t":"2026-12-25T09:31:21.871Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T09:31:24.788Z","screen":"/character","action":"drag","args":["195","700","195","300","600"]}
+{"t":"2026-12-25T09:31:27.333Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:31:28.205Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T09:31:32.160Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:31:32.489Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T09:31:36.434Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:31:37.168Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:31:39.305Z","screen":"/exploration","action":"tap","args":["280","444"]}
+{"t":"2026-12-25T09:31:42.864Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:31:43.632Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:31:45.634Z","screen":"/exploration","action":"note","text":"treasure"}
+{"t":"2026-12-25T09:31:46.032Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:31:50.764Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:31:50.819Z","screen":"/cache","action":"driver-error","error":"no visible text \"SKIP\"","line":"note \"treasure\"; tap \"TRAVEL HERE\"; wait 4000; tap \"SKIP\"; wait 4000; shot treasure pier-end; see; look"}
+{"t":"2026-12-25T09:31:54.391Z","screen":"/cache","action":"shot","args":["treasure","pier-end"],"file":"shots/066-treasure-pier-end.webp"}
+{"t":"2026-12-25T09:31:54.391Z","screen":"/cache","action":"note","text":"take a card, attack over money"}
+{"t":"2026-12-25T09:31:54.416Z","screen":"/cache","action":"tap","args":["316","392"]}
+{"t":"2026-12-25T09:31:59.145Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:31:59.203Z","screen":"/cache","action":"shot","args":["treasure","card-offer"],"file":"shots/067-treasure-card-offer.webp"}
+{"t":"2026-12-25T09:31:59.256Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T09:32:02.508Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T09:32:07.551Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:32:08.266Z","screen":"/exploration","action":"look","args":[]}
