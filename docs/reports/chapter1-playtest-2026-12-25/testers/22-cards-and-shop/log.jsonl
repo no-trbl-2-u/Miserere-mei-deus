@@ -3860,3 +3860,31 @@
 {"t":"2026-12-25T10:44:24.682Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T10:44:24.907Z","screen":"/exploration","action":"shot","args":["map","crossroads"],"file":"shots/201-map-crossroads.webp"}
 {"t":"2026-12-25T10:44:24.988Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:44:32.774Z","screen":"/exploration","action":"tap","args":["169","354"]}
+{"t":"2026-12-25T10:44:35.524Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:44:35.827Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T10:44:37.170Z","screen":"/exploration","action":"wait","args":["600"]}
+{"t":"2026-12-25T10:44:37.291Z","screen":"/exploration","action":"tap","args":["76","371"]}
+{"t":"2026-12-25T10:44:40.068Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:44:40.333Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:44:44.615Z","screen":"/exploration","action":"note","text":"Cliff Road: toward the dark tower, camp on the way"}
+{"t":"2026-12-25T10:44:44.739Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:44:48.459Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:44:48.590Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:44:50.802Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:44:50.955Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:44:53.171Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:44:54.782Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:44:54.841Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:44:57.236Z","screen":"/rest","action":"note","text":"Full VITAE: upgrade Steady Pulse or Dawn"}
+{"t":"2026-12-25T10:44:57.304Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T10:45:00.028Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:45:00.121Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T10:45:01.746Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:45:01.871Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T10:45:03.488Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T10:45:07.062Z","screen":"/rest","action":"note","text":"Upgrade Dawn Bulwark"}
+{"t":"2026-12-25T10:45:09.587Z","screen":"/rest","action":"hold","args":["195","666","2500"]}
+{"t":"2026-12-25T10:45:12.302Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:45:12.385Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:45:16.161Z","screen":"/exploration","action":"wait","args":["3000"]}
