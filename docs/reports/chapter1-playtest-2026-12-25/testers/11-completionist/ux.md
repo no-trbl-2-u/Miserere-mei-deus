@@ -19,3 +19,4 @@
 | 9 | ascend | what each stat buys | only the number and max VITAE; nothing else on this screen | 3 | shots/084 | one line per stat plus preview of card changes |
 | 10 | combat | card numbers stable | card values differ by screen (shop vs hand vs deck), e.g. Cracking Swing 75%/8 vs 105%/4 | 3 | shots/065, 078 | show base and modified, say why |
 | 11 | ascend | COMMIT visible after spending the point | COMMIT sits below the panel's scroll fold; blank space under it, no scroll hint | 3 | shots/087 | pin COMMIT |
+| 12 | combat | a card with no matching die plays on drag | after a momentum SURGE a short drag did nothing (3 tries); only a long slow drag staged it | 3 | shots/096 | accept any upward drag |

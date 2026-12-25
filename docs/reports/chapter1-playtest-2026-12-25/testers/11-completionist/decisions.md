@@ -27,3 +27,5 @@ Word/vuln, leech, then tried The Open Hand (healed foe 7, later burst). Finished
 Options Heart 7 / Body 3 / Mind 5, one point. Picked Body (+12 max VITAE shown; Blow scales). The screen does not say what each stat does at this screen. Would do again: yes.
 ## Coralback (Harbour Steps, level 4)
 Vuln, leech, Steady Pulse and Absolve globals, Open Hand twice for MERCY burst (63 dmg by the summary). Spare/Finish asked: picked Spare (completionist, merciful build). Got 18 + 12 shillings, no card reward.
+## Bilge-Stalker (level 5, 105 VITAE)
+Absolve early so Cracking cannot discard it, vuln before Blows, hit SURGE twice. Won, 166/170. Reward: second Quiet Breath over Reclaim / Mirror Barb. 61 shillings now.
