@@ -45,3 +45,4 @@ Sev 1-4 (4 worst). SEEN = screenshot or log.
 - Delighted: rest screen states exact effect of both options ("Restores 11 VITAE") (SEEN 239).
 - hazard 2: rewards and penalty identical in shape whether 0% or 22% (GUESS); no reason to try once it looks impossible (SEEN 247). Severity 2.
 | 26 | combat | "drag a card onto SCRAP" hint and the momentum wheel do not overlap | the hint sits under the wheel icons, both unreadable (SEEN 269) | 2 | 269 | stack them |
+| 27 | /hazard | layout stays put | dice tray jumps up about 40px when the first card is staged; die drags aimed at the old spot miss while the clock runs (SEEN 284, 287) | 3 | 287 | fix tray position |

@@ -16,3 +16,4 @@
 | 13 | hazard puzzle (60 s): goal F18/E4; Iron Grip 5/9, Dead-Man 3/6, two 2/2 utility cards | staged all, powered convert | tried to power blank die | FELL SHORT 22% (cards staged but not applied do not count) | no: APPLY each card first, one at a time |
 | 14 | rest: heal 11 / upgrade | upgrade Cracking Swing (VULNERABLE 75->105, DEAL 8->11 base) | VITAE 183/194 | - | yes |
 | 15 | hazard 2 (F19/E1) with red,red,gold dice | confirm with nothing (60 s clock; my sum of visible cards reached about 16) | - | 0%, -12 VITAE, potion +10 XP | try applying free lines anyway for partial credit |
+| 16 | hazard 3 (F+E 27) | stage, die on card, APPLY one at a time | first die drags missed; Iron+gold and a red die locked | 33%, potions + XP | yes, but slower hands lose |
