@@ -33,3 +33,7 @@ Draw the Fever and Studded Guard sit under LEAVE THE SHOP until scrolled. SEEN s
 Shop, smith and innkeeper voices are distinct and funny. SEEN shots/069, 070.
 ## Hazard is a timed, different game with no tutorial (sev 4)
 Screen: /hazard. Expected: time to learn. Happened: 60 s clock, new meters (FORCE/ESCAPE), new die symbols (eye, moon), four APPLY buttons that did nothing visible; ran out of understanding. SEEN shots/090-093. Fix: no timer on the first hazard, or a one-screen how-to before the clock.
+## Die drop target moves with tray layout (sev 2)
+With banked dice the tray wraps to two rows and positions change mid-fight. SEEN shots around fight 9.
+## Delight
+Glass-Boy's hidden intents and "tangled" made the only fight that needed real planning. SEEN shots/108.

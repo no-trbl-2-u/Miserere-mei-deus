@@ -59,3 +59,6 @@ Both globals on matching dice (Steady Pulse, Rose Wrap permanent), Siphon stacki
 
 ## 20. Cliff Road rest: REST or UPGRADE (both free)
 Full HP, so upgraded Draw the Fever (deal 4->6, leech 2->3). Again: yes.
+
+## 21. Elite (The Glass-Boy, level 7, 180) at full HP
+Entered without using the potion. Status effects seen: hidden intents, YOUR INFERNO on me, "tangled" (must pay with a die). Win. Reward: Open Vein / Steady Pulse / Absolve: none Elementalist, took nothing.
