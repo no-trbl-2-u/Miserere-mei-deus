@@ -22,3 +22,5 @@
 ## Fight 5: Net-Mender (Harbour Light Pier)
 - MERCY stacked twice (Open Hand) under VULNERABLE; foe left at 1 and asked for mercy.
 - Spare or Finish: Spare. No card wanted; 14 shillings and Forfeit Strike upgraded to Forfeit Strike+. Would repeat. GUESS: spare table can drop a relic.
+## Hazard: The Wreck (60s puzzle, 27 FORCE+ESCAPE)
+- Gold die on Unbroken Oath (draws 2), red die on Iron Grip, plus Sure Footing and Headlong Dive free: 27/27 with 19s left. +8 XP, healing potion, 12 shillings. Would repeat.

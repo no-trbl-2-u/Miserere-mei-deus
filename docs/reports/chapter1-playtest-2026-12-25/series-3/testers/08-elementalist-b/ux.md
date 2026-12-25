@@ -9,3 +9,6 @@
 - Delight: each foe death line is specific (Net-Mender: "the knots are as sound as the day he tied them").
 - Delight: the Spare result screen lists DAMAGE BY CARD and "Best card" (shot 046). Clearest feedback in the game so far.
 - Combat (sev 2): a die dragged onto a staged card went to another card (Ward took the MIND die meant for Word) because APPLY stays on whichever card is staged; hand re-flows after each play.
+- Hazard (sev 3): a die dragged to the play area attached to the wrong staged card (Turn the Stones took the red die meant for Iron Grip), costing about 10 of 60 seconds. Suggest drop-on-card targeting with a clear highlight. SEEN shot 052.
+- Hazard (sev 2): powered numbers on the cards are tiny and overlap at 390 wide; reading five cards inside 60 seconds is tight. SEEN shot 050.
+- Delight: hazard result screen lists GAINED and LOST plainly (shot 056).
