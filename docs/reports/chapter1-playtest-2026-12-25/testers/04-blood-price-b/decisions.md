@@ -30,3 +30,8 @@
 ## Fight 7 (Coralback 2) and Reward 5
 - Missing VITAE stayed under 10, so Collect the Debt was only guard 3. Again: skip the card in a deck that heals this well.
 - Offer: Purifying Light, Shared Mending, Lacquer the Plate. Took nothing. Again: yes.
+## Elite: The Cave Choir (SEEN shots/072-074)
+- Rose Wrap+ on a die for the whole fight, Word, thorns and LEECH. Again: yes. VITAE never below 165.
+- Weapon: Siphoning Blade (HEAL 3 on each card DEAL) over Opening Blade. Took it. Again: yes for sustain.
+## Reward: elite card (rare)
+- Options: Steady Pulse, Open Vein, Blood for Blood (SACRIFICE X, DEAL 3x X max 12). Took Blood for Blood. Again: yes.
