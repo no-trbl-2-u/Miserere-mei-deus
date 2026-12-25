@@ -26,3 +26,8 @@
 - Gold die on Unbroken Oath (draws 2), red die on Iron Grip, plus Sure Footing and Headlong Dive free: 27/27 with 19s left. +8 XP, healing potion, 12 shillings. Would repeat.
 ## Rest: The Moored Ship
 - Sleep (+15 VITAE) or upgrade. VITAE 155/170, so upgrade: Siphon to Siphon+ (LEECH 4 to 5) over Blow+ (DEAL 5 to 7). Would repeat.
+## Elite 1: The Cave Choir (Sea Cave), 147 VITAE
+- Plan: Rose Wrap PAID early (permanent THORNS), then LEECH (Siphon+, Draw the Fever) which ignores WARD. LEECH reached 14 per turn. Won in 6 turns, VITAE 155 to 154. Would repeat.
+- No relic dropped, so no Elementalist lane.
+## Reward 5 and level 3
+- Steady Pulse, Open Vein, Blood for Blood: took Blood for Blood (finisher; VITAE to spare). Level point HEART 7 to 8 (LEECH, MERCY, THORNS).
