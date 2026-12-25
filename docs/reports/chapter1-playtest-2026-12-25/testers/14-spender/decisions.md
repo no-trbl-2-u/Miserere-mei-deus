@@ -35,3 +35,6 @@
 - Forge: upgrade one card (5): picked Draw the Fever (4/2 to 6/3) over Blow, Searing Mend, Siphon, Word, Ward. Honed all four dice (3 each): blank dice were the only thing that ever stopped me.
 - Shop: Siphoning Blade (40, heal on every DEAL), Gorge card (6), removed a Blow (5; next removal 10). Declined Boat-Breaker's Hook (40, forge weapon) and Stormcaller Staff.
 - Left with 0 shillings. Again: yes. Would skip the inn at 156/158.
+## 13. Fight 7 and reward 6
+- After honing, banked ghost dice piled up (seven dice on screen at once, shots/082). Nearly every card could be paid.
+- Took nothing (Absolve at Dawn, Kindled Prayer, Thornwall): keep the deck at 15. Again: yes.
