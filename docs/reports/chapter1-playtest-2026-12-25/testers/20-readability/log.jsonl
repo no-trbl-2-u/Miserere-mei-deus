@@ -3999,3 +3999,7 @@
 {"t":"2026-12-25T10:42:37.618Z","screen":"/exploration","action":"wait","args":["2000"]}
 {"t":"2026-12-25T10:42:47.542Z","screen":"/item-reward","action":"tap","args":["270","702"]}
 {"t":"2026-12-25T10:42:51.772Z","screen":"/item-reward","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:43:03.861Z","screen":"/item-reward","action":"shot","args":["item","siphoning-blade"],"file":"shots/268-item-siphoning-blade.webp"}
+{"t":"2026-12-25T10:43:03.861Z","screen":"/item-reward","action":"note","text":"wear Siphoning Blade: sustain"}
+{"t":"2026-12-25T10:43:03.936Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T10:43:08.167Z","screen":"/quest","action":"wait","args":["3500"]}
