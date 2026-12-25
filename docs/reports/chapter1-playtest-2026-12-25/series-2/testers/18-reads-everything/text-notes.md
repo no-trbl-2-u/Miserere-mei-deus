@@ -133,3 +133,14 @@ Node: "A serjeant keeps the gate by his orders. His son is on the other side of 
 4 "Dunmore says, He was a talker. You could not get your word in. None to pass without. He stops there. Behind the gate something breathes, slow and wet, and the serjeant brushes the crumbs from his knee."
 Turn-in: "Serjeant Dunmore says, None to pass without the key. That is the key. Then those are the orders. If he knows you in there, tell him. No. Tell him nothing. Pass."
 Quest 4 "The Saint Beneath": "Serjeant Dunmore says, The stair goes down. Keep to the wall. Do not look into the light. Do not. He draws the bar and does not watch you go."
+## Sea Keep boss intro (13:44)
+"The harbour's lamp on a bare floor. Thirty years of it wore him thin." (node)
+1 "The stair goes down and not up. Under the keep is a round room with one door to the sea, shut now, and the lamp of the harbour burns on the bare floor, white and soundless."
+2 "You look for your shadow and there is the floor and the light upon it."
+3 "The lord of the place lies beyond the lamp. Thirty years in that light have taken the edges from him, and he is grown long and pale and scaled, with an old man's face still set in the front of him, its eyes shut."
+4 "About him on the floor lie the tithes of all those years, laid out in rows, and not one of them has been let to rot."
+5 "He turns toward you what serves him for a face. I know what was paid for this room, and by whom, to the shilling."
+6 "His eyes open. Thirty years he kept them shut upon what he bought, and now he looks, and what he sees is a thief come down his stair in wet boots."
+Note: "Do not look into the light" (Dunmore) then the boss is in the light: coherent.
+## Saint Beneath victory
+"He comes down across the rows of his drowned and lies among them as one of them. The lamp burns on at his side, and nothing in its light has a shadow, not the rows and not him."

@@ -42,3 +42,4 @@
 | Hazard | failing costs something | 57%: +13 XP, a Minor Healing Potion, -3 VITAE. Failing is profitable (3rd hazard) | 2 | - | - |
 | Elite withdraw | same foe on return | Withdraw and return swaps the elite (Glass-Boy -> Wrecker; Wreckmaster -> The Half-Taken); free reroll exploit | 2 | - | keep the rolled foe |
 | Relic reward | something usable | Elementalist relic offered to a Blood Price build; swapping would lose +Heart | 2 | - | draw from worn lane |
+| Combat | a visible SCRAP zone | 'drag a card onto SCRAP for Conviction' but nothing is labelled SCRAP; drops on the text, the badge and the deck did nothing for conviction | 3 | - | draw the zone |
