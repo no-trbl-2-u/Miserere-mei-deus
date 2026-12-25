@@ -1294,3 +1294,7 @@
 {"t":"2026-12-25T12:01:51.367Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:01:51.368Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:01:54.790Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:02:00.969Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:02:03.107Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:02:03.411Z","screen":"/exploration","action":"shot","args":["map","after-backlanes"],"file":"shots/049-map-after-backlanes.webp"}
+{"t":"2026-12-25T12:02:03.704Z","screen":"/exploration","action":"look","args":[]}
