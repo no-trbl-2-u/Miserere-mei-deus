@@ -3483,3 +3483,44 @@
 {"t":"2026-12-25T10:39:38.489Z","screen":"/village","action":"tap","args":["TAKE THE ROAD"]}
 {"t":"2026-12-25T10:39:43.313Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T10:39:43.462Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:39:49.485Z","screen":"/exploration","action":"tap","args":["324","543"]}
+{"t":"2026-12-25T10:39:52.267Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:39:52.417Z","screen":"/exploration","action":"shot","args":["map","at-manor"],"file":"shots/212-map-at-manor.webp"}
+{"t":"2026-12-25T10:39:52.492Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:39:57.911Z","screen":"/exploration","action":"tap","args":["211","408"]}
+{"t":"2026-12-25T10:40:01.686Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:40:01.803Z","screen":"/exploration","action":"tap","args":["324","543"]}
+{"t":"2026-12-25T10:40:04.072Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:40:04.253Z","screen":"/exploration","action":"tap","args":["245","425"]}
+{"t":"2026-12-25T10:40:08.033Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:40:08.162Z","screen":"/exploration","action":"tap","args":["324","543"]}
+{"t":"2026-12-25T10:40:10.433Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:40:10.609Z","screen":"/exploration","action":"shot","args":["map","back-meadow"],"file":"shots/213-map-back-meadow.webp"}
+{"t":"2026-12-25T10:40:10.698Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:40:13.064Z","screen":"/exploration","action":"tap","args":["183","399"]}
+{"t":"2026-12-25T10:40:16.347Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:40:16.616Z","screen":"/exploration","action":"shot","args":["map","meadow-south"],"file":"shots/214-map-meadow-south.webp"}
+{"t":"2026-12-25T10:40:16.691Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:40:18.959Z","screen":"/exploration","action":"note","text":"Riverbank treasure: a man from the boat?"}
+{"t":"2026-12-25T10:40:19.115Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:40:23.833Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:40:23.862Z","screen":"/cache","action":"tap","args":["90","400"]}
+{"t":"2026-12-25T10:40:26.378Z","screen":"/cache","action":"wait","args":["1800"]}
+{"t":"2026-12-25T10:40:26.409Z","screen":"/cache","action":"tap","args":["90","400"]}
+{"t":"2026-12-25T10:40:28.924Z","screen":"/cache","action":"wait","args":["1800"]}
+{"t":"2026-12-25T10:40:28.945Z","screen":"/cache","action":"tap","args":["90","400"]}
+{"t":"2026-12-25T10:40:31.461Z","screen":"/cache","action":"wait","args":["1800"]}
+{"t":"2026-12-25T10:40:31.493Z","screen":"/cache","action":"tap","args":["90","400"]}
+{"t":"2026-12-25T10:40:35.209Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:40:35.266Z","screen":"/cache","action":"shot","args":["treasure","riverbank"],"file":"shots/215-treasure-riverbank.webp"}
+{"t":"2026-12-25T10:40:37.223Z","screen":"/cache","action":"note","text":"Take goods: money/phials over a card (deck lean)"}
+{"t":"2026-12-25T10:40:37.250Z","screen":"/cache","action":"tap","args":["286","523"]}
+{"t":"2026-12-25T10:40:40.964Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:40:41.017Z","screen":"/cache","action":"shot","args":["treasure","riverbank-goods"],"file":"shots/216-treasure-riverbank-goods.webp"}
+{"t":"2026-12-25T10:40:41.067Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:40:44.294Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:40:48.559Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:40:48.661Z","screen":"/exploration","action":"tap","args":["324","543"]}
+{"t":"2026-12-25T10:40:50.922Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:40:51.099Z","screen":"/exploration","action":"shot","args":["map","at-riverbank"],"file":"shots/217-map-at-riverbank.webp"}
+{"t":"2026-12-25T10:40:51.175Z","screen":"/exploration","action":"look","args":[]}

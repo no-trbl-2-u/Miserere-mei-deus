@@ -59,3 +59,5 @@
 - Once dice were dragged from their exact centre they attached; still fell short (38%) with the free APPLY/dice mix.
 ## Walled Manor
 - Rested (6, cleared scar, 167/167). Removed a Ward (10). Skipped Stormcaller Staff (40; weather not in my deck). Would repeat.
+## Riverbank cache
+- Card vs goods: took goods (deck lean). Would repeat.
