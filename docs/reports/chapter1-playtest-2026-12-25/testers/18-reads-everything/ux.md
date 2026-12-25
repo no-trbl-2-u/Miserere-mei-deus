@@ -46,3 +46,5 @@
 35. SEEN. Honed dice: all four dice lit next fight. Delight, clear payoff.
 36. SEEN. Cliff cutscene: "Three roads part here, and I can tell you where each goes. The thing coming out of the gorse took none of them. It came up out of a hull." Lovely voice, but "I" narrator appears only here. Sev 1.
 37. SEEN. "2 of 2 plays left" status appears with no introduction. Sev 2.
+38. SEEN. Upgrade picker: unlabeled circles that re-centre on tap; "hold" commits with no confirm, no undo. I upgraded the wrong card. Sev 2.
+39. SEEN. The strip of circle icons has no names until centred. Sev 1.

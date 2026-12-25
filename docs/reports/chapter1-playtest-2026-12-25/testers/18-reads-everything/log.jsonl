@@ -1989,3 +1989,52 @@
 {"t":"2026-12-25T09:50:45.997Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T09:50:45.997Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T09:50:50.528Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:50:59.223Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:51:01.377Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:51:03.881Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:51:04.300Z","screen":"/exploration","action":"shot","args":["map","crossroads"],"file":"shots/103-map-crossroads.webp"}
+{"t":"2026-12-25T09:51:04.373Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:51:07.462Z","screen":"/exploration","action":"tap","args":["72","370"]}
+{"t":"2026-12-25T09:51:10.278Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T09:51:11.725Z","screen":"/exploration","action":"tap","args":["Back"]}
+{"t":"2026-12-25T09:51:13.330Z","screen":"/exploration","action":"wait","args":["600"]}
+{"t":"2026-12-25T09:51:13.735Z","screen":"/exploration","action":"tap","args":["170","351"]}
+{"t":"2026-12-25T09:51:16.546Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T09:51:18.012Z","screen":"/exploration","action":"tap","args":["Back"]}
+{"t":"2026-12-25T09:51:19.606Z","screen":"/exploration","action":"wait","args":["600"]}
+{"t":"2026-12-25T09:51:19.995Z","screen":"/exploration","action":"tap","args":["290","408"]}
+{"t":"2026-12-25T09:51:22.956Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T09:51:26.023Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:51:28.485Z","screen":"/exploration","action":"tap","args":["72","370"]}
+{"t":"2026-12-25T09:51:31.320Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T09:51:34.368Z","screen":"/exploration","action":"note","text":"Cliff Road toward the dark tower"}
+{"t":"2026-12-25T09:51:34.775Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:51:39.007Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T09:51:39.103Z","screen":"/cutscene","action":"shot","args":["cliffroad","first"],"file":"shots/104-cliffroad-first.webp"}
+{"t":"2026-12-25T09:51:39.329Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T09:51:42.227Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T09:51:44.755Z","screen":"/cutscene","action":"wait","args":["1800"]}
+{"t":"2026-12-25T09:51:44.874Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T09:51:47.403Z","screen":"/rest","action":"wait","args":["1800"]}
+{"t":"2026-12-25T09:51:50.281Z","screen":"/rest","action":"shot","args":["rest","choice"],"file":"shots/105-rest-choice.webp"}
+{"t":"2026-12-25T09:51:50.282Z","screen":"/rest","action":"note","text":"VITAE nearly full: upgrade a card"}
+{"t":"2026-12-25T09:51:50.346Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T09:51:54.092Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:51:54.412Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:51:56.930Z","screen":"/rest","action":"tap","args":["119","560"]}
+{"t":"2026-12-25T09:51:58.886Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:51:59.071Z","screen":"/rest","action":"tap","args":["43","560"]}
+{"t":"2026-12-25T09:52:01.004Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:52:01.171Z","screen":"/rest","action":"tap","args":["271","560"]}
+{"t":"2026-12-25T09:52:03.107Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:52:03.239Z","screen":"/rest","action":"tap","args":["347","560"]}
+{"t":"2026-12-25T09:52:05.177Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:52:07.222Z","screen":"/rest","action":"tap","args":["271","560"]}
+{"t":"2026-12-25T09:52:08.972Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T09:52:09.018Z","screen":"/rest","action":"note","text":"upgrade Studded Guard: 14 guard, 4 thorns"}
+{"t":"2026-12-25T09:52:11.575Z","screen":"/rest","action":"hold","args":["195","666","2500"]}
+{"t":"2026-12-25T09:52:14.803Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:52:14.889Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:52:21.215Z","screen":"/rest","action":"shot","args":["rest","upgraded-ward"],"file":"shots/106-rest-upgraded-ward.webp"}
+{"t":"2026-12-25T09:52:21.283Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T09:52:25.361Z","screen":"/exploration","action":"wait","args":["3000"]}

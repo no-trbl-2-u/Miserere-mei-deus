@@ -50,3 +50,9 @@ Plan: Read the Wind (make blank die yellow), powered cards to reach Force 18, Es
 
 ## Upper Town, Coralback
 Guard plus thorns plus vulnerable. 9 turns. Finish chosen to read the other branch ("The crown goes grey."). Got card reward and level 3. Card: second Studded Guard.
+
+## Cliff Road rest
+Options: sleep (+4 VITAE) or upgrade a card, both free. Picked upgrade. I meant Studded Guard; the picker strip re-centres on each tap, I did not re-read before holding, and Ward was upgraded. My error. Again: yes to upgrade, check the name first.
+
+## Fight 8 reward
+All three cards spend own VITAE. Took nothing.
