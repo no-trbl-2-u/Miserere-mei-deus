@@ -7,6 +7,7 @@
 | R2 (Coralback) | Weight of Grace, Crimson Pact, Reclaim, nothing | nothing | header says "one card from Merciful"; none Elementalist | deck stays 10 | yes |
 | R3 (Net-Mender) | Dawn Bulwark, Scar Tissue, Transfusion, nothing | nothing | Merciful again, no Elementalist | deck 10 | unsure |
 | R4 (Coralback 4) | What Grace Owes, Nothing Wasted, Mended Wrath, nothing | nothing | still no Elementalist | level 2 | unsure: deck is still the starting 10 |
+| R5 (Bilge-Stalker) | Grace Called Due, What Grace Owes, Overgrowth, nothing | nothing | no Elementalist | deck 10 | yes while nothing threatens |
 
 ## Fights
 - LEECH carries fights: Siphon / Draw the Fever early, Word (Vulnerable) before hits, then END.
