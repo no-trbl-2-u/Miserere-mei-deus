@@ -6,3 +6,8 @@
 - Brine-Widow (row 7): 9 rounds, VITAE 154 -> 165 (LEECH heal). With Heart 14+ one turn of Open Vein + Draw the Fever+ decides the fight; the rest is END.
 - Coralback (row 8): LEECH 26 x 9 turns after one turn. LEECH stacks have no cap and pass WARD; once built the fight is decided and the rest is END presses.
 - Row 11 Coralback, 6 rounds, VITAE 173/182 after. Since the village (grey cards out) fights got faster, not harder.
+- Elites Glass-Boy (9 rounds, 188->184) and Half-Taken (9 rounds, 194->169): low danger.
+- Boss Saint Beneath (about 30 rounds, 188->134): long, medium danger. Barnacles filled the hand and caused dead turns. Decided by a LEECH stack; last turns were END only.
+- Boss XP +1280 took level 8 to 14 at once, with the chapter already over.
+- No fight lost, no retry. Too easy for this build from the Ruby Signet on.
+- Hazards were the hardest part: three of those played fell short (55%, 15%, 16/18).

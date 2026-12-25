@@ -20,3 +20,11 @@
 | 2 | hazard | 60s timer with 5 small cards, apply buttons and dice; hard to read before time runs out | - | shots/135 | pause timer while staging |
 | 3 | hazard | APPLY locks the card at its negative (unpowered) value; dice must go on first, not stated on screen | dice after apply or apply warns | shots/136 | warn before locking an unpowered card |
 | 3 | map | Keep road: black roads and unrevealed nodes give no hint of where to walk from; ~15 minutes lost | a way to route to the quest target | shots/137 | tap the errand to highlight the next hop |
+| 3 | map | A far visited node can be walked to in one order | "Walked already. Not next to you: walk back a road at a time"; sea keep to river bridge is one tap per hop with recentring | shots/145 | tap a visited node to auto-walk |
+
+## What delighted me
+- Narrator text on places, foes and deaths (Glass-Boy, Half-Taken, Saint).
+- LEECH stacking: a clear payoff from one good turn.
+- The Ruby Signet turning SACRIFICE into LEECH changes card choices.
+- Errand banner always names the next goal.
+- Painted map and boss art.

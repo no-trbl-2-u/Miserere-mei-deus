@@ -43,3 +43,15 @@
 38. Walled Manor: rest 6 (clear scar), smith upgrade Siphon (5), shop remove Ward (25). Kept 65 shillings. Would repeat: yes.
 
 39. Saint Beneath: Callus, Rose Wrap, Steady Pulse up early; Word (VULN) before LEECH; wild/banked dice on Siphon+, Open Vein+, Draw the Fever+. Stacked LEECH took 304 to 0 in about 5 turns. Barnacles were junk that filled the hand. Would repeat: yes.
+
+40. River Bridge reward Scavenger's Coat: wear / satchel -> satchel (run over). Would repeat: does not matter.
+
+## How to play Chapter 1 my way
+1. Never use the Open Hand.
+2. Follow the errands; Ruby Signet first, wear it.
+3. Cut grey cards at villages.
+4. All level points into Heart.
+5. Fight: Word, then every LEECH card, then END and let it tick. Owed in Blood before a SACRIFICE card.
+6. Lighthouse: wear the Siphoning Blade.
+7. Boss: Callus, Rose Wrap, Steady Pulse early; keep LEECH stacked.
+8. Hazards: put the die on the card before APPLY.
