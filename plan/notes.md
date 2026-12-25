@@ -144,3 +144,20 @@ Defaults taken: the guard step sits right after Checkout (it needs the script), 
 - The slot rows' "grants" and effect lines left the screen; a long press shows them.
 - The draft words ship (Satchel, Empty), and the header's eyebrow and PURSE label are gone.
 - The old dock, its slots and the slot banner are unmounted and stay until 336.6, which also edits `scripts/experience-kit.test.mjs`.
+
+Defaults taken under the loop:
+
+- The stray white mark on `saint-beneath.webp` is NOT cleared here. Any byte change to the portrait trips `frame-set-portraits.test.mjs` (the Saint's frame set was drawn from it) and moves the byte totals in `frames.ts` and the anim provenance. Clearing it means retiring or redrawing that set, which is T's art call. Left for a follow-up.
+- The `combat-boss` baseline screenshot is not regenerated: no browser in this run. It needs `baseline:approve` where a browser exists.
+- A2 is pinned by a layout-props test (hint in flow, after the stage, 44 pt tall); the 360x740 and 390x844 pixels are not measured.
+
+- The satchel opens on Gear; the All tab is gone and the set row's All covers gear.
+- On Phials, Sealed or Stuff the set row dims but still answers: a press goes back to the gear with that filter.
+- The satchel no longer draws the B-05 vellum tabs; `LOOKS['B-05']` and `HUE.vellumInkQuiet` are left for 336.6.
+- `act1-walk-e2e.mjs` taps the Phials tab before it drinks.
+
+- The satchel's `items` hold carried pieces only; ask `equipmentDock.slots` or `player.equipment` what is worn.
+- Until 336.5, a tapped phial or sealed thing opens the old expanded card above the grid.
+- With nothing carried the grid gives way to "nothing in the satchel.", so `inventory-scroll` is absent; aim a walk at `satchel-drop-zone`.
+- A cell stops growing at 72 points and the grid is centred on a wide window.
+- The row fields `equipped` and `wornLabel`, and ItemCard's badges, are no longer drawn in the satchel and are left for 336.6.

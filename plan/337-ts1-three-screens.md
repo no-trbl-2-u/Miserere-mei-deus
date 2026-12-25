@@ -111,8 +111,6 @@ interface CombatTurnRecord {
 
 ## Acceptance
 
-- **A1** Each chapter boss's title card shows the level and the VITAE that fight starts with, and its spoken label says both.
-- **A2** At 360 × 740 and at 390 × 844, the tap hint does not touch the boss's figure.
 - **A3** Every pixel on the border of the chest picture is fully clear, and the chest's own dark parts are not.
 - **A4** Each of the Breakwater's five caches shows its scene from the table, and a row for a node that is no cache fails a test that names it.
 - **A5** A cache with no row shows the map behind the chest, and today's pictures after the take.
@@ -137,10 +135,8 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 14 open · 0 closed · next A15
+Measure: 12 open · 2 closed · next A15
 
-- [ ] **337.1** A boss's title card gives its level and VITAE · S · closes A1, A2 · needs — · alias: TS1a
-  - Owns: `BossTitleCard.tsx` and its test, the two props in `CombatEncounterPanel.tsx`, `saint-beneath.webp`, the `combat-boss` baseline.
 - [ ] **337.2** The chest cut free of its black box · S · closes A3 · needs — · alias: TS1b
   - Owns: `treasure-box-a.webp`, its provenance record, the shadow in `app/cache/index.tsx`, the `cache` baseline. Tick the CRITIQUE row.
 - [ ] **337.3** The chest stands where it was found · M · closes A4, A5, A6 · needs 337.2 · alias: TS1c

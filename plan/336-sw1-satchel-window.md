@@ -101,11 +101,6 @@ T opens the satchel on a preview build at the start of a run and with a full bag
 
 ## Acceptance
 
-- **A6** The set row lists All, No set and only the sets the player owns a piece of; each filters the gear to exactly those pieces.
-- **A7** With twelve invented sets the row scrolls sideways and every sign can be reached.
-- **A8** A lane that has relics and no sign fails a test that names the lane.
-- **A9** The grid holds carried pieces only, six across, with a hairline between cells and none round the outside.
-- **A10** At 360 × 740 at least three full rows of pieces show under the window, and 36 pieces scroll.
 - **A11** Opening a carried piece shows the change in the window and the counts, and nothing in the save changes until the button is pressed.
 - **A12** With three relics worn, the player chooses which one comes off, and that one does.
 - **A13** Wear, equip, unequip, drink and discard all work from the panel, and no other pop-up opens on this screen.
@@ -122,13 +117,9 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 10 open · 5 closed · next A16
+Measure: 5 open · 10 closed · next A16
 
-- [ ] **336.3** The set row, and Gear, Phials and Sealed as words · M · closes A6, A7, A8 · needs — · alias: SW1c
-  - Owns: new `SetRow.tsx`, `InventoryTabs.tsx`, the filters in `inventory.engine.ts`, the sign table and its test.
-- [ ] **336.4** Carried pieces on a very light grid · M · closes A9, A10 · needs 336.3 · alias: SW1d
-  - Owns: `ItemGrid.tsx`, a new cell component, the rows in `inventory.engine.ts`, the NOT WORN line in `docs/game-model.md`.
-- [ ] **336.5** One panel for the swap, previewed in the window · L · closes A11, A12, A13 · needs 336.4 · alias: SW1e
+- [ ] **336.5** One panel for the swap, previewed in the window · L · closes A11, A12, A13 · needs — · alias: SW1e
   - Owns: new `SatchelPanel.tsx` and its presenter, `inventory.modal.engine.ts`, the preview input of `SatchelWindow.tsx`, `index.tsx`.
 - [ ] **336.6** A new run and a full bag, pictured; the old parts deleted · S · closes A14 · needs 336.5 · alias: SW1f
   - Owns: `state-fixture.registry.ts`, `axiomancer-mobile/scripts/fixture-gallery.mjs`, the visual set, the deletions, `axiomancer-mobile/docs/VISUAL_LANGUAGE.md`, `looks.ts`.

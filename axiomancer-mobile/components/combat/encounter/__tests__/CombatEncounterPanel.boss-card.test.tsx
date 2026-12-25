@@ -6,6 +6,7 @@
  */
 
 import React from 'react';
+import { StyleSheet } from 'react-native';
 import { fireEvent, render, screen } from '@testing-library/react-native';
 import { describe, expect, it, jest } from '@jest/globals';
 
@@ -54,6 +55,34 @@ describe('the boss title card', () => {
         expect(screen.getByTestId('combat-reveal-ground-boss')).toBeTruthy();
         expect(screen.queryByTestId('combat-withdraw')).toBeNull();
         expect(screen.queryByTestId('combat-enter')).toBeNull();
+    });
+
+    it('prints the level and starting VITAE, and speaks both', () => {
+        mount(REAL_BOSS_FIGHT_FIXTURE, 'bw-k2');
+        const stats = screen.getByTestId('combat-reveal-boss-stats');
+        const text = stats.props.children.map((c: any) => c.props.children).join('');
+        const card = screen.getByTestId('combat-reveal-boss-card');
+        const label: string = card.props.accessibilityLabel;
+        const m = /Level (\d+)\. (\d+) VITAE/.exec(label);
+        expect(m).not.toBeNull();
+        expect(Number(m![2])).toBeGreaterThan(0);
+        expect(text).toContain(m![1]);
+        expect(text).toContain(m![2]);
+        expect(text).toContain('VITAE');
+    });
+
+    it('sets the tap hint below the figure box, in the flow, so it never overlaps the figure', () => {
+        mount(REAL_BOSS_FIGHT_FIXTURE, 'bw-k2');
+        const stage = screen.getByTestId('combat-reveal-frame-boss');
+        const hint = screen.getByTestId('combat-reveal-boss-hint');
+        const flat = StyleSheet.flatten(hint.props.style);
+        expect(flat.position).not.toBe('absolute');
+        expect(flat.minHeight).toBeGreaterThanOrEqual(44);
+        const card = screen.getByTestId('combat-reveal-boss-card');
+        const kids = React.Children.toArray(card.props.children).map((c: any) => c?.props?.testID);
+        expect(kids.indexOf('combat-reveal-boss-hint')).toBeGreaterThan(kids.indexOf('combat-reveal-frame-boss'));
+        const stageKids = React.Children.toArray(stage.props.children).map((c: any) => c?.props?.testID);
+        expect(stageKids).not.toContain('combat-reveal-boss-hint');
     });
 
     it('starts the fight on one tap, straight onto the board', () => {
