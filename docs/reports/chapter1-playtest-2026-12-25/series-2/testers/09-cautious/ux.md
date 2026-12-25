@@ -3,3 +3,4 @@
 - (3) combat: staged Barnacle could not be dragged back down; only the small circle top-right of the staged card closed it. SEEN shots/016. Fix: allow drag-back and label the close control.
 - (2) combat: drag from a card's visible name can pick a neighbouring overlapped card. SEEN log 11:26. Fix: wider spacing or lift-on-touch preview.
 - Delight: LEECH/heal loop reads clearly; flavour text on victory.
+- (2) combat: with 6 dice the tray wraps into two rows that overlap the foe art; die positions jump mid-turn. SEEN shots/022.
