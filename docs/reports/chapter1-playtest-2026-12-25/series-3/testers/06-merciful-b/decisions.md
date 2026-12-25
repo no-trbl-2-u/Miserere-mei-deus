@@ -8,3 +8,5 @@
 6. Fight 3 reward: Steady Pulse (rare Global HEAL) vs Weight of Grace #2 vs Barbed Wall. Steady Pulse. Deck 13.
 7. Fight 4 reward: Dawn Bulwark (RADIANCE 10, GUARD 5) vs Mended Wrath vs Salve. Dawn Bulwark: uses the VITAE Rose Wrap costs. Deck 14.
 8. Level 2: HEART 7>8 (MERCY and LEECH scale with heart) over BODY. VITAE max stays 158.
+9. Fight 5: MERCY stack (Offer of Peace, Open Hand) before Weight of Grace; one Weight hit for about 32. Would do again: yes.
+10. Fight 5 reward: Absolve at Dawn (rare Global) vs Spread the Mantle vs Bristling Blow. Absolve. Deck 15.

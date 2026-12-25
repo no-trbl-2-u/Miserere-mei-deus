@@ -824,3 +824,112 @@
 {"t":"2026-12-25T17:08:00.020Z","screen":"/character","action":"shot","args":["character","after-commit"],"file":"shots/089-character-after-commit.webp"}
 {"t":"2026-12-25T17:08:00.124Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T17:08:02.868Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:08:10.957Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:08:12.611Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:08:12.749Z","screen":"/exploration","action":"shot","args":["map","at-crane"],"file":"shots/090-map-at-crane.webp"}
+{"t":"2026-12-25T17:08:18.530Z","screen":"/exploration","action":"drag","args":["100","450","280","450","400"]}
+{"t":"2026-12-25T17:08:20.473Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:08:20.624Z","screen":"/exploration","action":"shot","args":["map","west-of-crane"],"file":"shots/091-map-west-of-crane.webp"}
+{"t":"2026-12-25T17:08:23.985Z","screen":"/exploration","action":"tap","args":["143","341"]}
+{"t":"2026-12-25T17:08:26.233Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:08:27.851Z","screen":"/exploration","action":"note","text":"continue west toward wreck"}
+{"t":"2026-12-25T17:08:27.967Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:08:31.678Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:08:34.067Z","screen":"/cutscene","action":"tap","args":["195","420"]}
+{"t":"2026-12-25T17:08:35.480Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:08:35.504Z","screen":"/cutscene","action":"tap","args":["195","420"]}
+{"t":"2026-12-25T17:08:36.915Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:08:36.937Z","screen":"/cutscene","action":"tap","args":["195","420"]}
+{"t":"2026-12-25T17:08:38.349Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:08:38.369Z","screen":"/cutscene","action":"tap","args":["195","420"]}
+{"t":"2026-12-25T17:08:42.079Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:08:42.177Z","screen":"/combat-encounter","action":"tap","args":["ENTER COMBAT ›"]}
+{"t":"2026-12-25T17:08:46.923Z","screen":"/combat-encounter","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:08:47.018Z","screen":"/combat-encounter","action":"shot","args":["fight5","board"],"file":"shots/092-fight5-board.webp"}
+{"t":"2026-12-25T17:08:50.728Z","screen":"/combat-encounter","action":"note","text":"only purple die: Siphon LEECH 5"}
+{"t":"2026-12-25T17:08:52.145Z","screen":"/combat-encounter","action":"drag","args":["140","660","195","300","500"]}
+{"t":"2026-12-25T17:08:53.588Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:08:55.045Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","300","500"]}
+{"t":"2026-12-25T17:08:56.485Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:08:56.632Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:08:59.171Z","screen":"/combat-encounter","action":"wait","args":["1800"]}
+{"t":"2026-12-25T17:09:01.600Z","screen":"/combat-encounter","action":"note","text":"free Dawn Bulwark (RADIANCE 5, guard) and free Blows"}
+{"t":"2026-12-25T17:09:03.011Z","screen":"/combat-encounter","action":"drag","args":["30","660","195","300","500"]}
+{"t":"2026-12-25T17:09:04.449Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:09:04.525Z","screen":"/combat-encounter","action":"driver-error","error":"no visible text \"APPLY\"","line":"note \"free Dawn Bulwark (RADIANCE 5, guard) and free Blows\"; drag 30 660 195 300 500; wait 700; tap \"APPLY\"; wait 1500; see"}
+{"t":"2026-12-25T17:09:07.344Z","screen":"/combat-encounter","action":"drag","args":["320","660","195","300","500"]}
+{"t":"2026-12-25T17:09:08.785Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:09:11.570Z","screen":"/combat-encounter","action":"note","text":"Steady Pulse went free on release (3 turns)"}
+{"t":"2026-12-25T17:09:12.694Z","screen":"/combat-encounter","action":"drag","args":["259","660","195","300","500"]}
+{"t":"2026-12-25T17:09:14.128Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:09:14.200Z","screen":"/combat-encounter","action":"driver-error","error":"no visible text \"APPLY\"","line":"note \"Steady Pulse went free on release (3 turns)\"; drag 259 660 195 300 500; wait 700; tap \"APPLY\"; wait 1200; see"}
+{"t":"2026-12-25T17:09:15.661Z","screen":"/combat-encounter","action":"drag","args":["195","660","195","300","500"]}
+{"t":"2026-12-25T17:09:17.092Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:09:20.571Z","screen":"/combat-encounter","action":"note","text":"hand empty, end"}
+{"t":"2026-12-25T17:09:20.650Z","screen":"/combat-encounter","action":"tap","args":["344","804"]}
+{"t":"2026-12-25T17:09:26.398Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T17:09:26.520Z","screen":"/combat-encounter","action":"shot","args":["fight5","turn2"],"file":"shots/093-fight5-turn2.webp"}
+{"t":"2026-12-25T17:09:32.035Z","screen":"/combat-encounter","action":"note","text":"Offer of Peace+gold, Ward+blue special, Open Hand, then Weight of Grace+red: stack MERCY first"}
+{"t":"2026-12-25T17:09:33.177Z","screen":"/combat-encounter","action":"drag","args":["90","660","195","300","500"]}
+{"t":"2026-12-25T17:09:34.632Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:09:36.110Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","300","500"]}
+{"t":"2026-12-25T17:09:37.558Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:09:37.714Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:09:40.294Z","screen":"/combat-encounter","action":"wait","args":["1800"]}
+{"t":"2026-12-25T17:09:42.491Z","screen":"/combat-encounter","action":"note","text":"Open Hand for MERCY 9 more"}
+{"t":"2026-12-25T17:09:42.545Z","screen":"/combat-encounter","action":"tap","args":["44","204"]}
+{"t":"2026-12-25T17:09:45.289Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:09:45.333Z","screen":"/combat-encounter","action":"note","text":"Weight of Grace+red: 2x total MERCY"}
+{"t":"2026-12-25T17:09:46.726Z","screen":"/combat-encounter","action":"drag","args":["245","660","195","300","500"]}
+{"t":"2026-12-25T17:09:48.171Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:09:49.626Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","300","500"]}
+{"t":"2026-12-25T17:09:51.074Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:09:52.749Z","screen":"/combat-encounter","action":"tap","args":["195","409"]}
+{"t":"2026-12-25T17:09:55.291Z","screen":"/combat-encounter","action":"wait","args":["1800"]}
+{"t":"2026-12-25T17:09:57.511Z","screen":"/combat-encounter","action":"note","text":"Ward+blue vs attack; free other Ward and Fever"}
+{"t":"2026-12-25T17:09:58.926Z","screen":"/combat-encounter","action":"drag","args":["100","660","195","300","500"]}
+{"t":"2026-12-25T17:10:00.371Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:10:01.842Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","300","500"]}
+{"t":"2026-12-25T17:10:03.286Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:10:03.425Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:10:05.966Z","screen":"/combat-encounter","action":"wait","args":["1800"]}
+{"t":"2026-12-25T17:10:07.125Z","screen":"/combat-encounter","action":"drag","args":["120","660","195","300","500"]}
+{"t":"2026-12-25T17:10:08.563Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:10:08.640Z","screen":"/combat-encounter","action":"driver-error","error":"no visible text \"APPLY\"","line":"note \"Ward+blue vs attack; free other Ward and Fever\"; drag 100 660 195 300 500; wait 700; drag 157 511 195 300 500; wait 700; tap \"APPLY\"; wait 1800; drag 120 660 195 300 500; wait 700; tap \"APPLY\"; wait 1500; see"}
+{"t":"2026-12-25T17:10:13.592Z","screen":"/combat-encounter","action":"drag","args":["195","660","195","300","500"]}
+{"t":"2026-12-25T17:10:15.030Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:10:15.103Z","screen":"/combat-encounter","action":"driver-error","error":"no visible text \"APPLY\"","line":"drag 195 660 195 300 500; wait 700; tap \"APPLY\"; wait 1500; tap 344 804; wait 5000; shot fight5 turn3; see"}
+{"t":"2026-12-25T17:10:16.551Z","screen":"/combat-encounter","action":"tap","args":["344","804"]}
+{"t":"2026-12-25T17:10:22.310Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T17:10:22.429Z","screen":"/combat-encounter","action":"shot","args":["fight5","turn3"],"file":"shots/094-fight5-turn3.webp"}
+{"t":"2026-12-25T17:10:26.704Z","screen":"/combat-encounter","action":"note","text":"Word+gold then Weight of Grace+red for the kill"}
+{"t":"2026-12-25T17:10:28.108Z","screen":"/combat-encounter","action":"drag","args":["140","660","195","300","500"]}
+{"t":"2026-12-25T17:10:29.561Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:10:31.008Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","300","500"]}
+{"t":"2026-12-25T17:10:32.465Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:10:32.618Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:10:35.168Z","screen":"/combat-encounter","action":"wait","args":["1800"]}
+{"t":"2026-12-25T17:10:36.608Z","screen":"/combat-encounter","action":"drag","args":["340","660","195","300","500"]}
+{"t":"2026-12-25T17:10:38.057Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:10:39.508Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","300","500"]}
+{"t":"2026-12-25T17:10:40.961Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:10:42.604Z","screen":"/combat-encounter","action":"tap","args":["195","405"]}
+{"t":"2026-12-25T17:10:47.347Z","screen":"/combat-encounter","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:10:47.445Z","screen":"/combat-encounter","action":"shot","args":["fight5","end"],"file":"shots/095-fight5-end.webp"}
+{"t":"2026-12-25T17:10:50.183Z","screen":"/combat-encounter","action":"note","text":"1 HP left, LEECH finishes"}
+{"t":"2026-12-25T17:10:50.265Z","screen":"/combat-encounter","action":"tap","args":["344","804"]}
+{"t":"2026-12-25T17:10:57.033Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T17:10:57.156Z","screen":"/combat-encounter","action":"shot","args":["fight5","result"],"file":"shots/096-fight5-result.webp"}
+{"t":"2026-12-25T17:11:02.689Z","screen":"/combat-encounter","action":"shot","args":["fight5","reward"],"file":"shots/097-fight5-reward.webp"}
+{"t":"2026-12-25T17:11:02.689Z","screen":"/combat-encounter","action":"note","text":"reward Absolve at Dawn: rare Merciful Global, RADIANCE each turn under MERCY"}
+{"t":"2026-12-25T17:11:02.755Z","screen":"/combat-encounter","action":"tap","args":["195","703"]}
+{"t":"2026-12-25T17:11:04.436Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:11:05.647Z","screen":"/combat-encounter","action":"drag","args":["195","500","195","300","500"]}
+{"t":"2026-12-25T17:11:07.213Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:11:07.421Z","screen":"/combat-encounter","action":"tap","args":["TAKE CARD"]}
+{"t":"2026-12-25T17:11:07.912Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:11:07.912Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:11:12.168Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:11:12.258Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:11:13.898Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:11:14.022Z","screen":"/exploration","action":"shot","args":["map","after-fight5"],"file":"shots/098-map-after-fight5.webp"}
