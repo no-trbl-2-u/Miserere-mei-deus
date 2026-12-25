@@ -7,3 +7,6 @@
 5. **Field Road vs South Fork.** North toward the ships. Would repeat.
 6. **Coralback.** Rose Wrap PAID with a purple die (thorns all fight), stacked Word VULNERABLE (to 105%), THORNS did most of the damage. Would repeat.
 7. **Reward 2.** Weight of Grace, Rummage, Bloodletting. Took Bloodletting: first Blood Price card. Would repeat.
+8. **Level 2.** Options: Heart, Body, Mind. Heart (LEECH scales with it). Would repeat.
+9. **Open Hand usage.** Cast it twice per long fight once Conviction reached 4: the mercy total stacks and bursts for a big finisher. Would repeat.
+10. **Card use.** Bloodletting is a body card: a purple die cannot pay it and releasing it plays the FREE line at once.

@@ -2,3 +2,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 Quay-Crab,1,10,158,158,6,win,0,"Clamp Down telegraphed, never fired",hand
 Coralback,1,10,158,157,6,win,0,"DANGER telegraphed with WARD 15, not survived long enough to test",hand
 Net-Mender,1,11,157,154,5,win,0,"finished by Open Hand mercy burst",hand
+Quay-Crab,1,11,154,158,6,win,0,"level 2 reached; Open Hand twice",hand
