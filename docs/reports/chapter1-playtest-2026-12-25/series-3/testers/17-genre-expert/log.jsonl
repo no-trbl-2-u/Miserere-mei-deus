@@ -1463,3 +1463,8 @@
 {"t":"2026-12-25T17:25:10.283Z","screen":"/character","action":"wait","args":["2000"]}
 {"t":"2026-12-25T17:25:10.706Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T17:25:13.117Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:25:19.096Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:25:21.142Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:25:22.167Z","screen":"/exploration","action":"pinch","args":["195","300","0.6"]}
+{"t":"2026-12-25T17:25:24.578Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:25:24.855Z","screen":"/exploration","action":"shot","args":["map","at-long-pier"],"file":"shots/052-map-at-long-pier.webp"}
