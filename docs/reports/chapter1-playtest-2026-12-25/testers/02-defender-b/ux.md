@@ -17,3 +17,5 @@
 11. [3] Ascend screen: nothing says what HEART, BODY or MIND do; only MAX VITAE updates after tapping +. shots/061, 062. Fix: one line under each stat.
 12. [2] Combat: a staged card can only be taken back by dragging it far down; a die-less drag from the hand under a staged card stages the wrong card (Barnacle). Fix: a clear X on the staged card.
 13. [3] Ascend screen at 390x844: COMMIT is below the fold with no scroll cue; a level-up can look done while nothing was applied (map still showed 158 max). shots/061, 064. Fix: pin COMMIT above the tab bar.
+14. [2] Combat: "2 of 2 plays left" appears as tiny text by the status icons with no warning on the hand. shots/081.
+15. [2] Combat: a drag sometimes opens the MOMENTUM help instead (the APPLY button and the momentum row share the same strip). Fix: move the help behind its (i) only.

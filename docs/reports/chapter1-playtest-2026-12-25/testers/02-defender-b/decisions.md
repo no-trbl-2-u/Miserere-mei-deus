@@ -30,3 +30,7 @@
 - Rose Wrap with a die on a turn the foe defends, then Spiked Shell on sword turns: one foe turn took 23 VITAE off it (62 to 39). Again: yes.
 ## D15 Reward after Harbour Steps: Swelling Grace / Bristling Blow / Scar Tissue
 - Bristling Blow (DEAL 3 + your THORNS; "Defender trial card"). SEEN shots/073.
+## D16 Fight Bilge-Stalker L5 (105 VITAE): thorns + leech
+- BRINE cut each Guard gain; "2 plays" limiter on the last turn. Won anyway, ended 169/170. SEEN shots/081.
+## D17 Reward: Call Back a Kindness / Briar Surge / Hunker Down
+- Briar Surge (Discard 2, Thorns 9, "Defender trial card"). SEEN shots/083, 084. Ascend: Body 5 (shots/085).
