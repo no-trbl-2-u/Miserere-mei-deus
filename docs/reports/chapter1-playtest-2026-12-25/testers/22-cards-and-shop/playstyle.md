@@ -10,3 +10,4 @@
 - Plan changes: after reward 2 built around Guard plus Shield Bash, later Bulwark Mace.
 - All cards, dice, targets, rewards and roads were chosen by hand. Several drags staged the wrong card and were corrected.
 - Screenshots: more than the 60 to 120 asked.
+- stopped: series 1 closed by owner (order read 2026-12-25T11:44Z; play had already ended 11:43Z)
