@@ -41,3 +41,10 @@
 - Town Gate node: "The gate stands open. A year of poor wrecks left nothing to keep out."
 - Town Gate scene: "A widow in a veil stiff with salt stands in the open gate. She has stood there so long the town goes round her, and no one remembers whose she was."
 - Brine-Widow death: "She counts the blow in under her breath, as she once counted the casks in aloud. One. The tally comes out right this time."
+- Harbour Town node: "Shutters drawn at supper. The bowls are shallow and the children quiet."
+- Town scene: "The herring did not come this year nor the year before. What the nets bring up now is black and boneless and is put back with a prayer." / "The town sits to its supper behind closed shutters ... that they may be hungry in their sleep and not in company." / "Hob Lathe keeps the inn. He says very low, You will want a bed. It is the quiet season. It has been the quiet season some while. He sets the bowl before you as if it might wake." / "Verity Scole keeps the shop. She says, Salt, a peck, two shillings. Line, the fathom, a penny. Talk is a shilling the quarter hour and you have had a third of one." / "Across the lane Osric Kell stands at a cold forge and looks at the iron you carry. He says, Poor, and goes back in."
+- Village hub: "The harbour town keeps one lane lit for strangers... Behind the shutters the town counts your coin through the gap and lays wagers on the sum."
+- Inn: "A room over the taproom, the blanket worn thin..." / "Hob Lathe says, The bed is aired and the bolt is good. Sleep. If you hear feet in the lane after dark, it is only the town going down to the rocks."
+- Shop: "Verity Scole says, All of it came in off the rocks. Looking is free. Asking is a penny, and you have asked."
+- Anvil: "Osric Kell says, Set it down. He does not look up. He forged the chain the lamp went away on, and the town paid him for every link." (best line so far)
+- Harness: "Hand 6. Turn end: 1 VITAE per card held, never last" (reads broken: means never your last VITAE).
