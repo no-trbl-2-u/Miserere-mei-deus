@@ -2884,3 +2884,40 @@
 {"t":"2026-12-25T10:05:47.168Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:05:49.279Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T10:05:49.549Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:05:58.726Z","screen":"/exploration","action":"pinch","args":["195","420","0.4"]}
+{"t":"2026-12-25T10:06:00.602Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:06:00.813Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:06:02.917Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:06:03.201Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:06:06.145Z","screen":"/exploration","action":"note","text":"walking back south-west toward unexplored coast west of start"}
+{"t":"2026-12-25T10:06:06.196Z","screen":"/exploration","action":"tap","args":["182","452"]}
+{"t":"2026-12-25T10:06:09.054Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:06:09.269Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:06:11.363Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:06:11.630Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:06:13.843Z","screen":"/exploration","action":"tap","args":["230","452"]}
+{"t":"2026-12-25T10:06:16.712Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:06:16.930Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:06:19.032Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:06:19.294Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:06:21.260Z","screen":"/exploration","action":"tap","args":["102","432"]}
+{"t":"2026-12-25T10:06:24.125Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:06:24.331Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:06:26.398Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:06:26.677Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:06:28.975Z","screen":"/exploration","action":"tap","args":["114","406"]}
+{"t":"2026-12-25T10:06:31.360Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:06:33.620Z","screen":"/exploration","action":"note","text":"Boat Sheds treasure, maybe boat quest"}
+{"t":"2026-12-25T10:06:33.865Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:06:38.585Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:06:38.619Z","screen":"/cache","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:06:40.836Z","screen":"/cache","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:06:42.733Z","screen":"/cache","action":"shot","args":["treasure","boatsheds"],"file":"shots/124-treasure-boatsheds.webp"}
+{"t":"2026-12-25T10:06:42.733Z","screen":"/cache","action":"note","text":"goods this time: cards so far random"}
+{"t":"2026-12-25T10:06:42.751Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T10:06:45.969Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:06:49.364Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:06:53.239Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:06:53.454Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:06:55.576Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:06:55.840Z","screen":"/exploration","action":"look","args":[]}

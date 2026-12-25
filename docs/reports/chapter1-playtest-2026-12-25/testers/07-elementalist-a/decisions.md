@@ -68,3 +68,6 @@ Played Sure Footing with a die first for the extra draw, then free cards, then d
 
 ## 23. Old Watchtower: take a card or the pay
 Took the card (deck builder): got Dawn Bulwark (Radiance 10, Guard 5) without choosing. The screen says "Take a card" and gives one unseen. Not Elementalist. Again: pay, 1 unknown card is worse than shillings.
+
+## 24. Boat Sheds: card vs goods
+Took goods: healing potion, Humbling Rod (weapon), 12 shillings. Good value. Again: yes. Kept Opening Blade (Rod is not Elementalist).
