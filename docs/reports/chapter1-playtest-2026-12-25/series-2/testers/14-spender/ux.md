@@ -8,3 +8,4 @@
 - Delight: dice that glow only when live, and the telegraph icons, read at a glance.
 - Mercy check (shots/047): neither button says what Spare or Finish pays. I knew only from the docs. Severity 3. Fix: one line under each button.
 - Spare result (shots/048): "Draw the Fever+ becomes Spread the Mantle" is buried in a stats list; I could not read the new card or refuse. Severity 3.
+- Hazard (Back Lanes): APPLY on a powered convert card (Read the Wind) did nothing I could see and no die appeared, unlike the two earlier hazards; the clock ran. Severity 3. GUESS on cause: convert only fires when the unpowered line is APPLYed before the die goes on.
