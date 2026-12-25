@@ -28,3 +28,5 @@
 ## Fight 10: Coralback (105) - DEFEAT 1
 - Played as before. Coralback filled the hand with Barnacle cards that cannot be played; by the time the LOG told me ("spend a body die on a card to knock it off") there was no other card. Held no Conviction. Pressed END until death.
 - Would not do again: ward against the Barnacle-adding move (I skipped wards after reading "BARNACLE 1 if WARD holds"), and spend body dice to knock Barnacles off early.
+## After defeat 1 (VITAE 1/158)
+- Options: walk on at 1 VITAE / rest (6 sh, +40, once per visit; leave and re-enter for another). Rested 3 times (18 sh) to 121, not 4: saver. The repeat-by-stepping-out trick works (SEEN).

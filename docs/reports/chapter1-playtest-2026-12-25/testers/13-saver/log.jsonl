@@ -2168,3 +2168,57 @@
 {"t":"2026-12-25T09:51:46.602Z","screen":"/death-return","action":"tap","args":["CONTINUE"]}
 {"t":"2026-12-25T09:51:51.462Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T09:51:51.713Z","screen":"/exploration","action":"shot","args":["defeat1","map"],"file":"shots/165-defeat1-map.webp"}
+{"t":"2026-12-25T09:51:55.395Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:52:03.507Z","screen":"/exploration","action":"note","text":"VITAE 1: walk back to the Harbour Town to sleep"}
+{"t":"2026-12-25T09:52:03.566Z","screen":"/exploration","action":"tap","args":["156","419"]}
+{"t":"2026-12-25T09:52:07.420Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:52:07.878Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:52:11.026Z","screen":"/exploration","action":"tap","args":["65","339"]}
+{"t":"2026-12-25T09:52:15.931Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:52:16.681Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:52:18.788Z","screen":"/village","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:52:23.016Z","screen":"/village","action":"wait","args":["3500"]}
+{"t":"2026-12-25T09:52:23.084Z","screen":"/village","action":"shot","args":["town","return"],"file":"shots/166-town-return.webp"}
+{"t":"2026-12-25T09:52:26.860Z","screen":"/village/rest","action":"tap","args":["REST"]}
+{"t":"2026-12-25T09:52:29.086Z","screen":"/village/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:52:29.108Z","screen":"/village/rest","action":"note","text":"VITAE 1: the one forced expense, 6 shillings"}
+{"t":"2026-12-25T09:52:29.143Z","screen":"/village/rest","action":"tap","args":["195","223"]}
+{"t":"2026-12-25T09:52:32.868Z","screen":"/village/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:52:32.945Z","screen":"/village/rest","action":"shot","args":["town","rested"],"file":"shots/167-town-rested.webp"}
+{"t":"2026-12-25T09:52:36.373Z","screen":"/village/rest","action":"tap","args":["BACK TO THE VILLAGE"]}
+{"t":"2026-12-25T09:52:38.597Z","screen":"/village","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:52:38.673Z","screen":"/village","action":"tap","args":["TAKE THE ROAD"]}
+{"t":"2026-12-25T09:52:42.563Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:52:44.561Z","screen":"/exploration","action":"note","text":"re-enter town to see if the bed is offered again"}
+{"t":"2026-12-25T09:52:44.597Z","screen":"/exploration","action":"tap","args":["65","339"]}
+{"t":"2026-12-25T09:52:48.472Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:52:50.547Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:52:53.030Z","screen":"/exploration","action":"note","text":"step out to the gate and back"}
+{"t":"2026-12-25T09:52:53.076Z","screen":"/exploration","action":"tap","args":["156","419"]}
+{"t":"2026-12-25T09:52:56.435Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:52:56.859Z","screen":"/exploration","action":"tap","args":["65","339"]}
+{"t":"2026-12-25T09:53:00.722Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:53:03.207Z","screen":"/village","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:53:07.433Z","screen":"/village","action":"wait","args":["3500"]}
+{"t":"2026-12-25T09:53:07.498Z","screen":"/village/rest","action":"tap","args":["REST"]}
+{"t":"2026-12-25T09:53:09.721Z","screen":"/village/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:53:09.784Z","screen":"/village/rest","action":"tap","args":["195","223"]}
+{"t":"2026-12-25T09:53:13.009Z","screen":"/village/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:53:17.086Z","screen":"/village/rest","action":"tap","args":["BACK TO THE VILLAGE"]}
+{"t":"2026-12-25T09:53:19.312Z","screen":"/village","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:53:19.415Z","screen":"/village","action":"tap","args":["TAKE THE ROAD"]}
+{"t":"2026-12-25T09:53:23.289Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:53:23.508Z","screen":"/exploration","action":"tap","args":["156","419"]}
+{"t":"2026-12-25T09:53:26.871Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:53:27.110Z","screen":"/exploration","action":"tap","args":["65","339"]}
+{"t":"2026-12-25T09:53:30.977Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:53:31.393Z","screen":"/village","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:53:35.616Z","screen":"/village","action":"wait","args":["3500"]}
+{"t":"2026-12-25T09:53:35.737Z","screen":"/village/rest","action":"tap","args":["REST"]}
+{"t":"2026-12-25T09:53:37.958Z","screen":"/village/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:53:37.978Z","screen":"/village/rest","action":"note","text":"third bed: 6 shillings, up to 121"}
+{"t":"2026-12-25T09:53:38.015Z","screen":"/village/rest","action":"tap","args":["195","223"]}
+{"t":"2026-12-25T09:53:41.240Z","screen":"/village/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:53:41.323Z","screen":"/village/rest","action":"shot","args":["town","rested-third"],"file":"shots/168-town-rested-third.webp"}
+{"t":"2026-12-25T09:53:41.440Z","screen":"/village/rest","action":"tap","args":["BACK TO THE VILLAGE"]}
+{"t":"2026-12-25T09:53:43.663Z","screen":"/village","action":"wait","args":["1500"]}

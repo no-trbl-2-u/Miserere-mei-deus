@@ -17,3 +17,5 @@
 15. Screen: hazard intro. "Your stats unlock nothing here" reads as an error. Severity 1.
 16. Screen: combat vs Coralback, hand of 6 Barnacle cards ("utility", no text). Expected: a way to see what they do and clear them. Happened: nothing on screen explains; no SCRAP target visible. Severity 3. Shot: fight10-barnacle-flood.
 17. Screen: combat LOG (hidden under portrait button). The only place that says "a Barnacle cannot be played, spend a body die on a card to knock it off". The card says "utility"; trying to play it gives no on-screen refusal. Severity 4 (hand soft-locks; my VITAE fell 142 to 98 before I found it). Shot: shots fight10-log. Fix: put that sentence on the card and as a toast on refusal.
+18. Screen: village REST. Expected: once-per-visit means once. Happened: stepping to the next node and back gives another rest. Severity 1 (lets money buy full health; fine for a saver).
+19. Delight: defeat screen lists damage by card, and "what you carried is still yours" is clear (shots 163, 164).
