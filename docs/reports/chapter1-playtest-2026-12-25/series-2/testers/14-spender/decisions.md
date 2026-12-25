@@ -5,3 +5,9 @@
 - Open Hand at 8 Conviction (heals foe 7, bursts later): picked to spend; burst plus LEECH took 41 to 18. Again: yes, early.
 - Dragging a card to the board with no matching die plays it FREE at once. Learned by accident.
 - Card reward: Searing Mend / Spite Growth / Sanctuary. Took Sanctuary (only uncommon, can be upgraded twice). Again: yes.
+
+## Fight 2: Quay-Crab (win, 6 rounds)
+- Rose Wrap PAID turn 2 (permanent thorns, costs 3 health a turn): picked for spend-for-power; thorns reached 10 and carried the fight. Again: yes on any long fight with health to spare.
+- Word PAID early then free Word: stacks VULNERABLE (35 then 70 percent). Again: yes.
+- Barnacle: body die on a card sheds it. Knowing the rules made me save the body die.
+- Reward: took Weight of Grace (DEAL from foe's MERCY) to pair with Open Hand.
