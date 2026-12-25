@@ -28,3 +28,5 @@ Bought: Flame Guard armor (Elementalist set piece; 40), removed 2 Blows (5+10), 
 Pick: upgrade Draw the Fever (DEAL 4->6, LEECH 2->3) over +5 VITAE. Level 5 and 6 points: Heart.
 ## D14 Wrecker drop: Siphoning Blade
 Pick: satchel, keep Opening Blade. Why: not Elementalist; HP was never the problem.
+## D15 West Cliff Road rest (VITAE full)
+Pick: upgrade Rose Wrap (THORNS 3 -> 4). Draw the Fever was already +. 
