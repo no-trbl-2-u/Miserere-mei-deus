@@ -7,3 +7,5 @@
 
 End: 2026-12-25 10:56 UTC. How it ended: stopped by the parent session's order; level 7, 0 defeats, 14 fights won, Walled Manor, "The Paid Key" open. Chapter 1 not finished.
 How the plan changed: from cautious first-look play to reusing one guard-then-bash line; screen checks continued throughout.
+
+stopped: series 1 closed by owner
