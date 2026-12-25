@@ -1,3 +1,4 @@
 # Bugs
-1. Barnacle card face reads "utility" (Quay-Crab, turn 4 after UNBROKEN). Seen once. Shot shots/*card-barnacle*.
-2. VITAE 152 at end of fight 1, map shows 158/158. Cause unknown (GUESS: heal not surfaced).
+1. Barnacle card face reads "utility" (fights 1-3, every time). Shot card-barnacle.
+2. TANGLE popup says "0 turns left" while active. Shot tangle-0-turns.
+(Withdrawn: the VITAE jump after fight 1 is most likely the killing LEECH tick healing me. GUESS.)
