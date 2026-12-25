@@ -20,3 +20,5 @@
 5. Scroll down on reward and level-up screens for the confirm button.
 6. Shop: card removal (5 shillings). Blacksmith: upgrade Cracking Swing.
 - Wore Crimson Circlet (+5 Body, +20 max VITAE); its skill needs SACRIFICE cards I do not have.
+- Harbour Town smith: upgraded Dawn Bulwark (5 shillings): finisher under Vulnerable. Would repeat.
+- Harbour Town shop: removed a Blow (10 shillings) to thin basics. Would repeat.
