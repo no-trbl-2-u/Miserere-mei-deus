@@ -7,3 +7,5 @@ Options per turn: which die on which card. Picked: Word first (Vulnerable), dice
 Options: Call Back a Kindness, Rummage, Absolve at Dawn (rare global), take nothing. Picked: Absolve at Dawn (rare; Merciful set; pairs with The Open Hand's MERCY). Outcome: pending.
 ## South Fork (Quay-Crab again)
 All 4 dice showed MISS on turn 1: played everything free, then dice on Siphon/Word/Draw. Won in 6 rounds, 151 to 152. Reward: Quiet Breath (draw 2, heal) over Remission and Thornwall.
+## The Foothills (hazard, 60 s)
+Options: which cards to stage for Force+Escape 19. Picked: Iron Grip + die, Sure Footing free, two Breakneck Hauls free. Reached 17/19; time ran out. Got 3 XP + Minor Healing Potion, lost 1 VITAE. Would do again: die first, then free cards; faster.

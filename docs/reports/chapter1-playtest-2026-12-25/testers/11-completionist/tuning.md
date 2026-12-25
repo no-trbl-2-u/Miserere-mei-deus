@@ -1,2 +1,3 @@
 # Tuning
 - Quay-Crab (fights.csv row 1): easy; 158 to 151 VITAE, never in danger. Slow finish (5 rounds) for a 69 VITAE foe: GUESS a little long.
+- Foothills hazard: unfair on a first visit (17/19 at timeout); cost was small (1 VITAE).

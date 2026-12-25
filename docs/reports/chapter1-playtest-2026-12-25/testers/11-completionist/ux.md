@@ -10,3 +10,6 @@
 ## Delighted
 - Long-press on a node gives a plain-words card (REST, ENCOUNTER, QUEST, HAZARD). SEEN log ~08:51.
 - Painted art and short place text; the Gallows Crossroads cutscene. SEEN shots/016.
+
+| 6 | hazard | time to read a new mode | 60 s timer starts on FACE IT, card faces show unlabelled number pairs | 3 | shots/040, 041 | first hazard untimed; label FORCE/ESCAPE |
+| 7 | hazard | hand cards all reachable | CONFIRM button covers the rightmost hand card | 2 | shots/040 | move CONFIRM |
