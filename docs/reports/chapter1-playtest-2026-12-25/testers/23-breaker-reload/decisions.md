@@ -7,3 +7,4 @@
 - Walled Manor: bought Cracking Swing (6), upgraded it (5): biggest hit in the deck. Would repeat.
 - Coralback: Word first, then Cracking Swing+; vulnerable stacked to 182% and one Blow finished. Would repeat.
 - Reward: Steady Pulse over Returned Twofold (needs SACRIFICE cards I lack) and Prickly Resolve.
+- Level 2: +1 Heart (8), +6 max VITAE.
