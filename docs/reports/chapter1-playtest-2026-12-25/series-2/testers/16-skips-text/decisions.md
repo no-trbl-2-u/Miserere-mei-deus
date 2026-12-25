@@ -34,3 +34,4 @@
 - Anvil: HONE miss->mana 3s each, 8 hones (all four dice down to 1 miss). Best buy in the game; would always do first.
 - Upgraded Draw the Fever 5s.
 - Hazard Back Lanes (F18 and E4): failed at 66% (lost 4 VITAE, got 13 XP + potion). 60s timer; die-drag on small cards cost time. Would not attempt FORCE without a red die.
+- Level 6: Heart +1.
