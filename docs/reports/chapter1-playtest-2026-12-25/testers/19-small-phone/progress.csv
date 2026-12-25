@@ -5,3 +5,4 @@ stop,level,health,money,deck,relics_and_gear
 "Harbour Steps",2,"116/158",33,"13 cards: + Draw In, Forfeit Strike, Briar Surge, Dawn Bulwark","Opening Blade, Bracing Coat, Suppliant's Ring"
 "Bridge Approach",2,"117/164",48,"15 cards: + Draw In, Forfeit Strike, Briar Surge, Dawn Bulwark, Double-Edged","Opening Blade, Bracing Coat, Suppliant's Ring"
 "River Bridge (quest talk)",2,"119/164",48,"15 cards","unchanged"
+"Town Gate",2,"99/164",?,"15 cards","+ Flame Guard (satchel)"
