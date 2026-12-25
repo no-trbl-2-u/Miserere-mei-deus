@@ -60,3 +60,6 @@
 - Blood for Blood+ X=15 took 65 of 147 in one card while foe defended. Then surge gave a ghost die. Scar Tissue+ guard 24 vs DANGER. Would repeat.
 - Reward: a second Blood for Blood.
 - Turned in step 1 at Fishermen's Camp (+20 XP, Ruby Signet).
+
+## Relic: Ruby Signet
+- +5 Heart, Owed in Blood (next SACRIFICE adds LEECH). Wore it at once: pairs with Blood for Blood. Accepted step 2: climb to the Lighthouse past the lighthouse path.

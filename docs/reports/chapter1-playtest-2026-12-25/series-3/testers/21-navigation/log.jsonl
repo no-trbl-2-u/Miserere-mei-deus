@@ -1507,3 +1507,13 @@
 {"t":"2026-12-25T17:23:56.178Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
 {"t":"2026-12-25T17:24:00.399Z","screen":"/item-reward","action":"wait","args":["3500"]}
 {"t":"2026-12-25T17:24:00.469Z","screen":"/item-reward","action":"shot","args":["camp","after-turnin"],"file":"shots/138-camp-after-turnin.webp"}
+{"t":"2026-12-25T17:24:05.358Z","screen":"/item-reward","action":"shot","args":["relic","ruby"],"file":"shots/139-relic-ruby.webp"}
+{"t":"2026-12-25T17:24:05.402Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T17:24:09.618Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:24:11.243Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T17:24:15.460Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:24:18.053Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T17:24:22.343Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:24:22.561Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:24:24.825Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:24:24.994Z","screen":"/exploration","action":"shot","args":["map","step2-start"],"file":"shots/140-map-step2-start.webp"}
