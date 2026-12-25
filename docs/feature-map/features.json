@@ -3371,6 +3371,12 @@
     {
       "kind": "coupling",
       "from": "route:(tabs)/deck",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/deck",
       "to": "area:Character",
       "file": "axiomancer-mobile/components/inventory/EquipDeltaPanel.tsx"
     },
@@ -3805,6 +3811,12 @@
       "from": "route:(tabs)/inventory",
       "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/equipment-detail.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/inventory",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
     },
     {
       "kind": "coupling",
@@ -4265,6 +4277,12 @@
     {
       "kind": "coupling",
       "from": "route:blacksmith",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:blacksmith",
       "to": "area:Character",
       "file": "axiomancer-mobile/components/inventory/EquipDeltaPanel.tsx"
     },
@@ -4459,6 +4477,12 @@
       "from": "route:cache",
       "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/free-face.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:cache",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
     },
     {
       "kind": "coupling",
@@ -4669,6 +4693,12 @@
       "from": "route:character-select",
       "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/cache.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:character-select",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
     },
     {
       "kind": "coupling",
@@ -4981,6 +5011,12 @@
       "from": "route:combat-encounter",
       "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/free-face.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:combat-encounter",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
     },
     {
       "kind": "coupling",
@@ -6305,6 +6341,12 @@
     {
       "kind": "coupling",
       "from": "route:devvictory",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:devvictory",
       "to": "area:Character",
       "file": "axiomancer-mobile/components/inventory/EquipDeltaPanel.tsx"
     },
@@ -6923,6 +6965,12 @@
     {
       "kind": "coupling",
       "from": "route:item-reward",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:item-reward",
       "to": "area:Character",
       "file": "axiomancer-mobile/components/inventory/EquipDeltaPanel.tsx"
     },
@@ -7134,6 +7182,12 @@
       "kind": "coupling",
       "from": "route:quest",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:quest",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/quest.engine.ts"
     },
     {
@@ -7321,6 +7375,12 @@
       "from": "route:rest",
       "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/free-face.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:rest",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
     },
     {
       "kind": "coupling",
@@ -8011,6 +8071,12 @@
       "from": "route:village/shop",
       "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/free-face.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:village/shop",
+      "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/inventory.engine.ts"
     },
     {
       "kind": "coupling",

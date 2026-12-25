@@ -1,12 +1,9 @@
 /**
  * Hermetic presenter test — the equipment tab's badge (cluster S3-sheet-C22).
  *
- * The tab was labelled WORN and badged with the count of every equipment item
- * carried, so a sack holding eight pieces badged "8" while five sat on the
- * body. Every tab's badge counts the rows that tab lists (and this tab lists
- * all equipment, worn or not), so the count was honest and the word was not:
- * the label names the filter (Gear) and the per-row WORN badge stays the only
- * claim about what is actually worn.
+ * The tab was once labelled WORN and badged with every piece carried. Worn
+ * pieces are now in the slots above and leave the list, so the badge is the
+ * carried count and the label names the filter (Gear).
  */
 
 import { describe, expect, it } from '@jest/globals';
@@ -69,17 +66,13 @@ describe('selectInventoryViewModel: the equipment tab badge (S3-sheet-C22)', () 
         expect(tab.label).toBe('Gear');
     });
 
-    it('badges the number of rows the tab lists, which is not the worn count', () => {
+    it('badges the carried count: a worn piece is not listed', () => {
         const state = makeStore(EIGHT_PIECES).getState();
         const vm = selectInventoryViewModel(state, { activeTab: 'equipment' });
         const tab = vm.tabs.find((t) => t.key === 'equipment')!;
 
-        // The badge matches the list under it …
-        expect(tab.count).toBe(8);
-        expect(vm.items).toHaveLength(8);
-        // … and the body carries fewer than that, which is why the badge must
-        // not claim wornness.
-        expect(vm.items.filter((r) => r.equipped)).toHaveLength(5);
+        expect(tab.count).toBe(3);
+        expect(vm.items.map((r) => r.id).sort()).toEqual(['blade-b', 'ring-d', 'ring-e']);
         expect(vm.equipmentDock.slots.filter((s) => s.item !== null)).toHaveLength(5);
     });
 });

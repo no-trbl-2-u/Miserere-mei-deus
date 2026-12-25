@@ -58,9 +58,10 @@ describe('the set row (A6)', () => {
     });
 
     it('filters the gear to exactly each button\'s pieces', () => {
-        expect(ids({})).toEqual(sorted([...DEFENDER, ...BLOOD, loneWeapon]));
+        // The one Blood Price piece is worn, so no list carries it.
+        expect(ids({})).toEqual(sorted([...DEFENDER, loneWeapon]));
         expect(ids({ setFilter: 'defender' })).toEqual(sorted(DEFENDER));
-        expect(ids({ setFilter: 'blood-price' })).toEqual(sorted(BLOOD));
+        expect(ids({ setFilter: 'blood-price' })).toEqual([]);
         expect(ids({ setFilter: 'none' })).toEqual([loneWeapon.id]);
     });
 

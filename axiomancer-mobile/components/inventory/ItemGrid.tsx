@@ -1,12 +1,26 @@
-import React, { useMemo } from 'react';
-import { View, Text, ScrollView } from 'react-native';
+import React, { useState } from 'react';
+import { View, Text, ScrollView, useWindowDimensions, type LayoutChangeEvent } from 'react-native';
 import { GestureDetector, type GestureType } from 'react-native-gesture-handler';
 import { AxmIcon } from '@/components/icons/AxmIcon';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
-import { SectionLabel } from '@/components/SectionLabel';
-import { CATEGORY_ORDER, groupByCategory, ItemCard } from '@/components/inventory/ItemCard';
+import { ItemCard } from '@/components/inventory/ItemCard';
+import { ItemCell } from '@/components/inventory/ItemCell';
 import type { InventoryItemRow } from '@/state/presenters/inventory.engine';
+
+/** Cells across, at every width. */
+export const GRID_COLUMNS = 6;
+/** The space left and right of the grid: 62 pt cells at 390 wide, 57 pt at 360. */
+export const GRID_MARGIN = 9;
+/** A cell stops growing here, so a wide window does not spread six pieces across it. */
+export const GRID_MAX_CELL = 72;
+/** The hairline's ivory ink. */
+export const GRID_LINE_OPACITY = 0.16;
+
+/** A cell's side for a grid `width` points wide. */
+export function gridCellSize(width: number): number {
+    return Math.min(Math.floor(width / GRID_COLUMNS), GRID_MAX_CELL);
+}
 
 interface EmptySackProps {
     message: string;
@@ -23,9 +37,27 @@ function EmptySack({ message }: EmptySackProps) {
     );
 }
 
+/**
+ * The lines between cells: five down, and one across under each row but the
+ * last, to the foot of `height`. None runs round the outside.
+ */
+function GridLines({ cell, height }: { cell: number; height: number }) {
+    const styles = useStyles();
+    const across = Math.max(0, Math.ceil(height / cell) - 1);
+    return (
+        <View pointerEvents="none" style={styles.lines} testID="inventory-grid-lines">
+            {Array.from({ length: GRID_COLUMNS - 1 }, (_, i) => (
+                <View key={`down-${i}`} style={[styles.lineDown, { left: cell * (i + 1) }]} testID="grid-line-down" />
+            ))}
+            {Array.from({ length: across }, (_, i) => (
+                <View key={`across-${i}`} style={[styles.lineAcross, { top: cell * (i + 1) }]} testID="grid-line-across" />
+            ))}
+        </View>
+    );
+}
+
 interface ItemGridProps {
     items: readonly InventoryItemRow[];
-    categoryHeaders: Record<string, string>;
     emptyMessage: string;
     isEmpty: boolean;
     expandedItemId: string | null;
@@ -33,15 +65,14 @@ interface ItemGridProps {
     onUseOrEquip: (itemId: string) => void;
     onDiscard: (itemId: string) => void;
     /**
-     * The drag gesture for a tile, or `undefined` for none (only equipment
-     * drags onto the dock). The tile's tap and its buttons keep working beside it.
+     * The drag gesture for a cell, or `undefined` for none (only equipment
+     * drags onto the dock). The cell's tap keeps working beside it.
      */
     itemGesture?: (item: InventoryItemRow) => GestureType | undefined;
 }
 
 export function ItemGrid({
     items,
-    categoryHeaders,
     emptyMessage,
     isEmpty,
     expandedItemId,
@@ -50,12 +81,9 @@ export function ItemGrid({
     onDiscard,
     itemGesture,
 }: ItemGridProps) {
-    // vm.items already accounts for slot-filter vs tab-filter on the
-    // presenter side (sub-tick F lifted the inline SLOT_KEY_TO_SUB map
-    // onto the presenter as `filterRowsBySlot`). Screen consumes
-    // vm.items unconditionally now.
     const styles = useStyles();
-    const grouped = useMemo(() => groupByCategory(items), [items]);
+    const window = useWindowDimensions();
+    const [box, setBox] = useState<{ width: number; height: number } | null>(null);
 
     if (isEmpty) {
         return (
@@ -65,40 +93,54 @@ export function ItemGrid({
         );
     }
 
-    // Contained scroll: the list scrolls inside this bordered panel rather
-    // than scrolling the whole Satchel screen.
+    const cell = gridCellSize(box?.width ?? window.width - 2 * GRID_MARGIN);
+    const rows = Math.ceil(items.length / GRID_COLUMNS);
+    const height = Math.max(rows * cell, box?.height ?? 0);
+    const open = items.find((it) => it.id === expandedItemId);
+    const onLayout = (e: LayoutChangeEvent) => {
+        const { width, height: h } = e.nativeEvent.layout;
+        setBox({ width, height: h });
+    };
+
+    // Contained scroll: the pieces scroll inside this panel rather than
+    // scrolling the whole Satchel screen.
     return (
         <View style={styles.panel}>
-            <ScrollView
-                style={styles.scroll}
-                contentContainerStyle={styles.scrollContent}
-                showsVerticalScrollIndicator
-                testID="inventory-scroll"
-            >
-                {CATEGORY_ORDER.filter((cat) => grouped[cat].length > 0).map((cat) => (
-                    <View key={cat} style={styles.categorySection}>
-                        <SectionLabel size={11}>{categoryHeaders[cat]}</SectionLabel>
-                        <View style={styles.grid}>
-                            {grouped[cat].map((it) => {
-                                const card = (
-                                    <ItemCard
-                                        key={it.id}
-                                        item={it}
-                                        expanded={expandedItemId === it.id}
-                                        onTap={() => onItemTap(it.id)}
-                                        onUseOrEquip={() => onUseOrEquip(it.id)}
-                                        onDiscard={() => onDiscard(it.id)}
-                                    />
-                                );
-                                const gesture = itemGesture?.(it);
-                                return gesture === undefined ? card : (
-                                    <GestureDetector key={it.id} gesture={gesture}>{card}</GestureDetector>
-                                );
-                            })}
-                        </View>
+            {open !== undefined && (
+                <ItemCard
+                    item={open}
+                    expanded
+                    onTap={() => onItemTap(open.id)}
+                    onUseOrEquip={() => onUseOrEquip(open.id)}
+                    onDiscard={() => onDiscard(open.id)}
+                />
+            )}
+            <View style={styles.scroll} onLayout={onLayout} testID="inventory-grid-box">
+                <ScrollView
+                    style={styles.scroll}
+                    showsVerticalScrollIndicator
+                    testID="inventory-scroll"
+                >
+                    <View style={[styles.grid, { width: cell * GRID_COLUMNS, height }]} testID="inventory-grid">
+                        <GridLines cell={cell} height={height} />
+                        {items.map((it) => {
+                            const piece = (
+                                <ItemCell
+                                    key={it.id}
+                                    item={it}
+                                    size={cell}
+                                    open={it.id === expandedItemId}
+                                    onTap={() => onItemTap(it.id)}
+                                />
+                            );
+                            const gesture = itemGesture?.(it);
+                            return gesture === undefined ? piece : (
+                                <GestureDetector key={it.id} gesture={gesture}>{piece}</GestureDetector>
+                            );
+                        })}
                     </View>
-                ))}
-            </ScrollView>
+                </ScrollView>
+            </View>
         </View>
     );
 }
@@ -119,26 +161,25 @@ const useStyles = makeStyles((AXM) => ({
     },
     panel: {
         flex: 1,
-        marginHorizontal: 10,
-        marginTop: 8,
-        marginBottom: 8,
-        borderWidth: 1,
-        borderColor: AXM.ash,
-        backgroundColor: AXM.panelBg,
+        marginHorizontal: GRID_MARGIN,
+        marginTop: 4,
     },
     scroll: {
         flex: 1,
     },
-    scrollContent: {
-        padding: 10,
-    },
-    categorySection: {
-        marginBottom: 16,
-    },
     grid: {
         flexDirection: 'row',
         flexWrap: 'wrap',
-        gap: 6,
-        marginTop: 6,
+        alignContent: 'flex-start',
+        alignSelf: 'center',
+    },
+    lines: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0 },
+    lineDown: {
+        position: 'absolute', top: 0, bottom: 0, width: 1,
+        backgroundColor: AXM.parchment, opacity: GRID_LINE_OPACITY,
+    },
+    lineAcross: {
+        position: 'absolute', left: 0, right: 0, height: 1,
+        backgroundColor: AXM.parchment, opacity: GRID_LINE_OPACITY,
     },
 }));
