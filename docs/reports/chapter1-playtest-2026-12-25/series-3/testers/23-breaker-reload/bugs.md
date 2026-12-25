@@ -66,3 +66,4 @@ Any event route (/cutscene, /hazard, /rest, /item-reward, /quest, /cache) reload
 - Before reload: smithy showed 59 shillings after one card upgrade (5) and several hones (shot 123; log 17:49-17:50). After reload: satchel shows 85 shillings (shot 137) and the deck screen shows no upgraded card (shots 131-132). Next fight shows Forfeit Strike DEAL 22 while the deck screen says DEAL 16, so whether the upgrade was lost is UNKNOWN.
 - GUESS: smithy changes save only on leaving by the button; most were dropped and refunded, 91 > 85 so some hones may have stayed. Dice not re-checked.
 - Expected: each paid hone/upgrade saved at once, or a warning.
+- CONFIRMED later: a rest-site upgrade shows as "Double-Edged+" in the deck and survives reload (shot 142, log 18:0x). No "+" card existed after the smithy reload, so the paid smithy upgrade was lost (SEEN). Combat's higher numbers were stat scaling, not the upgrade.

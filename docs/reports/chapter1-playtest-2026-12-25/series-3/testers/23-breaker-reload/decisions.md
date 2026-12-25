@@ -23,3 +23,6 @@
 
 ## Bilge-Stalker 2 reward
 - Options: Nothing Wasted, Spread the Mantle, Turn the Blow, nothing. Picked nothing (thin deck).
+
+## Cliff Road rest
+- Options: sleep (+44) or upgrade a card. Picked upgrade Double-Edged 9>13 (twice): 162/206 is enough. Again: yes.
