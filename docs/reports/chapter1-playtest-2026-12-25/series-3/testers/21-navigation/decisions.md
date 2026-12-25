@@ -37,3 +37,9 @@
 ## Fight 5 Quay-Crab (spared)
 - Blood for Blood X stepper set each time (X=12 early, X=5 finisher). Would repeat.
 - Mercy check: Spare. Got 14 shillings, Scar Tissue upgraded. Good trade over a card pick.
+
+## Fight 6 Net-Mender (win, Finish)
+- Finished instead of Spare for XP. Took no card (deck size).
+
+## Map: going west
+- Panned map by drag to see nodes west of the Crane Quay. Toward the moored ships per quest text.
