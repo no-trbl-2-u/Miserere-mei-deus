@@ -47,6 +47,8 @@
 
 | south-west sweep | reach quest node B | on a dark (sealed) road; no road from any light node; the game never says what unseals it |
 
+| Camp (after the elite) | step 2: climb to the dark tower | Abel Corse, quest card; names "dark tower", the map calls it The Lighthouse |
+
 ## Problems
 
 ## Delights

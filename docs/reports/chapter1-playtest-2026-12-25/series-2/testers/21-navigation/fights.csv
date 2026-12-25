@@ -13,3 +13,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "The Wrecker (elite)",5,11,206,206,8,"victory",0,"medium","hand"
 "Net-Mender",6,12,202,212,5,"victory",0,"low","hand"
 "Bilge-Stalker",6,12,209,210,5,"victory",0,"low","hand"
+"The Tithe-Collector (elite, Sea Cave)",7,13,223,235,7,"victory",0,"low","hand"
