@@ -49,3 +49,4 @@
 ## 16. West Cliff rest: upgraded Steady Pulse again (HEAL 6/10). Again: yes.
 ## 17. Mirror Brooch (quest 3): wear or satchel
 - Picked: satchel; keeps Bleeding Signet (Settle Up heals and cashes LEECH). Again: yes.
+## Saint turn notes: keep Siphon++ until a heart/gold die; free-play everything else to cycle.
