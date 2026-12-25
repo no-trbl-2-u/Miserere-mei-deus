@@ -73,3 +73,6 @@
 
 ## D22 Level 4
 - BODY to 5 (max VITAE 188, DEAL up). Again: yes.
+
+## D23 Clifftop Chapel hazard
+- Force 19 with E 1: fell short (screen says 0% though I had Force): -12 VITAE, -5 max until rest, +10 XP, greater potion.
