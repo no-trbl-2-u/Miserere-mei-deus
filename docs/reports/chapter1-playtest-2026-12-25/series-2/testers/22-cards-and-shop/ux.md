@@ -38,3 +38,6 @@ Sev 1-4 (4 worst). SEEN = screenshot or log.
 | 22 | anvil exit | one clear way out | "TAKE THEM AND GO" and "LET THE COALS DIE", then a summary and "PAY AND POCKET THEM" after coins already left the purse (SEEN 194, 195) | 2 | 194 | "Done" / "Undo changes" |
 
 - Delighted: anvil explains MANA/BOON/MISS in one line (SEEN 189); upgrade screen shows DEAL 5 → 7 before paying (SEEN 190); shop purse and VITAE always on top.
+| 23 | /hazard | learn without a clock, or a pause | 60 s limit on first ever puzzle, one round, no practice (SEEN 208) | 3 | 208 | no timer the first time |
+| 24 | /hazard staged cards | APPLY reachable, staged counts clear | APPLY buttons sit under/against the hand cards; staged-not-applied cards show on meters partly and count 0 at CONFIRM (SEEN 209-214; 22% result) | 3 | 213 | auto-apply free line on CONFIRM |
+| 25 | /hazard | meters and dice explained | "✕→◆" convert text only as icons; blank die meaning only in the header line (SEEN 208) | 2 | 208 | plain words |
