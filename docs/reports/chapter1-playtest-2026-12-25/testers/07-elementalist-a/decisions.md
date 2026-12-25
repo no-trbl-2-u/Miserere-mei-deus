@@ -50,3 +50,6 @@ Cards: Nothing Wasted, Slow Drip, Studded Guard, Barbed Wall, Thornwall (no Elem
 
 ## 17. Blacksmith
 Die faces finally explained here (MANA / BOON / MISS). Upgraded Draw the Fever and honed the HEART die, then tapped "LET THE COALS DIE" to leave: both were undone and refunded (see bugs.md). Did not redo.
+
+## 18. Back Lanes hazard (60 s, Force 18 and Escape 4)
+Staged all four cards: Force 12/18, Escape 4/4. Could not power any card further (dice colours did not match, APPLY did nothing). Confirmed at 16 s: fell short (66%), +5 XP, healing potion, -4 VITAE. Again: no, would power dice on the Force cards first.

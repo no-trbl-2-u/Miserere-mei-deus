@@ -31,3 +31,5 @@ The only leave buttons need a scroll; "TAKE THEM AND GO" and "LET THE COALS DIE"
 Draw the Fever and Studded Guard sit under LEAVE THE SHOP until scrolled. SEEN shots/076.
 ## Delight
 Shop, smith and innkeeper voices are distinct and funny. SEEN shots/069, 070.
+## Hazard is a timed, different game with no tutorial (sev 4)
+Screen: /hazard. Expected: time to learn. Happened: 60 s clock, new meters (FORCE/ESCAPE), new die symbols (eye, moon), four APPLY buttons that did nothing visible; ran out of understanding. SEEN shots/090-093. Fix: no timer on the first hazard, or a one-screen how-to before the clock.
