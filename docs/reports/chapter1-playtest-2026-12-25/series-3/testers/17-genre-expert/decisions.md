@@ -57,3 +57,6 @@
 
 ## 15. Pier End cache
 - Options: card (knots) or goods (purse). Picked card: got Name Your Price (SACRIFICE X, TETHER). Again: unsure; 15 cards dilutes Globals.
+
+## 16. Coralback (Harbour Steps)
+- Globals: Slow Drip+ (permanent), Nothing Wasted (gold, permanent), Rose Wrap and Callus (free). LEECH reached 30+ per tick. Win in 6 rounds, 168/176. Reward skipped. Again: yes.
