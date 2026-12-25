@@ -25,3 +25,9 @@
 
 ## B5 BLACKSMITH button does nothing (Walled Manor, first visit)
 Steps: Walled Manor village > tap BLACKSMITH (also after using the shop and rest). Expected: smith screen. Actual: nothing happens, no message. How often: 3 taps, 3 failures (also B4, Harbour Town second visit). shots/088. No page error seen.
+
+## B6 Crash report after page reload: unhandled audio rejection
+Steps: play past Walled Manor, reload the page. Expected: normal load. Actual: banner "previous session crashed"; report = unhandled-rejection "The play() request was interrupted by a call to pause()". Log shows it recurring. How often: seen once (one reload). shots/092, 093. Not a map fault: my earlier taps before the reload were on a non-adjacent node (my misread).
+
+## B7 Browser Back/close on New Game screen does not return to the game
+Steps: on the crash report press browser Back > "NEW GAME / WHO WALKS" opens; tap the X. Expected: previous screen. Actual: nothing; browser Forward was needed. How often: 1. GUESS only reachable by browser history on web.
