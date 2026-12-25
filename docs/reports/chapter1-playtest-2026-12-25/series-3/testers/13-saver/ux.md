@@ -16,3 +16,10 @@
 - [delight] Fell-short still paid potions and lost nothing.
 - [sev 3] Hazard: dropping a die on a staged card often does not register and nothing says why (wrong colour?). APPLY stays lit but does nothing (Back Lanes, shots backlanes-board). Die icons on cards and dice are hard to match at a glance.
 - [sev 2] Hazard rules card can be tapped past by an ordinary screen tap, so the 60 s clock starts before reading.
+
+## Saint Beneath defeat at full VITAE (SEEN, shots/130-saint-defeat-screen.webp; log 2026-12-25T18:40)
+- Screen: combat, round ~61.
+- Expected: a warning or a readable cause before a death from 188/188.
+- Happened: tapped END with VITAE 188/188 shown, boss at 45; next screen "Defeat". Cause not named. GUESS: a timed or charged boss attack behind the intent icon.
+- Severity: 4.
+- Fix: show the lethal intent with its damage or countdown as text; name the killing blow on the Defeat screen.
