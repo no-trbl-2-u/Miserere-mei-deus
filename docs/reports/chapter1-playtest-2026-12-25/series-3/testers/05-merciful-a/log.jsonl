@@ -3428,3 +3428,54 @@
 {"t":"2026-12-25T18:30:45.978Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T18:30:45.978Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:30:50.414Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:31:02.955Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:31:05.918Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:31:06.277Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:31:08.100Z","screen":"/exploration","action":"tap","args":["156","340"]}
+{"t":"2026-12-25T18:31:11.603Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:31:14.005Z","screen":"/exploration","action":"note","text":"hazard is on the only road up to the keep"}
+{"t":"2026-12-25T18:31:14.330Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:31:14.830Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T18:31:14.831Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T18:31:18.551Z","screen":"/hazard","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:31:18.593Z","screen":"/hazard","action":"driver-error","error":"no visible text \"SKIP\"","line":"note \"hazard is on the only road up to the keep\"; tap \"TRAVEL HERE\"; wait 3500; tap \"SKIP\"; wait 3000; see"}
+{"t":"2026-12-25T18:31:22.265Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T18:31:25.522Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:31:25.622Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:31:33.249Z","screen":"/hazard","action":"note","text":"Sure Footing with purple die to draw; need 17"}
+{"t":"2026-12-25T18:31:33.864Z","screen":"/hazard","action":"drag","args":["325","780","195","610","250"]}
+{"t":"2026-12-25T18:31:35.181Z","screen":"/hazard","action":"drag","args":["195","495","196","610","250"]}
+{"t":"2026-12-25T18:31:35.989Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:31:38.448Z","screen":"/hazard","action":"drag","args":["290","735","195","600","300"]}
+{"t":"2026-12-25T18:31:39.487Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:31:39.591Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:31:42.731Z","screen":"/hazard","action":"drag","args":["195","436","195","585","250"]}
+{"t":"2026-12-25T18:31:43.667Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T18:31:43.735Z","screen":"/hazard","action":"tap","args":["195","636"]}
+{"t":"2026-12-25T18:31:44.773Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:31:45.414Z","screen":"/hazard","action":"drag","args":["270","740","195","600","250"]}
+{"t":"2026-12-25T18:31:46.450Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:31:46.573Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:31:50.047Z","screen":"/hazard","action":"drag","args":["265","436","270","585","250"]}
+{"t":"2026-12-25T18:31:50.992Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T18:31:51.039Z","screen":"/hazard","action":"tap","args":["290","636"]}
+{"t":"2026-12-25T18:31:52.083Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:31:52.731Z","screen":"/hazard","action":"drag","args":["278","740","195","600","250"]}
+{"t":"2026-12-25T18:31:53.766Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:31:53.873Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:31:57.197Z","screen":"/hazard","action":"drag","args":["110","750","195","600","250"]}
+{"t":"2026-12-25T18:31:58.234Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:31:58.355Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:32:00.897Z","screen":"/hazard","action":"drag","args":["128","436","364","585","300"]}
+{"t":"2026-12-25T18:32:01.938Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:32:02.056Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:32:05.397Z","screen":"/hazard","action":"drag","args":["128","436","345","575","600"]}
+{"t":"2026-12-25T18:32:06.645Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:32:06.754Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:32:08.267Z","screen":"/hazard","action":"note","text":"17/17 reached; confirm"}
+{"t":"2026-12-25T18:32:08.331Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T18:32:13.081Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:32:16.957Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T18:32:17.429Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T18:32:17.429Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T18:32:21.888Z","screen":"/exploration","action":"wait","args":["4000"]}

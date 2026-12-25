@@ -104,3 +104,7 @@
 - Result: spared (~10 rounds, no damage). +27 shillings; Absolve at Dawn -> Shed the Shell (spare pay, not chosen).
 - Again? Globals yes. The last 5 turns were END presses only.
 
+
+## D41 Tower Switchbacks hazard
+- Forced (only road). Sure Footing(die) -> draw Scramble(die) -> Read the Wind -> Breakneck(die): 17/17.
+- Again? Yes.
