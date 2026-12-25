@@ -19,3 +19,6 @@
 - Danger turn with UNBROKEN WARD: Word to get VULNERABLE, then Forfeit Strike broke the WARD. LEECH 10 + MERCY finished. Would repeat.
 ## Reward 4 and level 2
 - Deep Well, What Grace Owes, Bloodletting: took nothing. Level point: BODY 3 to 4 (max VITAE 158 to 170). Would repeat.
+## Fight 5: Net-Mender (Harbour Light Pier)
+- MERCY stacked twice (Open Hand) under VULNERABLE; foe left at 1 and asked for mercy.
+- Spare or Finish: Spare. No card wanted; 14 shillings and Forfeit Strike upgraded to Forfeit Strike+. Would repeat. GUESS: spare table can drop a relic.

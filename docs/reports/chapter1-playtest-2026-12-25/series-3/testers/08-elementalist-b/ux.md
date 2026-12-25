@@ -7,3 +7,5 @@
 - Combat (sev 3): "drag a card onto SCRAP" is shown but no SCRAP target is visible anywhere on the 390x844 board; drags to the Conviction box and the discard pile did nothing (shots 029-031, log 16:5x). Either label the drop zone or show it while dragging.
 - Combat (sev 2): TANGLE message ("tangled, the next cards cannot use their FREE line") appears only after a card is staged.
 - Delight: each foe death line is specific (Net-Mender: "the knots are as sound as the day he tied them").
+- Delight: the Spare result screen lists DAMAGE BY CARD and "Best card" (shot 046). Clearest feedback in the game so far.
+- Combat (sev 2): a die dragged onto a staged card went to another card (Ward took the MIND die meant for Word) because APPLY stays on whichever card is staged; hand re-flows after each play.

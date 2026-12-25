@@ -1,5 +1,6 @@
 foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
-Quay-Crab,2,10,158,150,5,win,0,none,hand
-Coralback,2,11,158,155,4,win,0,none,hand
-Net-Mender,3,11,155,143,4,win,0,none,hand
-Quay-Crab,3,11,143,140,4,win,0,none,hand
+Quay-Crab,1,10,158,150,5,win,0,no,hand
+Coralback,1,11,158,155,4,win,0,no,hand
+Net-Mender,1,11,155,143,4,win,0,no,hand
+Quay-Crab,1,11,143,140,4,win,0,no,hand
+Net-Mender,2,11,163,150,5,spared,0,no,hand
