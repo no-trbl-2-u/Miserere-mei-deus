@@ -11,6 +11,7 @@
 - Expected: reward screen again, or an unclaimed reward waiting.
 - Actual: map. XP 14 and 6 shillings kept, card offer (Call Back a Kindness / Rummage / Scar Tissue) gone for good. No warning.
 - How often: 1 of 1. Shots 034, 035, 036.
+- Browser Back on the same screen does the same (shots 055, 056).
 
 ## B3. Browser Back during TRAVEL skips the fight and lets the player walk on (severity 4) SEEN
 - Steps: on the map tap a BATTLE node, TRAVEL HERE, press Back within ~0.3 s.
@@ -18,3 +19,4 @@
 - A reload on the unfought node brings the encounter prelude back (Coralback, shot 041). Walking on without reload leaves it behind.
 - How often: 2 of 2 (Field Road). Shots 039, 040, 042, 043, 044.
 - Next node (Quay End): its scene played, then the map with no fight; a reload opened the Net-Mender prelude (shot 047). GUESS: the skipped encounter state breaks the next one.
+- Field Road later still reads BATTLE: the node stays uncleared (avoided, not deleted).
