@@ -3479,3 +3479,20 @@
 {"t":"2026-12-25T18:32:17.429Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T18:32:17.429Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:32:21.888Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:32:25.667Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:32:28.655Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:32:29.057Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:32:30.765Z","screen":"/exploration","action":"tap","args":["207","341"]}
+{"t":"2026-12-25T18:32:34.228Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:32:36.831Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:32:41.562Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:32:41.718Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:32:43.644Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:32:47.881Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:32:48.003Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T18:32:50.232Z","screen":"/cache","action":"note","text":"card: log page, more options for boss; money has little use now"}
+{"t":"2026-12-25T18:32:50.261Z","screen":"/cache","action":"tap","args":["316","413"]}
+{"t":"2026-12-25T18:32:54.992Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:32:55.157Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T18:32:58.546Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T18:33:03.590Z","screen":"/exploration","action":"wait","args":["4000"]}

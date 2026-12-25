@@ -108,3 +108,7 @@
 ## D41 Tower Switchbacks hazard
 - Forced (only road). Sure Footing(die) -> draw Scramble(die) -> Read the Wind -> Breakneck(die): 17/17.
 - Again? Yes.
+
+## D42 Old Watchtower chest
+- Options: card (log page) / goods (relief pay). Pick: card, got Stay the Hand. Money has little use this late.
+- Again? Yes.
