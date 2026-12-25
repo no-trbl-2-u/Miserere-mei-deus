@@ -4,3 +4,6 @@
 - Combat (sev 3): overlapping cards in a 5-6 card hand: touching a card's centre picks up its neighbour (staged Ward instead of Rose Wrap, Word instead of Ward). Suggest wider spacing or a tap-to-raise. SEEN shot 015/log 16:4x.
 - Combat (sev 2): "MOMENTUM BROKEN" appeared with no clear reason after a wild die counted for BODY; Word on MIND die did not fill the third pip. SEEN shot 015.
 - Delight: foe flavour text on the victory screen ("the claw opens on a buckle it carried up from the gallows road"). shot 019.
+- Combat (sev 3): "drag a card onto SCRAP" is shown but no SCRAP target is visible anywhere on the 390x844 board; drags to the Conviction box and the discard pile did nothing (shots 029-031, log 16:5x). Either label the drop zone or show it while dragging.
+- Combat (sev 2): TANGLE message ("tangled, the next cards cannot use their FREE line") appears only after a card is staged.
+- Delight: each foe death line is specific (Net-Mender: "the knots are as sound as the day he tied them").

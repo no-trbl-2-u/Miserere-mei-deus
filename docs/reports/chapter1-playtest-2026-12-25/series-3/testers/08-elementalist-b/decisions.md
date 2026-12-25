@@ -10,3 +10,8 @@
 - Turn 1 had 4 live dice: Word, Rose Wrap, Draw the Fever, Ward paid. Turn 3 had zero live dice: played every FREE line. Finished with THORNS + LEECH + MERCY burst. Would repeat.
 ## Reward 2
 - Options: What Grace Owes, Turn the Blow (REFLECT 100%), Returned Twofold, nothing. Took nothing: deck stays 11 for later Elementalist cards. Would repeat unless the run turns defensive.
+## Fight 3: Net-Mender (The Quay End)
+- TANGLE blocked FREE lines: paid Siphon first to clear it. Would repeat.
+- Stacked Word (VULNERABLE to 84%) under MERCY total 14: burst ended the fight. Would repeat.
+## Reward 3
+- Options: Dawn Bulwark, Don the Brambles, Uneven Trade, nothing. Took nothing (still waiting for weather cards).
