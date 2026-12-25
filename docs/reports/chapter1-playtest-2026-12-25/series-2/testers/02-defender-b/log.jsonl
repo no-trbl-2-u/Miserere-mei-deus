@@ -3341,3 +3341,21 @@
 {"t":"2026-12-25T13:09:00.467Z","screen":"/combat-encounter","action":"tap","args":["101","835"]}
 {"t":"2026-12-25T13:09:05.203Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T13:09:13.479Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:09:18.407Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T13:09:21.140Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:09:21.368Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T13:09:23.732Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T13:09:25.998Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:09:26.106Z","screen":"/character","action":"tap","args":["354","247"]}
+{"t":"2026-12-25T13:09:27.667Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:09:27.770Z","screen":"/character","action":"tap","args":["354","247"]}
+{"t":"2026-12-25T13:09:29.334Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:09:29.564Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T13:09:32.224Z","screen":"/character","action":"note","text":"Level up: both points to HEART (12->14)"}
+{"t":"2026-12-25T13:09:32.274Z","screen":"/character","action":"tap","args":["119","553"]}
+{"t":"2026-12-25T13:09:35.507Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:09:35.679Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T13:09:38.419Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:09:38.489Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:09:40.730Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:09:40.993Z","screen":"/exploration","action":"look","args":[]}
