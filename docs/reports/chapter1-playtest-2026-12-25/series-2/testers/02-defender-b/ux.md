@@ -16,3 +16,4 @@
 - Character screen shows HEART 15 while wearing Ruby Signet (+5 HEART per reward card); no sign of the bonus on the stat tile. Severity 2. shots/104. Fix: show base+relic.
 - Delight: momentum wheel surge gave a wild ghost die exactly when Overgrowth needed it; in-fight help card explains it. shots/ (momentum-help).
 - Delight: Glass-Boy "intents read UNKNOWN" phase raised tension without being unfair.
+- Wreckmaster stands again at the Keep Causeway after "you cut him down" (no notice this time; Glass-Boy respawn was announced at a fire). Feels like lost progress. Severity 2. shots/110.
