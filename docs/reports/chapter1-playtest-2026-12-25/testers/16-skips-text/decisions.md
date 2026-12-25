@@ -30,3 +30,7 @@ Options: Grace Called Due, Spread the Mantle, Brimming. Picked: Grace Called Due
 Staged all four cards, tried blank-to-wild conversion on Read the Wind, ran out of time. Result: fell short (66%), some XP and a potion, a little VITAE lost. Again: no; stage force cards first.
 ## 12. Riverbank treasure
 Options: take a card / take the goods. Picked: goods. Why: deck already slow. Again: yes.
+## 13. West Cliff Road camp
+Options: Rest (+8) / Upgrade a card. Picked: upgrade Blow (5 -> 7). Why: VITAE 150/158. Again: yes.
+## 14. Finding the keep
+No marker. Found by reading the West Cliff Road node text ("the drowned are rowed to the keep by night") after about 10 minutes of tapping nodes.
