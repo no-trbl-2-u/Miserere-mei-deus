@@ -3106,3 +3106,6 @@
 {"t":"2026-12-25T10:23:26.729Z","screen":"/quest","action":"shot","args":["quest","river-bridge"],"file":"shots/165-quest-river-bridge.webp"}
 {"t":"2026-12-25T10:23:32.581Z","screen":"/quest","action":"tap","args":["LEAVE"]}
 {"t":"2026-12-25T10:23:35.804Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:23:38.710Z","screen":"/exploration","action":"pinch","args":["195","395","0.5"]}
+{"t":"2026-12-25T10:23:40.636Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:23:40.730Z","screen":"/exploration","action":"shot","args":["map","overview-after-bridge"],"file":"shots/166-map-overview-after-bridge.webp"}
