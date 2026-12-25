@@ -24,3 +24,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "The Tithe-Collector (cave face, elite)",8,12,242,237,10,won,0,low,hand
 "Brine-Widow (harbour quay)",8,12,241,214,12,won,0,low,hand
 The Wrecker (elite L7, lighthouse path),9,12,226,252,9,win,0,low,hand
+The Half-Taken (elite L8, keep causeway),9,12,252,229,10,win,0,low,hand
