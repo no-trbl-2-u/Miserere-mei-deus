@@ -1094,3 +1094,51 @@
 {"t":"2026-12-25T17:12:46.573Z","screen":"/exploration","action":"tap","args":["◎"]}
 {"t":"2026-12-25T17:12:48.829Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T17:12:49.035Z","screen":"/exploration","action":"shot","args":["map","after-fight6"],"file":"shots/097-map-after-fight6.webp"}
+{"t":"2026-12-25T17:12:52.893Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:12:55.973Z","screen":"/exploration","action":"note","text":"read west node"}
+{"t":"2026-12-25T17:12:56.021Z","screen":"/exploration","action":"tap","args":["38","320"]}
+{"t":"2026-12-25T17:12:58.284Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:12:58.439Z","screen":"/exploration","action":"shot","args":["map","west3-panel"],"file":"shots/098-map-west3-panel.webp"}
+{"t":"2026-12-25T17:12:58.664Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:13:00.806Z","screen":"/exploration","action":"note","text":"The Wreck hazard: on the quest path"}
+{"t":"2026-12-25T17:13:00.964Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:13:04.681Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:13:06.567Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:13:08.484Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:13:08.514Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:13:10.442Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:13:10.480Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:13:14.698Z","screen":"/hazard","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:13:14.757Z","screen":"/hazard","action":"shot","args":["hazard1","rules"],"file":"shots/099-hazard1-rules.webp"}
+{"t":"2026-12-25T17:13:14.852Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:13:17.586Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T17:13:19.513Z","screen":"/hazard","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:13:19.585Z","screen":"/hazard","action":"shot","args":["hazard1","board"],"file":"shots/100-hazard1-board.webp"}
+{"t":"2026-12-25T17:13:19.684Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:13:25.192Z","screen":"/hazard","action":"note","text":"Unbroken Oath+gold (12, draws); Iron Grip+red (9)"}
+{"t":"2026-12-25T17:13:25.809Z","screen":"/hazard","action":"drag","args":["195","750","195","570","300"]}
+{"t":"2026-12-25T17:13:27.142Z","screen":"/hazard","action":"drag","args":["154","432","195","570","300"]}
+{"t":"2026-12-25T17:13:30.184Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:13:32.502Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:13:33.828Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T17:13:34.477Z","screen":"/hazard","action":"drag","args":["228","750","195","570","300"]}
+{"t":"2026-12-25T17:13:35.842Z","screen":"/hazard","action":"drag","args":["229","432","195","570","300"]}
+{"t":"2026-12-25T17:13:40.795Z","screen":"/hazard","action":"note","text":"exact 27 line: drop Turn the Stones; Grip+red, Sure Footing, Headlong free"}
+{"t":"2026-12-25T17:13:41.410Z","screen":"/hazard","action":"drag","args":["234","568","250","760","250"]}
+{"t":"2026-12-25T17:13:42.777Z","screen":"/hazard","action":"drag","args":["228","773","195","570","250"]}
+{"t":"2026-12-25T17:13:44.125Z","screen":"/hazard","action":"drag","args":["229","432","234","568","250"]}
+{"t":"2026-12-25T17:13:44.892Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:13:45.934Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:13:49.325Z","screen":"/hazard","action":"drag","args":["228","773","195","570","250"]}
+{"t":"2026-12-25T17:13:50.675Z","screen":"/hazard","action":"drag","args":["229","432","272","568","250"]}
+{"t":"2026-12-25T17:13:51.465Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:13:52.792Z","screen":"/hazard","action":"drag","args":["96","782","310","570","250"]}
+{"t":"2026-12-25T17:13:53.567Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:13:55.754Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T17:14:00.486Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:14:00.547Z","screen":"/hazard","action":"shot","args":["hazard1","result"],"file":"shots/101-hazard1-result.webp"}
+{"t":"2026-12-25T17:14:04.765Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T17:14:05.245Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:14:05.247Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:14:09.022Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:14:09.210Z","screen":"/exploration","action":"shot","args":["map","after-wreck"],"file":"shots/102-map-after-wreck.webp"}

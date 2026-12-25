@@ -13,3 +13,5 @@
 11. Delight: Book of Deeds quest text names landmarks and the route (wreck, moored ship, sea cave). SEEN shots/071. But the map tracker truncates it.
 12. Delight: after Spare, a damage-by-card table and the upgrade it paid. SEEN shots/084.
 13. Sev 2. Combat: a turn with all dice missing happened (fight 6 T1). Only FREE lines possible. SEEN shots/088.
+14. Sev 2. Hazard: staging a card adds its free value at once, including negative ones; easy to lose 2 by accident. SEEN log.
+15. Delight: the hazard total updates live toward the goal; exact 27 possible. SEEN shots/101.

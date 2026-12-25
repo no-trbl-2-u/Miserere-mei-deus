@@ -43,3 +43,6 @@
 
 ## Map: going west
 - Panned map by drag to see nodes west of the Crane Quay. Toward the moored ships per quest text.
+
+## Hazard: The Wreck (27 goal, 60 s)
+- Options: 5 cards, gold and red dice, 1 reserve card. Unbroken Oath+gold (12, draws), Sure Footing (4), Iron Grip+red (9), Headlong free (+2) = 27. Turn the Stones left out (negative). Cleared with 0:24 left. Would repeat: powered big cards first, then count the free lines.
