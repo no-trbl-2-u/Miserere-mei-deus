@@ -3423,3 +3423,54 @@
 {"t":"2026-12-25T13:04:35.508Z","screen":"/combat-encounter","action":"note","text":"take nothing: keep deck lean"}
 {"t":"2026-12-25T13:04:35.570Z","screen":"/combat-encounter","action":"tap","args":["101","835"]}
 {"t":"2026-12-25T13:04:40.547Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:04:44.358Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:04:46.860Z","screen":"/exploration","action":"note","text":"read next node on keep road"}
+{"t":"2026-12-25T13:04:46.913Z","screen":"/exploration","action":"tap","args":["198","351"]}
+{"t":"2026-12-25T13:04:49.432Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:04:50.062Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:04:52.023Z","screen":"/exploration","action":"note","text":"hazard on the switchbacks, only road to the keep"}
+{"t":"2026-12-25T13:04:52.386Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:04:56.113Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:04:56.256Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:04:58.762Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T13:05:01.016Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:05:01.169Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:05:05.923Z","screen":"/hazard","action":"note","text":"Sure Footing powered: +4 and draw 2"}
+{"t":"2026-12-25T13:05:06.278Z","screen":"/hazard","action":"drag","args":["310","790","160","590","150"]}
+{"t":"2026-12-25T13:05:07.499Z","screen":"/hazard","action":"drag","args":["194","430","195","600","200"]}
+{"t":"2026-12-25T13:05:08.330Z","screen":"/hazard","action":"driver-error","error":"no visible text \"APPLY\"","line":"note \"Sure Footing powered: +4 and draw 2\"; drag 310 790 160 590 150; drag 194 430 195 600 200; tap \"APPLY\"; wait 500; see"}
+{"t":"2026-12-25T13:05:08.404Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:05:11.067Z","screen":"/hazard","action":"drag","args":["300","750","180","590","150"]}
+{"t":"2026-12-25T13:05:12.123Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T13:05:12.304Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:05:15.227Z","screen":"/hazard","action":"drag","args":["194","430","195","560","200"]}
+{"t":"2026-12-25T13:05:16.176Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T13:05:16.317Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T13:05:17.573Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:05:17.753Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:05:21.202Z","screen":"/hazard","action":"note","text":"Read the Wind free +4"}
+{"t":"2026-12-25T13:05:21.667Z","screen":"/hazard","action":"drag","args":["260","750","180","590","150"]}
+{"t":"2026-12-25T13:05:22.633Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T13:05:22.767Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T13:05:24.018Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:05:24.066Z","screen":"/hazard","action":"note","text":"Scramble with blue die"}
+{"t":"2026-12-25T13:05:24.527Z","screen":"/hazard","action":"drag","args":["330","750","180","590","150"]}
+{"t":"2026-12-25T13:05:25.743Z","screen":"/hazard","action":"drag","args":["264","430","195","600","200"]}
+{"t":"2026-12-25T13:05:26.801Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T13:05:26.969Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:05:30.541Z","screen":"/hazard","action":"tap","args":["272","639"]}
+{"t":"2026-12-25T13:05:31.796Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:05:31.987Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:05:35.213Z","screen":"/hazard","action":"note","text":"Breakneck with gold: +3"}
+{"t":"2026-12-25T13:05:35.676Z","screen":"/hazard","action":"drag","args":["110","760","180","590","150"]}
+{"t":"2026-12-25T13:05:36.910Z","screen":"/hazard","action":"drag","args":["126","430","195","600","200"]}
+{"t":"2026-12-25T13:05:37.869Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T13:05:37.960Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T13:05:39.218Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:05:39.400Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:05:41.424Z","screen":"/hazard","action":"note","text":"13 of 17, nothing left that adds; confirm"}
+{"t":"2026-12-25T13:05:41.467Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T13:05:44.720Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:05:44.845Z","screen":"/hazard","action":"shot","args":["hazard","switchbacks-result"],"file":"shots/096-hazard-switchbacks-result.webp"}
+{"t":"2026-12-25T13:05:49.912Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T13:05:52.914Z","screen":"/exploration","action":"wait","args":["2000"]}

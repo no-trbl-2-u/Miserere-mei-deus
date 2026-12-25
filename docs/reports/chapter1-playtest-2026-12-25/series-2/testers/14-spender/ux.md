@@ -9,3 +9,6 @@
 - Mercy check (shots/047): neither button says what Spare or Finish pays. I knew only from the docs. Severity 3. Fix: one line under each button.
 - Spare result (shots/048): "Draw the Fever+ becomes Spread the Mantle" is buried in a stats list; I could not read the new card or refuse. Severity 3.
 - Hazard (Back Lanes): APPLY on a powered convert card (Read the Wind) did nothing I could see and no die appeared, unlike the two earlier hazards; the clock ran. Severity 3. GUESS on cause: convert only fires when the unpowered line is APPLYed before the die goes on.
+
+- Hazard: a staged card with no die shows APPLY; tapping it locks the FREE side for good (screen /hazard, Tower Switchbacks, shots/096). Expected: APPLY only with a die, or "PLAY FREE" wording. Severity 3. Fix: label the button "LOCK FREE" and allow adding a die until CONFIRM. (SEEN, log ~14:00 area)
+- Hazard: two Pawned Breath cards in one hand only subtract (-2/-2); the hand gives no hint why to play them. Severity 2. Fix: show the debt payoff on the card.
