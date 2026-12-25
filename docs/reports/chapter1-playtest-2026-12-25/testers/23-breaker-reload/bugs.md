@@ -65,7 +65,7 @@ B4 addendum (Coralback): reload right after END restarted the fight with a DIFFE
 - Differs from B5: a page reload there kept XP and money and lost only the card. Nothing was doubled.
 
 ## B13. Reload on a dialogue / quest card: dead screen "No one is waiting here." (severity 3). SEEN
-- River Bridge, Tolliver Pease, quest card "The Saint Beneath" + LEAVE: reload. No buttons; Back gives the map. The quest was already in the journal (shots 117 to 119). 1/1.
+- River Bridge, Tolliver Pease, quest card "The Saint Beneath" + LEAVE: reload. No buttons; Back gives the map. See the correction at the end (shots 117 to 120). 1/1.
 Card removal at the shop survives reopen (13 cards). No bug.
 
 ## B14. Back then Forward mid-hazard restarts it with a full timer (severity 2). SEEN
@@ -89,3 +89,7 @@ Card removal at the shop survives reopen (13 cards). No bug.
 
 ## B17. "Previous session crashed" banner after reload (severity 2). SEEN
 - Report: unhandled "AbortError: The play() request was interrupted by a call to pause()" (shot 173, log 10:09:18). Raised during audio play on map; surfaced as a crash on next load.
+
+## B13 correction (severity 4). SEEN
+- The quest "The Saint Beneath" (+20 XP, Scavenger's Coat) is NOT in the journal after the reload (shot 201; errands show only The Boat on the Rocks). Shots 119/120 labelled "journal" are still the quest card (log screen /quest). My earlier "quest was already in the journal" was wrong.
+- Revisiting The River Bridge gives nothing: Tolliver does not offer it again (shot 206). The quest is lost for this run. Whether tapping LEAVE (instead of reload) records it: GUESS yes.
