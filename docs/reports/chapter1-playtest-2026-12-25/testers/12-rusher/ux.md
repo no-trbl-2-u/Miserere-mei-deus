@@ -14,3 +14,5 @@
 ## More delight
 - Post-mercy damage-by-card table is very clear. SEEN shots/040.
 6. A free play on a card stages (APPLY - FREE) while a die is live, and a drag meant as free consumed the only red die on Word. Severity 2. SEEN log, fight 3 turn 1.
+7. Level-up screen: COMMIT hidden below the fold (bugs.md 1). Severity 3. SEEN shots/070, 071. Fix: pin COMMIT above the tab bar.
+8. "Tangled" cards sit in a staging area that blocks further play; the way back is a small hex icon with no label. Severity 3. SEEN shots/056, log fight 5. Fix: refuse the drag with a message, or label the button "Return".

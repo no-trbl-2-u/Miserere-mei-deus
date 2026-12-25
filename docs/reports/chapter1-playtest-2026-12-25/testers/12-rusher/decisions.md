@@ -29,3 +29,9 @@
 
 ## Map: after fight 4
 - West goes to the wreck side (quest is a boat); east is the road already behind. Going west.
+
+## Level 2 point
+- HEART / BODY / MIND. Picked BODY (my attack cards need body dice). Max VITAE +12. Again: yes.
+
+## Fight 5 reward
+- Dawn Bulwark / Collect the Debt / Draw In. Took nothing (thin deck).
