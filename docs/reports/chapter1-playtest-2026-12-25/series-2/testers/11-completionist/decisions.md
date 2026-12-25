@@ -34,3 +34,6 @@
 - Gear: Mending Vestments / Scavenger's Coat, 40 each. Bought none: it would have eaten the whole purse.
 - Anvil: 8 HONE (24) over all four dice, upgraded second Draw the Fever (5). Again: yes, miss faces were the worst thing in every fight.
 - Removed Rose Wrap (5), deck back to 10. Paid rest (6). Ended 5 shillings.
+
+## Stop 12: Foothills (hazard, F+E 19, 60 s)
+- Sure Footing first (drew Turn the Stones), Turn+red for rerolls: red came back blue, no blue card. 15/19, 78%. Again: no; keep red for Iron Grip (+9).
