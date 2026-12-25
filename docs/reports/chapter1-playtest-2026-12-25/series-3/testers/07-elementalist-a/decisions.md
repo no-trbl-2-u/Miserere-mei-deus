@@ -10,5 +10,8 @@
 
 7. Fight 3 reward: Absolve at Dawn (needs MERCY), Open Vein (TETHER 3, SACRIFICE 4, LEECH 2), Dawn Bulwark. Picked Open Vein: pairs with Forfeit Strike's SACRIFICE. Would I again: yes.
 
+8. Fight 4 reward: Twin Mending, Thorn Lash, Hastened Reckoning: TAKE NOTHING (keep deck lean). Again: yes.
+9. Level 2 point: BODY (3 to 4), because DEAL is scaled by body/5 and the deck's damage was weak. Again: yes.
+
 ## How to play Chapter 1 my way
 (filled at end)
