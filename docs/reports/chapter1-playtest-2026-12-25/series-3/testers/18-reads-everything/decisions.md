@@ -15,3 +15,13 @@
 ## 3. Card reward: Vigil / Brimming / Shed the Shell
 - Picked: Brimming (HEAL 4 free; paid HEAL 10; overheal becomes GUARD).
 - Why: read all three via long press; Brimming works with or without a die.
+
+## 4. Route after Gallows: South Fork vs Field Road (both battles)
+- Picked Field Road: map art draws ships north and the quest names wreck/ship. Again: yes, no other clue.
+
+## 5. Coralback
+- Word (VULNERABLE) first, Siphon on gold die, then grey attacks. LEECH killed it. VITAE ended at max.
+- WARD 15: nothing I held broke it in one turn; LEECH ignored it.
+
+## 6. Card reward: Twin Mending / Steady Pulse / Hastened Reckoning
+- Picked Steady Pulse (heal each turn, leaves the draw cycle). All three were heal/mercy; a damage card was not offered.
