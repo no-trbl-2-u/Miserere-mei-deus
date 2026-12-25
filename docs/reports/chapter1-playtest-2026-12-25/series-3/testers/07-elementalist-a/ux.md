@@ -24,3 +24,4 @@
 16. Mercy payout again swaps an unchosen card: Spare on Coralback turned Open Vein+ (upgraded) into Absolve at Dawn with no confirm. Sev 3 (lost a paid upgrade). SEEN (log).
 17. SEVERE: gear bought in shops (Bloodward Mail, Stormcaller Staff, paid 80 shillings) was never worn: satchel still showed Opening Blade and Bracing Coat many fights later. No "wear it now" prompt at the shop, unlike quest rewards. Sev 3. SEEN (log, inventory read). Suggest: same WEAR IT NOW / SATCHEL choice after buying.
 18. Quest reward screen says wearing Siphoning Blade "takes off Opening Blade" (correct here, since bought Stormcaller was never equipped). No bug.
+19. Leaving a quest page with the bottom nav (or LEAVE) silently leaves the next step unaccepted; the map banner reverts to "walk the roads from where you stand" with no hint a quest is pending at this node. Sev 2. SEEN (log).
