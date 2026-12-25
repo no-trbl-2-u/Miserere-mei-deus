@@ -38,3 +38,6 @@
 23. [sev 2] "tangled, the next cards cannot use their FREE line, pay with a die" appears as a small line only after staging; the debuff icon was not explained before. SEEN shots/124.
 
 24. [sev 3] Hazard, second time: after a card is staged the die slot moves with the row, and a staged card locks without a die; my die drags failed with no message. The fan hides which card a drag will pick (I staged the negative "Pawned Breath" twice). SEEN shots/133-134, log 10:01-10:02. Driver drags; GUESS how a finger fares.
+
+25. [sev 3] Inventory: with the ALL filter the phials sit under the bottom nav; a tap on them opens the map. Choosing PHIALS helps, but the potion's USE button is still below the fold and only a drag from the screen's left edge scrolled to it. SEEN shots/135-137.
+26. [sev 2] Stray card text ("Crimson Pact ... In play for the rest of combat", earlier "Rose Wrap ...") stays in the page under the nav on map and inventory after a fight. SEEN log see output (text only, not visible).

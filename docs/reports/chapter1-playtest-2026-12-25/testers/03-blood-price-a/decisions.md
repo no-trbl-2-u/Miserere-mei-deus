@@ -83,3 +83,6 @@
 
 ## 27. Tower Switchbacks hazard (Force+Escape 17, 75 s)
 - Reached 13/17: Sure Footing, Scramble, Breakneck Haul, Read the Wind free; dice never attached reliably; two drags picked Pawned Breath (negative). "Fell short, 76%": XP, a Healing Potion, -5 VITAE.
+
+## 28. Healing Potion before the tower
+- Drank the Healing Potion (+20) at 138/176; kept the Greater one. Again: yes.
