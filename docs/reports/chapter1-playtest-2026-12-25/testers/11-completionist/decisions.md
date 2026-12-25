@@ -9,3 +9,7 @@ Options: Call Back a Kindness, Rummage, Absolve at Dawn (rare global), take noth
 All 4 dice showed MISS on turn 1: played everything free, then dice on Siphon/Word/Draw. Won in 6 rounds, 151 to 152. Reward: Quiet Breath (draw 2, heal) over Remission and Thornwall.
 ## The Foothills (hazard, 60 s)
 Options: which cards to stage for Force+Escape 19. Picked: Iron Grip + die, Sure Footing free, two Breakneck Hauls free. Reached 17/19; time ran out. Got 3 XP + Minor Healing Potion, lost 1 VITAE. Would do again: die first, then free cards; faster.
+## The High Pass (treasure)
+Take a card or take the goods. Picked goods (2 Greater Healing Potions, 6 shillings). Would do again: yes.
+## The River Meadow (hazard, both meters)
+Picked: Dead-Man Haul + die, Oath and Sure free. Got Force 8/18, Escape 2/10: failed (44%). Lost 7 VITAE, -5 max VITAE until rest, got 3 XP + Minor Healing Potion. Would do again: no, unless forced; touch drag cost about 40 s.

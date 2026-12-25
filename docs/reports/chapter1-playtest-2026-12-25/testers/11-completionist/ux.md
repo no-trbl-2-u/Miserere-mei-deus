@@ -13,3 +13,5 @@
 
 | 6 | hazard | time to read a new mode | 60 s timer starts on FACE IT, card faces show unlabelled number pairs | 3 | shots/040, 041 | first hazard untimed; label FORCE/ESCAPE |
 | 7 | hazard | hand cards all reachable | CONFIRM button covers the rightmost hand card | 2 | shots/040 | move CONFIRM |
+
+| 8 | hazard | drop a card anywhere above the hand | only drops inside the lower play box stage; a short drag opens card detail; no feedback, clock keeps running | 3 | shots/051, 052 | accept any upward drag; pause timer on detail |
