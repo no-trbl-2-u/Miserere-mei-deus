@@ -112,3 +112,7 @@
 ## D42 Old Watchtower chest
 - Options: card (log page) / goods (relief pay). Pick: card, got Stay the Hand. Money has little use this late.
 - Again? Yes.
+
+## D43 Boat Sheds chest
+- Pick: card -> got Bloodletting (off-plan for Merciful). No decline offered. Again? No; take shillings.
+

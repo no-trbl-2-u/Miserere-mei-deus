@@ -3507,3 +3507,38 @@
 {"t":"2026-12-25T18:33:37.109Z","screen":"/exploration","action":"drag","args":["100","640","250","450","600"]}
 {"t":"2026-12-25T18:33:39.556Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T18:33:39.917Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:34:03.782Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:34:06.727Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:34:07.042Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:34:09.164Z","screen":"/exploration","action":"tap","args":["182","452"]}
+{"t":"2026-12-25T18:34:11.900Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T18:34:12.189Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:34:14.651Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:34:15.199Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:34:16.882Z","screen":"/exploration","action":"tap","args":["232","453"]}
+{"t":"2026-12-25T18:34:19.612Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T18:34:19.981Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:34:22.483Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:34:22.906Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:34:24.732Z","screen":"/exploration","action":"tap","args":["102","431"]}
+{"t":"2026-12-25T18:34:27.458Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T18:34:27.744Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:34:30.180Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:34:30.681Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:34:32.898Z","screen":"/exploration","action":"tap","args":["116","403"]}
+{"t":"2026-12-25T18:34:35.670Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T18:34:35.986Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:34:38.474Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:34:38.893Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:34:40.735Z","screen":"/exploration","action":"note","text":"Boat Sheds treasure, free on the way"}
+{"t":"2026-12-25T18:34:41.123Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:34:45.850Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:34:47.732Z","screen":"/cache","action":"note","text":"card again: Merciful kit is what kills the Saint; leave the ring"}
+{"t":"2026-12-25T18:34:47.755Z","screen":"/cache","action":"tap","args":["316","408"]}
+{"t":"2026-12-25T18:34:52.480Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:34:52.599Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T18:34:56.562Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T18:35:01.639Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:35:01.933Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:35:04.380Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:35:04.794Z","screen":"/exploration","action":"look","args":[]}

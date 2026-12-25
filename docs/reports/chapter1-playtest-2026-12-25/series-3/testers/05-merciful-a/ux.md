@@ -31,3 +31,5 @@ Clifftop Chapel, Force 19 + Escape 1. Confirmed at Force 12/19, Escape -2. Scree
 
 - Late fight: with globals in play and no matching die, 5 straight turns are END only (hand never changes). Dull (SEEN, Bilge-Stalker, severity 2). Fix: allow SCRAP to be discovered / redraw, or speed the finish.
 - Delight: mercy check dialog "It lies still and does not ask." and the spare screen. Spare silently swaps a deck card (Absolve at Dawn -> Shed the Shell); a player may lose a card they wanted (severity 2).
+
+- Chest "TAKE A CARD": the card is granted with no preview and no decline; got off-lane Bloodletting on a Merciful run (severity 2). Fix: show card before commit, or offer skip.
