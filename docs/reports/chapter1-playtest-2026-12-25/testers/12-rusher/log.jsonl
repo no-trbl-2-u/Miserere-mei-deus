@@ -2767,3 +2767,78 @@
 {"t":"2026-12-25T10:07:24.001Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:07:28.522Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T10:07:28.798Z","screen":"/exploration","action":"shot","args":["map","after-switchbacks"],"file":"shots/198-map-after-switchbacks.webp"}
+{"t":"2026-12-25T10:07:32.060Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:07:35.088Z","screen":"/exploration","action":"tap","args":["107","265"]}
+{"t":"2026-12-25T10:07:37.990Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:07:38.443Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:07:41.677Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:07:46.399Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:07:46.463Z","screen":"/cutscene","action":"shot","args":["tower","treasure"],"file":"shots/199-tower-treasure.webp"}
+{"t":"2026-12-25T10:07:46.555Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T10:07:48.623Z","screen":"/cache","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T10:07:53.354Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:07:53.408Z","screen":"/cache","action":"shot","args":["tower","chest"],"file":"shots/200-tower-chest.webp"}
+{"t":"2026-12-25T10:07:53.490Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:07:55.916Z","screen":"/cache","action":"note","text":"Take a card over pay: 163 shillings already unspent"}
+{"t":"2026-12-25T10:07:55.964Z","screen":"/cache","action":"tap","args":["TAKE","2"]}
+{"t":"2026-12-25T10:07:59.695Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:07:59.766Z","screen":"/cache","action":"shot","args":["tower","card"],"file":"shots/201-tower-card.webp"}
+{"t":"2026-12-25T10:07:59.859Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:08:03.244Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:08:07.115Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:08:07.320Z","screen":"/memoir","action":"tap","args":["175","811"]}
+{"t":"2026-12-25T10:08:09.688Z","screen":"/memoir","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:08:09.935Z","screen":"/memoir","action":"shot","args":["book","errands"],"file":"shots/202-book-errands.webp"}
+{"t":"2026-12-25T10:08:12.441Z","screen":"/story","action":"tap","args":["The harbour light"]}
+{"t":"2026-12-25T10:08:14.159Z","screen":"/story","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:08:14.749Z","screen":"/story","action":"drag","args":["195","700","195","100","400"]}
+{"t":"2026-12-25T10:08:16.267Z","screen":"/story","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:08:16.866Z","screen":"/story","action":"drag","args":["195","700","195","200","400"]}
+{"t":"2026-12-25T10:08:18.384Z","screen":"/story","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:08:18.475Z","screen":"/story","action":"shot","args":["book","errands2"],"file":"shots/203-book-errands2.webp"}
+{"t":"2026-12-25T10:08:18.504Z","screen":"/story","action":"look","args":[]}
+{"t":"2026-12-25T10:08:21.118Z","screen":"/story","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T10:08:23.480Z","screen":"/memoir","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:08:24.555Z","screen":"/memoir","action":"drag","args":["195","700","195","100","300"]}
+{"t":"2026-12-25T10:08:26.538Z","screen":"/memoir","action":"drag","args":["195","700","195","100","300"]}
+{"t":"2026-12-25T10:08:28.272Z","screen":"/memoir","action":"drag","args":["195","700","195","100","300"]}
+{"t":"2026-12-25T10:08:30.323Z","screen":"/memoir","action":"drag","args":["195","700","195","100","300"]}
+{"t":"2026-12-25T10:08:32.038Z","screen":"/memoir","action":"drag","args":["195","700","195","100","300"]}
+{"t":"2026-12-25T10:08:33.875Z","screen":"/memoir","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:08:34.306Z","screen":"/memoir","action":"look","args":[]}
+{"t":"2026-12-25T10:08:41.968Z","screen":"/memoir","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T10:08:44.349Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:08:44.539Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:08:46.931Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:08:48.033Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T10:08:50.406Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:08:50.684Z","screen":"/exploration","action":"shot","args":["map","return-overview"],"file":"shots/204-map-return-overview.webp"}
+{"t":"2026-12-25T10:08:55.781Z","screen":"/exploration","action":"tap","args":["187","440"]}
+{"t":"2026-12-25T10:08:58.642Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:08:58.852Z","screen":"/exploration","action":"tap","args":["210","477"]}
+{"t":"2026-12-25T10:09:01.718Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:09:01.939Z","screen":"/exploration","action":"tap","args":["152","499"]}
+{"t":"2026-12-25T10:09:04.805Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:09:05.072Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:09:08.178Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:09:10.578Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:09:10.862Z","screen":"/exploration","action":"shot","args":["map","return2"],"file":"shots/205-map-return2.webp"}
+{"t":"2026-12-25T10:09:11.084Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:09:14.297Z","screen":"/exploration","action":"tap","args":["114","404"]}
+{"t":"2026-12-25T10:09:17.758Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:09:18.246Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:09:21.027Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:09:24.750Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:09:24.790Z","screen":"/cache","action":"driver-error","error":"no visible text \"SKIP\"","line":"tap \"TRAVEL HERE\"; wait 3000; tap \"SKIP\"; wait 3500; shot sheds chest; see"}
+{"t":"2026-12-25T10:09:24.858Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:09:27.632Z","screen":"/cache","action":"shot","args":["sheds","chest"],"file":"shots/206-sheds-chest.webp"}
+{"t":"2026-12-25T10:09:27.632Z","screen":"/cache","action":"note","text":"Goods this time: the tower card was Merciful filler"}
+{"t":"2026-12-25T10:09:27.679Z","screen":"/cache","action":"tap","args":["TAKE","3"]}
+{"t":"2026-12-25T10:09:31.408Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:09:31.488Z","screen":"/cache","action":"shot","args":["sheds","goods"],"file":"shots/207-sheds-goods.webp"}
+{"t":"2026-12-25T10:09:31.556Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:09:35.963Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:09:39.859Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:09:40.094Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:09:42.518Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:09:42.792Z","screen":"/exploration","action":"shot","args":["map","return3"],"file":"shots/208-map-return3.webp"}

@@ -73,3 +73,6 @@
 
 ## Tower Switchbacks hazard
 - Fell short (76%): -1 VITAE, +15 XP, minor healing potion. Lesson: die first, APPLY second. Penalties are tiny.
+
+## Two chests (Old Watchtower, Boat Sheds)
+- Tower: card (got Call Back a Kindness, forced, not shown before choosing) over pay. Sheds: goods (greater healing potion, 12 shillings). Again: goods.
