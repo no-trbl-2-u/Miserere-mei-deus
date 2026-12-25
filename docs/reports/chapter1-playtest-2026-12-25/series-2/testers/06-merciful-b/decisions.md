@@ -59,3 +59,7 @@
 ## Harbour Steps reward
 - Shared Mending (HEAL 6, MERCY) over Steady Shell, Rummage. Deck 17; getting large.
 Correction: the card actually added at Harbour Steps is Rummage, not Shared Mending (my second tap hit the Rummage tile; it showed as picked). Would repeat: no. Check the check-mark before TAKE CARD.
+## Elite The Half-Taken (L9, 286)
+- Plan: LEECH + Rose Wrap early, then one turn of Gentle Debt + Cup+ + two Open Hands (MERCY 56) with Word VULNERABLE on the burst turn.
+- Happened: burst took it from 244 to 32. Would repeat: yes.
+## Drop: Bloodward Mail -> satchel (SACRIFICE armor; keep Mending Vestments). Reward: Absolve at Dawn (Merciful, persona) over Upgrade instead.
