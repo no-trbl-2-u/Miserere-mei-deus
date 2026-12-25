@@ -115,7 +115,7 @@ export const BREAKWATER_CHAPTER_QUESTLINE: Questline = {
             step: 1,
             nodeId: 'bw-w1',
             quest: quest(BREAKWATER_CHAPTER_STEPS.fishermen, 'A town boat went onto the outer reef in the night. Her men are not aboard and the town will not look. Find them.', {
-                id: 'camp', type: 'reach', target: 'bw-c2', description: 'Find the men of the boat that did not come in. Ann Greave\'s brother is one of them.',
+                id: 'camp', type: 'reach', target: 'bw-c2', description: 'Find the men of the boat that did not come in. Ann Greave\'s brother is one of them. Past the wreck and the moored ship, through the sea cave, the fishermen keep a camp.',
             }),
             rewards: [{ kind: 'experience', amount: STEP_XP }, relicReward(1)],
             settle: 'turn-in',
@@ -124,7 +124,7 @@ export const BREAKWATER_CHAPTER_QUESTLINE: Questline = {
             step: 2,
             nodeId: 'bw-c2',
             quest: quest(BREAKWATER_CHAPTER_STEPS.lighthouse, 'Abel Corse steered for a light on the head. No lamp has burned in that tower for thirty years. Ask its warden who lit it.', {
-                id: 'lighthouse', type: 'reach', target: 'bw-l5', description: 'The boy is under stones above the wrack. Climb to the dark tower and ask its warden who lit the light.',
+                id: 'lighthouse', type: 'reach', target: 'bw-l5', description: 'The boy is under stones above the wrack. Climb to the dark tower, the Lighthouse past the lighthouse path, and ask its warden who lit the light.',
             }),
             rewards: [{ kind: 'experience', amount: STEP_XP }, BREAKWATER_KEEP_KEY, pieceReward(2)],
             settle: 'on-arrival',
