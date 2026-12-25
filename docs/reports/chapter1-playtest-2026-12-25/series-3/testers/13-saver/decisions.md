@@ -33,3 +33,6 @@
 - Picked: upgrade Siphon+ -> Siphon++ (LEECH 6). Again: yes; LEECH ignores WARD.
 ## 10. Pier End cache
 - Options: a card, or the goods. Picked goods: Minor Healing Potion + 8 shillings. Again: yes (saver).
+## 11. Ruby Signet: wear or satchel
+- Options: WEAR IT NOW / TO THE SATCHEL.
+- Picked: wear. +5 HEART scales LEECH. (Signature needs SACRIFICE; useless for me.) Again: yes.
