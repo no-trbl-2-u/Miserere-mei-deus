@@ -10,3 +10,20 @@
 ## Delights
 - Satchel: paper-doll plus slot cards is clear at a glance. shots/006.
 - Card detail shows "No die: Deal 2 / +Die: Deal 5" side by side: the best explanation of the two lines so far. shots/012.
+
+## Fight 1 and first reward
+7. **Uncial font: HEAL reads as DEAL on small card faces** (Steady Pulse reward thumbnail looks like "DEAL 2 or 5"). Sev 3. shots/029 vs 031. Fix: plain capitals for keywords.
+8. **Debug text on reward card detail:** "Merciful trial card, Misc sub-lane.", "Defender trial card, Payoff sub-lane." Sev 3. shots/031, 033.
+9. **Deck screen shows unscaled numbers** (Blow "Deal 5", Word 25%); the hand in the same run shows Blow DEAL 3, Word 35%. Sev 3. shots/009, 015. Fix: scale the deck screen too.
+10. **VULNERABLE gloss says 25% while the card says 35%.** Sev 2. shots/017.
+11. **Signature (dove) fires on one tap**, no text, no confirm; I tapped to read it and spent 4 Conviction and healed the foe. Sev 3. shots/026. Fix: tap shows the text and a CAST button.
+12. **Fanned hand overlaps:** with 5-6 cards a drag grabbed the neighbour twice (staged a second Word instead of Blow). Sev 3. shots/019, 024.
+13. **A card with no usable die plays its FREE line on release**, no APPLY step, unlike the staged state when a die exists. Sev 2.
+14. **Barnacle face says ": utility"**; its detail has "NO DIE: no effect" and a "+DIE ANY/WILD" row for a card that cannot be played. Sev 2. shots/025. Fix: "Dead card. Spend a BODY die to shed."
+15. **Reward long-press is inconsistent:** first hold on an unselected card sometimes only selects. Sev 1. shots/032.
+16. **Chips over the foe** (LEECH, MERCY, VULNERABLE totals) are tiny icons with numbers; the momentum hearts/bolt/star have no words. Sev 2. shots/022.
+
+## Delights (more)
+- Card detail in fight: keyword glosses on top, NO DIE / +DIE rows below. Very clear. shots/021, 023.
+- "APPLY · MIND DIE" says which die is being spent.
+- The reward says which set it feeds ("Merciful set, 1 of 5").
