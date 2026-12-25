@@ -23,3 +23,4 @@ Notes: MERCY (Offer of Peace, The Open Hand) heals the foe, then bursts for twic
 | 17 | Reward 7 | Draw the Flames / Hedge Strike / Quiet Breath | Quiet Breath | damage + draw | taken | yes |
 | 18 | Harbour Town | rest / shop / blacksmith | remove 2 Wards, upgrade Full Tally; no rest | never rest, attack | done | yes |
 | 19 | Reward 8 | Spread the Mantle / Dawn Bulwark / Polished Shell / nothing | nothing | all defence | done | yes |
+| 20 | West Cliff Road | rest / upgrade | upgrade Double-Edged (9 to 13) | never rest | done | yes |

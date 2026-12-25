@@ -2568,3 +2568,39 @@
 {"t":"2026-12-25T10:05:33.963Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
 {"t":"2026-12-25T10:05:39.733Z","screen":"/exploration","action":"wait","args":["5000"]}
 {"t":"2026-12-25T10:05:39.984Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:05:47.190Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:05:49.950Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:05:50.133Z","screen":"/exploration","action":"shot","args":["map","after-fork"],"file":"shots/123-map-after-fork.webp"}
+{"t":"2026-12-25T10:05:50.234Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:05:53.815Z","screen":"/exploration","action":"tap","args":["136","294"]}
+{"t":"2026-12-25T10:05:57.586Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:05:57.709Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:06:01.011Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:06:01.175Z","screen":"/exploration","action":"shot","args":["map","west-try"],"file":"shots/124-map-west-try.webp"}
+{"t":"2026-12-25T10:06:01.283Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:06:04.916Z","screen":"/exploration","action":"drag","args":["80","400","330","400","600"]}
+{"t":"2026-12-25T10:06:07.182Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:06:07.329Z","screen":"/exploration","action":"shot","args":["map","west-view"],"file":"shots/125-map-west-view.webp"}
+{"t":"2026-12-25T10:06:07.402Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:06:09.920Z","screen":"/exploration","action":"tap","args":["169","383"]}
+{"t":"2026-12-25T10:06:13.685Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:06:13.980Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:06:16.239Z","screen":"/exploration","action":"shot","args":["map","west-cliff-preview"],"file":"shots/126-map-west-cliff-preview.webp"}
+{"t":"2026-12-25T10:06:16.390Z","screen":"/rest","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:06:21.106Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:06:21.136Z","screen":"/rest","action":"driver-error","error":"no visible text \"SKIP\"","line":"shot map west-cliff-preview; tap \"TRAVEL HERE\"; wait 4000; tap \"SKIP\"; wait 4000; shot rest west-cliff; see; look"}
+{"t":"2026-12-25T10:06:23.041Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:06:25.016Z","screen":"/rest","action":"note","text":"never rest: upgrade"}
+{"t":"2026-12-25T10:06:25.058Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T10:06:28.779Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:06:28.890Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:06:31.233Z","screen":"/rest","action":"tap","args":["48","564"]}
+{"t":"2026-12-25T10:06:33.455Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:06:33.559Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:06:35.373Z","screen":"/rest","action":"tap","args":["118","564"]}
+{"t":"2026-12-25T10:06:37.594Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:06:37.727Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:06:40.188Z","screen":"/rest","action":"note","text":"upgrade Double-Edged 9->13 twice"}
+{"t":"2026-12-25T10:06:42.735Z","screen":"/rest","action":"hold","args":["195","662","2500"]}
+{"t":"2026-12-25T10:06:45.951Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:06:46.002Z","screen":"/rest","action":"look","args":[]}
