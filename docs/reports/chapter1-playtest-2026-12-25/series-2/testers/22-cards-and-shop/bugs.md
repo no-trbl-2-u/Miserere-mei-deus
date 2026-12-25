@@ -35,3 +35,6 @@ docs/game-model.md says three cards per village; screen shows "1 of 5" (SEEN 172
 
 ## B7 Cards would not stage late in the Tithe-Collector fight
 - Fight 12, rounds 7-8, foe 39 then 7 VITAE, second row of dice (6+ dice). Dragging any card up did nothing for two turns; tap still opened the card. (SEEN fight12 shots, log about 13:2x). No page error noted. No clear message on screen (GUESS: a foe card limit; a red line flashed over the momentum strip and could not be read). Severity 3.
+
+## B7 CORRECTION
+- Mostly input position: with a second dice row (6+ dice) a card released on the dice row does not stage, and the staged card sits higher than usual. Releasing higher works. Stays as UX: nothing on screen says where to drop; red text "the staged card can't take that die" flashes over the momentum strip. Severity 2.
