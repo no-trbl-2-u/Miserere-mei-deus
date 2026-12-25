@@ -3420,3 +3420,19 @@
 {"t":"2026-12-25T13:05:27.299Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T13:05:27.372Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T13:05:29.306Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:05:33.790Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:05:36.066Z","screen":"/exploration","action":"tap","args":["92","424"]}
+{"t":"2026-12-25T13:05:38.306Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:05:38.489Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:05:40.560Z","screen":"/exploration","action":"note","text":"High Pass treasure"}
+{"t":"2026-12-25T13:05:40.655Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T13:05:46.379Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T13:05:46.481Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T13:05:48.868Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T13:05:51.636Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T13:05:55.455Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T13:05:59.555Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T13:06:03.265Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:06:03.356Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T13:06:06.153Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:06:08.086Z","screen":"/exploration","action":"wait","args":["1200"]}
