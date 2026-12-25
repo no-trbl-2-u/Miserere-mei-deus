@@ -38,3 +38,8 @@
 - Actual: "Nothing is waiting to change hands.", no controls; Back goes to the map. Flame Guard is in the satchel (as the screen promised). No card or upgrade offer ever appears; deck stays 11.
 - Expected: the elite card reward (best 3 cards or an upgrade) follows. GUESS that it would have followed: game model says an elite pays both.
 - How often: 1 of 1. Shots 091-094.
+
+## B7. Reload on quest cutscene / quest screen: dead screen (severity 3) SEEN
+- Steps: at the Fishermen's Camp, reload during the cutscene, or on the turn-in screen.
+- Actual: "Nothing here. The road went on." / "No one is waiting here.", no controls. Browser Back restores the turn-in screen, so the quest is not lost. On a phone app with no Back this may strand the player (GUESS).
+- Shots 099-104.

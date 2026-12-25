@@ -8,3 +8,4 @@
 - Fight 4 reward: Offer of Peace / Don the Brambles / Returned Twofold. Took none: none fits LEECH+DEAL plan. Would do again: yes.
 - Level 2: BODY +1 (Blow/Double-Edged scale with body; +12 VITAE). Would do again: yes. Double-tap COMMIT spent the point once.
 - Elite item: Flame Guard kept in satchel; Bracing Coat stays (no INFERNO cards). Would do again: yes.
+- Quest 1 turn-in: double-tap TURN IN paid once. Ruby Signet auto-worn (Owed in Blood).
