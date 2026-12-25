@@ -24,3 +24,4 @@
 | 11 The Wreck | unknown: men not aboard; maybe report to Ann Greave at the mill | wreck story "no one in her"; quest card unchanged |
 | 12 The Moored Ship | go to the keep (castle, gold node) | rest story: drowned rowed to sea door of the keep; not written in Errands |
 | 13 Long Pier | keep via windmill west; Sea Cave says PATH ONWARD (exit, not yet) | node preview labels |
+| 14 Pier End | go to keep via windmill west | gold icon = treasure here, not quest (icon colour ambiguous) |

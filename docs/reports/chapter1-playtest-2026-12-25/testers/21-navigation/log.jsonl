@@ -2243,3 +2243,21 @@
 {"t":"2026-12-25T09:55:07.903Z","screen":"/character","action":"wait","args":["2500"]}
 {"t":"2026-12-25T09:55:08.321Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T09:55:10.889Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:55:17.285Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:55:19.881Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:55:20.548Z","screen":"/exploration","action":"shot","args":["map","level4-at-longpier"],"file":"shots/203-map-level4-at-longpier.webp"}
+{"t":"2026-12-25T09:55:24.284Z","screen":"/exploration","action":"tap","args":["260","425"]}
+{"t":"2026-12-25T09:55:26.868Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:55:27.332Z","screen":"/exploration","action":"shot","args":["node","preview-gold-longpier"],"file":"shots/204-node-preview-gold-longpier.webp"}
+{"t":"2026-12-25T09:55:29.208Z","screen":"/cache","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T09:55:34.943Z","screen":"/cache","action":"wait","args":["5000"]}
+{"t":"2026-12-25T09:55:36.741Z","screen":"/cache","action":"shot","args":["reward","cache-choice"],"file":"shots/205-reward-cache-choice.webp"}
+{"t":"2026-12-25T09:55:36.742Z","screen":"/cache","action":"note","text":"take goods (money) - deck already strong"}
+{"t":"2026-12-25T09:55:36.758Z","screen":"/cache","action":"tap","args":["316","486"]}
+{"t":"2026-12-25T09:55:39.981Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:55:40.052Z","screen":"/cache","action":"shot","args":["reward","cache-result"],"file":"shots/206-reward-cache-result.webp"}
+{"t":"2026-12-25T09:55:43.890Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T09:55:47.898Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:55:48.504Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:55:51.092Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:55:51.539Z","screen":"/exploration","action":"shot","args":["map","at-pier-end"],"file":"shots/207-map-at-pier-end.webp"}
