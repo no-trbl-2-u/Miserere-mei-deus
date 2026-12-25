@@ -64,3 +64,6 @@
 - Turn 1: Word (VULNERABLE 75%), Blood for Blood+ X=15: 67 damage for 15 VITAE. Draw the Fever+ x2 did 154 of 250 over the fight. Win in 5 turns, full VITAE back.
 - Mercy: Spare. +32 shillings; a Word became Forfeit Strike.
 - Lantern LIT/DARK state never changed my choices (GUESS: LEECH ignores it).
+
+## Stop 30: Tower Switchbacks (hazard F+E 17, 75 s)
+- First hazard passed. What worked: stage card, drag die onto it, APPLY only afterwards; drawn Scramble took the blue die. 17/17.
