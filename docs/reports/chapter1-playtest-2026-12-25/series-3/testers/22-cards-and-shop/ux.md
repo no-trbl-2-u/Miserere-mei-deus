@@ -103,3 +103,5 @@
 - Hazard cards (Tower Switchbacks, SEEN log 19:1x): card faces are about 100px wide with four overlapping lines of numbers; negative and positive values are not readable at 390x844. Staging two more cards moved the tally from 6/17 to 1/17 with no explanation. Severity 4. Fix: one large number per card for "powered" and one for "free", and a preview of the total.
 - Hazard entry says "Your stats unlock nothing here" with no hint of what would. Severity 1.
 - Hazard meters "BOTH REQUIRED" (River Meadow) are clear; the card numbers are still unreadable (SEEN log 19:13). The APPLY row stays tappable after dice are spent, with no hint what it then does. Severity 2.
+- Walled Manor, remove a card (SEEN log 19:16): works in one tap with a confirm line "Removed Gentle Debt for 10 shillings"; but the list extends under LEAVE THE SHOP (the two hit boxes overlap at y 788) and needs a scroll nothing signals. Severity 3.
+- Blacksmith die faces use MANA, BOON, MISS and "fires your weapon's special" (SEEN log): four new terms on one screen. Severity 3.

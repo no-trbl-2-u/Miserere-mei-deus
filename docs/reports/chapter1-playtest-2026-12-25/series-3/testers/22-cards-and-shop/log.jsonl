@@ -4912,3 +4912,47 @@
 {"t":"2026-12-25T19:13:51.381Z","screen":"/hazard","action":"wait","args":["3000"]}
 {"t":"2026-12-25T19:13:54.600Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE ›"]}
 {"t":"2026-12-25T19:13:58.319Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:14:01.004Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T19:14:02.930Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T19:14:03.066Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T19:14:05.019Z","screen":"/exploration","action":"tap","args":["160","326"]}
+{"t":"2026-12-25T19:14:08.754Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:14:10.884Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T19:14:15.596Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T19:14:17.255Z","screen":"/village","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T19:14:21.471Z","screen":"/village","action":"wait","args":["3500"]}
+{"t":"2026-12-25T19:14:21.569Z","screen":"/village","action":"look","args":[]}
+{"t":"2026-12-25T19:14:23.799Z","screen":"/village/rest","action":"tap","args":["REST"]}
+{"t":"2026-12-25T19:14:27.511Z","screen":"/village/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:14:29.366Z","screen":"/village/rest","action":"tap","args":["195","223"]}
+{"t":"2026-12-25T19:14:32.586Z","screen":"/village/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T19:14:32.677Z","screen":"/village/rest","action":"tap","args":["BACK TO THE VILLAGE"]}
+{"t":"2026-12-25T19:14:35.393Z","screen":"/village","action":"wait","args":["2000"]}
+{"t":"2026-12-25T19:14:35.461Z","screen":"/village","action":"tap","args":["BLACKSMITH"]}
+{"t":"2026-12-25T19:14:39.178Z","screen":"/blacksmith","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:14:41.474Z","screen":"/blacksmith","action":"tap","args":["195","733"]}
+{"t":"2026-12-25T19:14:44.694Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T19:14:44.798Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T19:14:47.117Z","screen":"/blacksmith","action":"driver-error","error":"no visible text \"HOLD\"","line":"hold \"HOLD\" 2000; wait 2500; see"}
+{"t":"2026-12-25T19:14:50.700Z","screen":"/blacksmith","action":"hold","args":["195","687","2000"]}
+{"t":"2026-12-25T19:14:53.913Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T19:14:55.895Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T19:14:58.614Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T19:14:58.670Z","screen":"/blacksmith","action":"tap","args":["TAKE THEM AND GO"]}
+{"t":"2026-12-25T19:15:01.885Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T19:15:01.944Z","screen":"/blacksmith","action":"driver-error","error":"no visible text \"SHOP\"","line":"tap \"SHOP\"; wait 2500; see"}
+{"t":"2026-12-25T19:15:03.593Z","screen":"/blacksmith","action":"tap","args":["195","139"]}
+{"t":"2026-12-25T19:15:07.307Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:15:07.426Z","screen":"/village/shop","action":"tap","args":["SHOP"]}
+{"t":"2026-12-25T19:15:10.645Z","screen":"/village/shop","action":"wait","args":["2500"]}
+{"t":"2026-12-25T19:15:12.904Z","screen":"/village/shop","action":"tap","args":["260","702"]}
+{"t":"2026-12-25T19:15:16.127Z","screen":"/village/shop","action":"wait","args":["2500"]}
+{"t":"2026-12-25T19:15:19.375Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T19:15:20.262Z","screen":"/village/shop","action":"drag","args":["195","760","195","300","600"]}
+{"t":"2026-12-25T19:15:21.992Z","screen":"/village/shop","action":"wait","args":["1000"]}
+{"t":"2026-12-25T19:15:26.229Z","screen":"/village/shop","action":"drag","args":["195","720","195","100","500"]}
+{"t":"2026-12-25T19:15:27.948Z","screen":"/village/shop","action":"wait","args":["1000"]}
+{"t":"2026-12-25T19:15:28.055Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T19:15:30.137Z","screen":"/village/shop","action":"note","text":"remove Gentle Debt: its MERCY heals the foe"}
+{"t":"2026-12-25T19:15:30.189Z","screen":"/village/shop","action":"tap","args":["Gentle Debt"]}
+{"t":"2026-12-25T19:15:33.408Z","screen":"/village/shop","action":"wait","args":["2500"]}

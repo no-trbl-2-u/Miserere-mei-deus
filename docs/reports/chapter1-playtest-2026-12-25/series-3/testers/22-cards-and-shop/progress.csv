@@ -31,3 +31,4 @@ stop,level,health,money,deck,relics_and_gear
 "after hazard Tower Switchbacks (fell short 47%)",9,?,?,"unchanged (13)","+2 minor healing potions, scar -5 max"
 "after hazard River Meadow (fell short 55%)",9,?,245,"unchanged (13)","+greater healing potion"
 "after hazard Manor Road (fell short 61%)",9,?,245,"unchanged (13)","+greater healing potion"
+"after Walled Manor (rest, smith, shop)",9,263,224,"Blow+ ; Gentle Debt removed (12)","unchanged"
