@@ -3253,3 +3253,6 @@
 {"t":"2026-12-25T10:28:26.871Z","screen":"/combat-encounter","action":"wait","args":["800"]}
 {"t":"2026-12-25T10:28:27.019Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
 {"t":"2026-12-25T10:28:31.743Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:28:37.166Z","screen":"/exploration","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T10:28:39.388Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:28:39.482Z","screen":"/exploration","action":"shot","args":["map","after-crane"],"file":"shots/170-map-after-crane.webp"}
