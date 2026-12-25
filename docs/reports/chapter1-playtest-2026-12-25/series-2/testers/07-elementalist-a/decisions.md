@@ -18,3 +18,5 @@ Options: rest (+6 VITAE), upgrade one card. Pick: upgrade Siphon (LEECH 4 -> 5).
 ## D8 Elite reward (Sea Cave, Tithe-Collector)
 Options: Blood for Blood, Steady Pulse, Absolve at Dawn (all rare), nothing. No relic dropped that I saw. Pick: Steady Pulse (free heal every turn, offsets Rose Wrap).
 ## D9 Level 4 stat point: Heart.
+## D10 Quest 1 payment: Ruby Signet
+Pick: wear now (+5 Heart boosts LEECH). Signature Owed in Blood is useless (no SACRIFICE cards).
