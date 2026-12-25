@@ -29,3 +29,6 @@ Field Road ("the old who walked out to glean") and Harbour Steps ("the way the o
 
 ## B10 (sev 3) Remove-a-card list: one tap removes, no confirm, no undo
 Steps: shop, REMOVE A CARD, scroll, tap a row. Expected: confirm step with card text. Actual: card removed and 5 shillings charged at once. I meant a Blow and lost Draw the Fever (the list had scrolled under my tap). SEEN shots/118, shop toast "Removed Draw the Fever for 5 shillings".
+
+## B11 (sev 3) River Bridge quest "The Saint Beneath" not in Errands
+Steps: talk to Tolliver Pease; the quest card shows "The Saint Beneath ... +20 XP, Scavenger's Coat"; only button LEAVE; open Journal > Errands. Expected: quest listed. Actual: only "The Boat on the Rocks". 1/1. SEEN shots/135, journal. GUESS: it may be an offer with no accept button, or listed later.

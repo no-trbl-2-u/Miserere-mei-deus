@@ -44,3 +44,8 @@
 - Shop: cards 6 each, gear 40. Bought Bulwark Mace (DEAL +2 while GUARD holds). Removed a card (meant Blow, lost Draw the Fever by a scroll + one-tap removal). Again: yes to mace; no to removal without care.
 - Forge: upgraded Shield Bash (GUARD 8 to 11), honed Mind, Body, Heart, Wild (3 each). Again: yes, honing fixes blank dice.
 - Inn: rest 6 shillings for 16 VITAE. Weak value. Again: probably not.
+
+## Reward 7 (Crane Quay)
+- Options: Vigil, Gentle Debt, Swelling Grace (all Merciful). Took nothing: thin deck for Shield Bash. Again: yes.
+## Fight 7
+- Bulwark Mace + Draw In keeping Guard + Shield Bash+: one Bash took 60 to 16. Again: yes.

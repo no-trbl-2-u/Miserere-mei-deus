@@ -58,3 +58,4 @@
 ## Delighted
 - Forge die faces grid and "MISS face to MANA" price buttons are the clearest screen in the game. SEEN shots/121.
 - Upgrade picker shows the change ("GUARD 8 to 11") and hold-to-confirm. SEEN shots/123.
+32. [sev 3] A bought weapon is not equipped and nothing says so; the shop toast only says "Bought". I would have fought without it. SEEN Satchel after shop (shots/equip-mace). Fix: offer equip on buy.
