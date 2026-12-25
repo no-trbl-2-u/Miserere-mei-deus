@@ -53,3 +53,6 @@ Removed one Blow (5 sh); gear (Bloodward Mail, Flame Guard, Harness; 40 sh) fit 
 
 ## 18. Glass-Boy reward
 Chose UPGRADE INSTEAD (chance picked Absolve at Dawn, RADIANCE 5->6) over a 14th card (Open Vein / Blood for Blood). Would repeat.
+
+## 19. Siphoning Blade
+Left it in the satchel: Opening Blade's +2 Conviction special fuels The Open Hand; the heal-on-DEAL is wasted at full VITAE. Would repeat.

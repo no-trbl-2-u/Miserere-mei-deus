@@ -22,3 +22,4 @@ stop,level,health,money,deck,relics_and_gear
 "after Cliff Crossroads",5,?,156,13,"same; level 5 point HEART"
 "after Cliff Road rest (upgrade)",5,177/182,156,13,"Rose Wrap++"
 "after Lighthouse Path",6,?,177,13,"same; Absolve upgrade attempted"
+"after Lighthouse (quest 2 done)",6,188/188,177,13,"Opening Blade; Coat; Ring, Bleeding, Ruby; keep key; Siphoning Blade in satchel"

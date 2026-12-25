@@ -2907,3 +2907,43 @@
 {"t":"2026-12-25T18:19:06.997Z","screen":"/memoir","action":"wait","args":["3000"]}
 {"t":"2026-12-25T18:19:12.585Z","screen":"/memoir","action":"tap","args":["90","707"]}
 {"t":"2026-12-25T18:19:15.360Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:19:19.778Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:19:22.453Z","screen":"/character","action":"tap","args":["126","707"]}
+{"t":"2026-12-25T18:19:24.774Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:19:25.103Z","screen":"/character","action":"tap","args":["ASCEND"]}
+{"t":"2026-12-25T18:19:27.480Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:19:27.708Z","screen":"/character","action":"tap","args":["324","247"]}
+{"t":"2026-12-25T18:19:29.297Z","screen":"/character","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:19:29.767Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T18:19:32.583Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:19:32.755Z","screen":"/character","action":"tap","args":["90","707"]}
+{"t":"2026-12-25T18:19:35.024Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:19:35.166Z","screen":"/exploration","action":"tap","args":["324","543"]}
+{"t":"2026-12-25T18:19:37.465Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:19:39.526Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:19:41.965Z","screen":"/exploration","action":"tap","args":["103","312"]}
+{"t":"2026-12-25T18:19:44.278Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:19:44.587Z","screen":"/exploration","action":"note","text":"The Lighthouse: quest 2"}
+{"t":"2026-12-25T18:19:44.802Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:19:49.518Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:19:51.917Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T18:19:53.439Z","screen":"/cutscene","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:19:53.470Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T18:19:54.988Z","screen":"/cutscene","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:19:55.017Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T18:19:56.532Z","screen":"/cutscene","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:19:56.564Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T18:19:58.090Z","screen":"/item-reward","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:19:58.128Z","screen":"/item-reward","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T18:20:01.848Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:20:01.973Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T18:20:04.942Z","screen":"/item-reward","action":"note","text":"Keep Opening Blade: its Conviction feeds Open Hand"}
+{"t":"2026-12-25T18:20:04.993Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T18:20:09.212Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:20:11.775Z","screen":"/quest","action":"drag","args":["180","600","180","300","500"]}
+{"t":"2026-12-25T18:20:13.401Z","screen":"/quest","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:20:17.432Z","screen":"/quest","action":"note","text":"Accept quest 3: carry the key to the Keep Gate"}
+{"t":"2026-12-25T18:20:17.488Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T18:20:21.706Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:20:21.815Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:20:26.081Z","screen":"/exploration","action":"wait","args":["3500"]}
