@@ -2685,3 +2685,32 @@
 {"t":"2026-12-25T17:59:56.859Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T17:59:58.977Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T17:59:59.541Z","screen":"/exploration","action":"shot","args":["map","l6"],"file":"shots/110-map-l6.webp"}
+{"t":"2026-12-25T18:00:06.756Z","screen":"/exploration","action":"tap","args":["75","372"]}
+{"t":"2026-12-25T18:00:09.217Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:00:09.853Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:00:11.737Z","screen":"/exploration","action":"note","text":"Cliff Road rest toward the tower"}
+{"t":"2026-12-25T18:00:12.091Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:00:15.822Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:00:15.915Z","screen":"/cutscene","action":"shot","args":["rest","cliff"],"file":"shots/111-rest-cliff.webp"}
+{"t":"2026-12-25T18:00:15.976Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:00:17.541Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:00:20.773Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:00:20.860Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:00:22.934Z","screen":"/rest","action":"note","text":"VITAE 180/188, so upgrade not rest"}
+{"t":"2026-12-25T18:00:22.996Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T18:00:25.723Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:00:25.842Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:00:27.859Z","screen":"/rest","action":"tap","args":["42","563"]}
+{"t":"2026-12-25T18:00:29.789Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:00:29.858Z","screen":"/rest","action":"tap","args":["42","563"]}
+{"t":"2026-12-25T18:00:31.786Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:00:31.930Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:00:34.157Z","screen":"/rest","action":"note","text":"Shed the Shell+ (THORNS per card 3 to 4): main burst"}
+{"t":"2026-12-25T18:00:36.207Z","screen":"/rest","action":"hold","args":["195","660","2000"]}
+{"t":"2026-12-25T18:00:39.439Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:00:39.501Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:00:41.898Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T18:00:45.851Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:00:46.218Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:00:48.376Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:00:49.187Z","screen":"/exploration","action":"shot","args":["map","after-cliff"],"file":"shots/112-map-after-cliff.webp"}

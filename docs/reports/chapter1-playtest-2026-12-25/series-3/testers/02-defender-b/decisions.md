@@ -27,3 +27,4 @@
 26. Hazard Back Lanes (60s timer): 4 cards, one die used; Force 12/18, Escape met. Fell short (-4 VITAE, 2 potions). Timer pressed more than the choices; blue die fit nothing. Would repeat (only north road seen).
 27. Coralback L5: Don the Brambles + Rose Wrap++ turn 1, Shed the Shell, then END repeatedly; foe 140 to 0 with no risk. Took nothing (Blood Price cards). Would repeat.
 28. Bilge-Stalker L6: Steady Pulse+, Don, Rose Wrap++, then END; no damage kept (VITAE 159 to 182). Took nothing. Level 6 into HEART.
+29. Cliff Road: upgrade over rest (VITAE 180/188): Shed the Shell+. Would repeat.
