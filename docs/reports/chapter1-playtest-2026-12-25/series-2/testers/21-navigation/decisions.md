@@ -12,3 +12,4 @@
 9. High Pass cache: goods (mace, 2 potions) over a card. Wore Bulwark Mace (DEAL +2 while GUARD holds) over Opening Blade. Yes so far.
 10. River Meadow (Force 18 + Escape 10): no gold die, so Unbroken Oath was dead; 55%, -5 VITAE. No better option with that roll.
 11. Manor Road: 13/13. Wind powered converts the blank die; Turn the Stones powered gives the last +4. Staged cards can be dragged back out before a die is applied.
+12. Manor village: removed a Ward (5), upgraded Forfeit Strike (5). Skipped bed (potions in bag), Coat (discard payoff unused), Polished Shell (needs gold/colour). Yes.
