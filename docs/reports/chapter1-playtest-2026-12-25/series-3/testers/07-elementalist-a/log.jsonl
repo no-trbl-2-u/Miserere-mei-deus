@@ -3059,3 +3059,45 @@
 {"t":"2026-12-25T18:19:24.489Z","screen":"/character","action":"look","args":[]}
 {"t":"2026-12-25T18:19:34.304Z","screen":"/exploration","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T18:19:38.044Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:19:45.672Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T18:19:49.710Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:19:49.814Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:19:52.172Z","screen":"/exploration","action":"tap","args":["111","361"]}
+{"t":"2026-12-25T18:19:53.909Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:19:54.128Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:19:58.338Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:19:59.820Z","screen":"/item-reward","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:20:04.037Z","screen":"/item-reward","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:20:07.417Z","screen":"/item-reward","action":"tap","args":["195","554"]}
+{"t":"2026-12-25T18:20:11.133Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:20:11.234Z","screen":"/quest","action":"tap","args":["175","811"]}
+{"t":"2026-12-25T18:20:14.456Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:20:19.903Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T18:20:23.925Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:20:24.096Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:20:26.186Z","screen":"/exploration","action":"tap","args":["195","707"]}
+{"t":"2026-12-25T18:20:29.429Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:20:31.610Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T18:20:34.900Z","screen":"/inventory","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:20:39.196Z","screen":"/inventory","action":"tap","args":["195","131"]}
+{"t":"2026-12-25T18:20:41.985Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:20:44.104Z","screen":"/inventory","action":"tap","args":["190","700"]}
+{"t":"2026-12-25T18:20:46.918Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:20:48.596Z","screen":"/inventory","action":"tap","args":["190","700"]}
+{"t":"2026-12-25T18:20:50.847Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:20:50.998Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T18:20:53.580Z","screen":"/inventory","action":"tap","args":["195","655"]}
+{"t":"2026-12-25T18:20:55.859Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:20:56.098Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T18:20:58.006Z","screen":"/inventory","action":"note","text":"equip Stormcaller Staff (was bought but never worn)"}
+{"t":"2026-12-25T18:20:58.147Z","screen":"/inventory","action":"tap","args":["EQUIP · REPLACE OPENING BLADE"]}
+{"t":"2026-12-25T18:21:00.915Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:21:01.024Z","screen":"/inventory","action":"tap","args":["195","201"]}
+{"t":"2026-12-25T18:21:03.319Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:21:04.947Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T18:21:07.915Z","screen":"/inventory","action":"tap","args":["150","640"]}
+{"t":"2026-12-25T18:21:10.178Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:21:10.351Z","screen":"/inventory","action":"tap","args":["EQUIP · REPLACE BRACING COAT"]}
+{"t":"2026-12-25T18:21:13.158Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:21:13.410Z","screen":"/inventory","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T18:21:17.222Z","screen":"/exploration","action":"wait","args":["3000"]}
