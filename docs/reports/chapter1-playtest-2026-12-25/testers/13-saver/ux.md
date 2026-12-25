@@ -20,3 +20,30 @@
 18. Screen: village REST. Expected: once-per-visit means once. Happened: stepping to the next node and back gives another rest. Severity 1 (lets money buy full health; fine for a saver).
 19. Delight: defeat screen lists damage by card, and "what you carried is still yours" is clear (shots 163, 164).
 20. Screen: hazard (Clifftop Chapel). Force 14/19 and escape -2 showed "0% OF THE GOAL". Expected: partial percent. Severity 2. Shot: hazard3-result. Negative escape ("DEBT") also unexplained. Cards with negative meters are easy to stage and cannot be taken back.
+
+## 21. Banked stat points are easy to miss (severity 3)
+- Screen: /character; map bottom bar.
+- Expected: a clear prompt on level up.
+- Happened: I reached level 6 with 5 unspent points. Only a small badge on a bottom icon.
+- Shot: shots/284-quests-badge.webp
+- Fix: prompt on level up, or badge with the count.
+
+## 22. COMMIT on the level screen is below the fold (severity 3)
+- Screen: ASCEND ("THE LEDGER OPENS").
+- Expected: COMMIT visible after spending points.
+- Happened: COMMIT and "keep deliberating" are off the visible area, no scroll cue, blank space above the nav. I thought the screen was broken and reloaded.
+- Shot: shots/287-ascend-commit-button-invisible.webp, shots/290-ascend-commit-after-scroll.webp
+- Fix: pin COMMIT, or show a scroll cue.
+
+## 23. Stats are not explained (severity 2)
+- Screen: ASCEND.
+- Expected: one line per stat.
+- Happened: only MAX VITAE changes; nothing says what HEART/BODY/MIND do.
+- Shot: shots/285-ascend-screen.webp
+
+## 24. "previous session crashed" after a reload (severity 2)
+- Screen: any, after reload.
+- Expected: no crash banner; nothing crashed.
+- Happened: banner; report shows only "play() request was interrupted by a call to pause()" (audio). Headless build, so GUESS that real devices may differ.
+- Shot: shots/288-crash-banner-after-reload.webp
+- Fix: do not count a rejected audio play() as a crash.

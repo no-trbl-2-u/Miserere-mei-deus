@@ -55,3 +55,10 @@
 ## Finding the Wreck, and the hazard
 - Walking back to the Harbour Light Pier showed a new road (a green node) that was not there before (GUESS: opened by level or quest progress). It led to the Wreck, the main quest.
 - Unbroken Oath with the gold die (+12), Iron Grip with the red die, Sure Footing and Headlong Dive free = exactly 27. Cleared. Best hazard of the run.
+
+## Stat points (found late, level 6 -> 7)
+- Options: HEART / BODY / MIND, 5 banked points, then 1 more.
+- Pick: all BODY.
+- Why: screen says nothing about what a stat does. Only visible effect: max VITAE (BODY +12 per point, HEART +6). Saver wants the biggest cushion.
+- Happened: VITAE 146/158 -> 218/230, level 7.
+- Again: yes, and at level 2, not level 6. SEEN shots 285-290.
