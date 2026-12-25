@@ -1658,3 +1658,55 @@
 {"t":"2026-12-25T12:09:45.713Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:09:45.714Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:09:49.644Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:09:57.847Z","screen":"/exploration","action":"tap","args":["178","574"]}
+{"t":"2026-12-25T12:09:59.580Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:00.116Z","screen":"/exploration","action":"tap","args":["134","510"]}
+{"t":"2026-12-25T12:10:01.811Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:02.348Z","screen":"/exploration","action":"tap","args":["122","527"]}
+{"t":"2026-12-25T12:10:04.061Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:04.595Z","screen":"/exploration","action":"tap","args":["148","535"]}
+{"t":"2026-12-25T12:10:06.317Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:06.767Z","screen":"/exploration","action":"tap","args":["136","456"]}
+{"t":"2026-12-25T12:10:08.470Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:08.964Z","screen":"/exploration","action":"tap","args":["87","439"]}
+{"t":"2026-12-25T12:10:10.674Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:11.199Z","screen":"/exploration","action":"tap","args":["70","416"]}
+{"t":"2026-12-25T12:10:12.911Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:13.383Z","screen":"/exploration","action":"tap","args":["208","373"]}
+{"t":"2026-12-25T12:10:15.075Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:15.601Z","screen":"/exploration","action":"tap","args":["236","353"]}
+{"t":"2026-12-25T12:10:17.329Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:17.864Z","screen":"/exploration","action":"tap","args":["257","341"]}
+{"t":"2026-12-25T12:10:19.582Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:20.408Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:10:26.175Z","screen":"/exploration","action":"tap","args":["178","545"]}
+{"t":"2026-12-25T12:10:27.884Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:28.455Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T12:10:29.759Z","screen":"/exploration","action":"wait","args":["400"]}
+{"t":"2026-12-25T12:10:30.033Z","screen":"/exploration","action":"tap","args":["148","506"]}
+{"t":"2026-12-25T12:10:31.760Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:32.314Z","screen":"/exploration","action":"tap","args":["134","482"]}
+{"t":"2026-12-25T12:10:34.006Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:34.580Z","screen":"/exploration","action":"tap","args":["122","498"]}
+{"t":"2026-12-25T12:10:36.299Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:36.795Z","screen":"/exploration","action":"tap","args":["124","449"]}
+{"t":"2026-12-25T12:10:38.515Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:39.131Z","screen":"/exploration","action":"tap","args":["195","446"]}
+{"t":"2026-12-25T12:10:40.849Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:10:43.249Z","screen":"/exploration","action":"note","text":"Stop 13: High Pass treasure"}
+{"t":"2026-12-25T12:10:43.289Z","screen":"/exploration","action":"tap","args":["178","545"]}
+{"t":"2026-12-25T12:10:45.145Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:10:45.669Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:10:50.396Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:10:52.445Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T12:10:54.078Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:10:54.193Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T12:10:58.416Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:10:58.473Z","screen":"/cache","action":"shot","args":["treasure","high-pass"],"file":"shots/054-treasure-high-pass.webp"}
+{"t":"2026-12-25T12:10:58.563Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:11:00.616Z","screen":"/cache","action":"note","text":"take the goods: chance of equipment/shillings, card pool is all Merciful"}
+{"t":"2026-12-25T12:11:00.634Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T12:11:03.858Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:11:03.917Z","screen":"/cache","action":"shot","args":["treasure","high-pass-goods"],"file":"shots/055-treasure-high-pass-goods.webp"}
+{"t":"2026-12-25T12:11:06.968Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:11:10.903Z","screen":"/exploration","action":"wait","args":["3000"]}
