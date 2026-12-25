@@ -12,3 +12,12 @@ Screen: combat. Expected: nodes light on HEART, BODY, MIND in order. Happened: o
 ## Delights
 - Long-press on a map node explains it and says whether it commits to combat.
 - Card detail shows NO DIE and +DIE values side by side.
+
+## U4 "drag a card onto SCRAP for Conviction": no SCRAP target visible at rest (sev 3)
+Screen: combat. Expected: a labelled drop area. Happened: the hint names SCRAP but none is on screen; dragging a card upward to the left played it (Rose Wrap, self-damage, for the whole fight). Screenshot: shots/025-fight2-scrap-miss.webp. Fix: show the SCRAP zone always; confirm before a GLOBAL card is played.
+
+## U5 A card dragged high plays at once, free; dragged lower it stages for a die (sev 3)
+Happened: Grace Called Due played free by a longer drag, losing its die effect. Fix: always stage, or ask. (SEEN log, fight 2 turn 1.)
+
+## U6 Reward screen says "one card from Merciful" but does not mark which (sev 3)
+Screenshot: shots/027-fight2-victory-reward.webp. Fix: tag each reward card with its family.

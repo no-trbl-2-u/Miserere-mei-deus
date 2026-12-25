@@ -1,3 +1,4 @@
 stop,level,health,money,deck,relics_and_gear
 start,1,158/158,0,?,"Opening Blade, Bracing Coat, Suppliant's Ring"
 after fight 1,1,158/158,6,11,"Opening Blade, Bracing Coat, Suppliant's Ring"
+after fight 2,1,142/158,12,12,"Opening Blade, Bracing Coat, Suppliant's Ring"
