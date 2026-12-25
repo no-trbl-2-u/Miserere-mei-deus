@@ -61,3 +61,8 @@ Any event route (/cutscene, /hazard, /rest, /item-reward, /quest, /cache) reload
 
 ## B4 addendum: reload on the hazard RESULT screen
 - Reload on "TIME RAN OUT / CLAIM AND LEAVE" (Back Lanes): black empty /hazard screen, Back returns to map. VITAE loss applied (193 > 189) (SEEN, shot 130).
+
+## B9 addendum: smithy work lost by the reload (sev 4)
+- Before reload: smithy showed 59 shillings after one card upgrade (5) and several hones (shot 123; log 17:49-17:50). After reload: satchel shows 85 shillings (shot 137) and the deck has no upgraded card (shot 131-132).
+- GUESS: smithy changes save only on leaving by the button; most were dropped and refunded, 91 > 85 so some hones may have stayed. Dice not re-checked.
+- Expected: each paid hone/upgrade saved at once, or a warning.

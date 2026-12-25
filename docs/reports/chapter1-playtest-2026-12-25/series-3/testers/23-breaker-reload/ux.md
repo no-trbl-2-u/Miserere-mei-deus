@@ -11,3 +11,4 @@
 - [2] Village: "previous session crashed" banner with a raw audio error (play() interrupted by pause()) after a reload. Expected: silent. Shot 124/125. Fix: swallow play() rejections.
 - [3] Hazard puzzle: 60 s timer covers reading five card faces, staging and dice. One round only. Ran out at 66% with a wild die unspent (shots 128-129). Fix: pause timer until first card is staged, or no timer on story nodes.
 - [2] Hazard: dragging a die onto a staged card often did nothing (2 of 3 drags), no feedback. GUESS: drop target smaller than the card.
+- Delight: reload with a level-up point staged but not committed keeps the level and the unspent point (shot 136).

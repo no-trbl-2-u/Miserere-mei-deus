@@ -14,3 +14,6 @@
 
 ## Harbour Town (village)
 - Options: rest, shop (buy/remove), smith (hone 3, temper 5, upgrade 5). Picked: rest; buy Blood for Blood 6; remove one Ward 5; upgrade Forfeit Strike 5; hone HEART/BODY/MIND/WILD misses 3 each. Why: cheap permanent dice gains. Result: HEART 1 BOON 4 MANA 1 MISS. Again: yes, hone first.
+
+## Level 5
+- Options: HEART/BODY/MIND +1. Picked BODY (7): red cards are the damage. VITAE max 194>206. Again: yes.
