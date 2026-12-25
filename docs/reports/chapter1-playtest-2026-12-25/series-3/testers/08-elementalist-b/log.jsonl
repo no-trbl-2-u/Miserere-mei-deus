@@ -2646,3 +2646,22 @@
 {"t":"2026-12-25T18:08:56.985Z","screen":"/character","action":"tap","args":["93","831"]}
 {"t":"2026-12-25T18:09:00.264Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T18:09:00.533Z","screen":"/exploration","action":"note","text":"Wrecker elite: 3 rounds, Word-stacked VULNERABLE 225% then Blood for Blood. No relic; took 'upgrade instead' (BfB). Level 6: +1 Heart (11)."}
+{"t":"2026-12-25T18:09:04.063Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:09:06.394Z","screen":"/exploration","action":"tap","args":["178","401"]}
+{"t":"2026-12-25T18:09:09.673Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:09:10.012Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:09:12.003Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:09:18.718Z","screen":"/cutscene","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:09:18.877Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:09:23.530Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:09:26.247Z","screen":"/cutscene","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:09:26.360Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:09:29.083Z","screen":"/cutscene","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:09:29.191Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:09:31.908Z","screen":"/cutscene","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:09:32.024Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:09:38.740Z","screen":"/item-reward","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:09:38.905Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T18:09:42.798Z","screen":"/item-reward","action":"shot","args":["/item-reward","siphoning-blade"],"file":"shots/150-item-reward-siphoning-blade.webp"}
+{"t":"2026-12-25T18:09:42.839Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T18:09:48.559Z","screen":"/quest","action":"wait","args":["5000"]}
