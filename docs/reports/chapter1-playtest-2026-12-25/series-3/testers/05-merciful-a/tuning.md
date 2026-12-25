@@ -6,3 +6,5 @@
 - No elite relic drop seen on this win (only a card): GUESS, the reward screen showed none.
 
 - Rows 8-9: normals at level 4 cost almost no VITAE (175/176 after Bilge-Stalker, 140 VITAE); Steady Pulse + Rose THORNS + MERCY burst make it near risk-free. Too easy for a Merciful build (GUESS: MERCY burst 2x total scaled by HEART).
+
+- Row 11 (Coralback, 140 VITAE, level 4): dead in 3 turns with no VITAE lost after honed dice; combat is trivial at this point (GUESS: dice honing + thin deck + MERCY burst).

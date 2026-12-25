@@ -74,3 +74,5 @@
 ## D26 Back Lanes hazard (F18/E4, 60s)
 - Picked: Read the Wind + heart die (converts the dead die to gold), Iron Grip + gold, Dead-Man Haul + conjured gold, Sure Footing.
 - Happened: 19/4, 100%. Again: yes.
+
+## D27 Upper Town Coralback: Word+ then Cup DEAL at max, permanent Steady Pulse+, Offer MERCY, Grace burst. 3 turns. D28 Twin Mending. D29 Level 5 HEART (11).
