@@ -39,3 +39,4 @@
 | 26 Lighthouse | find "The Paid Key"; unexplored fishing hamlet and chapel | quest card "Bring: The Paid Key", no hint where |
 | 27 Fishing Hamlet | remaining: chapel, sea cave exit, bridge; no lead on Paid Key | hamlet gave no key |
 | 28 Hamlet Rise | north nodes; Paid Key still unknown | map only |
+| 29 Tower Switchbacks | tower top (gold marker) next | path preview |
