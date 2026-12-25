@@ -1,6 +1,6 @@
 # Verdict: tester 14, spender
 
-Ended: stopped on instruction at about 2h10m, chapter unfinished, last boss not reached. Defeats: 0. Level 7. One play, web build.
+Ended: stopped: series 1 closed by owner, at about 2h10m, chapter unfinished, last boss not reached. Defeats: 0. Level 7. One play, web build.
 
 - Fun: 6/10
 - Clarity: 4/10
