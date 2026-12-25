@@ -25,3 +25,5 @@
 | 3 | momentum | docs and popup agree | wheel counts CARD colour; "any" cards paid with a body die do not advance it; game-model says dice | momentum-broken | say "card colour" everywhere, show card colour on face |
 | 2 | hazard | time to read 5 cards and a rule intro | 60 s clock runs while reading; card text on face is tiny numbers without meter labels | hazard-wreck-board | pause until first drag |
 | 1 | hazard | fail result reads clearly | 70% still pays two potions and 5 XP; unclear what 100% adds | hazard-wreck-result | show the full-clear reward |
+| 2 | mercy prompt | know what each choice pays | no hint that Spare gives no XP/card | fight-mercy-check | one line under each button |
+| 2 | combat END | END after a card | ignored 3 times so far if tapped within about 2.5s | end-tap-ignored | queue the tap |

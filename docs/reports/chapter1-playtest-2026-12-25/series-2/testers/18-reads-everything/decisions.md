@@ -11,3 +11,5 @@
 10. Level 2: stat point into BODY (3 to 4): DEAL and Blood for Blood scale with it.
 11. Wreck hazard: played Headlong Dive + gold first to conjure a die, then Grip, Turn the Stones, Oath. 19/27 when the 60 s ran out. My tool latency caused the timeout; a human has more time.
 12. Second Blood for Blood taken for burst.
+13. Bilge-Stalker: two Words stacked (VULNERABLE 70%) then both Blood for Bloods. X chosen to fit remaining VITAE (12, then 10). Would again.
+14. First mercy check: Spared. Traded XP and a card for shillings and the journal line.

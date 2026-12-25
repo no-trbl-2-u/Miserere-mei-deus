@@ -34,3 +34,7 @@
 - Harbour Steps scene: "The harbour steps are worn hollow. Something is on them with you, slow, the way the old go down to see what the sea has brought."
 - Coralback (2nd) death: "The crown breaks from its back and rolls down and lies on the bottom step, still the colour of the last fire it ever saw. The steps are older than the town and take no notice."
 - Note: node line "Steps worn hollow by the town going down to see what the sea has brought." and scene "...the way the old go down to see what the sea has brought." repeat one image.
+- Bridge node: "The bridge is shut with a chain. Those who waited for it sleep under it."
+- Bridge scene: "The river comes down to the sea east of the town and one bridge crosses it, with a chain drawn across at the height of your chest." / "On the far bank the country lies low and wooded and a smoke stands over it from end to end like a second and lower sky." / "No bird crosses in either direction. The water runs clear to midstream and beyond midstream it runs grey, and the two do not mingle." / "From under the bridge arch something the town dragged ashore in a hull looks up at you. Then it is coming up the bank."
+- Mercy prompt: "It lies still and does not ask." / "It is yours to end, or to leave, and no lamp is lit to see which." [Spare] [Finish]
+- Spare screen: "Mercy — the enemy is spared" + "It crouches in the ditch and watches the shuttered houses. The town would feed it a stranger before it let it starve." Stats show "Direct damage: 104" for a 105 VITAE foe left at 1.
