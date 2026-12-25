@@ -1071,3 +1071,4 @@
 - 2026-12-25 · 336.1 (alias: SW1a) · The satchel counts and names every worn set · 9a393a72..484f4578 (#2343)
 - 2026-12-25 · 336.2 (alias: SW1b) · The satchel opens on a window of five worn panes · 348564ff..aacf4f77 (#2344)
 - 2026-12-25 · 337.1 (alias: TS1a) · Boss title card shows level and VITAE, hint below figure · 0f72e5b1..e5566874 (#2347)
+- 2026-12-25 · 336.3 (alias: SW1c) · A row of sets filters the satchel's gear · 7395dd03..54aa95d3 (#2345)

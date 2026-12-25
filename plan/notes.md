@@ -150,3 +150,8 @@ Defaults taken under the loop:
 - The stray white mark on `saint-beneath.webp` is NOT cleared here. Any byte change to the portrait trips `frame-set-portraits.test.mjs` (the Saint's frame set was drawn from it) and moves the byte totals in `frames.ts` and the anim provenance. Clearing it means retiring or redrawing that set, which is T's art call. Left for a follow-up.
 - The `combat-boss` baseline screenshot is not regenerated: no browser in this run. It needs `baseline:approve` where a browser exists.
 - A2 is pinned by a layout-props test (hint in flow, after the stage, 44 pt tall); the 360x740 and 390x844 pixels are not measured.
+
+- The satchel opens on Gear; the All tab is gone and the set row's All covers gear.
+- On Phials, Sealed or Stuff the set row dims but still answers: a press goes back to the gear with that filter.
+- The satchel no longer draws the B-05 vellum tabs; `LOOKS['B-05']` and `HUE.vellumInkQuiet` are left for 336.6.
+- `act1-walk-e2e.mjs` taps the Phials tab before it drinks.
