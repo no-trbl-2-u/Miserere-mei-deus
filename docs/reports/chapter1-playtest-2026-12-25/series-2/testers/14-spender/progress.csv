@@ -23,4 +23,5 @@ stop,level,health,money,deck,relics_and_gear
 "Upper Town (fight)",5,200/200,44,"as before (16-17 cards)","Opening Blade, Wreck-Salvor's Harness, Suppliant's Ring, Ruby Signet; potions"
 "Cliff Crossroads (fight, level 6)",6,203/212,62,"as before","Opening Blade, Wreck-Salvor's Harness, Suppliant's Ring, Ruby Signet; potions"
 "Cliff Road (rest: upgrade Offer of Peace+)",6,203/212,62,"as before","as before"
-"Lighthouse Path (elite, level 7)",7,?,89,"as before (Blood for Blood+ by elite upgrade)","Opening Blade, Wreck-Salvor's Harness, Suppliant's Ring, Ruby Signet; satchel: Flame Guard; potions"
+"Lighthouse Path (elite, level 7)",7,205/224,89,"as before (Blood for Blood+ by elite upgrade)","Opening Blade, Wreck-Salvor's Harness, Suppliant's Ring, Ruby Signet; satchel: Flame Guard; potions"
+"Lighthouse (quest 2: Paid Key, Siphoning Blade)",7,205/224,89,"as before","Opening Blade, Wreck-Salvor's Harness, Suppliant's Ring, Ruby Signet; satchel: Flame Guard, Siphoning Blade, Paid Key"

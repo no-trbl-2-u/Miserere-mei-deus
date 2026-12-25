@@ -71,3 +71,6 @@
 ## Elite: Lighthouse Path, The Wrecker (win, 3 rounds)
 - Read the bait chip: no GUARD while it stands, guard once it was gone. Again: yes.
 - Armor drop Flame Guard: kept Harness. Elite reward: UPGRADE INSTEAD (chance picked Blood for Blood).
+
+## Lighthouse
+- Siphoning Blade: kept Opening Blade (Conviction drives Open Hand). Again: yes.
