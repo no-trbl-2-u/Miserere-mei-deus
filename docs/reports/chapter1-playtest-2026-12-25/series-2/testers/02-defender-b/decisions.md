@@ -46,3 +46,8 @@
 ## D9 Reward (Bilge-Stalker): Steady Pulse / Returned Twofold / Overgrowth (2x THORNS). Picked Overgrowth. Again: yes.
 ## D10 Reward (Brine-Widow): Purifying Light / Pinpricks / Draw In. Picked Draw In (second). Again: unsure, deck is at 17.
 ## Fight 8: Overgrowth on the attack turn doubled THORNS and ended it (SEEN shot 043). Again: yes.
+
+## D11 Harbour Town
+- Options: card shop (What Grace Owes, Offer of Peace, Swelling Grace, Mend the Shell, Not Yet), gear (Bloodward Mail, Stormcaller Staff, third not seen), remove, smith, rest.
+- Picked: removed Blow twice (5+10), bought Mend the Shell (6), smith Rose Wrap (not kept, see bugs B2), rest (6).
+- Would do again: removals yes. Skipped gear: none Defender.

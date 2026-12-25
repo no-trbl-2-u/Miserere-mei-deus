@@ -5,3 +5,9 @@
 - Expected: no card text on those screens.
 - Actual: "Rose Wrap ... lose 3 VITAE, THORNS 3" line and foe names (Net-Mender, Coralback, Quay-Crab) drawn below the map and character sheet. SEEN shots 028, 032.
 - Frequency: after fights 3 and 4. Page error: none seen.
+
+## B2 Smith upgrade shown as done but not kept
+- Steps: Harbour Town > BLACKSMITH > UPGRADE A CARD > Rose Wrap > hold HOLD > "UPGRADED: Rose Wrap -> Rose Wrap+" (shot village-upgraded) > GOOD > browser Back to the hub.
+- Expected: deck shows Rose Wrap+ (THORNS 4), purse -5.
+- Actual: deck shows Rose Wrap THORNS 3 (shot 058), purse not charged.
+- Note: I left the forge with browser Back, not an in-game button; that may be the cause (GUESS). Once seen. No page error seen.
