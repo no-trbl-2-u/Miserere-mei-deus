@@ -1244,3 +1244,45 @@
 {"t":"2026-12-25T09:21:28.773Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T09:21:32.199Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T09:21:32.519Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:21:42.211Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T09:21:42.540Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:21:44.204Z","screen":"/exploration","action":"tap","args":["276","256"]}
+{"t":"2026-12-25T09:21:46.626Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:21:46.982Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:21:49.216Z","screen":"/exploration","action":"note","text":"Travel: Moored Ship (aid)"}
+{"t":"2026-12-25T09:21:49.508Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:21:53.233Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:21:53.340Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T09:21:55.020Z","screen":"/rest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T09:21:58.743Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:21:58.808Z","screen":"/rest","action":"shot","args":["aid","moored-ship"],"file":"shots/058-aid-moored-ship.webp"}
+{"t":"2026-12-25T09:21:58.888Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:22:00.985Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T09:22:03.710Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:22:03.774Z","screen":"/rest","action":"shot","args":["aid","upgrade-list"],"file":"shots/059-aid-upgrade-list.webp"}
+{"t":"2026-12-25T09:22:03.857Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:22:06.285Z","screen":"/rest","action":"tap","args":["44","554"]}
+{"t":"2026-12-25T09:22:07.915Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T09:22:07.996Z","screen":"/rest","action":"tap","args":["116","554"]}
+{"t":"2026-12-25T09:22:09.628Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T09:22:09.758Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:22:11.700Z","screen":"/rest","action":"tap","args":["44","554"]}
+{"t":"2026-12-25T09:22:13.328Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T09:22:13.393Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:22:15.315Z","screen":"/rest","action":"tap","args":["270","554"]}
+{"t":"2026-12-25T09:22:16.956Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T09:22:17.041Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:22:18.579Z","screen":"/rest","action":"tap","args":["270","554"]}
+{"t":"2026-12-25T09:22:20.207Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T09:22:20.290Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:22:22.615Z","screen":"/rest","action":"tap","args":["44","554"]}
+{"t":"2026-12-25T09:22:24.256Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T09:22:24.324Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:22:27.131Z","screen":"/rest","action":"shot","args":["aid","upgrade-rose-wrap"],"file":"shots/060-aid-upgrade-rose-wrap.webp"}
+{"t":"2026-12-25T09:22:27.131Z","screen":"/rest","action":"note","text":"Upgrade Rose Wrap: THORNS 3 to 4, engine card"}
+{"t":"2026-12-25T09:22:29.195Z","screen":"/rest","action":"hold","args":["195","660","2000"]}
+{"t":"2026-12-25T09:22:31.915Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:22:31.984Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:22:35.312Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T09:22:39.195Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:22:39.483Z","screen":"/exploration","action":"look","args":[]}

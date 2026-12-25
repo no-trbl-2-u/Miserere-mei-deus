@@ -25,3 +25,5 @@
 - +1 to Heart, Body or Mind; screen shows only that Body +1 = +12 max VITAE, nothing about Heart/Mind. Took Body. Again: yes (bigger pool to pay from).
 ## The Wreck (hazard, SEEN shots/055-057)
 - Goal Force+Escape 27, 60 s. Staged all cards, 2 dice on two cards; reached 23 (85%). Lost 5 VITAE, gained 5 XP and a potion. Again: put dice on the biggest card first; do not stage cards with negative free values before checking totals.
+## Moored Ship (aid)
+- Rest (+5) or upgrade. Upgraded Rose Wrap (THORNS 3 to 4). Again: yes; rest was worth only 5.
