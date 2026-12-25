@@ -102,7 +102,7 @@ describe('selectInventoryViewModel: the equipment section heading (S3-sheet-C22)
 
         for (const category of CATEGORIES) {
             const tab = vm.tabs.find((t) => t.key === category)!;
-            expect(vm.categoryHeaders[category]).toContain(tab.label);
+            expect(vm.categoryHeaders[category]).toContain(tab.label.toUpperCase());
         }
     });
 });

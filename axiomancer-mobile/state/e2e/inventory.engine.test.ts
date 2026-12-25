@@ -171,16 +171,15 @@ describe('selectInventoryViewModel: shape contract', () => {
         expect(typeof vm.shilling).toBe('number');
         expect(typeof vm.isEmpty).toBe('boolean');
         expect(typeof vm.emptyMessage).toBe('string');
-        expect(['all', 'equipment', 'consumable', 'material', 'quest']).toContain(vm.activeTab);
+        expect(['equipment', 'consumable', 'material', 'quest']).toContain(vm.activeTab);
     });
 
-    it('exposes the five canonical tab keys in display order', () => {
+    it('exposes the four tab keys in display order', () => {
         const store = makeStore([ash()]);
 
         const vm = selectInventoryViewModel(store.getState());
 
         expect(vm.tabs.map((t) => t.key)).toEqual([
-            'all',
             'equipment',
             'consumable',
             'material',
@@ -198,12 +197,12 @@ describe('selectInventoryViewModel: shape contract', () => {
 // ---------------------------------------------------------------------------
 
 describe('selectInventoryViewModel: localUi argument', () => {
-    it('defaults activeTab to "all" when no localUi is provided', () => {
+    it('defaults activeTab to the gear when no localUi is provided', () => {
         const store = createGameStore(createMemoryAdapter());
 
         const vm = selectInventoryViewModel(store.getState());
 
-        expect(vm.activeTab).toBe('all');
+        expect(vm.activeTab).toBe('equipment');
         expect(vm.expandedItemId).toBeNull();
     });
 
@@ -259,7 +258,7 @@ describe('selectInventoryViewModel: the Stuff tab hides while empty', () => {
     it('shows no Stuff tab with no material held, and keeps the other empty tabs', () => {
         const vm = selectInventoryViewModel(makeStore([sword()]).getState());
 
-        expect(keys(vm)).toEqual(['all', 'equipment', 'consumable', 'quest']);
+        expect(keys(vm)).toEqual(['equipment', 'consumable', 'quest']);
     });
 
     it('shows it with one held, and drops it again when the last is dropped', () => {
@@ -402,7 +401,6 @@ describe('selectInventoryViewModel: categories', () => {
         expect(counts.consumable).toBe(2);
         expect(counts.material).toBe(3);
         expect(counts.quest).toBe(1);
-        expect(counts.all).toBe(1 + 2 + 3 + 1);
     });
 
     it('filters items to the active tab', () => {

@@ -9,6 +9,7 @@ import { InventoryTabs } from '@/components/inventory/InventoryTabs';
 import { ItemGrid } from '@/components/inventory/ItemGrid';
 import { EquipmentDetailModal } from '@/components/inventory/EquipmentDetailModal';
 import { ItemModal } from '@/components/inventory/ItemModal';
+import { SetRow } from '@/components/inventory/SetRow';
 import { SlotBanner } from '@/components/inventory/SlotBanner';
 import { useDockDrag } from '@/components/inventory/useDockDrag';
 import {
@@ -24,6 +25,7 @@ import {
     type DockRowId,
     type InventoryItemRow,
     type InventoryTab,
+    type SetFilter,
 } from '@/state/presenters/inventory.engine';
 import {
     selectItemModalViewModel,
@@ -37,7 +39,9 @@ import {
 export default function InventoryScreen() {
     const AXM = usePalette();
     const styles = useStyles();
-    const [activeTab, setActiveTab] = useState<InventoryTab>('all');
+    const [activeTab, setActiveTab] = useState<InventoryTab>('equipment');
+    // The set row's pick. It holds together with a picked row below.
+    const [setFilter, setSetFilter] = useState<SetFilter>('all');
     const [expandedItemId, setExpandedItemId] = useState<string | null>(null);
     const [modalItemId, setModalItemId] = useState<string | null>(null);
     // Long-pressing a filled dock slot opens the equipment detail card, whose
@@ -46,13 +50,24 @@ export default function InventoryScreen() {
     const [detailItemId, setDetailItemId] = useState<string | null>(null);
     // Tap a dock row (weapon, armor or one relic position) to filter the sack
     // to pieces that fit it. selectedRow === null when no row is picked;
-    // picking a row clears the tab pick (mirrors design — row filter
-    // and tab filter are mutually exclusive). Re-tapping the same row
+    // picking a row goes back to the gear. Re-tapping the same row
     // clears the pick. Wearing from the sack goes into the picked row.
     const [selectedRow, setSelectedRow] = useState<DockRowId | null>(null);
     const onSelectRow = useCallback((id: DockRowId | null) => {
         setSelectedRow(id);
-        if (id !== null) setActiveTab('all');
+        if (id !== null) setActiveTab('equipment');
+    }, []);
+    // Anything but gear clears both filters; picking a set goes back to the gear.
+    const onTabPress = useCallback((tab: InventoryTab) => {
+        setActiveTab(tab);
+        if (tab !== 'equipment') {
+            setSelectedRow(null);
+            setSetFilter('all');
+        }
+    }, []);
+    const onSelectSet = useCallback((key: SetFilter) => {
+        setSetFilter(key);
+        setActiveTab('equipment');
     }, []);
 
     // Subscribe to `player` so the screen re-renders on inventory changes.
@@ -65,13 +80,14 @@ export default function InventoryScreen() {
     const actions = useGameActions();
 
     const vm = useMemo(
-        () => selectInventoryViewModel(store.getState(), { activeTab, expandedItemId, selectedRow }),
+        () => selectInventoryViewModel(store.getState(), { activeTab, expandedItemId, selectedRow, setFilter }),
         // eslint-disable-next-line react-hooks/exhaustive-deps
-        [store, activeTab, expandedItemId, selectedRow, player],
+        [store, activeTab, expandedItemId, selectedRow, setFilter, player],
     );
     // The presenter moves off a tab that has gone; keep that choice, so the
     // tab coming back does not take the selection with it.
     if (vm.activeTab !== activeTab) setActiveTab(vm.activeTab);
+    if (vm.setRow.selected !== setFilter) setSetFilter(vm.setRow.selected);
 
     const modalVm = useMemo<ItemModalViewModel | null>(() => {
         if (modalItemId === null) return null;
@@ -192,12 +208,13 @@ export default function InventoryScreen() {
                 />
             )}
 
-            <InventoryTabs
-                tabs={vm.tabs}
-                activeTab={activeTab}
-                onTabPress={setActiveTab}
-                dimmed={selectedRow !== null}
+            <SetRow
+                options={vm.setRow.options}
+                selected={vm.setRow.selected}
+                onSelect={onSelectSet}
+                dimmed={vm.setRow.dimmed}
             />
+            <InventoryTabs tabs={vm.tabs} activeTab={vm.activeTab} onTabPress={onTabPress} />
 
             {/* The satchel list is a drop target: a worn piece let go here comes off. */}
             <View style={styles.satchel} ref={registerSatchel} collapsable={false} testID="satchel-drop-zone">

@@ -5,7 +5,7 @@
  * carried, so a sack holding eight pieces badged "8" while five sat on the
  * body. Every tab's badge counts the rows that tab lists (and this tab lists
  * all equipment, worn or not), so the count was honest and the word was not:
- * the label names the filter (GEAR) and the per-row WORN badge stays the only
+ * the label names the filter (Gear) and the per-row WORN badge stays the only
  * claim about what is actually worn.
  */
 
@@ -65,8 +65,8 @@ describe('selectInventoryViewModel: the equipment tab badge (S3-sheet-C22)', () 
         const vm = selectInventoryViewModel(makeStore(EIGHT_PIECES).getState());
         const tab = vm.tabs.find((t) => t.key === 'equipment')!;
 
-        expect(tab.label).not.toBe('WORN');
-        expect(tab.label).toBe('GEAR');
+        expect(tab.label).not.toBe('Worn');
+        expect(tab.label).toBe('Gear');
     });
 
     it('badges the number of rows the tab lists, which is not the worn count', () => {
