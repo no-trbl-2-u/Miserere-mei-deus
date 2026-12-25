@@ -3140,3 +3140,16 @@
 {"t":"2026-12-25T18:26:04.363Z","screen":"/quest","action":"tap","args":["LEAVE"]}
 {"t":"2026-12-25T18:26:09.092Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T18:26:09.294Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:26:18.284Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T18:26:21.535Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:26:21.709Z","screen":"/character","action":"tap","args":["✠ ASCEND"]}
+{"t":"2026-12-25T18:26:24.500Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:26:26.605Z","screen":"/character","action":"note","text":"two points: BODY twice"}
+{"t":"2026-12-25T18:26:26.643Z","screen":"/character","action":"tap","args":["354","364"]}
+{"t":"2026-12-25T18:26:28.138Z","screen":"/character","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:26:28.316Z","screen":"/character","action":"tap","args":["354","364"]}
+{"t":"2026-12-25T18:26:29.822Z","screen":"/character","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:26:30.111Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
+{"t":"2026-12-25T18:26:33.375Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:26:34.229Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T18:26:36.276Z","screen":"/exploration","action":"wait","args":["2000"]}
