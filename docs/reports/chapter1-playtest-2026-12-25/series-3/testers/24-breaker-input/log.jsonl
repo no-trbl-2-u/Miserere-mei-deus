@@ -3591,3 +3591,31 @@
 {"t":"2026-12-25T18:32:50.614Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T18:32:53.212Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T18:32:54.071Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:33:01.012Z","screen":"/exploration","action":"pinch","args":["195","380","0.4"]}
+{"t":"2026-12-25T18:33:04.111Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:33:04.705Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:33:09.096Z","screen":"/exploration","action":"drag","args":["80","420","320","380","600"]}
+{"t":"2026-12-25T18:33:11.650Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:33:12.153Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:33:17.374Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:33:19.948Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:33:22.855Z","screen":"/exploration","action":"tap","args":["229","465"]}
+{"t":"2026-12-25T18:33:25.934Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:33:26.371Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:33:28.950Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:33:32.567Z","screen":"/exploration","action":"tap","args":["266","484"]}
+{"t":"2026-12-25T18:33:35.640Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:33:36.074Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:33:38.747Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:33:39.653Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:33:42.137Z","screen":"/exploration","action":"tap","args":["196","455"]}
+{"t":"2026-12-25T18:33:45.309Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:33:46.167Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:33:50.899Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:33:53.480Z","screen":"/cache","action":"tap","args":["316","502"]}
+{"t":"2026-12-25T18:33:57.209Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:33:57.378Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T18:34:01.388Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:34:01.775Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:34:04.348Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:34:05.224Z","screen":"/exploration","action":"look","args":[]}
