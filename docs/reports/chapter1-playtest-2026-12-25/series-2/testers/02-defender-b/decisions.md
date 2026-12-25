@@ -63,3 +63,4 @@
 ## H4 Foothills hazard (F+E 19): 13-15 max with red/gold dice and draws; confirmed, fell short.
 ## D17 High Pass cache: card vs goods. Took goods (+Healing Potion, +6).
 - H5 River Meadow hazard: staged all five cards, red die on Dead-Man Haul, purple on Sure Footing. FELL SHORT 10/18 Force, 7/10 Escape (-5 VITAE, +15 XP, Healing potion). Would again: yes, cost is small.
+- D18 Riverbank cache: card vs goods. Took the card (persona). Got Weight of Grace (DEAL 2x foe MERCY), not a Defender card and no choice of which. Would again: no, goods likely better.

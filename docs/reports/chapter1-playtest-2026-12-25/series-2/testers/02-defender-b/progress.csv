@@ -19,3 +19,4 @@ stop,level,health,money,deck,relics_and_gear
 "18 Foothills hazard",6,135/183,99,"same","Opening Blade, Bracing Coat, Suppliant Ring"
 "19 High Pass cache",6,135/183,105,"same","Opening Blade, Bracing Coat, Suppliant Ring"
 "20 River Meadow hazard",6,130/183,105,"same +1 Healing potion","Opening Blade, Bracing Coat, Suppliant Ring"
+"21 Riverbank cache",6,130/183,105,"same +Weight of Grace","Opening Blade, Bracing Coat, Suppliant Ring"

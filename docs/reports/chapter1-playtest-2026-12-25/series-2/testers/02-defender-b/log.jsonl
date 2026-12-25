@@ -2897,3 +2897,18 @@
 {"t":"2026-12-25T12:54:37.044Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T12:54:39.457Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T12:54:40.158Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:54:47.352Z","screen":"/exploration","action":"tap","args":["199","456"]}
+{"t":"2026-12-25T12:54:50.938Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:54:51.643Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:54:53.429Z","screen":"/cache","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:54:59.163Z","screen":"/cache","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:54:59.318Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:55:01.454Z","screen":"/cache","action":"note","text":"Riverbank cache: take the card, looking for a Defender card"}
+{"t":"2026-12-25T12:55:01.475Z","screen":"/cache","action":"tap","args":["316","413"]}
+{"t":"2026-12-25T12:55:05.205Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:55:05.339Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:55:08.933Z","screen":"/cache","action":"shot","args":["cache","riverbank-card"],"file":"shots/083-cache-riverbank-card.webp"}
+{"t":"2026-12-25T12:55:08.994Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T12:55:13.046Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:55:13.506Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:55:16.053Z","screen":"/exploration","action":"wait","args":["1500"]}
