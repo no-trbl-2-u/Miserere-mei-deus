@@ -515,3 +515,5 @@
 {"t":"2026-12-25T09:03:16.189Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T09:03:20.112Z","screen":"/exploration","action":"wait","args":["3500"]}
 {"t":"2026-12-25T09:03:20.620Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:03:28.454Z","screen":"/exploration","action":"shot","args":["map","after-fight2"],"file":"shots/062-map-after-fight2.webp"}
+{"t":"2026-12-25T09:03:30.754Z","screen":"/exploration","action":"look","args":[]}
