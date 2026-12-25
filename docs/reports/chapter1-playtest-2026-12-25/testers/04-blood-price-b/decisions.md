@@ -67,3 +67,5 @@
 - Goal Force 18 and Escape 4, 60 s. Staged all 4 cards (F12 E4). Die on Read the Wind did not take/convert; ran out of options at F12. 66%. Would instead put dice on the two red Force cards first (needs red or wild die: I had none).
 ## Upper Town (Coralback 140)
 - Two Blood for Blood+ (X=15 each) ended it in 2 turns. Again: yes. Reward offer (Transfusion, Weight of Grace, Dawn Bulwark) skipped; Weight of Grace/Dawn Bulwark are not Blood Price.
+## Cliff Crossroads (Bilge-Stalker 156, SEEN shots/135-138)
+- Blood for Blood+ X=15: 132 to 24. Fight dragged: "curfew, 2 plays" late. Offer (Open Vein, Rose Wrap, Bristling Blow) skipped.

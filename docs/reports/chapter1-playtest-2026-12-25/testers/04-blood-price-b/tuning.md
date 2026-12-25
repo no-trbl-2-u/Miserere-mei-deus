@@ -12,3 +12,4 @@
 - Bilge-Stalker (L5, 140): easy; ended above starting VITAE (187 to 201).
 - Brine-Widow 2 (L5, 140): easy; 218 to 214.
 - Coralback (L5, 140): trivial; two upgraded Blood for Blood = 90 damage in turn 1-2. 3 rounds.
+- Bilge-Stalker L6 (156): easy damage-wise (198 to 199), long (8 rounds) due to curfew.
