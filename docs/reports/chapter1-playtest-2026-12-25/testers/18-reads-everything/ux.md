@@ -29,3 +29,9 @@
 18. SEEN shots/061. Level-up: HEART/BODY/MIND have no description anywhere; choice is blind. "the page turned itself." is nice. Sev 3.
 19. SEEN. Momentum surge/ghost die/banked die appear with no first-time explanation beyond the ⓘ. The surge itself felt great (delight). Sev 2.
 20. SEEN. Level-5 foe at player level 2 was still easy. See tuning.md.
+21. SEEN shots/072. Bridge: a card "The Saint Beneath" (+20 XP, Scavenger's Coat) appears with only LEAVE; it is not listed under Errands afterwards (shots menu-memoir-mid). Unclear if accepted. Sev 3.
+22. SEEN. Chronicle entries are all "FELLED X / a foe falls." Flat beside the rest of the writing. Sev 1.
+23. SEEN shots/077-078. Delight: spare/finish choice, "It is yours to end, or to leave, and no lamp is lit to see which." and "She opens her fist. The salt falls, and she waits on." Best moment so far.
+24. SEEN shots/078. After-fight table shows "Word 0 dmg · 5 plays" and a "Best card" line, but only on the Mercy screen, not on Victory screens. GUESS: inconsistent. Sev 1.
+25. SEEN. Sparing gives no card reward and the screen never says so before choosing. Sev 2.
+26. SEEN. Statuses "BRINE ... intensity 4 · 0 turns left" (same oddity as Tangle). Sev 2.
