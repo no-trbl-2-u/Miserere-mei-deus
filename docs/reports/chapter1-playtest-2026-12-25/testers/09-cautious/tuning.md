@@ -6,3 +6,5 @@
 - Bilge-Stalker, level 5 with 105 Vitae against a level 2 pilgrim: no danger. Rose Wrap + Thornwall gave Thorns 27 and Guard 52; lowest health about 156/170. Too easy once thorns stack.
 - Third Coralback (105 Vitae, level 3 pilgrim with honed dice): Thorns passed 30, never in danger. Honing all four dice for 24 shillings removed nearly all dead turns.
 - Coralback appeared three times as a road fight; boring the third time.
+- Fourth enemy type repeat: Net-Mender again (156 Vitae) as a road fight; long (about 12 turns) and never dangerous. Vulnerable stacked to 140 percent. Road fights repeat four foes; boring by the ninth fight.
+- Momentum "surge" plus honed dice gave six dice on screen: resource glut late in Chapter 1.
