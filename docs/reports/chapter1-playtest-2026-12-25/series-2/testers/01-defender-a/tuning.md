@@ -7,3 +7,4 @@
 - With Heart 14 the THORNS engine is 7 per turn; fights 6-8 end in one Spiked Shell turn. Balance outlier. SEEN fights.csv rows 6-8.
 - Bilge-Stalker L5 (140 VITAE): 117 VITAE died to one enemy turn against Spiked Shell+ at THORNS 33. THORNS needs a cap, decay or WARD interaction. SEEN fights.csv row 10.
 - Overgrowth doubles an uncapped THORNS total: 27 -> 54 at L5; foe died without any card after it except one Fever. SEEN fights.csv row 11.
+- Hazards: 2 of 5 fell short mainly on my input speed under the 60 s clock (scripted pointer, not a human hand): not evidence on difficulty.

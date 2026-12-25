@@ -20,3 +20,4 @@ stop,level,health,money,deck,relics_and_gear
 "Harbour Steps (fight)",4,168/171,57,16 cards,"same"
 "Bridge Approach (fight)",5,"168/? ",95,17 cards,"same"
 "Town Gate (fight)",5,179/182,110,17 cards,"same"
+"Back Lanes (hazard, fell short)",5,"178/182",99,"16 cards","same"

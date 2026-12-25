@@ -101,3 +101,6 @@ Spiked Shell+ with 33 THORNS: 117 damage on one enemy attack. 5 rounds. Reward: 
 
 ## 34. Brine-Widow (Town Gate, 140 VITAE)
 Overgrowth at THORNS 27 -> 54. Ended at THORNS 68. Again: yes. Reward skipped (no Defender).
+
+## 35. Harbour Town
+Removed one Blow (5), rested (6). Back Lanes hazard 66%, -4 VITAE.
