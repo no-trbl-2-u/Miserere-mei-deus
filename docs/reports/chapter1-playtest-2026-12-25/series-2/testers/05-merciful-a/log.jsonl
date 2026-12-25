@@ -3815,3 +3815,24 @@
 {"t":"2026-12-25T13:26:33.189Z","screen":"/character","action":"wait","args":["2500"]}
 {"t":"2026-12-25T13:26:33.545Z","screen":"/character","action":"tap","args":["92","810"]}
 {"t":"2026-12-25T13:26:36.002Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:26:40.707Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:26:42.870Z","screen":"/exploration","action":"tap","args":["66","316"]}
+{"t":"2026-12-25T13:26:45.346Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:26:46.018Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:26:48.034Z","screen":"/exploration","action":"note","text":"go Lighthouse (quest 2)"}
+{"t":"2026-12-25T13:26:48.130Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T13:26:53.364Z","screen":"/cutscene","action":"wait","args":["4500"]}
+{"t":"2026-12-25T13:26:53.510Z","screen":"/cutscene","action":"tap","args":["333","30"]}
+{"t":"2026-12-25T13:26:57.750Z","screen":"/item-reward","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:26:57.870Z","screen":"/item-reward","action":"shot","args":["quest","lighthouse"],"file":"shots/118-quest-lighthouse.webp"}
+{"t":"2026-12-25T13:26:59.685Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T13:27:02.205Z","screen":"/item-reward","action":"shot","args":["reward","siphoning-blade"],"file":"shots/119-reward-siphoning-blade.webp"}
+{"t":"2026-12-25T13:27:02.205Z","screen":"/item-reward","action":"note","text":"wear Siphoning Blade: HEAL on DEAL, synergy with Mending Vestments"}
+{"t":"2026-12-25T13:27:02.275Z","screen":"/item-reward","action":"tap","args":["195","509"]}
+{"t":"2026-12-25T13:27:06.517Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:27:06.658Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T13:27:10.029Z","screen":"/quest","action":"note","text":"accept The Paid Key"}
+{"t":"2026-12-25T13:27:10.067Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T13:27:14.301Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:27:14.435Z","screen":"/quest","action":"tap","args":["195","703"]}
+{"t":"2026-12-25T13:27:18.375Z","screen":"/exploration","action":"wait","args":["3000"]}
