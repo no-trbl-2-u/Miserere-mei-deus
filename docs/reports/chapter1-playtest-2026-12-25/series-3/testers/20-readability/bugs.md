@@ -13,3 +13,5 @@
 11. **Hazard hand is cut off at the bottom of the screen** (The Wreck, 390x844): cards run past y=844, CONFIRM sits on top of the right-hand card, card names break as "UNBRO/KEN ...", "HEADL/ONG ...", "WAYF/RER'S". shots/123, 124. Severity 4.
 12. **Hazard play area: overflow cards float over the board** (Headlong Dive, Wayfarer's Tithe drawn on top of the play area and of the footer text). shots/126 log ~17:26Z.
 13. **Shield Bash resolves FREE on release** confirmed 4 of 4.
+14. **"previous session crashed" banner after a reload**; report: unhandled-rejection, "The play() request was interrupted by a call to pause()". The same page error fired at 17:32, 17:33, 17:38, 17:39, 17:43Z during map and combat. shots/150. Severity 3.
+15. (Withdrawn: the taps were "No road" toasts; the toast fades before 1.5 s.)

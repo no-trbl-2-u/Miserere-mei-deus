@@ -40,3 +40,4 @@ Delights: cutscene narration is large, high-contrast on parchment (shots/008-010
 34. **Smith HONE/TEMPER and dice key text small and dim**; die names are tabs that look like headings. Severity 2. shots/147.
 35. **Card upgrade picker shows unlabeled circle thumbnails**; "HOLD" means press and hold, not stated. Severity 2. shots/149.
 36. **Shop gear text "Purple die: +1 hit" unclear**; prices small on dark. Severity 1.
+37. **"No road reaches this" toast vanishes in under 1.5 s** and overwrites the quest line; I read it as silent taps for several minutes. Severity 3. log ~17:56Z. Fix: keep 4 s, separate chip.
