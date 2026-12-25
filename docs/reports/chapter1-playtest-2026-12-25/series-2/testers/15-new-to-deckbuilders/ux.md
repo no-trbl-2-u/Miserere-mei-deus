@@ -57,3 +57,4 @@
 | Shop buy weapon | Bought weapon is equipped, or asked | 40 shilling Siphoning Blade went to the satchel silently; fought 4 battles with the old blade (elite drop does ask "Wear it now") | 3 | satchel | same prompt as loot |
 | Quest step 1 | Find where the fishermen are | No marker or direction; 13:47: explored ~30 nodes, the cave with a quest icon says 'This path is sealed' | 4 | 079 | mark the camp or name the road |
 | Map | Tapping a far node says why nothing happens | Taps on non-adjacent nodes do nothing; crossing the map is one road per tap and I lost about 20 minutes hunting | 3 | 078, 080, 081 | fast travel to visited nodes, or a message |
+| Map | Know which nodes are next to me | Roads and neighbours are hard to read; a far node says "This path is sealed" (reads as locked) and a tap sometimes says "walked already" without moving. Two map searches failed to find the way into the sea cave | 4 | 082-088 | highlight neighbours; say "too far" |

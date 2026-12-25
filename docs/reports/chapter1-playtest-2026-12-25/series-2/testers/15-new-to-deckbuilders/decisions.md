@@ -81,3 +81,6 @@
 6. Hazards: check both meters before staging; some FREE lines subtract.
 7. Anvil: end with TAKE THEM AND GO, then PAY AND POCKET THEM. Not LET THE COALS DIE.
 8. After buying gear, open the satchel and equip it.
+
+## Second map search (sent back)
+- Options: keep testing cave dots, or stop. Pick: stop. Why: auto mode blocked the tap loop; the brief forbids tap loops. Would repeat: yes. Outcome: still stuck at quest step 1.
