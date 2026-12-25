@@ -6,3 +6,4 @@
 4. (sev 2) The map's place blurb covers most of the map and stays until something else is tapped. SEEN shots/007, 008.
 
 Delight: MERCY/LEECH/THORNS stacking felt readable; the victory text.
+5. (sev 3) Map taps on a neighbouring node sometimes did nothing with no message (West Cliff Road to the windmill node, shots/054, 055); only a tap on the Gallows node two hops along moved me. SEEN log 16:55. Fix: always answer a node tap.
