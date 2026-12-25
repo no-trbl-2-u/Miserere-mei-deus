@@ -20,3 +20,5 @@
 - Hazard back lanes text: "no lamp hangs at any corner, for a lamp is owed for." and "The shutters stay closed whatever you call out." Good. "Your stats unlock nothing here." reads as a debug message.
 - Lighthouse Path cutscene: "Holds the road to Lighthouse" (broken sentence). shots/108.
 - Good: "The charts inland still show a light on this head, and strange ships steer for it onto the reef." / "It is no darker tonight than any night since the lamp came down the stair."
+- False crash report. Steps: play (audio), then reload. Banner "previous session crashed — view / copy report"; report "THE PREVIOUS CHRONICLE'S TEAR" shows only "The play() request was interrupted by a call to pause()". Seen once after reload; the AbortError itself is logged several times (log 10:15, 10:16, 10:17). shots/137, 138.
+- Crash-report "close" lands on New Game "Who walks" (/character-select), and its X does nothing. Only closing and reopening the app escaped; save was intact. Sev 4 risk (player may think the run is lost or overwrite it). shots/139.
