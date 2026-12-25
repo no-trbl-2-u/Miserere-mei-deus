@@ -161,3 +161,14 @@ Defaults taken under the loop:
 - With nothing carried the grid gives way to "nothing in the satchel.", so `inventory-scroll` is absent; aim a walk at `satchel-drop-zone`.
 - A cell stops growing at 72 points and the grid is centred on a wide window.
 - The row fields `equipped` and `wornLabel`, and ItemCard's badges, are no longer drawn in the satchel and are left for 336.6.
+
+- The panel is `SatchelPanel.tsx` over `selectSatchelPanel`; the window's preview is `selectSatchelPreview`, a `{ player, row }` handed to `selectSatchelWindow`.
+- With a relic place free, a relic fills it and nothing comes off, even with a full pane picked.
+- The button says Wear, Equip, Unequip or Drink; "In place of" names the piece it replaces.
+- A worn piece cannot be discarded until it comes off.
+- A set the swap would stop counting keeps its line at "0 of 5" in the preview.
+- Gear, Phials and Sealed are hidden while a weapon, armor or relic is open; the previewed pane cannot be dragged.
+- Below 780 points tall the panel closes up, so the swap shows without a scroll.
+- Discard takes one tap, as the picture shows it; T is asked on the PR.
+- The next tier of a set ("At 3: ...") is no longer said in the satchel; T is asked on the PR.
+- For 336.6: `ItemModal`, `EquipmentDetailModal` and the presenter's `expandedItemId` are unused now; keep `phialLines` and `selectEquipmentDetailViewModel`.

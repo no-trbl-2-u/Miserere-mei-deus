@@ -1074,3 +1074,4 @@
 - 2026-12-25 · 336.3 (alias: SW1c) · A row of sets filters the satchel's gear · 7395dd03..54aa95d3 (#2345)
 - 2026-12-25 · 336.4 (alias: SW1d) · Carried pieces sit on a light grid, six across · 5e84997d..eab1c811 (#2349)
 - 2026-12-25 · 99.39 · A rig-time test fails a RIGS cell edge that encodes over the ceiling · bb6a2045..5c3d6682 (#2355)
+- 2026-12-25 · 336.5 (alias: SW1e) · One panel previews a swap in the satchel's window · ad3df8bc..94f86bcd (#2352)

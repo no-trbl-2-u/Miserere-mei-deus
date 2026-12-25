@@ -101,9 +101,6 @@ T opens the satchel on a preview build at the start of a run and with a full bag
 
 ## Acceptance
 
-- **A11** Opening a carried piece shows the change in the window and the counts, and nothing in the save changes until the button is pressed.
-- **A12** With three relics worn, the player chooses which one comes off, and that one does.
-- **A13** Wear, equip, unequip, drink and discard all work from the panel, and no other pop-up opens on this screen.
 - **A14** The start-of-run and full-satchel fixtures each have a visual baseline at 390 × 844, and no file in the app imports a deleted component.
 - **A15** (attended) T says the satchel feels right on a phone, at the start of a run and with a full bag.
 
@@ -117,10 +114,8 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 5 open · 10 closed · next A16
+Measure: 2 open · 13 closed · next A16
 
-- [ ] **336.5** One panel for the swap, previewed in the window · L · closes A11, A12, A13 · needs — · alias: SW1e
-  - Owns: new `SatchelPanel.tsx` and its presenter, `inventory.modal.engine.ts`, the preview input of `SatchelWindow.tsx`, `index.tsx`.
-- [ ] **336.6** A new run and a full bag, pictured; the old parts deleted · S · closes A14 · needs 336.5 · alias: SW1f
+- [ ] **336.6** A new run and a full bag, pictured; the old parts deleted · S · closes A14 · needs — · alias: SW1f
   - Owns: `state-fixture.registry.ts`, `axiomancer-mobile/scripts/fixture-gallery.mjs`, the visual set, the deletions, `axiomancer-mobile/docs/VISUAL_LANGUAGE.md`, `looks.ts`.
 - [ ] **336.7** T tries it on a phone (attended) · S · closes A15 · needs 336.6 · alias: SW1g
