@@ -87,6 +87,12 @@ export const GALLERY = [
       fixture: 'l30-bw-hazard-arrive', path: '/exploration', waitForPath: '/hazard',
       steps: [{ settle: 800 }, { clickText: 'TAKE SAFE ROUTE' }, { waitFor: 'hazard-board' }, { settle: 1000 }] },
 
+    // ── The satchel, both ends ───────────────────────────────────────────
+    { name: 'satchel-run-start', why: 'The satchel at a run\'s first moment, as The Chosen.',
+      fixture: 'satchel-run-start', path: '/inventory', waitFor: 'satchel-window' },
+    { name: 'satchel-full', why: 'The satchel holding every weapon, armor and relic, two sets counted.',
+      fixture: 'satchel-full', path: '/inventory', waitFor: 'satchel-window' },
+
     // ── Combat at the boss gate ──────────────────────────────────────────
     { name: 'boss-reveal', why: 'The Breakwater door fight — the REVEAL over the map.',
       fixture: { id: 'g-boss-reveal', seed: 'g12', ...SAGE, world: coastal('breakwater', 'bw-k2'), arrive: true }, path: '/exploration',

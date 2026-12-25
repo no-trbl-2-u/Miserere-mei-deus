@@ -87,8 +87,8 @@ export const LOOKS: Record<PlaceId, Look> = {
     'B-01': 'normal', // Satchel: purse
     'B-02': 'normal', // Satchel: removed place (the bar is gone); id kept so the catalog stays stable
     'B-03': 'normal', // Satchel: worn-gear panel and corners
-    'B-04': 'brass', // Satchel: gear slot rows
-    'B-05': 'vellum', // Satchel: ALL / GEAR / PHIALS tabs
+    'B-04': 'normal', // Satchel: removed place (the window took the gear rows); id kept
+    'B-05': 'vellum', // The vellum filter tab: the Foes ledger's region tabs (the satchel's went with its set row)
     'B-06': 'normal', // Satchel: item cards
     'D-01': 'normal', // Deck: CARDS / DISTINCT / RARE tallies
     'D-02': 'normal', // Deck: rarity and colour chips
@@ -161,7 +161,7 @@ export const PLACE_PIECES: Record<PlaceId, readonly KitPiece[]> = {
     'B-01': [],
     'B-02': [],
     'B-03': [],
-    'B-04': ['equipment-slot-dark', 'equipment-slot-selected'],
+    'B-04': [],
     'B-05': ['filter-tab-vellum'],
     'B-06': [],
     'D-01': [],

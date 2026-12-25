@@ -127,6 +127,17 @@ describe('a weapon or armor', () => {
     });
 });
 
+describe('what the panel prints under the name', () => {
+    it('a weapon prints its effect lines and no description', () => {
+        expect(panel([], [GREY], GREY.id).lines).toEqual(['First DEAL +2', 'Special: +2 Conviction']);
+    });
+
+    it('a piece with neither an effect nor a signature prints its description', () => {
+        const stick: Equipment = { id: 'plain-stick', name: 'Plain Stick', description: 'A stick.', category: 'equipment', slot: 'weapon' };
+        expect(panel([], [stick], stick.id).lines).toEqual(['A stick.']);
+    });
+});
+
 describe('the five places of the set', () => {
     it('run weapon, three relics, armor, each worn, carried, now or missing', () => {
         const vm = panel([RUBY, MAIL], [CIRCLET, BLADE], CIRCLET.id);

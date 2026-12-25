@@ -20,6 +20,7 @@ jest.mock('@/lib/platform/router', () => ({
     useRouter: () => ({ replace: jest.fn(), push: jest.fn(), back: jest.fn() }),
 }));
 
+import { selectSatchelWindow } from '@/state/presenters/satchel-window.engine';
 import { CombatModeProvider } from '@/state/combat-mode';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { createAppStore, type AppStore } from '@/state/store';
@@ -68,10 +69,11 @@ function nextFightSignatures(store: AppStore) {
 }
 
 describe('SATCHEL — a brand-new run', () => {
-    it('is empty, with a bare dock: a run starts with no relic', () => {
-        const vm = selectInventoryViewModel(createAppStore({ adapter: createMemoryAdapter() }).getState(), {});
+    it('is empty, with a bare window: a run starts with no relic', () => {
+        const store = createAppStore({ adapter: createMemoryAdapter() });
+        const vm = selectInventoryViewModel(store.getState(), {});
         expect(vm.isEmpty).toBe(true);
-        for (const slot of vm.equipmentDock.slots) expect(slot.item).toBeNull();
+        for (const pane of selectSatchelWindow(store.getState().player).panes) expect(pane.item).toBeNull();
     });
 });
 

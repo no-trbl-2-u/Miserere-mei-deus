@@ -29,14 +29,10 @@ const mockEquipmentWeapon: InventoryItemRow = {
     set: { laneId: 'blood-price', name: 'Blood Price' },
     quantity: 1,
     rarity: 'common',
-    equipped: false,
-    wornLabel: null,
     actionLabel: 'EQUIP',
     description: 'A sturdy iron blade.',
     canUse: true,
     canDiscard: true,
-    replacePreview: null,
-    equipDelta: null,
 };
 
 const mockConsumable: InventoryItemRow = {
@@ -46,14 +42,10 @@ const mockConsumable: InventoryItemRow = {
     sub: null,
     quantity: 3,
     rarity: null,
-    equipped: false,
-    wornLabel: null,
     actionLabel: 'USE',
     description: 'Restores vitality.',
     canUse: true,
     canDiscard: true,
-    replacePreview: null,
-    equipDelta: null,
 };
 
 const mockMaterial: InventoryItemRow = {
@@ -63,14 +55,10 @@ const mockMaterial: InventoryItemRow = {
     sub: null,
     quantity: 5,
     rarity: null,
-    equipped: false,
-    wornLabel: null,
     actionLabel: 'USE',
     description: 'Raw metal for smithing.',
     canUse: false,
     canDiscard: true,
-    replacePreview: null,
-    equipDelta: null,
 };
 
 const mockQuestItem: InventoryItemRow = {
@@ -80,14 +68,10 @@ const mockQuestItem: InventoryItemRow = {
     sub: null,
     quantity: 1,
     rarity: null,
-    equipped: false,
-    wornLabel: null,
     actionLabel: 'USE',
     description: 'Opens forgotten doors.',
     canUse: false,
     canDiscard: false,
-    replacePreview: null,
-    equipDelta: null,
 };
 
 describe('ItemGrid: empty state', () => {

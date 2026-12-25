@@ -23,6 +23,7 @@ import {
 } from '@mechanics';
 
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
+import { wornRows } from '@/test-utils/wornRows';
 import { createAppActions } from '@/state/actions';
 import { createAppStore, type AppStore } from '@/state/store';
 import { PLAYER_TIER_PRESETS } from '@/state/dev/player-presets';
@@ -205,8 +206,8 @@ describe('grantAllRelics: every relic once, and worn for real', () => {
         expect(maxHp).toBe(20);
         expect(player.maxHealth).toBe(before.maxHealth + maxHp);
 
-        // The dock shows it in a trinket slot.
-        const dock = selectInventoryViewModel(store.getState()).equipmentDock.slots
+        // It sits in a relic position.
+        const dock = wornRows(store.getState().player)
             .filter((sl) => sl.key === 'relic').map((sl) => sl.item?.id ?? null);
         expect(dock).toContain('relic-crimson-circlet');
 

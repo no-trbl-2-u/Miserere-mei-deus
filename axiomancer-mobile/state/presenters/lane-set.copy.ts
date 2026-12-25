@@ -1,7 +1,6 @@
 /**
  * The words that name a lane's set of five: its three relics, its weapon and
- * its armor. Read by the item detail, the equipment dock and the post-combat
- * draft.
+ * its armor. Read by the item detail and the post-combat draft.
  */
 
 export function setWornLine(lane: string, worn: number, total: number): string {

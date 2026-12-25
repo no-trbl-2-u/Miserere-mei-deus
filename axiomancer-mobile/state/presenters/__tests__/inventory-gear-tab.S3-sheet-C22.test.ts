@@ -9,6 +9,7 @@
 import { describe, expect, it } from '@jest/globals';
 import { createCharacter, type Equipment, type Item } from '@mechanics';
 
+import { wornRows } from '@/test-utils/wornRows';
 import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 import { selectInventoryViewModel } from '@/state/presenters/inventory.engine';
@@ -73,6 +74,6 @@ describe('selectInventoryViewModel: the equipment tab badge (S3-sheet-C22)', () 
 
         expect(tab.count).toBe(3);
         expect(vm.items.map((r) => r.id).sort()).toEqual(['blade-b', 'ring-d', 'ring-e']);
-        expect(vm.equipmentDock.slots.filter((s) => s.item !== null)).toHaveLength(5);
+        expect(wornRows(state.player).filter((s) => s.item !== null)).toHaveLength(5);
     });
 });

@@ -1,5 +1,5 @@
 /**
- * The lane sets on screen: the item detail's set lines, the dock's leading set
+ * The lane sets on screen: the item detail's set lines, each worn set
  * and the draft's lane line, each string pinned.
  */
 
@@ -18,13 +18,8 @@ import {
 } from '@mechanics';
 
 import { CombatRewardsOverlay } from '@/components/combat/encounter/CombatRewardsOverlay';
-import { EquipmentDetailModal } from '@/components/inventory/EquipmentDetailModal';
-import { EquipmentDock } from '@/components/inventory/EquipmentDock';
 import { rewardCardVMs } from '@/state/presenters/combat-encounter.engine';
-import { selectEquipmentDetailViewModel } from '@/state/presenters/equipment-detail.engine';
-import { selectInventoryViewModel } from '@/state/presenters/inventory.engine';
 import {
-    dockSet,
     itemSetLines,
     ownedSets,
     pieceSet,
@@ -35,8 +30,6 @@ import { rollCombatRewardAction } from '@/state/combat/store-actions';
 import { createAppStore } from '@/state/store';
 import { HUE } from '@/theme/axm';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
-
-jest.mock('@/components/art/PlayerPortraitImage', () => ({ PlayerPortraitImage: () => null }));
 
 const CIRCLET = getRelicById('relic-crimson-circlet')!;
 const RUBY = getRelicById('relic-ruby-signet')!;
@@ -89,13 +82,7 @@ describe('item detail set lines', () => {
         expect(itemSetLines(playerWith([GREY_BLADE]), GREY_BLADE)).toBeNull();
     });
 
-    it('the detail card draws both lines', () => {
-        const store = storeWith([CIRCLET, BLADE, MAIL]);
-        const vm = selectEquipmentDetailViewModel(store.getState(), MAIL.id)!;
-        render(<EquipmentDetailModal vm={vm} onClose={() => {}} />);
-        expect(screen.getByTestId('equip-detail-set-line')).toHaveTextContent('Set: Blood Price, 3 of 5 worn');
-        expect(screen.getByTestId('equip-detail-set-next')).toHaveTextContent(NEXT_5);
-    });
+
 });
 
 describe('every worn set', () => {
@@ -197,35 +184,6 @@ describe('the set a piece is in', () => {
             { laneId: 'merciful', name: 'Merciful' },
         ]);
         expect(ownedSets(playerWith([GREY_BLADE]))).toEqual([]);
-    });
-});
-
-describe('the dock set', () => {
-    it('nothing counts without a relic of the lane', () => {
-        expect(dockSet(playerWith([BLADE, MAIL]))).toBeNull();
-    });
-
-    it('the lane with the most pieces leads', () => {
-        expect(dockSet(playerWith([RING, CIRCLET, BLADE, MAIL]))).toEqual({
-            laneName: 'Blood Price',
-            filled: 3,
-            total: 5,
-            a11yLabel: 'Set: Blood Price, 3 of 5 worn',
-        });
-    });
-
-    it('the dock draws the name and five pips', () => {
-        const vm = selectInventoryViewModel(storeWith([CIRCLET, BLADE, MAIL]).getState()).equipmentDock;
-        render(<EquipmentDock vm={vm} selectedRow={null} onSelectRow={() => {}} />);
-        expect(screen.getByTestId('equipment-dock-set-name')).toHaveTextContent('Blood Price');
-        expect(screen.getAllByTestId('equipment-dock-pip-filled')).toHaveLength(3);
-        expect(screen.getAllByTestId('equipment-dock-pip-empty')).toHaveLength(2);
-    });
-
-    it('the dock draws no set line when nothing counts', () => {
-        const vm = selectInventoryViewModel(storeWith([BLADE]).getState()).equipmentDock;
-        render(<EquipmentDock vm={vm} selectedRow={null} onSelectRow={() => {}} />);
-        expect(screen.queryByTestId('equipment-dock-set')).toBeNull();
     });
 });
 
