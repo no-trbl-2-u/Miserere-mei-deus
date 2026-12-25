@@ -54,3 +54,6 @@
 - Dove on turn 1 to start the clock, then stack MERCY, then Twin Mending + Call Back a Kindness to replay it. MERCY 20 burst: 60 to 14 VITAE in one foe turn (SEEN, shots 055-056). This is the strongest combination found so far.
 
 ## 16. Reward 5: second Offer of Peace (MERCY 8) over Studded Guard and Double-Edged.
+
+## 17. Reward 6: Blood for Blood (rare) over Draw the Fever and Gather Thistles
+- 36 damage for 12 VITAE; RADIANCE can turn the lost VITAE back into damage. Result: ? (not yet played).
