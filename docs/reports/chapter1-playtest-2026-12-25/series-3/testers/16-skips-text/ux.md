@@ -16,3 +16,6 @@ Delights: SKIP on every cutscene, one tap (shots/005). Combat opens with "drag a
 12. SEEN: quest banner truncates its text ("Ann Greave's brother ...") and gives no direction or marker to the Fishermen's Camp. A skipper wanders. Severity 3. Fix: map pin on the current quest node.
 13. SEEN (shots/025, hazard 2, ~17:3x): hazard die drags silently miss when the die row shifts as cards are staged; Unbroken Oath was APPLYed without its die (locked at 0/0), no warning, no undo. That cost the clear (17/27). Severity 3. Fix: warn on APPLY without die when a die is ready; allow un-apply before CONFIRM.
 14. SEEN (shots/025): goal 27 with 2 dice and 5-card board was not obviously reachable; no hint of odds. Severity 2.
+15. SEEN (shots/036, hazard 3): APPLY on "Read the Wind" (convert miss dice) did nothing when tapped even after a die drop; no message. Cost the clear (12/18). Severity 3.
+16. SEEN: hazard cards show die colour only by a tiny icon; purple/blue dice could not power the two red cards and nothing said why. Severity 2.
+17. SEEN (log ~17:2x-17:4x): finding the Fishermen's Camp took ~20 minutes of blind walking; quest banner names no place or direction, map nodes unreachable give no feedback. Severity 4 for a skipper.
