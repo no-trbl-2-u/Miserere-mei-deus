@@ -17,3 +17,4 @@
 ## More delights
 - Spare/Finish screen text is plain and strong (shot 117). The damage-by-card summary (shot 119) is useful.
 11. (sev 2, SEEN shots 114, 129, 135) Three different fights opened with the same hand (Repaid, Ward, Open Vein+, Siphon, Rose Wrap) and only the purple die. Fix: check the shuffle and die seed per fight.
+12. Hazard screen (Manor Road): APPLY button under a card does nothing until a die is on it, with no message; "Locked" + "CONJURED" dice appearing is unexplained. Sev 2. SEEN (log). Suggest: one line saying what APPLY does and why a die appeared.
