@@ -2911,3 +2911,32 @@
 {"t":"2026-12-25T12:44:58.063Z","screen":"/exploration","action":"tap","args":["324","543"]}
 {"t":"2026-12-25T12:45:00.319Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T12:45:00.574Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:45:05.229Z","screen":"/exploration","action":"tap","args":["86","370"]}
+{"t":"2026-12-25T12:45:07.992Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:45:08.289Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T12:45:09.649Z","screen":"/exploration","action":"wait","args":["600"]}
+{"t":"2026-12-25T12:45:10.305Z","screen":"/exploration","action":"wait","args":["600"]}
+{"t":"2026-12-25T12:45:10.397Z","screen":"/exploration","action":"tap","args":["17","281"]}
+{"t":"2026-12-25T12:45:13.161Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:45:18.428Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:45:18.788Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:45:22.406Z","screen":"/exploration","action":"note","text":"Road: High Pass"}
+{"t":"2026-12-25T12:45:22.457Z","screen":"/exploration","action":"tap","args":["86","370"]}
+{"t":"2026-12-25T12:45:25.223Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:45:25.458Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:45:30.174Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:45:30.244Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T12:45:31.027Z","screen":"/cutscene","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T12:45:31.792Z","screen":"/cache","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T12:45:32.574Z","screen":"/cache","action":"tap","args":["180","370"]}
+{"t":"2026-12-25T12:45:35.790Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:45:38.075Z","screen":"/cache","action":"note","text":"Cache: take goods"}
+{"t":"2026-12-25T12:45:38.095Z","screen":"/cache","action":"tap","args":["286","528"]}
+{"t":"2026-12-25T12:45:41.311Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:45:41.418Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:45:45.673Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:45:45.762Z","screen":"/exploration","action":"tap","args":["324","543"]}
+{"t":"2026-12-25T12:45:48.020Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:45:48.270Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:45:51.363Z","screen":"/exploration","action":"tap","args":["111","256"]}
+{"t":"2026-12-25T12:45:54.146Z","screen":"/exploration","action":"wait","args":["2000"]}
