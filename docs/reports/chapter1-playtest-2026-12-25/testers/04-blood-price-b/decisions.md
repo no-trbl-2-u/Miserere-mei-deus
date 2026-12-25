@@ -60,3 +60,6 @@
 - Options: Raised Stakes, Shared Wound, Binding Vow. Took Binding Vow. Again: probably.
 ## Town Gate (Brine-Widow 140)
 - Blood for Blood+ X=15 for 86 damage, then thorns/LEECH. Again: yes. Reward skipped (Forfeit Strike, Polished Shell, Shed the Shell).
+## Harbour Town shop (SEEN shots/121-125)
+- Cards: Bristling Blow, Siphon, Searing Mend, Collect the Debt, Scarred Resolve (all 6). Gear: Scavenger's Coat, Flame Guard, Wreck-Salvor's Harness (48). No Blood Price gear. Removed a Ward (5) to draw Blood for Blood more. Again: yes.
+- Smith: upgraded the second Blood for Blood (5 sh).
