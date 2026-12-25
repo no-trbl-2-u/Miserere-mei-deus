@@ -12,3 +12,4 @@
 - Reward pool: with the Suppliant Ring worn, every offer guarantees a Merciful card and often three; 3 of 9 screens offered any Blood Price card.
 - Coralback (L5 vs player 3): 156 to 151, 10 rounds. TETHER plus free SACRIFICE lines did 30 damage in one turn. Deck of 19 makes LEECH slower to find.
 - Bilge-Stalker (L6 vs player 4): 156 VITAE, 8 rounds, 170 to 151. Never in danger. VULNERABLE from two Words plus Uneven Trade stacked to +120%.
+- Elite The Wrecker (L9, 286 VITAE, player 4): 171 to 173 (ended higher than started, LEECH heals). About 10 turns. Elite is no threat to a LEECH deck; rewards are large (XP 162, two levels).
