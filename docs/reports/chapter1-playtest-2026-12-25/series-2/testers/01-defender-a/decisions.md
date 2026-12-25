@@ -17,3 +17,6 @@ Picked: Finish. Why: card offer + XP. Again: yes while the deck is thin.
 
 ## 6. Reward 2
 Options: Vigil, Steady Pulse (rare), Prickly Resolve (Defender). Picked: Prickly Resolve (persona). Doubt: Conviction has only The Open Hand (heals the foe) as a sink.
+
+## 7. Foothills hazard (puzzle, 60 s, goal FORCE+ESCAPE 19)
+Staged Iron Grip + red die, Sure Footing, both Breakneck Hauls (one powered, conjuring a blue die). Reached 18/19 ("94%"). Paid: 3 XP, two healing potions, nothing lost. Would do: power order differently; the draw only fires on APPLY, which I learned late.
