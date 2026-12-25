@@ -36,3 +36,6 @@
 - Open Vein + Slow Drip+ + Owed in Blood; ended by LEECH 23 per turn. 6 rounds.
 - Reward: Quiet Breath / Shared Wound / Blood for Blood. Took Blood for Blood (rare). Level 4: +1 Heart.
 - Correction: Mending Vestments counts toward the MERCIFUL set, not Blood Price (set bar 2 of 5). I wore it thinking it was Blood Price gear. Kept: HEAL gives GUARD.
+## Bridge Approach (Bilge-Stalker, 140)
+- Slow Drip+ and Rose Wrap, Blood for Blood X=12, Name Your Price X=21 under VULNERABLE, held Full Tally until it exceeded the foe VITAE. Win. Again: yes.
+- Reward: no Blood Price card; took nothing.
