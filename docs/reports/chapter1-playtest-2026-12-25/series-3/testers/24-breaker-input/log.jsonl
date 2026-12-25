@@ -3247,3 +3247,20 @@
 {"t":"2026-12-25T18:21:14.030Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T18:21:16.632Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T18:21:17.155Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:21:22.201Z","screen":"/exploration","action":"tap","args":["206","340"]}
+{"t":"2026-12-25T18:21:25.205Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T18:21:26.236Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:21:29.139Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:21:33.888Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:21:35.638Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:21:40.382Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:21:40.483Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T18:21:42.329Z","screen":"/cache","action":"note","text":"watchtower cache: took the goods"}
+{"t":"2026-12-25T18:21:42.360Z","screen":"/cache","action":"tap","args":["320","506"]}
+{"t":"2026-12-25T18:21:46.094Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:21:46.200Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T18:21:49.047Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T18:21:53.148Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:21:54.126Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:21:56.728Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:21:57.731Z","screen":"/exploration","action":"look","args":[]}
