@@ -1,0 +1,1 @@
+- Fights 1 and 2 (Quay-Crab, Coralback): no danger (158 VITAE kept 151 or more). Coralback ran long only because of no-die turns and Barnacle junk (fights.csv rows 1-2).

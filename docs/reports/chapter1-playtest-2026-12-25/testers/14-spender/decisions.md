@@ -8,3 +8,10 @@
 ## 3. Card reward 1
 - Options: Searing Mend, Brimming, Weight of Grace, take nothing.
 - Picked: Searing Mend. Why: Rose Wrap self-damage gives it something to heal and hit with. Result: ? (untested yet).
+## 4. Second road
+- Options: The Field Road (battle) or The South Fork (battle). Picked Field Road. No difference visible beforehand. Again: yes.
+## 5. Fight 2 lines
+- Only one die on turn 1: Vulnerable first, free Blow/Ward after. Turns with no matching die: all cards played free for small effects.
+- Leech (Siphon, Draw the Fever) ignored the foe's ward and finished it while the hand was full of Barnacle junk.
+## 6. Card reward 2
+- Options: Weight of Grace, Swelling Grace, Draw the Fever, take nothing. Picked Draw the Fever. Why: leech won both fights. Again: yes.
