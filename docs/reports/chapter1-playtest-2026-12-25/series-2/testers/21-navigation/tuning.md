@@ -5,3 +5,4 @@
 - Unfair-feeling (SEEN): 60s hazard timer starts before the card text can be read; staged cards with a die cannot be undone.
 - Money (SEEN, progress.csv): 215 shillings unspent at the end; villages offered little I wanted.
 - Note: level and deck-size columns were written by hand and are approximate (GUESS where they disagree with log.jsonl).
+- Update (SEEN): two more elites, Tithe-Collector (196 VITAE) and Glass-Boy (240), both first try with almost no VITAE lost. Forfeit Strike+ plus Vulnerable did 81 in one hit (220 to 139). Siphoning, leech and Steady Pulse keep VITAE full. Too easy.

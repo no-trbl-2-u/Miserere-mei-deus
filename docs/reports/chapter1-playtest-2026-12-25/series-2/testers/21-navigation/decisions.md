@@ -29,6 +29,7 @@
 - Options: keep sweeping or stop. Picked sweep of east, south-east, south-west, west ridge, windmill. Result: no camp; gold nodes not yet reached sit on dark roads. Again: yes, but stop sooner with a marker-less quest.
 
 ## How to play Chapter 1 my way
+0. A dark road is not a closed road: tap the next node along it. Camp is past the Wreck, the Moored Ship and the sea cave.
 1. Put BODY on every level.
 2. Fight anything; normal foes are safe with Wards up early and a paid attack each turn.
 3. Read a hazard before pressing FACE IT: the 60s clock is short.
@@ -37,3 +38,9 @@
 
 ## Lighthouse reward
 - Options: Siphoning Blade (heal 3 per DEAL) or keep Bulwark Mace. Picked blade: sustain for long fights and the boss.
+
+## After the lead's how-to sheet
+- Options: stand by "stuck" or retry. Picked retry: Wreck, Moored Ship, Sea Cave, camp, lighthouse. Result: steps 1 and 2 done. Again: yes; read lead messages sooner.
+- Moored Ship: rest or upgrade. Upgraded Blow (VITAE near full).
+- Sea cave reward: Mending Vestments to satchel, kept Bracing Coat; took no card.
+- Camp: wore Ruby Signet (empty slot).

@@ -1,18 +1,18 @@
 # Verdict
 
 - Fun: 6/10
-- Clarity: 3/10
+- Clarity: 2/10
 - Difficulty: 3/10
 
-**Outcome:** stuck at quest step 1 after about 2.3 hours. 14 fights won, 0 defeats, level 7.
+**Outcome:** stuck at quest step 3 after about 2.8 hours. 16 fights won (3 elites), 0 defeats, level 9. Steps 1 and 2 done.
 
-**What worked:** card and die combat has real choices; the node sheets and Narrator lines are good; hold-to-learn a node type is useful.
+**What worked:** card and die combat, momentum, big Forfeit Strike turns; node sheets and Narrator lines; hold-to-learn a node type; quest payouts feel good.
 
-**What failed:** "Find the men of the boat" names no place. No map marker. Tapping the quest card opens the journal, which names no place either. Dark roads ignore taps without saying why. The map has no names until you are next to a node, and no legend for node states.
+**What failed:** no quest marker or place names. The same "sealed" line covers far nodes, shut roads and my blocked keep road, so I cannot tell a bug from a rule. Holding the Paid Key, the west road still refused me.
 
-**Where I would have quit:** right after the Old Watchtower, when the last promising road held only treasure (about 1h55m).
+**Where I would have quit:** at the boat search (about 1h55m); again at the sealed keep road.
 
 **Top three changes**
-1. Mark the current quest target on the map, and pan to it when the quest card is tapped.
-2. On a sealed road, say what seals it ("Finish The Boat on the Rocks").
-3. Show node names and a legend (unused, used, sealed) on the map.
+1. Fix or explain the west road at step 3.
+2. Mark the quest target on the map and pan to it from the quest card.
+3. Give "far", "shut until X" and "nothing here" three different messages.

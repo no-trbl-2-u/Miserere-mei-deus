@@ -51,6 +51,8 @@
 
 | Lighthouse (step 2 done) | carry key to keep gate | Enoch Marrable: "the sea door under the keep"; quest card "Bring: The Paid Key" |
 
+| windmill with key (step 3) | keep gate | tracker "Ready to turn in"; no place; only road to the keep refuses me |
+
 ## Problems
 
 ## Delights
