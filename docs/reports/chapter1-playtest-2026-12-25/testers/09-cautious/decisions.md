@@ -28,3 +28,4 @@
 | 24 | Back Lanes hazard (need Force 18 and Escape 4 in 60 s) | stage all four, big dice on Iron Grip | reach both goals | timer ran out at 66%; -4 Vitae, +6 XP, two potions | would look for the APPLY order first |
 | 25 | Cliff Crossroads: west camp, hazard by the church, east fight | west camp | free work, no fight | my extra cutscene tap chose REST (+2 Vitae) instead of an upgrade | stop tapping when the scene ends |
 | 26 | strongbox: TAKE A CARD or TAKE THE GOODS (someone comes looking) | meant the card; got the goods (driver nth counted from 0, my slip) | caution | 2 healing potions, +12 shillings | would pick the card |
+| 27 | Tower switchbacks hazard (Force + Escape 17, 75 s): stage all or pick | drop the two "Pawn" cards (negative), APPLY draws, blue die on Scramble | negatives lower the total | cleared 100%, +15 XP, potion, shillings | yes |

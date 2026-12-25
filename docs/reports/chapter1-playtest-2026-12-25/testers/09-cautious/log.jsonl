@@ -2667,3 +2667,67 @@
 {"t":"2026-12-25T10:11:27.094Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T10:11:27.095Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:11:31.524Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:11:35.771Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:11:38.179Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:11:38.499Z","screen":"/exploration","action":"shot","args":["map","tower-road"],"file":"shots/128-map-tower-road.webp"}
+{"t":"2026-12-25T10:11:42.712Z","screen":"/exploration","action":"note","text":"hazard on the only road to the tower"}
+{"t":"2026-12-25T10:11:42.765Z","screen":"/exploration","action":"tap","args":["157","338"]}
+{"t":"2026-12-25T10:11:45.682Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:11:46.197Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:11:46.696Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T10:11:46.697Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T10:11:50.427Z","screen":"/hazard","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:11:50.457Z","screen":"/hazard","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:11:52.683Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:11:52.716Z","screen":"/hazard","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:11:54.937Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:11:54.966Z","screen":"/hazard","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:11:58.689Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:11:58.772Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:12:00.874Z","screen":"/hazard","action":"shot","args":["hazard","tower-switchbacks-intro"],"file":"shots/129-hazard-tower-switchbacks-intro.webp"}
+{"t":"2026-12-25T10:12:00.930Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T10:12:04.663Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:12:04.755Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:12:08.368Z","screen":"/hazard","action":"note","text":"stage all five: more cards, more total"}
+{"t":"2026-12-25T10:12:08.834Z","screen":"/hazard","action":"drag","args":["150","800","195","600","200"]}
+{"t":"2026-12-25T10:12:10.034Z","screen":"/hazard","action":"drag","args":["130","800","195","600","200"]}
+{"t":"2026-12-25T10:12:11.217Z","screen":"/hazard","action":"drag","args":["110","800","195","600","200"]}
+{"t":"2026-12-25T10:12:12.281Z","screen":"/hazard","action":"drag","args":["85","800","195","600","200"]}
+{"t":"2026-12-25T10:12:13.364Z","screen":"/hazard","action":"drag","args":["55","800","195","600","200"]}
+{"t":"2026-12-25T10:12:14.566Z","screen":"/hazard","action":"drag","args":["195","800","195","600","200"]}
+{"t":"2026-12-25T10:12:15.337Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:12:18.470Z","screen":"/hazard","action":"note","text":"Pawn cards subtract: unstage them"}
+{"t":"2026-12-25T10:12:18.930Z","screen":"/hazard","action":"drag","args":["45","560","100","800","200"]}
+{"t":"2026-12-25T10:12:19.997Z","screen":"/hazard","action":"drag","args":["45","560","100","800","200"]}
+{"t":"2026-12-25T10:12:20.770Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:12:23.280Z","screen":"/hazard","action":"drag","args":["120","560","100","800","200"]}
+{"t":"2026-12-25T10:12:24.466Z","screen":"/hazard","action":"drag","args":["110","800","195","600","200"]}
+{"t":"2026-12-25T10:12:25.236Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:12:28.520Z","screen":"/hazard","action":"note","text":"gold die on Break the Neck, purple on Sure Footing"}
+{"t":"2026-12-25T10:12:29.130Z","screen":"/hazard","action":"drag","args":["126","434","124","560","250"]}
+{"t":"2026-12-25T10:12:30.463Z","screen":"/hazard","action":"drag","args":["194","434","199","560","250"]}
+{"t":"2026-12-25T10:12:31.237Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:12:34.722Z","screen":"/hazard","action":"tap","args":["248","640"]}
+{"t":"2026-12-25T10:12:35.462Z","screen":"/hazard","action":"tap","args":["396","1"]}
+{"t":"2026-12-25T10:12:36.287Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:12:38.934Z","screen":"/hazard","action":"note","text":"APPLY draws"}
+{"t":"2026-12-25T10:12:38.967Z","screen":"/hazard","action":"tap","args":["126","640"]}
+{"t":"2026-12-25T10:12:39.733Z","screen":"/hazard","action":"tap","args":["196","640"]}
+{"t":"2026-12-25T10:12:41.475Z","screen":"/hazard","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:12:41.539Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:12:44.028Z","screen":"/hazard","action":"note","text":"stage Scramble, blue die"}
+{"t":"2026-12-25T10:12:44.500Z","screen":"/hazard","action":"drag","args":["245","800","195","560","200"]}
+{"t":"2026-12-25T10:12:45.306Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:12:48.846Z","screen":"/hazard","action":"note","text":"blue die on Scramble"}
+{"t":"2026-12-25T10:12:49.463Z","screen":"/hazard","action":"drag","args":["228","440","308","570","250"]}
+{"t":"2026-12-25T10:12:50.273Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:12:52.426Z","screen":"/hazard","action":"note","text":"17 of 17: CONFIRM"}
+{"t":"2026-12-25T10:12:52.468Z","screen":"/hazard","action":"tap","args":["340","788"]}
+{"t":"2026-12-25T10:12:56.229Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:12:56.304Z","screen":"/hazard","action":"shot","args":["hazard","tower-switchbacks-result"],"file":"shots/130-hazard-tower-switchbacks-result.webp"}
+{"t":"2026-12-25T10:12:56.370Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:12:59.917Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T10:13:00.394Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T10:13:00.395Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T10:13:04.931Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:13:05.496Z","screen":"/exploration","action":"look","args":[]}

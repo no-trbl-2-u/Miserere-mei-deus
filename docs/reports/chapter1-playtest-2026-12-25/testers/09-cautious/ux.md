@@ -24,3 +24,4 @@
 - [3] Combat: with 6 dice the tray wraps to two rows over the foe and the momentum line, and a staged card covers the foe's Vitae bar. SEEN shots 106 and staged-card-over-hp-bar. Fix: shrink dice, keep staged card below the bar.
 - [2] Camp: a tap meant for the last narration card landed on REST, which acts at once with no confirm (bug shot camp-rest-tap-through; +2 Vitae at near full). Fix: ignore input for a moment after a cutscene, or confirm REST.
 - [3] Combat: late fights show 6-7 dice in two rows; which die a staged card will accept is unclear until tried. Long turns of dragging die by die. SEEN shots 106, 119. Fix: tap card then tap die, or auto-fill.
+- [2] Hazard: the same APPLY/lock mechanic is not explained; negative cards look like normal cards. Once learned the second hazard was fair and fun (cleared with 26 s left). SEEN shots 129, 130.
