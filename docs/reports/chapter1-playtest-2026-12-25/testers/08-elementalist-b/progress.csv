@@ -1,4 +1,5 @@
 stop,level,health,money,deck,relics_and_gear
 start,1,158/158,0,"Blow x3, Draw the Fever, Siphon, Ward x2, Word x2, Rose Wrap","Opening Blade, Bracing Coat, Suppliant Ring"
 after-fight-1,1,158/158,6,"starting 10","Opening Blade, Bracing Coat, Suppliant Ring"
-after-fight-2,1,?,12,"starting 10 + 2 Barnacle","Opening Blade, Bracing Coat, Suppliant Ring"
+after-fight-2,1,158/158,12,"starting 10 + 2 Barnacle","Opening Blade, Bracing Coat, Suppliant Ring"
+after-fight-3,1,158/158,21,"starting 10 + 2 Barnacle","Opening Blade, Bracing Coat, Suppliant Ring"
