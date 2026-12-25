@@ -40,3 +40,5 @@
 - Goal Force+Escape 17. Staged cards, powered two with dice; 58%. Lost 2 VITAE, gained a second Greater Healing Potion and 13 XP. Hoarded it.
 ## Old Watchtower treasure
 - Goods (Greater Healing Potion, Flame Guard armor, +12 sh) over a card. Kept Bracing Coat on (Flame Guard rewards INFERNO, which I have none of).
+## Clifftop Chapel hazard
+- Risk route, Force 19 + Escape 1. Fell short (0%): -12 VITAE, scarred -5 max until rest; still got a Healing and a Minor Healing Potion. Would avoid risk routes next time.

@@ -19,3 +19,4 @@
 17. Screen: combat LOG (hidden under portrait button). The only place that says "a Barnacle cannot be played, spend a body die on a card to knock it off". The card says "utility"; trying to play it gives no on-screen refusal. Severity 4 (hand soft-locks; my VITAE fell 142 to 98 before I found it). Shot: shots fight10-log. Fix: put that sentence on the card and as a toast on refusal.
 18. Screen: village REST. Expected: once-per-visit means once. Happened: stepping to the next node and back gives another rest. Severity 1 (lets money buy full health; fine for a saver).
 19. Delight: defeat screen lists damage by card, and "what you carried is still yours" is clear (shots 163, 164).
+20. Screen: hazard (Clifftop Chapel). Force 14/19 and escape -2 showed "0% OF THE GOAL". Expected: partial percent. Severity 2. Shot: hazard3-result. Negative escape ("DEBT") also unexplained. Cards with negative meters are easy to stage and cannot be taken back.
