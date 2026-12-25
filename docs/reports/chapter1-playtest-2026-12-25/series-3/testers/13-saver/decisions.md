@@ -11,3 +11,7 @@
 ## 3. Third reward
 - Options: Steady Pulse (Global heal each turn), Spread the Mantle, Open Vein (SACRIFICE), nothing.
 - Picked: Steady Pulse. Only pick that adds health instead of spending it. Again: yes.
+## 4. Fourth reward: Hastened Reckoning / Rose Wrap / Thornwall -> none (MERCY, VITAE cost). Again: yes.
+## 5. Level 2 stat point
+- Options: HEART (+6 VITAE), BODY (+12 VITAE, DEAL), MIND (+6 VITAE, heals).
+- Picked: HEART. LEECH is my damage engine and scales with heart. Again: yes.

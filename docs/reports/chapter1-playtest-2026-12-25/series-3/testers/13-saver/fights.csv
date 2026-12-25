@@ -2,3 +2,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 Quay-Crab (Gallows Crossroads),1,10,158,158,6,win,0,"attacks small; one danger move",hand
 Coralback (Field Road),1,10,158,158,6,win,0,"minor; VULNERABLE and WARD 15 DANGER, never below 152",hand
 Net-Mender (Quay End),1,10,158,154,9,win,0,"easy; one accidental Rose Wrap cost 3 VITAE per turn",hand
+Coralback (Harbour Steps),1,11,158,155,10,win,0,"long but safe; Barnacle and UNBROKEN shed with a body die",hand
