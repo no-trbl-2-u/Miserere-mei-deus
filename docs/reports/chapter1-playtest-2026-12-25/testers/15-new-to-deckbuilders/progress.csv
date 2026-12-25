@@ -7,3 +7,4 @@ stop,level,health,money,deck,relics_and_gear
 "Crane Quay",2,"?/158",51,"+Shield Bash (13)","start gear; 1 healing potion, 2 greater healing potions"
 "Harbour Steps",2,"~167/170",63,"+Steady Pulse (14)","start gear; 1 healing potion, 2 greater healing potions"
 "Bridge Approach",2,"~170/170",78,"same 14","start gear; 1 healing potion, 2 greater healing potions"
+"Town Gate",3,"~167/170",93,"same 14","start gear; 1 healing potion, 2 greater healing potions; quest: The Saint Beneath"
