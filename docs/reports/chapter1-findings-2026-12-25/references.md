@@ -54,6 +54,12 @@ Every evidence file, log line, fight row and screenshot relied on, linked at its
 | [01 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv) rows 3-5 | F11 |
 | [01 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/0f07d0c/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/tuning.md) | F11 |
 
+## Evidence (S1), commit 6ccaffd
+
+| Source | Used by |
+|---|---|
+| [01 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/6ccaffd/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv) row 6 | F03 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |
