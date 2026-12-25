@@ -25,3 +25,6 @@
 23. Camp: turned in step 1; wore Ruby Signet (Blood Price relic, +5 Heart, Owed in Blood). Would repeat: core BP piece.
 24. Route back north via Moored Ship; Long Pier battle (Brine-Widow). Open Vein + Callus + VULNERABLE 70 + LEECH 15. Finished (not Spare) for XP and card. Would repeat.
 25. Card: Steady Pulse (HEAL global) over Quiet Breath / Collect the Debt. Level 4: +1 Heart.
+26. Route to lighthouse: map taps only move to linked nodes; walked back via the Wreck and pier to the Harbour Steps.
+27. Harbour Steps (Coralback): Callus free, Owed in Blood (signet), Open Vein, Siphon, Steady Pulse: LEECH 26. Best turn of the run.
+28. Reward: Cornered / Collect the Debt / Offer of Peace. Skipped to keep the deck lean.

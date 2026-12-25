@@ -6,3 +6,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Net-Mender",2,11,155,160,14,win,0,low,hand
 "Saltwick Swarm",2,12,162,156,12,win,0,med,hand
 "Brine-Widow",3,13,154,165,9,win,0,low,hand
+"Coralback",4,16,176,171,13,win,0,low,hand
