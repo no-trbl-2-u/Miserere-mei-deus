@@ -60,3 +60,6 @@
 49. SEEN. Hazard: a die dropped on a non-matching card silently returns; no colour mark on the dice vs card explains which fits. Failed 2 of 3 hazards on this. Sev 3.
 50. SEEN. Delights: manor writing: the innkeeper's candle "notes how far it burns each night and sends the sum to the keep. The guest is not told." / smith "names no price, and keeps his eyes on his hands."
 51. SEEN shots/151. Bought gear is not equipped and the shop does not say so. Sev 2.
+52. SEEN hazard result (chapel). "FELL SHORT 0% OF THE GOAL" although Force 7 of 19 was on the board. Sev 2.
+53. SEEN. "SCARRED: -5 MAX VITAE UNTIL YOU REST" is clear.
+54. SEEN. After ~2 hours the screen gives no pointer to the chapter's end: the only errand is "Find the men of the boat" though the wreck is cleared; "The Saint Beneath" and "The Paid Key" cards only say LEAVE. Sev 4 (I do not know what to do).
