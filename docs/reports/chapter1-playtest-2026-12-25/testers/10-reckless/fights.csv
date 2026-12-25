@@ -1,16 +1,17 @@
 foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
-Quay-Crab,1,10,158,155,6,win,0,1,hand
-Coralback,1,11,158,155,7,win,0,1,hand
-Net-Mender,1,12,157,158,6,win,0,1,hand
-Quay-Crab,1,13,158,151,3,win,0,1,hand
-Net-Mender,2,15,168,161,5,win,0,1,hand
-Saltwick Swarm (elite),2,15,169,170,9,win,0,2,hand
-Brine-Widow,3,15,170,170,8,win,0,1,hand
-Coralback (Harbour Steps),3,16,170,170,6,win,0,1,hand
-Bilge-Stalker,3,17,162,165,5,win,0,1,hand
-Brine-Widow (Town Gate),3,18,165,163,7,win,0,1,hand
-Quay-Crab (South Fork),4,18,163,166,5,win,0,1,hand
-The Half-Taken (elite),4,18,164,160,16,win,0,2,hand
-Coralback (Upper Town),4,18,159,175,10,win,0,1,hand
-Bilge-Stalker (Cliff Crossroads),4,18,168,190,9,win,0,1,hand
-The Glass-Boy (elite),5,18,183,187,14,win,0,2,hand
+Quay-Crab,1,?,158,155,?,win,0,1,hand
+Coralback,1,?,?,?,?,win,0,1,hand
+Net-Mender,1,?,?,?,?,win,0,1,hand
+Quay-Crab,1,?,?,?,?,win,0,1,hand
+Net-Mender,2,?,?,?,?,win,0,1,hand
+Saltwick Swarm (elite),2,?,?,?,?,win,0,2,hand
+Brine-Widow,3,?,?,?,?,win,0,1,hand
+Coralback (Harbour Steps),3,?,?,?,?,win,0,1,hand
+Bilge-Stalker,3,?,?,?,?,win,0,1,hand
+Brine-Widow (Town Gate),3,?,?,?,?,win,0,1,hand
+Quay-Crab (South Fork),4,?,?,?,?,win,0,1,hand
+The Half-Taken (elite),4,?,164,163,?,win,0,2,hand
+Coralback (Upper Town),4,?,?,?,?,win,0,1,hand
+Bilge-Stalker (Cliff Crossroads),4,?,168,?,?,win,0,1,hand
+The Glass-Boy (elite),5,?,183,?,?,win,0,2,hand
+The Saint Beneath (boss),6,?,238,?,?,unfinished: stopped by order,0,?,hand

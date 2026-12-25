@@ -18,3 +18,6 @@
 ## B4 Elite The Half-Taken gives no XP [sev 3, or GUESS: intentional]
 - Steps: note XP on South Fork victory ("62 XP to level 5"), then beat The Half-Taken.
 - Expected: XP rises. Actual: victory screen lists Shillings +24 only, still "62 XP to level 5". SEEN shots/122, shots/reward half-taken-xp.
+
+## Correction to B2
+Probably not a bug (GUESS): later tests showed taps on non-adjacent nodes do nothing silently. Treat as ux #11.

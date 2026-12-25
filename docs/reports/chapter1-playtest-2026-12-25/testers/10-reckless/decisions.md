@@ -33,3 +33,12 @@ Notes: MERCY (Offer of Peace, The Open Hand) heals the foe, then bursts for twic
 Correction: decision 7 ("committed") was wrong. No level point applied until level 6, when I spent all 4 on BODY (+48 max VITAE).
 | 26 | Tower reward Siphoning Blade | wear / satchel | wear | heal on attack | worn | yes |
 | 27 | Mirror Brooch (quest) | wear / satchel | satchel | Circlet suits attack | kept Circlet | yes |
+| 28 | Boss The Saint Beneath | fight / turn back | fight | persona | unfinished (stop order) | yes |
+
+## How to play Chapter 1 my way
+1. Fight every road. No rest. Upgrade instead.
+2. Take attack cards. Offer no-attack rewards "Take Nothing".
+3. Play Word first (Vulnerable), then the biggest hit.
+4. MERCY: stack it early; it heals the foe first, bursts for double on the third foe turn. Skip it on the last turn.
+5. Siphoning Blade (tower) and Crimson Circlet (Half-Taken) suit attacking.
+6. Ascend: scroll inside the upper panel to reach COMMIT.
