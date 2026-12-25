@@ -6,3 +6,5 @@
 - [2] Fight: with no die left, dragging a card up plays its FREE line at once; with dice left it only stages. Two behaviours for one gesture. Expected: one. (log, fight 3 turn 4)
 - [1] Fight: END did not register on the first tap twice right after a FREE play (fight 3, turns 5 and 7). Cause not known (GUESS: tap during card animation).
 - [2] Harness/card hand: a drag near an overlapped card repeatedly played Rose Wrap (a global that costs VITAE) instead of the card meant (fights 3,5,7).
+- [3] Hazard puzzle (the Wreck): 60 s clock, unfamiliar card faces, no explanation of what the reroll/draw effects will do before committing. 25/27 and fell short (SEEN shots/022, log). Expected: read the board before the clock starts. Fix: start the clock on the first drag; show a die-reroll preview.
+- Delight: falling short cost nothing and still paid XP and a potion.

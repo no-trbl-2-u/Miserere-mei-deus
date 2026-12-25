@@ -4,3 +4,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Net-Mender",1,10,158,156,8,won,0,low,hand
 "Quay-Crab (crane quay)",1,11,156,156,8,won,0,low,hand
 "Net-Mender (pier)",1,11,158,158,8,won,0,low,hand
+"the wreck (hazard)",1,11,158,158,1,lost,0,low,hand

@@ -1,3 +1,4 @@
 # Tuning
 - Fights 1-2 (fights.csv rows Quay-Crab 5r, Coralback 7r): never in danger (min VITAE 151/158). Body 3 makes Blow weak (3-5 dmg); LEECH carries, so fights run long with little risk (GUESS: boring at level 1).
 - Level 1 fights (fights.csv rows 1-4, 5-8 rounds): VITAE never under 147/158. Siphon+LEECH plays itself: after one LEECH card, the fight is waiting (rows 3 and 4). Too easy and slow (SEEN in log, turns with only FREE lines).
+- Hazard fight row 'the wreck': 25/27 (92%) fell short with 'Nothing lost' while still paying +3 XP and a potion: failure has no teeth.
