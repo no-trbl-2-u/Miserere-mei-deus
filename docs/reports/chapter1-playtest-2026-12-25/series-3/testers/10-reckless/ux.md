@@ -17,3 +17,4 @@
 - [2] Shop remove list: the LEAVE THE SHOP button overlaps the card rows (Mended Wrath, Blood for Blood+), risk of a wrong tap. SEEN shot village-remove-card. Fix: scroll area above the button.
 - [3] Rest screen: one stray tap (advancing the arrival cutscene) took REST at once, no confirm. I meant to upgrade. SEEN at the Cliff Road, shot rest cliff-road. Fix: confirm the rest, or ignore taps for a moment after a cutscene.
 - [2] Delight/surprise: rest says an elite came back ("The Cave Choir is back at The Sea Cave").
+- [3] Hazard "0% of the goal" though FORCE was 13/19 and ESCAPE met. SEEN hazard3 fell-short. Expected partial percent (the earlier hazard said 66%). Fix: show the real percentage.
