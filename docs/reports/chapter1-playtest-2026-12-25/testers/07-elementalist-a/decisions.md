@@ -29,3 +29,9 @@ Picked Harbour Steps (toward the sea, quest is a boat). Fight 4 (Coralback level
 
 ## 10. Reward 4: Hastened Reckoning / Blood for Blood / Turn the Blow / nothing
 No Elementalist. Took nothing (keep deck small, more Siphon draws). Again: yes.
+
+## 11. Fight 5 (Bilge-Stalker, level 5, 105)
+Steady Pulse (blue die, permanent) on turn 2, Siphon each time it showed, saved burst for stacked vulnerable. Momentum surge gave a ghost die. Win.
+
+## 12. Reward 5: Salve / Barbed Wall / Siphon
+Took second Siphon (leech engine). No Elementalist. Again: yes.
