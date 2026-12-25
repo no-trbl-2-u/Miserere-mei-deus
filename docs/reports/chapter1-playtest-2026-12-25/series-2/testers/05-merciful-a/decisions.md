@@ -27,3 +27,4 @@
 25. Back Lanes hazard: APPLY taps on staged cards did not lock; totalled 10/18 and confirmed near time-out.
 26. Reward 12: Kind Cut (MERCY 6, DEAL 2, DRAW 1), cheap MERCY for Absolve.
 27. Cliff Road rest at full HP: upgraded one Absolve at Dawn.
+28. Glass-Boy elite: TANGLE and UNKNOWN intents; kept Mending Vestments over Scavenger Coat; reward Steady Pulse. Open Hand x2 with 10 Conviction finished it.

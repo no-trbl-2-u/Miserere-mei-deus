@@ -3,3 +3,4 @@
 - Elite Cave Choir (147 VITAE, level 5 vs my 2): 7 rounds, never below 156. Rose Wrap THORNS + LEECH + MERCY burst outran it; elite threat low for this build.
 - Anvil HONE at 3 shillings is far too cheap: 27s turned all four dice from 3 miss (4 on gold) to 1 miss (SEEN shot 100 and log). Recommend price ramp or cap.
 - Coralback x2 (140 VITAE) took 7-8 rounds with 2 permanent Absolve at Dawn: long but never dangerous.
+- Elite Glass-Boy (240 VITAE, L7): 8 rounds, never below 185/194. Heals from MERCY/Kind Cut and thorns made it safe. Open Hand heals the foe at full (100 after cast) which reads as self-defeating.
