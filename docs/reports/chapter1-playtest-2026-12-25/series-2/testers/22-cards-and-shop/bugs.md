@@ -10,3 +10,6 @@
 - Steps: fight 1 round 7: Word with heart die, Ward with banked red die, Blow with mind die.
 - Expected: GHOST die (chain heart, body, mind).
 - Actual: "no momentum", no extra die (SEEN 064). GUESS: a banked die does not count, or the Barnacle play breaks it. Not documented on screen.
+
+## B3 (question) Village card shop shows 5 offers
+docs/game-model.md says three cards per village; screen shows "1 of 5" (SEEN 172-180). Gear counter shows 3 pieces (doc: two, plus Harness in the harbour town = 3: consistent).

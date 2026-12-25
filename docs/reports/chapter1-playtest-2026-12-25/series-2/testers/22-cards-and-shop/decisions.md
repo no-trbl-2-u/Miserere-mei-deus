@@ -12,3 +12,4 @@
 | 9 | reward 5: Absolve at Dawn / Shared Mending / Open Vein (rare) | Open Vein | rare; LEECH synergy | ? | ? |
 | 10 | level 3 point | BODY | damage | - | yes |
 | 11 | reward 6: Absolve at Dawn / Briar Surge / Draw the Fever / nothing | nothing | keep deck at 14 | - | yes |
+| 12 | Harbour Town 63 sh: Mace 40 / Staff 40 / Harness 40; 5 cards at 6; remove 5; anvil | Mace, remove 1 Blow, Searing Mend, upgrade Draw the Fever, HONE body die | Mace special GUARD 6 vs unused Conviction; thin deck; heal+damage card | 4 sh left, could not afford rest (6) | yes, but rest first if hurt |

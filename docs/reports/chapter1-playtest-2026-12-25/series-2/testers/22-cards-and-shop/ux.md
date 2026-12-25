@@ -31,3 +31,10 @@ Sev 1-4 (4 worst). SEEN = screenshot or log.
 | 15 | combat, staged card | easy unstage | dragging down does not unstage; tapping the card does; no hint (SEEN) | 2 | 109 | ✕ on the staged card |
 | 16 | reward after long flavour text | TAKE CARD visible | button below the fold; cards look like the end of the screen (SEEN 112) | 2 | 112 | pin the two buttons |
 | 17 | level up | what each stat changes | only numbers and MAX VITAE delta after tapping +; no mention of damage/guard/status scaling (SEEN 132) | 3 | 132 | one line per stat |
+| 18 | shop card tab | read a card before buying | art and one line only; no FREE line, no type, no rarity, no keyword gloss, tap and hold do nothing (SEEN 172-180) | 3 | 172, 180 | same inspect view as combat |
+| 19 | shop card tab | know how many offers and see them side by side | one card at a time, 5 offers ("1 of 5"), drag stops, only side peek taps move it (SEEN) | 2 | 174 | list or arrows |
+| 20 | shop remove | see the card and confirm | name-only list, one tap removes, no confirm, list sits under LEAVE button (SEEN 185) | 3 | 185 | card preview + confirm; "REMOVE Blow for 5?" |
+| 21 | shop gear | buying gear asks to wear it | "SOLD" only; the Mace stays unworn until found in the satchel below the fold (SEEN 197) | 2 | 197 | "Wear now?" |
+| 22 | anvil exit | one clear way out | "TAKE THEM AND GO" and "LET THE COALS DIE", then a summary and "PAY AND POCKET THEM" after coins already left the purse (SEEN 194, 195) | 2 | 194 | "Done" / "Undo changes" |
+
+- Delighted: anvil explains MANA/BOON/MISS in one line (SEEN 189); upgrade screen shows DEAL 5 → 7 before paying (SEEN 190); shop purse and VITAE always on top.
