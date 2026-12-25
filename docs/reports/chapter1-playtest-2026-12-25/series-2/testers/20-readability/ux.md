@@ -58,3 +58,9 @@ With a banked die the row has five 62px cubes and a "BANKED +1" label about 8px 
 
 ## 16. Chronicle lines read "a foe falls." for every fight (sev 2) SEEN
 Memoir/CHRONICLE: each entry "FELLED <FOE>" + "a foe falls." with no difference (screen after Coralback). Also a tooltip box "COMBAT - ENDED: a fight you won. the entry reads felled or spared..." reads like an internal description. Fix: foe-specific line; rewrite the tooltip.
+
+## 17. APPLY overlaps the momentum chip; tap opens a gloss instead (sev 2) SEEN
+Screen: combat with a staged card. APPLY sits where "no momentum (i)" sits after it is applied, and while the die-applied animation plays the first APPLY tap is ignored. Repeated taps open the MOMENTUM gloss. Fix: move momentum chip; queue the tap.
+
+## Delighted
+- Spare summary is excellent: damage by card with plays, best card, journal line (shot 145).
