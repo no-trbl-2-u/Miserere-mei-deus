@@ -79,3 +79,6 @@ Emptied the hand each turn; Vigil+ and Offer of Peace stacked MERCY to 16; Open 
 
 ## D26 Reward 9: Scarred Resolve / Draw In / Deep Well
 Picked: Deep Well. Why: the only healing one; which card was Merciful was not shown (GUESS).
+
+## D27 Hazard Clifftop Chapel (Force 19, Escape 1)
+Fell short: -12 VITAE, -5 max until rest, +10 XP, minor potion. Again: no; avoid hazards, they are not worth it at this skill.

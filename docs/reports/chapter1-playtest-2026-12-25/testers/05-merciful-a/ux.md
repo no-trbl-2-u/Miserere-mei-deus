@@ -48,3 +48,6 @@ Saw only points and stats; the confirm button needed a drag. Screenshot: shots/0
 Back lanes, 12/18 force. Screenshots shots/069-hazard-backlanes-result.webp.
 
 ## U16 Crash-report screen has no close or back button (sev 3). Browser back did nothing; needs reload. shots/079.
+
+## U17 Hazard result "0% of the goal" after filling about half the Force meter; the escape requirement zeroing the score is not explained (sev 3). shots/085-hazard-chapel-result.webp
+## U18 Three timed hazards: all failed. Drag + tiny overlapping cards cost most of the 60 s (sev 4 for this tester)
