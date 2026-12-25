@@ -268,7 +268,8 @@ async function walk(page) {
     check(typeof refusal === 'string' && refusal.length > 0, `relic onto WEAPON is refused: "${refusal}"`)
     check(JSON.stringify(await relicIds(page)) === JSON.stringify([RING.id, BROOCH.id, BELT.id]), 'the refused drop changes nothing')
 
-    await drag(page, 'dock-slot-relic-2', 'inventory-scroll')
+    // Everything is worn now, so there is no grid to aim at: aim at the list's whole area.
+    await drag(page, 'dock-slot-relic-2', 'satchel-drop-zone')
     check(JSON.stringify(await relicIds(page)) === JSON.stringify([RING.id, BROOCH.id, null]), 'Belt dragged onto the satchel is taken off; only RELIC III empties')
 
     // A refused pane stays outlined for a moment; wait it out before counting.

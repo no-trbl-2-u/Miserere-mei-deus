@@ -16,6 +16,10 @@ import {
     isEquipment,
     isMaterial,
     isQuestItem,
+    armorLibrary,
+    getCardLane,
+    relicLibrary,
+    weaponLibrary,
     type Character,
     type Equipment,
     type GameStore,
@@ -92,6 +96,8 @@ export interface InventoryItemRow {
     sub: string | null;
     /** Stack size — always 1 for non-stackable items. */
     quantity: number;
+    /** The set a piece belongs to, or `null`. Optional (sparse): fixtures may omit it. */
+    set?: { laneId: string; name: string } | null;
     /**
      * Always `null`: equipment (the signet relics) carries no rarity, so the
      * rarity-shine affordance renders "no shine".
@@ -264,12 +270,6 @@ export interface InventoryViewModel {
      */
     sectionHeader: string;
     /**
-     * Per-category section labels, in the order categories appear on
-     * the screen. Lives on the presenter so the view layer carries no
-     * literal copy.
-     */
-    categoryHeaders: Record<InventoryCategory, string>;
-    /**
      * Paper-doll Equipment Dock above the tabs.
      * Computed from the full inventory (independent of active-tab
      * filter) so the dock keeps showing worn slots regardless of
@@ -293,16 +293,6 @@ const TAB_ORDER: readonly InventoryTab[] = [
 // PURSE is the canonical money-container word (blacksmith/rest/village).
 const SECTION_HEADER = 'SATCHEL · PURSE';
 const PURSE_LABEL = 'PURSE';
-const CATEGORY_HEADERS: Record<InventoryCategory, string> = {
-    // Every header echoes its own tab — GEAR → '✠ GEAR & GIRDING', PHIALS →
-    // '✠ PHIALS & SOPS', and so on. The equipment header names the goods, not
-    // their state: the list includes everything carried unworn, and the per-row
-    // WORN badge is the only claim about what is on the body.
-    equipment: '✠ GEAR & GIRDING',
-    consumable: '✠ PHIALS & SOPS',
-    material: '✠ STUFF',
-    quest: '✠ SEALED',
-};
 
 const TAB_LABELS: Record<InventoryTab, string> = {
     // GEAR names the filter (equipment), not a state (equipped) the filter
@@ -387,6 +377,36 @@ function grantsSignatureName(item: Item): string | null {
 /** The terse effect line of a weapon or armor, or `null` for anything else. */
 function effectLineFor(item: Item): string | null {
     return isEquipment(item) ? equipmentEffectLine(item.effect) : null;
+}
+
+function setFor(item: Item): InventoryItemRow['set'] {
+    const laneId = isEquipment(item) ? pieceSet(item) : null;
+    const lane = laneId === null ? undefined : getCardLane(laneId);
+    return lane === undefined ? null : { laneId: lane.id, name: lane.name };
+}
+
+/** Each piece's place in its library, weapons first, then armor, then relics. */
+const LIBRARY_PLACE: ReadonlyMap<string, number> = new Map(
+    [...weaponLibrary, ...armorLibrary, ...relicLibrary].map((piece, i) => [piece.id, i]),
+);
+/** The grid's order of kinds; anything that is not gear comes after. */
+const GRID_KINDS: readonly string[] = [SLOT_LABELS.weapon, SLOT_LABELS.armor, SLOT_LABELS.relic];
+
+/**
+ * The rows the satchel lists: what is carried, not worn (a worn piece is in
+ * the slots above). Weapons, then armor, then relics, each in library order;
+ * everything else keeps the order it is held in.
+ */
+function carriedRows(rows: readonly InventoryItemRow[]): InventoryItemRow[] {
+    const kind = (row: InventoryItemRow): number => {
+        const i = row.sub === null ? -1 : GRID_KINDS.indexOf(row.sub);
+        return i === -1 ? GRID_KINDS.length : i;
+    };
+    const place = (row: InventoryItemRow): number =>
+        row.category === 'equipment' ? LIBRARY_PLACE.get(row.id) ?? LIBRARY_PLACE.size : 0;
+    return rows
+        .filter((row) => !row.equipped)
+        .sort((a, b) => kind(a) - kind(b) || place(a) - place(b));
 }
 
 function quantityFor(item: Item): number {
@@ -485,6 +505,7 @@ function buildRows(state: GameStore, pickedRow: DockRowId | null = null): Invent
             category: cat,
             sub: subFor(item),
             quantity: quantityFor(item),
+            set: setFor(item),
             rarity: rarityFor(item),
             equipped,
             wornLabel: wornLabelFor(item, equipped),
@@ -641,7 +662,7 @@ export function selectInventoryViewModel(
 ): InventoryViewModel {
     const inventory = state.player?.inventory ?? [];
     const selectedRow = localUi.selectedRow ?? null;
-    const rows = buildRows(state, selectedRow);
+    const rows = carriedRows(buildRows(state, selectedRow));
     const tabs = buildTabs(rows);
     // A picked row lists gear, whatever tab was up; a picked tab that is no
     // longer shown falls back to the gear.
@@ -667,7 +688,6 @@ export function selectInventoryViewModel(
         isEmpty: rows.length === 0,
         emptyMessage: EMPTY_MESSAGE,
         sectionHeader: SECTION_HEADER,
-        categoryHeaders: CATEGORY_HEADERS,
         equipmentDock: buildEquipmentDock(state.player, selectedRow),
     });
 }

@@ -155,3 +155,9 @@ Defaults taken under the loop:
 - On Phials, Sealed or Stuff the set row dims but still answers: a press goes back to the gear with that filter.
 - The satchel no longer draws the B-05 vellum tabs; `LOOKS['B-05']` and `HUE.vellumInkQuiet` are left for 336.6.
 - `act1-walk-e2e.mjs` taps the Phials tab before it drinks.
+
+- The satchel's `items` hold carried pieces only; ask `equipmentDock.slots` or `player.equipment` what is worn.
+- Until 336.5, a tapped phial or sealed thing opens the old expanded card above the grid.
+- With nothing carried the grid gives way to "nothing in the satchel.", so `inventory-scroll` is absent; aim a walk at `satchel-drop-zone`.
+- A cell stops growing at 72 points and the grid is centred on a wide window.
+- The row fields `equipped` and `wornLabel`, and ItemCard's badges, are no longer drawn in the satchel and are left for 336.6.
