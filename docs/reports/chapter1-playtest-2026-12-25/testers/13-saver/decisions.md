@@ -16,3 +16,5 @@
 - Reward: Open the Wound / Briar Surge / Loose the Barbs / nothing. Nothing.
 ## Fight 5: Quay-Crab (81) - Spare or Finish
 - Options: Spare / Finish. Picked Spare. Happened: +14 shillings and a free upgrade (Blow to Blow+), no card added. A saver's dream: more money, deck same size. Again: yes, always.
+## Fight 6: Net-Mender (81)
+- Banked die, free plays on a blank roll, finished with Draw the Fever. Win, level 2. Took no card.

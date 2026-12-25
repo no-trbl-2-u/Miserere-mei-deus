@@ -10,3 +10,4 @@
 8. Update to 7: the wheel moved only after a red card (Draw the Fever); grey cards never light it (SEEN, fight 4 turn 3 wheel). Also Rose Wrap (drains own VITAE) entered play by accident 3 times through hand overlap.
 9. Delight: "Mercy pays: Blow becomes Blow+" and the Spare/Finish choice (shots/075, 076); the damage-by-card table is very clear.
 10. Screen: Spare/Finish. Expected: some hint of what each pays. Happened: no hint. Severity 1. GUESS that Finish pays a card reward.
+11. Screen: combat vs Net-Mender. LEECH status disappeared between turns with no visible message (leech 10t/10 gone, shots/083; again turn after leech 6t/6). Expected: a line saying the foe cleansed it. Severity 2. GUESS: the foe's mend move.
