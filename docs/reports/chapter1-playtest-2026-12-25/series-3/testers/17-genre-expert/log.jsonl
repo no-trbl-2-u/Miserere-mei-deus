@@ -3029,3 +3029,26 @@
 {"t":"2026-12-25T18:12:19.176Z","screen":"/exploration","action":"pinch","args":["195","300","0.6"]}
 {"t":"2026-12-25T18:12:22.442Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T18:12:22.611Z","screen":"/exploration","action":"shot","args":["map","keep-gate"],"file":"shots/108-map-keep-gate.webp"}
+{"t":"2026-12-25T18:12:36.483Z","screen":"/exploration","action":"tap","args":["163","331"]}
+{"t":"2026-12-25T18:12:38.062Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:12:38.246Z","screen":"/exploration","action":"note","text":"boss at full VITAE"}
+{"t":"2026-12-25T18:12:38.407Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:12:43.140Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:12:45.155Z","screen":"/cutscene","action":"shot","args":["cutscene","saint"],"file":"shots/109-cutscene-saint.webp"}
+{"t":"2026-12-25T18:12:45.165Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T18:12:46.585Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:12:46.613Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T18:12:48.035Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:12:48.065Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T18:12:49.480Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:12:49.512Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T18:12:50.930Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:12:50.962Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T18:12:52.383Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:12:52.417Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T18:12:56.133Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:12:56.213Z","screen":"/combat-encounter","action":"shot","args":["fight-start","saint-beneath"],"file":"shots/110-fight-start-saint-beneath.webp"}
+{"t":"2026-12-25T18:12:58.153Z","screen":"/combat-encounter","action":"driver-error","error":"no visible text \"ENTER COMBAT\"","line":"tap \"ENTER COMBAT\"; wait 4000; see; look"}
+{"t":"2026-12-25T18:12:59.807Z","screen":"/combat-encounter","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:13:03.559Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:13:07.246Z","screen":"/combat-encounter","action":"look","args":[]}
