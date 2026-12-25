@@ -1430,3 +1430,40 @@
 {"t":"2026-12-25T17:29:00.693Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T17:29:02.964Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T17:29:03.138Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:29:15.335Z","screen":"/exploration","action":"tap","args":["224","350"]}
+{"t":"2026-12-25T17:29:17.622Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:29:21.200Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:29:25.924Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:29:28.065Z","screen":"/travel","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:29:31.793Z","screen":"/travel","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:29:33.805Z","screen":"/travel","action":"tap","args":["STAY"]}
+{"t":"2026-12-25T17:29:37.575Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:29:37.688Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:29:39.965Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:29:40.134Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:29:41.960Z","screen":"/exploration","action":"tap","args":["229","459"]}
+{"t":"2026-12-25T17:29:44.234Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:29:46.970Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:29:49.248Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:29:49.513Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:29:52.433Z","screen":"/exploration","action":"note","text":"back to Sea Cave: camp road hangs off it"}
+{"t":"2026-12-25T17:29:52.488Z","screen":"/exploration","action":"tap","args":["166","439"]}
+{"t":"2026-12-25T17:29:57.268Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:29:57.639Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:29:59.338Z","screen":"/exploration","action":"tap","args":["229","459"]}
+{"t":"2026-12-25T17:30:01.697Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:30:03.404Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:30:08.128Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:30:09.706Z","screen":"/cutscene","action":"shot","args":["quest","camp-scene"],"file":"shots/070-quest-camp-scene.webp"}
+{"t":"2026-12-25T17:30:09.780Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:30:13.502Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:30:13.577Z","screen":"/quest","action":"shot","args":["quest","camp"],"file":"shots/071-quest-camp.webp"}
+{"t":"2026-12-25T17:30:15.187Z","screen":"/quest","action":"note","text":"turn in step 1: Ruby Signet (Blood Price quest relic)"}
+{"t":"2026-12-25T17:30:15.275Z","screen":"/quest","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T17:30:19.011Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:30:21.462Z","screen":"/item-reward","action":"shot","args":["quest","ruby-signet"],"file":"shots/072-quest-ruby-signet.webp"}
+{"t":"2026-12-25T17:30:21.520Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T17:30:25.246Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:30:28.683Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T17:30:32.411Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:30:32.488Z","screen":"/quest","action":"look","args":[]}

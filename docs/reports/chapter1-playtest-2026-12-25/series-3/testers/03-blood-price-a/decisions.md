@@ -22,3 +22,4 @@
 20. Sea Cave elite (Saltwick Swarm, on the only road to the camp). Rose Wrap PAID (THORNS), triple LEECH turn (12-14) and waited it out. Won at 156 VITAE. Would repeat.
 21. Elite reward: Steady Pulse / Open Vein / Absolve at Dawn. Took Open Vein (first SACRIFICE card; feeds Callus).
 22. Level 3: +1 Heart again (LEECH).
+23. Camp: turned in step 1; wore Ruby Signet (Blood Price relic, +5 Heart, Owed in Blood). Would repeat: core BP piece.
