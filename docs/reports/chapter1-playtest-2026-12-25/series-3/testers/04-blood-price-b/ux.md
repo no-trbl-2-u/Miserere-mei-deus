@@ -13,3 +13,4 @@
 7. (sev 2) Hazard: dice carry no colour label and the card list does not say which die colour powers which card; with a 60 s clock I could not work it out (SEEN shots/037-hazard-wreck-board.webp). Fix: colour the card's die slot.
 8. (sev 3) Combat: TANGLE message and staged card: after a FREE line was refused the staged card stayed up with no APPLY button, only the X; took a look to understand. Fix: auto-return the card.
 9. (sev 2) Combat: a momentum glossary modal opened on an ordinary END-area tap during the fight (not asked for). shots/046. GUESS: the info button under the staged card.
+10. (sev 3) Hazard: the APPLY pill under staged cards did nothing I could see when tapped (card did not lock, powered numbers not counted); I could not tell whether a die was attached (purple die just dimmed). 60 s clock makes it unforgiving. shots/073, log.jsonl Back Lanes. Fix: clear "powered" state on the card and a visible attach.

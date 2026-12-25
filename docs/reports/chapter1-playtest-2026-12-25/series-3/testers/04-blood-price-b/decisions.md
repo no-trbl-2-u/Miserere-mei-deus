@@ -22,3 +22,4 @@
 20. **Bilge-Stalker reward.** Blood for Blood#2, Transfusion, Kind Cut: took the second Blood for Blood.
 21. **Level 5.** Heart. No reward card taken (deck 15, keep thin).
 22. **Harbour Town.** Anvil: honed all 4 dice to 1 miss (9 hones, 3s each), tempered 2 mana to BOON, upgraded Blood for Blood+ to ++. Shop: removed 2 Blows. Skipped gear (Humbling Rod, Mending Vestments) and cards. Would repeat, hones first.
+23. **Back Lanes hazard.** Staged free lines after dice attach failed to register; confirmed short (12/18). Lost 4 VITAE, gained potion + 13 XP.
