@@ -44,3 +44,5 @@
 33. SEEN hazard result. "FELL SHORT" still grants +5 XP and two Greater Healing Potions. GUESS: unintended generosity or just unclear. Sev 1.
 34. SEEN. Upper Town cutscene sets up "a grandmother ... has come back up the hill changed" and the fight is the same "Coralback" crab seen three times. GUESS: intended transformation, but it reads as a reused enemy. Sev 2.
 35. SEEN. Honed dice: all four dice lit next fight. Delight, clear payoff.
+36. SEEN. Cliff cutscene: "Three roads part here, and I can tell you where each goes. The thing coming out of the gorse took none of them. It came up out of a hull." Lovely voice, but "I" narrator appears only here. Sev 1.
+37. SEEN. "2 of 2 plays left" status appears with no introduction. Sev 2.
