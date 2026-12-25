@@ -21,4 +21,5 @@ stop,level,health,money,deck,relics_and_gear
 20 Walled Manor village,4,189/189,95,"11: 10 - Ward + Salve + Siphon; upgrades Draw the Fever+, Siphon+, 2x Blow+","Opening Blade, Bracing Coat, Suppliant's Ring; Heart, Body, Mind honed; potions"
 21 Back Lanes,4,182/184 (scarred),90,"11 cards as at stop 20","same; potions"
 22 The Upper Town,4,177/184,105,"11 as at stop 20","same; potions"
-23 Cliff Crossroads,5,?,123,"11 as at stop 20","same; potions; BODY +1"
+23 Cliff Crossroads,5,196/206,123,"11 as at stop 20","same; potions; BODY +1"
+24 Cliff Road (rest),5,196/206,123,"11; upgrades incl. Rose Wrap+","same; potions"
