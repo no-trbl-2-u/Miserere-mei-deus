@@ -11,3 +11,6 @@
 - Word PAID early then free Word: stacks VULNERABLE (35 then 70 percent). Again: yes.
 - Barnacle: body die on a card sheds it. Knowing the rules made me save the body die.
 - Reward: took Weight of Grace (DEAL from foe's MERCY) to pair with Open Hand.
+
+## Hazard: River Meadow (fell short)
+- Chose it: unvisited, hazards pay. Result: -5 VITAE, +3 XP, 2 healing potions. Again: yes, but plan cards before touching anything.
