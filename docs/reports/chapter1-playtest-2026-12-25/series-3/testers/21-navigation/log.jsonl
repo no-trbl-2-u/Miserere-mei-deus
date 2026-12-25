@@ -2027,3 +2027,50 @@
 {"t":"2026-12-25T17:38:41.442Z","screen":"/exploration","action":"wait","args":["3500"]}
 {"t":"2026-12-25T17:38:41.626Z","screen":"/exploration","action":"tap","args":["◎"]}
 {"t":"2026-12-25T17:38:43.592Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:38:47.050Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:38:50.052Z","screen":"/exploration","action":"tap","args":["104","316"]}
+{"t":"2026-12-25T17:38:52.367Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:38:52.820Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T17:38:54.587Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:38:54.860Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:38:56.632Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:38:56.763Z","screen":"/exploration","action":"tap","args":["234","328"]}
+{"t":"2026-12-25T17:38:59.043Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:39:01.104Z","screen":"/exploration","action":"note","text":"Harbour Town village: heal and upgrade"}
+{"t":"2026-12-25T17:39:01.226Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:39:03.001Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:39:03.130Z","screen":"/exploration","action":"tap","args":["104","316"]}
+{"t":"2026-12-25T17:39:05.107Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:39:05.331Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:39:09.546Z","screen":"/hazard","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:39:13.698Z","screen":"/hazard","action":"note","text":"accidentally travelled to Back Lanes: stale panel kept old selection"}
+{"t":"2026-12-25T17:39:13.769Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T17:39:15.496Z","screen":"/hazard","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:39:15.620Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:39:21.165Z","screen":"/hazard","action":"note","text":"Read the Wind free: convert miss die"}
+{"t":"2026-12-25T17:39:21.780Z","screen":"/hazard","action":"drag","args":["228","750","195","570","250"]}
+{"t":"2026-12-25T17:39:22.539Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:39:23.764Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:39:25.751Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:39:27.174Z","screen":"/hazard","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:39:27.336Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:39:32.547Z","screen":"/hazard","action":"drag","args":["115","430","195","611","250"]}
+{"t":"2026-12-25T17:39:33.331Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:39:34.668Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T17:39:40.330Z","screen":"/hazard","action":"drag","args":["120","476","195","600","250"]}
+{"t":"2026-12-25T17:39:41.154Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:39:45.263Z","screen":"/hazard","action":"drag","args":["130","476","195","580","400"]}
+{"t":"2026-12-25T17:39:46.019Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:39:47.255Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:39:51.248Z","screen":"/hazard","action":"tap","args":["195","682"]}
+{"t":"2026-12-25T17:39:52.480Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:39:52.601Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:39:55.563Z","screen":"/hazard","action":"note","text":"cannot reach FORCE 18 (APPLY on Read the Wind did not respond, no red die); confirm as is"}
+{"t":"2026-12-25T17:39:55.615Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T17:40:00.344Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:40:05.816Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T17:40:06.300Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:40:06.301Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:40:10.126Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:40:10.431Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:40:12.441Z","screen":"/exploration","action":"wait","args":["1200"]}

@@ -21,3 +21,4 @@
 19. Sev 2. Combat: the two signature buttons (dove, gem) sit 50px apart with 44px targets; I hit the dove aiming near the gem. SEEN log.
 20. Sev 2. Combat: the SCRAP target is named ("drag a card onto SCRAP") but I could not find where it is; dragging to the discard pile does nothing. SEEN log.
 21. Sev 2. Map: walking back across town took 7 single-hop taps with no path travel; many node positions are off-screen and need a pan. SEEN log.
+22. Sev 3. Hazard: Back Lanes needed FORCE 18 with no red die and no red-free way; APPLY unresponsive; lost 11 VITAE and -5 max. SEEN log.
