@@ -71,3 +71,6 @@ Took the card (deck builder): got Dawn Bulwark (Radiance 10, Guard 5) without ch
 
 ## 24. Boat Sheds: card vs goods
 Took goods: healing potion, Humbling Rod (weapon), 12 shillings. Good value. Again: yes. Kept Opening Blade (Rod is not Elementalist).
+
+## 25. The Wreck hazard (the quest boat; 60 s, 27)
+Dice on the two biggest powered values, then free positive cards. 27/27 with 28 s left. The boat is empty; quest banner unchanged.
