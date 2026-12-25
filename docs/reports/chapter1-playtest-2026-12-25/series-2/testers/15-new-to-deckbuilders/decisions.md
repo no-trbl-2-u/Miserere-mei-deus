@@ -21,3 +21,5 @@
 ## Hazard: The Wreck
 - Powered Unbroken Oath with the yellow die (+12, draw 2), Sure Footing free, Iron Grip with the red die: 27/27. Again: yes, and draw cards first.
 - L3: +1 BODY (damage and VITAE).
+## Village (Harbour Town)
+- Removed a Blow (5), honed miss faces (~3 sh each) on all four dice to 1 miss, upgraded Draw the Fever (5). No rest needed. Again: yes; hone was the best buy.
