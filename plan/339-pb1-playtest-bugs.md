@@ -7,7 +7,7 @@
 ### Sources
 
 - **T, 2026-12-25:** "first, make sure to separate the bugs from the pitches. The bugs, just plot a spec to fix those."
-- **T, 2026-12-25, on the Barnacle, in answer to a limit of 3 or 4:** "Keep barnacles, but playing one costs something. Either discard a non-barnacle card, n VITAE, n Conviction, something."
+- **T, 2026-12-25, on the Barnacle, in answer to a limit of 3 or 4:** "Keep barnacles, but playing one costs something. Either discard a non-barnacle card, n VITAE, n Conviction, something." Then: "Do VITAE, but the cost for VITAE would have to be high."
 - **The playtests:** two series of 24 testers each, 2026-12-25. Evidence is on the branch `playtest/chapter-1-2026-12-25` (PR #2337), the findings on `playtest/chapter-1-findings-2026-12-25` (PR #2336). Neither merges, so this spec quotes what it needs.
 - **The pictures:** [`today.webp`](../docs/reports/playtest-bugs/today.webp) (six of the bugs as testers saw them) and [`barnacle-play.webp`](../docs/reports/playtest-bugs/barnacle-play.webp).
 
@@ -40,7 +40,7 @@ One more, too small for a row of its own: the fight summary's "plays" counts par
 
 - **The Barnacle lock.** In the engine with a five-card hand: 3 held gives 4 Barnacles and 1 real card next turn; 4 gives 5 and none; 7 gives 8 and none. All six defeats in both series came with five or more in hand.
 - **The way out.** Against the Saint, from a hand of five Barnacles and his own moves: with none paid off, eight turns in a row have no card to play. With three paid off a turn, the next turn has three and none after it had fewer than two in that run. A foe that adds three to a hand still holding two fills it again; a turn that ends holding none always leaves at least two. The player's VITAE was raised for that run so it would last; it shows the hand, not who wins.
-- **The cost.** The engine's own SACRIFICE payment, asked for 5: at 120 VITAE it leaves 115, at 5 or at 3 it leaves 1, at 1 it leaves 1. It never ends the fight.
+- **The cost.** The engine's own SACRIFICE payment, asked for 15: at 200 VITAE it leaves 185, at 16, 15 and 7 it leaves 1, at 1 it leaves 1. It never ends the fight.
 - **The dice.** A new run, saved after 500 rolls, held the same random state it was born with. Three fights against three foes, one after each of three loads, all opened on the same four dice.
 - **The inn.** With a scar and full VITAE it refuses. With a scar and low VITAE it heals and the scar stays.
 - **The roads.** The road from Gallows Crossroads to West Cliff Road passes 18 units from the middle of the Windmill. The road from Fishing Hamlet to Cliff Crossroads passes 14 units from the Boat Sheds. The next closest pair on that map is 39. A count over the layouts finds five more under 30 on later maps: three on the Charcoal Wood, two on the Beacon Crags, none on the Lantern Deep (counted by a script, not seen in play).
@@ -51,16 +51,23 @@ No screen is redesigned. The fight screen and the hazard screen keep their look 
 
 ### A Barnacle can be paid off (339.1)
 
-- Playing a Barnacle is a SACRIFICE 5, and the Barnacle is gone from the fight. It takes no die. [T to confirm #1]
-- **Why VITAE.** It is the only one of T's three the player always has. A discard needs a card that is not a Barnacle, and a locked hand has none. Conviction can be 0: a new fight starts there, and some foes take it.
-- **It can always be done.** Under 5 VITAE it takes what is there and leaves 1. It can never kill. Every other SACRIFICE is refused at that point; this one is not, or the lock would come back when the player is weakest.
+- Playing a Barnacle is a SACRIFICE 15, and the Barnacle is gone from the fight. It takes no die. VITAE, and a high price, are T's ruling. The number is a proposal. [T to confirm #1]
+
+| | First fights (158 VITAE) | At the Saint (210 VITAE) |
+|---|---|---|
+| One Barnacle, 15 | 9% | 7% |
+| Three, 45 | 28% | 21% |
+| A full hand of five, 75 | 47% | 36% |
+
+- **Why 15** (a tuning value, confidence 60). It is more than any other set price in the game: the cards that ask for a SACRIFICE ask 1 to 10, most of them 4 or less, and the Grey Curse asks 5 or 10. Only Blood for Blood lets a player choose more. Clearing a full hand costs about what a whole elite fight should (a third of VITAE, T's target). The two columns are the playtesters' middle VITAE going in.
+- **It is a price, not a saving.** The Saint's Communion does 8 at his level for each one left in hand. Paying 15 buys the card slot back, so one or two are often worth keeping.
+- **Low on VITAE.** Every other SACRIFICE is refused when it would leave less than 1. Under that rule a price of 15 brings the lock back: at 15 VITAE or less nothing could be paid, and a full hand would need 76. So this one takes what is there and leaves 1. It always works and it never kills, but a player left on 1 falls to the next hit that gets through. [T to confirm #2]
 - **It is not a card play.** TANGLE and the curfew do not stop it, it moves no momentum, and it counts toward no "cards played". Paying the Toll-Keeper's toll works the same way today. This matters: the Saint's Swell gives 3 Barnacles and TANGLE in one move, and TANGLE refuses every FREE line.
 - **It is a real SACRIFICE.** What answers a SACRIFICE answers this one (TETHER, a Global, worn gear, a WAIVE), so a Blood Price deck gets something back. That is how the Grey Curse and the toll already behave.
 - **The old way off stays.** A body die spent on another card still knocks one off for nothing. It is the better answer when the hand has a card to spend it on; the VITAE is for when it has none, or for speed.
 - There is no limit on how many a hand holds. A foe's move adds what its text says.
-- **5 is a tuning value** (confidence 60). It is what the Grey Curse, the game's other card that sits in a hand until paid off, costs on its FREE line. Clearing five costs 25, about an eighth of a level 8 player's VITAE. The Saint's Communion does 8 for each one left in hand at his level, so paying first is worth it.
 - **One turn can still pass empty.** Cards are drawn at the start of a turn, so a player who lets the hand fill pays it off this turn and plays again the next. Before, no turn ever came.
-- **The Saint.** Nobody has played this. Series 2 tried a limit of three: 11 of 11 beat him on the first try, against 6 of 10 without it. That result does not carry over. This should sit between the two, since the way out now costs VITAE (confidence 65). Measure him against T's target (about 70%, counting one retry) once it is built, and tune the 5 there.
+- **The Saint.** Nobody has played this. Series 2 tried a limit of three: 11 of 11 beat him on the first try, against 6 of 10 without it. That result does not carry over. This should sit between the two, and nearer to today the higher the price (confidence 55). Measure him against T's target (about 70%, counting one retry) once it is built, and tune the 15 there.
 
 ### Closing the game loses nothing (339.2, 339.3, 339.4)
 
@@ -78,10 +85,10 @@ No screen is redesigned. The fight screen and the hazard screen keep their look 
 
 ### A Barnacle says what it is (339.6)
 
-- Its face and its detail print the cost the way every SACRIFICE card prints one: SACRIFICE 5 on the line that needs no die. No die line shows, because it takes none.
-- It is played as any card is with no die: drag it up or stage it, then APPLY. The price shows before APPLY, and shows what will really be paid under 5 VITAE.
+- Its face and its detail print the cost the way every SACRIFICE card prints one: SACRIFICE 15 on the line that needs no die. No die line shows, because it takes none.
+- It is played as any card is with no die: drag it up or stage it, then APPLY. The price shows before APPLY, and shows what will really be paid when VITAE is low.
 - It never wears the TANGLE or curfew mark. A die dropped on it is refused with a reason.
-- Its written rule, which no screen shows today, is shown and brought up to date. Draft, T's to edit: "A dead card that holds a hand slot. SACRIFICE 5 to be rid of it, or spend a body die on another card to knock it off. It cannot be scrapped."
+- Its written rule, which no screen shows today, is shown and brought up to date. Draft, T's to edit: "A dead card that holds a hand slot. SACRIFICE 15 to be rid of it, or spend a body die on another card to knock it off. It cannot be scrapped."
 - "Holds a hand slot until played" and "play it to be rid of it", which the game says of every Curse and which are false of a Barnacle today, become true.
 - Nothing on the fight screen moves or changes shape.
 
@@ -102,7 +109,7 @@ No screen is redesigned. The fight screen and the hazard screen keep their look 
 | "+DIE · ANY/WILD" broken inside a word | breaks between words |
 | "plays" counts parts of a turn | counts cards played |
 
-Everything here is removed or reuses words the game already has. [T to confirm #2]
+Everything here is removed or reuses words the game already has. [T to confirm #3]
 
 ### The inn mends a scar (339.9)
 
@@ -141,7 +148,7 @@ Everything here is removed or reuses words the game already has. [T to confirm #
 
 ```ts
 /** What playing a Barnacle costs, as a SACRIFICE. A tuning value. */
-export const BARNACLE_SACRIFICE = 5;
+export const BARNACLE_SACRIFICE = 15;
 
 /** What paying one off costs now: at most `BARNACLE_SACRIFICE`, never the last VITAE, 0 under a WAIVE. */
 export function barnaclePayCost(state: CombatEncounterState): number;
@@ -171,7 +178,7 @@ interface MapLayout {
 
 ## Acceptance
 
-- **A1** Playing a Barnacle removes that one, costs 5 VITAE and spends no die, with a deck that holds trial cards and with one that does not. At 5, 3 and 1 VITAE it still works, leaves 1 and does not end the fight.
+- **A1** Playing a Barnacle removes that one, costs 15 VITAE and spends no die, with a deck that holds trial cards and with one that does not. At 15, 7 and 1 VITAE it still works, leaves 1 and does not end the fight.
 - **A2** From a hand of only Barnacles, under TANGLE, under a spent curfew, with no dice left and at 1 VITAE, every one can be paid off, and none of these moves the momentum, TANGLE or the curfew's count. Against each foe that adds Barnacles, a player who ends each turn holding none starts the next with at least two other cards.
 - **A3** Save, roll, save and load: the next roll equals the one an unbroken run gives. Two loads made at two points of a run do not open on the same dice.
 - **A4** A reload during a fight, or on an open chest, hazard or rest, deals the same foe, hand, dice, offers and hazard as before it.
@@ -182,7 +189,7 @@ interface MapLayout {
 - **A9** With each kind of session open, Android's back is held. With none open it works as today.
 - **A10** With each kind of session open, a browser Back leaves the player on that session's screen, and after it is finished the next arrival opens as usual.
 - **A11** Each session screen, opened by its address with no session and no history, ends on the map. Character select ends on the title.
-- **A12** A Barnacle's face and detail show SACRIFICE 5 and its written rule, and neither "utility" nor "minor for now". No card in the game reaches that placeholder.
+- **A12** A Barnacle's face and detail show SACRIFICE 15 and its written rule, and neither "utility" nor "minor for now". No card in the game reaches that placeholder.
 - **A13** In the app, a Barnacle dragged up and applied with no die leaves the hand and takes the VITAE shown beside it, also under TANGLE. The spoken label says the cost. A body die spent on another card still knocks one off for nothing.
 - **A14** A stopped sound files no crash. A thrown error and any other rejected promise still file one.
 - **A15** With a long report at 360 by 740, a close button is in view without scrolling.
@@ -198,8 +205,9 @@ interface MapLayout {
 
 Each has a default. T's merge accepts the default.
 
-1. [T to confirm #1] What a Barnacle costs to play. Default: 5 VITAE, as a SACRIFICE. A discard or Conviction alone leaves the lock in place, for the reasons above; either could be offered beside the VITAE as a second way to pay. The number is tuned after it is played.
-2. [T to confirm #2] The builder's notes are taken off with nothing in their place. Default: yes. The other way is a line of T's own for each card family.
+1. [T to confirm #1] The price. Default: 15 VITAE. 10 makes a full hand cost 50 (24% at the Saint) and matches the dearest set price today. 20 makes it 100 (48%). It is tuned after it is played.
+2. [T to confirm #2] When VITAE is short, a Barnacle takes what is there and leaves 1. Default: yes, the smallest change that keeps the lock from coming back. The other way is to refuse it like any SACRIFICE, and accept that a player at 15 VITAE or less can be locked again.
+3. [T to confirm #3] The builder's notes are taken off with nothing in their place. Default: yes. The other way is a line of T's own for each card family.
 
 ## Chunks
 
