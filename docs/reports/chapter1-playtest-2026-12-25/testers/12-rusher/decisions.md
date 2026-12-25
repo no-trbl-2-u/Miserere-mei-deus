@@ -41,3 +41,9 @@
 
 ## Reward 7
 - Absolve at Dawn / Sanctuary / Not Yet. Took nothing: no damage.
+
+## Level 3 point
+- BODY again (red dice power Double-Edged and Forfeit Strike). Max VITAE +12.
+
+## Reward 8
+- Scarred Resolve / Overgrowth / Stay the Hand. Took nothing: no damage.
