@@ -19,3 +19,6 @@ Delights: SKIP on every cutscene, one tap (shots/005). Combat opens with "drag a
 15. SEEN (shots/036, hazard 3): APPLY on "Read the Wind" (convert miss dice) did nothing when tapped even after a die drop; no message. Cost the clear (12/18). Severity 3.
 16. SEEN: hazard cards show die colour only by a tiny icon; purple/blue dice could not power the two red cards and nothing said why. Severity 2.
 17. SEEN (log ~17:2x-17:4x): finding the Fishermen's Camp took ~20 minutes of blind walking; quest banner names no place or direction, map nodes unreachable give no feedback. Severity 4 for a skipper.
+18. Upgrade picker: cards are round icons with no names; the icons rotate on each tap, so a remembered position picks a different card. I held HOLD expecting Forfeit Strike+ and got Siphon+ (SEEN shots/045). Severity 3. Fix: name under each icon; keep positions fixed.
+19. Map: the road to "The West Cliff Road" is drawn behind the player marker when standing at the windmill, and looks joined to the windmill but hangs off the Gallows. Tapping it from the windmill does nothing, silently. I lost over 30 minutes (SEEN shots/041, 043, 044). Severity 4. Fix: route edges around nodes; show "no road from here" on a dead tap; point at the quest step on the map.
+20. Delight: the camp's rest screen offering sleep or card work is clear and short (SEEN shots/045).

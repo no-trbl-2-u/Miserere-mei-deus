@@ -2046,3 +2046,123 @@
 {"t":"2026-12-25T17:45:05.649Z","screen":"/exploration","action":"pinch","args":["195","400","0.4"]}
 {"t":"2026-12-25T17:45:08.443Z","screen":"/exploration","action":"wait","args":["2000"]}
 {"t":"2026-12-25T17:45:08.653Z","screen":"/exploration","action":"shot","args":["whole-map","map"],"file":"shots/043-whole-map-map.webp"}
+{"t":"2026-12-25T17:45:19.125Z","screen":"/exploration","action":"tap","args":["120","375"]}
+{"t":"2026-12-25T17:45:22.450Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:45:22.792Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:45:27.642Z","screen":"/exploration","action":"tap","args":["105","402"]}
+{"t":"2026-12-25T17:45:30.937Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:45:31.367Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:45:37.405Z","screen":"/exploration","action":"note","text":"black west line may hang off the Gallows, not the windmill; stepping back to check"}
+{"t":"2026-12-25T17:45:37.451Z","screen":"/exploration","action":"tap","args":["239","409"]}
+{"t":"2026-12-25T17:45:41.232Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:45:41.570Z","screen":"/exploration","action":"tap","args":["105","402"]}
+{"t":"2026-12-25T17:45:44.879Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:45:45.193Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:45:46.943Z","screen":"/exploration","action":"shot","args":["west-cliff-road","panel"],"file":"shots/044-west-cliff-road-panel.webp"}
+{"t":"2026-12-25T17:45:47.115Z","screen":"/rest","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:45:50.836Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:45:52.256Z","screen":"/rest","action":"note","text":"rest node at full health: upgrade, not sleep"}
+{"t":"2026-12-25T17:45:52.284Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T17:45:55.507Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:45:56.823Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:46:00.530Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T17:46:02.458Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:46:02.614Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T17:46:04.545Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:46:06.359Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T17:46:08.079Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:46:08.107Z","screen":"/rest","action":"note","text":"upgrade Forfeit Strike 16 to 22: biggest number on the screen"}
+{"t":"2026-12-25T17:46:08.157Z","screen":"/rest","action":"shot","args":["rest-upgrade","picker"],"file":"shots/045-rest-upgrade-picker.webp"}
+{"t":"2026-12-25T17:46:09.700Z","screen":"/rest","action":"hold","args":["195","666","1500"]}
+{"t":"2026-12-25T17:46:13.422Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:46:20.853Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:46:24.156Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:46:24.456Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:46:26.902Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:46:29.191Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:46:30.295Z","screen":"/exploration","action":"pinch","args":["195","400","1.8"]}
+{"t":"2026-12-25T17:46:32.573Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:46:32.713Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:46:35.552Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:46:35.815Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:46:40.069Z","screen":"/exploration","action":"tap","args":["220","477"]}
+{"t":"2026-12-25T17:46:43.336Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:46:43.699Z","screen":"/exploration","action":"tap","args":["226","343"]}
+{"t":"2026-12-25T17:46:46.991Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:46:47.259Z","screen":"/exploration","action":"shot","args":["next-node-north","map"],"file":"shots/046-next-node-north-map.webp"}
+{"t":"2026-12-25T17:46:47.379Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:46:50.615Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T17:46:52.894Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:46:54.013Z","screen":"/exploration","action":"pinch","args":["195","400","0.5"]}
+{"t":"2026-12-25T17:46:56.795Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:46:56.946Z","screen":"/exploration","action":"shot","args":["map-after-west-cliff","map"],"file":"shots/047-map-after-west-cliff-map.webp"}
+{"t":"2026-12-25T17:47:00.721Z","screen":"/exploration","action":"tap","args":["210","448"]}
+{"t":"2026-12-25T17:47:04.018Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:47:04.314Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:47:10.005Z","screen":"/exploration","action":"note","text":"cave edge runs under my marker; stepping off to see where it starts"}
+{"t":"2026-12-25T17:47:10.040Z","screen":"/exploration","action":"tap","args":["307","393"]}
+{"t":"2026-12-25T17:47:13.835Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:47:14.050Z","screen":"/exploration","action":"shot","args":["at-windmill-cave-check","map"],"file":"shots/048-at-windmill-cave-check-map.webp"}
+{"t":"2026-12-25T17:47:14.213Z","screen":"/exploration","action":"tap","args":["210","448"]}
+{"t":"2026-12-25T17:47:17.546Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:47:17.866Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:47:21.822Z","screen":"/exploration","action":"tap","args":["358","406"]}
+{"t":"2026-12-25T17:47:25.611Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:47:25.951Z","screen":"/exploration","action":"tap","args":["307","393"]}
+{"t":"2026-12-25T17:47:29.733Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:47:30.077Z","screen":"/exploration","action":"tap","args":["210","448"]}
+{"t":"2026-12-25T17:47:33.352Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:47:33.699Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:47:36.411Z","screen":"/exploration","action":"tap","args":["194","448"]}
+{"t":"2026-12-25T17:47:39.725Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:47:40.024Z","screen":"/exploration","action":"shot","args":["cave-try","map"],"file":"shots/049-cave-try-map.webp"}
+{"t":"2026-12-25T17:47:40.153Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:47:58.779Z","screen":"/exploration","action":"tap","args":["343","407"]}
+{"t":"2026-12-25T17:48:02.572Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:48:06.663Z","screen":"/exploration","action":"tap","args":["179","398"]}
+{"t":"2026-12-25T17:48:10.457Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:48:10.735Z","screen":"/exploration","action":"tap","args":["195","449"]}
+{"t":"2026-12-25T17:48:14.012Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:48:14.302Z","screen":"/exploration","action":"tap","args":["176","475"]}
+{"t":"2026-12-25T17:48:17.083Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:48:17.232Z","screen":"/exploration","action":"tap","args":["216","488"]}
+{"t":"2026-12-25T17:48:20.063Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:48:26.046Z","screen":"/exploration","action":"note","text":"walking to the wreck to check the black north chain"}
+{"t":"2026-12-25T17:48:26.119Z","screen":"/exploration","action":"tap","args":["343","407"]}
+{"t":"2026-12-25T17:48:29.932Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:48:30.223Z","screen":"/exploration","action":"tap","args":["370","355"]}
+{"t":"2026-12-25T17:48:34.028Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:48:36.094Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:48:40.136Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:48:43.692Z","screen":"/exploration","action":"tap","args":["347","301"]}
+{"t":"2026-12-25T17:48:47.479Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:48:47.752Z","screen":"/exploration","action":"tap","args":["275","302"]}
+{"t":"2026-12-25T17:48:51.524Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:48:55.035Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:48:55.357Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:48:57.646Z","screen":"/exploration","action":"tap","args":["140","266"]}
+{"t":"2026-12-25T17:49:01.431Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:49:02.679Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:49:02.820Z","screen":"/exploration","action":"tap","args":["40","218"]}
+{"t":"2026-12-25T17:49:06.594Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:49:06.858Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:49:09.247Z","screen":"/exploration","action":"note","text":"from the wreck a new green node shows: probably the moored ship"}
+{"t":"2026-12-25T17:49:09.309Z","screen":"/exploration","action":"shot","args":["from-wreck-new-node","map"],"file":"shots/050-from-wreck-new-node-map.webp"}
+{"t":"2026-12-25T17:49:09.358Z","screen":"/exploration","action":"tap","args":["208","236"]}
+{"t":"2026-12-25T17:49:12.656Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:49:12.990Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:49:14.608Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:49:18.837Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:49:20.224Z","screen":"/cutscene","action":"note","text":"skipper: SKIP"}
+{"t":"2026-12-25T17:49:20.285Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:49:24.001Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:49:25.515Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T17:49:28.745Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:49:28.866Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:49:30.460Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T17:49:32.682Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:49:34.460Z","screen":"/rest","action":"note","text":"upgrade Forfeit Strike 16 to 22, name checked before HOLD"}
+{"t":"2026-12-25T17:49:36.008Z","screen":"/rest","action":"hold","args":["195","666","1500"]}
+{"t":"2026-12-25T17:49:39.225Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:49:39.369Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:49:42.678Z","screen":"/exploration","action":"wait","args":["2500"]}
