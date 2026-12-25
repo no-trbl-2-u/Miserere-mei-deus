@@ -3310,3 +3310,26 @@
 {"t":"2026-12-25T12:54:56.859Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:54:56.859Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:55:00.211Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:55:05.628Z","screen":"/exploration","action":"tap","args":["93","831"]}
+{"t":"2026-12-25T12:55:08.005Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:55:08.184Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:55:10.222Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:55:11.238Z","screen":"/exploration","action":"pinch","args":["195","450","0.5"]}
+{"t":"2026-12-25T12:55:12.967Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:55:13.211Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:55:15.509Z","screen":"/exploration","action":"tap","args":["144","392"]}
+{"t":"2026-12-25T12:55:18.351Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:55:20.492Z","screen":"/exploration","action":"note","text":"quest step 2: the Lighthouse"}
+{"t":"2026-12-25T12:55:20.702Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:55:25.426Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:55:25.515Z","screen":"/item-reward","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:55:29.235Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:55:29.280Z","screen":"/item-reward","action":"shot","args":["screen","lighthouse"],"file":"shots/142-screen-lighthouse.webp"}
+{"t":"2026-12-25T12:55:31.466Z","screen":"/item-reward","action":"note","text":"keep Opening Blade: special +2 conviction feeds Owed in Blood"}
+{"t":"2026-12-25T12:55:31.503Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T12:55:35.225Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:55:35.283Z","screen":"/quest","action":"shot","args":["screen","lighthouse-quest"],"file":"shots/143-screen-lighthouse-quest.webp"}
+{"t":"2026-12-25T12:55:38.175Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T12:55:41.898Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:55:41.973Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T12:55:44.811Z","screen":"/exploration","action":"wait","args":["2000"]}
