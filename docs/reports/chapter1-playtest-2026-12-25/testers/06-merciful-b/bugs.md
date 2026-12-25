@@ -1,2 +1,3 @@
 # Bugs
 1. Combat, Barnacle card (junk added by Quay-Crab). Steps: drag Barnacle up, tap "APPLY · FREE". Expected: it plays or says it cannot. Actual: nothing happens; the card stays held. The corner ○ cancels. Seen once (SEEN, log 12-25 T4; shot 041). Tapping it shows "This effect — minor for now." which reads as placeholder text (SEEN, shot 041).
+2. Map, River Bridge. Steps: take the quest, LEAVE, pinch out, pan, tap nodes. Actual: the whole Tolliver Pease quest card came back and map taps did nothing until LEAVE again. Expected: a finished conversation does not reopen over a map tap. Seen once (log 12-25, after shot 110; GUESS that one tap travelled back onto the bridge node).

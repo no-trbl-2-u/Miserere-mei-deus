@@ -28,3 +28,6 @@
 
 ## Card reward 4 (level up)
 - Options: Sanctuary (GUARD 7, 11 if the foe has MERCY), Rose Wrap (second copy), Steady Pulse (rare global heal). Picked: Sanctuary. Why: it reads MERCY. Again: probably Steady Pulse would have been stronger (GUESS).
+
+## Level 2 point
+- Options: HEART 7, BODY 3, MIND 5. Picked: HEART (+6 max VITAE shown). Why: Open Hand and Grace Called Due are heart-die powered (GUESS that the stat feeds them). Again: ?
