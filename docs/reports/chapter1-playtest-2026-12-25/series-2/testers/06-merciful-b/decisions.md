@@ -63,3 +63,5 @@ Correction: the card actually added at Harbour Steps is Rummage, not Shared Mend
 - Plan: LEECH + Rose Wrap early, then one turn of Gentle Debt + Cup+ + two Open Hands (MERCY 56) with Word VULNERABLE on the burst turn.
 - Happened: burst took it from 244 to 32. Would repeat: yes.
 ## Drop: Bloodward Mail -> satchel (SACRIFICE armor; keep Mending Vestments). Reward: Absolve at Dawn (Merciful, persona) over Upgrade instead.
+## Bilge-Stalker reward
+- Skipped (deck at 19; all three offered were Blood Price or an Offer of Peace). Would repeat: yes.
