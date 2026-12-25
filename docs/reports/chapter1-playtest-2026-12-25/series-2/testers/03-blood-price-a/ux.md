@@ -14,3 +14,7 @@
 ## Delights
 - TANGLE explains itself: "tangled, the next cards cannot use their FREE line, pay with a die" (shot 020).
 - Full Tally payoff (30 dmg from VITAE lost) felt great.
+## 4. Hazard puzzle: red die would not power Iron Grip and nothing said why (sev 3)
+- Screen: /hazard (The Wreck). Expected: red die lands on the red card, or a reason shown. Happened: die ignored on 3 drags while "1 READY" shown; goal missed. SEEN shot 033, log. Cause unknown (blank face possible). Fix: print why a die is refused.
+## 5. Hazard 60 s clock with unseen rules (sev 2)
+- First hazard starts a timed puzzle with new card text ("−2 −2 FREE DRAW 2"). SEEN shot 032. Fix: first hazard untimed, or pause while reading.

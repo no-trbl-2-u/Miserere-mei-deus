@@ -20,3 +20,5 @@
 ## Harbour Light Pier (Net-Mender, 81)
 - Word first, then Name Your Price with X=21 (29 damage, VULNERABLE), then Full Tally to finish. 3 rounds. Skipped Open Hand (it heals the foe). Again: yes.
 - Reward: Draw the Fever / Brimming / Crack the Armour. Took Draw the Fever (only Blood Price option).
+## The Wreck (hazard puzzle, 60 s)
+- Unbroken Oath+gold (12, DRAW reserve), Iron Grip and Sure Footing and Headlong free: 23/27, fell short (85%). Cost 1 VITAE; still gained XP and two potions. Would take Wayfarer/Turn the Stones differently; unsure.
