@@ -79,3 +79,6 @@
 
 ## D24 Cliff Road rest
 - VITAE 175/183: upgraded Siphon (LEECH 5 to 6) instead of resting for 8. The -5 max scar stays until a rest.
+
+## D25 Glass-Boy and level 6
+- Elite: LEECH + Forfeit Strike; no real danger. Flame Guard (INFERNO armor) to satchel. Level points: BODY +1, MIND +1.

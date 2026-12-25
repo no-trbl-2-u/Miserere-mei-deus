@@ -14,3 +14,6 @@
 
 ## T5 A level 6 156-VITAE foe fell to a level 4 player with no VITAE lost
 - Siphoning Blade heal + LEECH + thorns; row Cliff Crossroads Bilge-Stalker. Same pattern in the last 5 fights.
+
+## T6 The first elite was the easiest hard fight
+- Glass-Boy 240 VITAE, level 7: 0 VITAE lost net (175 to 198 with level-up and leech). Rose Wrap (global, -3 VITAE a turn) cost nothing because Siphoning Blade and LEECH outheal it.
