@@ -7,3 +7,6 @@
 | 3 | Bird button (44,204) | ignore / tap | tapped | expected info or attack | The Open Hand fired at once: foe healed 7 | no |
 | 4 | Reward 1 | Grace Called Due / Kindled Prayer / Dawn Bulwark | Dawn Bulwark | RADIANCE 10 | taken | tbd |
 | 5 | Reward 2 | Absolve at Dawn / Offer of Peace / Steady Pulse / nothing | Offer of Peace | MERCY burst is the only damage | taken | tbd |
+| 6 | Reward 3 | Absolve at Dawn / Full Tally / Studded Guard / nothing | Full Tally | attack card | taken | tbd |
+
+Notes: MERCY (Offer of Peace, The Open Hand) heals the foe, then bursts for twice the total on the third foe turn. Stacking it killed Net-Mender (72 VITAE to 0). Tangled (Net-Mender) blocks FREE plays.
