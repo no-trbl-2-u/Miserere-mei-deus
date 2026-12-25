@@ -70,3 +70,6 @@
 
 ## F12 Coralback, Upper Town (SEEN upper-start)
 - Word (VULN) > Open Vein (TETHER) > Blood for Blood X12 in one turn: 63 damage. With honed dice this is repeatable. Skipped reward.
+
+## F13 Bilge-Stalker, Cliff Crossroads
+- Siphon + Open Vein + Draw the Fever+ + Blood for Blood: LEECH 18 on turn 2. Level 6: heart.
