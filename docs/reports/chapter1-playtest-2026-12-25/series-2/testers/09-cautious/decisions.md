@@ -13,3 +13,7 @@
 ## Fight 3, Net-Mender (Quay End)
 - Steady Pulse (PAID) + LEECH; Open Hand (MERCY) cast twice: heals the foe 7 each, bursts for 2x total. Result 2 VITAE left, LEECH finished. Again: yes, when the clock will run out before the foe would die anyway.
 - Reward: took Brimming (HEAL 10 / GUARD overheal) over DEAL cards. Again: yes.
+
+## Fight 4, Coralback (Harbour Steps, level 4)
+- LEECH + Steady Pulse + Open Hand. 9 rounds, no VITAE lost. Barnacles jam the hand; drop them with a red (body) die on any card. Again: yes, but it is slow.
+- Reward: took nothing.
