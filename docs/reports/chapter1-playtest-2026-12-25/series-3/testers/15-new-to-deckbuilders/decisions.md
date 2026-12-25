@@ -31,3 +31,6 @@
 ## Fight 5, Net-Mender
 - A MOMENTUM SURGE at last (Siphon completed the chain): the GHOST die. Play coloured cards in heart-body-mind order.
 - R5: took nothing (deck 14, draws too slow). Would repeat.
+
+## Hazard 1, The Wreck (timed 60s)
+- Options: gold+red die on the big cards; draw cards. Used Unbroken Oath (+12, draws), Iron Grip (+9), Headlong Dive free. 27/27 at 0:18. Would repeat.

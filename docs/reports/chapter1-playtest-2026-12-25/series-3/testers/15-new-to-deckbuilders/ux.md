@@ -13,3 +13,5 @@
 11. [sev 2] After the SURGE banner appeared, dragging a card up did nothing several times (needed a second drag from another spot). shots/surge-stuck.
 12. [sev 2] Banked die moves position between renders; dice are hard to tell apart (bank vs rolled). 
 13. [sev 1] Delight: the GHOST die surge felt great once it happened.
+14. [sev 3] Hazard: 60 s timer with 6+ cards each with FREE and die lines; a first-timer cannot read and solve in time. Drags that miss silently (card staged elsewhere) cost seconds. shots/062-064. Fix: pause the clock on the first hazard or add a practice one.
+15. [sev 1] Delight: rules card before FACE IT; 27/27 bar with tick is very readable.
