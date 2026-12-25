@@ -17,3 +17,8 @@
 - Steps: reach The Lighthouse with step 2 active (shot lighthouse-payout, satchel-tab).
 - Expected (docs/game-model.md, HOWTOPLAY): keep key and a weapon paid on arrival.
 - Actual: payout screen lists +20 XP and Mirror Brooch (reads as the next step's reward); satchel holds 3 gear (grey pair and ring), no new weapon, SEALED 0. Once seen. Cause unknown.
+
+## B4 BLACKSMITH button does nothing on a second village visit
+- Steps: second visit to Harbour Town (walk back in), rest, shop (remove a card), tap BLACKSMITH three times.
+- Expected: the Anvil opens.
+- Actual: hub stays; no page error logged (shot village-forge-dead). Once seen.
