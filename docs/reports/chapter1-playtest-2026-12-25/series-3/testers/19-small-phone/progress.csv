@@ -18,3 +18,4 @@ stop,level,health,money,deck,relics_and_gear
 "after Town Gate",4,?,128,14,"same; level 4 point HEART"
 "after Harbour Town village (removed a Blow, 5 sh)",4,173/176,123,13,"same"
 "after Back Lanes hazard (time out, 0%)",4,?,123,13,"SCARRED -5 max; + Minor Potion"
+"after Upper Town",4,?,123+,13,"same"
