@@ -10,3 +10,15 @@
 - Pick: upgrade. Health was full (194/194).
 - Result: Siphon became Siphon+ (Leech 4 to 5). I meant Forfeit Strike; the icon carousel rotated.
 - Repeat: yes to upgrading at full health; read the card name before HOLD.
+
+## Finding the Fishermen's Camp (quest step 1)
+- Route that worked: Gallows Crossroads, West Cliff Road; back to the Wreck, Moored Ship, Sea Cave Mouth, The Cave Face, Sea Cave (elite), Camp.
+- The quest text says it: "past the wreck and the moored ship, through the sea cave". Read the quest log first.
+- Would repeat: read the log at the start.
+
+## Sea Cave elite, Saltwick Swarm (196)
+- Forfeit Strike+ with the BODY die first (26). Leech and thorns (Siphon+, Rose Wrap, Barbed Wall) did the rest. 6 rounds, 194 to 181.
+- Would repeat: yes.
+
+## Ruby Signet
+- WEAR IT NOW: empty slot, +5 Heart.

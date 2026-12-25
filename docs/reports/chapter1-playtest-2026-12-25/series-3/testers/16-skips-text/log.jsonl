@@ -2334,3 +2334,32 @@
 {"t":"2026-12-25T17:55:37.633Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:55:37.634Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:55:40.932Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:55:46.841Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T17:55:50.124Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:55:51.958Z","screen":"/character","action":"note","text":"level 5: +BODY again"}
+{"t":"2026-12-25T17:55:52.085Z","screen":"/character","action":"tap","args":["✠ ASCEND"]}
+{"t":"2026-12-25T17:55:54.930Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:55:55.071Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T17:55:56.704Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:55:56.972Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
+{"t":"2026-12-25T17:55:59.756Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:56:00.739Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T17:56:02.826Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:56:03.146Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:56:04.905Z","screen":"/exploration","action":"tap","args":["229","412"]}
+{"t":"2026-12-25T17:56:07.700Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:56:08.026Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:56:09.446Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:56:14.174Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:56:14.242Z","screen":"/cutscene","action":"shot","args":["camp","arrive"],"file":"shots/056-camp-arrive.webp"}
+{"t":"2026-12-25T17:56:15.947Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:56:20.669Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:56:20.795Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T17:56:22.077Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T17:56:26.808Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:56:29.067Z","screen":"/item-reward","action":"shot","args":["signet-reward","item"],"file":"shots/057-signet-reward-item.webp"}
+{"t":"2026-12-25T17:56:29.067Z","screen":"/item-reward","action":"note","text":"WEAR IT NOW: empty slot, +5 Heart"}
+{"t":"2026-12-25T17:56:29.117Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T17:56:33.843Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:56:35.081Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T17:56:39.808Z","screen":"/quest","action":"wait","args":["4000"]}
