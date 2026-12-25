@@ -14,3 +14,4 @@
 - End: 2026-12-25 about 10:57 UTC, about 2 h 09 m.
 - How it ended: TIME. The parent session ordered a stop. Chapter 1 not finished; last boss not reached. Defeats: 0. 14 fights won. Level 7.
 - Every move was chosen by hand. Shell helpers only located the card I named; die and card were my choice.
+- stopped: series 1 closed by owner
