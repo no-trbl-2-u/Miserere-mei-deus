@@ -37,3 +37,7 @@
 
 ## Delight 2
 - "CLEARED" screen and the wreck scene art.
+
+## U10 Upgrade confirm is a press-and-hold labelled only "HOLD" (severity 2)
+- Tapping does nothing and nothing says to keep holding. SEEN shot 046.
+- Fix: "HOLD TO CONFIRM" with a fill on touch.

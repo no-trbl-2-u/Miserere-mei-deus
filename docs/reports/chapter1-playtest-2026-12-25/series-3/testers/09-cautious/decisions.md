@@ -58,3 +58,6 @@
 
 ## D18 The Wreck hazard (27 in 60 s)
 - Picked: gold on Unbroken Oath (draw), then free lines until 27. Outcome: cleared with about 9 s left. Again: yes, but stage all free cards first.
+
+## D19 Rest at the Moored Ship (169/170)
+- Options: REST (restores 1 VITAE), UPGRADE A CARD. Picked: upgrade Ward (GUARD 5 to 7). Again: yes.

@@ -6,3 +6,4 @@ stop,level,health,money,deck,relics_and_gear
 "after Crane Quay, level 2 (BODY 4)",2,159,30,"Draw the Fever, Blow x3, Siphon, Ward x2, Word x2, Rose Wrap, Sanctuary, Studded Guard","Opening Blade, Bracing Coat, Suppliant's Ring"
 "after Harbour Light Pier",2,163,39,"Draw the Fever, Blow x3, Siphon, Ward x2, Word x2, Rose Wrap, Sanctuary, Studded Guard, Crack the Armour","Opening Blade, Bracing Coat, Suppliant's Ring"
 "after The Wreck hazard (cleared, +minor potion)",2,169,51,"Draw the Fever, Blow x3, Siphon, Ward x2, Word x2, Rose Wrap, Sanctuary, Studded Guard, Crack the Armour","Opening Blade, Bracing Coat, Suppliant's Ring; 1 Minor Healing potion"
+"after Moored Ship rest (Ward upgraded)",2,169,51,"Draw the Fever, Blow x3, Siphon, Ward+, Ward, Word x2, Rose Wrap, Sanctuary, Studded Guard, Crack the Armour","Opening Blade, Bracing Coat, Suppliant's Ring; 1 Minor Healing potion"
