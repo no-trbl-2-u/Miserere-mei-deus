@@ -16,3 +16,10 @@
 ## D3 Reward (Coralback)
 - Options: Call Back a Kindness (Merciful), Gather Thistles (DRAW 2, THORNS 2), Open Vein (Blood Price)
 - Picked: Gather Thistles. Why: only Defender-style (THORNS). Again: yes.
+
+## D4 Reward (Net-Mender)
+- Options: Kindled Prayer, Turn the Blow (REFLECT 100%/50%), Raised Stakes
+- Picked: Turn the Blow (Defender). Again: yes.
+
+## Fight 3 (Net-Mender)
+- THORNS from Rose Wrap + Gather/Hedge did most of the damage (SEEN log). TANGLE blocked FREE lines on the last turn; paying Ward kept guard.

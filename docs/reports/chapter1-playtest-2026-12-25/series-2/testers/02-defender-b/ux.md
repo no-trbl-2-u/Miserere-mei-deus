@@ -3,3 +3,6 @@
 - [2] /combat-encounter: expected APPLY button at one place; it sits lower for tall staged cards vs higher for others (y342/y365/y407), and drags on the fanned hand sometimes grab a neighbour card. Suggest: fixed APPLY position, lift card on touch. SEEN log.
 - [2] /combat-encounter: long-press of the momentum chip area opened a full overlay during a card drag (SEEN, fight 1 turn 6). GUESS: drag ended near the chip.
 - Delight: Barnacle falls when a body die is spent; thorns chip reads clearly; VULNERABLE stack visibly grows.
+- [2] /exploration after a fight: a Rose Wrap card text line stays drawn under the map (shot *map-quay-end-rosewrap-text). Expected: nothing. Suggest: clear long-press/card preview when leaving combat.
+- [2] /combat-encounter: TANGLE only says "tangled" when you stage a card; the foe icon alone did not tell me. Suggest: status chip text on the player side.
+- [1] /combat-encounter reward: "Merciful set, 1 of 5: one card from Merciful." is shown on every reward though no Merciful relic is visible as a choice; unclear why my offers must include Merciful.
