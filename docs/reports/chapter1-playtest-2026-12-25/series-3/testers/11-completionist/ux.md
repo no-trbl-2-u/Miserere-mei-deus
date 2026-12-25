@@ -48,3 +48,6 @@
 
 ## U14 (sev 2) Bought weapon is not worn and nothing says so
 - Screen: shop, satchel. Expected: an equip prompt on purchase. Happened: the old weapon stayed; the new one sits below the fold.
+
+## U15 (sev 3) Arriving at the Lighthouse early gives no hint why nothing happens
+- Screen: quest page "The Paid Key", only LEAVE, "has no word for one who brings him no question". The tracker still says The Boat on the Rocks. Expected: "finish The Boat on the Rocks first". Fix: say which quest blocks it.
