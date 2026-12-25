@@ -19,3 +19,4 @@
 - [3] Hazard: APPLY on a staged card locks it with no die, and a locked card refuses dice. APPLY reads as "confirm my die", so dice end unspent (Manor Road, 3 dice unused). Fix: label it "PLAY FREE", allow a die on a locked card.
 - Delight: smithy exit shows an itemised receipt (3 honed, Forfeit Strike+, -14).
 - [3] No way to see where the next quest node is: "Ready to turn in at The Keep Gate" with no marker or direction. 15+ minutes of hop-by-hop searching; only adjacent nodes can be tapped, so long walks cost many taps.
+- Delight: mercy screen breaks damage down by card and names best card.
