@@ -29,3 +29,6 @@
 - Chronicle lists every kill as "a foe falls." Severity 1. shots/119.
 
 - Hazard dice: nothing says which cards a die matches until a drop silently fails (River Meadow: purple die matched none of the powered cards I tried; 20 s spent retrying). Severity 3 under a timer. shots/131. Fix: light the matching cards while a die is held.
+
+- Hazard: a staged card cannot be taken back. Tried dragging it down and tapping it (Manor Road, Pawned Breath, -4). One mis-drag under a timer decides the run of the hazard. Severity 3. shots/132-133. Fix: drag back to hand unstages.
+- Hazard delight: Read the Wind turns the blank die into a second wild die, shown as "CONJURED". Clear and satisfying.

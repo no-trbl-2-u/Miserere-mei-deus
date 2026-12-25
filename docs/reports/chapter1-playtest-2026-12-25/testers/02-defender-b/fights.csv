@@ -15,3 +15,4 @@ Net-Mender,1,12,158,153,8,win,0,low,hand
 "The Wreck hazard (timed)",5,16,134,134,1,win,0,low,hand
 "Quay-Crab (L2, South Fork)",6,16,146,143,5,win,0,low,hand
 "River Meadow hazard (timed)",6,17,143,138,1,loss,0,low,hand
+"Manor Road hazard (timed)",6,17,138,132,1,loss,0,low,hand
