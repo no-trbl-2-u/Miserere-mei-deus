@@ -13,5 +13,8 @@
 8. Fight 4 reward: Twin Mending, Thorn Lash, Hastened Reckoning: TAKE NOTHING (keep deck lean). Again: yes.
 9. Level 2 point: BODY (3 to 4), because DEAL is scaled by body/5 and the deck's damage was weak. Again: yes.
 
+10. Fight 5 combo: Open Vein first (TETHER), then Forfeit Strike (SACRIFICE triggers TETHER): 27 damage in two plays. Again: yes, best thing in the deck.
+11. Fight 5 reward: Draw the Fever, Draw In, Mended Wrath: took nothing.
+
 ## How to play Chapter 1 my way
 (filled at end)
