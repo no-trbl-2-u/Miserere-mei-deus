@@ -2991,3 +2991,6 @@
 {"t":"2026-12-25T18:01:19.440Z","screen":"/rest","action":"wait","args":["2000"]}
 {"t":"2026-12-25T18:01:19.565Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
 {"t":"2026-12-25T18:01:22.806Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:01:25.337Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:01:27.584Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:01:27.749Z","screen":"/exploration","action":"shot","args":["map","keep-road"],"file":"shots/120-map-keep-road.webp"}
