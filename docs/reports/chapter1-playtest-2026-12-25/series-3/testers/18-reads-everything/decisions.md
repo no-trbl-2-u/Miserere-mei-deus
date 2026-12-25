@@ -58,3 +58,6 @@
 
 ## 16. Elite reward: 3 rares or upgrade
 - Picked upgrade (Steady Pulse+). Rares were SACRIFICE cards with no synergy.
+
+## 17. Level 3 stat point
+- HEART again (HEART 9, VITAE max 170).

@@ -1803,3 +1803,18 @@
 {"t":"2026-12-25T17:42:24.159Z","screen":"/memoir","action":"wait","args":["4000"]}
 {"t":"2026-12-25T17:42:30.532Z","screen":"/memoir","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T17:42:33.483Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:42:40.612Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T17:42:43.040Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:42:43.618Z","screen":"/character","action":"tap","args":["ASCEND"]}
+{"t":"2026-12-25T17:42:46.098Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:42:51.362Z","screen":"/character","action":"note","text":"Level 3: HEART +1 again"}
+{"t":"2026-12-25T17:42:51.416Z","screen":"/character","action":"tap","args":["354","265"]}
+{"t":"2026-12-25T17:42:53.212Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:42:53.550Z","screen":"/character","action":"shot","args":["character","level3"],"file":"shots/073-character-level3.webp"}
+{"t":"2026-12-25T17:42:53.922Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T17:42:56.842Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:42:57.376Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:43:00.308Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:43:00.591Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:43:03.042Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:43:03.427Z","screen":"/exploration","action":"look","args":[]}
