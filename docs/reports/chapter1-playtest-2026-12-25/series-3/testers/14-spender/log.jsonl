@@ -2412,3 +2412,29 @@
 {"t":"2026-12-25T18:03:55.255Z","screen":"/combat-encounter","action":"note","text":"take nothing"}
 {"t":"2026-12-25T18:03:55.432Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
 {"t":"2026-12-25T18:04:00.508Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:04:03.881Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:04:06.358Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:04:06.697Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:04:12.325Z","screen":"/exploration","action":"tap","args":["76","371"]}
+{"t":"2026-12-25T18:04:14.760Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:04:15.700Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T18:04:17.429Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:04:17.887Z","screen":"/exploration","action":"tap","args":["169","354"]}
+{"t":"2026-12-25T18:04:20.319Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:04:20.948Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:04:23.758Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T18:04:25.460Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:04:25.789Z","screen":"/exploration","action":"tap","args":["76","371"]}
+{"t":"2026-12-25T18:04:28.216Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:04:29.111Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:04:33.839Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:04:35.669Z","screen":"/rest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:04:40.398Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:04:42.623Z","screen":"/rest","action":"note","text":"upgrade not rest"}
+{"t":"2026-12-25T18:04:42.694Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T18:04:46.434Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:04:46.551Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:04:52.258Z","screen":"/rest","action":"hold","args":["195","666","2500"]}
+{"t":"2026-12-25T18:04:55.982Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:04:56.139Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T18:05:01.067Z","screen":"/exploration","action":"wait","args":["4000"]}
