@@ -4041,3 +4041,32 @@
 {"t":"2026-12-25T13:32:46.239Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T13:32:46.240Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T13:32:51.131Z","screen":"/exploration","action":"wait","args":["4500"]}
+{"t":"2026-12-25T13:32:57.402Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T13:33:00.311Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:33:00.529Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T13:33:02.945Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:33:03.215Z","screen":"/character","action":"tap","args":["354","265"]}
+{"t":"2026-12-25T13:33:04.839Z","screen":"/character","action":"wait","args":["700"]}
+{"t":"2026-12-25T13:33:05.154Z","screen":"/character","action":"tap","args":["354","265"]}
+{"t":"2026-12-25T13:33:06.769Z","screen":"/character","action":"wait","args":["700"]}
+{"t":"2026-12-25T13:33:07.375Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T13:33:09.486Z","screen":"/character","action":"tap","args":["119","537"]}
+{"t":"2026-12-25T13:33:12.834Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:33:13.048Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T13:33:15.925Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:33:16.114Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:33:18.489Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:33:18.913Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:33:21.224Z","screen":"/exploration","action":"tap","args":["111","361"]}
+{"t":"2026-12-25T13:33:24.658Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:33:25.151Z","screen":"/item-reward","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T13:33:30.872Z","screen":"/item-reward","action":"wait","args":["5000"]}
+{"t":"2026-12-25T13:33:30.970Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T13:33:33.294Z","screen":"/item-reward","action":"shot","args":["reward","siphoning-blade"],"file":"shots/109-reward-siphoning-blade.webp"}
+{"t":"2026-12-25T13:33:33.321Z","screen":"/item-reward","action":"tap","args":["195","554"]}
+{"t":"2026-12-25T13:33:38.039Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:33:38.141Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T13:33:40.526Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T13:33:44.746Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:33:48.394Z","screen":"/exploration","action":"tap","args":["195","703"]}
+{"t":"2026-12-25T13:33:52.307Z","screen":"/exploration","action":"wait","args":["3000"]}

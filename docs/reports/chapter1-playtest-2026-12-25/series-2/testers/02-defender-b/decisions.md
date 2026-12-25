@@ -72,3 +72,4 @@
 - D23 Tithe-Collector (elite L7, 240, I am L8): Rose Wrap++, Overgrowth x2, Word (VULN), thorns killed on its attack. Win, ended 168/200. Took no card. Would again: yes.
 - D24 Turned in The Boat on the Rocks. Ruby Signet (+5 HEART, Blood Price signature) into empty relic slot: wore it, nothing given up, though not a Defender relic. Would again: yes.
 - D25 Glass-Boy (elite L9, 286, I am L9): slow start (no THORNS in opening hand), Barbed/Hedge, Overgrowth x2 to 148-164, Rose Wrap second copy of +12 to clear. Momentum gave a wild GHOST die. Win 9 rounds. Would again: yes.
+- D26 Lighthouse: Siphoning Blade (heal 3 per DEAL) left in satchel; kept Opening Blade (+2 Conviction). Accepted the Paid Key quest. Would again: yes.
