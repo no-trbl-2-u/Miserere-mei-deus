@@ -34,3 +34,5 @@
 - Leech + Siphoning Blade heal; late game clogged by Barnacles. Would repeat.
 ## Reward: Draw the Fever / Rummage / Open Vein
 - Picked Open Vein (rare). 
+## Cliff Road rest
+- Rest (+9) vs Upgrade: HP 162/170, upgraded Double-Edged. Would repeat.

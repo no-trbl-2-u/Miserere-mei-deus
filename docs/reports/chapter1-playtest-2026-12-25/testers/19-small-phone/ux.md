@@ -30,3 +30,4 @@
 29. Hazard: rules card before start is clear and fits (delight).
 30. Fight: "drag a card onto SCRAP" hint, but no SCRAP zone is visible on screen; drag up just plays the card. Sev 3. shots/118, 116 run.
 31. Fight: three staged cards at once cover the foe, conviction box and each other. Sev 2. shots/117.
+32. Rest upgrade picker: thumbnails have no card names, and "NOT THIS ONE" is clipped at the bottom edge. Sev 2. shots/130.
