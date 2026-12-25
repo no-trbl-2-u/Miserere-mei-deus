@@ -6,3 +6,5 @@
 4. Fight 2 reward: Weight of Grace (DEAL 2x foe's MERCY) vs Siphon vs Prickly Resolve. Weight of Grace (Merciful). Deck 12.
 5. Fight 3 turn 2: Offer of Peace before Weight of Grace (MERCY total 7 to 15, then DEAL 2x under VULNERABLE: 43 damage in one card). Would do again: yes, the highlight of the run so far.
 6. Fight 3 reward: Steady Pulse (rare Global HEAL) vs Weight of Grace #2 vs Barbed Wall. Steady Pulse. Deck 13.
+7. Fight 4 reward: Dawn Bulwark (RADIANCE 10, GUARD 5) vs Mended Wrath vs Salve. Dawn Bulwark: uses the VITAE Rose Wrap costs. Deck 14.
+8. Level 2: HEART 7>8 (MERCY and LEECH scale with heart) over BODY. VITAE max stays 158.
