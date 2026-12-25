@@ -12,3 +12,4 @@
 | 1 | rest upgrade | carousel icons identify cards | small unlabeled circles; card name only after selecting | 059 | name under each |
 | 2 | map | TRAVEL targets obvious | camp is not next to Cave Face; road hangs off Sea Cave; gold marker looked adjacent; tapping it silently did nothing | 067 | show "no road from here" for every non-adjacent node |
 | 3 | map | ◎ centres on me | after combat the map is often stale/centred elsewhere; nodes listed while player is off screen | 057 | recentre after every event |
+| 2 | cache | TAKE A CARD lets me choose or decline | one card (Searing Mend, Merciful) added at once; deck thinning goal hurt | 080 | show the card first, allow leaving it |

@@ -1623,3 +1623,35 @@
 {"t":"2026-12-25T17:36:06.807Z","screen":"/character","action":"wait","args":["800"]}
 {"t":"2026-12-25T17:36:07.197Z","screen":"/character","action":"tap","args":["COMMIT"]}
 {"t":"2026-12-25T17:36:09.975Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:36:16.493Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:36:19.323Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:36:19.500Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:36:21.790Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:36:22.932Z","screen":"/exploration","action":"pinch","args":["195","400","0.5"]}
+{"t":"2026-12-25T17:36:25.284Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:36:25.489Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:36:28.979Z","screen":"/exploration","action":"tap","args":["152","351"]}
+{"t":"2026-12-25T17:36:31.285Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:36:35.133Z","screen":"/exploration","action":"pinch","args":["195","400","2"]}
+{"t":"2026-12-25T17:36:37.480Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:36:37.622Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:36:39.914Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:36:40.130Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:36:42.760Z","screen":"/exploration","action":"tap","args":["127","323"]}
+{"t":"2026-12-25T17:36:45.079Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:36:49.269Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:36:49.448Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:36:51.748Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:36:52.004Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:36:55.388Z","screen":"/exploration","action":"tap","args":["262","427"]}
+{"t":"2026-12-25T17:36:57.692Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:36:59.734Z","screen":"/exploration","action":"note","text":"Pier End treasure"}
+{"t":"2026-12-25T17:36:59.929Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:37:04.661Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:37:06.245Z","screen":"/cache","action":"note","text":"take a card: Blood Price chance"}
+{"t":"2026-12-25T17:37:06.298Z","screen":"/cache","action":"shot","args":["cache","pier"],"file":"shots/080-cache-pier.webp"}
+{"t":"2026-12-25T17:37:06.331Z","screen":"/cache","action":"tap","args":["316","392"]}
+{"t":"2026-12-25T17:37:11.055Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:37:14.668Z","screen":"/cache","action":"shot","args":["cache","searing"],"file":"shots/081-cache-searing.webp"}
+{"t":"2026-12-25T17:37:14.733Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:37:18.574Z","screen":"/exploration","action":"wait","args":["3000"]}
