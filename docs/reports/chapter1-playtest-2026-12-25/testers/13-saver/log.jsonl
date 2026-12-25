@@ -3901,3 +3901,20 @@
 {"t":"2026-12-25T10:41:30.605Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T10:41:30.853Z","screen":"/exploration","action":"shot","args":["map","after-pass"],"file":"shots/272-map-after-pass.webp"}
 {"t":"2026-12-25T10:41:33.471Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:41:38.526Z","screen":"/exploration","action":"tap","args":["90","424"]}
+{"t":"2026-12-25T10:41:41.291Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T10:41:44.153Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:41:48.877Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:41:48.963Z","screen":"/cutscene","action":"shot","args":["highpass","arrival"],"file":"shots/273-highpass-arrival.webp"}
+{"t":"2026-12-25T10:41:51.212Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:41:53.435Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:41:53.525Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:41:56.254Z","screen":"/cache","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:41:58.607Z","screen":"/cache","action":"note","text":"the goods: a whole toll in a purse"}
+{"t":"2026-12-25T10:41:58.635Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T10:42:02.866Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:42:02.939Z","screen":"/cache","action":"shot","args":["highpass","goods"],"file":"shots/274-highpass-goods.webp"}
+{"t":"2026-12-25T10:42:03.086Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:42:07.463Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:42:07.665Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:42:10.025Z","screen":"/exploration","action":"wait","args":["1500"]}

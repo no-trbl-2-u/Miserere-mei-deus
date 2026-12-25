@@ -50,3 +50,5 @@
 - Warden quest wants "The Paid Key" (not held). Left; went looking for unexplored roads.
 ## Walk back and Foothills hazard
 - Walked the visited nodes back to the start (taps on visited neighbours move at once). Foothills: 84%, -1 VITAE, Healing Potion, +15 XP.
+## High Pass treasure
+- Goods (Minor potion, Scavenger's Coat, +6 sh) over a card. Kept Bracing Coat.
