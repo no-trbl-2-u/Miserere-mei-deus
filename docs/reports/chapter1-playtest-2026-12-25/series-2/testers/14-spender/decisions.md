@@ -38,3 +38,6 @@
 
 ## Fight 5: Harbour Steps Coralback (win, 4 rounds)
 - MERCY total into a paid Weight of Grace, then Grace Called Due to burst. Again: yes. Took a second Grace Called Due.
+
+## Fight 6: Crane Quay Quay-Crab (spared)
+- MERCY stacked then clock burst. Mercy check: Spare vs Finish. Picked Spare for shillings (+14). It also turned Draw the Fever+ into Spread the Mantle. Again: unsure until I see the new card; losing the upgrade surprised me.

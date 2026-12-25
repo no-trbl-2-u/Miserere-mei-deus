@@ -6,3 +6,5 @@
 - Fights (all): dragging a card a little too far, or with no matching die, plays its FREE line at once with no undo. I lost intended plays to it several times. Severity 3. Fix: a confirm step, or snap back when no die matches.
 - Fights: overlapping cards in hand make it easy to grab the neighbour. Severity 2.
 - Delight: dice that glow only when live, and the telegraph icons, read at a glance.
+- Mercy check (shots/047): neither button says what Spare or Finish pays. I knew only from the docs. Severity 3. Fix: one line under each button.
+- Spare result (shots/048): "Draw the Fever+ becomes Spread the Mantle" is buried in a stats list; I could not read the new card or refuse. Severity 3.
