@@ -5,3 +5,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Quay-Crab (L3)",1,12,143,154,6,win,0,"low",hand
 "Net-Mender (L3)",2,12,170,167,6,win,0,"low",hand
 "Coralback (L4)",2,12,163,190,6,"win-spared",0,"low",hand
+"Bilge-Stalker (L5)",2,12,190,183,5,win,0,"low",hand

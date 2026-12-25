@@ -27,3 +27,5 @@
 - Spare (not Finish): the screen shows no rewards for either; I chose from the rules doc. Got 18 shillings and Elementalist's Signet. Again: yes.
 ## Relic: Elementalist's Signet
 - Wear it now: +5 HEART, +20 max VITAE. Its signature needs INFERNO/STORM, which my deck lacks. Again: yes for stats.
+## Fight 7: Bilge-Stalker
+- With the Signet's +5 HEART, VULNERABLE 60% and THORNS 13 made it easy. Took no card. Again: yes.
