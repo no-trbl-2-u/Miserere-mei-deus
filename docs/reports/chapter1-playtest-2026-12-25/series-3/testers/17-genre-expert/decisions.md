@@ -23,3 +23,7 @@
 
 ## 6. Net-Mender reward
 - Options: Dawn Bulwark, Offer of Peace, Nothing Wasted, nothing. Picked Nothing Wasted: Slow Drip SACRIFICE each turn feeds it extra LEECH. Again: yes.
+
+## 7. Quay-Crab 2 and level 2
+- Fight: Slow Drip + Rose Wrap (paid) + Nothing Wasted: each SACRIFICE stacks LEECH. Won 153 max. No reward taken (keep deck lean).
+- Level 2: HEART/BODY/MIND. Picked HEART: LEECH scales with heart; +6 VITAE. Again: yes.

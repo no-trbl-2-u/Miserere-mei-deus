@@ -20,3 +20,7 @@
 ## 4. Momentum rule not learnable (severity 2)
 - Screen: combat. Played heart die, body die, mind die with any-colour cards: meter showed MOMENTUM BROKEN / stayed at one pip. It appears to count card colour, not die colour. The screen does not say.
 - Fix: say "card colour" (or die colour) on the meter.
+
+## 5. Die positions move when a die is banked (severity 1)
+- Screen: combat. A banked die adds a fifth slot and re-centres the tray. A player aiming by memory misses.
+- Fix: fixed slots.
