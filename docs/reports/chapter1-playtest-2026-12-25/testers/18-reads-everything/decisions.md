@@ -62,3 +62,6 @@ Took it at full VITAE. Held ghost and banked dice for big turns; leech stacked t
 
 ## Crane Quay (west, toward the reef)
 Uncleared fight on the way. Spare chosen ("It lets go of the mud and backs under the quay."). 6 turns.
+
+## The Wreck (quest hazard, timed)
+Goal Force+Escape 27, one round, 60s. Yellow die on Unbroken Oath, red on Iron Grip, then Sure Footing and Headlong Dive free. 27/27 with 26s left. Nothing lost. Easy once the first hazard taught the controls.

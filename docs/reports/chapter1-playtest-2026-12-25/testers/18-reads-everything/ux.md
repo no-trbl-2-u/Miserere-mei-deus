@@ -55,3 +55,5 @@
 44. SEEN shots/114. "Bring: The Paid Key" with no hint where it is; not added to Errands (GUESS, checked later). Sev 2.
 45. SEEN. Delight: the lighthouse log cutscene ("Remark the hand." / "The town pays him four shillings a week to write it.") is the best writing in the chapter.
 46. SEEN. Net-Mender victory text repeats word for word ("It takes very little...") on the second Net-Mender, although the pier cutscene describes a different drowned man. Sev 2.
+47. SEEN shots/130-132. After clearing The Wreck the errand "The Boat on the Rocks / Find the men of the boat" is unchanged and unticked. The reward screen has no story line about the men; the next step is not stated. Sev 3.
+48. SEEN story "The boat on the rocks": "No one from the town had gone out to look for her men... showed no lantern." Good; consistent with the opening.
