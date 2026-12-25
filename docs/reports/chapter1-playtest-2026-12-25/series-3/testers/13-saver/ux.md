@@ -11,3 +11,6 @@
 - [sev 1] HOLD button on the smith upgrade: a tap does nothing and there is no hint it must be long-pressed (label says HOLD only). Fix: add "press and hold" hint or a progress ring on touch.
 - [delight] Village shop: buying/removing is clearly priced; refusals greyed.
 - [sev 2] Map: no minimap or quest marker; finding the Fishermen's Camp is guesswork, and "No road reaches this" repeats on most taps. Fix: mark the quest node or show roads from the current node.
+- [sev 3] Hazard: APPLY on a staged card locks it even when the die drag failed, with no undo. Cost me the pass (25/27). Fix: warn "no die on this card" or allow unlock before CONFIRM.
+- [sev 3] Hazard: 60s clock with drag+drag+APPLY per card is tight; the card effects (reroll, draw) are explained nowhere on screen. 
+- [delight] Fell-short still paid potions and lost nothing.

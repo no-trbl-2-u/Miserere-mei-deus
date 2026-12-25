@@ -23,3 +23,8 @@
 - Removed Rose Wrap (5): cost VITAE, misgrabbed 3 times. Again: yes.
 - Anvil: Draw the Fever -> Draw the Fever+ (5; DEAL 4>6, LEECH 2>3). Again: yes, cheapest big upgrade. Skipped HONE/TEMPER/Hook.
 - Kept 61. No paid rest (VITAE full).
+## 8. Hazard: The Wreck (safe route, goal 27, 60 s)
+- Options per card: powered/free. 2 dice (gold, red), Unbroken Oath, Iron Grip, Turn the Stones, Headlong Dive, Sure Footing.
+- Picked: Oath powered (12), Iron Grip (red die drag missed; it locked free, 5), Turn the Stones powered, Dive, Footing free. Fell short 25/27 (92%).
+- Would I again: no. Better: power Iron Grip properly (+9 = 29, pass). The mistake was mine (drag).
+- Result: +8 XP, Minor + Greater Healing Potion, nothing lost.
