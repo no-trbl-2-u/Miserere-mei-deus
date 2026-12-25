@@ -59,3 +59,7 @@
 - Staged all four free = F12 E4 fast. Dice came blue/purple, the big cards needed red; spent the time trying to convert the dead die. Fell short 66% (-4 VITAE, still paid). Would commit to the free cards and confirm earlier.
 
 - Cliff Road rest (VITAE full): upgraded Draw the Fever (DEAL 4->6, LEECH 2->3 on the preview) over Blow+, Ward+, Word+ (+1%), Siphon++ (+1).
+
+- Level 6: HEART 10->11 (healing and LEECH carry the long fights).
+- Fight, Lighthouse Path elite (The Glass-Boy, 240): globals first (Steady Pulse x2, Rose Wrap), Word before big hits, never heal at full. 8 rounds, took 8 VITAE net. Heal cards were dead draws at full VITAE; scrapped one for Conviction (the counter stayed 0 - unsure why).
+- Learned The Open Hand: tap the dove/gem buttons on the left to read a Signature. Never used one.

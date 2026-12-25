@@ -6,3 +6,5 @@
 - Brine-Widow (row 8): 6 rounds, VITAE 162->168. With three Globals up on turn 1 and VULNERABLE stacking past 130% the fight was a foregone conclusion. Easy.
 - VULNERABLE stacks without a visible cap (168%, then 212%) from Word alone; Coralback (124 VITAE) died in 5 turns with VITAE 178/182. Three Globals + Ruby Signet make normal fights trivial (row 9).
 - Brine-Widow, second meeting (L5, 140 VITAE): 7 turns, VITAE full throughout. Repeat foes drag: seen 3 foe types twice each. Normal fights stopped being interesting once three Globals were up.
+- Glass-Boy elite (240): 8 rounds, 188->180. Long, not dangerous. SEEN (log).
+- Healing cards (LEECH/RADIANCE/Collect the Debt) are dead at full VITAE, which is most of this run. SEEN.
