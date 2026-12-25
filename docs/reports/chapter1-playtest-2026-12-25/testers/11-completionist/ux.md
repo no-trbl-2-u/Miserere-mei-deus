@@ -1,0 +1,12 @@
+# UX
+| # | screen | expected | happened | sev | shot | fix |
+|---|---|---|---|---|---|---|
+|1|map|tap on a node says why it cannot be travelled|tap on the REST node did nothing, no message (3 taps)|3|shots/014|toast "not connected" / "already full"|
+|2|map|node types readable at a glance|circles with tiny icons; type only shows on long-press, never taught|3|shots/013|label or legend; hint "hold to inspect"|
+|3|combat|momentum rule clear|wheel said MOMENTUM BROKEN after body-mind-heart die order; GUESS it tracks card colour, not die|3|shots/026|colour-key the cards on the wheel|
+|4|combat|dice colours named|red/blue/purple/gold dice carry no names; learned from the APPLY button|2|shots/018|letter or name on die|
+|5|combat|foe intent with numbers|intent is an icon only, no damage figure; tap/hold gave nothing|3|shots/019|show value, tap to explain|
+
+## Delighted
+- Long-press on a node gives a plain-words card (REST, ENCOUNTER, QUEST, HAZARD). SEEN log ~08:51.
+- Painted art and short place text; the Gallows Crossroads cutscene. SEEN shots/016.
