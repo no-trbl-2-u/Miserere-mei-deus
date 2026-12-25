@@ -42,3 +42,6 @@ Delights: cutscene narration is large, high-contrast on parchment (shots/008-010
 36. **Shop gear text "Purple die: +1 hit" unclear**; prices small on dark. Severity 1.
 37. **"No road reaches this" toast vanishes in under 1.5 s** and overwrites the quest line; I read it as silent taps for several minutes. Severity 3. log ~17:56Z. Fix: keep 4 s, separate chip.
 - 2 | Map zoomed out: the 52x52 current-position marker covers neighbor nodes; tapping the neighbor answers "you stand here" and nothing moves. SEEN (log 17:54Z). Fix: shrink the own-marker hit area at low zoom.
+- 2 | Quest offer at River Bridge shows "+20 XP  Scavenger's Coat" with no label. I read it as received; Satchel GEAR 3 has no such coat, so it seems to be the promised reward (GUESS). Screen /quest, log 18:00Z. Fix: label "REWARD ON COMPLETION".
+- 3 | Back Lanes hazard: die-only lines ("◆ CONVERT 1 ✕→◆", "◆ DRAW 1") print at about 7 px on 70x112 staged cards; a dropped die changes no number until APPLY, under a 60 s timer. I ended at FORCE 12/18. SEEN log 18:10Z. My input lag (driver) also cost time, so difficulty for a finger is not judged. Fix: larger staged cards; live preview of the die bonus.
+- delight | Failed hazard still pays (+8 XP, 2 Greater Healing Potions, -4 VITAE) and says "66% of the goal". SEEN /hazard result.
