@@ -48,7 +48,8 @@ export function SetRow({ options, selected, onSelect, dimmed = false }: SetRowPr
                         {option.sign !== null ? (
                             <AxmIcon name={option.sign} size={SIGN_SIZE} color={picked ? AXM.bg : AXM.parchment} label={option.a11yLabel} />
                         ) : (
-                            <Text numberOfLines={2} style={[styles.word, picked && styles.wordPicked]}>{option.label}</Text>
+                            // One word to a line, so "No set" stands inside the circle.
+                            <Text numberOfLines={2} style={[styles.word, picked && styles.wordPicked]}>{option.label.replace(' ', '\n')}</Text>
                         )}
                     </TouchableOpacity>
                 );

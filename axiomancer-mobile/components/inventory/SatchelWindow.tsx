@@ -344,7 +344,7 @@ const useStyles = makeStyles((AXM) => ({
     name: {
         fontFamily: TYPE_ROLES.cardName.fontFamily,
         fontSize: NAME_SIZE,
-        lineHeight: 13,
+        lineHeight: 14,
         color: AXM.parchment,
         textAlign: 'center',
     },
