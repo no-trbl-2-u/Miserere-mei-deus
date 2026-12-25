@@ -27,3 +27,6 @@ Delights: cutscene narration is large, high-contrast on parchment (shots/008-010
 21. **Hints and the APPLY plate sit on top of the foe art**, low contrast ("drag a card onto SCRAP..."). Severity 2. shots/050, 069.
 22. **Barnacle card and dice seizure never explained on the board** (only via card preview). Severity 2.
 23. **Same victory flavour text twice in a row** for the Quay-Crab. Severity 1. shots/032, 052.
+24. **"drag a card onto SCRAP" but no element labelled SCRAP on screen** (idle board). Two drag guesses (CONVICTION chip, discard count) did nothing. Severity 3. shots/078.
+25. **Status "#" icon** means TANGLE; unreadable without tapping. Severity 2. shots/076.
+26. **Momentum chain carries across turns** so a heart die can break it at the start of a turn; nothing says the chain is still live. Severity 2.

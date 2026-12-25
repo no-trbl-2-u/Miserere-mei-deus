@@ -8,3 +8,5 @@
 6. **Card preview hides keyword text** again (Shield Bash: DISCARD text cut). Every preview with 2 keywords (2 of 2 seen). shots/054.
 7. **SCRAP hint and momentum pips drawn over the foe art** / board (combat). shots/050.
 8. **Shield Bash resolves FREE on release** (no staging), unlike other cards, although a usable die is on the table; then "no staged card can take this die". 2 of 2 tries. log 16:59:46Z and next turn. shots/061.
+9. **Tangled notice truncated and contradicted** (Net-Mender). Red "Tangled: the next cards ..." cut off with "..." under the staged card, while the hint says "no die matches your hand - APPLY FREE still works". Once. shots/078. Severity 4.
+10. **TANGLE popup says "intensity 1 · 0 turns left"** while it is active. shots/077.

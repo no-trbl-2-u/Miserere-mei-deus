@@ -13,3 +13,6 @@
 
 ## Fight 3: Coralback
 - Rose Wrap paid, VULNERABLE stacking, Shield Bash. Result: win round 7, healed by LEECH. Mercy check: Spare / Finish with no consequence text; picked Finish (XP and card). Reward: took nothing.
+
+## Fight 4: Net-Mender
+- Three turns with all four dice MISS: only FREE plays; TANGLE blocked those once. LEECH and THORNS won. Reward: nothing (deck lean).
