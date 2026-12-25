@@ -1,0 +1,13 @@
+# UX
+
+## Delights
+- Cutscenes are short, one line per panel, and the art sets the place (shots 002-007, 020).
+- "It lies still and does not ask" with Spare / Finish is a strong moment for a Merciful player (shot 045).
+- Map: tap previews the node with a description, a second button travels (shot 020).
+
+## Problems
+1. [3] Combat: "drag a card onto SCRAP for Conviction" but I could not find anything labelled SCRAP to drop on; a drop high up plays the card free instead. Conviction stayed 0 all fight, so the Open Hand (Merciful signature, needs 4) was never usable. Expected a visible SCRAP target. Fix: show it always, not only as text. (shots 033-035)
+2. [2] Deck and cards: nothing says which family (Merciful or other) a card belongs to; only the Inventory has a "Merciful" pip row. Fix: family tag on cards and reward picks. (shots 012, 014)
+3. [2] Enemy intent is a lone icon (swords, shield, skull, warning) with no number or text; tapping it showed nothing. Fix: number plus tap-to-explain. (shot 024)
+4. [2] Momentum: it showed "MOMENTUM BROKEN" after I played red, blue die on a grey card, then a purple card. Whether the die colour or the card colour moves the wheel is not said. (shot 039)
+5. [1] Overlapping hand cards: a drag near a card edge often picks the neighbour (several times, log T2-T3).
