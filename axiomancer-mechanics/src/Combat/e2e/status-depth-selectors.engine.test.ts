@@ -33,6 +33,8 @@ import {
     getDistinctDebuffCount,
 } from '../effects';
 import { getActiveDotTotal, getActiveDotAmplifications, getTickAmplifyFlat } from '../effect-modifiers';
+import { EFFECT_INTERACTIONS } from '../../Effects/amplification.registry';
+import { lookupEffect } from '../../Effects/effects.library';
 
 // v3 debuff base values:
 //   debuff_poison 2/round (start, ramps +floor(0.5×turnsActive) when a round is
@@ -107,6 +109,29 @@ describe('getActiveDotTotal / getActiveDotAmplifications (amplification surface)
 
     it('reports no combo while no registry interaction is live', () => {
         expect(getActiveDotAmplifications([ae('debuff_poison', 2), ae('debuff_mark', 1)])).toEqual([]);
+    });
+
+    it('a registered combo multiplies its target DoT while its trigger is met', () => {
+        EFFECT_INTERACTIONS.push({
+            id: 'test-combo', name: 'Test Combo', description: 'x', priority: 1,
+            trigger: { primaryEffectId: 'debuff_poison', secondaryEffectIds: ['debuff_vulnerable'] },
+            result: { type: 'amplify_damage', targetEffectId: 'debuff_poison', amplificationValue: 1.5 },
+        });
+        try {
+            const live = [ae('debuff_poison', 2), ae('debuff_vulnerable')];
+            expect(getActiveDotAmplifications(live)).toEqual([
+                { targetEffectId: 'debuff_poison', multiplier: 1.5, interactionId: 'test-combo', comboName: 'Test Combo' },
+            ]);
+            expect(getActiveDotTotal(live).perEffect).toMatchObject([{ baseAmount: 4, amount: 6, multiplier: 1.5 }]);
+            expect(getActiveDotTotal(live).total).toBe(6);
+            expect(getActiveDotAmplifications([ae('debuff_poison', 2)])).toEqual([]);
+        } finally {
+            EFFECT_INTERACTIONS.pop();
+        }
+    });
+
+    it('the purged bleed debuff is gone from the library', () => {
+        expect(lookupEffect('debuff_bleed')).toBeUndefined();
     });
 });
 

@@ -166,6 +166,17 @@ describe('selectVillageVM', () => {
     });
 });
 
+describe('a village with no authored line', () => {
+    it('says nothing: the presenter has no fallback line', () => {
+        const state = makeState({});
+        delete (state.event.pending!.event as { description?: string }).description;
+        const vm = selectVillageVM(state);
+        expect(vm.active).toBe(true);
+        expect(vm.hostLine).toBeFalsy();
+        expect(vm.body).toBeFalsy();
+    });
+});
+
 describe('the paid rest counter (A8)', () => {
     it('names its price and the VITAE it restores', () => {
         const vm = selectVillageVM(makeState({ rest: true, currency: 10 }));
