@@ -80,3 +80,12 @@
 ## 22. Cliff Road rest
 - Options: rest +5 VITAE, or upgrade a card. Pick: upgrade Crack the Armour (preview GUARD 6->8, VULNERABLE 75%->105%).
 - Why: VITAE 177/182; biggest preview jump. Again: yes.
+
+## 23. Glass-Boy: spare or finish
+- Pick: Spare. Why: text reads him as a child late to a tower. Happened: potion + 32 shillings, no XP line. Again: yes.
+
+## 24. Siphoning Blade: wear or satchel
+- Pick: wear (HEAL 3 per card DEAL, special HEAL 4). Replaces Opening Blade. Again: undecided, I have few DEAL cards.
+
+## 25. Level 6 point
+- HEART (LEECH/VULNERABLE scale with it). HEART 12.

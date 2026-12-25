@@ -3127,3 +3127,40 @@
 {"t":"2026-12-25T18:28:35.896Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T18:28:35.901Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:28:41.386Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:28:52.975Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:28:54.970Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:28:57.454Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:28:58.138Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:28:59.618Z","screen":"/exploration","action":"tap","args":["111","361"]}
+{"t":"2026-12-25T18:29:02.603Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:29:04.630Z","screen":"/exploration","action":"note","text":"The Lighthouse (quest)"}
+{"t":"2026-12-25T18:29:04.743Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:29:10.480Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:29:13.643Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:29:15.896Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:29:16.169Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:29:18.401Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:29:18.670Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:29:20.902Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:29:21.134Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:29:26.867Z","screen":"/item-reward","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:29:29.810Z","screen":"/item-reward","action":"shot","args":["reward","siphoning-blade"],"file":"shots/113-reward-siphoning-blade.webp"}
+{"t":"2026-12-25T18:29:29.810Z","screen":"/item-reward","action":"note","text":"Wear the Siphoning Blade: try the quest payment"}
+{"t":"2026-12-25T18:29:29.866Z","screen":"/item-reward","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T18:29:34.594Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:29:36.313Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T18:29:41.048Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:29:42.647Z","screen":"/quest","action":"shot","args":["quest","lighthouse-turnin"],"file":"shots/114-quest-lighthouse-turnin.webp"}
+{"t":"2026-12-25T18:29:42.722Z","screen":"/quest","action":"tap","args":["195","703"]}
+{"t":"2026-12-25T18:29:47.799Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:29:50.591Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T18:29:54.606Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:29:56.824Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T18:30:00.390Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:30:03.108Z","screen":"/character","action":"tap","args":["354","265"]}
+{"t":"2026-12-25T18:30:05.251Z","screen":"/character","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:30:06.208Z","screen":"/character","action":"shot","args":["character","level6"],"file":"shots/115-character-level6.webp"}
+{"t":"2026-12-25T18:30:06.286Z","screen":"/character","action":"tap","args":["119","537"]}
+{"t":"2026-12-25T18:30:10.297Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:30:15.496Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T18:30:19.457Z","screen":"/exploration","action":"wait","args":["3000"]}
