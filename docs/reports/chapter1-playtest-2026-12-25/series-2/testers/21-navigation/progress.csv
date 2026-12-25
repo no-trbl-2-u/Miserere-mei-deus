@@ -7,3 +7,4 @@ stop,level,health,money,deck,relics_and_gear
 "Harbour Light Pier (fight)",2,"144/170",39,"12","?"
 "The Wreck (hazard, 25/27)",2,"144/170",39,"12","+greater healing potion"
 "Harbour Steps (fight)",2,"160/170",51,"12","+greater healing potion"
+"Bridge Approach (fight)",3,"154/170",66,"12","+greater healing potion"

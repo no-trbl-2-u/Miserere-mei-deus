@@ -5,3 +5,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Quay-Crab",1,12,158,132,7,"victory",0,"low","hand"
 "Net-Mender",2,12,144,144,5,"victory",0,"low","hand"
 "Coralback",2,12,140,160,10,"victory",0,"low","hand"
+"Bilge-Stalker",2,12,157,154,10,"victory",0,"medium","hand"
