@@ -76,3 +76,6 @@
 ## Route to the Lighthouse
 - Village -> Town Gate -> Back Lanes -> Upper Town. Harbour Town is a dead end (one link only).
 - Level 5: BODY +1.
+
+## Fight: The Wrecker (elite, 240)
+- Read the BAIT line ("End your turn with GUARD up") and played no GUARD cards. Uneven Trade (VULNERABLE 144) then Blood for Blood X=12 did 122. Would repeat. Wore Siphoning Blade. Took no card.
