@@ -43,3 +43,26 @@
 - Inn: rest 6 shillings.
 ## Hazard: Back lanes (FORCE 18, ESCAPE 4)
 - Dice were blue and purple, no red or wild. APPLY did not draw or convert in time; finished 12/18: fell short, -4 VITAE, +10 XP, greater potion.
+## Fights 11-17 (Coralback to Wreckmaster)
+- Word on an early die, Siphon+ for LEECH (ignores WARD), then Blood for Blood or Forfeit Strike+. Rose Wrap paid once per fight. Would repeat.
+## Rewards
+- Took no card from any fight: no Elementalist card was ever offered. After elites took "Upgrade instead" (Blood for Blood, max 12 to 18). Would repeat.
+- Old Watchtower cache: took the card (Raised Stakes) over the coins. Would not repeat: it sat dead in most hands.
+## Rests
+- Upgraded (Blow+, Ward+) instead of healing; VITAE was high. Would repeat.
+## Level points
+- HEART each level to 8. The 9 points from the boss (level 15) were left unspent.
+## Relics
+- Wore Ruby Signet, Siphoning Blade, Mirror Brooch. Scavenger's Coat to the satchel at the end.
+## Boss: The Saint Beneath (640)
+- Turns of LEECH and Rose Wrap THORNS, Raised Stakes then Blood for Blood at max (18) with VULNERABLE up to 160%+. Barnacles clogged the hand. Signatures tapped twice. Won at VITAE 89/194.
+
+# How to play Chapter 1 my way
+1. Keep the deck at 10-11. Take no filler.
+2. Hone dice at the Harbour Town anvil first. It was the best buy.
+3. Order: Word (VULNERABLE), then LEECH, then the big hit.
+4. Play Rose Wrap early in long fights.
+5. Upgrade at rests while VITAE is high.
+6. Spare foes for the extra shillings.
+7. With banked dice, drop cards high on the board.
+8. Aiming for Elementalist: not possible without an Elementalist relic drop. None dropped in this run.
