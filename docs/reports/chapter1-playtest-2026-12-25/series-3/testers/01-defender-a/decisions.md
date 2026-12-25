@@ -9,3 +9,7 @@
 - Finish: XP and card offer matter for building. Cost: Spare's higher shillings/loot. SEEN 018.
 ## D5 Card reward
 - Spread the Mantle (needs MERCY), Sanctuary (GUARD 7/11), Collect the Debt (LEECH). Took Sanctuary: only unconditional defence. Keep deck small otherwise. SEEN 019.
+## D6 Coralback line
+- LEECH (Siphon) x2 past WARD 15; Ward with a red (body) die to drop the Barnacle. 8 turns. Would repeat: LEECH decides these fights; Blows are filler.
+## D7 Reward 2
+- Kind Cut (MERCY), Shed the Shell (discard hand, THORNS 3 per card), Searing Mend (RADIANCE 8). Took Shed the Shell: only THORNS offer (persona). Risk: heavy discard. SEEN 025.
