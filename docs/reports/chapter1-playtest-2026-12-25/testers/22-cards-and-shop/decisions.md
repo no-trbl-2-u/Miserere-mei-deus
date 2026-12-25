@@ -74,3 +74,6 @@
 5. Take few cards; take nothing if it does not serve the plan.
 6. In town: buy the weapon, then equip it in the Satchel (not automatic). Hone dice. Skip the inn when nearly full.
 7. Remove-a-card removes on one tap: check the row before tapping.
+
+## Fight 11 (Brine-Widow L4)
+- Finish instead of Spare: a Blood Price card offer and shillings (+12), no potion. Spare (fight 5) gave a potion, no card. Again: depends on what is wanted; screen does not say.

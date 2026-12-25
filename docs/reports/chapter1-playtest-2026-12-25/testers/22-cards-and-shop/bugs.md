@@ -34,3 +34,6 @@ Steps: shop, REMOVE A CARD, scroll, tap a row. Expected: confirm step with card 
 Steps: talk to Tolliver Pease; the quest card shows "The Saint Beneath ... +20 XP, Scavenger's Coat"; only button LEAVE; open Journal > Errands. Expected: quest listed. Actual: only "The Boat on the Rocks". 1/1. SEEN shots/135, journal. GUESS: it may be an offer with no accept button, or listed later.
 
 Note on B7: two later surges (fights 5 and 7) dragged normally, so it happened 1 of 3 times. Cause unknown.
+
+## B12 (sev 2) "previous session crashed" banner after reopening
+Steps: close the browser mid-run, open again. Actual: title shows "previous session crashed"; report says unhandled-rejection "The play() request was interrupted by a call to pause()". 1/1. shots/173, 174. GUESS: an audio promise, not a real crash.
