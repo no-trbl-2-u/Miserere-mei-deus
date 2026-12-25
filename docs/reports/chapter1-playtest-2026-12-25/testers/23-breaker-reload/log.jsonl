@@ -794,3 +794,35 @@
 {"t":"2026-12-25T09:12:14.037Z","screen":"/inventory","action":"tap","args":["216","811"]}
 {"t":"2026-12-25T09:12:16.805Z","screen":"/inventory","action":"wait","args":["2000"]}
 {"t":"2026-12-25T09:12:16.952Z","screen":"/inventory","action":"shot","args":["bag","after-upgrade-reload"],"file":"shots/084-bag-after-upgrade-reload.webp"}
+{"t":"2026-12-25T09:12:24.471Z","screen":"/inventory","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T09:12:26.741Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:12:26.847Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:12:28.811Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:12:28.931Z","screen":"/exploration","action":"tap","args":["228","466"]}
+{"t":"2026-12-25T09:12:31.225Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:12:31.335Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:12:33.299Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:12:33.417Z","screen":"/exploration","action":"tap","args":["162","328"]}
+{"t":"2026-12-25T09:12:36.185Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:12:36.449Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:12:41.164Z","screen":"/village","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:12:41.204Z","screen":"/village","action":"tap","args":["BLACKSMITH"]}
+{"t":"2026-12-25T09:12:44.426Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:12:44.493Z","screen":"/blacksmith","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T09:12:47.710Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:12:47.746Z","screen":"/blacksmith","action":"tap","args":["262","583"]}
+{"t":"2026-12-25T09:12:49.666Z","screen":"/blacksmith","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:12:49.722Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T09:12:51.887Z","screen":"/blacksmith","action":"tap","args":["44","586"]}
+{"t":"2026-12-25T09:12:53.805Z","screen":"/blacksmith","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:12:53.874Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T09:12:57.806Z","screen":"/blacksmith","action":"hold","args":["195","687","2000"]}
+{"t":"2026-12-25T09:12:59.551Z","screen":"/blacksmith","action":"wait","args":["1000"]}
+{"t":"2026-12-25T09:12:59.601Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T09:13:02.827Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:13:02.877Z","screen":"/blacksmith","action":"tap","args":["TAKE THEM AND GO"]}
+{"t":"2026-12-25T09:13:06.088Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:13:06.136Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T09:13:07.901Z","screen":"/blacksmith","action":"tap","args":["PAY AND POCKET THEM"]}
+{"t":"2026-12-25T09:13:11.618Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:13:11.672Z","screen":"/village","action":"look","args":[]}
