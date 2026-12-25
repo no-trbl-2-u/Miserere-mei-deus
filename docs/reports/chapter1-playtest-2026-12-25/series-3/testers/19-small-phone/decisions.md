@@ -26,3 +26,6 @@ Net-Mender: took Kind Cut (MERCY + draw). Crane Quay: took Mended Wrath (heal pl
 
 ## 9. Level 2 stat point
 HEART (7->8). Scales LEECH, MERCY, THORNS, my damage engine; max VITAE 158->164. Would repeat.
+
+## 10. Wreck hazard (goal 27)
+Unbroken Oath + gold die, Iron Grip + red die, Headlong Dive free; stopped at 23/27 (85%): the remaining cards were negative and Wayfarer's draw would not cover its -4. Lost 1 VITAE, gained 5 XP and a potion. Would repeat; dragging worked when started mid-card and held ~900ms.

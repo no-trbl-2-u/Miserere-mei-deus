@@ -7,3 +7,4 @@ stop,level,health,money,deck,relics_and_gear
 "after Net-Mender (Quay End)",1,148/153,33,13,"same + Kind Cut"
 "after Crane Quay",2,150/158,42,14,"same + Mended Wrath"
 "after Harbour Light Pier",2,151/164,51,14,"same"
+"after Wreck hazard (fell short, 85%)",2,154/164,51,14,"same + Minor Potion"
