@@ -14,3 +14,4 @@ stop,level,health,money,deck,relics_and_gear
 "Lighthouse Path (elite)",5,"159/170",74,"15 cards + Steady Pulse","unchanged"
 "Crane Quay",5,"180/182",85,"16 cards","Siphoning Blade, Bracing Coat, Suppliant's Ring"
 "Harbour Light Pier",5,"182/182",92,"16 cards","unchanged"
+"The Wreck (hazard)",5,"?",92,"16 cards","minor healing potion; max VITAE reduced until rest"

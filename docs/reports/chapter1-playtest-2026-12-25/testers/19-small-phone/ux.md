@@ -32,3 +32,4 @@
 31. Fight: three staged cards at once cover the foe, conviction box and each other. Sev 2. shots/117.
 32. Rest upgrade picker: thumbnails have no card names, and "NOT THIS ONE" is clipped at the bottom edge. Sev 2. shots/130.
 33. Map: tapping a non-adjacent node does nothing (no message). Backtracking across the town is many single taps, and which nodes are linked is hard to read at 360px. Sev 3. shots/145-146. Fix: tap-to-walk over cleared nodes, or dim unreachable ones with a toast.
+33b. Hazard "The Wreck": six cards, two rows of staged cards collide with CONFIRM and the fifth card's APPLY is off the grid; card values unreadable at this size; ran short (33%). Sev 3. shots/164, 165.

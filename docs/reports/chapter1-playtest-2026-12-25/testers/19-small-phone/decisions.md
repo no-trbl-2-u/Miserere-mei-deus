@@ -50,3 +50,5 @@
 - On a 360px screen: drag from the exposed left edge of a card and check what staged before APPLY.
 ## Fight 11 Net-Mender, Harbour Light Pier (win)
 - Thorns and heal globals first, Word before hits. Took no reward (lean deck). Would repeat.
+## Hazard: The Wreck
+- Staged all cards, two dice; fell short (33%), lost VITAE and max VITAE until rest. Would read card values first; could not at 360px.

@@ -2916,3 +2916,59 @@
 {"t":"2026-12-25T10:23:17.364Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T10:23:17.456Z","screen":"/exploration","action":"shot","args":["map","after-pier"],"file":"shots/161-map-after-pier.webp"}
 {"t":"2026-12-25T10:23:17.504Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:23:23.668Z","screen":"/exploration","action":"tap","args":["34","222"]}
+{"t":"2026-12-25T10:23:25.913Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:23:26.017Z","screen":"/exploration","action":"shot","args":["map","preview-red-west"],"file":"shots/162-map-preview-red-west.webp"}
+{"t":"2026-12-25T10:23:26.074Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:23:29.595Z","screen":"/exploration","action":"note","text":"The Wreck: quest boat"}
+{"t":"2026-12-25T10:23:29.714Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:23:34.429Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:23:34.458Z","screen":"/cutscene","action":"tap","args":["90","400"]}
+{"t":"2026-12-25T10:23:36.970Z","screen":"/cutscene","action":"wait","args":["1800"]}
+{"t":"2026-12-25T10:23:37.001Z","screen":"/cutscene","action":"tap","args":["90","400"]}
+{"t":"2026-12-25T10:23:39.513Z","screen":"/cutscene","action":"wait","args":["1800"]}
+{"t":"2026-12-25T10:23:39.539Z","screen":"/cutscene","action":"tap","args":["90","400"]}
+{"t":"2026-12-25T10:23:42.053Z","screen":"/hazard","action":"wait","args":["1800"]}
+{"t":"2026-12-25T10:23:42.085Z","screen":"/hazard","action":"tap","args":["90","400"]}
+{"t":"2026-12-25T10:23:46.801Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:23:46.857Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:23:48.894Z","screen":"/hazard","action":"shot","args":["hazard","wreck-intro"],"file":"shots/163-hazard-wreck-intro.webp"}
+{"t":"2026-12-25T10:23:48.978Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T10:23:51.205Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:23:51.296Z","screen":"/hazard","action":"shot","args":["hazard","wreck-board"],"file":"shots/164-hazard-wreck-board.webp"}
+{"t":"2026-12-25T10:23:51.340Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:23:54.457Z","screen":"/hazard","action":"note","text":"Hazard Wreck: stage cards, yellow die on biggest"}
+{"t":"2026-12-25T10:23:55.098Z","screen":"/hazard","action":"drag","args":["280","650","260","555","250"]}
+{"t":"2026-12-25T10:23:56.448Z","screen":"/hazard","action":"drag","args":["230","650","210","555","250"]}
+{"t":"2026-12-25T10:23:57.815Z","screen":"/hazard","action":"drag","args":["150","650","140","555","250"]}
+{"t":"2026-12-25T10:23:59.181Z","screen":"/hazard","action":"drag","args":["80","660","70","555","250"]}
+{"t":"2026-12-25T10:24:00.481Z","screen":"/hazard","action":"drag","args":["40","670","40","555","250"]}
+{"t":"2026-12-25T10:24:01.255Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:24:03.786Z","screen":"/hazard","action":"drag","args":["130","650","180","555","200"]}
+{"t":"2026-12-25T10:24:04.998Z","screen":"/hazard","action":"drag","args":["190","660","110","555","200"]}
+{"t":"2026-12-25T10:24:06.297Z","screen":"/hazard","action":"drag","args":["70","481","250","640","250"]}
+{"t":"2026-12-25T10:24:07.055Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:24:10.064Z","screen":"/hazard","action":"drag","args":["141","433","180","690","250"]}
+{"t":"2026-12-25T10:24:11.397Z","screen":"/hazard","action":"drag","args":["210","433","70","600","250"]}
+{"t":"2026-12-25T10:24:12.170Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:24:14.933Z","screen":"/hazard","action":"tap","args":["75","638"]}
+{"t":"2026-12-25T10:24:15.666Z","screen":"/hazard","action":"tap","args":["145","638"]}
+{"t":"2026-12-25T10:24:16.398Z","screen":"/hazard","action":"tap","args":["215","638"]}
+{"t":"2026-12-25T10:24:17.131Z","screen":"/hazard","action":"tap","args":["290","638"]}
+{"t":"2026-12-25T10:24:18.653Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T10:24:18.705Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:24:20.649Z","screen":"/hazard","action":"tap","args":["38","638"]}
+{"t":"2026-12-25T10:24:21.872Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:24:21.898Z","screen":"/hazard","action":"tap","args":["180","733"]}
+{"t":"2026-12-25T10:24:23.121Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:24:23.172Z","screen":"/hazard","action":"shot","args":["hazard","wreck-staged"],"file":"shots/165-hazard-wreck-staged.webp"}
+{"t":"2026-12-25T10:24:23.204Z","screen":"/hazard","action":"tap","args":["325","700"]}
+{"t":"2026-12-25T10:24:27.930Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:24:28.019Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:24:29.875Z","screen":"/hazard","action":"shot","args":["hazard","wreck-result"],"file":"shots/166-hazard-wreck-result.webp"}
+{"t":"2026-12-25T10:24:29.940Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T10:24:30.430Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T10:24:30.431Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T10:24:34.665Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:24:34.835Z","screen":"/exploration","action":"shot","args":["map","after-wreck"],"file":"shots/167-map-after-wreck.webp"}
+{"t":"2026-12-25T10:24:34.912Z","screen":"/exploration","action":"look","args":[]}
