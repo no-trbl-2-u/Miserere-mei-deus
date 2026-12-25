@@ -73,3 +73,9 @@ Emptied the hand every turn, Vigil+ plus Gentle Debt for MERCY, Grace and Open H
 
 ## D24 Reward 8: Offer of Peace / Not Yet / Studded Guard
 Picked: Offer of Peace (MERCY 9). Why: Merciful.
+
+## D25 Fight 9 (Bilge-Stalker 117)
+Emptied the hand each turn; Vigil+ and Offer of Peace stacked MERCY to 16; Open Hand; Spread the Mantle gave guard 29 and 26. Ended at full VITAE. Again: yes.
+
+## D26 Reward 9: Scarred Resolve / Draw In / Deep Well
+Picked: Deep Well. Why: the only healing one; which card was Merciful was not shown (GUESS).
