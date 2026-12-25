@@ -1,0 +1,9 @@
+# UX
+
+1. (sev 2) Map: tapping the left neighbour of the start node did nothing, no panel, no reason (t+16:44, SEEN shots/011-map-zoomed-out.webp). Expected a panel. Fix: show a reason on any node tap.
+2. (sev 3) Combat: with no usable die, dragging a card up plays its FREE line on release, with no confirm. With overlapping cards I played a card I did not aim at (Draw the Fever went FREE on a miss turn) (log.jsonl, Quay-Crab round 2). Fix: stage first, always confirm.
+3. (sev 2) Momentum: "MOMENTUM BROKEN" shows while a card is only staged, and the wheel follows card colour, not die colour; the screen did not make that clear (SEEN log, Quay-Crab round 3-4). GUESS on the rule. Fix: preview "will break" wording.
+
+## Delighted
+- LEECH passing WARD and finishing the crab before its DANGER.
+- Scene art and the narration before the fight.
