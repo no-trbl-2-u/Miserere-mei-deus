@@ -16,8 +16,6 @@ interface ItemCellProps {
     item: InventoryItemRow;
     /** The cell's width and height. */
     size: number;
-    /** True while the piece's card is open above the grid. */
-    open: boolean;
     onTap: () => void;
 }
 
@@ -32,24 +30,22 @@ export function cellLabel(item: InventoryItemRow): string {
 }
 
 /** One carried piece: its art, with its set's sign or its stack's count in the lower right corner. */
-export function ItemCell({ item, size, open, onTap }: ItemCellProps) {
+export function ItemCell({ item, size, onTap }: ItemCellProps) {
     const styles = useStyles();
     const AXM = usePalette();
     const [focused, setFocused] = useState(false);
     const sign = item.set ? setSign(item.set.laneId) : null;
 
-    // While the card is open above the grid it owns the piece's test ids.
     return (
-        <View testID={open ? undefined : `item-card-${item.id}`} collapsable={false} style={{ width: size, height: size }}>
+        <View testID={`item-card-${item.id}`} collapsable={false} style={{ width: size, height: size }}>
             <Pressable
                 accessibilityRole="button"
                 accessibilityLabel={cellLabel(item)}
-                accessibilityState={{ expanded: open }}
                 onPress={onTap}
                 onFocus={() => setFocused(true)}
                 onBlur={() => setFocused(false)}
-                style={[styles.cell, open && styles.open, focused && styles.focused]}
-                testID={open ? `item-cell-open-${item.id}` : `item-${item.id}`}
+                style={[styles.cell, focused && styles.focused]}
+                testID={`item-${item.id}`}
             >
                 <ItemGlyph category={item.category} sub={item.sub} itemId={item.id} size={CELL_ART_SIZE} />
                 {item.quantity > 1 ? (
@@ -68,7 +64,6 @@ export function ItemCell({ item, size, open, onTap }: ItemCellProps) {
 
 const useStyles = makeStyles((AXM) => ({
     cell: { flex: 1, alignItems: 'center', justifyContent: 'center', borderWidth: 1, borderColor: 'transparent' },
-    open: { backgroundColor: AXM.panelBg },
     focused: { borderColor: AXM.sulfur },
     corner: {
         position: 'absolute',

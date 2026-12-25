@@ -109,10 +109,8 @@ describe('SATCHEL — NOT WORN (SG1 A5)', () => {
 
         const tree = screen(store);
         fireEvent.press(tree.getByTestId(`item-${SIGNET}`));
-        expect(tree.getByTestId('modal-not-worn')).toBeTruthy();
-        expect(tree.getByText('Not worn: Settle Up is off.')).toBeTruthy();
-        expect(tree.getByText('WEAR')).toBeTruthy();
-        fireEvent.press(tree.getByTestId('modal-confirm'));
+        expect(tree.getByTestId('panel-signature')).toHaveTextContent(/^Settle Up/);
+        fireEvent.press(tree.getByLabelText('Wear Bleeding Signet'));
 
         expect(tree.queryByTestId(`item-${SIGNET}`)).toBeNull();
         expect(nextFightSignatures(store)).toEqual(['sig-bleeding-signet']);

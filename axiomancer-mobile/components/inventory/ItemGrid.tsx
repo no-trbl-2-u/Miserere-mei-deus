@@ -4,7 +4,6 @@ import { GestureDetector, type GestureType } from 'react-native-gesture-handler'
 import { AxmIcon } from '@/components/icons/AxmIcon';
 import { TYPE_ROLES } from '@/theme/axm';
 import { makeStyles, usePalette } from '@/theme/runtime';
-import { ItemCard } from '@/components/inventory/ItemCard';
 import { ItemCell } from '@/components/inventory/ItemCell';
 import type { InventoryItemRow } from '@/state/presenters/inventory.engine';
 
@@ -60,10 +59,7 @@ interface ItemGridProps {
     items: readonly InventoryItemRow[];
     emptyMessage: string;
     isEmpty: boolean;
-    expandedItemId: string | null;
     onItemTap: (itemId: string) => void;
-    onUseOrEquip: (itemId: string) => void;
-    onDiscard: (itemId: string) => void;
     /**
      * The drag gesture for a cell, or `undefined` for none (only equipment
      * drags onto the dock). The cell's tap keeps working beside it.
@@ -75,10 +71,7 @@ export function ItemGrid({
     items,
     emptyMessage,
     isEmpty,
-    expandedItemId,
     onItemTap,
-    onUseOrEquip,
-    onDiscard,
     itemGesture,
 }: ItemGridProps) {
     const styles = useStyles();
@@ -96,7 +89,6 @@ export function ItemGrid({
     const cell = gridCellSize(box?.width ?? window.width - 2 * GRID_MARGIN);
     const rows = Math.ceil(items.length / GRID_COLUMNS);
     const height = Math.max(rows * cell, box?.height ?? 0);
-    const open = items.find((it) => it.id === expandedItemId);
     const onLayout = (e: LayoutChangeEvent) => {
         const { width, height: h } = e.nativeEvent.layout;
         setBox({ width, height: h });
@@ -106,15 +98,6 @@ export function ItemGrid({
     // scrolling the whole Satchel screen.
     return (
         <View style={styles.panel}>
-            {open !== undefined && (
-                <ItemCard
-                    item={open}
-                    expanded
-                    onTap={() => onItemTap(open.id)}
-                    onUseOrEquip={() => onUseOrEquip(open.id)}
-                    onDiscard={() => onDiscard(open.id)}
-                />
-            )}
             <View style={styles.scroll} onLayout={onLayout} testID="inventory-grid-box">
                 <ScrollView
                     style={styles.scroll}
@@ -129,7 +112,6 @@ export function ItemGrid({
                                     key={it.id}
                                     item={it}
                                     size={cell}
-                                    open={it.id === expandedItemId}
                                     onTap={() => onItemTap(it.id)}
                                 />
                             );

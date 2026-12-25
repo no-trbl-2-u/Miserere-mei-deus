@@ -3,7 +3,7 @@
  *
  * Six cells across with a hairline between them and none round the outside,
  * the set's sign or the stack's count in a cell's corner, a screen reader's
- * label, the card a tapped non-gear piece opens, and the drag beside the tap.
+ * label, and the drag beside the tap.
  * Props drive every branch: no store reads, no engine calls.
  */
 
@@ -93,8 +93,6 @@ const mockQuestItem: InventoryItemRow = {
 describe('ItemGrid: empty state', () => {
     const mockHandlers = {
         onItemTap: jest.fn(),
-        onUseOrEquip: jest.fn(),
-        onDiscard: jest.fn(),
     };
 
     beforeEach(() => {
@@ -107,7 +105,6 @@ describe('ItemGrid: empty state', () => {
                 items={[]}
                 emptyMessage="Carry nothing here yet — gather provisions."
                 isEmpty={true}
-                expandedItemId={null}
                 {...mockHandlers}
             />
         );
@@ -126,7 +123,6 @@ describe('ItemGrid: empty state', () => {
                 items={[]}
                 emptyMessage="The satchel lies vacant."
                 isEmpty={true}
-                expandedItemId={null}
                 {...mockHandlers}
             />
         );
@@ -146,8 +142,6 @@ describe('ItemGrid: populated state', () => {
 
     const mockHandlers = {
         onItemTap: jest.fn(),
-        onUseOrEquip: jest.fn(),
-        onDiscard: jest.fn(),
     };
 
     beforeEach(() => {
@@ -160,7 +154,6 @@ describe('ItemGrid: populated state', () => {
                 items={mixedItems}
                 emptyMessage="Empty message"
                 isEmpty={false}
-                expandedItemId={null}
                 {...mockHandlers}
             />
         );
@@ -176,7 +169,6 @@ describe('ItemGrid: populated state', () => {
                 items={mixedItems}
                 emptyMessage="Empty message"
                 isEmpty={false}
-                expandedItemId={null}
                 {...mockHandlers}
             />
         );
@@ -191,7 +183,7 @@ describe('ItemGrid: populated state', () => {
 });
 
 describe('ItemGrid: six across on a light grid', () => {
-    const noop = { onItemTap: jest.fn(), onUseOrEquip: jest.fn(), onDiscard: jest.fn() };
+    const noop = { onItemTap: jest.fn() };
 
     function layout(rendered: ReturnType<typeof render>, width: number, height: number) {
         fireEvent(rendered.getByTestId('inventory-grid-box'), 'layout', {
@@ -202,7 +194,7 @@ describe('ItemGrid: six across on a light grid', () => {
     function grid(count: number) {
         const items = Array.from({ length: count }, (_, i) => ({ ...mockEquipmentWeapon, id: `piece-${i}` }));
         const { tree } = withAllProviders(
-            <ItemGrid items={items} emptyMessage="" isEmpty={false} expandedItemId={null} {...noop} />
+            <ItemGrid items={items} emptyMessage="" isEmpty={false} {...noop} />
         );
         return render(tree);
     }
@@ -245,7 +237,7 @@ describe('ItemGrid: six across on a light grid', () => {
         const { tree } = withAllProviders(
             <ItemGrid
                 items={[mockEquipmentWeapon, { ...mockEquipmentWeapon, id: 'plain', set: null }, mockConsumable]}
-                emptyMessage="" isEmpty={false} expandedItemId={null} {...noop}
+                emptyMessage="" isEmpty={false} {...noop}
             />
         );
         const rendered = render(tree);
@@ -259,7 +251,7 @@ describe('ItemGrid: six across on a light grid', () => {
         const { tree } = withAllProviders(
             <ItemGrid
                 items={[mockEquipmentWeapon, mockConsumable]}
-                emptyMessage="" isEmpty={false} expandedItemId={null} {...noop}
+                emptyMessage="" isEmpty={false} {...noop}
             />
         );
         const rendered = render(tree);
@@ -268,64 +260,11 @@ describe('ItemGrid: six across on a light grid', () => {
     });
 });
 
-describe('ItemGrid: expansion state handling', () => {
-    const items: InventoryItemRow[] = [mockEquipmentWeapon, mockConsumable];
-
-    const mockHandlers = {
-        onItemTap: jest.fn(),
-        onUseOrEquip: jest.fn(),
-        onDiscard: jest.fn(),
-    };
-
-    beforeEach(() => {
-        jest.clearAllMocks();
-    });
-
-    it('passes expanded state to ItemCard when item is expanded', () => {
-        const { tree } = withAllProviders(
-            <ItemGrid
-                items={items}
-                emptyMessage="Empty message"
-                isEmpty={false}
-                expandedItemId="sword-basic"
-                {...mockHandlers}
-            />
-        );
-        const rendered = render(tree);
-
-        const expandedCard = rendered.getByTestId('item-sword-basic');
-        expect(expandedCard.props.accessibilityState.expanded).toBe(true);
-        // The card above the grid owns the piece's ids while it is open.
-        expect(rendered.getByTestId('item-cell-open-sword-basic')).toBeTruthy();
-        expect(rendered.getByTestId('use-sword-basic')).toBeTruthy();
-    });
-
-    it('does not expand items when expandedItemId is null', () => {
-        const { tree } = withAllProviders(
-            <ItemGrid
-                items={items}
-                emptyMessage="Empty message"
-                isEmpty={false}
-                expandedItemId={null}
-                {...mockHandlers}
-            />
-        );
-        const rendered = render(tree);
-
-        const card1 = rendered.getByTestId('item-sword-basic');
-        const card2 = rendered.getByTestId('item-health-potion');
-        expect(card1.props.accessibilityState.expanded).toBe(false);
-        expect(card2.props.accessibilityState.expanded).toBe(false);
-    });
-});
-
 describe('ItemGrid: handler delegation', () => {
     const items: InventoryItemRow[] = [mockEquipmentWeapon];
 
     const mockHandlers = {
         onItemTap: jest.fn(),
-        onUseOrEquip: jest.fn(),
-        onDiscard: jest.fn(),
     };
 
     beforeEach(() => {
@@ -338,7 +277,6 @@ describe('ItemGrid: handler delegation', () => {
                 items={items}
                 emptyMessage="Empty message"
                 isEmpty={false}
-                expandedItemId={null}
                 {...mockHandlers}
             />
         );
@@ -348,40 +286,6 @@ describe('ItemGrid: handler delegation', () => {
         expect(mockHandlers.onItemTap).toHaveBeenCalledWith('sword-basic');
         expect(mockHandlers.onItemTap).toHaveBeenCalledTimes(1);
     });
-
-    it('delegates onUseOrEquip to ItemCard use handler when expanded', () => {
-        const { tree } = withAllProviders(
-            <ItemGrid
-                items={items}
-                emptyMessage="Empty message"
-                isEmpty={false}
-                expandedItemId="sword-basic"
-                {...mockHandlers}
-            />
-        );
-        const rendered = render(tree);
-
-        fireEvent.press(rendered.getByTestId('use-sword-basic'));
-        expect(mockHandlers.onUseOrEquip).toHaveBeenCalledWith('sword-basic');
-        expect(mockHandlers.onUseOrEquip).toHaveBeenCalledTimes(1);
-    });
-
-    it('delegates onDiscard to ItemCard discard handler when expanded', () => {
-        const { tree } = withAllProviders(
-            <ItemGrid
-                items={items}
-                emptyMessage="Empty message"
-                isEmpty={false}
-                expandedItemId="sword-basic"
-                {...mockHandlers}
-            />
-        );
-        const rendered = render(tree);
-
-        fireEvent.press(rendered.getByTestId('discard-sword-basic'));
-        expect(mockHandlers.onDiscard).toHaveBeenCalledWith('sword-basic');
-        expect(mockHandlers.onDiscard).toHaveBeenCalledTimes(1);
-    });
 });
 
 describe('ItemGrid: accessibility and testIDs', () => {
@@ -389,8 +293,6 @@ describe('ItemGrid: accessibility and testIDs', () => {
 
     const mockHandlers = {
         onItemTap: jest.fn(),
-        onUseOrEquip: jest.fn(),
-        onDiscard: jest.fn(),
     };
 
     it('sets proper testID for scroll container', () => {
@@ -399,7 +301,6 @@ describe('ItemGrid: accessibility and testIDs', () => {
                 items={items}
                 emptyMessage="Empty message"
                 isEmpty={false}
-                expandedItemId={null}
                 {...mockHandlers}
             />
         );
@@ -414,7 +315,6 @@ describe('ItemGrid: accessibility and testIDs', () => {
                 items={items}
                 emptyMessage="Empty message"
                 isEmpty={false}
-                expandedItemId={null}
                 {...mockHandlers}
             />
         );
@@ -441,10 +341,7 @@ describe('ItemGrid: a drag gesture beside the tap', () => {
                 items={[mockEquipmentWeapon, mockConsumable]}
                 emptyMessage=""
                 isEmpty={false}
-                expandedItemId={null}
                 onItemTap={(id) => { if (!drag.suppressTap()) onItemTap(id); }}
-                onUseOrEquip={jest.fn()}
-                onDiscard={jest.fn()}
                 itemGesture={(item) => item.category === 'equipment'
                     ? drag.gestureFor(`item-${item.id}`, getPayload, 'tile')
                     : undefined}
