@@ -15,3 +15,4 @@ Delight: the hazard puzzle is tight and readable; drawing a card mid-puzzle solv
 - 4 (severity 3): hazard timer (60s) keeps running while dice drags fail to attach; River Meadow ended at 22% mid-placement (-10 VITAE, scar -7 max). Fix: pause the clock during a drag, or give more time. SEEN shots/ (river meadow time ran out).
 - delight: a failed hazard with "Nothing lost" still pays; die conjuring made a 3-dice roll feel like a puzzle. SEEN shots/059.
 - delight: card buys at 6 and removals escalating 20/25 are clear. But Rest costs more than the change the shop leaves; no hint before spending.
+- delight: quest reward screen shows the relic, the effect and Wear it now; instant. SEEN shots/096.

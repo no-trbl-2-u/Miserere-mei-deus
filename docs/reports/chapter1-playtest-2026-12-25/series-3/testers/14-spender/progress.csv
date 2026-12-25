@@ -31,3 +31,5 @@ stop,level,health,money,deck,relics_and_gear
 "Walled Manor settlement",8,"217/231",0,20,"+5 cards, -Blow -Ward, Siphon+"
 "The Riverbank (treasure)",8,"217/231",11,20,"+Healing Potion"
 "West Cliff Road rest",8,"231/231",11,20,"+14 VITAE"
+"Keep Causeway (elite down)",9,"240/248","~35",21,"BODY 10"
+"Keep Gate (Paid Key turned in)",9,"240/248","~35",21,"+Mirror Brooch worn (+5 MIND, Borrowed Light)"
