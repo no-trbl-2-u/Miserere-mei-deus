@@ -43,6 +43,8 @@ Steps: rest site > Upgrade a card. Expected: button fully visible. Actual: cut b
 Steps: pilgrim tab > book of deeds > scroll to ERRANDS > tap "The Boat on the Rocks".
 Expected: quest text. Actual: "ACTIVE QUEST ... progress lives in player.quests". Shot: 136.
 
-## B11. Quest cannot be finished: no open road found to the fishermen (SEEN that none was found; cause GUESS)
-Steps: play Chapter 1 for 95 minutes, visit about 30 nodes.
-Expected: a road to the fishermen's camp. Actual: every dark road I tapped says "This path is sealed. I will not say for how long." with no reason. How often: whole run.
+## B11. Road from The Wreck to the sea cave answers "sealed" (SEEN)
+Steps: play Chapter 1; fail The Wreck hazard (51%); stand on The Wreck; tap the marker to the south-west ruin.
+Expected (corrected HOWTOPLAY): the road past the Wreck leads to the cave mouth and camp. Actual: "This path is sealed. I will not say for how long." The windmill's west road answers the same. Quest step 1 cannot be finished.
+How often: every try in one run. Shots: 137, 138. Page error: none seen.
+Cause: GUESS (confidence 30/100) that the failed hazard keeps the onward road shut. Not proven: the tapped marker may not be the Wreck's direct neighbour (no road line is drawn to it; no other marker near the Wreck opened a panel).

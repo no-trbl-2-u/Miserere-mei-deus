@@ -11,3 +11,4 @@
 - Knowing the rules changed play: mercy (Finish for XP), LEECH never decays, heart scaling, keeping the deck near 10.
 - Defaults taken: save slot I; scripted nothing; every card, die and road chosen by hand.
 - Screenshots: under the 150 cap.
+- Addendum: the lead's corrected HOWTOPLAY (queued 11:26Z) reached me only after my first stop at 12:53Z. I resumed, walked to The Wreck again and to the windmill, and stopped again: the road still answered "sealed". Total play about 1 h 50 min.
