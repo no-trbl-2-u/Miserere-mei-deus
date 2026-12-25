@@ -6,3 +6,5 @@
 4. Hazard APPLY button is half covered by the hand fan on two-meter (risk) routes at 390x844: taps on its centre do nothing. Steps: Clifftop Chapel (or Back Lanes), stage a card, drop a die, tap APPLY at centre (y682): nothing; tap its top edge (y673): locks. 2 hazards of 2 risk routes. shots/184. No page error. Cost: Chapel failed (-12 VITAE, scar).
 5. After an elite reward UPGRADE INSTEAD + HOLD the screen is /memoir instead of the map. 2/2 (Wrecker, Half-Taken). shots/179. No page error.
 6. Map: taps on some drawn road ends show no panel (west of the windmill, sea cave chain); no "sealed" message. Seen several times, log 18:03-18:09. GUESS whether fog or a shut road.
+7. After a reload the game shows "previous session crashed": report = unhandled-rejection "The play() request was interrupted by a call to pause()" (audio). No crash was seen. 1/1. shots/129, 130.
+8. Browser Back from the error-report view lands on NEW GAME "Who walks"; its X does nothing, reload stays there. 1/1. log 18:2x. No page error.
