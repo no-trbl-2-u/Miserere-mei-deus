@@ -53,3 +53,5 @@ Heart again.
 Rest or upgrade, both free. Full health, so upgraded Draw the Fever.
 ## The Glass-Boy (elite, level 7, 240 VITAE)
 Steady Pulse, Absolve, Word, Draw/Twin, Open Hand: the MERCY burst took it from 196 to 69. No damage taken net. Won. Kept the Flame Guard in the satchel; no card. Equipped Mending Vestments after.
+## Clifftop Chapel (hazard, Force 19 + Escape 1, both required)
+Staged Breakneck, Iron Grip and a Tithe by mistake; Escape went to -3. Scored 0% although Force was 5+. Lost 12 VITAE, -5 max until rest; still got potions and 15 XP. Would do again: check the Escape number on every card first.

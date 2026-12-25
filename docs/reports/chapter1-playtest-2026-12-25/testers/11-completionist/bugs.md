@@ -7,3 +7,5 @@
 6. SEEN shots/130: Bilge-Stalker caps plays ("0 of 2 plays left"); cards read CAN'T PLAY while dice remain. GUESS intended; no explanation on screen.
 7. SEEN shots/145: Mending Vestments bought for 40 shillings was not worn (no prompt to equip at the shop); popup from the Glass-Boy still said Flame Guard "takes off Bracing Coat". Severity 2 (GUESS: intended, but easy to miss).
 8. SEEN log ~10:43: Lighthouse QUEST node: cutscene (Enoch Marrable) then back to the map; no quest added to Errands, no reward, and tapping the node again does nothing. GUESS: the SKIP or last tap dismissed the offer. Severity 3.
+9. SEEN shots/151, log 10:44:22-25: on the map, a touch drag to the right (80,450 to 320,450, to pan) went browser-back to "NEW GAME / WHO WALKS" character select. `forward` restored the run. Once. Severity 4 (GUESS: swipe-back gesture; a mis-tap on CONFIRM there could overwrite the run).
+10. SEEN shots/157 area (hazard chapel result): result says "0% OF THE GOAL" although the Force bar was part filled; Escape had gone negative. GUESS: both meters required, so percent is the lower one. Severity 2.
