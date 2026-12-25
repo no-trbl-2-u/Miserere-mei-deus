@@ -60,3 +60,4 @@ Sev 1-4 (4 worst). SEEN = screenshot or log.
 - #45 (sev 2, SEEN) Reward "Remission: WAIVE, CONVICTION 2. EXILE": WAIVE has no visible explanation on the reward screen. Fix: tap keyword for definition.
 - #46 (sev 2, SEEN) A card dragged to the middle with no die sometimes waits (APPLY FREE) and sometimes resolves at once (Draw the Fever+, Searing Mend, T1-T2 vs Bilge-Stalker). Unpredictable. shots/*rise*
 - #47 (sev 3, SEEN) Hazard cards: staging then APPLY without a die locks the card at the FREE value with no warning; a die can no longer be added. Scramble +6 lost this way; fell short 14/17. Fix: keep APPLY·FREE distinct, allow adding a die until CONFIRM. shots/*switch*
+- #48 (sev 2, SEEN) Watchtower "Take a card / Read the last page": card (Remission) is granted unseen, no choice and no decline. shots/*tower-card*
