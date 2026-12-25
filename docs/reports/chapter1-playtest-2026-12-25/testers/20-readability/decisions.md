@@ -27,3 +27,7 @@
 26. Wrecker again: at 1 VITAE asked Spare or Finish. No text says what either does. Spared (the run so far grants "Merciful" sets). Won in 7.
 27. Lighthouse: warden gave the Paid Key and Siphoning Blade (heal 3 per DEAL); wore it over Opening Blade. New quest: take the key to the keep gate.
 29. Hazard rule learned late: free-play the die converter first, then power the biggest cards; stop at the pass number. Result: cleared Manor Road. Again: yes.
+30. Walled Manor: skipped rest and shop, smith Ward -> Ward+ (feeds Shield Bash). Stopped here on the parent session's order.
+
+## How to play Chapter 1 my way
+Take the crossed-swords road first. Keep the deck lean: add Shield Bash and Barbed Wall, take little else. Hone blank die faces and upgrade Shield Bash early. Each fight: Word (Vulnerable), then Ward / walls, Shield Bash last. Never press the dove. Drag cards by their left edge and check which one staged. In hazards, free-play the die converter first, then power the biggest cards. Turn in quests before heading to the manor.

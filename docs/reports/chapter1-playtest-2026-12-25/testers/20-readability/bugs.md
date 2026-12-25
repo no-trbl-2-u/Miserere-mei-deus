@@ -11,3 +11,9 @@
 - B10 SEEN shots/168. With ghost and banked dice the tray wraps to two rows; the right die is cut at the screen edge and its "GHOST" label hugs the edge; banked labels crowd the cards.
 - B11 SEEN shots/174. The staged card APPLY button is overlapped by the momentum icon strip; only the top of the label shows. Repeated tap misses (opened MOMENTUM help) trace to this.
 - B7 update: reproduced on purpose in fight 10 (shots/207): Shield Bash+ last card, Mind die live, drag up -> Guard 5 to 11 (free line), die unused, no damage. Dropping the die on the card while still in hand does nothing.
+
+## B12 Smith shows card numbers that differ from combat
+- Steps: Walled Manor > Blacksmith > Upgrade a card. Browse Word and Draw the Fever.
+- Expected: same numbers as in combat, or "base" stated.
+- Actual: Word "VULNERABLE 25% → 26%" (combat card: 60%); Draw the Fever "DEAL 4 → 6" (combat: DEAL 6). Word upgrade reads as +1% for 5 shillings.
+- How often: 2 of 2 cards checked. SEEN (log 10:57). Screenshot: shots/290.
