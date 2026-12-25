@@ -32,3 +32,5 @@
 29. Map (zoomed out). Unrevealed nodes are dark dots with no name and no tap response. Finding the Lighthouse took about 10 minutes of pan/zoom; only the drawing of a lighthouse gave it away. Expected: a quest marker or an edge arrow. Severity 3. shots/154. Fix: mark the quest target on the map.
 30. Map. Adjacent nodes have dashed rings; nothing says so. Once noticed, it made walking easy. Severity 1. Fix: one-time hint.
 31. Screenshot budget: I reached 154 of 150; no more shots after this. (Tester note, not a game problem.)
+
+32. Combat. Releasing a die slightly off the staged card leaves the button reading "APPLY · FREE", and the staged card sits at a different height each time. I spent several plays on the weak free side by mistake. Severity 3. Fix: larger die drop zone; confirm when a matching die is unused.
