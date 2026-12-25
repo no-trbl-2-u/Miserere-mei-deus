@@ -11,3 +11,5 @@
 - U8 (sev 2) hazard: a short tap on a hand card opens a full-screen card sheet while the 60 s clock runs. SEEN log ~12:31.
 - Delight: the Anvil shows the die's six faces and says what MANA, BOON and MISS do. SEEN shots/112.
 - U9 (sev 1) village REMOVE/BUY flow: "1 of 5" carousel shows 3 cards at a time; SOLD state is clear.
+- U10 (sev 1) a browser restart mid-fight replays the fight from the start; the game says so ("The fight begins again. What was done before is undone."). SEEN log 12:40.
+- U11 (sev 2) six dice wrap to a second row that pushes the hand down and covers the foe; cards sit lower than usual. SEEN shots/118.

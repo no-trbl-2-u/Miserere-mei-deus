@@ -8,3 +8,4 @@
 - End: (pending)
 - Ended: (pending)
 - Defaults taken: none yet.
+- Session note 12:38 UTC: the tester's worker restarted; driver restarted, save kept, Coralback fight replayed from the start.

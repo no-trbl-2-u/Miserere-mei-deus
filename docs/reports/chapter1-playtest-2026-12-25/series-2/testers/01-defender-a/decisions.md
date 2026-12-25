@@ -92,3 +92,6 @@ Took goods (2 greater potions). Hazard 11/13; -1 VITAE.
 
 ## 31. Walled Manor (village)
 Shop: bought Overgrowth and Briar Surge (6 each); skipped Flame Guard / Bloodward Mail (other lanes). Rest 6 (cleared scar). Smith: Overgrowth+ (5), honed heart/body/wild dice (3 each). Kept 45 for Defender gear. Again: yes; dice honing is very cheap.
+
+## 32. Coralback (Harbour Steps, L4 foe 124)
+Rose Wrap+ PAID turn 1, Barbed Wall, Spiked Shell+ on the attack turn. THORNS reached 42. Again: yes.
