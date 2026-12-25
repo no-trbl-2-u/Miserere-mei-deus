@@ -33,3 +33,9 @@
 
 ## 8. Quay-Crab (Crane Quay)
 - Siphon first, Rose Wrap paid, Open Hand twice (MERCY 14 burst), LEECH finished. Took no card: lean deck.
+
+## 9. Level 2 stat point: HEART / BODY / MIND
+- Picked HEART (LEECH, VULNERABLE, MERCY scale with it). Again: yes for a LEECH deck.
+
+## 10. Reward: Kind Cut / Barbed Wall / Crack the Armour
+- Picked Crack the Armour (GUARD + VULNERABLE 105% boosts THORNS and Blows).
