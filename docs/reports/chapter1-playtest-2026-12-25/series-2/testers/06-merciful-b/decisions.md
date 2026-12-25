@@ -24,3 +24,8 @@
 ## Reward after Net-Mender
 - Options: Absolve at Dawn (rare global, RADIANCE when foe has MERCY), Blood for Blood, Gentle Debt (MERCY 4, draw 1).
 - Pick: Gentle Debt. Absolve deals nothing at full VITAE. Would repeat: yes.
+
+## Quay-Crab L3 (crane quay)
+- Cup + VULNERABLE timed with burst: MERCY 10 -> burst about 27. Would repeat: yes, time Word before the burst turn.
+## Reward: Sanctuary (over Forfeit Strike, Salve)
+- Guard 7, or 11 while the foe has MERCY. Would repeat: unsure; deck is at 14.
