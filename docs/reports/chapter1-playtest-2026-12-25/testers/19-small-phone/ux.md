@@ -31,3 +31,4 @@
 30. Fight: "drag a card onto SCRAP" hint, but no SCRAP zone is visible on screen; drag up just plays the card. Sev 3. shots/118, 116 run.
 31. Fight: three staged cards at once cover the foe, conviction box and each other. Sev 2. shots/117.
 32. Rest upgrade picker: thumbnails have no card names, and "NOT THIS ONE" is clipped at the bottom edge. Sev 2. shots/130.
+33. Map: tapping a non-adjacent node does nothing (no message). Backtracking across the town is many single taps, and which nodes are linked is hard to read at 360px. Sev 3. shots/145-146. Fix: tap-to-walk over cleared nodes, or dim unreachable ones with a toast.
