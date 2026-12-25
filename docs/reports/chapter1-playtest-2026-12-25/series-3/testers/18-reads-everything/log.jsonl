@@ -2395,3 +2395,33 @@
 {"t":"2026-12-25T18:03:12.218Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
 {"t":"2026-12-25T18:03:16.791Z","screen":"/combat-encounter","action":"shot","args":["fight","bilge-mercy-odd"],"file":"shots/090-fight-bilge-mercy-odd.webp"}
 {"t":"2026-12-25T18:03:16.846Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:03:28.506Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T18:03:37.285Z","screen":"/combat-encounter","action":"wait","args":["8000"]}
+{"t":"2026-12-25T18:03:39.562Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:03:42.383Z","screen":"/combat-encounter","action":"note","text":"T6 Siphon+gold: LEECH 14 + MERCY burst finishes"}
+{"t":"2026-12-25T18:03:43.273Z","screen":"/combat-encounter","action":"drag","args":["240","660","195","300","400"]}
+{"t":"2026-12-25T18:03:44.870Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:03:45.874Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","334","400"]}
+{"t":"2026-12-25T18:03:47.457Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:03:49.331Z","screen":"/combat-encounter","action":"tap","args":["195","388"]}
+{"t":"2026-12-25T18:03:52.604Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:03:52.925Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T18:04:02.694Z","screen":"/combat-encounter","action":"wait","args":["9000"]}
+{"t":"2026-12-25T18:04:04.548Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T18:04:14.380Z","screen":"/combat-encounter","action":"wait","args":["9000"]}
+{"t":"2026-12-25T18:04:16.547Z","screen":"/combat-encounter","action":"shot","args":["reward","towngate"],"file":"shots/091-reward-towngate.webp"}
+{"t":"2026-12-25T18:04:21.276Z","screen":"/combat-encounter","action":"note","text":"Level 5. Take nothing"}
+{"t":"2026-12-25T18:04:21.434Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
+{"t":"2026-12-25T18:04:21.913Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T18:04:21.914Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T18:04:26.427Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:04:27.111Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T18:04:29.586Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:04:30.185Z","screen":"/character","action":"tap","args":["ASCEND"]}
+{"t":"2026-12-25T18:04:32.670Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:04:33.141Z","screen":"/character","action":"tap","args":["354","265"]}
+{"t":"2026-12-25T18:04:34.996Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:04:35.788Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T18:04:38.746Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:04:39.403Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T18:04:42.375Z","screen":"/exploration","action":"wait","args":["2000"]}
