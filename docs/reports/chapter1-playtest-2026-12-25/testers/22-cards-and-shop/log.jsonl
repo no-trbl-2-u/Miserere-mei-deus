@@ -5463,3 +5463,59 @@
 {"t":"2026-12-25T11:33:41.825Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
 {"t":"2026-12-25T11:33:51.572Z","screen":"/combat-encounter","action":"wait","args":["9000"]}
 {"t":"2026-12-25T11:33:51.786Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:33:57.240Z","screen":"/combat-encounter","action":"shot","args":["fight17","turn13-122"],"file":"shots/264-fight17-turn13-122.webp"}
+{"t":"2026-12-25T11:33:57.240Z","screen":"/combat-encounter","action":"note","text":"Turn 13: Siphon, Blow, Ward"}
+{"t":"2026-12-25T11:33:58.382Z","screen":"/combat-encounter","action":"drag","args":["45","656","195","250","600"]}
+{"t":"2026-12-25T11:34:00.071Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:34:00.351Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:34:03.643Z","screen":"/combat-encounter","action":"drag","args":["233","497","195","250","600"]}
+{"t":"2026-12-25T11:34:05.289Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:34:05.387Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:34:08.668Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:34:10.115Z","screen":"/combat-encounter","action":"drag","args":["50","656","195","250","600"]}
+{"t":"2026-12-25T11:34:11.809Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:34:13.249Z","screen":"/combat-encounter","action":"drag","args":["81","497","195","250","600"]}
+{"t":"2026-12-25T11:34:14.899Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:34:15.005Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:34:18.252Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:34:19.465Z","screen":"/combat-encounter","action":"drag","args":["80","656","195","250","600"]}
+{"t":"2026-12-25T11:34:21.116Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:34:22.299Z","screen":"/combat-encounter","action":"drag","args":["309","497","195","250","600"]}
+{"t":"2026-12-25T11:34:23.948Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:34:24.034Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:34:27.279Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T11:34:27.465Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:34:29.299Z","screen":"/combat-encounter","action":"note","text":"119, THORNS 74. End turn"}
+{"t":"2026-12-25T11:34:29.371Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
+{"t":"2026-12-25T11:34:39.132Z","screen":"/combat-encounter","action":"wait","args":["9000"]}
+{"t":"2026-12-25T11:34:39.351Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:34:41.925Z","screen":"/combat-encounter","action":"shot","args":["fight17","boss-37"],"file":"shots/265-fight17-boss-37.webp"}
+{"t":"2026-12-25T11:34:41.925Z","screen":"/combat-encounter","action":"note","text":"Boss 37. Shield Bash+ to finish"}
+{"t":"2026-12-25T11:34:43.047Z","screen":"/combat-encounter","action":"drag","args":["120","656","195","250","600"]}
+{"t":"2026-12-25T11:34:44.707Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:34:44.896Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:34:48.161Z","screen":"/combat-encounter","action":"drag","args":["115","495","195","250","600"]}
+{"t":"2026-12-25T11:34:49.821Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T11:34:49.977Z","screen":"/combat-encounter","action":"tap","args":["195","355"]}
+{"t":"2026-12-25T11:34:54.231Z","screen":"/combat-encounter","action":"wait","args":["3500"]}
+{"t":"2026-12-25T11:34:54.415Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:34:56.697Z","screen":"/combat-encounter","action":"note","text":"11 left, THORNS 79, boss attacking. End turn"}
+{"t":"2026-12-25T11:34:56.794Z","screen":"/combat-encounter","action":"tap","args":["352","804"]}
+{"t":"2026-12-25T11:35:06.561Z","screen":"/combat-encounter","action":"wait","args":["9000"]}
+{"t":"2026-12-25T11:35:06.814Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:35:09.020Z","screen":"/combat-encounter","action":"shot","args":["reward","boss-victory"],"file":"shots/266-reward-boss-victory.webp"}
+{"t":"2026-12-25T11:35:12.424Z","screen":"/combat-encounter","action":"note","text":"Boss reward: Bind the Three / Purifying Light / Riposte. Pick Riposte: guard + reflect, same plan that killed the boss"}
+{"t":"2026-12-25T11:35:12.476Z","screen":"/combat-encounter","action":"tap","args":["313","724"]}
+{"t":"2026-12-25T11:35:17.243Z","screen":"/combat-encounter","action":"wait","args":["4000"]}
+{"t":"2026-12-25T11:35:17.561Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:35:20.502Z","screen":"/combat-encounter","action":"drag","args":["195","700","195","300","500"]}
+{"t":"2026-12-25T11:35:23.338Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T11:35:23.577Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T11:35:25.446Z","screen":"/combat-encounter","action":"shot","args":["reward","boss-reward-take"],"file":"shots/267-reward-boss-reward-take.webp"}
+{"t":"2026-12-25T11:35:25.724Z","screen":"/combat-encounter","action":"tap","args":["285","798"]}
+{"t":"2026-12-25T11:35:26.201Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T11:35:26.202Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T11:35:31.724Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T11:35:32.295Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:35:36.338Z","screen":"/exploration","action":"shot","args":["map","after-boss-level14"],"file":"shots/268-map-after-boss-level14.webp"}
+{"t":"2026-12-25T11:35:36.338Z","screen":"/exploration","action":"note","text":"Boss beaten on retry. Turn in quest"}
