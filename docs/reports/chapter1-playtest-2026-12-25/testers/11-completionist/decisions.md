@@ -21,3 +21,5 @@ Picked: Read the Wind + gold die (converts blank), Headlong Dive + blue, Breakne
 Options: Rest (6 sh, +5 VITAE), card shop (6 sh each), gear (40 sh), remove card (5 sh), blacksmith (hone 3, temper 5, upgrade 5). Picked: Cracking Swing, removed Rose Wrap, honed Heart and Body dice (MISS to MANA). Skipped Rest (cannot afford after). Would do again: yes, honing first; misses hurt most.
 ## Coralback
 Cracking Swing + red die (discards junk), leech Siphon through its guard. 148 to 153 in 5 rounds. Reward: Steady Pulse (rare global) over Draw the Fever / Hedge Strike.
+## Net-Mender
+Word/vuln, leech, then tried The Open Hand (healed foe 7, later burst). Finished in 6 rounds, no damage taken. Reward: Twin Mending over Weight of Grace / Open Vein. Level 2 reached.
