@@ -4,3 +4,4 @@ stop,level,health,money,deck,relics_and_gear
 "River Meadow (hazard: fell short, -5 VITAE, +3 XP, 2 potions)",1,?,12,"as before (12 cards)","Opening Blade, Bracing Coat, Suppliant's Ring"
 "Riverbank (cache: goods)",1,153/158,18,"as before (12 cards)","Opening Blade, Bracing Coat, Suppliant's Ring; 2x greater potion, healing potion, minor potion"
 "Manor Road (hazard cleared, +4 XP, +12 shillings, 2 potions)",1,153/158,30,"as before (12 cards)","Opening Blade, Bracing Coat, Suppliant's Ring; potions"
+"Walled Manor (village)",1,153/158,2,"Blow x2, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever+, Sanctuary, Weight of Grace, Bristling Blow","Opening Blade, Bracing Coat, Suppliant's Ring; dice: wild/heart/body/mind each HONED once; potions"

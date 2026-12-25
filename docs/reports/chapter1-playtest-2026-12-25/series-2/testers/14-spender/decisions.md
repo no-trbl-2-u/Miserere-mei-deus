@@ -20,3 +20,8 @@
 
 ## Hazard: Manor Road (cleared, 13/13)
 - Used Read the Wind's convert to get a third die, then Dive/Haul/Stones with dice. Exactly 13. Again: yes. Count combined totals before playing.
+
+## Walled Manor (village, 30 shillings)
+- Options: rest 6, card upgrade 5, HONE 3, TEMPER 5, cards 6, removal 5, gear 40 (short).
+- Picked: upgrade Draw the Fever (5), HONE x4 (12), Bristling Blow (6), remove a Blow (5). Skipped rest (153/158). Again: yes; dice HONE is the best buy.
+- Gear (Siphoning Blade, 40) was out of reach: save 40 before the next village if wanted.
