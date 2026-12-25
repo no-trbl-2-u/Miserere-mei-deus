@@ -1057,3 +1057,45 @@
 {"t":"2026-12-25T11:58:33.861Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T11:58:33.862Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T11:58:38.276Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T11:58:42.529Z","screen":"/exploration","action":"tap","args":["93","810"]}
+{"t":"2026-12-25T11:58:45.040Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:58:45.412Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:58:48.202Z","screen":"/exploration","action":"tap","args":["58","318"]}
+{"t":"2026-12-25T11:58:50.033Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:58:50.711Z","screen":"/exploration","action":"tap","args":["161","329"]}
+{"t":"2026-12-25T11:58:52.407Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:58:55.499Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T11:58:57.187Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:58:57.658Z","screen":"/exploration","action":"tap","args":["58","318"]}
+{"t":"2026-12-25T11:58:59.354Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T11:58:59.835Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:59:02.703Z","screen":"/exploration","action":"note","text":"The Wreck: quest says past the wreck, through the sea cave"}
+{"t":"2026-12-25T11:59:02.789Z","screen":"/exploration","action":"shot","args":["map","wreck-node"],"file":"shots/040-map-wreck-node.webp"}
+{"t":"2026-12-25T11:59:02.863Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T11:59:08.598Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T11:59:08.808Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T11:59:10.690Z","screen":"/cutscene","action":"shot","args":["cutscene","wreck"],"file":"shots/041-cutscene-wreck.webp"}
+{"t":"2026-12-25T11:59:10.744Z","screen":"/cutscene","action":"tap","args":["345","32"]}
+{"t":"2026-12-25T11:59:11.225Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T11:59:11.225Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T11:59:14.479Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:59:14.660Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T11:59:17.292Z","screen":"/hazard","action":"shot","args":["hazard","wreck-intro"],"file":"shots/042-hazard-wreck-intro.webp"}
+{"t":"2026-12-25T11:59:17.365Z","screen":"/hazard","action":"tap","args":["195","604"]}
+{"t":"2026-12-25T11:59:19.322Z","screen":"/hazard","action":"wait","args":["1200"]}
+{"t":"2026-12-25T11:59:19.456Z","screen":"/hazard","action":"shot","args":["hazard","wreck-board"],"file":"shots/043-hazard-wreck-board.webp"}
+{"t":"2026-12-25T11:59:19.527Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T11:59:30.395Z","screen":"/hazard","action":"note","text":"stage Unbroken Oath first to draw the reserve card"}
+{"t":"2026-12-25T11:59:30.999Z","screen":"/hazard","action":"drag","args":["195","750","100","570","400"]}
+{"t":"2026-12-25T11:59:32.339Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:59:34.201Z","screen":"/hazard","action":"tap","args":["195","639"]}
+{"t":"2026-12-25T11:59:35.564Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T11:59:40.833Z","screen":"/hazard","action":"note","text":"Oath locked at FREE after APPLY: cannot reach 27 now; confirm"}
+{"t":"2026-12-25T11:59:40.898Z","screen":"/hazard","action":"shot","args":["hazard","wreck-locked"],"file":"shots/044-hazard-wreck-locked.webp"}
+{"t":"2026-12-25T11:59:40.949Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T11:59:44.706Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:59:44.814Z","screen":"/hazard","action":"shot","args":["hazard","wreck-result"],"file":"shots/045-hazard-wreck-result.webp"}
+{"t":"2026-12-25T11:59:50.927Z","screen":"/hazard","action":"tap","args":["195","656"]}
+{"t":"2026-12-25T11:59:51.410Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T11:59:51.410Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T11:59:55.824Z","screen":"/exploration","action":"wait","args":["4000"]}

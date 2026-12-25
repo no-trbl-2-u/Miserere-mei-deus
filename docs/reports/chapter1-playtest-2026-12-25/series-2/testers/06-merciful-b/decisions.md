@@ -37,3 +37,5 @@
 - Happened: Searing Mend upgraded free to Searing Mend+. Deck did not grow. Would repeat: yes, often; better than a 15th card.
 ## Rose Wrap
 - Paid with a heart die: THORNS all fight; its 3 VITAE/turn keeps RADIANCE useful. Would repeat: yes in long fights.
+## The Wreck hazard
+- Pick: stage Oath (FREE) first to see the drawn card. Wrong: APPLY locked it. Would repeat: no. Power the card with its die when staging it.

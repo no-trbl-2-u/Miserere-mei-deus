@@ -1,3 +1,4 @@
 # Tuning
 - Quay-Crab, Coralback (rows 1-2): easy; lost 10 HP total from 158. LEECH and MERCY win before the foe threatens.
 - Overflowing Cup/Open Hand raise foe HP on screen (heal) before the burst; reads as a mistake on the first try. SEEN shots/023.
+- The Wreck (hazard, level 2): unfair on first contact. 27 points in 60 s; a misread of APPLY made it unwinnable. Loss: 6 VITAE and -5 max VITAE until rest. SEEN shots/045.
