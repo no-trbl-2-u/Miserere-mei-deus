@@ -19,3 +19,5 @@ Spare pays +14 and +9 shillings, no XP, no card. Picked Spare: the spare table i
 Options heart/body/mind. Picked body (DEAL and max VITAE). Heart would scale the MERCY/LEECH combo.
 ## D10 Coralback 2 reward
 Shared Mending, Gather Thistles (DRAW 2, THORNS 2), Open the Wound. Picked Gather Thistles: draw.
+## D11 Quay-Crab 3 reward
+Kindled Prayer, Raised Stakes, Studded Guard: none Elementalist. Nothing.
