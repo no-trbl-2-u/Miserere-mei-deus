@@ -29,3 +29,4 @@ stop,level,health,money,deck,relics_and_gear
 "River Meadow (hazard failed)",8,"~217/229",80,17,"+Healing Potion, +Greater Healing Potion"
 "Manor Road hazard (92%)",8,"~217/231",80,17,"+Healing Potion, +20 XP, nothing lost"
 "Walled Manor settlement",8,"217/231",0,20,"+5 cards, -Blow -Ward, Siphon+"
+"The Riverbank (treasure)",8,"217/231",11,20,"+Healing Potion"

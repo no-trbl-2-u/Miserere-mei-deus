@@ -33,3 +33,4 @@
 - River Meadow: timer expired while placing dice, 22%. Cost -10 VITAE and -7 max; got XP and 2 potions. Would take a slower road next time: no, rewards still beat the cost.
 - Manor Road: Read the Wind converts a blank into a wild die, Turn the Stones conjures another. Missed by 1. Result: XP + potion, no loss. Would again.
 - Walled Manor: spent 80 -> 5: Double-Edged, Blood for Blood, Callus, Repaid in Kind, Lacquer the Plate; removed Blow and Ward. Then could not pay 6 for a bed (scar -7 max stays). Would spend that way again but keep 6.
+- Riverbank: goods over a card (deck already good). +Healing Potion, +6 shillings. Would again.
