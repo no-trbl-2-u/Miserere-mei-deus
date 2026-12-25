@@ -55,3 +55,4 @@
 
 ## Fight 13 The Wrecker (elite, Lighthouse Path)
 - Never ended a turn with GUARD up (Bait takes WARD). Owed in Blood (3 Conviction) before Blood for Blood+ X=15: 60 dmg + LEECH 15. Best turn of the run. Repeat.
+- Lighthouse: WEAR Siphoning Blade over Opening Blade (sustain for a no-rest player). Would repeat.
