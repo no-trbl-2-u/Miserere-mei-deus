@@ -39,3 +39,7 @@
 
 ## Rest, Moored Ship (SEEN 076-079)
 - 155/158 VITAE: upgrade, not sleep. Intended Draw the Fever+ (DEAL 4>6, LEECH 2>3); a carousel misread upgraded Word instead. Would read the name before HOLD.
+
+## F7 Brine-Widow, Long Pier (SEEN shots 080-082)
+- Two LEECH cards turn 1, surge for a ghost die. LEECH reached 13 (potency) and the fight ended itself while I blocked. Rose Wrap ended up played in PAID form (stays all combat).
+- Level 3 (2 points banked, 1 unspent from level 2 commit?): both heart.
