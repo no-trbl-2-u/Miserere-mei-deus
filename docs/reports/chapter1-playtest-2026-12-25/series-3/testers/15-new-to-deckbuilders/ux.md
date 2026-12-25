@@ -26,3 +26,5 @@
 24. [sev 3] RADIANCE hits only for what it heals. At full VITAE my "RADIANCE 13" did about 0 damage; the card face never says so. shots near bilge turn10. Fix: print "(heals 0: 0 damage)" on the face when full.
 25. [sev 1] Delight: Anvil is very clear: face grid, price, "a die must keep at least 1 miss face".
 26. [sev 2] Shop gear list shows one item at a time (tap the card to cycle); "1 of 3" is easy to miss.
+27. [sev 3] Hazard: which die colour a card takes is only a small border tint; dragging a die on a wrong-colour card does nothing, silently. In 60 s that cost the run of Back Lanes. shots/149-150.
+28. [sev 3] Hazard: tapping a staged card can unstage it; the APPLY button's position shifts between states. 

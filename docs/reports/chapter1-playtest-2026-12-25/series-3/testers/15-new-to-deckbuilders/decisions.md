@@ -54,3 +54,6 @@
 
 ## Harbour Town
 - Options: rest (not needed at 182/182), shop cards/gear, Anvil. Honed 9 MISS faces to MANA (27 sh): all dice now 1 BOON, 4 MANA, 1 MISS. Upgraded Siphon (LEECH 4->5). Removed a Blow and a Ward (15 sh). Kept 89. Would repeat: honing first.
+
+## Hazard 2, Back Lanes (Force 18 AND Escape 4)
+- Staged all four free = F12 E4 fast. Dice came blue/purple, the big cards needed red; spent the time trying to convert the dead die. Fell short 66% (-4 VITAE, still paid). Would commit to the free cards and confirm earlier.
