@@ -39,3 +39,6 @@
 ## Bridge Approach (Bilge-Stalker, 140)
 - Slow Drip+ and Rose Wrap, Blood for Blood X=12, Name Your Price X=21 under VULNERABLE, held Full Tally until it exceeded the foe VITAE. Win. Again: yes.
 - Reward: no Blood Price card; took nothing.
+## Town Gate (Brine-Widow, 140)
+- Burst: Word (VULNERABLE 75%), Blood for Blood X=12, Name Your Price X=21; free Full Tally closed it before the DANGER. VITAE 128 to 99. Again: yes.
+- Reward: Binding Vow (Blood Price). Took it; unsure, deck is getting big.
