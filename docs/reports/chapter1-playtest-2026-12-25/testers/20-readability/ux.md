@@ -27,3 +27,7 @@
 - S2 Encounter preview: "LEVEL 3 81 VITAE" line is tiny grey; WITHDRAW looks disabled (dim brown on brown). shots/063.
 - S3 Combat: the only way to take back a staged card is a ~14px hexagon at its corner (not in the tap list); dragging it back down did not work twice. shots/070. Fix: 44px "Cancel" next to APPLY.
 - S4 Combat: which die a card needs is shown only by the colour of a ~8px square before its text (Shield Bash = blue = Mind). I twice aimed a Body die at it. With no matching die, dragging the card up plays the weak free line at once, no confirm. shots/053,064,072. Fix: die letter/name on the card, confirm or warn.
+- S3 Ascend: Heart/Body/Mind have no description of effect; only Max VITAE preview changes. shots/099. Fix: one line per stat.
+- S2 Ascend: "from 7" captions and "reset" are tiny (reset tap 52x16); +/- 36x36.
+- S2 Reward cards of GLOBAL kind: label colour only carries type.
+- S3 Ascend: COMMIT sits below the fold with no scroll cue. shots/102.

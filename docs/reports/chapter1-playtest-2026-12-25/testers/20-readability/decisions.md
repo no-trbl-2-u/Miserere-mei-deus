@@ -6,3 +6,5 @@
 5. Reward 2: Shared Mending / Grim Resolve / Not Yet. Took nothing: lean deck, MERCY can heal the foe. Again: yes.
 6. Quay End, Net-Mender (81): Wards first, Shield Bash last; learned Bash needs the Mind (blue) die. Ignored the dove (heals foe). Rose Wrap held all fight. Won in 8 rounds. Again: yes.
 7. Reward 3: Grace Called Due / Raised Stakes / Scarred Resolve. Took nothing (mercy, sacrifice, needs missing VITAE).
+8. Harbour Steps Coralback (93): stacked Vulnerable to 105 percent, then Shield Bash and Leech. Won in 6. Reward: took Barbed Wall (guard plus thorns). Again: yes.
+9. Level 2: +1 Heart/Body/Mind. No text says what stats do; Body preview showed +12 max VITAE, picked it. Again: yes.
