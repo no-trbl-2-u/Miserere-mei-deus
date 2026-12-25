@@ -7,3 +7,4 @@
 - Quay-Crab (L3): 158 to 149, 8 rounds, won by LEECH 12+ and THORNS. Slow Drip + Rose Wrap make normal fights automatic.
 - Net-Mender (L3, player 2): 164 to 152, 9 rounds. Free global lines (3 turns) make early turns automatic.
 - Coralback (L4, player 2): 146 to 140. Level-4 foe two above the player, no threat: LEECH ignores WARD and scales without limit.
+- Bilge-Stalker (L5 vs player 2): 105 VITAE, 159 to 152, 8 rounds. Three levels above and still no threat.
