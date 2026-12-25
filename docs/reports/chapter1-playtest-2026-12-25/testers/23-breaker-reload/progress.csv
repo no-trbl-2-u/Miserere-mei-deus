@@ -1,3 +1,4 @@
 stop,level,health,money,deck,relics_and_gear
 start,1,"158/158","0","Draw the Fever, Blow x3, Siphon, Ward x2, Word x2, Rose Wrap","Opening Blade, Bracing Coat, Suppliant Ring"
 after South Fork fight,1,"158/158","6","unchanged 10 cards (reward lost to reload)","Opening Blade, Bracing Coat, Suppliant Ring"
+after High Pass (treasure lost),1,"158/158","6","10 cards","Opening Blade, Bracing Coat, Suppliant Ring"

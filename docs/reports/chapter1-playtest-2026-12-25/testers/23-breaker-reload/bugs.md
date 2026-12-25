@@ -35,3 +35,7 @@ Note on B1: Journal > Story "The one lamp" holds a one-paragraph summary, so the
 - Steps: travel to The Foothills (hazard), on "FACE IT" reload.
 - Actual: empty black /hazard, nothing to tap after 10 s+. Back gives the map; Forward is black again; Reopen + Continue gives the map with no hazard (shots 042, 043). 1/1. No page error.
 Follow-up on B6: walking off and back to The Foothills gives no hazard; it is consumed. SEEN (shot 045).
+
+## B7. Reload on the treasure choice destroys the treasure (severity 4). SEEN
+- Steps: The High Pass, reach "Take one, leave the other", reload.
+- Actual: "The hollow is empty. Whatever lay here is gone." No buttons; Back gives the map. Neither card nor goods received (shots 047 to 049). 1/1.

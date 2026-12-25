@@ -456,3 +456,29 @@
 {"t":"2026-12-25T09:03:06.212Z","screen":"/exploration","action":"tap","args":["94","424"]}
 {"t":"2026-12-25T09:03:08.933Z","screen":"/exploration","action":"wait","args":["2000"]}
 {"t":"2026-12-25T09:03:09.029Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:03:14.753Z","screen":"/exploration","action":"note","text":"High Pass treasure: test interrupting a reward"}
+{"t":"2026-12-25T09:03:14.871Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:03:19.582Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:03:19.636Z","screen":"/cutscene","action":"shot","args":["treasure","high-pass"],"file":"shots/046-treasure-high-pass.webp"}
+{"t":"2026-12-25T09:03:19.678Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T09:03:21.564Z","screen":"/cutscene","action":"tap","args":["195","650"]}
+{"t":"2026-12-25T09:03:23.774Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:03:23.796Z","screen":"/cutscene","action":"tap","args":["195","650"]}
+{"t":"2026-12-25T09:03:26.509Z","screen":"/cache","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:03:26.531Z","screen":"/cache","action":"tap","args":["195","650"]}
+{"t":"2026-12-25T09:03:30.241Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:03:30.287Z","screen":"/cache","action":"shot","args":["treasure","open"],"file":"shots/047-treasure-open.webp"}
+{"t":"2026-12-25T09:03:30.316Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T09:03:32.248Z","screen":"/cache","action":"note","text":"breaker: reload on treasure choice"}
+{"t":"2026-12-25T09:03:34.896Z","screen":"/cache","action":"reload","args":[]}
+{"t":"2026-12-25T09:03:38.903Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:03:38.935Z","screen":"/cache","action":"shot","args":["treasure","after-reload"],"file":"shots/048-treasure-after-reload.webp"}
+{"t":"2026-12-25T09:03:38.960Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T09:03:40.419Z","screen":"/cache","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T09:03:47.124Z","screen":"/cache","action":"wait","args":["6000"]}
+{"t":"2026-12-25T09:03:47.181Z","screen":"/cache","action":"shot","args":["bug","treasure-empty"],"file":"shots/049-bug-treasure-empty.webp"}
+{"t":"2026-12-25T09:03:47.987Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T09:03:49.507Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:03:52.322Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T09:03:54.579Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:03:54.693Z","screen":"/inventory","action":"shot","args":["bag","after-high-pass"],"file":"shots/050-bag-after-high-pass.webp"}
