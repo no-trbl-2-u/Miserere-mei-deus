@@ -17,6 +17,7 @@ import {
     weaponLibrary,
     getRelicById,
     type Consumable,
+    type GameStore,
     type Equipment,
     type Item,
     type Material,
@@ -156,6 +157,13 @@ describe('selectInventoryViewModel: signet relic granted signature (Phase 19)', 
     });
 });
 
+/** The rows of every tab: the screen lists one kind at a time. */
+function everyRow(state: GameStore) {
+    return (['equipment', 'consumable', 'material', 'quest'] as const).flatMap(
+        (activeTab) => selectInventoryViewModel(state, { activeTab }).items.filter((r) => r.category === activeTab),
+    );
+}
+
 // ---------------------------------------------------------------------------
 // Shape contract — preserved from the stub
 // ---------------------------------------------------------------------------
@@ -285,7 +293,7 @@ describe('selectInventoryViewModel: engine read', () => {
     it('renders one row per unique item id with name + description', () => {
         const store = makeStore([sword(), potion()]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = { ...selectInventoryViewModel(store.getState()), items: everyRow(store.getState()) };
 
         expect(vm.items).toHaveLength(2);
         const byId = Object.fromEntries(vm.items.map((i) => [i.id, i]));
@@ -297,7 +305,7 @@ describe('selectInventoryViewModel: engine read', () => {
     it('maps engine category "quest-item" to presenter "quest"', () => {
         const store = makeStore([tooth()]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = selectInventoryViewModel(store.getState(), { activeTab: 'quest' });
 
         expect(vm.items[0].category).toBe('quest');
     });
@@ -321,7 +329,7 @@ describe('selectInventoryViewModel: engine read', () => {
     it('leaves `rarity` null on non-equipment rows (Phase 135)', () => {
         const store = makeStore([potion(), tooth(), ash()]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = { ...selectInventoryViewModel(store.getState()), items: everyRow(store.getState()) };
 
         for (const row of vm.items) {
             expect(row.rarity).toBeNull();
@@ -331,7 +339,7 @@ describe('selectInventoryViewModel: engine read', () => {
     it('marks consumables as canUse and canDiscard', () => {
         const store = makeStore([potion()]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = selectInventoryViewModel(store.getState(), { activeTab: 'consumable' });
 
         expect(vm.items[0].canUse).toBe(true);
         expect(vm.items[0].canDiscard).toBe(true);
@@ -340,7 +348,7 @@ describe('selectInventoryViewModel: engine read', () => {
     it('marks quest items as !canDiscard', () => {
         const store = makeStore([tooth()]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = selectInventoryViewModel(store.getState(), { activeTab: 'quest' });
 
         expect(vm.items[0].canDiscard).toBe(false);
     });
@@ -354,7 +362,7 @@ describe('selectInventoryViewModel: stacking', () => {
     it('three potions of the same id collapse into a single row with quantity=3', () => {
         const store = makeStore([potion('phial', 4, 3)]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = selectInventoryViewModel(store.getState(), { activeTab: 'consumable' });
 
         expect(vm.items).toHaveLength(1);
         expect(vm.items[0].id).toBe('phial');
@@ -364,7 +372,7 @@ describe('selectInventoryViewModel: stacking', () => {
     it('combines duplicate ids that arrive as separate inventory entries', () => {
         const store = makeStore([potion('phial', 4, 2), potion('phial', 4, 1)]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = selectInventoryViewModel(store.getState(), { activeTab: 'consumable' });
 
         expect(vm.items).toHaveLength(1);
         expect(vm.items[0].quantity).toBe(3);
@@ -456,7 +464,7 @@ describe('selectInventoryViewModel: invariants', () => {
             player: { ...store.getState().player, inventory },
         });
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = selectInventoryViewModel(store.getState(), { activeTab: 'consumable' });
         expect(vm.items).toHaveLength(60);
         expect(Object.keys(vm).join(' ')).not.toMatch(/burd|weight|capacity/i);
     });
@@ -1159,6 +1167,6 @@ describe('selectInventoryViewModel: what a piece does (EQ3 A15)', () => {
         const vm = selectInventoryViewModel(makeStore([sword(), relic, potion()], [relic]).getState());
         expect(vm.items.find((r) => r.id === 'long-blade')?.effectLine).toBeNull();
         expect(vm.items.find((r) => r.id === relic.id)?.effectLine).toBeNull();
-        expect(vm.items.find((r) => r.id === 'potion-of-heart')?.effectLine).toBeNull();
+        expect(everyRow(makeStore([potion()]).getState())[0].effectLine).toBeNull();
     });
 });
