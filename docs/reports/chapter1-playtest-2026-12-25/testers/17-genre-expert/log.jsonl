@@ -3099,3 +3099,25 @@
 {"t":"2026-12-25T10:13:38.173Z","screen":"/character","action":"wait","args":["800"]}
 {"t":"2026-12-25T10:13:38.630Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
 {"t":"2026-12-25T10:13:42.476Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:13:46.402Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T10:13:49.326Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T10:13:52.683Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:13:52.871Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:13:55.720Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:13:55.934Z","screen":"/exploration","action":"shot","args":["map","after-hamlet"],"file":"shots/138-map-after-hamlet.webp"}
+{"t":"2026-12-25T10:14:00.094Z","screen":"/exploration","action":"tap","args":["287","361"]}
+{"t":"2026-12-25T10:14:02.957Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:14:03.404Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T10:14:04.874Z","screen":"/exploration","action":"wait","args":["600"]}
+{"t":"2026-12-25T10:14:05.082Z","screen":"/exploration","action":"tap","args":["115","407"]}
+{"t":"2026-12-25T10:14:07.940Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:14:10.373Z","screen":"/exploration","action":"note","text":"Boat Sheds treasure, maybe the boat quest"}
+{"t":"2026-12-25T10:14:10.436Z","screen":"/cache","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T10:14:16.157Z","screen":"/cache","action":"wait","args":["5000"]}
+{"t":"2026-12-25T10:14:16.201Z","screen":"/cache","action":"shot","args":["event","boat-sheds"],"file":"shots/139-event-boat-sheds.webp"}
+{"t":"2026-12-25T10:14:16.282Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:14:18.617Z","screen":"/cache","action":"note","text":"Cache: take the card (engine over goods)"}
+{"t":"2026-12-25T10:14:18.638Z","screen":"/cache","action":"tap","args":["316","408"]}
+{"t":"2026-12-25T10:14:23.358Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:14:23.413Z","screen":"/cache","action":"shot","args":["reward","cache-card"],"file":"shots/140-reward-cache-card.webp"}
+{"t":"2026-12-25T10:14:24.784Z","screen":"/cache","action":"look","args":[]}
