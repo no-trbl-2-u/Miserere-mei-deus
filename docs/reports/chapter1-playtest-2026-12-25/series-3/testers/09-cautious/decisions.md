@@ -87,3 +87,6 @@
 
 ## D27 Elite reward
 - Options: Steady Pulse, Absolve at Dawn, Blood for Blood, nothing. Picked: Steady Pulse (heal each turn). Again: yes.
+
+## D28 Turn in at the camp
+- Picked: TURN IN, wear the Ruby Signet, accept step 2. Level 5 point: MIND (guard, heal).

@@ -2818,3 +2818,47 @@
 {"t":"2026-12-25T17:58:14.804Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:58:18.117Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T17:58:18.572Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:58:30.098Z","screen":"/exploration","action":"tap","args":["195","350"]}
+{"t":"2026-12-25T17:58:32.485Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:58:35.156Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T17:58:37.463Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:58:37.620Z","screen":"/exploration","action":"tap","args":["229","412"]}
+{"t":"2026-12-25T17:58:39.940Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:58:41.793Z","screen":"/exploration","action":"note","text":"quest: the fishermen camp"}
+{"t":"2026-12-25T17:58:41.998Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:58:46.224Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:58:46.304Z","screen":"/cutscene","action":"shot","args":["quest","camp"],"file":"shots/077-quest-camp.webp"}
+{"t":"2026-12-25T17:58:48.484Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:58:50.103Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:58:50.146Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:58:51.764Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:58:51.811Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:58:53.435Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:58:53.481Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:58:55.099Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:58:55.157Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:58:56.778Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:58:56.829Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:59:00.558Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:59:02.286Z","screen":"/quest","action":"shot","args":["quest","camp-turnin"],"file":"shots/078-quest-camp-turnin.webp"}
+{"t":"2026-12-25T17:59:02.354Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T17:59:06.078Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:59:06.156Z","screen":"/item-reward","action":"shot","args":["quest","camp-reward"],"file":"shots/079-quest-camp-reward.webp"}
+{"t":"2026-12-25T17:59:08.247Z","screen":"/item-reward","action":"note","text":"wear Ruby Signet: +5 HEART, more VITAE and LEECH"}
+{"t":"2026-12-25T17:59:08.301Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T17:59:12.026Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:59:13.958Z","screen":"/quest","action":"shot","args":["quest","camp-step2"],"file":"shots/080-quest-camp-step2.webp"}
+{"t":"2026-12-25T17:59:14.015Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T17:59:17.740Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:59:17.831Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T17:59:19.779Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T17:59:23.613Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:59:23.873Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T17:59:26.177Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:59:28.757Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T17:59:31.109Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:59:34.989Z","screen":"/character","action":"note","text":"L5: MIND for bigger GUARD and HEAL"}
+{"t":"2026-12-25T17:59:35.051Z","screen":"/character","action":"tap","args":["354","445"]}
+{"t":"2026-12-25T17:59:36.686Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:59:37.134Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T17:59:39.937Z","screen":"/character","action":"wait","args":["2000"]}
