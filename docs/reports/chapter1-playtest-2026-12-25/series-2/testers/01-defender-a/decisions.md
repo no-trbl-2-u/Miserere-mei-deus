@@ -26,3 +26,9 @@ Options: a card, or goods. Picked: card (Deep Well: +6 max VITAE, full heal, EXI
 
 ## 9. West Cliff Road rest
 Options: rest (25% heal) or upgrade. Full health: upgrade. Picked Rose Wrap (THORNS 3 -> 4). Again: yes, it is the engine.
+
+## 10. Coralback (Field Road)
+Rose Wrap+ PAID turn 2 (gold die). THORNS grew to 15; LEECH finished. Again: yes.
+
+## 11. Reward 3
+Options: Draw the Fever, Kind Cut (Merciful), Open the Wound (Blood Price). Picked: nothing (no Defender card). Again: yes.

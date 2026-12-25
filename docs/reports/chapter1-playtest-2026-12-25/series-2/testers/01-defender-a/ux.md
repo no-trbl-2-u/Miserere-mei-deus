@@ -4,3 +4,5 @@
 - U2 (sev 1) first turn: the FREE line of a card is not printed on the hand card face; only the paid line. SEEN shots/016. Fix: show both.
 - Delight: Barnacle drops when a body die is spent, and the foe's telegraph line "BARNACLE if WARD holds" told me why. SEEN shots/019.
 - U3 (sev 3) hazard puzzle: first one met has a 60 s clock that runs while you learn it; drawn cards and conjured dice only appear after APPLY under a staged card, which the how-to card (shots/033) does not say. SEEN shots/033, 034. Fix: state "APPLY fires the card's draw/die", or start the clock on first touch.
+- U4 (sev 2) combat: the fanned hand makes it easy to stage the neighbour card; dragging the staged card back down returns it (good, but not said on screen). SEEN log ~11:45.
+- U5 (sev 1) reward screen says "Merciful set, 1 of 5: one card from Merciful" for a player who did not choose a lane; I did not understand what sets it. SEEN shots/023.
