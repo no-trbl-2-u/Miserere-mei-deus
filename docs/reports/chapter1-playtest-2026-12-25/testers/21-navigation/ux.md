@@ -30,3 +30,7 @@
 | 21 | map | moving back over old ground confirmed like a first move | one tap on a cleared neighbour moved me instantly | 3 | 118 | same BACK / TRAVEL HERE sheet |
 | 22 | map | walking back to a far place in one tap | only adjacent cleared nodes move; five single steps, each needing recentre; taps on farther nodes do nothing and say nothing | 3 | 153 | tap any cleared node to path there, or say "too far" |
 | 23 | map | BACK spot safe after sheet closes | where BACK was, the quest card sits; a stray tap opens the journal | 1 | 092 | - |
+| 24 | quest | the errand names "The Wreck" or marks it | named nowhere until the node preview; found only from the ship drawn in map art when zoomed out | 4 | 149 | marker on map, place name in errand |
+| 25 | hazard | time to learn a new mode | first-time rules then a 60 s clock at once; no practice; card values unlabeled (force/escape, free/powered) | 3 | 180 | untimed first hazard or labelled columns |
+| 26 | hazard | unstage a card | dragging down did not return it; 3-slot cap not stated | 2 | 181 | tap to return; say "3 max" |
+| 27 | map | errand text updates after finding the boat | unchanged "Find the men", no next step | 4 | 183 | new line: "her men are not here; try ..." |
