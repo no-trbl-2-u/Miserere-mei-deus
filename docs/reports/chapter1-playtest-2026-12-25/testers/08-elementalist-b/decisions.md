@@ -51,3 +51,6 @@
 
 ## Brine-Widow (dock) reward
 - Spread the Mantle / Absolve at Dawn / Brimming (Merciful set). Pick: nothing. Would again: yes for Elementalist persona.
+
+## Pier End (treasure)
+- Card or goods. Picked goods: card was a fixed Merciful card last time; shillings can buy Elementalist gear. Would again: yes.

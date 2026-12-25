@@ -4003,3 +4003,18 @@
 {"t":"2026-12-25T10:53:58.692Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:54:02.042Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T10:54:02.421Z","screen":"/exploration","action":"shot","args":["map","after-widow"],"file":"shots/188-map-after-widow.webp"}
+{"t":"2026-12-25T10:54:05.747Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:54:07.783Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:54:08.106Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:54:10.183Z","screen":"/exploration","action":"tap","args":["261","427"]}
+{"t":"2026-12-25T10:54:12.528Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:54:12.775Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:54:17.858Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:54:21.577Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:54:21.957Z","screen":"/cache","action":"shot","args":["treasure","pier-end"],"file":"shots/189-treasure-pier-end.webp"}
+{"t":"2026-12-25T10:54:25.849Z","screen":"/cache","action":"note","text":"goods: purse for shop gear"}
+{"t":"2026-12-25T10:54:25.871Z","screen":"/cache","action":"tap","args":["376","486"]}
+{"t":"2026-12-25T10:54:29.096Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:54:29.170Z","screen":"/cache","action":"shot","args":["treasure","pier-goods"],"file":"shots/190-treasure-pier-goods.webp"}
+{"t":"2026-12-25T10:54:29.228Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:54:32.635Z","screen":"/exploration","action":"wait","args":["2500"]}
