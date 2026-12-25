@@ -47,3 +47,5 @@
 - Forge: honed all four dice again (12), upgraded the second Draw the Fever (5), tempered heart/body/mind (15). Shop: Steady Pulse (6). Inn: rest (6), restored 40. Left with 7.
 ## 17. Cliff Road rest
 - Options: Rest (free, restore VITAE) or Upgrade a card (free). At 146/158 took the upgrade: Gorge to Gorge+. Again: yes.
+
+18. Clifftop Chapel hazard (risk route, Force 19 / Escape 1, one round, 60s). Options: face it (no other button seen). Result: fell short (Force 7, Escape 0); -12 VITAE, -5 max until rest, still +13 XP, Healing and Greater Healing potions (shot 123). Would do again: yes for the loot, though the goal looked out of reach with my hand.
