@@ -85,3 +85,6 @@ Put the purple die on Read the Wind first, then staged all four: ESCAPE 4/4 met,
 - Late turns: "2 plays left" silence; plan the two.
 ## 26. Reward and level 4
 Took Spite Growth (THORNS) over Offer of Peace and Shared Wound. Level point: BODY again.
+
+## 27. Cliff Road camp (shots/178-179)
+REST (+1 VITAE) or UPGRADE A CARD, both free. VITAE 193/194: upgraded Riposte+ to Riposte++ (GUARD 11, REFLECT 98%). Would repeat.
