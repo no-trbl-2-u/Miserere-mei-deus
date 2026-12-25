@@ -3705,3 +3705,17 @@
 {"t":"2026-12-25T13:17:40.045Z","screen":"/character","action":"wait","args":["700"]}
 {"t":"2026-12-25T13:17:40.385Z","screen":"/character","action":"tap","args":["119","537"]}
 {"t":"2026-12-25T13:17:43.265Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:17:47.195Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T13:17:49.584Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:17:52.533Z","screen":"/exploration","action":"tap","args":["67","473"]}
+{"t":"2026-12-25T13:17:55.426Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:17:57.871Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T13:18:02.106Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:18:02.169Z","screen":"/quest","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T13:18:06.396Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:18:08.189Z","screen":"/quest","action":"note","text":"Turn in Paid Key"}
+{"t":"2026-12-25T13:18:08.256Z","screen":"/item-reward","action":"tap","args":["288","633"]}
+{"t":"2026-12-25T13:18:12.984Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:18:16.071Z","screen":"/item-reward","action":"note","text":"Wear Mirror Brooch: REFLECT, +5 Mind (LEECH heals)"}
+{"t":"2026-12-25T13:18:16.109Z","screen":"/item-reward","action":"tap","args":["195","647"]}
+{"t":"2026-12-25T13:18:20.836Z","screen":"/quest","action":"wait","args":["4000"]}
