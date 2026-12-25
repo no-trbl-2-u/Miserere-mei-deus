@@ -15,6 +15,7 @@ import { HUE } from '@/theme/axm';
 import { slotSubLabel } from './inventory.engine';
 import { pieceSet, wornSets } from './lane-set.engine';
 import { LOADOUT_ROWS, wornAtRow, type DockRowId } from './loadout';
+import type { SatchelPreview } from './satchel-panel.engine';
 
 /** Why a pane has its glass: nothing worn, no set, a set that does not count yet, or one that does. */
 export type PaneLight = 'empty' | 'clear' | 'dark' | 'set';
@@ -46,10 +47,10 @@ export interface SatchelSetLine {
 export interface SatchelWindowViewModel {
     /** Weapon, the three relics, armor: the order they stand in. */
     panes: readonly SatchelPane[];
-    /** The sets that count, most pieces first. */
+    /** The sets that count, most pieces first; in a preview, then any it would stop counting. */
     sets: readonly SatchelSetLine[];
     emptyLabel: string;
-    /** The pane outlined as the one a preview changes; null outside a preview. */
+    /** The open piece's pane, outlined; null while no piece is open. */
     previewRow: DockRowId | null;
 }
 
@@ -58,11 +59,20 @@ const PANE_ORDER: readonly DockRowId[] = ['weapon', 'relic-0', 'relic-1', 'relic
 
 const EMPTY_LABEL = 'Empty';
 
-export function selectSatchelWindow(player: Character, previewRow: DockRowId | null = null): SatchelWindowViewModel {
-    const counted = wornSets(player);
+/**
+ * The window for a player, or for the body a preview would leave. In a preview
+ * the open piece's pane is marked, and a set the swap would stop counting keeps
+ * its line at none, so the drop is seen.
+ */
+export function selectSatchelWindow(player: Character, preview: SatchelPreview | null = null): SatchelWindowViewModel {
+    const shown = preview?.player ?? player;
+    const counted = wornSets(shown);
+    const dropped = wornSets(player)
+        .filter((before) => !counted.some((set) => set.laneId === before.laneId))
+        .map((set) => ({ ...set, worn: 0 }));
     const panes = PANE_ORDER.map((id): SatchelPane => {
         const row = LOADOUT_ROWS.find((r) => r.id === id)!;
-        const piece = wornAtRow(player.equipment, row);
+        const piece = wornAtRow(shown.equipment, row);
         const laneId = piece === null ? null : pieceSet(piece);
         const set = counted.find((s) => s.laneId === laneId);
         const light: PaneLight = piece === null ? 'empty' : laneId === null ? 'clear' : set ? 'set' : 'dark';
@@ -81,7 +91,7 @@ export function selectSatchelWindow(player: Character, previewRow: DockRowId | n
     });
     return {
         panes,
-        sets: counted.map(({ laneId, name, worn, total }) => ({
+        sets: [...counted, ...dropped].map(({ laneId, name, worn, total }) => ({
             laneId,
             name,
             sign: setSign(laneId),
@@ -89,6 +99,6 @@ export function selectSatchelWindow(player: Character, previewRow: DockRowId | n
             a11yLabel: `${name} set, ${worn} of ${total} worn`,
         })),
         emptyLabel: EMPTY_LABEL,
-        previewRow,
+        previewRow: preview?.row ?? null,
     };
 }

@@ -362,14 +362,10 @@ async function mendIfLow(page, what) {
     for (const id of POTIONS) {
         for (let k = 0; k < 5; k++) {
             if (!(await page.getByTestId(`item-${id}`).count())) break
-            if (!(await tap(page, `use-${id}`))) {
-                await tap(page, `item-${id}`)
-                await sleep(200)
-                if (!(await tap(page, `use-${id}`))) break
-            }
-            // USE opens the item modal; its confirm drinks the potion.
-            await waitFor(page, 'modal-confirm', `${what}: the ${id} modal`, 5000)
-            await tap(page, 'modal-confirm')
+            // A tap opens the panel; its button drinks the potion.
+            await tap(page, `item-${id}`)
+            await waitFor(page, 'panel-action', `${what}: the ${id} panel`, 5000)
+            await tap(page, 'panel-action')
             drunk += 1
             await sleep(250)
         }

@@ -457,7 +457,7 @@
       },
       "tested": {
         "value": true,
-        "source": "axiomancer-mobile/components/__tests__/pressable-names.test.tsx, axiomancer-mobile/components/inventory/__tests__/EquipmentDetailModal.test.tsx, axiomancer-mobile/components/inventory/__tests__/EquipmentDock.drag.test.tsx, ..."
+        "source": "axiomancer-mobile/components/__tests__/pressable-names.test.tsx, axiomancer-mobile/components/inventory/__tests__/EquipmentDock.drag.test.tsx, axiomancer-mobile/components/inventory/__tests__/InventoryTabs.test.tsx, ..."
       },
       "needsPitch": {
         "value": true,
@@ -3828,6 +3828,12 @@
       "kind": "coupling",
       "from": "route:(tabs)/inventory",
       "to": "area:Cards",
+      "file": "axiomancer-mobile/state/presenters/satchel-panel.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/inventory",
+      "to": "area:Cards",
       "file": "axiomancer-mobile/state/presenters/satchel-window.engine.ts"
     },
     {
@@ -3877,6 +3883,12 @@
       "from": "route:(tabs)/inventory",
       "to": "area:Character",
       "file": "axiomancer-mobile/state/presenters/loadout.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/inventory",
+      "to": "area:Character",
+      "file": "axiomancer-mobile/state/presenters/satchel-panel.engine.ts"
     },
     {
       "kind": "coupling",
@@ -3971,6 +3983,12 @@
     {
       "kind": "coupling",
       "from": "route:(tabs)/inventory",
+      "to": "area:Game",
+      "file": "axiomancer-mobile/state/presenters/satchel-panel.engine.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/inventory",
       "to": "area:Items",
       "file": "axiomancer-mobile/state/actions.ts"
     },
@@ -4009,6 +4027,12 @@
       "from": "route:(tabs)/inventory",
       "to": "area:Items",
       "file": "axiomancer-mobile/state/presenters/loadout.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/inventory",
+      "to": "area:Items",
+      "file": "axiomancer-mobile/state/presenters/satchel-panel.engine.ts"
     },
     {
       "kind": "coupling",

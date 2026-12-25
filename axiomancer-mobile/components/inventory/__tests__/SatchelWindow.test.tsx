@@ -5,8 +5,8 @@
  * lines, the names at both phone widths, and one picked pane at a time.
  */
 
-import { describe, expect, it, jest } from '@jest/globals';
-import { fireEvent, render, within } from '@testing-library/react-native';
+import { afterEach, describe, expect, it, jest } from '@jest/globals';
+import { act, fireEvent, render, within } from '@testing-library/react-native';
 import React, { useState } from 'react';
 import {
     createCharacter,
@@ -140,11 +140,62 @@ describe('one picked pane at a time', () => {
 });
 
 describe('a preview', () => {
-    it('outlines the pane it changes', () => {
-        const vm = selectSatchelWindow(playerWearing([RING()]), 'relic-1');
-        const { tree } = withAllProviders(<SatchelWindow vm={vm} selectedRow={null} onSelectRow={() => {}} />);
-        const screen = render(tree);
-        expect(screen.getByTestId('pane-outline-relic-1', { includeHiddenElements: true })).toBeTruthy();
-        expect(screen.queryByTestId('pane-outline-relic-0', { includeHiddenElements: true })).toBeNull();
+    const RUBY = relic('relic-ruby-signet');
+    /** Ruby Signet and Bloodward Mail worn, with the ring open in the Ruby's place. */
+    const player = playerWearing([gear('Bloodward Mail'), RUBY]);
+    const preview = {
+        player: { ...player, equipment: { ...player.equipment, relics: [RING(), null, null] } } as Character,
+        row: 'relic-0' as const,
+    };
+    const hidden = { includeHiddenElements: true };
+    const window = (previewing: boolean) => (
+        <SatchelWindow vm={selectSatchelWindow(player, previewing ? preview : null)} selectedRow={null} onSelectRow={() => {}} />
+    );
+
+    afterEach(() => {
+        delete (globalThis as { __AXM_JUICE_INSTANT__?: unknown }).__AXM_JUICE_INSTANT__;
+    });
+
+    it('stands the piece in its pane, darkens a pane that stops counting, and counts as it would be', () => {
+        const vm = selectSatchelWindow(player, preview);
+        const byId = Object.fromEntries(vm.panes.map((p) => [p.id, p]));
+        expect(byId['relic-0'].item?.id).toBe('relic-disarming-plea');
+        expect(byId.armor).toMatchObject({ light: 'dark', glass: HUE.glassDark });
+        expect(vm.sets.map((s) => `${s.name} ${s.count}`)).toEqual(['Merciful 1 of 5', 'Blood Price 0 of 5']);
+        expect(selectSatchelWindow(player).sets.map((s) => `${s.name} ${s.count}`)).toEqual(['Blood Price 2 of 5']);
+    });
+
+    it('outlines the open pane and no other', () => {
+        const screen = render(withAllProviders(window(true)).tree);
+        expect(screen.getByTestId('pane-outline-relic-0', hidden)).toBeTruthy();
+        expect(screen.queryByTestId('pane-outline-relic-1', hidden)).toBeNull();
+    });
+
+    function change() {
+        let show: (on: boolean) => void = () => {};
+        function Switch() {
+            const [on, setOn] = useState(false);
+            show = setOn;
+            return window(on);
+        }
+        const screen = render(withAllProviders(<Switch />).tree);
+        expect(screen.queryByTestId(/^pane-leaving-/, hidden)).toBeNull();
+        act(() => show(true));
+        return screen;
+    }
+
+    it('cross-fades only the panes that change, then drops the old face', () => {
+        jest.useFakeTimers();
+        const screen = change();
+        const leaving = screen.getAllByTestId(/^pane-leaving-/, hidden).map((n) => n.props.testID);
+        expect(leaving).toEqual(['pane-leaving-relic-0', 'pane-leaving-armor']);
+        act(() => { jest.advanceTimersByTime(1000); });
+        expect(screen.queryByTestId(/^pane-leaving-/, hidden)).toBeNull();
+        jest.useRealTimers();
+    });
+
+    it('changes at once when motion is off', () => {
+        (globalThis as { __AXM_JUICE_INSTANT__?: unknown }).__AXM_JUICE_INSTANT__ = true;
+        expect(change().queryByTestId(/^pane-leaving-/, hidden)).toBeNull();
     });
 });

@@ -136,52 +136,21 @@ describe('inventory screen: the Stuff tab', () => {
     });
 });
 
-describe('inventory screen: use modal', () => {
-    it('opens the modal and applies the heal on confirm', () => {
+describe('inventory screen: a phial', () => {
+    it('opens the panel and applies the heal on Drink', () => {
         const store = makeStore([potion]);
 
         const tree = render(withProviders(store));
 
         fireEvent.press(tree.getByTestId('tab-consumable'));
         fireEvent.press(tree.getByTestId('item-phial'));
-        fireEvent.press(tree.getByTestId('use-phial'));
-        fireEvent.press(tree.getByTestId('modal-confirm'));
+        expect(tree.getByText('Heal 6 VITAE')).toBeTruthy();
+        fireEvent.press(tree.getByTestId('panel-action'));
 
         // Potion consumed → no row, and HP increased.
         const after = store.getState().player;
         const inv = after.inventory as readonly Item[];
         expect(inv.find((i: Item) => i.id === 'phial')).toBeUndefined();
         expect(after.health).toBeGreaterThan(5);
-    });
-});
-
-// The inventory item modal renders an equip-swap's changed stats as
-// before → after rows. The only diffable stat, max health, carries no
-// tooltip. This pins that the equip modal renders its stat row without
-// throwing.
-describe('inventory screen: item-modal stat rows (Phase 80a)', () => {
-    it('renders the changed stat row for an equipment modal', () => {
-        // `sword` is worn (first-in-slot, no stat mods). A stat-bearing
-        // peer previews an equip-swap, so the stat it changes shows up
-        // as a row. The modal shows *only* changed stats.
-        const statSword: Equipment = {
-            id: 'rune-blade',
-            name: 'Rune Blade',
-            description: 'Etched with a humming sigil.',
-            category: 'equipment',
-            slot: 'weapon',
-            statModifiers: [{ stat: 'maxHp', value: 5 }],
-        };
-        const store = makeStore([sword, statSword]);
-
-        const tree = render(withProviders(store));
-
-        // Press the (non-worn) peer row to open its equip modal.
-        fireEvent.press(tree.getByTestId('item-rune-blade'));
-
-        // The changed stat renders as a labelled before → after row.
-        const maxHealth = store.getState().player.maxHealth;
-        expect(tree.getByText('MAX VITAE')).toBeTruthy();
-        expect(tree.getByText(`${maxHealth} → ${maxHealth + 5} (+5)`)).toBeTruthy();
     });
 });

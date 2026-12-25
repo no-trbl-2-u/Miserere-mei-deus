@@ -155,9 +155,8 @@ export function selectItemModalViewModel(
     });
 }
 
-function buildConsumableModal(player: Character, item: Item): ItemModalViewModel {
-    // `isConsumable(item)` has narrowed at the call site; cast through.
-    const consumable = item as Consumable;
+/** What drinking the phial would do for this player at this VITAE, line by line. */
+export function phialLines(player: Character, consumable: Consumable): string[] {
     // Prefer the engine's structured heal; fall back to parsing a heal
     // amount out of a free-form `effectId` string (fixtures / records that
     // carry no structured heal).
@@ -200,6 +199,12 @@ function buildConsumableModal(player: Character, item: Item): ItemModalViewModel
     } else if (legacyEffect && heal === 0) {
         previewLines.push('No VITAE change.');
     }
+    return previewLines;
+}
+
+function buildConsumableModal(player: Character, item: Item): ItemModalViewModel {
+    // `isConsumable(item)` has narrowed at the call site; cast through.
+    const previewLines = phialLines(player, item as Consumable);
 
     return freezeViewModel({
         itemId: item.id,
