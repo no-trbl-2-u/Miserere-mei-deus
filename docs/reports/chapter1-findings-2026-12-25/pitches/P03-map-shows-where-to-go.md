@@ -1,0 +1,48 @@
+Title: Make the map say where the quest is and which roads are open
+Summary: The first tester ended the run lost: the quest line is cut off, nothing marks where it leads, and open and shut nodes look alike. Mark the quest's next node on the map, mark the nodes one step away, and give every shut node a reason like the Far Bank already has.
+Kind: UX
+Effort: medium
+Confidence: 55
+Best picture: docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/239-map-stuck-keep-road.webp
+
+Series: S1. Findings: F16, F10.
+
+## Evidence
+
+- [shot 239](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/239-map-stuck-keep-road.webp) and [shot 235](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/235-map-after-wreck.webp): tracker text cut off ("Ann Greave's brot..."), no pointer, no difference between reachable and unreachable nodes.
+- [log.jsonl](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/log.jsonl) 08:39:30 to 08:45:07 UTC: about 60 map taps, then `note "stop: stuck, no road to the keep opens"`.
+- [verdict.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/verdict.md): clarity 4/10; "where I would have quit"; top change 1.
+- [shot 238](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/238-map-far-bank-shut.webp): the model to copy. A shut road that names its reason and its quest.
+- One tester so far. Pitched because the run ended on it.
+
+## The change
+
+1. Quest node glows or carries a pennant; if off screen, an arrow at the screen edge points to it.
+2. Nodes one step from the pilgrim get a bright ring; all others are dimmed.
+3. Tapping any other node opens the same small panel as the Far Bank: "Not yet: reach X first" or "Held by: <fight or hazard>".
+4. The tracker wraps to two lines instead of cutting the sentence.
+
+```
++----------------------------------+
+|  o----(O)====[*]        <- [*] quest node, glowing
+|        ^ you   |                 ( )     <- ringed: one step away
+|   .  .  .               <- dim: not reachable yet
+|                    =>   <- edge arrow when the quest node is off screen
++----------------------------------+
+| The Boat on the Rocks            |
+| Find the men of the boat that    |
+| did not come in.                 |
++----------------------------------+
+```
+
+## Risk
+
+A pointer can flatten exploration into following an arrow. Keep it to the main chain and let side roads stay unmarked. The map plate art is busy; a ring must read against it.
+
+## Measure
+
+Per tester: dead map taps (taps on /exploration that change nothing) and minutes between map stops, from log.jsonl; how many testers end "stuck". Tester 01: about 60 dead taps at the end, 1 of 1 stuck.
+
+## What would prove it wrong
+
+Testers 02 to 24 (who have zoom) reach the camp and the keep without wandering, and none names the map in their top three changes.

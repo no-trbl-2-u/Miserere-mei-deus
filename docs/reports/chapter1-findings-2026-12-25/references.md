@@ -102,6 +102,19 @@ Every evidence file, log line, fight row and screenshot relied on, linked at its
 | [01 decisions.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/9487ea3/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/decisions.md) 33 | F05 |
 | [01 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/9487ea3/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv) rows 11-12 | F05, F03 |
 
+## Evidence (S1), commit c467e8e
+
+| Source | Used by |
+|---|---|
+| [01 shots/235-map-after-wreck.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/235-map-after-wreck.webp) | F16, F10, P03 |
+| [01 shots/237-quest-bridge-revisit.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/237-quest-bridge-revisit.webp) | F16 |
+| [01 shots/238-map-far-bank-shut.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/238-map-far-bank-shut.webp) | F16, P03 |
+| [01 shots/239-map-stuck-keep-road.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/239-map-stuck-keep-road.webp) | F16, F10, P03 |
+| [01 log.jsonl](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/log.jsonl) 08:39:30 to 08:45:07 | F16, P03 |
+| [01 verdict.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/verdict.md) | F16, P03 |
+| [01 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md) items 27, 28 | F16 |
+| [01 playstyle.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/c467e8e/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/playstyle.md) end state | F16 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |
@@ -109,3 +122,5 @@ Every evidence file, log line, fight row and screenshot relied on, linked at its
 | docs/game-model.md, "Dice" (faces, Color Law) at main 571a047 | F01 |
 | axiomancer-mobile/state/logging.ts, `installWebErrorHandlers` at main 571a047 | F08, P01 |
 | docs/game-model.md, "The Glass-Boy and the Wrecker" at main 571a047 | F14 |
+| axiomancer-mechanics/src/World/breakwater-chapter.questline.ts (step order) at main 571a047 | F16 |
+| axiomancer-mechanics/src/World/Continents/Coastal-Village/breakwater-chapter.ts (roads, holds, gates) at main 571a047 | F16 |

@@ -7,7 +7,9 @@ Watcher output for the Chapter 1 playtest evidence branch `playtest/chapter-1-20
 
 ## State of Chapter 1 today
 
-Series 1 is running. Only one tester has pushed (01-defender-a): level 6, twenty-three stops, twelve fights won, four hazards failed and the fifth cleared, no defeat.
+Series 1 is running. One tester has finished (01-defender-a): level 6, twenty-three stops, twelve fights won, no defeat, and the run ended lost on the map before the keep (F16). Testers 02 to 24 are launched and have not pushed yet.
+
+Biggest problem so far: the map does not say where the quest leads or which roads are open (F16, F10, pitch P03).
 
 What works: the opening, cutscenes, Spare/Finish, the potion dialog, and the elite (The Wrecker) as a fight with a real choice.
 
@@ -30,33 +32,35 @@ All of this is one deck, one playstyle, one road. No tuning conclusion yet.
 | F07 | Village buttons show no prices | 2 | 65 | S1: 01 |
 | F08 | Audio error shown as "previous session crashed" | 3 | 85 | S1: 01 |
 | F09 | Level up: COMMIT below the fold, stats unexplained | 3 | 70 | S1: 01 |
-| F10 | Map does not mark reachable nodes | 2 | 35 | S1: 01 |
+| F10 | Map does not mark reachable nodes | 2 | 55 | S1: 01 |
 | F11 | WARD turns make long, safe fights | 2 | 40 | S1: 01 |
 | F12 | Bought weapon is not equipped, unsaid | 2 | 50 | S1: 01 |
 | F13 | Same four foes fill nine fights | 2 | 45 | S1: 01 |
 | F14 | Cliff: normal fights cost nothing, the elite 82% of VITAE | 3 | 45 | S1: 01 |
 | F15 | Help popup close sits next to END | 3 | 45 | S1: 01 |
+| F16 | Run ended lost on the map; boss never reached | 4 | 50 | S1: 01 |
 
 ## Pitches, ranked
 
 | Rank | Pitch | Kind | Effort | Conf | Series |
 |---|---|---|---|---|---|
-| 1 | [P01](pitches/P01-audio-rejection-not-a-crash.md) Stop calling an interrupted sound a crash | bug | small | 80 | S1 |
-| 2 | [P02](pitches/P02-level-up-commit-in-view.md) Keep COMMIT on screen when spending a level point | UX | small | 60 | S1 |
+| 1 | [P03](pitches/P03-map-shows-where-to-go.md) Make the map say where the quest is and which roads are open | UX | medium | 55 | S1 |
+| 2 | [P01](pitches/P01-audio-rejection-not-a-crash.md) Stop calling an interrupted sound a crash | bug | small | 80 | S1 |
+| 3 | [P02](pitches/P02-level-up-commit-in-view.md) Keep COMMIT on screen when spending a level point | UX | small | 60 | S1 |
 
-Both rest on one tester and one clear picture each. F01, F02, F04, F06, F07 wait for a second tester.
+All three rest on one tester and one clear picture or log each. F01, F02, F04, F06, F07 wait for a second tester.
 
 ## Testers read so far
 
-S1: 01-defender-a (10 fights, 4 hazards, 2 villages, level 5; 212 shots, 13 opened). The tester discloses a shell loop used only to open and close map panels to read node names; it chose nothing, so no fight row is excluded.
+S1: 01-defender-a, finished: stuck, 0 defeats, level 6, 12 fights, 5 hazards, 2.3 h; fun 7, clarity 4, difficulty 4 (239 shots, 17 opened). The tester discloses a shell loop used only to open and close map panels to read node names; it chose nothing, so no fight row is excluded.
 
 ## Evidence commit last read
 
-`9487ea3` (2026-12-25 08:33 UTC).
+`c467e8e` (2026-12-25 08:48 UTC).
 
 ## Still unknown
 
-Why 23 of 24 testers have not pushed. Every deck type but one. Whether a person fails hazards. Whether the elite cost holds for another deck or another line of play. The Saint. Defeat and retry flow.
+Whether the road past the Wreck was open for tester 01 (F16). Every deck type but one. Whether a person fails hazards. Whether the elite cost holds for another deck or another line of play. The Saint. Defeat and retry flow.
 
 ## How this is kept
 
