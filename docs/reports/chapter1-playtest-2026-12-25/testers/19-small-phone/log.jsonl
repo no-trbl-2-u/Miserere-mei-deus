@@ -994,3 +994,23 @@
 {"t":"2026-12-25T09:18:26.902Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T09:18:27.493Z","screen":"/exploration","action":"shot","args":["map","after-coralback2"],"file":"shots/059-map-after-coralback2.webp"}
 {"t":"2026-12-25T09:18:28.022Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:18:35.287Z","screen":"/character","action":"tap","args":["126","707"]}
+{"t":"2026-12-25T09:18:37.839Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:18:38.258Z","screen":"/character","action":"shot","args":["sheet","character-level2"],"file":"shots/060-sheet-character-level2.webp"}
+{"t":"2026-12-25T09:18:38.334Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T09:18:40.522Z","screen":"/character","action":"tap","args":["ASCEND"]}
+{"t":"2026-12-25T09:18:44.155Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:18:44.631Z","screen":"/character","action":"shot","args":["sheet","ascend"],"file":"shots/061-sheet-ascend.webp"}
+{"t":"2026-12-25T09:18:45.195Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T09:18:49.737Z","screen":"/character","action":"note","text":"Raise HEART (my cards run on heart die)"}
+{"t":"2026-12-25T09:18:49.805Z","screen":"/character","action":"tap","args":["324","247"]}
+{"t":"2026-12-25T09:18:51.812Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:18:52.384Z","screen":"/character","action":"shot","args":["sheet","ascend-heart"],"file":"shots/062-sheet-ascend-heart.webp"}
+{"t":"2026-12-25T09:18:52.476Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T09:18:58.497Z","screen":"/character","action":"drag","args":["180","450","180","250","400"]}
+{"t":"2026-12-25T09:19:00.448Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:19:00.930Z","screen":"/character","action":"shot","args":["sheet","ascend-commit"],"file":"shots/063-sheet-ascend-commit.webp"}
+{"t":"2026-12-25T09:19:00.993Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T09:19:01.556Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T09:19:04.588Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:19:05.047Z","screen":"/character","action":"look","args":[]}

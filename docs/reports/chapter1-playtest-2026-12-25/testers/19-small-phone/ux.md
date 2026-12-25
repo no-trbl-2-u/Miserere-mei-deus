@@ -18,3 +18,5 @@
 17. Fight: dragging a card up sometimes plays it free at once (no die step), sometimes stages it with APPLY. Once Siphon went free with a matching die ready. Sev 3. shots/042. Fix: always stage, then confirm.
 18. Fight: banked die adds a second dice row and moves the others up ~85px mid-fight; muscle memory breaks. Sev 1.
 19. Fight: the dove button (left, small, no label) spends all 4 Conviction on one tap, no confirm, no label; it applies MERCY (heals foe 7, later bursts for twice the total). The only explanation is a long-press on the status icon afterwards. Sev 3. shots/050. Fix: label + confirm sheet.
+20. Level-up (Ascend): COMMIT is off-screen with no scroll cue while a ~90px blank band sits above the nav bar. Sev 3. shots/062 vs 063. Fix: pin COMMIT or use the full height.
+21. Level-up: no text on what HEART/BODY/MIND do (only MAX VITAE updates). Sev 2. shots/061.

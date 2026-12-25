@@ -17,3 +17,5 @@
 - Rose Wrap with die first; Briar Surge after playing other cards. Would repeat.
 ## Reward: Dawn Bulwark / Slow Drip / Transfusion
 - Picked Dawn Bulwark (guard). Would repeat.
+## Level 2
+- HEART +1 (heart die cards). VITAE max +6. Would repeat.
