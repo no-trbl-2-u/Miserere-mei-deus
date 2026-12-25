@@ -93,3 +93,5 @@
 50. **The quest road is nearly impossible to find.** Objective says "past the wreck and the moored ship"; no road is drawn visibly from the Wreck until the map is dragged, and the moored ship is off-screen. About 45 minutes of blind walking. Sev 4. shots/134. Fix: a marker or arrow to the active objective, or keep its road on screen.
 51. **Visited map nodes and roads are hard to read; the map recentres on every move.** Sev 3.
 - Reward rares use undefined terms (SEEN shots/140): "Bind the Three: if the foe has 2 or more elements" does not say what an element on a foe is; "Blood for Blood: SACRIFICE X (max 12)" does not say from what. Severity 2. Fix: tappable keyword help on the reward screen.
+- Quest relic card (Ruby Signet, SEEN shots/*reward-ruby-signet) says "Lane: Blood Price (while worn)"; "Lane" is never explained. Severity 2. Fix: say what the lane adds to rewards or shops.
+- Delight: the camp scene (boy called the rocks, the master coils the bow line) is short, clear and gives a reason for the quest. SEEN shots/*camp-arrival.

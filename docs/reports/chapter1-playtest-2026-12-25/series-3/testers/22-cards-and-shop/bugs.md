@@ -8,3 +8,9 @@
 6. Map: taps on some drawn road ends show no panel (west of the windmill, sea cave chain); no "sealed" message. Seen several times, log 18:03-18:09. GUESS whether fog or a shut road.
 7. After a reload the game shows "previous session crashed": report = unhandled-rejection "The play() request was interrupted by a call to pause()" (audio). No crash was seen. 1/1. shots/129, 130.
 8. Browser Back from the error-report view lands on NEW GAME "Who walks"; its X does nothing, reload stays there. 1/1. log 18:2x. No page error.
+
+## Level-up COMMIT lost on reload
+- Steps: after a win that levels you (8), character tab, ASCEND, +BODY, COMMIT (BODY 9, VITAE 247/256 SEEN). Open the map, make no move, reload the page, LOAD GAME, JOURNEY ON.
+- Expected: BODY 9, VITAE 247/256.
+- Actual: BODY 8, VITAE 235/244, "1 point unspent" again (SEEN shots/*levelup-lost-after-reload).
+- How often: 1 of 1. Page error: none seen. Severity 3 (the point can be spent again).
