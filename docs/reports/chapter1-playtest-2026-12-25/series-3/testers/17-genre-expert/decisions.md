@@ -35,3 +35,7 @@
 ## 9. The Wreck hazard (goal 27, 60s)
 - Options: Oath+gold, Iron Grip+red, others free. Left Turn the Stones (-2) staged first and it locked. Result: 25/27, FELL SHORT, but gained XP and 2 Greater Healing Potions, "Nothing lost". SEEN shots 029-030.
 - Again: no. Order: powered cards first, leave negative free cards out.
+
+## 10. Moored Ship rest
+- Options: Rest (only 5 VITAE at 159/164) or upgrade. Upgrade choices: Blow 5->7, Word +1, Draw, Siphon 4->5, Rose Wrap THORNS 3->4, Slow Drip LEECH 1->2 (chosen). Why: doubles the engine. Again: yes.
+- UX: the carousel shows icons only; finding a card takes several taps.

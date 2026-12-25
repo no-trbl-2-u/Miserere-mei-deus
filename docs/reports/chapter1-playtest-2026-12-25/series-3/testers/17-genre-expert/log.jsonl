@@ -985,3 +985,48 @@
 {"t":"2026-12-25T17:10:59.464Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:10:59.464Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:11:03.803Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:11:14.301Z","screen":"/exploration","action":"pinch","args":["195","300","0.6"]}
+{"t":"2026-12-25T17:11:16.619Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:11:16.893Z","screen":"/exploration","action":"shot","args":["map","after-wreck"],"file":"shots/031-map-after-wreck.webp"}
+{"t":"2026-12-25T17:11:20.664Z","screen":"/exploration","action":"tap","args":["271","296"]}
+{"t":"2026-12-25T17:11:22.297Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:11:24.030Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:11:28.756Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:11:30.289Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T17:11:31.707Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:11:31.741Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T17:11:33.167Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:11:33.203Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T17:11:34.620Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:11:34.653Z","screen":"/cutscene","action":"tap","args":["195","400"]}
+{"t":"2026-12-25T17:11:38.375Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:11:40.190Z","screen":"/rest","action":"shot","args":["rest","hulk"],"file":"shots/032-rest-hulk.webp"}
+{"t":"2026-12-25T17:11:40.250Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T17:11:42.972Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:11:44.560Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:11:46.365Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T17:11:47.986Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:11:48.095Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T17:11:49.722Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:11:51.633Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T17:11:53.256Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:11:54.799Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:11:56.996Z","screen":"/rest","action":"tap","args":["271","549"]}
+{"t":"2026-12-25T17:11:58.623Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:12:00.262Z","screen":"/rest","action":"tap","args":["43","549"]}
+{"t":"2026-12-25T17:12:01.882Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:12:01.990Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:12:05.047Z","screen":"/rest","action":"tap","args":["347","549"]}
+{"t":"2026-12-25T17:12:06.679Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:12:06.730Z","screen":"/rest","action":"tap","args":["347","549"]}
+{"t":"2026-12-25T17:12:08.368Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:12:09.994Z","screen":"/rest","action":"shot","args":["rest","upgrade-slowdrip"],"file":"shots/033-rest-upgrade-slowdrip.webp"}
+{"t":"2026-12-25T17:12:09.994Z","screen":"/rest","action":"note","text":"upgrade Slow Drip: LEECH 1->2 per turn doubles engine"}
+{"t":"2026-12-25T17:12:10.039Z","screen":"/rest","action":"tap","args":["HOLD"]}
+{"t":"2026-12-25T17:12:13.769Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:12:16.266Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:12:16.356Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:12:19.718Z","screen":"/rest","action":"hold","args":["195","666","1800"]}
+{"t":"2026-12-25T17:12:23.432Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:12:26.920Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:12:30.745Z","screen":"/exploration","action":"wait","args":["3000"]}
