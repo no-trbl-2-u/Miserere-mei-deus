@@ -36,3 +36,7 @@
 - Picked Open Vein (rare). 
 ## Cliff Road rest
 - Rest (+9) vs Upgrade: HP 162/170, upgraded Double-Edged. Would repeat.
+## Elite The Wrecker (win, first try)
+- Kept turns Guard-free so Bait gave it no Ward; Word then attacks; Leech + Siphoning Blade heals. Would repeat.
+## Reward
+- Steady Pulse (heal each turn) over random upgrade. Would repeat.
