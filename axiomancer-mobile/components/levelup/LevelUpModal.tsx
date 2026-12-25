@@ -208,6 +208,11 @@ export function LevelUpModal({
                     </Pressable>
                 </View>
 
+                <Text style={styles.consolation}>
+                    the chronicle records each change.
+                </Text>
+            </ScrollView>
+
                 {/* Action pair */}
                 <View style={styles.actions}>
                     <Pressable
@@ -243,11 +248,6 @@ export function LevelUpModal({
                         <Text style={styles.deliberateLabel}>keep deliberating</Text>
                     </Pressable>
                 </View>
-
-                <Text style={styles.consolation}>
-                    the chronicle records each change.
-                </Text>
-            </ScrollView>
 
             {showDiscard && (
                 <View style={styles.discardOverlay} testID="levelup-modal-discard">
@@ -424,6 +424,8 @@ const useStyles = makeStyles((AXM) => ({
     resetLabelDisabled: { opacity: 0.3 },
     actions: {
         marginTop: 16,
+        paddingHorizontal: 18,
+        paddingBottom: 16,
         flexDirection: 'row',
         gap: 8,
         alignItems: 'center',
