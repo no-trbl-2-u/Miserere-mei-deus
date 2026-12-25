@@ -17,3 +17,5 @@
 - [3] Hazard: a 60 s timer starts on "FACE IT" for a system never explained before (cards with two numbers each, APPLY, LOCKED, die colours), and the intro card is small. A slow reader would lose it. SEEN shots/088. Fix: untimed first hazard, or start the timer on first drag.
 - Delight: the Wreck text and art; the CLEARED screen listing gains and "Nothing lost".
 - [3] Hazard: Read the Wind "CONVERT 1 ✕→◆" did nothing after APPLY; the X die stayed READY. Player cannot tell if apply or confirm triggers it. SEEN shots/096 run, log ~10:00Z. Fix: show when the effect fires.
+- [2] Combat: a tap on the END button is often swallowed and a second tap is needed (see bugs.md).
+- [2] Combat: after several turns, 5-7 dice plus a second row make it hard to tell which die is live without opening the image; dead dice are only dimmed (shots/048 onward).
