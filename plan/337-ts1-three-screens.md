@@ -111,9 +111,6 @@ interface CombatTurnRecord {
 
 ## Acceptance
 
-- **A7** In every turn of 200 seeded fights, the start, less the losses, plus the healing, equals the end, and each turn starts where the last one ended.
-- **A8** A fight lost to a card's own cost ends with a record that names the card.
-- **A9** `COMBAT_EVENT_KINDS` and the save shape are the same before and after.
 - **A10** A lost fight shows the foe, the turn, what the foe had left, up to four earlier turns oldest first, and the last blow set apart.
 - **A11** Each row's move, loss and VITAE left match that turn's record, for a hit, a full block, a turn with no attack and a turn the foe lost.
 - **A12** A last blow that counted Curses shows how many and what each dealt; seven Curses draw five pictures and "+2".
@@ -131,9 +128,7 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 8 open · 6 closed · next A15
+Measure: 5 open · 9 closed · next A15
 
-- [ ] **337.4** The fight keeps a record of each turn · M · closes A7, A8, A9 · needs — · alias: TS1d
-  - Owns: `combat.encounter.types.ts`, the turn's start and end in `combat.engine.ts`, `loseVitae` in `combat.card-program.ts`, a new e2e test.
-- [ ] **337.5** The defeat screen shows the last turns · L · closes A10, A11, A12, A13, A14 · needs 337.4 · alias: TS1e
+- [ ] **337.5** The defeat screen shows the last turns · L · closes A10, A11, A12, A13, A14 · needs — · alias: TS1e
   - Owns: new `DefeatScreen.tsx` and its presenter, the defeat branch in `CombatEncounterPanel.tsx` and `CombatSummaryModal.tsx`, `app/devdefeat/index.tsx`, the `defeat-panel` baseline.
