@@ -28,3 +28,6 @@
 21. [sev 2] Reward screen at level up pushes TAKE CARD below the fold with no scroll hint. SEEN shots/133.
 22. [sev 2] Shop. A bought weapon is not equipped and nothing says so; I found it only in Inventory > WEAPON slot. SEEN shots/141, 151.
 23. [sev 2] Village (web). A browser "back" gesture drops you to the map and tapping the town node does not reopen it; only browser "forward" did. SEEN log 07:41-07:42.
+24. [sev 2] Elite reward "UPGRADE INSTEAD" picks the card by chance; I did not expect that from the button. SEEN shots/202, 203.
+25. [sev 3] Combat help popups (card, combo, status) close only on a small X near the END button; a second tap there ends the turn. It did (turn 14). Fix: tap anywhere closes, or move X away from END. SEEN log 08:2x.
+26. [sev 2] TANGLE tag "2 plays left"/"CAN'T PLAY" is small and easy to miss. SEEN shots/176.

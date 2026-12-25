@@ -88,3 +88,10 @@ Took Spite Growth (THORNS) over Offer of Peace and Shared Wound. Level point: BO
 
 ## 27. Cliff Road camp (shots/178-179)
 REST (+1 VITAE) or UPGRADE A CARD, both free. VITAE 193/194: upgraded Riposte+ to Riposte++ (GUARD 11, REFLECT 98%). Would repeat.
+
+## 28. The Lighthouse Path elite: The Wrecker (L7, 240) (shots/181-201)
+- Bait: GUARD at turn end gives it WARD; no GUARD makes it hit. Chose no GUARD while THORNS stacked (Rose Wrap infinite + Thorn Lash reached 26): its strikes paid back.
+- At 46 VITAE: Scarred Resolve with a die (GUARD = missing VITAE, about 153) plus Draw In (GUARD stays). That ended the danger.
+- Would repeat, but raise GUARD one turn earlier.
+## 29. Elite reward
+Three rares (Blood for Blood, Open Vein, Steady Pulse): none Defender. Used UPGRADE INSTEAD (chance picked Siphon). Would repeat.
