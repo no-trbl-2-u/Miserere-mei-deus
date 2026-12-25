@@ -6,3 +6,4 @@
 5. SEEN shots/101, 102, log ~09:44: River Bridge quest node shows a "The Saint Beneath" card (+20 XP, Scavenger's Coat) with only LEAVE; no accept button; not listed under Errands after. Revisiting the node does not reopen it. Severity 3 (GUESS: the quest may be offered later).
 6. SEEN shots/130: Bilge-Stalker caps plays ("0 of 2 plays left"); cards read CAN'T PLAY while dice remain. GUESS intended; no explanation on screen.
 7. SEEN shots/145: Mending Vestments bought for 40 shillings was not worn (no prompt to equip at the shop); popup from the Glass-Boy still said Flame Guard "takes off Bracing Coat". Severity 2 (GUESS: intended, but easy to miss).
+8. SEEN log ~10:43: Lighthouse QUEST node: cutscene (Enoch Marrable) then back to the map; no quest added to Errands, no reward, and tapping the node again does nothing. GUESS: the SKIP or last tap dismissed the offer. Severity 3.
