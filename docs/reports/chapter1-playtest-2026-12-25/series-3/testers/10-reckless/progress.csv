@@ -11,3 +11,4 @@ stop,level,health,money,deck,relics_and_gear
 "after Long Pier, level 4",4,82,78,"16","Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; Greater Healing x2"
 "after Pier End cache",4,82,86,"16","Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; Flame Guard (unworn); Greater Healing x3, Minor x1"
 "after Harbour Steps",4,48,98,"16","Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; Flame Guard (unworn); Greater Healing x3, Minor x1"
+"after potion",4,127,98,"16","Greater Healing x2, Minor x1"

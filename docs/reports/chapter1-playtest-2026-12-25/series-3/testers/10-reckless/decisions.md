@@ -37,3 +37,6 @@
 
 ## Fight 8 Coralback (Harbour Steps)
 - Entered at 82/194, no potion. Blood X=12, Grace burst, then 4 blank rolls; free lines + LEECH. Finish over Spare (XP).
+
+## Potion
+- At 52/194 drank Greater Healing (+75, badly wounded). Reckless means no rest, but potions are for this.

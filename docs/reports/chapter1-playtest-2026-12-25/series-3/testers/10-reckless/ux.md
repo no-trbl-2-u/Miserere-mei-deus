@@ -11,3 +11,5 @@
 - [2] Upgrade screen: card picker is unlabeled round icons; you must tap each to learn which card it is. SEEN shot upgrade-bfb. Fix: card names under icons.
 - [3] Four turns in a row every die rolled blank: nothing to decide, only drag free lines. SEEN shots fight8 all-miss-again, all-miss-4th. Fix: guarantee at least one usable die or offer a reroll.
 - [2] A card with no usable die plays its FREE line the moment it is dragged up, without confirm; with a usable die it stages. SEEN fight 6 and 8. Fix: same stage step always.
+- [2] Satchel phial: USE sits partly behind the footer bar at 390x844; my first tap on it did nothing visible. SEEN shot potion. Fix: scroll padding above footer.
+- [1] Delight: drink confirm shows exact math (VITAE 52 -> 127, +75).
