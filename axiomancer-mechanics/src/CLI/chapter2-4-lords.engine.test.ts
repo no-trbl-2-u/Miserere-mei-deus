@@ -41,10 +41,10 @@ describe('the region lords\' shipped numbers', () => {
         });
     }
 
-    it('the levels stay put, and a full clear arrives one or two levels under them', () => {
+    it('the levels stay put, and a full clear arrives at most two levels under them', () => {
         const lords = chapterFights().filter(f => f.foe.isBoss);
         expect(lords.map(f => [f.foe.slug, f.foe.level, f.playerLevel])).toEqual([
-            ['collier', 21, 19], ['beaconward', 27, 26], ['creditor', 31, 30],
+            ['collier', 21, 19], ['beaconward', 27, 26], ['creditor', 31, 31],
         ]);
     });
 });

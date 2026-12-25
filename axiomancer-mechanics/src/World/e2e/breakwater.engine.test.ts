@@ -216,16 +216,16 @@ describe('the Breakwater\'s events (D29)', () => {
 
     it('fights the Cave Choir in the sea cave (EN1j), the Lamplighter or the Wrecker on the lighthouse path (EN1k) and the Wreckmaster or the Tide-Gate on the keep causeway (EN1l, EN3b)', () => {
         const cave = getNodeEventPool('coastal-continent', 'breakwater', 'bw-c1')!.entries.map(e => e.payload);
-        expect(cave).toContainEqual(expect.objectContaining({ kind: 'encounter', enemySlug: 'cave-choir', isBoss: false, level: 5 }));
+        expect(cave).toContainEqual(expect.objectContaining({ kind: 'encounter', enemySlug: 'cave-choir', isBoss: false, level: 7 }));
         const lighthouse = getNodeEventPool('coastal-continent', 'breakwater', 'bw-l4')!.entries.map(e => e.payload);
         expect(lighthouse).toEqual([
-            expect.objectContaining({ kind: 'encounter', enemySlug: 'lamplighter', isBoss: false, level: 7 }),
-            expect.objectContaining({ kind: 'encounter', enemySlug: 'wrecker', isBoss: false, level: 7 }),
+            expect.objectContaining({ kind: 'encounter', enemySlug: 'lamplighter', isBoss: false, level: 9 }),
+            expect.objectContaining({ kind: 'encounter', enemySlug: 'wrecker', isBoss: false, level: 9 }),
         ]);
         const causeway = getNodeEventPool('coastal-continent', 'breakwater', 'bw-w5')!.entries.map(e => e.payload);
         expect(causeway).toEqual([
-            expect.objectContaining({ kind: 'encounter', enemySlug: 'wreckmaster', isBoss: false, level: 8 }),
-            expect.objectContaining({ kind: 'encounter', enemySlug: 'tide-gate', isBoss: false, level: 8 }),
+            expect.objectContaining({ kind: 'encounter', enemySlug: 'wreckmaster', isBoss: false, level: 9 }),
+            expect.objectContaining({ kind: 'encounter', enemySlug: 'tide-gate', isBoss: false, level: 9 }),
         ]);
     });
 

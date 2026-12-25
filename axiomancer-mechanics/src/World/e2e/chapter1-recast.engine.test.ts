@@ -40,9 +40,9 @@ const TABLE: Readonly<Record<string, { slugs: readonly string[]; level: number; 
     'bw-l1': { slugs: ['bilge-stalker'], level: 6 },
     'bw-d1': { slugs: ['net-mender'], level: 6 },
     'bw-d3': { slugs: ['bilge-stalker'], level: 6 },
-    'bw-c1': { slugs: ['cave-choir', 'tithe-collector', 'saltwick-swarm'], level: 5 },
-    'bw-l4': { slugs: ['lamplighter', 'wrecker'], level: 7 },
-    'bw-w5': { slugs: ['wreckmaster', 'tide-gate'], level: 8 },
+    'bw-c1': { slugs: ['cave-choir', 'tithe-collector', 'saltwick-swarm'], level: 7 },
+    'bw-l4': { slugs: ['lamplighter', 'wrecker'], level: 9 },
+    'bw-w5': { slugs: ['wreckmaster', 'tide-gate'], level: 9 },
     'bw-k2': { slugs: ['saint-beneath'], level: 8, boss: true },
 };
 

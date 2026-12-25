@@ -24,17 +24,17 @@ describe('the Act 1 XP ledger (LV1)', () => {
     });
 
     // Chapter 1's normals fight at levels 3 to 6 (EN1f, EN1g, EN1h), the sea
-    // cave's elites at level 5 (EN1j), the lighthouse path's at level 7 (EN1k)
-    // and the keep causeway's at level 8 (EN1l), so the Breakwater pays more
+    // cave's elites at level 7 (EN1j), the lighthouse path's at level 9 (EN1k)
+    // and the keep causeway's at level 9 (EN1l), so the Breakwater pays more
     // XP than its old level-2 Float-Eyes and level-3 elites did. Cutting the
     // mountain path's fight (2026-11-01) took the third door from 18 to 17.
     // The Saint Beneath's door fights at level 8 (MV1f), so its win pays level-8 XP. The
     // Breakwater pays a share of its normal and elite XP (`World/map-experience.ts`), so
-    // its door is met at 8. The Chapter 2 to 4 foes fight at levels 10 to 14 and pay in
-    // full, so the later doors are met at 19, 26 and 30.
-    it('a full clear meets the doors at levels 8, 19, 26 and 30 and ends at level 33', () => {
+    // its door is met at 9. The Chapter 2 to 4 foes fight at levels 10 to 14 and pay in
+    // full, so the later doors are met at 19, 26 and 31.
+    it('a full clear meets the doors at levels 9, 19, 26 and 31 and ends at level 33', () => {
         const walk = walkAct1(ledger);
-        expect(walk.doors.map(d => d.playerLevel)).toEqual([8, 19, 26, 30]);
+        expect(walk.doors.map(d => d.playerLevel)).toEqual([9, 19, 26, 31]);
         expect(walk.finalLevel).toBe(33);
     });
 
@@ -48,7 +48,7 @@ describe('the Act 1 XP ledger (LV1)', () => {
     it('pins how far each door stands above the level a full clear brings to it', () => {
         const { doors } = walkAct1(ledger);
         expect(doors.map(d => [d.nodeId, d.doorLevel! - d.playerLevel]))
-            .toEqual([['bw-k2', 0], ['cw-17', 2], ['bc-15', 1], ['ld-16', 1]]);
+            .toEqual([['bw-k2', -1], ['cw-17', 2], ['bc-15', 1], ['ld-16', 0]]);
     });
 
     it('only the Breakwater pays less than level x the difficulty table', () => {
@@ -64,7 +64,7 @@ describe('the Act 1 XP ledger (LV1)', () => {
     it('counts an elite node\'s pair as one fight, at the pair\'s shared level (EN1k)', () => {
         const lighthouse = ledger.filter(f => f.nodeId === 'bw-l4');
         expect(lighthouse).toHaveLength(1);
-        expect(lighthouse[0]).toMatchObject({ enemySlug: 'lamplighter', level: 7, isBoss: false });
+        expect(lighthouse[0]).toMatchObject({ enemySlug: 'lamplighter', level: 9, isBoss: false });
     });
 
     it('records the level stepping up to every fight, doors included', () => {

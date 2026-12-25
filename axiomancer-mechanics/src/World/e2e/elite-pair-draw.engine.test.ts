@@ -50,7 +50,7 @@ afterEach(() => setRng(original));
 describe('A14 — every elite node draws from its row', () => {
     const rows = Object.entries(BW_ELITE_DRAWS);
 
-    it('the sea cave names the Cave Choir at level 5, an elite under level 10', () => {
+    it('the sea cave names the Cave Choir at level 7, an elite under level 10', () => {
         expect(BW_ELITE_DRAWS['bw-c1']!.map(f => f.slug)).toContain('cave-choir');
         for (const [nodeId, foes] of rows) {
             expect(BREAKWATER_CHAPTER_KINDS[nodeId]?.kind, nodeId).toBe('elite');
@@ -61,7 +61,7 @@ describe('A14 — every elite node draws from its row', () => {
                 expect(payloadDifficulty({ enemySlug: foe.slug, difficulty: foe.difficulty }), foe.slug).toBe('elite');
             }
         }
-        expect(BW_ELITE_DRAWS['bw-c1']!.every(f => f.level === 5)).toBe(true);
+        expect(BW_ELITE_DRAWS['bw-c1']!.every(f => f.level === 7)).toBe(true);
     });
 
     it.each(rows)('%s: its pool holds one weight-1 encounter per foe', (nodeId, foes) => {

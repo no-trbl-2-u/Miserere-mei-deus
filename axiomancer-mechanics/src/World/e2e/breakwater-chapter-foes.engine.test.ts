@@ -83,19 +83,19 @@ describe('the fields, quays, pier and town: each node\'s foe fires its DANGER at
     });
 });
 
-/** A fight against `slug` at level 5 as an elite node stages it (the draw's other half is read from the pool). */
+/** A fight against `slug` at level 7 as an elite node stages it (the draw's other half is read from the pool). */
 function fightAs(slug: 'tithe-collector'): CombatEncounterState {
     const fresh = createNewGameState({ startMap: 'breakwater' });
     const player = { ...fresh.player, health: 5000, maxHealth: 5000 };
-    const foe = { ...scaleEnemyToLevel(ENEMY_REGISTRY[slug], 5), effects: [] };
+    const foe = { ...scaleEnemyToLevel(ENEMY_REGISTRY[slug], 7), effects: [] };
     return rollEncounterDice(initializeCombatEncounter(player, foe, undefined, 7), rng).state;
 }
 
 describe('the sea cave draws the Tithe-Collector, which fires Audit at 60% and Foreclose at 30% (phase EN1h)', () => {
-    it('bw-c1 names it as the second of its three draws, at level 5', () => {
+    it('bw-c1 names it as the second of its three draws, at level 7', () => {
         const slugs = getNodeEventPool('coastal-continent', 'breakwater', 'bw-c1')!.entries.map(e => (e.payload as { enemySlug?: string }).enemySlug);
         expect(slugs).toEqual(['cave-choir', 'tithe-collector', 'saltwick-swarm']);
-        expect(BW_ELITE_DRAWS['bw-c1']![1]).toMatchObject({ slug: 'tithe-collector', level: 5 });
+        expect(BW_ELITE_DRAWS['bw-c1']![1]).toMatchObject({ slug: 'tithe-collector', level: 7 });
     });
 
     it('its DANGERs fire at its lines', () => {
@@ -103,7 +103,7 @@ describe('the sea cave draws the Tithe-Collector, which fires Audit at 60% and F
         let s = fightAs('tithe-collector');
         expect(s.enemy.id).toBe(source.id);
         expect(s.enemy.difficulty).toBe('elite');
-        expect(s.enemy.level).toBe(5);
+        expect(s.enemy.level).toBe(7);
         for (const [phase, pct] of [[1, 0.6], [2, 0.3]] as const) {
             const danger = source.phases![phase]!.danger!;
             const crossed = resolveThreatPhase({ ...s, enemy: { ...s.enemy, health: Math.floor(s.enemy.maxHealth * pct) } }, rng);
@@ -118,10 +118,10 @@ describe('the sea cave draws the Tithe-Collector, which fires Audit at 60% and F
 });
 
 describe('the sea cave draws Saltwick Swarm, an elite that fires Drown in Light at 60% and The Whole Bloom at 30% (MV1d)', () => {
-    it('bw-c1 draws it on the last third of the roll, as an elite at level 5', () => {
+    it('bw-c1 draws it on the last third of the roll, as an elite at level 7', () => {
         const s = fightAt('bw-c1', () => 0.95);
         const swarm = ENEMY_REGISTRY['saltwick-swarm'];
-        expect(s.enemy).toMatchObject({ id: swarm.id, difficulty: 'elite', level: 5 });
+        expect(s.enemy).toMatchObject({ id: swarm.id, difficulty: 'elite', level: 7 });
         walkDangers(s, swarm, 'Drown in Light', 'The Whole Bloom');
     });
 });
@@ -132,7 +132,7 @@ describe('the sea cave draws the Cave Choir, which fires both its DANGERs at its
         const choir = ENEMY_REGISTRY['cave-choir'];
         expect(s.enemy.id).toBe(choir.id);
         expect(s.enemy.difficulty).toBe('elite');
-        expect(s.enemy.level).toBe(5);
+        expect(s.enemy.level).toBe(7);
         for (const [phase, line, danger] of [[1, 0.6, 'Toll for the Drowned'], [2, 0.3, 'Amen']] as const) {
             const crossed = resolveThreatPhase({ ...s, enemy: { ...s.enemy, health: Math.floor(s.enemy.maxHealth * line) } }, rng);
             expect(crossed.events).toContainEqual({ kind: 'enemy-phase-entered', enemyId: choir.id, phase, danger });
@@ -191,10 +191,10 @@ describe('the keep causeway draws the Wreckmaster or the Tide-Gate, each firing 
         throw new Error(`bw-w5 never drew ${slug}`);
     };
 
-    it('bw-w5 names the Wreckmaster first and the Tide-Gate second, each at level 8', () => {
+    it('bw-w5 names the Wreckmaster first and the Tide-Gate second, each at level 9', () => {
         const slugs = getNodeEventPool('coastal-continent', 'breakwater', 'bw-w5')!.entries.map(e => (e.payload as { enemySlug?: string }).enemySlug);
         expect(slugs).toEqual(['wreckmaster', 'tide-gate']);
-        expect(BW_ELITE_DRAWS['bw-w5']).toEqual([{ slug: 'wreckmaster', level: 8 }, { slug: 'tide-gate', level: 8 }]);
+        expect(BW_ELITE_DRAWS['bw-w5']).toEqual([{ slug: 'wreckmaster', level: 9 }, { slug: 'tide-gate', level: 9 }]);
     });
 
     it.each([
@@ -203,7 +203,7 @@ describe('the keep causeway draws the Wreckmaster or the Tide-Gate, each firing 
     ] as const)('bw-w5 draws %s', (slug, sixty, thirty) => {
         let s = drawn(slug);
         const source = ENEMY_REGISTRY[slug];
-        expect(s.enemy).toMatchObject({ id: source.id, difficulty: 'elite', level: 8 });
+        expect(s.enemy).toMatchObject({ id: source.id, difficulty: 'elite', level: 9 });
         walkDangers(s, source, sixty, thirty);
     });
 });

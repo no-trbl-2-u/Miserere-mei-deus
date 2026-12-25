@@ -1,7 +1,7 @@
 /**
  * The lighthouse path at its node (phase EN1k, the Measure of its block in
  * the EN1 brief): `bw-l4`, answered through the map's own event resolver,
- * draws the Lamplighter or the Wrecker at level 7 as an elite, and each
+ * draws the Lamplighter or the Wrecker at level 9 as an elite, and each
  * fights through both its DANGERs at its 60% and 30% lines.
  *
  * Fixed RNG; no disk / network / TTY.
@@ -38,17 +38,17 @@ const fired = (events: readonly CombatEvent[]) =>
     events.filter((e): e is Extract<CombatEvent, { kind: 'threat-fired' }> => e.kind === 'threat-fired').map(e => e.description);
 
 describe('bw-l4 draws the Lamplighter or the Wrecker (A14)', () => {
-    it('names the pair at level 7', () => {
-        expect(BW_ELITE_DRAWS['bw-l4']).toEqual([{ slug: 'lamplighter', level: 7 }, { slug: 'wrecker', level: 7 }]);
+    it('names the pair at level 9', () => {
+        expect(BW_ELITE_DRAWS['bw-l4']).toEqual([{ slug: 'lamplighter', level: 9 }, { slug: 'wrecker', level: 9 }]);
     });
 
-    it('the low roll draws the Lamplighter and the high roll the Wrecker, each an elite at level 7', () => {
+    it('the low roll draws the Lamplighter and the high roll the Wrecker, each an elite at level 9', () => {
         const low = fightAt(0.01);
         const high = fightAt(0.99);
         expect([low.enemy.id, high.enemy.id]).toEqual([ENEMY_REGISTRY.lamplighter.id, ENEMY_REGISTRY.wrecker.id]);
         for (const s of [low, high]) {
             expect(s.enemy.difficulty).toBe('elite');
-            expect(s.enemy.level).toBe(7);
+            expect(s.enemy.level).toBe(9);
         }
     });
 });
