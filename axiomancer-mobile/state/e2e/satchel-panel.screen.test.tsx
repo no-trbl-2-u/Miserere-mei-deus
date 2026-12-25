@@ -8,7 +8,8 @@
 import { afterEach, describe, expect, it, jest } from '@jest/globals';
 import { act, fireEvent, render, within } from '@testing-library/react-native';
 import React from 'react';
-import { BackHandler, Modal, Platform, StyleSheet, type ViewStyle } from 'react-native';
+import { BackHandler, Modal, Platform, StyleSheet, View, type ViewStyle } from 'react-native';
+import { getByGestureTestId } from 'react-native-gesture-handler/jest-utils';
 import {
     createCharacter,
     getEquipmentPieceById,
@@ -171,6 +172,41 @@ describe('every action from the one panel (A13)', () => {
         expect(s.tree.UNSAFE_queryAllByType(Modal).filter((m) => m.props.visible !== false)).toEqual([]);
         expect(s.tree.queryByTestId(`item-${CIRCLET.id}`, { includeHiddenElements: false })).toBeNull();
         expect(StyleSheet.flatten(s.tree.getByTestId('satchel-panel').props.style as ViewStyle).flex).toBe(1);
+    });
+});
+
+describe('dragging a pane while a carried piece is open', () => {
+    const at = { absoluteX: 10, absoluteY: 10 };
+    const gesture = (row: string) =>
+        (getByGestureTestId(`dock-drag-${row}`) as unknown as { handlers: Record<string, (e: unknown) => void> }).handlers;
+
+    it('lifts any worn piece but not the previewed one', () => {
+        const s = open([RING, ELEMENTAL, RUBY], [CIRCLET]);
+        s.press(`item-${CIRCLET.id}`);
+        act(() => gesture('relic-2').onStart(at));
+        expect(s.tree.queryByTestId('dock-drag-ghost')).toBeNull();
+        act(() => gesture('relic-0').onStart(at));
+        expect(s.tree.getByTestId('dock-drag-ghost')).toHaveTextContent("Suppliant's Ring");
+    });
+
+    it('a drop changes the real loadout and leaves the window showing it', async () => {
+        // Every view measures as a strip of its own, in the order the drag asks: relic II is the fourth.
+        let asked = 0;
+        const measure = jest.fn((done: (...a: number[]) => void) => { done(0, 0, 10, 10, 100 * asked++, 0); });
+        const real = View.prototype.measure;
+        View.prototype.measure = measure as unknown as typeof real;
+        try {
+            const s = open([RING, ELEMENTAL, RUBY], [CIRCLET]);
+            s.press(`item-${CIRCLET.id}`);
+            act(() => gesture('relic-0').onStart(at));
+            await act(async () => { gesture('relic-0').onEnd({ absoluteX: 305, absoluteY: 5 }); });
+            expect(s.worns()).toEqual([ELEMENTAL.id, RING.id, RUBY.id]);
+            expect(s.panel()).toBeNull();
+            expect(s.paneName('relic-0')).toHaveTextContent("Elementalist's Signet");
+            expect(s.paneName('relic-2')).toHaveTextContent('Ruby Signet');
+        } finally {
+            View.prototype.measure = real;
+        }
     });
 });
 

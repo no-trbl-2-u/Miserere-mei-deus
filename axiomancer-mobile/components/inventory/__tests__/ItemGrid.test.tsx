@@ -231,6 +231,11 @@ describe('ItemGrid: six across on a light grid', () => {
         expect(rendered.getByText('3')).toBeTruthy();
     });
 
+    it('takes no pointer on the art, so a browser never drags the picture in place of the cell', () => {
+        const rendered = grid(1);
+        expect(rendered.getByTestId('item-art-piece-0', { includeHiddenElements: true }).props.pointerEvents).toBe('none');
+    });
+
     it("names each cell for a screen reader with its kind and its set, or its stack's count", () => {
         const { tree } = withAllProviders(
             <ItemGrid
