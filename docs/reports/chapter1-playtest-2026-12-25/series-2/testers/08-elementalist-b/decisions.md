@@ -7,3 +7,9 @@ Options: Draw the Fever, Salve, Steady Shell, nothing. No Elementalist offered. 
 Options: Dawn Bulwark, Offer of Peace, Shared Mending, nothing. None Elementalist. Picked nothing (deck stays lean). Would repeat.
 ## D4 River Meadow hazard
 60 s puzzle. Staged all, powered Dead-Man Haul and Read the Wind: short (55 percent), -3 VITAE, +3 XP, potion. Better: power Unbroken Oath first for draws.
+## D5 Riverbank cache
+Options: take a card (offered: Weight of Grace) or the goods (may hold lane gear). I meant to take goods; the tap hit the first TAKE and took the card. Would take goods.
+## D6 Coralback: combo
+Open Hand (MERCY 6+) then Weight of Grace FREE (DEAL = MERCY). Worked. Would repeat.
+## D7 Coralback reward
+Scarred Resolve, Crack the Armour, Shed the Shell: none Elementalist. Picked nothing.
