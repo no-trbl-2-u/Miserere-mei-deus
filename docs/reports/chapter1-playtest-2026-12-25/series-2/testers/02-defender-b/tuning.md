@@ -15,6 +15,6 @@
 - Opening hands without Rose Wrap: Glass-Boy 9 rounds, slow first 4 turns.
 
 ## Unfair / unclear
-- Hazards: 60 s timer plus two-step apply; fell short on 5 of 7 I counted (H1, H2, H4, H5, chapel). Cleared Manor Road only.
+- Hazards: 60 s timer plus two-step apply. Fell short on H1, H2, H4, H5 (decisions.md); cleared Manor Road; chapel result not noted.
 - TANGLE removes the FREE line with little warning.
 - Wreckmaster and Glass-Boy stand again after being killed.

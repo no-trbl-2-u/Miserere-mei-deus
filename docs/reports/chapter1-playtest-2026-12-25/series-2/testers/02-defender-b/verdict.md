@@ -13,6 +13,6 @@ Good: THORNS + Overgrowth is a clear, satisfying build; momentum wild die; story
 Top three changes:
 1. Name the turn-in place in the errand tracker and add travel to any visited node. "Ready to turn in" said nothing about where (it was the River Bridge).
 2. Shorten early fights or raise foe damage.
-3. Fix map taps being ignored after a long session (reload needed, 3 times).
+3. Fix map taps being ignored after a long session (reload needed twice after the boss).
 
 Limits: web build, scripted-browser input. No judgement of touch feel, sound or speed.

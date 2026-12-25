@@ -8,4 +8,4 @@
 - End: 2026-12-25T14:05Z (about 2 h 40 min)
 - How it ended: finished Chapter 1 (Saint Beneath beaten, turned in at the River Bridge). 0 defeats.
 - How the plan changed: GUARD/REFLECT became THORNS doubling (Rose Wrap++ and two Overgrowth); LEECH and Mend the Shell for healing. Took non-Defender items only where nothing was given up (Ruby Signet) or by mistake of the draw (Weight of Grace).
-- Screenshots: 128+, above the 60-120 guide, under 150.
+- Screenshots: 128, above the 60-120 guide, under 150.

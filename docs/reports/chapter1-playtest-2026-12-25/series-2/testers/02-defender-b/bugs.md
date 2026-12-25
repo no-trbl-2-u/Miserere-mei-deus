@@ -35,4 +35,4 @@ Steps: on the crash report press browser Back > "NEW GAME / WHO WALKS" opens; ta
 ## B8 Map ignores node taps after a long session (second time); reload fixes it
 Steps: after the boss, tap adjacent visited nodes on the map (tried 8+). Expected: move. Actual: nothing; only some taps moved. Reload, then the same tap moved at once. Crash banner appeared again after reload. How often: 2 (B6 case too). shots/118. GUESS the earlier "non-adjacent node" reading in B6 was wrong for part of it.
 
-Frequency update B8: seen 3 times in total (twice after the boss).
+Frequency update B8: reload confirmed to fix it twice, both after the boss. The B6 occurrence may have been my tapping a non-adjacent node.
