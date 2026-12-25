@@ -49,7 +49,7 @@ import {
     cacheOutcomeItemChip,
     cachePurseLine,
 } from '@/state/presenters/cache.copy';
-import { TYPE_ROLES } from '@/theme/axm';
+import { HUE, TYPE_ROLES } from '@/theme/axm';
 import { makeStyles } from '@/theme/runtime';
 
 /** The cache column's widest extent, in points (the rest column's width). */
@@ -147,6 +147,9 @@ export default function CacheScreen() {
                 <View style={styles.band} testID={`cache-band-${vm.moment}`}>
                     {!wholePicture && regionPlate != null && (
                         <Image source={regionPlate} style={styles.bandFill} contentFit="cover" transition={0} accessible={false} />
+                    )}
+                    {picture !== null && !wholePicture && (
+                        <View style={styles.chestShadow} testID="cache-shadow" pointerEvents="none" />
                     )}
                     {picture !== null && (
                         <Image
@@ -261,6 +264,21 @@ const useStyles = makeStyles((AXM) => ({
     },
     bandFill: { position: 'absolute', top: 0, left: 0, right: 0, bottom: 0, opacity: 0.55 },
     bandObject: { width: '60%', height: '80%' },
+    // A soft pool under the chest's foot, so the cut-out sits on the plate and does not float.
+    chestShadow: {
+        position: 'absolute',
+        bottom: 34,
+        alignSelf: 'center',
+        width: '36%',
+        height: 14,
+        borderRadius: 999,
+        backgroundColor: HUE.black,
+        opacity: 0.5,
+        shadowColor: HUE.black,
+        shadowOpacity: 1,
+        shadowRadius: 12,
+        shadowOffset: { width: 0, height: 0 },
+    },
     scrollOuter: { flex: 1 },
     scroll: { padding: 14, paddingBottom: 16, flexGrow: 1 },
     flavour: {
