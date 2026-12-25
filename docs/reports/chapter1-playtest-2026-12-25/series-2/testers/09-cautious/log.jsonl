@@ -4215,3 +4215,19 @@
 {"t":"2026-12-25T13:32:52.836Z","screen":"/combat-encounter","action":"tap","args":["CONTINUE"]}
 {"t":"2026-12-25T13:32:57.564Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T13:32:57.644Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:33:03.714Z","screen":"/exploration","action":"shot","args":["map","after-causeway"],"file":"shots/139-map-after-causeway.webp"}
+{"t":"2026-12-25T13:33:07.554Z","screen":"/exploration","action":"drag","args":["60","450","330","450","900"]}
+{"t":"2026-12-25T13:33:10.277Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:33:10.364Z","screen":"/exploration","action":"shot","args":["map","west-of-causeway"],"file":"shots/140-map-west-of-causeway.webp"}
+{"t":"2026-12-25T13:33:12.519Z","screen":"/exploration","action":"tap","args":["240","327"]}
+{"t":"2026-12-25T13:33:15.741Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:33:15.840Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:33:17.744Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:33:22.456Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:33:22.511Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T13:33:26.221Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:33:26.261Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T13:33:31.060Z","screen":"/quest","action":"shot","args":["keepgate","serjeant-no-key"],"file":"shots/141-keepgate-serjeant-no-key.webp"}
+{"t":"2026-12-25T13:33:31.089Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T13:33:35.312Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:33:35.389Z","screen":"/exploration","action":"shot","args":["map","at-keepgate"],"file":"shots/142-map-at-keepgate.webp"}

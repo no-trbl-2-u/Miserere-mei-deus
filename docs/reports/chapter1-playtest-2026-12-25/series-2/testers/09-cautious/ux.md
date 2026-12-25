@@ -17,3 +17,7 @@
 - (2) Staged cards can lower the score (negative FORCE) with no warning.
 - Delight: spare summary lists damage by card and best card. SEEN shots/104.
 - Delight: rest upgrade screen shows before/after number (HEAL 2 -> 4). SEEN shots/122.
+
+## Routing
+- (3) Quest banner says "Find the men of the boat" but the map gives no way to tell which node or which road leads to them; path lines appear only near visited nodes. About 40 minutes of walking. SEEN shots/110, 115, 140. Fix: a quest hint naming a direction or road.
+- (3) Map stops taking taps after leaving a village until page reload (third time, Walled Manor). SEEN log.
