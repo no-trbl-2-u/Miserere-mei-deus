@@ -48,3 +48,5 @@
 - Its Bait punishes ending with GUARD (it gains WARD). I mostly did not guard and stacked LEECH (upgraded Siphon+): LEECH reached 16 per turn and healed me. Staff went to the satchel, rare card refused. Level 6. Again: yes; upgrading Siphon won this.
 ## Lighthouse
 - Warden quest wants "The Paid Key" (not held). Left; went looking for unexplored roads.
+## Walk back and Foothills hazard
+- Walked the visited nodes back to the start (taps on visited neighbours move at once). Foothills: 84%, -1 VITAE, Healing Potion, +15 XP.
