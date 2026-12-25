@@ -61,3 +61,4 @@
 ## H3 Clifftop Chapel hazard: FORCE 19; dice red/gold/red; max I could count ~17; confirmed early. APPLY taps did not register.
 ## D16 Reward (South Fork): Grace Called Due / Rummage / Hunker Down. Picked Hunker Down (Defender).
 ## H4 Foothills hazard (F+E 19): 13-15 max with red/gold dice and draws; confirmed, fell short.
+## D17 High Pass cache: card vs goods. Took goods (+Healing Potion, +6).

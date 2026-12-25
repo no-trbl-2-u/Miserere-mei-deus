@@ -2805,3 +2805,22 @@
 {"t":"2026-12-25T12:51:08.063Z","screen":"/exploration","action":"wait","args":["800"]}
 {"t":"2026-12-25T12:51:08.333Z","screen":"/exploration","action":"tap","args":["195","656"]}
 {"t":"2026-12-25T12:51:13.389Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:51:20.376Z","screen":"/exploration","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T12:51:22.858Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:51:23.130Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:51:25.546Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:51:26.213Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:51:27.971Z","screen":"/exploration","action":"tap","args":["92","425"]}
+{"t":"2026-12-25T12:51:30.108Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:51:32.422Z","screen":"/exploration","action":"note","text":"High Pass treasure cache"}
+{"t":"2026-12-25T12:51:32.503Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:51:38.240Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:51:38.323Z","screen":"/cutscene","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T12:51:42.552Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:51:42.631Z","screen":"/cache","action":"shot","args":["cache","highpass"],"file":"shots/080-cache-highpass.webp"}
+{"t":"2026-12-25T12:51:44.665Z","screen":"/cache","action":"note","text":"Take the goods: chance of Defender armor"}
+{"t":"2026-12-25T12:51:44.700Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T12:51:48.425Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:51:48.504Z","screen":"/cache","action":"shot","args":["cache","goods"],"file":"shots/081-cache-goods.webp"}
+{"t":"2026-12-25T12:51:51.816Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T12:51:55.786Z","screen":"/exploration","action":"wait","args":["3000"]}
