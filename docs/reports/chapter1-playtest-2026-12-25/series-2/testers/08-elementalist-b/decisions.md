@@ -29,3 +29,5 @@ Options: heal (~42) or upgrade a card. VITAE 142/170: upgraded Blow (DEAL 5 to 7
 Steady Pulse, Open Vein, Absolve at Dawn, or upgrade. None Elementalist, no relic. Picked UPGRADE INSTEAD (Siphon LEECH 4 to 5).
 ## D15 Level 4 points
 +1 heart, +1 body.
+## D16 Ruby Signet
+Wear or satchel. Wore it: +5 Heart for LEECH and MERCY. It opens Blood Price, not Elementalist; no Elementalist relic offered yet.

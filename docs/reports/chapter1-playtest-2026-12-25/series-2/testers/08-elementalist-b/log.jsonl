@@ -1624,3 +1624,23 @@
 {"t":"2026-12-25T12:09:17.511Z","screen":"/character","action":"shot","args":["level","four"],"file":"shots/036-level-four.webp"}
 {"t":"2026-12-25T12:09:17.584Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T12:09:20.345Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:09:23.731Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:09:26.299Z","screen":"/exploration","action":"tap","args":["255","500"]}
+{"t":"2026-12-25T12:09:27.968Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:09:28.143Z","screen":"/exploration","action":"note","text":"Fishermen camp: turn in quest step 1"}
+{"t":"2026-12-25T12:09:28.308Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:09:33.024Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:09:36.195Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:09:39.917Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:09:39.983Z","screen":"/quest","action":"shot","args":["quest","camp"],"file":"shots/037-quest-camp.webp"}
+{"t":"2026-12-25T12:09:40.016Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T12:09:42.074Z","screen":"/quest","action":"note","text":"Turn in: Ruby Signet"}
+{"t":"2026-12-25T12:09:42.133Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T12:09:46.854Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:09:46.918Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T12:09:50.034Z","screen":"/item-reward","action":"shot","args":["reward","ruby-signet"],"file":"shots/038-reward-ruby-signet.webp"}
+{"t":"2026-12-25T12:09:50.035Z","screen":"/item-reward","action":"note","text":"Wear: +5 Heart; only relic so far; not Elementalist"}
+{"t":"2026-12-25T12:09:50.077Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T12:09:54.809Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:09:57.707Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T12:10:01.424Z","screen":"/quest","action":"wait","args":["3000"]}
