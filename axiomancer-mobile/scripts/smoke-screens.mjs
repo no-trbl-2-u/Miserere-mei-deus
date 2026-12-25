@@ -159,7 +159,7 @@ export const ROUTES = [
     { name: 'death-return', path: '/death-return?preview=1', fixture: 'fresh-start' },
     // The post-fight summary on a lost fight, with its cause line:
     // a dev route mounts the panel from a fixed summary.
-    { name: 'defeat-panel', path: '/devdefeat', fixture: 'fresh-start', expectTestIds: ['combat-summary', 'combat-summary-cause', 'combat-summary-close'] },
+    { name: 'defeat-panel', path: '/devdefeat', fixture: 'fresh-start', expectTestIds: ['defeat-screen', 'defeat-cause', 'defeat-last', 'combat-summary-close'] },
     // The victory screen, with a level-up and without one: a dev route
     // mounts it from a fixed fight, drawn at the level panel's settled end.
     { name: 'victory-levelled', path: '/devvictory?levelled=1', fixture: 'fresh-start', expectTestIds: ['combat-victory', 'victory-level-panel', 'combat-rewards', 'combat-reward-skip', 'combat-reward-confirm'] },

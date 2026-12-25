@@ -12,11 +12,7 @@ import { act, fireEvent, render, screen } from '@testing-library/react-native';
 import { beforeEach, describe, expect, it, jest } from '@jest/globals';
 
 import type { CombatSummary } from '@mechanics';
-import { DEFEAT_CAUSE_LINES } from '@/components/combat/encounter/combat-summary.copy';
 import { PINNED_CONTINUE_BOTTOM, PINNED_CONTINUE_ROW, PINNED_CONTINUE_SCROLL } from '@/components/combat/encounter/pinned-continue';
-import { AFTERMATH_FADE } from '@/state/presenters/aftermath-line.engine';
-import { VictoryScreen } from '@/components/combat/encounter/VictoryScreen';
-import { fightPaidFrom } from '@/state/presenters/fight-end.engine';
 import { CombatSummaryModal, playsLabel } from '@/components/combat/encounter/CombatSummaryModal';
 import { HUE } from '@/theme/hue';
 import { withAllProviders } from '@/test-utils/withAllProviders';
@@ -125,42 +121,13 @@ describe('CombatSummaryModal', () => {
     });
 
     it('CONTINUE closes, on every outcome', () => {
-        for (const outcome of ['victory', 'defeat', 'mercy'] as const) {
+        for (const outcome of ['victory', 'mercy'] as const) {
             const onClose = jest.fn();
             const view = renderSummary({ ...SUMMARY, outcome }, onClose as () => void);
             fireEvent.press(screen.getByTestId('combat-summary-close'));
             expect(onClose).toHaveBeenCalledTimes(1);
             view.unmount();
         }
-    });
-
-    describe('a defeat (176 FE1d)', () => {
-        const DEFEAT: CombatSummary = { ...SUMMARY, outcome: 'defeat', headline: 'Defeat' };
-
-        it('names VITAE 0 as the cause under the headline', () => {
-            renderSummary({ ...DEFEAT, defeatCause: 'vitae' });
-            expect(screen.getByTestId('combat-summary-cause')).toHaveTextContent(DEFEAT_CAUSE_LINES.vitae);
-        });
-
-        it('names the turn limit as the cause when the fight ran out with the player standing', () => {
-            renderSummary({ ...DEFEAT, defeatCause: 'turn-limit' });
-            expect(screen.getByTestId('combat-summary-cause')).toHaveTextContent(DEFEAT_CAUSE_LINES['turn-limit']);
-        });
-
-        it('names no cause when the summary carries none, and never on a win', () => {
-            renderSummary(DEFEAT);
-            expect(screen.queryByTestId('combat-summary-cause')).toBeNull();
-            screen.unmount();
-            renderSummary({ ...SUMMARY, defeatCause: 'vitae' });
-            expect(screen.queryByTestId('combat-summary-cause')).toBeNull();
-        });
-
-        it('keeps its content: headline, rows and totals', () => {
-            renderSummary({ ...DEFEAT, defeatCause: 'vitae' });
-            expect(screen.getByText('Defeat')).toBeTruthy();
-            expect(screen.getByTestId('combat-summary-row-thin-hymn')).toBeTruthy();
-            expect(screen.getByText('CONTINUE')).toBeTruthy();
-        });
     });
 
     describe('a spared foe (176 FE1b): its mercy ending, in the house look', () => {
@@ -188,72 +155,23 @@ describe('CombatSummaryModal', () => {
 });
 
 describe('the aftermath line (177 NV1y)', () => {
-    const DEFEAT: CombatSummary = { ...SUMMARY, outcome: 'defeat', headline: 'Defeat', defeatCause: 'vitae' };
     const MERCY: CombatSummary = { ...SUMMARY, outcome: 'mercy', headline: 'Mercy — the enemy is spared' };
     const show = (summary: CombatSummary, props: Partial<React.ComponentProps<typeof CombatSummaryModal>> = {}) =>
         render(withAllProviders(<CombatSummaryModal summary={summary} onClose={() => undefined} {...props} />).tree);
 
-    it('a defeat shows the foe\'s cause line in the cause slot in place of the generic cause', () => {
-        show(DEFEAT, { causeLine: 'The claw closes once.' });
-        expect(screen.getByTestId('combat-summary-cause')).toHaveTextContent('The claw closes once.');
-        expect(screen.queryByText(DEFEAT_CAUSE_LINES.vitae)).toBeNull();
-    });
-
-    it('a defeat with no foe line keeps the generic cause', () => {
-        show(DEFEAT);
-        expect(screen.getByTestId('combat-summary-cause')).toHaveTextContent(DEFEAT_CAUSE_LINES.vitae);
-    });
-
-    it('fades in, and a tap anywhere skips it to fully shown; reduced motion shows it at once', () => {
-        show(DEFEAT, { causeLine: 'The claw closes once.' });
-        expect(opacityOf('combat-summary-cause')).toBe(0);
-        act(() => { jest.advanceTimersByTime(AFTERMATH_FADE.delayMs + AFTERMATH_FADE.durationMs + 100); });
-        expect(opacityOf('combat-summary-cause')).toBe(1);
-        screen.unmount();
-
-        show(DEFEAT, { causeLine: 'The claw closes once.' });
-        expect(opacityOf('combat-summary-cause')).toBe(0);
-        act(() => { fireEvent(screen.getByText('Defeat'), 'startShouldSetResponderCapture'); });
-        expect(opacityOf('combat-summary-cause')).toBe(1);
-        screen.unmount();
-
-        mockReduced = true;
-        show(DEFEAT, { causeLine: 'The claw closes once.' });
-        expect(opacityOf('combat-summary-cause')).toBe(1);
-    });
-
-    it('a spared foe\'s line fades and skips the same way', () => {
+    it('a spared foe\'s line fades in, and a tap anywhere skips it to fully shown', () => {
         show(MERCY, { mercyLine: 'It limps away.' });
         expect(opacityOf('combat-summary-mercy-line')).toBe(0);
         act(() => { fireEvent(screen.getByTestId('combat-summary-mercy-line'), 'startShouldSetResponderCapture'); });
         expect(opacityOf('combat-summary-mercy-line')).toBe(1);
     });
 
-    it('CONTINUE is pinned to the bottom on a defeat and a spare, the same place whatever the line', () => {
-        show(DEFEAT, { causeLine: 'Short.' });
-        const defeat = flat(screen.getByTestId('combat-summary-continue-row').props.style);
-        screen.unmount();
+    it('CONTINUE is pinned to the bottom on a spare, the same place whatever the line', () => {
         show(MERCY, { mercyLine: 'A long line. '.repeat(40), spareLines: [{ key: 'reward', label: 'Found:', value: 'a phial' }] });
         const mercy = flat(screen.getByTestId('combat-summary-continue-row').props.style);
-        expect(mercy).toEqual(defeat);
-        expect(defeat).toMatchObject({ width: '100%', paddingBottom: PINNED_CONTINUE_BOTTOM });
-        expect(defeat).toEqual(expect.objectContaining({ ...PINNED_CONTINUE_ROW }));
+        expect(mercy).toMatchObject({ width: '100%', paddingBottom: PINNED_CONTINUE_BOTTOM });
+        expect(mercy).toEqual(expect.objectContaining({ ...PINNED_CONTINUE_ROW }));
         expect(flat(screen.getByTestId('combat-summary-scroll').props.style)).toMatchObject({ ...PINNED_CONTINUE_SCROLL });
         expect(screen.getByTestId('combat-summary-scroll').findAll((n: { props: { testID?: string } }) => n.props.testID === 'combat-summary-close')).toHaveLength(0);
-    });
-
-    it('CONTINUE is the same place on the victory screen and the defeat screen', () => {
-        show(DEFEAT);
-        const defeat = flat(screen.getByTestId('combat-summary-continue-row').props.style);
-        screen.unmount();
-        render(withAllProviders(
-            <VictoryScreen
-                headline="Victory" paid={fightPaidFrom({ experience: 0, level: 1 }, { experience: 10, level: 1 }, 5)}
-                chapter="BREAKWATER" purse={1} arena={null} foeArt={2} foeName="Quay-Crab" offers={[]}
-                onPick={() => undefined} onContinue={() => undefined}
-            />,
-        ).tree);
-        const victory = flat(screen.getByTestId('combat-victory-continue-row').props.style);
-        expect(victory).toEqual(defeat);
     });
 });

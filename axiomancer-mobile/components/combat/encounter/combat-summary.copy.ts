@@ -22,5 +22,5 @@ export function defeatCauseLine(cause: 'vitae' | 'turn-limit' | undefined): stri
     return cause ? DEFEAT_CAUSE_LINES[cause] : '';
 }
 
-/** CONTINUE on the defeat panel's brass plate. */
+/** CONTINUE on the spared foe's panel, on the brass plate. */
 export const DEFEAT_CONTINUE_LABEL = 'CONTINUE';
