@@ -41,7 +41,7 @@ import { applyDamage, heal, isDefeated } from './health';
 import { foeInferno, initElementState, weatherEvents } from './combat.elements';
 import { LEECH_TURNS_PER_APPLICATION, programRecordDamage } from './combat.card-program';
 import { wordsOf } from './combat.enemy-words';
-import { BARNACLE_ID } from '../Cards/library/enemy-curses.cards';
+import { BARNACLE_HAND_CAP, BARNACLE_ID } from '../Cards/library/enemy-curses.cards';
 import type {
     CombatEncounterState, CombatEvent, CombatManaDie, CombatThreatEffect, EnemyWordsState,
 } from './combat.encounter.types';
@@ -252,12 +252,13 @@ export function applyEnemyWordEffects(
             towed = die;
             events.push({ kind: 'enemy-word', word: 'undertow', op: 'gained', amount: 1 });
         }
-        if ((eff.barnacle ?? 0) > 0) {
+        const barnacles = Math.max(0, Math.min(eff.barnacle ?? 0, BARNACLE_HAND_CAP - state.hand.filter(h => h.cardId === BARNACLE_ID).length));
+        if (barnacles > 0) {
             const words = wordsOf(state);
             let uid = words.barnacleUid ?? 0;
-            const added = Array.from({ length: eff.barnacle! }, () => ({ uid: `bn${++uid}`, cardId: BARNACLE_ID }));
+            const added = Array.from({ length: barnacles }, () => ({ uid: `bn${++uid}`, cardId: BARNACLE_ID }));
             state = { ...withWords(state, { ...words, barnacleUid: uid }), hand: [...state.hand, ...added] };
-            events.push({ kind: 'enemy-word', word: 'barnacle', op: 'gained', amount: eff.barnacle! });
+            events.push({ kind: 'enemy-word', word: 'barnacle', op: 'gained', amount: barnacles });
         }
     }
     return { state, events };
