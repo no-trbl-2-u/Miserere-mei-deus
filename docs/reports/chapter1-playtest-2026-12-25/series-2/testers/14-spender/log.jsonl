@@ -3542,3 +3542,33 @@
 {"t":"2026-12-25T13:07:52.265Z","screen":"/cache","action":"look","args":[]}
 {"t":"2026-12-25T13:07:54.491Z","screen":"/cache","action":"tap","args":["195","798"]}
 {"t":"2026-12-25T13:07:57.910Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:08:01.977Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:08:04.109Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:08:06.532Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:08:06.807Z","screen":"/exploration","action":"shot","args":["map","at-boat-sheds"],"file":"shots/099-map-at-boat-sheds.webp"}
+{"t":"2026-12-25T13:08:07.229Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:08:19.367Z","screen":"/exploration","action":"note","text":"north road is a dead end; the keep must be west. step to the junction"}
+{"t":"2026-12-25T13:08:19.397Z","screen":"/exploration","action":"tap","args":["100","382"]}
+{"t":"2026-12-25T13:08:22.306Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:08:23.953Z","screen":"/exploration","action":"drag","args":["60","440","330","440","500"]}
+{"t":"2026-12-25T13:08:26.020Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:08:26.394Z","screen":"/exploration","action":"shot","args":["map","pan-west"],"file":"shots/100-map-pan-west.webp"}
+{"t":"2026-12-25T13:08:26.775Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:08:30.237Z","screen":"/exploration","action":"drag","args":["60","400","330","450","500"]}
+{"t":"2026-12-25T13:08:32.313Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:08:32.598Z","screen":"/exploration","action":"shot","args":["map","pan-west2"],"file":"shots/101-map-pan-west2.webp"}
+{"t":"2026-12-25T13:08:32.996Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:08:38.895Z","screen":"/exploration","action":"note","text":"zoom out to find the keep"}
+{"t":"2026-12-25T13:08:38.925Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:08:40.658Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:08:41.753Z","screen":"/exploration","action":"pinch","args":["195","420","0.4"]}
+{"t":"2026-12-25T13:08:44.137Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:08:44.437Z","screen":"/exploration","action":"shot","args":["map","zoomed-out"],"file":"shots/102-map-zoomed-out.webp"}
+{"t":"2026-12-25T13:08:44.766Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:08:48.156Z","screen":"/exploration","action":"drag","args":["195","600","195","250","500"]}
+{"t":"2026-12-25T13:08:50.360Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:08:50.632Z","screen":"/exploration","action":"shot","args":["map","zoomed-south"],"file":"shots/103-map-zoomed-south.webp"}
+{"t":"2026-12-25T13:08:50.963Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:08:58.418Z","screen":"/exploration","action":"drag","args":["80","400","320","400","500"]}
+{"t":"2026-12-25T13:09:00.513Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:09:00.773Z","screen":"/exploration","action":"shot","args":["map","zoomed-southwest"],"file":"shots/104-map-zoomed-southwest.webp"}

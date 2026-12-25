@@ -12,3 +12,4 @@
 
 - Hazard: a staged card with no die shows APPLY; tapping it locks the FREE side for good (screen /hazard, Tower Switchbacks, shots/096). Expected: APPLY only with a die, or "PLAY FREE" wording. Severity 3. Fix: label the button "LOCK FREE" and allow adding a die until CONFIRM. (SEEN, log ~14:00 area)
 - Hazard: two Pawned Breath cards in one hand only subtract (-2/-2); the hand gives no hint why to play them. Severity 2. Fix: show the debt payoff on the card.
+- Map: the quest "The Paid Key: Ready to turn in" gives no direction; the keep gate is off screen far south-west and is only findable by pinching out and panning (shots/102-104). I walked the whole north road first (SEEN, shots/092-101). Expected: quest card points or pans to its target. Severity 3. Fix: tap on quest card centres the map on the turn-in node.
