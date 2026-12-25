@@ -4674,3 +4674,39 @@
 {"t":"2026-12-25T13:36:03.698Z","screen":"/combat-encounter","action":"wait","args":["800"]}
 {"t":"2026-12-25T13:36:03.967Z","screen":"/combat-encounter","action":"tap","args":["TAKE CARD"]}
 {"t":"2026-12-25T13:36:07.696Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:36:14.002Z","screen":"/character","action":"tap","args":["114","819"]}
+{"t":"2026-12-25T13:36:16.244Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:36:16.374Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T13:36:18.643Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:36:19.645Z","screen":"/character","action":"drag","args":["195","500","195","150","300"]}
+{"t":"2026-12-25T13:36:21.237Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:36:21.458Z","screen":"/character","action":"note","text":"level 9: Heart"}
+{"t":"2026-12-25T13:36:21.509Z","screen":"/character","action":"tap","args":["354","139"]}
+{"t":"2026-12-25T13:36:22.827Z","screen":"/character","action":"wait","args":["500"]}
+{"t":"2026-12-25T13:36:22.983Z","screen":"/character","action":"tap","args":["119","500"]}
+{"t":"2026-12-25T13:36:25.738Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:36:27.713Z","screen":"/character","action":"tap","args":["93","819"]}
+{"t":"2026-12-25T13:36:29.978Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:36:30.097Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:36:31.841Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T13:36:32.889Z","screen":"/exploration","action":"pinch","args":["195","450","0.6"]}
+{"t":"2026-12-25T13:36:34.471Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T13:36:36.006Z","screen":"/exploration","action":"drag","args":["100","420","260","420","600"]}
+{"t":"2026-12-25T13:36:37.950Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:36:38.162Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:36:41.475Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T13:36:41.612Z","screen":"/exploration","action":"tap","args":["242","376"]}
+{"t":"2026-12-25T13:36:44.385Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:36:44.678Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:36:46.401Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:36:50.619Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:36:52.564Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T13:36:56.277Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:36:56.399Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T13:36:59.059Z","screen":"/quest","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T13:37:03.283Z","screen":"/item-reward","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:37:05.344Z","screen":"/item-reward","action":"note","text":"wear Mirror Brooch: +5 Mind, reflect signature"}
+{"t":"2026-12-25T13:37:05.395Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T13:37:09.114Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:37:10.981Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T13:37:14.702Z","screen":"/quest","action":"wait","args":["3000"]}

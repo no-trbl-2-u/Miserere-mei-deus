@@ -111,3 +111,6 @@
 ## F17 The Wreckmaster (elite, Keep Causeway) - WIN 4 turns, lowest VITAE about 186
 - T1: Word (body, VULN 95%), Dawn Bulwark (wild), Siphon+ (heart, LEECH 12), Ward+Blow. T2: Word+ (wild), Owed in Blood + Blood for Blood X12, Draw the Fever+. T3: Draw the Fever, Owed + Blood for Blood+ X15 (wild). T4: Open Vein, LEECH finished; chose Finish.
 - Reward: took a third Blood for Blood (rare). Skipped Absolve at Dawn and Open Vein.
+
+## The Keep Gate: The Paid Key turned in (quest step 3)
+- Serjeant Dunmore, paid Mirror Brooch and 20 XP. Keep gate sits past the causeway elite.
