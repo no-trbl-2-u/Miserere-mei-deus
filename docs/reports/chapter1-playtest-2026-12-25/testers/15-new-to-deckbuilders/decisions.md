@@ -21,3 +21,5 @@
 
 ## How to play Chapter 1 my way
 Put Siphon on a die early. Play Word before attacks. Red then blue then purple dice. Never waste a free play. Stack Guard, then Shield Bash. Take few cards. Visit the blacksmith in Harbour Town.
+- Cliff Road rest: upgrade (Blow+) instead of sleep, health almost full. Again: yes.
+- Lighthouse Path elite (The Wrecker 240): won in about 13 rounds, never in danger; long. Took nothing.
