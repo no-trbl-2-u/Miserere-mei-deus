@@ -15,3 +15,4 @@
 - [Map] Nodes are unlabelled icons. No way to tell visited from unvisited, or where a road goes, without tapping each; dark fog hides the rest; a tap on a non-neighbour does nothing and says nothing. A completionist has to probe node by node. Severity 3. SEEN shots/057-060, log 12:10-12:15. Fix: mark visited, name nodes on tap even when not adjacent, say "no road from here".
 - [Hazard] APPLY under a staged card sometimes ignores taps and gives no message saying why. Severity 2. SEEN shots/094-096.
 - [Hazard] Clifftop Chapel: 17 of 19 force, escape -3, result "0% OF THE GOAL", -12 VITAE and a -5 max scar. 0% reads as nothing done. Severity 2. SEEN shots/138 and the result shot. Fix: score each meter and show both.
+- [Satchel] A bought armor is not worn and sits below three others in a tiny inner scroll area that ignored several drags; I nearly left it. Severity 2. SEEN shots/157. Fix: offer "wear now" at purchase, make the whole page scroll.

@@ -70,3 +70,6 @@
 
 ## Stop 32: Clifftop Chapel (hazard, FORCE 19 and ESCAPE 1)
 - Iron Grip + Breakneck Haul + Turn the Stones: 17 force, -3 escape. Breakneck's escape cost sank the second meter. Again: no; keep one escape source.
+
+## Stop 33: Harbour Town (village), 272 shillings
+- Rest (6), cleared the chapel scar. Anvil: 1 HONE, 3 TEMPER (Rod special lays VULNERABLE), upgraded Forfeit Strike (DEAL 16->22). Shop: removed a Ward (10), bought Wreck-Salvor's Harness (40, hand 6). Ended 193.
