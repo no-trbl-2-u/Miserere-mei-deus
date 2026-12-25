@@ -1,3 +1,4 @@
 foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
 Quay-Crab,1,10,158,155,4,win,0,low,hand
-Coralback,1,11,155,155,6,win,0,low,hand
+Coralback,1,11,155,155,5,win,0,low,hand
+Net-Mender,1,12,155,158,8,spared,0,low,hand

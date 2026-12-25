@@ -20,3 +20,9 @@
 ## D4 Road out of Gallows
 - Options: Field Road, South Fork (both battles).
 - Picked: Field Road (heads up toward water).
+
+## D5 Mercy check, Net-Mender
+- Options: Spare, Finish.
+- Picked: Spare (persona).
+- Happened: 14 shillings, Word upgraded to Word+, no XP, no card.
+- Again: yes; an upgrade is worth more than one card to a small deck.
