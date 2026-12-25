@@ -3121,3 +3121,56 @@
 {"t":"2026-12-25T12:55:49.653Z","screen":"/quest","action":"wait","args":["4000"]}
 {"t":"2026-12-25T12:55:49.794Z","screen":"/quest","action":"tap","args":["LEAVE"]}
 {"t":"2026-12-25T12:55:54.669Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:55:57.973Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:56:00.357Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:56:00.790Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:56:04.038Z","screen":"/exploration","action":"note","text":"walk back"}
+{"t":"2026-12-25T12:56:04.090Z","screen":"/exploration","action":"tap","args":["279","433"]}
+{"t":"2026-12-25T12:56:06.959Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:56:07.167Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:56:09.525Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:56:09.976Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:56:12.587Z","screen":"/exploration","action":"tap","args":["284","444"]}
+{"t":"2026-12-25T12:56:15.486Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:56:15.694Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:56:18.166Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:56:18.675Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:56:21.029Z","screen":"/exploration","action":"tap","args":["314","420"]}
+{"t":"2026-12-25T12:56:23.896Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:56:24.142Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:56:26.514Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:56:27.018Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:56:30.058Z","screen":"/exploration","action":"tap","args":["290","412"]}
+{"t":"2026-12-25T12:56:31.919Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:56:32.447Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 1200"}
+{"t":"2026-12-25T12:56:32.567Z","screen":"/exploration","action":"tap","args":["169","354"]}
+{"t":"2026-12-25T12:56:34.462Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:56:35.152Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T12:56:37.220Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:56:39.590Z","screen":"/exploration","action":"note","text":"Clifftop Chapel hazard toward the keep"}
+{"t":"2026-12-25T12:56:39.648Z","screen":"/exploration","action":"tap","args":["169","354"]}
+{"t":"2026-12-25T12:56:41.736Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:56:42.451Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:56:47.172Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:56:48.869Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:56:53.090Z","screen":"/hazard","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:56:55.217Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T12:56:56.951Z","screen":"/hazard","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:56:57.091Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:57:03.596Z","screen":"/hazard","action":"note","text":"Breakneck free to draw first"}
+{"t":"2026-12-25T12:57:04.037Z","screen":"/hazard","action":"drag","args":["195","750","150","590","150"]}
+{"t":"2026-12-25T12:57:04.905Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:57:42.078Z","screen":"/hazard","action":"note","text":"red on Breakneck: force 6, draw"}
+{"t":"2026-12-25T12:57:42.479Z","screen":"/hazard","action":"drag","args":["146","527","195","600","200"]}
+{"t":"2026-12-25T12:57:43.334Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T12:57:44.579Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T12:57:44.754Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:57:48.040Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T12:57:51.299Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:57:51.469Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:57:54.011Z","screen":"/hazard","action":"shot","args":["hazard","chapel-fell-short"],"file":"shots/091-hazard-chapel-fell-short.webp"}
+{"t":"2026-12-25T12:57:54.110Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T12:57:56.989Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:57:57.551Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:58:00.368Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T12:58:02.732Z","screen":"/character","action":"wait","args":["1500"]}
