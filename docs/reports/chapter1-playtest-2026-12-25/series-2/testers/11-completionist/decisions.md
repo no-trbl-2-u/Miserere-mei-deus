@@ -16,3 +16,6 @@
 - Options: HEART 7 (LEECH), BODY 3 (DEAL, +12 VITAE), MIND 5 (GUARD). Picked BODY. Again: yes, Blows did 1-4 damage.
 ## Stop 4: Crane Quay (Quay-Crab L3)
 - Barnacle accepted the gold die in the staging slot ("APPLY - WILD DIE"); backed out. Spent body die on a card later to clear it.
+
+## Stop 6: The Wreck (hazard puzzle, goal 27, 60 s)
+- Options: Unbroken Oath+gold (12), Iron Grip+red (9), Headlong Dive free (+2), Tithe free (-4), Turn the Stones free (-2). Picked 12+9+2 = 23/27. Tithe was removable by tapping it. Result: fell short 85%, +5 XP, Minor Healing Potion, -1 VITAE. Again: yes, I saw no route to 27 with these two dice (GUESS).

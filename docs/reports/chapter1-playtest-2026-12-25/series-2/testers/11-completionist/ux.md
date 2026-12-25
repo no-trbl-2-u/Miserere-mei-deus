@@ -9,3 +9,4 @@
 - [Combat] APPLY - FREE stays active when the die missed the card, so a slip spends the card for its weak line. Severity 2. SEEN log 11:4x. Fix: confirm or undo.
 ## Delights
 - Node cutscenes (the sold lamp at Harbour Light Pier, the drowned mender) give each fight a reason. SEEN log.
+- [Hazard] "1 CARD IN RESERVE / DRAW 2" did not draw when staged; unclear when draws happen with a 60 s clock. Severity 2. SEEN shots/030. Fix: say when DRAW resolves.
