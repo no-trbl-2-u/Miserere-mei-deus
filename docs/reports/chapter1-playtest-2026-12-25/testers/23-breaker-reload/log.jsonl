@@ -589,3 +589,13 @@
 {"t":"2026-12-25T09:06:32.847Z","screen":"/deck","action":"tap","args":["257","811"]}
 {"t":"2026-12-25T09:06:35.585Z","screen":"/deck","action":"wait","args":["2000"]}
 {"t":"2026-12-25T09:06:35.666Z","screen":"/deck","action":"shot","args":["deck","after-riverbank"],"file":"shots/063-deck-after-riverbank.webp"}
+{"t":"2026-12-25T09:06:59.985Z","screen":"/deck","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T09:07:02.216Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:07:02.317Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:07:04.548Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:07:04.673Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:07:12.147Z","screen":"/exploration","action":"tap","args":["196","344"]}
+{"t":"2026-12-25T09:07:14.392Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:07:14.456Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:07:16.685Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:07:16.820Z","screen":"/exploration","action":"look","args":[]}
