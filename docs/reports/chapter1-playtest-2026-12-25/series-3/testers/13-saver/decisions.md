@@ -46,3 +46,4 @@
 ## 15. Siphoning Blade (quest reward)
 - Options: wear (HEAL 3 per card DEAL; special heals 4) or keep Opening Blade (Conviction).
 - Picked: wear. Saver prefers healing. Again: yes (Conviction was idle anyway).
+## 16. West Cliff rest: upgraded Steady Pulse again (HEAL 6/10). Again: yes.
