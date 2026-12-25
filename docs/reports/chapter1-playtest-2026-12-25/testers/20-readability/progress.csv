@@ -6,3 +6,4 @@ stop,level,health,money,deck,relics_and_gear
 "5 The Bridge Approach (fight)",2,170/170,48,"starter 10 + Shield Bash + Barbed Wall","Opening Blade, Bracing Coat, Suppliant Ring"
 "6 The Town Gate (fight)",3,182/182,63,"starter 10 + Shield Bash + Barbed Wall","Opening Blade, Bracing Coat, Suppliant Ring"
 "7 Harbour Town (shop, smith)",3,182/182,20,"starter minus Rose Wrap + Shield Bash+ + Barbed Wall + Polished Shell; dice honed","Opening Blade, Bracing Coat, Suppliant Ring"
+"8 Back Lanes (hazard)",3,178/182,20,"unchanged + minor healing potion","Opening Blade, Bracing Coat, Suppliant Ring"
