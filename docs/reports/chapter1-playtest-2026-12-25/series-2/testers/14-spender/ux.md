@@ -3,3 +3,6 @@
 - Village anvil (shots/026-029): the upgrade screen's confirm is a button labelled HOLD that does nothing on a tap (must long-press) and says nothing about that. Severity 3. Fix: "HOLD TO UPGRADE" or confirm on tap.
 - Anvil: a new player is told "MISS face to MANA" but not which die to choose; the die picker shows counts clearly. Delight: before/after card numbers on upgrade.
 - Shop: card carousel names clip at the edges; you see one card at a time and no text list. Severity 1.
+- Fights (all): dragging a card a little too far, or with no matching die, plays its FREE line at once with no undo. I lost intended plays to it several times. Severity 3. Fix: a confirm step, or snap back when no die matches.
+- Fights: overlapping cards in hand make it easy to grab the neighbour. Severity 2.
+- Delight: dice that glow only when live, and the telegraph icons, read at a glance.

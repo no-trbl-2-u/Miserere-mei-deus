@@ -35,3 +35,6 @@
 - Raised MERCY (Open Hand, Offer of Peace PAID) before Weight of Grace PAID: hit 54. Again: yes, this is the deck.
 - TANGLE: paid the next card with a die. Again: yes.
 - Level 2: put the point in HEART (scales LEECH and MERCY). Took Grace Called Due (instant burst).
+
+## Fight 5: Harbour Steps Coralback (win, 4 rounds)
+- MERCY total into a paid Weight of Grace, then Grace Called Due to burst. Again: yes. Took a second Grace Called Due.
