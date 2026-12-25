@@ -75,3 +75,20 @@
 "A small blow, and the hymn stops. The priest was paid to turn the altar and paid to teach the new words, and they paid for both with the whole boat. Nobody else paid anything."
 - "they paid for both" after "the priest was paid ... and paid to teach": "paid" runs three ways (priest was paid, they paid); I had to read twice to see "they" = the boat's people.
 Relic: "+5 Body and +20 max VITAE while worn. Grants Debt Forgiven: your next SACRIFICE costs no VITAE. It heals you by the VITAE it would have cost, and it still counts as a SACRIFICE."
+
+## Fishermen's camp cutscene (6 pages, SEEN ~13:00)
+1 "Seven men sit about a fire of wreckwood far back under the overhang, where the sea cannot see it, and the eighth sits apart with his back to it. That is Abel Corse, who was master of the boat. He does not turn."
+2 "Abel Corse says, Wind north and east, backing. Nine fathom on the lead and shoaling. Forty years the master has brought her in by the feel of the bottom."
+3 "That night there was a light on the head, white, and nothing in the boat cast a shadow by it, and the master put the helm over and stood in for it like a man going home."
+4 "He says, The boy was in the bow to call the rocks. Eleven years old, the master's daughter's son. He called them. He called them twice."
+5 "The master said, Hush, it is lit. The sea gave the boy back on the second tide and the men put him under stones above the wrack, and they keep a watch on the stones."
+6 "He has the boy's bow line in his lap. He has coiled it and shaken it out and coiled it again since they came ashore, and he is coiling it now."
+Turn-in: "Abel Corse says, Seven living. Tell her that her brother is one of the seven. The master lives too. Tell her the master will not come home."
+Quest 2 "The Light He Saw": "The boy is under stones above the wrack. Climb to the dark tower, the Lighthouse past the lighthouse path, and ask its warden who lit the light." + "Abel Corse says, Ask the man in the tower who lit it. The master would know that much."
+Reader note: best writing in the game so far. Contradiction/confusion: Abel Corse "is the master of the boat" and speaks ("Abel Corse says ... The master said") - the speaker refers to himself as "the master" in the third person, so I could not tell whether Abel Corse or another man is talking. "lighthouse past the lighthouse path" repeats.
+
+## Lighthouse Path elite (13:04 SEEN)
+After withdrawing from 'The Glass-Boy' (12:33, shot 133), re-entering the same node shows 'The Wrecker', also LEVEL 9 / 286 VITAE. Node text says the walker has a lantern; The Wrecker fits it, Glass-Boy did too. Cause unknown (GUESS: foe re-rolled after withdraw).
+Wrecker mercy prompt: "It lies still and does not ask." / "It is yours to end, or to leave, and no lamp is lit to see which."
+Wrecker spared (13:10): "It turns back to the sea and keeps its watch. Tomorrow the town will divide whatever comes in by household, as it always has, and thank no one."
+Bait rule (tap anchor): "The Wrecker's Bait reads your turn end. End your turn with GUARD up and it takes WARD instead. End it without GUARD and it hits you."

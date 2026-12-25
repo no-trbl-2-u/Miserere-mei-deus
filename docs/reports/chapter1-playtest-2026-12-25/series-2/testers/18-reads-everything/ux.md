@@ -33,3 +33,5 @@
 | 1 | hazard | fail hurts | both fails paid potions and XP for -2/-4 VITAE: failing is profitable | hazard-backlanes-result | pay less on a fail |
 | 4 | Upper Town | the scene's foe appears | grandmother "come back up the hill changed" leads into a Coralback crab | upper-coralback | give the node its own foe or rewrite the scene |
 | 3 | map | new roads are visible when you stand there | the Moored Ship only showed after returning to the Wreck (fogged until then); quest says "Past the wreck, through the sea cave" with no marker | wreck-new-nodes | mark the objective on the map |
+| Camp/turn-in | know who is speaking | 'Abel Corse' is master yet speaks of 'the master' in third person | 2 | - | name the speaking sailor |
+| Elite mercy | text matches the mercy | 'It turns back to the sea and keeps its watch' reads as if it goes on wrecking; reward of sparing unclear | 2 | - | say what sparing changes |
