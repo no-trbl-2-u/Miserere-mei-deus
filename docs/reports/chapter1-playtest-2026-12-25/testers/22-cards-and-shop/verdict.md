@@ -1,12 +1,12 @@
-# Verdict (partial run)
+# Verdict
 - Fun: 7/10
 - Clarity: 5/10
-- Difficulty: 3/10
-- Ended: stopped by my own choice before the chapter boss, after the elite and the first quest turn-in. 0 defeats. Not stuck in the strict sense and not at the time limit.
-- Where I would have quit: looking for the dark tower with no marker on the map.
-- Good: title and art; reward popups with both lines; loot screen; forge dice screen; upgrade picker; damage-by-card summary.
+- Difficulty: 6/10 (boss 8, everything before it 2)
+- Ended: chapter boss beaten on attempt 2 (1 defeat). Turn-in never triggered; no chapter-end screen seen. Stopped as stuck there. About 3 h.
+- Where I would have quit: a boss turn with a hand of nothing but Barnacles, or looking for the turn-in.
+- Good: title and art; reward popups; loot and forge screens; damage-by-card summary; potion confirm; full-map zoom.
 - Top three changes:
-  1. Card detail everywhere the same: with and without die, labelled dice, open in the shop; remove developer text ("trial card", "This effect - minor for now").
-  2. Confirm removal, offer "equip now" on shop buys.
-  3. Mark quest targets on the map; give the first hazard no timer.
+  1. Card detail the same everywhere (with and without die, labelled dice, openable in shop); remove placeholder and developer text ("trial card", "This effect - minor for now", "player.quests").
+  2. Say where to turn quests in, and end the chapter on screen after the boss.
+  3. Cap boss junk and fix the layout so cards, dice and APPLY stay put.
 - Limits: web build only; no claim on touch, sound or speed.

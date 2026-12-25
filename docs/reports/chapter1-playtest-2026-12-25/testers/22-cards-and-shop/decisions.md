@@ -95,3 +95,14 @@
 
 ## Fight 15 (The Half-Taken, elite 264)
 - Banked guard cards, then Shield Bash+ for about 99 in one play; a second Bash finished. Loot: Bleeding Signet, Flame Guard (kept current gear). Again: yes.
+
+## Boss: The Saint Beneath
+- Attempt 1 (188 VITAE): LOSS after 17 rounds. Hands of 3-6 Barnacle junk; boss at 174 when I fell with THORNS x70. SEEN shots/251-253.
+- After the fall (1/188): options rest or phials. Picked phials (2 Greater, 1 Healing) to 171; kept 6. Confirm popup shows the exact heal. Again: yes.
+- Attempt 2 (171 VITAE): WIN, 14 rounds, 145 left. Plan: Rose Wrap turn 1, Hedge Strike+/Draw In+ for guard, Shield Bash+ for damage, let boss attacks hit THORNS. Again: yes.
+- Reward: Bind the Three / Purifying Light / Riposte. Took Riposte (guard + reflect).
+- Turn-in: quest says "Ready to turn in". Walked onto Keep Gate from both sides, journal, restart + CONTINUE, full-map zoom. No scene. Stopped.
+
+## Boss addendum to "How to play"
+- Boss: THORNS is the win condition (Rose Wrap + Hedge Strike+); guard before its attack icon; warning icon = junk incoming; keep phials for after a fall.
+- Pinch out to see the whole map before walking back.

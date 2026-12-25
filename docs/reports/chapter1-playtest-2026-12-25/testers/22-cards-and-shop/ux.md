@@ -80,3 +80,10 @@
 42. [sev 2] Shop card stock identical on the second visit (same 5 cards, gear changed). SEEN shop second. GUESS intended.
 43. [sev 3] "Fell short" shows rewards and "-N VITAE" but no explanation of what was missing. SEEN shots/193.
 44. [sev 4] Hazard with ESCAPE requirement: the starting hand (5 cards, 3 dice) could not reach FORCE 19 while keeping ESCAPE 1; failure scars max VITAE and the node is on the quest road. SEEN shots/212. Result screen says "00f the goal" although FORCE was 12 to 14 of 19.
+45. [sev 3] APPLY button and dice row change height with hand size and banked dice (APPLY y about 352/405/430; dice y about 400/497/511). Expected: fixed. SEEN log boss fight.
+46. [sev 3] Fanned hand overlaps: dragging one card stages a neighbour (Ward/Word/Shield Bash). SEEN log. Fix: raise the touched card first.
+47. [sev 3] Boss warning icon fills the hand with junk; nothing on screen says the icon means that. SEEN shots boss five-barnacles; GUESS on icon meaning.
+48. [sev 3] No quest marker or text says where to turn in "The Saint Beneath"; scroll marker on a node is hidden by the hero token when standing on it. SEEN shots/272, 274.
+49. [delight] Potion confirm shows "VITAE 1 -> 76". SEEN shots/257.
+50. [delight] Defeat screen lists damage by card and best card; "You fell" says what is kept. SEEN shots/252, 253.
+51. [delight] Zoomed-out map shows all roads and quest scrolls clearly. SEEN shots/272. Not hinted beyond "drag - pinch".

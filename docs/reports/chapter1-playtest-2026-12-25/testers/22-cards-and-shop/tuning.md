@@ -11,3 +11,11 @@
 - Glass-Boy (240 VITAE, level 7 elite) fell with the hero at full health: Rose Wrap (stays in play) scales without limit. Too easy for an elite.
 
 - Half-Taken (264 elite): one Shield Bash+ dealt about 99 (38%). Guard kept by Draw In+ plus Bash is the dominant line.
+
+## Boss: The Saint Beneath (640 VITAE)
+- Attempt 1 loss (17 rounds), attempt 2 win (14 rounds).
+- Junk: up to 6 Barnacles in hand; several turns with nothing to do. Feels unfair/dull.
+- Attempt 1 damage was about 9 per round until THORNS stacked, then 222 lost in one boss turn. Swing is very large.
+- THORNS reached 70-79; it did most of the damage in both attempts (GUESS from HP drops on boss turns).
+- Boss healed about 8 on some turns.
+- XP +1280: level 6 to 14 from one fight. Looks far too large (SEEN victory screen, map header).

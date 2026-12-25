@@ -46,3 +46,4 @@ The "cards will not drag up" state is not a freeze. When banked dice add a secon
 
 - B14 Journal: tapping the active errand shows a tooltip with developer text "progress lives in player.quests". Steps: Journal, tap The Saint Beneath. Expected: player wording. Seen 1/1. shots: journal-tooltip-devtext. SEEN.
 - B15 After killing the chapter boss the quest reads "Ready to turn in" but walking back onto Keep Gate (from either side) opens nothing. GUESS: turn-in is elsewhere; screen does not say where. SEEN (map shots).
+- B1 update: in the boss fight Barnacle "APPLY - FREE" returns the card to hand with no effect; up to 6 in hand. SEEN shots boss six-barnacles.
