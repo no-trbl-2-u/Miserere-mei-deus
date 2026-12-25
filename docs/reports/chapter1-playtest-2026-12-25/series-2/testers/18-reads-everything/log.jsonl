@@ -1864,3 +1864,5 @@
 {"t":"2026-12-25T12:17:03.701Z","screen":"/character","action":"wait","args":["2000"]}
 {"t":"2026-12-25T12:17:09.368Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T12:17:12.213Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:17:16.499Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:17:19.092Z","screen":"/exploration","action":"shot","args":["map","town"],"file":"shots/100-map-town.webp"}
