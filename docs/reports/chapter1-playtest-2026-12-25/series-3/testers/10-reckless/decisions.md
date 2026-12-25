@@ -43,3 +43,6 @@
 
 ## Fight 9 Bilge-Stalker (Bridge Approach)
 - Word (VULNERABLE 60) first, then Blood for Blood+ X=15: 90 damage in one card (140 to 50). Repeat.
+
+## Back Lanes hazard (entered by a stale panel)
+- FORCE 18 / ESCAPE 4. Staged Read the Wind + Sure Footing (purple). Fell short 66%: -4 VITAE, got 2 Healing Potions + XP. Cheap failure.

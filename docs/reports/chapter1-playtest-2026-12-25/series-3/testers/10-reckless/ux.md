@@ -13,3 +13,4 @@
 - [2] A card with no usable die plays its FREE line the moment it is dragged up, without confirm; with a usable die it stages. SEEN fight 6 and 8. Fix: same stage step always.
 - [2] Satchel phial: USE sits partly behind the footer bar at 390x844; my first tap on it did nothing visible. SEEN shot potion. Fix: scroll padding above footer.
 - [1] Delight: drink confirm shows exact math (VITAE 52 -> 127, +75).
+- [3] Map: a new node tap did not replace the open node panel; TRAVEL HERE then went to the old node (meant Harbour Town, went to Back Lanes). SEEN log. Fix: tapping another node swaps the panel.

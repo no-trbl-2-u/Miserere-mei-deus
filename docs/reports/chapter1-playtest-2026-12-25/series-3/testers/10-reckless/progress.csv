@@ -14,3 +14,4 @@ stop,level,health,money,deck,relics_and_gear
 "after potion",4,127,98,"16","Greater Healing x2, Minor x1"
 "after Bridge Approach",4,108,113,"16","Greater Healing x2, Minor x1"
 "after Town Gate, level 5",5,89,128,"16","Greater Healing x2, Minor x1"
+"after Back Lanes hazard (fell short)",5,85,128,"16","Healing Potion x2, Greater x2, Minor x1"
