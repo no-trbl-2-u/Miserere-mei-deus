@@ -2507,3 +2507,153 @@
 {"t":"2026-12-25T18:07:12.565Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T18:07:12.566Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:07:16.864Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:07:22.034Z","screen":"/exploration","action":"shot","args":["map","after-fight11"],"file":"shots/128-map-after-fight11.webp"}
+{"t":"2026-12-25T18:07:26.444Z","screen":"/exploration","action":"tap","args":["135","390"]}
+{"t":"2026-12-25T18:07:29.752Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:07:31.702Z","screen":"/exploration","action":"note","text":"Cliff Crossroads: to the dark tower"}
+{"t":"2026-12-25T18:07:31.864Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:07:36.589Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:07:36.683Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:07:40.403Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:07:42.327Z","screen":"/combat-encounter","action":"tap","args":["ENTER COMBAT"]}
+{"t":"2026-12-25T18:07:47.075Z","screen":"/combat-encounter","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:07:47.273Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:07:49.835Z","screen":"/combat-encounter","action":"note","text":"Word blue, Siphon heart, Searing red"}
+{"t":"2026-12-25T18:07:50.972Z","screen":"/combat-encounter","action":"drag","args":["290","610","195","300","700"]}
+{"t":"2026-12-25T18:07:52.628Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:07:54.089Z","screen":"/combat-encounter","action":"drag","args":["157","505","195","290","500"]}
+{"t":"2026-12-25T18:07:55.741Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:07:55.861Z","screen":"/combat-encounter","action":"tap","args":["195","430"]}
+{"t":"2026-12-25T18:07:59.110Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:08:02.689Z","screen":"/combat-encounter","action":"drag","args":["110","610","195","300","700"]}
+{"t":"2026-12-25T18:08:04.348Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:08:05.555Z","screen":"/combat-encounter","action":"drag","args":["233","505","195","290","500"]}
+{"t":"2026-12-25T18:08:07.242Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:08:07.364Z","screen":"/combat-encounter","action":"tap","args":["195","430"]}
+{"t":"2026-12-25T18:08:10.612Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:08:12.072Z","screen":"/combat-encounter","action":"drag","args":["150","610","195","300","700"]}
+{"t":"2026-12-25T18:08:13.723Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:08:14.905Z","screen":"/combat-encounter","action":"drag","args":["81","505","195","290","500"]}
+{"t":"2026-12-25T18:08:16.564Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:08:16.652Z","screen":"/combat-encounter","action":"tap","args":["195","430"]}
+{"t":"2026-12-25T18:08:19.900Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:08:21.977Z","screen":"/combat-encounter","action":"tap","args":["195","407"]}
+{"t":"2026-12-25T18:08:25.236Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:08:25.431Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:08:28.694Z","screen":"/combat-encounter","action":"drag","args":["117","610","195","320","700"]}
+{"t":"2026-12-25T18:08:30.342Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:08:30.419Z","screen":"/combat-encounter","action":"tap","args":["195","430"]}
+{"t":"2026-12-25T18:08:32.373Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:08:33.827Z","screen":"/combat-encounter","action":"drag","args":["195","610","195","320","700"]}
+{"t":"2026-12-25T18:08:35.475Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:08:35.558Z","screen":"/combat-encounter","action":"tap","args":["195","430"]}
+{"t":"2026-12-25T18:08:37.506Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:08:37.604Z","screen":"/combat-encounter","action":"tap","args":["345","804"]}
+{"t":"2026-12-25T18:08:47.375Z","screen":"/combat-encounter","action":"wait","args":["9000"]}
+{"t":"2026-12-25T18:08:49.373Z","screen":"/combat-encounter","action":"shot","args":["fight12","turn2"],"file":"shots/129-fight12-turn2.webp"}
+{"t":"2026-12-25T18:08:49.454Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:08:52.312Z","screen":"/combat-encounter","action":"note","text":"Callus free, Open the Wound free: SACRIFICE pays DEAL, draws"}
+{"t":"2026-12-25T18:08:53.420Z","screen":"/combat-encounter","action":"drag","args":["293","610","195","300","700"]}
+{"t":"2026-12-25T18:08:55.083Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:08:55.174Z","screen":"/combat-encounter","action":"tap","args":["195","430"]}
+{"t":"2026-12-25T18:08:57.134Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:08:58.603Z","screen":"/combat-encounter","action":"drag","args":["197","610","195","300","700"]}
+{"t":"2026-12-25T18:09:00.265Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:09:00.357Z","screen":"/combat-encounter","action":"tap","args":["195","430"]}
+{"t":"2026-12-25T18:09:03.618Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:09:05.367Z","screen":"/combat-encounter","action":"tap","args":["134","352"]}
+{"t":"2026-12-25T18:09:07.631Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:09:07.725Z","screen":"/combat-encounter","action":"tap","args":["195","404"]}
+{"t":"2026-12-25T18:09:10.995Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:09:12.894Z","screen":"/combat-encounter","action":"tap","args":["347","793"]}
+{"t":"2026-12-25T18:09:14.895Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:09:15.068Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:09:46.994Z","screen":"/combat-encounter","action":"tap","args":["195","358"]}
+{"t":"2026-12-25T18:09:50.255Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:09:50.313Z","screen":"/combat-encounter","action":"note","text":"Open the Wound free: pay 4 for 3 cards while Callus gives it back as guard"}
+{"t":"2026-12-25T18:09:50.387Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:09:54.777Z","screen":"/combat-encounter","action":"drag","args":["352","720","195","300"]}
+{"t":"2026-12-25T18:09:57.043Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:09:57.209Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:10:00.151Z","screen":"/combat-encounter","action":"drag","args":["190","497","195","280"]}
+{"t":"2026-12-25T18:10:02.413Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:10:02.566Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:10:04.222Z","screen":"/combat-encounter","action":"tap","args":["195","358"]}
+{"t":"2026-12-25T18:10:07.484Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:10:07.559Z","screen":"/combat-encounter","action":"note","text":"Siphon paid purple: LEECH 8 more on Stalker to stack on ticking VULN"}
+{"t":"2026-12-25T18:10:07.651Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:10:11.295Z","screen":"/combat-encounter","action":"tap","args":["44","254"]}
+{"t":"2026-12-25T18:10:14.048Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:10:15.251Z","screen":"/combat-encounter","action":"drag","args":["250","720","195","300"]}
+{"t":"2026-12-25T18:10:17.514Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:10:17.668Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:10:20.476Z","screen":"/combat-encounter","action":"tap","args":["195","358"]}
+{"t":"2026-12-25T18:10:23.732Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:10:25.000Z","screen":"/combat-encounter","action":"drag","args":["320","720","195","300"]}
+{"t":"2026-12-25T18:10:27.264Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:10:27.434Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:10:30.121Z","screen":"/combat-encounter","action":"tap","args":["195","358"]}
+{"t":"2026-12-25T18:10:33.377Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:10:33.423Z","screen":"/combat-encounter","action":"note","text":"Owed in Blood then Transfusion: SACRIFICE 8 adds LEECH 8 to the stack, heals back next turn"}
+{"t":"2026-12-25T18:10:33.515Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:10:35.119Z","screen":"/combat-encounter","action":"tap","args":["345","804"]}
+{"t":"2026-12-25T18:10:41.935Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:10:42.101Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:10:47.218Z","screen":"/combat-encounter","action":"drag","args":["350","720","195","300"]}
+{"t":"2026-12-25T18:10:49.487Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:10:49.652Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:10:52.382Z","screen":"/combat-encounter","action":"drag","args":["340","690","195","260"]}
+{"t":"2026-12-25T18:10:54.651Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:10:54.818Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:10:57.749Z","screen":"/combat-encounter","action":"drag","args":["342","396","195","250"]}
+{"t":"2026-12-25T18:11:00.016Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:11:00.150Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:11:01.875Z","screen":"/combat-encounter","action":"tap","args":["195","258"]}
+{"t":"2026-12-25T18:11:05.629Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:11:05.683Z","screen":"/combat-encounter","action":"note","text":"Draw the Fever+ body die: DEAL 3 plus LEECH 8 to push the bleed"}
+{"t":"2026-12-25T18:11:05.781Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:11:09.064Z","screen":"/combat-encounter","action":"drag","args":["320","690","195","260"]}
+{"t":"2026-12-25T18:11:11.327Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:11:11.482Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:11:14.987Z","screen":"/combat-encounter","action":"drag","args":["190","396","195","250"]}
+{"t":"2026-12-25T18:11:17.261Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:11:17.402Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:11:20.420Z","screen":"/combat-encounter","action":"drag","args":["114","396","195","250"]}
+{"t":"2026-12-25T18:11:22.683Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:11:22.847Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:11:26.965Z","screen":"/combat-encounter","action":"drag","args":["190","494","195","250"]}
+{"t":"2026-12-25T18:11:29.234Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:11:29.400Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:11:31.168Z","screen":"/combat-encounter","action":"tap","args":["195","358"]}
+{"t":"2026-12-25T18:11:34.954Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:11:35.017Z","screen":"/combat-encounter","action":"note","text":"Open Vein+ paid purple: more LEECH and TETHER on the stack"}
+{"t":"2026-12-25T18:11:36.230Z","screen":"/combat-encounter","action":"drag","args":["320","700","195","260"]}
+{"t":"2026-12-25T18:11:38.508Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:11:38.702Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:11:40.977Z","screen":"/combat-encounter","action":"tap","args":["195","358"]}
+{"t":"2026-12-25T18:11:44.729Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:11:44.807Z","screen":"/combat-encounter","action":"note","text":"Draw the Fever free half: a few more LEECH, red dice all spent"}
+{"t":"2026-12-25T18:11:44.878Z","screen":"/combat-encounter","action":"tap","args":["345","804"]}
+{"t":"2026-12-25T18:11:51.650Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:11:51.816Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:11:55.363Z","screen":"/combat-encounter","action":"drag","args":["355","710","195","260"]}
+{"t":"2026-12-25T18:11:57.645Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:11:57.820Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:12:00.846Z","screen":"/combat-encounter","action":"drag","args":["190","394","195","250"]}
+{"t":"2026-12-25T18:12:03.148Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:12:03.251Z","screen":"/combat-encounter","action":"tap","args":["195","358"]}
+{"t":"2026-12-25T18:12:07.024Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:12:07.096Z","screen":"/combat-encounter","action":"note","text":"Open Vein+ paid purple: keep the bleed growing while foe attacks"}
+{"t":"2026-12-25T18:12:07.160Z","screen":"/combat-encounter","action":"tap","args":["345","804"]}
+{"t":"2026-12-25T18:12:14.460Z","screen":"/combat-encounter","action":"wait","args":["6500"]}
+{"t":"2026-12-25T18:12:14.617Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:12:16.460Z","screen":"/combat-encounter","action":"tap","args":["345","804"]}
+{"t":"2026-12-25T18:12:24.246Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
+{"t":"2026-12-25T18:12:24.416Z","screen":"/combat-encounter","action":"shot","args":["fight12-stalker-win","Bilge-Stalker dies to LEECH"],"file":"shots/130-fight12-stalker-win-bilge-stalker-dies-to-leech.webp"}
+{"t":"2026-12-25T18:12:27.505Z","screen":"/combat-encounter","action":"tap","args":["77","703"]}
+{"t":"2026-12-25T18:12:29.487Z","screen":"/combat-encounter","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:12:29.630Z","screen":"/combat-encounter","action":"tap","args":["289","835"]}
+{"t":"2026-12-25T18:12:30.117Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T18:12:30.118Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T18:12:33.448Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:12:35.938Z","screen":"/exploration","action":"look","args":[]}
