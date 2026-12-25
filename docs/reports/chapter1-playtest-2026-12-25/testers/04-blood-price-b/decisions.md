@@ -58,3 +58,5 @@
 ## Bilge-Stalker and reward
 - Blood for Blood+ X=15: 111 to 21. Again: yes.
 - Options: Raised Stakes, Shared Wound, Binding Vow. Took Binding Vow. Again: probably.
+## Town Gate (Brine-Widow 140)
+- Blood for Blood+ X=15 for 86 damage, then thorns/LEECH. Again: yes. Reward skipped (Forfeit Strike, Polished Shell, Shed the Shell).
