@@ -185,7 +185,7 @@
     "generated_by": "acquisition",
     "date": "2026-11-06",
     "tool": "Border-connected matteBlackGround from scripts/art/sheet.mjs, encoded with sharp",
-    "post_process": "640px max edge, transparent WebP q44, original color; 2026-12-25 cleared the stray white mark in the left four columns (33 opaque pixels, none joined to the figure) and re-encoded at q44",
+    "post_process": "640px max edge, transparent WebP q44, original color",
     "license": "torio Javardry free material; see docs/licences/torio-javardry.md",
     "artist": "torio (とり夫), Pixiv user 5887541",
     "source": "Umi Bouzu A.png (TOR-0918) from the torio Javardry collection",
