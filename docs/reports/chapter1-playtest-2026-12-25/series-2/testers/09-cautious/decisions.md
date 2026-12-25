@@ -22,3 +22,7 @@
 ## Fight 5, Bilge-Stalker (Bridge Approach, level 5, 105 VITAE)
 - LEECH + MERCY clock + FREE guards. 9 rounds, VITAE low point 154, ended 164.
 - Mercy check: Spare vs Finish. Spared (cautious; +23 shillings, no XP, no card). Again: no, XP matters more for level safety.
+
+## Fight 6, Brine-Widow (Town Gate, level 5, 105 VITAE)
+- Same engine: LEECH, Steady Pulse, Open Hand clock. 10 rounds, VITAE never below 159.
+- Reward: Scarred Resolve / Sanctuary / Twin Mending. Took Sanctuary (GUARD). Again: yes.
