@@ -52,3 +52,6 @@ The italic story paragraph sits above the board and takes about 10% of the scree
 
 ## Delighted
 - "CLEARED 100% of the goal" summary is large and clear (shot 123).
+
+## 15. Five dice and banked labels crowd the tray (sev 2) SEEN
+With a banked die the row has five 62px cubes and a "BANKED +1" label about 8px (shot 138). Fix: larger label, separate bank slot.
