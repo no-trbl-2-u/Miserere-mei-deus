@@ -69,3 +69,5 @@
 - Two Blood for Blood+ (X=15 each) ended it in 2 turns. Again: yes. Reward offer (Transfusion, Weight of Grace, Dawn Bulwark) skipped; Weight of Grace/Dawn Bulwark are not Blood Price.
 ## Cliff Crossroads (Bilge-Stalker 156, SEEN shots/135-138)
 - Blood for Blood+ X=15: 132 to 24. Fight dragged: "curfew, 2 plays" late. Offer (Open Vein, Rose Wrap, Bristling Blow) skipped.
+## Cliff Road (aid)
+- Upgraded Rose Wrap again (THORNS 4 to 5). Again: yes.
