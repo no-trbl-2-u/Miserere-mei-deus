@@ -14,3 +14,4 @@ stop,level,health,money,deck,relics_and_gear
 "after Bridge Approach win",4,160,101,"same 14","same gear"
 "after Town Gate win, level 5",5,157,116,"15: Blow x3, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap+, Riposte, Shed the Shell, Studded Guard, Steady Pulse+, Don the Brambles","same gear"
 "after Harbour Town: removed 2 Blows, Rose Wrap++, 2x Heart die hone, rest",5,182,95,"13: Blow x1, Ward x2, Word x2, Draw the Fever, Siphon, Rose Wrap++, Riposte, Shed the Shell, Studded Guard, Steady Pulse+, Don the Brambles","same gear"
+"after Back Lanes hazard (fell short)",5,178,95,"same 13","same gear"

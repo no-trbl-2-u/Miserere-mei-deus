@@ -24,3 +24,4 @@
 23. River Bridge (Tolliver Pease): read the Saint Beneath card (+20 XP, Scavenger Coat reward shown), left; bridge is for after the lord.
 24. Brine-Widow at Town Gate: free Ward/Blows, END into THORNS; one foe swing did 65. Took Don the Brambles (GUARD = THORNS each turn). Would repeat.
 25. Harbour Town: removed 2 Blows (5+10 sh), honed Heart die twice (MISS to MANA), Rose Wrap++ (THORNS 4 to 5), rested (6 sh, +14). Shop stock had nothing Defender. Would repeat.
+26. Hazard Back Lanes (60s timer): 4 cards, one die used; Force 12/18, Escape met. Fell short (-4 VITAE, 2 potions). Timer pressed more than the choices; blue die fit nothing. Would repeat (only north road seen).
