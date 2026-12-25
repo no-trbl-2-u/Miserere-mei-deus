@@ -82,3 +82,6 @@
 
 ## D25 Glass-Boy and level 6
 - Elite: LEECH + Forfeit Strike; no real danger. Flame Guard (INFERNO armor) to satchel. Level points: BODY +1, MIND +1.
+
+## D26 Finding the camp
+- Tracker says "past the wreck and the moored ship, through the sea cave". The Wreck's second road is off screen to the right; I re-walked the whole east side first. Upgraded Thorn Lash at the Moored Ship.
