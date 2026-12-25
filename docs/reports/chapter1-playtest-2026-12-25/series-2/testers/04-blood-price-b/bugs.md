@@ -9,3 +9,4 @@
 5. **Quest pays a duplicate of the weapon you wear** (sev 2). The Light He Saw paid Siphoning Blade after The Wrecker had already dropped Siphoning Blade. Reward page says "Wearing this takes off Siphoning Blade, which returns to the satchel." 1 time. SEEN shots/reward-duplicate-blade.
 - Hazard dice (River Meadow): drag die onto a staged card, or tap die then card: die stays in the tray, "READY" count unchanged; tapping the card unstages it. 3 tries. SEEN shot river-meadow-fell-short and the hazard shots before it. Cause GUESS (game or web driver). Severity 3.
   - Update: at Manor Road drags worked when the die suited the card and landed on the card body. River Meadow failure is likely colour mismatch or my drop point (GUESS). The missing piece is feedback: a refused die gives no message. Severity 2.
+- Note on the elite refight above: a rest screen said "The Glass-Boy is back at The Lighthouse Path", so elites return on rest by design. Not a bug.

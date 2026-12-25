@@ -5055,3 +5055,27 @@
 {"t":"2026-12-25T13:55:32.763Z","screen":"/exploration","action":"drag","args":["100","300","300","300","600"]}
 {"t":"2026-12-25T13:55:34.881Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T13:55:35.210Z","screen":"/exploration","action":"shot","args":["exploration","causeway-view"],"file":"shots/147-exploration-causeway-view.webp"}
+{"t":"2026-12-25T13:55:42.749Z","screen":"/exploration","action":"tap","args":["108","383"]}
+{"t":"2026-12-25T13:55:45.180Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:55:45.628Z","screen":"/exploration","action":"shot","args":["exploration","causeway-node-1"],"file":"shots/148-exploration-causeway-node-1.webp"}
+{"t":"2026-12-25T13:55:52.730Z","screen":"/rest","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:55:56.460Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:55:56.524Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T13:55:58.993Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T13:56:01.741Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:56:01.822Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T13:56:03.876Z","screen":"/rest","action":"tap","args":["118","555"]}
+{"t":"2026-12-25T13:56:05.808Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:56:05.895Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T13:56:07.713Z","screen":"/rest","action":"tap","args":["42","570"]}
+{"t":"2026-12-25T13:56:09.670Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:56:09.757Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T13:56:11.710Z","screen":"/rest","action":"tap","args":["42","570"]}
+{"t":"2026-12-25T13:56:13.655Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:56:13.737Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T13:56:18.647Z","screen":"/rest","action":"hold","args":["195","642","2000"]}
+{"t":"2026-12-25T13:56:22.378Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:56:22.431Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T13:56:25.740Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T13:56:29.669Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:56:29.979Z","screen":"/exploration","action":"look","args":[]}

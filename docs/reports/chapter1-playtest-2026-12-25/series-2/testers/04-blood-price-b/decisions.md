@@ -73,3 +73,6 @@
 
 ## The Riverbank (cache)
 - Card over goods. Got Not Yet (cannot die this turn, HEAL 5; Blood Price). Again: yes.
+
+## West Cliff Road (rest)
+- Upgrade over sleep (VITAE full). Siphon LEECH 4 to 5. Again: yes.
