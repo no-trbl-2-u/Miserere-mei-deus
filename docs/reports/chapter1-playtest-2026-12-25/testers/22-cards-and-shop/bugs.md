@@ -26,3 +26,6 @@ Coralback/Quay clauses add Barnacle (placeholder text, see B1); 2 in one hand in
 
 ## B9 (sev 2) Map node flavour does not match the foe
 Field Road ("the old who walked out to glean") and Harbour Steps ("the way the old go down") both fought Coralback, a crab. SEEN shots/049, fight4 intro.
+
+## B10 (sev 3) Remove-a-card list: one tap removes, no confirm, no undo
+Steps: shop, REMOVE A CARD, scroll, tap a row. Expected: confirm step with card text. Actual: card removed and 5 shillings charged at once. I meant a Blow and lost Draw the Fever (the list had scrolled under my tap). SEEN shots/118, shop toast "Removed Draw the Fever for 5 shillings".

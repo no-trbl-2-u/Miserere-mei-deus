@@ -43,3 +43,18 @@
 25. [sev 2] In Satchel, USE/DISCARD open below the fold under the nav bar. SEEN shots/095.
 ## Delighted (fight 5)
 - After a fight: damage-by-card list with plays and "Best card". SEEN shots/092.
+
+## Shop
+26. [sev 3] Shop cards cannot be opened: no tap or long-press detail, so the with-die / no-die lines and keywords cannot be read before buying. SEEN shots/106, 113.
+27. [sev 3] Gear shop shows no comparison with what is worn, and "Special", "Blue die: 1 hit becomes special" are unexplained. SEEN shots/114, shop gear.
+28. [sev 2] Card carousel did not respond to swipe after the first move; tapping the side card works. SEEN log.
+29. [sev 2] Remove list shows names only. SEEN shots/118.
+## Delighted (shop)
+- "Bought Bulwark Mace for 40 shillings", "SOLD" state, and next removal price shown up front. SEEN shots/117.
+
+## Forge and inn
+30. [sev 3] The forge is the first place that explains dice faces (BOON / MANA / MISS). Combat never says it; blank dice read as broken until here. SEEN shots/121. Fix: show in combat help.
+31. [sev 1] Forge "Pay and pocket them" confirm after each service already charged reads as a second charge. SEEN shots/129.
+## Delighted
+- Forge die faces grid and "MISS face to MANA" price buttons are the clearest screen in the game. SEEN shots/121.
+- Upgrade picker shows the change ("GUARD 8 to 11") and hold-to-confirm. SEEN shots/123.

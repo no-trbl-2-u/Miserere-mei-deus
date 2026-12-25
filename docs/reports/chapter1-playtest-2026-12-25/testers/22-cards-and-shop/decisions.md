@@ -39,3 +39,8 @@
 
 ## Reward 6
 - Options: Spread the Mantle (GUARD = foe's MERCY), Grim Resolve (GUARD 3, CONVICTION), Pinpricks (TETHER, SACRIFICE x3). Took nothing: none served Guard + Bash; a thinner deck draws Bash more. Again: yes.
+
+## Harbour Town
+- Shop: cards 6 each, gear 40. Bought Bulwark Mace (DEAL +2 while GUARD holds). Removed a card (meant Blow, lost Draw the Fever by a scroll + one-tap removal). Again: yes to mace; no to removal without care.
+- Forge: upgraded Shield Bash (GUARD 8 to 11), honed Mind, Body, Heart, Wild (3 each). Again: yes, honing fixes blank dice.
+- Inn: rest 6 shillings for 16 VITAE. Weak value. Again: probably not.
