@@ -45,3 +45,9 @@
 
 ## Quest 1 turn-in
 - Ruby Signet: wore it (+5 Heart, Owed in Blood). Accepted quest 2 (Lighthouse).
+
+## Bilge-Stalker: Spare or Finish
+- Spared once: +23 shillings and a Minor Healing Potion, no XP, no card. Level 5 was 55 XP away. Would Finish when near a level.
+
+## Finding the Lighthouse
+- Walked back to Quay End and took Harbour Steps (unexplored), then Bridge Approach. Map gives no hint which road leads to the tower.
