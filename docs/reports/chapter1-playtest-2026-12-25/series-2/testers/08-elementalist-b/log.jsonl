@@ -1373,3 +1373,35 @@
 {"t":"2026-12-25T12:01:53.090Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:01:53.091Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:01:56.863Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:02:00.601Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:02:03.007Z","screen":"/exploration","action":"tap","args":["269","272"]}
+{"t":"2026-12-25T12:02:04.689Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:02:04.960Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:02:09.675Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:02:11.554Z","screen":"/rest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:02:15.267Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:02:15.319Z","screen":"/rest","action":"shot","args":["rest","moored-ship"],"file":"shots/030-rest-moored-ship.webp"}
+{"t":"2026-12-25T12:02:15.368Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:02:17.585Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T12:02:20.803Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:02:20.887Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:02:24.357Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T12:02:26.574Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:02:26.655Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T12:02:28.872Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:02:31.326Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T12:02:33.541Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:02:33.587Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:02:36.208Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T12:02:38.727Z","screen":"/rest","action":"wait","args":["1800"]}
+{"t":"2026-12-25T12:02:38.769Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:02:42.992Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T12:02:45.510Z","screen":"/rest","action":"wait","args":["1800"]}
+{"t":"2026-12-25T12:02:45.572Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:02:47.555Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T12:02:50.073Z","screen":"/rest","action":"wait","args":["1800"]}
+{"t":"2026-12-25T12:02:50.155Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:02:53.726Z","screen":"/rest","action":"shot","args":["upgrade","blow"],"file":"shots/031-upgrade-blow.webp"}
+{"t":"2026-12-25T12:02:53.726Z","screen":"/rest","action":"note","text":"Upgrade Blow: DEAL 5 to 7, most played card"}
+{"t":"2026-12-25T12:02:53.755Z","screen":"/rest","action":"tap","args":["HOLD"]}
+{"t":"2026-12-25T12:02:57.974Z","screen":"/rest","action":"wait","args":["3500"]}

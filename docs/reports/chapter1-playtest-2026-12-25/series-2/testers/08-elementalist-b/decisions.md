@@ -23,3 +23,5 @@ Shared Mending, Gather Thistles (DRAW 2, THORNS 2), Open the Wound. Picked Gathe
 Kindled Prayer, Raised Stakes, Studded Guard: none Elementalist. Nothing.
 ## D12 The Wreck hazard (safe route)
 Oath+gold die (draw), Iron Grip+red die, Headlong Dive free, then drawn Sure Footing: 27/27, cleared, +8 XP. Would repeat: power the draw card first.
+## D13 Moored Ship rest
+Options: heal (~42) or upgrade a card. VITAE 142/170: upgraded Blow (DEAL 5 to 7). Would repeat.
