@@ -39,3 +39,7 @@
 - At level 2 with VITAE 164, the only route to the fishermen's camp is through an ELITE. Chose to go back and clear other nodes first (cautious Defender; a second loss before resting ends the run).
 ## D20 Leveling before the elite
 - Took Long Pier (Brine-Widow) instead of the Sea Cave elite. Won, level 3. Reward (Absolve at Dawn, Forfeit Strike, Remission) took nothing. Level point: HEART (9).
+## D21 The Cave Choir (elite, 147 VITAE)
+- Options: hold Shed for later vs early. Played Shed PAID on turn 2 with 4 cards (THORNS 16), then Rose Wrap PAID (permanent THORNS, costs 3 VITAE/turn), stacked LEECH with Siphon, guards from FREE lines. Won in about 17 turns, ended near full. Would repeat.
+## D22 Reward 8 and level 4
+- Absolve at Dawn, Blood for Blood (SACRIFICE), Steady Pulse (heal 2/5 per turn). Took Steady Pulse. Level point HEART.

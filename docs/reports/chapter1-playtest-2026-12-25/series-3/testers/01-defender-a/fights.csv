@@ -6,3 +6,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Quay-Crab (Crane Quay)",2,14,164,149,9,win,0,low,hand
 "Net-Mender (Light Pier)",2,15,149,157,13,win,0,low,hand
 "Brine-Widow (Long Pier)",2,15,164,152,13,win,0,low,hand
+"The Cave Choir (elite, sea cave)",3,15,170,170,17,win,0,medium,hand
