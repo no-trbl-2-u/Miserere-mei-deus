@@ -20,3 +20,5 @@
 18. [sev 3] Route to the camp was confusing: the Sea Cave Mouth "travels" to a Cave Face that looks like the next step, its MOVE/STAY prompt re-opens on taps near the current node, and the real road (The Sea Cave) is half hidden under my portrait. I lost about 10 minutes. shots/069-072. Fix: offset overlapping nodes; mark the quest node.
 19. [sev 3] A tap on a cleared neighbour moves you with no confirm (moved twice by accident while reading nodes).
 20. [sev 2] A tap on "BACK" opened the Character screen twice (my taps may have hit an element under the panel). Not confirmed.
+21. [sev 1] Delight: elite drop screen explains the swap ("takes off Opening Blade") clearly.
+22. [sev 2] The elite's LEDGER count was never visible to me as a number on the board (or I missed it); Foreclose then took all 12 Conviction with no warning. 

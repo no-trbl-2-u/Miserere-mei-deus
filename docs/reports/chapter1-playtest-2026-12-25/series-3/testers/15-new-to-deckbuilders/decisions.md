@@ -37,3 +37,8 @@
 
 ## Rest at the Moored Ship
 - Options: heal 2 VITAE (162/164) or upgrade. Upgraded Steady Pulse (heal 2->4, 5->7) over Blow (5->7) and Searing Mend (7->8). Would repeat.
+
+## Elite, The Tithe-Collector (L5 vs my L2)
+- Options: fight or WITHDRAW. Fought at 162/164. Plan: two Globals, LEECH through WARD, no scrapping (his LEDGER). Won at 148+ VITAE. Would repeat.
+- Weapon: wore Humbling Rod over Opening Blade (I never spend Conviction). Would repeat.
+- R6: second Steady Pulse over Blood for Blood / Open Vein (no VITAE cost to learn). Would repeat.
