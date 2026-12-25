@@ -22,3 +22,4 @@ stop,level,health,money,deck,relics_and_gear
 "Lighthouse (quest)",7,194,95,17,"+Siphoning Blade worn (off Opening Blade); Paid Key; +20 XP"
 "South Fork (fight)",7,194,101,17,"took no card"
 "River Meadow (hazard)",7,188,101,17,"55% fell short: +19 XP, healing + minor potion, -VITAE"
+"Manor Road (hazard)",7,183,101,17,"15% fell short: +8 XP, 2 healing potions, max VITAE scar -5"

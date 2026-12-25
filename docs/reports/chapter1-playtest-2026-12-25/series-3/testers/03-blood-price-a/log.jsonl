@@ -3236,3 +3236,57 @@
 {"t":"2026-12-25T18:33:33.037Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T18:33:33.038Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:33:37.417Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:33:44.328Z","screen":"/exploration","action":"tap","args":["156","260"]}
+{"t":"2026-12-25T18:33:48.694Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:33:49.204Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:33:51.760Z","screen":"/exploration","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:33:57.485Z","screen":"/hazard","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:33:59.361Z","screen":"/hazard","action":"tap","args":["195","604"]}
+{"t":"2026-12-25T18:34:03.115Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:34:03.184Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:34:06.977Z","screen":"/hazard","action":"drag","args":["300","790","195","640"]}
+{"t":"2026-12-25T18:34:08.240Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:34:08.893Z","screen":"/hazard","action":"drag","args":["240","790","195","640"]}
+{"t":"2026-12-25T18:34:10.151Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:34:10.809Z","screen":"/hazard","action":"drag","args":["190","790","195","640"]}
+{"t":"2026-12-25T18:34:12.051Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:34:12.710Z","screen":"/hazard","action":"drag","args":["130","790","195","640"]}
+{"t":"2026-12-25T18:34:13.948Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:34:14.592Z","screen":"/hazard","action":"drag","args":["70","790","195","640"]}
+{"t":"2026-12-25T18:34:15.847Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:34:15.934Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:34:19.309Z","screen":"/hazard","action":"drag","args":["170","770","195","640"]}
+{"t":"2026-12-25T18:34:20.467Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T18:34:21.142Z","screen":"/hazard","action":"drag","args":["232","770","195","640"]}
+{"t":"2026-12-25T18:34:22.279Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T18:34:22.383Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:34:25.190Z","screen":"/hazard","action":"tap","args":["80","638"]}
+{"t":"2026-12-25T18:34:26.227Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:34:26.287Z","screen":"/hazard","action":"tap","args":["157","638"]}
+{"t":"2026-12-25T18:34:27.325Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:34:27.397Z","screen":"/hazard","action":"tap","args":["232","638"]}
+{"t":"2026-12-25T18:34:28.434Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:34:28.524Z","screen":"/hazard","action":"tap","args":["310","638"]}
+{"t":"2026-12-25T18:34:29.565Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:34:29.637Z","screen":"/hazard","action":"tap","args":["195","784"]}
+{"t":"2026-12-25T18:34:30.683Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:34:31.342Z","screen":"/hazard","action":"drag","args":["264","444","310","570"]}
+{"t":"2026-12-25T18:34:32.692Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T18:34:33.342Z","screen":"/hazard","action":"drag","args":["194","444","80","570"]}
+{"t":"2026-12-25T18:34:34.696Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T18:34:34.783Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:34:38.175Z","screen":"/hazard","action":"drag","args":["144","444","195","700"]}
+{"t":"2026-12-25T18:34:39.427Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:34:40.059Z","screen":"/hazard","action":"drag","args":["264","444","195","700"]}
+{"t":"2026-12-25T18:34:41.299Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:34:41.376Z","screen":"/hazard","action":"tap","args":["195","784"]}
+{"t":"2026-12-25T18:34:42.610Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:34:42.682Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:34:44.638Z","screen":"/hazard","action":"tap","args":["340","795"]}
+{"t":"2026-12-25T18:34:49.388Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:34:49.484Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:34:52.382Z","screen":"/hazard","action":"shot","args":["manor-road","hazard 15 percent, locked cards"],"file":"shots/136-manor-road-hazard-15-percent-locked-cards.webp"}
+{"t":"2026-12-25T18:34:52.416Z","screen":"/hazard","action":"tap","args":["195","667"]}
+{"t":"2026-12-25T18:34:52.899Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T18:34:52.900Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T18:34:57.282Z","screen":"/exploration","action":"wait","args":["4000"]}
