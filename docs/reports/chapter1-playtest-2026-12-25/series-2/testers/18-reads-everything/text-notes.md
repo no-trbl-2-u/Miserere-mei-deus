@@ -1,0 +1,11 @@
+# Text log (exact quotes, SEEN)
+- Title: "Have mercy upon me, O God, according to thy lovingkindness." / "psalm 51"
+- Character: "Fumbling Squire trying to hold the line" under the name "The Chosen" (tone clash). Character starts wearing Suppliant's Ring; game-model.md says a run starts with no relic (doc or build wrong).
+- Cutscene p1: "Before the roads there was one Lamp over all this country." p5: "You come to the coast in the age that followed, on foot, through fields gone to thistle and dock..." p8: "Ann Greave says, You are going down. Am I wrong. I am not." (no quote marks or question marks: deliberate style, reads as a typo at first) Pages 2-4 not captured (driver printed only the last page per call).
+- Map banner: "Thirty years ago the town sold its light to the keep, and it has lived since on what the rocks bring in."
+- Gallows node: "The frame was the old gallows. They hung a cresset on it when its law was forgotten."
+- Gallows scene p3: "thirty one, walking in file" (should be "thirty-one").
+- Momentum popup: "Play cards around the wheel: HEART, then BODY, then MIND... A wrong colour resets the wheel." but game-model.md says DICE are chained. A gold die after mind/heart showed "MOMENTUM BROKEN". Popup button is labelled "COMBO" (it closes it).
+- Card detail: "NO DIE: Deal 1" beside "DEAL 3" (case differs).
+- Quay-Crab death: "It was old past the age of its kind, and hungry, for the gallows has stood idle longer than anyone remembers. It sinks into the mud it worked and the mud does not tell it from the rest."
+- Reward header: "Merciful set, 1 of 5: one card from Merciful."
