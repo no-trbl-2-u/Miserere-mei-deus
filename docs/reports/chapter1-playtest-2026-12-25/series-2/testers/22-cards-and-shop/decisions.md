@@ -18,3 +18,4 @@
 | 15 | hazard 2 (F19/E1) with red,red,gold dice | confirm with nothing (60 s clock; my sum of visible cards reached about 16) | - | 0%, -12 VITAE, potion +10 XP | try applying free lines anyway for partial credit |
 | 16 | hazard 3 (F+E 27) | stage, die on card, APPLY one at a time | first die drags missed; Iron+gold and a red die locked | 33%, potions + XP | yes, but slower hands lose |
 | 32 | cache: TAKE A CARD / TAKE THE GOODS | goods | unknown contents; could be gear | Bloodward Mail + 2 potions + 6 sh | yes |
+| 35 | hazard 5 (13 passage) | stage one by one, die, APPLY | drew well but 3 short; convert card made a die | 76% | yes, APPLY order matters |
