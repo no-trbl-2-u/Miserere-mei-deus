@@ -56,3 +56,6 @@ Blood Price / Merciful cards only. Picked: nothing.
 
 ## 19. The Wreck hazard (goal 27)
 25/27 (92%). Powered Unbroken Oath (gold) and Turn the Stones (red); Iron Grip went in after dice were spent. Would do: red die on Iron Grip, not Turn the Stones.
+
+## 20. Moored Ship rest
+Heal 1 VITAE vs upgrade: upgraded Spiked Shell (GUARD 9 -> 13).
