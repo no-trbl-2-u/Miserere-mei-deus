@@ -1,0 +1,8 @@
+# Decision manual
+
+| choice | options | picked | why | result | again? |
+|---|---|---|---|---|---|
+| First road | east neighbour (only ringed one) | Gallows Crossroads | only reachable node | fight, quest unmoved | forced |
+| Crab turn order | free plays / die plays | Word (vulnerable) before Blows | damage multiplier | win in 6 rounds | yes |
+| Rose Wrap T2 | die on Rose Wrap / Word | Rose Wrap | foe guarding; thorns lasts whole fight | most of the damage came after | yes |
+| Crab reward | Weight of Grace / Not Yet / Salve / nothing | Salve | no mercy source for Grace | taken | yes |

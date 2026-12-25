@@ -1,0 +1,14 @@
+# Tester 21: getting around
+
+- Persona: screen specialist, navigation. Judge every screen for map, travel, errands, "what next".
+- Plan: preview every reachable node before travelling; after each map stop record goal and what told me. Take side errands on route. Cautious in fights.
+- Screen: 390x844. Played by hand.
+- Model: session_context.model claude-sonnet-5-6; last_served_model claude-sonnet-5-6.
+- Start: 2026-12-25T08:49Z.
+- Defaults taken: none asked. Character: the only one offered (The Chosen).
+
+## Goal log (per map stop)
+| stop | goal I think is next | what told me |
+|---|---|---|
+| 0 start (mill) | find the missing boat's men; no direction known | quest card bottom of map; intro cutscene |
+| 1 Gallows Crossroads | same; still no direction | quest card unchanged; the crab's buckle text hints at the road, not recorded in Errands |

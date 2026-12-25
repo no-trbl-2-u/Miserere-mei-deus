@@ -1,0 +1,19 @@
+# Navigation and UX problems (severity 4 worst)
+
+| # | screen | expected | happened | sev | shot | fix |
+|---|---|---|---|---|---|---|
+| 1 | map | some pointer to the quest target | quest card says "find the men"; no marker, no direction, no place name | 3 | 007, 014 | mark target node or name a direction |
+| 2 | map | legend or labels on node icons | dark dots and small gold/green/knot icons, no key | 3 | 014 | legend; labels when zoomed |
+| 3 | map | to know nodes can be previewed | only hint is "drag · pinch"; tap/long-press preview is found by trying | 2 | 017 | add "tap a place to look" |
+| 4 | map | full quest line | cut off: "Ann Greave's brot..." | 2 | 014 | wrap to two lines |
+| 5 | bottom bar | labelled tabs | six icons, no text | 3 | 007 | add short labels |
+| 6 | map (start) | map gets the screen | intro text panel covers about a quarter until first travel | 1 | 007 | collapsible |
+| 7 | fight | to know what the foe will do | intent is an icon only; tapping or holding it showed nothing | 3 | 021 | tap for intent text and number |
+| 8 | fight | plain rule text | "BARNACLE 1 if WARD holds": whose ward, what happens, unclear until a Barnacle card appeared in my hand | 3 | 031 | full sentence |
+| 9 | fight | dragging a die says what it needs | wrong-colour die silently does not attach; button just stays "APPLY - FREE" | 2 | 033 | flash "needs HEART die" |
+| 10 | map after fight | the buckle clue recorded | victory text mentions a buckle from the gallows road; Errands unchanged | 2 | 037 | add clue line to the errand |
+
+## Delights
+- Tapping a neighbour gives name, type (BATTLE), a line of prose, TRAVEL HERE / BACK. Safe to look before moving (shot 017).
+- Memoir: errand, story, felled log in one place (shot 010).
+- Zoomed-out map art is strong and readable as terrain (shot 014).
