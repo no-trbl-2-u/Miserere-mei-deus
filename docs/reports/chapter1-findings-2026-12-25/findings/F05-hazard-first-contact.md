@@ -1,12 +1,13 @@
-# F05: Hazards are failed (3 of 3): new rules under a 60 second clock, and bad cards lock in
+# F05: Hazards are failed (4 of 4): new rules under a 60 second clock, and bad cards lock in
 
 - Series: S1
 - Where: River Meadow and Manor Road hazards (first two hazards on the road).
 - What happens: the intro card gives three lines of rules, then FACE IT starts a 60 s clock on a screen never seen before (two meters, APPLY per card, dice). Both ended "Fell short" (55%, 46%). On the second, APPLY locked cards whose free value is negative; they cannot be taken back. Failing still pays XP and a Greater Healing Potion, and costs 3-5 VITAE plus a scar (-5 max VITAE until rest).
 - Testers: 1 of 1 read (S1: 01-defender-a).
 - Severity: 2
-- Confidence: 35
+- Confidence: 40
 - Proof: [shot 041](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/8b39208/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/041-hazard-river-meadow-intro.webp) (intro: goal, time, three rule lines); [shot 047](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/8b39208/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/047-hazard-manor-road-result.webp) (46%, gains and losses); [ux.md 9, 10, 12](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/8b39208/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md); [decisions.md 7, 9](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/8b39208/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/decisions.md).
 - Update (b2722fc): third hazard, Back Lanes: ESCAPE 4/4 met, FORCE 12/18, "Fell short" 66%, -4 VITAE, +8 XP and a potion. New cause named by the tester: a card locked by APPLY can no longer take a die, so dice must go on before APPLY ([decisions.md 23](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b2722fc/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/decisions.md), [progress.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/b2722fc/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/progress.csv)). Three hazards cost 12 VITAE; seven fights cost none.
+- Update (e6b7cae): fourth hazard, Clifftop Chapel: 57%, -5 VITAE, +13 XP, 2 potions ([decisions.md 31](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e6b7cae/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/decisions.md)). The tester now plays it knowingly and still falls short. Failing pays potions every time: five potions held, all from hazards and one spare.
 - Against it: strongly. An AI tester spends seconds per action, so a 60 s clock measures the driver, not the player; the tester says so. The intro is untimed and does state the rules. The failure cost is small. Treat the fail rate as unknown; the negative-card lock and the 24 px APPLY target are the parts a human would also meet.
 - Note: the hazard screen design is out of bounds for series adjustments.

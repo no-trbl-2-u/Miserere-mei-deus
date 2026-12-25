@@ -1,0 +1,12 @@
+# F14: A cliff, not a slope: nine fights cost nothing, then the elite costs 82% of VITAE
+
+- Series: S1
+- Where: Lighthouse Path, The Wrecker (L7 elite, 240 VITAE), pilgrim level 4, 20 cards.
+- What happens: 193 to 35 of 199 in 16 rounds, won. The nine fights before it never took more than 6 VITAE (F03). The tester calls it a good fight (Bait forces a real choice for a guard deck) but long: 6 of 16 turns had no useful card. One card saved the run: Scarred Resolve with a die (GUARD equal to missing VITAE, about 153).
+- Testers: 1 of 1 read (S1: 01-defender-a; deck built in play, played by hand).
+- Severity: 3
+- Confidence: 45
+- Against the provisional targets: "an elite costs about a third of VITAE, rarely ends the run". This one cost 82% and was one card from ending it. One play cannot measure a rate; it does show the step from normal fight to elite is very large for this deck.
+- Proof: [fights.csv row 10](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e6b7cae/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv); [shot 194](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e6b7cae/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/194-fight10-intent-help.webp) (99/199, foe 143/240); [shot 196](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e6b7cae/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/196-fight10-low-vitae.webp) (46/199, foe 93/240, hand of Ward, Ward, Scarred Resolve, Hunker Down, Barnacle: no damage card); [decisions.md 28-30](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e6b7cae/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/decisions.md); [tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e6b7cae/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/tuning.md).
+- Cause (doc): the Wrecker is a level 7 elite with three HP phases; its Bait reads GUARD at turn end: GUARD up and it takes WARD, none and it hits (docs/game-model.md). The tester chose to take the hits while THORNS stacked, which is the costly branch for a guard deck.
+- Against it: the tester picked the no-GUARD branch on purpose and says they would guard a turn earlier next time; a different line may cost far less. The run healed back to 116/206 with one potion, and held four more, so the real cost to the run was small. A guard deck with few damage cards is the slowest shape for this foe.

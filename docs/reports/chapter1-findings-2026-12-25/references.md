@@ -83,9 +83,22 @@ Every evidence file, log line, fight row and screenshot relied on, linked at its
 | [01 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/fcfbe55/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv) rows 1-9 | F03, F13 |
 | [01 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/fcfbe55/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/tuning.md) | F13 |
 
+## Evidence (S1), commit e6b7cae
+
+| Source | Used by |
+|---|---|
+| [01 fights.csv](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e6b7cae/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/fights.csv) row 10 | F14, F15 |
+| [01 shots/194-fight10-intent-help.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e6b7cae/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/194-fight10-intent-help.webp) | F14 |
+| [01 shots/196-fight10-low-vitae.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e6b7cae/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/shots/196-fight10-low-vitae.webp) | F14 |
+| [01 decisions.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e6b7cae/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/decisions.md) 28-31 | F14, F05 |
+| [01 tuning.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e6b7cae/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/tuning.md) Wrecker line | F14 |
+| [01 ux.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e6b7cae/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/ux.md) item 25 | F15 |
+| [01 playstyle.md](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e6b7cae/docs/reports/chapter1-playtest-2026-12-25/testers/01-defender-a/playstyle.md) tooling note | README (testers read) |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |
 |---|---|
 | docs/game-model.md, "Dice" (faces, Color Law) at main 571a047 | F01 |
 | axiomancer-mobile/state/logging.ts, `installWebErrorHandlers` at main 571a047 | F08, P01 |
+| docs/game-model.md, "The Glass-Boy and the Wrecker" at main 571a047 | F14 |

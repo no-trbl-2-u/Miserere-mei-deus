@@ -7,7 +7,15 @@ Watcher output for the Chapter 1 playtest evidence branch `playtest/chapter-1-20
 
 ## State of Chapter 1 today
 
-Series 1 is running. One tester (01-defender-a) is seventeen stops in, level 4, at Cliff Crossroads; nine fights won, VITAE never under 91%. The opening works: cutscenes and the Spare/Finish moment are praised, and both Quay-Crab fights were won with no danger. Friction so far is all on reading the fight: missed dice are not explained (F01), the hand hides its own card text and mis-grabs (F02), and reward cards show keywords with no help (F04). Both first hazards were failed, but an AI driver against a 60 s clock proves little (F05). The cache and the village hide what a choice costs or gives (F06, F07). A harmless web audio error is shown as a crash on reload (F08), and level up hides COMMIT (F09). Fights against WARD foes run long and safe (F11). Too early for any tuning view: one deck, one playstyle.
+Series 1 is running. Only one tester has pushed (01-defender-a): level 5, twenty stops, ten fights won, four hazards failed, no defeat.
+
+What works: the opening, cutscenes, Spare/Finish, the potion dialog, and the elite (The Wrecker) as a fight with a real choice.
+
+What does not: the difficulty has a cliff. Nine normal fights never cost more than 6 VITAE (F03); the elite then cost 82% (F14). Normal fights against WARD foes are long and safe (F11), drawn from the same four foes (F13). Every hazard is failed, though an AI driver against a clock proves little (F05).
+
+Reading the game is the main friction: missed dice (F01), a hand that hides its own text (F02), keywords with no help on rewards (F04), blind cache and village choices (F06, F07), level up with COMMIT off screen (F09), an unequipped purchase (F12). One real bug: a harmless audio error shown as a crash (F08).
+
+All of this is one deck, one playstyle, one road. No tuning conclusion yet.
 
 ## Findings so far
 
@@ -17,7 +25,7 @@ Series 1 is running. One tester (01-defender-a) is seventeen stops in, level 4, 
 | F02 | Hand overlap hides text, mis-grabs | 3 | 60 | S1: 01 |
 | F03 | Nine fights, none over 6% VITAE lost | 3 | 55 | S1: 01 |
 | F04 | Reward keywords have no help | 2 | 55 | S1: 01 |
-| F05 | Hazards failed under the clock (3 of 3) | 2 | 35 | S1: 01 |
+| F05 | Hazards failed under the clock (4 of 4) | 2 | 40 | S1: 01 |
 | F06 | Cache choice is blind | 2 | 65 | S1: 01 |
 | F07 | Village buttons show no prices | 2 | 65 | S1: 01 |
 | F08 | Audio error shown as "previous session crashed" | 3 | 85 | S1: 01 |
@@ -26,6 +34,8 @@ Series 1 is running. One tester (01-defender-a) is seventeen stops in, level 4, 
 | F11 | WARD turns make long, safe fights | 2 | 40 | S1: 01 |
 | F12 | Bought weapon is not equipped, unsaid | 2 | 50 | S1: 01 |
 | F13 | Same four foes fill nine fights | 2 | 45 | S1: 01 |
+| F14 | Cliff: normal fights cost nothing, the elite 82% of VITAE | 3 | 45 | S1: 01 |
+| F15 | Help popup close sits next to END | 3 | 45 | S1: 01 |
 
 ## Pitches, ranked
 
@@ -38,15 +48,15 @@ Both rest on one tester and one clear picture each. F01, F02, F04, F06, F07 wait
 
 ## Testers read so far
 
-S1: 01-defender-a (5 fights, 2 hazards, cache, village, level 2; 107 shots, 11 opened).
+S1: 01-defender-a (10 fights, 4 hazards, 2 villages, level 5; 212 shots, 13 opened). The tester discloses a shell loop used only to open and close map panels to read node names; it chose nothing, so no fight row is excluded.
 
 ## Evidence commit last read
 
-`fcfbe55` (2026-12-25 07:59 UTC).
+`e6b7cae` (2026-12-25 08:15 UTC).
 
 ## Still unknown
 
-Everything past the second fight: elites, hazards, shop, rest, the Saint, every deck type but one, and whether VITAE refills between fights.
+Why 23 of 24 testers have not pushed. Every deck type but one. Whether a person fails hazards. Whether the elite cost holds for another deck or another line of play. The Saint. Defeat and retry flow.
 
 ## How this is kept
 
