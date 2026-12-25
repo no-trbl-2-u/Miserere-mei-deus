@@ -47,3 +47,6 @@ HEART again (8->9).
 
 ## 16. Level 4 point
 HEART (9->10). Normals die in 5-7 turns with THORNS + VULNERABLE; kept same line.
+
+## 17. Harbour Town village
+Removed one Blow (5 sh); gear (Bloodward Mail, Flame Guard, Harness; 40 sh) fit nothing. Rest skipped (173/176). Meant to visit the Blacksmith but its button is covered by TAKE THE ROAD on a small screen.

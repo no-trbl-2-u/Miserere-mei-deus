@@ -28,3 +28,5 @@
 21. Relic screen: title "Bleeding Signet" runs into the frame at 360 wide ("Signec"). Sev 1. shot 132.
 22. Quest turn-in: after wearing the relic the page is long; ACCEPT sits below the fold with no scroll hint (needed a drag). Sev 2. shot 134.
 23. Relic names clipped by the frame at 360 ("Ruby Signet" reads "Signec"). Sev 1.
+24. VILLAGE, sev 3: on 360x740 the BLACKSMITH button sits under TAKE THE ROAD (needs a 77px scroll with no cue). A tap on the visible BLACKSMITH area left the village; the Anvil was lost for this visit. shot 140. Fix: don't overlap the footer button; show scroll fade.
+25. Shop: removed card message and next price are clear (delight). Card list to remove runs below the fold (506px scroll). Sev 1. shot 143.
