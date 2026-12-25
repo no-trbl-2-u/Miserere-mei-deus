@@ -6847,3 +6847,4 @@
 {"t":"2026-12-25T14:27:09.440Z","screen":"/chapter-complete","action":"note","text":"chapter 1 finished"}
 {"t":"2026-12-25T14:27:15.441Z","screen":"/chapter-complete","action":"wait","args":["6000"]}
 {"t":"2026-12-25T14:27:15.538Z","screen":"/chapter-complete","action":"shot","args":["chapter-1-end"],"file":"shots/146-chapter-1-end.webp"}
+{"t":"2026-12-25T14:27:34.090Z","screen":"/chapter-complete","action":"stop"}
