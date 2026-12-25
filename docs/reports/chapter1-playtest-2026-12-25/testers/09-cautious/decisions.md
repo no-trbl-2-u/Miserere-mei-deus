@@ -18,3 +18,6 @@
 | 14 | level up: +1 Heart, Body or Mind | Body (+12 max Vitae) | only Body showed a survival gain | 160/170 | yes |
 | 15 | Bilge-Stalker (level 5, 105): ENTER or WITHDRAW | enter | full health, thorns deck | won, 162/170 | yes |
 | 16 | reward: three sacrifice cards or nothing | nothing | cautious: no paying Vitae | - | yes |
+| 17 | Brine-Widow: spare dice | Word and Blows powered, Brimming for guard | stacked Vulnerable makes small Blows count | win, 152 Vitae | yes |
+| 18 | reward: Quiet Breath, Rummage, Overgrowth | Quiet Breath | heal and draw | pending | pending |
+| 19 | Tolliver Pease at the River Bridge | listened, left | no fight, shows a later quest | quest "The Saint Beneath" previewed | yes |
