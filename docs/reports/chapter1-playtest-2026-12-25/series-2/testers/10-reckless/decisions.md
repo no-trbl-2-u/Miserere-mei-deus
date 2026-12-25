@@ -13,3 +13,4 @@
 - Fight8 mercy: Finish. Reward: took second Double-Edged (only attack in 7 rewards). Level 4 point: BODY. Would repeat.
 - Cliff Road rest: REST (heal 49 free) vs UPGRADE. Picked upgrade (persona never rests): Uneven Trade 17->24 DEAL. Would repeat only if VITAE > 50%.
 - Elite reward (Absolve at Dawn / Open Vein / Steady Pulse, or random upgrade): took Open Vein. Level 5 point: BODY.
+- Fight10 reward: Mended Wrath / Grim Resolve / Raised Stakes. Took nothing: deck must stay dense.
