@@ -2186,3 +2186,11 @@
 {"t":"2026-12-25T17:38:38.392Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:38:38.392Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:38:41.647Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:38:47.581Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:38:49.826Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:38:51.937Z","screen":"/exploration","action":"shot","args":["map","after-elite"],"file":"shots/076-map-after-elite.webp"}
+{"t":"2026-12-25T17:38:51.996Z","screen":"/exploration","action":"tap","args":["258","417"]}
+{"t":"2026-12-25T17:38:53.665Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:38:56.238Z","screen":"/exploration","action":"note","text":"Fishermen Camp"}
+{"t":"2026-12-25T17:38:56.363Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:38:59.581Z","screen":"/cutscene","action":"wait","args":["2500"]}
