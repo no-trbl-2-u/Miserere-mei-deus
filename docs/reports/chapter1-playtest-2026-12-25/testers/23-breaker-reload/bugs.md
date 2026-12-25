@@ -14,3 +14,19 @@
 
 B1 also happens on a node arrival cutscene (Gallows Crossroads, shot 019): 2/2.
 Follow-up on B2: travelling back to the Gallows Crossroads later gave no fight; XP stayed 0/70. The encounter is consumed for free. SEEN (log 08:53-08:55, shot 024).
+Note on B1: Journal > Story "The one lamp" holds a one-paragraph summary, so the premise can be re-read (shot 025).
+
+## B3. SKIP on an arrival cutscene drops the fight (severity 4). SEEN
+- Steps: travel to a battle node, press SKIP on the arrival text.
+- Expected: the encounter screen.
+- Actual: the map, no fight (Field Road 1/1, South Fork 1/1). Tapping through the same text does show the fight (South Fork after reopen + Continue). Shots 022, 026. log 08:53:05 and 08:56.
+- After Reopen the skipped South Fork text came back; after walking on (Field Road) it never did.
+
+## B4. Mid-fight reload restarts the whole fight (severity 2). SEEN
+- Reload with a staged card, and at start of turn 2: back to ENTER COMBAT, both sides at full, same hand and dice. Text "The fight begins again. What was done before is undone." (shots 030, 032). 2/2.
+- Intended message, but it is a free retry: a bad line costs nothing, and the deal repeats so it can be rehearsed. Fix: resume the turn, or charge something / reseed.
+
+## B5. Reload on the victory screen loses the card reward (severity 4). SEEN
+- Steps: win a fight, on "Add a card to your deck" reload.
+- Expected: reward screen returns.
+- Actual: map. XP (+14) and 6 shillings kept, card pick gone, deck still 10 (shots 035 to 039). 1/1 so far.
