@@ -13,3 +13,7 @@
 ## How the plan changed
 - Camp-first route held until the Paid Key; then 1.5 h of the last 2 went on finding where to take it.
 - Deck settled on thorns (Rose Wrap+) and leech; guard cards mattered less.
+
+## Second pass (sent back once by the lead)
+- 14:26 to 14:35 UTC, total 3.1 h. Continued the save; walked to the windmill; zoomed fully out. Keep road still sealed. Ended: stuck.
+- Screenshots: 151, one over the 150 cap.
