@@ -3474,3 +3474,22 @@
 {"t":"2026-12-25T13:05:44.845Z","screen":"/hazard","action":"shot","args":["hazard","switchbacks-result"],"file":"shots/096-hazard-switchbacks-result.webp"}
 {"t":"2026-12-25T13:05:49.912Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
 {"t":"2026-12-25T13:05:52.914Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:05:57.725Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:06:00.232Z","screen":"/exploration","action":"tap","args":["211","294"]}
+{"t":"2026-12-25T13:06:02.608Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:06:03.236Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:06:05.281Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:06:09.011Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:06:09.169Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T13:06:10.815Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:06:12.745Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:06:12.783Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T13:06:16.014Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:06:16.134Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T13:06:18.818Z","screen":"/cache","action":"shot","args":["cache","watchtower"],"file":"shots/097-cache-watchtower.webp"}
+{"t":"2026-12-25T13:06:18.818Z","screen":"/cache","action":"note","text":"spender takes the pay"}
+{"t":"2026-12-25T13:06:18.840Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T13:06:22.068Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:06:22.201Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T13:06:24.394Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T13:06:27.364Z","screen":"/exploration","action":"wait","args":["2000"]}
