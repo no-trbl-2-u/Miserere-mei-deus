@@ -1,0 +1,14 @@
+# UX (severity 1-4)
+
+1. **Character select** | Expected: long-press or tap the relic (Suppliant's Ring) to read it. Happened: nothing. Sev 2. shots/005. Fix: relic text on tap/hold. SEEN.
+2. **Fight board, no usable die** | Expected: releasing a dragged card stages it (as with a die), so I can read APPLY / SCRAP. Happened: card plays at once on release; my drag of Rose Wrap (a Global that costs 3 VITAE per turn) was played unintentionally. Sev 3. log.jsonl 2026-12-25 ~16:5x, fight 1. Fix: always stage first, or require APPLY for cards with a cost. SEEN.
+
+## Delights
+- Prologue and place text are strong; every node reads like a story.
+- Tapping a keyword (LEECH, THORNS) opens a gloss in the deck screen.
+3. **Fight board, SCRAP** | The hint says "drag a card onto SCRAP for Conviction" but no SCRAP target is visible on the board while no card is held; my drags to the discard pile (no effect) and to the Conviction pill (played the card) failed. Sev 3. shots/018 area, log.jsonl fight 1 turn 2. Fix: draw a labelled SCRAP zone. SEEN.
+4. **Momentum wheel** | After mind (Word), heart (Siphon on gold die), body (Fever on red die) the wheel showed two lit nodes and no surge. The icons alone do not say which colours counted. Sev 2. Fix: name the colours, say why it reset. SEEN (cause GUESS).
+5. **Card detail after reward** | Reward screen says "Merciful set", but Brimming's long-press detail footer says "Blood Price trial card, Misc sub-lane". Sev 2. shots/025. Fix: footer should name the set the screen names. SEEN.
+
+## More delights
+- Long-press a reward card shows FREE and PAID lines and keyword glosses; excellent for a reader. Not discoverable: nothing says long-press. (Sev 2.)
