@@ -47,3 +47,6 @@ Shop: cards mostly spend own VITAE; bought nothing. Gear 40 each; kept money. Sm
 
 ## Back Lanes hazard
 Plan: Read the Wind (make blank die yellow), powered cards to reach Force 18, Escape 4. Escape met; Force 12/18 when time ran low. -4 VITAE, +5 XP, 2 potions. Would do again with the rules known.
+
+## Upper Town, Coralback
+Guard plus thorns plus vulnerable. 9 turns. Finish chosen to read the other branch ("The crown goes grey."). Got card reward and level 3. Card: second Studded Guard.

@@ -42,3 +42,5 @@
 31. SEEN shots/092, hazard result. 60s hazard: rules in 3 lines; APPLY, FREE, die conversion and which die fits which card are not learnable inside the timer. I fell short (12/18). Sev 3. Fix: untimed first hazard.
 32. SEEN. Cards overlap hazard buttons; APPLY taps gave no visible feedback. Sev 2.
 33. SEEN hazard result. "FELL SHORT" still grants +5 XP and two Greater Healing Potions. GUESS: unintended generosity or just unclear. Sev 1.
+34. SEEN. Upper Town cutscene sets up "a grandmother ... has come back up the hill changed" and the fight is the same "Coralback" crab seen three times. GUESS: intended transformation, but it reads as a reused enemy. Sev 2.
+35. SEEN. Honed dice: all four dice lit next fight. Delight, clear payoff.
