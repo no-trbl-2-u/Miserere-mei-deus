@@ -98,3 +98,5 @@
 - Reward header "Merciful set, 2 of 3: one card from Merciful." (SEEN log): the word "set" is not explained on the reward screen. Severity 2.
 - Treasure "Take a card / Take the goods" (Pier End, SEEN log): neither option states what you get (no card name, no shilling amount) before TAKE. Severity 2.
 - Shop gear (Harbour Town, SEEN log): "Bulwark Mace: DEAL +2 while GUARD holds · Special: GUARD 6" does not say what a Special is or when it fires. No comparison with the worn weapon. Severity 2.
+- Weapon reward (Siphoning Blade, SEEN log, Lighthouse): says it "takes off Opening Blade" but does not show what Opening Blade does; "Your special heals 4" does not say what the special is. Severity 3. Fix: old and new side by side.
+- Delight: the warden of the lighthouse (log of thirty years, "Remark the hand") is strong writing.
