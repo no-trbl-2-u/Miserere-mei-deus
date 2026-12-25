@@ -235,6 +235,7 @@ push, so it rides the PR.
 ```bash
 git fetch origin main
 git worktree add -b "loop/plot-<slug>" ../miserere-wt/plot-<slug> origin/main
+cd ../miserere-wt/plot-<slug>   # the rest runs here: pr-retro.mjs reads the checkout it sits in
 # or, from a clean checkout: git switch -c "loop/plot-<slug>" origin/main
 # the spec and the pending file (roadmap row, Held lines) here
 git add plan/<NN>-<slug>.md plan/pending/plot-<slug>.md
