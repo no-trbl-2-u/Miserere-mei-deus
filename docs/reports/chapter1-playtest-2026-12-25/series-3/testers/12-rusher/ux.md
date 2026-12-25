@@ -1,0 +1,8 @@
+# UX
+1. [sev 2] Map: tapping a node you cannot reach seems to do nothing; the reason shows only briefly inside the quest bar at the bottom. Expected: message at the node or a lasting toast. SEEN shots/015-node-west-instant.webp. Fix: show the reason next to the node.
+2. [sev 2] Map: a road line appears to join the windmill to the green node to the west, but no road reaches it. SEEN shots/010-map-centred.webp, 015. Fix: draw only usable roads from the current node differently. (Cause is a GUESS.)
+3. [sev 3] Combat: releasing a card high on the board spends a die and plays the PAID line without APPLY. Expected: stage only. SEEN shots/024-fight1-t4b.webp (Word landed as 35% for 2 turns after one drag; log.jsonl). Fix: always stage; play only on APPLY.
+
+## Delights
+- Victory line with its own story text (shots/030).
+- "No die matches your hand" prompt is clear (shots/022).
