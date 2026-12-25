@@ -30,3 +30,4 @@
 28. Wrecker drop Siphoning Blade: satchel, kept Opening Blade (+2 Conviction special feeds Open Hand).
 29. Reward: second Steady Pulse over Open Vein / Blood for Blood.
 30. Lighthouse: accepted The Paid Key; duplicate Siphoning Blade to satchel.
+31. Harbour Town before the boss. Options: walk on / rest, smith, shop. Picked: smith (Steady Pulse+ to ++, temper heart/body/mind, hone gold die x3) and rest (6 shillings, 171 to 188). Why: money has no use after the boss; the fight will be long, per-turn heal matters. Happened: first smith pass was lost by leaving with "LET THE COALS DIE"; redone, 65 shillings left. Again: yes, and leave via TAKE THEM AND GO. Skipped Boat-Breaker's Door and Humbling Rod: would replace the Opening Blade.
