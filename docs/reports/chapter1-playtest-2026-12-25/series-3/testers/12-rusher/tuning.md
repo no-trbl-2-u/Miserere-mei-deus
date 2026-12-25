@@ -7,3 +7,4 @@
 - Wreck hazard: 60s is comfortable once cards are read; margin zero. SEEN shots 087-091.
 - Cave Choir (elite, row 6): easy. Rose Wrap permanent THORNS (31 by turn 5) took 70 VITAE in one foe turn. Permanent THORNS with +3 per turn looks overtuned. SEEN shots 105-108.
 - Brine-Widow (row 7): Rose Wrap THORNS 5/turn + Thorn Lash reached 32; the foe died to reflected damage. Too easy. SEEN shots 120-128.
+- Back Lanes hazard: failing cost 1 VITAE and still gave 13 XP + 2 greater potions. Failure looks almost as good as success. SEEN log 17:4x.
