@@ -12,4 +12,5 @@ stop,level,health,money,deck,relics_and_gear
 "long pier",3,"170/170",75,"15","potion; Opening Blade, Bracing Coat, Suppliant ring; HEART 9 BODY 3 MIND 5"
 "pier end (cache)",3,"170/170",83,"15","potions: Greater, 2x Healing; grey gear + ring"
 "cove (before sea cave)",3,"170/170",83,"15","potions Greater+2x Healing; grey gear + ring"
-"sea cave (elite won)",4,"?/?",98,"16 (+Steady Pulse)","potions Greater+2x Healing; grey gear + ring; HEART up"
+"sea cave (elite won)",4,"170/176",98,"16 (+Steady Pulse)","potions Greater+2x Healing; grey gear + ring; HEART up"
+"fishermen camp (quest 1 done)",4,"170/176",98,"16","Ruby Signet worn (+5 heart, Owed in Blood), Suppliant ring, grey weapon+armor; 3 potions"

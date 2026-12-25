@@ -2023,3 +2023,33 @@
 {"t":"2026-12-25T17:47:54.022Z","screen":"/character","action":"wait","args":["900"]}
 {"t":"2026-12-25T17:47:54.419Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
 {"t":"2026-12-25T17:47:57.783Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:48:04.567Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:48:06.885Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:48:07.045Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:48:09.859Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:48:10.203Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:48:12.590Z","screen":"/exploration","action":"tap","args":["258","417"]}
+{"t":"2026-12-25T17:48:15.423Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:48:17.290Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:48:22.012Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:48:24.372Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:48:25.790Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:48:25.836Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:48:27.253Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:48:27.303Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:48:28.720Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:48:28.771Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:48:30.189Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:48:30.236Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:48:31.654Z","screen":"/cutscene","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:48:31.703Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:48:35.422Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:48:37.041Z","screen":"/quest","action":"shot","args":["quest","step1-turnin"],"file":"shots/061-quest-step1-turnin.webp"}
+{"t":"2026-12-25T17:48:37.139Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T17:48:41.864Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:48:44.359Z","screen":"/item-reward","action":"shot","args":["reward","ruby-signet"],"file":"shots/062-reward-ruby-signet.webp"}
+{"t":"2026-12-25T17:48:44.359Z","screen":"/item-reward","action":"note","text":"wear: +5 heart boosts THORNS/LEECH; opens Blood Price rewards"}
+{"t":"2026-12-25T17:48:44.412Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T17:48:49.142Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:48:52.160Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T17:48:55.880Z","screen":"/quest","action":"wait","args":["3000"]}

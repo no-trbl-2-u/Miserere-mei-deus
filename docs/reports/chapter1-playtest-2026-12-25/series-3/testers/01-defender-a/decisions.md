@@ -43,3 +43,5 @@
 - Options: hold Shed for later vs early. Played Shed PAID on turn 2 with 4 cards (THORNS 16), then Rose Wrap PAID (permanent THORNS, costs 3 VITAE/turn), stacked LEECH with Siphon, guards from FREE lines. Won in about 17 turns, ended near full. Would repeat.
 ## D22 Reward 8 and level 4
 - Absolve at Dawn, Blood for Blood (SACRIFICE), Steady Pulse (heal 2/5 per turn). Took Steady Pulse. Level point HEART.
+## D23 Ruby Signet
+- WEAR over satchel: +5 heart scales THORNS/LEECH/VULNERABLE; cost: signature is SACRIFICE-based (unused) and it adds Blood Price cards to reward offers.
