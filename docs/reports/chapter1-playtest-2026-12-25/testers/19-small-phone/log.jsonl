@@ -3441,3 +3441,45 @@
 {"t":"2026-12-25T10:38:31.664Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T10:38:31.796Z","screen":"/exploration","action":"shot","args":["map","after-manor"],"file":"shots/205-map-after-manor.webp"}
 {"t":"2026-12-25T10:38:31.852Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:38:42.574Z","screen":"/exploration","action":"tap","args":["149","282"]}
+{"t":"2026-12-25T10:38:45.368Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:38:45.588Z","screen":"/exploration","action":"shot","args":["map","preview-manor"],"file":"shots/206-map-preview-manor.webp"}
+{"t":"2026-12-25T10:38:45.637Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:38:48.110Z","screen":"/exploration","action":"note","text":"Walled Manor village: rest and clear scars"}
+{"t":"2026-12-25T10:38:48.331Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:38:53.047Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:38:53.084Z","screen":"/cutscene","action":"tap","args":["90","400"]}
+{"t":"2026-12-25T10:38:55.604Z","screen":"/cutscene","action":"wait","args":["1800"]}
+{"t":"2026-12-25T10:38:55.635Z","screen":"/cutscene","action":"tap","args":["90","400"]}
+{"t":"2026-12-25T10:38:58.156Z","screen":"/village","action":"wait","args":["1800"]}
+{"t":"2026-12-25T10:38:58.197Z","screen":"/village/rest","action":"tap","args":["90","400"]}
+{"t":"2026-12-25T10:39:00.724Z","screen":"/village/rest","action":"wait","args":["1800"]}
+{"t":"2026-12-25T10:39:00.754Z","screen":"/village/rest","action":"tap","args":["90","400"]}
+{"t":"2026-12-25T10:39:03.271Z","screen":"/village/rest","action":"wait","args":["1800"]}
+{"t":"2026-12-25T10:39:03.297Z","screen":"/village/rest","action":"tap","args":["90","400"]}
+{"t":"2026-12-25T10:39:07.018Z","screen":"/village/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:39:07.069Z","screen":"/village/rest","action":"shot","args":["town","manor"],"file":"shots/207-town-manor.webp"}
+{"t":"2026-12-25T10:39:08.917Z","screen":"/village/rest","action":"note","text":"Rest 6 shillings"}
+{"t":"2026-12-25T10:39:08.960Z","screen":"/village/rest","action":"tap","args":["180","223"]}
+{"t":"2026-12-25T10:39:12.678Z","screen":"/village/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:39:12.744Z","screen":"/village/rest","action":"tap","args":["BACK TO THE VILLAGE"]}
+{"t":"2026-12-25T10:39:15.966Z","screen":"/village","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:39:16.024Z","screen":"/village","action":"shot","args":["town","manor-hall"],"file":"shots/208-town-manor-hall.webp"}
+{"t":"2026-12-25T10:39:16.082Z","screen":"/village","action":"look","args":[]}
+{"t":"2026-12-25T10:39:18.569Z","screen":"/village/shop","action":"tap","args":["SHOP"]}
+{"t":"2026-12-25T10:39:22.290Z","screen":"/village/shop","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:39:22.357Z","screen":"/village/shop","action":"shot","args":["town","manor-shop"],"file":"shots/209-town-manor-shop.webp"}
+{"t":"2026-12-25T10:39:22.373Z","screen":"/village/shop","action":"tap","args":["320","85"]}
+{"t":"2026-12-25T10:39:24.599Z","screen":"/village/shop","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:39:24.673Z","screen":"/village/shop","action":"shot","args":["town","manor-shop-gear"],"file":"shots/210-town-manor-shop-gear.webp"}
+{"t":"2026-12-25T10:39:28.017Z","screen":"/village/shop","action":"note","text":"Remove a Ward (10): thin the deck"}
+{"t":"2026-12-25T10:39:28.052Z","screen":"/village/shop","action":"tap","args":["REMOVE A CARD"]}
+{"t":"2026-12-25T10:39:31.271Z","screen":"/village/shop","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:39:31.332Z","screen":"/village/shop","action":"tap","args":["Ward"]}
+{"t":"2026-12-25T10:39:34.559Z","screen":"/village/shop","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:39:34.644Z","screen":"/village/shop","action":"shot","args":["town","manor-removed"],"file":"shots/211-town-manor-removed.webp"}
+{"t":"2026-12-25T10:39:34.690Z","screen":"/village/shop","action":"tap","args":["LEAVE THE SHOP"]}
+{"t":"2026-12-25T10:39:38.416Z","screen":"/village","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:39:38.489Z","screen":"/village","action":"tap","args":["TAKE THE ROAD"]}
+{"t":"2026-12-25T10:39:43.313Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:39:43.462Z","screen":"/exploration","action":"look","args":[]}
