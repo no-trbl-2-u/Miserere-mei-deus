@@ -799,3 +799,40 @@
 {"t":"2026-12-25T17:07:03.649Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:07:03.649Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:07:07.145Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:07:12.916Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:07:15.250Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:07:15.735Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:07:17.862Z","screen":"/exploration","action":"tap","args":["92","424"]}
+{"t":"2026-12-25T17:07:20.179Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:07:22.647Z","screen":"/exploration","action":"note","text":"High Pass treasure"}
+{"t":"2026-12-25T17:07:23.013Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:07:27.742Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:07:27.887Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T17:07:30.035Z","screen":"/cutscene","action":"shot","args":["cutscene","high-pass"],"file":"shots/038-cutscene-high-pass.webp"}
+{"t":"2026-12-25T17:07:30.077Z","screen":"/cutscene","action":"tap","args":["195","640"]}
+{"t":"2026-12-25T17:07:32.014Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:07:32.229Z","screen":"/cutscene","action":"tap","args":["195","640"]}
+{"t":"2026-12-25T17:07:34.167Z","screen":"/cache","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:07:34.314Z","screen":"/cache","action":"tap","args":["195","640"]}
+{"t":"2026-12-25T17:07:36.550Z","screen":"/cache","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:07:38.108Z","screen":"/cache","action":"shot","args":["cache","high-pass"],"file":"shots/039-cache-high-pass.webp"}
+{"t":"2026-12-25T17:07:38.109Z","screen":"/cache","action":"note","text":"goods this time"}
+{"t":"2026-12-25T17:07:38.136Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T17:07:41.862Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:07:44.258Z","screen":"/cache","action":"shot","args":["cache-goods","bulwark-mace"],"file":"shots/040-cache-goods-bulwark-mace.webp"}
+{"t":"2026-12-25T17:07:44.360Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:07:48.513Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:07:48.802Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T17:07:51.763Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:07:52.269Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T17:07:54.796Z","screen":"/inventory","action":"drag","args":["195","750","195","350","300"]}
+{"t":"2026-12-25T17:07:56.523Z","screen":"/inventory","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:07:57.119Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T17:07:59.445Z","screen":"/inventory","action":"drag","args":["195","620","195","700","300"]}
+{"t":"2026-12-25T17:08:01.207Z","screen":"/inventory","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:08:04.381Z","screen":"/inventory","action":"note","text":"Mace over Blade: I never spend Conviction; GUARD 6 on a BOON is usable"}
+{"t":"2026-12-25T17:08:04.438Z","screen":"/inventory","action":"tap","args":["76","588"]}
+{"t":"2026-12-25T17:08:06.920Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:08:10.793Z","screen":"/inventory","action":"shot","args":["satchel","mace-equip"],"file":"shots/041-satchel-mace-equip.webp"}
+{"t":"2026-12-25T17:08:11.064Z","screen":"/inventory","action":"tap","args":["EQUIP"]}
+{"t":"2026-12-25T17:08:13.449Z","screen":"/inventory","action":"wait","args":["1500"]}

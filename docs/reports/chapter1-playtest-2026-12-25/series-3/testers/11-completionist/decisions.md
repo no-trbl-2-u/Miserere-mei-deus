@@ -34,3 +34,6 @@
 ## D10 Walk back and Foothills
 - Walled Manor is a dead end (only the Manor Road). Walked back one hop at a time to South Fork, took Foothills.
 - Hazard 19 on 60s: powered Iron Grip (red) and Sure Footing (gold), 17/19, FELL SHORT 89%: -1 VITAE, +3 XP, potion. Again: yes, near-miss cost nothing.
+
+## D11 High Pass cache and Bulwark Mace
+- Took goods (+potion, mace, 6 shillings) over a card. Equipped mace over Opening Blade: GUARD 6 on a boon beats Conviction I never spend. Again: yes.
