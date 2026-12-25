@@ -2862,3 +2862,25 @@
 {"t":"2026-12-25T10:05:08.526Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:05:10.715Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T10:05:11.115Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:05:15.745Z","screen":"/exploration","action":"tap","args":["208","336"]}
+{"t":"2026-12-25T10:05:17.814Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:05:20.217Z","screen":"/exploration","action":"note","text":"Old Watchtower treasure"}
+{"t":"2026-12-25T10:05:20.451Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:05:25.166Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:05:25.296Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T10:05:27.384Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:05:29.603Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:05:29.630Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:05:33.348Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:05:33.413Z","screen":"/cache","action":"shot","args":["treasure","watchtower"],"file":"shots/122-treasure-watchtower.webp"}
+{"t":"2026-12-25T10:05:33.500Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:05:35.671Z","screen":"/cache","action":"note","text":"Deck builder: take a card (maybe Elementalist) over shillings"}
+{"t":"2026-12-25T10:05:35.691Z","screen":"/cache","action":"tap","args":["316","413"]}
+{"t":"2026-12-25T10:05:38.914Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:05:38.970Z","screen":"/cache","action":"shot","args":["treasure","card"],"file":"shots/123-treasure-card.webp"}
+{"t":"2026-12-25T10:05:39.054Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:05:43.077Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:05:46.958Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:05:47.168Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:05:49.279Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:05:49.549Z","screen":"/exploration","action":"look","args":[]}

@@ -65,3 +65,6 @@ Entered without using the potion. Status effects seen: hidden intents, YOUR INFE
 
 ## 22. Tower Switchbacks hazard (75 s, Force+Escape 17)
 Played Sure Footing with a die first for the extra draw, then free cards, then dice on the highest powered values. 17/17 with 25 s left. +23 XP, two potions, +12 shillings. Again: yes, this order.
+
+## 23. Old Watchtower: take a card or the pay
+Took the card (deck builder): got Dawn Bulwark (Radiance 10, Guard 5) without choosing. The screen says "Take a card" and gives one unseen. Not Elementalist. Again: pay, 1 unknown card is worse than shillings.
