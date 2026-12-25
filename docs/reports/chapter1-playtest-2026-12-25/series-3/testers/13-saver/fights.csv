@@ -15,3 +15,4 @@ The Wrecker (Lighthouse Path elite),4,10,176,163,9,win (spared),0,"240 HP; LEECH
 The Half-Taken (Keep Causeway elite),4,10,176,176,9,win,0,"264 HP; LEECH 56; level 4->6",hand
 The Saint Beneath (boss, attempt 1),6,10,188,0,61,loss,0,"640 HP; healed by MEND; boss at 45 when Defeat shown; last view VITAE 188/188, cause not shown",hand
 The Saint Beneath (boss, attempt 2),6,10,188,0,60,loss,1,"boss 274 of 640; player 152 VITAE before last END; died on round 60",hand
+The Saint Beneath (boss, attempt 3),6,10,188,0,60,loss,2,"boss 110 of 640 on the last screen read; player 188 VITAE; died on the 60th END",hand

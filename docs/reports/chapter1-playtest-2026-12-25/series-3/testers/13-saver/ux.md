@@ -1,5 +1,7 @@
 # UX
 
+Evidence tags: entries with no screenshot name are SEEN in play (times in log.jsonl), no screenshot cited, except the momentum "card colour" rule and the hazard "wrong colour" cause, which are GUESS.
+
 - [sev 2] Combat: releasing a dragged card with no die playable plays it at once (no APPLY step), so a drag aimed at staging a card can spend it. Seen with Blow/Draw the Fever, turn 1. Fix: always require APPLY, or show a "release to play" ring.
 - [sev 2] Combat: momentum row (heart > body > mind) did not advance after paid "any" cards (Word, Blow) although red then blue dice were used. The rule is not taught on screen. (log turn 2)
 - [delight] Painted encounter and victory prose; LEECH ticking down the foe is satisfying.
@@ -35,3 +37,9 @@
 
 ## Card removal refusal shows an internal id (SEEN, log 2026-12-25 shop)
 - Text: "Refused: Cannot remove 'grey-ward': the deck is at its floor of 10 cards". Severity 2. Fix: use the card name; grey out REMOVE at the floor before payment is attempted.
+
+## Update after attempt 3 (SEEN, shots/137-saint-defeat3.webp)
+- All three boss deaths came on the 60th END (log.jsonl count). No round counter, countdown or cause was on any screen read. The limit itself is a GUESS; severity 4. Fix: show "round N of 60" and name it on the Defeat screen.
+- [sev 3] SEEN: "tangled, the next cards cannot use their FREE line" appears only after a card is staged. Fix: show the state on the hand before the drag.
+- [delight] SEEN: the boss defeat line and the damage-by-card table.
+- [delight] SEEN: honing MISS faces at 3 shillings is a clear, cheap, felt upgrade (shots dated near 19:19).

@@ -59,3 +59,16 @@
 ## 19. After two boss losses (round 60 both times): spend
 - Options: retry unchanged; spend shillings on deck and dice.
 - Picked: swap Ward, Ward+ for Cornered, Loose the Barbs (the 10-card floor blocks a plain cut); Hone 9 MISS faces (27 sh); upgrade one Blow (5 sh); inn (24 sh). Saver broke habit: a third loss ends the run.
+
+## 20. Third boss attempt
+- Options: stop, or retry with the new deck and dice.
+- Picked: retry. Lost on round 60, boss at 110 (best race: 530+ of 640 dealt before healing is counted out).
+- Again: yes to honing; buy more damage earlier.
+
+## How to play Chapter 1 my way
+1. Follow the quest chain. Spare for shillings.
+2. LEECH wins the road: keep Siphon and Draw the Fever landing before the last one runs out; it stacks.
+3. Do not press Open Hand (Suppliant's Ring): it heals the foe.
+4. At the first smith, hone MISS faces (3 shillings each). Do it before the boss, not after two deaths.
+5. Heal at the Harbour Town inn (6 per 47). Step out and back to rest again.
+6. Boss: you have 60 rounds. Spend every die on damage. Guard cards are dead weight; swap them for damage cards (10-card floor: buy first, then remove).
