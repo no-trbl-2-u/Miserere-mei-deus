@@ -2605,3 +2605,28 @@
 {"t":"2026-12-25T12:42:24.203Z","screen":"/exploration","action":"tap","args":["◎"]}
 {"t":"2026-12-25T12:42:26.573Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T12:42:26.864Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:42:30.265Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:42:32.701Z","screen":"/exploration","action":"tap","args":["76","370"]}
+{"t":"2026-12-25T12:42:35.622Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:42:35.935Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:42:38.061Z","screen":"/exploration","action":"note","text":"Cliff Road rest: the dark tower ahead"}
+{"t":"2026-12-25T12:42:38.352Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:42:43.090Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:42:43.188Z","screen":"/rest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:42:47.911Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:42:47.983Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:42:49.838Z","screen":"/rest","action":"note","text":"full VITAE: upgrade"}
+{"t":"2026-12-25T12:42:49.890Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T12:42:53.120Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:42:53.228Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:42:55.429Z","screen":"/rest","action":"tap","args":["43","564"]}
+{"t":"2026-12-25T12:42:57.681Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:42:57.754Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:43:01.235Z","screen":"/rest","action":"note","text":"Rose Wrap+ : THORNS 3->4, persistent boss damage"}
+{"t":"2026-12-25T12:43:03.330Z","screen":"/rest","action":"drag","args":["195","666","195","666","2000"]}
+{"t":"2026-12-25T12:43:07.556Z","screen":"/rest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:43:07.691Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:43:12.578Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:43:13.054Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T12:43:15.426Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:43:15.698Z","screen":"/exploration","action":"look","args":[]}
