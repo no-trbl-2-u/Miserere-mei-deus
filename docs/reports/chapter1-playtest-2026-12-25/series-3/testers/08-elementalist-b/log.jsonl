@@ -514,3 +514,6 @@
 {"t":"2026-12-25T16:59:58.226Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T16:59:58.229Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:00:01.623Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:00:10.727Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:00:12.620Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:00:12.903Z","screen":"/exploration","action":"shot","args":["map","quay"],"file":"shots/033-map-quay.webp"}
