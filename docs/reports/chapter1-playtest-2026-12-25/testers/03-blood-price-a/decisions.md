@@ -25,3 +25,12 @@
 ## 8. Card reward 3
 - Options: Call Back a Kindness, Collect the Debt (LEECH 1 per 10 VITAE missing), Feeding Mark.
 - Picked: Collect the Debt. Why: first card that pays off lost VITAE. Again: yes, though I rarely lose VITAE so far.
+
+## 9. Fight 4, Coralback (L4, 93)
+- Vulnerable, Rose Wrap, leech, Thornwall with a die when thorns were high (guard = 2x thorns, up to 39). Win in 7 turns, VITAE never under 155. Again: yes; the thorns plan is very safe.
+
+## 10. Card reward 4
+- Options: Hastened Reckoning, Rose Wrap (second copy), Prickly Resolve. Picked Rose Wrap: it is the only VITAE-cost card.
+
+## 11. Level 2
+- Heart, Body or Mind. Picked Heart (Rose Wrap and Siphon take a heart die; +6 max VITAE).

@@ -17,3 +17,6 @@
 
 9. [sev 3] Momentum: I could not tell what colour a card counts as. Rose Wrap (heart die), Draw the Fever (body die), Word (mind die) lit only two nodes, no surge. The popup says HEART, BODY, MIND but cards show no stance colour. SEEN shots/046-fight3-surge.webp, log fight 3 turn 3. GUESS: momentum reads card colour, not die colour.
 10. [sev 1] Delight: the Thornwall inspect screen explains the corner hexagon numbers ("TWO HEXAGONS"); ux #2 is only true of cards without that note. SEEN shots/044-fight3-thornwall-inspect.webp.
+
+11. [sev 2] Level-up: the COMMIT button sits below the fold with nothing showing the page scrolls; I believed there was no confirm and tried to leave. SEEN shots/065 and 066 (no COMMIT), 067 (after scrolling).
+12. [sev 1] Staging a card and then a die works, but a card keeps no die if it was not staged first: "no staged card can take this die". Clear message. SEEN log, fight 4.
