@@ -41,3 +41,5 @@
 - West Cliff Road rest: upgraded second choice (see log), full VITAE.
 - Level 9 (from 7, 2 points): Heart +1, Body +1. Half-Taken reward: nothing.
 - Mirror Brooch worn (+5 Mind, Borrowed Light).
+- Pre-boss: drank one Healing Potion (+20).
+- Saint Beneath: LEECH stacking; empty hand before the card-count DANGER; Owed in Blood before PAID SACRIFICE.
