@@ -10,3 +10,4 @@
 - Elite item: Flame Guard kept in satchel; Bracing Coat stays (no INFERNO cards). Would do again: yes.
 - Quest 1 turn-in: double-tap TURN IN paid once. Ruby Signet auto-worn (Owed in Blood).
 - Fight (Brine-Widow) reward: Purifying Light / Forfeit Strike / Rose Wrap. Forfeit Strike: burst damage; LEECH heals SACRIFICE. Would do again: yes.
+- Bilge-Stalker reward: Offer of Peace / Reclaim / Spite Growth. Reclaim: damage + heal, no drawback. Would do again: yes.
