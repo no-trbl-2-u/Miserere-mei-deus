@@ -72,3 +72,6 @@ BODY again (+12 max VITAE, now 182). Would repeat for a tank.
 
 ## 22. Harbour Town (shots/136-152)
 - Shop: bought Bulwark Mace (40, DEAL +2 while GUARD holds, special GUARD 6) over Stormcaller Staff and Wreck-Salvor's Harness: the one plainly Defender item. Bought Thorn Lash (THORNS). Smith: upgraded Riposte (GUARD 8, REFLECT 70%) and honed MIND. No rest (full VITAE). Equipped the mace from the satchel (it does not equip itself). Would repeat all.
+
+## 23. Back Lanes hazard (shots/155-156)
+Put the purple die on Read the Wind first, then staged all four: ESCAPE 4/4 met, FORCE 12/18. Fell short (-4 VITAE, +8 XP, potion). Cards locked in by APPLY cannot take the other dice afterwards; put dice on the big FORCE cards before APPLY.
