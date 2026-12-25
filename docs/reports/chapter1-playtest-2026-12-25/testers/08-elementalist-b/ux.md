@@ -8,3 +8,5 @@
 | 2 | reward | something for my family | 4 rewards in a row offered only "Merciful" | shots/041-reward-fight4-levelup.webp | show the other families or say when they appear |
 | 2 | level-up (390x844) | COMMIT visible | COMMIT is below the fold, no scroll cue; only +/- and reset visible | shots/044-bug-ascend-commit-invisible.webp | pin COMMIT |
 | 3 | level-up | what HEART / BODY / MIND do is stated | no description, tap on a stat shows nothing | shots/043-ascend-open.webp | one line per stat |
+| 3 | hazard | learn the rules before the clock runs | 60-second timer on first hazard; new layout (two meters, APPLY, die reserve) with no practice; timed out at 38 percent | shots/072, 073, 074 | untimed first hazard |
+| 3 | hazard | dragging a die on a card says why it is refused | die drag did nothing, no message; tapping a staged card pulled it back out. Web driver drag, so touch may differ (GUESS) | shots/073-hazard-timer-running.webp | state matching colour, show refusal |

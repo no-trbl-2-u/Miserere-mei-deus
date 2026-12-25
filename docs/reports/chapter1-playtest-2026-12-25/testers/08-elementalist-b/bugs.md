@@ -4,3 +4,4 @@
 3. (withdrawn) Barnacles stay only inside the fight: deck screen after fight 4 shows the 10 starting cards. See tuning.md.
 4. Banked dice add a second row of dice that covers the momentum wheel and the foe. Steps: end turns with unused dice. shots/038-bug-banked-dice-overlap.webp.
 5. Shop remove card shows an internal id: "Refused: Cannot remove 'df-e-09c': the deck is at its floor of 10 cards". Steps: Harbour Town shop, REMOVE A CARD, tap Rose Wrap with a 10-card deck. Expected: card name, and the option disabled up front. SEEN once. shots/061-bug-shop-raw-id.webp. No page error.
+6. False "previous session crashed" banner. Page error "AbortError: The play() request was interrupted by a call to pause()" fires about once per fight (log.jsonl 09:04:07 onward) and after a reload the map shows "previous session crashed - view / copy report". Expected: audio interrupt ignored. shots/070-bug-crash-banner.webp. Web build only seen.
