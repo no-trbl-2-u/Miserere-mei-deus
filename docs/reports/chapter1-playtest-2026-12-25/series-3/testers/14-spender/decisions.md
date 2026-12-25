@@ -35,3 +35,4 @@
 - Walled Manor: spent 80 -> 5: Double-Edged, Blood for Blood, Callus, Repaid in Kind, Lacquer the Plate; removed Blow and Ward. Then could not pay 6 for a bed (scar -7 max stays). Would spend that way again but keep 6.
 - Riverbank: goods over a card (deck already good). +Healing Potion, +6 shillings. Would again.
 - West Cliff Road: rest over free upgrade (boss next). Would again.
+- Half-Taken (elite): Rose Wrap + Don the Brambles globals, Cracking Swing VULNERABLE, then Blood for Blood X=12 (killed from 154). Took a second Blood for Blood. Would again.
