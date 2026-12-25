@@ -62,3 +62,5 @@
 ## D16 Glass-Boy: spare (mercy upgraded Dawn Bulwark). Again: yes.
 ## D17 Siphoning Blade: wear now (heal 3 per deal). Again: yes.
 ## D18 The Paid Key: accept. Again: yes.
+D19. Paid Key turn-in | walk to Abel Corse at the fishermen's camp (GUESS 70: step 1 was turned in there) vs the keep gate | camp | keep road node said "This path is sealed"; no destination named on the quest card | pending | yes
+D20. Sea Cave Tithe-Collector reward | Blood for Blood, Open Vein, Steady Pulse, nothing | nothing | thorns deck already kills; thinner deck | - | yes

@@ -38,3 +38,4 @@ Liked: miss die refused on a card; staged card swaps cleanly; "no die matches yo
 31. "The Paid Key: Ready to turn in" | the card or map says where | no destination anywhere; satchel flavour only; about 10 minutes of map walking to find the keep road | 4 | - | name the place on the quest card and mark its node
 32. Non-adjacent node taps | feedback | nothing happens; on a dense map I tapped dozens of nodes to find which were neighbours | 3 | - | highlight reachable nodes
 33. Hazard: a card with negative value (Turn the Stones) | cannot be staged by accident or can be removed | dragged in with the hand overlap and lowered my total | 2 | - | confirm or easy unstage
+34. Story page (memoir > STORY) | a back or close control, or the bottom nav | neither; the tappable list was empty and I left with the browser back | 3 | log.jsonl 13:33 | add a back button and keep the nav
