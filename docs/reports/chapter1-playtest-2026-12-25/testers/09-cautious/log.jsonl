@@ -3971,3 +3971,39 @@
 {"t":"2026-12-25T10:54:19.370Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:54:23.806Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T10:54:24.357Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:54:30.843Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T10:54:33.775Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:54:34.325Z","screen":"/character","action":"tap","args":["ASCEND"]}
+{"t":"2026-12-25T10:54:37.351Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:54:37.707Z","screen":"/character","action":"tap","args":["354","348"]}
+{"t":"2026-12-25T10:54:39.374Z","screen":"/character","action":"wait","args":["700"]}
+{"t":"2026-12-25T10:54:39.799Z","screen":"/character","action":"tap","args":["354","348"]}
+{"t":"2026-12-25T10:54:41.463Z","screen":"/character","action":"wait","args":["700"]}
+{"t":"2026-12-25T10:54:42.651Z","screen":"/character","action":"drag","args":["195","500","195","300","400"]}
+{"t":"2026-12-25T10:54:44.578Z","screen":"/character","action":"wait","args":["1000"]}
+{"t":"2026-12-25T10:54:45.213Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T10:54:48.608Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:54:48.853Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T10:54:51.253Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:54:51.429Z","screen":"/exploration","action":"note","text":"to the castle"}
+{"t":"2026-12-25T10:54:51.491Z","screen":"/exploration","action":"tap","args":["34","284"]}
+{"t":"2026-12-25T10:54:54.869Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:54:55.347Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:54:57.726Z","screen":"/exploration","action":"shot","args":["map","keep-gate"],"file":"shots/161-map-keep-gate.webp"}
+{"t":"2026-12-25T10:54:58.035Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:55:02.256Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T10:55:02.303Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:55:04.533Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:55:04.572Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:55:06.791Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:55:06.831Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:55:09.050Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:55:09.095Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T10:55:11.817Z","screen":"/quest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:55:11.903Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T10:55:17.910Z","screen":"/quest","action":"shot","args":["npc","serjeant-dunmore-key"],"file":"shots/162-npc-serjeant-dunmore-key.webp"}
+{"t":"2026-12-25T10:55:17.988Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T10:55:21.843Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:55:22.116Z","screen":"/exploration","action":"tap","args":["175","811"]}
+{"t":"2026-12-25T10:55:24.997Z","screen":"/memoir","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:55:25.417Z","screen":"/memoir","action":"driver-error","error":"no visible text \"The harbour light\"","line":"shot npc serjeant-dunmore-key; tap \"LEAVE\"; wait 3000; tap 175 811; wait 2000; tap \"The harbour light\"; wait 2000; shot memoir harbour-light-story; see"}

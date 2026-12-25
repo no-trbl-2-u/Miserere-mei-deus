@@ -35,3 +35,4 @@
 | 31 | heal before the outer reef: potions or camp | two potions | camp not adjacent | 169/218 | yes |
 | 32 | The Wreck hazard (Force + Escape 27, 60 s) | stage positives, APPLY to draw | - | failed: 22%, -5 Vitae, scarred -7 max | learn the hazard cards on an untimed screen first |
 | 33 | The Half-Taken (elite 264): plan | Rose Wrap + Thornwall thorns + Leech, then END | zero-risk engine | won, ended above where I started | yes |
+| 34 | keep gate: serjeant wants a key | go find it | gate blocks the errand | - | - |
