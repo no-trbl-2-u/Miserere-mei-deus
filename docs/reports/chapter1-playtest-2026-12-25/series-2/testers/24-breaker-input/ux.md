@@ -34,3 +34,4 @@ Liked: miss die refused on a card; staged card swaps cleanly; "no die matches yo
 27. Hazard failure | cost is readable | +13 XP and a potion for failing, -4 VITAE; failing is the better deal than the time it takes | 2 | - | raise the cost or drop the potion
 28. Momentum rule | the wheel rule is shown when the wheel first matters | I learned HEART>BODY>MIND only at fight 16, by mis-tapping the momentum chip | 3 | - | show the help once at the first lit node
 29. Staging a card | dragging picks the card under the finger | 3 times a drag staged the neighbour card (overlap), then needs an unstage tap | 3 | - | lift the card under the finger before the drag commits
+30. Signature buttons | a label or confirm | icon only, casts at once, and the foe gained VITAE | 3 | shots/147 | show name and effect, confirm on first use
