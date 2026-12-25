@@ -30,3 +30,23 @@ Pick: upgrade Draw the Fever (DEAL 4->6, LEECH 2->3) over +5 VITAE. Level 5 and 
 Pick: satchel, keep Opening Blade. Why: not Elementalist; HP was never the problem.
 ## D15 West Cliff Road rest (VITAE full)
 Pick: upgrade Rose Wrap (THORNS 3 -> 4). Draw the Fever was already +. 
+
+## D16 Wreckmaster reward
+Options: Steady Pulse, Absolve at Dawn, Open Vein, nothing. Took nothing (thin deck, none matched). Again: yes.
+
+## D17 Mirror Brooch
+Wear (empty slot, +5 Mind, REFLECT skill) or satchel. Wore it. Again: yes.
+
+## D18 Level 15, 7 points
+All Heart. VITAE max +42 shown. Again: yes.
+
+## D19 Boss reward
+Three Defender commons or nothing. Took nothing.
+
+## How to play Chapter 1 my way
+1. Every level point into HEART.
+2. Take LEECH cards (Siphon, Draw the Fever) and upgrade Siphon first.
+3. At Harbour Town: cut Blows, hone dice.
+4. Heart die and wild die go to LEECH first; then BODY card; MIND die on Word (VULNERABLE).
+5. Spend BODY dice early when Barnacles arrive.
+6. Rest before the sea keep. Finish every side stop BEFORE moving past it: roads close ("walked already").
