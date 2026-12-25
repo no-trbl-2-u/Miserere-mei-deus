@@ -13,3 +13,4 @@
 | 9 | Level 4 stat | Body | damage | VITAE max up | Yes |
 | 10 | Rest: heal 12 / upgrade | upgrade Siphon (LEECH 4 to 5) | 12 VITAE missing only; LEECH is main damage | Siphon+ | Yes |
 | 11 | Elite reward: Absolve / Blood for Blood / Steady Pulse / none | Steady Pulse | passive heal saves potions | taken | Yes |
+| 12 | Level 6 stat | Body | damage | | Yes |

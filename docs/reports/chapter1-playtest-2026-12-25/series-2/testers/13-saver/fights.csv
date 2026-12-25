@@ -16,3 +16,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Coralback (upper town)",3,11,171,169,8,won,0,low,hand
 "Bilge-Stalker (cliff crossroads)",4,11,186,194,7,won,0,low,hand
 "The Glass-Boy (lighthouse path, elite)",4,11,182,199,12,won,0,low,hand
+"Net-Mender (fishing hamlet)",5,12,206,206,8,won,0,low,hand
