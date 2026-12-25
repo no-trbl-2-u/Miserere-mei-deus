@@ -1744,3 +1744,37 @@
 {"t":"2026-12-25T17:37:57.618Z","screen":"/exploration","action":"wait","args":["3500"]}
 {"t":"2026-12-25T17:37:57.771Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T17:38:00.087Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:38:02.974Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:38:06.148Z","screen":"/exploration","action":"tap","args":["289","396"]}
+{"t":"2026-12-25T17:38:08.963Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:38:10.579Z","screen":"/exploration","action":"shot","args":["map","pier-end-options"],"file":"shots/055-map-pier-end-options.webp"}
+{"t":"2026-12-25T17:38:15.559Z","screen":"/exploration","action":"tap","args":["128","367"]}
+{"t":"2026-12-25T17:38:18.879Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:38:19.389Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:38:27.569Z","screen":"/exploration","action":"note","text":"walk back toward sea cave, one hop: moored ship"}
+{"t":"2026-12-25T17:38:27.612Z","screen":"/exploration","action":"tap","args":["12","370"]}
+{"t":"2026-12-25T17:38:31.035Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:38:31.556Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:38:33.216Z","screen":"/exploration","action":"tap","args":["60","293"]}
+{"t":"2026-12-25T17:38:36.536Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:38:40.824Z","screen":"/exploration","action":"drag","args":["120","420","300","420","600"]}
+{"t":"2026-12-25T17:38:43.138Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:38:43.548Z","screen":"/exploration","action":"shot","args":["map","west"],"file":"shots/056-map-west.webp"}
+{"t":"2026-12-25T17:38:47.974Z","screen":"/exploration","action":"note","text":"hop toward sea cave mouth"}
+{"t":"2026-12-25T17:38:48.044Z","screen":"/exploration","action":"tap","args":["161","370"]}
+{"t":"2026-12-25T17:38:51.860Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:38:54.741Z","screen":"/exploration","action":"tap","args":["216","293"]}
+{"t":"2026-12-25T17:38:58.064Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:39:00.096Z","screen":"/exploration","action":"note","text":"back to the sea cave at level 3"}
+{"t":"2026-12-25T17:39:00.296Z","screen":"/travel","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:39:04.015Z","screen":"/travel","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:39:06.085Z","screen":"/travel","action":"tap","args":["MOVE"]}
+{"t":"2026-12-25T17:39:10.400Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:39:10.937Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:39:13.761Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:39:16.572Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:39:16.738Z","screen":"/exploration","action":"tap","args":["166","439"]}
+{"t":"2026-12-25T17:39:19.559Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:39:21.939Z","screen":"/exploration","action":"note","text":"elite at level 3, 3 potions"}
+{"t":"2026-12-25T17:39:22.147Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:39:26.365Z","screen":"/cutscene","action":"wait","args":["3500"]}
