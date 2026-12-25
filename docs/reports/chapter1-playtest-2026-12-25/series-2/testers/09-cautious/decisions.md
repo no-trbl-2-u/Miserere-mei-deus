@@ -61,3 +61,8 @@
 ## Walled Manor shop (96 shillings)
 - Rest 6 (cleared the max VITAE scar). Bought Siphoning Blade 40 (HEAL 3 per DEAL) and Scavenger's Coat 40. Removed one Blow (10). Refused SACRIFICE cards.
 - Would do again: yes; heal on every hit suits a cautious player.
+
+## Level 6
+- 1 point: Body 3 to 4 (+12 max VITAE, shown as preview). Cautious.
+## Card rewards
+- Saltwick: third Steady Pulse; refused SACRIFICE and Mercy globals.

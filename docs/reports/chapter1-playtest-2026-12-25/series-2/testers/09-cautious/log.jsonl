@@ -4686,3 +4686,48 @@
 {"t":"2026-12-25T13:48:48.962Z","screen":"/combat-encounter","action":"tap","args":["TAKE CARD"]}
 {"t":"2026-12-25T13:48:53.693Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T13:48:53.793Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:49:00.269Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T13:49:03.023Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:49:03.205Z","screen":"/character","action":"tap","args":["ASCEND"]}
+{"t":"2026-12-25T13:49:06.047Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:49:06.277Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T13:49:09.096Z","screen":"/character","action":"tap","args":["354","363"]}
+{"t":"2026-12-25T13:49:11.080Z","screen":"/character","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:49:11.238Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T13:49:14.137Z","screen":"/character","action":"shot","args":["levelup","level6-body"],"file":"shots/172-levelup-level6-body.webp"}
+{"t":"2026-12-25T13:49:15.555Z","screen":"/character","action":"drag","args":["195","520","195","200","800"]}
+{"t":"2026-12-25T13:49:17.393Z","screen":"/character","action":"wait","args":["1000"]}
+{"t":"2026-12-25T13:49:17.680Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T13:49:21.414Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:49:21.500Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T13:49:24.271Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:49:24.389Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:49:27.141Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:49:27.308Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:49:29.468Z","screen":"/exploration","action":"tap","args":["256","417"]}
+{"t":"2026-12-25T13:49:32.717Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:49:32.887Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:49:34.983Z","screen":"/exploration","action":"shot","args":["camp","panel"],"file":"shots/173-camp-panel.webp"}
+{"t":"2026-12-25T13:49:35.096Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:49:40.314Z","screen":"/cutscene","action":"wait","args":["4500"]}
+{"t":"2026-12-25T13:49:40.379Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T13:49:44.602Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:49:44.655Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T13:49:46.856Z","screen":"/quest","action":"shot","args":["camp","quest-turnin"],"file":"shots/174-camp-quest-turnin.webp"}
+{"t":"2026-12-25T13:49:46.920Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T13:49:51.637Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:49:51.677Z","screen":"/item-reward","action":"driver-error","error":"no visible text \"SKIP\"","line":"shot camp quest-turnin; tap \"TURN IN\"; wait 4000; tap \"SKIP\"; wait 3000; look; see"}
+{"t":"2026-12-25T13:49:55.538Z","screen":"/item-reward","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:49:55.626Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T13:49:58.941Z","screen":"/item-reward","action":"shot","args":["camp","ruby-signet"],"file":"shots/175-camp-ruby-signet.webp"}
+{"t":"2026-12-25T13:49:58.941Z","screen":"/item-reward","action":"note","text":"wear Ruby Signet: +5 Heart, nothing given up"}
+{"t":"2026-12-25T13:49:58.981Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T13:50:03.195Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:50:03.255Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T13:50:05.322Z","screen":"/quest","action":"shot","args":["camp","light-he-saw"],"file":"shots/176-camp-light-he-saw.webp"}
+{"t":"2026-12-25T13:50:05.372Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T13:50:09.589Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:50:09.637Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T13:50:13.282Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T13:50:17.544Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T13:50:17.669Z","screen":"/exploration","action":"look","args":[]}
