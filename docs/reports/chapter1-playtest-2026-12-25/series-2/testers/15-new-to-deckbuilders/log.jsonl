@@ -3141,3 +3141,28 @@
 {"t":"2026-12-25T12:57:01.728Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:57:01.729Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:57:04.483Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:57:12.074Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:57:14.008Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:57:14.172Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:57:17.573Z","screen":"/exploration","action":"tap","args":["199","456"]}
+{"t":"2026-12-25T12:57:19.826Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:57:20.034Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T12:57:21.594Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:57:21.669Z","screen":"/exploration","action":"tap","args":["124","310"]}
+{"t":"2026-12-25T12:57:23.910Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:57:24.122Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:57:27.139Z","screen":"/exploration","action":"note","text":"Riverbank treasure first; might be the men from the boat"}
+{"t":"2026-12-25T12:57:27.253Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T12:57:28.793Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:57:28.889Z","screen":"/exploration","action":"tap","args":["199","456"]}
+{"t":"2026-12-25T12:57:31.124Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:57:31.227Z","screen":"/cache","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:57:36.939Z","screen":"/cache","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:57:37.025Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:57:39.566Z","screen":"/cache","action":"note","text":"Take the goods: items over an unknown card"}
+{"t":"2026-12-25T12:57:39.629Z","screen":"/cache","action":"tap","args":["316","502"]}
+{"t":"2026-12-25T12:57:43.344Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:57:45.463Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T12:57:49.214Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:57:49.288Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:57:51.227Z","screen":"/exploration","action":"wait","args":["1200"]}

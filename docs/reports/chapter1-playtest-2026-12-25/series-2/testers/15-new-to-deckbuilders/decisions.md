@@ -39,3 +39,6 @@
 
 ## Hazard: River Meadow (Force 18, Escape 10, 60 s), 55%
 - Options: stage free cards vs power two cards with two dice. Pick: stage all, dice on Dead-man Haul and Sure Footing. Outcome: 10/18, 7/10; -5 VITAE, +15 XP, 2 Minor Healing Potions. Would repeat: no, I would learn which die fits Unbroken Oath (no feedback when it refused).
+
+## Treasure: Riverbank jar
+- Options: take a card (unseen) / take the goods. Pick: goods. Why: an unseen card is a risk for a novice. Would repeat: yes.
