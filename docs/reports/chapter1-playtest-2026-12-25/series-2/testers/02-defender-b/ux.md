@@ -9,3 +9,4 @@
 - [3] /hazard: 60 s timer, each card needs drag-to-board, drag die, then a second APPLY tap; a locked card cannot be taken back. A new player cannot plan under that. Suggest: pause or longer first timer, auto-apply on die drop. SEEN shots 037, 038.
 - [2] /hazard: "DRAW 2" reads as two cards but reserve held one card; it drew 1. SEEN.
 - [2] /hazard: the meter text "PASS 27" and "either type counts" is clear. Delight: the fell-short screen still pays XP and potions.
+- [3] /hazard: APPLY on a staged card did not respond to taps (tried twice, no Locked state), time ran down. SEEN shots 059 and log 2026-12-25. Cause unknown (GUESS: driver tap vs board).

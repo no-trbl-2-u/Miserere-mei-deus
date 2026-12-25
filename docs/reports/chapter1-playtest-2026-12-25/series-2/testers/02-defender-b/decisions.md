@@ -51,3 +51,5 @@
 - Options: card shop (What Grace Owes, Offer of Peace, Swelling Grace, Mend the Shell, Not Yet), gear (Bloodward Mail, Stormcaller Staff, third not seen), remove, smith, rest.
 - Picked: removed Blow twice (5+10), bought Mend the Shell (6), smith Rose Wrap (not kept, see bugs B2), rest (6).
 - Would do again: removals yes. Skipped gear: none Defender.
+## H2 Back Lanes hazard (FORCE 18, ESCAPE 4)
+- Picked: blue die on Sure Footing, purple on Read the Wind; APPLY taps did not register; confirmed with free cards. Fell short 66%, -4 VITAE.
