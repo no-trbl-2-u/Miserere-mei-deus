@@ -26,3 +26,5 @@ Options: take a card, take the goods (shillings; maybe gear). Pick: goods (chanc
 Bought: Flame Guard armor (Elementalist set piece; 40), removed 2 Blows (5+10), Anvil upgrade Siphon to ++ (5), then dice HONE. Why: persona + thinner deck + engine card. Flame Guard's INFERNO bonus does nothing (no INFERNO cards); it loses the Bracing Coat GUARD 2.
 ## D13 Cliff Road rest
 Pick: upgrade Draw the Fever (DEAL 4->6, LEECH 2->3) over +5 VITAE. Level 5 and 6 points: Heart.
+## D14 Wrecker drop: Siphoning Blade
+Pick: satchel, keep Opening Blade. Why: not Elementalist; HP was never the problem.
