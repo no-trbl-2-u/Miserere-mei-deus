@@ -21,3 +21,4 @@
 - [delight] Lighthouse warden text and the Paid Key hand-off read well; the map gold marker made this leg clear (SEEN shots/142).
 - [delight] Elite rule text (tide, Bait) changes each fight; the Half-Taken victory line is strong (SEEN). UX: leftover memoir/satchel panel after tab return (SEEN twice).
 - [4] Saint Beneath: hand can fill with Barnacles until no card can be played (SEEN shots/145). Fix: always keep one playable slot, or let a body die shed Barnacles without a card.
+- [3] After defeat you wake at 1 VITAE with no nearby rest; only potions or a long walk (SEEN).
