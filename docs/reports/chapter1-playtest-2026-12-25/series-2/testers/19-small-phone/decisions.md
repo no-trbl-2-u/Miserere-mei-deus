@@ -51,3 +51,14 @@ Result: all four dice 5/6 live. Again: yes, the best buy in the chapter so far.
 Heal 13 or free upgrade. Upgrade Siphon (+1 LEECH). Again: yes.
 ## 17. Elite reward (Wrecker)
 3 rares or "upgrade instead". Upgraded Siphon again (++). LEECH stacks to 31 per turn. Again: yes.
+
+## 18. Searching for the camp
+Options at each fork: any open road; repeat hazards are spent. Tried lighthouse, south fork, river meadow, high pass, crane quay, pier, wreck, river bridge. Camp not found. Again: no, I would want a map marker.
+
+## How to play Chapter 1 my way
+1. The Chosen: Rose Wrap on a heart die turn 1; every heart die on Siphon or Draw the Fever. LEECH does not decay.
+2. Level stat: Heart (after one Body).
+3. Take no cards. Remove a Ward. Upgrade Siphon, then Draw the Fever.
+4. First village: HONE every die to one miss face.
+5. Finish on mercy while you want XP.
+6. Hazard: stage fast, power the biggest card, watch negative numbers.

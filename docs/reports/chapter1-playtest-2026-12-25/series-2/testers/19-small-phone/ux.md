@@ -31,3 +31,5 @@
 | 22 | Hazard | understand debt | cards with negative numbers (Turn the Stones, Wayfarer's Tithe) and "DEBT" appear with no explanation, on a 60s clock | 3 | 124, chapel | explain before the timer |
 | 23 | Quest screen at lighthouse | shows the current step | shows next step "The Paid Key" with a reward, but the log still says "The Boat on the Rocks" and nothing was paid | 3 | 133 | only show a step that can be done; say "find the fishermen first" |
 | 24 | Map | find the quest goal | no marker or direction for "the fishermen's camp"; I walked the wrong way for about 15 minutes | 4 | 134 | mark the objective node or name a direction |
+| 25 | Map | tell roads apart | open, walked and sealed roads differ only by line shade; a sealed node answers "This path is sealed. I will not say for how long." with no cause | 4 | log 12:4x | name the condition that opens it |
+| 26 | Chronicle | a record of the run | every entry reads "a foe falls." | 1 | 075 | write one line per foe |
