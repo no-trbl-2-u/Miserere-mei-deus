@@ -12,3 +12,5 @@
 10. Fight 5 reward: Absolve at Dawn (rare Global) vs Spread the Mantle vs Bristling Blow. Absolve. Deck 15.
 11. Wreck hazard: Unbroken Oath+gold (12), then Iron Grip and Turn the Stones; die placement failed, fell short (-3 VITAE, +5 XP, potion). Next hazard: drop die onto the card itself.
 12. Moored Ship rest at 159/164: upgraded Steady Pulse (HEAL 2>4 / 5>7) over Weight of Grace+ (screen showed no number change), Dawn Bulwark+, Absolve+ (5>6).
+13. Sea cave elite: Absolve at Dawn + Steady Pulse Globals early, then LEECH and MERCY. Won in 7 turns, lowest VITAE about 155. Would do again: yes.
+14. Carapace Belt (Defender relic, +5 BODY, Stand the Tide): WEAR over satchel. Stats beat keeping the reward pool pure. It adds the Defender lane to drafts.

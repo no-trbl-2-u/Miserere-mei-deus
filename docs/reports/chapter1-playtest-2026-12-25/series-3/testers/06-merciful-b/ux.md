@@ -10,3 +10,4 @@ Delight: MERCY/LEECH/THORNS stacking felt readable; the victory text.
 6. (sev 3) Hazard: a die dropped on the play area after the first card did not power the newly staged card (cards applied on the FREE line, die stayed READY). Under a 60s clock this lost the hazard (55%). SEEN shots/100 and log 17:5x. Fix: drop a die anywhere onto the last staged card, or show "drop die ON card".
 7. (sev 2) Hazard clock of 60s leaves no time to read five cards with two-line numbers; the rules card does not show the hand before FACE IT.
 8. (sev 2) Upgrade screen: Weight of Grace+ shows no "X to Y" line, so I cannot tell what the upgrade does. SEEN shots/106. Fix: print the changed number.
+9. (sev 2) Absolve at Dawn does nothing at full VITAE (RADIANCE hits only for what it restores). The card face says "RADIANCE 6" without saying that. SEEN shots/113. Fix: put "hits for VITAE restored" on the face.
