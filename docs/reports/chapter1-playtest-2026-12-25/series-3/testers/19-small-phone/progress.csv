@@ -1,3 +1,5 @@
 stop,level,health,money,deck,relics_and_gear
 "after Quay-Crab (Gallows Crossroads)",1,158/158,6,"11: grey+lane + Crack the Armour","Suppliant's Ring; Opening Blade; Bracing Coat"
 "after Quay-Crab 2 (South Fork)",1,158/158,12,11,"Suppliant's Ring; Opening Blade; Bracing Coat"
+"after Foothills hazard",1,154/153,12,11,"same; SCARRED -5 max; Minor Healing Potion; Healing Potion"
+"after High Pass cache",1,153/153,18,11,"Opening Blade; Bracing Coat; Ring; carried Scavenger's Coat; 3 potions"

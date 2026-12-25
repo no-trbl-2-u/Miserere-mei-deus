@@ -8,3 +8,9 @@ Picked Crack the Armour (FREE: GUARD 3, VULNERABLE 70% 1t; die: GUARD 6, VULNERA
 
 ## 3. Reward 2: Purifying Light / Repaid in Kind / Uneven Trade
 Took nothing. Each needs a debuff, incoming damage or a VITAE payment my deck does not lean on; a smaller deck draws Crack/Siphon more. Would repeat.
+
+## 4. Route choice at the South Fork: River Meadow (hazard) / The Foothills (hazard)
+Picked Foothills (closer to a yellow marker). Failed the hazard (UI time loss). Would repeat the route, not the drag method.
+
+## 5. Cache: take a card / take the goods
+Took goods: Scavenger's Coat, +6 shillings, Healing Potion. Kept Bracing Coat (reliable GUARD); new coat rewards discards, my deck does not discard. Would repeat.

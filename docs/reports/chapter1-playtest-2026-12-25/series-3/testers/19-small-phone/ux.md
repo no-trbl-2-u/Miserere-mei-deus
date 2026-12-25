@@ -15,3 +15,7 @@
 - Engraved art, narrator lines, mercy prompt.
 9. Reward screen header "Merciful set, 1 of 5: one card from Merciful" reads like a puzzle; shots 041, 059. Sev 2.
 10. Two cards can be staged at once, each with its own APPLY; on a narrow screen the second staging looked like a mistake (shot 055). Sev 1.
+11. HAZARD on small screen, sev 4: 60 s clock; five cards overlap and cover the dice area below the CONFIRM button; a drag that is slightly short/held opens a card detail popup instead of staging (cost ~25 s); card text unreadable at this size; CONFIRM overlaps the right card. Result: failed, -5 max VITAE. shots 062-063. Fix: bigger cards/2 rows, pause clock while a popup is open, tap-to-stage.
+12. INVENTORY, sev 4 on 360x740: the item list viewport is about 70px tall (below the worn panel and above the nav); slot-filtered list is a 15px sliver; scrolling stops at 73px; a found armor is hard to reach to wear/compare. shots 068-075. Fix: collapse the worn panel on short screens, or let the page scroll.
+13. Item card text truncated ("Special: +2 ...", "grants The Open H..."). Sev 2. shot 068.
+14. Card faces show base numbers, not weapon bonuses (Blow "DEAL 3" hit 5 first time: Opening Blade "First DEAL +2"). Sev 2.
