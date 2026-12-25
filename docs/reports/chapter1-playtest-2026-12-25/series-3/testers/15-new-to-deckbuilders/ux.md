@@ -9,3 +9,4 @@
 7. [sev 2] Spare/Finish prompt gives no hint of the rewards of each. shots/030. Fix: show "XP + card" vs "more shillings + loot".
 8. [sev 2] Momentum chain carries across turns with no reminder; "MOMENTUM BROKEN" on the first card of a new turn surprised me. shots/025/026.
 9. [sev 1] Delight: Barnacles visibly crowd the hand, clear threat; the drain/THORNS plan reads well once learned.
+10. [sev 3] Momentum ignores grey cards, but the help text says "Play cards around the wheel: HEART, BODY, MIND" and never says grey cards do not count; my body/mind die plays on grey cards gave nothing (shots/038).

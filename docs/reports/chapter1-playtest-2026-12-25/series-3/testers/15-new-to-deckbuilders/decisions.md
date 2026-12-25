@@ -14,3 +14,9 @@
 - Barnacles pile up; spending a red (body) die on a card drops one. Would plan a red die each turn.
 - Spare/Finish: picked Finish (wanted XP + card); the screen did not say what Spare gives. 
 - R2: picked Steady Pulse (heal each turn) over Spread the Mantle / Briar Surge. Would repeat.
+
+## Fight 3, Net-Mender
+- Turn 1 had four misses. Options: Globals FREE (3 turns) or scrap. Played Globals free; fine.
+- Learned: momentum counts only coloured cards; grey "any" cards (Word, Ward, Blow) do not light it.
+- Gold die went to Ward by a mis-grab (overlap). Would drag from strips and re-check before APPLY.
+- R3: Searing Mend over Turn the Blow / Overflowing Cup. Would repeat.
