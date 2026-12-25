@@ -101,3 +101,7 @@ VITAE 41/206. Drank one Greater Healing Potion (+75 when badly wounded; the dial
 
 ## 31. Clifftop Chapel hazard (shots/211)
 Gold die on Wayfarer (draw 2), red dice on Iron Grip and Breakneck Haul, Dive free for escape. 57%: -5 VITAE, +13 XP, 2 potions. Negative-value cards only with a die. Best hazard result so far.
+
+## 32. Crane Quay and Light Pier (fights 11-12)
+- Level 6 point: BODY. Rewards offered were no guard cards (What Grace Owes, Quiet Breath, Crimson Pact): took nothing.
+- Scarred Resolve at low VITAE makes 120+ GUARD; with it, fights are safe.
