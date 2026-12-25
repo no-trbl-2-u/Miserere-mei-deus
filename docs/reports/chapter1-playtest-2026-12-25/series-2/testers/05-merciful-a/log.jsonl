@@ -2858,3 +2858,26 @@
 {"t":"2026-12-25T12:56:00.260Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T12:56:04.807Z","screen":"/exploration","action":"tap","args":["214","810"]}
 {"t":"2026-12-25T12:56:07.325Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:56:14.880Z","screen":"/memoir","action":"tap","args":["191","795"]}
+{"t":"2026-12-25T12:56:17.952Z","screen":"/memoir","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:56:18.653Z","screen":"/memoir","action":"look","args":[]}
+{"t":"2026-12-25T12:56:22.225Z","screen":"/inventory","action":"tap","args":["214","810"]}
+{"t":"2026-12-25T12:56:25.172Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:56:26.760Z","screen":"/inventory","action":"drag","args":["195","700","195","300","400"]}
+{"t":"2026-12-25T12:56:29.041Z","screen":"/inventory","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:56:33.206Z","screen":"/inventory","action":"drag","args":["195","700","195","300","400"]}
+{"t":"2026-12-25T12:56:35.359Z","screen":"/inventory","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:56:36.069Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T12:56:38.618Z","screen":"/inventory","action":"tap","args":["273","206"]}
+{"t":"2026-12-25T12:56:41.705Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:56:42.426Z","screen":"/inventory","action":"shot","args":["satchel","armor-slot"],"file":"shots/096-satchel-armor-slot.webp"}
+{"t":"2026-12-25T12:56:42.544Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T12:56:44.650Z","screen":"/inventory","action":"tap","args":["191","714"]}
+{"t":"2026-12-25T12:56:47.703Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:56:50.937Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T12:56:54.391Z","screen":"/inventory","action":"shot","args":["satchel","equip-vestments"],"file":"shots/097-satchel-equip-vestments.webp"}
+{"t":"2026-12-25T12:56:54.391Z","screen":"/inventory","action":"note","text":"equip Mending Vestments (Merciful armor)"}
+{"t":"2026-12-25T12:56:54.497Z","screen":"/inventory","action":"tap","args":["277","507"]}
+{"t":"2026-12-25T12:56:58.114Z","screen":"/inventory","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:56:59.194Z","screen":"/inventory","action":"tap","args":["93","812"]}
+{"t":"2026-12-25T12:57:02.878Z","screen":"/exploration","action":"wait","args":["2500"]}
