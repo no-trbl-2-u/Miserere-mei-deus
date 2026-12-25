@@ -10,3 +10,5 @@
 8. Reward 4: Searing Mend (RADIANCE 8), Merciful.
 9. Reward 5: Mended Wrath (HEAL then DEAL healed) over Brimming / Steady Shell. Merciful offence.
 10. Level 2: +1 Heart (MERCY, LEECH scale). Would repeat.
+11. Reward 6: Absolve at Dawn (rare Merciful global) over Shield Bash / Spiked Shell.
+12. Fight 6: TANGLE + all-miss dice = a turn with nothing to play; ended turn.
