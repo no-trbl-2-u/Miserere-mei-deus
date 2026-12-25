@@ -41,3 +41,6 @@
 
 ## Fight 8, Bilge-Stalker (Cliff Crossroads, level 6, 117 VITAE)
 - LEECH engine, then END. VITAE 160 to 170. Reward: Draw the Fever / Deep Well / Reclaim; took Deep Well.
+
+## Rest, Cliff Road
+- REST (10 VITAE, only the missing) vs UPGRADE. Upgraded Draw the Fever. Again: yes; Steady Pulse heals the 10 anyway.
