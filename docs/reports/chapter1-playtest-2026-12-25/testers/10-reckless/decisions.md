@@ -14,3 +14,4 @@ Notes: MERCY (Offer of Peace, The Open Hand) heals the foe, then bursts for twic
 | 8 | Hazard The Wreck | safe route | 4 cards, 2 dice | biggest numbers | 21/27, -5 VITAE, +2 Greater Healing Potion | yes |
 | 9 | The Moored Ship camp | Rest / Upgrade | Upgrade Blow (5 to 7) | never rest | done | yes |
 | 10 | Elite relic Elementalist's Brooch | wear / satchel | wear | free slot, nothing given up | worn | tbd |
+| 11 | Quest relic Ruby Signet | wear / satchel | wear | free slot, +5 Heart | worn | yes |

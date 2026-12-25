@@ -1217,3 +1217,39 @@
 {"t":"2026-12-25T09:24:40.537Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T09:24:43.384Z","screen":"/exploration","action":"wait","args":["2000"]}
 {"t":"2026-12-25T09:24:43.844Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:24:54.668Z","screen":"/exploration","action":"tap","args":["224","355"]}
+{"t":"2026-12-25T09:24:57.530Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:24:57.973Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:25:00.011Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T09:25:01.677Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:25:01.903Z","screen":"/exploration","action":"tap","args":["258","417"]}
+{"t":"2026-12-25T09:25:04.763Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:25:05.381Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:25:07.164Z","screen":"/exploration","action":"shot","args":["map","fishermen-preview"],"file":"shots/055-map-fishermen-preview.webp"}
+{"t":"2026-12-25T09:25:07.421Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:25:12.146Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:25:12.238Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T09:25:13.870Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T09:25:18.596Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:25:18.669Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T09:25:20.356Z","screen":"/quest","action":"shot","args":["quest","abel-corse"],"file":"shots/056-quest-abel-corse.webp"}
+{"t":"2026-12-25T09:25:20.356Z","screen":"/quest","action":"note","text":"turn in the quest"}
+{"t":"2026-12-25T09:25:20.439Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T09:25:25.163Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:25:25.220Z","screen":"/item-reward","action":"shot","args":["quest","turnin"],"file":"shots/057-quest-turnin.webp"}
+{"t":"2026-12-25T09:25:25.271Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T09:25:27.812Z","screen":"/item-reward","action":"shot","args":["reward","ruby-signet"],"file":"shots/058-reward-ruby-signet.webp"}
+{"t":"2026-12-25T09:25:27.812Z","screen":"/item-reward","action":"note","text":"free slot: wear"}
+{"t":"2026-12-25T09:25:27.874Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T09:25:33.595Z","screen":"/quest","action":"wait","args":["5000"]}
+{"t":"2026-12-25T09:25:33.669Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T09:25:35.333Z","screen":"/quest","action":"note","text":"accept: leads to the tower and a weapon"}
+{"t":"2026-12-25T09:25:35.382Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T09:25:40.103Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:25:40.152Z","screen":"/quest","action":"shot","args":["quest","after-accept"],"file":"shots/059-quest-after-accept.webp"}
+{"t":"2026-12-25T09:25:40.202Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T09:25:42.633Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T09:25:47.525Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:25:47.700Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:25:50.553Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:25:50.946Z","screen":"/exploration","action":"look","args":[]}
