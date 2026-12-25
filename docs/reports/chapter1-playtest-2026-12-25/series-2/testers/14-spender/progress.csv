@@ -31,3 +31,4 @@ stop,level,health,money,deck,relics_and_gear
 "Tower Switchbacks (hazard: 13/17 fell short, -1, +1 potion)",8,153/230,125,"as before","as before"
 "Old Watchtower (treasure: +12, 2 healing potions)",8,153/230,137,"as before","as before + 2 healing potions"
 "Boat Sheds (treasure: +12, 1 healing potion)",8,153/230,149,"as before","as before + healing potion"
+"Walled Manor before keep (rest, remove Blow, upgrade Grace, hone wild x2)",8,211/230,112,"- Blow, Grace Called Due+","as before"

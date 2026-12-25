@@ -74,3 +74,5 @@
 
 ## Lighthouse
 - Siphoning Blade: kept Opening Blade (Conviction drives Open Hand). Again: yes.
+
+- Walled Manor (before the keep): rest 6 (VITAE 153 to 211), removed Blow 20, upgraded Grace Called Due 5, honed the wild die twice 6. Skipped gear (40 each, no clear gain). Why: spender; thinner deck and a sharper finisher for the boss.
