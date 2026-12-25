@@ -2879,3 +2879,33 @@
 {"t":"2026-12-25T18:05:29.067Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T18:05:31.336Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T18:05:31.930Z","screen":"/exploration","action":"shot","args":["map","l7"],"file":"shots/117-map-l7.webp"}
+{"t":"2026-12-25T18:05:38.938Z","screen":"/exploration","action":"tap","args":["110","358"]}
+{"t":"2026-12-25T18:05:41.554Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:05:42.607Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:05:44.508Z","screen":"/exploration","action":"note","text":"the Lighthouse: quest step 2"}
+{"t":"2026-12-25T18:05:44.851Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:05:48.591Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:05:48.710Z","screen":"/cutscene","action":"shot","args":["event","lighthouse"],"file":"shots/118-event-lighthouse.webp"}
+{"t":"2026-12-25T18:05:48.768Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:05:51.129Z","screen":"/cutscene","action":"tap","args":["195","660"]}
+{"t":"2026-12-25T18:05:52.754Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:05:52.795Z","screen":"/cutscene","action":"tap","args":["195","660"]}
+{"t":"2026-12-25T18:05:54.429Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:05:54.477Z","screen":"/cutscene","action":"tap","args":["195","660"]}
+{"t":"2026-12-25T18:05:56.108Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:05:56.153Z","screen":"/cutscene","action":"tap","args":["195","660"]}
+{"t":"2026-12-25T18:05:57.787Z","screen":"/item-reward","action":"wait","args":["900"]}
+{"t":"2026-12-25T18:05:57.826Z","screen":"/item-reward","action":"tap","args":["195","660"]}
+{"t":"2026-12-25T18:05:59.749Z","screen":"/item-reward","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:05:59.839Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T18:06:02.522Z","screen":"/item-reward","action":"note","text":"Siphoning Blade heals on DEAL cards; deck deals little and VITAE is safe, keep Opening Blade"}
+{"t":"2026-12-25T18:06:02.579Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T18:06:05.812Z","screen":"/quest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:06:05.894Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:06:07.723Z","screen":"/quest","action":"note","text":"accept step 3: The Paid Key"}
+{"t":"2026-12-25T18:06:07.785Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T18:06:11.519Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:06:11.660Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:06:14.542Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:06:18.034Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:06:18.958Z","screen":"/exploration","action":"look","args":[]}

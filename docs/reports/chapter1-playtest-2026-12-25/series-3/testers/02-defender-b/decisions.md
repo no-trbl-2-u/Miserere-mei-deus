@@ -29,3 +29,4 @@
 28. Bilge-Stalker L6: Steady Pulse+, Don, Rose Wrap++, then END; no damage kept (VITAE 159 to 182). Took nothing. Level 6 into HEART.
 29. Cliff Road: upgrade over rest (VITAE 180/188): Shed the Shell+. Would repeat.
 30. The Wrecker (elite, 240 HP): globals turn 1-2, then GUARD up for BAIT; Shed+THORNS took 196 to 116 in one turn. Signature added MERCY (healed foe 13): would not repeat that click. Upgrade over rare cards: Steady Pulse++. Level 7 HEART.
+31. Lighthouse: took Paid Key; Siphoning Blade kept in satchel (deck deals little, VITAE safe). Step 3: bring the key.
