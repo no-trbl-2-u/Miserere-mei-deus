@@ -21,3 +21,6 @@
 
 - Screen: combat, The Open Hand. Expected: the '4' under the dove is what I have. Happened: it is the cost; my Conviction was the other counter (0), so it could not cast. I misread it for a whole fight. Severity 2. Shot: the panel shot around f9t2. Fix: write 'costs 4' or show have/need on the button.
 - Screen: combat hand, 5 cards. Expected: any card can be picked up. Happened: the fan overlaps; a drag often lifted the neighbour (Barnacle instead of Siphon). Severity 2. Fix: raise the card under the finger before the drag starts.
+
+- Screen: hazard result. Expected: the share of the goal reached (Force showed 14-15 of 19). Happened: "0% OF THE GOAL". Severity 3. Fix: show each meter's result, or say that both are required so one short meter scores zero.
+- Screen: hazard. Expected: powering Wayfarer's Tithe (DRAW 2) draws cards. Happened: no cards arrived, with 1 card shown in DECK; the die was spent. Severity 2.

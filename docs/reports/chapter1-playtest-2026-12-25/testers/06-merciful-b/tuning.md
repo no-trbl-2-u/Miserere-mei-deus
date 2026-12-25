@@ -4,3 +4,4 @@
 - Level 5 foe fell to a level 2 character (fights.csv row 8, 129/164 health left). No fight so far came close to losing.
 - Fights run 5 to 7 turns and repeat: build MERCY, hold the burst, burst. After fight 5 there was little to decide beyond die colours.
 - Bilge-Stalker, level 6 (fights.csv: Cliff Crossroads): too long (about 15 rounds) and never dangerous, VITAE 166 -> 158. My deck had guard to spare and little damage.
+- Hazard Clifftop Chapel: unfair feeling. Force 19 in one round with a 60 s clock; my hand could reach 15 at most (GUESS: I read the card numbers under time pressure).

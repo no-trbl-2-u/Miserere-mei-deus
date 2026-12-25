@@ -2886,3 +2886,84 @@
 {"t":"2026-12-25T10:15:18.899Z","screen":"/exploration","action":"wait","args":["5000"]}
 {"t":"2026-12-25T10:15:19.398Z","screen":"/exploration","action":"shot","args":["map","after_f10"],"file":"shots/217-map-after-f10.webp"}
 {"t":"2026-12-25T10:15:19.876Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:15:30.488Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T10:15:34.029Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:15:34.462Z","screen":"/character","action":"shot","args":["character","lvl4"],"file":"shots/218-character-lvl4.webp"}
+{"t":"2026-12-25T10:15:35.027Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T10:15:37.173Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T10:15:40.769Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:15:41.257Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T10:15:43.406Z","screen":"/character","action":"note","text":"level 4 point to HEART: heart die powers MERCY cards"}
+{"t":"2026-12-25T10:15:43.460Z","screen":"/character","action":"tap","args":["354","264"]}
+{"t":"2026-12-25T10:15:46.076Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:15:47.570Z","screen":"/character","action":"drag","args":["195","600","195","200","400"]}
+{"t":"2026-12-25T10:15:50.285Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:15:51.205Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T10:15:53.206Z","screen":"/character","action":"tap","args":["120","629"]}
+{"t":"2026-12-25T10:15:57.240Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:15:57.648Z","screen":"/character","action":"shot","args":["character","ascended"],"file":"shots/219-character-ascended.webp"}
+{"t":"2026-12-25T10:15:57.723Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T10:16:01.764Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:16:02.194Z","screen":"/exploration","action":"shot","args":["map","lvl4"],"file":"shots/220-map-lvl4.webp"}
+{"t":"2026-12-25T10:16:02.708Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:16:05.256Z","screen":"/exploration","action":"tap","args":["21","435"]}
+{"t":"2026-12-25T10:16:08.833Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:16:09.826Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:16:13.118Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T10:16:15.639Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:16:16.048Z","screen":"/exploration","action":"tap","args":["276","389"]}
+{"t":"2026-12-25T10:16:19.654Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:16:20.504Z","screen":"/exploration","action":"tap","args":["289","332"]}
+{"t":"2026-12-25T10:16:24.332Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:16:28.208Z","screen":"/exploration","action":"tap","args":["21","435"]}
+{"t":"2026-12-25T10:16:31.348Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:16:31.882Z","screen":"/exploration","action":"note","text":"travel to Clifftop Chapel (hazard): only adjacent node that previews from the crossroads"}
+{"t":"2026-12-25T10:16:32.512Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:16:39.238Z","screen":"/cutscene","action":"wait","args":["6000"]}
+{"t":"2026-12-25T10:16:39.356Z","screen":"/cutscene","action":"shot","args":["event","chapel"],"file":"shots/221-event-chapel.webp"}
+{"t":"2026-12-25T10:16:39.536Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T10:16:42.623Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T10:16:45.363Z","screen":"/cutscene","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:16:45.518Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T10:16:48.271Z","screen":"/cutscene","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:16:48.437Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T10:16:49.290Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T10:16:49.291Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T10:16:53.182Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:16:53.276Z","screen":"/hazard","action":"shot","args":["hazard","chapel_start"],"file":"shots/222-hazard-chapel-start.webp"}
+{"t":"2026-12-25T10:16:53.474Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:16:56.320Z","screen":"/hazard","action":"tap","args":["195","604"]}
+{"t":"2026-12-25T10:16:58.271Z","screen":"/hazard","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:16:58.487Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:17:04.665Z","screen":"/hazard","action":"note","text":"hazard chapel: Wayfarers Tithe powered with yellow die to draw 2"}
+{"t":"2026-12-25T10:17:05.279Z","screen":"/hazard","action":"drag","args":["140","760","195","590","250"]}
+{"t":"2026-12-25T10:17:06.661Z","screen":"/hazard","action":"drag","args":["195","478","195","590","250"]}
+{"t":"2026-12-25T10:17:08.010Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T10:17:08.254Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:17:12.899Z","screen":"/hazard","action":"tap","args":["195","682"]}
+{"t":"2026-12-25T10:17:14.143Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:17:14.811Z","screen":"/hazard","action":"drag","args":["228","770","195","590","250"]}
+{"t":"2026-12-25T10:17:16.161Z","screen":"/hazard","action":"drag","args":["130","478","195","590","250"]}
+{"t":"2026-12-25T10:17:17.207Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:17:17.402Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:17:20.894Z","screen":"/hazard","action":"drag","args":["130","478","234","620","250"]}
+{"t":"2026-12-25T10:17:22.245Z","screen":"/hazard","action":"drag","args":["195","760","310","620","250"]}
+{"t":"2026-12-25T10:17:23.310Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T10:17:23.585Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:17:28.045Z","screen":"/hazard","action":"drag","args":["262","478","272","611","250"]}
+{"t":"2026-12-25T10:17:28.989Z","screen":"/hazard","action":"wait","args":["200"]}
+{"t":"2026-12-25T10:17:29.035Z","screen":"/hazard","action":"tap","args":["118","682"]}
+{"t":"2026-12-25T10:17:30.275Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:17:33.739Z","screen":"/hazard","action":"note","text":"hazard chapel: Force 19 unreachable with this hand (max 15); add Headlong Dive free to repair escape, then confirm"}
+{"t":"2026-12-25T10:17:34.327Z","screen":"/hazard","action":"drag","args":["147","760","320","590","250"]}
+{"t":"2026-12-25T10:17:35.573Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:17:35.667Z","screen":"/hazard","action":"shot","args":["hazard","chapel_board"],"file":"shots/223-hazard-chapel-board.webp"}
+{"t":"2026-12-25T10:17:35.742Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T10:17:41.497Z","screen":"/hazard","action":"wait","args":["5000"]}
+{"t":"2026-12-25T10:17:41.595Z","screen":"/hazard","action":"shot","args":["hazard","chapel_result"],"file":"shots/224-hazard-chapel-result.webp"}
+{"t":"2026-12-25T10:17:41.769Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T10:17:47.773Z","screen":"/hazard","action":"tap","args":["195","656"]}
+{"t":"2026-12-25T10:17:48.241Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T10:17:48.242Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T10:17:54.036Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T10:17:54.795Z","screen":"/exploration","action":"shot","args":["map","after_chapel"],"file":"shots/225-map-after-chapel.webp"}
