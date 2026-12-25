@@ -19,3 +19,4 @@
 - Many `do` lines carried no `note` reason.
 - `fights.csv` `rounds` = END taps counted from log.jsonl.
 - health_before/after were read off the combat bar; `?` where not read.
+- Lead updates to HOWTOPLAY.md (Barnacle, dice, momentum, map "sealed" = not adjacent, walk back one hop) were queued from 11:26 UTC but read only at 13:13, after the run. This run used the original HOWTOPLAY.md. ux.md item 9 (sealed path) is explained by the map rule: the message is shown for any non-adjacent node.
