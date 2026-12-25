@@ -92,3 +92,11 @@
 ## Card reward 11 (elite, rare)
 - Options: Absolve at Dawn, Open Vein, Blood for Blood, take nothing, or upgrade instead.
 - Pick: Absolve at Dawn (RADIANCE each turn while the foe has MERCY). Again? Yes.
+
+## Fight 12: Net-Mender (Fishing Hamlet, level 6, 156 VITAE)
+- Pick: Rose Wrap early, Word before Grace Called Due (burst 153 -> 107), then leech and thorns.
+- Outcome: won, about 13 rounds, VITAE 168 -> about 128, level 6. The last five rounds I held a hand that did nothing and pressed END.
+
+## Card reward 12
+- Options: Draw the Fever, Vigil, Weight of Grace, or nothing.
+- Pick: Vigil (MERCY and heal every turn). Why: my burst cards and Absolve at Dawn are dead without MERCY. Again? Yes.
