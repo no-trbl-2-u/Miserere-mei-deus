@@ -34,3 +34,5 @@ Options: take a card / take the goods. Picked: goods. Why: deck already slow. Ag
 Options: Rest (+8) / Upgrade a card. Picked: upgrade Blow (5 -> 7). Why: VITAE 150/158. Again: yes.
 ## 14. Finding the keep
 No marker. Found by reading the West Cliff Road node text ("the drowned are rowed to the keep by night") after about 10 minutes of tapping nodes.
+## 15. Elite reward (level 5)
+Options: Absolve at Dawn, Blood for Blood, Steady Pulse. Picked: a second Absolve. Why: damage each turn without dice. Again: yes.
