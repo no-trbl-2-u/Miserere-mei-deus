@@ -2838,3 +2838,30 @@
 {"t":"2026-12-25T18:14:50.498Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:14:54.806Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T18:14:55.095Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:15:05.001Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:15:08.306Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:15:08.526Z","screen":"/exploration","action":"shot","args":["crossroads","map"],"file":"shots/063-crossroads-map.webp"}
+{"t":"2026-12-25T18:15:08.735Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:15:11.157Z","screen":"/exploration","action":"tap","args":["76","371"]}
+{"t":"2026-12-25T18:15:14.512Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:15:14.933Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T18:15:17.241Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:15:17.437Z","screen":"/exploration","action":"tap","args":["169","354"]}
+{"t":"2026-12-25T18:15:20.750Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:15:21.077Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:15:22.772Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T18:15:25.103Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:15:25.301Z","screen":"/exploration","action":"tap","args":["76","371"]}
+{"t":"2026-12-25T18:15:28.617Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:15:28.702Z","screen":"/exploration","action":"note","text":"Cliff Road: toward the dark tower"}
+{"t":"2026-12-25T18:15:28.932Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:15:34.160Z","screen":"/cutscene","action":"wait","args":["4500"]}
+{"t":"2026-12-25T18:15:35.512Z","screen":"/rest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:15:40.743Z","screen":"/rest","action":"wait","args":["4500"]}
+{"t":"2026-12-25T18:15:43.785Z","screen":"/rest","action":"note","text":"upgrade whatever is in the middle"}
+{"t":"2026-12-25T18:15:43.817Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T18:15:47.048Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:15:48.628Z","screen":"/rest","action":"hold","args":["195","666","1500"]}
+{"t":"2026-12-25T18:15:51.852Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:15:52.003Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T18:15:55.796Z","screen":"/exploration","action":"wait","args":["3000"]}
