@@ -3412,3 +3412,53 @@
 {"t":"2026-12-25T18:41:43.487Z","screen":"/exploration","action":"tap","args":["91","131"]}
 {"t":"2026-12-25T18:41:44.753Z","screen":"/exploration","action":"look","args":[]}
 {"t":"2026-12-25T18:41:48.098Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:41:54.280Z","screen":"/exploration","action":"note","text":"tap Healing Potion not yet; look at next node"}
+{"t":"2026-12-25T18:41:54.321Z","screen":"/exploration","action":"tap","args":["91","131"]}
+{"t":"2026-12-25T18:41:56.745Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:42:00.301Z","screen":"/exploration","action":"tap","args":["183","263"]}
+{"t":"2026-12-25T18:42:02.742Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:42:03.485Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:42:05.544Z","screen":"/exploration","action":"note","text":"Manor Road hazard on the way to Keep Gate: go"}
+{"t":"2026-12-25T18:42:05.829Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:42:09.054Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:42:09.125Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:42:11.080Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T18:42:12.618Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:42:12.771Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:42:15.723Z","screen":"/hazard","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:42:15.838Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:42:23.347Z","screen":"/hazard","action":"note","text":"Manor Road: Breakneck first for its free draw"}
+{"t":"2026-12-25T18:42:23.719Z","screen":"/hazard","action":"drag","args":["147","760","195","575","100"]}
+{"t":"2026-12-25T18:42:24.531Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:42:25.766Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T18:42:32.102Z","screen":"/hazard","action":"drag","args":["228","773","195","575","100"]}
+{"t":"2026-12-25T18:42:33.202Z","screen":"/hazard","action":"drag","args":["162","773","195","575","100"]}
+{"t":"2026-12-25T18:42:34.298Z","screen":"/hazard","action":"drag","args":["96","782","195","575","100"]}
+{"t":"2026-12-25T18:42:35.072Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:42:37.632Z","screen":"/hazard","action":"note","text":"blue on Headlong Dive, sun on Read the Wind"}
+{"t":"2026-12-25T18:42:38.102Z","screen":"/hazard","action":"drag","args":["194","442","192","575","200"]}
+{"t":"2026-12-25T18:42:39.322Z","screen":"/hazard","action":"drag","args":["262","442","268","575","200"]}
+{"t":"2026-12-25T18:42:40.399Z","screen":"/hazard","action":"drag","args":["90","782","195","575","100"]}
+{"t":"2026-12-25T18:42:41.154Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:42:43.824Z","screen":"/hazard","action":"tap","args":["268","638"]}
+{"t":"2026-12-25T18:42:44.580Z","screen":"/hazard","action":"tap","args":["192","638"]}
+{"t":"2026-12-25T18:42:45.917Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T18:42:46.298Z","screen":"/hazard","action":"drag","args":["90","782","195","600","200"]}
+{"t":"2026-12-25T18:42:47.090Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:42:49.584Z","screen":"/hazard","action":"tap","args":["192","638"]}
+{"t":"2026-12-25T18:42:50.784Z","screen":"/hazard","action":"drag","args":["150","765","195","575","200"]}
+{"t":"2026-12-25T18:42:51.574Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:42:54.070Z","screen":"/hazard","action":"drag","args":["294","436","310","575","200"]}
+{"t":"2026-12-25T18:42:54.846Z","screen":"/hazard","action":"tap","args":["310","650"]}
+{"t":"2026-12-25T18:42:55.640Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:42:59.681Z","screen":"/hazard","action":"drag","args":["160","442","192","575","200"]}
+{"t":"2026-12-25T18:43:00.897Z","screen":"/hazard","action":"drag","args":["88","442","192","575","200"]}
+{"t":"2026-12-25T18:43:01.693Z","screen":"/hazard","action":"tap","args":["192","650"]}
+{"t":"2026-12-25T18:43:02.488Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:43:05.114Z","screen":"/hazard","action":"shot","args":["hazard","manor road 12 of 13, pawned breath would lower it"],"file":"shots/059-hazard-manor-road-12-of-13-pawned-breath-would-lower-it.webp"}
+{"t":"2026-12-25T18:43:05.183Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T18:43:08.427Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:43:08.538Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:43:11.879Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T18:43:14.410Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:43:14.776Z","screen":"/exploration","action":"look","args":[]}
