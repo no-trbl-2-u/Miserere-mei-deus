@@ -6,3 +6,4 @@
 - Delight: momentum surge and "MOMENTUM BROKEN" callouts teach the chain without a manual.
 - [2] Hazard: APPLY locks a card with no undo, under a 60s clock. Expected: undo until CONFIRM. SEEN 036-039.
 - [1] Hazard failure text "FELL SHORT / 78% OF THE GOAL / LOST -1 VITAE" is clear.
+- [3] Upgrade carousel: thumbnails move relative to the selection, so tapping the same screen spot twice picks a different card; HOLD then upgrades without any confirmation that names the card. I meant Draw the Fever and upgraded Word (SEEN 078-079, log ~12:15). Fix: print the card name on the HOLD button.

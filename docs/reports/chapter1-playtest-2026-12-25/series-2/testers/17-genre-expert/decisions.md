@@ -36,3 +36,6 @@
 
 ## H2 The Wreck hazard (SEEN shot 075)
 - Goal 27. Played Unbroken Oath (yellow die) first to see its draw, then chose the rest so the sum hit 27 exactly before pressing any other APPLY. 100%: 8 XP, two potions, 12 shillings. Counting before APPLY fixes the F H1 mistake.
+
+## Rest, Moored Ship (SEEN 076-079)
+- 155/158 VITAE: upgrade, not sleep. Intended Draw the Fever+ (DEAL 4>6, LEECH 2>3); a carousel misread upgraded Word instead. Would read the name before HOLD.

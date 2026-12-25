@@ -1313,3 +1313,43 @@
 {"t":"2026-12-25T12:01:02.077Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:01:02.077Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:01:05.364Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:01:20.556Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:01:24.061Z","screen":"/exploration","action":"tap","args":["182","298"]}
+{"t":"2026-12-25T12:01:26.048Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:01:26.392Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 600; tap 159 329; wait 1200; see"}
+{"t":"2026-12-25T12:01:26.495Z","screen":"/exploration","action":"tap","args":["108","226"]}
+{"t":"2026-12-25T12:01:28.527Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:01:30.919Z","screen":"/exploration","action":"tap","args":["159","329"]}
+{"t":"2026-12-25T12:01:32.712Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:01:33.009Z","screen":"/exploration","action":"tap","args":["87","393"]}
+{"t":"2026-12-25T12:01:34.794Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:01:35.059Z","screen":"/exploration","action":"tap","args":["108","226"]}
+{"t":"2026-12-25T12:01:36.856Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:01:37.141Z","screen":"/exploration","action":"tap","args":["136","410"]}
+{"t":"2026-12-25T12:01:38.987Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:01:39.245Z","screen":"/exploration","action":"tap","args":["54","316"]}
+{"t":"2026-12-25T12:01:41.032Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:01:42.929Z","screen":"/exploration","action":"shot","args":["map","moored-ship-panel"],"file":"shots/076-map-moored-ship-panel.webp"}
+{"t":"2026-12-25T12:01:42.929Z","screen":"/exploration","action":"note","text":"rest: upgrade an engine card"}
+{"t":"2026-12-25T12:01:43.092Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:01:47.815Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:01:49.261Z","screen":"/rest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:01:52.977Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:01:53.037Z","screen":"/rest","action":"shot","args":["node","rest"],"file":"shots/077-node-rest.webp"}
+{"t":"2026-12-25T12:01:54.550Z","screen":"/rest","action":"note","text":"VITAE nearly full: upgrade"}
+{"t":"2026-12-25T12:01:54.592Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T12:01:57.819Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:01:57.878Z","screen":"/rest","action":"shot","args":["choice","upgrade-pick"],"file":"shots/078-choice-upgrade-pick.webp"}
+{"t":"2026-12-25T12:01:57.962Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:02:01.040Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T12:02:02.968Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:02:03.082Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T12:02:05.007Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:02:07.396Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T12:02:08.918Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:02:08.943Z","screen":"/rest","action":"note","text":"upgrade Draw the Fever: DEAL and LEECH both up"}
+{"t":"2026-12-25T12:02:10.474Z","screen":"/rest","action":"hold","args":["195","666","1500"]}
+{"t":"2026-12-25T12:02:13.187Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:02:13.244Z","screen":"/rest","action":"shot","args":["reward","upgraded"],"file":"shots/079-reward-upgraded.webp"}
+{"t":"2026-12-25T12:02:17.935Z","screen":"/rest","action":"tap","args":["195","261"]}
+{"t":"2026-12-25T12:02:21.722Z","screen":"/exploration","action":"wait","args":["3000"]}
