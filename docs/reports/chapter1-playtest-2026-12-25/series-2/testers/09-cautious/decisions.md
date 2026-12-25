@@ -53,3 +53,7 @@
 - Hazard: fell short 21/27 (77%), 1 card drawn from reserve late. Again a 60 s clock. Would face again: yes.
 - Rest: Upgrade, not sleep (VITAE 181/182). Picked Steady Pulse (heal 2 to 4). Would do again: yes.
 - Net-Mender: Spare (cautious, mercy). Got a Minor Healing Potion, no card.
+
+## Keep Causeway elite (The Half-Taken, level 8, 264 VITAE; I am level 5)
+- Options: fight, withdraw.
+- Pick: withdraw. Why: cautious, three levels above me. Plan: level on the south roads first.
