@@ -1333,3 +1333,8 @@
 {"t":"2026-12-25T17:25:34.479Z","screen":"/inventory","action":"tap","args":["216","811"]}
 {"t":"2026-12-25T17:25:36.784Z","screen":"/inventory","action":"wait","args":["1500"]}
 {"t":"2026-12-25T17:25:36.974Z","screen":"/inventory","action":"shot","args":["inventory","after-signet"],"file":"shots/105-inventory-after-signet.webp"}
+{"t":"2026-12-25T17:25:44.034Z","screen":"/inventory","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:25:46.007Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:25:46.162Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:25:47.732Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:25:47.931Z","screen":"/exploration","action":"look","args":[]}
