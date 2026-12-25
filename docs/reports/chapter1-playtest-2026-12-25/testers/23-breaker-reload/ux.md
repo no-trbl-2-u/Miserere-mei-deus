@@ -14,3 +14,4 @@ Delight: the converted-die combo to hit 13 exactly; story prose per place.
 ## Delight
 - Place text and art on arrival. The "Spare / Finish" choice. "The fight begins again" tells you what reload does.
 | rest | full health should say so | "+8 VITAE" shown at 170/170; a tap meant to advance text picked Rest | 1 | 167 | disable or say "full" |
+| map | tapping a far node says it is out of reach | nothing happens, no message; I took it for a freeze | 2 | 193 | say "too far", or show the road |
