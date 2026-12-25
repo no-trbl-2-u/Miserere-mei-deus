@@ -3197,3 +3197,116 @@
 {"t":"2026-12-25T12:51:56.335Z","screen":"/rest","action":"wait","args":["2500"]}
 {"t":"2026-12-25T12:51:56.451Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
 {"t":"2026-12-25T12:52:00.295Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:52:03.655Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:52:05.669Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:52:06.462Z","screen":"/exploration","action":"pinch","args":["195","450","0.5"]}
+{"t":"2026-12-25T12:52:08.190Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:52:08.435Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:52:10.580Z","screen":"/exploration","action":"tap","args":["136","386"]}
+{"t":"2026-12-25T12:52:13.414Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:52:16.682Z","screen":"/exploration","action":"note","text":"Lighthouse Path elite, full VITAE"}
+{"t":"2026-12-25T12:52:16.867Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:52:21.588Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:52:21.662Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:52:22.151Z","screen":"/combat-encounter","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T12:52:22.151Z","screen":"/combat-encounter","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T12:52:24.878Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:52:25.012Z","screen":"/combat-encounter","action":"tap","args":["ENTER COMBAT"]}
+{"t":"2026-12-25T12:52:29.254Z","screen":"/combat-encounter","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:52:29.361Z","screen":"/combat-encounter","action":"shot","args":["fight","lighthouse-start"],"file":"shots/135-fight-lighthouse-start.webp"}
+{"t":"2026-12-25T12:52:29.483Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:52:32.256Z","screen":"/combat-encounter","action":"note","text":"surge: Open Vein(heart)"}
+{"t":"2026-12-25T12:52:33.601Z","screen":"/combat-encounter","action":"drag","args":["110","620","195","300","900"]}
+{"t":"2026-12-25T12:52:35.249Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:52:38.811Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","336","900"]}
+{"t":"2026-12-25T12:52:40.454Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:52:40.546Z","screen":"/combat-encounter","action":"tap","args":["195","430"]}
+{"t":"2026-12-25T12:52:42.693Z","screen":"/combat-encounter","action":"wait","args":["1400"]}
+{"t":"2026-12-25T12:52:44.111Z","screen":"/combat-encounter","action":"drag","args":["250","620","195","300","900"]}
+{"t":"2026-12-25T12:52:45.759Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:52:48.961Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","334","900"]}
+{"t":"2026-12-25T12:52:50.609Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:52:50.694Z","screen":"/combat-encounter","action":"tap","args":["195","428"]}
+{"t":"2026-12-25T12:52:52.838Z","screen":"/combat-encounter","action":"wait","args":["1400"]}
+{"t":"2026-12-25T12:52:54.544Z","screen":"/combat-encounter","action":"drag","args":["250","620","195","300","900"]}
+{"t":"2026-12-25T12:52:56.189Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:53:00.977Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","334","900"]}
+{"t":"2026-12-25T12:53:02.621Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:53:02.711Z","screen":"/combat-encounter","action":"tap","args":["195","428"]}
+{"t":"2026-12-25T12:53:04.854Z","screen":"/combat-encounter","action":"wait","args":["1400"]}
+{"t":"2026-12-25T12:53:06.260Z","screen":"/combat-encounter","action":"drag","args":["300","620","195","300","900"]}
+{"t":"2026-12-25T12:53:07.904Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:53:08.110Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:53:12.300Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","334","900"]}
+{"t":"2026-12-25T12:53:13.978Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:53:14.067Z","screen":"/combat-encounter","action":"tap","args":["195","428"]}
+{"t":"2026-12-25T12:53:16.224Z","screen":"/combat-encounter","action":"wait","args":["1400"]}
+{"t":"2026-12-25T12:53:17.627Z","screen":"/combat-encounter","action":"drag","args":["200","620","195","300","900"]}
+{"t":"2026-12-25T12:53:19.260Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:53:19.397Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T12:53:24.154Z","screen":"/combat-encounter","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:53:24.260Z","screen":"/combat-encounter","action":"shot","args":["fight","lighthouse-r2"],"file":"shots/136-fight-lighthouse-r2.webp"}
+{"t":"2026-12-25T12:53:24.398Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:53:27.475Z","screen":"/combat-encounter","action":"note","text":"VULN 173: arm Owed in Blood, BfB X12"}
+{"t":"2026-12-25T12:53:27.515Z","screen":"/combat-encounter","action":"tap","args":["66","276"]}
+{"t":"2026-12-25T12:53:29.167Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:53:30.876Z","screen":"/combat-encounter","action":"drag","args":["40","620","195","300","900"]}
+{"t":"2026-12-25T12:53:32.529Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:53:36.092Z","screen":"/combat-encounter","action":"drag","args":["81","511","195","294","900"]}
+{"t":"2026-12-25T12:53:37.745Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:53:40.305Z","screen":"/combat-encounter","action":"tap","args":["234","365"]}
+{"t":"2026-12-25T12:53:41.102Z","screen":"/combat-encounter","action":"tap","args":["234","365"]}
+{"t":"2026-12-25T12:53:41.883Z","screen":"/combat-encounter","action":"tap","args":["234","365"]}
+{"t":"2026-12-25T12:53:42.666Z","screen":"/combat-encounter","action":"tap","args":["234","365"]}
+{"t":"2026-12-25T12:53:43.451Z","screen":"/combat-encounter","action":"tap","args":["234","365"]}
+{"t":"2026-12-25T12:53:44.235Z","screen":"/combat-encounter","action":"tap","args":["234","365"]}
+{"t":"2026-12-25T12:53:45.015Z","screen":"/combat-encounter","action":"tap","args":["234","365"]}
+{"t":"2026-12-25T12:53:45.799Z","screen":"/combat-encounter","action":"tap","args":["234","365"]}
+{"t":"2026-12-25T12:53:46.583Z","screen":"/combat-encounter","action":"tap","args":["234","365"]}
+{"t":"2026-12-25T12:53:47.370Z","screen":"/combat-encounter","action":"tap","args":["234","365"]}
+{"t":"2026-12-25T12:53:48.176Z","screen":"/combat-encounter","action":"tap","args":["234","365"]}
+{"t":"2026-12-25T12:53:48.989Z","screen":"/combat-encounter","action":"shot","args":["fight","lighthouse-bfb"],"file":"shots/137-fight-lighthouse-bfb.webp"}
+{"t":"2026-12-25T12:53:49.043Z","screen":"/combat-encounter","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T12:53:51.590Z","screen":"/combat-encounter","action":"wait","args":["1800"]}
+{"t":"2026-12-25T12:53:51.790Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:53:55.244Z","screen":"/combat-encounter","action":"note","text":"240 to 125 in one card; LEECH 22. Dawn gold, Blow purple"}
+{"t":"2026-12-25T12:53:56.497Z","screen":"/combat-encounter","action":"drag","args":["160","620","195","300","900"]}
+{"t":"2026-12-25T12:53:58.142Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:53:59.558Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","296","900"]}
+{"t":"2026-12-25T12:54:01.203Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:54:01.292Z","screen":"/combat-encounter","action":"tap","args":["195","390"]}
+{"t":"2026-12-25T12:54:03.438Z","screen":"/combat-encounter","action":"wait","args":["1400"]}
+{"t":"2026-12-25T12:54:05.108Z","screen":"/combat-encounter","action":"drag","args":["60","620","195","300","900"]}
+{"t":"2026-12-25T12:54:06.753Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:54:08.458Z","screen":"/combat-encounter","action":"drag","args":["233","511","195","296","900"]}
+{"t":"2026-12-25T12:54:10.108Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:54:10.197Z","screen":"/combat-encounter","action":"tap","args":["195","390"]}
+{"t":"2026-12-25T12:54:12.343Z","screen":"/combat-encounter","action":"wait","args":["1400"]}
+{"t":"2026-12-25T12:54:12.491Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T12:54:17.257Z","screen":"/combat-encounter","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:54:17.360Z","screen":"/combat-encounter","action":"shot","args":["fight","lighthouse-r3"],"file":"shots/138-fight-lighthouse-r3.webp"}
+{"t":"2026-12-25T12:54:17.523Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T12:54:20.628Z","screen":"/combat-encounter","action":"note","text":"LEECH 22 kills in two ticks; END"}
+{"t":"2026-12-25T12:54:20.717Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T12:54:25.474Z","screen":"/combat-encounter","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:54:25.683Z","screen":"/combat-encounter","action":"note","text":"END"}
+{"t":"2026-12-25T12:54:25.778Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T12:54:31.529Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:54:31.626Z","screen":"/combat-encounter","action":"shot","args":["reward","glassboy"],"file":"shots/139-reward-glassboy.webp"}
+{"t":"2026-12-25T12:54:33.360Z","screen":"/combat-encounter","action":"note","text":"END; LEECH finishes"}
+{"t":"2026-12-25T12:54:33.487Z","screen":"/item-reward","action":"tap","args":["END"]}
+{"t":"2026-12-25T12:54:39.208Z","screen":"/item-reward","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:54:41.000Z","screen":"/item-reward","action":"shot","args":["reward","bloodward"],"file":"shots/140-reward-bloodward.webp"}
+{"t":"2026-12-25T12:54:43.265Z","screen":"/item-reward","action":"note","text":"keep Bracing Coat (gold die bonus)"}
+{"t":"2026-12-25T12:54:43.333Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T12:54:47.107Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:54:47.236Z","screen":"/combat-encounter","action":"shot","args":["reward","glassboy-loot"],"file":"shots/141-reward-glassboy-loot.webp"}
+{"t":"2026-12-25T12:54:51.687Z","screen":"/combat-encounter","action":"note","text":"second Blood for Blood: the finisher"}
+{"t":"2026-12-25T12:54:51.731Z","screen":"/combat-encounter","action":"tap","args":["77","703"]}
+{"t":"2026-12-25T12:54:53.304Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:54:54.495Z","screen":"/combat-encounter","action":"drag","args":["195","700","195","300","500"]}
+{"t":"2026-12-25T12:54:56.164Z","screen":"/combat-encounter","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:54:56.370Z","screen":"/combat-encounter","action":"tap","args":["TAKE CARD"]}
+{"t":"2026-12-25T12:54:56.859Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T12:54:56.859Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T12:55:00.211Z","screen":"/exploration","action":"wait","args":["3000"]}

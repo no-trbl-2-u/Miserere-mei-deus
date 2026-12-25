@@ -74,3 +74,6 @@
 ## F13 Bilge-Stalker, Cliff Crossroads
 - Siphon + Open Vein + Draw the Fever+ + Blood for Blood: LEECH 18 on turn 2. Level 6: heart.
 - Cliff Road rest: upgraded Siphon (LEECH 4 to 5); VITAE already full.
+
+## F14 Elite: The Glass-Boy, Lighthouse Path (SEEN lighthouse-*)
+- 240 VITAE elite. VULN to 173% with two Words, then one Blood for Blood X12 did ~96; LEECH 22; dead on turn 5. Reward: second Blood for Blood; Bloodward Mail left in satchel.
