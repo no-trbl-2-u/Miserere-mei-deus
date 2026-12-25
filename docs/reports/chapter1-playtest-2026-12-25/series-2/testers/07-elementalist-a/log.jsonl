@@ -2621,3 +2621,16 @@
 {"t":"2026-12-25T12:37:31.354Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:37:31.355Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:37:35.251Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:37:39.043Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:37:42.973Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:37:43.195Z","screen":"/exploration","action":"tap","args":["278","462"]}
+{"t":"2026-12-25T12:37:45.595Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:37:47.847Z","screen":"/exploration","action":"note","text":"Pier End cache"}
+{"t":"2026-12-25T12:37:47.915Z","screen":"/cache","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:37:52.641Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:37:55.366Z","screen":"/cache","action":"shot","args":["cache","choice"],"file":"shots/077-cache-choice.webp"}
+{"t":"2026-12-25T12:37:55.385Z","screen":"/cache","action":"tap","args":["316","486"]}
+{"t":"2026-12-25T12:38:00.114Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:38:00.169Z","screen":"/cache","action":"shot","args":["cache","result"],"file":"shots/078-cache-result.webp"}
+{"t":"2026-12-25T12:38:02.666Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T12:38:06.558Z","screen":"/exploration","action":"wait","args":["3000"]}

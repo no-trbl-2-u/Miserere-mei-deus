@@ -20,3 +20,5 @@ Options: Blood for Blood, Steady Pulse, Absolve at Dawn (all rare), nothing. No 
 ## D9 Level 4 stat point: Heart.
 ## D10 Quest 1 payment: Ruby Signet
 Pick: wear now (+5 Heart boosts LEECH). Signature Owed in Blood is useless (no SACRIFICE cards).
+## D11 Pier End cache
+Options: take a card, take the goods (shillings; maybe gear). Pick: goods (chance of lane gear).
