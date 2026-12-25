@@ -64,3 +64,6 @@
 
 ## Fight 13: Town Gate Brine-Widow (win, 4 rounds)
 - Held MERCY builders, played them free or paid, then Open Hand in the last turn of the clock. Again: yes.
+
+## Harbour Town village (135 shillings)
+- Bought: Wreck-Salvor's Harness (40), removed Ward (10) and Blow (15), Crack the Armour (6), upgraded it (5), TEMPER ×3 (15), HONE ×3 (9), paid rest (6). Skipped Humbling Rod and Siphoning Blade (quest step 2 pays the Blade). Again: yes.
