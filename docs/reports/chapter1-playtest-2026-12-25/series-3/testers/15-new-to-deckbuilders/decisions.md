@@ -57,3 +57,5 @@
 
 ## Hazard 2, Back Lanes (Force 18 AND Escape 4)
 - Staged all four free = F12 E4 fast. Dice came blue/purple, the big cards needed red; spent the time trying to convert the dead die. Fell short 66% (-4 VITAE, still paid). Would commit to the free cards and confirm earlier.
+
+- Cliff Road rest (VITAE full): upgraded Draw the Fever (DEAL 4->6, LEECH 2->3 on the preview) over Blow+, Ward+, Word+ (+1%), Siphon++ (+1).

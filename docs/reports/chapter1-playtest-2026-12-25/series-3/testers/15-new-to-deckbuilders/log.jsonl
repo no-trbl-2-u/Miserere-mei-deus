@@ -3955,3 +3955,46 @@
 {"t":"2026-12-25T18:37:55.280Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T18:37:55.281Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:37:58.565Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:38:05.247Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:38:08.023Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:38:08.148Z","screen":"/exploration","action":"tap","args":["90","243"]}
+{"t":"2026-12-25T18:38:10.729Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T18:38:11.007Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:38:13.759Z","screen":"/exploration","action":"tap","args":["76","371"]}
+{"t":"2026-12-25T18:38:16.087Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:38:16.384Z","screen":"/exploration","action":"tap","args":["169","354"]}
+{"t":"2026-12-25T18:38:18.858Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:38:21.607Z","screen":"/exploration","action":"note","text":"Cliff Road rest node: on route to dark tower"}
+{"t":"2026-12-25T18:38:21.687Z","screen":"/exploration","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:38:26.402Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:38:26.509Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:38:28.214Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:38:29.927Z","screen":"/cutscene","action":"wait","args":["1000"]}
+{"t":"2026-12-25T18:38:29.998Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:38:33.711Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:38:33.829Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:38:36.330Z","screen":"/rest","action":"note","text":"Full VITAE so upgrade, not sleep"}
+{"t":"2026-12-25T18:38:36.373Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T18:38:39.090Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:38:43.284Z","screen":"/rest","action":"tap","args":["271","549"]}
+{"t":"2026-12-25T18:38:44.810Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:38:44.905Z","screen":"/rest","action":"tap","args":["271","549"]}
+{"t":"2026-12-25T18:38:46.423Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:38:46.522Z","screen":"/rest","action":"tap","args":["271","549"]}
+{"t":"2026-12-25T18:38:48.041Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:38:51.079Z","screen":"/rest","action":"tap","args":["271","549"]}
+{"t":"2026-12-25T18:38:52.603Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:38:52.723Z","screen":"/rest","action":"tap","args":["271","549"]}
+{"t":"2026-12-25T18:38:54.247Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:38:54.354Z","screen":"/rest","action":"tap","args":["271","549"]}
+{"t":"2026-12-25T18:38:55.882Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:38:57.786Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T18:38:59.314Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:39:01.876Z","screen":"/rest","action":"note","text":"Upgrade Draw the Fever: deal and leech both up"}
+{"t":"2026-12-25T18:39:03.911Z","screen":"/rest","action":"hold","args":["195","666","2000"]}
+{"t":"2026-12-25T18:39:07.626Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:39:10.240Z","screen":"/rest","action":"tap","args":["195","287"]}
+{"t":"2026-12-25T18:39:14.021Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:39:14.210Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:39:16.993Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:39:17.327Z","screen":"/exploration","action":"look","args":[]}
