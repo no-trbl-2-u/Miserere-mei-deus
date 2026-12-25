@@ -55,3 +55,5 @@
 20. Half-Taken (elite). Line: VULNERABLE (Word) first, leech cards, both Globals (Steady Pulse+, Rose Wrap), Ward when spare. Result: win in about 6 rounds, never below 130. Reward: took a second Steady Pulse (stacks the start-of-turn heal). Would do again: yes.
 
 21. Keep Gate (quest "The Saint Beneath", Serjeant Dunmore): only LEAVE; "None to pass without the key ... you have no key". Nothing on screen says where the key is. Next: try the cave quest site.
+
+22. River Meadow hazard (Force 18 / Escape 10). Dice purple and red; Unbroken Oath (gold) could not be powered. Result: fell short (22%), -9 VITAE, -5 max, +18 XP, Greater Healing potion (shot 207). Would do again: yes, a failed hazard still pays.
