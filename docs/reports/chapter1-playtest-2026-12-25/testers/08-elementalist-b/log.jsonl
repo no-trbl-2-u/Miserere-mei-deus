@@ -2018,3 +2018,8 @@
 {"t":"2026-12-25T09:53:13.480Z","screen":"/inventory","action":"tap","args":["216","811"]}
 {"t":"2026-12-25T09:53:16.315Z","screen":"/inventory","action":"wait","args":["2000"]}
 {"t":"2026-12-25T09:53:16.578Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T09:53:23.274Z","screen":"/inventory","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T09:53:26.556Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:53:26.688Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:53:28.977Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:53:29.177Z","screen":"/exploration","action":"look","args":[]}
