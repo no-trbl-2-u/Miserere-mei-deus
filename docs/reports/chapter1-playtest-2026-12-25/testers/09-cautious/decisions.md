@@ -26,3 +26,4 @@
 | 22 | leave the smith: TAKE THEM AND GO or LET THE COALS DIE | first time COALS, second time TAKE | read COALS as "close"; it silently threw away all paid work | redone and paid 29 | use TAKE THEM AND GO |
 | 23 | Verity Scole: buy Reclaim (6), gear (40), remove a card (5) | remove one Blow | thinner deck | purse 58 | yes |
 | 24 | Back Lanes hazard (need Force 18 and Escape 4 in 60 s) | stage all four, big dice on Iron Grip | reach both goals | timer ran out at 66%; -4 Vitae, +6 XP, two potions | would look for the APPLY order first |
+| 25 | Cliff Crossroads: west camp, hazard by the church, east fight | west camp | free work, no fight | my extra cutscene tap chose REST (+2 Vitae) instead of an upgrade | stop tapping when the scene ends |
