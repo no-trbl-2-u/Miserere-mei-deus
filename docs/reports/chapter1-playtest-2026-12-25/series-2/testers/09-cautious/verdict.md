@@ -3,7 +3,7 @@
 - Fun: 5/10
 - Clarity: 4/10
 - Difficulty: 3/10 (the boss is long rather than dangerous)
-- Result: 17 wins, 0 defeats, level 9, boss stalled at 549/640. Chapter 1 not finished.
+- Result: 17 wins, 0 defeats, level 9. Stuck at the boss twice (549 and 592 of 640). Chapter 1 not finished.
 - Where I would have quit: looking for the fishermen's camp on the map (about 1.5 hours in), and again at the boss.
 
 Liked: the writing, the art, the quest chain, sustain builds that feel safe.
