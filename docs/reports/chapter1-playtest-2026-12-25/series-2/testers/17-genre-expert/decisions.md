@@ -57,3 +57,7 @@
 ## F10 Bilge-Stalker, Bridge Approach (SEEN bridge-*, fight blood-for-blood-x12)
 - THE COMBO, confirmed: arm Owed in Blood (3 Conviction), play Blood for Blood with a red die, raise X to 12 (the stepper): ~29 damage now plus LEECH +12 (potency 6 to 18). VITAE cost 12, healed back by LEECH. Fight over from that moment.
 - Rose Wrap (PAID, purple die): permanent THORNS 6 at 3 VITAE a turn; LEECH heals it.
+
+## F11 Brine-Widow, Town Gate
+- Owed in Blood + Open Vein (purple die): LEECH 8 to 16. Then End Turn. Skipped Blood Price reward (Double-Edged, Rummage, Crimson Pact) to keep the deck small.
+- Level 5: +1 heart.
