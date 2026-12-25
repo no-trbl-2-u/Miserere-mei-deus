@@ -11,7 +11,7 @@
  *   · BRINE n: each GUARD you gain is cut by n until the end of your next turn.
  *   · VULNERABLE on you: `debuff_vulnerable` from a foe's move, n% more from
  *     its next `turns` attacks; GUARD still blocks the boosted hit.
- *   · LEECH on you: the program ledger's foe LEECH mirrored (3 turns per
+ *   · LEECH on you: the program ledger's foe LEECH mirrored (2 turns per
  *     application, potency stacks). It ticks at the start of your turn, past
  *     GUARD, and the foe heals what you lost.
  *   · TANGLE n: your next n cards cannot use their FREE line (a FREE play is
@@ -346,7 +346,7 @@ describe('VULNERABLE on you', () => {
 describe('LEECH on you', () => {
     const LATCH: EnemyMove = { name: 'Latch', kind: 'attack', text: 'LEECH 2 on you.', leech: 2 };
 
-    it('adds 3 turns and the potency, like the foe LEECH', () => {
+    it('adds 2 turns and the potency, like the foe LEECH', () => {
         const r = foeTurn(open(foe([LATCH])));
         expect(r.state.enemyWords).toMatchObject({ leechTurns: LEECH_TURNS_PER_APPLICATION, leechPotency: 2 });
         const twice = foeTurn(open({ ...foe([LATCH]), phases: [{ moves: [LATCH] }] }));
@@ -364,7 +364,7 @@ describe('LEECH on you', () => {
         expect(hp - t.state.player.health).toBe(2);
         expect(t.state.enemy.health - foeHp).toBe(2);
         expect(t.events).toContainEqual({ kind: 'enemy-word', word: 'leech', op: 'ticked', amount: 2 });
-        expect(t.state.enemyWords?.leechTurns).toBe(2);
+        expect(t.state.enemyWords?.leechTurns).toBe(1);
     });
 
     it('runs out after its turns and the potency resets', () => {

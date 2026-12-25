@@ -80,7 +80,7 @@ import type {
 export const GLOBAL_FREE_TURNS = 3;
 
 /** Each LEECH application adds this many foe turns. */
-export const LEECH_TURNS_PER_APPLICATION = 3;
+export const LEECH_TURNS_PER_APPLICATION = 2;
 
 // ── State ───────────────────────────────────────────────────────────────────
 

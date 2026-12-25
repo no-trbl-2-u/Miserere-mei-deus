@@ -126,11 +126,11 @@ describe('the board reads the program ledger', () => {
         expect(chips.map((c) => c.glyph.label)).toContain('Leech');
         expect(chips.map((c) => c.glyph.label)).toContain('Tether');
         const one = chips.find((c) => c.glyph.label === 'Leech')!;
-        expect(one.duration).toBe(3);
-        // A second LEECH stacks: 3 more turns and its potency added.
+        expect(one.duration).toBe(2);
+        // A second LEECH stacks: 2 more turns and its potency added.
         s = paid(s, 'h2');
         const two = buildCombatViewModel(s).enemy.effects.find((c) => c.glyph.label === 'Leech')!;
-        expect(two.duration).toBe(6);
+        expect(two.duration).toBe(4);
         expect(two.intensity).toBe(one.intensity * 2);
     });
 

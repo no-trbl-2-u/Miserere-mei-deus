@@ -313,7 +313,7 @@ describe('Globals', () => {
         let s = play(fight(['bp-m-08d', 'bp-e-02d']), 't0', false);
         s = play(s, 't1', false);
         expect(s.program!.leechPotency).toBe(2);
-        expect(s.program!.leechTurns).toBe(6);
+        expect(s.program!.leechTurns).toBe(4);
     });
 
     it('a ⟳ Global whose SACRIFICE cannot be paid does not resolve', () => {
@@ -456,7 +456,7 @@ describe('the revision 2 cards', () => {
         expect(paid.player.health).toBe(96);
         expect(paid.enemy.health).toBe(496);
         expect(paid.program!.tetherUntil).toBe(paid.round + 2);
-        expect([paid.program!.leechTurns, paid.program!.leechPotency]).toEqual([3, 2]);
+        expect([paid.program!.leechTurns, paid.program!.leechPotency]).toEqual([2, 2]);
     });
 
     it('Blood for Blood: FREE SACRIFICE 3, DEAL 9; PAID SACRIFICE X (max 12), DEAL 3X body-scaled', () => {
@@ -552,7 +552,7 @@ describe('the Blood Price signatures on the trial cards (LR1d)', () => {
         const after = play(armed, 't2', false);
         const plain = play(base, 't2', false);
         expect(after.program!.leechPotency).toBe(plain.program!.leechPotency + 2);
-        expect(after.program!.leechTurns).toBe(plain.program!.leechTurns + 3);
+        expect(after.program!.leechTurns).toBe(plain.program!.leechTurns + 2);
     });
 });
 
@@ -582,18 +582,18 @@ describe('TETHER, LEECH and the wards', () => {
         expect(t.program!.sacrificeCount).toBe(1);
     });
 
-    it('LEECH: each application adds 3 turns and adds n to the potency, the first included', () => {
+    it('LEECH: each application adds 2 turns and adds n to the potency, the first included', () => {
         let s = play(fight(['bp-m-01d', 'bp-m-01d']), 't0', true);
-        expect([s.program!.leechTurns, s.program!.leechPotency]).toEqual([3, 4]);
+        expect([s.program!.leechTurns, s.program!.leechPotency]).toEqual([2, 4]);
         s = play(s, 't1', true);
-        expect([s.program!.leechTurns, s.program!.leechPotency]).toEqual([6, 8]);
+        expect([s.program!.leechTurns, s.program!.leechPotency]).toEqual([4, 8]);
     });
 
     it('LEECH: each foe turn the foe loses the potency (no decay), you heal what it lost, a turn ticks off; at 0 it resets', () => {
         let s = play(fight(['bp-m-01d'], 90), 't0', true);
         const vitae0 = s.player.health;
         let foe = s.enemy.health;
-        for (let turn = 1; turn <= 3; turn++) {
+        for (let turn = 1; turn <= 2; turn++) {
             const r = resolveThreatPhase(s);
             const leeched = r.events.find(e => e.kind === 'damage-dealt' && e.target === 'enemy');
             expect(leeched && leeched.kind === 'damage-dealt' ? leeched.amount : 0).toBe(4);
