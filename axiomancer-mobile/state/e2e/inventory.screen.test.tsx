@@ -92,7 +92,11 @@ describe('inventory screen: rendering', () => {
 
         const tree = render(withProviders(store));
 
+        // The screen opens on the gear; the phials are behind their word.
         expect(tree.getByTestId('item-long-blade')).toBeTruthy();
+        expect(tree.queryByTestId('item-phial')).toBeNull();
+
+        fireEvent.press(tree.getByTestId('tab-consumable'));
         expect(tree.getByTestId('item-phial')).toBeTruthy();
     });
 });
@@ -112,7 +116,7 @@ describe('inventory screen: the Stuff tab', () => {
         });
     }
 
-    it('comes and goes with what is held, and leaves ALL selected once it has gone', () => {
+    it('comes and goes with what is held, and leaves Gear selected once it has gone', () => {
         const store = makeStore([sword]);
         const tree = render(withProviders(store));
         expect(tree.queryByTestId('tab-material')).toBeNull();
@@ -123,60 +127,30 @@ describe('inventory screen: the Stuff tab', () => {
 
         hold(store, [sword]);
         expect(tree.queryByTestId('tab-material')).toBeNull();
-        expect(tree.getByTestId('tab-all').props.accessibilityState).toEqual({ selected: true });
+        expect(tree.getByTestId('tab-equipment').props.accessibilityState).toEqual({ selected: true });
         expect(tree.getByTestId('item-long-blade')).toBeTruthy();
 
         hold(store, [sword, ash]);
-        expect(tree.getByTestId('tab-all').props.accessibilityState).toEqual({ selected: true });
+        expect(tree.getByTestId('tab-equipment').props.accessibilityState).toEqual({ selected: true });
         expect(tree.getByTestId('tab-material').props.accessibilityState).toEqual({ selected: false });
     });
 });
 
-describe('inventory screen: use modal', () => {
-    it('opens the modal and applies the heal on confirm', () => {
+describe('inventory screen: a phial', () => {
+    it('opens the panel and applies the heal on Drink', () => {
         const store = makeStore([potion]);
 
         const tree = render(withProviders(store));
 
+        fireEvent.press(tree.getByTestId('tab-consumable'));
         fireEvent.press(tree.getByTestId('item-phial'));
-        fireEvent.press(tree.getByTestId('use-phial'));
-        fireEvent.press(tree.getByTestId('modal-confirm'));
+        expect(tree.getByText('Heal 6 VITAE')).toBeTruthy();
+        fireEvent.press(tree.getByTestId('panel-action'));
 
         // Potion consumed → no row, and HP increased.
         const after = store.getState().player;
         const inv = after.inventory as readonly Item[];
         expect(inv.find((i: Item) => i.id === 'phial')).toBeUndefined();
         expect(after.health).toBeGreaterThan(5);
-    });
-});
-
-// The inventory item modal renders an equip-swap's changed stats as
-// before → after rows. The only diffable stat, max health, carries no
-// tooltip. This pins that the equip modal renders its stat row without
-// throwing.
-describe('inventory screen: item-modal stat rows (Phase 80a)', () => {
-    it('renders the changed stat row for an equipment modal', () => {
-        // `sword` is worn (first-in-slot, no stat mods). A stat-bearing
-        // peer previews an equip-swap, so the stat it changes shows up
-        // as a row. The modal shows *only* changed stats.
-        const statSword: Equipment = {
-            id: 'rune-blade',
-            name: 'Rune Blade',
-            description: 'Etched with a humming sigil.',
-            category: 'equipment',
-            slot: 'weapon',
-            statModifiers: [{ stat: 'maxHp', value: 5 }],
-        };
-        const store = makeStore([sword, statSword]);
-
-        const tree = render(withProviders(store));
-
-        // Press the (non-worn) peer row to open its equip modal.
-        fireEvent.press(tree.getByTestId('item-rune-blade'));
-
-        // The changed stat renders as a labelled before → after row.
-        const maxHealth = store.getState().player.maxHealth;
-        expect(tree.getByText('MAX VITAE')).toBeTruthy();
-        expect(tree.getByText(`${maxHealth} → ${maxHealth + 5} (+5)`)).toBeTruthy();
     });
 });

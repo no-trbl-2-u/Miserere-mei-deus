@@ -17,6 +17,7 @@ import {
     weaponLibrary,
     getRelicById,
     type Consumable,
+    type GameStore,
     type Equipment,
     type Item,
     type Material,
@@ -156,6 +157,13 @@ describe('selectInventoryViewModel: signet relic granted signature (Phase 19)', 
     });
 });
 
+/** The rows of every tab: the screen lists one kind at a time. */
+function everyRow(state: GameStore) {
+    return (['equipment', 'consumable', 'material', 'quest'] as const).flatMap(
+        (activeTab) => selectInventoryViewModel(state, { activeTab }).items.filter((r) => r.category === activeTab),
+    );
+}
+
 // ---------------------------------------------------------------------------
 // Shape contract — preserved from the stub
 // ---------------------------------------------------------------------------
@@ -171,16 +179,15 @@ describe('selectInventoryViewModel: shape contract', () => {
         expect(typeof vm.shilling).toBe('number');
         expect(typeof vm.isEmpty).toBe('boolean');
         expect(typeof vm.emptyMessage).toBe('string');
-        expect(['all', 'equipment', 'consumable', 'material', 'quest']).toContain(vm.activeTab);
+        expect(['equipment', 'consumable', 'material', 'quest']).toContain(vm.activeTab);
     });
 
-    it('exposes the five canonical tab keys in display order', () => {
+    it('exposes the four tab keys in display order', () => {
         const store = makeStore([ash()]);
 
         const vm = selectInventoryViewModel(store.getState());
 
         expect(vm.tabs.map((t) => t.key)).toEqual([
-            'all',
             'equipment',
             'consumable',
             'material',
@@ -198,12 +205,12 @@ describe('selectInventoryViewModel: shape contract', () => {
 // ---------------------------------------------------------------------------
 
 describe('selectInventoryViewModel: localUi argument', () => {
-    it('defaults activeTab to "all" when no localUi is provided', () => {
+    it('defaults activeTab to the gear when no localUi is provided', () => {
         const store = createGameStore(createMemoryAdapter());
 
         const vm = selectInventoryViewModel(store.getState());
 
-        expect(vm.activeTab).toBe('all');
+        expect(vm.activeTab).toBe('equipment');
         expect(vm.expandedItemId).toBeNull();
     });
 
@@ -259,7 +266,7 @@ describe('selectInventoryViewModel: the Stuff tab hides while empty', () => {
     it('shows no Stuff tab with no material held, and keeps the other empty tabs', () => {
         const vm = selectInventoryViewModel(makeStore([sword()]).getState());
 
-        expect(keys(vm)).toEqual(['all', 'equipment', 'consumable', 'quest']);
+        expect(keys(vm)).toEqual(['equipment', 'consumable', 'quest']);
     });
 
     it('shows it with one held, and drops it again when the last is dropped', () => {
@@ -286,7 +293,7 @@ describe('selectInventoryViewModel: engine read', () => {
     it('renders one row per unique item id with name + description', () => {
         const store = makeStore([sword(), potion()]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = { ...selectInventoryViewModel(store.getState()), items: everyRow(store.getState()) };
 
         expect(vm.items).toHaveLength(2);
         const byId = Object.fromEntries(vm.items.map((i) => [i.id, i]));
@@ -298,7 +305,7 @@ describe('selectInventoryViewModel: engine read', () => {
     it('maps engine category "quest-item" to presenter "quest"', () => {
         const store = makeStore([tooth()]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = selectInventoryViewModel(store.getState(), { activeTab: 'quest' });
 
         expect(vm.items[0].category).toBe('quest');
     });
@@ -322,7 +329,7 @@ describe('selectInventoryViewModel: engine read', () => {
     it('leaves `rarity` null on non-equipment rows (Phase 135)', () => {
         const store = makeStore([potion(), tooth(), ash()]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = { ...selectInventoryViewModel(store.getState()), items: everyRow(store.getState()) };
 
         for (const row of vm.items) {
             expect(row.rarity).toBeNull();
@@ -332,7 +339,7 @@ describe('selectInventoryViewModel: engine read', () => {
     it('marks consumables as canUse and canDiscard', () => {
         const store = makeStore([potion()]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = selectInventoryViewModel(store.getState(), { activeTab: 'consumable' });
 
         expect(vm.items[0].canUse).toBe(true);
         expect(vm.items[0].canDiscard).toBe(true);
@@ -341,7 +348,7 @@ describe('selectInventoryViewModel: engine read', () => {
     it('marks quest items as !canDiscard', () => {
         const store = makeStore([tooth()]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = selectInventoryViewModel(store.getState(), { activeTab: 'quest' });
 
         expect(vm.items[0].canDiscard).toBe(false);
     });
@@ -355,7 +362,7 @@ describe('selectInventoryViewModel: stacking', () => {
     it('three potions of the same id collapse into a single row with quantity=3', () => {
         const store = makeStore([potion('phial', 4, 3)]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = selectInventoryViewModel(store.getState(), { activeTab: 'consumable' });
 
         expect(vm.items).toHaveLength(1);
         expect(vm.items[0].id).toBe('phial');
@@ -365,7 +372,7 @@ describe('selectInventoryViewModel: stacking', () => {
     it('combines duplicate ids that arrive as separate inventory entries', () => {
         const store = makeStore([potion('phial', 4, 2), potion('phial', 4, 1)]);
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = selectInventoryViewModel(store.getState(), { activeTab: 'consumable' });
 
         expect(vm.items).toHaveLength(1);
         expect(vm.items[0].quantity).toBe(3);
@@ -383,7 +390,9 @@ describe('selectInventoryViewModel: stacking', () => {
         expect(result.added).toBe(true);
         expect(result.name).not.toBeNull();
         const vm = selectInventoryViewModel(store.getState());
-        expect(vm.items.some((i) => i.name === result.name)).toBe(true);
+        // The spare is a second copy of a relic already worn: the slots show
+        // that one, and the list holds carried pieces only.
+        expect(vm.equipmentDock.slots.some((d) => d.item?.name === result.name)).toBe(true);
     });
 });
 
@@ -402,7 +411,6 @@ describe('selectInventoryViewModel: categories', () => {
         expect(counts.consumable).toBe(2);
         expect(counts.material).toBe(3);
         expect(counts.quest).toBe(1);
-        expect(counts.all).toBe(1 + 2 + 3 + 1);
     });
 
     it('filters items to the active tab', () => {
@@ -419,13 +427,14 @@ describe('selectInventoryViewModel: categories', () => {
 // ---------------------------------------------------------------------------
 
 describe('selectInventoryViewModel: equipped flag (EQ1 A1)', () => {
-    it('marks the pieces player.equipment wears, wherever they sit in the inventory', () => {
+    it('leaves the pieces player.equipment wears out of the list, wherever they sit in the inventory', () => {
         const store = makeStore([sword('a'), dagger('b')], [dagger('b')]);
 
         const vm = selectInventoryViewModel(store.getState());
 
-        expect(vm.items.find((i) => i.id === 'a')!.equipped).toBe(false);
-        expect(vm.items.find((i) => i.id === 'b')!.equipped).toBe(true);
+        expect(vm.items.map((i) => i.id)).toEqual(['a']);
+        expect(vm.items[0].equipped).toBe(false);
+        expect(vm.equipmentDock.slots.find((d) => d.key === 'weapon')!.item?.id).toBe('b');
     });
 
     it('marks nothing worn when the loadout is empty, however much is carried', () => {
@@ -458,7 +467,7 @@ describe('selectInventoryViewModel: invariants', () => {
             player: { ...store.getState().player, inventory },
         });
 
-        const vm = selectInventoryViewModel(store.getState());
+        const vm = selectInventoryViewModel(store.getState(), { activeTab: 'consumable' });
         expect(vm.items).toHaveLength(60);
         expect(Object.keys(vm).join(' ')).not.toMatch(/burd|weight|capacity/i);
     });
@@ -589,8 +598,7 @@ describe('equipItem action: wears the piece in player.equipment (EQ1 A3)', () =>
         expect(player.equipment.weapon?.id).toBe('second');
         expect(player.inventory.map((i: Item) => i.id)).toEqual(before);
         const vm = selectInventoryViewModel(store.getState());
-        expect(vm.items.find((i) => i.id === 'second')!.equipped).toBe(true);
-        expect(vm.items.find((i) => i.id === 'first')!.equipped).toBe(false);
+        expect(vm.items.map((i) => i.id)).toEqual(['first']);
     });
 
     it('fills a free relic position', () => {
@@ -766,17 +774,13 @@ describe('inventory lifecycle: persistence hook', () => {
 // ---------------------------------------------------------------------------
 
 describe('selectInventoryViewModel: chrome strings', () => {
-    it('exposes the section eyebrow and per-category headers on the VM', () => {
+    it('exposes the section eyebrow and purse strings on the VM', () => {
         const store = createAppStore({ adapter: createMemoryAdapter() });
         const vm: InventoryViewModel = selectInventoryViewModel(store.getState());
 
         expect(vm.sectionHeader).toBe('SATCHEL · PURSE');
         expect(vm.purseLabel).toBe('PURSE');
         expect(vm.purseLine).toBe(`${vm.shilling} SHILLINGS`);
-        expect(vm.categoryHeaders.equipment).toBe('✠ GEAR & GIRDING');
-        expect(vm.categoryHeaders.consumable).toBe('✠ PHIALS & SOPS');
-        expect(vm.categoryHeaders.material).toBe('✠ STUFF');
-        expect(vm.categoryHeaders.quest).toBe('✠ SEALED');
     });
 });
 
@@ -968,14 +972,6 @@ describe('selectInventoryViewModel: equip-preview replacePreview', () => {
         }
     });
 
-    it('is null on the equipped equipment row itself (no self-replacement preview)', () => {
-        const store = makeStore([sword('long-blade-1')], [sword('long-blade-1')]);
-        const vm = selectInventoryViewModel(store.getState());
-        const row = vm.items.find((r) => r.id === 'long-blade-1')!;
-        expect(row.equipped).toBe(true);
-        expect(row.replacePreview).toBeNull();
-    });
-
     it('is null on non-equipped equipment when the slot is empty (no equipped sibling)', () => {
         // A carried, unworn armor in an empty armor slot.
         const armor: Equipment = {
@@ -1053,18 +1049,6 @@ describe('selectInventoryViewModel: equipDelta surface (Phase 133)', () => {
         for (const row of vm.items) {
             expect(row.equipDelta).toBeNull();
         }
-    });
-
-    it('is unequip mode (lost only) on the lone worn item', () => {
-        const equipped = swordWithStats('long-blade', 'Long Blade', [
-            { stat: 'attack', value: 4 },
-        ]);
-        const store = makeStore([equipped], [equipped]);
-        const vm = selectInventoryViewModel(store.getState());
-        const row = vm.items.find((r) => r.id === 'long-blade')!;
-        expect(row.equipDelta).not.toBeNull();
-        expect(row.equipDelta!.mode).toBe('unequip');
-        expect(row.equipDelta!.stats).toEqual([{ stat: 'attack', delta: -4 }]);
     });
 
     it('is equip mode (gained only) on a carried, unworn item in an empty slot', () => {
@@ -1147,20 +1131,22 @@ describe('selectInventoryViewModel: what a piece does (EQ3 A15)', () => {
     const coat = armorLibrary.find((a) => a.id === GREY_ARMOR_ID)!;
 
     it('a satchel row and a dock row for the grey pair carry the same effect line', () => {
-        const vm = selectInventoryViewModel(makeStore([blade, coat], [blade, coat]).getState());
-        expect(vm.items.find((r) => r.id === blade.id)?.effectLine).toBe('First DEAL +2 · Special: +2 Conviction');
-        expect(vm.items.find((r) => r.id === coat.id)?.effectLine).toBe('First GUARD: GUARD 2 · Gold die: +1 hit');
-        const weapon = vm.equipmentDock.slots.find((d) => d.key === 'weapon')!;
-        const armor = vm.equipmentDock.slots.find((d) => d.key === 'armor')!;
-        expect(weapon.item?.effectLine).toBe(vm.items.find((r) => r.id === blade.id)?.effectLine);
-        expect(armor.item?.effectLine).toBe(vm.items.find((r) => r.id === coat.id)?.effectLine);
+        const carried = selectInventoryViewModel(makeStore([blade, coat]).getState());
+        const worn = selectInventoryViewModel(makeStore([blade, coat], [blade, coat]).getState());
+        const lineOf = (id: string) => carried.items.find((r) => r.id === id)?.effectLine;
+        expect(lineOf(blade.id)).toBe('First DEAL +2 · Special: +2 Conviction');
+        expect(lineOf(coat.id)).toBe('First GUARD: GUARD 2 · Gold die: +1 hit');
+        const weapon = worn.equipmentDock.slots.find((d) => d.key === 'weapon')!;
+        const armor = worn.equipmentDock.slots.find((d) => d.key === 'armor')!;
+        expect(weapon.item?.effectLine).toBe(lineOf(blade.id));
+        expect(armor.item?.effectLine).toBe(lineOf(coat.id));
     });
 
     it('a piece with no effect, a relic and a consumable have a null line', () => {
         const relic = getRelicById('relic-disarming-plea')!;
-        const vm = selectInventoryViewModel(makeStore([sword(), relic, potion()], [relic]).getState());
+        const vm = selectInventoryViewModel(makeStore([sword(), relic, potion()]).getState());
         expect(vm.items.find((r) => r.id === 'long-blade')?.effectLine).toBeNull();
         expect(vm.items.find((r) => r.id === relic.id)?.effectLine).toBeNull();
-        expect(vm.items.find((r) => r.id === 'potion-of-heart')?.effectLine).toBeNull();
+        expect(everyRow(makeStore([potion()]).getState())[0].effectLine).toBeNull();
     });
 });

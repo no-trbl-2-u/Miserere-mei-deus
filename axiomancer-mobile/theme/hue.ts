@@ -94,6 +94,19 @@ export const HUE = {
     dieUnderside: '#0b0812',
     dieCrackLine: '#b85c5c',
 
+    // The satchel window's glass: six set colours, then a piece in no set, a
+    // set piece that does not count yet, and an empty pane. Ivory text on each
+    // measures 5.8:1 or better.
+    glassRed: '#6b1a20',
+    glassOchre: '#664611',
+    glassJade: '#1c5a50',
+    glassUltramarine: '#1f3a6e',
+    glassViolet: '#4a2a5e',
+    glassRose: '#6e2f52',
+    glassClear: '#4b5160',
+    glassDark: '#2a1316',
+    glassEmpty: '#111116',
+
     // Rarity
     rareViolet: '#9a6ad6',
     rarityBlue: '#3b7fd4',

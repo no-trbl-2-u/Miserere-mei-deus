@@ -194,7 +194,8 @@ describe('the picked row in the inventory view model', () => {
 
         expect(vm.equipmentDock.selectedRow).toBe('relic-1');
         expect(vm.equipmentDock.bannerSlotLabel).toBe('RELIC II');
-        expect(vm.items.map((i) => i.id).sort()).toEqual(['a', 'b']);
+        // 'a' is worn, so only the carried relic is listed.
+        expect(vm.items.map((i) => i.id)).toEqual(['b']);
         expect(vm.equipmentDock.slots.map((s) => s.id)).toEqual(ROWS);
     });
 

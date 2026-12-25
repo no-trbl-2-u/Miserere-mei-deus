@@ -1,16 +1,15 @@
 import React, { useCallback, useMemo, useState } from 'react';
 import { View, Text } from 'react-native';
 import { TYPE_ROLES } from '@/theme/axm';
-import { makeStyles, usePalette } from '@/theme/runtime';
+import { makeStyles } from '@/theme/runtime';
 import { ScreenBg } from '@/components/ScreenBg';
-import { SectionLabel } from '@/components/SectionLabel';
-import { EquipmentDock } from '@/components/inventory/EquipmentDock';
 import { InventoryTabs } from '@/components/inventory/InventoryTabs';
 import { ItemGrid } from '@/components/inventory/ItemGrid';
-import { EquipmentDetailModal } from '@/components/inventory/EquipmentDetailModal';
-import { ItemModal } from '@/components/inventory/ItemModal';
-import { SlotBanner } from '@/components/inventory/SlotBanner';
+import { SatchelPanel } from '@/components/inventory/SatchelPanel';
+import { SatchelWindow } from '@/components/inventory/SatchelWindow';
+import { SetRow } from '@/components/inventory/SetRow';
 import { useDockDrag } from '@/components/inventory/useDockDrag';
+import { usePanelBack } from '@/components/inventory/usePanelBack';
 import {
     applyDockDrop,
     dockDragPayloadForItem,
@@ -18,41 +17,49 @@ import {
     type DockLoadoutDrop,
 } from '@/state/presenters/inventory.drag';
 import { useGameActions, useGameState, useGameStore } from '@/state/GameStoreProvider';
-import { rowRelicPosition } from '@/state/presenters/loadout';
 import {
     selectInventoryViewModel,
     type DockRowId,
     type InventoryItemRow,
     type InventoryTab,
+    type SetFilter,
 } from '@/state/presenters/inventory.engine';
-import {
-    selectItemModalViewModel,
-    type ItemModalViewModel,
-} from '@/state/presenters/inventory.modal.engine';
-import {
-    selectEquipmentDetailViewModel,
-    type EquipmentDetailViewModel,
-} from '@/state/presenters/equipment-detail.engine';
+import { selectSatchelPanel, selectSatchelPreview } from '@/state/presenters/satchel-panel.engine';
+import { selectSatchelWindow } from '@/state/presenters/satchel-window.engine';
 
 export default function InventoryScreen() {
-    const AXM = usePalette();
     const styles = useStyles();
-    const [activeTab, setActiveTab] = useState<InventoryTab>('all');
-    const [expandedItemId, setExpandedItemId] = useState<string | null>(null);
-    const [modalItemId, setModalItemId] = useState<string | null>(null);
-    // Long-pressing a filled dock slot opens the equipment detail card, whose
-    // one button equips or takes off the piece. Separate from `modalItemId`,
-    // which drives the ACTION modal (use / equip / unequip).
-    const [detailItemId, setDetailItemId] = useState<string | null>(null);
-    // Tap a dock row (weapon, armor or one relic position) to filter the sack
+    const [activeTab, setActiveTab] = useState<InventoryTab>('equipment');
+    // The set row's pick. It holds together with a picked row below.
+    const [setFilter, setSetFilter] = useState<SetFilter>('all');
+    // The piece open in the panel, and the worn relic the player chose to give
+    // up for it. While one is open the window shows the body as it would be.
+    const [openItemId, setOpenItemId] = useState<string | null>(null);
+    const [givenUpRow, setGivenUpRow] = useState<DockRowId | null>(null);
+    const openItem = useCallback((itemId: string) => {
+        setOpenItemId(itemId);
+        setGivenUpRow(null);
+    }, []);
+    const closePanel = useCallback(() => setOpenItemId(null), []);
+    usePanelBack(openItemId !== null, closePanel);
+    // Tap a window pane (weapon, armor or one relic position) to filter the sack
     // to pieces that fit it. selectedRow === null when no row is picked;
-    // picking a row clears the tab pick (mirrors design — row filter
-    // and tab filter are mutually exclusive). Re-tapping the same row
+    // picking a row goes back to the gear. Re-tapping the same row
     // clears the pick. Wearing from the sack goes into the picked row.
     const [selectedRow, setSelectedRow] = useState<DockRowId | null>(null);
-    const onSelectRow = useCallback((id: DockRowId | null) => {
-        setSelectedRow(id);
-        if (id !== null) setActiveTab('all');
+    // Anything but gear clears both filters; picking a set goes back to the gear.
+    const onTabPress = useCallback((tab: InventoryTab) => {
+        setActiveTab(tab);
+        setOpenItemId(null);
+        if (tab !== 'equipment') {
+            setSelectedRow(null);
+            setSetFilter('all');
+        }
+    }, []);
+    const onSelectSet = useCallback((key: SetFilter) => {
+        setSetFilter(key);
+        setActiveTab('equipment');
+        setOpenItemId(null);
     }, []);
 
     // Subscribe to `player` so the screen re-renders on inventory changes.
@@ -65,68 +72,73 @@ export default function InventoryScreen() {
     const actions = useGameActions();
 
     const vm = useMemo(
-        () => selectInventoryViewModel(store.getState(), { activeTab, expandedItemId, selectedRow }),
+        () => selectInventoryViewModel(store.getState(), { activeTab, selectedRow, setFilter }),
         // eslint-disable-next-line react-hooks/exhaustive-deps
-        [store, activeTab, expandedItemId, selectedRow, player],
+        [store, activeTab, selectedRow, setFilter, player],
     );
     // The presenter moves off a tab that has gone; keep that choice, so the
     // tab coming back does not take the selection with it.
     if (vm.activeTab !== activeTab) setActiveTab(vm.activeTab);
+    if (vm.setRow.selected !== setFilter) setSetFilter(vm.setRow.selected);
 
-    const modalVm = useMemo<ItemModalViewModel | null>(() => {
-        if (modalItemId === null) return null;
-        return selectItemModalViewModel(store.getState(), modalItemId, selectedRow);
+    const picks = useMemo(() => ({ pickedRow: selectedRow, givenUpRow }), [selectedRow, givenUpRow]);
+    const panel = useMemo(
+        () => (openItemId === null ? null : selectSatchelPanel(store.getState(), openItemId, picks)),
         // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [modalItemId, store, selectedRow, player]);
+        [store, openItemId, picks, player],
+    );
+    // A piece the player no longer has closes its panel.
+    if (openItemId !== null && panel === null) setOpenItemId(null);
+    const preview = useMemo(
+        () => (openItemId === null ? null : selectSatchelPreview(player, openItemId, picks)),
+        [openItemId, picks, player],
+    );
+    const windowVm = useMemo(() => selectSatchelWindow(player, preview), [player, preview]);
+    const previewing = preview !== null && preview.player !== player;
 
-    const detailVm = useMemo<EquipmentDetailViewModel | null>(() => {
-        if (detailItemId === null) return null;
-        return selectEquipmentDetailViewModel(store.getState(), detailItemId);
-        // eslint-disable-next-line react-hooks/exhaustive-deps
-    }, [detailItemId, store, player]);
+    // The open piece's own pane closes the panel and keeps the pick; any other
+    // pane is a filter, and closes it too. A picked pane reports null.
+    const onSelectRow = useCallback((id: DockRowId | null) => {
+        setOpenItemId(null);
+        if (preview !== null && (id ?? selectedRow) === preview.row) return;
+        setSelectedRow(id);
+        if (id !== null) setActiveTab('equipment');
+    }, [preview, selectedRow]);
 
-    const onConfirmModal = useCallback(() => {
-        if (modalVm === null || modalVm.itemId === null) {
-            setModalItemId(null);
-            return;
-        }
-        if (modalVm.mode === 'use') {
-            actions.useItem(modalVm.itemId);
-        } else if (modalVm.mode === 'equip') {
-            // With a relic row picked the piece goes into that row; the actions
-            // layer ignores the position for a weapon or armor.
-            actions.equipItem(modalVm.itemId, rowRelicPosition(selectedRow));
+    const onPanelAction = useCallback(() => {
+        if (panel === null || panel.action === null) return;
+        if (panel.action.kind === 'drink') {
+            actions.useItem(panel.itemId);
+        } else if (panel.action.kind === 'wear') {
+            actions.equipItem(panel.itemId, panel.position);
             setSelectedRow(null);
-        } else if (modalVm.mode === 'unequip') {
-            // Takes the piece off `player.equipment`; its position stays empty.
-            actions.unequipItem(modalVm.itemId);
+        } else {
+            actions.unequipItem(panel.itemId);
         }
-        // mode === 'view' → no dispatch; just dismiss the modal.
-        setModalItemId(null);
-        setExpandedItemId(null);
-    }, [actions, modalVm, selectedRow]);
+        setOpenItemId(null);
+    }, [actions, panel]);
 
-    // The detail card's button: wear or take off the piece, then close the card.
-    const onDetailEquip = useCallback((itemId: string) => {
-        actions.equipItem(itemId);
-        setDetailItemId(null);
-    }, [actions]);
-    const onDetailUnequip = useCallback((itemId: string) => {
-        actions.unequipItem(itemId);
-        setDetailItemId(null);
-    }, [actions]);
+    const onDiscard = useCallback(() => {
+        if (panel === null) return;
+        actions.dropItem(panel.itemId);
+        setOpenItemId(null);
+    }, [actions, panel]);
 
     // Drag and drop: a drop that changes the loadout goes through the same
     // actions as the tap paths (a drop on a row wears into that row; a drag
     // between relic rows moves, swapping when full; a drop on the satchel list
     // takes the piece off). A refusal stays inside the controller, which
-    // flashes the row and shows the reason on the dock.
-    const onDrop = useCallback((outcome: DockLoadoutDrop) => applyDockDrop(actions, outcome), [actions]);
+    // outlines the pane and shows the reason under the window.
+    const onDrop = useCallback((outcome: DockLoadoutDrop) => {
+        applyDockDrop(actions, outcome);
+        setOpenItemId(null);
+    }, [actions]);
     const { drag, ghost } = useDockDrag({ onDrop });
     const { register, gestureFor } = drag;
     const getRowPayload = useCallback(
-        (id: DockRowId) => dockDragPayloadForRow(store.getState().player, id),
-        [store],
+        // A previewed pane may show a piece that is not worn: nothing to drag.
+        (id: DockRowId) => (previewing ? null : dockDragPayloadForRow(store.getState().player, id)),
+        [store, previewing],
     );
     const itemGesture = useCallback(
         (item: InventoryItemRow) => item.category === 'equipment'
@@ -137,100 +149,78 @@ export default function InventoryScreen() {
     const registerOrigin = useCallback((node: View | null) => register('origin', node), [register]);
     const registerSatchel = useCallback((node: View | null) => register('satchel', node), [register]);
 
-    const onDiscard = useCallback(
-        (itemId: string) => {
-            actions.dropItem(itemId);
-            setExpandedItemId(null);
-        },
-        [actions],
-    );
-
-    const onItemTap = useCallback((itemId: string) => {
-        const item = vm.items.find(it => it.id === itemId);
-        if (!item) return;
-        
-        // For equipment, go directly to modal instead of expanding
-        if (item.category === 'equipment' && item.canUse) {
-            setModalItemId(itemId);
-        } else {
-            // For other items, expand to show details first
-            setExpandedItemId(expandedItemId === itemId ? null : itemId);
-        }
-    }, [vm.items, expandedItemId]);
+    // "75 SHILLINGS": the count large, the unit in the face's small capitals.
+    const [purseCount, purseUnit = ''] = vm.purseLine.split(' ');
 
     return (
-        // Non-scrolling page — the header / dock / tabs stay fixed and only
-        // the item list scrolls, inside its own bordered panel (below).
+        // Non-scrolling page — the header / window / tabs stay fixed and only
+        // the item list scrolls, inside its own panel (below).
         <ScreenBg scrollable={false}>
             <View style={styles.frame} ref={registerOrigin} collapsable={false}>
             <View style={styles.header}>
-                <SectionLabel size={9} color={AXM.bone}>{vm.sectionHeader}</SectionLabel>
-                <View style={styles.headerRow}>
-                    <Text style={styles.title}>INVENTORY</Text>
-                    <View style={styles.shillingBox}>
-                        <Text style={styles.shillingLabel}>{vm.purseLabel}</Text>
-                        <Text style={styles.shillingVal} numberOfLines={1} adjustsFontSizeToFit>{vm.purseLine}</Text>
-                    </View>
-                </View>
+                <Text style={styles.title}>Satchel</Text>
+                <Text style={styles.purse} numberOfLines={1} adjustsFontSizeToFit testID="satchel-purse">
+                    <Text style={styles.purseCount}>{purseCount}</Text>
+                    {` ${purseUnit.toLowerCase()}`}
+                </Text>
             </View>
 
-            <EquipmentDock
-                vm={vm.equipmentDock}
+            <SatchelWindow
+                vm={windowVm}
                 selectedRow={selectedRow}
                 onSelectRow={onSelectRow}
-                onShowItemDetail={setDetailItemId}
+                onShowItemDetail={openItem}
                 drag={drag}
                 getRowPayload={getRowPayload}
             />
 
-            {vm.equipmentDock.selectedRow !== null && (
-                <SlotBanner
-                    bannerEyebrow={vm.equipmentDock.bannerEyebrow}
-                    bannerSlotLabel={vm.equipmentDock.bannerSlotLabel}
-                    bannerClearLabel={vm.equipmentDock.bannerClearLabel}
-                    onClear={() => setSelectedRow(null)}
-                />
-            )}
-
-            <InventoryTabs
-                tabs={vm.tabs}
-                activeTab={activeTab}
-                onTabPress={setActiveTab}
-                dimmed={selectedRow !== null}
+            <SetRow
+                options={vm.setRow.options}
+                selected={vm.setRow.selected}
+                onSelect={onSelectSet}
+                dimmed={vm.setRow.dimmed}
             />
+            {/* An open piece of gear takes the words' line too: its panel needs the room. */}
+            {panel?.category !== 'equipment' && (
+                <InventoryTabs tabs={vm.tabs} activeTab={vm.activeTab} onTabPress={onTabPress} />
+            )}
 
             {/* The satchel list is a drop target: a worn piece let go here comes off. */}
             <View style={styles.satchel} ref={registerSatchel} collapsable={false} testID="satchel-drop-zone">
-                <ItemGrid
-                    items={vm.items}
-                    categoryHeaders={vm.categoryHeaders}
-                    emptyMessage={vm.emptyMessage}
-                    isEmpty={vm.isEmpty}
-                    expandedItemId={expandedItemId}
-                    onItemTap={(itemId) => { if (!drag.suppressTap()) onItemTap(itemId); }}
-                    onUseOrEquip={(itemId) => setModalItemId(itemId)}
-                    onDiscard={onDiscard}
-                    itemGesture={itemGesture}
-                />
+                {/* The grid stays mounted under an open panel, so it keeps its scroll. */}
+                <View
+                    style={[styles.satchel, panel !== null && styles.covered]}
+                    pointerEvents={panel === null ? 'auto' : 'none'}
+                    aria-hidden={panel !== null}
+                    accessibilityElementsHidden={panel !== null}
+                    importantForAccessibility={panel === null ? 'auto' : 'no-hide-descendants'}
+                >
+                    <ItemGrid
+                        items={vm.items}
+                        emptyMessage={vm.emptyMessage}
+                        isEmpty={vm.isEmpty}
+                        onItemTap={(itemId) => { if (!drag.suppressTap()) openItem(itemId); }}
+                        itemGesture={itemGesture}
+                    />
+                </View>
+                {panel !== null && (
+                    <View style={styles.panel}>
+                        <SatchelPanel
+                            key={panel.itemId}
+                            vm={panel}
+                            onAction={onPanelAction}
+                            onDiscard={onDiscard}
+                            onGiveUp={setGivenUpRow}
+                            onClose={closePanel}
+                        />
+                    </View>
+                )}
                 {drag.satchelLit ? (
                     <View pointerEvents="none" style={styles.satchelLit} testID="satchel-drop-lit" />
                 ) : null}
             </View>
             {ghost}
             </View>
-
-            <ItemModal
-                modalVm={modalVm}
-                onConfirm={onConfirmModal}
-                onCancel={() => setModalItemId(null)}
-            />
-
-            <EquipmentDetailModal
-                vm={detailVm}
-                onClose={() => setDetailItemId(null)}
-                onEquip={onDetailEquip}
-                onUnequip={onDetailUnequip}
-            />
         </ScreenBg>
     );
 }
@@ -239,6 +229,8 @@ const useStyles = makeStyles((AXM) => ({
     // The screen's own frame: the drag ghost is placed inside it.
     frame: { flex: 1 },
     satchel: { flex: 1 },
+    covered: { opacity: 0 },
+    panel: { position: 'absolute', top: 0, bottom: 0, left: 0, right: 0 },
     // Lit while a worn piece is dragged: letting it go here takes it off.
     satchelLit: {
         position: 'absolute',
@@ -249,10 +241,15 @@ const useStyles = makeStyles((AXM) => ({
         borderWidth: 2,
         borderColor: AXM.sulfur,
     },
-    header: { padding: 14, paddingBottom: 0 },
-    headerRow: { flexDirection: 'row', flexWrap: 'wrap', columnGap: 12, alignItems: 'flex-end', justifyContent: 'space-between' },
-    title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 28, lineHeight: 30, color: AXM.parchment, marginTop: 2 },
-    shillingBox: { alignItems: 'flex-end', flexShrink: 1, marginLeft: 'auto' },
-    shillingLabel: { fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 11, color: AXM.bone, letterSpacing: TYPE_ROLES.eyebrow.letterSpacing},
-    shillingVal: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 22, color: AXM.sulfur, lineHeight: 24 },
+    header: {
+        flexDirection: 'row',
+        alignItems: 'baseline',
+        justifyContent: 'space-between',
+        columnGap: 12,
+        paddingHorizontal: 14,
+        paddingTop: 8,
+    },
+    title: { fontFamily: TYPE_ROLES.title.fontFamily, fontSize: 28, lineHeight: 34, color: AXM.parchment },
+    purse: { flexShrink: 1, fontFamily: TYPE_ROLES.eyebrow.fontFamily, fontSize: 13, color: AXM.bone },
+    purseCount: { fontFamily: TYPE_ROLES.bigNumber.fontFamily, fontSize: 20, color: AXM.parchment },
 }));
