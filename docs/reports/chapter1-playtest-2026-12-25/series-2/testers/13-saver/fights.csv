@@ -21,3 +21,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "tower switchbacks (hazard)",6,12,218,218,1,lost,0,low,hand
 "clifftop chapel (hazard)",6,12,218,206,1,lost,0,med,hand
 "The Wreckmaster (keep causeway, elite)",6,12,206,218,19,won,0,med,hand
+"The Tithe-Collector (cave face, elite)",8,12,242,237,10,won,0,low,hand

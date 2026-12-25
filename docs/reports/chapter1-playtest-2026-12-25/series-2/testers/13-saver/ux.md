@@ -16,3 +16,4 @@
 - [4] Hazard puzzle: a card dragged into the play area cannot be taken back (tried drag down and tap), so one stray drag (the cost card Pawned Breath, -2/-2) cost the whole puzzle: 7% of goal, -6 VITAE and -5 max (SEEN, Manor Road). Fix: drag back to hand unstages until CONFIRM.
 - [3] Map: only bright roads are walkable; dim roads and 'This path is sealed' look alike until tapped, and the walkable road to the quest was two nodes behind a village (SEEN shots/040).
 - Delight: the rest site shows before/after for each upgrade. Problem: Word upgrade reads 25% -> 26% (shots 'upgrade word-1pct'), which looks like nothing (severity 2).
+- [4] Quest step 1 (the camp): the only way in is a 'travel' node in the harbour (Sea Cave Mouth). Nothing on the map or tracker says so; I spent about 25 minutes searching and the camp looked sealed (SEEN, log 13:05-13:30; shots map-*). Fix: draw the cave link, or name the harbour in the objective.
