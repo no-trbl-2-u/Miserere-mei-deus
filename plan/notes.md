@@ -172,3 +172,5 @@ Defaults taken under the loop:
 - Discard takes one tap, as the picture shows it; T is asked on the PR.
 - The next tier of a set ("At 3: ...") is no longer said in the satchel; T is asked on the PR.
 - For 336.6: `ItemModal`, `EquipmentDetailModal` and the presenter's `expandedItemId` are unused now; keep `phialLines` and `selectEquipmentDetailViewModel`.
+
+Defaults taken: black means max channel 30 or less; edge softened with a Gaussian of sigma 0.8 on the alpha; WebP q80 with lossless alpha; the shadow hides in the card moment's whole picture. The `cache` visual baseline is re-stamped by CI.
