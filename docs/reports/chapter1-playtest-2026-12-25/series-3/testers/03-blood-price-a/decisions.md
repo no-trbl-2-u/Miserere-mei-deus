@@ -10,3 +10,7 @@
 8. Road: Field Road -> Quay End (only new neighbour). Battle: Net-Mender.
 9. Net-Mender: stacked VULNERABLE (70) then LEECH; foe scoured the LEECH (13 stacks lost). Finished with PAID Blows + THORNS. 14 rounds. Would use burst sooner next time.
 10. Reward 3: no Blood Price card. Took nothing.
+11. Road: Quay End -> Crane Quay (battle; guess toward the wrecks). Quay-Crab.
+12. Quay-Crab: saved a full tray (3+ dice) for one turn: VULNERABLE, Blow, Siphon, Draw the Fever PAID; LEECH 10-14 closed it. Would repeat.
+13. Level 2: +1 Heart (LEECH scales with Heart; game-model). Would repeat.
+14. Reward 4: no Blood Price card. Skip.
