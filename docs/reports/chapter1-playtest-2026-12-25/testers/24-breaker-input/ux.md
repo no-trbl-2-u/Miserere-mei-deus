@@ -30,3 +30,5 @@
 18. Crash report overlay has one "close" at the very bottom of a long log; browser back changes the page under it but keeps it open. Sev 2. SEEN shots/*crash-report*.
 19. Numbers disagree: Bristling Blow shows DEAL 2 in a fight, "DEAL 4 to 6" on upgrade; Word upgrade reads Vulnerable 25% to 26% while the card shows 14% / 35%. Sev 2. SEEN shots/*upgrade*.
 20. Closing the app mid-fight restarts it (screen says "What was done before is undone") with a new hand and full foe VITAE: a bad opening can be re-rolled. Sev 2. SEEN shots/*fight5-restart*.
+21. A die drag that misses leaves APPLY reading FREE; a global like Rose Wrap+ then plays as the 3-turn version with no warning. Sev 2. SEEN fight 6 (hourglass 2 by the card name).
+22. With banked dice the tray wraps to a second row and the hand shifts; dice move under the thumb from turn to turn. Sev 2. SEEN shots/*banked-dice-wrap*.
