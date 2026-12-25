@@ -2881,3 +2881,31 @@
 {"t":"2026-12-25T12:40:29.644Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T12:40:31.285Z","screen":"/exploration","action":"wait","args":["900"]}
 {"t":"2026-12-25T12:40:31.416Z","screen":"/exploration","action":"shot","args":["map","after-crossroads"],"file":"shots/047-map-after-crossroads.webp"}
+{"t":"2026-12-25T12:40:38.002Z","screen":"/exploration","action":"tap","args":["75","370"]}
+{"t":"2026-12-25T12:40:39.661Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:40:41.769Z","screen":"/exploration","action":"note","text":"Cliff Road toward dark tower"}
+{"t":"2026-12-25T12:40:41.894Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:40:45.115Z","screen":"/cutscene","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:40:45.177Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:40:47.894Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:40:47.997Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:40:49.759Z","screen":"/rest","action":"note","text":"full VITAE: upgrade"}
+{"t":"2026-12-25T12:40:49.808Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T12:40:52.539Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:40:54.233Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T12:40:55.756Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:40:55.883Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T12:40:57.408Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:40:57.517Z","screen":"/rest","action":"tap","args":["271","549"]}
+{"t":"2026-12-25T12:40:59.050Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:40:59.164Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T12:41:00.689Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:41:04.101Z","screen":"/rest","action":"tap","args":["119","549"]}
+{"t":"2026-12-25T12:41:05.623Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:41:05.645Z","screen":"/rest","action":"note","text":"upgrade Open Vein (2 copies, TETHER/LEECH engine)"}
+{"t":"2026-12-25T12:41:07.188Z","screen":"/rest","action":"hold","args":["195","666","1500"]}
+{"t":"2026-12-25T12:41:10.411Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:41:10.500Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:41:13.749Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:41:13.827Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:41:15.474Z","screen":"/exploration","action":"wait","args":["900"]}
