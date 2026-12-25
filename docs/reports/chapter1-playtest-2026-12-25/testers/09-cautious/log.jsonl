@@ -358,3 +358,32 @@
 {"t":"2026-12-25T08:59:54.221Z","screen":"/combat-encounter","action":"tap","args":["TAKE CARD"]}
 {"t":"2026-12-25T08:59:59.131Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T08:59:59.739Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:00:23.152Z","screen":"/exploration","action":"shot","args":["map","after-crab"],"file":"shots/030-map-after-crab.webp"}
+{"t":"2026-12-25T09:00:27.158Z","screen":"/exploration","action":"note","text":"cautious: campfire node now ringed, check it"}
+{"t":"2026-12-25T09:00:27.226Z","screen":"/exploration","action":"tap","args":["83","403"]}
+{"t":"2026-12-25T09:00:30.737Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T09:00:31.346Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:00:33.248Z","screen":"/exploration","action":"shot","args":["map","rest-preview"],"file":"shots/031-map-rest-preview.webp"}
+{"t":"2026-12-25T09:00:33.681Z","screen":"/rest","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T09:00:38.406Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T09:00:38.476Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:00:40.570Z","screen":"/rest","action":"shot","args":["rest","sleep-or-work"],"file":"shots/032-rest-sleep-or-work.webp"}
+{"t":"2026-12-25T09:00:40.570Z","screen":"/rest","action":"note","text":"full health: upgrade instead of rest"}
+{"t":"2026-12-25T09:00:40.637Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T09:00:43.359Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:00:43.463Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:00:45.763Z","screen":"/rest","action":"shot","args":["rest","upgrade-picker"],"file":"shots/033-rest-upgrade-picker.webp"}
+{"t":"2026-12-25T09:00:45.784Z","screen":"/rest","action":"tap","args":["280","550"]}
+{"t":"2026-12-25T09:00:48.019Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:00:48.144Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:00:50.333Z","screen":"/rest","action":"note","text":"cautious: upgrade Ward (guard 5->7)"}
+{"t":"2026-12-25T09:00:50.374Z","screen":"/rest","action":"shot","args":["rest","ward-plus-preview"],"file":"shots/034-rest-ward-plus-preview.webp"}
+{"t":"2026-12-25T09:00:52.922Z","screen":"/rest","action":"hold","args":["195","668","2500"]}
+{"t":"2026-12-25T09:00:56.645Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:00:56.723Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:01:00.378Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T09:01:04.430Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T09:01:04.799Z","screen":"/deck","action":"tap","args":["257","811"]}
+{"t":"2026-12-25T09:01:07.204Z","screen":"/deck","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:01:07.628Z","screen":"/deck","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T09:01:10.003Z","screen":"/exploration","action":"wait","args":["1500"]}
