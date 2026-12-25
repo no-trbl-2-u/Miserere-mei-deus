@@ -60,3 +60,9 @@ Options: HEART (+6 max VITAE), BODY (+12), MIND (+6). Picked BODY. The screen sh
 ## 18. Bilge-Stalker L5 (shots/110-117)
 - Same engine: MERCY early at full VITAE, The Open Hand mid-fight, LEECH through WARD, guard plus REFLECT on attack turns. Burst took about 30 per cycle.
 - Reward: Weight of Grace, Nothing Wasted, Offer of Peace. No guard card: took nothing.
+
+## 19. Brine-Widow L5 (shots/122-132)
+- Turn 1 had no damage card: guard and Rose Wrap only. A guard-heavy deck can draw dead hands.
+- MERCY 22 burst finished it without risk. Would repeat.
+## 20. Reward
+Options: Hastened Reckoning, Prickly Resolve, Overgrowth. Picked Prickly Resolve (THORNS).
