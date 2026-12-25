@@ -1,2 +1,3 @@
 foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
 Quay-Crab,1,?,158,158,6,win,0,"none: never below 148/158",hand
+Quay-Crab,1,?,158,158,7,win,0,"none: low 147/158",hand
