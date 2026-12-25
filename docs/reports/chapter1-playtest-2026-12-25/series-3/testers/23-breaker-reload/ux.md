@@ -1,0 +1,7 @@
+# UX (tester 23)
+
+- [2] Double-tap TAKE CARD: card taken once (good), second tap falls through to the footer and opens Settings. Expected: tap swallowed. Fix: ignore input for ~300 ms after a modal closes.
+- [2] Combat: dragging a free-line card (Rose Wrap) toward the Conviction chip played it at once. No staging, no undo. Fix: always stage, or show the SCRAP zone as a fixed target.
+- [2] Combat: momentum row unclear with grey "any" cards; no visible rule for which card counts as heart/body/mind without long-press. "MOMENTUM BROKEN" appears with no cause named.
+- [1] Map quest tracker cuts text mid-word ("Ann Greave's brot...").
+- Delight: reload mid-fight says "The fight begins again. What was done before is undone." and deals the same dice and hand. Honest, no reroll scum.
