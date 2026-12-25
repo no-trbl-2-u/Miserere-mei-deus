@@ -3195,3 +3195,24 @@
 {"t":"2026-12-25T12:54:27.233Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T12:54:27.780Z","screen":"/exploration","action":"shot","args":["reward","glassboy-after"],"file":"shots/108-reward-glassboy-after.webp"}
 {"t":"2026-12-25T12:54:29.842Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:54:39.023Z","screen":"/exploration","action":"note","text":"Stop 26: the lighthouse"}
+{"t":"2026-12-25T12:54:39.079Z","screen":"/exploration","action":"tap","args":["96","153"]}
+{"t":"2026-12-25T12:54:40.954Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:54:41.557Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:54:46.292Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:54:48.891Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T12:54:50.528Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:54:50.655Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T12:54:52.280Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:54:52.371Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T12:54:53.993Z","screen":"/cutscene","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:54:54.088Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T12:54:58.317Z","screen":"/item-reward","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:54:58.377Z","screen":"/item-reward","action":"shot","args":["quest","lighthouse"],"file":"shots/109-quest-lighthouse.webp"}
+{"t":"2026-12-25T12:55:00.570Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T12:55:04.793Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:55:07.861Z","screen":"/quest","action":"shot","args":["quest","step3-offer"],"file":"shots/110-quest-step3-offer.webp"}
+{"t":"2026-12-25T12:55:07.949Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T12:55:11.673Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:55:11.781Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T12:55:15.748Z","screen":"/exploration","action":"wait","args":["3000"]}
