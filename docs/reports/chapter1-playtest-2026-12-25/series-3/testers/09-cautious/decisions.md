@@ -98,3 +98,6 @@
 - Picked: Spare, once. Got 23 shillings, Siphon upgraded to Siphon+, a journal entry, no XP. Again: yes when XP is not close.
 
 ## D31 Reward after Cliff Crossroads: nothing (deck 15)
+
+## D32 Cliff Road rest (190/200)
+- Options: rest (+10), upgrade a card. Picked: upgrade Steady Pulse (heal 4/7 per turn). Again: yes.
