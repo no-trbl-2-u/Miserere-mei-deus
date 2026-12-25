@@ -1,6 +1,5 @@
 # Bugs
 
-None confirmed yet.
 
 ## B1 Map: stale node panel keeps old selection (travelled to the wrong node)
 - Steps: tap node A (panel opens), BACK/recenter, tap node B while panel A is open, tap TRAVEL HERE.
@@ -14,5 +13,5 @@ None confirmed yet.
 - Steps: play, then reload. Expected: no banner. Actual: banner "previous session crashed"; report says unhandled-rejection "The play() request was interrupted by a call to pause()" (audio). Page errors recurred about 4 times during play (log.jsonl). Sound not judged. SEEN log.
 ## B5 Browser back from the crash report lands on character select; its X does nothing
 - Steps: open the crash banner report, press browser back. Expected: back to map. Actual: /character-select; tapping X stays there. Fix found: close and reopen the browser, CONTINUE. Frequency: once. SEEN log. Web-only (GUESS: not reachable on phone app).
-## B6 (suspected) Drawn road west from the start windmill leads to nodes that answer "No road reaches this from where you stand"
-- Steps: stand at the start windmill (quest "The Paid Key" active), look west: a road line runs from the windmill to the keep gate node; tap each dot on it (zoom 0.5 and 1.0). Expected: a panel for the neighbour, or a reason it is shut. Actual: no panel on the near dots, "No road..." on others; cannot walk west. GUESS whether sealed by design. SEEN log 18:14-18:20.
+## B6 Not a bug (resolved): the keep road looked walkable long before it was
+- The drawn road to the keep shows as a dark line from far away and taps answer "No road reaches this". Its nodes appear only from the Gallows Crossroads. I first filed this as a suspected bug; it is a readability problem (ux.md 30). SEEN log 18:14-18:40.

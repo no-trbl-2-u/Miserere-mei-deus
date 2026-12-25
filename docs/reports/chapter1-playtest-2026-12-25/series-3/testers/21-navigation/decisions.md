@@ -95,3 +95,11 @@ Keep search: tried windmill, chapel, crossroads and both castles. What worked: w
 - T4: Blood for Blood++ X=18 while Vulnerable: 348 to 170. Then Blow.
 - T5-6: Salve draw, Siphon, momentum surge Word, then Blood for Blood++ X=18 kills. VITAE 230 of 230 at the end.
 - Signatures: never used in the last two fights (Conviction stayed 0; I never scrapped a card).
+
+## How to play Chapter 1 my way
+1. Read a neighbour node before travelling. Pinch out to see the whole road net.
+2. After each quest step, check the Gallows Crossroads and other junctions for new nodes: the Keep Gate road only shows from there.
+3. Get Blood for Blood early, upgrade it at every smith and free rest, keep the deck near 15 (take nothing, remove a Blow).
+4. Keep heals that repeat (Steady Pulse, Siphon). Then spend up to 18 VITAE per Blood for Blood.
+5. Play Word (Vulnerable) before the big hit.
+6. In hazards with "both required", never let Force or Escape end below its goal.
