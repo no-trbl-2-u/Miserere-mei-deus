@@ -31,3 +31,9 @@
 
 ## U9 (sev 2) Hazards with no winnable line feel like a tax
 - Manor Road: 0 reserve cards, one missed die, cost cards in hand; I could not see a path to 13. GUESS: a solver line exists (the reroll card), not discoverable in 75 s.
+
+## U10 (sev 2) Paid rest does not say it clears the max-VITAE scar
+- Screen: village rest. It says "restores 5 VITAE" while max is scarred by -10 from hazards. Fix: say whether the scar lifts.
+
+## Delight
+- Anvil: dice honing shows the faces before and after; the reckoning screen is clear.

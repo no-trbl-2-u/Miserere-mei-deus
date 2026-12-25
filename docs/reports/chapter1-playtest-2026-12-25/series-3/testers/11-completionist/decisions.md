@@ -26,3 +26,7 @@
 
 ## D8 Manor Road hazard
 - F+E 13, safe route. Fell short at 38%: -4 VITAE, -5 max. Die-dependent; a drag grabbed Pawned Breath (a cost card) and it LOCKED with -4.
+
+## D9 Walled Manor village (12 shillings)
+- Options: paid rest (6, +5 VITAE), card shop (6 a card, 5 removal), gear (40), anvil (hone 3, temper 5, upgrade 5).
+- Picked: hone WILD die twice (its 4 miss faces hurt most) and upgrade Draw the Fever. Skipped rest: 5 VITAE is not worth 6. Again: yes.
