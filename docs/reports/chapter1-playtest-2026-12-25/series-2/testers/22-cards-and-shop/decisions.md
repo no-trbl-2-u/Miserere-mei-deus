@@ -6,3 +6,4 @@
 | 3 | Fight 1, crab raises WARD: attack into it / hold | hold attacks, bank die | WARD soaks; die banks a pip | worked | yes |
 | 4 | Fight 2: Rose Wrap PAID (permanent THORNS 3, -3 VITAE/turn) vs Word/bank | Rose Wrap with heart die | crab attacks; THORNS stacks each turn | won it: foe 42 to 15 partly on THORNS, VITAE still 149+ | yes |
 | 5 | reward 2: Gentle Debt (MERCY 4, DRAW 1) / Cracking Swing / Call Back a Kindness (retrieve MERCY) | Cracking Swing | damage + VULNERABLE; no MERCY deck | ? | ? |
+| 6 | reward 3: Kind Cut (MERCY 3, DEAL 1, DRAW 1) / Purifying Light (remove debuffs, RADIANCE 6) / Open the Wound (SACRIFICE 4, DRAW 3) | Purifying Light | heal + damage + cleanse | ? | ? |

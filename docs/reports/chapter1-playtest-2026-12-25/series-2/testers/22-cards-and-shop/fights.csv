@@ -1,3 +1,4 @@
 foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
 Quay-Crab,1,10,158,146,9,win (finish),0,DANGER seen round 8 and blocked,hand
 Coralback,1,11,146,152,7,win (kill),0,DANGER; guard+THORNS,hand
+Net-Mender,1,12,158,145,6,win,0,DANGER x2 survived; THORNS kill,hand

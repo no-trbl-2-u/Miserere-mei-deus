@@ -27,3 +27,5 @@ Sev 1-4 (4 worst). SEEN = screenshot or log.
 - Delighted: "BARNACLE 1 if WARD holds" chip says the enemy's threat in words (SEEN 048). Card view in combat shows both lines and ANY/WILD (SEEN 036).
 - Delighted: combat card view explains split corner badges ("A card's corner is its FREE play... left one first") and glosses THORNS, DISCARD (SEEN 083). Should also be on /deck and reward.
 - THORNS total on screen grew past the card number (chip reads 14 at turn 6) with no gloss of the sum (SEEN 090).
+| 14 | combat momentum | rules say heart, body, mind DICE chain | the wheel counts the CARD colour, grey cards count nothing (heart die on grey Word counted; mind die on grey Blow did not) (SEEN 099, 107; GUESS on cause) | 2 | 107 | say "card colour" in the modal and doc |
+| 15 | combat, staged card | easy unstage | dragging down does not unstage; tapping the card does; no hint (SEEN) | 2 | 109 | ✕ on the staged card |
