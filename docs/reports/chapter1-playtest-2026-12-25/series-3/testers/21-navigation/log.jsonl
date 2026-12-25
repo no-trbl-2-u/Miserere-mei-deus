@@ -2640,3 +2640,38 @@
 {"t":"2026-12-25T17:57:30.641Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:57:30.642Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:57:34.554Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:57:40.981Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T17:57:43.911Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:57:44.289Z","screen":"/character","action":"tap","args":["195","387"]}
+{"t":"2026-12-25T17:57:47.190Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:57:47.619Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T17:57:49.466Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:57:49.978Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T17:57:52.837Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:57:53.887Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T17:57:56.073Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:57:56.618Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:57:58.683Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:57:59.241Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:58:02.087Z","screen":"/exploration","action":"note","text":"Lighthouse (quest step 2)"}
+{"t":"2026-12-25T17:58:02.143Z","screen":"/exploration","action":"tap","args":["110","360"]}
+{"t":"2026-12-25T17:58:04.541Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:58:07.037Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:58:11.280Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:58:13.692Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:58:15.622Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:58:15.656Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:58:17.579Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:58:17.620Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:58:19.558Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:58:19.591Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:58:23.812Z","screen":"/item-reward","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:58:27.368Z","screen":"/item-reward","action":"shot","args":["bug","duplicate-siphoning-blade"],"file":"shots/149-bug-duplicate-siphoning-blade.webp"}
+{"t":"2026-12-25T17:58:27.411Z","screen":"/item-reward","action":"tap","args":["195","554"]}
+{"t":"2026-12-25T17:58:32.135Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:58:35.088Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T17:58:39.317Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:58:39.457Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T17:58:43.897Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:58:44.310Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:58:46.395Z","screen":"/exploration","action":"wait","args":["1200"]}
