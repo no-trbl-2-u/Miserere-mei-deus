@@ -44,3 +44,6 @@ Mended Wrath FREE under VULNERABLE 195% dealt ~35 in one card (93->58). Took no 
 
 ## 15. Level 3 point
 HEART again (8->9).
+
+## 16. Level 4 point
+HEART (9->10). Normals die in 5-7 turns with THORNS + VULNERABLE; kept same line.
