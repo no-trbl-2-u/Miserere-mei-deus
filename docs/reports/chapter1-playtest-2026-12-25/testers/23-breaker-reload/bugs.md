@@ -83,3 +83,9 @@ Card removal at the shop survives reopen (13 cards). No bug.
 - Stuck (no button, needs browser Back): B1, B6, B7, B8, B13.
 - Free escape or retry: B2, B4, B11, B14.
 - A browser Back button is how I left the dead screens. On a phone app without it they may be hard locks: GUESS.
+
+## B16. Reload on a relic drop: dead screen (severity 3, relic NOT lost: it is in the satchel, shot 175). SEEN
+- The Wrecker killed, "Crimson Circlet: Wear it now / To the satchel" (says "Leaving this page puts it in the satchel"), reload: "Nothing is waiting to change hands." no button (shots 171, 172).
+
+## B17. "Previous session crashed" banner after reload (severity 2). SEEN
+- Report: unhandled "AbortError: The play() request was interrupted by a call to pause()" (shot 173, log 10:09:18). Raised during audio play on map; surfaced as a crash on next load.
