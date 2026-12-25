@@ -47,3 +47,9 @@ Options: Steady Pulse (rare), Spiked Shell, Briar Surge. Picked: Spiked Shell (G
 
 ## 16. Level 2 stat point
 Heart (THORNS, LEECH, VULNERABLE scale with it) over Body/Mind.
+
+## 17. Net-Mender (Harbour Light Pier)
+Spiked Shell under Rose Wrap+: THORNS hit twice, 59 -> 27 in one enemy attack. Again: yes, hold Spiked Shell for an attack turn.
+
+## 18. Reward 6
+Blood Price / Merciful cards only. Picked: nothing.
