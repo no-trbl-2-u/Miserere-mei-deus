@@ -20,3 +20,9 @@
 - How often: 2 of 2 (Field Road). Shots 039, 040, 042, 043, 044.
 - Next node (Quay End): its scene played, then the map with no fight; a reload opened the Net-Mender prelude (shot 047). GUESS: the skipped encounter state breaks the next one.
 - Field Road later still reads BATTLE: the node stays uncleared (avoided, not deleted).
+
+## B4. Reload during a hazard puzzle: black screen, then the hazard is skipped (severity 4) SEEN
+- Steps: enter the Wreck (hazard), FACE IT, reload while the clock runs.
+- Expected: the puzzle resumes, restarts, or resolves as a fail.
+- Actual: `/hazard` is solid black with no controls; a second reload is the same. Browser Back goes to the map with the player standing on the Wreck, no VITAE or maximum lost, no puzzle. A further reload keeps it that way.
+- How often: black screen 2 of 2 reloads. Shots 072-077. No page error logged.

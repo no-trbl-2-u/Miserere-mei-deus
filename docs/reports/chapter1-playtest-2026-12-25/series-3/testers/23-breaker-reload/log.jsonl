@@ -912,3 +912,44 @@
 {"t":"2026-12-25T17:11:43.453Z","screen":"/character","action":"shot","args":["levelup","body-picked"],"file":"shots/068-levelup-body-picked.webp"}
 {"t":"2026-12-25T17:11:43.778Z","screen":"/character","action":"doubletap","args":["✠ COMMIT"]}
 {"t":"2026-12-25T17:11:47.025Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:11:55.064Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:11:56.810Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:11:57.967Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T17:11:59.522Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:11:59.698Z","screen":"/exploration","action":"shot","args":["map","level2"],"file":"shots/069-map-level2.webp"}
+{"t":"2026-12-25T17:11:59.814Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:12:03.114Z","screen":"/exploration","action":"tap","args":["95","356"]}
+{"t":"2026-12-25T17:12:05.077Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:12:07.416Z","screen":"/exploration","action":"note","text":"route: the Wreck (hazard) on the way to the camp"}
+{"t":"2026-12-25T17:12:07.591Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:12:11.809Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:12:11.891Z","screen":"/cutscene","action":"shot","args":["hazard","wreck-intro"],"file":"shots/070-hazard-wreck-intro.webp"}
+{"t":"2026-12-25T17:12:13.796Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:12:15.724Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:12:15.760Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:12:17.676Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:12:17.715Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:12:21.437Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:12:21.492Z","screen":"/hazard","action":"shot","args":["hazard","wreck-rules"],"file":"shots/071-hazard-wreck-rules.webp"}
+{"t":"2026-12-25T17:12:24.279Z","screen":"/hazard","action":"note","text":"breaker: FACE IT, read board, then reload to see if clock resets"}
+{"t":"2026-12-25T17:12:24.371Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T17:12:26.121Z","screen":"/hazard","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:12:26.236Z","screen":"/hazard","action":"shot","args":["hazard","wreck-board"],"file":"shots/072-hazard-wreck-board.webp"}
+{"t":"2026-12-25T17:12:29.399Z","screen":"/hazard","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:12:32.358Z","screen":"/hazard","action":"reload","args":[]}
+{"t":"2026-12-25T17:12:35.366Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:12:35.405Z","screen":"/hazard","action":"shot","args":["reload","hazard"],"file":"shots/073-reload-hazard.webp"}
+{"t":"2026-12-25T17:12:35.494Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:12:53.474Z","screen":"/hazard","action":"wait","args":["15000"]}
+{"t":"2026-12-25T17:12:56.190Z","screen":"/hazard","action":"reload","args":[]}
+{"t":"2026-12-25T17:13:00.198Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:13:00.235Z","screen":"/hazard","action":"shot","args":["reload","hazard-second"],"file":"shots/074-reload-hazard-second.webp"}
+{"t":"2026-12-25T17:13:01.094Z","screen":"/exploration","action":"back","args":[]}
+{"t":"2026-12-25T17:13:04.134Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:13:04.263Z","screen":"/exploration","action":"shot","args":["back","hazard-black"],"file":"shots/075-back-hazard-black.webp"}
+{"t":"2026-12-25T17:13:06.910Z","screen":"/exploration","action":"shot","args":["map","after-hazard-back"],"file":"shots/076-map-after-hazard-back.webp"}
+{"t":"2026-12-25T17:13:07.030Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:13:12.045Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T17:13:16.078Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:13:16.234Z","screen":"/exploration","action":"shot","args":["reload","map-on-wreck"],"file":"shots/077-reload-map-on-wreck.webp"}
+{"t":"2026-12-25T17:13:16.435Z","screen":"/exploration","action":"look","args":[]}
