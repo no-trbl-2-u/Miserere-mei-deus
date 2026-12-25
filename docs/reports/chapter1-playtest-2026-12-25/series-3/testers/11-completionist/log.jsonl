@@ -1449,3 +1449,59 @@
 {"t":"2026-12-25T17:27:53.181Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:27:53.181Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:27:56.623Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:28:02.437Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:28:04.562Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:28:04.911Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:28:07.333Z","screen":"/exploration","action":"tap","args":["40","320"]}
+{"t":"2026-12-25T17:28:09.470Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:28:11.996Z","screen":"/exploration","action":"note","text":"The Wreck: quest text mentions her men"}
+{"t":"2026-12-25T17:28:12.344Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:28:17.572Z","screen":"/cutscene","action":"wait","args":["4500"]}
+{"t":"2026-12-25T17:28:17.681Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T17:28:19.621Z","screen":"/cutscene","action":"shot","args":["cutscene","the-wreck"],"file":"shots/055-cutscene-the-wreck.webp"}
+{"t":"2026-12-25T17:28:19.663Z","screen":"/cutscene","action":"tap","args":["195","640"]}
+{"t":"2026-12-25T17:28:21.590Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:28:21.729Z","screen":"/cutscene","action":"tap","args":["195","640"]}
+{"t":"2026-12-25T17:28:23.656Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:28:23.762Z","screen":"/cutscene","action":"tap","args":["195","640"]}
+{"t":"2026-12-25T17:28:24.617Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:28:24.618Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:28:26.988Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:28:29.756Z","screen":"/hazard","action":"shot","args":["hazard-rules","wreck"],"file":"shots/056-hazard-rules-wreck.webp"}
+{"t":"2026-12-25T17:28:29.829Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T17:28:33.072Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:28:33.199Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:28:37.324Z","screen":"/hazard","action":"drag","args":["262","770","195","560","200"]}
+{"t":"2026-12-25T17:28:38.365Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:28:38.894Z","screen":"/hazard","action":"drag","args":["230","416","195","570","200"]}
+{"t":"2026-12-25T17:28:39.935Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:28:40.039Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:28:41.104Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:28:45.307Z","screen":"/hazard","action":"drag","args":["228","773","195","560","200"]}
+{"t":"2026-12-25T17:28:46.350Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:28:46.876Z","screen":"/hazard","action":"drag","args":["160","416","195","580","200"]}
+{"t":"2026-12-25T17:28:47.916Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:28:48.033Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:28:49.182Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T17:28:52.423Z","screen":"/hazard","action":"drag","args":["228","773","195","560","200"]}
+{"t":"2026-12-25T17:28:53.469Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:28:53.940Z","screen":"/hazard","action":"drag","args":["294","782","195","560","200"]}
+{"t":"2026-12-25T17:28:54.989Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:28:55.507Z","screen":"/hazard","action":"drag","args":["96","782","195","560","200"]}
+{"t":"2026-12-25T17:28:56.659Z","screen":"/hazard","action":"wait","args":["400"]}
+{"t":"2026-12-25T17:29:01.107Z","screen":"/hazard","action":"drag","args":["228","773","195","560","200"]}
+{"t":"2026-12-25T17:29:02.150Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:29:02.660Z","screen":"/hazard","action":"drag","args":["160","416","234","570","200"]}
+{"t":"2026-12-25T17:29:03.732Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:29:03.841Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:29:04.882Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:29:04.997Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:29:07.260Z","screen":"/hazard","action":"drag","args":["195","670","195","560","200"]}
+{"t":"2026-12-25T17:29:08.303Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:29:08.430Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T17:29:11.671Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:29:16.119Z","screen":"/hazard","action":"shot","args":["hazard-result","wreck"],"file":"shots/057-hazard-result-wreck.webp"}
+{"t":"2026-12-25T17:29:16.203Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T17:29:16.680Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T17:29:16.681Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T17:29:20.215Z","screen":"/exploration","action":"wait","args":["3000"]}

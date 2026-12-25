@@ -50,3 +50,6 @@
 
 ## D15 Harbour Light Pier
 - Second Net-Mender. Exiled the dead Reckoning mid-fight. Skipped the reward again.
+
+## D16 The Wreck hazard (27)
+- Goal 27, 60s: powered Iron Grip and Turn the Stones, got 17 of 27 (62%), -2 VITAE, +5 XP, 2 minor potions. Again: unwinnable for me without reading card values first; still take it, the loss is tiny.

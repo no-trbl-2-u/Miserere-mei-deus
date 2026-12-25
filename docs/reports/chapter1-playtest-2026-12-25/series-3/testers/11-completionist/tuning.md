@@ -5,3 +5,6 @@
 
 ## T2 Repeats
 - By node 11 I had fought Quay-Crab 3 times and Net-Mender 2 times; each 6-10 rounds with 0 real risk (VITAE stayed 145-166). Completionist pays with repetition, not danger.
+
+## T3 Hazards: fail is cheap and likely
+- 5 hazards, 5 fails (44%, 38%, 89%, 62%, and Manor Road 38%). Costs 1 to 7 VITAE and pays XP and potions anyway. Winning feels out of reach in 60s; failing feels free. Potions are piling up (7).
