@@ -753,3 +753,5 @@
 {"t":"2026-12-25T09:12:07.123Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T09:12:11.939Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T09:12:12.957Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:12:25.483Z","screen":"/exploration","action":"shot","args":["map","after-quay"],"file":"shots/056-map-after-quay.webp"}
+{"t":"2026-12-25T09:12:25.576Z","screen":"/exploration","action":"look","args":[]}
