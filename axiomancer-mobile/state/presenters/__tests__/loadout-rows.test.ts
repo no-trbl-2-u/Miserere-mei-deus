@@ -11,7 +11,6 @@ import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
 import { wornRows } from '@/test-utils/wornRows';
 import { selectSatchelWindow } from '@/state/presenters/satchel-window.engine';
 import { selectCharacterViewModel } from '@/state/presenters/character.engine';
-import { selectInventoryViewModel } from '@/state/presenters/inventory.engine';
 import { LOADOUT_ROWS, wornAtRow } from '@/state/presenters/loadout';
 
 function stateWith(relics: typeof FIXTURE_TRINKETS) {

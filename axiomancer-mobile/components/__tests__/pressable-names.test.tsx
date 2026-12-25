@@ -21,7 +21,6 @@ import { DISMISS_A11Y, dismissA11y } from '@/state/presenters/a11y-labels';
 import type { HazardCardVM, HazardOutcomeVM, HazardResolveFlashVM } from '@/state/presenters/hazard.engine';
 import { HAZARD_PUZZLE_BACK_LABEL, HAZARD_PUZZLE_CLAIM_LABEL } from '@/state/presenters/hazard-puzzle.copy';
 import { FEEDBACK_COPY, SETTINGS_COPY } from '@/state/presenters/settings.engine';
-import { withAllProviders } from '@/test-utils/withAllProviders';
 
 function expectNamed(testID: string, role: string, label: string | undefined, hidden = false) {
     const node = screen.getByTestId(testID);

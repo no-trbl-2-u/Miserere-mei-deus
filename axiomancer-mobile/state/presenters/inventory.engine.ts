@@ -68,7 +68,6 @@ export interface SetRowViewModel {
 
 export interface InventoryLocalUi {
     activeTab?: InventoryTab;
-    expandedItemId?: string | null;
     /**
      * When set, the window pane (weapon, armor or one relic position) the user has
      * tapped to filter the sack to pieces that fit it. Only that row is picked,
@@ -139,8 +138,6 @@ export interface InventoryViewModel {
     purseLine: string;
     /** Label above the purse line. */
     purseLabel: string;
-    /** ID of the item the user has tapped to expand, or `null`. */
-    expandedItemId: string | null;
     /** True when the inventory is empty — the screen shows the empty state. */
     isEmpty: boolean;
     /** Empty-state copy. No second-person archaic pronouns. */
@@ -428,7 +425,6 @@ export function selectInventoryViewModel(
         shilling: readShilling(state),
         purseLine: `${readShilling(state)} SHILLINGS`,
         purseLabel: PURSE_LABEL,
-        expandedItemId: localUi.expandedItemId ?? null,
         isEmpty: rows.length === 0,
         emptyMessage: EMPTY_MESSAGE,
         sectionHeader: SECTION_HEADER,

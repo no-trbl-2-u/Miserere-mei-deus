@@ -19,7 +19,6 @@ import { CombatModeProvider } from '@/state/combat-mode';
 import { GameStoreProvider } from '@/state/GameStoreProvider';
 import { createAppStore } from '@/state/store';
 import { createMemoryAdapter } from '@/test-utils/memoryAdapter';
-import { withAllProviders } from '@/test-utils/withAllProviders';
 
 import CharacterScreen from '@/app/(tabs)/character';
 import MemoirScreen from '@/app/(tabs)/memoir';

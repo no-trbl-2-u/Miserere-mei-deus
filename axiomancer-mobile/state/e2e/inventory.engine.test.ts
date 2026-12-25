@@ -204,7 +204,6 @@ describe('selectInventoryViewModel: localUi argument', () => {
         const vm = selectInventoryViewModel(store.getState());
 
         expect(vm.activeTab).toBe('equipment');
-        expect(vm.expandedItemId).toBeNull();
     });
 
     it('respects an injected activeTab', () => {
@@ -215,16 +214,6 @@ describe('selectInventoryViewModel: localUi argument', () => {
         });
 
         expect(vm.activeTab).toBe('consumable');
-    });
-
-    it('respects an injected expandedItemId', () => {
-        const store = createGameStore(createMemoryAdapter());
-
-        const vm = selectInventoryViewModel(store.getState(), {
-            expandedItemId: 'long-blade',
-        });
-
-        expect(vm.expandedItemId).toBe('long-blade');
     });
 });
 
@@ -382,7 +371,6 @@ describe('selectInventoryViewModel: stacking', () => {
 
         expect(result.added).toBe(true);
         expect(result.name).not.toBeNull();
-        const vm = selectInventoryViewModel(store.getState());
         // The spare is a second copy of a relic already worn: the slots show
         // that one, and the list holds carried pieces only.
         expect(wornRows(store.getState().player).some((d) => d.item?.name === result.name)).toBe(true);

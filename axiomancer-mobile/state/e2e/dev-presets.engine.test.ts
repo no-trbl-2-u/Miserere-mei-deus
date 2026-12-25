@@ -29,7 +29,6 @@ import { createAppStore, type AppStore } from '@/state/store';
 import { PLAYER_TIER_PRESETS } from '@/state/dev/player-presets';
 import { buildCombatViewModel } from '@/state/presenters/combat-encounter.engine';
 import { startRealFight } from '@/test-utils/realFight';
-import { selectInventoryViewModel } from '@/state/presenters/inventory.engine';
 
 afterEach(() => {
     jest.restoreAllMocks();
