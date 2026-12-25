@@ -31,3 +31,7 @@
 ## 8. Net-Mender 2 (Pier)
 - Options: hold Globals for a permanent (paid) cast, or play FREE for 3 turns when no matching die. Picked FREE once all dice missed. Result: win 149/164 after 10 rounds. Reward skipped.
 - Again: yes; next time hold the Global if the fight is short.
+
+## 9. The Wreck hazard (goal 27, 60s)
+- Options: Oath+gold, Iron Grip+red, others free. Left Turn the Stones (-2) staged first and it locked. Result: 25/27, FELL SHORT, but gained XP and 2 Greater Healing Potions, "Nothing lost". SEEN shots 029-030.
+- Again: no. Order: powered cards first, leave negative free cards out.

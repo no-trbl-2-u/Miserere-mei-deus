@@ -24,3 +24,10 @@
 ## 5. Die positions move when a die is banked (severity 1)
 - Screen: combat. A banked die adds a fifth slot and re-centres the tray. A player aiming by memory misses.
 - Fix: fixed slots.
+
+## 6. Hazard: staged card with a negative value locks and cannot be taken back (severity 3)
+- Screen: hazard. APPLY/LOCKED cards cannot be removed; a -2 card staged by a mis-drag cost the goal (25/27). Timer 60s punishes overlapping fan.
+- Fix: allow unstaging until CONFIRM.
+
+## 7. FELL SHORT pays potions and costs nothing (severity 2)
+- Screen: hazard result, shot 030. 92% of goal: +XP, +2 Greater Healing Potions, "Nothing lost". Reads like a success.
