@@ -11,11 +11,8 @@ stop,level,health,money,deck,relics_and_gear
 "The Upper Town",3,163,38,"13 cards","unchanged"
 "The Cliff Crossroads",4,192,56,"13 cards","Max Vitae 194 after Body +1"
 "East Cliff (Net-Mender 2)",4,164,74,"14: + Steady Pulse","unchanged"
-"Far road (Bilge-Stalker 3)",4,184
-y791  Gain Guard 7. @122,104,"15: + Barbed Wall","unchanged"
+"Far road (Bilge-Stalker 3)",4,184,104,"15: + Barbed Wall","unchanged"
 "The Old Watchtower",4,184,116,"16: + Absolve at Dawn","unchanged; potions held"
 "Lighthouse Path (Wrecker)",6,203,157,"16 cards","+ Bloodward Mail in satchel; Body +2"
-"The Crane Quay",6,164
-y791  Gain Guard 7. @122  |  ✠ AT HAND @40,166,"16 cards","unchanged"
-"The Harbour Light Pier",6,139
-y791  Gain Guard 7. @122,155,"16 cards","unchanged"
+"The Crane Quay",6,164,166,"16 cards","unchanged"
+"The Harbour Light Pier",6,139,155,"16 cards","unchanged"
