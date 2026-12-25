@@ -9,3 +9,9 @@ Result: LEECH + THORNS did most of the work; 148/158 at the end. Again: yes.
 
 ## 3. First card reward
 Options: Grace Called Due, Rummage, Purifying Light, nothing. Picked Purifying Light (heals and hits). Again: yes.
+
+## 4. Road after the crossroads
+Options: Field Road (north, battle) / South Fork (battle). Picked Field Road (main body of the map; camp location not shown). Again: unsure.
+
+## 5. Coralback reward
+Options: Purifying Light, Rummage, Thorn Lash, nothing. Took nothing (small deck; Thorn Lash discards at random). Again: yes.

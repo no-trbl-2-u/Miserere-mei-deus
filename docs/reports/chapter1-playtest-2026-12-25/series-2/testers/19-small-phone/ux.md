@@ -16,3 +16,4 @@
 - Character select and cutscenes fit 360px cleanly; art is strong.
 - WARD chip popup: plain words plus the counter (023).
 - Victory line written for the foe.
+| 10 | Fight | pick the card I touch | cards overlap; drag from a card's visible middle often picks its neighbour (3 wrong cards in 2 fights) | 3 | 016, 037 | wider exposed edge; confirm before a die lands |
