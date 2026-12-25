@@ -19,3 +19,4 @@
 | 1 | shop | carousel shows it scrolls | swipe did nothing; only tapping the peeking card moved it | 113 | support swipe |
 | 2 | hazard | 60s timer with 5 small cards, apply buttons and dice; hard to read before time runs out | - | shots/135 | pause timer while staging |
 | 3 | hazard | APPLY locks the card at its negative (unpowered) value; dice must go on first, not stated on screen | dice after apply or apply warns | shots/136 | warn before locking an unpowered card |
+| 3 | map | Keep road: black roads and unrevealed nodes give no hint of where to walk from; ~15 minutes lost | a way to route to the quest target | shots/137 | tap the errand to highlight the next hop |
