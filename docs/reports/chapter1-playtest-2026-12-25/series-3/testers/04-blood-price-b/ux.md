@@ -7,3 +7,4 @@
 ## Delighted
 - LEECH passing WARD and finishing the crab before its DANGER.
 - Scene art and the narration before the fight.
+4. (sev 3) Combat: hand cards overlap and re-lay out after every play; a drag from a card's centre often takes the neighbour (twice played the wrong card, once spent the gold die on Ward). log.jsonl, Coralback round 1 (SEEN). Fix: drag preview naming the card, or less overlap.
