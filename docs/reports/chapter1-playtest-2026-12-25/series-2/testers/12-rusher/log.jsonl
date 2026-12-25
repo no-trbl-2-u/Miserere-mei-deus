@@ -3113,3 +3113,52 @@
 {"t":"2026-12-25T12:59:11.173Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T12:59:11.462Z","screen":"/exploration","action":"look","args":[]}
 {"t":"2026-12-25T12:59:14.110Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:59:25.100Z","screen":"/exploration","action":"tap","args":["313","263"]}
+{"t":"2026-12-25T12:59:27.972Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:59:28.579Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 500; tap 114 493; wait 2000; see"}
+{"t":"2026-12-25T12:59:28.794Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 500; tap 279 385; wait 2000; see; look"}
+{"t":"2026-12-25T12:59:31.343Z","screen":"/exploration","action":"tap","args":["385","350"]}
+{"t":"2026-12-25T12:59:34.202Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:59:34.744Z","screen":"/exploration","action":"driver-error","error":"no visible text \"BACK\"","line":"tap \"BACK\"; wait 500; tap 137 295; wait 2000; see"}
+{"t":"2026-12-25T12:59:34.893Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:59:36.908Z","screen":"/exploration","action":"shot","args":["map","south-fork"],"file":"shots/098-map-south-fork.webp"}
+{"t":"2026-12-25T12:59:42.824Z","screen":"/exploration","action":"tap","args":["114","493"]}
+{"t":"2026-12-25T12:59:44.702Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:59:45.222Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:59:47.106Z","screen":"/exploration","action":"tap","args":["BACK"]}
+{"t":"2026-12-25T12:59:48.773Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:59:49.003Z","screen":"/exploration","action":"tap","args":["385","350"]}
+{"t":"2026-12-25T12:59:51.086Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:59:53.590Z","screen":"/exploration","action":"tap","args":["376","351"]}
+{"t":"2026-12-25T12:59:55.970Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:59:56.587Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:59:58.871Z","screen":"/exploration","action":"note","text":"River Meadow: manor side, looking for keep gate"}
+{"t":"2026-12-25T12:59:59.208Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:59:59.707Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T12:59:59.708Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T13:00:03.934Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:00:06.910Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T13:00:09.654Z","screen":"/hazard","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:00:09.797Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T13:00:13.468Z","screen":"/hazard","action":"note","text":"hazard: red die on Unbroken Oath, purple on Sure Footing, stage all"}
+{"t":"2026-12-25T13:00:13.935Z","screen":"/hazard","action":"drag","args":["310","750","195","560","150"]}
+{"t":"2026-12-25T13:00:15.156Z","screen":"/hazard","action":"drag","args":["260","750","195","560","150"]}
+{"t":"2026-12-25T13:00:16.356Z","screen":"/hazard","action":"drag","args":["200","750","195","560","150"]}
+{"t":"2026-12-25T13:00:17.556Z","screen":"/hazard","action":"drag","args":["140","750","195","560","150"]}
+{"t":"2026-12-25T13:00:18.702Z","screen":"/hazard","action":"drag","args":["80","750","195","560","150"]}
+{"t":"2026-12-25T13:00:23.289Z","screen":"/hazard","action":"drag","args":["195","750","195","560","150"]}
+{"t":"2026-12-25T13:00:24.418Z","screen":"/hazard","action":"drag","args":["225","425","195","640","200"]}
+{"t":"2026-12-25T13:00:27.902Z","screen":"/hazard","action":"drag","args":["225","425","195","757","200"]}
+{"t":"2026-12-25T13:00:28.667Z","screen":"/hazard","action":"tap","args":["195","828"]}
+{"t":"2026-12-25T13:00:29.818Z","screen":"/hazard","action":"drag","args":["163","425","157","611","200"]}
+{"t":"2026-12-25T13:00:30.564Z","screen":"/hazard","action":"tap","args":["157","682"]}
+{"t":"2026-12-25T13:00:33.072Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T13:00:36.847Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:00:39.748Z","screen":"/hazard","action":"shot","args":["hazard-rivermeadow","result"],"file":"shots/099-hazard-rivermeadow-result.webp"}
+{"t":"2026-12-25T13:00:39.830Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T13:00:40.309Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T13:00:40.309Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T13:00:45.772Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T13:00:46.495Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T13:00:48.857Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:00:49.152Z","screen":"/exploration","action":"look","args":[]}
