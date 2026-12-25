@@ -36,3 +36,6 @@
 
 ## Coralback (Field Road) reward
 - Options: Uneven Trade, Drink the Rain, Slow Drip, nothing. Nothing: deck is enough.
+
+## Walled Manor (village)
+- Options: rest 6, smith, shop. Picked rest (117>169), upgrade Forfeit Strike 16>22, hone BODY x2 + HEART x1, remove one Blow (10). Skipped Stormcaller Staff 40. Why: deck thinning, keep Siphoning Blade. Again: yes. Smith's "TAKE THEM AND GO / PAY AND POCKET" receipt screen is clear.

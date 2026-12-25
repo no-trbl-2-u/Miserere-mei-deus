@@ -73,3 +73,4 @@ Any event route (/cutscene, /hazard, /rest, /item-reward, /quest, /cache) reload
 - Retry after reload: the Rose Wrap thorns killed it at END. Went straight to the relic screen. No Spare/Finish, victory screen shows "Shillings +21" only, XP bar unchanged (18 XP to level 6 before and after) (SEEN).
 - GUESS: thorns/turn-end kills skip the mercy branch. Elite may award no XP in any case (first run not reached).
 - Frequency: 1 of 1.
+- PROVEN at the next smithy (Walled Manor): the smith offered "Forfeit Strike 16 → 22" again and the HEART die was back to 1 BOON 2 MANA 3 MISS. All smithy work from Harbour Town was lost to the reload. Money was refunded for it (SEEN).
