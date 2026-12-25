@@ -2927,3 +2927,22 @@
 {"t":"2026-12-25T18:21:40.772Z","screen":"/character","action":"tap","args":["93","835"]}
 {"t":"2026-12-25T18:21:44.557Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T18:21:44.710Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:21:51.354Z","screen":"/exploration","action":"tap","args":["21","268"]}
+{"t":"2026-12-25T18:21:56.143Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:21:57.644Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:22:04.363Z","screen":"/cutscene","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:22:07.780Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:22:10.499Z","screen":"/cutscene","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:22:10.592Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:22:13.326Z","screen":"/cutscene","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:22:13.409Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:22:16.126Z","screen":"/cutscene","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:22:16.225Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T18:22:20.948Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:22:22.634Z","screen":"/item-reward","action":"shot","args":["siphoning-blade","quest reward weapon"],"file":"shots/134-siphoning-blade-quest-reward-weapon.webp"}
+{"t":"2026-12-25T18:22:22.656Z","screen":"/item-reward","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T18:22:27.377Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:22:28.677Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T18:22:34.405Z","screen":"/quest","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:22:35.625Z","screen":"/quest","action":"tap","args":["195","703"]}
+{"t":"2026-12-25T18:22:41.418Z","screen":"/exploration","action":"wait","args":["5000"]}
