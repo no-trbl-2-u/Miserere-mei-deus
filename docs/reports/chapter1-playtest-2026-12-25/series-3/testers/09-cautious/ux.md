@@ -41,3 +41,7 @@
 ## U10 Upgrade confirm is a press-and-hold labelled only "HOLD" (severity 2)
 - Tapping does nothing and nothing says to keep holding. SEEN shot 046.
 - Fix: "HOLD TO CONFIRM" with a fill on touch.
+
+## U11 Map gives no road back list (severity 2)
+- "Walked already. Not next to you" appears, but which node is adjacent is not marked; drawn roads run off screen and under panels. SEEN about 17:30.
+- Fix: mark the nodes you can step to.

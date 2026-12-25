@@ -68,3 +68,12 @@
 
 ## D21 Reward after Brine-Widow
 - Options: Searing Mend, Prickly Resolve, Hedge Strike, nothing. Picked: nothing (deck already 13). Again: yes.
+
+## D22 Back to the Harbour Steps for level 3
+- Picked: walk back 5 cleared hops for one more fight before the elite. Outcome: level 3. Again: yes.
+
+## D23 Rose Wrap with VULNERABLE stacked high
+- Picked: play it PAID when VITAE is full and VULNERABLE is over 200%. Outcome: 68 to 20 in one foe turn. Again: yes.
+
+## D24 Pier End cache
+- Options: take a card or take the goods. Picked: card (random: Hastened Reckoning). Level 3 point: BODY.
