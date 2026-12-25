@@ -37,8 +37,14 @@ Two comparisons, kept apart:
 
 | # | Adjustment | Measure | S1 | S2 unchanged | S2 changed | Verdict | Confidence |
 |---|---|---|---|---|---|---|---|
-| A1 | Barnacles capped at 3 in hand | locks; largest pile; Saint outcome | 5 locks; 15; Saint 0 of 2 | | | pending | |
-| A2 | Fight shows the Barnacle's real text | testers who name the body-die counter | 2 (13, 15, both too late) | | | pending | |
-| A3 | Quest lines name the cave, camp and Lighthouse | testers past step 1; at the boss | 6; 3 | | | pending | |
-| A4 | Elites two levels higher | share of VITAE lost per elite; rounds | median about 3%; 2 to 22 rounds | | | pending | |
-| A5 | COMMIT fixed on screen | testers hunting for COMMIT | 23 of 24 | | | pending | |
+| A1 | Barnacles capped at 3 in hand | locks; largest pile; Saint outcome | 5 locks; 15; Saint 0 of 2 | no lock; largest 2 | no lock; largest 3 | too early: no Coralback pile or Saint yet | 20 |
+| A2 | Fight shows the Barnacle's real text | what the detail says | "minor for now" | "minor for now" (19) | the real rule (20, 22) | works as text; the card still offers a dead APPLY in both halves | 85 |
+| A3 | Quest lines name the cave, camp and Lighthouse | testers past step 1 | 6 of 24 in 2 hours | 2 of 12 in 50 minutes | 5 of 12 in 50 minutes | better, early; logs quote the new line | 65 |
+| A4 | Elites two levels higher | VITAE lost per elite | median about 3% | 3 fights, none lost VITAE | 5 fights, worst 16% (20) | no clear change yet | 30 |
+| A5 | COMMIT fixed on screen | testers hunting for COMMIT | 23 of 24 | 10 of 12 | 0 of 12 | better; side effect: footer clips the last stat row | 90 |
+
+Read at evidence `8bb90a7`, 50 minutes into series 2. Nothing here is final.
+
+## Knowing how to play (S1 against the S2 unchanged half)
+
+Too early. First sign: no S2 tester in either half has complained of being lost before the Wreck; the unchanged half still stalls at step 1 more than the changed half.

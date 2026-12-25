@@ -400,6 +400,18 @@ After the close of series 1: tester 22 played the Saint. Read directly by the wa
 | [22 shots/250-boss-six-barnacles-54hp.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e446b9f/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/shots/250-boss-six-barnacles-54hp.webp) | F37, P15 |
 | [22 shots/251-boss-thorns-x70-panel.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/e446b9f/docs/reports/chapter1-playtest-2026-12-25/testers/22-cards-and-shop/shots/251-boss-thorns-x70-panel.webp) | F34 |
 
+## Evidence (S1), commit 8bb90a7
+
+First read of series 2 (S2), 50 minutes in. U = odd-numbered testers, unchanged game; C = even-numbered, adjustments A1 to A5. Read through a Sonnet digest (14 pictures opened by it); the watcher opened C06/034.
+
+| Source | Used by |
+|---|---|
+| [06 shots/034-levelup-ascend.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/8bb90a7/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/06-merciful-b/shots/034-levelup-ascend.webp) | F09, P02 |
+| [20 shots/047-memoir-book.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/8bb90a7/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/20-readability/shots/047-memoir-book.webp) | F16, P03 |
+| [21 shots/009-quest-memoir.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/8bb90a7/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/21-navigation/shots/009-quest-memoir.webp) | F16 |
+| [22 shots/053-fight1-barnacle-detail.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/8bb90a7/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/22-cards-and-shop/shots/053-fight1-barnacle-detail.webp) | F23, F37 |
+| [22 shots/055-bug-barnacle-apply-offered.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/8bb90a7/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/22-cards-and-shop/shots/055-bug-barnacle-apply-offered.webp) | F37 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |

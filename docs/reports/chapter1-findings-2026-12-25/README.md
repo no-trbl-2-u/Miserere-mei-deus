@@ -139,7 +139,7 @@ Screenshots opened: 29 by the watcher, 128 more by a Sonnet reader that digested
 
 ## Evidence commit last read
 
-`e446b9f` (2026-12-25 11:24 UTC), first line `STATUS: SERIES 1 COMPLETE`. Series 2 has started (24 sessions listed, no tester folder yet).
+`8bb90a7` (2026-12-25 12:16 UTC). Series 2 is running: 24 testers, 6 to 9 fights each, no defeat, no verdict yet. Early S2 signals are in `series-comparison.md`.
 
 ## Still unknown
 

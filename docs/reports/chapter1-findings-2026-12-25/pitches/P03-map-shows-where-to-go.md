@@ -33,6 +33,8 @@ Series: S1. Findings: F16, F10.
 
 - Update (4dd810e): final S1: 19 of 24 verdicts name this in their top three; 18 of 24 never left step 1. Adjustment A3 for series 2 tests the cheapest part (two quest lines).
 
+- Update (8bb90a7): S2 early: two plain clauses in the quest text put 5 of 12 past step 1 in 50 minutes against 2 of 12.
+
 ## The change
 
 1. Quest node glows or carries a pennant; if off screen, an arrow at the screen edge points to it.
