@@ -64,3 +64,9 @@
 
 ## Manor Road (hazard)
 - Force+Escape 13, 75 s. Staged one card at a time, yellow die on Breakneck Haul, blue on Headlong Dive, Read the ... CONVERT gave a new yellow die, spent on Turn The ... (free -2, powered +2). 13/13 with 0:31 left: +34 XP, potion, 12 shillings, no cost. Again: yes. Best hazard so far.
+
+## Walled Manor (village, 201 shillings)
+- Shop: Full Tally, Raised Stakes (6 each, Blood Price). No Blood Price gear (Bulwark Mace, Stormcaller Staff 40).
+- Removed Blow x3, Word x2 (5/10/15/20/25). Why: thin to Blood Price + LEECH engine. Again: yes.
+- Smith: 9 hones, 2 tempers (body, heart), Full Tally+ (42 shillings). Every die now 1 MISS. Again: yes, best spend in the game.
+- Rest 6 shillings: 196 to 201. Again: no.

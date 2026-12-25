@@ -12,3 +12,5 @@
 - **Second road out of The Wreck is off-screen** (map, sev 2): the road to the Moored Ship only shows after panning east; no hint that the node has two exits.
 - Delight: Manor Road hazard: converting a blank die to yellow and turning a -2 card into +2 to land exactly 13/13 (shot hazard-manor-road-13).
 - Hazard: a die dropped on a card it cannot power just returns, no reason shown. Severity 2. Fix: flash "needs a red die".
+- Delight: shop carousel advances on tapping the peeking card (no swipe needed). Smith shows the die net, so HONE/TEMPER are clear.
+- Village REST offers to sell 5 VITAE when fights already refill VITAE. Severity 1.

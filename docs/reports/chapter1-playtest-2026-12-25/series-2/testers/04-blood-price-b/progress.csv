@@ -25,4 +25,5 @@ stop,level,health,money,deck,relics_and_gear
 "Lighthouse Path (elite, second time)",9,194,189,"+ second Blood for Blood","Siphoning Blade,Bracing Coat,Suppliant Ring,Ruby Signet"
 "Lighthouse (quest 2 done, quest 3 taken)",9,194,189,"unchanged","Siphoning Blade,Bracing Coat,Suppliant Ring,Ruby Signet"
 "River Meadow hazard (fell short)",9,187,189,,
-"Manor Road hazard (cleared)",9,187/196,201,,
+"Manor Road hazard (cleared)",9,196/201,201,,
+"Walled Manor village",9,201/201,66,"-Blow x3, -Word x2, +Full Tally+, +Raised Stakes","unchanged; dice honed"
