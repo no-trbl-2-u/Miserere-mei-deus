@@ -16,3 +16,4 @@
 14. **"previous session crashed" banner after a reload**; report: unhandled-rejection, "The play() request was interrupted by a call to pause()". The same page error fired at 17:32, 17:33, 17:38, 17:39, 17:43Z during map and combat. shots/150. Severity 3.
 15. (Withdrawn: the taps were "No road" toasts; the toast fades before 1.5 s.)
 16. **Cache: tapping the second TAKE (goods) granted the card instead** (High Pass, "TAKE A CARD: Draw the Fever"). Driver `tap "TAKE" 2`; could be my index (GUESS). log ~17:53Z.
+(Update to 16: at the Old Watchtower cache, tapping the second TAKE by position gave the goods correctly, so 16 was most likely my index error. SEEN log 18:57Z.)
