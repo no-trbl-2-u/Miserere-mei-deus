@@ -2978,3 +2978,167 @@
 {"t":"2026-12-25T18:20:19.227Z","screen":"/rest","action":"shot","args":["rest","cliff-road-upgrade"],"file":"shots/089-rest-cliff-road-upgrade.webp"}
 {"t":"2026-12-25T18:20:19.279Z","screen":"/rest","action":"tap","args":["195","287"]}
 {"t":"2026-12-25T18:20:24.113Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:20:27.145Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:20:29.499Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:20:29.873Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:20:32.544Z","screen":"/exploration","action":"tap","args":["104","350"]}
+{"t":"2026-12-25T18:20:35.907Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:20:36.340Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:20:38.349Z","screen":"/exploration","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:20:44.070Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:20:44.190Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:20:45.796Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T18:20:46.648Z","screen":"/combat-encounter","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T18:20:46.649Z","screen":"/combat-encounter","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T18:20:51.519Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:20:51.613Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:20:53.707Z","screen":"/combat-encounter","action":"note","text":"fight: The Glass-Boy elite L7 240"}
+{"t":"2026-12-25T18:20:53.745Z","screen":"/combat-encounter","action":"shot","args":["fight","glassboy-intro"],"file":"shots/090-fight-glassboy-intro.webp"}
+{"t":"2026-12-25T18:20:53.811Z","screen":"/combat-encounter","action":"tap","args":["195","730"]}
+{"t":"2026-12-25T18:21:00.556Z","screen":"/combat-encounter","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:21:00.766Z","screen":"/combat-encounter","action":"shot","args":["fight","glassboy-t1"],"file":"shots/091-fight-glassboy-t1.webp"}
+{"t":"2026-12-25T18:21:00.920Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:21:08.474Z","screen":"/combat-encounter","action":"note","text":"T1: Steady Pulse(gold), Studded(blue), hold rest as Shed fuel"}
+{"t":"2026-12-25T18:21:09.328Z","screen":"/combat-encounter","action":"drag","args":["110","660","195","300","400"]}
+{"t":"2026-12-25T18:21:10.889Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:21:11.821Z","screen":"/combat-encounter","action":"drag","args":["309","511","195","336","400"]}
+{"t":"2026-12-25T18:21:13.263Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:21:13.411Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:21:16.656Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:21:16.901Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:21:19.696Z","screen":"/combat-encounter","action":"drag","args":["340","660","195","300","400"]}
+{"t":"2026-12-25T18:21:21.241Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:21:22.171Z","screen":"/combat-encounter","action":"drag","args":["157","511","195","336","400"]}
+{"t":"2026-12-25T18:21:23.614Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:21:23.763Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:21:27.002Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:21:27.202Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:21:30.923Z","screen":"/combat-encounter","action":"note","text":"GUARD 16 THORNS 8; END, keep two cards"}
+{"t":"2026-12-25T18:21:30.977Z","screen":"/combat-encounter","action":"tap","args":["345","805"]}
+{"t":"2026-12-25T18:21:46.743Z","screen":"/combat-encounter","action":"wait","args":["15000"]}
+{"t":"2026-12-25T18:21:46.952Z","screen":"/combat-encounter","action":"shot","args":["fight","glassboy-t2"],"file":"shots/092-fight-glassboy-t2.webp"}
+{"t":"2026-12-25T18:21:47.254Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:21:55.104Z","screen":"/combat-encounter","action":"note","text":"T2 (foe guards): Word x2 (red, gold) so VULNERABLE 160% covers the Shed turn; hand refills anyway"}
+{"t":"2026-12-25T18:21:55.986Z","screen":"/combat-encounter","action":"drag","args":["254","660","195","250","400"]}
+{"t":"2026-12-25T18:21:57.532Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:21:58.469Z","screen":"/combat-encounter","action":"drag","args":["39","499","195","290","400"]}
+{"t":"2026-12-25T18:21:59.922Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:22:00.074Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:22:03.326Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:22:03.509Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:22:06.560Z","screen":"/combat-encounter","action":"drag","args":["320","660","195","250","400"]}
+{"t":"2026-12-25T18:22:08.113Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:22:09.336Z","screen":"/combat-encounter","action":"drag","args":["267","499","195","290","400"]}
+{"t":"2026-12-25T18:22:10.782Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:22:10.928Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:22:14.194Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:22:14.471Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:22:17.329Z","screen":"/combat-encounter","action":"note","text":"Dawn Bulwark PAID blue (hurt 12, so it also damages); keep Shed"}
+{"t":"2026-12-25T18:22:18.177Z","screen":"/combat-encounter","action":"drag","args":["78","660","195","250","400"]}
+{"t":"2026-12-25T18:22:19.725Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:22:20.935Z","screen":"/combat-encounter","action":"drag","args":["115","499","195","290","400"]}
+{"t":"2026-12-25T18:22:22.380Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:22:22.525Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:22:25.771Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:22:25.890Z","screen":"/combat-encounter","action":"tap","args":["345","805"]}
+{"t":"2026-12-25T18:22:41.663Z","screen":"/combat-encounter","action":"wait","args":["15000"]}
+{"t":"2026-12-25T18:22:41.901Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:22:47.259Z","screen":"/combat-encounter","action":"note","text":"T3: Rose Wrap+ (permanent THORNS), then Shed+ (3 discards)"}
+{"t":"2026-12-25T18:22:48.112Z","screen":"/combat-encounter","action":"drag","args":["195","660","195","250","400"]}
+{"t":"2026-12-25T18:22:49.667Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:22:50.651Z","screen":"/combat-encounter","action":"drag","args":["190","400","195","290","400"]}
+{"t":"2026-12-25T18:22:52.108Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:22:52.297Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:22:55.547Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:22:55.756Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:22:59.065Z","screen":"/combat-encounter","action":"note","text":"(drag took Siphon, fine) now Rose Wrap+ with purple"}
+{"t":"2026-12-25T18:22:59.934Z","screen":"/combat-encounter","action":"drag","args":["240","660","195","250","400"]}
+{"t":"2026-12-25T18:23:01.493Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:23:02.434Z","screen":"/combat-encounter","action":"drag","args":["342","400","195","290","400"]}
+{"t":"2026-12-25T18:23:03.891Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:23:04.087Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:23:07.334Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:23:07.549Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:23:10.256Z","screen":"/combat-encounter","action":"note","text":"Shed+ PAID gold: discards Sanctuary, Ward"}
+{"t":"2026-12-25T18:23:11.117Z","screen":"/combat-encounter","action":"drag","args":["195","660","195","250","400"]}
+{"t":"2026-12-25T18:23:12.708Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:23:13.667Z","screen":"/combat-encounter","action":"drag","args":["267","499","195","290","400"]}
+{"t":"2026-12-25T18:23:15.117Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:23:15.271Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:23:18.517Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:23:18.719Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:23:21.299Z","screen":"/combat-encounter","action":"note","text":"THORNS 22; END"}
+{"t":"2026-12-25T18:23:21.358Z","screen":"/combat-encounter","action":"tap","args":["345","805"]}
+{"t":"2026-12-25T18:23:37.115Z","screen":"/combat-encounter","action":"wait","args":["15000"]}
+{"t":"2026-12-25T18:23:37.346Z","screen":"/combat-encounter","action":"shot","args":["fight","glassboy-t4"],"file":"shots/093-fight-glassboy-t4.webp"}
+{"t":"2026-12-25T18:23:41.074Z","screen":"/combat-encounter","action":"note","text":"T4: Word(blue), Polished(blue2), Fever(gold); THORNS 24 standing"}
+{"t":"2026-12-25T18:23:41.949Z","screen":"/combat-encounter","action":"drag","args":["340","660","195","250","400"]}
+{"t":"2026-12-25T18:23:43.509Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:23:44.465Z","screen":"/combat-encounter","action":"drag","args":["114","400","195","290","400"]}
+{"t":"2026-12-25T18:23:45.919Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:23:46.101Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:23:49.357Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:23:49.563Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:23:52.657Z","screen":"/combat-encounter","action":"drag","args":["320","660","195","250","400"]}
+{"t":"2026-12-25T18:23:54.207Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:23:55.431Z","screen":"/combat-encounter","action":"drag","args":["191","494","195","290","400"]}
+{"t":"2026-12-25T18:23:56.887Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:23:57.035Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:24:00.280Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:24:01.214Z","screen":"/combat-encounter","action":"drag","args":["156","660","195","250","400"]}
+{"t":"2026-12-25T18:24:02.761Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:24:03.670Z","screen":"/combat-encounter","action":"drag","args":["266","400","195","290","400"]}
+{"t":"2026-12-25T18:24:05.117Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:24:05.270Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:24:08.515Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:24:08.637Z","screen":"/combat-encounter","action":"tap","args":["345","805"]}
+{"t":"2026-12-25T18:24:24.397Z","screen":"/combat-encounter","action":"wait","args":["15000"]}
+{"t":"2026-12-25T18:24:24.615Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:24:27.768Z","screen":"/combat-encounter","action":"note","text":"T5: Word(red), Siphon(purple), Studded(gold)"}
+{"t":"2026-12-25T18:24:28.664Z","screen":"/combat-encounter","action":"drag","args":["340","660","195","250","400"]}
+{"t":"2026-12-25T18:24:30.229Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:24:31.480Z","screen":"/combat-encounter","action":"drag","args":["38","400","195","290","400"]}
+{"t":"2026-12-25T18:24:32.946Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:24:33.125Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:24:36.379Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:24:36.570Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:24:39.397Z","screen":"/combat-encounter","action":"drag","args":["320","660","195","250","400"]}
+{"t":"2026-12-25T18:24:40.954Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:24:41.914Z","screen":"/combat-encounter","action":"drag","args":["190","400","195","290","400"]}
+{"t":"2026-12-25T18:24:43.406Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:24:43.628Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:24:46.925Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:24:47.231Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:24:49.124Z","screen":"/combat-encounter","action":"note","text":"Studded Guard+ PAID gold"}
+{"t":"2026-12-25T18:24:49.980Z","screen":"/combat-encounter","action":"drag","args":["290","660","195","250","400"]}
+{"t":"2026-12-25T18:24:51.543Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:24:52.779Z","screen":"/combat-encounter","action":"drag","args":["267","400","195","290","400"]}
+{"t":"2026-12-25T18:24:54.265Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:24:54.503Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:24:57.745Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:24:57.859Z","screen":"/combat-encounter","action":"tap","args":["345","805"]}
+{"t":"2026-12-25T18:25:13.644Z","screen":"/combat-encounter","action":"wait","args":["15000"]}
+{"t":"2026-12-25T18:25:13.915Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:25:18.177Z","screen":"/combat-encounter","action":"note","text":"T6 attack: Studded+ PAID gold, Polished PAID gold2"}
+{"t":"2026-12-25T18:25:19.045Z","screen":"/combat-encounter","action":"drag","args":["340","660","195","250","400"]}
+{"t":"2026-12-25T18:25:20.654Z","screen":"/combat-encounter","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:25:21.945Z","screen":"/combat-encounter","action":"drag","args":["267","400","195","290","400"]}
+{"t":"2026-12-25T18:25:23.403Z","screen":"/combat-encounter","action":"wait","args":["700"]}
+{"t":"2026-12-25T18:25:23.646Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T18:25:26.907Z","screen":"/combat-encounter","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:25:27.105Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:25:29.423Z","screen":"/combat-encounter","action":"note","text":"THORNS 41 x VULN; END"}
+{"t":"2026-12-25T18:25:29.517Z","screen":"/combat-encounter","action":"tap","args":["345","805"]}
+{"t":"2026-12-25T18:25:46.263Z","screen":"/item-reward","action":"wait","args":["16000"]}
+{"t":"2026-12-25T18:25:46.413Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T18:25:50.401Z","screen":"/item-reward","action":"shot","args":["reward","glassboy-coat-says-bracing"],"file":"shots/094-reward-glassboy-coat-says-bracing.webp"}
+{"t":"2026-12-25T18:25:50.448Z","screen":"/item-reward","action":"tap","args":["195","563"]}
+{"t":"2026-12-25T18:25:56.259Z","screen":"/combat-encounter","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:25:56.595Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T18:25:59.486Z","screen":"/combat-encounter","action":"shot","args":["reward","glassboy-cards"],"file":"shots/095-reward-glassboy-cards.webp"}
+{"t":"2026-12-25T18:25:59.486Z","screen":"/combat-encounter","action":"note","text":"take nothing: keep 13-card Shed deck"}
+{"t":"2026-12-25T18:25:59.539Z","screen":"/combat-encounter","action":"tap","args":["101","835"]}
+{"t":"2026-12-25T18:26:00.022Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T18:26:00.022Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T18:26:05.387Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:26:05.829Z","screen":"/exploration","action":"look","args":[]}

@@ -62,3 +62,6 @@
 - Spare/Finish at 1 VITAE: Spare (Defender persona). Paid +23 shillings, Minor Healing Potion. What Finish pays: not shown. Would repeat: yes.
 ## D29 Cliff Road rest node
 - Options: sleep (+12 VITAE) or upgrade a card. Pick: upgrade Rose Wrap (THORNS 3 to 4). Why: only 12 missing; harness heals. Screen said "The Cave Choir is back at The Sea Cave". Would repeat: yes.
+## D30 Glass-Boy elite (240)
+- Word x2 on a guard turn (VULNERABLE 160%), Rose Wrap+ then Shed+, REFLECT from Polished. THORNS 41 ended it; 9 VITAE lost. Would repeat: yes.
+- Reward: Scavenger's Coat to satchel (keep Harness: hand 6 feeds Shed). Card offer (Steady Pulse, Blood for Blood, Open Vein): take nothing (deck size finds Shed).
