@@ -2935,3 +2935,6 @@
 {"t":"2026-12-25T13:03:12.778Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T13:03:12.780Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T13:03:19.063Z","screen":"/exploration","action":"wait","args":["6000"]}
+{"t":"2026-12-25T13:03:22.004Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:03:24.243Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:03:24.359Z","screen":"/exploration","action":"shot","args":["map","after-gate"],"file":"shots/105-map-after-gate.webp"}
