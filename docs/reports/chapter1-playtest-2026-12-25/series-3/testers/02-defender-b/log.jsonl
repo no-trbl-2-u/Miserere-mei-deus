@@ -3144,3 +3144,29 @@
 {"t":"2026-12-25T18:13:42.843Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T18:13:44.958Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T18:13:45.546Z","screen":"/exploration","action":"shot","args":["map","l8"],"file":"shots/131-map-l8.webp"}
+{"t":"2026-12-25T18:13:53.073Z","screen":"/exploration","action":"tap","args":["72","352"]}
+{"t":"2026-12-25T18:13:55.956Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T18:13:56.725Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:13:58.751Z","screen":"/exploration","action":"note","text":"Keep Gate: turn in the Paid Key"}
+{"t":"2026-12-25T18:13:58.853Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:14:03.080Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:14:03.170Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:14:05.022Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:14:08.759Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:14:08.856Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:14:10.692Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T18:14:14.419Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:14:14.491Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T18:14:17.153Z","screen":"/item-reward","action":"note","text":"Mirror Brooch: Defender lane, empty slot"}
+{"t":"2026-12-25T18:14:17.230Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T18:14:20.956Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:14:21.036Z","screen":"/quest","action":"shot","args":["event","brooch"],"file":"shots/132-event-brooch.webp"}
+{"t":"2026-12-25T18:14:21.073Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:14:24.624Z","screen":"/quest","action":"note","text":"accept final step: The Saint Beneath"}
+{"t":"2026-12-25T18:14:24.701Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T18:14:28.431Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:14:28.510Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:14:32.457Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:14:32.794Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:14:34.960Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:14:35.598Z","screen":"/exploration","action":"look","args":[]}

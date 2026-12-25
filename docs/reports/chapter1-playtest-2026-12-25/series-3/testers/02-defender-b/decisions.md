@@ -32,3 +32,4 @@
 31. Lighthouse: took Paid Key; Siphoning Blade kept in satchel (deck deals little, VITAE safe). Step 3: bring the key.
 32. West Cliff Road: REST chosen by my own stale tap at full VITAE (194/194); lost the free upgrade. Would take Upgrade.
 33. The Wreckmaster (elite 264 HP): Rose Wrap++/Steady Pulse++ up, Word, then Shed+ (9 per card) took 189 to 81; finished in 6 rounds. Upgrade over rares. Level 8 HEART.
+34. Keep Gate: turned in Paid Key; wore Mirror Brooch (Defender lane, +5 Mind, Borrowed Light reflect). Accepted The Saint Beneath. Would repeat.
