@@ -92,3 +92,6 @@
 
 ## Clifftop Chapel (hazard)
 - Goal FORCE 19, ESCAPE 1. My hand topped out below 19. Fell short: -12 VITAE, SCARRED (max VITAE down until rest). Again: no; would avoid hazard nodes.
+
+## Fight 15 (The Half-Taken, elite 264)
+- Banked guard cards, then Shield Bash+ for about 99 in one play; a second Bash finished. Loot: Bleeding Signet, Flame Guard (kept current gear). Again: yes.

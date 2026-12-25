@@ -9,3 +9,5 @@
 
 ## Boss road
 - Glass-Boy (240 VITAE, level 7 elite) fell with the hero at full health: Rose Wrap (stays in play) scales without limit. Too easy for an elite.
+
+- Half-Taken (264 elite): one Shield Bash+ dealt about 99 (38%). Guard kept by Draw In+ plus Bash is the dominant line.
