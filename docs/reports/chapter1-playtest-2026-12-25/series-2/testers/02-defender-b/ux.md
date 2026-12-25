@@ -14,3 +14,5 @@
 - Delight: Read the Wind converting a blank die into a third die, landing exactly 13/13. shots/084
 - Village screen: character art overlaps REST/SHOP/BLACKSMITH buttons and labels. Severity 2. shots/086. Fix: keep art clear of buttons.
 - Character screen shows HEART 15 while wearing Ruby Signet (+5 HEART per reward card); no sign of the bonus on the stat tile. Severity 2. shots/104. Fix: show base+relic.
+- Delight: momentum wheel surge gave a wild ghost die exactly when Overgrowth needed it; in-fight help card explains it. shots/ (momentum-help).
+- Delight: Glass-Boy "intents read UNKNOWN" phase raised tension without being unfair.
