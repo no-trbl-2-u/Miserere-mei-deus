@@ -1,0 +1,22 @@
+# Bugs
+
+## B1. Reload during a cutscene gives a black dead screen
+- Steps: New game, confirm The Chosen, tap once in the opening cutscene (page 2), reload the page.
+- Expected: cutscene resumes, or the map.
+- Actual: black screen "Nothing here. The road went on." No button, taps do nothing (SEEN shots/009). The browser Back button returns to the map (shots/010). The opening cutscene is not replayed; the first quest is still given.
+- How often: 1/1 so far.
+- Screenshot: shots/009-bug-reload-cutscene-blank.webp
+- Page error: see log.jsonl
+
+## B2. Browser Back during a battle node's arrival scene skips the battle
+- Steps: travel to The Gallows Crossroads (BATTLE), press Back while its intro scene is up.
+- Expected: the scene stays, or the fight starts.
+- Actual: the map, player standing on the node, no fight, no scene. XP unchanged (0/70). SEEN shots/016 (scene), shots/017 (map).
+- How often: 1/1. Retested below.
+- Retest: after B2 I travelled to The Field Road (BATTLE). No fight opened and the map stayed up (SEEN log 11:27:27). A page reload then showed the fight screen (Coralback, level 2) (SEEN shots/020). So Back leaves the app with a hidden pending encounter; which node the Coralback belongs to is GUESS.
+
+## B3. Reload on the victory screen loses the card reward
+- Steps: win a fight, on "Add a card to your deck" (3 offers) reload the page.
+- Expected: the reward screen returns.
+- Actual: map; XP (14) and shillings (6) are kept, the card pick is gone for good. SEEN shots/024 (offer: Absolve at Dawn, Blood for Blood, Brimming), shots/025 (map), shots/026 (satchel 6 shillings).
+- How often: 1/1. Severity 3.
