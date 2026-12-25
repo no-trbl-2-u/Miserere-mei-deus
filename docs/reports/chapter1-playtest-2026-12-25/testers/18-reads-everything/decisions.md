@@ -41,3 +41,6 @@ Offer of Peace (MERCY), Barbed Wall, Spiked Shell. Picked Spiked Shell (thorns).
 
 ## Fight 6, Brine-Widow (level 5)
 Big guard plays, thorns, Siphon leech. 7 turns, no health lost net. At the end: Spare or Finish. Picked Spare (she waits at a gate; my set is Merciful). Got +15 shillings, no card. Would spare again.
+
+## Harbour Town
+Shop: cards mostly spend own VITAE; bought nothing. Gear 40 each; kept money. Smith: honed BODY, HEART, MIND (miss to mana, 3 each), upgraded one Blow 5 to 7 (5). Inn: VITAE full, skipped. Again: yes, honing was the best buy.

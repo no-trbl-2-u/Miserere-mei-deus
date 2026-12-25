@@ -35,3 +35,7 @@
 24. SEEN shots/078. After-fight table shows "Word 0 dmg · 5 plays" and a "Best card" line, but only on the Mercy screen, not on Victory screens. GUESS: inconsistent. Sev 1.
 25. SEEN. Sparing gives no card reward and the screen never says so before choosing. Sev 2.
 26. SEEN. Statuses "BRINE ... intensity 4 · 0 turns left" (same oddity as Tangle). Sev 2.
+27. SEEN shots/083. What a die face does (MANA/BOON/MISS) is explained only at the blacksmith. Until then dim dice are a mystery. Sev 3.
+28. SEEN shots/083. Smith offers "TAKE THEM AND GO" and "LET THE COALS DIE" with no hint which keeps the work. Sev 2.
+29. SEEN shots/081-082. Shop carousel: swipe does not move it; tapping the peeking card does. Sev 1.
+30. SEEN. Delights: "Looking is free. Asking is a penny, and you have asked." / "Talk is a shilling the quarter hour and you have had a third of one." / smith "Poor." and "the town paid him for every link."
