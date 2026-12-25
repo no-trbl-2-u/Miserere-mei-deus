@@ -13,3 +13,4 @@ stop,level,health,money,deck,relics_and_gear
 "after Fishermen Camp (quest 1 done)",2,147/169,66,14,"Blade, Coat; Ring, Bleeding Signet, Ruby Signet"
 "after Long Pier",3,169/169,78,14,"Blade, Coat; Ring, Bleeding Signet, Ruby Signet"
 "after Pier End cache",3,170/170,86,14,"+ 2 Healing Potions"
+"after Harbour Steps",3,169/170,98,14,"same"
