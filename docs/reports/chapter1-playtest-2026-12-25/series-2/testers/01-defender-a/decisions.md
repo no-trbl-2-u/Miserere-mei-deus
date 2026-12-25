@@ -107,3 +107,6 @@ Removed one Blow (5), rested (6). Back Lanes hazard 66%, -4 VITAE.
 
 ## 36. Upper Town (Coralback, 140)
 Briar/Overgrowth to THORNS 39, Spiked Shell+: 132 -> 46 in one attack.
+
+## 37. Cliff Crossroads (Bilge-Stalker 156)
+Same THORNS line; 146 -> 58 in one attack. Level 6: Heart.
