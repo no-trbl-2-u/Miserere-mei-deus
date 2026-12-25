@@ -63,3 +63,5 @@
 ## Harbour Town shop (SEEN shots/121-125)
 - Cards: Bristling Blow, Siphon, Searing Mend, Collect the Debt, Scarred Resolve (all 6). Gear: Scavenger's Coat, Flame Guard, Wreck-Salvor's Harness (48). No Blood Price gear. Removed a Ward (5) to draw Blood for Blood more. Again: yes.
 - Smith: upgraded the second Blood for Blood (5 sh).
+## Back Lanes (hazard, SEEN shots/130)
+- Goal Force 18 and Escape 4, 60 s. Staged all 4 cards (F12 E4). Die on Read the Wind did not take/convert; ran out of options at F12. 66%. Would instead put dice on the two red Force cards first (needs red or wild die: I had none).

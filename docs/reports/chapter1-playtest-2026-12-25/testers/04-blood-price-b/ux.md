@@ -17,3 +17,4 @@
 13. [2] Reward labelled "Blood Price set" showed two Mercy cards (Grace Called Due, Call Back a Kindness). Expected Blood Price cards. SEEN shots/096.
 14. [2] Quest "climb to the dark tower": no marker or hint on the map for where it is; unexplored roads are black dots that cannot be tapped. Cost me many probe taps. SEEN shots/082, 091-093.
 15. [3] Map: tapping an adjacent visited node travels at once, no preview or confirm; nodes are 28 px. I moved by accident more than once. SEEN log about 09:28.
+16. [3] Hazard: dragging a die onto a card gives no feedback on colour mismatch; APPLY looks enabled but does nothing; "CONVERT" effect unclear; 60 s clock keeps running. SEEN shots/130.
