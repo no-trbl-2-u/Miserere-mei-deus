@@ -3,3 +3,4 @@
 - Overflowing Cup/Open Hand raise foe HP on screen (heal) before the burst; reads as a mistake on the first try. SEEN shots/023.
 - The Wreck (hazard, level 2): unfair on first contact. 27 points in 60 s; a misread of APPLY made it unwinnable. Loss: 6 VITAE and -5 max VITAE until rest. SEEN shots/045.
 - Elite Tithe-Collector at player level 2 (foe L7): threatening on paper, easy in play; lost no net HP (142>153 with heals). RADIANCE+LEECH+Vestments out-heal. SEEN fights.csv row 6.
+- From Heart 13 + Ruby Signet: MERCY burst 58 and VULNERABLE 140% end normal fights in one tick; balance risk (rows 7). VULNERABLE stacking to 140% on the chip looks unintended. SEEN shots/brine-widow.

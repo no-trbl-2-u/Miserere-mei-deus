@@ -49,3 +49,8 @@
 - Cards: none Merciful, so "Upgrade instead" (random: Siphon LEECH 4>5) over adding a Blood Price card. Would repeat: yes.
 ## Quest 1 pay: Ruby Signet
 - Wear (+5 Heart scales MERCY and LEECH; slot empty). Would repeat: yes.
+## Brine-Widow
+- MERCY stack with VULNERABLE (Word) up at the burst: killed from 61 with a ~99 burst. Would repeat: yes, this is the engine.
+## Reward: Dawn Bulwark (over Draw the Fever, Polished Shell)
+- Merciful RADIANCE 17 + GUARD 5. Would repeat: yes.
+## Level 4 stat: Heart.
