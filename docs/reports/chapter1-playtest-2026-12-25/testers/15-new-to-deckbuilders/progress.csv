@@ -4,3 +4,4 @@ stop,level,health,money,deck,relics_and_gear
 "Foothills",1,"154/158",12,"same + nothing","start gear; 2 greater healing potions"
 "High Pass",1,"?/158",18,"same","start gear; 1 healing potion, 2 greater healing potions"
 "Quay End",1,"155/158",42,"same 12","start gear; 1 healing potion, 2 greater healing potions"
+"Crane Quay",2,"?/158",51,"+Shield Bash (13)","start gear; 1 healing potion, 2 greater healing potions"
