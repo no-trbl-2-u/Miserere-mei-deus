@@ -25,4 +25,10 @@
 - Steps: enter the Wreck (hazard), FACE IT, reload while the clock runs.
 - Expected: the puzzle resumes, restarts, or resolves as a fail.
 - Actual: `/hazard` is solid black with no controls; a second reload is the same. Browser Back goes to the map with the player standing on the Wreck, no VITAE or maximum lost, no puzzle. A further reload keeps it that way.
-- How often: black screen 2 of 2 reloads. Shots 072-077. No page error logged.
+- Walking off and tapping the Wreck again moves there at once (cleared): the hazard is gone for good, at no cost (shot 078).
+- How often: black screen 2 of 2 reloads. Shots 072-078. No page error logged.
+
+## B5. Reload on the rest screen loses the rest (severity 4) SEEN
+- Steps: arrive at a rest node (The Moored Ship), on REST / UPGRADE A CARD reload.
+- Actual: "No fire here. The night moved on." with no controls. Back goes to the map; no heal, no upgrade, node spent.
+- How often: 1 of 1. Shots 080-082. Same family as B1 and B4: a reload on an event route drops the event's state.
