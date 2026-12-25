@@ -3156,3 +3156,4 @@
 {"t":"2026-12-25T12:53:38.386Z","screen":"/exploration","action":"drag","args":["300","500","120","180"]}
 {"t":"2026-12-25T12:53:40.345Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T12:53:40.503Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:53:57.809Z","screen":"/exploration","action":"stop"}
