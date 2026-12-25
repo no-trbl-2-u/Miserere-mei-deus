@@ -60,3 +60,5 @@
 ## D28 Coralback (Upper Town), Spare or Finish
 - Held Shed the Shell+ one turn for an attack intent: THORNS 39 (32 from 4 discards). Foe 74 to 19 in one foe turn.
 - Spare/Finish at 1 VITAE: Spare (Defender persona). Paid +23 shillings, Minor Healing Potion. What Finish pays: not shown. Would repeat: yes.
+## D29 Cliff Road rest node
+- Options: sleep (+12 VITAE) or upgrade a card. Pick: upgrade Rose Wrap (THORNS 3 to 4). Why: only 12 missing; harness heals. Screen said "The Cave Choir is back at The Sea Cave". Would repeat: yes.

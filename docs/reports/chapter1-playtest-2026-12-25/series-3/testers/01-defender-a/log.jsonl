@@ -2951,3 +2951,30 @@
 {"t":"2026-12-25T18:19:11.948Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:19:17.302Z","screen":"/exploration","action":"wait","args":["5000"]}
 {"t":"2026-12-25T18:19:17.692Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:19:29.683Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:19:32.013Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:19:32.593Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:19:35.181Z","screen":"/exploration","action":"tap","args":["76","371"]}
+{"t":"2026-12-25T18:19:38.514Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:19:38.940Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:19:41.005Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:19:46.724Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:19:46.828Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T18:19:48.515Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T18:19:50.735Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:19:50.761Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T18:19:56.483Z","screen":"/rest","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:19:56.583Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:19:59.800Z","screen":"/rest","action":"note","text":"rest node: upgrade over sleep (only 12 missing)"}
+{"t":"2026-12-25T18:19:59.827Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T18:20:03.549Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:20:03.666Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:20:05.560Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T18:20:07.483Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:20:09.320Z","screen":"/rest","action":"note","text":"upgrade Rose Wrap+ (THORNS 3->4)"}
+{"t":"2026-12-25T18:20:11.860Z","screen":"/rest","action":"hold","args":["195","666","2500"]}
+{"t":"2026-12-25T18:20:15.577Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:20:15.660Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T18:20:19.227Z","screen":"/rest","action":"shot","args":["rest","cliff-road-upgrade"],"file":"shots/089-rest-cliff-road-upgrade.webp"}
+{"t":"2026-12-25T18:20:19.279Z","screen":"/rest","action":"tap","args":["195","287"]}
+{"t":"2026-12-25T18:20:24.113Z","screen":"/exploration","action":"wait","args":["4000"]}
