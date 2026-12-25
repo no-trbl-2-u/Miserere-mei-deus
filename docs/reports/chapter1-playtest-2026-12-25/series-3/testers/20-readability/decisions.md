@@ -23,3 +23,5 @@
 - Options Heart / Body / Mind. Picked Body (+12 max VITAE, more DEAL). Screen did not describe the stats.
 ## Hazard: The Wreck (goal 27, 60 s, one round)
 - Staged Unbroken Oath + die, a wrong card (Turn the Stones, by overlap), Iron Grip, Sure Footing. Fell short (21/27): +5 XP, +Minor Healing Potion, -1 VITAE. Again: read the card rules on a slower clock; stage powered cards first.
+## Harbour Town
+- Shop: looked at cards and gear; bought nothing. Smith: HONE each die twice (miss faces 3 to 1, 24 shillings), UPGRADE Blow to Blow+ (5). Did not trade the Opening Blade for Boat-Breaker's Hook. Reason: all-miss turns were the worst part. Again: yes.

@@ -36,3 +36,7 @@ Delights: cutscene narration is large, high-contrast on parchment (shots/008-010
 30. **Cards overlap in the hazard hand**, so a drag picked the wrong card (Turn the Stones for Iron Grip), and staged cards cannot be taken back. Severity 3.
 31. **Quest says "reach the camp" but the map never names it or marks it**; node icons have no legend; names show only after tapping a node. Severity 3. shots/128.
 32. **Tapping a far or blocked node can be silent** (no message at all, mill to west cluster, ~17:28Z). Severity 3. shots/130.
+33. **Smith exit buttons "TAKE THEM AND GO" vs "LET THE COALS DIE"** do not say which keeps the changes. Severity 3. log ~17:47Z.
+34. **Smith HONE/TEMPER and dice key text small and dim**; die names are tabs that look like headings. Severity 2. shots/147.
+35. **Card upgrade picker shows unlabeled circle thumbnails**; "HOLD" means press and hold, not stated. Severity 2. shots/149.
+36. **Shop gear text "Purple die: +1 hit" unclear**; prices small on dark. Severity 1.
