@@ -8,3 +8,6 @@ Delights: SKIP on every cutscene, one tap (shots/005). Combat opens with "drag a
 4. SEEN (log ~16:50, fight 2): dragging a card to y=400 often did nothing (no staging, no message); y=360 staged, y=300 sometimes played FREE. Expected one consistent gesture. Severity 2. Fix: single drop zone with highlight.
 5. SEEN (fight 2, "MOMENTUM BROKEN"): skipper used body then heart and was told it broke, never told the order (icons only). Severity 2. Fix: name next colour on the chip.
 6. SEEN (shots/014-fight2-reward.webp): reward cards are long rules text at tiny size; a skipper cannot compare, took nothing. Severity 2. Fix: a one-word role tag per card.
+7. SEEN (shots/019-fight4-tangled.webp): TANGLE message ("tangled, the next cards cannot use their FREE line, pay with a die") is clear and in place. Delight. Same for "only a HEART or WILD die can power Siphon".
+8. SEEN (fights 3-4): HUD chips (star n, # n, triangle n) appear with no label; a skipper does not know what they mean. Severity 2. Fix: label on first appearance.
+9. SEEN (fight 1-4): two or three staged cards can sit side by side; good.
