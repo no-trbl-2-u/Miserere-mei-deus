@@ -25,3 +25,5 @@
 - Staged Unbroken Oath + die, a wrong card (Turn the Stones, by overlap), Iron Grip, Sure Footing. Fell short (21/27): +5 XP, +Minor Healing Potion, -1 VITAE. Again: read the card rules on a slower clock; stage powered cards first.
 ## Harbour Town
 - Shop: looked at cards and gear; bought nothing. Smith: HONE each die twice (miss faces 3 to 1, 24 shillings), UPGRADE Blow to Blow+ (5). Did not trade the Opening Blade for Boat-Breaker's Hook. Reason: all-miss turns were the worst part. Again: yes.
+## Hazard: Foothills (goal 19)
+- Iron Grip with red die, two Breakneck Hauls and Sure Footing (draws 2) with gold. Drew only negative cards: 17/19, fell short (+8 XP, 2 healing potions, -1 VITAE).

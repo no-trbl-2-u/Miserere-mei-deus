@@ -2187,3 +2187,33 @@
 {"t":"2026-12-25T17:50:38.791Z","screen":"/exploration","action":"tap","args":["◎"]}
 {"t":"2026-12-25T17:50:40.716Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T17:50:40.924Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:50:46.678Z","screen":"/exploration","action":"tap","args":["54","494"]}
+{"t":"2026-12-25T17:50:48.400Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:50:50.574Z","screen":"/exploration","action":"tap","args":["114","493"]}
+{"t":"2026-12-25T17:50:52.113Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:50:54.609Z","screen":"/exploration","action":"note","text":"Foothills: unexplored road south"}
+{"t":"2026-12-25T17:50:54.698Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:50:59.408Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:50:59.429Z","screen":"/hazard","action":"driver-error","error":"no visible text \"SKIP\"","line":"note \"Foothills: unexplored road south\"; tap \"TRAVEL HERE\"; wait 4000; tap \"SKIP\"; wait 4000"}
+{"t":"2026-12-25T17:51:03.783Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T17:51:05.309Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:51:05.480Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:51:16.152Z","screen":"/hazard","action":"note","text":"Iron Grip with red die, then frees"}
+{"t":"2026-12-25T17:51:16.587Z","screen":"/hazard","action":"drag","args":["195","740","195","590","150"]}
+{"t":"2026-12-25T17:51:17.671Z","screen":"/hazard","action":"drag","args":["160","435","195","568","150"]}
+{"t":"2026-12-25T17:51:18.426Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:51:23.240Z","screen":"/hazard","action":"drag","args":["320","745","195","590","100"]}
+{"t":"2026-12-25T17:51:24.354Z","screen":"/hazard","action":"drag","args":["240","435","272","568","100"]}
+{"t":"2026-12-25T17:51:25.128Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:51:26.204Z","screen":"/hazard","action":"drag","args":["245","745","195","590","100"]}
+{"t":"2026-12-25T17:51:26.976Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:51:28.071Z","screen":"/hazard","action":"drag","args":["110","745","195","590","100"]}
+{"t":"2026-12-25T17:51:28.832Z","screen":"/hazard","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T17:51:32.821Z","screen":"/hazard","action":"note","text":"17 of 19, only negative cards left: confirm"}
+{"t":"2026-12-25T17:51:32.867Z","screen":"/hazard","action":"tap","args":["CONFIRM"]}
+{"t":"2026-12-25T17:51:36.088Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:51:40.981Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE ›"]}
+{"t":"2026-12-25T17:51:44.702Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:51:44.771Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:51:46.690Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:51:46.791Z","screen":"/exploration","action":"look","args":[]}
