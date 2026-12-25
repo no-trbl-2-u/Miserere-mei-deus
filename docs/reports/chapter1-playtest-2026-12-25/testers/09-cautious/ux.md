@@ -23,3 +23,4 @@
 - [3] Hazard: a 60 second timer on the first visit, with card text cut off ("DEAD-MAN ...", "READ THE ..."), and staged cards showing APPLY buttons I could not get to act. Expected: untimed first try or a tutorial. SEEN shots 101-103. Fix: untimed first hazard; full card names; say what APPLY does.
 - [3] Combat: with 6 dice the tray wraps to two rows over the foe and the momentum line, and a staged card covers the foe's Vitae bar. SEEN shots 106 and staged-card-over-hp-bar. Fix: shrink dice, keep staged card below the bar.
 - [2] Camp: a tap meant for the last narration card landed on REST, which acts at once with no confirm (bug shot camp-rest-tap-through; +2 Vitae at near full). Fix: ignore input for a moment after a cutscene, or confirm REST.
+- [3] Combat: late fights show 6-7 dice in two rows; which die a staged card will accept is unclear until tried. Long turns of dragging die by die. SEEN shots 106, 119. Fix: tap card then tap die, or auto-fill.
