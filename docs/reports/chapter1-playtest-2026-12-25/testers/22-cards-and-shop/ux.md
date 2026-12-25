@@ -79,3 +79,4 @@
 41. [sev 2] Cache choice "Take the goods" does not say what the goods are before taking. SEEN shots/180.
 42. [sev 2] Shop card stock identical on the second visit (same 5 cards, gear changed). SEEN shop second. GUESS intended.
 43. [sev 3] "Fell short" shows rewards and "-N VITAE" but no explanation of what was missing. SEEN shots/193.
+44. [sev 4] Hazard with ESCAPE requirement: the starting hand (5 cards, 3 dice) could not reach FORCE 19 while keeping ESCAPE 1; failure scars max VITAE and the node is on the quest road. SEEN shots/212. Result screen says "00f the goal" although FORCE was 12 to 14 of 19.

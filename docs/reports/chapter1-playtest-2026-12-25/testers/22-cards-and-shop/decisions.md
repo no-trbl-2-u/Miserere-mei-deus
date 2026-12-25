@@ -89,3 +89,6 @@
 
 ## Fight 14 (The Glass-Boy, elite 240)
 - Rose Wrap on gold turn 1 (stays). Thorns reached 30+ and did most damage. Held Shield Bash+ for guard 27: one play 88 to 16. Again: yes. No damage taken in the end (182/182).
+
+## Clifftop Chapel (hazard)
+- Goal FORCE 19, ESCAPE 1. My hand topped out below 19. Fell short: -12 VITAE, SCARRED (max VITAE down until rest). Again: no; would avoid hazard nodes.
