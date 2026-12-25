@@ -45,3 +45,7 @@
 ## U11 Map gives no road back list (severity 2)
 - "Walked already. Not next to you" appears, but which node is adjacent is not marked; drawn roads run off screen and under panels. SEEN about 17:30.
 - Fix: mark the nodes you can step to.
+
+## U12 Hazard APPLY buttons look the same before and after applying (severity 3)
+- Back Lanes: four cards each kept a green APPLY; I could not tell which was applied; the clock ran out. SEEN shot 083.
+- Fix: show LOCKED clearly.

@@ -10,3 +10,6 @@
 ## B2 Reload mid-fight restarts the fight and shows "previous session crashed"
 - Steps: reload during combat (I did it because of B1).
 - Actual: fight restarts from the prelude at full foe VITAE, banner "previous session crashed" with an unhandled rejection "The play() request was interrupted by a call to pause()". SEEN shots 025-027. The audio error itself may be a headless-browser artefact (GUESS).
+
+## B3 Map does not redraw after some moves
+- Steps: zoom out the map, then travel to a cleared neighbour (or tap one). Actual: the view and avatar stayed; after reload the avatar was on the new node. Also the banner "previous session crashed" on reload. 3+ times, about 18:05-18:15 (log). SEEN shots 081; the redraw claim is GUESS about the cause (pinch).

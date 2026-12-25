@@ -90,3 +90,6 @@
 
 ## D28 Turn in at the camp
 - Picked: TURN IN, wear the Ruby Signet, accept step 2. Level 5 point: MIND (guard, heal).
+
+## D29 Back Lanes hazard (Force 18, Escape 4, 60 s)
+- Outcome: 12/18, failed; lost 4 VITAE, still got XP and two potions. I spent too long finding which APPLY and which die. Again: yes, the penalty is small.
