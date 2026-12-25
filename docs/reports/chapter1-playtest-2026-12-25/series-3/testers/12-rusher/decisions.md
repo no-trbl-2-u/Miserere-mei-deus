@@ -26,3 +26,12 @@
 26. Walled Manor: rest (6), upgrade Blood for Blood, hone MIND x2, temper 3 dice, remove a Blow and a Ward. Goal: burst + thorns for the boss. Again: yes.
 27. West cliff rest at full VITAE: upgraded Blood for Blood. Again: yes.
 28. Boss: Rose Wrap++ early, both Blood for Blood at max X under VULNERABLE, keep Barnacles falling with red-die plays. Won first try. Again: yes.
+
+## How to play Chapter 1 my way
+1. Follow the quest text for direction, but the west road to the keep starts at the Gallows, not the windmill.
+2. Take few cards. Keep Rose Wrap; play it PAID on turn 1 or 2 and let THORNS stack.
+3. Take Blood for Blood; set the stepper to max (it defaults to 1) and play it under VULNERABLE.
+4. Dice: drag, check the die landed, then APPLY.
+5. Villages: rest, upgrade, hone miss faces to mana. Skip gear unless free.
+6. Put level points in HEART.
+7. Finish on a mercy check for XP.

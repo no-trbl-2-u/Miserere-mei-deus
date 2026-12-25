@@ -11,4 +11,4 @@
 - The Wrecker (elite, 240 VITAE): dead in 4 turns to Blood for Blood X=12 + THORNS. Too easy for an elite. SEEN shot 147 and log.
 - River Meadow hazard: fell short (72%) cost 3 VITAE, paid 15 XP and 2 potions. Again the failure is nearly free.
 - The Wreckmaster (elite, 264 VITAE): 3 turns; one Blood for Blood++ at X=18 under VULNERABLE did ~97-124. Blood for Blood + Word is the whole fight. SEEN log 18:14-18:18.
-- The Saint Beneath (640 VITAE): won first try, lowest VITAE 143/200. THORNS reached about 99 and killed him. For a chapter boss this was never dangerous. SEEN log 18:20-18:28.
+- The Saint Beneath (640 VITAE): won first try, ended at 112/200. THORNS reached about 99 and killed him. For a chapter boss this was never dangerous. SEEN log 18:20-18:28.
