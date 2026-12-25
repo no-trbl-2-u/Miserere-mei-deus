@@ -6169,3 +6169,40 @@
 {"t":"2026-12-25T14:09:47.463Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T14:09:47.793Z","screen":"/exploration","action":"shot","args":["map","after-wreck"],"file":"shots/533-map-after-wreck.webp"}
 {"t":"2026-12-25T14:09:48.067Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:09:54.747Z","screen":"/character","action":"tap","args":["136","810"]}
+{"t":"2026-12-25T14:09:56.812Z","screen":"/character","action":"wait","args":["1200"]}
+{"t":"2026-12-25T14:09:57.021Z","screen":"/character","action":"tap","args":["195","384"]}
+{"t":"2026-12-25T14:09:59.440Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:09:59.740Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T14:10:01.123Z","screen":"/character","action":"wait","args":["500"]}
+{"t":"2026-12-25T14:10:01.599Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T14:10:04.547Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T14:10:04.683Z","screen":"/character","action":"note","text":"level 10, +1 BODY"}
+{"t":"2026-12-25T14:10:04.746Z","screen":"/character","action":"shot","args":["levelup","10"],"file":"shots/534-levelup-10.webp"}
+{"t":"2026-12-25T14:10:04.988Z","screen":"/character","action":"tap","args":["90","810"]}
+{"t":"2026-12-25T14:10:07.122Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T14:10:07.457Z","screen":"/exploration","action":"tap","args":["86","464"]}
+{"t":"2026-12-25T14:10:09.310Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T14:10:09.544Z","screen":"/exploration","action":"shot","args":["walk","gate"],"file":"shots/535-walk-gate.webp"}
+{"t":"2026-12-25T14:10:09.817Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:10:11.784Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T14:10:15.502Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:10:15.574Z","screen":"/cutscene","action":"shot","args":["quest","keepgate"],"file":"shots/536-quest-keepgate.webp"}
+{"t":"2026-12-25T14:10:15.667Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T14:10:17.333Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T14:10:21.055Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:10:21.115Z","screen":"/quest","action":"shot","args":["quest","keepgate2"],"file":"shots/537-quest-keepgate2.webp"}
+{"t":"2026-12-25T14:10:21.208Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T14:10:23.115Z","screen":"/quest","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T14:10:27.841Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T14:10:27.861Z","screen":"/item-reward","action":"note","text":"Paid Key turned in at Keep Gate"}
+{"t":"2026-12-25T14:10:27.888Z","screen":"/item-reward","action":"shot","args":["quest","keepgate-turned"],"file":"shots/538-quest-keepgate-turned.webp"}
+{"t":"2026-12-25T14:10:27.989Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T14:10:30.049Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T14:10:33.772Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T14:10:33.825Z","screen":"/quest","action":"shot","args":["quest","keepgate-done"],"file":"shots/539-quest-keepgate-done.webp"}
+{"t":"2026-12-25T14:10:33.906Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T14:10:35.827Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T14:10:40.550Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T14:10:40.606Z","screen":"/quest","action":"shot","args":["map","after-gate"],"file":"shots/540-map-after-gate.webp"}
+{"t":"2026-12-25T14:10:40.688Z","screen":"/quest","action":"look","args":[]}
