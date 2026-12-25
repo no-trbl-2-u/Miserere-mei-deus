@@ -4,7 +4,14 @@ The owner wants you to know the rules, including the ones the game only implies.
 
 ## Goal
 
-Finish Chapter 1 (the Breakwater): beat the Saint Beneath. It has four quest steps in order: The Boat on the Rocks, The Light He Saw, The Paid Key, The Saint Beneath. Read the quest lines on screen for what each wants. After the last fight the step still has to be turned in. A step's place visited early offers only LEAVE: do the earlier step first.
+Finish Chapter 1 (the Breakwater): beat the Saint Beneath. Four quest steps, in order:
+
+1. **The Boat on the Rocks**: reach the Fishermen's Camp and turn in.
+2. **The Light He Saw**: reach the Lighthouse (the "dark tower"). Arriving pays the keep key and a weapon.
+3. **The Paid Key**: carry the key to the Keep Gate and turn in.
+4. **The Saint Beneath**: beat the boss at the sea keep (needs the key, not a level), then turn in at the river bridge.
+
+A later step's place visited early offers only LEAVE. That means do the earlier step first.
 
 ## Dice
 
@@ -35,7 +42,7 @@ Finish Chapter 1 (the Breakwater): beat the Saint Beneath. It has four quest ste
 | SHOCK n | each hit on the bearer deals n more, 3 turns | GUARD still blocks |
 | LEECH on you | drains you each turn, heals foe | race it |
 | VULNERABLE on you | you take more | GUARD |
-| BARNACLE | a dead card holding a hand slot. **Cannot be played or scrapped.** One falls off each time you spend a BODY die on a card. Shed them early | spend body dice |
+| BARNACLE | a dead card holding a hand slot. **Cannot be played or scrapped.** One falls off each time you spend a BODY die on a card. A hand of only Barnacles cannot be cleared, so shed them early | spend body dice |
 | UNBROKEN | if its WARD survives your turn, a penalty pays | break the WARD |
 
 Some moves also limit how many cards you may play; read the message on the board.
@@ -50,7 +57,7 @@ Some moves also limit how many cards you may play; read the message on the board
 
 ## Map
 
-- Drag to pan, pinch to zoom out. Tap a node to read it, then TRAVEL HERE. **Tapping a cleared neighbour moves you at once.** You move one road at a time. **You can walk back to any node you have already visited, one hop at a time.**
+- Drag to pan, pinch to zoom out. Tap a node to read it, then TRAVEL HERE. **Tapping a cleared neighbour moves you at once.** Far nodes: walk one hop at a time. **You can walk back to any node you have already visited, one hop at a time.** **"This path is sealed" also appears on any node that is simply not next to you**; it does not mean shut for good.
 
 ## Defeat
 

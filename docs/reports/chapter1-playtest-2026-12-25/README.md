@@ -97,3 +97,10 @@ All 24 ran and are archived. Full comparison: [series-2/findings.md](series-2/fi
 | Defeats at the boss | 3 | 0 |
 
 Verdict per change (confidence): A1 Barnacle cap better (80), A2 Barnacle rule text better (80), A3 quest text unclear (70), A4 elite levels unclear (65), A5 COMMIT button better (97). 12 against 12 AI testers: friction and patterns, not win rates. Many testers broke the no-scripted-map-walking rule (see each `playstyle.md`).
+
+# Series 3 (setting up)
+
+- Changes: the findings session's `adjustments/series-3.md`, on the owner's word. All 24 testers get K1 to K6; odd numbers also get D1 and D2. Branch `playtest/chapter-1-s3-2026-12-25`, never merged.
+- Sheet: `HOWTOPLAY-series-3.md`, the same for both halves and not edited once testers start. The owner kept all the basic and map rules and took out only the road to the Fishermen's Camp and the "two hops on" hint, so K3 can be measured.
+- **K5 is unmeasured**: the sheet explains "This path is sealed".
+- K6 is blurred too: the sheet still says the key goes to the Keep Gate and the last step to the river bridge.
