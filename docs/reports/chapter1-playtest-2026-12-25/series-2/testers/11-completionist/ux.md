@@ -11,3 +11,4 @@
 - Node cutscenes (the sold lamp at Harbour Light Pier, the drowned mender) give each fight a reason. SEEN log.
 - [Hazard] "1 CARD IN RESERVE / DRAW 2" did not draw when staged; unclear when draws happen with a 60 s clock. Severity 2. SEEN shots/030. Fix: say when DRAW resolves.
 - [Hazard] After staging several cards, an APPLY button appears under each. The intro never mentions it; I could not tell whether a staged card already counted or when DRAW fires, with the clock running. Severity 3. SEEN shots/035-036, log 12:02. Fix: show per-card status, explain APPLY in the intro, pause the clock on the first hazard.
+- [Hazard] APPLY locks a card with its free line even while a matching die is unused; no undo. Expected: confirm or unlock until CONFIRM. Severity 3. SEEN shots/038-039, log 12:04.
