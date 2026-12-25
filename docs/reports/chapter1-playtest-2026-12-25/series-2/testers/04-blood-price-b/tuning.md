@@ -5,3 +5,4 @@
 - Net-Mender (L3): 155 to 139 VITAE, 13 rounds. Long: MEND/SCOUR and one-die turns. Low danger, some tedium.
 - VITAE is full again after every fight (SEEN: character screen 158/158 then 164/164 after fights ending 149-155; next fight starts at max). Normal fights have no attrition; risk is only within one fight. docs/game-model.md implies healing comes from rest and items.
 - Quay-Crab (L3): 158 to 149, 8 rounds, won by LEECH 12+ and THORNS. Slow Drip + Rose Wrap make normal fights automatic.
+- Net-Mender (L3, player 2): 164 to 152, 9 rounds. Free global lines (3 turns) make early turns automatic.
