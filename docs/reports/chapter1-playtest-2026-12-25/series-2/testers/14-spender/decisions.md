@@ -54,3 +54,7 @@
 
 ## Fight 9: Long Pier Brine-Widow (win, 3 rounds)
 - Reward: took nothing (deck at 16). Level 3: point in BODY (DEAL was weak).
+
+## Elite: Sea Cave, The Cave Choir (win, 5 rounds)
+- Order that worked: MERCY standing (Open Hand, Grace FREE), then Weight of Grace+ PAID, then Grace Called Due PAID to burst. Again: yes, the core loop.
+- Elite reward: rares Absolve / Open Vein / Blood for Blood, or upgrade Steady Pulse. Took Blood for Blood.
