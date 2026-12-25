@@ -31,3 +31,4 @@
 | BARNACLE shed rule (spend a body die) was not noticed in play; I learned it from the doc | combat | card says how to remove it | card shows only "utility" (SEEN) | 3 | shots/145 era, log 14:15 | print the rule on the Barnacle card |
 | RADIANCE at full VITAE does nothing and nothing says so | combat | a warning or some damage | silent | 2 | log 14:12 | grey the number at full VITAE |
 | Village rest repeats if you step one node away and back: 1 -> 200 VITAE for 4 x 6 shillings in a few taps (SEEN). Makes village rest stronger than rest sites | village | once per visit means something | free reset | 2 | log 14:45-14:47 | reset only after a fight |
+| After the last quest nothing says the chapter is finished; the map just says to walk the roads | exploration | a chapter-end screen | plain map | 3 | shots/148 | show a Chapter 1 complete screen |

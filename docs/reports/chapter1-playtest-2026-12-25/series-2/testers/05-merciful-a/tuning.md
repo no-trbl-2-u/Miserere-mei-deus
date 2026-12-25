@@ -6,3 +6,5 @@
 - Elite Glass-Boy (240 VITAE, L7): 8 rounds, never below 185/194. Heals from MERCY/Kind Cut and thorns made it safe. Open Hand heals the foe at full (100 after cast) which reads as self-defeating.
 - Too boring / too long: The Saint Beneath (640 VITAE) vs a Merciful deck, level 8: two attempts, ~65 turns, low danger (fights.csv rows "attempt 1" and "attempt 2").
 - Fair: The Wreckmaster (264 VITAE) won in 12 rounds, VITAE 185+ (SEEN).
+- Swingy: stacked VULNERABLE makes MERCY bursts huge (414 -> 203 in one turn), after turns of no progress (fights.csv "attempt 3", 17 rounds).
+- XP: the boss paid +1280 XP, level 8 to 14 at once (SEEN on the victory screen).

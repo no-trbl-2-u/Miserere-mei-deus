@@ -48,3 +48,7 @@
 - At the anvil, TEMPER a little. HONE-ing everything left me 1 miss per die and was cheap.
 38. Resumed after the parent sent me back. Stacked VULNERABLE (Word) under a MERCY burst: 537 -> 429 in one turn. Then 5/5 Barnacle hand: defeat 1. Next: every red die goes on a card.
 39. Attempt 3 (200/200 after rests): red die on a card every time to shed Barnacles; VULNERABLE (Word) under MERCY bursts (575->518, 414->203, 207->3); Blow/Absolve finished. WIN, level 14 reward then 15 on map. Reward: took nothing (no Merciful).
+40. River Bridge: turned in quest 4. Scavenger's Coat to satchel (kept Mending Vestments, Merciful). Chapter complete.
+
+## Addendum to "my way"
+- Boss: rest to full first. Red die on a card every time. Stack Word (VULNERABLE) while a MERCY clock runs; one burst took 211 VITAE.
