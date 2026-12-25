@@ -312,6 +312,9 @@ tester,foe,player_level,deck_size,health_before,health_after,rounds,result,retri
 22-cards-and-shop,Coralback (L5),4,13,171,176,6,win,0,low,hand
 22-cards-and-shop,Bilge-Stalker (L6),5,13,182,181,6,win,0,low,hand
 22-cards-and-shop,The Glass-Boy (elite L7),5,13,182,182,7,win,0,medium,hand
+22-cards-and-shop,The Half-Taken (elite L8),5,13,177,182,5,win,0,medium,hand
+22-cards-and-shop,The Saint Beneath (boss),6,13,188,0,17,loss,0,deadly,hand
+22-cards-and-shop,The Saint Beneath (boss retry),6,13,171,145,14,win,0,deadly,hand
 23-breaker-reload,Quay-Crab (South Fork),1,10,158,158,7,win,2 (voluntary reloads),low,hand
 23-breaker-reload,Quay-Crab (Gallows Crossroads),1,11,158,139,6,win,0,low,hand
 23-breaker-reload,Coralback (Field Road),1,11,139,131,7,win,3 (voluntary reloads),low,hand

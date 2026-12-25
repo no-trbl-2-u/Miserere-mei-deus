@@ -44,7 +44,7 @@ Hours are wall time from the driver log, rounded. Scores are each tester's own, 
 | 19 | small-phone | claude-sonnet-5-6 | stuck (360x740) | 2.2 | 0 | 5 | 3 | 3 | [folder](testers/19-small-phone/) | [log](https://claude.ai/code/session_011kiR9STVpwbzsaytC1t6cz) |
 | 20 | readability | claude-sonnet-5-6 | closed by order, L7 | 2.1 | 0 | 6 | 4 | 2 | [folder](testers/20-readability/) | [log](https://claude.ai/code/session_011kiR9Qj6dgaXFPGqQ9Qnmk) |
 | 21 | navigation | claude-sonnet-5-6 | closed by order, mid-fight | 2.1 | 0 | 5 | 3 | 2 | [folder](testers/21-navigation/) | [log](https://claude.ai/code/session_011kiR9RqD1hQnraYS86Eayj) |
-| 22 | cards-and-shop | claude-sonnet-5-6 | closed by order | 2.2 | 0 | 7 | 5 | 3 | [folder](testers/22-cards-and-shop/) | [log](https://claude.ai/code/session_011kiR9Nq8UKye85s259Pssz) |
+| 22 | cards-and-shop | claude-sonnet-5-6 | boss beaten (attempt 2), after the close | 3.0 | 1 | 7 | 5 | 6 | [folder](testers/22-cards-and-shop/) | [log](https://claude.ai/code/session_011kiR9Nq8UKye85s259Pssz) |
 | 23 | breaker-reload | claude-sonnet-5-6 | closed by order | 2.2 | 0 | 6 | 5 | 2 | [folder](testers/23-breaker-reload/) | [log](https://claude.ai/code/session_011kiR9S7YXzV7wFNwbe4HPy) |
 | 24 | breaker-input | claude-sonnet-5-6 | closed by order, mid-fight | 2.1 | 0 | 6 | 4 | 2 | [folder](testers/24-breaker-input/) | [log](https://claude.ai/code/session_011kiR9Mvb7NnXeN3B1nVVgS) |
 
@@ -78,3 +78,4 @@ Hours are wall time from the driver log, rounded. Scores are each tester's own, 
 - 11:25 UTC: the owner asked that testers have the implied rules. `HOWTOPLAY.md` was completed and its Barnacle line corrected; series 2 testers were told to re-read it. It includes the road to the camp, which blurs the measurement of adjustment A3 (clearer quest text).
 - Owner: each series' testers file their residue in this PR only and are then archived.
 - Series 2 trial branch: pinned test values updated (`4b1d52123`; test-only, testers' builds unaffected). Two tests still fail there, left as found: the elite level change (A4) raises wages from 252 to 267 against a pinned shilling floor, and the Saint's simulated win rate reads 0.90 against a bound of under 0.9 (cause unconfirmed). Read series 2 results for A4 with that in mind.
+- 11:43 UTC, after series 1 was marked complete: tester 22 had played on and beat the Saint Beneath on attempt 2 (level 14, 1 defeat). It saw no turn-in and no chapter-end screen and stopped there. The quest turns in at the river bridge, which it did not try. Its table row and the joined CSVs are updated; `findings.md` and `screens.md` predate this.
