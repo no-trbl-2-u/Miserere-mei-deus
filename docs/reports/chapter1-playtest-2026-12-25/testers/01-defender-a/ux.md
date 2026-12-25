@@ -13,3 +13,5 @@
 - Cutscene art and prose (shots/004, 011).
 7. [sev 3] Combat hand. Six cards overlap; a drag from a card's middle often picks its neighbour (Ward for Word, Barnacle for Fever). Tap-to-unstage works but is not told. SEEN fight 2, log.
 8. [sev 2] Card reward. Tapping or holding an offer shows no keyword help (MERCY, SACRIFICE, EXILE unexplained there). SEEN shots/036-038.
+9. [sev 3] Hazard. 60 s clock starts at FACE IT with a new screen of rules never shown before (cards, APPLY, die drop, two meters). Expected the clock to start on first move, or a first-time untimed round. SEEN shots/041.
+10. [sev 2] Hazard. APPLY buttons under staged cards are 24 px tall (below a thumb target) and crowd the hand. SEEN 041/042, log.
