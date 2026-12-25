@@ -5,7 +5,9 @@
  * component". This reads the committed inventory components and proves the
  * only `<Svg` left is the material glyph's in `ItemCard.tsx` (gathering
  * nodes are gone, so no material drops; T, 2026-10-30: it gets its own icon
- * when a material returns). Source-level, so it is on the hermeticity
+ * when a material returns). `SatchelWindow.tsx` draws its glass, arches and
+ * lead lines in code; those are a surface, not an icon, and its icons still
+ * come from the registry. Source-level, so it is on the hermeticity
  * audit's FS allowlist.
  *
  * guard-test: pins a source fact (the drawings were deleted), unprovable by rendering
@@ -26,7 +28,9 @@ describe('inventory components draw no inline Svg but the material glyph', () =>
         expect(SOURCES).toContain('ItemGrid.tsx');
     });
 
-    it.each(SOURCES.filter((f) => f !== 'ItemCard.tsx'))('%s has no <Svg', (file) => {
+    const EXEMPT = ['ItemCard.tsx', 'SatchelWindow.tsx'];
+
+    it.each(SOURCES.filter((f) => !EXEMPT.includes(f)))('%s has no <Svg', (file) => {
         expect(fs.readFileSync(path.join(DIR, file), 'utf8')).not.toMatch(/<Svg\b/);
     });
 
