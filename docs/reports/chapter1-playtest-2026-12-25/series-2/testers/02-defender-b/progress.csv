@@ -34,3 +34,5 @@ stop,level,health,money,deck,relics_and_gear
 "33 Lighthouse (quest)",10,203/212,180,"same +Siphoning Blade (satchel)","Opening Blade, Bracing Coat, Suppliant Ring, Ruby Signet"
 "34 Keep Causeway respawn",11,189/212,207,"same","Opening Blade, Bracing Coat, Suppliant Ring, Ruby Signet"
 "35 Keep Gate turn-in",11,176/212,207,"same +Mirror Brooch","Opening Blade, Bracing Coat, Suppliant Ring, Ruby Signet, Mirror Brooch"
+"36 Sea Keep boss",16,36/218,231,"same","Opening Blade, Bracing Coat, Suppliant Ring, Ruby Signet, Mirror Brooch"
+"37 Walk to River Bridge",16,36/218,231,"same","Opening Blade, Bracing Coat, Suppliant Ring, Ruby Signet, Mirror Brooch"
