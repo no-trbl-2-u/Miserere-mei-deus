@@ -11,3 +11,4 @@
 - Expected: deck shows Rose Wrap+ (THORNS 4), purse -5.
 - Actual: deck shows Rose Wrap THORNS 3 (shot 058), purse not charged.
 - Note: I left the forge with browser Back, not an in-game button; that may be the cause (GUESS). Once seen. No page error seen.
+- Follow-up: the rest-site upgrade of the same card persisted (Rose Wrap+, shot rest-upgraded). Supports the Back-button cause for B2 (GUESS).

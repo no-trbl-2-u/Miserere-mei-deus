@@ -2131,3 +2131,43 @@
 {"t":"2026-12-25T12:28:37.484Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:28:37.485Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:28:42.023Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:28:46.214Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:28:48.758Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:28:49.700Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:28:53.349Z","screen":"/exploration","action":"tap","args":["76","371"]}
+{"t":"2026-12-25T12:28:55.683Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:28:56.518Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T12:28:58.232Z","screen":"/exploration","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:28:58.681Z","screen":"/exploration","action":"tap","args":["169","354"]}
+{"t":"2026-12-25T12:29:00.933Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:29:01.729Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T12:29:03.472Z","screen":"/exploration","action":"wait","args":["700"]}
+{"t":"2026-12-25T12:29:03.850Z","screen":"/exploration","action":"tap","args":["290","412"]}
+{"t":"2026-12-25T12:29:06.043Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:29:11.542Z","screen":"/exploration","action":"tap","args":["76","371"]}
+{"t":"2026-12-25T12:29:13.733Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:29:14.138Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:29:19.874Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:29:21.384Z","screen":"/rest","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T12:29:25.613Z","screen":"/rest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:29:25.689Z","screen":"/rest","action":"shot","args":["rest","cliffroad"],"file":"shots/063-rest-cliffroad.webp"}
+{"t":"2026-12-25T12:29:27.566Z","screen":"/rest","action":"note","text":"Rest: upgrade Rose Wrap (retry after forge bug)"}
+{"t":"2026-12-25T12:29:27.609Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T12:29:30.834Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:29:32.760Z","screen":"/rest","action":"tap","args":["271","549"]}
+{"t":"2026-12-25T12:29:34.698Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:29:34.844Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T12:29:36.783Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:29:36.937Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T12:29:38.868Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:29:40.525Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T12:29:42.456Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:29:46.229Z","screen":"/rest","action":"hold","args":["195","666","2000"]}
+{"t":"2026-12-25T12:29:49.456Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:29:51.580Z","screen":"/rest","action":"shot","args":["rest","upgraded"],"file":"shots/064-rest-upgraded.webp"}
+{"t":"2026-12-25T12:29:51.627Z","screen":"/rest","action":"tap","args":["195","261"]}
+{"t":"2026-12-25T12:29:55.081Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:29:55.960Z","screen":"/deck","action":"tap","args":["257","811"]}
+{"t":"2026-12-25T12:29:58.461Z","screen":"/deck","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:30:00.078Z","screen":"/deck","action":"drag","args":["195","600","195","200","400"]}
+{"t":"2026-12-25T12:30:01.908Z","screen":"/deck","action":"wait","args":["800"]}

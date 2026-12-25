@@ -55,3 +55,4 @@
 - Picked: blue die on Sure Footing, purple on Read the Wind; APPLY taps did not register; confirmed with free cards. Fell short 66%, -4 VITAE.
 ## D12 Reward (Coralback 3): Spread the Mantle / Steady Pulse / Draw the Fever. Picked nothing (no Defender). Level 4: HEART.
 ## D13 Reward (Bilge-Stalker 2): Draw the Fever / Mended Wrath / Polished Shell. Picked Polished Shell (Defender).
+## D14 Cliff Road rest: restore 8 VITAE vs upgrade a card (free). Picked upgrade Rose Wrap (VITAE 168/176). Again: yes.
