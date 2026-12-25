@@ -25,3 +25,4 @@
 23. **Back Lanes hazard.** Staged free lines after dice attach failed to register; confirmed short (12/18). Lost 4 VITAE, gained potion + 13 XP.
 24. **Upper Town.** BfB++ X=18 under VULN 80: 97 damage in one card. No reward (thin deck).
 25. **Level 6.** Heart. No card.
+26. **Cliff Road rest.** Meant to choose upgrade; the story-advance tap hit REST (+2). Cave Choir respawns at the Sea Cave.
