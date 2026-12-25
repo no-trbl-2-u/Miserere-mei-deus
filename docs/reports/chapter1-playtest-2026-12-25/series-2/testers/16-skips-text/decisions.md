@@ -23,3 +23,4 @@
 
 ## Rest at The Moored Ship (full VITAE)
 - Options: Rest (nothing to heal) vs Upgrade. Upgrade Forfeit Strike 16 -> 22 (over Blow+, Dawn Bulwark+). Would repeat.
+- Level 4 (2 points): Heart 8->9, Body 3->4. LEECH scales with Heart, DEAL with Body.
