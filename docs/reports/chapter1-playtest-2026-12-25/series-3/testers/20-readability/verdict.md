@@ -1,15 +1,17 @@
 # Verdict
 
 - Fun: 5/10
-- Clarity: 4/10
-- Difficulty: 2/10 (fights); hazards much harder
-- Where I would have quit: during the search for the Fishermen's Camp (about 1h20m of map hopping).
+- Clarity: 3/10
+- Difficulty: 2/10 (fights); hazards harder
+- Where I would have quit: on the map, twice (finding the Fishermen's Camp, then returning to the Keep Gate).
 
-How it ended: not finished. 15 fights won, 0 defeats, level 8. I could not find a road to the Fishermen's Camp. Not every node was verified, so "stuck" is my judgement, not proof. A hidden road or my own miss are both possible (GUESS).
+How it ended: chapter not finished. Quests 1 and 2 done, quest 3 (Paid Key to Keep Gate) not turned in. 17 fights won, 0 defeats, level 9. Not one of the brief's allowed stops: under 6 hours and not every node verified.
+
+The roads to the Camp existed all along. I missed them: my miss, helped by off-screen nodes with no edge marker.
 
 Top three changes:
-1. Map: label walked nodes, pin the quest target, show the full quest text from the banner.
-2. Text size: hazard and hand cards are unreadable at 390x844 (overlap, ~7 px lines, broken names).
-3. Name die colors and stats on screen (which die is BODY; what HEART/BODY/MIND do).
+1. Map: tap a walked node to auto-walk; label nodes; mark the quest target; edge arrows for unvisited neighbours.
+2. Text size: hazard and hand cards are hard to read at 390x844.
+3. Name die colors and stats on screen.
 
 Not judged: touch feel, sound, phone speed.

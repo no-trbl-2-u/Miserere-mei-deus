@@ -19,3 +19,4 @@
 (Update to 16: at the Old Watchtower cache, tapping the second TAKE by position gave the goods correctly, so 16 was most likely my index error. SEEN log 18:57Z.)
 (Note on my earlier "stuck" report: the roads to the Moored Ship and Long Pier left from the Wreck node. I had not seen them on screen before and did not go back to look. My miss, not a game bug.)
 - Reload on the quest accept screen (The Light He Saw, after LEAVE) shows a black page "No one is waiting here." in ~9px dim grey, with no button. SEEN log 19:25Z, once (my reload). Recovery below.
+(Correction to the earlier "stuck" verdict: not a blocker. The Camp was reachable through the Wreck, the Moored Ship and the sea cave.)
