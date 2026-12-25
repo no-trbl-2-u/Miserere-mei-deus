@@ -106,6 +106,7 @@ deadline; past it, or past
 | 322 | The labyrinth becomes the vault: the maze behind the sealed door, re-themed | [322-lb1-labyrinth-vault.md](322-lb1-labyrinth-vault.md) | planned (held: T's 2026-12-09 hold until Act 2) | 5 left |
 | 336 | The satchel window: five panes of worn gear over a lightly ruled grid | [336-sw1-satchel-window.md](336-sw1-satchel-window.md) | planned (T, 2026-12-24; T's merge approves) | 3 left |
 | 337 | Three screens: the last turns, the Saint's numbers, the chest where it lies | [337-ts1-three-screens.md](337-ts1-three-screens.md) | planned (T, 2026-12-25; T's merge approves) | 4 left |
+| 338 | Walk back in one tap: any visited place you can reach, however far | [338-fw1-walk-back.md](338-fw1-walk-back.md) | planned (T, 2026-12-25; T's merge approves) | 2 left |
 
 ## How the loop reads this folder
 
