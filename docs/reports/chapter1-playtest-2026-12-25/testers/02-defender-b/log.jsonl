@@ -1301,3 +1301,5 @@
 {"t":"2026-12-25T09:27:12.590Z","screen":"/character","action":"wait","args":["1500"]}
 {"t":"2026-12-25T09:27:13.343Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T09:27:15.592Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:27:27.026Z","screen":"/exploration","action":"shot","args":["map","after-ascend"],"file":"shots/063-map-after-ascend.webp"}
+{"t":"2026-12-25T09:27:27.116Z","screen":"/exploration","action":"look","args":[]}
