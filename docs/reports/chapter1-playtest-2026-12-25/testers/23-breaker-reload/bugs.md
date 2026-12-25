@@ -46,3 +46,4 @@ SKIP works on a village intro (Walled Manor, shot 068), so B3 is about fight nod
 ## B8. Reload in a village: dead screen (severity 3). SEEN
 - Steps: Walled Manor menu (Rest/Shop/Blacksmith), reload.
 - Actual: "No settlement here. Only the road." no buttons; Back gives the map. Village re-enterable by walking off and back (shots 069 to 072), so nothing lost but it looks broken. 1/1.
+Shop: a bought card survives reload (shot 079). Reload in the shop shows the B8 screen; Back from it goes to the earlier village history entry (still empty), twice Back to the map.
