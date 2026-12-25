@@ -1,7 +1,7 @@
 # Tester 22: clarity specialist (cards, deck, satchel, rewards, shop)
 - Model: claude-sonnet-5-6 (session_context.model and last_served_model)
 - Screen: 390x844. Build: 6a96eb5a
-- Start: 2026-12-25 11:23 UTC (session). End: 2026-12-25 13:10 UTC (about 1h45m of play)
+- Start: 2026-12-25 11:23 UTC (session). End: 2026-12-25 13:06 UTC (about 1h40m of play)
 - Plan: read every card face, long-press keywords, compare deck/satchel/reward/shop text with what happens in play. Buy, upgrade and remove at every village. Choose rewards by what the text says.
 - Ended: STUCK. Chapter not finished. 11 fights won, 0 defeats, 6 hazards failed, level 4.
 

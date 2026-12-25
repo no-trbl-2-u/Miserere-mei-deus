@@ -3715,3 +3715,4 @@
 {"t":"2026-12-25T13:06:07.354Z","screen":"/exploration","action":"wait","args":["1000"]}
 {"t":"2026-12-25T13:06:07.444Z","screen":"/exploration","action":"shot","args":["map","step"],"file":"shots/426-map-step.webp"}
 {"t":"2026-12-25T13:06:07.676Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:06:33.789Z","screen":"/exploration","action":"stop"}
