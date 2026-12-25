@@ -42,3 +42,6 @@
 - Options: fight or WITHDRAW. Fought at 162/164. Plan: two Globals, LEECH through WARD, no scrapping (his LEDGER). Won at 148+ VITAE. Would repeat.
 - Weapon: wore Humbling Rod over Opening Blade (I never spend Conviction). Would repeat.
 - R6: second Steady Pulse over Blood for Blood / Open Vein (no VITAE cost to learn). Would repeat.
+
+## Quest 1 turn-in
+- Ruby Signet: wore it (+5 Heart, Owed in Blood). Accepted quest 2 (Lighthouse).

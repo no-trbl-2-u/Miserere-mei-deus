@@ -1695,3 +1695,46 @@
 {"t":"2026-12-25T17:31:26.139Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:31:26.140Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:31:29.427Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:31:39.191Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T17:31:41.477Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:31:43.623Z","screen":"/character","action":"note","text":"Level 3: point into BODY - DEAL cards were weak (scaled 0.6)"}
+{"t":"2026-12-25T17:31:43.800Z","screen":"/character","action":"tap","args":["ASCEND"]}
+{"t":"2026-12-25T17:31:46.107Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:31:48.011Z","screen":"/character","action":"tap","args":["354","364"]}
+{"t":"2026-12-25T17:31:49.541Z","screen":"/character","action":"wait","args":["700"]}
+{"t":"2026-12-25T17:31:49.824Z","screen":"/character","action":"shot","args":["levelup","body"],"file":"shots/092-levelup-body.webp"}
+{"t":"2026-12-25T17:31:50.014Z","screen":"/character","action":"tap","args":["COMMIT"]}
+{"t":"2026-12-25T17:31:52.283Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:31:54.571Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:31:56.839Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:31:57.121Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:31:59.233Z","screen":"/exploration","action":"shot","args":["map","camp-open"],"file":"shots/093-map-camp-open.webp"}
+{"t":"2026-12-25T17:31:59.293Z","screen":"/exploration","action":"tap","args":["229","412"]}
+{"t":"2026-12-25T17:32:01.266Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:32:02.868Z","screen":"/exploration","action":"note","text":"The camp at last"}
+{"t":"2026-12-25T17:32:03.035Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:32:06.752Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:32:09.057Z","screen":"/cutscene","action":"shot","args":["camp","scene"],"file":"shots/094-camp-scene.webp"}
+{"t":"2026-12-25T17:32:09.072Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:32:10.990Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:32:11.020Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:32:12.938Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:32:12.973Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:32:14.892Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:32:14.922Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:32:16.842Z","screen":"/cutscene","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:32:16.874Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:32:19.094Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:32:20.420Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:32:24.140Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:32:24.191Z","screen":"/quest","action":"shot","args":["camp","after"],"file":"shots/095-camp-after.webp"}
+{"t":"2026-12-25T17:32:25.727Z","screen":"/quest","action":"note","text":"Quest 1 done: Ruby Signet + 20 XP"}
+{"t":"2026-12-25T17:32:25.794Z","screen":"/quest","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T17:32:29.517Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:32:29.577Z","screen":"/item-reward","action":"shot","args":["camp","turnin"],"file":"shots/096-camp-turnin.webp"}
+{"t":"2026-12-25T17:32:31.083Z","screen":"/item-reward","action":"note","text":"Ruby Signet: +5 Heart boosts LEECH/VULNERABLE; wear"}
+{"t":"2026-12-25T17:32:31.137Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T17:32:34.856Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:32:37.883Z","screen":"/quest","action":"shot","args":["quest2","offer"],"file":"shots/097-quest2-offer.webp"}
+{"t":"2026-12-25T17:32:37.942Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T17:32:41.659Z","screen":"/quest","action":"wait","args":["3000"]}
