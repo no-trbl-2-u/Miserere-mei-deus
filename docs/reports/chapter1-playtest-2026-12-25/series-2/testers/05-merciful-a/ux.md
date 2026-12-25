@@ -27,3 +27,6 @@
 | Map: black road to the keep starts at a node whose line runs under the windmill node; reads as starting at the windmill. No route to quest target (keep gate). Cost ~20 min | exploration | quest points the way | hunted by tapping | 3 | shots/142-map-windmill.webp | marker/highlight the next leg of the active quest |
 | Wreckmaster: MERCY cards heal the foe (178->186), which reads as a mistake while racing | combat | mercy feels like progress | HP bar goes back up | 2 | (log 14:0x) | show the mercy threshold on the foe bar |
 | Staging a card often grabs the neighbour when the hand fans 5+ cards | combat | drag the card touched | adjacent card staged/played FREE | 3 | shots/143 era, log | bigger separation / lift on touch before commit |
+| Boss fight runs 60+ turns with a Merciful deck and no danger (VITAE rarely under 110) | Saint Beneath | a climax | a grind | 3 | log 14:12-14:40 | cap MERCY healing on bosses or add a damage payoff |
+| BARNACLE shed rule (spend a body die) was not noticed in play; I learned it from the doc | combat | card says how to remove it | card shows only "utility" (SEEN) | 3 | shots/145 era, log 14:15 | print the rule on the Barnacle card |
+| RADIANCE at full VITAE does nothing and nothing says so | combat | a warning or some damage | silent | 2 | log 14:12 | grey the number at full VITAE |

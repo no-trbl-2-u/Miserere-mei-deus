@@ -36,3 +36,13 @@
 34. Wreckmaster: all FREE lines when dice were blank; die to Twin Mending/Searing/Dawn Bulwark/Draw the Fever. Leech + thorns (Rose Wrap) did most damage; never below 185. Reward: Absolve at Dawn (Merciful) over Open Vein/Steady Pulse/nothing.
 35. Keep Gate: turned in Paid Key, wore Mirror Brooch (empty slot, +5 mind, Borrowed Light). Gate open. Repeat: yes.
 36. Saint Beneath attempt 1: 640 -> 222 over ~45 turns; MERCY bursts and 3 Absolve globals did the work; Barnacles filled the hand; soft-locked. Not a defeat. Retrying after reload.
+37. Saint Beneath attempt 2: red (body) dice used to shed Barnacles (learned from docs/game-model.md after attempt 1), Rose Wrap early so RADIANCE has VITAE to restore. Lowest seen 500/640, 539/640 at stop. Stopped: at this rate 100+ more turns. Repeat: no, would want damage cards.
+
+## How to play Chapter 1 my way (Merciful)
+- Take every Merciful card, but keep some DEAL/LEECH; MERCY alone heals the foe until it bursts.
+- Play Globals (Absolve at Dawn) first; they are the steady damage.
+- RADIANCE does nothing at full VITAE. Rose Wrap or damage taken makes it work.
+- MERCY bursts for twice its total after 3 turns: stack it.
+- Against BARNACLE, power a card with a red die to shed one.
+- TANGLE blocks FREE lines; pay with a die.
+- At the anvil, TEMPER a little. HONE-ing everything left me 1 miss per die and was cheap.
