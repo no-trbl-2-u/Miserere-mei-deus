@@ -2233,3 +2233,51 @@
 {"t":"2026-12-25T09:51:04.559Z","screen":"/character","action":"wait","args":["2500"]}
 {"t":"2026-12-25T09:51:04.820Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T09:51:07.228Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:51:11.945Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T09:51:14.049Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T09:51:14.362Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T09:51:16.782Z","screen":"/exploration","action":"shot","args":["map","crossroads"],"file":"shots/180-map-crossroads.webp"}
+{"t":"2026-12-25T09:51:16.825Z","screen":"/exploration","action":"tap","args":["74","370"]}
+{"t":"2026-12-25T09:51:19.243Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:51:19.850Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T09:51:21.550Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:51:21.807Z","screen":"/exploration","action":"tap","args":["166","354"]}
+{"t":"2026-12-25T09:51:24.219Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:51:27.749Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T09:51:29.451Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:51:29.755Z","screen":"/exploration","action":"tap","args":["74","370"]}
+{"t":"2026-12-25T09:51:32.165Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:51:32.394Z","screen":"/exploration","action":"note","text":"Cliff Road: toward dark tower"}
+{"t":"2026-12-25T09:51:32.491Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T09:51:36.730Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T09:51:36.828Z","screen":"/cutscene","action":"tap","args":["195","750"]}
+{"t":"2026-12-25T09:51:38.353Z","screen":"/cutscene","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:51:38.391Z","screen":"/cutscene","action":"tap","args":["195","750"]}
+{"t":"2026-12-25T09:51:39.915Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:51:39.990Z","screen":"/rest","action":"tap","args":["195","750"]}
+{"t":"2026-12-25T09:51:41.531Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:51:41.599Z","screen":"/rest","action":"tap","args":["195","750"]}
+{"t":"2026-12-25T09:51:44.334Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:51:44.410Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T09:51:47.338Z","screen":"/rest","action":"shot","args":["camp","choice"],"file":"shots/181-camp-choice.webp"}
+{"t":"2026-12-25T09:51:47.338Z","screen":"/rest","action":"note","text":"upgrade free; rest only 6 VITAE"}
+{"t":"2026-12-25T09:51:47.393Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T09:51:50.137Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T09:51:50.290Z","screen":"/rest","action":"tap","args":["119","570"]}
+{"t":"2026-12-25T09:51:51.819Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:51:54.249Z","screen":"/rest","action":"tap","args":["119","570"]}
+{"t":"2026-12-25T09:51:55.781Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:51:55.902Z","screen":"/rest","action":"tap","args":["119","570"]}
+{"t":"2026-12-25T09:51:57.433Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:51:57.569Z","screen":"/rest","action":"tap","args":["119","570"]}
+{"t":"2026-12-25T09:51:59.096Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:52:01.867Z","screen":"/rest","action":"tap","args":["271","570"]}
+{"t":"2026-12-25T09:52:03.398Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:52:03.515Z","screen":"/rest","action":"tap","args":["271","570"]}
+{"t":"2026-12-25T09:52:05.044Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T09:52:06.555Z","screen":"/rest","action":"note","text":"upgrade Barbed Wall"}
+{"t":"2026-12-25T09:52:06.601Z","screen":"/rest","action":"shot","args":["camp","upgrade-barbed"],"file":"shots/182-camp-upgrade-barbed.webp"}
+{"t":"2026-12-25T09:52:09.159Z","screen":"/rest","action":"hold","args":["195","666","2500"]}
+{"t":"2026-12-25T09:52:11.392Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:52:14.703Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T09:52:18.119Z","screen":"/exploration","action":"wait","args":["2500"]}

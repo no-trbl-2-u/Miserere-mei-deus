@@ -15,3 +15,4 @@
 14. Back Lanes hazard (Force 18, Escape 4, 60s): staged all cards, escape met, force 12. Fell short: +8 XP, a minor healing potion, -4 VITAE. Again: power the big force card with its die first.
 15. Upper Town Coralback: honed dice meant all four live; Shield Bash+ did 23 in one card. Won in 5. No card taken.
 16. Cliff Crossroads Bilge-Stalker (117): surge gave a ghost die; won in 5. Level 4: +1 Body.
+17. Cliff Road camp: rest (+6 VITAE) vs free card upgrade. Upgraded Barbed Wall. Again: yes.
