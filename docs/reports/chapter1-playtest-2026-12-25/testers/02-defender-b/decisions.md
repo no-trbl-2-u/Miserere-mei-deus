@@ -38,3 +38,6 @@
 ## D19 Reward after Town Gate: Offer of Peace / Reclaim / Overflowing Cup -> took nothing (no Defender piece)
 ## D20 Map: The Back Lanes (hazard, not a fight)
 - Goal Force 18 / Escape 4 in 60 s. Reached 12/18 and 4/4: red cards could not take blue/purple dice; Read the Wind APPLY did nothing when tapped. +8 XP, 2 minor healing potions, -4 VITAE. SEEN shots/093, 094. Again: learn die colours first, put dice on the converter at once.
+## D21 Fight Coralback L5: thorns stacked to 17 (Rose Wrap + Briar + Spiked)
+- One foe turn took 48 to 9. The clearest moment the deck felt like a deck.
+## D22 Reward: Purifying Light / Sanctuary / Overflowing Cup -> nothing (Merciful, not Defender). Ascend: Body 6.
