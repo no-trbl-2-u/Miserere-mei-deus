@@ -26,3 +26,4 @@
 - Level 4 (2 points): Heart 8->9, Body 3->4. LEECH scales with Heart, DEAL with Body.
 - Quest 1 turn-in: wear Ruby Signet at once (+5 Heart, Owed in Blood). Would repeat.
 - Brine-Widow reward: TAKE NOTHING (deck 17, keep LEECH density).
+- Pier End cache: goods (Greater Healing Potion, Bulwark Mace, 8s) over a card. Mace not equipped: Opening Blade conviction feeds signatures.

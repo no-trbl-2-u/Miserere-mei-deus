@@ -1876,3 +1876,20 @@
 {"t":"2026-12-25T12:13:48.567Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T12:13:50.217Z","screen":"/exploration","action":"wait","args":["900"]}
 {"t":"2026-12-25T12:13:50.368Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:13:56.207Z","screen":"/exploration","action":"tap","args":["262","426"]}
+{"t":"2026-12-25T12:13:57.892Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:13:59.794Z","screen":"/exploration","action":"note","text":"Pier End treasure"}
+{"t":"2026-12-25T12:13:59.939Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:14:03.158Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:14:03.209Z","screen":"/cache","action":"driver-error","error":"no visible text \"SKIP\"","line":"note \"Pier End treasure\"; tap \"TRAVEL HERE\"; wait 2500; tap \"SKIP\"; wait 2500; see"}
+{"t":"2026-12-25T12:14:05.175Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:14:07.848Z","screen":"/cache","action":"shot","args":["loot","pier-end"],"file":"shots/033-loot-pier-end.webp"}
+{"t":"2026-12-25T12:14:07.848Z","screen":"/cache","action":"note","text":"take goods, deck full enough"}
+{"t":"2026-12-25T12:14:07.879Z","screen":"/cache","action":"tap","args":["327","490"]}
+{"t":"2026-12-25T12:14:11.098Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:14:11.176Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:14:14.923Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:14:18.195Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:14:18.295Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:14:19.976Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:14:20.138Z","screen":"/exploration","action":"look","args":[]}
