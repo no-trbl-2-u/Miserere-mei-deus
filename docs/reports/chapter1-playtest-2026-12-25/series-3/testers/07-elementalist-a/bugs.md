@@ -16,7 +16,6 @@
 
 3. Map: nodes with a green marker ignore taps (no panel, no "No road" line), e.g. the moored ship from the Harbour Light Pier and the node west of the windmill. Same symptom as bug 1. Shots 074, 075. GUESS: they are not adjacent and give no message.
 
-4. Cannot walk back from the Moored Ship to the Wreck or the Harbour Light Pier.
-   - Steps: reach the Moored Ship via the Wreck, later return there from the Sea Cave Mouth, tap the Wreck (94,446) or the pier node (302,502); tap, hold, after reload.
-   - Expected: cleared neighbour moves at once. Actual: nothing, no panel, no message. Unvisited Long Pier and the Sea Cave Mouth do open panels.
-   - How often: every try (6). Shot 112. GUESS: rest-node or one-way edge; the screen says nothing.
+(4 withdrawn: walking back to the Wreck works; my tap coordinates were off.)
+
+5. Map: the node west of the windmill and everything beyond it never answers a tap (no panel, no "No road" line), at every zoom and after reload and after dragging it to mid screen. Blocks the west road. Shots 030, 126. GUESS: hit area or gate problem.
