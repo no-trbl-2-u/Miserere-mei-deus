@@ -10,6 +10,8 @@ For study only. Do not merge.
 - The lead's warm-up fights used a script that chose cards. They are not in any tester folder or CSV and are not evidence.
 - A first launch of tester 01 ran inside the lead's container by mistake; it was stopped before playing and its empty folder removed.
 
+- 09:49 UTC: tester 16 stopped early for "session length"; sent back once.
+
 ## Defaults the lead chose
 
 - Screenshots: WebP at 2x, at most 150 KB.
