@@ -7,3 +7,4 @@
 - Bilge-Stalker 156 VITAE: 12 rounds, low danger (200 to 187). Long and repetitive; banked dice pile up with nothing to do.
 - The Glass-Boy 240 VITAE: 7 rounds, VITAE 190 to 197 (ended higher than it began). Too easy: heal-per-turn, DEAL heal and THORNS outran it. VULNERABLE reached 340%.
 - Manor Road safe route 13: the dealt hand was 5 cost cards (tolls, debt); best I found was 11. Unfair if no line exists (GUESS).
+- Wreckmaster (264 VITAE, level 8 elite at player 7): VITAE never fell below 215/224. Heal-per-turn + Mending Vestments + THORNS make the player unkillable. Far too easy.

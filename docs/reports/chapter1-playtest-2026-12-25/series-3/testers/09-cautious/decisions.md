@@ -113,3 +113,6 @@
 
 ## D36 Walled Manor (101 shillings)
 - Picked: rest (6, clears the scar), upgrade Sanctuary again (5), buy Mending Vestments (40), remove a Blow (5). Again: yes.
+
+## D37 Elite Wreckmaster (Keep Causeway, 264 VITAE)
+- Picked: two Steady Pulses + Rose Wrap (all Globals) early, then VULNERABLE and THORNS. Healing turns into GUARD through the Vestments. Outcome: won at 224/224. Finish (XP) over Spare. Again: yes.
