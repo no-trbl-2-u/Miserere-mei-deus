@@ -33,3 +33,6 @@
 
 ## F6 Net-Mender, Harbour Light Pier (SEEN shots 068-072)
 - SCOUR removed LEECH again; surge via heart, body, mind made a ghost die. Took the second Draw the Fever: more copies of the engine matter more than thinness.
+
+## H2 The Wreck hazard (SEEN shot 075)
+- Goal 27. Played Unbroken Oath (yellow die) first to see its draw, then chose the rest so the sum hit 27 exactly before pressing any other APPLY. 100%: 8 XP, two potions, 12 shillings. Counting before APPLY fixes the F H1 mistake.
