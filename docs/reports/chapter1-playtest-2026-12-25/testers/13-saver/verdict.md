@@ -4,7 +4,7 @@
 - Clarity: 4/10
 - Difficulty: 4/10
 
-**Ended:** out of time (stopped by order) at level 7, about 2 h. Chapter 1 not finished; last boss not seen. 15 fights: 14 wins, 1 defeat (Coralback), all played by hand.
+**Ended:** stopped, series 1 closed by owner, at level 7, about 2 h. Chapter 1 not finished; last boss not seen. 15 fights: 14 wins, 1 defeat (Coralback), all played by hand.
 
 **Where I would have quit:** the Coralback defeat. My hand filled with Barnacles and I could not tell why or what to do (SEEN, ux.md). The second candidate: walking the grown map after the Wreck, many one-hop taps, with black roads that did not answer my taps (cause unknown).
 

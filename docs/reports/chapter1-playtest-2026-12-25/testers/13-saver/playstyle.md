@@ -7,5 +7,6 @@ Start: 2026-12-25 08:49 UTC.
 
 ## End
 - End: 2026-12-25 10:56 UTC (about 2 h 7 min).
-- How it ended: time. Stopped on the parent session's order. Chapter 1 NOT finished; last boss not seen.
+- How it ended: stopped: series 1 closed by owner. Chapter 1 NOT finished; last boss not seen.
 - Plan changes: after defeat 1, spent body dice on Barnacles. At level 6 spent all 6 banked stat points on BODY. No reward cards ever taken.
+- stopped: series 1 closed by owner
