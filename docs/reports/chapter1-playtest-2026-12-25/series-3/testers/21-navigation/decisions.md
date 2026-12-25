@@ -7,3 +7,12 @@
 - Open Hand healed the foe +7, burst later; combined with LEECH and Siphon fight ended on a LEECH tick. Would use Open Hand again only when foe will not die first.
 - Gold die on Siphon broke momentum (screen: MOMENTUM BROKEN). Would not use gold mid-chain.
 - Reward: Scar Tissue (SACRIFICE 4, GUARD 16) over Scarred Resolve / Swelling Grace: strong block, cheap cost at high VITAE.
+
+## Map after fight 1
+- Options: South Fork (BATTLE), Field Road (BATTLE). Picked Field Road (north, toward harbour; GUESS that the camp is near water). Would repeat.
+
+## Fight 2 Coralback (win)
+- Open Hand at full foe VITAE: heal 0, burst later. Good use; would repeat.
+- Stack VULNERABLE (Word) while WARD 15 up, then finish with Blows and LEECH. Worked.
+- Draw the Fever is a BODY card ("only a BODY or WILD die can power").
+- Reward: Steady Pulse (global heal) for sustain.

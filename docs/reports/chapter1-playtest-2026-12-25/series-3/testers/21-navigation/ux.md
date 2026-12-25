@@ -4,3 +4,5 @@
 2. Sev 2. Combat: hand cards overlap; a drag near a card edge picks up the neighbour (Draw the Fever played instead of Word). Touch precision not judged. SEEN log T3.
 3. Sev 2. Map: tapping a far (not adjacent) node at zoom-out shows nothing, no panel and no reason. SEEN shots/009. Expected name/reason.
 4. Delight: neighbour panel names node, type (BATTLE), two lines of place text. SEEN shots/010.
+5. Sev 3. Combat: overlapping hand, drag at x=195 grabbed Scar Tissue and released it played FREE (paid 4... VITAE cost) with no confirm. SEEN log fight 2 turn 2.
+6. Sev 2. Combat: two cards can be staged at once; nothing says so. SEEN shots/034.
