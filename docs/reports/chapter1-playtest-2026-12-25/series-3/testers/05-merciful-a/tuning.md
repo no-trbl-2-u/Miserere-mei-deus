@@ -11,3 +11,4 @@
 
 - Row 13 (Wrecker, elite, 240 VITAE): dead in 4 turns, VITAE 182 to 164. Its bait/GUARD mechanic never mattered. Easy (GUESS: MERCY burst outscales).
 - Saltwick pattern holds: with Vigil+ and Absolve up, an elite (264) never took VITAE below ~180 of 199 (SEEN). Elite danger low.
+- Saint Beneath: 640 VITAE, never threatening with Merciful globals (lowest 158/206). Barnacles clog the hand, then Shed the Shell turns them into THORNS. XP +1280 jumps level 9 -> 14.

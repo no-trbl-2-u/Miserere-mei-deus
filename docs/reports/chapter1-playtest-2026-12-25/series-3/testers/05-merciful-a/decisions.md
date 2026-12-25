@@ -131,3 +131,9 @@
 
 ## D49 Weapon: keep Opening Blade (conviction feeds Open Hand). D50 Levels 8 and 9 points -> HEART 15.
 
+
+## D51 The Saint Beneath (640 VITAE on screen)
+- Plan: 2x Absolve + Vigil+ + Steady Pulse+ + Rose Wrap globals; MERCY stack; Word VULNERABLE; Shed the Shell to dump Barnacles.
+- Result: won first try, ~11 rounds, lowest VITAE ~158. Bursts: 640->534, 527->435->302 (VULNERABLE), ->48, finished by radiance.
+- Again? Yes. VULNERABLE 100% + globals is the key.
+## D52 Boss card reward: TAKE NOTHING (chapter over).
