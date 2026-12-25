@@ -29,3 +29,5 @@ Notes: MERCY (Offer of Peace, The Open Hand) heals the foe, then bursts for twic
 | 23 | Reward 9 | Bloodletting / Strike the Burning / Hedge Strike | Strike the Burning | attack | taken | yes |
 | 24 | Reward 10 | Feeding Mark / Crimson Pact / Weave the Three / nothing | nothing | no attack card | done | yes |
 | 25 | Cliff Road camp | rest / upgrade | upgrade Strike the Burning | never rest | done | yes |
+
+Correction: decision 7 ("committed") was wrong. No level point applied until level 6, when I spent all 4 on BODY (+48 max VITAE).

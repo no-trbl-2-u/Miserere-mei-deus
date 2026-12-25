@@ -3856,3 +3856,31 @@
 {"t":"2026-12-25T10:48:46.587Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:48:51.893Z","screen":"/exploration","action":"wait","args":["5000"]}
 {"t":"2026-12-25T10:48:52.036Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:48:58.723Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T10:49:01.005Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:49:01.181Z","screen":"/character","action":"driver-error","error":"no visible text \"ASCEND\"","line":"tap 134 811; wait 1500; tap \"ASCEND\"; wait 1500; tap 354 346; wait 800; drag 195 700 195 300 600; wait 1500; tap \"COMMIT\"; wait 3000; tap 93 811; wait 3000; tap 354 647; wait 2500; shot map lvl6; look"}
+{"t":"2026-12-25T10:49:03.235Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T10:49:06.528Z","screen":"/character","action":"note","text":"4 points banked: earlier commits never applied; all BODY"}
+{"t":"2026-12-25T10:49:06.570Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T10:49:07.832Z","screen":"/character","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:49:07.917Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T10:49:09.169Z","screen":"/character","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:49:09.256Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T10:49:10.508Z","screen":"/character","action":"wait","args":["500"]}
+{"t":"2026-12-25T10:49:11.701Z","screen":"/character","action":"drag","args":["195","700","195","200","600"]}
+{"t":"2026-12-25T10:49:13.950Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:49:14.202Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T10:49:17.484Z","screen":"/character","action":"drag","args":["195","600","195","100","600"]}
+{"t":"2026-12-25T10:49:19.733Z","screen":"/character","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:49:19.934Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T10:49:22.589Z","screen":"/character","action":"shot","args":["bug","ascend-commit-invisible"],"file":"shots/151-bug-ascend-commit-invisible.webp"}
+{"t":"2026-12-25T10:49:22.618Z","screen":"/character","action":"tap","args":["120","629"]}
+{"t":"2026-12-25T10:49:26.370Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:49:26.620Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T10:49:33.101Z","screen":"/character","action":"drag","args":["195","450","195","150","700"]}
+{"t":"2026-12-25T10:49:35.867Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:49:36.085Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T10:49:41.290Z","screen":"/character","action":"tap","args":["120","516"]}
+{"t":"2026-12-25T10:49:45.025Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:49:45.120Z","screen":"/character","action":"shot","args":["character","level6-committed"],"file":"shots/152-character-level6-committed.webp"}
+{"t":"2026-12-25T10:49:45.225Z","screen":"/character","action":"look","args":[]}
