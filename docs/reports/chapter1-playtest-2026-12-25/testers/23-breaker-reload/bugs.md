@@ -93,3 +93,7 @@ Card removal at the shop survives reopen (13 cards). No bug.
 ## B13 correction (severity 4). SEEN
 - The quest "The Saint Beneath" (+20 XP, Scavenger's Coat) is NOT in the journal after the reload (shot 201; errands show only The Boat on the Rocks). Shots 119/120 labelled "journal" are still the quest card (log screen /quest). My earlier "quest was already in the journal" was wrong.
 - Revisiting The River Bridge gives nothing: Tolliver does not offer it again (shot 206). The quest is lost for this run. Whether tapping LEAVE (instead of reload) records it: GUESS yes.
+
+## B13 second correction (severity 3, dead screen only). SEEN
+- The Keep Gate (Serjeant Dunmore) shows the same "The Saint Beneath" card; after a normal LEAVE it is still not in the journal (errands: only The Boat on the Rocks). So the reload did not cause the missing quest. Disregard "the quest is lost" above.
+- Separate issue: a quest card with title and reward that never appears in the journal; I could not tell whether I had the quest (clarity, severity 2).
