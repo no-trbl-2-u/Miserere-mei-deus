@@ -24,3 +24,8 @@
 ## Village (Harbour Town)
 - Removed a Blow (5), honed miss faces (~3 sh each) on all four dice to 1 miss, upgraded Draw the Fever (5). No rest needed. Again: yes; hone was the best buy.
 - Later: every Anvil buy was lost on leaving (bugs.md B1). Would not use the Anvil again until fixed.
+
+## Fight: The Wrecker (elite, Lighthouse Path), win in ~12 rounds (SEEN shots 063-066)
+- Options per turn: attack or Word/leech vs Ward. Pick: leech + VULNERABLE, no guard on his "End your turn with GUARD up" turns. Why: screen said guard then gives him WARD. Outcome: LEECH stacked to 17 and did most of the last 100 damage. Would repeat: yes.
+- Level 5 reward: Absolve at Dawn / Steady Pulse / Blood for Blood / nothing. Pick: Steady Pulse. Why: heals each turn, no new word to learn. Would repeat: not known yet.
+- Level 5 point: +1 HEART (options HEART/BODY/MIND). Why: heart die powers Siphon, leech won the elite. Would repeat: yes.

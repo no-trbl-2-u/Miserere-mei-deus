@@ -42,3 +42,4 @@
 | 24 | smith upgrade | tap HOLD to confirm | HOLD needs a long press; tapping did nothing and said nothing | 3 | - | label it "press and hold" |
 | 25 | village | spend money wisely | honing miss faces is huge but nothing tells a new player | 2 | 050 | hint |
 | 26 | hazard | converted die and APPLY understandable | 60s clock; "convert X to gold" and APPLY buttons under cards unclear; fell short at 66% | 4 | - | tutorial or pause |
+| Wrecker fight | Drag the card under my finger | Fanned cards overlap; 4 times in one fight a neighbour (Ward, Hunker Down, Blow) was picked and in two cases it took the die | 3 | shot 064; log 12:35-12:40 | lift the touched card on press, commit die only on APPLY |
