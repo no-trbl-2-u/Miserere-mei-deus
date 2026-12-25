@@ -46,3 +46,5 @@ Saw only points and stats; the confirm button needed a drag. Screenshot: shots/0
 
 ## U15 Hazard: dragging a die onto a card often does nothing, with no message; CONVERT effect unclear (sev 3)
 Back lanes, 12/18 force. Screenshots shots/069-hazard-backlanes-result.webp.
+
+## U16 Crash-report screen has no close or back button (sev 3). Browser back did nothing; needs reload. shots/079.

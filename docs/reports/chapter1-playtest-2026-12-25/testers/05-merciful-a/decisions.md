@@ -64,3 +64,12 @@ Upgraded Vigil (MERCY 1 to 2, HEAL 1 to 3), honed HEART die 3 times (4 MISS to 1
 
 ## D21 Hazard Back Lanes (Force 18, Escape 4)
 Staged all four cards, one die on Read the Wind. 12/18 force, 4/4 escape: fell short (+XP, two healing potions, lost vitae). Again: I would learn the dice drag first.
+
+## D22 Fight 8 (Coralback, Upper Town) first attempt: Barnacle softlock
+Hand filled with junk cards; reload restored the fight from its start. Lesson: never leave Barnacles in hand with nothing else; play every card each turn.
+
+## D23 Fight 8 retry
+Emptied the hand every turn, Vigil+ plus Gentle Debt for MERCY, Grace and Open Hand to burst. Won, 0 net damage. Again: yes.
+
+## D24 Reward 8: Offer of Peace / Not Yet / Studded Guard
+Picked: Offer of Peace (MERCY 9). Why: Merciful.
