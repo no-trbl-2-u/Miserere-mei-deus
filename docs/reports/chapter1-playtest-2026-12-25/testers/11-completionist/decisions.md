@@ -25,3 +25,5 @@ Cracking Swing + red die (discards junk), leech Siphon through its guard. 148 to
 Word/vuln, leech, then tried The Open Hand (healed foe 7, later burst). Finished in 6 rounds, no damage taken. Reward: Twin Mending over Weight of Grace / Open Vein. Level 2 reached.
 ## Level 2 ascend
 Options Heart 7 / Body 3 / Mind 5, one point. Picked Body (+12 max VITAE shown; Blow scales). The screen does not say what each stat does at this screen. Would do again: yes.
+## Coralback (Harbour Steps, level 4)
+Vuln, leech, Steady Pulse and Absolve globals, Open Hand twice for MERCY burst (63 dmg by the summary). Spare/Finish asked: picked Spare (completionist, merciful build). Got 18 + 12 shillings, no card reward.
