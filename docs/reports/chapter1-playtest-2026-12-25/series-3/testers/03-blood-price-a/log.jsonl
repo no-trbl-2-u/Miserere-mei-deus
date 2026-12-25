@@ -3906,3 +3906,29 @@
 {"t":"2026-12-25T19:00:04.705Z","screen":"/character","action":"note","text":"Level 8 point into HEART"}
 {"t":"2026-12-25T19:00:04.774Z","screen":"/character","action":"tap","args":["119","537"]}
 {"t":"2026-12-25T19:00:08.695Z","screen":"/character","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:00:14.852Z","screen":"/character","action":"tap","args":["93","835"]}
+{"t":"2026-12-25T19:00:18.772Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:00:19.057Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T19:00:22.464Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T19:00:23.201Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T19:00:25.234Z","screen":"/exploration","action":"tap","args":["72","353"]}
+{"t":"2026-12-25T19:00:29.661Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T19:00:31.549Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T19:00:38.285Z","screen":"/cutscene","action":"wait","args":["6000"]}
+{"t":"2026-12-25T19:00:40.608Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T19:00:42.842Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T19:00:42.879Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T19:00:45.105Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T19:00:45.140Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T19:00:47.366Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T19:00:47.413Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T19:00:52.137Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T19:00:53.927Z","screen":"/item-reward","action":"tap","args":["288","633"]}
+{"t":"2026-12-25T19:00:59.658Z","screen":"/item-reward","action":"wait","args":["5000"]}
+{"t":"2026-12-25T19:01:01.573Z","screen":"/item-reward","action":"shot","args":["mirror-brooch","keep gate reward"],"file":"shots/139-mirror-brooch-keep-gate-reward.webp"}
+{"t":"2026-12-25T19:01:01.608Z","screen":"/item-reward","action":"tap","args":["195","647"]}
+{"t":"2026-12-25T19:01:07.350Z","screen":"/quest","action":"wait","args":["5000"]}
+{"t":"2026-12-25T19:01:09.055Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T19:01:14.783Z","screen":"/quest","action":"wait","args":["5000"]}
+{"t":"2026-12-25T19:01:17.715Z","screen":"/quest","action":"tap","args":["195","722"]}
+{"t":"2026-12-25T19:01:23.696Z","screen":"/exploration","action":"wait","args":["5000"]}
