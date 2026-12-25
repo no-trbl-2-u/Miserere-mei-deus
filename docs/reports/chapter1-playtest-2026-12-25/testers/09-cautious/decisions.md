@@ -32,3 +32,5 @@
 | 28 | watchtower box: card or goods | card (Absolve at Dawn, forced) | reading the log | needs foe MERCY, which my deck never applies: dead card | no, take the goods |
 | 29 | The Wrecker (elite): guard or not on Bait turns | no guard cards on turns marked "End your turn with GUARD up"; Leech stack (Siphon, Fever) | Bait rewards him for guard | leech ticks of about 30 finished him; lowest about 147/194 | yes |
 | 30 | loot: Bloodward Mail or keep Bracing Coat | keep Coat | no SACRIFICE cards | - | yes |
+| 31 | heal before the outer reef: potions or camp | two potions | camp not adjacent | 169/218 | yes |
+| 32 | The Wreck hazard (Force + Escape 27, 60 s) | stage positives, APPLY to draw | - | failed: 22%, -5 Vitae, scarred -7 max | learn the hazard cards on an untimed screen first |

@@ -10,3 +10,4 @@
 - Momentum "surge" plus honed dice gave six dice on screen: resource glut late in Chapter 1.
 - The Wrecker (elite, 240 Vitae): the only fight with a real rule (Bait), still never close: lowest about 147/194. Once Leech stacked (~30 a turn) the last 140 Vitae fell while I only pressed END (about 7 turns): boring finish.
 - Late Quay-Crab (108 Vitae) at level 6: about 19 turns. Its Barnacle junk filled the hand (3 of 6 cards) while I did not break Ward. No danger, very slow: the most boring fight of the run.
+- Hazards are the only thing that beat this player: Back Lanes 66% (timeout), Wreck 22% (timeout), Tower 100%. Unfair next to combat, which is never timed and never dangerous.

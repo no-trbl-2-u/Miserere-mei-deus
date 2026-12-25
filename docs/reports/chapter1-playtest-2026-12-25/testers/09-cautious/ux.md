@@ -25,3 +25,5 @@
 - [2] Camp: a tap meant for the last narration card landed on REST, which acts at once with no confirm (bug shot camp-rest-tap-through; +2 Vitae at near full). Fix: ignore input for a moment after a cutscene, or confirm REST.
 - [3] Combat: late fights show 6-7 dice in two rows; which die a staged card will accept is unclear until tried. Long turns of dragging die by die. SEEN shots 106, 119. Fix: tap card then tap die, or auto-fill.
 - [2] Hazard: the same APPLY/lock mechanic is not explained; negative cards look like normal cards. Once learned the second hazard was fair and fun (cleared with 26 s left). SEEN shots 129, 130.
+- [2] Inventory: tapping a potion once does nothing visible until you scroll to find USE under its card. SEEN shots 152, 153. Fix: USE button on the tile.
+- [4] Hazard "The Wreck" (the main errand): 60 s, goal 27, a hand with negative cards, max a few cards staged, drags that silently do nothing. A slow, careful player cannot pass it. SEEN shot 155. Fix: no timer, or pause while dragging; show each card's total before staging.
