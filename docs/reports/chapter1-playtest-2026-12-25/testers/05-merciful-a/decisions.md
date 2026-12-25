@@ -21,3 +21,9 @@ Staged Iron Grip(die), Sure Footing(die), two Breakneck Haul free: 17/19. Fell s
 
 ## D7 Treasure (toll purse): take a card / take the goods
 Picked: card. Why: chance of a Merciful card; goods unnamed. Got Searing Mend (RADIANCE 8), no choice of card. Again: no, goods might carry gear. (GUESS)
+
+## D8 Fight 3 (Coralback)
+Grace Called Due on a full foe (heal wasted, burst 18): best opener. Open Hand once mid-fight. Radiance free when wounded. Held Rose Wrap. Again: yes.
+
+## D9 Reward 3: Scarred Resolve / Spread the Mantle / Blood for Blood
+Picked: Spread the Mantle (guard from foe MERCY). Why: Merciful. Again: yes.

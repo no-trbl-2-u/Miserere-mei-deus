@@ -1,3 +1,4 @@
 foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
 Quay-Crab (L2 69),1,10,158,157,6,win,0,1,hand
 Quay-Crab (L2 69),1,11,158,147,5,win,0,1,hand
+Coralback (L2 69),1,13,141,158,7,win,0,1,hand
