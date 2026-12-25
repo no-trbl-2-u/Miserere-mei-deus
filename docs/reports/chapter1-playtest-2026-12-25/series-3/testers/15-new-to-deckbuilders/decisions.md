@@ -69,3 +69,4 @@
 - Level 8: HEART 11->13 (both points).
 - Keep Causeway elite (The Half-Taken, 264): Rose Wrap+ (thorns 8) and two Steady Pulses up, Word before the big hit, Searing Mend once something is missing. 7 rounds, ended full.
 - Wore Mirror Brooch (+5 MIND, REFLECT signature): slot was empty.
+- Boss (The Saint Beneath, 640): opening turn = Rose Wrap+, both Steady Pulses, Ward. After that the engine did the work: thorns 90+ per boss hit, VULNERABLE Word on top, heals kept me above 160/206. Barnacles clog the hand and I found no way to remove them. About 14 rounds, first attempt.

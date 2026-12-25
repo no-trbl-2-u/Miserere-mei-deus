@@ -40,3 +40,7 @@
 
 35. Combat. Siphon+ (LEECH 10, heart die, APPLY) left the hand against The Half-Taken and neither the foe's 104 VITAE nor mine (185/194) changed. No message said why. Severity 3. Fix: show a floating number or "blocked".
 36. Combat. Keywords and banners ("low tide: VULNERABLE 25%", "UNSEIZABLE", counter "3 of 5") appear as tiny text/icons with no explanation on screen. Severity 2. Fix: tap-to-explain chip.
+
+37. Boss. Barnacle cards say "utility" and nothing else; APPLY does nothing visible and they stay in hand. A first-time player cannot learn what they are or how to clear them. Severity 3. Fix: rules text on the card ("Unplayable junk" or how to scrape it).
+38. Boss intro. Chapter title card is a delight: clear, short, "tap to face it".
+39. Combat. The thorns damage ramp has no number explaining it; boss VITAE drops by 90-140 between my turns with no breakdown. Severity 2. Fix: damage log or floating numbers on END.

@@ -8,3 +8,5 @@
 - Brine-Widow, second meeting (L5, 140 VITAE): 7 turns, VITAE full throughout. Repeat foes drag: seen 3 foe types twice each. Normal fights stopped being interesting once three Globals were up.
 - Glass-Boy elite (240): 8 rounds, 188->180. Long, not dangerous. SEEN (log).
 - Healing cards (LEECH/RADIANCE/Collect the Debt) are dead at full VITAE, which is most of this run. SEEN.
+- Saint Beneath (640): beaten first try by a first-time deckbuilder. Rose Wrap+ plus thorns did most of the damage with little input; difficulty felt low once the three globals were out. SEEN (log).
+- XP jump 8 -> 14 from one boss. SEEN.
