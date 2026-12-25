@@ -1,0 +1,12 @@
+# UX
+
+1. [sev 2] Deck view vs combat: Blow reads "Deal 5 VITAE" in the Deck list, "DEAL 3" (die) / "Deal 1" (no die) in combat. Expected one number. SEEN shots/012-menu-icon5.webp, shots/025-fight1-blow-inspect.webp. Fix: show both values in the Deck list.
+2. [sev 2] Card corner badges ("3", "1", "14%", "2") have no legend on the card inspect screen; I could not learn what they mean. SEEN shots/024-fight1-card-inspect.webp. Fix: label in inspect.
+3. [sev 2] Barnacle inspect says "This effect — minor for now." and "no effect": reads like placeholder text; does not say how to get rid of it. SEEN shots/028-fight1-barnacle-card.webp.
+4. [sev 2] Foe intent icons (swords, shield, skull, warning) carry no number or text; tap and hold show nothing. SEEN shots/023-fight1-intent.webp, 029-fight1-turn5.webp. Fix: tap shows the move.
+5. [sev 1] Dragging a die onto a card needs the card's current position, which moves up or down by 60 px as the HUD reflows. SEEN shots/026-fight1-rosewrap-die-refused.webp (die did not attach on first drag; a driver drag, not a finger: GUESS whether a player hits this).
+
+## Delights
+- Cards can be staged, then die, then APPLY: clear and undoable. SEEN shots/026.
+- "only a HEART or WILD die can power Rose Wrap" states the rule at the moment it matters.
+- Map node preview with BACK / TRAVEL HERE stops mis-moves. SEEN shots/018-node-first-fight.webp.
