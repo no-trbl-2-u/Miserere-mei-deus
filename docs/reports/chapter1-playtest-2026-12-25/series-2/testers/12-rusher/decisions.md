@@ -18,3 +18,7 @@
 | Level 3 point | Heart / Body / Mind | Heart 9 | LEECH scaling | 170 VITAE | yes |
 | Village | rest / shop / smith | remove Ward (5); upgrade Draw the Fever (5); hone every die to one miss (27) | full VITAE; dice are the limit on LEECH | 9 faces honed, 85 shillings left | yes |
 | Smith exit | TAKE THEM AND GO / LET THE COALS DIE | first LET THE COALS DIE (mistake: lost the work), then redid with TAKE THEM AND GO | misread label | - | no |
+| Cliff Road rest | Rest / upgrade | Rose Wrap+ | full VITAE | THORNS 8 | yes |
+| Lighthouse elite (Wrecker, 286) | fight (required) | fight, no GUARD into Bait | LEECH | win, 188 to 166 | yes |
+| Mace drop | Wear / satchel | wear | GUARD special beats unused Conviction | - | yes |
+| Elite reward | rares / upgrade Siphon | upgrade Siphon++ | engine | LEECH 6 base | yes |
