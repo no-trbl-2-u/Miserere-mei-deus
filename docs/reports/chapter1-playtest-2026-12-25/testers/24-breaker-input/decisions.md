@@ -42,3 +42,6 @@
 ## Hazard "The wreck" (Force+Escape 27, 60 s)
 - Staged cards, dice on Unbroken Oath and Turn the Stones, APPLY to lock. Reached 16-18 of 27; fell short (-2 VITAE, +18 XP, potion).
 - Again: put both dice on the biggest powered cards first; skip negative free values.
+
+## Saltwick Swarm (elite, L5, 196) at level 7
+- Same engine. Offered Spare or Finish at 1 VITAE; spared (matches Merciful rewards).
