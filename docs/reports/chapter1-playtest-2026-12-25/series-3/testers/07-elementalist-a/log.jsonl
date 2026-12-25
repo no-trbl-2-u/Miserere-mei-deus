@@ -1884,3 +1884,22 @@
 {"t":"2026-12-25T17:42:25.402Z","screen":"/exploration","action":"reload","args":[]}
 {"t":"2026-12-25T17:42:29.429Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T17:42:29.593Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:43:11.747Z","screen":"/exploration","action":"tap","args":["92","425"]}
+{"t":"2026-12-25T17:43:12.888Z","screen":"/exploration","action":"wait","args":["400"]}
+{"t":"2026-12-25T17:43:13.010Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:43:15.998Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:43:19.713Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:43:19.839Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T17:43:21.299Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:43:23.512Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:43:23.598Z","screen":"/cutscene","action":"tap","args":["195","422"]}
+{"t":"2026-12-25T17:43:26.315Z","screen":"/cache","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:43:27.721Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T17:43:29.882Z","screen":"/cache","action":"note","text":"cache High Pass: take a card (persona wants Elementalist cards)"}
+{"t":"2026-12-25T17:43:29.918Z","screen":"/cache","action":"tap","args":["316","413"]}
+{"t":"2026-12-25T17:43:33.132Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:43:33.241Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T17:43:36.246Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T17:43:39.983Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:43:42.788Z","screen":"/exploration","action":"reload","args":[]}
+{"t":"2026-12-25T17:43:46.811Z","screen":"/exploration","action":"wait","args":["4000"]}
