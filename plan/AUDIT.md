@@ -101,6 +101,13 @@
 
 ## Pending
 
+### [ ] [process] `index.tsx:151`: The shadow guard `picture !== null && !wholePicture` also draws it under the goods moment's gold… (PR #2356 review, 2026-12-25)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2356 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2356#issuecomment-8072120484). `axiomancer-mobile/app/cache/index.tsx:151`: [control][tests] The shadow guard `picture !== null && !wholePicture` also draws it under the goods moment's gold hoard, and `cache-goods.png` was not re-stamped; the `cache-shadow` view and its condition also have no test. Gate on `vm.moment === 'choice'` or re-stamp, and pin it.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [finding] `inventory.engine.ts:665`: The set row still offers sets whose pieces are all worn (`ownedSets` counts worn), but… (PR #2352 review, 2026-12-25)
 - category: finding
 - impact: 5
