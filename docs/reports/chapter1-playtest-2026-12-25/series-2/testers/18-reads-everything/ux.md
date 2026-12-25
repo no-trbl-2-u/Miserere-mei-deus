@@ -19,3 +19,5 @@
 | 3 | TANGLE popup | correct duration | "intensity 1 · 0 turns left" while active | tangle-0-turns | hide duration for count effects |
 | 2 | combat END | tap ends turn | END tap ignored once right after a card resolved | end-tap-ignored | queue input |
 | 2 | combat drag | touched card is the one staged | overlapped hand: the wrong card was picked up 6+ times | tangle-0-turns | widen visible strip / tap to lift |
+| 3 | Blood for Blood | face numbers match what happens | face says "DEAL 3x X" (36 at X=12) but body scaling made it 23; Blow's face IS scaled | bfb-x12 | print scaled formula |
+| 2 | Blood for Blood stepper | X defaults to a useful value | X starts at 1; raising to 12 is 11 taps | bfb-x12 | MAX button or hold |

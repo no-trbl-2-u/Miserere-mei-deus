@@ -19,3 +19,7 @@
 - Quay End scene: "After dusk the harbour goes on working. Men coil line by the feel of it and step from gunwale to gunwale with no lantern among them." / "You go down among the tarred hulls and the stacked creels and the nets hung like the cerements of some drowned order, and no one calls out. Beyond the mole the sea heaves under the stars and gives none of them back." / "One man on the quay goes on mending as you pass, and the rest will not look at him. They split his share the week he drowned. He has not noticed."
 - Net-Mender death: "He lays the net across his knees and his hands go still on the cord. The tide comes up the harbour steps to the first stair tonight, and no farther." (lovely)
 - TANGLE popup: "intensity 1 · 0 turns left" while it is active (shot fight-netmender-hashchip).
+- Crane Quay: "The crane that swings the wrecks' cargo ashore. It has never once swung a man." Scene: "What the town's book cannot price goes over the quay edge, and the children carry it down. The mud under the crane is fat on it, and so is what lives there."
+- Harbour Steps: "Steps worn hollow by the town going down to see what the sea has brought."
+- Quay-Crab (2nd) death: "The shell parts along a seam the winters opened years ago, and the claw keeps its hold on nothing. The tide comes in over it as the tide came in over all it fed on."
+- Level up: "“the page turned itself.”" (lowercase sentence), "keep deliberating"

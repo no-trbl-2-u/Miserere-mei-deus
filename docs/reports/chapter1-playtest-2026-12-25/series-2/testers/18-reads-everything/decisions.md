@@ -6,3 +6,6 @@
 5. Coralback: one live die on turn 1 went to Siphon (LEECH) over Ward. LEECH did most of the killing. Would again.
 6. Shield Bash into WARD 15: only 1 damage reached VITAE; WARD eats the DEAL. Next time wait for no WARD.
 7. Coralback reward: took nothing (VITAE near full; Scarred Resolve scales on missing VITAE).
+8. Net-Mender reward: took rare Blood for Blood. It won the next fight in 3 turns. Would again.
+9. Crab 2 reward: Gather Thistles for draw.
+10. Level 2: stat point into BODY (3 to 4): DEAL and Blood for Blood scale with it.
