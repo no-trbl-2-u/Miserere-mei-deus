@@ -67,3 +67,7 @@
 
 ## Harbour Town village (135 shillings)
 - Bought: Wreck-Salvor's Harness (40), removed Ward (10) and Blow (15), Crack the Armour (6), upgraded it (5), TEMPER ×3 (15), HONE ×3 (9), paid rest (6). Skipped Humbling Rod and Siphoning Blade (quest step 2 pays the Blade). Again: yes.
+
+## Elite: Lighthouse Path, The Wrecker (win, 3 rounds)
+- Read the bait chip: no GUARD while it stands, guard once it was gone. Again: yes.
+- Armor drop Flame Guard: kept Harness. Elite reward: UPGRADE INSTEAD (chance picked Blood for Blood).
