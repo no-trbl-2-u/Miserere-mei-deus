@@ -18,3 +18,9 @@
 - Steps: buy Siphoning Blade at Harbour Town; later arrive at the Lighthouse (step 2 reward).
 - Expected: a weapon I do not have, or shillings.
 - Actual: a second Siphoning Blade; the page says wearing it "takes off Siphoning Blade, which returns to the satchel". 1 of 1. SEEN shots 070, 098.
+
+## B5 (high) Exploration map does not redraw after moving
+- Steps: tap a cleared neighbour, or walk several hops.
+- Expected: map recentres on the new node.
+- Actual: screen still shows the old position; hit areas move; only a reload shows the true place. Happened dozens of times 18:00-19:15 (log). The reload banner once said "previous session crashed". SEEN shots 081, 115-119.
+- Also B3 above is the same fault.

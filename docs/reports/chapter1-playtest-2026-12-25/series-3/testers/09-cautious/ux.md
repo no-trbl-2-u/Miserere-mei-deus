@@ -66,3 +66,6 @@
 ## U16 Finding the next quest place (severity 4)
 - "Ready to turn in at The Keep Gate" with no marker, arrow or distance. I walked about 20 hops and reloads to find the road. SEEN log 18:40-18:55.
 - Fix: mark the quest node on the map and let the player tap to route.
+
+## U17 Keep Gate could not be found (severity 4)
+- Quest says "Ready to turn in at The Keep Gate". The only road is via a cliff-road node whose icon is only visible from one neighbouring node. About 25 minutes spent searching. SEEN log 18:45-19:15.

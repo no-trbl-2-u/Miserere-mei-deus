@@ -24,3 +24,4 @@ stop,level,health,money,deck,relics_and_gear
 "after River Meadow hazard (55%, -5 VITAE)",7,219,101,"16 cards","Siphoning Blade x2, Bracing Coat, Suppliant's Ring, Ruby Signet; 3 Minor Healing potions, 1 Healing potion; Opening Blade carried; The Paid Key"
 "after Manor Road hazard (46%, -3 VITAE, scarred -5 max)",7,216,101,"16 cards","Siphoning Blade x2, Bracing Coat, Suppliant's Ring, Ruby Signet; 4 Minor Healing potions, 1 Healing potion; Opening Blade carried; The Paid Key"
 "after Walled Manor (rest, Sanctuary++, Mending Vestments, removed 1 Blow)",7,219,45,"Draw the Fever, Blow x2, Siphon+, Ward+, Ward, Word x2, Rose Wrap, Sanctuary++, Studded Guard, Crack the Armour, Hastened Reckoning, Steady Pulse+, Steady Pulse","Siphoning Blade, Mending Vestments, Suppliant's Ring, Ruby Signet; 4 Minor Healing potions, 1 Healing potion; Opening Blade + Bracing Coat carried; The Paid Key"
+"after West Cliff Road rest (Crack the Armour+)",7,219,45,"same","same"
