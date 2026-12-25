@@ -36,3 +36,5 @@
 - Briar Surge (Discard 2, Thorns 9, "Defender trial card"). SEEN shots/083, 084. Ascend: Body 5 (shots/085).
 ## D18 Map: Town Gate battle before the River Bridge quest (shop/rest might be in town)
 ## D19 Reward after Town Gate: Offer of Peace / Reclaim / Overflowing Cup -> took nothing (no Defender piece)
+## D20 Map: The Back Lanes (hazard, not a fight)
+- Goal Force 18 / Escape 4 in 60 s. Reached 12/18 and 4/4: red cards could not take blue/purple dice; Read the Wind APPLY did nothing when tapped. +8 XP, 2 minor healing potions, -4 VITAE. SEEN shots/093, 094. Again: learn die colours first, put dice on the converter at once.

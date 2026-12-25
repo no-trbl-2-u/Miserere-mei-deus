@@ -19,3 +19,5 @@
 13. [3] Ascend screen at 390x844: COMMIT is below the fold with no scroll cue; a level-up can look done while nothing was applied (map still showed 158 max). shots/061, 064. Fix: pin COMMIT above the tab bar.
 14. [2] Combat: "2 of 2 plays left" appears as tiny text by the status icons with no warning on the hand. shots/081.
 15. [2] Combat: a drag sometimes opens the MOMENTUM help instead (the APPLY button and the momentum row share the same strip). Fix: move the help behind its (i) only.
+16. [3] Hazard: 60-second timer starts on the first sight of a new screen with new rules (two meters, dice colour matching, "convert", cards dragged up). No way to read the cards at leisure; card text about 8 px. shots/093. Fix: start the timer on the first card drag, or no timer the first time.
+17. [2] Hazard: no visible cue which die colour fits which card; a die dropped on a wrong card just returns. shots/093.
