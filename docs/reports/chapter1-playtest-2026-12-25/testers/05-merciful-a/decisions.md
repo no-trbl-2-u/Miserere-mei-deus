@@ -94,3 +94,12 @@ Picked: Spare. Why: Merciful persona. Result: +52 shillings, "Vigil+ becomes Pin
 
 ## D31 Second Harbour Town visit (before boss)
 Rested twice (6 sh, +44), rebought Vigil (6 sh; the Wrecker reward had replaced mine), removed one Ward (10 sh), upgraded Vigil (5 sh), honed MIND die (3 sh). Skipped 40 sh gear (no Merciful gear) and the smith's hook. Again: yes.
+
+## How to play Chapter 1 my way
+1. Every reward: take the MERCY card.
+2. Stack MERCY, then burst with a die (Grace Called Due). Burst is 2x the total.
+3. Put MERCY engines (Vigil) down first.
+4. Play out the hand, especially Barnacle junk.
+5. Skip guard while the Wrecker shows Bait.
+6. HEART stat and HEART die.
+7. Avoid timed hazards.
