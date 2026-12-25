@@ -7,3 +7,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "the wreck (hazard)",1,11,158,158,1,lost,0,low,hand
 "Coralback (harbour steps)",1,11,158,146,11,won,0,low,hand
 "Bilge-Stalker (bridge approach)",2,11,158,162,9,won,0,low,hand
+"Brine-Widow (town gate)",2,11,165,157,7,won,0,low,hand
