@@ -6,3 +6,4 @@
 - Model: session_context.model claude-sonnet-5-6; last_served_model claude-sonnet-5-6.
 - Start: 2026-12-25 11:24 UTC.
 - End: (in progress)
+- Slip 11:54 UTC: one shell loop tapped six map points to read node names (brief forbids tapping in loops). The taps landed on the character tab; no move happened. No play choice was scripted. Not repeated.
