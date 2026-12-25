@@ -27,3 +27,7 @@
 - Actual: the map, VITAE back to full (158/158), no penalty. The fight stays pending (a reload reopens its prompt, SEEN log about 11:45), but without reloading I travelled to another node (The Harbour Steps) and played its scene; after the next reload the prompt was the new node's Coralback (level 4), and the Net-Mender (81 VITAE, level 3, down to 49) was gone. SEEN shots/029, 030, 031, 032.
 - Also: after such a Back, the next node's fight does not open by itself (map stays; needs a reload). Same as B2.
 - How often: fight flee 1/1; missing next fight 2/2.
+- B3 also via browser Back (second win, Coralback level 4): offer Purifying Light / Mend the Shell / Repaid in Kind gone for good after Back; Forward does not restore it (SEEN shots/034, log ~11:55). Shillings 18 and XP +29 kept. 2/2.
+
+## B5. Fights open with the same dice and hand (severity 2, GUESS on cause)
+- Three fights in a row (Coralback L2, Net-Mender L3, Coralback L4) started with the identical hand (Blow, Blow, Blow, Word, Draw the Fever) and the identical dice (red, miss, purple, gold). Each was entered after a page reload, so a reload may reseed the fight roll. Makes openings solvable.
