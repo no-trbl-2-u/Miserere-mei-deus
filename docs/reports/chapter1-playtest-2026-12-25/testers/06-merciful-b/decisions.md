@@ -55,3 +55,13 @@
 
 ## Back Lanes (hazard)
 - Picked: all four cards, purple die on Sure Footing, tried to add the blue die. Outcome: FELL SHORT (66%), +8 XP and 2 Greater Healing Potions, -4 VITAE. Why it went wrong: tapping APPLY took cards back out of the play area and I had to re-lay them with 20 seconds left. Again: no; lay cards, add dice, CONFIRM, never tap APPLY.
+
+## Fight 9: Coralback (Upper Town, level 5, 105 VITAE)
+- Options: burst MERCY early (Hastened Reckoning) or let the clock burst it under VULNERABLE (Word).
+- Pick: Word + one early Reckoning at 100, then guard cards and Leech while MERCY ticked. Why: foe did not threaten VITAE.
+- Outcome: won, about 8 rounds, VITAE 166 -> 166. The Open Hand did not cast although Conviction showed 4: tapping the dove only opened its info panel.
+- Again? Yes, but Leech stacking did as much as MERCY.
+
+## Card reward 9 (Merciful set, 1 of 5)
+- Options: Purifying Light, Riposte, What Grace Owes, or nothing.
+- Pick: What Grace Owes. Why: the only one of the three whose text names MERCY. Again? Yes.
