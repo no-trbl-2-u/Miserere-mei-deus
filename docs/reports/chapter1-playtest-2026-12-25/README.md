@@ -1,4 +1,4 @@
-STATUS: RUNNING
+STATUS: SERIES 1 COMPLETE
 
 # Chapter 1 playtest, 2026-12-25, series 1
 
