@@ -4501,3 +4501,4 @@
 {"t":"2026-12-25T13:41:12.789Z","screen":"/travel","action":"look","args":[]}
 {"t":"2026-12-25T13:41:16.688Z","screen":"/travel","action":"note","text":"Chapter 1 ended at far bank; stop"}
 {"t":"2026-12-25T13:41:16.747Z","screen":"/travel","action":"shot","args":["end","chapter1-ended"],"file":"shots/144-end-chapter1-ended.webp"}
+{"t":"2026-12-25T13:41:43.987Z","screen":"/travel","action":"stop"}
