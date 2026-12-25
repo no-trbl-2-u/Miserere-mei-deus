@@ -53,3 +53,6 @@ Options: Absolve at Dawn, Scarred Resolve (GUARD = half missing VITAE), Open the
 - Guard cards do nothing when the foe is not attacking, except Draw In (it keeps GUARD).
 ## 16. Reward
 Options: Draw the Fever, Call Back a Kindness, Vigil, nothing. Picked nothing (no guard/thorns).
+
+## 17. Level 2 point (shots/101)
+Options: HEART (+6 max VITAE), BODY (+12), MIND (+6). Picked BODY. The screen shows only max VITAE; what else a stat does is not told.

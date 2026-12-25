@@ -22,3 +22,5 @@
 15. [sev 3] Combat. APPLY moves with the screen state (y 396-405 or 365) and can sit exactly where the momentum wheel is; a tap there opened the MOMENTUM help instead. SEEN shots/073, log.
 16. [sev 2] Combat. Two cards can end up staged side by side; then tapping a die does nothing and it must be dragged. SEEN log fight 3.
 17. [sev 2] Combat. The momentum wheel's lit nodes do not say which card gives which colour; the surge felt random. SEEN shots/082, 085.
+18. [sev 3] Level up. The only visible effect of HEART/BODY/MIND is MAX VITAE; nothing says what each stat does. Fix: one line per stat. SEEN shots/101.
+19. [sev 2] Map. Which nodes are reachable is unmarked; I tapped node after node to find roads (20+ dead taps), and tapping a visited neighbour moves at once with no panel. SEEN log throughout.

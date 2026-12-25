@@ -1619,3 +1619,33 @@
 {"t":"2026-12-25T07:21:19.783Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T07:21:25.319Z","screen":"/exploration","action":"wait","args":["5000"]}
 {"t":"2026-12-25T07:21:25.776Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T07:21:34.290Z","screen":"/exploration","action":"shot","args":["map","level2"],"file":"shots/100-map-level2.webp"}
+{"t":"2026-12-25T07:21:34.363Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T07:21:37.395Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T07:21:37.767Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T07:21:40.619Z","screen":"/character","action":"tap","args":["362","387"]}
+{"t":"2026-12-25T07:21:44.159Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T07:21:44.697Z","screen":"/character","action":"shot","args":["character","ascend"],"file":"shots/101-character-ascend.webp"}
+{"t":"2026-12-25T07:21:44.793Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T07:21:47.867Z","screen":"/character","action":"tap","args":["354","247"]}
+{"t":"2026-12-25T07:21:49.992Z","screen":"/character","action":"wait","args":["1000"]}
+{"t":"2026-12-25T07:21:50.865Z","screen":"/character","action":"tap","args":["354","280"]}
+{"t":"2026-12-25T07:21:52.799Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T07:21:53.201Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T07:21:55.323Z","screen":"/character","action":"wait","args":["1000"]}
+{"t":"2026-12-25T07:21:56.258Z","screen":"/character","action":"tap","args":["354","379"]}
+{"t":"2026-12-25T07:21:58.180Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T07:21:58.599Z","screen":"/character","action":"tap","args":["354","445"]}
+{"t":"2026-12-25T07:22:00.673Z","screen":"/character","action":"wait","args":["1000"]}
+{"t":"2026-12-25T07:22:01.556Z","screen":"/character","action":"tap","args":["354","478"]}
+{"t":"2026-12-25T07:22:03.357Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T07:22:03.844Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T07:22:08.405Z","screen":"/character","action":"note","text":"level 2: BODY, +12 max VITAE (tank)"}
+{"t":"2026-12-25T07:22:08.480Z","screen":"/character","action":"tap","args":["354","346"]}
+{"t":"2026-12-25T07:22:10.354Z","screen":"/character","action":"wait","args":["800"]}
+{"t":"2026-12-25T07:22:11.277Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
+{"t":"2026-12-25T07:22:14.835Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T07:22:15.292Z","screen":"/character","action":"shot","args":["character","after-ascend"],"file":"shots/102-character-after-ascend.webp"}
+{"t":"2026-12-25T07:22:15.362Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T07:22:18.370Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T07:22:18.857Z","screen":"/exploration","action":"look","args":[]}
