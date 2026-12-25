@@ -35,3 +35,5 @@ Tolliver Pease; reward card The Saint Beneath shown, no accept. Left.
 Vuln and globals (Steady Pulse, Absolve), Open Hand. Order dice on Blows before Cracking Swing so discard cannot take them. Won, 170/170. Reward: Kind Cut (Merciful).
 ## The Harbour Town (village)
 Bought Mending Vestments (40, heals give guard) over Stormcaller Staff and Wreck-Salvor's Harness (unclear text). Removed a Blow, upgraded Cracking Swing (VULNERABLE 75 to 105, DEAL 8 to 11), honed Mind and Wild, tempered Heart. 10 shillings left. Would do again: yes.
+## The Back Lanes (hazard)
+Read the Wind + die first (converts the blank face), then Iron Grip + die, Dead-Man Haul + die, Sure Footing. Cleared 100%: +8 XP, potion, shillings.
