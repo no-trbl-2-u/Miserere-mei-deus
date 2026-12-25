@@ -1,7 +1,7 @@
-# Verdict (draft)
+# Verdict (partial: chapter not finished, final boss not seen)
 - Fun: 6/10
 - Clarity: 3/10
-- Difficulty: 3/10 for fights, 7/10 for hazards
-- Where I would have quit: first fight (nothing explains dice, costs or momentum), or the Barnacle softlock.
-- Top three changes: (1) a guided first fight that explains dice faces, colours and free play; (2) fix the Barnacle softlock; (3) untimed first hazard with labelled numbers.
+- Difficulty: 3/10 fights, 7/10 hazards
+- Where I would have quit: first fight (dice, costs, momentum unexplained), or the Barnacle dead hand.
+- Top three changes: (1) guided first fight: dice faces, colours, free vs die play; (2) Barnacles must leave the hand; (3) untimed first hazard with each number labelled.
 - Liked: art and writing, road previews, card inspection, blacksmith screen, damage-by-card summary.
