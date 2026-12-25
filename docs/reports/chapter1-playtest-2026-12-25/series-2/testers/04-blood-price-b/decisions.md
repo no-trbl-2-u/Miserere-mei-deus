@@ -45,3 +45,6 @@
 
 ## Foothills (hazard)
 - Force+Escape 19. Both dice used on Iron Grip and Sure Footing, ran out of positive cards at 17 (89%). Lost 1 VITAE. Again: stage negative cards never, save the gold die for the biggest gap.
+
+## High Pass (cache)
+- Aimed for the card option; "tap TAKE" hit the second button (goods): 2 Healing potions, 6 shillings. Again: read button positions first.

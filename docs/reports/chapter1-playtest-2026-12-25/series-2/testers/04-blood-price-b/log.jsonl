@@ -3178,3 +3178,22 @@
 {"t":"2026-12-25T12:57:52.844Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T12:57:52.845Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T12:57:57.273Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:58:01.538Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:58:03.269Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:58:03.790Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:58:06.039Z","screen":"/exploration","action":"tap","args":["92","425"]}
+{"t":"2026-12-25T12:58:08.450Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:58:09.038Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:58:13.339Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:58:17.561Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:58:17.689Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T12:58:19.519Z","screen":"/cache","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:58:23.743Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:58:23.857Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:58:25.902Z","screen":"/cache","action":"shot","args":["loot","high-pass"],"file":"shots/060-loot-high-pass.webp"}
+{"t":"2026-12-25T12:58:25.902Z","screen":"/cache","action":"note","text":"Take the card: build the deck"}
+{"t":"2026-12-25T12:58:25.952Z","screen":"/cache","action":"tap","args":["TAKE","1"]}
+{"t":"2026-12-25T12:58:29.674Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:58:29.793Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:58:32.968Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:58:37.515Z","screen":"/exploration","action":"wait","args":["3500"]}
