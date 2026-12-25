@@ -12,3 +12,4 @@
 10. **Card use.** Bloodletting is a mind (blue) card: other dice cannot pay it and releasing it plays the FREE line at once.
 11. **Reward 5.** Blood for Blood (rare), Call Back a Kindness, Draw In. Took Blood for Blood.
 12. **The Wreck hazard.** Powered Iron Grip with red, ran out of usable dice for 27; confirmed early. Lost 4 VITAE. Would plan the draw cards first next time.
+13. **Moored Ship rest.** Rest vs upgrade at full VITAE: upgraded Blood for Blood (max 12->15). Draw the Fever+ (DEAL +2, LEECH +1) was the stronger line; picked persona.

@@ -1012,3 +1012,66 @@
 {"t":"2026-12-25T17:12:36.528Z","screen":"/exploration","action":"drag","args":["250","420","130","450","500"]}
 {"t":"2026-12-25T17:12:38.257Z","screen":"/exploration","action":"wait","args":["800"]}
 {"t":"2026-12-25T17:12:38.661Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:12:58.378Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:12:58.755Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:13:00.467Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:13:01.628Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T17:13:03.383Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:13:04.891Z","screen":"/exploration","action":"drag","args":["195","450","195","380","400"]}
+{"t":"2026-12-25T17:13:06.444Z","screen":"/exploration","action":"wait","args":["600"]}
+{"t":"2026-12-25T17:13:06.828Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:13:17.507Z","screen":"/exploration","action":"pinch","args":["195","420","2"]}
+{"t":"2026-12-25T17:13:19.256Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:13:19.777Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:13:22.052Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:13:22.376Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:13:26.059Z","screen":"/exploration","action":"note","text":"back to Wreck: it has a second road east"}
+{"t":"2026-12-25T17:13:26.135Z","screen":"/exploration","action":"tap","args":["38","320"]}
+{"t":"2026-12-25T17:13:29.607Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:13:30.044Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:13:32.135Z","screen":"/exploration","action":"tap","args":["305","346"]}
+{"t":"2026-12-25T17:13:34.327Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:13:34.793Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:13:37.120Z","screen":"/exploration","action":"note","text":"Moored Ship"}
+{"t":"2026-12-25T17:13:37.528Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:13:41.756Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:13:41.860Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T17:13:43.647Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T17:13:45.879Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:13:45.922Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T17:13:48.156Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:13:48.194Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T17:13:50.417Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:13:50.451Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T17:13:54.183Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:13:54.286Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:13:56.636Z","screen":"/rest","action":"shot","args":["rest","moored-ship"],"file":"shots/039-rest-moored-ship.webp"}
+{"t":"2026-12-25T17:13:56.714Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T17:13:59.450Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:13:59.568Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:14:01.298Z","screen":"/rest","action":"tap","args":["57","565"]}
+{"t":"2026-12-25T17:14:03.030Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:14:03.186Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:14:04.946Z","screen":"/rest","action":"shot","args":["rest","upgrade-bloodletting"],"file":"shots/040-rest-upgrade-bloodletting.webp"}
+{"t":"2026-12-25T17:14:04.974Z","screen":"/rest","action":"tap","args":["25","565"]}
+{"t":"2026-12-25T17:14:06.701Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:14:06.785Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:14:08.644Z","screen":"/rest","action":"tap","args":["339","565"]}
+{"t":"2026-12-25T17:14:10.172Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:14:10.244Z","screen":"/rest","action":"tap","args":["339","565"]}
+{"t":"2026-12-25T17:14:11.783Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:14:11.866Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:14:14.589Z","screen":"/rest","action":"drag","args":["100","565","320","565","500"]}
+{"t":"2026-12-25T17:14:16.126Z","screen":"/rest","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:14:16.206Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:14:18.444Z","screen":"/rest","action":"tap","args":["348","565"]}
+{"t":"2026-12-25T17:14:20.183Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:14:20.284Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:14:24.291Z","screen":"/rest","action":"shot","args":["rest","upgrade-bfb"],"file":"shots/041-rest-upgrade-bfb.webp"}
+{"t":"2026-12-25T17:14:24.291Z","screen":"/rest","action":"note","text":"Blood Price persona: upgrade Blood for Blood (X cap 12->15)"}
+{"t":"2026-12-25T17:14:25.861Z","screen":"/rest","action":"hold","args":["195","660","1500"]}
+{"t":"2026-12-25T17:14:29.091Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:14:29.161Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:14:31.983Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:14:37.044Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:14:37.794Z","screen":"/exploration","action":"look","args":[]}
