@@ -101,9 +101,6 @@ T opens the satchel on a preview build at the start of a run and with a full bag
 
 ## Acceptance
 
-- **A3** The window shows five panes in order (weapon, three relics, armor), each empty, clear, coloured or dark by its piece and what counts.
-- **A4** A tap picks a pane, a long press opens its piece, and a drag wears, moves, swaps, takes off and refuses with the same results as before.
-- **A5** At 360 and at 390 wide, no piece name in a pane is cut off.
 - **A6** The set row lists All, No set and only the sets the player owns a piece of; each filters the gear to exactly those pieces.
 - **A7** With twelve invented sets the row scrolls sideways and every sign can be reached.
 - **A8** A lane that has relics and no sign fails a test that names the lane.
@@ -125,12 +122,9 @@ Each has a default. T's merge accepts the default.
 
 ## Chunks
 
-Measure: 13 open · 2 closed · next A16
+Measure: 10 open · 5 closed · next A16
 
-- [ ] **336.2** The window takes the place of the slot rows · M · closes A3, A4, A5 · needs — · alias: SW1b
-  - Owns: new `SatchelWindow.tsx` and its test, `app/(tabs)/inventory/index.tsx`, `useDockDrag.tsx` (the targets only), `axiomancer-mobile/scripts/equipment-dock-drag-e2e.mjs`.
-  - Carry over the cases in `EquipmentDock.drag.test.tsx` and `EquipmentDock.rows.test.tsx`; do not drop one.
-- [ ] **336.3** The set row, and Gear, Phials and Sealed as words · M · closes A6, A7, A8 · needs 336.2 · alias: SW1c
+- [ ] **336.3** The set row, and Gear, Phials and Sealed as words · M · closes A6, A7, A8 · needs — · alias: SW1c
   - Owns: new `SetRow.tsx`, `InventoryTabs.tsx`, the filters in `inventory.engine.ts`, the sign table and its test.
 - [ ] **336.4** Carried pieces on a very light grid · M · closes A9, A10 · needs 336.3 · alias: SW1d
   - Owns: `ItemGrid.tsx`, a new cell component, the rows in `inventory.engine.ts`, the NOT WORN line in `docs/game-model.md`.
