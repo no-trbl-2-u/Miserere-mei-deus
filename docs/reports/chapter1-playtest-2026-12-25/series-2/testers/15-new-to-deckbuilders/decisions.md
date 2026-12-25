@@ -68,3 +68,16 @@
 ## Fight: The Glass-Boy (elite, Lighthouse Path), win in 11 rounds
 - Plan: Word for VULNERABLE, LEECH stacking, Steady Pulse. VITAE stayed full. Reward: third Steady Pulse (Open Vein needs SACRIFICE, Absolve needs MERCY).
 - Level 8 point: +1 HEART.
+
+## Stop: truly stuck (13:52 UTC)
+- Options: keep hunting, or stop. Pick: stop. Why: every open node I could find was tried; lighthouse, keep gate, bridge and the cave road all refused. Would repeat: yes.
+
+## How to play Chapter 1 my way (new player)
+1. Take LEECH cards (Siphon, Draw the Fever) and Steady Pulse. They keep VITAE full.
+2. Put globals (Steady Pulse, Rose Wrap) down in the first turns of a long fight.
+3. Word before big attacks (VULNERABLE).
+4. A card dragged up with no matching die plays FREE at once. Use that for leftovers, not by accident.
+5. Read the shield icon: when the foe says "end your turn with GUARD up" helps it, do not guard.
+6. Hazards: check both meters before staging; some FREE lines subtract.
+7. Anvil: end with TAKE THEM AND GO, then PAY AND POCKET THEM. Not LET THE COALS DIE.
+8. After buying gear, open the satchel and equip it.

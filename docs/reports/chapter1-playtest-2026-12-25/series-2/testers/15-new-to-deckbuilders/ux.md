@@ -56,3 +56,4 @@
 | Momentum popup | Delighted: the wheel finally explained in plain words | Found only by tapping the small wheel by accident, fight 14 | 1 | momentum-help | show it the first time momentum breaks |
 | Shop buy weapon | Bought weapon is equipped, or asked | 40 shilling Siphoning Blade went to the satchel silently; fought 4 battles with the old blade (elite drop does ask "Wear it now") | 3 | satchel | same prompt as loot |
 | Quest step 1 | Find where the fishermen are | No marker or direction; 13:47: explored ~30 nodes, the cave with a quest icon says 'This path is sealed' | 4 | 079 | mark the camp or name the road |
+| Map | Tapping a far node says why nothing happens | Taps on non-adjacent nodes do nothing; crossing the map is one road per tap and I lost about 20 minutes hunting | 3 | 078, 080, 081 | fast travel to visited nodes, or a message |
