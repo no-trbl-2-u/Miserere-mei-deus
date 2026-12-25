@@ -42,3 +42,4 @@
 - Options seen: Unbroken Oath, Wayfarer's Tithe, Iron Grip, Headlong Dive, Turn the Stones (+Sure Footing drawn); dice gold, red.
 - Picked: Oath (gold), Turn the Stones (red), then free Iron Grip/Sure Footing. Ended 23/27 (shot 038: FELL SHORT).
 - Would not do again: red die belonged on Iron Grip (would have reached 27 by my count, GUESS).
+## D8 Reward (Coralback): Purifying Light / Draw In (GUARD kept) / Steady Pulse. Picked Draw In. Again: yes.
