@@ -22,3 +22,4 @@
 - [UX] Shop GEAR tab says "2 of 3" but the carousel would not move to the third item. Severity 2.
 - [UX] Anvil: after each hone a full-screen "GOOD" modal must be dismissed; with several hones it is many taps. Severity 1.
 - Delight: die faces shown as a grid with a plain count line (1 BOON, 2 MANA, 3 MISS); HONE says exactly MISS face to MANA.
+- [UX] Hazard APPLY button did not respond to the first taps (needed 2-3 taps), costing clock time. Severity 2. shots/*backlanes*.

@@ -70,3 +70,7 @@
 - Picked: remove all 3 Blow (5/10/15 sh); hone 9 faces + temper heart once; upgrade Steady Pulse (heal 2->4). No gear (Siphoning Blade, Bloodward Mail).
 - Why: thinner deck draws MERCY cards sooner; dice were the weakest thing.
 - Again: yes. The best single decision so far (GUESS).
+
+## D26 Back Lanes hazard (F18/E4, 60s)
+- Picked: Read the Wind + heart die (converts the dead die to gold), Iron Grip + gold, Dead-Man Haul + conjured gold, Sure Footing.
+- Happened: 19/4, 100%. Again: yes.
