@@ -63,3 +63,4 @@
 52. SEEN hazard result (chapel). "FELL SHORT 0% OF THE GOAL" although Force 7 of 19 was on the board. Sev 2.
 53. SEEN. "SCARRED: -5 MAX VITAE UNTIL YOU REST" is clear.
 54. SEEN. After ~2 hours the screen gives no pointer to the chapter's end: the only errand is "Find the men of the boat" though the wreck is cleared; "The Saint Beneath" and "The Paid Key" cards only say LEAVE. Sev 4 (I do not know what to do).
+55. SEEN shots/170. Hazard shows "5 staged" full board at 15/19 with 2 playable cards still in hand that cannot be staged (dragging does nothing, no message). Sev 3. Suggest "play area full".
