@@ -34,3 +34,5 @@
 - BRINE cut each Guard gain; "2 plays" limiter on the last turn. Won anyway, ended 169/170. SEEN shots/081.
 ## D17 Reward: Call Back a Kindness / Briar Surge / Hunker Down
 - Briar Surge (Discard 2, Thorns 9, "Defender trial card"). SEEN shots/083, 084. Ascend: Body 5 (shots/085).
+## D18 Map: Town Gate battle before the River Bridge quest (shop/rest might be in town)
+## D19 Reward after Town Gate: Offer of Peace / Reclaim / Overflowing Cup -> took nothing (no Defender piece)
