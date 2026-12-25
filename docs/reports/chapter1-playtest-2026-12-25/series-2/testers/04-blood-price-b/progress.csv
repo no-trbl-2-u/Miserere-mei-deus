@@ -19,3 +19,4 @@ stop,level,health,money,deck,relics_and_gear
 "South Fork (fight)",6,188,135,"+ Pinpricks","Siphoning Blade,Bracing Coat,Suppliant Ring"
 "Foothills (hazard, short 89%)",6,?,135,"unchanged","unchanged"
 "High Pass (cache: goods)",6,188,141,"unchanged","unchanged"
+"Moored Ship (rest: upgrade Siphon)",6,171,141,"Siphon+","Siphoning Blade,Bracing Coat,Suppliant Ring"

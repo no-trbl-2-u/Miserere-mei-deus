@@ -48,3 +48,6 @@
 
 ## High Pass (cache)
 - Aimed for the card option; "tap TAKE" hit the second button (goods): 2 Healing potions, 6 shillings. Again: read button positions first.
+
+## Moored Ship (rest)
+- Upgrade Siphon over 12 VITAE sleep. Again: yes.

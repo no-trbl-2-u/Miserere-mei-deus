@@ -8,3 +8,5 @@
 - **Hazard dice drags do not always land** (Back Lanes, sev 3): dragging a lit blue die onto a staged card did nothing and no reason was shown, while 20 s remained. CONFIRM resolved at 12/18 Force. Rewards on falling short (potions, XP) read like a win. SEEN shots back-lanes. (May be my drag coordinates: GUESS.)
 - **Upgrade picker is a five-thumb carousel with no card names** (rest, sev 2): finding one card among 21 took many taps; thumbs show art only. Fix: a scrollable list with names. SEEN shots/045.
 - **Lighthouse quest panel is unclear** (sev 2): reached before the first quest step was done; it showed "The Paid Key / Bring: The Paid Key" with a LEAVE button and no line on what I still owe. SEEN shots/053.
+- **"This path is sealed" reads as a hard gate** (map, sev 3): tapping any node that is not one step away shows "This path is sealed. I will not say for how long." I thought the quest road was locked and spent a long time searching. Expected: "Too far; walk there step by step". SEEN shots/059, 063.
+- **Second road out of The Wreck is off-screen** (map, sev 2): the road to the Moored Ship only shows after panning east; no hint that the node has two exits.
