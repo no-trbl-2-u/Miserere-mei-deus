@@ -32,3 +32,6 @@
 
 ## Hazard: Clifftop Chapel (Force 19, Escape 1, 60 s), fell short
 - Options: which cards to stage, which dice. Pick: Iron Grip, Breakneck Haul, Headlong Dive, Turn the Stones. Why: most Force; ran short of time to plan Escape. Outcome: -12 VITAE, -5 max until rest, +13 XP, +1 Healing Potion. Would repeat: no, I would read Escape costs first.
+
+## Fight: Quay-Crab at South Fork, win in 7 rounds
+- Level 6 reward: Call Back a Kindness / Don the Brambles / Gentle Debt / nothing. Pick: nothing. Why: MERCY means nothing in my deck. Would repeat: yes.

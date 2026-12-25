@@ -46,3 +46,4 @@
 | Lighthouse quest screen | Know where to get what it asks | "Bring: The Paid Key" with no hint where; LEAVE is the only button; step dots unexplained | 2 | 068 | name the giver or place |
 | Hazard result | Progress shown matches meters | Force 14/19 on screen, result says "0% of the goal" (escape was -2). Reads as if nothing counted | 3 | 069 | show each meter separately |
 | Hazard chapel | Understand staged card costs | Free line can lower a meter (escape -3, -1); new player stages cards then finds the other meter negative. No undo seen | 3 | - | warn before negative |
+| Card reward | Understand the offered cards | "Merciful set, 1 of 5" and MERCY cards offered with no explanation of MERCY | 2 | - | gloss on tap |
