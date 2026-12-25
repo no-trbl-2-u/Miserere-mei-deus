@@ -1,0 +1,18 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,154,5,win,0,low,hand
+Coralback,1,11,154,155,7,win,0,low,hand
+Net-Mender,1,12,158,153,8,win,0,low,hand
+"Quay-Crab (L3, Crane Quay)",1,13,153,158,6,win,0,low,hand
+"Net-Mender (L3, Harbour Light Pier)",2,14,170,167,6,win,0,low,hand
+"Coralback (L4, Harbour Steps)",2,14,170,167,8,win,0,low,hand
+"Bilge-Stalker (L5, Bridge Approach)",2,15,170,169,7,win,0,low,hand
+"Brine-Widow (L5, Town Gate)",3,16,182,168,7,win,0,low,hand
+"Back Lanes hazard (timed)",3,16,168,164,1,loss,0,low,hand
+"Coralback (L5, Upper Town)",3,16,164,141,8,win,0,low,hand
+"Bilge-Stalker (L6, Cliff Crossroads)",4,16,153,170,7,win,0,low,hand
+"The Wrecker (L7 elite, Lighthouse Path)",4,16,170,134,10,win,0,low,hand
+"Clifftop Chapel hazard (timed)",5,16,146,134,1,loss,0,low,hand
+"The Wreck hazard (timed)",5,16,134,134,1,win,0,low,hand
+"Quay-Crab (L2, South Fork)",6,16,146,143,5,win,0,low,hand
+"River Meadow hazard (timed)",6,17,143,138,1,loss,0,low,hand
+"Manor Road hazard (timed)",6,17,138,132,1,loss,0,low,hand

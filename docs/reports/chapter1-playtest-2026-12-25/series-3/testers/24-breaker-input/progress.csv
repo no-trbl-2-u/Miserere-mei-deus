@@ -1,0 +1,36 @@
+stop,level,health,money,deck,relics_and_gear
+1-Gallows-Crossroads,1,158/158,6,"11 cards: starting 10 + Shield Bash","Suppliant Ring?, grey weapon and armor?"
+2-Field-Road,1,158/158,12,"12 cards: +Shield Bash, +Draw In","unchanged"
+3-Quay-End,1,157/158,21,"13 cards: +Quiet Breath","unchanged"
+4-Crane-Quay,2,158/158,30,"14 cards: +Scar Tissue","unchanged"
+5-Harbour-Light-Pier,2,166/170,39,"14 cards (took nothing)","unchanged"
+6-The-Wreck-hazard,2,152/170,51,"14 cards","+healing potion"
+7-Moored-Ship-rest,2,152/170,51,"14 cards: Rose Wrap+","+healing potion"
+8-The-Sea-Cave,3,170/170,66,"15 cards: +Open Vein","unchanged"
+9-Fishermens-Camp,3,182/182,66,"15 cards","+Ruby Signet (quest); healing potion"
+10-Long-Pier,4,182/182,78,"16 cards: +Blood for Blood","unchanged"
+11-Pier-End-cache,4,188/194,86,"16 cards","+Bloodward Mail (worn); potions: minor, healing, greater"
+12-Harbour-Steps,4,191/194,98,"17 cards: +Forfeit Strike","unchanged"
+13-Bridge-Approach,4,189/194,113,"17 cards","unchanged"
+14-Town-Gate,5,?,128,"17 cards","unchanged"
+15-Harbour-Town,5,186/206,109,"18 cards (bought Don the Brambles)","honed+tempered BODY die, Blood for Blood+"
+16-Back-Lanes,5,?,109,18 cards,"minor healing potion"
+17-Upper-Town,5,160/206,124,18 cards,unchanged
+18-Cliff-Crossroads,5,134/206,151,18 cards,"Word -> Name Your Price (mercy)"
+19-Clifftop-Chapel,5,?,151,18 cards,"+2 minor potions; Scarred"
+20-Cliff-Road-rest,5,172/201,151,18 cards,"2 minor potions; Scarred (-5 max) still"
+21-Lighthouse-Path-Wrecker,6,193/?,172,18 cards,unchanged
+22-Lighthouse,6,?,172,18 cards,"Siphoning Blade + Paid Key"
+23-Fishing-Hamlet,7,211/230,?,18 cards,unchanged
+24-Hamlet-Rise,7,207/230,217,18 cards,unchanged
+25-Tower-Switchbacks,7,207/230,217,18 cards,"+Greater + Minor potion"
+26-Old-Watchtower,7,207/230,229,18 cards,"+Healing + Greater potion"
+27-South-Fork,7,221/230,235,18 cards,unchanged
+28-River-Meadow,7,~213/230,235,18 cards,"+potions"
+29-Manor-Road,7,?,235,18 cards,"+2 greater potions; Scarred"
+30-Walled-Manor,7,225/225,241,18 cards,"rested 6s"
+31-River-jar,7,225/225,?,18 cards,"took the goods"
+32-West-Cliff-Road,7,225/225,247,18 cards,"Blow upgraded"
+33-Keep-Causeway,9,230/?,271,18 cards,"Scavenger Coat in satchel; 2 BODY points"
+34-Keep-Gate,9,?,271,18 cards,"Mirror Brooch worn; quest Saint Beneath"
+35-Sea-Keep,15,49/254,295,18 cards,"boss down"

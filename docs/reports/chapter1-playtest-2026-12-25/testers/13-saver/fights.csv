@@ -1,0 +1,16 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,?,158,158,6,win,0,"none: never below 148/158",hand
+Quay-Crab,1,?,158,158,7,win,0,"none: low 147/158",hand
+Coralback,1,?,158,158,8,win,0,"none: full VITAE",hand
+Net-Mender,1,?,156,158,7,win,0,"low: min 148/158",hand
+Quay-Crab,1,?,158,147,11,win (spared),0,"low: VITAE 147/158 after",hand
+Net-Mender,1,?,147,148,13,win,0,"none",hand
+Coralback,2,?,148,155,16,win,0,"none",hand
+Bilge-Stalker,3,?,152,158,14,win,0,"none",hand
+Brine-Widow,3,?,158,153,13,win,0,"none",hand
+Coralback,3,?,154,0,"about 45","defeat (hand locked with Barnacles)",0,"fatal",hand
+Coralback,3,?,121,139,11,win (rematch),1,"low: VITAE 113/158",hand
+Bilge-Stalker,4,?,150,146,13,win,1,"none",hand
+Net-Mender,4,?,154,140,14,win,1,"none",hand
+Bilge-Stalker,5,?,147,150,10,win,1,"none",hand
+The Wrecker (elite),5,?,132,147,22,win,1,"low: VITAE 129/158",hand

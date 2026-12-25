@@ -1,0 +1,29 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+"Quay-Crab",1,10,158,154,5,spared,0,low,hand
+"Coralback",1,10,154,158,7,spared,0,low,hand
+"Net-Mender",1,10,158,156,8,won,0,low,hand
+"Quay-Crab (crane quay)",1,11,156,156,8,won,0,low,hand
+"Net-Mender (pier)",1,11,158,158,8,won,0,low,hand
+"the wreck (hazard)",1,11,158,158,1,lost,0,low,hand
+"Coralback (harbour steps)",1,11,158,146,11,won,0,low,hand
+"Bilge-Stalker (bridge approach)",2,11,158,162,9,won,0,low,hand
+"Brine-Widow (town gate)",2,11,165,157,7,won,0,low,hand
+"back lanes (hazard)",3,11,173,169,1,lost,0,low,hand
+"Quay-Crab (south fork)",3,11,169,182,5,won,0,low,hand
+"foothills (hazard)",3,11,182,182,1,lost,0,low,hand
+"river meadow (hazard)",3,11,182,177,1,lost,0,low,hand
+"manor road (hazard)",3,11,177,171,1,lost,0,low,hand
+"Coralback (upper town)",3,11,171,169,8,won,0,low,hand
+"Bilge-Stalker (cliff crossroads)",4,11,186,194,7,won,0,low,hand
+"The Glass-Boy (lighthouse path, elite)",4,11,182,199,12,won,0,low,hand
+"Net-Mender (fishing hamlet)",5,12,206,206,8,won,0,low,hand
+"Bilge-Stalker (hamlet rise)",6,12,216,218,9,won,0,low,hand
+"tower switchbacks (hazard)",6,12,218,218,1,lost,0,low,hand
+"clifftop chapel (hazard)",6,12,218,206,1,lost,0,med,hand
+"The Wreckmaster (keep causeway, elite)",6,12,206,218,19,won,0,med,hand
+"The Tithe-Collector (cave face, elite)",8,12,242,237,10,won,0,low,hand
+"Brine-Widow (harbour quay)",8,12,241,214,12,won,0,low,hand
+The Wrecker (elite L7, lighthouse path),9,12,226,252,9,win,0,low,hand
+The Half-Taken (elite L8, keep causeway),9,12,252,229,10,win,0,low,hand
+The Saint Beneath (boss L8),10,12,248,0,21,defeat,0,high,hand
+The Saint Beneath (boss L8),10,12,241,230,16,win,1,high,hand

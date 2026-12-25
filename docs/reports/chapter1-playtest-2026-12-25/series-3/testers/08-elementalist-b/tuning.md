@@ -1,0 +1,8 @@
+- Blood for Blood + VULNERABLE: one card took 50 of 93 VITAE for 12 VITAE paid (fight 6). Very strong at this VITAE level.
+- Anvil dice honing is very cheap: from 3-4 MISS faces per die to 1 for 27 shillings (fights 1-9 paid about 150). After it dead turns nearly vanish. GUESS: it removes most dice risk for the rest of the chapter.
+- Too easy: fights 1-16 (fights.csv): never ended below 135 VITAE, 0 defeats, 3-6 rounds.
+- LEECH + Rose Wrap heal keeps VITAE near full; elites The Wrecker (165 to 155) and The Wreckmaster (194 to 194) cost almost nothing.
+- Boss (14 rounds, 183 to 89): the only fight with danger; long rather than sharp. Barnacle cards made several turns empty (boring).
+- Boss XP 1280 takes level 8 to 15 at the chapter's end: 9 points at once with no Chapter 1 use.
+- Unfair: an Elementalist aim cannot be acted on; the lane depends on a relic drop that never came.
+- Hazards: the 60-75s timer was the hardest thing in the chapter (3 of 4 fell short: all but The Wreck).

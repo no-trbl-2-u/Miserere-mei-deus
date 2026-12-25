@@ -1,0 +1,23 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,155,6,win,0,low,hand
+Coralback,1,11,158,155,6,win,0,low,hand
+Net-Mender,1,11,158,147,7,win,0,low,hand
+Coralback,1,11,134,154,8,win,0,low,hand
+Bilge-Stalker,2,11,154,157,6,win,0,low,hand
+Brine-Widow,2,12,169,165,7,win,0,low,hand
+Quay-Crab,3,12,182,176,5,win,0,low,hand
+Net-Mender,3,12,182,179,5,win,0,low,hand
+The Wreck (hazard),3,12,176,174,1,fell short 59%,0,low,hand
+Brine-Widow,3,12,174,179,6,win,0,low,hand
+Quay-Crab,4,12,194,187,5,win,0,low,hand
+River Meadow (hazard),4,12,194,187,1,fell short 44%,0,low,hand
+Manor Road (hazard),4,12,187,187,1,cleared 13/13,0,low,hand
+Back Lanes (hazard),4,11,189,182,1,fell short 38%,0,low,hand
+Coralback,4,11,182,177,5,win,0,low,hand
+Bilge-Stalker,4,11,184,181,6,win,0,low,hand
+The Wrecker (elite),5,11,196,213,9,win,0,medium,hand
+Net-Mender,6,11,218,198,6,spared,0,low,hand
+Bilge-Stalker,6,11,198,210,6,win,0,low,hand
+Tower Switchbacks (hazard),6,11,218,213,1,fell short 11%,0,low,hand
+Clifftop Chapel (hazard),7,12,225,214,1,fell short 5%,0,low,hand
+Saltwick Swarm (elite),7,12,214,220,5+,unfinished (stopped by parent; foe 1 of 196),0,low,hand

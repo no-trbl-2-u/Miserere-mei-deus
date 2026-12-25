@@ -1,0 +1,18 @@
+# Tuning
+- Quay-Crab (L2, 69 VITAE): easy; 158 to 155 over 5 rounds.
+- Coralback (L2, 69): easy; 158 to 155, 5 rounds.
+- Net-Mender (L3, 81): easy; 158 to 149, 6 rounds.
+- Quay-Crab 2 (L3, 81): easy; 149 to 151, 5 rounds (ended above start).
+- Net-Mender 2 (81): easy; 151 to 154, 6 rounds.
+- The Wreck: first hazard failed at 85%; unfair on first sight because of the clock.
+- Coralback 2 (L4, 93): easy; 165 to 170, 6 rounds. Healing outpaces the VITAE cost, so 'missing VITAE' payoffs never switch on.
+- Cave Choir elite (L5, 147): easy; 170 to 170. Verse mechanic never threatened.
+- Quay-Crab 4th (92 VITAE): easy; VITAE ended above start.
+- Half-Taken elite (L8, 264): medium; the only fight so far with real VITAE movement; 5 rounds, 185 to 172. Blood for Blood+ removes about half the bar in one play.
+- Bilge-Stalker (L5, 140): easy; ended above starting VITAE (187 to 201).
+- Brine-Widow 2 (L5, 140): easy; 218 to 214.
+- Coralback (L5, 140): trivial; two upgraded Blood for Blood = 90 damage in turn 1-2. 3 rounds.
+- Bilge-Stalker L6 (156): easy damage-wise (198 to 199), long (8 rounds) due to curfew.
+- Wrecker elite (L7, 240): medium on paper, short in practice: 90+ damage from two Blood for Blood in one turn; VITAE 212 to 203.
+- Wreckmaster (L8, 264): medium; 213 to 227 VITAE; barnacles stretched the last 16 VITAE over 3 dead turns (boring).
+- Saint Beneath (L?, 640): hard/unfair: 18 rounds, hand locked by Barnacles; first real loss of the run after 20 easy/medium fights.

@@ -1,0 +1,24 @@
+# UX
+- [2] Map: the region description banner covers the upper map until tapped, with no hint it can be dismissed. Expected a close affordance or auto-fade. shots/006, 011.
+- [3] Combat: releasing a dragged card can play its FREE line at once; Draw the Fever went off without APPLY in turn 6 of the first fight (drag aimed at a neighbour card in the fan). Expected staging only. SEEN log ~16:5x, shot 017. Suggested: always require APPLY, or an undo. GUESS on the cause.
+- [2] Combat: long-press on a card shows nothing; no way found to read a full card face or its FREE line (badge icons only). Suggested: long-press zoom.
+- Delight: the momentum explainer appears the first time it matters (shot 016); the mercy check text is strong (018); LEECH passing WARD is a satisfying answer.
+- [3] Combat: the MOMENTUM explainer overlay reappears repeatedly (3+ times in two fights) and eats the next input. Expected: once, or a setting to dismiss. shots/016, 023.
+- [2] Combat: the card fan overlaps heavily; a drag on one card often picks its neighbour (Rose Wrap, Draw the Fever went out instead of the aimed card). Suggested: larger exposed hit strips or tap-to-raise first. (I drive with coordinates, so partly my method.)
+- [2] Reward screen: TAKE CARD sits below the fold with no scroll cue (needs a 64px scroll). shots/025.
+- [2] Combat: END tapped right after a card applies is sometimes ignored (animation lock) with no feedback. SEEN log.
+- [3] Combat: where you release a dragged card decides stage vs immediate FREE play; releasing high (y<250 of 844) plays it at once (Rose Wrap, Sanctuary went out with no APPLY). No visible boundary. Suggested: always stage, or draw the play line. SEEN log, shot 028 area.
+- Delight: THORNS total as a single badge with a number (✷ 15) reads clearly; Shed the Shell turning a dead hand into 15 THORNS was the best moment so far.
+- [2] Combat: Dawn Bulwark's RADIANCE did no damage at full VITAE (it hits only for what it heals); the card face does not say so. I learned it from the foe's VITAE.
+- [2] END often needs a second tap right after a card (first tap swallowed, no feedback).
+- [3] Combat: card faces print only the PAID line; the FREE line is a small unlabeled badge. Shed the Shell FREE gave GUARD 4 (no discard, no THORNS) though the face only says "DISCARD your hand, THORNS 3 for each". I wasted its once-per-fight value. Suggested: print "FREE: GUARD 4" on the face. shot bug-shed-free-is-guard.
+- [2] Hazard: cards need drag, die drag, APPLY each under a 60s clock; APPLY buttons are small (70x24) and shift as cards stage. Readable rules card first is good (delight).
+- [2] Map: a travel-node "Move to X?" prompt appears on the current node; the cove/cave pair was confusing (tapping the same spot moved me, two differently named places, no label on the current node). Unreachable nodes give no feedback when tapped (no "sealed" message seen).
+- [2] Combat: in Town Gate fight a drag meant for Blow picked Shed the Shell in the fan and the FREE line went off (GUARD only), losing the key card for the fight. Fan overlap + no confirm.
+- [3] Hazard timer: expected to read the cards and place dice in 60s; each card needs drag, die drag, then a 70x24 APPLY tap; unclear when APPLY is required. Fell short at 0:08. shot 082. Fix: auto-apply on die drop, or pause the clock while a card is staged.
+- [1] Delight: Spare/Finish prompt and the spare text read well. shots 085, 086.
+- [2] Spare/Finish: expected to see what each gives; neither button says. shot 085.
+- [3] Hazard result: 16/19 FORCE and 0/1 ESCAPE shows "0% OF THE GOAL" (Back Lanes showed 66%). Expected partial credit or an explanation. Card values are too small to read at 390px; negative ESCAPE on body cards ("DEBT") is not explained before staging. shot 098.
+- [3] Map: the current objective says "Ready to turn in at The Keep Gate" but nothing points to where the gate is. No marker, arrow or label; found it only by zooming out and guessing which black road to follow (about 5 minutes of tapping). Fix: mark the target node or add a "show on map" tap.
+- [3] Hazard: FREE lines can be negative (Turn the Stones -2 FORCE); staging lowers the meter. Only visible as tiny print until a long press. Dice would not attach to a card for several drags (drop zone unclear), and APPLY "locks" a card even with no die on it. 3 hazards in a row failed for me on handling, not on choices. shots: manor-road-hand, card-detail-negative-free.
+- [3] Boss turn 5: drag aimed at Rose Wrap picked the neighbouring Shed the Shell in the fan and its FREE line fired (GUARD only), third time this run. No confirm, no undo. Fix: confirm before FREE when the card has a paid DISCARD effect, or add undo. shot boss-t5.

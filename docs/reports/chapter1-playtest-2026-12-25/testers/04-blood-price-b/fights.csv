@@ -1,0 +1,18 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,155,5,"won (spared)",0,low,hand
+Coralback,1,10,158,155,5,"won (killed)",0,low,hand
+Net-Mender,1,11,158,149,6,"won (killed)",0,low,hand
+Quay-Crab (2nd),1,11,149,151,5,"won (killed)",0,low,hand
+Net-Mender (2nd),1,12,151,154,6,"won (killed)",0,low,hand
+Coralback (2nd),2,13,165,170,6,"won (killed)",0,low,hand
+The Cave Choir (elite),2,14,170,170,6,"won (killed)",0,low,hand
+Brine-Widow,3,15,182,179,4,"won (killed)",0,low,hand
+Quay-Crab (South Fork),4,16,180,182,5,"won (killed)",0,low,hand
+The Half-Taken (elite),4,17,185,172,5,"won (killed)",0,medium,hand
+Bilge-Stalker,5,18,187,201,6,"won (killed)",0,low,hand
+Brine-Widow (2nd),6,19,218,214,6,"won (killed)",0,low,hand
+Coralback (Upper Town),6,18,212,210,3,"won (killed)",0,low,hand
+Bilge-Stalker (Cliff Crossroads),6,18,198,199,8,"won (killed)",0,low,hand
+The Wrecker (elite),7,18,212,203,5,"won (killed)",0,medium,hand
+The Wreckmaster (elite),8,19,213,227,8,"won (killed)",0,medium,hand
+The Saint Beneath (boss),9,?,241,0,?,"lost",0,high,hand

@@ -1,0 +1,19 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,158,6,win,0,"BARNACLE from UNBROKEN; no real threat",hand
+Coralback,1,11,158,158,5,win,0,"2 Barnacles clogged hand; no damage through guard after turn 1",hand
+Net-Mender,1,12,158,157,9,win,0,"long (LEECH got scoured once)",hand
+Quay-Crab,1,13,157,158,8,win,0,"level 2 after; LEECH + Rose Wrap",hand
+Net-Mender,2,14,170,166,6,win,0,"TANGLE on last turn; killed by LEECH?",hand
+The Cave Choir,2,14,152,170,10,win,0,"elite; guard+LEECH; never in real danger",hand
+Brine-Widow,3,15,182,182,9,win,0,"LEECH stacked to 15",hand
+Coralback,4,16,188,191,7,win,0,"Harbour Steps; thorns did most",hand
+Bilge-Stalker,4,17,191,189,5,win,0,"mercy check: finished",hand
+Brine-Widow (Town Gate),5,17,194,186,6,win,0,"Owed in Blood + LEECH 17; Blood for Blood X12",hand
+"Coralback (Upper Town)",5,18,182,160,4,win,0,"Blood for Blood+ X15 after Vulnerable; Forfeit Strike finish",hand
+"Bilge-Stalker (Cliff Crossroads)",6,18,156,134,2,win,0,"BfB X15 on 84% Vulnerable; mercy Spare",hand
+"The Wrecker (Lighthouse Path, elite)",5,18,172,193,7,win,0,"LEECH 25 stacks; BfB X15 x2; Ward 19 bypassed by LEECH",hand
+"Net-Mender (Fishing Hamlet)",7,18,214,211,3,win,0,"BfB X15; Forfeit finish; Spare",hand
+"Bilge-Stalker (Hamlet Rise)",7,18,210,207,5,win,0,"BfB X15; LEECH; Blow finish",hand
+"Quay-Crab (South Fork)",7,18,214,221,1,win,0,"Blow + BfB X15",hand
+"The Half-Taken (Keep Causeway, elite)",7,18,225,230,6,win,0,"BfB X15 = 96; LEECH; Forfeit finish",hand
+"The Saint Beneath (boss)",9,18,253,49,12,win,0,"THORNS + BfB X15 + LEECH",hand

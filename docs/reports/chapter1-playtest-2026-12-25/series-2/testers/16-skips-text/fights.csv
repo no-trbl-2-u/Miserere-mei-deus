@@ -1,0 +1,17 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,158,6,won-finish,0,low,hand
+Coralback,1,11,158,156,6,won-kill,0,low,hand
+Net-Mender,1,12,156,149,7,won-kill,0,low,hand
+Quay-Crab (L3),1,13,157,145,5,won-kill,0,low,hand
+Quay-Crab (South Fork),2,14,164,?,6,won-kill,0,low,hand
+Net-Mender (Pier),2,16,164,163,6,won-kill,0,low,hand
+The Cave Choir (elite L7),2,16,164,159,9,won-kill,0,medium,hand
+Brine-Widow,4,17,182,182,6,won-kill,0,low,hand
+Coralback (Harbour Steps L4),4,17,182,182,7,won-kill,0,low,hand
+Bilge-Stalker (L5),4,17,182,182,7,won-kill,0,low,hand
+Brine-Widow (Town Gate),5,17,188,174,3,won-kill,0,low,hand
+Coralback (Upper Town),5,15,188,184,7,won-kill,0,low,hand
+Bilge-Stalker (Cliff Crossroads),6,15,194,194,7,won-kill,0,low,hand
+The Wrecker (elite L9),6,15,194,?,9,won-finish,0,medium,hand
+The Half-Taken (elite L9),7,16,200,189,7,won-kill,0,medium,hand
+The Saint Beneath (boss),9,16,210,84,21,won-kill,0,medium,hand

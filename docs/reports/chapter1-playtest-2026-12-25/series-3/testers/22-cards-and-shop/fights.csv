@@ -1,0 +1,21 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+"Quay-Crab (L2)",1,11,158,158,6,win,0,"low",hand
+"Coralback (L2)",1,11,158,157,5,win,0,"low",hand
+"Net-Mender (L3)",1,12,157,143,7,win,0,"low",hand
+"Quay-Crab (L3)",1,12,143,154,6,win,0,"low",hand
+"Net-Mender (L3)",2,12,170,167,6,win,0,"low",hand
+"Coralback (L4)",2,12,163,190,6,"win-spared",0,"low",hand
+"Bilge-Stalker (L5)",2,12,190,183,5,win,0,"low",hand
+"Brine-Widow (L5)",2,12,183,172,5,"win-spared",0,"low",hand
+"Coralback (L5, Upper Town)",2,12,183,185,5,win,0,"low",hand
+"Bilge-Stalker (L6, Cliff Crossroads)",3,12,193,190,5,win,0,"low",hand
+"The Wrecker (elite, L7)",3,12,190,193,7,win,0,"medium",hand
+"Net-Mender (L6, Fishing Hamlet)",5,12,199,206,7,win,0,"low",hand
+"Bilge-Stalker (L6, Hamlet Rise)",5,13,206,"?",6,win,0,"low",hand
+"The Half-Taken (elite, L8, Keep Causeway)",6,13,227,220,7,win,0,"medium",hand
+"Quay-Crab (L2, South Fork)",7,13,244,240,6,win,0,"low",hand
+"Saltwick Swarm (elite, Sea Cave)",7,13,240,235,8,win,0,"low",hand
+"Brine-Widow (Long Pier)",8,13,256,253,5,win,0,"low",hand
+"The Wrecker (elite, Lighthouse Path, second time)",8,13,241,243,6,win,0,"low",hand
+"The Half-Taken (elite, Keep Causeway, second time)",9,12,263,256,7,win,0,"low",hand
+"The Saint Beneath (boss, Sea Keep)",10,12,250,148,20,win,0,"medium",hand

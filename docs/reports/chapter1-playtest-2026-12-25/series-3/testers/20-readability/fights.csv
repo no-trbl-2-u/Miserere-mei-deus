@@ -1,0 +1,18 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab (Gallows Crossroads),1,"Blow x3, Ward x2, Word x2, Rose Wrap, Siphon, Draw the Fever (10)",158,158,6,win,0,low,hand
+Quay-Crab (South Fork),1,"starting 10 + Collect the Debt (11)",158,145,7,win,0,low,hand
+Coralback (Field Road),1,"starting 10 + Collect the Debt, Shield Bash (12)",147,155,7,win,0,low,hand
+Net-Mender (Quay End),1,"starting 10 + Collect the Debt, Shield Bash (12)",155,158,9,win,0,low,hand
+Quay-Crab (Crane Quay),1,"starting 10 + Collect the Debt, Shield Bash (12)",156,151,8,win,0,low,hand
+Net-Mender (Harbour Light Pier),2,"12 cards",167,163,8,win,0,low,hand
+Coralback (Harbour Steps),2,"12 cards",164,161,8,win,0,low,hand
+Bilge-Stalker (Bridge Approach),2,"12 cards",168,150,10,win,0,low,hand
+Brine-Widow (Town Gate),3,"12 cards",165,173,9,win,0,low,hand
+Coralback (Upper Town),3,11,177,182,6,win,0,low,hand
+Bilge-Stalker (Cliff Crossroads),4,11,188,185,7,win,0,low,hand
+The Glass-Boy (Lighthouse Path elite),4,12,188,184,8,win,0,low,hand
+The Half-Taken (Keep Causeway elite),6,13,206,193,7,win,0,low,hand
+Net-Mender (Fishing Hamlet),7,13,199,212,6,win,0,low,hand
+Bilge-Stalker (Hamlet Rise),7,13,212,201,7,win,0,low,hand
+The Tithe-Collector (Sea Cave elite),8,13,207,215,6,win,0,low,hand
+The Wrecker (Lighthouse Path elite),9,13,208,215,6,win,0,low,hand

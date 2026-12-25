@@ -1,0 +1,48 @@
+# UX problems (severity 1-4)
+(SEEN = shot file or tap size from `see`)
+- S2 Title: "Load Game" greyed with only dim colour. shots/002. Fix: add "no save" text.
+- S2 Settings: radios 24px tall, +/- 34x34, toggles 36x34. Under 44. shots/004. Fix: 44px hit areas.
+- S2 Character select: relic "Suppliant's Ring" effect not shown before confirm. shots/007.
+- S3 Map: node markers 28x28, unlabelled. Bottom bar six icons 41x41 with no text. shots/009. Fix: 44px hit areas, captions.
+- S2 Deck: card type/element shown by thin coloured side bar only (red, purple, tan). shots/015-017. Fix: add element word or shape.
+- S2 Deck: inline keyword link "LEECH" tap area 52x21. shots/016. Fix: make the whole row open glossary.
+- S1 Deck: list text truncates "THORNS ..." in the list. shots/015.
+- S3 Map: node type icons are about 16px inside 28x28 taps; type told apart by ring colour (gold/green/grey) plus tiny glyph. No legend. shots/018. Fix: larger icons, legend, 44px hit area.
+- S1 Map: "drag · pinch" hint and VITAE "158/158" are tiny. shots/018.
+- S4 Combat: enemy intent is a red circle with a sword only, no damage number or text; tap and hold do nothing. shots/020-021. Fix: print the number beside it.
+- S3 Combat hand: cards overlap so names/text of all but the top one are cut ("Draw th", "DEA", "VUL"). Must tap each to read. shots/020.
+- S3 Combat: card text and die-colour prefix squares very small; die needed by a card shown by colour (grey/red/purple square). shots/020.
+- Delight: tap on a card opens a big zoom with both lines. shots/022.
+- S4 Combat: foe's buff/debuff chips are 34x34 icons with ~9px turn/stack numbers, meaning told by colour and shape. shots/031. Fix: 44px chips with a word.
+- S4 Combat: intent circle (skull, purple / sword, red / shield, blue) has no text, no number, no tap or hold info. shots/020,031.
+- S3 Combat: dice told apart by colour only (red and purple and blue carry the same diamond glyph); name ("BODY DIE") appears only after dropping the die. shots/029-031. Fix: letter or distinct glyph per die.
+- S2 Status popup line "intensity 10 · 0 turns left" reads as a developer value. shots/032.
+- S4 Combat: the dove button (44x44, icon only, "4" badge) fired on one tap: spent 4 Conviction and healed the foe 7 (MERCY). No label, no confirm, no undo. I tapped it only to find out what it was. shots/040-042. Fix: caption "MERCY", show effect before spending.
+- S4 Combat: hand cards overlap (125px wide, 58-78px apart); a drag from a card's centre takes the card on top of it. It made me play Rose Wrap by accident (costs VITAE each turn). shots/033. Fix: lift the touched card / less overlap / confirm Globals.
+- S3 Reward: card faces are 110px wide with rules text a few px tall; unreadable until long-press. shots/044. A tap only ticks; long-press opens the reader and nothing says so.
+- S2 Map preview: BACK 106x36 and TRAVEL HERE 164x36, under 44 high. shots/049.
+- S3 Combat: the middle strip (momentum button, APPLY, IN PLAY) moves up and down between states (y 397-460). A tap aimed at APPLY opened the MOMENTUM help instead (twice). shots/056. Fix: keep fixed rows.
+- S3 Combat: dice are Heart / Body / Mind but only colour says which (diamond glyph identical); names show only in help popup and the APPLY button.
+- Delight: MOMENTUM and status popups are large, high-contrast, plain words.
+- S2 Encounter preview: "LEVEL 3 81 VITAE" line is tiny grey; WITHDRAW looks disabled (dim brown on brown). shots/063.
+- S3 Combat: the only way to take back a staged card is a ~14px hexagon at its corner (not in the tap list); dragging it back down did not work twice. shots/070. Fix: 44px "Cancel" next to APPLY.
+- S4 Combat: which die a card needs is shown only by the colour of a ~8px square before its text (Shield Bash = blue = Mind). I twice aimed a Body die at it. With no matching die, dragging the card up plays the weak free line at once, no confirm. shots/053,064,072. Fix: die letter/name on the card, confirm or warn.
+- S3 Ascend: Heart/Body/Mind have no description of effect; only Max VITAE preview changes. shots/099. Fix: one line per stat.
+- S2 Ascend: "from 7" captions and "reset" are tiny (reset tap 52x16); +/- 36x36.
+- S2 Reward cards of GLOBAL kind: label colour only carries type.
+- S3 Ascend: COMMIT sits below the fold with no scroll cue. shots/102.
+- S2 Map: tapping a cleared node walks there at once (no preview); an uncleared node shows a preview. shots/119.
+- S3 Combat: (again) a tap at the APPLY spot opened MOMENTUM help because the strip had moved. shots/121.
+- S3 Shop: remove-card list rows 35px tall, one tap deletes with no confirm (checked next). shots/142.
+- S3 Smith upgrade: cards to pick are 54px art circles with no names; you learn which by tapping each. shots/149.
+- S3 Hazard: 60 second limit with rules on a card; text fine size. Timer and drag play are hard under time. shots/159.
+- S4 Hazard: dice and cards are colour-coded only (blue/purple/red), drag targets are 70x112 cards and ~55px dice, a 60s clock with no pause; "APPLY" strips 70x24. Most of my time went on finding how to power a card. shots/160-162.
+- S2 Hazard result "66% OF THE GOAL" is clear. shots/162.
+- S3 Combat: with banked and ghost dice the tray takes two rows and pushes the card drop zone; drags that worked before did nothing until I dropped much higher. shots/168.
+- S2 Combat: the "tangled" warning is red ~9px text laid over the staged card and enemy art, unreadable at a glance. shots/218.
+- S3 Hazard (wreck): dragged dice often did not attach until the card was "APPLY"-locked; nothing says die first or APPLY first. 70% of goal at the buzzer. shots/226-227.
+- S3 Map: The elite beaten on the Lighthouse Path (shots/198) is back on the way up again (shots/257), with no map sign that it returned; the quest sends you through it twice.
+- Delight: Spare / Finish dialog is large, worded, high contrast (not colour alone). shots/266.
+- S2 Deeds: the "At hand" quest objective is drawn struck through with a tick while still active. shots/270.
+- Hazard (River Meadow): cards, dice, APPLY and CONFIRM all sit in one 390px column under a 60 s clock; stacked staged cards cover their own APPLY buttons, die colour requirement is colour-only. Failed at 70% with time left unusable (SEEN shots/278, 279; log 10:52). Expected: clock paused or untimed by default, die requirement named. Severity 3.
+- Delight: Manor Road hazard is a real puzzle (convert die, power order) and "Cleared / Nothing lost" screen is large and clear (SEEN log 10:54).

@@ -1,0 +1,19 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,146,7,win-spare,0,"telegraphed danger twice; HP floor 146",hand
+Coralback,1,10,145,158,8,win,0,"two danger turns; HP floor 145; healed by LEECH",hand
+Net-Mender,1,11,158,153,9,win,0,"Crack Vuln 105% stacked; HP floor 152",hand
+Quay-Crab,1,11,156,157,14,win,0,"slow: WARD and BARNACLEs; only one die many turns; HP floor 152",hand
+Net-Mender,1,13,157,158,12,win,0,"TANGLE blocked free lines once; LEECH stacking finished; full heal at level 2",hand
+Tithe-Collector (elite),2,14,170,170,10,win,0,"LEECH stacked to 14 potency; HP floor 160",hand
+Brine-Widow,3,16,182,180,3,win,0,"Vuln 276% made it a 3-turn kill",hand
+Coralback,3,17,180,182,6,win-finish,0,"Vuln + LEECH; danger turns never hurt; HP floor 176",hand
+Bilge-Stalker,4,18,194,191,10,win,0,"LEECH 12 + Vuln 300%; HP floor 188",hand
+Brine-Widow,4,19,191,194,5,win,0,"Vuln 432%; HP floor 191",hand
+Coralback,5,19,200,203,6,win-finish,0,"HP floor 200; LEECH + Vuln",hand
+Bilge-Stalker,5,19,206,206,8,win,0,"HP floor 203; LEECH 10 finished",hand
+The Wrecker (elite),7,19,204,202,6,win,0,"Vuln 744%, LEECH; HP floor 202",hand
+Net-Mender,7,19,208,218,4,win,0,"Vuln 403%",hand
+Bilge-Stalker,7,19,218,216,3,win,0,"Vuln 338%",hand
+Quay-Crab,8,17,227,227,2,win-spare,0,"Mercy turned Crack the Armour+ into Don the Brambles",hand
+"The Half-Taken",9,19,240,"240/241",3,win,0,"low: VITAE barely moved",hand
+"The Saint Beneath",9,21,240,"~213/248",8,win,0,"medium: HP floor ~213; barnacle junk in hand",hand

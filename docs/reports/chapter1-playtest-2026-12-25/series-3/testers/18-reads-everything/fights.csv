@@ -1,0 +1,17 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,152,5,finished,0,low,hand
+Coralback,1,11,152,158,6,finished,0,low,hand
+Net-Mender,1,12,158,152,7,spared,0,low,hand
+Quay-Crab (Crane Quay),1,12,152,151,6,finished,0,low,hand
+Net-Mender (Harbour Light Pier),1,13,157,157,7,finished,0,low,hand
+Coralback (Harbour Steps),2,13,163,164,7,finished,0,low,hand
+Quay-Crab (South Fork),2,13,164,164,5,finished,0,low,hand
+The Cave Choir (elite),2,13,164,162,7,finished,0,low,hand
+Brine-Widow (Long Pier),3,13,170,170,5,finished,0,low,hand
+Bilge-Stalker (Bridge Approach),4,14,176,176,6,finished,0,low,hand
+Brine-Widow (Town Gate),4,14,168,170,7,finished,0,low,hand
+"Coralback (Upper Town)",5,13,174,182,5,finished,0,low,hand
+"Bilge-Stalker (Cliff Crossroads)",5,14,182,182,5,finished,0,low,hand
+"The Glass-Boy (Lighthouse Path, elite)",5,14,177,182,7,spared,0,low,hand
+"The Half-Taken (Keep Causeway, elite)",6,14,183,171,5,finished,0,low,hand
+"The Saint Beneath (Chapter 1 boss)",6,14,171,148,9,finished,0,low,hand

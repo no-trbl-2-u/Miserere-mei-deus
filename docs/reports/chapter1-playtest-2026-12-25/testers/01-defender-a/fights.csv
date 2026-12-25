@@ -1,0 +1,13 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab (L2),1,10,158,158,5,won (spared),0,"very low: lowest VITAE seen 148; map shows 158 after",hand
+Quay-Crab (L2),1,10,158,158,5,won (killed),0,"very low: last combat read 153; map shows 158 after",hand
+Coralback (L2),1,14,150/153,148/153,5,won (killed),0,"very low: lowest VITAE seen 144",hand
+Net-Mender (L3),1,14,148/153,149/153,6,won (killed),0,"very low: lowest VITAE seen 148; TANGLE turn stopped free plays",hand
+Coralback (L4),1,15,142/153,149/153,9,won (killed),0,"low: lowest VITAE seen 141; WARD 18 twice, MERCY bursts did the damage",hand
+Bilge-Stalker (L5),2,15,160/170,163/170,7,won (killed),0,"very low: lowest VITAE seen 155; 105 VITAE foe",hand
+Brine-Widow (L5),2,15,161/170,170/170,8,won (killed),0,"very low: lowest VITAE seen 158",hand
+Coralback (L5),3,19,178/182,172/182,9,won (killed),0,"very low: lowest VITAE seen 171; WARD 20 turns",hand
+Bilge-Stalker (L6),3,20,172/182,179/182,6,won (killed),0,"very low: lowest VITAE seen 173; 117 foe down in 6 turns with Bulwark Mace and THORNS",hand
+The Wrecker (L7 ELITE),4,20,193/199,35/199,16,won (killed),0,"high: VITAE fell to 35; Bait punishes ending a turn without GUARD and feeds it WARD if you keep GUARD; Scarred Resolve 165+ GUARD saved the run",hand
+Quay-Crab (L3),5,20,111/206,102/206,9,won (killed),0,"moderate: lowest VITAE seen 98",hand
+Net-Mender (L3),5,21,91/206,94/206,7,won (killed),0,"moderate: lowest VITAE seen 92; Draw the Fever + Scarred Resolve made 123 GUARD turn 1",hand

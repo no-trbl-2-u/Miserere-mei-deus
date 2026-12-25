@@ -1,0 +1,21 @@
+# UX
+- Fight, turn 1: dragging a card up with no usable die plays its FREE line on release, no confirm. Expected a stage step first (dice present stage it, so behaviour differs by state). Severity 2. Seen log 16:45. Fix: always stage, or make the release threshold visible.
+- Reward screen: "Merciful set, 1 of 5: one card from Merciful." shown though my relic is not Merciful; unclear what the set is. Severity 1. shots/016. Fix: explain on tap.
+- Fight card faces show one number (e.g. Blow "DEAL 3") that is the PAID value; the FREE line did 1 damage (Coralback 62 to 61). Expected both numbers on the face. Severity 3. shots/020. Fix: print FREE value on card.
+- Fight: fanned hand overlaps; a drag near a card's centre picked its neighbour (meant Siphon, played Blow). Severity 2. Fix: lift the touched card before commit.
+- Reward screen with long kill text pushes TAKE CARD below the fold, no scroll cue. Severity 2. shots/022. Fix: pin the buttons.
+- Delight: THORNS finishing foes on their own attack reads great; victory text is strong.
+- Fight: TANGLE message appears only after a card is staged ("tangled, the next cards cannot use their FREE line"). Good wording, but the status icon alone did not warn me. Severity 1.
+- A die the card cannot take: "no staged card can take this die" is clear. The card face does not show which colour die it needs at a glance. Severity 2.
+- Level up: sheet shows "MAX VITAE +0" before a point is placed, then +6; fine, but the COMMIT button sits mid-screen next to "keep deliberating"; clear. No problem.
+- Hazard: APPLY on a staged card with no die locks it for good, no warning. Expected a confirm or an unstage. Severity 3. shots/041. Fix: let APPLY without a die be undone before CONFIRM.
+- Delight: rest upgrade carousel shows before/after numbers clearly. Upgrade button is hold-to-confirm but only says HOLD; a single tap does nothing and gives no hint. Severity 1. shots/048.
+- Map: nothing shows which nodes one tap can reach, and the quest tracker gives no direction. Far taps say 'No road' or 'Walked already', sometimes nothing. Took many taps to route back toward the Lighthouse. SEEN shots 072-085, log 17:28-17:39. Severity 3. Fix: highlight adjacent nodes; arrow toward quest target; auto-walk cleared roads.
+- Smith/shop: price label (e.g. "3 SHILLINGS") under a button title read as part of the button; HONE button showed as "DONE" at phone size (font). SEEN shots/098. Severity 2.
+- Delight: village (rest, shop, smith) is clear and quick; upgrade preview shows number change.
+- Hazard timer (60s): little time to learn which die fits which card; unused die gave no hint why. SEEN shots/102-103. Severity 3. Fix: show allowed colour on the card slot; pause or lengthen first time.
+- Fight: the signature button has no confirm and no label of its effect; tapping it healed the foe (MERCY 13). Severity 3. SEEN shots/114. Fix: tooltip before spending.
+- Rest screen offers REST at full VITAE with no warning, though it restores nothing. SEEN log ~18:0x. Severity 2. Fix: grey out REST or say "restores 0".
+- Delight: relic reward card shows "Lane: Defender (while worn)" and what the slot gives up. Clear.
+- Return trip after the boss: about 12 single-node taps back to the River Bridge with nothing on the way. SEEN shots/137-140. Severity 2. Fix: auto-walk or fast travel on cleared road.
+- Delight: the far-bank closing text and the "Move to The Charcoal Wood?" prompt make a clear chapter end. SEEN shots/144-145.

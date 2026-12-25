@@ -1,0 +1,25 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,158,6,win,0,1,hand
+Coralback,1,11,158,155,7,win,0,1,hand
+Net-Mender,1,12,155,158,6,win,0,1,hand
+Coralback (Harbour Steps),1,13,158,158,8,win,0,1,hand
+Quay-Crab (Crane Quay),2,13,164,149,9,win,0,1,hand
+Net-Mender (Harbour Light Pier),2,14,149,160,6,win,0,1,hand
+The Wreck (hazard),2,14,162,161,1,fell short (77%),0,1,hand
+The Tithe-Collector (elite),2,14,161,164,12,win (Finish),0,1,hand
+Brine-Widow (Long Pier),4,14,176,176,7,win,0,1,hand
+Quay-Crab (South Fork),4,15,173,172,6,win,0,1,hand
+River Meadow (hazard),4,15,176,171,1,fell short (55%),0,1,hand
+Manor Road (hazard),5,15,177,174,1,fell short (53%),0,1,hand
+Bilge-Stalker (Bridge Approach),5,14,174,179,4,win,0,1,hand
+Brine-Widow (Town Gate),5,14,182,164,6,win (Spare),0,1,hand
+Back Lanes (hazard),5,14,164,160,1,fell short (66%),0,1,hand
+Coralback (Upper Town),5,14,160,179,7,win,0,1,hand
+Bilge-Stalker (Cliff Crossroads),6,15,182,175,9,win,0,1,hand
+The Glass-Boy (Lighthouse Path elite),6,15,188,186,9,win (Spare),0,1,hand
+Foothills (hazard),6,15,188,187,1,fell short (78%),0,1,hand
+The Tithe-Collector (Sea Cave elite),6,15,187,181,8,win,0,1,hand
+Clifftop chapel (hazard),7,15,187,175,1,fell short (0%),0,2,hand
+Net-Mender (Fishing Hamlet),7,15,175,136,9,win,0,1,hand
+Bilge-Stalker (Hamlet Rise),8,16,142,165,9,win,0,1,hand
+Tower Switchbacks (hazard),8,16,165,160,1,fell short (11%),0,2,hand

@@ -1,0 +1,19 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,152,5,win,1,low,hand
+Net-Mender,1,10,158,151,7,win,0,low,hand
+Quay-Crab,1,11,151,149,9,win,0,low,hand
+Net-Mender,1,11,151,149,5,win,1,low,hand
+The Tithe-Collector (elite),2,11,163,157,8,win,0,high,hand
+Brine-Widow,3,11,169,164,6,win,0,med,hand
+Coralback,3,12,170,163,4,win,0,low,hand
+Bilge-Stalker,4,12,171,147,5,win,0,med,hand
+Brine-Widow,4,13,154,141,8,win,0,med,hand
+Coralback,5,13,201,184,3,win,0,low,hand
+Bilge-Stalker,5,13,182,164,5,win,0,low,hand
+The Wrecker (elite),5,13,162,114,6,win,1,med,hand
+Coralback,6,13,100,108,2,win,0,low,hand
+Quay-Crab,6,13,110,121,4,win,0,low,hand
+Net-Mender,6,12,169,171,3,win,0,low,hand
+Bilge-Stalker,7,12,186,196,3,win,0,low,hand
+The Half-Taken (elite),7,12,199,223,5,win,0,med,hand
+The Saint Beneath (boss),7,12,235,103,13,win,0,med,hand

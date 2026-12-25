@@ -1,0 +1,17 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,154,5,"win (finish)",0,low,hand
+Coralback,1,11,154,155,9,win,0,low,hand
+Net-Mender,1,11,155,139,13,"win (finish)",0,low,hand
+Quay-Crab,1,13,158,149,8,win,0,low,hand
+Net-Mender,2,13,164,152,9,win,0,low,hand
+Coralback,2,13,146,140,7,win,0,low,hand
+Bilge-Stalker,2,14,159,152,8,win,0,low,hand
+Brine-Widow,3,15,165,150,11,win,0,low,hand
+Coralback,3,19,156,151,10,win,0,low,hand
+Bilge-Stalker,4,20,170,151,8,win,0,low,hand
+The Wrecker,4,21,171,173,10,win,0,med,hand
+Quay-Crab,6,23,176,174,8,win,0,low,hand
+Saltwick Swarm,6,26,171,178,11,win,0,low,hand
+The Glass-Boy,7,26,184,194,14,win,0,low,hand
+The Half-Taken (elite),9,21,201,180,5,win (finish),0,low,hand
+The Saint Beneath (boss),10,22,212,154,10,win,0,low,hand

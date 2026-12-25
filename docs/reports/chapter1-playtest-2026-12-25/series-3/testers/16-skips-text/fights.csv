@@ -1,0 +1,17 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,155,4,win,0,"BARNACLE landed",hand
+Quay-Crab,1,11,158,148,6,win,0,"BARNACLE landed; momentum broke",hand
+Coralback,1,11,148,155,6,win,0,"BARNACLE landed; danger move",hand
+Net-Mender,1,12,152,152,8,win,0,"TANGLE, BARNACLE landed",hand
+Quay-Crab,1,13,148,127,9,win,0,"BARNACLE, UNBROKEN WARD",hand
+Net-Mender,2,13,139,132,6,win,0,"TANGLE",hand
+Coralback,2,13,130,125,9,win,0,"3 BARNACLEs clog hand",hand
+Bilge-Stalker,2,13,125,130,12,win,0,"BRINE, WARD, LEECH race",hand
+Brine-Widow,3,13,142,165,9,win,0,"BRINE, danger",hand
+Coralback,3,13,166,175,14,win,0,"BARNACLE clog, danger",hand
+"Saltwick Swarm (elite L5)",4,13,194,181,6,win,0,medium,hand
+"Brine-Widow (Long Pier)",5,14,195,202,8,"win (spared)",0,none,hand
+"Bilge-Stalker (Cliff Crossroads)",5,15,202,196,7,win,0,none,hand
+"The Glass-Boy / The Wrecker (Lighthouse Path elite L7)",5,15,201,206,9,win,0,low,hand
+"The Wreckmaster (Keep Causeway elite L8)",7,15,230,213,8,win,0,low,hand
+"The Saint Beneath (chapter boss, 640)",8,15,242,196,19,win,0,medium,hand

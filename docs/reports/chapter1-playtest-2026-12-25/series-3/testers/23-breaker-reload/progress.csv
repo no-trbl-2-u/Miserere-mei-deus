@@ -1,0 +1,27 @@
+stop,level,health,money,deck,relics_and_gear
+Gallows Crossroads,1,158,6,10,"Suppliant's Ring, Opening Blade, Bracing Coat"
+Quay End,1,151,15,11,"Suppliant's Ring, Opening Blade, Bracing Coat"
+Crane Quay,1,151,24,11,"Suppliant's Ring, Opening Blade, Bracing Coat"
+Harbour Light Pier,2,163,33,11,"Suppliant's Ring, Opening Blade, Bracing Coat"
+The Wreck (hazard skipped by reload),2,163,33,11,"Suppliant's Ring, Opening Blade, Bracing Coat"
+The Moored Ship (rest lost to reload),2,163,33,11,"Suppliant's Ring, Opening Blade, Bracing Coat"
+The Sea Cave (elite),3,157,48,11,"Suppliant's Ring, Opening Blade, Bracing Coat (Flame Guard carried)"
+Fishermens Camp (step 1 turned in),3,169,48,11,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat (Flame Guard carried)"
+Long Pier,3,164,60,12,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat (Flame Guard carried)"
+Harbour Steps,4,175,72,12,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat (Flame Guard carried)"
+Bridge Approach,4,147,87,13,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat (Flame Guard carried)"
+Town Gate,4,141,102,13,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat (Flame Guard carried)"
+Harbour Town,4,193,59,13,"Suppliant's Ring, Ruby Signet, Opening Blade, Bracing Coat (Flame Guard carried)"
+Back Lanes,4,189,59,13,"same"
+Level 5 on map,5,201,85,13,"same; smithy upgrade lost to reload"
+"Cliff Crossroads",5,164,118,13,same
+"Cliff Road (rest, upgrade)",5,162,118,13,"Double-Edged+"
+Lighthouse Path (elite),5,100,139,13,"+ Elementalist's Brooch worn"
+Lighthouse (quest step 2),5,100,139,13,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, Elementalist's Brooch"
+Clifftop Chapel (hazard),6,100,139,13,"same; scarred -5 max"
+"Walled Manor (village)",6,169,127,12,"Siphoning Blade, Bracing Coat, Suppliant's Ring, Ruby Signet, Elementalist's Brooch"
+"Fishing Hamlet",7,186,145,12,same
+"Watchtower + Boat Sheds",7,196,199,12,"same; Bulwark Mace, Bloodward Mail in satchel"
+"West Cliff Road (rest, upgrade Reclaim)",7,199,199,12,same
+"Keep Causeway (elite spared)",7,222,235,12,same
+"Keep Gate (quest step 3)",7,222,235,12,"+ Mirror Brooch"

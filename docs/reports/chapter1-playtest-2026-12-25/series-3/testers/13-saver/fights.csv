@@ -1,0 +1,18 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab (Gallows Crossroads),1,10,158,158,6,win,0,"attacks small; one danger move",hand
+Coralback (Field Road),1,10,158,158,6,win,0,"minor; VULNERABLE and WARD 15 DANGER, never below 152",hand
+Net-Mender (Quay End),1,10,158,154,9,win,0,"easy; one accidental Rose Wrap cost 3 VITAE per turn",hand
+Coralback (Harbour Steps),1,11,158,155,10,win,0,"long but safe; Barnacle and UNBROKEN shed with a body die",hand
+Bilge-Stalker (Bridge Approach),2,11,164,164,9,win,0,"L5 foe; Rose Wrap played by misgrab once",hand
+Brine-Widow (Town Gate),2,11,164,164,11,win (spared),0,"L5; spared: +23 shillings, Siphon+",hand
+Quay-Crab (Crane Quay),2,10,164,164,8,win,0,"first turn all dice missed",hand
+Net-Mender (Harbour Light Pier),2,10,164,164,9,win,0,"level 3 gained",hand
+Brine-Widow (Long Pier),3,10,170,161,8,win,0,"",hand
+Saltwick Swarm (Sea Cave elite),3,10,170,170,8,win (spared),0,"LEECH 30 by the end; never below 161",hand
+Coralback (Upper Town),3,10,166,170,8,win,0,"Level 4; LEECH 16",hand
+Bilge-Stalker (Cliff Crossroads),4,10,176,176,9,win,0,"L6 foe; LEECH 30",hand
+The Wrecker (Lighthouse Path elite),4,10,176,163,9,win (spared),0,"240 HP; LEECH 48 by the end; got Bleeding Signet",hand
+The Half-Taken (Keep Causeway elite),4,10,176,176,9,win,0,"264 HP; LEECH 56; level 4->6",hand
+The Saint Beneath (boss, attempt 1),6,10,188,0,61,loss,0,"640 HP; healed by MEND; boss at 45 when Defeat shown; last view VITAE 188/188, cause not shown",hand
+The Saint Beneath (boss, attempt 2),6,10,188,0,60,loss,1,"boss 274 of 640; player 152 VITAE before last END; died on round 60",hand
+The Saint Beneath (boss, attempt 3),6,10,188,0,60,loss,2,"boss 110 of 640 on the last screen read; player 188 VITAE; died on the 60th END",hand

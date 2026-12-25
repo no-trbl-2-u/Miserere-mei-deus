@@ -1,0 +1,19 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Coralback,1,10,158,155,7,win,0,low,hand
+Net-Mender,1,10,158,158,4,fled (browser Back),0,low,hand
+Coralback,1,10,158,155,7,win,0,low,hand
+Bilge-Stalker,1,11,158,158,8,win,0,low,hand
+Brine-Widow,2,12,158,157,6,win,0,low,hand
+Coralback,2,12,157,154,9,win,0,low,hand
+Bilge-Stalker,3,13,158,148,13,win,0,low,hand
+Net-Mender,3,15,158,149,9,win,0,low,hand
+Bilge-Stalker,4,16,149,147,11,win,0,low,hand
+The Glass-Boy,4,16,147,154,14,"win lost by reload on mercy prompt, then withdrew",0,low,hand
+Net-Mender,4,16,147,148,8,win,0,low,hand
+Quay-Crab,4,16,158,155,12,win (spared),0,low,hand
+Quay-Crab,4,16,158,148,9,win,0,low,hand
+Quay-Crab,5,16,147,148,10,win,0,low,hand
+Net-Mender,5,16,157,149,14,win,0,low,hand
+Saltwick Swarm (elite),5,16,148,152,10,win (spared),0,low,hand
+The Wrecker (elite),5,16,152,158,11,win (spared),0,low,hand
+Brine-Widow,6,16,158,158,9,win,0,low,hand

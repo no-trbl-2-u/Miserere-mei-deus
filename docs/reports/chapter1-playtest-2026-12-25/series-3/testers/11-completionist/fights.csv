@@ -1,0 +1,20 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,148,8,win,0,"low: DANGER (skull) telegraphed twice, blocked with Ward; BARNACLE once",hand
+Quay-Crab,1,11,148,148,10,win,0,"none: thorns/ward skull turns blocked with Ward; all-miss turns x2",hand
+Coralback,1,14,142,145,9,win,0,"none: thorns + banked-die LEECH carried it",hand
+Net-Mender,1,15,146,148,9,win,0,"none: thorns + LEECH; DANGER (skull) blocked",hand
+Quay-Crab,2,17,160,160,6,win,0,"none",hand
+Net-Mender,2,17,159,152,8,win,0,"none",hand
+Coralback,2,17,143,158,9,win,0,"low: DANGER (skull) x1 blocked",hand
+Bilge-Stalker,3,17,160,173,8,win,0,"low: DANGER blocked, 2-card limit once",hand
+Brine-Widow,3,18,169,176,8,win,0,"none: full VITAE at end",hand
+Coralback,3,17,172,175,10,win,0,"none: full VITAE",hand
+Bilge-Stalker,4,17,188,188,7,win,0,"none: full VITAE",hand
+The Glass-Boy,4,17,175,198,11,win,0,"low: elite; lamp dark hid intents, never below 194 after turn 1",hand
+Net-Mender,6,17,200,206,11,win,0,"none: full VITAE",hand
+Bilge-Stalker,6,17,206,202,8,win,0,"none",hand
+Brine-Widow,6,17,200,206,8,win,0,"none",hand
+The Cave Choir,7,17,218,218,11,win,0,"low: elite; VITAE never under 213",hand
+The Glass-Boy elite (rematch on Lighthouse Path),8,17,217,205,8,win,0,"medium: elite 240; ended at 3 foe HP with a big attack shown",hand
+The Wreckmaster elite (Keep Causeway),9,18,226,236,7,win,0,"low: elite; VITAE never under 215",hand
+The Saint Beneath (boss),10,18,242,197,19,win,0,"medium: 640 HP; VITAE dipped to about 190, never near zero",hand

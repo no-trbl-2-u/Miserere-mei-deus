@@ -1,0 +1,18 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+"Quay-Crab",1,10,158,155,8,win,0,low,hand
+"Quay-Crab",1,11,158,158,4,"win (spared)",0,low,hand
+"Coralback",1,12,157,155,4,win,0,low,hand
+"Net-Mender",1,13,152,154,4,"win (finished)",0,low,hand
+"Quay-Crab (level 3)",1,14,145,155,4,win,0,low,hand
+"Coralback (level 4)",2,15,164,163,3,win,0,low,hand
+"Bilge-Stalker (level 5)",2,16,164,155,5,"win (finished)",0,low,hand
+"Brine-Widow (level 5)",2,16,158,158,6,win,0,low,hand
+"Coralback (level 5)",3,15,160,148,3,win,0,low,hand
+"Bilge-Stalker (level 6)",3,16,152,155,4,win,0,low,hand
+The Glass-Boy (elite),4,17,170,168,3,win,0,low,hand
+Net-Mender L6 (Fishing Hamlet),5,18,174,143,6,win,0,low,hand
+Bilge-Stalker L6 (Hamlet Rise),6,20,149,144,3,win,0,low,hand
+The Half-Taken (elite),6,19,183,183,2,win,0,low,hand
+Net-Mender spared (Harbour Light Pier),7,19,189,174,2,win,0,low,hand
+The Cave Choir (elite),7,19,189,169,2,win,0,low,hand
+The Wrecker (Lighthouse Path; stopped by order),8,19,175,?,1,unfinished,0,?,hand

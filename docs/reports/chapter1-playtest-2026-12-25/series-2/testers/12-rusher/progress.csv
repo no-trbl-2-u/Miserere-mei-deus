@@ -1,0 +1,31 @@
+stop,level,health,money,deck,relics_and_gear
+Gallows Crossroads (Quay-Crab),1,151/158,6,"Chosen opening deck, 10 cards","Suppliant's Ring, Opening Blade, Bracing Coat (confirmed on the satchel screen later)"
+Field Road (Coralback),1,158/158,?,"10 cards","unchanged"
+Quay End (Net-Mender),1,?,?,"10 cards",unchanged
+Crane Quay (Quay-Crab),2,160/164,?,"11 cards (+Draw the Fever); Heart 8",unchanged
+Harbour Light Pier (Net-Mender),2,?,?,"11 cards",unchanged
+The Wreck (hazard puzzle: fell short 62%),2,?,39,"11 cards; +Minor Healing Potion",unchanged
+Moored Ship (rest: upgraded Draw the Fever),2,154/164,39,"11 cards (Draw the Fever+)",unchanged
+Sea Cave (elite Saltwick Swarm),3,170/170,?,"11 cards; Draw the Fever+; Siphon upgrade attempted (to verify in next fight); Heart 9","Opening Blade, Bracing Coat, Suppliant's Ring; Healing potion"
+Fishermen's Camp (step 1 turned in),3,170/170,?,"11 cards","+Ruby Signet (worn)"
+Long Pier (Brine-Widow),4,?,72,"11 cards","unchanged + Ruby Signet; Heart +1"
+Pier End (cache: potion +8 shillings),4,?,80,"11 cards",unchanged
+Harbour Steps (Coralback),4,173/176,92,"11 cards",unchanged
+Bridge Approach (Bilge-Stalker),5,?,107,"11 cards","unchanged; Heart +1"
+Town Gate (Brine-Widow),5,179/182,122,"11 cards",unchanged
+Harbour Town (village: removed Ward, upgraded 2nd Draw the Fever, honed 9 die faces),5,182/182,85,"10 cards",unchanged
+Back Lanes (hazard puzzle: time ran out 56%),5,?,85,"10 cards; +1 Healing Potion",unchanged
+Upper Town (Coralback),5,179/182,100,"10 cards",unchanged
+Cliff Crossroads (Bilge-Stalker),6,?,118,"10 cards","unchanged; Heart +1"
+Cliff Road (rest: upgraded Rose Wrap),6,full,118,"10 cards (Rose Wrap+)",unchanged
+Lighthouse Path (elite Wrecker),7,194/194,145,"10 cards (Siphon++)","+Bulwark Mace worn (replaces Opening Blade); Heart 13"
+The Lighthouse (step 2),7,194/194,145,"10 cards","+The Paid Key, Siphoning Blade worn"
+South Fork (Quay-Crab),7,187/194,151,"10 cards",unchanged
+River Meadow (hazard: fell short 38%),8,?,151,"10 cards; +2 potions; scarred -5 max",unchanged
+Manor Road (hazard: 92%),8,?,151,"10 cards; +3 potions; scarred -5 max",unchanged
+Walled Manor (village: Rose Wrap++, tempered 3 dice, rest),8,189/189,125,"10 cards",unchanged
+West Cliff Road (rest: Blow+),8,195/200,125,"10 cards",unchanged
+Keep Causeway (elite Wreckmaster),9,202/205,152,"10 cards",unchanged
+Keep Gate (step 3),9,202/205,152,"10 cards","+Mirror Brooch worn"
+Sea Keep (boss The Saint Beneath),15,174/206,176,"10 cards",unchanged
+River Bridge (step 4 turned in: chapter end),15,?,176,"10 cards","+Scavenger's Coat (in satchel, not worn)"

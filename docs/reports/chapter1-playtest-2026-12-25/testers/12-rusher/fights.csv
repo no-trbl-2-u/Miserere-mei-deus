@@ -1,0 +1,15 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,158,5,win,0,low,hand
+Coralback,1,11,158,152,5,win,0,low,hand
+Net-Mender,1,11,152,145,6,win (spared),0,low,hand
+Quay-Crab (Crane Quay),1,11,145,142,6,win,0,low,hand
+Net-Mender (Harbour Light Pier),1,12,142,99,8,win,0,low,hand
+Coralback (Harbour Steps),2,12,111,110,6,win,0,low,hand
+Bilge-Stalker (Bridge Approach),2,13,110,91,6,win,0,low,hand
+Brine-Widow (Town Gate),2,13,91,102,6,win,0,low,hand
+Coralback (Upper Town),3,13,156,161,5,win,0,low,hand
+Bilge-Stalker (Cliff Crossroads),3,13,161,151,4,win,0,low,hand
+The Wrecker (elite),4,14,163,144,7,win,0,medium,hand
+Net-Mender (Fishing Hamlet),5,14,156,131,4,win,0,low,hand
+Bilge-Stalker (Hamlet Rise),6,14,143,123,4,win,0,low,hand
+The Wreckmaster (elite),6,15,218,162,9,win,0,low,hand

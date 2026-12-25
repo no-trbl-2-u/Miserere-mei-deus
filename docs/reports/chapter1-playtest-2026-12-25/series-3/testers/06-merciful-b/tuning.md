@@ -1,0 +1,14 @@
+# Tuning
+- Early normals are low danger: 5 fights, lowest HP about 136/158 after a fight (fights.csv rows 1-5). Easy.
+- Offer of Peace/Open Hand then Weight of Grace does 32-43 in one card at level 1-2 (fights 3, 5). Strong.
+- The first elite (Tithe-Collector, 147 VITAE) never got me below about 155/164 (fights.csv row 7). Very easy.
+- Word stacks to VULNERABLE 140% and RADIANCE/DEAL then one-shot 40+ (fight 10). Strong combo.
+- Level 5 normals (Bilge-Stalker, Brine-Widow 105) still never dropped me below about 150/170. No pressure so far in 10 fights.
+- Level 7 elite (240 VITAE, fights.csv The Wrecker) at player level 4: never below ~159/176. MERCY burst 52 + LEECH 14 removed 86 in one turn. Very easy.
+- Wrecker XP 126: levelled 4 to 6 in one fight.
+- Level 8 elite The Wreckmaster (264) at player level 6: 188/188 at the end (fights.csv). Very easy.
+- Boss The Saint Beneath (640) at player level 7: 8 rounds, lowest VITAE seen 176/188. Too easy for a chapter boss. No card choice felt risky.
+- Boss Barnacles (3 of 6 cards at times) were the only real pressure: dead hand, not damage.
+- Boss XP 1280 took level 7 to 14 in one fight (the other quest steps paid +20 XP). Looks far out of scale (GUESS, confidence 60, that it is unintended).
+- Both losses of the run were hazards, not fights; hazards were harder than any combat.
+- Money: 65-113 shillings unused late; little to spend it on except the smith.

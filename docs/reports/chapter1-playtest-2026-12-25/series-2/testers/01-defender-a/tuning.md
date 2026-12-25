@@ -1,0 +1,15 @@
+# Tuning
+- Fight 1 (Quay-Crab, L1): easy. 6 VITAE lost of 158 in 5 rounds. SEEN fights.csv row 1.
+- Fight 2 (Quay-Crab, L1): easy and long (7 rounds); THORNS made defence automatic. SEEN fights.csv row 2.
+- Rose Wrap+ PAID: THORNS only climbs and ends fights by itself at L1 while VITAE barely moves (L1 fights lose 3-6 VITAE). SEEN fights.csv rows 1-3. Reward pool: from fight 3 no Defender card was offered; one Defender offer in three rewards. SEEN shots/047.
+- Spiked Shell + Rose Wrap+ deals about 32 per enemy attack at level 2 with no further effort. SEEN log ~11:58.
+- Elite L5 at player L2 was not dangerous: VITAE ended higher than it started (Deep Well). SEEN fights.csv row 7.
+- With Heart 14 the THORNS engine is 7 per turn; fights 6-8 end in one Spiked Shell turn. Balance outlier. SEEN fights.csv rows 6-8.
+- Bilge-Stalker L5 (140 VITAE): 117 VITAE died to one enemy turn against Spiked Shell+ at THORNS 33. THORNS needs a cap, decay or WARD interaction. SEEN fights.csv row 10.
+- Overgrowth doubles an uncapped THORNS total: 27 -> 54 at L5; foe died without any card after it except one Fever. SEEN fights.csv row 11.
+- Hazards: 2 of 5 fell short mainly on my input speed under the 60 s clock (scripted pointer, not a human hand): not evidence on difficulty.
+- **Worst balance finding**: the level 7 elite Glass-Boy (240 VITAE) went 232 -> 0 on one enemy attack at THORNS 80 (Overgrowth x Spiked Shell x VULNERABLE 85%). Elite lasted 6 turns and dealt no meaningful damage. SEEN fights.csv row 14, shots of fight15.
+- Wreckmaster (elite L8, 264 VITAE) at player L7: 5 rounds, 2 VITAE lost. Too easy for a last gate. SEEN fights.csv row 15.
+- Saint Beneath (boss, 640 VITAE): 623 -> 161 on a single enemy attack (THORNS 116, Spiked Shell+ 2x, Word VULNERABLE). 10 rounds, VITAE never below 95 of 200. Too easy for this build; the THORNS total needs a cap. SEEN fights.csv row 16, shots/148, shots/149.
+- Barnacles were the boss's only real pressure: up to 7-8 dead cards in hand. Unfair only without a BODY die; GUESS whether a non-THORNS deck survives it. SEEN shots/150.
+- XP: the boss paid 1280 XP and took the player from level 8 to 15 at the end of the chapter, with no fight left to use it. SEEN shots/151, shots/152.

@@ -1,0 +1,28 @@
+stop,level,health,money,deck,relics_and_gear
+Gallows Crossroads,1,158/158,6,11,"Opening Blade, Bracing Coat, Suppliant's Ring"
+The Field Road,1,155/158,12,11,"Opening Blade, Bracing Coat, Suppliant's Ring"
+The Quay End,1,143/158,21,11,"Opening Blade, Bracing Coat, Suppliant's Ring"
+The Crane Quay,2,163/170,30,11,"Opening Blade, Bracing Coat, Suppliant's Ring"
+The Harbour Light Pier,2,155/170,44,11,"Opening Blade, Bracing Coat, Suppliant's Ring"
+The Wreck,2,155/170,56,11,"Opening Blade, Bracing Coat, Suppliant's Ring; 1 healing potion"
+The Moored Ship,2,155/170,56,11,"Opening Blade, Bracing Coat, Suppliant's Ring; 1 healing potion"
+The Sea Cave,3,154/170+,71,12,"Opening Blade, Bracing Coat, Suppliant's Ring; 1 healing potion"
+Fishermen Camp,3,170/176,71,12,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 1 healing potion"
+Town pier (Brine-Widow),3,153/176?,83,13,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 1 healing potion"
+Pier End,3,149/176,91,13,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 3 healing potions"
+Bridge Approach,4,139+/182?,136,13,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 3 healing potions"
+Harbour Town,4,182/182,83,10,"Opening Blade, Bracing Coat, Suppliant's Ring, Ruby Signet; 3 healing potions; dice honed"
+Upper Town battle,5,158/182,98,10 cards,Opening Blade; Bracing Coat; Suppliant's Ring; Ruby Signet
+Cliff Crossroads,5,177/188,125,10 cards,Opening Blade; Bracing Coat; Suppliant's Ring; Ruby Signet
+Clifftop Chapel hazard,5,165/183,125,10 cards,Greater Healing Potion gained; -12 VITAE; scar -5 max until rest
+Cliff Road rest (upgraded Blow),5,165/183,125,10 cards; Blow+,healing potions incl Greater
+Lighthouse Path elite,6,155/188,146,10 cards; BfB upgraded (max 15),Opening Blade; Bracing Coat; Suppliant's Ring; Ruby Signet; no Elementalist relic offered
+Lighthouse (quest step 2),6,163/194,146,10 cards,Siphoning Blade (worn); Opening Blade to satchel; Bracing Coat; Suppliant's Ring; Ruby Signet
+Fishing Hamlet battle,6,165/194,164,10 cards,Siphoning Blade; Bracing Coat; Suppliant's Ring; Ruby Signet
+Hamlet Rise battle,7,?,182,10 cards,level 7 (+1 Heart)
+Tower Switchbacks hazard (fell short 94%),7,194/194,182,10 cards,+1 Greater Healing Potion
+Old Watchtower cache,7,194/194,182,11 cards (+Raised Stakes),unchanged
+West Cliff Road rest (upgraded Ward),7,194/194,182,11 cards; Ward+,unchanged
+Keep Causeway elite,8,?,206,11 cards; BfB++,no relic offered
+Keep Gate (quest step 3),8,?,206,11 cards,Mirror Brooch worn (+5 Mind; REFLECT signature); Scavenger's Coat pending
+Sea Keep boss,15,89/194,230,11 cards,unchanged; boss dead

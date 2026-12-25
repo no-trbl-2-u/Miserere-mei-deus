@@ -1,0 +1,17 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,158,5,win,0,low,hand
+Coralback,1,11,158,157,5,win,0,low,hand
+Net-Mender,1,12,157,155,8,win,0,low,hand
+Quay-Crab,1,13,155,158,7,win,0,low,hand
+Net-Mender,2,14,164,160,10,win,0,low,hand
+The Tithe-Collector,2,14,162,150,13,win,0,medium,hand
+Brine-Widow,3,15,162,168,6,win,0,low,hand
+Coralback,4,15,174,178,5,win,0,low,hand
+Bilge-Stalker,4,15,174,181,10,win (spared),0,low,hand
+Brine-Widow,4,15,182,182,7,win,0,low,hand
+Quay-Crab,4,13,178,182,8,win,0,low,hand
+Coralback,5,13,182,188,4,win,0,low,hand
+Bilge-Stalker,5,13,180,188,5,win,0,low,hand
+The Glass-Boy,5,14,188,180,8,win,0,medium,hand
+The Half-Taken,6,14,186,194,7,win,0,low,hand
+The Saint Beneath,8,14,195,161,14,win,0,medium,hand

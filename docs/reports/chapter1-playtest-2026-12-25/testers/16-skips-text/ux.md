@@ -1,0 +1,20 @@
+# UX
+- [2] Fight: blank dice (empty circle) with "no die matches your hand" on turns 2, 3, 4 of the first fight. A skipper does not know what a blank face is or why. SEEN shots/006. Fix: label blank faces, or show odds.
+- [2] Fight: dragging a card up with no usable die plays it at once on some turns, on others it raises it with APPLY - FREE. Expected one behaviour. GUESS on the rule.
+- [1] Delight: free plays mean a bad roll is never a dead turn. SEEN fight 1.
+- [3] Fight: instant play on drag when no die is usable, hand re-fans under the finger, a fast tapper plays the wrong card (Rose Wrap, self-damage). SEEN shots/010. Fix: always raise and confirm.
+- [2] Fight 2: four blank dice on several turns in a row; the turn becomes "drag everything up". SEEN shots/011.
+- [2] "Tangled" blocks FREE lines; the red text is cut off on the raised card ("tangled, the next cards..."). SEEN shots/015.
+- [1] Delight: Spare/Finish choice and the per-card damage summary after a spare. SEEN shots/020, 021.
+- [2] Card fan re-arranges after every play and rotated cards overlap: a tap on a visible edge picks the neighbour. SEEN across fights 4-5.
+- [2] "Tangled" shows on the card as cut-off red text; the free button vanishes; a new player cannot tell which die is needed until trying. SEEN shots/015.
+- [2] Same foes repeat (Quay-Crab x2, Net-Mender x2 in five fights). SEEN fights.csv.
+- [2] Hazard "Wreck": the whole tutorial is 4 lines on an intro card; a 60 s timer starts right away. Card numbers (free pair, powered pair) have no labels; a skipper guesses. Cleared 27/27 with 27 s left. SEEN shots/025, 026.
+- [1] Delight: the hazard is tense and clear once the progress bar moves. SEEN.
+- [3] A player who skips text is told the last session "crashed" when nothing did. SEEN shots/038. Fix: do not report a rejected audio play() as a crash.
+- [3] Map: no legend or route to the objective. After "go down under the keep" nothing marks the keep; distant nodes do nothing when tapped, visited ones move you at once with no confirm. SEEN shots/037.
+- [3] Hazard "Back Lanes": the convert card (blank die to wild) plus per-card APPLY buttons are unexplained under a 60 s timer; a tap on a staged card takes it back. Ended 66%. SEEN shots/043, 044.
+- [3] Hazards 3 and 4 (River Meadow, Manor Road): staged cards count only after APPLY or a die; a negative card staged by mistake could not be taken back by tap or drag. Fell short 55% and 53%. SEEN shots/059, log 10:10-10:12.
+- [3] Blacksmith: each hone says "-3 shillings" and "Good", but nothing is bought until "Take them and go" (off screen) and "Pay and pocket them". Leaving by Back throws it all away with no warning. SEEN shots/062. Fix: warn on leave, pin the pay button.
+- [4] Keep Gate asks for a key; nothing I saw says who has it or where. The errand list still shows only "The Boat on the Rocks", not "The Saint Beneath". This ended the run. SEEN quest screen (shots/036 and the keepgate shot), shots/076. Fix: add the quest to Errands with the next step and a map marker.
+- [2] Map: tapping an unvisited node that is not adjacent does nothing, with no message; a visited adjacent node moves you with no confirm. Finding a road is trial and error. SEEN log 10:30-10:38.

@@ -1,0 +1,17 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,144,6,win,0,low,hand
+Coralback,1,10,144,156,5,win,0,low,hand
+"Net-Mender",1,11,156,156,9,win,0,low,hand
+"Quay-Crab (Crane Quay)",1,12,156,158,7,win,0,low,hand
+"Net-Mender (Harbour Light Pier)",2,12,159,163,7,win,0,low,hand
+"Brine-Widow (Long Pier)",2,13,169,166,8,win,0,low,hand
+"Coralback (Harbour Steps)",2,13,169,165,7,win,0,low,hand
+"Bilge-Stalker (Bridge Approach)",3,14,175,180,7,win,0,low,hand
+"Brine-Widow (Town Gate)",3,14,182,182,6,win,0,low,hand
+"Saltwick Swarm (elite, The Sea Cave)",4,14,194,194,6,win,0,medium,hand
+"Coralback (Upper Town), spared",5,15,196,197,7,win (spared),0,low,hand
+"Bilge-Stalker (Cliff Crossroads)",5,15,200,187,12,win,0,medium,hand
+"The Glass-Boy (elite, Lighthouse Path)",5,15,190,197,7,win,0,low,hand
+"Quay-Crab (South Fork)",6,16,212,212,5,win,0,low,hand
+"The Wreckmaster (elite, Keep Causeway)",7,15,219,224,9,win,0,low,hand
+"The Saint Beneath (boss, Sea Keep)",8,15,228,189,22,win,0,mid,hand

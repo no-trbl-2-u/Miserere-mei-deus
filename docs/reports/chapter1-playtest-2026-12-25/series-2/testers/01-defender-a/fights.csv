@@ -1,0 +1,17 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,152,5,win (killed by LEECH),0,low,hand
+Quay-Crab,1,11,158,155,7,win (LEECH tick; mercy check: Finish),0,none,hand
+Coralback,1,13,158,155,5,win (LEECH),0,none,hand
+Net-Mender,1,13,158,155,7,win (THORNS),0,none,hand
+Quay-Crab,1,13,158,150,9,win (THORNS),0,none,hand
+Net-Mender,2,14,150,129,8,win (THORNS),0,low,hand
+The Cave Choir (elite L5),3,14,157,161,10,win,0,low,hand
+Brine-Widow,3,14,170,161,7,win (THORNS 2x),0,none,hand
+Coralback,4,16,171,168,7,win (THORNS+LEECH),0,none,hand
+Bilge-Stalker,4,16,171,168,5,win (THORNS 2x),0,none,hand
+Brine-Widow,5,17,177,179,6,win (THORNS 68),0,none,hand
+Coralback,5,16,178,179,7,win (THORNS),0,none,hand
+Bilge-Stalker,5,16,178,179,6,win (THORNS),0,none,hand
+The Glass-Boy (elite L7),6,16,180,"179",6,win (THORNS 80 2x),0,none,hand
+The Wreckmaster (elite L8),7,16,193,191,5,win (THORNS),0,low,hand
+The Saint Beneath (boss L8),8,16,200,159,10,"win (THORNS 149)",0,medium,hand

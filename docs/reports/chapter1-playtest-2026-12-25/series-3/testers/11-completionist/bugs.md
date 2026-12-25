@@ -1,0 +1,7 @@
+# Bugs
+
+## B1 Hazard result says 0% of the goal with meters partly filled
+- Steps: Clifftop Chapel, stage Turn the Stones + Breakneck + Iron Grip, confirm. Expected: a percent matching Force filled. Actual: "0% OF THE GOAL" (shots/*hazard-result-clifftop-chapel). GUESS: percent is the lower of the two meters (Escape ended below goal); the screen does not say. Once.
+B2. Quest reward offers a weapon already worn. Steps: wear Siphoning Blade, arrive at The Lighthouse on quest "The Light He Saw". Expected: a different weapon or other pay. Actual: "PAYMENT FOR THE BREAKWATER: Siphoning Blade", with the line "Wearing this takes off Siphoning Blade, which returns to the satchel". Seen 1 of 1 (19:13 UTC). shots/150-reward-duplicate-siphoning-blade.webp. No page error seen.
+B3. "Previous session crashed" banner after a restart, though no crash was seen. Steps: play, then reload the app. Expected: no banner. Actual: banner "previous session crashed - view / copy report"; the report reads "UNHANDLED REJECTION: The play() request was interrupted by a call to pause()". The same error was logged several times during play (log.jsonl page-error lines). Seen on 1 of 1 reloads (19:27 UTC). No screenshot (cap reached).
+B4. WITHDRAWN (my error, not a blocker). I reported that the road to the Keep Gate would not open. The black road passes under the windmill node without joining it. It starts at the node east of the windmill; its first node ("The West Cliff Road") was off screen from there. Left as a UX finding (ux.md, "Keep road").

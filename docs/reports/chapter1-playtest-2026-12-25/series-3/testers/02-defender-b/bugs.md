@@ -1,0 +1,3 @@
+# Bugs
+(to confirm) Shed the Shell paid with a banked die: card left hand but the THORNS counter did not visibly rise (9 before and after), Quay-Crab fight at Crane Quay, log.jsonl ~17:1x. Hand also held two Barnacles. Not confirmed: discard count may have been zero.
+- (seen 3 of 3 elite upgrades: log ~17:25, ~17:5x, ~18:1x; shots/116) Elite reward, UPGRADE INSTEAD: releasing HOLD on the upgrade screen returned to the map and the same release opened the Book of Deeds (/memoir). Steps: elite win, UPGRADE INSTEAD, long-press HOLD 2.5s. Expected map. Actual memoir. log.jsonl around 17:25. Severity 1. Possibly the driver's release tapped the quest tracker under the button.

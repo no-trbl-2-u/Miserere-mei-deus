@@ -1,0 +1,19 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,155,7,win,0,"low: took little, foe slow to kill",hand
+Quay-Crab,1,11,155,155,6,win,0,"none: thorns and leech did the work",hand
+Coralback,1,12,153,155,4,win,0,"low: WARD 15 was the only obstacle",hand
+Net-Mender,1,13,158,158,3,win,0,"none: Weight of Grace hit 54",hand
+Coralback,2,14,164,161,4,win,0,"low: WARD 18; MERCY bursts solve it",hand
+Quay-Crab,2,15,161,161,3,win (spared),0,"none: MERCY burst",hand
+Net-Mender,2,15,164,150,6,win,0,"low: TANGLE and thorns cost little",hand
+Brine-Widow,2,16,150,157,3,win,0,"none: Weight of Grace+ 36, burst finished",hand
+The Cave Choir (elite),3,16,169,160,5,win,0,"medium: 30 percent DANGER never fired; MERCY loop killed first",hand
+Bilge-Stalker,4,17,172,156,4,win,0,"low: WARD 11 and Blood for Blood free line barely used",hand
+Brine-Widow,5,17,168,172,4,win,0,"low: MERCY burst did the work",hand
+Coralback,5,17,196,200,4,win,0,"none: VULNERABLE hit 403 percent",hand
+Bilge-Stalker,5,17,196,191,2,win,0,"none: Weight of Grace+ one-shot at VULNERABLE 338",hand
+The Wrecker (elite),6,17,203,189,3,win,0,"low: VULNERABLE plus MERCY burst; 286 VITAE gone in 3 rounds",hand
+Net-Mender (Fishing Hamlet),8,17,199,187,2,win,0,"none: 156 to 45 in one turn, Weight of Grace finisher",hand
+Bilge-Stalker (Hamlet Rise),8,18,187,168,3,win,0,"none: 105 in turn one; last 1 VITAE took two turns (no damage drawn)",hand
+"The Wreckmaster (elite, Keep Causeway)",8,17,211,201,2,win,0,"none: 286 gone in 2 rounds (VULNERABLE 196-266 + Grace burst)",hand
+"The Saint Beneath (Chapter 1 boss, 640)",9,18,227,97,8,win,0,"medium: ended at 97/236; MERCY bursts under VULNERABLE plus thorns 32 and reflect finished it",hand

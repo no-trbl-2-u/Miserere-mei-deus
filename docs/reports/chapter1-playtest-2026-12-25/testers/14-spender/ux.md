@@ -1,0 +1,27 @@
+- [2] Combat, dice: expected each die to name its stat. Saw four coloured cubes with icons only; holding a die shows nothing. I guessed red = heart and was refused ("only a HEART or WILD die can power Rose Wrap"). SEEN shots/017. Fix: label the die, or show its name on hold.
+- [3] Combat, dove button (bottom of the CONVICTION column, "4"): no label; holding it shows nothing; one tap spends 4 Conviction at once. Foe went 29 to 36 VITAE and got a status. SEEN shots/021. Fix: confirm step and a name.
+- [2] Card reward detail: text "Merciful trial card, Payoff sub-lane." reads as a developer note. SEEN shots/023. Fix: remove it from the player card.
+- [1] Map: tapping a node that is not a direct road does nothing, with no message. SEEN log ~08:53Z. Fix: a short "no road yet" preview.
+- Delight: the engraved art, the victory line about the claw and the buckle, the wrong-die message that says exactly which die is needed.
+- [2] Combat: TANGLE status is shown only as "# 1"; its meaning needs a long hold on a small icon (shots/034). The refusal message when dragging a card is clear.
+- [2] Momentum wheel: "MOMENTUM BROKEN" appears with no reason (card colour vs die colour is not explained at the moment it breaks).
+- [2] Spare or Finish: no hint of what either pays or costs (shots/035).
+- Delight: the mercy summary with damage by card and "Best card"; the closing line about the net.
+- [3] Combat with a second dice row (banked ghost dice): the drag-to-play zone moves to the very top; drags that worked before (to mid screen) do nothing and no hint says so (shots/044). The staged card then covers the foe's HP (shots/045). Fix: keep the drop zone in place.
+- [2] Momentum: the wheel counts the card corner colour, not the die colour; I learned it by trial over two fights.
+- [3] Map: a single tap on a cleared neighbouring node travels at once, while a new node asks "Travel here". I moved by accident. SEEN log ~09:3xZ. Fix: the same confirm step.
+- [1] Map: "This path is sealed. I will not say for how long." gives no hint what would open it.
+- Delight: the town. Inn, shop, forge in one screen, the forge shows the die faces and the before/after of each card.
+- [2] Forge: "UPGRADE A CARD" is a hold button ("HOLD") while everything else taps; the weapon trade also starts on a hold. SEEN shots/070. Fix: say "hold to work".
+- [1] Forge: confirmation steps repeat (hone, then "Good", then "Take them and go", then "Pay and pocket them"), payment only happens at the last one.
+- [3] Hazard: a 60 s timer starts on "FACE IT" for a system never explained before (cards with two numbers each, APPLY, LOCKED, die colours), and the intro card is small. A slow reader would lose it. SEEN shots/088. Fix: untimed first hazard, or start the timer on first drag.
+- Delight: the Wreck text and art; the CLEARED screen listing gains and "Nothing lost".
+- [3] Hazard: Read the Wind "CONVERT 1 ✕→◆" did nothing after APPLY; the X die stayed READY. Player cannot tell if apply or confirm triggers it. SEEN shots/096 run, log ~10:00Z. Fix: show when the effect fires.
+- [2] Combat: a tap on the END button is often swallowed and a second tap is needed (see bugs.md).
+- [2] Combat: after several turns, 5-7 dice plus a second row make it hard to tell which die is live without opening the image; dead dice are only dimmed (shots/048 onward).
+
+- Hazard result (shot 123, sev 2): "FELL SHORT 0% OF THE GOAL" although Force read 7/19; then lists GAINED XP and two potions. Expected the percent to match the meters. Fix: show per-meter progress.
+- Hazard card faces (shot 122, sev 3): two number rows with no words on the card say which is Force and which Escape; 60s clock runs while working it out. Fix: label the rows, pause the clock until the first drag.
+- Map (shots 119-120, sev 2): after zooming/panning I walked away from my target; no compass or list of quest sites. Fix: quest list with "show on map".
+
+- Hazard staging (sev 3): a card dragged by mistake shows "LOCKED" and cannot be returned; with a 60-75s clock and a fanned hand this loses the check. Fix: allow unstage until CONFIRM.

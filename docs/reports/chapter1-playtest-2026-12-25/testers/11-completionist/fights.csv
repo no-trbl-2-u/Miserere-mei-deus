@@ -1,0 +1,13 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,151,5,win,0,1,hand
+Quay-Crab,1,11,151,152,5,win,0,1,hand
+Coralback,1,13,148,153,4,win,0,1,hand
+Net-Mender,1,14,153,153,5,win,0,1,hand
+Coralback,2,15,165,170,4,win (spared),0,1,hand
+Bilge-Stalker,2,15,170,166,5,win,0,1,hand
+Brine-Widow,2,16,170,170,5,win,0,1,hand
+Coralback,3,16,176,176,3,win,0,1,hand
+Bilge-Stalker,3,16,176,176,5,win,0,1,hand
+Net-Mender,4,16,182,181,7,win,0,1,hand
+Bilge-Stalker,4,16,182,182,7,win,0,1,hand
+The Glass-Boy,5,17,188,193,6,win,0,2,hand

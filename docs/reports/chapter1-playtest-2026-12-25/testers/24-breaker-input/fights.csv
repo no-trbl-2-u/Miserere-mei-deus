@@ -1,0 +1,15 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Coralback,1,10,154,154,8,won,0,low,hand
+Bilge-Stalker,1,11,154,155,6,won,0,low,hand
+"The Glass-Boy (elite)",2,12,164,?,8,won,0,low,hand
+Brine-Widow,3,13,153,143,6,won,0,low,hand
+Bilge-Stalker (second),4,13,154,150,7,won,0,low,hand
+Coralback (second),4,14,154,171,9,won,0,low,hand
+Net-Mender,4,14,169,151,8,won,0,low,hand
+Coralback (third),5,14,143,137,12,won,0,low,hand
+Quay-Crab,5,14,131,119,14,won,0,low,hand
+"The Half-Taken (elite)",5,14,155,?,7,won,0,low,hand
+Quay-Crab (second),6,14,168,?,9,won,0,low,hand
+Net-Mender (second),6,14,125,?,8,won,0,low,hand
+"Saltwick Swarm (elite, spared)",7,14,166,?,?,won,0,low,hand
+"Brine-Widow (second, unfinished: stopped)",7,14,171,208,?,unfinished,0,low,hand

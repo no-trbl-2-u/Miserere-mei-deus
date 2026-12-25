@@ -1,0 +1,20 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,158,6,win,0,low,hand
+Coralback,1,10,158,152,5,win,0,low,hand
+Net-Mender,1,11,158,158,5,win,0,low,hand
+Coralback,1,12,158,158,9,win,0,low,hand
+Bilge-Stalker,2,12,164,164,9,win-spared,0,low,hand
+Brine-Widow,2,12,164,162,10,win,0,low,hand
+Coralback,2,13,158,164,10,win,0,low,hand
+Bilge-Stalker,3,14,170,170,12,win,0,low,hand
+The Glass-Boy (elite),3,15,170,168,19,win,0,low,hand
+Quay-Crab,5,17,182,188,6,win,0,low,hand
+Quay-Crab,5,17,188,188,8,win,0,low,hand
+Net-Mender,5,17,188,188,13,win-spared,0,low,hand
+The Wreckmaster (elite),5,16,177,183,14,win-spared,0,low,hand
+Saltwick Swarm (elite),5,16,175,188,11,win,0,low,hand
+Brine-Widow,6,17,194,194,11,win,0,low,hand
+The Glass-Boy (elite),7,17,206,206,10,win,0,low,hand
+The Wreckmaster (elite),8,17,218,218,11,win,0,low,hand
+The Saint Beneath (boss),9,17,230,236,17,unfinished-stalled,0,low,hand
+The Saint Beneath (boss retry),9,17,230,236,15,unfinished-stalled,1,low,hand

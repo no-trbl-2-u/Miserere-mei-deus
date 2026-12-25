@@ -1,0 +1,345 @@
+tester,foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+01-defender-a,Quay-Crab (L2),1,10,158,158,5,won (spared),0,very low: lowest VITAE seen 148; map shows 158 after,hand
+01-defender-a,Quay-Crab (L2),1,10,158,158,5,won (killed),0,very low: last combat read 153; map shows 158 after,hand
+01-defender-a,Coralback (L2),1,14,150/153,148/153,5,won (killed),0,very low: lowest VITAE seen 144,hand
+01-defender-a,Net-Mender (L3),1,14,148/153,149/153,6,won (killed),0,very low: lowest VITAE seen 148; TANGLE turn stopped free plays,hand
+01-defender-a,Coralback (L4),1,15,142/153,149/153,9,won (killed),0,"low: lowest VITAE seen 141; WARD 18 twice, MERCY bursts did the damage",hand
+01-defender-a,Bilge-Stalker (L5),2,15,160/170,163/170,7,won (killed),0,very low: lowest VITAE seen 155; 105 VITAE foe,hand
+01-defender-a,Brine-Widow (L5),2,15,161/170,170/170,8,won (killed),0,very low: lowest VITAE seen 158,hand
+01-defender-a,Coralback (L5),3,19,178/182,172/182,9,won (killed),0,very low: lowest VITAE seen 171; WARD 20 turns,hand
+01-defender-a,Bilge-Stalker (L6),3,20,172/182,179/182,6,won (killed),0,very low: lowest VITAE seen 173; 117 foe down in 6 turns with Bulwark Mace and THORNS,hand
+01-defender-a,The Wrecker (L7 ELITE),4,20,193/199,35/199,16,won (killed),0,high: VITAE fell to 35; Bait punishes ending a turn without GUARD and feeds it WARD if you keep GUARD; Scarred Resolve 165+ GUARD saved the run,hand
+01-defender-a,Quay-Crab (L3),5,20,111/206,102/206,9,won (killed),0,moderate: lowest VITAE seen 98,hand
+01-defender-a,Net-Mender (L3),5,21,91/206,94/206,7,won (killed),0,moderate: lowest VITAE seen 92; Draw the Fever + Scarred Resolve made 123 GUARD turn 1,hand
+02-defender-b,Quay-Crab,1,10,158,154,5,win,0,low,hand
+02-defender-b,Coralback,1,11,154,155,7,win,0,low,hand
+02-defender-b,Net-Mender,1,12,158,153,8,win,0,low,hand
+02-defender-b,"Quay-Crab (L3, Crane Quay)",1,13,153,158,6,win,0,low,hand
+02-defender-b,"Net-Mender (L3, Harbour Light Pier)",2,14,170,167,6,win,0,low,hand
+02-defender-b,"Coralback (L4, Harbour Steps)",2,14,170,167,8,win,0,low,hand
+02-defender-b,"Bilge-Stalker (L5, Bridge Approach)",2,15,170,169,7,win,0,low,hand
+02-defender-b,"Brine-Widow (L5, Town Gate)",3,16,182,168,7,win,0,low,hand
+02-defender-b,Back Lanes hazard (timed),3,16,168,164,1,loss,0,low,hand
+02-defender-b,"Coralback (L5, Upper Town)",3,16,164,141,8,win,0,low,hand
+02-defender-b,"Bilge-Stalker (L6, Cliff Crossroads)",4,16,153,170,7,win,0,low,hand
+02-defender-b,"The Wrecker (L7 elite, Lighthouse Path)",4,16,170,134,10,win,0,low,hand
+02-defender-b,Clifftop Chapel hazard (timed),5,16,146,134,1,loss,0,low,hand
+02-defender-b,The Wreck hazard (timed),5,16,134,134,1,win,0,low,hand
+02-defender-b,"Quay-Crab (L2, South Fork)",6,16,146,143,5,win,0,low,hand
+02-defender-b,River Meadow hazard (timed),6,17,143,138,1,loss,0,low,hand
+02-defender-b,Manor Road hazard (timed),6,17,138,132,1,loss,0,low,hand
+03-blood-price-a,"Quay-Crab (L2, 69)",1,10,158,158,5,win,0,low,hand
+03-blood-price-a,"Coralback (L2, 69)",1,10,158,158,5,win,0,low,hand
+03-blood-price-a,"Net-Mender (L3, 81)",1,11,158,155,7,win,0,low,hand
+03-blood-price-a,"Coralback (L4, 93)",1,12,155,158,7,win,0,low,hand
+03-blood-price-a,"Bilge-Stalker (L5, 105)",2,13,164,145,5,win,0,low,hand
+03-blood-price-a,"Brine-Widow (L5, 105)",2,13,145,151,5,win,0,low,hand
+03-blood-price-a,"Back-lane Coralback (Upper Town, L5, 105)",3,16,166,166,8,win,0,low,hand
+03-blood-price-a,"Bilge-Stalker (Cliff Crossroads, L6, 117)",3,16,166,146,6,win,0,low,hand
+03-blood-price-a,"Net-Mender (Fishing Hamlet, L6, 156)",4,17,152,131,7,win,0,low,hand
+03-blood-price-a,"Bilge-Stalker (Hamlet Rise, L6, 156)",4,18,131,139,6,win,0,low,hand
+03-blood-price-a,"The Wrecker (elite, L7, 240)",4,21,158,114,10,win,0,medium,hand
+03-blood-price-a,"Quay-Crab (Crane Quay, L3, 108)",6,22,126,120,7,win,0,low,hand
+03-blood-price-a,"Quay-Crab (South Fork, L2, 92)",6,22,120,83,7,win,0,medium,hand
+04-blood-price-b,Quay-Crab,1,10,158,155,5,won (spared),0,low,hand
+04-blood-price-b,Coralback,1,10,158,155,5,won (killed),0,low,hand
+04-blood-price-b,Net-Mender,1,11,158,149,6,won (killed),0,low,hand
+04-blood-price-b,Quay-Crab (2nd),1,11,149,151,5,won (killed),0,low,hand
+04-blood-price-b,Net-Mender (2nd),1,12,151,154,6,won (killed),0,low,hand
+04-blood-price-b,Coralback (2nd),2,13,165,170,6,won (killed),0,low,hand
+04-blood-price-b,The Cave Choir (elite),2,14,170,170,6,won (killed),0,low,hand
+04-blood-price-b,Brine-Widow,3,15,182,179,4,won (killed),0,low,hand
+04-blood-price-b,Quay-Crab (South Fork),4,16,180,182,5,won (killed),0,low,hand
+04-blood-price-b,The Half-Taken (elite),4,17,185,172,5,won (killed),0,medium,hand
+04-blood-price-b,Bilge-Stalker,5,18,187,201,6,won (killed),0,low,hand
+04-blood-price-b,Brine-Widow (2nd),6,19,218,214,6,won (killed),0,low,hand
+04-blood-price-b,Coralback (Upper Town),6,18,212,210,3,won (killed),0,low,hand
+04-blood-price-b,Bilge-Stalker (Cliff Crossroads),6,18,198,199,8,won (killed),0,low,hand
+04-blood-price-b,The Wrecker (elite),7,18,212,203,5,won (killed),0,medium,hand
+04-blood-price-b,The Wreckmaster (elite),8,19,213,227,8,won (killed),0,medium,hand
+04-blood-price-b,The Saint Beneath (boss),9,?,241,0,?,lost,0,high,hand
+05-merciful-a,Quay-Crab (L2 69),1,10,158,157,?,win,0,1,hand
+05-merciful-a,Quay-Crab (L2 69),1,11,158,147,?,win,0,1,hand
+05-merciful-a,Coralback (L2 69),1,13,141,158,?,win,0,1,hand
+05-merciful-a,Net-Mender (L3 81),1,14,158,155,?,win,0,2,hand
+05-merciful-a,Coralback (L2 93),2,15,158,155,?,win,0,1,hand
+05-merciful-a,Bilge-Stalker (L5 105),2,16,162,161,?,win,0,2,hand
+05-merciful-a,Brine-Widow (L5 105),2,17,161,164,?,win,0,1,hand
+05-merciful-a,Coralback (L5 105),3,18,166,170,?,win,1,3,hand
+05-merciful-a,Bilge-Stalker (L5 117),3,19,170,170,?,win,0,2,hand
+05-merciful-a,The Wrecker (elite 240),4,20,164,113,?,win (spared),0,4,hand
+05-merciful-a,Quay-Crab (L? 108),4,20,167,?,?,unfinished (stopped by parent session),0,?,hand
+06-merciful-b,Quay-Crab,1,10,158,150,6,spared,0,low,hand
+06-merciful-b,Coralback,1,10,158,155,6,won,0,low,hand
+06-merciful-b,Net-Mender,1,11,155,148,6,won,0,low,hand
+06-merciful-b,Coralback (Harbour Steps),1,12,148,145,5,won,0,low,hand
+06-merciful-b,Bilge-Stalker,1,13,145,154,6,won,0,low,hand
+06-merciful-b,Quay-Crab (Crane Quay),2,15,160,161,4,spared,0,low,hand
+06-merciful-b,Net-Mender (Harbour Light Pier),2,15,161,150,6,won,0,low,hand
+06-merciful-b,Brine-Widow (Town Gate),2,17,149,129,7,won,0,low,hand
+06-merciful-b,Coralback (Upper Town),3,16,166,166,8,won,0,low,hand
+06-merciful-b,Bilge-Stalker (Cliff Crossroads),3,17,166,158,15,won,0,low,hand
+06-merciful-b,The Wrecker (Lighthouse Path elite),4,18,146,156,12,won,0,low,hand
+06-merciful-b,Net-Mender (Fishing Hamlet),5,19,168,121,13,won,0,low,hand
+06-merciful-b,Bilge-Stalker (Hamlet Rise),6,20,127,161,7,won,0,low,hand
+07-elementalist-a,Quay-Crab,1,10,158,154,5,win (spared),0,low,hand
+07-elementalist-a,Coralback,1,10,158,155,5,win,0,low,hand
+07-elementalist-a,Net-Mender,1,11,158,150,7,win,0,low,hand
+07-elementalist-a,Coralback,1,12,154,157,7,win,0,low,hand
+07-elementalist-a,Bilge-Stalker,1,12,158,158,5,win,0,low,hand
+07-elementalist-a,Brine-Widow,2,13,170,166,8,win,0,low,hand
+07-elementalist-a,Coralback,2,12,165,167,7,win,0,low,hand
+07-elementalist-a,Bilge-Stalker,3,12,174,179,6,win,0,low,hand
+07-elementalist-a,The Glass-Boy (elite),3,12,182,181,9,win,0,low,hand
+07-elementalist-a,Net-Mender,5,12,206,201,7,win,0,low,hand
+07-elementalist-a,Bilge-Stalker,5,12,199,205,8,win,0,low,hand
+07-elementalist-a,Quay-Crab,6,13,198,200,6,win (spared),0,low,hand
+07-elementalist-a,Net-Mender,6,13,195,201,7,win,0,low,hand
+07-elementalist-a,Quay-Crab,6,13,191,189,6,win,0,low,hand
+08-elementalist-b,Quay-Crab,1,10,158,153,6,win,0,low,hand
+08-elementalist-b,Coralback,1,11,158,152,6,win,0,low,hand
+08-elementalist-b,Net-Mender,1,12,158,152,7,win,0,low,hand
+08-elementalist-b,Coralback (lvl 4),1,12,158,146,11,win,0,low,hand
+08-elementalist-b,Bilge-Stalker (lvl 5),2,10,157,164,10,win,0,low,hand
+08-elementalist-b,Brine-Widow (lvl 5),2,10,164,157,13,win (Finish),0,low,hand
+08-elementalist-b,Coralback (lvl 5),3,10,163,162,7,win (Spare),0,low,hand
+08-elementalist-b,Bilge-Stalker (lvl 6),3,10,165,165,8,win,0,low,hand
+08-elementalist-b,The Glass-Boy (elite lvl 7),3,10,165,170,11,win,0,low,hand
+08-elementalist-b,Quay-Crab (lvl 3),5,10,182,179,6,win,0,low,hand
+08-elementalist-b,Net-Mender (lvl 3),5,10,171,170,7,win,0,low,hand
+08-elementalist-b,Quay-Crab (lvl 2),5,10,170,170,6,win,0,low,hand
+08-elementalist-b,The Half-Taken (elite lvl 8),5,11,167,160,8,win,0,low,hand
+08-elementalist-b,Brine-Widow (lvl 4),7,11,172,191,6,win,0,low,hand
+09-cautious,Quay-Crab,1,10,158,158,?,win,0,low,hand
+09-cautious,Coralback,1,11,158,158,?,win,0,low,hand
+09-cautious,Net-Mender,1,12,155,155,?,win,0,low,hand
+09-cautious,Coralback,1,13,155,148,?,win,0,low,hand
+09-cautious,Bilge-Stalker,2,13,160,162,?,win,0,low,hand
+09-cautious,Brine-Widow,2,13,162,152,?,win,0,low,hand
+09-cautious,Coralback,3,13,178,163,?,win,0,low,hand
+09-cautious,Bilge-Stalker,3,13,163,180,?,win,0,low,hand
+09-cautious,Net-Mender,4,13,192,164,?,win,0,low,hand
+09-cautious,Bilge-Stalker,4,14,164,184,?,win,0,low,hand
+09-cautious,The Wrecker,4,16,184,169,?,win,0,low,hand
+09-cautious,Quay-Crab,6,16,203,164,?,win,0,low,hand
+09-cautious,Net-Mender,6,16,164,139,?,win,0,low,hand
+09-cautious,The Half-Taken,6,16,164,195,?,win,0,low,hand
+10-reckless,Quay-Crab,1,?,158,155,?,win,0,1,hand
+10-reckless,Coralback,1,?,?,?,?,win,0,1,hand
+10-reckless,Net-Mender,1,?,?,?,?,win,0,1,hand
+10-reckless,Quay-Crab,1,?,?,?,?,win,0,1,hand
+10-reckless,Net-Mender,2,?,?,?,?,win,0,1,hand
+10-reckless,Saltwick Swarm (elite),2,?,?,?,?,win,0,2,hand
+10-reckless,Brine-Widow,3,?,?,?,?,win,0,1,hand
+10-reckless,Coralback (Harbour Steps),3,?,?,?,?,win,0,1,hand
+10-reckless,Bilge-Stalker,3,?,?,?,?,win,0,1,hand
+10-reckless,Brine-Widow (Town Gate),3,?,?,?,?,win,0,1,hand
+10-reckless,Quay-Crab (South Fork),4,?,?,?,?,win,0,1,hand
+10-reckless,The Half-Taken (elite),4,?,164,163,?,win,0,2,hand
+10-reckless,Coralback (Upper Town),4,?,?,?,?,win,0,1,hand
+10-reckless,Bilge-Stalker (Cliff Crossroads),4,?,168,?,?,win,0,1,hand
+10-reckless,The Glass-Boy (elite),5,?,183,?,?,win,0,2,hand
+10-reckless,The Saint Beneath (boss),6,?,238,?,?,unfinished: stopped by order,0,?,hand
+11-completionist,Quay-Crab,1,10,158,151,5,win,0,1,hand
+11-completionist,Quay-Crab,1,11,151,152,5,win,0,1,hand
+11-completionist,Coralback,1,13,148,153,4,win,0,1,hand
+11-completionist,Net-Mender,1,14,153,153,5,win,0,1,hand
+11-completionist,Coralback,2,15,165,170,4,win (spared),0,1,hand
+11-completionist,Bilge-Stalker,2,15,170,166,5,win,0,1,hand
+11-completionist,Brine-Widow,2,16,170,170,5,win,0,1,hand
+11-completionist,Coralback,3,16,176,176,3,win,0,1,hand
+11-completionist,Bilge-Stalker,3,16,176,176,5,win,0,1,hand
+11-completionist,Net-Mender,4,16,182,181,7,win,0,1,hand
+11-completionist,Bilge-Stalker,4,16,182,182,7,win,0,1,hand
+11-completionist,The Glass-Boy,5,17,188,193,6,win,0,2,hand
+12-rusher,Quay-Crab,1,10,158,158,5,win,0,low,hand
+12-rusher,Coralback,1,11,158,152,5,win,0,low,hand
+12-rusher,Net-Mender,1,11,152,145,6,win (spared),0,low,hand
+12-rusher,Quay-Crab (Crane Quay),1,11,145,142,6,win,0,low,hand
+12-rusher,Net-Mender (Harbour Light Pier),1,12,142,99,8,win,0,low,hand
+12-rusher,Coralback (Harbour Steps),2,12,111,110,6,win,0,low,hand
+12-rusher,Bilge-Stalker (Bridge Approach),2,13,110,91,6,win,0,low,hand
+12-rusher,Brine-Widow (Town Gate),2,13,91,102,6,win,0,low,hand
+12-rusher,Coralback (Upper Town),3,13,156,161,5,win,0,low,hand
+12-rusher,Bilge-Stalker (Cliff Crossroads),3,13,161,151,4,win,0,low,hand
+12-rusher,The Wrecker (elite),4,14,163,144,7,win,0,medium,hand
+12-rusher,Net-Mender (Fishing Hamlet),5,14,156,131,4,win,0,low,hand
+12-rusher,Bilge-Stalker (Hamlet Rise),6,14,143,123,4,win,0,low,hand
+12-rusher,The Wreckmaster (elite),6,15,218,162,9,win,0,low,hand
+13-saver,Quay-Crab,1,?,158,158,6,win,0,none: never below 148/158,hand
+13-saver,Quay-Crab,1,?,158,158,7,win,0,none: low 147/158,hand
+13-saver,Coralback,1,?,158,158,8,win,0,none: full VITAE,hand
+13-saver,Net-Mender,1,?,156,158,7,win,0,low: min 148/158,hand
+13-saver,Quay-Crab,1,?,158,147,11,win (spared),0,low: VITAE 147/158 after,hand
+13-saver,Net-Mender,1,?,147,148,13,win,0,none,hand
+13-saver,Coralback,2,?,148,155,16,win,0,none,hand
+13-saver,Bilge-Stalker,3,?,152,158,14,win,0,none,hand
+13-saver,Brine-Widow,3,?,158,153,13,win,0,none,hand
+13-saver,Coralback,3,?,154,0,about 45,defeat (hand locked with Barnacles),0,fatal,hand
+13-saver,Coralback,3,?,121,139,11,win (rematch),1,low: VITAE 113/158,hand
+13-saver,Bilge-Stalker,4,?,150,146,13,win,1,none,hand
+13-saver,Net-Mender,4,?,154,140,14,win,1,none,hand
+13-saver,Bilge-Stalker,5,?,147,150,10,win,1,none,hand
+13-saver,The Wrecker (elite),5,?,132,147,22,win,1,low: VITAE 129/158,hand
+14-spender,Quay-Crab,1,10,158,158,5,win,0,low,hand
+14-spender,Coralback,1,11,158,149,6,win,0,low,hand
+14-spender,Net-Mender,1,12,149,155,5,spared (win),0,low,hand
+14-spender,Coralback (L4),1,12,158,144,6,win,0,low,hand
+14-spender,Bilge-Stalker,1,14,144,146,4,win,0,low,hand
+14-spender,Brine-Widow,2,15,146,148,6,win,0,low,hand
+14-spender,Quay-Crab (L3),2,15,156,147,6,win,0,low,hand
+14-spender,Net-Mender (L3) second,3,15,150,152,6,win,0,low,hand
+14-spender,Quay-Crab (South Fork),3,15,149,154,6,win,0,low,hand
+14-spender,Coralback (L5),3,15,142,?,7,win,0,low,hand
+14-spender,Bilge-Stalker (L6),4,16,152,143,8,win,0,low,hand
+14-spender,The Glass-Boy (elite L7),4,16,146,?,9,win,0,low,hand
+14-spender,The Half-Taken (elite L8),5,16,130,138,6,win,0,low,hand
+15-new-to-deckbuilders,Quay-Crab,1,10,158,155,5,win,0,low,hand
+15-new-to-deckbuilders,Quay-Crab,1,11,155,154,5,win,0,low,hand
+15-new-to-deckbuilders,Coralback,1,12,154,?,5,win (spared),0,low,hand
+15-new-to-deckbuilders,Net-Mender,1,12,158,155,5,win,0,low,hand
+15-new-to-deckbuilders,Quay-Crab,1,12,157,155,6,win,0,low,hand
+15-new-to-deckbuilders,Coralback,2,13,170,167,6,win,1,stuck first try,hand
+15-new-to-deckbuilders,Bilge-Stalker,2,14,170,?,7,win,0,low,hand
+15-new-to-deckbuilders,Brine-Widow,2,14,170,?,7,win,0,low,hand
+15-new-to-deckbuilders,Coralback,3,14,175,180,8,win,0,low,hand
+15-new-to-deckbuilders,Bilge-Stalker,3,14,182,175,5,win,0,low,hand
+15-new-to-deckbuilders,The Wrecker (elite),4,14,175,182,12,win,0,low,hand
+15-new-to-deckbuilders,Net-Mender,5,14,182,182,7,win (spared),0,low,hand
+15-new-to-deckbuilders,The Half-Taken (elite),5,14,182,178,9,win (spared),0,low,hand
+16-skips-text,Quay-Crab,1,?,158,155,8,won,0,low,hand
+16-skips-text,Coralback,1,?,158,158,?,won,0,low,hand
+16-skips-text,Net-Mender,1,?,158,155,?,won,0,low,hand
+16-skips-text,Quay-Crab (Crane Quay),1,?,152,149,?,spared,0,low,hand
+16-skips-text,Net-Mender (Harbour Light Pier),1,?,149,152,?,won,0,low,hand
+16-skips-text,The Wreck (hazard),2,?,152,?,?,cleared,0,low,hand
+16-skips-text,Coralback (Harbour Steps),2,?,158,158,?,spared,0,low,hand
+16-skips-text,Bilge-Stalker,2,?,158,158,?,won,0,low,hand
+16-skips-text,Brine-Widow,2,?,158,153,?,won,0,low,hand
+16-skips-text,Back Lanes (hazard),3,?,156,?,?,fell short,0,low,hand
+16-skips-text,Quay-Crab (South Fork),3,?,158,152,?,won,0,low,hand
+16-skips-text,River Meadow (hazard),3,?,158,153,?,fell short,0,low,hand
+16-skips-text,Manor Road (hazard),3,?,153,150,?,fell short,0,low,hand
+16-skips-text,The Half-Taken (elite),3,?,150,136,~22,won,0,low,hand
+16-skips-text,Foothills (hazard),5,?,136,136,?,fell short,0,low,hand
+17-genre-expert,Quay-Crab,1,10,158,155,8,win,0,low,hand
+17-genre-expert,Quay-Crab,1,11,158,158,4,win (spared),0,low,hand
+17-genre-expert,Coralback,1,12,157,155,4,win,0,low,hand
+17-genre-expert,Net-Mender,1,13,152,154,4,win (finished),0,low,hand
+17-genre-expert,Quay-Crab (level 3),1,14,145,155,4,win,0,low,hand
+17-genre-expert,Coralback (level 4),2,15,164,163,3,win,0,low,hand
+17-genre-expert,Bilge-Stalker (level 5),2,16,164,155,5,win (finished),0,low,hand
+17-genre-expert,Brine-Widow (level 5),2,16,158,158,6,win,0,low,hand
+17-genre-expert,Coralback (level 5),3,15,160,148,3,win,0,low,hand
+17-genre-expert,Bilge-Stalker (level 6),3,16,152,155,4,win,0,low,hand
+17-genre-expert,The Glass-Boy (elite),4,17,170,168,3,win,0,low,hand
+17-genre-expert,Net-Mender L6 (Fishing Hamlet),5,18,174,143,6,win,0,low,hand
+17-genre-expert,Bilge-Stalker L6 (Hamlet Rise),6,20,149,144,3,win,0,low,hand
+17-genre-expert,The Half-Taken (elite),6,19,183,183,2,win,0,low,hand
+17-genre-expert,Net-Mender spared (Harbour Light Pier),7,19,189,174,2,win,0,low,hand
+17-genre-expert,The Cave Choir (elite),7,19,189,169,2,win,0,low,hand
+17-genre-expert,The Wrecker (Lighthouse Path; stopped by order),8,19,175,?,1,unfinished,0,?,hand
+18-reads-everything,Quay-Crab,1,10,158,152,6,win,0,low,hand
+18-reads-everything,Coralback,1,11,152,155,9,win,0,low,hand
+18-reads-everything,Net-Mender,1,12,155,158,7,win,0,low,hand
+18-reads-everything,Coralback (Harbour Steps),1,12,158,158,6,win,0,low,hand
+18-reads-everything,Bilge-Stalker,2,13,170,167,5,win,0,low,hand
+18-reads-everything,Brine-Widow (spared),2,14,167,170,7,win,0,low,hand
+18-reads-everything,"Coralback (Upper Town, finished)",2,14,166,170,9,win,0,low,hand
+18-reads-everything,Bilge-Stalker (Cliff Crossroads),3,15,182,178,6,win,0,low,hand
+18-reads-everything,"The Glass-Boy (elite, Lighthouse Path)",3,15,178,180,9,win,0,low,hand
+18-reads-everything,Quay-Crab (Crane Quay; spared),5,16,206,195,6,win,0,low,hand
+18-reads-everything,Net-Mender (Harbour Light Pier),5,16,195,203,7,win,0,low,hand
+18-reads-everything,Quay-Crab (South Fork),5,16,197,201,8,win,0,low,hand
+19-small-phone,Quay-Crab,1,10,158,150,7,win,0,low,hand
+19-small-phone,Coralback,1,11,150,141,7,win,0,low,hand
+19-small-phone,Net-Mender,1,12,143,134,11,win,0,low,hand
+19-small-phone,Coralback,1,13,134,116,9,win,0,low,hand
+19-small-phone,Bilge-Stalker,2,14,123,117,11,win,0,low,hand
+19-small-phone,Brine-Widow,2,15,119,99,12,win (spared),0,low,hand
+19-small-phone,Coralback,2,14,134,160,13,win,0,low,hand
+19-small-phone,Bilge-Stalker,3,15,158,159,6,win,0,low,hand
+19-small-phone,The Wrecker (elite),3,14,162,159,12,win,0,low,hand
+19-small-phone,Quay-Crab,5,16,182,180,?,win,0,low,scripted
+19-small-phone,Net-Mender,5,16,170,182,8,win,0,low,hand
+19-small-phone,Quay-Crab,5,16,177,177,9,win,0,low,hand
+20-readability,Quay-Crab,1,10,158,155,5,win,0,low,hand
+20-readability,Coralback,1,11,152,158,5,win,0,low,hand
+20-readability,Net-Mender,1,11,158,155,8,win,0,low,hand
+20-readability,Coralback (Harbour Steps),1,11,158,158,6,win,0,low,hand
+20-readability,Bilge-Stalker,2,12,170,170,6,win,0,low,hand
+20-readability,Brine-Widow,2,12,170,170,7,win,0,low,hand
+20-readability,Coralback (Upper Town),3,11,178,182,5,win,0,low,hand
+20-readability,Bilge-Stalker (Cliff Crossroads),3,11,182,174,5,win,0,low,hand
+20-readability,The Wrecker (elite),4,11,194,180,9,win,0,medium,hand
+20-readability,Quay-Crab (Crane Quay),5,13,193,206,5,win,0,low,hand
+20-readability,Net-Mender (Light Pier),5,13,206,206,5,win,0,low,hand
+20-readability,Tithe-Collector (elite),5,13,204,206,8,win,0,low,hand
+20-readability,The Wrecker (elite; respawned),6,13,218,218,7,win,0,low,hand
+20-readability,Quay-Crab (South Fork),6,13,218,218,4,win,0,low,hand
+21-navigation,Quay-Crab,1,10,158,155,6,win,0,low,hand
+21-navigation,Coralback,1,11,158,155,6,win,0,low,hand
+21-navigation,Net-Mender,1,11,158,147,7,win,0,low,hand
+21-navigation,Coralback,1,11,134,154,8,win,0,low,hand
+21-navigation,Bilge-Stalker,2,11,154,157,6,win,0,low,hand
+21-navigation,Brine-Widow,2,12,169,165,7,win,0,low,hand
+21-navigation,Quay-Crab,3,12,182,176,5,win,0,low,hand
+21-navigation,Net-Mender,3,12,182,179,5,win,0,low,hand
+21-navigation,The Wreck (hazard),3,12,176,174,1,fell short 59%,0,low,hand
+21-navigation,Brine-Widow,3,12,174,179,6,win,0,low,hand
+21-navigation,Quay-Crab,4,12,194,187,5,win,0,low,hand
+21-navigation,River Meadow (hazard),4,12,194,187,1,fell short 44%,0,low,hand
+21-navigation,Manor Road (hazard),4,12,187,187,1,cleared 13/13,0,low,hand
+21-navigation,Back Lanes (hazard),4,11,189,182,1,fell short 38%,0,low,hand
+21-navigation,Coralback,4,11,182,177,5,win,0,low,hand
+21-navigation,Bilge-Stalker,4,11,184,181,6,win,0,low,hand
+21-navigation,The Wrecker (elite),5,11,196,213,9,win,0,medium,hand
+21-navigation,Net-Mender,6,11,218,198,6,spared,0,low,hand
+21-navigation,Bilge-Stalker,6,11,198,210,6,win,0,low,hand
+21-navigation,Tower Switchbacks (hazard),6,11,218,213,1,fell short 11%,0,low,hand
+21-navigation,Clifftop Chapel (hazard),7,12,225,214,1,fell short 5%,0,low,hand
+21-navigation,Saltwick Swarm (elite),7,12,214,220,5+,unfinished (stopped by parent; foe 1 of 196),0,low,hand
+22-cards-and-shop,Quay-Crab,1,10,158,148,6,win,0,low,hand
+22-cards-and-shop,Coralback,1,11,148,155,7,win,0,low,hand
+22-cards-and-shop,Net-Mender,1,12,155,151,6,win,0,low,hand
+22-cards-and-shop,Coralback (L4),1,13,151,155,6,win,0,low,hand
+22-cards-and-shop,Bilge-Stalker,2,14,164,158,5,win,0,low,hand
+22-cards-and-shop,Brine-Widow,2,14,164,148,6,win,0,low,hand
+22-cards-and-shop,Quay-Crab (L3),2,13,164,161,4,win,0,low,hand
+22-cards-and-shop,Net-Mender,2,13,164,163,6,win,0,low,hand
+22-cards-and-shop,Saltwick Swarm (elite),3,13,169,170,5,win,0,low,hand
+22-cards-and-shop,Brine-Widow (L4),4,14,176,175,5,win,0,low,hand
+22-cards-and-shop,Coralback (L5),4,13,171,176,6,win,0,low,hand
+22-cards-and-shop,Bilge-Stalker (L6),5,13,182,181,6,win,0,low,hand
+22-cards-and-shop,The Glass-Boy (elite L7),5,13,182,182,7,win,0,medium,hand
+22-cards-and-shop,The Half-Taken (elite L8),5,13,177,182,5,win,0,medium,hand
+22-cards-and-shop,The Saint Beneath (boss),6,13,188,0,17,loss,0,deadly,hand
+22-cards-and-shop,The Saint Beneath (boss retry),6,13,171,145,14,win,0,deadly,hand
+23-breaker-reload,Quay-Crab (South Fork),1,10,158,158,7,win,2 (voluntary reloads),low,hand
+23-breaker-reload,Quay-Crab (Gallows Crossroads),1,11,158,139,6,win,0,low,hand
+23-breaker-reload,Coralback (Field Road),1,11,139,131,7,win,3 (voluntary reloads),low,hand
+23-breaker-reload,Net-Mender (Quay End),1,12,131,129,7,win,1 (voluntary Back),low,hand
+23-breaker-reload,Bilge-Stalker (Bridge Approach),1,12,131,158,6,win,0,low,hand
+23-breaker-reload,Brine-Widow (Town Gate),2,13,164,164,4,win,0,low,hand
+23-breaker-reload,Coralback L5 (Upper Town),2,13,160,164,9,win,"1 (reload on Spare/Finish, then session stop)",low,hand
+23-breaker-reload,Bilge-Stalker L6 (Cliff Crossroads),3,15,162,170,8,win,0,low,hand
+23-breaker-reload,The Wrecker (elite L7),3,15,170,157,9,win,0,low,hand
+23-breaker-reload,Coralback L4 (Harbour Steps),3,13,189,190,4,win,0,low,hand
+23-breaker-reload,"Net-Mender (Quay End, again)",3,13,190,190,4,win,0,low,hand
+23-breaker-reload,Quay-Crab L3 (Crane Quay),4,13,196,185,8,win,0,low,hand
+23-breaker-reload,Net-Mender L3 (Harbour Light Pier),4,13,187,184,9,win,0,low,hand
+23-breaker-reload,"The Half-Taken (elite L8, Keep Causeway)",4,13,196,147,11,win,0,medium,hand
+24-breaker-input,Coralback,1,10,154,154,8,won,0,low,hand
+24-breaker-input,Bilge-Stalker,1,11,154,155,6,won,0,low,hand
+24-breaker-input,The Glass-Boy (elite),2,12,164,?,8,won,0,low,hand
+24-breaker-input,Brine-Widow,3,13,153,143,6,won,0,low,hand
+24-breaker-input,Bilge-Stalker (second),4,13,154,150,7,won,0,low,hand
+24-breaker-input,Coralback (second),4,14,154,171,9,won,0,low,hand
+24-breaker-input,Net-Mender,4,14,169,151,8,won,0,low,hand
+24-breaker-input,Coralback (third),5,14,143,137,12,won,0,low,hand
+24-breaker-input,Quay-Crab,5,14,131,119,14,won,0,low,hand
+24-breaker-input,The Half-Taken (elite),5,14,155,?,7,won,0,low,hand
+24-breaker-input,Quay-Crab (second),6,14,168,?,9,won,0,low,hand
+24-breaker-input,Net-Mender (second),6,14,125,?,8,won,0,low,hand
+24-breaker-input,"Saltwick Swarm (elite, spared)",7,14,166,?,?,won,0,low,hand
+24-breaker-input,"Brine-Widow (second, unfinished: stopped)",7,14,171,208,?,unfinished,0,low,hand

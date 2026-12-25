@@ -1,0 +1,6 @@
+- Early normals (fights 1-3, 69 to 81 VITAE) took 5 to 6 rounds with almost no damage taken (lowest VITAE 149/158): no danger, slow. Boredom risk. LEECH did most of the work.
+- Fight 6 (Quay-Crab, turns 1 and 2, SEEN shots ~045): all four dice rolled MISS two turns running. Odds about 8% per turn by the listed faces. A turn of only FREE lines is dead air; consider a floor of one usable die.
+- All-miss tray again in fight 7 (turn 4); third time in two fights.
+- Fights 7-13 and both later elites: long (6 to 8 rounds) but never dangerous; lowest VITAE seen about 149.
+- Boss (row "The Saint Beneath": 640 VITAE, 11 turns, 190 to 142): LEECH ignores WARD and never needs a risk; Barnacles clogged hands (3 of 5 at turn 2) and were the only real pressure. Too easy for a Heart/LEECH build.
+- Level jump 8 to 15 from the boss XP (+1280) after the last fight that could use it: the 7 points arrive too late to matter.

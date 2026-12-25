@@ -1,0 +1,19 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,158,6,"win (Finish)",0,1,hand
+Quay-Crab,1,11,158,158,8,"win",0,1,hand
+Coralback,1,11,153,153,5,"win",0,1,hand
+Net-Mender,1,12,153,148,6,"win",0,1,hand
+Quay-Crab,1,13,153,150,6,"win",0,1,hand
+Net-Mender,2,14,156,151,8,"win",0,1,hand
+"The Tithe-Collector (elite)",2,14,154,147,7,"win",0,2,hand
+"Brine-Widow",2,14,147,169,6,"win",0,1,hand
+"Coralback",3,14,170,169,8,"win",0,1,hand
+"Bilge-Stalker",3,14,170,167,7,"win",0,1,hand
+"Brine-Widow (Town Gate)",3,14,170,167,6,"win",0,1,hand
+"Coralback (Upper Town)",4,13,161,167,6,"win (Finish)",0,1,hand
+"Bilge-Stalker (Cliff Crossroads)",4,13,171,166,8,"win",0,1,hand
+"The Glass-Boy (elite)",5,13,177,182,9,"win",0,2,hand
+"Net-Mender (Fishing Hamlet)",6,13,188,188,6,win,0,1,hand
+"Bilge-Stalker (The Hamlet Rise)",7,14,194,194,6,win,0,1,hand
+"The Half-Taken (elite, Keep Causeway)",7,16,189,191,5,win,0,1,hand
+"The Saint Beneath (boss)",8,17,197,166,16,win,0,2,hand

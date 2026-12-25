@@ -1,0 +1,17 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,155,6,win,0,low,hand
+Coralback,1,10,158,158,6,win,0,low,hand
+Net-Mender,1,10,158,155,7,win,0,low,hand
+Quay-Crab,1,11,158,144,5,win,0,low,hand
+Net-Mender,2,11,156,151,6,win,0,low,hand
+The Cave Choir,2,11,147,153,6,win,0,low,hand
+Brine-Widow,3,12,159,131,6,win,0,low,hand
+Coralback,4,12,140,115,5,win,0,low,hand
+Bilge-Stalker,4,12,115,118,4,win,0,low,hand
+Brine-Widow,4,12,120,88,4,win,0,low,hand
+Coralback,5,11,140,109,4,win,0,low,hand
+Bilge-Stalker,5,11,116,88,4,win,0,low,hand
+The Wrecker,6,11,167,129,4,win,0,low,hand
+Quay-Crab,6,11,129,147,5,win,0,low,hand
+The Wreckmaster,6,11,194,173,3,win,0,low,hand
+The Saint Beneath,7,11,200,112,12,win,0,"medium (ran 12 turns, ended at 112)",hand

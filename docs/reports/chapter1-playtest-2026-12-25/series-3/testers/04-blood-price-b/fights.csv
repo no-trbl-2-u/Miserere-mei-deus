@@ -1,0 +1,18 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,158,6,win,0,"Clamp Down telegraphed, never fired",hand
+Coralback,1,10,158,157,6,win,0,"DANGER telegraphed with WARD 15, not survived long enough to test",hand
+Net-Mender,1,11,157,154,5,win,0,"finished by Open Hand mercy burst",hand
+Quay-Crab,1,11,154,158,6,win,0,"level 2 reached; Open Hand twice",hand
+Net-Mender,2,11,158,159,6,win,0,"DANGER telegraphed at 18; killed before it mattered",hand
+The Cave Choir,2,11,159,160,6,win,0,"elite; DANGER Amen with TANGLE, low threat at 1 verse",hand
+Brine-Widow,3,13,166,151,4,win,0,"BfB+ X=15 under VULN did half; DANGER never fired",hand
+Coralback,4,14,166,167,5,win,0,"Owed in Blood + Word VULN + mercy burst; Finish chosen",hand
+Bilge-Stalker,4,15,176,165,6,win,0,"Open Hand mercy under VULN 150; DANGER at 1 VITAE",hand
+Brine-Widow,4,15,165,162,4,win,0,"LEECH 24 via Owed in Blood + Open Vein",hand
+Coralback,5,13,178,160,3,win,0,"Bloodletting+Owed+BfB x=18 under VULN, 3 turns",hand
+Bilge-Stalker,5,13,156,154,6,win,0,"BfB x18+Owed, LEECH 32 finish",hand
+The Glass-Boy,6,13,188,184,4,win,0,"elite; BfB x18 + x12 under VULN then LEECH 38",hand
+Net-Mender,7,13,194,~181,3,win,0,"two BfB finisher",hand
+Bilge-Stalker,7,14,194,157,3,win,0,"two BfB, VULN 180",hand
+The Half-Taken,7,14,194,191,3,win,0,"elite, 264 VITAE; restarted once after reload (input stuck); LEECH 31 + Full Tally finisher",hand
+The Saint Beneath,9,15,203,94,11,win,0,"boss 640 VITAE; one unnecessary reload (restart at full) after thinking hand locked; BfB x12, Full Tally, LEECH",hand

@@ -1,0 +1,30 @@
+stop,level,health,money,deck,relics_and_gear
+1,1,158/158,6,"10 cards + Collect the Debt (11)","Suppliant's Ring, Opening Blade, Bracing Coat (assumed per docs)"
+2,1,145/158,12,"11 cards + Shield Bash (12)","Suppliant's Ring"
+3,1,155/158,18,"12 cards","Suppliant's Ring"
+4,1,158/158,27,"12 cards","Suppliant's Ring"
+5,2,163/170,45,"12 cards","Suppliant's Ring"
+6,2,162/170,57,"12 cards","Suppliant's Ring"
+7,3,?,?,"12 cards","Suppliant's Ring"
+8,3,174/182,87,"12 cards","Suppliant's Ring"
+9,3,182/182,58,"12 cards (Blow+)","Suppliant's Ring; all dice 4 mana 1 boon 1 miss"
+10,3,181/182,58,"12 cards (Blow+)","Suppliant's Ring; 2 healing potions"
+River Bridge,3,182/182,58,13,Suppliant's Ring
+Back Lanes hazard,3,178/182,58,13,Suppliant's Ring; +2 greater healing potions
+Upper Town,4,182/182,73,13,Suppliant's Ring
+Cliff Crossroads,4,185/188,91,13,Suppliant's Ring
+Cliff Road (rest),4,188/188,91,13 (Fever+),Suppliant's Ring
+Lighthouse Path,4,184/188,?,13,Suppliant's Ring; Scavenger's Coat in satchel
+Lighthouse Path (level up),6,206/206,112,13,Suppliant's Ring
+Clifftop Chapel hazard,6,?,112,13,Suppliant's Ring; +2 potions; -12 VITAE -5 max
+West Cliff Road (rest),6,201/201?,112,13,Suppliant's Ring
+Keep Causeway,6,193/206,?,13,Suppliant's Ring; Bloodward Mail in satchel
+Fishing Hamlet,7,212/212,154,13,Suppliant's Ring
+Hamlet Rise,8,201/218?,172,13,Suppliant's Ring
+Tower Switchbacks hazard,8,207/218,184,13,Suppliant's Ring; +2 minor potions
+Old Watchtower cache,8,207/218,196,13,Suppliant's Ring; +2 greater healing potions
+Boat Sheds cache,8,207/218,208,13,Suppliant's Ring; +2 healing potions
+Moored Ship (rest, upgrade),8,207/218,208,13 (2x Fever+),Suppliant's Ring
+Fishermen's Camp (quest 1 turned in),9,208/218,223,13,Suppliant's Ring; Ruby Signet
+Lighthouse Path,9,?/218,?,13,Suppliant's Ring; Ruby Signet
+Lighthouse (quest 2 done),9,?,?,13,Suppliant's Ring; Ruby Signet; Siphoning Blade; Paid Key
