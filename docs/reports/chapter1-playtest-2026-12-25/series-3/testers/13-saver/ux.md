@@ -23,3 +23,12 @@
 - Happened: tapped END with VITAE 188/188 shown, boss at 45; next screen "Defeat". Cause not named. GUESS: a timed or charged boss attack behind the intent icon.
 - Severity: 4.
 - Fix: show the lethal intent with its damage or countdown as text; name the killing blow on the Defeat screen.
+
+## Inn once per visit, but a step out and back resets it (SEEN, shots/132-inn-price.webp)
+- Screen: village rest. Severity 2.
+- Expected: rest to full, or a limit that means something.
+- Happened: "you have rested here this visit"; leaving to the next node and returning allows another. Four round trips to fill 188.
+- Fix: one "sleep to full" at a priced total.
+
+## Map: no way to jump back to a known inn or boss (SEEN, map screens)
+- Severity 2. Zoomed map icons are too small to read; no legend. Fix: village and boss markers readable at all zooms; tap a walked node to travel there.

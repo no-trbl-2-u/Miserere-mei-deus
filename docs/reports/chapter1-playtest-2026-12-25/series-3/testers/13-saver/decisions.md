@@ -50,3 +50,8 @@
 ## 17. Mirror Brooch (quest 3): wear or satchel
 - Picked: satchel; keeps Bleeding Signet (Settle Up heals and cashes LEECH). Again: yes.
 ## Saint turn notes: keep Siphon++ until a heart/gold die; free-play everything else to cycle.
+
+## 18. Healing after defeat (VITAE 1/188)
+- Options: drink phials; walk to Harbour Town inn (6 shillings per 47 VITAE, once per visit).
+- Picked: drank 1 Minor (+15) before finding the inn, then inn 4 times (step out, step back). 24 shillings, potions kept.
+- Again: inn yes. Skip the Minor.
