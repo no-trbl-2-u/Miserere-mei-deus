@@ -5,7 +5,6 @@
 3. (sev 2) Momentum counts card colour, not die colour, and grey cards count for nothing; the popup says "Play cards around the wheel". SEEN shots/020, 021. Fix: say "card colour".
 4. (sev 2) The map's place blurb covers most of the map and stays until something else is tapped. SEEN shots/007, 008.
 
-Delight: MERCY/LEECH/THORNS stacking felt readable; the victory text.
 5. (sev 3) Map taps on a neighbouring node sometimes did nothing with no message (West Cliff Road to the windmill node, shots/054, 055); only a tap on the Gallows node two hops along moved me. SEEN log 16:55. Fix: always answer a node tap.
 6. (sev 3) Hazard: a die dropped on the play area after the first card did not power the newly staged card (cards applied on the FREE line, die stayed READY). Under a 60s clock this lost the hazard (55%). SEEN shots/100 and log 17:5x. Fix: drop a die anywhere onto the last staged card, or show "drop die ON card".
 7. (sev 2) Hazard clock of 60s leaves no time to read five cards with two-line numbers; the rules card does not show the hand before FACE IT.
@@ -18,3 +17,12 @@ Delight: MERCY/LEECH/THORNS stacking felt readable; the victory text.
 
 14. **Smith visit is an unannounced cart.** Screen: Harbour Town, The Anvil. Expected: each HONE / TEMPER / UPGRADE is paid when it shows "-5 shillings" and "GOOD". Happened: nothing is final until a button at the very bottom ("TAKE THEM AND GO", placed under an unrelated 40-shilling item); "LET THE COALS DIE" discards all work with no warning (money back to 94, dice and card reverted). The final "WORK DONE / PAY AND POCKET THEM" screen is the first sign it was a cart. Severity 3. Shots: shots/133, shots/136, shots/137. Fix: pin a cart total with a CONFIRM button at the top; warn before discarding.
 15. **Rest screen header shows stale money.** Screen: A Bed for the Night after uncommitted smith work showed "100 shillings" (correct, but per-purchase toasts had said -5 each). Severity 1. Shot: shots/135.
+
+16. (sev 3) No chapter-complete screen. After the last turn-in the game returns to the map with "walk the roads from where you stand"; the only sign is a NEW line in the memoir. SEEN shots/145-map-chapter-done-bridge, shots/146-memoir-after-chapter. Fix: a chapter end card.
+17. (sev 3) Walking back across the map is one hop per tap, about 10 taps from the Keep to the River Bridge; a tap on a walked, non-adjacent node answers "walk back a road at a time". The windmill node sits beside the West Cliff to Gallows road and looks like part of it. SEEN shots/138, log 18:0x and 18:3x. Fix: walk to any trodden node in one tap.
+18. (sev 2) Boss fight: the hand overlap (item 1) got worse with 6 cards; a drag meant for Weight of Grace staged Repaid in Kind, and one meant for Word staged Blow. SEEN log 18:2x-18:3x.
+
+## What delighted me
+- LEECH, MERCY and VULNERABLE stacking: the boss fell from 640 in 8 rounds and every number had a visible source. SEEN shots/150.
+- The story lines in victory texts and the memoir (the log of a light, the serjeant's bread). SEEN shots/147-memoir-story-entry.
+- The boss intro card and art. SEEN shots/148.

@@ -18,4 +18,6 @@
 - Steps: take the Siphoning Blade from the Wrecker elite (to satchel), then reach the Lighthouse.
 - Expected: a different reward, or no duplicate.
 - Actual: "Payment for the Breakwater: Siphoning Blade" again. Seen once.
-- Screenshot: shots (duplicate-blade), and shots/140.
+- Screenshot: shots/130-bug-duplicate-blade, shots/140-fight13-item.
+
+Crash banner: seen a second time at 18:35 UTC after a reload on the map (SEEN log 18:35; no screenshot file).

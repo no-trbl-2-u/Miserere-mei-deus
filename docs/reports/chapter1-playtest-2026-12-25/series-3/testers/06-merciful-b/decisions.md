@@ -34,3 +34,14 @@
 32. Wreckmaster plan: Steady Pulse++ and Rose Wrap first, then LEECH (Draw the Fever+, Siphon), Word for VULNERABLE, both Weight of Grace on 13 MERCY. Happened: 264 to 0 in 8 rounds, ended at 188/188. Reward (Absolve, Open Vein, Blood for Blood): took nothing. Again: yes.
 33. Mirror Brooch (REFLECT signature, Defender) against Ruby Signet: satchel. Keeps +5 HEART. Again: yes.
 34. Boss: LEECH (Siphon, Draw the Fever+), Steady Pulse x2, Word for VULNERABLE, Open Hand before Weight of Grace, Repaid after a hit, Stand the Tide on the warning intent. 640 to 0 in 8 rounds, lowest VITAE seen 176. Reward: Sanctuary (merciful set). Again: yes.
+
+## How to play Chapter 1 my way
+1. Keep the deck near 20. Take LEECH, MERCY, Weight of Grace, per-turn globals. Skip the rest.
+2. Wear the Suppliant's Ring, stat relics, and a weapon that pays Conviction.
+3. Turn 1-2: globals (Steady Pulse, Rose Wrap), then LEECH.
+4. Word before any big damage.
+5. Open Hand, then Weight of Grace in the same turn.
+6. Save Stand the Tide for the warning or attack intent.
+7. Hazards: read the cards fast, drop each die onto its card.
+8. Smith: everything is a cart; leave with TAKE THEM AND GO, never LET THE COALS DIE.
+9. Spend money before the boss.
