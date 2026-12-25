@@ -37,3 +37,4 @@ Knowing the rules changed: Finish over Spare, BODY over other stats, never trust
 - Bilge-Stalker L8: Cracking Swing+ first again (129->52), mend, finish with Reclaim. Took Double-Edged.
 - Long Pier (Brine-Widow): Word for vulnerable, Searing Mend/Cracking Swing finish. Took no card (lean deck; offers were situational).
 - West Cliff Road rest: VITAE full, upgraded Reclaim (6->8 base). Rest says Cave Choir and Glass-Boy are back (elite respawn).
+- Wreckmaster: Double-Edged, Cracking Swing+ (vuln) then Reclaim+/Mend. Wore Scavenger Coat (draw on discard). Took Steady Pulse.

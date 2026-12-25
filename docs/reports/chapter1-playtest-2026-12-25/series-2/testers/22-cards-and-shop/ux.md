@@ -63,3 +63,6 @@ Sev 1-4 (4 worst). SEEN = screenshot or log.
 - #48 (sev 2, SEEN) Watchtower "Take a card / Read the last page": card (Remission) is granted unseen, no choice and no decline. shots/*tower-card*
 - #49 (sev 3, SEEN) Keep road: the drawn line runs from the windmill hub under the node just west of it. From that west node every road node says "This path is sealed"; only from the hub does it open. Cost ~10 min and reads as a locked quest. Fix: route the line around the node.
 - #50 (sev 2, SEEN) Upgrade carousel: unlabeled round icons, one tap per card to find a name; icons wrap with no end mark. shots/*upg*
+- #51 (sev 3, SEEN) Conviction powers (dove, gem) are unlabeled; one tap spends Conviction at once; hold shows nothing. Fix: tap opens description with USE button. shots/*conviction*
+- #52 (sev 2, SEEN) Staging: overlapping fanned cards mean a drag grabs the neighbour (Gorge, Remission, Rose Wrap, Ward grabbed by mistake); a staged card cannot be dragged back reliably.
+- delight: gear reward screen states what comes off and where it goes (SEEN, shots/*wreck*).
