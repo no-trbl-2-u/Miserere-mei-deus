@@ -116,3 +116,7 @@
 ## Cache: Old Watchtower
 - Options: TAKE A CARD or TAKE THE GOODS (pay).
 - Pick: card. Got Shared Mending (HEAL 6, MERCY half what I healed); no choice of which. Again? Unsure: the deck is now 22 and the shillings might have bought something.
+
+## Cache: The Boat Sheds
+- Options: TAKE A CARD or TAKE THE GOODS.
+- Pick: goods: Healing and Greater Healing potions, Stormcaller Staff, 12 shillings. Kept the Siphoning Blade (the staff works on weather, not Mercy). Again? Yes.

@@ -3881,3 +3881,55 @@
 {"t":"2026-12-25T10:53:24.410Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T10:53:28.255Z","screen":"/exploration","action":"wait","args":["2500"]}
 {"t":"2026-12-25T10:53:28.735Z","screen":"/exploration","action":"shot","args":["map","after_watchtower"],"file":"shots/305-map-after-watchtower.webp"}
+{"t":"2026-12-25T10:53:33.856Z","screen":"/exploration","action":"pinch","args":["195","400","0.4"]}
+{"t":"2026-12-25T10:53:37.642Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:53:38.608Z","screen":"/exploration","action":"shot","args":["map","zoom_after_tower"],"file":"shots/306-map-zoom-after-tower.webp"}
+{"t":"2026-12-25T10:53:44.930Z","screen":"/exploration","action":"drag","args":["150","560","250","250","700"]}
+{"t":"2026-12-25T10:53:48.056Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:53:48.691Z","screen":"/exploration","action":"shot","args":["map","pan_south"],"file":"shots/307-map-pan-south.webp"}
+{"t":"2026-12-25T10:53:57.408Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:54:00.428Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:54:00.726Z","screen":"/exploration","action":"note","text":"walk back south from the Watchtower toward the castle roads"}
+{"t":"2026-12-25T10:54:00.808Z","screen":"/exploration","action":"tap","args":["190","428"]}
+{"t":"2026-12-25T10:54:04.472Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:54:04.900Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:54:07.966Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:54:08.697Z","screen":"/exploration","action":"shot","args":["map","walk1"],"file":"shots/308-map-walk1.webp"}
+{"t":"2026-12-25T10:54:15.208Z","screen":"/exploration","action":"tap","args":["182","453"]}
+{"t":"2026-12-25T10:54:18.877Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:54:19.254Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:54:22.272Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:54:22.824Z","screen":"/exploration","action":"shot","args":["map","walk"],"file":"shots/309-map-walk.webp"}
+{"t":"2026-12-25T10:54:22.944Z","screen":"/exploration","action":"tap","args":["218","508"]}
+{"t":"2026-12-25T10:54:26.556Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:54:26.994Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:54:30.144Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:54:30.892Z","screen":"/exploration","action":"shot","args":["map","walk"],"file":"shots/310-map-walk.webp"}
+{"t":"2026-12-25T10:54:35.337Z","screen":"/exploration","action":"tap","args":["232","452"]}
+{"t":"2026-12-25T10:54:39.094Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:54:39.661Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:54:42.972Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:54:43.475Z","screen":"/exploration","action":"shot","args":["map","walk"],"file":"shots/311-map-walk.webp"}
+{"t":"2026-12-25T10:54:47.510Z","screen":"/exploration","action":"tap","args":["103","432"]}
+{"t":"2026-12-25T10:54:51.350Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:54:51.788Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:54:54.990Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:54:55.490Z","screen":"/exploration","action":"shot","args":["map","walk"],"file":"shots/312-map-walk.webp"}
+{"t":"2026-12-25T10:54:59.700Z","screen":"/exploration","action":"tap","args":["116","408"]}
+{"t":"2026-12-25T10:55:03.755Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:55:09.221Z","screen":"/exploration","action":"note","text":"travel to the Boat Sheds (treasure), may hold the lost crew"}
+{"t":"2026-12-25T10:55:09.845Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:55:16.574Z","screen":"/cache","action":"wait","args":["6000"]}
+{"t":"2026-12-25T10:55:16.644Z","screen":"/cache","action":"shot","args":["event","boatsheds"],"file":"shots/313-event-boatsheds.webp"}
+{"t":"2026-12-25T10:55:16.924Z","screen":"/cache","action":"shot","args":["reward","boatsheds"],"file":"shots/314-reward-boatsheds.webp"}
+{"t":"2026-12-25T10:55:17.079Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:55:19.771Z","screen":"/cache","action":"note","text":"cache: take the goods this time (a card was taken at the Watchtower), look for gear"}
+{"t":"2026-12-25T10:55:19.804Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T10:55:24.532Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:55:24.621Z","screen":"/cache","action":"shot","args":["reward","boatsheds_goods"],"file":"shots/315-reward-boatsheds-goods.webp"}
+{"t":"2026-12-25T10:55:24.764Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T10:55:28.429Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T10:55:34.454Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T10:55:35.019Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:55:38.581Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:55:38.967Z","screen":"/exploration","action":"shot","args":["map","after_boatsheds"],"file":"shots/316-map-after-boatsheds.webp"}
