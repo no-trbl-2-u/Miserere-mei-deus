@@ -34,3 +34,9 @@
 
 ## 11. Level 2
 - Heart, Body or Mind. Picked Heart (Rose Wrap and Siphon take a heart die; +6 max VITAE).
+
+## 12. Fight 5, Bilge-Stalker (L5, 105)
+- Two Rose Wraps plus Thornwall turn 1; Thorns reached 20; win in 5 turns, 164 to 145. Again: yes. This is the engine: VITAE cost pays back as damage.
+
+## 13. Card reward 5
+- Purifying Light, Riposte, Brimming: no VITAE cost. Took nothing.
