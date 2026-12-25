@@ -19,3 +19,4 @@ Notes: MERCY (Offer of Peace, The Open Hand) heals the foe, then bursts for twic
 | 13 | Reward 4 | Call Back a Kindness / Siphon / Study in Frost | Siphon | attack | taken | yes |
 | 14 | Pier End treasure | card / goods (shillings) | card: Ignite the Wound | attack; Brooch adds inferno use | taken | yes |
 | 15 | Reward 5 | Nothing Wasted / Encase in Ice / Double-Edged | Double-Edged | damage | taken | yes |
+| 16 | Reward 6 | Draw the Fever / Searing Mend / Deep Well | Searing Mend | damage | taken | yes |
