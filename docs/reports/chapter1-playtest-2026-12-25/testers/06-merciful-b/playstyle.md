@@ -18,3 +18,5 @@
 - How it ended: stopped on the parent session's order, mid-map. Chapter 1 not finished; no chapter boss reached.
 - Last state seen: level 6, VITAE 162/188, 161 shillings, deck 22 cards. Errand "The Boat on the Rocks" still open.
 - Fights: 13, all won or spared (2 spared). Defeats: 0.
+
+stopped: series 1 closed by owner
