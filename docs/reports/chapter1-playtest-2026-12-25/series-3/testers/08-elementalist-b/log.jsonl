@@ -2450,3 +2450,9 @@
 {"t":"2026-12-25T18:01:57.020Z","screen":"/","action":"tap","args":["CONTINUE"]}
 {"t":"2026-12-25T18:02:05.751Z","screen":"/exploration","action":"wait","args":["8000"]}
 {"t":"2026-12-25T18:02:05.934Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:02:12.834Z","screen":"/exploration","action":"tap","args":["76","372"]}
+{"t":"2026-12-25T18:02:16.075Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:02:16.306Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:02:18.576Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:02:25.288Z","screen":"/cutscene","action":"wait","args":["6000"]}
+{"t":"2026-12-25T18:02:25.397Z","screen":"/cutscene","action":"look","args":[]}
