@@ -1,0 +1,2 @@
+foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by
+Quay-Crab,1,10,158,146,7,win-spare,0,"telegraphed danger twice; HP floor 146",hand

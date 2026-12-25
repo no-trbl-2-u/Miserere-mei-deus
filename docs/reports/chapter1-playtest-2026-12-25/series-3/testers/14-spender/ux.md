@@ -1,0 +1,4 @@
+# UX
+1. (sev 2) Combat: hand cards overlap heavily; a drag from a card's centre can grab its neighbour (SEEN: log 2026-12-25T16:45, Ward drag staged Blow). Expected: the card under the finger. Fix: fan spacing or raise on touch.
+2. (sev 3) Combat: with no die matching, dragging a card up plays its FREE line immediately; dragging toward SCRAP did the same, so I never scrapped (SEEN: Siphon drag to the left, 16:4x). No visible SCRAP target in the idle board (shots/011). Fix: show the SCRAP drop zone always.
+3. (sev 2) Map: tapping a node two hops away says only "No road reaches this from where you stand" (delight: says why).
