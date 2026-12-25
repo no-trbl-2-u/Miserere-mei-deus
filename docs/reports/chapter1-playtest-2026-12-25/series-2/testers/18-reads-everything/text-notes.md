@@ -9,3 +9,9 @@
 - Card detail: "NO DIE: Deal 1" beside "DEAL 3" (case differs).
 - Quay-Crab death: "It was old past the age of its kind, and hungry, for the gallows has stood idle longer than anyone remembers. It sinks into the mud it worked and the mud does not tell it from the rest."
 - Reward header: "Merciful set, 1 of 5: one card from Merciful."
+- Field Road: "No one has sown these fields since the Lamp came down. The grain comes up grey regardless."
+- Field Road scene: "Between the grey fields lie the old who walked out to glean one hungry winter and sat down. Something is moving among them, and it is coming your way." Art shows a ferryman in a boat on water (shot cutscene-fieldroad-art-mismatch).
+- Coralback death: "A small blow is enough. It spent its life climbing toward a fire, and carried one on its back the whole way, and that one never warmed it either."
+- South Fork: "The road forks for river and manor. The sign went for firewood one winter."
+- Story book, The one lamp: "There was one Lamp over all this country, hung above a mountain inland on a chain of four hundred links. It burned without oil, and nothing beneath it cast a shadow. Then it was let down and broken and the pieces were sold to those who could pay. You came to the coast long after, on foot, and at the windmill a woman asked you to find her brother, and no one else would go."
+- Reward header: "Merciful set, 1 of 5: one card from Merciful." shown over Scarred Resolve / Repaid in Kind / Double-Edged (two read as Blood Price); unclear which is the Merciful one.

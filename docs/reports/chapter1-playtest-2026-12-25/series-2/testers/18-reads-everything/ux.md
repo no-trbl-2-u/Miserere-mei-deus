@@ -12,3 +12,7 @@
 ## Delight
 - Opening narration and foe epitaph are excellent prose, voice is consistent.
 - Long-press glosses (WARD, UNBROKEN, LEECH, CONVICTION) are clear.
+| 3 | field road cutscene | art matches text | grey grain fields text over ferryman-in-boat art | cutscene-fieldroad-art-mismatch | swap art |
+| 3 | combat | APPLY and (i) separate | momentum popup opened by APPLY taps 4 times in 2 fights | momentum-misclick-4th | move (i) away |
+| 2 | reward | header says which card is which | "one card from Merciful" gives no mark on the card | reward-coralback | badge the card |
+| 2 | reward cards | plain numbers | corner badges like "½", "1x", "3|5", "-2" unexplained on the face | reward-coralback | gloss or words |

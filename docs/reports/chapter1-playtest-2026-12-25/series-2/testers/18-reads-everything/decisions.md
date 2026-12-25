@@ -3,3 +3,6 @@
 2. Turn 1: Rose Wrap with heart die (THORNS every turn for 3 VITAE). THORNS stacked to 10 by turn 5. Would again.
 3. Crab WARD turn: LEECH (Siphon, Draw the Fever) goes past WARD; kept Wards for the next ATTACK. Good.
 4. Reward: Shield Bash over Sanctuary and Offer of Peace (block and damage in one card).
+5. Coralback: one live die on turn 1 went to Siphon (LEECH) over Ward. LEECH did most of the killing. Would again.
+6. Shield Bash into WARD 15: only 1 damage reached VITAE; WARD eats the DEAL. Next time wait for no WARD.
+7. Coralback reward: took nothing (VITAE near full; Scarred Resolve scales on missing VITAE).
