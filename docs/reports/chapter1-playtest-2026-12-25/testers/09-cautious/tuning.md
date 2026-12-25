@@ -4,3 +4,5 @@
 - Early turns often had one usable die or "no die matches your hand"; turns feel like free plays and END. SEEN shots/015.
 - Coralback: no danger, lowest health about 152/158 (fights.csv row 2). Leech plus thorns won without aimed play.
 - Bilge-Stalker, level 5 with 105 Vitae against a level 2 pilgrim: no danger. Rose Wrap + Thornwall gave Thorns 27 and Guard 52; lowest health about 156/170. Too easy once thorns stack.
+- Third Coralback (105 Vitae, level 3 pilgrim with honed dice): Thorns passed 30, never in danger. Honing all four dice for 24 shillings removed nearly all dead turns.
+- Coralback appeared three times as a road fight; boring the third time.

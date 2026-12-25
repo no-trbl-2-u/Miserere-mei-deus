@@ -21,3 +21,4 @@
 - Delight: the smith shows each die's faces and disables HONE with a reason ("a die must keep at least 1 miss face"). SEEN shot 086.
 - [4] Smith: "LET THE COALS DIE" discards every hone and upgrade already confirmed with "-3 shillings" and "GOOD" popups, with no warning. Expected: keep them, or ask. SEEN shots 084-088 then bug shots (purse 58, die back to 1/2/3). Fix: confirm before discarding; name the button "Cancel all work".
 - [3] Hazard: a 60 second timer on the first visit, with card text cut off ("DEAD-MAN ...", "READ THE ..."), and staged cards showing APPLY buttons I could not get to act. Expected: untimed first try or a tutorial. SEEN shots 101-103. Fix: untimed first hazard; full card names; say what APPLY does.
+- [3] Combat: with 6 dice the tray wraps to two rows over the foe and the momentum line, and a staged card covers the foe's Vitae bar. SEEN shots 106 and staged-card-over-hp-bar. Fix: shrink dice, keep staged card below the bar.
