@@ -5,3 +5,7 @@ Options: Scarred Resolve (GUARD = missing VITAE), Quiet Breath (DRAW 2, DEAL 4),
 Pick: Quiet Breath. Why: no Elementalist offered (Chosen's lanes do not include it); draw + damage fixes the weak deck.
 ## D2 Fight 2 reward
 Options: Dawn Bulwark, Crimson Pact, Barbed Wall (Merciful set), nothing. Pick: nothing. Why: none Elementalist; thinner deck cycles to LEECH cards. Happened: fights still LEECH-won. Would do again: unsure.
+## D3 Level 2 stat point
+Options: Heart, Body, Mind. Pick: Heart (7 -> 8). Why: LEECH/VULNERABLE/THORNS scale with heart, and LEECH is the deck's finisher.
+## D4 Fights 3-4 rewards
+No Elementalist cards offered (Merciful slot only). Took nothing both times to keep the deck thin.
