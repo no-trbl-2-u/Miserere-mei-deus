@@ -1725,3 +1725,22 @@
 {"t":"2026-12-25T17:37:14.848Z","screen":"/character","action":"wait","args":["900"]}
 {"t":"2026-12-25T17:37:15.351Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
 {"t":"2026-12-25T17:37:18.670Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:37:25.742Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:37:28.570Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:37:28.737Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:37:31.608Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:37:31.992Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:37:35.080Z","screen":"/exploration","action":"tap","args":["262","427"]}
+{"t":"2026-12-25T17:37:37.908Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:37:39.664Z","screen":"/exploration","action":"note","text":"treasure"}
+{"t":"2026-12-25T17:37:39.872Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:37:44.091Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:37:46.350Z","screen":"/cache","action":"shot","args":["choice","cache"],"file":"shots/053-choice-cache.webp"}
+{"t":"2026-12-25T17:37:46.351Z","screen":"/cache","action":"note","text":"goods: deck already 15; goods may hold gear"}
+{"t":"2026-12-25T17:37:46.370Z","screen":"/cache","action":"tap","args":["316","486"]}
+{"t":"2026-12-25T17:37:50.586Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:37:50.633Z","screen":"/cache","action":"shot","args":["reward","cache"],"file":"shots/054-reward-cache.webp"}
+{"t":"2026-12-25T17:37:53.279Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:37:57.618Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:37:57.771Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:38:00.087Z","screen":"/exploration","action":"wait","args":["1500"]}
