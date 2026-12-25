@@ -3389,3 +3389,29 @@
 {"t":"2026-12-25T18:34:43.673Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T18:34:43.673Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:34:47.948Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:34:53.834Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:34:57.087Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:34:57.280Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:34:59.312Z","screen":"/exploration","action":"tap","args":["72","352"]}
+{"t":"2026-12-25T18:35:02.552Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:35:02.814Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:35:04.371Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:35:09.591Z","screen":"/cutscene","action":"wait","args":["4500"]}
+{"t":"2026-12-25T18:35:09.715Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:35:14.931Z","screen":"/quest","action":"wait","args":["4500"]}
+{"t":"2026-12-25T18:35:16.501Z","screen":"/quest","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T18:35:21.717Z","screen":"/item-reward","action":"wait","args":["4500"]}
+{"t":"2026-12-25T18:35:21.838Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T18:35:23.132Z","screen":"/item-reward","action":"note","text":"wear Mirror Brooch"}
+{"t":"2026-12-25T18:35:23.174Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T18:35:28.392Z","screen":"/quest","action":"wait","args":["4500"]}
+{"t":"2026-12-25T18:35:30.118Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T18:35:34.831Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:35:34.905Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:35:39.686Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:35:39.933Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:35:42.996Z","screen":"/exploration","action":"note","text":"level up: BODY"}
+{"t":"2026-12-25T18:35:43.049Z","screen":"/character","action":"tap","args":["134","811"]}
+{"t":"2026-12-25T18:35:46.285Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:35:46.473Z","screen":"/character","action":"tap","args":["✠ ASCEND"]}
+{"t":"2026-12-25T18:35:49.233Z","screen":"/character","action":"wait","args":["2000"]}
