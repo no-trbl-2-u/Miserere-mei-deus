@@ -3377,3 +3377,13 @@
 {"t":"2026-12-25T18:37:54.901Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T18:37:54.903Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:37:58.529Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:38:02.616Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:38:06.930Z","screen":"/exploration","action":"tap","args":["183","263"]}
+{"t":"2026-12-25T18:38:10.070Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:38:10.888Z","screen":"/exploration","action":"tap","args":["127","702"]}
+{"t":"2026-12-25T18:38:12.657Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:38:13.031Z","screen":"/exploration","action":"tap","args":["258","409"]}
+{"t":"2026-12-25T18:38:16.151Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:38:19.429Z","screen":"/exploration","action":"note","text":"Riverbank treasure first"}
+{"t":"2026-12-25T18:38:19.529Z","screen":"/cache","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:38:25.257Z","screen":"/cache","action":"wait","args":["5000"]}
