@@ -4231,3 +4231,4 @@
 {"t":"2026-12-25T18:57:31.220Z","screen":"/memoir","action":"wait","args":["2500"]}
 {"t":"2026-12-25T18:57:31.926Z","screen":"/memoir","action":"look","args":[]}
 {"t":"2026-12-25T18:57:45.809Z","screen":"/memoir","action":"shot","args":["end","chapter-finished"],"file":"shots/066-end-chapter-finished.webp"}
+{"t":"2026-12-25T18:57:54.495Z","screen":"/memoir","action":"stop"}
