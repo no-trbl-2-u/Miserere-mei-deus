@@ -6,3 +6,4 @@
 - From Heart 13 + Ruby Signet: MERCY burst 58 and VULNERABLE 140% end normal fights in one tick; balance risk (rows 7). VULNERABLE stacking to 140% on the chip looks unintended. SEEN shots/brine-widow.
 - Fights 5-9: the MERCY+LEECH engine costs almost no VITAE (end 173-176 of 176). Boring risk: from level 3 the outcome is settled by turn 2; remaining turns are waiting for the burst or LEECH. SEEN fights.csv.
 - The Half-Taken (L9 elite) at player L4: never threatened (lowest VITAE 168/176). One MERCY burst of about 200 ends it. SEEN fights.csv. Too easy for an "elite" five levels up.
+- Hazard puzzles: 0 wins of 2 while every fight is won. The only part of the game that hurt. Back Lanes: 66% of goal at 60 s.

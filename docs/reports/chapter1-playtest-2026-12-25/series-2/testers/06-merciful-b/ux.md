@@ -15,3 +15,4 @@
 - [sev 2] combat: banked dice add a second die row and move the tray (y 505 to 400); the same drag spot then holds no die. Fix: keep the tray row fixed. SEEN town gate fight.
 - [sev 1] village anvil: every HONE needs a GOOD popup tap; five hones = ten taps. Fix: toast, no popup.
 - [sev 2] shop card carousel: swipes past card 2 of 5 did not advance. SEEN shots/107. GUESS: the swipe zone is narrow.
+- [sev 3] hazard (Back Lanes): 60 s; a die dropped on a card whose colour it cannot pay gives no refusal message (red Iron Grip took neither die, silently). After Read the Wind was powered, the blank die never became wild. Needed: "cannot power: needs red" text, and pause while reading. shots/114-116.
