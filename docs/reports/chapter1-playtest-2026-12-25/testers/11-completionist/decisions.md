@@ -51,3 +51,5 @@ Sure Footing + die (draw), Breakneck + wild, Read the Wind + die, Scramble + die
 Heart again.
 ## The Cliff Road (rest)
 Rest or upgrade, both free. Full health, so upgraded Draw the Fever.
+## The Glass-Boy (elite, level 7, 240 VITAE)
+Steady Pulse, Absolve, Word, Draw/Twin, Open Hand: the MERCY burst took it from 196 to 69. No damage taken net. Won. Kept the Flame Guard in the satchel; no card. Equipped Mending Vestments after.
