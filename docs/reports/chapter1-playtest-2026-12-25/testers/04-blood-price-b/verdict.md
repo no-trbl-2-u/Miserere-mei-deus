@@ -1,5 +1,5 @@
 # Verdict
-Chapter 1 not finished: reached the last boss, lost once, stopped on instruction before a retry. 21 fights, about 2.2 hours.
+Chapter 1 not finished: reached the last boss, lost once, stopped on instruction before a retry. 17 fights in fights.csv, about 2.2 hours.
 
 - Fun: 6/10
 - Clarity: 4/10
