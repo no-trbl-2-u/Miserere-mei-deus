@@ -14,3 +14,4 @@ Delight: the hazard puzzle is tight and readable; drawing a card mid-puzzle solv
 12. (sev 3) Map: quest says "turn in at The Keep Gate" but nothing on screen shows where that is or which road leads there; nodes have no labels until tapped, many taps give only "No road reaches this" or nothing. About 20 minutes lost retracing (SEEN log 18:25-18:38). Fix: quest marker/arrow on the map; tap tracker to centre on target.
 - 4 (severity 3): hazard timer (60s) keeps running while dice drags fail to attach; River Meadow ended at 22% mid-placement (-10 VITAE, scar -7 max). Fix: pause the clock during a drag, or give more time. SEEN shots/ (river meadow time ran out).
 - delight: a failed hazard with "Nothing lost" still pays; die conjuring made a 3-dice roll feel like a puzzle. SEEN shots/059.
+- delight: card buys at 6 and removals escalating 20/25 are clear. But Rest costs more than the change the shop leaves; no hint before spending.
