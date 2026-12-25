@@ -31,3 +31,6 @@
 ## Brine-Widow (L5) at level 3
 - Same engine; Steady Pulse heals the Rose Wrap cost; momentum surged once. Won, 143/170.
 - Reward: Hastened Reckoning / Turn the Blow / Remission: took nothing to keep the deck lean.
+
+## West Cliff Road rest
+- 111/182: rested (+46) instead of upgrading; no upgrade changes the plan much.

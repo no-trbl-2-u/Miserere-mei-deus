@@ -2311,3 +2311,44 @@
 {"t":"2026-12-25T10:14:00.084Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T10:14:00.085Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:14:04.380Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:14:08.599Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:14:10.889Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:14:11.259Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:14:13.574Z","screen":"/exploration","action":"tap","args":["113","376"]}
+{"t":"2026-12-25T10:14:16.887Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:14:19.251Z","screen":"/exploration","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T10:14:27.082Z","screen":"/exploration","action":"wait","args":["7000"]}
+{"t":"2026-12-25T10:14:27.512Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:14:30.380Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:14:32.713Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:14:33.096Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:14:36.103Z","screen":"/exploration","action":"tap","args":["48","351"]}
+{"t":"2026-12-25T10:14:38.975Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:14:39.267Z","screen":"/exploration","action":"tap","args":["17","404"]}
+{"t":"2026-12-25T10:14:42.085Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:14:45.273Z","screen":"/exploration","action":"pinch","args":["195","400","0.55"]}
+{"t":"2026-12-25T10:14:47.315Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T10:14:47.504Z","screen":"/exploration","action":"shot","args":["map","overview-level5"],"file":"shots/142-map-overview-level5.webp"}
+{"t":"2026-12-25T10:14:47.855Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:14:51.550Z","screen":"/exploration","action":"tap","args":["91","459"]}
+{"t":"2026-12-25T10:14:54.336Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:14:54.614Z","screen":"/exploration","action":"tap","args":["73","403"]}
+{"t":"2026-12-25T10:14:57.395Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:14:57.758Z","screen":"/exploration","action":"tap","args":["95","366"]}
+{"t":"2026-12-25T10:15:00.544Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:15:00.911Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:15:09.053Z","screen":"/exploration","action":"tap","args":["254","413"]}
+{"t":"2026-12-25T10:15:12.342Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:15:12.559Z","screen":"/exploration","action":"tap","args":["73","403"]}
+{"t":"2026-12-25T10:15:15.869Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T10:15:16.252Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:15:18.345Z","screen":"/rest","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T10:15:26.066Z","screen":"/rest","action":"wait","args":["7000"]}
+{"t":"2026-12-25T10:15:26.210Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T10:15:29.967Z","screen":"/rest","action":"shot","args":["rest","west-cliff"],"file":"shots/143-rest-west-cliff.webp"}
+{"t":"2026-12-25T10:15:29.967Z","screen":"/rest","action":"note","text":"breaker: double tap REST"}
+{"t":"2026-12-25T10:15:30.074Z","screen":"/rest","action":"doubletap","args":["195","680"]}
+{"t":"2026-12-25T10:15:33.790Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:15:33.844Z","screen":"/rest","action":"shot","args":["rest","after"],"file":"shots/144-rest-after.webp"}
+{"t":"2026-12-25T10:15:33.986Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T10:15:38.781Z","screen":"/exploration","action":"wait","args":["4000"]}
