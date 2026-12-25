@@ -17,3 +17,4 @@
 - Fight11 reward: Draw the Fever / Not Yet / Spite Growth: took nothing. Level 6 point: BODY. Tangle stopped free lines (rules fine).
 - Wreck hazard: 25/27 (92%): +15 XP, 2 potions, nothing lost. Stopped adding cards (Tithe had negative free value).
 - West Cliff Road rest: upgrade (Double-Edged -> +), not heal. Message: "The Glass-Boy is back at The Lighthouse Path."
+- Potions: drank Greater Healing (61->136) before South Fork.
