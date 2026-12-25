@@ -62,3 +62,14 @@
 - Relic screen is excellent: grants, signature cost, "If you wear it" before/after, "Nothing is given up". shots/101.
 - Spare summary lists damage by card and best card. shots/100.
 - Hazard cards and "PASSAGE" meter with PASS 27 read clearly; Apply locks visibly.
+
+## Village shop
+34. **Shop cards cannot be inspected:** tap or long-press does nothing; only the paid line shows, no free line, no keyword gloss. Sev 4. shots/122-125. Fix: same detail sheet as rewards.
+35. **Shop card numbers are unscaled:** Siphon "LEECH 4" in shop, "LEECH 6" in my hand. Sev 3. shots/123 vs 111.
+36. **Gear carousel does not swipe;** only tapping the clipped side tile advances (card carousel swipes). Sev 2. shots/128-130.
+37. **Gear text is cryptic:** "Hand 6. Turn end: 1 VITAE per card held, never last", "Blue die: 1 hit becomes special". No compare with worn piece. Sev 3. shots/127, 131.
+38. **Remove a card happens on one tap, no confirm, no card text in the list.** Sev 3. shots/133-134. Fix: confirm sheet showing the card.
+39. **No "wear it now?" after buying armor.** Sev 2. shots/132.
+
+## Delights (shop)
+- Price on every button, purse and VITAE always at top, toast "Bought X for 40 shillings", "5 shillings, the next 10" removal price is clear.
