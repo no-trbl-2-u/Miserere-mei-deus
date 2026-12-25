@@ -22,3 +22,8 @@
 
 ## Level 2 point
 - Heart +1 (the card colour my engine uses). Max VITAE 158 to 164.
+
+## The Glass-Boy (elite, L7, 180) at level 2
+- Entered. Same engine: Rose Wrap+ on turn 1, Words for Vulnerable, Bristling Blow once thorns passed 10.
+- Open Hand once; it healed the foe 7 and barely paid off. Would skip next time.
+- Result: won in about 8 rounds. Reward: Bloodward Mail (wore it: Rose Wrap sacrifices each turn) and Steady Pulse (heals against that cost).
