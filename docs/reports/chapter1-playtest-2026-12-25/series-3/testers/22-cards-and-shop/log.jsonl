@@ -5405,3 +5405,20 @@
 {"t":"2026-12-25T19:31:06.845Z","screen":"/combat-encounter","action":"wait","args":["800"]}
 {"t":"2026-12-25T19:31:07.098Z","screen":"/combat-encounter","action":"tap","args":["TAKE NOTHING"]}
 {"t":"2026-12-25T19:31:11.822Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T19:31:14.880Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T19:31:16.802Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T19:31:16.891Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T19:31:19.169Z","screen":"/exploration","action":"tap","args":["72","352"]}
+{"t":"2026-12-25T19:31:22.397Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T19:31:22.599Z","screen":"/quest","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T19:31:27.817Z","screen":"/quest","action":"wait","args":["4500"]}
+{"t":"2026-12-25T19:31:27.881Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T19:31:29.818Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T19:31:33.537Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:31:33.649Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T19:31:36.708Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T19:31:40.421Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:31:43.917Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T19:31:47.132Z","screen":"/quest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T19:31:47.192Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T19:31:50.915Z","screen":"/exploration","action":"wait","args":["3000"]}

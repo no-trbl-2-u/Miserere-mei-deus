@@ -106,3 +106,4 @@
 - Walled Manor, remove a card (SEEN log 19:16): works in one tap with a confirm line "Removed Gentle Debt for 10 shillings"; but the list extends under LEAVE THE SHOP (the two hit boxes overlap at y 788) and needs a scroll nothing signals. Severity 3.
 - Blacksmith die faces use MANA, BOON, MISS and "fires your weapon's special" (SEEN log): four new terms on one screen. Severity 3.
 - Map (SEEN log 18:40-19:22): finding the next quest node took about 40 minutes of this run. No quest marker off screen, no list of places, no route. Zooming out leaves nodes a few pixels wide. Tapping a node that is not a neighbour gives no feedback. Severity 4. Fix: tap the quest banner to centre the target and draw the route.
+- Delight: the Mirror Brooch relic card shows the swap clearly (stats and signature gained and lost, SEEN log 19:32). The weapon and Ruby Signet cards should match it. "Lane: Defender" and REFLECT are still unexplained (severity 2).
