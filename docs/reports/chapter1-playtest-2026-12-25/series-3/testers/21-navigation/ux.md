@@ -25,3 +25,4 @@
 23. Note: after a rest the screen said "The Cave Choir is back at The Sea Cave" (elite respawn). Clear and useful. SEEN log.
 24. High Pass cache: "TAKE THE GOODS" does not say what the goods are before choosing against a card. Severity 2. Fix: list the goods on the option.
 25. Manor Road hazard: meter shows 23 boxes and reads "0 / 23" at first but the line says PASS 13; two totals for one goal. Severity 2. Fix: draw the pass mark on the bar. SEEN log about 18:22 UTC.
+26. Shop remove-a-card list: the lower rows (Scar Tissue+, Steady Pulse) sit under the LEAVE THE SHOP button, so a tap there can leave the shop instead. Severity 2. Fix: end the list above the button. SEEN log about 18:25 UTC.
