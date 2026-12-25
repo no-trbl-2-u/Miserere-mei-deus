@@ -31,3 +31,6 @@
 
 ## Level 2 point
 - Options: HEART 7, BODY 3, MIND 5. Picked: HEART (+6 max VITAE shown). Why: Open Hand and Grace Called Due are heart-die powered (GUESS that the stat feeds them). Again: ?
+
+## Fight 6: Quay-Crab (level 3)
+- Options: burst now or wait for the automatic burst. Picked: Grace Called Due with a heart die while the foe was 80% VULNERABLE; then Spare. Outcome: 75 damage from one card, +9 shillings "Mercy pays", no card offer afterwards. Again: ? (see the card offer question).

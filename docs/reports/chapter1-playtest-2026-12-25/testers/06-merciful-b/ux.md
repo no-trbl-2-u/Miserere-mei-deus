@@ -15,3 +15,4 @@
 7. [1] Card reward screen: "Merciful set, 1 of 5: one card from Merciful" does not mark which of the three is the Merciful one (shots 056, 074).
 8. [2] Level-up ledger: nothing says what HEART, BODY or MIND do; the choice is blind. The COMMIT button sits below the fold at 390x844 after a point is spent (shots 102-104). Fix: one line per stat; keep COMMIT pinned.
 9. [1] A level point can be banked unnoticed: only a band on the character page says "1 point unspent" (shot 101).
+10. [2] After "Spare" the run goes straight back to the map with no card offer, after a fight won by damage it offers one (fights 1 and 6 vs 2-5). Nothing on the Spare / Finish prompt says this trade. Fix: say what each choice pays on the buttons.
