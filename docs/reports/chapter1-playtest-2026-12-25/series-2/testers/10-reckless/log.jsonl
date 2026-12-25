@@ -4062,3 +4062,16 @@
 {"t":"2026-12-25T13:28:55.426Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T13:28:55.427Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T13:28:58.811Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:29:04.980Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T13:29:07.039Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T13:29:07.237Z","screen":"/exploration","action":"tap","args":["72","352"]}
+{"t":"2026-12-25T13:29:09.608Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:29:10.088Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:29:11.832Z","screen":"/exploration","action":"note","text":"Keep Gate"}
+{"t":"2026-12-25T13:29:11.895Z","screen":"/quest","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T13:29:15.623Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:29:17.158Z","screen":"/item-reward","action":"tap","args":["288","633"]}
+{"t":"2026-12-25T13:29:20.892Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:29:23.884Z","screen":"/item-reward","action":"note","text":"wear Mirror Brooch: empty slot"}
+{"t":"2026-12-25T13:29:23.932Z","screen":"/item-reward","action":"tap","args":["195","647"]}
+{"t":"2026-12-25T13:29:27.662Z","screen":"/quest","action":"wait","args":["3000"]}

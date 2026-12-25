@@ -31,3 +31,4 @@
 - Pier End cache (SEEN): take-a-card or goods; took card, got Bloodletting (Sacrifice 6 for 5 Conviction). Dead slot for attack persona; would take goods next time.
 - Harbour Town (SEEN, second visit): smith upgraded Forfeit Strike (16 to 22). Shop sold no attack cards I wanted; bought nothing.
 - Lighthouse (SEEN): quest step 2 handed Paid Key + a second Siphoning Blade (I already own it; duplicate reward, ux note). Took to satchel.
+- Keep Gate (SEEN): Paid Key turned in; Mirror Brooch (+5 Mind, REFLECT signature), worn as the slot was empty.
