@@ -3000,3 +3000,54 @@
 {"t":"2026-12-25T10:21:26.758Z","screen":"/combat-encounter","action":"tap","args":["END"]}
 {"t":"2026-12-25T10:21:34.518Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
 {"t":"2026-12-25T10:21:34.689Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T10:21:40.618Z","screen":"/combat-encounter","action":"shot","args":["combat","wrecker-leech-stack"],"file":"shots/136-combat-wrecker-leech-stack.webp"}
+{"t":"2026-12-25T10:21:40.619Z","screen":"/combat-encounter","action":"note","text":"leech stacked high; Bait turn: play no guard, just END"}
+{"t":"2026-12-25T10:21:40.716Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T10:21:48.473Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
+{"t":"2026-12-25T10:21:48.640Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T10:21:51.090Z","screen":"/combat-encounter","action":"note","text":"warning intent: unsure; END, health 170"}
+{"t":"2026-12-25T10:21:51.207Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T10:21:58.966Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
+{"t":"2026-12-25T10:21:59.159Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T10:22:01.336Z","screen":"/combat-encounter","action":"note","text":"Bait again: Blow + red die, no guard"}
+{"t":"2026-12-25T10:22:02.457Z","screen":"/combat-encounter","action":"drag","args":["40","670","195","150","700"]}
+{"t":"2026-12-25T10:22:05.214Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:22:06.390Z","screen":"/combat-encounter","action":"drag","args":["38","394","195","90","700"]}
+{"t":"2026-12-25T10:22:08.645Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:22:08.795Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T10:22:12.549Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:22:12.684Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T10:22:20.431Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
+{"t":"2026-12-25T10:22:20.618Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T10:22:22.949Z","screen":"/combat-encounter","action":"note","text":"attack turn: Ward+ on blue die, then END; leech does 30 a turn"}
+{"t":"2026-12-25T10:22:24.053Z","screen":"/combat-encounter","action":"drag","args":["160","670","195","150","700"]}
+{"t":"2026-12-25T10:22:26.805Z","screen":"/combat-encounter","action":"wait","args":["2000"]}
+{"t":"2026-12-25T10:22:28.023Z","screen":"/combat-encounter","action":"drag","args":["114","394","195","90","700"]}
+{"t":"2026-12-25T10:22:30.327Z","screen":"/combat-encounter","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:22:30.475Z","screen":"/combat-encounter","action":"tap","args":["APPLY"]}
+{"t":"2026-12-25T10:22:34.276Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:22:34.422Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T10:22:42.175Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
+{"t":"2026-12-25T10:22:42.373Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T10:22:44.183Z","screen":"/combat-encounter","action":"note","text":"59 left, leech 30/turn: END"}
+{"t":"2026-12-25T10:22:44.284Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T10:22:52.044Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
+{"t":"2026-12-25T10:22:52.226Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T10:22:54.201Z","screen":"/combat-encounter","action":"note","text":"END, leech finishing"}
+{"t":"2026-12-25T10:22:54.302Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T10:23:02.062Z","screen":"/combat-encounter","action":"wait","args":["7000"]}
+{"t":"2026-12-25T10:23:02.271Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T10:23:04.235Z","screen":"/combat-encounter","action":"note","text":"29 left vs leech 30: END"}
+{"t":"2026-12-25T10:23:04.352Z","screen":"/combat-encounter","action":"tap","args":["END"]}
+{"t":"2026-12-25T10:23:14.115Z","screen":"/combat-encounter","action":"wait","args":["9000"]}
+{"t":"2026-12-25T10:23:14.339Z","screen":"/combat-encounter","action":"look","args":[]}
+{"t":"2026-12-25T10:23:16.573Z","screen":"/combat-encounter","action":"shot","args":["combat","wrecker-finish"],"file":"shots/137-combat-wrecker-finish.webp"}
+{"t":"2026-12-25T10:23:16.574Z","screen":"/combat-encounter","action":"note","text":"10 left: END"}
+{"t":"2026-12-25T10:23:16.755Z","screen":"/item-reward","action":"tap","args":["END"]}
+{"t":"2026-12-25T10:23:26.483Z","screen":"/item-reward","action":"wait","args":["9000"]}
+{"t":"2026-12-25T10:23:26.567Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T10:23:31.082Z","screen":"/item-reward","action":"shot","args":["reward","wrecker-bloodward-mail"],"file":"shots/138-reward-wrecker-bloodward-mail.webp"}
+{"t":"2026-12-25T10:23:31.082Z","screen":"/item-reward","action":"note","text":"keep Bracing Coat: I never sacrifice"}
+{"t":"2026-12-25T10:23:31.158Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T10:23:34.944Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:23:35.218Z","screen":"/combat-encounter","action":"look","args":[]}

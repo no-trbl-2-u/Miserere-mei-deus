@@ -8,3 +8,4 @@
 - Coralback appeared three times as a road fight; boring the third time.
 - Fourth enemy type repeat: Net-Mender again (156 Vitae) as a road fight; long (about 12 turns) and never dangerous. Vulnerable stacked to 140 percent. Road fights repeat four foes; boring by the ninth fight.
 - Momentum "surge" plus honed dice gave six dice on screen: resource glut late in Chapter 1.
+- The Wrecker (elite, 240 Vitae): the only fight with a real rule (Bait), still never close: lowest about 147/194. Once Leech stacked (~30 a turn) the last 140 Vitae fell while I only pressed END (about 7 turns): boring finish.
