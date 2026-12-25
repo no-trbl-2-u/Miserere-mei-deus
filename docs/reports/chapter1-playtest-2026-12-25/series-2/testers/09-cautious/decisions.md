@@ -48,3 +48,8 @@
 ## Fight 9, The Glass-Boy (elite, level 7, 180 VITAE)
 - Steady Pulse, LEECH, FREE guards; Deep Well on a missing-VITAE turn. 19 rounds, VITAE never under 160. Long because LEECH cards come around rarely in a 15-card deck.
 - Elite reward: Open Vein / Blood for Blood (both SACRIFICE) / Steady Pulse. Took Steady Pulse. Again: yes for safety, no for speed.
+
+## The Wreck (hazard) and West Cliff Road rest
+- Hazard: fell short 21/27 (77%), 1 card drawn from reserve late. Again a 60 s clock. Would face again: yes.
+- Rest: Upgrade, not sleep (VITAE 181/182). Picked Steady Pulse (heal 2 to 4). Would do again: yes.
+- Net-Mender: Spare (cautious, mercy). Got a Minor Healing Potion, no card.
