@@ -58,33 +58,40 @@ export const buildListArgs = () => ['eas-cli', 'build:list', '--platform', 'andr
 
 const ROOT = join(dirname(fileURLToPath(import.meta.url)), '..')
 
-const main = async () => {
-    const parsed = parseArgs(process.argv.slice(2))
+/** @returns {Promise<number>} the exit code */
+export const main = async (argv, {
+    exec = execFileSync,
+    fetch = globalThis.fetch,
+    log = console.log,
+    error = console.error,
+} = {}) => {
+    const parsed = parseArgs(argv)
     if ('error' in parsed) {
-        console.error(`release-apk: ${parsed.error}`)
-        process.exit(1)
+        error(`release-apk: ${parsed.error}`)
+        return 1
     }
     const { tag } = parsed
-    const commit = execFileSync('git', ['rev-list', '-n1', tag], { cwd: ROOT, encoding: 'utf8' }).trim()
-    const builds = JSON.parse(execFileSync(
+    const commit = exec('git', ['rev-list', '-n1', tag], { cwd: ROOT, encoding: 'utf8' }).trim()
+    const builds = JSON.parse(exec(
         'npx',
         buildListArgs(),
         { cwd: join(ROOT, 'axiomancer-mobile'), encoding: 'utf8', stdio: ['ignore', 'pipe', 'inherit'] },
     ))
     const build = pickBuildForCommit(builds, commit)
     if (!build) {
-        console.error(`release-apk: no finished Android production build for ${tag} (${commit}). Refusing to attach a build from any other commit.`)
-        process.exit(1)
+        error(`release-apk: no finished Android production build for ${tag} (${commit}). Refusing to attach a build from any other commit.`)
+        return 1
     }
     const res = await fetch(apkUrlOf(build), { redirect: 'follow' })
     if (!res.ok) {
-        console.error(`release-apk: download failed (${res.status}).`)
-        process.exit(1)
+        error(`release-apk: download failed (${res.status}).`)
+        return 1
     }
     const file = join(mkdtempSync(join(tmpdir(), 'release-apk-')), assetName(tag))
     writeFileSync(file, Buffer.from(await res.arrayBuffer()))
-    execFileSync('gh', ['release', 'upload', tag, file], { cwd: ROOT, stdio: 'inherit' })
-    console.log(`release-apk: attached ${assetName(tag)} (build ${build.id}, ${commit}) to ${tag}.`)
+    exec('gh', ['release', 'upload', tag, file], { cwd: ROOT, stdio: 'inherit' })
+    log(`release-apk: attached ${assetName(tag)} (build ${build.id}, ${commit}) to ${tag}.`)
+    return 0
 }
 
-if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) await main()
+if (process.argv[1] && import.meta.url === pathToFileURL(process.argv[1]).href) process.exitCode = await main(process.argv.slice(2))
