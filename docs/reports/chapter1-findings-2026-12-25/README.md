@@ -97,6 +97,7 @@ P05, P07, P08, P09, P11, P12 touch the fight screen, which is out of bounds for 
 | F41 | Finishing button below the fold on four more screens | 2-3 | 75 | 5 |
 | F42 | At 360x740 a bought weapon cannot be equipped | 4 | 90 | 1 of 1 |
 | F43 | Small items: one-tap removal, X picker, upgrade picker, shop detail, duplicate quest weapon, wrong victory text | 1-3 | 20-95 | 19 |
+| F44 | Beating the Saint pays 1,280 XP, level 8 to 15; no chapter end shown (S2) | 2 | 60 | 1 |
 
 Files: `findings/FNN-*.md`.
 
@@ -139,7 +140,7 @@ Screenshots opened: 29 by the watcher, 128 more by a Sonnet reader that digested
 
 ## Evidence commit last read
 
-`8bb90a7` (2026-12-25 12:16 UTC). Series 2 is running: 24 testers, 6 to 9 fights each, no defeat, no verdict yet. Early S2 signals are in `series-comparison.md`.
+`2965330` (2026-12-25 13:04 UTC). Series 2 is running: 24 testers, 11 to 20 fights each, no defeat; one Saint win (08, changed half); one run ended stuck (19, unchanged). Series 2 numbers are in `series-comparison.md`.
 
 ## Still unknown
 

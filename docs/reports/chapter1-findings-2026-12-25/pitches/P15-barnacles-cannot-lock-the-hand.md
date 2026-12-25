@@ -23,6 +23,8 @@ Series: S1. Findings: F37, F23.
 
 - Update (e446b9f): both finished Saint fights of series 1 were lost to this lock (04, 22).
 
+- Update (2965330): S2: with the cap, the first tester to fight the Saint won first try (08), after one turn with a hand of one Barnacle.
+
 ## The change (pick one)
 
 ```

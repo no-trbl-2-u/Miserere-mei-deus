@@ -10,4 +10,5 @@
 - Update (7d625a3): 09 lost paid hones and rates it 4; 07 asks which button keeps the work. Against: 11, 15, 17, 22 used the smith, kept the work and praise it.
 - Update (39c81b0): against: 04, 14, 21 used forge and upgrade with no trouble.
 - Update (4dd810e): 09 rates it 4.
+- Update (2965330): S2: four more hit it (07, 15, 17 unchanged; 12 changed); 15 lost the work twice.
 - Against it: a cancel that refunds is kind; the fault is only the wording. The town screens are otherwise praised (12, 13, 14).

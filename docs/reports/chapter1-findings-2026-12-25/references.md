@@ -412,6 +412,17 @@ First read of series 2 (S2), 50 minutes in. U = odd-numbered testers, unchanged 
 | [22 shots/053-fight1-barnacle-detail.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/8bb90a7/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/22-cards-and-shop/shots/053-fight1-barnacle-detail.webp) | F23, F37 |
 | [22 shots/055-bug-barnacle-apply-offered.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/8bb90a7/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/22-cards-and-shop/shots/055-bug-barnacle-apply-offered.webp) | F37 |
 
+## Evidence (S1), commit 2965330
+
+Second read of series 2 (S2), 1 h 45 min in. Read through a Sonnet digest (15 pictures opened by it); the watcher opened C08/062.
+
+| Source | Used by |
+|---|---|
+| [08 shots/062-fight-saint-danger.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2965330/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/08-elementalist-b/shots/062-fight-saint-danger.webp) | F37, P15 |
+| [08 shots/063-boss-victory.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2965330/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/08-elementalist-b/shots/063-boss-victory.webp) | F37, F44 |
+| [08 shots/064-boss-reward.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2965330/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/08-elementalist-b/shots/064-boss-reward.webp) | F44 |
+| [08 shots/065-after-boss.webp](https://github.com/no-trbl-2-u/Miserere-mei-deus/blob/2965330/docs/reports/chapter1-playtest-2026-12-25/series-2/testers/08-elementalist-b/shots/065-after-boss.webp) | F44 |
+
 ## Game docs and code (cause only)
 
 | Source | Used by |

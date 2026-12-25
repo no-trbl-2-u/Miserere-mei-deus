@@ -35,6 +35,8 @@ Series: S1. Findings: F16, F10.
 
 - Update (8bb90a7): S2 early: two plain clauses in the quest text put 5 of 12 past step 1 in 50 minutes against 2 of 12.
 
+- Update (2965330): S2, 1 h 45 min: the gap between halves closed (6 of 12 against 7 of 12 past step 1). The two text lines help early; the sealed-road message and the missing marker still lose testers in both halves.
+
 ## The change
 
 1. Quest node glows or carries a pennant; if off screen, an arrow at the screen edge points to it.
