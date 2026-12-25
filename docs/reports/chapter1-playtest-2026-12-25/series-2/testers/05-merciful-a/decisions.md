@@ -4,3 +4,5 @@
 2. Fight 1 Open Hand: cast as soon as Conviction 4; cast twice so the burst stacked. Result: 28 burst. Would repeat.
 3. Reward 1: Offer of Peace (MERCY 8) over Lacquer the Plate (REFLECT) and Solve (DEAL 5 DRAW 2). Persona pick.
 4. Reward 2: Sanctuary (GUARD 7, or 11 with MERCY) over Quiet Breath, Steady Pulse. Persona pick.
+5. Reward 3: Quiet Breath over Repaid in Kind / Overgrowth. Healing = Merciful.
+6. West road from windmill never gave a node panel (tried twice); went north via Field Road instead.
