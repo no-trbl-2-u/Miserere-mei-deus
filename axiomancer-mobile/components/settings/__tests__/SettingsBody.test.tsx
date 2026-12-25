@@ -86,11 +86,11 @@ describe('SettingsBody dividers', () => {
         const store = createAppStore({ adapter: slots });
         const settings = createSettingsStore({ storage: NO_STORAGE });
         render(withAllProviders(<SettingsScreen />, { store, slots, settings }).tree);
-        // MOTION and SOUND, THE RUN (in a run), RULES, ABOUT, THIS DEVICE: six dividers.
-        expect(screen.getAllByTestId(/^divider-divider-/)).toHaveLength(6);
+        // MOTION and SOUND, THE RUN (in a run), RULES, ABOUT, FEEDBACK, THIS DEVICE: seven dividers.
+        expect(screen.getAllByTestId(/^divider-divider-/)).toHaveLength(7);
         expect(screen.getAllByTestId('divider-divider-short-brass')).toHaveLength(2);
         expect(screen.getAllByTestId('divider-divider-ornate-brass')).toHaveLength(2);
-        expect(screen.getAllByTestId('divider-divider-plain-brass')).toHaveLength(2);
+        expect(screen.getAllByTestId('divider-divider-plain-brass')).toHaveLength(3);
     });
 });
 

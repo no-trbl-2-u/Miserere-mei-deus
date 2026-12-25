@@ -116,7 +116,7 @@ describe('sheets and kit', () => {
     it('the feedback and rules sheets name their scrims from their own close words', () => {
         render(
             <>
-                <FeedbackSheet visible onSubmit={jest.fn()} onClose={jest.fn()} />
+                <FeedbackSheet visible onSubmit={() => undefined} onClose={jest.fn()} />
                 <RulesGlossarySheet visible onClose={jest.fn()} />
             </>,
         );

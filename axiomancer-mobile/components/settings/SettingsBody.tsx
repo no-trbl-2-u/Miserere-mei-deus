@@ -21,6 +21,7 @@ import { Pressable, Text, View } from 'react-native';
 import { DevToolsLink } from '@/components/dev/DevToolsLink';
 import { ConfirmSheet } from '@/components/menu/ConfirmSheet';
 import { FeedbackSheet } from '@/components/menu/FeedbackSheet';
+import { sendFeedback } from '@/lib/feedback';
 import { MenuButton } from '@/components/menu/MenuButton';
 import { OptionRow } from '@/components/menu/OptionRow';
 import { StepperRow } from '@/components/menu/StepperRow';
@@ -248,8 +249,11 @@ export function SettingsBody({ showClose }: SettingsBodyProps) {
 
             <FeedbackSheet
                 visible={feedbackOpen}
-                // The draft goes nowhere yet: the build that stores feedback replaces this handler.
-                onSubmit={() => { setFeedbackOpen(false); setThanks(true); }}
+                onSubmit={async (draft) => {
+                    const sent = await sendFeedback(draft);
+                    if (sent) { setFeedbackOpen(false); setThanks(true); }
+                    return sent;
+                }}
                 onClose={() => setFeedbackOpen(false)}
             />
 

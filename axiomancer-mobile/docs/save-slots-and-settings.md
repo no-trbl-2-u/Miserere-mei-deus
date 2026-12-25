@@ -76,7 +76,7 @@ occupied slot and deleting any slot go through a confirmation sheet.
 | Presenter + copy + option lists | `state/presenters/settings.engine.ts` |
 | Body (one component, two hosts) | `components/settings/SettingsBody.tsx` |
 | Hosts | the `/settings` route (`app/settings/index.tsx`, from the main menu, with a close control) and the SETTINGS tab (`app/(tabs)/settings/index.tsx`, the sixth tab, no close control; URL `/settings-tab`) |
-| Feedback form | `components/menu/FeedbackSheet.tsx` — BUG or PROPOSAL, up to 1000 characters; SUBMIT sends and saves nothing yet |
+| Feedback form | `components/menu/FeedbackSheet.tsx` — BUG or PROPOSAL, up to 1000 characters; SUBMIT posts once to the Worker's `/v1/feedback` (`lib/feedback.ts`), shows sending, then closes with "Thanks." on a 2xx; on any failure the sheet stays open with the text kept and says it was not sent. No retry, nothing saved |
 
 Persisted under `@axiomancer/settings:v1`, hydrated at boot beside the
 save preload. A UX preference, not gameplay state: a new game, a slot

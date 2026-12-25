@@ -4128,6 +4128,24 @@
       "kind": "coupling",
       "from": "route:(tabs)/settings",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/lib/feedback.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/settings",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/lib/playLog.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/settings",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/lib/puzzleAttempts.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/settings",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
@@ -4147,6 +4165,12 @@
       "from": "route:(tabs)/settings",
       "to": "area:Log",
       "file": "axiomancer-mobile/state/settings.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:(tabs)/settings",
+      "to": "area:World",
+      "file": "axiomancer-mobile/lib/puzzleAttempts.ts"
     },
     {
       "kind": "coupling",
@@ -7626,6 +7650,24 @@
       "kind": "coupling",
       "from": "route:settings",
       "to": "area:Combat",
+      "file": "axiomancer-mobile/lib/feedback.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:settings",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/lib/playLog.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:settings",
+      "to": "area:Combat",
+      "file": "axiomancer-mobile/lib/puzzleAttempts.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:settings",
+      "to": "area:Combat",
       "file": "axiomancer-mobile/state/combat/keywords.ts"
     },
     {
@@ -7645,6 +7687,12 @@
       "from": "route:settings",
       "to": "area:Log",
       "file": "axiomancer-mobile/state/settings.ts"
+    },
+    {
+      "kind": "coupling",
+      "from": "route:settings",
+      "to": "area:World",
+      "file": "axiomancer-mobile/lib/puzzleAttempts.ts"
     },
     {
       "kind": "coupling",

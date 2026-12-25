@@ -5,7 +5,9 @@
  * Inputs: `visible`, `onSubmit(draft)`, `onClose`. The form's state is local
  * and is forgotten whenever the sheet closes (CANCEL, the back gesture, a tap
  * outside, or a submit). Nothing is sent or stored here: the caller decides
- * what a `FeedbackDraft` becomes. Copy and rules: `settings.engine.ts`.
+ * what a `FeedbackDraft` becomes. `onSubmit` may return a promise of whether
+ * it was sent: the sheet shows a sending line, and on false stays open with
+ * the draft and says it was not sent. Copy and rules: `settings.engine.ts`.
  */
 
 import React, { useEffect, useState } from 'react';
@@ -27,7 +29,7 @@ import { makeStyles, usePalette } from '@/theme/runtime';
 
 export interface FeedbackSheetProps {
     visible: boolean;
-    onSubmit: (draft: FeedbackDraft) => void;
+    onSubmit: (draft: FeedbackDraft) => void | Promise<boolean>;
     onClose: () => void;
     testID?: string;
 }
@@ -36,12 +38,24 @@ export function FeedbackSheet({ visible, onSubmit, onClose, testID = 'feedback-s
     const AXM = usePalette();
     const styles = useStyles();
     const [form, setForm] = useState<FeedbackFormState>(EMPTY_FEEDBACK_FORM);
+    const [status, setStatus] = useState<'idle' | 'sending' | 'failed'>('idle');
     const vm = selectFeedbackViewModel(form);
 
     // A closed sheet forgets what was typed.
     useEffect(() => {
-        if (!visible) setForm(EMPTY_FEEDBACK_FORM);
+        if (!visible) {
+            setForm(EMPTY_FEEDBACK_FORM);
+            setStatus('idle');
+        }
     }, [visible]);
+
+    const submit = () => {
+        if (!vm.draft || status === 'sending') return;
+        const result = onSubmit(vm.draft);
+        if (result === undefined) return;
+        setStatus('sending');
+        void result.then((sent) => setStatus(sent ? 'idle' : 'failed'), () => setStatus('failed'));
+    };
 
     return (
         <Modal visible={visible} transparent animationType="fade" onRequestClose={onClose} testID={testID}>
@@ -76,13 +90,18 @@ export function FeedbackSheet({ visible, onSubmit, onClose, testID = 'feedback-s
                         testID={`${testID}-text`}
                     />
                     <Text style={styles.count} testID={`${testID}-count`}>{vm.countLabel}</Text>
+                    {status !== 'idle' ? (
+                        <Text style={styles.count} testID={`${testID}-status`}>
+                            {status === 'sending' ? FEEDBACK_COPY.sending : FEEDBACK_COPY.failed}
+                        </Text>
+                    ) : null}
                     <View style={styles.actions}>
                         <TouchableOpacity
                             accessibilityRole="button"
                             accessibilityLabel={FEEDBACK_COPY.submit}
-                            accessibilityState={{ disabled: !vm.canSubmit }}
-                            disabled={!vm.canSubmit}
-                            onPress={() => { if (vm.draft) onSubmit(vm.draft); }}
+                            accessibilityState={{ disabled: !vm.canSubmit || status === 'sending' }}
+                            disabled={!vm.canSubmit || status === 'sending'}
+                            onPress={submit}
                             style={[styles.button, styles.submitButton, !vm.canSubmit && styles.disabled]}
                             testID={`${testID}-submit`}
                         >
