@@ -4,3 +4,4 @@
 2. (sev 2) Combat: overlapping hand cards: a drag picks up a neighbouring card (staged Draw the Fever / Barnacle instead of Siphon). SEEN shots none, log 11:26-11:30. Fix: wider hit separation or raise touched card.
 3. (sev 2) Combat: X-like circle on staged card does not unstage; dragging the card down does. SEEN log ~11:29. Fix: make it unstage.
 4. (sev 1) Reward screen: TAKE CARD / TAKE NOTHING below the fold (64px scroll) after a card is tapped. SEEN log 11:35:43. Fix: keep buttons pinned.
+5. (sev 2) Map header showed VITAE 158/158 right after a fight that ended at 145 (Quay-Crab, Crane Quay); combat bar had shown 145. Either full heal after fights (undocumented) or stale bar. SEEN shots/016. Fix: state the heal if intended.

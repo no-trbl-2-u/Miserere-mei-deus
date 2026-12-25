@@ -15,3 +15,4 @@
 - LEECH engine plus Ward on attack turns. Long (10 rounds) because Blows hit for 1-3.
 - Momentum chain did not advance on any-colour cards; did not chase it further.
 - Reward: Dawn Bulwark (RADIANCE 10, GUARD 5).
+- Level 2: Heart 7->8 (Heart/Body/Mind). Heart scales LEECH and MERCY. Would repeat.

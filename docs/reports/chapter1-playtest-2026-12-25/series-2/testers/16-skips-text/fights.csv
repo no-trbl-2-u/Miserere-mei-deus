@@ -2,3 +2,4 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 Quay-Crab,1,10,158,158,7,won-finish,0,low,hand
 Coralback,1,11,158,156,8,won-kill,0,low,hand
 Net-Mender,1,12,156,149,10,won-kill,0,low,hand
+Quay-Crab (L3),1,13,157,145,8,won-kill,0,low,hand
