@@ -51,3 +51,6 @@
 
 ## U15 (sev 3) Arriving at the Lighthouse early gives no hint why nothing happens
 - Screen: quest page "The Paid Key", only LEAVE, "has no word for one who brings him no question". The tracker still says The Boat on the Rocks. Expected: "finish The Boat on the Rocks first". Fix: say which quest blocks it.
+
+## U16 (sev 3) The next quest road is hard to find
+- The Cliff Crossroads says "three roads part" but on a 390px map the third road is off screen to the right, with no edge indicator and the tracker gives only "past the wreck, through the sea cave". I spent about 20 map taps re-walking dead ends. Fix: arrow to unexplored neighbours / quest marker.
