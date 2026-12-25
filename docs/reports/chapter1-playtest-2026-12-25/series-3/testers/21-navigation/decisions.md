@@ -16,3 +16,10 @@
 - Stack VULNERABLE (Word) while WARD 15 up, then finish with Blows and LEECH. Worked.
 - Draw the Fever is a BODY card ("only a BODY or WILD die can power").
 - Reward: Steady Pulse (global heal) for sustain.
+
+## Map: Quay End
+- Walk-back: a tap on a cleared neighbour moves at once, no confirm; I moved twice by accident while trying to read. Would read only unvisited nodes first and never tap a visited one unless meaning to move.
+
+## Fight 3 Net-Mender (win)
+- Blows + VULNERABLE, LEECH finisher. TANGLE blocks FREE lines; paid with banked die.
+- Reward: Blood for Blood (rare, SACRIFICE X, DEAL 3X): high VITAE makes it big. Would repeat.

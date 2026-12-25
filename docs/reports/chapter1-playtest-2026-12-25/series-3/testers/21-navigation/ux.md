@@ -6,3 +6,6 @@
 4. Delight: neighbour panel names node, type (BATTLE), two lines of place text. SEEN shots/010.
 5. Sev 3. Combat: overlapping hand, drag at x=195 grabbed Scar Tissue and released it played FREE (paid 4... VITAE cost) with no confirm. SEEN log fight 2 turn 2.
 6. Sev 2. Combat: two cards can be staged at once; nothing says so. SEEN shots/034.
+7. Sev 3. Map: tapping a visited neighbour moves you instantly (no panel). While a node panel is open the map pans, so the same screen point names another node after BACK. SEEN shots/040, log.
+8. Sev 2. Combat: dice row re-spaces when a banked die appears (5th die), x positions move. SEEN shots/045.
+9. Delight: TANGLE refusal names the reason and the fix ("pay with a die"). SEEN shots/050.
