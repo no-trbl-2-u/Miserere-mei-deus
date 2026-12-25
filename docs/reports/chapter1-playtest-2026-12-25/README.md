@@ -1,24 +1,73 @@
 STATUS: RUNNING
 
-# Chapter 1 playtest, 2026-12-25
+# Chapter 1 playtest, 2026-12-25, series 1
 
 For study only. Do not merge.
 
-- Build commit: `aeb0cd53f5028c7fe33b42984cf945a37a3f9a66` (web export, production profile, no API address or token, Sentry DSN empty, all non-local requests blocked).
-- Testers: separate cloud sessions (Agent tool, remote isolation, model sonnet). Brief: `BRIEF.md`. Driver: `tools/`.
-- Rules added mid-run by the owner: push after every fight and map stop; no autoplay; no preset decks or dev tools.
-- The lead's warm-up fights used a script that chose cards. They are not in any tester folder or CSV and are not evidence.
-- A first launch of tester 01 ran inside the lead's container by mistake; it was stopped before playing and its empty folder removed.
+**24 single plays by AI testers. They show friction and patterns, not true win rates. A web build cannot judge touch feel, sound or phone speed.**
 
+No tester finished Chapter 1. Two reached the last boss (04 lost once; 10 was cut mid-fight by the close-out).
+
+## Files
+`findings.md`, `screens.md`, `all-fights.csv` (341 rows), `all-progress.csv` (533 rows), `STUDY.md`, `testers/`.
+
+## How it ran
+- Build commit: `aeb0cd53f5028c7fe33b42984cf945a37a3f9a66` (web export, production profile, no API address or token, Sentry DSN empty, all non-local requests blocked).
+- Testers: one cloud session each (Agent tool, remote isolation, model sonnet). Brief: `BRIEF.md`. Driver: `tools/`.
+- Tester 01 ran 06:35 to 08:45 UTC alone; 02 to 24 ran from 08:47 UTC.
+- Added mid-run by the owner: push after every fight and map stop; no autoplay; no preset decks or dev tools.
+- 10:31 UTC: the owner had series 1 closed. Testers still playing were stopped; this is why most rows say "closed by order", and it cut off two boss attempts.
+
+## Testers
+Hours are wall time from the driver log, rounded. Scores are each tester's own, 1 to 10.
+
+| # | Persona | Model used | How it ended | Hours | Defeats | Fun | Clarity | Difficulty | Folder | Session |
+|---|---|---|---|---|---|---|---|---|---|---|
+| 01 | defender-a | claude-sonnet-5-6 | stuck: no road to the keep | 2.1 | 0 | 7 | 4 | 4 | [folder](testers/01-defender-a/) | [log](https://claude.ai/code/session_011kiR9QG5Bqdk2ZgEE6W5Jf) |
+| 02 | defender-b | claude-sonnet-5-6 | closed by order, L6 | 2.1 | 0 | 7 | 5 | 3 | [folder](testers/02-defender-b/) | [log](https://claude.ai/code/session_011kiR9SNcPgTt2K1UwPds1X) |
+| 03 | blood-price-a | claude-sonnet-5-6 | stuck: no route to the keep | 2.1 | 0 | 6 | 4 | 3 | [folder](testers/03-blood-price-a/) | [log](https://claude.ai/code/session_011kiR9Nwq3mTzCU8Kz5gheR) |
+| 04 | blood-price-b | claude-sonnet-5-6 | boss lost once; closed before a retry | 2.1 | 1 | 6 | 4 | 4 | [folder](testers/04-blood-price-b/) | [log](https://claude.ai/code/session_011kiR9PQpWyNbJCcjoCpFUA) |
+| 05 | merciful-a | claude-sonnet-5-6 | closed by order, mid-fight | 2.1 | 0 | 7 | 4 | 5 | [folder](testers/05-merciful-a/) | [log](https://claude.ai/code/session_011kiR9SE1DpmusU9xV3pZBR) |
+| 06 | merciful-b | claude-sonnet-5-6 | closed by order | 2.1 | 0 | 6 | 4 | 3 | [folder](testers/06-merciful-b/) | [log](https://claude.ai/code/session_011kiR9SDbQqnXKTANNVG31S) |
+| 07 | elementalist-a | claude-sonnet-5-6 | stuck: keep road shut | 1.8 | 0 | 5 | 3 | 2 | [folder](testers/07-elementalist-a/) | [log](https://claude.ai/code/session_011kiR9QsHWRqbdG4Wr8gfyi) |
+| 08 | elementalist-b | claude-sonnet-5-6 | closed by order, L7 | 2.1 | 0 | 5 | 4 | 3 | [folder](testers/08-elementalist-b/) | [log](https://claude.ai/code/session_011kiR9NJ3wdQDYwW6wNBrTm) |
+| 09 | cautious | claude-sonnet-5-6 | closed by order, seeking the key | 2.1 | 0 | 6 | 4 | 3 | [folder](testers/09-cautious/) | [log](https://claude.ai/code/session_011kiR9PUR4hFM2a18uVsz35) |
+| 10 | reckless | claude-sonnet-5-6 | at the boss, closed mid-fight | 2.1 | 0 | 6 | 4 | 3 | [folder](testers/10-reckless/) | [log](https://claude.ai/code/session_011kiR9Nz6DwKsADWoAzszHm) |
+| 11 | completionist | claude-sonnet-5-6 | closed by order, L6 | 2.1 | 0 | 6 | 4 | 3 | [folder](testers/11-completionist/) | [log](https://claude.ai/code/session_011kiR9PFgMBZhGEv2J46eQb) |
+| 12 | rusher | claude-sonnet-5-6 | stuck: no key | 1.8 | 0 | 6 | 4 | 3 | [folder](testers/12-rusher/) | [log](https://claude.ai/code/session_011kiR9SWiZEUUEGXHWdwVQ6) |
+| 13 | saver | claude-sonnet-5-6 | closed by order, L7 | 2.1 | 1 | 6 | 4 | 4 | [folder](testers/13-saver/) | [log](https://claude.ai/code/session_011kiR9PPPSfgNPFKSHFyVuv) |
+| 14 | spender | claude-sonnet-5-6 | closed by order at the keep gate | 2.1 | 0 | 6 | 4 | 3 | [folder](testers/14-spender/) | [log](https://claude.ai/code/session_011kiR9RgUf4KMDJsQrLp8WE) |
+| 15 | new-to-deckbuilders | claude-sonnet-5-6 | stuck: no key | 2.2 | 0 | 5 | 2 | 2 (hazards 9) | [folder](testers/15-new-to-deckbuilders/) | [log](https://claude.ai/code/session_011kiR9QXbaNKvfNJaouseH4) |
+| 16 | skips-text | claude-sonnet-5-6 | stuck: no key | 1.8 | 0 | 5 | 3 | 3 | [folder](testers/16-skips-text/) | [log](https://claude.ai/code/session_011kiR9QR1TFH8CinffS8w3m) |
+| 17 | genre-expert | claude-sonnet-5-6 | closed by order, L8 | 2.1 | 0 | 7 | 4 | 3 | [folder](testers/17-genre-expert/) | [log](https://claude.ai/code/session_011kiR9PdeRyphiYDgnWCuV3) |
+| 18 | reads-everything | claude-sonnet-5-6 | stuck: no route to the boss | 2.0 | 0 | 6 | 4 | 3 | [folder](testers/18-reads-everything/) | [log](https://claude.ai/code/session_011kiR9PrGiKBL8aG31KdE8o) |
+| 19 | small-phone | claude-sonnet-5-6 | stuck (360x740) | 2.2 | 0 | 5 | 3 | 3 | [folder](testers/19-small-phone/) | [log](https://claude.ai/code/session_011kiR9STVpwbzsaytC1t6cz) |
+| 20 | readability | claude-sonnet-5-6 | closed by order, L7 | 2.1 | 0 | 6 | 4 | 2 | [folder](testers/20-readability/) | [log](https://claude.ai/code/session_011kiR9Qj6dgaXFPGqQ9Qnmk) |
+| 21 | navigation | claude-sonnet-5-6 | closed by order, mid-fight | 2.1 | 0 | 5 | 3 | 2 | [folder](testers/21-navigation/) | [log](https://claude.ai/code/session_011kiR9RqD1hQnraYS86Eayj) |
+| 22 | cards-and-shop | claude-sonnet-5-6 | closed by order | 2.2 | 0 | 7 | 5 | 3 | [folder](testers/22-cards-and-shop/) | [log](https://claude.ai/code/session_011kiR9Nq8UKye85s259Pssz) |
+| 23 | breaker-reload | claude-sonnet-5-6 | closed by order | 2.2 | 0 | 6 | 5 | 2 | [folder](testers/23-breaker-reload/) | [log](https://claude.ai/code/session_011kiR9S7YXzV7wFNwbe4HPy) |
+| 24 | breaker-input | claude-sonnet-5-6 | closed by order, mid-fight | 2.1 | 0 | 6 | 4 | 2 | [folder](testers/24-breaker-input/) | [log](https://claude.ai/code/session_011kiR9Mvb7NnXeN3B1nVVgS) |
+
+## Gaps
+- Chapter end, boss and everything after it: not covered. Nothing here judges the Saint Beneath except 04's one loss.
+- 02 to 24 had about 2 hours, not the 6-hour cap.
+- Screenshots run well over the 60 to 120 asked (about 4,000 in all, about 170 MB).
+- Sent back once for stopping by choice: 15, 16, 19, 22, 23.
+- One fight row is marked `scripted` (tester 19) and is left out of tuning evidence.
+- Some testers used tap loops to read the map or browse a shop carousel, against the brief (noted in their playstyle.md, e.g. 01, 05). No script chose a card, die or reward.
+- 13 and 14 had unquoted commas in progress.csv stop names; repaired in `all-progress.csv` only.
+- The lead's warm-up fights used a script that chose cards; they are in no folder or CSV.
+
+## Run notes
+- A first launch of tester 01 ran inside the lead's container by mistake; it was stopped before playing and its empty folder removed.
 - 09:49 UTC: tester 16 stopped early for "session length"; sent back once.
 - 09:56 UTC: tester 23 stopped by its own choice; sent back once.
 - 10:14 UTC: tester 22 stopped by its own choice; sent back once. The 20 still playing were reminded of the stop conditions.
 - 10:15 UTC: tester 15 stopped by its own choice; sent back once.
 - 10:17 UTC: tester 19 stopped by its own choice; sent back once.
+- Tester 01 ran alone first and ended stuck (no road to the keep). The driver had no pinch zoom then (drag worked and it used it); pinch was added before testers 02 to 24.
 
 ## Defaults the lead chose
-
 - Screenshots: WebP at 2x, at most 150 KB.
 - Each tester stops at 6 hours of play.
 - The repository's hook adds `telemetry/` shards to commits; left as is.
-- Tester 01 ran alone first and ended stuck (no road to the keep). The driver had no pinch zoom then (drag worked and it used it); pinch was added before testers 02 to 24.
