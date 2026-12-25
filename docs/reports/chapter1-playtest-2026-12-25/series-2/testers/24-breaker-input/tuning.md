@@ -5,3 +5,4 @@
 - Fight 4 Coralback (L4): 8 rounds, 158/158. No danger; long. Thorns/leech/reflect make incoming damage moot.
 - Fight 5 Quay-Crab (L3, Crane Quay): 9 rounds, 160/164. Slowest yet: many turns with no usable die; long but never a risk.
 - Fight 6 Net-Mender II: 6 rounds. SURGE turn 1 (all four dice live). Never below 148.
+- Fight 7 Tithe-Collector (elite, L7, 180 VITAE): 12 turns, never below 155. Rose Wrap+ PAID by turn 3 carried it; ended with 25 thorns. No danger at all for an elite.
