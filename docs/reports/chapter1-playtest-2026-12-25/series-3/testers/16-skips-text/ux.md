@@ -24,3 +24,6 @@ Delights: SKIP on every cutscene, one tap (shots/005). Combat opens with "drag a
 20. Delight: the camp's rest screen offering sleep or card work is clear and short (SEEN shots/045).
 21. After the Moored Ship, a new road to the Sea Cave Mouth appeared. Nothing told me that visiting a node opens roads (SEEN shots/050). Severity 4. Fix: a "new road" marker and camera pan.
 22. Boss turn 2: hint "drag a card onto SCRAP for Conviction" but I see no SCRAP target on screen; dragging a Barnacle to the middle, the top-left and the deck counter does nothing (SEEN log.jsonl 18:4x). Severity 3. Fix: draw the SCRAP zone while the hint shows.
+23. TANGLE blocks FREE plays; the staged card then sits in the middle until the small ring at its corner is tapped, and dragging it down did nothing for me (SEEN log.jsonl, Glass-Boy and boss). Severity 2. Fix: drag back should unstage.
+24. All dice blank with "no die matches your hand" is frequent late in a turn; fine once understood. Severity 1.
+25. Delights: chapter complete screen is short and clear (shots/081); the boss title card (shots/ near 072); the quest story pages tie the chapter together for someone who skipped it (shots/078).
