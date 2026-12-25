@@ -74,3 +74,4 @@
 - D25 Glass-Boy (elite L9, 286, I am L9): slow start (no THORNS in opening hand), Barbed/Hedge, Overgrowth x2 to 148-164, Rose Wrap second copy of +12 to clear. Momentum gave a wild GHOST die. Win 9 rounds. Would again: yes.
 - D26 Lighthouse: Siphoning Blade (heal 3 per DEAL) left in satchel; kept Opening Blade (+2 Conviction). Accepted the Paid Key quest. Would again: yes.
 - D27 Keep Gate turn-in: Mirror Brooch (Defender relic, +5 MIND, REFLECT signature) into RELIC III: wore it. Would again: yes.
+- D28 Before the boss (182/218): drank a Healing Potion (had 6). Would again: yes.
