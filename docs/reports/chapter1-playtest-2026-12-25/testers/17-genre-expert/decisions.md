@@ -71,3 +71,6 @@
 ## 22. Harbour Town: how to spend 87 shillings
 - Wreck-Salvor's Harness (40; hand of 6), Hunker Down (6; draw 2), removed both Wards (5+10), upgraded Draw the Fever (5), honed dice (3 each). Skipped the 6-shilling bed (6 VITAE).
 - Would do again: the die-face view at the smith explains the whole dice system; visit him first.
+
+## 23. Hazard "Back Lanes" (Force 18, Escape 4, 60 s)
+- Staged all four cards; put a die on Sure Footing for the draw. A second die drag kept pulling staged cards back. 12/18: fell short (+8 XP, +Minor Healing Potion, -4 VITAE) (SEEN, shot 103).

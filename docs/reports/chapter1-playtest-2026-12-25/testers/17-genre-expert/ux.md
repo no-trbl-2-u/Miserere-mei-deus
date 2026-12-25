@@ -21,3 +21,4 @@
 | 11 | combat | X cost card asks for X | Blood for Blood stages with X = 1 and small - / + buttons; getting to 12 takes 11 taps (SEEN) | 2 | 072 | default to max affordable, or a slider |
 | 12 | combat | die faces explained before the first fight | "1 BOON, 2 MANA, 3 MISS" is only shown at the blacksmith, mid-chapter (SEEN) | 3 | 093 | show it in the first fight |
 | 13 | shop | browse all cards for sale | a 5-card carousel shows one and a half cards; gear and cards share one unlabeled toggle (SEEN) | 2 | 087 | list them |
+| 14 | hazard | drop a die on a chosen staged card | die drags and APPLY taps at 390x844 moved or un-staged other cards; I lost both hazards on fumbling, not choice (SEEN, shots 102-103) | 3 | 102 | bigger targets; tap die then tap card; pause the clock while dragging |
