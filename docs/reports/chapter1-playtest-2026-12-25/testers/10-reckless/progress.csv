@@ -3,3 +3,4 @@ start,1,158/158,0,"Draw the Fever,Blow x3,Siphon,Ward x2,Word x2,Rose Wrap","Ope
 after Quay-Crab,1,155/158,6,"Draw the Fever,Blow x3,Siphon,Ward x2,Word x2,Rose Wrap,Dawn Bulwark","Opening Blade,Bracing Coat,Suppliants Ring"
 after Coralback,1,155/158,12,"Draw the Fever,Blow x3,Siphon,Ward x2,Word x2,Rose Wrap,Dawn Bulwark,Offer of Peace","Opening Blade,Bracing Coat,Suppliants Ring"
 after Net-Mender,1,158/158,21,"Draw the Fever,Blow x3,Siphon,Ward x2,Word x2,Rose Wrap,Dawn Bulwark,Offer of Peace,Full Tally","Opening Blade,Bracing Coat,Suppliants Ring"
+after Quay-Crab 2,2,?,30,"Draw the Fever,Blow x3,Siphon,Ward x2,Word x2,Rose Wrap,Dawn Bulwark,Offer of Peace,Full Tally,Twin Mending","Opening Blade,Bracing Coat,Suppliants Ring"
