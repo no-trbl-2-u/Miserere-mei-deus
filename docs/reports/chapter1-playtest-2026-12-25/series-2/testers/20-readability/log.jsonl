@@ -3128,3 +3128,24 @@
 {"t":"2026-12-25T12:59:06.991Z","screen":"/character","action":"wait","args":["700"]}
 {"t":"2026-12-25T12:59:07.494Z","screen":"/character","action":"tap","args":["119","537"]}
 {"t":"2026-12-25T12:59:10.386Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:59:29.382Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T12:59:31.844Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:59:33.005Z","screen":"/exploration","action":"pinch","args":["195","420","0.6"]}
+{"t":"2026-12-25T12:59:34.801Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:59:36.438Z","screen":"/exploration","action":"drag","args":["80","420","200","420","500"]}
+{"t":"2026-12-25T12:59:38.219Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:59:38.534Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:59:41.166Z","screen":"/exploration","action":"tap","args":["214","307"]}
+{"t":"2026-12-25T12:59:43.058Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T12:59:45.571Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:59:49.808Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:59:49.937Z","screen":"/cutscene","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T12:59:54.173Z","screen":"/item-reward","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:59:58.628Z","screen":"/item-reward","action":"shot","args":["bug","duplicate-weapon-reward"],"file":"shots/150-bug-duplicate-weapon-reward.webp"}
+{"t":"2026-12-25T12:59:58.676Z","screen":"/item-reward","action":"tap","args":["195","554"]}
+{"t":"2026-12-25T13:00:03.417Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:00:08.608Z","screen":"/quest","action":"note","text":"Accept The Paid Key"}
+{"t":"2026-12-25T13:00:08.661Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T13:00:13.396Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:00:13.559Z","screen":"/quest","action":"tap","args":["195","703"]}
+{"t":"2026-12-25T13:00:17.571Z","screen":"/exploration","action":"wait","args":["3000"]}

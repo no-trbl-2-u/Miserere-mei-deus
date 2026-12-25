@@ -14,3 +14,6 @@ Steps: fight 3, Net-Mender lands TANGLE 1; tap the "#" chip. Actual: "intensity 
 
 ## B5. Browser back from the village shop leaves the village (SEEN, log 12:40)
 Steps: village, SHOP, browser back. Actual: exploration screen, not the village hub. Web build only. Once.
+
+## B6. Quest pays a weapon the player already carries (SEEN, shot 150)
+Steps: beat the lighthouse-path elite (Glass-Boy) having earlier taken the Siphoning Blade from the sea-cave elite; then reach the Lighthouse (quest step 2). Actual: reward Siphoning Blade, text "Wearing this takes off Siphoning Blade, which returns to the satchel". Expected: a different weapon (game-model: the elite never drops one a quest pays; the reverse order is not covered). Once.
