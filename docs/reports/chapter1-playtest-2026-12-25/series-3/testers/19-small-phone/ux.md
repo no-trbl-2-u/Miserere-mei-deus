@@ -30,3 +30,4 @@
 23. Relic names clipped by the frame at 360 ("Ruby Signet" reads "Signec"). Sev 1.
 24. VILLAGE, sev 3: on 360x740 the BLACKSMITH button sits under TAKE THE ROAD (needs a 77px scroll with no cue). A tap on the visible BLACKSMITH area left the village; the Anvil was lost for this visit. shot 140. Fix: don't overlap the footer button; show scroll fade.
 25. Shop: removed card message and next price are clear (delight). Card list to remove runs below the fold (506px scroll). Sev 1. shot 143.
+26. HAZARD, sev 4: second timed hazard lost purely to input (60 s): 6 drags to stage a card opened card popups or did nothing; 0% of goal; -12 VITAE, -5 max VITAE. Popups do not pause the clock. shots 062, 146. Fix: tap-to-stage and tap-a-die-then-card as alternatives to drag; pause on popup.

@@ -2291,3 +2291,49 @@
 {"t":"2026-12-25T17:58:42.843Z","screen":"/","action":"wait","args":["3000"]}
 {"t":"2026-12-25T17:58:44.707Z","screen":"/","action":"tap","args":["CONTINUE"]}
 {"t":"2026-12-25T17:58:50.444Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T17:58:58.924Z","screen":"/exploration","action":"tap","args":["46","234"]}
+{"t":"2026-12-25T17:59:01.169Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:59:04.326Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:59:06.434Z","screen":"/exploration","action":"tap","args":["116","392"]}
+{"t":"2026-12-25T17:59:09.157Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:59:09.373Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:59:12.285Z","screen":"/exploration","action":"tap","args":["264","418"]}
+{"t":"2026-12-25T17:59:15.522Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:59:15.706Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:59:18.620Z","screen":"/exploration","action":"tap","args":["300","355"]}
+{"t":"2026-12-25T17:59:20.861Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:59:23.417Z","screen":"/exploration","action":"note","text":"Back Lanes hazard: north toward lighthouse"}
+{"t":"2026-12-25T17:59:23.545Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:59:27.761Z","screen":"/hazard","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:59:29.999Z","screen":"/hazard","action":"tap","args":["FACE IT"]}
+{"t":"2026-12-25T17:59:34.736Z","screen":"/hazard","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:59:34.866Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:59:41.091Z","screen":"/hazard","action":"drag","args":["213","650","250","495","900"]}
+{"t":"2026-12-25T17:59:42.440Z","screen":"/hazard","action":"wait","args":["600"]}
+{"t":"2026-12-25T17:59:44.799Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T17:59:47.212Z","screen":"/hazard","action":"tap","args":["180","720"]}
+{"t":"2026-12-25T17:59:48.248Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T17:59:49.390Z","screen":"/hazard","action":"drag","args":["215","640","250","495","900"]}
+{"t":"2026-12-25T17:59:50.635Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:59:52.645Z","screen":"/hazard","action":"tap","args":["180","720"]}
+{"t":"2026-12-25T17:59:53.877Z","screen":"/hazard","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:59:58.240Z","screen":"/hazard","action":"drag","args":["310","640","250","495","900"]}
+{"t":"2026-12-25T17:59:59.288Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:00:00.456Z","screen":"/hazard","action":"drag","args":["140","640","250","495","900"]}
+{"t":"2026-12-25T18:00:01.506Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:00:02.657Z","screen":"/hazard","action":"drag","args":["60","640","250","495","900"]}
+{"t":"2026-12-25T18:00:03.691Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:00:05.916Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:00:08.927Z","screen":"/hazard","action":"tap","args":["180","720"]}
+{"t":"2026-12-25T18:00:10.273Z","screen":"/hazard","action":"drag","args":["300","700","230","470","300"]}
+{"t":"2026-12-25T18:00:11.589Z","screen":"/hazard","action":"drag","args":["210","700","180","470","300"]}
+{"t":"2026-12-25T18:00:12.939Z","screen":"/hazard","action":"drag","args":["130","700","180","470","300"]}
+{"t":"2026-12-25T18:00:14.289Z","screen":"/hazard","action":"drag","args":["60","700","180","470","300"]}
+{"t":"2026-12-25T18:00:18.893Z","screen":"/hazard","action":"tap","args":["180","720"]}
+{"t":"2026-12-25T18:00:20.430Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T18:00:25.455Z","screen":"/hazard","action":"drag","args":["300","690","200","575","500"]}
+{"t":"2026-12-25T18:00:26.478Z","screen":"/hazard","action":"wait","args":["300"]}
+{"t":"2026-12-25T18:00:36.987Z","screen":"/hazard","action":"wait","args":["8000"]}
+{"t":"2026-12-25T18:00:37.094Z","screen":"/hazard","action":"shot","args":["hazard","backlanes-fail"],"file":"shots/146-hazard-backlanes-fail.webp"}
+{"t":"2026-12-25T18:00:42.776Z","screen":"/hazard","action":"tap","args":["CLAIM AND LEAVE"]}
+{"t":"2026-12-25T18:00:47.513Z","screen":"/exploration","action":"wait","args":["4000"]}
