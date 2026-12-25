@@ -17,3 +17,8 @@
 - So the hand is not locked: some turns refuse a drop at mid-screen. Severity drops from SEVERE to 2.
 - Cause unknown. GUESS (confidence 30): the drop zone ends higher when extra dice rows or an in-play strip are shown.
 - Both reloads (Half-Taken, Saint) were unnecessary and restarted those fights at full foe HP.
+
+## 6. Map ignores node taps after panning (SEEN ~19:00)
+- Steps: on the map, drag to pan, then tap a node (connected neighbour, quest node). Nothing happens; ◎ does not restore. A reload does; taps then work.
+- Probably the same root as #2. GUESS (confidence 55: several tries, pan preceded each).
+- Correction (SEEN ~19:05): a tap after a pan did move the player, so the pan cause is disproved. Real pattern as in #2: some nodes ignore taps while others, even farther, respond. Cause unknown.

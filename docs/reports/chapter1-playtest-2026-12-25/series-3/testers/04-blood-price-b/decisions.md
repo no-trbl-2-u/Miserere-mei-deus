@@ -33,3 +33,15 @@
 31. **Half-Taken reward.** Steady Pulse (global heal) / Absolve at Dawn / Open Vein. Took Open Vein: persona core. Replay won in 3 rounds. Level jumped 7 to 9 in the header.
 32. **Boss "lock".** Believed the hand was locked and reloaded (restart, 640). Later found a higher drop point works. My error in part; see bugs.md correction.
 33. **Saint Beneath.** Plan: Word for VULN first, LEECH every turn, Owed in Blood before a SACRIFICE, Full Tally late, ignore Barnacles. Won. Reward: took nothing (game over next stop).
+34. **12 stat points.** All to Heart (2, then 6 before the walk back). Persona; no visible trade-off made me choose otherwise.
+35. **Scavenger's Coat.** Satchel: nothing left to fight.
+
+## How to play Chapter 1 my way (Blood Price)
+1. Keep the deck small (about 15). Upgrade or take nothing more often than add.
+2. Heart first at every level.
+3. Each turn: LEECH card first; it passes WARD and does the long work.
+4. Owed in Blood before any SACRIFICE card.
+5. Word (VULNERABLE) before the biggest DEAL.
+6. Blood for Blood: set X with the small + before APPLY. It starts low.
+7. Hold Full Tally until a lot of VITAE has been paid or lost.
+8. If a card will not stage, drop it higher on the screen.
