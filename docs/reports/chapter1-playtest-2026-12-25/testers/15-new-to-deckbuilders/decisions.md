@@ -23,3 +23,4 @@
 Put Siphon on a die early. Play Word before attacks. Red then blue then purple dice. Never waste a free play. Stack Guard, then Shield Bash. Take few cards. Visit the blacksmith in Harbour Town.
 - Cliff Road rest: upgrade (Blow+) instead of sleep, health almost full. Again: yes.
 - Lighthouse Path elite (The Wrecker 240): won in about 13 rounds, never in danger; long. Took nothing.
+- Harbour Town again: upgraded Shield Bash (meant Siphon; picker is small), rested 10 VITAE for 6.
