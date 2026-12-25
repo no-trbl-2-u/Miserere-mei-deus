@@ -25,3 +25,6 @@
 - Picked nothing. Why: saver; no fight had brought VITAE below 140. Again: yes, though removing Rose Wrap (5) was tempting: it kept entering play by accident.
 ## Back Lanes hazard
 - One 60 s round, Force 18 and Escape 4. Picked all four cards free, tried two dice on them. Fell short (66%): lost 4 VITAE, got a Greater Healing Potion (kept, never to be drunk) and 8 XP. Again: yes, the loot was still a gain.
+## Fight 10: Coralback (105) - DEFEAT 1
+- Played as before. Coralback filled the hand with Barnacle cards that cannot be played; by the time the LOG told me ("spend a body die on a card to knock it off") there was no other card. Held no Conviction. Pressed END until death.
+- Would not do again: ward against the Barnacle-adding move (I skipped wards after reading "BARNACLE 1 if WARD holds"), and spend body dice to knock Barnacles off early.
