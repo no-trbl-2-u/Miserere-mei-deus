@@ -2849,3 +2849,33 @@
 {"t":"2026-12-25T18:06:33.216Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T18:06:36.047Z","screen":"/exploration","action":"wait","args":["1500"]}
 {"t":"2026-12-25T18:06:36.471Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:06:43.045Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T18:06:45.568Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:06:45.892Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:06:49.754Z","screen":"/exploration","action":"note","text":"the Lighthouse: quest step 2"}
+{"t":"2026-12-25T18:06:49.795Z","screen":"/exploration","action":"tap","args":["111","361"]}
+{"t":"2026-12-25T18:06:51.966Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T18:06:53.000Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:06:57.225Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T18:06:57.276Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T18:06:59.514Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:06:59.556Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T18:07:01.781Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:07:01.817Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T18:07:04.044Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:07:04.092Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T18:07:06.320Z","screen":"/item-reward","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:07:06.355Z","screen":"/item-reward","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T18:07:08.593Z","screen":"/item-reward","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:07:08.679Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T18:07:11.740Z","screen":"/item-reward","action":"shot","args":["quest","step2-siphoning-blade"],"file":"shots/082-quest-step2-siphoning-blade.webp"}
+{"t":"2026-12-25T18:07:11.740Z","screen":"/item-reward","action":"note","text":"keep Opening Blade: its conviction fuels Owed in Blood"}
+{"t":"2026-12-25T18:07:11.795Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T18:07:17.523Z","screen":"/quest","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:07:17.602Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:07:19.633Z","screen":"/quest","action":"shot","args":["quest","step3-offer"],"file":"shots/083-quest-step3-offer.webp"}
+{"t":"2026-12-25T18:07:19.697Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T18:07:24.423Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:07:24.513Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:07:29.551Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:07:30.118Z","screen":"/exploration","action":"look","args":[]}
