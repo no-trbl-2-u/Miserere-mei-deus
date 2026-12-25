@@ -1066,3 +1066,5 @@
 - 2026-12-25 · 163.2 (alias: TK1b) · The app's token only posts; the old token opens nothing · 29572b0d..29572b0d (#2330)
 - 2026-12-25 · 331.4 (alias: SE1d) · Feedback box returns and posts to /v1/feedback with thanks or retry · 60a8aed9..a77d456b (#2332)
 - 2026-12-25 · 331 · spec complete: Settings, finished: no dead rows, a credits sheet, and feedback that arrives · none · deleted in (this commit)
+- 2026-12-25 · 163.3 (alias: TK1c) · Preview builds refuse the owner token; release:apk attaches the APK · bfc384b9..bfc384b9 (#2334)
+- 2026-12-25 · 163 · spec complete: The published APK carries a tester token that can only post · pinned by scripts/check-baked-token.test.mjs and scripts/release-apk.test.mjs · deleted in (this commit)
