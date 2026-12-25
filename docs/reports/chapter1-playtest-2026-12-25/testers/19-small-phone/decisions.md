@@ -65,3 +65,5 @@
 - Dice onto cards first (14/19), then unstaged the Pawned Coat (it lowered the total): 18/19, short by one; lost nothing, got potions. Would repeat the unstage trick.
 ## High Pass cache
 - Took goods over card. Would repeat.
+## Walled Manor blacksmith (found on second visit)
+- Honed/tempered dice (5 hones or tempers) and upgraded Open Vein. Would do on first visit.

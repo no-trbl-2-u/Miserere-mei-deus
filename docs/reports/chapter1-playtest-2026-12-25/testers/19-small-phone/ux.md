@@ -36,3 +36,4 @@
 35. Map fully zoomed out at 360px: node icons grow relative to the map and pile on each other (shots/186); it is the only view that shows where roads go. Sev 3. Fix: shrink icons with zoom.
 36. Map: a road is drawn from the windmill toward the keep quest marker, but tapping its next node does nothing and nothing says it is closed or why. Sev 3. shots/193. Fix: show a lock and a line of text.
 37. Hazard: dice sit where easy to miss and only attach on an exact drag (my earlier misses were partly my aim; SEEN attaching on Manor Road); a fifth/sixth staged card drops below the grid; 60-75s timer. Sev 3. shots/198, 203.
+38. Village: the third option (BLACKSMITH) is clipped under TAKE THE ROAD, label invisible, no scroll cue (55px scroll). I visited two villages and missed it for 2 hours. Sev 4. shots/208, 244. Fix: fit three options at 360x740.
