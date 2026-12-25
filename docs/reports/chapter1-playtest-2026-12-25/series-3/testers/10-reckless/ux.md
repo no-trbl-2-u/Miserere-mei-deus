@@ -4,3 +4,5 @@
 - [2] Barnacle can be staged and shows APPLY · FREE although it cannot be played. SEEN shots/015. Fix: refuse the stage with the reason.
 - [3] Signature button (dove): one tap casts, no name, description or confirm. It healed the foe 48 to 55 (MERCY) although I thought it was an attack. SEEN shots/021 then log 'tap 44 204'. Fix: first tap shows the text, second casts.
 - [2] A banked die adds a 5th die and re-spaces the dice row; a drag from the old die spot silently does nothing, and APPLY then reads APPLY FREE. SEEN fight 2 turn 3. Fix: keep die slots fixed.
+- [3] Blood for Blood: X defaults to 1, needs 11 taps on a small + button to reach the max of 12. SEEN shot blood-for-blood-x12. Fix: default to max, or hold-to-repeat.
+- [1] Delight: Blood for Blood X=12 took 39 VITAE in one hit; the stepper shows the price before APPLY.

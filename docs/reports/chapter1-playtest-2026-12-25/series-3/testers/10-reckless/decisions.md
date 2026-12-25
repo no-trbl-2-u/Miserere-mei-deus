@@ -10,3 +10,7 @@
 - Route: Field Road over South Fork (harbour side). 
 - Signature (MERCY) used: healed foe 48 to 55, burst later. Would not repeat without reading it first.
 - Reward: Blood for Blood over Shared Mending, Draw In.
+
+## Fight 3 Net-Mender (The Quay End)
+- Blood for Blood: a +/- selector sets X (default 1). Set 12: paid 12 VITAE, dealt 39. Would repeat.
+- Reward: Slow Drip over Steady Pulse, Lacquer the Plate.
