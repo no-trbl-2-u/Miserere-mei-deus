@@ -97,3 +97,6 @@
 ## 27. Walled Manor
 - Pick: rest (13 VITAE, 6s), hone WILD and MIND, upgrade Steady Pulse++, remove Ward. Skipped Bloodward Mail (needs SACRIFICE).
 - Why: keep gate may be the boss. Again: yes.
+
+## 28. Half-Taken belt and Mirror Brooch
+- Belt: wear (empty slot, +5 BODY). Brooch: satchel (would swap +5 BODY for +5 MIND and REFLECT).

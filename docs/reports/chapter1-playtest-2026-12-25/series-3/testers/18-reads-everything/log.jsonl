@@ -3757,3 +3757,29 @@
 {"t":"2026-12-25T18:52:01.751Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T18:52:01.753Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T18:52:07.310Z","screen":"/exploration","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:52:11.370Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:52:13.865Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:52:14.746Z","screen":"/exploration","action":"shot","args":["map","after-half-taken"],"file":"shots/136-map-after-half-taken.webp"}
+{"t":"2026-12-25T18:52:18.248Z","screen":"/exploration","action":"tap","args":["72","353"]}
+{"t":"2026-12-25T18:52:21.262Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:52:21.980Z","screen":"/exploration","action":"note","text":"Keep Gate"}
+{"t":"2026-12-25T18:52:22.102Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:52:27.834Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:52:31.899Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:52:34.127Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:52:34.362Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:52:36.589Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:52:36.827Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:52:39.053Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:52:39.277Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:52:45.011Z","screen":"/quest","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:52:46.774Z","screen":"/quest","action":"shot","args":["quest","keep-gate-turnin"],"file":"shots/137-quest-keep-gate-turnin.webp"}
+{"t":"2026-12-25T18:52:46.848Z","screen":"/item-reward","action":"tap","args":["288","633"]}
+{"t":"2026-12-25T18:52:52.582Z","screen":"/item-reward","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:52:55.018Z","screen":"/item-reward","action":"note","text":"Brooch to satchel: keep +5 Body belt"}
+{"t":"2026-12-25T18:52:55.061Z","screen":"/item-reward","action":"tap","args":["195","710"]}
+{"t":"2026-12-25T18:53:00.794Z","screen":"/quest","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:53:04.520Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T18:53:09.254Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:53:09.380Z","screen":"/quest","action":"tap","args":["195","703"]}
+{"t":"2026-12-25T18:53:15.397Z","screen":"/exploration","action":"wait","args":["5000"]}
