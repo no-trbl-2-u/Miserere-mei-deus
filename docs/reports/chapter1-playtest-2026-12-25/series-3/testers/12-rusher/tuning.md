@@ -10,3 +10,4 @@
 - Back Lanes hazard: failing cost 1 VITAE and still gave 13 XP + 2 greater potions. Failure looks almost as good as success. SEEN log 17:4x.
 - The Wrecker (elite, 240 VITAE): dead in 4 turns to Blood for Blood X=12 + THORNS. Too easy for an elite. SEEN shot 147 and log.
 - River Meadow hazard: fell short (72%) cost 3 VITAE, paid 15 XP and 2 potions. Again the failure is nearly free.
+- The Wreckmaster (elite, 264 VITAE): 3 turns; one Blood for Blood++ at X=18 under VULNERABLE did ~97-124. Blood for Blood + Word is the whole fight. SEEN log 18:14-18:18.
