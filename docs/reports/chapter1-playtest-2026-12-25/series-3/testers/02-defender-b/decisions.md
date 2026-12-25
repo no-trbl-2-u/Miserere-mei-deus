@@ -2,3 +2,6 @@
 1. Quay-Crab, turn 1, all four dice missed: played every FREE line (Rose Wrap for THORNS, Blows, Fever, Siphon). Worked; would again.
 2. Conviction 4: cast The Open Hand mid-fight (MERCY heals foe 7, bursts later). LEECH finished the foe before I could tell if the burst was worth it. Unsure.
 3. Reward: Vigil / Riposte / Overgrowth. Took Riposte (GUARD 6 + REFLECT 50%) as the Defender card.
+4. Coralback: held Riposte for the attack turn; REFLECT + GUARD took the foe from 59 to 40 in one round. Would repeat.
+5. Coralback: stacked LEECH (Siphon, Draw the Fever) then Open Hand; LEECH passes WARD and killed it. Would repeat.
+6. Reward: Dawn Bulwark / Shed the Shell / Steady Pulse (rare heal). Took Shed the Shell (THORNS from discards) for the persona; Steady Pulse was the safer pick.
