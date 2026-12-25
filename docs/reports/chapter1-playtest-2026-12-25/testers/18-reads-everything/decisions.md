@@ -71,3 +71,17 @@ Goal Force 18 and Escape 10. Unbroken Oath rejected the purple die; APPLY taps d
 
 ## Walled Manor
 Rest (6) to full, bought Bulwark Mace (40; DEAL +2 while guarding), tempered BODY and HEART, upgraded Loose the Barbs. Again: yes; money had no other use.
+
+## High Pass treasure
+Options: card / goods. Meant to take the card; my tap took the goods (driver index, my error). Got Greater Healing Potion, Flame Guard, +6 shillings. Would take the card again.
+
+## Ending
+Second sweep (keep, High Pass, cave road, bridge): no way to a boss found. Options: keep sweeping / stop. Picked stop (truly stuck). The cave road node never gave a preview from where I stood.
+
+## How to play Chapter 1 my way
+1. Read every card and screen; spend matching dice on the biggest card first.
+2. In fights, attack while keeping one guard; I never dropped low.
+3. Treat hazards as the real threat: stage biggest numbers first, watch the clock and the 5-card limit.
+4. Upgrade attack and guard at the smith; check the card name before holding.
+5. Rest when scarred (it did not clear my max, see bugs).
+6. Walk every node; note who says "not while he sits in that house".
