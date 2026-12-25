@@ -64,3 +64,4 @@ Left it in the satchel: Opening Blade's +2 Conviction special fuels The Open Han
 25. Manor Road hazard (on the road to the keep). Goal F+E 13, 75 s. Fell short at 92%, nothing lost, +18 XP and a Minor Healing Potion. Again: yes.
 26. Riverbank cache: goods (Greater Healing Potion + 6 sh) over a card; deck at 16. Again: yes.
 27. West Cliff Road camp: upgrade a card over +5 VITAE. Pick Crack the Armour (VULNERABLE 75 -> 105%). The card carousel on a 360 px screen needed about 10 taps to find it. Again: yes.
+28. Elite The Half-Taken (264 HP): Rose Wrap++ and Crack the Armour+ early, then Mended Wrath under VULNERABLE did about 45 in one card, Owed in Blood. Bulwark Mace to the satchel (keep Opening Blade). Card reward Steady Pulse over Absolve at Dawn / Open Vein. Again: yes.
