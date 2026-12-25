@@ -43,3 +43,5 @@ Heal 3 or upgrade. Upgraded a third Blow.
 Mercy: Finish (XP, elite relic roll). No relic. Reward: Steady Pulse, Blood for Blood, Absolve: none Elementalist. Upgrade instead (Gather Thistles).
 ## D22 Siphoning Blade
 Wear or satchel. Kept Opening Blade (2 Conviction per special feeds Open Hand). Satchel.
+## D23 West Cliff Road rest
+Upgraded Weight of Grace (the MERCY finisher).

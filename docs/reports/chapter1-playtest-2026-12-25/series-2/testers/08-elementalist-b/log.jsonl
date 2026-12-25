@@ -2831,3 +2831,83 @@
 {"t":"2026-12-25T12:43:19.186Z","screen":"/quest","action":"wait","args":["3000"]}
 {"t":"2026-12-25T12:43:19.276Z","screen":"/quest","action":"tap","args":["LEAVE"]}
 {"t":"2026-12-25T12:43:23.047Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:43:29.119Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:43:30.905Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:43:31.863Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T12:43:33.428Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:43:34.430Z","screen":"/exploration","action":"pinch","args":["195","420","0.6"]}
+{"t":"2026-12-25T12:43:36.006Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:43:36.219Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:43:44.524Z","screen":"/exploration","action":"note","text":"Walk back toward the keep: visited neighbour, lighthouse path"}
+{"t":"2026-12-25T12:43:44.566Z","screen":"/exploration","action":"tap","args":["235","426"]}
+{"t":"2026-12-25T12:43:47.841Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:43:47.944Z","screen":"/exploration","action":"note","text":"Cliff Road"}
+{"t":"2026-12-25T12:43:47.994Z","screen":"/exploration","action":"tap","args":["276","447"]}
+{"t":"2026-12-25T12:43:51.276Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:43:51.375Z","screen":"/exploration","action":"note","text":"Cliff Crossroads"}
+{"t":"2026-12-25T12:43:51.413Z","screen":"/exploration","action":"tap","args":["334","462"]}
+{"t":"2026-12-25T12:43:54.690Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:43:54.899Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:43:58.070Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:44:00.335Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:44:00.512Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:44:05.159Z","screen":"/exploration","action":"note","text":"Upper Town"}
+{"t":"2026-12-25T12:44:05.203Z","screen":"/exploration","action":"tap","args":["274","461"]}
+{"t":"2026-12-25T12:44:08.476Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:44:08.581Z","screen":"/exploration","action":"note","text":"Back Lanes"}
+{"t":"2026-12-25T12:44:08.641Z","screen":"/exploration","action":"tap","args":["353","502"]}
+{"t":"2026-12-25T12:44:11.904Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:44:12.052Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:44:14.316Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:44:14.527Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:44:18.970Z","screen":"/exploration","action":"note","text":"Town Gate"}
+{"t":"2026-12-25T12:44:19.014Z","screen":"/exploration","action":"tap","args":["156","467"]}
+{"t":"2026-12-25T12:44:22.290Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:44:22.388Z","screen":"/exploration","action":"note","text":"Bridge Approach"}
+{"t":"2026-12-25T12:44:22.430Z","screen":"/exploration","action":"tap","args":["206","491"]}
+{"t":"2026-12-25T12:44:25.700Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:44:25.837Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:44:28.107Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:44:28.251Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:44:32.545Z","screen":"/exploration","action":"note","text":"Harbour Steps"}
+{"t":"2026-12-25T12:44:32.601Z","screen":"/exploration","action":"tap","args":["141","421"]}
+{"t":"2026-12-25T12:44:35.871Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:44:35.972Z","screen":"/exploration","action":"note","text":"Quay End"}
+{"t":"2026-12-25T12:44:36.027Z","screen":"/exploration","action":"tap","args":["80","447"]}
+{"t":"2026-12-25T12:44:39.321Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:44:39.467Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:44:41.735Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:44:41.926Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:44:45.082Z","screen":"/exploration","action":"note","text":"Field Road"}
+{"t":"2026-12-25T12:44:45.117Z","screen":"/exploration","action":"tap","args":["190","482"]}
+{"t":"2026-12-25T12:44:48.388Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:44:48.536Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:44:50.803Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:44:50.990Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:44:54.304Z","screen":"/exploration","action":"note","text":"Gallows Crossroads"}
+{"t":"2026-12-25T12:44:54.344Z","screen":"/exploration","action":"tap","args":["150","477"]}
+{"t":"2026-12-25T12:44:57.612Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:44:57.787Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:45:00.053Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:45:00.242Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:45:04.309Z","screen":"/exploration","action":"drag","args":["80","420","280","420","600"]}
+{"t":"2026-12-25T12:45:06.079Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:45:06.259Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:45:09.055Z","screen":"/exploration","action":"tap","args":["108","382"]}
+{"t":"2026-12-25T12:45:11.025Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:45:11.200Z","screen":"/exploration","action":"note","text":"West rest node toward the keep"}
+{"t":"2026-12-25T12:45:11.344Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:45:16.060Z","screen":"/rest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:45:16.089Z","screen":"/rest","action":"driver-error","error":"no visible text \"SKIP\"","line":"note \"West rest node toward the keep\"; tap \"TRAVEL HERE\"; wait 4000; tap \"SKIP\"; wait 3000; see"}
+{"t":"2026-12-25T12:45:18.215Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:45:21.895Z","screen":"/rest","action":"tap","args":["UPGRADE A CARD"]}
+{"t":"2026-12-25T12:45:25.114Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:45:25.185Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:45:27.640Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T12:45:30.161Z","screen":"/rest","action":"wait","args":["1800"]}
+{"t":"2026-12-25T12:45:32.119Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T12:45:36.087Z","screen":"/rest","action":"note","text":"Upgrade Weight of Grace, the finisher"}
+{"t":"2026-12-25T12:45:38.627Z","screen":"/rest","action":"hold","args":["195","640","2500"]}
+{"t":"2026-12-25T12:45:42.339Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:45:42.470Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T12:45:46.741Z","screen":"/exploration","action":"wait","args":["3500"]}
