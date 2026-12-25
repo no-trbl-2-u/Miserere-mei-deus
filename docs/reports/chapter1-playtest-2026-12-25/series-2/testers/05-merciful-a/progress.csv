@@ -24,3 +24,4 @@ stop,level,health,money,deck,relics_and_gear
 "Lighthouse Path (Glass-Boy elite win; Scavenger Coat to satchel)",7,?,119,"21: +Steady Pulse","Suppliant's Ring, Ruby Signet, Opening Blade, Mending Vestments; satchel: Scavenger Coat, Bracing Coat"
 "Lighthouse (quest 2 done: key + Siphoning Blade; accepted quest 3)",7,200/200,119,"21","Suppliant's Ring, Ruby Signet, Siphoning Blade, Mending Vestments"
 "River Meadow (hazard fell short 38%: -7, -5 max)",7,188/195,119,"21","Suppliant's Ring, Ruby Signet, Siphoning Blade, Mending Vestments"
+Manor Road (The Black Ruts) hazard,7,192/195,119,~22,"healing potion added; -1 VITAE"

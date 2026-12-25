@@ -30,3 +30,4 @@
 28. Glass-Boy elite: TANGLE and UNKNOWN intents; kept Mending Vestments over Scavenger Coat; reward Steady Pulse. Open Hand x2 with 10 Conviction finished it.
 29. Lighthouse: wore Siphoning Blade over Opening Blade (heal on each DEAL, procs Vestments). Accepted The Paid Key.
 30. River Meadow hazard fell short (7/18, 7/10): the Oath was applied free; dice did not attach by drag. -7 VITAE, -5 max.
+31. Manor Road hazard (13:43): played Read the Wind and Dive over Turn the Stones/Pawned Breath (those lose progress). Fell short 76%: +18 XP, +1 healing potion, -1 VITAE. SEEN log 13:43. Die drags to cards failed repeatedly here.
