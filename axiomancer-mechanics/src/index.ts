@@ -147,6 +147,7 @@ export type {
     CombatThreatPhase, CombatThreatAction, CombatThreatEffect,
     CombatOutcome, CombatEvent, IronState, IronTurn, IronWorn,
     CombatSummary, DefeatCause, FinalBlowTier,
+    CombatTurnRecord, CombatTurnLoss,
     CombatIntentType,
     SignatureSkill,
     // The three chain colours (momentum chain)
