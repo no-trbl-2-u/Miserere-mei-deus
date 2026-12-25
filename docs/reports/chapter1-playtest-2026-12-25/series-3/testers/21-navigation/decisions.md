@@ -33,3 +33,7 @@
 
 ## Navigation
 - Quest text in the Book of Deeds gives landmarks ("Past the wreck and the moored ship, through the sea cave"): next move west.
+
+## Fight 5 Quay-Crab (spared)
+- Blood for Blood X stepper set each time (X=12 early, X=5 finisher). Would repeat.
+- Mercy check: Spare. Got 14 shillings, Scar Tissue upgraded. Good trade over a card pick.
