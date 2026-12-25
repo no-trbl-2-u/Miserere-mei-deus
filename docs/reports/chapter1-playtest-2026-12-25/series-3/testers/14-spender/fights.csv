@@ -6,3 +6,4 @@ Quay-Crab,1,11,156,157,14,win,0,"slow: WARD and BARNACLEs; only one die many tur
 Net-Mender,1,13,157,158,12,win,0,"TANGLE blocked free lines once; LEECH stacking finished; full heal at level 2",hand
 Tithe-Collector (elite),2,14,170,170,10,win,0,"LEECH stacked to 14 potency; HP floor 160",hand
 Brine-Widow,3,16,182,180,3,win,0,"Vuln 276% made it a 3-turn kill",hand
+Coralback,3,17,180,182,6,win-finish,0,"Vuln + LEECH; danger turns never hurt; HP floor 176",hand

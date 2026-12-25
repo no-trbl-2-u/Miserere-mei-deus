@@ -20,3 +20,4 @@
 ## F6 Tithe-Collector
 - Stack LEECH (Siphon, Open Vein, Fever), Crack Vuln before Blows. LEECH potency reached 14: it did most of the kill. Again: yes.
 - Reward: Steady Pulse (heal global). Level 3: BODY again.
+- F8: Finished (not Spare) for the 5 XP that gave level 4. Level point BODY.
