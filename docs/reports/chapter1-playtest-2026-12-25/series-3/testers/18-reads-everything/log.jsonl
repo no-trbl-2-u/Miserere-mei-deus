@@ -3164,3 +3164,68 @@
 {"t":"2026-12-25T18:30:10.297Z","screen":"/character","action":"wait","args":["3000"]}
 {"t":"2026-12-25T18:30:15.496Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T18:30:19.457Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:30:27.993Z","screen":"/exploration","action":"pinch","args":["195","420","0.5"]}
+{"t":"2026-12-25T18:30:30.525Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:30:32.276Z","screen":"/exploration","action":"drag","args":["300","300","150","420","600"]}
+{"t":"2026-12-25T18:30:34.814Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:30:35.269Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:30:38.942Z","screen":"/exploration","action":"drag","args":["200","600","200","200","600"]}
+{"t":"2026-12-25T18:30:41.557Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:30:42.050Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:30:42.236Z","screen":"/exploration","action":"shot","args":["map","find-keep-gate"],"file":"shots/116-map-find-keep-gate.webp"}
+{"t":"2026-12-25T18:30:46.319Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:30:48.819Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:30:49.541Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:30:51.685Z","screen":"/exploration","action":"note","text":"Back toward the Cliff Crossroads"}
+{"t":"2026-12-25T18:30:51.734Z","screen":"/exploration","action":"tap","args":["279","433"]}
+{"t":"2026-12-25T18:30:55.223Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:30:57.589Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:31:00.086Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:31:00.832Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:31:03.296Z","screen":"/exploration","action":"tap","args":["285","443"]}
+{"t":"2026-12-25T18:31:06.739Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:31:07.054Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:31:09.536Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:31:10.231Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:31:12.979Z","screen":"/exploration","action":"tap","args":["314","423"]}
+{"t":"2026-12-25T18:31:16.447Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:31:16.787Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:31:19.268Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:31:19.960Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:31:21.680Z","screen":"/exploration","action":"tap","args":["169","354"]}
+{"t":"2026-12-25T18:31:24.671Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:31:27.431Z","screen":"/exploration","action":"note","text":"Clifftop Chapel: read everything, keep-facing chapel"}
+{"t":"2026-12-25T18:31:27.519Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T18:31:33.246Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:31:35.898Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:31:38.123Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:31:38.362Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:31:40.587Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:31:40.863Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T18:31:41.716Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T18:31:41.716Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T18:31:46.588Z","screen":"/hazard","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:31:48.891Z","screen":"/hazard","action":"tap","args":["195","604"]}
+{"t":"2026-12-25T18:31:52.181Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T18:31:52.349Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:31:57.350Z","screen":"/hazard","action":"note","text":"Chapel: draw first with Tithe"}
+{"t":"2026-12-25T18:31:57.956Z","screen":"/hazard","action":"drag","args":["147","760","195","600","250"]}
+{"t":"2026-12-25T18:32:01.839Z","screen":"/hazard","action":"drag","args":["140","468","195","600","300"]}
+{"t":"2026-12-25T18:32:02.594Z","screen":"/hazard","action":"tap","args":["195","682"]}
+{"t":"2026-12-25T18:32:03.465Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:32:06.389Z","screen":"/hazard","action":"drag","args":["196","468","195","600","300"]}
+{"t":"2026-12-25T18:32:07.132Z","screen":"/hazard","action":"tap","args":["195","682"]}
+{"t":"2026-12-25T18:32:10.972Z","screen":"/hazard","action":"drag","args":["228","760","120","600","200"]}
+{"t":"2026-12-25T18:32:12.305Z","screen":"/hazard","action":"drag","args":["162","760","240","600","200"]}
+{"t":"2026-12-25T18:32:15.572Z","screen":"/hazard","action":"drag","args":["140","468","195","600","300"]}
+{"t":"2026-12-25T18:32:16.340Z","screen":"/hazard","action":"tap","args":["195","682"]}
+{"t":"2026-12-25T18:32:17.690Z","screen":"/hazard","action":"drag","args":["260","468","272","600","300"]}
+{"t":"2026-12-25T18:32:18.444Z","screen":"/hazard","action":"tap","args":["272","682"]}
+{"t":"2026-12-25T18:32:19.296Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T18:32:22.441Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T18:32:26.187Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T18:32:26.368Z","screen":"/hazard","action":"shot","args":["hazard","clifftop-chapel"],"file":"shots/117-hazard-clifftop-chapel.webp"}
+{"t":"2026-12-25T18:32:31.940Z","screen":"/hazard","action":"tap","args":["195","656"]}
+{"t":"2026-12-25T18:32:32.415Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T18:32:32.416Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T18:32:35.961Z","screen":"/exploration","action":"wait","args":["3000"]}

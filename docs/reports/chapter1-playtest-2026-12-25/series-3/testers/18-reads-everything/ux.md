@@ -39,3 +39,4 @@
 22. **Hand card hides the FREE line** | Hastened Reckoning face reads "The foe's MERCY bursts"; playing it free instead healed the foe (+6, MERCY +6). I filed it as a bug before reading the MERCY tooltip. Sev 3. shots/090, shots/111. Fix: print both lines, or "FREE: MERCY 3" on the card.
 23. **Spare summary has no XP line** | 1 XP short of level 6, spared the Glass-Boy, level still 5 and no XP shown. Whether mercy pays no XP is GUESS. Sev 2. SEEN screen after shots/112.
 - Delight: the spare text ("late to a dark tower whose glass still wants sweeping"). Best line so far.
+24. **Hazard 0% at 15/19 Force** | Escape needed only 1; Haul's powered line (-3) left it negative and the whole result read "0% OF THE GOAL". Rules screen does not say a negative second meter zeroes everything. Sev 3. SEEN shots/117.

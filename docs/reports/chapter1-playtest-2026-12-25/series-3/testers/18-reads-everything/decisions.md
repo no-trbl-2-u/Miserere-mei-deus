@@ -89,3 +89,7 @@
 
 ## 25. Level 6 point
 - HEART (LEECH/VULNERABLE scale with it). HEART 12.
+
+## 26. Clifftop Chapel hazard
+- Pick: visit (reading everything). Powered Wayfarer's Tithe, Iron Grip, Breakneck Haul.
+- Happened: Force 15/19, Escape -3/1. Result 0%. Again: no, keep Escape above the goal before chasing Force.
