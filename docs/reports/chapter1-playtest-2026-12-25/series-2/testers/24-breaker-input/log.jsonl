@@ -5463,3 +5463,37 @@
 {"t":"2026-12-25T14:23:43.483Z","screen":"/exploration","action":"wait","args":["3500"]}
 {"t":"2026-12-25T14:23:43.571Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T14:23:46.117Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T14:23:49.372Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:23:55.460Z","screen":"/exploration","action":"note","text":"back toward keep"}
+{"t":"2026-12-25T14:23:55.520Z","screen":"/exploration","action":"tap","args":["182","453"]}
+{"t":"2026-12-25T14:23:58.765Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T14:23:58.877Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T14:24:01.149Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:24:01.318Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:24:03.804Z","screen":"/exploration","action":"tap","args":["232","454"]}
+{"t":"2026-12-25T14:24:07.069Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T14:24:07.157Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T14:24:09.426Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:24:09.575Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:24:12.188Z","screen":"/exploration","action":"tap","args":["102","432"]}
+{"t":"2026-12-25T14:24:15.433Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T14:24:15.548Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T14:24:17.808Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:24:17.967Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:24:21.253Z","screen":"/exploration","action":"tap","args":["116","408"]}
+{"t":"2026-12-25T14:24:24.509Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T14:24:24.613Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T14:24:26.865Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T14:24:27.068Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T14:24:29.471Z","screen":"/exploration","action":"note","text":"unexplored: Boat Sheds"}
+{"t":"2026-12-25T14:24:29.543Z","screen":"/exploration","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T14:24:35.261Z","screen":"/cache","action":"wait","args":["5000"]}
+{"t":"2026-12-25T14:24:35.299Z","screen":"/cache","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T14:24:39.515Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T14:24:39.670Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T14:24:42.853Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T14:24:47.067Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T14:24:47.127Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T14:24:51.372Z","screen":"/exploration","action":"wait","args":["3500"]}
+{"t":"2026-12-25T14:24:51.487Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T14:24:54.034Z","screen":"/exploration","action":"wait","args":["1800"]}
