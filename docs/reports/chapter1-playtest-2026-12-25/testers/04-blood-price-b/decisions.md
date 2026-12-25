@@ -4,3 +4,9 @@
 - Unlabelled dove button: tapped to learn; spent 4 Conviction, healed foe 4, later burst 14+ (MERCY status). Again: yes, early.
 - Vulnerable (Word) before attacks. Again: yes.
 - Spare vs Finish: Spare. Summary showed shillings, no XP on the sheet after (0/70). Again: would try Finish to compare.
+## Fight 2, Coralback (SEEN)
+- Rose Wrap with a die vs free: it went in free (3 turns) after a die drag that did not attach. Again: die every time.
+- Siphon at full VITAE played free = wasted heal. Again: no; hold for the die.
+- Word before attacks, leech over shields. Again: yes.
+## Reward 1
+- Options: Draw the Fever (DEAL 4, LEECH 2), Gentle Debt (MERCY 4, DRAW 1), Absolve at Dawn (Global). Picked Fever: only one that feeds the VITAE spend. Again: yes. No Blood Price card offered (offer came from the Merciful set).

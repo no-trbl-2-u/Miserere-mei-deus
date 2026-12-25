@@ -6,3 +6,5 @@
 ## Delights
 - Painted foe art, readable status popups (LEECH, WARD, MERCY, VULNERABLE) in plain words.
 - Card zoom shows both no-die and +die values.
+5. [2] Combat: a card dragged up sometimes plays free at once (no die can be added), sometimes stages with APPLY. Expected one behaviour, or an undo. SEEN: Siphon and Rose Wrap, log about 09:10-09:15.
+6. [2] Combat: die tray positions shift with the number of dice; a die drag that misses gives no feedback.
