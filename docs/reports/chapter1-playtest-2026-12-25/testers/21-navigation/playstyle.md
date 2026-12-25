@@ -35,3 +35,4 @@
 | 22 Upper Town | north: church and lighthouse | story: windows face the keep |
 | 23 Cliff Crossroads | three roads: dark tower (lighthouse) and keep in sight | fight story "Three roads part"; labels only on tap |
 | 24 Cliff Road | dark tower (lighthouse), gold marker | story and preview name the tower |
+| 25 Lighthouse Path | the lighthouse (gold marker) next | path preview and elite story |
