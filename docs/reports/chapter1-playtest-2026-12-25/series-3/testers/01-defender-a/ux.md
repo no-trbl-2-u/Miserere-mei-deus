@@ -14,3 +14,4 @@
 - [3] Combat: card faces print only the PAID line; the FREE line is a small unlabeled badge. Shed the Shell FREE gave GUARD 4 (no discard, no THORNS) though the face only says "DISCARD your hand, THORNS 3 for each". I wasted its once-per-fight value. Suggested: print "FREE: GUARD 4" on the face. shot bug-shed-free-is-guard.
 - [2] Hazard: cards need drag, die drag, APPLY each under a 60s clock; APPLY buttons are small (70x24) and shift as cards stage. Readable rules card first is good (delight).
 - [2] Map: a travel-node "Move to X?" prompt appears on the current node; the cove/cave pair was confusing (tapping the same spot moved me, two differently named places, no label on the current node). Unreachable nodes give no feedback when tapped (no "sealed" message seen).
+- [2] Combat: in Town Gate fight a drag meant for Blow picked Shed the Shell in the fan and the FREE line went off (GUARD only), losing the key card for the fight. Fan overlap + no confirm.

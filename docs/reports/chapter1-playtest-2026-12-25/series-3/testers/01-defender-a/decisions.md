@@ -47,3 +47,5 @@
 - WEAR over satchel: +5 heart scales THORNS/LEECH/VULNERABLE; cost: signature is SACRIFICE-based (unused) and it adds Blood Price cards to reward offers.
 ## D24 Bilge-Stalker (Bridge Approach)
 - Word (VULNERABLE 75%) then Shed PAID with 4 cards: THORNS 32. THORNS x VULNERABLE took 82 -> 6 in one foe turn. This is the Defender engine once HEART is high (level 4 + Ruby Signet). Would repeat.
+## D25 Town Gate (Brine-Widow) and level 5
+- Accidentally played Shed FREE; still won with THORNS from Rose Wrap, Studded Guard+, Polished REFLECT, VULNERABLE x1.75, and Dawn Bulwark while hurt. Took nothing. Level point HEART.
