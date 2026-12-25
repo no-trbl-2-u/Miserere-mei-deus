@@ -26,3 +26,4 @@
 - Rest skipped (VITAE full). Again: yes to dice honing; Vestments was a wasted 40 (only one armour slot).
 ## H2 Back Lanes (Force 18 / Escape 4, 60s): FAILED 50%
 - Read the Wind powered to convert the blank die, then Grip. Ran out of clock; several staged cards each needed their own APPLY. -6 VITAE (+13 XP, a potion). Again: place die first, apply at once.
+- Lighthouse: Siphoning Blade sent to satchel; kept Bulwark Mace.

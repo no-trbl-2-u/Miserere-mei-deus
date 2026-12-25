@@ -2577,3 +2577,25 @@
 {"t":"2026-12-25T18:09:19.696Z","screen":"/character","action":"tap","args":["COMMIT"]}
 {"t":"2026-12-25T18:09:23.599Z","screen":"/character","action":"wait","args":["3000"]}
 {"t":"2026-12-25T18:09:24.170Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T18:09:30.997Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T18:09:33.895Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T18:09:34.134Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T18:09:36.547Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:09:36.815Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T18:09:39.094Z","screen":"/exploration","action":"tap","args":["111","361"]}
+{"t":"2026-12-25T18:09:41.542Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T18:09:42.054Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T18:09:46.780Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:09:48.619Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T18:09:54.343Z","screen":"/item-reward","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:09:54.426Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T18:09:56.489Z","screen":"/item-reward","action":"shot","args":["reward","siphoning-blade"],"file":"shots/051-reward-siphoning-blade.webp"}
+{"t":"2026-12-25T18:09:56.489Z","screen":"/item-reward","action":"note","text":"keep Bulwark Mace (+2 dmg beats HEAL 3)"}
+{"t":"2026-12-25T18:09:56.556Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T18:10:02.279Z","screen":"/quest","action":"wait","args":["5000"]}
+{"t":"2026-12-25T18:10:02.420Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T18:10:05.872Z","screen":"/quest","action":"shot","args":["quest","paid-key"],"file":"shots/052-quest-paid-key.webp"}
+{"t":"2026-12-25T18:10:05.925Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T18:10:10.647Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T18:10:10.724Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T18:10:15.675Z","screen":"/exploration","action":"wait","args":["4000"]}
