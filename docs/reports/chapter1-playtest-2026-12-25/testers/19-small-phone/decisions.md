@@ -67,3 +67,5 @@
 - Took goods over card. Would repeat.
 ## Walled Manor blacksmith (found on second visit)
 - Honed/tempered dice (5 hones or tempers) and upgraded Open Vein. Would do on first visit.
+## Hazard: Clifftop Chapel
+- Fell short (31%). Lost VITAE and max VITAE; got potion. Walking to it needed the zoomed-in map to see adjacency.

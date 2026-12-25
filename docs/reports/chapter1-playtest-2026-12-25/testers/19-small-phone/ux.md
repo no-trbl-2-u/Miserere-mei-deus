@@ -39,3 +39,4 @@
 38. Village: the third option (BLACKSMITH) is clipped under TAKE THE ROAD, label invisible, no scroll cue (55px scroll). I visited two villages and missed it for 2 hours. Sev 4. shots/208, 244. Fix: fit three options at 360x740.
 39. Delight: a shut road explains itself ("The road is shut... Held by: The Saint Beneath"), shots/264. But "The Saint Beneath" is not in the journal and nothing says how to start it. Sev 2.
 40. Quest talk screen: four progress dots with one lit, but the screen does not swipe; meaning unclear. Sev 1. shots/262.
+38b. Confirmed in Harbour Town too: BLACKSMITH hidden until a 77px scroll (shots/274).
