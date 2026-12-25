@@ -19,3 +19,7 @@
 - Picked Dawn Bulwark (guard). Would repeat.
 ## Level 2
 - HEART +1 (heart die cards). VITAE max +6. Would repeat.
+## Fight 5 Bilge-Stalker (win)
+- Word first then Forfeit/Blows; Briar Surge after others (nothing to lose to discard); Leech finished. Would repeat.
+## Reward: Grace Called Due / Double-Edged / Full Tally
+- Picked Double-Edged (damage). Would repeat.

@@ -20,3 +20,5 @@
 19. Fight: the dove button (left, small, no label) spends all 4 Conviction on one tap, no confirm, no label; it applies MERCY (heals foe 7, later bursts for twice the total). The only explanation is a long-press on the status icon afterwards. Sev 3. shots/050. Fix: label + confirm sheet.
 20. Level-up (Ascend): COMMIT is off-screen with no scroll cue while a ~90px blank band sits above the nav bar. Sev 3. shots/062 vs 063. Fix: pin COMMIT or use the full height.
 21. Level-up: no text on what HEART/BODY/MIND do (only MAX VITAE updates). Sev 2. shots/061.
+22. Fight: cards picked by drag often are not the card under the finger (overlap; see #10): happened 5+ times across fights 3-5. Sev 3. log.jsonl notes.
+23. Fight: a "play limit" effect greys cards with "CAN'T PLAY"; the small counter text ("0 if 2 plays kept") overlaps the status icons at this width. Sev 2. shots/069.
