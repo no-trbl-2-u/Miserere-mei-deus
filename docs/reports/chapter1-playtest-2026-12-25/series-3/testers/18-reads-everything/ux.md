@@ -43,3 +43,4 @@
 25. **Hazard staged cards** | Dragging a staged card back down does nothing; only a tap returns it. No hint. Sev 2. SEEN log 18:39.
 26. **Unusable die, no reason** | Hazard dice dropped on a non-matching card just stay; no line says which colour the card takes. Sev 3. SEEN shots/104, 121, 123.
 - Delight: Read the Wind turning a blank die into a CONJURED wild die, visible as a new die.
+27. **Where am I on the map** | The marker sits between roads; the west road starts at the crossroads, not at my node, and looked like it left from me. The refusal toast ("No road reaches this from where you stand") covers the errand card for a moment. Sev 2. SEEN shots/132, 133. Fix: highlight reachable nodes.
