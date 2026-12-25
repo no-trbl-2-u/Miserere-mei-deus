@@ -30,3 +30,10 @@
 
 ## U8 Dice positions move when the ghost or banked die leaves (severity 2)
 - Banked dice jump rows, so a drag aimed at a die takes another. SEEN Net-Mender at the pier.
+
+## U9 Hazard clock is very short for reading five cards (severity 3)
+- The Wreck: 60 s to read 5 two-line cards with signed values. I finished with about 9 s. One die landed on the wrong card. SEEN shots 040-042.
+- Fix: more time or pause while reading a card.
+
+## Delight 2
+- "CLEARED" screen and the wreck scene art.

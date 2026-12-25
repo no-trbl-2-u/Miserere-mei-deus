@@ -55,3 +55,6 @@
 
 ## D17 Reward after Harbour Light Pier
 - Options: Open the Wound, Shared Mending, Crack the Armour. Picked: Crack the Armour (GUARD 6 and VULNERABLE). Again: yes.
+
+## D18 The Wreck hazard (27 in 60 s)
+- Picked: gold on Unbroken Oath (draw), then free lines until 27. Outcome: cleared with about 9 s left. Again: yes, but stage all free cards first.
