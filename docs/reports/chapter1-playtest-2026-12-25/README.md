@@ -1,4 +1,4 @@
-STATUS: SERIES 2 COMPLETE
+STATUS: ALL SERIES COMPLETE
 
 # Chapter 1 playtest, 2026-12-25, series 1
 
@@ -105,3 +105,22 @@ Verdict per change (confidence): A1 Barnacle cap better (80), A2 Barnacle rule t
 - **K5 is unmeasured**: the sheet explains "This path is sealed".
 - K6 is blurred too: the sheet still says the key goes to the Keep Gate and the last step to the river bridge.
 - 16:40 UTC: 24 series 3 testers launched (`sessions-series-3.tsv`). Odd numbers build `c7e3b65b` (K1 to K6, D1, D2 and a text commit so the game's own words match D1 and D2); even numbers build `2c68260c` (K1 to K6). Branch check: one mechanics test fails from K1 on, left as found ("Saint Beneath is winnable and not free": bot win rate 0.90, bound under 0.9).
+
+# Series 3 results
+
+All 24 ran and are archived. Full comparison: [series-3/findings.md](series-3/findings.md). Data: [all-fights.csv](series-3/all-fights.csv), [all-progress.csv](series-3/all-progress.csv), folders under `series-3/testers/`.
+
+| | K+D (odd) | K (even) |
+|---|---|---|
+| Finished | 11 of 12 | 11 of 12 |
+| Not finished | 13 | 20 |
+| Defeats at the boss | 3 (all tester 13) | 0 |
+
+- 13 lost three times on what appears to be a 60-turn limit that no screen states (unverified).
+- 20 could not find the way back to the Keep Gate and stopped against the brief after one send-back.
+- K4 (COMMIT button) appears fixed (95). K3 helped testers who read the whole line (55). K5 unmeasured. K6 blurred.
+
+Most repeated, of 24: little fight danger (24), hazard trouble (24), hand overlap (22), release plays a card at once (22); map gives no pointer to the quest (20) ties with the boss XP jump (20).
+
+12 against 12 AI testers: friction and patterns, not true win rates. A web build cannot judge touch feel, sound or phone speed.
+
