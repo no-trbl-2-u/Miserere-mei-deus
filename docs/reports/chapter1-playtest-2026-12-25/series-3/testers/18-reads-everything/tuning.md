@@ -6,3 +6,7 @@
 - Upper Town Coralback (row 13): VULNERABLE reached 642%, LEECH 22; 140 VITAE foe dead on turn 5, player ended at full health. Siphon + Crack the Armour has no counter at level 5. (SEEN, log 18:12-18:16)
 - Unfair: Clifftop Chapel hazard. All-or-nothing on two meters with card lines that subtract one (row: progress 0%, -12 VITAE, -5 max).
 - Keep Causeway elite (264 VITAE) died on turn 5 to VULNERABLE 739% plus LEECH; risk never appeared (171/188 at worst). Elites are not harder than normals.
+- Boss (row "The Saint Beneath"): 640 VITAE, never below 148/188, 9 rounds, no potion needed. Too easy once VULNERABLE passes 300%. 803% seen.
+- Boss XP +1280 takes level 6 to 14 at the very end; the 8 points have nowhere to go.
+- Barnacles: the only boss turns that felt tense (hand almost dead on two turns).
+- Dull: fights repeat the same VULNERABLE-then-hit script from level 4.

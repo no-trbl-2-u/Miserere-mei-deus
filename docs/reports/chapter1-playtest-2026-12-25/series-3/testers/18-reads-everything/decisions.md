@@ -100,3 +100,20 @@
 
 ## 28. Half-Taken belt and Mirror Brooch
 - Belt: wear (empty slot, +5 BODY). Brooch: satchel (would swap +5 BODY for +5 MIND and REFLECT).
+
+## 29. Boss turn pattern
+- Pick: VULNERABLE (Crack the Armour+) first, then damage cards; BODY die onto a real card to shed Barnacles.
+- Happened: 640 VITAE in 9 rounds, lowest VITAE seen 148. Again: yes.
+
+## 30. Scavenger's Coat
+- Satchel. Bracing Coat works with no discarding.
+
+## How to play Chapter 1 my way
+1. Read the card gloss once; the FREE line differs from the face.
+2. VULNERABLE first, damage second. It multiplies everything.
+3. Keep LEECH up (Siphon, Draw the Fever).
+4. Global cards (Rose Wrap, Steady Pulse) as soon as the matching die shows.
+5. Level points into HEART.
+6. Hazards: never let either meter go negative; power dice before time runs.
+7. Upgrade at every free rest when VITAE is near full.
+8. West road to the keep starts at the crossroads by the windmill.

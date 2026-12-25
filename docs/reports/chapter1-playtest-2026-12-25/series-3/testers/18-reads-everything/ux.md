@@ -45,3 +45,7 @@
 - Delight: Read the Wind turning a blank die into a CONJURED wild die, visible as a new die.
 27. **Where am I on the map** | The marker sits between roads; the west road starts at the crossroads, not at my node, and looked like it left from me. The refusal toast ("No road reaches this from where you stand") covers the errand card for a moment. Sev 2. SEEN shots/132, 133. Fix: highlight reachable nodes.
 - Delight: Half-Taken death text ("the set of spoons on the shelf is one short") pays off the christening spoon on the causeway.
+28. **No ending** | After the last turn-in the map returns with "walk the roads". Nothing says Chapter 1 is over or what comes next. Sev 3. SEEN shots/145, 146. Fix: chapter-complete screen.
+29. **Level on the victory screen** | Boss reward showed LEVEL 12, the map right after showed 14. Possibly the counter still animating (GUESS). Sev 1. shots/140, 141.
+- Delight: the Barnacle text says exactly how to remove it.
+- Delight: boss arrival, six screens, "a thief come down his stair in wet boots".
