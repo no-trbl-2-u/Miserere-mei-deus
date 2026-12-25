@@ -17,3 +17,5 @@
 - WARD chip popup: plain words plus the counter (023).
 - Victory line written for the foe.
 | 10 | Fight | pick the card I touch | cards overlap; drag from a card's visible middle often picks its neighbour (3 wrong cards in 2 fights) | 3 | 016, 037 | wider exposed edge; confirm before a die lands |
+| 11 | Fight signature | read what The Open Hand does, then choose | one tap casts it: no description, no confirm; foe healed 44 to 51 (the MERCY chip explains it afterwards) | 3 | 056, 057 | first tap explains, second casts |
+| 12 | Reward | read card text | three 110px cards, rules text about 6-7px tall | 3 | 060 | tap to enlarge, or one card per row |
