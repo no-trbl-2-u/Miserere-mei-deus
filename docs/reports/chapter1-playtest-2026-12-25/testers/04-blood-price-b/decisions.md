@@ -17,3 +17,7 @@
 ## Fight 4 and Reward 3
 - Quay-Crab again (81 VITAE): LEECH + mercy dove + Rose Wrap. Again: yes.
 - Options: Grace Called Due, Collect the Debt (LEECH 1 per 10 VITAE missing), Call Back a Kindness. Took Collect the Debt: pays for VITAE spent. Again: yes.
+## Fight 5 and Reward 4
+- Collect the Debt did nothing below 10 missing VITAE. Again: play it only as guard, or after paying VITAE.
+- Spare vs Finish: finished this one. XP +22 same as spares.
+- Options: Twin Mending, Purifying Light, Thorn Lash (DISCARD 1, DEAL 3, THORNS 6). Took Thorn Lash. Again: yes.
