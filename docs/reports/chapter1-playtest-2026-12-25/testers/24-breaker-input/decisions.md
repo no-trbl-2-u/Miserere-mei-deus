@@ -38,3 +38,7 @@
 ## The Half-Taken (elite, L8, 264) at level 5
 - Drew Rose Wrap+ via Quiet Breath; Words stacked Vulnerable to 110; Open Hand x3 for MERCY bursts.
 - Result: won in about 7 rounds; from 194 to 0 in two turns. Again: yes.
+
+## Hazard "The wreck" (Force+Escape 27, 60 s)
+- Staged cards, dice on Unbroken Oath and Turn the Stones, APPLY to lock. Reached 16-18 of 27; fell short (-2 VITAE, +18 XP, potion).
+- Again: put both dice on the biggest powered cards first; skip negative free values.
