@@ -24,3 +24,4 @@
 22. **Harbour Town.** Anvil: honed all 4 dice to 1 miss (9 hones, 3s each), tempered 2 mana to BOON, upgraded Blood for Blood+ to ++. Shop: removed 2 Blows. Skipped gear (Humbling Rod, Mending Vestments) and cards. Would repeat, hones first.
 23. **Back Lanes hazard.** Staged free lines after dice attach failed to register; confirmed short (12/18). Lost 4 VITAE, gained potion + 13 XP.
 24. **Upper Town.** BfB++ X=18 under VULN 80: 97 damage in one card. No reward (thin deck).
+25. **Level 6.** Heart. No card.
