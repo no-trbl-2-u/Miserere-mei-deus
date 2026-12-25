@@ -94,3 +94,4 @@
 D29. Glass-Boy elite came back on the Lighthouse Path: fought it (XP, completionist). Took Humbling Rod to satchel, kept Siphoning Blade (heal carries the deck).
 D30. Level 9 reward: took Steady Pulse (safety net for the boss). Card text on reward screen is too small to read at 390 wide.
 D31. Level 9 points: HEART +1 (9), BODY +1 (8). VITAE max 236.
+D32. Accepted "The Paid Key" (step 3): carry it to the keep gate. 150-screenshot cap reached; rest of run logged from look images and see output.

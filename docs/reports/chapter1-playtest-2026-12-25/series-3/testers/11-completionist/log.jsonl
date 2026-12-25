@@ -4720,3 +4720,27 @@
 {"t":"2026-12-25T19:12:12.432Z","screen":"/character","action":"wait","args":["800"]}
 {"t":"2026-12-25T19:12:13.232Z","screen":"/character","action":"tap","args":["✠ COMMIT"]}
 {"t":"2026-12-25T19:12:16.756Z","screen":"/character","action":"wait","args":["2500"]}
+{"t":"2026-12-25T19:12:25.924Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T19:12:28.896Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T19:12:29.586Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T19:12:32.220Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T19:12:32.655Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T19:12:34.689Z","screen":"/exploration","action":"tap","args":["110","363"]}
+{"t":"2026-12-25T19:12:38.172Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T19:12:41.276Z","screen":"/item-reward","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T19:12:45.505Z","screen":"/item-reward","action":"wait","args":["3500"]}
+{"t":"2026-12-25T19:12:45.626Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T19:12:49.141Z","screen":"/item-reward","action":"shot","args":["reward","duplicate-siphoning-blade"],"file":"shots/150-reward-duplicate-siphoning-blade.webp"}
+{"t":"2026-12-25T19:12:49.206Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T19:12:53.451Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T19:12:55.995Z","screen":"/quest","action":"note","text":"accept The Paid Key"}
+{"t":"2026-12-25T19:12:56.042Z","screen":"/quest","action":"tap","args":["288","798"]}
+{"t":"2026-12-25T19:12:59.776Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:12:59.894Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T19:13:04.995Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T19:13:09.020Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T19:13:09.357Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T19:13:12.019Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T19:13:13.339Z","screen":"/exploration","action":"pinch","args":["195","400","0.4"]}
+{"t":"2026-12-25T19:13:16.407Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T19:13:16.853Z","screen":"/exploration","action":"look","args":[]}
