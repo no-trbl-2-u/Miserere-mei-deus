@@ -86,3 +86,15 @@
 - Line: Word (VULNERABLE) on a heart die, Blood for Blood+ X=15 behind it, Steady Pulse once, Siphon+/Draw the Fever+ for leech, Ward on spare dice vs the warned hit. Barnacle junk: free-play or leave.
 - Result: win in 10 turns, VITAE 183 -> 85. Never used a signature (no Conviction: I could not find the SCRAP target). Again: yes.
 - Card reward: Not Yet.
+
+## Stop 37: River Bridge, then the Far Bank
+- Turned in The Saint Beneath (Scavenger's Coat, satchel). Walked the path onward, read its 6 pages, answered STAY at "Move to The Charcoal Wood?". Chapter 1 ended there.
+
+## How to play Chapter 1 my way
+1. Clear every node; probe neighbours one tap at a time and recentre.
+2. Spare when offered. Rest and use the anvil at villages; remove a Ward.
+3. Deck small: Siphon+, Draw the Fever+, Blood for Blood+, Word, one global heal.
+4. Turn order: VULNERABLE, then Blood for Blood+ at X=15, then LEECH.
+5. Spend dice heart, body, mind for the bonus die.
+6. Put level points in Heart before the keep.
+7. Boss: Steady Pulse once, Ward on spare dice when the warning icon shows.
