@@ -101,6 +101,41 @@
 
 ## Pending
 
+### [ ] [finding] `FeedbackSheet.tsx:57`: An in-flight send is not cancelled when the sheet closes: it resolves after the close reset and… (PR #2332 review, 2026-12-25)
+- category: finding
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2332 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2332#issuecomment-8054913903). `axiomancer-mobile/components/menu/FeedbackSheet.tsx:57`: [a1:logic][control] An in-flight send is not cancelled when the sheet closes: it resolves after the close reset and sets `failed` on the closed sheet (a reopened empty form shows "Not sent"), and a late `true` closes and thanks a reopened sheet.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [process] `SettingsBody.tsx:218`: `FEEDBACK_ENABLED` is always true but `sendFeedback` returns false with no request when… (PR #2332 review, 2026-12-25)
+- category: process
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2332 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2332#issuecomment-8054913903). `axiomancer-mobile/components/settings/SettingsBody.tsx:218`: [control] `FEEDBACK_ENABLED` is always true but `sendFeedback` returns false with no request when `puzzleApiConfig()` is null (dev, web, builds before 163.2's token), so the row shows and every submit says "Not sent".
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `settings.screen.test.tsx:200`: The sending line and the disabled-while-sending double-post guard are never asserted; the mock… (PR #2332 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2332 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2332#issuecomment-8054913903). `axiomancer-mobile/state/e2e/settings.screen.test.tsx:200`: [tests] The sending line and the disabled-while-sending double-post guard are never asserted; the mock resolves at once.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `settings.screen.test.tsx:209`: The rejected-promise path of `FeedbackSheet.submit` has no test, and there is no FeedbackSheet unit… (PR #2332 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2332 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2332#issuecomment-8054913903). `axiomancer-mobile/state/e2e/settings.screen.test.tsx:209`: [tests] The rejected-promise path of `FeedbackSheet.submit` has no test, and there is no FeedbackSheet unit test.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
+### [ ] [tests] `pressable-names.test.tsx:119`: `parent-tests` reports could-not-fail; the edit is a type-only adaptation that asserts nothing… (PR #2332 review, 2026-12-25)
+- category: tests
+- impact: 5
+- ease: 5
+- detail: MED from the `pass` verdict on #2332 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2332#issuecomment-8054913903). `axiomancer-mobile/components/__tests__/pressable-names.test.tsx:119`: [tests] `parent-tests` reports could-not-fail; the edit is a type-only adaptation that asserts nothing about the change.
+- next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+
 ### [ ] [debt] `digest.md:79`: The /digest recipe calls `compare()` without `splitExpected` or `expected-drift.json`, so… (PR #2327 review, 2026-12-24)
 - category: debt
 - impact: 5
