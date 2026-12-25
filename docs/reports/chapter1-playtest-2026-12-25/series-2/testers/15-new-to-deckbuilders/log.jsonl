@@ -3233,3 +3233,63 @@
 {"t":"2026-12-25T12:59:30.926Z","screen":"/exploration","action":"wait","args":["3000"]}
 {"t":"2026-12-25T12:59:31.001Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T12:59:32.937Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:59:36.048Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:59:40.161Z","screen":"/exploration","action":"drag","args":["195","300","195","450","500"]}
+{"t":"2026-12-25T12:59:41.693Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:59:41.849Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:59:44.126Z","screen":"/exploration","action":"tap","args":["161","459"]}
+{"t":"2026-12-25T12:59:46.367Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:59:46.564Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:59:49.116Z","screen":"/exploration","action":"note","text":"Walled Manor village, unvisited"}
+{"t":"2026-12-25T12:59:49.248Z","screen":"/cutscene","action":"tap","args":["270","702"]}
+{"t":"2026-12-25T12:59:54.964Z","screen":"/cutscene","action":"wait","args":["5000"]}
+{"t":"2026-12-25T12:59:55.059Z","screen":"/cutscene","action":"shot","args":["manor","village"],"file":"shots/073-manor-village.webp"}
+{"t":"2026-12-25T12:59:55.130Z","screen":"/cutscene","action":"look","args":[]}
+{"t":"2026-12-25T12:59:57.116Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T12:59:59.914Z","screen":"/cutscene","action":"tap","args":["195","500"]}
+{"t":"2026-12-25T13:00:03.746Z","screen":"/village","action":"look","args":[]}
+{"t":"2026-12-25T13:00:06.125Z","screen":"/village/rest","action":"tap","args":["224","423"]}
+{"t":"2026-12-25T13:00:09.992Z","screen":"/village/rest","action":"look","args":[]}
+{"t":"2026-12-25T13:00:12.327Z","screen":"/village/rest","action":"note","text":"Rest 6 shillings: full health"}
+{"t":"2026-12-25T13:00:12.388Z","screen":"/village/rest","action":"tap","args":["195","223"]}
+{"t":"2026-12-25T13:00:16.104Z","screen":"/village/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:00:16.172Z","screen":"/village/rest","action":"tap","args":["195","788"]}
+{"t":"2026-12-25T13:00:18.884Z","screen":"/village","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:00:18.936Z","screen":"/village/shop","action":"tap","args":["224","541"]}
+{"t":"2026-12-25T13:00:22.660Z","screen":"/village/shop","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:00:22.778Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T13:00:25.021Z","screen":"/village/shop","action":"tap","args":["315","78"]}
+{"t":"2026-12-25T13:00:27.878Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T13:00:30.769Z","screen":"/village/shop","action":"tap","args":["359","244"]}
+{"t":"2026-12-25T13:00:33.073Z","screen":"/village/shop","action":"note","text":"Skip weapon (words I do not know). Remove a card: thin the deck"}
+{"t":"2026-12-25T13:00:33.118Z","screen":"/village/shop","action":"tap","args":["260","702"]}
+{"t":"2026-12-25T13:00:36.978Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T13:00:40.051Z","screen":"/village/shop","action":"note","text":"Buy Siphoning Blade (heal 3 on every deal, simple); then remove Rose Wrap (costs my VITAE)"}
+{"t":"2026-12-25T13:00:40.121Z","screen":"/village/shop","action":"tap","args":["195","447"]}
+{"t":"2026-12-25T13:00:43.489Z","screen":"/village/shop","action":"tap","args":["195","666"]}
+{"t":"2026-12-25T13:00:46.829Z","screen":"/village/shop","action":"look","args":[]}
+{"t":"2026-12-25T13:00:51.821Z","screen":"/village/shop","action":"tap","args":["195","788"]}
+{"t":"2026-12-25T13:00:54.545Z","screen":"/village","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:00:54.635Z","screen":"/village","action":"tap","args":["224","659"]}
+{"t":"2026-12-25T13:00:58.363Z","screen":"/blacksmith","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:00:58.475Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T13:01:01.176Z","screen":"/blacksmith","action":"note","text":"Try hone once more (3 sh), heart die, to check whether it sticks this time"}
+{"t":"2026-12-25T13:01:01.217Z","screen":"/blacksmith","action":"tap","args":["103","635"]}
+{"t":"2026-12-25T13:01:03.433Z","screen":"/blacksmith","action":"wait","args":["1500"]}
+{"t":"2026-12-25T13:01:03.526Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T13:01:05.427Z","screen":"/blacksmith","action":"tap","args":["GOOD"]}
+{"t":"2026-12-25T13:01:08.154Z","screen":"/blacksmith","action":"wait","args":["2000"]}
+{"t":"2026-12-25T13:01:08.279Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T13:01:10.568Z","screen":"/blacksmith","action":"tap","args":["195","821"]}
+{"t":"2026-12-25T13:01:14.281Z","screen":"/blacksmith","action":"wait","args":["3000"]}
+{"t":"2026-12-25T13:01:14.343Z","screen":"/blacksmith","action":"tap","args":["224","659"]}
+{"t":"2026-12-25T13:01:17.554Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:01:17.658Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T13:01:21.761Z","screen":"/blacksmith","action":"tap","args":["195","68"]}
+{"t":"2026-12-25T13:01:25.593Z","screen":"/blacksmith","action":"tap","args":["224","659"]}
+{"t":"2026-12-25T13:01:28.805Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:01:28.921Z","screen":"/blacksmith","action":"look","args":[]}
+{"t":"2026-12-25T13:01:31.006Z","screen":"/blacksmith","action":"tap","args":["195","139"]}
+{"t":"2026-12-25T13:01:34.844Z","screen":"/blacksmith","action":"tap","args":["224","659"]}
+{"t":"2026-12-25T13:01:38.063Z","screen":"/blacksmith","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:01:38.192Z","screen":"/blacksmith","action":"look","args":[]}

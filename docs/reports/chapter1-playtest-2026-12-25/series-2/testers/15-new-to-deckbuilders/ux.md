@@ -50,3 +50,5 @@
 | Hazard die drop | Told why a die will not go on a card | Die dragged on Unbroken Oath did nothing, no message; about 15 s of the 60 lost | 3 | 071 | say which colour it takes |
 | Hazard dice | Drag die to card, or tap die then APPLY | After one card "Locked", two more dice showed READY but drag and APPLY did nothing on other staged cards; no reason shown. 2 dice unused | 4 | 072 | say why, or highlight valid cards |
 | Hazard unstage | Tap a staged card to take it back | Pawned Breath (-2/-2) picked by mistake from the fan; first tap did not unstage, second did | 3 | - | clear remove control |
+| Shop remove card | Tap a card, confirm, gone | Banner "Bought..." pushed the list down as I tapped; Word was removed instead of Rose Wrap, instantly, no confirm, no undo | 4 | log 13:0x | confirm dialog; fixed banner space |
+| Anvil exit | Leaving keeps what I bought | "LET THE COALS DIE" sits where an exit button would and cancels every purchase; lost 9 hones and an upgrade twice. Keeping them needs TAKE THEM AND GO then PAY AND POCKET THEM | 4 | 051, 053 | label it CANCEL, or confirm "discard N purchases?" |

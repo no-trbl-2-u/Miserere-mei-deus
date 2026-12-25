@@ -23,7 +23,7 @@
 - L3: +1 BODY (damage and VITAE).
 ## Village (Harbour Town)
 - Removed a Blow (5), honed miss faces (~3 sh each) on all four dice to 1 miss, upgraded Draw the Fever (5). No rest needed. Again: yes; hone was the best buy.
-- Later: every Anvil buy was lost on leaving (bugs.md B1). Would not use the Anvil again until fixed.
+- Later: the Anvil buys were lost because I left without PAY AND POCKET THEM (ux.md). Would use it again, ending with that button.
 
 ## Fight: The Wrecker (elite, Lighthouse Path), win in ~12 rounds (SEEN shots 063-066)
 - Options per turn: attack or Word/leech vs Ward. Pick: leech + VULNERABLE, no guard on his "End your turn with GUARD up" turns. Why: screen said guard then gives him WARD. Outcome: LEECH stacked to 17 and did most of the last 100 damage. Would repeat: yes.
@@ -45,3 +45,7 @@
 
 ## Hazard: Manor Road (Force + Escape 13, 75 s), 53%
 - Options: which cards to stage, which to power. Pick: Read the Wind, Headlong Dive, Turn the Stones, Breakneck Haul. Outcome: 7/13; -3 VITAE, +15 XP, 1 Healing Potion. Would repeat: no. I planned 13 and could not get the dice onto the second and third cards.
+
+## Village: Walled Manor
+- Rest (6 sh): yes, restores VITAE and clears the scar. Would repeat: yes.
+- Shop: Stormcaller Staff 40 / Siphoning Blade 40 / a card 6 / remove 10. Pick: Siphoning Blade (heal 3 each deal) and remove one card. Would repeat: yes for the blade. The removal went wrong: the list shifted and Word went instead of Rose Wrap.
