@@ -861,3 +861,25 @@
 {"t":"2026-12-25T17:11:22.069Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:11:26.473Z","screen":"/exploration","action":"wait","args":["4000"]}
 {"t":"2026-12-25T17:11:26.761Z","screen":"/exploration","action":"shot","args":["map","after-wreck"],"file":"shots/057-map-after-wreck.webp"}
+{"t":"2026-12-25T17:11:33.534Z","screen":"/exploration","action":"tap","args":["311","291"]}
+{"t":"2026-12-25T17:11:35.355Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:11:37.943Z","screen":"/exploration","action":"note","text":"rest node: upgrade a card (VITAE nearly full)"}
+{"t":"2026-12-25T17:11:38.261Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:11:42.486Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:11:42.578Z","screen":"/rest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:11:46.301Z","screen":"/rest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:11:46.353Z","screen":"/rest","action":"shot","args":["rest","first"],"file":"shots/058-rest-first.webp"}
+{"t":"2026-12-25T17:11:47.976Z","screen":"/rest","action":"note","text":"upgrade beats 15 VITAE"}
+{"t":"2026-12-25T17:11:48.022Z","screen":"/rest","action":"tap","args":["195","771"]}
+{"t":"2026-12-25T17:11:50.749Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:11:50.824Z","screen":"/rest","action":"shot","args":["rest","upgrade-list"],"file":"shots/059-rest-upgrade-list.webp"}
+{"t":"2026-12-25T17:11:54.460Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T17:11:56.094Z","screen":"/rest","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:11:56.152Z","screen":"/rest","action":"shot","args":["rest","siphon-preview"],"file":"shots/060-rest-siphon-preview.webp"}
+{"t":"2026-12-25T17:11:59.504Z","screen":"/rest","action":"note","text":"upgrade Siphon: LEECH 4 to 5, ticks every foe turn"}
+{"t":"2026-12-25T17:12:02.046Z","screen":"/rest","action":"hold","args":["195","666","2500"]}
+{"t":"2026-12-25T17:12:05.269Z","screen":"/rest","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:12:05.328Z","screen":"/rest","action":"shot","args":["rest","after-upgrade"],"file":"shots/061-rest-after-upgrade.webp"}
+{"t":"2026-12-25T17:12:08.492Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:12:12.431Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:12:12.734Z","screen":"/exploration","action":"shot","args":["map","after-rest"],"file":"shots/062-map-after-rest.webp"}
