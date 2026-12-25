@@ -76,3 +76,6 @@
 
 ## Two chests (Old Watchtower, Boat Sheds)
 - Tower: card (got Call Back a Kindness, forced, not shown before choosing) over pay. Sheds: goods (greater healing potion, 12 shillings). Again: goods.
+
+## Second town visit
+- Rest (+55, 6s). Forge: Blood for Blood+ (max 45), honed HEART, tempered HEART and BODY. Removed a Ward (10s). Could not reach Call Back a Kindness in the remove list (hidden under Leave button).
