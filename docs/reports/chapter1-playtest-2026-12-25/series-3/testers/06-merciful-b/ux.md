@@ -12,3 +12,5 @@ Delight: MERCY/LEECH/THORNS stacking felt readable; the victory text.
 8. (sev 2) Upgrade screen: Weight of Grace+ shows no "X to Y" line, so I cannot tell what the upgrade does. SEEN shots/106. Fix: print the changed number.
 9. (sev 2) Absolve at Dawn does nothing at full VITAE (RADIANCE hits only for what it restores). The card face says "RADIANCE 6" without saying that. SEEN shots/113. Fix: put "hits for VITAE restored" on the face.
 10. (sev 3) Character screen shows HEART 8 / BODY 3 after wearing Ruby Signet (+5 HEART) and Carapace Belt (+5 BODY); relic bonuses are not shown, VITAE max unchanged. SEEN shots/127. Fix: show base + relic on each stat.
+11. (sev 2) Spare/Finish prompt does not say what each pays; after Spare a Blow was swapped for "Brace in Rime" with no warning. SEEN shots/132, 133. Fix: print the trade on the two buttons.
+12. (sev 3) Barnacles: 3 of 5 hand slots were Barnacles for two turns; only body-die plays shed them, and gold dice do not count. SEEN log 17:4x.
