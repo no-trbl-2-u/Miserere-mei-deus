@@ -14,3 +14,5 @@
 - Delight: reload with a level-up point staged but not committed keeps the level and the unspent point (shot 136).
 - [2] Combat: "only a BODY or WILD die can power Blood for Blood" shown on a wrong die (shot wrong-card-body-die-msg). Delight: says exactly why.
 - [2] Reload on the "Spare / Finish" prompt restarts the whole elite fight (240 HP) instead of reopening the prompt (shots 144-145). The win is discarded.
+- [1] Memoir chronicle repeats "a foe falls." under every kill: filler. Quest tracker tap opens Memoir, not the map target.
+- [3] Hazard (Clifftop Chapel): free card lines apply on staging and can be negative (Escape -3); cards cannot be unstaged; result reads "0% OF THE GOAL" with Force 12/19; failing still pays +15 XP and two potions (shot 149). Expected: undo before CONFIRM, and a clear fail reason.
