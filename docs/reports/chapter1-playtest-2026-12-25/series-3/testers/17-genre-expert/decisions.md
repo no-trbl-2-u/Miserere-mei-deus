@@ -70,3 +70,6 @@
 
 ## 19. Back Lanes hazard (Force 18 / Escape 4, 60s)
 - Options: convert the X die with Read the Wind, or stage free cards. I lost ~40s finding die drop points; result FELL SHORT 58%: -7 VITAE, scar -7 max VITAE until rest; gained 2 potions and XP. Again: no; dice targets on the hazard board are fiddly under a clock.
+
+## 20. Mercy check (Bilge-Stalker)
+- Options: Spare (no XP, no card, more shillings, loot roll) or Finish. Picked Spare to see it: +27 wage and +18 mercy shillings; a damage-by-card breakdown. Again: yes when a card is not needed; no while close to a level.

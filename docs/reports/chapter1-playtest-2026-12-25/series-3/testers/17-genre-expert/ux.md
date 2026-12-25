@@ -38,3 +38,6 @@
 ## 8. Hazard: die drop on a staged card gives no clear feedback (severity 3)
 - Screen: hazard, shots 028, 029. Dragging the wrong-colour die does nothing and says nothing; the card symbols are small; 60s clock runs during trial and error.
 - Fix: highlight legal cards while dragging a die, flash on refusal, pause the clock on first view.
+
+## Delights
+- Spare/Finish screen and the damage-by-card summary (shot 081) are excellent: it showed Draw the Fever as best card.
