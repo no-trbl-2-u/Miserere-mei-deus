@@ -15,3 +15,12 @@
 
 ## D5 Reward after Net-Mender
 - Salve / Polished Shell / Callus. Picked Polished Shell (guard + reflect).
+
+## D6 Barbed Wall / Polished Shell vs Coralback II
+- Reflect + thorns took 27 VITAE off the foe in one turn (75 to 48). Again: yes.
+
+## D7 Reward with no fit (Weight of Grace / Shed the Shell / Overgrowth)
+- Took nothing to keep the deck small. Again: yes.
+
+## D8 Level 2 stat point
+- Heart (scales LEECH, THORNS, MERCY). Max VITAE 158 to 164.
