@@ -73,3 +73,7 @@
 
 ## 20. Mercy check (Bilge-Stalker)
 - Options: Spare (no XP, no card, more shillings, loot roll) or Finish. Picked Spare to see it: +27 wage and +18 mercy shillings; a damage-by-card breakdown. Again: yes when a card is not needed; no while close to a level.
+
+## 21. Cliff Road rest and Lighthouse Path elite
+- Rest at full VITAE: upgraded Slow Drip to ++ (LEECH 3). Again: yes.
+- The Wrecker (240): Rose Wrap, Slow Drip++, Callus, Nothing Wasted+ all permanent, GUARD up each turn against the Bait. 240 to 0 in about 7 turns. Level 6, HEART.
