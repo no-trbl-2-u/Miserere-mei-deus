@@ -2686,3 +2686,35 @@
 {"t":"2026-12-25T17:52:42.992Z","screen":"/exploration","action":"pinch","args":["195","400","0.5"]}
 {"t":"2026-12-25T17:52:44.642Z","screen":"/exploration","action":"wait","args":["900"]}
 {"t":"2026-12-25T17:52:44.769Z","screen":"/exploration","action":"shot","args":["map","cliff"],"file":"shots/096-map-cliff.webp"}
+{"t":"2026-12-25T17:52:52.491Z","screen":"/exploration","action":"tap","args":["120","382"]}
+{"t":"2026-12-25T17:52:54.146Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:52:56.242Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:52:59.458Z","screen":"/cutscene","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:52:59.497Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T17:53:00.714Z","screen":"/cutscene","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:53:00.750Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T17:53:01.965Z","screen":"/rest","action":"wait","args":["500"]}
+{"t":"2026-12-25T17:53:01.998Z","screen":"/rest","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T17:53:04.212Z","screen":"/rest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:53:05.957Z","screen":"/rest","action":"tap","args":["195","753"]}
+{"t":"2026-12-25T17:53:08.675Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:53:08.716Z","screen":"/rest","action":"tap","args":["43","565"]}
+{"t":"2026-12-25T17:53:10.437Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:53:12.950Z","screen":"/rest","action":"tap","args":["119","565"]}
+{"t":"2026-12-25T17:53:14.670Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:53:14.749Z","screen":"/rest","action":"tap","args":["271","565"]}
+{"t":"2026-12-25T17:53:16.479Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:53:16.592Z","screen":"/rest","action":"tap","args":["347","565"]}
+{"t":"2026-12-25T17:53:18.317Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:53:21.194Z","screen":"/rest","action":"tap","args":["195","544"]}
+{"t":"2026-12-25T17:53:22.913Z","screen":"/rest","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:53:23.000Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:53:25.502Z","screen":"/rest","action":"tap","args":["271","544"]}
+{"t":"2026-12-25T17:53:27.423Z","screen":"/rest","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:53:27.483Z","screen":"/rest","action":"look","args":[]}
+{"t":"2026-12-25T17:53:31.319Z","screen":"/rest","action":"shot","args":["rest","upgrade-pulse"],"file":"shots/097-rest-upgrade-pulse.webp"}
+{"t":"2026-12-25T17:53:31.319Z","screen":"/rest","action":"note","text":"Steady Pulse+: free healing doubled"}
+{"t":"2026-12-25T17:53:33.858Z","screen":"/rest","action":"hold","args":["195","666","2500"]}
+{"t":"2026-12-25T17:53:36.583Z","screen":"/rest","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:53:36.723Z","screen":"/rest","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:53:39.983Z","screen":"/exploration","action":"wait","args":["2500"]}
