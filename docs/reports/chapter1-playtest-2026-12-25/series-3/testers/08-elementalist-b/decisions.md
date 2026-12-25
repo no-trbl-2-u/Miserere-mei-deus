@@ -35,3 +35,5 @@
 - Ruby Signet (+5 Heart, Owed in Blood, opens Blood Price lane). Wear now or satchel: wore it (Heart drives LEECH and MERCY). Would repeat.
 ## Fight 6: Brine-Widow (93 VITAE)
 - Word then Blood for Blood at X=12: 50 damage in one card. 3 turns. Would repeat.
+## Fights 7-8 (Coralback, Bilge-Stalker) and level 4
+- Stack Word (VULNERABLE) then Forfeit Strike+ / Blood for Blood; LEECH from Siphon+ finishes. Spared Coralback for shillings (+30 with the wage). Level point: HEART again. Would repeat.
