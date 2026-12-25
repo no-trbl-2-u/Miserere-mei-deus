@@ -26,3 +26,4 @@ stop,level,health,money,deck,relics_and_gear
 25-Tower-Switchbacks,7,207/230,217,18 cards,"+Greater + Minor potion"
 26-Old-Watchtower,7,207/230,229,18 cards,"+Healing + Greater potion"
 27-South-Fork,7,221/230,235,18 cards,unchanged
+28-River-Meadow,7,~213/230,235,18 cards,"+potions"
