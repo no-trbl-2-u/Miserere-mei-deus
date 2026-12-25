@@ -49,3 +49,9 @@
 - "Blood Price set" offered Repaid in Kind, Grace Called Due (Mercy), Call Back a Kindness (Mercy). Took nothing. Would still.
 ## West Cliff Road (aid)
 - Upgraded Blood for Blood (max X 12 to 15). Again: yes. West road to the keep opens from the windmill junction; no screen marks it as the way to the quest.
+## Elite: The Half-Taken (264 VITAE, SEEN shots/101-104)
+- TIDE: vulnerable 25% at tide 1 or less. Burst early, engine (Rose Wrap, Siphon) after.
+- Blood for Blood+ X=15 with a wild die + Owed in Blood took 127 to 8. Again: yes.
+- Drop: Bulwark Mace (Guard). Put in satchel, kept Siphoning Blade. Again: yes.
+## Reward
+- Steady Pulse, Absolve at Dawn, Blood for Blood. Took second Blood for Blood. Again: yes.
