@@ -31,3 +31,5 @@
 ## 9. Moored Ship rest (VITAE full)
 - Options: free sleep (useless at full) or free card upgrade.
 - Picked: upgrade Siphon+ -> Siphon++ (LEECH 6). Again: yes; LEECH ignores WARD.
+## 10. Pier End cache
+- Options: a card, or the goods. Picked goods: Minor Healing Potion + 8 shillings. Again: yes (saver).

@@ -1959,3 +1959,21 @@
 {"t":"2026-12-25T17:32:29.078Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T17:32:29.079Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T17:32:32.360Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:32:35.728Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T17:32:37.688Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:32:37.850Z","screen":"/exploration","action":"shot","args":["map","after-longpier"],"file":"shots/063-map-after-longpier.webp"}
+{"t":"2026-12-25T17:32:37.904Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:32:40.232Z","screen":"/exploration","action":"tap","args":["264","346"]}
+{"t":"2026-12-25T17:32:41.879Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:32:44.682Z","screen":"/exploration","action":"tap","args":["262","427"]}
+{"t":"2026-12-25T17:32:46.363Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:32:48.046Z","screen":"/exploration","action":"note","text":"Pier End treasure"}
+{"t":"2026-12-25T17:32:48.191Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:32:51.410Z","screen":"/cache","action":"wait","args":["2500"]}
+{"t":"2026-12-25T17:32:53.251Z","screen":"/cache","action":"shot","args":["cache","pierend"],"file":"shots/064-cache-pierend.webp"}
+{"t":"2026-12-25T17:32:53.251Z","screen":"/cache","action":"note","text":"saver: take goods"}
+{"t":"2026-12-25T17:32:53.270Z","screen":"/cache","action":"tap","args":["316","486"]}
+{"t":"2026-12-25T17:32:55.992Z","screen":"/cache","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:32:56.066Z","screen":"/cache","action":"shot","args":["cache","pierend-result"],"file":"shots/065-cache-pierend-result.webp"}
+{"t":"2026-12-25T17:32:59.250Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:33:02.504Z","screen":"/exploration","action":"wait","args":["2500"]}
