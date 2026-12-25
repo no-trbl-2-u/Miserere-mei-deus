@@ -12,3 +12,4 @@
 8. [3] Combat: with two rows of banked dice, the APPLY button moves up behind the foe art and is invisible; the card can't be applied by eye. SEEN shots/046, button at y255. Fix: keep APPLY above art with solid backing.
 9. [3] Level-up ledger: COMMIT is below the fold with no scroll cue; the screen looks finished with 0/1 points. SEEN shots/051-052. Fix: pin COMMIT.
 10. [2] Level-up: no text says what Heart, Body, Mind do (only Max VITAE delta shows).
+11. [3] Hazard: new ruleset (negative values, APPLY vs die, LOCKED, reserve) under a 60 s clock on first sight; rules card is 5 lines. Expected an untimed first hazard. SEEN shots/055-057. (The clock is harsher for me than for a touch player; tooling latency.)

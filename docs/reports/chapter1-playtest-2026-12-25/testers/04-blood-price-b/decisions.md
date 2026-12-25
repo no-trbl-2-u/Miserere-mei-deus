@@ -23,3 +23,5 @@
 - Options: Twin Mending, Purifying Light, Thorn Lash (DISCARD 1, DEAL 3, THORNS 6). Took Thorn Lash. Again: yes.
 ## Level 2
 - +1 to Heart, Body or Mind; screen shows only that Body +1 = +12 max VITAE, nothing about Heart/Mind. Took Body. Again: yes (bigger pool to pay from).
+## The Wreck (hazard, SEEN shots/055-057)
+- Goal Force+Escape 27, 60 s. Staged all cards, 2 dice on two cards; reached 23 (85%). Lost 5 VITAE, gained 5 XP and a potion. Again: put dice on the biggest card first; do not stage cards with negative free values before checking totals.
