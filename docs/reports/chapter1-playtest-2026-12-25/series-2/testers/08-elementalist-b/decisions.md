@@ -39,3 +39,5 @@ Shop gear: Siphoning Blade, Scavenger's Coat, Wreck-Salvor's Harness (no Element
 +1 heart: MERCY, LEECH and VULNERABLE scale with it.
 ## D20 Cliff Road rest
 Heal 3 or upgrade. Upgraded a third Blow.
+## D21 Glass-Boy (elite)
+Mercy: Finish (XP, elite relic roll). No relic. Reward: Steady Pulse, Blood for Blood, Absolve: none Elementalist. Upgrade instead (Gather Thistles).
