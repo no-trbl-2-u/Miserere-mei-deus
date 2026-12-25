@@ -16,5 +16,7 @@
 10. Fight 5 combo: Open Vein first (TETHER), then Forfeit Strike (SACRIFICE triggers TETHER): 27 damage in two plays. Again: yes, best thing in the deck.
 11. Fight 5 reward: Draw the Fever, Draw In, Mended Wrath: took nothing.
 
+12. The Wreck hazard (goal 27, one round, 60 s): Oath+gold first (draws 2), Iron Grip+red, Sure Footing FREE, Headlong Dive FREE: 27 exactly. Cleared, 0 VITAE lost, 2 potions, 12 shillings. Again: yes.
+
 ## How to play Chapter 1 my way
 (filled at end)

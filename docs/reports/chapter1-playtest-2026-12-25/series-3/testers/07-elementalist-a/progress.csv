@@ -5,3 +5,4 @@ stop,level,health,money,deck,relics_and_gear
 "The Quay End (fight 3)",1,137,21,"start + Repaid in Kind, Forfeit Strike, Open Vein (13)","Opening Blade, Bracing Coat, Suppliant's Ring"
 "The Crane Quay (fight 4)",2,129,30,"start + Repaid in Kind, Forfeit Strike, Open Vein (13)","Opening Blade, Bracing Coat, Suppliant's Ring"
 "Harbour Light Pier (fight 5)",2,107,39,"start + Repaid in Kind, Forfeit Strike, Open Vein (13)","Opening Blade, Bracing Coat, Suppliant's Ring"
+"The Wreck (hazard)",2,113,51,"start + Repaid in Kind, Forfeit Strike, Open Vein (13)","Opening Blade, Bracing Coat, Suppliant's Ring, 2 Minor Healing Potion"

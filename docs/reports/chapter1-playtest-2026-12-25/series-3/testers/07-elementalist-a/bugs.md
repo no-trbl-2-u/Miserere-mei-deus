@@ -7,3 +7,11 @@
    - How often: every try (about 8, before and after reload, at three zoom levels).
    - Shot: shots/030-map-coast-west.webp. Page error: none seen.
    - GUESS: could be the current node drawn twice or a hit area covered by another.
+
+2. Audio play() rejection reported as a crash on reload.
+   - Steps: play several screens with cutscenes, then reload the page.
+   - Expected: normal map. Actual: red banner "previous session crashed"; report: "The play() request was interrupted by a call to pause()" (unhandled-rejection).
+   - How often: the rejection is logged 3 times in my session (17:03, 17:07, 17:11 UTC; log.jsonl lines ~696, 826, 961); banner after the next reload.
+   - Shots: 076, 077. Page error: AbortError.
+
+3. Map: nodes with a green marker ignore taps (no panel, no "No road" line), e.g. the moored ship from the Harbour Light Pier and the node west of the windmill. Same symptom as bug 1. Shots 074, 075. GUESS: they are not adjacent and give no message.
