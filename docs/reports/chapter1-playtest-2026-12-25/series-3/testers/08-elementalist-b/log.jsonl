@@ -1072,3 +1072,23 @@
 {"t":"2026-12-25T17:18:45.234Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T17:18:47.116Z","screen":"/exploration","action":"wait","args":["1000"]}
 {"t":"2026-12-25T17:18:47.382Z","screen":"/exploration","action":"shot","args":["map","after-elite"],"file":"shots/074-map-after-elite.webp"}
+{"t":"2026-12-25T17:18:55.528Z","screen":"/exploration","action":"tap","args":["258","415"]}
+{"t":"2026-12-25T17:18:57.333Z","screen":"/exploration","action":"wait","args":["900"]}
+{"t":"2026-12-25T17:18:57.833Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:19:02.055Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:19:02.139Z","screen":"/cutscene","action":"shot","args":["camp","arrive"],"file":"shots/075-camp-arrive.webp"}
+{"t":"2026-12-25T17:19:03.793Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:19:07.523Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:19:07.585Z","screen":"/quest","action":"shot","args":["camp","after-skip"],"file":"shots/076-camp-after-skip.webp"}
+{"t":"2026-12-25T17:19:09.228Z","screen":"/quest","action":"note","text":"turn in quest 1: XP + Ruby Signet (Blood Price relic)"}
+{"t":"2026-12-25T17:19:09.284Z","screen":"/item-reward","action":"tap","args":["288","633"]}
+{"t":"2026-12-25T17:19:13.511Z","screen":"/item-reward","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:19:13.574Z","screen":"/item-reward","action":"shot","args":["quest1","turnin"],"file":"shots/077-quest1-turnin.webp"}
+{"t":"2026-12-25T17:19:15.903Z","screen":"/item-reward","action":"note","text":"wear Ruby Signet: +5 HEART boosts LEECH engine"}
+{"t":"2026-12-25T17:19:15.979Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T17:19:20.201Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:19:20.254Z","screen":"/quest","action":"shot","args":["quest1","after"],"file":"shots/078-quest1-after.webp"}
+{"t":"2026-12-25T17:19:23.440Z","screen":"/quest","action":"note","text":"accept quest 2: The Light He Saw"}
+{"t":"2026-12-25T17:19:23.481Z","screen":"/quest","action":"tap","args":["288","779"]}
+{"t":"2026-12-25T17:19:27.702Z","screen":"/quest","action":"wait","args":["3500"]}
+{"t":"2026-12-25T17:19:27.755Z","screen":"/quest","action":"shot","args":["quest2","accept"],"file":"shots/079-quest2-accept.webp"}

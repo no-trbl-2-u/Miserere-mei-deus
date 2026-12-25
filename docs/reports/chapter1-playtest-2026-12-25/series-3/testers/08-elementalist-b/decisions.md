@@ -31,3 +31,5 @@
 - No relic dropped, so no Elementalist lane.
 ## Reward 5 and level 3
 - Steady Pulse, Open Vein, Blood for Blood: took Blood for Blood (finisher; VITAE to spare). Level point HEART 7 to 8 (LEECH, MERCY, THORNS).
+## Quest 1 turn-in
+- Ruby Signet (+5 Heart, Owed in Blood, opens Blood Price lane). Wear now or satchel: wore it (Heart drives LEECH and MERCY). Would repeat.
