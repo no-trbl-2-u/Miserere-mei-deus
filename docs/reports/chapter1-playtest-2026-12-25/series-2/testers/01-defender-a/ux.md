@@ -9,3 +9,5 @@
 - U6 (sev 3) level-up: COMMIT sits below the fold with no scroll hint; the text list says it is there but the screen ends at "reset". My first level-up (L2) did not apply for the same reason and I did not notice until L3 said "2 levels gained". Expected: pinned COMMIT. SEEN shots/085.
 - U7 (sev 3) map: moving back across the map is one tap per node, the camera does not follow a move, roads are hard to read at default zoom, and no marker shows where the current quest target is ("dark tower"). About 10 minutes of my run went to finding the next node. SEEN log 12:20-12:32, shots/098-105. Fix: quest pin and tap-any-visited-node travel.
 - U8 (sev 2) hazard: a short tap on a hand card opens a full-screen card sheet while the 60 s clock runs. SEEN log ~12:31.
+- Delight: the Anvil shows the die's six faces and says what MANA, BOON and MISS do. SEEN shots/112.
+- U9 (sev 1) village REMOVE/BUY flow: "1 of 5" carousel shows 3 cards at a time; SOLD state is clear.

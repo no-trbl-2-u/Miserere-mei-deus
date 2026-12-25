@@ -89,3 +89,6 @@ Nothing on screen marks the tower; walked the whole visited graph back to the wi
 
 ## 30. Riverbank cache / Manor Road hazard (goal 13)
 Took goods (2 greater potions). Hazard 11/13; -1 VITAE.
+
+## 31. Walled Manor (village)
+Shop: bought Overgrowth and Briar Surge (6 each); skipped Flame Guard / Bloodward Mail (other lanes). Rest 6 (cleared scar). Smith: Overgrowth+ (5), honed heart/body/wild dice (3 each). Kept 45 for Defender gear. Again: yes; dice honing is very cheap.
