@@ -45,3 +45,18 @@
 ## 9. Rest respawn is a surprise (severity 2)
 - Screen: rest result: "The Cave Choir is back at The Sea Cave." No rule on screen or in the how-to says resting respawns foes.
 - Fix: say it on the rest choice before sleeping.
+
+## 10. No chapter-end screen (severity 3)
+- Screen: map after turning in The Saint Beneath. Expected a "chapter complete" moment. Actual: back on the map (shot 119 is the last quest page); the ending is only entries in the memoir (shot 122).
+- Fix: an end-of-chapter page with the closing text and a run summary.
+
+## 11. "SACRIFICE X" never says what X is (severity 2)
+- Screen: combat, Name Your Price (max 21). No chooser appears; the cost paid is not shown.
+- Fix: print the value X will take on the card face.
+
+## 12. Level 15 arrives when the chapter is over (severity 2)
+- The boss paid +1280 XP (level 8 to 15). The points have nowhere to matter.
+
+## Delights (more)
+- The writing: turn-in texts and the four closing entries.
+- Building the LEECH engine pays off well the first two times.

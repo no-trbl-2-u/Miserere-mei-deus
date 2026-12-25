@@ -84,3 +84,14 @@
 ## 23. Boss: The Saint Beneath (640 VITAE)
 - Options: hold dice for burst, or set all Globals first. Picked Globals first (Slow Drip++, Rose Wrap, Callus, Nothing Wasted++), Owed in Blood, then Open Vein; Wards to empty the hand before the Swell danger.
 - Result: 640 to 0 in about 10 turns, first try, VITAE 200 to 150. Again: yes.
+
+## 24. River Bridge
+- Turned in; Scavenger's Coat to the satchel.
+
+## How to play Chapter 1 my way
+1. Take LEECH cards: Slow Drip first, then Nothing Wasted and Callus (SACRIFICE payoffs), Open Vein.
+2. Turn 1: put a Global down PAID (purple or gold die). Then the next. Attacks come second.
+3. Spend leftover dice on Siphon / Draw the Fever. Ward with what is left.
+4. Skip most rewards. Remove Blows at the village. HONE miss faces at the Anvil.
+5. Rest sites at high VITAE: upgrade Slow Drip, then Nothing Wasted.
+6. Put HEART on every level: it scales LEECH.
