@@ -53,3 +53,6 @@
 
 ## 17. Smith and inn
 - Upgraded one Rose Wrap (Thorns 3 to 4) over Blood for Blood (max 12 to 15) because Rose Wrap is in play every fight. Honed the Heart die (one MISS face to MANA). Skipped Boat-Breaker's Hook (40, scrap/Conviction, not VITAE). Rest 6 shillings, 157 to 170. Again: yes.
+
+## 18. Back Lanes hazard (Force 18, Escape 4, 60 seconds)
+- Played all five cards free, got Force 12/18 and Escape 4/4, confirmed with 7 s left. "Fell short, 66%": +XP, a Greater Healing Potion, -4 VITAE. I could not attach dice to the red cards in time. Again: I would spend the die first on the 9-force card.

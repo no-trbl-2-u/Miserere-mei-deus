@@ -26,3 +26,7 @@
 14. [sev 2] Shop card carousel: swipes and taps move unpredictably (a swipe can land back on card 1); only one card is readable at a time, so comparing five cards is slow. SEEN log, shots/091-093.
 15. [sev 3] Smith upgrade picker shows small round icons with no names; I had to tap through to find a card. SEEN shots/097.
 16. [sev 1] Delight: the shop says price, what the next removal costs (5, then 10) and the VITAE in the header. SEEN shots/095.
+
+17. [sev 3] Hazard: 60 s timer starts on FACE IT, a new rule set (mana dice, ◆, blank, per-card APPLY) appears with no practice. Which die powers which card is not labelled; I ran out of time. SEEN shots/102, 103, log 09:35.
+18. [sev 2] Hazard: "Your stats unlock nothing here" and "A matching die powers a card" do not say what matching means (colour? symbol?). SEEN shots/102.
+19. [sev 1] Exploration screen: a "Rose Wrap" card text sits under the bottom bar area (off-screen or behind it) on the map. SEEN log see output y822; not visible in screenshot.
