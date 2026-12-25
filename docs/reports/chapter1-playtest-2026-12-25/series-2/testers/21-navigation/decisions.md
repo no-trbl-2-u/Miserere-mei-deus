@@ -8,3 +8,4 @@
 6. Level 2: BODY (damage stat, +12 VITAE) over HEART/MIND. Again: yes.
 7. The Wreck hazard (60s): used gold on Unbroken Oath, red on Turn the Stones; fell 2 short (25/27). Staged cards lock with no undo; dice must be applied after staging. Next time: keep the die for Iron Grip.
 7. Level 3: BODY again (4->5). Damage is the constraint. Yes.
+8. Foothills hazard: cleared 19/19 (Iron Grip + red, then Turn the Stones powered). Lesson: stage one card per command; die drags must hit the card exactly.
