@@ -43,3 +43,4 @@ Sev 1-4 (4 worst). SEEN = screenshot or log.
 | 25 | /hazard | meters and dice explained | "✕→◆" convert text only as icons; blank die meaning only in the header line (SEEN 208) | 2 | 208 | plain words |
 - Victory flavour text repeats word for word on a second fight with the same foe (SEEN 129, 225). Severity 1.
 - Delighted: rest screen states exact effect of both options ("Restores 11 VITAE") (SEEN 239).
+- hazard 2: rewards and penalty identical in shape whether 0% or 22% (GUESS); no reason to try once it looks impossible (SEEN 247). Severity 2.

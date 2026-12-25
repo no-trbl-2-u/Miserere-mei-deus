@@ -2095,3 +2095,51 @@
 {"t":"2026-12-25T12:17:55.286Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T12:17:55.664Z","screen":"/exploration","action":"shot","args":["map","after-rest1"],"file":"shots/242-map-after-rest1.webp"}
 {"t":"2026-12-25T12:17:55.748Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:18:06.939Z","screen":"/exploration","action":"tap","args":["104","350"]}
+{"t":"2026-12-25T12:18:09.368Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:18:12.358Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:18:16.613Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:18:16.691Z","screen":"/cutscene","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T12:18:17.176Z","screen":"/combat-encounter","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T12:18:17.177Z","screen":"/combat-encounter","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T12:18:20.420Z","screen":"/combat-encounter","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:18:20.494Z","screen":"/combat-encounter","action":"shot","args":["node10","arrive"],"file":"shots/243-node10-arrive.webp"}
+{"t":"2026-12-25T12:18:23.897Z","screen":"/combat-encounter","action":"note","text":"Glass-Boy L9 286 VITAE elite vs my L4: withdraw, level first"}
+{"t":"2026-12-25T12:18:23.937Z","screen":"/combat-encounter","action":"tap","args":["195","791"]}
+{"t":"2026-12-25T12:18:24.422Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T12:18:24.423Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T12:18:28.818Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:18:29.117Z","screen":"/exploration","action":"shot","args":["map","after-withdraw"],"file":"shots/244-map-after-withdraw.webp"}
+{"t":"2026-12-25T12:18:29.522Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:18:32.887Z","screen":"/exploration","action":"tap","args":["314","376"]}
+{"t":"2026-12-25T12:18:35.767Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:18:36.223Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:18:38.293Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T12:18:38.788Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:18:40.594Z","screen":"/exploration","action":"tap","args":["290","408"]}
+{"t":"2026-12-25T12:18:42.974Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:18:45.089Z","screen":"/exploration","action":"tap","args":["170","354"]}
+{"t":"2026-12-25T12:18:47.492Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:18:51.433Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:18:55.652Z","screen":"/cutscene","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:18:55.722Z","screen":"/cutscene","action":"tap","args":["333","32"]}
+{"t":"2026-12-25T12:18:56.207Z","screen":"/hazard","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T12:18:56.208Z","screen":"/hazard","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T12:18:59.451Z","screen":"/hazard","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:18:59.506Z","screen":"/hazard","action":"shot","args":["hazard2","intro"],"file":"shots/245-hazard2-intro.webp"}
+{"t":"2026-12-25T12:19:03.215Z","screen":"/hazard","action":"tap","args":["195","604"]}
+{"t":"2026-12-25T12:19:04.763Z","screen":"/hazard","action":"wait","args":["800"]}
+{"t":"2026-12-25T12:19:04.836Z","screen":"/hazard","action":"shot","args":["hazard2","board"],"file":"shots/246-hazard2-board.webp"}
+{"t":"2026-12-25T12:19:04.988Z","screen":"/hazard","action":"look","args":[]}
+{"t":"2026-12-25T12:19:14.034Z","screen":"/hazard","action":"note","text":"hazard goal looks unreachable with this hand (max about 16 of 19); confirm"}
+{"t":"2026-12-25T12:19:14.075Z","screen":"/hazard","action":"tap","args":["341","793"]}
+{"t":"2026-12-25T12:19:17.309Z","screen":"/hazard","action":"wait","args":["2500"]}
+{"t":"2026-12-25T12:19:17.409Z","screen":"/hazard","action":"shot","args":["hazard2","result"],"file":"shots/247-hazard2-result.webp"}
+{"t":"2026-12-25T12:19:21.261Z","screen":"/hazard","action":"tap","args":["195","656"]}
+{"t":"2026-12-25T12:19:21.742Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
+{"t":"2026-12-25T12:19:21.742Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
+{"t":"2026-12-25T12:19:25.244Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:19:25.488Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T12:19:27.407Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T12:19:27.682Z","screen":"/exploration","action":"shot","args":["map","after-hazard2"],"file":"shots/248-map-after-hazard2.webp"}
+{"t":"2026-12-25T12:19:28.086Z","screen":"/exploration","action":"look","args":[]}
