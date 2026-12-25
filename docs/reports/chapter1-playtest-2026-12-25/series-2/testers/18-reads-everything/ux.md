@@ -40,3 +40,5 @@
 | Chronicle | mercy line matches foe | 'mercy, and it was owed' for a foe that 'did not ask' | 2 | - | vary line |
 | Hazard (Foothills) | staged cards keep counting up | Turn the Stones and Iron Grip re-counted on apply; total fell 17->11 after staging/applying negative and drawn cards, with no explanation; Force 'FORCE 13 ESCAPE -2' | 3 | - | show per-card delta before commit |
 | Hazard | failing costs something | 57%: +13 XP, a Minor Healing Potion, -3 VITAE. Failing is profitable (3rd hazard) | 2 | - | - |
+| Elite withdraw | same foe on return | Withdraw and return swaps the elite (Glass-Boy -> Wrecker; Wreckmaster -> The Half-Taken); free reroll exploit | 2 | - | keep the rolled foe |
+| Relic reward | something usable | Elementalist relic offered to a Blood Price build; swapping would lose +Heart | 2 | - | draw from worn lane |

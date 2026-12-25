@@ -119,3 +119,9 @@ Chronicle entries: "SPARED THE WRECKER / mercy, and it was owed." although the p
 "A ledge out of the wind. Below it the drowned are rowed to the keep by night." / "A ledge below the cliff road, out of the wind. Across the water the keep stands black and not one of its windows is lit, though something in it is burning. You sleep with your back to it."
 "Lie down where you stand and sleep. It costs nothing. Restores 57 VITAE." / "Sit up by the fire and work one card sharper. You go without the sleep."
 Rest result screen: "The Glass-Boy is back at The Lighthouse Path." (resting respawns elites; explains the foe swap seen earlier only partly)
+## Keep Causeway (elite)
+"A causeway of fitted stone runs out to the keep and the tide covers it twice in a day. Along the wrack line the town has left what it leaves. Loaves gone green, a bell with no tongue, a comb, a christening spoon."
+"Beyond these the Owed stand in the shallows in their hundreds, in the shapes of men and of cattle, facing the keep, and the tide goes through them."
+"One shape in the shallows has turned from the keep to face you. The tide goes round it and not through. Holds the road to Keep gate" (no period, stray UI-like sentence; third elite with it)
+Half-Taken victory: "You finish what the sea began, and he does not lift a hand against it. In the town his father's door is shut, and the set of spoons on the shelf is one short." (ties to the christening spoon on the causeway - excellent)
+Relic reward: Elementalist's Belt (Blood Price pilgrim offered an Elementalist relic; put in satchel).
