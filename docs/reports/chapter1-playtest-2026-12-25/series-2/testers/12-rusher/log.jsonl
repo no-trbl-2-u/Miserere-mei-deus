@@ -1345,3 +1345,27 @@
 {"t":"2026-12-25T12:05:11.755Z","screen":"/inventory","action":"wait","args":["1500"]}
 {"t":"2026-12-25T12:05:12.000Z","screen":"/inventory","action":"shot","args":["satchel","first"],"file":"shots/046-satchel-first.webp"}
 {"t":"2026-12-25T12:05:12.210Z","screen":"/inventory","action":"look","args":[]}
+{"t":"2026-12-25T12:05:21.785Z","screen":"/inventory","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T12:05:24.633Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:05:24.907Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:05:27.322Z","screen":"/exploration","action":"tap","args":["230","410"]}
+{"t":"2026-12-25T12:05:29.679Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:05:31.700Z","screen":"/exploration","action":"note","text":"camp: turn in step 1"}
+{"t":"2026-12-25T12:05:31.999Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:05:36.723Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:05:36.807Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T12:05:41.531Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:05:41.606Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T12:05:43.411Z","screen":"/quest","action":"shot","args":["camp","turnin"],"file":"shots/047-camp-turnin.webp"}
+{"t":"2026-12-25T12:05:43.493Z","screen":"/item-reward","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T12:05:48.219Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T12:05:48.279Z","screen":"/item-reward","action":"shot","args":["camp","after"],"file":"shots/048-camp-after.webp"}
+{"t":"2026-12-25T12:05:48.325Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T12:05:50.355Z","screen":"/item-reward","action":"note","text":"+5 Heart, free relic slot"}
+{"t":"2026-12-25T12:05:50.411Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T12:05:54.136Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:05:54.205Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T12:05:56.772Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T12:06:00.493Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:06:00.547Z","screen":"/quest","action":"shot","args":["camp","accepted"],"file":"shots/049-camp-accepted.webp"}
+{"t":"2026-12-25T12:06:00.605Z","screen":"/quest","action":"look","args":[]}
