@@ -81,7 +81,10 @@ Say the step back to T in one line before doing anything.
    `closed`. Then regenerate the reserve, `node scripts/skill-tune/card-reserve.mjs`, and commit
    `plan/ballots/card-reserve.md` with the ledger. If no `final` row exists yet, say so and stop.
    Then run `node scripts/skill-tune/status.mjs`: when the card target shows new slots, run a card tuning round
-   (spec 191) and have T rule on it before the next family's step 3.
+   (spec 191) and have T rule on it before the next family's step 3. The ruling is the `## Ruling` section of the
+   round's `plan/ballots/tuning/card-*-<date>.md` file, and it carries one `- Ballots seen: <ids>` line naming every
+   voted card ballot the round read, A/B ballots included: `status.mjs` stops on a ruling without it, and a ballot
+   left off the line counts as new in every later round.
 6. **The sims (session).** Simulate the kept cards against the Act 1 fights
    on a `sandbox/<family>-sims` branch, as `sandbox/elementalist-sims` did,
    and write the numbers and what they suggest into the ledger. A

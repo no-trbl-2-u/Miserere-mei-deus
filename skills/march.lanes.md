@@ -247,6 +247,7 @@ for l in area:combat:1D76DB:"Combat engine, dice, stances, hazards" \
   gh label create "$(echo "$l" | cut -d: -f1-2)" --repo "$GH_REPO" \
     --color "$(echo "$l" | cut -d: -f3)" --description "$(echo "$l" | cut -d: -f4-)" 2>/dev/null || true
 done
+node scripts/loop-land.mjs check --title "<subject naming the claim>" --body-file "$body" || exit 1   # no attribution, no emoji
 node scripts/pr-retro.mjs --body-file "$body"   # exits 1 on a body the verify-gate would fail: fix the body first
 gh pr create --repo "$GH_REPO" --base main --head "loop/<verb>-<slug>" \
   --label loop:pr --label "size:<S|M|L>" --label "area:<area>" \
@@ -514,6 +515,7 @@ main once the PR merges. The chunk's spec, `plan/README.md` and
 git add plan/pending/<chunk id>.md
 git commit -m "plan: close <chunk id> — <one-line>" -m "Closes #<phase-issue-number>"
 git push -u origin "loop/next-<chunk id>"
+node scripts/loop-land.mjs check --title "<type>: <summary> (<alias>)" --body-file "$body" || exit 1   # no attribution, no emoji
 gh pr create --repo "$GH_REPO" --base main --head "loop/next-<chunk id>" \
   --label loop:pr --label "size:<S|M|L>" --label "area:<area>" \
   --title "<type>: <summary> (<alias>)" --body-file "$body"

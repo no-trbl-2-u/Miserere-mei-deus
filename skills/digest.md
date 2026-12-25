@@ -72,11 +72,12 @@ its own cadence.
    ```bash
    node --input-type=module -e "
    import { readFileSync } from 'node:fs'
-   import { compare, renderDigestSection } from './scripts/measured-compare.mjs'
+   import { compare, renderDigestSection, splitExpected } from './scripts/measured-compare.mjs'
    const lines = readFileSync('docs/reports/measured/history.jsonl', 'utf8').split('\n').filter(Boolean).map(JSON.parse)
    const [previous, current] = [lines.at(-2) ?? null, lines.at(-1) ?? null]
    const thresholds = JSON.parse(readFileSync('docs/reports/measured/thresholds.json', 'utf8'))
-   const drifts = current ? compare({ current, previous, thresholds }) : []
+   const expected = JSON.parse(readFileSync('docs/reports/measured/expected-drift.json', 'utf8'))
+   const drifts = current ? splitExpected(compare({ current, previous, thresholds }), expected).filed : []
    process.stdout.write(renderDigestSection(current, previous, drifts, { sinceDate: process.argv[1] }))
    " <date of the previous DIGEST entry>
    ```

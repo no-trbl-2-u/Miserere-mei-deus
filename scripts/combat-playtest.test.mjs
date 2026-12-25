@@ -1,12 +1,13 @@
 // node --test scripts/combat-playtest.test.mjs
 import assert from 'node:assert/strict'
-import { existsSync, readFileSync } from 'node:fs'
+import { existsSync, mkdtempSync, readFileSync, readdirSync, rmSync, writeFileSync } from 'node:fs'
+import { tmpdir } from 'node:os'
 import { join } from 'node:path'
 import { test } from 'node:test'
 
 import {
   DEFAULT_BASE_URL, MEASURED_HISTORY, SIM_HISTORY, buildRows, fixtureLink, lastLine, measuredFor,
-  parseVerdicts, pickSurvivors, renderReport, renderSheet, reportPath,
+  loadFights, main, parseVerdicts, pickSurvivors, renderReport, renderSheet, reportPath,
 } from './combat-playtest.mjs'
 
 const fx = (node) => ({ id: `playtest-${node}`, seed: `playtest-${node}`, arrive: true, world: { continent: 'coastal-continent', map: 'breakwater', node } })
@@ -98,4 +99,71 @@ test('the committed reports it reads parse, and carry the fields the sheet uses'
   const sim = lastLine(readFileSync(SIM_HISTORY, 'utf8'))
   assert.ok(sim.commit && Object.values(sim.personas).every((p) => typeof p.chapterClear === 'number'))
   assert.equal(lastLine(''), null)
+})
+
+/** A scratch dir with a measured and a sim history, and `run(...argv)` for main() against them. */
+function sitting(fn) {
+  const dir = mkdtempSync(join(tmpdir(), 'combat-playtest-'))
+  const paths = { measuredPath: join(dir, 'measured.jsonl'), simPath: join(dir, 'sim.jsonl'), sheetPath: join(dir, 'cache/sheet.json'), reportDir: join(dir, 'reports') }
+  writeFileSync(paths.measuredPath, `${JSON.stringify(MEASURED)}\n`)
+  writeFileSync(paths.simPath, `${JSON.stringify(SIM)}\n`)
+  const run = (argv, over = {}) => {
+    let out = ''
+    let err = ''
+    const code = main(argv, { ...paths, fights: () => FIGHTS, stdout: { write: (s) => { out += s } }, stderr: { write: (s) => { err += s } }, ...over })
+    return { code, out, err }
+  }
+  const verdicts = (text) => {
+    const file = join(dir, 'verdicts.txt')
+    writeFileSync(file, text)
+    return `--verdicts=${file}`
+  }
+  try {
+    fn({ dir, paths, run, verdicts })
+  } finally {
+    rmSync(dir, { recursive: true, force: true })
+  }
+}
+
+test('record reads the rows of the sheet T played, not the history as it is now', () => {
+  sitting(({ paths, run, verdicts }) => {
+    const sheet = run(['sheet', '--date=2026-12-21'])
+    assert.equal(sheet.code, 0)
+    assert.match(sheet.out, /\| 1 \| bw-m1 quay-crab /)
+    // a refresh that would now put bw-w2 at number 1, under another commit
+    writeFileSync(paths.measuredPath, `${JSON.stringify({ ...MEASURED, commit: 'fff9999', cells: [c('bw-w2/quay-crab', 'grey', 'even', 1, 0.1)] })}\n`)
+    const rec = run(['record', verdicts('1 y y'), '--dry-run'], { fights: () => { throw new Error('record must not ask the engine') } })
+    assert.equal(rec.code, 0)
+    assert.match(rec.out, /\| 1 \| bw-m1 quay-crab .*\| 100% \/ 0\.80 \|.*\| yes \| yes \|/)
+    assert.match(rec.out, /measured truth at abc1234/)
+  })
+})
+
+test('record writes the report, a --dry-run writes none, and record without a sheet is refused', () => {
+  sitting(({ paths, run, verdicts }) => {
+    const v = verdicts('1 y n')
+    assert.throws(() => run(['record', v]), /run `sheet` first/)
+    run(['sheet'])
+    const dry = run(['record', v, '--date=2026-12-21', '--dry-run'])
+    assert.match(dry.out, /^# Combat playtest, 2026-12-21/)
+    assert.equal(existsSync(paths.reportDir), false)
+    const wrote = run(['record', v, '--date=2026-12-21'])
+    assert.equal(wrote.code, 0)
+    assert.match(wrote.err, /combat-playtest: wrote .*2026-12-21\.md/)
+    assert.deepEqual(readdirSync(paths.reportDir), ['2026-12-21.md'])
+    assert.equal(readFileSync(join(paths.reportDir, '2026-12-21.md'), 'utf8'), dry.out)
+    assert.throws(() => run(['record']), /needs --verdicts/)
+    assert.equal(run(['nonsense']).code, 2)
+  })
+})
+
+test('loadFights reads the last line of the engine CLI and refuses a failed run', () => {
+  let asked
+  const fights = loadFights((cmd, args) => {
+    asked = [cmd, ...args]
+    return { status: 0, stdout: `noise\n${JSON.stringify(FIGHTS)}\n` }
+  })
+  assert.deepEqual(fights, FIGHTS)
+  assert.ok(asked.includes('act1-playtest') && asked.includes('--json'))
+  assert.throws(() => loadFights(() => ({ status: 1, stdout: '' })), /exited 1/)
 })

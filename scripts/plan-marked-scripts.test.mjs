@@ -41,3 +41,11 @@ test('a deviations list with every claims.mjs mention removed fails', () => {
   const deviations = fs.readFileSync(path.join(root, 'docs/nexus-deviations.md'), 'utf8').replaceAll('claims.mjs', 'x')
   assert.deepEqual(unlisted(root, deviations), ['scripts/claims.mjs'])
 })
+
+test('the settled view\'s footgun check has its own deviations row', () => {
+  const rows = fs.readFileSync(path.join(root, 'docs/nexus-deviations.md'), 'utf8').split('\n')
+  const row = rows.find((l) => l.startsWith('| settle: the settled view refuses a footgun line'))
+  assert.ok(row, 'no row for the settled view\'s footgun check')
+  assert.match(row, /scripts\/plan\/settled\.mjs/)
+  assert.match(row, /footgunsRefusal/)
+})
