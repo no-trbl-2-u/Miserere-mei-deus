@@ -36,3 +36,4 @@
 | 27 | map | errand text updates after finding the boat | unchanged "Find the men", no next step | 4 | 183 | new line: "her men are not here; try ..." |
 | 28 | rest story | key lead saved to journal | "drowned rowed to the sea door of the keep" appears once in a skippable cutscene, not in Errands | 3 | 188 | add to errand log |
 | 29 | map | one icon per meaning | gold marker means quest at one node and treasure at another | 2 | 203 | distinct shapes + legend |
+| 30 | map | a drawn road is walkable, or says why not | mill to keep road: taps and holds on its nodes do nothing, no message | 4 | 223 | lock icon plus one line |

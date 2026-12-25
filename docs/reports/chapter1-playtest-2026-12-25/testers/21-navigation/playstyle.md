@@ -26,3 +26,4 @@
 | 13 Long Pier | keep via windmill west; Sea Cave says PATH ONWARD (exit, not yet) | node preview labels |
 | 14 Pier End | go to keep via windmill west | gold icon = treasure here, not quest (icon colour ambiguous) |
 | 15 Windmill (walk back, 9 single taps) | keep west of the mill | rest story clue plus map art |
+| 16 South Fork | manor = keep? go south-east from fork | preview text "road forks for river and manor" |
