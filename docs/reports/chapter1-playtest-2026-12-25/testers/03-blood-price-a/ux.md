@@ -41,3 +41,6 @@
 
 25. [sev 3] Inventory: with the ALL filter the phials sit under the bottom nav; a tap on them opens the map. Choosing PHIALS helps, but the potion's USE button is still below the fold and only a drag from the screen's left edge scrolled to it. SEEN shots/135-137.
 26. [sev 2] Stray card text ("Crimson Pact ... In play for the rest of combat", earlier "Rose Wrap ...") stays in the page under the nav on map and inventory after a fight. SEEN log see output (text only, not visible).
+
+27. [sev 2] The Wrecker's rule "End your turn with GUARD up" has no word on what happens if not. SEEN fight11 intro.
+28. [sev 2] Die positions move when the tray changes (banked dice, staged cards), so a remembered spot misses. SEEN fight 11 turn 8 (die not taken until re-found).

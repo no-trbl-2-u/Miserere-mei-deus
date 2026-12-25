@@ -92,3 +92,9 @@
 
 ## 30. Cliff Road fire (free)
 - Rest (+18 VITAE) or upgrade a card. Picked upgrade: Blood for Blood max 12 to 15, because I had 158/176 and a potion. Again: yes.
+
+## 31. Elite: The Wrecker (L7, 240 VITAE, "End your turn with GUARD up")
+- Blood for Blood+ X=15 (240 to 205), Crimson Pact then Blood for Blood X=12, Scarred Resolve for guard every turn (65-69), two Rose Wraps (Thorns up to 36). Win in 10 turns, 158 to 114. Again: yes; Scarred Resolve solves the Guard rule.
+
+## 32. Card reward 11
+- Blood for Blood, Absolve at Dawn, Open Vein (SACRIFICE 4, LEECH 3). Picked Open Vein.
