@@ -10,3 +10,4 @@
 - [delight] Spare screen shows damage-by-card and best card; nice.
 - [sev 1] HOLD button on the smith upgrade: a tap does nothing and there is no hint it must be long-pressed (label says HOLD only). Fix: add "press and hold" hint or a progress ring on touch.
 - [delight] Village shop: buying/removing is clearly priced; refusals greyed.
+- [sev 2] Map: no minimap or quest marker; finding the Fishermen's Camp is guesswork, and "No road reaches this" repeats on most taps. Fix: mark the quest node or show roads from the current node.
