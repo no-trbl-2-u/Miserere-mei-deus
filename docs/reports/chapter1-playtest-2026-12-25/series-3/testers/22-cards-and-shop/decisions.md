@@ -49,3 +49,4 @@
 - Failed: APPLY was covered, clock ran out. Again: I would play free lines first and CONFIRM early.
 ## Cache: Boat Sheds (take a card / take the goods)
 - Meant the goods; my tap hit the card button. The card (Gentle Debt, MERCY 4, DRAW 1) was added with no preview or decline. Would pick goods.
+- Fight 16 (Saltwick Swarm): LEECH stacks plus THORNS. 161/196 to 0 with almost no damage taken. Reward three rares: took nothing (deck stays 13).
