@@ -56,3 +56,5 @@
 ## Level 4 stat: Heart.
 ## Pier End cache
 - Options: take a card, or goods (shillings + gear chance). Pick: goods (deck 16 already). Got a potion and 8 shillings. Would repeat: unsure.
+## Harbour Steps reward
+- Shared Mending (HEAL 6, MERCY) over Steady Shell, Rummage. Deck 17; getting large.
