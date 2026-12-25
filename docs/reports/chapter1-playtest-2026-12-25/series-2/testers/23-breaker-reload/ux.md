@@ -8,3 +8,5 @@
 - Dice used body, mind, heart in order lit only one node in one turn; the screen then said "MOMENTUM BROKEN" or "no momentum" without saying which colour was wrong. Fix: show the next colour wanted. (GUESS whether my order was legal.)
 ## U4. REMOVE A CARD acts on one tap (severity 2)
 - Shop, remove list: tapping a row deletes the card at once, no confirm, no undo. Expected a confirm. Actual "Removed Ward for 5 shillings." (SEEN shots/050).
+## U5. Blood for Blood's X is never shown or chosen (severity 3)
+- Screen: combat, PAID line with a body die. Expected: a choice of X, or the card saying what X will be. Actual: VITAE went 158 to 157 and the foe 28 to 24, so X seems to have been 1 (GUESS), with max 12 printed. SEEN log about 12:10.

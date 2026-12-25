@@ -7,3 +7,4 @@
 - Start: 2026-12-25 11:25 UTC
 - End:
 - How it ended:
+- Deviation: at about 12:02 UTC one shell loop tapped six map points in a row (against the no-loop rule). Position and state did not change. All other taps were single and chosen by hand.

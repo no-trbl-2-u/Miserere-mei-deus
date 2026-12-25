@@ -48,3 +48,8 @@
 - Expected: Blood for Blood+ in the deck, 32 shillings.
 - Actual: deck shows plain Blood for Blood, purse 37 shillings (SEEN deck and satchel screens, log about 12:04). Same result in all 2 full tries (also hone + upgrade). Shop buy and card removal do persist. GUESS: the village writes back its arrival state; may depend on an earlier Back press in the session history, though a reopen did not clear it.
 - After a Back press on the Anvil result dialog, the BLACKSMITH button also goes dead until a page reload (seen twice).
+
+## B9. Reload on a hazard skips the hazard (severity 3)
+- Steps: travel to The Back Lanes (HAZARD), on the intro card reload the page.
+- Expected: the hazard returns.
+- Actual: black screen with no text (SEEN shots/057); Back shows the map standing on the node; a further reload does not reopen the hazard. VITAE unchanged (157/158), so it is dodged for free. SEEN shots/056, 057. 1/1.
