@@ -49,3 +49,5 @@ Card or goods: goods (collection rule: goods hold money and potions).
 Sure Footing + die (draw), Breakneck + wild, Read the Wind + die, Scramble + die: 17/17. Cleared; big reward. Order: draw first, apply each die.
 ## Level 5 ascend
 Heart again.
+## The Cliff Road (rest)
+Rest or upgrade, both free. Full health, so upgraded Draw the Fever.
