@@ -1,3 +1,5 @@
 - [early] Six fights to level 2 (Quay-Crab, Coralback x2, Net-Mender): all won, 0-15 VITAE lost per fight, 7-10 turns each. Low danger, long. See fights.csv rows 1-6. Fight length drags once LEECH/THORNS are up.
 - [Ruby Signet spike] Once HEART = 15 (level 4 + Ruby Signet +5), Shed the Shell gives 6 THORNS per card and Word VULNERABLE 75%: one foe turn took 76 VITAE (Bilge-Stalker, fights.csv row "Bridge Approach"). Fight ended in ~8 turns vs 13-17 before. Feels very swingy next to early fights.
 - [too easy] Upgraded Shed the Shell + HEART 16: 24-32 THORNS in one card ends fights at level 5-6 foes in 4-5 rounds (fights.csv rows "Coralback (Upper Town)", "Bilge-Stalker (Cliff Crossroads)"). 0-12 VITAE lost.
+- [boring] Saint Beneath: about 30 rounds, ~45 minutes of play-clock pacing mostly waiting for him to hit (fights.csv boss row; health went 640 to 583 in 14 rounds). Not dangerous (lowest 80/182, no potion).
+- [unfair/unclear] Shedding Barnacles (the obvious counterplay) stopped him attacking, which stopped all THORNS damage.

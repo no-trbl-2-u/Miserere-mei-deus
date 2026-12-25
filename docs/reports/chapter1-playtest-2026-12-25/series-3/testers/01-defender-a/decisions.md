@@ -80,3 +80,6 @@
 - The keep road starts at the crossroads by the windmill; took many taps to find (see ux.md). Rest node at full VITAE: upgraded Rose Wrap again (++: THORNS 5).
 ## D37 The Half-Taken (elite, 264)
 - Rose Wrap++ then Shed+ turn 1 (THORNS 24), Word stacking to VULNERABLE 160%, Polished+ REFLECT 70%. Foe fell to THORNS. Would repeat: yes. Reward: none taken.
+## D38 The Saint Beneath (boss, 640 on screen)
+- Shed+ once (32 THORNS), Rose Wrap++ and Steady Pulse permanent. Then learned: with no Barnacle held, his attack only adds Barnacles and my THORNS never fires. Stopped shedding them (red die kept off cards); he then hit and took 50-200 per hit with VULNERABLE + REFLECT 70%. About 30 rounds, lowest VITAE 80, no potion used. Would repeat: yes, keep Barnacles from turn 1.
+- Reward: took nothing.
