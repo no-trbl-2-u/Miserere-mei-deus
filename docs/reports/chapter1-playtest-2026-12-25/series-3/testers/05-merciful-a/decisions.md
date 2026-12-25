@@ -52,3 +52,5 @@
 - Again: yes, THORNS first vs multi-hit.
 ## D12 Elite reward: Blood for Blood, Absolve at Dawn (RADIANCE Global), Open Vein. Picked Absolve at Dawn (Merciful heal + damage while foe has MERCY).
 ## D13 Level 3: HEART again (9).
+
+## D14 Ruby Signet (quest pay): wear now or satchel. Worn: +5 HEART (MERCY/LEECH scale), Owed in Blood unused. Again: yes.

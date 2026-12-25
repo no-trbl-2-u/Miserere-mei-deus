@@ -1313,3 +1313,31 @@
 {"t":"2026-12-25T17:23:22.602Z","screen":"/character","action":"wait","args":["600"]}
 {"t":"2026-12-25T17:23:22.965Z","screen":"/character","action":"tap","args":["119","537"]}
 {"t":"2026-12-25T17:23:25.864Z","screen":"/character","action":"wait","args":["2000"]}
+{"t":"2026-12-25T17:23:35.946Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T17:23:38.339Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T17:23:38.603Z","screen":"/exploration","action":"shot","args":["map","level3"],"file":"shots/032-map-level3.webp"}
+{"t":"2026-12-25T17:23:38.679Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:23:41.451Z","screen":"/exploration","action":"tap","args":["233","552"]}
+{"t":"2026-12-25T17:23:43.361Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T17:23:45.230Z","screen":"/exploration","action":"note","text":"Fishermen Camp: quest step 1 turn-in"}
+{"t":"2026-12-25T17:23:45.555Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:23:49.278Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:23:51.012Z","screen":"/cutscene","action":"shot","args":["cutscene","camp"],"file":"shots/033-cutscene-camp.webp"}
+{"t":"2026-12-25T17:23:51.078Z","screen":"/quest","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:23:54.801Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:23:54.899Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T17:23:56.819Z","screen":"/quest","action":"shot","args":["quest","step1"],"file":"shots/034-quest-step1.webp"}
+{"t":"2026-12-25T17:23:56.819Z","screen":"/quest","action":"note","text":"turn in step 1"}
+{"t":"2026-12-25T17:23:56.877Z","screen":"/item-reward","action":"tap","args":["288","633"]}
+{"t":"2026-12-25T17:24:00.598Z","screen":"/item-reward","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:24:00.702Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T17:24:04.387Z","screen":"/item-reward","action":"shot","args":["relic","ruby-signet"],"file":"shots/035-relic-ruby-signet.webp"}
+{"t":"2026-12-25T17:24:04.387Z","screen":"/item-reward","action":"note","text":"wear Ruby Signet: +5 HEART scales MERCY and LEECH"}
+{"t":"2026-12-25T17:24:04.420Z","screen":"/item-reward","action":"tap","args":["195","647"]}
+{"t":"2026-12-25T17:24:08.138Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:24:08.267Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T17:24:09.820Z","screen":"/quest","action":"shot","args":["quest","step2"],"file":"shots/036-quest-step2.webp"}
+{"t":"2026-12-25T17:24:09.849Z","screen":"/quest","action":"tap","args":["288","779"]}
+{"t":"2026-12-25T17:24:13.573Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:24:17.172Z","screen":"/quest","action":"tap","args":["195","703"]}
+{"t":"2026-12-25T17:24:21.153Z","screen":"/exploration","action":"wait","args":["3000"]}
