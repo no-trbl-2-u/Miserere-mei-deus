@@ -7,3 +7,7 @@
 ## Fight 2: Quay-Crab again (South Fork)
 - Free plays + one powered card per turn; used the signature (4 Conviction) by a single tap (unintended preview): it healed the foe 7 as MERCY, burst later. Win, 158/158, 12 shillings total.
 - Reward: Offer of Peace / Studded Guard / Raised Stakes / nothing. Took nothing (same reason).
+## Road choice after fight 2
+- Options: Foothills (hazard, toll pass) / back to Field Road. Picked back: a saver avoids tolls. Again: yes.
+## Fight 3: Coralback (69)
+- Stacked LEECH with wild dice, ignored its guard, warded when attacked. Win at full VITAE, 8 rounds. Took no card.
