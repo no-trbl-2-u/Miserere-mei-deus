@@ -31,6 +31,8 @@
 
 | Cliff Crossroads | Cliff Road: "The dark tower ahead" (village) | tower = lighthouse, quest step 2 area; camp still unreached |
 
+| Lighthouse | screen offers "The Paid Key" (step 3) while step 1 unfinished; tracker still "find the men" | quest screen confuses order |
+
 ## Problems
 
 ## Delights
@@ -47,3 +49,4 @@
 + delight/useful: holding a map node names its type (QUEST, REST, hazard, "PATH ONWARD"). Nothing on screen says you can hold.
 - [3] windmill west REST node: hold shows the legend, tap does nothing (also SEEN at start). If the road is one-way, say so.
 - [3] Wrecker BAIT chip reads "End your turn with GUARD up" (reads as advice); held gloss says GUARD up gives the foe WARD, no GUARD means it hits. Fix: "GUARD up: foe gains WARD. No GUARD: you are hit." SEEN fight12, log.
+- [2] hazard with two meters: Force met or near, Escape negative: result reads "0% OF THE GOAL". Expected a partial figure. SEEN hazard6 shot (Clifftop Chapel).

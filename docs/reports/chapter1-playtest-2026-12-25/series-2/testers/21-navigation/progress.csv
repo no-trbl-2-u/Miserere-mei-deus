@@ -22,3 +22,5 @@ stop,level,health,money,deck,relics_and_gear
 "Cliff Crossroads (fight)",4,"191/194",146,"11 (Forfeit Strike+)","mace; potions"
 "Cliff Road (rest)",5,"206/206",146,"11 (Forfeit Strike+, Draw the Fever+)","mace; potions"
 "Lighthouse Path (elite)",6,"202/206+",167,"12 (Steady Pulse, Forfeit+, Draw+)","mace; potions"
+"Lighthouse (quest node)",6,"214/218",167,"12","mace; potions"
+"Clifftop Chapel (hazard 0%)",6,"202/218",167,"12","mace; potions"
