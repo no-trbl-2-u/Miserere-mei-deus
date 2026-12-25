@@ -1842,3 +1842,33 @@
 {"t":"2026-12-25T12:19:57.058Z","screen":"/character","action":"wait","args":["3000"]}
 {"t":"2026-12-25T12:19:57.268Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T12:19:59.550Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:20:07.363Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:20:11.015Z","screen":"/exploration","action":"pinch","args":["238","486","1.8"]}
+{"t":"2026-12-25T12:20:13.264Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:20:13.420Z","screen":"/exploration","action":"shot","args":["map","north2"],"file":"shots/094-map-north2.webp"}
+{"t":"2026-12-25T12:20:13.504Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T12:20:15.458Z","screen":"/exploration","action":"tap","args":["284","504"]}
+{"t":"2026-12-25T12:20:17.724Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:20:19.653Z","screen":"/cache","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T12:20:24.875Z","screen":"/cache","action":"wait","args":["4500"]}
+{"t":"2026-12-25T12:20:24.914Z","screen":"/cache","action":"driver-error","error":"no visible text \"SKIP\"","line":"tap \"TRAVEL HERE\"; wait 4500; tap \"SKIP\"; wait 3500; see"}
+{"t":"2026-12-25T12:20:26.722Z","screen":"/cache","action":"look","args":[]}
+{"t":"2026-12-25T12:20:28.734Z","screen":"/cache","action":"note","text":"goods this time: gear chance for Defender"}
+{"t":"2026-12-25T12:20:28.760Z","screen":"/cache","action":"tap","args":["316","507"]}
+{"t":"2026-12-25T12:20:32.975Z","screen":"/cache","action":"wait","args":["3500"]}
+{"t":"2026-12-25T12:20:33.038Z","screen":"/cache","action":"shot","args":["treasure2","goods"],"file":"shots/095-treasure2-goods.webp"}
+{"t":"2026-12-25T12:20:35.087Z","screen":"/cache","action":"tap","args":["195","798"]}
+{"t":"2026-12-25T12:20:38.845Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T12:20:39.035Z","screen":"/inventory","action":"tap","args":["216","811"]}
+{"t":"2026-12-25T12:20:41.751Z","screen":"/inventory","action":"wait","args":["1800"]}
+{"t":"2026-12-25T12:20:44.167Z","screen":"/inventory","action":"tap","args":["273","136"]}
+{"t":"2026-12-25T12:20:46.494Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:20:46.672Z","screen":"/inventory","action":"shot","args":["gear","weapon-slot"],"file":"shots/096-gear-weapon-slot.webp"}
+{"t":"2026-12-25T12:20:48.649Z","screen":"/inventory","action":"tap","args":["191","714"]}
+{"t":"2026-12-25T12:20:50.969Z","screen":"/inventory","action":"wait","args":["1500"]}
+{"t":"2026-12-25T12:20:51.180Z","screen":"/inventory","action":"shot","args":["gear","mace"],"file":"shots/097-gear-mace.webp"}
+{"t":"2026-12-25T12:20:54.579Z","screen":"/inventory","action":"note","text":"wear Bulwark Mace: Defender weapon"}
+{"t":"2026-12-25T12:20:54.660Z","screen":"/inventory","action":"tap","args":["277","507"]}
+{"t":"2026-12-25T12:20:57.539Z","screen":"/inventory","action":"wait","args":["2000"]}
+{"t":"2026-12-25T12:20:57.719Z","screen":"/inventory","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T12:21:00.103Z","screen":"/exploration","action":"wait","args":["1500"]}

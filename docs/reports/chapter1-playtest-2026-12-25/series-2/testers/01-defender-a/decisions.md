@@ -77,3 +77,6 @@ Word at 70% VULNERABLE (Heart 9 + Signet), Rose Wrap+ THORNS 7 per turn, Spiked 
 
 ## 26. Level 4
 Heart 10.
+
+## 27. Pier End cache
+Took the goods: Bulwark Mace (DEAL +2 while GUARD holds; special GUARD 6). Wore it over the Opening Blade. Again: yes, Defender gear.
