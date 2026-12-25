@@ -13,3 +13,4 @@
 - Free play without a die means no dead hand.
 - WARD that is bypassed by Vulnerable and LEECH, with a clause that punishes leaving it up: a real decision each turn (shot 017).
 - Engraving-style art and the writing.
+| 6 | map / combat end | sparing says what it costs | "Spare / Finish" shows no consequences; I got no card after sparing (SEEN) | 2 | 031 | state the reward of each |

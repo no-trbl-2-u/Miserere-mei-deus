@@ -23,3 +23,11 @@
 
 ## How to play Chapter 1 my way
 - Word first, then stack LEECH; chain dice colours; keep the deck small.
+
+## 7. Fight 2: build the MERCY total before it bursts
+- Options: spend 8 Conviction on the dove twice, or keep it.
+- Pressed twice, then Twin Mending with a die: MERCY total 20, burst about 40; summary shows "mercy 42 dmg, 1 play" (SEEN, shot 032).
+- Would do again: it is the biggest single hit I have found.
+
+## 8. Spare or Finish (Crab at 1 VITAE)
+- Picked Spare, to feed the Merciful set. Got +6 extra shillings ("Mercy pays"); went straight to the map with no card reward (SEEN). ? whether Finish would have given one.
