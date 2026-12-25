@@ -44,3 +44,8 @@
 - Moored Ship: rest or upgrade. Upgraded Blow (VITAE near full).
 - Sea cave reward: Mending Vestments to satchel, kept Bracing Coat; took no card.
 - Camp: wore Ruby Signet (empty slot).
+
+## Second return
+- West road: stand by "blocked" or try from the fight node. Tried it: worked. Again: yes, test from every neighbour before calling a road shut.
+- West Cliff rest: upgraded a Blow. Mirror Brooch: wore. Scavenger's Coat: satchel (discard payoff unused).
+- Boss: took no card after.

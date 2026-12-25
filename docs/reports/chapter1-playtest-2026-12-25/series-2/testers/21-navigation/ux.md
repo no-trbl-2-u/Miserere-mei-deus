@@ -55,6 +55,8 @@
 
 | Keep Gate | go down under the keep (boss) | Serjeant Dunmore, quest card |
 
+| River Bridge (final turn-in) | none left | hint: "walk the roads from where you stand" |
+
 ## Problems
 
 ## Delights
@@ -74,3 +76,6 @@
 - [2] hazard with two meters: Force met or near, Escape negative: result reads "0% OF THE GOAL". Expected a partial figure. SEEN hazard6 shot (Clifftop Chapel).
 - [sev 3] Quest journal (bag-side tab, Story) tells the story but no place or direction for the current step. Screen: Book of Deeds. Expected: a place name or map marker. Happened: none. Shot shots/170. Fix: name the node or pin it on the map.
 - [sev 2] Dim map nodes read as "not yet visited"; walking to the two dim nodes at the south-east end gave nothing. No legend for node states. Shot shots/174.
+- [sev 3] A road line passes through a node it does not connect to (west of the windmill). I read it as a blocked road for over an hour across two stretches. Screen: map. Shot 186. Fix: bend the line around the node.
+- [sev 2] No chapter-complete moment seen: after the last TURN IN and LEAVE the map returns with a walking hint. Shot 196. Fix: a closing screen.
+- Delight: each quest turn-in pays at once and offers the next step in place; the boss entry card and victory line.

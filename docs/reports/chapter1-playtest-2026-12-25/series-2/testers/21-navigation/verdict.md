@@ -1,18 +1,18 @@
 # Verdict
 
-- Fun: 6/10
-- Clarity: 2/10
+- Fun: 7/10
+- Clarity: 3/10
 - Difficulty: 3/10
 
-**Outcome:** stuck at quest step 3 after about 2.8 hours. 16 fights won (3 elites), 0 defeats, level 9. Steps 1 and 2 done.
+**Outcome:** finished Chapter 1 in about 3.2 hours. 18 fights won, 0 defeats, level 16.
 
-**What worked:** card and die combat, momentum, big Forfeit Strike turns; node sheets and Narrator lines; hold-to-learn a node type; quest payouts feel good.
+**What worked:** card and die combat, momentum, big Forfeit Strike turns; quest payouts; the causeway-to-boss run is the best stretch.
 
-**What failed:** no quest marker or place names. The same "sealed" line covers far nodes, shut roads and my blocked keep road, so I cannot tell a bug from a rule. Holding the Paid Key, the west road still refused me.
+**What failed:** no quest marker or place names; one "sealed" line for far and shut nodes; a road line drawn through a node it does not join. Most of my time went to finding roads, not playing.
 
-**Where I would have quit:** at the boat search (about 1h55m); again at the sealed keep road.
+**Where I would have quit:** at the boat search (about 1h55m); again at the keep road.
 
 **Top three changes**
-1. Fix or explain the west road at step 3.
-2. Mark the quest target on the map and pan to it from the quest card.
-3. Give "far", "shut until X" and "nothing here" three different messages.
+1. Mark the quest target and pan to it from the quest card.
+2. Never draw a road through a node it does not connect to.
+3. Different messages for "too far" and "shut".

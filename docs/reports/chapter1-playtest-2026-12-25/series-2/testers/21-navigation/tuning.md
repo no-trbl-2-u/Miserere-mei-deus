@@ -6,3 +6,4 @@
 - Money (SEEN, progress.csv): 215 shillings unspent at the end; villages offered little I wanted.
 - Note: level and deck-size columns were written by hand and are approximate (GUESS where they disagree with log.jsonl).
 - Update (SEEN): two more elites, Tithe-Collector (196 VITAE) and Glass-Boy (240), both first try with almost no VITAE lost. Forfeit Strike+ plus Vulnerable did 81 in one hit (220 to 139). Siphoning, leech and Steady Pulse keep VITAE full. Too easy.
+- Boss (SEEN): Saint Beneath 640 VITAE, won first try, lowest seen about 190/266, roughly 14 to 16 turns. Fair and tense only in length. Barnacles filled 3 of 5 hand slots for several turns: the one frustrating part.

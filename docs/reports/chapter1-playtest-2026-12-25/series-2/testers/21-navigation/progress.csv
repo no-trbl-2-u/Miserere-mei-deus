@@ -38,3 +38,4 @@ stop,level,health,money,deck,relics_and_gear
 "River Bridge (LEAVE only), windmill west road sealed: STOP",9,"254/254",251,"12","blade; signet"
 "Keep Gate (step 3: Mirror Brooch)",10,"266/266",275,"12","blade; signet; brooch"
 "Sea Keep (boss dead)",16,"193/266",299,"12","blade; signet; brooch"
+"River Bridge (step 4 turned in): CHAPTER FINISHED",16,"161/266",299,"12","blade; signet; brooch"
