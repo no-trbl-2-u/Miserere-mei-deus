@@ -5,4 +5,5 @@ foe,player_level,deck_size,health_before,health_after,rounds,result,retries,dang
 "Net-Mender (Quay End)",1,12,131,129,7,win,"1 (voluntary Back)",low,hand
 "Bilge-Stalker (Bridge Approach)",1,12,131,158,6,win,0,low,hand
 "Brine-Widow (Town Gate)",2,13,164,164,4,win,0,low,hand
-"Coralback L5 (Upper Town)",2,13,160,?,?,"unfinished (I stopped)","1 (reload on Spare/Finish)",low,hand
+"Coralback L5 (Upper Town)",2,13,160,164,9,win,"1 (reload on Spare/Finish, then session stop)",low,hand
+"Bilge-Stalker L6 (Cliff Crossroads)",3,15,162,170,8,win,0,low,hand
