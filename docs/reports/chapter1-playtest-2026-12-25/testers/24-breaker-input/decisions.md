@@ -45,3 +45,6 @@
 
 ## Saltwick Swarm (elite, L5, 196) at level 7
 - Same engine. Offered Spare or Finish at 1 VITAE; spared (matches Merciful rewards).
+
+## The Boat on the Rocks
+- Turned in at the Fishermen camp: Ruby Signet, +20 XP. Accepted The Light He Saw (Paid Key).
