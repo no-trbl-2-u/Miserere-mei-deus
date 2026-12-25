@@ -110,3 +110,6 @@
 
 ## 36. Greater Healing Potion
 - Waited until below half VITAE (85/188) to get the bigger heal: +75 to 160. Again: yes.
+
+## 37. River Meadow hazard
+- Free plays plus two dice: 55%. Failing still gave +15 XP, a Greater and a Minor Healing Potion, -5 VITAE. Again: yes, the fail reward is generous.
