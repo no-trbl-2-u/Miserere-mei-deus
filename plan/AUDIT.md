@@ -263,12 +263,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-25: no change needed: the case is a real assertion over `run()`; it passes on the merge base only because it adds coverage for unchanged source.
 
-### [ ] [tests] `stat-scaling.engine.test.ts:247`: New Pledge case is `could-not-fail`: it passes at the merge base, and the case at line 233 already… (PR #2320 review, 2026-12-24)
+### [x] [tests] `stat-scaling.engine.test.ts:247`: New Pledge case is `could-not-fail`: it passes at the merge base, and the case at line 233 already… (PR #2320 review, 2026-12-24)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2320 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2320#issuecomment-8044488630). `axiomancer-mechanics/src/Combat/e2e/stat-scaling.engine.test.ts:247`: [tests][control] New Pledge case is `could-not-fail`: it passes at the merge base, and the case at line 233 already pins the same `paidSummary`; only the `paidFaceLine` assertion is new.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Folded the paidFaceLine assertion into the earlier Pledge case, deleted the duplicate case and its now unused import.
 
 ### [x] [process] `stat-scaling.ts:183`: The diff changes only a comment, but the PR body and AUDIT note say `scaleCardForStats` "now keeps"… (PR #2320 review, 2026-12-24)
 - category: process
@@ -1233,12 +1234,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-25: fixed: Exported parseFlags, shardPlan and failedShard; tests cover the flags, the --out-dir spawn args and the --from join/--commit path.
 
-### [ ] [tests] `measured-truth.cli.ts:67`: The new `--shard=i/n`, `--out` and `--merge` parsing (the `place - 1` conversion) has no test; the… (PR #2204 review, 2026-12-24)
+### [x] [tests] `measured-truth.cli.ts:67`: The new `--shard=i/n`, `--out` and `--merge` parsing (the `place - 1` conversion) has no test; the… (PR #2204 review, 2026-12-24)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2204 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2204#issuecomment-8015113416). `axiomancer-mechanics/src/CLI/measured-truth.cli.ts:67`: [tests] The new `--shard=i/n`, `--out` and `--merge` parsing (the `place - 1` conversion) has no test; the engine test calls `measuredTruthPart` and `mergeMeasuredTruth` directly, so an off-by-one would pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Exported parseShard from the CLI and added a test of the 1-based to 0-based conversion and the default. --out/--merge file IO is not covered; the finding named the place - 1 conversion.
 
 ### [x] [tests] `enemy-backings.test.mjs:93`: File is `could-not-fail`: the changed cell-count assertion keys off a hardcoded `stills` set that… (PR #2196 review, 2026-12-23)
 - category: tests
@@ -1264,12 +1266,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: not actionable: a merged PR's body cannot change.
 
-### [ ] [tests] `chapter2-4-enemies.engine.test.ts:84`: The test is marked could-not-fail: the three changed Creditor cases pass on the base. (PR #2195 review, 2026-12-23)
+### [x] [tests] `chapter2-4-enemies.engine.test.ts:84`: The test is marked could-not-fail: the three changed Creditor cases pass on the base. (PR #2195 review, 2026-12-23)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2195 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2195#issuecomment-8010885331). `axiomancer-mechanics/src/CLI/chapter2-4-enemies.engine.test.ts:84`: [tests] The test is marked could-not-fail: the three changed Creditor cases pass on the base. The pick-equals-search assertion is now `worstShortfall(held) < 0.05` plus a trivially true `nearestBandSetting <= held`. Nothing here fails if the new FREE lines push the held setting up to 5 points out of its band.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Held boss setting pinned to worst shortfall < 0.044 (recorded 0.0433) instead of < 0.05; trivially true nearest-band line deleted; test title updated.
 
 ### [x] [finding] `keywords.ts:233`: The TWO HEXAGONS entry defines an amount as a number, "all", or "the 1x a bare 'your THORNS'… (PR #2164 review, 2026-12-23) — closed 2026-12-23: the entry now names ½ for "half" and 1× for "=" or a bare stat
 - category: finding
@@ -1285,12 +1288,13 @@
 - detail: MED from the `pass` verdict on #2179 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2179#issuecomment-7986832047). `axiomancer-mobile/components/combat/encounter/__tests__/CombatBoard.iron-rules.test.tsx:176`: [tests] The new Surge popup and broken-chain cases pass on the merge base (could-not-fail); they pin 327.7 behaviour this PR does not change.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `iron-report.engine.test.ts:62`: The sim's `biggestPlay` has no assertion against a real run; `bigPlayRuns` is never asserted, and… (PR #2178 review, 2026-12-23)
+### [x] [tests] `iron-report.engine.test.ts:62`: The sim's `biggestPlay` has no assertion against a real run; `bigPlayRuns` is never asserted, and… (PR #2178 review, 2026-12-23)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2178 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2178#issuecomment-7986675218). `axiomancer-mechanics/src/Combat/e2e/iron-report.engine.test.ts:62`: [tests] The sim's `biggestPlay` has no assertion against a real run; `bigPlayRuns` is never asserted, and the Hammer's "over" verdict rests on it.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added a real-run assertion that biggestPlay equals a Strike's DEAL, and that bigPlayRuns on a real level-1 fight is 0 for grey and strictly between 0 and runs for blood-price.
 
 ### [x] [tests] `iron-report.engine.test.ts:72`: The markdown test never checks the inside/over mark on a heading, the firings columns or the limits… (PR #2178 review, 2026-12-23)
 - category: tests
@@ -1315,12 +1319,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: fixed: both assertions read `IRON_PRICE`.
 
-### [ ] [tests] `PR body:Acceptance A13`: A13 (grey wins 25% to 35% against each lord, seeds 1 and 1001) is ticked with no test or command… (PR #2169 review, 2026-12-23)
+### [x] [tests] `PR body:Acceptance A13`: A13 (grey wins 25% to 35% against each lord, seeds 1 and 1001) is ticked with no test or command… (PR #2169 review, 2026-12-23)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2169 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2169#issuecomment-7982209086). `PR body:Acceptance A13`: [tests] A13 (grey wins 25% to 35% against each lord, seeds 1 and 1001) is ticked with no test or command that re-measures it. The Act Boss gets a recorded-search test plus a live re-measure of its pick; the lords have neither, so a later sim or engine change could leave them out of band with every test still green.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added a live re-measure (600 runs, seeds 1 and 1001) that each lord's shipped pick keeps the grey deck in the band, yielding between seeds; extracted lordGreyRates from lordSearch so the test skips the lane decks (about 8s total instead of 64s). Measured now: collier 25.3%/26.8%, beaconward 26.8%/27.2%.
 
 ### [x] [finding] `enemy.library.ts:2502`: The comment "authored at library level 8" is wrong: boss move numbers are authored at… (PR #2167 review, 2026-12-23)
 - category: finding
@@ -1619,12 +1624,13 @@
 - detail: MED from the `pass` verdict on #2094 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2094#issuecomment-7923147398). `axiomancer-mobile/components/icons/__tests__/item-sprites.test.ts:1`: [tests] The two relic sprites moved from the ring placeholder to new PNGs and their labels changed, but no test changed. The existing tests check only that a sprite and a label exist, so they pass with the old relic-disarming-plea.png still wired in.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [finding] `act1-playtest.ts:60`: The fight key, foe and level name only the first foe of an elite node (`bw-c1`, `bw-l4`, `bw-w5`… (PR #2101 review, 2026-12-21)
+### [x] [finding] `act1-playtest.ts:60`: The fight key, foe and level name only the first foe of an elite node (`bw-c1`, `bw-l4`, `bw-w5`… (PR #2101 review, 2026-12-21)
 - category: finding
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2101 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2101#issuecomment-7921424329). `axiomancer-mechanics/src/Game/act1-playtest.ts:60`: [a2:logic] The fight key, foe and level name only the first foe of an elite node (`bw-c1`, `bw-l4`, `bw-w5` draw one of 2 to 3); `arrive` runs the seeded draw, so the sheet can show numbers for a foe that does not open.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: A playtest fixture on a node that draws several foes now stages the ledger foe's payload (stagedEvent), so the fight that opens matches the sheet; new test checks every fight under three draw rolls.
 
 ### [x] [finding] `combat-playtest.mjs:220`: `record` rebuilds the rows from the current measured history, not the sheet T played; a refresh in… (PR #2101 review, 2026-12-21)
 - category: finding
@@ -1760,19 +1766,21 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-25: fixed: Escape now reaches missingFrom, added an altered-line case and a --check CLI test (exit 0 and 1) against a temp file.
 
-### [ ] [tests] `charcoal-wood.engine.test.ts:165`: The `[content]` sweep is the only check on the tower and hermit cache actions, the cw-6 actions and… (PR #2074 review, 2026-12-20)
+### [x] [tests] `charcoal-wood.engine.test.ts:165`: The `[content]` sweep is the only check on the tower and hermit cache actions, the cw-6 actions and… (PR #2074 review, 2026-12-20)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2074 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2074#issuecomment-7882626018). `axiomancer-mechanics/src/World/e2e/charcoal-wood.engine.test.ts:165`: [tests] The `[content]` sweep is the only check on the tower and hermit cache actions, the cw-6 actions and the camp, hazard and rest lines; they could be empty, duplicated or swapped and it would pass. Nothing names `CW_TOWER_CACHE_ACTIONS`, `CW_HERMIT_CACHE_ACTIONS` or Caleb Sowerby's camp line.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: cw-2 and cw-13 cache actions are now asserted slot by slot with toEqual, replacing the whole-JSON toContain entries.
 
-### [ ] [tests] `charcoal-wood.engine.test.ts:149`: The PR says T's cw-6 cave lines are kept word for word and that T's locked passage is the cw-19… (PR #2074 review, 2026-12-20)
+### [x] [tests] `charcoal-wood.engine.test.ts:149`: The PR says T's cw-6 cave lines are kept word for word and that T's locked passage is the cw-19… (PR #2074 review, 2026-12-20)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2074 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2074#issuecomment-7882626018). `axiomancer-mechanics/src/World/e2e/charcoal-wood.engine.test.ts:149`: [tests] The PR says T's cw-6 cave lines are kept word for word and that T's locked passage is the cw-19 fight line, but the other fights get only a truthy check, so rewording either would pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added the cw-19 fight line to the word-for-word table.
 
 ### [x] [process] `HazardOverlays.tsx:255`: The outcome line is still wrapped in typographic quotes, though the PR rewrote it as Narrator… (PR #2079 review, 2026-12-20)
 - category: process
@@ -1797,12 +1805,13 @@
 - detail: MED from the `pass` verdict on #2079 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2079#issuecomment-7881752099). `axiomancer-mobile/state/presenters/__tests__/village-keepers.test.ts:100`: [tests] `chapterCompleteChapterName` is asserted as a bare function. No test covers the chapter-complete screen calling it with the map being left, so reverting to the fixed constant would pass.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 
-### [ ] [tests] `aftermath-lines.engine.test.ts:52`: The full-roster guard checks only that each A7 field is non-empty; spec A7's clause that no foe's… (PR #2078 review, 2026-12-20)
+### [x] [tests] `aftermath-lines.engine.test.ts:52`: The full-roster guard checks only that each A7 field is non-empty; spec A7's clause that no foe's… (PR #2078 review, 2026-12-20)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2078 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2078#issuecomment-7881591644). `axiomancer-mechanics/src/Enemy/e2e/aftermath-lines.engine.test.ts:52`: [tests] The full-roster guard checks only that each A7 field is non-empty; spec A7's clause that no foe's lore names another creature has no test.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added a full-roster case: no foe's lore names another creature, with an exact list of the five existing mentions of the Creditor and the Beaconward.
 
 ### [x] [debt] `keyword-atlas.md:67`: The SACRIFICE row still says "Crimson Return" (now Debt Forgiven); the PR updated combat.md and… (PR #2072 review, 2026-12-20)
 - category: debt
@@ -1820,12 +1829,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-24: fixed: the row names Owed in Blood and Settle Up.
 
-### [ ] [tests] `combat.signature.test.ts:283`: Nothing pins the six new descriptions or the Lee Shore, Borrowed Light and Stand the Tide names… (PR #2072 review, 2026-12-20)
+### [x] [tests] `combat.signature.test.ts:283`: Nothing pins the six new descriptions or the Lee Shore, Borrowed Light and Stand the Tide names… (PR #2072 review, 2026-12-20)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #2072 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/2072#issuecomment-7881230559). `axiomancer-mechanics/src/Combat/combat.signature.test.ts:283`: [tests] Nothing pins the six new descriptions or the Lee Shore, Borrowed Light and Stand the Tide names; blood-price.engine.test.ts and CombatEncounterPanel.screen-events.test.tsx pass on the parent (could-not-fail).
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Table test pins name and description of the three Blood Price and three Defender signatures as they are today.
 
 ### [x] [finding] `hazard-stakes.engine.ts:19`: `selectCurrentNodePlace` is imported but never used; the place is still computed inline at lines… (PR #2063 review, 2026-12-20)
 - category: finding
@@ -2227,12 +2237,13 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-25: no change needed: `VillagePayload.description` is required and `node-lines.test.ts` pins every village node; the case asserts two different descriptions pass through.
 
-### [ ] [tests] `node-lines.test.ts:16`: `could-not-fail` against the merge base (declared guard test); it walks pool payloads only and… (PR #1925 review, 2026-12-16)
+### [x] [tests] `node-lines.test.ts:16`: `could-not-fail` against the merge base (declared guard test); it walks pool payloads only and… (PR #1925 review, 2026-12-16)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1925 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1925#issuecomment-7705571567). `axiomancer-mechanics/src/World/MapEvents/node-lines.test.ts:16`: [tests] `could-not-fail` against the merge base (declared guard test); it walks pool payloads only and never calls the presenters, so a returning presenter fallback would not be caught.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added presenter assertions that a village or quest node with no authored line produces no fallback text.
 
 ### [x] [process] `plot.md:242`: `pr-retro.mjs` reads `lesson:`/`needs-t:` slugs from the checkout holding the script; the snippet… (PR #1955 review, 2026-12-15)
 - category: process
@@ -2322,19 +2333,21 @@
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
 - closed 2026-12-25: fixed: keptWins passes pickExamples(records, r.family) to the judge, and an unreadable reply stops the round (nothing kept) instead of counting as 'draft not beaten'. Existing fake judges now read only the judged slot and the fixture has a third family.
 
-### [ ] [tests] `status-depth-selectors.engine.test.ts:108`: Only the empty case is pinned; `getActiveDotAmplifications` and the combo path stay but no test… (PR #1861 review, 2026-12-07)
+### [x] [tests] `status-depth-selectors.engine.test.ts:108`: Only the empty case is pinned; `getActiveDotAmplifications` and the combo path stay but no test… (PR #1861 review, 2026-12-07)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1861 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1861#issuecomment-7464030954). `axiomancer-mechanics/src/Combat/e2e/status-depth-selectors.engine.test.ts:108`: [tests] Only the empty case is pinned; `getActiveDotAmplifications` and the combo path stay but no test drives a live combo.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Added a case that registers a temporary amplify_damage interaction and asserts both getActiveDotAmplifications and getActiveDotTotal; removes it in finally.
 
-### [ ] [tests] `PIERCE"`: The line names no test or script that asserts the engine kind, flag or state is gone; only the… (PR #1861 review, 2026-12-07)
+### [x] [tests] `PIERCE"`: The line names no test or script that asserts the engine kind, flag or state is gone; only the… (PR #1861 review, 2026-12-07)
 - category: tests
 - impact: 5
 - ease: 5
 - detail: MED from the `pass` verdict on #1861 (https://github.com/no-trbl-2-u/Miserere-mei-deus/pull/1861#issuecomment-7464030954). `PR body:Acceptance "Engine faces RIPOSTE/FORETELL/PIERCE"`: [tests] The line names no test or script that asserts the engine kind, flag or state is gone; only the glossary half is backed (`keywords.test.ts`). The "no `debuff_bleed`" line is likewise unbacked, and `debuff_bleed` strings remain in `hazard-pattern-combat.engine.test.ts:166` and `tooltip.engine.test.ts:200`.
 - next: `/iterate`: verify the finding on `main`, fix it or close it as not reproduced.
+- closed 2026-12-25: fixed: Replaced the stale debuff_bleed strings in the two named tests, added an assertion that debuff_bleed is not in the library, and removed the orphaned FORETELL comment in actions.ts. The engine-kind half was already backed by keywords.test.ts.
 
 ### [content] Card-rules fence: 5 atlas words pinned under the carrier rule or the admission bar (Phase CS1, 2026-10-13)
 - category: content
