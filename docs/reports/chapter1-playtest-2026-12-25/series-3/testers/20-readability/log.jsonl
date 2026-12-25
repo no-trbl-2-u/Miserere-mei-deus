@@ -2217,3 +2217,18 @@
 {"t":"2026-12-25T17:51:44.771Z","screen":"/exploration","action":"tap","args":["◎"]}
 {"t":"2026-12-25T17:51:46.690Z","screen":"/exploration","action":"wait","args":["1200"]}
 {"t":"2026-12-25T17:51:46.791Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T17:51:54.319Z","screen":"/exploration","action":"tap","args":["92","425"]}
+{"t":"2026-12-25T17:51:55.838Z","screen":"/exploration","action":"wait","args":["800"]}
+{"t":"2026-12-25T17:51:58.019Z","screen":"/exploration","action":"note","text":"High Pass treasure"}
+{"t":"2026-12-25T17:51:58.106Z","screen":"/exploration","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T17:52:02.818Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:52:02.883Z","screen":"/cutscene","action":"tap","args":["SKIP"]}
+{"t":"2026-12-25T17:52:07.596Z","screen":"/cache","action":"wait","args":["4000"]}
+{"t":"2026-12-25T17:52:09.591Z","screen":"/cache","action":"note","text":"Take the goods: deck is lean enough"}
+{"t":"2026-12-25T17:52:09.634Z","screen":"/cache","action":"tap","args":["TAKE","2"]}
+{"t":"2026-12-25T17:52:13.342Z","screen":"/cache","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:52:16.668Z","screen":"/cache","action":"tap","args":["MOVE ON"]}
+{"t":"2026-12-25T17:52:20.391Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T17:52:20.454Z","screen":"/exploration","action":"tap","args":["◎"]}
+{"t":"2026-12-25T17:52:22.383Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T17:52:22.490Z","screen":"/exploration","action":"look","args":[]}
