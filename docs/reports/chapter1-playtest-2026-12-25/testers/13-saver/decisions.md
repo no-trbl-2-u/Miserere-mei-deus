@@ -46,3 +46,5 @@
 - Options: rest (free, +21) / upgrade a card (free). Picked upgrade Siphon (LEECH 4 to 5): permanent, and VITAE 132/153 was enough. Again: yes.
 ## Elite: The Wrecker (240)
 - Its Bait punishes ending with GUARD (it gains WARD). I mostly did not guard and stacked LEECH (upgraded Siphon+): LEECH reached 16 per turn and healed me. Staff went to the satchel, rare card refused. Level 6. Again: yes; upgrading Siphon won this.
+## Lighthouse
+- Warden quest wants "The Paid Key" (not held). Left; went looking for unexplored roads.

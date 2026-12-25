@@ -3655,3 +3655,24 @@
 {"t":"2026-12-25T10:34:21.291Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:34:25.202Z","screen":"/exploration","action":"wait","args":["3500"]}
 {"t":"2026-12-25T10:34:25.509Z","screen":"/exploration","action":"shot","args":["after","fight15"],"file":"shots/262-after-fight15.webp"}
+{"t":"2026-12-25T10:34:34.414Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:34:36.773Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:34:37.115Z","screen":"/exploration","action":"shot","args":["map","after-elite"],"file":"shots/263-map-after-elite.webp"}
+{"t":"2026-12-25T10:34:37.465Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T10:34:39.526Z","screen":"/exploration","action":"tap","args":["110","360"]}
+{"t":"2026-12-25T10:34:42.200Z","screen":"/exploration","action":"wait","args":["1800"]}
+{"t":"2026-12-25T10:34:45.143Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T10:34:49.874Z","screen":"/cutscene","action":"wait","args":["4000"]}
+{"t":"2026-12-25T10:34:49.972Z","screen":"/cutscene","action":"shot","args":["lighthouse","arrival"],"file":"shots/264-lighthouse-arrival.webp"}
+{"t":"2026-12-25T10:34:52.465Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:34:54.699Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:34:54.828Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:34:57.058Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:34:57.178Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:34:59.403Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:34:59.527Z","screen":"/cutscene","action":"tap","args":["195","600"]}
+{"t":"2026-12-25T10:35:01.761Z","screen":"/quest","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:35:01.899Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T10:35:06.004Z","screen":"/quest","action":"shot","args":["lighthouse","warden"],"file":"shots/265-lighthouse-warden.webp"}
+{"t":"2026-12-25T10:35:06.080Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T10:35:09.971Z","screen":"/exploration","action":"wait","args":["3000"]}
