@@ -33,3 +33,10 @@ Staged every card, APPLY locked them, including two with negative FREE values (P
 
 ## 10. Walled Manor village (shots/051-064)
 Shop options: cards Stay the Hand, Draw In, Shared Mending, Brimming, Riposte (6 each); gear Flame Guard armor (40, unaffordable) and one more; remove a card (5). Picked Riposte (GUARD 6, REFLECT) and Draw In (GUARD 4 that stays): the two plainest Defender cards. Smith: honed the MIND die (3 sh) because the new guard cards are blue (GUESS that blue = MIND). Rest (6 sh, restores 3) then unaffordable: scar stays. Lesson: check the rest price before spending. I would repeat the cards, and skip the hone to afford rest.
+
+## 11. Field Road, Coralback (shots/068-075)
+- Offer of Peace while the foe was at full VITAE: the heal is wasted and the MERCY burst is pure damage (16). Strongest single play of the run. Would repeat.
+- Draw In on a die, on a turn the foe does not attack: GUARD carried into its attack turn.
+- The Open Hand (4 Conviction) added MERCY 7.
+## 12. Reward
+Options: Quiet Breath, Transfusion, Call Back a Kindness, nothing. Picked nothing: no guard or thorns card. Would repeat.

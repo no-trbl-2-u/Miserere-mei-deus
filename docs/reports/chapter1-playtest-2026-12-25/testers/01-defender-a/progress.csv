@@ -5,3 +5,4 @@ stop,level,health,money,deck,relics_and_gear
 "River Meadow (hazard, fell short)",1,153/158,15,"11 cards","unchanged + Minor and Greater Healing Potion"
 "Riverbank (treasure, took a card)",1,153/158,15,"12 cards: +Offer of Peace","unchanged + 2 potions"
 "Walled Manor (village)",1,150/153,0,"14 cards: +Riposte, +Draw In","unchanged + 2 potions; MIND die honed (1 miss face to mana)"
+"Field Road (Coralback)",1,148/153,6,"14 cards (+2 Barnacle junk seen in combat)","unchanged + 2 potions"

@@ -19,3 +19,5 @@
 12. [sev 3] Hazard. Cards with negative free values can be locked with one APPLY and not taken back; the running "FORCE -1" is easy to miss. Fix: warn or allow unlock before CONFIRM. SEEN shots/047, log.
 13. [sev 2] Shop carousel. Fast swipes often do nothing; only a slow 600 ms drag moves it (web). SEEN shots/052-059, log.
 14. [sev 2] Village. Rest price (6 sh) is visible only inside Rest; I spent to 0 first. Fix: show prices on the village buttons. SEEN shots/051, 065.
+15. [sev 3] Combat. APPLY moves with the screen state (y 396-405 or 365) and can sit exactly where the momentum wheel is; a tap there opened the MOMENTUM help instead. SEEN shots/073, log.
+16. [sev 2] Combat. Two cards can end up staged side by side; then tapping a die does nothing and it must be dragged. SEEN log fight 3.
