@@ -37,3 +37,8 @@
 
 ## Stop 12: Foothills (hazard, F+E 19, 60 s)
 - Sure Footing first (drew Turn the Stones), Turn+red for rerolls: red came back blue, no blue card. 15/19, 78%. Again: no; keep red for Iron Grip (+9).
+
+## Stop 15: Sea Cave elite (Cave Choir L5, 147 VITAE)
+- Options: fight at level 2 now, or look for more XP first (no other open battle found). Fought. LEECH from two Draw the Fever+ and Siphon did most of it; DANGER never landed hard. Win, 167/170.
+- Drop: Humbling Rod (DEAL +2 above half foe VITAE, special VULNERABLE). Wore it over Opening Blade.
+- Reward: Open Vein / Steady Pulse / Blood for Blood. Picked Blood for Blood for burst.
