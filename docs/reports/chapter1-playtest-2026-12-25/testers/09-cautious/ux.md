@@ -10,3 +10,6 @@
 ## Delight
 - Engraving art and the narrator lines are strong. The crab's death line is very good. SEEN shots/028.
 - Long press on a foe status gives a clear plain explanation. SEEN shots/021.
+- [3] Combat: with no usable die, dragging a card up plays it at once; with a die available the same drag only stages it and waits for APPLY. A cautious player cannot take it back. SEEN log, Coralback turns 1 and 3. Fix: always stage, or say "plays now".
+- [2] Combat: whole turns with "no die matches your hand" (dice all blank) happened twice in a row against Coralback. SEEN shot 040. Fix: guarantee one die a turn.
+- [2] Combat: Thorn Lash "DISCARD 1" discarded a card with no choice offered. SEEN after shot 042. Fix: let the player pick, or say "at random".

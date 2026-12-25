@@ -8,3 +8,6 @@
 | 4 | finisher | stack Leech with Siphon + wild die, then wait | safest | crab died to Leech, no health lost | yes |
 | 5 | reward: Gentle Debt, Thorn Lash, Kind Cut, nothing | Thorn Lash | retaliation suits a guard player | pending | pending |
 | 6 | camp at West Cliff Road: REST (free) or UPGRADE A CARD (free) | upgrade Ward (guard 5 to 7) | full health, so sleep had no value | Ward upgraded | yes at full health |
+| 7 | road from crossroads: Field Road (to town) or South Fork (both battles); elite Keep Causeway | Field Road, not the elite | town for rest; avoid elites | Coralback beaten, no health lost | yes |
+| 8 | Coralback: Siphon with wild die early, Thorn Lash, free plays | leech and thorns, then wait | damage that needs no risk | win in 6 turns | yes |
+| 9 | reward: Vigil, Brimming, What Grace Owes | Brimming | heal plus guard | pending | pending |
