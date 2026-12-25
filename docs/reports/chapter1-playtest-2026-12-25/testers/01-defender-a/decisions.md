@@ -75,3 +75,7 @@ BODY again (+12 max VITAE, now 182). Would repeat for a tank.
 
 ## 23. Back Lanes hazard (shots/155-156)
 Put the purple die on Read the Wind first, then staged all four: ESCAPE 4/4 met, FORCE 12/18. Fell short (-4 VITAE, +8 XP, potion). Cards locked in by APPLY cannot take the other dice afterwards; put dice on the big FORCE cards before APPLY.
+
+## 24. Coralback L5 (shots/158-167)
+- Rose Wrap (now "infinite") plus Thorn Lash built THORNS to 18; THORNS and LEECH killed it through WARD 20.
+- Reward: Draw the Fever, Hunker Down (GUARD + draw), Absolve at Dawn. Took Hunker Down.
