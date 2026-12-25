@@ -227,6 +227,7 @@ async function serve() {
         else if (c === 'forward') { await page.goForward().catch(() => {}); await sleep(800); }
         else if (c === 'reopen') { await ctx.close(); await open(); }
         else if (c === 'see') { /* print only */ }
+        else if (c === 'note') { log({ action: 'note', text: a.join(' ') }); return ''; }
         else if (c === 'look') {
             fs.writeFileSync(lookFile, await capture(0.5, 'png'));
             quiet = true; note = lookFile;

@@ -30,6 +30,7 @@ One command per call, or several after `do`, split by `;`. Quote the whole `do` 
 | `drag x1 y1 x2 y2 [ms]` | touch drag; also how to scroll |
 | `type text`, `key Enter` | keyboard |
 | `wait ms`, `reload`, `back`, `forward`, `reopen` | reopen closes the browser and opens it again, save kept |
+| `note "text"` | writes your reason into `log.jsonl` |
 | `stop` | end the daemon |
 
 Every action goes to `log.jsonl` with time and screen path; page and console errors too. All requests except to the local build are blocked. `DRIVER_PORT` (default 4700) changes ports.

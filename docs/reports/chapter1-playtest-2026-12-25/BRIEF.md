@@ -14,7 +14,18 @@ You are one tester of 24. You play Chapter 1 of the game **Miserere Mei, Deus** 
 
 Use `look` often and open the image: `see` lists text only, not art, colour or icons.
 
-You may write your own helper shell script to repeat driver commands, outside the repository. It may only act on what the screen shows, and every choice that matters (which card, which reward, which road) must be yours, not a script's. No bot that plays fights blind.
+## No autoplay
+
+- No script, loop or random pick may choose cards, dice, targets, rewards or roads. No helper script that plays, even your own.
+- The driver only carries out moves. One `do` command may hold the moves of **one turn**, decided by you after reading the screen that turn.
+- Log each card played with a short reason: `note "Blow + blue die: finish it"` inside the same `do` line writes it to `log.jsonl`.
+- `fights.csv` column `played_by` is `hand`. If any script ever chose a move, write `scripted`: that row is left out of the tuning evidence.
+
+## No presets, no dev tools
+
+- Start a normal new game with the deck the game deals. Build and upgrade it only from what the run offers.
+- No `/dev` screens, `/combat-playtest` links, preset or injected decks, edited saves or changed state.
+- "Aim for Defender" (or any family) means choosing among what the run offers, nothing else. A fight that broke this is marked `tainted` in `played_by`.
 
 ## What you do
 
@@ -25,11 +36,13 @@ You may write your own helper shell script to repeat driver commands, outside th
 - Never invent a result. Mark each claim **SEEN** (with a screenshot file or a log line time) or **GUESS**.
 - Write your notes as you go, not at the end.
 
-## Commit and push
+## Commit and push: often
 
-After every region of the map (and at the end): `git add docs/reports/chapter1-playtest-2026-12-25/testers/NN-name && git commit -m "playtest NN: <region>" && git pull --rebase origin playtest/chapter-1-2026-12-25 && git push origin HEAD:playtest/chapter-1-2026-12-25`
+The owner reads the draft PR while you play. Push **after every fight and every map stop**: log, decisions, fights, progress, notes and new screenshots.
 
-Commit only your own folder. The repository's hook may add a `telemetry/` file by itself: leave it. If a push is refused, `git pull --rebase` and retry. Never force-push. Never use `--no-verify`. No `Co-Authored-By` line. Open no pull request.
+`git add docs/reports/chapter1-playtest-2026-12-25/testers/NN-name && git commit -qm "playtest NN: <what>" && git pull -q --rebase origin playtest/chapter-1-2026-12-25 && git push -q origin HEAD:playtest/chapter-1-2026-12-25`
+
+Commit only your own folder. The repository's hook may add a `telemetry/` file by itself: leave it. If it is left staged or modified, commit it too (`git commit -qm "chore: telemetry"`) before the pull. If a push is refused, `git pull --rebase` and retry. Never force-push. Never use `--no-verify`. Commit messages carry no trailer lines and no emojis. Open no pull request. Do not read other testers' folders that the pull brings in.
 
 If the push is refused for permission (not for being behind), say so in your final message with the exact error.
 
@@ -38,7 +51,7 @@ If the push is refused for permission (not for being behind), say so in your fin
 - `playstyle.md`: who I am, my plan, how it changed; model you run as (call the `get_session` tool with no id if you have it; write `session_context.model` and `external_metadata.last_served_model`, else your configured model); start and end time; how it ended (finished / three defeats by X / stuck / time)
 - `log.jsonl`: written by the driver (every action, with time and screen)
 - `decisions.md`: a decision manual. For each real choice: the options, what I picked, why, what happened, whether I would do it again. End with "how to play Chapter 1 my way"
-- `fights.csv`: `foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger`
+- `fights.csv`: `foe,player_level,deck_size,health_before,health_after,rounds,result,retries,danger,played_by`
 - `progress.csv`: `stop,level,health,money,deck,relics_and_gear` after each map stop
 - `ux.md`: each problem with screen, what I expected, what happened, severity 1 to 4 (4 is worst), screenshot, suggested fix. Also what delighted me
 - `bugs.md`: steps, expected, actual, how often, screenshot, page error
