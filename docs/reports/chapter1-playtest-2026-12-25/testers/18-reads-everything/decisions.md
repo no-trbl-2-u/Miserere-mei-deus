@@ -32,3 +32,9 @@ Salve (heal 5, draw 2), Blood for Blood (sacrifice), Studded Guard (guard 10, th
 
 ## Level 2
 +1 BODY (+12 max VITAE). No text explains stats. Picked the lowest. Would reconsider with information.
+
+## Fight 5, Bilge-Stalker (level 5)
+Vulnerable first, thorns via Rose Wrap, Studded Guard on skull turn, used surge dice on damage. 5 turns, 170 to 167. Again: yes.
+
+## Card reward 5
+Offer of Peace (MERCY), Barbed Wall, Spiked Shell. Picked Spiked Shell (thorns).

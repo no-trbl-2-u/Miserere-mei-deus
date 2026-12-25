@@ -14,3 +14,4 @@
 - Victory 2 text: "A small blow is enough. It spent its life climbing toward a fire, and carried one on its back the whole way, and that one never warmed it either." Very good.
 - Field cutscene: "Between the grey fields lie the old who walked out..." "Between the fields lie the old" is hard to parse (the old people, dead?).
 - Quay cutscene: "One man on the quay goes on mending as you pass, and the rest will not look at him. They split his share the week he drowned. He has not noticed." Excellent. Net-Mender victory: "It takes very little. Most of him went the night the water reached the third stair..." Good.
+- Level-up screen: the list scrolls only in the top half; COMMIT is hidden below the fold while the lower half is empty. No scroll hint. shots/061, shots of bug ascend-clipped. Sev 3 (I could not see how to confirm).

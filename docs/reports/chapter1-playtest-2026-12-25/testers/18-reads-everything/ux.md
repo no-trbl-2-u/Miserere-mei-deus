@@ -27,3 +27,5 @@
 16. SEEN. Delight: Barnacle can be free-played to soak the Tangle. A real choice.
 17. SEEN shots/055. Reward header "Merciful set, 1 of 5: one card from Merciful." offers only self-harm cards (SACRIFICE, "-3"). Naming does not match. Sev 2.
 18. SEEN shots/061. Level-up: HEART/BODY/MIND have no description anywhere; choice is blind. "the page turned itself." is nice. Sev 3.
+19. SEEN. Momentum surge/ghost die/banked die appear with no first-time explanation beyond the ⓘ. The surge itself felt great (delight). Sev 2.
+20. SEEN. Level-5 foe at player level 2 was still easy. See tuning.md.
