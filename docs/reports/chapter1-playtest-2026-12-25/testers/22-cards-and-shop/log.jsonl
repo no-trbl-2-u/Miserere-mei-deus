@@ -4584,3 +4584,36 @@
 {"t":"2026-12-25T11:07:02.995Z","screen":"/character","action":"wait","args":["2000"]}
 {"t":"2026-12-25T11:07:03.190Z","screen":"/character","action":"tap","args":["93","811"]}
 {"t":"2026-12-25T11:07:05.004Z","screen":"/exploration","action":"wait","args":["1000"]}
+{"t":"2026-12-25T11:07:08.655Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T11:07:10.646Z","screen":"/exploration","action":"wait","args":["1200"]}
+{"t":"2026-12-25T11:07:10.982Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:07:14.565Z","screen":"/exploration","action":"tap","args":["72","353"]}
+{"t":"2026-12-25T11:07:17.428Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T11:07:17.845Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T11:07:19.832Z","screen":"/exploration","action":"note","text":"Keep Gate: turn in Paid Key"}
+{"t":"2026-12-25T11:07:20.010Z","screen":"/cutscene","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T11:07:23.723Z","screen":"/cutscene","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:07:25.815Z","screen":"/cutscene","action":"shot","args":["gate","dunmore"],"file":"shots/225-gate-dunmore.webp"}
+{"t":"2026-12-25T11:07:25.840Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T11:07:28.057Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:07:28.151Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T11:07:30.368Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:07:32.882Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T11:07:35.099Z","screen":"/cutscene","action":"wait","args":["1500"]}
+{"t":"2026-12-25T11:07:37.184Z","screen":"/cutscene","action":"tap","args":["195","700"]}
+{"t":"2026-12-25T11:07:40.914Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:07:40.983Z","screen":"/quest","action":"shot","args":["gate","choice"],"file":"shots/226-gate-choice.webp"}
+{"t":"2026-12-25T11:07:41.037Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T11:07:43.125Z","screen":"/quest","action":"tap","args":["TURN IN"]}
+{"t":"2026-12-25T11:07:47.844Z","screen":"/item-reward","action":"wait","args":["4000"]}
+{"t":"2026-12-25T11:07:47.914Z","screen":"/item-reward","action":"shot","args":["gate","turnin"],"file":"shots/227-gate-turnin.webp"}
+{"t":"2026-12-25T11:07:47.973Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T11:07:53.665Z","screen":"/item-reward","action":"note","text":"Keep Brooch: take Mirror to satchel"}
+{"t":"2026-12-25T11:07:53.719Z","screen":"/item-reward","action":"tap","args":["TO THE SATCHEL"]}
+{"t":"2026-12-25T11:07:58.435Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T11:07:58.553Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T11:08:00.650Z","screen":"/quest","action":"note","text":"Accept The Saint Beneath: chapter boss quest"}
+{"t":"2026-12-25T11:08:00.704Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T11:08:04.426Z","screen":"/quest","action":"wait","args":["3000"]}
+{"t":"2026-12-25T11:08:04.510Z","screen":"/quest","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T11:08:08.308Z","screen":"/exploration","action":"wait","args":["3000"]}
