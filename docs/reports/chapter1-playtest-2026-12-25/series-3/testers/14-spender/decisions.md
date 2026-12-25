@@ -37,3 +37,13 @@
 - West Cliff Road: rest over free upgrade (boss next). Would again.
 - Half-Taken (elite): Rose Wrap + Don the Brambles globals, Cracking Swing VULNERABLE, then Blood for Blood X=12 (killed from 154). Took a second Blood for Blood. Would again.
 - Saint Beneath: Callus + Blood for Blood X=12 + Cracking Swing VULNERABLE; finished with Repaid in Kind from 17. Never below ~213/248. Would again.
+
+## How to play Chapter 1 my way
+1. Fight every node; take LEECH and VULNERABLE cards. Play VULNERABLE before the big hit.
+2. Put global cards down first; they pay every turn.
+3. Spend every shilling: armor that adds a hand card, then card removal (Blow, Ward), then upgrades. Keep 6 for a bed.
+4. At the smith, turn MISS faces into MANA.
+5. In hazards, drop the die on each card and press APPLY at once; the clock does not wait.
+6. Think before sparing: it swapped my best card for another.
+7. Before the boss: rest at The West Cliff Road, then Keep Causeway, Keep Gate, Sea Keep.
+8. Keep Blood for Blood for the VULNERABLE turn.
