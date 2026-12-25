@@ -4577,3 +4577,22 @@
 {"t":"2026-12-25T13:59:22.173Z","screen":"/exploration","action":"tap","args":["354","647"]}
 {"t":"2026-12-25T13:59:25.033Z","screen":"/exploration","action":"wait","args":["2000"]}
 {"t":"2026-12-25T13:59:25.576Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:59:32.004Z","screen":"/exploration","action":"tap","args":["111","361"]}
+{"t":"2026-12-25T13:59:35.460Z","screen":"/exploration","action":"wait","args":["2500"]}
+{"t":"2026-12-25T13:59:35.953Z","screen":"/exploration","action":"look","args":[]}
+{"t":"2026-12-25T13:59:37.983Z","screen":"/exploration","action":"note","text":"arrive at the lighthouse: step 2"}
+{"t":"2026-12-25T13:59:38.261Z","screen":"/item-reward","action":"tap","args":["TRAVEL HERE"]}
+{"t":"2026-12-25T13:59:43.993Z","screen":"/item-reward","action":"wait","args":["5000"]}
+{"t":"2026-12-25T13:59:44.087Z","screen":"/item-reward","action":"look","args":[]}
+{"t":"2026-12-25T13:59:46.979Z","screen":"/item-reward","action":"note","text":"wear Siphoning Blade: sustain for the boss"}
+{"t":"2026-12-25T13:59:47.047Z","screen":"/item-reward","action":"tap","args":["WEAR IT NOW"]}
+{"t":"2026-12-25T13:59:51.778Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T13:59:51.875Z","screen":"/quest","action":"look","args":[]}
+{"t":"2026-12-25T13:59:55.729Z","screen":"/quest","action":"shot","args":["quest","paid-key"],"file":"shots/184-quest-paid-key.webp"}
+{"t":"2026-12-25T13:59:55.797Z","screen":"/quest","action":"tap","args":["ACCEPT"]}
+{"t":"2026-12-25T14:00:00.519Z","screen":"/quest","action":"wait","args":["4000"]}
+{"t":"2026-12-25T14:00:00.605Z","screen":"/exploration","action":"tap","args":["LEAVE"]}
+{"t":"2026-12-25T14:00:05.527Z","screen":"/exploration","action":"wait","args":["4000"]}
+{"t":"2026-12-25T14:00:05.768Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T14:00:08.699Z","screen":"/exploration","action":"wait","args":["2000"]}
+{"t":"2026-12-25T14:00:09.140Z","screen":"/exploration","action":"look","args":[]}

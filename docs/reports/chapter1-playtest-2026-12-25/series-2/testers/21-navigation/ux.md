@@ -49,6 +49,8 @@
 
 | Camp (after the elite) | step 2: climb to the dark tower | Abel Corse, quest card; names "dark tower", the map calls it The Lighthouse |
 
+| Lighthouse (step 2 done) | carry key to keep gate | Enoch Marrable: "the sea door under the keep"; quest card "Bring: The Paid Key" |
+
 ## Problems
 
 ## Delights

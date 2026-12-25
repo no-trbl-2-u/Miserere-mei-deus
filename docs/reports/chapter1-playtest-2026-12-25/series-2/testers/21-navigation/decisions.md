@@ -34,3 +34,6 @@
 3. Read a hazard before pressing FACE IT: the 60s clock is short.
 4. Hold a node to learn its type. A yellow ring meant not yet used (seen twice; GUESS as a rule).
 5. Write down where every quest was offered. The game does not mark where to take it.
+
+## Lighthouse reward
+- Options: Siphoning Blade (heal 3 per DEAL) or keep Bulwark Mace. Picked blade: sustain for long fights and the boss.
