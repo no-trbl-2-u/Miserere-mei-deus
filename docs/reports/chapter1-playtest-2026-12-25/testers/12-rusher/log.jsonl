@@ -2351,3 +2351,7 @@
 {"t":"2026-12-25T09:55:40.174Z","screen":"/character","action":"tap","args":["COMMIT"]}
 {"t":"2026-12-25T09:55:43.542Z","screen":"/character","action":"wait","args":["2500"]}
 {"t":"2026-12-25T09:55:44.056Z","screen":"/character","action":"look","args":[]}
+{"t":"2026-12-25T09:55:53.638Z","screen":"/character","action":"tap","args":["93","811"]}
+{"t":"2026-12-25T09:55:56.025Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T09:55:56.317Z","screen":"/exploration","action":"shot","args":["map","after-wrecker"],"file":"shots/167-map-after-wrecker.webp"}
+{"t":"2026-12-25T09:55:56.429Z","screen":"/exploration","action":"look","args":[]}
