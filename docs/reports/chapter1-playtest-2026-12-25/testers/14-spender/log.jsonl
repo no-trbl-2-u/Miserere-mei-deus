@@ -3696,3 +3696,6 @@
 {"t":"2026-12-25T10:38:30.781Z","screen":"/exploration","action":"console-error","error":"[axm] error error/unhandled-rejection {\"message\":\"The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22\"}"}
 {"t":"2026-12-25T10:38:30.783Z","screen":"/exploration","action":"page-error","error":"AbortError: The play() request was interrupted by a call to pause(). https://goo.gl/LdLk22"}
 {"t":"2026-12-25T10:38:34.374Z","screen":"/exploration","action":"wait","args":["3000"]}
+{"t":"2026-12-25T10:38:41.603Z","screen":"/exploration","action":"tap","args":["354","647"]}
+{"t":"2026-12-25T10:38:44.105Z","screen":"/exploration","action":"wait","args":["1500"]}
+{"t":"2026-12-25T10:38:44.478Z","screen":"/exploration","action":"shot","args":["map","after-halftaken"],"file":"shots/157-map-after-halftaken.webp"}
